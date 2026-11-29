@@ -119,14 +119,31 @@ class UnitAcceptance {
     );
   }
 
-  /// 现在能否开始验收：每天最多 [acceptanceDailyLimit] 次，
+  /// 补救安排（features §3「补救流程」）：失分知识点对应的题目，按单元内顺序，
+  /// 每题只出现一次。补救题可以是学生做过的题（补救是练习，不是验收卷）。
+  List<Question> remediationQuestions(Unit unit, AcceptanceResult result) {
+    final failed = result.failedKnowledgePointIds.toSet();
+    final seen = <String>{};
+    return [
+      for (final l in unit.levels)
+        for (final q in l.questions)
+          if (q.knowledgePointId != null &&
+              failed.contains(q.knowledgePointId) &&
+              seen.add(q.id))
+            q,
+    ];
+  }
+
+  /// 现在能否开始验收：未完成补救时不可再次验收；每天最多 [acceptanceDailyLimit] 次，
   /// 且距离上一次验收至少 [acceptanceMinInterval]（features §3）。
   /// 未传 [lastAttemptAt] 时只检查当日次数。
   bool canAttempt({
     required int attemptsToday,
+    bool remediationPending = false,
     DateTime? lastAttemptAt,
     DateTime? now,
   }) {
+    if (remediationPending) return false;
     if (attemptsToday >= acceptanceDailyLimit) return false;
     if (lastAttemptAt == null) return true;
     final current = now ?? DateTime.now();
