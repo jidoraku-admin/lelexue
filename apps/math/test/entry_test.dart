@@ -1,8 +1,10 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/entry.dart';
 import 'package:lelexue_math/unit01/items_loader.dart';
+import 'package:lelexue_math/unit01/unit01_loader.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
@@ -61,5 +63,31 @@ void main() {
       expect(prompts, contains(item.prompt));
     }
     expect(find.text('这一单元你学会了从不同位置观察，下一站再见！'), findsOneWidget);
+  });
+
+  testWidgets('hub 入口按包路径读取第 1 单元资源（#191 修正）', (tester) async {
+    final requested = <String>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMessageHandler('flutter/assets', (message) async {
+      requested.add(utf8.decode(message!.buffer.asUint8List()));
+      return null;
+    });
+    addTearDown(() => TestDefaultBinaryMessengerBinding
+        .instance.defaultBinaryMessenger
+        .setMockMessageHandler('flutter/assets', null));
+
+    await tester.pumpWidget(MaterialApp(
+      home: buildSubjectEntry(
+        userId: UserId('dev-test'),
+        subject: SubjectCode.math,
+        onExit: () {},
+      ),
+    ));
+    await tester.tap(find.byKey(const Key('math-unit01')));
+    await tester.pumpAndSettle();
+
+    expect(unit01PackageAssetPath, startsWith('packages/lelexue_math/'));
+    expect(requested, contains(unit01PackageAssetPath));
+    expect(requested, isNot(contains(unit01AssetPath)));
   });
 }
