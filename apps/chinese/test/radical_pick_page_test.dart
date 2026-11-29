@@ -1,0 +1,37 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/domain/chinese_unit1_adapter.dart';
+import 'package:lelexue_chinese/domain/radical_pick_adapter.dart';
+import 'package:lelexue_chinese/ui/radical_pick_page.dart';
+import 'package:shared/game_kit/game_kit.dart';
+
+ChineseUnit1Data loadData() => ChineseUnit1Data.fromJson(
+      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+
+void main() {
+  testWidgets('偏旁选字：先点错、再点对，进度加一并上报', (tester) async {
+    final answers = <GameAnswer>[];
+    final config =
+        buildRadicalPickConfig(loadData(), answers.add, random: Random(3));
+    await tester.pumpWidget(MaterialApp(home: RadicalPickPage(config: config)));
+
+    final q = config.questions.first;
+    final wrong = q.options.firstWhere((o) => o.id != q.answer.id);
+    await tester.tap(find.byKey(ValueKey('option-${wrong.id}')));
+    await tester.pump();
+    expect(find.text('再看看，这个字的偏旁不一样'), findsOneWidget);
+    expect(answers.single.correct, isFalse);
+
+    await tester.tap(find.byKey(ValueKey('option-${q.answer.id}')));
+    await tester.pump();
+    expect(find.text('对了！'), findsOneWidget);
+    expect(answers.last.correct, isTrue);
+    expect(find.text('已完成 1 / ${config.questions.length}'), findsOneWidget);
+  });
+}
