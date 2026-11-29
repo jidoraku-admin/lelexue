@@ -31,6 +31,23 @@ void main() {
     expect(find.text('这一单元你学会了从不同位置观察，下一站再见！'), findsOneWidget);
   });
 
+  testWidgets('答错时显示该题的观察角度提示（向导定稿文案）', (tester) async {
+    const hinted = Unit01Item(
+      id: 'math.g3.v1.u01.k002',
+      game: 'observe_choice',
+      prompt: '从左边看，看到几个方块？',
+      answer: '2',
+      distractors: ['1', '3'],
+      hint: '视视：换一个位置再看看。',
+    );
+    await tester.pumpWidget(const MaterialApp(
+        home: Scaffold(body: Unit01Page(items: [hinted]))));
+    await tester.tap(find.byKey(const Key('option-1')));
+    await tester.pump();
+    expect(find.text('视视：换一个位置再看看。'), findsOneWidget);
+    expect(find.text('别着急，换个角度再看一次。'), findsNothing);
+  });
+
   testWidgets('作答写入掌握度记录，结算页显示本轮答对数', (tester) async {
     final tracker = MasteryTracker();
     await tester.pumpWidget(MaterialApp(

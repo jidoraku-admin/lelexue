@@ -9,6 +9,7 @@ class Unit01Item {
     required this.prompt,
     required this.answer,
     required this.distractors,
+    this.hint,
   });
 
   final String id;
@@ -16,6 +17,9 @@ class Unit01Item {
   final String prompt;
   final String answer;
   final List<String> distractors;
+
+  /// 答错后的观察角度提示（向导「视视」定稿文案，可为空）。
+  final String? hint;
 
   /// 选项 = 答案 + 干扰项。
   List<String> get options => [answer, ...distractors];

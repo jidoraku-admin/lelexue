@@ -29,6 +29,7 @@ List<Unit01Item> parseUnit01Items(String source) {
     final prompt = _requireString(entry, 'prompt');
     final answer = _requireString(entry, 'answer');
     final distractors = _requireStrings(entry, 'distractors');
+    final hint = _optionalString(entry, 'hint');
 
     if (!isValidKnowledgePointId(id)) {
       throw FormatException('knowledgePointId 不合法：$id');
@@ -51,6 +52,7 @@ List<Unit01Item> parseUnit01Items(String source) {
       prompt: prompt,
       answer: answer,
       distractors: distractors,
+      hint: hint,
     ));
   }
   return items;
@@ -60,6 +62,15 @@ String _requireString(Map<String, dynamic> entry, String key) {
   final value = entry[key];
   if (value is! String || value.isEmpty) {
     throw FormatException('字段 $key 必须是非空字符串');
+  }
+  return value;
+}
+
+String? _optionalString(Map<String, dynamic> entry, String key) {
+  final value = entry[key];
+  if (value == null) return null;
+  if (value is! String || value.isEmpty) {
+    throw FormatException('字段 $key 必须是非空字符串（如有）');
   }
   return value;
 }

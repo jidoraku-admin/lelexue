@@ -36,7 +36,9 @@ class _Unit01PageState extends State<Unit01Page> {
     final drafts = _tracker.takeNewDrafts();
     if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     setState(() {
-      _feedback = correct ? '对啦！你已经会从不同的地方看啦。' : '别着急，换个角度再看一次。';
+      _feedback = correct
+          ? '对啦！你已经会从不同的地方看啦。'
+          : (item.hint ?? '别着急，换个角度再看一次。');
     });
   }
 

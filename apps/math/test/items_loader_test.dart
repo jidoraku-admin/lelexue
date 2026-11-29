@@ -19,6 +19,14 @@ void main() {
       'math.g3.v1.u01.k006',
     ]);
     expect(items[1].options, ['3', '1', '2']);
+    expect(items.every((i) => i.hint != null && i.hint!.startsWith('视视：')), isTrue);
+  });
+
+  test('hint 为空字符串时报错', () {
+    expect(
+      () => parseUnit01Items(_one({'hint': ''})),
+      throwsFormatException,
+    );
   });
 
   test('缺少 items 或为空时报错', () {
