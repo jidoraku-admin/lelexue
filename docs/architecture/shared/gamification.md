@@ -79,7 +79,7 @@ GM.redeem(userId, rewardCode) -> RedeemResult            // 仅学习或会员�
 3. 积分兑换时长与未成年人上限（真人与法务）。
 4. 分享与推荐奖励是否纳入（项目总监）。
 
-## 9. 掌握等级判定规则格式（共通 v1，2026-11-22）
+## 9. 掌握等级判定规则格式（共通 v1，2026-11-22；v1.1 增补 spaced_review_pass，2026-11-29）
 
 数据平台据此计算掌握等级并发布 `MasteryChanged`（#1 裁定）。共通只定义规则的**格式**，数值与指标由各学科定义。
 
@@ -88,17 +88,31 @@ MasteryRule {
   subject: SubjectCode
   level: int                 // 1、2、3，对应 1★、2★、3★
   itemType: string?          // 参与计算的题型编码（如英语的应用题），由学科注册
-  metric: accuracy           // 共通 v1 仅支持正确率
-  threshold: number          // 0–1，如 0.8
-  minCount: int              // 最少作答题数，如 5
+  metric: accuracy | spaced_review_pass  // 共通 v1.1 新增 spaced_review_pass，见下文
+  threshold: number?         // 0–1，如 0.8；metric=accuracy 时必填，spaced_review_pass 时不用
+  minCount: int              // metric=accuracy：最少作答题数，如 5；spaced_review_pass：所需通过次数
   window: attempt | all      // 统计范围，取值含义见下文，数值由学科选择
+  reviewGapDays: int?        // 仅 metric=spaced_review_pass：间隔天数下限（≥1），由学科定义
 }
 ```
 
-- 同一 `(subject, knowledgePointId, level)` 首次满足规则时，数据平台发布一次 `MasteryChanged`，并以业务唯一键去重。
+- 同一 `(userId, subject, knowledgePointId, level)` 首次满足规则时，数据平台发布一次 `MasteryChanged`，并以业务唯一键去重。（业务键必须含 `userId`，见 #92 复核。）
 - `window` 的取值（#92 裁定）：
   - `all`：该知识点的全部答题。
   - `attempt`：按 `minCount` 条的滚动窗口，即最近 `minCount` 条作答。
 - **门槛由学科自定**（#1 裁定，中事）。`threshold`、`minCount`、`window` 是学科参数，存放于学科配置，不写死在共通代码或共通文档中。
 - 共通只提供判定机制：首次达到的语义、事件、去重。数据平台只执行各学科给出的判定结果，不内置数值。
 - 英语的 1★–3★ 数值（≥80%、≥5 题、间隔复习）是英语的起始参考，不是共通规则。物理与化学沿用英语起始值，各自学科内定义。
+
+### 9.1 指标 `spaced_review_pass`（间隔复习通过，共通 v1.1，2026-11-29）
+
+3★「间隔复习通过」无法用正确率表达，因此新增此指标（依据 #92 的 D1 决定，#23 给出定义）。
+
+- **间隔复习作答**：某次作答距同一 `(userId, subject, knowledgePointId)` 的上一次作答，相隔 ≥ `reviewGapDays` 个自然日。日期按服务端 UTC 计算（判定与时间戳全部在服务端，见 #92 裁定 C）。没有上一次作答的，不算间隔复习。
+- **通过**：一次间隔复习作答且答对，计为 1 次通过。
+- **满足规则**：通过次数 ≥ `minCount`。此时 `threshold` 不使用。
+- **`window`**：只支持 `all`。间隔判断依赖完整作答历史，不使用 `attempt` 滚动窗口；规则中写 `attempt` 时数据平台拒绝加载。
+- **数值由学科定义**：`reviewGapDays`、`minCount` 由学科配置。共通不写死任何天数或次数。
+- **数据需求（给数据平台）**：答题记录至少含 `userId`、`subject`、`knowledgePointId`、`correct`、`answeredAt`（UTC）。
+- **兼容**：`metric=accuracy` 的语义不变，v1 规则文件无需修改。`MasteryChanged` 的事件 schema 不变。
+- 3★ 的具体规则由各学科在自己的规则文件中给出，共通只定义指标的格式与判定含义。
