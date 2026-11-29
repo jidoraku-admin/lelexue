@@ -9,6 +9,9 @@ const double acceptancePassRate = 0.9;
 /// 每天最多验收次数（features §3「防止刷分」）。
 const int acceptanceDailyLimit = 2;
 
+/// 两次验收之间的最短间隔（features §3「给学生复习的时间」）。
+const Duration acceptanceMinInterval = Duration(hours: 2);
+
 class AcceptanceException implements Exception {
   const AcceptanceException(this.message);
   final String message;
@@ -116,7 +119,17 @@ class UnitAcceptance {
     );
   }
 
-  /// 今天还能否验收（每天最多 [acceptanceDailyLimit] 次）。
-  bool canAttempt({required int attemptsToday}) =>
-      attemptsToday < acceptanceDailyLimit;
+  /// 现在能否开始验收：每天最多 [acceptanceDailyLimit] 次，
+  /// 且距离上一次验收至少 [acceptanceMinInterval]（features §3）。
+  /// 未传 [lastAttemptAt] 时只检查当日次数。
+  bool canAttempt({
+    required int attemptsToday,
+    DateTime? lastAttemptAt,
+    DateTime? now,
+  }) {
+    if (attemptsToday >= acceptanceDailyLimit) return false;
+    if (lastAttemptAt == null) return true;
+    final current = now ?? DateTime.now();
+    return current.difference(lastAttemptAt) >= acceptanceMinInterval;
+  }
 }

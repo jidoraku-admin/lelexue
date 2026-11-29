@@ -110,4 +110,36 @@ void main() {
     expect(acceptance.canAttempt(attemptsToday: 1), isTrue);
     expect(acceptance.canAttempt(attemptsToday: 2), isFalse);
   });
+
+  test('两次验收之间至少间隔 2 小时', () {
+    final last = DateTime(2026, 11, 29, 10);
+    expect(
+      acceptance.canAttempt(
+        attemptsToday: 1,
+        lastAttemptAt: last,
+        now: last.add(const Duration(hours: 1, minutes: 59)),
+      ),
+      isFalse,
+    );
+    expect(
+      acceptance.canAttempt(
+        attemptsToday: 1,
+        lastAttemptAt: last,
+        now: last.add(const Duration(hours: 2)),
+      ),
+      isTrue,
+    );
+  });
+
+  test('间隔与每日上限同时生效', () {
+    final last = DateTime(2026, 11, 29, 10);
+    expect(
+      acceptance.canAttempt(
+        attemptsToday: 2,
+        lastAttemptAt: last,
+        now: last.add(const Duration(hours: 5)),
+      ),
+      isFalse,
+    );
+  });
 }
