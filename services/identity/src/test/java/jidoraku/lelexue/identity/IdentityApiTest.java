@@ -16,7 +16,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest
+@SpringBootTest(properties = "LELEXUE_SVC_KEY_MATH=test-service-key")
 @AutoConfigureMockMvc
 class IdentityApiTest {
 
@@ -36,11 +36,11 @@ class IdentityApiTest {
     private static RequestPostProcessor headers(String caller, String key) {
         return request -> {
             if (caller != null) {
-                request.addHeader("X-Service-Caller", caller);
-                request.addHeader("X-Service-Name", caller);
+                request.addHeader("X-Lelexue-Caller", caller);
+                request.addHeader("X-Lelexue-Service-Name", caller);
             }
             if (key != null) {
-                request.addHeader("X-Service-Key", key);
+                request.addHeader("X-Lelexue-Service-Key", key);
             }
             return request;
         };
