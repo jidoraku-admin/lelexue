@@ -16,6 +16,12 @@ dependencies:
     path: ../english
   lelexue_chemistry:
     path: ../chemistry
+  lelexue_math:
+    path: ../math
+  lelexue_chinese:
+    path: ../chinese
+  lelexue_physics:
+    path: ../physics
 
 dev_dependencies:
   flutter_test:
