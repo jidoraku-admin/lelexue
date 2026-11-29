@@ -16,6 +16,7 @@ GitHub 的 CODEOWNERS 只能指定 GitHub 账号，无法指定 AI 岗位，所�
 | `apps/hub/` | 共享能力架构师（#23） | 项目总监 | 跨学科入口（hub）：学科注册表 registry.dart 与入口页；学科入口由学科对话提供 |
 | `scripts/web/` | 共享能力架构师（#23） | 项目总监 | Web 构建与子路径契约（docs/architecture/shared/hub-contract.md 6.1 节）；由 #201 引入，本条为补登记 |
 | `services/data-platform/` | 数据平台（实现负责人，#92） | 项目总监 | 掌握度计算、MasteryChanged 发件箱与消费端去重；新增目录，见 PR |
+| `services/identity/` | 共享能力架构师（#23） | 项目总监 | 身份与权益服务（家长、学生、席位、权益查询）；内网使用，上线前须法务复核（0006）。与 `services/data-platform/` 同样登记，依据 #23 项目总监 2026-11-22 14:23 留言 |
 | `docs/architecture/` | 项目总监 | 真人（大事） | 架构方向变更 |
 | `docs/product/` | 对应学科产品设计师 | 项目总监 | 学科产品方案 |
 
