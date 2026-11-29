@@ -19,6 +19,12 @@ void main() {
     );
   });
 
+  test('五个学科均已登记入口（entry 非 null）', () {
+    for (final m in subjectRegistry) {
+      expect(m.entry, isNotNull, reason: '${m.displayName} 未登记入口');
+    }
+  });
+
   test('findSubject 按 wireName 查找，未知返回 null', () {
     expect(findSubject('english')?.displayName, '英语');
     expect(findSubject('biology'), isNull);
