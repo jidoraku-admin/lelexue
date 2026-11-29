@@ -74,14 +74,20 @@ class SpacedReviewEvaluatorTest {
     }
 
     @Test
-    void itemTypeFilterAppliesBeforeGapCheck() {
+    void gapUsesAllAttemptsButItemTypeDecidesPass() {
+        // gap 按同一知识点的全部作答计算（#23）；只有 apply 作答可计为通过
         List<AnswerAttempt> h = List.of(
                 new AnswerAttempt("a1", true, "apply", Instant.parse("2026-11-01T09:00:00Z")),
                 new AnswerAttempt("a2", true, "recognize", Instant.parse("2026-11-08T09:00:00Z")),
-                new AnswerAttempt("a3", true, "apply", Instant.parse("2026-11-09T09:00:00Z")));
+                new AnswerAttempt("a3", true, "apply", Instant.parse("2026-11-09T09:00:00Z")),
+                new AnswerAttempt("a4", true, "apply", Instant.parse("2026-11-16T09:00:00Z")));
         MasteryRule applyOnly = new MasteryRule("math", 3, "apply",
                 MasteryRule.Metric.SPACED_REVIEW_PASS, null, 1, WindowKind.ALL, 7);
-        // 只看 apply：a1 与 a3 相隔 8 天，a3 答对计 1 次
+        // a3 距上一次作答（a2，recognize）仅 1 天，不计；a4 距 a3 相隔 7 天且 apply 答对，计 1 次
+        assertEquals(1, MasteryEvaluator.spacedReviewPassCount(applyOnly, h));
         assertTrue(MasteryEvaluator.satisfied(applyOnly, h));
+        MasteryRule applyTwice = new MasteryRule("math", 3, "apply",
+                MasteryRule.Metric.SPACED_REVIEW_PASS, null, 2, WindowKind.ALL, 7);
+        assertFalse(MasteryEvaluator.satisfied(applyTwice, h));
     }
 }
