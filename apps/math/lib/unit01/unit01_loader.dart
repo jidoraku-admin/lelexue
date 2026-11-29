@@ -9,6 +9,10 @@ import 'unit01_page.dart';
 
 const String unit01AssetPath = 'assets/data/math-g3-unit01-items.json';
 
+/// hub 作为依赖引用数学包时，资源需按包路径读取（#191 预审修正）。
+const String unit01PackageAssetPath =
+    'packages/lelexue_math/$unit01AssetPath';
+
 class Unit01Loader extends StatefulWidget {
   const Unit01Loader({super.key, this.loadSource});
 

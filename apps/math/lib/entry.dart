@@ -1,6 +1,7 @@
 // hub 调用的数学入口（#3、#191；契约见 #23 / #141 第 2 节）。
 // 进入后可选第 1 单元「观察物体」，含 k001–k006 全部关卡。
 // 独立运行的 main.dart 保留，不受影响；hub 注册表由共通负责登记。
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
@@ -12,7 +13,12 @@ Widget buildSubjectEntry({
   required SubjectCode subject,
   required VoidCallback onExit,
 }) {
-  return MathEntry(userId: userId, onExit: onExit);
+  return MathEntry(
+    userId: userId,
+    onExit: onExit,
+    // hub 引用数学包时必须用包路径，否则第 1 单元读取失败（#191）。
+    loadUnit01Source: () => rootBundle.loadString(unit01PackageAssetPath),
+  );
 }
 
 class MathEntry extends StatelessWidget {
