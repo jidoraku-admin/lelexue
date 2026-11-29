@@ -5,7 +5,9 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
+import 'mastery/mastery_tracker.dart';
 import 'unit01/unit01_loader.dart';
+import 'xp/xp_ledger.dart';
 
 /// hub 调用的学科入口。只接收 [userId] 与 [subject]，返回时调用 [onExit]。
 Widget buildSubjectEntry({
@@ -21,7 +23,7 @@ Widget buildSubjectEntry({
   );
 }
 
-class MathEntry extends StatelessWidget {
+class MathEntry extends StatefulWidget {
   const MathEntry({
     super.key,
     required this.userId,
@@ -36,7 +38,20 @@ class MathEntry extends StatelessWidget {
   final Future<String> Function()? loadUnit01Source;
 
   @override
+  State<MathEntry> createState() => _MathEntryState();
+}
+
+class _MathEntryState extends State<MathEntry> {
+  // 经验与等级（#191）：仅本次会话内累计，持久化待数据平台接入。
+  final XpLedger _ledger = XpLedger();
+
+  void _onMasteryDrafts(List<MasteryDraft> drafts) {
+    setState(() => _ledger.award(drafts));
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final onExit = widget.onExit;
     return Scaffold(
       appBar: AppBar(
         title: const Text('乐乐学·数学'),
@@ -49,13 +64,21 @@ class MathEntry extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Text(
+            '等级 ${_ledger.level}｜经验 ${_ledger.xp}',
+            key: const Key('math-level'),
+          ),
+          const SizedBox(height: 12),
           ElevatedButton(
             key: const Key('math-unit01'),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => Scaffold(
                   appBar: AppBar(title: const Text('第 1 单元 观察物体')),
-                  body: Unit01Loader(loadSource: loadUnit01Source),
+                  body: Unit01Loader(
+                    loadSource: widget.loadUnit01Source,
+                    onMasteryDrafts: _onMasteryDrafts,
+                  ),
                 ),
               ),
             ),

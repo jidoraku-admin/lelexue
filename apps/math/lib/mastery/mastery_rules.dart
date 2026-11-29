@@ -3,7 +3,7 @@
 // 依据：#3 项目总监 2026-11-26 批次审核——1★ 门槛与英语、物理一致：
 // 正确率 ≥80% 且不少于 5 次作答。发布由数据平台按本声明执行（#92），
 // 数学只生成草稿，不生成 eventId，也不直接发布 MasteryChanged。
-// 经验发放（grantsExperience）属于 F7，F7 定稿前一律为 false。
+// 经验发放（grantsExperience）按总监定稿（#191，2026-11-29）：1★ 首次达到时给经验。
 
 class MasteryRuleDecl {
   const MasteryRuleDecl({
@@ -29,7 +29,7 @@ const MasteryRuleDecl mathLevel1Rule = MasteryRuleDecl(
   level: 1,
   minAccuracy: 0.8,
   minAttempts: 5,
-  grantsExperience: false,
+  grantsExperience: true,
 );
 
 /// 数学声明的全部规则（目前只有 1★）。

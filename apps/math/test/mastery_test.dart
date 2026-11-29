@@ -10,7 +10,7 @@ void main() {
     expect(mathLevel1Rule.level, 1);
     expect(mathLevel1Rule.minAccuracy, 0.8);
     expect(mathLevel1Rule.minAttempts, 5);
-    expect(mathLevel1Rule.grantsExperience, isFalse);
+    expect(mathLevel1Rule.grantsExperience, isTrue);
     expect(mathMasteryRules, [mathLevel1Rule]);
   });
 

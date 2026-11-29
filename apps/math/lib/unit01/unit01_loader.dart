@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'items_loader.dart';
 import 'judge.dart';
+import '../mastery/mastery_tracker.dart';
 import 'unit01_page.dart';
 
 const String unit01AssetPath = 'assets/data/math-g3-unit01-items.json';
@@ -14,10 +15,13 @@ const String unit01PackageAssetPath =
     'packages/lelexue_math/$unit01AssetPath';
 
 class Unit01Loader extends StatefulWidget {
-  const Unit01Loader({super.key, this.loadSource});
+  const Unit01Loader({super.key, this.loadSource, this.onMasteryDrafts});
 
   /// 读取数据全文；测试时可替换，默认读取 [unit01AssetPath]。
   final Future<String> Function()? loadSource;
+
+  /// 新达到 1★ 的掌握草稿，交给上层计算经验（#191）。
+  final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
 
   @override
   State<Unit01Loader> createState() => _Unit01LoaderState();
@@ -43,7 +47,7 @@ class _Unit01LoaderState extends State<Unit01Loader> {
         if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
         }
-        return Unit01Page(items: snapshot.data!);
+        return Unit01Page(items: snapshot.data!, onMasteryDrafts: widget.onMasteryDrafts);
       },
     );
   }
