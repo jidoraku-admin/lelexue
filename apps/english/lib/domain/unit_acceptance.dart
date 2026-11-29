@@ -3,8 +3,11 @@ import 'unit.dart';
 /// 单元验收卷（features §3）：验收卷从单元题库生成，覆盖单元内每个知识点，
 /// 且不与该学生做过的练习题重复；分数率 ≥ 90% 通过，否则进入补救。
 ///
-/// 数值（时限、题量）由真人确认，此处只接收调用方传入的参数，不写死。
+/// 通过门槛：分数率 90%（0002 与 #25 中事决定）。
 const double acceptancePassRate = 0.9;
+
+/// 每单元验收卷题量上限：不超过 20 题（#25 2026-11-26 中事决定）。
+const int acceptanceMaxQuestions = 20;
 
 /// 每天最多验收次数（features §3「防止刷分」）。
 const int acceptanceDailyLimit = 2;
@@ -17,16 +20,12 @@ class AcceptanceException implements Exception {
   String toString() => 'AcceptanceException: $message';
 }
 
+/// 验收卷不设时限（#25 2026-11-26 中事决定）。
 class AcceptancePaper {
-  const AcceptancePaper({
-    required this.unit,
-    required this.questions,
-    required this.timeLimitMinutes,
-  });
+  const AcceptancePaper({required this.unit, required this.questions});
 
   final String unit;
   final List<Question> questions;
-  final int timeLimitMinutes;
 
   int get total => questions.length;
 }
@@ -65,16 +64,21 @@ class UnitAcceptance {
   }
 
   /// 生成验收卷。每个知识点取一道未做过的题；某知识点没有可用题时抛出异常，
-  /// 不生成不完整的卷子（未覆盖的单元不允许发布）。
+  /// 不生成不完整的卷子（未覆盖的单元不允许发布）。题量超过 [acceptanceMaxQuestions]
+  /// 时抛出异常，需由单元题目设计调整知识点数量。
   AcceptancePaper generate({
     required Unit unit,
     required Set<String> practicedQuestionIds,
-    required int timeLimitMinutes,
   }) {
     final kps = knowledgePointIds(unit);
     if (kps.isEmpty) {
       throw AcceptanceException('${unit.code} 没有标注知识点的题目');
-  }
+    }
+    if (kps.length > acceptanceMaxQuestions) {
+      throw AcceptanceException(
+        '${unit.code} 的知识点 ${kps.length} 个，超过验收卷上限 $acceptanceMaxQuestions 题',
+      );
+    }
     final picked = <Question>[];
     for (final kp in kps) {
       final candidates = [
@@ -89,12 +93,8 @@ class UnitAcceptance {
         throw AcceptanceException('${unit.code} 的知识点 $kp 没有可用的未做过题目');
       }
       picked.add(candidates.first);
-  }
-    return AcceptancePaper(
-      unit: unit.code,
-      questions: picked,
-      timeLimitMinutes: timeLimitMinutes,
-    );
+    }
+    return AcceptancePaper(unit: unit.code, questions: picked);
   }
 
   /// 判分。[answers] 为题目 id → 学生所选选项下标；未作答视为错误。
@@ -108,7 +108,7 @@ class UnitAcceptance {
           !failed.contains(q.knowledgePointId)) {
         failed.add(q.knowledgePointId!);
       }
-  }
+    }
     return AcceptanceResult(
       correct: correct,
       total: paper.total,

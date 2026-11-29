@@ -49,29 +49,22 @@ void main() {
     final paper = acceptance.generate(
       unit: unit,
       practicedQuestionIds: const {},
-      timeLimitMinutes: 10,
     );
     expect(paper.questions.map((e) => e.knowledgePointId), ['k1', 'k2', 'k3']);
     expect(paper.total, 3);
-    expect(paper.timeLimitMinutes, 10);
   });
 
   test('不与学生做过的题目重复', () {
     final paper = acceptance.generate(
       unit: unit,
       practicedQuestionIds: const {'w1', 's1'},
-      timeLimitMinutes: 10,
     );
     expect(paper.questions.map((e) => e.id), ['w2', 's2', 's3']);
   });
 
   test('某知识点无可用题时拒绝生成不完整的卷子', () {
     expect(
-      () => acceptance.generate(
-        unit: unit,
-        practicedQuestionIds: const {'s3'},
-        timeLimitMinutes: 10,
-      ),
+      () => acceptance.generate(unit: unit, practicedQuestionIds: const {'s3'}),
       throwsA(isA<AcceptanceException>()),
     );
   });
@@ -80,14 +73,15 @@ void main() {
     final paper = AcceptancePaper(
       unit: 'u',
       questions: [for (var i = 0; i < 10; i++) q('x$i', 'k$i')],
-      timeLimitMinutes: 10,
     );
     final answers = {for (var i = 0; i < 9; i++) 'x$i': 0};
     final pass = acceptance.grade(paper, answers);
     expect(pass.correct, 9);
     expect(pass.passed, isTrue);
 
-    final fail = acceptance.grade(paper, {for (var i = 0; i < 8; i++) 'x$i': 0});
+    final fail = acceptance.grade(paper, {
+      for (var i = 0; i < 8; i++) 'x$i': 0,
+    });
     expect(fail.rate, 0.8);
     expect(fail.passed, isFalse);
     expect(fail.failedKnowledgePointIds, ['k8', 'k9']);
@@ -97,12 +91,19 @@ void main() {
     final paper = AcceptancePaper(
       unit: 'u',
       questions: [q('a', 'k1'), q('b', 'k1', answer: 1), q('c', 'k2')],
-      timeLimitMinutes: 5,
     );
     final result = acceptance.grade(paper, {'a': 1, 'b': 0});
     expect(result.correct, 0);
     expect(result.failedKnowledgePointIds, ['k1', 'k2']);
     expect(result.passed, isFalse);
+  });
+
+  test('题量超过 20 题时拒绝生成（#25 中事决定）', () {
+    final big = unitWith([for (var i = 0; i < 21; i++) q('b$i', 'kp$i')]);
+    expect(
+      () => acceptance.generate(unit: big, practicedQuestionIds: const {}),
+      throwsA(isA<AcceptanceException>()),
+    );
   });
 
   test('每天最多验收 2 次', () {
