@@ -1,0 +1,122 @@
+import 'unit.dart';
+
+/// 单元验收卷（features §3）：验收卷从单元题库生成，覆盖单元内每个知识点，
+/// 且不与该学生做过的练习题重复；分数率 ≥ 90% 通过，否则进入补救。
+///
+/// 数值（时限、题量）由真人确认，此处只接收调用方传入的参数，不写死。
+const double acceptancePassRate = 0.9;
+
+/// 每天最多验收次数（features §3「防止刷分」）。
+const int acceptanceDailyLimit = 2;
+
+class AcceptanceException implements Exception {
+  const AcceptanceException(this.message);
+  final String message;
+
+  @override
+  String toString() => 'AcceptanceException: $message';
+}
+
+class AcceptancePaper {
+  const AcceptancePaper({
+    required this.unit,
+    required this.questions,
+    required this.timeLimitMinutes,
+  });
+
+  final String unit;
+  final List<Question> questions;
+  final int timeLimitMinutes;
+
+  int get total => questions.length;
+}
+
+class AcceptanceResult {
+  const AcceptanceResult({
+    required this.correct,
+    required this.total,
+    required this.failedKnowledgePointIds,
+  });
+
+  final int correct;
+  final int total;
+
+  /// 失分的知识点（去重，按出现顺序），用于安排补救练习。
+  final List<String> failedKnowledgePointIds;
+
+  /// 分数率 = 得分 ÷ 满分；题目为空时视为 0。
+  double get rate => total == 0 ? 0 : correct / total;
+
+  bool get passed => total > 0 && correct * 10 >= total * 9;
+}
+
+class UnitAcceptance {
+  const UnitAcceptance();
+
+  /// 该单元所有有知识点标注的题目涉及的知识点（去重，按出现顺序）。
+  List<String> knowledgePointIds(Unit unit) {
+    final seen = <String>{};
+    return [
+      for (final l in unit.levels)
+        for (final q in l.questions)
+          if (q.knowledgePointId != null && seen.add(q.knowledgePointId!))
+            q.knowledgePointId!,
+    ];
+  }
+
+  /// 生成验收卷。每个知识点取一道未做过的题；某知识点没有可用题时抛出异常，
+  /// 不生成不完整的卷子（未覆盖的单元不允许发布）。
+  AcceptancePaper generate({
+    required Unit unit,
+    required Set<String> practicedQuestionIds,
+    required int timeLimitMinutes,
+  }) {
+    final kps = knowledgePointIds(unit);
+    if (kps.isEmpty) {
+      throw AcceptanceException('${unit.code} 没有标注知识点的题目');
+  }
+    final picked = <Question>[];
+    for (final kp in kps) {
+      final candidates = [
+        for (final l in unit.levels)
+          for (final q in l.questions)
+            if (q.knowledgePointId == kp &&
+                !practicedQuestionIds.contains(q.id) &&
+                !picked.any((p) => p.id == q.id))
+              q,
+      ];
+      if (candidates.isEmpty) {
+        throw AcceptanceException('${unit.code} 的知识点 $kp 没有可用的未做过题目');
+      }
+      picked.add(candidates.first);
+  }
+    return AcceptancePaper(
+      unit: unit.code,
+      questions: picked,
+      timeLimitMinutes: timeLimitMinutes,
+    );
+  }
+
+  /// 判分。[answers] 为题目 id → 学生所选选项下标；未作答视为错误。
+  AcceptanceResult grade(AcceptancePaper paper, Map<String, int> answers) {
+    var correct = 0;
+    final failed = <String>[];
+    for (final q in paper.questions) {
+      if (answers[q.id] == q.answer) {
+        correct++;
+      } else if (q.knowledgePointId != null &&
+          !failed.contains(q.knowledgePointId)) {
+        failed.add(q.knowledgePointId!);
+      }
+  }
+    return AcceptanceResult(
+      correct: correct,
+      total: paper.total,
+      failedKnowledgePointIds: failed,
+    );
+  }
+
+  /// 今天还能否验收（每天最多 [acceptanceDailyLimit] 次）。
+  bool canAttempt({required int attemptsToday}) =>
+      attemptsToday < acceptanceDailyLimit;
+}
