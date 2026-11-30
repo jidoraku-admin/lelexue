@@ -1,0 +1,84 @@
+name: 数据平台（MySQL 8 集成测试）
+
+# 由数据平台提交（#92 F3），需项目总监审核合并。
+# 使用 GitHub Actions 服务容器启动 MySQL 8（专用于 CI 的临时实例），测试通过 DP_TEST_MYSQL_URL 连接。
+# 每次运行前测试会清空并重新迁移 dp_test（见 MysqlTestDatabase），因此只能指向这个一次性实例。
+
+on:
+  pull_request:
+    paths:
+      - "services/data-platform/**"
+      - ".github/workflows/data-platform.yml"
+  push:
+    branches: [main]
+    paths:
+      - "services/data-platform/**"
+      - ".github/workflows/data-platform.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-platform-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: mvn test（MySQL 8.0）
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root-only-ephemeral
+          MYSQL_DATABASE: dp_test
+          MYSQL_USER: dp_ci
+          MYSQL_PASSWORD: ci-ephemeral-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci-root-only-ephemeral"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=30
+
+    env:
+      # allowPublicKeyRetrieval：MySQL 8 默认的 caching_sha2_password 在明文 TCP 上需要此项；仅用于本次运行的临时实例。
+      DP_TEST_MYSQL_URL: "jdbc:mysql://127.0.0.1:3306/dp_test?allowPublicKeyRetrieval=true&useSSL=false"
+      DP_TEST_MYSQL_USER: dp_ci
+      DP_TEST_MYSQL_PASSWORD: ci-ephemeral-password
+
+    defaults:
+      run:
+        working-directory: services/data-platform
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: services/data-platform/pom.xml
+
+      - name: 确认 MySQL 版本
+        run: |
+          mysql --version || true
+          mysql -h 127.0.0.1 -P 3306 -u dp_ci -pci-ephemeral-password -e "SELECT VERSION();" dp_test
+
+      - name: 运行测试
+        run: mvn -B test
+
+      - name: 上传 Surefire 报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-platform-surefire-reports
+          path: services/data-platform/target/surefire-reports/
+          if-no-files-found: ignore
