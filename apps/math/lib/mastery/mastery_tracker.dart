@@ -1,7 +1,7 @@
 // 数学掌握度草稿（学科适配层，#3 F5）。
 //
 // 记录每个知识点的作答结果；达到 1★ 规则时给出草稿，交数据平台发布。
-// 不生成 eventId、不计经验（经验只来自数据平台发布的掌握事件，见 F7）。
+// 不生成 eventId；经验由 xp/xp_ledger.dart 按草稿计算（#191）。
 import 'package:shared/core/core.dart';
 
 import '../unit01/judge.dart' show isValidKnowledgePointId;

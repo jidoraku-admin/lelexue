@@ -1,0 +1,46 @@
+// 数学经验与等级（#191，总监定稿 2026-11-29）。
+//
+// 经验只来自 1★ 掌握草稿（见 mastery/mastery_rules.dart）；
+// 同一 (知识点, 级别) 只给一次，防止重复刷等级。
+// 数值（每个掌握的经验、每级所需经验）为后台配置占位值，待调。
+import '../mastery/mastery_rules.dart';
+import '../mastery/mastery_tracker.dart';
+
+/// 占位配置：待后台配置接管，代码中不作为定稿数值。
+class XpConfig {
+  const XpConfig({this.xpPerMastery = 10, this.xpPerLevel = 50});
+
+  /// 每个新达到的掌握（知识点 × 级别）给予的经验。
+  final int xpPerMastery;
+
+  /// 每级所需经验（线性占位曲线）。
+  final int xpPerLevel;
+}
+
+class XpLedger {
+  XpLedger({this.config = const XpConfig()});
+
+  final XpConfig config;
+  final Set<String> _awarded = {};
+  int _xp = 0;
+
+  int get xp => _xp;
+
+  /// 等级从 1 开始。
+  int get level => 1 + _xp ~/ config.xpPerLevel;
+
+  /// 按草稿发放经验，返回本次新增的经验。
+  /// 规则未声明发放经验、或同一 (知识点, 级别) 已发放的草稿不计。
+  int award(List<MasteryDraft> drafts) {
+    var gained = 0;
+    for (final d in drafts) {
+      final grants = mathMasteryRules
+          .any((r) => r.level == d.level && r.grantsExperience);
+      if (!grants) continue;
+      if (!_awarded.add('${d.knowledgePointId}|${d.level}')) continue;
+      gained += config.xpPerMastery;
+    }
+    _xp += gained;
+    return gained;
+  }
+}
