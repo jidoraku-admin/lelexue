@@ -2,7 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:lelexue_chemistry/entry.dart' as chemistry;
+import 'package:lelexue_chinese/entry.dart' as chinese;
 import 'package:lelexue_english/entry.dart' as english;
+import 'package:lelexue_math/entry.dart' as math;
+import 'package:lelexue_physics/entry.dart' as physics;
 
 /// 学科入口签名（契约第 2 节）。学科在 P1/P2 中按此导出 buildSubjectEntry。
 typedef SubjectEntryBuilder = Widget Function({
@@ -34,9 +37,21 @@ const List<SubjectModule> subjectRegistry = [
     displayName: '英语',
     entry: english.buildSubjectEntry,
   ),
-  SubjectModule(code: SubjectCode.math, displayName: '数学'),
-  SubjectModule(code: SubjectCode.chinese, displayName: '语文'),
-  SubjectModule(code: SubjectCode.physics, displayName: '物理'),
+  SubjectModule(
+    code: SubjectCode.math,
+    displayName: '数学',
+    entry: math.buildSubjectEntry,
+  ),
+  SubjectModule(
+    code: SubjectCode.chinese,
+    displayName: '语文',
+    entry: chinese.buildSubjectEntry,
+  ),
+  SubjectModule(
+    code: SubjectCode.physics,
+    displayName: '物理',
+    entry: physics.buildSubjectEntry,
+  ),
   SubjectModule(
     code: SubjectCode.chemistry,
     displayName: '化学',
