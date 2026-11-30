@@ -116,3 +116,21 @@ MasteryRule {
 - **数据需求（给数据平台）**：答题记录至少含 `userId`、`subject`、`knowledgePointId`、`correct`、`answeredAt`（UTC）。
 - **兼容**：`metric=accuracy` 的语义不变，v1 规则文件无需修改。`MasteryChanged` 的事件 schema 不变。
 - 3★ 的具体规则由各学科在自己的规则文件中给出，共通只定义指标的格式与判定含义。
+
+### 9.2 规则文件字段对照（给数据平台 F5，共通 v1.1，2026-11-30）
+
+数据平台加载 `mastery-rules/<subject>.json` 时，按下表校验。未列出的字段一律拒绝。
+
+| 字段 | 类型 | `metric=accuracy` | `metric=spaced_review_pass` |
+| --- | --- | --- | --- |
+| `subject` | string | 必填，须与文件名一致 | 同左 |
+| `level` | int | 1、2、3 | 同左（3★ 仅此指标使用） |
+| `itemType` | string，可省略或 null | 可选 | 可选（只决定哪些作答可计为通过） |
+| `metric` | `accuracy` 或 `spaced_review_pass` | 必填 | 必填 |
+| `threshold` | number，0–1 | 必填 | 必须省略或 null |
+| `minCount` | int，≥ 1 | 必填，最少作答题数 | 必填，所需通过次数 |
+| `window` | `attempt` 或 `all` | 必填 | 必填，且只能为 `all` |
+| `reviewGapDays` | int，≥ 1 | 必须省略或 null | 必填 |
+
+- 同一学科、同一 `level` 的规则数量由数据平台的加载器约束（当前 PR #210 的规则为每个 level 一条），共通不另外定义。
+- 数值（`threshold`、`minCount`、`reviewGapDays`）全部由各学科 PR 维护；共通与数据平台只审核格式。
