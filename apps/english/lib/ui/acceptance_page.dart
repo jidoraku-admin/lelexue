@@ -5,12 +5,13 @@ import '../domain/knowledge_points.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
 import '../domain/unit_acceptance.dart';
+import 'remediation_page.dart';
 
 /// 单元验收页（features §3）：生成验收卷，逐题作答，判分后显示分数率与失分知识点。
 /// 每天最多 [acceptanceDailyLimit] 次，两次之间至少间隔 [acceptanceMinInterval]。
 /// 返回 true 表示验收记录已保存，地图需要刷新。
 ///
-/// 补救练习界面尚未接入：未通过时只展示失分知识点，补救流程属于下一步。
+/// 未通过时安排补救（[RemediationPage]），补救全部完成后才能再次验收。
 class AcceptancePage extends StatefulWidget {
   const AcceptancePage({
     super.key,
@@ -44,6 +45,11 @@ class _AcceptancePageState extends State<AcceptancePage> {
   @override
   void initState() {
     super.initState();
+    _prepare();
+  }
+
+  /// 判断能否开始；能开始时生成验收卷。补救完成后会再次调用。
+  void _prepare() {
     _blocked = _blockReason();
     if (_blocked == null) {
       try {
@@ -61,6 +67,9 @@ class _AcceptancePageState extends State<AcceptancePage> {
 
   /// 按 features §3 检查能否开始；返回不能开始的原因，能开始时返回 null。
   String? _blockReason() {
+    if (widget.progress.remediationPending) {
+      return '这次验收未通过，请先完成补救练习，再来挑战验收。';
+    }
     final now = widget.clock();
     final attempts = widget.progress.acceptanceAttempts;
     final today = attempts
@@ -71,6 +80,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
         : attempts.reduce((a, b) => a.isAfter(b) ? a : b);
     if (_gate.canAttempt(
       attemptsToday: today,
+      remediationPending: widget.progress.remediationPending,
       lastAttemptAt: last,
       now: now,
     )) {
@@ -96,11 +106,34 @@ class _AcceptancePageState extends State<AcceptancePage> {
     });
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     final paper = _paper!;
+    final result = _gate.grade(paper, _answers);
+    if (!result.passed) {
+      final ids = _gate.remediationQuestions(widget.unit, result).map((q) => q.id);
+      widget.progress.startAcceptanceRemediation(ids);
+      await widget.store.save(widget.progress);
+    }
+    if (!mounted) return;
     setState(() {
-      _result = _gate.grade(paper, _answers);
+      _result = result;
     });
+  }
+
+  Future<void> _openRemediation() async {
+    final done = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => RemediationPage(
+          unit: widget.unit,
+          progress: widget.progress,
+          store: widget.store,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (done == true) {
+      setState(_prepare);
+    }
   }
 
   String _kpName(String id) {
@@ -135,7 +168,20 @@ class _AcceptancePageState extends State<AcceptancePage> {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Text(_blocked!, textAlign: TextAlign.center),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(_blocked!, textAlign: TextAlign.center),
+              if (widget.progress.remediationPending) ...[
+                const SizedBox(height: 24),
+                FilledButton(
+                  key: const ValueKey<String>('acceptance-remediation'),
+                  onPressed: _openRemediation,
+                  child: const Text('开始补救'),
+                ),
+              ],
+            ],
+          ),
         ),
       );
     }
@@ -250,8 +296,15 @@ class _AcceptancePageState extends State<AcceptancePage> {
             Text('失分知识点', style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
             for (final id in failed) Text('· ${_kpName(id)}'),
-            const SizedBox(height: 8),
-            const Text('补救练习即将上线，目前可以先回到地图继续学习。'),
+            const SizedBox(height: 16),
+            if (widget.progress.remediationPending)
+              FilledButton(
+                key: const ValueKey<String>('acceptance-remediation'),
+                onPressed: _openRemediation,
+                child: const Text('开始补救'),
+              )
+            else
+              const Text('补救已完成。两次验收之间需要间隔 2 小时，稍后再来挑战。'),
           ],
           const SizedBox(height: 24),
           FilledButton(
