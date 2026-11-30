@@ -111,4 +111,60 @@ void main() {
     expect(acceptance.canAttempt(attemptsToday: 1), isTrue);
     expect(acceptance.canAttempt(attemptsToday: 2), isFalse);
   });
+
+  test('两次验收之间至少间隔 2 小时', () {
+    final last = DateTime(2026, 11, 29, 10);
+    expect(
+      acceptance.canAttempt(
+        attemptsToday: 1,
+        lastAttemptAt: last,
+        now: last.add(const Duration(hours: 1, minutes: 59)),
+      ),
+      isFalse,
+    );
+    expect(
+      acceptance.canAttempt(
+        attemptsToday: 1,
+        lastAttemptAt: last,
+        now: last.add(const Duration(hours: 2)),
+      ),
+      isTrue,
+    );
+  });
+
+  test('补救：失分知识点的题目按单元顺序列出，每题一次', () {
+    const result = AcceptanceResult(
+      correct: 0,
+      total: 3,
+      failedKnowledgePointIds: ['k2', 'k1'],
+    );
+    final ids = acceptance
+        .remediationQuestions(unit, result)
+        .map((e) => e.id)
+        .toList();
+    expect(ids, ['w1', 'w2', 's1', 's2']);
+  });
+
+  test('补救未完成时不可再次验收', () {
+    expect(
+      acceptance.canAttempt(attemptsToday: 1, remediationPending: true),
+      isFalse,
+    );
+    expect(
+      acceptance.canAttempt(attemptsToday: 1, remediationPending: false),
+      isTrue,
+    );
+  });
+
+  test('间隔与每日上限同时生效', () {
+    final last = DateTime(2026, 11, 29, 10);
+    expect(
+      acceptance.canAttempt(
+        attemptsToday: 2,
+        lastAttemptAt: last,
+        now: last.add(const Duration(hours: 5)),
+      ),
+      isFalse,
+    );
+  });
 }
