@@ -1,0 +1,265 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../data/progress_store.dart';
+import '../domain/knowledge_points.dart';
+import '../domain/progress.dart';
+import '../domain/unit.dart';
+import '../domain/unit_acceptance.dart';
+
+/// 单元验收页（features §3）：生成验收卷，逐题作答，判分后显示分数率与失分知识点。
+/// 每天最多 [acceptanceDailyLimit] 次，两次之间至少间隔 [acceptanceMinInterval]。
+/// 返回 true 表示验收记录已保存，地图需要刷新。
+///
+/// 补救练习界面尚未接入：未通过时只展示失分知识点，补救流程属于下一步。
+class AcceptancePage extends StatefulWidget {
+  const AcceptancePage({
+    super.key,
+    required this.unit,
+    required this.progress,
+    required this.store,
+    DateTime Function()? clock,
+  }) : clock = clock ?? DateTime.now;
+
+  final Unit unit;
+  final Progress progress;
+  final ProgressStore store;
+
+  /// 当前时间来源，测试可注入。
+  final DateTime Function() clock;
+
+  @override
+  State<AcceptancePage> createState() => _AcceptancePageState();
+}
+
+class _AcceptancePageState extends State<AcceptancePage> {
+  static const _gate = UnitAcceptance();
+
+  AcceptancePaper? _paper;
+  String? _blocked;
+  int _index = 0;
+  final Map<String, int> _answers = {};
+  AcceptanceResult? _result;
+  bool _saved = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _blocked = _blockReason();
+    if (_blocked == null) {
+      try {
+        _paper = _gate.generate(
+          unit: widget.unit,
+          practicedQuestionIds: {
+            for (final a in widget.progress.attempts) a.questionId,
+          },
+        );
+      } on AcceptanceException catch (e) {
+        _blocked = '暂时无法生成验收卷：${e.message}';
+      }
+    }
+  }
+
+  /// 按 features §3 检查能否开始；返回不能开始的原因，能开始时返回 null。
+  String? _blockReason() {
+    final now = widget.clock();
+    final attempts = widget.progress.acceptanceAttempts;
+    final today = attempts
+        .where((t) => _sameDay(t.toLocal(), now.toLocal()))
+        .length;
+    final last = attempts.isEmpty
+        ? null
+        : attempts.reduce((a, b) => a.isAfter(b) ? a : b);
+    if (_gate.canAttempt(
+      attemptsToday: today,
+      lastAttemptAt: last,
+      now: now,
+    )) {
+      return null;
+    }
+    if (today >= acceptanceDailyLimit) {
+      return '今天的验收次数已用完（每天最多 $acceptanceDailyLimit 次），明天再来。';
+    }
+    return '两次验收之间需要间隔 ${acceptanceMinInterval.inHours} 小时，先复习一会儿吧。';
+  }
+
+  static bool _sameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+
+  Future<void> _start() async {
+    widget.progress.recordAcceptance(widget.clock());
+    await widget.store.save(widget.progress);
+    setState(() {
+      _index = 0;
+      _answers.clear();
+      _result = null;
+      _saved = true;
+    });
+  }
+
+  void _submit() {
+    final paper = _paper!;
+    setState(() {
+      _result = _gate.grade(paper, _answers);
+    });
+  }
+
+  String _kpName(String id) {
+    for (final p in unit1KnowledgePoints) {
+      if (p.id == id) return p.name;
+    }
+    return id;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: true,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text('${widget.unit.code} 单元验收'),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => Navigator.of(context).pop(_saved),
+          ),
+        ),
+        body: _body(context),
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    if (_blocked != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(_blocked!, textAlign: TextAlign.center),
+        ),
+      );
+    }
+    if (!_saved) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('共 ${_paper!.total} 题，每题只做一次，没有时间限制。'),
+              const SizedBox(height: 8),
+              const Text('达到 90% 即通过验收。'),
+              const SizedBox(height: 24),
+              FilledButton(
+                key: const ValueKey<String>('acceptance-start'),
+                onPressed: _start,
+                child: const Text('开始验收'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    final result = _result;
+    return result == null ? _question(context) : _resultView(context, result);
+  }
+
+  Widget _question(BuildContext context) {
+    final paper = _paper!;
+    final q = paper.questions[_index];
+    final picked = _answers[q.id];
+    final isLast = _index == paper.total - 1;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          LinearProgressIndicator(value: (_index + 1) / paper.total),
+          const SizedBox(height: 8),
+          Text(
+            '第 ${_index + 1} / ${paper.total} 题',
+            textAlign: TextAlign.right,
+          ),
+          const SizedBox(height: 16),
+          Text(q.prompt, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 16),
+          for (var i = 0; i < q.options.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: OutlinedButton(
+                key: ValueKey<String>('acceptance-option-$i'),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: picked == i
+                      ? Theme.of(context).colorScheme.primaryContainer
+                      : null,
+                ),
+                onPressed: () => setState(() => _answers[q.id] = i),
+                child: Text(q.options[i]),
+              ),
+            ),
+          const SizedBox(height: 16),
+          FilledButton(
+            key: const ValueKey<String>('acceptance-next'),
+            onPressed: picked == null
+                ? null
+                : () {
+                    if (isLast) {
+                      _submit();
+                    } else {
+                      setState(() => _index++);
+                    }
+                  },
+            child: Text(isLast ? '提交验收' : '下一题'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _resultView(BuildContext context, AcceptanceResult result) {
+    final theme = Theme.of(context);
+    final percent = (result.rate * 100).round();
+    final failed = result.failedKnowledgePointIds;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Card(
+            color: result.passed ? Colors.green.shade50 : Colors.amber.shade50,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  Text(
+                    result.passed ? '通过验收！' : '未通过，需要补救',
+                    key: const ValueKey<String>('acceptance-verdict'),
+                    style: theme.textTheme.headlineSmall,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '得分 ${result.correct} / ${result.total}（$percent%）',
+                    key: const ValueKey<String>('acceptance-score'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (!result.passed && failed.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text('失分知识点', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            for (final id in failed) Text('· ${_kpName(id)}'),
+            const SizedBox(height: 8),
+            const Text('补救练习即将上线，目前可以先回到地图继续学习。'),
+          ],
+          const SizedBox(height: 24),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('返回地图'),
+          ),
+        ],
+      ),
+    );
+  }
+}
