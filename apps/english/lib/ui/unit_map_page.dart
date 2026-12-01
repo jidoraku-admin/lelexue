@@ -1,6 +1,7 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/acceptance_gate.dart';
 import '../domain/knowledge_points.dart';
 import '../domain/knowledge_status.dart';
 import '../domain/progress.dart';
@@ -9,6 +10,7 @@ import '../domain/unit.dart';
 import '../domain/unit_summary.dart';
 import '../data/unit_repository.dart';
 import '../data/progress_store.dart';
+import 'acceptance_page.dart';
 import 'level_page.dart';
 import 'game_hub_page.dart';
 import 'story_intro_page.dart';
@@ -98,6 +100,43 @@ class _UnitMapPageState extends State<UnitMapPage> {
   Future<void> _resetProgress() async {
     await store.reset();
     _reload();
+  }
+
+  /// 单元验收入口（features §3「解锁条件」）：单元内知识点全部 2★ 才可挑战。
+  /// 知识点口径与学情面板一致，目前只覆盖 Unit 1 的应用题知识点。
+  Widget _acceptanceEntry(Unit unit, Progress progress) {
+    final mastered = progress.mastered.toSet();
+    final unlocked = acceptanceUnlocked(
+      unitPoints: unit1KnowledgePoints,
+      mastered: mastered,
+    );
+    final remaining = pointsBelowTwoStars(
+      unitPoints: unit1KnowledgePoints,
+      mastered: mastered,
+    ).length;
+    return FilledButton.tonalIcon(
+      key: const ValueKey<String>('acceptance-entry'),
+      icon: const Icon(Icons.emoji_events),
+      label: Text(
+        unlocked ? '单元验收' : '单元验收（还差 $remaining 个知识点达到 2★）',
+      ),
+      onPressed: unlocked
+          ? () => _openAcceptance(unit, progress)
+          : null,
+    );
+  }
+
+  Future<void> _openAcceptance(Unit unit, Progress progress) async {
+    final changed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => AcceptancePage(
+          unit: unit,
+          progress: progress,
+          store: store,
+        ),
+      ),
+    );
+    if (changed == true) _reload();
   }
 
   @override
@@ -243,6 +282,11 @@ class _UnitMapPageState extends State<UnitMapPage> {
                       ? () => _open(unit, progress, path[i])
                       : null,
                 ),
+              // 单元验收位于全部关卡之后。
+              if (unit.code == 'Unit 1') ...[
+                const SizedBox(height: 8),
+                _acceptanceEntry(unit, progress),
+              ],
             ],
           );
         },

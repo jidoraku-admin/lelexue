@@ -53,8 +53,10 @@ class Progress {
     List<QuestionAttempt>? attempts,
     List<MasteryAchievement>? pendingAchievements,
     List<String>? mastered,
+    List<DateTime>? acceptanceAttempts,
     int? xp,
   }) : xp = xp ?? 0,
+       acceptanceAttempts = acceptanceAttempts ?? [],
        stars = stars ?? {},
        remediation = remediation ?? [],
        missed = missed ?? [],
@@ -76,6 +78,9 @@ class Progress {
 
   /// 已首次达到的掌握规则，键为 `knowledgePointId#level`。
   final List<String> mastered;
+
+  /// 单元验收的开始时间（按时间追加），供每日次数与两次间隔检查（features §3）。
+  final List<DateTime> acceptanceAttempts;
 
   /// 英语经验（本地，首次达到 2★ 时获得，见 xp.dart）。
   int xp;
@@ -202,6 +207,9 @@ class Progress {
     ];
   }
 
+  /// 记录一次单元验收开始。
+  void recordAcceptance(DateTime at) => acceptanceAttempts.add(at);
+
   /// 关卡是否可挑战：第一关总是可以；其余需要前一关通过。
   bool isUnlocked(List<Level> path, int position) {
     if (position == 0) return true;
@@ -218,6 +226,9 @@ class Progress {
     'missed': missed,
     'attempts': [for (final a in attempts) a.toJson()],
     'mastered': mastered,
+    'acceptanceAttempts': [
+      for (final t in acceptanceAttempts) t.toUtc().toIso8601String(),
+    ],
     'xp': xp,
     'pendingAchievements': [for (final m in pendingAchievements) m.toJson()],
   };
@@ -233,6 +244,10 @@ class Progress {
         QuestionAttempt.fromJson(a as Map<String, dynamic>),
     ],
     mastered: (json['mastered'] as List?)?.cast<String>(),
+    acceptanceAttempts: [
+      for (final t in (json['acceptanceAttempts'] as List?) ?? const [])
+        DateTime.parse(t as String),
+    ],
     xp: json['xp'] as int?,
     pendingAchievements: [
       for (final m in (json['pendingAchievements'] as List?) ?? const [])
