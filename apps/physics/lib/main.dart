@@ -187,6 +187,12 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
             : '未满足 1★ 规则（需正确率 ≥80% 且不少于 5 题）。'),
         const SizedBox(height: 8),
         Text('掌握度草稿（不含 eventId）：${level1.knowledgePointId} · 1★ · ${level1.correct}/${level1.attempts}'),
+        const SizedBox(height: 16),
+        if (Navigator.canPop(context))
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(ok),
+            child: const Text('返回观测区'),
+          ),
       ],
     );
   }
