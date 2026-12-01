@@ -124,7 +124,7 @@ MasteryRule {
 | 字段 | 类型 | `metric=accuracy` | `metric=spaced_review_pass` |
 | --- | --- | --- | --- |
 | `subject` | string | 必填，须与文件名一致 | 同左 |
-| `level` | int | 1、2、3 | 同左（3★ 仅此指标使用） |
+| `level` | int | 1、2 | 同左（3★ 仅此指标使用） |
 | `itemType` | string，可省略或 null | 可选 | 可选（只决定哪些作答可计为通过） |
 | `metric` | `accuracy` 或 `spaced_review_pass` | 必填 | 必填 |
 | `threshold` | number，0–1 | 必填 | 必须省略或 null |
@@ -134,3 +134,5 @@ MasteryRule {
 
 - 同一学科、同一 `level` 的规则数量由数据平台的加载器约束（当前 PR #210 的规则为每个 level 一条），共通不另外定义。
 - 数值（`threshold`、`minCount`、`reviewGapDays`）全部由各学科 PR 维护；共通与数据平台只审核格式。
+
+> 总监决定（2026-12-02）：§9.2 中 `accuracy` 一列的 `level` 仅允许 1、2；3★ 只使用 `spaced_review_pass`，与 §9.1 一致。依据 PR #248 的提问。
