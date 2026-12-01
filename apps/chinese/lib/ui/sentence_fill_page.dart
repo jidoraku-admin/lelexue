@@ -12,9 +12,13 @@ class SentenceFillPage extends StatefulWidget {
     super.key,
     required this.config,
     this.onExit,
+    this.title = '句中运用 · 选词填空',
   });
 
   final SentenceFillConfig config;
+
+  /// 页面标题，举一反三等复用时可换。
+  final String title;
 
   /// 由入口注入的返回动作；为空时只显示内容，不显示返回按钮。
   final VoidCallback? onExit;
@@ -55,7 +59,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('句中运用 · 选词填空'),
+        title: Text(widget.title),
         leading: widget.onExit == null
             ? null
             : IconButton(
