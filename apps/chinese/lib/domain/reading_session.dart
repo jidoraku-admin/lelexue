@@ -1,0 +1,93 @@
+// 语文第 1 单元：阅读选择题的数据与答题状态（§6B 第 4 步「分析内容主要意思」）。
+//
+// 纯学科内逻辑，不属于共通玩法框架。短文与题目为语文对话原创（0003）。
+
+/// 一道阅读选择题。
+class ReadingQuestion {
+  const ReadingQuestion({
+    required this.id,
+    required this.question,
+    required this.options,
+    required this.answerIndex,
+  });
+
+  final String id;
+  final String question;
+  final List<String> options;
+  final int answerIndex;
+}
+
+/// 一篇短文及其题目。解析自 chinese-unit1.json 的 stepD_reading。
+class ReadingData {
+  const ReadingData({required this.passage, required this.questions});
+
+  final String passage;
+  final List<ReadingQuestion> questions;
+
+  /// 字段缺失、类型不符或答案越界时抛出 FormatException。
+  factory ReadingData.fromJson(Map<String, dynamic> json) {
+    final passage = json['passage'];
+    if (passage is! String || passage.isEmpty) {
+      throw const FormatException('缺少字段 passage');
+    }
+    final raw = json['questions'];
+    if (raw is! List || raw.isEmpty) {
+      throw const FormatException('questions 必须是非空列表');
+    }
+    final questions = raw.map((e) {
+      final m = e as Map<String, dynamic>;
+      final id = m['id'];
+      final question = m['question'];
+      final options = m['options'];
+      final answerIndex = m['answerIndex'];
+      if (id is! String || question is! String) {
+        throw const FormatException('题目缺少 id 或 question');
+      }
+      if (options is! List || options.length < 2 || options.any((o) => o is! String)) {
+        throw FormatException('题目 $id 的选项不合法');
+      }
+      if (answerIndex is! int || answerIndex < 0 || answerIndex >= options.length) {
+        throw FormatException('题目 $id 的答案下标越界');
+      }
+      return ReadingQuestion(
+        id: id,
+        question: question,
+        options: options.cast<String>(),
+        answerIndex: answerIndex,
+      );
+    }).toList();
+    return ReadingData(passage: passage, questions: questions);
+  }
+}
+
+/// 单次作答的结果。
+enum ReadingOutcome { correct, wrong }
+
+/// 阅读选择题的答题状态：答错可立即重选，答对进入下一题。
+class ReadingSession {
+  ReadingSession(this.data);
+
+  final ReadingData data;
+  int _index = 0;
+
+  int get total => data.questions.length;
+
+  /// 已答对的题数。
+  int get solvedCount => _index;
+
+  bool get isComplete => _index >= total;
+
+  /// 当前题；全部答完后为 null。
+  ReadingQuestion? get current => isComplete ? null : data.questions[_index];
+
+  /// 选择第 [optionIndex] 个选项。全部答完后调用无效并返回 wrong。
+  ReadingOutcome pick(int optionIndex) {
+    final q = current;
+    if (q == null) return ReadingOutcome.wrong;
+    if (optionIndex == q.answerIndex) {
+      _index++;
+      return ReadingOutcome.correct;
+    }
+    return ReadingOutcome.wrong;
+  }
+}
