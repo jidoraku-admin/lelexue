@@ -1,17 +1,115 @@
 {
   "source": "docs/data/english-g3a-sentences.json（Unit 1 目标句型）",
-  "status": "英语第 1 单元知识点清单 v1。知识点按目标句型划分，共 6 个。编码格式为 <subject>.g<grade>.v<volume>.u<unit>.k<seq>（共通 #23 README 第 1.5 节）。level 1/2/3 对应 1★ 识别、2★ 应用、3★ 迁移。",
+  "status": "英语第 1–3 单元知识点清单。Unit 1 为 v1（#95）。Unit 2、Unit 3 为 v0 草稿（#190）：依据 apps/english/assets/data/unit2.json、unit3.json 的目标句型划分，共 7 个知识点；docs/source-texts 中尚无英语原文，待原文入库后核对，核对完成前 validation 保持 not_checked。编码格式为 <subject>.g<grade>.v<volume>.u<unit>.k<seq>。level 1/2/3 对应 1★ 识别、2★ 应用、3★ 迁移。",
   "subject": "english",
   "grade": 3,
   "volume": 1,
   "units": {
     "Unit 1": [
-      { "id": "english.g3.v1.u01.k001", "name": "问候时段", "pattern": "Good morning / afternoon / evening / night." },
-      { "id": "english.g3.v1.u01.k002", "name": "告别", "pattern": "Goodbye. / Bye." },
-      { "id": "english.g3.v1.u01.k003", "name": "打招呼", "pattern": "Hello. / Hi." },
-      { "id": "english.g3.v1.u01.k004", "name": "询问名字", "pattern": "What's your name?" },
-      { "id": "english.g3.v1.u01.k005", "name": "自我介绍", "pattern": "I'm ___." },
-      { "id": "english.g3.v1.u01.k006", "name": "互相介绍", "pattern": "Hi, ___. I'm ___." }
+      {
+        "id": "english.g3.v1.u01.k001",
+        "name": "问候时段",
+        "pattern": "Good morning / afternoon / evening / night."
+      },
+      {
+        "id": "english.g3.v1.u01.k002",
+        "name": "告别",
+        "pattern": "Goodbye. / Bye."
+      },
+      {
+        "id": "english.g3.v1.u01.k003",
+        "name": "打招呼",
+        "pattern": "Hello. / Hi."
+      },
+      {
+        "id": "english.g3.v1.u01.k004",
+        "name": "询问名字",
+        "pattern": "What's your name?"
+      },
+      {
+        "id": "english.g3.v1.u01.k005",
+        "name": "自我介绍",
+        "pattern": "I'm ___."
+      },
+      {
+        "id": "english.g3.v1.u01.k006",
+        "name": "互相介绍",
+        "pattern": "Hi, ___. I'm ___."
+      }
+    ],
+    "Unit 2": [
+      {
+        "id": "english.g3.v1.u02.k001",
+        "name": "说自己有物品",
+        "pattern": "I have a ___. / Me too."
+      },
+      {
+        "id": "english.g3.v1.u02.k002",
+        "name": "说找不到物品",
+        "pattern": "I can't find my ___."
+      },
+      {
+        "id": "english.g3.v1.u02.k003",
+        "name": "请求借用",
+        "pattern": "Can I use your ___?"
+      },
+      {
+        "id": "english.g3.v1.u02.k004",
+        "name": "同意与递送",
+        "pattern": "Sure, here you are. / Here you are."
+      },
+      {
+        "id": "english.g3.v1.u02.k005",
+        "name": "抱歉说没有",
+        "pattern": "Sorry, I don't have a ___."
+      },
+      {
+        "id": "english.g3.v1.u02.k006",
+        "name": "道谢与回应",
+        "pattern": "Thank you! / You're welcome!"
+      },
+      {
+        "id": "english.g3.v1.u02.k007",
+        "name": "夸赞物品",
+        "pattern": "It's nice!"
+      }
+    ],
+    "Unit 3": [
+      {
+        "id": "english.g3.v1.u03.k001",
+        "name": "问东西是什么",
+        "pattern": "What's this? / It's a ___."
+      },
+      {
+        "id": "english.g3.v1.u03.k002",
+        "name": "说东西是什么",
+        "pattern": "It's a ___."
+      },
+      {
+        "id": "english.g3.v1.u03.k003",
+        "name": "请求一起玩",
+        "pattern": "Can I play with your toy ___?"
+      },
+      {
+        "id": "english.g3.v1.u03.k004",
+        "name": "同意",
+        "pattern": "Sure, here you are."
+      },
+      {
+        "id": "english.g3.v1.u03.k005",
+        "name": "展示与夸赞",
+        "pattern": "Look! I have a ___! / It's so nice!"
+      },
+      {
+        "id": "english.g3.v1.u03.k006",
+        "name": "送礼与分享",
+        "pattern": "This is a gift for you. / Let's share ___."
+      },
+      {
+        "id": "english.g3.v1.u03.k007",
+        "name": "生日祝福",
+        "pattern": "Happy birthday!"
+      }
     ]
   }
 }

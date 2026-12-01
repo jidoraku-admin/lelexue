@@ -142,7 +142,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
   }
 
   String _kpName(String id) {
-    for (final p in unit1KnowledgePoints) {
+    for (final p in knowledgePointsFor(widget.unit.code)) {
       if (p.id == id) return p.name;
     }
     return id;

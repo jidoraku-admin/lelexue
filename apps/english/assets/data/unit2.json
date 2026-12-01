@@ -165,6 +165,7 @@
   "sentenceQuestions": [
     {
       "id": "s2-have",
+      "knowledgePointId": "english.g3.v1.u02.k001",
       "prompt": "同学说 I have a pencil. 你也有铅笔，应该说？",
       "options": [
         "Me too.",
@@ -177,6 +178,7 @@
     },
     {
       "id": "s2-use",
+      "knowledgePointId": "english.g3.v1.u02.k003",
       "prompt": "想借同学的橡皮，应该说？",
       "options": [
         "I can't find my eraser.",
@@ -189,6 +191,7 @@
     },
     {
       "id": "s2-find",
+      "knowledgePointId": "english.g3.v1.u02.k002",
       "prompt": "找不到自己的书包，应该说？",
       "options": [
         "Can I use your pen?",
@@ -201,6 +204,7 @@
     },
     {
       "id": "s2-sorry",
+      "knowledgePointId": "english.g3.v1.u02.k005",
       "prompt": "没有尺子，抱歉地说？",
       "options": [
         "Me too.",
@@ -213,6 +217,7 @@
     },
     {
       "id": "s2-here",
+      "knowledgePointId": "english.g3.v1.u02.k004",
       "prompt": "把铅笔递给同学，应该说？",
       "options": [
         "Here you are.",
@@ -225,6 +230,7 @@
     },
     {
       "id": "s2-thanks",
+      "knowledgePointId": "english.g3.v1.u02.k006",
       "prompt": "同学把橡皮借给你，你应该说？",
       "options": [
         "Good morning!",
@@ -239,6 +245,7 @@
   "useQuestions": [
     {
       "id": "u2-ruler",
+      "knowledgePointId": "english.g3.v1.u02.k003",
       "prompt": "小栗的书包里没有尺子，它想借你的尺子。它应该说？",
       "options": [
         "Sorry, I don't have a ruler.",
@@ -251,6 +258,7 @@
     },
     {
       "id": "u2-welcome",
+      "knowledgePointId": "english.g3.v1.u02.k006",
       "prompt": "你把尺子借给小栗，它说 Thank you! 你应该回答？",
       "options": [
         "Goodbye!",
@@ -263,6 +271,7 @@
     },
     {
       "id": "u2-nice",
+      "knowledgePointId": "english.g3.v1.u02.k007",
       "prompt": "小猪的铅笔盒很漂亮，你想夸它，应该说？",
       "options": [
         "It's nice!",
@@ -275,6 +284,7 @@
     },
     {
       "id": "u2-box",
+      "knowledgePointId": "english.g3.v1.u02.k005",
       "prompt": "小鸭找不到文具盒，问你有没有。你没有，应该说？",
       "options": [
         "Here you are.",
@@ -287,6 +297,7 @@
     },
     {
       "id": "u2-sure",
+      "knowledgePointId": "english.g3.v1.u02.k004",
       "prompt": "同学问 Can I use your eraser? 你同意，应该说？",
       "options": [
         "I can't find my eraser.",
