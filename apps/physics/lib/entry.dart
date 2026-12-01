@@ -3,6 +3,8 @@ import 'package:shared/core/core.dart';
 
 import 'main.dart' show FirstSlicePage;
 import 'p2_speed_page.dart';
+import 'p3_uniform_page.dart';
+import 'p4_frame_page.dart';
 
 /// hub 调用的学科入口（hub 契约第 2 节）。
 ///
@@ -48,6 +50,20 @@ class _PhysicsEntry extends StatelessWidget {
               MaterialPageRoute(builder: (_) => const P2SpeedPage()),
             ),
             child: const Text('P2 测量小车的平均速度'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const P3UniformPage()),
+            ),
+            child: const Text('P3 判断匀速与变速'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const P4FramePage()),
+            ),
+            child: const Text('P4 选择参照物'),
           ),
         ],
       ),
