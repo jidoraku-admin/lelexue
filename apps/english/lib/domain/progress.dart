@@ -54,9 +54,11 @@ class Progress {
     List<MasteryAchievement>? pendingAchievements,
     List<String>? mastered,
     List<DateTime>? acceptanceAttempts,
+    List<String>? acceptanceRemediation,
     int? xp,
   }) : xp = xp ?? 0,
        acceptanceAttempts = acceptanceAttempts ?? [],
+       acceptanceRemediation = acceptanceRemediation ?? [],
        stars = stars ?? {},
        remediation = remediation ?? [],
        missed = missed ?? [],
@@ -81,6 +83,9 @@ class Progress {
 
   /// 单元验收的开始时间（按时间追加），供每日次数与两次间隔检查（features §3）。
   final List<DateTime> acceptanceAttempts;
+
+  /// 验收未通过后安排的补救题目 id。非空时不可再次验收，直到补救全部完成（features §3）。
+  final List<String> acceptanceRemediation;
 
   /// 英语经验（本地，首次达到 2★ 时获得，见 xp.dart）。
   int xp;
@@ -210,6 +215,19 @@ class Progress {
   /// 记录一次单元验收开始。
   void recordAcceptance(DateTime at) => acceptanceAttempts.add(at);
 
+  /// 是否有未完成的验收补救。
+  bool get remediationPending => acceptanceRemediation.isNotEmpty;
+
+  /// 验收未通过时安排补救题目（覆盖之前的安排）。
+  void startAcceptanceRemediation(Iterable<String> ids) {
+    acceptanceRemediation
+      ..clear()
+      ..addAll(ids);
+  }
+
+  /// 补救全部完成后解除验收锁定。
+  void finishAcceptanceRemediation() => acceptanceRemediation.clear();
+
   /// 关卡是否可挑战：第一关总是可以；其余需要前一关通过。
   bool isUnlocked(List<Level> path, int position) {
     if (position == 0) return true;
@@ -229,6 +247,7 @@ class Progress {
     'acceptanceAttempts': [
       for (final t in acceptanceAttempts) t.toUtc().toIso8601String(),
     ],
+    'acceptanceRemediation': acceptanceRemediation,
     'xp': xp,
     'pendingAchievements': [for (final m in pendingAchievements) m.toJson()],
   };
@@ -248,6 +267,8 @@ class Progress {
       for (final t in (json['acceptanceAttempts'] as List?) ?? const [])
         DateTime.parse(t as String),
     ],
+    acceptanceRemediation: (json['acceptanceRemediation'] as List?)
+        ?.cast<String>(),
     xp: json['xp'] as int?,
     pendingAchievements: [
       for (final m in (json['pendingAchievements'] as List?) ?? const [])
