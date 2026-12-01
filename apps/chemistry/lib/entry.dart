@@ -7,6 +7,7 @@ import 'scoring/chemistry_scoring.dart';
 import 'slices/e1_collect_method/e1_page.dart';
 import 'slices/e2_h2o2_oxygen/e2_page.dart';
 import 'slices/e3_oxygen_test/e3_page.dart';
+import 'slices/e4_charcoal_iron/e4_page.dart';
 import 'slices/quiz_page.dart';
 
 /// hub 调用的学科入口（契约 #141 第 2 节）。
@@ -70,6 +71,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               MaterialPageRoute(builder: (_) => E3Page(scoring: _scoring)),
             ),
             child: const Text('E3 氧气的检验'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => E4Page(scoring: _scoring)),
+            ),
+            child: const Text('E4 木炭、铁丝在氧气中燃烧'),
           ),
           const SizedBox(height: 24),
           ElevatedButton(
