@@ -15,7 +15,7 @@ import 'level_page.dart';
 import 'game_hub_page.dart';
 import 'story_intro_page.dart';
 
-/// Unit 1 地图：按路径展示关卡，已通过、可挑战、未解锁三种状态。
+/// 单元地图：按路径展示关卡，已通过、可挑战、未解锁三种状态。
 class UnitMapPage extends StatefulWidget {
   const UnitMapPage({
     super.key,
@@ -65,16 +65,16 @@ class _UnitMapPageState extends State<UnitMapPage> {
     if (changed == true) _reload();
   }
 
-  void _showKnowledge(BuildContext context, Progress progress) {
+  void _showKnowledge(BuildContext context, Unit unit, Progress progress) {
     final statuses = knowledgeStatus(
-      points: unit1KnowledgePoints,
+      points: knowledgePointsFor(unit.code),
       attempts: progress.attempts,
       mastered: progress.mastered.toSet(),
     );
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('知识点学情（应用题）'),
+        title: Text('${unit.code} 知识点学情（应用题）'),
         content: SizedBox(
           width: 360,
           child: ListView(
@@ -116,15 +116,16 @@ class _UnitMapPageState extends State<UnitMapPage> {
   }
 
   /// 单元验收入口（features §3「解锁条件」）：单元内知识点全部 2★ 才可挑战。
-  /// 知识点口径与学情面板一致，目前只覆盖 Unit 1 的应用题知识点。
+  /// 知识点口径与学情面板一致，取本单元的知识点清单（见 knowledgePointsFor）。
   Widget _acceptanceEntry(Unit unit, Progress progress) {
     final mastered = progress.mastered.toSet();
+    final points = knowledgePointsFor(unit.code);
     final unlocked = acceptanceUnlocked(
-      unitPoints: unit1KnowledgePoints,
+      unitPoints: points,
       mastered: mastered,
     );
     final remaining = pointsBelowTwoStars(
-      unitPoints: unit1KnowledgePoints,
+      unitPoints: points,
       mastered: mastered,
     ).length;
     return FilledButton.tonalIcon(
@@ -178,7 +179,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
               tooltip: '知识点学情',
               icon: const Icon(Icons.insights),
               onPressed: s.hasData
-                  ? () => _showKnowledge(context, s.data!.progress)
+                  ? () => _showKnowledge(context, s.data!.unit, s.data!.progress)
                   : null,
             ),
           ),
@@ -294,7 +295,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
                       : null,
                 ),
               // 单元验收位于全部关卡之后。
-              if (unit.code == 'Unit 1') ...[
+              if (knowledgePointsFor(unit.code).isNotEmpty) ...[
                 const SizedBox(height: 8),
                 _acceptanceEntry(unit, progress),
               ],

@@ -149,6 +149,7 @@
   "sentenceQuestions": [
     {
       "id": "s3-what",
+      "knowledgePointId": "english.g3.v1.u03.k001",
       "prompt": "看到一个玩具，问它是什么，应该说？",
       "options": [
         "What's this?",
@@ -161,6 +162,7 @@
     },
     {
       "id": "s3-its-a",
+      "knowledgePointId": "english.g3.v1.u03.k002",
       "prompt": "别人问 What's this? 这是一只球，应该说？",
       "options": [
         "It's a ball.",
@@ -173,6 +175,7 @@
     },
     {
       "id": "s3-play",
+      "knowledgePointId": "english.g3.v1.u03.k003",
       "prompt": "想玩同学的玩偶，应该说？",
       "options": [
         "Can I play with your toy doll?",
@@ -185,6 +188,7 @@
     },
     {
       "id": "s3-sure",
+      "knowledgePointId": "english.g3.v1.u03.k004",
       "prompt": "同学问 Can I play with it? 你同意，应该说？",
       "options": [
         "Look! I have a kite!",
@@ -197,6 +201,7 @@
     },
     {
       "id": "s3-look",
+      "knowledgePointId": "english.g3.v1.u03.k005",
       "prompt": "给同学看你的风筝，应该说？",
       "options": [
         "What's this?",
@@ -209,6 +214,7 @@
     },
     {
       "id": "s3-nice",
+      "knowledgePointId": "english.g3.v1.u03.k005",
       "prompt": "同学的拼图很好看，你夸它，应该说？",
       "options": [
         "Can I play with it?",
@@ -223,6 +229,7 @@
   "useQuestions": [
     {
       "id": "u3-gift",
+      "knowledgePointId": "english.g3.v1.u03.k006",
       "prompt": "小老鼠要送礼物给朋友，应该说？",
       "options": [
         "This is a gift for you.",
@@ -235,6 +242,7 @@
     },
     {
       "id": "u3-share",
+      "knowledgePointId": "english.g3.v1.u03.k006",
       "prompt": "小牛有一个玩具球，想和朋友分享它。它应该说？",
       "options": [
         "It's so cute.",
@@ -247,6 +255,7 @@
     },
     {
       "id": "u3-cat",
+      "knowledgePointId": "english.g3.v1.u03.k001",
       "prompt": "小鸡看到一只小猫玩偶，问朋友这是什么。应该说？",
       "options": [
         "It's a doll.",
@@ -259,6 +268,7 @@
     },
     {
       "id": "u3-bike",
+      "knowledgePointId": "english.g3.v1.u03.k003",
       "prompt": "小老鼠想骑自行车，问朋友能不能一起玩。它应该说？",
       "options": [
         "Can I play with your bike?",
@@ -271,6 +281,7 @@
     },
     {
       "id": "u3-birthday",
+      "knowledgePointId": "english.g3.v1.u03.k007",
       "prompt": "今天是小牛的生日，你要祝它生日快乐。应该说？",
       "options": [
         "Happy birthday!",
