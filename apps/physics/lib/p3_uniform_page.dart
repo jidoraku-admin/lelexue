@@ -102,6 +102,13 @@ class _P3UniformPageState extends State<P3UniformPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text('本关结束：答对 $correct / ${_results.length}'),
+        const SizedBox(height: 12),
+        // 从观测区进入时才有返回值；独立运行时不显示。
+        if (Navigator.canPop(context))
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('完成本关'),
+          ),
       ],
     );
   }
