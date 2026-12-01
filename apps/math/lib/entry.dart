@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 import 'mastery/mastery_tracker.dart';
+import 'unlock/island_entry_page.dart';
+import 'unlock/island_unlock.dart';
 import 'unit01/unit01_loader.dart';
 import 'xp/xp_ledger.dart';
 
@@ -45,8 +47,29 @@ class _MathEntryState extends State<MathEntry> {
   // 经验与等级（#191）：仅本次会话内累计，持久化待数据平台接入。
   final XpLedger _ledger = XpLedger();
 
+  // 岛屿解锁门槛（占位，见 unlock/island_unlock.dart）。
+  static const _unlocks = IslandUnlockTable();
+
   void _onMasteryDrafts(List<MasteryDraft> drafts) {
+    final before = _unlocks.unlockedAt(_ledger.level);
     setState(() => _ledger.award(drafts));
+    // 等级只增不减，新开放的岛只提示一次。
+    final opened = _unlocks
+        .unlockedAt(_ledger.level)
+        .difference(before)
+        .where((n) => n != 1);
+    if (opened.isNotEmpty) {
+      final names = mathIslands
+          .where((i) => opened.contains(i.number))
+          .map((i) => '第 ${i.number} 岛 ${i.name}')
+          .join('、');
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          key: const Key('island-opened-toast'),
+          content: Text('新岛屿已开放：$names'),
+        ),
+      );
+    }
   }
 
   @override
@@ -83,6 +106,24 @@ class _MathEntryState extends State<MathEntry> {
               ),
             ),
             child: const Text('第 1 单元 观察物体（6 关）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            key: const Key('math-island-2'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => IslandEntryPage(
+                  island: mathIslands.firstWhere((i) => i.number == 2),
+                  level: _ledger.level,
+                  table: _unlocks,
+                ),
+              ),
+            ),
+            child: Text(
+              _unlocks.isUnlocked(2, _ledger.level)
+                  ? '第 2 岛 混合运算'
+                  : '第 2 岛 混合运算（升到 ${_unlocks.levelFor(2)} 级开放）',
+            ),
           ),
         ],
       ),
