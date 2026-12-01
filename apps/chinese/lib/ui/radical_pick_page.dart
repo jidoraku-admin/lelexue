@@ -1,0 +1,127 @@
+// §6B「字义与词义」第 1 步：偏旁选字界面。
+//
+// 上方显示偏旁，下方列出候选字，点选带该偏旁的字。
+// 选对则进入下一题；选错提示后可立即重选。全部答完后显示完成与重玩。
+
+import 'package:material_ui/material_ui.dart';
+
+import '../domain/radical_pick_session.dart';
+
+class RadicalPickPage extends StatefulWidget {
+  const RadicalPickPage({
+    super.key,
+    required this.config,
+    this.onExit,
+  });
+
+  final RadicalPickConfig config;
+
+  /// 由入口注入的返回动作；为空时只显示内容，不显示返回按钮。
+  final VoidCallback? onExit;
+
+  @override
+  State<RadicalPickPage> createState() => _RadicalPickPageState();
+}
+
+class _RadicalPickPageState extends State<RadicalPickPage> {
+  static const _hintIdle = '看偏旁，点选带这个偏旁的字';
+
+  late RadicalPickSession _session = _newSession();
+  String _feedback = _hintIdle;
+
+  RadicalPickSession _newSession() => RadicalPickSession(widget.config);
+
+  void _pick(int index) {
+    setState(() {
+      switch (_session.pick(index)) {
+        case RadicalOutcome.correct:
+          _feedback = _session.isComplete ? '全部答完！' : '对了！';
+        case RadicalOutcome.wrong:
+          _feedback = '再看看，这个字的偏旁不一样';
+      }
+    });
+  }
+
+  void _restart() {
+    setState(() {
+      _session = _newSession();
+      _feedback = _hintIdle;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final q = _session.current;
+    final scheme = Theme.of(context).colorScheme;
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('字义与词义 · 偏旁选字'),
+        leading: widget.onExit == null
+            ? null
+            : IconButton(
+                icon: const Icon(Icons.arrow_back),
+                tooltip: '返回',
+                onPressed: widget.onExit,
+              ),
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              Text(
+                '已完成 ${_session.solvedCount} / ${_session.total}',
+                key: const ValueKey('progress'),
+              ),
+              const SizedBox(height: 4),
+              Text(_feedback, key: const ValueKey('feedback')),
+              const SizedBox(height: 24),
+              if (q != null) ...[
+                Text(
+                  q.radical,
+                  key: const ValueKey('radical'),
+                  style: const TextStyle(fontSize: 48),
+                ),
+                const SizedBox(height: 24),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    for (var i = 0; i < q.options.length; i++)
+                      Material(
+                        color: scheme.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(12),
+                        child: InkWell(
+                          key: ValueKey('option-${q.options[i].id}'),
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () => _pick(i),
+                          child: SizedBox(
+                            width: 88,
+                            height: 88,
+                            child: Center(
+                              child: Text(
+                                q.options[i].prompt,
+                                style: const TextStyle(fontSize: 36),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+              const Spacer(),
+              if (_session.isComplete)
+                FilledButton(
+                  key: const ValueKey('restart'),
+                  onPressed: _restart,
+                  child: const Text('再玩一次'),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

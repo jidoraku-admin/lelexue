@@ -5,12 +5,14 @@ import 'package:shared/game_kit/game_kit.dart';
 
 import 'data/unit1_loader.dart';
 import 'domain/chinese_unit1_adapter.dart';
+import 'domain/radical_pick_adapter.dart';
 import 'ui/match_page.dart';
+import 'ui/radical_pick_page.dart';
 
 /// hub 调用的语文入口（契约 #141 第 2 节）。
 ///
 /// 只接收 [userId] 与 [subject]，返回时调用 [onExit]，由 hub 回到入口页。
-/// 当前只开放 §6B 第一步「字义与词义」的字音配对；[userId] 留待计分接入。
+/// 当前开放 §6B 第一步「字义与词义」的字音配对与偏旁选字；[userId] 留待计分接入。
 /// [loader] 与 [onAnswer] 仅供测试注入。
 Widget buildSubjectEntry({
   required UserId userId,
@@ -87,6 +89,18 @@ class _ChineseEntryState extends State<ChineseEntry> {
                     ),
                   ),
                   child: const Text('第一步 字义与词义：字音配对'),
+                ),
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  key: const ValueKey('step-radical'),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => RadicalPickPage(
+                        config: buildRadicalPickConfig(data, widget.onAnswer),
+                      ),
+                    ),
+                  ),
+                  child: const Text('第一步 字义与词义：偏旁选字'),
                 ),
               ],
             );
