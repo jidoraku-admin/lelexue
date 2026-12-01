@@ -89,6 +89,14 @@ class _P4FramePageState extends State<P4FramePage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text('本关结束：答对 $correct / ${_results.length}'),
+        if (Navigator.of(context).canPop()) ...[
+          const SizedBox(height: 16),
+          FilledButton(
+            key: const Key('p4-finish'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('完成本关'),
+          ),
+        ],
       ],
     );
   }

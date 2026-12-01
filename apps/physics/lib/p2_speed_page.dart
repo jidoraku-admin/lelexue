@@ -117,6 +117,14 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text('本关结束：答对 $correct / ${_results.length}'),
+        if (Navigator.of(context).canPop()) ...[
+          const SizedBox(height: 16),
+          FilledButton(
+            key: const Key('p2-finish'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('完成本关'),
+          ),
+        ],
       ],
     );
   }
