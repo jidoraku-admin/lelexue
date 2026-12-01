@@ -6,6 +6,7 @@ import 'question.dart';
 /// E2 对应 chemistry.g9.v1.u02.k002（过氧化氢制氧，二氧化锰作催化剂）。
 ///   第一版为学科内「选择条件、预测现象、看真实结果」，框架第二批上线后改为拖拽组装（#197）。
 /// E3 对应 chemistry.g9.v1.u02.k003（氧气检验，现象预测）
+/// E4 对应 chemistry.g9.v1.u02.k004（木炭、铁丝在氧气中燃烧，现象预测；设计稿第 4 节「后续切片」）
 final List<Question> e1Questions = [
   Question(
     id: 'e1-q1',
@@ -105,5 +106,65 @@ final List<Question> e3Questions = [
     options: ['燃烧更旺', '木条继续燃烧但不如在氧气中剧烈', '立刻变成蓝色火焰'],
     answerIndex: 1,
     explanation: '空气中氧气含量约21%，木条能继续燃烧，但不如在纯氧中剧烈。',
+  ),
+];
+
+/// E4 每一步都显示的安全提示（设计稿第 3 节：铁丝燃烧时瓶底放少量水或细沙；不直视强光）。
+const String e4SafetyNotice = '铁丝燃烧时瓶底放少量水或细沙，不直视强光';
+
+final List<Question> e4Questions = [
+  Question(
+    id: 'e4-q1',
+    knowledgePointId: 'chemistry.g9.v1.u02.k004',
+    level: 1,
+    prompt: '预测：把红热的木炭伸入盛有氧气的集气瓶中，会看到什么现象？',
+    options: ['发出白光，放出热量', '发出蓝紫色火焰', '产生大量白烟'],
+    answerIndex: 0,
+    explanation: '木炭在氧气中剧烈燃烧，发出白光，放出热量。',
+  ),
+  Question(
+    id: 'e4-q2',
+    knowledgePointId: 'chemistry.g9.v1.u02.k004',
+    level: 1,
+    prompt: '预测：细铁丝在氧气中剧烈燃烧，火星四射，生成的是什么颜色的固体？',
+    options: ['黑色固体', '白色固体', '蓝色固体'],
+    answerIndex: 0,
+    explanation: '铁丝在氧气中燃烧生成黑色的四氧化三铁。',
+  ),
+  Question(
+    id: 'e4-q3',
+    knowledgePointId: 'chemistry.g9.v1.u02.k004',
+    level: 1,
+    prompt: '预测：做铁丝在氧气中燃烧的实验时，集气瓶底为什么要放少量水或细沙？',
+    options: ['防止高温熔融物溅落，使瓶底炸裂', '吸收反应生成的氧气', '使铁丝更容易点燃'],
+    answerIndex: 0,
+    explanation: '铁丝燃烧时生成的高温熔融物会溅落，直接落在瓶底可能使瓶底炸裂，所以要先在瓶底放少量水或细沙。',
+  ),
+  Question(
+    id: 'e4-q4',
+    knowledgePointId: 'chemistry.g9.v1.u02.k004',
+    level: 1,
+    prompt: '预测：把细铁丝放在空气中加热，会出现什么现象？',
+    options: ['与在氧气中一样剧烈燃烧', '不能燃烧，只会发红变热', '发出耀眼的白光'],
+    answerIndex: 1,
+    explanation: '空气中氧气含量约21%，细铁丝不能在空气中燃烧，只会发红变热。',
+  ),
+  Question(
+    id: 'e4-q5',
+    knowledgePointId: 'chemistry.g9.v1.u02.k004',
+    level: 1,
+    prompt: '预测：木炭在氧气中燃烧后，向集气瓶中加入澄清石灰水并振荡，会看到什么现象？',
+    options: ['石灰水变浑浊', '石灰水变成红色', '石灰水没有变化'],
+    answerIndex: 0,
+    explanation: '木炭燃烧生成的二氧化碳能使澄清石灰水变浑浊，这是检验二氧化碳的方法。',
+  ),
+  Question(
+    id: 'e4-q6',
+    knowledgePointId: 'chemistry.g9.v1.u02.k004',
+    level: 1,
+    prompt: '预测：木炭在氧气中燃烧与在空气中燃烧相比，现象有什么不同？',
+    options: ['在氧气中燃烧更剧烈，发出白光', '在空气中发出白光，在氧气中不发光', '两者现象完全相同'],
+    answerIndex: 0,
+    explanation: '氧气浓度高于空气，木炭在氧气中燃烧更剧烈，并发出白光。',
   ),
 ];
