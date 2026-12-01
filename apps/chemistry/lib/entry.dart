@@ -3,6 +3,7 @@ import 'package:shared/core/core.dart';
 
 import 'config.dart';
 import 'content/chemistry_unit1_content.dart';
+import 'content/chemistry_unit1_level2_content.dart';
 import 'scoring/chemistry_scoring.dart';
 import 'slices/e1_collect_method/e1_page.dart';
 import 'slices/e2_h2o2_oxygen/e2_page.dart';
@@ -96,6 +97,32 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               ),
             ),
             child: const Text('U1 仪器与基本操作'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => QuizPage(
+                  title: 'U1 应用 物理变化与化学变化',
+                  questions: u1aLevel2Questions,
+                  scoring: _scoring,
+                ),
+              ),
+            ),
+            child: const Text('U1 应用 物理变化与化学变化（2★）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => QuizPage(
+                  title: 'U1 应用 仪器与基本操作',
+                  questions: u1bLevel2Questions,
+                  scoring: _scoring,
+                ),
+              ),
+            ),
+            child: const Text('U1 应用 仪器与基本操作（2★）'),
           ),
         ],
       ),
