@@ -17,10 +17,17 @@ import 'story_intro_page.dart';
 
 /// Unit 1 地图：按路径展示关卡，已通过、可挑战、未解锁三种状态。
 class UnitMapPage extends StatefulWidget {
-  const UnitMapPage({super.key, required this.assetPath});
+  const UnitMapPage({
+    super.key,
+    required this.assetPath,
+    this.firstLevelLocked = false,
+  });
 
   /// 单元数据文件路径，例如 assets/data/unit1.json。
   final String assetPath;
+
+  /// 首关是否因上一单元未通过验收而锁定（#25 2026-12-01 中事决定 A）。
+  final bool firstLevelLocked;
 
   @override
   State<UnitMapPage> createState() => _UnitMapPageState();
@@ -97,6 +104,12 @@ class _UnitMapPageState extends State<UnitMapPage> {
     );
   }
 
+  /// 首关受上一单元验收门槛约束；其余关卡沿用星级解锁规则。
+  bool _unlockedAt(List<Level> path, int i, Progress progress) {
+    if (i == 0 && widget.firstLevelLocked) return false;
+    return progress.isUnlocked(path, i);
+  }
+
   Future<void> _resetProgress() async {
     await store.reset();
     _reload();
@@ -117,23 +130,16 @@ class _UnitMapPageState extends State<UnitMapPage> {
     return FilledButton.tonalIcon(
       key: const ValueKey<String>('acceptance-entry'),
       icon: const Icon(Icons.emoji_events),
-      label: Text(
-        unlocked ? '单元验收' : '单元验收（还差 $remaining 个知识点达到 2★）',
-      ),
-      onPressed: unlocked
-          ? () => _openAcceptance(unit, progress)
-          : null,
+      label: Text(unlocked ? '单元验收' : '单元验收（还差 $remaining 个知识点达到 2★）'),
+      onPressed: unlocked ? () => _openAcceptance(unit, progress) : null,
     );
   }
 
   Future<void> _openAcceptance(Unit unit, Progress progress) async {
     final changed = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
-        builder: (_) => AcceptancePage(
-          unit: unit,
-          progress: progress,
-          store: store,
-        ),
+        builder: (_) =>
+            AcceptancePage(unit: unit, progress: progress, store: store),
       ),
     );
     if (changed == true) _reload();
@@ -273,12 +279,17 @@ class _UnitMapPageState extends State<UnitMapPage> {
                 ],
               ),
               const SizedBox(height: 8),
+              if (widget.firstLevelLocked)
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 8),
+                  child: Text('完成上一单元的单元验收（90% 通过）后解锁本单元。'),
+                ),
               for (var i = 0; i < path.length; i++)
                 _LevelTile(
                   level: path[i],
                   stars: progress.stars[path[i].id] ?? 0,
-                  unlocked: progress.isUnlocked(path, i),
-                  onTap: progress.isUnlocked(path, i)
+                  unlocked: _unlockedAt(path, i, progress),
+                  onTap: _unlockedAt(path, i, progress)
                       ? () => _open(unit, progress, path[i])
                       : null,
                 ),

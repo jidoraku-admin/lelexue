@@ -110,8 +110,13 @@ class _AcceptancePageState extends State<AcceptancePage> {
     final paper = _paper!;
     final result = _gate.grade(paper, _answers);
     if (!result.passed) {
-      final ids = _gate.remediationQuestions(widget.unit, result).map((q) => q.id);
+      final ids = _gate
+          .remediationQuestions(widget.unit, result)
+          .map((q) => q.id);
       widget.progress.startAcceptanceRemediation(ids);
+      await widget.store.save(widget.progress);
+    } else {
+      widget.progress.markAcceptancePassed();
       await widget.store.save(widget.progress);
     }
     if (!mounted) return;

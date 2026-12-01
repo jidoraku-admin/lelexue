@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/progress_store.dart';
 import '../data/unit_index.dart';
 import 'unit_map_page.dart';
 
@@ -14,6 +15,18 @@ class UnitListPage extends StatefulWidget {
 class _UnitListPageState extends State<UnitListPage> {
   // 只加载一次：放在 State 里，避免每次重建都重新读取索引。
   late final Future<List<UnitIndexEntry>> _units = const UnitIndex().load();
+
+  // 每个单元首关的锁定状态，按索引位置缓存。
+  final Map<int, Future<bool>> _locks = {};
+
+  /// 第一个单元不锁定；之后每个单元的首关，需要上一单元通过验收（#25 2026-12-01 中事决定 A）。
+  Future<bool> _firstLevelLocked(List<UnitIndexEntry> units, int index) {
+    if (index == 0) return Future.value(false);
+    return _locks.putIfAbsent(index, () async {
+      final prev = await ProgressStore(unitCode: units[index - 1].code).load();
+      return !prev.acceptancePassed;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,21 +45,52 @@ class _UnitListPageState extends State<UnitListPage> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              for (final u in units)
-                Card(
-                  child: ListTile(
-                    leading: const CircleAvatar(child: Icon(Icons.menu_book)),
-                    title: Text('${u.code} ${u.title}'),
-                    subtitle: Text(u.isValidated ? '已核对' : '词表待核对（仅内部试玩）'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => UnitMapPage(assetPath: u.assetPath),
-                      ),
-                    ),
-                  ),
+              for (var i = 0; i < units.length; i++)
+                _UnitTile(
+                  entry: units[i],
+                  // 进度读取完成前，非首单元按锁定处理，避免误入。
+                  locked: _firstLevelLocked(units, i),
                 ),
             ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _UnitTile extends StatelessWidget {
+  const _UnitTile({required this.entry, required this.locked});
+
+  final UnitIndexEntry entry;
+  final Future<bool> locked;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: FutureBuilder<bool>(
+        future: locked,
+        builder: (context, snapshot) {
+          final firstLevelLocked = snapshot.data ?? false;
+          final String subtitle;
+          if (firstLevelLocked) {
+            subtitle = '上一单元验收通过后解锁';
+          } else {
+            subtitle = entry.isValidated ? '已核对' : '词表待核对（仅内部试玩）';
+          }
+          return ListTile(
+            leading: const CircleAvatar(child: Icon(Icons.menu_book)),
+            title: Text('${entry.code} ${entry.title}'),
+            subtitle: Text(subtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => UnitMapPage(
+                  assetPath: entry.assetPath,
+                  firstLevelLocked: firstLevelLocked,
+                ),
+              ),
+            ),
           );
         },
       ),
