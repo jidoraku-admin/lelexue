@@ -6,14 +6,16 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'data/unit1_loader.dart';
 import 'domain/chinese_unit1_adapter.dart';
 import 'domain/radical_pick_adapter.dart';
+import 'domain/sentence_fill_adapter.dart';
 import 'ui/match_page.dart';
 import 'ui/radical_pick_page.dart';
 import 'ui/reading_page.dart';
+import 'ui/sentence_fill_page.dart';
 
 /// hub 调用的语文入口（契约 #141 第 2 节）。
 ///
 /// 只接收 [userId] 与 [subject]，返回时调用 [onExit]，由 hub 回到入口页。
-/// 当前开放 §6B 第一步「字义与词义」的字音配对与偏旁选字，以及第四步的阅读选择题；[userId] 留待计分接入。
+/// 当前开放 §6B 第一步「字义与词义」的字音配对与偏旁选字，第二步「句中运用」的选词填空，以及第四步的阅读选择题；[userId] 留待计分接入。
 /// [loader] 与 [onAnswer] 仅供测试注入。
 Widget buildSubjectEntry({
   required UserId userId,
@@ -115,6 +117,18 @@ class _ChineseEntryState extends State<ChineseEntry> {
                     ),
                   ),
                   child: const Text('第四步 分析内容主要意思：阅读选择'),
+                ),
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  key: const ValueKey('step-sentence'),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => SentenceFillPage(
+                        config: buildSentenceFillConfig(data, widget.onAnswer),
+                      ),
+                    ),
+                  ),
+                  child: const Text('第二步 句中运用：选词填空'),
                 ),
               ],
             );

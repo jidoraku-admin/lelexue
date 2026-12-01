@@ -1,0 +1,128 @@
+// §6B「句中运用」第 2 步：句中选词填空界面。
+//
+// 上方显示带空缺的句子，下方列出候选词，点选能填进空缺的词。
+// 选对则进入下一题；选错提示后可立即重选。全部答完后显示完成与重玩。
+
+import 'package:material_ui/material_ui.dart';
+
+import '../domain/sentence_fill_session.dart';
+
+class SentenceFillPage extends StatefulWidget {
+  const SentenceFillPage({
+    super.key,
+    required this.config,
+    this.onExit,
+  });
+
+  final SentenceFillConfig config;
+
+  /// 由入口注入的返回动作；为空时只显示内容，不显示返回按钮。
+  final VoidCallback? onExit;
+
+  @override
+  State<SentenceFillPage> createState() => _SentenceFillPageState();
+}
+
+class _SentenceFillPageState extends State<SentenceFillPage> {
+  static const _hintIdle = '读一读，选出能填进空缺处的词';
+
+  late SentenceFillSession _session = _newSession();
+  String _feedback = _hintIdle;
+
+  SentenceFillSession _newSession() => SentenceFillSession(widget.config);
+
+  void _pick(int index) {
+    setState(() {
+      switch (_session.pick(index)) {
+        case SentenceFillOutcome.correct:
+          _feedback = _session.isComplete ? '全部答完！' : '对了！';
+        case SentenceFillOutcome.wrong:
+          _feedback = '再读一读，这个词放进去意思不通';
+      }
+    });
+  }
+
+  void _restart() {
+    setState(() {
+      _session = _newSession();
+      _feedback = _hintIdle;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final q = _session.current;
+    final scheme = Theme.of(context).colorScheme;
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('句中运用 · 选词填空'),
+        leading: widget.onExit == null
+            ? null
+            : IconButton(
+                icon: const Icon(Icons.arrow_back),
+                tooltip: '返回',
+                onPressed: widget.onExit,
+              ),
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              Text(
+                '已完成 ${_session.solvedCount} / ${_session.total}',
+                key: const ValueKey('sf-progress'),
+              ),
+              const SizedBox(height: 4),
+              Text(_feedback, key: const ValueKey('sf-feedback')),
+              const SizedBox(height: 24),
+              if (q != null) ...[
+                Text(
+                  q.sentence,
+                  key: const ValueKey('sf-sentence'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 24),
+                ),
+                const SizedBox(height: 24),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    for (var i = 0; i < q.options.length; i++)
+                      Material(
+                        color: scheme.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(12),
+                        child: InkWell(
+                          key: ValueKey('sf-option-${q.options[i].id}'),
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () => _pick(i),
+                          child: SizedBox(
+                            height: 64,
+                            width: 120,
+                            child: Center(
+                              child: Text(
+                                q.options[i].prompt,
+                                style: const TextStyle(fontSize: 24),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+              const Spacer(),
+              if (_session.isComplete)
+                FilledButton(
+                  key: const ValueKey('sf-restart'),
+                  onPressed: _restart,
+                  child: const Text('再玩一次'),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

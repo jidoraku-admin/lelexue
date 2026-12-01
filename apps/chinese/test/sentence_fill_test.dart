@@ -1,0 +1,127 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/domain/chinese_unit1_adapter.dart';
+import 'package:lelexue_chinese/domain/sentence_fill_adapter.dart';
+import 'package:lelexue_chinese/domain/sentence_fill_session.dart';
+import 'package:lelexue_chinese/ui/sentence_fill_page.dart';
+import 'package:shared/game_kit/game_kit.dart';
+
+Map<String, dynamic> loadRaw() =>
+    jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+        as Map<String, dynamic>;
+
+ChineseUnit1Data loadData() => ChineseUnit1Data.fromJson(loadRaw());
+
+void main() {
+  group('适配层 buildSentenceFillConfig', () {
+    test('题数与 JSON 一致，每题答案在候选词中且与 answerIndex 对应', () {
+      final data = loadData();
+      final raw = (loadRaw()['stepSentenceFill'] as Map<String, dynamic>)['questions']
+          as List;
+      final config = buildSentenceFillConfig(data, (_) {});
+      expect(config.questions.length, raw.length);
+      for (var i = 0; i < raw.length; i++) {
+        final q = config.questions[i];
+        final rawQ = raw[i] as Map<String, dynamic>;
+        final words = (rawQ['options'] as List).cast<String>();
+        expect(q.id, rawQ['id']);
+        expect(q.sentence, contains('___'));
+        expect(q.options.map((o) => o.prompt).toList(), words);
+        expect(q.answer.prompt, words[rawQ['answerIndex'] as int]);
+      }
+    });
+
+    test('缺少 stepSentenceFill 时为空列表，不影响其他字段', () {
+      final raw = loadRaw()..remove('stepSentenceFill');
+      final data = ChineseUnit1Data.fromJson(raw);
+      expect(data.sentenceFills, isEmpty);
+      expect(data.matchPairs, isNotEmpty);
+    });
+
+    test('answerIndex 越界时抛出 FormatException', () {
+      final raw = loadRaw();
+      final qs = (raw['stepSentenceFill'] as Map<String, dynamic>)['questions'] as List;
+      (qs.first as Map<String, dynamic>)['answerIndex'] = 9;
+      expect(() => ChineseUnit1Data.fromJson(raw), throwsFormatException);
+    });
+  });
+
+  group('SentenceFillConfig 校验', () {
+    test('句子缺少空缺标记时拒绝', () {
+      expect(
+        () => SentenceFillConfig(
+          questions: const [
+            SentenceFillQuestion(
+              id: 'x',
+              sentence: '没有空缺',
+              options: [GameItem(id: 'a', prompt: '甲'), GameItem(id: 'b', prompt: '乙')],
+              answer: GameItem(id: 'a', prompt: '甲'),
+            ),
+          ],
+          onAnswer: (_) {},
+        ),
+        throwsArgumentError,
+      );
+    });
+  });
+
+  group('SentenceFillSession', () {
+    test('先答错、再答对：留在本题，上报 itemId 为题目 id，进度前进', () {
+      final answers = <GameAnswer>[];
+      final config = buildSentenceFillConfig(loadData(), answers.add);
+      final session = SentenceFillSession(config);
+      final q = session.current!;
+      final wrongIndex = q.options.indexWhere((o) => o.id != q.answer.id);
+      final rightIndex = q.options.indexWhere((o) => o.id == q.answer.id);
+
+      expect(session.pick(wrongIndex), SentenceFillOutcome.wrong);
+      expect(session.current, same(q));
+      expect(session.solvedCount, 0);
+
+      expect(session.pick(rightIndex), SentenceFillOutcome.correct);
+      expect(session.solvedCount, 1);
+      expect(answers.map((a) => a.correct), [false, true]);
+      expect(answers.map((a) => a.itemId).toSet(), {q.id});
+    });
+
+    test('全部答对后 isComplete，继续点选抛出 StateError', () {
+      final config = buildSentenceFillConfig(loadData(), (_) {});
+      final session = SentenceFillSession(config);
+      while (!session.isComplete) {
+        final q = session.current!;
+        session.pick(q.options.indexWhere((o) => o.id == q.answer.id));
+      }
+      expect(session.solvedCount, session.total);
+      expect(() => session.pick(0), throwsStateError);
+    });
+
+    test('越界的选项序号抛出 RangeError', () {
+      final session = SentenceFillSession(buildSentenceFillConfig(loadData(), (_) {}));
+      expect(() => session.pick(99), throwsRangeError);
+    });
+  });
+
+  testWidgets('句中选词填空界面：先点错、再点对，提示与进度正确', (tester) async {
+    final answers = <GameAnswer>[];
+    final config = buildSentenceFillConfig(loadData(), answers.add);
+    await tester.pumpWidget(
+      MaterialApp(home: SentenceFillPage(config: config)),
+    );
+
+    final q = config.questions.first;
+    final wrong = q.options.firstWhere((o) => o.id != q.answer.id);
+    await tester.tap(find.byKey(ValueKey('sf-option-${wrong.id}')));
+    await tester.pump();
+    expect(find.text('再读一读，这个词放进去意思不通'), findsOneWidget);
+    expect(answers.single.correct, isFalse);
+
+    await tester.tap(find.byKey(ValueKey('sf-option-${q.answer.id}')));
+    await tester.pump();
+    expect(find.text('对了！'), findsOneWidget);
+    expect(answers.last.correct, isTrue);
+    expect(find.text('已完成 1 / ${config.questions.length}'), findsOneWidget);
+  });
+}
