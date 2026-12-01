@@ -5,6 +5,7 @@ import 'config.dart';
 import 'content/chemistry_unit1_content.dart';
 import 'content/chemistry_unit1_level2_content.dart';
 import 'content/chemistry_unit1_level3_content.dart';
+import 'content/chemistry_unit2_level2_content.dart';
 import 'scoring/chemistry_scoring.dart';
 import 'slices/e1_collect_method/e1_page.dart';
 import 'slices/e2_h2o2_oxygen/e2_page.dart';
@@ -160,8 +161,66 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             ),
             child: const Text('U1 迁移 仪器与基本操作（3★）'),
           ),
+          const SizedBox(height: 24),
+          for (final item in _unit2Level2Entries)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: ElevatedButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => QuizPage(
+                      title: item.title,
+                      questions: u2Level2Questions
+                          .where(
+                            (q) => q.knowledgePointId == item.knowledgePointId,
+                          )
+                          .toList(),
+                      scoring: _scoring,
+                      safetyNotice: item.safetyNotice,
+                    ),
+                  ),
+                ),
+                child: Text(item.title),
+              ),
+            ),
         ],
       ),
     );
   }
 }
+
+/// 第二单元 2★ 入口（每个知识点一页，安全提示按实验设置）。
+class _Unit2Entry {
+  const _Unit2Entry({
+    required this.title,
+    required this.knowledgePointId,
+    required this.safetyNotice,
+  });
+
+  final String title;
+  final String knowledgePointId;
+  final String safetyNotice;
+}
+
+const List<_Unit2Entry> _unit2Level2Entries = [
+  _Unit2Entry(
+    title: 'U2 应用 氧气的收集（2★）',
+    knowledgePointId: 'chemistry.g9.v1.u02.k001',
+    safetyNotice: '收集结束后，先移出导管再熄灭热源，防止水倒吸。',
+  ),
+  _Unit2Entry(
+    title: 'U2 应用 过氧化氢制氧（2★）',
+    knowledgePointId: 'chemistry.g9.v1.u02.k002',
+    safetyNotice: '注意滴加速度，防止冲出。',
+  ),
+  _Unit2Entry(
+    title: 'U2 应用 氧气的检验（2★）',
+    knowledgePointId: 'chemistry.g9.v1.u02.k003',
+    safetyNotice: '木条用后熄灭，不用明火。',
+  ),
+  _Unit2Entry(
+    title: 'U2 应用 木炭、铁丝在氧气中燃烧（2★）',
+    knowledgePointId: 'chemistry.g9.v1.u02.k004',
+    safetyNotice: '铁丝燃烧时瓶底放少量水或细沙，不直视强光。',
+  ),
+];
