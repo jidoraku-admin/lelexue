@@ -32,6 +32,8 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
   final List<bool> _rulerResults = [];
   String _feedback = '';
   bool? _lastCorrect;
+  // 设计稿 §7.1：首关开头的「灯灯」引导，学生点「知道了」后收起。
+  bool _introDismissed = false;
 
   // 刻度尺题的点选状态（单位 cm）
   double? _tapStartCm;
@@ -45,9 +47,13 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
     setState(() {
       _rulerResults.add(correct);
       _lastCorrect = correct;
-      _feedback = correct
-          ? '读数正确。灯灯：「你找到了正确的刻度！」'
-          : '灯灯：「你觉得是哪里不一样？先看分度值再估读。」';
+      // 设计稿 §7.1 第 3 步：第一次正确读数给出即时反馈（音效待素材，暂用文字）。
+      final firstCorrect = correct && _rulerResults.where((r) => r).length == 1;
+      _feedback = firstCorrect
+          ? '第一次读对了！灯灯：「赛道的计时器亮起来了，继续！」'
+          : correct
+              ? '读数正确。灯灯：「你找到了正确的刻度！」'
+              : '灯灯：「这把尺子的分度值是多少？」';
     });
   }
 
@@ -72,11 +78,36 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
     );
   }
 
+  Widget _buildIntro() {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('赛道计时器故障了。'),
+            const SizedBox(height: 4),
+            const Text('灯灯：「帮我读出这根刻度尺上的长度。」'),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: () => setState(() => _introDismissed = true),
+                child: const Text('知道了'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildQuestion() {
     final q = _q;
+    final showIntro = _index == 0 && _rulerResults.isEmpty && !_introDismissed;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (showIntro) ...[_buildIntro(), const SizedBox(height: 12)],
         Text('第 ${_index + 1} / ${firstSliceQuestions.length} 题',
             style: Theme.of(context).textTheme.labelLarge),
         const SizedBox(height: 8),
