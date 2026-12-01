@@ -4,6 +4,7 @@ import 'package:shared/core/core.dart';
 import 'config.dart';
 import 'content/chemistry_unit1_content.dart';
 import 'content/chemistry_unit1_level2_content.dart';
+import 'content/chemistry_unit1_level3_content.dart';
 import 'scoring/chemistry_scoring.dart';
 import 'slices/e1_collect_method/e1_page.dart';
 import 'slices/e2_h2o2_oxygen/e2_page.dart';
@@ -131,6 +132,33 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               ),
             ),
             child: const Text('U1 应用 仪器与基本操作（2★）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => QuizPage(
+                  title: 'U1 迁移 物理变化与化学变化',
+                  questions: u1aLevel3Questions,
+                  scoring: _scoring,
+                ),
+              ),
+            ),
+            child: const Text('U1 迁移 物理变化与化学变化（3★）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => QuizPage(
+                  title: 'U1 迁移 仪器与基本操作',
+                  questions: u1bLevel3Questions,
+                  scoring: _scoring,
+                  safetyNotice: '加热试管时，液体不超过试管容积的三分之一，并注意加热安全。',
+                ),
+              ),
+            ),
+            child: const Text('U1 迁移 仪器与基本操作（3★）'),
           ),
         ],
       ),
