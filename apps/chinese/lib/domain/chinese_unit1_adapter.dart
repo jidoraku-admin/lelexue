@@ -6,6 +6,8 @@
 
 import 'package:shared/game_kit/game_kit.dart';
 
+import 'reading_session.dart';
+
 /// 第 1 单元首切片的数据。解析自 chinese-unit1.json。
 class ChineseUnit1Data {
   const ChineseUnit1Data({
@@ -15,6 +17,7 @@ class ChineseUnit1Data {
     required this.fallingTargets,
     required this.fallingDistractors,
     required this.fallingQuestion,
+    required this.reading,
   });
 
   final List<({String id, String char, String pinyin})> matchPairs;
@@ -23,6 +26,7 @@ class ChineseUnit1Data {
   final List<({String id, String char, String radical})> fallingTargets;
   final List<({String id, String char, String radical})> fallingDistractors;
   final String fallingQuestion;
+  final ReadingData reading;
 
   /// 从解析后的 JSON（Map）构造。字段缺失或类型不符时抛出 FormatException。
   factory ChineseUnit1Data.fromJson(Map<String, dynamic> json) {
@@ -40,6 +44,7 @@ class ChineseUnit1Data {
     final match = json['stepA_match'] as Map<String, dynamic>;
     final card = json['stepB_cardplay'] as Map<String, dynamic>;
     final falling = json['stepC_falling'] as Map<String, dynamic>;
+    final reading = json['stepD_reading'] as Map<String, dynamic>;
 
     ({String id, String char, String radical}) rad(Map<String, dynamic> m) =>
         (id: str(m, 'id'), char: str(m, 'char'), radical: str(m, 'radical'));
@@ -53,6 +58,7 @@ class ChineseUnit1Data {
       fallingTargets: list(falling['targets'], 'targets').map(rad).toList(),
       fallingDistractors: list(falling['distractors'], 'distractors').map(rad).toList(),
       fallingQuestion: str(falling, 'question'),
+      reading: ReadingData.fromJson(reading),
     );
   }
 }
