@@ -37,3 +37,5 @@
 ```
 
 代码入口：`MasteryRuleLoader.load(Path)`（学科取自文件名）或 `MasteryRuleLoader.parse(json, expectedSubject)`；格式错误抛出 `MasteryRuleFormatException`。
+
+与共通 gamification §9.2（字段对照，v1.1）逐项一致：未列出字段一律拒绝；`accuracy` 仅 level 1、2；`spaced_review_pass` 的 `threshold` 省略或 null、`reviewGapDays` 必填且 ≥1、`window` 只能为 `all`。

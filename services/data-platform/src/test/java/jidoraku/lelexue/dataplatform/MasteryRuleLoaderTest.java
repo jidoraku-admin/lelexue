@@ -131,7 +131,7 @@ class MasteryRuleLoaderTest {
     void rejectsInvalidLevels() {
         assertRejected(file("english", rule("level", "4")), "只能是 1、2 或 3");
         assertRejected(file("english", rule("level", "0")), "只能是 1、2 或 3");
-        assertRejected(file("english", rule("level", "\"1\"")), "必须是整数 1 或 2");
+        assertRejected(file("english", rule("level", "\"1\"")), "必须是整数 1、2 或 3");
     }
 
     @Test
