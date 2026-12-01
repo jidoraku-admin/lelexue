@@ -230,7 +230,7 @@ public final class MasteryRuleLoader {
 
     private static int requireLevel(JsonNode node, String where) {
         if (node == null || !node.isIntegralNumber() || !node.canConvertToInt()) {
-            throw new MasteryRuleFormatException(where + " 必须是整数 1 或 2");
+            throw new MasteryRuleFormatException(where + " 必须是整数 1、2 或 3");
         }
         int level = node.intValue();
         if (level < 1 || level > 3) {
