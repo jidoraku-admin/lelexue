@@ -128,15 +128,69 @@ class MasteryRuleLoaderTest {
     }
 
     @Test
-    void rejectsLevelThreeAndInvalidLevels() {
-        assertRejected(file("english", rule("level", "3")), "3★ 尚未执行");
-        assertRejected(file("english", rule("level", "0")), "只能是 1 或 2");
+    void rejectsInvalidLevels() {
+        assertRejected(file("english", rule("level", "4")), "只能是 1、2 或 3");
+        assertRejected(file("english", rule("level", "0")), "只能是 1、2 或 3");
         assertRejected(file("english", rule("level", "\"1\"")), "必须是整数 1 或 2");
     }
 
     @Test
-    void rejectsMetricOtherThanAccuracy() {
-        assertRejected(file("english", rule("metric", "\"spaced_review_pass\"")), "仅支持 accuracy");
+    void rejectsLevelThreeWithAccuracy() {
+        assertRejected(file("english", rule("level", "3")), "只能配 metric=spaced_review_pass");
+    }
+
+    @Test
+    void rejectsUnknownMetric() {
+        assertRejected(file("english", rule("metric", "\"bogus\"")), "只能是 accuracy 或 spaced_review_pass");
+    }
+
+    @Test
+    void acceptsSpacedReviewPassAtLevelThreeWithoutThreshold() {
+        List<MasteryRule> rules = MasteryRuleLoader.parse(file("english",
+                rule(),
+                rule("level", "3", "metric", "\"spaced_review_pass\"", "threshold", null,
+                        "minCount", "2", "window", "\"all\"", "reviewGapDays", "7")), "english");
+        MasteryRule three = rules.get(1);
+        assertEquals(3, three.level());
+        assertEquals(MasteryRule.Metric.SPACED_REVIEW_PASS, three.metric());
+        assertNull(three.threshold());
+        assertEquals(2, three.minCount());
+        assertEquals(WindowKind.ALL, three.window());
+        assertEquals(7, three.reviewGapDays());
+    }
+
+    @Test
+    void acceptsAccuracyRuleWithoutReviewGapDaysAndExposesNull() {
+        MasteryRule accuracy = MasteryRuleLoader.parse(file("english", rule()), "english").get(0);
+        assertEquals(MasteryRule.Metric.ACCURACY, accuracy.metric());
+        assertNull(accuracy.reviewGapDays());
+    }
+
+    @Test
+    void rejectsSpacedReviewPassWithThreshold() {
+        assertRejected(file("english", rule("level", "3", "metric", "\"spaced_review_pass\"",
+                "window", "\"all\"", "reviewGapDays", "7")), "threshold 在 metric=spaced_review_pass 时必须省略");
+    }
+
+    @Test
+    void rejectsSpacedReviewPassWithoutOrInvalidReviewGapDays() {
+        assertRejected(file("english", rule("level", "3", "metric", "\"spaced_review_pass\"",
+                "threshold", null, "window", "\"all\"")), "缺少字段 reviewGapDays");
+        assertRejected(file("english", rule("level", "3", "metric", "\"spaced_review_pass\"",
+                "threshold", null, "window", "\"all\"", "reviewGapDays", "0")), "reviewGapDays 须 ≥ 1");
+        assertRejected(file("english", rule("level", "3", "metric", "\"spaced_review_pass\"",
+                "threshold", null, "window", "\"all\"", "reviewGapDays", "\"7\"")), "reviewGapDays 必须是整数");
+    }
+
+    @Test
+    void rejectsSpacedReviewPassWithAttemptWindow() {
+        assertRejected(file("english", rule("level", "3", "metric", "\"spaced_review_pass\"",
+                "threshold", null, "window", "\"attempt\"", "reviewGapDays", "7")), "只能为 all");
+    }
+
+    @Test
+    void rejectsReviewGapDaysForAccuracy() {
+        assertRejected(file("english", rule("reviewGapDays", "7")), "reviewGapDays 仅用于 metric=spaced_review_pass");
     }
 
     @Test
