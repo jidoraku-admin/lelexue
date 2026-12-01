@@ -34,8 +34,15 @@ import java.util.regex.Pattern;
  * }
  * </pre>
  *
+ * <p>指标与字段组合（gamification §9 / §9.1）：
+ * <ul>
+ *   <li>{@code accuracy}：level 1 或 2；必填 threshold（0–1）；不得有 reviewGapDays。</li>
+ *   <li>{@code spaced_review_pass}：level 1–3（3★ 只能用此指标）；threshold 必须省略或 null；
+ *       必填 reviewGapDays（≥1）；window 只能为 all。</li>
+ * </ul>
+ *
  * <p>校验规则：未知字段、缺失字段、类型不符、阈值越界、minCount 小于 1、window 取值非法、
- * 3★（本切片不执行）、metric 非 accuracy、同一 level 重复、subject 与期望值不符，一律拒绝加载，
+ * 指标与字段组合不符、同一 level 重复、subject 与期望值不符，一律拒绝加载，
  * 并抛出 {@link MasteryRuleFormatException}。加载失败不会产生部分结果。
  */
 public final class MasteryRuleLoader {
@@ -44,11 +51,12 @@ public final class MasteryRuleLoader {
     private static final Pattern SUBJECT_CODE = Pattern.compile("[a-z]+");
 
     private static final Set<String> ROOT_FIELDS = Set.of("subject", "rules");
-    private static final Set<String> RULE_REQUIRED = Set.of("level", "metric", "threshold", "minCount", "window");
+    private static final Set<String> RULE_REQUIRED = Set.of("level", "metric", "minCount", "window");
     private static final Set<String> RULE_FIELDS = Set.of(
-            "level", "itemType", "metric", "threshold", "minCount", "window");
+            "level", "itemType", "metric", "threshold", "minCount", "window", "reviewGapDays");
 
     private static final String METRIC_ACCURACY = "accuracy";
+    private static final String METRIC_SPACED = "spaced_review_pass";
     private static final Set<String> WINDOW_VALUES = Set.of("attempt", "all");
 
     /** 保留 threshold 的精确小数，避免 0.8 变成二进制浮点近似值。 */
@@ -137,17 +145,49 @@ public final class MasteryRuleLoader {
         int level = requireLevel(node.get("level"), where + ".level");
 
         String metric = requireText(node, "metric", where);
-        if (!METRIC_ACCURACY.equals(metric)) {
-            throw new MasteryRuleFormatException(where + ".metric 仅支持 accuracy（共通 v1），收到: " + metric);
+        if (!METRIC_ACCURACY.equals(metric) && !METRIC_SPACED.equals(metric)) {
+            throw new MasteryRuleFormatException(where + ".metric 只能是 accuracy 或 spaced_review_pass，收到: " + metric);
+        }
+        boolean spaced = METRIC_SPACED.equals(metric);
+        if (level == 3 && !spaced) {
+            throw new MasteryRuleFormatException(where + ".level = 3 只能配 metric=spaced_review_pass（3★ 由间隔复习判定）");
         }
 
+        BigDecimal threshold = null;
         JsonNode thresholdNode = node.get("threshold");
-        if (thresholdNode == null || !thresholdNode.isNumber()) {
-            throw new MasteryRuleFormatException(where + ".threshold 必须是数字（不能是字符串）");
+        if (spaced) {
+            if (thresholdNode != null && !thresholdNode.isNull()) {
+                throw new MasteryRuleFormatException(where + ".threshold 在 metric=spaced_review_pass 时必须省略或为 null");
+            }
+        } else {
+            if (thresholdNode == null) {
+                throw new MasteryRuleFormatException(where + " 缺少字段 threshold");
+            }
+            if (!thresholdNode.isNumber()) {
+                throw new MasteryRuleFormatException(where + ".threshold 必须是数字（不能是字符串）");
+            }
+            threshold = thresholdNode.decimalValue();
+            if (threshold.signum() < 0 || threshold.compareTo(BigDecimal.ONE) > 0) {
+                throw new MasteryRuleFormatException(where + ".threshold 须在 0–1 之间，收到: " + threshold);
+            }
         }
-        BigDecimal threshold = thresholdNode.decimalValue();
-        if (threshold.signum() < 0 || threshold.compareTo(BigDecimal.ONE) > 0) {
-            throw new MasteryRuleFormatException(where + ".threshold 须在 0–1 之间，收到: " + threshold);
+
+        Integer reviewGapDays = null;
+        JsonNode gapNode = node.get("reviewGapDays");
+        boolean hasGap = gapNode != null && !gapNode.isNull();
+        if (spaced) {
+            if (!hasGap) {
+                throw new MasteryRuleFormatException(where + " 缺少字段 reviewGapDays（metric=spaced_review_pass 必填）");
+            }
+            if (!gapNode.isIntegralNumber() || !gapNode.canConvertToInt()) {
+                throw new MasteryRuleFormatException(where + ".reviewGapDays 必须是整数");
+            }
+            reviewGapDays = gapNode.intValue();
+            if (reviewGapDays < 1) {
+                throw new MasteryRuleFormatException(where + ".reviewGapDays 须 ≥ 1，收到: " + reviewGapDays);
+            }
+        } else if (hasGap) {
+            throw new MasteryRuleFormatException(where + ".reviewGapDays 仅用于 metric=spaced_review_pass");
         }
 
         JsonNode minCountNode = node.get("minCount");
@@ -172,9 +212,17 @@ public final class MasteryRuleLoader {
             }
         }
 
+        if (spaced && !"all".equals(window)) {
+            throw new MasteryRuleFormatException(where + ".window 在 metric=spaced_review_pass 时只能为 all（间隔判断依赖完整作答历史）");
+        }
+
         try {
-            return new MasteryRule(subject, level, itemType, threshold, minCount, WindowKind.valueOf(
-                    window.toUpperCase(Locale.ROOT)));
+            WindowKind windowKind = WindowKind.valueOf(window.toUpperCase(Locale.ROOT));
+            return spaced
+                    ? new MasteryRule(subject, level, itemType, MasteryRule.Metric.SPACED_REVIEW_PASS,
+                            null, minCount, windowKind, reviewGapDays)
+                    : new MasteryRule(subject, level, itemType, MasteryRule.Metric.ACCURACY,
+                            threshold, minCount, windowKind, null);
         } catch (IllegalArgumentException e) {
             throw new MasteryRuleFormatException(where + ": " + e.getMessage());
         }
@@ -185,11 +233,8 @@ public final class MasteryRuleLoader {
             throw new MasteryRuleFormatException(where + " 必须是整数 1 或 2");
         }
         int level = node.intValue();
-        if (level == 3) {
-            throw new MasteryRuleFormatException(where + " = 3：3★ 尚未执行，待共通增加 metric 后再开放，本版本拒绝加载");
-        }
-        if (level != 1 && level != 2) {
-            throw new MasteryRuleFormatException(where + " 只能是 1 或 2，收到: " + level);
+        if (level < 1 || level > 3) {
+            throw new MasteryRuleFormatException(where + " 只能是 1、2 或 3，收到: " + level);
         }
         return level;
     }
