@@ -18,6 +18,7 @@ class ChineseUnit1Data {
     required this.fallingDistractors,
     required this.fallingQuestion,
     required this.reading,
+    this.sentenceFills = const [],
   });
 
   final List<({String id, String char, String pinyin})> matchPairs;
@@ -27,6 +28,12 @@ class ChineseUnit1Data {
   final List<({String id, String char, String radical})> fallingDistractors;
   final String fallingQuestion;
   final ReadingData reading;
+
+  /// 句中选词填空（§6B 第 2 步）。数据缺失时为空列表。
+  final List<
+    ({String id, String sentence, List<String> options, int answerIndex})
+  >
+  sentenceFills;
 
   /// 从解析后的 JSON（Map）构造。字段缺失或类型不符时抛出 FormatException。
   factory ChineseUnit1Data.fromJson(Map<String, dynamic> json) {
@@ -51,15 +58,62 @@ class ChineseUnit1Data {
 
     return ChineseUnit1Data(
       matchPairs: list(match['pairs'], 'pairs')
-          .map((m) => (id: str(m, 'id'), char: str(m, 'char'), pinyin: str(m, 'pinyin')))
+          .map(
+            (m) => (
+              id: str(m, 'id'),
+              char: str(m, 'char'),
+              pinyin: str(m, 'pinyin'),
+            ),
+          )
           .toList(),
       cardStart: rad(card['start'] as Map<String, dynamic>),
       cardHand: list(card['hand'], 'hand').map(rad).toList(),
       fallingTargets: list(falling['targets'], 'targets').map(rad).toList(),
-      fallingDistractors: list(falling['distractors'], 'distractors').map(rad).toList(),
+      fallingDistractors: list(
+        falling['distractors'],
+        'distractors',
+      ).map(rad).toList(),
       fallingQuestion: str(falling, 'question'),
       reading: ReadingData.fromJson(reading),
+      sentenceFills: _parseSentenceFills(json['stepSentenceFill']),
     );
+  }
+
+  static List<
+    ({String id, String sentence, List<String> options, int answerIndex})
+  >
+  _parseSentenceFills(Object? block) {
+    if (block == null) return const [];
+    if (block is! Map<String, dynamic>) {
+      throw const FormatException('stepSentenceFill 必须是对象');
+    }
+    final items = block['questions'];
+    if (items is! List) throw const FormatException('questions 必须是列表');
+    return items.cast<Map<String, dynamic>>().map((m) {
+      final id = m['id'];
+      final sentence = m['sentence'];
+      final options = m['options'];
+      final answerIndex = m['answerIndex'];
+      if (id is! String || id.isEmpty) throw const FormatException('缺少字段 id');
+      if (sentence is! String || !sentence.contains('___')) {
+        throw FormatException('句子缺少空缺标记：$id');
+      }
+      if (options is! List || options.any((o) => o is! String)) {
+        throw FormatException('options 必须是字符串列表：$id');
+      }
+      final words = options.cast<String>();
+      if (answerIndex is! int ||
+          answerIndex < 0 ||
+          answerIndex >= words.length) {
+        throw FormatException('answerIndex 越界：$id');
+      }
+      return (
+        id: id,
+        sentence: sentence,
+        options: words,
+        answerIndex: answerIndex,
+      );
+    }).toList();
   }
 }
 
@@ -75,11 +129,14 @@ MatchConfig buildMatchConfig(ChineseUnit1Data data, AnswerReporter onAnswer) {
 }
 
 /// 词语接龙（框架：出牌）。学科规则：同偏旁的字可以接龙。
-CardPlayConfig buildCardPlayConfig(ChineseUnit1Data data, AnswerReporter onAnswer) {
+CardPlayConfig buildCardPlayConfig(
+  ChineseUnit1Data data,
+  AnswerReporter onAnswer,
+) {
   GameCard toCard(({String id, String char, String radical}) c) => GameCard(
-        item: GameItem(id: c.id, prompt: c.char),
-        attribute: c.radical,
-      );
+    item: GameItem(id: c.id, prompt: c.char),
+    attribute: c.radical,
+  );
   return CardPlayConfig(
     onAnswer: onAnswer,
     startCard: toCard(data.cardStart),
@@ -88,7 +145,10 @@ CardPlayConfig buildCardPlayConfig(ChineseUnit1Data data, AnswerReporter onAnswe
 }
 
 /// 限时选择（框架：下落选择）。学科规则：选出偏旁与题干一致的字。
-FallingChoiceConfig buildFallingConfig(ChineseUnit1Data data, AnswerReporter onAnswer) {
+FallingChoiceConfig buildFallingConfig(
+  ChineseUnit1Data data,
+  AnswerReporter onAnswer,
+) {
   GameItem toItem(({String id, String char, String radical}) c) =>
       GameItem(id: c.id, prompt: c.char, hint: c.radical);
   return FallingChoiceConfig(
