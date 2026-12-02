@@ -21,9 +21,9 @@
 | 数学 | 3 | 2 | 1 | 0 | 0 | 0 |
 | 语文 | 5 | 5 | 0 | 0 | 0 | 0 |
 | 物理 | 9 | 6 | 0 | 3 | 0 | 0 |
-| 化学 | 10 | 8 | 1 | 0 | 1 | 0 |
+| 化学 | 10 | 7 | 2 | 0 | 1 | 0 |
 | 共通 | 3 | 3 | 0 | 0 | 0 | 0 |
-| 合计（不含框架） | 37 | 28 | 5 | 3 | 1 | 0 |
+| 合计（不含框架） | 37 | 27 | 6 | 3 | 1 | 0 |
 | 框架（单列，原状态「部分」） | 1 | 0 | 1 | 0 | 0 | 0 |
 
 注：「未完成」包括：物理「第三至五章概念关」（#296、#298 最近审核不通过，#297 已关闭未合并）、「第二章应用关」（#290 内容已撤回，相对 main 无差异）、「第一章应用关」（不存在）。「在审待合并」为化学「第一单元仪器配对」（#301，最新审核 2026-12-02 17:48 通过，head e1dd0b9，mergeable_state clean，尚未合并）。「完成」中的化学「第一、二单元 2★/3★ 内容」与物理「第二章概念关」，其内容形式仍违反或待按 0024 数据化，见下文问题 9、10、15。
@@ -61,6 +61,8 @@
 
 16. **英语补救练习不判题**（第五次复核新增）：apps/english/lib/ui/remediation_page.dart 第 109 行只记录所选选项，第 116–120 行选中即可前进，第 42–46 行 `_complete()` 无条件清除补救标记。学生选错也能「完成补救」，补救练习没有起到补救作用。判题与清除条件属英语学科范围；若改变学习路径（例如答错需重练），按决定分级为中事，需总监决定。
 17. **数学经验与等级仅会话内、第一单元题量 6 题**（第五次复核新增）：apps/math/lib/entry.dart 第 47 行注释「仅本次会话内累计，持久化待数据平台接入」，刷新即归零，等级解锁（第 2 岛）因此无法在真实使用中生效。apps/math/assets/data/math-g3-unit01-items.json 仅 6 道题（items: 6），盘点「有」未说明题量，需数学确认是否满足第一单元游戏量。
+18. **化学设计与代码不一致**（第六次复核新增）：E4 在 docs/product/chemistry.md 第 16、87 行写「首版不做」，#262 已合并实现；E3 设计要求「选择检验方法，预测现象，再看真实结果」（第 85 行），`quiz_page.dart:119` 只显示解释，未见结果环节；E2 设计表（第 84 行）仍写「框架：拖拽搭建」，与 #197 决定的学科内选择不一致。需总监决定：保留 E4 并修订设计，或回滚；E3 补充结果环节；E2 同步设计文档。
+19. **英语与数学第一单元的核对状态**（第六次复核新增）：`apps/english/assets/data/index.json` 中 Unit 1 的 `validation` 为 `failed: 见 #44 待核对`，当前界面标注为内部试玩；数学第一单元题目注明「未经数学复核」（`apps/math/lib/main.dart:2`）。两者在上线前的核对状态需总监确认。
 
 ## 逐项核对
 
@@ -123,8 +125,8 @@
 | 第一、二单元 2★/3★ 内容 | 有 | 完成（内容形式违反 0024） | content/chemistry_unit1_level2/3_content.dart、chemistry_unit2_level2/3_content.dart 等。0024 注明已有代码接受合并，但需数据化。 |
 | E1 收集方法选择 | 有 | 完成 | slices/e1_collect_method/e1_page.dart 使用 QuizPage；quiz_page.dart:48 q.isCorrect。 |
 | E2 过氧化氢制氧 | 有 | 完成（第一版为选择题） | slices/e2_h2o2_oxygen/e2_page.dart 使用 QuizPage；文件头注明拖拽组装待框架第二批，第一版为学科内选择与预测（#197）。 |
-| E3 带火星木条检验 | 有 | 完成 | slices/e3_oxygen_test/e3_page.dart 使用 QuizPage（e3Questions）。 |
-| E4 木炭、铁丝燃烧（#262，已合并） | 有（在途） | 完成 | slices/e4_charcoal_iron/e4_page.dart 使用 QuizPage（e4Questions，安全提示 e4SafetyNotice）。盘点「在途」已过期。 |
+| E3 带火星木条检验 | 有 | **部分完成（缺「真实结果」环节）** | slices/e3_oxygen_test/e3_page.dart 使用 QuizPage（e3Questions）；判题 quiz_page.dart:48。作答后 quiz_page.dart:119 仅显示 `q.explanation`，未见 docs/product/chemistry.md §4 表要求的「预测后看真实结果」展示（问题 18） |
+| E4 木炭、铁丝燃烧（#262，已合并） | 有（在途） | 完成（与设计冲突，见问题 18） | slices/e4_charcoal_iron/e4_page.dart 使用 QuizPage（e4Questions，安全提示 e4SafetyNotice）。盘点「在途」已过期。但 docs/product/chemistry.md 第 16、87 行写明 E4「首版不做」，与已合并代码不一致 |
 | 学习进度页（#282，已合并） | 有 | 完成 | slices/progress_page.dart 只读展示 scoring.isMastered；第 3 级在 reviewInterval 为空时显示「尚未启用」（progress_page.dart:80）。 |
 | 向导台词（#280，已合并） | 有 | 完成 | content/chemistry_guide.dart guideOpeningLine；quiz_page.dart:15 与 u1_drop_select_page.dart:87 显示。 |
 | 3★ 间隔复习（#291，已合并） | 有 | **部分完成** | scoring/chemistry_scoring.dart:82 recordReview 有判定逻辑（含间隔与答对条件），单测在 test/chemistry_scoring_test.dart。但：(a) config.dart:3 chemistryReviewInterval = null，3★ 关闭；(b) recordReview 在 lib 中无调用方；(c) scoring/review_selection.dart 的复习题选取只被测试使用。见问题 5。 |
@@ -148,3 +150,4 @@
 - 2026-12-03（第三次复核，同一分支追加提交）：核对 #301 最新审核（2026-12-02 17:48 通过，head e1dd0b9），修正汇总表（新增「在审待合并」列）、问题 4 与逐项；补充 0025 冻结条款（问题 15）。其余逐项结论经抽查未变。
 - 2026-12-03（第四次复核，同一分支追加提交）：以 origin/main（369206d）重新抽查关键结论：物理 entry.dart 第 96、103 行两个按钮无 isUnlocked 判断，第一章应用关无页面；化学 recordReview 无 lib 调用方、chemistryReviewInterval = null；英语 spaced_review 只被测试调用；英语 unit_acceptance.dart 第 52 行；game_kit 仅语文引用（16 个文件）。结论不变。删除汇总段重复的一句。
 - 2026-12-03（第五次复核，同一分支追加提交，本次由定时核对任务执行）：逐条抽查 origin/main 代码与 PR 状态。修正两项：英语「补救练习」由「完成」改为「部分完成」（补救作答不判题，见问题 16）；数学「等级解锁与第 2 岛入口」由「完成」改为「部分完成」（经验与等级仅会话内，见问题 17）。汇总表相应调整（英语 4/3，数学 2/1，合计 28/5）。已复核确认：化学 recordReview 无 lib 调用方；英语 spaced_review 仅测试调用；物理 entry.dart 第 95–104 行两个按钮无 isUnlocked 判断；英语 acceptancePassRate 未被引用；game_kit 仅 apps/chinese 引用（16 个文件）；#290 相对 main 无差异；#297 已关闭未合并；#296、#298 仍为开放。其余结论未变。
+- 2026-12-03（第六次复核，同一分支追加提交，本次由定时核对任务执行）：补充化学 E3 缺少「真实结果」环节、E4 与设计「首版不做」冲突、E2 设计文档未同步（问题 18），以及英语、数学第一单元核对状态（问题 19）；E3 由「完成」改为「部分完成」，汇总表同步。其余结论经抽查未变。
