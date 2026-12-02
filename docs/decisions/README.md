@@ -13,3 +13,5 @@
 - [0011 真人决定记录（2026-11-22 下午）](0011-human-decisions-2026-11-22.md)
 - [0022 题库存放方式：共享规则，分学科存储](0022-question-bank-shared-rules-subject-data-2026-12-02.md)
 - [0015 项目总监决定（2026-11-26）：服务间密钥、家长登录、化学台词基准](0015-director-decisions-2026-11-26.md)
+- [0023 游戏引擎选型（Flame / Rive / Lottie）](0023-game-engine-2026-12-02.md)
+- [0024 0009 执行修正：第二单元以上改为数据加载](0024-unit-data-replacement-enforcement-2026-12-02.md)
