@@ -11,20 +11,20 @@
 - 未完成：代码或 PR 中没有对应内容。
 - 无法判定：依据不足，需学科或总监确认。
 
-盘点原表中「在审」「有」「未核实」的 36 行（化学「学习进度页、向导台词、3★ 复习」一行拆为 3 项，共 38 项）。
+盘点原表中状态为「有」「在审」「未核实」的行共 35 行（化学「学习进度页、向导台词、3★ 复习」一行拆为 3 项，共 37 项）。盘点原表中「框架玩法」一行状态为「部分」，不在本次核对的三种状态之内，单列核对，不计入合计。
 
 ## 核对汇总
 
 | 类别 | 项数 | 完成 | 部分完成 | 未完成 | 无法判定 |
 |---|---|---|---|---|---|
-| 框架 | 1 | 0 | 1 | 0 | 0 |
 | 英语 | 7 | 5 | 2 | 0 | 0 |
 | 数学 | 3 | 3 | 0 | 0 | 0 |
 | 语文 | 5 | 5 | 0 | 0 | 0 |
 | 物理 | 9 | 6 | 0 | 3 | 0 |
 | 化学 | 10 | 8 | 1 | 1 | 0 |
 | 共通 | 3 | 3 | 0 | 0 | 0 |
-| 合计 | 38 | 30 | 4 | 4 | 0 |
+| 合计（不含框架） | 37 | 30 | 3 | 4 | 0 |
+| 框架（单列，原状态「部分」） | 1 | 0 | 1 | 0 | 0 |
 
 注：「未完成」包括：物理「第三至五章概念关」（#296、#298 审核不通过，#297 已关闭）、「第二章应用关」（#290 内容已撤回）、「第一章应用关」（不存在）；化学「第一单元仪器配对」（#301，审核不通过，题目常量违反 0024）。
 「完成」中的化学「第一、二单元 2★/3★ 内容」与物理「第二章概念关」，其内容形式仍违反或待按 0024 数据化，见下文问题 9、10。
@@ -49,6 +49,9 @@
 9. **化学第一、二单元 2★/3★ 内容仍是 Dart 常量**：chemistry_unit1_level2/3、chemistry_unit2_level2/3 等文件违反 0024 第 1 条，应数据化（0024 已注明「已有代码，接受合并，但不作为后续单元的模板」）。
 10. **物理第二章概念关同样为 Dart 常量**：ch02_sound_concept_questions.dart。0024 注明已有代码接受合并，但需数据化。
 11. **PR #296 审核时的 head 已变动**：审核记录 head 为 c36a498，当前 head 为 9fd50744（合并 main 的提交）。第 4 项问题仍然存在，但审核记录与当前 head 不再对应，下一轮审核需要重新对齐 head。
+12. **物理入口未按闯关顺序拦截第二章概念关与章 Boss**（新增，本次复核）：apps/physics/lib/entry.dart 第 95 行与第 102 行附近，「第二章 概念关」与「第一章 章 Boss」两个按钮没有 `_progress.isUnlocked` 判断，始终可以进入；而 P2–P4 按钮受 `isUnlocked` 约束。是否允许跳过 P1–P4 直接进入，需物理学科或总监确认（physics.md 第 7 节写明闯关顺序为 P1→P2→P3→P4）。
+13. **0024 第 5 条与在途物理 PR**（新增，本次复核）：0024 规定「数据化完成前，物理第二章起的新切片暂缓开发」。在途 PR 中 #290（应用关，相对 main 无差异）、#296（第三章）、#298（第五章）为新切片；#286（第二章音调观测关，F12）也属于第二章起的新切片，虽然 0024 第 4 条允许玩法机制写代码，但仍受第 5 条约束。是否暂缓或关闭，需总监决定（中事，建议标 needs-decision）。
+14. **英语 90% 门槛常量未被使用**（新增，本次复核，小问题）：apps/english/lib/domain/unit_acceptance.dart 第 7 行的 `acceptancePassRate = 0.9` 在 apps/english/lib 与 test 中没有引用；实际通过判定为第 52 行 `correct * 10 >= total * 9`（整数运算，门槛 90% 正确）。功能正确，但修改常量不会改变行为，建议合并为同一处定义。
 
 ## 逐项核对
 
@@ -64,7 +67,7 @@
 |---|---|---|---|
 | 练习引擎与题型（下落、配对、猜测、UNO） | 有 | 完成 | 下落：ui/falling_game_page.dart:126 调用 domain/falling_round.dart:56 hit()；配对：ui/match_game_page.dart:51-55 调用 MatchGame.flip；UNO：ui/word_uno_page.dart:57,69 调用 WordUno.play（domain/word_uno.dart:93）；猜测：ui/guess_game_page.dart:48,57 调用 TwentyQuestions.ask/guess（domain/twenty_questions.dart:51,62）。 |
 | 单元地图与关卡 | 有 | 完成 | ui/unit_map_page.dart、ui/level_page.dart；首关受验收门槛约束（unit_map_page.dart:108-110）。 |
-| 单元验收与 90% 门槛 | 有 | 完成 | domain/unit_acceptance.dart:7 acceptancePassRate = 0.9；ui/acceptance_page.dart:119 markAcceptancePassed()。 |
+| 单元验收与 90% 门槛 | 有 | 完成 | 通过判定 domain/unit_acceptance.dart:52（`correct * 10 >= total * 9`）；ui/acceptance_page.dart:111 调用 grade，:119 markAcceptancePassed()。注：同文件第 7 行的 acceptancePassRate 常量未被引用，见问题 14。 |
 | 补救练习 | 有 | 完成 | ui/remediation_page.dart；ui/acceptance_page.dart:128、308 进入补救；ui/level_page.dart:82-84 补救通过后清除。 |
 | 间隔复习 | 有（已合并） | **部分完成** | domain/spaced_review.dart 中的调度逻辑完整，但只被 test/spaced_review_test.dart 调用，没有界面或数据流接入。 |
 | 解锁下一单元首关（#254，已合并） | 在审 | 完成 | ui/unit_list_page.dart:23-27 首关按上一单元 acceptancePassed 锁定；domain/progress.dart:237；ui/acceptance_page.dart:119 写入；test/acceptance_unlock_test.dart。盘点状态过期。 |
@@ -132,3 +135,4 @@
 ## 变更记录
 
 - 2026-12-03：项目总监核对支线首次核对，依据 origin/main（369206d）与开放/已合并的 PR 状态。
+- 2026-12-03（第二次复核，同一分支追加提交）：复核全部 37 项的代码引用与 PR 状态。修正：计数口径（35 行 / 37 项，框架单列，不再计入「38 项」）；英语 90% 门槛的依据行（通过判定在第 52 行，第 7 行常量未被引用）；新增问题 12–14（物理入口未拦截、0024 第 5 条与在途物理 PR、英语常量未用）。物理第一章应用关不存在、英语与物理的判题接入、化学 3★ 无调用方、各 PR 状态均已重新核对，结论不变。
