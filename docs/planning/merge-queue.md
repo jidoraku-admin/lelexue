@@ -1,66 +1,59 @@
 # 合并队列快照（2026-12-03）
 
-- 状态：项目总监合并队列支线快照，覆盖更新；只做判断，不合并、不关闭任何 PR。合并由总监在 #68 确认后执行。
-- 基线：origin/main `369206d`（本轮 fetch 时）。
-- 依据：0018 第一节（PR 描述写明 head sha；附完整 analyze/test 输出；结果与 head sha 对应）与第二节（三行格式：`head:`、`命令:`、`结果:`）。
-- 开放 PR：26 个（含本快照 PR #318）。
+- 生成者：项目总监（合并队列支线）｜#68
+- 依据：docs/decisions/0018 第一、二节（PR 描述固定三行 `head: <sha>`、`命令:`、`结果:`，附完整测试输出，且与当前 head sha 一致；不满足则不合并）
+- main 基线：`369206d`
+- 本快照**不合并、不关闭任何 PR**；合并由总监在 #68 确认后执行。
+- 判定：可合并 3 个；缺证据 24 个。
+- 冲突说明：GitHub 显示全部 PR 与 main 当前无冲突（mergeable_state=clean）；下表「同文件重叠」指 PR 之间改动同一文件，先合并其一后其余可能冲突。
 
-## 结论汇总
+## 结论一览
 
-| 类别 | 数量 | PR |
-|---|---|---|
-| 可合并 | 2 | #320、#321 |
-| 缺证据（证据齐全，仅缺三行格式） | 9 | #286、#296、#298、#299、#300、#301、#303、#304、#306 |
-| 缺证据（无测试输出、输出不对应 head，或纯文档） | 15 | #302、#290、#259、#289、#307、#309、#310、#311、#312、#313、#314、#316、#317、#318、#319 |
-| 与其他开放 PR 文本冲突 | 7 | #286、#296、#298、#303、#306、#301、#304 |
-| 与 main 冲突 | 0 | — |
-| 与其他 PR 完全重复 | 0 | — |
-| 建议关闭（无改动） | 1 | #290 |
-
-## 逐个判断
-
-| PR | 分支 | head | 测试证据 | 三行格式 | 与其他开放 PR 的冲突 | 建议 |
+| PR | 标题 | 分支 | head | GitHub 状态 | 建议 | 说明 |
 |---|---|---|---|---|---|---|
-| #320 | feat/english-analytics-events-7 | b2fe01b | analyze 无问题；test 144 项全部通过 | 齐 | 无 | **可合并** |
-| #321 | feat/english-daily-plan-7 | 981496c | analyze 无问题；test 148 项全部通过 | 齐 | 无 | **可合并** |
-| #286 | feat/physics-issue-5-f12-stacked | bd9e5d5 | 齐（sha 写在小节标题） | 缺 | entry.dart 与 #296、#306 冲突 | 缺证据（补三行）；有冲突 |
-| #296 | feat/physics-issue-5-ch03-temperature | 9fd5074 | 齐，68 项 | 缺 | entry.dart 与 #286、#298、#303、#306 冲突 | 缺证据（补三行）；有冲突 |
-| #298 | feat/physics-issue-5-ch05-lens-concept | 7a222df | 齐，68 项 | 缺 | entry.dart 与 #296、#303、#306 冲突 | 缺证据（补三行）；有冲突 |
-| #299 | feat/chemistry-issue-6-unit2-level1-6q | 33f0547 | 齐，82 项 | 缺 | 无 | 缺证据（补三行） |
-| #300 | feat/chemistry-issue-6-guide-safety | 8320780 | 齐，83 项 | 缺 | 无 | 缺证据（补三行） |
-| #301 | feat/chemistry-issue-6-unit1-match | e1dd0b9 | 齐，91 项 | 缺 | README.md、entry.dart 与 #304 冲突 | 缺证据（补三行）；有冲突 |
-| #302 | feat/math-mastery-rules-f6 | f856cc5 | 未实际加载（本机 JDK 启动失败，仅用 Node 替代校验） | 缺 | 无 | 缺证据（需 MasteryRuleLoader 实测或 CI 结果） |
-| #303 | feat/physics-issue-5-ch06-mass-density | b2dc48d | 齐，68 项 | 缺 | entry.dart 与 #296、#298、#306 冲突 | 缺证据（补三行）；有冲突 |
-| #304 | feat/chemistry-issue-6-drop-level2 | f1abd02 | 齐，84 项 | 缺 | README.md、entry.dart 与 #301 冲突 | 缺证据（补三行）；有冲突 |
-| #306 | feat/physics-issue-5-data-loader | 191123c | 齐 | 缺 | entry.dart 与 #286、#296、#298、#303 冲突 | 缺证据（补三行）；有冲突 |
-| #290 | feat/physics-issue-5-ch02-sound-use | b283621 | 输出对应旧 head f8357c4，不对应当前 head | 缺 | 无改动（与 main 无差异） | 缺证据；建议关闭（本快照不关闭） |
-| #259 | design/math-unit02-guide | 8357a67 | 无（设计文档） | 缺 | 无 | 缺证据（文档 PR） |
-| #289 | feat/chemistry-issue-6-unit3-design | cf4908d | 无（文档） | 缺 | 无 | 缺证据（文档 PR） |
-| #307 | docs/wbs-english | 431d65b | 无（文档） | 缺 | 无 | 缺证据（文档 PR） |
-| #309 | docs/wbs-math | 05752ea | 无（文档） | 缺 | 无 | 缺证据（文档 PR） |
-| #310 | docs/wbs-chinese | ec05fcf | 无（文档） | 缺 | 无 | 缺证据（文档 PR） |
-| #311 | docs/wbs-physics | 585bd4a | 无（文档） | 缺 | 无 | 缺证据（文档 PR） |
-| #312 | docs/wbs-shared | e954a0e | 无（文档） | 缺 | 无 | 缺证据（文档 PR） |
-| #313 | docs/wbs-chemistry | f9b88cb | 无（文档） | 缺 | 无 | 缺证据（文档 PR） |
-| #314 | feat/shared-question-model-23 | 5067e08 | 写明「不适用」，无 analyze/test | 齐（命令/结果为「无」「不适用」） | 无 | 缺证据（文档 PR，见下方第 1 条） |
-| #316 | docs/finalize-queue | 53de727 | 无（文档） | 缺 | 无 | 缺证据（文档 PR） |
-| #317 | docs/inventory-verified | 74fdc02 | 无（文档） | 缺 | 无 | 缺证据（文档 PR） |
-| #318 | docs/merge-queue | feaf433 | 本快照 PR，本次覆盖更新 | 缺 | 无 | 缺证据（文档 PR） |
-| #319 | docs/design-prereview | 27da572 | 无（文档） | 缺 | 无 | 缺证据（文档 PR） |
+| #259 | [数学][设计] 第 2 岛向导与入口文案草稿（#3） | `design/math-unit02-guide` | `8357a671a` | clean | 缺证据 | 无「命令/结果」行与测试输出；纯文档，请补「命令：无代码变更」「结果：不适用」。stage:design-final，合并不等于总监定稿。 |
+| #286 | [物理][开发] 第二章声音的音调观测关：先预测再对照（F12，#5） | `feat/physics-issue-5-f12-stacked` | `bd9e5d55e` | clean | 缺证据 | 无三行证据。与 296/298/303/306 同改 apps/physics/lib/entry.dart，合并后其余需重新检查。 |
+| #289 | docs(chemistry): 第三单元设计草案与四维度自审（v0.19，Refs #6） | `feat/chemistry-issue-6-unit3-design` | `cf4908db3` | clean | 缺证据 | 无三行证据与测试输出。 |
+| #290 | [物理][开发] 第二章应用关「声的利用与噪声控制」（Refs #5） | `feat/physics-issue-5-ch02-sound-use` | `b283621a3` | clean | 缺证据 | 与 main 无差异（changed_files=0，additions=0），疑似已合并或空分支；建议总监确认后处理（本队列不关闭）。 |
+| #296 | [物理][开发] 第三章概念关「温度」（Refs #5） | `feat/physics-issue-5-ch03-temperature` | `9fd50744d` | clean | 缺证据 | 无三行证据。与其他物理 PR 同改 apps/physics/lib/entry.dart（同文件冲突风险）。 |
+| #298 | [物理][开发] 第五章概念关「透镜的会聚与发散」（Refs #5） | `feat/physics-issue-5-ch05-lens-concept` | `7a222df78` | clean | 缺证据 | 无三行证据。与其他物理 PR 同改 apps/physics/lib/entry.dart（同文件冲突风险）。 |
+| #299 | [化学][开发] 第二单元 1★ 题目补足到每个知识点 6 题（学科内，Refs #6） | `feat/chemistry-issue-6-unit2-level1-6q` | `33f054712` | clean | 缺证据 | 无三行证据与测试输出。 |
+| #300 | [化学][开发] 烧杯固定安全提示（练习页每题顶部，#6） | `feat/chemistry-issue-6-guide-safety` | `832078042` | clean | 缺证据 | 无三行证据与测试输出。 |
+| #301 | feat(chemistry): 第一单元「仪器配对」仪器与用途（学科内，Refs #6） | `feat/chemistry-issue-6-unit1-match` | `e1dd0b919` | clean | 缺证据 | 无三行证据。与 304 同改 apps/chemistry/lib/entry.dart 与 README.md，两者需先排序再 rebase（有冲突风险）。 |
+| #302 | [数学][开发] 掌握规则文件 mastery-rules/math.json（F6，#3，Refs #92） | `feat/math-mastery-rules-f6` | `f856cc5ad` | clean | 缺证据 | 无 head / 命令 / 结果行。文件位于 services/data-platform/，按 #92 由学科提交，需数据平台审核；不在数学负责范围的常规合并路径内，请总监确认。 |
+| #303 | [物理][开发] 第六章概念关「质量与密度」（Refs #5） | `feat/physics-issue-5-ch06-mass-density` | `b2dc48dc6` | clean | 缺证据 | 无三行证据。与其他物理 PR 同改 apps/physics/lib/entry.dart（同文件冲突风险）。 |
+| #304 | feat(chemistry): 第一单元「下落选择」2★ 应用题（学科内，Refs #6） | `feat/chemistry-issue-6-drop-level2` | `f1abd0291` | clean | 缺证据 | 无三行证据。与 301 同改 apps/chemistry/lib/entry.dart 与 README.md（有冲突风险）。 |
+| #306 | [物理][开发] 选择题关卡数据加载层，第二章概念关改为数据文件（0024，Refs #5） | `feat/physics-issue-5-data-loader` | `191123c5e` | clean | 缺证据 | 无三行证据。与其他物理 PR 同改 apps/physics/lib/entry.dart（同文件冲突风险）；改动 10 文件、删除 146 行。 |
+| #307 | [英语][规划] 英语 WBS 进度表（#2，仅规划，待总监审核） | `docs/wbs-english` | `431d65bf6` | clean | 缺证据 | 纯文档（WBS 规划），无三行证据。 |
+| #309 | [数学][规划] 数学 WBS 进度表（#3，仅规划，待总监审核） | `docs/wbs-math` | `3a12f132a` | clean | 缺证据 | 纯文档（WBS 规划），无三行证据。 |
+| #310 | docs(planning): 语文 WBS 进度表（#4，仅规划） | `docs/wbs-chinese` | `5b49f8fbd` | clean | 缺证据 | 纯文档（WBS 规划），无三行证据。 |
+| #311 | docs(physics): 物理 WBS 进度表（#5，仅规划，待总监审核） | `docs/wbs-physics` | `585bd4a98` | clean | 缺证据 | 纯文档（WBS 规划），无三行证据。 |
+| #312 | [共通][规划] 共通与数据平台 WBS 进度表（#23、#92，仅规划） | `docs/wbs-shared` | `cff154dfb` | clean | 缺证据 | 纯文档（WBS 规划），无三行证据。 |
+| #313 | docs(planning): 化学 WBS 进度表（规划草案，Refs #6） | `docs/wbs-chemistry` | `ab09dd5bb` | clean | 缺证据 | 纯文档（WBS 规划），无三行证据。 |
+| #314 | docs(shared): 0022 题目模型与校验契约草案 v0.1（#23） | `feat/shared-question-model-23` | `5067e08d9` | clean | 缺证据 | 命令/结果写「无/不适用」，纯文档草案，无测试输出。若总监认定文档 PR 免测试，可直接按文档类处理；合并不等于定稿。 |
+| #316 | [项目总监｜全项目｜#68] 定稿待审清单（待总监审核） | `docs/finalize-queue` | `53de7272a` | clean | 缺证据 | 纯文档，无三行证据。 |
+| #317 | docs(planning): 游戏功能盘点核对表（#68，待总监审核） | `docs/inventory-verified` | `49b1fcd9c` | clean | 缺证据 | 纯文档，无三行证据。 |
+| #318 | [项目总监｜全项目｜#68] 合并队列快照（待总监审核） | `docs/merge-queue` | `57075082c` | clean | 缺证据 | 合并队列快照（即本文件所在 PR，本轮已更新内容）；无三行证据，按文档类处理。 |
+| #319 | docs(planning): 设计稿四维度预审意见（#68，待总监定稿） | `docs/design-prereview` | `d7d98f872` | clean | 缺证据 | 纯文档，无三行证据。 |
+| #320 | [英语][开发] 埋点事件模型与本地待发布队列（#7，#269 认领） | `feat/english-analytics-events-7` | `b2fe01b09` | clean | 可合并 | head / 命令 / 结果三行齐全，analyze（No issues found）与 test（All tests passed，144 项）完整输出与 head sha 一致；GitHub 显示与 main 无冲突；与 321 无文件重叠。 |
+| #321 | [英语][开发] 每日学习计划（#7，#68 认领） | `feat/english-daily-plan-7` | `981496c12` | clean | 可合并 | head / 命令 / 结果三行齐全，analyze（No issues found）与 test（All tests passed，148 项）完整输出与 head sha 一致；与 main 无冲突；与 320 无文件重叠。 |
+| #322 | [共通][开发] 家长与学生登录凭证：口令哈希、规则与失败锁定（0019，Refs #23） | `feat/shared-parent-login-23` | `3dcae6843` | clean | 可合并 | head / 命令 / 结果三行齐全，窄范围 mvn test 完整输出（21 项，BUILD SUCCESS）与 head sha 一致。注：仅窄范围，全套件以 CI MySQL 为准（PR 已说明本地基线失败，与本 PR 无关）；合并不代表登录上线，法务复核仍须完成。 |
 
-注：所有 26 个 PR 的 head 与对应远端分支一致；26 个 PR 的 mergeable_state 均为 clean（相对 main 无冲突）。
+## 可合并（3）
+- #320 英语埋点事件模型（#7）
+- #321 英语每日学习计划（#7）
+- #322 共通家长登录凭证（#23，窄范围测试）
 
-## 需总监裁定
+## 缺证据（24）
+按 0018 第三节，证据不通过的 PR 在 PR 下留言说明缺什么；本快照不代为留言。补证据的最小形式：三行 `head` / `命令` / `结果`，并附测试或命令的完整输出；纯文档写明「无代码变更」。
 
-1. **纯文档 PR（13 个）**：0018 第一节的证据条件是「完整测试输出」，纯文档 PR 没有测试输出，按字面全部缺证据。请裁定是否为纯文档 PR 设豁免（例如「命令: 无 / 结果: 不适用」即可合并）。若豁免，#314 即可进入可合并。
-2. **#290**：文件差异为空，输出对应的是撤回前的 f8357c4。建议关闭，本快照不关闭。
-3. **#302**：未实际运行 `MasteryRuleLoader`，仅 Node 静态校验。需要 CI 或本地实测结果后再判断。
-4. **物理 entry.dart 冲突链**：#286、#296、#298、#303、#306 两两中有多组冲突（见上表）。建议一次只合并一个，其余 rebase 后重新出证据。合并顺序请总监定。
-5. **化学 #301 与 #304**：README.md 与 entry.dart 冲突，需先定先后。
-6. **三行格式**：标注为「仅缺三行格式」的 9 个 PR，证据内容已齐，补上 `head:`、`命令:`、`结果:` 三行后即可按 0018 进入判断。
+## 需总监关注（不影响可合并判定）
+- 物理 #286、#296、#298、#303、#306 同改 `apps/physics/lib/entry.dart`，建议按顺序合并并逐个 rebase。
+- 化学 #301、#304 同改 `apps/chemistry/lib/entry.dart` 与 `README.md`，需先排序。
+- #290 与 main 无差异，疑似已合并或空分支。
+- #302 位于 services/data-platform/，需确认归口。
+- #314 与 #259 为设计/契约草案，合并不等于总监定稿（stage:design-final 仍待定稿）。
+- #318 为本队列的既有快照 PR，本轮已在原分支覆盖更新，未另开新 PR，避免重复。
 
-## 与上一版快照的差异
-
-- 上一版（#318 原内容）把 #320 列为可合并、#286 与 #301 列为需裁定、五个 PR 列为「决定冲突」。本版改按 0018 第一、二节的证据条件逐个核对，并增加两两文本冲突检查（git merge-tree）。
-- 上一版的 #296、#298、#299、#303、#304 的「决定冲突」未在本版复核，本版不作结论。
-
+---
+_本快照由项目总监（合并队列支线）生成，待总监审核。_
