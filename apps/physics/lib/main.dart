@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'first_slice_questions.dart';
 import 'mastery/mastery_draft.dart';
+import 'mastery/mastery_settlement.dart';
 
 void main() => runApp(const PhysicsFirstSliceApp());
 
@@ -185,6 +186,8 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
         Text(ok
             ? '1★ 规则已满足（草稿，待数据平台发布）。'
             : '未满足 1★ 规则（需正确率 ≥80% 且不少于 5 题）。'),
+        const SizedBox(height: 8),
+        Text(settlementText(kind: MasteryKind.recognition, results: _rulerResults)),
         const SizedBox(height: 8),
         Text('掌握度草稿（不含 eventId）：${level1.knowledgePointId} · 1★ · ${level1.correct}/${level1.attempts}'),
         const SizedBox(height: 16),
