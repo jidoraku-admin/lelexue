@@ -1,8 +1,8 @@
-# 数学 WBS 进度表（规划草案，修订 2）
+# 数学 WBS 进度表（规划草案，修订 3）
 
 【规划｜数学｜#3】仅规划文档，待总监审核。本文件不改动任何代码，不替代设计定稿。
 
-- 依据基线：origin/main 369206d（2026-12-03 核对）。修订 2 在修订 1（fad462b）基础上补入决定 0025，并更正若干核实结论。
+- 依据基线：origin/main 369206d（2026-12-03 核对）。修订 2 在修订 1（fad462b）基础上补入决定 0025，并更正若干核实结论。修订 3 仅更正 #224 的提交引用（cbafe1c 已不在 main 历史中），其余内容不变。
 - 学科：数学（人教版小学三年级上册，7 个单元）。负责对话：数学对话（#3）。
 - 工作量为粗估人日，仅用于排期讨论，不是承诺。
 - 「代码现状」一列只写能在仓库中核实的内容；无法核实的标「未核实」。
@@ -29,7 +29,7 @@
 | MA-04 | 第 1 单元题目 k001–k006（题干、答案、干扰项） | 设计草案 §2；`math-unit01-guide-hints-draft.md` 第二节 | 有：`math-g3-unit01-items.json`（6 题）；`items_loader.dart`、`judge.dart`，测试 `items_loader_test.dart`、`judge_test.dart`。k006 题干与「观察」关系较弱（草稿已提出待总监决定），目前仍标为 observe_choice | 待总监定稿（guide-hints 草稿为 v0.1，未定稿） | MA-01（教材核对）；题库规则 0022 | 数学（设计、开发） | 0.5 | M0 |
 | MA-05 | 视视向导角色与提示文案 | `math-unit01-guide-hints-draft.md` 第一、二节 | 有（文案）：开场台词 `unit01_page.dart`（commit 433a889）；提示与草稿一致（items JSON 的 `hint` 字段）。未做：角色形象（草稿明确「需设计定稿」） | 待总监定稿（角色形象与提示） | 无（形象另需美术资源，人员未核实） | 数学（设计）；形象美术未核实 | 1（文案）；形象另计 | M0 |
 | MA-06 | 答错提示与立即重试 | 设计草案 §2「失败反馈」 | 有：`unit01_page.dart` 错误反馈（无 `hint` 时的兜底文案「别着急，换个角度再看一次。」） | 已定稿（设计草案 §2 所述规则，随 MA-04 一并定稿） | MA-04 | 数学（开发） | 0.5（测试） | M1 |
-| MA-07 | 经验与等级（XpLedger） | 设计草案 §2「升级」；`math-level-unlock-design-draft.md` §0 | 有：`apps/math/lib/xp/xp_ledger.dart`（`XpConfig` 占位 10 / 50），测试 `xp_ledger_test.dart`，经 #224（已合并，commit cbafe1c）。未做：持久化（仅会话内累计，见 MA-12） | 数值为占位，待试玩校准（待总监决定校准结论） | MA-08 | 数学（开发） | 1（数值校准） | M1 |
+| MA-07 | 经验与等级（XpLedger） | 设计草案 §2「升级」；`math-level-unlock-design-draft.md` §0 | 有：`apps/math/lib/xp/xp_ledger.dart`（`XpConfig` 占位 10 / 50），测试 `xp_ledger_test.dart`，经 #224（已合并；merge commit cbafe1c 已不在当前 main 历史中，以文件路径为准）。未做：持久化（仅会话内累计，见 MA-12） | 数值为占位，待试玩校准（待总监决定校准结论） | MA-08 | 数学（开发） | 1（数值校准） | M1 |
 | MA-08 | 1★ 掌握草稿规则（F5） | `mastery_rules.dart` 注释引用 #191 总监定稿（2026-11-29） | 有：`apps/math/lib/mastery/mastery_rules.dart`（`mathLevel1Rule`：正确率 ≥ 80%，作答 ≥ 5 次，首次达到给经验）；`mastery_tracker.dart`；测试 `mastery_test.dart` | 已定稿（代码注释引用总监结论） | 无 | 数学（开发） | 已完成 | M1 |
 | MA-09 | 掌握度规则文件 `mastery-rules/math.json`（F6） | `services/data-platform/MASTERY_RULES.md`；#92 总监裁定（规则文件由各学科提交，数据平台审核格式） | 在审：PR #302（`feat/math-mastery-rules-f6`，开放）。PR 描述称本机未能用 `MasteryRuleLoader` 实际加载，仅用 Node 按校验规则检查 | 已定稿（数值与 MA-08 一致，只声明 1★） | MA-08；数据平台用 `MasteryRuleLoader.load` 实际跑一次 | 数学（提交）；数据平台（审核，#92） | 0.5 | M2 |
 | MA-10 | 等级解锁判断与第 2 岛锁定/开放入口 | `math-level-unlock-design-draft.md` §1（Q1 等级门槛、Q2 只开入口）、§2、§3；#241（已合并） | 有：`island_unlock.dart`、`unlock/island_entry_page.dart`、`entry.dart`（124–125 行，锁定文案「升到 N 级开放」）；测试 `island_unlock_test.dart`、`island_entry_test.dart`。PR 历史：#270（已合并）→ 由 #284（已合并，2026-12-02，commit 0d39ca4）按总监定稿替换；#258（未合并，已关闭）；#284 的 PR 描述称「替换 #270 的推荐方案实现」 | 已定稿（代码注释称「总监 2026-12-01 #68 定稿」）。未核实：`docs/decisions/` 中无对应记录；#241 标签仍为 needs-decision，需补登记录 | MA-07 | 数学（开发） | 已完成；记录补登 0.5 | M1 |
@@ -111,7 +111,7 @@
 
 ## 五、风险与待核实项
 
-- 修订 1 中「未核实 #224」已更正：#224（「经验与等级」，commit cbafe1c）已合并。`math-level-unlock-design-draft.md` §0 所引「#224」有效，但其日期「总监 2026-11-30 决定」与代码注释（2026-11-29）不一致。
+- 修订 1 中「未核实 #224」已更正：#224（「经验与等级」）已合并。其 merge commit cbafe1c 已不在当前 main 历史中（main 于 2026-12-03 被强制更新），本表以文件路径（`xp/xp_ledger.dart` 等）为准。`math-level-unlock-design-draft.md` §0 所引「#224」有效，但其日期「总监 2026-11-30 决定」与代码注释（2026-11-29）不一致。
 - #247（第 1–7 单元页码与顺序核对）已合并，修订 1 中的「已合并」判断成立。
 - 第 1 单元题目数：items JSON 为 6 题（match_viewpoint 2、observe_choice 4），与 MA-04 一致。
 - `docs/product/math.md`（#3 初始任务）未在仓库中找到，已由 `math-design-v0.1-draft.md` 代替。
