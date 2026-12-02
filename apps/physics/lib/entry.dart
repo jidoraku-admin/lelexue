@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
+import 'ch02_sound_concept_page.dart';
 import 'main.dart' show FirstSlicePage;
 import 'p2_speed_page.dart';
 import 'p3_uniform_page.dart';
@@ -39,31 +40,35 @@ class _PhysicsEntry extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const FirstSlicePage()),
-            ),
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const FirstSlicePage())),
             child: const Text('P1 赛道测速：刻度尺读数'),
           ),
           const SizedBox(height: 12),
           ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const P2SpeedPage()),
-            ),
+            onPressed: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const P2SpeedPage())),
             child: const Text('P2 测量小车的平均速度'),
           ),
           const SizedBox(height: 12),
           ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const P3UniformPage()),
-            ),
+            onPressed: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const P3UniformPage())),
             child: const Text('P3 判断匀速与变速'),
           ),
           const SizedBox(height: 12),
           ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const P4FramePage()),
-            ),
+            onPressed: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const P4FramePage())),
             child: const Text('P4 选择参照物'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const Ch02SoundConceptPage()),
+            ),
+            child: const Text('第二章 概念关：声音的产生与传播'),
           ),
         ],
       ),
