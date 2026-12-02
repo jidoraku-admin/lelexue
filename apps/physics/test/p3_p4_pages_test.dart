@@ -17,16 +17,20 @@ Widget _app() => MaterialApp(
     );
 
 void main() {
-  testWidgets('入口可进入 P3 与 P4', (tester) async {
+  testWidgets('入口中 P3、P4 在前一关通过前锁定', (tester) async {
     await tester.pumpWidget(_app());
-    await tester.tap(find.text('P3 判断匀速与变速'));
-    await tester.pumpAndSettle();
-    expect(find.byType(P3UniformPage), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.arrow_back));
-    await tester.pumpAndSettle();
+    final p3 = tester.widget<ElevatedButton>(
+        find.ancestor(of: find.textContaining('P3 判断匀速与变速'), matching: find.byType(ElevatedButton)));
+    expect(p3.onPressed, isNull);
+    final p4 = tester.widget<ElevatedButton>(
+        find.ancestor(of: find.textContaining('P4 选择参照物'), matching: find.byType(ElevatedButton)));
+    expect(p4.onPressed, isNull);
+  });
 
-    await tester.tap(find.text('P4 选择参照物'));
-    await tester.pumpAndSettle();
+  testWidgets('P3、P4 页面可单独渲染', (tester) async {
+    await tester.pumpWidget(MaterialApp(home: const P3UniformPage()));
+    expect(find.byType(P3UniformPage), findsOneWidget);
+    await tester.pumpWidget(MaterialApp(home: const P4FramePage()));
     expect(find.byType(P4FramePage), findsOneWidget);
   });
 

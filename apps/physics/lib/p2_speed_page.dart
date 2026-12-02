@@ -1,6 +1,9 @@
 // 第一章 P2「测量小车的平均速度」页面：输入「数值 + 单位」，用 speed_answer.dart 判题。
 import 'package:material_ui/material_ui.dart';
 
+import 'core/slice_progress.dart';
+import 'mastery/mastery_settlement.dart';
+
 import 'core/speed_answer.dart';
 import 'p2_speed_questions.dart';
 
@@ -113,10 +116,21 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
 
   Widget _buildSummary() {
     final correct = _results.where((r) => r).length;
+    final passed = passesSliceLevel(correct: correct, total: _results.length);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text('本关结束：答对 $correct / ${_results.length}'),
+        const SizedBox(height: 8),
+        Text(passed ? '已通关。' : '未通关：需正确率 ≥80% 且不少于 5 题。'),
+        const SizedBox(height: 8),
+        Text(settlementText(kind: MasteryKind.application, results: _results)),
+        const SizedBox(height: 16),
+        if (Navigator.canPop(context))
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(passed),
+            child: const Text('返回观测区'),
+          ),
       ],
     );
   }
