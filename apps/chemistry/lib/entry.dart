@@ -8,6 +8,7 @@ import 'content/chemistry_unit1_level2_content.dart';
 import 'content/chemistry_unit1_level3_content.dart';
 import 'content/chemistry_unit2_level2_content.dart';
 import 'content/chemistry_unit1_drop_content.dart';
+import 'content/chemistry_unit1_drop_level2_content.dart';
 import 'content/chemistry_unit2_level3_content.dart';
 import 'scoring/chemistry_scoring.dart';
 import 'slices/e1_collect_method/e1_page.dart';
@@ -186,6 +187,19 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               ),
             ),
             child: const Text('U1 下落选择 物理变化与化学变化'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => U1DropSelectPage(
+                  scoring: _scoring,
+                  questions: u1DropLevel2Questions,
+                  title: 'U1 下落选择 应用 物理变化与化学变化',
+                ),
+              ),
+            ),
+            child: const Text('U1 下落选择 应用 物理变化与化学变化（2★）'),
           ),
           const SizedBox(height: 24),
           for (final item in _unit2Level2Entries)
