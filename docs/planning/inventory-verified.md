@@ -1,0 +1,134 @@
+# 游戏功能盘点核对表（2026-12-03，项目总监核对支线）
+
+依据：docs/architecture/game-feature-inventory.md（2026-12-02 盘点，原文未改动）。
+方法：逐条读取 origin/main 代码（apps/*、packages/shared、services/identity）、相关 PR 的状态、审核意见与文件差异，以及 docs/decisions/0024 与 docs/product/physics.md。
+本表是核对，不是验收；验收以总监按 stage:acceptance 执行为准。
+
+## 结论标记
+
+- 完成：代码或文档存在，判题或数据流已接入界面，且与设计一致。
+- 部分完成：存在一部分，但缺少判题、接入或某个关键环节。
+- 未完成：代码或 PR 中没有对应内容。
+- 无法判定：依据不足，需学科或总监确认。
+
+盘点原表中「在审」「有」「未核实」的 36 行（化学「学习进度页、向导台词、3★ 复习」一行拆为 3 项，共 38 项）。
+
+## 核对汇总
+
+| 类别 | 项数 | 完成 | 部分完成 | 未完成 | 无法判定 |
+|---|---|---|---|---|---|
+| 框架 | 1 | 0 | 1 | 0 | 0 |
+| 英语 | 7 | 5 | 2 | 0 | 0 |
+| 数学 | 3 | 3 | 0 | 0 | 0 |
+| 语文 | 5 | 5 | 0 | 0 | 0 |
+| 物理 | 9 | 6 | 0 | 3 | 0 |
+| 化学 | 10 | 8 | 1 | 1 | 0 |
+| 共通 | 3 | 3 | 0 | 0 | 0 |
+| 合计 | 38 | 30 | 4 | 4 | 0 |
+
+注：「未完成」包括：物理「第三至五章概念关」（#296、#298 审核不通过，#297 已关闭）、「第二章应用关」（#290 内容已撤回）、「第一章应用关」（不存在）；化学「第一单元仪器配对」（#301，审核不通过，题目常量违反 0024）。
+「完成」中的化学「第一、二单元 2★/3★ 内容」与物理「第二章概念关」，其内容形式仍违反或待按 0024 数据化，见下文问题 9、10。
+
+## 需要总监注意的问题
+
+1. **盘点表中状态过期（已合并的 PR 仍标「在审」「在途」）**：#254、#262、#265、#282、#280、#284、#291、#292、#288、#271、#253、#229、#240、#239 均已合并；#211 已关闭被 #239 替代。盘点表的状态需要更新。
+2. **英语「框架玩法」的说明不准确**：盘点称英语与语文使用共通框架，但 apps/english 中没有任何文件引用 packages/shared/lib/game_kit。只有语文（16 个文件，含测试）引用。game_kit.dart 自身注明「只定义接口，不含实现」。
+3. **物理第一章应用关不存在**：apps/physics 中没有对应页面，entry.dart 也没有入口。docs/product/physics.md 第 2.2 节规定每章有应用关，但第 6.2、6.4 节对第一章的映射只列了「P1–P4、速度挑战、数据判读」，没有明确的第一章应用关。需要物理学科确认：第一章是否需要应用关，或其内容是否由 P1–P4 覆盖。
+4. **多个在审 PR 被审核不通过，原因都是 0024 第 1 条（按章内容代码）**：
+   - #296（第三章概念关）、#298（第五章概念关）：审核第 4 项不通过，题目以 Dart 常量写入。
+   - #301（化学第一单元仪器配对）：玩法代码可保留，但题目常量违反 0024。
+   - #290（物理第二章应用关）：题目常量已撤回（b283621），该 PR 相对 main 的差异为空。
+   - #297（第四章概念关）：已关闭未合并。
+5. **化学 3★ 复习未真正生效**：
+   - apps/chemistry/lib/config.dart 第 3 行 chemistryReviewInterval = null，按 #291 设计，间隔未配置时 3★ 关闭。
+   - ChemistryScoring.recordReview（lib/scoring/chemistry_scoring.dart 第 82 行）在 lib 中没有调用方，练习流程不会记录「复习通过」，因此 3★ 在现有界面下无法达到。
+   - 复习题选取（lib/scoring/review_selection.dart）只被测试使用。
+6. **英语间隔复习只有领域逻辑**：apps/english/lib/domain/spaced_review.dart 的 planDailyReview 与 ReviewSchedule 只被 test/spaced_review_test.dart 调用，没有接入界面或数据流。
+7. **英语第 2、3 单元知识点清单为草稿**：apps/english/lib/domain/knowledge_points.dart 文件头注明「validation 为 not_checked，核对完成前不得发布」，入口已接入地图。
+8. **数学第 2 岛解锁门槛为占位值**：apps/math/lib/unlock/island_unlock.dart 注明「后台配置的占位值」，第 2 岛需要等级 2。
+9. **化学第一、二单元 2★/3★ 内容仍是 Dart 常量**：chemistry_unit1_level2/3、chemistry_unit2_level2/3 等文件违反 0024 第 1 条，应数据化（0024 已注明「已有代码，接受合并，但不作为后续单元的模板」）。
+10. **物理第二章概念关同样为 Dart 常量**：ch02_sound_concept_questions.dart。0024 注明已有代码接受合并，但需数据化。
+11. **PR #296 审核时的 head 已变动**：审核记录 head 为 c36a498，当前 head 为 9fd50744（合并 main 的提交）。第 4 项问题仍然存在，但审核记录与当前 head 不再对应，下一轮审核需要重新对齐 head。
+
+## 逐项核对
+
+### 框架
+
+| 功能 | 原状态 | 核对结论 | 依据 |
+|---|---|---|---|
+| 框架玩法（配对、下落选择、出牌、猜测） | 部分 | 部分完成 | packages/shared/lib/game_kit/game_kit.dart 只定义接口（文件头注明「不含实现」）。仅 apps/chinese 引用（16 个文件）。英语、数学、物理、化学均未引用，英语有自己的实现（见下）。 |
+
+### 英语
+
+| 功能 | 原状态 | 核对结论 | 依据 |
+|---|---|---|---|
+| 练习引擎与题型（下落、配对、猜测、UNO） | 有 | 完成 | 下落：ui/falling_game_page.dart:126 调用 domain/falling_round.dart:56 hit()；配对：ui/match_game_page.dart:51-55 调用 MatchGame.flip；UNO：ui/word_uno_page.dart:57,69 调用 WordUno.play（domain/word_uno.dart:93）；猜测：ui/guess_game_page.dart:48,57 调用 TwentyQuestions.ask/guess（domain/twenty_questions.dart:51,62）。 |
+| 单元地图与关卡 | 有 | 完成 | ui/unit_map_page.dart、ui/level_page.dart；首关受验收门槛约束（unit_map_page.dart:108-110）。 |
+| 单元验收与 90% 门槛 | 有 | 完成 | domain/unit_acceptance.dart:7 acceptancePassRate = 0.9；ui/acceptance_page.dart:119 markAcceptancePassed()。 |
+| 补救练习 | 有 | 完成 | ui/remediation_page.dart；ui/acceptance_page.dart:128、308 进入补救；ui/level_page.dart:82-84 补救通过后清除。 |
+| 间隔复习 | 有（已合并） | **部分完成** | domain/spaced_review.dart 中的调度逻辑完整，但只被 test/spaced_review_test.dart 调用，没有界面或数据流接入。 |
+| 解锁下一单元首关（#254，已合并） | 在审 | 完成 | ui/unit_list_page.dart:23-27 首关按上一单元 acceptancePassed 锁定；domain/progress.dart:237；ui/acceptance_page.dart:119 写入；test/acceptance_unlock_test.dart。盘点状态过期。 |
+| Unit 2、3 知识点清单与验收入口（#265 已合并，#190 继续） | 在审 | **部分完成** | domain/knowledge_points.dart:50、88 有清单，文件头注明清单为草稿、validation 为 not_checked；入口已接入 ui/unit_map_page.dart:120-135。内容核对未完成。 |
+
+### 数学
+
+| 功能 | 原状态 | 核对结论 | 依据 |
+|---|---|---|---|
+| 第一单元游戏（unit01） | 有 | 完成 | unit01/judge.dart:28-31 judgeChoice（所选必须为选项且等于答案）；unit01/unit01_page.dart:34 调用，:84 作答按钮。 |
+| 等级解锁与第 2 岛入口（#284，已合并） | 在审 | 完成 | unlock/island_unlock.dart（IslandUnlockTable）；entry.dart:51-68 解锁提示；unlock/island_entry_page.dart 入口页。门槛为占位值，见问题 8。盘点状态过期。 |
+| 向导 | 有 | 完成 | unit01/unit01_page.dart:75 向导开场（guide-opening）；答错时显示 judge.dart 的 hint（unit01_page.dart:41）。 |
+
+### 语文
+
+| 功能 | 原状态 | 核对结论 | 依据 |
+|---|---|---|---|
+| 字与拼音配对 | 有 | 完成 | domain/match_session.dart:66-77 判定；ui/match_page.dart:40 调用。 |
+| 偏旁选字 | 有 | 完成 | domain/radical_pick_session.dart:87-97；ui/radical_pick_page.dart:36 调用。 |
+| 句中选词填空 | 有 | 完成 | domain/sentence_fill_session.dart:94-104；ui/sentence_fill_page.dart:40 调用。 |
+| 阅读选择题 | 有 | 完成 | domain/reading_session.dart:64-89 pick()；ui/reading_page.dart:41 调用。 |
+| 举一反三选词迁移（#292，已合并） | 在审 | 完成 | PR #292 在 sentence_fill_adapter.dart、entry.dart、chinese-unit1.json 中加入迁移题（transferFills），与句中选词填空共用会话与界面。盘点状态过期。 |
+
+### 物理
+
+| 功能 | 原状态 | 核对结论 | 依据 |
+|---|---|---|---|
+| 第一章 P1 刻度尺读数（首关） | 有 | 完成 | first_slice_questions.dart:30-37 judgeQuestion（isCorrectRulerLength，core/readings.dart）；main.dart:46-55 _submit 判题。 |
+| 第一章 P2–P4 | 有 | 完成 | core/speed_answer.dart judgeSpeedAnswer（数值与单位，允许误差 2%）；p2_speed_page.dart:33-39 判题；p3_uniform_page.dart:31,60 判题；p4_frame_page.dart:30,59 判题。 |
+| 第一章章 Boss 与补救 | 有 | 完成 | ch01_boss_logic.dart（BossAttempt，通过门槛 6 点伤害）；ch01_boss_page.dart:42 answer()，:65 remediationFor()。 |
+| 第一章徽章预览、闯关顺序（#288，已合并） | 有 | 完成 | core/slice_progress.dart:19 isUnlocked、:27 badgeEarned；entry.dart 按顺序锁定。徽章为本地预览（文案「尚未上报」）。 |
+| 灯灯引导（#271，已合并） | 有 | 完成 | main.dart:95 _introDismissed（首关开场引导）；test/p1_intro_test.dart。 |
+| 第二章概念关 | 有 | 完成（判题有效，内容待数据化） | ch02_sound_concept_page.dart:30、59 判题；ch02_sound_concept_questions.dart 为 Dart 常量，按 0024 第 1 条应数据化。 |
+| 第三至五章概念关（#296、#297、#298） | 在审 | **未完成（待修改）** | #297 已关闭未合并（审核第 4 项不通过，0024）。#296 审核不通过（第 4 项，0024，题目常量在 ch03_temperature_questions.dart）。#298 审核不通过（第 4 项，0024，题目常量在 ch05_lens_concept_questions.dart）。三者的判题代码在 PR 分支中存在（如 ch05_lens_concept_page.dart:30、59）。 |
+| 第二章应用关（#290） | 在审 | **未完成** | PR #290 的首个提交 525bad2 加入题目常量，审核第 4 项不通过；提交 b283621 撤回了该常量（依据 0024）。当前相对 main 的文件差异为空（compare: files = 0），PR 没有可合并内容。 |
+| 第一章应用关 | 未核实 | **未完成**（代码中不存在；设计需物理确认） | apps/physics/lib 中没有应用关页面，entry.dart 没有入口。docs/product/physics.md 第 6.2、6.4 节对第一章只列「P1–P4、速度挑战、数据判读」，未列应用关。见问题 3。 |
+
+### 化学
+
+| 功能 | 原状态 | 核对结论 | 依据 |
+|---|---|---|---|
+| 第一单元下落选择 | 有 | 完成 | slices/u1_drop_select/u1_drop_select_page.dart:40 q.isCorrect(option)；content/question.dart:30。 |
+| 第一单元仪器配对（#301） | 在审 | **在审，审核不通过（第 4 项）** | 玩法代码 slices/u1_match/u1_match_page.dart:53 判定正确；但 content/chemistry_unit1_match_content.dart 以 Dart 常量写入 6 题，违反 0024 第 1、3、4 条。审核意见要求改为数据文件。 |
+| 第一、二单元 2★/3★ 内容 | 有 | 完成（内容形式违反 0024） | content/chemistry_unit1_level2/3_content.dart、chemistry_unit2_level2/3_content.dart 等。0024 注明已有代码接受合并，但需数据化。 |
+| E1 收集方法选择 | 有 | 完成 | slices/e1_collect_method/e1_page.dart 使用 QuizPage；quiz_page.dart:48 q.isCorrect。 |
+| E2 过氧化氢制氧 | 有 | 完成（第一版为选择题） | slices/e2_h2o2_oxygen/e2_page.dart 使用 QuizPage；文件头注明拖拽组装待框架第二批，第一版为学科内选择与预测（#197）。 |
+| E3 带火星木条检验 | 有 | 完成 | slices/e3_oxygen_test/e3_page.dart 使用 QuizPage（e3Questions）。 |
+| E4 木炭、铁丝燃烧（#262，已合并） | 有（在途） | 完成 | slices/e4_charcoal_iron/e4_page.dart 使用 QuizPage（e4Questions，安全提示 e4SafetyNotice）。盘点「在途」已过期。 |
+| 学习进度页（#282，已合并） | 有 | 完成 | slices/progress_page.dart 只读展示 scoring.isMastered；第 3 级在 reviewInterval 为空时显示「尚未启用」（progress_page.dart:80）。 |
+| 向导台词（#280，已合并） | 有 | 完成 | content/chemistry_guide.dart guideOpeningLine；quiz_page.dart:15 与 u1_drop_select_page.dart:87 显示。 |
+| 3★ 间隔复习（#291，已合并） | 有 | **部分完成** | scoring/chemistry_scoring.dart:82 recordReview 有判定逻辑（含间隔与答对条件），单测在 test/chemistry_scoring_test.dart。但：(a) config.dart:3 chemistryReviewInterval = null，3★ 关闭；(b) recordReview 在 lib 中无调用方；(c) scoring/review_selection.dart 的复习题选取只被测试使用。见问题 5。 |
+
+### 共通
+
+| 功能 | 原状态 | 核对结论 | 依据 |
+|---|---|---|---|
+| 家长登录设计（#253，0019） | 有 | 完成（设计） | docs/decisions/0019-parent-login-password-2026-12-02.md；docs/architecture/shared/identity.md。 |
+| 学生登录草案、短信桩（#229、#240，未启用） | 有（未启用） | 完成（草案与桩） | #229 为 docs/architecture/shared/identity.md 第 8 节草案（学生 login 接口，未启用）。#240 在 services/identity/src/main/java/jidoraku/lelexue/identity/ 中有 SmsSender.java、LocalLogSmsSender.java 及测试。 |
+| hub 登记（#211 被 #239 替代，#239 已合并） | 有 | 完成 | apps/hub/lib/registry.dart:36-56 登记英语、数学、语文、物理、化学五个学科入口。 |
+
+## 未纳入本次核对的行
+
+以下行原状态为「有/在审/未核实」之外的「未做」，不在本次核对范围：框架第一批以外的 Flame/Rive/Lottie、英语第二批与埋点、数学第 2 岛内容、语文剧情与词语接龙、物理观测关与复习关、化学故事与第二单元其余切片、家长与学生登录开发等。另外注意：#286（物理第二章音调观测关，F12）为开放 PR，与盘点中「未做」的观测关相关，需按同一规则（0024）审核。
+
+## 变更记录
+
+- 2026-12-03：项目总监核对支线首次核对，依据 origin/main（369206d）与开放/已合并的 PR 状态。
