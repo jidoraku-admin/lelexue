@@ -1,0 +1,70 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/chemistry.dart';
+import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
+import 'package:lelexue_chemistry/slices/progress_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/core.dart';
+
+const _k001 = 'chemistry.g9.v1.u02.k001';
+
+void _masterLevel1(ChemistryScoring s, String kp) {
+  for (var i = 0; i < ChemistryScoring.minAttempts; i++) {
+    s.recordAnswer(
+      knowledgePointId: kp,
+      level: 1,
+      correct: true,
+      answeredAt: DateTime.utc(2026, 12, 2, 1),
+    );
+  }
+}
+
+void main() {
+  final user = UserId('u-progress-1');
+
+  test('isMastered 只在达到门槛后为真，且按知识点与等级区分', () {
+    final s = ChemistryScoring(userId: user);
+    expect(s.isMastered(_k001, 1), isFalse);
+    _masterLevel1(s, _k001);
+    expect(s.isMastered(_k001, 1), isTrue);
+    expect(s.isMastered(_k001, 2), isFalse);
+    expect(s.isMastered('chemistry.g9.v1.u02.k002', 1), isFalse);
+  });
+
+  test('进度页知识点覆盖第一、二单元全部 6 个知识点，ID 格式正确', () {
+    expect(chemistryKnowledgePoints.length, 6);
+    final ids = chemistryKnowledgePoints.map((k) => k.id).toSet();
+    expect(ids.length, 6);
+    for (final id in ids) {
+      expect(RegExp(r'^chemistry\.g9\.v1\.u0[12]\.k00\d$').hasMatch(id), isTrue, reason: id);
+    }
+  });
+
+  testWidgets('进度页显示已掌握状态，3★ 在复习间隔未配置时显示尚未启用', (tester) async {
+    final s = ChemistryScoring(userId: user);
+    _masterLevel1(s, _k001);
+    await tester.pumpWidget(MaterialApp(home: ProgressPage(scoring: s)));
+
+    expect(find.text('学习进度'), findsOneWidget);
+    expect(find.text('第二单元 空气和氧气'), findsOneWidget);
+    expect(find.text('1★ 识别：已掌握'), findsOneWidget);
+    expect(find.text('1★ 识别：未掌握'), findsNWidgets(5));
+    expect(find.text('3★ 迁移：尚未启用'), findsNWidgets(6));
+    expect(find.textContaining('不依据学习时长'), findsOneWidget);
+    expect(find.text('这是虚拟实验，不替代课堂与实验室操作。'), findsOneWidget);
+  });
+
+  testWidgets('入口中可从学习进度页回到同一份计分状态', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: buildSubjectEntry(
+        userId: user,
+        subject: SubjectCode.chemistry,
+        onExit: () {},
+      ),
+    ));
+    await tester.tap(find.text('学习进度'));
+    await tester.pumpAndSettle();
+    expect(find.text('学习进度'), findsWidgets);
+    expect(find.text('第一单元 走进化学世界'), findsOneWidget);
+    expect(find.text('1★ 识别：未掌握'), findsWidgets);
+  });
+}

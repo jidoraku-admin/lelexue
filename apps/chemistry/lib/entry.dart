@@ -12,6 +12,7 @@ import 'slices/e1_collect_method/e1_page.dart';
 import 'slices/e2_h2o2_oxygen/e2_page.dart';
 import 'slices/e3_oxygen_test/e3_page.dart';
 import 'slices/e4_charcoal_iron/e4_page.dart';
+import 'slices/progress_page.dart';
 import 'slices/quiz_page.dart';
 
 /// hub 调用的学科入口（契约 #141 第 2 节）。
@@ -56,6 +57,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => ProgressPage(scoring: _scoring)),
+            ),
+            child: const Text('学习进度'),
+          ),
+          const SizedBox(height: 12),
           ElevatedButton(
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => E1Page(scoring: _scoring)),

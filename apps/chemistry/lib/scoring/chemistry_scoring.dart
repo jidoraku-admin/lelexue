@@ -97,6 +97,10 @@ class ChemistryScoring {
     return _tryMaster3(knowledgePointId, utc);
   }
 
+  /// 某知识点的某等级是否已达到掌握门槛（只读，供进度页显示）。
+  bool isMastered(String knowledgePointId, int level) =>
+      _mastered.contains(_Key(knowledgePointId, level));
+
   /// 取出待发布的掌握草稿，取出后清空。发布方（数据平台，#92）负责分配 eventId 并投递。
   List<MasteryDraft> drainPendingMastery() {
     final out = List<MasteryDraft>.unmodifiable(_pending);
