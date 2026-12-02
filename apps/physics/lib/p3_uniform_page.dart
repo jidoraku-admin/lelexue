@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/slice_progress.dart';
 
 import 'core/uniform_motion.dart';
+import 'mastery/mastery_settlement.dart';
 import 'p3_uniform_questions.dart';
 
 class P3UniformPage extends StatefulWidget {
@@ -107,6 +108,8 @@ class _P3UniformPageState extends State<P3UniformPage> {
         Text('本关结束：答对 $correct / ${_results.length}'),
         const SizedBox(height: 8),
         Text(passed ? '已通关。' : '未通关：需正确率 ≥80% 且不少于 5 题。'),
+        const SizedBox(height: 8),
+        Text(settlementText(kind: MasteryKind.recognition, results: _results)),
         const SizedBox(height: 16),
         if (Navigator.canPop(context))
           FilledButton(
