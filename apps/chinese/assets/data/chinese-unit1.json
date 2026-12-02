@@ -202,7 +202,7 @@
       {"id": "tr2", "lesson": 1, "sentence": "这棵老槐树的枝干很___，要两个人才能抱住。", "options": ["热闹", "粗壮", "详细"], "answerIndex": 1},
       {"id": "tr3", "lesson": 1, "sentence": "旗杆上的红旗迎着风___。", "options": ["诵读", "飘扬", "厉害"], "answerIndex": 1},
       {"id": "tr4", "lesson": 1, "sentence": "妈妈让我把房间收拾得干干净净，要保持___。", "options": ["清洁", "详细", "糊涂"], "answerIndex": 0},
-      {"id": "tr5", "lesson": 3, "sentence": "你的作文把事情的经过讲得清清楚楚，写得很___。", "options": ["热闹", "戒", "详细"], "answerIndex": 2},
+      {"id": "tr5", "lesson": 3, "sentence": "你的作文把事情的经过讲得清清楚楚，写得很___。", "options": ["热闹", "糊涂", "详细"], "answerIndex": 2},
       {"id": "tr6", "lesson": 1, "sentence": "同学见面时，我们互相___。", "options": ["例如", "招呼", "糊涂"], "answerIndex": 1}
     ]
   },
