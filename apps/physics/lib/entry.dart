@@ -3,7 +3,6 @@ import 'package:shared/core/core.dart';
 
 import 'ch01_boss_page.dart';
 import 'ch02_sound_concept_page.dart';
-import 'ch02_sound_use_page.dart';
 import 'core/slice_progress.dart';
 import 'main.dart' show FirstSlicePage;
 import 'p2_speed_page.dart';
@@ -104,13 +103,6 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               MaterialPageRoute(builder: (_) => const Ch01BossPage()),
             ),
             child: const Text('第一章 章 Boss：机械运动综合挑战'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const Ch02SoundUsePage()),
-            ),
-            child: const Text('第二章 应用关：声的利用与噪声控制'),
           ),
         ],
       ),
