@@ -53,17 +53,17 @@
 | CH-02 | 首切片三章故事节拍与生字对应（第 1 单元第 1–3 章） | `chinese.md` 第 4 节（v0.6） | 有（文档）：PR #233 已合并（2026-12-01） | 待总监定稿（v0.6 待复审；四维自审中技术、故事为有条件通过，吸引性待试玩） | CH-01；字表 `docs/data/chinese-g3a-char-lists.json` | 语文（设计）；总监（定稿） | 0.5 | M0 |
 | CH-03 | 剧情正文（第 1 单元三章）与主角、居民命名 | `chinese.md` 第 4 节、第 9 节第 3 条 | 未做：仓库中无剧情正文，主角名未定 | 未定稿 | CH-02 定稿；只用本章生字 | 语文（设计、开发）；总监（定稿） | 3 | M1 |
 | CH-04 | 字与拼音配对（识字，框架配对玩法） | `chinese.md` 第 2 节、第 6A 节、第 6B 第 1 步 | 有：`apps/chinese/lib/ui/match_page.dart`、`domain/match_session.dart`、`domain/chinese_unit1_adapter.dart`；框架 `packages/shared/lib/game_kit`（MatchConfig）。PR 号未核实 | 待总监定稿（6B 表格 v0.5 复审待定） | CH-11（字与拼音数据） | 语文（开发） | 0.5（验收） | M1 |
-| CH-05 | 偏旁选字（学科内） | `chinese.md` 第 6A 节、第 6B 第 1 步 | 有：PR #222 已合并；`ui/radical_pick_page.dart`、`domain/radical_pick_session.dart` | 待总监定稿（6B 复审） | CH-11 | 语文（开发） | 0.5（验收） | M1 |
+| CH-05 | 偏旁选字（学科内） | `chinese.md` 第 6A 节、第 6B 第 1 步 | 有：#222 已合并（main 提交 8d8eda4）；`ui/radical_pick_page.dart`、`domain/radical_pick_session.dart` | 待总监定稿（6B 复审） | CH-11 | 语文（开发） | 0.5（验收） | M1 |
 | CH-06 | 句中选词填空（学科内） | `chinese.md` 第 6B 第 2 步 | 有：PR #257 已合并；`ui/sentence_fill_page.dart`、`domain/sentence_fill_session.dart` | 待总监定稿（6B 复审） | CH-11 | 语文（开发） | 0.5（验收） | M1 |
 | CH-07 | 词语接龙（出牌，框架玩法） | `chinese.md` 第 2 节、第 6A 节、第 6B 第 2 步 | 部分（数据与适配层有，无界面）：`chinese-unit1.json` 的 `stepB_cardplay`；`apps/chinese/lib/domain/chinese_unit1_adapter.dart` 的 `buildCardPlayConfig`。`entry.dart` 未挂载，无页面 PR。框架有 `CardPlayConfig`（`packages/shared/lib/game_kit/game_kit.dart`） | 未定稿（词语链判定规则未写入设计） | CH-11；0010 框架（共通确认接入方式）；D-3 | 语文（设计、开发）；共通（#23，框架接入） | 3 | M1 |
 | CH-08 | 举一反三选词迁移（学科内变体题，人工题库） | `chinese.md` 第 6B 第 3 步 | 有：PR #292 已合并（#260 未合并已关闭，由 #292 替代） | 待总监定稿（6B 复审） | CH-11 | 语文（开发） | 0.5（复审） | M1 |
 | CH-09 | 限时选择（下落选择，框架玩法，可选） | `chinese.md` 第 6A 节（「首版可不做」）与第 6B 第 3 步（列入） | 部分（数据与适配层有，无界面）：`chinese-unit1.json` 的 `stepC_falling`；`buildFallingConfig`。框架只提供 `FallingChoiceConfig`，无运行时会话与界面，`entry.dart` 未挂载 | 未定稿：两处口径矛盾，待总监决定（D-4） | CH-11；D-4 | 语文（设计、开发）；共通（#23） | 2（若做） | M1 |
-| CH-10 | 阅读选择题（学科内，短文理解） | `chinese.md` 第 6B 第 4 步 | 有：PR #252 已合并；`ui/reading_page.dart`、`domain/reading_session.dart`。内容是否为原创改写题：未核实 | 待总监定稿（6B 复审） | CH-11；0003（不复制原文） | 语文（开发）；语文（内容核对） | 0.5 | M1 |
+| CH-10 | 阅读选择题（学科内，短文理解） | `chinese.md` 第 6B 第 4 步 | 有：#252 已合并（main 提交 993025b）；`ui/reading_page.dart`、`domain/reading_session.dart`。内容是否为原创改写题：未核实 | 待总监定稿（6B 复审） | CH-11；0003（不复制原文） | 语文（开发）；语文（内容核对） | 0.5 | M1 |
 | CH-11 | 第 1 单元题库数据（字、词、句、题目；拼音、偏旁逐字核对） | `docs/decisions/0022`；`chinese.md` 第 6 节（题库语文自定） | 有（部分）：`docs/data/chinese-unit1.json` 已在 main，状态 `unit1-lesson-assigned`；文件自身写明「拼音与偏旁未逐字对照原书核对，上线前核对」（未核实完成情况） | 语文自定（题目模型待总监确认范围） | 原文索引 CH-01；字表 | 语文（开发、内容） | 2 | M1 |
 | CH-12 | 第 1 单元数据加载层（0009、0024） | `docs/decisions/0009`、`0024`；英语与数学已有同类做法 | 有：`apps/chinese/lib/data/unit1_loader.dart`；`test/asset_sync_test.dart` | 已定稿（0024 语文沿用数据加载）| CH-11 | 语文（开发） | 0.5 | M1 |
-| CH-13 | 框架复用审计（0010：哪些玩法跑在 game kit 上） | `docs/decisions/0010`；`docs/architecture/game-feature-inventory.md`（框架「部分」） | 未核实：语文 9 处引用 `shared/game_kit`；逐项是否使用框架、哪些仍在学科内，需核实 | 未定稿 | 共通（#23）确认拆分进度 | 语文（开发）；共通（#23） | 1 | M1 |
+| CH-13 | 框架复用审计（0010：哪些玩法跑在 game kit 上） | `docs/decisions/0010`；`docs/architecture/game-feature-inventory.md`（框架「部分」） | 未核实：`apps/chinese` 中 16 处引用 `game_kit`（lib 与 test 合计）；逐项是否使用框架、哪些仍在学科内，需核实 | 未定稿 | 共通（#23）确认拆分进度 | 语文（开发）；共通（#23） | 1 | M1 |
 | CH-14 | 玩法分类标注：模板 或 单元专属（0025 第 4 条） | `docs/decisions/0025` 第 4 条；`chinese.md` 第 6A 节 | 未做：仓库中无该标注 | 未定稿：偏旁选字、句中选词、阅读选择题是否单元专属，待总监决定（D-5） | CH-04 至 CH-10 | 语文（设计）；总监（决定） | 0.5 | M1 |
-| CH-15 | 经验、掌握度与奖励规则（语文自定） | `chinese.md` 第 6 节「游戏化规则（语文自定）」；`docs/decisions/0022`；数学 F6 的规则文件做法（#92） | 未做：`apps/chinese` 中未见经验或掌握度计算；无 `mastery-rules/chinese` 规则文件（未核实是否已在他处实现） | 未定稿（经验只来自掌握，不来自时长或完成次数，已写入设计） | CH-08；数据平台规则文件格式（#92） | 语文（设计、开发）；总监（定稿）；数据平台（审核） | 3 | M1 |
+| CH-15 | 经验、掌握度与奖励规则（语文自定） | `chinese.md` 第 6 节「游戏化规则（语文自定）」；`docs/decisions/0022`；数据平台规则 JSON 加载器（#92，main 提交 b2c97d5） | 未做：`apps/chinese` 中未见经验或掌握度计算；无 `mastery-rules/chinese` 规则文件（未核实是否已在他处实现） | 未定稿（经验只来自掌握，不来自时长或完成次数，已写入设计） | CH-08；数据平台规则文件格式（#92） | 语文（设计、开发）；总监（定稿）；数据平台（审核） | 3 | M1 |
 | CH-16 | 学习进度持久化与共享身份接入 | `chinese.md` 第 6 节（共享身份「待 #23 回复排期与接口」）；`docs/decisions/0019`、`0020` | 未做：当前进度无跨会话持久化的接入（未核实：是否存在本地存储） | 未定稿（需 #23 排期） | #23 身份接口排期（D-7 相关） | 共通（#23）；语文（开发） | 4 | M2 |
 | CH-17 | hub 登记与学科入口、Web 子路径 `/chinese/` | `docs/architecture/shared/hub-contract.md` 第 6 节；#23 2026-11-24 通知 | 有：hub 登记 PR #239 已合并；子路径构建：未核实（构建脚本未检查） | 已定稿（共通规则） | #23 | 语文（开发）；共通（#23） | 0.5（核实子路径） | M0 |
 | CH-18 | 第 1 单元试玩与验收（stage:acceptance） | `docs/decisions/0025` 第 5 条（「做精」以验收通过为准） | 未做：#4 当前为 `stage:dev`，尚未进入验收 | 按总监验收（stage:acceptance） | CH-03、CH-07、CH-09（或决定不做）、CH-14、CH-16（或总监确认可暂不接入） | 语文（试玩记录）；总监（验收） | 2 | M2 |
@@ -97,7 +97,7 @@
 | D-4 | 限时选择（下落选择）首版是否做 | 6A 写「首版可不做」，6B 第 3 步写为框架玩法。两处口径矛盾 |
 | D-5 | 玩法分类：模板或单元专属（0025 第 4 条） | 偏旁选字、句中选词、阅读选择题是否单元专属，决定第 2 单元前的复用方式 |
 | D-6 | 第 2 单元起的玩法映射原则 | 0025 禁止新增玩法；古诗、阅读策略（第 3 单元）、习作单元是否仅映射到模板，需总监确认 |
-| D-7 | 经验、掌握度与奖励规则（语文自定）是否沿用数学 F6 的规则文件格式（#92） | 游戏化规则不共通，但规则文件需通过数据平台审核格式 |
+| D-7 | 经验、掌握度与奖励规则（语文自定）是否沿用数据平台规则 JSON 格式（#92） | 游戏化规则不共通，但规则文件需通过数据平台审核格式 |
 | D-8 | 剧情主角与居民名字、剧情正文的验收方式 | `chinese.md` 第 4 节列为待定；未定前不写正文 |
 
 ## 五、阻塞项
@@ -108,7 +108,7 @@
 | B-2 | 共享身份接口未排期（#23） | CH-16，以及 CH-18 的进度接入 | #23 回复接口与排期 |
 | B-3 | 第 1 单元拼音与偏旁未逐字对照原书 | CH-11、CH-18 | 学科内核对完成，无须总监决定 |
 | B-4 | 第 2–8 单元采集结果在未合并分支 `chinese-units-2-3-chars`（基于旧 main） | CH-21 至 CH-28 | 分支单独审核并合并（或总监决定替代方式） |
-| B-5 | 第 4–8 单元生字在 main 中未收录（分支中有采集，见 B-4） | CH-24 至 CH-28 | 合并采集结果并核对；导入只在第 2 单元验收后进行（0025） |
+| B-5 | 第 2–8 单元生字在 main 中未收录（main 的 pending 写明第 2–3 单元在分支、第 4–8 单元未采集；见 B-4） | CH-24 至 CH-28 | 合并采集结果并核对；导入只在第 2 单元验收后进行（0025） |
 | B-6 | 共通框架接入未确认（game kit 拆分进度） | CH-07、CH-09、CH-13 | #23 确认 0010 框架拆分进度 |
 | B-7 | 法务复核（未成年人与个人信息） | CH-19，上线 | 法务复核完成（上线前法律要求） |
 
