@@ -17,13 +17,13 @@
 
 | 类别 | 项数 | 完成 | 部分完成 | 未完成 | 在审待合并 | 无法判定 |
 |---|---|---|---|---|---|---|
-| 英语 | 7 | 5 | 2 | 0 | 0 | 0 |
-| 数学 | 3 | 3 | 0 | 0 | 0 | 0 |
+| 英语 | 7 | 4 | 3 | 0 | 0 | 0 |
+| 数学 | 3 | 2 | 1 | 0 | 0 | 0 |
 | 语文 | 5 | 5 | 0 | 0 | 0 | 0 |
 | 物理 | 9 | 6 | 0 | 3 | 0 | 0 |
 | 化学 | 10 | 8 | 1 | 0 | 1 | 0 |
 | 共通 | 3 | 3 | 0 | 0 | 0 | 0 |
-| 合计（不含框架） | 37 | 30 | 3 | 3 | 1 | 0 |
+| 合计（不含框架） | 37 | 28 | 5 | 3 | 1 | 0 |
 | 框架（单列，原状态「部分」） | 1 | 0 | 1 | 0 | 0 | 0 |
 
 注：「未完成」包括：物理「第三至五章概念关」（#296、#298 最近审核不通过，#297 已关闭未合并）、「第二章应用关」（#290 内容已撤回，相对 main 无差异）、「第一章应用关」（不存在）。「在审待合并」为化学「第一单元仪器配对」（#301，最新审核 2026-12-02 17:48 通过，head e1dd0b9，mergeable_state clean，尚未合并）。「完成」中的化学「第一、二单元 2★/3★ 内容」与物理「第二章概念关」，其内容形式仍违反或待按 0024 数据化，见下文问题 9、10、15。
@@ -59,6 +59,9 @@
    - 0024 数据化尚未完成：化学第一、二单元内容与物理第二章概念关仍为 Dart 常量。
    需总监决定：#190 与 #286 是否暂停；化学 E1–E4 与物理第二章概念关的数据化排期。
 
+16. **英语补救练习不判题**（第五次复核新增）：apps/english/lib/ui/remediation_page.dart 第 109 行只记录所选选项，第 116–120 行选中即可前进，第 42–46 行 `_complete()` 无条件清除补救标记。学生选错也能「完成补救」，补救练习没有起到补救作用。判题与清除条件属英语学科范围；若改变学习路径（例如答错需重练），按决定分级为中事，需总监决定。
+17. **数学经验与等级仅会话内、第一单元题量 6 题**（第五次复核新增）：apps/math/lib/entry.dart 第 47 行注释「仅本次会话内累计，持久化待数据平台接入」，刷新即归零，等级解锁（第 2 岛）因此无法在真实使用中生效。apps/math/assets/data/math-g3-unit01-items.json 仅 6 道题（items: 6），盘点「有」未说明题量，需数学确认是否满足第一单元游戏量。
+
 ## 逐项核对
 
 ### 框架
@@ -74,7 +77,7 @@
 | 练习引擎与题型（下落、配对、猜测、UNO） | 有 | 完成 | 下落：ui/falling_game_page.dart:126 调用 domain/falling_round.dart:56 hit()；配对：ui/match_game_page.dart:51-55 调用 MatchGame.flip；UNO：ui/word_uno_page.dart:57,69 调用 WordUno.play（domain/word_uno.dart:93）；猜测：ui/guess_game_page.dart:48,57 调用 TwentyQuestions.ask/guess（domain/twenty_questions.dart:51,62）。 |
 | 单元地图与关卡 | 有 | 完成 | ui/unit_map_page.dart、ui/level_page.dart；首关受验收门槛约束（unit_map_page.dart:108-110）。 |
 | 单元验收与 90% 门槛 | 有 | 完成 | 通过判定 domain/unit_acceptance.dart:52（`correct * 10 >= total * 9`）；ui/acceptance_page.dart:111 调用 grade，:119 markAcceptancePassed()。注：同文件第 7 行的 acceptancePassRate 常量未被引用，见问题 14。 |
-| 补救练习 | 有 | 完成 | ui/remediation_page.dart；ui/acceptance_page.dart:128、308 进入补救；ui/level_page.dart:82-84 补救通过后清除。 |
+| 补救练习 | 有 | **部分完成（不判题）** | ui/remediation_page.dart:109 作答只记录所选选项（`_answers[q.id] = i`），不与正确答案比较；选中任一选项即可进入下一题（:116-120）；末题调用 `_complete()`（:42-46）即清除补救标记，学生不必答对。入口：ui/acceptance_page.dart:128、308。见问题 16。 |
 | 间隔复习 | 有（已合并） | **部分完成** | domain/spaced_review.dart 中的调度逻辑完整，但只被 test/spaced_review_test.dart 调用，没有界面或数据流接入。 |
 | 解锁下一单元首关（#254，已合并） | 在审 | 完成 | ui/unit_list_page.dart:23-27 首关按上一单元 acceptancePassed 锁定；domain/progress.dart:237；ui/acceptance_page.dart:119 写入；test/acceptance_unlock_test.dart。盘点状态过期。 |
 | Unit 2、3 知识点清单与验收入口（#265 已合并，#190 继续） | 在审 | **部分完成** | domain/knowledge_points.dart:50、88 有清单，文件头注明清单为草稿、validation 为 not_checked；入口已接入 ui/unit_map_page.dart:120-135。内容核对未完成。 |
@@ -84,7 +87,7 @@
 | 功能 | 原状态 | 核对结论 | 依据 |
 |---|---|---|---|
 | 第一单元游戏（unit01） | 有 | 完成 | unit01/judge.dart:28-31 judgeChoice（所选必须为选项且等于答案）；unit01/unit01_page.dart:34 调用，:84 作答按钮。 |
-| 等级解锁与第 2 岛入口（#284，已合并） | 在审 | 完成 | unlock/island_unlock.dart（IslandUnlockTable）；entry.dart:51-68 解锁提示；unlock/island_entry_page.dart 入口页。门槛为占位值，见问题 8。盘点状态过期。 |
+| 等级解锁与第 2 岛入口（#284，已合并） | 在审 | **部分完成** | unlock/island_unlock.dart（IslandUnlockTable）；entry.dart:51-68 解锁提示；unlock/island_entry_page.dart 入口页。门槛为占位值（entry.dart:50，见问题 8）。经验与等级仅本次会话内累计，持久化待数据平台接入（entry.dart:47 注释），重开即归零，见问题 17。盘点状态过期。 |
 | 向导 | 有 | 完成 | unit01/unit01_page.dart:75 向导开场（guide-opening）；答错时显示 judge.dart 的 hint（unit01_page.dart:41）。 |
 
 ### 语文
@@ -144,3 +147,4 @@
 - 2026-12-03（第二次复核，同一分支追加提交）：复核全部 37 项的代码引用与 PR 状态。修正：计数口径（35 行 / 37 项，框架单列，不再计入「38 项」）；英语 90% 门槛的依据行（通过判定在第 52 行，第 7 行常量未被引用）；新增问题 12–14（物理入口未拦截、0024 第 5 条与在途物理 PR、英语常量未用）。物理第一章应用关不存在、英语与物理的判题接入、化学 3★ 无调用方、各 PR 状态均已重新核对，结论不变。
 - 2026-12-03（第三次复核，同一分支追加提交）：核对 #301 最新审核（2026-12-02 17:48 通过，head e1dd0b9），修正汇总表（新增「在审待合并」列）、问题 4 与逐项；补充 0025 冻结条款（问题 15）。其余逐项结论经抽查未变。
 - 2026-12-03（第四次复核，同一分支追加提交）：以 origin/main（369206d）重新抽查关键结论：物理 entry.dart 第 96、103 行两个按钮无 isUnlocked 判断，第一章应用关无页面；化学 recordReview 无 lib 调用方、chemistryReviewInterval = null；英语 spaced_review 只被测试调用；英语 unit_acceptance.dart 第 52 行；game_kit 仅语文引用（16 个文件）。结论不变。删除汇总段重复的一句。
+- 2026-12-03（第五次复核，同一分支追加提交，本次由定时核对任务执行）：逐条抽查 origin/main 代码与 PR 状态。修正两项：英语「补救练习」由「完成」改为「部分完成」（补救作答不判题，见问题 16）；数学「等级解锁与第 2 岛入口」由「完成」改为「部分完成」（经验与等级仅会话内，见问题 17）。汇总表相应调整（英语 4/3，数学 2/1，合计 28/5）。已复核确认：化学 recordReview 无 lib 调用方；英语 spaced_review 仅测试调用；物理 entry.dart 第 95–104 行两个按钮无 isUnlocked 判断；英语 acceptancePassRate 未被引用；game_kit 仅 apps/chinese 引用（16 个文件）；#290 相对 main 无差异；#297 已关闭未合并；#296、#298 仍为开放。其余结论未变。
