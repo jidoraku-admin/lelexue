@@ -112,16 +112,16 @@
 | 第一章徽章预览、闯关顺序（#288，已合并） | 有 | 完成 | core/slice_progress.dart:19 isUnlocked、:27 badgeEarned；entry.dart 按顺序锁定。徽章为本地预览（文案「尚未上报」）。 |
 | 灯灯引导（#271，已合并） | 有 | 完成 | main.dart:95 _introDismissed（首关开场引导）；test/p1_intro_test.dart。 |
 | 第二章概念关 | 有 | 完成（判题有效，内容待数据化） | ch02_sound_concept_page.dart:30、59 判题；ch02_sound_concept_questions.dart 为 Dart 常量，按 0024 第 1 条应数据化。 |
-| 第三至五章概念关（#296、#297、#298） | 在审 | **未完成（待修改）** | #297 已关闭未合并（审核第 4 项不通过，0024）。#296 审核不通过（第 4 项，0024，题目常量在 ch03_temperature_questions.dart）。#298 审核不通过（第 4 项，0024，题目常量在 ch05_lens_concept_questions.dart）。三者的判题代码在 PR 分支中存在（如 ch05_lens_concept_page.dart:30、59）。 |
+| 第三至五章概念关（#296、#297、#298） | 在审 | **未完成（待修改）** | #297 已关闭未合并（审核第 4 项不通过，0024）。#296 审核不通过（第 4 项，0024，题目常量在 ch03_temperature_questions.dart）。#298 审核不通过（第 4 项，0024，题目常量在 ch05_lens_concept_questions.dart）。三者的文件均只在 PR 分支中存在（#296 分支 feat/physics-issue-5-ch03-temperature，#298 分支 feat/physics-issue-5-ch05-lens-concept），main 中没有 ch03_temperature_questions.dart 与 ch05_lens_concept_questions.dart（第七次复核确认）。判题代码为 PR 分支中的 ch05_lens_concept_page.dart:30、59。 |
 | 第二章应用关（#290） | 在审 | **未完成** | PR #290 的首个提交 525bad2 加入题目常量，审核第 4 项不通过；提交 b283621 撤回了该常量（依据 0024）。当前相对 main 的文件差异为空（compare: files = 0），PR 没有可合并内容。 |
-| 第一章应用关 | 未核实 | **未完成**（代码中不存在；设计需物理确认） | apps/physics/lib 中没有应用关页面，entry.dart 没有入口。docs/product/physics.md 第 6.2、6.4 节对第一章只列「P1–P4、速度挑战、数据判读」，未列应用关。见问题 3。 |
+| 第一章应用关 | 未核实 | **未完成**（代码中不存在；设计需物理确认） | apps/physics/lib 中没有应用关页面，entry.dart 没有入口。docs/product/physics.md 第 2.1 节（第 34 行）规定每次游玩依次为「概念关 → 观测关 → 应用关」，第 2.2 节（第 42 行）规定「应用关」为每章结构；但第 6.2、6.4 节对第一章只列「P1–P4、速度挑战、数据判读」，未列应用关，两节之间不一致。见问题 3。 |
 
 ### 化学
 
 | 功能 | 原状态 | 核对结论 | 依据 |
 |---|---|---|---|
 | 第一单元下落选择 | 有 | 完成 | slices/u1_drop_select/u1_drop_select_page.dart:40 q.isCorrect(option)；content/question.dart:30。 |
-| 第一单元仪器配对（#301） | 在审 | **在审，编码审核已通过，待合并** | 玩法代码 apps/chemistry/lib/slices/u1_match/u1_match_page.dart 判定配对；题目已改为 apps/chemistry/assets/data/unit1_match.json，chemistry_unit1_match_content.dart 只含解析与加载，不再含题目常量。PR #301 最新审核 2026-12-02 17:48 结论通过（head e1dd0b9，analyze 与 test 结果见 PR）。盘点原表状态「在审」仍成立。 |
+| 第一单元仪器配对（#301） | 在审 | **在审，编码审核已通过，待合并** | 全部代码仅在 PR #301 分支 feat/chemistry-issue-6-unit1-match 中，origin/main 的 apps/chemistry 下尚无 match 相关文件（第七次复核确认）。分支中：玩法代码 apps/chemistry/lib/slices/u1_match/u1_match_page.dart 判定配对；题目为 apps/chemistry/assets/data/unit1_match.json；chemistry_unit1_match_content.dart 只含解析与加载，不含题目常量；测试 test/u1_match_test.dart。PR #301 最新审核 2026-12-02 17:48 结论通过（head e1dd0b9，与当前 head 一致）。盘点原表状态「在审」仍成立。 |
 | 第一、二单元 2★/3★ 内容 | 有 | 完成（内容形式违反 0024） | content/chemistry_unit1_level2/3_content.dart、chemistry_unit2_level2/3_content.dart 等。0024 注明已有代码接受合并，但需数据化。 |
 | E1 收集方法选择 | 有 | 完成 | slices/e1_collect_method/e1_page.dart 使用 QuizPage；quiz_page.dart:48 q.isCorrect。 |
 | E2 过氧化氢制氧 | 有 | 完成（第一版为选择题） | slices/e2_h2o2_oxygen/e2_page.dart 使用 QuizPage；文件头注明拖拽组装待框架第二批，第一版为学科内选择与预测（#197）。 |
@@ -150,4 +150,5 @@
 - 2026-12-03（第三次复核，同一分支追加提交）：核对 #301 最新审核（2026-12-02 17:48 通过，head e1dd0b9），修正汇总表（新增「在审待合并」列）、问题 4 与逐项；补充 0025 冻结条款（问题 15）。其余逐项结论经抽查未变。
 - 2026-12-03（第四次复核，同一分支追加提交）：以 origin/main（369206d）重新抽查关键结论：物理 entry.dart 第 96、103 行两个按钮无 isUnlocked 判断，第一章应用关无页面；化学 recordReview 无 lib 调用方、chemistryReviewInterval = null；英语 spaced_review 只被测试调用；英语 unit_acceptance.dart 第 52 行；game_kit 仅语文引用（16 个文件）。结论不变。删除汇总段重复的一句。
 - 2026-12-03（第五次复核，同一分支追加提交，本次由定时核对任务执行）：逐条抽查 origin/main 代码与 PR 状态。修正两项：英语「补救练习」由「完成」改为「部分完成」（补救作答不判题，见问题 16）；数学「等级解锁与第 2 岛入口」由「完成」改为「部分完成」（经验与等级仅会话内，见问题 17）。汇总表相应调整（英语 4/3，数学 2/1，合计 28/5）。已复核确认：化学 recordReview 无 lib 调用方；英语 spaced_review 仅测试调用；物理 entry.dart 第 95–104 行两个按钮无 isUnlocked 判断；英语 acceptancePassRate 未被引用；game_kit 仅 apps/chinese 引用（16 个文件）；#290 相对 main 无差异；#297 已关闭未合并；#296、#298 仍为开放。其余结论未变。
+- 2026-12-03（第七次复核，同一分支追加提交，本次由定时核对任务执行，基于 origin/main 369206d）：复核 37 项的状态与 PR 状态（#254、#262、#265、#282、#280、#284、#291、#292、#288、#271、#253、#229、#240、#239 已合并；#211 已关闭；#286、#290、#296、#298、#301 开放；#297 已关闭；#301 head 仍为 e1dd0b9）。核对结论未变，汇总表未变。修正：(a) 化学「仪器配对」与物理第三、五章概念关的文件均只在 PR 分支，main 中不存在，已在逐项表中注明；(b) 物理第一章应用关的依据补充 docs/product/physics.md 第 2.1 节（第 34 行）与第 2.2 节（第 42 行）的章结构规定，与第 6.2、6.4 节不一致（问题 3）；(c) 逐项表中已存在的路径与行号抽查通过（英语、数学、语文、物理 P1–P4、化学 E1–E4 判题与 quiz_page.dart:119）。新发现：无新增问题。
 - 2026-12-03（第六次复核，同一分支追加提交，本次由定时核对任务执行）：补充化学 E3 缺少「真实结果」环节、E4 与设计「首版不做」冲突、E2 设计文档未同步（问题 18），以及英语、数学第一单元核对状态（问题 19）；E3 由「完成」改为「部分完成」，汇总表同步。其余结论经抽查未变。
