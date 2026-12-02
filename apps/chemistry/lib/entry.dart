@@ -7,6 +7,7 @@ import 'content/chemistry_unit1_content.dart';
 import 'content/chemistry_unit1_level2_content.dart';
 import 'content/chemistry_unit1_level3_content.dart';
 import 'content/chemistry_unit2_level2_content.dart';
+import 'content/chemistry_unit1_drop_content.dart';
 import 'content/chemistry_unit2_level3_content.dart';
 import 'scoring/chemistry_scoring.dart';
 import 'slices/e1_collect_method/e1_page.dart';
@@ -15,6 +16,7 @@ import 'slices/e3_oxygen_test/e3_page.dart';
 import 'slices/e4_charcoal_iron/e4_page.dart';
 import 'slices/progress_page.dart';
 import 'slices/quiz_page.dart';
+import 'slices/u1_drop_select/u1_drop_select_page.dart';
 
 /// hub 调用的学科入口（契约 #141 第 2 节）。
 ///
@@ -60,7 +62,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         children: [
           ElevatedButton(
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => ProgressPage(scoring: _scoring)),
+              MaterialPageRoute(
+                builder: (_) => ProgressPage(scoring: _scoring),
+              ),
             ),
             child: const Text('学习进度'),
           ),
@@ -170,6 +174,18 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               ),
             ),
             child: const Text('U1 迁移 仪器与基本操作（3★）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => U1DropSelectPage(
+                  scoring: _scoring,
+                  questions: u1DropQuestions,
+                ),
+              ),
+            ),
+            child: const Text('U1 下落选择 物理变化与化学变化'),
           ),
           const SizedBox(height: 24),
           for (final item in _unit2Level2Entries)
