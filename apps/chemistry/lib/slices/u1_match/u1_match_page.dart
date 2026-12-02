@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import '../../content/chemistry_guide.dart';
@@ -12,12 +13,12 @@ class U1MatchPage extends StatefulWidget {
   const U1MatchPage({
     super.key,
     required this.scoring,
-    this.rounds = u1MatchRounds,
+    required this.unit,
     this.title = 'U1 仪器配对 仪器与用途',
   });
 
   final ChemistryScoring scoring;
-  final List<U1MatchRoundData> rounds;
+  final U1MatchUnit unit;
   final String title;
 
   @override
@@ -37,7 +38,9 @@ class _U1MatchPageState extends State<U1MatchPage> {
   int _newMasteryCount = 0;
   bool _finished = false;
 
-  U1MatchRoundData get _round => widget.rounds[_roundIndex];
+  List<U1MatchRoundData> get _rounds => widget.unit.rounds;
+
+  U1MatchRoundData get _round => _rounds[_roundIndex];
 
   bool get _roundDone => _paired.length == _round.instruments.length;
 
@@ -52,7 +55,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
     final round = _round;
     final correct = useIndex == round.correctUseIndexes[i];
     final reached = widget.scoring.recordAnswer(
-      knowledgePointId: u1MatchKnowledgePointId,
+      knowledgePointId: widget.unit.knowledgePointId,
       level: 1,
       correct: correct,
       answeredAt: DateTime.now().toUtc(),
@@ -67,7 +70,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
   }
 
   void _nextRound() {
-    if (_roundIndex + 1 >= widget.rounds.length) {
+    if (_roundIndex + 1 >= _rounds.length) {
       setState(() => _finished = true);
     } else {
       setState(() {
@@ -80,7 +83,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
   }
 
   int get _totalAttempts =>
-      widget.rounds.fold(0, (sum, r) => sum + r.instruments.length);
+      _rounds.fold(0, (sum, r) => sum + r.instruments.length);
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +112,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
             const SizedBox(height: 12),
           ],
           Text(
-            '第 ${_roundIndex + 1} / ${widget.rounds.length} 轮：先点仪器，再点它的用途',
+            '第 ${_roundIndex + 1} / ${_rounds.length} 轮：先点仪器，再点它的用途',
             style: const TextStyle(fontSize: 14),
           ),
           const SizedBox(height: 12),
@@ -145,7 +148,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
               key: const Key('next-round'),
               onPressed: _nextRound,
               child: Text(
-                _roundIndex + 1 >= widget.rounds.length ? '查看结果' : '下一轮',
+                _roundIndex + 1 >= _rounds.length ? '查看结果' : '下一轮',
               ),
             ),
         ],
@@ -211,6 +214,39 @@ class _U1MatchPageState extends State<U1MatchPage> {
           child: const Text('返回'),
         ),
       ],
+    );
+  }
+}
+
+/// 从资源包读取数据后进入配对页；读取失败时显示错误，不崩溃。
+class U1MatchLoader extends StatelessWidget {
+  const U1MatchLoader({
+    super.key,
+    required this.scoring,
+    this.bundle,
+  });
+
+  final ChemistryScoring scoring;
+
+  /// 为空时使用应用资源包（测试中可注入）。
+  final AssetBundle? bundle;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<U1MatchUnit>(
+      future: loadU1MatchUnit(bundle ?? rootBundle),
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return Scaffold(
+            appBar: AppBar(title: const Text('U1 仪器配对')),
+            body: const Center(child: Text('题目数据读取失败，请稍后再试。')),
+          );
+        }
+        if (!snapshot.hasData) {
+          return const Scaffold(body: Center(child: CircularProgressIndicator()));
+        }
+        return U1MatchPage(scoring: scoring, unit: snapshot.data!);
+      },
     );
   }
 }

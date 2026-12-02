@@ -1,15 +1,17 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show AssetBundle;
+
 import 'question.dart';
 
-/// 第一单元「仪器配对」题目（学科内玩法，1★ 识别，对应 k002 仪器与基本操作）。
+/// 第一单元「仪器配对」题目数据加载（学科内玩法，1★ 识别，对应 k002 仪器与基本操作）。
 ///
-/// 设计依据：docs/product/chemistry.md 第 2 节「配对：仪器与用途配对（首批，化学需要）」。
-/// 玩法留在化学学科内，不进入共通框架（见 #6 的 v0.17 更正记录）。
-/// 原创题干与解释，不复制教材文字。草稿：题目上线前需真人审核（#23 审核第 5 条）。
-///
-/// 每轮 3 件仪器，各配一种用途；同一轮内的用途互不相同，配对唯一确定。
-/// 每件仪器的第一次配对计为一次作答（与 QuizPage 一致计分，答错不扣分）。
+/// 题目数据位于 assets/data/unit1_match.json（0024：题目与内容一律数据化，不写成 Dart 常量）。
+/// 玩法代码（页面与计分）留在 lib/slices/u1_match/。原创题干与解释，不复制教材文字。
+/// 草稿：题目上线前需真人审核（#23 审核第 5 条）。
+const String u1MatchAssetPath = 'assets/data/unit1_match.json';
 
-/// 一轮配对的数据。
+/// 一轮配对：仪器与用途各 n 项。
 class U1MatchRoundData {
   const U1MatchRoundData({
     required this.instruments,
@@ -18,62 +20,89 @@ class U1MatchRoundData {
     required this.explanations,
   });
 
-  /// 仪器名称（左侧，按顺序显示）。
+  /// 仪器名称（左侧，按数据文件中的顺序显示）。
   final List<String> instruments;
 
-  /// 用途描述（右侧）。
+  /// 用途描述（右侧，按 usesDisplayOrder 排列）。
   final List<String> uses;
 
   /// 第 i 件仪器的正确用途在 [uses] 中的下标。
   final List<int> correctUseIndexes;
 
-  /// 第 i 件仪器配对后的原理解释（与 [instruments] 一一对应）。
+  /// 第 i 件仪器配对后的原理解释。
   final List<String> explanations;
 }
 
-const String u1MatchKnowledgePointId = 'chemistry.g9.v1.u01.k002';
+/// 解析后的单元数据。
+class U1MatchUnit {
+  const U1MatchUnit({required this.knowledgePointId, required this.rounds});
 
-const List<U1MatchRoundData> u1MatchRounds = [
-  U1MatchRoundData(
-    instruments: ['试管', '量筒', '集气瓶'],
-    uses: [
-      '收集和暂存少量气体',
-      '少量试剂的反应容器',
-      '量取一定体积的液体',
-    ],
-    correctUseIndexes: [1, 2, 0],
-    explanations: [
-      '试管用于少量试剂的反应，可以直接加热；加热时液体不超过试管容积的三分之一。',
-      '量筒只用于量取一定体积的液体，不能作反应容器，也不能加热。',
-      '集气瓶用于收集和暂存少量气体，瓶口可以用玻璃片盖住。',
-    ],
-  ),
-  U1MatchRoundData(
-    instruments: ['酒精灯', '胶头滴管', '烧杯'],
-    uses: [
-      '吸取和滴加少量液体',
-      '较多量液体的反应容器或配制溶液',
-      '加热',
-    ],
-    correctUseIndexes: [2, 0, 1],
-    explanations: [
-      '酒精灯是常用的加热仪器，应使用外焰加热；禁止用一只酒精灯去引燃另一只。',
-      '胶头滴管用于吸取和滴加少量液体，滴加时不要伸入容器内部。',
-      '烧杯用于较多量液体的反应或配制溶液，加热时需要垫上石棉网。',
-    ],
-  ),
-];
+  final String knowledgePointId;
+  final List<U1MatchRoundData> rounds;
+}
+
+/// 解析 unit1_match.json 的文本内容。格式不合法时抛出 FormatException。
+U1MatchUnit parseU1MatchUnit(String raw) {
+  final root = jsonDecode(raw);
+  if (root is! Map<String, dynamic>) {
+    throw const FormatException('根节点必须是对象');
+  }
+  final kp = root['knowledgePointId'];
+  if (kp is! String || kp.isEmpty) {
+    throw const FormatException('缺少 knowledgePointId');
+  }
+  final roundsJson = root['rounds'];
+  if (roundsJson is! List || roundsJson.isEmpty) {
+    throw const FormatException('rounds 必须是非空数组');
+  }
+
+  final rounds = <U1MatchRoundData>[];
+  for (final r in roundsJson) {
+    final items = (r as Map<String, dynamic>)['items'] as List;
+    final order = (r['usesDisplayOrder'] as List).cast<int>();
+    if (order.length != items.length ||
+        order.toSet().length != items.length ||
+        order.any((k) => k < 0 || k >= items.length)) {
+      throw const FormatException('usesDisplayOrder 必须是 items 下标的排列');
+    }
+    final instruments = <String>[];
+    final explanations = <String>[];
+    final useByItem = <String>[];
+    for (final item in items) {
+      final m = item as Map<String, dynamic>;
+      instruments.add(m['instrument'] as String);
+      useByItem.add(m['use'] as String);
+      explanations.add(m['explanation'] as String);
+    }
+    final uses = [for (final k in order) useByItem[k]];
+    final correct = [for (var i = 0; i < items.length; i++) order.indexOf(i)];
+    rounds.add(
+      U1MatchRoundData(
+        instruments: instruments,
+        uses: uses,
+        correctUseIndexes: correct,
+        explanations: explanations,
+      ),
+    );
+  }
+  return U1MatchUnit(knowledgePointId: kp, rounds: rounds);
+}
+
+/// 从资源包加载第一单元配对数据。
+Future<U1MatchUnit> loadU1MatchUnit(AssetBundle bundle) async {
+  return parseU1MatchUnit(await bundle.loadString(u1MatchAssetPath));
+}
 
 /// 把配对轮次转换为计分用的作答题。每件仪器计为一道 1★ 题（选项为该轮的全部用途）。
-List<Question> u1MatchQuestions() {
+List<Question> u1MatchQuestions(U1MatchUnit unit) {
   final out = <Question>[];
-  for (var r = 0; r < u1MatchRounds.length; r++) {
-    final round = u1MatchRounds[r];
+  for (var r = 0; r < unit.rounds.length; r++) {
+    final round = unit.rounds[r];
     for (var i = 0; i < round.instruments.length; i++) {
       out.add(
         Question(
           id: 'u1match-r${r + 1}-i${i + 1}',
-          knowledgePointId: u1MatchKnowledgePointId,
+          knowledgePointId: unit.knowledgePointId,
           level: 1,
           prompt: round.instruments[i],
           options: round.uses,

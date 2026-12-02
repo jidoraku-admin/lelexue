@@ -192,7 +192,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           ElevatedButton(
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(
-                builder: (_) => U1MatchPage(scoring: _scoring),
+                builder: (_) => U1MatchLoader(scoring: _scoring),
               ),
             ),
             child: const Text('U1 仪器配对 仪器与用途'),
