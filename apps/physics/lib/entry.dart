@@ -3,6 +3,7 @@ import 'package:shared/core/core.dart';
 
 import 'ch01_boss_page.dart';
 import 'ch02_sound_concept_page.dart';
+import 'ch06_mass_density_page.dart';
 import 'core/slice_progress.dart';
 import 'main.dart' show FirstSlicePage;
 import 'p2_speed_page.dart';
@@ -96,6 +97,13 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               MaterialPageRoute(builder: (_) => const Ch02SoundConceptPage()),
             ),
             child: const Text('第二章 概念关：声音的产生与传播'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const Ch06MassDensityPage()),
+            ),
+            child: const Text('第六章 概念关：质量与密度'),
           ),
           const SizedBox(height: 12),
           ElevatedButton(
