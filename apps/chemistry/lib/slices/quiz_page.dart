@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../content/chemistry_guide.dart';
 import '../content/question.dart';
 import '../scoring/chemistry_scoring.dart';
 
@@ -11,6 +12,8 @@ class QuizPage extends StatefulWidget {
     required this.questions,
     required this.scoring,
     this.safetyNotice,
+    this.guideOpening = guideOpeningLine,
+    this.guideCleared = guideClearedLine,
   });
 
   final String title;
@@ -19,6 +22,12 @@ class QuizPage extends StatefulWidget {
 
   /// 安全提示：不为空时在每一题（每一步）顶部常驻显示。
   final String? safetyNotice;
+
+  /// 向导（烧杯或氧博士）的开场台词，显示在第一题之前。
+  final String guideOpening;
+
+  /// 向导的通关台词，全部答完后在结果页显示。
+  final String guideCleared;
 
   @override
   State<QuizPage> createState() => _QuizPageState();
@@ -83,6 +92,10 @@ class _QuizPageState extends State<QuizPage> {
           _SafetyBanner(text: widget.safetyNotice!),
           const SizedBox(height: 12),
         ],
+        if (_index == 0) ...[
+          Text('向导：${widget.guideOpening}', key: const Key('guide-opening')),
+          const SizedBox(height: 12),
+        ],
         Text('第 ${_index + 1} / ${widget.questions.length} 题',
             style: const TextStyle(fontSize: 14)),
         const SizedBox(height: 12),
@@ -104,6 +117,10 @@ class _QuizPageState extends State<QuizPage> {
           ),
           const SizedBox(height: 4),
           Text(q.explanation),
+          if (_selected != q.answerIndex) ...[
+            const SizedBox(height: 4),
+            Text('向导：$guideWrongLine', key: const Key('guide-wrong')),
+          ],
           const Spacer(),
           ElevatedButton(
             onPressed: _next,
@@ -122,6 +139,8 @@ class _QuizPageState extends State<QuizPage> {
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         Text('本轮新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）'),
+        const SizedBox(height: 12),
+        Text('向导：${widget.guideCleared}', key: const Key('guide-cleared')),
         const Spacer(),
         ElevatedButton(
           onPressed: () => Navigator.of(context).maybePop(),

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 import 'config.dart';
+import 'content/chemistry_guide.dart';
 import 'content/chemistry_unit1_content.dart';
 import 'content/chemistry_unit1_level2_content.dart';
 import 'content/chemistry_unit1_level3_content.dart';
@@ -178,6 +179,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                           .toList(),
                       scoring: _scoring,
                       safetyNotice: item.safetyNotice,
+                      guideOpening: unit2OpeningLine,
+                      guideCleared: unit2ClearedLine,
                     ),
                   ),
                 ),
@@ -200,6 +203,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                           .toList(),
                       scoring: _scoring,
                       safetyNotice: item.safetyNotice,
+                      guideOpening: unit2OpeningLine,
+                      guideCleared: unit2ClearedLine,
                     ),
                   ),
                 ),
