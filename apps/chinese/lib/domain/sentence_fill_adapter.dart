@@ -13,8 +13,21 @@ import 'sentence_fill_session.dart';
 SentenceFillConfig buildSentenceFillConfig(
   ChineseUnit1Data data,
   AnswerReporter onAnswer,
+) =>
+    _configFrom(data.sentenceFills, onAnswer);
+
+/// 举一反三（§6B 第 3 步）的变体选词题配置。与句中选词填空共用会话与界面。
+SentenceFillConfig buildTransferConfig(
+  ChineseUnit1Data data,
+  AnswerReporter onAnswer,
+) =>
+    _configFrom(data.transferFills, onAnswer);
+
+SentenceFillConfig _configFrom(
+  List<({String id, String sentence, List<String> options, int answerIndex})> items,
+  AnswerReporter onAnswer,
 ) {
-  final questions = data.sentenceFills.map((s) {
+  final questions = items.map((s) {
     final options = [
       for (var i = 0; i < s.options.length; i++)
         GameItem(id: '${s.id}-$i', prompt: s.options[i]),

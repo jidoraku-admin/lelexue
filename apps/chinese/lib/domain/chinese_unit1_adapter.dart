@@ -19,6 +19,7 @@ class ChineseUnit1Data {
     required this.fallingQuestion,
     required this.reading,
     this.sentenceFills = const [],
+    this.transferFills = const [],
   });
 
   final List<({String id, String char, String pinyin})> matchPairs;
@@ -34,6 +35,10 @@ class ChineseUnit1Data {
     ({String id, String sentence, List<String> options, int answerIndex})
   >
   sentenceFills;
+
+  /// 举一反三的变体选词题（§6B 第 3 步）。数据缺失时为空列表。
+  final List<({String id, String sentence, List<String> options, int answerIndex})>
+      transferFills;
 
   /// 从解析后的 JSON（Map）构造。字段缺失或类型不符时抛出 FormatException。
   factory ChineseUnit1Data.fromJson(Map<String, dynamic> json) {
@@ -76,6 +81,7 @@ class ChineseUnit1Data {
       fallingQuestion: str(falling, 'question'),
       reading: ReadingData.fromJson(reading),
       sentenceFills: _parseSentenceFills(json['stepSentenceFill']),
+      transferFills: _parseSentenceFills(json['stepTransfer']),
     );
   }
 

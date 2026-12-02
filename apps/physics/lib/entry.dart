@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
+import 'ch01_boss_page.dart';
 import 'ch02_sound_concept_page.dart';
 import 'ch02_sound_use_page.dart';
+import 'core/slice_progress.dart';
 import 'main.dart' show FirstSlicePage;
 import 'p2_speed_page.dart';
 import 'p3_uniform_page.dart';
@@ -20,12 +22,48 @@ Widget buildSubjectEntry({
   return _PhysicsEntry(userId: userId, onExit: onExit);
 }
 
-class _PhysicsEntry extends StatelessWidget {
+class _PhysicsEntry extends StatefulWidget {
   const _PhysicsEntry({required this.userId, required this.onExit});
 
   // 掌握度事件接入前暂不使用；保留以符合契约。
   final UserId userId;
   final VoidCallback onExit;
+
+  @override
+  State<_PhysicsEntry> createState() => _PhysicsEntryState();
+}
+
+class _PhysicsEntryState extends State<_PhysicsEntry> {
+  SliceProgress _progress = const SliceProgress();
+
+  static const _titles = {
+    SliceLevel.p1: 'P1 赛道测速：刻度尺读数',
+    SliceLevel.p2: 'P2 测量小车的平均速度',
+    SliceLevel.p3: 'P3 判断匀速与变速',
+    SliceLevel.p4: 'P4 选择参照物',
+  };
+
+  Widget _pageFor(SliceLevel level) {
+    switch (level) {
+      case SliceLevel.p1:
+        return const FirstSlicePage();
+      case SliceLevel.p2:
+        return const P2SpeedPage();
+      case SliceLevel.p3:
+        return const P3UniformPage();
+      case SliceLevel.p4:
+        return const P4FramePage();
+    }
+  }
+
+  Future<void> _open(SliceLevel level) async {
+    final passed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => _pageFor(level)),
+    );
+    if (passed == true && mounted) {
+      setState(() => _progress = _progress.markPassed(level));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,42 +72,38 @@ class _PhysicsEntry extends StatelessWidget {
         title: const Text('乐乐学·物理'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: onExit,
+          onPressed: widget.onExit,
         ),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          ElevatedButton(
-            onPressed: () => Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (_) => const FirstSlicePage())),
-            child: const Text('P1 赛道测速：刻度尺读数'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => const P2SpeedPage())),
-            child: const Text('P2 测量小车的平均速度'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => const P3UniformPage())),
-            child: const Text('P3 判断匀速与变速'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => const P4FramePage())),
-            child: const Text('P4 选择参照物'),
-          ),
+          for (final level in SliceLevel.values) ...[
+            ElevatedButton(
+              onPressed: _progress.isUnlocked(level) ? () => _open(level) : null,
+              child: Text(_progress.isPassed(level)
+                  ? '${_titles[level]}（已通关）'
+                  : _progress.isUnlocked(level)
+                      ? _titles[level]!
+                      : '${_titles[level]}（先通过上一关）'),
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (_progress.badgeEarned)
+            const Text('已获得「机械运动观测区」徽章（本地预览，尚未上报）。'),
           const SizedBox(height: 12),
           ElevatedButton(
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const Ch02SoundConceptPage()),
             ),
             child: const Text('第二章 概念关：声音的产生与传播'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const Ch01BossPage()),
+            ),
+            child: const Text('第一章 章 Boss：机械运动综合挑战'),
           ),
           const SizedBox(height: 12),
           ElevatedButton(
