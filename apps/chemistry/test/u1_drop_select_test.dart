@@ -1,0 +1,119 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:lelexue_chemistry/content/chemistry_unit1_content.dart';
+import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
+import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
+import 'package:lelexue_chemistry/slices/u1_drop_select/u1_drop_select_page.dart';
+import 'package:shared/core/core.dart';
+
+void main() {
+  test('下落选择题目结构合法：两个固定选项，知识点 k001，1★', () {
+    expect(
+      u1DropQuestions.length,
+      greaterThanOrEqualTo(ChemistryScoring.minAttempts),
+    );
+    for (final q in u1DropQuestions) {
+      expect(q.knowledgePointId, 'chemistry.g9.v1.u01.k001');
+      expect(q.level, 1);
+      expect(q.options, u1DropOptions);
+      expect(
+        q.answerIndex == u1DropChemicalIndex ||
+            q.answerIndex == u1DropPhysicalIndex,
+        isTrue,
+      );
+      expect(q.explanation.trim(), isNotEmpty);
+      expect(q.prompt.trim(), isNotEmpty);
+    }
+  });
+
+  test('下落选择答案两类都出现，避免全部为同一答案', () {
+    final chem = u1DropQuestions
+        .where((q) => q.answerIndex == u1DropChemicalIndex)
+        .length;
+    final phys = u1DropQuestions
+        .where((q) => q.answerIndex == u1DropPhysicalIndex)
+        .length;
+    expect(chem, greaterThanOrEqualTo(2));
+    expect(phys, greaterThanOrEqualTo(2));
+  });
+
+  test('下落选择题目 id 唯一，且与 U1 选择题 id 不冲突', () {
+    final ids = [
+      ...u1DropQuestions,
+      ...u1aQuestions,
+      ...u1bQuestions,
+    ].map((q) => q.id).toList();
+    expect(ids.toSet().length, ids.length);
+  });
+
+  testWidgets('下落选择：选对后显示答对与解释，选项不可再点', (tester) async {
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: U1DropSelectPage(scoring: scoring, questions: u1DropQuestions),
+      ),
+    );
+
+    final first = u1DropQuestions.first;
+    expect(find.text(first.prompt), findsOneWidget);
+    await tester.tap(find.byKey(const Key('bin-chemical')));
+    await tester.pump();
+
+    expect(find.text('答对了。'), findsOneWidget);
+    expect(find.text(first.explanation), findsOneWidget);
+    expect(find.byKey(const Key('guide-wrong')), findsNothing);
+
+    final btn = tester.widget<OutlinedButton>(
+      find.byKey(const Key('bin-physical')),
+    );
+    expect(btn.onPressed, isNull);
+  });
+
+  testWidgets('下落选择：选错后显示正确答案与向导提示', (tester) async {
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: U1DropSelectPage(scoring: scoring, questions: u1DropQuestions),
+      ),
+    );
+
+    final first = u1DropQuestions.first; // 化学变化
+    expect(first.answerIndex, u1DropChemicalIndex);
+    await tester.tap(find.byKey(const Key('bin-physical')));
+    await tester.pump();
+
+    expect(
+      find.textContaining('正确答案是：${u1DropOptions[u1DropChemicalIndex]}'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('guide-wrong')), findsOneWidget);
+  });
+
+  testWidgets('下落选择：全部答对后显示结果并记录 1★ 掌握草稿', (tester) async {
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: U1DropSelectPage(scoring: scoring, questions: u1DropQuestions),
+      ),
+    );
+
+    for (final q in u1DropQuestions) {
+      expect(find.text(q.prompt), findsOneWidget);
+      final key = q.answerIndex == u1DropChemicalIndex
+          ? const Key('bin-chemical')
+          : const Key('bin-physical');
+      await tester.tap(find.byKey(key));
+      await tester.pump();
+      await tester.tap(find.text(q == u1DropQuestions.last ? '查看结果' : '下一题'));
+      await tester.pump();
+    }
+
+    expect(
+      find.text('本轮答对 ${u1DropQuestions.length} / ${u1DropQuestions.length}'),
+      findsOneWidget,
+    );
+    final drafts = scoring.drainPendingMastery();
+    expect(drafts, isNotEmpty);
+    expect(drafts.every((d) => d.level == 1), isTrue);
+  });
+}
