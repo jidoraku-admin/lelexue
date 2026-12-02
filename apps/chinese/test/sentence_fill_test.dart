@@ -34,6 +34,20 @@ void main() {
       }
     });
 
+    test('举一反三：题目可解析，答案与 answerIndex 对应，句子含空缺', () {
+      final data = loadData();
+      final raw = (loadRaw()['stepTransfer'] as Map<String, dynamic>)['questions'] as List;
+      expect(data.transferFills.length, raw.length);
+      final config = buildTransferConfig(data, (_) {});
+      for (var i = 0; i < raw.length; i++) {
+        final rawQ = raw[i] as Map<String, dynamic>;
+        final words = (rawQ['options'] as List).cast<String>();
+        expect(config.questions[i].id, rawQ['id']);
+        expect(config.questions[i].sentence, contains('___'));
+        expect(config.questions[i].answer.prompt, words[rawQ['answerIndex'] as int]);
+      }
+    });
+
     test('缺少 stepSentenceFill 时为空列表，不影响其他字段', () {
       final raw = loadRaw()..remove('stepSentenceFill');
       final data = ChineseUnit1Data.fromJson(raw);

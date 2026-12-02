@@ -130,6 +130,19 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   ),
                   child: const Text('第二步 句中运用：选词填空'),
                 ),
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  key: const ValueKey('step-transfer'),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => SentenceFillPage(
+                        title: '举一反三 · 选词',
+                        config: buildTransferConfig(data, widget.onAnswer),
+                      ),
+                    ),
+                  ),
+                  child: const Text('第三步 举一反三：选词迁移'),
+                ),
               ],
             );
           },
