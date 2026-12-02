@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 import 'ch02_sound_concept_page.dart';
+import 'ch02_sound_use_page.dart';
 import 'main.dart' show FirstSlicePage;
 import 'p2_speed_page.dart';
 import 'p3_uniform_page.dart';
@@ -69,6 +70,13 @@ class _PhysicsEntry extends StatelessWidget {
               MaterialPageRoute(builder: (_) => const Ch02SoundConceptPage()),
             ),
             child: const Text('第二章 概念关：声音的产生与传播'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const Ch02SoundUsePage()),
+            ),
+            child: const Text('第二章 应用关：声的利用与噪声控制'),
           ),
         ],
       ),
