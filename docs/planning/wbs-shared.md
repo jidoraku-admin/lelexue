@@ -25,7 +25,7 @@
 | S-05 | hub 试用登录模式（`HUB_DEV_USER_ID`） | #23；#182 | 已合并 #182 | 开发辅助，已完成 | — | 共通 | 0 | M0 已完成 |
 | S-06 | 知识点编码 `<subject>.g<grade>.v<volume>.u<unit>.k<seq>` | README §1.5（共通 v1）；0022 第 6 条 | 数据平台 `KnowledgePointId.java` 与测试已实现；学科采用情况待核（见 D-12） | 已定（共通 v1，2026-11-22） | — | 共通（定义）、各学科（采用） | 1 | M0 |
 | S-07 | 掌握度事件 `MasteryChanged` v1 字段 | README §1.4；`packages/shared/lib/core/mastery_changed.dart`（候选 schema） | 候选 schema 在 `packages/shared`；数据平台 `MasteryChangedEvent.java` 已合并（#93、#112） | 已定（v1；字段变更须经 #23 审核） | S-06 | 共通（字段）、数据平台（发布） | 0.5 | M0 |
-| S-08 | 3★ 指标定义 `spaced_review_pass` | gamification §9.1（v1.1）；#250（level 3 仅此指标，总监决定）；#236（间隔计算范围澄清） | 数据平台 `SpacedReviewEvaluator`（#226、#248 已合并）；规则字段对照 §9.2 已对齐（#256 已合并） | 已定稿 | — | 共通（定义）、数据平台（判定） | 0 | M0 已完成 |
+| S-08 | 3★ 指标定义 `spaced_review_pass` | gamification §9.1（v1.1）；#250（level 3 仅此指标，总监决定）；#236（间隔计算范围澄清） | 数据平台 `MasteryEvaluator.satisfied`（#226、#248 已合并；测试 `SpacedReviewEvaluatorTest`）；规则字段对照 §9.2 已对齐（#256 已合并） | 已定稿 | — | 共通（定义）、数据平台（判定） | 0 | M0 已完成 |
 | S-09 | 玩法框架首批接口（配对、下落选择、出牌、猜测） | 0010 第 1–4 条；game-kit §2–§4 | 接口 `packages/shared/lib/game_kit/game_kit.dart`（#80 已合并，仅接口，无实现）；语文 `apps/chinese` 的 match、reading 已引用 `package:shared/game_kit`；英语是否迁移待英语核实 | 已定（0010）；接口 v0.1 待总监定稿 | D-3（总监定稿） | 共通（框架）、英语与语文（适配） | 3（框架验证） | M1 |
 | S-10 | 英语第一单元玩法迁移到 game kit | 0010 第 5、6 条；0009 | 英语玩法约 1,450 行（0010 背景）；迁移现状待英语确认，#7 需同步 | 已定（0010） | S-09 | 英语（适配）、共通（验证） | 7（6–8） | M1 |
 | S-11 | 游戏引擎 PoC：Flame、Rive、Lottie | 0023 第 1–4 条；report-v3 §3.2 | 未开始；`apps/*/pubspec.yaml` 与 `packages/shared/pubspec.yaml` 均未引入三者（盘点 #305） | 已定（0023）；PoC 通过标准按 0023 第 4 条 | — | 共通 | 8（三者各 PoC，含 Web、Android、iOS 构建，包体与帧率数据） | M2 |
@@ -82,5 +82,5 @@
 
 ## 6. 注意事项
 
-- 本表依据 2026-12-03 的 main（ed3ff3c）与 gh api 查询的 PR 状态编制。开放 PR 变化后请同步更新。
+- 本表依据 2026-12-03 的 main（369206d，含 ed3ff3c 之后仅 #315 原文，与本表无关）与 gh api 查询的 PR 状态编制。开放 PR 变化后请同步更新。
 - 未成年人与个人信息功能（S-15、S-17、S-18）在上线前须经法务复核，本表不计入法务时间。

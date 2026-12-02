@@ -18,7 +18,7 @@
 | 功能编号 | 功能名称 | 设计依据 | 代码现状（PR / 文件） | 定稿状态 | 前置依赖 | 负责团队 | 粗估（人日） | 里程碑 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | D-01 | F1 掌握规则 JSON 加载器与校验 | MASTERY_RULES.md（#92） | 已合并 #210；`MasteryRuleLoader.java`、`MasteryRule.java`、`MasteryRuleFormatException.java` | 已定，已完成 | — | 数据平台 | 0 | DP-M0 已完成 |
-| D-02 | F2 3★ 间隔复习通过判定与加载器开放 | gamification §9.1；#250；#236 | 已合并 #226、#248；`SpacedReviewEvaluator`、`WindowKind.java`；测试 `SpacedReviewEvaluatorTest` | 已定，已完成 | S-08（共通定义） | 数据平台 | 0 | DP-M0 已完成 |
+| D-02 | F2 3★ 间隔复习通过判定与加载器开放 | gamification §9.1；#250；#236 | 已合并 #226、#248；`MasteryEvaluator.satisfied`、`WindowKind.java`；测试 `SpacedReviewEvaluatorTest` | 已定，已完成 | S-08（共通定义） | 数据平台 | 0 | DP-M0 已完成 |
 | D-03 | F3 MySQL 8 集成测试 CI | #92 | 已合并 #217（workflow）；`MysqlTestDatabase.java` | 已完成 | — | 数据平台 | 0 | DP-M0 已完成 |
 | D-04 | F4 发件箱多实例轮询 | `services/data-platform/docs/multi-instance-polling.md`（设计，#237 已合并） | 设计已合并；实现未见 PR；`OutboxPublisher.java` 当前为单实例轮询 | 设计草案，待总监定稿后实现 | D-03 | 数据平台 | 4 | DP-M3（上线前） |
 | D-05 | F5 规则字段对照 §9.2 | gamification §9.2（v1.1） | 已合并 #256（报错文案与 §9.2 对齐） | 已定，已完成 | S-08 | 数据平台 | 0 | DP-M0 已完成 |
@@ -70,4 +70,4 @@
 
 - 学生数据只由私有化部署的模型处理。本表所有项不涉及模型调用。
 - 未成年人与个人信息相关上线前须法务复核（D-20）。
-- 本表依据 2026-12-03 的 main（ed3ff3c）与 gh api 查询的 PR 状态编制。
+- 本表依据 2026-12-03 的 main（369206d）与 gh api 查询的 PR 状态编制。
