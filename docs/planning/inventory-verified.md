@@ -64,6 +64,11 @@
 18. **化学设计与代码不一致**（第六次复核新增）：E4 在 docs/product/chemistry.md 第 16、87 行写「首版不做」，#262 已合并实现；E3 设计要求「选择检验方法，预测现象，再看真实结果」（第 85 行），`quiz_page.dart:119` 只显示解释，未见结果环节；E2 设计表（第 84 行）仍写「框架：拖拽搭建」，与 #197 决定的学科内选择不一致。需总监决定：保留 E4 并修订设计，或回滚；E3 补充结果环节；E2 同步设计文档。
 19. **英语与数学第一单元的核对状态**（第六次复核新增）：`apps/english/assets/data/index.json` 中 Unit 1 的 `validation` 为 `failed: 见 #44 待核对`，当前界面标注为内部试玩；数学第一单元题目注明「未经数学复核」（`apps/math/lib/main.dart:2`）。两者在上线前的核对状态需总监确认。
 
+20. **第一章「速度挑战、数据判读」未列入盘点，代码中也没有**（第九次复核新增）：docs/product/physics.md 第 6.2 节（第 145 行）把第一章关卡列为「P1–P4、速度挑战、数据判读」。盘点「物理」表与 apps/physics/lib 均无这两项（检索「速度挑战」「数据判读」无结果）。第一章是否包含这两项需物理确认；若包含，应在盘点中补列为「未做」，并与问题 3 的应用关一并确认第一章的完整关卡清单。
+21. **物理没有数据加载层，第一章题目全部为 Dart 常量**（第九次复核新增）：apps/physics 中没有 assets 目录与加载代码。题目分别写在 first_slice_questions.dart、p2_speed_questions.dart、p3_uniform_questions.dart、p4_frame_questions.dart、ch01_boss_questions.dart（12 题）与 ch02_sound_concept_questions.dart。0025 第 3 条规定物理、化学须先完成 0024 数据化，才能做第一单元的数据替换验收。这一前置条件目前对物理未满足，问题 9、10 只提到了化学与第二章。
+22. **第一章 Boss 通过不解锁下一章**（第九次复核新增）：docs/product/physics.md 第 2.2 节（第 44 行）规定 Boss「通过后解锁下一章」。apps/physics/lib/entry.dart 中「第二章 概念关」与「第一章 章 Boss」两个按钮（第 95–104 行）均无解锁判断；Boss 通过结果（ch01_boss_page.dart:51）只在本页展示，没有回传入口页的进度。与问题 12 不同：问题 12 是 P1–P4 之外的按钮可跳过，本条是 Boss 缺少章间解锁。需物理或总监确认 Boss 是否为章末门槛。
+23. **共通身份服务的现状未列入盘点**（第九次复核新增）：services/identity 已有家长建档、学生绑定与解绑、席位查询、权益设置接口（IdentityController.java，/api/identity/parents、/parents/{id}/students、/seats、/entitlement），并校验学生登录名格式（IdentityService.java:58–60）。没有口令、登录、会话或家长实名核验接口，因此盘点中「家长与学生登录开发 未做」属实。短信桩 LocalLogSmsSender 未被 services/identity/src/main 中的任何接口调用。盘点的共通表应补列身份服务，避免总监把「共通」误读为已有登录能力。
+
 ## 逐项核对
 
 ### 框架
@@ -108,7 +113,7 @@
 |---|---|---|---|
 | 第一章 P1 刻度尺读数（首关） | 有 | 完成 | first_slice_questions.dart:30-37 judgeQuestion（isCorrectRulerLength，core/readings.dart）；main.dart:46-55 _submit 判题。 |
 | 第一章 P2–P4 | 有 | 完成 | core/speed_answer.dart judgeSpeedAnswer（数值与单位，允许误差 2%）；p2_speed_page.dart:33-39 判题；p3_uniform_page.dart:31,60 判题；p4_frame_page.dart:30,59 判题。 |
-| 第一章章 Boss 与补救 | 有 | 完成 | ch01_boss_logic.dart（BossAttempt，通过门槛 6 点伤害）；ch01_boss_page.dart:42 answer()，:65 remediationFor()。 |
+| 第一章章 Boss 与补救 | 有 | 完成（玩法）；章间解锁未接入，见问题 22 | ch01_boss_logic.dart（BossAttempt，通过门槛 6 点伤害）；ch01_boss_page.dart:42 answer()，:65 remediationFor()。 |
 | 第一章徽章预览、闯关顺序（#288，已合并） | 有 | **部分完成（进度不持久，第八次复核）** | core/slice_progress.dart:19 isUnlocked、:27 badgeEarned；entry.dart 按顺序锁定。徽章为本地预览（文案「尚未上报」）。 |
 | 灯灯引导（#271，已合并） | 有 | 完成 | main.dart:95 _introDismissed（首关开场引导）；test/p1_intro_test.dart。 |
 | 第二章概念关 | 有 | 完成（判题有效，内容待数据化） | ch02_sound_concept_page.dart:30、59 判题；ch02_sound_concept_questions.dart 为 Dart 常量，按 0024 第 1 条应数据化。 |
@@ -138,6 +143,7 @@
 | 家长登录设计（#253，0019） | 有 | 完成（设计） | docs/decisions/0019-parent-login-password-2026-12-02.md；docs/architecture/shared/identity.md。 |
 | 学生登录草案、短信桩（#229、#240，未启用） | 有（未启用） | 完成（草案与桩） | #229 为 docs/architecture/shared/identity.md 第 8 节草案（学生 login 接口，未启用）。#240 在 services/identity/src/main/java/jidoraku/lelexue/identity/ 中有 SmsSender.java、LocalLogSmsSender.java 及测试。 |
 | hub 登记（#211 被 #239 替代，#239 已合并） | 有 | 完成 | apps/hub/lib/registry.dart:36-56 登记英语、数学、语文、物理、化学五个学科入口。 |
+| 身份服务（services/identity，盘点未列，补充，不计入合计） | 未列 | 部分完成（账号与席位接口已有，登录未做） | services/identity/src/main/java/jidoraku/lelexue/identity/IdentityController.java（/api/identity/…）；IdentityService.java:58–60；见问题 23。 |
 
 ## 未纳入本次核对的行
 
@@ -153,3 +159,4 @@
 - 2026-12-03（第七次复核，同一分支追加提交，本次由定时核对任务执行，基于 origin/main 369206d）：复核 37 项的状态与 PR 状态（#254、#262、#265、#282、#280、#284、#291、#292、#288、#271、#253、#229、#240、#239 已合并；#211 已关闭；#286、#290、#296、#298、#301 开放；#297 已关闭；#301 head 仍为 e1dd0b9）。核对结论未变，汇总表未变。修正：(a) 化学「仪器配对」与物理第三、五章概念关的文件均只在 PR 分支，main 中不存在，已在逐项表中注明；(b) 物理第一章应用关的依据补充 docs/product/physics.md 第 2.1 节（第 34 行）与第 2.2 节（第 42 行）的章结构规定，与第 6.2、6.4 节不一致（问题 3）；(c) 逐项表中已存在的路径与行号抽查通过（英语、数学、语文、物理 P1–P4、化学 E1–E4 判题与 quiz_page.dart:119）。新发现：无新增问题。
 - 2026-12-03（第六次复核，同一分支追加提交，本次由定时核对任务执行）：补充化学 E3 缺少「真实结果」环节、E4 与设计「首版不做」冲突、E2 设计文档未同步（问题 18），以及英语、数学第一单元核对状态（问题 19）；E3 由「完成」改为「部分完成」，汇总表同步。其余结论经抽查未变。
 - 2026-12-03（第八次复核，同一分支追加提交，本次由定时核对任务执行，基于 origin/main 369206d）：独立重读代码与 PR 状态，抽查上表大部分依据，结论与既有表一致，未发现与 main 不符的引用。确认三处既有判断：英语「Unit 2、3 知识点清单」为部分完成（清单仍为草稿）；数学「等级解锁与第 2 岛入口」为部分完成（门槛为占位值）；化学 E3 为部分完成（见问题 18）。补充一处：物理「第一章徽章预览、闯关顺序」应为部分完成，进度只存于 `_PhysicsEntryState` 内存变量（apps/physics/lib/entry.dart），离开页面即重置，判题与解锁逻辑本身无误。盘点表第一章「灯灯引导」「P1–P4」「Boss」结论不变。第八次复核未新增待决事项，本 PR 仍只提供核对结果，待总监审核，不合并。
+- 2026-12-03（第九次复核，同一分支追加提交，本次由定时核对任务执行，基于 origin/main 369206d）：抽查既有结论，均与代码一致：英语补救作答只写入 `_answers`，末题直接 `_complete()`（apps/english/lib/ui/remediation_page.dart:109、116–120、42–46）；化学 E3 作答后显示正确答案与解释（quiz_page.dart:112–120）；数学 unit01 题库 6 题；英语 index.json Unit 1 validation 为 failed（assets/data/index.json:7）；`acceptancePassRate` 仅在定义处出现；game_kit 仅 apps/chinese（16 个文件）与 packages/shared 引用；化学 recordReview 在 lib 中仅出现于注释与定义，无调用方；PR #286 仍为开放。新增问题 20–23，并在物理「第一章章 Boss」行、共通表补充「身份服务」行（不计入合计）。汇总计数不变：完成 26、部分完成 7、未完成 3、在审待合并 1。
