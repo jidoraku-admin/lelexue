@@ -30,7 +30,7 @@
 
 ## 需要总监注意的问题
 
-1. **盘点表中状态过期（已合并的 PR 仍标「在审」「在途」）**：#254、#262、#265、#282、#280、#284、#291、#292、#288、#271、#253、#229、#240、#239 均已合并；#211 已关闭被 #239 替代。盘点表的状态需要更新。
+1. **盘点表中状态过期（已合并的 PR 仍标「在审」「在途」）**：#254、#262、#265、#282、#280、#284、#291、#292、#288、#271、#253、#229、#240、#239 均已合并；#211 已关闭被 #239 替代。盘点表的状态需要更新。（第十七次复核补充：#320（英语埋点）、#321（英语每日学习计划）、#322（共通登录凭证）、#323（英语验收入口）亦已合并。）
 2. **英语「框架玩法」的说明不准确**：盘点称英语与语文使用共通框架，但 apps/english 中没有任何文件引用 packages/shared/lib/game_kit。只有语文（16 个文件，含测试）引用。game_kit.dart 自身注明「只定义接口，不含实现」。
 3. **物理第一章应用关不存在**：apps/physics 中没有对应页面，entry.dart 也没有入口。docs/product/physics.md 第 2.2 节规定每章有应用关，但第 6.2、6.4 节对第一章的映射只列了「P1–P4、速度挑战、数据判读」，没有明确的第一章应用关。需要物理学科确认：第一章是否需要应用关，或其内容是否由 P1–P4 覆盖。
 4. **多个在审 PR 被审核不通过，原因多为 0024 第 1 条（按章内容代码）**（#301 已修正并通过，见下）：
@@ -48,7 +48,7 @@
 9. **化学第一、二单元 2★/3★ 内容仍是 Dart 常量**：chemistry_unit1_level2/3、chemistry_unit2_level2/3 等文件违反 0024 第 1 条，应数据化（0024 已注明「已有代码，接受合并，但不作为后续单元的模板」）。
 10. **物理第二章概念关同样为 Dart 常量**：ch02_sound_concept_questions.dart。0024 注明已有代码接受合并，但需数据化。
 11. **PR #296 审核时的 head 已变动**：审核记录 head 为 c36a498，当前 head 为 9fd50744（合并 main 的提交）。第 4 项问题仍然存在，但审核记录与当前 head 不再对应，下一轮审核需要重新对齐 head。
-12. **物理入口未按闯关顺序拦截第二章概念关与章 Boss**（新增，本次复核）：apps/physics/lib/entry.dart 第 95 行与第 102 行附近，「第二章 概念关」与「第一章 章 Boss」两个按钮没有 `_progress.isUnlocked` 判断，始终可以进入；而 P2–P4 按钮受 `isUnlocked` 约束。是否允许跳过 P1–P4 直接进入，需物理学科或总监确认（physics.md 第 7 节写明闯关顺序为 P1→P2→P3→P4）。
+12. **物理入口未按闯关顺序拦截第二章概念关与章 Boss**（新增，本次复核）：apps/physics/lib/entry.dart 第 98 行（第二章概念关）与第 105 行（章 Boss）附近（第十七次复核更正行号），「第二章 概念关」与「第一章 章 Boss」两个按钮没有 `_progress.isUnlocked` 判断，始终可以进入；而 P2–P4 按钮受 `isUnlocked` 约束。是否允许跳过 P1–P4 直接进入，需物理学科或总监确认（physics.md 第 7 节写明闯关顺序为 P1→P2→P3→P4）。
 13. **0024 第 5 条与在途物理 PR**（新增，本次复核）：0024 规定「数据化完成前，物理第二章起的新切片暂缓开发」。在途 PR 中 #290（应用关，相对 main 无差异）、#296（第三章）、#298（第五章）为新切片；#286（第二章音调观测关，F12）也属于第二章起的新切片，虽然 0024 第 4 条允许玩法机制写代码，但仍受第 5 条约束。是否暂缓或关闭，需总监决定（中事，建议标 needs-decision）。
 14. **英语 90% 门槛常量未被使用**（新增，本次复核，小问题）：apps/english/lib/domain/unit_acceptance.dart 第 7 行的 `acceptancePassRate = 0.9` 在 apps/english/lib 与 test 中没有引用；实际通过判定为第 52 行 `correct * 10 >= total * 9`（整数运算，门槛 90% 正确）。功能正确，但修改常量不会改变行为，建议合并为同一处定义。
 
@@ -59,20 +59,20 @@
    - 0024 数据化尚未完成：化学第一、二单元内容与物理第二章概念关仍为 Dart 常量。
    需总监决定：#190 与 #286 是否暂停；化学 E1–E4 与物理第二章概念关的数据化排期。
 
-16. **英语补救练习不判题**（第五次复核新增）：apps/english/lib/ui/remediation_page.dart 第 109 行只记录所选选项，第 116–120 行选中即可前进，第 42–46 行 `_complete()` 无条件清除补救标记。学生选错也能「完成补救」，补救练习没有起到补救作用。判题与清除条件属英语学科范围；若改变学习路径（例如答错需重练），按决定分级为中事，需总监决定。
+16. **英语补救练习不判题**（第五次复核新增）：apps/english/lib/ui/remediation_page.dart 第 120 行只记录所选选项，第 127–133 行选中即可前进，第 46–47 行与第 131 行 `_complete()` 无条件清除补救标记。学生选错也能「完成补救」，补救练习没有起到补救作用。判题与清除条件属英语学科范围；若改变学习路径（例如答错需重练），按决定分级为中事，需总监决定。
 17. **数学经验与等级仅会话内、第一单元题量 6 题**（第五次复核新增）：apps/math/lib/entry.dart 第 47 行注释「仅本次会话内累计，持久化待数据平台接入」，刷新即归零，等级解锁（第 2 岛）因此无法在真实使用中生效。apps/math/assets/data/math-g3-unit01-items.json 仅 6 道题（items: 6），盘点「有」未说明题量，需数学确认是否满足第一单元游戏量。
 18. **化学设计与代码不一致**（第六次复核新增）：E4 在 docs/product/chemistry.md 第 16、87 行写「首版不做」，#262 已合并实现；E3 设计要求「选择检验方法，预测现象，再看真实结果」（第 85 行），`quiz_page.dart:119` 只显示解释，未见结果环节；E2 设计表（第 84 行）仍写「框架：拖拽搭建」，与 #197 决定的学科内选择不一致。需总监决定：保留 E4 并修订设计，或回滚；E3 补充结果环节；E2 同步设计文档。
 19. **英语与数学第一单元的核对状态**（第六次复核新增）：`apps/english/assets/data/index.json` 中 Unit 1 的 `validation` 为 `failed: 见 #44 待核对`，当前界面标注为内部试玩；数学第一单元题目注明「未经数学复核」（`apps/math/lib/main.dart:2`）。两者在上线前的核对状态需总监确认。
 
 20. **第一章「速度挑战、数据判读」未列入盘点，代码中也没有**（第九次复核新增）：docs/product/physics.md 第 6.2 节（第 145 行）把第一章关卡列为「P1–P4、速度挑战、数据判读」。盘点「物理」表与 apps/physics/lib 均无这两项（检索「速度挑战」「数据判读」无结果）。第一章是否包含这两项需物理确认；若包含，应在盘点中补列为「未做」，并与问题 3 的应用关一并确认第一章的完整关卡清单。
 21. **物理没有数据加载层，第一章题目全部为 Dart 常量**（第九次复核新增）：apps/physics 中没有 assets 目录与加载代码。题目分别写在 first_slice_questions.dart、p2_speed_questions.dart、p3_uniform_questions.dart、p4_frame_questions.dart、ch01_boss_questions.dart（12 题）与 ch02_sound_concept_questions.dart。0025 第 3 条规定物理、化学须先完成 0024 数据化，才能做第一单元的数据替换验收。这一前置条件目前对物理未满足，问题 9、10 只提到了化学与第二章。
-22. **第一章 Boss 通过不解锁下一章**（第九次复核新增）：docs/product/physics.md 第 2.2 节（第 44 行）规定 Boss「通过后解锁下一章」。apps/physics/lib/entry.dart 中「第二章 概念关」与「第一章 章 Boss」两个按钮（第 95–104 行）均无解锁判断；Boss 通过结果（ch01_boss_page.dart:51）只在本页展示，没有回传入口页的进度。与问题 12 不同：问题 12 是 P1–P4 之外的按钮可跳过，本条是 Boss 缺少章间解锁。需物理或总监确认 Boss 是否为章末门槛。
-23. **共通身份服务的现状未列入盘点**（第九次复核新增）：services/identity 已有家长建档、学生绑定与解绑、席位查询、权益设置接口（IdentityController.java，/api/identity/parents、/parents/{id}/students、/seats、/entitlement），并校验学生登录名格式（IdentityService.java:58–60）。没有口令、登录、会话或家长实名核验接口，因此盘点中「家长与学生登录开发 未做」属实。短信桩 LocalLogSmsSender 未被 services/identity/src/main 中的任何接口调用。盘点的共通表应补列身份服务，避免总监把「共通」误读为已有登录能力。
+22. **第一章 Boss 通过不解锁下一章**（第九次复核新增）：docs/product/physics.md 第 2.2 节（第 44 行）规定 Boss「通过后解锁下一章」。apps/physics/lib/entry.dart 中「第二章 概念关」与「第一章 章 Boss」两个按钮（第 96–106 行）均无解锁判断；Boss 通过结果（ch01_boss_page.dart:51）只在本页展示，没有回传入口页的进度。与问题 12 不同：问题 12 是 P1–P4 之外的按钮可跳过，本条是 Boss 缺少章间解锁。需物理或总监确认 Boss 是否为章末门槛。
+23. **共通身份服务的现状未列入盘点**（第九次复核新增）：services/identity 已有家长建档、学生绑定与解绑、席位查询、权益设置接口（IdentityController.java，/api/identity/parents、/parents/{id}/students、/seats、/entitlement），并校验学生登录名格式（IdentityService.java:58–60）。没有口令、登录、会话或家长实名核验接口，因此盘点中「家长与学生登录开发 未做」属实。短信桩 LocalLogSmsSender 未被 services/identity/src/main 中的任何接口调用。盘点的共通表应补列身份服务，避免总监把「共通」误读为已有登录能力。（第十七次复核更正：#322 已合并，口令哈希 PasswordHasher.java、规则 CredentialRules.java 与失败锁定 LoginLockout.java 仅有类与单测，未接入 IdentityService 或 IdentityController，仍无登录接口。）
 
 24. **物理 P2 结算的「应用」文案易被误读为应用关**（第十次复核新增）：apps/physics/lib/p2_speed_page.dart:127 调用 `settlementText(kind: MasteryKind.application)`，显示「达到 2★（应用）」。这是 P2 速度关的 2★ 星级判定（mastery_settlement.dart:31、48），不是 docs/product/physics.md 第 2.2 节规定的独立应用关；应用关入口不存在。本表据此将「第一章应用关」仍判为未完成，汇总时请勿把 P2 的 2★ 文案当作应用关已存在。
 25. **在途数据化与第二单元新增 PR，main 尚未体现**（第十一次复核新增）：#306（物理，open，head 191123c，10 个文件）把第二章概念关改为数据文件，是问题 10、21 的数据化步骤，合并前 main 仍为 Dart 常量。#304（化学第一单元下落选择 2★ 应用题，open）属第一单元，0025 第 6 条不冻结。#299（化学第二单元 1★ 补足题目，open）与 #303（物理第六章概念关，open）属 0025 第 6 条冻结范围内的新增，需总监决定是否暂停。盘点表未列这些在途项，不影响上表结论（上表只依据 main）。
 
-26. **盘点的「未做」行与新开放 PR 不一致，且 #269 引用有误**（第十二次复核新增）：盘点原表「英语 每日学习计划 未做 #269 待认领」「埋点 未做 #269 待认领」，以及「共通 家长与学生登录开发 未做」。核对时 origin 上新增开放 PR：#321（英语每日学习计划，head feat/english-daily-plan-7，3 个文件）、#320（英语埋点事件模型与本地待发布队列，head feat/english-analytics-events-7，7 个文件）、#322（家长与学生登录凭证：口令哈希、规则与失败锁定，0019，head feat/shared-parent-login-23，6 个文件）。三者均未合并，本表仍按 main 判为「未做」。另：盘点引用的 #269 实为「【总监】剩余工作盘点与并行开发计划」（open issue），不是英语待认领任务；「#269 待认领」应改为以 #320、#321 的认领为准。另有 #323（英语单元验收入口改为按数据读取，head feat/english-acceptance-data-entry-7，15 个文件）改动英语验收入口，与本表「单元验收与 90% 门槛」「Unit 2、3 知识点清单与入口」两行相关，合并前两行结论不变。需总监确认 #323 的范围与 0025 的关系。
+26. **盘点的「未做」行与新开放 PR 不一致，且 #269 引用有误**（第十二次复核新增）：盘点原表「英语 每日学习计划 未做 #269 待认领」「埋点 未做 #269 待认领」，以及「共通 家长与学生登录开发 未做」。核对时 origin 上新增开放 PR：#321（英语每日学习计划，head feat/english-daily-plan-7，3 个文件）、#320（英语埋点事件模型与本地待发布队列，head feat/english-analytics-events-7，7 个文件）、#322（家长与学生登录凭证：口令哈希、规则与失败锁定，0019，head feat/shared-parent-login-23，6 个文件）。三者均未合并，本表仍按 main 判为「未做」。另：盘点引用的 #269 实为「【总监】剩余工作盘点与并行开发计划」（open issue），不是英语待认领任务；「#269 待认领」应改为以 #320、#321 的认领为准。另有 #323（英语单元验收入口改为按数据读取，head feat/english-acceptance-data-entry-7，15 个文件）改动英语验收入口，与本表「单元验收与 90% 门槛」「Unit 2、3 知识点清单与入口」两行相关，合并前两行结论不变。需总监确认 #323 的范围与 0025 的关系。（第十七次复核更正：上文「三者均未合并」已过期。#320、#321、#322 已于 main 合并，#323 亦已合并；英语埋点与每日学习计划在 main 中已有代码，盘点「未做」行需更新。）
 
 27. **化学第一单元数据化在途（#327，第十三次复核新增）**：#327（feat(chemistry): 第一单元题目数据化，0024 第 3 条，open，head c7992bb，15 个文件，PR 内记录 flutter analyze 无问题、test 81 项通过）把 1★–3★ 共 36 题从 Dart 常量迁入 apps/chemistry/assets/data/chemistry_unit1_questions.json，并删除 chemistry_unit1_content.dart、chemistry_unit1_level2_content.dart、chemistry_unit1_level3_content.dart。合并前 main 仍为 Dart 常量，本表按 main 判定。「下落选择」题目（chemistry_unit1_drop_content.dart）仍为常量，PR 称待 #304 合并后迁移。#327 与 #301 同时改动 lib/entry.dart 与 pubspec.yaml，PR 建议先合 #301；第二单元仍为常量，0025 第 6 条冻结，不在本 PR 范围内。题目状态为 pending-human-review，上线前需真人审核与法务复核。
 
@@ -94,10 +94,10 @@
 | 练习引擎与题型（下落、配对、猜测、UNO） | 有 | 完成 | 下落：ui/falling_game_page.dart:126 调用 domain/falling_round.dart:56 hit()；配对：ui/match_game_page.dart:51-55 调用 MatchGame.flip；UNO：ui/word_uno_page.dart:57,69 调用 WordUno.play（domain/word_uno.dart:93）；猜测：ui/guess_game_page.dart:48,57 调用 TwentyQuestions.ask/guess（domain/twenty_questions.dart:51,62）。 |
 | 单元地图与关卡 | 有 | 完成 | ui/unit_map_page.dart、ui/level_page.dart；首关受验收门槛约束（unit_map_page.dart:108-110）。 |
 | 单元验收与 90% 门槛 | 有 | 完成 | 通过判定 domain/unit_acceptance.dart:52（`correct * 10 >= total * 9`）；ui/acceptance_page.dart:111 调用 grade，:119 markAcceptancePassed()。注：同文件第 7 行的 acceptancePassRate 常量未被引用，见问题 14。 |
-| 补救练习 | 有 | **部分完成（不判题）** | ui/remediation_page.dart:109 作答只记录所选选项（`_answers[q.id] = i`），不与正确答案比较；选中任一选项即可进入下一题（:116-120）；末题调用 `_complete()`（:42-46）即清除补救标记，学生不必答对。test/remediation_page_test.dart:70–75 断言选中任一选项后「下一题」即可点击，测试也按不判题编写。入口：ui/acceptance_page.dart:128、308。见问题 16。 |
+| 补救练习 | 有 | **部分完成（不判题）** | ui/remediation_page.dart:120 作答只记录所选选项（`_answers[q.id] = i`），不与正确答案比较；选中任一选项即可进入下一题（:127–133）；末题调用 `_complete()`（:131，定义于 :46–47）即清除补救标记，学生不必答对。test/remediation_page_test.dart:70–75 断言选中任一选项后「下一题」即可点击，测试也按不判题编写。入口：ui/acceptance_page.dart:128、308。见问题 16。 |
 | 间隔复习 | 有（已合并） | **部分完成** | domain/spaced_review.dart 中的调度逻辑完整，但只被 test/spaced_review_test.dart 调用，没有界面或数据流接入。 |
 | 解锁下一单元首关（#254，已合并） | 在审 | 完成 | ui/unit_list_page.dart:23-27 首关按上一单元 acceptancePassed 锁定；domain/progress.dart:237；ui/acceptance_page.dart:119 写入；test/acceptance_unlock_test.dart。盘点状态过期。 |
-| Unit 2、3 知识点清单与验收入口（#265 已合并，#190 继续） | 在审 | **部分完成** | domain/knowledge_points.dart:50、88 有清单，文件头注明清单为草稿、validation 为 not_checked；入口已接入 ui/unit_map_page.dart:120-135。内容核对未完成。 |
+| Unit 2、3 知识点清单与验收入口（#265 已合并，#190 继续） | 在审 | **部分完成** | 清单由 assets/data/unit2.json、unit3.json 经 domain/unit_loader.dart:97–98 读取（#323 已合并，清单已移出 knowledge_points.dart）；unit2/3.json 的 validation 为 not_checked；验收入口 ui/unit_map_page.dart:119–135。内容核对未完成。 |
 
 ### 数学
 
@@ -153,7 +153,7 @@
 | 家长登录设计（#253，0019） | 有 | 完成（设计） | docs/decisions/0019-parent-login-password-2026-12-02.md；docs/architecture/shared/identity.md。 |
 | 学生登录草案、短信桩（#229、#240，未启用） | 有（未启用） | 完成（草案与桩） | #229 为 docs/architecture/shared/identity.md 第 8 节草案（学生 login 接口，未启用）。#240 在 services/identity/src/main/java/jidoraku/lelexue/identity/ 中有 SmsSender.java、LocalLogSmsSender.java 及测试。 |
 | hub 登记（#211 被 #239 替代，#239 已合并） | 有 | 完成 | apps/hub/lib/registry.dart:36-56 登记英语、数学、语文、物理、化学五个学科入口。 |
-| 身份服务（services/identity，盘点未列，补充，不计入合计） | 未列 | 部分完成（账号与席位接口已有，登录未做） | services/identity/src/main/java/jidoraku/lelexue/identity/IdentityController.java（/api/identity/…）；IdentityService.java:58–60；见问题 23。 |
+| 身份服务（services/identity，盘点未列，补充，不计入合计） | 未列 | 部分完成（账号与席位接口已有；口令哈希、规则与失败锁定仅有类与单测，未接入服务，登录未做） | services/identity/src/main/java/jidoraku/lelexue/identity/IdentityController.java（/api/identity/…）；IdentityService.java:58–60；见问题 23。 |
 
 ## 未纳入本次核对的行
 
@@ -179,3 +179,5 @@
 - 2026-12-03（第十四次复核，同一分支追加提交，本次由定时核对任务执行，基于 origin/main 870ed65。369206d 之后 main 仅新增 #329 的 docs/decisions/0026 与 README，代码无变化）：独立重读代码并核对行号，既有结论与代码一致。PR 状态复核：#286、#290（files=0）、#296、#298、#299、#300、#301（head e1dd0b9）、#303、#304、#306、#317、#320–#323、#327 均为开放未合并；#297 已关闭未合并；#254、#262、#265、#284、#291、#292、#288、#271、#253、#229、#240、#239 已合并；#190 为开放 issue。修正：化学 E3 行的依据改为 quiz_page.dart:115–118（显示对错、正确答案与解释），「缺真实结果展示」的结论不变；英语补救行补充 test/remediation_page_test.dart:70–75（测试断言任一选项可前进，即测试也按不判题编写，问题 16 同步）；物理「灯灯引导」标明仅首关；语文「阅读选择题」标明题量仅 3 题。新发现：无新增问题。汇总计数不变：完成 25、部分完成 8、未完成 3、在审待合并 1（合计 37 项，框架单列）。本次未合并任何 PR，PR #317 仍为唯一审核入口。
 - 2026-12-03（第十五次复核，同一分支追加提交，本次由定时核对任务执行，基于 origin/main 870ed65，main 代码未变）：从 origin/main 重新检出并逐项抽查 37 项的判题与接线代码，包括：英语 falling_round.dart:56、word_uno.dart:93、twenty_questions.dart:51–62、unit_acceptance.dart:52–60、unit_list_page.dart:23–27、remediation_page.dart:109、116–120、42–46、spaced_review.dart 仅测试引用；数学 unit01/judge.dart、unlock/island_unlock.dart（占位门槛）、entry.dart:47 会话内经验；语文 match/radical_pick/reading/sentence_fill 的 session 判题与 entry.dart 接线、chinese-unit1.json note；物理 first_slice/core/readings.dart:9–13、core/speed_answer.dart、core/uniform_motion.dart、p4 与 ch02 判题、ch01_boss_logic.dart、entry.dart 第 95–104 行无 isUnlocked 判断、apps/physics 无应用关；化学 quiz_page.dart:48–52、u1_drop_select_page.dart:40–45、entry.dart:131–223 2★/3★ 接线、config.dart:3、progress_page.dart:80、chemistry_scoring 无持久化；共通 services/identity SmsSender 与 LocalLogSmsSender、apps/hub/lib/registry.dart 五学科登记。PR 复核：#290 开放且 changed_files=0；#297 已关闭未合并；#286、#296、#298、#299、#301（head e1dd0b9）、#303、#304、#306、#320–#323、#327 开放未合并；#317 开放（head a6931de，changed_files=1）；其余引用的 PR 均已合并或关闭，状态与文档一致。结论：37 项的完成度判定与第十四次复核一致，汇总计数不变：完成 25、部分完成 8、未完成 3、在审待合并 1。新增问题 29（语文拼音与偏旁待逐字核对，仅作上线前待办）。本次未合并任何 PR，PR #317 仍为唯一审核入口。
 - 2026-12-03（第十六次复核，同一分支追加提交，本次由定时核对任务执行。分支先合并 origin/main 870ed65，未改写历史）：确认 origin/main 自 369206d 起 apps、packages、services 无代码改动（`git diff --name-only 369206d origin/main -- apps packages services` 为空），既有代码引用仍成立。抽查：英语补救 `remediation_page.dart:109、116–120、42–46` 仍不判题；物理 `entry.dart` 第 95–104 行第二章概念关与 Boss 按钮无 isUnlocked 判断，apps/physics 无应用关页面；化学 `config.dart:3` 为 null、`recordReview` 无 lib 调用方；英语 `spaced_review.dart` 仅测试调用；数学第 2 岛入口为文字页、无可进入内容。PR 状态：#290 开放且 files=0；#297 已关闭未合并；#301 开放（head e1dd0b91）；#317 为本核对 PR，开放待审。新增问题：无。汇总计数不变：完成 25、部分完成 8、未完成 3、在审待合并 1。本次未合并任何 PR。
+
+- 2026-12-03（第十七次复核，同一分支追加提交，本次由定时核对任务执行。分支已合并 origin/main ffeb216，未改写历史）：基线由 870ed65 更新为 ffeb216。main 自上次复核后，英语 #320（埋点）、#321（每日学习计划）、#323（单元验收入口改为按数据读取）及共通 #322（登录凭证类）已合并。逐项抽查 37 项的判题与接线代码，结论与既有表一致，无判级变化。更新行号：英语补救 remediation_page.dart:120、127–133、131；英语 Unit 2、3 清单改由 unit2/3.json 读取（unit_loader.dart:97–98）；物理 entry.dart 第二章概念关与章 Boss 按钮为第 98、105 行；数学 IslandUnlockTable 仍为占位值。核对 PR 状态：#286、#290（files=0）、#296、#298、#299、#301（head e1dd0b9，数据化已用 unit1_match.json，Dart 文件仅为加载器）、#303（物理第六章概念关，新开放，题目为 Dart 常量文件 ch06_mass_density_questions.dart，与 0024 第 1 条冲突，需总监裁定）、#304、#306、#317（本核对 PR）开放；#297 已关闭未合并；#327（化学第一单元数据化）开放。汇总计数不变：完成 25、部分完成 8、未完成 3、在审待合并 1。本次未合并任何 PR。
