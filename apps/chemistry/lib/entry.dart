@@ -11,6 +11,7 @@ import 'content/chemistry_unit1_level3_content.dart';
 import 'content/chemistry_unit2_level2_content.dart';
 import 'content/chemistry_unit1_drop_content.dart';
 import 'content/chemistry_unit1_drop_level2_content.dart';
+import 'content/chemistry_unit1_drop_level3_content.dart';
 import 'content/chemistry_unit2_level3_content.dart';
 import 'scoring/chemistry_scoring.dart';
 import 'scoring/review_queue.dart';
@@ -209,6 +210,23 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               );
             },
             child: const Text('U1 下落选择 应用 物理变化与化学变化（2★）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () async {
+              final questions = await loadU1DropLevel3(rootBundle);
+              if (!context.mounted) return;
+              await Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => U1DropSelectPage(
+                    scoring: _scoring,
+                    questions: questions,
+                    title: 'U1 下落选择 迁移 物理变化与化学变化',
+                  ),
+                ),
+              );
+            },
+            child: const Text('U1 下落选择 迁移 物理变化与化学变化（3★）'),
           ),
           const SizedBox(height: 12),
           ElevatedButton(

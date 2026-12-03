@@ -1,0 +1,46 @@
+{
+  "unit": "chemistry.g9.v1.u01",
+  "game": "drop",
+  "knowledgePointId": "chemistry.g9.v1.u01.k001",
+  "level": 3,
+  "source": "原创题干与解释；依据 docs/product/chemistry.md 第 2 节（3★ 迁移：新语境）与第 4.0 节；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "questions": [
+    {
+      "id": "u1drop-l3-q1",
+      "prompt": "冰箱冷冻室里取出的冰块放在室温下，逐渐变成水。这一变化属于？",
+      "answer": "physical",
+      "explanation": "冰和水是同一种物质的不同状态，只是状态改变，没有新物质生成，属于物理变化。"
+    },
+    {
+      "id": "u1drop-l3-q2",
+      "prompt": "潮湿的铁锅放置几天后，表面出现红褐色的锈迹。这一变化属于？",
+      "answer": "chemical",
+      "explanation": "铁与空气中的氧气、水发生反应生成了铁锈，这是新物质，属于化学变化。"
+    },
+    {
+      "id": "u1drop-l3-q3",
+      "prompt": "敞口放置的酒精逐渐变少，最后消失，但酒精分子本身没有改变。这一变化属于？",
+      "answer": "physical",
+      "explanation": "酒精由液态变为气态扩散到空气中，只是状态与位置改变，没有新物质生成，属于物理变化。"
+    },
+    {
+      "id": "u1drop-l3-q4",
+      "prompt": "用直流电通过水，两个电极上分别有气体产生，并且两种气体的体积比约为 2:1。这一变化属于？",
+      "answer": "chemical",
+      "explanation": "水在通电条件下分解，生成了氢气和氧气两种新物质，属于化学变化。"
+    },
+    {
+      "id": "u1drop-l3-q5",
+      "prompt": "向食醋中加入小苏打，立即产生大量气泡，并生成了新的物质。这一变化属于？",
+      "answer": "chemical",
+      "explanation": "食醋与小苏打反应生成了二氧化碳等新物质，属于化学变化；气泡只是现象，不是判断依据。"
+    },
+    {
+      "id": "u1drop-l3-q6",
+      "prompt": "干冰放在空气中会逐渐消失，周围出现白雾。白雾是空气中水蒸气遇冷形成的小水滴，干冰本身只是变成了二氧化碳气体。这一变化属于？",
+      "answer": "physical",
+      "explanation": "干冰升华只是固态直接变为气态，二氧化碳分子未改变，白雾是水蒸气凝结成的小水滴，没有新物质生成，属于物理变化。"
+    }
+  ]
+}
