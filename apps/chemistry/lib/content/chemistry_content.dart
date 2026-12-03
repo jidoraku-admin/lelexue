@@ -35,6 +35,33 @@ final List<Question> e1Questions = [
     answerIndex: 0,
     explanation: '氧气能使带火星的木条复燃，验满要把木条放在瓶口，而不是伸入瓶中。',
   ),
+  Question(
+    id: 'e1-q4',
+    knowledgePointId: 'chemistry.g9.v1.u02.k001',
+    level: 1,
+    prompt: '用向上排空气法收集氧气时，导管应伸到集气瓶的哪个位置？',
+    options: ['集气瓶底部', '集气瓶中部', '集气瓶口'],
+    answerIndex: 0,
+    explanation: '氧气的密度比空气略大，导管伸到瓶底，才能把空气从瓶口向上排出。',
+  ),
+  Question(
+    id: 'e1-q5',
+    knowledgePointId: 'chemistry.g9.v1.u02.k001',
+    level: 1,
+    prompt: '实验室收集氧气常用排水法，主要理由是什么？',
+    options: ['氧气不易溶于水', '氧气密度比空气大', '氧气能与水反应'],
+    answerIndex: 0,
+    explanation: '氧气不易溶于水，也不与水反应，所以可以用排水法收集。',
+  ),
+  Question(
+    id: 'e1-q6',
+    knowledgePointId: 'chemistry.g9.v1.u02.k001',
+    level: 1,
+    prompt: '用排水法收集氧气，实验结束时应先做什么？',
+    options: ['先熄灭酒精灯，再把导管移出水面', '先把导管移出水面，再熄灭酒精灯', '两者同时进行'],
+    answerIndex: 1,
+    explanation: '先把导管移出水面，再熄灭酒精灯，可以防止水倒吸使试管炸裂。',
+  ),
 ];
 
 /// E2 每一步都显示的安全提示（设计稿第 3 节安全红线）。
@@ -77,6 +104,24 @@ final List<Question> e2Questions = [
     answerIndex: 1,
     explanation: '真实结果：催化剂在反应前后质量和化学性质都不变，可以再次使用。',
   ),
+  Question(
+    id: 'e2-q5',
+    knowledgePointId: 'chemistry.g9.v1.u02.k002',
+    level: 1,
+    prompt: '条件：向盛有过氧化氢溶液的试管中加入少量二氧化锰，把带火星的木条放在试管口。预测现象是？',
+    options: ['带火星的木条复燃', '带火星的木条熄灭', '木条没有变化'],
+    answerIndex: 0,
+    explanation: '真实结果：产生的氧气能使带火星的木条复燃。',
+  ),
+  Question(
+    id: 'e2-q6',
+    knowledgePointId: 'chemistry.g9.v1.u02.k002',
+    level: 1,
+    prompt: '用过氧化氢溶液制氧时，若想控制产生氧气的快慢，最合适的做法是？',
+    options: ['控制滴加过氧化氢溶液的速度', '加入尽可能多的二氧化锰', '把试管加热到沸腾'],
+    answerIndex: 0,
+    explanation: '通过控制滴加过氧化氢溶液的速度，可以控制反应速率；这也是 E2 安全提示「注意滴加速度」的原因。',
+  ),
 ];
 
 final List<Question> e3Questions = [
@@ -106,6 +151,33 @@ final List<Question> e3Questions = [
     options: ['燃烧更旺', '木条继续燃烧但不如在氧气中剧烈', '立刻变成蓝色火焰'],
     answerIndex: 1,
     explanation: '空气中氧气含量约21%，木条能继续燃烧，但不如在纯氧中剧烈。',
+  ),
+  Question(
+    id: 'e3-q4',
+    knowledgePointId: 'chemistry.g9.v1.u02.k003',
+    level: 1,
+    prompt: '预测：把燃着的木条伸入一瓶二氧化碳中，木条的现象是？',
+    options: ['木条熄灭', '木条燃烧更旺', '木条发出蓝色火焰'],
+    answerIndex: 0,
+    explanation: '二氧化碳不燃烧也不支持燃烧，燃着的木条会熄灭。',
+  ),
+  Question(
+    id: 'e3-q5',
+    knowledgePointId: 'chemistry.g9.v1.u02.k003',
+    level: 1,
+    prompt: '检验一瓶无色气体是否为氧气，最合适的操作是？',
+    options: ['将带火星的木条伸入瓶中，观察是否复燃', '闻气味', '观察气体颜色'],
+    answerIndex: 0,
+    explanation: '氧气能使带火星的木条复燃，这是检验氧气的常用方法；氧气没有气味，也没有颜色，不能靠闻或看来判断。',
+  ),
+  Question(
+    id: 'e3-q6',
+    knowledgePointId: 'chemistry.g9.v1.u02.k003',
+    level: 1,
+    prompt: '预测：向一瓶无色气体中伸入带火星的木条，木条没有复燃。这说明什么？',
+    options: ['该气体不是氧气，或氧气含量很少', '该气体一定是氧气', '木条已经损坏，与气体无关'],
+    answerIndex: 0,
+    explanation: '木条不复燃，说明气体中氧气很少或不是氧气；这一步不能确定它是哪种气体。',
   ),
 ];
 

@@ -20,7 +20,7 @@ const int radicalPickDistractorCount = 2;
 /// 候选顺序用 [random] 打乱（测试时传入固定种子）。
 /// 无法凑出至少 2 个候选字的卡片会被跳过。
 List<RadicalQuestion> buildRadicalPickQuestions(
-  ChineseUnit1Data data, {
+  ChineseUnitData data, {
   Random? random,
 }) {
   final rnd = random ?? Random();
@@ -55,7 +55,7 @@ List<RadicalQuestion> buildRadicalPickQuestions(
 
 /// 偏旁选字的完整配置。
 RadicalPickConfig buildRadicalPickConfig(
-  ChineseUnit1Data data,
+  ChineseUnitData data,
   AnswerReporter onAnswer, {
   Random? random,
 }) {
