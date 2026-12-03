@@ -21,9 +21,9 @@
 | 数学 | 3 | 2 | 1 | 0 | 0 | 0 |
 | 语文 | 5 | 5 | 0 | 0 | 0 | 0 |
 | 物理 | 9 | 5 | 1 | 3 | 0 | 0 |
-| 化学 | 10 | 7 | 2 | 0 | 1 | 0 |
+| 化学 | 10 | 6 | 3 | 0 | 1 | 0 |
 | 共通 | 3 | 3 | 0 | 0 | 0 | 0 |
-| 合计（不含框架） | 37 | 26 | 7 | 3 | 1 | 0 |
+| 合计（不含框架） | 37 | 25 | 8 | 3 | 1 | 0 |
 | 框架（单列，原状态「部分」） | 1 | 0 | 1 | 0 | 0 | 0 |
 
 注：「未完成」包括：物理「第三至五章概念关」（#296、#298 最近审核不通过，#297 已关闭未合并）、「第二章应用关」（#290 内容已撤回，相对 main 无差异）、「第一章应用关」（不存在）。「在审待合并」为化学「第一单元仪器配对」（#301，最新审核 2026-12-02 17:48 通过，head e1dd0b9，mergeable_state clean，尚未合并）。「完成」中的化学「第一、二单元 2★/3★ 内容」与物理「第二章概念关」，其内容形式仍违反或待按 0024 数据化，见下文问题 9、10、15。
@@ -73,6 +73,10 @@
 25. **在途数据化与第二单元新增 PR，main 尚未体现**（第十一次复核新增）：#306（物理，open，head 191123c，10 个文件）把第二章概念关改为数据文件，是问题 10、21 的数据化步骤，合并前 main 仍为 Dart 常量。#304（化学第一单元下落选择 2★ 应用题，open）属第一单元，0025 第 6 条不冻结。#299（化学第二单元 1★ 补足题目，open）与 #303（物理第六章概念关，open）属 0025 第 6 条冻结范围内的新增，需总监决定是否暂停。盘点表未列这些在途项，不影响上表结论（上表只依据 main）。
 
 26. **盘点的「未做」行与新开放 PR 不一致，且 #269 引用有误**（第十二次复核新增）：盘点原表「英语 每日学习计划 未做 #269 待认领」「埋点 未做 #269 待认领」，以及「共通 家长与学生登录开发 未做」。核对时 origin 上新增开放 PR：#321（英语每日学习计划，head feat/english-daily-plan-7，3 个文件）、#320（英语埋点事件模型与本地待发布队列，head feat/english-analytics-events-7，7 个文件）、#322（家长与学生登录凭证：口令哈希、规则与失败锁定，0019，head feat/shared-parent-login-23，6 个文件）。三者均未合并，本表仍按 main 判为「未做」。另：盘点引用的 #269 实为「【总监】剩余工作盘点与并行开发计划」（open issue），不是英语待认领任务；「#269 待认领」应改为以 #320、#321 的认领为准。另有 #323（英语单元验收入口改为按数据读取，head feat/english-acceptance-data-entry-7，15 个文件）改动英语验收入口，与本表「单元验收与 90% 门槛」「Unit 2、3 知识点清单与入口」两行相关，合并前两行结论不变。需总监确认 #323 的范围与 0025 的关系。
+
+27. **化学第一单元数据化在途（#327，第十三次复核新增）**：#327（feat(chemistry): 第一单元题目数据化，0024 第 3 条，open，head c7992bb，15 个文件，PR 内记录 flutter analyze 无问题、test 81 项通过）把 1★–3★ 共 36 题从 Dart 常量迁入 apps/chemistry/assets/data/chemistry_unit1_questions.json，并删除 chemistry_unit1_content.dart、chemistry_unit1_level2_content.dart、chemistry_unit1_level3_content.dart。合并前 main 仍为 Dart 常量，本表按 main 判定。「下落选择」题目（chemistry_unit1_drop_content.dart）仍为常量，PR 称待 #304 合并后迁移。#327 与 #301 同时改动 lib/entry.dart 与 pubspec.yaml，PR 建议先合 #301；第二单元仍为常量，0025 第 6 条冻结，不在本 PR 范围内。题目状态为 pending-human-review，上线前需真人审核与法务复核。
+
+28. **化学学习进度页与数学、物理一样只保留会话内进度（第十三次复核，判级调整）**：apps/chemistry/lib/slices/progress_page.dart 第 5–6 行注释写明「进度只保留在本次打开期间；持久化依赖数据平台发布（#92）」，ChemistryScoring 为内存对象（chemistry_scoring.dart:13）。原表标「完成」，本次改为「部分完成」，与数学「等级」（问题 17）、物理「徽章」（核对表 第一章徽章行）的判级一致。汇总表由化学 7/2 调为 6/3，合计由 26/7 调为 25/8。
 
 ## 逐项核对
 
@@ -132,12 +136,12 @@
 |---|---|---|---|
 | 第一单元下落选择 | 有 | 完成 | slices/u1_drop_select/u1_drop_select_page.dart:40 q.isCorrect(option)；content/question.dart:30。 |
 | 第一单元仪器配对（#301） | 在审 | **在审，编码审核已通过，待合并** | 全部代码仅在 PR #301 分支 feat/chemistry-issue-6-unit1-match 中，origin/main 的 apps/chemistry 下尚无 match 相关文件（第七次复核确认）。分支中：玩法代码 apps/chemistry/lib/slices/u1_match/u1_match_page.dart 判定配对；题目为 apps/chemistry/assets/data/unit1_match.json；chemistry_unit1_match_content.dart 只含解析与加载，不含题目常量；测试 test/u1_match_test.dart。PR #301 最新审核 2026-12-02 17:48 结论通过（head e1dd0b9，与当前 head 一致）。盘点原表状态「在审」仍成立。 |
-| 第一、二单元 2★/3★ 内容 | 有 | 完成（内容形式违反 0024） | content/chemistry_unit1_level2/3_content.dart、chemistry_unit2_level2/3_content.dart 等。0024 注明已有代码接受合并，但需数据化。 |
+| 第一、二单元 2★/3★ 内容 | 有 | 完成（内容形式违反 0024） | content/chemistry_unit1_level2/3_content.dart、chemistry_unit2_level2/3_content.dart 等。0024 注明已有代码接受合并，但需数据化。 第一单元 1★–3★ 已由在途 #327 迁入数据文件（见问题 27）。 |
 | E1 收集方法选择 | 有 | 完成 | slices/e1_collect_method/e1_page.dart 使用 QuizPage；quiz_page.dart:48 q.isCorrect。 |
 | E2 过氧化氢制氧 | 有 | 完成（第一版为选择题） | slices/e2_h2o2_oxygen/e2_page.dart 使用 QuizPage；文件头注明拖拽组装待框架第二批，第一版为学科内选择与预测（#197）。 |
 | E3 带火星木条检验 | 有 | **部分完成（缺「真实结果」环节）** | slices/e3_oxygen_test/e3_page.dart 使用 QuizPage（e3Questions）；判题 quiz_page.dart:48。作答后 quiz_page.dart:119 仅显示 `q.explanation`，未见 docs/product/chemistry.md §4 表要求的「预测后看真实结果」展示（问题 18） |
 | E4 木炭、铁丝燃烧（#262，已合并） | 有（在途） | 完成（与设计冲突，见问题 18） | slices/e4_charcoal_iron/e4_page.dart 使用 QuizPage（e4Questions，安全提示 e4SafetyNotice）。盘点「在途」已过期。但 docs/product/chemistry.md 第 16、87 行写明 E4「首版不做」，与已合并代码不一致 |
-| 学习进度页（#282，已合并） | 有 | 完成 | slices/progress_page.dart 只读展示 scoring.isMastered；第 3 级在 reviewInterval 为空时显示「尚未启用」（progress_page.dart:80）。 |
+| 学习进度页（#282，已合并） | 有 | **部分完成**（第十三次复核，见问题 28） | slices/progress_page.dart 只读展示 scoring.isMastered；第 3 级在 reviewInterval 为空时显示「尚未启用」（progress_page.dart:80）。进度只保留在本次打开期间（progress_page.dart:5–6 注释；ChemistryScoring 为内存对象，chemistry_scoring.dart:13），持久化依赖 #92。 |
 | 向导台词（#280，已合并） | 有 | 完成 | content/chemistry_guide.dart guideOpeningLine；quiz_page.dart:15 与 u1_drop_select_page.dart:87 显示。 |
 | 3★ 间隔复习（#291，已合并） | 有 | **部分完成** | scoring/chemistry_scoring.dart:82 recordReview 有判定逻辑（含间隔与答对条件），单测在 test/chemistry_scoring_test.dart。但：(a) config.dart:3 chemistryReviewInterval = null，3★ 关闭；(b) recordReview 在 lib 中无调用方；(c) scoring/review_selection.dart 的复习题选取只被测试使用。见问题 5。 |
 
@@ -169,3 +173,5 @@
 - 2026-12-03（第十一次复核，同一分支追加提交，本次由定时核对任务执行，基于 origin/main 369206d，main 自第十次复核未变）：确认 main 代码未变，既有引用仍成立：物理 entry.dart 第 82–85 行的 isUnlocked 判断仅用于 P 系列关卡按钮，第二章概念关与 Boss 按钮（第 95–104 行）仍无判断（见问题 12、22）；化学 recordReview 仅有定义（chemistry_scoring.dart:82）与注释、无 lib 调用方；英语 planDailyReview 仅定义（spaced_review.dart:99）；#290 相对 main 差异为 0 文件。PR 状态复核：#211、#229、#239、#240、#253、#254、#262、#265、#271、#280、#282、#284、#288、#291、#292 已合并或关闭；#297 已关闭未合并；#286、#290、#296、#298、#301、#317 开放（#301 head 仍为 e1dd0b9）。新增问题 25（在途 #306、#304、#299、#303）。汇总计数不变：完成 26、部分完成 7、未完成 3、在审待合并 1。
 
 - 2026-12-03（第十二次复核，同一分支追加提交，本次由定时核对任务执行，基于 origin/main 369206d，main 未变）：重新抽查关键结论，均与代码一致：英语补救作答只写入 `_answers`，末题 `_complete()`（apps/english/lib/ui/remediation_page.dart:109、116–120、42–46）；英语 spaced_review 无 lib 调用方；化学 recordReview 无 lib 调用方、`chemistryReviewInterval = null`（config.dart:3）；物理 apps/physics/lib/entry.dart 第 95–104 行第二章概念关与 Boss 按钮无 isUnlocked 判断，apps/physics 无应用关页面；英语 acceptancePassRate 仅定义处出现；数学 entry.dart:47 注释与题库 6 题。PR 状态复核：#297 已关闭未合并；#290 开放（changed_files 为 0）；#286、#296、#298、#301（head e1dd0b91）开放；#254、#262、#265、#284、#292 等已合并。新增问题 26（#320–#323 在途与「未做」行、#269 引用）。汇总计数不变：完成 26、部分完成 7、未完成 3、在审待合并 1。
+
+- 2026-12-03（第十三次复核，同一分支追加提交，本次由定时核对任务执行，基于 origin/main 369206d，main 未变）：重新抽查关键结论，均与代码一致：物理 entry.dart 第 95–104 行第二章概念关与 Boss 按钮仍无 isUnlocked 判断，apps/physics 无应用关页面与入口；英语 spaced_review 仅测试调用；英语补救作答 remediation_page.dart:109、116–120，末题 _complete() 见 :42–46；化学 chemistryReviewInterval = null（config.dart:3），recordReview 无 lib 调用方；game_kit 仅语文引用。PR 状态复核：#290 开放且相对 main 差异为 0 文件；#301（head e1dd0b9）、#296（head 9fd5074）开放未变；#297 已关闭；#286、#298、#299、#300、#303、#304、#306 开放。新增在途 #327（化学第一单元 36 题数据化，问题 27）。修正：化学「学习进度页」由「完成」改为「部分完成」（问题 28）；汇总表化学 6/3、合计 25/8。
