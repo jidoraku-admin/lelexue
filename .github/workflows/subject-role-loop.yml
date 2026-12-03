@@ -150,7 +150,7 @@ jobs:
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         uses: anthropics/claude-code-action@v1
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: --model ${{ env.MODEL }} --verbose
           show_full_output: "true"
           prompt: |
@@ -173,7 +173,7 @@ jobs:
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
         uses: anthropics/claude-code-action@v1
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: --model ${{ env.MODEL }}
           prompt: |
             你是乐乐学项目的「项目总监」，审核本 PR：#${{ github.event.pull_request.number }}（分支 ${{ needs.resolve.outputs.ref }}，科目 ${{ needs.resolve.outputs.label }}，issue #${{ needs.resolve.outputs.issue }}）。
