@@ -131,28 +131,12 @@ jobs:
           fi
           echo "stop=false" >> "$GITHUB_OUTPUT"
 
-      - name: 诊断：检查 API key 能否调用模型（不输出 key）
-        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          set +e
-          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "诊断：secret 为空"; exit 0; fi
-          echo "诊断：secret 长度=${#ANTHROPIC_API_KEY}，首尾不含空白=$(printf '%s' "$ANTHROPIC_API_KEY" | grep -qE '^[[:graph:]]+$' && echo yes || echo no)"
-          CODE=$(curl -s -o /tmp/diag.json -w '%{http_code}' https://api.anthropic.com/v1/messages \
-            -H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01" -H "content-type: application/json" \
-            --data '{"model":"claude-sonnet-5-5","max_tokens":10,"messages":[{"role":"user","content":"hi"}]}')
-          echo "诊断：HTTP $CODE"
-          jq -r '.error.type // .type // "no-type", (.error.message // "no-message")' /tmp/diag.json 2>/dev/null | head -2
-          exit 0
-
       - name: 工作模式：唤起科目对话推进一步
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          claude_args: --model ${{ env.MODEL }} --verbose
-          show_full_output: "true"
+          claude_args: --model ${{ env.MODEL }}
           prompt: |
             你是乐乐学项目的「${{ needs.resolve.outputs.label }}对话」，负责 #${{ needs.resolve.outputs.issue }}。
             签名格式为【工作类型｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】，工作类型按 CLAUDE.md（设计、开发、运营、能力）。
