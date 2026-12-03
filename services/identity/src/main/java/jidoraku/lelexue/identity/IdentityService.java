@@ -1,12 +1,14 @@
 package jidoraku.lelexue.identity;
 
 import javax.sql.DataSource;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 /**
@@ -23,13 +25,156 @@ public final class IdentityService {
 
     private static final Pattern LOGIN_NAME = Pattern.compile("^[a-z0-9]{4,16}$");
 
+    /** 登录成功的结果。会话令牌由会话服务提供（S-31），本类不签发。 */
+    public record LoginResult(String userId, AccountKind kind) {}
+
     private final DataSource dataSource;
     private final int maxStudentsPerParent;
+    private final PasswordHasher hasher;
+    private final LoginLockout lockout;
+    /** 账号不存在时也做一次口令校验，使响应时间与账号存在时接近，避免枚举。 */
+    private final String dummyHash;
 
+    @Autowired
     public IdentityService(DataSource dataSource,
                            @Value("${identity.max-students-per-parent:3}") int maxStudentsPerParent) {
+        this(dataSource, maxStudentsPerParent, new PasswordHasher(), new LoginLockout());
+    }
+
+    IdentityService(DataSource dataSource, int maxStudentsPerParent,
+                    PasswordHasher hasher, LoginLockout lockout) {
         this.dataSource = dataSource;
         this.maxStudentsPerParent = maxStudentsPerParent;
+        this.hasher = hasher;
+        this.lockout = lockout;
+        this.dummyHash = hasher.hash("dummy-password-for-timing");
+    }
+
+    /**
+     * 为家长账号设置登录名与口令（identity.md §9.1、§9.2）。
+     * 只能设置一次：账号已有登录名时拒绝。登录名全局唯一。
+     */
+    public void setParentCredential(String parentId, String loginName, String password) {
+        if (!CredentialRules.isParentLoginName(loginName)) {
+            throw new IdentityException("parent login name must be 6-20 lowercase letters or digits, with at least one letter");
+        }
+        if (!CredentialRules.isValidPassword(password, loginName)) {
+            throw new IdentityException("password must be 8-32 characters and differ from the login name");
+        }
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "UPDATE identity_account SET login_name = ?, password_hash = ? "
+                             + "WHERE user_id = ? AND kind = 'PARENT' AND password_hash IS NULL")) {
+            ps.setString(1, loginName.toLowerCase(Locale.ROOT));
+            ps.setString(2, hasher.hash(password));
+            ps.setString(3, parentId);
+            if (ps.executeUpdate() == 0) {
+                throw new IdentityException("parent account not found or already has a credential");
+            }
+        } catch (SQLException e) {
+            if ("23000".equals(e.getSQLState())) {
+                throw new IdentityException("login name already in use");
+            }
+            throw new IdentityException("set credential failed: " + e.getMessage());
+        }
+    }
+
+    /**
+     * 账号加口令登录。账号不存在、口令错误一律抛出 invalid_credentials；
+     * 连续失败达到上限后抛出 locked，锁定期间即使口令正确也拒绝。
+     * 失败计数对所有登录名生效，包括不存在的登录名（identity.md §9.4）。
+     */
+    public LoginResult login(String loginName, String password) {
+        String key = normalise(loginName);
+        if (lockout.isLocked(key)) {
+            throw new CredentialException(CredentialException.LOCKED);
+        }
+        StoredCredential stored = findCredential(key);
+        if (stored == null) {
+            hasher.verify(password == null ? "" : password, dummyHash);
+            lockout.recordFailure(key);
+            throw new CredentialException(CredentialException.INVALID_CREDENTIALS);
+        }
+        if (!hasher.verify(password, stored.passwordHash())) {
+            lockout.recordFailure(key);
+            throw new CredentialException(CredentialException.INVALID_CREDENTIALS);
+        }
+        lockout.recordSuccess(key);
+        return new LoginResult(stored.userId(), stored.kind());
+    }
+
+    /**
+     * 修改口令。必须提供旧口令；旧口令错误计入失败锁定，防止借改口令接口暴力尝试。
+     * 撤销其他会话属于会话服务（S-31），本方法不处理。
+     */
+    public void changePassword(String userId, String oldPassword, String newPassword) {
+        StoredCredential stored = findCredentialByUser(userId);
+        if (stored == null) {
+            throw new IdentityException("account has no credential");
+        }
+        String key = normalise(stored.loginName());
+        if (lockout.isLocked(key)) {
+            throw new CredentialException(CredentialException.LOCKED);
+        }
+        if (!hasher.verify(oldPassword, stored.passwordHash())) {
+            lockout.recordFailure(key);
+            throw new CredentialException(CredentialException.INVALID_CREDENTIALS);
+        }
+        lockout.recordSuccess(key);
+        if (!CredentialRules.isValidPassword(newPassword, stored.loginName())) {
+            throw new IdentityException("password must be 8-32 characters and differ from the login name");
+        }
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "UPDATE identity_account SET password_hash = ? WHERE user_id = ?")) {
+            ps.setString(1, hasher.hash(newPassword));
+            ps.setString(2, userId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new IdentityException("change password failed: " + e.getMessage());
+        }
+    }
+
+    private record StoredCredential(String userId, AccountKind kind, String loginName, String passwordHash) {}
+
+    private static String normalise(String loginName) {
+        return loginName == null ? "" : loginName.toLowerCase(Locale.ROOT);
+    }
+
+    private StoredCredential findCredential(String loginName) {
+        if (loginName.isEmpty()) {
+            return null;
+        }
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT user_id, kind, login_name, password_hash FROM identity_account "
+                             + "WHERE login_name = ? AND password_hash IS NOT NULL")) {
+            ps.setString(1, loginName);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? readCredential(rs) : null;
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("login lookup failed: " + e.getMessage());
+        }
+    }
+
+    private StoredCredential findCredentialByUser(String userId) {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT user_id, kind, login_name, password_hash FROM identity_account "
+                             + "WHERE user_id = ? AND password_hash IS NOT NULL")) {
+            ps.setString(1, userId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? readCredential(rs) : null;
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("credential lookup failed: " + e.getMessage());
+        }
+    }
+
+    private static StoredCredential readCredential(ResultSet rs) throws SQLException {
+        return new StoredCredential(rs.getString(1), AccountKind.valueOf(rs.getString(2)),
+                rs.getString(3), rs.getString(4));
     }
 
     /** 登记母账号。seatLimit 为 null 表示家长账号，否则为班级或机构。 */
@@ -97,6 +242,43 @@ public final class IdentityService {
             }
         } catch (SQLException e) {
             throw new IdentityException("unlink failed: " + e.getMessage());
+        }
+    }
+
+    private static final java.util.Set<String> STAGES = java.util.Set.of("primary", "junior", "senior");
+
+    /** 设置学生学段（primary、junior、senior）；传 null 表示清除。只能用于学生账号。 */
+    public void setStage(String studentId, String stage) {
+        if (stage != null && !STAGES.contains(stage)) {
+            throw new IdentityException("stage must be primary, junior or senior");
+        }
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "UPDATE identity_account SET stage = ? WHERE user_id = ? AND kind = 'STUDENT'")) {
+            ps.setString(1, stage);
+            ps.setString(2, studentId);
+            if (ps.executeUpdate() == 0) {
+                throw new IdentityException("student not found");
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("set stage failed: " + e.getMessage());
+        }
+    }
+
+    /** 读取学生学段；未设置返回 null。 */
+    public String getStage(String studentId) {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT stage FROM identity_account WHERE user_id = ? AND kind = 'STUDENT'")) {
+            ps.setString(1, studentId);
+            try (java.sql.ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new IdentityException("student not found");
+                }
+                return rs.getString(1);
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("get stage failed: " + e.getMessage());
         }
     }
 

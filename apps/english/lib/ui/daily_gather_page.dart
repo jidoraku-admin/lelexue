@@ -1,0 +1,80 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../domain/daily_gather.dart';
+
+/// 今日集结页（features §5；game-design §3 第 1 步）：今天要学的据点、需要复习的据点、一句吐槽。
+///
+/// 只展示 [DailyGather] 的内容，不改变进度；「开始」返回单元地图，由学生在地图上进入据点。
+class DailyGatherPage extends StatelessWidget {
+  const DailyGatherPage({
+    super.key,
+    required this.unitCode,
+    required this.gather,
+  });
+
+  final String unitCode;
+  final DailyGather gather;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('今日集结 · $unitCode')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.campaign),
+              title: Text(
+                gather.headline,
+                key: const ValueKey('gather-headline'),
+              ),
+              subtitle: Text(gather.quip, key: const ValueKey('gather-quip')),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text('今天要学的内容', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 4),
+          if (gather.learnPoints.isEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 8),
+              child: Text('今天没有新的据点。', key: ValueKey('gather-learn-empty')),
+            )
+          else
+            for (final s in gather.learnPoints)
+              Card(
+                child: ListTile(
+                  key: ValueKey<String>('gather-learn-${s.point.id}'),
+                  leading: const Icon(Icons.flag_outlined),
+                  title: Text(s.point.name),
+                  subtitle: Text(s.point.pattern),
+                  trailing: Text(s.label),
+                ),
+              ),
+          const SizedBox(height: 12),
+          Text('需要复习的据点', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 4),
+          if (gather.reviewPointNames.isEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 8),
+              child: Text('今天没有需要复习的据点。', key: ValueKey('gather-review-empty')),
+            )
+          else
+            for (final name in gather.reviewPointNames)
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.history),
+                  title: Text(name),
+                ),
+              ),
+          const SizedBox(height: 24),
+          FilledButton(
+            key: const ValueKey('gather-start'),
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('开始今天的学习'),
+          ),
+        ],
+      ),
+    );
+  }
+}

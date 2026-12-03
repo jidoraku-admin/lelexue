@@ -2,14 +2,17 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/acceptance_gate.dart';
+import '../domain/daily_gather.dart';
 import '../domain/knowledge_status.dart';
 import '../domain/progress.dart';
+import '../domain/spaced_review.dart';
 import '../domain/xp.dart';
 import '../domain/unit.dart';
 import '../domain/unit_summary.dart';
 import '../data/unit_repository.dart';
 import '../data/progress_store.dart';
 import 'acceptance_page.dart';
+import 'daily_gather_page.dart';
 import 'level_page.dart';
 import 'game_hub_page.dart';
 import 'story_intro_page.dart';
@@ -62,6 +65,32 @@ class _UnitMapPageState extends State<UnitMapPage> {
       ),
     );
     if (changed == true) _reload();
+  }
+
+  void _openGather(BuildContext context, Unit unit, Progress progress) {
+    final now = DateTime.now();
+    final statuses = knowledgeStatus(
+      points: unit.knowledgePoints,
+      attempts: progress.attempts,
+      mastered: progress.mastered.toSet(),
+    );
+    // 间隔复习的排程尚未持久化（WBS 11.x），目前没有到期的据点。
+    final review = planDailyReview(
+      schedules: const <ReviewSchedule>[],
+      today: now,
+    );
+    final gather = buildDailyGather(
+      statuses: statuses,
+      reviewPointIds: review.knowledgePointIds,
+      dayIndex:
+          DateTime.utc(now.year, now.month, now.day).millisecondsSinceEpoch ~/
+          Duration.millisecondsPerDay,
+    );
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => DailyGatherPage(unitCode: unit.code, gather: gather),
+      ),
+    );
   }
 
   void _showKnowledge(BuildContext context, Unit unit, Progress progress) {
@@ -168,6 +197,16 @@ class _UnitMapPageState extends State<UnitMapPage> {
                 ),
               );
             },
+          ),
+          FutureBuilder<_Loaded>(
+            future: _future,
+            builder: (context, s) => IconButton(
+              tooltip: '今日集结',
+              icon: const Icon(Icons.campaign),
+              onPressed: s.hasData
+                  ? () => _openGather(context, s.data!.unit, s.data!.progress)
+                  : null,
+            ),
           ),
           FutureBuilder<_Loaded>(
             future: _future,
