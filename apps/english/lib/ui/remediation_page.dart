@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
+import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
+import '../domain/analytics.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
 
@@ -42,6 +46,13 @@ class _RemediationPageState extends State<RemediationPage> {
   Future<void> _complete() async {
     widget.progress.finishAcceptanceRemediation();
     await widget.store.save(widget.progress);
+    unawaited(
+      AnalyticsRecorder.instance.track(
+        AnalyticsEventType.remediationComplete,
+        unitCode: widget.unit.code,
+        props: {'source': 'acceptance', 'questions': _questions.length},
+      ),
+    );
     if (!mounted) return;
     setState(() => _finished = true);
   }

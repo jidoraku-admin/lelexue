@@ -1,6 +1,8 @@
 /// 英语单元的领域模型（v0.16 §2.2 单元结构）。
 library;
 
+import 'knowledge_points.dart';
+
 enum Stage { word, sentence, use, boss, remediation, review }
 
 class Word {
@@ -110,6 +112,7 @@ class Unit {
     required this.words,
     required this.levels,
     required this.validation,
+    required this.knowledgePoints,
   });
 
   final String code;
@@ -123,6 +126,9 @@ class Unit {
 
   /// 数据校验结果，来自导出脚本。未通过时界面需标注待核对。
   final String validation;
+
+  /// 本单元的知识点清单（来自单元数据文件）。为空的单元不显示单元验收入口。
+  final List<KnowledgePoint> knowledgePoints;
 
   bool get isValidated => validation == 'passed';
 
