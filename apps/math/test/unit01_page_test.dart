@@ -76,4 +76,44 @@ void main() {
     await tester.pump();
     expect(received.map((d) => d.knowledgePointId), [_item.id]);
   });
+
+  testWidgets('答错后可立即重试，重试答对后显示正确反馈并锁定选项', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: Unit01Page(items: [_item]))));
+    await tester.tap(find.byKey(const Key('option-1')));
+    await tester.pump();
+    expect(find.text('别着急，换个角度再看一次。'), findsOneWidget);
+    // 答错后选项仍可点，立即重试
+    await tester.tap(find.byKey(const Key('option-2')));
+    await tester.pump();
+    expect(find.text('对啦！你已经会从不同的地方看啦。'), findsOneWidget);
+    // 答对后选项锁定，再点错误选项不再改变反馈
+    await tester.tap(find.byKey(const Key('option-1')));
+    await tester.pump();
+    expect(find.text('对啦！你已经会从不同的地方看啦。'), findsOneWidget);
+    expect(find.text('别着急，换个角度再看一次。'), findsNothing);
+  });
+
+  testWidgets('重试不重复计入掌握度，只记第一次作答', (tester) async {
+    final tracker = MasteryTracker();
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(body: Unit01Page(items: const [_item], tracker: tracker))));
+    await tester.tap(find.byKey(const Key('option-1')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('option-2')));
+    await tester.pump();
+    expect(tracker.attemptsOf(_item.id), 1);
+    expect(tracker.totalCorrect, 0);
+    await tester.tap(find.text('下一题'));
+    await tester.pump();
+    expect(find.text('本轮答对 0 / 1 题'), findsOneWidget);
+  });
+
+  testWidgets('答错后仍可直接点「下一题」跳过本题', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: Unit01Page(items: [_item]))));
+    await tester.tap(find.byKey(const Key('option-1')));
+    await tester.pump();
+    await tester.tap(find.text('下一题'));
+    await tester.pump();
+    expect(find.text('这一单元你学会了从不同位置观察，下一站再见！'), findsOneWidget);
+  });
 }
