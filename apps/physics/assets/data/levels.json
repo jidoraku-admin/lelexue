@@ -4,6 +4,11 @@
       "id": "ch02-sound-concept",
       "entryLabel": "第二章 概念关：声音的产生与传播",
       "asset": "assets/data/ch02-sound-concept.json"
+    },
+    {
+      "id": "ch06-mass-density",
+      "entryLabel": "第六章 概念关：质量与密度",
+      "asset": "assets/data/ch06-mass-density.json"
     }
   ]
 }
