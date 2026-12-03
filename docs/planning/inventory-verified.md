@@ -69,6 +69,8 @@
 22. **第一章 Boss 通过不解锁下一章**（第九次复核新增）：docs/product/physics.md 第 2.2 节（第 44 行）规定 Boss「通过后解锁下一章」。apps/physics/lib/entry.dart 中「第二章 概念关」与「第一章 章 Boss」两个按钮（第 95–104 行）均无解锁判断；Boss 通过结果（ch01_boss_page.dart:51）只在本页展示，没有回传入口页的进度。与问题 12 不同：问题 12 是 P1–P4 之外的按钮可跳过，本条是 Boss 缺少章间解锁。需物理或总监确认 Boss 是否为章末门槛。
 23. **共通身份服务的现状未列入盘点**（第九次复核新增）：services/identity 已有家长建档、学生绑定与解绑、席位查询、权益设置接口（IdentityController.java，/api/identity/parents、/parents/{id}/students、/seats、/entitlement），并校验学生登录名格式（IdentityService.java:58–60）。没有口令、登录、会话或家长实名核验接口，因此盘点中「家长与学生登录开发 未做」属实。短信桩 LocalLogSmsSender 未被 services/identity/src/main 中的任何接口调用。盘点的共通表应补列身份服务，避免总监把「共通」误读为已有登录能力。
 
+24. **物理 P2 结算的「应用」文案易被误读为应用关**（第十次复核新增）：apps/physics/lib/p2_speed_page.dart:127 调用 `settlementText(kind: MasteryKind.application)`，显示「达到 2★（应用）」。这是 P2 速度关的 2★ 星级判定（mastery_settlement.dart:31、48），不是 docs/product/physics.md 第 2.2 节规定的独立应用关；应用关入口不存在。本表据此将「第一章应用关」仍判为未完成，汇总时请勿把 P2 的 2★ 文案当作应用关已存在。
+
 ## 逐项核对
 
 ### 框架
@@ -160,3 +162,4 @@
 - 2026-12-03（第六次复核，同一分支追加提交，本次由定时核对任务执行）：补充化学 E3 缺少「真实结果」环节、E4 与设计「首版不做」冲突、E2 设计文档未同步（问题 18），以及英语、数学第一单元核对状态（问题 19）；E3 由「完成」改为「部分完成」，汇总表同步。其余结论经抽查未变。
 - 2026-12-03（第八次复核，同一分支追加提交，本次由定时核对任务执行，基于 origin/main 369206d）：独立重读代码与 PR 状态，抽查上表大部分依据，结论与既有表一致，未发现与 main 不符的引用。确认三处既有判断：英语「Unit 2、3 知识点清单」为部分完成（清单仍为草稿）；数学「等级解锁与第 2 岛入口」为部分完成（门槛为占位值）；化学 E3 为部分完成（见问题 18）。补充一处：物理「第一章徽章预览、闯关顺序」应为部分完成，进度只存于 `_PhysicsEntryState` 内存变量（apps/physics/lib/entry.dart），离开页面即重置，判题与解锁逻辑本身无误。盘点表第一章「灯灯引导」「P1–P4」「Boss」结论不变。第八次复核未新增待决事项，本 PR 仍只提供核对结果，待总监审核，不合并。
 - 2026-12-03（第九次复核，同一分支追加提交，本次由定时核对任务执行，基于 origin/main 369206d）：抽查既有结论，均与代码一致：英语补救作答只写入 `_answers`，末题直接 `_complete()`（apps/english/lib/ui/remediation_page.dart:109、116–120、42–46）；化学 E3 作答后显示正确答案与解释（quiz_page.dart:112–120）；数学 unit01 题库 6 题；英语 index.json Unit 1 validation 为 failed（assets/data/index.json:7）；`acceptancePassRate` 仅在定义处出现；game_kit 仅 apps/chinese（16 个文件）与 packages/shared 引用；化学 recordReview 在 lib 中仅出现于注释与定义，无调用方；PR #286 仍为开放。新增问题 20–23，并在物理「第一章章 Boss」行、共通表补充「身份服务」行（不计入合计）。汇总计数不变：完成 26、部分完成 7、未完成 3、在审待合并 1。
+- 2026-12-03（第十次复核，同一分支追加提交，本次由定时核对任务执行，基于 origin/main 369206d）：抽查关键结论，均与代码一致：物理 entry.dart 第 95–104 行第二章概念关与 Boss 按钮无 isUnlocked 判断；apps/physics 无应用关页面与入口；化学 recordReview 仅出现于测试与注释，chemistryReviewInterval = null（config.dart:3）；英语 spaced_review 仅测试调用；英语补救作答 remediation_page.dart:109、116–120，末题 _complete() 见 :42–46；acceptancePassRate 仅定义处出现；game_kit 仅 apps/chinese（16 个文件）与 packages/shared 引用；数学 entry.dart:47 注释与题库 6 题。PR 状态复核：#254、#262、#265、#282、#280、#284、#291、#292、#288、#271、#253、#229、#240、#239 已合并；#211 已关闭未合并；#286、#290（files=0）、#296、#298、#301（head e1dd0b9）开放；#297 已关闭未合并。新增问题 24。汇总计数不变：完成 26、部分完成 7、未完成 3、在审待合并 1。
