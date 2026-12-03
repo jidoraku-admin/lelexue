@@ -15,3 +15,4 @@
 - [0015 项目总监决定（2026-11-26）：服务间密钥、家长登录、化学台词基准](0015-director-decisions-2026-11-26.md)
 - [0023 游戏引擎选型（Flame / Rive / Lottie）](0023-game-engine-2026-12-02.md)
 - [0024 0009 执行修正：第二单元以上改为数据加载](0024-unit-data-replacement-enforcement-2026-12-02.md)
+- [0025 先做精第一单元，第二单元只导数据作为验收](0025-unit-one-first-data-test-2026-12-03.md)
