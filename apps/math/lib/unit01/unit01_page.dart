@@ -28,14 +28,25 @@ class Unit01Page extends StatefulWidget {
 class _Unit01PageState extends State<Unit01Page> {
   int _index = 0;
   String? _feedback;
+
+  /// 当前题是否已答对；答对后选项锁定，答错后允许立即重试（设计草案 §2「失败反馈」）。
+  bool _solved = false;
+
+  /// 当前题是否已记入掌握度。只记第一次作答，重试不重复计数，避免靠重试刷次数。
+  bool _recorded = false;
+
   late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
 
   void _answer(Unit01Item item, String choice) {
     final correct = judgeChoice(item, choice);
-    _tracker.record(item.id, correct);
-    final drafts = _tracker.takeNewDrafts();
-    if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
+    if (!_recorded) {
+      _recorded = true;
+      _tracker.record(item.id, correct);
+      final drafts = _tracker.takeNewDrafts();
+      if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
+    }
     setState(() {
+      _solved = correct;
       _feedback = correct
           ? '对啦！你已经会从不同的地方看啦。'
           : (item.hint ?? '别着急，换个角度再看一次。');
@@ -46,6 +57,8 @@ class _Unit01PageState extends State<Unit01Page> {
     setState(() {
       _index++;
       _feedback = null;
+      _solved = false;
+      _recorded = false;
     });
   }
 
@@ -81,7 +94,7 @@ class _Unit01PageState extends State<Unit01Page> {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: ElevatedButton(
                 key: Key('option-$option'),
-                onPressed: _feedback == null ? () => _answer(item, option) : null,
+                onPressed: _solved ? null : () => _answer(item, option),
                 child: Text(option),
               ),
             ),
