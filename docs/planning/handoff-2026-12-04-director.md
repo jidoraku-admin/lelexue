@@ -43,46 +43,51 @@
 3. 保持机器开机、不睡眠。
 4. 告知总监，再创建定时任务。
 
+
 ## 六、本对话追加：共通事件循环与 Actions 排查（2026-12-03 至 12-04）
 
-本节是接着上面的交接补充。上面的「循环未启用」指的是乐乐学定时任务与开发泳道的统一启用；下面说的是 GitHub Actions 里的事件驱动循环（subject-role-loop.yml），它的状态以本节为准。
+只记录已核实的事实。未核实的写在「未确认」里。上面的「循环未启用」指乐乐学定时任务与开发泳道的统一启用；下面是 GitHub Actions 里的事件驱动循环（subject-role-loop.yml），以本节为准。
 
-### 6.1 Actions 循环当前状态
+### 6.1 Actions 循环（已核实）
 
-- workflow：`.github/workflows/subject-role-loop.yml`（main）。仓库变量 `SHARED_LOOP_ENABLED=true`。
-- 停止开关：**共通科目 issue #23 上带 `needs-decision`（当前已加）**。guard 会检查 resolve 得到的科目 issue（23）的标签，所以共通的所有事件（dispatch、PR 合并后推进、审核）都会在这里停止。
-- 并发与上限：`DAILY_LIMIT=100`（原为 60，已调）。上限统计当日 workflow runs 总数，包括失败的 PR 事件运行。
-- 已修：resolve 中 jq 把 `.branch_prefix` 作用在字符串上导致所有 PR 运行失败（已改为 `.branch_prefix as $p | $ref | startswith($p)`）。
+- workflow：`.github/workflows/subject-role-loop.yml`（main）；仓库变量 `SHARED_LOOP_ENABLED=true`。
+- 停止开关：共通科目 issue #23 的 `needs-decision` 标签。guard 按 resolve 得到的科目 issue（#23）检查该标签。
+- 每日上限 `DAILY_LIMIT=100`（原 60）。统计当日 workflow runs 总数，包括失败的 PR 运行。
+- jq 修复：resolve 中 `.branch_prefix` 原先作用在字符串上，导致 PR 事件运行全部失败，已改写。
 - 认证：
-  - `ANTHROPIC_API_KEY` 仍在仓库 secret 中，直接调用 API 返回 200，但 Console 显示无付款方式、余额 $0，抵扣金 $99.99 可用。claude-code-action 因 `Credit balance is too low` 失败，所以 workflow 已改为不再使用它。
-  - `CLAUDE_CODE_OAUTH_TOKEN` 已在仓库 secret 中，由 Max 套餐的 `claude setup-token` 生成，PR #445 已合并，共通运行已用它成功（run 47108431035，花费 US$0.34，计入 Max 额度）。
-  - token 失效会报 `401 OAuth access token is invalid`，重新生成后整行粘贴。
+  - `ANTHROPIC_API_KEY` 直接调用 API 返回 200，但 Console 账户无付款方式、余额 $0，`claude-code-action` 报 `Credit balance is too low`。workflow 已不再使用它。
+  - `CLAUDE_CODE_OAUTH_TOKEN`（Max 套餐，`claude setup-token` 生成）已用于共通运行 47108431035，成功，花费 US$0.34，计入 Max 额度。
+  - token 失效报 `401 OAuth access token is invalid`，需整行重新粘贴。
 
-### 6.2 本对话已合并的 PR
+### 6.2 本对话的 PR（已核实合并）
 
-- #435：诊断步骤（用 secret 直接调用 API，只输出状态码，已撤）。
-- #437：jq 修复 + 每日上限 60→100。
-- #445：改用 `claude_code_oauth_token`。
-- `diag/show-full-output`：开启 `--verbose` 与 `show_full_output` 排查，已由 chore/remove-diag 撤回（PR 已合并）。
-- #457：经验指南 `docs/automation/event-driven-loop-guide.md`（来源 issue #456）。
-- #453：共通-09 学生学段字段（`services/identity`），由循环开出后被审核合并。
-- #474：共通 S-17-b 学生口令由家长设置与重置（`feat/shared-student-password-23`），由循环开出后被审核合并。
+- #435 诊断步骤（已撤）；#437 jq 修复与上限；#445 改用 OAuth token；chore/remove-diag 撤销诊断。
+- #457 经验指南 `docs/automation/event-driven-loop-guide.md`（来源 issue #456）。
+- #490 本节（交接追加）。
+- #453（共通-09，`services/identity`）：合并者 jidoraku-admin，13:27Z。
+- #474（共通 S-17-b，`feat/shared-student-password-23`）：合并者 jidoraku-admin，14:36:38Z。
 
-注意：#453 和 #474 都是在我本以为会等待时被自动合并的。合并的是循环自己的审核运行，所以 `needs-decision` 要在 #23 上先加，才能拦住后续事件。加之前要先检查 #23 的标签和开放 PR。
+### 6.3 未确认（不要当作事实）
 
-### 6.3 仍开着、需要决定的
+- #453、#474 是被谁、通过什么流程合并的，未核实。不能认定为循环自己的审核运行。
+- `needs-decision` 是否真的阻止了后续事件，未核实：我在 #23 加的标签在 23:36 左右生效，但之后标签被移除（核实时 #23 只剩 `role…, stage:dev, lanes-approved`），移除者未查明。时间线接口没有返回标签事件。
+- 14:36 UTC 之后，本 workflow 没有任何运行记录，因此无法证明停止开关在该时段起作用。
+- 本次（2026-12-04 01:12 本地时间）已重新为 #23 加上 `needs-decision`。当前标签为 `role…, needs-decision, stage:dev, lanes-approved`。
 
-- issue #452（共通-09，已对应 PR #453 合并）：你要求不关闭，保持开着。
-- issue #456（经验记录）：保留作为完整记录。
-- 循环在 #23 上的 `needs-decision` 保持，直到真人或总监决定恢复。恢复前先确认 WBS 与泳道顺序。
+### 6.4 仍开着，需要决定
 
-### 6.4 未完成的清理
+- issue #452（共通-09）：真人要求保持开着，不关闭。
+- issue #456（经验记录）：保留。
+- #474 PR 已合并，issue 状态未核实。
+- 恢复或继续共通循环：等真人或总监决定。恢复前先核对 WBS 顺序与标签。
 
-- Claude 定时任务列表里有大量已停用的一次性复查（PR #318、#321、#330、#346、#366、#378、#404、#423、#434、#449、#450、#451、#460、#464、#467、#468、#470 的各次复查，以及「一小时后逐份审核 WBS」）。当前页 28 条，还有下一页，未删除。真人要求「不做任何操作」，等真人确认后再清理。
-- 仍启用，需保留：`定稿·四维度预审`（每小时第 36 分）、`合并·队列与证据检查`（每小时第 34 分），以及 #434、#423、#404 三个一次性复查（17:03、16:17、15:23 UTC）。它们是总监的常规支线，删除会停掉定期预审和合并队列快照。
+### 6.5 未完成的清理（未执行，等真人确认）
 
-### 6.5 本对话的约定（真人）
+- 定时任务列表中的已停用一次性复查（PR #318、#321、#330、#346、#366、#378、#404、#423、#434、#449、#450、#451、#460、#464、#467、#468、#470 的各次复查，以及「一小时后逐份审核 WBS」）。当前页 28 条，还有下一页，未检查。
+- 仍启用、暂不建议动的：「定稿·四维度预审」（每小时第 36 分）、「合并·队列与证据检查」（每小时第 34 分），以及 #434（17:03 UTC）、#423（16:17 UTC）、#404（15:23 UTC）三个一次性复查。这些是我的建议，不是真人决定。
+
+### 6.6 真人的约定
 
 - 不开泳道；不关闭 #474、#452；不删定时任务，除非真人确认。
-- 只汇报结果，不把过程拿去讨论；能自己判断的直接做并说明选择。
-- 所有改动走 PR，不直接推 main（我这次的诊断改动先用 PR 再合并，改为 PR 后就不再直推）。
+- 只汇报结果，不把过程拿去讨论。
+- 所有改动走 PR，不直接推 main。
