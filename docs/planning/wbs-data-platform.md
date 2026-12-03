@@ -4,7 +4,7 @@
 关联：#92（数据平台）、#23（共通，字段与编码）、#1（裁定：发布方与投递语义）、#68、#25
 状态：规划草案，仅规划文档，待项目总监审核。不改代码，不改阶段标签。
 编制日期：2026-12-03
-依据：`docs/architecture/data-platform-mastery.md`（第 5 节待总监决定）；`docs/architecture/report-v3.md` 第 3 节；`docs/architecture/shared/gamification.md` §9.1、§9.2；`docs/architecture/shared/README.md` §1.4、§1.5；`services/data-platform/MASTERY_RULES.md`；`services/data-platform/docs/multi-instance-polling.md`；决定 0009、0010、0019、0020、0022、0023、0024；已合并与开放 PR（以 #92 相关 PR 为准）。
+依据：`docs/architecture/data-platform-mastery.md`（第 5 节待总监决定）；`docs/architecture/report-v3.md` 第 3 节；`docs/architecture/shared/gamification.md` §9.1、§9.2；`docs/architecture/shared/README.md` §1.4、§1.5；`services/data-platform/MASTERY_RULES.md`；`services/data-platform/docs/multi-instance-polling.md`；决定 0009、0010、0019、0020、0022、0023、0024、0025、0026；已合并与开放 PR（以 #92 相关 PR 为准）。
 
 ## 1. 表格说明
 
@@ -64,11 +64,11 @@
 | D-E | 学情报告切片范围与推荐回写的边界 | mastery §1；report-v3 §3 | D-15、D-16、D-17 |
 | D-F | 数学 F6（#302）格式审核交由数据平台；数值审核归数学学科 | MASTERY_RULES.md；#302 | D-06 |
 | D-G | 知识点编码在学科侧的采用时点（共通 v1 已定，学科需确认） | README §1.5；0022 第 6 条 | D-12、D-18 |
-| D-H | 经验发放规则（共通 S-22）与游戏化归属冲突（见 `wbs-shared.md` 的 D-1） | README §1.3；CLAUDE.md；0022 第 3 条 | D-14 |
+| D-H | 经验发放规则（共通 S-22）与游戏化归属冲突：README §1.3 与 §1.4 互相矛盾，CLAUDE.md 与 0022 第 3 条写不共通（见 `wbs-shared.md` 的 D-1） | README §1.3、§1.4；CLAUDE.md；0022 第 3 条 | D-14 |
 
 ## 6. 注意事项
 
 - 学生数据只由私有化部署的模型处理。本表所有项不涉及模型调用。
 - 未成年人与个人信息相关上线前须法务复核（D-20）。
 - 0025（2026-12-03）：第一单元做精与第二单元只导数据，数据平台侧的 D-13 仅接入英语第一单元，不因 0025 增加新功能。
-- 本表依据 2026-12-03 的 main（369206d）与 gh api 查询的 PR 状态编制。开放 PR #302、#314 变化后请同步更新。
+- 本表依据 2026-12-03 的 main（870ed65，含 0026）与 gh api 查询的 PR 状态编制。开放 PR #302、#314 变化后请同步更新。
