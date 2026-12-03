@@ -1,0 +1,11 @@
+import 'dart:io';
+
+import 'package:lelexue_chemistry/content/unit1_question_loader.dart';
+
+export 'package:lelexue_chemistry/content/unit1_question_loader.dart';
+
+/// 测试用：从数据文件读取第一单元题组（0024：题目不在 Dart 中）。
+/// flutter test 的工作目录为包根目录，资源路径与运行时一致。
+Unit1QuestionSet loadUnit1Fixture() {
+  return parseUnit1Questions(File(unit1QuestionsAssetPath).readAsStringSync());
+}

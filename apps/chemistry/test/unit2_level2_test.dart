@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit2_level2_content.dart';
 import 'package:lelexue_chemistry/content/chemistry_content.dart';
-import 'package:lelexue_chemistry/content/chemistry_unit1_level2_content.dart';
+import 'unit1_fixture.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 
 final _kpPattern = RegExp(r'^chemistry\.g\d+\.v\d+\.u\d+\.k\d{3}$');
@@ -12,6 +12,8 @@ const _unit2Kps = [
   'chemistry.g9.v1.u02.k003',
   'chemistry.g9.v1.u02.k004',
 ];
+
+final _unit1 = loadUnit1Fixture();
 
 void main() {
   test('第二单元 2★ 题目结构合法', () {
@@ -55,8 +57,8 @@ void main() {
       ...e2Questions,
       ...e3Questions,
       ...e4Questions,
-      ...u1aLevel2Questions,
-      ...u1bLevel2Questions,
+      ..._unit1.of(unit1SetU1aL2),
+      ..._unit1.of(unit1SetU1bL2),
       ...u2Level2Questions,
     ].map((q) => q.id).toList();
     expect(ids.toSet().length, ids.length);
