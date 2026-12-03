@@ -1,33 +1,32 @@
-// 第二章 声现象 · 概念关「声音的产生与传播」页面：学生选择选项，用 SoundConceptQuestion.judge 判题。
+// 数据驱动的选择题关卡页面：题目、文案与反馈都来自关卡数据文件（决定 0024）。
+// 玩法与原第二章概念关一致：每题只能作答一次，答错给出追问，最后显示答对数。
 import 'package:material_ui/material_ui.dart';
 
-import 'ch02_sound_concept_questions.dart';
+import 'data/choice_level.dart';
 
-class Ch02SoundConceptPage extends StatefulWidget {
-  const Ch02SoundConceptPage({
-    super.key,
-    this.questions = ch02SoundConceptQuestions,
-  });
+class ChoiceLevelPage extends StatefulWidget {
+  const ChoiceLevelPage({super.key, required this.level});
 
-  final List<SoundConceptQuestion> questions;
+  final ChoiceLevel level;
 
   @override
-  State<Ch02SoundConceptPage> createState() => _Ch02SoundConceptPageState();
+  State<ChoiceLevelPage> createState() => _ChoiceLevelPageState();
 }
 
-class _Ch02SoundConceptPageState extends State<Ch02SoundConceptPage> {
+class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
   final List<bool> _results = [];
   int _index = 0;
   int? _chosen;
 
-  bool get _finished => _index >= widget.questions.length;
+  List<ChoiceQuestion> get _questions => widget.level.questions;
+  bool get _finished => _index >= _questions.length;
   bool get _answered => _chosen != null;
 
   void _choose(int i) {
     if (_answered) return;
     setState(() {
       _chosen = i;
-      _results.add(widget.questions[_index].judge(i));
+      _results.add(_questions[_index].judge(i));
     });
   }
 
@@ -38,14 +37,10 @@ class _Ch02SoundConceptPageState extends State<Ch02SoundConceptPage> {
     });
   }
 
-  static String feedbackFor({required bool correct}) => correct
-      ? '回答正确。灯灯：「声音从振动中来，又要借助介质才能走远。」'
-      : '灯灯：「你觉得是哪里不一样？想想声音的发出需要什么，传播又需要什么。」';
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('第二章 声现象 · 声音的产生与传播（概念关）')),
+      appBar: AppBar(title: Text(widget.level.title)),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildQuestion(context),
@@ -54,14 +49,14 @@ class _Ch02SoundConceptPageState extends State<Ch02SoundConceptPage> {
   }
 
   Widget _buildQuestion(BuildContext context) {
-    final q = widget.questions[_index];
+    final q = _questions[_index];
     final chosen = _chosen;
     final correct = chosen != null && q.judge(chosen);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '第 ${_index + 1} / ${widget.questions.length} 题',
+          '第 ${_index + 1} / ${_questions.length} 题',
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: 8),
@@ -71,7 +66,7 @@ class _Ch02SoundConceptPageState extends State<Ch02SoundConceptPage> {
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: FilledButton.tonal(
-              key: Key('ch2s1-option-$i'),
+              key: Key('choice-option-$i'),
               onPressed: _answered ? null : () => _choose(i),
               child: Text(q.options[i]),
             ),
@@ -79,7 +74,7 @@ class _Ch02SoundConceptPageState extends State<Ch02SoundConceptPage> {
         const SizedBox(height: 4),
         if (chosen != null)
           Text(
-            feedbackFor(correct: correct),
+            correct ? widget.level.correctFeedback : widget.level.wrongFeedback,
             style: TextStyle(
               color: correct ? Colors.green[800] : Colors.red[800],
             ),

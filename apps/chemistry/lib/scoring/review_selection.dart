@@ -17,6 +17,23 @@ Question? pickReviewQuestion({
   return null;
 }
 
+/// 选取不在 [excluded] 中、且属于同一知识点的复习题。
+///
+/// [excluded] 为该知识点所有 2★ 作答过的题目 id。没有可用题目时返回 null。
+Question? pickReviewQuestionExcluding({
+  required List<Question> pool,
+  required String knowledgePointId,
+  required Set<String> excluded,
+}) {
+  if (excluded.isEmpty) return null;
+  for (final q in pool) {
+    if (q.knowledgePointId == knowledgePointId && !excluded.contains(q.id)) {
+      return q;
+    }
+  }
+  return null;
+}
+
 /// 题库是否能支撑 3★：该知识点至少有一道与 2★ 题目不同的复习题。
 bool canEnableThreeStar({
   required List<Question> pool,

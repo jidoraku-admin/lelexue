@@ -35,20 +35,28 @@ class ChemistryScoring {
   /// 已通过间隔复习的知识点。
   final Set<String> _reviewPassed = {};
 
+  /// 每个知识点已作答过的 2★ 题目 id。复习题必须不在其中（总监决定 B）。
+  final Map<String, Set<String>> _level2QuestionIds = {};
+
   /// 记录一次作答。返回本次是否使该 (知识点, 等级) 首次达到掌握门槛。
   ///
   /// 3★ 只接受新语境作答（[newContext] 为 true），否则抛出 ArgumentError。
+  /// [questionId] 为题目 id；2★ 作答必须传入，用于保证复习题不是 2★ 用过的题。
   bool recordAnswer({
     required String knowledgePointId,
     required int level,
     required bool correct,
     required DateTime answeredAt,
     bool newContext = false,
+    String? questionId,
   }) {
     _validate(knowledgePointId, level);
     if (level == 3 && reviewInterval == null) return false;
     if (level == 3 && !newContext) {
       throw ArgumentError.value(newContext, 'newContext', '3★ 只统计新语境作答');
+    }
+    if (level == 2 && questionId != null) {
+      _level2QuestionIds.putIfAbsent(knowledgePointId, () => {}).add(questionId);
     }
     final key = _Key(knowledgePointId, level);
     if (_mastered.contains(key)) return false;
@@ -100,6 +108,16 @@ class ChemistryScoring {
   /// 某知识点的某等级是否已达到掌握门槛（只读，供进度页显示）。
   bool isMastered(String knowledgePointId, int level) =>
       _mastered.contains(_Key(knowledgePointId, level));
+
+  /// 某知识点 2★ 达到的时间（UTC）；未达到时为 null。只读，供安排复习。
+  DateTime? twoStarAchievedAt(String knowledgePointId) => _twoStarAt[knowledgePointId];
+
+  /// 某知识点已作答过的 2★ 题目 id（只读副本）。
+  Set<String> twoStarQuestionIds(String knowledgePointId) =>
+      Set.unmodifiable(_level2QuestionIds[knowledgePointId] ?? const <String>{});
+
+  /// 某知识点是否已通过一次间隔复习（只读）。
+  bool isReviewPassed(String knowledgePointId) => _reviewPassed.contains(knowledgePointId);
 
   /// 取出待发布的掌握草稿，取出后清空。发布方（数据平台，#92）负责分配 eventId 并投递。
   List<MasteryDraft> drainPendingMastery() {
