@@ -95,4 +95,22 @@ class IdentityServiceTest {
         assertThrows(IdentityException.class, () -> svc.createStudent("nobody", "s1", "stu1"));
         assertFalse(svc.getEntitlement("nobody").active());
     }
+
+    @Test
+    void studentStageDefaultsToNullAndCanBeSetAndCleared() {
+        svc.createStudent("p1", "s1", "stu1");
+        assertEquals(null, svc.getStage("s1"));
+        svc.setStage("s1", "junior");
+        assertEquals("junior", svc.getStage("s1"));
+        svc.setStage("s1", null);
+        assertEquals(null, svc.getStage("s1"));
+    }
+
+    @Test
+    void stageRejectsUnknownValueAndNonStudent() {
+        svc.createStudent("p1", "s1", "stu1");
+        assertThrows(IdentityException.class, () -> svc.setStage("s1", "college"));
+        assertThrows(IdentityException.class, () -> svc.setStage("p1", "primary"));
+        assertThrows(IdentityException.class, () -> svc.getStage("nobody"));
+    }
 }
