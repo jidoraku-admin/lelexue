@@ -3,6 +3,43 @@
   "title": "School things",
   "source": "国家中小学智慧教育平台 人教版三年级上册（2022修订版）书后 Vocabulary in each unit（课本第 87-90 页），页码为课本页码，逐屏截图核对",
   "validation": "not_checked",
+  "knowledgePoints": [
+    {
+      "id": "english.g3.v1.u02.k001",
+      "name": "说自己有物品",
+      "pattern": "I have a ___. / Me too."
+    },
+    {
+      "id": "english.g3.v1.u02.k002",
+      "name": "说找不到物品",
+      "pattern": "I can't find my ___."
+    },
+    {
+      "id": "english.g3.v1.u02.k003",
+      "name": "请求借用",
+      "pattern": "Can I use your ___?"
+    },
+    {
+      "id": "english.g3.v1.u02.k004",
+      "name": "同意与递送",
+      "pattern": "Sure, here you are. / Here you are."
+    },
+    {
+      "id": "english.g3.v1.u02.k005",
+      "name": "抱歉说没有",
+      "pattern": "Sorry, I don't have a ___."
+    },
+    {
+      "id": "english.g3.v1.u02.k006",
+      "name": "道谢与回应",
+      "pattern": "Thank you! / You're welcome!"
+    },
+    {
+      "id": "english.g3.v1.u02.k007",
+      "name": "夸赞物品",
+      "pattern": "It's nice!"
+    }
+  ],
   "scenario": "小栗的书包找不到东西。你来帮忙找回文具，学会借用、归还和道谢的礼貌用语。",
   "characters": [
     {
