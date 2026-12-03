@@ -17,6 +17,13 @@ const int spacedReviewDailyCap = 15;
 
 DateTime _dayOf(DateTime t) => DateTime(t.year, t.month, t.day);
 
+/// 只保存日历日（yyyy-MM-dd），避免时区换算把到期日挪到前一天或后一天。
+String _dayString(DateTime t) {
+  final d = _dayOf(t);
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${d.year.toString().padLeft(4, '0')}-${two(d.month)}-${two(d.day)}';
+}
+
 class ReviewSchedule {
   const ReviewSchedule({
     required this.knowledgePointId,
@@ -31,9 +38,8 @@ class ReviewSchedule {
     required DateTime masteredOn,
   }) => ReviewSchedule(
     knowledgePointId: knowledgePointId,
-    dueDay: _dayOf(masteredOn).add(
-      Duration(days: spacedReviewIntervalDays.first),
-    ),
+    dueDay: _dayOf(masteredOn)
+        .add(Duration(days: spacedReviewIntervalDays.first)),
   );
 
   final String knowledgePointId;
@@ -51,6 +57,20 @@ class ReviewSchedule {
   bool get strengthen => wrongCount >= spacedReviewStrengthenThreshold;
 
   bool isDue(DateTime today) => !_dayOf(today).isBefore(_dayOf(dueDay));
+
+  Map<String, dynamic> toJson() => {
+    'knowledgePointId': knowledgePointId,
+    'dueDay': _dayString(dueDay),
+    'intervalIndex': intervalIndex,
+    'wrongCount': wrongCount,
+  };
+
+  factory ReviewSchedule.fromJson(Map<String, dynamic> json) => ReviewSchedule(
+    knowledgePointId: json['knowledgePointId'] as String,
+    dueDay: DateTime.parse(json['dueDay'] as String),
+    intervalIndex: json['intervalIndex'] as int? ?? 0,
+    wrongCount: json['wrongCount'] as int? ?? 0,
+  );
 
   /// 完成一次复习后的新调度。
   ///
@@ -76,16 +96,18 @@ class ReviewSchedule {
       knowledgePointId: knowledgePointId,
       intervalIndex: nextIndex,
       wrongCount: wrongCount + (total - correct),
-      dueDay: _dayOf(today).add(
-        Duration(days: spacedReviewIntervalDays[nextIndex]),
-      ),
+      dueDay: _dayOf(today)
+          .add(Duration(days: spacedReviewIntervalDays[nextIndex])),
     );
   }
 }
 
 /// 某一天的复习任务。
 class DailyReviewPlan {
-  const DailyReviewPlan({required this.knowledgePointIds, required this.overflow});
+  const DailyReviewPlan({
+    required this.knowledgePointIds,
+    required this.overflow,
+  });
 
   /// 今天要复习的知识点，强化队列优先，其余按到期日先后。
   final List<String> knowledgePointIds;
