@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
+import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
 import '../data/unit_index.dart';
+import '../domain/analytics.dart';
 import 'unit_map_page.dart';
 
 /// 首页：列出所有单元。单元来自索引，新增单元不需要改这里。
@@ -18,6 +22,13 @@ class _UnitListPageState extends State<UnitListPage> {
 
   // 每个单元首关的锁定状态，按索引位置缓存。
   final Map<int, Future<bool>> _locks = {};
+
+  @override
+  void initState() {
+    super.initState();
+    // 埋点：每次进入应用记录一次登录。
+    unawaited(AnalyticsRecorder.instance.track(AnalyticsEventType.login));
+  }
 
   /// 第一个单元不锁定；之后每个单元的首关，需要上一单元通过验收（#25 2026-12-01 中事决定 A）。
   Future<bool> _firstLevelLocked(List<UnitIndexEntry> units, int index) {

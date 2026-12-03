@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
+import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
+import '../domain/analytics.dart';
 import '../domain/knowledge_points.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
@@ -119,6 +123,17 @@ class _AcceptancePageState extends State<AcceptancePage> {
       widget.progress.markAcceptancePassed();
       await widget.store.save(widget.progress);
     }
+    unawaited(
+      AnalyticsRecorder.instance.track(
+        AnalyticsEventType.acceptanceSubmit,
+        unitCode: widget.unit.code,
+        props: {
+          'passed': result.passed,
+          'correct': result.correct,
+          'total': result.total,
+        },
+      ),
+    );
     if (!mounted) return;
     setState(() {
       _result = result;
