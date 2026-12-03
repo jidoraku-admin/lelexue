@@ -18,3 +18,6 @@ const String unit2OpeningLine = '收集氧气前，先想想它的密度和溶�
 
 /// 氧博士（第二单元）：通关。
 const String unit2ClearedLine = '下次可以换一种装置，再验证一遍。';
+
+/// 烧杯：固定安全提示（每个练习页每一题顶部显示，设计稿第 4.5 节）。
+const String guideSafetyLine = '实验中不直视强光，手不靠近热源。';
