@@ -1,0 +1,53 @@
+{
+  "source": "apps/math/assets/data/math-g3-unit01-items.json（第一单元 k001–k006，原创题目，不复制教材原文；见 0003）",
+  "status": "数学第一单元知识点编码映射（MA-25-a，#3）。编码格式为 <subject>.g<grade>.v<volume>.u<unit>.k<seq>（0029 第 4 条，S-06）。名称与玩法取自题库文件，待与数据平台 D-12b（数学采用确认）联调。validation 保持 not_checked，核对完成前不得改为 checked。level 1 对应 1★ 识别（0009，只声明 1★，见 services/data-platform/src/main/resources/mastery-rules/math.json）。",
+  "subject": "math",
+  "grade": 3,
+  "volume": 1,
+  "units": {
+    "Unit 1": [
+      {
+        "id": "math.g3.v1.u01.k001",
+        "name": "从上面看正方体的形状",
+        "game": "match_viewpoint",
+        "level": 1,
+        "validation": "not_checked"
+      },
+      {
+        "id": "math.g3.v1.u01.k002",
+        "name": "从正面数并排方块的个数",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "not_checked"
+      },
+      {
+        "id": "math.g3.v1.u01.k003",
+        "name": "从上面看圆柱的形状",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "not_checked"
+      },
+      {
+        "id": "math.g3.v1.u01.k004",
+        "name": "从上面看平放长方体的形状",
+        "game": "match_viewpoint",
+        "level": 1,
+        "validation": "not_checked"
+      },
+      {
+        "id": "math.g3.v1.u01.k005",
+        "name": "遮挡与从上面数个数",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "not_checked"
+      },
+      {
+        "id": "math.g3.v1.u01.k006",
+        "name": "正方体的面的形状",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "not_checked"
+      }
+    ]
+  }
+}
