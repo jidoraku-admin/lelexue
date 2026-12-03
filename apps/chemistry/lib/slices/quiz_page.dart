@@ -52,6 +52,7 @@ class _QuizPageState extends State<QuizPage> {
       correct: correct,
       answeredAt: DateTime.now().toUtc(),
       newContext: q.level == 3,
+      questionId: q.id,
     );
     setState(() {
       _selected = option;
