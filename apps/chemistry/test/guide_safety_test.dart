@@ -1,0 +1,63 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/chemistry_guide.dart';
+import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
+import 'package:lelexue_chemistry/content/question.dart';
+import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
+import 'package:lelexue_chemistry/slices/quiz_page.dart';
+import 'package:lelexue_chemistry/slices/u1_drop_select/u1_drop_select_page.dart';
+import 'package:shared/core/core.dart';
+
+const _questions = [
+  Question(
+    id: 'safety-q1',
+    knowledgePointId: 'chemistry.g9.v1.u01.k001',
+    level: 1,
+    prompt: '安全测试题干一',
+    options: ['甲', '乙'],
+    answerIndex: 0,
+    explanation: '原理一',
+  ),
+  Question(
+    id: 'safety-q2',
+    knowledgePointId: 'chemistry.g9.v1.u01.k001',
+    level: 1,
+    prompt: '安全测试题干二',
+    options: ['丙', '丁'],
+    answerIndex: 0,
+    explanation: '原理二',
+  ),
+];
+
+void main() {
+  testWidgets('烧杯固定安全提示在练习页每一题都显示（答题前后）', (tester) async {
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizPage(title: '测试', questions: _questions, scoring: scoring),
+      ),
+    );
+
+    expect(find.byKey(const Key('guide-safety')), findsOneWidget);
+    expect(find.text('向导提醒：$guideSafetyLine'), findsOneWidget);
+
+    await tester.tap(find.text('甲'));
+    await tester.pump();
+    expect(find.text('向导提醒：$guideSafetyLine'), findsOneWidget);
+    await tester.tap(find.text('下一题'));
+    await tester.pump();
+
+    expect(find.byKey(const Key('guide-safety')), findsOneWidget);
+  });
+
+  testWidgets('下落选择页同样显示烧杯固定安全提示', (tester) async {
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: U1DropSelectPage(scoring: scoring, questions: u1DropQuestions),
+      ),
+    );
+
+    expect(find.text('向导提醒：$guideSafetyLine'), findsOneWidget);
+  });
+}

@@ -1,0 +1,91 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../content/chemistry_guide.dart';
+import '../../content/question.dart';
+import '../../scoring/chemistry_scoring.dart';
+
+/// 3★ 间隔复习页：一道回访题（学科内）。
+///
+/// 答对即计为通过一次（[ChemistryScoring.recordReview]）；答错给出正确答案与原理解释，不扣分，之后可再次安排复习。
+class ReviewPage extends StatefulWidget {
+  const ReviewPage({super.key, required this.question, required this.scoring});
+
+  final Question question;
+  final ChemistryScoring scoring;
+
+  @override
+  State<ReviewPage> createState() => _ReviewPageState();
+}
+
+class _ReviewPageState extends State<ReviewPage> {
+  int? _selected;
+  bool _passed = false;
+
+  void _choose(int option) {
+    if (_selected != null) return;
+    final q = widget.question;
+    final correct = q.isCorrect(option);
+    widget.scoring.recordReview(
+      knowledgePointId: q.knowledgePointId,
+      correct: correct,
+      answeredAt: DateTime.now().toUtc(),
+    );
+    setState(() {
+      _selected = option;
+      _passed = widget.scoring.isReviewPassed(q.knowledgePointId);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final q = widget.question;
+    final selected = _selected;
+    final answered = selected != null;
+    return Scaffold(
+      appBar: AppBar(title: const Text('复查（3★）')),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text('向导：这是之前 2★ 的回访题，答对即通过一次。',
+                key: Key('review-intro')),
+            const SizedBox(height: 12),
+            Text(q.prompt,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 16),
+            for (var i = 0; i < q.options.length; i++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: OutlinedButton(
+                  onPressed: answered ? null : () => _choose(i),
+                  child: Text(q.options[i]),
+                ),
+              ),
+            if (answered) ...[
+              const SizedBox(height: 8),
+              Text(
+                selected == q.answerIndex
+                    ? (_passed ? '答对了，复查通过。' : '答对了。')
+                    : '再想想。正确答案是：${q.options[q.answerIndex]}',
+                key: const Key('review-result'),
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 4),
+              Text(q.explanation),
+              if (selected != q.answerIndex) ...[
+                const SizedBox(height: 4),
+                Text('向导：$guideWrongLine', key: const Key('review-guide-wrong')),
+              ],
+              const Spacer(),
+              ElevatedButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                child: const Text('返回'),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,147 @@
+name: 共通事件循环（试点）
+
+# 事件驱动，不使用定时任务。两个流程，互相闭环：
+#   1. 工作流程：共通分支（feat/shared-*）的 PR 合并 → 唤起共通对话，推进一步，开新 PR。
+#   2. 审核流程：PR 打开或更新 → 总监审核；通过则合并，不通过则在 PR 上修改并再审。
+# 启用条件（缺一即全部跳过，不调用模型）：
+#   - 仓库变量 SHARED_LOOP_ENABLED = "true"
+#   - 仓库 Secrets 中有 ANTHROPIC_API_KEY
+#   - 启动开关：#23 带有 lanes-approved 标签（总监确认泳道可以开工后才加）
+# 安全上限：每天最多 60 次运行（两个流程合计）。
+# 大事由总监决定并记入 docs/decisions/，不阻塞；法务复核仍是上线前条件。
+
+on:
+  pull_request:
+    types: [closed, opened, reopened, synchronize]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: read
+
+concurrency:
+  group: shared-role-loop-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'manual' }}
+  cancel-in-progress: false
+
+env:
+  ISSUE: "23"
+  DAILY_LIMIT: "60"
+  MODEL: "claude-sonnet-5-5"
+
+jobs:
+  work:
+    name: 工作流程（PR 合并后推进一步）
+    if: >-
+      vars.SHARED_LOOP_ENABLED == 'true' &&
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'pull_request' &&
+         github.event.action == 'closed' &&
+         github.event.pull_request.merged == true &&
+         startsWith(github.event.pull_request.head.ref, 'feat/shared-')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: 检出 main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: 守门（启动开关、每日上限、停止标签）
+        id: guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          LABELS=$(gh issue view "$ISSUE" --json labels --jq '.labels[].name')
+          if ! echo "$LABELS" | grep -qx 'lanes-approved'; then
+            echo "#$ISSUE 没有 lanes-approved 标签，泳道尚未启动，退出。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if echo "$LABELS" | grep -qxE 'needs-decision'; then
+            echo "#$ISSUE 带有 needs-decision，停止。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          TODAY=$(date -u +%Y-%m-%d)
+          COUNT=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?created=%3E%3D${TODAY}&per_page=1" --jq '.total_count')
+          if [ "$COUNT" -ge "$DAILY_LIMIT" ]; then
+            echo "今日运行已达上限（$DAILY_LIMIT），明天再继续。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "stop=false" >> "$GITHUB_OUTPUT"
+
+      - name: 唤起共通对话（推进一步后退出）
+        if: steps.guard.outputs.stop == 'false'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: --model ${{ env.MODEL }}
+          prompt: |
+            你是乐乐学项目的「共通对话」（能力角色），负责 #23，签名为【能力｜共通｜#23】。
+            这是无人值守运行，没有人在线回答，不要提问，大事由你决定并记录。
+
+            1. 读取 CLAUDE.md、docs/ownership.md、docs/planning/wbs-shared.md、docs/decisions/（尤其 0037）和 #23 的最新内容与评论（gh issue view 23 --comments）。
+            2. 找出 #23 中当前可推进的一步，只做一步。依据：阶段标签、WBS 的依赖关系、已合并的 PR。
+               没有属于共通的待办，直接退出，不发任何评论。
+            3. 只修改 packages/shared、docs/architecture/shared、apps/hub 下的文件，不改其他目录。
+            4. 不直接向 main 推送。基于最新 main 切出 feat/shared-<简述>-23，提交后用 gh api 开 PR（gh pr 与 GraphQL 不可用时用 REST）。
+               PR 描述写明依据、改动内容，并附 analyze/test 的完整输出。
+            5. 不创建新的泳道、定时任务或 agent；不改 WBS 的依赖与排期；不改阶段标签。
+            6. 大事（学段范围、未成年人功能、付费、AI 内容策略）：由你决定，写入 docs/decisions/ 并在 PR 描述中说明，不阻塞推进。
+            7. 中事，或本地构建/测试连续失败 3 次：给 #23 加 needs-decision 标签，附错误日志，然后停止。
+            8. 完成后在 #23 留一句结论，首行签名【能力｜共通｜#23】。
+
+  review:
+    name: 审核流程（PR 打开或更新时）
+    if: >-
+      vars.SHARED_LOOP_ENABLED == 'true' &&
+      github.event_name == 'pull_request' &&
+      github.event.action != 'closed' &&
+      startsWith(github.event.pull_request.head.ref, 'feat/shared-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: 检出 PR 分支
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - name: 守门（启动开关、每日上限）
+        id: guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          LABELS=$(gh issue view "$ISSUE" --json labels --jq '.labels[].name')
+          if ! echo "$LABELS" | grep -qx 'lanes-approved'; then
+            echo "泳道尚未启动，不审核。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          TODAY=$(date -u +%Y-%m-%d)
+          COUNT=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?created=%3E%3D${TODAY}&per_page=1" --jq '.total_count')
+          if [ "$COUNT" -ge "$DAILY_LIMIT" ]; then
+            echo "今日运行已达上限，明天再审核。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "stop=false" >> "$GITHUB_OUTPUT"
+
+      - name: 唤起总监审核
+        if: steps.guard.outputs.stop == 'false' && vars.SHARED_LOOP_ENABLED == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: --model ${{ env.MODEL }}
+          prompt: |
+            你是乐乐学项目的「项目总监」，审核本 PR：#${{ github.event.pull_request.number }}（分支 ${{ github.event.pull_request.head.ref }}）。
+            这是无人值守运行，不要提问。
+
+            1. 读取 CLAUDE.md、docs/ownership.md、docs/planning/wbs-shared.md、docs/decisions/（尤其 0037）以及本 PR 的改动与描述。
+            2. 检查：改动只在负责目录内；没有直接推送 main；analyze/test 输出齐全且与 head sha 对应；符合 WBS 的依赖与决定记录。
+            3. 通过：用 gh api 合并（PUT repos/{owner}/{repo}/pulls/{n}/merge），并在 PR 下留一句结论，签名【项目总监｜共通｜#23】。
+            4. 小问题可以直接在本分支上提交修复，然后退出，等待下一次审核。
+            5. 不符合且需要改动较大：在 PR 下留言说明原因，并给 #23 加 needs-decision 标签，然后停止。
+            6. 大事：由你决定，写入 docs/decisions/ 并在 PR 中说明后继续审核，不阻塞。
+            7. 不改阶段标签；不创建新的泳道或定时任务。
