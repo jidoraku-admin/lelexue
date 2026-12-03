@@ -115,6 +115,22 @@ class MysqlMasteryServiceTest {
         assertEquals(1, count("SELECT COUNT(*) FROM outbox_event WHERE event_id = 'math:u4:math.g3.v1.u01.k001:1'"));
     }
 
+    @Test
+    void englishFirstUnitPublishesEventIdWithSubjectPrefix() {
+        // D-21：英语第一单元的发布端使用 <subject>:<userId>:<knowledgePointId>:<level>（0029 第 5 条）。
+        KnowledgePointId ekp = new KnowledgePointId("english.g3.v1.u01.k001");
+        MysqlMasteryService esvc = new MysqlMasteryService(ds, CLOCK, List.of(
+                new MasteryRule("english", 1, null, new BigDecimal("0.8"), 5, WindowKind.ATTEMPT)));
+        List<MasteryChangedEvent> published = new java.util.ArrayList<>();
+        for (int i = 0; i < 5; i++) {
+            published.addAll(esvc.record("u8", ekp, ans(true, i)));
+        }
+        assertEquals(1, published.size(), "英语首次满足只发布一次");
+        assertEquals("english:u8:english.g3.v1.u01.k001:1", published.get(0).eventId());
+        assertEquals("english", published.get(0).subject());
+        assertEquals(1, count("SELECT COUNT(*) FROM outbox_event WHERE event_id = 'english:u8:english.g3.v1.u01.k001:1'"));
+    }
+
     private int count(String sql) {
         try (var c = ds.getConnection(); var ps = c.prepareStatement(sql); var rs = ps.executeQuery()) {
             rs.next();
