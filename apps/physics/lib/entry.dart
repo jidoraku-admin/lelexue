@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 import 'ch01_boss_page.dart';
-import 'ch06_mass_density_page.dart';
 import 'ch02_pitch_observation_page.dart';
 import 'choice_level_page.dart';
 import 'core/slice_progress.dart';
@@ -156,13 +155,6 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               ),
             ),
             child: const Text('第二章 观测：声音的音调（先预测再对照）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const Ch06MassDensityPage()),
-            ),
-            child: const Text('第六章 概念关：质量与密度'),
           ),
         ],
       ),
