@@ -8,9 +8,9 @@ import 'package:shared/game_kit/game_kit.dart';
 
 import 'reading_session.dart';
 
-/// 第 1 单元首切片的数据。解析自 chinese-unit1.json。
-class ChineseUnit1Data {
-  const ChineseUnit1Data({
+/// 单元数据（当前为第 1 单元首切片）。解析自 chinese-unit{n}.json。
+class ChineseUnitData {
+  const ChineseUnitData({
     required this.matchPairs,
     required this.cardStart,
     required this.cardHand,
@@ -41,7 +41,7 @@ class ChineseUnit1Data {
       transferFills;
 
   /// 从解析后的 JSON（Map）构造。字段缺失或类型不符时抛出 FormatException。
-  factory ChineseUnit1Data.fromJson(Map<String, dynamic> json) {
+  factory ChineseUnitData.fromJson(Map<String, dynamic> json) {
     List<Map<String, dynamic>> list(Object? v, String name) {
       if (v is! List) throw FormatException('$name 必须是列表');
       return v.cast<Map<String, dynamic>>();
@@ -61,7 +61,7 @@ class ChineseUnit1Data {
     ({String id, String char, String radical}) rad(Map<String, dynamic> m) =>
         (id: str(m, 'id'), char: str(m, 'char'), radical: str(m, 'radical'));
 
-    return ChineseUnit1Data(
+    return ChineseUnitData(
       matchPairs: list(match['pairs'], 'pairs')
           .map(
             (m) => (
@@ -124,7 +124,7 @@ class ChineseUnit1Data {
 }
 
 /// 字与拼音配对（框架：配对）。每对两段文本共用同一个 id。
-MatchConfig buildMatchConfig(ChineseUnit1Data data, AnswerReporter onAnswer) {
+MatchConfig buildMatchConfig(ChineseUnitData data, AnswerReporter onAnswer) {
   final pairs = data.matchPairs.map((p) {
     return (
       GameItem(id: p.id, prompt: p.char),
@@ -136,7 +136,7 @@ MatchConfig buildMatchConfig(ChineseUnit1Data data, AnswerReporter onAnswer) {
 
 /// 词语接龙（框架：出牌）。学科规则：同偏旁的字可以接龙。
 CardPlayConfig buildCardPlayConfig(
-  ChineseUnit1Data data,
+  ChineseUnitData data,
   AnswerReporter onAnswer,
 ) {
   GameCard toCard(({String id, String char, String radical}) c) => GameCard(
@@ -152,7 +152,7 @@ CardPlayConfig buildCardPlayConfig(
 
 /// 限时选择（框架：下落选择）。学科规则：选出偏旁与题干一致的字。
 FallingChoiceConfig buildFallingConfig(
-  ChineseUnit1Data data,
+  ChineseUnitData data,
   AnswerReporter onAnswer,
 ) {
   GameItem toItem(({String id, String char, String radical}) c) =>
