@@ -20,7 +20,9 @@ import java.util.Map;
 public class IdentityController {
 
     public record RegisterParentRequest(String userId, Integer seatLimit) {}
-    public record CreateStudentRequest(String studentId, String loginName) {}
+    /** password 可空：为空时学生建好但不能登录，直到母账号设置口令。 */
+    public record CreateStudentRequest(String studentId, String loginName, String password) {}
+    public record StudentPasswordRequest(String password) {}
     public record EntitlementRequest(boolean paid, boolean trialActive) {}
     public record EntitlementResponse(boolean paid, boolean trialActive, boolean active) {}
 
@@ -40,8 +42,16 @@ public class IdentityController {
     @PostMapping("/parents/{parentId}/students")
     @ResponseStatus(HttpStatus.CREATED)
     public Map<String, String> createStudent(@PathVariable String parentId, @RequestBody CreateStudentRequest body) {
-        service.createStudent(parentId, body.studentId(), body.loginName());
+        service.createStudent(parentId, body.studentId(), body.loginName(), body.password());
         return Map.of("userId", body.studentId());
+    }
+
+    /** 母账号设置或重置所属学生的口令（只能由母账号会话调用，会话校验见 S-31）。 */
+    @PostMapping("/parents/{parentId}/students/{studentId}/password")
+    public Map<String, String> resetStudentPassword(@PathVariable String parentId, @PathVariable String studentId,
+                                                    @RequestBody StudentPasswordRequest body) {
+        service.resetStudentPassword(parentId, studentId, body.password());
+        return Map.of("studentId", studentId);
     }
 
     @PostMapping("/parents/{parentId}/students/{studentId}/unlink")
