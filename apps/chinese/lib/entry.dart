@@ -12,6 +12,9 @@ import 'ui/radical_pick_page.dart';
 import 'ui/reading_page.dart';
 import 'ui/sentence_fill_page.dart';
 
+/// 当前开放的单元编号（0025：各学科只开发第一单元；其他单元只导入数据）。
+const currentChineseUnit = 1;
+
 /// hub 调用的语文入口（契约 #141 第 2 节）。
 ///
 /// 只接收 [userId] 与 [subject]，返回时调用 [onExit]，由 hub 回到入口页。
@@ -21,12 +24,12 @@ Widget buildSubjectEntry({
   required UserId userId,
   required SubjectCode subject,
   required VoidCallback onExit,
-  Future<ChineseUnit1Data> Function()? loader,
+  Future<ChineseUnitData> Function()? loader,
   AnswerReporter? onAnswer,
 }) {
   return ChineseEntry(
     onExit: onExit,
-    loader: loader ?? loadUnit1Data,
+    loader: loader ?? () => loadUnitData(currentChineseUnit),
     onAnswer: onAnswer ?? (_) {},
   );
 }
@@ -40,7 +43,7 @@ class ChineseEntry extends StatefulWidget {
   });
 
   final VoidCallback onExit;
-  final Future<ChineseUnit1Data> Function() loader;
+  final Future<ChineseUnitData> Function() loader;
   final AnswerReporter onAnswer;
 
   @override
@@ -48,7 +51,7 @@ class ChineseEntry extends StatefulWidget {
 }
 
 class _ChineseEntryState extends State<ChineseEntry> {
-  late final Future<ChineseUnit1Data> _data = widget.loader();
+  late final Future<ChineseUnitData> _data = widget.loader();
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +70,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
             onPressed: widget.onExit,
           ),
         ),
-        body: FutureBuilder<ChineseUnit1Data>(
+        body: FutureBuilder<ChineseUnitData>(
           future: _data,
           builder: (context, snap) {
             if (snap.hasError) {

@@ -1,0 +1,9 @@
+/// 共通展示组件（S-23，决定 0027 第 1、4 条；gamification.md 第 7 节）。
+/// 组件只接收数据，不调用接口，不计算经验、等级或积分。
+library widgets;
+
+export 'badge_wall.dart';
+export 'coin_counter.dart';
+export 'level_badge.dart';
+export 'reward_toast.dart';
+export 'xp_bar.dart';

@@ -1,0 +1,148 @@
+// 选择题关卡的数据模型与解析（决定 0024：题目与内容走数据，不写 Dart 常量）。
+//
+// 新增一个选择题关卡只需：
+// 1. 在 assets/data/ 下新增关卡文件（格式见 [ChoiceLevelLoader.parseLevel]）；
+// 2. 在 assets/data/levels.json 的 levels 列表中登记一条。
+// 不需要改动任何 Dart 代码。
+import 'dart:convert';
+
+/// 数据文件格式不符合要求时抛出，信息中写明出错的字段。
+class LevelFormatException implements Exception {
+  LevelFormatException(this.message);
+
+  final String message;
+
+  @override
+  String toString() => 'LevelFormatException: $message';
+}
+
+class ChoiceQuestion {
+  const ChoiceQuestion(
+    this.prompt, {
+    required this.options,
+    required this.correctIndex,
+  });
+
+  final String prompt;
+  final List<String> options;
+  final int correctIndex;
+
+  bool judge(int chosenIndex) => chosenIndex == correctIndex;
+}
+
+class ChoiceLevel {
+  const ChoiceLevel({
+    required this.id,
+    required this.title,
+    required this.correctFeedback,
+    required this.wrongFeedback,
+    required this.questions,
+  });
+
+  final String id;
+  final String title;
+  final String correctFeedback;
+  final String wrongFeedback;
+  final List<ChoiceQuestion> questions;
+}
+
+/// levels.json 中的一条登记：入口按钮文字与关卡文件路径。
+class LevelIndexEntry {
+  const LevelIndexEntry({
+    required this.id,
+    required this.entryLabel,
+    required this.asset,
+  });
+
+  final String id;
+  final String entryLabel;
+  final String asset;
+}
+
+class ChoiceLevelLoader {
+  const ChoiceLevelLoader();
+
+  /// 解析关卡登记表：`{"levels": [{"id", "entryLabel", "asset"}]}`。
+  List<LevelIndexEntry> parseIndex(String source) {
+    final root = _object(jsonDecode(source), 'levels.json');
+    final levels = _list(root['levels'], 'levels');
+    final ids = <String>{};
+    final entries = <LevelIndexEntry>[];
+    for (var i = 0; i < levels.length; i++) {
+      final m = _object(levels[i], 'levels[$i]');
+      final id = _string(m['id'], 'levels[$i].id');
+      if (!ids.add(id)) {
+        throw LevelFormatException('levels[$i].id 重复：$id');
+      }
+      entries.add(LevelIndexEntry(
+        id: id,
+        entryLabel: _string(m['entryLabel'], 'levels[$i].entryLabel'),
+        asset: _string(m['asset'], 'levels[$i].asset'),
+      ));
+    }
+    return entries;
+  }
+
+  /// 解析单个选择题关卡文件：
+  /// `{"id", "type": "choice", "title", "feedback": {"correct", "wrong"},
+  ///   "questions": [{"prompt", "options": [...], "answer": 下标}]}`。
+  ChoiceLevel parseLevel(String source) {
+    final root = _object(jsonDecode(source), '关卡文件');
+    final id = _string(root['id'], 'id');
+    final type = _string(root['type'], 'type');
+    if (type != 'choice') {
+      throw LevelFormatException('$id：type 只支持 choice，实际为 $type');
+    }
+    final feedback = _object(root['feedback'], '$id.feedback');
+    final rawQuestions = _list(root['questions'], '$id.questions');
+    if (rawQuestions.isEmpty) {
+      throw LevelFormatException('$id.questions 不能为空');
+    }
+    final questions = <ChoiceQuestion>[];
+    for (var i = 0; i < rawQuestions.length; i++) {
+      final where = '$id.questions[$i]';
+      final q = _object(rawQuestions[i], where);
+      final options = [
+        for (final (j, o) in _list(q['options'], '$where.options').indexed)
+          _string(o, '$where.options[$j]'),
+      ];
+      if (options.length < 2) {
+        throw LevelFormatException('$where.options 至少 2 项');
+      }
+      if (options.toSet().length != options.length) {
+        throw LevelFormatException('$where.options 有重复选项');
+      }
+      final answer = q['answer'];
+      if (answer is! int || answer < 0 || answer >= options.length) {
+        throw LevelFormatException('$where.answer 须为 0 到 ${options.length - 1} 的整数');
+      }
+      questions.add(ChoiceQuestion(
+        _string(q['prompt'], '$where.prompt'),
+        options: options,
+        correctIndex: answer,
+      ));
+    }
+    return ChoiceLevel(
+      id: id,
+      title: _string(root['title'], '$id.title'),
+      correctFeedback: _string(feedback['correct'], '$id.feedback.correct'),
+      wrongFeedback: _string(feedback['wrong'], '$id.feedback.wrong'),
+      questions: questions,
+    );
+  }
+
+  static Map<String, dynamic> _object(Object? v, String where) {
+    if (v is Map<String, dynamic>) return v;
+    throw LevelFormatException('$where 须为对象');
+  }
+
+  static List<dynamic> _list(Object? v, String where) {
+    if (v is List<dynamic>) return v;
+    throw LevelFormatException('$where 须为列表');
+  }
+
+  static String _string(Object? v, String where) {
+    if (v is String && v.trim().isNotEmpty) return v;
+    throw LevelFormatException('$where 须为非空字符串');
+  }
+}

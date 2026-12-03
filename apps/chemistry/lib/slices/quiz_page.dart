@@ -52,6 +52,7 @@ class _QuizPageState extends State<QuizPage> {
       correct: correct,
       answeredAt: DateTime.now().toUtc(),
       newContext: q.level == 3,
+      questionId: q.id,
     );
     setState(() {
       _selected = option;
@@ -88,6 +89,8 @@ class _QuizPageState extends State<QuizPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Text('向导提醒：$guideSafetyLine', key: const Key('guide-safety')),
+        const SizedBox(height: 12),
         if (widget.safetyNotice != null) ...[
           _SafetyBanner(text: widget.safetyNotice!),
           const SizedBox(height: 12),
@@ -96,10 +99,15 @@ class _QuizPageState extends State<QuizPage> {
           Text('向导：${widget.guideOpening}', key: const Key('guide-opening')),
           const SizedBox(height: 12),
         ],
-        Text('第 ${_index + 1} / ${widget.questions.length} 题',
-            style: const TextStyle(fontSize: 14)),
+        Text(
+          '第 ${_index + 1} / ${widget.questions.length} 题',
+          style: const TextStyle(fontSize: 14),
+        ),
         const SizedBox(height: 12),
-        Text(q.prompt, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        Text(
+          q.prompt,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 16),
         for (var i = 0; i < q.options.length; i++)
           Padding(
@@ -112,7 +120,9 @@ class _QuizPageState extends State<QuizPage> {
         if (answered) ...[
           const SizedBox(height: 8),
           Text(
-            _selected == q.answerIndex ? '答对了。' : '再想想。正确答案是：${q.options[q.answerIndex]}',
+            _selected == q.answerIndex
+                ? '答对了。'
+                : '再想想。正确答案是：${q.options[q.answerIndex]}',
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 4),
@@ -135,8 +145,10 @@ class _QuizPageState extends State<QuizPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('本轮答对 $_correctCount / ${widget.questions.length}',
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+        Text(
+          '本轮答对 $_correctCount / ${widget.questions.length}',
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 8),
         Text('本轮新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）'),
         const SizedBox(height: 12),

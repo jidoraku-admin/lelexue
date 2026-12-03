@@ -1,0 +1,58 @@
+{
+  "unit": "chemistry.g9.v1.u01",
+  "game": "match",
+  "knowledgePointId": "chemistry.g9.v1.u01.k002",
+  "level": 1,
+  "source": "原创题干与解释；依据 docs/product/chemistry.md 第 2 节配对玩法；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "rounds": [
+    {
+      "items": [
+        {
+          "instrument": "试管",
+          "use": "少量试剂的反应容器",
+          "explanation": "试管用于少量试剂的反应，可以直接加热；加热时液体不超过试管容积的三分之一。"
+        },
+        {
+          "instrument": "量筒",
+          "use": "量取一定体积的液体",
+          "explanation": "量筒只用于量取一定体积的液体，不能作反应容器，也不能加热。"
+        },
+        {
+          "instrument": "集气瓶",
+          "use": "收集和暂存少量气体",
+          "explanation": "集气瓶用于收集和暂存少量气体，瓶口可以用玻璃片盖住。"
+        }
+      ],
+      "usesDisplayOrder": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "items": [
+        {
+          "instrument": "酒精灯",
+          "use": "加热",
+          "explanation": "酒精灯是常用的加热仪器，应使用外焰加热；禁止用一只酒精灯去引燃另一只。"
+        },
+        {
+          "instrument": "胶头滴管",
+          "use": "吸取和滴加少量液体",
+          "explanation": "胶头滴管用于吸取和滴加少量液体，滴加时不要伸入容器内部。"
+        },
+        {
+          "instrument": "烧杯",
+          "use": "较多量液体的反应容器或配制溶液",
+          "explanation": "烧杯用于较多量液体的反应或配制溶液，加热时需要垫上石棉网。"
+        }
+      ],
+      "usesDisplayOrder": [
+        1,
+        2,
+        0
+      ]
+    }
+  ]
+}

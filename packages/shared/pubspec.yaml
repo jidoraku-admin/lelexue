@@ -1,10 +1,17 @@
 name: shared
-description: 乐乐学共享能力（共通玩法框架 game kit 等）。接口草案，见 docs/architecture/shared/game-kit.md。
+description: 乐乐学共享能力（共通玩法框架 game kit、展示组件等）。接口草案，见 docs/architecture/shared/game-kit.md 与 gamification.md。
 publish_to: none
 version: 0.1.0
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
 
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.11.1
+
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   test: ^1.25.0
