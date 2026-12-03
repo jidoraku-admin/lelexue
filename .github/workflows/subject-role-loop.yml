@@ -1,0 +1,160 @@
+name: 科目事件循环
+
+# 事件驱动，不使用定时任务。各科按 docs/automation/subjects.json 陆续开通。
+# 两种模式：
+#   work   ：PR 合并 → 唤起该科对话，推进一步，开新 PR。
+#   review ：PR 打开或更新 → 总监审核；通过则合并，小问题在分支上修复后再审。
+# 总开关：仓库变量 SHARED_LOOP_ENABLED = "true"，且仓库 Secrets 中有 ANTHROPIC_API_KEY。
+# 科目开关：subjects.json 中该科 enabled = true。
+# 启动开关：该科 issue 带 lanes-approved 标签。
+# 安全上限：每天最多 60 次运行（本 workflow 合计）。
+# 大事由总监决定并记入 docs/decisions/，不阻塞；法务复核仍是上线前条件。
+
+on:
+  pull_request:
+    types: [closed, opened, reopened, synchronize]
+  workflow_dispatch:
+    inputs:
+      subject:
+        description: 科目 key，如 shared、english
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: read
+
+env:
+  DAILY_LIMIT: "60"
+  MODEL: "claude-sonnet-5-5"
+
+jobs:
+  resolve:
+    name: 判定科目与模式
+    if: vars.SHARED_LOOP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.pick.outputs.mode }}
+      subject: ${{ steps.pick.outputs.subject }}
+      label: ${{ steps.pick.outputs.label }}
+      issue: ${{ steps.pick.outputs.issue }}
+      ref: ${{ steps.pick.outputs.ref }}
+    steps:
+      - name: 检出 main（读取登记表）
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 判定
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          MERGED: ${{ github.event.pull_request.merged }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          INPUT_SUBJECT: ${{ inputs.subject }}
+        run: |
+          set -euo pipefail
+          REG=docs/automation/subjects.json
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            KEY="$INPUT_SUBJECT"; MODE=work; REF=main
+          elif [ "$ACTION" = "closed" ]; then
+            if [ "$MERGED" != "true" ]; then echo "mode=none" >> "$GITHUB_OUTPUT"; exit 0; fi
+            KEY=$(jq -r --arg ref "$HEAD_REF" '.subjects[] | select(.enabled and ($ref | startswith(.branch_prefix))) | .key' "$REG" | head -1)
+            MODE=work; REF=main
+          else
+            KEY=$(jq -r --arg ref "$HEAD_REF" '.subjects[] | select(.enabled and ($ref | startswith(.branch_prefix))) | .key' "$REG" | head -1)
+            MODE=review; REF="$HEAD_REF"
+          fi
+          ROW=$(jq -c --arg k "$KEY" '.subjects[] | select(.key == $k and .enabled)' "$REG" || true)
+          if [ -z "$ROW" ]; then
+            echo "分支或科目未开通（${KEY:-无匹配}），跳过。"
+            echo "mode=none" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          {
+            echo "mode=$MODE"
+            echo "subject=$KEY"
+            echo "label=$(echo "$ROW" | jq -r .label)"
+            echo "issue=$(echo "$ROW" | jq -r .issue)"
+            echo "ref=$REF"
+          } >> "$GITHUB_OUTPUT"
+
+  loop:
+    name: 科目循环（${{ needs.resolve.outputs.label }}）
+    needs: resolve
+    if: needs.resolve.outputs.mode != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: subject-loop-${{ needs.resolve.outputs.subject }}
+      cancel-in-progress: false
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.resolve.outputs.ref }}
+          fetch-depth: 0
+
+      - name: 守门（启动开关、停止标签、每日上限）
+        id: guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ needs.resolve.outputs.issue }}
+        run: |
+          set -euo pipefail
+          LABELS=$(gh issue view "$ISSUE" --json labels --jq '.labels[].name')
+          if ! echo "$LABELS" | grep -qx 'lanes-approved'; then
+            echo "#$ISSUE 没有 lanes-approved 标签，尚未启动，退出。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if echo "$LABELS" | grep -qx 'needs-decision'; then
+            echo "#$ISSUE 带有 needs-decision，停止。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          TODAY=$(date -u +%Y-%m-%d)
+          COUNT=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/runs?created=%3E%3D${TODAY}&per_page=1" --jq '.total_count')
+          if [ "$COUNT" -ge "$DAILY_LIMIT" ]; then
+            echo "今日运行已达上限（$DAILY_LIMIT），明天再继续。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "stop=false" >> "$GITHUB_OUTPUT"
+
+      - name: 工作模式：唤起科目对话推进一步
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: --model ${{ env.MODEL }}
+          prompt: |
+            你是乐乐学项目的「${{ needs.resolve.outputs.label }}对话」，负责 #${{ needs.resolve.outputs.issue }}。
+            签名格式为【工作类型｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】，工作类型按 CLAUDE.md（设计、开发、运营、能力）。
+            这是无人值守运行，不要提问；大事由你决定并记录。
+
+            1. 读取 CLAUDE.md、docs/ownership.md、docs/planning/ 中本科目的 WBS，以及 docs/decisions/ 中最新的决定（尤其 0040：日期仅作参考，依赖完成即开工）。读取 #${{ needs.resolve.outputs.issue }} 的最新内容与评论。
+            2. 找出可推进的一步：依据依赖关系与阶段标签，只做一步。没有待办则直接退出，不发任何评论。
+            3. 只修改本科目负责目录（见 docs/ownership.md），不改其他目录。
+            4. 不直接向 main 推送。基于最新 main 切出 feat/<科目>-<简述>-<issue号> 分支，提交后用 gh api 开 PR（gh pr 与 GraphQL 不可用时用 REST）。PR 描述写明依据、改动内容，并附 analyze/test 的完整输出及 head sha。
+            5. 不创建新的泳道、定时任务或 agent；不改 WBS 的依赖与排期；不改阶段标签。
+            6. 大事（学段范围、未成年人功能、付费、AI 内容策略）：由你决定，写入 docs/decisions/ 并在 PR 中说明，不阻塞推进。
+            7. 中事，或本地构建/测试连续失败 3 次：给 #${{ needs.resolve.outputs.issue }} 加 needs-decision 标签，附错误日志，然后停止。
+            8. 完成后在 #${{ needs.resolve.outputs.issue }} 留一句结论，首行按上面的签名格式。
+
+      - name: 审核模式：总监审核本 PR
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: --model ${{ env.MODEL }}
+          prompt: |
+            你是乐乐学项目的「项目总监」，审核本 PR：#${{ github.event.pull_request.number }}（分支 ${{ needs.resolve.outputs.ref }}，科目 ${{ needs.resolve.outputs.label }}，issue #${{ needs.resolve.outputs.issue }}）。
+            这是无人值守运行，不要提问。
+
+            1. 读取 CLAUDE.md、docs/ownership.md、本科目的 WBS、docs/decisions/（尤其 0032、0036、0040）以及本 PR 的改动与描述。
+            2. 检查：改动只在负责目录内；没有直接推送 main；analyze/test 输出齐全且与 head sha 对应；符合 WBS 的依赖与决定记录。
+            3. 通过：用 REST 合并（PUT repos/{owner}/{repo}/pulls/{n}/merge），并在 #${{ needs.resolve.outputs.issue }} 留一句结论，签名【项目总监｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】。
+            4. 小问题：直接在本分支上提交修复，然后退出，等待下一次审核。
+            5. 改动较大且不符合：在 PR 下留言说明原因，给 #${{ needs.resolve.outputs.issue }} 加 needs-decision 标签，然后停止。
+            6. 大事：由你决定，写入 docs/decisions/ 并在 PR 中说明后继续审核，不阻塞。
+            7. 不改阶段标签；不创建新的泳道或定时任务。
