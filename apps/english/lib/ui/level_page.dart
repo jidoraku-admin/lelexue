@@ -81,6 +81,10 @@ class _LevelPageState extends State<LevelPage> {
     final now = DateTime.now();
     progress.recordAttempts(level.id, run.firstAnswers, now);
     progress.applyMastery(now);
+    if (level.id == Progress.reviewId) {
+      // 间隔复习：复习关的首次作答更新对应知识点的排程（features §4）。
+      progress.applyReviewRun(run.firstAnswers, now);
+    }
     if (level.id == Progress.remediationId && run.passed) {
       progress.remediation.clear();
       progress.stars.remove(Progress.remediationId);

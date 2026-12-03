@@ -74,11 +74,8 @@ class _UnitMapPageState extends State<UnitMapPage> {
       attempts: progress.attempts,
       mastered: progress.mastered.toSet(),
     );
-    // 间隔复习的排程尚未持久化（WBS 11.x），目前没有到期的据点。
-    final review = planDailyReview(
-      schedules: const <ReviewSchedule>[],
-      today: now,
-    );
+    // 间隔复习排程随单元进度保存（见 Progress.reviews）；到期的知识点进入今日复习。
+    final review = planDailyReview(schedules: progress.reviews, today: now);
     final gather = buildDailyGather(
       statuses: statuses,
       reviewPointIds: review.knowledgePointIds,

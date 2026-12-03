@@ -1,6 +1,7 @@
 import 'level_run.dart';
 import 'mastery.dart';
 import 'mastery_rules.dart';
+import 'spaced_review.dart';
 import 'xp.dart';
 import 'unit.dart';
 
@@ -55,6 +56,7 @@ class Progress {
     List<String>? mastered,
     List<DateTime>? acceptanceAttempts,
     List<String>? acceptanceRemediation,
+    List<ReviewSchedule>? reviews,
     this.acceptancePassed = false,
     int? xp,
   }) : xp = xp ?? 0,
@@ -65,7 +67,11 @@ class Progress {
        missed = missed ?? [],
        attempts = attempts ?? [],
        pendingAchievements = pendingAchievements ?? [],
-       mastered = mastered ?? [];
+       mastered = mastered ?? [],
+       reviews = reviews ?? [];
+
+  /// 间隔复习排程，每个知识点至多一条（features §4）。首次达到 2★ 时登记，复习关结算时更新。
+  final List<ReviewSchedule> reviews;
 
   /// 关卡 id → 历史最高星级（0 表示未通过）。
   final Map<String, int> stars;
@@ -146,6 +152,35 @@ class Progress {
       mastered.add(m.key);
       pendingAchievements.add(m);
       xp += xpPerMastery;
+      if (m.level == 2 && !_hasReview(m.knowledgePointId)) {
+        reviews.add(
+          ReviewSchedule.afterFirstTwoStar(
+            knowledgePointId: m.knowledgePointId,
+            masteredOn: now,
+          ),
+        );
+      }
+    }
+  }
+
+  bool _hasReview(String knowledgePointId) =>
+      reviews.any((r) => r.knowledgePointId == knowledgePointId);
+
+  /// 复习关结算：按知识点汇总本次首次作答，更新已有排程（≥ 80% 进入下一间隔，否则重置）。
+  /// 没有排程的知识点（尚未 2★）不登记，只在 [applyMastery] 中登记。
+  void applyReviewRun(List<FirstAnswer> answers, DateTime today) {
+    final byKp = <String, (int, int)>{};
+    for (final a in answers) {
+      final kp = a.question.knowledgePointId;
+      if (kp == null) continue;
+      final (correct, total) = byKp[kp] ?? (0, 0);
+      byKp[kp] = (correct + (a.correct ? 1 : 0), total + 1);
+    }
+    for (var i = 0; i < reviews.length; i++) {
+      final s = reviews[i];
+      final result = byKp[s.knowledgePointId];
+      if (result == null) continue;
+      reviews[i] = s.review(correct: result.$1, total: result.$2, today: today);
     }
   }
 
@@ -259,6 +294,7 @@ class Progress {
     'acceptancePassed': acceptancePassed,
     'xp': xp,
     'pendingAchievements': [for (final m in pendingAchievements) m.toJson()],
+    'reviews': [for (final r in reviews) r.toJson()],
   };
 
   factory Progress.fromJson(Map<String, dynamic> json) => Progress(
@@ -283,6 +319,10 @@ class Progress {
     pendingAchievements: [
       for (final m in (json['pendingAchievements'] as List?) ?? const [])
         MasteryAchievement.fromJson(m as Map<String, dynamic>),
+    ],
+    reviews: [
+      for (final r in (json['reviews'] as List?) ?? const [])
+        ReviewSchedule.fromJson(r as Map<String, dynamic>),
     ],
   );
 }
