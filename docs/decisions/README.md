@@ -28,3 +28,4 @@
 - [0035 第一单元排期裁定（2026-12-03）](0035-physics-chemistry-math-unit1-rulings-2026-12-03.md)
 - [0036 真人裁定：所有验收与审核由项目总监执行（2026-12-03）](0036-director-acceptance-rulings-2026-12-03.md)
 - [0037 共通与数据平台设计定稿（2026-12-03）](0037-shared-dataplatform-design-final-2026-12-03.md)
+- [0038 共通待定行裁定（2026-12-03）](0038-shared-pending-rulings-2026-12-03.md)
