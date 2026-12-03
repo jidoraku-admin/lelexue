@@ -1,10 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:lelexue_chemistry/content/chemistry_unit1_content.dart';
+import 'unit1_fixture.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/u1_drop_select/u1_drop_select_page.dart';
 import 'package:shared/core/core.dart';
+
+final _unit1 = loadUnit1Fixture();
 
 void main() {
   test('下落选择题目结构合法：两个固定选项，知识点 k001，1★', () {
@@ -40,8 +42,8 @@ void main() {
   test('下落选择题目 id 唯一，且与 U1 选择题 id 不冲突', () {
     final ids = [
       ...u1DropQuestions,
-      ...u1aQuestions,
-      ...u1bQuestions,
+      ..._unit1.of(unit1SetU1aL1),
+      ..._unit1.of(unit1SetU1bL1),
     ].map((q) => q.id).toList();
     expect(ids.toSet().length, ids.length);
   });

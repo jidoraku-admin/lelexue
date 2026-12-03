@@ -1,11 +1,10 @@
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 import 'config.dart';
 import 'content/chemistry_guide.dart';
-import 'content/chemistry_unit1_content.dart';
-import 'content/chemistry_unit1_level2_content.dart';
-import 'content/chemistry_unit1_level3_content.dart';
+import 'content/unit1_question_loader.dart';
 import 'content/chemistry_unit2_level2_content.dart';
 import 'content/chemistry_unit1_drop_content.dart';
 import 'content/chemistry_unit2_level3_content.dart';
@@ -46,6 +45,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     userId: widget.userId,
     reviewInterval: chemistryReviewInterval,
   );
+
+  // 第一单元题目从数据文件加载（0024）。
+  late final Future<Unit1QuestionSet> _unit1 = loadUnit1Questions(rootBundle);
 
   @override
   Widget build(BuildContext context) {
@@ -97,96 +99,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             child: const Text('E4 木炭、铁丝在氧气中燃烧'),
           ),
           const SizedBox(height: 24),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => QuizPage(
-                  title: 'U1 物理变化与化学变化',
-                  questions: u1aQuestions,
-                  scoring: _scoring,
-                ),
-              ),
-            ),
-            child: const Text('U1 物理变化与化学变化'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => QuizPage(
-                  title: 'U1 仪器与基本操作',
-                  questions: u1bQuestions,
-                  scoring: _scoring,
-                ),
-              ),
-            ),
-            child: const Text('U1 仪器与基本操作'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => QuizPage(
-                  title: 'U1 应用 物理变化与化学变化',
-                  questions: u1aLevel2Questions,
-                  scoring: _scoring,
-                ),
-              ),
-            ),
-            child: const Text('U1 应用 物理变化与化学变化（2★）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => QuizPage(
-                  title: 'U1 应用 仪器与基本操作',
-                  questions: u1bLevel2Questions,
-                  scoring: _scoring,
-                ),
-              ),
-            ),
-            child: const Text('U1 应用 仪器与基本操作（2★）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => QuizPage(
-                  title: 'U1 迁移 物理变化与化学变化',
-                  questions: u1aLevel3Questions,
-                  scoring: _scoring,
-                ),
-              ),
-            ),
-            child: const Text('U1 迁移 物理变化与化学变化（3★）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => QuizPage(
-                  title: 'U1 迁移 仪器与基本操作',
-                  questions: u1bLevel3Questions,
-                  scoring: _scoring,
-                  safetyNotice: '加热试管时，液体不超过试管容积的三分之一，并注意加热安全。',
-                ),
-              ),
-            ),
-            child: const Text('U1 迁移 仪器与基本操作（3★）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => U1DropSelectPage(
-                  scoring: _scoring,
-                  questions: u1DropQuestions,
-                ),
-              ),
-            ),
-            child: const Text('U1 下落选择 物理变化与化学变化'),
-          ),
+          _Unit1Section(future: _unit1, scoring: _scoring),
           const SizedBox(height: 24),
           for (final item in _unit2Level2Entries)
             Padding(
@@ -300,3 +213,126 @@ const List<_Unit2Entry> _unit2Level2Entries = [
     safetyNotice: '铁丝燃烧时瓶底放少量水或细沙，不直视强光。',
   ),
 ];
+
+/// 第一单元按钮区。题目异步加载：加载中显示等待，失败时显示提示，不影响其他入口。
+class _Unit1Section extends StatelessWidget {
+  const _Unit1Section({required this.future, required this.scoring});
+
+  final Future<Unit1QuestionSet> future;
+  final ChemistryScoring scoring;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Unit1QuestionSet>(
+      future: future,
+      builder: (context, snap) {
+        final unit1 = snap.data;
+        if (unit1 == null) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Center(
+              child: snap.hasError
+                  ? const Text('第一单元题目加载失败，请稍后重试')
+                  : const CircularProgressIndicator(),
+            ),
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ElevatedButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => QuizPage(
+                    title: 'U1 物理变化与化学变化',
+                    questions: unit1.of(unit1SetU1aL1),
+                    scoring: scoring,
+                  ),
+                ),
+              ),
+              child: const Text('U1 物理变化与化学变化'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => QuizPage(
+                    title: 'U1 仪器与基本操作',
+                    questions: unit1.of(unit1SetU1bL1),
+                    scoring: scoring,
+                  ),
+                ),
+              ),
+              child: const Text('U1 仪器与基本操作'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => QuizPage(
+                    title: 'U1 应用 物理变化与化学变化',
+                    questions: unit1.of(unit1SetU1aL2),
+                    scoring: scoring,
+                  ),
+                ),
+              ),
+              child: const Text('U1 应用 物理变化与化学变化（2★）'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => QuizPage(
+                    title: 'U1 应用 仪器与基本操作',
+                    questions: unit1.of(unit1SetU1bL2),
+                    scoring: scoring,
+                  ),
+                ),
+              ),
+              child: const Text('U1 应用 仪器与基本操作（2★）'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => QuizPage(
+                    title: 'U1 迁移 物理变化与化学变化',
+                    questions: unit1.of(unit1SetU1aL3),
+                    scoring: scoring,
+                  ),
+                ),
+              ),
+              child: const Text('U1 迁移 物理变化与化学变化（3★）'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => QuizPage(
+                    title: 'U1 迁移 仪器与基本操作',
+                    questions: unit1.of(unit1SetU1bL3),
+                    scoring: scoring,
+                    safetyNotice: '加热试管时，液体不超过试管容积的三分之一，并注意加热安全。',
+                  ),
+                ),
+              ),
+              child: const Text('U1 迁移 仪器与基本操作（3★）'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => U1DropSelectPage(
+                    scoring: scoring,
+                    questions: u1DropQuestions,
+                  ),
+                ),
+              ),
+              child: const Text('U1 下落选择 物理变化与化学变化'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
