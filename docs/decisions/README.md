@@ -26,3 +26,4 @@
 - [0033 共通 WBS 依赖日期与归属裁定（2026-12-03）](0033-shared-wbs-rulings-2026-12-03.md)
 - [0034 物理第一章与学科排期裁定（2026-12-03）](0034-subject-schedule-rulings-2026-12-03.md)
 - [0035 第一单元排期裁定（2026-12-03）](0035-physics-chemistry-math-unit1-rulings-2026-12-03.md)
+- [0036 真人裁定：所有验收与审核由项目总监执行（2026-12-03）](0036-director-acceptance-rulings-2026-12-03.md)
