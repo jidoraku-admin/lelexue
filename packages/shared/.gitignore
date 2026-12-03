@@ -1,0 +1,3 @@
+# Flutter/Dart 生成物，不入库
+.dart_tool/
+build/
