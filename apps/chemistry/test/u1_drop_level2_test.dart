@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_drop_level2_content.dart';
-import 'package:lelexue_chemistry/content/chemistry_unit1_content.dart';
+import 'package:lelexue_chemistry/content/unit1_question_loader.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 
 void main() {
@@ -37,11 +37,11 @@ void main() {
   });
 
   test('下落选择 2★ 题目 id 与其他 U1 题目均不重复', () {
+    final unit1 = parseUnit1Questions(File(unit1QuestionsAssetPath).readAsStringSync());
     final ids = [
       ...u1DropQuestions,
       ...questions,
-      ...u1aQuestions,
-      ...u1bQuestions,
+      for (final set in unit1.sets.values) ...set,
     ].map((q) => q.id).toList();
     expect(ids.toSet().length, ids.length);
   });
