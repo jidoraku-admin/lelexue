@@ -10,7 +10,7 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
-ChineseUnit1Data loadData() => ChineseUnit1Data.fromJson(
+ChineseUnitData loadData() => ChineseUnitData.fromJson(
       jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
           as Map<String, dynamic>,
     );
@@ -18,7 +18,7 @@ ChineseUnit1Data loadData() => ChineseUnit1Data.fromJson(
 void main() {
   group('配对界面', () {
     late List<GameAnswer> answers;
-    late ChineseUnit1Data data;
+    late ChineseUnitData data;
 
     Future<void> pump(WidgetTester tester) async {
       answers = [];
@@ -83,7 +83,7 @@ void main() {
 
   group('hub 入口', () {
     Future<List<int>> pumpEntry(WidgetTester tester,
-        {Future<ChineseUnit1Data> Function()? loader}) async {
+        {Future<ChineseUnitData> Function()? loader}) async {
       final exits = <int>[];
       await tester.pumpWidget(MaterialApp(
         home: Builder(

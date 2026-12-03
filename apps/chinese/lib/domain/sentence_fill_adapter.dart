@@ -11,14 +11,14 @@ import 'sentence_fill_session.dart';
 
 /// 句中选词填空的完整配置。
 SentenceFillConfig buildSentenceFillConfig(
-  ChineseUnit1Data data,
+  ChineseUnitData data,
   AnswerReporter onAnswer,
 ) =>
     _configFrom(data.sentenceFills, onAnswer);
 
 /// 举一反三（§6B 第 3 步）的变体选词题配置。与句中选词填空共用会话与界面。
 SentenceFillConfig buildTransferConfig(
-  ChineseUnit1Data data,
+  ChineseUnitData data,
   AnswerReporter onAnswer,
 ) =>
     _configFrom(data.transferFills, onAnswer);
