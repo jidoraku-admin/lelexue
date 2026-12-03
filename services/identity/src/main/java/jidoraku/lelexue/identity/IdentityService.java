@@ -100,6 +100,43 @@ public final class IdentityService {
         }
     }
 
+    private static final java.util.Set<String> STAGES = java.util.Set.of("primary", "junior", "senior");
+
+    /** 设置学生学段（primary、junior、senior）；传 null 表示清除。只能用于学生账号。 */
+    public void setStage(String studentId, String stage) {
+        if (stage != null && !STAGES.contains(stage)) {
+            throw new IdentityException("stage must be primary, junior or senior");
+        }
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "UPDATE identity_account SET stage = ? WHERE user_id = ? AND kind = 'STUDENT'")) {
+            ps.setString(1, stage);
+            ps.setString(2, studentId);
+            if (ps.executeUpdate() == 0) {
+                throw new IdentityException("student not found");
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("set stage failed: " + e.getMessage());
+        }
+    }
+
+    /** 读取学生学段；未设置返回 null。 */
+    public String getStage(String studentId) {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT stage FROM identity_account WHERE user_id = ? AND kind = 'STUDENT'")) {
+            ps.setString(1, studentId);
+            try (java.sql.ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new IdentityException("student not found");
+                }
+                return rs.getString(1);
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("get stage failed: " + e.getMessage());
+        }
+    }
+
     /** 已占用的席位数。 */
     public int seatsUsed(String parentId) {
         try (Connection c = dataSource.getConnection()) {
