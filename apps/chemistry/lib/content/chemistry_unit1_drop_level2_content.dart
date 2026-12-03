@@ -1,65 +1,63 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show AssetBundle;
+
 import 'chemistry_unit1_drop_content.dart';
 import 'question.dart';
 
-/// 第一单元「下落选择」2★ 应用题（学科内玩法，对应 k001 物理变化与化学变化）。
+/// 第一单元「下落选择」2★ 应用题的数据加载（学科内玩法，对应 k001 物理变化与化学变化）。
 ///
-/// 设计依据：docs/product/chemistry.md 第 4.0 节「2★、3★ 留待后续切片」与第 2 节掌握门槛（2★ 应用：正确率 ≥80% 且不少于 5 题）。
-/// 与 1★ 识别题使用同一知识点，情境换成生活与实验中的应用。原创题干，不复制教材文字。
-/// 选项与 1★ 下落选择一致（[u1DropOptions]），玩法仍留在化学学科内。
+/// 题目数据位于 assets/data/unit1_drop_level2.json（决定 0024：题目与内容一律数据化，不写成 Dart 常量）。
+/// 玩法代码（页面与计分）留在 lib/slices/u1_drop_select/。原创题干与解释，不复制教材文字。
 /// 草稿：题目上线前需真人审核（#23 审核第 5 条）。
-final List<Question> u1DropLevel2Questions = [
-  Question(
-    id: 'u1drop-l2-q1',
-    knowledgePointId: 'chemistry.g9.v1.u01.k001',
-    level: 2,
-    prompt: '蜡烛燃烧时，把干冷的烧杯罩在火焰上方，烧杯内壁出现水雾。这一变化属于？',
-    options: u1DropOptions,
-    answerIndex: u1DropChemicalIndex,
-    explanation: '蜡烛燃烧生成了新物质水，水蒸气遇冷凝结成水雾，因此属于化学变化。',
-  ),
-  Question(
-    id: 'u1drop-l2-q2',
-    knowledgePointId: 'chemistry.g9.v1.u01.k001',
-    level: 2,
-    prompt: '往水里加入食盐，搅拌后食盐消失，水变咸了。这一变化属于？',
-    options: u1DropOptions,
-    answerIndex: u1DropPhysicalIndex,
-    explanation: '食盐只是分散在水中，形成溶液，没有新物质生成，属于物理变化。',
-  ),
-  Question(
-    id: 'u1drop-l2-q3',
-    knowledgePointId: 'chemistry.g9.v1.u01.k001',
-    level: 2,
-    prompt: '牛奶放在常温下几天后变酸，并产生了新的气味。这一变化属于？',
-    options: u1DropOptions,
-    answerIndex: u1DropChemicalIndex,
-    explanation: '微生物作用使牛奶中的成分发生变化，生成了新物质，属于化学变化。',
-  ),
-  Question(
-    id: 'u1drop-l2-q4',
-    knowledgePointId: 'chemistry.g9.v1.u01.k001',
-    level: 2,
-    prompt: '工业上利用液态空气中各成分沸点不同，逐步升温分离出氧气。这一变化属于？',
-    options: u1DropOptions,
-    answerIndex: u1DropPhysicalIndex,
-    explanation: '分离过程只是各成分的状态与位置改变，没有新物质生成，属于物理变化。',
-  ),
-  Question(
-    id: 'u1drop-l2-q5',
-    knowledgePointId: 'chemistry.g9.v1.u01.k001',
-    level: 2,
-    prompt: '面团放置一段时间后，体积变大，并产生了酸味。这一变化属于？',
-    options: u1DropOptions,
-    answerIndex: u1DropChemicalIndex,
-    explanation: '发酵过程中产生了新物质，所以是化学变化；体积变大是结果之一，不是判断依据。',
-  ),
-  Question(
-    id: 'u1drop-l2-q6',
-    knowledgePointId: 'chemistry.g9.v1.u01.k001',
-    level: 2,
-    prompt: '用拉丝机把一根铜丝拉长变细，铜的成分没有变化。这一变化属于？',
-    options: u1DropOptions,
-    answerIndex: u1DropPhysicalIndex,
-    explanation: '只是形状改变，铜仍是铜，没有新物质生成，属于物理变化。',
-  ),
-];
+const String u1DropLevel2AssetPath = 'assets/data/unit1_drop_level2.json';
+
+/// 解析 unit1_drop_level2.json 的文本内容。格式不合法时抛出 FormatException。
+List<Question> parseU1DropLevel2(String raw) {
+  final root = jsonDecode(raw);
+  if (root is! Map<String, dynamic>) {
+    throw const FormatException('根节点必须是对象');
+  }
+  final kp = root['knowledgePointId'];
+  if (kp is! String || kp.isEmpty) {
+    throw const FormatException('缺少 knowledgePointId');
+  }
+  final level = root['level'];
+  if (level is! int) {
+    throw const FormatException('缺少 level');
+  }
+  final items = root['questions'];
+  if (items is! List || items.isEmpty) {
+    throw const FormatException('questions 必须是非空数组');
+  }
+  final out = <Question>[];
+  for (final item in items) {
+    final m = item as Map<String, dynamic>;
+    final answer = m['answer'];
+    final int answerIndex;
+    if (answer == 'chemical') {
+      answerIndex = u1DropChemicalIndex;
+    } else if (answer == 'physical') {
+      answerIndex = u1DropPhysicalIndex;
+    } else {
+      throw FormatException('answer 必须是 chemical 或 physical：$answer');
+    }
+    out.add(
+      Question(
+        id: m['id'] as String,
+        knowledgePointId: kp,
+        level: level,
+        prompt: m['prompt'] as String,
+        options: u1DropOptions,
+        answerIndex: answerIndex,
+        explanation: m['explanation'] as String,
+      ),
+    );
+  }
+  return out;
+}
+
+/// 从资源包加载第一单元下落选择 2★ 题目。
+Future<List<Question>> loadU1DropLevel2(AssetBundle bundle) async {
+  return parseU1DropLevel2(await bundle.loadString(u1DropLevel2AssetPath));
+}

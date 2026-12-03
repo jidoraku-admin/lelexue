@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
@@ -194,15 +195,19 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           ),
           const SizedBox(height: 12),
           ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => U1DropSelectPage(
-                  scoring: _scoring,
-                  questions: u1DropLevel2Questions,
-                  title: 'U1 下落选择 应用 物理变化与化学变化',
+            onPressed: () async {
+              final questions = await loadU1DropLevel2(rootBundle);
+              if (!context.mounted) return;
+              await Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => U1DropSelectPage(
+                    scoring: _scoring,
+                    questions: questions,
+                    title: 'U1 下落选择 应用 物理变化与化学变化',
+                  ),
                 ),
-              ),
-            ),
+              );
+            },
             child: const Text('U1 下落选择 应用 物理变化与化学变化（2★）'),
           ),
           const SizedBox(height: 12),
