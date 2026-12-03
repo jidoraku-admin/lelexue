@@ -9,7 +9,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Locale;
-import java.util.regex.Pattern;
 
 /**
  * 共享身份服务（持久化草稿，#23 P2）。
@@ -22,8 +21,6 @@ import java.util.regex.Pattern;
  */
 @Service
 public final class IdentityService {
-
-    private static final Pattern LOGIN_NAME = Pattern.compile("^[a-z0-9]{4,16}$");
 
     /** 登录成功的结果。会话令牌由会话服务提供（S-31），本类不签发。 */
     public record LoginResult(String userId, AccountKind kind) {}
@@ -199,10 +196,24 @@ public final class IdentityService {
         }
     }
 
-    /** 由母账号创建学生账号，占用一个席位。 */
+    /**
+     * 由母账号创建学生账号，占用一个席位。登录名全局唯一（0028 第 3 条）。
+     * 未设置口令的学生不能登录，须由母账号调用 {@link #resetStudentPassword} 设置。
+     */
     public void createStudent(String parentId, String studentId, String loginName) {
-        if (!LOGIN_NAME.matcher(loginName).matches()) {
+        createStudent(parentId, studentId, loginName, null);
+    }
+
+    /**
+     * 由母账号创建学生账号并设置初始口令（identity.md §8.1，口令由家长设置）。
+     * password 为 null 时只建账号，不能登录，直到母账号设置口令。
+     */
+    public void createStudent(String parentId, String studentId, String loginName, String password) {
+        if (!CredentialRules.isStudentLoginName(loginName)) {
             throw new IdentityException("login name must be 4-16 lowercase letters or digits");
+        }
+        if (password != null && !CredentialRules.isValidStudentPassword(password, loginName)) {
+            throw new IdentityException("password must be 6-32 characters and differ from the login name");
         }
         try (Connection c = dataSource.getConnection()) {
             c.setAutoCommit(false);
@@ -217,16 +228,70 @@ public final class IdentityService {
                     throw new IdentityException("no seat left for this account");
                 }
                 insertAccount(c, studentId, AccountKind.STUDENT, loginName, parentId, null);
+                if (password != null) {
+                    updatePasswordHash(c, studentId, hasher.hash(password));
+                }
                 c.commit();
             } catch (IdentityException e) {
                 c.rollback();
                 throw e;
             } catch (SQLException e) {
                 c.rollback();
+                if ("23000".equals(e.getSQLState())) {
+                    throw new IdentityException("login name already in use");
+                }
                 throw new IdentityException("create student failed: " + e.getMessage());
             }
         } catch (SQLException e) {
             throw new IdentityException("connection failed: " + e.getMessage());
+        }
+    }
+
+    /**
+     * 母账号为所属学生设置或重置口令（identity.md §8.2 resetStudentPassword）。
+     *
+     * 只能由所属母账号发起：学生账号不能自行修改口令（§8.4 第 1 条）。
+     * 调用方须先由会话服务确认 parentId 为当前母账号会话（S-31），本方法只校验归属关系。
+     * 重置不计入登录失败次数，也不解除已有的登录锁定。
+     */
+    public void resetStudentPassword(String parentId, String studentId, String newPassword) {
+        String loginName = studentLoginNameOf(parentId, studentId);
+        if (!CredentialRules.isValidStudentPassword(newPassword, loginName)) {
+            throw new IdentityException("password must be 6-32 characters and differ from the login name");
+        }
+        try (Connection c = dataSource.getConnection()) {
+            updatePasswordHash(c, studentId, hasher.hash(newPassword));
+        } catch (SQLException e) {
+            throw new IdentityException("reset student password failed: " + e.getMessage());
+        }
+    }
+
+    /** 返回学生的登录名；学生不属于该母账号时抛出。 */
+    private String studentLoginNameOf(String parentId, String studentId) {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT login_name FROM identity_account WHERE user_id = ? AND parent_id = ? AND kind = 'STUDENT'")) {
+            ps.setString(1, studentId);
+            ps.setString(2, parentId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new IdentityException("student does not belong to this parent");
+                }
+                return rs.getString(1);
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("student lookup failed: " + e.getMessage());
+        }
+    }
+
+    private static void updatePasswordHash(Connection c, String studentId, String passwordHash) throws SQLException {
+        try (PreparedStatement ps = c.prepareStatement(
+                "UPDATE identity_account SET password_hash = ? WHERE user_id = ? AND kind = 'STUDENT'")) {
+            ps.setString(1, passwordHash);
+            ps.setString(2, studentId);
+            if (ps.executeUpdate() == 0) {
+                throw new IdentityException("student not found");
+            }
         }
     }
 
