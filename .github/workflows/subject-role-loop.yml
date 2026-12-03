@@ -30,7 +30,7 @@ permissions:
   id-token: write
 
 env:
-  DAILY_LIMIT: "60"
+  DAILY_LIMIT: "100"
   MODEL: "claude-sonnet-5-5"
 
 jobs:
@@ -72,10 +72,10 @@ jobs:
             MODE=work; REF=main
           elif [ "$ACTION" = "closed" ]; then
             if [ "$MERGED" != "true" ]; then echo "mode=none" >> "$GITHUB_OUTPUT"; exit 0; fi
-            KEY=$(jq -r --arg ref "$HEAD_REF" '.subjects[] | select(.enabled and ($ref | startswith(.branch_prefix))) | .key' "$REG" | head -1)
+            KEY=$(jq -r --arg ref "$HEAD_REF" '.subjects[] | select(.enabled and (.branch_prefix as $p | $ref | startswith($p))) | .key' "$REG" | head -1)
             MODE=work; REF=main
           else
-            KEY=$(jq -r --arg ref "$HEAD_REF" '.subjects[] | select(.enabled and ($ref | startswith(.branch_prefix))) | .key' "$REG" | head -1)
+            KEY=$(jq -r --arg ref "$HEAD_REF" '.subjects[] | select(.enabled and (.branch_prefix as $p | $ref | startswith($p))) | .key' "$REG" | head -1)
             MODE=review; REF="$HEAD_REF"
           fi
           ROW=$(jq -c --arg k "$KEY" '.subjects[] | select(.key == $k and .enabled)' "$REG" || true)
