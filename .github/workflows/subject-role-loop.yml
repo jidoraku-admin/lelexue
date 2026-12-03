@@ -31,7 +31,7 @@ permissions:
 
 env:
   DAILY_LIMIT: "60"
-  MODEL: "claude-haiku-5-5"
+  MODEL: "claude-sonnet-5-5"
 
 jobs:
   resolve:
