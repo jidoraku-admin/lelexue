@@ -2,11 +2,14 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_english/domain/knowledge_points.dart';
 import 'package:lelexue_english/domain/knowledge_status.dart';
 import 'package:lelexue_english/domain/progress.dart';
 
+import 'support/unit_files.dart';
+
 void main() {
+  final unit1KnowledgePoints = loadUnitFile('unit1.json').knowledgePoints;
+
   test('知识点清单与 docs/data 的知识点文件一致', () {
     final json = jsonDecode(
       File('../../docs/data/english-g3a-knowledge-points.json')
