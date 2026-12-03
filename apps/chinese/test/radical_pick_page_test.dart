@@ -9,7 +9,7 @@ import 'package:lelexue_chinese/domain/radical_pick_adapter.dart';
 import 'package:lelexue_chinese/ui/radical_pick_page.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
-ChineseUnit1Data loadData() => ChineseUnit1Data.fromJson(
+ChineseUnitData loadData() => ChineseUnitData.fromJson(
       jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
           as Map<String, dynamic>,
     );
