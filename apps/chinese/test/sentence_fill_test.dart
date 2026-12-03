@@ -13,7 +13,7 @@ Map<String, dynamic> loadRaw() =>
     jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
         as Map<String, dynamic>;
 
-ChineseUnit1Data loadData() => ChineseUnit1Data.fromJson(loadRaw());
+ChineseUnitData loadData() => ChineseUnitData.fromJson(loadRaw());
 
 void main() {
   group('适配层 buildSentenceFillConfig', () {
@@ -50,7 +50,7 @@ void main() {
 
     test('缺少 stepSentenceFill 时为空列表，不影响其他字段', () {
       final raw = loadRaw()..remove('stepSentenceFill');
-      final data = ChineseUnit1Data.fromJson(raw);
+      final data = ChineseUnitData.fromJson(raw);
       expect(data.sentenceFills, isEmpty);
       expect(data.matchPairs, isNotEmpty);
     });
@@ -59,7 +59,7 @@ void main() {
       final raw = loadRaw();
       final qs = (raw['stepSentenceFill'] as Map<String, dynamic>)['questions'] as List;
       (qs.first as Map<String, dynamic>)['answerIndex'] = 9;
-      expect(() => ChineseUnit1Data.fromJson(raw), throwsFormatException);
+      expect(() => ChineseUnitData.fromJson(raw), throwsFormatException);
     });
   });
 

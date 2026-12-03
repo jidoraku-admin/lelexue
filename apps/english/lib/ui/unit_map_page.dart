@@ -2,7 +2,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/acceptance_gate.dart';
-import '../domain/knowledge_points.dart';
 import '../domain/knowledge_status.dart';
 import '../domain/progress.dart';
 import '../domain/xp.dart';
@@ -67,7 +66,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
 
   void _showKnowledge(BuildContext context, Unit unit, Progress progress) {
     final statuses = knowledgeStatus(
-      points: knowledgePointsFor(unit.code),
+      points: unit.knowledgePoints,
       attempts: progress.attempts,
       mastered: progress.mastered.toSet(),
     );
@@ -116,14 +115,11 @@ class _UnitMapPageState extends State<UnitMapPage> {
   }
 
   /// 单元验收入口（features §3「解锁条件」）：单元内知识点全部 2★ 才可挑战。
-  /// 知识点口径与学情面板一致，取本单元的知识点清单（见 knowledgePointsFor）。
+  /// 知识点口径与学情面板一致，取本单元数据文件中的知识点清单。
   Widget _acceptanceEntry(Unit unit, Progress progress) {
     final mastered = progress.mastered.toSet();
-    final points = knowledgePointsFor(unit.code);
-    final unlocked = acceptanceUnlocked(
-      unitPoints: points,
-      mastered: mastered,
-    );
+    final points = unit.knowledgePoints;
+    final unlocked = acceptanceUnlocked(unitPoints: points, mastered: mastered);
     final remaining = pointsBelowTwoStars(
       unitPoints: points,
       mastered: mastered,
@@ -179,7 +175,8 @@ class _UnitMapPageState extends State<UnitMapPage> {
               tooltip: '知识点学情',
               icon: const Icon(Icons.insights),
               onPressed: s.hasData
-                  ? () => _showKnowledge(context, s.data!.unit, s.data!.progress)
+                  ? () =>
+                        _showKnowledge(context, s.data!.unit, s.data!.progress)
                   : null,
             ),
           ),
@@ -295,7 +292,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
                       : null,
                 ),
               // 单元验收位于全部关卡之后。
-              if (knowledgePointsFor(unit.code).isNotEmpty) ...[
+              if (unit.knowledgePoints.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 _acceptanceEntry(unit, progress),
               ],

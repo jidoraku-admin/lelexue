@@ -17,6 +17,7 @@ Unit unitWith(List<Question> questions) => Unit(
   scenario: '',
   characters: const [],
   words: const [],
+  knowledgePoints: const [],
   levels: [
     Level(
       id: 'l1',

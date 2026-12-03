@@ -1,0 +1,54 @@
+{
+  "说明": "各科进入事件循环的登记表。enabled 为 false 的科目，循环完全跳过。开通一个科目 = 把它的 enabled 改为 true，经 PR 合并。科目 issue 带 lanes-approved 标签后才开工（启动开关）。branch_prefix 决定哪些分支归这个科目。",
+  "subjects": [
+    {
+      "key": "shared",
+      "label": "共通",
+      "issue": 23,
+      "branch_prefix": "feat/shared-",
+      "enabled": true
+    },
+    {
+      "key": "data-platform",
+      "label": "数据平台",
+      "issue": 92,
+      "branch_prefix": "feat/data-",
+      "enabled": true
+    },
+    {
+      "key": "english",
+      "label": "英语",
+      "issue": 2,
+      "branch_prefix": "feat/english-",
+      "enabled": true
+    },
+    {
+      "key": "math",
+      "label": "数学",
+      "issue": 3,
+      "branch_prefix": "feat/math-",
+      "enabled": true
+    },
+    {
+      "key": "chinese",
+      "label": "语文",
+      "issue": 4,
+      "branch_prefix": "feat/chinese-",
+      "enabled": true
+    },
+    {
+      "key": "physics",
+      "label": "物理",
+      "issue": 5,
+      "branch_prefix": "feat/physics-",
+      "enabled": true
+    },
+    {
+      "key": "chemistry",
+      "label": "化学",
+      "issue": 6,
+      "branch_prefix": "feat/chemistry-",
+      "enabled": true
+    }
+  ]
+}
