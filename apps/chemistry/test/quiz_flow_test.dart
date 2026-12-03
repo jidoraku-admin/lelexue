@@ -10,7 +10,7 @@ void main() {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(MaterialApp(home: E1Page(scoring: scoring)));
 
-    // 题目数不足 5 题时不会达到门槛，这里只验证流程与计分不报错。
+    // E1 每个知识点 6 题（第二单元 1★ 门槛至少 5 题），全部答对应产生一条 1★ 草稿。
     for (final q in e1Questions) {
       expect(find.text(q.prompt), findsOneWidget);
       await tester.tap(find.text(q.options[q.answerIndex]));
@@ -20,7 +20,10 @@ void main() {
     }
 
     expect(find.textContaining('本轮答对 ${e1Questions.length} / ${e1Questions.length}'), findsOneWidget);
-    expect(scoring.drainPendingMastery(), isEmpty);
+    final drafts = scoring.drainPendingMastery();
+    expect(drafts.length, 1);
+    expect(drafts.single.knowledgePointId, 'chemistry.g9.v1.u02.k001');
+    expect(drafts.single.level, 1);
   });
 
   testWidgets('E1 选错后显示正确答案与原理解释，选项不可再选', (tester) async {
