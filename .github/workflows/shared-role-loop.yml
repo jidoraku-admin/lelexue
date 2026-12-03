@@ -1,0 +1,92 @@
+name: 共通事件循环（试点）
+
+# 试点范围：仅共通（#23）。事件驱动，不使用定时任务。
+# 触发：共通分支（feat/shared-*）的 PR 被合并；或手动 workflow_dispatch。
+# 启用开关：仓库变量 SHARED_LOOP_ENABLED 必须为 "true"，且仓库 Secrets 中存在 ANTHROPIC_API_KEY。
+# 两者任一缺失，本 workflow 直接跳过，不会运行模型。
+
+on:
+  pull_request:
+    types: [closed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: shared-role-loop
+  cancel-in-progress: false
+
+env:
+  ISSUE: "23"
+  MAX_ROUNDS: "3"
+  MODEL: "claude-sonnet-5-5"
+
+jobs:
+  shared-loop:
+    if: >-
+      vars.SHARED_LOOP_ENABLED == 'true' &&
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event.pull_request.merged == true &&
+         startsWith(github.event.pull_request.head.ref, 'feat/shared-')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: 检出 main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: 守门（大事、中事停止；轮数上限）
+        id: guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh label create needs-human --color D93F0B --force >/dev/null 2>&1 || true
+          gh label create needs-decision --color D93F0B --force >/dev/null 2>&1 || true
+          LABELS=$(gh issue view "$ISSUE" --json labels --jq '.labels[].name')
+          if echo "$LABELS" | grep -qxE 'needs-human|needs-decision'; then
+            echo "#$ISSUE 带有 needs-human 或 needs-decision，停止自动循环。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          ROUND=$(echo "$LABELS" | grep -oE '^loop-round:[0-9]+$' | head -1 | cut -d: -f2 || true)
+          ROUND=${ROUND:-0}
+          if [ "$ROUND" -ge "$MAX_ROUNDS" ]; then
+            echo "已达到循环上限（$MAX_ROUNDS 次），停止。总监确认后删除 loop-round 标签可重新计数。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          NEXT=$((ROUND + 1))
+          gh label create "loop-round:$NEXT" --color BFDADC --force >/dev/null 2>&1 || true
+          if [ "$ROUND" -gt 0 ]; then
+            gh issue edit "$ISSUE" --remove-label "loop-round:$ROUND" >/dev/null || true
+          fi
+          gh issue edit "$ISSUE" --add-label "loop-round:$NEXT" >/dev/null
+          echo "本次为第 $NEXT 轮。"
+          echo "stop=false" >> "$GITHUB_OUTPUT"
+
+      - name: 唤起共通对话（一步后退出）
+        if: steps.guard.outputs.stop == 'false' && vars.SHARED_LOOP_ENABLED == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: --model ${{ env.MODEL }}
+          prompt: |
+            你是乐乐学项目的「共通对话」（能力角色），负责 #23，签名为【能力｜共通｜#23】。
+            这是无人值守运行，没有人在线回答问题，不要提问。
+
+            1. 先读取 CLAUDE.md、docs/ownership.md、docs/planning/wbs-shared.md，以及 #23 的最新内容与评论（gh issue view 23 --comments）。
+            2. 找出 #23 中当前可推进的一步，依据阶段标签与 WBS 的依赖关系。只做一步。
+               如果没有属于共通的待办，直接退出，不发任何评论。
+            3. 只修改 packages/shared、docs/architecture/shared、apps/hub 下的文件，不改其他目录。
+            4. 不直接向 main 推送。基于最新 main 切出 feat/shared-<简述>-23 分支，提交后用 gh pr create 开 PR。
+               PR 描述写明依据、改动内容，并附上 analyze/test 的完整输出。
+            5. 不创建新的泳道、定时任务或 agent；不修改 WBS 的依赖与排期，不改阶段标签。
+            6. 大事（学段范围、未成年人功能、付费、AI 内容策略）：给 #23 加 needs-human 标签，留言列出问题与建议，然后停止。
+            7. 中事，或本地构建/测试连续失败 3 次：给 #23 加 needs-decision 标签，附错误日志，然后停止。
+            8. 完成后在 #23 留一句结论，首行签名【能力｜共通｜#23】。
