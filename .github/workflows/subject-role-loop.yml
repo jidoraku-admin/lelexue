@@ -18,12 +18,8 @@ on:
   workflow_dispatch:
     inputs:
       subject:
-        description: 科目 key（已停用：仅用于收尾，必须同时提供 pr）
-        required: false
-        type: string
-      pr:
-        description: 仅收尾：要审核或收尾的 PR 号（必须在允许名单内）
-        required: false
+        description: 科目 key，如 shared、english
+        required: true
         type: string
 
 permissions:
@@ -48,7 +44,6 @@ jobs:
       label: ${{ steps.pick.outputs.label }}
       issue: ${{ steps.pick.outputs.issue }}
       ref: ${{ steps.pick.outputs.ref }}
-      pr: ${{ steps.pick.outputs.pr }}
     steps:
       - name: 检出 main（读取登记表）
         uses: actions/checkout@v4
@@ -60,27 +55,29 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           ACTION: ${{ github.event.action }}
-          PR_NUM: ${{ github.event.pull_request.number }}
-          INPUT_PR: ${{ inputs.pr }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MERGED: ${{ github.event.pull_request.merged }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          INPUT_SUBJECT: ${{ inputs.subject }}
+          LABEL_NAME: ${{ github.event.label.name }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
         run: |
           set -euo pipefail
           REG=docs/automation/subjects.json
-          # 收尾期间：只允许对名单内的进行中 PR 做审核或收尾，不再启动任何新工作。
-          ALLOW=" 286 290 296 298 303 304 327 289 434 392 302 460 415 428 378 453 419 259 "
           if [ "$EVENT" = "workflow_dispatch" ]; then
-            PRN="$INPUT_PR"
-          elif [ "$EVENT" = "pull_request" ] && [ "$ACTION" != "closed" ]; then
-            PRN="$PR_NUM"
+            KEY="$INPUT_SUBJECT"; MODE=work; REF=main
+          elif [ "$EVENT" = "issues" ]; then
+            # 启动：科目 issue 被加上 lanes-approved 标签，即开工
+            if [ "$LABEL_NAME" != "lanes-approved" ]; then echo "mode=none" >> "$GITHUB_OUTPUT"; exit 0; fi
+            KEY=$(jq -r --argjson n "$ISSUE_NUM" '.subjects[] | select(.enabled and .issue == $n) | .key' "$REG" | head -1)
+            MODE=work; REF=main
+          elif [ "$ACTION" = "closed" ]; then
+            if [ "$MERGED" != "true" ]; then echo "mode=none" >> "$GITHUB_OUTPUT"; exit 0; fi
+            KEY=$(jq -r --arg ref "$HEAD_REF" '.subjects[] | select(.enabled and (.branch_prefix as $p | $ref | startswith($p))) | .key' "$REG" | head -1)
+            MODE=work; REF=main
           else
-            echo "收尾期间不启动新工作，跳过（事件：$EVENT/$ACTION）。"; echo "mode=none" >> "$GITHUB_OUTPUT"; exit 0
+            KEY=$(jq -r --arg ref "$HEAD_REF" '.subjects[] | select(.enabled and (.branch_prefix as $p | $ref | startswith($p))) | .key' "$REG" | head -1)
+            MODE=review; REF="$HEAD_REF"
           fi
-          if [ -z "$PRN" ] || ! echo "$ALLOW" | grep -q " $PRN "; then
-            echo "PR #${PRN:-无} 不在收尾名单内，跳过。"; echo "mode=none" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          HEAD_REF=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PRN" -q .head.ref)
-          KEY=$(jq -r --arg ref "$HEAD_REF" '.subjects[] | select(.enabled and (.branch_prefix as $p | $ref | startswith($p))) | .key' "$REG" | head -1)
-          MODE=review; REF="$HEAD_REF"
           ROW=$(jq -c --arg k "$KEY" '.subjects[] | select(.key == $k and .enabled)' "$REG" || true)
           if [ -z "$ROW" ]; then
             echo "分支或科目未开通（${KEY:-无匹配}），跳过。"
@@ -92,7 +89,6 @@ jobs:
             echo "label=$(echo "$ROW" | jq -r .label)"
             echo "issue=$(echo "$ROW" | jq -r .issue)"
             echo "ref=$REF"
-            echo "pr=$PRN"
           } >> "$GITHUB_OUTPUT"
 
   loop:
@@ -119,15 +115,13 @@ jobs:
         run: |
           set -euo pipefail
           LABELS=$(gh issue view "$ISSUE" --json labels --jq '.labels[].name')
-          if [ "${{ needs.resolve.outputs.mode }}" != "review" ]; then
-            if ! echo "$LABELS" | grep -qx 'lanes-approved'; then
-              echo "#$ISSUE 没有 lanes-approved 标签，尚未启动，退出。"
-              echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
-            fi
-            if echo "$LABELS" | grep -qx 'needs-decision'; then
-              echo "#$ISSUE 带有 needs-decision，停止。"
-              echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
-            fi
+          if ! echo "$LABELS" | grep -qx 'lanes-approved'; then
+            echo "#$ISSUE 没有 lanes-approved 标签，尚未启动，退出。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if echo "$LABELS" | grep -qx 'needs-decision'; then
+            echo "#$ISSUE 带有 needs-decision，停止。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           TODAY=$(date -u +%Y-%m-%d)
           COUNT=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/runs?created=%3E%3D${TODAY}&per_page=1" --jq '.total_count')
@@ -168,7 +162,7 @@ jobs:
           allowed_bots: 'claude'
           claude_args: --model ${{ env.MODEL }}
           prompt: |
-            你是乐乐学项目的「项目总监」，审核本 PR：#${{ needs.resolve.outputs.pr }}（分支 ${{ needs.resolve.outputs.ref }}，科目 ${{ needs.resolve.outputs.label }}，issue #${{ needs.resolve.outputs.issue }}）。
+            你是乐乐学项目的「项目总监」，审核本 PR：#${{ github.event.pull_request.number }}（分支 ${{ needs.resolve.outputs.ref }}，科目 ${{ needs.resolve.outputs.label }}，issue #${{ needs.resolve.outputs.issue }}）。
             这是无人值守运行，不要提问。
 
             1. 读取 CLAUDE.md、docs/ownership.md、本科目的 WBS、docs/decisions/（尤其 0032、0036、0040）以及本 PR 的改动与描述。
