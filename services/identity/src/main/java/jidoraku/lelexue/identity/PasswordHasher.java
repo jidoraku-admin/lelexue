@@ -14,7 +14,7 @@ import java.util.Base64;
  */
 public final class PasswordHasher {
 
-    static final int DEFAULT_ITERATIONS = 210_000;
+    static final int DEFAULT_ITERATIONS = 600_000;
     private static final int SALT_BYTES = 16;
     private static final int KEY_BITS = 256;
     private static final String ALGORITHM = "PBKDF2WithHmacSHA256";
