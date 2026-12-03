@@ -26,7 +26,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
-  actions: read
+  actions: write
   id-token: write
 
 env:
@@ -159,6 +159,52 @@ jobs:
             6. 大事（学段范围、未成年人功能、付费、AI 内容策略）：由你决定，写入 docs/decisions/ 并在 PR 中说明，不阻塞推进。
             7. 中事，或本地构建/测试连续失败 3 次：给 #${{ needs.resolve.outputs.issue }} 加 needs-decision 标签，附错误日志，然后停止。
             8. 完成后在 #${{ needs.resolve.outputs.issue }} 留一句结论，首行按上面的签名格式。
+
+      - name: 工作模式收尾：有新 PR 则等待事件；无则计数并自派发下一轮
+        if: always() && steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ needs.resolve.outputs.issue }}
+          SUBJECT: ${{ needs.resolve.outputs.subject }}
+          RUN_START: ${{ github.run_started_at }}
+        run: |
+          set -euo pipefail
+          R="$GITHUB_REPOSITORY"
+          PREFIX=$(jq -r --arg k "$SUBJECT" '.subjects[] | select(.key == $k) | .branch_prefix' docs/automation/subjects.json)
+          # 本轮是否开了新 PR（PR 打开会触发审核事件，链条由 PR 事件继续）
+          NEW_PR=$(gh api "repos/$R/pulls?state=all&sort=created&direction=desc&per_page=30" \
+            | jq --arg p "$PREFIX" --arg t "$RUN_START" '[.[] | select(.head.ref | startswith($p)) | select(.created_at >= $t)] | length')
+          # 连续无 PR 的轮数，记在 issue 正文末尾的标记里
+          BODY=$(gh issue view "$ISSUE" --json body --jq .body)
+          IDLE=$(printf '%s' "$BODY" | grep -o '<!-- loop-idle: [0-9]* -->' | grep -o '[0-9]*' | tail -1 || true)
+          IDLE=${IDLE:-0}
+          if [ "$NEW_PR" -gt 0 ]; then
+            NEXT=0
+          else
+            NEXT=$((IDLE+1))
+          fi
+          STOP=false
+          if [ "$NEW_PR" -eq 0 ] && [ "$NEXT" -ge 3 ]; then STOP=true; fi
+          # 停止时把计数清零，人工移除 needs-decision 后可重新开始
+          MARK=$NEXT
+          if [ "$STOP" = true ]; then MARK=0; fi
+          CLEAN=$(printf '%s' "$BODY" | sed '/<!-- loop-idle: [0-9]* -->/d')
+          printf '%s\n\n<!-- loop-idle: %s -->\n' "$CLEAN" "$MARK" > /tmp/body.md
+          gh api -X PATCH "repos/$R/issues/$ISSUE" -F "body=@/tmp/body.md" > /dev/null
+          if [ "$NEW_PR" -gt 0 ]; then
+            echo "本轮已开新 PR，等待 PR 事件推进。"
+            exit 0
+          fi
+          if [ "$STOP" = true ]; then
+            gh api -X POST "repos/$R/issues/$ISSUE/labels" -f "labels[]=needs-decision" > /dev/null
+            gh api -X POST "repos/$R/issues/$ISSUE/comments" \
+              -f body="【事件循环｜${SUBJECT}｜#${ISSUE}】连续 3 轮没有新 PR，已停止，加 needs-decision 等待总监决定。" > /dev/null
+            echo "连续 3 轮无新 PR，已停止。"
+            exit 0
+          fi
+          gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
+            -f ref=main -f "inputs[subject]=$SUBJECT"
+          echo "本轮无新 PR（连续 $NEXT 轮），已派发下一轮。"
 
       - name: 审核模式：总监审核本 PR
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
