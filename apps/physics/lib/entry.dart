@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 import 'ch01_boss_page.dart';
+import 'ch02_pitch_observation_page.dart';
 import 'choice_level_page.dart';
 import 'core/slice_progress.dart';
 import 'data/choice_level.dart';
@@ -145,6 +146,15 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                 ],
               );
             },
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const Ch02PitchObservationPage(),
+              ),
+            ),
+            child: const Text('第二章 观测：声音的音调（先预测再对照）'),
           ),
         ],
       ),
