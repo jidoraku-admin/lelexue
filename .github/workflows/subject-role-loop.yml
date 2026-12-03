@@ -13,6 +13,8 @@ name: 科目事件循环
 on:
   pull_request:
     types: [closed, opened, reopened, synchronize]
+  issues:
+    types: [labeled]
   workflow_dispatch:
     inputs:
       subject:
@@ -55,11 +57,18 @@ jobs:
           MERGED: ${{ github.event.pull_request.merged }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
           INPUT_SUBJECT: ${{ inputs.subject }}
+          LABEL_NAME: ${{ github.event.label.name }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
         run: |
           set -euo pipefail
           REG=docs/automation/subjects.json
           if [ "$EVENT" = "workflow_dispatch" ]; then
             KEY="$INPUT_SUBJECT"; MODE=work; REF=main
+          elif [ "$EVENT" = "issues" ]; then
+            # 启动：科目 issue 被加上 lanes-approved 标签，即开工
+            if [ "$LABEL_NAME" != "lanes-approved" ]; then echo "mode=none" >> "$GITHUB_OUTPUT"; exit 0; fi
+            KEY=$(jq -r --argjson n "$ISSUE_NUM" '.subjects[] | select(.enabled and .issue == $n) | .key' "$REG" | head -1)
+            MODE=work; REF=main
           elif [ "$ACTION" = "closed" ]; then
             if [ "$MERGED" != "true" ]; then echo "mode=none" >> "$GITHUB_OUTPUT"; exit 0; fi
             KEY=$(jq -r --arg ref "$HEAD_REF" '.subjects[] | select(.enabled and ($ref | startswith(.branch_prefix))) | .key' "$REG" | head -1)
@@ -133,10 +142,12 @@ jobs:
             这是无人值守运行，不要提问；大事由你决定并记录。
 
             1. 读取 CLAUDE.md、docs/ownership.md、docs/planning/ 中本科目的 WBS，以及 docs/decisions/ 中最新的决定（尤其 0040：日期仅作参考，依赖完成即开工）。读取 #${{ needs.resolve.outputs.issue }} 的最新内容与评论。
-            2. 找出可推进的一步：依据依赖关系与阶段标签，只做一步。没有待办则直接退出，不发任何评论。
+            2. 找出可推进的一步：依据依赖关系与阶段标签，只做一步。
+               若 WBS 中有依赖已满足、尚无 issue 的泳道，则为该泳道建 issue（标题「<泳道号> <功能名>（<WBS 编号>）」，标签 role:<工作类型>），在该 issue 下工作，分支名 feat/<科目>-<泳道号>。
+               没有任何待办则直接退出，不发任何评论。
             3. 只修改本科目负责目录（见 docs/ownership.md），不改其他目录。
             4. 不直接向 main 推送。基于最新 main 切出 feat/<科目>-<简述>-<issue号> 分支，提交后用 gh api 开 PR（gh pr 与 GraphQL 不可用时用 REST）。PR 描述写明依据、改动内容，并附 analyze/test 的完整输出及 head sha。
-            5. 不创建新的泳道、定时任务或 agent；不改 WBS 的依赖与排期；不改阶段标签。
+            5. 为泳道建 issue 与分支是允许的；不创建定时任务或 agent；不改 WBS 的依赖与排期；不改阶段标签。
             6. 大事（学段范围、未成年人功能、付费、AI 内容策略）：由你决定，写入 docs/decisions/ 并在 PR 中说明，不阻塞推进。
             7. 中事，或本地构建/测试连续失败 3 次：给 #${{ needs.resolve.outputs.issue }} 加 needs-decision 标签，附错误日志，然后停止。
             8. 完成后在 #${{ needs.resolve.outputs.issue }} 留一句结论，首行按上面的签名格式。
