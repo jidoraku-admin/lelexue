@@ -5,20 +5,21 @@ import 'package:flutter/services.dart';
 
 import '../domain/chinese_unit1_adapter.dart';
 
+/// 单元数据的资源键，按单元编号生成（0009、0024：应用按单元加载，不写死单元）。
 /// 作为依赖被 hub 引用时，资源键带包前缀；独立运行或测试时不带前缀。
-const unit1AssetKeys = [
-  'packages/lelexue_chinese/assets/data/chinese-unit1.json',
-  'assets/data/chinese-unit1.json',
+List<String> unitAssetKeys(int unit) => [
+  'packages/lelexue_chinese/assets/data/chinese-unit$unit.json',
+  'assets/data/chinese-unit$unit.json',
 ];
 
-/// 读取第 1 单元数据。依次尝试 [unit1AssetKeys]，都失败时抛出最后一个错误。
-Future<ChineseUnit1Data> loadUnit1Data([AssetBundle? bundle]) async {
+/// 读取第 [unit] 单元数据。依次尝试 [unitAssetKeys]，都失败时抛出最后一个错误。
+Future<ChineseUnitData> loadUnitData(int unit, [AssetBundle? bundle]) async {
   final b = bundle ?? rootBundle;
   Object? lastError;
-  for (final key in unit1AssetKeys) {
+  for (final key in unitAssetKeys(unit)) {
     try {
       final raw = await b.loadString(key);
-      return ChineseUnit1Data.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      return ChineseUnitData.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     } on FlutterError catch (e) {
       lastError = e;
     }

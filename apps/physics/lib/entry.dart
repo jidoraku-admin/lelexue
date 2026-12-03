@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 import 'ch01_boss_page.dart';
-import 'ch02_sound_concept_page.dart';
 import 'ch05_lens_concept_page.dart';
+import 'choice_level_page.dart';
 import 'core/slice_progress.dart';
+import 'data/choice_level.dart';
+import 'data/level_repository.dart';
 import 'main.dart' show FirstSlicePage;
 import 'p2_speed_page.dart';
 import 'p3_uniform_page.dart';
@@ -56,9 +58,32 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     }
   }
 
+  late final LevelRepository _repository =
+      LevelRepository(DefaultAssetBundle.of(context));
+  late final Future<List<LevelIndexEntry>> _dataLevels =
+      _repository.loadIndex();
+
+  Future<void> _openDataLevel(LevelIndexEntry entry) async {
+    final ChoiceLevel level;
+    try {
+      level = await _repository.loadLevel(entry);
+    } on Object {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('「${entry.entryLabel}」数据读取失败。')),
+      );
+      return;
+    }
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => ChoiceLevelPage(level: level)),
+    );
+  }
+
   Future<void> _open(SliceLevel level) async {
-    final passed = await Navigator.of(context)
-        .push<bool>(MaterialPageRoute(builder: (_) => _pageFor(level)));
+    final passed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => _pageFor(level)),
+    );
     if (passed == true && mounted) {
       setState(() => _progress = _progress.markPassed(level));
     }
@@ -79,26 +104,48 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         children: [
           for (final level in SliceLevel.values) ...[
             ElevatedButton(
-              onPressed: _progress.isUnlocked(level)
-                  ? () => _open(level)
-                  : null,
-              child: Text(
-                _progress.isPassed(level)
-                    ? '${_titles[level]}（已通关）'
-                    : _progress.isUnlocked(level)
-                    ? _titles[level]!
-                    : '${_titles[level]}（先通过上一关）',
-              ),
+              onPressed: _progress.isUnlocked(level) ? () => _open(level) : null,
+              child: Text(_progress.isPassed(level)
+                  ? '${_titles[level]}（已通关）'
+                  : _progress.isUnlocked(level)
+                      ? _titles[level]!
+                      : '${_titles[level]}（先通过上一关）'),
             ),
             const SizedBox(height: 12),
           ],
-          if (_progress.badgeEarned) const Text('已获得「机械运动观测区」徽章（本地预览，尚未上报）。'),
+          if (_progress.badgeEarned)
+            const Text('已获得「机械运动观测区」徽章（本地预览，尚未上报）。'),
           const SizedBox(height: 12),
           ElevatedButton(
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const Ch02SoundConceptPage()),
+              MaterialPageRoute(builder: (_) => const Ch01BossPage()),
             ),
-            child: const Text('第二章 概念关：声音的产生与传播'),
+            child: const Text('第一章 章 Boss：机械运动综合挑战'),
+          ),
+          // 数据关卡：按 assets/data/levels.json 登记的顺序生成入口（决定 0024）。
+          FutureBuilder<List<LevelIndexEntry>>(
+            future: _dataLevels,
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return const Padding(
+                  padding: EdgeInsets.only(top: 12),
+                  child: Text('关卡数据读取失败，请稍后再试。'),
+                );
+              }
+              final entries = snapshot.data ?? const <LevelIndexEntry>[];
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final entry in entries) ...[
+                    const SizedBox(height: 12),
+                    ElevatedButton(
+                      onPressed: () => _openDataLevel(entry),
+                      child: Text(entry.entryLabel),
+                    ),
+                  ],
+                ],
+              );
+            },
           ),
           const SizedBox(height: 12),
           ElevatedButton(
@@ -106,12 +153,6 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               MaterialPageRoute(builder: (_) => const Ch05LensConceptPage()),
             ),
             child: const Text('第五章 概念关：透镜的会聚与发散'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => const Ch01BossPage())),
-            child: const Text('第一章 章 Boss：机械运动综合挑战'),
           ),
         ],
       ),
