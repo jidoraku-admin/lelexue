@@ -1,0 +1,46 @@
+{
+  "unit": "chemistry.g9.v1.u01",
+  "game": "drop",
+  "knowledgePointId": "chemistry.g9.v1.u01.k001",
+  "level": 2,
+  "source": "原创题干与解释；依据 docs/product/chemistry.md 第 4.0 节与第 2 节；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "questions": [
+    {
+      "id": "u1drop-l2-q1",
+      "prompt": "蜡烛燃烧时，把干冷的烧杯罩在火焰上方，烧杯内壁出现水雾。这一变化属于？",
+      "answer": "chemical",
+      "explanation": "蜡烛燃烧生成了新物质水，水蒸气遇冷凝结成水雾，因此属于化学变化。"
+    },
+    {
+      "id": "u1drop-l2-q2",
+      "prompt": "往水里加入食盐，搅拌后食盐消失，水变咸了。这一变化属于？",
+      "answer": "physical",
+      "explanation": "食盐只是分散在水中，形成溶液，没有新物质生成，属于物理变化。"
+    },
+    {
+      "id": "u1drop-l2-q3",
+      "prompt": "牛奶放在常温下几天后变酸，并产生了新的气味。这一变化属于？",
+      "answer": "chemical",
+      "explanation": "微生物作用使牛奶中的成分发生变化，生成了新物质，属于化学变化。"
+    },
+    {
+      "id": "u1drop-l2-q4",
+      "prompt": "工业上利用液态空气中各成分沸点不同，逐步升温分离出氧气。这一变化属于？",
+      "answer": "physical",
+      "explanation": "分离过程只是各成分的状态与位置改变，没有新物质生成，属于物理变化。"
+    },
+    {
+      "id": "u1drop-l2-q5",
+      "prompt": "面团放置一段时间后，体积变大，并产生了酸味。这一变化属于？",
+      "answer": "chemical",
+      "explanation": "发酵过程中产生了新物质，所以是化学变化；体积变大是结果之一，不是判断依据。"
+    },
+    {
+      "id": "u1drop-l2-q6",
+      "prompt": "用拉丝机把一根铜丝拉长变细，铜的成分没有变化。这一变化属于？",
+      "answer": "physical",
+      "explanation": "只是形状改变，铜仍是铜，没有新物质生成，属于物理变化。"
+    }
+  ]
+}

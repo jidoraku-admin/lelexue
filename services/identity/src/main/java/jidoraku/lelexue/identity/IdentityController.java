@@ -1,6 +1,7 @@
 package jidoraku.lelexue.identity;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -64,6 +65,40 @@ public class IdentityController {
     public EntitlementResponse entitlement(@PathVariable String userId) {
         Entitlement e = service.getEntitlement(userId);
         return new EntitlementResponse(e.paid(), e.trialActive(), e.active());
+    }
+
+    public record CredentialRequest(String loginName, String password) {}
+    public record LoginRequest(String loginName, String password) {}
+    public record ChangePasswordRequest(String oldPassword, String newPassword) {}
+    public record LoginResponse(String userId, String kind) {}
+
+    /** 为家长账号设置登录名与口令（只能设置一次）。 */
+    @PostMapping("/parents/{parentId}/credential")
+    public Map<String, String> setParentCredential(@PathVariable String parentId, @RequestBody CredentialRequest body) {
+        service.setParentCredential(parentId, body.loginName(), body.password());
+        return Map.of("userId", parentId);
+    }
+
+    /** 账号加口令登录。成功返回 UserId 与账号类型；会话令牌由会话服务提供（S-31）。 */
+    @PostMapping("/login")
+    public LoginResponse login(@RequestBody LoginRequest body) {
+        IdentityService.LoginResult result = service.login(body.loginName(), body.password());
+        return new LoginResponse(result.userId(), result.kind().name());
+    }
+
+    /** 修改口令，必须提供旧口令。 */
+    @PostMapping("/accounts/{userId}/password")
+    public Map<String, String> changePassword(@PathVariable String userId, @RequestBody ChangePasswordRequest body) {
+        service.changePassword(userId, body.oldPassword(), body.newPassword());
+        return Map.of("userId", userId);
+    }
+
+    @ExceptionHandler(CredentialException.class)
+    public ResponseEntity<Map<String, String>> onCredentialError(CredentialException e) {
+        HttpStatus status = CredentialException.LOCKED.equals(e.getCode())
+                ? HttpStatus.LOCKED
+                : HttpStatus.UNAUTHORIZED;
+        return ResponseEntity.status(status).body(Map.of("error", e.getCode()));
     }
 
     @ExceptionHandler(IdentityException.class)
