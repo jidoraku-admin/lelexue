@@ -17,6 +17,7 @@ import 'slices/e4_charcoal_iron/e4_page.dart';
 import 'slices/progress_page.dart';
 import 'slices/quiz_page.dart';
 import 'slices/u1_drop_select/u1_drop_select_page.dart';
+import 'slices/u1_match/u1_match_page.dart';
 
 /// hub 调用的学科入口（契约 #141 第 2 节）。
 ///
@@ -186,6 +187,15 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               ),
             ),
             child: const Text('U1 下落选择 物理变化与化学变化'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => U1MatchLoader(scoring: _scoring),
+              ),
+            ),
+            child: const Text('U1 仪器配对 仪器与用途'),
           ),
           const SizedBox(height: 24),
           for (final item in _unit2Level2Entries)
