@@ -9,13 +9,16 @@ import 'content/chemistry_unit2_level2_content.dart';
 import 'content/chemistry_unit1_drop_content.dart';
 import 'content/chemistry_unit2_level3_content.dart';
 import 'scoring/chemistry_scoring.dart';
+import 'scoring/review_queue.dart';
 import 'slices/e1_collect_method/e1_page.dart';
 import 'slices/e2_h2o2_oxygen/e2_page.dart';
 import 'slices/e3_oxygen_test/e3_page.dart';
 import 'slices/e4_charcoal_iron/e4_page.dart';
 import 'slices/progress_page.dart';
 import 'slices/quiz_page.dart';
+import 'slices/review/review_page.dart';
 import 'slices/u1_drop_select/u1_drop_select_page.dart';
+import 'slices/u1_match/u1_match_page.dart';
 
 /// hub 调用的学科入口（契约 #141 第 2 节）。
 ///
@@ -100,6 +103,59 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           ),
           const SizedBox(height: 24),
           _Unit1Section(future: _unit1, scoring: _scoring),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => U1MatchLoader(scoring: _scoring),
+              ),
+            ),
+            child: const Text('U1 仪器配对 仪器与用途'),
+          ),
+          const SizedBox(height: 24),
+          // 3★ 间隔复习：只有到期且间隔已配置时才出现（config.dart 未配置时为空）。
+          // 题池取自第一单元数据文件（0024），与旧的 Dart 常量题池等价。
+          FutureBuilder<Unit1QuestionSet>(
+            future: _unit1,
+            builder: (context, snap) {
+              final unit1 = snap.data;
+              if (unit1 == null) return const SizedBox.shrink();
+              final pool = [
+                for (final set in const [
+                  unit1SetU1aL1,
+                  unit1SetU1bL1,
+                  unit1SetU1aL2,
+                  unit1SetU1bL2,
+                  unit1SetU1aL3,
+                  unit1SetU1bL3,
+                ])
+                  ...unit1.of(set),
+              ];
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final question in dueReviewQuestions(
+                    scoring: _scoring,
+                    pool: pool,
+                    now: DateTime.now().toUtc(),
+                  ))
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: ElevatedButton(
+                        onPressed: () => Navigator.of(context)
+                            .push(
+                              MaterialPageRoute(
+                                builder: (_) => ReviewPage(question: question, scoring: _scoring),
+                              ),
+                            )
+                            .then((_) => setState(() {})),
+                        child: const Text('复查（3★）'),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
           const SizedBox(height: 24),
           for (final item in _unit2Level2Entries)
             Padding(
@@ -153,6 +209,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     );
   }
 }
+
+/// 第一单元可用于 3★ 复习的题库（复习题只从第一单元题库取，0035 第 7 条）。
 
 /// 第二单元 2★ 入口（每个知识点一页，安全提示按实验设置）。
 class _Unit2Entry {
