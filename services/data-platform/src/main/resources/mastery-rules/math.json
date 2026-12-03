@@ -1,0 +1,6 @@
+{
+  "subject": "math",
+  "rules": [
+    {"level": 1, "itemType": null, "metric": "accuracy", "threshold": 0.8, "minCount": 5, "window": "all"}
+  ]
+}
