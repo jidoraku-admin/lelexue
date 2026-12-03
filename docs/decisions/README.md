@@ -22,3 +22,4 @@
 - [0029 项目总监裁决：共通与数据平台待定事项](0029-director-rulings-shared-data-2026-12-03.md)
 - [0030 WBS 未决事项裁决（2026-12-03）](0030-open-items-director-2026-12-03.md)
 - [0031 各科 WBS 与共通、数据平台的依赖链条裁决（2026-12-03）](0031-subject-dependency-rulings-2026-12-03.md)
+- [0032 审核通过即合并（2026-12-03）](0032-continuous-review-merge-2026-12-03.md)
