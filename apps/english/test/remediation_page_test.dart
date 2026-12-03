@@ -21,6 +21,7 @@ Unit _unit() => Unit(
   scenario: '',
   characters: const [],
   words: const [],
+  knowledgePoints: const [],
   levels: [
     Level(
       id: 'l1',
@@ -70,14 +71,18 @@ void main() {
     final next = find.byKey(const ValueKey<String>('remediation-next'));
     expect(tester.widget<FilledButton>(next).onPressed, isNull);
 
-    await tester.tap(find.byKey(const ValueKey<String>('remediation-option-0')));
+    await tester.tap(
+      find.byKey(const ValueKey<String>('remediation-option-0')),
+    );
     await tester.pump();
     expect(tester.widget<FilledButton>(next).onPressed, isNotNull);
     await tester.tap(next);
     await tester.pumpAndSettle();
 
     expect(find.text('第 2 / 2 题'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey<String>('remediation-option-1')));
+    await tester.tap(
+      find.byKey(const ValueKey<String>('remediation-option-1')),
+    );
     await tester.pump();
     await tester.tap(next);
     await tester.pumpAndSettle();

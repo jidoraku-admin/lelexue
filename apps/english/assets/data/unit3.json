@@ -3,6 +3,43 @@
   "title": "Toys",
   "source": "国家中小学智慧教育平台 人教版三年级上册（2022修订版）书后 Vocabulary in each unit（课本第 87-90 页），页码为课本页码，逐屏截图核对",
   "validation": "not_checked",
+  "knowledgePoints": [
+    {
+      "id": "english.g3.v1.u03.k001",
+      "name": "问东西是什么",
+      "pattern": "What's this? / It's a ___."
+    },
+    {
+      "id": "english.g3.v1.u03.k002",
+      "name": "说东西是什么",
+      "pattern": "It's a ___."
+    },
+    {
+      "id": "english.g3.v1.u03.k003",
+      "name": "请求一起玩",
+      "pattern": "Can I play with your toy ___?"
+    },
+    {
+      "id": "english.g3.v1.u03.k004",
+      "name": "同意",
+      "pattern": "Sure, here you are."
+    },
+    {
+      "id": "english.g3.v1.u03.k005",
+      "name": "展示与夸赞",
+      "pattern": "Look! I have a ___! / It's so nice!"
+    },
+    {
+      "id": "english.g3.v1.u03.k006",
+      "name": "送礼与分享",
+      "pattern": "This is a gift for you. / Let's share ___."
+    },
+    {
+      "id": "english.g3.v1.u03.k007",
+      "name": "生日祝福",
+      "pattern": "Happy birthday!"
+    }
+  ],
   "scenario": "小老鼠和小牛在玩具角玩。你要学会问玩具是什么、请求一起玩、分享和道谢的礼貌用语。",
   "characters": [
     {

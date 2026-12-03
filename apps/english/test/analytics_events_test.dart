@@ -140,6 +140,7 @@ void main() {
         ),
       ],
       validation: 'passed',
+      knowledgePoints: const [],
     );
     final progress = Progress()..startAcceptanceRemediation(['w1']);
     await tester.pumpWidget(

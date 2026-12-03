@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'knowledge_points.dart';
 import 'unit.dart';
 
 /// 把单元数据文件（assets/data/unitN.json）组装为单元。所有单元共用这一份代码。
@@ -93,6 +94,10 @@ class UnitLoader {
       words: words,
       levels: levels,
       validation: json['validation'] as String,
+      knowledgePoints: [
+        for (final k in (json['knowledgePoints'] as List? ?? const []))
+          KnowledgePoint.fromJson(k as Map<String, dynamic>),
+      ],
     );
   }
 

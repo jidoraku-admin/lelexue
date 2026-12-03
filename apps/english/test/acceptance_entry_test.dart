@@ -4,10 +4,11 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show ListView, Scrollable, ValueKey;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_english/domain/knowledge_points.dart';
 import 'package:material_ui/material_ui.dart' show ButtonStyleButton;
 import 'package:lelexue_english/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support/unit_files.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -33,14 +34,18 @@ void main() {
     await tester.scrollUntilVisible(
       entry,
       300,
-      scrollable: find.descendant(
-        of: find.byType(ListView),
-        matching: find.byType(Scrollable),
-      ).first,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView),
+            matching: find.byType(Scrollable),
+          )
+          .first,
     );
 
     expect(
-      find.text('单元验收（还差 ${unit1KnowledgePoints.length} 个知识点达到 2★）'),
+      find.text(
+        '单元验收（还差 ${loadUnitFile('unit1.json').knowledgePoints.length} 个知识点达到 2★）',
+      ),
       findsOneWidget,
     );
     final button = tester.widget<ButtonStyleButton>(entry);

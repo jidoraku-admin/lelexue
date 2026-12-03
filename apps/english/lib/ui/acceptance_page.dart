@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
 import '../domain/analytics.dart';
-import '../domain/knowledge_points.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
 import '../domain/unit_acceptance.dart';
@@ -157,7 +156,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
   }
 
   String _kpName(String id) {
-    for (final p in knowledgePointsFor(widget.unit.code)) {
+    for (final p in widget.unit.knowledgePoints) {
       if (p.id == id) return p.name;
     }
     return id;
