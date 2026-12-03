@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/level_run.dart';
 import '../domain/progress.dart';
+import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
+import '../domain/analytics.dart';
 import '../domain/unit.dart';
 import '../data/speech_player.dart';
 import 'word_icon.dart';
@@ -100,6 +102,48 @@ class _LevelPageState extends State<LevelPage> {
         ..addAll(run.missed.map((q) => q.id));
     }
     await widget.store.save(progress);
+    _track(level, run);
+  }
+
+  /// 埋点：练习提交每次都记；复习关与补救关另记对应事件。失败不影响结算。
+  void _track(Level level, LevelRun run) {
+    final unitCode = widget.store.unitCode;
+    final correct = run.firstAnswers.where((a) => a.correct).length;
+    final questions = run.firstAnswers.length;
+    final recorder = AnalyticsRecorder.instance;
+    unawaited(
+      recorder.track(
+        AnalyticsEventType.practiceSubmit,
+        unitCode: unitCode,
+        props: {
+          'levelId': level.id,
+          'questions': questions,
+          'correct': correct,
+        },
+      ),
+    );
+    if (level.id == Progress.reviewId) {
+      unawaited(
+        recorder.track(
+          AnalyticsEventType.reviewComplete,
+          unitCode: unitCode,
+          props: {
+            'levelId': level.id,
+            'questions': questions,
+            'correct': correct,
+          },
+        ),
+      );
+    }
+    if (level.id == Progress.remediationId) {
+      unawaited(
+        recorder.track(
+          AnalyticsEventType.remediationComplete,
+          unitCode: unitCode,
+          props: {'source': 'level', 'passed': run.passed},
+        ),
+      );
+    }
   }
 
   void _restart() {
