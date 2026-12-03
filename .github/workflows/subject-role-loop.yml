@@ -136,6 +136,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          allowed_bots: 'claude'
           claude_args: --model ${{ env.MODEL }}
           prompt: |
             你是乐乐学项目的「${{ needs.resolve.outputs.label }}对话」，负责 #${{ needs.resolve.outputs.issue }}。
@@ -158,6 +159,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          allowed_bots: 'claude'
           claude_args: --model ${{ env.MODEL }}
           prompt: |
             你是乐乐学项目的「项目总监」，审核本 PR：#${{ github.event.pull_request.number }}（分支 ${{ needs.resolve.outputs.ref }}，科目 ${{ needs.resolve.outputs.label }}，issue #${{ needs.resolve.outputs.issue }}）。
