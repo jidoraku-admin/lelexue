@@ -284,8 +284,10 @@ jobs:
             这是无人值守运行，不要提问。
 
             1. 读取 CLAUDE.md、docs/ownership.md、本科目的 WBS、docs/decisions/（尤其 0032、0036、0040）以及本 PR 的改动与描述。
+            1a. 在 WBS 中找到本 PR 对应的交付行（S-xx），再找到其审核泳道：WBS 中「审核与合并」泳道里，写着「审核 共通-NN 产出（…含本 PR 的交付行…）」的那一行（如 S-43-01 … S-43-12；共通 S-42-a 为持续审核）。按该审核泳道的要求审核；审核泳道的状态与 WBS 一致。找不到对应审核行时，按 S-42-a 的口径审核，并在结论中写明。
             2. 检查：改动只在负责目录内；没有直接推送 main；analyze/test 输出齐全且与 head sha 对应；符合 WBS 的依赖与决定记录。
-            3. 通过：用 REST 合并（PUT repos/{owner}/{repo}/pulls/{n}/merge），并在 #${{ needs.resolve.outputs.issue }} 留一句结论，签名【项目总监｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】。
+            3. 通过：先在本 PR 下留一句结论（写明对应审核泳道 S-43-xx 或 S-42-a、检查过的 head sha 与测试输出结论），再用 REST 合并（PUT repos/{owner}/{repo}/pulls/{n}/merge），并在 #${{ needs.resolve.outputs.issue }} 留一句结论，签名【项目总监｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】。
+            3a. 无论通过与否，都必须在本 PR 下留一条结论评论；不得静默退出。
             4. 小问题：直接在本分支上提交修复，然后退出，等待下一次审核。
             5. 改动较大且不符合：在 PR 下留言说明原因，给 #${{ needs.resolve.outputs.issue }} 加 needs-decision 标签，然后停止。
             6. 大事：由你决定，写入 docs/decisions/ 并在 PR 中说明后继续审核，不阻塞。
