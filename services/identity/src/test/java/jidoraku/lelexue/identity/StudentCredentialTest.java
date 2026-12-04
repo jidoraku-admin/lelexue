@@ -120,9 +120,18 @@ class StudentCredentialTest {
     void studentLoginNameMustBeFourToSixteenLowercaseLettersOrDigits() {
         String rule = "login name must be 4-16 lowercase letters or digits";
         assertRejected(() -> svc.createStudent("sp1", "st1", "abc", STUDENT_PASSWORD), rule);
-        assertRejected(() -> svc.createStudent("sp1", "st1", "Stuone", STUDENT_PASSWORD), rule);
+        assertRejected(() -> svc.createStudent("sp1", "st1", "support", STUDENT_PASSWORD), rule);
         assertRejected(() -> svc.createStudent("sp1", "st1", "stu-one", STUDENT_PASSWORD), rule);
         assertRejected(() -> svc.createStudent("sp1", "st1", "x".repeat(17), STUDENT_PASSWORD), rule);
+    }
+
+    @Test
+    void studentLoginNameIsNormalisedToLowercaseAndUniqueAcrossCase() {
+        svc.createStudent("sp1", "st1", "StuOne", STUDENT_PASSWORD);
+        assertEquals("st1", svc.login("stuone", STUDENT_PASSWORD).userId());
+        IdentityException e = assertThrows(IdentityException.class,
+                () -> svc.createStudent("sp2", "st2", "STUONE", STUDENT_PASSWORD));
+        assertEquals(IdentityException.LOGIN_NAME_TAKEN, e.getCode());
     }
 
     @Test

@@ -24,8 +24,12 @@ public final class CredentialRules {
         return loginName != null && PARENT_LOGIN_NAME.matcher(loginName).matches();
     }
 
+    /** 保留词（identity.md §8.5），学生登录名不可使用。 */
+    private static final java.util.Set<String> RESERVED = java.util.Set.of("admin", "root", "system", "support", "test");
+
     public static boolean isStudentLoginName(String loginName) {
-        return loginName != null && STUDENT_LOGIN_NAME.matcher(loginName).matches();
+        return loginName != null && STUDENT_LOGIN_NAME.matcher(loginName).matches()
+                && !RESERVED.contains(loginName);
     }
 
     /** 口令长度 8–32，且不得与登录名相同。 */

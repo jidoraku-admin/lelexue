@@ -59,7 +59,7 @@ class IdentityServiceTest {
 
     @Test
     void loginNameRules() {
-        for (String bad : new String[]{"abc", "Abcd", "ab cd", "abc-d", "a".repeat(17)}) {
+        for (String bad : new String[]{"abc", "ab cd", "abc-d", "a".repeat(17), "admin", "Root"}) {
             assertThrows(IdentityException.class, () -> svc.createStudent("p1", "x", bad), bad);
         }
     }
