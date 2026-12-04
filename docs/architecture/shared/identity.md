@@ -158,6 +158,8 @@ POST /parents/{parentId}/students/{studentId}/password    body {password}       
 
 **实现状态（S-17-b，#522）**：错误码细分、保留词与登录名小写规范化已实现（`IdentityException.code`，响应体 `{error: code, message}`）。`forbidden`（调用者非所属母账号）的会话校验与重置口令后的会话撤销待 S-31；服务层目前仅对「学生账号作为母账号创建学生」返回 `forbidden`。
 
+**实现状态（S-17-c，#23）**：学生经 `POST /login`（`type=student`）用登录名与口令登录，签发 STUDENT 会话、写登录审计；已由 `StudentLoginApiTest` 覆盖（登录名大小写规范化、类型不符与错口令同返 `invalid_credentials`、未设口令不能登录、家长重置后旧口令失效、审计不含口令）。
+
 ## 9. 家长登录设计（草案，未启用）
 
 - 状态：设计草案，stage:design，不启用。依据：0019（家长账号加密码，本地运行，不走短信）。家长登录排在 P3 之后开发（0015 第二条 (a)）；开放前须按第 4 节与第 7 节重新确认法务结论，并由真人确认开放时间。定稿前不开发。
