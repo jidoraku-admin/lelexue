@@ -127,8 +127,12 @@ jobs:
           # 只统计今天真正启动了 AI 的运行（工作模式或审核模式的步骤实际执行成功），
           # 不计入守门直接跳过、因无标签或收尾而退出的运行。
           COUNT=0
-          for RUN in $(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/runs?created=%3E%3D${TODAY}&per_page=100" --jq '.workflow_runs[].id'); do
-            HIT=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs" --jq '[.jobs[].steps[] | select((.name | startswith("工作模式") or startswith("审核模式")) and .conclusion == "success")] | length')
+          RUNS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/runs?created=%3E%3D${TODAY}&per_page=100" --jq '.workflow_runs[].id') || {
+            echo "运行统计失败（接口错误），保守停止本轮。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
+          }
+          for RUN in $RUNS; do
+            HIT=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs" --jq '[.jobs[].steps[] | select((.name | startswith("工作模式") or startswith("审核模式")) and .conclusion == "success")] | length' || echo 0)
             if [ "${HIT:-0}" -gt 0 ]; then COUNT=$((COUNT+1)); fi
           done
           if [ "$COUNT" -ge "$DAILY_LIMIT" ]; then
