@@ -163,6 +163,66 @@ public final class IdentityService {
         }
     }
 
+    /** 监护人同意事项（0030 第 9 条）。 */
+    public static final java.util.Set<String> CONSENT_PURPOSES = java.util.Set.of("personal-info", "push");
+
+    public record ConsentRecord(String purpose, boolean granted, java.time.Instant occurredAt) {}
+
+    /**
+     * 记录监护人同意或撤回（S-15-g）。须家长账号二次输入口令；口令错误计入失败锁定。
+     * 只追加一行，不做实名核验（0030 第 9 条）。
+     */
+    public void recordConsent(String parentId, String studentId, String purpose, boolean granted, String password) {
+        if (purpose == null || !CONSENT_PURPOSES.contains(purpose)) {
+            throw new IdentityException("purpose must be personal-info or push");
+        }
+        studentLoginNameOf(parentId, studentId);
+        StoredCredential stored = findCredentialByUser(parentId);
+        if (stored == null || stored.kind() != AccountKind.PARENT) {
+            throw new IdentityException(IdentityException.FORBIDDEN, "parent credential required");
+        }
+        String key = normalise(stored.loginName());
+        if (lockout.isLocked(key)) {
+            throw new CredentialException(CredentialException.LOCKED);
+        }
+        if (password == null || !hasher.verify(password, stored.passwordHash())) {
+            lockout.recordFailure(key);
+            throw new CredentialException(CredentialException.INVALID_CREDENTIALS);
+        }
+        lockout.recordSuccess(key);
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "INSERT INTO identity_guardian_consent (parent_id, student_id, purpose, granted) VALUES (?,?,?,?)")) {
+            ps.setString(1, parentId);
+            ps.setString(2, studentId);
+            ps.setString(3, purpose);
+            ps.setBoolean(4, granted);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new IdentityException("record consent failed: " + e.getMessage());
+        }
+    }
+
+    /** 查询同意历史（新到旧）。 */
+    public java.util.List<ConsentRecord> listConsents(String parentId, String studentId) {
+        studentLoginNameOf(parentId, studentId);
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT purpose, granted, occurred_at FROM identity_guardian_consent "
+                             + "WHERE student_id = ? ORDER BY id DESC")) {
+            ps.setString(1, studentId);
+            try (ResultSet rs = ps.executeQuery()) {
+                java.util.List<ConsentRecord> out = new java.util.ArrayList<>();
+                while (rs.next()) {
+                    out.add(new ConsentRecord(rs.getString(1), rs.getBoolean(2), rs.getTimestamp(3).toInstant()));
+                }
+                return out;
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("list consents failed: " + e.getMessage());
+        }
+    }
+
     private record StoredCredential(String userId, AccountKind kind, String loginName, String passwordHash) {}
 
     private static String normalise(String loginName) {
