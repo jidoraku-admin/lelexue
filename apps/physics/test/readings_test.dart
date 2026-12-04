@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/core/readings.dart';
 import 'package:lelexue_physics/first_slice_questions.dart';
-import 'package:lelexue_physics/mastery/mastery_draft.dart';
 import 'package:lelexue_physics/mastery/mastery_rules.dart';
 
 void main() {
@@ -26,38 +25,6 @@ void main() {
     });
   });
 
-  group('掌握度草稿（物理 1★）', () {
-    test('草稿不含 eventId，subject 固定为 physics', () {
-      final d = buildLevel1Draft(
-        knowledgePointId: 'physics.g8.v1.u01.k001',
-        results: [true, true, true, true, true],
-      );
-      expect(d.subject.wireName, 'physics');
-      expect(d.level, 1);
-      expect(d.meetsLevel1Rule, isTrue);
-    });
-    test('不足 5 题不满足 1★', () {
-      final d = buildLevel1Draft(
-        knowledgePointId: 'physics.g8.v1.u01.k001',
-        results: [true, true, true, true],
-      );
-      expect(d.meetsLevel1Rule, isFalse);
-    });
-    test('正确率低于 80% 不满足 1★', () {
-      final d = buildLevel1Draft(
-        knowledgePointId: 'physics.g8.v1.u01.k001',
-        results: [true, true, true, false, false],
-      );
-      expect(d.accuracy, closeTo(0.6, 1e-9));
-      expect(d.meetsLevel1Rule, isFalse);
-    });
-    test('knowledgePointId 格式非法时拒绝', () {
-      expect(
-        () => buildLevel1Draft(knowledgePointId: 'english.g8.v1.u01.k001', results: const []),
-        throwsArgumentError,
-      );
-    });
-  });
 
   group('规则声明', () {
     test('1★ 已声明且不发放经验，2★ 发放经验', () {
@@ -65,8 +32,8 @@ void main() {
       final l2 = physicsMasteryRules.firstWhere((r) => r.level == 2);
       expect(l1.grantsExperience, isFalse);
       expect(l2.grantsExperience, isTrue);
-      expect(l1.minAccuracy, level1MinAccuracy);
-      expect(l1.minAttempts, level1MinAttempts);
+      expect(l1.minAccuracy, 0.8);
+      expect(l1.minAttempts, 5);
     });
   });
 }

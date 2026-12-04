@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'first_slice_questions.dart';
-import 'mastery/mastery_draft.dart';
 import 'mastery/mastery_settlement.dart';
 
 void main() => runApp(const PhysicsFirstSliceApp());
@@ -172,12 +171,8 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
   }
 
   Widget _buildSummary() {
-    final level1 = buildLevel1Draft(
-      knowledgePointId: _knowledgePointIdRuler,
-      results: _rulerResults,
-    );
     final allResults = _rulerResults;
-    final ok = level1.meetsLevel1Rule;
+    final ok = starsEarned(kind: MasteryKind.recognition, results: allResults) >= 1;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -189,7 +184,7 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
         const SizedBox(height: 8),
         Text(settlementText(kind: MasteryKind.recognition, results: _rulerResults)),
         const SizedBox(height: 8),
-        Text('掌握度草稿（不含 eventId）：${level1.knowledgePointId} · 1★ · ${level1.correct}/${level1.attempts}'),
+        Text('掌握度（本地判定，不含 eventId）：$_knowledgePointIdRuler · ${ok ? 1 : 0}★ · ${allResults.where((r) => r).length}/${allResults.length}'),
         const SizedBox(height: 16),
         if (Navigator.canPop(context))
           FilledButton(
