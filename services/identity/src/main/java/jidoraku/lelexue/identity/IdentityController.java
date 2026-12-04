@@ -62,6 +62,22 @@ public class IdentityController {
         return Map.of("studentId", studentId);
     }
 
+    public record BirthYearRequest(int birthYear) {}
+
+    /** 母账号设置或更正学生出生年份（S-36-b，identity.md §10.2）。 */
+    @PutMapping("/parents/{parentId}/students/{studentId}/profile")
+    public Map<String, String> updateProfile(@PathVariable String parentId, @PathVariable String studentId,
+                                             @RequestBody BirthYearRequest body) {
+        service.setBirthYear(parentId, studentId, body.birthYear());
+        return Map.of("studentId", studentId);
+    }
+
+    /** 未成年人模式状态（S-36-b）。 */
+    @GetMapping("/accounts/{userId}/minor-state")
+    public MinorState minorState(@PathVariable String userId) {
+        return service.getMinorState(userId);
+    }
+
     @GetMapping("/parents/{parentId}/seats")
     public Map<String, Integer> seats(@PathVariable String parentId) {
         return Map.of("used", service.seatsUsed(parentId));
