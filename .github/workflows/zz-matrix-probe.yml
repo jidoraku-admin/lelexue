@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        slot: ${{ fromJSON(needs.resolve.outputs.slots) }}
+        slot: ["1", "2"]
     concurrency:
       group: probe-static
       cancel-in-progress: false
