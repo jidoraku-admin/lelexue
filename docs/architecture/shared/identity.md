@@ -244,3 +244,47 @@ POST /login  body {loginName, password}  ->  200 {userId, kind}      // #322 当
 - 趣味：不适用。家长登录不属于学习环节，不设游戏化要求。
 - 故事：不适用。
 - 吸引性：目标是尽快完成登录，减少摩擦。账号与口令一次输入，不设验证码步骤，不增加额外确认。通过（仅就登录流程而言）。
+
+## 10. 未成年人模式状态：年龄段判定接口（S-36-a，#534）
+
+依据：0006 A1；0030 第 10 条（16 周岁以下启用未成年人模式）；WBS S-36-a。本节只定义接口，实现为 S-36-b。上线前仍须法务复核（CLAUDE.md）。
+
+### 10.1 判定规则
+
+- 学生账号：由家长在 `createStudent` 或 `updateProfile` 时填写学生的出生年份 `birthYear`（只存年份，不存月日，不进入任何模型；符合数据最小化）。
+- 判定用年份差保守计算：`yearsUpperBound = 当前年份 − birthYear`；`yearsUpperBound ≤ 16` 即视为 16 周岁以下，启用未成年人模式。宁可多判，不少判。
+- 未填写 `birthYear` 的学生账号：按未成年人处理（`minor = true`，`source = "default"`）。
+- 家长账号：视为成年人，`minor = false`。
+- 判定只在服务端完成，客户端不得自行改写。
+
+### 10.2 接口
+
+```text
+Identity.getMinorState(userId) -> MinorState
+
+MinorState {
+  userId: string
+  minor: boolean              // 是否启用未成年人模式
+  source: "birthYear" | "default" | "adult"
+  restrictions: string[]      // 取值见 10.3，minor=false 时为空
+}
+```
+
+- 调用方只调用本接口，不自行判断年龄。
+- 错误码：`not_found`（UserId 不存在）、`unauthorized`（无有效会话）、`forbidden`（读取他人状态，且非其母账号）。
+- 母账号可通过 `updateProfile(studentUserId, {birthYear})` 更正出生年份；变更写审计（时间、操作者 `UserId`、目标 `UserId`）。
+- `birthYear` 合法范围：当前年份 − 100 至当前年份；超出返回 `bad_request`。
+
+### 10.3 限制项（restrictions）
+
+按 0030 第 10 条：`no_social`（关闭社交入口与陌生人互动）、`no_purchase`（关闭消费入口）、`push_night_quiet`（推送与夜间规则同英语 17.3）、`playtime_limit`（每日时长上限与提醒；数值由后台配置，不写入本仓库）。各学科界面接入见 S-36-e，时长实现见 S-37-b。
+
+### 10.4 不在本节范围
+
+模式开关的存储与实现（S-36-b）、测试（S-36-c）、防沉迷时长（S-37）。
+
+### 10.5 四维自审
+
+- 技术：只增加一个读取接口与一个资料字段，与第 3、5 节一致；规则可测试（边界年份、缺省、家长账号）。通过。
+- 趣味、故事：不适用。
+- 吸引性：对孩子无感，不增加输入步骤（家长建号时一次填写）。通过。
