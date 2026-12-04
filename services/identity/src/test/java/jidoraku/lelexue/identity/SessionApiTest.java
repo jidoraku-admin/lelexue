@@ -123,4 +123,33 @@ class SessionApiTest {
         svc.validate(a.token());
         assertThrows(CredentialException.class, () -> svc.validate(b.token()));
     }
+
+    private int auditCount(String where) throws Exception {
+        try (var c = dataSource.getConnection(); var st = c.createStatement();
+             var rs = st.executeQuery("SELECT COUNT(*) FROM identity_login_audit WHERE " + where)) {
+            rs.next();
+            return rs.getInt(1);
+        }
+    }
+
+    /** S-31-c：HTTP 登录写一条审计（UserId、来源 IP）；刷新、登出不新增登录审计；表中无口令与令牌。 */
+    @Test
+    void loginIsAuditedOnceAndRefreshLogoutAddNoLoginAudit() throws Exception {
+        String t1 = login();
+        assertEquals(1, auditCount("success = 1 AND user_id = 'sess-p1' AND source_ip IS NOT NULL"));
+        String t2 = new ObjectMapper().readTree(call("refresh", t1).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString()).get("sessionToken").asText();
+        call("logout", t2).andExpect(status().isOk());
+        call("refresh", "no-such-token").andExpect(status().isUnauthorized());
+        assertEquals(1, auditCount("1 = 1"));
+        try (var c = dataSource.getConnection(); var st = c.createStatement();
+             var rs = st.executeQuery("SELECT user_id, source_ip FROM identity_login_audit")) {
+            while (rs.next()) {
+                for (int i = 1; i <= 2; i++) {
+                    String v = String.valueOf(rs.getString(i));
+                    assertEquals(false, v.contains(PASSWORD) || v.contains(t1) || v.contains(t2));
+                }
+            }
+        }
+    }
 }
