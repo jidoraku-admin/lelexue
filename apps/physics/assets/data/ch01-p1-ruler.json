@@ -1,0 +1,55 @@
+{
+  "bank": "physics.g8.v1.u01.p1",
+  "items": [
+    {
+      "id": "physics.g8.v1.u01.i101", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.ruler_read", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：赛车的车身从刻度 1.00 cm 对到 3.45 cm，车身有多长？" },
+      "answer": { "kind": "text", "accepted": ["2.45 cm"] },
+      "params": { "startCm": 1.0, "endCm": 3.45, "toleranceCm": 0.02 },
+      "explanation": { "text": "长度 = 右端刻度 − 左端刻度 = 3.45 cm − 1.00 cm = 2.45 cm。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i102", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.ruler_read", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：铅笔头从刻度 2.00 cm 对到 8.65 cm，铅笔头这段有多长？" },
+      "answer": { "kind": "text", "accepted": ["6.65 cm"] },
+      "params": { "startCm": 2.0, "endCm": 8.65, "toleranceCm": 0.02 },
+      "explanation": { "text": "长度 = 右端刻度 − 左端刻度 = 8.65 cm − 2.00 cm = 6.65 cm。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i103", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.ruler_read", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：纸条的左端在 0.50 cm，右端在 6.20 cm，纸条有多长？" },
+      "answer": { "kind": "text", "accepted": ["5.70 cm"] },
+      "params": { "startCm": 0.5, "endCm": 6.2, "toleranceCm": 0.02 },
+      "explanation": { "text": "长度 = 右端刻度 − 左端刻度 = 6.20 cm − 0.50 cm = 5.70 cm。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i104", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.ruler_read", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：橡皮的左端在 3.30 cm，右端在 7.05 cm，橡皮有多长？" },
+      "answer": { "kind": "text", "accepted": ["3.75 cm"] },
+      "params": { "startCm": 3.3, "endCm": 7.05, "toleranceCm": 0.02 },
+      "explanation": { "text": "长度 = 右端刻度 − 左端刻度 = 7.05 cm − 3.30 cm = 3.75 cm。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i105", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.ruler_read", "level": 1, "difficulty": 2,
+      "stem": { "text": "灯灯：螺丝的左端在 4.10 cm，右端在 5.75 cm，螺丝长多少？" },
+      "answer": { "kind": "text", "accepted": ["1.65 cm"] },
+      "params": { "startCm": 4.1, "endCm": 5.75, "toleranceCm": 0.02 },
+      "explanation": { "text": "长度 = 右端刻度 − 左端刻度 = 5.75 cm − 4.10 cm = 1.65 cm。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    }
+  ]
+}
