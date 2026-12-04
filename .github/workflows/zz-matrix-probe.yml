@@ -24,7 +24,7 @@ jobs:
       matrix:
         slot: ${{ fromJSON(needs.resolve.outputs.slots) }}
     concurrency:
-      group: probe-${{ matrix.slot }}
+      group: probe-static
       cancel-in-progress: false
     steps:
       - run: echo "slot=${{ matrix.slot }}"
