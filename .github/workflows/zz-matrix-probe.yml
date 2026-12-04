@@ -1,0 +1,34 @@
+name: 矩阵探针
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 槽
+        required: false
+        type: string
+        default: ""
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      slots: ${{ steps.r.outputs.slots }}
+    steps:
+      - id: r
+        env:
+          INPUT_SLOT: ${{ inputs.slot }}
+        run: |
+          if [ -n "${INPUT_SLOT:-}" ]; then echo 'slots=["'"$INPUT_SLOT"'"]' >> "$GITHUB_OUTPUT"; else echo 'slots=["1","2"]' >> "$GITHUB_OUTPUT"; fi
+  probe:
+    needs: resolve
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: ${{ fromJSON(needs.resolve.outputs.slots) }}
+    concurrency:
+      group: probe-${{ matrix.slot }}
+      cancel-in-progress: false
+    steps:
+      - run: echo "slot=${{ matrix.slot }}"
