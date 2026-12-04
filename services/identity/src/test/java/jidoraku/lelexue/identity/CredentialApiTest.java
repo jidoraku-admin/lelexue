@@ -85,4 +85,32 @@ class CredentialApiTest {
                 .content("{\"oldPassword\":\"" + PASSWORD + "\",\"newPassword\":\"new-password-2\"}"))
                 .andExpect(status().isOk());
     }
+
+    @Autowired
+    private SessionService sessions;
+
+    private String changeBody(String oldPw, String keep) {
+        return "{\"oldPassword\":\"" + oldPw + "\",\"newPassword\":\"new-password-2\""
+                + (keep == null ? "" : ",\"keepSessionToken\":\"" + keep + "\"") + "}";
+    }
+
+    @Test
+    void changePasswordRevokesOtherSessionsAndKeepsCurrent() throws Exception {
+        SessionService.Session cur = sessions.issue("capi-p1", AccountKind.PARENT);
+        SessionService.Session other = sessions.issue("capi-p1", AccountKind.PARENT);
+        mvc.perform(post("/api/identity/accounts/capi-p1/password").with(svc())
+                .contentType(MediaType.APPLICATION_JSON).content(changeBody(PASSWORD, cur.token())))
+                .andExpect(status().isOk());
+        sessions.validate(cur.token());
+        org.junit.jupiter.api.Assertions.assertThrows(CredentialException.class, () -> sessions.validate(other.token()));
+    }
+
+    @Test
+    void wrongOldPasswordKeepsAllSessions() throws Exception {
+        SessionService.Session s = sessions.issue("capi-p1", AccountKind.PARENT);
+        mvc.perform(post("/api/identity/accounts/capi-p1/password").with(svc())
+                .contentType(MediaType.APPLICATION_JSON).content(changeBody("wrong-password-9", null)))
+                .andExpect(status().isUnauthorized());
+        sessions.validate(s.token());
+    }
 }

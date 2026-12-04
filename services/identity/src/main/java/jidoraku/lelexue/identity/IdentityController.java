@@ -81,7 +81,7 @@ public class IdentityController {
 
     public record CredentialRequest(String loginName, String password) {}
     public record LoginRequest(String type, String loginName, String password) {}
-    public record ChangePasswordRequest(String oldPassword, String newPassword) {}
+    public record ChangePasswordRequest(String oldPassword, String newPassword, String keepSessionToken) {}
     public record LoginResponse(String userId, String kind, String sessionToken, String expiresAt) {}
     public record SessionRequest(String sessionToken) {}
 
@@ -119,6 +119,8 @@ public class IdentityController {
     @PostMapping("/accounts/{userId}/password")
     public Map<String, String> changePassword(@PathVariable String userId, @RequestBody ChangePasswordRequest body) {
         service.changePassword(userId, body.oldPassword(), body.newPassword());
+        // S-15-e：口令改成功后撤销其他会话；keepSessionToken 可选，用于保留当前会话。
+        sessions.revokeAll(userId, body.keepSessionToken());
         return Map.of("userId", userId);
     }
 
