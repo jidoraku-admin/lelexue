@@ -21,6 +21,11 @@ on:
         description: 科目 key，如 shared、english
         required: true
         type: string
+      slot:
+        description: 并行槽（1 或 2）；留空则两槽都跑
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -58,6 +63,7 @@ jobs:
           MERGED: ${{ github.event.pull_request.merged }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
           INPUT_SUBJECT: ${{ inputs.subject }}
+          INPUT_SLOT: ${{ inputs.slot }}
           LABEL_NAME: ${{ github.event.label.name }}
           ISSUE_NUM: ${{ github.event.issue.number }}
         run: |
@@ -89,6 +95,10 @@ jobs:
             echo "label=$(echo "$ROW" | jq -r .label)"
             echo "issue=$(echo "$ROW" | jq -r .issue)"
             echo "ref=$REF"
+            # 并行槽：工作模式默认两槽并行（WBS 并行关系）；自派发的下一轮只跑本槽；审核与其他模式只跑一槽
+            if [ "$MODE" = "work" ] && [ -n "${INPUT_SLOT:-}" ]; then echo 'slots=["'"$INPUT_SLOT"'"]'
+            elif [ "$MODE" = "work" ]; then echo 'slots=["1","2"]'
+            else echo 'slots=["1"]'; fi
           } >> "$GITHUB_OUTPUT"
 
   loop:
@@ -116,8 +126,12 @@ jobs:
       DP_TEST_MYSQL_URL: "jdbc:mysql://127.0.0.1:3306/dp_test?allowPublicKeyRetrieval=true&useSSL=false"
       DP_TEST_MYSQL_USER: dp_ci
       DP_TEST_MYSQL_PASSWORD: ci-ephemeral-password
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: ${{ fromJSON(needs.resolve.outputs.slots) }}
     concurrency:
-      group: subject-loop-${{ needs.resolve.outputs.subject }}
+      group: subject-loop-${{ needs.resolve.outputs.subject }}-${{ matrix.slot }}
       cancel-in-progress: false
     steps:
       - name: 检出
@@ -207,6 +221,7 @@ jobs:
             你是乐乐学项目的「${{ needs.resolve.outputs.label }}对话」，负责 #${{ needs.resolve.outputs.issue }}。
             签名格式为【工作类型｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】，工作类型按 CLAUDE.md（设计、开发、运营、能力）。
             这是无人值守运行，不要提问；大事由你决定并记录。
+            并行槽：你是本科目的第 ${{ matrix.slot }} 槽（同科目共 2 槽并行，各槽互不交叉）。依据 WBS 的依赖与「并行关系」列，找出本轮可推进的泳道，按 WBS 行号顺序排列，已有 issue 的泳道视为已被认领、跳过；你只认领排在第 ${{ matrix.slot }} 位的那一条。若该槽位没有可认领的泳道，按第 2 条的规则留言说明后退出。
 
             1. 读取 CLAUDE.md、docs/ownership.md、docs/planning/ 中本科目的 WBS，以及 docs/decisions/ 中最新的决定（尤其 0040：日期仅作参考，依赖完成即开工）。读取 #${{ needs.resolve.outputs.issue }} 的最新内容与评论。
             2. 找出可推进的一步：依据依赖关系与阶段标签，只做一步。只有进入开发的依据需要总监定稿；收集数据、设计故事情节等非开发任务不需要定稿，直接执行。WBS 中标注「已定」且依赖已满足的行可以开工。
@@ -241,7 +256,8 @@ jobs:
             | jq --arg p "$PREFIX" --arg t "$RUN_START" '[.[] | select(.head.ref | startswith($p)) | select(.created_at >= $t)] | length')
           # 连续无 PR 的轮数，记在 issue 正文末尾的标记里
           BODY=$(gh issue view "$ISSUE" --json body --jq .body)
-          IDLE=$(printf '%s' "$BODY" | grep -o '<!-- loop-idle: [0-9]* -->' | grep -o '[0-9]*' | tail -1 || true)
+          SLOT="${{ matrix.slot }}"
+          IDLE=$(printf '%s' "$BODY" | grep -o "<!-- loop-idle-slot-$SLOT: [0-9]* -->" | grep -o '[0-9]*' | tail -1 || true)
           IDLE=${IDLE:-0}
           if [ "$NEW_PR" -gt 0 ]; then
             NEXT=0
@@ -253,8 +269,8 @@ jobs:
           # 停止时把计数清零，人工移除 needs-decision 后可重新开始
           MARK=$NEXT
           if [ "$STOP" = true ]; then MARK=0; fi
-          CLEAN=$(printf '%s' "$BODY" | sed '/<!-- loop-idle: [0-9]* -->/d')
-          printf '%s\n\n<!-- loop-idle: %s -->\n' "$CLEAN" "$MARK" > /tmp/body.md
+          CLEAN=$(printf '%s' "$BODY" | sed "/<!-- loop-idle-slot-$SLOT: [0-9]* -->/d")
+          printf '%s\n\n<!-- loop-idle-slot-%s: %s -->\n' "$CLEAN" "$SLOT" "$MARK" > /tmp/body.md
           gh api -X PATCH "repos/$R/issues/$ISSUE" -F "body=@/tmp/body.md" > /dev/null
           if [ "$NEW_PR" -eq 0 ]; then
             [ -n "$FINAL" ] || FINAL="（本轮对话没有输出文字说明）" 
@@ -273,7 +289,7 @@ jobs:
             exit 0
           fi
           gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
-            -f ref=main -f "inputs[subject]=$SUBJECT"
+            -f ref=main -f "inputs[subject]=$SUBJECT" -f "inputs[slot]=${{ matrix.slot }}"
           echo "本轮无新 PR（连续 $NEXT 轮），已派发下一轮。"
 
       - name: 审核模式：总监审核本 PR
