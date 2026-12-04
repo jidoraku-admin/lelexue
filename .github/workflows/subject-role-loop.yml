@@ -141,6 +141,10 @@ jobs:
           fi
           echo "stop=false" >> "$GITHUB_OUTPUT"
 
+      - name: 记录本轮开始时间
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
+        run: echo "RUN_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
+
       - name: 工作模式：唤起科目对话推进一步
         id: work
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
@@ -171,7 +175,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE: ${{ needs.resolve.outputs.issue }}
           SUBJECT: ${{ needs.resolve.outputs.subject }}
-          RUN_START: ${{ github.run_started_at }}
           AGENT_FILE: ${{ steps.work.outputs.execution_file }}
         run: |
           set -euo pipefail
@@ -180,7 +183,7 @@ jobs:
           # 本轮是否开了新 PR（PR 打开会触发审核事件，链条由 PR 事件继续）
           # 无新 PR 时，把本轮对话的最终说明贴到科目 issue，便于判断卡在哪里
           if [ -n "${AGENT_FILE:-}" ] && [ -f "$AGENT_FILE" ]; then
-            FINAL=$(jq -r '[.[] | select(.type == "assistant") | .message.content[]? | select(.type == "text") | .text] | last // ""' "$AGENT_FILE" 2>/dev/null | head -c 2000 || true)
+            FINAL=$(jq -r '( [ .[]? | select(.type == "result") | .result ] | last ) // ( [ .[]? | select(.type == "assistant") | .message.content[]? | select(.type == "text") | .text ] | last ) // ""' "$AGENT_FILE" 2>/dev/null | head -c 2000 || true)
           else
             FINAL=""
           fi
@@ -203,7 +206,8 @@ jobs:
           CLEAN=$(printf '%s' "$BODY" | sed '/<!-- loop-idle: [0-9]* -->/d')
           printf '%s\n\n<!-- loop-idle: %s -->\n' "$CLEAN" "$MARK" > /tmp/body.md
           gh api -X PATCH "repos/$R/issues/$ISSUE" -F "body=@/tmp/body.md" > /dev/null
-          if [ "$NEW_PR" -eq 0 ] && [ -n "$FINAL" ]; then
+          if [ "$NEW_PR" -eq 0 ]; then
+            [ -n "$FINAL" ] || FINAL="（本轮对话没有输出文字说明）" 
             gh api -X POST "repos/$R/issues/$ISSUE/comments" \
               -f body="$(printf '【事件循环｜%s｜#%s】本轮无新 PR，对话最终说明：\n\n%s' "$SUBJECT" "$ISSUE" "$FINAL")" > /dev/null || true
           fi
