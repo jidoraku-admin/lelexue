@@ -379,6 +379,74 @@ public final class IdentityService {
         }
     }
 
+    /** 母账号设置或更正所属学生的出生年份（§10.2）。合法范围：当前年份 − 100 至当前年份。写审计。 */
+    public void setBirthYear(String parentId, String studentId, int birthYear) {
+        setBirthYear(parentId, studentId, birthYear, java.time.Year.now().getValue());
+    }
+
+    void setBirthYear(String parentId, String studentId, int birthYear, int currentYear) {
+        if (birthYear < currentYear - 100 || birthYear > currentYear) {
+            throw new IdentityException("birthYear out of range");
+        }
+        try (Connection c = dataSource.getConnection()) {
+            c.setAutoCommit(false);
+            try {
+                try (PreparedStatement ps = c.prepareStatement(
+                        "UPDATE identity_account SET birth_year = ? WHERE user_id = ? AND parent_id = ? AND kind = 'STUDENT'")) {
+                    ps.setInt(1, birthYear);
+                    ps.setString(2, studentId);
+                    ps.setString(3, parentId);
+                    if (ps.executeUpdate() == 0) {
+                        throw new IdentityException(IdentityException.NOT_FOUND, "student does not belong to this parent");
+                    }
+                }
+                try (PreparedStatement ps = c.prepareStatement(
+                        "INSERT INTO identity_birth_year_audit (operator_id, target_id) VALUES (?, ?)")) {
+                    ps.setString(1, parentId);
+                    ps.setString(2, studentId);
+                    ps.executeUpdate();
+                }
+                c.commit();
+            } catch (RuntimeException | SQLException e) {
+                c.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("set birth year failed: " + e.getMessage());
+        }
+    }
+
+    /** 年龄段判定（§10.1）：只在服务端完成。 */
+    public MinorState getMinorState(String userId) {
+        return getMinorState(userId, java.time.Year.now().getValue());
+    }
+
+    MinorState getMinorState(String userId, int currentYear) {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT kind, birth_year FROM identity_account WHERE user_id = ?")) {
+            ps.setString(1, userId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new IdentityException(IdentityException.NOT_FOUND, "unknown account: " + userId);
+                }
+                if (AccountKind.valueOf(rs.getString(1)) != AccountKind.STUDENT) {
+                    return new MinorState(userId, false, "adult", java.util.List.of());
+                }
+                int year = rs.getInt(2);
+                if (rs.wasNull()) {
+                    return new MinorState(userId, true, "default", MinorState.MINOR_RESTRICTIONS);
+                }
+                // 年份差保守计算：宁可多判，不少判
+                boolean minor = currentYear - year <= 16;
+                return new MinorState(userId, minor, "birthYear",
+                        minor ? MinorState.MINOR_RESTRICTIONS : java.util.List.of());
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("get minor state failed: " + e.getMessage());
+        }
+    }
+
     /** 已占用的席位数。 */
     public int seatsUsed(String parentId) {
         try (Connection c = dataSource.getConnection()) {
