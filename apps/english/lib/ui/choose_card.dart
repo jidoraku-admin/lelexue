@@ -1,0 +1,53 @@
+import 'package:material_ui/material_ui.dart';
+
+/// 选择题界面组件（WBS 9.3，英语-38）。
+///
+/// 只负责展示与交互：题干文字（可选）与选项，选项只能选一次。
+/// 判题交给 judgeChoose；看图题的图片由上层通过 [stemWidget] 传入。
+class ChooseCard extends StatefulWidget {
+  const ChooseCard({
+    super.key,
+    this.stemText,
+    this.stemWidget,
+    required this.options,
+    required this.onChoose,
+  });
+
+  final String? stemText;
+  final Widget? stemWidget;
+  final List<String> options;
+  final void Function(int index) onChoose;
+
+  @override
+  State<ChooseCard> createState() => _ChooseCardState();
+}
+
+class _ChooseCardState extends State<ChooseCard> {
+  int? _chosen;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (widget.stemWidget != null) widget.stemWidget!,
+        if (widget.stemText != null)
+          Text(widget.stemText!, key: const Key('ch-stem')),
+        for (var i = 0; i < widget.options.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: OutlinedButton(
+              key: Key('ch-option-$i'),
+              onPressed: _chosen != null
+                  ? null
+                  : () {
+                      setState(() => _chosen = i);
+                      widget.onChoose(i);
+                    },
+              child: Text(widget.options[i]),
+            ),
+          ),
+      ],
+    );
+  }
+}
