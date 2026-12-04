@@ -164,6 +164,26 @@ jobs:
           fi
           echo "stop=false" >> "$GITHUB_OUTPUT"
 
+      - name: 禁止直推 main（pre-push 钩子，所有 git push 生效）
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
+        run: |
+          set -euo pipefail
+          HOOKS="$RUNNER_TEMP/hooks"
+          mkdir -p "$HOOKS"
+          cat > "$HOOKS/pre-push" <<'HOOK'
+          #!/bin/sh
+          while read lref lsha rref rsha; do
+            case "$rref" in
+              refs/heads/main|refs/heads/master)
+                echo "拒绝：禁止直接推送 $rref，须从 feat/ 分支开 PR。" >&2
+                exit 1 ;;
+            esac
+          done
+          exit 0
+          HOOK
+          chmod +x "$HOOKS/pre-push"
+          git config --global core.hooksPath "$HOOKS"
+
       - name: 预装 Flutter（工作运行的测试环境，由工作流安装，不交给对话安装）
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         uses: subosito/flutter-action@v2
