@@ -159,6 +159,40 @@ Identity.changePassword(parentSession, oldPassword, newPassword) -> void
 3. 家长登录开放时间已统一为 2027 年 1 月 2 日，见决定 0029 第 1 条。
 4. 法务对「账号加密码」方案的确认已完成（2026-12-03，真人转达，见决定 0029 第三节）。口令哈希：PBKDF2-HMAC-SHA256，600,000 次迭代，16 字节随机盐，不明文、不可逆、不写日志。
 
+### 9.7 login 接口定义（S-15-c，共通-18，#513）
+
+依据：WBS 行 S-15-c；对接 #322 已合并的凭证实现（`services/identity`，S-15-a）。本节把 9.2 的签名固定为可实现的契约，S-17-a、S-15-g、S-36-a 以此为依赖。
+
+**签名**
+
+```text
+Identity.login({type: "parent" | "student", loginName, password}) -> Session
+POST /login  body {loginName, password}  ->  200 {userId, kind}      // #322 当前形态，kind 为 PARENT 或 STUDENT
+```
+
+- 规范层（客户端可见）返回 `Session`；#322 的 HTTP 层先返回 `{userId, kind}`，由会话服务（S-31）在其上签发 `Session`。两者字段对应：`userId`→`Session.userId`，`kind`→角色。
+- `type` 只是调用方意图。服务端以登录名所属账号类型为准；类型不符按 `invalid_credentials` 处理，不暴露账号类型。
+- 登录名按小写规范化后比较（与 #322 `normalise` 一致）。
+
+**错误码**
+
+| code | HTTP | 触发 | 说明 |
+| --- | --- | --- | --- |
+| `invalid_credentials` | 401 | 账号不存在、口令错误、类型不符 | 三种情形返回体与耗时接近（账号不存在时做一次假哈希校验） |
+| `locked` | 423 | 连续 5 次失败后 15 分钟内 | 锁定期间正确口令同样拒绝；失败计数对不存在的登录名同样生效 |
+| `bad_request` | 400 | 缺字段或格式非法 | 其他 `IdentityException` |
+
+响应体统一为 `{"error": "<code>"}`，不带口令、哈希或账号是否存在的信息。
+
+**副作用与审计**
+
+- 成功：清零该登录名失败计数；写审计（时间、`UserId`、来源 IP）。
+- 失败：计数加一；写审计（时间、登录名对应的 `UserId`（不存在则空）、来源 IP）。任何情形不记录口令。
+
+**不在本接口范围**：会话签发与刷新（S-31）、changePassword（S-15-e）、监护人同意（S-15-g）、未成年人模式（S-36-a）。
+
+**与实现的差距（交 S-15-d 处理）**：审计写入与 `type` 校验在 #322 中未见，S-15-d 补齐。
+
 ### 9.6 四维自审（stage:design）
 
 - 技术：与第 3、5、7、8 节一致；不引入外部服务（0014、0017）；口令哈希、失败锁定与防枚举规则均可测试。通过。待决定事项见 9.5，不阻塞定稿。
