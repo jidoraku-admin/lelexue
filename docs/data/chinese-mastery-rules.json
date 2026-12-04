@@ -1,0 +1,13 @@
+{
+  "subject": "chinese",
+  "note": "CH-15-a 草案：mastery-rules/chinese.json 的内容（格式见 services/data-platform/MASTERY_RULES.md）。接入由 D-06b 审核；itemType 'application' 为运用类题型组（句中选词、举一反三、阅读选择）。",
+  "rules": [
+    {"level": 1, "itemType": null, "metric": "accuracy", "threshold": 0.8, "minCount": 5, "window": "all"},
+    {"level": 2, "itemType": "application", "metric": "accuracy", "threshold": 0.85, "minCount": 6, "window": "attempt"},
+    {"level": 3, "itemType": null, "metric": "spaced_review_pass", "threshold": null, "minCount": 2, "window": "all", "reviewGapDays": 7}
+  ],
+  "xp": {
+    "perStarFirstReached": {"1": 20, "2": 30, "3": 50},
+    "levelThresholds": [0, 100, 250, 450, 700, 1000]
+  }
+}
