@@ -82,6 +82,17 @@ public final class IdentityService {
      * 失败计数对所有登录名生效，包括不存在的登录名（identity.md §9.4）。
      */
     public LoginResult login(String loginName, String password) {
+        return login(loginName, password, null, null);
+    }
+
+    /**
+     * 同上，并按 identity.md §9.7 校验调用方意图 type（parent 或 student，null 表示不校验）并写审计。
+     * type 与账号类型不符按 invalid_credentials 处理；type 取值非法为 bad_request。
+     */
+    public LoginResult login(String loginName, String password, String type, String sourceIp) {
+        if (type != null && !"parent".equals(type) && !"student".equals(type)) {
+            throw new IdentityException("type must be parent or student");
+        }
         String key = normalise(loginName);
         if (lockout.isLocked(key)) {
             throw new CredentialException(CredentialException.LOCKED);
@@ -89,15 +100,35 @@ public final class IdentityService {
         StoredCredential stored = findCredential(key);
         if (stored == null) {
             hasher.verify(password == null ? "" : password, dummyHash);
-            lockout.recordFailure(key);
-            throw new CredentialException(CredentialException.INVALID_CREDENTIALS);
+            return fail(key, null, sourceIp);
         }
-        if (!hasher.verify(password, stored.passwordHash())) {
-            lockout.recordFailure(key);
-            throw new CredentialException(CredentialException.INVALID_CREDENTIALS);
+        boolean passwordOk = hasher.verify(password, stored.passwordHash());
+        boolean typeOk = type == null || stored.kind().name().equalsIgnoreCase(type);
+        if (!passwordOk || !typeOk) {
+            return fail(key, stored.userId(), sourceIp);
         }
         lockout.recordSuccess(key);
+        writeAudit(stored.userId(), true, sourceIp);
         return new LoginResult(stored.userId(), stored.kind());
+    }
+
+    private LoginResult fail(String key, String userId, String sourceIp) {
+        lockout.recordFailure(key);
+        writeAudit(userId, false, sourceIp);
+        throw new CredentialException(CredentialException.INVALID_CREDENTIALS);
+    }
+
+    private void writeAudit(String userId, boolean success, String sourceIp) {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "INSERT INTO identity_login_audit (user_id, success, source_ip) VALUES (?, ?, ?)")) {
+            ps.setString(1, userId);
+            ps.setBoolean(2, success);
+            ps.setString(3, sourceIp);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new IdentityException("login audit failed");
+        }
     }
 
     /**

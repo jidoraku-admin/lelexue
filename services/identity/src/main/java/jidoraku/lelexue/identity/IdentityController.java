@@ -78,7 +78,7 @@ public class IdentityController {
     }
 
     public record CredentialRequest(String loginName, String password) {}
-    public record LoginRequest(String loginName, String password) {}
+    public record LoginRequest(String type, String loginName, String password) {}
     public record ChangePasswordRequest(String oldPassword, String newPassword) {}
     public record LoginResponse(String userId, String kind) {}
 
@@ -91,8 +91,9 @@ public class IdentityController {
 
     /** 账号加口令登录。成功返回 UserId 与账号类型；会话令牌由会话服务提供（S-31）。 */
     @PostMapping("/login")
-    public LoginResponse login(@RequestBody LoginRequest body) {
-        IdentityService.LoginResult result = service.login(body.loginName(), body.password());
+    public LoginResponse login(@RequestBody LoginRequest body, jakarta.servlet.http.HttpServletRequest request) {
+        IdentityService.LoginResult result = service.login(
+                body.loginName(), body.password(), body.type(), request.getRemoteAddr());
         return new LoginResponse(result.userId(), result.kind().name());
     }
 
