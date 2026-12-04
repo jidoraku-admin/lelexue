@@ -115,6 +115,49 @@ Identity.resetStudentPassword(parentSession, studentUserId, newPassword) -> void
 2. 班级或机构母账号下的学生登录名是否全局唯一。已定（真人 2026-12-03）：全局唯一，见决定 0028。
 3. 第 6 节与第 7 节对家长登录是否对外开放的描述不一致（第 6 节写「不开放」，第 7 节写「可以开放」）。学生登录不依赖此结论，但需总监统一。
 
+### 8.5 学生登录名与口令接口定义（S-17-a，共通-19，#520）
+
+依据：WBS 行 S-17-a；决定 0028 第 3 条（登录名全局唯一）；对接 `services/identity` 已有的 `createStudent`、`resetStudentPassword`、`CredentialRules`。S-17-b（实现）、S-17-c（接入）、S-38-a、S-31-a 以此为依赖。
+
+**登录名规则（判定函数 `isStudentLoginName`）**
+
+- 正则：`^[a-z0-9]{4,16}$`。创建前按小写规范化（与 login 的 `normalise` 一致），规范化后再判定与比较。
+- 不得包含姓名、生日、学校名（第 1 节）。系统无法判定语义，由家长创建时自行遵守；界面须提示。
+- 保留词：`admin`、`root`、`system`、`support`、`test` 不可用（小事，共通写定；实现时加入判定，返回 `bad_request`）。
+
+**全局唯一判定**
+
+- 唯一范围：家长与学生共用同一登录名空间，规范化后全系统唯一（存储层 `uq_identity_login` 对 `login_name` 唯一，不分账号类型；家长名 6–20 位，学生名 4–16 位，6–16 位的重叠区间也不可重复）。
+- 判定以存储层唯一约束为准，不先查后写：撞约束即返回 `login_name_taken`（HTTP 409）。不提供「登录名是否可用」的独立查询接口，避免被用来枚举账号。
+- 登录名创建后不可修改；学生解除关联（`unlink`）后登录名仍占用，不释放（避免被他人抢注后冒充）。
+
+**口令由家长设置**
+
+```text
+Identity.createStudent(parentSession, {studentUserId, loginName, password?}) -> UserId
+Identity.resetStudentPassword(parentSession, studentUserId, newPassword) -> void
+POST /parents/{parentId}/students                         body {studentId, loginName, password?}  -> 201 {userId}
+POST /parents/{parentId}/students/{studentId}/password    body {password}                         -> 200 {studentId}
+```
+
+- 口令 6–32 位，不得与该学生登录名相同（`isValidStudentPassword`）。只保存哈希（9.5 第 4 条：PBKDF2-HMAC-SHA256，600,000 次，16 字节盐）。
+- `password` 缺省时只建账号，口令未设置前该学生不能登录（返回 `invalid_credentials`）。
+- 只有归属该学生的母账号会话可调用；学生不能自改口令（8.4 第 1 条）。归属校验在服务端做，不信任调用方传入的 `parentId`；会话校验由 S-31 提供。
+- 重置口令不清零失败计数，也不解除已有锁定。重置成功后撤销该学生所有会话（S-31 接入时实现）。
+- 创建占用一个席位；无席位返回 `no_seat`（HTTP 409）。
+
+**错误码（在 9.7 基础上增补）**
+
+| code | HTTP | 触发 |
+| --- | --- | --- |
+| `bad_request` | 400 | 登录名或口令格式非法、保留词 |
+| `login_name_taken` | 409 | 登录名已被占用（含家长名） |
+| `no_seat` | 409 | 席位已满 |
+| `forbidden` | 403 | 调用者不是所属母账号（含学生会话） |
+| `not_found` | 404 | 学生不存在或不属于该母账号（两种情形同一返回，不暴露他人账号） |
+
+**与实现的差距（交 S-17-b 处理）**：当前实现把所有 `IdentityException` 统一当作 400，需区分 `login_name_taken`、`no_seat`、`forbidden`、`not_found`；保留词判定与规范化尚未加入 `createStudent`；重置口令后的会话撤销待 S-31。
+
 ## 9. 家长登录设计（草案，未启用）
 
 - 状态：设计草案，stage:design，不启用。依据：0019（家长账号加密码，本地运行，不走短信）。家长登录排在 P3 之后开发（0015 第二条 (a)）；开放前须按第 4 节与第 7 节重新确认法务结论，并由真人确认开放时间。定稿前不开发。
