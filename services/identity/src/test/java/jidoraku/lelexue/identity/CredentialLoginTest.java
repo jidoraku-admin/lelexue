@@ -51,6 +51,31 @@ class CredentialLoginTest {
         assertEquals(AccountKind.PARENT, r.kind());
     }
 
+    private int auditRows(String where) throws Exception {
+        try (var c = ds.getConnection(); var st = c.createStatement();
+             var rs = st.executeQuery("SELECT COUNT(*) FROM identity_login_audit WHERE " + where)) {
+            rs.next();
+            return rs.getInt(1);
+        }
+    }
+
+    @Test
+    void successAndFailureAreAuditedWithoutPassword() throws Exception {
+        svc.login("parentone", PASSWORD, "parent", "10.0.0.7");
+        assertCode(CredentialException.INVALID_CREDENTIALS, () -> svc.login("parentone", "wrong-password-9", "parent", "10.0.0.8"));
+        assertCode(CredentialException.INVALID_CREDENTIALS, () -> svc.login("nobodyhere1", PASSWORD, "parent", "10.0.0.9"));
+        assertEquals(1, auditRows("success = 1 AND user_id = 'cp1' AND source_ip = '10.0.0.7'"));
+        assertEquals(1, auditRows("success = 0 AND user_id = 'cp1' AND source_ip = '10.0.0.8'"));
+        assertEquals(1, auditRows("success = 0 AND user_id IS NULL AND source_ip = '10.0.0.9'"));
+    }
+
+    @Test
+    void typeMismatchIsInvalidCredentialsAndCountsAsFailure() throws Exception {
+        assertCode(CredentialException.INVALID_CREDENTIALS, () -> svc.login("parentone", PASSWORD, "student", "10.0.0.7"));
+        assertEquals(1, auditRows("success = 0 AND user_id = 'cp1'"));
+        assertThrows(IdentityException.class, () -> svc.login("parentone", PASSWORD, "admin", "10.0.0.7"));
+    }
+
     @Test
     void loginNameIsCaseInsensitive() {
         assertEquals("cp1", svc.login("ParentOne", PASSWORD).userId());
