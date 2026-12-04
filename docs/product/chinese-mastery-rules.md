@@ -1,6 +1,6 @@
 # 语文：经验、掌握度与奖励规则（CH-15-a，语文-12）
 
-> 依据：0022 第 3 条（经验只来自掌握）、0039 裁-7（沿用数据平台规则 JSON）、`services/data-platform/MASTERY_RULES.md`。数值草案在 `docs/data/chinese-mastery-rules.json`，D-06b 审核格式后落到 `mastery-rules/chinese.json`。经验与等级的计算在 CH-15-c；掌握事件接入在 CH-15-e（第一单元验收后）。
+> 依据：0022 第 3 条（经验只来自掌握）、0039 裁-7（沿用数据平台规则 JSON）、`services/data-platform/MASTERY_RULES.md`。CH-15-b 已拆出：规则在 `apps/chinese/mastery-rules/chinese.json`（仅 subject 与 rules，供 D-06b 审核格式），经验在 `apps/chinese/mastery-rules/chinese-xp.json`。经验与等级的计算在 CH-15-c；掌握事件接入在 CH-15-e（第一单元验收后）。
 
 ## 1. 掌握星级（每个知识点）
 
