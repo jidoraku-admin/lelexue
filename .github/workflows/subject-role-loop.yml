@@ -97,6 +97,25 @@ jobs:
     if: needs.resolve.outputs.mode != 'none'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root-only-ephemeral
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci-root-only-ephemeral"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=30
+    env:
+      IDENTITY_TEST_DB_URL: "jdbc:mysql://127.0.0.1:3306/identity_test?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+      IDENTITY_TEST_DB_USER: identity_ci
+      IDENTITY_TEST_DB_PASSWORD: ci-ephemeral-password
+      DP_TEST_MYSQL_URL: "jdbc:mysql://127.0.0.1:3306/dp_test?allowPublicKeyRetrieval=true&useSSL=false"
+      DP_TEST_MYSQL_USER: dp_ci
+      DP_TEST_MYSQL_PASSWORD: ci-ephemeral-password
     concurrency:
       group: subject-loop-${{ needs.resolve.outputs.subject }}
       cancel-in-progress: false
@@ -147,6 +166,26 @@ jobs:
         with:
           channel: stable
           cache: true
+
+      - name: 安装 JDK 21（后端 mvn test）
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: 准备测试数据库（identity_test、dp_test）
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -uroot -pci-root-only-ephemeral -e "
+            CREATE DATABASE IF NOT EXISTS identity_test;
+            CREATE DATABASE IF NOT EXISTS dp_test;
+            CREATE USER IF NOT EXISTS 'identity_ci'@'%' IDENTIFIED BY 'ci-ephemeral-password';
+            CREATE USER IF NOT EXISTS 'dp_ci'@'%' IDENTIFIED BY 'ci-ephemeral-password';
+            GRANT ALL ON identity_test.* TO 'identity_ci'@'%';
+            GRANT ALL ON dp_test.* TO 'dp_ci'@'%';
+            FLUSH PRIVILEGES;"
 
       - name: 记录本轮开始时间
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
