@@ -27,9 +27,11 @@ public class IdentityController {
     public record EntitlementResponse(boolean paid, boolean trialActive, boolean active) {}
 
     private final IdentityService service;
+    private final SessionService sessions;
 
-    public IdentityController(IdentityService service) {
+    public IdentityController(IdentityService service, SessionService sessions) {
         this.service = service;
+        this.sessions = sessions;
     }
 
     @PostMapping("/parents")
@@ -80,7 +82,8 @@ public class IdentityController {
     public record CredentialRequest(String loginName, String password) {}
     public record LoginRequest(String type, String loginName, String password) {}
     public record ChangePasswordRequest(String oldPassword, String newPassword) {}
-    public record LoginResponse(String userId, String kind) {}
+    public record LoginResponse(String userId, String kind, String sessionToken, String expiresAt) {}
+    public record SessionRequest(String sessionToken) {}
 
     /** 为家长账号设置登录名与口令（只能设置一次）。 */
     @PostMapping("/parents/{parentId}/credential")
@@ -89,12 +92,27 @@ public class IdentityController {
         return Map.of("userId", parentId);
     }
 
-    /** 账号加口令登录。成功返回 UserId 与账号类型；会话令牌由会话服务提供（S-31）。 */
+    /** 账号加口令登录。成功返回 UserId 与账号类型；同时签发会话令牌（S-31-a）。 */
     @PostMapping("/login")
     public LoginResponse login(@RequestBody LoginRequest body, jakarta.servlet.http.HttpServletRequest request) {
         IdentityService.LoginResult result = service.login(
                 body.loginName(), body.password(), body.type(), request.getRemoteAddr());
-        return new LoginResponse(result.userId(), result.kind().name());
+        SessionService.Session session = sessions.issue(result.userId(), result.kind());
+        return new LoginResponse(result.userId(), result.kind().name(), session.token(), session.expiresAt().toString());
+    }
+
+    /** 刷新会话：旧令牌作废，返回新令牌（S-31-a）。 */
+    @PostMapping("/sessions/refresh")
+    public LoginResponse refresh(@RequestBody SessionRequest body) {
+        SessionService.Session session = sessions.refresh(body.sessionToken());
+        return new LoginResponse(session.userId(), session.kind().name(), session.token(), session.expiresAt().toString());
+    }
+
+    /** 登出：撤销令牌，幂等。 */
+    @PostMapping("/sessions/logout")
+    public Map<String, String> logout(@RequestBody SessionRequest body) {
+        sessions.logout(body.sessionToken());
+        return Map.of("status", "ok");
     }
 
     /** 修改口令，必须提供旧口令。 */
