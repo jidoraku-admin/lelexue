@@ -1,12 +1,8 @@
 name: 矩阵探针
 on:
+  pull_request:
+    types: [opened]
   workflow_dispatch:
-    inputs:
-      slot:
-        description: 槽
-        required: false
-        type: string
-        default: ""
 permissions:
   contents: read
 jobs:
@@ -17,9 +13,9 @@ jobs:
     steps:
       - id: r
         env:
-          INPUT_SLOT: ${{ inputs.slot }}
+
         run: |
-          if [ -n "${INPUT_SLOT:-}" ]; then echo 'slots=["'"$INPUT_SLOT"'"]' >> "$GITHUB_OUTPUT"; else echo 'slots=["1","2"]' >> "$GITHUB_OUTPUT"; fi
+          if false; then echo 'slots=["'"$INPUT_SLOT"'"]' >> "$GITHUB_OUTPUT"; else echo 'slots=["1","2"]' >> "$GITHUB_OUTPUT"; fi
   probe:
     needs: resolve
     runs-on: ubuntu-latest
