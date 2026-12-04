@@ -66,11 +66,11 @@ public final class IdentityService {
             ps.setString(2, hasher.hash(password));
             ps.setString(3, parentId);
             if (ps.executeUpdate() == 0) {
-                throw new IdentityException("parent account not found or already has a credential");
+                throw new IdentityException(IdentityException.NOT_FOUND, "parent account not found or already has a credential");
             }
         } catch (SQLException e) {
             if ("23000".equals(e.getSQLState())) {
-                throw new IdentityException("login name already in use");
+                throw new IdentityException(IdentityException.LOGIN_NAME_TAKEN, "login name already in use");
             }
             throw new IdentityException("set credential failed: " + e.getMessage());
         }
@@ -239,7 +239,8 @@ public final class IdentityService {
      * 由母账号创建学生账号并设置初始口令（identity.md §8.1，口令由家长设置）。
      * password 为 null 时只建账号，不能登录，直到母账号设置口令。
      */
-    public void createStudent(String parentId, String studentId, String loginName, String password) {
+    public void createStudent(String parentId, String studentId, String rawLoginName, String password) {
+        String loginName = rawLoginName == null ? null : rawLoginName.toLowerCase(Locale.ROOT);
         if (!CredentialRules.isStudentLoginName(loginName)) {
             throw new IdentityException("login name must be 4-16 lowercase letters or digits");
         }
@@ -252,11 +253,11 @@ public final class IdentityService {
                 Integer seatLimit = lockParent(c, parentId);
                 AccountKind parentKind = kindOf(c, parentId);
                 if (parentKind == AccountKind.STUDENT) {
-                    throw new IdentityException("students cannot create students");
+                    throw new IdentityException(IdentityException.FORBIDDEN, "students cannot create students");
                 }
                 int limit = seatLimit != null ? seatLimit : maxStudentsPerParent;
                 if (countSeats(c, parentId) >= limit) {
-                    throw new IdentityException("no seat left for this account");
+                    throw new IdentityException(IdentityException.NO_SEAT, "no seat left for this account");
                 }
                 insertAccount(c, studentId, AccountKind.STUDENT, loginName, parentId, null);
                 if (password != null) {
@@ -269,7 +270,7 @@ public final class IdentityService {
             } catch (SQLException e) {
                 c.rollback();
                 if ("23000".equals(e.getSQLState())) {
-                    throw new IdentityException("login name already in use");
+                    throw new IdentityException(IdentityException.LOGIN_NAME_TAKEN, "login name already in use");
                 }
                 throw new IdentityException("create student failed: " + e.getMessage());
             }
@@ -306,7 +307,7 @@ public final class IdentityService {
             ps.setString(2, parentId);
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) {
-                    throw new IdentityException("student does not belong to this parent");
+                    throw new IdentityException(IdentityException.NOT_FOUND, "student does not belong to this parent");
                 }
                 return rs.getString(1);
             }
@@ -321,7 +322,7 @@ public final class IdentityService {
             ps.setString(1, passwordHash);
             ps.setString(2, studentId);
             if (ps.executeUpdate() == 0) {
-                throw new IdentityException("student not found");
+                throw new IdentityException(IdentityException.NOT_FOUND, "student not found");
             }
         }
     }
@@ -334,7 +335,7 @@ public final class IdentityService {
             ps.setString(1, studentId);
             ps.setString(2, parentId);
             if (ps.executeUpdate() == 0) {
-                throw new IdentityException("student does not belong to this parent");
+                throw new IdentityException(IdentityException.NOT_FOUND, "student does not belong to this parent");
             }
         } catch (SQLException e) {
             throw new IdentityException("unlink failed: " + e.getMessage());
@@ -354,7 +355,7 @@ public final class IdentityService {
             ps.setString(1, stage);
             ps.setString(2, studentId);
             if (ps.executeUpdate() == 0) {
-                throw new IdentityException("student not found");
+                throw new IdentityException(IdentityException.NOT_FOUND, "student not found");
             }
         } catch (SQLException e) {
             throw new IdentityException("set stage failed: " + e.getMessage());
@@ -369,7 +370,7 @@ public final class IdentityService {
             ps.setString(1, studentId);
             try (java.sql.ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) {
-                    throw new IdentityException("student not found");
+                    throw new IdentityException(IdentityException.NOT_FOUND, "student not found");
                 }
                 return rs.getString(1);
             }
@@ -449,7 +450,7 @@ public final class IdentityService {
             ps.setString(1, parentId);
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) {
-                    throw new IdentityException("unknown account: " + parentId);
+                    throw new IdentityException(IdentityException.NOT_FOUND, "unknown account: " + parentId);
                 }
                 int value = rs.getInt(1);
                 return rs.wasNull() ? null : value;
@@ -462,7 +463,7 @@ public final class IdentityService {
             ps.setString(1, userId);
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) {
-                    throw new IdentityException("unknown account: " + userId);
+                    throw new IdentityException(IdentityException.NOT_FOUND, "unknown account: " + userId);
                 }
                 return AccountKind.valueOf(rs.getString(1));
             }

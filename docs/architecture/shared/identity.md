@@ -156,7 +156,7 @@ POST /parents/{parentId}/students/{studentId}/password    body {password}       
 | `forbidden` | 403 | 调用者不是所属母账号（含学生会话） |
 | `not_found` | 404 | 学生不存在或不属于该母账号（两种情形同一返回，不暴露他人账号） |
 
-**与实现的差距（交 S-17-b 处理）**：当前实现把所有 `IdentityException` 统一当作 400，需区分 `login_name_taken`、`no_seat`、`forbidden`、`not_found`；保留词判定与规范化尚未加入 `createStudent`；重置口令后的会话撤销待 S-31。
+**实现状态（S-17-b，#522）**：错误码细分、保留词与登录名小写规范化已实现（`IdentityException.code`，响应体 `{error: code, message}`）。`forbidden`（调用者非所属母账号）的会话校验与重置口令后的会话撤销待 S-31；服务层目前仅对「学生账号作为母账号创建学生」返回 `forbidden`。
 
 ## 9. 家长登录设计（草案，未启用）
 

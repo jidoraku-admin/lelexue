@@ -62,7 +62,27 @@ class IdentityApiTest {
     }
 
     @Test
-    void fourthStudentIsRejectedWith400() throws Exception {
+    void duplicateLoginNameIs409AndReservedIs400AndUnknownStudentIs404() throws Exception {
+        mvc.perform(post("/api/identity/parents").with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"userId\":\"api-p9\"}"));
+        mvc.perform(post("/api/identity/parents/api-p9/students").with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"studentId\":\"api-p9-s1\",\"loginName\":\"Apidup1\"}")).andExpect(status().isCreated());
+        mvc.perform(post("/api/identity/parents/api-p9/students").with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"studentId\":\"api-p9-s2\",\"loginName\":\"apidup1\"}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.error").value("login_name_taken"));
+        mvc.perform(post("/api/identity/parents/api-p9/students").with(svc()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"studentId\":\"api-p9-s3\",\"loginName\":\"admin\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("bad_request"));
+        mvc.perform(post("/api/identity/parents/api-p9/students/nobody/password").with(svc())
+                .contentType(MediaType.APPLICATION_JSON).content("{\"password\":\"abcdef12\"}"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.error").value("not_found"));
+    }
+
+    @Test
+    void fourthStudentIsRejectedWith409NoSeat() throws Exception {
         mvc.perform(post("/api/identity/parents").with(svc()).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"userId\":\"api-p2\"}"));
         for (int i = 1; i <= 3; i++) {
@@ -71,8 +91,8 @@ class IdentityApiTest {
         }
         mvc.perform(post("/api/identity/parents/api-p2/students").with(svc()).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"studentId\":\"api-p2-s4\",\"loginName\":\"apip2s4\"}"))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.error").exists());
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.error").value("no_seat"));
     }
 
     @Test

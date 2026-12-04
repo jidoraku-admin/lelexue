@@ -113,8 +113,13 @@ public class IdentityController {
     }
 
     @ExceptionHandler(IdentityException.class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public Map<String, String> onError(IdentityException e) {
-        return Map.of("error", e.getMessage());
+    public ResponseEntity<Map<String, String>> onError(IdentityException e) {
+        HttpStatus status = switch (e.getCode()) {
+            case IdentityException.LOGIN_NAME_TAKEN, IdentityException.NO_SEAT -> HttpStatus.CONFLICT;
+            case IdentityException.FORBIDDEN -> HttpStatus.FORBIDDEN;
+            case IdentityException.NOT_FOUND -> HttpStatus.NOT_FOUND;
+            default -> HttpStatus.BAD_REQUEST;
+        };
+        return ResponseEntity.status(status).body(Map.of("error", e.getCode(), "message", e.getMessage()));
     }
 }
