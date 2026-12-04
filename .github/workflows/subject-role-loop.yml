@@ -141,6 +141,13 @@ jobs:
           fi
           echo "stop=false" >> "$GITHUB_OUTPUT"
 
+      - name: 预装 Flutter（工作运行的测试环境，由工作流安装，不交给对话安装）
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
       - name: 记录本轮开始时间
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         run: echo "RUN_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
@@ -152,7 +159,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           allowed_bots: 'claude,github-actions'
-          claude_args: --model ${{ env.MODEL }} --allowedTools "Bash(git:*),Bash(gh:*),Bash(jq:*),Bash(grep:*),Bash(sed:*),Bash(awk:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(find:*),Bash(date:*),Bash(python3:*),Read,Edit,Write,Glob,Grep"
+          claude_args: --model ${{ env.MODEL }} --allowedTools "Bash(git:*),Bash(gh:*),Bash(jq:*),Bash(grep:*),Bash(sed:*),Bash(awk:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(find:*),Bash(date:*),Bash(python3:*),Bash(flutter:*),Bash(dart:*),Read,Edit,Write,Glob,Grep"
           prompt: |
             你是乐乐学项目的「${{ needs.resolve.outputs.label }}对话」，负责 #${{ needs.resolve.outputs.issue }}。
             签名格式为【工作类型｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】，工作类型按 CLAUDE.md（设计、开发、运营、能力）。
@@ -232,7 +239,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           allowed_bots: 'claude,github-actions'
-          claude_args: --model ${{ env.MODEL }} --allowedTools "Bash(git:*),Bash(gh:*),Bash(jq:*),Bash(grep:*),Bash(sed:*),Bash(awk:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(find:*),Bash(date:*),Bash(python3:*),Read,Edit,Write,Glob,Grep"
+          claude_args: --model ${{ env.MODEL }} --allowedTools "Bash(git:*),Bash(gh:*),Bash(jq:*),Bash(grep:*),Bash(sed:*),Bash(awk:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(find:*),Bash(date:*),Bash(python3:*),Bash(flutter:*),Bash(dart:*),Read,Edit,Write,Glob,Grep"
           prompt: |
             你是乐乐学项目的「项目总监」，审核本 PR：#${{ github.event.pull_request.number }}（分支 ${{ needs.resolve.outputs.ref }}，科目 ${{ needs.resolve.outputs.label }}，issue #${{ needs.resolve.outputs.issue }}）。
             这是无人值守运行，不要提问。
