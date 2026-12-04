@@ -232,7 +232,9 @@ POST /login  body {loginName, password}  ->  200 {userId, kind}      // #322 当
 - 成功：清零该登录名失败计数；写审计（时间、`UserId`、来源 IP）。
 - 失败：计数加一；写审计（时间、登录名对应的 `UserId`（不存在则空）、来源 IP）。任何情形不记录口令。
 
-**不在本接口范围**：会话签发与刷新（S-31）、changePassword（S-15-e）、监护人同意（S-15-g）、未成年人模式（S-36-a）。
+**实现状态（S-31-a，#527）**：`login` 响应追加 `sessionToken`、`expiresAt`；`POST /api/identity/sessions/refresh`（轮换，旧令牌作废，无效返回 401 `invalid_session`）与 `/sessions/logout`（幂等）已实现。令牌为 32 字节随机数，库中只存 SHA-256；有效期 `identity.session-ttl-minutes`（默认 120）。`SessionService.revokeAll` 供 S-15-e 与重置口令接入，尚未接入。
+
+**不在本接口范围**：会话校验接入各接口（S-31 后续）、changePassword（S-15-e）、监护人同意（S-15-g）、未成年人模式（S-36-a）。
 
 **与实现的差距（交 S-15-d 处理）**：审计写入与 `type` 校验在 #322 中未见，S-15-d 补齐。
 
