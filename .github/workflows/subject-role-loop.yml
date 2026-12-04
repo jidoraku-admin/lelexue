@@ -152,7 +152,7 @@ jobs:
             1. 读取 CLAUDE.md、docs/ownership.md、docs/planning/ 中本科目的 WBS，以及 docs/decisions/ 中最新的决定（尤其 0040：日期仅作参考，依赖完成即开工）。读取 #${{ needs.resolve.outputs.issue }} 的最新内容与评论。
             2. 找出可推进的一步：依据依赖关系与阶段标签，只做一步。只有进入开发的依据需要总监定稿；收集数据、设计故事情节等非开发任务不需要定稿，直接执行。WBS 中标注「已定」且依赖已满足的行可以开工。
                若 WBS 中有依赖已满足、尚无 issue 的泳道，则为该泳道建 issue（标题「<泳道号> <功能名>（<WBS 编号>）」，标签 role:<工作类型>），在该 issue 下工作，分支名 feat/<科目>-<泳道号>。
-               没有任何待办则直接退出，不发任何评论。
+               没有任何可推进的一步，或被依赖、阶段规则阻塞时，不得静默退出：在 #${{ needs.resolve.outputs.issue }} 留一句结论，写明阻塞原因，以及你检查过的 WBS 行号（签名格式同上），然后退出。
             3. 只修改本科目负责目录（见 docs/ownership.md），不改其他目录。
             4. 不直接向 main 推送。基于最新 main 切出 feat/<科目>-<简述>-<issue号> 分支，提交后用 gh api 开 PR（gh pr 与 GraphQL 不可用时用 REST）。PR 描述写明依据、改动内容，并附 analyze/test 的完整输出及 head sha。
             5. 为泳道建 issue 与分支是允许的；不创建定时任务或 agent；不改 WBS 的依赖与排期；不改阶段标签。
