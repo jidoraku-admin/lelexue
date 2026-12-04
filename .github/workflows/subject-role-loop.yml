@@ -30,7 +30,7 @@ permissions:
   id-token: write
 
 env:
-  DAILY_LIMIT: "200"
+  DAILY_LIMIT: "1000"
   MODEL: "claude-sonnet-5-5"
 
 jobs:
