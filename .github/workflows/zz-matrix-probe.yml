@@ -12,8 +12,6 @@ jobs:
       slots: ${{ steps.r.outputs.slots }}
     steps:
       - id: r
-        env:
-
         run: |
           if false; then echo 'slots=["'"$INPUT_SLOT"'"]' >> "$GITHUB_OUTPUT"; else echo 'slots=["1","2"]' >> "$GITHUB_OUTPUT"; fi
   probe:
@@ -22,9 +20,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        slot: ["1", "2"]
+        slot: ${{ fromJSON(needs.resolve.outputs.slots) }}
     concurrency:
-      group: probe-static
+      group: probe-${{ matrix.slot }}
       cancel-in-progress: false
     steps:
       - run: echo "slot=${{ matrix.slot }}"
