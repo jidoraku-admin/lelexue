@@ -71,7 +71,7 @@
       "label": "规划-化学",
       "issue": 923,
       "branch_prefix": "docs/planning-chemistry-g9a-",
-      "enabled": false,
+      "enabled": true,
       "parallel": false,
       "track": "plan"
     }
