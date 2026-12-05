@@ -7,7 +7,7 @@ import 'mastery/mastery_settlement.dart';
 import 'p4_frame_questions.dart';
 
 class P4FramePage extends StatefulWidget {
-  const P4FramePage({super.key, this.questions = p4FrameQuestions});
+  const P4FramePage({super.key, required this.questions});
 
   final List<FrameQuestion> questions;
 
@@ -60,8 +60,10 @@ class _P4FramePageState extends State<P4FramePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('第 ${_index + 1} / ${widget.questions.length} 题',
-            style: Theme.of(context).textTheme.labelLarge),
+        Text(
+          '第 ${_index + 1} / ${widget.questions.length} 题',
+          style: Theme.of(context).textTheme.labelLarge,
+        ),
         const SizedBox(height: 8),
         Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 16),
@@ -76,12 +78,14 @@ class _P4FramePageState extends State<P4FramePage> {
           ),
         const SizedBox(height: 4),
         if (chosen != null)
-          Text(feedbackFor(correct: correct),
-              style: TextStyle(
-                  color: correct ? Colors.green[800] : Colors.red[800])),
+          Text(
+            feedbackFor(correct: correct),
+            style: TextStyle(
+              color: correct ? Colors.green[800] : Colors.red[800],
+            ),
+          ),
         const Spacer(),
-        if (_answered)
-          FilledButton(onPressed: _next, child: const Text('下一题')),
+        if (_answered) FilledButton(onPressed: _next, child: const Text('下一题')),
       ],
     );
   }

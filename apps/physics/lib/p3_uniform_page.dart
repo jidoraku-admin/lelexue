@@ -8,7 +8,7 @@ import 'mastery/mastery_settlement.dart';
 import 'p3_uniform_questions.dart';
 
 class P3UniformPage extends StatefulWidget {
-  const P3UniformPage({super.key, this.questions = p3UniformQuestions});
+  const P3UniformPage({super.key, required this.questions});
 
   final List<UniformQuestion> questions;
 
@@ -61,8 +61,10 @@ class _P3UniformPageState extends State<P3UniformPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('第 ${_index + 1} / ${widget.questions.length} 题',
-            style: Theme.of(context).textTheme.labelLarge),
+        Text(
+          '第 ${_index + 1} / ${widget.questions.length} 题',
+          style: Theme.of(context).textTheme.labelLarge,
+        ),
         const SizedBox(height: 8),
         Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 16),
@@ -81,7 +83,9 @@ class _P3UniformPageState extends State<P3UniformPage> {
             Expanded(
               child: FilledButton.tonal(
                 key: const Key('p3-variable'),
-                onPressed: _answered ? null : () => _choose(MotionKind.variable),
+                onPressed: _answered
+                    ? null
+                    : () => _choose(MotionKind.variable),
                 child: const Text('变速'),
               ),
             ),
@@ -89,12 +93,14 @@ class _P3UniformPageState extends State<P3UniformPage> {
         ),
         const SizedBox(height: 12),
         if (chosen != null)
-          Text(feedbackFor(correct: correct),
-              style: TextStyle(
-                  color: correct ? Colors.green[800] : Colors.red[800])),
+          Text(
+            feedbackFor(correct: correct),
+            style: TextStyle(
+              color: correct ? Colors.green[800] : Colors.red[800],
+            ),
+          ),
         const Spacer(),
-        if (_answered)
-          FilledButton(onPressed: _next, child: const Text('下一题')),
+        if (_answered) FilledButton(onPressed: _next, child: const Text('下一题')),
       ],
     );
   }
@@ -131,23 +137,32 @@ class _DataTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final q = question;
     final n = q.cumulativeM.length;
-    String fmt(double v) => v == v.roundToDouble()
-        ? v.toStringAsFixed(0)
-        : v.toString();
+    String fmt(double v) =>
+        v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toString();
     return Table(
       border: TableBorder.all(color: Colors.black26),
       defaultColumnWidth: const IntrinsicColumnWidth(),
       children: [
-        TableRow(children: [
-          const Padding(padding: EdgeInsets.all(6), child: Text('时间 t / s')),
-          for (var i = 0; i < n; i++)
-            Padding(padding: const EdgeInsets.all(6), child: Text(fmt(q.timeAt(i)))),
-        ]),
-        TableRow(children: [
-          const Padding(padding: EdgeInsets.all(6), child: Text('路程 s / m')),
-          for (var i = 0; i < n; i++)
-            Padding(padding: const EdgeInsets.all(6), child: Text(fmt(q.cumulativeM[i]))),
-        ]),
+        TableRow(
+          children: [
+            const Padding(padding: EdgeInsets.all(6), child: Text('时间 t / s')),
+            for (var i = 0; i < n; i++)
+              Padding(
+                padding: const EdgeInsets.all(6),
+                child: Text(fmt(q.timeAt(i))),
+              ),
+          ],
+        ),
+        TableRow(
+          children: [
+            const Padding(padding: EdgeInsets.all(6), child: Text('路程 s / m')),
+            for (var i = 0; i < n; i++)
+              Padding(
+                padding: const EdgeInsets.all(6),
+                child: Text(fmt(q.cumulativeM[i])),
+              ),
+          ],
+        ),
       ],
     );
   }

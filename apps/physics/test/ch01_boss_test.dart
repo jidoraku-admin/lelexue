@@ -1,22 +1,28 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/ch01_boss_logic.dart';
 import 'package:lelexue_physics/ch01_boss_page.dart';
-import 'package:lelexue_physics/ch01_boss_questions.dart';
+
+import 'support/ch01_fixture.dart';
+
 import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 Widget _app() => MaterialApp(
-      home: buildSubjectEntry(
-        userId: UserId('test-student'),
-        subject: SubjectCode.physics,
-        onExit: () {},
-      ),
-    );
+  home: buildSubjectEntry(
+    userId: UserId('test-student'),
+    subject: SubjectCode.physics,
+    onExit: () {},
+  ),
+);
 
 int _wrongOf(BossQuestion q) => (q.correctIndex + 1) % q.options.length;
 
-Future<void> _answer(WidgetTester t, BossQuestion q, {required bool correct, required bool last}) async {
+Future<void> _answer(
+  WidgetTester t,
+  BossQuestion q, {
+  required bool correct,
+  required bool last,
+}) async {
   final idx = correct ? q.correctIndex : _wrongOf(q);
   await t.tap(find.byKey(Key('boss-option-$idx')));
   await t.pump();
@@ -37,7 +43,11 @@ void main() {
     test('答对 6 题即通过，答对 5 题未通过', () {
       final pass = BossAttempt(ch01BossQuestions);
       for (var i = 0; i < 8; i++) {
-        pass.answer(i < 6 ? ch01BossQuestions[i].correctIndex : _wrongOf(ch01BossQuestions[i]));
+        pass.answer(
+          i < 6
+              ? ch01BossQuestions[i].correctIndex
+              : _wrongOf(ch01BossQuestions[i]),
+        );
       }
       expect(pass.finished, isTrue);
       expect(pass.damage, 6);
@@ -46,7 +56,11 @@ void main() {
 
       final fail = BossAttempt(ch01BossQuestions);
       for (var i = 0; i < 8; i++) {
-        fail.answer(i < 5 ? ch01BossQuestions[i].correctIndex : _wrongOf(ch01BossQuestions[i]));
+        fail.answer(
+          i < 5
+              ? ch01BossQuestions[i].correctIndex
+              : _wrongOf(ch01BossQuestions[i]),
+        );
       }
       expect(fail.passed, isFalse);
       expect(fail.hp, 3);
@@ -79,21 +93,48 @@ void main() {
     });
 
     testWidgets('全部答对即击败 Boss', (tester) async {
-      await tester.pumpWidget(const MaterialApp(home: Ch01BossPage()));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Ch01BossPage(
+            questions: ch01BossQuestions,
+            reserve: ch01BossReserve,
+          ),
+        ),
+      );
       for (var i = 0; i < 8; i++) {
-        await _answer(tester, ch01BossQuestions[i], correct: true, last: i == 7);
+        await _answer(
+          tester,
+          ch01BossQuestions[i],
+          correct: true,
+          last: i == 7,
+        );
       }
       expect(find.textContaining('击败 Boss'), findsOneWidget);
     });
 
     testWidgets('失败后显示薄弱知识点，补救全部答对后可再次挑战', (tester) async {
-      await tester.pumpWidget(const MaterialApp(home: Ch01BossPage()));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Ch01BossPage(
+            questions: ch01BossQuestions,
+            reserve: ch01BossReserve,
+          ),
+        ),
+      );
       // 前 3 题答错（P1、P2、P3），其余答对：造成 5 点伤害，未通过
       for (var i = 0; i < 8; i++) {
-        await _answer(tester, ch01BossQuestions[i], correct: i >= 3, last: i == 7);
+        await _answer(
+          tester,
+          ch01BossQuestions[i],
+          correct: i >= 3,
+          last: i == 7,
+        );
       }
       expect(find.textContaining('Boss 未被击败'), findsOneWidget);
-      expect(find.textContaining('P1 刻度尺读数、P2 平均速度计算、P3 匀速与变速'), findsOneWidget);
+      expect(
+        find.textContaining('P1 刻度尺读数、P2 平均速度计算、P3 匀速与变速'),
+        findsOneWidget,
+      );
 
       await tester.tap(find.byKey(const Key('boss-remediate')));
       await tester.pump();
