@@ -1,0 +1,46 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart' show FlutterError;
+import 'package:flutter/services.dart';
+
+/// 一章剧情正文（CH-03-g：章号取自数据，不写死）。
+class StoryChapter {
+  const StoryChapter({
+    required this.chapter,
+    required this.lesson,
+    required this.lines,
+  });
+
+  factory StoryChapter.fromJson(Map<String, dynamic> json) => StoryChapter(
+    chapter: json['chapter'] as int,
+    lesson: json['lesson'] as String,
+    lines: (json['lines'] as List).cast<String>(),
+  );
+
+  final int chapter;
+  final String lesson;
+  final List<String> lines;
+}
+
+/// 剧情资源键，按章号生成；先带包前缀（hub 依赖引用），再不带。
+List<String> storyAssetKeys(int chapter) => [
+  'packages/lelexue_chinese/assets/data/chinese-story-ch$chapter.json',
+  'assets/data/chinese-story-ch$chapter.json',
+];
+
+Future<StoryChapter> loadStoryChapter(
+  int chapter, [
+  AssetBundle? bundle,
+]) async {
+  final b = bundle ?? rootBundle;
+  Object? lastError;
+  for (final key in storyAssetKeys(chapter)) {
+    try {
+      final raw = await b.loadString(key);
+      return StoryChapter.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } on FlutterError catch (e) {
+      lastError = e;
+    }
+  }
+  throw lastError!;
+}

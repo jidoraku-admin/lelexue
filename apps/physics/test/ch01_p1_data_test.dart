@@ -3,12 +3,14 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/core/readings.dart';
-import 'package:lelexue_physics/first_slice_questions.dart';
+
+import 'support/ch01_fixture.dart';
 
 // PH-110-b：P1 题目数据文件与现有 Dart 常量逐题一致（常量在 PH-110-e 删除）。
 void main() {
-  final bank = jsonDecode(File('assets/data/ch01-p1-ruler.json').readAsStringSync())
-      as Map<String, dynamic>;
+  final bank = jsonDecode(
+    File('assets/data/ch01-p1-ruler.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final items = (bank['items'] as List).cast<Map<String, dynamic>>();
 
   test('题数、id、知识点、状态符合映射表', () {

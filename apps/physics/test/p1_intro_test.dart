@@ -6,7 +6,10 @@ import 'package:lelexue_physics/main.dart';
 const double _pxPerCm = 76.8;
 
 Finder _ruler() => find
-    .descendant(of: find.byType(GestureDetector), matching: find.byType(CustomPaint))
+    .descendant(
+      of: find.byType(GestureDetector),
+      matching: find.byType(CustomPaint),
+    )
     .first;
 
 Future<void> _tapRulerCm(WidgetTester tester, double cm) async {
@@ -18,6 +21,7 @@ Future<void> _tapRulerCm(WidgetTester tester, double cm) async {
 void main() {
   testWidgets('首关开头显示灯灯引导，点「知道了」后收起', (tester) async {
     await tester.pumpWidget(const PhysicsFirstSliceApp());
+    await tester.pumpAndSettle();
     expect(find.textContaining('帮我读出这根刻度尺上的长度'), findsOneWidget);
 
     await tester.tap(find.text('知道了'));
@@ -28,6 +32,7 @@ void main() {
 
   testWidgets('第一题答对给出首次成功反馈', (tester) async {
     await tester.pumpWidget(const PhysicsFirstSliceApp());
+    await tester.pumpAndSettle();
 
     // 第 1 题：车身 1.00 cm → 3.45 cm，长 2.45 cm
     await _tapRulerCm(tester, 1.00);
@@ -39,6 +44,7 @@ void main() {
 
   testWidgets('答错时灯灯追问分度值', (tester) async {
     await tester.pumpWidget(const PhysicsFirstSliceApp());
+    await tester.pumpAndSettle();
 
     await _tapRulerCm(tester, 0.00);
     await _tapRulerCm(tester, 5.00);

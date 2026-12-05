@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>小雾怪·第二阶段：变大变胖，晃着尾巴捣乱</title>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M22 150 Q4 112 40 98 Q36 46 92 52 Q118 20 152 50 Q206 42 198 100 Q220 138 190 162 Q168 200 118 188 Q76 204 46 180 Q18 178 22 150Z" fill="#c9c4e6"/>
+<ellipse cx="112" cy="150" rx="50" ry="28" fill="#efeaff" stroke="none"/>
+<circle cx="82" cy="104" r="14" fill="#fff"/><circle cx="140" cy="104" r="14" fill="#fff"/>
+<circle cx="86" cy="106" r="6" fill="#2b2118" stroke="none"/><circle cx="144" cy="106" r="6" fill="#2b2118" stroke="none"/>
+<path d="M66 82 L98 90 M156 82 L124 90" fill="none"/>
+<path d="M88 134 Q112 168 136 134Z" fill="#fff" stroke-width="4"/>
+<ellipse cx="62" cy="126" rx="10" ry="6" fill="#ff8a7a" stroke="none" opacity=".7"/><ellipse cx="162" cy="126" rx="10" ry="6" fill="#ff8a7a" stroke="none" opacity=".7"/>
+<path d="M190 152 Q214 134 204 108 Q198 92 212 80" fill="none" stroke-width="8" stroke="#f6d65a"/>
+</g></svg>

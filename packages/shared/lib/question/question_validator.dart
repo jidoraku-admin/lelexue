@@ -39,7 +39,9 @@ const _stageGrades = <String, List<int>>{
   'junior': [7, 9],
   'senior': [10, 12],
 };
-final _kpPattern = RegExp(r'^([a-z]+)\.g(\d{1,2})[ab]\.u(\d{2})\.k(\d{3})$');
+// 决定 0029 第 4 条：{subject}.g{grade}.v{1|2}.u{NN}.k{NNN}；旧式 g{grade}{a|b} 兼容。
+final _kpPattern =
+    RegExp(r'^([a-z]+)\.g(\d{1,2})(?:[ab]|\.v[12])\.u(\d{2})\.k(\d{3})$');
 
 /// 校验单道题（V1–V11、V14）。
 ///
@@ -123,7 +125,7 @@ List<QuestionIssue> validateQuestion(
             kps[i] is String ? _kpPattern.firstMatch(kps[i] as String) : null;
         if (m == null) {
           add('V5', 'knowledgePoints[$i]',
-              '格式应为 {subject}.g{grade}{a|b}.u{NN}.k{NNN}');
+              '格式应为 {subject}.g{grade}.v{1|2}.u{NN}.k{NNN}');
         } else if (m.group(1) != q['subject']) {
           add('V5', 'knowledgePoints[$i]', '学科前缀与 subject 不一致');
         }

@@ -137,6 +137,10 @@ class Progress {
     }
   }
 
+  /// 已达到 2★ 的知识点数（等级依据，见 xp.dart）。
+  int get twoStarCount =>
+      mastered.where((k) => k.endsWith('#$xpMasteryLevel')).toSet().length;
+
   /// 按英语掌握规则判定，新达到的结果加入待发布队列；已达到的不重复加入。
   void applyMastery(
     DateTime now, {
@@ -151,7 +155,7 @@ class Progress {
     for (final m in found) {
       mastered.add(m.key);
       pendingAchievements.add(m);
-      xp += xpPerMastery;
+      if (m.level == xpMasteryLevel) xp += xpPerMastery;
       if (m.level == 2 && !_hasReview(m.knowledgePointId)) {
         reviews.add(
           ReviewSchedule.afterFirstTwoStar(

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/core/uniform_motion.dart';
-import 'package:lelexue_physics/p3_uniform_questions.dart';
-import 'package:lelexue_physics/p4_frame_questions.dart';
+
+import 'support/ch01_fixture.dart';
 
 void main() {
   group('匀速与变速判定（classifyMotion）', () {
@@ -27,9 +27,14 @@ void main() {
       expect(p3UniformQuestions.length, 5);
       for (final q in p3UniformQuestions) {
         expect(q.judge(q.answer), isTrue);
-        expect(q.judge(q.answer == MotionKind.uniform
-            ? MotionKind.variable
-            : MotionKind.uniform), isFalse);
+        expect(
+          q.judge(
+            q.answer == MotionKind.uniform
+                ? MotionKind.variable
+                : MotionKind.uniform,
+          ),
+          isFalse,
+        );
       }
     });
     test('题目答案有匀速也有变速，不全是同一类', () {
@@ -38,8 +43,10 @@ void main() {
     });
     test('时间轴按等间隔生成', () {
       final q = p3UniformQuestions[1];
-      expect([for (var i = 0; i < q.cumulativeM.length; i++) q.timeAt(i)],
-          [0, 1, 2, 3, 4]);
+      expect(
+        [for (var i = 0; i < q.cumulativeM.length; i++) q.timeAt(i)],
+        [0, 1, 2, 3, 4],
+      );
     });
   });
 

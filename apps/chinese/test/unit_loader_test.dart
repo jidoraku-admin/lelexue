@@ -1,9 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_chinese/data/unit1_loader.dart';
+import 'package:lelexue_chinese/data/unit_loader.dart';
+import 'package:lelexue_chinese/domain/chinese_unit1_adapter.dart';
 
 /// 只按键返回文件内容的假资源包；键不存在时抛出 FlutterError，与真实资源包一致。
 class _FileBundle extends CachingAssetBundle {
@@ -36,6 +38,22 @@ void main() {
     });
     final data = await loadUnitData(1, bundle);
     expect(data.matchPairs, isNotEmpty);
+  });
+
+  test('单元编号取自数据的 unit 字段，缺失时按 1，非法值报错', () {
+    final base = jsonDecode(
+      File('assets/data/chinese-unit1.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    expect(ChineseUnitData.fromJson(base).unit, 1);
+    expect(ChineseUnitData.fromJson({...base, 'unit': 2}).unit, 2);
+    expect(
+      ChineseUnitData.fromJson(Map.of(base)..remove('unit')).unit,
+      1,
+    );
+    expect(
+      () => ChineseUnitData.fromJson({...base, 'unit': 0}),
+      throwsA(isA<FormatException>()),
+    );
   });
 
   test('loadUnitData 找不到该单元的文件时抛出错误，不回退到其他单元', () async {

@@ -8,7 +8,7 @@ import 'core/speed_answer.dart';
 import 'p2_speed_questions.dart';
 
 class P2SpeedPage extends StatefulWidget {
-  const P2SpeedPage({super.key, this.questions = p2SpeedQuestions});
+  const P2SpeedPage({super.key, required this.questions});
 
   final List<SpeedQuestion> questions;
 
@@ -64,8 +64,7 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     }
   }
 
-  bool get _answered =>
-      _last != null && _last != SpeedJudgement.unparsable;
+  bool get _answered => _last != null && _last != SpeedJudgement.unparsable;
 
   @override
   Widget build(BuildContext context) {
@@ -84,8 +83,10 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('第 ${_index + 1} / ${widget.questions.length} 题',
-            style: Theme.of(context).textTheme.labelLarge),
+        Text(
+          '第 ${_index + 1} / ${widget.questions.length} 题',
+          style: Theme.of(context).textTheme.labelLarge,
+        ),
         const SizedBox(height: 8),
         Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 16),
@@ -100,11 +101,14 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
         ),
         const SizedBox(height: 12),
         if (last != null)
-          Text(feedbackFor(last),
-              style: TextStyle(
-                  color: last == SpeedJudgement.correct
-                      ? Colors.green[800]
-                      : Colors.red[800])),
+          Text(
+            feedbackFor(last),
+            style: TextStyle(
+              color: last == SpeedJudgement.correct
+                  ? Colors.green[800]
+                  : Colors.red[800],
+            ),
+          ),
         const Spacer(),
         if (_answered)
           FilledButton(onPressed: _next, child: const Text('下一题'))
