@@ -1,0 +1,66 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/domain/judge_listen_choose.dart'
+    show JudgeVerdict;
+import 'package:lelexue_english/domain/listen_choose_question.dart';
+import 'package:lelexue_english/domain/treasure_round.dart';
+
+ListenChooseQuestion _q(String id, {int answer = 0, String audio = 'cat'}) =>
+    ListenChooseQuestion(
+      id: id,
+      audio: audio,
+      prompt: '',
+      options: const ['a', 'b', 'c'],
+      answerIndex: answer,
+      explanation: '',
+    );
+
+void main() {
+  test('最多取处数，需找到 2/3', () {
+    final r = TreasureRound([for (var i = 0; i < 5; i++) _q('$i')]);
+    expect(r.questions.length, 3);
+    expect(r.treasuresNeeded, 2);
+  });
+
+  test('全部选对：寻宝成功', () {
+    final r = TreasureRound([_q('1'), _q('2', answer: 2), _q('3')]);
+    expect(r.submit(0), JudgeVerdict.correct);
+    expect(r.submit(2), JudgeVerdict.correct);
+    expect(r.submit(0), JudgeVerdict.correct);
+    expect(r.finished, isTrue);
+    expect(r.succeeded, isTrue);
+  });
+
+  test('未选不消耗次数；错两次宝藏错过并进入下一处', () {
+    final r = TreasureRound([_q('1'), _q('2')], spots: 2);
+    expect(r.submit(null), JudgeVerdict.invalid);
+    expect(r.submit(9), JudgeVerdict.invalid);
+    expect(r.submit(1), JudgeVerdict.wrong);
+    expect(r.currentIndex, 0);
+    expect(r.submit(2), JudgeVerdict.wrong);
+    expect(r.states.first, TreasureState.missed);
+    expect(r.currentIndex, 1);
+  });
+
+  test('找到数不足不成功；空题库不成功；无音频不推进', () {
+    final r = TreasureRound([_q('1'), _q('2')], spots: 2);
+    r.submit(0);
+    r.submit(1);
+    r.submit(1);
+    expect(r.finished, isTrue);
+    expect(r.foundCount, 1);
+    expect(r.succeeded, isFalse);
+    expect(TreasureRound(const []).succeeded, isFalse);
+    final bad = TreasureRound([_q('x', audio: '')]);
+    expect(bad.submit(0), JudgeVerdict.invalid);
+    expect(bad.currentIndex, 0);
+  });
+
+  test('播放默认 2 次，换处重置', () {
+    final r = TreasureRound([_q('1'), _q('2', audio: 'dog')]);
+    expect(r.play(), 'cat');
+    expect(r.play(), 'cat');
+    expect(r.play(), isNull);
+    r.submit(0);
+    expect(r.play(), 'dog');
+  });
+}

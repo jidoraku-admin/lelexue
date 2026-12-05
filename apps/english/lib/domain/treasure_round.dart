@@ -1,0 +1,82 @@
+/// 寻宝配对（WBS 8.6，英语-29）：「听音找图」玩法的回合逻辑。
+///
+/// 依据 docs/product/english-mechanic-classification.md：听音与图由数据提供，
+/// 依赖 9.6 播放控制。每处宝藏播放一段音频，学生选出对应的图（选项）：
+/// 选对则找到宝藏；选错可再选，每处最多 [TreasureRound.maxAttempts] 次，
+/// 用完则宝藏错过（不扣分），继续下一处。播放次数由 [ListeningPlayer]
+/// 控制，换处时重置。找到数达到 [TreasureRound.treasuresNeeded] 时本轮成功。
+library;
+
+import 'judge_listen_choose.dart';
+import 'listen_choose_question.dart';
+import 'listening_player.dart';
+
+enum TreasureState { hidden, found, missed }
+
+class TreasureRound {
+  TreasureRound(
+    List<ListenChooseQuestion> bank, {
+    int spots = 3,
+    this.maxAttempts = 2,
+    ListeningPlayer? player,
+  })  : questions = List.unmodifiable(bank.take(spots)),
+        player = player ?? ListeningPlayer() {
+    _states = List.filled(questions.length, TreasureState.hidden);
+  }
+
+  final List<ListenChooseQuestion> questions;
+  final int maxAttempts;
+  final ListeningPlayer player;
+  late final List<TreasureState> _states;
+  int _current = 0;
+  int _attempts = 0;
+
+  List<TreasureState> get states => List.unmodifiable(_states);
+  int get currentIndex => _current;
+  bool get finished => _current >= questions.length;
+  ListenChooseQuestion? get currentQuestion =>
+      finished ? null : questions[_current];
+  int get foundCount => _states.where((s) => s == TreasureState.found).length;
+
+  /// 需找到的宝藏数：总数的 2/3 向上取整，至少 1。
+  int get treasuresNeeded => questions.isEmpty
+      ? 0
+      : ((questions.length * 2 + 2) ~/ 3).clamp(1, questions.length);
+
+  bool get succeeded =>
+      finished && questions.isNotEmpty && foundCount >= treasuresNeeded;
+
+  /// 播放当前宝藏的音频；返回要播放的音频键，次数用完或已结束返回 null。
+  String? play() {
+    final q = currentQuestion;
+    if (q == null || !player.tryPlay()) return null;
+    return q.audio;
+  }
+
+  /// 提交所选图的索引；未选或题目不合格（invalid）不消耗次数、不推进。
+  JudgeVerdict submit(int? chosen) {
+    final q = currentQuestion;
+    if (q == null) return JudgeVerdict.invalid;
+    final j = judgeListenChoose(
+      answerIndex: q.answerIndex,
+      chosen: chosen,
+      optionCount: q.options.length,
+      hasAudio: q.audio.isNotEmpty,
+    );
+    if (j.verdict == JudgeVerdict.invalid) return j.verdict;
+    if (j.verdict == JudgeVerdict.correct) {
+      _states[_current] = TreasureState.found;
+      _advance();
+    } else if (++_attempts >= maxAttempts) {
+      _states[_current] = TreasureState.missed;
+      _advance();
+    }
+    return j.verdict;
+  }
+
+  void _advance() {
+    _current++;
+    _attempts = 0;
+    player.resetForNextQuestion();
+  }
+}
