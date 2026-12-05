@@ -43,6 +43,30 @@ void main() {
     expect(find.textContaining('{玩家}'), findsNothing);
   });
 
+  test('第 3 章 assets 与 docs/data 同源', () {
+    expect(
+      File('assets/data/chinese-story-ch3.json').readAsStringSync(),
+      File('../../docs/data/chinese-story-ch3.json').readAsStringSync(),
+    );
+  });
+
+  testWidgets('第 3 章逐句读完', (tester) async {
+    final c = StoryChapter.fromJson(
+      jsonDecode(File('assets/data/chinese-story-ch3.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+    expect(c.chapter, 3);
+    await tester.pumpWidget(
+      MaterialApp(home: StoryPage(chapter: c, playerName: '乐乐')),
+    );
+    for (var i = 1; i < c.lines.length; i++) {
+      await tester.tap(find.byKey(const ValueKey('story-next')));
+      await tester.pump();
+    }
+    expect(find.text('完成'), findsOneWidget);
+    expect(find.textContaining('{玩家}'), findsNothing);
+  });
+
   test('资源键按章号生成', () {
     expect(storyAssetKeys(2), [
       'packages/lelexue_chinese/assets/data/chinese-story-ch2.json',
