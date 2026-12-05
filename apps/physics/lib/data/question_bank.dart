@@ -20,6 +20,7 @@ class BankItem {
     required this.explanation,
     required this.answerKind,
     required this.params,
+    this.knowledgePoint = '',
     this.options = const [],
     this.accepted = const [],
     this.correctIndex,
@@ -31,6 +32,7 @@ class BankItem {
   final String explanation;
   final String answerKind; // 'text' 或 'choice'
   final Map<String, dynamic> params;
+  final String knowledgePoint;
   final List<String> options;
   final List<String> accepted;
   final int? correctIndex;
@@ -139,6 +141,7 @@ class QuestionBankLoader {
         explanation: _str(explanation['text'], '$where.explanation.text'),
         answerKind: kind,
         params: params is Map<String, dynamic> ? params : const {},
+        knowledgePoint: _firstKnowledgePoint(m['knowledgePoints']),
         options: options,
         accepted: accepted,
         correctIndex: index,
@@ -152,7 +155,11 @@ class QuestionBankLoader {
     return QuestionBank(id, items);
   }
 
-  Map<String, dynamic> _obj(Object? v, String where) => v is Map<String, dynamic>
+  String _firstKnowledgePoint(Object? v) =>
+      v is List && v.isNotEmpty && v.first is String ? v.first as String : '';
+
+  Map<String, dynamic> _obj(Object? v, String where) =>
+      v is Map<String, dynamic>
       ? v
       : throw LevelFormatException('$where 必须是对象');
 
@@ -163,8 +170,10 @@ class QuestionBankLoader {
 
 /// 从资源包读取题库文件。
 class QuestionBankRepository {
-  const QuestionBankRepository(this.bundle,
-      {this.loader = const QuestionBankLoader()});
+  const QuestionBankRepository(
+    this.bundle, {
+    this.loader = const QuestionBankLoader(),
+  });
 
   final AssetBundle bundle;
   final QuestionBankLoader loader;

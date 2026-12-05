@@ -1,25 +1,18 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/ch01_boss_questions.dart';
 import 'package:lelexue_physics/core/uniform_motion.dart';
-import 'package:lelexue_physics/data/question_bank.dart';
-import 'package:lelexue_physics/p2_speed_questions.dart';
-import 'package:lelexue_physics/p3_uniform_questions.dart';
-import 'package:lelexue_physics/p4_frame_questions.dart';
 
-// PH-110-c：P2–P4 与 Boss 题目数据文件与现有 Dart 常量逐题一致（常量在 PH-110-e 删除）。
+import 'support/ch01_fixture.dart';
+
+// PH-110-e：P2–P4 与 Boss 只由题库文件提供，Dart 常量已删除；
+// 这里核对文件内容与转换后的题目对象一致，且判题可用。
 void main() {
-  const loader = QuestionBankLoader();
-  QuestionBank load(String f) =>
-      loader.parse(File('assets/data/$f').readAsStringSync());
-
-  test('P2：题干、数值与答案与常量一致', () {
-    final bank = load('ch01-p2-speed.json');
-    expect(bank.items.length, p2SpeedQuestions.length);
+  test('P2：id、数值与判题', () {
+    final bank = loadBank('ch01-p2-speed.json');
+    expect(bank.items.length, 5);
+    expect(ch01.p2.length, bank.items.length);
     for (var i = 0; i < bank.items.length; i++) {
       final it = bank.items[i];
-      final q = p2SpeedQuestions[i];
+      final q = ch01.p2[i];
       expect(it.id, 'physics.g8.v1.u01.i${201 + i}');
       expect(it.stem, q.prompt);
       expect((it.params['distanceM'] as num).toDouble(), q.distanceM);
@@ -30,17 +23,20 @@ void main() {
     }
   });
 
-  test('P3：数据、选项与答案与常量一致', () {
-    final bank = load('ch01-p3-uniform.json');
-    expect(bank.items.length, p3UniformQuestions.length);
+  test('P3：数据、选项与答案', () {
+    final bank = loadBank('ch01-p3-uniform.json');
+    expect(bank.items.length, 5);
+    expect(ch01.p3.length, bank.items.length);
     for (var i = 0; i < bank.items.length; i++) {
       final it = bank.items[i];
-      final q = p3UniformQuestions[i];
+      final q = ch01.p3[i];
       expect(it.id, 'physics.g8.v1.u01.i${301 + i}');
       expect(it.stem, q.prompt);
       expect((it.params['intervalS'] as num).toDouble(), q.intervalS);
-      expect((it.params['cumulativeM'] as List).map((e) => (e as num).toDouble()),
-          q.cumulativeM.map((e) => e.toDouble()));
+      expect(
+        (it.params['cumulativeM'] as List).map((e) => (e as num).toDouble()),
+        q.cumulativeM,
+      );
       expect(it.options, ['匀速', '变速']);
       expect(it.correctIndex, it.computedMotionIndex);
       expect(it.correctIndex, q.answer == MotionKind.uniform ? 0 : 1);
@@ -48,12 +44,13 @@ void main() {
     }
   });
 
-  test('P4：题干、选项与答案与常量一致', () {
-    final bank = load('ch01-p4-frame.json');
-    expect(bank.items.length, p4FrameQuestions.length);
+  test('P4：题干、选项与答案', () {
+    final bank = loadBank('ch01-p4-frame.json');
+    expect(bank.items.length, 5);
+    expect(ch01.p4.length, bank.items.length);
     for (var i = 0; i < bank.items.length; i++) {
       final it = bank.items[i];
-      final q = p4FrameQuestions[i];
+      final q = ch01.p4[i];
       expect(it.id, 'physics.g8.v1.u01.i${401 + i}');
       expect(it.stem, q.prompt);
       expect(it.options, q.options);
@@ -62,30 +59,26 @@ void main() {
     }
   });
 
-  test('Boss：正式题与备用题与常量一致', () {
-    final bank = load('ch01-boss.json');
-    final formal = bank.items.take(ch01BossQuestions.length).toList();
-    final reserve = bank.items.skip(ch01BossQuestions.length).toList();
+  test('Boss：8 道正式题与 4 道备用题，每个知识点 2 + 1', () {
+    final bank = loadBank('ch01-boss.json');
     expect(bank.items.length, 12);
-    for (var i = 0; i < formal.length; i++) {
-      final q = ch01BossQuestions[i];
-      expect(formal[i].id, 'physics.g8.v1.u01.i${501 + i}');
-      expect(formal[i].stem, q.prompt);
-      expect(formal[i].options, q.options);
-      expect(formal[i].correctIndex, q.correctIndex);
-      expect(formal[i].explanation, q.explanation);
-      expect(formal[i].params['role'], isNull);
+    expect(ch01.boss.length, 8);
+    expect(ch01.bossReserve.keys.toSet(), BossPoint.values.toSet());
+    for (final p in BossPoint.values) {
+      expect(ch01.boss.where((q) => q.point == p).length, 2);
+      expect(ch01.bossReserve[p]!.point, p);
     }
-    final points = ch01BossReserve.keys.toList();
-    expect(reserve.length, points.length);
-    for (var i = 0; i < reserve.length; i++) {
-      final q = ch01BossReserve[points[i]]!;
-      expect(reserve[i].id, 'physics.g8.v1.u01.i${601 + i}');
-      expect(reserve[i].stem, q.prompt);
-      expect(reserve[i].options, q.options);
-      expect(reserve[i].correctIndex, q.correctIndex);
-      expect(reserve[i].explanation, q.explanation);
-      expect(reserve[i].params['role'], 'reserve');
+    final formal = bank.items.where((it) => it.params['role'] != 'reserve');
+    final reserve = bank.items.where((it) => it.params['role'] == 'reserve');
+    expect(formal.length, 8);
+    expect(reserve.length, 4);
+    for (var i = 0; i < ch01.boss.length; i++) {
+      final it = formal.elementAt(i);
+      expect(it.id, 'physics.g8.v1.u01.i${501 + i}');
+      expect(ch01.boss[i].prompt, it.stem);
+      expect(ch01.boss[i].options, it.options);
+      expect(ch01.boss[i].correctIndex, it.correctIndex);
+      expect(ch01.boss[i].explanation, it.explanation);
     }
   });
 }

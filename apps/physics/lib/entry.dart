@@ -7,6 +7,7 @@ import 'ch03_temperature_page.dart';
 import 'ch02_pitch_observation_page.dart';
 import 'choice_level_page.dart';
 import 'core/slice_progress.dart';
+import 'data/ch01_questions.dart';
 import 'data/choice_level.dart';
 import 'data/level_repository.dart';
 import 'main.dart' show FirstSlicePage;
@@ -50,20 +51,21 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   Widget _pageFor(SliceLevel level) {
     switch (level) {
       case SliceLevel.p1:
-        return const FirstSlicePage();
+        return Ch01Loader(builder: (_, q) => FirstSlicePage(questions: q.p1));
       case SliceLevel.p2:
-        return const P2SpeedPage();
+        return Ch01Loader(builder: (_, q) => P2SpeedPage(questions: q.p2));
       case SliceLevel.p3:
-        return const P3UniformPage();
+        return Ch01Loader(builder: (_, q) => P3UniformPage(questions: q.p3));
       case SliceLevel.p4:
-        return const P4FramePage();
+        return Ch01Loader(builder: (_, q) => P4FramePage(questions: q.p4));
     }
   }
 
-  late final LevelRepository _repository =
-      LevelRepository(DefaultAssetBundle.of(context));
-  late final Future<List<LevelIndexEntry>> _dataLevels =
-      _repository.loadIndex();
+  late final LevelRepository _repository = LevelRepository(
+    DefaultAssetBundle.of(context),
+  );
+  late final Future<List<LevelIndexEntry>> _dataLevels = _repository
+      .loadIndex();
 
   Future<void> _openDataLevel(LevelIndexEntry entry) async {
     final ChoiceLevel level;
@@ -71,21 +73,19 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       level = await _repository.loadLevel(entry);
     } on Object {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('「${entry.entryLabel}」数据读取失败。')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('「${entry.entryLabel}」数据读取失败。')));
       return;
     }
     if (!mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => ChoiceLevelPage(level: level)),
-    );
+    await Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => ChoiceLevelPage(level: level)));
   }
 
   Future<void> _open(SliceLevel level) async {
-    final passed = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(builder: (_) => _pageFor(level)),
-    );
+    final passed = await Navigator.of(context)
+        .push<bool>(MaterialPageRoute(builder: (_) => _pageFor(level)));
     if (passed == true && mounted) {
       setState(() => _progress = _progress.markPassed(level));
     }
@@ -106,21 +106,29 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         children: [
           for (final level in SliceLevel.values) ...[
             ElevatedButton(
-              onPressed: _progress.isUnlocked(level) ? () => _open(level) : null,
-              child: Text(_progress.isPassed(level)
-                  ? '${_titles[level]}（已通关）'
-                  : _progress.isUnlocked(level)
-                      ? _titles[level]!
-                      : '${_titles[level]}（先通过上一关）'),
+              onPressed: _progress.isUnlocked(level)
+                  ? () => _open(level)
+                  : null,
+              child: Text(
+                _progress.isPassed(level)
+                    ? '${_titles[level]}（已通关）'
+                    : _progress.isUnlocked(level)
+                    ? _titles[level]!
+                    : '${_titles[level]}（先通过上一关）',
+              ),
             ),
             const SizedBox(height: 12),
           ],
-          if (_progress.badgeEarned)
-            const Text('已获得「机械运动观测区」徽章（本地预览，尚未上报）。'),
+          if (_progress.badgeEarned) const Text('已获得「机械运动观测区」徽章（本地预览，尚未上报）。'),
           const SizedBox(height: 12),
           ElevatedButton(
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const Ch01BossPage()),
+              MaterialPageRoute(
+                builder: (_) => Ch01Loader(
+                  builder: (_, q) =>
+                      Ch01BossPage(questions: q.boss, reserve: q.bossReserve),
+                ),
+              ),
             ),
             child: const Text('第一章 章 Boss：机械运动综合挑战'),
           ),

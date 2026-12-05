@@ -1,8 +1,9 @@
 // PH-108-c（物理-26）：Boss 与补救关接入测试，补充边界与再挑战流程。
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/ch01_boss_logic.dart';
 import 'package:lelexue_physics/ch01_boss_page.dart';
-import 'package:lelexue_physics/ch01_boss_questions.dart';
+
+import 'support/ch01_fixture.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 int _wrongOf(BossQuestion q) => (q.correctIndex + 1) % q.options.length;
@@ -55,7 +56,14 @@ void main() {
 
   group('补救后再挑战', () {
     testWidgets('补救后再挑战，重新从第 1 题开始并可击败 Boss', (tester) async {
-      await tester.pumpWidget(const MaterialApp(home: Ch01BossPage()));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Ch01BossPage(
+            questions: ch01BossQuestions,
+            reserve: ch01BossReserve,
+          ),
+        ),
+      );
       Future<void> answer(BossQuestion q, bool ok, bool last) async {
         final idx = ok ? q.correctIndex : _wrongOf(q);
         await tester.tap(find.byKey(Key('boss-option-$idx')));

@@ -1,0 +1,193 @@
+// 第一章题目读取：P1–P4 与 Boss 全部来自 assets/data 下的题库文件（PH-110-e，决定 0024、0034）。
+//
+// 题库文件为 S-13 契约 v1；本文件把 [BankItem] 转换成各关界面使用的题目对象。
+// Dart 常量题库已删除，题目只在 JSON 中维护。
+import 'package:material_ui/material_ui.dart';
+
+import '../ch01_boss_logic.dart';
+import '../first_slice_questions.dart';
+import '../p2_speed_questions.dart';
+import '../p3_uniform_questions.dart';
+import '../p4_frame_questions.dart';
+import 'choice_level.dart' show LevelFormatException;
+import 'question_bank.dart';
+
+/// 第一章题库文件路径。
+class Ch01Assets {
+  static const p1 = 'assets/data/ch01-p1-ruler.json';
+  static const p2 = 'assets/data/ch01-p2-speed.json';
+  static const p3 = 'assets/data/ch01-p3-uniform.json';
+  static const p4 = 'assets/data/ch01-p4-frame.json';
+  static const boss = 'assets/data/ch01-boss.json';
+}
+
+/// 第一章全部题目（已从题库文件转换）。
+class Ch01Questions {
+  const Ch01Questions({
+    required this.p1,
+    required this.p2,
+    required this.p3,
+    required this.p4,
+    required this.boss,
+    required this.bossReserve,
+  });
+
+  final List<SliceQuestion> p1;
+  final List<SpeedQuestion> p2;
+  final List<UniformQuestion> p3;
+  final List<FrameQuestion> p4;
+  final List<BossQuestion> boss;
+  final Map<BossPoint, BossQuestion> bossReserve;
+
+  /// 从五个题库文件的内容构造（测试与资源读取共用）。
+  factory Ch01Questions.fromBanks({
+    required QuestionBank p1,
+    required QuestionBank p2,
+    required QuestionBank p3,
+    required QuestionBank p4,
+    required QuestionBank boss,
+  }) {
+    final formal = <BossQuestion>[];
+    final reserve = <BossPoint, BossQuestion>{};
+    for (final it in boss.items) {
+      final q = _bossQuestion(it);
+      if (it.params['role'] == 'reserve') {
+        if (reserve.containsKey(q.point)) {
+          throw LevelFormatException('${it.id} 的备用题知识点重复');
+        }
+        reserve[q.point] = q;
+      } else {
+        formal.add(q);
+      }
+    }
+    return Ch01Questions(
+      p1: [for (final it in p1.items) _ruler(it)],
+      p2: [for (final it in p2.items) _speed(it)],
+      p3: [for (final it in p3.items) _uniform(it)],
+      p4: [for (final it in p4.items) _frame(it)],
+      boss: formal,
+      bossReserve: reserve,
+    );
+  }
+
+  static double _num(BankItem it, String key) {
+    final v = it.params[key];
+    if (v is! num) throw LevelFormatException('${it.id} 缺少数值参数 $key');
+    return v.toDouble();
+  }
+
+  static SliceQuestion _ruler(BankItem it) => RulerQuestion(
+    it.stem,
+    startCm: _num(it, 'startCm'),
+    endCm: _num(it, 'endCm'),
+  );
+
+  static SpeedQuestion _speed(BankItem it) => SpeedQuestion(
+    it.stem,
+    distanceM: _num(it, 'distanceM'),
+    timeS: _num(it, 'timeS'),
+  );
+
+  static UniformQuestion _uniform(BankItem it) {
+    final data = it.params['cumulativeM'];
+    if (data is! List) throw LevelFormatException('${it.id} 缺少 cumulativeM');
+    return UniformQuestion(
+      it.stem,
+      intervalS: _num(it, 'intervalS'),
+      cumulativeM: [for (final e in data) (e as num).toDouble()],
+    );
+  }
+
+  static FrameQuestion _frame(BankItem it) => FrameQuestion(
+    it.stem,
+    options: it.options,
+    correctIndex: _choiceIndex(it),
+  );
+
+  static int _choiceIndex(BankItem it) {
+    final i = it.correctIndex;
+    if (i == null) throw LevelFormatException('${it.id} 不是选择题');
+    return i;
+  }
+
+  static BossQuestion _bossQuestion(BankItem it) {
+    final kp = it.knowledgePoint;
+    final point = switch (kp) {
+      'physics.g8.v1.u01.k001' => BossPoint.p1,
+      'physics.g8.v1.u01.k002' => BossPoint.p2,
+      'physics.g8.v1.u01.k003' => BossPoint.p3,
+      'physics.g8.v1.u01.k004' => BossPoint.p4,
+      _ => throw LevelFormatException('${it.id} 的知识点不属于第一章：$kp'),
+    };
+    return BossQuestion(
+      it.stem,
+      point: point,
+      options: it.options,
+      correctIndex: _choiceIndex(it),
+      explanation: it.explanation,
+    );
+  }
+}
+
+/// 从资源包读取第一章全部题目。
+class Ch01QuestionRepository {
+  const Ch01QuestionRepository(this.bundle);
+
+  final AssetBundle bundle;
+
+  Future<Ch01Questions> load() async {
+    final repo = QuestionBankRepository(bundle);
+    final banks = await Future.wait([
+      repo.load(Ch01Assets.p1),
+      repo.load(Ch01Assets.p2),
+      repo.load(Ch01Assets.p3),
+      repo.load(Ch01Assets.p4),
+      repo.load(Ch01Assets.boss),
+    ]);
+    return Ch01Questions.fromBanks(
+      p1: banks[0],
+      p2: banks[1],
+      p3: banks[2],
+      p4: banks[3],
+      boss: banks[4],
+    );
+  }
+}
+
+/// 读取题库后构建界面；读取中显示进度，失败时提示。
+class Ch01Loader extends StatefulWidget {
+  const Ch01Loader({super.key, required this.builder});
+
+  final Widget Function(BuildContext context, Ch01Questions questions) builder;
+
+  @override
+  State<Ch01Loader> createState() => _Ch01LoaderState();
+}
+
+class _Ch01LoaderState extends State<Ch01Loader> {
+  Future<Ch01Questions>? _future;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _future ??= Ch01QuestionRepository(DefaultAssetBundle.of(context)).load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Ch01Questions>(
+      future: _future,
+      builder: (context, snapshot) {
+        if (snapshot.hasData) return widget.builder(context, snapshot.data!);
+        return Scaffold(
+          appBar: AppBar(),
+          body: Center(
+            child: snapshot.hasError
+                ? const Text('题目数据读取失败，请稍后再试。')
+                : const CircularProgressIndicator(),
+          ),
+        );
+      },
+    );
+  }
+}
