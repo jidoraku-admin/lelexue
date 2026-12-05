@@ -1,0 +1,959 @@
+{
+ "unit": "u01",
+ "itemType": "listen_choose",
+ "audioNote": "stem.audio 为 assets/audio/audio_index.json 的键；音频核实归 WBS 9.6（英语-47）",
+ "validation": "not_checked: Unit 1 原文未入库（#44），原文核对完成前保持 not_checked",
+ "questions": [
+  {
+   "id": "english.g3.v1.u01.lc001",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Good morning!",
+    "text": "听一听，这是什么时候的问候？"
+   },
+   "options": [
+    {
+     "text": "早上"
+    },
+    {
+     "text": "下午"
+    },
+    {
+     "text": "晚上"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Good morning! 是早上的问候。afternoon 是下午，evening 是晚上。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：问候时段"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc002",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Good afternoon!",
+    "text": "听一听，这是什么时候的问候？"
+   },
+   "options": [
+    {
+     "text": "晚上"
+    },
+    {
+     "text": "下午"
+    },
+    {
+     "text": "早上"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Good afternoon! 是下午的问候。早上用 Good morning!，晚上用 Good evening!。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：问候时段"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc003",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Good evening!",
+    "text": "听一听，下面哪个情景适合说这句话？"
+   },
+   "options": [
+    {
+     "text": "早上上学见到老师"
+    },
+    {
+     "text": "傍晚和家人吃饭前"
+    },
+    {
+     "text": "临睡前对妈妈说"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Good evening! 用在傍晚到晚上见面时。睡前道别用 Good night!，早上用 Good morning!。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：问候时段"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc004",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Good night!",
+    "text": "听一听，说这句话的人要做什么？"
+   },
+   "options": [
+    {
+     "text": "刚起床"
+    },
+    {
+     "text": "去上学"
+    },
+    {
+     "text": "准备睡觉"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Good night! 是睡前的道别，不是见面时的问候。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：问候时段"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc005",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Goodbye!",
+    "text": "听一听，这句话是什么意思？"
+   },
+   "options": [
+    {
+     "text": "再见"
+    },
+    {
+     "text": "你好"
+    },
+    {
+     "text": "谢谢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Goodbye! 是「再见」，分别时说。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：告别"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc006",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Bye!",
+    "text": "听一听，这句话是什么意思？"
+   },
+   "options": [
+    {
+     "text": "你好"
+    },
+    {
+     "text": "再见"
+    },
+    {
+     "text": "早上好"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Bye! 是 Goodbye! 的简短说法，意思是「再见」。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：告别"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc007",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Bye!",
+    "text": "听一听，放学时你和同学分开，可以回答哪一句？"
+   },
+   "options": [
+    {
+     "text": "Hello!"
+    },
+    {
+     "text": "Good morning!"
+    },
+    {
+     "text": "Goodbye!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "分别时说 Goodbye! 或 Bye!。Hello! 和 Good morning! 是见面时说的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：告别"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc008",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Goodbye!",
+    "text": "听一听，这是见面还是分别时说的话？"
+   },
+   "options": [
+    {
+     "text": "见面时"
+    },
+    {
+     "text": "分别时"
+    },
+    {
+     "text": "吃饭时"
+    },
+    {
+     "text": "上课时"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Goodbye! 用在分别时；见面用 Hello! 或 Hi!。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：告别"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc009",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Hello!",
+    "text": "听一听，这句话是什么意思？"
+   },
+   "options": [
+    {
+     "text": "你好"
+    },
+    {
+     "text": "再见"
+    },
+    {
+     "text": "对不起"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Hello! 是「你好」，见面打招呼时说。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：打招呼"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc010",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Hi!",
+    "text": "听一听，这句话是什么意思？"
+   },
+   "options": [
+    {
+     "text": "再见"
+    },
+    {
+     "text": "谢谢"
+    },
+    {
+     "text": "你好"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Hi! 是 Hello! 的非正式说法，意思也是「你好」。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：打招呼"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc011",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Hi!",
+    "text": "听一听，朋友对你说了这句话，你可以怎么回答？"
+   },
+   "options": [
+    {
+     "text": "Goodbye!"
+    },
+    {
+     "text": "Hello!"
+    },
+    {
+     "text": "Good night!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "见面打招呼，用 Hello! 或 Hi! 回应。Goodbye! 和 Good night! 是分别时说的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：打招呼"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc012",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Hello!",
+    "text": "听一听，下面哪一句和它意思相近？"
+   },
+   "options": [
+    {
+     "text": "Bye!"
+    },
+    {
+     "text": "Hi!"
+    },
+    {
+     "text": "Good night!"
+    },
+    {
+     "text": "Goodbye!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Hello! 和 Hi! 都是「你好」。其余三句都用于分别。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：打招呼"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc013",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "What's your name?",
+    "text": "听一听，这句话在问什么？"
+   },
+   "options": [
+    {
+     "text": "你的名字"
+    },
+    {
+     "text": "你几岁"
+    },
+    {
+     "text": "你在哪里"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "What's your name? 是在问「你叫什么名字？」。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：询问名字"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc014",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "What's your name?",
+    "text": "听一听，这句话是在做什么？"
+   },
+   "options": [
+    {
+     "text": "向人问候"
+    },
+    {
+     "text": "询问名字"
+    },
+    {
+     "text": "向人告别"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "What's your name? 是询问名字的常用句。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：询问名字"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc015",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "What's your name?",
+    "text": "听一听，有人这样问你，你应该怎样回答？"
+   },
+   "options": [
+    {
+     "text": "Good morning!"
+    },
+    {
+     "text": "Goodbye!"
+    },
+    {
+     "text": "I'm Lily."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "被问名字，用 I'm ___. 回答。Good morning! 和 Goodbye! 回答不了问题。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：询问名字"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc016",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "What's your name?",
+    "text": "听一听，下面哪一句可以回答它？"
+   },
+   "options": [
+    {
+     "text": "I'm Tom."
+    },
+    {
+     "text": "Hello."
+    },
+    {
+     "text": "Bye!"
+    },
+    {
+     "text": "Good evening!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答名字用 I'm ___.，所以 I'm Tom. 正确；其余三句不是名字。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：询问名字"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc017",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "I'm Lily.",
+    "text": "听一听，说话的人叫什么？"
+   },
+   "options": [
+    {
+     "text": "Tom"
+    },
+    {
+     "text": "Lily"
+    },
+    {
+     "text": "Mike"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "I'm Lily. 的意思是「我是莉莉」，所以说话的人叫 Lily。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：自我介绍"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc018",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "I'm Tom.",
+    "text": "听一听，说话的人叫什么？"
+   },
+   "options": [
+    {
+     "text": "Tom"
+    },
+    {
+     "text": "Lily"
+    },
+    {
+     "text": "Sam"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I'm Tom. 的意思是「我是汤姆」，所以说话的人叫 Tom。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：自我介绍"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc019",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "I'm Tom.",
+    "text": "听一听，这句话是在做什么？"
+   },
+   "options": [
+    {
+     "text": "问别人名字"
+    },
+    {
+     "text": "介绍自己"
+    },
+    {
+     "text": "和别人告别"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "I'm ___. 用来介绍自己。问名字用 What's your name?。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：自我介绍"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc020",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "I'm Lily.",
+    "text": "听一听，下面哪一句也能用来介绍自己？"
+   },
+   "options": [
+    {
+     "text": "I'm Sam."
+    },
+    {
+     "text": "Goodbye!"
+    },
+    {
+     "text": "What's your name?"
+    },
+    {
+     "text": "Hello!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "介绍自己用 I'm ___.，所以 I'm Sam. 正确；其余三句都不是介绍自己。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：自我介绍"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc021",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Hi!",
+    "text": "听一听，两个人第一次见面，先说哪句？"
+   },
+   "options": [
+    {
+     "text": "Goodbye!"
+    },
+    {
+     "text": "Hi!"
+    },
+    {
+     "text": "Good night!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "第一次见面先打招呼，说 Hi!。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：互相介绍"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc022",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "I'm Tom.",
+    "text": "听一听，这句话接在 Hi! 后面，是在做什么？"
+   },
+   "options": [
+    {
+     "text": "介绍自己"
+    },
+    {
+     "text": "问名字"
+    },
+    {
+     "text": "告别"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Hi, ___. I'm ___. 的第二句 I'm ___. 用来介绍自己。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：互相介绍"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc023",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k006"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "I'm Lily.",
+    "text": "听一听，同学对你说 Hi，又说了这句话，你可以怎么回应？"
+   },
+   "options": [
+    {
+     "text": "Hi, Lily. I'm Tom."
+    },
+    {
+     "text": "Goodbye, Lily."
+    },
+    {
+     "text": "Good night, Lily."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "互相介绍时说 Hi, ___. I'm ___.，先叫对方的名字，再介绍自己。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：互相介绍"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u01.lc024",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u01.k006"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "I'm Tom.",
+    "text": "听一听，Hi, Lily. 后面应该接哪句才是完整的互相介绍？"
+   },
+   "options": [
+    {
+     "text": "Bye!"
+    },
+    {
+     "text": "I'm Tom."
+    },
+    {
+     "text": "Good morning!"
+    },
+    {
+     "text": "What's this?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Hi, Lily. 之后接 I'm Tom. 才是介绍自己，其余三句不能完成介绍。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：互相介绍"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  }
+ ]
+}
