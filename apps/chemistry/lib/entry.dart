@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_store.dart';
 
 import 'config.dart';
 import 'content/chemistry_guide.dart';
@@ -10,6 +11,7 @@ import 'content/chemistry_unit1_drop_content.dart';
 import 'content/chemistry_unit1_drop_level2_content.dart';
 import 'content/chemistry_unit2_level3_content.dart';
 import 'scoring/chemistry_scoring.dart';
+import 'scoring/progress_repository.dart';
 import 'scoring/review_queue.dart';
 import 'slices/e1_collect_method/e1_page.dart';
 import 'slices/e2_h2o2_oxygen/e2_page.dart';
@@ -29,15 +31,22 @@ Widget buildSubjectEntry({
   required UserId userId,
   required SubjectCode subject,
   required VoidCallback onExit,
+  // 学科进度存储（0031 第 1 条）。未传入时用内存实现（仅开发与测试，不落盘）。
+  ProgressStorage? storage,
 }) {
-  return _ChemistryEntry(userId: userId, onExit: onExit);
+  return _ChemistryEntry(userId: userId, onExit: onExit, storage: storage);
 }
 
 class _ChemistryEntry extends StatefulWidget {
-  const _ChemistryEntry({required this.userId, required this.onExit});
+  const _ChemistryEntry({
+    required this.userId,
+    required this.onExit,
+    this.storage,
+  });
 
   final UserId userId;
   final VoidCallback onExit;
+  final ProgressStorage? storage;
 
   @override
   State<_ChemistryEntry> createState() => _ChemistryEntryState();
@@ -45,10 +54,17 @@ class _ChemistryEntry extends StatefulWidget {
 
 class _ChemistryEntryState extends State<_ChemistryEntry> {
   // 复习间隔由后台配置下发（lib/config.dart）；未配置时 3★ 不启用。
+  // 进度按 UserId 键读写（C1-10-b）：每次作答后保存，进入时先读取，读完前不显示练习入口。
+  late final ChemistryProgressRepository _repo = ChemistryProgressRepository(
+    storage: widget.storage ?? InMemoryProgressStorage(),
+    userId: widget.userId,
+  );
   late final ChemistryScoring _scoring = ChemistryScoring(
     userId: widget.userId,
     reviewInterval: chemistryReviewInterval,
+    onChanged: () => _repo.save(_scoring),
   );
+  late final Future<bool> _progressLoaded = _repo.load(_scoring);
 
   // 第一单元题目从数据文件加载（0024）。
   late final Future<Unit1QuestionSet> _unit1 = loadUnit1Questions(rootBundle);
@@ -63,167 +79,178 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           onPressed: widget.onExit,
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => ProgressPage(scoring: _scoring),
-              ),
-            ),
-            child: const Text('学习进度'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => E1Page(scoring: _scoring)),
-            ),
-            child: const Text('E1 氧气的收集'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => E2Page(scoring: _scoring)),
-            ),
-            child: const Text('E2 过氧化氢制氧'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => E3Page(scoring: _scoring)),
-            ),
-            child: const Text('E3 氧气的检验'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => E4Page(scoring: _scoring)),
-            ),
-            child: const Text('E4 木炭、铁丝在氧气中燃烧'),
-          ),
-          const SizedBox(height: 24),
-          _Unit1Section(future: _unit1, scoring: _scoring),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () async {
-              final questions = await loadU1DropLevel2(rootBundle);
-              if (!context.mounted) return;
-              await Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => U1DropSelectPage(
-                    scoring: _scoring,
-                    questions: questions,
-                    title: 'U1 下落选择 应用 物理变化与化学变化',
-                  ),
-                ),
-              );
-            },
-            child: const Text('U1 下落选择 应用 物理变化与化学变化（2★）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => U1MatchLoader(scoring: _scoring),
-              ),
-            ),
-            child: const Text('U1 仪器配对 仪器与用途'),
-          ),
-          const SizedBox(height: 24),
-          // 3★ 间隔复习：只有到期且间隔已配置时才出现（config.dart 未配置时为空）。
-          // 题池取自第一单元数据文件（0024），与旧的 Dart 常量题池等价。
-          FutureBuilder<Unit1QuestionSet>(
-            future: _unit1,
-            builder: (context, snap) {
-              final unit1 = snap.data;
-              if (unit1 == null) return const SizedBox.shrink();
-              final pool = [
-                for (final set in const [
-                  unit1SetU1aL1,
-                  unit1SetU1bL1,
-                  unit1SetU1aL2,
-                  unit1SetU1bL2,
-                  unit1SetU1aL3,
-                  unit1SetU1bL3,
-                ])
-                  ...unit1.of(set),
-              ];
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final question in dueReviewQuestions(
-                    scoring: _scoring,
-                    pool: pool,
-                    now: DateTime.now().toUtc(),
-                  ))
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: ElevatedButton(
-                        onPressed: () => Navigator.of(context)
-                            .push(
-                              MaterialPageRoute(
-                                builder: (_) => ReviewPage(question: question, scoring: _scoring),
-                              ),
-                            )
-                            .then((_) => setState(() {})),
-                        child: const Text('复查（3★）'),
-                      ),
-                    ),
-                ],
-              );
-            },
-          ),
-          const SizedBox(height: 24),
-          for (final item in _unit2Level2Entries)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: ElevatedButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => QuizPage(
-                      title: item.title,
-                      questions: u2Level2Questions
-                          .where(
-                            (q) => q.knowledgePointId == item.knowledgePointId,
-                          )
-                          .toList(),
-                      scoring: _scoring,
-                      safetyNotice: item.safetyNotice,
-                      guideOpening: unit2OpeningLine,
-                      guideCleared: unit2ClearedLine,
-                    ),
-                  ),
-                ),
-                child: Text(item.title),
-              ),
-            ),
-          const SizedBox(height: 24),
-          for (final item in _unit2Level3Entries)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: ElevatedButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => QuizPage(
-                      title: item.title,
-                      questions: u2Level3Questions
-                          .where(
-                            (q) => q.knowledgePointId == item.knowledgePointId,
-                          )
-                          .toList(),
-                      scoring: _scoring,
-                      safetyNotice: item.safetyNotice,
-                      guideOpening: unit2OpeningLine,
-                      guideCleared: unit2ClearedLine,
-                    ),
-                  ),
-                ),
-                child: Text(item.title),
-              ),
-            ),
-        ],
+      body: FutureBuilder<bool>(
+        future: _progressLoaded,
+        builder: (context, snap) {
+          if (snap.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          return _buildBody(context);
+        },
       ),
+    );
+  }
+
+  Widget _buildBody(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        ElevatedButton(
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => ProgressPage(scoring: _scoring)),
+          ),
+          child: const Text('学习进度'),
+        ),
+        const SizedBox(height: 12),
+        ElevatedButton(
+          onPressed: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => E1Page(scoring: _scoring))),
+          child: const Text('E1 氧气的收集'),
+        ),
+        const SizedBox(height: 12),
+        ElevatedButton(
+          onPressed: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => E2Page(scoring: _scoring))),
+          child: const Text('E2 过氧化氢制氧'),
+        ),
+        const SizedBox(height: 12),
+        ElevatedButton(
+          onPressed: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => E3Page(scoring: _scoring))),
+          child: const Text('E3 氧气的检验'),
+        ),
+        const SizedBox(height: 12),
+        ElevatedButton(
+          onPressed: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => E4Page(scoring: _scoring))),
+          child: const Text('E4 木炭、铁丝在氧气中燃烧'),
+        ),
+        const SizedBox(height: 24),
+        _Unit1Section(future: _unit1, scoring: _scoring),
+        const SizedBox(height: 12),
+        ElevatedButton(
+          onPressed: () async {
+            final questions = await loadU1DropLevel2(rootBundle);
+            if (!context.mounted) return;
+            await Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => U1DropSelectPage(
+                  scoring: _scoring,
+                  questions: questions,
+                  title: 'U1 下落选择 应用 物理变化与化学变化',
+                ),
+              ),
+            );
+          },
+          child: const Text('U1 下落选择 应用 物理变化与化学变化（2★）'),
+        ),
+        const SizedBox(height: 12),
+        ElevatedButton(
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => U1MatchLoader(scoring: _scoring)),
+          ),
+          child: const Text('U1 仪器配对 仪器与用途'),
+        ),
+        const SizedBox(height: 24),
+        // 3★ 间隔复习：只有到期且间隔已配置时才出现（config.dart 未配置时为空）。
+        // 题池取自第一单元数据文件（0024），与旧的 Dart 常量题池等价。
+        FutureBuilder<Unit1QuestionSet>(
+          future: _unit1,
+          builder: (context, snap) {
+            final unit1 = snap.data;
+            if (unit1 == null) return const SizedBox.shrink();
+            final pool = [
+              for (final set in const [
+                unit1SetU1aL1,
+                unit1SetU1bL1,
+                unit1SetU1aL2,
+                unit1SetU1bL2,
+                unit1SetU1aL3,
+                unit1SetU1bL3,
+              ])
+                ...unit1.of(set),
+            ];
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final question in dueReviewQuestions(
+                  scoring: _scoring,
+                  pool: pool,
+                  now: DateTime.now().toUtc(),
+                ))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: ElevatedButton(
+                      onPressed: () => Navigator.of(context)
+                          .push(
+                            MaterialPageRoute(
+                              builder: (_) => ReviewPage(
+                                question: question,
+                                scoring: _scoring,
+                              ),
+                            ),
+                          )
+                          .then((_) => setState(() {})),
+                      child: const Text('复查（3★）'),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: 24),
+        for (final item in _unit2Level2Entries)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: ElevatedButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => QuizPage(
+                    title: item.title,
+                    questions: u2Level2Questions
+                        .where(
+                          (q) => q.knowledgePointId == item.knowledgePointId,
+                        )
+                        .toList(),
+                    scoring: _scoring,
+                    safetyNotice: item.safetyNotice,
+                    guideOpening: unit2OpeningLine,
+                    guideCleared: unit2ClearedLine,
+                  ),
+                ),
+              ),
+              child: Text(item.title),
+            ),
+          ),
+        const SizedBox(height: 24),
+        for (final item in _unit2Level3Entries)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: ElevatedButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => QuizPage(
+                    title: item.title,
+                    questions: u2Level3Questions
+                        .where(
+                          (q) => q.knowledgePointId == item.knowledgePointId,
+                        )
+                        .toList(),
+                    scoring: _scoring,
+                    safetyNotice: item.safetyNotice,
+                    guideOpening: unit2OpeningLine,
+                    guideCleared: unit2ClearedLine,
+                  ),
+                ),
+              ),
+              child: Text(item.title),
+            ),
+          ),
+      ],
     );
   }
 }
