@@ -1,0 +1,41 @@
+// CH-05-b：偏旁选字只依赖传入的单元数据，不依赖第 1 单元的具体内容（0025 第 2 条、0039 裁-5a）。
+
+import 'dart:io';
+import 'dart:math';
+
+import 'package:flutter/foundation.dart' show FlutterError;
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/data/unit1_loader.dart';
+import 'package:lelexue_chinese/domain/radical_pick_adapter.dart';
+
+/// 只提供第 2 单元键的假资源包，内容用第 1 单元文件代替。
+class _Unit2Bundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) => throw UnimplementedError(key);
+
+  @override
+  Future<String> loadString(String key, {bool cache = true}) async {
+    if (key != 'assets/data/chinese-unit2.json') {
+      throw FlutterError('Unable to load asset: $key');
+    }
+    return File('assets/data/chinese-unit1.json').readAsStringSync();
+  }
+}
+
+void main() {
+  test('按第 2 单元编号加载的数据生成偏旁选字题：题目只来自传入数据', () async {
+    final data = await loadUnitData(2, _Unit2Bundle());
+    final qs = buildRadicalPickQuestions(data, random: Random(7));
+    final chars = {data.cardStart.char, ...data.cardHand.map((c) => c.char)};
+    expect(qs, isNotEmpty);
+    for (final q in qs) {
+      expect(chars, contains(q.answer.prompt));
+      expect(q.answer.hint, q.radical);
+    }
+  });
+
+  test('第 1 单元编号在只有第 2 单元数据时加载失败，不回退', () async {
+    expect(loadUnitData(1, _Unit2Bundle()), throwsA(isA<FlutterError>()));
+  });
+}

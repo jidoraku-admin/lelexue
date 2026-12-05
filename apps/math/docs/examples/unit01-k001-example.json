@@ -1,0 +1,28 @@
+{
+  "id": "math.g3.v1.u01.i001",
+  "subject": "math",
+  "stage": "primary",
+  "grade": 3,
+  "volume": 1,
+  "unit": "u01",
+  "knowledgePoints": ["math.g3.v1.u01.k001"],
+  "itemType": "math.match_viewpoint",
+  "difficulty": 1,
+  "stem": { "text": "从上面看一个正方体积木，看到的形状是？" },
+  "options": [
+    { "text": "正方形" },
+    { "text": "长方形" },
+    { "text": "圆形" }
+  ],
+  "answer": { "kind": "choice", "index": 0 },
+  "params": {
+    "hint": "视视：从上面看，要看正方体的顶面。换一个位置再看看它的顶面是什么样。"
+  },
+  "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+    "generator": "manual"
+  },
+  "version": 1,
+  "status": "draft"
+}
