@@ -3,7 +3,7 @@
     "format": "question-model v1（S-13-c，映射见 apps/math/docs/ch01-question-mapping.md）",
     "subject": "math",
     "unit": "第 1 单元 观察物体（人教版三年级上册，国家平台目录核对，2026-11-22）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，explanation 待补，发布需真人审核记录；视视定稿提示放在 params.hint"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，explanation 已补预写文本（0016），发布需真人审核记录；视视定稿提示放在 params.hint"
   },
   "items": [
     {
@@ -17,6 +17,7 @@
       "options": [{ "text": "正方形" }, { "text": "长方形" }, { "text": "圆形" }],
       "answer": { "kind": "choice", "index": 0 },
       "params": { "hint": "视视：从上面看，要看正方体的顶面。换一个位置再看看它的顶面是什么样。" },
+      "explanation": { "text": "正方体的六个面都是正方形。从上面看，看到的是顶面，所以是正方形。" },
       "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
@@ -32,6 +33,7 @@
       "options": [{ "text": "3" }, { "text": "1" }, { "text": "2" }],
       "answer": { "kind": "choice", "index": 0 },
       "params": { "hint": "视视：从正面看，三个方块并排，每一个都露在前面，一个也没被挡住。数一数，有几个露出来？" },
+      "explanation": { "text": "三个方块从左到右并排，从正面看每一个都露在前面，没有被挡住，所以看到 3 个。" },
       "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
@@ -47,6 +49,7 @@
       "options": [{ "text": "圆" }, { "text": "长方形" }, { "text": "三角形" }],
       "answer": { "kind": "choice", "index": 0 },
       "params": { "hint": "视视：圆柱从上面看，看到的是它的顶面。想想顶面的边缘是什么形状。" },
+      "explanation": { "text": "圆柱的顶面是一个圆，从上面看到的就是顶面，所以是圆。" },
       "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
@@ -62,6 +65,7 @@
       "options": [{ "text": "长方形" }, { "text": "正方形" }, { "text": "圆形" }],
       "answer": { "kind": "choice", "index": 0 },
       "params": { "hint": "视视：纸盒平放，从上面看到的是最大的那个面。它的四条边是直的，长和宽不一样。" },
+      "explanation": { "text": "纸盒平放，从上面看到的是最大的那个面，它是长方形，所以选长方形。" },
       "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
@@ -77,6 +81,7 @@
       "options": [{ "text": "1" }, { "text": "2" }, { "text": "3" }],
       "answer": { "kind": "choice", "index": 0 },
       "params": { "hint": "视视：从上面看，下面那个被上面的挡住了，只能看到最上面一个。再数一次，这次只算露出来的。" },
+      "explanation": { "text": "两个方块上下叠放，从上面看，下面的被上面的挡住，只能看到最上面一个，所以是 1 个。" },
       "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
@@ -92,6 +97,7 @@
       "options": [{ "text": "正方形" }, { "text": "长方形" }, { "text": "圆形" }],
       "answer": { "kind": "choice", "index": 0 },
       "params": { "hint": "视视：这一题问的是「面」，不是从某一个位置看到的样子。正方体的六个面大小一样，都是同一种图形。" },
+      "explanation": { "text": "正方体有六个面，大小一样，每个面都是正方形。" },
       "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
