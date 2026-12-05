@@ -7,14 +7,30 @@ library;
 /// 首次达到 2★ 的经验值。
 const xpPerMastery = 20;
 
-/// 每级所需经验：第 n 级需要的累计经验为 (n - 1) * xpPerLevel。
-const xpPerLevel = 100;
+/// 发放经验的星级：只在首次 2★ 发放（WBS 14.1）。
+const xpMasteryLevel = 2;
 
-/// 当前等级（从 1 开始）。
-int levelForXp(int xp) => xp < 0 ? 1 : xp ~/ xpPerLevel + 1;
+/// 每升一级所需掌握（2★）的知识点数。
+const masteredPerLevel = 5;
+
+/// 每级所需经验：第 n 级需要的累计经验为 (n - 1) * xpPerLevel。
+const xpPerLevel = xpPerMastery * masteredPerLevel;
+
+/// 等级由掌握（2★）的知识点数决定（从 1 开始）。
+int levelForMastered(int masteredCount) =>
+    masteredCount < 0 ? 1 : masteredCount ~/ masteredPerLevel + 1;
+
+/// 距离下一级还需要掌握的知识点数。
+int masteredToNextLevel(int masteredCount) {
+  final c = masteredCount < 0 ? 0 : masteredCount;
+  return levelForMastered(c) * masteredPerLevel - c;
+}
+
+/// 当前等级（从 1 开始）；经验恒等于 2★ 知识点数 × [xpPerMastery]。
+int levelForXp(int xp) => levelForMastered(xp < 0 ? 0 : xp ~/ xpPerMastery);
 
 /// 距离下一级还需要的经验。
 int xpToNextLevel(int xp) {
-  final nextThreshold = levelForXp(xp) * xpPerLevel;
-  return nextThreshold - xp;
+  final x = xp < 0 ? 0 : xp;
+  return levelForXp(x) * xpPerLevel - x;
 }
