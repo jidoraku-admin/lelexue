@@ -59,6 +59,32 @@ class ChineseEntry extends StatefulWidget {
 class _ChineseEntryState extends State<ChineseEntry> {
   late final Future<ChineseUnitData> _data = widget.loader();
 
+  Widget _storyButton(BuildContext context, int chapter, String lesson) {
+    return ElevatedButton(
+      key: ValueKey('story-ch$chapter'),
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => FutureBuilder<StoryChapter>(
+            future: widget.storyLoader(chapter),
+            builder: (context, snap) {
+              final c = snap.data;
+              if (c != null) return StoryPage(chapter: c);
+              return Scaffold(
+                appBar: AppBar(),
+                body: Center(
+                  child: snap.hasError
+                      ? const Text('剧情加载失败，请稍后再试')
+                      : const CircularProgressIndicator(),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+      child: Text('第 $chapter 章 剧情：$lesson'),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return PopScope(
@@ -91,29 +117,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
               children: [
                 Text('三年级上册 · 第 ${data.unit} 单元'),
                 const SizedBox(height: 12),
-                ElevatedButton(
-                  key: const ValueKey('story-ch1'),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => FutureBuilder<StoryChapter>(
-                        future: widget.storyLoader(1),
-                        builder: (context, snap) {
-                          final c = snap.data;
-                          if (c != null) return StoryPage(chapter: c);
-                          return Scaffold(
-                            appBar: AppBar(),
-                            body: Center(
-                              child: snap.hasError
-                                  ? const Text('剧情加载失败，请稍后再试')
-                                  : const CircularProgressIndicator(),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                  child: const Text('第 1 章 剧情：大青树下的小学'),
-                ),
+                _storyButton(context, 1, '大青树下的小学'),
+                const SizedBox(height: 12),
+                _storyButton(context, 2, '花的学校'),
                 const SizedBox(height: 12),
                 ElevatedButton(
                   key: const ValueKey('step-match'),
