@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_hub/auth.dart';
+import 'package:lelexue_math/entry.dart' as math;
 import 'package:lelexue_hub/main.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:lelexue_hub/registry.dart';
@@ -96,6 +97,30 @@ void main() {
       const m = SubjectModule(code: SubjectCode.physics, displayName: '物理');
       expect(m.hasEntry, isFalse);
       expect(m.build(userId: uid, onExit: () {}), isNull);
+    });
+  });
+
+  group('S-18-d：数学入口接收 UserId', () {
+    test('注册表构建的数学入口携带 hub 传入的 UserId', () {
+      final page = findSubject('math')!.build(
+        userId: UserId('s-math-1'),
+        onExit: () {},
+      );
+      expect(page, isA<math.MathEntry>());
+      expect((page! as math.MathEntry).userId, UserId('s-math-1'));
+    });
+
+    testWidgets('学生登录后进入数学入口页，入口收到登录会话的 UserId', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(800, 1200));
+      final auth = AuthController(_FakeAuthClient());
+      await auth.login(type: 'student', loginName: 'kid1', password: 'pw');
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SubjectEntryPage(module: findSubject('math')!, auth: auth),
+        ),
+      );
+      final entry = tester.widget<math.MathEntry>(find.byType(math.MathEntry));
+      expect(entry.userId, UserId('s-1'));
     });
   });
 
