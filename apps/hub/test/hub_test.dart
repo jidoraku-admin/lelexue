@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_hub/auth.dart';
+import 'package:lelexue_english/ui/english_session.dart';
 import 'package:lelexue_math/entry.dart' as math;
 import 'package:lelexue_hub/main.dart';
 import 'package:shared/core/user_id.dart';
@@ -101,6 +102,22 @@ void main() {
       const m = SubjectModule(code: SubjectCode.physics, displayName: '物理');
       expect(m.hasEntry, isFalse);
       expect(m.build(userId: uid, onExit: () {}), isNull);
+    });
+  });
+
+  group('S-18-c：英语入口接收 UserId', () {
+    testWidgets('学生登录后进入英语入口页，会话身份为登录会话的 UserId', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(800, 1200));
+      final auth = AuthController(_FakeAuthClient());
+      await auth.login(type: 'student', loginName: 'kid1', password: 'pw');
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SubjectEntryPage(module: findSubject('english')!, auth: auth),
+        ),
+      );
+      final session =
+          tester.widget<EnglishSession>(find.byType(EnglishSession));
+      expect(session.identity.userId, 's-1');
     });
   });
 
