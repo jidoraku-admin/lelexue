@@ -1,12 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/chemistry_guide.dart';
-import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
 import 'package:lelexue_chemistry/content/question.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/quiz_page.dart';
 import 'package:lelexue_chemistry/slices/u1_drop_select/u1_drop_select_page.dart';
 import 'package:shared/core/core.dart';
+import 'unit1_fixture.dart';
+
+final u1DropQuestions = loadU1DropFixture();
 
 const _questions = [
   Question(

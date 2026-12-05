@@ -423,14 +423,18 @@ class _Unit1Section extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             ElevatedButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => U1DropSelectPage(
-                    scoring: scoring,
-                    questions: u1DropQuestions,
+              onPressed: () async {
+                final questions = await loadU1Drop(rootBundle);
+                if (!context.mounted) return;
+                await Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => U1DropSelectPage(
+                      scoring: scoring,
+                      questions: questions,
+                    ),
                   ),
-                ),
-              ),
+                );
+              },
               child: const Text('U1 下落选择 物理变化与化学变化'),
             ),
           ],
