@@ -113,4 +113,34 @@ class CredentialApiTest {
                 .andExpect(status().isUnauthorized());
         sessions.validate(s.token());
     }
+
+    private static final String JSON = MediaType.APPLICATION_JSON_VALUE;
+
+    @Test
+    void unknownLoginNameIs401WithSameCodeAsWrongPassword() throws Exception {
+        mvc.perform(post("/api/identity/login").with(svc()).contentType(JSON)
+                .content("{\"loginName\":\"nobodyhere\",\"password\":\"" + PASSWORD + "\"}"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.error").value("invalid_credentials"));
+    }
+
+    @Test
+    void afterChangePasswordOldFailsAndNewLogsIn() throws Exception {
+        mvc.perform(post("/api/identity/accounts/capi-p1/password").with(svc()).contentType(JSON)
+                .content(changeBody(PASSWORD, null))).andExpect(status().isOk());
+        mvc.perform(post("/api/identity/login").with(svc()).contentType(JSON)
+                .content("{\"loginName\":\"capiparent\",\"password\":\"" + PASSWORD + "\"}"))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/identity/login").with(svc()).contentType(JSON)
+                .content("{\"loginName\":\"capiparent\",\"password\":\"new-password-2\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.userId").value("capi-p1"));
+    }
+
+    @Test
+    void weakNewPasswordIs400() throws Exception {
+        mvc.perform(post("/api/identity/accounts/capi-p1/password").with(svc()).contentType(JSON)
+                .content("{\"oldPassword\":\"" + PASSWORD + "\",\"newPassword\":\"abc\"}"))
+                .andExpect(status().isBadRequest());
+    }
 }
