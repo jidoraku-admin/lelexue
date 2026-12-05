@@ -16,13 +16,19 @@ import javax.sql.DataSource;
 /** 发件箱的 MySQL 实现（表结构见 V1 迁移）。多实例轮询用 claim 租约认领（V4 迁移，见 multi-instance-polling.md）。 */
 public final class JdbcOutboxStore implements OutboxStore {
 
-    static final Duration SENT_RETENTION = Duration.ofDays(7);
-    static final Duration DEAD_RETENTION = Duration.ofDays(30);
+    static final Duration SENT_RETENTION = RetentionPolicy.DEFAULT.sent();
+    static final Duration DEAD_RETENTION = RetentionPolicy.DEFAULT.dead();
 
     private final DataSource dataSource;
+    private final RetentionPolicy retention;
 
     public JdbcOutboxStore(DataSource dataSource) {
+        this(dataSource, RetentionPolicy.DEFAULT);
+    }
+
+    public JdbcOutboxStore(DataSource dataSource, RetentionPolicy retention) {
         this.dataSource = dataSource;
+        this.retention = retention;
     }
 
     @Override
@@ -176,8 +182,8 @@ public final class JdbcOutboxStore implements OutboxStore {
         execute("""
                 DELETE FROM outbox_event
                 WHERE (status = 'SENT' AND updated_at < ?) OR (status = 'DEAD' AND updated_at < ?)""", ps -> {
-            ps.setObject(1, utc(now.minus(SENT_RETENTION)));
-            ps.setObject(2, utc(now.minus(DEAD_RETENTION)));
+            ps.setObject(1, utc(now.minus(retention.sent())));
+            ps.setObject(2, utc(now.minus(retention.dead())));
         });
     }
 
