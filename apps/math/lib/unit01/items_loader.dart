@@ -1,11 +1,15 @@
-// 从 docs/data/math-g3-unit01-items.json 读取第 1 单元题目（#3）。
+// 从 assets/data/math-g3-unit01-items.json 读取第 1 单元题目（#3，S-13-c）。
+// 数据为共通题目契约 v1 结构（字段映射见 apps/math/docs/ch01-question-mapping.md）。
 // 只做结构与格式校验，不改写题干和答案；数据内容的正确性由数学复核负责。
+// 对外仍是 Unit01Item：id 取 knowledgePoints[0]（k00N），game 取 itemType 去掉 `math.` 前缀。
 import 'dart:convert';
 
 import 'judge.dart';
 
-/// 本单元允许的玩法（与数据 _meta.games 一致）。
+/// 本单元允许的玩法（与 itemType 去掉 `math.` 前缀一致）。
 const Set<String> unit01Games = {'match_viewpoint', 'observe_choice'};
+
+const String _itemTypePrefix = 'math.';
 
 /// 解析数据文件的全文。格式不合法时抛出 [FormatException]。
 List<Unit01Item> parseUnit01Items(String source) {
@@ -24,12 +28,26 @@ List<Unit01Item> parseUnit01Items(String source) {
     if (entry is! Map<String, dynamic>) {
       throw const FormatException('每个 item 必须是对象');
     }
-    final id = _requireString(entry, 'id');
-    final game = _requireString(entry, 'game');
-    final prompt = _requireString(entry, 'prompt');
-    final answer = _requireString(entry, 'answer');
-    final distractors = _requireStrings(entry, 'distractors');
-    final hint = _optionalString(entry, 'hint');
+    final itemType = _requireString(entry, 'itemType');
+    final kps = _requireStrings(entry, 'knowledgePoints');
+    if (kps.isEmpty) {
+      throw const FormatException('knowledgePoints 不能为空');
+    }
+    final id = kps.first;
+    final prompt = _requireString(_requireMap(entry, 'stem'), 'text');
+    final options = _requireList(entry, 'options')
+        .map((o) => o is Map<String, dynamic> ? _requireString(o, 'text') : throw const FormatException('选项必须是对象'))
+        .toList();
+    final answerSpec = _requireMap(entry, 'answer');
+    if (answerSpec['kind'] != 'choice') {
+      throw FormatException('answer.kind 必须是 choice：$id');
+    }
+    final index = answerSpec['index'];
+    if (index is! int || index < 0 || index >= options.length) {
+      throw FormatException('answer.index 超出选项范围：$id');
+    }
+    final params = entry['params'];
+    final hint = params is Map<String, dynamic> ? _optionalString(params, 'hint') : null;
 
     if (!isValidKnowledgePointId(id)) {
       throw FormatException('knowledgePointId 不合法：$id');
@@ -37,21 +55,24 @@ List<Unit01Item> parseUnit01Items(String source) {
     if (!seenIds.add(id)) {
       throw FormatException('id 重复：$id');
     }
-    if (!unit01Games.contains(game)) {
-      throw FormatException('未知玩法 $game（$id）');
+    if (!itemType.startsWith(_itemTypePrefix) ||
+        !unit01Games.contains(itemType.substring(_itemTypePrefix.length))) {
+      throw FormatException('未知题型 $itemType（$id）');
     }
-    if (distractors.isEmpty ||
-        distractors.toSet().length != distractors.length ||
-        distractors.contains(answer)) {
-      throw FormatException('选项必须互不相同，且不含答案：$id');
+    if (options.length < 2 || options.toSet().length != options.length) {
+      throw FormatException('选项必须至少两项且互不相同：$id');
     }
 
+    final answer = options[index];
     items.add(Unit01Item(
       id: id,
-      game: game,
+      game: itemType.substring(_itemTypePrefix.length),
       prompt: prompt,
       answer: answer,
-      distractors: distractors,
+      distractors: [
+        for (var i = 0; i < options.length; i++)
+          if (i != index) options[i],
+      ],
       hint: hint,
     ));
   }
@@ -71,6 +92,22 @@ String? _optionalString(Map<String, dynamic> entry, String key) {
   if (value == null) return null;
   if (value is! String || value.isEmpty) {
     throw FormatException('字段 $key 必须是非空字符串（如有）');
+  }
+  return value;
+}
+
+Map<String, dynamic> _requireMap(Map<String, dynamic> entry, String key) {
+  final value = entry[key];
+  if (value is! Map<String, dynamic>) {
+    throw FormatException('字段 $key 必须是对象');
+  }
+  return value;
+}
+
+List<dynamic> _requireList(Map<String, dynamic> entry, String key) {
+  final value = entry[key];
+  if (value is! List) {
+    throw FormatException('字段 $key 必须是数组');
   }
   return value;
 }

@@ -8,7 +8,7 @@ import 'package:lelexue_math/unit01/items_loader.dart';
 const _dataPath = '../../docs/data/math-g3-unit01-items.json';
 
 void main() {
-  test('读取仓库中的第 1 单元数据文件', () {
+  test('读取仓库中的第 1 单元数据文件（题目契约结构）', () {
     final items = parseUnit01Items(File(_dataPath).readAsStringSync());
     expect(items.map((i) => i.id), [
       'math.g3.v1.u01.k001',
@@ -19,12 +19,27 @@ void main() {
       'math.g3.v1.u01.k006',
     ]);
     expect(items[1].options, ['3', '1', '2']);
+    expect(items[1].game, 'observe_choice');
+    expect(items[0].game, 'match_viewpoint');
     expect(items.every((i) => i.hint != null && i.hint!.startsWith('视视：')), isTrue);
+  });
+
+  test('answer.index 不在第 0 位时，答案取对应选项，其余为干扰项', () {
+    final item = parseUnit01Items(_one({
+      'answer': {'kind': 'choice', 'index': 2},
+    })).single;
+    expect(item.answer, '3');
+    expect(item.distractors, ['2', '1']);
+  });
+
+  test('没有 params.hint 时 hint 为空', () {
+    final item = parseUnit01Items(_one({'params': <String, dynamic>{}})).single;
+    expect(item.hint, isNull);
   });
 
   test('hint 为空字符串时报错', () {
     expect(
-      () => parseUnit01Items(_one({'hint': ''})),
+      () => parseUnit01Items(_one({'params': {'hint': ''}})),
       throwsFormatException,
     );
   });
@@ -34,45 +49,75 @@ void main() {
     expect(() => parseUnit01Items('{"items": []}'), throwsFormatException);
   });
 
-  test('knowledgePointId 不合法时报错', () {
+  test('knowledgePoints 为空或编码不合法时报错', () {
+    expect(() => parseUnit01Items(_one({'knowledgePoints': <String>[]})),
+        throwsFormatException);
     expect(
-      () => parseUnit01Items(_one({'id': 'math.g3.v1.u1.k1'})),
+      () => parseUnit01Items(_one({'knowledgePoints': ['math.g3.v1.u1.k1']})),
       throwsFormatException,
     );
   });
 
-  test('重复 id 时报错', () {
+  test('重复知识点时报错', () {
     final source = jsonEncode({
       'items': [_item(), _item()],
     });
     expect(() => parseUnit01Items(source), throwsFormatException);
   });
 
-  test('未知玩法时报错', () {
+  test('未知题型时报错', () {
     expect(
-      () => parseUnit01Items(_one({'game': 'unknown'})),
+      () => parseUnit01Items(_one({'itemType': 'math.unknown'})),
+      throwsFormatException,
+    );
+    expect(
+      () => parseUnit01Items(_one({'itemType': 'observe_choice'})),
       throwsFormatException,
     );
   });
 
-  test('干扰项重复或包含答案时报错', () {
+  test('选项重复或少于两项时报错', () {
     expect(
-      () => parseUnit01Items(_one({'distractors': ['1', '1']})),
+      () => parseUnit01Items(_one({
+        'options': [{'text': '1'}, {'text': '1'}],
+      })),
       throwsFormatException,
     );
     expect(
-      () => parseUnit01Items(_one({'distractors': ['2', '3']})),
+      () => parseUnit01Items(_one({
+        'options': [{'text': '1'}],
+      })),
+      throwsFormatException,
+    );
+  });
+
+  test('answer.kind 不是 choice 或 index 越界时报错', () {
+    expect(
+      () => parseUnit01Items(_one({
+        'answer': {'kind': 'text', 'index': 0},
+      })),
+      throwsFormatException,
+    );
+    expect(
+      () => parseUnit01Items(_one({
+        'answer': {'kind': 'choice', 'index': 3},
+      })),
       throwsFormatException,
     );
   });
 }
 
 Map<String, dynamic> _item([Map<String, dynamic> overrides = const {}]) => {
-      'id': 'math.g3.v1.u01.k001',
-      'game': 'observe_choice',
-      'prompt': '从左边看，看到几个方块？',
-      'answer': '2',
-      'distractors': ['1', '3'],
+      'knowledgePoints': ['math.g3.v1.u01.k001'],
+      'itemType': 'math.observe_choice',
+      'stem': {'text': '从左边看，看到几个方块？'},
+      'options': [
+        {'text': '2'},
+        {'text': '1'},
+        {'text': '3'},
+      ],
+      'answer': {'kind': 'choice', 'index': 0},
+      'params': {'hint': '视视：数一数。'},
       ...overrides,
     };
 
