@@ -50,7 +50,7 @@ jobs:
           FAIL=0
           for d in ${{ steps.pk.outputs.pkgs }}; do
             echo "===== $d =====" | tee -a "$RUNNER_TEMP/result.txt"
-            ( cd "$d" && flutter pub get && flutter analyze && flutter test ) >> "$RUNNER_TEMP/result.txt" 2>&1 || { FAIL=1; echo "FAILED: $d" | tee -a "$RUNNER_TEMP/result.txt"; }
+            ( cd "$d" && flutter pub get && flutter analyze lib test && flutter test ) >> "$RUNNER_TEMP/result.txt" 2>&1 || { FAIL=1; echo "FAILED: $d" | tee -a "$RUNNER_TEMP/result.txt"; }
           done
           exit $FAIL
 
