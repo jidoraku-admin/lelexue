@@ -1,7 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_hub/auth.dart';
 import 'package:lelexue_chinese/entry.dart' as chinese;
+import 'package:lelexue_english/ui/english_session.dart';
 import 'package:lelexue_math/entry.dart' as math;
 import 'package:lelexue_hub/main.dart';
 import 'package:shared/core/user_id.dart';
@@ -101,6 +106,22 @@ void main() {
     });
   });
 
+  group('S-18-c：英语入口接收 UserId', () {
+    testWidgets('学生登录后进入英语入口页，会话身份为登录会话的 UserId', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(800, 1200));
+      final auth = AuthController(_FakeAuthClient());
+      await auth.login(type: 'student', loginName: 'kid1', password: 'pw');
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SubjectEntryPage(module: findSubject('english')!, auth: auth),
+        ),
+      );
+      final session =
+          tester.widget<EnglishSession>(find.byType(EnglishSession));
+      expect(session.identity.userId, 's-1');
+    });
+  });
+
   group('S-18-d：数学入口接收 UserId', () {
     test('注册表构建的数学入口携带 hub 传入的 UserId', () {
       final page = findSubject('math')!.build(
@@ -122,6 +143,82 @@ void main() {
       );
       final entry = tester.widget<math.MathEntry>(find.byType(math.MathEntry));
       expect(entry.userId, UserId('s-1'));
+    });
+  });
+
+  group('S-18-e：物理入口接收 UserId', () {
+    // 物理入口组件为私有类，只能按运行时类型名与动态字段访问。
+    test('注册表构建的物理入口携带 hub 传入的 UserId', () {
+      final page = findSubject('physics')!.build(
+        userId: UserId('s-phy-1'),
+        onExit: () {},
+      );
+      expect(page, isNotNull);
+      expect(page.runtimeType.toString(), '_PhysicsEntry');
+      expect((page! as dynamic).userId, UserId('s-phy-1'));
+    });
+
+    testWidgets('学生登录后进入物理入口页，入口收到登录会话的 UserId', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(800, 1200));
+      final auth = AuthController(_FakeAuthClient());
+      await auth.login(type: 'student', loginName: 'kid1', password: 'pw');
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SubjectEntryPage(module: findSubject('physics')!, auth: auth),
+        ),
+      );
+      final finder = find.byWidgetPredicate(
+        (w) => w.runtimeType.toString() == '_PhysicsEntry',
+      );
+      expect(finder, findsOneWidget);
+      expect((tester.widget(finder) as dynamic).userId, UserId('s-1'));
+    });
+  });
+
+  group('S-19-c：登录会话 stage 传入学科入口', () {
+    Future<AuthSession> loginWith(Map<String, Object?> extra) {
+      final client = HttpAuthClient(
+        baseUrl: '/api/identity',
+        client: MockClient((req) async => http.Response(
+              jsonEncode({
+                'userId': 's-1',
+                'kind': 'STUDENT',
+                'sessionToken': 't',
+                'expiresAt': '2026-12-06T00:00:00Z',
+                ...extra,
+              }),
+              200,
+              headers: {'content-type': 'application/json'},
+            )),
+      );
+      return client.login(type: 'student', loginName: 'kid1', password: 'pw');
+    }
+
+    test('login 响应的 stage 解析为 Stage；缺失、null、未知值为 null', () async {
+      expect((await loginWith({'stage': 'junior'})).stage, Stage.junior);
+      expect((await loginWith({})).stage, isNull);
+      expect((await loginWith({'stage': null})).stage, isNull);
+      expect((await loginWith({'stage': 'college'})).stage, isNull);
+    });
+
+    testWidgets('入口页把会话 stage 交给 stagedEntry', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(800, 1200));
+      final auth = AuthController(_FakeAuthClient()..stage = Stage.senior);
+      await auth.login(type: 'student', loginName: 'kid1', password: 'pw');
+      Stage? got;
+      final module = SubjectModule(
+        code: SubjectCode.english,
+        displayName: '英语',
+        stagedEntry: ({required userId, required subject, required onExit, stage}) {
+          got = stage;
+          return const Scaffold(body: Text('staged'));
+        },
+      );
+      await tester.pumpWidget(
+        MaterialApp(home: SubjectEntryPage(module: module, auth: auth)),
+      );
+      expect(got, Stage.senior);
+      expect(find.text('staged'), findsOneWidget);
     });
   });
 
@@ -194,6 +291,7 @@ void main() {
 
 class _FakeAuthClient implements AuthClient {
   String? failWith;
+  Stage? stage;
   String? lastType;
   String? lastLoginName;
   String? loggedOutToken;
@@ -212,6 +310,7 @@ class _FakeAuthClient implements AuthClient {
       userId: UserId(parent ? 'p-1' : 's-1'),
       kind: parent ? AuthKind.parent : AuthKind.student,
       sessionToken: parent ? 'tok-parent' : 'tok-student',
+      stage: parent ? null : stage,
     );
   }
 

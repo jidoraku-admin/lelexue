@@ -1,23 +1,28 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_physics/p2_speed_page.dart';
+
+import 'support/ch01_fixture.dart';
+
 import 'package:lelexue_physics/physics.dart';
 import 'package:shared/core/core.dart';
 
 Widget _app({required VoidCallback onExit}) => MaterialApp(
-      home: Builder(
-        builder: (_) => buildSubjectEntry(
-          userId: UserId('test-student'),
-          subject: SubjectCode.physics,
-          onExit: onExit,
-        ),
-      ),
-    );
+  home: Builder(
+    builder: (_) => buildSubjectEntry(
+      userId: UserId('test-student'),
+      subject: SubjectCode.physics,
+      onExit: onExit,
+    ),
+  ),
+);
 
 void main() {
   testWidgets('从入口进入 P2 并答对第一题', (tester) async {
     // 闯关顺序：P2 需先通过 P1，这里直接测试 P2 页面本身。
-    await tester.pumpWidget(const MaterialApp(home: P2SpeedPage()));
+    await tester.pumpWidget(
+      MaterialApp(home: P2SpeedPage(questions: p2SpeedQuestions)),
+    );
     expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
 
     // 第 1 题：5 m / 10 s = 0.5 m/s
@@ -32,7 +37,9 @@ void main() {
   });
 
   testWidgets('P2 漏写单位时提示，不进入下一题', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: P2SpeedPage()));
+    await tester.pumpWidget(
+      MaterialApp(home: P2SpeedPage(questions: p2SpeedQuestions)),
+    );
 
     await tester.enterText(find.byKey(const Key('p2-answer')), '0.5');
     await tester.tap(find.text('确认'));

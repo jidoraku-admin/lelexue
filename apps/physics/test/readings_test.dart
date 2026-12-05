@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/core/readings.dart';
-import 'package:lelexue_physics/first_slice_questions.dart';
+
+import 'support/ch01_fixture.dart';
+
 import 'package:lelexue_physics/mastery/mastery_rules.dart';
 
 void main() {
@@ -17,14 +19,16 @@ void main() {
     test('每道题的标准答案能通过判定', () {
       for (final q in firstSliceQuestions) {
         expect(q, isA<RulerQuestion>());
-        expect(judgeQuestion(q, answerCm: (q as RulerQuestion).trueLengthCm), isTrue);
+        expect(
+          judgeQuestion(q, answerCm: (q as RulerQuestion).trueLengthCm),
+          isTrue,
+        );
       }
     });
     test('题目共 5 道', () {
       expect(firstSliceQuestions.length, 5);
     });
   });
-
 
   group('规则声明', () {
     test('1★ 已声明且不发放经验，2★ 发放经验', () {
@@ -37,4 +41,3 @@ void main() {
     });
   });
 }
-

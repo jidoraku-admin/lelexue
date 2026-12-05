@@ -155,9 +155,10 @@ class SubjectEntryPage extends StatelessWidget {
     if (hasEntry) {
       final userId = auth.userId ?? currentDevUserId();
       if (userId != null) {
-        // stage 暂传 null（学科用起步学段）；读取学生 stage 见 S-19-b。
+        // stage 取登录会话中的学生学段；无则 null（学科用起步学段，S-19-c）。
         final page = module.build(
           userId: userId,
+          stage: auth.stage,
           onExit: () => Navigator.of(context).popUntil((r) => r.isFirst),
         );
         if (page != null) return page;

@@ -2,7 +2,18 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
+
+/// 解析响应中的 stage；缺失或未知值按 null 处理，学科回落到起步学段（0007）。
+Stage? _parseStage(Object? raw) {
+  if (raw is! String) return null;
+  try {
+    return Stage.fromWire(raw);
+  } on ArgumentError {
+    return null;
+  }
+}
 
 /// 登录结果角色（身份服务 login 响应的 kind，identity.md §9.7）。
 enum AuthKind { parent, student }
@@ -14,12 +25,16 @@ class AuthSession {
     required this.kind,
     required this.sessionToken,
     this.expiresAt,
+    this.stage,
   });
 
   final UserId userId;
   final AuthKind kind;
   final String sessionToken;
   final String? expiresAt;
+
+  /// 学生学段（身份服务 login 响应的 stage，S-19-c）；家长、未设置或未知值为 null。
+  final Stage? stage;
 }
 
 /// 登录失败。code 取身份服务错误码：invalid_credentials / locked / bad_request，
@@ -88,6 +103,7 @@ class HttpAuthClient implements AuthClient {
       kind: m['kind'] == 'PARENT' ? AuthKind.parent : AuthKind.student,
       sessionToken: m['sessionToken'] as String,
       expiresAt: m['expiresAt'] as String?,
+      stage: _parseStage(m['stage']),
     );
   }
 
@@ -114,6 +130,7 @@ class AuthController extends ChangeNotifier {
 
   AuthSession? get session => _session;
   UserId? get userId => _session?.userId;
+  Stage? get stage => _session?.stage;
   bool get isLoggedIn => _session != null;
 
   Future<void> login({

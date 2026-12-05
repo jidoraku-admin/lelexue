@@ -1,0 +1,60 @@
+{
+  "bank": "physics.g8.v1.u01.p3",
+  "items": [
+    {
+      "id": "physics.g8.v1.u01.i301", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k003"], "itemType": "physics.motion_classify", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：赛道计时器每隔 10 s 记录一次小车走过的路程，数据如下。小车做的是匀速还是变速运动？" },
+      "options": [{ "text": "匀速" }, { "text": "变速" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "params": { "intervalS": 10.0, "cumulativeM": [0, 150, 300, 450] },
+      "explanation": { "text": "每 10 s 内的路程依次为 150 m、150 m、150 m，都相等，所以是匀速运动。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 3 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i302", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k003"], "itemType": "physics.motion_classify", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：小车每隔 1 s 记录一次路程，数据如下。小车做的是匀速还是变速运动？" },
+      "options": [{ "text": "匀速" }, { "text": "变速" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "params": { "intervalS": 1.0, "cumulativeM": [0, 2, 5, 9, 14] },
+      "explanation": { "text": "每 1 s 内的路程依次为 2 m、3 m、4 m、5 m，不相等，所以是变速运动。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 3 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i303", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k003"], "itemType": "physics.motion_classify", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：小车每隔 1 s 记录一次路程，数据如下。小车做的是匀速还是变速运动？" },
+      "options": [{ "text": "匀速" }, { "text": "变速" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "params": { "intervalS": 1.0, "cumulativeM": [0, 0.8, 1.6, 2.4, 3.2] },
+      "explanation": { "text": "每 1 s 内的路程都是 0.8 m，相等，所以是匀速运动。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 3 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i304", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k003"], "itemType": "physics.motion_classify", "level": 1, "difficulty": 2,
+      "stem": { "text": "灯灯：小车每隔 2 s 记录一次路程，数据如下。小车做的是匀速还是变速运动？" },
+      "options": [{ "text": "匀速" }, { "text": "变速" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "params": { "intervalS": 2.0, "cumulativeM": [0, 3, 6, 9, 15] },
+      "explanation": { "text": "每 2 s 内的路程依次为 3 m、3 m、3 m、6 m，最后一段不相等，所以是变速运动。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 3 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i305", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k003"], "itemType": "physics.motion_classify", "level": 1, "difficulty": 2,
+      "stem": { "text": "灯灯：小车每隔 5 s 记录一次路程，数据如下。小车做的是匀速还是变速运动？" },
+      "options": [{ "text": "匀速" }, { "text": "变速" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "params": { "intervalS": 5.0, "cumulativeM": [0, 10, 25, 40, 55] },
+      "explanation": { "text": "每 5 s 内的路程依次为 10 m、15 m、15 m、15 m，第一段与后面不相等，所以是变速运动。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 3 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    }
+  ]
+}

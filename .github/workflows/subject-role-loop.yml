@@ -9,14 +9,14 @@ name: 科目事件循环
 # 总开关：仓库变量 SHARED_LOOP_ENABLED = "true"，且仓库 Secrets 中有 ANTHROPIC_API_KEY。
 # 科目开关：subjects.json 中该科 enabled = true。
 # 启动开关：该科 issue 带 lanes-approved 标签。
-# 安全上限：每天最多 700 次运行（本 workflow 合计，DAILY_LIMIT，总监 2026-12-05 定）。
+# 安全上限：每天最多 1000 次运行（本 workflow 合计，DAILY_LIMIT，总监 2026-12-05 定）。
 # 大事由总监决定并记入 docs/decisions/，不阻塞；法务复核仍是上线前条件。
 
 on:
   pull_request:
     types: [closed, opened, reopened, synchronize]
   issues:
-    types: [labeled]
+    types: [labeled, unlabeled]
   workflow_dispatch:
     inputs:
       subject:
@@ -37,7 +37,7 @@ permissions:
   id-token: write
 
 env:
-  DAILY_LIMIT: "700"
+  DAILY_LIMIT: "1000"
   MODEL: "claude-sonnet-5-5"
 
 jobs:
@@ -52,6 +52,7 @@ jobs:
       issue: ${{ steps.pick.outputs.issue }}
       ref: ${{ steps.pick.outputs.ref }}
       slots: ${{ steps.pick.outputs.slots }}
+      track: ${{ steps.pick.outputs.track }}
     steps:
       - name: 检出 main（读取登记表）
         uses: actions/checkout@v4
@@ -69,6 +70,7 @@ jobs:
           INPUT_SLOT: ${{ inputs.slot }}
           LABEL_NAME: ${{ github.event.label.name }}
           ISSUE_NUM: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           REG=docs/automation/subjects.json
@@ -76,7 +78,13 @@ jobs:
             KEY="$INPUT_SUBJECT"; MODE=work; REF=main
           elif [ "$EVENT" = "issues" ]; then
             # 启动：科目 issue 被加上 lanes-approved 标签，即开工
-            if [ "$LABEL_NAME" != "lanes-approved" ]; then echo "mode=none" >> "$GITHUB_OUTPUT"; exit 0; fi
+            # 启动：lanes-approved 加上即开工；needs-decision 移除后（且仍有 lanes-approved）也重新开工
+            if [ "$ACTION" = "labeled" ] && [ "$LABEL_NAME" != "lanes-approved" ]; then echo "mode=none" >> "$GITHUB_OUTPUT"; exit 0; fi
+            if [ "$ACTION" = "unlabeled" ]; then
+              if [ "$LABEL_NAME" != "needs-decision" ]; then echo "mode=none" >> "$GITHUB_OUTPUT"; exit 0; fi
+              HAS=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUM" --jq '[.labels[].name] | index("lanes-approved") != null')
+              if [ "$HAS" != "true" ]; then echo "mode=none" >> "$GITHUB_OUTPUT"; exit 0; fi
+            fi
             KEY=$(jq -r --argjson n "$ISSUE_NUM" '.subjects[] | select(.enabled and .issue == $n) | .key' "$REG" | head -1)
             MODE=work; REF=main
           elif [ "$ACTION" = "closed" ]; then
@@ -98,6 +106,7 @@ jobs:
             echo "label=$(echo "$ROW" | jq -r .label)"
             echo "issue=$(echo "$ROW" | jq -r .issue)"
             echo "ref=$REF"
+            echo "track=$(echo "$ROW" | jq -r '.track // "dev"')"
             # 并行槽：工作模式默认两槽；自派发与守门续跑只跑本槽（INPUT_SLOT）；审核与其他模式只跑一槽
             PAR=$(echo "$ROW" | jq -r '.parallel // false')
             if [ "$MODE" = "work" ] && [ -n "${INPUT_SLOT:-}" ]; then echo 'slots=["'"$INPUT_SLOT"'"]'
@@ -194,16 +203,24 @@ jobs:
 
       - name: 禁止直推 main（pre-push 钩子，所有 git push 生效）
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
+        env:
+          SUBJECT: ${{ needs.resolve.outputs.subject }}
         run: |
           set -euo pipefail
           HOOKS="$RUNNER_TEMP/hooks"
           mkdir -p "$HOOKS"
-          cat > "$HOOKS/pre-push" <<'HOOK'
+          PREFIX=$(jq -r --arg k "$SUBJECT" '.subjects[] | select(.key == $k) | .branch_prefix' docs/automation/subjects.json)
+          # 钩子内写入本科前缀：非本科前缀的分支一律拒绝，保证产出能被本科循环识别
+          cat > "$HOOKS/pre-push" <<HOOK
           #!/bin/sh
           while read lref lsha rref rsha; do
-            case "$rref" in
+            case "\$rref" in
               refs/heads/main|refs/heads/master)
-                echo "拒绝：禁止直接推送 $rref，须从 feat/ 分支开 PR。" >&2
+                echo "拒绝：禁止直接推送 \$rref，须从 ${PREFIX} 分支开 PR。" >&2
+                exit 1 ;;
+              refs/heads/${PREFIX}*) ;;
+              *)
+                echo "拒绝：分支 \$rref 不属于本科前缀，请使用 ${PREFIX}<简述> 命名。" >&2
                 exit 1 ;;
             esac
           done
@@ -252,6 +269,7 @@ jobs:
           allowed_bots: 'claude,github-actions'
           claude_args: --model ${{ env.MODEL }} --allowedTools "Bash(git:*),Bash(gh:*),Bash(jq:*),Bash(grep:*),Bash(sed:*),Bash(awk:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(find:*),Bash(date:*),Bash(python3:*),Bash(flutter:*),Bash(dart:*),Bash(mvn:*),Bash(mysql:*),Read,Edit,Write,Glob,Grep"
           prompt: |
+            ${{ needs.resolve.outputs.track == 'plan' && '本轮为规划泳道：完整按 docs/automation/prompts/plan-prompt.md 执行，忽略下列开发步骤；产物只写独立规划文件，不改 wbs-*.md，不改标签，不派发开发循环。' || '' }}
             你是乐乐学项目的「${{ needs.resolve.outputs.label }}对话」，负责 #${{ needs.resolve.outputs.issue }}。
             签名格式为【工作类型｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】，工作类型按 CLAUDE.md（设计、开发、运营、能力）。
             这是无人值守运行，不要提问；大事由你决定并记录。
@@ -289,25 +307,28 @@ jobs:
           fi
           NEW_PR=$(gh api "repos/$R/pulls?state=all&sort=created&direction=desc&per_page=30" \
             | jq --arg p "$PREFIX" --arg t "$RUN_START" '[.[] | select(.head.ref | startswith($p)) | select(.created_at >= $t)] | length')
+          # 本轮推送到本科前缀分支（即使未开 PR）也算进展：推送事件来自本仓库事件流
+          ACTIVE=$(gh api "repos/$R/events?per_page=100" \
+            | jq --arg p "refs/heads/$PREFIX" --arg t "$RUN_START" '[.[] | select(.type == "PushEvent") | select(.created_at >= $t) | select(.payload.ref | startswith($p))] | length')
           # 连续无 PR 的轮数，记在 issue 正文末尾的标记里
           BODY=$(gh issue view "$ISSUE" --json body --jq .body)
           SLOT="${{ matrix.slot }}"
           IDLE=$(printf '%s' "$BODY" | grep -o "<!-- loop-idle-slot-$SLOT: [0-9]* -->" | grep -o '[0-9]*' | tail -1 || true)
           IDLE=${IDLE:-0}
-          if [ "$NEW_PR" -gt 0 ]; then
+          if [ "$NEW_PR" -gt 0 ] || [ "$ACTIVE" -gt 0 ]; then
             NEXT=0
           else
             NEXT=$((IDLE+1))
           fi
           STOP=false
-          if [ "$NEW_PR" -eq 0 ] && [ "$NEXT" -ge 3 ]; then STOP=true; fi
+          if [ "$NEW_PR" -eq 0 ] && [ "$ACTIVE" -eq 0 ] && [ "$NEXT" -ge 3 ]; then STOP=true; fi
           # 停止时把计数清零，人工移除 needs-decision 后可重新开始
           MARK=$NEXT
           if [ "$STOP" = true ]; then MARK=0; fi
           CLEAN=$(printf '%s' "$BODY" | sed "/<!-- loop-idle-slot-$SLOT: [0-9]* -->/d")
           printf '%s\n\n<!-- loop-idle-slot-%s: %s -->\n' "$CLEAN" "$SLOT" "$MARK" > /tmp/body.md
           gh api -X PATCH "repos/$R/issues/$ISSUE" -F "body=@/tmp/body.md" > /dev/null
-          if [ "$NEW_PR" -eq 0 ]; then
+          if [ "$NEW_PR" -eq 0 ] && [ "$ACTIVE" -eq 0 ]; then
             [ -n "$FINAL" ] || FINAL="（本轮对话没有输出文字说明）" 
             gh api -X POST "repos/$R/issues/$ISSUE/comments" \
               -f body="$(printf '【事件循环｜%s｜#%s】本轮无新 PR，对话最终说明：\n\n%s' "$SUBJECT" "$ISSUE" "$FINAL")" > /dev/null || true
@@ -326,6 +347,17 @@ jobs:
           gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
             -f ref=main -f "inputs[subject]=$SUBJECT" -f "inputs[slot]=${{ matrix.slot }}"
           echo "本轮无新 PR（连续 $NEXT 轮），已派发下一轮。"
+
+      - name: 审核前同步 main（不 force-push，冲突时仅记录）
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/${{ github.event.pull_request.number }}/update-branch" >/dev/null 2>&1; then
+            echo "已把 main 合并进本 PR 分支（merge，非 force）。"
+          else
+            echo "无法自动合并 main（可能无需更新，或存在冲突，需人工处理）。"
+          fi
 
       - name: 审核模式：总监审核本 PR
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'

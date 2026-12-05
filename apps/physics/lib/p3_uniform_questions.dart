@@ -27,31 +27,3 @@ class UniformQuestion {
 
   bool judge(MotionKind chosen) => chosen == answer;
 }
-
-const List<UniformQuestion> p3UniformQuestions = [
-  UniformQuestion(
-    '灯灯：赛道计时器每隔 10 s 记录一次小车走过的路程，数据如下。小车做的是匀速还是变速运动？',
-    intervalS: 10,
-    cumulativeM: [0, 150, 300, 450],
-  ),
-  UniformQuestion(
-    '灯灯：小车每隔 1 s 记录一次路程，数据如下。小车做的是匀速还是变速运动？',
-    intervalS: 1,
-    cumulativeM: [0, 2, 5, 9, 14],
-  ),
-  UniformQuestion(
-    '灯灯：小车每隔 1 s 记录一次路程，数据如下。小车做的是匀速还是变速运动？',
-    intervalS: 1,
-    cumulativeM: [0, 0.8, 1.6, 2.4, 3.2],
-  ),
-  UniformQuestion(
-    '灯灯：小车每隔 2 s 记录一次路程，数据如下。小车做的是匀速还是变速运动？',
-    intervalS: 2,
-    cumulativeM: [0, 3, 6, 9, 15],
-  ),
-  UniformQuestion(
-    '灯灯：小车每隔 5 s 记录一次路程，数据如下。小车做的是匀速还是变速运动？',
-    intervalS: 5,
-    cumulativeM: [0, 10, 25, 40, 55],
-  ),
-];

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/core/speed_answer.dart';
-import 'package:lelexue_physics/p2_speed_questions.dart';
+
+import 'support/ch01_fixture.dart';
 
 void main() {
   group('平均速度判题：数值', () {
@@ -55,8 +56,13 @@ void main() {
       }
     });
     test('标准答案数值', () {
-      expect(p2SpeedQuestions.map((q) => q.trueSpeedMps).toList(),
-          [closeTo(0.5, 1e-9), closeTo(0.3, 1e-9), closeTo(0.2, 1e-9), closeTo(0.5, 1e-9), closeTo(12.5, 1e-9)]);
+      expect(p2SpeedQuestions.map((q) => q.trueSpeedMps).toList(), [
+        closeTo(0.5, 1e-9),
+        closeTo(0.3, 1e-9),
+        closeTo(0.2, 1e-9),
+        closeTo(0.5, 1e-9),
+        closeTo(12.5, 1e-9),
+      ]);
     });
   });
 }

@@ -31,7 +31,7 @@ void main() {
   });
 
   test('资源键带包前缀，hub 内嵌与独立运行都可解析', () {
-    final src = File('lib/data/unit1_loader.dart').readAsStringSync();
+    final src = File('lib/data/unit_loader.dart').readAsStringSync();
     expect(src, contains('packages/lelexue_chinese/assets/data/'));
     expect(src, contains("'assets/data/"));
   });
