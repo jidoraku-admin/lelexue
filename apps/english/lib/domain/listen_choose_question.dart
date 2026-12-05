@@ -1,0 +1,56 @@
+import 'dart:convert';
+
+/// 听选题（WBS 9.5，英语-37）：从题库 JSON 解析出的题目。
+class ListenChooseQuestion {
+  const ListenChooseQuestion({
+    required this.id,
+    required this.audio,
+    required this.prompt,
+    required this.options,
+    required this.answerIndex,
+    required this.explanation,
+  });
+
+  final String id;
+
+  /// audio_index.json 的键（即要朗读的英文）。
+  final String audio;
+  final String prompt;
+  final List<String> options;
+  final int answerIndex;
+  final String explanation;
+}
+
+/// 解析 assets/data/question_bank/unitN_listen_choose.json。
+/// 题目结构不合格（缺音频、缺选项、答案类型不对）的题目直接跳过，不让整页崩溃。
+List<ListenChooseQuestion> parseListenChooseBank(String source) {
+  final root = jsonDecode(source) as Map<String, dynamic>;
+  final result = <ListenChooseQuestion>[];
+  for (final raw in (root['questions'] as List? ?? const [])) {
+    if (raw is! Map<String, dynamic>) continue;
+    if (raw['itemType'] != 'listen_choose') continue;
+    final stem = raw['stem'];
+    final answer = raw['answer'];
+    final options = raw['options'];
+    if (stem is! Map || answer is! Map || options is! List) continue;
+    final audio = stem['audio'];
+    final index = answer['index'];
+    if (audio is! String || audio.isEmpty || index is! int) continue;
+    final texts = [
+      for (final o in options)
+        if (o is Map && o['text'] is String) o['text'] as String,
+    ];
+    if (texts.length != options.length) continue;
+    result.add(
+      ListenChooseQuestion(
+        id: raw['id'] as String,
+        audio: audio,
+        prompt: (stem['text'] as String?) ?? '',
+        options: texts,
+        answerIndex: index,
+        explanation: ((raw['explanation'] as Map?)?['text'] as String?) ?? '',
+      ),
+    );
+  }
+  return result;
+}

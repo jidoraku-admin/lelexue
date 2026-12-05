@@ -1,0 +1,103 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../domain/judge_listen_choose.dart';
+import '../domain/listen_choose_question.dart';
+import '../domain/listening_player.dart';
+import 'listen_choose_card.dart';
+
+/// 听选页面（WBS 9.5，英语-37）：把题目数据、界面组件、判题与播放次数限制连起来。
+/// 音频播放由 [onSpeak] 交给上层（真实环境接 SpeechPlayer）。
+class ListenChoosePage extends StatefulWidget {
+  const ListenChoosePage({
+    super.key,
+    required this.questions,
+    required this.onSpeak,
+    this.onFinished,
+  });
+
+  final List<ListenChooseQuestion> questions;
+  final void Function(String audioKey, double rate) onSpeak;
+
+  /// 答完全部题目后回调，参数为得分与题数。
+  final void Function(int score, int total)? onFinished;
+
+  @override
+  State<ListenChoosePage> createState() => _ListenChoosePageState();
+}
+
+class _ListenChoosePageState extends State<ListenChoosePage> {
+  final _player = ListeningPlayer();
+  int _current = 0;
+  int _score = 0;
+  JudgeVerdict? _verdict;
+
+  ListenChooseQuestion get _q => widget.questions[_current];
+
+  void _choose(int index) {
+    final q = _q;
+    final j = judgeListenChoose(
+      answerIndex: q.answerIndex,
+      chosen: index,
+      optionCount: q.options.length,
+      hasAudio: q.audio.isNotEmpty,
+    );
+    setState(() {
+      _verdict = j.verdict;
+      _score += j.score;
+    });
+  }
+
+  void _next() {
+    if (_current + 1 >= widget.questions.length) {
+      widget.onFinished?.call(_score, widget.questions.length);
+      setState(() => _current = widget.questions.length);
+      return;
+    }
+    _player.resetForNextQuestion();
+    setState(() {
+      _current++;
+      _verdict = null;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.questions.isEmpty) {
+      return const Center(child: Text('暂无听选题'));
+    }
+    if (_current >= widget.questions.length) {
+      return Center(
+        key: const Key('lcp-done'),
+        child: Text('完成！得分 $_score / ${widget.questions.length}'),
+      );
+    }
+    final q = _q;
+    return Column(
+      children: [
+        Text(
+          '第 ${_current + 1} / ${widget.questions.length} 题',
+          key: const Key('lcp-progress'),
+        ),
+        Text(q.prompt),
+        ListenChooseCard(
+          key: ValueKey(q.id),
+          player: _player,
+          options: q.options,
+          onPlay: (rate) => widget.onSpeak(q.audio, rate),
+          onChoose: _choose,
+        ),
+        if (_verdict != null) ...[
+          Text(
+            _verdict == JudgeVerdict.correct ? '答对了！' : '再想想：${q.explanation}',
+            key: const Key('lcp-feedback'),
+          ),
+          ElevatedButton(
+            key: const Key('lcp-next'),
+            onPressed: _next,
+            child: const Text('下一题'),
+          ),
+        ],
+      ],
+    );
+  }
+}
