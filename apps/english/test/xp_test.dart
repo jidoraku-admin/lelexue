@@ -52,6 +52,26 @@ void main() {
     expect(low.xp, 0);
   });
 
+  test('等级由 2★ 知识点数决定，与经验一致', () {
+    expect(levelForMastered(0), 1);
+    expect(levelForMastered(4), 1);
+    expect(levelForMastered(5), 2);
+    expect(levelForMastered(-3), 1);
+    expect(masteredToNextLevel(4), 1);
+    expect(masteredToNextLevel(5), 5);
+    for (var n = 0; n < 30; n++) {
+      expect(levelForXp(n * xpPerMastery), levelForMastered(n));
+    }
+  });
+
+  test('2★ 知识点数与经验、等级一致', () {
+    final p = _usePassed('english.g3.v1.u01.k005', 5);
+    p.applyMastery(DateTime.utc(2026, 11, 23));
+    expect(p.twoStarCount, 1);
+    expect(p.xp, xpPerMastery);
+    expect(levelForXp(p.xp), levelForMastered(p.twoStarCount));
+  });
+
   test('经验随进度持久化，旧数据读取为 0', () {
     final p = _usePassed('english.g3.v1.u01.k004', 5);
     p.applyMastery(DateTime.utc(2026, 11, 23));
