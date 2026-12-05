@@ -74,6 +74,24 @@ void main() {
       expect(got, isNull);
     });
 
+    test('S-19-b：英语、数学、语文、物理真实入口带任一 stage 或 null 均可构建', () {
+      for (final code in [
+        SubjectCode.english,
+        SubjectCode.math,
+        SubjectCode.chinese,
+        SubjectCode.physics,
+      ]) {
+        final m = findSubject(code.wireName)!;
+        for (final s in <Stage?>[null, ...Stage.values]) {
+          expect(
+            m.build(userId: uid, onExit: () {}, stage: s),
+            isNotNull,
+            reason: '${m.displayName} stage=$s 构建失败',
+          );
+        }
+      }
+    });
+
     test('无入口返回 null', () {
       const m = SubjectModule(code: SubjectCode.physics, displayName: '物理');
       expect(m.hasEntry, isFalse);
