@@ -3,7 +3,8 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
-import 'data/unit1_loader.dart';
+import 'data/story_loader.dart';
+import 'data/unit_loader.dart';
 import 'domain/chinese_unit1_adapter.dart';
 import 'domain/radical_pick_adapter.dart';
 import 'domain/sentence_fill_adapter.dart';
@@ -11,6 +12,7 @@ import 'ui/match_page.dart';
 import 'ui/radical_pick_page.dart';
 import 'ui/reading_page.dart';
 import 'ui/sentence_fill_page.dart';
+import 'ui/story_page.dart';
 
 /// 当前开放的单元编号（0025：各学科只开发第一单元；其他单元只导入数据）。
 const currentChineseUnit = 1;
@@ -26,11 +28,13 @@ Widget buildSubjectEntry({
   required VoidCallback onExit,
   Future<ChineseUnitData> Function()? loader,
   AnswerReporter? onAnswer,
+  Future<StoryChapter> Function(int chapter)? storyLoader,
 }) {
   return ChineseEntry(
     onExit: onExit,
     loader: loader ?? () => loadUnitData(currentChineseUnit),
     onAnswer: onAnswer ?? (_) {},
+    storyLoader: storyLoader ?? loadStoryChapter,
   );
 }
 
@@ -40,11 +44,13 @@ class ChineseEntry extends StatefulWidget {
     required this.onExit,
     required this.loader,
     required this.onAnswer,
+    required this.storyLoader,
   });
 
   final VoidCallback onExit;
   final Future<ChineseUnitData> Function() loader;
   final AnswerReporter onAnswer;
+  final Future<StoryChapter> Function(int chapter) storyLoader;
 
   @override
   State<ChineseEntry> createState() => _ChineseEntryState();
@@ -52,6 +58,32 @@ class ChineseEntry extends StatefulWidget {
 
 class _ChineseEntryState extends State<ChineseEntry> {
   late final Future<ChineseUnitData> _data = widget.loader();
+
+  Widget _storyButton(BuildContext context, int chapter, String lesson) {
+    return ElevatedButton(
+      key: ValueKey('story-ch$chapter'),
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => FutureBuilder<StoryChapter>(
+            future: widget.storyLoader(chapter),
+            builder: (context, snap) {
+              final c = snap.data;
+              if (c != null) return StoryPage(chapter: c);
+              return Scaffold(
+                appBar: AppBar(),
+                body: Center(
+                  child: snap.hasError
+                      ? const Text('剧情加载失败，请稍后再试')
+                      : const CircularProgressIndicator(),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+      child: Text('第 $chapter 章 剧情：$lesson'),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +115,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
             return ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                const Text('三年级上册 · 第 1 单元'),
+                Text('三年级上册 · 第 ${data.unit} 单元'),
+                const SizedBox(height: 12),
+                _storyButton(context, 1, '大青树下的小学'),
+                const SizedBox(height: 12),
+                _storyButton(context, 2, '花的学校'),
+                const SizedBox(height: 12),
+                _storyButton(context, 3, '不懂就要问'),
                 const SizedBox(height: 12),
                 ElevatedButton(
                   key: const ValueKey('step-match'),

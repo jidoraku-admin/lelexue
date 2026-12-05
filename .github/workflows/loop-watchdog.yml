@@ -1,0 +1,51 @@
+name: 科目循环看门狗
+
+# 每当一次科目循环结束时检查（事件驱动，不用定时器）：登记表中已开通、已 lanes-approved、未 needs-decision 的科目，
+# 若当前没有该科目的循环任务在运行或排队，则派发一次循环，防止循环链断开后无人续接。
+on:
+  workflow_run:
+    workflows: ["科目事件循环"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  issues: read
+  contents: read
+
+concurrency:
+  group: loop-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      R: ${{ github.repository }}
+    steps:
+      - name: 检查并派发停止的科目
+        run: |
+          set -euo pipefail
+          # 登记表（main）
+          gh api "repos/$R/contents/docs/automation/subjects.json?ref=main" --jq '.content' | base64 -d > subjects.json
+          # 当前正在运行或排队的科目循环（按 job 名称中的科目标签）
+          ACTIVE=$(
+            for st in in_progress queued; do
+              gh api "repos/$R/actions/workflows/subject-role-loop.yml/runs?status=$st&per_page=100" --jq '.workflow_runs[].jobs_url'
+            done | sort -u | while read -r u; do
+              gh api "$u" --jq '.jobs[] | select(.status != "completed") | select(.name | startswith("科目循环（")) | .name'
+            done | sed -E 's/^科目循环（(.*)）$/\1/' | sort -u
+          )
+          echo "运行中的科目：$(echo "$ACTIVE" | tr '\n' ' ')"
+          jq -c '.subjects[] | select(.enabled == true)' subjects.json | while read -r row; do
+            KEY=$(echo "$row" | jq -r .key); LABEL=$(echo "$row" | jq -r .label); ISSUE=$(echo "$row" | jq -r .issue)
+            LABELS=$(gh api "repos/$R/issues/$ISSUE" --jq '[.labels[].name] | join(" ")')
+            case " $LABELS " in *" lanes-approved "*) ;; *) echo "$LABEL：未 lanes-approved，跳过"; continue;; esac
+            case " $LABELS " in *" needs-decision "*) echo "$LABEL：needs-decision，跳过"; continue;; esac
+            if echo "$ACTIVE" | grep -qx "$LABEL"; then echo "$LABEL：正在运行，跳过"; continue; fi
+            gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
+              -f ref=main -f "inputs[subject]=$KEY" -f "inputs[slot]=" > /dev/null
+            echo "$LABEL：已派发（$KEY）"
+          done

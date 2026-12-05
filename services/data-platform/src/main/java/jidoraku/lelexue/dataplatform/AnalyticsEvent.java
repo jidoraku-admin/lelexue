@@ -15,10 +15,12 @@ public record AnalyticsEvent(
 
     public static final Set<String> TYPES = Set.of(
             "login", "practice_submit", "acceptance_submit",
-            "review_complete", "daily_plan_complete", "remediation_complete");
+            "review_complete", "daily_plan_complete", "remediation_complete",
+            "diagnostic_complete", "first_outpost_complete");
 
     public static final Set<String> PROP_KEYS = Set.of(
-            "levelId", "source", "questions", "correct", "total", "passed");
+            "levelId", "source", "questions", "correct", "total", "passed",
+            "startBand", "answered", "stoppedEarly", "attempts", "elapsedSeconds", "withinBudget");
 
     public AnalyticsEvent {
         require(eventId, "eventId", 64);
