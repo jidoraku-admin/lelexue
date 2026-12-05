@@ -151,22 +151,23 @@ class SubjectEntryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final entry = module.entry;
-    if (entry != null) {
+    final hasEntry = module.hasEntry;
+    if (hasEntry) {
       final userId = auth.userId ?? currentDevUserId();
       if (userId != null) {
-        return entry(
+        // stage 暂传 null（学科用起步学段）；读取学生 stage 见 S-19-b。
+        final page = module.build(
           userId: userId,
-          subject: module.code,
           onExit: () => Navigator.of(context).popUntil((r) => r.isFirst),
         );
+        if (page != null) return page;
       }
     }
     return Scaffold(
       appBar: AppBar(title: Text(module.displayName)),
       body: Center(
         child: Text(
-          entry == null ? '${module.displayName}：入口待接入' : '请先登录',
+          !hasEntry ? '${module.displayName}：入口待接入' : '请先登录',
         ),
       ),
     );

@@ -107,7 +107,7 @@ Cloudflare Pages 项目 `lelexue` 应按此设置（后台现值未核对，由�
 - hub 职责：入口页不增加学段选择。学段在学生设置或学生档案中维护，hub 只读取并传给学科。
 - 学科职责：学科自行决定某学段下的册次与单元。学科只支持一个学段时，忽略该参数。
 - 接口变化（向后兼容，分两步）：
-  1. 第一步（现在不做，等身份服务增加学生学段字段后再做）：`buildSubjectEntry` 增加可选参数 `StageCode? stage`，默认 `null`。`null` 表示学科使用自身的起步学段（0007）。已有学科不改也能编译。
+  1. 第一步（现在不做，等身份服务增加学生学段字段后再做）：`buildSubjectEntry` 增加可选参数 `Stage? stage`（枚举为 `packages/shared/lib/core/stage.dart` 的 `Stage`），默认 `null`。`null` 表示学科使用自身的起步学段（0007）。**修正（S-19-a）**：Dart 函数类型下，学科的旧签名不能赋给带 `stage` 的 typedef，直接改 `SubjectEntryBuilder` 会使五科编译失败，「已有学科不改也能编译」不成立。做法：hub 保留 `SubjectEntryBuilder`，新增 `StagedSubjectEntryBuilder` 与 `SubjectModule.stagedEntry`；学科在 S-19-c 导出带 `stage` 的入口后登记 `stagedEntry`，hub 优先使用，无则走旧入口。
   2. 第二步：学科按需读取 `stage`；需要多学段的学科（如英语）在入口内实现学段切换。
 - 不在本方案内：学段的覆盖范围变更属于大事（真人确认，README 第 4 节）。本方案只定义承载方式，不改变学段范围。
 
