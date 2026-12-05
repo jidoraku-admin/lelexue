@@ -1,7 +1,7 @@
 # 数学第 1 单元「观察物体」：向导与提示草稿（v0.1，待总监定稿）
 
 - 依据：`docs/product/math-design-v0.1-draft.md` 第 2 节、第 5 节第 2、3 项。
-- 状态：草稿，交项目总监定稿（stage:design-final）。定稿前不改动 `apps/math` 的文案。
+- 状态：总监已定稿（2026-12-03，WBS MA-05-a、MA-06-b）。文案已在代码中，语气约束由 `apps/math/test/guide_copy_test.dart` 核对（#977）。
 - 说明：`apps/math/lib/unit01/unit01_page.dart` 中已有向导开场台词「视视：我是视视！……」（commit 433a889）。本草稿沿用该角色，不另起名字。
 
 ## 一、向导角色「视视」
