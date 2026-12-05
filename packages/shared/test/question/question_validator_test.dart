@@ -66,6 +66,14 @@ void main() {
     expect(
         rules(validateQuestion(
             base()..['knowledgePoints'] = ['math.g3.v1.u01.k001'])),
+        isNot(contains('V5'))); // 0029 第 4 条正式编码，数学、化学现行数据均用此式
+    expect(
+        rules(validateQuestion(
+            base()..['knowledgePoints'] = ['chemistry.g9.v1.u01.k001'])),
+        contains('V5')); // 前缀与 subject=math 不一致
+    expect(
+        rules(validateQuestion(
+            base()..['knowledgePoints'] = ['math.g3.v3.u01.k001'])),
         contains('V5'));
     expect(
         rules(validateQuestion(
