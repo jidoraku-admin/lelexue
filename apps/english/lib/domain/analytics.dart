@@ -20,7 +20,13 @@ enum AnalyticsEventType {
   dailyPlanComplete('daily_plan_complete'),
 
   /// 补救练习完成（关卡补救或验收补救）。
-  remediationComplete('remediation_complete');
+  remediationComplete('remediation_complete'),
+
+  /// 入门诊断完成（WBS 20.3）。只含起始档、作答题数与是否中途停下。
+  diagnosticComplete('diagnostic_complete'),
+
+  /// 首个据点完成（WBS 20.3）。只含尝试次数、用时与是否在 5 分钟内。
+  firstOutpostComplete('first_outpost_complete');
 
   const AnalyticsEventType(this.wireName);
 
@@ -39,6 +45,12 @@ const analyticsPropKeys = <String>{
   'correct',
   'total',
   'passed',
+  'startBand',
+  'answered',
+  'stoppedEarly',
+  'attempts',
+  'elapsedSeconds',
+  'withinBudget',
 };
 
 class AnalyticsEvent {
