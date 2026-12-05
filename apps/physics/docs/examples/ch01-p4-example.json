@@ -1,0 +1,28 @@
+{
+  "id": "physics.g8.v1.u01.i401",
+  "subject": "physics",
+  "stage": "junior",
+  "grade": 8,
+  "volume": 1,
+  "unit": "u01",
+  "knowledgePoints": ["physics.g8.v1.u01.k004"],
+  "itemType": "physics.choice",
+  "level": 1,
+  "difficulty": 1,
+  "stem": { "text": "灯灯：坐在行驶列车里的乘客，以谁为参照物是静止的？" },
+  "options": [
+    { "text": "路边的树" },
+    { "text": "所乘列车的车厢" },
+    { "text": "铁轨旁的电线杆" },
+    { "text": "对面驶来的列车" }
+  ],
+  "answer": { "kind": "choice", "index": 1 },
+  "explanation": { "text": "乘客与车厢之间的位置没有改变，以车厢为参照物，乘客是静止的。" },
+  "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第一章第 2 节 p.24–p.25（概括，不入库原文）",
+    "generator": "manual"
+  },
+  "version": 1,
+  "status": "draft"
+}
