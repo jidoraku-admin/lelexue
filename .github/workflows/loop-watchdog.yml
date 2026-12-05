@@ -1,10 +1,11 @@
 name: 科目循环看门狗
 
-# 每 30 分钟检查一次：登记表中已开通、已 lanes-approved、未 needs-decision 的科目，
+# 每当一次科目循环结束时检查（事件驱动，不用定时器）：登记表中已开通、已 lanes-approved、未 needs-decision 的科目，
 # 若当前没有该科目的循环任务在运行或排队，则派发一次循环，防止循环链断开后无人续接。
 on:
-  schedule:
-    - cron: '*/30 * * * *'
+  workflow_run:
+    workflows: ["科目事件循环"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
