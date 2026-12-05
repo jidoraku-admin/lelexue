@@ -11,7 +11,10 @@ import 'package:shared/core/core.dart';
 /// - 同一 (knowledgePointId, level) 只在首次达到门槛时产生一条掌握草稿（经验只给一次）。
 /// - 本类不发布事件，eventId 由发件箱在发布时生成（幂等键）。
 class ChemistryScoring {
-  ChemistryScoring({required this.userId, this.reviewInterval});
+  ChemistryScoring({required this.userId, this.reviewInterval, this.onChanged});
+
+  /// 进度变化后调用（作答、复习），供持久化层保存。构造与 [restore] 时不调用。
+  final void Function()? onChanged;
 
   /// 掌握判定的最少题数。
   static const int minAttempts = 5;
@@ -50,13 +53,35 @@ class ChemistryScoring {
     bool newContext = false,
     String? questionId,
   }) {
+    final mastered = _recordAnswer(
+      knowledgePointId: knowledgePointId,
+      level: level,
+      correct: correct,
+      answeredAt: answeredAt,
+      newContext: newContext,
+      questionId: questionId,
+    );
+    onChanged?.call();
+    return mastered;
+  }
+
+  bool _recordAnswer({
+    required String knowledgePointId,
+    required int level,
+    required bool correct,
+    required DateTime answeredAt,
+    required bool newContext,
+    required String? questionId,
+  }) {
     _validate(knowledgePointId, level);
     if (level == 3 && reviewInterval == null) return false;
     if (level == 3 && !newContext) {
       throw ArgumentError.value(newContext, 'newContext', '3★ 只统计新语境作答');
     }
     if (level == 2 && questionId != null) {
-      _level2QuestionIds.putIfAbsent(knowledgePointId, () => {}).add(questionId);
+      _level2QuestionIds
+          .putIfAbsent(knowledgePointId, () => {})
+          .add(questionId);
     }
     final key = _Key(knowledgePointId, level);
     if (_mastered.contains(key)) return false;
@@ -70,13 +95,15 @@ class ChemistryScoring {
 
     if (_meetsThreshold(tally)) {
       _mastered.add(key);
-      _pending.add(MasteryDraft(
-        userId: userId,
-        subject: SubjectCode.chemistry,
-        knowledgePointId: knowledgePointId,
-        level: level,
-        achievedAt: answeredAt.toUtc(),
-      ));
+      _pending.add(
+        MasteryDraft(
+          userId: userId,
+          subject: SubjectCode.chemistry,
+          knowledgePointId: knowledgePointId,
+          level: level,
+          achievedAt: answeredAt.toUtc(),
+        ),
+      );
       if (level == 2) _twoStarAt[knowledgePointId] = answeredAt.toUtc();
       return true;
     }
@@ -92,6 +119,16 @@ class ChemistryScoring {
     required bool correct,
     required DateTime answeredAt,
   }) {
+    final mastered = _recordReview(knowledgePointId, correct, answeredAt);
+    onChanged?.call();
+    return mastered;
+  }
+
+  bool _recordReview(
+    String knowledgePointId,
+    bool correct,
+    DateTime answeredAt,
+  ) {
     _validate(knowledgePointId, 1);
     final interval = reviewInterval;
     if (interval == null) return false;
@@ -110,20 +147,117 @@ class ChemistryScoring {
       _mastered.contains(_Key(knowledgePointId, level));
 
   /// 某知识点 2★ 达到的时间（UTC）；未达到时为 null。只读，供安排复习。
-  DateTime? twoStarAchievedAt(String knowledgePointId) => _twoStarAt[knowledgePointId];
+  DateTime? twoStarAchievedAt(String knowledgePointId) =>
+      _twoStarAt[knowledgePointId];
 
   /// 某知识点已作答过的 2★ 题目 id（只读副本）。
-  Set<String> twoStarQuestionIds(String knowledgePointId) =>
-      Set.unmodifiable(_level2QuestionIds[knowledgePointId] ?? const <String>{});
+  Set<String> twoStarQuestionIds(String knowledgePointId) => Set.unmodifiable(
+    _level2QuestionIds[knowledgePointId] ?? const <String>{},
+  );
 
   /// 某知识点是否已通过一次间隔复习（只读）。
-  bool isReviewPassed(String knowledgePointId) => _reviewPassed.contains(knowledgePointId);
+  bool isReviewPassed(String knowledgePointId) =>
+      _reviewPassed.contains(knowledgePointId);
 
   /// 取出待发布的掌握草稿，取出后清空。发布方（数据平台，#92）负责分配 eventId 并投递。
   List<MasteryDraft> drainPendingMastery() {
     final out = List<MasteryDraft>.unmodifiable(_pending);
     _pending.clear();
     return out;
+  }
+
+  /// 进度快照（学科自定 JSON，带 version）。待发布草稿不在其中：事件由数据平台发件箱负责。
+  Map<String, Object?> toJson() => {
+    'version': 1,
+    'tallies': [
+      for (final e in _tallies.entries)
+        {
+          'kp': e.key.knowledgePointId,
+          'level': e.key.level,
+          'attempts': e.value.attempts,
+          'correct': e.value.correct,
+        },
+    ],
+    'mastered': [
+      for (final k in _mastered) {'kp': k.knowledgePointId, 'level': k.level},
+    ],
+    'twoStarAt': {
+      for (final e in _twoStarAt.entries) e.key: e.value.toIso8601String(),
+    },
+    'reviewPassed': _reviewPassed.toList(),
+    'level2QuestionIds': {
+      for (final e in _level2QuestionIds.entries) e.key: e.value.toList(),
+    },
+  };
+
+  /// 从快照恢复。内容不合法时抛 [FormatException]，且不改动当前状态（全部解析成功才替换）。
+  void restore(Map<String, Object?> json) {
+    try {
+      if (json['version'] != 1) {
+        throw const FormatException('unsupported version');
+      }
+      final tallies = <_Key, _Tally>{};
+      for (final raw in json['tallies']! as List) {
+        final m = raw as Map;
+        final attempts = m['attempts'] as int;
+        final correct = m['correct'] as int;
+        if (attempts < 0 || correct < 0 || correct > attempts) {
+          throw const FormatException('bad tally');
+        }
+        tallies[_restoredKey(m)] = _Tally()
+          ..attempts = attempts
+          ..correct = correct;
+      }
+      final mastered = {
+        for (final raw in json['mastered']! as List) _restoredKey(raw as Map),
+      };
+      final twoStarAt = <String, DateTime>{
+        for (final e in (json['twoStarAt']! as Map).entries)
+          _checkedKp(e.key as String): DateTime.parse(e.value as String)
+              .toUtc(),
+      };
+      final reviewPassed = {
+        for (final kp in json['reviewPassed']! as List)
+          _checkedKp(kp as String),
+      };
+      final ids = <String, Set<String>>{
+        for (final e in (json['level2QuestionIds']! as Map).entries)
+          _checkedKp(e.key as String): {
+            for (final id in e.value as List) id as String,
+          },
+      };
+      _tallies
+        ..clear()
+        ..addAll(tallies);
+      _mastered
+        ..clear()
+        ..addAll(mastered);
+      _twoStarAt
+        ..clear()
+        ..addAll(twoStarAt);
+      _reviewPassed
+        ..clear()
+        ..addAll(reviewPassed);
+      _level2QuestionIds
+        ..clear()
+        ..addAll(ids);
+    } on FormatException {
+      rethrow;
+    } catch (e) {
+      throw FormatException('invalid chemistry progress: $e');
+    }
+  }
+
+  static String _checkedKp(String kp) {
+    _validate(kp, 1);
+    return kp;
+  }
+
+  static _Key _restoredKey(Map m) {
+    final kp = m['kp'] as String;
+    final level = m['level'] as int;
+    _validate(kp, level);
+    return _Key(kp, level);
   }
 
   bool _tryMaster3(String knowledgePointId, DateTime at) {
@@ -133,18 +267,21 @@ class ChemistryScoring {
     final tally = _tallies[key];
     if (tally == null || !_meetsThreshold(tally)) return false;
     _mastered.add(key);
-    _pending.add(MasteryDraft(
-      userId: userId,
-      subject: SubjectCode.chemistry,
-      knowledgePointId: knowledgePointId,
-      level: 3,
-      achievedAt: at.toUtc(),
-    ));
+    _pending.add(
+      MasteryDraft(
+        userId: userId,
+        subject: SubjectCode.chemistry,
+        knowledgePointId: knowledgePointId,
+        level: 3,
+        achievedAt: at.toUtc(),
+      ),
+    );
     return true;
   }
 
   static bool _meetsThreshold(_Tally t) =>
-      t.attempts >= minAttempts && t.correct * accuracyDenominator >= t.attempts * accuracyNumerator;
+      t.attempts >= minAttempts &&
+      t.correct * accuracyDenominator >= t.attempts * accuracyNumerator;
 
   static void _validate(String knowledgePointId, int level) {
     if (!_knowledgePointIdPattern.hasMatch(knowledgePointId)) {
@@ -159,8 +296,9 @@ class ChemistryScoring {
     }
   }
 
-  static final RegExp _knowledgePointIdPattern =
-      RegExp(r'^chemistry\.g\d+\.v\d+\.u\d+\.k\d{3}$');
+  static final RegExp _knowledgePointIdPattern = RegExp(
+    r'^chemistry\.g\d+\.v\d+\.u\d+\.k\d{3}$',
+  );
 }
 
 /// 掌握草稿：与 MasteryChanged v1 对应，缺 eventId（由发件箱生成）。
@@ -190,7 +328,9 @@ class _Key {
 
   @override
   bool operator ==(Object other) =>
-      other is _Key && other.knowledgePointId == knowledgePointId && other.level == level;
+      other is _Key &&
+      other.knowledgePointId == knowledgePointId &&
+      other.level == level;
 
   @override
   int get hashCode => Object.hash(knowledgePointId, level);

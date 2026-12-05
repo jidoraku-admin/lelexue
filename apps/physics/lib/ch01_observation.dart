@@ -140,6 +140,30 @@ class ObservationScenario {
   }
 }
 
+/// 解析观测关数据文件（`assets/data/ch01_observation.json`）：根节点含 `scenarios` 列表。
+List<ObservationScenario> parseObservationScenarios(String source) {
+  final decoded = jsonDecode(source);
+  if (decoded is! Map<String, dynamic>) {
+    throw const ObservationFormatException('根节点必须是对象');
+  }
+  final raw = decoded['scenarios'];
+  if (raw is! List || raw.isEmpty) {
+    throw const ObservationFormatException('缺少 scenarios 列表');
+  }
+  final scenarios = [
+    for (final e in raw)
+      if (e is Map<String, dynamic>)
+        ObservationScenario.fromJson(e)
+      else
+        throw const ObservationFormatException('scenarios 元素必须是对象'),
+  ];
+  final ids = scenarios.map((s) => s.id).toSet();
+  if (ids.length != scenarios.length) {
+    throw const ObservationFormatException('scenario id 重复');
+  }
+  return scenarios;
+}
+
 SpeedTrend _trendBetween(ObservationTrial a, ObservationTrial b) {
   final d = b.speedMps - a.speedMps;
   if (d.abs() <= kSpeedEpsilon) return SpeedTrend.same;
