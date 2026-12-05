@@ -56,6 +56,15 @@ void main() {
     expect(p.badgeCount, 1);
   });
 
+  test('dedupeKey differs by user, subject, knowledge point and level', () {
+    final base = ev('e1').dedupeKey;
+    expect(ev('e2').dedupeKey, base);
+    expect(ev('e1', who: UserId('u2')).dedupeKey, isNot(base));
+    expect(ev('e1', subject: SubjectCode.chemistry).dedupeKey, isNot(base));
+    expect(ev('e1', kp: 'kp2').dedupeKey, isNot(base));
+    expect(ev('e1', level: 2).dedupeKey, isNot(base));
+  });
+
   test('xp given once per dedupeKey, points still per event', () async {
     final g = gm();
     await g.consume(ev('e1'));

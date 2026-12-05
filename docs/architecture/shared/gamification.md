@@ -37,6 +37,18 @@ MasteryChanged {
 - **同一知识点的经验只给一次。** 规则是 `(userId, subject, knowledgePointId, level)` 唯一。英语的规则是首次达到 2★ 时给予（#7）。该唯一约束由游戏化库保证，不只依赖 `eventId`。
 - 数值（每级经验、等级曲线）后台配置。
 
+### 3.1 经验发放去重键（S-27-a，0033 第 3 条）
+
+两层幂等，缺一不可：
+
+| 层 | 键 | 作用 | 定义位置 |
+| --- | --- | --- | --- |
+| 事件层 | `eventId` | 同一事件重复投递，不产生任何增量（`GameResult.duplicate = true`） | 数据平台 D-21：`<subject>:<userId>:<knowledgePointId>:<level>` |
+| 业务层 | `dedupeKey = (userId, subject, knowledgePointId, level)` | 同一知识点同一层级经验只给一次；积分仍按事件计 | `MasteryChanged.dedupeKey` |
+
+- 接口字段已定，不新增字段；消费端实现在 `InMemoryGM.consume`（S-27-b），数据平台 D-14 只引用本节，不另排期。
+- 任一键的组成变化，须先在 #23 留痕，再通知数据平台 #92。
+
 ## 4. 徽章与积分
 
 - 徽章条件由后台配置，可以是学科徽章或跨学科徽章。
