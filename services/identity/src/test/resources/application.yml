@@ -9,3 +9,4 @@ spring:
 
 identity:
   max-students-per-parent: 3
+  student-login-enabled: true
