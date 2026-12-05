@@ -8,6 +8,7 @@ import 'data/unit_loader.dart';
 import 'domain/chinese_unit1_adapter.dart';
 import 'domain/radical_pick_adapter.dart';
 import 'domain/sentence_fill_adapter.dart';
+import 'ui/falling_page.dart';
 import 'ui/match_page.dart';
 import 'ui/radical_pick_page.dart';
 import 'ui/reading_page.dart';
@@ -149,6 +150,19 @@ class _ChineseEntryState extends State<ChineseEntry> {
                     ),
                   ),
                   child: const Text('第一步 字义与词义：偏旁选字'),
+                ),
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  key: const ValueKey('step-falling'),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => FallingPage(
+                        config: buildFallingConfig(data, widget.onAnswer),
+                        question: data.fallingQuestion,
+                      ),
+                    ),
+                  ),
+                  child: const Text('限时选择：接住偏旁一致的字'),
                 ),
                 const SizedBox(height: 12),
                 ElevatedButton(
