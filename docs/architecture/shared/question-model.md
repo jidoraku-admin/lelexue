@@ -36,6 +36,7 @@
 | `version` | int | 是 | 从 1 开始。修改已发布题目时递增 |
 | `status` | enum | 是 | `draft` \| `pending_review` \| `published` \| `retired`，见第 4 节 |
 | `review` | Review | 发布必填 | 真人审核记录，见第 4 节 |
+| `params` | object | 否 | 学科自定义的可选数据（2026-12-05 增补，答复 #23 数学 S-13-c）。校验器只检查它是 JSON 对象，不解释内容；内容由 `itemType` 的学科注册表约定。不得放入 `answer` 已能表达的信息 |
 
 ## 3. 结构类型
 
@@ -72,6 +73,12 @@ Content {
 
 - 学科可以为特殊题型定义额外的判题数据，但必须放进 `itemType` 对应的学科注册表，不得改变上述五种结构。
 - 超出五种结构的玩法（如物理观测关的模拟）属于玩法代码，不进入题目模型，由学科实现。
+
+### 3.6 `params` 与提示（hint）约定（2026-12-05 增补）
+
+- 答错后的一句引导提示（不揭示答案）不是 `explanation`（答完后的讲解），契约暂不设独立 `hint` 字段；各学科统一放在 `params.hint`（string）。若日后多科都用，再升格为正式字段，届时由共通统一迁移。
+- `itemType` 编码格式为 `<subject>.<snake_case>`，如 `math.match_viewpoint`；学科在自己目录登记并写明对应 `answer.kind`（V6、V9 据此校验）。数学登记的 `math.match_viewpoint`、`math.observe_choice` 均为 `choice`，共通认可。
+- `level` 不使用的学科省略即可。
 
 ### 3.4 Source（来源）
 

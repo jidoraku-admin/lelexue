@@ -32,7 +32,9 @@
 2. `itemType` 登记（V6、V9）：`math.match_viewpoint`、`math.observe_choice`，答案种类均为 `choice`。
 3. `level` 数学不使用（可选字段，省略）。
 
-## 4. 后续（不在本 PR）
+## 4. 迁移状态
 
-- 迁移数据文件到契约结构，同步 `apps/math/assets/data/` 与 `docs/data/`；`items_loader.dart` 改读新结构，`Unit01Item` 对外接口保持不变，`unit01_page.dart` 与 judge 不改。
+- 已迁移（数学自行决定，属小事）：`apps/math/assets/data/` 与 `docs/data/` 的题目文件已改为契约结构，两份保持一致；`params.hint` 暂按本文第 2 节使用，共通如在契约增加 `hint` 字段再随之改。`items_loader.dart` 改读新结构，`Unit01Item` 对外接口不变，`unit01_page.dart` 与 judge 不改。
+
+## 5. 后续（不在本任务）
 - 补 6 条 `explanation`；总监审核后改 `published`（需真人审核记录）。
