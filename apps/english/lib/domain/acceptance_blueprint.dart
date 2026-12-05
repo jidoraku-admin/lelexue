@@ -1,0 +1,86 @@
+/// 验收卷蓝图与不重复抽检（WBS 12.2，英语-56）。
+///
+/// 依据 docs/product/english-features.md §3：验收卷按蓝图生成，题目不与该学生
+/// 做过的练习重复，题量不超过 20 题；同一学生连续两份卷子不出现完全相同的组合
+/// （复用 combo_dedupe）。
+library;
+
+import 'combo_dedupe.dart';
+import 'unit.dart';
+import 'unit_acceptance.dart';
+
+/// 蓝图：每个知识点抽几题。未列出的知识点默认 1 题。
+class AcceptanceBlueprint {
+  const AcceptanceBlueprint({this.perKnowledgePoint = const {}});
+
+  final Map<String, int> perKnowledgePoint;
+
+  int countFor(String knowledgePointId) =>
+      perKnowledgePoint[knowledgePointId] ?? 1;
+}
+
+/// 按蓝图生成验收卷。
+///
+/// - 每个知识点按蓝图抽题，只从 [practicedQuestionIds] 之外的题中选；
+/// - 某知识点可用题不足，或总题量超过 [acceptanceMaxQuestions]，抛 [AcceptanceException]；
+/// - 若结果与 [previousPaperIds] 组合完全相同，则把各知识点的候选轮转一位重选，
+///   仍无法避开时（题库没有富余）保留结果，由调用方决定是否补题。
+AcceptancePaper generateByBlueprint({
+  required Unit unit,
+  required AcceptanceBlueprint blueprint,
+  required Set<String> practicedQuestionIds,
+  Iterable<String>? previousPaperIds,
+}) {
+  const gate = UnitAcceptance();
+  final kps = gate.knowledgePointIds(unit);
+  if (kps.isEmpty) {
+    throw AcceptanceException('${unit.code} 没有标注知识点的题目');
+  }
+  final pools = <String, List<Question>>{};
+  var total = 0;
+  for (final kp in kps) {
+    final need = blueprint.countFor(kp);
+    final pool = <Question>[];
+    final seen = <String>{};
+    for (final l in unit.levels) {
+      for (final q in l.questions) {
+        if (q.knowledgePointId == kp &&
+            !practicedQuestionIds.contains(q.id) &&
+            seen.add(q.id)) {
+          pool.add(q);
+        }
+      }
+    }
+    if (need < 1 || pool.length < need) {
+      throw AcceptanceException(
+        '${unit.code} 的知识点 $kp 需要 $need 题，可用 ${pool.length} 题',
+      );
+    }
+    pools[kp] = pool;
+    total += need;
+  }
+  if (total > acceptanceMaxQuestions) {
+    throw AcceptanceException(
+      '${unit.code} 蓝图共 $total 题，超过验收卷上限 $acceptanceMaxQuestions 题',
+    );
+  }
+
+  List<Question> pick(int shift) => [
+    for (final kp in kps)
+      for (var i = 0; i < blueprint.countFor(kp); i++)
+        pools[kp]![(i + shift) % pools[kp]!.length],
+  ];
+
+  final maxShift = pools.values
+      .map((p) => p.length)
+      .reduce((a, b) => a > b ? a : b);
+  var picked = pick(0);
+  for (
+    var s = 1;
+    s < maxShift && isSameCombo(picked.map((q) => q.id), previousPaperIds);
+    s++
+  ) {
+    picked = pick(s);
+  }
+  return AcceptancePaper(unit: unit.code, questions: picked);
+}
