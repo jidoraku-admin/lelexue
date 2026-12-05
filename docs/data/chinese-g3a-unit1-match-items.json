@@ -1,0 +1,53 @@
+{
+  "_meta": {
+    "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
+    "subject": "chinese",
+    "unit": "第 1 单元（人教版三年级上册）字与拼音配对，CH-11-b1",
+    "source": "由 chinese-unit1.json 的 stepA_match 按课次拆为 3 道题，字与拼音一字不改（拼音已由 CH-11-a1 逐字核对）",
+    "note": "原创题目，不含课文原文（0003）；status=draft，发布需真人审核记录（question-model §4）；每课一道题，知识点按课次编码 k001–k003；hint 放 params.hint（§3.6）"
+  },
+  "items": [
+    {
+      "id": "chinese.g3a.u01.i001",
+      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["chinese.g3.v1.u01.k001"],
+      "itemType": "chinese.match_char_pinyin",
+      "difficulty": 1,
+      "stem": { "text": "把汉字和它的拼音连起来。" },
+      "answer": { "kind": "pairs", "pairs": [["坡", "pō"], ["球", "qiú"]] },
+      "params": { "lesson": 1, "pairIds": ["po", "qiu"], "hint": "先读一读汉字，再看拼音的声母和声调。" },
+      "explanation": { "text": "「坡」读 pō，「球」读 qiú。读的时候注意声调：pō 是第一声，qiú 是第二声。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i002",
+      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["chinese.g3.v1.u01.k002"],
+      "itemType": "chinese.match_char_pinyin",
+      "difficulty": 1,
+      "stem": { "text": "把汉字和它的拼音连起来。" },
+      "answer": { "kind": "pairs", "pairs": [["湿", "shī"], ["笛", "dí"]] },
+      "params": { "lesson": 2, "pairIds": ["shi", "di"], "hint": "读一读，注意 shī 和 dí 的声调不一样。" },
+      "explanation": { "text": "「湿」读 shī，是第一声；「笛」读 dí，是第二声。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i003",
+      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["chinese.g3.v1.u01.k003"],
+      "itemType": "chinese.match_char_pinyin",
+      "difficulty": 1,
+      "stem": { "text": "把汉字和它的拼音连起来。" },
+      "answer": { "kind": "pairs", "pairs": [["诵", "sòng"], ["详", "xiáng"]] },
+      "params": { "lesson": 3, "pairIds": ["song", "xiang"], "hint": "sòng 是第四声，xiáng 是第二声，读一读再选。" },
+      "explanation": { "text": "「诵」读 sòng，是第四声；「详」读 xiáng，是第二声。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 3 课生字（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}

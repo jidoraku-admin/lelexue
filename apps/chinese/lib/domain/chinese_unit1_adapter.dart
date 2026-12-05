@@ -20,7 +20,11 @@ class ChineseUnitData {
     required this.reading,
     this.sentenceFills = const [],
     this.transferFills = const [],
+    this.unit = 1,
   });
+
+  /// 单元编号，取自 JSON 的 unit 字段（缺失时按 1）。入口据此显示单元名，不写死。
+  final int unit;
 
   final List<({String id, String char, String pinyin})> matchPairs;
   final ({String id, String char, String radical}) cardStart;
@@ -61,7 +65,13 @@ class ChineseUnitData {
     ({String id, String char, String radical}) rad(Map<String, dynamic> m) =>
         (id: str(m, 'id'), char: str(m, 'char'), radical: str(m, 'radical'));
 
+    final unitNo = json['unit'];
+    if (unitNo != null && (unitNo is! int || unitNo < 1)) {
+      throw const FormatException('unit 必须是正整数');
+    }
+
     return ChineseUnitData(
+      unit: (unitNo as int?) ?? 1,
       matchPairs: list(match['pairs'], 'pairs')
           .map(
             (m) => (

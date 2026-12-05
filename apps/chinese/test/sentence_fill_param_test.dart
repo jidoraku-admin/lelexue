@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_chinese/data/unit1_loader.dart';
+import 'package:lelexue_chinese/data/unit_loader.dart';
 import 'package:lelexue_chinese/domain/sentence_fill_adapter.dart';
 
 /// 只提供第 2 单元键的假资源包，内容用第 1 单元文件代替。

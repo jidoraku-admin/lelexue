@@ -1,6 +1,11 @@
 {
   "levels": [
     {
+      "id": "ch01-application",
+      "entryLabel": "第一章 应用关：赛道外的一天",
+      "asset": "assets/data/ch01_application.json"
+    },
+    {
       "id": "ch02-sound-concept",
       "entryLabel": "第二章 概念关：声音的产生与传播",
       "asset": "assets/data/ch02-sound-concept.json"

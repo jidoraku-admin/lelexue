@@ -30,3 +30,6 @@ flutter:
     - assets/audio/audio_index.json
     - assets/art/
     - assets/art/words/
+    - assets/art/story/u1/
+    - assets/art/boss/
+    - assets/legal/
