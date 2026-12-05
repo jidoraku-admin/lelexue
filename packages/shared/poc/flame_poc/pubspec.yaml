@@ -1,0 +1,17 @@
+name: flame_poc
+description: S-11-a Flame 观测关模拟 PoC（0023 第 1、4 条）。独立于 packages/shared，不改变共享依赖。
+publish_to: none
+version: 0.0.1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flame: ^1.18.0
+  material_ui: ^1.11.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
