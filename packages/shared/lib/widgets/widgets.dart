@@ -5,5 +5,6 @@ library widgets;
 export 'badge_wall.dart';
 export 'coin_counter.dart';
 export 'level_badge.dart';
+export 'notification_list.dart';
 export 'reward_toast.dart';
 export 'xp_bar.dart';
