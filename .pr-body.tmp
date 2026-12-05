@@ -1,0 +1,21 @@
+【开发｜物理｜#1098】
+
+## 依据
+- WBS PH-111-a（物理-63）：观测关非模拟部分，先预测后对照的 widget 界面、预测输入与判定。依赖 S-09-f（PR #849）、PH-116-a（PR #948）均已完成，依 0040 开工。
+- physics.md 第 6.4.1 节：观测关为单元专属、预测留在学科内；0043 视觉健康（本页无动画、无闪烁）。
+
+## 改动（仅 apps/physics 与本行 WBS 状态）
+- `lib/ch01_observation.dart`：数据模型、JSON 解析校验、判定。正确答案由各档位平均速度（s/t）推出，不写死；数据非单调、档位不递增、路程或时间非正均拒绝。无题目常量。
+- `lib/ch01_observation_page.dart`：先预测（不可改）→ 调节档位读数 → 看过至少两档后才可对照 → 显示结论。
+- `test/ch01_observation_test.dart`：判定、非法数据、页面流程（夹具仅用于测试）。
+- `docs/planning/wbs-physics.md`：PH-111-a 状态写「已完成（PR #PRN）」，仅改状态列。
+
+## 未包含
+题目数据文件由 PH-111-c 提供；Flame 模拟由 PH-111-b 提供（待 S-12-b）；入口接线待数据交付后随 PH-111-d。
+
+## 验证（apps/physics）
+- `flutter analyze`：No issues found!
+- `flutter test`：116 tests passed.
+- head sha：HEADSHA
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
