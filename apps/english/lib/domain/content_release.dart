@@ -28,9 +28,25 @@ class PublishResult {
 }
 
 class ContentReleaseStore {
+  ContentReleaseStore();
+
+  /// 从备份恢复（24.3）：历史、当前版本与学生固定版本原样还原。
+  ContentReleaseStore.restored(
+    List<ContentRelease> history,
+    int? current,
+    Map<String, int> pins,
+  ) {
+    _history.addAll(history);
+    _current = current;
+    _pins.addAll(pins);
+  }
+
   final List<ContentRelease> _history = [];
   int? _current;
   final Map<String, int> _pins = {};
+
+  int? get currentVersion => _current;
+  Map<String, int> get pins => Map.unmodifiable(_pins);
 
   List<ContentRelease> get history => List.unmodifiable(_history);
   ContentRelease? get current =>
