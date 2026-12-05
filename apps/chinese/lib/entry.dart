@@ -121,6 +121,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 const SizedBox(height: 12),
                 _storyButton(context, 2, '花的学校'),
                 const SizedBox(height: 12),
+                _storyButton(context, 3, '不懂就要问'),
+                const SizedBox(height: 12),
                 ElevatedButton(
                   key: const ValueKey('step-match'),
                   onPressed: () => Navigator.of(context).push(
