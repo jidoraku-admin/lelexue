@@ -30,7 +30,7 @@ permissions:
   id-token: write
 
 env:
-  DAILY_LIMIT: "200"
+  DAILY_LIMIT: "1000"
   MODEL: "claude-sonnet-5-5"
 
 jobs:
@@ -133,7 +133,20 @@ jobs:
           ISSUE: ${{ needs.resolve.outputs.issue }}
         run: |
           set -euo pipefail
-          LABELS=$(gh issue view "$ISSUE" --json labels --jq '.labels[].name')
+          # 读取标签失败（接口偶发 5xx）：等待 5 分钟后自派发同一科目，不让链条断掉
+          resume_later() {
+            sleep 300
+            gh api -X POST repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/dispatches \
+              -f ref=main -f "inputs[subject]=${{ needs.resolve.outputs.subject }}" > /dev/null || true
+            echo "接口错误，已等待后重新派发本科目。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
+          }
+          LABELS=""
+          for TRY in 1 2 3; do
+            if LABELS=$(gh issue view "$ISSUE" --json labels --jq '.labels[].name'); then break; fi
+            LABELS=""; sleep $((TRY * 20))
+          done
+          [ -n "$LABELS" ] || resume_later
           if ! echo "$LABELS" | grep -qx 'lanes-approved'; then
             echo "#$ISSUE 没有 lanes-approved 标签，尚未启动，退出。"
             echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
@@ -143,22 +156,43 @@ jobs:
             echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           TODAY=$(date -u +%Y-%m-%d)
-          # 只统计今天真正启动了 AI 的运行（工作模式或审核模式的步骤实际执行成功），
-          # 不计入守门直接跳过、因无标签或收尾而退出的运行。
+          # 今日运行数上限（见下方总数统计）。
           COUNT=0
-          RUNS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/runs?created=%3E%3D${TODAY}&per_page=100" --jq '.workflow_runs[].id') || {
-            echo "运行统计失败（接口错误），保守停止本轮。"
-            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
-          }
-          for RUN in $RUNS; do
-            HIT=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs" --jq '[.jobs[].steps[] | select((.name | startswith("工作模式") or startswith("审核模式")) and .conclusion == "success")] | length' || echo 0)
-            if [ "${HIT:-0}" -gt 0 ]; then COUNT=$((COUNT+1)); fi
+          # 只读取今日运行总数（列表第一页的 total_count，一次请求）。
+          # 总数包含守门直接跳过的运行，因此是偏高的上限，统计只会更保守。
+          # 接口失败（重试三次后仍失败）则保守停止本轮。
+          TOTAL=""
+          for TRY in 1 2 3; do
+            if TOTAL=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/runs?created=%3E%3D${TODAY}&per_page=1" --jq '.total_count'); then break; fi
+            TOTAL=""; sleep $((TRY * 15))
           done
+          [ -n "$TOTAL" ] || resume_later
+          COUNT=$TOTAL
           if [ "$COUNT" -ge "$DAILY_LIMIT" ]; then
             echo "今日运行已达上限（$DAILY_LIMIT），明天再继续。"
             echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           echo "stop=false" >> "$GITHUB_OUTPUT"
+
+      - name: 禁止直推 main（pre-push 钩子，所有 git push 生效）
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
+        run: |
+          set -euo pipefail
+          HOOKS="$RUNNER_TEMP/hooks"
+          mkdir -p "$HOOKS"
+          cat > "$HOOKS/pre-push" <<'HOOK'
+          #!/bin/sh
+          while read lref lsha rref rsha; do
+            case "$rref" in
+              refs/heads/main|refs/heads/master)
+                echo "拒绝：禁止直接推送 $rref，须从 feat/ 分支开 PR。" >&2
+                exit 1 ;;
+            esac
+          done
+          exit 0
+          HOOK
+          chmod +x "$HOOKS/pre-push"
+          git config --global core.hooksPath "$HOOKS"
 
       - name: 预装 Flutter（工作运行的测试环境，由工作流安装，不交给对话安装）
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'

@@ -1,0 +1,85 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../domain/listening_player.dart';
+
+/// 听选题界面组件（WBS 9.3，英语-37）。
+///
+/// 只负责展示与交互：播放按钮（受 [ListeningPlayer] 次数限制）、语速选择、选项。
+/// 音频播放由 [onPlay] 回调交给上层；判题交给 judgeListenChoose。
+class ListenChooseCard extends StatefulWidget {
+  const ListenChooseCard({
+    super.key,
+    required this.player,
+    required this.options,
+    required this.onPlay,
+    required this.onChoose,
+  });
+
+  final ListeningPlayer player;
+  final List<String> options;
+
+  /// 一次播放被允许时调用，参数为当前倍速。
+  final void Function(double rate) onPlay;
+  final void Function(int index) onChoose;
+
+  @override
+  State<ListenChooseCard> createState() => _ListenChooseCardState();
+}
+
+class _ListenChooseCardState extends State<ListenChooseCard> {
+  int? _chosen;
+
+  void _play() {
+    if (!widget.player.tryPlay()) return;
+    widget.onPlay(widget.player.speed.rate);
+    setState(() {});
+  }
+
+  String _speedLabel(ListeningSpeed s) => switch (s) {
+    ListeningSpeed.slow => '慢',
+    ListeningSpeed.medium => '中',
+    ListeningSpeed.normal => '正常',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final p = widget.player;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ElevatedButton.icon(
+          key: const Key('lc-play'),
+          onPressed: p.canPlay ? _play : null,
+          icon: const Icon(Icons.volume_up),
+          label: Text('播放（还可听 ${p.remaining} 次）'),
+        ),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final s in ListeningSpeed.values)
+              ChoiceChip(
+                key: Key('lc-speed-${s.name}'),
+                label: Text(_speedLabel(s)),
+                selected: p.speed == s,
+                onSelected: (_) => setState(() => p.speed = s),
+              ),
+          ],
+        ),
+        for (var i = 0; i < widget.options.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: OutlinedButton(
+              key: Key('lc-option-$i'),
+              onPressed: _chosen != null
+                  ? null
+                  : () {
+                      setState(() => _chosen = i);
+                      widget.onChoose(i);
+                    },
+              child: Text(widget.options[i]),
+            ),
+          ),
+      ],
+    );
+  }
+}
