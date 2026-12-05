@@ -20,6 +20,19 @@ class XpConfig {
 class XpLedger {
   XpLedger({this.config = const XpConfig()});
 
+  /// 从持久化进度恢复（MA-12-a）。
+  XpLedger.restore({
+    this.config = const XpConfig(),
+    required int xp,
+    required Iterable<String> awarded,
+    // ignore: prefer_initializing_formals
+  }) : _xp = xp {
+    _awarded.addAll(awarded);
+  }
+
+  /// 已发放的 (知识点|级别) 键，供持久化。
+  Set<String> get awardedKeys => Set.unmodifiable(_awarded);
+
   final XpConfig config;
   final Set<String> _awarded = {};
   int _xp = 0;
