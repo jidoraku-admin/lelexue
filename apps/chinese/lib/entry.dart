@@ -20,7 +20,8 @@ const currentChineseUnit = 1;
 /// hub 调用的语文入口（契约 #141 第 2 节）。
 ///
 /// 只接收 [userId] 与 [subject]，返回时调用 [onExit]，由 hub 回到入口页。
-/// 当前开放 §6B 第一步「字义与词义」的字音配对与偏旁选字，第二步「句中运用」的选词填空，以及第四步的阅读选择题；[userId] 留待计分接入。
+/// 当前开放 §6B 第一步「字义与词义」的字音配对与偏旁选字，第二步「句中运用」的选词填空，以及第四步的阅读选择题。
+/// [userId] 由入口保存，供学习进度与计分按 UserId 存取（CH-17-b）。
 /// [loader] 与 [onAnswer] 仅供测试注入。
 Widget buildSubjectEntry({
   required UserId userId,
@@ -31,6 +32,7 @@ Widget buildSubjectEntry({
   Future<StoryChapter> Function(int chapter)? storyLoader,
 }) {
   return ChineseEntry(
+    userId: userId,
     onExit: onExit,
     loader: loader ?? () => loadUnitData(currentChineseUnit),
     onAnswer: onAnswer ?? (_) {},
@@ -41,12 +43,14 @@ Widget buildSubjectEntry({
 class ChineseEntry extends StatefulWidget {
   const ChineseEntry({
     super.key,
+    required this.userId,
     required this.onExit,
     required this.loader,
     required this.onAnswer,
     required this.storyLoader,
   });
 
+  final UserId userId;
   final VoidCallback onExit;
   final Future<ChineseUnitData> Function() loader;
   final AnswerReporter onAnswer;
