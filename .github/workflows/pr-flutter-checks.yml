@@ -1,0 +1,77 @@
+name: PR Flutter 检查
+
+# 每个 PR 的新 head 上运行 flutter analyze 与 flutter test，结果以评论附在 PR 上。
+# 只测改动涉及的包；改动 packages/shared 时测全部。
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: 找出需要测试的包
+        id: pk
+        run: |
+          set -euo pipefail
+          CH=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "$SHA")
+          ALL="apps/hub apps/chinese apps/english apps/math apps/physics apps/chemistry packages/shared"
+          if echo "$CH" | grep -q '^packages/shared/'; then PKGS="$ALL"; else
+            PKGS=""
+            for d in $ALL; do echo "$CH" | grep -q "^$d/" && PKGS="$PKGS $d" || true; done
+          fi
+          echo "pkgs=$(echo $PKGS | xargs)" >> "$GITHUB_OUTPUT"
+          echo "测试包：${PKGS:-无}"
+
+      - name: analyze 与 test
+        id: run
+        if: steps.pk.outputs.pkgs != ''
+        run: |
+          : > "$RUNNER_TEMP/result.txt"
+          FAIL=0
+          for d in ${{ steps.pk.outputs.pkgs }}; do
+            echo "===== $d =====" | tee -a "$RUNNER_TEMP/result.txt"
+            ( cd "$d" && flutter pub get && flutter analyze && flutter test ) >> "$RUNNER_TEMP/result.txt" 2>&1 || { FAIL=1; echo "FAILED: $d" | tee -a "$RUNNER_TEMP/result.txt"; }
+          done
+          exit $FAIL
+
+      - name: 把结果附到 PR
+        if: always()
+        run: |
+          set -uo pipefail
+          STATUS="${{ steps.run.outcome }}"
+          PKGS="${{ steps.pk.outputs.pkgs }}"
+          if [ -z "$PKGS" ]; then BODY="本次改动不涉及 Flutter 包，未运行测试。head: $SHA"
+          else
+            TAIL=$(tail -c 6000 "$RUNNER_TEMP/result.txt" 2>/dev/null || echo "无输出")
+            BODY="## Flutter 检查（head \`$SHA\`）
+          - 测试包：$PKGS
+          - 结论：$STATUS
+
+          <details><summary>输出（末尾 6000 字节）</summary>
+
+          \`\`\`
+          $TAIL
+          \`\`\`
+          </details>"
+          fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$BODY" >/dev/null
