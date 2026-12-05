@@ -73,6 +73,32 @@ void main() {
     expect(r.pointsGained, 3);
   });
 
+  test('S-27-b concurrent same eventId grants once', () async {
+    final g = gm();
+    final rs = await Future.wait([g.consume(ev('e1')), g.consume(ev('e1'))]);
+    expect(rs.where((r) => r.duplicate).length, 1);
+    final p = await g.getProgress(user);
+    expect(p.xp, 10);
+    expect(p.points, 3);
+  });
+
+  test('S-27-b higher level of same knowledge point grants new xp', () async {
+    final g = gm();
+    await g.consume(ev('e1'));
+    final r = await g.consume(ev('e2', level: 2));
+    expect(r.xpGained, 20);
+    expect((await g.getProgress(user)).xp, 30);
+  });
+
+  test('S-27-b negative xp does not burn the dedupeKey', () async {
+    var bad = true;
+    final g = InMemoryGM(xpProvider: (e) => bad ? -1 : 5);
+    await expectLater(g.consume(ev('e1')), throwsStateError);
+    bad = false;
+    final r = await g.consume(ev('e2'));
+    expect(r.xpGained, 5);
+  });
+
   test('badge granted once per (user, badgeCode)', () async {
     final g = gm();
     final r1 = await g.consume(ev('e1', kp: 'a', level: 2));
