@@ -140,6 +140,22 @@ public class IdentityController {
         return Map.of("userId", userId);
     }
 
+    public record ConsentRequest(String purpose, boolean granted, String password) {}
+
+    /** 监护人同意（S-15-g）：二次确认须带家长口令。 */
+    @PostMapping("/parents/{parentId}/students/{studentId}/consent")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Map<String, Object> recordConsent(@PathVariable String parentId, @PathVariable String studentId,
+                                             @RequestBody ConsentRequest body) {
+        service.recordConsent(parentId, studentId, body.purpose(), body.granted(), body.password());
+        return Map.of("studentId", studentId, "purpose", body.purpose(), "granted", body.granted());
+    }
+
+    @GetMapping("/parents/{parentId}/students/{studentId}/consent")
+    public Map<String, Object> listConsents(@PathVariable String parentId, @PathVariable String studentId) {
+        return Map.of("records", service.listConsents(parentId, studentId));
+    }
+
     @ExceptionHandler(CredentialException.class)
     public ResponseEntity<Map<String, String>> onCredentialError(CredentialException e) {
         HttpStatus status = CredentialException.LOCKED.equals(e.getCode())
