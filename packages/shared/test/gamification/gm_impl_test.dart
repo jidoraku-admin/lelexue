@@ -99,6 +99,49 @@ void main() {
     expect(r.xpGained, 5);
   });
 
+  test('S-27-c replayed batch leaves progress unchanged', () async {
+    final g = gm();
+    final batch = [ev('e1'), ev('e2', level: 2), ev('e3', kp: 'kp2')];
+    for (final e in batch) {
+      await g.consume(e);
+    }
+    final before = await g.getProgress(user);
+    for (final e in batch) {
+      expect((await g.consume(e)).duplicate, isTrue);
+    }
+    final after = await g.getProgress(user);
+    expect(after.xp, before.xp);
+    expect(after.points, before.points);
+    expect(after.badgeCount, before.badgeCount);
+  });
+
+  test('S-27-c out-of-order levels still grant each level once', () async {
+    final g = gm();
+    final r2 = await g.consume(ev('e2', level: 2));
+    final r1 = await g.consume(ev('e1', level: 1));
+    expect(r2.xpGained, 20);
+    expect(r1.xpGained, 10);
+    expect((await g.consume(ev('e3', level: 2))).xpGained, 0);
+    expect((await g.getProgress(user)).xp, 30);
+  });
+
+  test('S-27-c same eventId with different payload is still duplicate',
+      () async {
+    final g = gm();
+    await g.consume(ev('e1'));
+    final r = await g.consume(ev('e1', kp: 'kp9', level: 3));
+    expect(r.duplicate, isTrue);
+    expect((await g.getProgress(user)).xp, 10);
+  });
+
+  test('S-27-c same knowledge point for two users grants xp to each',
+      () async {
+    final g = gm();
+    await g.consume(ev('e1'));
+    final r = await g.consume(ev('e2', who: UserId('u2')));
+    expect(r.xpGained, 10);
+  });
+
   test('badge granted once per (user, badgeCode)', () async {
     final g = gm();
     final r1 = await g.consume(ev('e1', kp: 'a', level: 2));
