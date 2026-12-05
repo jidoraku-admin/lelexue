@@ -245,6 +245,7 @@ jobs:
             3. 只修改本科目负责目录（见 docs/ownership.md），不改其他目录。
             4. 不直接向 main 推送。基于最新 main 切出 feat/<科目>-<简述>-<issue号> 分支，提交后用 gh api 开 PR（gh pr 与 GraphQL 不可用时用 REST）。PR 描述写明依据、改动内容，并附 analyze/test 的完整输出及 head sha。
             5. 为泳道建 issue 与分支是允许的；不创建定时任务或 agent；不改 WBS 的依赖与排期；不改阶段标签。
+            6. 本轮开的 PR 必须同时更新本 PR 对应 WBS 行的「状态」列：完成则写「已完成（PR #N）」，仅部分完成则写「进行中（PR #N）」。这一改动随本 PR 一并提交，不另开 PR。
             6. 大事（学段范围、未成年人功能、付费、AI 内容策略）：由你决定，写入 docs/decisions/ 并在 PR 中说明，不阻塞推进。
             7. 中事，或本地构建/测试连续失败 3 次：给 #${{ needs.resolve.outputs.issue }} 加 needs-decision 标签，附错误日志，然后停止。
             8. 完成后在 #${{ needs.resolve.outputs.issue }} 留一句结论，首行按上面的签名格式。
@@ -322,6 +323,7 @@ jobs:
             2. 检查：改动只在负责目录内；没有直接推送 main；analyze/test 输出齐全且与 head sha 对应；符合 WBS 的依赖与决定记录。
             3. 通过：先在本 PR 下留一句结论（写明对应审核泳道 S-43-xx 或 S-42-a、检查过的 head sha 与测试输出结论），再用 REST 合并（PUT repos/{owner}/{repo}/pulls/{n}/merge），并在 #${{ needs.resolve.outputs.issue }} 留一句结论，签名【项目总监｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】。
             3a. 无论通过与否，都必须在本 PR 下留一条结论评论；不得静默退出。
+            3b. 通过合并前，确认本 PR 对应 WBS 行的「状态」列已更新为「已完成（PR #N）」或「进行中（PR #N）」；未更新则在本分支补改并提交后再合并。
             4. 小问题：直接在本分支上提交修复，然后退出，等待下一次审核。
             5. 改动较大且不符合：在 PR 下留言说明原因，给 #${{ needs.resolve.outputs.issue }} 加 needs-decision 标签，然后停止。
             6. 大事：由你决定，写入 docs/decisions/ 并在 PR 中说明后继续审核，不阻塞。
