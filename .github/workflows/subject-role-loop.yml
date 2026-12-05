@@ -348,6 +348,17 @@ jobs:
             -f ref=main -f "inputs[subject]=$SUBJECT" -f "inputs[slot]=${{ matrix.slot }}"
           echo "本轮无新 PR（连续 $NEXT 轮），已派发下一轮。"
 
+      - name: 审核前同步 main（不 force-push，冲突时仅记录）
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/${{ github.event.pull_request.number }}/update-branch" >/dev/null 2>&1; then
+            echo "已把 main 合并进本 PR 分支（merge，非 force）。"
+          else
+            echo "无法自动合并 main（可能无需更新，或存在冲突，需人工处理）。"
+          fi
+
       - name: 审核模式：总监审核本 PR
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
         uses: anthropics/claude-code-action@v1
