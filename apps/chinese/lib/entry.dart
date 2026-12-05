@@ -3,7 +3,7 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
-import 'data/unit1_loader.dart';
+import 'data/unit_loader.dart';
 import 'domain/chinese_unit1_adapter.dart';
 import 'domain/radical_pick_adapter.dart';
 import 'domain/sentence_fill_adapter.dart';
@@ -83,7 +83,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
             return ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                const Text('三年级上册 · 第 1 单元'),
+                Text('三年级上册 · 第 ${data.unit} 单元'),
                 const SizedBox(height: 12),
                 ElevatedButton(
                   key: const ValueKey('step-match'),
