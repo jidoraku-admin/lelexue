@@ -93,4 +93,46 @@ void main() {
       expect(dismissed, 1);
     });
   });
+
+  group('S-23-c 边界与交互', () {
+    testWidgets('XpBar 当前经验为 0 时进度为 0', (tester) async {
+      await tester.pumpWidget(_host(const XpBar(current: 0, total: 10)));
+      expect(find.text('经验 0 / 10'), findsOneWidget);
+      final indicator = tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator));
+      expect(indicator.value, 0.0);
+    });
+
+    testWidgets('BadgeWall 空列表不报错且无徽章图标', (tester) async {
+      await tester.pumpWidget(_host(const SizedBox(width: 300, height: 100, child: BadgeWall(badges: []))));
+      expect(find.byIcon(Icons.emoji_events), findsNothing);
+      expect(find.byIcon(Icons.lock_outline), findsNothing);
+    });
+
+    test('BadgeWall 每行数必须大于 0', () {
+      expect(() => BadgeWall(badges: const [], crossAxisCount: 0), throwsAssertionError);
+    });
+
+    testWidgets('CoinCounter 为 0 时显示 粟米 0', (tester) async {
+      await tester.pumpWidget(_host(const CoinCounter(amount: 0)));
+      expect(find.text('粟米 0'), findsOneWidget);
+    });
+
+    testWidgets('RewardToast 未设置回调时到时不报错', (tester) async {
+      await tester.pumpWidget(_host(const RewardToast(message: '获得徽章', duration: Duration(seconds: 1))));
+      await tester.pump(const Duration(seconds: 2));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('RewardToast 到时前被移除不再回调', (tester) async {
+      var dismissed = 0;
+      await tester.pumpWidget(_host(RewardToast(
+        message: '获得 5 粟米',
+        duration: const Duration(seconds: 2),
+        onDismissed: () => dismissed++,
+      )));
+      await tester.pumpWidget(_host(const SizedBox()));
+      await tester.pump(const Duration(seconds: 5));
+      expect(dismissed, 0);
+    });
+  });
 }
