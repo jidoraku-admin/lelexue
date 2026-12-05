@@ -5,6 +5,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../domain/progress.dart';
 
 /// 进度的本地存储（Web 使用 localStorage，移动端使用系统存储）。
+///
+/// 本地先存（WBS 16.1）：
+/// - 每次保存前，把上一版完好的数据另存为备份；
+/// - 主数据损坏（无法解析）时回退到备份，备份也坏才返回空进度，不抛错；
+/// - 每次保存后置「待同步」标记，供 16.2 恢复联网后的重试队列使用。
 class ProgressStore {
   const ProgressStore({required this.unitCode});
 
@@ -13,21 +18,51 @@ class ProgressStore {
 
   String get key =>
       'english.${unitCode.replaceAll(' ', '').toLowerCase()}.progress';
+  String get backupKey => '$key.backup';
+  String get dirtyKey => '$key.dirty';
 
   Future<Progress> load() async {
     final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(key);
-    if (raw == null) return Progress();
-    return Progress.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    return _parse(prefs.getString(key)) ??
+        _parse(prefs.getString(backupKey)) ??
+        Progress();
+  }
+
+  Progress? _parse(String? raw) {
+    if (raw == null) return null;
+    try {
+      return Progress.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<void> save(Progress progress) async {
     final prefs = await SharedPreferences.getInstance();
+    final current = prefs.getString(key);
+    if (current != null && _parse(current) != null) {
+      await prefs.setString(backupKey, current);
+    }
     await prefs.setString(key, jsonEncode(progress.toJson()));
+    await prefs.setBool(dirtyKey, true);
+  }
+
+  /// 是否有尚未同步的本地改动。
+  Future<bool> hasPendingSync() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(dirtyKey) ?? false;
+  }
+
+  /// 同步成功后清除待同步标记（由 16.2 调用）。
+  Future<void> markSynced() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(dirtyKey);
   }
 
   Future<void> reset() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(key);
+    await prefs.remove(backupKey);
+    await prefs.remove(dirtyKey);
   }
 }
