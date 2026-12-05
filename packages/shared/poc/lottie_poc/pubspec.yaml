@@ -1,0 +1,17 @@
+name: lottie_poc
+description: S-11-c Lottie 一次性特效 PoC（0023 第 3、4 条）。独立于 packages/shared，不改变共享依赖。
+publish_to: none
+version: 0.0.1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  lottie: ^3.1.0
+  material_ui: ^1.11.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
