@@ -1,0 +1,90 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../domain/judge_listen_choose.dart' show JudgeVerdict;
+import '../domain/judge_passage.dart';
+import '../domain/passage_question.dart';
+import 'passage_card.dart';
+
+/// 短文判断页面（WBS 9.5，英语-41）：把题目数据、界面组件与判题连起来。
+class PassagePage extends StatefulWidget {
+  const PassagePage({super.key, required this.questions, this.onFinished});
+
+  final List<PassageQuestion> questions;
+
+  /// 答完全部题目后回调，参数为得分与题数。
+  final void Function(int score, int total)? onFinished;
+
+  @override
+  State<PassagePage> createState() => _PassagePageState();
+}
+
+class _PassagePageState extends State<PassagePage> {
+  int _current = 0;
+  int _score = 0;
+  JudgeVerdict? _verdict;
+
+  void _choose(int index) {
+    final q = widget.questions[_current];
+    final j = judgeJudgePassage(
+      answerIndex: q.answerIndex,
+      chosen: index,
+      optionCount: q.options.length,
+      level: q.level,
+    );
+    setState(() {
+      _verdict = j.verdict;
+      _score += j.score;
+    });
+  }
+
+  void _next() {
+    if (_current + 1 >= widget.questions.length) {
+      widget.onFinished?.call(_score, widget.questions.length);
+      setState(() => _current = widget.questions.length);
+      return;
+    }
+    setState(() {
+      _current++;
+      _verdict = null;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.questions.isEmpty) {
+      return const Center(child: Text('暂无短文判断题'));
+    }
+    if (_current >= widget.questions.length) {
+      return Center(
+        key: const Key('psp-done'),
+        child: Text('完成！得分 $_score / ${widget.questions.length}'),
+      );
+    }
+    final q = widget.questions[_current];
+    return Column(
+      children: [
+        Text(
+          '第 ${_current + 1} / ${widget.questions.length} 题',
+          key: const Key('psp-progress'),
+        ),
+        PassageCard(
+          key: ValueKey(q.id),
+          passage: q.passage,
+          options: q.options,
+          onChoose: _choose,
+        ),
+        if (_verdict != null) ...[
+          Text(
+            _verdict == JudgeVerdict.correct ? '答对了！' : '再想想：${q.explanation}',
+            key: const Key('psp-feedback'),
+          ),
+          ElevatedButton(
+            key: const Key('psp-next'),
+            onPressed: _next,
+            child: const Text('下一题'),
+          ),
+        ],
+      ],
+    );
+  }
+}

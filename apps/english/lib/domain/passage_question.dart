@@ -1,0 +1,58 @@
+import 'dart:convert';
+
+/// 短文判断题（WBS 9.5，英语-41）：从题库 JSON 解析出的题目。
+/// [passage] 为题干全文（短文与问题合在同一段文字里）。
+class PassageQuestion {
+  const PassageQuestion({
+    required this.id,
+    required this.passage,
+    required this.options,
+    required this.answerIndex,
+    required this.level,
+    required this.explanation,
+  });
+
+  final String id;
+  final String passage;
+  final List<String> options;
+  final int answerIndex;
+  final int level;
+  final String explanation;
+}
+
+/// 解析 assets/data/question_bank/unitN_judge_passage.json。结构不合格的题目直接跳过。
+List<PassageQuestion> parsePassageBank(String source) {
+  final root = jsonDecode(source) as Map<String, dynamic>;
+  final result = <PassageQuestion>[];
+  for (final raw in (root['questions'] as List? ?? const [])) {
+    if (raw is! Map<String, dynamic>) continue;
+    if (raw['itemType'] != 'judge_passage') continue;
+    final stem = raw['stem'];
+    final answer = raw['answer'];
+    final options = raw['options'];
+    final id = raw['id'];
+    final level = raw['level'];
+    if (stem is! Map || answer is! Map || options is! List) continue;
+    final text = stem['text'];
+    final index = answer['index'];
+    if (id is! String || text is! String || index is! int || level is! int) {
+      continue;
+    }
+    final texts = [
+      for (final o in options)
+        if (o is Map && o['text'] is String) o['text'] as String,
+    ];
+    if (texts.length != options.length) continue;
+    result.add(
+      PassageQuestion(
+        id: id,
+        passage: text,
+        options: texts,
+        answerIndex: index,
+        level: level,
+        explanation: ((raw['explanation'] as Map?)?['text'] as String?) ?? '',
+      ),
+    );
+  }
+  return result;
+}
