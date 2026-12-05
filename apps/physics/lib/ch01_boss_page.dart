@@ -5,13 +5,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'ch01_boss_logic.dart';
-import 'ch01_boss_questions.dart';
 
 class Ch01BossPage extends StatefulWidget {
   const Ch01BossPage({
     super.key,
-    this.questions = ch01BossQuestions,
-    this.reserve = ch01BossReserve,
+    required this.questions,
+    required this.reserve,
   });
 
   final List<BossQuestion> questions;
@@ -135,8 +134,10 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
       children: [
         _buildHpBar(context),
         const SizedBox(height: 16),
-        Text('第 ${_index + 1} / ${widget.questions.length} 题',
-            style: Theme.of(context).textTheme.labelLarge),
+        Text(
+          '第 ${_index + 1} / ${widget.questions.length} 题',
+          style: Theme.of(context).textTheme.labelLarge,
+        ),
         const SizedBox(height: 8),
         Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 12),
@@ -149,9 +150,7 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
         const SizedBox(height: 12),
         if (chosen != null) ...[
           Text(
-            q.judge(chosen)
-                ? '命中！Boss 生命值减 1。'
-                : '未命中。${q.explanation}',
+            q.judge(chosen) ? '命中！Boss 生命值减 1。' : '未命中。${q.explanation}',
             style: TextStyle(
               color: q.judge(chosen) ? Colors.green[800] : Colors.red[800],
             ),
@@ -210,8 +209,10 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('补救 ${_remIndex + 1} / ${_remediation.length}：${q.point.title}',
-            style: Theme.of(context).textTheme.labelLarge),
+        Text(
+          '补救 ${_remIndex + 1} / ${_remediation.length}：${q.point.title}',
+          style: Theme.of(context).textTheme.labelLarge,
+        ),
         const SizedBox(height: 8),
         Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 12),
@@ -228,8 +229,10 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
           FilledButton(onPressed: _nextRemediation, child: const Text('下一题')),
         ],
         if (chosen != null && !correct) ...[
-          Text('未答对。${q.explanation}',
-              style: const TextStyle(color: Colors.red)),
+          Text(
+            '未答对。${q.explanation}',
+            style: const TextStyle(color: Colors.red),
+          ),
           const SizedBox(height: 12),
           FilledButton.tonal(
             onPressed: _retryRemediation,

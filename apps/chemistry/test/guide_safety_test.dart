@@ -60,4 +60,22 @@ void main() {
 
     expect(find.text('向导提醒：$guideSafetyLine'), findsOneWidget);
   });
+
+  testWidgets('安全操作答错：给原理解释与向导鼓励，不扣分，安全提示仍在', (tester) async {
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizPage(title: '测试', questions: _questions, scoring: scoring),
+      ),
+    );
+
+    await tester.tap(find.text('乙'));
+    await tester.pump();
+
+    expect(find.text('原理一'), findsOneWidget);
+    expect(find.byKey(const Key('guide-wrong')), findsOneWidget);
+    expect(find.text('向导：$guideWrongLine'), findsOneWidget);
+    expect(find.text('向导提醒：$guideSafetyLine'), findsOneWidget);
+    expect(find.textContaining('扣'), findsNothing);
+  });
 }

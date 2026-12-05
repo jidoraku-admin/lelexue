@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>小雾怪·第三阶段：雾变淡，慌张绊倒，尾巴快被抢回</title>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M50 160 Q34 134 62 124 Q58 88 98 90 Q120 66 146 88 Q184 86 178 124 Q200 148 172 164 Q150 186 114 176 Q80 188 62 174 Q46 174 50 160Z" fill="#e3e0f3"/>
+<ellipse cx="112" cy="152" rx="34" ry="18" fill="#efeaff" stroke="none"/>
+<circle cx="90" cy="124" r="12" fill="#fff"/><circle cx="134" cy="124" r="12" fill="#fff"/>
+<circle cx="92" cy="120" r="5" fill="#2b2118" stroke="none"/><circle cx="136" cy="120" r="5" fill="#2b2118" stroke="none"/>
+<ellipse cx="112" cy="150" rx="8" ry="6" fill="#fff" stroke-width="4"/>
+<ellipse cx="76" cy="142" rx="8" ry="5" fill="#ff8a7a" stroke="none" opacity=".7"/><ellipse cx="148" cy="142" rx="8" ry="5" fill="#ff8a7a" stroke="none" opacity=".7"/>
+<path d="M170 164 Q192 168 198 150" fill="none" stroke-width="7" stroke="#f6d65a"/>
+<path d="M150 66 Q160 52 172 62 M164 78 Q176 70 184 80" fill="none" stroke-width="4"/>
+</g></svg>

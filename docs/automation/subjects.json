@@ -56,6 +56,24 @@
       "branch_prefix": "feat/chemistry-",
       "enabled": true,
       "parallel": false
+    },
+    {
+      "key": "plan-english",
+      "label": "规划-英语",
+      "issue": 1034,
+      "branch_prefix": "docs/planning-english-g3a-",
+      "enabled": false,
+      "parallel": false,
+      "track": "plan"
+    },
+    {
+      "key": "plan-chemistry",
+      "label": "规划-化学",
+      "issue": 1035,
+      "branch_prefix": "docs/planning-chemistry-g9a-",
+      "enabled": false,
+      "parallel": false,
+      "track": "plan"
     }
   ]
 }

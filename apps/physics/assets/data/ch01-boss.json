@@ -1,0 +1,129 @@
+{
+  "bank": "physics.g8.v1.u01.boss",
+  "items": [
+    {
+      "id": "physics.g8.v1.u01.i501", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
+      "stem": { "text": "用分度值为 1 mm 的刻度尺测量一支铅笔，下列记录中正确的是？" },
+      "options": [{ "text": "7.5 cm" }, { "text": "7.52 cm" }, { "text": "7.520 cm" }, { "text": "7.52 mm" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "explanation": { "text": "分度值为 1 mm 时，估读到 0.1 mm，记作 7.52 cm，最后一位 2 是估读值。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i502", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k002"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
+      "stem": { "text": "小车 5 s 内通过的路程是 2 m，它在这段时间内的平均速度是多少？" },
+      "options": [{ "text": "0.4 m/s" }, { "text": "2.5 m/s" }, { "text": "10 m/s" }, { "text": "0.4 km/h" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "explanation": { "text": "平均速度 = 路程 ÷ 时间 = 2 m ÷ 5 s = 0.4 m/s。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i503", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k003"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
+      "stem": { "text": "某次实验得到小车的路程-时间图像是一条过原点的直线。小车做的是？" },
+      "options": [{ "text": "匀速直线运动" }, { "text": "变速直线运动" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "explanation": { "text": "过原点的直线说明相同时间内路程相等，是匀速直线运动。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i504", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k004"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
+      "stem": { "text": "以行驶的公交车为参照物，坐在车上的乘客是？" },
+      "options": [{ "text": "运动的" }, { "text": "静止的" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "explanation": { "text": "乘客与公交车之间的位置没有改变，以公交车为参照物，乘客是静止的。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i505", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
+      "stem": { "text": "用分度值为 1 mm 的刻度尺测量一物体，记录为 3.56 cm。其中哪一位是估读值？" },
+      "options": [{ "text": "3（cm）" }, { "text": "5（0.1 cm）" }, { "text": "6（0.01 cm）" }],
+      "answer": { "kind": "choice", "index": 2 },
+      "explanation": { "text": "分度值为 1 mm（0.1 cm）时，前三位 3.5 cm 是准确值，最后一位 6 是估读值。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i506", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k002"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
+      "stem": { "text": "小车从甲点到乙点用时 20 s，路程为 1.5 m，平均速度是？" },
+      "options": [{ "text": "0.075 m/s" }, { "text": "13.3 m/s" }, { "text": "30 m/s" }, { "text": "0.75 m/s" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "explanation": { "text": "1.5 m ÷ 20 s = 0.075 m/s。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i507", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k003"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
+      "stem": { "text": "小车每隔 1 s 记录一次路程：0、1、3、6、10 m。小车做的是？" },
+      "options": [{ "text": "匀速直线运动" }, { "text": "变速直线运动" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "explanation": { "text": "相邻 1 s 内的路程依次为 1 m、2 m、3 m、4 m，不相等，所以是变速运动。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i508", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k004"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
+      "stem": { "text": "甲、乙两车并排向东匀速行驶，速度相同。以甲车为参照物，乙车是？" },
+      "options": [{ "text": "向东运动" }, { "text": "向西运动" }, { "text": "静止的" }],
+      "answer": { "kind": "choice", "index": 2 },
+      "explanation": { "text": "两车速度和方向都相同，相对位置不变，以甲车为参照物，乙车是静止的。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i601", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
+      "stem": { "text": "某刻度尺测量值记为 12.3 cm，它的分度值是？" },
+      "options": [{ "text": "1 cm" }, { "text": "1 mm" }, { "text": "0.01 cm" }, { "text": "1 m" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "params": { "role": "reserve" },
+      "explanation": { "text": "最后一位 3 是估读值，位于 0.1 cm（即 1 mm）位，所以分度值是 1 mm。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i602", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k002"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
+      "stem": { "text": "同一段路程，所用时间越短，平均速度越？" },
+      "options": [{ "text": "小" }, { "text": "大" }, { "text": "不变" }, { "text": "无法判断" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "params": { "role": "reserve" },
+      "explanation": { "text": "平均速度等于路程除以时间，路程相同时，时间越短，速度越大。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i603", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k003"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
+      "stem": { "text": "小车每隔 2 s 记录一次路程：0、3、6、9、12 m。它的路程-时间图像是？" },
+      "options": [{ "text": "一条过原点的直线" }, { "text": "一条水平直线" }, { "text": "一条向上弯曲的曲线" }, { "text": "无法判断" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "params": { "role": "reserve" },
+      "explanation": { "text": "相同时间内路程都是 3 m，是匀速直线运动，图像为过原点的直线；水平直线表示静止。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i604", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k004"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
+      "stem": { "text": "以路边的树为参照物，行驶的汽车是？" },
+      "options": [{ "text": "静止的" }, { "text": "运动的" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "params": { "role": "reserve" },
+      "explanation": { "text": "汽车与路边的树之间的位置不断改变，以树为参照物，汽车是运动的。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
+      "version": 1, "status": "draft"
+    }
+  ]
+}

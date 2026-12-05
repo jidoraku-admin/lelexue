@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'data/ch01_questions.dart';
 import 'first_slice_questions.dart';
 import 'mastery/mastery_settlement.dart';
 
@@ -13,13 +14,15 @@ class PhysicsFirstSliceApp extends StatelessWidget {
     return MaterialApp(
       title: '乐乐学 · 物理 第一章',
       theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
-      home: const FirstSlicePage(),
+      home: Ch01Loader(builder: (_, q) => FirstSlicePage(questions: q.p1)),
     );
   }
 }
 
 class FirstSlicePage extends StatefulWidget {
-  const FirstSlicePage({super.key});
+  const FirstSlicePage({super.key, required this.questions});
+
+  final List<SliceQuestion> questions;
 
   @override
   State<FirstSlicePage> createState() => _FirstSlicePageState();
@@ -39,8 +42,8 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
   double? _tapStartCm;
   double? _tapEndCm;
 
-  SliceQuestion get _q => firstSliceQuestions[_index];
-  bool get _finished => _index >= firstSliceQuestions.length;
+  SliceQuestion get _q => widget.questions[_index];
+  bool get _finished => _index >= widget.questions.length;
 
   void _submit({double? answerCm}) {
     final correct = judgeQuestion(_q, answerCm: answerCm);
@@ -52,8 +55,8 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
       _feedback = firstCorrect
           ? '第一次读对了！灯灯：「赛道的计时器亮起来了，继续！」'
           : correct
-              ? '读数正确。灯灯：「你找到了正确的刻度！」'
-              : '灯灯：「这把尺子的分度值是多少？」';
+          ? '读数正确。灯灯：「你找到了正确的刻度！」'
+          : '灯灯：「这把尺子的分度值是多少？」';
     });
   }
 
@@ -108,19 +111,26 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (showIntro) ...[_buildIntro(), const SizedBox(height: 12)],
-        Text('第 ${_index + 1} / ${firstSliceQuestions.length} 题',
-            style: Theme.of(context).textTheme.labelLarge),
+        Text(
+          '第 ${_index + 1} / ${widget.questions.length} 题',
+          style: Theme.of(context).textTheme.labelLarge,
+        ),
         const SizedBox(height: 8),
         Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 16),
         if (q is RulerQuestion) _buildRuler(q),
         const SizedBox(height: 12),
         if (_feedback.isNotEmpty)
-          Text(_feedback,
-              style: TextStyle(
-                  color: _lastCorrect == true ? Colors.green[800] : Colors.red[800])),
+          Text(
+            _feedback,
+            style: TextStyle(
+              color: _lastCorrect == true ? Colors.green[800] : Colors.red[800],
+            ),
+          ),
         const Spacer(),
-        if (_lastCorrect == null) const SizedBox.shrink() else
+        if (_lastCorrect == null)
+          const SizedBox.shrink()
+        else
           FilledButton(onPressed: _next, child: const Text('下一题')),
       ],
     );
@@ -132,38 +142,41 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
       children: [
         const Text('点两下：先点左端，再点右端（精确到 0.01 cm）。'),
         const SizedBox(height: 8),
-        LayoutBuilder(builder: (context, c) {
-          final width = c.maxWidth;
-          return GestureDetector(
-            onTapDown: answered
-                ? null
-                : (d) {
-                    final cm = (d.localPosition.dx / width) * 10.0;
-                    final rounded = double.parse(cm.toStringAsFixed(2));
-                    setState(() {
-                      if (_tapStartCm == null) {
-                        _tapStartCm = rounded;
-                      } else {
-                        _tapEndCm = rounded;
-                      }
-                    });
-                  },
-            child: CustomPaint(
-              size: Size(width, 90),
-              painter: _RulerPainter(
-                  startCm: _tapStartCm, endCm: _tapEndCm),
-            ),
-          );
-        }),
+        LayoutBuilder(
+          builder: (context, c) {
+            final width = c.maxWidth;
+            return GestureDetector(
+              onTapDown: answered
+                  ? null
+                  : (d) {
+                      final cm = (d.localPosition.dx / width) * 10.0;
+                      final rounded = double.parse(cm.toStringAsFixed(2));
+                      setState(() {
+                        if (_tapStartCm == null) {
+                          _tapStartCm = rounded;
+                        } else {
+                          _tapEndCm = rounded;
+                        }
+                      });
+                    },
+              child: CustomPaint(
+                size: Size(width, 90),
+                painter: _RulerPainter(startCm: _tapStartCm, endCm: _tapEndCm),
+              ),
+            );
+          },
+        ),
         const SizedBox(height: 8),
-        Text(_tapEndCm == null
-            ? '已点：${_tapStartCm?.toStringAsFixed(2) ?? '-'} cm'
-            : '长度：${(_tapEndCm! - _tapStartCm!).abs().toStringAsFixed(2)} cm'),
+        Text(
+          _tapEndCm == null
+              ? '已点：${_tapStartCm?.toStringAsFixed(2) ?? '-'} cm'
+              : '长度：${(_tapEndCm! - _tapStartCm!).abs().toStringAsFixed(2)} cm',
+        ),
         const SizedBox(height: 8),
         if (!answered && _tapEndCm != null)
           FilledButton(
-            onPressed: () => _submit(
-                answerCm: (_tapEndCm! - _tapStartCm!).abs()),
+            onPressed: () =>
+                _submit(answerCm: (_tapEndCm! - _tapStartCm!).abs()),
             child: const Text('确认'),
           ),
       ],
@@ -172,19 +185,24 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
 
   Widget _buildSummary() {
     final allResults = _rulerResults;
-    final ok = starsEarned(kind: MasteryKind.recognition, results: allResults) >= 1;
+    final ok =
+        starsEarned(kind: MasteryKind.recognition, results: allResults) >= 1;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('本关结束：答对 ${allResults.where((r) => r).length} / ${allResults.length}'),
+        Text(
+          '本关结束：答对 ${allResults.where((r) => r).length} / ${allResults.length}',
+        ),
         const SizedBox(height: 8),
-        Text(ok
-            ? '1★ 规则已满足（草稿，待数据平台发布）。'
-            : '未满足 1★ 规则（需正确率 ≥80% 且不少于 5 题）。'),
+        Text(ok ? '1★ 规则已满足（草稿，待数据平台发布）。' : '未满足 1★ 规则（需正确率 ≥80% 且不少于 5 题）。'),
         const SizedBox(height: 8),
-        Text(settlementText(kind: MasteryKind.recognition, results: _rulerResults)),
+        Text(
+          settlementText(kind: MasteryKind.recognition, results: _rulerResults),
+        ),
         const SizedBox(height: 8),
-        Text('掌握度（本地判定，不含 eventId）：$_knowledgePointIdRuler · ${ok ? 1 : 0}★ · ${allResults.where((r) => r).length}/${allResults.length}'),
+        Text(
+          '掌握度（本地判定，不含 eventId）：$_knowledgePointIdRuler · ${ok ? 1 : 0}★ · ${allResults.where((r) => r).length}/${allResults.length}',
+        ),
         const SizedBox(height: 16),
         if (Navigator.canPop(context))
           FilledButton(
@@ -205,7 +223,9 @@ class _RulerPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final bg = Paint()..color = const Color(0xFFF5F5F5);
     canvas.drawRect(Offset.zero & size, bg);
-    final line = Paint()..color = Colors.black87..strokeWidth = 1;
+    final line = Paint()
+      ..color = Colors.black87
+      ..strokeWidth = 1;
     final pxPerCm = size.width / 10;
     for (int i = 0; i <= 100; i++) {
       final x = i * pxPerCm / 10;
@@ -214,12 +234,17 @@ class _RulerPainter extends CustomPainter {
     }
     for (int cm = 0; cm <= 10; cm++) {
       final tp = TextPainter(
-        text: TextSpan(text: '$cm', style: const TextStyle(color: Colors.black87, fontSize: 12)),
+        text: TextSpan(
+          text: '$cm',
+          style: const TextStyle(color: Colors.black87, fontSize: 12),
+        ),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, Offset(cm * pxPerCm - tp.width / 2, 32));
     }
-    final mark = Paint()..color = Colors.indigo..strokeWidth = 3;
+    final mark = Paint()
+      ..color = Colors.indigo
+      ..strokeWidth = 3;
     if (startCm != null) {
       final x = startCm! * pxPerCm;
       canvas.drawLine(Offset(x, 0), Offset(x, size.height), mark);

@@ -2,7 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/p4_frame_questions.dart';
+
+import 'support/ch01_fixture.dart';
 
 // 校验 docs/examples/ch01-p4-example.json 符合 S-13 契约 v1 的必填字段，
 // 且内容与现有 P4 第 1 题一致（PH-110-a 映射示例）。
@@ -13,9 +14,22 @@ void main() {
 
   test('必填字段齐全', () {
     for (final key in [
-      'id', 'subject', 'stage', 'grade', 'volume', 'unit', 'knowledgePoints',
-      'itemType', 'difficulty', 'stem', 'options', 'answer', 'explanation',
-      'source', 'version', 'status',
+      'id',
+      'subject',
+      'stage',
+      'grade',
+      'volume',
+      'unit',
+      'knowledgePoints',
+      'itemType',
+      'difficulty',
+      'stem',
+      'options',
+      'answer',
+      'explanation',
+      'source',
+      'version',
+      'status',
     ]) {
       expect(example.containsKey(key), isTrue, reason: '缺少 $key');
     }
@@ -34,7 +48,8 @@ void main() {
       expect(RegExp(r'^physics\.g8\.v1\.u01\.k\d{3}$').hasMatch(kp), isTrue);
     }
     expect(
-      RegExp(r'^physics\.g8\.v1\.u01\.i\d{3}$').hasMatch(example['id'] as String),
+      RegExp(r'^physics\.g8\.v1\.u01\.i\d{3}$')
+          .hasMatch(example['id'] as String),
       isTrue,
     );
   });
