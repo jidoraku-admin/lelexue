@@ -62,7 +62,7 @@
       "label": "规划-英语",
       "issue": 923,
       "branch_prefix": "docs/planning-english-g3a-",
-      "enabled": true,
+      "enabled": false,
       "parallel": false,
       "track": "plan"
     },
