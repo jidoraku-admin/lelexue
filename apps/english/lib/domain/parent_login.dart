@@ -1,0 +1,105 @@
+import 'student_identity.dart';
+
+/// 家长登录接入（WBS 17.1，英语-87，#889）。
+///
+/// 依据：identity.md §9.1 凭证规则、§9.7 `POST /login` 契约。
+/// 英语只做客户端：校验输入、调用传输层、把结果映射成错误码与 UserId。
+/// 不保存口令；失败信息不区分「账号不存在」与「口令错误」。
+
+/// 登录失败原因，对应 identity.md §9.7 错误码。
+enum LoginError { invalidCredentials, locked, badRequest, network }
+
+/// 登录成功结果：只带 userId 与角色。
+class LoginSuccess {
+  const LoginSuccess({required this.userId, required this.kind});
+  final String userId;
+  final String kind; // PARENT 或 STUDENT
+}
+
+/// 传输层响应（HTTP 状态码 + 响应体里的 error 字段）。
+class LoginResponse {
+  const LoginResponse({
+    required this.status,
+    this.userId,
+    this.kind,
+    this.error,
+  });
+  final int status;
+  final String? userId;
+  final String? kind;
+  final String? error;
+}
+
+/// 传输层：真实实现 POST /login，测试用假实现。网络异常抛出任意异常。
+typedef LoginTransport =
+    Future<LoginResponse> Function(String loginName, String password);
+
+/// 登录结果：成功或失败二选一。
+class LoginOutcome {
+  const LoginOutcome.success(LoginSuccess this.success) : error = null;
+  const LoginOutcome.failure(LoginError this.error) : success = null;
+  final LoginSuccess? success;
+  final LoginError? error;
+  bool get ok => success != null;
+}
+
+/// 家长账号：6–20 位小写字母与数字，至少含一个字母（§9.1）。
+final RegExp _parentName = RegExp(r'^[a-z0-9]{6,20}$');
+
+/// 小写规范化，与服务端 normalise 一致。
+String normaliseLoginName(String raw) => raw.trim().toLowerCase();
+
+bool isParentLoginName(String raw) {
+  final n = normaliseLoginName(raw);
+  return _parentName.hasMatch(n) && RegExp('[a-z]').hasMatch(n);
+}
+
+/// 口令：8–32 位，且不得与账号相同（§9.1）。
+bool isParentPassword(String password, String loginName) =>
+    password.length >= 8 &&
+    password.length <= 32 &&
+    password != normaliseLoginName(loginName);
+
+/// 家长登录控制器：同时作为 [StudentIdentity] 的来源，英语其余代码只读 userId。
+class ParentLoginController implements StudentIdentity {
+  ParentLoginController(this._transport);
+
+  final LoginTransport _transport;
+  String? _userId;
+
+  @override
+  String? get userId => _userId;
+
+  bool get signedIn => _userId != null;
+
+  Future<LoginOutcome> login(String loginName, String password) async {
+    // 本地格式不对就不发请求，也不暗示账号是否存在。
+    if (!isParentLoginName(loginName) ||
+        !isParentPassword(password, loginName)) {
+      return const LoginOutcome.failure(LoginError.invalidCredentials);
+    }
+    final LoginResponse r;
+    try {
+      r = await _transport(normaliseLoginName(loginName), password);
+    } catch (_) {
+      return const LoginOutcome.failure(LoginError.network);
+    }
+    if (r.status == 200 && r.userId != null && r.kind == 'PARENT') {
+      _userId = r.userId;
+      return LoginOutcome.success(
+        LoginSuccess(userId: r.userId!, kind: r.kind!),
+      );
+    }
+    // 角色不符（学生账号走了家长入口）按凭证无效处理，不暴露账号类型。
+    if (r.status == 200) {
+      return const LoginOutcome.failure(LoginError.invalidCredentials);
+    }
+    return LoginOutcome.failure(switch (r.error) {
+      'locked' => LoginError.locked,
+      'bad_request' => LoginError.badRequest,
+      _ => LoginError.invalidCredentials,
+    });
+  }
+
+  void logout() => _userId = null;
+}
