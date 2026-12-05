@@ -25,6 +25,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/
+    - assets/data/question_bank/
     - assets/audio/
     - assets/audio/audio_index.json
     - assets/art/
