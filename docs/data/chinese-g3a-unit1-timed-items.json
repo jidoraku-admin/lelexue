@@ -1,0 +1,56 @@
+{
+  "_meta": {
+    "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
+    "subject": "chinese",
+    "unit": "第 1 单元（人教版三年级上册）限时选择，CH-11-b4",
+    "source": "由 chinese-unit1.json 的 stepC_falling 三个目标字各生成 1 题，干扰字取自同一数据的 distractors；偏旁已由 CH-11-a2 逐字核对",
+    "note": "原创题目，不含课文原文（0003）；status=draft，发布需真人审核记录（question-model §4）；限时由玩法层控制，不入契约；知识点 k031–k033；每题恰有一个选项带题干偏旁"
+  },
+  "items": [
+    {
+      "id": "chinese.g3a.u01.i301",
+      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["chinese.g3.v1.u01.k031"],
+      "itemType": "chinese.timed_choice",
+      "difficulty": 2,
+      "stem": { "text": "选出偏旁为「扌」的字" },
+      "options": [{ "text": "呼" }, { "text": "招" }, { "text": "读" }, { "text": "热" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "params": { "lesson": 1, "radical": "扌", "hint": "先看每个字的左边，找出带「扌」的字。" },
+      "explanation": { "text": "「招」的偏旁是「扌」，其他字的偏旁不同。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i302",
+      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["chinese.g3.v1.u01.k032"],
+      "itemType": "chinese.timed_choice",
+      "difficulty": 2,
+      "stem": { "text": "选出偏旁为「扌」的字" },
+      "options": [{ "text": "扬" }, { "text": "湿" }, { "text": "呼" }, { "text": "读" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "params": { "lesson": 1, "radical": "扌", "hint": "先看每个字的左边，找出带「扌」的字。" },
+      "explanation": { "text": "「扬」的偏旁是「扌」，其他字的偏旁不同。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i303",
+      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["chinese.g3.v1.u01.k033"],
+      "itemType": "chinese.timed_choice",
+      "difficulty": 2,
+      "stem": { "text": "选出偏旁为「扌」的字" },
+      "options": [{ "text": "热" }, { "text": "湿" }, { "text": "读" }, { "text": "挨" }],
+      "answer": { "kind": "choice", "index": 3 },
+      "params": { "lesson": 3, "radical": "扌", "hint": "先看每个字的左边，找出带「扌」的字。" },
+      "explanation": { "text": "「挨」的偏旁是「扌」，其他字的偏旁不同。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 3 课生字（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
