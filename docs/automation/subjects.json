@@ -6,49 +6,56 @@
       "label": "共通",
       "issue": 23,
       "branch_prefix": "feat/shared-",
-      "enabled": true
+      "enabled": true,
+      "parallel": true
     },
     {
       "key": "data-platform",
       "label": "数据平台",
       "issue": 92,
       "branch_prefix": "feat/data-",
-      "enabled": true
+      "enabled": true,
+      "parallel": false
     },
     {
       "key": "english",
       "label": "英语",
       "issue": 2,
       "branch_prefix": "feat/english-",
-      "enabled": true
+      "enabled": true,
+      "parallel": false
     },
     {
       "key": "math",
       "label": "数学",
       "issue": 3,
       "branch_prefix": "feat/math-",
-      "enabled": true
+      "enabled": true,
+      "parallel": false
     },
     {
       "key": "chinese",
       "label": "语文",
       "issue": 4,
       "branch_prefix": "feat/chinese-",
-      "enabled": true
+      "enabled": true,
+      "parallel": false
     },
     {
       "key": "physics",
       "label": "物理",
       "issue": 5,
       "branch_prefix": "feat/physics-",
-      "enabled": true
+      "enabled": true,
+      "parallel": false
     },
     {
       "key": "chemistry",
       "label": "化学",
       "issue": 6,
       "branch_prefix": "feat/chemistry-",
-      "enabled": true
+      "enabled": true,
+      "parallel": false
     }
   ]
 }

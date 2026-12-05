@@ -1,7 +1,7 @@
 name: 科目事件循环
 
 # 事件驱动，不使用定时任务。各科按 docs/automation/subjects.json 陆续开通。
-# 工作模式两槽并行（#710）：resolve 声明 slots 输出；并发组按科目+槽；
+# 工作模式并行（#710）：仅 subjects.json 中 parallel 为 true 的科目两槽并行；其余单槽。resolve 声明 slots 输出；并发组按科目+槽；
 #   守门的 resume_later 与自派发都带 slot；空转计数按槽（loop-idle-slot-N）。
 # 两种模式：
 #   work   ：PR 合并 → 唤起该科对话，推进一步，开新 PR。
@@ -99,8 +99,9 @@ jobs:
             echo "issue=$(echo "$ROW" | jq -r .issue)"
             echo "ref=$REF"
             # 并行槽：工作模式默认两槽；自派发与守门续跑只跑本槽（INPUT_SLOT）；审核与其他模式只跑一槽
+            PAR=$(echo "$ROW" | jq -r '.parallel // false')
             if [ "$MODE" = "work" ] && [ -n "${INPUT_SLOT:-}" ]; then echo 'slots=["'"$INPUT_SLOT"'"]'
-            elif [ "$MODE" = "work" ]; then echo 'slots=["1","2"]'
+            elif [ "$MODE" = "work" ] && [ "$PAR" = "true" ]; then echo 'slots=["1","2"]'
             else echo 'slots=["1"]'; fi
           } >> "$GITHUB_OUTPUT"
 
