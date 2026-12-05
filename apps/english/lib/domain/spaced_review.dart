@@ -162,4 +162,11 @@ class WrongBook {
   }
 
   bool contains(String questionId) => questionIds.contains(questionId);
+
+  /// 持久化：保持加入顺序。
+  Map<String, dynamic> toJson() => {'questionIds': questionIds.toList()};
+
+  factory WrongBook.fromJson(Map<String, dynamic> json) => WrongBook({
+        for (final e in (json['questionIds'] as List? ?? const [])) e as String,
+      });
 }
