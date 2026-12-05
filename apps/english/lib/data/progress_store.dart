@@ -53,6 +53,20 @@ class ProgressStore {
     return prefs.getBool(dirtyKey) ?? false;
   }
 
+  /// 当前主数据原文（同步时用来确认上传期间没有新的保存）。
+  Future<String?> rawSnapshot() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(key);
+  }
+
+  /// 仅当主数据仍等于 [raw] 时清除待同步标记；上传期间有新保存则保留标记。
+  Future<bool> markSyncedIfUnchanged(String? raw) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getString(key) != raw) return false;
+    await prefs.remove(dirtyKey);
+    return true;
+  }
+
   /// 同步成功后清除待同步标记（由 16.2 调用）。
   Future<void> markSynced() async {
     final prefs = await SharedPreferences.getInstance();
