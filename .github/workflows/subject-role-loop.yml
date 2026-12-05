@@ -133,7 +133,20 @@ jobs:
           ISSUE: ${{ needs.resolve.outputs.issue }}
         run: |
           set -euo pipefail
-          LABELS=$(gh issue view "$ISSUE" --json labels --jq '.labels[].name')
+          # 读取标签失败（接口偶发 5xx）：等待 5 分钟后自派发同一科目，不让链条断掉
+          resume_later() {
+            sleep 300
+            gh api -X POST repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/dispatches \
+              -f ref=main -f "inputs[subject]=${{ needs.resolve.outputs.subject }}" > /dev/null || true
+            echo "接口错误，已等待后重新派发本科目。"
+            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
+          }
+          LABELS=""
+          for TRY in 1 2 3; do
+            if LABELS=$(gh issue view "$ISSUE" --json labels --jq '.labels[].name'); then break; fi
+            LABELS=""; sleep $((TRY * 20))
+          done
+          [ -n "$LABELS" ] || resume_later
           if ! echo "$LABELS" | grep -qx 'lanes-approved'; then
             echo "#$ISSUE 没有 lanes-approved 标签，尚未启动，退出。"
             echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
@@ -153,10 +166,7 @@ jobs:
             if TOTAL=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/runs?created=%3E%3D${TODAY}&per_page=1" --jq '.total_count'); then break; fi
             TOTAL=""; sleep $((TRY * 15))
           done
-          if [ -z "$TOTAL" ]; then
-            echo "运行统计失败（接口错误，已重试三次），保守停止本轮。"
-            echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
-          fi
+          [ -n "$TOTAL" ] || resume_later
           COUNT=$TOTAL
           if [ "$COUNT" -ge "$DAILY_LIMIT" ]; then
             echo "今日运行已达上限（$DAILY_LIMIT），明天再继续。"
@@ -269,7 +279,7 @@ jobs:
             NEXT=$((IDLE+1))
           fi
           STOP=false
-          if [ "$NEW_PR" -eq 0 ] && [ "$NEXT" -ge 3 ]; then STOP=true; fi
+          if [ "$NEW_PR" -eq 0 ] && [ "$NEXT" -ge 12 ]; then STOP=true; fi
           # 停止时把计数清零，人工移除 needs-decision 后可重新开始
           MARK=$NEXT
           if [ "$STOP" = true ]; then MARK=0; fi
@@ -288,13 +298,16 @@ jobs:
           if [ "$STOP" = true ]; then
             gh api -X POST "repos/$R/issues/$ISSUE/labels" -f "labels[]=needs-decision" > /dev/null
             gh api -X POST "repos/$R/issues/$ISSUE/comments" \
-              -f body="【事件循环｜${SUBJECT}｜#${ISSUE}】连续 3 轮没有新 PR，已停止，加 needs-decision 等待总监决定。" > /dev/null
+              -f body="【事件循环｜${SUBJECT}｜#${ISSUE}】连续 12 轮（约 3 小时）没有新 PR，已停止，加 needs-decision 等待总监决定。" > /dev/null
             echo "连续 3 轮无新 PR，已停止。"
             exit 0
           fi
+          # 空转退避：每空转一轮多等 5 分钟，最长 20 分钟，给审核与合并留时间
+          WAIT=$((NEXT * 300)); [ "$WAIT" -gt 1200 ] && WAIT=1200
+          sleep "$WAIT"
           gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
             -f ref=main -f "inputs[subject]=$SUBJECT"
-          echo "本轮无新 PR（连续 $NEXT 轮），已派发下一轮。"
+          echo "本轮无新 PR（连续 $NEXT 轮），等待 ${WAIT}s 后已派发下一轮。"
 
       - name: 审核模式：总监审核本 PR
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
