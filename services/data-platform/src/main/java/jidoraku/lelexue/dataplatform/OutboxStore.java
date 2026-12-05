@@ -40,7 +40,7 @@ public interface OutboxStore {
         return true;
     }
 
-    /** 按保留期清理：已发布事件保留 7 天，死信保留 30 天。 */
+    /** 按保留期清理：保留期由 RetentionPolicy 配置，默认已发布 7 天、死信 30 天（0037）。 */
     void purge(Instant now);
 
     List<OutboxRecord> deadLetters();

@@ -10,8 +10,18 @@ import java.util.Map;
 
 public final class InMemoryOutboxStore implements OutboxStore {
 
-    static final Duration SENT_RETENTION = Duration.ofDays(7);
-    static final Duration DEAD_RETENTION = Duration.ofDays(30);
+    static final Duration SENT_RETENTION = RetentionPolicy.DEFAULT.sent();
+    static final Duration DEAD_RETENTION = RetentionPolicy.DEFAULT.dead();
+
+    private final RetentionPolicy retention;
+
+    public InMemoryOutboxStore() {
+        this(RetentionPolicy.DEFAULT);
+    }
+
+    public InMemoryOutboxStore(RetentionPolicy retention) {
+        this.retention = retention;
+    }
 
     private final Map<String, OutboxRecord> records = new LinkedHashMap<>();
     private final Map<String, String> leaseOwner = new HashMap<>();
@@ -92,8 +102,8 @@ public final class InMemoryOutboxStore implements OutboxStore {
     @Override
     public synchronized void purge(Instant now) {
         records.values().removeIf(r ->
-                (r.status() == OutboxRecord.Status.SENT && r.updatedAt().isBefore(now.minus(SENT_RETENTION)))
-                        || (r.status() == OutboxRecord.Status.DEAD && r.updatedAt().isBefore(now.minus(DEAD_RETENTION))));
+                (r.status() == OutboxRecord.Status.SENT && r.updatedAt().isBefore(now.minus(retention.sent())))
+                        || (r.status() == OutboxRecord.Status.DEAD && r.updatedAt().isBefore(now.minus(retention.dead()))));
     }
 
     @Override
