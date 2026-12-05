@@ -1,15 +1,24 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/core/user_id.dart';
 
+import 'auth.dart';
 import 'identity.dart';
+import 'login_widgets.dart';
 import 'registry.dart';
 
+/// 身份服务地址，构建时用 `--dart-define=IDENTITY_BASE_URL=...` 覆盖。
+const _identityBaseUrl =
+    String.fromEnvironment('IDENTITY_BASE_URL', defaultValue: '/api/identity');
+
 void main() {
-  runApp(const HubApp());
+  runApp(HubApp(
+    auth: AuthController(HttpAuthClient(baseUrl: _identityBaseUrl)),
+  ));
 }
 
 class HubApp extends StatelessWidget {
-  const HubApp({super.key});
+  const HubApp({super.key, required this.auth});
+
+  final AuthController auth;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +31,7 @@ class HubApp extends StatelessWidget {
         if (name == '/') {
           return MaterialPageRoute(
             settings: settings,
-            builder: (_) => const HubHomePage(),
+            builder: (_) => HubHomePage(auth: auth),
           );
         }
         final match = RegExp(r'^/subjects/([a-z]+)$').firstMatch(name);
@@ -31,7 +40,8 @@ class HubApp extends StatelessWidget {
           if (module != null) {
             return MaterialPageRoute(
               settings: settings,
-              builder: (_) => SubjectEntryPage(module: module),
+              builder: (_) =>
+                  SubjectEntryPage(module: module, auth: auth),
             );
           }
         }
@@ -46,30 +56,17 @@ class HubApp extends StatelessWidget {
 
 /// 入口页：登录状态条 + 五张学科卡片（契约第 1 节）。
 class HubHomePage extends StatelessWidget {
-  const HubHomePage({super.key});
+  const HubHomePage({super.key, required this.auth});
+
+  final AuthController auth;
 
   @override
   Widget build(BuildContext context) {
-    final UserId? userId = currentDevUserId();
     return Scaffold(
       appBar: AppBar(title: const Text('乐乐学')),
       body: Column(
         children: [
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(12),
-            color: Theme.of(context).colorScheme.surfaceContainerHighest,
-            child: Row(
-              children: [
-                Icon(
-                  userId == null ? Icons.person_outline : Icons.verified_user,
-                  size: 18,
-                ),
-                const SizedBox(width: 8),
-                Text(userId == null ? '未登录' : '已登录（开发测试账号）'),
-              ],
-            ),
-          ),
+          LoginStatusBar(auth: auth),
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -147,15 +144,16 @@ class _SubjectCard extends StatelessWidget {
 
 /// 学科入口页。未接入的学科显示占位；返回按钮回到入口页（契约第 1 节）。
 class SubjectEntryPage extends StatelessWidget {
-  const SubjectEntryPage({super.key, required this.module});
+  const SubjectEntryPage({super.key, required this.module, required this.auth});
 
   final SubjectModule module;
+  final AuthController auth;
 
   @override
   Widget build(BuildContext context) {
     final hasEntry = module.hasEntry;
     if (hasEntry) {
-      final userId = currentDevUserId();
+      final userId = auth.userId ?? currentDevUserId();
       if (userId != null) {
         // stage 暂传 null（学科用起步学段）；读取学生 stage 见 S-19-b。
         final page = module.build(
