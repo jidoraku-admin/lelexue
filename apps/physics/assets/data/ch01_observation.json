@@ -1,0 +1,37 @@
+{
+  "id": "ch01-observation",
+  "type": "observation",
+  "source": "人教版八年级上册第一章第 4 节（平均速度 v = s / t，概括，不入库原文）。观测参数为原创，正确答案不写在数据里，由各档位 s ÷ t 推出。设计依据：docs/product/physics.md 第 6.4.1 节（PH-111-a/c）。上线前须教研抽查。",
+  "scenarios": [
+    {
+      "id": "ch01-obs-slope",
+      "prompt": "灯灯：同一辆小车从斜面顶端滑到底端，路程都是 0.90 m。把斜面调得更陡，小车的平均速度会怎样变化？先做预测，再调节档位来对照。",
+      "conditionLabel": "斜面坡度",
+      "trials": [
+        { "level": 1, "distanceM": 0.9, "timeS": 3.0 },
+        { "level": 2, "distanceM": 0.9, "timeS": 2.0 },
+        { "level": 3, "distanceM": 0.9, "timeS": 1.5 }
+      ]
+    },
+    {
+      "id": "ch01-obs-rough",
+      "prompt": "灯灯：斜面坡度不变，小车滑过的路程都是 1.20 m。把斜面铺得更粗糙，小车的平均速度会怎样变化？先做预测，再调节档位来对照。",
+      "conditionLabel": "斜面粗糙程度",
+      "trials": [
+        { "level": 1, "distanceM": 1.2, "timeS": 2.0 },
+        { "level": 2, "distanceM": 1.2, "timeS": 2.5 },
+        { "level": 3, "distanceM": 1.2, "timeS": 3.0 }
+      ]
+    },
+    {
+      "id": "ch01-obs-uniform",
+      "prompt": "灯灯：小车在水平桌面上匀速直线运动。把测量的路程取得更长，小车的平均速度会怎样变化？先做预测，再调节档位来对照。",
+      "conditionLabel": "测量路程",
+      "trials": [
+        { "level": 1, "distanceM": 1.0, "timeS": 2.0 },
+        { "level": 2, "distanceM": 2.0, "timeS": 4.0 },
+        { "level": 3, "distanceM": 3.0, "timeS": 6.0 }
+      ]
+    }
+  ]
+}
