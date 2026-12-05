@@ -11,3 +11,5 @@ spring:
 
 identity:
   max-students-per-parent: 3
+  # 学生登录上线开关，默认关闭（0028 第 2 条，2027-01-02 开放，上线前 S-28 法务复核）
+  student-login-enabled: ${IDENTITY_STUDENT_LOGIN_ENABLED:false}

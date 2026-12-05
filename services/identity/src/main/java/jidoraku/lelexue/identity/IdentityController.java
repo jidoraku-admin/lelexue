@@ -28,10 +28,15 @@ public class IdentityController {
 
     private final IdentityService service;
     private final SessionService sessions;
+    /** 学生登录上线开关（S-17-d，0028 第 2 条：2027-01-02 开放；上线前须 S-28 法务复核）。生产默认关闭。 */
+    private final boolean studentLoginEnabled;
 
-    public IdentityController(IdentityService service, SessionService sessions) {
+    public IdentityController(IdentityService service, SessionService sessions,
+                              @org.springframework.beans.factory.annotation.Value("${identity.student-login-enabled:false}")
+                              boolean studentLoginEnabled) {
         this.service = service;
         this.sessions = sessions;
+        this.studentLoginEnabled = studentLoginEnabled;
     }
 
     @PostMapping("/parents")
@@ -110,11 +115,15 @@ public class IdentityController {
 
     /** 账号加口令登录。成功返回 UserId 与账号类型；同时签发会话令牌（S-31-a）。 */
     @PostMapping("/login")
-    public LoginResponse login(@RequestBody LoginRequest body, jakarta.servlet.http.HttpServletRequest request) {
+    public ResponseEntity<?> login(@RequestBody LoginRequest body, jakarta.servlet.http.HttpServletRequest request) {
+        if (!studentLoginEnabled && "student".equalsIgnoreCase(body.type())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "student_login_closed"));
+        }
         IdentityService.LoginResult result = service.login(
                 body.loginName(), body.password(), body.type(), request.getRemoteAddr());
         SessionService.Session session = sessions.issue(result.userId(), result.kind());
-        return new LoginResponse(result.userId(), result.kind().name(), session.token(), session.expiresAt().toString());
+        return ResponseEntity.ok(new LoginResponse(result.userId(), result.kind().name(), session.token(),
+                session.expiresAt().toString()));
     }
 
     /** 刷新会话：旧令牌作废，返回新令牌（S-31-a）。 */
