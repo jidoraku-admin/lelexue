@@ -1,0 +1,29 @@
+{
+  "version": "1",
+  "unit": "english.g3.v1.u1",
+  "source": "docs/product/english-u1-storyboard.md",
+  "wbs": "EN-T-028",
+  "defaults": { "rate": 0.8, "repeat_core_sentence": 2, "gap_ms": 900, "format": "mp3", "sample_rate": 44100, "lufs": -16 },
+  "lines": [
+    { "shot": "1-3", "speaker": "xiaoli", "text": "Hello!", "slot_s": 8, "core": true },
+    { "shot": "1-4", "speaker": "xiaoli", "text": "Say hello to the door.", "slot_s": 10, "core": false },
+    { "shot": "1-5", "speaker": "xiaoli", "text": "Hello! Hi!", "slot_s": 12, "core": true },
+    { "shot": "2-1", "speaker": "ayuan", "text": "Hi!", "slot_s": 6, "core": true },
+    { "shot": "2-2", "speaker": "ayuan", "text": "What's your name?", "slot_s": 10, "core": true },
+    { "shot": "2-3", "speaker": "xiaoli", "text": "I'm Xiaoli.", "slot_s": 10, "core": true },
+    { "shot": "2-4", "speaker": "ayuan", "text": "What's your name?", "slot_s": 10, "core": true },
+    { "shot": "2-5", "speaker": "player", "text": "I'm {name}.", "slot_s": 8, "core": true, "dynamic_player_name": true, "note": "玩家名由播放器替换，不预生成音频；只显示字幕" },
+    { "shot": "3-2", "speaker": "tuantuan", "text": "Hi, Xiaoli! I'm Tuantuan.", "slot_s": 12, "core": true },
+    { "shot": "3-3", "speaker": "xiaoli", "text": "Hi, Tuantuan!", "slot_s": 8, "core": true },
+    { "shot": "3-4", "speaker": "ayuan", "text": "Hi, Tuantuan! I'm Ayuan.", "slot_s": 12, "core": true },
+    { "shot": "3-5", "speaker": "tuantuan", "text": "Hi, {name}!", "slot_s": 6, "core": true, "dynamic_player_name": true, "note": "玩家名由播放器替换，不预生成音频；只显示字幕" },
+    { "shot": "4-1", "speaker": "xiaoli", "text": "Good morning!", "slot_s": 10, "core": true },
+    { "shot": "4-2", "speaker": "ayuan", "text": "Good afternoon!", "slot_s": 10, "core": true },
+    { "shot": "4-3", "speaker": "tuantuan", "text": "Good evening!", "slot_s": 10, "core": true },
+    { "shot": "4-4", "speaker": "xiaoli", "text": "Good night!", "slot_s": 10, "core": true },
+    { "shot": "4-5", "speaker": "ayuan", "text": "Good morning, good afternoon, good evening, good night.", "slot_s": 14, "core": true },
+    { "shot": "5-2", "speaker": "all", "text": "Hello! Hi!", "slot_s": 10, "core": true },
+    { "shot": "5-3", "speaker": "tuantuan", "text": "Good evening!", "slot_s": 8, "core": true },
+    { "shot": "5-4", "speaker": "all", "text": "Goodbye! Bye!", "slot_s": 12, "core": true }
+  ]
+}
