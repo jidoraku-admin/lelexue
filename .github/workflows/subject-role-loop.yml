@@ -9,7 +9,7 @@ name: 科目事件循环
 # 总开关：仓库变量 SHARED_LOOP_ENABLED = "true"，且仓库 Secrets 中有 ANTHROPIC_API_KEY。
 # 科目开关：subjects.json 中该科 enabled = true。
 # 启动开关：该科 issue 带 lanes-approved 标签。
-# 安全上限：每天最多 1000 次运行（本 workflow 合计，DAILY_LIMIT，总监 2026-12-05 定）。
+# 安全上限：每天最多 1200 次运行（本 workflow 合计，DAILY_LIMIT，总监 2026-12-05 定）。
 # 大事由总监决定并记入 docs/decisions/，不阻塞；法务复核仍是上线前条件。
 
 on:
@@ -37,7 +37,7 @@ permissions:
   id-token: write
 
 env:
-  DAILY_LIMIT: "1000"
+  DAILY_LIMIT: "1200"
   MODEL: "claude-sonnet-5-5"
 
 jobs:
