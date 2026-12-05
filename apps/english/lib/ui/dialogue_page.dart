@@ -1,0 +1,91 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../domain/dialogue_question.dart';
+import '../domain/judge_complete_dialogue.dart';
+import '../domain/judge_listen_choose.dart' show JudgeVerdict;
+import 'dialogue_card.dart';
+
+/// 补全对话页面（WBS 9.5，英语-39）：把题目数据、界面组件与判题连起来。
+class DialoguePage extends StatefulWidget {
+  const DialoguePage({super.key, required this.questions, this.onFinished});
+
+  final List<DialogueQuestion> questions;
+
+  /// 答完全部题目后回调，参数为得分与题数。
+  final void Function(int score, int total)? onFinished;
+
+  @override
+  State<DialoguePage> createState() => _DialoguePageState();
+}
+
+class _DialoguePageState extends State<DialoguePage> {
+  int _current = 0;
+  int _score = 0;
+  JudgeVerdict? _verdict;
+
+  void _choose(int index) {
+    final q = widget.questions[_current];
+    final j = judgeCompleteDialogue(
+      answerIndex: q.answerIndex,
+      chosen: index,
+      optionCount: q.options.length,
+      level: q.level,
+    );
+    setState(() {
+      _verdict = j.verdict;
+      _score += j.score;
+    });
+  }
+
+  void _next() {
+    if (_current + 1 >= widget.questions.length) {
+      widget.onFinished?.call(_score, widget.questions.length);
+      setState(() => _current = widget.questions.length);
+      return;
+    }
+    setState(() {
+      _current++;
+      _verdict = null;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.questions.isEmpty) {
+      return const Center(child: Text('暂无补全对话题'));
+    }
+    if (_current >= widget.questions.length) {
+      return Center(
+        key: const Key('dlp-done'),
+        child: Text('完成！得分 $_score / ${widget.questions.length}'),
+      );
+    }
+    final q = widget.questions[_current];
+    return Column(
+      children: [
+        Text(
+          '第 ${_current + 1} / ${widget.questions.length} 题',
+          key: const Key('dlp-progress'),
+        ),
+        DialogueCard(
+          key: ValueKey(q.id),
+          lineBefore: q.lineBefore,
+          lineAfter: q.lineAfter,
+          options: q.options,
+          onChoose: _choose,
+        ),
+        if (_verdict != null) ...[
+          Text(
+            _verdict == JudgeVerdict.correct ? '答对了！' : '再想想：${q.explanation}',
+            key: const Key('dlp-feedback'),
+          ),
+          ElevatedButton(
+            key: const Key('dlp-next'),
+            onPressed: _next,
+            child: const Text('下一题'),
+          ),
+        ],
+      ],
+    );
+  }
+}
