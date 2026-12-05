@@ -1,0 +1,51 @@
+import 'dart:convert';
+
+/// 选择题（WBS 9.5，英语-38）：从题库 JSON 解析出的题目。
+class ChooseQuestion {
+  const ChooseQuestion({
+    required this.id,
+    required this.stem,
+    required this.options,
+    required this.answerIndex,
+    required this.explanation,
+  });
+
+  final String id;
+  final String stem;
+  final List<String> options;
+  final int answerIndex;
+  final String explanation;
+}
+
+/// 解析 assets/data/question_bank/unitN_choose.json。
+/// 结构不合格（缺题干、选项不是文字、答案类型不对）的题目直接跳过。
+List<ChooseQuestion> parseChooseBank(String source) {
+  final root = jsonDecode(source) as Map<String, dynamic>;
+  final result = <ChooseQuestion>[];
+  for (final raw in (root['questions'] as List? ?? const [])) {
+    if (raw is! Map<String, dynamic>) continue;
+    if (raw['itemType'] != 'choose') continue;
+    final stem = raw['stem'];
+    final answer = raw['answer'];
+    final options = raw['options'];
+    if (stem is! Map || answer is! Map || options is! List) continue;
+    final text = stem['text'];
+    final index = answer['index'];
+    if (text is! String || text.isEmpty || index is! int) continue;
+    final texts = [
+      for (final o in options)
+        if (o is Map && o['text'] is String) o['text'] as String,
+    ];
+    if (texts.length != options.length) continue;
+    result.add(
+      ChooseQuestion(
+        id: raw['id'] as String,
+        stem: text,
+        options: texts,
+        answerIndex: index,
+        explanation: ((raw['explanation'] as Map?)?['text'] as String?) ?? '',
+      ),
+    );
+  }
+  return result;
+}

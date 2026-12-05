@@ -1,0 +1,89 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../domain/choose_question.dart';
+import '../domain/judge_choose.dart';
+import '../domain/judge_listen_choose.dart' show JudgeVerdict;
+import 'choose_card.dart';
+
+/// 选择页面（WBS 9.5，英语-38）：把题目数据、界面组件与判题连起来。
+class ChoosePage extends StatefulWidget {
+  const ChoosePage({super.key, required this.questions, this.onFinished});
+
+  final List<ChooseQuestion> questions;
+
+  /// 答完全部题目后回调，参数为得分与题数。
+  final void Function(int score, int total)? onFinished;
+
+  @override
+  State<ChoosePage> createState() => _ChoosePageState();
+}
+
+class _ChoosePageState extends State<ChoosePage> {
+  int _current = 0;
+  int _score = 0;
+  JudgeVerdict? _verdict;
+
+  void _choose(int index) {
+    final q = widget.questions[_current];
+    final j = judgeChoose(
+      answerIndex: q.answerIndex,
+      chosen: index,
+      optionCount: q.options.length,
+    );
+    setState(() {
+      _verdict = j.verdict;
+      _score += j.score;
+    });
+  }
+
+  void _next() {
+    if (_current + 1 >= widget.questions.length) {
+      widget.onFinished?.call(_score, widget.questions.length);
+      setState(() => _current = widget.questions.length);
+      return;
+    }
+    setState(() {
+      _current++;
+      _verdict = null;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.questions.isEmpty) {
+      return const Center(child: Text('暂无选择题'));
+    }
+    if (_current >= widget.questions.length) {
+      return Center(
+        key: const Key('chp-done'),
+        child: Text('完成！得分 $_score / ${widget.questions.length}'),
+      );
+    }
+    final q = widget.questions[_current];
+    return Column(
+      children: [
+        Text(
+          '第 ${_current + 1} / ${widget.questions.length} 题',
+          key: const Key('chp-progress'),
+        ),
+        ChooseCard(
+          key: ValueKey(q.id),
+          stemText: q.stem,
+          options: q.options,
+          onChoose: _choose,
+        ),
+        if (_verdict != null) ...[
+          Text(
+            _verdict == JudgeVerdict.correct ? '答对了！' : '再想想：${q.explanation}',
+            key: const Key('chp-feedback'),
+          ),
+          ElevatedButton(
+            key: const Key('chp-next'),
+            onPressed: _next,
+            child: const Text('下一题'),
+          ),
+        ],
+      ],
+    );
+  }
+}
