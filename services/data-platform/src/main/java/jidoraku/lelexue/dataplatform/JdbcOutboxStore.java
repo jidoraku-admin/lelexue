@@ -9,10 +9,11 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import javax.sql.DataSource;
 
-/** 发件箱的 MySQL 实现（表结构见 V1 迁移）。单个轮询进程使用；多实例需另行加锁。 */
+/** 发件箱的 MySQL 实现（表结构见 V1 迁移）。多实例轮询用 claim 租约认领（V4 迁移，见 multi-instance-polling.md）。 */
 public final class JdbcOutboxStore implements OutboxStore {
 
     static final Duration SENT_RETENTION = Duration.ofDays(7);
@@ -69,10 +70,89 @@ public final class JdbcOutboxStore implements OutboxStore {
     public void markSent(String eventId, Instant now) {
         execute("""
                 UPDATE outbox_event SET status = 'SENT', attempts = attempts + 1,
-                  last_error = NULL, updated_at = ? WHERE event_id = ?""", ps -> {
+                  last_error = NULL, updated_at = ?, lease_owner = NULL, lease_until = NULL
+                WHERE event_id = ?""", ps -> {
             ps.setObject(1, utc(now));
             ps.setString(2, eventId);
         });
+    }
+
+    @Override
+    public List<OutboxRecord> claim(String instanceId, int limit, Instant now, Duration lease) {
+        try (Connection c = dataSource.getConnection()) {
+            boolean auto = c.getAutoCommit();
+            c.setAutoCommit(false);
+            try {
+                List<String> ids = new ArrayList<>();
+                try (PreparedStatement ps = c.prepareStatement("""
+                        SELECT event_id FROM outbox_event
+                        WHERE status = 'PENDING' AND (lease_until IS NULL OR lease_until < ?)
+                        ORDER BY created_at, event_id LIMIT ? FOR UPDATE SKIP LOCKED""")) {
+                    ps.setObject(1, utc(now));
+                    ps.setInt(2, limit);
+                    try (ResultSet rs = ps.executeQuery()) {
+                        while (rs.next()) ids.add(rs.getString(1));
+                    }
+                }
+                if (ids.isEmpty()) {
+                    c.commit();
+                    return List.of();
+                }
+                String marks = String.join(",", Collections.nCopies(ids.size(), "?"));
+                try (PreparedStatement ps = c.prepareStatement(
+                        "UPDATE outbox_event SET lease_owner = ?, lease_until = ? WHERE event_id IN (" + marks + ")")) {
+                    ps.setString(1, instanceId);
+                    ps.setObject(2, utc(now.plus(lease)));
+                    for (int i = 0; i < ids.size(); i++) ps.setString(3 + i, ids.get(i));
+                    ps.executeUpdate();
+                }
+                List<OutboxRecord> out = new ArrayList<>();
+                try (PreparedStatement ps = c.prepareStatement(
+                        "SELECT * FROM outbox_event WHERE event_id IN (" + marks + ") ORDER BY created_at, event_id")) {
+                    for (int i = 0; i < ids.size(); i++) ps.setString(1 + i, ids.get(i));
+                    try (ResultSet rs = ps.executeQuery()) {
+                        while (rs.next()) out.add(map(rs));
+                    }
+                }
+                c.commit();
+                return out;
+            } catch (SQLException | RuntimeException ex) {
+                c.rollback();
+                throw ex;
+            } finally {
+                c.setAutoCommit(auto);
+            }
+        } catch (SQLException ex) {
+            throw new IllegalStateException("outbox 认领失败", ex);
+        }
+    }
+
+    @Override
+    public boolean markSent(String eventId, String instanceId, Instant now) {
+        return executeCount("""
+                UPDATE outbox_event SET status = 'SENT', attempts = attempts + 1,
+                  last_error = NULL, updated_at = ?, lease_owner = NULL, lease_until = NULL
+                WHERE event_id = ? AND lease_owner = ?""", ps -> {
+            ps.setObject(1, utc(now));
+            ps.setString(2, eventId);
+            ps.setString(3, instanceId);
+        }) > 0;
+    }
+
+    @Override
+    public boolean markFailed(String eventId, String instanceId, String reason, int maxAttempts, Instant now) {
+        return executeCount("""
+                UPDATE outbox_event
+                SET status = CASE WHEN attempts + 1 >= ? THEN 'DEAD' ELSE 'PENDING' END,
+                    attempts = attempts + 1, last_error = ?, updated_at = ?,
+                    lease_owner = NULL, lease_until = NULL
+                WHERE event_id = ? AND lease_owner = ?""", ps -> {
+            ps.setInt(1, maxAttempts);
+            ps.setString(2, truncate(reason));
+            ps.setObject(3, utc(now));
+            ps.setString(4, eventId);
+            ps.setString(5, instanceId);
+        }) > 0;
     }
 
     @Override
@@ -81,7 +161,8 @@ public final class JdbcOutboxStore implements OutboxStore {
         execute("""
                 UPDATE outbox_event
                 SET status = CASE WHEN attempts + 1 >= ? THEN 'DEAD' ELSE 'PENDING' END,
-                    attempts = attempts + 1, last_error = ?, updated_at = ?
+                    attempts = attempts + 1, last_error = ?, updated_at = ?,
+                    lease_owner = NULL, lease_until = NULL
                 WHERE event_id = ?""", ps -> {
             ps.setInt(1, maxAttempts);
             ps.setString(2, truncate(reason));
@@ -122,10 +203,14 @@ public final class JdbcOutboxStore implements OutboxStore {
     }
 
     private void execute(String sql, Binder binder) {
+        executeCount(sql, binder);
+    }
+
+    private int executeCount(String sql, Binder binder) {
         try (Connection c = dataSource.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
             binder.bind(ps);
-            ps.executeUpdate();
+            return ps.executeUpdate();
         } catch (SQLException ex) {
             throw new IllegalStateException("outbox 写入失败", ex);
         }
