@@ -117,7 +117,7 @@ jobs:
       DP_TEST_MYSQL_USER: dp_ci
       DP_TEST_MYSQL_PASSWORD: ci-ephemeral-password
     concurrency:
-      group: subject-loop-${{ needs.resolve.outputs.subject }}
+      group: ${{ needs.resolve.outputs.mode == 'review' && format('subject-review-{0}', github.event.pull_request.number || github.run_id) || format('subject-loop-{0}', needs.resolve.outputs.subject) }}
       cancel-in-progress: false
     steps:
       - name: 检出
