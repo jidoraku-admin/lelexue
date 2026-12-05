@@ -1,80 +1,100 @@
 {
   "_meta": {
+    "format": "question-model v1（S-13-c，映射见 apps/math/docs/ch01-question-mapping.md）",
     "subject": "math",
-    "knowledgePointPrefix": "math.g3.v1.u01",
     "unit": "第 1 单元 观察物体（人教版三年级上册，国家平台目录核对，2026-11-22）",
-    "status": "扩充稿：新增 k004–k006（2026-11-25，数学对话），原创题目，不复制教材原文（0003）；待总监审核；每题增加 hint 字段（向导「视视」定稿提示，见 docs/product/math-unit01-guide-hints-draft.md，#3）",
-    "games": [
-      "match_viewpoint",
-      "observe_choice"
-    ]
+    "note": "原创题目，不复制教材原文（0003）；status=draft，explanation 待补，发布需真人审核记录；视视定稿提示放在 params.hint"
   },
   "items": [
     {
-      "id": "math.g3.v1.u01.k001",
-      "game": "match_viewpoint",
-      "prompt": "从上面看一个正方体积木，看到的形状是？",
-      "answer": "正方形",
-      "hint": "视视：从上面看，要看正方体的顶面。换一个位置再看看它的顶面是什么样。",
-      "distractors": [
-        "长方形",
-        "圆形"
-      ]
+      "id": "math.g3.v1.u01.i001",
+      "legacyId": "math.g3.v1.u01.k001",
+      "subject": "math", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["math.g3.v1.u01.k001"],
+      "itemType": "math.match_viewpoint",
+      "difficulty": 1,
+      "stem": { "text": "从上面看一个正方体积木，看到的形状是？" },
+      "options": [{ "text": "正方形" }, { "text": "长方形" }, { "text": "圆形" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "params": { "hint": "视视：从上面看，要看正方体的顶面。换一个位置再看看它的顶面是什么样。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
     },
     {
-      "id": "math.g3.v1.u01.k002",
-      "game": "observe_choice",
-      "prompt": "3 个相同的小方块从左到右排成一排，从正面看，看到几个方块？",
-      "answer": "3",
-      "hint": "视视：从正面看，三个方块并排，每一个都露在前面，一个也没被挡住。数一数，有几个露出来？",
-      "distractors": [
-        "1",
-        "2"
-      ]
+      "id": "math.g3.v1.u01.i002",
+      "legacyId": "math.g3.v1.u01.k002",
+      "subject": "math", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["math.g3.v1.u01.k002"],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": { "text": "3 个相同的小方块从左到右排成一排，从正面看，看到几个方块？" },
+      "options": [{ "text": "3" }, { "text": "1" }, { "text": "2" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "params": { "hint": "视视：从正面看，三个方块并排，每一个都露在前面，一个也没被挡住。数一数，有几个露出来？" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
     },
     {
-      "id": "math.g3.v1.u01.k003",
-      "game": "observe_choice",
-      "prompt": "从上面看一个圆柱体，看到的形状是？",
-      "answer": "圆",
-      "hint": "视视：圆柱从上面看，看到的是它的顶面。想想顶面的边缘是什么形状。",
-      "distractors": [
-        "长方形",
-        "三角形"
-      ]
+      "id": "math.g3.v1.u01.i003",
+      "legacyId": "math.g3.v1.u01.k003",
+      "subject": "math", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["math.g3.v1.u01.k003"],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": { "text": "从上面看一个圆柱体，看到的形状是？" },
+      "options": [{ "text": "圆" }, { "text": "长方形" }, { "text": "三角形" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "params": { "hint": "视视：圆柱从上面看，看到的是它的顶面。想想顶面的边缘是什么形状。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
     },
     {
-      "id": "math.g3.v1.u01.k004",
-      "game": "match_viewpoint",
-      "prompt": "从上面看一个平放的长方体纸盒，看到的形状是？",
-      "answer": "长方形",
-      "hint": "视视：纸盒平放，从上面看到的是最大的那个面。它的四条边是直的，长和宽不一样。",
-      "distractors": [
-        "正方形",
-        "圆形"
-      ]
+      "id": "math.g3.v1.u01.i004",
+      "legacyId": "math.g3.v1.u01.k004",
+      "subject": "math", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["math.g3.v1.u01.k004"],
+      "itemType": "math.match_viewpoint",
+      "difficulty": 1,
+      "stem": { "text": "从上面看一个平放的长方体纸盒，看到的形状是？" },
+      "options": [{ "text": "长方形" }, { "text": "正方形" }, { "text": "圆形" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "params": { "hint": "视视：纸盒平放，从上面看到的是最大的那个面。它的四条边是直的，长和宽不一样。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
     },
     {
-      "id": "math.g3.v1.u01.k005",
-      "game": "observe_choice",
-      "prompt": "两个相同的小方块上下叠放成一摞，从上面看，看到几个方块？",
-      "answer": "1",
-      "hint": "视视：从上面看，下面那个被上面的挡住了，只能看到最上面一个。再数一次，这次只算露出来的。",
-      "distractors": [
-        "2",
-        "3"
-      ]
+      "id": "math.g3.v1.u01.i005",
+      "legacyId": "math.g3.v1.u01.k005",
+      "subject": "math", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["math.g3.v1.u01.k005"],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": { "text": "两个相同的小方块上下叠放成一摞，从上面看，看到几个方块？" },
+      "options": [{ "text": "1" }, { "text": "2" }, { "text": "3" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "params": { "hint": "视视：从上面看，下面那个被上面的挡住了，只能看到最上面一个。再数一次，这次只算露出来的。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
     },
     {
-      "id": "math.g3.v1.u01.k006",
-      "game": "observe_choice",
-      "prompt": "正方体的每个面都是什么形状？",
-      "answer": "正方形",
-      "hint": "视视：这一题问的是「面」，不是从某一个位置看到的样子。正方体的六个面大小一样，都是同一种图形。",
-      "distractors": [
-        "长方形",
-        "圆形"
-      ]
+      "id": "math.g3.v1.u01.i006",
+      "legacyId": "math.g3.v1.u01.k006",
+      "subject": "math", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["math.g3.v1.u01.k006"],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": { "text": "正方体的每个面都是什么形状？" },
+      "options": [{ "text": "正方形" }, { "text": "长方形" }, { "text": "圆形" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "params": { "hint": "视视：这一题问的是「面」，不是从某一个位置看到的样子。正方体的六个面大小一样，都是同一种图形。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
     }
   ]
 }
