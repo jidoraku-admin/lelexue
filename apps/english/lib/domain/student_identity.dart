@@ -15,3 +15,15 @@ class NoStudentIdentity implements StudentIdentity {
   @override
   String? get userId => null;
 }
+
+/// hub 传入的学生身份（hub-contract §2）：入口收到的 UserId 原样保存，英语不生成、不改写。
+class HubStudentIdentity implements StudentIdentity {
+  /// [userId] 为空白时抛出 [ArgumentError]，避免带着空身份发送数据。
+  HubStudentIdentity(String userId)
+      : userId = userId.trim().isEmpty
+            ? throw ArgumentError.value(userId, 'userId', 'must not be empty')
+            : userId;
+
+  @override
+  final String userId;
+}
