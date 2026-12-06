@@ -5,18 +5,19 @@ import 'package:lelexue_chemistry/content/chemistry_content.dart';
 import 'package:shared/core/core.dart';
 
 Widget _app() => MaterialApp(
-      home: Builder(
-        builder: (_) => buildSubjectEntry(
-          userId: UserId('test-user'),
-          subject: SubjectCode.chemistry,
-          onExit: () {},
-        ),
-      ),
-    );
+  home: Builder(
+    builder: (_) => buildSubjectEntry(
+      userId: UserId('test-user'),
+      subject: SubjectCode.chemistry,
+      onExit: () {},
+    ),
+  ),
+);
 
 void main() {
   testWidgets('入口中 E2 位于 E1 与 E3 之间', (tester) async {
     await tester.pumpWidget(_app());
+    await tester.pump();
     final y1 = tester.getTopLeft(find.text('E1 氧气的收集')).dy;
     final y2 = tester.getTopLeft(find.text('E2 过氧化氢制氧')).dy;
     final y3 = tester.getTopLeft(find.text('E3 氧气的检验')).dy;
@@ -25,6 +26,7 @@ void main() {
 
   testWidgets('E2 从入口进入并完成一次作答，每一步都显示安全提示', (tester) async {
     await tester.pumpWidget(_app());
+    await tester.pump();
     await tester.tap(find.text('E2 过氧化氢制氧'));
     await tester.pumpAndSettle();
 
@@ -39,11 +41,15 @@ void main() {
       await tester.pump();
     }
 
-    expect(find.textContaining('本轮答对 ${e2Questions.length} / ${e2Questions.length}'), findsOneWidget);
+    expect(
+      find.textContaining('本轮答对 ${e2Questions.length} / ${e2Questions.length}'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('E2 二氧化锰作用题选错：判为错误并显示正确答案', (tester) async {
     await tester.pumpWidget(_app());
+    await tester.pump();
     await tester.tap(find.text('E2 过氧化氢制氧'));
     await tester.pumpAndSettle();
 
@@ -63,8 +69,14 @@ void main() {
   });
 
   test('E2 判题：催化剂相关答案正确', () {
-    expect(e2Questions[2].isCorrect(e2Questions[2].options.indexOf('改变反应速率')), isTrue);
-    expect(e2Questions[2].isCorrect(e2Questions[2].options.indexOf('提供氧气')), isFalse);
+    expect(
+      e2Questions[2].isCorrect(e2Questions[2].options.indexOf('改变反应速率')),
+      isTrue,
+    );
+    expect(
+      e2Questions[2].isCorrect(e2Questions[2].options.indexOf('提供氧气')),
+      isFalse,
+    );
     expect(e2Questions[3].options[e2Questions[3].answerIndex], '质量和化学性质都不变');
     expect(e2Questions[0].options[e2Questions[0].answerIndex], contains('气泡'));
   });

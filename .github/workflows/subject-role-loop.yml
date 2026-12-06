@@ -9,7 +9,7 @@ name: 科目事件循环
 # 总开关：仓库变量 SHARED_LOOP_ENABLED = "true"，且仓库 Secrets 中有 ANTHROPIC_API_KEY。
 # 科目开关：subjects.json 中该科 enabled = true。
 # 启动开关：该科 issue 带 lanes-approved 标签。
-# 安全上限：每天最多 1000 次运行（本 workflow 合计，DAILY_LIMIT，总监 2026-12-05 定）。
+# 安全上限：每天最多 1200 次运行（本 workflow 合计，DAILY_LIMIT，总监 2026-12-05 定）。
 # 大事由总监决定并记入 docs/decisions/，不阻塞；法务复核仍是上线前条件。
 
 on:
@@ -37,7 +37,7 @@ permissions:
   id-token: write
 
 env:
-  DAILY_LIMIT: "1000"
+  DAILY_LIMIT: "1200"
   MODEL: "claude-sonnet-5-5"
 
 jobs:
@@ -347,6 +347,17 @@ jobs:
           gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
             -f ref=main -f "inputs[subject]=$SUBJECT" -f "inputs[slot]=${{ matrix.slot }}"
           echo "本轮无新 PR（连续 $NEXT 轮），已派发下一轮。"
+
+      - name: 审核前同步 main（不 force-push，冲突时仅记录）
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/${{ github.event.pull_request.number }}/update-branch" >/dev/null 2>&1; then
+            echo "已把 main 合并进本 PR 分支（merge，非 force）。"
+          else
+            echo "无法自动合并 main（可能无需更新，或存在冲突，需人工处理）。"
+          fi
 
       - name: 审核模式：总监审核本 PR
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
