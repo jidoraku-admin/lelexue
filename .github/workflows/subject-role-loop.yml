@@ -310,12 +310,15 @@ jobs:
           # 本轮推送到本科前缀分支（即使未开 PR）也算进展：推送事件来自本仓库事件流
           ACTIVE=$(gh api "repos/$R/events?per_page=100" \
             | jq --arg p "refs/heads/$PREFIX" --arg t "$RUN_START" '[.[] | select(.type == "PushEvent") | select(.created_at >= $t) | select(.payload.ref | startswith($p))] | length')
+          # 科目是否有在途（未合并）PR：有则不算空转，不派发下一轮，等 PR 合并事件推进
+          OPEN=$(gh api "repos/$R/pulls?state=open&per_page=100" \
+            | jq --arg p "$PREFIX" '[.[] | select(.head.ref | startswith($p))] | length')
           # 连续无 PR 的轮数，记在 issue 正文末尾的标记里
           BODY=$(gh issue view "$ISSUE" --json body --jq .body)
           SLOT="${{ matrix.slot }}"
           IDLE=$(printf '%s' "$BODY" | grep -o "<!-- loop-idle-slot-$SLOT: [0-9]* -->" | grep -o '[0-9]*' | tail -1 || true)
           IDLE=${IDLE:-0}
-          if [ "$NEW_PR" -gt 0 ] || [ "$ACTIVE" -gt 0 ]; then
+          if [ "$NEW_PR" -gt 0 ] || [ "$ACTIVE" -gt 0 ] || [ "$OPEN" -gt 0 ]; then
             NEXT=0
           else
             NEXT=$((IDLE+1))
@@ -328,13 +331,17 @@ jobs:
           CLEAN=$(printf '%s' "$BODY" | sed "/<!-- loop-idle-slot-$SLOT: [0-9]* -->/d")
           printf '%s\n\n<!-- loop-idle-slot-%s: %s -->\n' "$CLEAN" "$SLOT" "$MARK" > /tmp/body.md
           gh api -X PATCH "repos/$R/issues/$ISSUE" -F "body=@/tmp/body.md" > /dev/null
-          if [ "$NEW_PR" -eq 0 ] && [ "$ACTIVE" -eq 0 ]; then
-            [ -n "$FINAL" ] || FINAL="（本轮对话没有输出文字说明）" 
+          if [ "$NEW_PR" -eq 0 ] && [ "$ACTIVE" -eq 0 ] && [ "$OPEN" -eq 0 ]; then
+            [ -n "$FINAL" ] || FINAL="（本轮对话没有输出文字说明）"
             gh api -X POST "repos/$R/issues/$ISSUE/comments" \
               -f body="$(printf '【事件循环｜%s｜#%s】本轮无新 PR，对话最终说明：\n\n%s' "$SUBJECT" "$ISSUE" "$FINAL")" > /dev/null || true
           fi
           if [ "$NEW_PR" -gt 0 ]; then
             echo "本轮已开新 PR，等待 PR 事件推进。"
+            exit 0
+          fi
+          if [ "$OPEN" -gt 0 ]; then
+            echo "科目有 $OPEN 个在途 PR，等待审核合并事件推进，本轮不派发。"
             exit 0
           fi
           if [ "$STOP" = true ]; then
