@@ -6,6 +6,7 @@ import 'support/ch01_fixture.dart';
 
 import 'package:lelexue_physics/physics.dart';
 import 'package:shared/core/core.dart';
+import 'package:lelexue_physics/entry.dart' as entry;
 
 Widget _app({required VoidCallback onExit}) => MaterialApp(
   home: Builder(
@@ -60,5 +61,22 @@ void main() {
     await tester.pumpWidget(_app(onExit: () => exited = true));
     await tester.tap(find.byIcon(Icons.arrow_back));
     expect(exited, isTrue);
+  });
+
+  testWidgets('入口接受可选 stage 参数，缺省与传入都能构建', (tester) async {
+    for (final stage in <Stage?>[null, Stage.junior]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: entry.buildSubjectEntry(
+            userId: UserId('test-student'),
+            subject: SubjectCode.physics,
+            onExit: () {},
+            stage: stage,
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(Scaffold), findsWidgets);
+    }
   });
 }
