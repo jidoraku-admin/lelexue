@@ -8,12 +8,14 @@ import 'data/unit_loader.dart';
 import 'domain/chinese_unit1_adapter.dart';
 import 'domain/radical_pick_adapter.dart';
 import 'domain/sentence_fill_adapter.dart';
+import 'domain/word_chain_session.dart';
 import 'ui/falling_page.dart';
 import 'ui/match_page.dart';
 import 'ui/radical_pick_page.dart';
 import 'ui/reading_page.dart';
 import 'ui/sentence_fill_page.dart';
 import 'ui/story_page.dart';
+import 'ui/word_chain_page.dart';
 
 /// 当前开放的单元编号（0025：各学科只开发第一单元；其他单元只导入数据）。
 const currentChineseUnit = 1;
@@ -31,6 +33,7 @@ Widget buildSubjectEntry({
   Future<ChineseUnitData> Function()? loader,
   AnswerReporter? onAnswer,
   Future<StoryChapter> Function(int chapter)? storyLoader,
+  Future<List<WordChainRound>> Function()? wordChainLoader,
 }) {
   return ChineseEntry(
     userId: userId,
@@ -38,6 +41,8 @@ Widget buildSubjectEntry({
     loader: loader ?? () => loadUnitData(currentChineseUnit),
     onAnswer: onAnswer ?? (_) {},
     storyLoader: storyLoader ?? loadStoryChapter,
+    wordChainLoader:
+        wordChainLoader ?? () => loadWordChainRounds(currentChineseUnit),
   );
 }
 
@@ -49,6 +54,7 @@ class ChineseEntry extends StatefulWidget {
     required this.loader,
     required this.onAnswer,
     required this.storyLoader,
+    required this.wordChainLoader,
   });
 
   final UserId userId;
@@ -56,6 +62,7 @@ class ChineseEntry extends StatefulWidget {
   final Future<ChineseUnitData> Function() loader;
   final AnswerReporter onAnswer;
   final Future<StoryChapter> Function(int chapter) storyLoader;
+  final Future<List<WordChainRound>> Function() wordChainLoader;
 
   @override
   State<ChineseEntry> createState() => _ChineseEntryState();
@@ -150,6 +157,35 @@ class _ChineseEntryState extends State<ChineseEntry> {
                     ),
                   ),
                   child: const Text('第一步 字义与词义：偏旁选字'),
+                ),
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  key: const ValueKey('step-wordchain'),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => FutureBuilder<List<WordChainRound>>(
+                        future: widget.wordChainLoader(),
+                        builder: (context, snap) {
+                          final rounds = snap.data;
+                          if (rounds != null) {
+                            return WordChainPage(
+                              rounds: rounds,
+                              onAnswer: widget.onAnswer,
+                            );
+                          }
+                          return Scaffold(
+                            appBar: AppBar(),
+                            body: Center(
+                              child: snap.hasError
+                                  ? const Text('题目加载失败，请稍后再试')
+                                  : const CircularProgressIndicator(),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  child: const Text('第一步 字义与词义：词语接龙'),
                 ),
                 const SizedBox(height: 12),
                 ElevatedButton(
