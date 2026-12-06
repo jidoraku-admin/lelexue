@@ -3,7 +3,7 @@
 - 签名：【项目总监｜全局｜#68】
 - 用途：存档每次统计结果。下次统计时，以本文件为对照，列出变化。
 - 统计口径：仅统计 WBS 表格中编号形如 `XX-99` 的行（`C0-01`、`EN-T-001` 等同样计入）；状态取「状态」列原文，括号后的说明不计。
-- 数据来源：`docs/planning/wbs-*.md`（英语取 `wbs-english.md`，功能级盘点表 `wbs-english-features-2026-12-03.md` 不计入）。
+- 数据来源：`docs/planning/wbs-*.md`（英语取 `wbs-english.md`，功能级盘点表 `archive/wbs-english-features-2026-12-03.md` 不计入）。
 
 ## 一、WBS 行数与状态（文档记录）
 
