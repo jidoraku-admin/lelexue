@@ -7,7 +7,7 @@
 - docs/architecture/shared/gamification.md §9（掌握等级判定规则，化学数值据此核对）
 - 决定 0009、0010、0022、0023、0024、0025、0026、0030、0031、0032、0033、0034
 - 共通 WBS：docs/planning/wbs-shared.md（S-）；数据平台 WBS：docs/planning/wbs-data-platform.md（D-）
-- 英语样板：docs/planning/wbs-english-final-2026-12-03.md
+- 英语样板：docs/planning/wbs-english.md
 
 ## 说明
 

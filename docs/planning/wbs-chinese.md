@@ -2,7 +2,7 @@
 
 【规划｜语文｜#4】仅规划文档。本文件不改动任何代码，不替代设计定稿（`docs/product/chinese.md` v0.6 由 0039 裁-1 定稿），不替代 0025 的范围决定。
 
-- 样板：`docs/planning/wbs-english-final-2026-12-03.md`。本表只有一张表；其余说明均为列表。
+- 样板：`docs/planning/wbs-english.md`。本表只有一张表；其余说明均为列表。
 - 依据基线：origin/main 5f26c67（2026-12-03 核对）。修订 6 的基线为 ffeb216。
 - 学科：语文（人教版小学三年级上册，8 个单元，见 `docs/product/chinese.md` 第 3 节）。负责对话：语文对话（#4）。负责范围：`apps/chinese`（见 `docs/ownership.md`）。
 - 依赖：共通见 `docs/planning/wbs-shared.md`（S-），数据平台见 `docs/planning/wbs-data-platform.md`（D-）。依赖列只引用这两张表已存在的编号，以及本表编号。

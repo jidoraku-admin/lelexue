@@ -4,7 +4,7 @@
 关联：#23（共通）、#92（数据平台，仅引用 D-xx）、#68（六对话协调）、#25（每日汇总）
 状态：第一单元已按总监决定定稿（0044）。只有进入开发的依据需要总监定稿；标注「已定」且依赖满足的行可开工。收集数据、设计故事情节等非开发任务不需要定稿，直接执行。第二单元及以后为「后续」，不排期。不改标签。
 编制日期：2026-12-03（v6，全量三级细化、全部行排泳道、单表 12 列）
-依据：决定 0009、0010、0015、0016、0017、0019、0020、0022、0023、0024、0025、0026、0027、0028、0029、0030、0031、0032、0033、0035、0036、0037；`docs/architecture/shared/*`（identity §3、§8–9；question-model §2–6；gamification §6–9；game-kit §4、§8；hub-contract §2、§8；ai-gateway §3、§6）；英语 WBS（`docs/planning/wbs-english-final-2026-12-03.md`）；数据平台 WBS（`docs/planning/wbs-data-platform.md`）。
+依据：决定 0009、0010、0015、0016、0017、0019、0020、0022、0023、0024、0025、0026、0027、0028、0029、0030、0031、0032、0033、0035、0036、0037；`docs/architecture/shared/*`（identity §3、§8–9；question-model §2–6；gamification §6–9；game-kit §4、§8；hub-contract §2、§8；ai-gateway §3、§6）；英语 WBS（`docs/planning/wbs-english.md`）；数据平台 WBS（`docs/planning/wbs-data-platform.md`）。
 
 ## 1. 说明
 
