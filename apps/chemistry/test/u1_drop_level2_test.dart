@@ -79,6 +79,27 @@ void main() {
     }
   });
 
+  testWidgets('2★ 验收：全部答对，达到 2★ 掌握门槛且只记一次', (tester) async {
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: U1DropSelectPage(scoring: scoring, questions: questions),
+      ),
+    );
+    for (final q in questions) {
+      await tester.tap(find.byKey(
+        q.answerIndex == u1DropChemicalIndex
+            ? const Key('bin-chemical')
+            : const Key('bin-physical'),
+      ));
+      await tester.pump();
+      await tester.tap(find.byType(ElevatedButton));
+      await tester.pump();
+    }
+    expect(scoring.isMastered('chemistry.g9.v1.u01.k001', 2), isTrue);
+    expect(find.textContaining('本轮新达到掌握门槛：1 个'), findsOneWidget);
+  });
+
   test('解析拒绝非法答案字段', () {
     expect(
       () => parseU1DropLevel2(
