@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
+import 'package:lelexue_chemistry/content/question.dart';
 import 'package:lelexue_chemistry/content/unit1_question_loader.dart';
 
 export 'package:lelexue_chemistry/content/unit1_question_loader.dart';
@@ -8,4 +10,9 @@ export 'package:lelexue_chemistry/content/unit1_question_loader.dart';
 /// flutter test 的工作目录为包根目录，资源路径与运行时一致。
 Unit1QuestionSet loadUnit1Fixture() {
   return parseUnit1Questions(File(unit1QuestionsAssetPath).readAsStringSync());
+}
+
+/// 测试用：从数据文件读取下落选择 1★ 题目。
+List<Question> loadU1DropFixture() {
+  return parseU1DropQuestions(File(u1DropAssetPath).readAsStringSync());
 }

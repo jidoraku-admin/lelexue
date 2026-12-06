@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/services.dart' show AssetBundle;
 
 import 'chemistry_unit1_drop_content.dart';
@@ -13,49 +11,7 @@ import 'question.dart';
 const String u1DropLevel2AssetPath = 'assets/data/unit1_drop_level2.json';
 
 /// 解析 unit1_drop_level2.json 的文本内容。格式不合法时抛出 FormatException。
-List<Question> parseU1DropLevel2(String raw) {
-  final root = jsonDecode(raw);
-  if (root is! Map<String, dynamic>) {
-    throw const FormatException('根节点必须是对象');
-  }
-  final kp = root['knowledgePointId'];
-  if (kp is! String || kp.isEmpty) {
-    throw const FormatException('缺少 knowledgePointId');
-  }
-  final level = root['level'];
-  if (level is! int) {
-    throw const FormatException('缺少 level');
-  }
-  final items = root['questions'];
-  if (items is! List || items.isEmpty) {
-    throw const FormatException('questions 必须是非空数组');
-  }
-  final out = <Question>[];
-  for (final item in items) {
-    final m = item as Map<String, dynamic>;
-    final answer = m['answer'];
-    final int answerIndex;
-    if (answer == 'chemical') {
-      answerIndex = u1DropChemicalIndex;
-    } else if (answer == 'physical') {
-      answerIndex = u1DropPhysicalIndex;
-    } else {
-      throw FormatException('answer 必须是 chemical 或 physical：$answer');
-    }
-    out.add(
-      Question(
-        id: m['id'] as String,
-        knowledgePointId: kp,
-        level: level,
-        prompt: m['prompt'] as String,
-        options: u1DropOptions,
-        answerIndex: answerIndex,
-        explanation: m['explanation'] as String,
-      ),
-    );
-  }
-  return out;
-}
+List<Question> parseU1DropLevel2(String raw) => parseU1DropQuestions(raw);
 
 /// 从资源包加载第一单元下落选择 2★ 题目。
 Future<List<Question>> loadU1DropLevel2(AssetBundle bundle) async {
