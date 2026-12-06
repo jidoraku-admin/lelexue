@@ -110,6 +110,15 @@ void main() {
     expect(find.byKey(const Key('guide-wrong')), findsOneWidget);
   });
 
+  testWidgets('仪器配对：每轮顶部固定显示向导安全提示', (tester) async {
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(home: U1MatchPage(scoring: scoring, unit: unit)),
+    );
+    expect(find.byKey(const Key('guide-safety')), findsOneWidget);
+    expect(find.textContaining('不直视强光，手不靠近热源'), findsOneWidget);
+  });
+
   testWidgets('仪器配对：未选仪器时用途不可点', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(

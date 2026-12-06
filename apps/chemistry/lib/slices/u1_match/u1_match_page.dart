@@ -107,6 +107,8 @@ class _U1MatchPageState extends State<U1MatchPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Text('向导提醒：$guideSafetyLine', key: const Key('guide-safety')),
+          const SizedBox(height: 12),
           if (_roundIndex == 0) ...[
             Text('向导：$guideOpeningLine', key: const Key('guide-opening')),
             const SizedBox(height: 12),
