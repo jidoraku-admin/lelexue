@@ -303,6 +303,15 @@ jobs:
             7. 中事，或本地构建/测试连续失败 3 次：给 #${{ needs.resolve.outputs.issue }} 加 needs-decision 标签，附错误日志，然后停止。
             8. 完成后在 #${{ needs.resolve.outputs.issue }} 留一句结论，首行按上面的签名格式。
 
+      - name: 留存对话执行记录（诊断用，保留 7 天）
+        if: always() && steps.work.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude-exec-${{ needs.resolve.outputs.subject }}-${{ matrix.slot }}-${{ github.run_id }}
+          path: ${{ steps.work.outputs.execution_file }}
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: 工作模式收尾：有新 PR 则等待事件；无则计数并自派发下一轮
         if: always() && steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         env:
@@ -310,6 +319,7 @@ jobs:
           ISSUE: ${{ needs.resolve.outputs.issue }}
           SUBJECT: ${{ needs.resolve.outputs.subject }}
           AGENT_FILE: ${{ steps.work.outputs.execution_file }}
+          CLAIM_COUNT: ${{ steps.claim.outputs.count }}
         run: |
           set -euo pipefail
           R="$GITHUB_REPOSITORY"
@@ -345,7 +355,8 @@ jobs:
           CLEAN=$(printf '%s' "$BODY" | sed "/<!-- loop-idle-slot-$SLOT: [0-9]* -->/d")
           printf '%s\n\n<!-- loop-idle-slot-%s: %s -->\n' "$CLEAN" "$SLOT" "$MARK" > /tmp/body.md
           gh api -X PATCH "repos/$R/issues/$ISSUE" -F "body=@/tmp/body.md" > /dev/null
-          if [ "$NEW_PR" -eq 0 ] && [ "$ACTIVE" -eq 0 ] && [ "$OPEN" -eq 0 ] && [ "$NEXT" -eq 1 ]; then
+          # 说明贴出条件：首次空转；或「有可认领行却没有产出」时每 5 轮贴一次，避免静默卡住看不见原因
+          if [ "$NEW_PR" -eq 0 ] && [ "$ACTIVE" -eq 0 ] && [ "$OPEN" -eq 0 ] && { [ "$NEXT" -eq 1 ] || { [ "${CLAIM_COUNT:-0}" -gt 0 ] && [ $((NEXT % 5)) -eq 0 ]; }; }; then
             [ -n "$FINAL" ] || FINAL="（本轮对话没有输出文字说明）"
             gh api -X POST "repos/$R/issues/$ISSUE/comments" \
               -f body="$(printf '【事件循环｜%s｜#%s】本轮无新 PR，对话最终说明：\n\n%s' "$SUBJECT" "$ISSUE" "$FINAL")" > /dev/null || true
