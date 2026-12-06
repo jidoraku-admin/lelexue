@@ -10,6 +10,9 @@ const String guideOpeningLine = '今天先看安全提示，再开始实验。';
 /// 烧杯：出错（答错后显示，与原理解释一起给出，不扣分）。
 const String guideWrongLine = '没关系，我们再看一次装置的特点。';
 
+/// 2★ 下落选择答错时的原理点评（C1-05-d）：判断依据是有无新物质生成，不扣分。
+const String guideLevel2WrongLine = '没关系，不扣分。判断依据是有没有新物质生成，而不是看到的现象。';
+
 /// 烧杯：通关（练习页全部答完后显示）。
 const String guideClearedLine = '你已经能根据性质选择合适的方法了。';
 
