@@ -7,6 +7,9 @@ import 'package:lelexue_chemistry/content/unit1_question_loader.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 
 void main() {
+  final u1DropQuestions = parseU1DropQuestions(
+    File(u1DropAssetPath).readAsStringSync(),
+  );
   final raw = File(u1DropLevel2AssetPath).readAsStringSync();
   final questions = parseU1DropLevel2(raw);
 

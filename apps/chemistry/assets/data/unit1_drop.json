@@ -1,0 +1,46 @@
+{
+  "unit": "chemistry.g9.v1.u01",
+  "game": "drop",
+  "knowledgePointId": "chemistry.g9.v1.u01.k001",
+  "level": 1,
+  "source": "原创题干与解释；依据 docs/product/chemistry.md 第 4.0 节与第 2 节；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "questions": [
+    {
+      "id": "u1drop-q1",
+      "prompt": "铁锅在潮湿的空气中逐渐生锈",
+      "answer": "chemical",
+      "explanation": "铁与空气中的氧气、水发生反应，生成了新物质铁锈，属于化学变化。"
+    },
+    {
+      "id": "u1drop-q2",
+      "prompt": "冰块在室温下融化成水",
+      "answer": "physical",
+      "explanation": "冰和水是同一种物质的不同状态，只是状态改变，没有新物质生成，属于物理变化。"
+    },
+    {
+      "id": "u1drop-q3",
+      "prompt": "通电后，水分解生成氢气和氧气",
+      "answer": "chemical",
+      "explanation": "水分解生成了氢气和氧气两种新物质，属于化学变化。"
+    },
+    {
+      "id": "u1drop-q4",
+      "prompt": "酒精在敞口容器中逐渐挥发",
+      "answer": "physical",
+      "explanation": "酒精由液态变为气态，分子本身没有改变，也没有新物质生成，属于物理变化。"
+    },
+    {
+      "id": "u1drop-q5",
+      "prompt": "澄清石灰水久置后，表面出现一层白膜",
+      "answer": "chemical",
+      "explanation": "石灰水中的氢氧化钙与空气中的二氧化碳反应，生成了新物质碳酸钙，属于化学变化。"
+    },
+    {
+      "id": "u1drop-q6",
+      "prompt": "干冰放在空气中逐渐变小，直接变成气体",
+      "answer": "physical",
+      "explanation": "干冰（固态二氧化碳）升华为二氧化碳气体，只是状态改变，属于物理变化。"
+    }
+  ]
+}

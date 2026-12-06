@@ -8,7 +8,7 @@
 ## 来源清单
 
 - 设计稿：`docs/product/english-features.md`（§1–§14）、`english-summary-v1.md`、`english-v0.16-revision.md`（§6.1 官方目录）、`english-game-design.md`、`english-reward-design.md`、`english-question-bank.md`、`english-illustration-style.md`、`english-mechanic-classification.md`。
-- 现有 WBS（只读）：`docs/planning/wbs-english-final-2026-12-03.md`（EN-T-001 至 EN-T-200 及后续审核行）。
+- 现有 WBS（只读）：`docs/planning/wbs-english.md`（EN-T-001 至 EN-T-200 及后续审核行）。
 - 数据：`docs/data/english-g3a-*.json`、`english-g3a-catalog-check.md`。
 - 决定：0010、0017、0022、0025、0040（依赖只写编号，不写日期）、0047（核对依据）、0048（AI 离线撰写内容）。
 

@@ -35,7 +35,11 @@ void main() {
     final ids = chemistryKnowledgePoints.map((k) => k.id).toSet();
     expect(ids.length, 6);
     for (final id in ids) {
-      expect(RegExp(r'^chemistry\.g9\.v1\.u0[12]\.k00\d$').hasMatch(id), isTrue, reason: id);
+      expect(
+        RegExp(r'^chemistry\.g9\.v1\.u0[12]\.k00\d$').hasMatch(id),
+        isTrue,
+        reason: id,
+      );
     }
   });
 
@@ -54,13 +58,16 @@ void main() {
   });
 
   testWidgets('入口中可从学习进度页回到同一份计分状态', (tester) async {
-    await tester.pumpWidget(MaterialApp(
-      home: buildSubjectEntry(
-        userId: user,
-        subject: SubjectCode.chemistry,
-        onExit: () {},
+    await tester.pumpWidget(
+      MaterialApp(
+        home: buildSubjectEntry(
+          userId: user,
+          subject: SubjectCode.chemistry,
+          onExit: () {},
+        ),
       ),
-    ));
+    );
+    await tester.pump();
     await tester.tap(find.text('学习进度'));
     await tester.pumpAndSettle();
     expect(find.text('学习进度'), findsWidgets);

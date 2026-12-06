@@ -1,0 +1,105 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/core/uniform_motion.dart';
+import 'package:lelexue_physics/p3_uniform_page.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support/ch01_fixture.dart';
+
+// PH-103-b：P3 数据化后的路程-时间数据判读回归。
+// 题目来自 assets/data/ch01-p3-uniform.json（params 的 intervalS / cumulativeM）。
+
+Future<void> _open(WidgetTester tester) async {
+  await tester.pumpWidget(
+    MaterialApp(home: P3UniformPage(questions: p3UniformQuestions)),
+  );
+}
+
+Key _keyFor(MotionKind k) =>
+    Key(k == MotionKind.uniform ? 'p3-uniform' : 'p3-variable');
+
+MotionKind _other(MotionKind k) =>
+    k == MotionKind.uniform ? MotionKind.variable : MotionKind.uniform;
+
+Future<void> _pick(WidgetTester tester, MotionKind k) async {
+  await tester.tap(find.byKey(_keyFor(k)));
+  await tester.pump();
+}
+
+void main() {
+  test('数据化后 P3 题量满足 1★ 规则最低题数，数据点与间隔合法', () {
+    expect(p3UniformQuestions.length, greaterThanOrEqualTo(5));
+    for (final q in p3UniformQuestions) {
+      expect(q.intervalS, greaterThan(0));
+      expect(q.cumulativeM.length, greaterThanOrEqualTo(3));
+      for (var i = 1; i < q.cumulativeM.length; i++) {
+        expect(q.cumulativeM[i], greaterThanOrEqualTo(q.cumulativeM[i - 1]));
+      }
+    }
+  });
+
+  test('题库答案与按数据判定一致，且匀速、变速两类都出现', () {
+    final kinds = <MotionKind>{};
+    for (final q in p3UniformQuestions) {
+      expect(q.answer, classifyMotion(q.cumulativeM));
+      expect(q.judge(q.answer), isTrue);
+      expect(q.judge(_other(q.answer)), isFalse);
+      kinds.add(q.answer);
+    }
+    expect(kinds, {MotionKind.uniform, MotionKind.variable});
+  });
+
+  test('小数数据的累加误差不会把匀速误判为变速', () {
+    expect(
+      classifyMotion([0, 0.1, 0.2, 0.30000000000000004, 0.4]),
+      MotionKind.uniform,
+    );
+    expect(classifyMotion([0, 0.1, 0.2, 0.35]), MotionKind.variable);
+  });
+
+  testWidgets('数据表按 intervalS 与累计路程渲染', (tester) async {
+    await _open(tester);
+    final q = p3UniformQuestions.first;
+    expect(find.text('时间 t / s'), findsOneWidget);
+    expect(find.text('路程 s / m'), findsOneWidget);
+    expect(find.text('${q.cumulativeM.last.round()}'), findsWidgets);
+    expect(find.textContaining('第 1 / ${p3UniformQuestions.length} 题'),
+        findsOneWidget);
+  });
+
+  testWidgets('全部答对：逐题推进，结算满足通关', (tester) async {
+    await _open(tester);
+    final total = p3UniformQuestions.length;
+    for (var i = 0; i < total; i++) {
+      expect(find.textContaining('第 ${i + 1} / $total 题'), findsOneWidget);
+      await _pick(tester, p3UniformQuestions[i].answer);
+      expect(find.textContaining('回答正确'), findsOneWidget);
+      await tester.tap(find.text('下一题'));
+      await tester.pump();
+    }
+    expect(find.textContaining('本关结束：答对 $total / $total'), findsOneWidget);
+    expect(find.textContaining('已通关'), findsOneWidget);
+  });
+
+  testWidgets('答错：给出引导反馈，选项锁定后才可进入下一题', (tester) async {
+    await _open(tester);
+    await _pick(tester, _other(p3UniformQuestions.first.answer));
+    expect(find.textContaining('比较相同时间内走的路程'), findsOneWidget);
+    expect(find.textContaining('回答正确'), findsNothing);
+    // 已作答后再点另一个选项不改变结果。
+    await _pick(tester, p3UniformQuestions.first.answer);
+    expect(find.textContaining('回答正确'), findsNothing);
+    expect(find.text('下一题'), findsOneWidget);
+  });
+
+  testWidgets('全部答错：未通关', (tester) async {
+    await _open(tester);
+    final total = p3UniformQuestions.length;
+    for (var i = 0; i < total; i++) {
+      await _pick(tester, _other(p3UniformQuestions[i].answer));
+      await tester.tap(find.text('下一题'));
+      await tester.pump();
+    }
+    expect(find.textContaining('本关结束：答对 0 / $total'), findsOneWidget);
+    expect(find.textContaining('未通关'), findsOneWidget);
+  });
+}
