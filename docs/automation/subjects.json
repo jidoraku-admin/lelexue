@@ -39,7 +39,7 @@
       "issue": 4,
       "branch_prefix": "feat/chinese-",
       "enabled": true,
-      "parallel": false
+      "parallel": true
     },
     {
       "key": "physics",
@@ -47,7 +47,7 @@
       "issue": 5,
       "branch_prefix": "feat/physics-",
       "enabled": true,
-      "parallel": false
+      "parallel": true
     },
     {
       "key": "chemistry",
