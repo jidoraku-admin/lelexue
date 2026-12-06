@@ -1,12 +1,12 @@
 name: 科目循环看门狗
 
-# 每 30 分钟定时检查：登记表中已开通、已 lanes-approved、未 needs-decision、无在途 PR 的科目，
+# 每当有 PR 关闭（合并）时检查：登记表中已开通、已 lanes-approved、未 needs-decision、无在途 PR 的科目，
 # 若当前没有该科目的循环任务在运行或排队，则派发一次循环。
-# 用定时而非「循环结束即触发」：空转时结束即重派会形成高速空转烧额度；定时可把空转频率限制在 30 分钟一次。
-# 依赖未满足的泳道（如等待其他科目合并）靠这里被唤醒，无需总监手动清标签。
+# 合并是跨科目解锁的信号（如 #92 合并后，依赖它的科目才可认领新行），因此唤醒所有科目，而不是只唤醒合并的那一个。
+# 每个科目是否真有可认领泳道由循环内的 scripts/wbs/claimable.py 判定，没有则不唤醒对话、不烧额度。
 on:
-  schedule:
-    - cron: '*/30 * * * *'
+  pull_request:
+    types: [closed]
   workflow_dispatch:
 
 permissions:
