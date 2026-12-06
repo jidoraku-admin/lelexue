@@ -1,0 +1,50 @@
+package jidoraku.lelexue.dataplatform;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+/** 载荷样例取自英语 analyticsPayload（apps/english/lib/domain/analytics_upload.dart）的输出格式。 */
+class AnalyticsReceiverTest {
+
+    private AnalyticsReceiver receiver;
+
+    @BeforeEach
+    void setUp() {
+        var ds = MysqlTestDatabase.reset();
+        receiver = new AnalyticsReceiver(new JdbcAnalyticsIngest(ds,
+                Clock.fixed(Instant.parse("2026-12-08T10:00:00Z"), ZoneOffset.UTC)));
+    }
+
+    private static String payload(String id, String type, String props) {
+        return "{\"eventId\":\"" + id + "\",\"userId\":\"u1\",\"subject\":\"english\",\"type\":\"" + type
+                + "\",\"occurredAt\":\"2026-12-08T09:59:00.000Z\",\"unitCode\":\"Unit 1\",\"props\":" + props + "}";
+    }
+
+    @Test
+    void acceptsThenDedupes() {
+        String p = payload("en-u1-0001", "diagnostic_complete",
+                "{\"startBand\":2,\"answered\":8,\"stoppedEarly\":false,\"withinBudget\":true}");
+        assertEquals(AnalyticsReceiver.Outcome.ACCEPTED, receiver.receive(p));
+        assertEquals(AnalyticsReceiver.Outcome.DUPLICATE, receiver.receive(p));
+    }
+
+    @Test
+    void firstOutpostPropsAccepted() {
+        assertEquals(AnalyticsReceiver.Outcome.ACCEPTED, receiver.receive(payload("en-u1-0002",
+                "first_outpost_complete", "{\"attempts\":1,\"elapsedSeconds\":95.5,\"passed\":true}")));
+    }
+
+    @Test
+    void rejectsUnknownTypeUnknownPropAndGarbage() {
+        assertEquals(AnalyticsReceiver.Outcome.REJECTED, receiver.receive(payload("x1", "bogus", "{}")));
+        assertEquals(AnalyticsReceiver.Outcome.REJECTED, receiver.receive(payload("x2", "login", "{\"name\":\"小明\"}")));
+        assertEquals(AnalyticsReceiver.Outcome.REJECTED, receiver.receive(payload("x3", "login", "{\"source\":[1]}")));
+        assertEquals(AnalyticsReceiver.Outcome.REJECTED, receiver.receive("not json"));
+        assertEquals(AnalyticsReceiver.Outcome.REJECTED, receiver.receive("{}"));
+    }
+}
