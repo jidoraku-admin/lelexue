@@ -22,6 +22,27 @@ def pr_merged(n):
     return _pr_cache[n]
 
 
+CLAIM_TITLE = re.compile(r"[（(]([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+)[，,）)]")
+
+
+def claim_gates():
+    path = "docs/automation/claim-gates.json"
+    if not os.path.exists(path):
+        return {}
+    data = json.load(open(path, encoding="utf-8"))
+    return {k: v for k, v in data.items() if not k.startswith("_")}
+
+
+def claimed_ids():
+    """标题带 WBS 编号（如「（CH-15-a）」）的 issue/PR 视为该行已被认领或已产出，不再认领。"""
+    out = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/issues?state=all&per_page=100",
+                          "--jq", ".[] | .title"], capture_output=True, text=True)
+    ids = set()
+    for line in out.stdout.splitlines():
+        ids.update(CLAIM_TITLE.findall(line))
+    return ids
+
+
 def load_rows():
     rows = {}
     for f in sorted(glob.glob("docs/planning/wbs-*.md")):
@@ -42,7 +63,8 @@ def load_rows():
                 continue
             rows[rid] = {"file": os.path.basename(f), "status": d["状态"], "dep": d["依赖"],
                          "lane": d.get("泳道", ""), "title": d.get("三级功能") or d.get("二级功能", ""),
-                         "owner": d.get("负责", ""), "start": d.get("开始", ""), "end": d.get("结束", "")}
+                         "owner": d.get("负责", ""), "start": d.get("开始", ""), "end": d.get("结束", ""),
+                         "sec": d.get("二级功能", "")}
     return rows
 
 
@@ -54,12 +76,30 @@ def effective_done(row):
     return bool(m) and pr_merged(m.group(1))
 
 
+NUM = re.compile(r"\d+\.\d+[a-z]?")
+SEC_NUM = re.compile(r"^(\d+\.\d+[a-z]?)\s")
+
+
+def num_index(rows):
+    idx = {}
+    for rid, r in rows.items():
+        m = SEC_NUM.match(r.get("sec", "") + " ")
+        if m:
+            idx.setdefault(m.group(1), []).append(rid)
+    return idx
+
+
 def dep_ids(dep, rows):
     found = []
     for t in TOKEN.findall(dep):
         if t in rows or any(k.startswith(t + "-") for k in rows):
             found.append(t)
     return found
+
+
+def num_deps(dep, idx):
+    """数字式依赖（如「1.7」「3.2」）映射到二级功能编号相同的行。"""
+    return [t for t in NUM.findall(dep) if t in idx]
 
 
 def dep_done(t, rows):
@@ -71,11 +111,19 @@ def main():
     prefix = sys.argv[1]
     as_json = "--json" in sys.argv
     rows = load_rows()
+    claimed = claimed_ids()
+    gates = claim_gates()
+    idx = num_index(rows)
     claim, blocked = [], []
     for rid, r in rows.items():
         if not r["file"].startswith(f"wbs-{prefix}"):
             continue
         if "RV" in rid or "审核" in r["lane"] or effective_done(r):
+            continue
+        if rid in claimed:
+            continue
+        if rid in gates:
+            blocked.append({"id": rid, "waiting_for": "外部门槛：" + gates[rid]})
             continue
         # 总监负责或持续/上线后的行不由学科泳道认领
         if "总监" in r["owner"] or "总监" in r["lane"] or re.search(r"持续|上线后", r["start"] + r["end"]):
@@ -91,6 +139,11 @@ def main():
             if not ok:
                 unmet = t
                 break
+        if unmet is None:
+            for t in num_deps(r["dep"], idx):
+                if not all(effective_done(rows[x]) for x in idx[t]):
+                    unmet = t
+                    break
         if unmet is None:
             claim.append({"id": rid, "title": r["title"][:40], "dep": r["dep"][:60]})
         else:
