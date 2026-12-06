@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_hub/auth.dart';
+import 'package:lelexue_chinese/entry.dart' as chinese;
 import 'package:lelexue_english/ui/english_session.dart';
 import 'package:lelexue_math/entry.dart' as math;
 import 'package:lelexue_hub/main.dart';
@@ -218,6 +219,30 @@ void main() {
       );
       expect(got, Stage.senior);
       expect(find.text('staged'), findsOneWidget);
+    });
+  });
+
+  group('S-18-b：语文入口接收 UserId（hub 侧）', () {
+    test('注册表构建的语文入口为 ChineseEntry', () {
+      final page = findSubject('chinese')!.build(
+        userId: UserId('s-cn-1'),
+        onExit: () {},
+      );
+      expect(page, isA<chinese.ChineseEntry>());
+    });
+
+    testWidgets('学生登录后进入语文入口页，hub 以登录会话的 UserId 构建入口', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(800, 1200));
+      final auth = AuthController(_FakeAuthClient());
+      await auth.login(type: 'student', loginName: 'kid1', password: 'pw');
+      expect(auth.userId, UserId('s-1'));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SubjectEntryPage(module: findSubject('chinese')!, auth: auth),
+        ),
+      );
+      expect(find.byType(chinese.ChineseEntry), findsOneWidget);
+      // ChineseEntry 尚未保存 userId（语文 CH-17 待补），补上后在此断言字段值。
     });
   });
 
