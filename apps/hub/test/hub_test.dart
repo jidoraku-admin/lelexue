@@ -146,6 +146,35 @@ void main() {
     });
   });
 
+  group('S-18-f：化学入口接收 UserId', () {
+    // 化学入口组件为私有类，只能按运行时类型名与动态字段访问。
+    test('注册表构建的化学入口携带 hub 传入的 UserId', () {
+      final page = findSubject('chemistry')!.build(
+        userId: UserId('s-chem-1'),
+        onExit: () {},
+      );
+      expect(page, isNotNull);
+      expect(page.runtimeType.toString(), '_ChemistryEntry');
+      expect((page! as dynamic).userId, UserId('s-chem-1'));
+    });
+
+    testWidgets('学生登录后进入化学入口页，入口收到登录会话的 UserId', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(800, 1200));
+      final auth = AuthController(_FakeAuthClient());
+      await auth.login(type: 'student', loginName: 'kid1', password: 'pw');
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SubjectEntryPage(module: findSubject('chemistry')!, auth: auth),
+        ),
+      );
+      final finder = find.byWidgetPredicate(
+        (w) => w.runtimeType.toString() == '_ChemistryEntry',
+      );
+      expect(finder, findsOneWidget);
+      expect((tester.widget(finder) as dynamic).userId, UserId('s-1'));
+    });
+  });
+
   group('S-18-e：物理入口接收 UserId', () {
     // 物理入口组件为私有类，只能按运行时类型名与动态字段访问。
     test('注册表构建的物理入口携带 hub 传入的 UserId', () {
