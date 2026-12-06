@@ -41,7 +41,8 @@ def load_rows():
             if not rid or "状态" not in d or "依赖" not in d:
                 continue
             rows[rid] = {"file": os.path.basename(f), "status": d["状态"], "dep": d["依赖"],
-                         "lane": d.get("泳道", ""), "title": d.get("三级功能") or d.get("二级功能", "")}
+                         "lane": d.get("泳道", ""), "title": d.get("三级功能") or d.get("二级功能", ""),
+                         "owner": d.get("负责", ""), "start": d.get("开始", ""), "end": d.get("结束", "")}
     return rows
 
 
@@ -75,6 +76,9 @@ def main():
         if not r["file"].startswith(f"wbs-{prefix}"):
             continue
         if "RV" in rid or "审核" in r["lane"] or effective_done(r):
+            continue
+        # 总监负责或持续/上线后的行不由学科泳道认领
+        if "总监" in r["owner"] or "总监" in r["lane"] or re.search(r"持续|上线后", r["start"] + r["end"]):
             continue
         if not (r["status"].startswith("未开始") or r["status"].startswith("未做")):
             continue
