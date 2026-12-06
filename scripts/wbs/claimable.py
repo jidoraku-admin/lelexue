@@ -126,9 +126,13 @@ def main():
             blocked.append({"id": rid, "waiting_for": "外部门槛：" + gates[rid]})
             continue
         # 总监负责或持续/上线后的行不由学科泳道认领
-        if "总监" in r["owner"] or "总监" in r["lane"] or re.search(r"持续|上线后", r["start"] + r["end"]):
+        owners = [x.strip() for x in re.split(r"[、,，/]", r["owner"]) if x.strip()]
+        director_only = bool(owners) and all("总监" in x for x in owners)
+        if director_only or "总监" in r["lane"] or re.search(r"持续|上线后", r["start"] + r["end"]):
             continue
-        if not (r["status"].startswith("未开始") or r["status"].startswith("未做")):
+        # 可认领 = 未开始/未做，或已定且写明「可开工」（总监定稿后等待依赖）
+        if not (r["status"].startswith("未开始") or r["status"].startswith("未做")
+                or ("已定" in r["status"] and "可开工" in r["status"])):
             continue
         if re.search(r"开工(条件|决定)", r["dep"] + r["status"]):
             blocked.append({"id": rid, "waiting_for": "开工决定（总监）"})
