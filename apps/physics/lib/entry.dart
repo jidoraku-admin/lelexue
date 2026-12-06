@@ -17,22 +17,30 @@ import 'p4_frame_page.dart';
 
 /// hub 调用的学科入口（hub 契约第 2 节）。
 ///
-/// 只接收 [userId] 与 [subject]，返回时调用 [onExit]，由 hub 回到入口页。
+/// 接收 [userId] 与 [subject]，返回时调用 [onExit]，由 hub 回到入口页。
+/// 可选 [stage] 为学生资料中的学段（0029 第 3 条）；null 表示使用物理自身起步学段。
+/// 物理当前只覆盖初中（八年级上册第一章，0025），[stage] 暂不改变内容，仅随入口保存。
 /// 独立运行的 main.dart 保留，不受影响。
 Widget buildSubjectEntry({
   required UserId userId,
   required SubjectCode subject,
   required VoidCallback onExit,
+  Stage? stage,
 }) {
-  return _PhysicsEntry(userId: userId, onExit: onExit);
+  return _PhysicsEntry(userId: userId, onExit: onExit, stage: stage);
 }
 
 class _PhysicsEntry extends StatefulWidget {
-  const _PhysicsEntry({required this.userId, required this.onExit});
+  const _PhysicsEntry({
+    required this.userId,
+    required this.onExit,
+    this.stage,
+  });
 
   // 掌握度事件接入前暂不使用；保留以符合契约。
   final UserId userId;
   final VoidCallback onExit;
+  final Stage? stage;
 
   @override
   State<_PhysicsEntry> createState() => _PhysicsEntryState();
