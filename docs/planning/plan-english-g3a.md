@@ -1,7 +1,7 @@
 # 英语三年级上册 开发规划（EN-P）
 
 - 签名：【设计｜规划-英语｜#923】
-- 范围：人教版三年级上册 Unit 2 至 Unit 6、Revision 1、Revision 2、Appendix（Unit 1 已在 `wbs-english-final-2026-12-03.md`，不重复）。
+- 范围：人教版三年级上册 Unit 2 至 Unit 6、Revision 1、Revision 2、Appendix（Unit 1 已在 `wbs-english.md`，不重复）。
 - 排期口径：事件驱动（0040）。开始、结束列不写日期，依赖只写编号；依赖完成即开工。
 - 本文件为独立规划文件，不修改 `wbs-*.md`；规划行并入 WBS 的时机由总监决定。
 - 开发前置：凡含「设计」的新功能（F2、F4、F5），必须经总监定稿行后才开发；内容类行见 `docs/planning/content/plan-english-g3a.md`（编号 EN-C）。
@@ -9,7 +9,7 @@
 ## 来源清单
 
 - 设计稿：`docs/product/english-features.md`（§1–§14）、`english-summary-v1.md`、`english-v0.16-revision.md`（§6.1 官方目录）、`english-game-design.md`、`english-reward-design.md`、`english-question-bank.md`、`english-illustration-style.md`、`english-mechanic-classification.md`。
-- 现有 WBS（只读）：`docs/planning/wbs-english-final-2026-12-03.md`（EN-T-001 至 EN-T-200 及后续审核行）。
+- 现有 WBS（只读）：`docs/planning/wbs-english.md`（EN-T-001 至 EN-T-200 及后续审核行）。
 - 数据：`docs/data/english-g3a-*.json`、`english-g3a-catalog-check.md`。
 - 决定：0010、0017、0022、0025、0040（依赖只写编号，不写日期）、0047（核对依据）、0048（AI 离线撰写内容）。
 

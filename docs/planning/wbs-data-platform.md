@@ -6,7 +6,7 @@
 编制日期：2026-12-03（v5，全量细化到三级并排泳道；依 0037 更新阶段与已核实的 PR 状态）
 编制：数据平台规划（WBS 全量细化）
 
-依据：`docs/architecture/data-platform-mastery.md`；`docs/architecture/report-v3.md` 第 3 节；`docs/architecture/shared/gamification.md` §9.1、§9.2；`services/data-platform/MASTERY_RULES.md`；`services/data-platform/docs/multi-instance-polling.md`；决定 0022、0027、0029、0030、0031、0032、0033、0037；共通 WBS `wbs-shared.md`（双向闭合见第 7 节）；英语 WBS `wbs-english-final-2026-12-03.md`（样板）。
+依据：`docs/architecture/data-platform-mastery.md`；`docs/architecture/report-v3.md` 第 3 节；`docs/architecture/shared/gamification.md` §9.1、§9.2；`services/data-platform/MASTERY_RULES.md`；`services/data-platform/docs/multi-instance-polling.md`；决定 0022、0027、0029、0030、0031、0032、0033、0037；共通 WBS `wbs-shared.md`（双向闭合见第 7 节）；英语 WBS `wbs-english.md`（样板）。
 
 ## 1. 说明
 
