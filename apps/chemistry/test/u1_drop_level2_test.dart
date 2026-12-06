@@ -1,6 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/core.dart';
+import 'package:lelexue_chemistry/content/chemistry_guide.dart';
+import 'package:lelexue_chemistry/slices/u1_drop_select/u1_drop_select_page.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_drop_level2_content.dart';
 import 'package:lelexue_chemistry/content/unit1_question_loader.dart';
@@ -47,6 +51,32 @@ void main() {
       for (final set in unit1.sets.values) ...set,
     ].map((q) => q.id).toList();
     expect(ids.toSet().length, ids.length);
+  });
+
+  testWidgets('2★ 答错：给出原理解释与「有无新物质」点评，不扣分', (tester) async {
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: U1DropSelectPage(scoring: scoring, questions: questions),
+      ),
+    );
+    final first = questions.first;
+    final wrongKey = first.answerIndex == u1DropChemicalIndex
+        ? const Key('bin-physical')
+        : const Key('bin-chemical');
+    await tester.tap(find.byKey(wrongKey));
+    await tester.pump();
+
+    expect(find.text(first.explanation), findsOneWidget);
+    expect(find.text('向导：$guideLevel2WrongLine'), findsOneWidget);
+    expect(guideLevel2WrongLine, contains('不扣分'));
+    expect(guideLevel2WrongLine, contains('新物质'));
+  });
+
+  test('2★ 每题解释都点明判断依据（新物质）', () {
+    for (final q in questions) {
+      expect(q.explanation, contains('新物质'), reason: q.id);
+    }
   });
 
   test('解析拒绝非法答案字段', () {

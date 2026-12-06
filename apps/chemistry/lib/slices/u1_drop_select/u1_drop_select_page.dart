@@ -157,7 +157,10 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
           Text(q.explanation, key: const Key('drop-explanation')),
           if (_chosen != q.answerIndex) ...[
             const SizedBox(height: 4),
-            Text('向导：$guideWrongLine', key: const Key('guide-wrong')),
+            Text(
+              '向导：${q.level == 2 ? guideLevel2WrongLine : guideWrongLine}',
+              key: const Key('guide-wrong'),
+            ),
           ],
           const SizedBox(height: 12),
           ElevatedButton(
