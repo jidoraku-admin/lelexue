@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:lelexue_chinese/domain/chinese_unit1_adapter.dart';
+import 'package:lelexue_chinese/domain/match_session.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -73,6 +74,33 @@ void main() {
         expect(a.id, b.id);
         expect(a.prompt, isNot(b.prompt));
       }
+    });
+
+    // CH-04-b（语文-41）：按 S-09-e 审核意见核对配对数据契约。
+    test('配对 id 唯一且非空，左右文本都非空', () {
+      final cfg = buildMatchConfig(loadData(), (_) {});
+      expect(cfg.pairs, isNotEmpty);
+      final ids = cfg.pairs.map((p) => p.$1.id).toList();
+      expect(ids.toSet().length, ids.length);
+      for (final (a, b) in cfg.pairs) {
+        expect(a.id, isNotEmpty);
+        expect(a.prompt, isNotEmpty);
+        expect(b.prompt, isNotEmpty);
+      }
+    });
+
+    test('适配层配置驱动会话：全部配对后完成，并逐次经 onAnswer 上报', () {
+      final answers = <GameAnswer>[];
+      final cfg = buildMatchConfig(loadData(), answers.add);
+      final s = MatchSession(cfg);
+      for (var i = 0; i < cfg.pairs.length; i++) {
+        final r = s.rightOrder.indexOf(i);
+        s.tap(MatchSide.left, i);
+        expect(s.tap(MatchSide.right, r), MatchOutcome.correct);
+      }
+      expect(s.isComplete, isTrue);
+      expect(answers.length, cfg.pairs.length);
+      expect(answers.every((a) => a.correct), isTrue);
     });
   });
 
