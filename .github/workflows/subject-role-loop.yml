@@ -372,6 +372,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           N=${{ github.event.pull_request.number }}
+          # 已合并或已关闭的 PR 不需要同步，直接退出（否则会在已结束的 PR 下误报冲突）
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$N" --jq .state)" != "open" ]; then
+            echo "PR #$N 已不是 open 状态，跳过同步。"
+            exit 0
+          fi
           if gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$N/update-branch" >/dev/null 2>&1; then
             echo "已把 main 合并进本 PR 分支（merge，非 force）。"
             exit 0
