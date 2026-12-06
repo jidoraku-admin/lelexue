@@ -59,6 +59,17 @@ void main() {
     expect(ids.toSet().length, ids.length);
   });
 
+  testWidgets('下落选择：页面固定显示向导安全提示', (tester) async {
+    final scoring = ChemistryScoring(userId: UserId('test-user'));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: U1DropSelectPage(scoring: scoring, questions: u1DropQuestions),
+      ),
+    );
+    expect(find.byKey(const Key('guide-safety')), findsOneWidget);
+    expect(find.textContaining('不直视强光，手不靠近热源'), findsOneWidget);
+  });
+
   testWidgets('下落选择：选对后显示答对与解释，选项不可再点', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
