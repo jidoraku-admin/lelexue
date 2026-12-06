@@ -353,11 +353,31 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/${{ github.event.pull_request.number }}/update-branch" >/dev/null 2>&1; then
+          N=${{ github.event.pull_request.number }}
+          if gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$N/update-branch" >/dev/null 2>&1; then
             echo "已把 main 合并进本 PR 分支（merge，非 force）。"
-          else
-            echo "无法自动合并 main（可能无需更新，或存在冲突，需人工处理）。"
+            exit 0
           fi
+          # update-branch 因冲突失败：在本地按行合并 WBS（scripts/wbs/rowmerge.py），非表格冲突则留言
+          REF=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$N" --jq .head.ref)
+          git fetch -q origin "$REF" main
+          git checkout -q -B "$REF" "origin/$REF"
+          if git merge -q --no-edit origin/main >/dev/null 2>&1; then
+            git push -q origin "HEAD:$REF" && echo "main 已合并（本地无冲突）。"
+            exit 0
+          fi
+          CONFLICTS=$(git diff --name-only --diff-filter=U)
+          WBS=$(echo "$CONFLICTS" | grep -E '^docs/planning/wbs-[^/]+\.md$' || true)
+          OTHER=$(echo "$CONFLICTS" | grep -v -E '^docs/planning/wbs-[^/]+\.md$' | grep -v '^$' || true)
+          if [ -n "$WBS" ] && [ -z "$OTHER" ] && python3 scripts/wbs/rowmerge.py $WBS; then
+            git -c user.name="项目总监" -c user.email="noreply@anthropic.com" commit -q -m "merge main（WBS 按行 ID 合并，scripts/wbs/rowmerge.py）"
+            git push -q origin "HEAD:$REF" && echo "WBS 冲突已按行解决并推送。"
+            exit 0
+          fi
+          git merge --abort 2>/dev/null || true
+          BODY="【项目总监】审核前同步 main 失败，自动合并无法解决以下冲突，请作者处理：$(echo $CONFLICTS | tr ' ' '、')"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$N/comments" -f body="$BODY" >/dev/null || true
+          echo "需人工处理的冲突：$CONFLICTS"
 
       - name: 审核模式：总监审核本 PR
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
