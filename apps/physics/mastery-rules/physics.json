@@ -1,6 +1,7 @@
 {
   "subject": "physics",
   "rules": [
-    {"level": 1, "itemType": null, "metric": "accuracy", "threshold": 0.8, "minCount": 5, "window": "all"}
+    {"level": 1, "itemType": null, "metric": "accuracy", "threshold": 0.8, "minCount": 5, "window": "all"},
+    {"level": 3, "itemType": null, "metric": "spaced_review_pass", "threshold": null, "minCount": 2, "window": "all", "reviewGapDays": 3}
   ]
 }

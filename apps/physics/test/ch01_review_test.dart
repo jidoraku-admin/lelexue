@@ -1,0 +1,102 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/data/question_bank.dart';
+import 'package:lelexue_physics/review/review_page.dart';
+import 'package:lelexue_physics/review/review_schedule_book.dart';
+import 'package:lelexue_physics/review/review_session.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/spaced_review/spaced_review.dart';
+
+// PH-113-b：复习题数据、选题与复习卡界面。
+QuestionBank _bank() => const QuestionBankLoader()
+    .parse(File('assets/data/ch01-review.json').readAsStringSync());
+
+const _k1 = 'physics.g8.v1.u01.k001';
+const _k2 = 'physics.g8.v1.u01.k002';
+const _k3 = 'physics.g8.v1.u01.k003';
+const _k4 = 'physics.g8.v1.u01.k004';
+
+DailyReviewPlan _plan(List<String> ids) =>
+    DailyReviewPlan(knowledgePointIds: ids, overflow: 0);
+
+void main() {
+  test('数据：4 个知识点各 2 道选择题，均有解释', () {
+    final bank = _bank();
+    expect(bank.items.length, 8);
+    for (final kp in ch01KnowledgePointNames.keys) {
+      expect(bank.items.where((i) => i.knowledgePoint == kp).length, 2, reason: kp);
+    }
+    for (final it in bank.items) {
+      expect(it.answerKind, 'choice');
+      expect(it.explanation, isNotEmpty);
+      expect(it.options.toSet().length, it.options.length);
+    }
+  });
+
+  test('每次 3 个知识点 × 2 题；任务排在前面的优先', () {
+    final s = Ch01ReviewSelector(_bank()).build(_plan([_k4, _k2, _k1, _k3]));
+    expect(s.cards.map((c) => c.knowledgePointId), [_k4, _k2, _k1]);
+    expect(s.cards.every((c) => c.items.length == 2), isTrue);
+    expect(s.cards.first.title, '参照物');
+  });
+
+  test('没有题的知识点被跳过；空任务得到空复习', () {
+    final s = Ch01ReviewSelector(_bank()).build(_plan(['physics.g8.v1.u99.k001', _k3]));
+    expect(s.cards.map((c) => c.knowledgePointId), [_k3]);
+    expect(Ch01ReviewSelector(_bank()).build(_plan([])).isEmpty, isTrue);
+  });
+
+  test('做错过的题优先；复习题接口按题号返回', () {
+    final sel = Ch01ReviewSelector(_bank(), questionsPerPoint: 1);
+    final second = _bank().items.where((i) => i.knowledgePoint == _k2).last;
+    final ids = sel.provider(
+        knowledgePointId: _k2, wrongQuestionIds: {second.id}, count: 1);
+    expect(ids, [second.id]);
+    expect(
+        sel.provider(knowledgePointId: _k2, wrongQuestionIds: {}, count: 5).length, 2);
+  });
+
+  test('与复习调度簿联调：到期知识点生成复习卡', () {
+    final book = PhysicsReviewBook()
+      ..registerMastered(_k1, DateTime(2026, 12, 10))
+      ..registerMastered(_k3, DateTime(2026, 12, 10));
+    final plan = book.planToday(DateTime(2026, 12, 11));
+    final s = Ch01ReviewSelector(_bank()).build(plan);
+    expect(s.cards.map((c) => c.knowledgePointId).toSet(), {_k1, _k3});
+  });
+
+  testWidgets('界面：逐题作答、答后显示解释，结束回传每点答对数', (tester) async {
+    final session = Ch01ReviewSelector(_bank()).build(_plan([_k2, _k4]));
+    List<ReviewCardResult>? got;
+    await tester.pumpWidget(MaterialApp(
+        home: ReviewPage(session: session, onFinished: (r) => got = r)));
+    expect(find.byKey(const Key('review-card-title')), findsOneWidget);
+    for (final card in session.cards) {
+      for (final it in card.items) {
+        // 第一张卡全答对，第二张卡全选错。
+        final right = card.knowledgePointId == _k2;
+        final pick = right
+            ? it.correctIndex!
+            : List.generate(it.options.length, (i) => i)
+                .firstWhere((i) => i != it.correctIndex);
+        await tester.tap(find.byKey(Key('review-option-$pick')));
+        await tester.pump();
+        expect(find.byKey(const Key('review-explanation')), findsOneWidget);
+        await tester.tap(find.byKey(const Key('review-next')));
+        await tester.pump();
+      }
+    }
+    await tester.pump();
+    expect(got, isNotNull);
+    expect(got!.map((r) => (r.knowledgePointId, r.correct, r.total)),
+        [(_k2, 2, 2), (_k4, 0, 2)]);
+    expect(find.text('复习完成'), findsOneWidget);
+  });
+
+  testWidgets('界面：无到期知识点时给出提示', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+        home: ReviewPage(session: const ReviewSession([]), onFinished: (_) {})));
+    expect(find.text('今天没有需要复习的知识点。'), findsOneWidget);
+  });
+}

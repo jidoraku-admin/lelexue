@@ -2,7 +2,7 @@
 
 - 分级：中事（共通范围调整，不改变学习路径与游戏机制）；涉及分享与推荐奖励的上线部分须经法务复核
 - 状态：真人裁定（2026-12-03 对话）；项目总监记录
-- 关联：0022 第 3 条（被修订）、0011、0004、0006、0010、docs/architecture/shared/gamification.md、docs/planning/wbs-shared.md（S-22、S-23、S-24）、docs/planning/wbs-english-final-2026-12-03.md（B-7、第 14 节）
+- 关联：0022 第 3 条（被修订）、0011、0004、0006、0010、docs/architecture/shared/gamification.md、docs/planning/wbs-shared.md（S-22、S-23、S-24）、docs/planning/wbs-english.md（B-7、第 14 节）
 
 ## 一、决定内容
 
@@ -15,7 +15,7 @@
 
 - 0022 第 3 条：按第一节第 3 条修订。
 - `wbs-shared.md`：S-22 收窄为徽章与积分规则；S-23 改为优先动工；S-24 纳入共通，实现待法务。
-- `wbs-english-final-2026-12-03.md`：新增阻塞项 B-7；14.1 不再依赖共通游戏化规则；14.2、14.3 依赖 B-7。
+- `wbs-english.md`：新增阻塞项 B-7；14.1 不再依赖共通游戏化规则；14.2、14.3 依赖 B-7。
 - 英语的 14.4 装饰与 14.5 宝箱不使用积分。依据：`english-reward-design.md`，奖励只与掌握挂钩，宝箱不设付费加速，随机概率公开。
 
 ## 三、待真人确认（不在本决定内执行）

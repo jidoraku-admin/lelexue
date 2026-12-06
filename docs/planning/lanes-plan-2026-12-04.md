@@ -6,7 +6,7 @@
 
 | 泳道 | 负责范围 | 排期依据 | 起点 |
 |---|---|---|---|
-| 英语 | apps/english，#2、#7 | wbs-english-final-2026-12-03 | 12/04 |
+| 英语 | apps/english，#2、#7 | wbs-english | 12/04 |
 | 数学 | apps/math，#3 | wbs-math | 12/04 |
 | 语文 | apps/chinese，#4 | wbs-chinese | 12/04 |
 | 物理 | apps/physics，#5 | wbs-physics | 12/04 |
