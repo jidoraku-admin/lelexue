@@ -1,11 +1,12 @@
 name: 科目循环看门狗
 
-# 每当一次科目循环结束时检查（事件驱动，不用定时器）：登记表中已开通、已 lanes-approved、未 needs-decision 的科目，
-# 若当前没有该科目的循环任务在运行或排队，则派发一次循环，防止循环链断开后无人续接。
+# 每 30 分钟定时检查：登记表中已开通、已 lanes-approved、未 needs-decision、无在途 PR 的科目，
+# 若当前没有该科目的循环任务在运行或排队，则派发一次循环。
+# 用定时而非「循环结束即触发」：空转时结束即重派会形成高速空转烧额度；定时可把空转频率限制在 30 分钟一次。
+# 依赖未满足的泳道（如等待其他科目合并）靠这里被唤醒，无需总监手动清标签。
 on:
-  workflow_run:
-    workflows: ["科目事件循环"]
-    types: [completed]
+  schedule:
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -45,6 +46,9 @@ jobs:
             case " $LABELS " in *" lanes-approved "*) ;; *) echo "$LABEL：未 lanes-approved，跳过"; continue;; esac
             case " $LABELS " in *" needs-decision "*) echo "$LABEL：needs-decision，跳过"; continue;; esac
             if echo "$ACTIVE" | grep -qx "$LABEL"; then echo "$LABEL：正在运行，跳过"; continue; fi
+            PFX=$(echo "$row" | jq -r .branch_prefix)
+            OPENPR=$(gh api "repos/$R/pulls?state=open&per_page=100" --jq "[.[] | select(.head.ref | startswith(\"$PFX\"))] | length")
+            if [ "$OPENPR" -gt 0 ]; then echo "$LABEL：有 $OPENPR 个在途 PR，等待合并事件，跳过"; continue; fi
             gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
               -f ref=main -f "inputs[subject]=$KEY" -f "inputs[slot]=" > /dev/null
             echo "$LABEL：已派发（$KEY）"

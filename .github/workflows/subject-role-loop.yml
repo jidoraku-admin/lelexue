@@ -323,15 +323,13 @@ jobs:
           else
             NEXT=$((IDLE+1))
           fi
-          STOP=false
-          if [ "$NEW_PR" -eq 0 ] && [ "$ACTIVE" -eq 0 ] && [ "$NEXT" -ge 3 ]; then STOP=true; fi
-          # 停止时把计数清零，人工移除 needs-decision 后可重新开始
+          # 不再因空转加 needs-decision：那会把「等依赖」变成「等总监」，且看门狗会跳过该科目导致永久停死。
+          # 空转只计数（用于日志），由看门狗定时唤醒。
           MARK=$NEXT
-          if [ "$STOP" = true ]; then MARK=0; fi
           CLEAN=$(printf '%s' "$BODY" | sed "/<!-- loop-idle-slot-$SLOT: [0-9]* -->/d")
           printf '%s\n\n<!-- loop-idle-slot-%s: %s -->\n' "$CLEAN" "$SLOT" "$MARK" > /tmp/body.md
           gh api -X PATCH "repos/$R/issues/$ISSUE" -F "body=@/tmp/body.md" > /dev/null
-          if [ "$NEW_PR" -eq 0 ] && [ "$ACTIVE" -eq 0 ] && [ "$OPEN" -eq 0 ]; then
+          if [ "$NEW_PR" -eq 0 ] && [ "$ACTIVE" -eq 0 ] && [ "$OPEN" -eq 0 ] && [ "$NEXT" -eq 1 ]; then
             [ -n "$FINAL" ] || FINAL="（本轮对话没有输出文字说明）"
             gh api -X POST "repos/$R/issues/$ISSUE/comments" \
               -f body="$(printf '【事件循环｜%s｜#%s】本轮无新 PR，对话最终说明：\n\n%s' "$SUBJECT" "$ISSUE" "$FINAL")" > /dev/null || true
@@ -344,16 +342,13 @@ jobs:
             echo "科目有 $OPEN 个在途 PR，等待审核合并事件推进，本轮不派发。"
             exit 0
           fi
-          if [ "$STOP" = true ]; then
-            gh api -X POST "repos/$R/issues/$ISSUE/labels" -f "labels[]=needs-decision" > /dev/null
-            gh api -X POST "repos/$R/issues/$ISSUE/comments" \
-              -f body="【事件循环｜${SUBJECT}｜#${ISSUE}】连续 3 轮没有新 PR，已停止，加 needs-decision 等待总监决定。" > /dev/null
-            echo "连续 3 轮无新 PR，已停止。"
+          if [ "$NEW_PR" -eq 0 ] && [ "$ACTIVE" -eq 0 ]; then
+            echo "本轮无推进（连续 $NEXT 轮）：不自派发、不加 needs-decision，等待看门狗定时唤醒。"
             exit 0
           fi
           gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
             -f ref=main -f "inputs[subject]=$SUBJECT" -f "inputs[slot]=${{ matrix.slot }}"
-          echo "本轮无新 PR（连续 $NEXT 轮），已派发下一轮。"
+          echo "本轮有推送但未开 PR，已派发下一轮。"
 
       - name: 审核前同步 main（不 force-push，冲突时仅记录）
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
