@@ -1,0 +1,85 @@
+{
+  "bank": "physics.g8.v1.u01.review",
+  "items": [
+    {
+      "id": "physics.g8.v1.u01.i701", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.choice", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：用分度值为 1 mm 的刻度尺测得物体长度为 3.45 cm，其中哪一位是估读值？" },
+      "options": [{ "text": "3" }, { "text": "4" }, { "text": "5" }, { "text": "没有估读值" }],
+      "answer": { "kind": "choice", "index": 2 },
+      "explanation": { "text": "分度值为 1 mm 时，3.4 cm 是从刻度上直接读出的准确值，最后一位 5 是估读到 0.1 mm 的估读值。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）。上线前须教研抽查。", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i702", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.choice", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：某同学记录物体长度为 12.3 cm，只有最后一位是估读值，他用的刻度尺分度值是多少？" },
+      "options": [{ "text": "1 mm" }, { "text": "1 cm" }, { "text": "1 dm" }, { "text": "0.1 mm" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "explanation": { "text": "最后一位（0.1 cm）是估读位，它前一位的厘米位是准确值，所以分度值是 1 cm。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）。上线前须教研抽查。", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i703", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k002"], "itemType": "physics.choice", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：小车 4 s 内通过的路程是 10 m，它的平均速度是多少？" },
+      "options": [{ "text": "0.4 m/s" }, { "text": "2.5 m/s" }, { "text": "14 m/s" }, { "text": "40 m/s" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "explanation": { "text": "平均速度 = 路程 ÷ 时间 = 10 m ÷ 4 s = 2.5 m/s。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）。上线前须教研抽查。", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i704", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k002"], "itemType": "physics.choice", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：10 m/s 合多少 km/h？" },
+      "options": [{ "text": "10 km/h" }, { "text": "36 km/h" }, { "text": "3.6 km/h" }, { "text": "100 km/h" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "explanation": { "text": "1 m/s = 3.6 km/h，所以 10 m/s = 36 km/h。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）。上线前须教研抽查。", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i705", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k003"], "itemType": "physics.choice", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：物体做匀速直线运动，最重要的特点是什么？" },
+      "options": [{ "text": "速度越来越大" }, { "text": "相同时间内通过的路程相等" }, { "text": "路程越来越长" }, { "text": "时间越来越短" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "explanation": { "text": "匀速直线运动沿直线、速度不变，相同时间内通过的路程相等。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）。上线前须教研抽查。", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i706", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k003"], "itemType": "physics.choice", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：小车每 1 s 内通过的路程依次为 3 m、5 m、7 m，它的运动属于哪一种？" },
+      "options": [{ "text": "匀速直线运动" }, { "text": "变速直线运动" }, { "text": "静止" }, { "text": "无法判断" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "explanation": { "text": "相同时间内通过的路程不相等，速度在变化，是变速直线运动。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）。上线前须教研抽查。", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i707", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k004"], "itemType": "physics.choice", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：「看山恰似走来迎」，说山在「走」，是以什么为参照物？" },
+      "options": [{ "text": "山自己" }, { "text": "河岸" }, { "text": "乘坐的船" }, { "text": "天空的云" }],
+      "answer": { "kind": "choice", "index": 2 },
+      "explanation": { "text": "人乘船前进，以船为参照物，山与船的距离不断变小，所以看上去山在「走来」。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）。上线前须教研抽查。", "generator": "manual" },
+      "version": 1, "status": "draft"
+    },
+    {
+      "id": "physics.g8.v1.u01.i708", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["physics.g8.v1.u01.k004"], "itemType": "physics.choice", "level": 1, "difficulty": 1,
+      "stem": { "text": "灯灯：并排同向匀速行驶的两辆车速度相同，以其中一辆为参照物，另一辆是怎样的？" },
+      "options": [{ "text": "向前运动" }, { "text": "向后运动" }, { "text": "静止" }, { "text": "无法判断" }],
+      "answer": { "kind": "choice", "index": 2 },
+      "explanation": { "text": "两车速度相同，相对位置不变，以其中一辆为参照物，另一辆是静止的。" },
+      "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）。上线前须教研抽查。", "generator": "manual" },
+      "version": 1, "status": "draft"
+    }
+  ]
+}

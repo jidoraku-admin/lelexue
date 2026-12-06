@@ -1,0 +1,94 @@
+// 第一章复习题选取（PH-113-b，物理-121）。
+//
+// 依据：docs/product/physics.md §2.1 第 5 条；题量定为每次 3 个知识点 × 每点 2 题。
+// 只做选题，不做调度：哪些知识点到期由 [PhysicsReviewBook.planToday] 决定（PH-113-a）。
+import 'package:shared/spaced_review/spaced_review.dart';
+
+import '../data/question_bank.dart';
+
+/// 第一章复习题库文件。
+const ch01ReviewAsset = 'assets/data/ch01-review.json';
+
+/// 第一章知识点名称（复习卡标题用）。
+const ch01KnowledgePointNames = <String, String>{
+  'physics.g8.v1.u01.k001': '刻度尺读数',
+  'physics.g8.v1.u01.k002': '平均速度',
+  'physics.g8.v1.u01.k003': '匀速与变速',
+  'physics.g8.v1.u01.k004': '参照物',
+};
+
+/// 一张复习卡：一个知识点及其题目。
+class ReviewCard {
+  const ReviewCard({
+    required this.knowledgePointId,
+    required this.title,
+    required this.items,
+  });
+
+  final String knowledgePointId;
+  final String title;
+  final List<BankItem> items;
+}
+
+/// 一次复习：若干张复习卡。
+class ReviewSession {
+  const ReviewSession(this.cards);
+
+  final List<ReviewCard> cards;
+
+  bool get isEmpty => cards.isEmpty;
+}
+
+class Ch01ReviewSelector {
+  const Ch01ReviewSelector(
+    this.bank, {
+    this.pointsPerSession = 3,
+    this.questionsPerPoint = 2,
+    this.names = ch01KnowledgePointNames,
+  });
+
+  final QuestionBank bank;
+  final int pointsPerSession;
+  final int questionsPerPoint;
+  final Map<String, String> names;
+
+  /// 按共通约定的复习题接口返回题号：做错过的题优先，其余按题库顺序。
+  ReviewQuestionProvider get provider => ({
+        required String knowledgePointId,
+        required Set<String> wrongQuestionIds,
+        required int count,
+      }) =>
+          [for (final it in _pick(knowledgePointId, wrongQuestionIds, count)) it.id];
+
+  /// 由今日任务生成复习：取任务中前 [pointsPerSession] 个有题的知识点，
+  /// 任务里排在前面的（强化队列、到期早的）优先。
+  ReviewSession build(
+    DailyReviewPlan plan, {
+    Set<String> wrongQuestionIds = const {},
+  }) {
+    final cards = <ReviewCard>[];
+    for (final kp in plan.knowledgePointIds) {
+      if (cards.length >= pointsPerSession) break;
+      final items = _pick(kp, wrongQuestionIds, questionsPerPoint);
+      if (items.isEmpty) continue;
+      cards.add(ReviewCard(
+        knowledgePointId: kp,
+        title: names[kp] ?? kp,
+        items: items,
+      ));
+    }
+    return ReviewSession(cards);
+  }
+
+  List<BankItem> _pick(String kp, Set<String> wrong, int count) {
+    final own = [
+      for (final it in bank.items)
+        if (it.knowledgePoint == kp && it.answerKind == 'choice') it,
+    ];
+    final wrongFirst = [
+      ...own.where((it) => wrong.contains(it.id)),
+      ...own.where((it) => !wrong.contains(it.id)),
+    ];
+    return wrongFirst.take(count).toList();
+  }
+}

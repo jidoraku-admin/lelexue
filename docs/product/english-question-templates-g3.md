@@ -1,6 +1,6 @@
 # 英语题型模板定稿（三年级上册，WBS 2.1，英语-07）
 
-- 关联：#2、#566；WBS `docs/planning/wbs-english-final-2026-12-03.md` 2.1
+- 关联：#2、#566；WBS `docs/planning/wbs-english.md` 2.1
 - 依据：`english.md` §1.3（模板只描述结构，不含原文）、`english-question-bank.md` §2（选题与星级用途）、`english-features.md`（五类题型）、`docs/architecture/shared/question-model.md`（字段、`level`、答案结构）
 - 范围：第一单元五类题型的模板；Unit 2、3 只复用，不新增（0025）
 
