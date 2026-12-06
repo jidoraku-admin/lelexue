@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""按实际状态计算某科目本轮可认领的 WBS 行（只读，不改任何文件）。
+
+用法：python3 scripts/wbs/claimable.py <科目文件前缀，如 math|shared> [--json]
+依赖以 GH_TOKEN 查询 PR 实际状态：状态列里写「PR #N」且该 PR 已合并，视为完成。
+可认领 = 状态为「未开始/未做」、非审核行、且全部依赖（表内可识别的）已完成。
+输出：可认领行（ID、功能、依赖）与阻塞行（首个未满足的依赖），便于判断空转原因。
+"""
+import glob, json, os, re, subprocess, sys
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "jidoraku-admin/lelexue")
+PR_REF = re.compile(r"PR #(\d+)")
+TOKEN = re.compile(r"[A-Za-z]+[0-9]*(?:-[A-Za-z0-9]+)+")
+_pr_cache = {}
+
+
+def pr_merged(n):
+    if n not in _pr_cache:
+        out = subprocess.run(["gh", "api", f"repos/{REPO}/pulls/{n}", "--jq", ".merged"],
+                             capture_output=True, text=True)
+        _pr_cache[n] = out.stdout.strip() == "true"
+    return _pr_cache[n]
+
+
+def load_rows():
+    rows = {}
+    for f in sorted(glob.glob("docs/planning/wbs-*.md")):
+        hdr = None
+        for line in open(f, encoding="utf-8"):
+            if not line.startswith("|"):
+                hdr = None
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if cells and cells[0] == "编号":
+                hdr = cells
+                continue
+            if not hdr or set(cells[0]) <= set("-: ") or len(cells) < len(hdr):
+                continue
+            d = dict(zip(hdr, cells))
+            rid = d.get("编号", "")
+            if not rid or "状态" not in d or "依赖" not in d:
+                continue
+            rows[rid] = {"file": os.path.basename(f), "status": d["状态"], "dep": d["依赖"],
+                         "lane": d.get("泳道", ""), "title": d.get("三级功能") or d.get("二级功能", "")}
+    return rows
+
+
+def effective_done(row):
+    s = row["status"]
+    if s.startswith("已完成"):
+        return True
+    m = PR_REF.search(s)
+    return bool(m) and pr_merged(m.group(1))
+
+
+def dep_ids(dep, rows):
+    found = []
+    for t in TOKEN.findall(dep):
+        if t in rows or any(k.startswith(t + "-") for k in rows):
+            found.append(t)
+    return found
+
+
+def dep_done(t, rows):
+    members = [r for k, r in rows.items() if k == t or k.startswith(t + "-")]
+    return bool(members) and all(effective_done(r) for r in members), members
+
+
+def main():
+    prefix = sys.argv[1]
+    as_json = "--json" in sys.argv
+    rows = load_rows()
+    claim, blocked = [], []
+    for rid, r in rows.items():
+        if not r["file"].startswith(f"wbs-{prefix}"):
+            continue
+        if "RV" in rid or "审核" in r["lane"] or effective_done(r):
+            continue
+        if not (r["status"].startswith("未开始") or r["status"].startswith("未做")):
+            continue
+        if re.search(r"开工(条件|决定)", r["dep"] + r["status"]):
+            blocked.append({"id": rid, "waiting_for": "开工决定（总监）"})
+            continue
+        unmet = None
+        for t in dep_ids(r["dep"] + " " + r["status"], rows):
+            ok, _ = dep_done(t, rows)
+            if not ok:
+                unmet = t
+                break
+        if unmet is None:
+            claim.append({"id": rid, "title": r["title"][:40], "dep": r["dep"][:60]})
+        else:
+            blocked.append({"id": rid, "waiting_for": unmet})
+    if as_json:
+        print(json.dumps({"claimable": claim, "blocked": blocked}, ensure_ascii=False))
+        return
+    print(f"可认领 {len(claim)} 行：" + " ".join(c["id"] for c in claim))
+    for c in claim:
+        print(f"  {c['id']} | {c['title']} | 依赖：{c['dep']}")
+    print(f"阻塞 {len(blocked)} 行（首个未满足依赖）：")
+    for b in blocked[:40]:
+        print(f"  {b['id']} 等 {b['waiting_for']}")
+
+
+if __name__ == "__main__":
+    main()

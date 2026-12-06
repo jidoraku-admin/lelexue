@@ -256,13 +256,26 @@ jobs:
             GRANT ALL ON dp_test.* TO 'dp_ci'@'%';
             FLUSH PRIVILEGES;"
 
+      - name: 核实可认领泳道（按 PR 实际合并与依赖，只读）
+        id: claim
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUBJECT: ${{ needs.resolve.outputs.subject }}
+        run: |
+          set -euo pipefail
+          OUT=$(python3 scripts/wbs/claimable.py "$SUBJECT")
+          COUNT=$(printf '%s' "$OUT" | head -1 | grep -oE '可认领 [0-9]+' | grep -oE '[0-9]+')
+          echo "$OUT"
+          { echo "count=$COUNT"; echo "list<<CLAIM_EOF"; echo "$OUT"; echo "CLAIM_EOF"; } >> "$GITHUB_OUTPUT"
+
       - name: 记录本轮开始时间
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         run: echo "RUN_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
 
       - name: 工作模式：唤起科目对话推进一步
         id: work
-        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && steps.claim.outputs.count != '0'
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -273,7 +286,10 @@ jobs:
             你是乐乐学项目的「${{ needs.resolve.outputs.label }}对话」，负责 #${{ needs.resolve.outputs.issue }}。
             签名格式为【工作类型｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】，工作类型按 CLAUDE.md（设计、开发、运营、能力）。
             这是无人值守运行，不要提问；大事由你决定并记录。
-            并行槽：你是本科目的第 ${{ matrix.slot }} 槽（同科目共 2 槽并行，各槽互不交叉）。依据 WBS 的依赖与「并行关系」列，找出本轮可推进的泳道，按 WBS 行号顺序排列，已有 issue 的泳道视为已被认领、跳过；你只认领排在第 ${{ matrix.slot }} 位的那一条。若该槽位没有可认领的泳道，按第 2 条的规则留言说明后退出。
+            并行槽：你是本科目的第 ${{ matrix.slot }} 槽（同科目共 2 槽并行，各槽互不交叉）。
+            已核实可认领泳道（由脚本依据 WBS 状态、PR 实际合并情况与依赖计算，这是认领的唯一依据，不要再凭 prose 判断阻塞）：
+            ${{ steps.claim.outputs.list }}
+            你只能从上表「可认领」中认领，按行号顺序排列，已有 issue 的泳道视为已被认领、跳过；你只认领排在第 ${{ matrix.slot }} 位的那一条。上表阻塞行一律不认领。若该槽位没有可认领的泳道，按第 2 条的规则留言说明后退出。
 
             1. 读取 CLAUDE.md、docs/ownership.md、docs/planning/ 中本科目的 WBS，以及 docs/decisions/ 中最新的决定（尤其 0040：日期仅作参考，依赖完成即开工）。读取 #${{ needs.resolve.outputs.issue }} 的最新内容与评论。
             2. 找出可推进的一步：依据依赖关系与阶段标签，只做一步。只有进入开发的依据需要总监定稿；收集数据、设计故事情节等非开发任务不需要定稿，直接执行。WBS 中标注「已定」且依赖已满足的行可以开工。
