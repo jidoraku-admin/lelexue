@@ -159,6 +159,20 @@ def main():
             claim.append({"id": rid, "title": r["title"][:40], "dep": r["dep"][:60]})
         else:
             blocked.append({"id": rid, "waiting_for": unmet})
+    # 状态规范检查：被依赖的行若写「已定」却没有「可开工」，认领脚本会把它当成未完成。
+    # 决定型定稿应写「已完成（定稿，决定号）」；开发型应写「已定（…可开工）」。输出到 stderr，不影响 JSON。
+    for b in blocked:
+        t = b.get("waiting_for", "")
+        if not isinstance(t, str) or not t or t.startswith(("外部门槛", "开工决定")):
+            continue
+        for mid, m in rows.items():
+            if not (mid == t or mid.startswith(t + "-")):
+                continue
+            st = m["status"]
+            if st.startswith("已定") and "可开工" not in st and not effective_done(m):
+                print(f"[状态规范] {mid} 被 {b['id']} 依赖，但状态为「{st[:30]}」。"
+                      f"决定型定稿请写「已完成（定稿，决定号）」，开发型请写「已定（…可开工）」。",
+                      file=sys.stderr)
     if as_json:
         print(json.dumps({"claimable": claim, "blocked": blocked}, ensure_ascii=False))
         return
