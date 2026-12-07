@@ -62,6 +62,17 @@ class _Unit01PageState extends State<Unit01Page> {
     _concept = null;
     if (!widget.showConcepts || _index >= widget.items.length) return;
     final item = widget.items[_index];
+    if (item.game == 'observe_choice') {
+      // MA-04-i：k002 并排计数、k005 遮挡、k006 六个面，各自答题前播一次。
+      final kind = switch (item.id.split('.').last) {
+        'k002' => ConceptKind.frontCount,
+        'k005' => ConceptKind.occlusion,
+        'k006' => ConceptKind.cubeFaces,
+        _ => null,
+      };
+      if (kind != null && _played.add(kind)) _concept = kind;
+      return;
+    }
     if (item.game != 'match_viewpoint') return;
     final isTop = item.id.endsWith('.k001') || item.id.endsWith('.k004');
     for (final k in [ConceptKind.viewpoint, if (isTop) ConceptKind.topview]) {
@@ -84,9 +95,7 @@ class _Unit01PageState extends State<Unit01Page> {
     }
     setState(() {
       _solved = correct;
-      _feedback = correct
-          ? '对啦！你已经会从不同的地方看啦。'
-          : (item.hint ?? '别着急，换个角度再看一次。');
+      _feedback = correct ? '对啦！你已经会从不同的地方看啦。' : (item.hint ?? '别着急，换个角度再看一次。');
     });
   }
 
@@ -132,9 +141,16 @@ class _Unit01PageState extends State<Unit01Page> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Text('视视：我是视视！同一个东西，换个地方看，样子可能不一样哦。', key: Key('guide-opening')),
+          const Text(
+            '视视：我是视视！同一个东西，换个地方看，样子可能不一样哦。',
+            key: Key('guide-opening'),
+          ),
           const SizedBox(height: 12),
-          Text(item.prompt, key: const Key('prompt'), style: const TextStyle(fontSize: 20)),
+          Text(
+            item.prompt,
+            key: const Key('prompt'),
+            style: const TextStyle(fontSize: 20),
+          ),
           const SizedBox(height: 16),
           for (final option in item.options)
             Padding(

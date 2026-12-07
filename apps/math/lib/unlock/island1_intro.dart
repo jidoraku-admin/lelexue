@@ -21,6 +21,10 @@ AnimationService buildMathAnimationService() {
   // MA-03-i：视角配对概念动画（键与 unit01/concept_animation.dart 一致）。
   s.register(AnimationKey('math.concept.viewpoint'), AnimationKind.oneShot);
   s.register(AnimationKey('math.concept.topview'), AnimationKind.oneShot);
+  // MA-04-i：观察选择概念动画（键与 unit01/concept_animation.dart 一致）。
+  s.register(AnimationKey('math.concept.frontcount'), AnimationKind.oneShot);
+  s.register(AnimationKey('math.concept.occlusion'), AnimationKind.oneShot);
+  s.register(AnimationKey('math.concept.cubefaces'), AnimationKind.oneShot);
   return s;
 }
 
