@@ -1,0 +1,108 @@
+// 概念动画播放器（PH-101-e，Refs #5）：经 S-12-d 封装（AnimationService）调用，不直接引入引擎（0023 第 5 条）。
+// 逐镜头播放 StorySegment；可随时跳过，跳过与播完都不影响学习进度（0043：单段 30–60 秒可跳过）。
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
+import 'package:shared/animation/animation_impl.dart';
+
+import '../story/race_story.dart';
+
+class ConceptPlayer extends StatefulWidget {
+  const ConceptPlayer({
+    super.key,
+    required this.segment,
+    required this.animationKey,
+    required this.service,
+    this.onFinished,
+  });
+
+  final StorySegment segment;
+  final AnimationKey animationKey;
+  final AnimationService service;
+
+  /// 播完或跳过后回调；参数 true 表示被跳过。
+  final void Function(bool skipped)? onFinished;
+
+  @override
+  State<ConceptPlayer> createState() => _ConceptPlayerState();
+}
+
+class _ConceptPlayerState extends State<ConceptPlayer> {
+  AnimationHandle? _handle;
+  Timer? _timer;
+  int _index = 0;
+  bool _done = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // 键未登记时仍按占位镜头表播放（widget 回退，0023 第 4 条）。
+    if (widget.service.isAvailable(widget.animationKey)) {
+      _handle = widget.service.create(widget.animationKey)..play();
+    }
+    _schedule();
+  }
+
+  void _schedule() {
+    _timer = Timer(
+        Duration(seconds: widget.segment.shots[_index].seconds), _advance);
+  }
+
+  void _advance() {
+    if (_index + 1 >= widget.segment.shots.length) {
+      _finish(false);
+    } else {
+      setState(() => _index++);
+      _schedule();
+    }
+  }
+
+  void _finish(bool skipped) {
+    if (_done) return;
+    _timer?.cancel();
+    _handle?.dispose();
+    _handle = null;
+    setState(() => _done = true);
+    widget.onFinished?.call(skipped);
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _handle?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_done) return const SizedBox.shrink();
+    final shot = widget.segment.shots[_index];
+    return Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(height: 220, child: StoryShotView(shot: shot)),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              key: const Key('concept-skip'),
+              onPressed: () => _finish(true),
+              child: const Text('跳过'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// K1 长度测量在 P1 讲解段使用的资源键（登记见 [k1ServiceFor]）。
+final k1AnimationKey = AnimationKey('physics.ch01.k1_ruler');
+
+/// 默认服务：登记 K1 为一次性动画，无引擎时回退 widget。
+AnimationService k1ServiceFor() {
+  final s = DefaultAnimationService();
+  s.register(k1AnimationKey, AnimationKind.oneShot);
+  return s;
+}
