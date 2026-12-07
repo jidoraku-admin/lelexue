@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 import 'mastery/mastery_tracker.dart';
+import 'unlock/island1_intro.dart';
 import 'unlock/island_entry_page.dart';
 import 'unlock/island_unlock.dart';
 import 'unit01/unit01_loader.dart';
@@ -31,6 +32,7 @@ class MathEntry extends StatefulWidget {
     required this.userId,
     required this.onExit,
     this.loadUnit01Source,
+    this.playIsland1Intro = true,
   });
 
   final UserId userId;
@@ -39,6 +41,9 @@ class MathEntry extends StatefulWidget {
   /// 第 1 单元数据读取方式；测试时可替换。
   final Future<String> Function()? loadUnit01Source;
 
+  /// 首次进入第 1 岛时播放入岛过场（MA-02-c，可跳过）；测试可关闭。
+  final bool playIsland1Intro;
+
   @override
   State<MathEntry> createState() => _MathEntryState();
 }
@@ -46,6 +51,38 @@ class MathEntry extends StatefulWidget {
 class _MathEntryState extends State<MathEntry> {
   // 经验与等级（#191）：仅本次会话内累计，持久化待数据平台接入。
   final XpLedger _ledger = XpLedger();
+  bool _introPlayed = false;
+
+  void _openUnit01() {
+    final nav = Navigator.of(context);
+    void openUnit() => nav.push(
+      MaterialPageRoute(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: const Text('第 1 单元 观察物体')),
+          body: Unit01Loader(
+            loadSource: widget.loadUnit01Source,
+            onMasteryDrafts: _onMasteryDrafts,
+          ),
+        ),
+      ),
+    );
+    if (!widget.playIsland1Intro || _introPlayed) {
+      openUnit();
+      return;
+    }
+    _introPlayed = true;
+    // 过场播完或跳过后关闭过场，进入单元页。
+    nav.push(
+      MaterialPageRoute(
+        builder: (_) => Island1IntroPage(
+          onDone: () {
+            nav.pop();
+            openUnit();
+          },
+        ),
+      ),
+    );
+  }
 
   // 岛屿解锁门槛（占位，见 unlock/island_unlock.dart）。
   static const _unlocks = IslandUnlockTable();
@@ -94,17 +131,7 @@ class _MathEntryState extends State<MathEntry> {
           const SizedBox(height: 12),
           ElevatedButton(
             key: const Key('math-unit01'),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => Scaffold(
-                  appBar: AppBar(title: const Text('第 1 单元 观察物体')),
-                  body: Unit01Loader(
-                    loadSource: widget.loadUnit01Source,
-                    onMasteryDrafts: _onMasteryDrafts,
-                  ),
-                ),
-              ),
-            ),
+            onPressed: _openUnit01,
             child: const Text('第 1 单元 观察物体（6 关）'),
           ),
           const SizedBox(height: 12),
