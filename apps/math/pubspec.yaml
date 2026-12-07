@@ -22,3 +22,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/
+    - assets/images/shishi/
+    - assets/images/shishi/2.0x/
+    - assets/images/shishi/3.0x/
