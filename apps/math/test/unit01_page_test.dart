@@ -14,7 +14,11 @@ const _item = Unit01Item(
 
 void main() {
   testWidgets('答对时显示正确反馈', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: Unit01Page(items: [_item]))));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: Unit01Page(items: [_item], showConcepts: false)),
+      ),
+    );
     await tester.tap(find.byKey(const Key('option-2')));
     await tester.pump();
     expect(find.byKey(const Key('feedback')), findsOneWidget);
@@ -22,7 +26,11 @@ void main() {
   });
 
   testWidgets('答错时显示提示，并可进入下一题', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: Unit01Page(items: [_item]))));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: Unit01Page(items: [_item], showConcepts: false)),
+      ),
+    );
     await tester.tap(find.byKey(const Key('option-1')));
     await tester.pump();
     expect(find.text('别着急，换个角度再看一次。'), findsOneWidget);
@@ -40,8 +48,11 @@ void main() {
       distractors: ['1', '3'],
       hint: '视视：换一个位置再看看。',
     );
-    await tester.pumpWidget(const MaterialApp(
-        home: Scaffold(body: Unit01Page(items: [hinted]))));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: Unit01Page(items: [hinted], showConcepts: false)),
+      ),
+    );
     await tester.tap(find.byKey(const Key('option-1')));
     await tester.pump();
     expect(find.text('视视：换一个位置再看看。'), findsOneWidget);
@@ -50,8 +61,17 @@ void main() {
 
   testWidgets('作答写入掌握度记录，结算页显示本轮答对数', (tester) async {
     final tracker = MasteryTracker();
-    await tester.pumpWidget(MaterialApp(
-        home: Scaffold(body: Unit01Page(items: const [_item], tracker: tracker))));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Unit01Page(
+            items: const [_item],
+            tracker: tracker,
+            showConcepts: false,
+          ),
+        ),
+      ),
+    );
     await tester.tap(find.byKey(const Key('option-2')));
     await tester.pump();
     expect(tracker.attemptsOf(_item.id), 1);
@@ -66,19 +86,29 @@ void main() {
       tracker.record(_item.id, true);
     }
     final received = <MasteryDraft>[];
-    await tester.pumpWidget(MaterialApp(
+    await tester.pumpWidget(
+      MaterialApp(
         home: Scaffold(
-            body: Unit01Page(
-                items: const [_item],
-                tracker: tracker,
-                onMasteryDrafts: received.addAll))));
+          body: Unit01Page(
+            items: const [_item],
+            showConcepts: false,
+            tracker: tracker,
+            onMasteryDrafts: received.addAll,
+          ),
+        ),
+      ),
+    );
     await tester.tap(find.byKey(const Key('option-2')));
     await tester.pump();
     expect(received.map((d) => d.knowledgePointId), [_item.id]);
   });
 
   testWidgets('答错后可立即重试，重试答对后显示正确反馈并锁定选项', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: Unit01Page(items: [_item]))));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: Unit01Page(items: [_item], showConcepts: false)),
+      ),
+    );
     await tester.tap(find.byKey(const Key('option-1')));
     await tester.pump();
     expect(find.text('别着急，换个角度再看一次。'), findsOneWidget);
@@ -95,8 +125,17 @@ void main() {
 
   testWidgets('重试不重复计入掌握度，只记第一次作答', (tester) async {
     final tracker = MasteryTracker();
-    await tester.pumpWidget(MaterialApp(
-        home: Scaffold(body: Unit01Page(items: const [_item], tracker: tracker))));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Unit01Page(
+            items: const [_item],
+            tracker: tracker,
+            showConcepts: false,
+          ),
+        ),
+      ),
+    );
     await tester.tap(find.byKey(const Key('option-1')));
     await tester.pump();
     await tester.tap(find.byKey(const Key('option-2')));
@@ -109,7 +148,11 @@ void main() {
   });
 
   testWidgets('答错后仍可直接点「下一题」跳过本题', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: Unit01Page(items: [_item]))));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: Unit01Page(items: [_item], showConcepts: false)),
+      ),
+    );
     await tester.tap(find.byKey(const Key('option-1')));
     await tester.pump();
     await tester.tap(find.text('下一题'));

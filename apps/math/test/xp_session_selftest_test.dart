@@ -52,7 +52,8 @@ void main() {
       expect(find.byKey(const Key('xp-gain-text')), findsNothing);
       expect(find.byKey(const Key('levelup-skip')), findsNothing);
       await tester.tap(find.text('下一题'));
-      await tester.pump();
+      // MA-04-i：下一题前可能先播概念动画，等其播完再继续。
+      await tester.pumpAndSettle();
     }
     await tester.pageBack();
     await tester.pumpAndSettle();

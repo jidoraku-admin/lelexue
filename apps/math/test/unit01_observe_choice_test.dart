@@ -17,8 +17,17 @@ void main() {
   final observe = all.where((i) => i.game == 'observe_choice').toList();
 
   Future<void> pump(WidgetTester tester, List<Unit01Item> items) =>
-      tester.pumpWidget(MaterialApp(
-          home: Scaffold(body: Unit01Page(key: UniqueKey(), items: items))));
+      tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Unit01Page(
+              key: UniqueKey(),
+              items: items,
+              showConcepts: false,
+            ),
+          ),
+        ),
+      );
 
   test('observe_choice 恰为 k002、k003、k005、k006 四题', () {
     expect(observe.map((i) => i.id).toList(), [
@@ -41,8 +50,7 @@ void main() {
       expect(find.text(_correct), findsOneWidget);
     });
 
-    testWidgets('${item.id}：每个干扰项判错并显示本题提示，随后可重试答对',
-        (tester) async {
+    testWidgets('${item.id}：每个干扰项判错并显示本题提示，随后可重试答对', (tester) async {
       for (final d in item.distractors) {
         await pump(tester, [item]);
         await tester.tap(find.byKey(Key('option-$d')));
@@ -59,8 +67,7 @@ void main() {
   testWidgets('四题连续作答：结算页只按每题首次作答计分', (tester) async {
     await pump(tester, observe);
     // 第 1 题首次答错再答对，其余三题一次答对。
-    await tester
-        .tap(find.byKey(Key('option-${observe[0].distractors.first}')));
+    await tester.tap(find.byKey(Key('option-${observe[0].distractors.first}')));
     await tester.pump();
     for (var i = 0; i < observe.length; i++) {
       await tester.tap(find.byKey(Key('option-${observe[i].answer}')));
