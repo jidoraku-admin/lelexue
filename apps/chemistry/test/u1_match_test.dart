@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/services.dart' as svc;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lelexue_chemistry/content/chemistry_guide.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_match_content.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/u1_match/u1_match_page.dart';
@@ -123,6 +124,9 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const Key('guide-wrong')), findsOneWidget);
+    expect(find.text('向导：$guideMatchWrongLine'), findsOneWidget);
+    expect(find.text(round.explanations[0]), findsOneWidget);
+    expect(guideMatchWrongLine, contains('不扣分'));
   });
 
   testWidgets('仪器配对：每轮顶部固定显示向导安全提示', (tester) async {
