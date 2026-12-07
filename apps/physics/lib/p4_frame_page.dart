@@ -1,6 +1,8 @@
 // 第一章 P4「选择参照物」页面：学生选择选项，用 FrameQuestion.judge 判题。
 import 'package:material_ui/material_ui.dart';
 
+import 'concept/concept_player.dart';
+import 'concept/k3_reference_shots.dart';
 import 'core/slice_progress.dart';
 
 import 'mastery/mastery_settlement.dart';
@@ -31,6 +33,21 @@ class _P4FramePageState extends State<P4FramePage> {
     });
   }
 
+  // K3 参照物概念动画（PH-104-d）：弹层可选观看，跳过或播完都不影响进度。
+  void _openConcept() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: ConceptPlayer(
+          segment: k3ReferenceSegment,
+          animationKey: k3AnimationKey,
+          service: k3ServiceFor(),
+          onFinished: (_) => Navigator.of(ctx).pop(),
+        ),
+      ),
+    );
+  }
+
   void _next() {
     setState(() {
       _index++;
@@ -45,7 +62,16 @@ class _P4FramePageState extends State<P4FramePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('第一章 机械运动 · 参照物（P4）')),
+      appBar: AppBar(
+        title: const Text('第一章 机械运动 · 参照物（P4）'),
+        actions: [
+          TextButton(
+            key: const Key('concept-k3-open'),
+            onPressed: _openConcept,
+            child: const Text('看讲解动画'),
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildQuestion(context),

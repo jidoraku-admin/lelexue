@@ -117,6 +117,16 @@ AnimationService k2ServiceFor() {
   return s;
 }
 
+/// K3 参照物在 P4 讲解段使用的资源键（PH-104-d）。
+final k3AnimationKey = AnimationKey('physics.ch01.k3_reference');
+
+/// K3 默认服务：登记为一次性动画，无引擎时回退 widget。
+AnimationService k3ServiceFor() {
+  final s = DefaultAnimationService();
+  s.register(k3AnimationKey, AnimationKind.oneShot);
+  return s;
+}
+
 /// K6 斜面测速在 P2 讲解段使用的资源键（PH-102-j）。
 final k6AnimationKey = AnimationKey('physics.ch01.k6_incline');
 
