@@ -106,3 +106,13 @@ AnimationService k1ServiceFor() {
   s.register(k1AnimationKey, AnimationKind.oneShot);
   return s;
 }
+
+/// K2 时间测量在 P2 讲解段使用的资源键（PH-102-d）。
+final k2AnimationKey = AnimationKey('physics.ch01.k2_stopwatch');
+
+/// K2 默认服务：登记为一次性动画，无引擎时回退 widget。
+AnimationService k2ServiceFor() {
+  final s = DefaultAnimationService();
+  s.register(k2AnimationKey, AnimationKind.oneShot);
+  return s;
+}
