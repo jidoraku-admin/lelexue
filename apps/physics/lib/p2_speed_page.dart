@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'concept/concept_player.dart';
 import 'concept/k2_time_shots.dart';
+import 'concept/k6_incline_shots.dart';
 import 'core/slice_progress.dart';
 import 'mastery/mastery_settlement.dart';
 
@@ -58,6 +59,21 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     );
   }
 
+  // K6 斜面测速概念动画（PH-102-j）：弹层可选观看，跳过或播完都不影响进度。
+  void _openInclineConcept() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: ConceptPlayer(
+          segment: k6InclineSegment,
+          animationKey: k6AnimationKey,
+          service: k6ServiceFor(),
+          onFinished: (_) => Navigator.of(ctx).pop(),
+        ),
+      ),
+    );
+  }
+
   void _next() {
     setState(() {
       _index++;
@@ -93,6 +109,11 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
             key: const Key('concept-k2-open'),
             onPressed: _openConcept,
             child: const Text('看讲解动画'),
+          ),
+          TextButton(
+            key: const Key('concept-k6-open'),
+            onPressed: _openInclineConcept,
+            child: const Text('看斜面测速'),
           ),
         ],
       ),
