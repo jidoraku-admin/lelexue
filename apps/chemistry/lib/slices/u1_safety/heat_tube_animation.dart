@@ -1,4 +1,20 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
+import 'package:shared/animation/animation_impl.dart';
+
+/// C1-08-j：加热试管安全动画的资源键。学科只用键，经 S-12 封装播放（0023 第 5 条）。
+final AnimationKey heatTubeKey = AnimationKey('chemistry.c1.heat_tube');
+
+/// 登记该动画；引擎缺失或加载失败时回退 widget（本期占位，0052）。
+AnimationService buildHeatTubeAnimationService() {
+  final s = DefaultAnimationService();
+  s.register(
+    heatTubeKey,
+    AnimationKind.oneShot,
+    preferred: AnimationEngine.lottie,
+  );
+  return s;
+}
 
 /// 加热试管安全动画的分镜（占位，决定 0052）。
 /// 时长与字幕依据 docs/product/chemistry-unit1-animation-scripts.md 第 5 节。
@@ -25,7 +41,10 @@ const List<HeatTubeScene> heatTubeScenes = [
 
 /// 占位动画：文字与色块示意，无火焰、无烟雾、无溅出、无闪烁；安全提示条常驻。
 class HeatTubeAnimation extends StatefulWidget {
-  const HeatTubeAnimation({super.key, this.onFinished});
+  const HeatTubeAnimation({super.key, this.onFinished, this.service});
+
+  /// 动画服务；默认使用 [buildHeatTubeAnimationService]。
+  final AnimationService? service;
 
   /// 点「跳过」后回调。
   final VoidCallback? onFinished;
@@ -36,9 +55,27 @@ class HeatTubeAnimation extends StatefulWidget {
 
 class _HeatTubeAnimationState extends State<HeatTubeAnimation> {
   int _index = 0;
+  late final AnimationHandle _handle;
 
-  void _goto(int i) =>
-      setState(() => _index = i.clamp(0, heatTubeScenes.length - 1));
+  @override
+  void initState() {
+    super.initState();
+    _handle = (widget.service ?? buildHeatTubeAnimationService()).create(
+      heatTubeKey,
+    );
+    _handle.play();
+  }
+
+  @override
+  void dispose() {
+    _handle.dispose();
+    super.dispose();
+  }
+
+  void _goto(int i) {
+    setState(() => _index = i.clamp(0, heatTubeScenes.length - 1));
+    if (i <= 0) _handle.play(); // 重看
+  }
 
   @override
   Widget build(BuildContext context) {
