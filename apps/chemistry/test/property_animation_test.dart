@@ -29,4 +29,17 @@ void main() {
     await tester.pump();
     expect(find.textContaining('分成两类'), findsOneWidget);
   });
+
+  testWidgets('经封装按资源键播放，退出时释放', (tester) async {
+    final service = buildPropertyAnimationService();
+    expect(service.isAvailable(propertyKey), isTrue);
+    expect(propertyKey.value, 'chemistry.c1.property');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: PropertyAnimation(service: service)),
+      ),
+    );
+    expect(find.textContaining('分成两类'), findsOneWidget);
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+  });
 }
