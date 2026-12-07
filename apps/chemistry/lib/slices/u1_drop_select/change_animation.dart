@@ -1,4 +1,20 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
+import 'package:shared/animation/animation_impl.dart';
+
+/// C1-04-j：物理变化与化学变化动画的资源键。学科只用键，经 S-12 封装播放（0023 第 5 条）。
+final AnimationKey changeKey = AnimationKey('chemistry.c1.change');
+
+/// 登记该动画；引擎缺失或加载失败时回退 widget（本期占位，0052）。
+AnimationService buildChangeAnimationService() {
+  final s = DefaultAnimationService();
+  s.register(
+    changeKey,
+    AnimationKind.oneShot,
+    preferred: AnimationEngine.lottie,
+  );
+  return s;
+}
 
 /// 物理变化与化学变化动画的分镜（占位，决定 0052）。
 /// 时长与字幕依据 docs/product/chemistry-unit1-animation-scripts.md 第 2 节。
@@ -27,7 +43,10 @@ const List<ChangeScene> changeScenes = [
 /// 占位动画：色块加文字标注，逐个分镜切换。无闪烁，可跳过、可重看。
 /// S4 的安全提示条为常驻图层（脚本要求）。
 class ChangeAnimation extends StatefulWidget {
-  const ChangeAnimation({super.key, this.onFinished});
+  const ChangeAnimation({super.key, this.onFinished, this.service});
+
+  /// 动画服务；默认使用 [buildChangeAnimationService]。
+  final AnimationService? service;
 
   /// 点「跳过」后回调。
   final VoidCallback? onFinished;
@@ -38,9 +57,27 @@ class ChangeAnimation extends StatefulWidget {
 
 class _ChangeAnimationState extends State<ChangeAnimation> {
   int _index = 0;
+  late final AnimationHandle _handle;
 
-  void _goto(int i) =>
-      setState(() => _index = i.clamp(0, changeScenes.length - 1));
+  @override
+  void initState() {
+    super.initState();
+    _handle = (widget.service ?? buildChangeAnimationService()).create(
+      changeKey,
+    );
+    _handle.play();
+  }
+
+  @override
+  void dispose() {
+    _handle.dispose();
+    super.dispose();
+  }
+
+  void _goto(int i) {
+    setState(() => _index = i.clamp(0, changeScenes.length - 1));
+    if (i <= 0) _handle.play(); // 重看
+  }
 
   @override
   Widget build(BuildContext context) {

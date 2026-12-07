@@ -28,4 +28,17 @@ void main() {
     await tester.pump();
     expect(find.textContaining('变化分两类'), findsOneWidget);
   });
+
+  testWidgets('经封装按资源键播放，退出时释放', (tester) async {
+    final service = buildChangeAnimationService();
+    expect(service.isAvailable(changeKey), isTrue);
+    expect(changeKey.value, 'chemistry.c1.change');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: ChangeAnimation(service: service)),
+      ),
+    );
+    expect(find.textContaining('变化分两类'), findsOneWidget);
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+  });
 }
