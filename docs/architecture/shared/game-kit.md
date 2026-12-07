@@ -1,7 +1,7 @@
-# 共通玩法框架 game kit（接口草案 v0.1）
+# 共通玩法框架 game kit（接口 v0.1，已定稿）
 
 > 负责：共通对话（#23）。依据：`docs/decisions/0010-shared-game-kit.md`（项目总监，2026-11-22）。
-> 状态：初稿，待项目总监审核；接口代码见 `packages/shared/lib/game_kit/game_kit.dart`（仅接口，无实现）。
+> 状态：v0.1 已定稿（总监 12/03，0030 第 2 条），接口可用（S-09-b，#1315）。接口见 `packages/shared/lib/game_kit/game_kit.dart`，规则引擎与单元测试见 `engines.dart`（PR #592）。
 
 ## 1. 范围
 
