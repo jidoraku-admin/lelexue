@@ -1,4 +1,20 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
+import 'package:shared/animation/animation_impl.dart';
+
+/// C1-08-m：向导烧杯状态机动画的资源键，学科只用键，经 S-12 封装播放（0023 第 5 条）。
+final AnimationKey guideBeakerKey = AnimationKey('chemistry.c1.guide_beaker');
+
+/// 登记向导烧杯状态机；Rive 缺失或加载失败时回退 widget（本期占位，0052）。
+AnimationService buildGuideBeakerAnimationService() {
+  final s = DefaultAnimationService();
+  s.register(
+    guideBeakerKey,
+    AnimationKind.stateMachine,
+    preferred: AnimationEngine.rive,
+  );
+  return s;
+}
 
 /// 向导烧杯四种状态（占位，决定 0052；规则依据
 /// docs/product/chemistry-unit1-animation-scripts.md 第 6 节）。
@@ -93,17 +109,55 @@ class GuideStateMachine {
 }
 
 /// 向导烧杯占位 widget：静态色块加文字，无抖动、无闪烁、不用红色；
-/// 默认即「减少动效」静态图。
-class GuideBeaker extends StatelessWidget {
+/// 默认即「减少动效」静态图。状态变化经封装 setState 同步给状态机。
+class GuideBeaker extends StatefulWidget {
   const GuideBeaker(
-      {super.key, required this.state, this.heat = false, this.explanation});
+      {super.key,
+      required this.state,
+      this.heat = false,
+      this.explanation,
+      this.service});
 
   final GuideState state;
   final bool heat;
   final String? explanation;
 
+  /// 动画服务；默认使用 [buildGuideBeakerAnimationService]。
+  final AnimationService? service;
+
+  @override
+  State<GuideBeaker> createState() => _GuideBeakerState();
+}
+
+class _GuideBeakerState extends State<GuideBeaker> {
+  late final AnimationHandle _handle;
+
+  @override
+  void initState() {
+    super.initState();
+    _handle = (widget.service ?? buildGuideBeakerAnimationService())
+        .create(guideBeakerKey);
+    _handle.play();
+    _handle.setState(widget.state.name);
+  }
+
+  @override
+  void didUpdateWidget(GuideBeaker old) {
+    super.didUpdateWidget(old);
+    if (old.state != widget.state) _handle.setState(widget.state.name);
+  }
+
+  @override
+  void dispose() {
+    _handle.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final state = widget.state;
+    final heat = widget.heat;
+    final explanation = widget.explanation;
     final lines = guideLines[state]!;
     var text = '';
     if (state == GuideState.hint) {

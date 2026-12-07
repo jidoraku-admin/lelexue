@@ -37,4 +37,18 @@ void main() {
     expect(find.byKey(const Key('guide-safety')), findsOneWidget);
     expect(find.textContaining('不直视强光'), findsOneWidget);
   });
+
+  testWidgets('状态变化经封装同步，退出时释放', (tester) async {
+    final service = buildGuideBeakerAnimationService();
+    expect(service.isAvailable(guideBeakerKey), isTrue);
+    expect(guideBeakerKey.value, 'chemistry.c1.guide_beaker');
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: GuideBeaker(state: GuideState.idle, service: service))));
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: GuideBeaker(state: GuideState.cheer, service: service))));
+    expect(find.byKey(const Key('guide-stars')), findsOneWidget);
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+  });
 }
