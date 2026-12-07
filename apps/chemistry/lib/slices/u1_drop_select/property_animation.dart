@@ -1,4 +1,20 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
+import 'package:shared/animation/animation_impl.dart';
+
+/// C1-04-m：物质的性质动画的资源键。学科只用键，经 S-12 封装播放（0023 第 5 条）。
+final AnimationKey propertyKey = AnimationKey('chemistry.c1.property');
+
+/// 登记该动画；引擎缺失或加载失败时回退 widget（本期占位，0052）。
+AnimationService buildPropertyAnimationService() {
+  final s = DefaultAnimationService();
+  s.register(
+    propertyKey,
+    AnimationKind.oneShot,
+    preferred: AnimationEngine.lottie,
+  );
+  return s;
+}
 
 /// 物质的性质动画的分镜（占位，决定 0052）。
 /// 时长与字幕依据 docs/product/chemistry-unit1-animation-scripts.md 第 3 节。
@@ -27,7 +43,10 @@ const List<PropertyScene> propertyScenes = [
 /// 占位动画：色块加文字标注，逐个分镜切换。无闪烁，不画火焰，可跳过、可重看。
 /// S5 的安全提示条为常驻图层（脚本要求）。
 class PropertyAnimation extends StatefulWidget {
-  const PropertyAnimation({super.key, this.onFinished});
+  const PropertyAnimation({super.key, this.onFinished, this.service});
+
+  /// 动画服务；默认使用 [buildPropertyAnimationService]。
+  final AnimationService? service;
 
   /// 点「跳过」后回调。
   final VoidCallback? onFinished;
@@ -38,9 +57,27 @@ class PropertyAnimation extends StatefulWidget {
 
 class _PropertyAnimationState extends State<PropertyAnimation> {
   int _index = 0;
+  late final AnimationHandle _handle;
 
-  void _goto(int i) =>
-      setState(() => _index = i.clamp(0, propertyScenes.length - 1));
+  @override
+  void initState() {
+    super.initState();
+    _handle = (widget.service ?? buildPropertyAnimationService()).create(
+      propertyKey,
+    );
+    _handle.play();
+  }
+
+  @override
+  void dispose() {
+    _handle.dispose();
+    super.dispose();
+  }
+
+  void _goto(int i) {
+    setState(() => _index = i.clamp(0, propertyScenes.length - 1));
+    if (i <= 0) _handle.play(); // 重看
+  }
 
   @override
   Widget build(BuildContext context) {
