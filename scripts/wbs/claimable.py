@@ -104,6 +104,12 @@ def dep_ids(dep, rows):
     return found
 
 
+def subject_of(row):
+    """由泳道前缀（如「英语-02」→「英语」）判定学科；无泳道时返回空串。"""
+    lane = str(row.get("lane", ""))
+    return lane.split("-", 1)[0] if "-" in lane else ""
+
+
 def num_deps(dep, idx):
     """数字式依赖（如「1.7」「3.2」）映射到二级功能编号相同的行。"""
     return [t for t in NUM.findall(dep) if t in idx]
@@ -152,7 +158,9 @@ def main():
                 break
         if unmet is None:
             for t in num_deps(r["dep"], idx):
-                if not all(effective_done(rows[x]) for x in idx[t]):
+                # 数字式依赖只指向同一学科的二级功能行，避免英语「3.1」误匹配数学「3.1 验收」。
+                same = [x for x in idx[t] if subject_of(rows[x]) == subject_of(r)]
+                if not all(effective_done(rows[x]) for x in same):
                     unmet = t
                     break
         if unmet is None:
