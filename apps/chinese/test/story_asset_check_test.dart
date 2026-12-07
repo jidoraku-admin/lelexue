@@ -1,0 +1,91 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+// CH-03-f：第 1–3 章配图按 S-41-c / asset-production-pipeline 第 4、5 节核对。
+// 配音音频尚未入库（CH-03-e2/e3 标注「配音音频待补」），本测试只核对已有静图，
+// 并在 audio 目录出现后要求每个音频有同名文本稿。
+void main() {
+  final artDir = Directory('assets/art');
+  final svgs = artDir
+      .listSync(recursive: true)
+      .whereType<File>()
+      .where((f) => f.path.endsWith('.svg'))
+      .toList();
+  String rel(File f) => f.path.substring('assets/art/'.length);
+
+  test('静图共 30 张，命名为小写英文、数字、连字符', () {
+    expect(svgs.length, 30);
+    final name = RegExp(r'^[a-z0-9-]+\.svg$');
+    for (final f in svgs) {
+      expect(name.hasMatch(f.uri.pathSegments.last), isTrue, reason: rel(f));
+    }
+  });
+
+  test('单张不超过 150 KB', () {
+    for (final f in svgs) {
+      expect(f.lengthSync(), lessThanOrEqualTo(150 * 1024), reason: rel(f));
+    }
+  });
+
+  test('SVG 不含文字、位图、脚本、外链与动画元素；分镜图 1280×720', () {
+    final bad = RegExp(r'<text|<image|<script|<animate|<set |<foreignObject');
+    final extHref = RegExp(r'href="(?!#)');
+    for (final f in svgs) {
+      final s = f.readAsStringSync();
+      expect(bad.hasMatch(s), isFalse, reason: rel(f));
+      expect(extHref.hasMatch(s), isFalse, reason: '${rel(f)} 含外链');
+      if (rel(f).startsWith('story/')) {
+        expect(s.contains('viewBox="0 0 1280 720"'), isTrue, reason: rel(f));
+      }
+    }
+  });
+
+  test('每张静图在 SOURCES.md 有记录，且无多余记录（0048）', () {
+    final src = File('assets/art/SOURCES.md').readAsStringSync();
+    final listed =
+        RegExp(r'^\| (\S+\.svg) \| (CN-U1-A-\d{3}) \|', multiLine: true)
+            .allMatches(src)
+            .map((m) => m.group(1)!)
+            .toList();
+    expect(listed.toSet().length, listed.length, reason: '记录重复');
+    expect(listed.toSet(), svgs.map(rel).toSet());
+    expect(src.contains('`ai`'), isTrue);
+  });
+
+  test('需求 id 覆盖 CN-U1-A-001…030', () {
+    final src = File('assets/art/SOURCES.md').readAsStringSync();
+    final ids = RegExp(r'CN-U1-A-(\d{3})')
+        .allMatches(src)
+        .map((m) => int.parse(m.group(1)!))
+        .toSet();
+    expect(ids, List<int>.generate(30, (i) => i + 1).toSet());
+  });
+
+  test('pubspec 已登记 assets/art/ 各目录', () {
+    final p = File('pubspec.yaml').readAsStringSync();
+    for (final d in [
+      'assets/art/',
+      'assets/art/story/ch1/',
+      'assets/art/story/ch2/',
+      'assets/art/story/ch3/',
+    ]) {
+      expect(p.contains('- $d'), isTrue, reason: d);
+    }
+  });
+
+  test('若已有配音，每条音频有同名文本稿且在 ch1–3 目录', () {
+    final dir = Directory('assets/audio');
+    if (!dir.existsSync()) return;
+    final audio = dir
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => RegExp(r'\.(mp3|ogg|m4a|wav)$').hasMatch(f.path));
+    for (final a in audio) {
+      final base = a.path.replaceFirst(RegExp(r'\.[a-z0-9]+$'), '');
+      expect(File('$base.txt').existsSync(), isTrue, reason: '${a.path} 缺文本稿');
+      expect(RegExp(r'assets/audio/ch[123]/').hasMatch(a.path), isTrue,
+          reason: a.path);
+    }
+  });
+}
