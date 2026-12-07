@@ -15,7 +15,7 @@ class PhysicsMasteryRulesFileTest {
     @Test
     void physicsRulesFileLoadsAndMatchesAgreedValues() throws Exception {
         List<MasteryRule> rules = MasteryRuleLoader.load(FILE);
-        assertEquals(1, rules.size());
+        assertEquals(2, rules.size());
 
         MasteryRule r1 = rules.get(0);
         assertEquals("physics", r1.subject());
@@ -25,5 +25,13 @@ class PhysicsMasteryRulesFileTest {
         assertEquals(0, new BigDecimal("0.8").compareTo(r1.threshold()));
         assertEquals(5, r1.minCount());
         assertEquals(WindowKind.ALL, r1.window());
+
+        MasteryRule r3 = rules.get(1);
+        assertEquals("physics", r3.subject());
+        assertEquals(3, r3.level());
+        assertEquals(MasteryRule.Metric.SPACED_REVIEW_PASS, r3.metric());
+        assertEquals(2, r3.minCount());
+        assertEquals(WindowKind.ALL, r3.window());
+        assertEquals(3, r3.reviewGapDays());
     }
 }
