@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'concept/concept_player.dart';
+import 'concept/k1_ruler_shots.dart';
 import 'data/ch01_questions.dart';
 import 'first_slice_questions.dart';
 import 'mastery/mastery_settlement.dart';
@@ -81,6 +83,21 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
     );
   }
 
+  // K1 长度测量概念动画（PH-101-e）：弹层可选观看，跳过或播完都不影响进度。
+  void _openConcept() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: ConceptPlayer(
+          segment: k1RulerSegment,
+          animationKey: k1AnimationKey,
+          service: k1ServiceFor(),
+          onFinished: (_) => Navigator.of(ctx).pop(),
+        ),
+      ),
+    );
+  }
+
   Widget _buildIntro() {
     return Card(
       child: Padding(
@@ -91,12 +108,19 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
             const Text('赛道计时器故障了。'),
             const SizedBox(height: 4),
             const Text('灯灯：「帮我读出这根刻度尺上的长度。」'),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: () => setState(() => _introDismissed = true),
-                child: const Text('知道了'),
-              ),
+            Wrap(
+              alignment: WrapAlignment.end,
+              children: [
+                TextButton(
+                  key: const Key('concept-k1-open'),
+                  onPressed: _openConcept,
+                  child: const Text('看讲解动画'),
+                ),
+                TextButton(
+                  onPressed: () => setState(() => _introDismissed = true),
+                  child: const Text('知道了'),
+                ),
+              ],
             ),
           ],
         ),
