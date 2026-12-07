@@ -47,7 +47,7 @@ void main() {
         (_luminance(const Color(0xFF233246)) + 0.05);
     expect(ratio, greaterThanOrEqualTo(4.5));
     for (final k in ConceptKind.values) {
-      expect(conceptCaptions[k]!.length, conceptShots);
+      expect(conceptCaptions[k]!.length, conceptShotCount(k));
     }
   });
 
