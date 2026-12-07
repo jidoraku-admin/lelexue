@@ -206,7 +206,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
             ),
             if (!lastCorrect) ...[
               const SizedBox(height: 4),
-              Text('向导：$guideWrongLine', key: const Key('guide-wrong')),
+              Text('向导：$guideMatchWrongLine', key: const Key('guide-wrong')),
             ],
             const SizedBox(height: 12),
           ],
