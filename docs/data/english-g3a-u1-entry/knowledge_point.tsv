@@ -1,0 +1,7 @@
+id	unitId	name	pattern
+english.g3.v1.u01.k001	english.g3.v1.u01	问候时段	Good morning / afternoon / evening / night.
+english.g3.v1.u01.k002	english.g3.v1.u01	告别	Goodbye. / Bye.
+english.g3.v1.u01.k003	english.g3.v1.u01	打招呼	Hello. / Hi.
+english.g3.v1.u01.k004	english.g3.v1.u01	询问名字	What's your name?
+english.g3.v1.u01.k005	english.g3.v1.u01	自我介绍	I'm ___.
+english.g3.v1.u01.k006	english.g3.v1.u01	互相介绍	Hi, ___. I'm ___.
