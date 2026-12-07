@@ -18,6 +18,9 @@ AnimationService buildMathAnimationService() {
   // MA-07-c：经验与升级特效（键与 xp/xp_effects.dart 一致，避免循环引用）。
   s.register(AnimationKey('math.xp.gain'), AnimationKind.oneShot);
   s.register(AnimationKey('math.xp.levelup'), AnimationKind.oneShot);
+  // MA-03-i：视角配对概念动画（键与 unit01/concept_animation.dart 一致）。
+  s.register(AnimationKey('math.concept.viewpoint'), AnimationKind.oneShot);
+  s.register(AnimationKey('math.concept.topview'), AnimationKind.oneShot);
   return s;
 }
 
