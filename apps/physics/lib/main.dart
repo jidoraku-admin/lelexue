@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'concept/concept_player.dart';
 import 'concept/k1_ruler_shots.dart';
+import 'effects/first_clear_effect.dart';
 import 'data/ch01_questions.dart';
 import 'first_slice_questions.dart';
 import 'mastery/mastery_settlement.dart';
@@ -217,6 +218,10 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
         Text(
           '本关结束：答对 ${allResults.where((r) => r).length} / ${allResults.length}',
         ),
+        if (ok)
+          Center(
+            child: FirstClearEffectPlayer(service: firstClearServiceFor()),
+          ),
         const SizedBox(height: 8),
         Text(ok ? '1★ 规则已满足（草稿，待数据平台发布）。' : '未满足 1★ 规则（需正确率 ≥80% 且不少于 5 题）。'),
         const SizedBox(height: 8),

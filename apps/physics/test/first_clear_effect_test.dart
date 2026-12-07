@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/effects/first_clear_effect.dart';
+import 'package:shared/animation/animation_impl.dart';
 
 void main() {
   test('扩散半径单调、不透明度先缓入后缓出且无突变', () {
@@ -37,5 +38,20 @@ void main() {
             child: Scaffold(body: FirstClearEffect(onDone: () => done++)))));
     await tester.pump();
     expect(done, 1);
+  });
+
+  testWidgets('经封装服务播放：回调一次，键未登记时回退仍可显示', (tester) async {
+    var done = 0;
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: FirstClearEffectPlayer(
+                service: firstClearServiceFor(), onDone: () => done++))));
+    await tester.pump(const Duration(milliseconds: 2100));
+    expect(done, 1);
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: FirstClearEffectPlayer(service: DefaultAnimationService()))));
+    expect(find.text(kFirstClearBadgeName), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 2100));
   });
 }
