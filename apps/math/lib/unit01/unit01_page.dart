@@ -5,7 +5,9 @@ import 'package:shared/animation/animation.dart';
 
 import '../mastery/mastery_tracker.dart';
 import 'concept_animation.dart';
+import '../unlock/island1_intro.dart';
 import 'judge.dart';
+import 'shishi_guide.dart';
 
 class Unit01Page extends StatefulWidget {
   const Unit01Page({
@@ -38,6 +40,9 @@ class Unit01Page extends StatefulWidget {
 class _Unit01PageState extends State<Unit01Page> {
   int _index = 0;
   String? _feedback;
+  ShishiState _guide = ShishiState.idle;
+  late final AnimationService _service =
+      widget.service ?? buildMathAnimationService();
 
   /// 当前题是否已答对；答对后选项锁定，答错后允许立即重试（设计草案 §2「失败反馈」）。
   bool _solved = false;
@@ -95,6 +100,7 @@ class _Unit01PageState extends State<Unit01Page> {
     }
     setState(() {
       _solved = correct;
+      _guide = correct ? ShishiState.cheer : ShishiState.wrong;
       _feedback = correct ? '对啦！你已经会从不同的地方看啦。' : (item.hint ?? '别着急，换个角度再看一次。');
     });
   }
@@ -103,6 +109,7 @@ class _Unit01PageState extends State<Unit01Page> {
     setState(() {
       _index++;
       _feedback = null;
+      _guide = ShishiState.idle;
       _solved = false;
       _recorded = false;
       _maybeConcept();
@@ -141,6 +148,8 @@ class _Unit01PageState extends State<Unit01Page> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          ShishiGuide(service: _service, state: _guide),
+          const SizedBox(height: 8),
           const Text(
             '视视：我是视视！同一个东西，换个地方看，样子可能不一样哦。',
             key: Key('guide-opening'),
