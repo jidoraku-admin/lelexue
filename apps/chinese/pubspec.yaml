@@ -22,3 +22,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/
+    - assets/art/
+    - assets/art/story/ch1/
+    - assets/art/story/ch2/
+    - assets/art/story/ch3/
