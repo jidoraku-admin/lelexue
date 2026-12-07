@@ -1,0 +1,6 @@
+{
+  "subject": "english",
+  "rules": [
+    {"level": 2, "itemType": "use", "metric": "accuracy", "threshold": 0.8, "minCount": 5, "window": "all"}
+  ]
+}
