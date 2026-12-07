@@ -208,3 +208,85 @@ class ReferralRewardServiceImpl implements ReferralRewardService {
     return grant;
   }
 }
+
+/// S-24-c：奖励已发放事件，供数据平台（D-17 推荐回写，DP-M4）消费。
+///
+/// 只描述「已发生的奖励」，不含任何数值默认；[eventId] 沿用触发事件的键，
+/// 下游按它去重，同一事件重复投递不得重复统计。
+class ReferralRewarded {
+  ReferralRewarded({
+    required this.eventId,
+    required this.referrer,
+    required this.referee,
+    required this.trigger,
+    required this.kind,
+    required this.amount,
+    required this.occurredAt,
+  }) {
+    if (eventId.isEmpty) {
+      throw ArgumentError.value(eventId, 'eventId', 'must not be empty');
+    }
+    if (amount <= 0) {
+      throw ArgumentError.value(amount, 'amount', 'must be > 0');
+    }
+    if (!occurredAt.isUtc) {
+      throw ArgumentError.value(occurredAt, 'occurredAt', 'must be UTC');
+    }
+  }
+
+  final String eventId;
+  final UserId referrer;
+  final UserId referee;
+  final ReferralTrigger trigger;
+  final ReferralRewardKind kind;
+  final int amount;
+  final DateTime occurredAt;
+}
+
+/// 奖励事件发布出口：由数据平台接入层实现（具体传输见 D-17）。
+/// 实现须按 [ReferralRewarded.eventId] 幂等。
+abstract class ReferralRewardPublisher {
+  Future<void> publish(ReferralRewarded event);
+}
+
+/// S-24-c：在发放服务外包一层，发放成功后发布 [ReferralRewarded]。
+///
+/// - 未奖励（返回 null）不发布。
+/// - 发布失败不影响发放结果，错误交给 [onPublishError]（未设置则忽略）；
+///   同一 eventId 再次 handle 命中账本后会重新发布，下游按 eventId 去重。
+class PublishingReferralRewardService implements ReferralRewardService {
+  PublishingReferralRewardService({
+    required this.inner,
+    required this.publisher,
+    this.onPublishError,
+  });
+
+  final ReferralRewardService inner;
+  final ReferralRewardPublisher publisher;
+  final void Function(Object error, StackTrace stack)? onPublishError;
+
+  @override
+  Future<ReferralGrant?> handle(
+    ReferralEvent event,
+    List<ReferralRewardRule> rules,
+  ) async {
+    final grant = await inner.handle(event, rules);
+    if (grant == null) return grant;
+    try {
+      await publisher.publish(
+        ReferralRewarded(
+          eventId: event.eventId,
+          referrer: event.referrer,
+          referee: event.referee,
+          trigger: event.trigger,
+          kind: grant.kind,
+          amount: grant.amount,
+          occurredAt: event.occurredAt,
+        ),
+      );
+    } catch (e, s) {
+      onPublishError?.call(e, s);
+    }
+    return grant;
+  }
+}
