@@ -1,0 +1,92 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/animation/animation.dart';
+import 'package:shared/animation/asset_checker.dart';
+
+List<int> _j(Map<String, dynamic> m) => utf8.encode(jsonEncode(m));
+
+Map<String, dynamic> _ok() => <String, dynamic>{
+      'fr': 30,
+      'ip': 0,
+      'op': 60,
+      'w': 512,
+      'h': 512,
+      'assets': <dynamic>[],
+      'layers': <dynamic>[
+        <String, dynamic>{'ty': 4}
+      ],
+    };
+
+void main() {
+  test('合规 Lottie 通过', () {
+    expect(checkLottie('chemistry/c1/beaker_fix.json', _j(_ok())), isEmpty);
+  });
+
+  test('逐条拦截：帧率、位图、表达式、文字层、字体、体积、文件名', () {
+    expect(checkLottie('a/b.json', _j(_ok()..['fr'] = 60)), isNotEmpty);
+    expect(
+        checkLottie(
+            'a/b.json',
+            _j(_ok()
+              ..['assets'] = [
+                {'p': 'data:image/png;base64,xx'}
+              ])),
+        contains('含内嵌位图（须转矢量）'));
+    expect(
+        checkLottie(
+            'a/b.json',
+            _j(_ok()
+              ..['layers'] = [
+                {
+                  'ty': 4,
+                  'ks': {'x': 'time*2'}
+                }
+              ])),
+        contains('含表达式'));
+    expect(
+        checkLottie(
+            'a/b.json',
+            _j(_ok()
+              ..['layers'] = [
+                {'ty': 5}
+              ])),
+        isNotEmpty);
+    expect(
+        checkLottie(
+            'a/b.json',
+            _j(_ok()
+              ..['fonts'] = {
+                'list': [
+                  {'fName': 'x'}
+                ]
+              })),
+        contains('含外部字体'));
+    expect(
+        checkLottie('a/b.json', List.filled(150 * 1024 + 1, 32)), isNotEmpty);
+    expect(checkLottie('a/Beaker-Fix.json', _j(_ok())), isNotEmpty);
+    expect(checkLottie('a/b.json', utf8.encode('{bad')), contains('不是合法的 json'));
+  });
+
+  test('Rive：魔数与体积', () {
+    expect(checkRive('guide/idle.riv', [...'RIVE'.codeUnits, 1, 2]), isEmpty);
+    expect(checkRive('guide/idle.riv', [1, 2, 3, 4]), isNotEmpty);
+    expect(
+        checkRive('guide/idle.riv',
+            [...'RIVE'.codeUnits, ...List.filled(200 * 1024, 0)]),
+        isNotEmpty);
+  });
+
+  test('注册项路径与镜头表须与资源键一致', () {
+    final k = AnimationKey('chemistry.c1.beaker_fix');
+    expect(assetPathForKey(k, AnimationKind.oneShot),
+        'chemistry/c1/beaker_fix.json');
+    expect(
+        checkRegistration(k, AnimationKind.oneShot,
+            'chemistry/c1/beaker_fix.json', 'chemistry/c1/beaker_fix.shots.md'),
+        isEmpty);
+    expect(checkRegistration(k, AnimationKind.oneShot, 'x.json', 'x.md'),
+        hasLength(2));
+    expect(checkRegistration(k, AnimationKind.simulation, '', ''), isEmpty);
+  });
+}
