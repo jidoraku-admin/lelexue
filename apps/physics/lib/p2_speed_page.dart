@@ -1,6 +1,8 @@
 // 第一章 P2「测量小车的平均速度」页面：输入「数值 + 单位」，用 speed_answer.dart 判题。
 import 'package:material_ui/material_ui.dart';
 
+import 'concept/concept_player.dart';
+import 'concept/k4_speed_shots.dart';
 import 'core/slice_progress.dart';
 import 'mastery/mastery_settlement.dart';
 
@@ -39,6 +41,21 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
         _results.add(judgement == SpeedJudgement.correct);
       }
     });
+  }
+
+  // K4 速度概念动画（PH-102-g）：弹层可选观看，跳过或播完都不影响作答与进度。
+  void _openConcept() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: ConceptPlayer(
+          segment: k4SpeedSegment,
+          animationKey: k4AnimationKey,
+          service: k4ServiceFor(),
+          onFinished: (_) => Navigator.of(ctx).pop(),
+        ),
+      ),
+    );
   }
 
   void _next() {
@@ -86,6 +103,14 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
         Text(
           '第 ${_index + 1} / ${widget.questions.length} 题',
           style: Theme.of(context).textTheme.labelLarge,
+        ),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton(
+            key: const Key('concept-k4-open'),
+            onPressed: _openConcept,
+            child: const Text('看讲解动画'),
+          ),
         ),
         const SizedBox(height: 8),
         Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),

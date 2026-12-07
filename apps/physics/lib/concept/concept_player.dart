@@ -106,3 +106,13 @@ AnimationService k1ServiceFor() {
   s.register(k1AnimationKey, AnimationKind.oneShot);
   return s;
 }
+
+/// K4 速度在 P2 讲解段使用的资源键（PH-102-g）。
+final k4AnimationKey = AnimationKey('physics.ch01.k4_speed');
+
+/// 默认服务：登记 K4 为一次性动画，无引擎时回退 widget。
+AnimationService k4ServiceFor() {
+  final s = DefaultAnimationService();
+  s.register(k4AnimationKey, AnimationKind.oneShot);
+  return s;
+}
