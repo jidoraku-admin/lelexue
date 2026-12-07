@@ -1,6 +1,8 @@
 // 第一章 P2「测量小车的平均速度」页面：输入「数值 + 单位」，用 speed_answer.dart 判题。
 import 'package:material_ui/material_ui.dart';
 
+import 'concept/concept_player.dart';
+import 'concept/k2_time_shots.dart';
 import 'core/slice_progress.dart';
 import 'mastery/mastery_settlement.dart';
 
@@ -41,6 +43,21 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     });
   }
 
+  // K2 时间测量概念动画（PH-102-d）：弹层可选观看，跳过或播完都不影响进度。
+  void _openConcept() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: ConceptPlayer(
+          segment: k2TimeSegment,
+          animationKey: k2AnimationKey,
+          service: k2ServiceFor(),
+          onFinished: (_) => Navigator.of(ctx).pop(),
+        ),
+      ),
+    );
+  }
+
   void _next() {
     setState(() {
       _index++;
@@ -69,7 +86,16 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('第一章 机械运动 · 平均速度（P2）')),
+      appBar: AppBar(
+        title: const Text('第一章 机械运动 · 平均速度（P2）'),
+        actions: [
+          TextButton(
+            key: const Key('concept-k2-open'),
+            onPressed: _openConcept,
+            child: const Text('看讲解动画'),
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildQuestion(context),
