@@ -115,5 +115,96 @@ abstract class ReferralRewardService {
   /// 处理事件并发放奖励。同一 [ReferralEvent.eventId] 重复调用返回首次结果，不重复发放。
   /// 无规则配置（[rules] 为空）时返回 null，不自行假设数值。
   Future<ReferralGrant?> handle(
-      ReferralEvent event, List<ReferralRewardRule> rules);
+    ReferralEvent event,
+    List<ReferralRewardRule> rules,
+  );
+}
+
+/// 奖励入账出口：由接入层对接积分流水（S-22）或时长兑换（S-33）。
+/// 实现须把 eventId 作为幂等键，以便入账成功但记账失败后重试不重复入账。
+abstract class ReferralGrantSink {
+  Future<void> credit(UserId referrer, ReferralGrant grant, String eventId);
+}
+
+/// 一条已处理事件记录；[grant] 为 null 表示该事件处理过但未奖励。
+class ReferralLedgerEntry {
+  const ReferralLedgerEntry(this.grant);
+  final ReferralGrant? grant;
+}
+
+/// 幂等与次数记录存储（持久化由接入层提供）。
+abstract class ReferralLedger {
+  Future<ReferralLedgerEntry?> find(String eventId);
+
+  /// 推荐人在某触发类型下已获奖励次数。
+  Future<int> grantedCount(UserId referrer, ReferralTrigger trigger);
+
+  Future<void> record(ReferralEvent event, ReferralGrant? grant);
+}
+
+/// 内存账本，供测试与本地使用。
+class InMemoryReferralLedger implements ReferralLedger {
+  final Map<String, ReferralLedgerEntry> _entries = {};
+  final Map<String, int> _counts = {};
+
+  String _key(UserId u, ReferralTrigger t) => u.value + '|' + t.name;
+
+  @override
+  Future<ReferralLedgerEntry?> find(String eventId) async => _entries[eventId];
+
+  @override
+  Future<int> grantedCount(UserId referrer, ReferralTrigger trigger) async =>
+      _counts[_key(referrer, trigger)] ?? 0;
+
+  @override
+  Future<void> record(ReferralEvent event, ReferralGrant? grant) async {
+    _entries[event.eventId] = ReferralLedgerEntry(grant);
+    if (grant != null) {
+      final k = _key(event.referrer, event.trigger);
+      _counts[k] = (_counts[k] ?? 0) + 1;
+    }
+  }
+}
+
+/// S-24-b：奖励发放实现。数值全部来自传入规则，无默认值。
+///
+/// 顺序：查账本（命中返回首次结果）→ 判定 → 入账 → 记账。
+/// 入账失败不记账，异常上抛，重试同一 eventId 会再次入账（sink 按 eventId 去重）。
+/// 同进程内同一 eventId 的并发调用合并为一次。
+class ReferralRewardServiceImpl implements ReferralRewardService {
+  ReferralRewardServiceImpl({required this.ledger, required this.sink});
+
+  final ReferralLedger ledger;
+  final ReferralGrantSink sink;
+  final Map<String, Future<ReferralGrant?>> _inflight = {};
+
+  @override
+  Future<ReferralGrant?> handle(
+    ReferralEvent event,
+    List<ReferralRewardRule> rules,
+  ) {
+    final running = _inflight[event.eventId];
+    if (running != null) return running;
+    final f = _process(event, rules).whenComplete(() {
+      _inflight.remove(event.eventId);
+    });
+    _inflight[event.eventId] = f;
+    return f;
+  }
+
+  Future<ReferralGrant?> _process(
+    ReferralEvent event,
+    List<ReferralRewardRule> rules,
+  ) async {
+    final done = await ledger.find(event.eventId);
+    if (done != null) return done.grant;
+    if (rules.isEmpty) return null;
+    final count = await ledger.grantedCount(event.referrer, event.trigger);
+    final grant = evaluateReferralReward(event, rules, alreadyGranted: count);
+    if (grant != null) {
+      await sink.credit(event.referrer, grant, event.eventId);
+    }
+    await ledger.record(event, grant);
+    return grant;
+  }
 }
