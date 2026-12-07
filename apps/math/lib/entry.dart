@@ -7,6 +7,7 @@ import 'package:shared/core/core.dart';
 
 import 'mastery/mastery_tracker.dart';
 import 'unlock/island1_intro.dart';
+import 'unlock/island2_unlock.dart';
 import 'unlock/island_entry_page.dart';
 import 'unlock/island_unlock.dart';
 import 'unit01/unit01_loader.dart';
@@ -34,6 +35,7 @@ class MathEntry extends StatefulWidget {
     required this.onExit,
     this.loadUnit01Source,
     this.playIsland1Intro = true,
+    this.playIsland2Unlock = true,
   });
 
   final UserId userId;
@@ -44,6 +46,9 @@ class MathEntry extends StatefulWidget {
 
   /// 首次进入第 1 岛时播放入岛过场（MA-02-c，可跳过）；测试可关闭。
   final bool playIsland1Intro;
+
+  /// 第 2 岛首次开放时，升级特效结束后播放解锁过场（MA-10-c，可跳过）；测试可关闭。
+  final bool playIsland2Unlock;
 
   @override
   State<MathEntry> createState() => _MathEntryState();
@@ -98,12 +103,30 @@ class _MathEntryState extends State<MathEntry> {
   }
 
   // 特效 B：升级（约 4 秒，可跳过），压在当前页面之上，结束后回到原页面。
-  void _showLevelUp(int level) {
+  void _showLevelUp(int level, {bool thenUnlock2 = false}) {
     final nav = Navigator.maybeOf(context, rootNavigator: true);
     if (nav == null) return;
     nav.push(
       MaterialPageRoute(
-        builder: (_) => LevelUpPage(level: level, onDone: () => nav.pop()),
+        builder: (_) => LevelUpPage(
+          level: level,
+          onDone: () {
+            nav.pop();
+            if (thenUnlock2) _showIsland2Unlock(nav);
+          },
+        ),
+      ),
+    );
+  }
+
+  // MA-10-c：升级特效结束后播放第 2 岛解锁过场，结束回到入口页（按钮已为可点击态）。
+  void _showIsland2Unlock(NavigatorState nav) {
+    nav.push(
+      MaterialPageRoute(
+        builder: (_) => Island2UnlockPage(
+          neededLevel: _unlocks.levelFor(2),
+          onDone: () => nav.pop(),
+        ),
       ),
     );
   }
@@ -117,12 +140,18 @@ class _MathEntryState extends State<MathEntry> {
     var gained = 0;
     setState(() => gained = _ledger.award(drafts));
     if (gained > 0) _showXpGain(gained);
-    if (_ledger.level > levelBefore) _showLevelUp(_ledger.level);
     // 等级只增不减，新开放的岛只提示一次。
     final opened = _unlocks
         .unlockedAt(_ledger.level)
         .difference(before)
         .where((n) => n != 1);
+    final unlock2 = widget.playIsland2Unlock && opened.contains(2);
+    if (_ledger.level > levelBefore) {
+      _showLevelUp(_ledger.level, thenUnlock2: unlock2);
+    } else if (unlock2) {
+      final nav = Navigator.maybeOf(context, rootNavigator: true);
+      if (nav != null) _showIsland2Unlock(nav);
+    }
     if (opened.isNotEmpty) {
       final names = mathIslands
           .where((i) => opened.contains(i.number))
