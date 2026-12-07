@@ -35,8 +35,10 @@ def claim_gates():
 
 def claimed_ids():
     """标题带 WBS 编号（如「（CH-15-a）」）的 issue/PR 视为该行已被认领或已产出，不再认领。"""
+    # 只计入仍在进行的 issue，或已合并的 PR；已关闭未合并的旧认领不再占位
     out = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/issues?state=all&per_page=100",
-                          "--jq", ".[] | .title"], capture_output=True, text=True)
+                          "--jq", ".[] | select(.state == \"open\" or (.pull_request.merged_at != null)) | .title"],
+                         capture_output=True, text=True)
     ids = set()
     for line in out.stdout.splitlines():
         ids.update(CLAIM_TITLE.findall(line))
@@ -89,8 +91,13 @@ def num_index(rows):
     return idx
 
 
+SUCC = re.compile(r"[（(]后继[^）)]*[）)]")
+
+
 def dep_ids(dep, rows):
+    """只取依赖；「（后继：…）」是后续行，不是本行依赖，不参与判断。"""
     found = []
+    dep = SUCC.sub("", dep)
     for t in TOKEN.findall(dep):
         if t in rows or any(k.startswith(t + "-") for k in rows):
             found.append(t)
