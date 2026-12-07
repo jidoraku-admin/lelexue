@@ -154,7 +154,7 @@ public final class IdentityService {
         }
         try (Connection c = dataSource.getConnection();
              PreparedStatement ps = c.prepareStatement(
-                     "UPDATE identity_account SET password_hash = ? WHERE user_id = ?")) {
+                     "UPDATE identity_account SET password_hash = ?, must_change_password = FALSE WHERE user_id = ?")) {
             ps.setString(1, hasher.hash(newPassword));
             ps.setString(2, userId);
             ps.executeUpdate();
@@ -173,6 +173,7 @@ public final class IdentityService {
      * 只追加一行，不做实名核验（0030 第 9 条）。
      */
     public void recordConsent(String parentId, String studentId, String purpose, boolean granted, String password) {
+        requirePasswordChanged(parentId);
         if (purpose == null || !CONSENT_PURPOSES.contains(purpose)) {
             throw new IdentityException("purpose must be personal-info or push");
         }
@@ -220,6 +221,145 @@ public final class IdentityService {
             }
         } catch (SQLException e) {
             throw new IdentityException("list consents failed: " + e.getMessage());
+        }
+    }
+
+    // ---- 运营人工重置家长口令（identity.md §9.8，S-16-b）----
+
+    static final java.util.Set<String> VERIFY_ITEMS = java.util.Set.of("loginName", "studentLoginName", "createdDate");
+    static final int RESET_LIMIT_PER_DAY = 3;
+    private static final String TEMP_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+    private final java.security.SecureRandom random = new java.security.SecureRandom();
+
+    /** 建立运营账号（仅内部与测试使用，不开放 HTTP）。 */
+    public void registerOperator(String userId, String loginName, String password) {
+        if (!CredentialRules.isValidPassword(password, loginName)) {
+            throw new IdentityException("password must be 8-32 characters and differ from the login name");
+        }
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "INSERT INTO identity_account (user_id, kind, login_name, password_hash) VALUES (?, 'OPERATOR', ?, ?)")) {
+            ps.setString(1, userId);
+            ps.setString(2, normalise(loginName));
+            ps.setString(3, hasher.hash(password));
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new IdentityException("register operator failed: " + e.getMessage());
+        }
+    }
+
+    /**
+     * 运营重置家长口令，返回一次性临时口令（只在返回值中出现，库内仅存哈希，不写日志与审计）。
+     * operatorKind 非 OPERATOR 则记 forbidden 审计并拒绝。
+     * 成功后账号标记 must_change_password，解除锁定与失败计数；撤销会话由调用方（控制器）完成。
+     */
+    public String resetParentPassword(String operatorId, AccountKind operatorKind, String parentId,
+                                      String ticketId, java.util.List<String> verifiedItems) {
+        java.util.Set<String> items = new java.util.LinkedHashSet<>();
+        if (verifiedItems != null) {
+            for (String i : verifiedItems) {
+                if (i != null && VERIFY_ITEMS.contains(i)) {
+                    items.add(i);
+                }
+            }
+        }
+        String itemNames = String.join(",", items);
+        if (operatorKind != AccountKind.OPERATOR) {
+            writeResetAudit(operatorId, parentId, ticketId, itemNames, IdentityException.FORBIDDEN);
+            throw new IdentityException(IdentityException.FORBIDDEN, "operator role required");
+        }
+        if (ticketId == null || ticketId.isBlank()) {
+            throw new IdentityException("ticketId required");
+        }
+        if (items.size() < 2) {
+            writeResetAudit(operatorId, parentId, ticketId, itemNames, IdentityException.VERIFICATION_INSUFFICIENT);
+            throw new IdentityException(IdentityException.VERIFICATION_INSUFFICIENT, "at least two verified items required");
+        }
+        StoredCredential stored = findCredentialByUser(parentId);
+        if (stored == null || stored.kind() != AccountKind.PARENT) {
+            writeResetAudit(operatorId, parentId, ticketId, itemNames, IdentityException.NOT_FOUND);
+            throw new IdentityException(IdentityException.NOT_FOUND, "parent account not found");
+        }
+        if (resetsInLastDay(parentId) >= RESET_LIMIT_PER_DAY) {
+            writeResetAudit(operatorId, parentId, ticketId, itemNames, IdentityException.RESET_RATE_LIMITED);
+            throw new IdentityException(IdentityException.RESET_RATE_LIMITED, "too many resets in 24 hours");
+        }
+        String temp = generateTemporaryPassword(stored.loginName());
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "UPDATE identity_account SET password_hash = ?, must_change_password = TRUE WHERE user_id = ?")) {
+            ps.setString(1, hasher.hash(temp));
+            ps.setString(2, parentId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new IdentityException("reset password failed");
+        }
+        lockout.recordSuccess(normalise(stored.loginName()));
+        writeResetAudit(operatorId, parentId, ticketId, itemNames, "ok");
+        return temp;
+    }
+
+    private String generateTemporaryPassword(String loginName) {
+        while (true) {
+            StringBuilder sb = new StringBuilder(12);
+            for (int i = 0; i < 12; i++) {
+                sb.append(TEMP_ALPHABET.charAt(random.nextInt(TEMP_ALPHABET.length())));
+            }
+            if (CredentialRules.isValidPassword(sb.toString(), loginName)) {
+                return sb.toString();
+            }
+        }
+    }
+
+    private int resetsInLastDay(String parentId) {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT COUNT(*) FROM identity_password_reset_audit "
+                             + "WHERE target_parent_id = ? AND result = 'ok' AND occurred_at > ?")) {
+            ps.setString(1, parentId);
+            ps.setTimestamp(2, java.sql.Timestamp.from(java.time.Instant.now().minus(java.time.Duration.ofHours(24))));
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("reset count failed");
+        }
+    }
+
+    private void writeResetAudit(String operatorId, String parentId, String ticketId, String items, String result) {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "INSERT INTO identity_password_reset_audit "
+                             + "(operator_id, target_parent_id, ticket_id, verified_items, result) VALUES (?,?,?,?,?)")) {
+            ps.setString(1, operatorId);
+            ps.setString(2, parentId == null ? "" : parentId);
+            ps.setString(3, ticketId);
+            ps.setString(4, items);
+            ps.setString(5, result);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new IdentityException("reset audit failed");
+        }
+    }
+
+    /** 账号是否仍须先改口令（临时口令登录后）。 */
+    public boolean mustChangePassword(String userId) {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT must_change_password FROM identity_account WHERE user_id = ?")) {
+            ps.setString(1, userId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() && rs.getBoolean(1);
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("must-change lookup failed");
+        }
+    }
+
+    private void requirePasswordChanged(String parentId) {
+        if (mustChangePassword(parentId)) {
+            throw new IdentityException(IdentityException.PASSWORD_CHANGE_REQUIRED, "password change required");
         }
     }
 
@@ -300,6 +440,7 @@ public final class IdentityService {
      * password 为 null 时只建账号，不能登录，直到母账号设置口令。
      */
     public void createStudent(String parentId, String studentId, String rawLoginName, String password) {
+        requirePasswordChanged(parentId);
         String loginName = rawLoginName == null ? null : rawLoginName.toLowerCase(Locale.ROOT);
         if (!CredentialRules.isStudentLoginName(loginName)) {
             throw new IdentityException("login name must be 4-16 lowercase letters or digits");
@@ -347,6 +488,7 @@ public final class IdentityService {
      * 重置不计入登录失败次数，也不解除已有的登录锁定。
      */
     public void resetStudentPassword(String parentId, String studentId, String newPassword) {
+        requirePasswordChanged(parentId);
         String loginName = studentLoginNameOf(parentId, studentId);
         if (!CredentialRules.isValidStudentPassword(newPassword, loginName)) {
             throw new IdentityException("password must be 6-32 characters and differ from the login name");
@@ -389,6 +531,7 @@ public final class IdentityService {
 
     /** 解除母子关系并释放席位。学生账号保留。 */
     public void unlink(String parentId, String studentId) {
+        requirePasswordChanged(parentId);
         try (Connection c = dataSource.getConnection();
              PreparedStatement ps = c.prepareStatement(
                      "UPDATE identity_account SET parent_id = NULL WHERE user_id = ? AND parent_id = ? AND kind = 'STUDENT'")) {
@@ -441,6 +584,7 @@ public final class IdentityService {
 
     /** 母账号设置或更正所属学生的出生年份（§10.2）。合法范围：当前年份 − 100 至当前年份。写审计。 */
     public void setBirthYear(String parentId, String studentId, int birthYear) {
+        requirePasswordChanged(parentId);
         setBirthYear(parentId, studentId, birthYear, java.time.Year.now().getValue());
     }
 

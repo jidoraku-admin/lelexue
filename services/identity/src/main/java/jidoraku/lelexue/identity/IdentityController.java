@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -103,7 +104,8 @@ public class IdentityController {
     public record CredentialRequest(String loginName, String password) {}
     public record LoginRequest(String type, String loginName, String password) {}
     public record ChangePasswordRequest(String oldPassword, String newPassword, String keepSessionToken) {}
-    public record LoginResponse(String userId, String kind, String sessionToken, String expiresAt) {}
+    public record LoginResponse(String userId, String kind, String sessionToken, String expiresAt, boolean mustChangePassword) {}
+    public record ResetPasswordRequest(String ticketId, java.util.List<String> verifiedItems) {}
     public record SessionRequest(String sessionToken) {}
 
     /** 为家长账号设置登录名与口令（只能设置一次）。 */
@@ -123,14 +125,15 @@ public class IdentityController {
                 body.loginName(), body.password(), body.type(), request.getRemoteAddr());
         SessionService.Session session = sessions.issue(result.userId(), result.kind());
         return ResponseEntity.ok(new LoginResponse(result.userId(), result.kind().name(), session.token(),
-                session.expiresAt().toString()));
+                session.expiresAt().toString(), service.mustChangePassword(result.userId())));
     }
 
     /** 刷新会话：旧令牌作废，返回新令牌（S-31-a）。 */
     @PostMapping("/sessions/refresh")
     public LoginResponse refresh(@RequestBody SessionRequest body) {
         SessionService.Session session = sessions.refresh(body.sessionToken());
-        return new LoginResponse(session.userId(), session.kind().name(), session.token(), session.expiresAt().toString());
+        return new LoginResponse(session.userId(), session.kind().name(), session.token(), session.expiresAt().toString(),
+                service.mustChangePassword(session.userId()));
     }
 
     /** 登出：撤销令牌，幂等。 */
@@ -147,6 +150,26 @@ public class IdentityController {
         // S-15-e：口令改成功后撤销其他会话；keepSessionToken 可选，用于保留当前会话。
         sessions.revokeAll(userId, body.keepSessionToken());
         return Map.of("userId", userId);
+    }
+
+    /**
+     * 运营后台人工重置家长口令（§9.8）。须带运营会话令牌（X-Lelexue-Operator-Token）；
+     * 家长、学生会话一律 forbidden。临时口令只在本响应出现一次。
+     */
+    @PostMapping("/admin/parents/{parentId}/password-reset")
+    public Map<String, String> resetParentPassword(@PathVariable String parentId,
+                                                   @RequestHeader(value = "X-Lelexue-Operator-Token", required = false) String token,
+                                                   @RequestBody ResetPasswordRequest body) {
+        SessionService.Session operator;
+        try {
+            operator = sessions.validate(token);
+        } catch (CredentialException e) {
+            throw new IdentityException(IdentityException.FORBIDDEN, "operator role required");
+        }
+        String temp = service.resetParentPassword(operator.userId(), operator.kind(), parentId,
+                body.ticketId(), body.verifiedItems());
+        sessions.revokeAll(parentId, null);
+        return Map.of("temporaryPassword", temp);
     }
 
     public record ConsentRequest(String purpose, boolean granted, String password) {}
@@ -177,7 +200,8 @@ public class IdentityController {
     public ResponseEntity<Map<String, String>> onError(IdentityException e) {
         HttpStatus status = switch (e.getCode()) {
             case IdentityException.LOGIN_NAME_TAKEN, IdentityException.NO_SEAT -> HttpStatus.CONFLICT;
-            case IdentityException.FORBIDDEN -> HttpStatus.FORBIDDEN;
+            case IdentityException.FORBIDDEN, IdentityException.PASSWORD_CHANGE_REQUIRED -> HttpStatus.FORBIDDEN;
+            case IdentityException.RESET_RATE_LIMITED -> HttpStatus.TOO_MANY_REQUESTS;
             case IdentityException.NOT_FOUND -> HttpStatus.NOT_FOUND;
             default -> HttpStatus.BAD_REQUEST;
         };
