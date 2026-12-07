@@ -1,13 +1,22 @@
 // 第一章第 4 节观测关页面（PH-111-a）：先预测，再调节档位，对照时间与平均速度。
-// 本页只做非模拟部分（widget）；Flame 模拟由 PH-111-b 接入。无动画、无闪烁（决定 0043）。
+// 非模拟部分为 widget（PH-111-a）；模拟部分见 ch01_observation_sim.dart（PH-111-b，经 S-12 封装）。无动画、无闪烁（决定 0043）。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
 
 import 'ch01_observation.dart';
+import 'ch01_observation_sim.dart';
 
 class Ch01ObservationPage extends StatefulWidget {
-  const Ch01ObservationPage({super.key, required this.scenario});
+  const Ch01ObservationPage({
+    super.key,
+    required this.scenario,
+    this.animationService,
+  });
 
   final ObservationScenario scenario;
+
+  /// S-12 动画服务；为空或键未登记时用 widget 回退。
+  final AnimationService? animationService;
 
   @override
   State<Ch01ObservationPage> createState() => _Ch01ObservationPageState();
@@ -18,6 +27,16 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
   int _index = 0;
   final Set<int> _seen = {0};
   bool _compared = false;
+  late final ObservationSimController _sim = ObservationSimController(
+    scenario: widget.scenario,
+    service: widget.animationService,
+  );
+
+  @override
+  void dispose() {
+    _sim.dispose();
+    super.dispose();
+  }
 
   ObservationScenario get _s => widget.scenario;
   bool get _predicted => _prediction != null;
@@ -31,6 +50,7 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
     setState(() {
       _index = v.round();
       _seen.add(_index);
+      _sim.setLevel(_index);
     });
   }
 
@@ -81,6 +101,8 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
               '第 ${trial.level} 档：路程 ${trial.distanceM} m，'
               '用时 ${trial.timeS} s，平均速度 ${trial.speedMps.toStringAsFixed(2)} m/s',
             ),
+            const SizedBox(height: 8),
+            ObservationSimView(controller: _sim),
             const SizedBox(height: 16),
             ElevatedButton(
               key: const Key('obs-compare'),
