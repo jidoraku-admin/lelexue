@@ -16,6 +16,7 @@ Widget _host({required VoidCallback onExit}) => MaterialApp(
         userId: UserId('dev-test'),
         onExit: onExit,
         loadUnit01Source: () async => _source,
+        playIsland1Intro: false,
       ),
     );
 
