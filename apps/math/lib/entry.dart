@@ -10,6 +10,7 @@ import 'unlock/island1_intro.dart';
 import 'unlock/island_entry_page.dart';
 import 'unlock/island_unlock.dart';
 import 'unit01/unit01_loader.dart';
+import 'xp/xp_effects.dart';
 import 'xp/xp_ledger.dart';
 
 /// hub 调用的学科入口。只接收 [userId] 与 [subject]，返回时调用 [onExit]。
@@ -84,12 +85,39 @@ class _MathEntryState extends State<MathEntry> {
     );
   }
 
+  // 特效 A：获得经验飘字，盖在当前页面上，不拦截操作，约 1.5 秒后移除。
+  void _showXpGain(int gained) {
+    final overlay = Overlay.maybeOf(context, rootOverlay: true);
+    if (overlay == null) return;
+    late final OverlayEntry entry;
+    entry = OverlayEntry(
+      builder: (_) =>
+          XpGainEffect(gained: gained, onDone: () => entry.remove()),
+    );
+    overlay.insert(entry);
+  }
+
+  // 特效 B：升级（约 4 秒，可跳过），压在当前页面之上，结束后回到原页面。
+  void _showLevelUp(int level) {
+    final nav = Navigator.maybeOf(context, rootNavigator: true);
+    if (nav == null) return;
+    nav.push(
+      MaterialPageRoute(
+        builder: (_) => LevelUpPage(level: level, onDone: () => nav.pop()),
+      ),
+    );
+  }
+
   // 岛屿解锁门槛（占位，见 unlock/island_unlock.dart）。
   static const _unlocks = IslandUnlockTable();
 
   void _onMasteryDrafts(List<MasteryDraft> drafts) {
     final before = _unlocks.unlockedAt(_ledger.level);
-    setState(() => _ledger.award(drafts));
+    final levelBefore = _ledger.level;
+    var gained = 0;
+    setState(() => gained = _ledger.award(drafts));
+    if (gained > 0) _showXpGain(gained);
+    if (_ledger.level > levelBefore) _showLevelUp(_ledger.level);
     // 等级只增不减，新开放的岛只提示一次。
     final opened = _unlocks
         .unlockedAt(_ledger.level)
@@ -128,6 +156,8 @@ class _MathEntryState extends State<MathEntry> {
             '等级 ${_ledger.level}｜经验 ${_ledger.xp}',
             key: const Key('math-level'),
           ),
+          const SizedBox(height: 8),
+          XpBar(progress: xpProgress(_ledger.xp, _ledger.config.xpPerLevel)),
           const SizedBox(height: 12),
           ElevatedButton(
             key: const Key('math-unit01'),

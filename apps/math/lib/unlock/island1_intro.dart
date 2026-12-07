@@ -15,6 +15,9 @@ const String island1IntroCaption = '观察物体';
 AnimationService buildMathAnimationService() {
   final s = DefaultAnimationService();
   s.register(island1IntroKey, AnimationKind.oneShot);
+  // MA-07-c：经验与升级特效（键与 xp/xp_effects.dart 一致，避免循环引用）。
+  s.register(AnimationKey('math.xp.gain'), AnimationKind.oneShot);
+  s.register(AnimationKey('math.xp.levelup'), AnimationKind.oneShot);
   return s;
 }
 
