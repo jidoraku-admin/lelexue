@@ -28,4 +28,17 @@ void main() {
     await tester.pump();
     expect(find.textContaining('先记住四件事'), findsOneWidget);
   });
+
+  testWidgets('经封装按资源键播放，退出时释放', (tester) async {
+    final service = buildHeatTubeAnimationService();
+    expect(service.isAvailable(heatTubeKey), isTrue);
+    expect(heatTubeKey.value, 'chemistry.c1.heat_tube');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: HeatTubeAnimation(service: service)),
+      ),
+    );
+    expect(find.textContaining('先记住四件事'), findsOneWidget);
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+  });
 }
