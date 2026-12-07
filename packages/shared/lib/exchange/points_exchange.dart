@@ -5,7 +5,7 @@
 /// - 单位（每单位消耗积分、每单位天数）与上限由管理员后台配置：本文件没有任何默认数值，
 ///   调用方必须传入 [ExchangeRule]。
 /// - 兑换开关由后台设置，默认关闭（[ExchangeConfig.enabled]）；开启前须真人与法务确认。
-/// - 按 [ExchangeRequest.exchangeId] 幂等；实现见 S-33-b。
+/// - 按 [ExchangeRequest.exchangeId] 幂等；实现见 S-33-b（[PointsExchangeServiceImpl]）。
 library points_exchange;
 
 import '../core/core.dart';
@@ -169,9 +169,116 @@ ExchangeResult evaluateExchange(
       points: cost, days: rule.daysPerUnit * request.units);
 }
 
-/// 积分兑换服务接口（实现见 S-33-b）。
+/// 积分兑换服务接口（实现见 S-33-b，[PointsExchangeServiceImpl]）。
 abstract class PointsExchangeService {
   /// 处理兑换。同一 [ExchangeRequest.exchangeId] 重复调用返回首次结果，不重复扣减与发放。
   Future<ExchangeResult> exchange(
       ExchangeRequest request, ExchangeConfig config);
+}
+
+/// 积分账户出口：由接入层对接积分流水（S-22）。
+abstract class ExchangePointsAccount {
+  Future<int> balance(UserId userId);
+
+  /// 扣减积分；以 [exchangeId] 为幂等键，同键重复调用不重复扣减。
+  Future<void> debit(UserId userId, int points, String exchangeId);
+}
+
+/// 时长发放出口：由接入层对接学习/会员时长。
+abstract class ExchangeDurationSink {
+  /// 发放天数；以 [exchangeId] 为幂等键，同键重复调用不重复发放。
+  Future<void> grantDays(
+      UserId userId, ExchangeTarget target, int days, String exchangeId);
+}
+
+/// 兑换记录存储（持久化由接入层提供）。
+abstract class ExchangeLedger {
+  Future<ExchangeResult?> find(String exchangeId);
+
+  /// 用户该目标累计已兑换单位数。
+  Future<int> exchangedUnits(UserId userId, ExchangeTarget target);
+
+  Future<void> record(ExchangeRequest request, ExchangeResult result);
+}
+
+/// 内存账本，供测试与本地使用。拒绝结果也记录，保证重复请求返回首次结果。
+class InMemoryExchangeLedger implements ExchangeLedger {
+  final Map<String, ExchangeResult> _entries = {};
+  final Map<String, int> _units = {};
+
+  String _key(UserId u, ExchangeTarget t) => '${u.value}|${t.name}';
+
+  @override
+  Future<ExchangeResult?> find(String exchangeId) async => _entries[exchangeId];
+
+  @override
+  Future<int> exchangedUnits(UserId userId, ExchangeTarget target) async =>
+      _units[_key(userId, target)] ?? 0;
+
+  @override
+  Future<void> record(ExchangeRequest request, ExchangeResult result) async {
+    _entries[request.exchangeId] = result;
+    if (result.isGranted) {
+      final k = _key(request.userId, request.target);
+      _units[k] = (_units[k] ?? 0) + request.units;
+    }
+  }
+}
+
+/// S-33-b：兑换扣减与时长发放实现。数值全部来自传入配置，无默认值。
+///
+/// 顺序：查账本（命中返回首次结果）→ 判定 → 扣积分 → 发时长 → 记账。
+/// 扣减或发放失败不记账，异常上抛；重试同一 exchangeId 时两个出口按 exchangeId 去重。
+/// 同进程内同一 exchangeId 的并发调用合并为一次；同一用户的不同请求串行处理，
+/// 避免余额与上限被并发突破。
+class PointsExchangeServiceImpl implements PointsExchangeService {
+  PointsExchangeServiceImpl({
+    required this.ledger,
+    required this.account,
+    required this.sink,
+  });
+
+  final ExchangeLedger ledger;
+  final ExchangePointsAccount account;
+  final ExchangeDurationSink sink;
+  final Map<String, Future<ExchangeResult>> _inflight = {};
+  final Map<String, Future<void>> _userTail = {};
+
+  @override
+  Future<ExchangeResult> exchange(
+      ExchangeRequest request, ExchangeConfig config) {
+    final running = _inflight[request.exchangeId];
+    if (running != null) return running;
+    final user = request.userId.value;
+    final prev = _userTail[user] ?? Future<void>.value();
+    final f = prev.then((_) => _process(request, config));
+    final tail = f.then<void>((_) {}, onError: (_) {});
+    _userTail[user] = tail;
+    final tracked = f.whenComplete(() {
+      _inflight.remove(request.exchangeId);
+      if (identical(_userTail[user], tail)) _userTail.remove(user);
+    });
+    _inflight[request.exchangeId] = tracked;
+    return tracked;
+  }
+
+  Future<ExchangeResult> _process(
+      ExchangeRequest request, ExchangeConfig config) async {
+    final done = await ledger.find(request.exchangeId);
+    if (done != null) return done;
+    final result = evaluateExchange(
+      request,
+      config,
+      balance: await account.balance(request.userId),
+      alreadyExchangedUnits:
+          await ledger.exchangedUnits(request.userId, request.target),
+    );
+    if (result.isGranted) {
+      await account.debit(request.userId, result.points, request.exchangeId);
+      await sink.grantDays(
+          request.userId, request.target, result.days, request.exchangeId);
+    }
+    await ledger.record(request, result);
+    return result;
+  }
 }
