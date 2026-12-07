@@ -28,4 +28,17 @@ void main() {
     await tester.pump();
     expect(find.textContaining('先把准备做好'), findsOneWidget);
   });
+
+  testWidgets('经封装按资源键播放，退出时释放', (tester) async {
+    final service = buildBeakerFixAnimationService();
+    expect(service.isAvailable(beakerFixKey), isTrue);
+    expect(beakerFixKey.value, 'chemistry.c1.beaker_fix');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: BeakerFixAnimation(service: service)),
+      ),
+    );
+    expect(find.textContaining('先把准备做好'), findsOneWidget);
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+  });
 }
