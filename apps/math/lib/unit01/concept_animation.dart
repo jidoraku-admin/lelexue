@@ -12,10 +12,23 @@ import '../unlock/island1_intro.dart';
 final AnimationKey viewpointConceptKey = AnimationKey('math.concept.viewpoint');
 final AnimationKey topviewConceptKey = AnimationKey('math.concept.topview');
 
-enum ConceptKind { viewpoint, topview }
+final AnimationKey frontCountConceptKey = AnimationKey(
+  'math.concept.frontcount',
+);
+final AnimationKey occlusionConceptKey = AnimationKey('math.concept.occlusion');
+final AnimationKey cubeFacesConceptKey = AnimationKey('math.concept.cubefaces');
+
+enum ConceptKind { viewpoint, topview, frontCount, occlusion, cubeFaces }
 
 const Duration conceptDuration = Duration(seconds: 12);
 const int conceptShots = 4;
+
+/// MA-04-i：各概念动画的镜数；正方体六个面为 5 镜、15 秒，其余 4 镜、12 秒。
+int conceptShotCount(ConceptKind k) =>
+    k == ConceptKind.cubeFaces ? 5 : conceptShots;
+
+Duration conceptDurationOf(ConceptKind k) =>
+    k == ConceptKind.cubeFaces ? const Duration(seconds: 15) : conceptDuration;
 
 const Map<ConceptKind, List<String>> conceptCaptions = {
   ConceptKind.viewpoint: ['同一个物体', '从左边看', '从上面看', '位置不同，看到的不同'],
@@ -25,10 +38,29 @@ const Map<ConceptKind, List<String>> conceptCaptions = {
     '圆柱看到圆；长方体看到最大的面',
     '从上面看，看到的是顶面',
   ],
+  ConceptKind.frontCount: [
+    '三个方块排成一排',
+    '从正面看，每个都露出来',
+    '数一数：1、2、3',
+    '没有被挡住，看到 3 个',
+  ],
+  ConceptKind.occlusion: ['两个方块上下叠放', '我们从上面看', '下面那个被挡住了', '只看到 1 个'],
+  ConceptKind.cubeFaces: [
+    '这是一个正方体',
+    '先看到 3 个面',
+    '背后还有 3 个面，一共 6 个',
+    '把 6 个面摊开',
+    '6 个面都是正方形，大小一样',
+  ],
 };
 
-AnimationKey conceptKey(ConceptKind k) =>
-    k == ConceptKind.viewpoint ? viewpointConceptKey : topviewConceptKey;
+AnimationKey conceptKey(ConceptKind k) => switch (k) {
+  ConceptKind.viewpoint => viewpointConceptKey,
+  ConceptKind.topview => topviewConceptKey,
+  ConceptKind.frontCount => frontCountConceptKey,
+  ConceptKind.occlusion => occlusionConceptKey,
+  ConceptKind.cubeFaces => cubeFacesConceptKey,
+};
 
 const Color _teal = Color(0xFF46BEBE);
 const Color _lamp = Color(0xFFFFD23C);
@@ -42,13 +74,13 @@ class ConceptAnimation extends StatefulWidget {
     required this.kind,
     required this.onDone,
     this.service,
-    this.duration = conceptDuration,
+    this.duration,
   });
 
   final ConceptKind kind;
   final VoidCallback onDone;
   final AnimationService? service;
-  final Duration duration;
+  final Duration? duration;
 
   @override
   State<ConceptAnimation> createState() => _ConceptAnimationState();
@@ -63,7 +95,10 @@ class _ConceptAnimationState extends State<ConceptAnimation>
   @override
   void initState() {
     super.initState();
-    _c = AnimationController(vsync: this, duration: widget.duration);
+    _c = AnimationController(
+      vsync: this,
+      duration: widget.duration ?? conceptDurationOf(widget.kind),
+    );
     _handle = (widget.service ?? buildMathAnimationService()).create(
       conceptKey(widget.kind),
     );
@@ -100,11 +135,9 @@ class _ConceptAnimationState extends State<ConceptAnimation>
             child: AnimatedBuilder(
               animation: _c,
               builder: (context, _) {
-                final shot = (_c.value * conceptShots).floor().clamp(
-                  0,
-                  conceptShots - 1,
-                );
-                final t = reduce ? (shot + 0.5) / conceptShots : _c.value;
+                final n = conceptShotCount(widget.kind);
+                final shot = (_c.value * n).floor().clamp(0, n - 1);
+                final t = reduce ? (shot + 0.5) / n : _c.value;
                 return CustomPaint(
                   key: const Key('concept-canvas'),
                   painter: ConceptPainter(widget.kind, t),
@@ -155,17 +188,25 @@ class ConceptPainter extends CustomPainter {
   final ConceptKind kind;
   final double t;
 
-  double get _k => (t * conceptShots) % 1.0;
-  int get _shot => (t * conceptShots).floor().clamp(0, conceptShots - 1);
+  int get _n => conceptShotCount(kind);
+  double get _k => (t * _n) % 1.0;
+  int get _shot => (t * _n).floor().clamp(0, _n - 1);
 
   @override
   void paint(Canvas canvas, Size size) {
     final c = Offset(size.width / 2, size.height * 0.42);
     final s = math.min(size.width, size.height) * 0.18;
-    if (kind == ConceptKind.viewpoint) {
-      _viewpoint(canvas, c, s);
-    } else {
-      _topview(canvas, c, s);
+    switch (kind) {
+      case ConceptKind.viewpoint:
+        _viewpoint(canvas, c, s);
+      case ConceptKind.topview:
+        _topview(canvas, c, s);
+      case ConceptKind.frontCount:
+        _frontCount(canvas, c, s);
+      case ConceptKind.occlusion:
+        _occlusion(canvas, c, s);
+      case ConceptKind.cubeFaces:
+        _cubeFaces(canvas, c, s);
     }
   }
 
@@ -210,11 +251,7 @@ class ConceptPainter extends CustomPainter {
           _fill(_teal, k * 2),
         );
         canvas.drawRect(
-          Rect.fromCenter(
-            center: c + Offset(s, 0),
-            width: s,
-            height: s * 0.6,
-          ),
+          Rect.fromCenter(center: c + Offset(s, 0), width: s, height: s * 0.6),
           _fill(_mid, k * 2),
         );
         _shishi(canvas, c + Offset(0, s * 1.4), k);
@@ -269,6 +306,156 @@ class ConceptPainter extends CustomPainter {
         );
         _shishi(canvas, c + Offset(0, s * 1.4), k);
     }
+  }
+
+  // MA-04-f：三个方块并排，从正面看都露出来，数出 3 个。
+  void _frontCount(Canvas canvas, Offset c, double s) {
+    final k = _k;
+    for (var i = 0; i < 3; i++) {
+      // 镜 1：依次滑入（间隔 0.6s，即 k 间隔 0.2）；之后保持。
+      final a = _shot == 0 ? ((k - 0.2 * i) * 5).clamp(0.0, 1.0) : 1.0;
+      final slide = _shot == 0 ? (1 - a) * s * 0.6 : 0.0;
+      canvas.drawRect(
+        Rect.fromCenter(
+          center: c + Offset((i - 1) * s * 1.3 - slide, 0),
+          width: s,
+          height: s,
+        ),
+        _fill(_shot == 1 ? _lamp : _teal, a),
+      );
+      if (_shot >= 2) {
+        // 镜 3：1、2、3 依次淡入（间隔约 0.8s）；用 1、2、3 个点示意数字。
+        final na = _shot == 2 ? ((k - 0.27 * i) * 5).clamp(0.0, 1.0) : 1.0;
+        for (var j = 0; j <= i; j++) {
+          canvas.drawCircle(
+            c + Offset((i - 1) * s * 1.3 + (j - i / 2) * s * 0.25, -s * 1.1),
+            s * 0.07,
+            _fill(_lamp, na),
+          );
+        }
+      }
+    }
+    // 镜 1/2：正面「眼睛」标记，镜 2 平移到正前方。
+    if (_shot <= 1) {
+      final x = _shot == 0 ? -s * 2.6 : -s * 2.6 * (1 - k);
+      canvas.drawCircle(c + Offset(x, s * 1.4), s * 0.16, _fill(_lamp));
+    }
+    if (_shot == 3) _shishi(canvas, c + Offset(0, s * 1.4), k);
+  }
+
+  // MA-04-g：两块叠放，从上面看被挡住，只见 1 个。
+  void _occlusion(Canvas canvas, Offset c, double s) {
+    final k = _k;
+    switch (_shot) {
+      case 0:
+        canvas.drawRect(
+          Rect.fromCenter(center: c + Offset(0, s * 0.5), width: s, height: s),
+          _fill(_mid, k * 4),
+        );
+        final drop = (1 - (k * 2).clamp(0.0, 1.0)) * s * 0.8;
+        canvas.drawRect(
+          Rect.fromCenter(
+            center: c + Offset(0, -s * 0.5 - drop),
+            width: s,
+            height: s,
+          ),
+          _fill(_teal, (k * 3).clamp(0.0, 1.0)),
+        );
+      case 1:
+        canvas.drawRect(
+          Rect.fromCenter(center: c + Offset(0, s * 0.5), width: s, height: s),
+          _fill(_mid),
+        );
+        canvas.drawRect(
+          Rect.fromCenter(center: c + Offset(0, -s * 0.5), width: s, height: s),
+          _fill(_teal),
+        );
+        canvas.drawCircle(
+          c + Offset(0, -s * 2.2 + s * 0.5 * k),
+          s * 0.18,
+          _fill(_lamp),
+        );
+      default:
+        // 俯视图：上层在前；下层灰色轮廓在其后（镜 3 淡入）。
+        final outline = Paint()
+          ..color = const Color(0xFF9AA5B1)
+              .withValues(alpha: (_shot == 2 ? k * 2 : 1.0).clamp(0.0, 1.0))
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3;
+        canvas.drawRect(
+          Rect.fromCenter(
+            center: c + Offset(s * 0.15, s * 0.15),
+            width: s,
+            height: s,
+          ),
+          outline,
+        );
+        canvas.drawRect(
+          Rect.fromCenter(center: c, width: s, height: s),
+          _fill(_shot == 2 ? _lamp : _teal),
+        );
+        if (_shot == 3) _shishi(canvas, c + Offset(0, s * 1.4), k);
+    }
+  }
+
+  // MA-04-h：正方体 6 个面，先见 3 个，背后 3 个，摊开成十字，大小一样。
+  void _cubeFaces(Canvas canvas, Offset c, double s) {
+    final k = _k;
+    final d = s * 0.4;
+    final front = Rect.fromCenter(center: c, width: s, height: s);
+    final topFace = Path()
+      ..moveTo(front.left, front.top)
+      ..lineTo(front.left + d, front.top - d)
+      ..lineTo(front.right + d, front.top - d)
+      ..lineTo(front.right, front.top)
+      ..close();
+    final rightFace = Path()
+      ..moveTo(front.right, front.top)
+      ..lineTo(front.right + d, front.top - d)
+      ..lineTo(front.right + d, front.bottom - d)
+      ..lineTo(front.right, front.bottom)
+      ..close();
+    if (_shot <= 2) {
+      final a = _shot == 0 ? (k * 3).clamp(0.0, 1.0) : 1.0;
+      // 镜 2：上、前、右依次高亮，每面约 1s。
+      final hi = _shot == 1 ? (k * 3).floor().clamp(0, 2) : -1;
+      canvas.drawPath(topFace, _fill(hi == 0 ? _lamp : _teal, a));
+      canvas.drawRect(front, _fill(hi == 1 ? _lamp : _mid, a));
+      canvas.drawPath(rightFace, _fill(hi == 2 ? _lamp : _teal, a * 0.8));
+      if (_shot == 2) {
+        final dash = Paint()
+          ..color = const Color(0xFF9AA5B1)
+              .withValues(alpha: (k * 2).clamp(0.0, 1.0))
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2;
+        canvas.drawRect(front.shift(Offset(d, -d)), dash);
+      }
+      return;
+    }
+    // 镜 4：十字展开；镜 5：6 个相同正方形并排。
+    final cell = s * 0.7;
+    const cross = [
+      Offset(0, -1),
+      Offset(-1, 0),
+      Offset(0, 0),
+      Offset(1, 0),
+      Offset(2, 0),
+      Offset(0, 1),
+    ];
+    final p = (k * 1.5).clamp(0.0, 1.0);
+    for (var i = 0; i < 6; i++) {
+      final from = _shot == 3 ? Offset.zero : cross[i];
+      final to = _shot == 3 ? cross[i] : Offset(i - 2.5, 0);
+      canvas.drawRect(
+        Rect.fromCenter(
+          center: c + Offset.lerp(from, to, p)! * (cell * 1.05),
+          width: cell,
+          height: cell,
+        ),
+        _fill(_teal),
+      );
+    }
+    if (_shot == 4) _shishi(canvas, c + Offset(0, s * 1.4), k);
   }
 
   // 视视占位：灯黄小圆，轻微上下起伏（非人形，0006 A4）。
