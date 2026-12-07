@@ -29,6 +29,17 @@ void main() {
     expect(done, 1);
   });
 
+  testWidgets('经服务封装创建并播放句柄，播完回调一次（PH-105-c）', (tester) async {
+    var done = 0;
+    await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: FirstClearEffect(
+                service: firstClearServiceFor(), onDone: () => done++))));
+    await tester.pump(const Duration(milliseconds: 2100));
+    expect(done, 1);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('系统减少动效时直接显示终态', (tester) async {
     var done = 0;
     await tester.pumpWidget(MaterialApp(

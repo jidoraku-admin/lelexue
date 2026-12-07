@@ -5,8 +5,20 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
+import 'package:shared/animation/animation_impl.dart';
 
 const String kFirstClearBadgeName = '机械运动观测区';
+
+/// 首关成功特效的资源键（PH-105-c，经 S-12-d 封装调用，不直接引入引擎）。
+final firstClearAnimationKey = AnimationKey('physics.ch01.first_clear');
+
+/// 默认服务：登记为一次性动画，无引擎时回退 widget（0023 第 4 条）。
+AnimationService firstClearServiceFor() {
+  final s = DefaultAnimationService();
+  s.register(firstClearAnimationKey, AnimationKind.oneShot);
+  return s;
+}
 
 /// 特效进度 t∈[0,1] 时，光点扩散半径比例（缓出）。
 double burstRadiusFactor(double t) {
@@ -23,10 +35,14 @@ double burstOpacity(double t) {
 
 /// 首关成功一次性特效：星点向外扩散一次，中央显示徽章预览。
 class FirstClearEffect extends StatefulWidget {
-  const FirstClearEffect({super.key, this.size = 220, this.onDone});
+  const FirstClearEffect(
+      {super.key, this.size = 220, this.onDone, this.service});
 
   final double size;
   final VoidCallback? onDone;
+
+  /// 动画服务；为空时只播放占位绘制。
+  final AnimationService? service;
 
   @override
   State<FirstClearEffect> createState() => _FirstClearEffectState();
@@ -40,12 +56,17 @@ class _FirstClearEffectState extends State<FirstClearEffect>
       if (s == AnimationStatus.completed) widget.onDone?.call();
     });
   bool _started = false;
+  AnimationHandle? _handle;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
+    final svc = widget.service;
+    if (svc != null && svc.isAvailable(firstClearAnimationKey)) {
+      _handle = svc.create(firstClearAnimationKey)..play();
+    }
     if (MediaQuery.maybeOf(context)?.disableAnimations ?? false) {
       _c.value = 1; // 状态变为 completed，由监听器回调 onDone 一次
     } else {
@@ -55,6 +76,7 @@ class _FirstClearEffectState extends State<FirstClearEffect>
 
   @override
   void dispose() {
+    _handle?.dispose();
     _c.dispose();
     super.dispose();
   }
