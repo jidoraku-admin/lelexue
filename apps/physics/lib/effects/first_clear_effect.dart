@@ -5,6 +5,8 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
+import 'package:shared/animation/animation_impl.dart';
 
 const String kFirstClearBadgeName = '机械运动观测区';
 
@@ -130,4 +132,46 @@ class _BurstPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BurstPainter old) => old.t != t;
+}
+
+/// 首关成功特效的资源键（PH-105-c）：经 S-12-d 封装登记，学科不直接引入引擎（0023 第 5 条）。
+final firstClearAnimationKey = AnimationKey('physics.ch01.first_clear');
+
+/// 默认服务：登记为一次性特效，无引擎素材时回退到本文件的 widget 占位。
+AnimationService firstClearServiceFor() {
+  final s = DefaultAnimationService();
+  s.register(firstClearAnimationKey, AnimationKind.oneShot);
+  return s;
+}
+
+/// 经封装接口播放首关成功特效；播完回调 [onDone]，不阻塞作答、不影响进度。
+class FirstClearEffectPlayer extends StatefulWidget {
+  const FirstClearEffectPlayer({super.key, required this.service, this.onDone});
+
+  final AnimationService service;
+  final VoidCallback? onDone;
+
+  @override
+  State<FirstClearEffectPlayer> createState() => _FirstClearEffectPlayerState();
+}
+
+class _FirstClearEffectPlayerState extends State<FirstClearEffectPlayer> {
+  AnimationHandle? _handle;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.service.isAvailable(firstClearAnimationKey)) {
+      _handle = widget.service.create(firstClearAnimationKey)..play();
+    }
+  }
+
+  @override
+  void dispose() {
+    _handle?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FirstClearEffect(onDone: widget.onDone);
 }
