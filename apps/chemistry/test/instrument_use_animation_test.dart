@@ -11,10 +11,13 @@ void main() {
 
   testWidgets('逐步播放、酒精灯分镜带安全提示、可跳过与重看', (tester) async {
     var finished = false;
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-          body: InstrumentUseAnimation(onFinished: () => finished = true)),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: InstrumentUseAnimation(onFinished: () => finished = true),
+        ),
+      ),
+    );
     expect(find.byKey(const Key('instrument-use-safety')), findsNothing);
     for (var i = 0; i < 4; i++) {
       await tester.tap(find.byKey(const Key('instrument-use-next')));
@@ -28,5 +31,18 @@ void main() {
     await tester.tap(find.byKey(const Key('instrument-use-replay')));
     await tester.pump();
     expect(find.textContaining('六位帮手'), findsOneWidget);
+  });
+
+  testWidgets('经封装按资源键播放，退出时释放', (tester) async {
+    final service = buildChemistryAnimationService();
+    expect(service.isAvailable(instrumentUseKey), isTrue);
+    expect(instrumentUseKey.value, 'chemistry.c1.instrument_use');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: InstrumentUseAnimation(service: service)),
+      ),
+    );
+    expect(find.textContaining('六位帮手'), findsOneWidget);
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
   });
 }

@@ -1,4 +1,22 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
+import 'package:shared/animation/animation_impl.dart';
+
+/// C1-03-h：仪器用途动画的资源键。学科只用键，经 S-12 封装播放（0023 第 5 条）。
+final AnimationKey instrumentUseKey = AnimationKey(
+  'chemistry.c1.instrument_use',
+);
+
+/// 化学动画服务：登记仪器用途动画；引擎缺失或加载失败时回退 widget（本期占位，0052）。
+AnimationService buildChemistryAnimationService() {
+  final s = DefaultAnimationService();
+  s.register(
+    instrumentUseKey,
+    AnimationKind.oneShot,
+    preferred: AnimationEngine.lottie,
+  );
+  return s;
+}
 
 /// 仪器用途动画的分镜（占位，决定 0052）。
 /// 时长与字幕依据 docs/product/chemistry-unit1-animation-scripts.md 第 1 节。
@@ -24,7 +42,10 @@ const List<String> _names = ['试管', '量筒', '集气瓶', '酒精灯', '胶�
 
 /// 占位动画：矩形加文字标注，按分镜逐个「点亮」仪器。无闪烁，可跳过、可重看。
 class InstrumentUseAnimation extends StatefulWidget {
-  const InstrumentUseAnimation({super.key, this.onFinished});
+  const InstrumentUseAnimation({super.key, this.onFinished, this.service});
+
+  /// 动画服务；默认使用 [buildChemistryAnimationService]。
+  final AnimationService? service;
 
   /// 点「跳过」后回调。
   final VoidCallback? onFinished;
@@ -35,9 +56,27 @@ class InstrumentUseAnimation extends StatefulWidget {
 
 class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
   int _index = 0;
+  late final AnimationHandle _handle;
 
-  void _goto(int i) =>
-      setState(() => _index = i.clamp(0, instrumentUseScenes.length - 1));
+  @override
+  void initState() {
+    super.initState();
+    _handle = (widget.service ?? buildChemistryAnimationService()).create(
+      instrumentUseKey,
+    );
+    _handle.play();
+  }
+
+  @override
+  void dispose() {
+    _handle.dispose();
+    super.dispose();
+  }
+
+  void _goto(int i) {
+    setState(() => _index = i.clamp(0, instrumentUseScenes.length - 1));
+    if (i <= 0) _handle.play(); // 重看
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -79,8 +118,10 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
                         : const Color(0xFFE0E0E0),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: Text(_names[i],
-                      style: const TextStyle(color: Color(0xFF333333))),
+                  child: Text(
+                    _names[i],
+                    style: const TextStyle(color: Color(0xFF333333)),
+                  ),
                 ),
             ],
           ),
@@ -90,13 +131,17 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(6),
               color: const Color(0xFFFFE0B2),
-              child: const Text('安全提示：用外焰加热，不用一只灯引燃另一只',
-                  style: TextStyle(color: Color(0xFF333333))),
+              child: const Text(
+                '安全提示：用外焰加热，不用一只灯引燃另一只',
+                style: TextStyle(color: Color(0xFF333333)),
+              ),
             ),
           const SizedBox(height: 12),
-          Text(scene.caption,
-              key: const Key('instrument-use-caption'),
-              style: const TextStyle(color: Color(0xFF333333), fontSize: 16)),
+          Text(
+            scene.caption,
+            key: const Key('instrument-use-caption'),
+            style: const TextStyle(color: Color(0xFF333333), fontSize: 16),
+          ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
