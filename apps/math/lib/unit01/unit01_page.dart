@@ -1,8 +1,10 @@
 // 第 1 单元「观察物体」的作答界面（学科内实现，#3）。
 // 两种玩法共用一个界面：显示题干与选项，作答后给出对错反馈。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
 
 import '../mastery/mastery_tracker.dart';
+import 'concept_animation.dart';
 import 'judge.dart';
 
 class Unit01Page extends StatefulWidget {
@@ -11,7 +13,15 @@ class Unit01Page extends StatefulWidget {
     required this.items,
     this.tracker,
     this.onMasteryDrafts,
+    this.service,
+    this.showConcepts = true,
   });
+
+  /// 是否在 match_viewpoint 题前播概念动画（MA-03-i）；判题类测试可关。
+  final bool showConcepts;
+
+  /// S-12 动画服务；不传时用数学默认服务。
+  final AnimationService? service;
 
   final List<Unit01Item> items;
 
@@ -34,6 +44,33 @@ class _Unit01PageState extends State<Unit01Page> {
 
   /// 当前题是否已记入掌握度。只记第一次作答，重试不重复计数，避免靠重试刷次数。
   bool _recorded = false;
+
+  /// 本轮已播过的概念动画（每种只播一次）。
+  final Set<ConceptKind> _played = {};
+
+  /// 当前题答题前要播的概念动画；播完或跳过后取下一段或置空。
+  ConceptKind? _concept;
+
+  @override
+  void initState() {
+    super.initState();
+    _maybeConcept();
+  }
+
+  /// match_viewpoint 题前：首次先播「视点换位」；k001、k004 另播一次「俯视」。
+  void _maybeConcept() {
+    _concept = null;
+    if (!widget.showConcepts || _index >= widget.items.length) return;
+    final item = widget.items[_index];
+    if (item.game != 'match_viewpoint') return;
+    final isTop = item.id.endsWith('.k001') || item.id.endsWith('.k004');
+    for (final k in [ConceptKind.viewpoint, if (isTop) ConceptKind.topview]) {
+      if (_played.add(k)) {
+        _concept = k;
+        return;
+      }
+    }
+  }
 
   late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
 
@@ -59,6 +96,7 @@ class _Unit01PageState extends State<Unit01Page> {
       _feedback = null;
       _solved = false;
       _recorded = false;
+      _maybeConcept();
     });
   }
 
@@ -77,6 +115,15 @@ class _Unit01PageState extends State<Unit01Page> {
             ),
           ],
         ),
+      );
+    }
+    final concept = _concept;
+    if (concept != null) {
+      return ConceptAnimation(
+        key: ValueKey('concept-$_index-${concept.name}'),
+        kind: concept,
+        service: widget.service,
+        onDone: () => setState(_maybeConcept),
       );
     }
     final item = widget.items[_index];
