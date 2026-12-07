@@ -1,0 +1,7 @@
+pattern	zh	unitId	knowledgePointId
+Good morning / afternoon / evening / night.	早上好／下午好／晚上好／晚安。	english.g3.v1.u01	english.g3.v1.u01.k001
+Goodbye. / Bye.	再见。	english.g3.v1.u01	english.g3.v1.u01.k002
+Hello. / Hi.	你好。	english.g3.v1.u01	english.g3.v1.u01.k003
+What's your name?	你叫什么名字？	english.g3.v1.u01	english.g3.v1.u01.k004
+I'm ___.	我是……。	english.g3.v1.u01	english.g3.v1.u01.k005
+Hi, ___. I'm ___.	你好，……。我是……。	english.g3.v1.u01	english.g3.v1.u01.k006
