@@ -121,13 +121,13 @@ class _U1MatchPageState extends State<U1MatchPage> {
     final i = _selected;
     if (i == null || _paired.containsKey(i)) return;
     _lastReached = false;
-    final correct = _engine!.select(_cardIndex(_useItems[useIndex])) ?? false;
+    _engine!.select(_cardIndex(_useItems[useIndex]));
     final reached = _lastReached;
     setState(() {
       _paired[i] = useIndex;
       _selected = null;
       _lastInstrument = i;
-      if (correct) _correctCount++;
+      if (judgeU1Match(_round, i, useIndex).correct) _correctCount++;
       if (reached) _newMasteryCount++;
     });
   }
@@ -164,8 +164,9 @@ class _U1MatchPageState extends State<U1MatchPage> {
     final round = _round;
     final last = _lastInstrument;
     final feedbackVisible = last != null;
-    final lastCorrect = feedbackVisible &&
-        _paired[last] == round.correctUseIndexes[last];
+    final judgement =
+        feedbackVisible ? judgeU1Match(round, last, _paired[last]!) : null;
+    final lastCorrect = judgement?.correct ?? false;
 
     return SingleChildScrollView(
       child: Column(
@@ -195,12 +196,12 @@ class _U1MatchPageState extends State<U1MatchPage> {
             Text(
               lastCorrect
                   ? '答对了。'
-                  : '再想想。正确答案是：${round.uses[round.correctUseIndexes[last]]}',
+                  : '再想想。正确答案是：${round.uses[judgement!.correctUseIndex]}',
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
             Text(
-              round.explanations[last],
+              judgement!.explanation,
               key: const Key('match-explanation'),
             ),
             if (!lastCorrect) ...[
