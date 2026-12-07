@@ -1,0 +1,7 @@
+{
+  "subject": "chemistry",
+  "rules": [
+    {"level": 1, "itemType": null, "metric": "accuracy", "threshold": 0.8, "minCount": 5, "window": "all"},
+    {"level": 2, "itemType": null, "metric": "accuracy", "threshold": 0.8, "minCount": 5, "window": "all"}
+  ]
+}
