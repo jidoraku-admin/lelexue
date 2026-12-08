@@ -4,5 +4,7 @@ package jidoraku.lelexue.identity;
 public enum AccountKind {
     PARENT,
     CLASS_OR_INSTITUTION,
-    STUDENT
+    STUDENT,
+    /** 运营后台角色（§9.8），只能经 registerOperator 建立。 */
+    OPERATOR
 }

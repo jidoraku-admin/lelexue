@@ -8,6 +8,9 @@ public class IdentityException extends RuntimeException {
     public static final String NO_SEAT = "no_seat";
     public static final String FORBIDDEN = "forbidden";
     public static final String NOT_FOUND = "not_found";
+    public static final String VERIFICATION_INSUFFICIENT = "verification_insufficient";
+    public static final String RESET_RATE_LIMITED = "reset_rate_limited";
+    public static final String PASSWORD_CHANGE_REQUIRED = "password_change_required";
 
     private final String code;
 

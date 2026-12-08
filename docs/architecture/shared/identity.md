@@ -234,6 +234,13 @@ POST /admin/parents/{parentId}/password-reset   body {ticketId, verifiedItems[]}
 - 不记录：新口令、临时口令及其任何片段、家长提供的核验信息原文。
 - 失败尝试同样写审计。保留期随隐私政策上线版本确定，默认不少于 180 天。
 
+**S-16-b 实现说明**（services/identity，迁移 V8）
+
+- 运营角色为独立账号类型 `OPERATOR`，经 `registerOperator` 内部建立（不开放 HTTP），用 `/login`（不带 type）取得会话；后台接口路径为 `/api/identity/admin/parents/{parentId}/password-reset`，运营会话令牌放请求头 `X-Lelexue-Operator-Token`（仍须服务密钥）。无有效会话或非运营会话一律 `forbidden`（403）。
+- 家长不存在或无口令时返回 `not_found` 并写审计（result=`not_found`）。
+- `password_change_required`（403）守卫目前覆盖：创建学生、重置学生口令、解除关联、设置出生年份、监护人同意；`/login` 与刷新响应带 `mustChangePassword`。`changePassword` 成功后清除标记。
+- 审计表 `identity_password_reset_audit` 无任何口令字段；频率限制按 24 小时内 result=`ok` 的条数计。
+
 **S-16-b 测试要点**：非运营角色拒绝；核验项不足拒绝；频率限制；重置后旧口令失效、旧会话撤销、锁定解除；审计无口令字段；临时口令首次登录后必须改口令。
 
 ### 9.7 login 接口定义（S-15-c，共通-18，#513）
