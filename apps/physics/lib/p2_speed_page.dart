@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'concept/concept_player.dart';
 import 'concept/k2_time_shots.dart';
+import 'concept/k4_speed_shots.dart';
 import 'concept/k6_incline_shots.dart';
 import 'core/slice_progress.dart';
 import 'mastery/mastery_settlement.dart';
@@ -59,6 +60,21 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     );
   }
 
+  // K4 速度概念动画（PH-102-g）：弹层可选观看，跳过或播完都不影响作答与进度。
+  void _openSpeedConcept() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: ConceptPlayer(
+          segment: k4SpeedSegment,
+          animationKey: k4AnimationKey,
+          service: k4ServiceFor(),
+          onFinished: (_) => Navigator.of(ctx).pop(),
+        ),
+      ),
+    );
+  }
+
   // K6 斜面测速概念动画（PH-102-j）：弹层可选观看，跳过或播完都不影响进度。
   void _openInclineConcept() {
     showDialog<void>(
@@ -109,6 +125,11 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
             key: const Key('concept-k2-open'),
             onPressed: _openConcept,
             child: const Text('看讲解动画'),
+          ),
+          TextButton(
+            key: const Key('concept-k4-open'),
+            onPressed: _openSpeedConcept,
+            child: const Text('看速度'),
           ),
           TextButton(
             key: const Key('concept-k6-open'),
