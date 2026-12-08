@@ -131,7 +131,9 @@ def main():
     for rid, r in rows.items():
         if not r["file"].startswith(f"wbs-{prefix}"):
             continue
-        if "RV" in rid or "审核" in r["lane"] or effective_done(r):
+        review_row = "审核" in r["lane"] or "RV" in rid or "审核" in r.get("sec", "")
+        is_review = review_row and "（审核" in r["owner"] and r["status"].startswith("待审")
+        if effective_done(r) or (review_row and not is_review):
             continue
         if rid in claimed:
             continue
@@ -144,14 +146,15 @@ def main():
         if director_only or "总监" in r["lane"] or re.search(r"持续|上线后", r["start"] + r["end"]):
             continue
         # 可认领 = 未开始/未做，或已定且写明「可开工」（总监定稿后等待依赖）
-        if not (r["status"].startswith("未开始") or r["status"].startswith("未做")
+        if not (is_review or r["status"].startswith("未开始") or r["status"].startswith("未做")
                 or ("已定" in r["status"] and "可开工" in r["status"])):
             continue
         if re.search(r"开工(条件|决定)", r["dep"] + r["status"]):
             blocked.append({"id": rid, "waiting_for": "开工决定（总监）"})
             continue
         unmet = None
-        for t in dep_ids(r["dep"] + " " + r["status"], rows):
+        dep_src = r["dep"] if is_review else r["dep"] + " " + r["status"]  # 审核行状态里的「数据-02」是泳道名，不是依赖
+        for t in dep_ids(dep_src, rows):
             ok, _ = dep_done(t, rows)
             if not ok:
                 unmet = t
