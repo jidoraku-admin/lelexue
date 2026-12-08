@@ -1,8 +1,9 @@
 // 第一章 P3「判断匀速与变速」页面：展示路程-时间数据，学生选择匀速或变速，用 uniform_motion.dart 判题。
 import 'package:material_ui/material_ui.dart';
 
+import 'concept/concept_player.dart';
+import 'concept/k5_uniform_shots.dart';
 import 'core/slice_progress.dart';
-
 import 'core/uniform_motion.dart';
 import 'mastery/mastery_settlement.dart';
 import 'p3_uniform_questions.dart';
@@ -32,6 +33,21 @@ class _P3UniformPageState extends State<P3UniformPage> {
     });
   }
 
+  // K5 匀速与变速概念动画（PH-103-d）：弹层可选观看，跳过或播完都不影响进度。
+  void _openConcept() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: ConceptPlayer(
+          segment: k5UniformSegment,
+          animationKey: k5AnimationKey,
+          service: k5ServiceFor(),
+          onFinished: (_) => Navigator.of(ctx).pop(),
+        ),
+      ),
+    );
+  }
+
   void _next() {
     setState(() {
       _index++;
@@ -46,7 +62,16 @@ class _P3UniformPageState extends State<P3UniformPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('第一章 机械运动 · 匀速与变速（P3）')),
+      appBar: AppBar(
+        title: const Text('第一章 机械运动 · 匀速与变速（P3）'),
+        actions: [
+          TextButton(
+            key: const Key('concept-k5-open'),
+            onPressed: _openConcept,
+            child: const Text('看讲解动画'),
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildQuestion(context),

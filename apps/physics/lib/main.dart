@@ -5,6 +5,8 @@ import 'concept/k1_ruler_shots.dart';
 import 'effects/first_clear_effect.dart';
 import 'data/ch01_questions.dart';
 import 'first_slice_questions.dart';
+import 'lamp/lamp_coach.dart';
+import 'lamp/lamp_state_machine.dart';
 import 'mastery/mastery_settlement.dart';
 import 'story/story_chain.dart';
 
@@ -41,6 +43,13 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
   bool? _lastCorrect;
   // 设计稿 §7.1：首关开头的「灯灯」引导，学生点「知道了」后收起。
   bool _introDismissed = false;
+  final LampCoachController _lamp = LampCoachController();
+
+  @override
+  void dispose() {
+    _lamp.dispose();
+    super.dispose();
+  }
 
   // 刻度尺题的点选状态（单位 cm）
   double? _tapStartCm;
@@ -51,6 +60,12 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
 
   void _submit({double? answerCm}) {
     final correct = judgeQuestion(_q, answerCm: answerCm);
+    _lamp.fire(
+      correct ? LampEvent.onCorrect : LampEvent.onWrong,
+      text: correct
+          ? '读对了，继续！'
+          : lampWrongText('刻度尺要先看分度值，再从零刻线（或某一整刻线）数到物体另一端。'),
+    );
     setState(() {
       _rulerResults.add(correct);
       _lastCorrect = correct;
@@ -157,6 +172,8 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (showIntro) ...[_buildIntro(), const SizedBox(height: 12)],
+        LampCoach(controller: _lamp, hintText: '先想：这把尺子的分度值是多少？'),
+        const SizedBox(height: 8),
         Text(
           '第 ${_index + 1} / ${widget.questions.length} 题',
           style: Theme.of(context).textTheme.labelLarge,
