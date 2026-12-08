@@ -32,7 +32,7 @@
     {
       "id": "english.g3.v1.u03.k006",
       "name": "送礼与分享",
-      "pattern": "This is a gift for you. / Let's share ___."
+      "pattern": "It's a gift for you. / Let's share ___."
     },
     {
       "id": "english.g3.v1.u03.k007",
@@ -269,13 +269,13 @@
       "knowledgePointId": "english.g3.v1.u03.k006",
       "prompt": "小老鼠要送礼物给朋友，应该说？",
       "options": [
-        "This is a gift for you.",
+        "It's a gift for you.",
         "What's this?",
         "Happy birthday!",
         "Can I play with it?"
       ],
       "answer": 0,
-      "explanation": "送礼物说 This is a gift for you."
+      "explanation": "送礼物说 It's a gift for you."
     },
     {
       "id": "u3-share",
@@ -298,10 +298,10 @@
         "It's a doll.",
         "Me too.",
         "Look! I have a bike.",
-        "What's this? It's a cat."
+        "What's this?"
       ],
       "answer": 3,
-      "explanation": "问是什么用 What's this?，回答 It's a cat."
+      "explanation": "问「这是什么」用 What's this?；It's a cat. 是回答。"
     },
     {
       "id": "u3-bike",

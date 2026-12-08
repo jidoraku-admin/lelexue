@@ -8,6 +8,7 @@ import 'first_slice_questions.dart';
 import 'lamp/lamp_coach.dart';
 import 'lamp/lamp_state_machine.dart';
 import 'mastery/mastery_settlement.dart';
+import 'story/story_chain.dart';
 
 void main() => runApp(const PhysicsFirstSliceApp());
 
@@ -114,6 +115,21 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
     );
   }
 
+  // 赛道测速动画故事（PH-114-c）：弹层可选观看，跳过或播完都不影响进度。
+  void _openStory() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: SingleChildScrollView(
+          child: StoryChain(
+            service: storyServiceFor(),
+            onFinished: (_) => Navigator.of(ctx).pop(),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildIntro() {
     return Card(
       child: Padding(
@@ -131,6 +147,11 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
                   key: const Key('concept-k1-open'),
                   onPressed: _openConcept,
                   child: const Text('看讲解动画'),
+                ),
+                TextButton(
+                  key: const Key('story-open'),
+                  onPressed: _openStory,
+                  child: const Text('看赛道故事'),
                 ),
                 TextButton(
                   onPressed: () => setState(() => _introDismissed = true),

@@ -1,0 +1,69 @@
+// 赛道测速动画故事串联（PH-114-c，Refs #5）：A1–A5 段间自动衔接，经 S-12-d 封装（AnimationService）调用（0023 第 5 条）。
+// 任一段点「跳过」即结束整条故事；跳过与播完都不影响学习进度（§2.1）。
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
+import 'package:shared/animation/animation_impl.dart';
+
+import '../concept/concept_player.dart';
+import 'race_story.dart';
+
+/// 动画故事的资源键（登记见 [storyServiceFor]）。
+final storyAnimationKey = AnimationKey('physics.ch01.story_race');
+
+/// 默认服务：登记为一次性动画，无引擎时回退 widget。
+AnimationService storyServiceFor() {
+  final s = DefaultAnimationService();
+  s.register(storyAnimationKey, AnimationKind.oneShot);
+  return s;
+}
+
+class StoryChain extends StatefulWidget {
+  const StoryChain({
+    super.key,
+    this.segments = raceStory,
+    required this.service,
+    this.onFinished,
+  });
+
+  final List<StorySegment> segments;
+  final AnimationService service;
+
+  /// 全部播完或被跳过后回调；参数 true 表示被跳过。
+  final void Function(bool skipped)? onFinished;
+
+  @override
+  State<StoryChain> createState() => _StoryChainState();
+}
+
+class _StoryChainState extends State<StoryChain> {
+  int _index = 0;
+
+  void _onSegmentDone(bool skipped) {
+    if (skipped || _index + 1 >= widget.segments.length) {
+      widget.onFinished?.call(skipped);
+    } else {
+      setState(() => _index++);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final seg = widget.segments[_index];
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(8),
+          child: Text('${_index + 1} / ${widget.segments.length}　${seg.title}'),
+        ),
+        ConceptPlayer(
+          key: ValueKey(seg.id),
+          segment: seg,
+          animationKey: storyAnimationKey,
+          service: widget.service,
+          onFinished: _onSegmentDone,
+        ),
+      ],
+    );
+  }
+}
