@@ -127,6 +127,16 @@ AnimationService k2ServiceFor() {
   return s;
 }
 
+/// K5 匀速与变速在 P3 讲解段使用的资源键（PH-103-d）。
+final k5AnimationKey = AnimationKey('physics.ch01.k5_uniform');
+
+/// K5 默认服务：登记为一次性动画，无引擎时回退 widget。
+AnimationService k5ServiceFor() {
+  final s = DefaultAnimationService();
+  s.register(k5AnimationKey, AnimationKind.oneShot);
+  return s;
+}
+
 /// K3 参照物在 P4 讲解段使用的资源键（PH-104-d）。
 final k3AnimationKey = AnimationKey('physics.ch01.k3_reference');
 
