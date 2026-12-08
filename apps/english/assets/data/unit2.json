@@ -203,7 +203,7 @@
     {
       "id": "s2-have",
       "knowledgePointId": "english.g3.v1.u02.k001",
-      "prompt": "同学说 I have a pencil. 你也有铅笔，应该说？",
+      "prompt": "同学说 I have a pencil. 你也有铅笔，想回答「我也有」，应该说？",
       "options": [
         "Me too.",
         "Sorry.",
@@ -211,7 +211,7 @@
         "It's nice!"
       ],
       "answer": 0,
-      "explanation": "Me too. 表示「我也是」。"
+      "explanation": "Me too. 表示「我也一样」，同学说自己有铅笔，你也有时就这样回应。"
     },
     {
       "id": "s2-use",

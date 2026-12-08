@@ -3,6 +3,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'data/choice_level.dart';
+import 'lamp/lamp_guide.dart';
 
 class ChoiceLevelPage extends StatefulWidget {
   const ChoiceLevelPage({super.key, required this.level});
@@ -17,6 +18,13 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
   final List<bool> _results = [];
   int _index = 0;
   int? _chosen;
+  final LampController _lamp = LampController();
+
+  @override
+  void dispose() {
+    _lamp.dispose();
+    super.dispose();
+  }
 
   List<ChoiceQuestion> get _questions => widget.level.questions;
   bool get _finished => _index >= _questions.length;
@@ -28,9 +36,16 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
       _chosen = i;
       _results.add(_questions[_index].judge(i));
     });
+    // 灯灯联动：答对鼓励；答错先问再讲，不显示正确答案。
+    if (_questions[_index].judge(i)) {
+      _lamp.correct();
+    } else {
+      _lamp.wrong(null);
+    }
   }
 
   void _next() {
+    _lamp.userActed();
     setState(() {
       _index++;
       _chosen = null;
@@ -80,6 +95,8 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
             ),
           ),
         const Spacer(),
+        LampGuide(controller: _lamp, hintText: '先想：题目问的是什么量？'),
+        const SizedBox(height: 8),
         if (_answered) FilledButton(onPressed: _next, child: const Text('下一题')),
       ],
     );
