@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/services.dart' as svc;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lelexue_chemistry/content/chemistry_guide.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_match_content.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/u1_match/u1_match_page.dart';
@@ -35,6 +36,21 @@ void main() {
         expect(text.trim(), isNotEmpty);
       }
     }
+  });
+
+  test('判定逻辑：每件仪器只与其正确用途匹配，其余用途判错并给出正确下标与解释', () {
+    for (final round in unit.rounds) {
+      for (var i = 0; i < round.instruments.length; i++) {
+        for (var j = 0; j < round.uses.length; j++) {
+          final r = judgeU1Match(round, i, j);
+          expect(r.correct, j == round.correctUseIndexes[i]);
+          expect(r.correctUseIndex, round.correctUseIndexes[i]);
+          expect(r.explanation, round.explanations[i]);
+        }
+      }
+    }
+    expect(() => judgeU1Match(unit.rounds.first, 9, 0), throwsRangeError);
+    expect(() => judgeU1Match(unit.rounds.first, 0, -1), throwsRangeError);
   });
 
   test('用途显示顺序不等于仪器顺序，避免按位置即可配对', () {
@@ -108,6 +124,9 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const Key('guide-wrong')), findsOneWidget);
+    expect(find.text('向导：$guideMatchWrongLine'), findsOneWidget);
+    expect(find.text(round.explanations[0]), findsOneWidget);
+    expect(guideMatchWrongLine, contains('不扣分'));
   });
 
   testWidgets('仪器配对：每轮顶部固定显示向导安全提示', (tester) async {

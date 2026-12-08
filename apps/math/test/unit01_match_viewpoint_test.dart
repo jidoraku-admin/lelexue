@@ -19,7 +19,7 @@ void main() {
   // 每次用新的 key 重建页面，避免沿用上一次作答的状态。
   Future<void> pump(WidgetTester tester, List<Unit01Item> items) =>
       tester.pumpWidget(MaterialApp(
-          home: Scaffold(body: Unit01Page(key: UniqueKey(), items: items))));
+          home: Scaffold(body: Unit01Page(key: UniqueKey(), items: items, showConcepts: false))));
 
   test('match_viewpoint 恰为 k001、k004 两题', () {
     expect(viewpoint.map((i) => i.id).toList(),

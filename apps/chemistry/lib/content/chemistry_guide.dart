@@ -7,6 +7,9 @@ library;
 /// 烧杯：开场（每个练习页第一题之前显示）。
 const String guideOpeningLine = '今天先看安全提示，再开始实验。';
 
+/// 仪器配对答错时的原理点评（C1-03-d）：按用途记仪器，不扣分。
+const String guideMatchWrongLine = '没关系，不扣分。看清仪器的用途特点，再配一次就记住了。';
+
 /// 烧杯：出错（答错后显示，与原理解释一起给出，不扣分）。
 const String guideWrongLine = '没关系，我们再看一次装置的特点。';
 

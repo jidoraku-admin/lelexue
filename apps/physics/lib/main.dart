@@ -1,8 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'concept/concept_player.dart';
+import 'concept/k1_ruler_shots.dart';
+import 'effects/first_clear_effect.dart';
 import 'data/ch01_questions.dart';
 import 'first_slice_questions.dart';
+import 'lamp/lamp_coach.dart';
+import 'lamp/lamp_state_machine.dart';
 import 'mastery/mastery_settlement.dart';
+import 'story/story_chain.dart';
 
 void main() => runApp(const PhysicsFirstSliceApp());
 
@@ -37,6 +43,13 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
   bool? _lastCorrect;
   // 设计稿 §7.1：首关开头的「灯灯」引导，学生点「知道了」后收起。
   bool _introDismissed = false;
+  final LampCoachController _lamp = LampCoachController();
+
+  @override
+  void dispose() {
+    _lamp.dispose();
+    super.dispose();
+  }
 
   // 刻度尺题的点选状态（单位 cm）
   double? _tapStartCm;
@@ -47,6 +60,12 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
 
   void _submit({double? answerCm}) {
     final correct = judgeQuestion(_q, answerCm: answerCm);
+    _lamp.fire(
+      correct ? LampEvent.onCorrect : LampEvent.onWrong,
+      text: correct
+          ? '读对了，继续！'
+          : lampWrongText('刻度尺要先看分度值，再从零刻线（或某一整刻线）数到物体另一端。'),
+    );
     setState(() {
       _rulerResults.add(correct);
       _lastCorrect = correct;
@@ -81,6 +100,36 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
     );
   }
 
+  // K1 长度测量概念动画（PH-101-e）：弹层可选观看，跳过或播完都不影响进度。
+  void _openConcept() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: ConceptPlayer(
+          segment: k1RulerSegment,
+          animationKey: k1AnimationKey,
+          service: k1ServiceFor(),
+          onFinished: (_) => Navigator.of(ctx).pop(),
+        ),
+      ),
+    );
+  }
+
+  // 赛道测速动画故事（PH-114-c）：弹层可选观看，跳过或播完都不影响进度。
+  void _openStory() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: SingleChildScrollView(
+          child: StoryChain(
+            service: storyServiceFor(),
+            onFinished: (_) => Navigator.of(ctx).pop(),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildIntro() {
     return Card(
       child: Padding(
@@ -91,12 +140,24 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
             const Text('赛道计时器故障了。'),
             const SizedBox(height: 4),
             const Text('灯灯：「帮我读出这根刻度尺上的长度。」'),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: () => setState(() => _introDismissed = true),
-                child: const Text('知道了'),
-              ),
+            Wrap(
+              alignment: WrapAlignment.end,
+              children: [
+                TextButton(
+                  key: const Key('concept-k1-open'),
+                  onPressed: _openConcept,
+                  child: const Text('看讲解动画'),
+                ),
+                TextButton(
+                  key: const Key('story-open'),
+                  onPressed: _openStory,
+                  child: const Text('看赛道故事'),
+                ),
+                TextButton(
+                  onPressed: () => setState(() => _introDismissed = true),
+                  child: const Text('知道了'),
+                ),
+              ],
             ),
           ],
         ),
@@ -111,6 +172,8 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (showIntro) ...[_buildIntro(), const SizedBox(height: 12)],
+        LampCoach(controller: _lamp, hintText: '先想：这把尺子的分度值是多少？'),
+        const SizedBox(height: 8),
         Text(
           '第 ${_index + 1} / ${widget.questions.length} 题',
           style: Theme.of(context).textTheme.labelLarge,
@@ -193,6 +256,10 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
         Text(
           '本关结束：答对 ${allResults.where((r) => r).length} / ${allResults.length}',
         ),
+        if (ok)
+          Center(
+            child: FirstClearEffectPlayer(service: firstClearServiceFor()),
+          ),
         const SizedBox(height: 8),
         Text(ok ? '1★ 规则已满足（草稿，待数据平台发布）。' : '未满足 1★ 规则（需正确率 ≥80% 且不少于 5 题）。'),
         const SizedBox(height: 8),

@@ -1,5 +1,7 @@
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/game_kit/engines.dart';
+import 'package:shared/game_kit/game_kit.dart';
 
 import '../../content/chemistry_guide.dart';
 import '../../content/chemistry_unit1_match_content.dart';
@@ -7,8 +9,10 @@ import '../../scoring/chemistry_scoring.dart';
 
 /// 第一单元「仪器配对」：先点一件仪器，再点它的用途，完成配对。
 ///
-/// 无时间限制，不计时、不扣分。每件仪器的第一次配对计为一次作答，
-/// 经 [ChemistryScoring.recordAnswer] 记录 1★ 掌握草稿。答错时给出正确配对与一条原理解释。
+/// 无时间限制，不计时、不扣分。判定由共通玩法框架 [MatchEngine] 完成（S-09 接口），
+/// 界面保持仪器在左、用途在右的两列；每件仪器的第一次配对计为一次作答，
+/// 经框架 onAnswer 回调进入 [ChemistryScoring.recordAnswer] 记录 1★ 掌握草稿。
+/// 答错时由本页从自己的数据取出正确用途与原理解释（引擎不返回正确答案）。
 class U1MatchPage extends StatefulWidget {
   const U1MatchPage({
     super.key,
@@ -38,6 +42,65 @@ class _U1MatchPageState extends State<U1MatchPage> {
   int _newMasteryCount = 0;
   bool _finished = false;
 
+  MatchEngine? _engine;
+  List<GameItem> _instrumentItems = const [];
+  List<GameItem> _useItems = const [];
+  bool _lastReached = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _startEngine();
+  }
+
+  @override
+  void dispose() {
+    _engine?.dispose();
+    super.dispose();
+  }
+
+  /// 为当前轮建一个 MatchEngine：第 i 件仪器与其正确用途共用 id「<轮>-<i>」，
+  /// 化学的原理解释放进 hint。
+  void _startEngine() {
+    _engine?.dispose();
+    final round = _round;
+    final uses = <GameItem?>[for (final _ in round.uses) null];
+    final instruments = <GameItem>[];
+    final pairs = <(GameItem, GameItem)>[];
+    for (var i = 0; i < round.instruments.length; i++) {
+      final id = '$_roundIndex-$i';
+      final inst = GameItem(
+        id: id,
+        prompt: round.instruments[i],
+        hint: round.explanations[i],
+      );
+      final useIdx = round.correctUseIndexes[i];
+      final use = GameItem(id: id, prompt: round.uses[useIdx]);
+      instruments.add(inst);
+      uses[useIdx] = use;
+      pairs.add((inst, use));
+    }
+    _instrumentItems = instruments;
+    _useItems = [
+      for (var j = 0; j < uses.length; j++)
+        uses[j] ?? GameItem(id: '$_roundIndex-x$j', prompt: round.uses[j]),
+    ];
+    _engine = MatchEngine()
+      ..start(MatchConfig(onAnswer: _onAnswer, pairs: pairs));
+  }
+
+  void _onAnswer(GameAnswer answer) {
+    _lastReached = widget.scoring.recordAnswer(
+      knowledgePointId: widget.unit.knowledgePointId,
+      level: 1,
+      correct: answer.correct,
+      answeredAt: DateTime.now().toUtc(),
+    );
+  }
+
+  int _cardIndex(GameItem item) =>
+      _engine!.cards.indexWhere((c) => identical(c.item, item));
+
   List<U1MatchRoundData> get _rounds => widget.unit.rounds;
 
   U1MatchRoundData get _round => _rounds[_roundIndex];
@@ -46,25 +109,25 @@ class _U1MatchPageState extends State<U1MatchPage> {
 
   void _selectInstrument(int i) {
     if (_paired.containsKey(i)) return;
+    final engine = _engine!;
+    // 改选仪器：若引擎里已有选中牌，先点同一张取消。
+    final prev = engine.selectedIndex;
+    if (prev != null) engine.select(prev);
+    engine.select(_cardIndex(_instrumentItems[i]));
     setState(() => _selected = i);
   }
 
   void _pickUse(int useIndex) {
     final i = _selected;
     if (i == null || _paired.containsKey(i)) return;
-    final round = _round;
-    final correct = useIndex == round.correctUseIndexes[i];
-    final reached = widget.scoring.recordAnswer(
-      knowledgePointId: widget.unit.knowledgePointId,
-      level: 1,
-      correct: correct,
-      answeredAt: DateTime.now().toUtc(),
-    );
+    _lastReached = false;
+    _engine!.select(_cardIndex(_useItems[useIndex]));
+    final reached = _lastReached;
     setState(() {
       _paired[i] = useIndex;
       _selected = null;
       _lastInstrument = i;
-      if (correct) _correctCount++;
+      if (judgeU1Match(_round, i, useIndex).correct) _correctCount++;
       if (reached) _newMasteryCount++;
     });
   }
@@ -79,6 +142,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
         _selected = null;
         _lastInstrument = null;
       });
+      _startEngine();
     }
   }
 
@@ -100,8 +164,9 @@ class _U1MatchPageState extends State<U1MatchPage> {
     final round = _round;
     final last = _lastInstrument;
     final feedbackVisible = last != null;
-    final lastCorrect = feedbackVisible &&
-        _paired[last] == round.correctUseIndexes[last];
+    final judgement =
+        feedbackVisible ? judgeU1Match(round, last, _paired[last]!) : null;
+    final lastCorrect = judgement?.correct ?? false;
 
     return SingleChildScrollView(
       child: Column(
@@ -131,17 +196,17 @@ class _U1MatchPageState extends State<U1MatchPage> {
             Text(
               lastCorrect
                   ? '答对了。'
-                  : '再想想。正确答案是：${round.uses[round.correctUseIndexes[last]]}',
+                  : '再想想。正确答案是：${round.uses[judgement!.correctUseIndex]}',
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
             Text(
-              round.explanations[last],
+              judgement!.explanation,
               key: const Key('match-explanation'),
             ),
             if (!lastCorrect) ...[
               const SizedBox(height: 4),
-              Text('向导：$guideWrongLine', key: const Key('guide-wrong')),
+              Text('向导：$guideMatchWrongLine', key: const Key('guide-wrong')),
             ],
             const SizedBox(height: 12),
           ],
@@ -180,6 +245,8 @@ class _U1MatchPageState extends State<U1MatchPage> {
     );
   }
 
+  bool _useMatched(int j) => _engine!.isMatched(_cardIndex(_useItems[j]));
+
   Widget _buildUses(U1MatchRoundData round) {
     final canPick = _selected != null;
     return Column(
@@ -190,7 +257,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
             padding: const EdgeInsets.only(bottom: 8),
             child: OutlinedButton(
               key: Key('use-$j'),
-              onPressed: canPick ? () => _pickUse(j) : null,
+              onPressed: canPick && !_useMatched(j) ? () => _pickUse(j) : null,
               child: Text(round.uses[j]),
             ),
           ),

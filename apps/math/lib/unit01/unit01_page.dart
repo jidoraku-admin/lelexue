@@ -1,9 +1,13 @@
 // 第 1 单元「观察物体」的作答界面（学科内实现，#3）。
 // 两种玩法共用一个界面：显示题干与选项，作答后给出对错反馈。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
 
 import '../mastery/mastery_tracker.dart';
+import 'concept_animation.dart';
+import '../unlock/island1_intro.dart';
 import 'judge.dart';
+import 'shishi_guide.dart';
 
 class Unit01Page extends StatefulWidget {
   const Unit01Page({
@@ -11,7 +15,15 @@ class Unit01Page extends StatefulWidget {
     required this.items,
     this.tracker,
     this.onMasteryDrafts,
+    this.service,
+    this.showConcepts = true,
   });
+
+  /// 是否在 match_viewpoint 题前播概念动画（MA-03-i）；判题类测试可关。
+  final bool showConcepts;
+
+  /// S-12 动画服务；不传时用数学默认服务。
+  final AnimationService? service;
 
   final List<Unit01Item> items;
 
@@ -28,12 +40,53 @@ class Unit01Page extends StatefulWidget {
 class _Unit01PageState extends State<Unit01Page> {
   int _index = 0;
   String? _feedback;
+  ShishiState _guide = ShishiState.idle;
+  late final AnimationService _service =
+      widget.service ?? buildMathAnimationService();
 
   /// 当前题是否已答对；答对后选项锁定，答错后允许立即重试（设计草案 §2「失败反馈」）。
   bool _solved = false;
 
   /// 当前题是否已记入掌握度。只记第一次作答，重试不重复计数，避免靠重试刷次数。
   bool _recorded = false;
+
+  /// 本轮已播过的概念动画（每种只播一次）。
+  final Set<ConceptKind> _played = {};
+
+  /// 当前题答题前要播的概念动画；播完或跳过后取下一段或置空。
+  ConceptKind? _concept;
+
+  @override
+  void initState() {
+    super.initState();
+    _maybeConcept();
+  }
+
+  /// match_viewpoint 题前：首次先播「视点换位」；k001、k004 另播一次「俯视」。
+  void _maybeConcept() {
+    _concept = null;
+    if (!widget.showConcepts || _index >= widget.items.length) return;
+    final item = widget.items[_index];
+    if (item.game == 'observe_choice') {
+      // MA-04-i：k002 并排计数、k005 遮挡、k006 六个面，各自答题前播一次。
+      final kind = switch (item.id.split('.').last) {
+        'k002' => ConceptKind.frontCount,
+        'k005' => ConceptKind.occlusion,
+        'k006' => ConceptKind.cubeFaces,
+        _ => null,
+      };
+      if (kind != null && _played.add(kind)) _concept = kind;
+      return;
+    }
+    if (item.game != 'match_viewpoint') return;
+    final isTop = item.id.endsWith('.k001') || item.id.endsWith('.k004');
+    for (final k in [ConceptKind.viewpoint, if (isTop) ConceptKind.topview]) {
+      if (_played.add(k)) {
+        _concept = k;
+        return;
+      }
+    }
+  }
 
   late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
 
@@ -47,9 +100,8 @@ class _Unit01PageState extends State<Unit01Page> {
     }
     setState(() {
       _solved = correct;
-      _feedback = correct
-          ? '对啦！你已经会从不同的地方看啦。'
-          : (item.hint ?? '别着急，换个角度再看一次。');
+      _guide = correct ? ShishiState.cheer : ShishiState.wrong;
+      _feedback = correct ? '对啦！你已经会从不同的地方看啦。' : (item.hint ?? '别着急，换个角度再看一次。');
     });
   }
 
@@ -57,8 +109,10 @@ class _Unit01PageState extends State<Unit01Page> {
     setState(() {
       _index++;
       _feedback = null;
+      _guide = ShishiState.idle;
       _solved = false;
       _recorded = false;
+      _maybeConcept();
     });
   }
 
@@ -79,15 +133,33 @@ class _Unit01PageState extends State<Unit01Page> {
         ),
       );
     }
+    final concept = _concept;
+    if (concept != null) {
+      return ConceptAnimation(
+        key: ValueKey('concept-$_index-${concept.name}'),
+        kind: concept,
+        service: widget.service,
+        onDone: () => setState(_maybeConcept),
+      );
+    }
     final item = widget.items[_index];
     return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Text('视视：我是视视！同一个东西，换个地方看，样子可能不一样哦。', key: Key('guide-opening')),
+          ShishiGuide(service: _service, state: _guide),
+          const SizedBox(height: 8),
+          const Text(
+            '视视：我是视视！同一个东西，换个地方看，样子可能不一样哦。',
+            key: Key('guide-opening'),
+          ),
           const SizedBox(height: 12),
-          Text(item.prompt, key: const Key('prompt'), style: const TextStyle(fontSize: 20)),
+          Text(
+            item.prompt,
+            key: const Key('prompt'),
+            style: const TextStyle(fontSize: 20),
+          ),
           const SizedBox(height: 16),
           for (final option in item.options)
             Padding(

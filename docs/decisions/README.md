@@ -35,3 +35,5 @@
 - [0042 理科概念以动画优先讲解（2026-12-03）](0042-science-concept-animation-2026-12-03.md)
 - [0043 游戏与动画设计的视觉健康要求（2026-12-03）](0043-eye-safety-in-games-and-animation-2026-12-03.md)
 - [0045 数学：第 2 岛解锁 Q1/Q2 与玩法分类补登（2026-12-04）](0045-math-unlock-and-mechanic-class-2026-12-04.md)
+- [0056 物理第二单元开工闸门（D-19）维持关闭](0056-physics-unit2-gate-2026-12-08.md)
+- [0057 物理第一章第二批定稿（Boss 参数、应用关、动画故事脚本）](0057-physics-ch1-finals-2026-12-08.md)

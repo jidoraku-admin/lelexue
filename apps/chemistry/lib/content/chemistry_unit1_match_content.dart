@@ -33,6 +33,39 @@ class U1MatchRoundData {
   final List<String> explanations;
 }
 
+/// 一次仪器与用途匹配的判定结果（C1-03-c，学科内判定，CD-04）。
+class U1MatchJudgement {
+  const U1MatchJudgement({
+    required this.correct,
+    required this.correctUseIndex,
+    required this.explanation,
+  });
+
+  final bool correct;
+
+  /// 该仪器的正确用途在 [U1MatchRoundData.uses] 中的下标。
+  final int correctUseIndex;
+
+  /// 原理解释（答对答错都给，不扣分）。
+  final String explanation;
+}
+
+/// 判定第 [instrumentIndex] 件仪器与第 [useIndex] 个用途是否匹配。下标越界抛 RangeError。
+U1MatchJudgement judgeU1Match(
+  U1MatchRoundData round,
+  int instrumentIndex,
+  int useIndex,
+) {
+  RangeError.checkValidIndex(instrumentIndex, round.instruments, 'instrumentIndex');
+  RangeError.checkValidIndex(useIndex, round.uses, 'useIndex');
+  final right = round.correctUseIndexes[instrumentIndex];
+  return U1MatchJudgement(
+    correct: right == useIndex,
+    correctUseIndex: right,
+    explanation: round.explanations[instrumentIndex],
+  );
+}
+
 /// 解析后的单元数据。
 class U1MatchUnit {
   const U1MatchUnit({required this.knowledgePointId, required this.rounds});

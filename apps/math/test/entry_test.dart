@@ -16,6 +16,7 @@ Widget _host({required VoidCallback onExit}) => MaterialApp(
         userId: UserId('dev-test'),
         onExit: onExit,
         loadUnit01Source: () async => _source,
+        playIsland1Intro: false,
       ),
     );
 
@@ -54,7 +55,8 @@ void main() {
       await tester.tap(option.first);
       await tester.pump();
       await tester.tap(find.text('下一题'));
-      await tester.pump();
+      // MA-04-i：下一题前可能先播概念动画，等其播完再继续。
+      await tester.pumpAndSettle();
     }
     final items = parseUnit01Items(_source);
     final p2 = items.where((e) => RegExp(r'k00[4-6]$').hasMatch(e.id));

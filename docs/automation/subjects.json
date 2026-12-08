@@ -15,7 +15,7 @@
       "issue": 92,
       "branch_prefix": "feat/data-",
       "enabled": true,
-      "parallel": false
+      "parallel": true
     },
     {
       "key": "english",
@@ -23,7 +23,7 @@
       "issue": 2,
       "branch_prefix": "feat/english-",
       "enabled": true,
-      "parallel": false
+      "parallel": true
     },
     {
       "key": "math",
@@ -31,7 +31,7 @@
       "issue": 3,
       "branch_prefix": "feat/math-",
       "enabled": true,
-      "parallel": false
+      "parallel": true
     },
     {
       "key": "chinese",
@@ -55,7 +55,7 @@
       "issue": 6,
       "branch_prefix": "feat/chemistry-",
       "enabled": true,
-      "parallel": false
+      "parallel": true
     },
     {
       "key": "plan-english",

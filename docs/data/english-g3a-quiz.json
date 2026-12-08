@@ -184,7 +184,7 @@
       "sentenceQuestions": [
         {
           "id": "s2-have",
-          "prompt": "同学说 I have a pencil. 你也有铅笔，应该说？",
+          "prompt": "同学说 I have a pencil. 你也有铅笔，想回答「我也有」，应该说？",
           "options": [
             "Me too.",
             "Sorry.",
@@ -192,7 +192,7 @@
             "It's nice!"
           ],
           "answer": 0,
-          "explanation": "Me too. 表示「我也是」。"
+          "explanation": "Me too. 表示「我也一样」，同学说自己有铅笔，你也有时就这样回应。"
         },
         {
           "id": "s2-use",
@@ -415,13 +415,13 @@
           "id": "u3-gift",
           "prompt": "小老鼠要送礼物给朋友，应该说？",
           "options": [
-            "This is a gift for you.",
+            "It's a gift for you.",
             "What's this?",
             "Happy birthday!",
             "Can I play with it?"
           ],
           "answer": 0,
-          "explanation": "送礼物说 This is a gift for you."
+          "explanation": "送礼物说 It's a gift for you."
         },
         {
           "id": "u3-share",
@@ -442,10 +442,10 @@
             "It's a doll.",
             "Me too.",
             "Look! I have a bike.",
-            "What's this? It's a cat."
+            "What's this?"
           ],
           "answer": 3,
-          "explanation": "问是什么用 What's this?，回答 It's a cat."
+          "explanation": "问「这是什么」用 What's this?；It's a cat. 是回答。"
         },
         {
           "id": "u3-bike",

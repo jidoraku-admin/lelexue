@@ -1,13 +1,22 @@
 // 第一章第 4 节观测关页面（PH-111-a）：先预测，再调节档位，对照时间与平均速度。
-// 本页只做非模拟部分（widget）；Flame 模拟由 PH-111-b 接入。无动画、无闪烁（决定 0043）。
+// 模拟部分（PH-111-b）经 S-12 封装接入，见 ch01_observation_sim.dart；点击才播放，无闪烁（决定 0043）。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
 
 import 'ch01_observation.dart';
+import 'ch01_observation_sim.dart';
 
 class Ch01ObservationPage extends StatefulWidget {
-  const Ch01ObservationPage({super.key, required this.scenario});
+  Ch01ObservationPage({
+    super.key,
+    required this.scenario,
+    AnimationService? animationService,
+  }) : animationService = animationService ?? buildPhysicsAnimationService();
 
   final ObservationScenario scenario;
+
+  /// 动画封装（S-12）；默认只登记键，无引擎时自动回退 widget（PH-111-b）。
+  final AnimationService animationService;
 
   @override
   State<Ch01ObservationPage> createState() => _Ch01ObservationPageState();
@@ -81,7 +90,9 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
               '第 ${trial.level} 档：路程 ${trial.distanceM} m，'
               '用时 ${trial.timeS} s，平均速度 ${trial.speedMps.toStringAsFixed(2)} m/s',
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
+            ObservationSimView(trial: trial, service: widget.animationService),
+            const SizedBox(height: 8),
             ElevatedButton(
               key: const Key('obs-compare'),
               onPressed: (_seen.length >= 2 && !_compared) ? _compare : null,
