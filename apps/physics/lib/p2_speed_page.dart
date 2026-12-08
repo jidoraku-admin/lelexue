@@ -2,7 +2,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'concept/concept_player.dart';
+import 'concept/k2_time_shots.dart';
 import 'concept/k4_speed_shots.dart';
+import 'concept/k6_incline_shots.dart';
 import 'core/slice_progress.dart';
 import 'mastery/mastery_settlement.dart';
 
@@ -43,8 +45,23 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     });
   }
 
-  // K4 速度概念动画（PH-102-g）：弹层可选观看，跳过或播完都不影响作答与进度。
+  // K2 时间测量概念动画（PH-102-d）：弹层可选观看，跳过或播完都不影响进度。
   void _openConcept() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: ConceptPlayer(
+          segment: k2TimeSegment,
+          animationKey: k2AnimationKey,
+          service: k2ServiceFor(),
+          onFinished: (_) => Navigator.of(ctx).pop(),
+        ),
+      ),
+    );
+  }
+
+  // K4 速度概念动画（PH-102-g）：弹层可选观看，跳过或播完都不影响作答与进度。
+  void _openSpeedConcept() {
     showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
@@ -52,6 +69,21 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
           segment: k4SpeedSegment,
           animationKey: k4AnimationKey,
           service: k4ServiceFor(),
+          onFinished: (_) => Navigator.of(ctx).pop(),
+        ),
+      ),
+    );
+  }
+
+  // K6 斜面测速概念动画（PH-102-j）：弹层可选观看，跳过或播完都不影响进度。
+  void _openInclineConcept() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: ConceptPlayer(
+          segment: k6InclineSegment,
+          animationKey: k6AnimationKey,
+          service: k6ServiceFor(),
           onFinished: (_) => Navigator.of(ctx).pop(),
         ),
       ),
@@ -86,7 +118,26 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('第一章 机械运动 · 平均速度（P2）')),
+      appBar: AppBar(
+        title: const Text('第一章 机械运动 · 平均速度（P2）'),
+        actions: [
+          TextButton(
+            key: const Key('concept-k2-open'),
+            onPressed: _openConcept,
+            child: const Text('看讲解动画'),
+          ),
+          TextButton(
+            key: const Key('concept-k4-open'),
+            onPressed: _openSpeedConcept,
+            child: const Text('看速度'),
+          ),
+          TextButton(
+            key: const Key('concept-k6-open'),
+            onPressed: _openInclineConcept,
+            child: const Text('看斜面测速'),
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildQuestion(context),
@@ -103,14 +154,6 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
         Text(
           '第 ${_index + 1} / ${widget.questions.length} 题',
           style: Theme.of(context).textTheme.labelLarge,
-        ),
-        Align(
-          alignment: Alignment.centerRight,
-          child: TextButton(
-            key: const Key('concept-k4-open'),
-            onPressed: _openConcept,
-            child: const Text('看讲解动画'),
-          ),
         ),
         const SizedBox(height: 8),
         Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
