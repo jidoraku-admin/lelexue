@@ -147,7 +147,9 @@ def main():
         if director_only or "总监" in r["lane"] or re.search(r"持续|上线后", r["start"] + r["end"]):
             continue
         # 可认领 = 未开始/未做，或已定且写明「可开工」（总监定稿后等待依赖）
+        # 进行中（部分完成）的行若尚未被认领，也须进入队列，否则剩余工作永远没人接
         if not (r["status"].startswith("未开始") or r["status"].startswith("未做")
+                or r["status"].startswith("进行中")
                 or ("已定" in r["status"] and "可开工" in r["status"])):
             continue
         if re.search(r"开工(条件|决定)", r["dep"] + r["status"]):
