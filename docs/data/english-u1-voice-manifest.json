@@ -13,7 +13,7 @@
     { "shot": "2-3", "speaker": "xiaoli", "text": "I'm Xiaoli.", "slot_s": 10, "core": true },
     { "shot": "2-4", "speaker": "ayuan", "text": "What's your name?", "slot_s": 10, "core": true },
     { "shot": "2-5", "speaker": "player", "text": "I'm {name}.", "slot_s": 8, "core": true, "dynamic_player_name": true, "note": "玩家名由播放器替换，不预生成音频；只显示字幕" },
-    { "shot": "3-2", "speaker": "tuantuan", "text": "Hi, Xiaoli! I'm Tuantuan.", "slot_s": 12, "core": true },
+    { "shot": "3-2", "speaker": "tuantuan", "text": "Hi, Xiaoli! I'm Tuantuan.", "slot_s": 12, "core": true, "rate": 0.88, "note": "团团声线偏慢，两遍加间隔超出镜头 70%（首跑 8.51s），本行语速提到 0.88" },
     { "shot": "3-3", "speaker": "xiaoli", "text": "Hi, Tuantuan!", "slot_s": 8, "core": true },
     { "shot": "3-4", "speaker": "ayuan", "text": "Hi, Tuantuan! I'm Ayuan.", "slot_s": 12, "core": true },
     { "shot": "3-5", "speaker": "tuantuan", "text": "Hi, {name}!", "slot_s": 6, "core": true, "dynamic_player_name": true, "note": "玩家名由播放器替换，不预生成音频；只显示字幕" },
