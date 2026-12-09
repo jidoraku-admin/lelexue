@@ -31,6 +31,8 @@ class StudentLoginApiTest {
     private Flyway flyway;
     @Autowired
     private javax.sql.DataSource dataSource;
+    @Autowired
+    private IdentityService identityService;
 
     private static RequestPostProcessor svc() {
         return request -> {
@@ -73,6 +75,22 @@ class StudentLoginApiTest {
         String token = new ObjectMapper().readTree(body).get("sessionToken").asText();
         post("/api/identity/sessions/refresh", "{\"sessionToken\":\"" + token + "\"}")
                 .andExpect(status().isOk()).andExpect(jsonPath("$.kind").value("STUDENT"));
+    }
+
+    /** S-19-c：login/refresh 对学生返回已设置学段，未设置或家长为 null。 */
+    @Test
+    void loginAndRefreshReturnStudentStage() throws Exception {
+        login("student", "slstudent", STUDENT_PASSWORD).andExpect(status().isOk())
+                .andExpect(jsonPath("$.stage").doesNotExist());
+        identityService.setStage("sl-s1", "junior");
+        String body = login("student", "slstudent", STUDENT_PASSWORD).andExpect(status().isOk())
+                .andExpect(jsonPath("$.stage").value("junior"))
+                .andReturn().getResponse().getContentAsString();
+        String token = new ObjectMapper().readTree(body).get("sessionToken").asText();
+        post("/api/identity/sessions/refresh", "{\"sessionToken\":\"" + token + "\"}")
+                .andExpect(status().isOk()).andExpect(jsonPath("$.stage").value("junior"));
+        login("parent", "slparent", PARENT_PASSWORD).andExpect(status().isOk())
+                .andExpect(jsonPath("$.stage").doesNotExist());
     }
 
     @Test
