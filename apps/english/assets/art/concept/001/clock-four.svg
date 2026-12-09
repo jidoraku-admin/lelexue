@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>四格钟面：早、午、晚、夜</title>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="110" cy="110" r="95" fill="#fdf2d8"/>
+<path d="M110 15 V205 M15 110 H205" fill="none"/>
+<circle cx="62" cy="62" r="22" fill="#f4b942"/><circle cx="158" cy="62" r="22" fill="#bfe3f2"/>
+<circle cx="158" cy="158" r="22" fill="#f6b77a"/><circle cx="62" cy="158" r="22" fill="#2f3e66"/>
+<circle cx="110" cy="110" r="8" fill="#b9833f"/>
+</g>
+</svg>
