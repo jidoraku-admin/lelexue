@@ -1,0 +1,59 @@
+# 注意：GitHub App 无 workflows 权限，不能直接推到 .github/workflows/。需有权限者复制到 .github/workflows/english-u1-voice.yml 后启用。
+name: 英语 U1 配音生成（Piper，决定 0068）
+
+# 手动触发：用开源离线 Piper 按 manifest 生成 U1 配音，校验后把音频推到分支并开 PR。
+# 不使用付费 TTS、不需要 API Key；只处理脚本化台词。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装 Piper 与 ffmpeg
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          pip install piper-tts
+
+      - name: 下载声线模型（Piper 公开仓库）
+        run: |
+          mkdir -p voices
+          for v in en_US-amy-medium en_US-ryan-medium en_US-kristin-medium; do
+            python -m piper.download_voices --download-dir voices "$v"
+          done
+          ls -l voices
+
+      - name: 生成并校验
+        run: python3 apps/english/tool/gen_u1_voice.py --voices-dir voices --out apps/english/assets/voice/u1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: english-u1-voice
+          path: apps/english/assets/voice/u1
+
+      - name: 推送分支并开 PR
+        run: |
+          branch="bot/english-u1-voice-${GITHUB_RUN_ID}"
+          git config user.name "claude[bot]"
+          git config user.email "noreply@anthropic.com"
+          git checkout -b "$branch"
+          git add apps/english/assets/voice/u1
+          git commit -m "feat(english): U1 配音音频入库（Piper，EN-T-028，Refs #2 #851）"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "feat(english): U1 配音音频入库（EN-T-028，Refs #2 #851）" \
+            --body "由 english-u1-voice 工作流用 Piper 生成，校验（时长、响度、文件名与 manifest 一致）已通过。依据决定 0068；上线前总监按 0026 验收听审。"

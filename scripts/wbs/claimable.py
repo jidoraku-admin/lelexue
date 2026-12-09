@@ -105,6 +105,9 @@ def dep_ids(dep, rows):
     found = []
     dep = SUCC.sub("", dep)
     for t in TOKEN.findall(dep):
+        # 决定 0052 第 6 条：S-41 美术门槛为下一期后续，不作为本期学科行依赖
+        if t.startswith("S-41"):
+            continue
         if t in rows or any(k.startswith(t + "-") for k in rows):
             found.append(t)
     return found

@@ -1,0 +1,151 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/question/question_validator.dart';
+
+/// S-14-f：化学审核执行（review-chemistry.md）。
+/// 只读 apps/chemistry/assets/data 的第一单元旧格式数据，在测试内转为契约 v1 items，
+/// 跑单题校验与唯一性校验；不改化学目录。数据迁移本身仍由化学对话完成。
+const registry = <String, String>{
+  'chemistry.choice': 'choice',
+  'chemistry.match': 'pairs',
+  'chemistry.drop': 'choice',
+};
+
+const dataDir = '../../apps/chemistry/assets/data';
+
+Map<String, dynamic> readJson(String name) =>
+    jsonDecode(File('$dataDir/$name').readAsStringSync())
+        as Map<String, dynamic>;
+
+Map<String, dynamic> base(String id, String kp, String type, int level,
+    String stem, Map<String, dynamic> answer, String? explanation,
+    {List<String>? options}) {
+  final opts = <Map<String, dynamic>>[];
+  for (final o in options ?? <String>[]) {
+    opts.add(<String, dynamic>{'text': o});
+  }
+  return <String, dynamic>{
+    'id': id,
+    'subject': 'chemistry',
+    'stage': 'junior',
+    'grade': 9,
+    'volume': 1,
+    'unit': 'u01',
+    'knowledgePoints': [kp],
+    'itemType': type,
+    'level': level,
+    'difficulty': level,
+    'stem': <String, dynamic>{'text': stem},
+    if (options != null) 'options': opts,
+    'answer': answer,
+    if (explanation != null)
+      'explanation': <String, dynamic>{'text': explanation},
+    'source': <String, dynamic>{'origin': 'original'},
+    'version': 1,
+    'status': 'draft',
+  };
+}
+
+String idOf(int n) => 'chemistry.g9.v1.u01.i${n.toString().padLeft(3, '0')}';
+
+List<Map<String, dynamic>> choiceItems() {
+  final j = readJson('chemistry_unit1_questions.json');
+  final out = <Map<String, dynamic>>[];
+  var n = 100;
+  for (final s in j['sets'] as List) {
+    for (final q in s['questions'] as List) {
+      n++;
+      out.add(base(
+        idOf(n),
+        q['knowledgePointId'] as String,
+        'chemistry.choice',
+        q['level'] as int,
+        q['prompt'] as String,
+        <String, dynamic>{'kind': 'choice', 'index': q['answerIndex']},
+        q['explanation'] as String?,
+        options: List<String>.from(q['options'] as List),
+      ));
+    }
+  }
+  return out;
+}
+
+List<Map<String, dynamic>> matchItems() {
+  final j = readJson('unit1_match.json');
+  final out = <Map<String, dynamic>>[];
+  var n = 300;
+  for (final r in j['rounds'] as List) {
+    n++;
+    final items = r['items'] as List;
+    out.add(base(
+      idOf(n),
+      j['knowledgePointId'] as String,
+      'chemistry.match',
+      j['level'] as int,
+      '把仪器与用途配对（第 ${n - 300} 轮）',
+      <String, dynamic>{
+        'kind': 'pairs',
+        'pairs': [
+          for (final i in items) [i['instrument'], i['use']],
+        ],
+      },
+      items.map((i) => i['explanation']).join(''),
+    ));
+  }
+  return out;
+}
+
+List<Map<String, dynamic>> dropItems() {
+  final j = readJson('unit1_drop_level2.json');
+  const labels = <String, String>{'chemical': '化学变化', 'physical': '物理变化'};
+  final opts = labels.values.toList();
+  final out = <Map<String, dynamic>>[];
+  var n = 500;
+  for (final q in j['questions'] as List) {
+    n++;
+    out.add(base(
+      idOf(n),
+      j['knowledgePointId'] as String,
+      'chemistry.drop',
+      j['level'] as int,
+      q['prompt'] as String,
+      <String, dynamic>{
+        'kind': 'choice',
+        'index': opts.indexOf(labels[q['answer']]!),
+      },
+      q['explanation'] as String?,
+      options: opts,
+    ));
+  }
+  return out;
+}
+
+void main() {
+  final all = [...choiceItems(), ...matchItems(), ...dropItems()];
+
+  test('第一单元旧格式数据题量：选择 36、下落 6、配对非空', () {
+    expect(choiceItems().length, 36);
+    expect(dropItems().length, 6);
+    expect(matchItems(), isNotEmpty);
+  });
+
+  test('转为契约 v1 后全部通过单题校验', () {
+    for (final q in all) {
+      expect(validateQuestion(q, registry: registry), isEmpty,
+          reason: q['id'] as String);
+    }
+  });
+
+  test('化学内 id 唯一，同知识点题干不重复（V12）', () {
+    expect(validateUniqueness(all), isEmpty);
+  });
+
+  test('知识点前缀须为 chemistry（V5）', () {
+    final bad = Map<String, dynamic>.from(all.first)
+      ..['knowledgePoints'] = ['physics.g8.v1.u01.k001'];
+    expect(validateQuestion(bad, registry: registry).map((e) => e.rule),
+        contains('V5'));
+  });
+}
