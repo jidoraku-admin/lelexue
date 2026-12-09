@@ -26,6 +26,7 @@ EDGE_MS = 150
 GAP_4_5_MS = 600
 MAX_SLOT_RATIO = 0.7
 SR = "22050"
+MP3_BITRATE = "48k"  # 规范 64 kbps 以内；48k 保证 12 秒镜头内单文件 < 60 KB
 
 
 def run(cmd, **kw):
@@ -69,7 +70,7 @@ def concat(parts, out_wav):
 def build_line(line, d, voices_dir, td):
     shot, text, spk = line["shot"], line["text"], line["speaker"]
     words = len(re.findall(r"[A-Za-z']+", text))
-    rate = 0.75 if words <= 2 else d["rate"]
+    rate = 0.75 if words <= 1 else d["rate"]  # 规范：单词句 0.75 倍
     if shot == "4-5":  # 逐句慢读，句间停 600 ms，不重复
         segs = [s.strip() for s in re.split(r"[,.]", text) if s.strip()]
         gap6 = os.path.join(td, "gap600.wav")
@@ -115,9 +116,18 @@ def finalize(body, out_mp3, td, shot, d):
     silence(EDGE_MS, edge)
     padded = os.path.join(td, f"{shot}-padded.wav")
     concat([edge, body, edge], padded)
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", padded,
-         "-af", f"loudnorm=I={d['lufs']}:TP=-1.5:LRA=7",
-         "-ar", str(d["sample_rate"]), "-ac", "1", "-b:a", "64k", out_mp3])
+    # 短音频上 loudnorm 单遍不准：先 loudnorm，再按实测响度做增益修正（最多 4 轮），限幅约 -1 dBFS
+    gain = 0.0
+    for _ in range(4):
+        af = f"loudnorm=I={d['lufs']}:TP=-1.5:LRA=7"
+        if gain:
+            af += f",volume={gain:.2f}dB,alimiter=limit=0.89:level=disabled"
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", padded, "-af", af,
+             "-ar", str(d["sample_rate"]), "-ac", "1", "-b:a", MP3_BITRATE, out_mp3])
+        lufs = loudness(out_mp3)
+        if lufs is None or abs(lufs - d["lufs"]) <= 0.5:
+            break
+        gain += d["lufs"] - lufs
 
 
 def loudness(path):
