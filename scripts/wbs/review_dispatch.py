@@ -31,7 +31,7 @@ def main():
             continue
         if not (s.startswith("已定") or s.startswith("未做") or s.startswith("未开始")):
             continue
-        if "法务" in r["title"] or "待确认" in r["title"] or "待确认" in s:
+        if any(k in r["title"] + s for k in ("法务", "待确认", "上线前复核", "试玩")):
             continue  # 法务复核与待确认事项不由审核泳道自动派发
         deps = dep_ids(r["dep"] + " " + s, rows)
         if not all(dep_done(t, rows)[0] for t in deps):
