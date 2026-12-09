@@ -104,7 +104,7 @@ public class IdentityController {
     public record CredentialRequest(String loginName, String password) {}
     public record LoginRequest(String type, String loginName, String password) {}
     public record ChangePasswordRequest(String oldPassword, String newPassword, String keepSessionToken) {}
-    public record LoginResponse(String userId, String kind, String sessionToken, String expiresAt, boolean mustChangePassword) {}
+    public record LoginResponse(String userId, String kind, String sessionToken, String expiresAt, boolean mustChangePassword, String stage) {}
     public record ResetPasswordRequest(String ticketId, java.util.List<String> verifiedItems) {}
     public record SessionRequest(String sessionToken) {}
 
@@ -125,7 +125,8 @@ public class IdentityController {
                 body.loginName(), body.password(), body.type(), request.getRemoteAddr());
         SessionService.Session session = sessions.issue(result.userId(), result.kind());
         return ResponseEntity.ok(new LoginResponse(result.userId(), result.kind().name(), session.token(),
-                session.expiresAt().toString(), service.mustChangePassword(result.userId())));
+                session.expiresAt().toString(), service.mustChangePassword(result.userId()),
+                stageOf(result.userId(), result.kind().name())));
     }
 
     /** 刷新会话：旧令牌作废，返回新令牌（S-31-a）。 */
@@ -133,7 +134,12 @@ public class IdentityController {
     public LoginResponse refresh(@RequestBody SessionRequest body) {
         SessionService.Session session = sessions.refresh(body.sessionToken());
         return new LoginResponse(session.userId(), session.kind().name(), session.token(), session.expiresAt().toString(),
-                service.mustChangePassword(session.userId()));
+                service.mustChangePassword(session.userId()), stageOf(session.userId(), session.kind().name()));
+    }
+
+    /** 学生返回已设置的学段，家长或未设置为 null（S-19-c）。 */
+    private String stageOf(String userId, String kind) {
+        return "STUDENT".equals(kind) ? service.getStage(userId) : null;
     }
 
     /** 登出：撤销令牌，幂等。 */
