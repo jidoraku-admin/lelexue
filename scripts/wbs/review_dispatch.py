@@ -13,7 +13,8 @@ from claimable import claimed_ids, dep_done, dep_ids, effective_done, load_rows 
 
 
 def is_review(r, rid):
-    return "RV" in rid or "审核" in r["lane"] or "总监" in r["owner"]
+    # 审核/验收行；以及标注「未定稿」的开发行（定稿由审核泳道完成，决定 0063）
+    return "RV" in rid or "审核" in r["lane"] or "总监" in r["owner"] or "未定稿" in r["status"]
 
 
 def main():
