@@ -1,0 +1,25 @@
+{
+  "version": "1",
+  "unit": "english.g3.v1.u1",
+  "animation": "concept-001",
+  "title": "问候时段",
+  "source": "docs/product/english-u1-concept-anim-001.md",
+  "wbs": "EN-T-036",
+  "defaults": { "rate": 0.8, "gap_ms": 900, "format": "mp3", "sample_rate": 44100, "lufs": -16, "max_ratio_of_slot": 0.7 },
+  "note": "与故事段 english-u1-voice-manifest.json 分开存放；声线与交付规格沿用 english-u1-voiceover.md；音频由 0068 的 CI 流程生成，本文件不含音频。",
+  "lines": [
+    { "shot": "c1-2", "speaker": "xiaoli", "text": "Good morning!", "slot_s": 9, "repeat": 2, "core": true, "file": "c1-2.mp3" },
+    { "shot": "c1-3", "speaker": "tuantuan", "text": "Good afternoon!", "slot_s": 9, "repeat": 2, "core": true, "file": "c1-3.mp3" },
+    { "shot": "c1-4", "speaker": "ayuan", "text": "Good evening!", "slot_s": 9, "repeat": 2, "core": true, "file": "c1-4.mp3" },
+    { "shot": "c1-5", "speaker": "xiaoli", "text": "Good night!", "slot_s": 9, "repeat": 2, "core": true, "file": "c1-5.mp3" },
+    { "shot": "c1-6", "speaker": "ayuan", "text": "Good morning, good afternoon, good evening, good night.", "slot_s": 9, "repeat": 1, "gap_ms": 600, "core": true, "file": "c1-6.mp3" }
+  ],
+  "subtitles": [
+    { "shot": "c1-1", "start_s": 0, "end_s": 5, "zh": "一天有四个时段。", "en": null },
+    { "shot": "c1-2", "start_s": 5, "end_s": 14, "zh": "早上好！", "en": "Good morning!" },
+    { "shot": "c1-3", "start_s": 14, "end_s": 23, "zh": "下午好！", "en": "Good afternoon!" },
+    { "shot": "c1-4", "start_s": 23, "end_s": 32, "zh": "晚上好！", "en": "Good evening!" },
+    { "shot": "c1-5", "start_s": 32, "end_s": 41, "zh": "晚安！", "en": "Good night!", "hint_zh": "Good night 用于睡前道别。" },
+    { "shot": "c1-6", "start_s": 41, "end_s": 50, "zh": "早上好，下午好，晚上好，晚安。", "en": "Good morning, good afternoon, good evening, good night." }
+  ]
+}
