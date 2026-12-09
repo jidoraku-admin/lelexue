@@ -1,4 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/data/speech_player.dart';
+import 'package:lelexue_english/data/story_repository.dart';
+import 'package:lelexue_english/ui/story_player_page.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_english/domain/av_safety.dart';
 import 'package:lelexue_english/domain/opening_animation.dart';
 import 'package:lelexue_english/domain/story_player.dart';
@@ -48,5 +54,28 @@ void main() {
     p.skipAll();
     expect(p.isFinished, isTrue);
     expect(p.score, 0);
+  });
+
+  test('每个开场镜头都有镜头图，图内无文字、体积 < 5 KB', () {
+    for (final c in openingSegment.cues) {
+      final f = File(StoryRepository.artPath(c.shot));
+      expect(f.existsSync(), isTrue, reason: c.shot);
+      expect(f.lengthSync(), lessThan(5 * 1024), reason: c.shot);
+      expect(f.readAsStringSync().contains('<text'), isFalse, reason: c.shot);
+    }
+  });
+
+  testWidgets('开场播放页：显示字幕、可跳过', (tester) async {
+    SpeechPlayer.enabled = false;
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: StoryPlayerPage(segments: [openingSegment], playerName: 'Amy'),
+      ),
+    );
+    await tester.pump();
+    expect(find.text("Hi, I'm Xiaole!"), findsOneWidget);
+    await tester.tap(find.byKey(const Key('story-skip-all')));
+    await tester.pump();
+    expect(find.text('故事看完啦！'), findsOneWidget);
   });
 }
