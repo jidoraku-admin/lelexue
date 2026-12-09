@@ -11,6 +11,12 @@ void main() {
     }
   });
 
+  test('第 2 段 6 镜分镜图齐全，命名合规', () {
+    for (var i = 1; i <= 6; i++) {
+      expect(File('${dir.path}/2-$i.svg').existsSync(), isTrue, reason: '2-$i');
+    }
+  });
+
   test('分镜图符合美术规范：viewBox、体积、无文字、无外链位图', () {
     final svgs = dir.listSync().whereType<File>().where(
           (f) => f.path.endsWith('.svg'),
