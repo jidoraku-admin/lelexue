@@ -63,6 +63,7 @@ flutter:
   # 关卡数据（决定 0024）：新增关卡只加数据文件并在 levels.json 登记。
   assets:
     - assets/data/
+    - assets/audio/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
