@@ -1,0 +1,78 @@
+# 注意：GitHub App 无 workflows 权限，不能直接推到 .github/workflows/。需有权限者复制到 .github/workflows/english-concept-voice.yml 后启用。
+name: 英语知识点动画配音生成（Piper，决定 0068）
+
+# 手动触发：按所选动画的 manifest 用开源离线 Piper 生成配音，校验后把音频推到分支并开 PR。
+# 例：manifest=docs/data/english-u1-concept-anim-001-voice.json，out=apps/english/assets/voice/concept/001
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: "配音 manifest 路径"
+        required: true
+        default: docs/data/english-u1-concept-anim-001-voice.json
+      out:
+        description: "音频输出目录"
+        required: true
+        default: apps/english/assets/voice/concept/001
+      wbs:
+        description: "WBS 行号（写入提交信息）"
+        required: true
+        default: EN-T-036
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      MANIFEST: ${{ inputs.manifest }}
+      OUT: ${{ inputs.out }}
+      WBS: ${{ inputs.wbs }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装 Piper 与 ffmpeg
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          pip install piper-tts
+
+      - name: 下载声线模型（Piper 公开仓库）
+        run: |
+          mkdir -p voices
+          for v in en_US-amy-medium en_US-ryan-medium en_US-kristin-medium; do
+            python -m piper.download_voices --download-dir voices "$v"
+          done
+          ls -l voices
+
+      - name: 校验 manifest
+        run: python3 apps/english/tool/gen_concept_voice.py --manifest "$MANIFEST" --check
+
+      - name: 生成并校验
+        run: python3 apps/english/tool/gen_concept_voice.py --manifest "$MANIFEST" --voices-dir voices --out "$OUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: english-concept-voice
+          path: ${{ inputs.out }}
+
+      - name: 推送分支并开 PR
+        run: |
+          branch="bot/english-concept-voice-${GITHUB_RUN_ID}"
+          git config user.name "claude[bot]"
+          git config user.email "noreply@anthropic.com"
+          git checkout -b "$branch"
+          git add "$OUT"
+          git commit -m "feat(english): 知识点动画配音音频入库（Piper，${WBS}）"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "feat(english): 知识点动画配音音频入库（${WBS}）" \
+            --body "由 english-concept-voice 工作流用 Piper 生成，校验（时长、响度、文件名与 manifest 一致）已通过。依据决定 0068；上线前总监按 0026 验收听审。"
