@@ -1,0 +1,16 @@
+{
+  "chapter": 2,
+  "source": "docs/data/chinese-story-ch2.json",
+  "note": "CH-03-e2（语文-32）配音稿清单，供 CI 离线 TTS（参照决定 0068 的 Piper 方案）生成；音频暂未入库，仅含剧情正文，无学生数据。剧情中的玩家占位符朗读时替换为“小朋友”。上线前总监验收（0026）。",
+  "status": "audio-pending",
+  "lines": [
+    {"id": "ch2-01", "file": "ch2-01.wav", "role": "旁白", "text": "狂暴轰轰，花园荒，花花姐湿。"},
+    {"id": "ch2-02", "file": "ch2-02.wav", "role": "花花姐", "text": "花花姐急：“乱，乱，乱！”"},
+    {"id": "ch2-03", "file": "ch2-03.wav", "role": "小芽", "text": "小芽：“小朋友，准备！”"},
+    {"id": "ch2-04", "file": "ch2-04.wav", "role": "旁白", "text": "小芽挑笛，朗朗。黄，润，互碰，乱。"},
+    {"id": "ch2-05", "file": "ch2-05.wav", "role": "小芽", "text": "小芽：“小朋友，列准！”"},
+    {"id": "ch2-06", "file": "ch2-06.wav", "role": "旁白", "text": "小朋友列准：轰，湿，荒。"},
+    {"id": "ch2-07", "file": "ch2-07.wav", "role": "花花姐", "text": "花花姐臂展：“假，罚；功，爽！”"},
+    {"id": "ch2-08", "file": "ch2-08.wav", "role": "旁白", "text": "狂暴停，花园凉爽，花花姐喜。"}
+  ]
+}
