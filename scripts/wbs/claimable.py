@@ -74,6 +74,9 @@ def effective_done(row):
     s = row["status"]
     if s.startswith("已完成"):
         return True
+    # 「进行中」是部分完成（CLAUDE.md WBS 状态规则），即使引用的 PR 已合并也不算完成
+    if s.startswith("进行中"):
+        return False
     m = PR_REF.search(s)
     return bool(m) and pr_merged(m.group(1))
 
