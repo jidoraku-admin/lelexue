@@ -54,7 +54,11 @@ void main() {
       final e = tester.widget<math.MathEntry>(find.byType(math.MathEntry));
       expect(e.userId, uid);
     });
-    await openAndBack(tester, '语文', find.byType(chinese.ChineseEntry), () {});
+    await openAndBack(tester, '语文', find.byType(chinese.ChineseEntry), () {
+      final e = tester
+          .widget<chinese.ChineseEntry>(find.byType(chinese.ChineseEntry));
+      expect(e.userId, uid);
+    });
     await openAndBack(tester, '物理', privateEntry('_PhysicsEntry'), () {
       expect((tester.widget(privateEntry('_PhysicsEntry')) as dynamic).userId,
           uid);
