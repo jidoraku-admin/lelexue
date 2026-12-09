@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>早上图标：日出</title>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="15" y="15" width="190" height="190" rx="28" fill="#fdf2d8"/>
+<path d="M40 150 H180" fill="none"/>
+<path d="M70 150 A40 40 0 0 1 150 150 Z" fill="#f4b942"/>
+<path d="M110 85 V65 M65 105 L50 90 M155 105 L170 90" fill="none"/>
+</g>
+</svg>
