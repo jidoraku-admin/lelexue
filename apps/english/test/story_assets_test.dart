@@ -1,0 +1,70 @@
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/data/speech_player.dart';
+import 'package:lelexue_english/data/story_repository.dart';
+import 'package:lelexue_english/ui/story_player_page.dart';
+
+void main() {
+  final segs = StoryRepository.parse(
+    File('assets/data/story_u1.json').readAsStringSync(),
+  );
+  final shots = [for (final s in segs) ...s.cues];
+
+  test('故事数据：5 段 29 镜，总时长 4–5 分钟', () {
+    expect(segs.length, 5);
+    expect(shots.length, 29);
+    final total = segs.fold(Duration.zero, (a, s) => a + s.total);
+    expect(total.inSeconds, inInclusiveRange(240, 300));
+  });
+
+  test('每镜都有镜头图；已入库的配音文件非空', () {
+    for (final c in shots) {
+      expect(
+        File(StoryRepository.artPath(c.shot)).existsSync(),
+        isTrue,
+        reason: c.shot,
+      );
+      final f = File('assets/${StoryRepository.voiceName(c.shot)}');
+      if (f.existsSync()) {
+        expect(f.lengthSync(), greaterThan(0), reason: c.shot);
+      }
+    }
+    // 18 条配音（见 assets/voice/u1/SOURCES.md）。
+    final voiced = shots
+        .where(
+          (c) => File('assets/${StoryRepository.voiceName(c.shot)}')
+              .existsSync(),
+        )
+        .length;
+    expect(voiced, 18);
+  });
+
+  test('玩家名替换：2-5 的 ___ 换成玩家名', () {
+    final c = shots.firstWhere((c) => c.shot == '2-5').withPlayerName('Amy');
+    expect(c.en, "I'm Amy.");
+    expect(c.zh, '我是Amy。');
+  });
+
+  testWidgets('播放器：显示字幕，可跳过本段、跳过全部并重看', (tester) async {
+    SpeechPlayer.enabled = false;
+    await tester.pumpWidget(
+      MaterialApp(home: StoryPlayerPage(segments: segs, playerName: 'Amy')),
+    );
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('story-subtitle')));
+    await tester.pump();
+    expect(find.text('门好像在等什么。'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('story-skip-segment')));
+    await tester.pump();
+    expect(find.text('阿圆的名牌'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('story-skip-all')));
+    await tester.pump();
+    expect(find.byKey(const Key('story-replay-0')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('story-replay-0')));
+    await tester.pump();
+    expect(find.text('镇口的门'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+}
