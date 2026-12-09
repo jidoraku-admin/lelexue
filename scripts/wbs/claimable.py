@@ -36,8 +36,11 @@ def claim_gates():
 def claimed_ids():
     """标题带 WBS 编号（如「（CH-15-a）」）的 issue/PR 视为该行已被认领或已产出，不再认领。"""
     # 只计入仍在进行的 issue，或已合并的 PR；已关闭未合并的旧认领不再占位
+    # 已关闭的旧认领不占位；仍开着但 72 小时内无更新的 issue 视为僵尸认领，不再占位（否则会永久锁住该行）
+    import datetime as _dt
+    cutoff = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=72)).strftime("%Y-%m-%dT%H:%M:%SZ")
     out = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/issues?state=all&per_page=100",
-                          "--jq", ".[] | select(.state == \"open\" or (.pull_request.merged_at != null)) | .title"],
+                          "--jq", ".[] | select((.state == \"open\" and .updated_at >= \"" + cutoff + "\") or (.pull_request.merged_at != null)) | .title"],
                          capture_output=True, text=True)
     ids = set()
     for line in out.stdout.splitlines():
