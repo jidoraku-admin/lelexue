@@ -7,6 +7,7 @@ import 'data/ch01_questions.dart';
 import 'first_slice_questions.dart';
 import 'lamp/lamp_coach.dart';
 import 'lamp/lamp_state_machine.dart';
+import 'lamp/sfx.dart';
 import 'mastery/mastery_settlement.dart';
 import 'story/story_chain.dart';
 
@@ -26,9 +27,16 @@ class PhysicsFirstSliceApp extends StatelessWidget {
 }
 
 class FirstSlicePage extends StatefulWidget {
-  const FirstSlicePage({super.key, required this.questions});
+  const FirstSlicePage({
+    super.key,
+    required this.questions,
+    this.sfx = const NoopSfxPlayer(),
+  });
 
   final List<SliceQuestion> questions;
+
+  /// 音效播放器（PH-101-b）；默认不出声，由接入层注入平台实现。
+  final SfxPlayer sfx;
 
   @override
   State<FirstSlicePage> createState() => _FirstSlicePageState();
@@ -60,6 +68,10 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
 
   void _submit({double? answerCm}) {
     final correct = judgeQuestion(_q, answerCm: answerCm);
+    widget.sfx.play(sfxForAnswer(
+      correct: correct,
+      correctBefore: _rulerResults.where((r) => r).length,
+    ));
     _lamp.fire(
       correct ? LampEvent.onCorrect : LampEvent.onWrong,
       text: correct
@@ -69,7 +81,7 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
     setState(() {
       _rulerResults.add(correct);
       _lastCorrect = correct;
-      // 设计稿 §7.1 第 3 步：第一次正确读数给出即时反馈（音效待素材，暂用文字）。
+      // 设计稿 §7.1 第 3 步：第一次正确读数给出即时反馈（音效见 lamp/sfx.dart）。
       final firstCorrect = correct && _rulerResults.where((r) => r).length == 1;
       _feedback = firstCorrect
           ? '第一次读对了！灯灯：「赛道的计时器亮起来了，继续！」'
