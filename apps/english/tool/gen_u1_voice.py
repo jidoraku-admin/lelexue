@@ -70,7 +70,7 @@ def concat(parts, out_wav):
 def build_line(line, d, voices_dir, td):
     shot, text, spk = line["shot"], line["text"], line["speaker"]
     words = len(re.findall(r"[A-Za-z']+", text))
-    rate = 0.75 if words <= 1 else d["rate"]  # 规范：单词句 0.75 倍
+    rate = 0.75 if words <= 1 else line.get("rate", d["rate"])  # 规范：单词句 0.75 倍；manifest 行可覆盖语速
     if shot == "4-5":  # 逐句慢读，句间停 600 ms，不重复
         segs = [s.strip() for s in re.split(r"[,.]", text) if s.strip()]
         gap6 = os.path.join(td, "gap600.wav")
