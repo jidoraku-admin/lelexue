@@ -4,8 +4,10 @@
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_store.dart';
 
 import 'mastery/mastery_tracker.dart';
+import 'progress/math_progress.dart';
 import 'unlock/island1_intro.dart';
 import 'unlock/island2_unlock.dart';
 import 'unlock/island_entry_page.dart';
@@ -13,6 +15,10 @@ import 'unlock/island_unlock.dart';
 import 'unit01/unit01_loader.dart';
 import 'xp/xp_effects.dart';
 import 'xp/xp_ledger.dart';
+
+// 共通尚未提供持久存储实现（S-38），暂用进程内存储：同一次运行内重进入口可恢复，
+// 重启后清空。共通提供实现后在此替换即可。
+final ProgressStorage _sharedStorage = InMemoryProgressStorage();
 
 /// hub 调用的学科入口。只接收 [userId] 与 [subject]，返回时调用 [onExit]。
 Widget buildSubjectEntry({
@@ -22,6 +28,7 @@ Widget buildSubjectEntry({
 }) {
   return MathEntry(
     userId: userId,
+    storage: _sharedStorage,
     onExit: onExit,
     // hub 引用数学包时必须用包路径，否则第 1 单元读取失败（#191）。
     loadUnit01Source: () => rootBundle.loadString(unit01PackageAssetPath),
@@ -34,12 +41,16 @@ class MathEntry extends StatefulWidget {
     required this.userId,
     required this.onExit,
     this.loadUnit01Source,
+    this.storage,
     this.playIsland1Intro = true,
     this.playIsland2Unlock = true,
   });
 
   final UserId userId;
   final VoidCallback onExit;
+
+  /// 进度存储（MA-12-a）；为空则不持久化。
+  final ProgressStorage? storage;
 
   /// 第 1 单元数据读取方式；测试时可替换。
   final Future<String> Function()? loadUnit01Source;
@@ -55,9 +66,24 @@ class MathEntry extends StatefulWidget {
 }
 
 class _MathEntryState extends State<MathEntry> {
-  // 经验与等级（#191）：仅本次会话内累计，持久化待数据平台接入。
-  final XpLedger _ledger = XpLedger();
+  // 经验与等级（#191）：按 UserId 从存储恢复，获得经验后写回（MA-12-a）。
+  XpLedger _ledger = XpLedger();
+  MathProgressRepository? _repo;
   bool _introPlayed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final storage = widget.storage;
+    if (storage == null) return;
+    final repo = MathProgressRepository(storage, userId: widget.userId);
+    _repo = repo;
+    repo.load().then((p) {
+      // 读取期间若已有新经验，以内存为准，避免覆盖。
+      if (!mounted || _ledger.xp > 0) return;
+      setState(() => _ledger = p.toLedger());
+    });
+  }
 
   void _openUnit01() {
     final nav = Navigator.of(context);
@@ -139,6 +165,7 @@ class _MathEntryState extends State<MathEntry> {
     final levelBefore = _ledger.level;
     var gained = 0;
     setState(() => gained = _ledger.award(drafts));
+    if (gained > 0) _repo?.save(_ledger);
     if (gained > 0) _showXpGain(gained);
     // 等级只增不减，新开放的岛只提示一次。
     final opened = _unlocks
