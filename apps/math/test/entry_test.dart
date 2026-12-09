@@ -6,7 +6,9 @@ import 'package:lelexue_math/entry.dart';
 import 'package:lelexue_math/unit01/items_loader.dart';
 import 'package:lelexue_math/unit01/unit01_loader.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lelexue_math/progress/math_progress.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_store.dart';
 
 // 与 hub 打包的资源同一文件，确保 k004–k006 能经入口进入。
 final _source = File('assets/data/math-g3-unit01-items.json').readAsStringSync();
@@ -91,5 +93,29 @@ void main() {
     expect(unit01PackageAssetPath, startsWith('packages/lelexue_math/'));
     expect(requested, contains(unit01PackageAssetPath));
     expect(requested, isNot(contains(unit01AssetPath)));
+  });
+
+  testWidgets('入口启动时按 UserId 恢复已存的经验与等级（MA-12-a）', (tester) async {
+    final storage = InMemoryProgressStorage();
+    final user = UserId('dev-test');
+    await MathProgressRepository(storage, userId: user).save(
+      const MathProgress(xp: 120, awarded: {'k001|1'}).toLedger(),
+    );
+    await tester.pumpWidget(MaterialApp(
+      home: MathEntry(userId: user, storage: storage, onExit: () {}),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('等级 3｜经验 120'), findsOneWidget);
+  });
+
+  testWidgets('换一个 UserId 不读到他人进度（MA-12-a）', (tester) async {
+    final storage = InMemoryProgressStorage();
+    await MathProgressRepository(storage, userId: UserId('a'))
+        .save(const MathProgress(xp: 120).toLedger());
+    await tester.pumpWidget(MaterialApp(
+      home: MathEntry(userId: UserId('b'), storage: storage, onExit: () {}),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('等级 1｜经验 0'), findsOneWidget);
   });
 }
