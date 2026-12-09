@@ -1,6 +1,6 @@
 // 首关音效触发表（PH-101-b，Refs #5；设计稿 §7.1 第 3 条；决定 0026 音效由物理自制）。
 // 本文件只定义「什么时候放哪个音效」与「灯灯鼓励文案」；真正播放由 SfxPlayer 实现注入。
-// 播放后端（音频插件）尚未接入：默认 SilentSfxPlayer 不出声，接入属后续行。
+// 播放后端见 audio_sfx_player.dart；SilentSfxPlayer 仅作测试或静音时的空实现。
 // 视觉/听觉健康：音效均 < 1 秒、音量柔和，读错用低音下行，不用尖锐音。
 
 enum SfxCue { firstCorrect, correct, wrong, levelPass }

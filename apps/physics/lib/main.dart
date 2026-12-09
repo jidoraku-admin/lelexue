@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
 import 'concept/concept_player.dart';
 import 'concept/k1_ruler_shots.dart';
@@ -45,11 +46,12 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
   // 设计稿 §7.1：首关开头的「灯灯」引导，学生点「知道了」后收起。
   bool _introDismissed = false;
   final LampCoachController _lamp = LampCoachController();
-  final SfxPlayer _sfx = const SilentSfxPlayer();
+  final AudioSfxPlayer _sfx = AudioSfxPlayer();
 
   @override
   void dispose() {
     _lamp.dispose();
+    _sfx.dispose();
     super.dispose();
   }
 
