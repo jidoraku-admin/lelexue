@@ -1,0 +1,44 @@
+"""列出依赖已全部完成、尚未有人执行的审核/验收行（审核泳道派发用，见决定 0063）。
+
+用法：python3 scripts/wbs/review_dispatch.py <学科键，如 shared>
+输出 JSON 数组：[{"id", "title", "lane", "status"}]。
+不改变认领队列（claimable.py 仍排除审核行）。
+"""
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from claimable import claimed_ids, dep_done, dep_ids, effective_done, load_rows  # noqa: E402
+
+
+def is_review(r, rid):
+    return "RV" in rid or "审核" in r["lane"] or "总监" in r["owner"]
+
+
+def main():
+    key = sys.argv[1]
+    rows = load_rows()
+    claimed = claimed_ids()
+    out = []
+    for rid, r in rows.items():
+        if not r["file"].startswith(f"wbs-{key}"):
+            continue
+        if not is_review(r, rid) or effective_done(r) or rid in claimed:
+            continue
+        s = r["status"]
+        if s.startswith("进行中") or s.startswith("后续") or s.startswith("上线前"):
+            continue
+        if not (s.startswith("已定") or s.startswith("未做") or s.startswith("未开始")):
+            continue
+        if "法务" in r["title"] or "待确认" in r["title"] or "待确认" in s:
+            continue  # 法务复核与待确认事项不由审核泳道自动派发
+        deps = dep_ids(r["dep"] + " " + s, rows)
+        if not all(dep_done(t, rows)[0] for t in deps):
+            continue
+        out.append({"id": rid, "title": r["title"], "lane": r["lane"], "status": s})
+    print(json.dumps(out, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

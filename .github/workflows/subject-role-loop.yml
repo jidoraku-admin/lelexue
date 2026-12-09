@@ -288,13 +288,28 @@ jobs:
           echo "与 main 冲突的本科 PR：${LIST:-无}"
           { echo "count=$COUNT"; echo "list=$LIST"; } >> "$GITHUB_OUTPUT"
 
+      - name: 派发：依赖已完成的审核/验收行（决定 0063）
+        id: revdisp
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
+        env:
+          SUBJECT: ${{ needs.resolve.outputs.subject }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          KEY=$(jq -r --arg k "$SUBJECT" '.subjects[] | select(.key == $k) | .key' docs/automation/subjects.json)
+          python3 scripts/wbs/review_dispatch.py "$KEY" > rev.json
+          COUNT=$(jq 'length' rev.json)
+          LIST=$(jq -r '[.[].id] | join(" ")' rev.json)
+          echo "待审核/验收行：${LIST:-无}"
+          { echo "count=$COUNT"; echo "list=$LIST"; } >> "$GITHUB_OUTPUT"
+
       - name: 记录本轮开始时间
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         run: echo "RUN_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
 
       - name: 工作模式：唤起科目对话推进一步
         id: work
-        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0')
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.revdisp.outputs.count != '0')
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -305,6 +320,7 @@ jobs:
             你是乐乐学项目的「${{ needs.resolve.outputs.label }}对话」，负责 #${{ needs.resolve.outputs.issue }}。
             签名格式为【工作类型｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】，工作类型按 CLAUDE.md（设计、开发、运营、能力）。
             这是无人值守运行，不要提问；大事由你决定并记录。
+            ${{ steps.revdisp.outputs.count != '0' && format('【审核/验收派发｜决定 0063】以下审核或验收行依赖已全部完成，由审核泳道执行：{0}。逐行按 WBS 行的描述核对（审核给结论；验收按功能核对，决定 0053）。结论写到对应 issue 或 PR，并把该行「状态」列回写为「已完成」（如有 PR 则「已完成（PR #N）」）；如需文档改动，以 jidoraku-admin 身份开 PR（分支 feat/{1}-<行号>）。不改负责人、泳道与审核口径。法务与待确认事项不在本派发范围内。', steps.revdisp.outputs.list, needs.resolve.outputs.subject) || '' }}
             ${{ steps.dirty.outputs.count != '0' && format('【快速通道｜优先】本科有与 main 冲突（dirty）或 Flutter 检查失败（unstable）的 PR：{0}。本轮先解决，不领取新的开发行。对每个 PR：git fetch origin；git checkout 该 PR 的分支（不新开分支）；若 dirty 则 git merge origin/main 并解决冲突，冲突解决须保持该 PR 原有改动的意图；若 unstable 则按 PR 评论中的 Flutter 检查输出修复 analyze/test（例如 analyze 信息项，在本科目负责目录内修正或按 CI 口径配置 analysis_options）；只改本科目负责目录，以及该 PR 对应的 WBS 行「状态」列；提交并推送回原分支（禁止推送 main）；推送后在 #{1} 留一句结论（签名格式同上）。冲突无法安全解决（涉及他科文件或需要产品决定）时，给 #{1} 加 needs-decision 并附冲突文件列表后停止。', steps.dirty.outputs.list, needs.resolve.outputs.issue) || '' }}
             并行槽：你是本科目的第 ${{ matrix.slot }} 槽（同科目共 2 槽并行，各槽互不交叉）。
             已核实可认领泳道（由脚本依据 WBS 状态、PR 实际合并情况与依赖计算，这是认领的唯一依据，不要再凭 prose 判断阻塞）：
