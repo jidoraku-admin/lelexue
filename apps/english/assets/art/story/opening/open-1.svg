@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><title>小乐挥手打招呼</title>
+<rect width="1280" height="720" fill="#d8f0ff"/><rect y="560" width="1280" height="160" fill="#cfe3a6"/>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="640" cy="400" r="90" fill="#ffd66b"/><circle cx="605" cy="385" r="10" fill="#2b2118"/><circle cx="675" cy="385" r="10" fill="#2b2118"/><path d="M600 430 Q640 470 680 430" fill="none"/>
+<path d="M730 420 L820 340" fill="none" stroke-width="14"/></g></svg>

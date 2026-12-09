@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><title>单词卡片的尾巴不见了</title>
+<rect width="1280" height="720" fill="#fdf2d8"/><rect y="560" width="1280" height="160" fill="#cfe3a6"/>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="250" y="260" width="200" height="200" rx="30" fill="#fff"/><rect x="540" y="260" width="200" height="200" rx="30" fill="#fff"/><rect x="830" y="260" width="200" height="200" rx="30" fill="#fff"/>
+<path d="M450 400 q40 -20 60 20" fill="none" stroke-dasharray="14 14"/><path d="M740 400 q40 -20 60 20" fill="none" stroke-dasharray="14 14"/>
+<circle cx="350" cy="360" r="40" fill="#9fcf7a"/><circle cx="640" cy="360" r="40" fill="#f4a6a6"/><circle cx="930" cy="360" r="40" fill="#a6c8f4"/></g></svg>
