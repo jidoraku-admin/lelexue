@@ -40,7 +40,7 @@ def claimed_ids():
     import datetime as _dt
     cutoff = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=72)).strftime("%Y-%m-%dT%H:%M:%SZ")
     out = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/issues?state=all&per_page=100",
-                          "--jq", ".[] | select((.state == \"open\" and .updated_at >= \"" + cutoff + "\") or (.pull_request.merged_at != null)) | .title"],
+                          "--jq", ".[] | select((.state == \"open\" and .updated_at >= \"" + cutoff + "\")) | .title"],
                          capture_output=True, text=True)
     ids = set()
     for line in out.stdout.splitlines():
