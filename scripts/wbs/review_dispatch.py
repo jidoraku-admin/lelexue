@@ -14,7 +14,7 @@ from claimable import claimed_ids, dep_done, dep_ids, effective_done, load_rows 
 
 def is_review(r, rid):
     # 审核/验收行；以及标注「未定稿」的开发行（定稿由审核泳道完成，决定 0063）
-    return "RV" in rid or "审核" in r["lane"] or "总监" in r["owner"] or "未定稿" in r["status"]
+    return "RV" in rid or "审核" in r["lane"] or "总监" in r["owner"] or "未定稿" in r["status"] or "待总监定稿" in r["status"]
 
 
 def main():
@@ -28,10 +28,12 @@ def main():
         if not is_review(r, rid) or effective_done(r) or rid in claimed:
             continue
         s = r["status"]
-        if s.startswith("进行中") or s.startswith("后续") or s.startswith("上线前"):
-            continue
-        if not (s.startswith("已定") or s.startswith("未做") or s.startswith("未开始")):
-            continue
+        pending_finalize = "待总监定稿" in s  # 进行中但仍待定稿的行（决定 0063，定稿由审核泳道完成）
+        if not pending_finalize:
+            if s.startswith("进行中") or s.startswith("后续") or s.startswith("上线前"):
+                continue
+            if not (s.startswith("已定") or s.startswith("未做") or s.startswith("未开始")):
+                continue
         if any(k in r["title"] + s for k in ("法务", "待确认", "上线前复核", "试玩")):
             continue
         # 受开工闸门约束的行（开工决定/单元闸门，决定 0056、0062）不派发，闸门打开前不定稿
