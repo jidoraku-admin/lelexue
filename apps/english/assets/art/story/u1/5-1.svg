@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><title>三个圆孔与时间图标亮起，大门向两侧打开，门后是栗子镇</title>
+<rect width="1280" height="720" fill="#fff1b8"/><rect y="550" width="1280" height="170" fill="#cfe3a6"/>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="400" y="130" width="480" height="420" rx="40" fill="#fdf2d8"/><rect x="430" y="330" width="130" height="120" fill="#f2c27a"/><path d="M420 330 L495 270 L570 330 Z" fill="#d9674a"/><rect x="730" y="350" width="120" height="100" fill="#f7d9a0"/><path d="M720 350 L790 295 L860 350 Z" fill="#6aa3d9"/><path d="M560 550 L620 450 L660 450 L720 550 Z" fill="#e8d3a0"/></g>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="470" y="150" width="60" height="400" rx="20" fill="#b9833f"/><rect x="750" y="150" width="60" height="400" rx="20" fill="#b9833f"/><circle cx="500" cy="270" r="22" fill="#ffd34a"/><circle cx="780" cy="270" r="22" fill="#ffd34a"/><circle cx="640" cy="90" r="30" fill="#ffd34a"/></g>
+</svg>
