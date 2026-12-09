@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><title>树枝场景：回家的傍晚</title>
+<rect width="1280" height="720" fill="#fbd9a8"/><rect y="580" width="1280" height="140" fill="#b9d48f"/>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M300 600 V220" fill="none" stroke-width="22"/><path d="M300 330 Q480 300 700 320" fill="none" stroke-width="16"/>
+<circle cx="260" cy="190" r="120" fill="#9fcf7a"/><circle cx="760" cy="300" r="70" fill="#9fcf7a"/>
+<circle cx="1050" cy="190" r="55" fill="#f08a4b"/>
+</g>
+</svg>
