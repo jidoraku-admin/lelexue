@@ -33,6 +33,9 @@ def main():
         if not (s.startswith("已定") or s.startswith("未做") or s.startswith("未开始")):
             continue
         if any(k in r["title"] + s for k in ("法务", "待确认", "上线前复核", "试玩")):
+            continue
+        # 受开工闸门约束的行（开工决定/单元闸门，决定 0056、0062）不派发，闸门打开前不定稿
+        if any(k in r.get("dep", "") + s + r["title"] for k in ("开工决定", "开工条件")):
             continue  # 法务复核与待确认事项不由审核泳道自动派发
         deps = dep_ids(r["dep"] + " " + s, rows)
         if not all(dep_done(t, rows)[0] for t in deps):
