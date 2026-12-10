@@ -33,7 +33,7 @@ public final class MysqlMasteryService {
         this.dataSource = dataSource;
         this.clock = clock;
         this.rules = List.copyOf(rules);
-        this.outbox = new JdbcOutboxStore(dataSource);
+        this.outbox = new JdbcOutboxStore(dataSource, RetentionPolicy.fromEnvironment());
     }
 
     /**
