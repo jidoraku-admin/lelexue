@@ -10,16 +10,18 @@ const _dataPath = '../../docs/data/math-g3-unit01-items.json';
 void main() {
   test('读取仓库中的第 1 单元数据文件（题目契约结构）', () {
     final items = parseUnit01Items(File(_dataPath).readAsStringSync());
-    expect(items.map((i) => i.id), [
+    // MA-07-e：每个知识点 5 题，按知识点连续排列。
+    expect(items.length, 30);
+    expect(items.map((i) => i.id).toSet(), {
       'math.g3.v1.u01.k001',
       'math.g3.v1.u01.k002',
       'math.g3.v1.u01.k003',
       'math.g3.v1.u01.k004',
       'math.g3.v1.u01.k005',
       'math.g3.v1.u01.k006',
-    ]);
-    expect(items[1].options, ['3', '1', '2']);
-    expect(items[1].game, 'observe_choice');
+    });
+    expect(items[5].options, ['3', '1', '2']);
+    expect(items[5].game, 'observe_choice');
     expect(items[0].game, 'match_viewpoint');
     expect(items.every((i) => i.hint != null && i.hint!.startsWith('视视：')), isTrue);
   });
