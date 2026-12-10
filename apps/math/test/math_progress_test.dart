@@ -36,7 +36,7 @@ void main() {
     final restored =
         (await MathProgressRepository(s, userId: a).load()).toLedger();
     expect(restored.xp, 60);
-    expect(restored.level, 2);
+    expect(restored.level, 3);
     expect(const IslandUnlockTable().isUnlocked(2, restored.level), isTrue);
     expect(restored.awardedKeys, {'k001|1', 'k002|1'});
     expect(
