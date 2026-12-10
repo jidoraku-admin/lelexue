@@ -11,8 +11,8 @@ const _dataPath = '../../docs/data/math-g3-unit01-items.json';
 void main() {
   final items = parseUnit01Items(File(_dataPath).readAsStringSync());
 
-  test('第 1 单元共 6 题，每题都有「视视：」提示', () {
-    expect(items.length, 6);
+  test('第 1 单元共 30 题，每题都有「视视：」提示', () {
+    expect(items.length, 30);
     for (final i in items) {
       expect(i.hint, isNotNull, reason: i.id);
       expect(i.hint!.startsWith('视视：'), isTrue, reason: i.id);

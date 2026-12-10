@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -43,11 +44,10 @@ void main() {
 
   test('每张静图在 SOURCES.md 有记录，且无多余记录（0048）', () {
     final src = File('assets/art/SOURCES.md').readAsStringSync();
-    final listed =
-        RegExp(r'^\| (\S+\.svg) \| (CN-U1-A-\d{3}) \|', multiLine: true)
-            .allMatches(src)
-            .map((m) => m.group(1)!)
-            .toList();
+    final listed = RegExp(
+      r'^\| (\S+\.svg) \| (CN-U1-A-\d{3}) \|',
+      multiLine: true,
+    ).allMatches(src).map((m) => m.group(1)!).toList();
     expect(listed.toSet().length, listed.length, reason: '记录重复');
     expect(listed.toSet(), svgs.map(rel).toSet());
     expect(src.contains('`ai`'), isTrue);
@@ -74,18 +74,46 @@ void main() {
     }
   });
 
-  test('若已有配音，每条音频有同名文本稿且在 ch1–3 目录', () {
-    final dir = Directory('assets/audio');
-    if (!dir.existsSync()) return;
-    final audio = dir
-        .listSync(recursive: true)
-        .whereType<File>()
-        .where((f) => RegExp(r'\.(mp3|ogg|m4a|wav)$').hasMatch(f.path));
-    for (final a in audio) {
-      final base = a.path.replaceFirst(RegExp(r'\.[a-z0-9]+$'), '');
-      expect(File('$base.txt').existsSync(), isTrue, reason: '${a.path} 缺文本稿');
-      expect(RegExp(r'assets/audio/ch[123]/').hasMatch(a.path), isTrue,
-          reason: a.path);
+  // 配音入库在 assets/voice/chN/（CH-03-e2/e3 实际路径），每章 SOURCES.md 登记。
+  // 第 1 章配音（CN-U1-V-001…009）尚未入库，见 WBS CH-03-f 状态；入库后把 ch1 加入下表。
+  final voiceChapters = {'ch2': 8, 'ch3': 8};
+
+  test('已入库配音：每章 mp3 数量、命名、大小与 SOURCES.md 登记一致', () {
+    voiceChapters.forEach((ch, n) {
+      final dir = Directory('assets/voice/$ch');
+      final mp3 = dir
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.mp3'))
+          .toList();
+      expect(mp3.length, n, reason: ch);
+      final src = File('assets/voice/$ch/SOURCES.md').readAsStringSync();
+      final rows = RegExp(
+        '^\\| ($ch-\\d{2}) \\| (\\S+) \\| ([\\d.]+) \\| (\\d+) \\|',
+        multiLine: true,
+      ).allMatches(src).toList();
+      expect(rows.length, n, reason: '$ch 登记行数');
+      for (final m in rows) {
+        final f = File('assets/voice/$ch/${m.group(1)}.mp3');
+        expect(f.existsSync(), isTrue, reason: f.path);
+        expect(f.lengthSync(), int.parse(m.group(4)!), reason: f.path);
+        expect(f.lengthSync(), lessThanOrEqualTo(300 * 1024), reason: f.path);
+      }
+    });
+  });
+
+  test('配音数量与剧情 JSON 行数一致', () {
+    voiceChapters.forEach((ch, n) {
+      final j = File('assets/data/chinese-story-$ch.json').readAsStringSync();
+      final lines = (jsonDecode(j) as Map)['lines'] as List;
+      expect(lines.length, n, reason: ch);
+    });
+  });
+
+  test('pubspec 已登记 assets/voice/ 各章目录', () {
+    final p = File('pubspec.yaml').readAsStringSync();
+    for (final ch in voiceChapters.keys) {
+      expect(p.contains('- assets/voice/$ch/'), isTrue, reason: ch);
     }
   });
 }
