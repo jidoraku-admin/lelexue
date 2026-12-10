@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'audio/audio_sfx_player.dart';
+import 'audio/sfx_cues.dart';
 import 'concept/concept_player.dart';
 import 'concept/k1_ruler_shots.dart';
 import 'effects/first_clear_effect.dart';
@@ -44,10 +46,12 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
   // 设计稿 §7.1：首关开头的「灯灯」引导，学生点「知道了」后收起。
   bool _introDismissed = false;
   final LampCoachController _lamp = LampCoachController();
+  final AudioSfxPlayer _sfx = AudioSfxPlayer();
 
   @override
   void dispose() {
     _lamp.dispose();
+    _sfx.dispose();
     super.dispose();
   }
 
@@ -60,16 +64,22 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
 
   void _submit({double? answerCm}) {
     final correct = judgeQuestion(_q, answerCm: answerCm);
+    final correctCount =
+        _rulerResults.where((r) => r).length + (correct ? 1 : 0);
+    final cue = sfxCueForReading(correct: correct, correctCount: correctCount);
+    _sfx.play(cue);
     _lamp.fire(
       correct ? LampEvent.onCorrect : LampEvent.onWrong,
-      text: correct
+      text: cue == SfxCue.firstCorrect
+          ? kLampFirstCorrectText
+          : correct
           ? '读对了，继续！'
           : lampWrongText('刻度尺要先看分度值，再从零刻线（或某一整刻线）数到物体另一端。'),
     );
     setState(() {
       _rulerResults.add(correct);
       _lastCorrect = correct;
-      // 设计稿 §7.1 第 3 步：第一次正确读数给出即时反馈（音效待素材，暂用文字）。
+      // 设计稿 §7.1 第 3 步：第一次正确读数给出即时反馈（音效见 lib/audio/sfx_cues.dart）。
       final firstCorrect = correct && _rulerResults.where((r) => r).length == 1;
       _feedback = firstCorrect
           ? '第一次读对了！灯灯：「赛道的计时器亮起来了，继续！」'

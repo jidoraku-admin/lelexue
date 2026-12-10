@@ -46,6 +46,6 @@ cd apps/chemistry && flutter analyze && flutter test
 
 ## 6. 未做
 
-- 化学题目向 items 格式迁移（化学对话，`apps/chemistry/`）。
+- 化学题目向 items 格式迁移（化学对话，`apps/chemistry/`）。共通侧回归：`packages/shared/test/question/chemistry_review_flow_test.dart` 在测试内转换第一单元旧格式数据并通过校验（PR #1727）。
 - 四科走查（S-14-h）与总监验收（S-14-i）另行。
 - `status` 由 draft 转发布的操作与内容包（S-26）不在本行。

@@ -12,7 +12,8 @@ import '../domain/unit_summary.dart';
 import '../data/unit_repository.dart';
 import '../data/progress_store.dart';
 import 'acceptance_page.dart';
-import 'daily_gather_page.dart';
+import '../domain/daily_session.dart';
+import 'daily_session_page.dart';
 import 'level_page.dart';
 import 'game_hub_page.dart';
 import 'story_intro_page.dart';
@@ -85,7 +86,19 @@ class _UnitMapPageState extends State<UnitMapPage> {
     );
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => DailyGatherPage(unitCode: unit.code, gather: gather),
+        builder: (_) => DailySessionPage(
+          unitCode: unit.code,
+          gather: gather,
+          // 故事素材目前只有 Unit 1（assets/data/story_u1.json）。
+          plan: SessionPlan(
+            hasStory: widget.assetPath.endsWith('unit1.json'),
+            hasLearn: gather.learnPoints.isNotEmpty,
+            hasReview: gather.reviewPointNames.isNotEmpty,
+          ),
+          // 新学与复习都在单元地图上进入据点：先回到地图。
+          onOpenLearn: () async => Navigator.of(context).pop(),
+          onOpenReview: () async => Navigator.of(context).pop(),
+        ),
       ),
     );
   }

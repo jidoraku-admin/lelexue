@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>傍晚图标：落日与路灯</title>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="15" y="15" width="190" height="190" rx="28" fill="#f6b77a"/>
+<path d="M30 150 H110" fill="none"/>
+<path d="M45 150 A30 30 0 0 1 105 150 Z" fill="#f4b942"/>
+<path d="M165 175 V95" fill="none"/>
+<circle cx="165" cy="85" r="14" fill="#fdf2d8"/>
+</g>
+</svg>

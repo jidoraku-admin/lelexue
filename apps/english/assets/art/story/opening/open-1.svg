@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720"><title>小乐站在草地中央，挥手打招呼</title>
+<defs><g id="m" stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M150 170 C205 165 215 110 190 80 C180 95 170 110 165 130 C160 85 150 60 120 58 C150 75 150 120 140 150 Z" fill="#d9864a"/>
+<ellipse cx="105" cy="158" rx="46" ry="38" fill="#e8995a"/><ellipse cx="105" cy="164" rx="24" ry="22" fill="#fbe3c0"/>
+<circle cx="66" cy="50" r="22" fill="#e8995a"/><circle cx="66" cy="52" r="11" fill="#f7b98c"/>
+<circle cx="142" cy="50" r="22" fill="#e8995a"/><circle cx="142" cy="52" r="11" fill="#f7b98c"/>
+<circle cx="104" cy="92" r="46" fill="#e8995a"/>
+<ellipse cx="86" cy="88" rx="13" ry="16" fill="#fff"/><ellipse cx="122" cy="88" rx="13" ry="16" fill="#fff"/>
+<circle cx="89" cy="92" r="7" fill="#2b2118"/><circle cx="125" cy="92" r="7" fill="#2b2118"/>
+<ellipse cx="104" cy="108" rx="6" ry="4.5" fill="#2b2118"/>
+<rect x="101" y="118" width="6" height="10" rx="2" fill="#fff" stroke-width="3"/>
+<circle cx="66" cy="150" r="10" fill="#fbe3c0"/><circle cx="146" cy="150" r="10" fill="#fbe3c0"/></g></defs>
+<rect width="1280" height="720" fill="#fdf2d8"/><rect y="550" width="1280" height="170" fill="#cfe3a6"/>
+<use xlink:href="#m" transform="translate(440 200) scale(2)"/>
+<g stroke="#2b2118" stroke-width="5" stroke-linecap="round" fill="none"><path d="M880 330 q40 -40 80 0 M920 290 v-50"/></g>
+</svg>

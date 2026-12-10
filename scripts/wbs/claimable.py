@@ -40,7 +40,7 @@ def claimed_ids():
     import datetime as _dt
     cutoff = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=72)).strftime("%Y-%m-%dT%H:%M:%SZ")
     out = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/issues?state=all&per_page=100",
-                          "--jq", ".[] | select((.state == \"open\" and .updated_at >= \"" + cutoff + "\") or (.pull_request.merged_at != null)) | .title"],
+                          "--jq", ".[] | select((.state == \"open\" and .updated_at >= \"" + cutoff + "\")) | .title"],
                          capture_output=True, text=True)
     ids = set()
     for line in out.stdout.splitlines():
@@ -105,6 +105,9 @@ def dep_ids(dep, rows):
     found = []
     dep = SUCC.sub("", dep)
     for t in TOKEN.findall(dep):
+        # 决定 0052 第 6 条：S-41 美术门槛为下一期后续，不作为本期学科行依赖
+        if t.startswith("S-41"):
+            continue
         if t in rows or any(k.startswith(t + "-") for k in rows):
             found.append(t)
     return found

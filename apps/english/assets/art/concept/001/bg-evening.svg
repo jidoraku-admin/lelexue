@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><title>黄昏：橙色天空，路灯</title>
+<rect width="1280" height="720" fill="#f6b77a"/><rect y="560" width="1280" height="160" fill="#a9c98a"/>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M200 560 V340" fill="none" stroke-width="14"/><circle cx="200" cy="300" r="80" fill="#9fcf7a"/>
+<path d="M1060 560 V360" fill="none" stroke-width="14"/><circle cx="1060" cy="320" r="70" fill="#9fcf7a"/>
+<circle cx="1000" cy="540" r="70" fill="#e98a4b"/>
+<path d="M420 560 V330" fill="none" stroke-width="12"/><circle cx="420" cy="310" r="26" fill="#f4d675"/>
+</g>
+</svg>

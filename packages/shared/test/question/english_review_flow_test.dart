@@ -1,0 +1,111 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/question/question_validator.dart';
+
+/// S-14-g：英语审核执行（review-english-execution.md 第 2、3 节可自动化项）。
+/// 只读 apps/english/assets/data/question_bank 与音频索引；不改英语目录。
+const registry = <String, String>{
+  'choose': 'choice',
+  'listen_choose': 'choice',
+  'complete_dialogue': 'choice',
+  'judge_passage': 'choice',
+  'transform': 'text',
+};
+
+const dir = '../../apps/english/assets/data/question_bank';
+const audioIndex = '../../apps/english/assets/audio/audio_index.json';
+
+List<Map<String, dynamic>> load() {
+  final files = Directory(dir)
+      .listSync()
+      .whereType<File>()
+      .where((f) => f.path.endsWith('.json'))
+      .toList()
+    ..sort((a, b) => a.path.compareTo(b.path));
+  final out = <Map<String, dynamic>>[];
+  for (final f in files) {
+    final d = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+    for (final q in (d['questions'] as List).cast<Map<String, dynamic>>()) {
+      final m =
+          RegExp(r'^english\.g(\d+)\.v(\d)\.').firstMatch(q['id'] as String)!;
+      out.add(<String, dynamic>{
+        'subject': 'english',
+        'stage': 'primary',
+        'grade': int.parse(m.group(1)!),
+        'volume': int.parse(m.group(2)!),
+        'unit': d['unit'],
+        ...q,
+      });
+    }
+  }
+  return out;
+}
+
+Iterable<Map<String, dynamic>> byKind(
+        List<Map<String, dynamic>> all, String kind) =>
+    all.where((q) => (q['answer'] as Map)['kind'] == kind);
+
+void main() {
+  final all = load();
+
+  test('第一单元五类题型共 120 题', () {
+    expect(all.length, 120);
+    expect(all.map((q) => q['itemType']).toSet(), registry.keys.toSet());
+  });
+
+  test('第 2 节：单题通过契约 v1（transform 按实际答案 kind 登记，遗留见 S-13-g）', () {
+    for (final q in all) {
+      final reg = q['itemType'] == 'transform'
+          ? <String, String>{
+              'transform': (q['answer'] as Map)['kind'] as String
+            }
+          : registry;
+      expect(validateQuestion(q, registry: reg), isEmpty,
+          reason: q['id'] as String);
+    }
+  });
+
+  test('第 2 节：英语内 id 唯一，同知识点题干不重复（V12）', () {
+    expect(validateUniqueness(all), isEmpty);
+  });
+
+  test('第 3 节 #2：选择类选项互不相同，答案下标在范围内', () {
+    for (final q in byKind(all, 'choice')) {
+      final texts =
+          (q['options'] as List).map((o) => (o as Map)['text']).toList();
+      expect(texts.toSet().length, texts.length, reason: q['id'] as String);
+      final i = (q['answer'] as Map)['index'] as int;
+      expect(i >= 0 && i < texts.length, isTrue, reason: q['id'] as String);
+    }
+  });
+
+  test('第 3 节 #3：听选题音频键在 audio_index.json 内', () {
+    final idx = jsonDecode(File(audioIndex).readAsStringSync()) as Map;
+    final lc = all.where((q) => q['itemType'] == 'listen_choose').toList();
+    expect(lc, isNotEmpty);
+    for (final q in lc) {
+      final a = (q['stem'] as Map)['audio'];
+      expect(idx.containsKey(a), isTrue, reason: '${q['id']}: $a');
+    }
+  });
+
+  test('第 3 节 #5：sequence 答案引用的选项 id 存在且不重复', () {
+    for (final q in byKind(all, 'sequence')) {
+      final ids = (q['options'] as List).map((o) => (o as Map)['id']).toSet();
+      final order = (q['answer'] as Map)['order'] as List;
+      expect(order.toSet().length, order.length, reason: q['id'] as String);
+      expect(ids.containsAll(order), isTrue, reason: q['id'] as String);
+    }
+  });
+
+  test('第 3 节 #6：level 在 1–3，知识点前缀为 english', () {
+    for (final q in all) {
+      expect([1, 2, 3], contains(q['level']), reason: q['id'] as String);
+      for (final k in q['knowledgePoints'] as List) {
+        expect((k as String).startsWith('english.'), isTrue);
+      }
+    }
+  });
+}

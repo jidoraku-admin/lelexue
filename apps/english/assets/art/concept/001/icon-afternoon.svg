@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>下午图标：正午太阳</title>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="15" y="15" width="190" height="190" rx="28" fill="#bfe3f2"/>
+<circle cx="110" cy="110" r="32" fill="#f4b942"/>
+<path d="M110 50 V35 M110 170 V185 M50 110 H35 M170 110 H185 M68 68 L58 58 M152 152 L162 162 M152 68 L162 58 M68 152 L58 162" fill="none"/>
+</g>
+</svg>

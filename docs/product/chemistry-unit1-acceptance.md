@@ -12,7 +12,7 @@
 | C1-04-e | 下落选择 | 进行中（PR #1202，待验收） | |
 | C1-05-f | 2★ 功能 | 进行中（PR #1204，待验收） | |
 | C1-06-g | 3★ 与复习 | 已完成（PR #1206） | |
-| C1-08-e | 向导与安全提示 | 进行中（PR #1198，待验收） | |
+| C1-08-e | 向导与安全提示 | 功能验收通过（PR #1198；2026-12-09 基线 c43780d2 复核：analyze 无问题，174 tests passed，含 guide_safety_test、guide_lines_test、guide_beaker_states_test；台词与固定安全提示 guideSafetyLine 对照设计稿 4.5 节一致） | 台词上线前真人审核与法务复核另行进行 |
 | C1-10-c | hub 登录接入 | 已完成（PR #1194） | |
 | 动画 | 见 chemistry-unit1-art-acceptance.md（#1458） | 占位（0052） | |
 
