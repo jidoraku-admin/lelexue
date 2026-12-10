@@ -69,7 +69,23 @@ void main() {
     expect(r.isComplete, isTrue, reason: r.toString());
   });
 
-  test('Unit 2–3 题库缺口盘点（题库尚未建立，仅登记缺口，不阻塞）', () {
+  test('Unit 2 题库：每个知识点不少于 20 题（EN-T-017）', () {
+    final sources = [
+      for (final f in Directory('assets/data/question_bank').listSync())
+        if (f is File && f.path.contains('unit2_')) f.readAsStringSync(),
+    ];
+    final tsv = File(
+      '../../docs/data/english-g3a-u2-entry/knowledge_point.tsv',
+    ).readAsLinesSync().skip(1);
+    final kps = [for (final l in tsv) l.split('\t').first];
+    final r = audit.run(sources, kps);
+    // ignore: avoid_print
+    print('Unit 2 每知识点题量：${r.counts}\n$r');
+    expect(r.counts.keys, kps);
+    expect(r.isComplete, isTrue, reason: r.toString());
+  });
+
+  test('Unit 3 题库缺口盘点（题库尚未建立，仅登记缺口，不阻塞）', () {
     final sources = [
       for (final f in Directory('assets/data/question_bank').listSync())
         if (f is File && f.path.endsWith('.json')) f.readAsStringSync(),
@@ -80,14 +96,14 @@ void main() {
     ) as Map<String, dynamic>;
     final units = doc['units'] as Map<String, dynamic>;
     final kps = [
-      for (final u in ['Unit 2', 'Unit 3'])
+      for (final u in ['Unit 3'])
         for (final k in units[u] as List)
           (k as Map<String, dynamic>)['id'] as String,
     ];
     final r = audit.run(sources, kps);
     // ignore: avoid_print
-    print('Unit 2–3 每知识点题量：${r.counts}\n$r');
-    expect(kps.length, 14);
+    print('Unit 3 每知识点题量：${r.counts}\n$r');
+    expect(kps, isNotEmpty);
     expect(r.counts.keys, kps);
   });
 }
