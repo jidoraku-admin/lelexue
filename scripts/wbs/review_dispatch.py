@@ -1,3 +1,4 @@
+import re
 """列出依赖已全部完成、尚未有人执行的审核/验收行（审核泳道派发用，见决定 0063）。
 
 用法：python3 scripts/wbs/review_dispatch.py <学科键，如 shared>
@@ -32,7 +33,16 @@ def main():
         if not pending_finalize:
             if s.startswith("进行中") or s.startswith("后续") or s.startswith("上线前"):
                 continue
-            if not (s.startswith("已定") or s.startswith("未做") or s.startswith("未开始")):
+            if s.startswith("待审"):
+                # 「待审（<泳道> 完成后当日处理）」：仅当前置泳道的开发行已完成才派发
+                m = re.search(r"（([^（）\s]+?)\s*完成后", s)
+                pre = m.group(1) if m else None
+                if not pre:
+                    continue
+                dev_rows = [v for k, v in rows.items() if v["lane"].strip() == pre and "RV" not in k]
+                if not dev_rows or not all(effective_done(x) for x in dev_rows):
+                    continue
+            elif not (s.startswith("已定") or s.startswith("未做") or s.startswith("未开始")):
                 continue
         if any(k in r["title"] + s for k in ("法务", "待确认", "上线前复核", "试玩")):
             continue
