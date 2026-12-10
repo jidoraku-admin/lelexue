@@ -3,8 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 // CH-03-f：第 1–3 章配图按 S-41-c / asset-production-pipeline 第 4、5 节核对。
-// 配音音频尚未入库（CH-03-e2/e3 标注「配音音频待补」），本测试只核对已有静图，
-// 并在 audio 目录出现后要求每个音频有同名文本稿。
+// 同时核对第 2、3 章配音（assets/voice）；第 1 章配音未入库，仍待补。
 void main() {
   final artDir = Directory('assets/art');
   final svgs = artDir
@@ -74,18 +73,31 @@ void main() {
     }
   });
 
-  test('若已有配音，每条音频有同名文本稿且在 ch1–3 目录', () {
-    final dir = Directory('assets/audio');
-    if (!dir.existsSync()) return;
-    final audio = dir
-        .listSync(recursive: true)
-        .whereType<File>()
-        .where((f) => RegExp(r'\.(mp3|ogg|m4a|wav)$').hasMatch(f.path));
-    for (final a in audio) {
-      final base = a.path.replaceFirst(RegExp(r'\.[a-z0-9]+$'), '');
-      expect(File('$base.txt').existsSync(), isTrue, reason: '${a.path} 缺文本稿');
-      expect(RegExp(r'assets/audio/ch[123]/').hasMatch(a.path), isTrue,
-          reason: a.path);
-    }
-  });
+  // 配音位于 assets/voice/chN/；第 1 章配音尚未入库（CH-03-e1 需求单标「未交付」）。
+  for (final ch in [2, 3]) {
+    test('第 $ch 章配音 8 条，与 SOURCES.md 一一对应且已登记 pubspec', () {
+      final dir = Directory('assets/voice/ch$ch');
+      final mp3 = dir
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.mp3'))
+          .toList();
+      expect(mp3.length, 8);
+      final src = File('${dir.path}/SOURCES.md').readAsStringSync();
+      final listed = RegExp(r'^\| (ch\d-\d{2}) \| \S+ \| ([\d.]+) \| (\d+) \|',
+              multiLine: true)
+          .allMatches(src)
+          .toList();
+      expect(listed.map((m) => m.group(1)).toSet(),
+          {for (var i = 1; i <= 8; i++) 'ch$ch-0$i'});
+      for (final m in listed) {
+        final f = File('${dir.path}/${m.group(1)}.mp3');
+        expect(f.existsSync(), isTrue, reason: f.path);
+        expect(f.lengthSync(), int.parse(m.group(3)!), reason: f.path);
+        expect(double.parse(m.group(2)!), inInclusiveRange(0.5, 10));
+      }
+      expect(File('pubspec.yaml').readAsStringSync(),
+          contains('- assets/voice/ch$ch/'));
+    });
+  }
 }
