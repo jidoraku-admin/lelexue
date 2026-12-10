@@ -53,7 +53,12 @@
 | math-g3-unit01-textbook-notes.md | 第 1 单元教材结构笔记 | 只含结构与原创概括 |
 | math-unit01-proofread-checklist.md | 第 1 单元题目核对清单（2026-11-22，未完成） | 归档时尚未核对 |
 
-## 尚未入库（待后续批次或真人确认）
+## 第 5 批（2026-12-10）
 
-- `textbook-source-policy-2026-11-24.md`：已作废（以决定 0012 为准），是否归档待真人确认，暂不入库。
-- `math-design-v0.1-draft.md`：待核对是否与 `docs/product/` 中的现行版本重复，重复则不入库。
+| 文件 | 原文件 | 说明 |
+|---|---|---|
+| textbook-source-policy-2026-11-24.md | 教材原文存放规则（2026-11-24） | 已作废，以决定 0012 为准；文件头已标明 |
+
+## 未入库
+
+- `math-design-v0.1-draft.md`：与 `docs/product/math-design-v0.1-draft.md` 内容为同一设计（v0.1.1 修订版已在仓库），按规则不重复入库。
