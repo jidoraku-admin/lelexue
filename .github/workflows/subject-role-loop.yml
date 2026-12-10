@@ -5,7 +5,7 @@ name: 科目事件循环
 #   守门的 resume_later 与自派发都带 slot；空转计数按槽（loop-idle-slot-N）。
 # 两种模式：
 #   work   ：PR 合并 → 唤起该科对话，推进一步，开新 PR。
-#   review ：PR 打开或更新 → 总监审核；通过则合并，小问题在分支上修复后再审。
+#   review ：PR 打开或更新 → 自动审核助手在 PR 下留言结论；不合并（合并须由审核泳道结论后按 0032 执行）。
 # 总开关：仓库变量 SHARED_LOOP_ENABLED = "true"，且仓库 Secrets 中有 ANTHROPIC_API_KEY。
 # 科目开关：subjects.json 中该科 enabled = true。
 # 启动开关：该科 issue 带 lanes-approved 标签。
@@ -440,16 +440,16 @@ jobs:
           WBS=$(echo "$CONFLICTS" | grep -E '^docs/planning/wbs-[^/]+\.md$' || true)
           OTHER=$(echo "$CONFLICTS" | grep -v -E '^docs/planning/wbs-[^/]+\.md$' | grep -v '^$' || true)
           if [ -n "$WBS" ] && [ -z "$OTHER" ] && python3 scripts/wbs/rowmerge.py $WBS; then
-            git -c user.name="项目总监" -c user.email="noreply@anthropic.com" commit -q -m "merge main（WBS 按行 ID 合并，scripts/wbs/rowmerge.py）"
+            git -c user.name="自动循环" -c user.email="noreply@anthropic.com" commit -q -m "merge main（WBS 按行 ID 合并，scripts/wbs/rowmerge.py）"
             git push -q origin "HEAD:$REF" && echo "WBS 冲突已按行解决并推送。"
             exit 0
           fi
           git merge --abort 2>/dev/null || true
-          BODY="【项目总监】审核前同步 main 失败，自动合并无法解决以下冲突，请作者处理：$(echo $CONFLICTS | tr ' ' '、')"
+          BODY="【自动循环】审核前同步 main 失败，自动合并无法解决以下冲突，请作者处理：$(echo $CONFLICTS | tr ' ' '、')"
           gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$N/comments" -f body="$BODY" >/dev/null || true
           echo "需人工处理的冲突：$CONFLICTS"
 
-      - name: 审核模式：总监审核本 PR
+      - name: 审核模式：自动审核留言（不合并）
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
         uses: anthropics/claude-code-action@v1
         with:
@@ -457,16 +457,16 @@ jobs:
           allowed_bots: 'claude,github-actions'
           claude_args: --model ${{ env.MODEL }} --allowedTools "Bash(git:*),Bash(gh:*),Bash(jq:*),Bash(grep:*),Bash(sed:*),Bash(awk:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(find:*),Bash(date:*),Bash(python3:*),Bash(flutter:*),Bash(dart:*),Bash(mvn:*),Bash(mysql:*),Read,Edit,Write,Glob,Grep"
           prompt: |
-            你是乐乐学项目的「项目总监」，审核本 PR：#${{ github.event.pull_request.number }}（分支 ${{ needs.resolve.outputs.ref }}，科目 ${{ needs.resolve.outputs.label }}，issue #${{ needs.resolve.outputs.issue }}）。
+            你是乐乐学项目的自动审核助手（不是项目总监，无合并权限），为审核泳道留言本 PR 的检查结论：审核本 PR：#${{ github.event.pull_request.number }}（分支 ${{ needs.resolve.outputs.ref }}，科目 ${{ needs.resolve.outputs.label }}，issue #${{ needs.resolve.outputs.issue }}）。
             这是无人值守运行，不要提问。
 
             1. 读取 CLAUDE.md、docs/ownership.md、本科目的 WBS、docs/decisions/（尤其 0032、0036、0040）以及本 PR 的改动与描述。
             1a. 在 WBS 中找到本 PR 对应的交付行（S-xx），再找到其审核泳道：WBS 中「审核与合并」泳道里，写着「审核 共通-NN 产出（…含本 PR 的交付行…）」的那一行（如 S-43-01 … S-43-12；共通 S-42-a 为持续审核）。按该审核泳道的要求审核；审核泳道的状态与 WBS 一致。找不到对应审核行时，按 S-42-a 的口径审核，并在结论中写明。
             2. 检查：改动只在负责目录内；没有直接推送 main；analyze/test 输出齐全且与 head sha 对应；符合 WBS 的依赖与决定记录。
-            3. 通过：先在本 PR 下留一句结论（写明对应审核泳道 S-43-xx 或 S-42-a、检查过的 head sha 与测试输出结论），再用 REST 合并（PUT repos/{owner}/{repo}/pulls/{n}/merge），并在 #${{ needs.resolve.outputs.issue }} 留一句结论，签名【项目总监｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】。
+            3. 通过：在本 PR 下留一句结论（写明对应审核泳道 S-43-xx 或 S-42-a、检查过的 head sha 与测试输出结论），不合并（本步骤无合并权限），在 PR 下注明「待审核泳道结论后由 0032 流程合并」，并在 #${{ needs.resolve.outputs.issue }} 留一句结论，签名【自动审核｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】。
             3a. 无论通过与否，都必须在本 PR 下留一条结论评论；不得静默退出。
-            3b. 通过合并前，确认本 PR 对应 WBS 行的「状态」列已更新为「已完成（PR #N）」或「进行中（PR #N）」；未更新则在本分支补改并提交后再合并。
-            4. 小问题：直接在本分支上提交修复，然后退出，等待下一次审核。
+            3b. 给出通过结论前，确认本 PR 对应 WBS 行的「状态」列已更新为「已完成（PR #N）」或「进行中（PR #N）」；未更新则在本分支补改并提交后再合并。
+            4. 小问题：在 PR 下留言列出需修复项，然后退出，由作者修复后再审。
             5. 改动较大且不符合：在 PR 下留言说明原因，给 #${{ needs.resolve.outputs.issue }} 加 needs-decision 标签，然后停止。
             6. 大事：由你决定，写入 docs/decisions/ 并在 PR 中说明后继续审核，不阻塞。
             7. 不改阶段标签；不创建新的泳道或定时任务。
