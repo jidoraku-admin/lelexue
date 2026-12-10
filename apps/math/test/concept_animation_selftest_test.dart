@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/unit01/concept_animation.dart';
 import 'package:lelexue_math/unit01/items_loader.dart';
+import 'package:lelexue_math/unit01/judge.dart';
 import 'package:lelexue_math/unit01/unit01_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,7 +17,11 @@ double _luminance(Color c) =>
 
 final _items = parseUnit01Items(
   File('assets/data/math-g3-unit01-items.json').readAsStringSync(),
-).where((i) => i.game == 'match_viewpoint').toList();
+).where((i) => i.game == 'match_viewpoint').fold<List<Unit01Item>>([], (acc, i) {
+  // MA-07-e 起每点 5 题，这里每个知识点只取第一题（k001、k004）。
+  if (!acc.any((e) => e.id == i.id)) acc.add(i);
+  return acc;
+});
 
 Future<void> _pump(WidgetTester tester, {bool reduce = false}) =>
     tester.pumpWidget(MaterialApp(
