@@ -455,7 +455,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           allowed_bots: 'claude,github-actions'
-          claude_args: --model ${{ env.MODEL }} --allowedTools "Bash(git:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh issue comment:*),Bash(gh api repos/*/issues/*/comments:*),Bash(gh api repos/*/pulls/*/files:*),Bash(gh api repos/*/commits/*/check-runs:*),Bash(jq:*),Bash(grep:*),Bash(sed:*),Bash(awk:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(find:*),Bash(date:*),Bash(python3:*),Bash(flutter:*),Bash(dart:*),Bash(mvn:*),Bash(mysql:*),Read,Edit,Write,Glob,Grep"
+          claude_args: --model ${{ env.MODEL }} --allowedTools "Bash(git:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh issue comment:*),Bash(gh issue edit:*),Bash(gh api repos/*/pulls/*/files:*),Bash(gh api repos/*/commits/*/check-runs:*),Bash(jq:*),Bash(grep:*),Bash(sed:*),Bash(awk:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(find:*),Bash(date:*),Bash(python3:*),Bash(flutter:*),Bash(dart:*),Bash(mvn:*),Bash(mysql:*),Read,Edit,Write,Glob,Grep"
           prompt: |
             你是乐乐学项目的自动审核助手（不是项目总监，无合并权限），为审核泳道留言本 PR 的检查结论：审核本 PR：#${{ github.event.pull_request.number }}（分支 ${{ needs.resolve.outputs.ref }}，科目 ${{ needs.resolve.outputs.label }}，issue #${{ needs.resolve.outputs.issue }}）。
             这是无人值守运行，不要提问。
