@@ -313,6 +313,8 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # 有 LOOP_GH_TOKEN（含 Workflows 写权限的细粒度 PAT）时用它，使工作模式能提交 .github/workflows 改动；未设置时为空，沿用 Claude GitHub App 令牌。
+          github_token: ${{ secrets.LOOP_GH_TOKEN }}
           allowed_bots: 'claude,github-actions'
           claude_args: --model ${{ env.MODEL }} --allowedTools "Bash(git:*),Bash(gh:*),Bash(jq:*),Bash(grep:*),Bash(sed:*),Bash(awk:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(find:*),Bash(date:*),Bash(python3:*),Bash(flutter:*),Bash(dart:*),Bash(mvn:*),Bash(mysql:*),Read,Edit,Write,Glob,Grep"
           prompt: |
