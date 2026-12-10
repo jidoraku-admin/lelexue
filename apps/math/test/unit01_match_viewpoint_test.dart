@@ -14,7 +14,8 @@ const _correct = '对啦！你已经会从不同的地方看啦。';
 
 void main() {
   final all = parseUnit01Items(File(_assetPath).readAsStringSync());
-  final viewpoint = all.where((i) => i.game == 'match_viewpoint').toList();
+  // MA-07-e：每点 5 题；本文件按每个知识点的第 1 题（k001、k004）核对流程。
+  final viewpoint = _firstPerKp(all).where((i) => i.game == 'match_viewpoint').toList();
 
   // 每次用新的 key 重建页面，避免沿用上一次作答的状态。
   Future<void> pump(WidgetTester tester, List<Unit01Item> items) =>
@@ -70,4 +71,9 @@ void main() {
     // k001 首次答错，k004 首次答对。
     expect(find.text('本轮答对 1 / 2 题'), findsOneWidget);
   });
+}
+
+List<Unit01Item> _firstPerKp(List<Unit01Item> all) {
+  final seen = <String>{};
+  return [for (final i in all) if (seen.add(i.id)) i];
 }

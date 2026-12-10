@@ -3,102 +3,1356 @@
     "format": "question-model v1（S-13-c，映射见 apps/math/docs/ch01-question-mapping.md）",
     "subject": "math",
     "unit": "第 1 单元 观察物体（人教版三年级上册，国家平台目录核对，2026-11-22）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，explanation 已补预写文本（0016），发布需真人审核记录；视视定稿提示放在 params.hint"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，explanation 已补预写文本（0016），发布需真人审核记录；视视定稿提示放在 params.hint；MA-07-e：每个知识点补到 5 题（决定见 #191，方案 A+B）"
   },
   "items": [
     {
       "id": "math.g3.v1.u01.i001",
       "legacyId": "math.g3.v1.u01.k001",
-      "subject": "math", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["math.g3.v1.u01.k001"],
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k001"
+      ],
       "itemType": "math.match_viewpoint",
       "difficulty": 1,
-      "stem": { "text": "从上面看一个正方体积木，看到的形状是？" },
-      "options": [{ "text": "正方形" }, { "text": "长方形" }, { "text": "圆形" }],
-      "answer": { "kind": "choice", "index": 0 },
-      "params": { "hint": "视视：从上面看，要看正方体的顶面。换一个位置再看看它的顶面是什么样。" },
-      "explanation": { "text": "正方体的六个面都是正方形。从上面看，看到的是顶面，所以是正方形。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "从上面看一个正方体积木，看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "正方形"
+        },
+        {
+          "text": "长方形"
+        },
+        {
+          "text": "圆形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：从上面看，要看正方体的顶面。换一个位置再看看它的顶面是什么样。"
+      },
+      "explanation": {
+        "text": "正方体的六个面都是正方形。从上面看，看到的是顶面，所以是正方形。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "math.g3.v1.u01.i002",
       "legacyId": "math.g3.v1.u01.k002",
-      "subject": "math", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["math.g3.v1.u01.k002"],
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k002"
+      ],
       "itemType": "math.observe_choice",
       "difficulty": 1,
-      "stem": { "text": "3 个相同的小方块从左到右排成一排，从正面看，看到几个方块？" },
-      "options": [{ "text": "3" }, { "text": "1" }, { "text": "2" }],
-      "answer": { "kind": "choice", "index": 0 },
-      "params": { "hint": "视视：从正面看，三个方块并排，每一个都露在前面，一个也没被挡住。数一数，有几个露出来？" },
-      "explanation": { "text": "三个方块从左到右并排，从正面看每一个都露在前面，没有被挡住，所以看到 3 个。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "3 个相同的小方块从左到右排成一排，从正面看，看到几个方块？"
+      },
+      "options": [
+        {
+          "text": "3"
+        },
+        {
+          "text": "1"
+        },
+        {
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：从正面看，三个方块并排，每一个都露在前面，一个也没被挡住。数一数，有几个露出来？"
+      },
+      "explanation": {
+        "text": "三个方块从左到右并排，从正面看每一个都露在前面，没有被挡住，所以看到 3 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "math.g3.v1.u01.i003",
       "legacyId": "math.g3.v1.u01.k003",
-      "subject": "math", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["math.g3.v1.u01.k003"],
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k003"
+      ],
       "itemType": "math.observe_choice",
       "difficulty": 1,
-      "stem": { "text": "从上面看一个圆柱体，看到的形状是？" },
-      "options": [{ "text": "圆" }, { "text": "长方形" }, { "text": "三角形" }],
-      "answer": { "kind": "choice", "index": 0 },
-      "params": { "hint": "视视：圆柱从上面看，看到的是它的顶面。想想顶面的边缘是什么形状。" },
-      "explanation": { "text": "圆柱的顶面是一个圆，从上面看到的就是顶面，所以是圆。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "从上面看一个圆柱体，看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "圆"
+        },
+        {
+          "text": "长方形"
+        },
+        {
+          "text": "三角形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：圆柱从上面看，看到的是它的顶面。想想顶面的边缘是什么形状。"
+      },
+      "explanation": {
+        "text": "圆柱的顶面是一个圆，从上面看到的就是顶面，所以是圆。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "math.g3.v1.u01.i004",
       "legacyId": "math.g3.v1.u01.k004",
-      "subject": "math", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["math.g3.v1.u01.k004"],
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k004"
+      ],
       "itemType": "math.match_viewpoint",
       "difficulty": 1,
-      "stem": { "text": "从上面看一个平放的长方体纸盒，看到的形状是？" },
-      "options": [{ "text": "长方形" }, { "text": "正方形" }, { "text": "圆形" }],
-      "answer": { "kind": "choice", "index": 0 },
-      "params": { "hint": "视视：纸盒平放，从上面看到的是最大的那个面。它的四条边是直的，长和宽不一样。" },
-      "explanation": { "text": "纸盒平放，从上面看到的是最大的那个面，它是长方形，所以选长方形。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "从上面看一个平放的长方体纸盒，看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "长方形"
+        },
+        {
+          "text": "正方形"
+        },
+        {
+          "text": "圆形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：纸盒平放，从上面看到的是最大的那个面。它的四条边是直的，长和宽不一样。"
+      },
+      "explanation": {
+        "text": "纸盒平放，从上面看到的是最大的那个面，它是长方形，所以选长方形。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "math.g3.v1.u01.i005",
       "legacyId": "math.g3.v1.u01.k005",
-      "subject": "math", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["math.g3.v1.u01.k005"],
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k005"
+      ],
       "itemType": "math.observe_choice",
       "difficulty": 1,
-      "stem": { "text": "两个相同的小方块上下叠放成一摞，从上面看，看到几个方块？" },
-      "options": [{ "text": "1" }, { "text": "2" }, { "text": "3" }],
-      "answer": { "kind": "choice", "index": 0 },
-      "params": { "hint": "视视：从上面看，下面那个被上面的挡住了，只能看到最上面一个。再数一次，这次只算露出来的。" },
-      "explanation": { "text": "两个方块上下叠放，从上面看，下面的被上面的挡住，只能看到最上面一个，所以是 1 个。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "两个相同的小方块上下叠放成一摞，从上面看，看到几个方块？"
+      },
+      "options": [
+        {
+          "text": "1"
+        },
+        {
+          "text": "2"
+        },
+        {
+          "text": "3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：从上面看，下面那个被上面的挡住了，只能看到最上面一个。再数一次，这次只算露出来的。"
+      },
+      "explanation": {
+        "text": "两个方块上下叠放，从上面看，下面的被上面的挡住，只能看到最上面一个，所以是 1 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     },
     {
       "id": "math.g3.v1.u01.i006",
       "legacyId": "math.g3.v1.u01.k006",
-      "subject": "math", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
-      "knowledgePoints": ["math.g3.v1.u01.k006"],
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k006"
+      ],
       "itemType": "math.observe_choice",
       "difficulty": 1,
-      "stem": { "text": "正方体的每个面都是什么形状？" },
-      "options": [{ "text": "正方形" }, { "text": "长方形" }, { "text": "圆形" }],
-      "answer": { "kind": "choice", "index": 0 },
-      "params": { "hint": "视视：这一题问的是「面」，不是从某一个位置看到的样子。正方体的六个面大小一样，都是同一种图形。" },
-      "explanation": { "text": "正方体有六个面，大小一样，每个面都是正方形。" },
-      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）", "generator": "manual" },
+      "stem": {
+        "text": "正方体的每个面都是什么形状？"
+      },
+      "options": [
+        {
+          "text": "正方形"
+        },
+        {
+          "text": "长方形"
+        },
+        {
+          "text": "圆形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：这一题问的是「面」，不是从某一个位置看到的样子。正方体的六个面大小一样，都是同一种图形。"
+      },
+      "explanation": {
+        "text": "正方体有六个面，大小一样，每个面都是正方形。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i007",
+      "legacyId": "math.g3.v1.u01.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k001"
+      ],
+      "itemType": "math.match_viewpoint",
+      "difficulty": 1,
+      "stem": {
+        "text": "从前面看一个正方体魔方，看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "正方形"
+        },
+        {
+          "text": "圆形"
+        },
+        {
+          "text": "三角形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：从不同方向看正方体，看到的是对应的那个面。想一想这个面是什么形状。"
+      },
+      "explanation": {
+        "text": "正方体的每个面都是正方形，从前面看到的是正面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i008",
+      "legacyId": "math.g3.v1.u01.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k001"
+      ],
+      "itemType": "math.match_viewpoint",
+      "difficulty": 1,
+      "stem": {
+        "text": "从左面看一个正方体积木，看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "正方形"
+        },
+        {
+          "text": "长方形"
+        },
+        {
+          "text": "圆形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：从不同方向看正方体，看到的是对应的那个面。想一想这个面是什么形状。"
+      },
+      "explanation": {
+        "text": "正方体的每个面都是正方形，从左面看到的是左侧面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i009",
+      "legacyId": "math.g3.v1.u01.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k001"
+      ],
+      "itemType": "math.match_viewpoint",
+      "difficulty": 1,
+      "stem": {
+        "text": "从右面看一个正方体骰子，看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "正方形"
+        },
+        {
+          "text": "三角形"
+        },
+        {
+          "text": "长方形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：从不同方向看正方体，看到的是对应的那个面。想一想这个面是什么形状。"
+      },
+      "explanation": {
+        "text": "正方体的每个面都是正方形，从右面看到的是右侧面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i010",
+      "legacyId": "math.g3.v1.u01.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k001"
+      ],
+      "itemType": "math.match_viewpoint",
+      "difficulty": 1,
+      "stem": {
+        "text": "从下面看一个正方体盒子（盒底朝下放），看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "正方形"
+        },
+        {
+          "text": "圆形"
+        },
+        {
+          "text": "长方形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：从不同方向看正方体，看到的是对应的那个面。想一想这个面是什么形状。"
+      },
+      "explanation": {
+        "text": "正方体的底面也是正方形，所以从下面看到正方形。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i011",
+      "legacyId": "math.g3.v1.u01.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "4 个相同的小方块从左到右排成一排，从正面看，看到几个方块？"
+      },
+      "options": [
+        {
+          "text": "4"
+        },
+        {
+          "text": "1"
+        },
+        {
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：并排的方块，从正面看每个都露在前面。数一数有几个。"
+      },
+      "explanation": {
+        "text": "四个方块并排，从正面看每一个都露在前面，没有被挡住，所以看到 4 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i012",
+      "legacyId": "math.g3.v1.u01.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "2 个相同的小方块从左到右排成一排，从正面看，看到几个方块？"
+      },
+      "options": [
+        {
+          "text": "2"
+        },
+        {
+          "text": "1"
+        },
+        {
+          "text": "3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：并排的方块，从正面看每个都露在前面。数一数有几个。"
+      },
+      "explanation": {
+        "text": "两个方块并排，从正面看都露在前面，所以看到 2 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i013",
+      "legacyId": "math.g3.v1.u01.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "5 个相同的小方块从左到右排成一排，从正面看，看到几个方块？"
+      },
+      "options": [
+        {
+          "text": "5"
+        },
+        {
+          "text": "1"
+        },
+        {
+          "text": "3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：并排的方块，从正面看每个都露在前面。数一数有几个。"
+      },
+      "explanation": {
+        "text": "五个方块并排，从正面看都露在前面，所以看到 5 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i014",
+      "legacyId": "math.g3.v1.u01.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "3 个相同的小方块从左到右排成一排，从后面看，看到几个方块？"
+      },
+      "options": [
+        {
+          "text": "3"
+        },
+        {
+          "text": "1"
+        },
+        {
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：并排的方块，从正面看每个都露在前面。数一数有几个。"
+      },
+      "explanation": {
+        "text": "从后面看，三个方块也是并排的，每一个都露出来，所以看到 3 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i015",
+      "legacyId": "math.g3.v1.u01.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "从上面看一个杯口朝上的圆柱形水杯，看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "圆"
+        },
+        {
+          "text": "长方形"
+        },
+        {
+          "text": "三角形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想一想圆柱体被看的那个面是什么形状。"
+      },
+      "explanation": {
+        "text": "圆柱的上面是圆形，从上面看到的就是圆。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i016",
+      "legacyId": "math.g3.v1.u01.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "从上面看一个立着的圆柱形罐头，看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "圆"
+        },
+        {
+          "text": "正方形"
+        },
+        {
+          "text": "三角形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想一想圆柱体被看的那个面是什么形状。"
+      },
+      "explanation": {
+        "text": "罐头是圆柱体，从上面看到顶面，顶面是圆。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i017",
+      "legacyId": "math.g3.v1.u01.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "从下面看一个立着的圆柱形蜡烛，看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "圆"
+        },
+        {
+          "text": "长方形"
+        },
+        {
+          "text": "正方形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想一想圆柱体被看的那个面是什么形状。"
+      },
+      "explanation": {
+        "text": "圆柱的下面也是圆形，从下面看到的是圆。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i018",
+      "legacyId": "math.g3.v1.u01.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "从上面看一个立着的圆柱形鼓，看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "圆"
+        },
+        {
+          "text": "三角形"
+        },
+        {
+          "text": "长方形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想一想圆柱体被看的那个面是什么形状。"
+      },
+      "explanation": {
+        "text": "鼓是圆柱体，从上面看到鼓面，鼓面是圆。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i019",
+      "legacyId": "math.g3.v1.u01.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k004"
+      ],
+      "itemType": "math.match_viewpoint",
+      "difficulty": 1,
+      "stem": {
+        "text": "从上面看一个平放的长方体牙膏盒，看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "长方形"
+        },
+        {
+          "text": "正方形"
+        },
+        {
+          "text": "圆形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：长方体平放，从上面看到的是顶面。想一想顶面的形状。"
+      },
+      "explanation": {
+        "text": "长方体平放时，上面是长方形，从上面看到长方形。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i020",
+      "legacyId": "math.g3.v1.u01.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k004"
+      ],
+      "itemType": "math.match_viewpoint",
+      "difficulty": 1,
+      "stem": {
+        "text": "从上面看一块平放的长方体砖头，看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "长方形"
+        },
+        {
+          "text": "圆形"
+        },
+        {
+          "text": "三角形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：长方体平放，从上面看到的是顶面。想一想顶面的形状。"
+      },
+      "explanation": {
+        "text": "砖头是长方体，平放时上面是长方形。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i021",
+      "legacyId": "math.g3.v1.u01.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k004"
+      ],
+      "itemType": "math.match_viewpoint",
+      "difficulty": 1,
+      "stem": {
+        "text": "从上面看一个平放的长方体鞋盒，看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "长方形"
+        },
+        {
+          "text": "正方形"
+        },
+        {
+          "text": "圆形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：长方体平放，从上面看到的是顶面。想一想顶面的形状。"
+      },
+      "explanation": {
+        "text": "鞋盒是长方体，平放时上面是长方形。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i022",
+      "legacyId": "math.g3.v1.u01.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k004"
+      ],
+      "itemType": "math.match_viewpoint",
+      "difficulty": 1,
+      "stem": {
+        "text": "从上面看一本平放的厚词典（长方体），看到的形状是？"
+      },
+      "options": [
+        {
+          "text": "长方形"
+        },
+        {
+          "text": "圆形"
+        },
+        {
+          "text": "三角形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：长方体平放，从上面看到的是顶面。想一想顶面的形状。"
+      },
+      "explanation": {
+        "text": "词典封面是长方形，平放时从上面看到的就是封面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i023",
+      "legacyId": "math.g3.v1.u01.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "三个相同的小方块上下叠放成一摞，从上面看，看到几个方块？"
+      },
+      "options": [
+        {
+          "text": "1"
+        },
+        {
+          "text": "3"
+        },
+        {
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：叠放的方块会互相挡住。想一想从这个方向能看到几个。"
+      },
+      "explanation": {
+        "text": "三个方块叠成一摞，从上面只能看到最上面一个，下面的被挡住了，所以看到 1 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i024",
+      "legacyId": "math.g3.v1.u01.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "四个相同的小方块上下叠放成一摞，从上面看，看到几个方块？"
+      },
+      "options": [
+        {
+          "text": "1"
+        },
+        {
+          "text": "4"
+        },
+        {
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：叠放的方块会互相挡住。想一想从这个方向能看到几个。"
+      },
+      "explanation": {
+        "text": "四个方块叠成一摞，从上面只能看到最上面一个，所以看到 1 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i025",
+      "legacyId": "math.g3.v1.u01.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "两个相同的小方块上下叠放成一摞，从正面看，看到几个方块？"
+      },
+      "options": [
+        {
+          "text": "2"
+        },
+        {
+          "text": "1"
+        },
+        {
+          "text": "3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：叠放的方块会互相挡住。想一想从这个方向能看到几个。"
+      },
+      "explanation": {
+        "text": "从正面看，上下两个方块都露在前面，所以看到 2 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i026",
+      "legacyId": "math.g3.v1.u01.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "五个相同的小方块上下叠放成一摞，从上面看，看到几个方块？"
+      },
+      "options": [
+        {
+          "text": "1"
+        },
+        {
+          "text": "5"
+        },
+        {
+          "text": "3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：叠放的方块会互相挡住。想一想从这个方向能看到几个。"
+      },
+      "explanation": {
+        "text": "五个方块叠成一摞，从上面只能看到最上面一个，所以看到 1 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i027",
+      "legacyId": "math.g3.v1.u01.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "正方体一共有几个面？"
+      },
+      "options": [
+        {
+          "text": "6"
+        },
+        {
+          "text": "4"
+        },
+        {
+          "text": "8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：数一数、看一看正方体的面，想想它们的形状和大小。"
+      },
+      "explanation": {
+        "text": "正方体有 6 个面：上、下、前、后、左、右。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i028",
+      "legacyId": "math.g3.v1.u01.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "正方体的 6 个面，大小怎么样？"
+      },
+      "options": [
+        {
+          "text": "都一样大"
+        },
+        {
+          "text": "都不一样大"
+        },
+        {
+          "text": "只有两个一样大"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：数一数、看一看正方体的面，想想它们的形状和大小。"
+      },
+      "explanation": {
+        "text": "正方体的 6 个面都是同样大小的正方形。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i029",
+      "legacyId": "math.g3.v1.u01.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "骰子是正方体，骰子上每个面的形状是？"
+      },
+      "options": [
+        {
+          "text": "正方形"
+        },
+        {
+          "text": "长方形"
+        },
+        {
+          "text": "圆形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：数一数、看一看正方体的面，想想它们的形状和大小。"
+      },
+      "explanation": {
+        "text": "骰子是正方体，每个面都是正方形。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u01.i030",
+      "legacyId": "math.g3.v1.u01.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u01",
+      "knowledgePoints": [
+        "math.g3.v1.u01.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "正方体中，相对的两个面大小怎么样？"
+      },
+      "options": [
+        {
+          "text": "一样大"
+        },
+        {
+          "text": "不一样大"
+        },
+        {
+          "text": "不能确定"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：数一数、看一看正方体的面，想想它们的形状和大小。"
+      },
+      "explanation": {
+        "text": "正方体的 6 个面大小都相同，相对的两个面当然也一样大。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 1 单元 观察物体（概括，不入库原文）",
+        "generator": "manual"
+      },
       "version": 1,
       "status": "draft"
     }

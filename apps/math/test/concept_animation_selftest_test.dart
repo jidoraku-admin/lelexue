@@ -16,7 +16,7 @@ double _luminance(Color c) =>
 
 final _items = parseUnit01Items(
   File('assets/data/math-g3-unit01-items.json').readAsStringSync(),
-).where((i) => i.game == 'match_viewpoint').toList();
+).take(6).where((i) => i.game == 'match_viewpoint').toList(); // MA-07-e：每点 5 题，取每点第 1 题
 
 Future<void> _pump(WidgetTester tester, {bool reduce = false}) =>
     tester.pumpWidget(MaterialApp(

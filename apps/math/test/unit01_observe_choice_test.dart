@@ -14,7 +14,8 @@ const _correct = '对啦！你已经会从不同的地方看啦。';
 
 void main() {
   final all = parseUnit01Items(File(_assetPath).readAsStringSync());
-  final observe = all.where((i) => i.game == 'observe_choice').toList();
+  // MA-07-e：每点 5 题；本文件按每个知识点的第 1 题核对流程。
+  final observe = _firstPerKp(all).where((i) => i.game == 'observe_choice').toList();
 
   Future<void> pump(WidgetTester tester, List<Unit01Item> items) =>
       tester.pumpWidget(
@@ -77,4 +78,9 @@ void main() {
     }
     expect(find.text('本轮答对 3 / 4 题'), findsOneWidget);
   });
+}
+
+List<Unit01Item> _firstPerKp(List<Unit01Item> all) {
+  final seen = <String>{};
+  return [for (final i in all) if (seen.add(i.id)) i];
 }

@@ -8,7 +8,7 @@ import '../mastery/mastery_tracker.dart';
 
 /// 占位配置：待后台配置接管，代码中不作为定稿数值。
 class XpConfig {
-  const XpConfig({this.xpPerMastery = 10, this.xpPerLevel = 50});
+  const XpConfig({this.xpPerMastery = 10, this.xpPerLevel = 30});
 
   /// 每个新达到的掌握（知识点 × 级别）给予的经验。
   final int xpPerMastery;
