@@ -52,6 +52,7 @@ jobs:
       issue: ${{ steps.pick.outputs.issue }}
       ref: ${{ steps.pick.outputs.ref }}
       slots: ${{ steps.pick.outputs.slots }}
+      slot_count: ${{ steps.pick.outputs.slot_count }}
       track: ${{ steps.pick.outputs.track }}
     steps:
       - name: 检出 main（读取登记表）
@@ -109,9 +110,14 @@ jobs:
             echo "track=$(echo "$ROW" | jq -r '.track // "dev"')"
             # 并行槽：工作模式默认两槽；自派发与守门续跑只跑本槽（INPUT_SLOT）；审核与其他模式只跑一槽
             PAR=$(echo "$ROW" | jq -r '.parallel // false')
-            if [ "$MODE" = "work" ] && [ -n "${INPUT_SLOT:-}" ]; then echo 'slots=["'"$INPUT_SLOT"'"]'
-            elif [ "$MODE" = "work" ] && [ "$PAR" = "true" ]; then echo 'slots=["1","2"]'
-            else echo 'slots=["1"]'; fi
+            if [ "$MODE" = "work" ] && [ -n "${INPUT_SLOT:-}" ]; then
+              echo 'slots=["'"$INPUT_SLOT"'"]'
+              echo "slot_count=$(echo "$ROW" | jq -r '.slots // 2')"
+            elif [ "$MODE" = "work" ] && [ "$PAR" = "true" ]; then
+              N=$(echo "$ROW" | jq -r '.slots // 2')
+              echo "slots=$(jq -cn --argjson n "$N" '[range(1; $n + 1) | tostring]')"
+              echo "slot_count=$N"
+            else echo 'slots=["1"]'; echo "slot_count=1"; fi
           } >> "$GITHUB_OUTPUT"
 
   loop:
@@ -324,7 +330,7 @@ jobs:
             这是无人值守运行，不要提问；大事由你决定并记录。
             ${{ steps.revdisp.outputs.count != '0' && format('【审核/验收派发｜决定 0063】以下审核、验收或定稿行依赖已全部完成，由审核泳道执行：{0}。逐行按 WBS 行的描述核对（审核给结论；验收按功能核对，决定 0053）；标注「未定稿」的行由审核泳道完成设计定稿，写入对应 docs 设计文件并开 PR。结论写到对应 issue 或 PR，并把该行「状态」列回写为「已完成」（如有 PR 则「已完成（PR #N）」）；如需文档改动，以 jidoraku-admin 身份开 PR（分支 feat/{1}-<行号>）。不改负责人、泳道与审核口径。法务与待确认事项不在本派发范围内。', steps.revdisp.outputs.list, needs.resolve.outputs.subject) || '' }}
             ${{ steps.dirty.outputs.count != '0' && format('【快速通道｜优先】本科有与 main 冲突（dirty）或 Flutter 检查失败（unstable）的 PR：{0}。本轮先解决，不领取新的开发行。对每个 PR：git fetch origin；git checkout 该 PR 的分支（不新开分支）；若 dirty 则 git merge origin/main 并解决冲突，冲突解决须保持该 PR 原有改动的意图；若 unstable 则按 PR 评论中的 Flutter 检查输出修复 analyze/test（例如 analyze 信息项，在本科目负责目录内修正或按 CI 口径配置 analysis_options）；只改本科目负责目录，以及该 PR 对应的 WBS 行「状态」列；提交并推送回原分支（禁止推送 main）；推送后在 #{1} 留一句结论（签名格式同上）。冲突无法安全解决（涉及他科文件或需要产品决定）时，给 #{1} 加 needs-decision 并附冲突文件列表后停止。', steps.dirty.outputs.list, needs.resolve.outputs.issue) || '' }}
-            并行槽：你是本科目的第 ${{ matrix.slot }} 槽（同科目共 2 槽并行，各槽互不交叉）。
+            并行槽：你是本科目的第 ${{ matrix.slot }} 槽（同科目共 ${{ needs.resolve.outputs.slot_count || 2 }} 槽并行，各槽互不交叉）。
             已核实可认领泳道（由脚本依据 WBS 状态、PR 实际合并情况与依赖计算，这是认领的唯一依据，不要再凭 prose 判断阻塞）：
             ${{ steps.claim.outputs.list }}
             你只能从上表「可认领」中认领，按行号顺序排列，已有仍在进行的 issue（open 且 72 小时内有更新）的泳道视为已被认领；已合并 PR 不代表该行完成（进行中行仍可认领）、跳过；已关闭或超过 72 小时无更新的旧 issue 不占位，可以认领；你只认领排在第 ${{ matrix.slot }} 位的那一条。上表阻塞行一律不认领。若该槽位没有可认领的泳道，按第 2 条的规则留言说明后退出。

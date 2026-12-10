@@ -1,5 +1,5 @@
 {
-  "说明": "各科进入事件循环的登记表。enabled 为 false 的科目，循环完全跳过。开通一个科目 = 把它的 enabled 改为 true，经 PR 合并。科目 issue 带 lanes-approved 标签后才开工（启动开关）。branch_prefix 决定哪些分支归这个科目。",
+  "说明": "slots 为工作模式并行槽数（缺省：parallel 为 true 取 2，否则 1）。各科进入事件循环的登记表。enabled 为 false 的科目，循环完全跳过。开通一个科目 = 把它的 enabled 改为 true，经 PR 合并。科目 issue 带 lanes-approved 标签后才开工（启动开关）。branch_prefix 决定哪些分支归这个科目。",
   "subjects": [
     {
       "key": "shared",
@@ -23,7 +23,8 @@
       "issue": 2,
       "branch_prefix": "feat/english-",
       "enabled": true,
-      "parallel": true
+      "parallel": true,
+      "slots": 2
     },
     {
       "key": "math",
