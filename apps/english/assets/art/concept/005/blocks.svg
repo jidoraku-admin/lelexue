@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220"><title>句型积木：固定块 + 名牌空位（文字由播放器叠加）</title>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="50" width="260" height="120" rx="20" fill="#f4a65a"/><rect x="320" y="50" width="300" height="120" rx="20" fill="#fff6dc" stroke-dasharray="14 10"/>
+<path d="M280 90 h20 v40 h-20" fill="#f4a65a"/></g>
+</svg>
