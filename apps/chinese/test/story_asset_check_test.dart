@@ -75,8 +75,8 @@ void main() {
   });
 
   // 配音入库在 assets/voice/chN/（CH-03-e2/e3 实际路径），每章 SOURCES.md 登记。
-  // 第 1 章配音（CN-U1-V-001…009）尚未入库，见 WBS CH-03-f 状态；入库后把 ch1 加入下表。
-  final voiceChapters = {'ch2': 8, 'ch3': 8};
+  // 第 1 章配音（CN-U1-V-001…009）已入库（CH-03-f）。
+  final voiceChapters = {'ch1': 9, 'ch2': 8, 'ch3': 8};
 
   test('已入库配音：每章 mp3 数量、命名、大小与 SOURCES.md 登记一致', () {
     voiceChapters.forEach((ch, n) {
