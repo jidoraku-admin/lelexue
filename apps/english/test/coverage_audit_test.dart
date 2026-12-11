@@ -90,4 +90,17 @@ void main() {
       'Zebras eat purple clocks.',
     ]);
   });
+
+  test('Unit 1 每个句型都有听选题朗读（听力映射）', () {
+    final json = jsonDecode(
+      File('assets/data/unit1.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final sentences = (json['sentences'] as List).cast<String>();
+    final bank = File('assets/data/question_bank/unit1_listen_choose.json')
+        .readAsStringSync();
+    expect(audit.uncoveredListeningSentences(sentences, [bank]), isEmpty);
+    expect(audit.uncoveredListeningSentences(['How are you?'], [bank]), [
+      'How are you?',
+    ]);
+  });
 }
