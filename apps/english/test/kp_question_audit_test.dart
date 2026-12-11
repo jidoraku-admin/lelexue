@@ -22,12 +22,13 @@ void main() {
   const audit = KpQuestionAudit();
 
   test('达到 20 题的知识点通过，不足的列出差额，0 题也列出', () {
-    final r = audit.run(
-      [
-        bank({'k1': 20, 'k2': 19}),
-      ],
-      ['k1', 'k2', 'k3'],
-    );
+    final r = audit.run([
+      bank({'k1': 20, 'k2': 19}),
+    ], [
+      'k1',
+      'k2',
+      'k3',
+    ]);
     expect(r.counts, {'k1': 20, 'k2': 19, 'k3': 0});
     expect(r.shortfalls, {'k2': 1, 'k3': 20});
     expect(r.isComplete, isFalse);
@@ -58,9 +59,9 @@ void main() {
       for (final f in Directory('assets/data/question_bank').listSync())
         if (f is File && f.path.contains('unit1_')) f.readAsStringSync(),
     ];
-    final tsv = File('../../docs/data/english-g3a-u1-entry/knowledge_point.tsv')
-        .readAsLinesSync()
-        .skip(1);
+    final tsv = File(
+      '../../docs/data/english-g3a-u1-entry/knowledge_point.tsv',
+    ).readAsLinesSync().skip(1);
     final kps = [for (final l in tsv) l.split('\t').first];
     final r = audit.run(sources, kps);
     // ignore: avoid_print
@@ -85,25 +86,21 @@ void main() {
     expect(r.isComplete, isTrue, reason: r.toString());
   });
 
-  test('Unit 3 题库缺口盘点（题库尚未建立，仅登记缺口，不阻塞）', () {
+  test('Unit 3 题库：每个知识点不少于 20 题（EN-T-017）', () {
     final sources = [
       for (final f in Directory('assets/data/question_bank').listSync())
-        if (f is File && f.path.endsWith('.json')) f.readAsStringSync(),
+        if (f is File && f.path.contains('unit3_')) f.readAsStringSync(),
     ];
-    final doc = jsonDecode(
-      File('../../docs/data/english-g3a-knowledge-points.json')
-          .readAsStringSync(),
-    ) as Map<String, dynamic>;
-    final units = doc['units'] as Map<String, dynamic>;
+    final unit = jsonDecode(File('assets/data/unit3.json').readAsStringSync())
+        as Map<String, dynamic>;
     final kps = [
-      for (final u in ['Unit 3'])
-        for (final k in units[u] as List)
-          (k as Map<String, dynamic>)['id'] as String,
+      for (final k in unit['knowledgePoints'] as List)
+        (k as Map<String, dynamic>)['id'] as String,
     ];
     final r = audit.run(sources, kps);
     // ignore: avoid_print
     print('Unit 3 每知识点题量：${r.counts}\n$r');
-    expect(kps, isNotEmpty);
     expect(r.counts.keys, kps);
+    expect(r.isComplete, isTrue, reason: r.toString());
   });
 }

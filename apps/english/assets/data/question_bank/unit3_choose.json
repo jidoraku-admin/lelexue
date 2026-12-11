@@ -1,0 +1,5327 @@
+{
+  "unit": "u03",
+  "itemType": "choose",
+  "validation": "not_checked: Unit 3 原文未入库，原文核对完成前保持 not_checked",
+  "questions": [
+    {
+      "id": "english.g3.v1.u03.ch001",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "看到一个球（ball），问它是什么，应该说："
+      },
+      "options": [
+        {
+          "text": "It's a ball."
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch002",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“What's this?” 的意思是："
+      },
+      "options": [
+        {
+          "text": "这是什么？"
+        },
+        {
+          "text": "我可以一起玩吗？"
+        },
+        {
+          "text": "这是一个球。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch003",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你指着桌上的球，想知道这是什么，应该问："
+      },
+      "options": [
+        {
+          "text": "Look! I have a ball!"
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's so nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch004",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "下面哪句是在问“这是什么”？"
+      },
+      "options": [
+        {
+          "text": "It's a ball."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Can I play with it?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch005",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "别人问 “What's this?”，桌上是一个球，应该回答："
+      },
+      "options": [
+        {
+          "text": "It's a ball."
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch006",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“It's a ball.” 的意思是："
+      },
+      "options": [
+        {
+          "text": "这是什么？"
+        },
+        {
+          "text": "这是一个球。"
+        },
+        {
+          "text": "我找不到球。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch007",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想说“这是一个球”，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a ball."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch008",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "小老鼠指着球问 “What's this?”，小牛应该回答："
+      },
+      "options": [
+        {
+          "text": "It's a ball."
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "It's so nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch009",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "想玩同学的球，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "Can I play with your toy ball?"
+        },
+        {
+          "text": "Look! I have a ball!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch010",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Can I play with your toy ball?” 的意思是："
+      },
+      "options": [
+        {
+          "text": "这是一个球。"
+        },
+        {
+          "text": "看！我有一个球！"
+        },
+        {
+          "text": "我可以玩你的玩具球吗？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch011",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想和同学一起玩他的球，先要礼貌地问，应该说："
+      },
+      "options": [
+        {
+          "text": "Can I play with your toy ball?"
+        },
+        {
+          "text": "It's a ball."
+        },
+        {
+          "text": "It's so nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch012",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学问你 “Can I play with your toy ball?”，他是在："
+      },
+      "options": [
+        {
+          "text": "问这是什么"
+        },
+        {
+          "text": "请求一起玩"
+        },
+        {
+          "text": "说谢谢"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch013",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学问 “Can I play with your toy ball?”，你同意并递给他，应该说："
+      },
+      "options": [
+        {
+          "text": "It's a ball."
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch014",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学借球时你说 “Sure, here you are.”，意思是："
+      },
+      "options": [
+        {
+          "text": "这是什么？"
+        },
+        {
+          "text": "我找不到了。"
+        },
+        {
+          "text": "当然，给你。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch015",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你把球递给同学时，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "Can I play with your toy ball?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch016",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你愿意让同学玩你的球，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch017",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "给同学看你的球，应该说："
+      },
+      "options": [
+        {
+          "text": "Look! I have a ball!"
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch018",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Look! I have a ball!” 的意思是："
+      },
+      "options": [
+        {
+          "text": "看！我有一个球！"
+        },
+        {
+          "text": "这是一个球。"
+        },
+        {
+          "text": "我可以玩你的球吗？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch019",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学的球很好看，你想夸它，应该说："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch020",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学说 “Look! I have a ball!”，你想夸它，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "It's a ball."
+        },
+        {
+          "text": "It's so nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch021",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想把球作为礼物送给朋友，应该说："
+      },
+      "options": [
+        {
+          "text": "Let's share the ball."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a gift for you."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch022",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "朋友递给你球，说 “It's a gift for you.”，意思是："
+      },
+      "options": [
+        {
+          "text": "这是什么？"
+        },
+        {
+          "text": "我们一起分享吧。"
+        },
+        {
+          "text": "这是给你的礼物。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch023",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想和同学分享你的球，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a gift for you."
+        },
+        {
+          "text": "Let's share the ball."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch024",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Let's share the ball.” 的意思是："
+      },
+      "options": [
+        {
+          "text": "我们分享这个球吧。"
+        },
+        {
+          "text": "这是给你的球。"
+        },
+        {
+          "text": "我找不到球。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch025",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "今天是朋友的生日，你送他一个球并祝福他，应该说："
+      },
+      "options": [
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch026",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学收到球作为生日礼物，你对他说 “Happy birthday!”，意思是："
+      },
+      "options": [
+        {
+          "text": "生日快乐！"
+        },
+        {
+          "text": "再见！"
+        },
+        {
+          "text": "谢谢你！"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch027",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学过生日，你把球递给他，一边递一边祝福，应该说："
+      },
+      "options": [
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "It's a ball."
+        },
+        {
+          "text": "It's so nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch028",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "生日那天，同学送你球，说 “Happy birthday!”，你应该回答："
+      },
+      "options": [
+        {
+          "text": "Thank you!"
+        },
+        {
+          "text": "Sorry."
+        },
+        {
+          "text": "Goodbye."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch029",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "看到一个玩偶（doll），问它是什么，应该说："
+      },
+      "options": [
+        {
+          "text": "It's a doll."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch030",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“What's this?” 的意思是："
+      },
+      "options": [
+        {
+          "text": "我可以一起玩吗？"
+        },
+        {
+          "text": "这是什么？"
+        },
+        {
+          "text": "这是一个玩偶。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch031",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你指着桌上的玩偶，想知道这是什么，应该问："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Look! I have a doll!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch032",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "下面哪句是在问“这是什么”？"
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a doll."
+        },
+        {
+          "text": "Can I play with it?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch033",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "别人问 “What's this?”，桌上是一个玩偶，应该回答："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a doll."
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch034",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“It's a doll.” 的意思是："
+      },
+      "options": [
+        {
+          "text": "这是什么？"
+        },
+        {
+          "text": "这是一个玩偶。"
+        },
+        {
+          "text": "我找不到玩偶。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch035",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想说“这是一个玩偶”，应该说："
+      },
+      "options": [
+        {
+          "text": "It's a doll."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch036",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "小老鼠指着玩偶问 “What's this?”，小牛应该回答："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "It's a doll."
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch037",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "想玩同学的玩偶，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "Look! I have a doll!"
+        },
+        {
+          "text": "Can I play with your toy doll?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch038",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Can I play with your toy doll?” 的意思是："
+      },
+      "options": [
+        {
+          "text": "我可以玩你的玩具玩偶吗？"
+        },
+        {
+          "text": "这是一个玩偶。"
+        },
+        {
+          "text": "看！我有一个玩偶！"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch039",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想和同学一起玩他的玩偶，先要礼貌地问，应该说："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "It's a doll."
+        },
+        {
+          "text": "Can I play with your toy doll?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch040",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学问你 “Can I play with your toy doll?”，他是在："
+      },
+      "options": [
+        {
+          "text": "说谢谢"
+        },
+        {
+          "text": "问这是什么"
+        },
+        {
+          "text": "请求一起玩"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch041",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学问 “Can I play with your toy doll?”，你同意并递给他，应该说："
+      },
+      "options": [
+        {
+          "text": "It's a doll."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch042",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学借玩偶时你说 “Sure, here you are.”，意思是："
+      },
+      "options": [
+        {
+          "text": "当然，给你。"
+        },
+        {
+          "text": "我找不到了。"
+        },
+        {
+          "text": "这是什么？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch043",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你把玩偶递给同学时，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "Can I play with your toy doll?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch044",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你愿意让同学玩你的玩偶，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch045",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "给同学看你的玩偶，应该说："
+      },
+      "options": [
+        {
+          "text": "Look! I have a doll!"
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch046",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Look! I have a doll!” 的意思是："
+      },
+      "options": [
+        {
+          "text": "看！我有一个玩偶！"
+        },
+        {
+          "text": "这是一个玩偶。"
+        },
+        {
+          "text": "我可以玩你的玩偶吗？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch047",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学的玩偶很好看，你想夸它，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch048",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学说 “Look! I have a doll!”，你想夸它，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "It's a doll."
+        },
+        {
+          "text": "It's so nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch049",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想把玩偶作为礼物送给朋友，应该说："
+      },
+      "options": [
+        {
+          "text": "Let's share the doll."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a gift for you."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch050",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "朋友递给你玩偶，说 “It's a gift for you.”，意思是："
+      },
+      "options": [
+        {
+          "text": "我们一起分享吧。"
+        },
+        {
+          "text": "这是什么？"
+        },
+        {
+          "text": "这是给你的礼物。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch051",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想和同学分享你的玩偶，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a gift for you."
+        },
+        {
+          "text": "Let's share the doll."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch052",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Let's share the doll.” 的意思是："
+      },
+      "options": [
+        {
+          "text": "我们分享这个玩偶吧。"
+        },
+        {
+          "text": "我找不到玩偶。"
+        },
+        {
+          "text": "这是给你的玩偶。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch053",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "今天是朋友的生日，你送他一个玩偶并祝福他，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch054",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学收到玩偶作为生日礼物，你对他说 “Happy birthday!”，意思是："
+      },
+      "options": [
+        {
+          "text": "生日快乐！"
+        },
+        {
+          "text": "再见！"
+        },
+        {
+          "text": "谢谢你！"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch055",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学过生日，你把玩偶递给他，一边递一边祝福，应该说："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "It's a doll."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch056",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "生日那天，同学送你玩偶，说 “Happy birthday!”，你应该回答："
+      },
+      "options": [
+        {
+          "text": "Thank you!"
+        },
+        {
+          "text": "Goodbye."
+        },
+        {
+          "text": "Sorry."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch057",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "看到一个风筝（kite），问它是什么，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "It's a kite."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch058",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“What's this?” 的意思是："
+      },
+      "options": [
+        {
+          "text": "这是一个风筝。"
+        },
+        {
+          "text": "这是什么？"
+        },
+        {
+          "text": "我可以一起玩吗？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch059",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你指着桌上的风筝，想知道这是什么，应该问："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Look! I have a kite!"
+        },
+        {
+          "text": "It's so nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch060",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "下面哪句是在问“这是什么”？"
+      },
+      "options": [
+        {
+          "text": "Can I play with it?"
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a kite."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch061",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "别人问 “What's this?”，桌上是一个风筝，应该回答："
+      },
+      "options": [
+        {
+          "text": "It's a kite."
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch062",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“It's a kite.” 的意思是："
+      },
+      "options": [
+        {
+          "text": "这是一个风筝。"
+        },
+        {
+          "text": "我找不到风筝。"
+        },
+        {
+          "text": "这是什么？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch063",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想说“这是一个风筝”，应该说："
+      },
+      "options": [
+        {
+          "text": "It's a kite."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch064",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "小老鼠指着风筝问 “What's this?”，小牛应该回答："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "It's a kite."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch065",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "想玩同学的风筝，应该说："
+      },
+      "options": [
+        {
+          "text": "Can I play with your toy kite?"
+        },
+        {
+          "text": "Look! I have a kite!"
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch066",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Can I play with your toy kite?” 的意思是："
+      },
+      "options": [
+        {
+          "text": "看！我有一个风筝！"
+        },
+        {
+          "text": "这是一个风筝。"
+        },
+        {
+          "text": "我可以玩你的玩具风筝吗？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch067",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想和同学一起玩他的风筝，先要礼貌地问，应该说："
+      },
+      "options": [
+        {
+          "text": "It's a kite."
+        },
+        {
+          "text": "Can I play with your toy kite?"
+        },
+        {
+          "text": "It's so nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch068",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学问你 “Can I play with your toy kite?”，他是在："
+      },
+      "options": [
+        {
+          "text": "说谢谢"
+        },
+        {
+          "text": "问这是什么"
+        },
+        {
+          "text": "请求一起玩"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch069",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学问 “Can I play with your toy kite?”，你同意并递给他，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a kite."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch070",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学借风筝时你说 “Sure, here you are.”，意思是："
+      },
+      "options": [
+        {
+          "text": "当然，给你。"
+        },
+        {
+          "text": "这是什么？"
+        },
+        {
+          "text": "我找不到了。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch071",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你把风筝递给同学时，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "Can I play with your toy kite?"
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch072",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你愿意让同学玩你的风筝，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch073",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "给同学看你的风筝，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "Look! I have a kite!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch074",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Look! I have a kite!” 的意思是："
+      },
+      "options": [
+        {
+          "text": "这是一个风筝。"
+        },
+        {
+          "text": "看！我有一个风筝！"
+        },
+        {
+          "text": "我可以玩你的风筝吗？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch075",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学的风筝很好看，你想夸它，应该说："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch076",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学说 “Look! I have a kite!”，你想夸它，应该说："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "It's a kite."
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch077",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想把风筝作为礼物送给朋友，应该说："
+      },
+      "options": [
+        {
+          "text": "It's a gift for you."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Let's share the kite."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch078",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "朋友递给你风筝，说 “It's a gift for you.”，意思是："
+      },
+      "options": [
+        {
+          "text": "这是什么？"
+        },
+        {
+          "text": "我们一起分享吧。"
+        },
+        {
+          "text": "这是给你的礼物。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch079",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想和同学分享你的风筝，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a gift for you."
+        },
+        {
+          "text": "Let's share the kite."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch080",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Let's share the kite.” 的意思是："
+      },
+      "options": [
+        {
+          "text": "我们分享这个风筝吧。"
+        },
+        {
+          "text": "我找不到风筝。"
+        },
+        {
+          "text": "这是给你的风筝。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch081",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "今天是朋友的生日，你送他一个风筝并祝福他，应该说："
+      },
+      "options": [
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch082",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学收到风筝作为生日礼物，你对他说 “Happy birthday!”，意思是："
+      },
+      "options": [
+        {
+          "text": "谢谢你！"
+        },
+        {
+          "text": "再见！"
+        },
+        {
+          "text": "生日快乐！"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch083",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学过生日，你把风筝递给他，一边递一边祝福，应该说："
+      },
+      "options": [
+        {
+          "text": "It's a kite."
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "It's so nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch084",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "生日那天，同学送你风筝，说 “Happy birthday!”，你应该回答："
+      },
+      "options": [
+        {
+          "text": "Goodbye."
+        },
+        {
+          "text": "Thank you!"
+        },
+        {
+          "text": "Sorry."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch085",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "看到一个拼图（jigsaw），问它是什么，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a jigsaw."
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch086",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“What's this?” 的意思是："
+      },
+      "options": [
+        {
+          "text": "我可以一起玩吗？"
+        },
+        {
+          "text": "这是一个拼图。"
+        },
+        {
+          "text": "这是什么？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch087",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你指着桌上的拼图，想知道这是什么，应该问："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "Look! I have a jigsaw!"
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch088",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "下面哪句是在问“这是什么”？"
+      },
+      "options": [
+        {
+          "text": "It's a jigsaw."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Can I play with it?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch089",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "别人问 “What's this?”，桌上是一个拼图，应该回答："
+      },
+      "options": [
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a jigsaw."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch090",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“It's a jigsaw.” 的意思是："
+      },
+      "options": [
+        {
+          "text": "我找不到拼图。"
+        },
+        {
+          "text": "这是一个拼图。"
+        },
+        {
+          "text": "这是什么？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch091",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想说“这是一个拼图”，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "It's a jigsaw."
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch092",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "小老鼠指着拼图问 “What's this?”，小牛应该回答："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "It's a jigsaw."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch093",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "想玩同学的拼图，应该说："
+      },
+      "options": [
+        {
+          "text": "Look! I have a jigsaw!"
+        },
+        {
+          "text": "Can I play with your toy jigsaw?"
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch094",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Can I play with your toy jigsaw?” 的意思是："
+      },
+      "options": [
+        {
+          "text": "我可以玩你的玩具拼图吗？"
+        },
+        {
+          "text": "这是一个拼图。"
+        },
+        {
+          "text": "看！我有一个拼图！"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch095",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想和同学一起玩他的拼图，先要礼貌地问，应该说："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "Can I play with your toy jigsaw?"
+        },
+        {
+          "text": "It's a jigsaw."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch096",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学问你 “Can I play with your toy jigsaw?”，他是在："
+      },
+      "options": [
+        {
+          "text": "问这是什么"
+        },
+        {
+          "text": "说谢谢"
+        },
+        {
+          "text": "请求一起玩"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch097",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学问 “Can I play with your toy jigsaw?”，你同意并递给他，应该说："
+      },
+      "options": [
+        {
+          "text": "It's a jigsaw."
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch098",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学借拼图时你说 “Sure, here you are.”，意思是："
+      },
+      "options": [
+        {
+          "text": "我找不到了。"
+        },
+        {
+          "text": "当然，给你。"
+        },
+        {
+          "text": "这是什么？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch099",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你把拼图递给同学时，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Can I play with your toy jigsaw?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch100",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你愿意让同学玩你的拼图，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch101",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "给同学看你的拼图，应该说："
+      },
+      "options": [
+        {
+          "text": "Look! I have a jigsaw!"
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch102",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Look! I have a jigsaw!” 的意思是："
+      },
+      "options": [
+        {
+          "text": "这是一个拼图。"
+        },
+        {
+          "text": "看！我有一个拼图！"
+        },
+        {
+          "text": "我可以玩你的拼图吗？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch103",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学的拼图很好看，你想夸它，应该说："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch104",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学说 “Look! I have a jigsaw!”，你想夸它，应该说："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "It's a jigsaw."
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch105",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想把拼图作为礼物送给朋友，应该说："
+      },
+      "options": [
+        {
+          "text": "It's a gift for you."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Let's share the jigsaw."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch106",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "朋友递给你拼图，说 “It's a gift for you.”，意思是："
+      },
+      "options": [
+        {
+          "text": "这是给你的礼物。"
+        },
+        {
+          "text": "我们一起分享吧。"
+        },
+        {
+          "text": "这是什么？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch107",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想和同学分享你的拼图，应该说："
+      },
+      "options": [
+        {
+          "text": "Let's share the jigsaw."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a gift for you."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch108",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Let's share the jigsaw.” 的意思是："
+      },
+      "options": [
+        {
+          "text": "我们分享这个拼图吧。"
+        },
+        {
+          "text": "这是给你的拼图。"
+        },
+        {
+          "text": "我找不到拼图。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch109",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "今天是朋友的生日，你送他一个拼图并祝福他，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch110",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学收到拼图作为生日礼物，你对他说 “Happy birthday!”，意思是："
+      },
+      "options": [
+        {
+          "text": "谢谢你！"
+        },
+        {
+          "text": "再见！"
+        },
+        {
+          "text": "生日快乐！"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch111",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学过生日，你把拼图递给他，一边递一边祝福，应该说："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "It's a jigsaw."
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch112",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "生日那天，同学送你拼图，说 “Happy birthday!”，你应该回答："
+      },
+      "options": [
+        {
+          "text": "Thank you!"
+        },
+        {
+          "text": "Sorry."
+        },
+        {
+          "text": "Goodbye."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch113",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "看到一个自行车（bike），问它是什么，应该说："
+      },
+      "options": [
+        {
+          "text": "It's a bike."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch114",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“What's this?” 的意思是："
+      },
+      "options": [
+        {
+          "text": "我可以一起玩吗？"
+        },
+        {
+          "text": "这是一个自行车。"
+        },
+        {
+          "text": "这是什么？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch115",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你指着桌上的自行车，想知道这是什么，应该问："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Look! I have a bike!"
+        },
+        {
+          "text": "It's so nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch116",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "下面哪句是在问“这是什么”？"
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a bike."
+        },
+        {
+          "text": "Can I play with it?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "问眼前的东西是什么用 What's this?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch117",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "别人问 “What's this?”，桌上是一个自行车，应该回答："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "It's a bike."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch118",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“It's a bike.” 的意思是："
+      },
+      "options": [
+        {
+          "text": "这是一个自行车。"
+        },
+        {
+          "text": "这是什么？"
+        },
+        {
+          "text": "我找不到自行车。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch119",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想说“这是一个自行车”，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "It's a bike."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch120",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "小老鼠指着自行车问 “What's this?”，小牛应该回答："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "It's a bike."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "回答东西是什么用 It's a ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch121",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "想玩同学的自行车，应该说："
+      },
+      "options": [
+        {
+          "text": "Look! I have a bike!"
+        },
+        {
+          "text": "Can I play with your toy bike?"
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch122",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Can I play with your toy bike?” 的意思是："
+      },
+      "options": [
+        {
+          "text": "看！我有一个自行车！"
+        },
+        {
+          "text": "我可以玩你的玩具自行车吗？"
+        },
+        {
+          "text": "这是一个自行车。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch123",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想和同学一起玩他的自行车，先要礼貌地问，应该说："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "It's a bike."
+        },
+        {
+          "text": "Can I play with your toy bike?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch124",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学问你 “Can I play with your toy bike?”，他是在："
+      },
+      "options": [
+        {
+          "text": "问这是什么"
+        },
+        {
+          "text": "请求一起玩"
+        },
+        {
+          "text": "说谢谢"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "请求一起玩用 Can I play with your toy ___?。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch125",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学问 “Can I play with your toy bike?”，你同意并递给他，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a bike."
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch126",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学借自行车时你说 “Sure, here you are.”，意思是："
+      },
+      "options": [
+        {
+          "text": "这是什么？"
+        },
+        {
+          "text": "我找不到了。"
+        },
+        {
+          "text": "当然，给你。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch127",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你把自行车递给同学时，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "Can I play with your toy bike?"
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch128",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你愿意让同学玩你的自行车，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "同意并递给对方用 Sure, here you are.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch129",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "给同学看你的自行车，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "Look! I have a bike!"
+        },
+        {
+          "text": "What's this?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch130",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Look! I have a bike!” 的意思是："
+      },
+      "options": [
+        {
+          "text": "看！我有一个自行车！"
+        },
+        {
+          "text": "我可以玩你的自行车吗？"
+        },
+        {
+          "text": "这是一个自行车。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch131",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学的自行车很好看，你想夸它，应该说："
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's so nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch132",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学说 “Look! I have a bike!”，你想夸它，应该说："
+      },
+      "options": [
+        {
+          "text": "It's a bike."
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "It's so nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "展示用 Look! I have a ___!，夸赞用 It's so nice!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch133",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想把自行车作为礼物送给朋友，应该说："
+      },
+      "options": [
+        {
+          "text": "Let's share the bike."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "It's a gift for you."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch134",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "朋友递给你自行车，说 “It's a gift for you.”，意思是："
+      },
+      "options": [
+        {
+          "text": "我们一起分享吧。"
+        },
+        {
+          "text": "这是什么？"
+        },
+        {
+          "text": "这是给你的礼物。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch135",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "你想和同学分享你的自行车，应该说："
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Let's share the bike."
+        },
+        {
+          "text": "It's a gift for you."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch136",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "“Let's share the bike.” 的意思是："
+      },
+      "options": [
+        {
+          "text": "我找不到自行车。"
+        },
+        {
+          "text": "这是给你的自行车。"
+        },
+        {
+          "text": "我们分享这个自行车吧。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "送礼用 It's a gift for you.，分享用 Let's share ___.。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch137",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "今天是朋友的生日，你送他一个自行车并祝福他，应该说："
+      },
+      "options": [
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch138",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "同学收到自行车作为生日礼物，你对他说 “Happy birthday!”，意思是："
+      },
+      "options": [
+        {
+          "text": "再见！"
+        },
+        {
+          "text": "谢谢你！"
+        },
+        {
+          "text": "生日快乐！"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch139",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "同学过生日，你把自行车递给他，一边递一边祝福，应该说："
+      },
+      "options": [
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "It's a bike."
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    },
+    {
+      "id": "english.g3.v1.u03.ch140",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "生日那天，同学送你自行车，说 “Happy birthday!”，你应该回答："
+      },
+      "options": [
+        {
+          "text": "Thank you!"
+        },
+        {
+          "text": "Sorry."
+        },
+        {
+          "text": "Goodbye."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "生日祝福用 Happy birthday!，收到祝福回答 Thank you!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 unit3.json 目标句型"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked"
+    }
+  ]
+}
