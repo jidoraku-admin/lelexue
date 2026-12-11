@@ -1,5 +1,5 @@
 {
-  "说明": "slots 为工作模式并行槽数（缺省：parallel 为 true 取 2，否则 1）。各科进入事件循环的登记表。enabled 为 false 的科目，循环完全跳过。开通一个科目 = 把它的 enabled 改为 true，经 PR 合并。科目 issue 带 lanes-approved 标签后才开工（启动开关）。branch_prefix 决定哪些分支归这个科目。",
+  "说明": "slots 为工作模式并行槽数（缺省：parallel 为 true 取 2，否则 1）。review_slots 为无 PR 审核行的审核槽起点（缺省 1），按 Actions 余量与限流自动伸缩，上限用仓库变量 ACTIONS_CONCURRENCY_CAP（默认 20，预留 4），见决定 0074 与 scripts/wbs/review_slots.py。各科进入事件循环的登记表。enabled 为 false 的科目，循环完全跳过。开通一个科目 = 把它的 enabled 改为 true，经 PR 合并。科目 issue 带 lanes-approved 标签后才开工（启动开关）。branch_prefix 决定哪些分支归这个科目。",
   "subjects": [
     {
       "key": "shared",
@@ -7,7 +7,8 @@
       "issue": 23,
       "branch_prefix": "feat/shared-",
       "enabled": true,
-      "parallel": true
+      "parallel": true,
+      "review_slots": 1
     },
     {
       "key": "data-platform",
@@ -15,7 +16,8 @@
       "issue": 92,
       "branch_prefix": "feat/data-",
       "enabled": true,
-      "parallel": true
+      "parallel": true,
+      "review_slots": 1
     },
     {
       "key": "english",
@@ -24,7 +26,8 @@
       "branch_prefix": "feat/english-",
       "enabled": true,
       "parallel": true,
-      "slots": 4
+      "slots": 8,
+      "review_slots": 1
     },
     {
       "key": "math",
@@ -32,7 +35,8 @@
       "issue": 3,
       "branch_prefix": "feat/math-",
       "enabled": true,
-      "parallel": true
+      "parallel": true,
+      "review_slots": 1
     },
     {
       "key": "chinese",
@@ -40,7 +44,8 @@
       "issue": 4,
       "branch_prefix": "feat/chinese-",
       "enabled": true,
-      "parallel": true
+      "parallel": true,
+      "review_slots": 3
     },
     {
       "key": "physics",
@@ -48,7 +53,8 @@
       "issue": 5,
       "branch_prefix": "feat/physics-",
       "enabled": true,
-      "parallel": true
+      "parallel": true,
+      "review_slots": 2
     },
     {
       "key": "chemistry",
@@ -56,7 +62,8 @@
       "issue": 6,
       "branch_prefix": "feat/chemistry-",
       "enabled": true,
-      "parallel": true
+      "parallel": true,
+      "review_slots": 2
     },
     {
       "key": "plan-english",
