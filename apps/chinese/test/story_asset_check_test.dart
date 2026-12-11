@@ -53,7 +53,7 @@ void main() {
     expect(src.contains('`ai`'), isTrue);
   });
 
-  test('需求 id 覆盖 CN-U1-A-001…030 、CN-U2-A-001…006 、CN-U3-A-001…006 、CN-U4-A-001…006 、CN-U5-A-001…006 、CN-U6-A-001…006 、CN-U7-A-001…006 与 CN-U8-A-001…006', () {
+  test('需求 id 覆盖 CN-U1-A-001…030 、CN-U2-A-001…006 、CN-U3-A-001…006 、CN-U4-A-001…006 、CN-U5-A-001…006 、CN-U6-A-001…006 与 CN-U7-A-001…006', () {
     final src = File('assets/art/SOURCES.md').readAsStringSync();
     final ids = RegExp(r'CN-U1-A-(\d{3})')
         .allMatches(src)
