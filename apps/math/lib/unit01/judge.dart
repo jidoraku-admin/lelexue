@@ -11,6 +11,7 @@ class Unit01Item {
     required this.answer,
     required this.distractors,
     this.hint,
+    this.imageAsset,
   });
 
   final String id;
@@ -21,6 +22,9 @@ class Unit01Item {
 
   /// 答错后的观察角度提示（向导「视视」定稿文案，可为空）。
   final String? hint;
+
+  /// 题干配图资源路径（可选，第 5、6 单元用）。
+  final String? imageAsset;
 
   /// 选项 = 答案 + 干扰项。
   List<String> get options => [answer, ...distractors];
