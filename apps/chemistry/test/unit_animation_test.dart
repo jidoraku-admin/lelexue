@@ -57,6 +57,17 @@ void main() {
     }
   });
 
+  test('u7_01：7 个分镜，总 54 秒，字幕不超 30 字，提示条常驻', () {
+    expect(u7CombustionSpec.scenes.length, 7);
+    expect(u7CombustionSpec.totalSeconds, 54);
+    expect(u7CombustionSpec.key.value, 'chemistry.u7_01');
+    expect(u7CombustionSpec.safetyStates.length, 7);
+    for (final s in u7CombustionSpec.scenes) {
+      expect(s.caption.length <= 30, isTrue, reason: s.caption);
+      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
+    }
+  });
+
   testWidgets('逐步播放、安全条常驻、可跳过与重看', (tester) async {
     var finished = false;
     await tester.pumpWidget(
