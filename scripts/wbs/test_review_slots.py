@@ -84,5 +84,16 @@ class InflightTest(unittest.TestCase):
         self.assertEqual(hit, {"EN-T-018": 1849, "C-RV-03": 1876})
 
 
+
+class StaleQueueTest(unittest.TestCase):
+    def test_stale(self):
+        import datetime as dt
+        from review_slots import stale
+        now = dt.datetime(2026, 12, 11, 19, 0, tzinfo=dt.timezone.utc)
+        self.assertTrue(stale({"created_at": "2026-12-10T07:30:45Z"}, now))
+        self.assertFalse(stale({"created_at": "2026-12-11T18:30:00Z"}, now))
+        self.assertFalse(stale({}, now))
+
+
 if __name__ == "__main__":
     unittest.main()

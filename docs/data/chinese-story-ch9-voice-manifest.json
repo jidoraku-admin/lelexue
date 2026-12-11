@@ -1,0 +1,44 @@
+{
+  "chapter": 9,
+  "source": "docs/data/chinese-story-ch9.json",
+  "note": "CH-50 配音稿清单，供 CI 离线 TTS（决定 0068 Piper）生成；音频暂未入库。{玩家} 朗读时替换为“小朋友”。上线前总监验收（0026）。",
+  "status": "audio-pending",
+  "lines": [
+    {
+      "id": "ch9-01",
+      "file": "ch9-01.wav",
+      "role": "旁白",
+      "text": "大自然热闹，鸣，奏，琴。"
+    },
+    {
+      "id": "ch9-02",
+      "file": "ch9-02.wav",
+      "role": "小芽",
+      "text": "小芽：“小朋友，察，静。”"
+    },
+    {
+      "id": "ch9-03",
+      "file": "ch9-03.wav",
+      "role": "旁白",
+      "text": "柔，静，塘，虾，鹿，鸣。"
+    },
+    {
+      "id": "ch9-04",
+      "file": "ch9-04.wav",
+      "role": "旁白",
+      "text": "小朋友读：鸣，奏，琴，塘。"
+    },
+    {
+      "id": "ch9-05",
+      "file": "ch9-05.wav",
+      "role": "大自然",
+      "text": "大自然喜：“静，察，准！”"
+    },
+    {
+      "id": "ch9-06",
+      "file": "ch9-06.wav",
+      "role": "旁白",
+      "text": "小芽喜，大自然热闹。"
+    }
+  ]
+}

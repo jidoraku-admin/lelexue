@@ -15,6 +15,9 @@ const registry = <String, String>{
 };
 
 const dir = '../../apps/english/assets/data/question_bank';
+const kpFile = '../../docs/data/english-g3a-knowledge-points.json';
+const vocabFile = '../../docs/data/english-g3a-vocab.json';
+const sentFile = '../../docs/data/english-g3a-sentences.json';
 const audioIndex = '../../apps/english/assets/audio/audio_index.json';
 
 List<Map<String, dynamic>> load() {
@@ -137,6 +140,64 @@ void main() {
         reason: q['id'] as String,
       );
     }
+  });
+
+  test('第 3 节 #1：知识点均在 english-g3a-knowledge-points.json 内，且与所属单元一致', () {
+    final kp = jsonDecode(File(kpFile).readAsStringSync()) as Map;
+    final ids = <String>{
+      for (final u in (kp['units'] as Map).values)
+        for (final k in u as List) (k as Map)['id'] as String,
+    };
+    for (final q in all) {
+      final id = q['id'] as String;
+      final unit = RegExp(r'\.(u\d+)\.').firstMatch(id)!.group(1);
+      expect(q['unit'], unit, reason: id);
+      for (final k in (q['knowledgePoints'] as List).cast<String>()) {
+        expect(ids.contains(k), isTrue, reason: '$id: $k');
+        expect(k.contains('.$unit.'), isTrue, reason: id);
+      }
+    }
+  });
+
+  test('第 3 节 #1：纯英文正确选项的单词均在词表或句型内（课文人名、冠词除外）', () {
+    const allowed = <String>{
+      'amy', 'mike', 'sam', 'lily', 'tom', 'white', 'an', 'the', //
+    };
+    final vocab = jsonDecode(File(vocabFile).readAsStringSync()) as Map;
+    final sent = jsonDecode(File(sentFile).readAsStringSync()) as Map;
+    final w = RegExp(r"[a-z']+");
+    final known = <String>{...allowed};
+    for (final u in (vocab['units'] as Map).values) {
+      for (final e in u as List) {
+        known.addAll(
+          w
+              .allMatches(((e as Map)['en'] as String).toLowerCase())
+              .map((m) => m[0]!),
+        );
+      }
+    }
+    for (final u in (sent['units'] as Map).values) {
+      for (final s in u as List) {
+        known.addAll(
+          w.allMatches((s as String).toLowerCase()).map((m) => m[0]!),
+        );
+      }
+    }
+    var checked = 0;
+    for (final q in byKind(all, 'choice')) {
+      final i = (q['answer'] as Map)['index'] as int;
+      final t = ((q['options'] as List)[i] as Map)['text'] as String;
+      if (!RegExp(r"^[A-Za-z' ,.!?]+$").hasMatch(t)) continue;
+      checked++;
+      for (final m in w.allMatches(t.toLowerCase())) {
+        expect(
+          known.contains(m[0]),
+          isTrue,
+          reason: '${q['id']}: $t -> ${m[0]}',
+        );
+      }
+    }
+    expect(checked, greaterThan(100));
   });
 
   test('第 3 节 #6：level 在 1–3，知识点前缀为 english', () {
