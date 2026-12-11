@@ -27,5 +27,8 @@ ParentLoginController? createParentLoginController({
 }) {
   final u = parseIdentityBaseUrl(baseUrl);
   if (u == null) return null;
-  return ParentLoginController(httpLoginTransport(baseUrl: u, client: client));
+  return ParentLoginController(
+    httpLoginTransport(baseUrl: u, client: client),
+    logoutTransport: httpLogoutTransport(baseUrl: u, client: client),
+  );
 }
