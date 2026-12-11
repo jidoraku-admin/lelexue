@@ -4,4 +4,4 @@
 - 背景 2 张（1280×720）：bg-square（栗子镇广场，第 1–4、6–7 镜）、bg-lane（街角，第 5 镜换场）；图内无文字。
 - 图标 3 张（220×220）：icon-question（问号气泡，第 1 镜）、icon-nametag（空白名牌，第 3 镜）、icon-star（小星星，第 4 镜，播放器做单次慢速淡入淡出）；图内无文字，名牌文字由播放器叠加。
 - 角色复用 art 目录下的 xiaoli、abu、tuantuan 三个 svg，不改造型。
-- 未含：配音音频、播放页接入，另行处理。
+- 播放页：lib/ui/concept_animation_004_page.dart（PR #1960）；配音音频待生成。
