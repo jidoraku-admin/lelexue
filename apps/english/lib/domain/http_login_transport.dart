@@ -1,0 +1,46 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+import 'parent_login.dart';
+
+/// 真实登录传输层（WBS 17.1，英语-87，#889）。
+///
+/// 依据：identity.md §9.7 `POST /login`，路径前缀 `/api/identity`。
+/// 请求体 `{loginName, password}`；响应 200 `{userId, kind}`，
+/// 失败 `{"error": "<code>"}`。口令只在请求体里出现，不写日志、不落盘。
+/// 网络异常与超时直接抛出，由 [ParentLoginController] 映射为 network。
+LoginTransport httpLoginTransport({
+  required Uri baseUrl,
+  http.Client? client,
+  Duration timeout = const Duration(seconds: 10),
+}) {
+  final c = client ?? http.Client();
+  return (String loginName, String password) async {
+    final base = baseUrl.toString().replaceAll(RegExp(r'/+$'), '');
+    final res = await c
+        .post(
+          Uri.parse('$base/api/identity/login'),
+          headers: const {'content-type': 'application/json'},
+          body: jsonEncode({'loginName': loginName, 'password': password}),
+        )
+        .timeout(timeout);
+    String? userId, kind, error;
+    try {
+      final body = jsonDecode(utf8.decode(res.bodyBytes));
+      if (body is Map) {
+        userId = body['userId'] is String ? body['userId'] as String : null;
+        kind = body['kind'] is String ? body['kind'] as String : null;
+        error = body['error'] is String ? body['error'] as String : null;
+      }
+    } catch (_) {
+      // 响应体不是 JSON：只按状态码处理。
+    }
+    return LoginResponse(
+      status: res.statusCode,
+      userId: userId,
+      kind: kind,
+      error: error,
+    );
+  };
+}
