@@ -7,7 +7,7 @@
 | --- | --- |
 | 共通引擎（配对、下落、出牌、猜测） | 已完成（PR #592，`packages/shared/lib/game_kit/engines.dart`） |
 | 英语映射层 | 已完成（PR #822，`apps/english/lib/domain/game_kit_bridge.dart`） |
-| 英语界面切换到共通引擎 | 未做，英语对话承接（英语 8.8） |
+| 英语界面切换到共通引擎 | 已完成（英语 8.8，PR #2139；配对 #1926、下落 #1941、猜测 #2105、出牌 #2132） |
 | 迁移验证与回归 | S-10-b，依 S-10-a |
 
 ## 2. 映射口径（共通确认）
@@ -19,6 +19,9 @@
 | 猜测 | 候选词与是/否问题 | `GuessConfig` | 问题 id 按顺序编号；判定函数由英语提供 |
 
 计分不进框架（0010 第 3 条）：英语用 `EnglishKitScorer` 接收 `GameAnswer` 并按 `pointsForStreak` 计分。
+
+## 2.1 核对结果（2026-12-11，共通）
+判定 1：四个界面均走 kit_*_round / game_kit_bridge，已满足。判定 2：lib 内 match_game.dart 已无引用，word_uno.dart 仅作牌面数据模型被 kit_uno_round 使用；旧类清理由英语在其范围内收尾。S-10-b 英语侧回归可开工。
 
 ## 3. 接入完成判定（供 S-10-b 与总监验收）
 1. 英语四个小游戏界面均通过共通引擎运行，原玩法行为不变。
