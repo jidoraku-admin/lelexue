@@ -1,7 +1,9 @@
 package jidoraku.lelexue.aigateway;
 
 import java.time.Clock;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 路由：判定出错或无法判断按命中处理；命中不得走 cloud；
@@ -14,6 +16,7 @@ public final class AiGateway {
     private final ModelBackend privateBackend; // 可为 null：第一期未部署
     private final AuditLog audit;
     private final Clock clock;
+    private ContentIndex index; // 可为 null：未配置索引时 retrieve 返回 NOT_AVAILABLE
 
     public AiGateway(StudentDataDetector detector, RateLimiter limiter, ModelBackend cloud,
                      ModelBackend privateBackend, AuditLog audit, Clock clock) {
@@ -23,6 +26,29 @@ public final class AiGateway {
         this.privateBackend = privateBackend;
         this.audit = audit;
         this.clock = clock;
+    }
+
+    public AiGateway withIndex(ContentIndex contentIndex) {
+        this.index = contentIndex;
+        return this;
+    }
+
+    /**
+     * 检索学科内容索引：query 先走 embed 通道（同样的学生数据判定、限流、审计），
+     * filter 的键名并入字段名扫描；只在 subject 的索引内检索。
+     */
+    public RetrieveResult retrieve(String subject, String query, Map<String, String> filter, int topK) {
+        Map<String, String> f = filter == null ? Map.of() : filter;
+        if (index == null) {
+            return new RetrieveResult(Status.NOT_AVAILABLE, Route.NONE, null, List.of());
+        }
+        EmbedResult e = embed(new GatewayRequest(subject, Purpose.EMBED_CONTENT, null,
+            new ArrayList<>(f.keySet()), List.of(query), Map.of()));
+        if (e.status() != Status.OK || e.vectors().isEmpty()) {
+            return new RetrieveResult(e.status() == Status.OK ? Status.DEGRADED : e.status(), e.route(), null,
+                e.rejectedFields());
+        }
+        return new RetrieveResult(Status.OK, e.route(), index.search(subject, e.vectors().get(0), f, topK), List.of());
     }
 
     public GatewayResult complete(GatewayRequest req) {
