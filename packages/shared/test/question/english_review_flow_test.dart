@@ -18,18 +18,19 @@ const dir = '../../apps/english/assets/data/question_bank';
 const audioIndex = '../../apps/english/assets/audio/audio_index.json';
 
 List<Map<String, dynamic>> load() {
-  final files = Directory(dir)
-      .listSync()
-      .whereType<File>()
-      .where((f) => RegExp(r'unit1_[^/]*\.json$').hasMatch(f.path))
-      .toList()
-    ..sort((a, b) => a.path.compareTo(b.path));
+  final files =
+      Directory(dir)
+          .listSync()
+          .whereType<File>()
+          .where((f) => RegExp(r'unit\d+_[^/]*\.json$').hasMatch(f.path))
+          .toList()
+        ..sort((a, b) => a.path.compareTo(b.path));
   final out = <Map<String, dynamic>>[];
   for (final f in files) {
     final d = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
     for (final q in (d['questions'] as List).cast<Map<String, dynamic>>()) {
-      final m =
-          RegExp(r'^english\.g(\d+)\.v(\d)\.').firstMatch(q['id'] as String)!;
+      final m = RegExp(r'^english\.g(\d+)\.v(\d)\.')
+          .firstMatch(q['id'] as String)!;
       out.add(<String, dynamic>{
         'subject': 'english',
         'stage': 'primary',
@@ -44,14 +45,19 @@ List<Map<String, dynamic>> load() {
 }
 
 Iterable<Map<String, dynamic>> byKind(
-        List<Map<String, dynamic>> all, String kind) =>
-    all.where((q) => (q['answer'] as Map)['kind'] == kind);
+  List<Map<String, dynamic>> all,
+  String kind,
+) => all.where((q) => (q['answer'] as Map)['kind'] == kind);
 
 void main() {
   final all = load();
 
-  test('第一单元五类题型共 120 题', () {
-    expect(all.length, 120);
+  test('第 1–3 单元：第一单元五类题型共 120 题，第 2、3 单元均有题', () {
+    int n(String u) =>
+        all.where((q) => (q['id'] as String).contains('.$u.')).length;
+    expect(n('u01'), 120);
+    expect(n('u02'), greaterThan(0));
+    expect(n('u03'), greaterThan(0));
     expect(all.map((q) => q['itemType']).toSet(), registry.keys.toSet());
   });
 
@@ -59,11 +65,14 @@ void main() {
     for (final q in all) {
       final reg = q['itemType'] == 'transform'
           ? <String, String>{
-              'transform': (q['answer'] as Map)['kind'] as String
+              'transform': (q['answer'] as Map)['kind'] as String,
             }
           : registry;
-      expect(validateQuestion(q, registry: reg), isEmpty,
-          reason: q['id'] as String);
+      expect(
+        validateQuestion(q, registry: reg),
+        isEmpty,
+        reason: q['id'] as String,
+      );
     }
   });
 
@@ -73,8 +82,9 @@ void main() {
 
   test('第 3 节 #2：选择类选项互不相同，答案下标在范围内', () {
     for (final q in byKind(all, 'choice')) {
-      final texts =
-          (q['options'] as List).map((o) => (o as Map)['text']).toList();
+      final texts = (q['options'] as List)
+          .map((o) => (o as Map)['text'])
+          .toList();
       expect(texts.toSet().length, texts.length, reason: q['id'] as String);
       final i = (q['answer'] as Map)['index'] as int;
       expect(i >= 0 && i < texts.length, isTrue, reason: q['id'] as String);
