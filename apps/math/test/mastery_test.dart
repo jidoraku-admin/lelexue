@@ -11,7 +11,17 @@ void main() {
     expect(mathLevel1Rule.minAccuracy, 0.8);
     expect(mathLevel1Rule.minAttempts, 5);
     expect(mathLevel1Rule.grantsExperience, isTrue);
-    expect(mathMasteryRules, [mathLevel1Rule]);
+    expect(mathMasteryRules, [mathLevel1Rule, mathLevel2Rule]);
+  });
+
+  test('2★ 用 mathLevel2Rule 的追踪器生成 level 2 草稿', () {
+    final t = MasteryTracker(rule: mathLevel2Rule);
+    for (final r in [true, true, true, true, false]) {
+      t.record(_kp, r);
+    }
+    final d = t.takeNewDrafts();
+    expect(d.single.level, 2);
+    expect(d.single.correct, 4);
   });
 
   test('不足 5 次时即使全对也不达标', () {

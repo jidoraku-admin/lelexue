@@ -25,7 +25,8 @@ class MasteryDraft {
   double get accuracy => attempts == 0 ? 0 : correct / attempts;
 }
 
-/// 按知识点累计作答，判断 1★。
+/// 按知识点累计作答，判断 1★；传入 [mathLevel2Rule] 时判断 2★
+/// （调用方只记录 math.apply_choice 题的作答）。
 class MasteryTracker {
   MasteryTracker({this.rule = mathLevel1Rule});
 

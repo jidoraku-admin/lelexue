@@ -1,6 +1,6 @@
 // 数学经验与等级（#191，总监定稿 2026-11-29）。
 //
-// 经验只来自 1★ 掌握草稿（见 mastery/mastery_rules.dart）；
+// 经验来自 1★、2★ 掌握草稿（见 mastery/mastery_rules.dart）；
 // 同一 (知识点, 级别) 只给一次，防止重复刷等级。
 // 数值（每个掌握的经验、每级所需经验）为后台配置占位值，待调。
 import '../mastery/mastery_rules.dart';
@@ -51,7 +51,10 @@ class XpLedger {
           .any((r) => r.level == d.level && r.grantsExperience);
       if (!grants) continue;
       if (!_awarded.add('${d.knowledgePointId}|${d.level}')) continue;
-      gained += config.xpPerMastery;
+      // 2★ 经验取 1★ 的 1.5 倍（MA-18 第二节第 6 条）。
+      gained += d.level == 2
+          ? config.xpPerMastery * 3 ~/ 2
+          : config.xpPerMastery;
     }
     _xp += gained;
     return gained;
