@@ -23,3 +23,10 @@ List<Question> loadU1DropFixture() {
 final List<Question> e1Questions = parseE1Questions(
   File(e1QuestionsAssetPath).readAsStringSync(),
 );
+
+/// 测试用：按单元号读取题组数据文件（C2-05）。
+UnitQuestionSet loadUnitFixture(int unit) {
+  return parseUnitQuestions(
+    File(unitQuestionsAssetPath(unit)).readAsStringSync(),
+  );
+}
