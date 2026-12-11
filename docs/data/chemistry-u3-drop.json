@@ -1,0 +1,46 @@
+{
+  "unit": "chemistry.g9.v1.u03",
+  "game": "drop",
+  "knowledgePointId": "chemistry.g9.v1.u03.k003",
+  "level": 1,
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u3-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "questions": [
+    {
+      "id": "u3drop-q1",
+      "prompt": "水蒸发成水蒸气",
+      "answer": "physical",
+      "explanation": "水分子本身没变，只是间隔变大，属于物理变化。"
+    },
+    {
+      "id": "u3drop-q2",
+      "prompt": "水通电分解成氢气和氧气",
+      "answer": "chemical",
+      "explanation": "水分子分成氢原子和氧原子，再组合成新分子，属于化学变化。"
+    },
+    {
+      "id": "u3drop-q3",
+      "prompt": "品红在静水中慢慢扩散",
+      "answer": "physical",
+      "explanation": "分子不断运动使颜色扩散，没有新物质生成。"
+    },
+    {
+      "id": "u3drop-q4",
+      "prompt": "氢气在氯气中燃烧生成氯化氢",
+      "answer": "chemical",
+      "explanation": "分子分成原子后重新组合成新分子，生成新物质。"
+    },
+    {
+      "id": "u3drop-q5",
+      "prompt": "气体被压缩进钢瓶",
+      "answer": "physical",
+      "explanation": "只是分子间隔变小，分子种类不变。"
+    },
+    {
+      "id": "u3drop-q6",
+      "prompt": "钠与氯气反应生成氯化钠",
+      "answer": "chemical",
+      "explanation": "钠原子失去电子，氯原子得到电子，生成了新物质氯化钠。"
+    }
+  ]
+}
