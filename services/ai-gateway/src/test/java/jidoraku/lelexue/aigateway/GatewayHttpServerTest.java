@@ -30,7 +30,10 @@ class GatewayHttpServerTest {
         auth = new ServiceTokenAuthenticator(
             List.of(new ServiceTokenAuthenticator.ServiceToken("english", "tok-en", null)), clock);
         var gw = new AiGateway(StudentDataDetector.withDefaults(), new RateLimiter(1, 60_000, clock),
-            r -> "生成文本", null, log::add, clock);
+            new ModelBackend() {
+                public String complete(GatewayRequest r) { return "生成文本"; }
+                public List<List<Double>> embed(GatewayRequest r) { return List.of(List.of(0.5, 0.25)); }
+            }, null, log::add, clock);
         server = new GatewayHttpServer(gw, auth, new InetSocketAddress("127.0.0.1", 0));
         server.start();
     }
@@ -39,7 +42,11 @@ class GatewayHttpServerTest {
     void stop() { server.stop(); }
 
     private HttpResponse<String> post(String token, String body) throws Exception {
-        var b = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + server.port() + "/v1/complete"))
+        return post("/v1/complete", token, body);
+    }
+
+    private HttpResponse<String> post(String path, String token, String body) throws Exception {
+        var b = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + server.port() + path))
             .POST(HttpRequest.BodyPublishers.ofString(body));
         if (token != null) {
             b.header("Authorization", "Bearer " + token);
@@ -97,5 +104,30 @@ class GatewayHttpServerTest {
     void getIs405() throws Exception {
         var req = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + server.port() + "/v1/complete")).GET().build();
         assertEquals(405, client.send(req, HttpResponse.BodyHandlers.ofString()).statusCode());
+    }
+
+    private static final String EMBED_BODY =
+        "{\"subject\":\"english\",\"purpose\":\"embed_content\",\"texts\":[\"unit 1 words\"]}";
+
+    @Test
+    void embedReturnsVectors() throws Exception {
+        var r = post("/v1/embed", "tok-en", EMBED_BODY);
+        assertEquals(200, r.statusCode());
+        assertTrue(r.body().contains("\"vectors\":[[0.5,0.25]]"));
+    }
+
+    @Test
+    void embedRequiresValidToken() throws Exception {
+        assertEquals(401, post("/v1/embed", null, EMBED_BODY).statusCode());
+        assertEquals(401, post("/v1/embed", "bad", EMBED_BODY).statusCode());
+    }
+
+    @Test
+    void embedWithOtherPurposeOrStudentDataIs422() throws Exception {
+        assertEquals(422, post("/v1/embed", "tok-en", OK_BODY).statusCode());
+        var body = "{\"subject\":\"english\",\"purpose\":\"embed_content\",\"userId\":\"u1\",\"texts\":[\"x\"]}";
+        var r = post("/v1/embed", "tok-en", body);
+        assertEquals(422, r.statusCode());
+        assertFalse(r.body().contains("0.5"));
     }
 }
