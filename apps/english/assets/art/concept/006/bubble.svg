@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>头像气泡</title>
+<g stroke="#2b2118" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M110 20 Q200 20 200 95 Q200 160 110 160 L70 200 L80 156 Q20 140 20 95 Q20 20 110 20 Z" fill="#fff8e6"/>
+<circle cx="110" cy="90" r="38" fill="#fde7c4"/>
+</g>
+</svg>
