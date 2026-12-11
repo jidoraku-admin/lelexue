@@ -1,0 +1,16 @@
+{
+  "id": "ch04-observation-mirror-image",
+  "distances": [10, 15, 20],
+  "readings": [
+    {"object": 10, "image": 10, "sameSize": true, "virtual": true},
+    {"object": 15, "image": 15, "sameSize": true, "virtual": true},
+    {"object": 20, "image": 20, "sameSize": true, "virtual": true}
+  ],
+  "questions": [
+    {"q": "蜡烛离镜面 15 厘米时，像离镜面多远？", "options": ["10 厘米", "15 厘米", "20 厘米", "30 厘米"], "answer": 1},
+    {"q": "平面镜所成的像与物体大小相比如何？", "options": ["像更小", "像更大", "大小相同", "随距离变化"], "answer": 2},
+    {"q": "像能用光屏接到吗？", "options": ["能，是实像", "不能，是虚像", "能，但很暗", "只有近处能"], "answer": 1},
+    {"q": "蜡烛远离镜面时，像到镜面的距离怎样变化？", "options": ["变大", "变小", "不变", "先大后小"], "answer": 0},
+    {"q": "像和物体的连线与镜面是什么关系？", "options": ["互相平行", "互相垂直", "夹角 45°", "没有关系"], "answer": 1}
+  ]
+}

@@ -1,7 +1,9 @@
 package jidoraku.lelexue.aigateway;
 
 import java.time.Clock;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 路由：判定出错或无法判断按命中处理；命中不得走 cloud；
@@ -14,7 +16,7 @@ public final class AiGateway {
     private final ModelBackend privateBackend; // 可为 null：第一期未部署
     private final AuditLog audit;
     private final Clock clock;
-    private final ContentIndex index = new ContentIndex();
+    private ContentIndex index; // 可为 null：未配置索引时 retrieve 返回 NOT_AVAILABLE
 
     public AiGateway(StudentDataDetector detector, RateLimiter limiter, ModelBackend cloud,
                      ModelBackend privateBackend, AuditLog audit, Clock clock) {
@@ -24,6 +26,29 @@ public final class AiGateway {
         this.privateBackend = privateBackend;
         this.audit = audit;
         this.clock = clock;
+    }
+
+    public AiGateway withIndex(ContentIndex contentIndex) {
+        this.index = contentIndex;
+        return this;
+    }
+
+    /**
+     * 检索学科内容索引：query 先走 embed 通道（同样的学生数据判定、限流、审计），
+     * filter 的键名并入字段名扫描；只在 subject 的索引内检索。
+     */
+    public RetrieveResult retrieve(String subject, String query, Map<String, String> filter, int topK) {
+        Map<String, String> f = filter == null ? Map.of() : filter;
+        if (index == null) {
+            return new RetrieveResult(Status.NOT_AVAILABLE, Route.NONE, null, List.of());
+        }
+        EmbedResult e = embed(new GatewayRequest(subject, Purpose.EMBED_CONTENT, null,
+            new ArrayList<>(f.keySet()), List.of(query), Map.of()));
+        if (e.status() != Status.OK || e.vectors().isEmpty()) {
+            return new RetrieveResult(e.status() == Status.OK ? Status.DEGRADED : e.status(), e.route(), null,
+                e.rejectedFields());
+        }
+        return new RetrieveResult(Status.OK, e.route(), index.search(subject, e.vectors().get(0), f, topK), List.of());
     }
 
     public GatewayResult complete(GatewayRequest req) {
@@ -57,33 +82,6 @@ public final class AiGateway {
         audit.record(new AuditLog.Entry(req.subject(), req.purpose(), res.route(), res.status(),
             clock.millis() - t0, hits));
         return res;
-    }
-
-    /** 建索引：先向量化（同 embed 规则），成功后按 ids 与 texts 一一对应写入该学科索引。 */
-    public EmbedResult indexContent(GatewayRequest req, List<String> ids) {
-        if (ids == null || ids.size() != req.texts().size()) {
-            return new EmbedResult(Status.REJECTED, Route.NONE, null, List.of("ids-mismatch"));
-        }
-        EmbedResult r = embed(req);
-        if (r.status() == Status.OK && r.vectors().size() == ids.size()) {
-            for (int i = 0; i < ids.size(); i++) {
-                index.put(req.subject(), ids.get(i), req.texts().get(i), r.vectors().get(i));
-            }
-        }
-        return r;
-    }
-
-    /** 检索：texts 仅一条查询；查询按 embed 规则判定与向量化，只在请求学科的索引内检索。 */
-    public RetrieveResult retrieve(GatewayRequest req, int topK) {
-        if (req.texts().size() != 1) {
-            return new RetrieveResult(Status.REJECTED, Route.NONE, null, List.of("QueryRequired"));
-        }
-        EmbedResult r = embed(req);
-        if (r.status() != Status.OK || r.vectors().isEmpty()) {
-            return new RetrieveResult(r.status(), r.route(), null, r.rejectedFields());
-        }
-        return new RetrieveResult(Status.OK, Route.CLOUD,
-            index.search(req.subject(), r.vectors().get(0), topK), List.of());
     }
 
     private EmbedResult routeEmbed(GatewayRequest req, List<String> hits) {

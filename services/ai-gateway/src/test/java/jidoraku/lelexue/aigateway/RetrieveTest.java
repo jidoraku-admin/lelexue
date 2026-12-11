@@ -13,56 +13,52 @@ import org.junit.jupiter.api.Test;
 
 class RetrieveTest {
     private final List<AuditLog.Entry> log = new ArrayList<>();
+    private final int[] calls = {0};
 
-    /** 玩具向量：apple→[1,0]，banana→[0,1]，其余→[1,1]。 */
-    private AiGateway gw() {
+    private AiGateway gw(boolean withIndex) {
         Clock clock = Clock.fixed(Instant.parse("2026-12-11T00:00:00Z"), ZoneOffset.UTC);
         ModelBackend cloud = new ModelBackend() {
             public String complete(GatewayRequest r) { return "ok"; }
             public List<List<Double>> embed(GatewayRequest r) {
-                List<List<Double>> out = new ArrayList<>();
-                for (String t : r.texts()) {
-                    out.add(t.contains("apple") ? List.of(1.0, 0.0) : t.contains("banana") ? List.of(0.0, 1.0)
-                        : List.of(1.0, 1.0));
-                }
-                return out;
+                calls[0]++;
+                return List.of(List.of(1.0, 0.0));
             }
         };
-        return new AiGateway(StudentDataDetector.withDefaults(), new RateLimiter(50, 60_000, clock),
+        var g = new AiGateway(StudentDataDetector.withDefaults(), new RateLimiter(10, 60_000, clock),
             cloud, null, log::add, clock);
-    }
-
-    private GatewayRequest req(String subject, Purpose p, List<String> fields, List<String> texts) {
-        return new GatewayRequest(subject, p, null, fields, texts, Map.of());
+        if (withIndex) {
+            var idx = new InMemoryContentIndex();
+            idx.add("english", "a", "apple", Map.of("unit", "1"), List.of(1.0, 0.0));
+            idx.add("english", "b", "banana", Map.of("unit", "2"), List.of(0.0, 1.0));
+            idx.add("math", "m", "triangle", Map.of("unit", "1"), List.of(1.0, 0.0));
+            g.withIndex(idx);
+        }
+        return g;
     }
 
     @Test
-    void retrievesNearestWithinSubjectOnly() {
-        var g = gw();
-        assertEquals(Status.OK, g.indexContent(
-            req("english", Purpose.EMBED_CONTENT, List.of("stem"), List.of("apple pie", "banana split")),
-            List.of("e1", "e2")).status());
-        g.indexContent(req("math", Purpose.EMBED_CONTENT, List.of("stem"), List.of("apple math")), List.of("m1"));
-
-        var r = g.retrieve(req("english", Purpose.EMBED_CONTENT, List.of("q"), List.of("an apple")), 5);
+    void retrievesOnlyWithinSubjectOrderedByScore() {
+        var r = gw(true).retrieve("english", "fruit", Map.of(), 5);
         assertEquals(Status.OK, r.status());
-        assertEquals(List.of("e1", "e2"), r.chunks().stream().map(ContentIndex.Chunk::id).toList());
-        assertTrue(r.chunks().get(0).score() > r.chunks().get(1).score());
-        assertEquals(1, g.retrieve(req("english", Purpose.EMBED_CONTENT, List.of("q"), List.of("an apple")), 1)
-            .chunks().size());
+        assertEquals(List.of("a", "b"), r.chunks().stream().map(Chunk::id).toList());
     }
 
     @Test
-    void studentDataQueryAndBadInputRejected() {
-        var g = gw();
-        g.indexContent(req("english", Purpose.EMBED_CONTENT, List.of("stem"), List.of("apple")), List.of("e1"));
-        var hit = g.retrieve(req("english", Purpose.EMBED_CONTENT, List.of("answers"), List.of("apple")), 3);
-        assertEquals(Status.REJECTED, hit.status());
-        assertTrue(hit.chunks().isEmpty());
-        assertEquals(Status.REJECTED,
-            g.retrieve(req("english", Purpose.EMBED_CONTENT, List.of("q"), List.of("a", "b")), 3).status());
-        assertEquals(Status.REJECTED, g.retrieve(req("english", Purpose.HINT, List.of("q"), List.of("apple")), 3).status());
-        assertEquals(Status.REJECTED, g.indexContent(
-            req("english", Purpose.EMBED_CONTENT, List.of("stem"), List.of("a", "b")), List.of("x")).status());
+    void filterNarrowsResults() {
+        var r = gw(true).retrieve("english", "fruit", Map.of("unit", "2"), 5);
+        assertEquals(List.of("b"), r.chunks().stream().map(Chunk::id).toList());
+    }
+
+    @Test
+    void forbiddenFilterKeyRejectedWithoutBackendCall() {
+        var r = gw(true).retrieve("english", "fruit", Map.of("answers", "x"), 5);
+        assertEquals(Status.REJECTED, r.status());
+        assertTrue(r.rejectedFields().contains("answers"));
+        assertEquals(0, calls[0]);
+    }
+
+    @Test
+    void notAvailableWithoutIndex() {
+        assertEquals(Status.NOT_AVAILABLE, gw(false).retrieve("english", "q", Map.of(), 3).status());
     }
 }
