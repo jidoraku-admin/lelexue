@@ -1,6 +1,6 @@
 # 语文第 1 单元试玩记录（CH-18-a）
 
-【运营｜语文｜#4】Issue #1536。依据：0039 裁-1（吸引性以试玩验证，未通过不进入 CH-18-b）。基线 main 462e0099。
+【运营｜语文｜#4】Issue #1536。依据：0039 裁-1（吸引性以试玩验证，未通过不进入 CH-18-b）。基线 main bafaa259（2026-12-11 更新）。
 
 ## 1. 本记录的边界
 
@@ -8,7 +8,7 @@
 - 第 2 节为脚本化核对（自动化测试），只能证明「流程跑得通」，**不能证明「首局有成就感」**。
 - 吸引性结论：**待真人试玩（未验证）**。不把自动化结果当作吸引性通过依据。
 
-## 2. 脚本化核对（基线 main 462e0099）
+## 2. 脚本化核对（基线 main bafaa259）
 
 | 项 | 方法 | 结果 |
 | --- | --- | --- |
@@ -18,9 +18,9 @@
 | 经验、等级、掌握判定与展示 | mastery_test、growth_panel_test | 通过 |
 | 跨会话进度、入口端到端、未成年人模式 | chinese_progress_sessions_test、entry_e2e_test、minor_mode_test | 通过 |
 
-`flutter analyze`：No issues found。`flutter test`：204 tests passed。
+`flutter analyze`：No issues found。`flutter test`：209 tests passed。assets/voice 下已有 28 个配音文件。
 
-已知缺口（来自 WBS）：CH-03-f 配音音频待补；S-09-h 首批框架验收尚未完成；CH-11-d 题库正文待抽查。这些会影响试玩体验，宜在真人试玩前补齐。
+缺口更新：CH-03-f（PR #2214，配音已入库）、S-09-h（PR #2362）已完成；仅剩 CH-11-d 题库正文抽查。
 
 ## 3. 真人试玩观察表（待填）
 
