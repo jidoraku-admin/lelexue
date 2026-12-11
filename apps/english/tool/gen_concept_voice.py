@@ -20,6 +20,11 @@ sys.path.insert(0, HERE)
 SPEAKERS = {"xiaoli", "ayuan", "tuantuan", "all"}
 
 
+def _norm(t):
+    """字幕用「 / 」分隔并列句时，与配音连读文本等价。"""
+    return " ".join(str(t).replace(" / ", " ").split()) if t is not None else None
+
+
 def validate(m):
     """返回错误列表：字段齐全、文件名唯一、角色合法、字幕与配音对应。"""
     errs = []
@@ -44,7 +49,7 @@ def validate(m):
         s = subs.get(ln.get("shot"))
         if not s:
             errs.append(f"{ln.get('shot')}: 无对应字幕")
-        elif s.get("en") != ln.get("text"):
+        elif _norm(s.get("en")) != _norm(ln.get("text")):
             errs.append(f"{ln.get('shot')}: 字幕与配音文本不一致")
     return errs
 
