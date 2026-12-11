@@ -29,15 +29,20 @@ WBS_ONLY = re.compile(r"^docs/planning/wbs-[^/]+\.md$")
 
 
 def classify(bodies, head_sha):
-    """返回 'pass' / 'fail' / 'none'：只看含 head sha 前 7 位的结论正文。"""
+    """返回 'pass' / 'fail' / 'none'：只看含 head sha 前 7 位的结论正文，以时间上最后一条为准。
+
+    bodies 须按时间先后排列。先「不通过」后对同一 head 重审「通过」时取通过
+    （例：审核在本分支补改后留言「新 head X，待重审」带了「不通过」，随后对 X 重审通过）；
+    先通过后又「需修复」则取不通过。
+    """
     s7 = head_sha[:7]
     verdict = "none"
     for body in bodies:
         if not body or s7 not in body:
             continue
         if any(w in body for w in FAIL_WORDS):
-            return "fail"
-        if "通过" in body:
+            verdict = "fail"
+        elif "通过" in body:
             verdict = "pass"
     return verdict
 
@@ -93,13 +98,14 @@ def lines(*args):
     return [json.loads(x) for x in gh("--paginate", *args).splitlines() if x.strip()]
 
 
-def main(n):
+def main(n, tries=10):
     repo = os.environ["GITHUB_REPOSITORY"]
     files = lines(f"repos/{repo}/pulls/{n}/files?per_page=100", "--jq", ".[].filename|tojson")
-    bodies = lines(f"repos/{repo}/issues/{n}/comments?per_page=100", "--jq", ".[].body|tojson")
-    bodies += lines(f"repos/{repo}/pulls/{n}/reviews?per_page=100", "--jq", ".[].body|tojson")
+    timed = lines(f"repos/{repo}/issues/{n}/comments?per_page=100", "--jq", "[.[]|[.created_at,.body]][]|tojson")
+    timed += lines(f"repos/{repo}/pulls/{n}/reviews?per_page=100", "--jq", "[.[]|[.submitted_at,.body]][]|tojson")
+    bodies = [b for _, b in sorted(timed, key=lambda t: t[0] or "")]
     ok, why = False, "未判定"
-    for i in range(10):  # 其他检查未完成或 mergeable_state 未算出时稍等重试
+    for i in range(tries):  # 其他检查未完成或 mergeable_state 未算出时稍等重试
         pr = json.loads(gh(f"repos/{repo}/pulls/{n}"))
         sha = pr["head"]["sha"]
         check_runs = lines(f"repos/{repo}/commits/{sha}/check-runs?per_page=100",
@@ -109,7 +115,7 @@ def main(n):
         ok, why = decide(pr, files, bodies, check_runs, runs)
         retry = not ok and ("未完成" in why or why == "mergeable_state=unknown"
                             or why == "mergeable_state=None")
-        if not retry:
+        if not retry or i == tries - 1:
             break
         time.sleep(30)
     print(f"PR #{n}: {'合并' if ok else '不合并'}（{why}）")
@@ -119,5 +125,23 @@ def main(n):
         print("已 squash 合并。")
 
 
+def sweep():
+    """看门狗用：对所有开放、非草稿 PR 各判定一次（不等待），满足 0073 即合并。
+
+    审核步骤末尾的合并只跑一次，当时检查未完成或 mergeable_state 未算出就会错过，
+    之后没有新审核就一直挂着；看门狗在每次 PR 关闭时补扫一遍。
+    """
+    repo = os.environ["GITHUB_REPOSITORY"]
+    nums = lines(f"repos/{repo}/pulls?state=open&per_page=100", "--jq", ".[]|select(.draft|not)|.number")
+    for n in nums:
+        try:
+            main(str(n), tries=1)
+        except Exception as e:  # 单个 PR 失败不影响其余
+            print(f"PR #{n}: 判定出错（{e}）")
+
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1] == "--sweep":
+        sweep()
+    else:
+        main(sys.argv[1])

@@ -1,0 +1,46 @@
+{
+  "unit": "chemistry.g9.v1.u04",
+  "game": "drop",
+  "knowledgePointId": "chemistry.g9.v1.u04.k006",
+  "level": 1,
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u4-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "questions": [
+    {
+      "id": "u4drop-q1",
+      "prompt": "氧气",
+      "answer": "element",
+      "explanation": "氧气只由氧元素组成，是单质。"
+    },
+    {
+      "id": "u4drop-q2",
+      "prompt": "水",
+      "answer": "compound",
+      "explanation": "水由氢、氧两种元素组成，是化合物。"
+    },
+    {
+      "id": "u4drop-q3",
+      "prompt": "铁",
+      "answer": "element",
+      "explanation": "铁只含铁元素，是单质。"
+    },
+    {
+      "id": "u4drop-q4",
+      "prompt": "二氧化碳",
+      "answer": "compound",
+      "explanation": "二氧化碳由碳、氧两种元素组成，是化合物。"
+    },
+    {
+      "id": "u4drop-q5",
+      "prompt": "氢气",
+      "answer": "element",
+      "explanation": "氢气只含氢元素，是单质。"
+    },
+    {
+      "id": "u4drop-q6",
+      "prompt": "氧化钙",
+      "answer": "compound",
+      "explanation": "氧化钙由钙、氧两种元素组成，是化合物。"
+    }
+  ]
+}

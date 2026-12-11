@@ -37,7 +37,8 @@
       "branch_prefix": "feat/math-",
       "enabled": true,
       "parallel": true,
-      "review_slots": 1
+      "review_slots": 1,
+      "slots": 4
     },
     {
       "key": "chinese",
@@ -46,7 +47,8 @@
       "branch_prefix": "feat/chinese-",
       "enabled": true,
       "parallel": true,
-      "review_slots": 3
+      "review_slots": 3,
+      "slots": 4
     },
     {
       "key": "physics",
@@ -55,7 +57,8 @@
       "branch_prefix": "feat/physics-",
       "enabled": true,
       "parallel": true,
-      "review_slots": 2
+      "review_slots": 2,
+      "slots": 4
     },
     {
       "key": "chemistry",
@@ -64,7 +67,8 @@
       "branch_prefix": "feat/chemistry-",
       "enabled": true,
       "parallel": true,
-      "review_slots": 2
+      "review_slots": 2,
+      "slots": 4
     },
     {
       "key": "plan-english",

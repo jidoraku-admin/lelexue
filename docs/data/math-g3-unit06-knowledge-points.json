@@ -1,0 +1,91 @@
+{
+  "source": "docs/source-texts/math-g3a-u06-p73..p91（仅内部核验，原文不入产品，见 0012）；清单为原创概括，对应 docs/data/math-g3-unit06-proofread.md",
+  "status": "数学第六单元「分数的初步认识」（书页 73–91）知识点清单（MA-19-6a，#3）。编码格式 <subject>.g<grade>.v<volume>.u<unit>.k<seq>（0029 第 4 条）。validation 为 pending，待 MA-RV-55 审核。level 只声明 1★（0009）。",
+  "subject": "math",
+  "grade": 3,
+  "volume": 1,
+  "units": {
+    "Unit 6": [
+      {
+        "id": "math.g3.v1.u06.k001",
+        "name": "认识几分之一：把整体平均分，取其中一份",
+        "pages": "74、75",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u06.k002",
+        "name": "分数的读法与各部分名称：分子、分母、分数线",
+        "pages": "75",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u06.k003",
+        "name": "几分之几：几个几分之一",
+        "pages": "76、77、79",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u06.k004",
+        "name": "同分母分数比较大小",
+        "pages": "77、78、79、80",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u06.k005",
+        "name": "分子是 1 的分数比较大小",
+        "pages": "77、79",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u06.k006",
+        "name": "同分母分数的加减法",
+        "pages": "81、83、84、91",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u06.k007",
+        "name": "1 减几分之几",
+        "pages": "82、83、91",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u06.k008",
+        "name": "分数的简单应用：剩余部分、比多少",
+        "pages": "82、83、84、89、91",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u06.k009",
+        "name": "一些物体的几分之一与几分之几",
+        "pages": "85、86、88",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u06.k010",
+        "name": "求一个数的几分之几（问题解决）",
+        "pages": "87、88、89、91",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "unit": "chemistry.g9.v1.u06",
+  "game": "drop",
+  "knowledgePointId": "chemistry.g9.v1.u06.k004",
+  "level": 1,
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u6-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "questions": [
+    {
+      "id": "u6drop-q1",
+      "prompt": "能使澄清石灰水变浑浊",
+      "answer": "co2",
+      "explanation": "二氧化碳与氢氧化钙反应生成白色碳酸钙沉淀。"
+    },
+    {
+      "id": "u6drop-q2",
+      "prompt": "能与血红蛋白结合，使人中毒",
+      "answer": "co",
+      "explanation": "一氧化碳使血红蛋白无法携带氧气。"
+    },
+    {
+      "id": "u6drop-q3",
+      "prompt": "固态叫干冰，可用于人工增雨",
+      "answer": "co2",
+      "explanation": "干冰是固态二氧化碳，升华吸热。"
+    },
+    {
+      "id": "u6drop-q4",
+      "prompt": "燃烧时火焰呈蓝色，可作气体燃料",
+      "answer": "co",
+      "explanation": "一氧化碳可以燃烧，放出大量热。"
+    },
+    {
+      "id": "u6drop-q5",
+      "prompt": "不燃烧也不支持燃烧，可用于灭火",
+      "answer": "co2",
+      "explanation": "二氧化碳不助燃且密度比空气大。"
+    },
+    {
+      "id": "u6drop-q6",
+      "prompt": "具有还原性，可用于冶炼金属",
+      "answer": "co",
+      "explanation": "一氧化碳能将氧化铜等还原成金属。"
+    }
+  ]
+}

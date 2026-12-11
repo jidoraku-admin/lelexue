@@ -8,7 +8,8 @@ import 'question.dart';
 ///
 /// 数据位于 [unit1QuestionsAssetPath]。原创题干与解释，不复制教材文字。
 /// 草稿：题目上线前需真人审核（#23 审核第 5 条），上线前需法务复核。
-const String unit1QuestionsAssetPath = 'assets/data/chemistry_unit1_questions.json';
+const String unit1QuestionsAssetPath =
+    'assets/data/chemistry_unit1_questions.json';
 
 /// 第一单元各题组的标识（与数据文件中的 `sets[].set` 对应）。
 const String unit1SetU1aL1 = 'U1A';
@@ -18,9 +19,13 @@ const String unit1SetU1bL2 = 'U1B-L2';
 const String unit1SetU1aL3 = 'U1A-L3';
 const String unit1SetU1bL3 = 'U1B-L3';
 
-/// 解析后的第一单元题组。
-class Unit1QuestionSet {
-  const Unit1QuestionSet({required this.safetyTip, required this.sets});
+/// 第二单元 2★ 题组标识（C2-05）。
+const String unit2SetL2 = 'U2-L2';
+const List<String> unit2Level3Sets = ['U2-K1-L3', 'U2-K2-L3', 'U2-K3-L3', 'U2-K4-L3'];
+
+/// 解析后的单元题组（C2-00：各单元共用同一格式，第一单元沿用旧名 [Unit1QuestionSet]）。
+class UnitQuestionSet {
+  const UnitQuestionSet({required this.safetyTip, required this.sets});
 
   /// 加热类安全提示（U1B 解释中已包含，界面可单独展示）。
   final String safetyTip;
@@ -32,14 +37,17 @@ class Unit1QuestionSet {
   List<Question> of(String set) {
     final list = sets[set];
     if (list == null) {
-      throw StateError('缺少第一单元题组 $set');
+      throw StateError('缺少题组 $set');
     }
     return list;
   }
 }
 
-/// 解析 chemistry_unit1_questions.json 的文本内容。格式不合法时抛出 FormatException。
-Unit1QuestionSet parseUnit1Questions(String raw) {
+/// 兼容旧名：第一单元题组即 [UnitQuestionSet]。
+typedef Unit1QuestionSet = UnitQuestionSet;
+
+/// 解析单元题目 JSON（如 chemistry_unit1_questions.json）的文本内容。格式不合法时抛出 FormatException。
+UnitQuestionSet parseUnitQuestions(String raw) {
   final root = jsonDecode(raw);
   if (root is! Map<String, dynamic>) {
     throw const FormatException('根节点必须是对象');
@@ -112,10 +120,23 @@ Unit1QuestionSet parseUnit1Questions(String raw) {
     }
     sets[name] = list;
   }
-  return Unit1QuestionSet(safetyTip: tip, sets: sets);
+  return UnitQuestionSet(safetyTip: tip, sets: sets);
+}
+
+/// 兼容旧名：解析第一单元题目。
+Unit1QuestionSet parseUnit1Questions(String raw) => parseUnitQuestions(raw);
+
+/// 第 [unit] 单元题目数据的资源路径（按单元号，C2-00）。
+String unitQuestionsAssetPath(int unit) =>
+    'assets/data/chemistry_unit${unit}_questions.json';
+
+/// 从资源包按单元号加载题组。
+Future<UnitQuestionSet> loadUnitQuestions(AssetBundle bundle, int unit) async {
+  return parseUnitQuestions(
+    await bundle.loadString(unitQuestionsAssetPath(unit)),
+  );
 }
 
 /// 从资源包加载第一单元题组。
-Future<Unit1QuestionSet> loadUnit1Questions(AssetBundle bundle) async {
-  return parseUnit1Questions(await bundle.loadString(unit1QuestionsAssetPath));
-}
+Future<Unit1QuestionSet> loadUnit1Questions(AssetBundle bundle) =>
+    loadUnitQuestions(bundle, 1);
