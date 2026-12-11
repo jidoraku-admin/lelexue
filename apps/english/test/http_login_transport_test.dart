@@ -14,7 +14,7 @@ void main() {
         httpLoginTransport(baseUrl: base, client: m),
       ).login('parent01', 'password1');
 
-  test('POST /api/identity/login，请求体只含 loginName 与 password', () async {
+  test('POST /api/identity/login，请求体含 type=parent、loginName 与 password', () async {
     late http.Request seen;
     final t = httpLoginTransport(
       baseUrl: base,
@@ -27,6 +27,7 @@ void main() {
     expect(seen.method, 'POST');
     expect(seen.url.toString(), 'https://api.example.test/api/identity/login');
     expect(jsonDecode(seen.body), {
+      'type': 'parent',
       'loginName': 'parent01',
       'password': 'password1',
     });
