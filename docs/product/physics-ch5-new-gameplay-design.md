@@ -1,6 +1,6 @@
 # 物理第五章新玩法设计（PH-5D，物理-194）
 
-> 状态：设计稿，提交审核泳道（PH-RV-69）含定稿；定稿前不开发 PH-503、PH-504（硬性规则 1）。
+> 状态：已定稿（PH-RV-69 审核泳道，main 26692b15，2026-12-11）；PH-503、PH-504 可按本稿开工。
 > 依据：WBS PH-5D、PH-503、PH-504；决定 0025 第 4 点（玩法分类）、0043（视觉健康）、0075（排期）；`docs/product/physics.md` 第 2.2、2.4、4 节、第 6.4 节（第五章行）；`docs/data/physics-g8a-ch02-06-knowledge-check.md` 第五章；第四章同类设计 `physics-ch4-new-gameplay-design.md`；第一章实现 `apps/physics/lib/ch01_observation*.dart`、`ch01_boss_logic.dart`。
 > 本文件只把第一章已验收口径套用到第五章，不改学习路径与游戏机制。内容为物理原创，不引用教材原文。第五章第 5 节望远镜工坊关属 PH-WD，不在本文件范围。
 
