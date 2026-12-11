@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -15,6 +16,24 @@ void main() {
         reason: c.shot,
       );
     }
+  });
+
+  test('配音路径与 manifest 的文件名一致，开场镜无配音', () {
+    final lines =
+        (jsonDecode(
+              File(
+                '../../docs/data/english-u1-concept-anim-002-voice.json',
+              ).readAsStringSync(),
+            )
+            as Map)['lines']
+        as List;
+    for (final l in lines) {
+      expect(
+        ConceptAnimation002Page.voicePath(l['shot'] as String),
+        'voice/concept/002/${l['file']}',
+      );
+    }
+    expect(ConceptAnimation002Page.voicePath('c2-1'), isNull);
   });
 
   testWidgets('告别页：显示字幕，可跳过', (tester) async {
