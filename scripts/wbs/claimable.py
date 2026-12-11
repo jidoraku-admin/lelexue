@@ -33,19 +33,70 @@ def claim_gates():
     return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
+UNIT_GATE = re.compile(r"第([一二三四五六七八九十]+)单元开工决定")
+# 这些门槛不是单元开工决定能解开的：仍一律阻塞
+HARD_GATES = ("0030 第 5 条", "S-20、S-21 为后续", "冻结", "待总监裁定")
+
+
+def start_decisions():
+    """docs/automation/start-decisions.json：各科已由总监做出开工决定的单元（{科目: {"第二单元": "依据"}}）。"""
+    path = "docs/automation/start-decisions.json"
+    if not os.path.exists(path):
+        return {}
+    data = json.load(open(path, encoding="utf-8"))
+    return {k: v for k, v in data.items() if not k.startswith("_")}
+
+
+def start_gate_blocked(text, started_units):
+    """开工门槛是否仍阻塞本行。text 为依赖列与状态列；started_units 为本科已开工单元（如 {"第二单元"}）。
+    没有开工门槛 → False；门槛里提到的「第X单元开工决定」全部已开工且没有硬门槛 → False；否则 True。"""
+    if not re.search(r"开工(条件|决定)", text):
+        return False
+    if any(k in text for k in HARD_GATES):
+        return True
+    units = {f"第{u}单元" for u in UNIT_GATE.findall(text)}
+    return not units or not units <= set(started_units)
+
+
 def claimed_ids():
     """标题带 WBS 编号（如「（CH-15-a）」）的 issue/PR 视为该行已被认领或已产出，不再认领。"""
     # 只计入仍在进行的 issue，或已合并的 PR；已关闭未合并的旧认领不再占位
     # 已关闭的旧认领不占位；仍开着但 72 小时内无更新的 issue 视为僵尸认领，不再占位（否则会永久锁住该行）
     import datetime as _dt
     cutoff = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=72)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    out = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/issues?state=all&per_page=100",
+    # 只取开放且 72 小时内有更新的（since 按 updated_at 过滤），不再翻全部历史 issue：
+    # 原来 state=all 每次约 20 页请求，多槽并发时会耗尽仓库 GITHUB_TOKEN 的每小时额度（2026-12-11 PR 检查因此报限流）
+    out = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/issues?state=open&since={cutoff}&per_page=100",
                           "--jq", ".[] | select((.state == \"open\" and .updated_at >= \"" + cutoff + "\")) | .title"],
                          capture_output=True, text=True)
     ids = set()
     for line in out.stdout.splitlines():
         ids.update(CLAIM_TITLE.findall(line))
     return ids
+
+
+def open_prs():
+    """开放 PR 的编号、标题与分支（一次请求）。接口失败时返回空表，不阻塞认领。"""
+    out = subprocess.run(["gh", "api", f"repos/{REPO}/pulls?state=open&per_page=100",
+                          "--jq", "[.[] | {number, title, ref: .head.ref}]"],
+                         capture_output=True, text=True)
+    try:
+        return json.loads(out.stdout or "[]")
+    except ValueError:
+        return []
+
+
+def match_inflight(prs, row_ids):
+    """决定 0074 第 1 条：标题或分支名写着某行编号的开放 PR，视为该行在途，不再认领（避免同一行两份产出）。
+    返回 {行号: PR 号}。编号前后不能紧贴字母或数字（EN-T-01 不匹配 EN-T-018）。"""
+    hit = {}
+    for rid in row_ids:
+        pat = re.compile(r"(?<![A-Za-z0-9])" + re.escape(rid) + r"(?![A-Za-z0-9])")
+        for p in prs:
+            if pat.search(p.get("title", "")) or pat.search(p.get("ref", "")):
+                hit[rid] = p["number"]
+                break
+    return hit
 
 
 def load_rows():
@@ -135,7 +186,9 @@ def main():
     rows = load_rows()
     claimed = claimed_ids()
     gates = claim_gates()
+    started = set(start_decisions().get(prefix, {}))
     idx = num_index(rows)
+    inflight = match_inflight(open_prs(), [k for k, v in rows.items() if v["file"].startswith(f"wbs-{prefix}")])
     claim, blocked = [], []
     for rid, r in rows.items():
         if not r["file"].startswith(f"wbs-{prefix}"):
@@ -143,6 +196,13 @@ def main():
         if "RV" in rid or "审核" in r["lane"] or effective_done(r):
             continue
         if rid in claimed:
+            continue
+        # 决定 0074：本行已有在途 PR 时不再认领；其他不冲突的行照常认领（科目不因在途 PR 整科停等）
+        if rid in inflight:
+            blocked.append({"id": rid, "waiting_for": f"在途 PR #{inflight[rid]}"})
+            continue
+        # 英语「产出审核」行（题目审核、审核合并 #N 等）由审核泳道执行，不进入开发认领队列（S-44-02）
+        if r["file"].startswith("wbs-english") and "审核" in (r["title"] + r["sec"]):
             continue
         if rid in gates:
             blocked.append({"id": rid, "waiting_for": "外部门槛：" + gates[rid]})
@@ -158,8 +218,13 @@ def main():
                 or r["status"].startswith("进行中")
                 or ("已定" in r["status"] and "可开工" in r["status"])):
             continue
-        if re.search(r"开工(条件|决定)", r["dep"] + r["status"]):
+        gate_text = r["dep"] + r["status"]
+        if start_gate_blocked(gate_text, started):
             blocked.append({"id": rid, "waiting_for": "开工决定（总监）"})
+            continue
+        # 单元已开工、但本行仍未定稿：先由审核泳道定稿（review_dispatch 派发），开发槽不认领（硬性规则 1）
+        if re.search(r"开工(条件|决定)", gate_text) and ("未定稿" in r["status"] or "待总监定稿" in r["status"]):
+            blocked.append({"id": rid, "waiting_for": "定稿（审核泳道）"})
             continue
         unmet = None
         for t in dep_ids(r["dep"] + " " + r["status"], rows):
@@ -182,7 +247,7 @@ def main():
     # 决定型定稿应写「已完成（定稿，决定号）」；开发型应写「已定（…可开工）」。输出到 stderr，不影响 JSON。
     for b in blocked:
         t = b.get("waiting_for", "")
-        if not isinstance(t, str) or not t or t.startswith(("外部门槛", "开工决定")):
+        if not isinstance(t, str) or not t or t.startswith(("外部门槛", "开工决定", "在途 PR", "定稿")):
             continue
         for mid, m in rows.items():
             if not (mid == t or mid.startswith(t + "-")):

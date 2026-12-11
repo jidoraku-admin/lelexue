@@ -8,6 +8,7 @@ import 'concept_animation.dart';
 import '../unlock/island1_intro.dart';
 import 'judge.dart';
 import 'shishi_guide.dart';
+import '../units/unit_manifest.dart';
 
 class Unit01Page extends StatefulWidget {
   const Unit01Page({
@@ -17,7 +18,11 @@ class Unit01Page extends StatefulWidget {
     this.onMasteryDrafts,
     this.service,
     this.showConcepts = true,
+    this.spec,
   });
+
+  /// 单元清单项（向导开场白与答对文案）；为空时用第 1 单元默认。
+  final UnitSpec? spec;
 
   /// 是否在 match_viewpoint 题前播概念动画（MA-03-i）；判题类测试可关。
   final bool showConcepts;
@@ -101,7 +106,7 @@ class _Unit01PageState extends State<Unit01Page> {
     setState(() {
       _solved = correct;
       _guide = correct ? ShishiState.cheer : ShishiState.wrong;
-      _feedback = correct ? '对啦！你已经会从不同的地方看啦。' : (item.hint ?? '别着急，换个角度再看一次。');
+      _feedback = correct ? (widget.spec ?? mathUnitManifest.first).correctText : (item.hint ?? '别着急，换个角度再看一次。');
     });
   }
 
@@ -150,18 +155,27 @@ class _Unit01PageState extends State<Unit01Page> {
         children: [
           ShishiGuide(service: _service, state: _guide),
           const SizedBox(height: 8),
-          const Text(
-            '视视：我是视视！同一个东西，换个地方看，样子可能不一样哦。',
-            key: Key('guide-opening'),
+          Text(
+            (widget.spec ?? mathUnitManifest.first).guideOpening,
+            key: const Key('guide-opening'),
           ),
           const SizedBox(height: 12),
+          if (item.imageAsset != null) ...[
+            Image.asset(
+              item.imageAsset!,
+              key: const Key('prompt-image'),
+              height: 160,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+            const SizedBox(height: 8),
+          ],
           Text(
             item.prompt,
             key: const Key('prompt'),
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 16),
-          for (final option in item.options)
+          for (final option in displayOptions(item))
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: ElevatedButton(

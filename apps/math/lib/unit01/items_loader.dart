@@ -12,7 +12,8 @@ const Set<String> unit01Games = {'match_viewpoint', 'observe_choice'};
 const String _itemTypePrefix = 'math.';
 
 /// 解析数据文件的全文。格式不合法时抛出 [FormatException]。
-List<Unit01Item> parseUnit01Items(String source) {
+List<Unit01Item> parseUnit01Items(String source, {Set<String>? allowedGames}) {
+  final games = allowedGames ?? unit01Games;
   final decoded = jsonDecode(source);
   if (decoded is! Map<String, dynamic>) {
     throw const FormatException('根节点必须是对象');
@@ -34,7 +35,9 @@ List<Unit01Item> parseUnit01Items(String source) {
       throw const FormatException('knowledgePoints 不能为空');
     }
     final id = kps.first;
-    final prompt = _requireString(_requireMap(entry, 'stem'), 'text');
+    final stem = _requireMap(entry, 'stem');
+    final prompt = _requireString(stem, 'text');
+    final imageAsset = _optionalString(stem, 'image');
     final options = _requireList(entry, 'options')
         .map((o) => o is Map<String, dynamic> ? _requireString(o, 'text') : throw const FormatException('选项必须是对象'))
         .toList();
@@ -58,7 +61,7 @@ List<Unit01Item> parseUnit01Items(String source) {
       throw FormatException('id 重复：$id');
     }
     if (!itemType.startsWith(_itemTypePrefix) ||
-        !unit01Games.contains(itemType.substring(_itemTypePrefix.length))) {
+        !games.contains(itemType.substring(_itemTypePrefix.length))) {
       throw FormatException('未知题型 $itemType（$id）');
     }
     if (options.length < 2 || options.toSet().length != options.length) {
@@ -76,6 +79,7 @@ List<Unit01Item> parseUnit01Items(String source) {
           if (i != index) options[i],
       ],
       hint: hint,
+      imageAsset: imageAsset,
     ));
   }
   return items;

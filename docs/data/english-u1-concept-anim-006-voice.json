@@ -1,0 +1,26 @@
+{
+  "version": "1",
+  "unit": "english.g3.v1.u1",
+  "animation": "concept-006",
+  "title": "互相介绍",
+  "source": "docs/product/english-u1-concept-anim-006.md",
+  "wbs": "EN-T-041",
+  "defaults": { "rate": 0.8, "gap_ms": 1000, "format": "mp3", "sample_rate": 44100, "lufs": -16, "max_ratio_of_slot": 0.7 },
+  "note": "与故事段 english-u1-voice-manifest.json 分开存放；声线与交付规格沿用 english-u1-voiceover.md；音频由 0068 的 CI 流程生成，本文件不含音频。第 7 镜玩家名由播放器本地替换，不预录，故 lines 不含 c6-7。",
+  "lines": [
+    { "shot": "c6-2", "speaker": "xiaoli", "text": "Hi, Tuantuan.", "slot_s": 7, "repeat": 2, "rate": 0.95, "gap_ms": 600, "core": true, "file": "c6-2.mp3" },
+    { "shot": "c6-3", "speaker": "xiaoli", "text": "I'm Xiaoli.", "slot_s": 7, "repeat": 2, "rate": 0.9, "gap_ms": 600, "core": true, "file": "c6-3.mp3" },
+    { "shot": "c6-4", "speaker": "tuantuan", "text": "Hi, Xiaoli. I'm Tuantuan.", "slot_s": 9, "repeat": 1, "core": true, "file": "c6-4.mp3" },
+    { "shot": "c6-5", "speaker": "ayuan", "text": "Hi, ___. I'm ___.", "slot_s": 9, "repeat": 1, "gap_ms": 700, "core": true, "file": "c6-5.mp3" },
+    { "shot": "c6-6", "speaker": "ayuan", "text": "Hi, Tuantuan. I'm Ayuan.", "slot_s": 8, "repeat": 2, "core": true, "file": "c6-6.mp3" }
+  ],
+  "subtitles": [
+    { "shot": "c6-1", "start_s": 0, "end_s": 5, "zh": "第一次见面，怎么互相介绍？", "en": null },
+    { "shot": "c6-2", "start_s": 5, "end_s": 12, "zh": "嗨，团团。", "en": "Hi, Tuantuan." },
+    { "shot": "c6-3", "start_s": 12, "end_s": 19, "zh": "我是小栗。", "en": "I'm Xiaoli." },
+    { "shot": "c6-4", "start_s": 19, "end_s": 28, "zh": "嗨，小栗。我是团团。", "en": "Hi, Xiaoli. I'm Tuantuan." },
+    { "shot": "c6-5", "start_s": 28, "end_s": 37, "zh": "嗨，___。我是___。", "en": "Hi, ___. I'm ___.", "hint_zh": "先叫对方的名字，再说自己是谁。" },
+    { "shot": "c6-6", "start_s": 37, "end_s": 45, "zh": "嗨，团团。我是阿圆。", "en": "Hi, Tuantuan. I'm Ayuan." },
+    { "shot": "c6-7", "start_s": 45, "end_s": 50, "zh": "嗨，小栗。我是___。", "en": "Hi, Xiaoli. I'm ___." }
+  ]
+}

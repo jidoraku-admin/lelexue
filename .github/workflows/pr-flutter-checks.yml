@@ -12,7 +12,9 @@ permissions:
 
 jobs:
   flutter:
-    runs-on: ubuntu-latest
+    # 按作业分流到 Lisa 自托管运行器：仓库变量 SELF_HOSTED_JOBS 为逗号分隔、无空格的清单（本作业的名字是 flutter），
+    # 命中的作业用 [self-hosted, lelexue]，其余照旧托管；清空变量即全部退回托管。fork 的 PR 一律托管。
+    runs-on: ${{ (contains(format(',{0},', vars.SELF_HOSTED_JOBS), ',flutter,') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","lelexue"]') || 'ubuntu-latest' }}
     timeout-minutes: 45
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -27,7 +29,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: true
+          cache: ${{ runner.environment == 'github-hosted' }}
 
       - name: 找出需要测试的包
         id: pk
@@ -74,4 +76,9 @@ jobs:
           \`\`\`
           </details>"
           fi
-          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$BODY" >/dev/null
+          # 贴评论失败（如仓库 GITHUB_TOKEN 每小时额度耗尽）不影响检查结论：结论只看上一步测试结果
+          for TRY in 1 2 3; do
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$BODY" >/dev/null && break
+            echo "贴结果评论失败（第 $TRY 次），稍后重试。"; sleep $((TRY * 20))
+          done
+          exit 0

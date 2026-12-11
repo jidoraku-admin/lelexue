@@ -1,0 +1,243 @@
+// MA-30：单元清单、按单元号加载、可选题干图片。
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_math/unit01/items_loader.dart';
+import 'package:lelexue_math/unit01/unit01_loader.dart';
+import 'package:lelexue_math/units/unit_manifest.dart';
+import 'package:lelexue_math/unlock/island_unlock.dart';
+import 'package:material_ui/material_ui.dart';
+
+String _one(Map<String, dynamic> stem, {String type = 'math.observe_choice'}) =>
+    jsonEncode({
+      'items': [
+        {
+          'itemType': type,
+          'knowledgePoints': ['math.g3.v1.u02.k001'],
+          'stem': stem,
+          'options': [
+            {'text': 'A'},
+            {'text': 'B'},
+          ],
+          'answer': {'kind': 'choice', 'index': 0},
+        },
+      ],
+    });
+
+void main() {
+  test('清单：单元号唯一，第 1 单元有数据，岛屿表与解锁表由清单生成', () {
+    final nos = mathUnitManifest.map((u) => u.unitNo).toList();
+    expect(nos.toSet().length, nos.length);
+    expect(unitSpecFor(1)!.hasData, isTrue);
+    expect(unitSpecFor(2)!.hasData, isTrue);
+    expect(unitSpecFor(9), isNull);
+    expect(mathIslands.map((i) => i.name), ['观察物体', '混合运算', '量一量岛', '乘法游乐园', '线角岛', '分数小岛', '复习总站']);
+    expect(unitSpecFor(4)!.hasData, isTrue);
+    expect(unitSpecFor(5)!.hasData, isTrue);
+    expect(unitSpecFor(6)!.hasData, isTrue);
+    expect(unitSpecFor(7)!.hasData, isTrue);
+    expect(unitSpecFor(3)!.hasData, isTrue);
+    expect(const IslandUnlockTable().levelFor(2), 2);
+  });
+
+  test('允许题型按单元清单校验', () {
+    final src = _one({'text': '题'}, type: 'math.match_viewpoint');
+    expect(
+      () => parseUnit01Items(src, allowedGames: {'observe_choice'}),
+      throwsFormatException,
+    );
+    expect(
+      parseUnit01Items(src, allowedGames: {'match_viewpoint'}),
+      hasLength(1),
+    );
+  });
+
+  test('题干图片可选：有则解析，无则为空', () {
+    expect(parseUnit01Items(_one({'text': '题'})).single.imageAsset, isNull);
+    expect(
+      parseUnit01Items(_one({'text': '题', 'image': 'assets/images/a.png'}))
+          .single
+          .imageAsset,
+      'assets/images/a.png',
+    );
+  });
+
+  test('MA-17：第 2 岛数据与 docs/data 同源，66 题、11 个知识点各 6 题', () {
+    final asset = File('assets/data/math-g3-unit02-items.json')
+        .readAsStringSync();
+    expect(
+      asset,
+      File('../../docs/data/math-g3-unit02-items.json').readAsStringSync(),
+    );
+    final spec = unitSpecFor(2)!;
+    expect(
+      parseUnit01Items(asset, allowedGames: spec.allowedGames),
+      hasLength(66),
+    );
+    final json = jsonDecode(asset) as Map<String, dynamic>;
+    final perKp = <String, int>{};
+    for (final i in json['items'] as List) {
+      final kp = (i['knowledgePoints'] as List).single as String;
+      perKp[kp] = (perKp[kp] ?? 0) + 1;
+    }
+    expect(perKp.length, 11);
+    expect(perKp.values.every((n) => n == 6), isTrue);
+  });
+
+  test('MA-19-3b：第 3 岛数据与 docs/data 同源，60 题、10 个知识点各 6 题', () {
+    final asset =
+        File('assets/data/math-g3-unit03-items.json').readAsStringSync();
+    expect(
+      asset,
+      File('../../docs/data/math-g3-unit03-items.json').readAsStringSync(),
+    );
+    final spec = unitSpecFor(3)!;
+    expect(
+      parseUnit01Items(asset, allowedGames: spec.allowedGames),
+      hasLength(60),
+    );
+    final json = jsonDecode(asset) as Map<String, dynamic>;
+    final perKp = <String, int>{};
+    for (final i in json['items'] as List) {
+      final kp = (i['knowledgePoints'] as List).single as String;
+      perKp[kp] = (perKp[kp] ?? 0) + 1;
+    }
+    expect(perKp.length, 10);
+    expect(perKp.values.every((n) => n == 6), isTrue);
+  });
+
+  testWidgets('第 3 岛按清单加载题目', (tester) async {
+    final source =
+        File('assets/data/math-g3-unit03-items.json').readAsStringSync();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Unit01Loader(unitNo: 3, loadSource: () async => source),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('题目数据读取失败'), findsNothing);
+    expect(find.textContaining('1 厘米里面有几个 1 毫米'), findsOneWidget);
+  });
+
+  test('MA-19-4b：第 4 岛数据与 docs/data 同源，72 题、12 个知识点各 6 题', () {
+    final asset =
+        File('assets/data/math-g3-unit04-items.json').readAsStringSync();
+    expect(
+      jsonDecode(asset),
+      jsonDecode(
+        File('../../docs/data/math-g3-unit04-items.json').readAsStringSync(),
+      ),
+    );
+    final spec = unitSpecFor(4)!;
+    expect(
+      parseUnit01Items(asset, allowedGames: spec.allowedGames),
+      hasLength(72),
+    );
+    final json = jsonDecode(asset) as Map<String, dynamic>;
+    final perKp = <String, int>{};
+    for (final i in json['items'] as List) {
+      final kp = (i['knowledgePoints'] as List).single as String;
+      perKp[kp] = (perKp[kp] ?? 0) + 1;
+    }
+    expect(perKp.length, 12);
+    expect(perKp.values.every((n) => n == 6), isTrue);
+  });
+
+  test('MA-19-5b：第 5 岛数据与 docs/data 同源，54 题、9 个知识点各 6 题', () {
+    final asset =
+        File('assets/data/math-g3-unit05-items.json').readAsStringSync();
+    expect(
+      jsonDecode(asset),
+      jsonDecode(
+        File('../../docs/data/math-g3-unit05-items.json').readAsStringSync(),
+      ),
+    );
+    final spec = unitSpecFor(5)!;
+    expect(
+      parseUnit01Items(asset, allowedGames: spec.allowedGames),
+      hasLength(54),
+    );
+    final json = jsonDecode(asset) as Map<String, dynamic>;
+    final perKp = <String, int>{};
+    for (final i in json['items'] as List) {
+      final kp = (i['knowledgePoints'] as List).single as String;
+      perKp[kp] = (perKp[kp] ?? 0) + 1;
+    }
+    expect(perKp.length, 9);
+    expect(perKp.values.every((n) => n == 6), isTrue);
+  });
+
+  test('MA-19-6b：第 6 岛数据与 docs/data 同源，60 题、10 个知识点各 6 题', () {
+    final asset =
+        File('assets/data/math-g3-unit06-items.json').readAsStringSync();
+    expect(
+      jsonDecode(asset),
+      jsonDecode(
+        File('../../docs/data/math-g3-unit06-items.json').readAsStringSync(),
+      ),
+    );
+    final spec = unitSpecFor(6)!;
+    expect(
+      parseUnit01Items(asset, allowedGames: spec.allowedGames),
+      hasLength(60),
+    );
+    final json = jsonDecode(asset) as Map<String, dynamic>;
+    final perKp = <String, int>{};
+    for (final i in json['items'] as List) {
+      final kp = (i['knowledgePoints'] as List).single as String;
+      perKp[kp] = (perKp[kp] ?? 0) + 1;
+    }
+    expect(perKp.length, 10);
+    expect(perKp.values.every((n) => n == 6), isTrue);
+  });
+
+  test('MA-19-7b：第 7 岛数据与 docs/data 同源，78 题、13 个知识点各 6 题', () {
+    final asset =
+        File('assets/data/math-g3-unit07-items.json').readAsStringSync();
+    expect(
+      jsonDecode(asset),
+      jsonDecode(
+        File('../../docs/data/math-g3-unit07-items.json').readAsStringSync(),
+      ),
+    );
+    final spec = unitSpecFor(7)!;
+    expect(
+      parseUnit01Items(asset, allowedGames: spec.allowedGames),
+      hasLength(78),
+    );
+    final json = jsonDecode(asset) as Map<String, dynamic>;
+    final perKp = <String, int>{};
+    for (final i in json['items'] as List) {
+      final kp = (i['knowledgePoints'] as List).single as String;
+      perKp[kp] = (perKp[kp] ?? 0) + 1;
+    }
+    expect(perKp.length, 13);
+    expect(perKp.values.every((n) => n == 6), isTrue);
+  });
+
+  testWidgets('第 2 岛按清单加载题目', (tester) async {
+    final source = File('assets/data/math-g3-unit02-items.json')
+        .readAsStringSync();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Unit01Loader(unitNo: 2, loadSource: () async => source),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('题目数据读取失败'), findsNothing);
+    expect(find.textContaining('48 − 15 + 7'), findsOneWidget);
+  });
+
+  testWidgets('未入库数据的单元显示读取失败而非崩溃', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(body: Unit01Loader(unitNo: 9))),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('题目数据读取失败'), findsOneWidget);
+  });
+}

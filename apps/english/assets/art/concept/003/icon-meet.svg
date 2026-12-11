@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>见面图标：两人相向走近</title>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="15" y="15" width="190" height="190" rx="28" fill="#fdf2d8"/>
+<circle cx="70" cy="90" r="22" fill="#f4c89a"/><path d="M70 112 V150 M70 150 L55 180 M70 150 L85 180" fill="none"/>
+<circle cx="150" cy="90" r="22" fill="#f4c89a"/><path d="M150 112 V150 M150 150 L135 180 M150 150 L165 180" fill="none"/>
+<path d="M92 50 H128 M118 40 L128 50 L118 60" fill="none"/>
+</g>
+</svg>

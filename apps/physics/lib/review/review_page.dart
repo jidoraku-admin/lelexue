@@ -14,7 +14,14 @@ class ReviewCardResult {
 }
 
 class ReviewPage extends StatefulWidget {
-  const ReviewPage({super.key, required this.session, required this.onFinished});
+  const ReviewPage({
+    super.key,
+    required this.session,
+    required this.onFinished,
+    this.title = '第一章 复习',
+  });
+
+  final String title;
 
   final ReviewSession session;
   final void Function(List<ReviewCardResult> results) onFinished;
@@ -69,7 +76,7 @@ class _ReviewPageState extends State<ReviewPage> {
       WidgetsBinding.instance.addPostFrameCallback((_) => widget.onFinished(results));
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('第一章 复习')),
+      appBar: AppBar(title: Text(widget.title)),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: widget.session.isEmpty

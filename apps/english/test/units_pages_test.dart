@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/ui/falling_game_page.dart';
 import 'package:lelexue_english/ui/guess_game_page.dart';
 import 'package:lelexue_english/ui/match_game_page.dart';
@@ -28,6 +29,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() {
+    SpeechPlayer.enabled = false;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMessageHandler('flutter/assets', (message) async {
           final key = utf8.decode(message!.buffer.asUint8List());
@@ -68,6 +70,20 @@ void main() {
       );
       await settleUntil(tester, find.byType(InkWell));
       expect(find.byType(GridView), findsOneWidget, reason: '$unit 翻卡');
+      // 翻卡由共通配对引擎驱动：16 张牌，翻两张记一次，错配后自动翻回。
+      expect(find.textContaining('已翻 0 次'), findsOneWidget, reason: unit);
+      final cards = find.descendant(
+        of: find.byType(GridView),
+        matching: find.byType(InkWell),
+      );
+      expect(cards, findsNWidgets(16), reason: unit);
+      await tester.tap(cards.at(0));
+      await tester.pump();
+      await tester.tap(cards.at(1));
+      await tester.pump();
+      expect(find.textContaining('已翻 1 次'), findsOneWidget, reason: unit);
+      await settle(tester, rounds: 10);
+      expect(find.textContaining('已翻 1 次'), findsOneWidget, reason: unit);
 
       await tester.pumpWidget(const SizedBox());
       await settle(tester, rounds: 2);

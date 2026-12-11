@@ -67,27 +67,27 @@ const List<SubjectModule> subjectRegistry = [
   SubjectModule(
     code: SubjectCode.english,
     displayName: '英语',
-    entry: english.buildSubjectEntry,
+    stagedEntry: english.buildSubjectEntry,
   ),
   SubjectModule(
     code: SubjectCode.math,
     displayName: '数学',
-    entry: math.buildSubjectEntry,
+    stagedEntry: math.buildSubjectEntry,
   ),
   SubjectModule(
     code: SubjectCode.chinese,
     displayName: '语文',
-    entry: chinese.buildSubjectEntry,
+    stagedEntry: chinese.buildSubjectEntry,
   ),
   SubjectModule(
     code: SubjectCode.physics,
     displayName: '物理',
-    entry: physics.buildSubjectEntry,
+    stagedEntry: physics.buildSubjectEntry,
   ),
   SubjectModule(
     code: SubjectCode.chemistry,
     displayName: '化学',
-    entry: chemistry.buildSubjectEntry,
+    stagedEntry: chemistry.buildSubjectEntry,
   ),
 ];
 

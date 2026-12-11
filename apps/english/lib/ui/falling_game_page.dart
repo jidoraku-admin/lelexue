@@ -7,14 +7,15 @@ import 'package:material_ui/material_ui.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
 import '../domain/encouragement.dart';
-import '../domain/falling_round.dart';
+import '../domain/falling_round.dart' show FallingSpeed;
+import '../domain/kit_falling_round.dart';
 import '../domain/english_game_adapter.dart';
 import '../domain/game_item.dart';
 import '../domain/unit.dart';
 
 enum FallingKind { frog, plane }
 
-/// 下落类小游戏：青蛙吃虫、打飞机。规则相同（见 FallingRound），只换画面与操作的故事。
+/// 下落类小游戏：青蛙吃虫、打飞机。规则相同（见 KitFallingRound），只换画面与操作的故事。
 class FallingGamePage extends StatefulWidget {
   const FallingGamePage({
     super.key,
@@ -46,7 +47,7 @@ class _FallingGamePageState extends State<FallingGamePage> {
   );
   final SpeechPlayer _speech = SpeechPlayer();
   late final Random _random = Random(widget.seed);
-  FallingRound? _round;
+  KitFallingRound? _round;
   FallingSpeed _speed = FallingSpeed.slow;
   final List<_Falling> _items = [];
   Timer? _timer;
@@ -74,7 +75,7 @@ class _FallingGamePageState extends State<FallingGamePage> {
     _items.clear();
     _tick = 0;
     _toast = null;
-    _round = FallingRound(
+    _round = KitFallingRound(
       items: wordsToItems(unit.words),
       goal: _goal,
       scoreForStreak: pointsForStreak,
@@ -117,7 +118,7 @@ class _FallingGamePageState extends State<FallingGamePage> {
     });
   }
 
-  void _tapItem(_Falling item, FallingRound round) {
+  void _tapItem(_Falling item, KitFallingRound round) {
     if (round.isOver) {
       return;
     }
@@ -186,7 +187,7 @@ class _FallingGamePageState extends State<FallingGamePage> {
   Widget _playfield(
     BuildContext context,
     Unit unit,
-    FallingRound round,
+    KitFallingRound round,
     bool isFrog,
   ) {
     final theme = Theme.of(context);
@@ -214,7 +215,7 @@ class _FallingGamePageState extends State<FallingGamePage> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '分数 ${round.points}   进度 ${round.score}/$_goal   ${List.filled(round.lives.clamp(0, 3), '❤').join()}',
+                    '分数 ${round.points}   进度 ${round.score}/${round.goal}   ${List.filled(round.lives.clamp(0, 3), '❤').join()}',
                     style: theme.textTheme.titleMedium,
                   ),
                 ],

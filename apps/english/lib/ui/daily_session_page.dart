@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/av_safety.dart';
+import '../domain/daily_complete.dart';
 import '../domain/daily_gather.dart';
 import '../domain/daily_session.dart';
 import '../domain/story_player.dart';
@@ -20,6 +24,9 @@ class DailySessionPage extends StatefulWidget {
     this.storySegments,
     this.onOpenLearn,
     this.onOpenReview,
+    this.loadComplete,
+    this.restTick = const Duration(minutes: 1),
+    this.restTickCredit,
   });
 
   final String unitCode;
@@ -32,12 +39,77 @@ class DailySessionPage extends StatefulWidget {
   final AsyncCallback? onOpenLearn;
   final AsyncCallback? onOpenReview;
 
+  /// 读取完成页内容（今日已完成与明日预告，EN-T-024）；为空或读取失败时只显示默认完成语。
+  final Future<DailyCompleteSummary?> Function()? loadComplete;
+
+  /// 休息提示的计时粒度（0043 第 5 条：连续学习约 20 分钟提示休息）。
+  final Duration restTick;
+
+  /// 每次计时累计的学习时长；默认等于 [restTick]，测试可放大以快进。
+  final Duration? restTickCredit;
+
   @override
   State<DailySessionPage> createState() => _DailySessionPageState();
 }
 
 class _DailySessionPageState extends State<DailySessionPage> {
   late final DailySession _session = DailySession(widget.plan);
+  final RestReminder _rest = RestReminder();
+  Timer? _restTimer;
+  DailyCompleteSummary? _summary;
+  bool _summaryRequested = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _restTimer = Timer.periodic(widget.restTick, (_) {
+      if (!mounted) return;
+      setState(
+        () => _rest.addStudyTime(widget.restTickCredit ?? widget.restTick),
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _restTimer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _loadSummary() async {
+    final loader = widget.loadComplete;
+    if (loader == null) return;
+    try {
+      final s = await loader();
+      if (mounted && s != null) setState(() => _summary = s);
+    } catch (_) {
+      // 读取失败不影响完成页，保持默认文案。
+    }
+  }
+
+  List<Widget> _summaryBody(DailyCompleteSummary s) => [
+    Text(
+      s.headlineZh,
+      key: const ValueKey('session-complete-headline'),
+      style: const TextStyle(fontSize: 18),
+    ),
+    const SizedBox(height: 8),
+    Text(
+      '今日完成 ${s.doneCount}/${s.totalCount} 项',
+      key: const ValueKey('session-complete-count'),
+    ),
+    if (s.weekDays > 0)
+      Text(
+        '本周已学 ${s.weekDays} 天${s.weekBadge ? "，拿到本周徽章" : ""}',
+        key: const ValueKey('session-complete-week'),
+      ),
+    const SizedBox(height: 8),
+    Text(
+      '明日预告：${s.tomorrowZh}',
+      key: const ValueKey('session-complete-tomorrow'),
+    ),
+    const SizedBox(height: 12),
+  ];
 
   static String _label(SessionPhase p) => switch (p) {
     SessionPhase.gather => '集结',
@@ -73,6 +145,19 @@ class _DailySessionPageState extends State<DailySessionPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (_rest.shouldShow)
+            Card(
+              key: const ValueKey('session-rest-banner'),
+              child: ListTile(
+                leading: const Icon(Icons.self_improvement),
+                title: const Text('已经学了一会儿啦，歇一歇，看看远处吧。'),
+                trailing: TextButton(
+                  key: const ValueKey('session-rest-dismiss'),
+                  onPressed: () => setState(_rest.dismiss),
+                  child: const Text('知道了'),
+                ),
+              ),
+            ),
           Wrap(
             spacing: 8,
             children: [
@@ -150,6 +235,10 @@ class _DailySessionPageState extends State<DailySessionPage> {
           _next('这一段完成了'),
         ];
       case SessionPhase.complete:
+        if (!_summaryRequested) {
+          _summaryRequested = true;
+          Future<void>.microtask(_loadSummary);
+        }
         return [
           const Text(
             '今天的学习完成啦！',
@@ -157,6 +246,7 @@ class _DailySessionPageState extends State<DailySessionPage> {
             style: TextStyle(fontSize: 22),
           ),
           const SizedBox(height: 12),
+          if (_summary != null) ..._summaryBody(_summary!),
           if (_session.canReplayStory) _replay(),
           FilledButton(
             key: const ValueKey('session-exit'),
