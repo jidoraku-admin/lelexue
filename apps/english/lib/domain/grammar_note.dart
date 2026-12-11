@@ -51,15 +51,51 @@ final List<GrammarNote> unit1GrammarNotes = [
   ),
 ];
 
+/// Unit 2 涉及的语法点（句型取自 assets/data/unit2.json 的 sentences）。
+final List<GrammarNote> unit2GrammarNotes = [
+  GrammarNote(
+    id: 'g-have-a',
+    point: 'have 表示「有」：I have a + 单数名词',
+    explanation: '说自己有某样东西用 I have a ___；a 放在以辅音音素开头的单数名词前。',
+    patterns: ['I have a ___.'],
+  ),
+  GrammarNote(
+    id: 'g-can-request',
+    point: 'Can I ...? 礼貌地请求',
+    explanation: '想借用别人的东西，用 Can I use your ___? 问；同意用 Sure, here you are. 回答。',
+    patterns: ['Can I use your ___?', 'Sure, here you are.'],
+  ),
+];
+
+/// Unit 3 涉及的语法点（句型取自 assets/data/unit3.json 的 sentences）。
+final List<GrammarNote> unit3GrammarNotes = [
+  GrammarNote(
+    id: 'g-whats-this',
+    point: '用 What\'s this? 问「这是什么」，用 It\'s a ___. 回答',
+    explanation: "问眼前的东西用 What's this?，回答要说出具体名称：It's a ___.",
+    patterns: ["What's this?", "It's a ___."],
+  ),
+  GrammarNote(
+    id: 'g-can-play',
+    point: 'Can I play with ...? 征求同意',
+    explanation: '想玩别人的玩具，用 Can I play with ___? 征求同意。',
+    patterns: ['Can I play with it?'],
+  ),
+];
+
 /// 句型 → 语法小讲解；答错该句型时取用。无映射返回空列表。
 List<GrammarNote> grammarNotesForPattern(
-    String pattern, List<GrammarNote> notes) {
+  String pattern,
+  List<GrammarNote> notes,
+) {
   return notes.where((n) => n.patterns.contains(pattern)).toList();
 }
 
 /// 校验：每条讲解映射的句型都存在于句型讲解卡。返回缺失的句型。
 List<String> unmappedPatterns(
-    List<GrammarNote> notes, List<SentenceCard> cards) {
+  List<GrammarNote> notes,
+  List<SentenceCard> cards,
+) {
   final known = cards.map((c) => c.pattern).toSet();
   return [
     for (final n in notes)
