@@ -1,0 +1,83 @@
+{
+  "source": "docs/source-texts/math-g3a-u05-p61..p72（缺 p65 原文页，仅内部核验，原文不入产品，见 0012）；清单为原创概括，对应 docs/data/math-g3-unit05-proofread.md",
+  "status": "数学第五单元「线和角」知识点清单（MA-19-5a，#2076）。编码格式 <subject>.g<grade>.v<volume>.u<unit>.k<seq>（0029 第 4 条）。validation 为 pending，待 MA-RV-53 审核。level 只声明 1★（0009）。",
+  "subject": "math",
+  "grade": 3,
+  "volume": 1,
+  "units": {
+    "Unit 5": [
+      {
+        "id": "math.g3.v1.u05.k001",
+        "name": "线段、射线、直线的特征：端点个数与能否度量",
+        "pages": "61、62、71",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u05.k002",
+        "name": "线段、射线、直线的表示与辨认",
+        "pages": "61、62、64",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u05.k003",
+        "name": "两点之间线段最短，两点间的距离",
+        "pages": "62",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u05.k004",
+        "name": "比较线段的长短：圆规与「>、<、=」",
+        "pages": "63、64、65",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u05.k005",
+        "name": "角的认识：顶点、两条边与符号 ∠",
+        "pages": "65、66",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u05.k006",
+        "name": "直角及其辨认（三角尺比一比）",
+        "pages": "66、67、68",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u05.k007",
+        "name": "锐角与钝角：与直角比大小",
+        "pages": "69、71",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u05.k008",
+        "name": "数一数：射线、线段的条数与规律",
+        "pages": "64、65、72",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u05.k009",
+        "name": "数一数：图形中的角与直角",
+        "pages": "68、69、70、72",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      }
+    ]
+  }
+}

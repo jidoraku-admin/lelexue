@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/question.dart';
 import 'package:lelexue_chemistry/content/chemistry_content.dart';
+
 import 'unit1_fixture.dart';
-import 'package:lelexue_chemistry/content/chemistry_unit2_level2_content.dart';
-import 'package:lelexue_chemistry/content/chemistry_unit2_level3_content.dart';
+
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:shared/core/core.dart';
 
@@ -18,6 +21,17 @@ const _unit2Kps = [
 ];
 
 final _unit1 = loadUnit1Fixture();
+final u2Level2Questions = loadUnitFixture(2).of(unit2SetL2);
+
+/// 第二单元 3★ 题目来自数据文件（C2-06，0024），四个题组按知识点划分。
+final _unit2 = parseUnitQuestions(
+  File(unitQuestionsAssetPath(2)).readAsStringSync(),
+);
+
+final List<Question> u2Level3Questions = [
+  for (final k in ['U2-K1-L3', 'U2-K2-L3', 'U2-K3-L3', 'U2-K4-L3'])
+    ..._unit2.of(k),
+];
 
 void main() {
   test('第二单元 3★ 题目结构合法', () {

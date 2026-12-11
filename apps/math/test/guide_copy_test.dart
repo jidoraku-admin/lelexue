@@ -5,7 +5,7 @@ import 'package:lelexue_math/unit01/items_loader.dart';
 
 // MA-05-a：向导「视视」文案核对（定稿文档 docs/product/math-unit01-guide-hints-draft.md 第一节语气约束）。
 const _dataPath = '../../docs/data/math-g3-unit01-items.json';
-const _pagePath = 'lib/unit01/unit01_page.dart';
+const _pagePath = 'lib/units/unit_manifest.dart'; // 开场白随 MA-30 移入单元清单
 const _banned = ['你真笨', '又错了', '太笨', '真差'];
 
 void main() {

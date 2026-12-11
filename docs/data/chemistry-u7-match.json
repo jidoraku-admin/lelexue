@@ -1,0 +1,58 @@
+{
+  "unit": "chemistry.g9.v1.u07",
+  "game": "match",
+  "knowledgePointId": "chemistry.g9.v1.u07.k001",
+  "level": 1,
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u7-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "rounds": [
+    {
+      "items": [
+        {
+          "term": "可燃物",
+          "meaning": "燃烧的物质基础，有些物质不能燃烧",
+          "explanation": "没有可燃物就无法燃烧。"
+        },
+        {
+          "term": "着火点",
+          "meaning": "可燃物开始燃烧所需的最低温度",
+          "explanation": "不同可燃物着火点不同。"
+        },
+        {
+          "term": "灭火",
+          "meaning": "破坏燃烧条件之一即可",
+          "explanation": "隔离可燃物、隔绝氧气或降温到着火点以下。"
+        }
+      ],
+      "usesDisplayOrder": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "items": [
+        {
+          "term": "甲烷",
+          "meaning": "天然气与沼气的主要成分",
+          "explanation": "燃烧生成二氧化碳和水。"
+        },
+        {
+          "term": "氢气",
+          "meaning": "燃烧只生成水的清洁燃料",
+          "explanation": "可用锌与稀硫酸制取。"
+        },
+        {
+          "term": "酸雨",
+          "meaning": "二氧化硫、氮氧化物溶于雨水形成",
+          "explanation": "煤燃烧会产生这些污染物。"
+        }
+      ],
+      "usesDisplayOrder": [
+        2,
+        0,
+        1
+      ]
+    }
+  ]
+}

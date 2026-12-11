@@ -1,0 +1,257 @@
+{
+  "unit": "chemistry.g9.v1.u07",
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u7-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "safetyTip": "安全提示：燃烧、灭火与制取气体的实验须在老师指导下进行，点燃可燃性气体前要先检验纯度；遇到火情请立即拨打火警电话并撤离，切勿自行尝试危险操作。",
+  "sets": [
+    {
+      "set": "U7A",
+      "questions": [
+        {
+          "id": "u7a-q1",
+          "knowledgePointId": "chemistry.g9.v1.u07.k001",
+          "level": 1,
+          "prompt": "燃烧必须同时满足的条件不包括下面哪一项？",
+          "options": [
+            "温度低于着火点",
+            "有可燃物",
+            "与氧气（或空气）接触"
+          ],
+          "answerIndex": 0,
+          "explanation": "燃烧需要可燃物、氧气（或空气）、温度达到着火点三者同时具备，温度低于着火点不会燃烧。"
+        },
+        {
+          "id": "u7a-q2",
+          "knowledgePointId": "chemistry.g9.v1.u07.k001",
+          "level": 1,
+          "prompt": "铜片上的红磷不燃烧而白磷燃烧，说明燃烧需要？",
+          "options": [
+            "温度达到可燃物的着火点",
+            "可燃物是固体",
+            "铜片导热"
+          ],
+          "answerIndex": 0,
+          "explanation": "两者都接触空气，只有白磷达到着火点而燃烧。"
+        },
+        {
+          "id": "u7a-q3",
+          "knowledgePointId": "chemistry.g9.v1.u07.k001",
+          "level": 1,
+          "prompt": "热水中的白磷温度够高却不燃烧，通入氧气后燃烧，说明燃烧需要？",
+          "options": [
+            "与氧气接触",
+            "更多的水",
+            "更低的温度"
+          ],
+          "answerIndex": 0,
+          "explanation": "控制温度不变，有无氧气的对比说明燃烧需要氧气。"
+        },
+        {
+          "id": "u7a-q4",
+          "knowledgePointId": "chemistry.g9.v1.u07.k002",
+          "level": 1,
+          "prompt": "炒菜时油锅着火，盖上锅盖灭火，利用的原理是？",
+          "options": [
+            "隔绝氧气",
+            "降低着火点",
+            "撤走可燃物"
+          ],
+          "answerIndex": 0,
+          "explanation": "盖上锅盖使油与空气隔绝；着火点是物质自身性质，一般不能降低。"
+        },
+        {
+          "id": "u7a-q5",
+          "knowledgePointId": "chemistry.g9.v1.u07.k002",
+          "level": 1,
+          "prompt": "森林着火时开辟隔离带，灭火的原理是？",
+          "options": [
+            "使可燃物与火隔离",
+            "隔绝氧气",
+            "降低温度到着火点以下"
+          ],
+          "answerIndex": 0,
+          "explanation": "清除或隔离可燃物，破坏燃烧条件之一即可灭火。"
+        },
+        {
+          "id": "u7a-q6",
+          "knowledgePointId": "chemistry.g9.v1.u07.k002",
+          "level": 1,
+          "prompt": "用水浇灭木柴火堆，主要利用的原理是？",
+          "options": [
+            "使温度降到着火点以下",
+            "隔绝氧气",
+            "降低木柴的着火点"
+          ],
+          "answerIndex": 0,
+          "explanation": "水汽化吸热，使温度降到着火点以下。"
+        }
+      ]
+    },
+    {
+      "set": "U7B",
+      "questions": [
+        {
+          "id": "u7b-q1",
+          "knowledgePointId": "chemistry.g9.v1.u07.k003",
+          "level": 1,
+          "prompt": "在加油站、面粉厂等场所要严禁烟火，是因为？",
+          "options": [
+            "遇明火可能发生爆炸",
+            "会污染环境",
+            "会降低油品质量"
+          ],
+          "answerIndex": 0,
+          "explanation": "可燃气体或粉尘在有限空间遇火源可能急剧燃烧而爆炸。"
+        },
+        {
+          "id": "u7b-q2",
+          "knowledgePointId": "chemistry.g9.v1.u07.k003",
+          "level": 1,
+          "prompt": "家中发现燃气泄漏，正确的做法是？",
+          "options": [
+            "关闭阀门，开窗通风",
+            "立即打开排气扇",
+            "点火检查漏点"
+          ],
+          "answerIndex": 0,
+          "explanation": "避免产生火花，关阀并通风；电器开关也可能产生火花。"
+        },
+        {
+          "id": "u7b-q3",
+          "knowledgePointId": "chemistry.g9.v1.u07.k004",
+          "level": 1,
+          "prompt": "燃气灶火焰发黄并冒黑烟，应该怎么办？",
+          "options": [
+            "调大进风口，增加空气",
+            "调小进风口",
+            "把燃气开得更大"
+          ],
+          "answerIndex": 0,
+          "explanation": "黄火冒黑烟是氧气不足、燃烧不充分，应增加空气量。"
+        },
+        {
+          "id": "u7b-q4",
+          "knowledgePointId": "chemistry.g9.v1.u07.k004",
+          "level": 1,
+          "prompt": "燃料不充分燃烧会带来的问题是？",
+          "options": [
+            "浪费燃料并产生一氧化碳污染",
+            "放出更多热量",
+            "产物只有水"
+          ],
+          "answerIndex": 0,
+          "explanation": "不充分燃烧热量利用率低，还会生成有毒的一氧化碳。"
+        },
+        {
+          "id": "u7b-q5",
+          "knowledgePointId": "chemistry.g9.v1.u07.k005",
+          "level": 1,
+          "prompt": "生石灰与水反应，用手摸试管外壁会感觉？",
+          "options": [
+            "发热",
+            "变冷",
+            "没有变化"
+          ],
+          "answerIndex": 0,
+          "explanation": "氧化钙与水反应生成氢氧化钙并放出热量。"
+        },
+        {
+          "id": "u7b-q6",
+          "knowledgePointId": "chemistry.g9.v1.u07.k005",
+          "level": 1,
+          "prompt": "关于化学反应中的能量变化，下列说法正确的是？",
+          "options": [
+            "常表现为放出或吸收热量",
+            "只有燃烧才有能量变化",
+            "反应都放热"
+          ],
+          "answerIndex": 0,
+          "explanation": "化学反应常伴随热量变化，有的放热，有的吸热。"
+        }
+      ]
+    },
+    {
+      "set": "U7C",
+      "questions": [
+        {
+          "id": "u7c-q1",
+          "knowledgePointId": "chemistry.g9.v1.u07.k006",
+          "level": 1,
+          "prompt": "下面哪一组都属于化石能源？",
+          "options": [
+            "煤、石油、天然气",
+            "太阳能、风能、潮汐能",
+            "氢气、酒精、沼气"
+          ],
+          "answerIndex": 0,
+          "explanation": "煤、石油、天然气由古代生物遗骸演变而成。"
+        },
+        {
+          "id": "u7c-q2",
+          "knowledgePointId": "chemistry.g9.v1.u07.k006",
+          "level": 1,
+          "prompt": "天然气的主要成分是？",
+          "options": [
+            "甲烷",
+            "一氧化碳",
+            "氢气"
+          ],
+          "answerIndex": 0,
+          "explanation": "天然气主要含甲烷，燃烧生成二氧化碳和水。"
+        },
+        {
+          "id": "u7c-q3",
+          "knowledgePointId": "chemistry.g9.v1.u07.k007",
+          "level": 1,
+          "prompt": "煤燃烧产生的二氧化硫、氮氧化物溶于雨水，可能造成？",
+          "options": [
+            "酸雨",
+            "温室效应",
+            "臭氧层变厚"
+          ],
+          "answerIndex": 0,
+          "explanation": "二氧化硫、氮氧化物是形成酸雨的主要气体。"
+        },
+        {
+          "id": "u7c-q4",
+          "knowledgePointId": "chemistry.g9.v1.u07.k007",
+          "level": 1,
+          "prompt": "大量燃烧化石能源释放的什么气体，会使温室效应增强？",
+          "options": [
+            "二氧化碳",
+            "氮气",
+            "氧气"
+          ],
+          "answerIndex": 0,
+          "explanation": "二氧化碳增多会导致全球气候变暖。"
+        },
+        {
+          "id": "u7c-q5",
+          "knowledgePointId": "chemistry.g9.v1.u07.k008",
+          "level": 1,
+          "prompt": "氢气被称为清洁能源，主要因为？",
+          "options": [
+            "燃烧产物只有水",
+            "在自然界中大量存在",
+            "制取成本很低"
+          ],
+          "answerIndex": 0,
+          "explanation": "氢气燃烧只生成水，不污染空气，也不排放二氧化碳。"
+        },
+        {
+          "id": "u7c-q6",
+          "knowledgePointId": "chemistry.g9.v1.u07.k008",
+          "level": 1,
+          "prompt": "实验室制取氢气常用什么药品？",
+          "options": [
+            "锌与稀硫酸",
+            "铜与稀硫酸",
+            "木炭与氧气"
+          ],
+          "answerIndex": 0,
+          "explanation": "锌与稀硫酸反应生成硫酸锌和氢气；铜不与稀硫酸反应。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/acceptance_gate.dart';
 import '../data/daily_plan_store.dart';
@@ -231,9 +232,20 @@ class _UnitMapPageState extends State<UnitMapPage> {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Text(
-                    '等级 ${levelForXp(xp)} · 经验 $xp',
+                  child: Row(
                     key: const ValueKey<String>('xp-badge'),
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      LevelBadge(level: levelForXp(xp)),
+                      const SizedBox(width: 8),
+                      SizedBox(
+                        width: 120,
+                        child: XpBar(
+                          current: xp - (levelForXp(xp) - 1) * xpPerLevel,
+                          total: xpPerLevel,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               );
