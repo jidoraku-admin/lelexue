@@ -49,6 +49,23 @@ const UnitAnimationSpec u2OxygenSpec = UnitAnimationSpec(
   ],
 );
 
+/// 第三单元：分子在不停运动（u3_01，52 秒，S3 安全提示条）。
+const UnitAnimationSpec u3MoleculeSpec = UnitAnimationSpec(
+  animKey: 'u3_01',
+  title: '分子在不停运动',
+  safetyStates: {'S3'},
+  safetyText: '安全提示：热水小心烫',
+  scenes: [
+    UnitScene('S0', 6, '我们用放大镜，看看看不见的小粒子。'),
+    UnitScene('S1', 8, '花香飘到鼻子里，是因为分子在不停地运动。'),
+    UnitScene('S2', 8, '红墨水慢慢散开，说明分子会从一处跑到另一处。'),
+    UnitScene('S3', 8, '温度越高，分子运动越快。'),
+    UnitScene('S4', 8, '分子之间有间隔，所以混合后体积会变小一点。'),
+    UnitScene('S5', 8, '小粒子在动，粒子之间有空隙。'),
+    UnitScene('END', 6, '下次闻到香味，想想是谁在运动。'),
+  ],
+);
+
 AnimationService buildUnitAnimationService(UnitAnimationSpec spec) {
   final s = DefaultAnimationService();
   s.register(
