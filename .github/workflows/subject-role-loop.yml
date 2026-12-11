@@ -57,7 +57,8 @@ jobs:
   resolve:
     name: 判定科目与模式
     if: vars.SHARED_LOOP_ENABLED == 'true'
-    runs-on: ubuntu-latest
+    # 自托管运行器开关：仓库变量 SELF_HOSTED_ENABLED="true" 时用 Lisa 自托管（fork PR 一律托管）；改为 false 即退回托管
+    runs-on: ${{ (vars.SELF_HOSTED_ENABLED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","lelexue"]') || 'ubuntu-latest' }}
     outputs:
       mode: ${{ steps.pick.outputs.mode }}
       subject: ${{ steps.pick.outputs.subject }}
@@ -145,25 +146,25 @@ jobs:
     name: 科目循环（${{ needs.resolve.outputs.label }}）
     needs: resolve
     if: needs.resolve.outputs.mode != 'none'
-    runs-on: ubuntu-latest
+    # 自托管运行器开关：仓库变量 SELF_HOSTED_ENABLED="true" 时用 Lisa 自托管（fork PR 一律托管）；改为 false 即退回托管
+    runs-on: ${{ (vars.SELF_HOSTED_ENABLED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","lelexue"]') || 'ubuntu-latest' }}
     timeout-minutes: 60
     services:
       mysql:
         image: mysql:8.0
         env:
           MYSQL_ROOT_PASSWORD: ci-root-only-ephemeral
+        # 只映射容器端口、宿主端口随机，避免同一台自托管机上两个作业抢 3306；实际端口见「数据库地址」步骤
         ports:
-          - 3306:3306
+          - 3306
         options: >-
           --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci-root-only-ephemeral"
           --health-interval=5s
           --health-timeout=5s
           --health-retries=30
     env:
-      IDENTITY_TEST_DB_URL: "jdbc:mysql://127.0.0.1:3306/identity_test?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
       IDENTITY_TEST_DB_USER: identity_ci
       IDENTITY_TEST_DB_PASSWORD: ci-ephemeral-password
-      DP_TEST_MYSQL_URL: "jdbc:mysql://127.0.0.1:3306/dp_test?allowPublicKeyRetrieval=true&useSSL=false"
       DP_TEST_MYSQL_USER: dp_ci
       DP_TEST_MYSQL_PASSWORD: ci-ephemeral-password
     strategy:
@@ -179,6 +180,13 @@ jobs:
         with:
           ref: ${{ needs.resolve.outputs.ref }}
           fetch-depth: 0
+
+      - name: 数据库地址（服务容器宿主端口随机，写入环境变量）
+        run: |
+          P="${{ job.services.mysql.ports['3306'] }}"
+          echo "MYSQL_PORT=$P" >> "$GITHUB_ENV"
+          echo "IDENTITY_TEST_DB_URL=jdbc:mysql://127.0.0.1:$P/identity_test?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC" >> "$GITHUB_ENV"
+          echo "DP_TEST_MYSQL_URL=jdbc:mysql://127.0.0.1:$P/dp_test?allowPublicKeyRetrieval=true&useSSL=false" >> "$GITHUB_ENV"
 
       - name: 守门（启动开关、停止标签、每日上限）
         id: guard
@@ -369,7 +377,7 @@ jobs:
       - name: 准备测试数据库（identity_test、dp_test）
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
         run: |
-          mysql -h 127.0.0.1 -P 3306 -uroot -pci-root-only-ephemeral -e "
+          mysql -h 127.0.0.1 -P "$MYSQL_PORT" -uroot -pci-root-only-ephemeral -e "
             CREATE DATABASE IF NOT EXISTS identity_test;
             CREATE DATABASE IF NOT EXISTS dp_test;
             CREATE USER IF NOT EXISTS 'identity_ci'@'%' IDENTIFIED BY 'ci-ephemeral-password';
@@ -468,8 +476,8 @@ jobs:
           # 空转只计数（用于日志），由看门狗定时唤醒。
           MARK=$NEXT
           CLEAN=$(printf '%s' "$BODY" | sed "/<!-- loop-idle-slot-$SLOT: [0-9]* -->/d")
-          printf '%s\n\n<!-- loop-idle-slot-%s: %s -->\n' "$CLEAN" "$SLOT" "$MARK" > /tmp/body.md
-          GH_TOKEN="$GH_WRITE_TOKEN" gh api -X PATCH "repos/$R/issues/$ISSUE" -F "body=@/tmp/body.md" > /dev/null
+          printf '%s\n\n<!-- loop-idle-slot-%s: %s -->\n' "$CLEAN" "$SLOT" "$MARK" > "$RUNNER_TEMP/body.md"
+          GH_TOKEN="$GH_WRITE_TOKEN" gh api -X PATCH "repos/$R/issues/$ISSUE" -F "body=@$RUNNER_TEMP/body.md" > /dev/null
           # 说明贴出条件：首次空转；或「有可认领行却没有产出」时每 5 轮贴一次，避免静默卡住看不见原因
           if [ "$NEW_PR" -eq 0 ] && [ "$ACTIVE" -eq 0 ] && [ "$OPEN" -eq 0 ] && { [ "$NEXT" -eq 1 ] || { [ "${CLAIM_COUNT:-0}" -gt 0 ] && [ $((NEXT % 5)) -eq 0 ]; }; }; then
             [ -n "$FINAL" ] || FINAL="（本轮对话没有输出文字说明）"
