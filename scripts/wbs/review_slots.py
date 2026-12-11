@@ -9,7 +9,7 @@
 - 起点：docs/automation/subjects.json 的 review_slots（缺省 1）。
 - 上限：仓库变量 ACTIONS_CONCURRENCY_CAP（默认 20），预留 4 个作业给 PR 检查与审核模式。
 - 加槽：无排队作业、进行中作业 < 上限 − 4、1 小时内无限流时，按待审行数比例追加，每轮每科最多 +1，单科不超过其待审行数。
-- 收槽：有排队、进行中达到上限 − 4、或遇限流时，先收回追加槽，再语文、化学降到 2，再逐科降到 1。开发槽不减。
+- 收槽：有排队、进行中达到上限 − 4 时（用户 12-11 起不再因 Claude 限流收槽），先收回追加槽，再语文、化学降到 2，再逐科降到 1。开发槽不减。
 - 按行派发：运行名「审核行 <科目> <行号>」；同一行已在运行或排队时不再派发；6 小时内跑过的行不重派
   （结论为「需修改」的行等开发槽修复，避免反复审核）；已有开放 PR 回写的行不派发。
 """
@@ -202,7 +202,8 @@ def main():
     inflight = match_inflight(open_prs(), list(rows))
     pending = {k: [r["id"] for r in pending_rows(k, rows, claimed) if r["id"] not in inflight] for k in base}
     active, queued, running = actions_state(self_run, cap)
-    age = last_limit_age()
+    # 用户 2026-12-11：Claude 额度充足，不因 Claude 限流收槽，审核槽只受 Actions 并发约束
+    age = None
     targets, mode = plan(base, pending, running, active, queued, cap, age)
     mine = running.get(key, set())
     recent = recent_rows().get(key, set())
