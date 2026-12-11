@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>名牌</title>
+<g stroke="#2b2118" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="20" y="60" width="180" height="100" rx="18" fill="#fff8e6"/>
+<circle cx="70" cy="110" r="28" fill="#fde7c4"/>
+<path d="M115 100 H175 M115 125 H160" fill="none"/>
+</g>
+</svg>
