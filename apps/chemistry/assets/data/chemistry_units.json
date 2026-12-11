@@ -4,12 +4,77 @@
       "unit": 1,
       "title": "第一单元",
       "questionSets": [
-        {"set": "U1A", "quizTitle": "U1 物理变化与化学变化", "label": "U1 物理变化与化学变化", "review": true},
-        {"set": "U1B", "quizTitle": "U1 仪器与基本操作", "label": "U1 仪器与基本操作", "review": true},
-        {"set": "U1A-L2", "quizTitle": "U1 应用 物理变化与化学变化", "label": "U1 应用 物理变化与化学变化（2★）", "review": true},
-        {"set": "U1B-L2", "quizTitle": "U1 应用 仪器与基本操作", "label": "U1 应用 仪器与基本操作（2★）", "review": true},
-        {"set": "U1A-L3", "quizTitle": "U1 迁移 物理变化与化学变化", "label": "U1 迁移 物理变化与化学变化（3★）", "review": true},
-        {"set": "U1B-L3", "quizTitle": "U1 迁移 仪器与基本操作", "label": "U1 迁移 仪器与基本操作（3★）", "review": true, "safetyNotice": "加热试管时，液体不超过试管容积的三分之一，并注意加热安全。"}
+        {
+          "set": "U1A",
+          "quizTitle": "U1 物理变化与化学变化",
+          "label": "U1 物理变化与化学变化",
+          "review": true
+        },
+        {
+          "set": "U1B",
+          "quizTitle": "U1 仪器与基本操作",
+          "label": "U1 仪器与基本操作",
+          "review": true
+        },
+        {
+          "set": "U1A-L2",
+          "quizTitle": "U1 应用 物理变化与化学变化",
+          "label": "U1 应用 物理变化与化学变化（2★）",
+          "review": true
+        },
+        {
+          "set": "U1B-L2",
+          "quizTitle": "U1 应用 仪器与基本操作",
+          "label": "U1 应用 仪器与基本操作（2★）",
+          "review": true
+        },
+        {
+          "set": "U1A-L3",
+          "quizTitle": "U1 迁移 物理变化与化学变化",
+          "label": "U1 迁移 物理变化与化学变化（3★）",
+          "review": true
+        },
+        {
+          "set": "U1B-L3",
+          "quizTitle": "U1 迁移 仪器与基本操作",
+          "label": "U1 迁移 仪器与基本操作（3★）",
+          "review": true,
+          "safetyNotice": "加热试管时，液体不超过试管容积的三分之一，并注意加热安全。"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第二单元",
+      "questionSets": [
+        {
+          "set": "U2-K1-L3",
+          "quizTitle": "U2 迁移 氧气的收集",
+          "label": "U2 迁移 氧气的收集（3★）",
+          "review": false,
+          "safetyNotice": "收集结束后，先移出导管再熄灭热源，防止水倒吸。"
+        },
+        {
+          "set": "U2-K2-L3",
+          "quizTitle": "U2 迁移 过氧化氢制氧",
+          "label": "U2 迁移 过氧化氢制氧（3★）",
+          "review": false,
+          "safetyNotice": "注意滴加速度，防止冲出。"
+        },
+        {
+          "set": "U2-K3-L3",
+          "quizTitle": "U2 迁移 氧气的检验",
+          "label": "U2 迁移 氧气的检验（3★）",
+          "review": false,
+          "safetyNotice": "木条用后熄灭，不用明火。"
+        },
+        {
+          "set": "U2-K4-L3",
+          "quizTitle": "U2 迁移 木炭、铁丝在氧气中燃烧",
+          "label": "U2 迁移 木炭、铁丝在氧气中燃烧（3★）",
+          "review": false,
+          "safetyNotice": "铁丝燃烧时瓶底放少量水或细沙，不直视强光。"
+        }
       ]
     }
   ]

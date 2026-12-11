@@ -10,7 +10,6 @@ import 'content/unit1_question_loader.dart';
 import 'content/unit_manifest.dart';
 import 'content/chemistry_unit1_drop_content.dart';
 import 'content/chemistry_unit1_drop_level2_content.dart';
-import 'content/chemistry_unit2_level3_content.dart';
 import 'scoring/chemistry_scoring.dart';
 import 'scoring/progress_repository.dart';
 import 'scoring/review_queue.dart';
@@ -239,34 +238,39 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                       child: Text(item.title),
                     ),
                   ),
+                const SizedBox(height: 12),
+                for (final item in _unit2Level3Entries)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: ElevatedButton(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => QuizPage(
+                            title: item.title,
+                            questions: [
+                              for (final set in unit2Level3Sets)
+                                ...data.of(set),
+                            ]
+                                .where(
+                                  (q) =>
+                                      q.knowledgePointId ==
+                                      item.knowledgePointId,
+                                )
+                                .toList(),
+                            scoring: _scoring,
+                            safetyNotice: item.safetyNotice,
+                            guideOpening: unit2OpeningLine,
+                            guideCleared: unit2ClearedLine,
+                          ),
+                        ),
+                      ),
+                      child: Text(item.title),
+                    ),
+                  ),
               ],
             );
           },
         ),
-        const SizedBox(height: 24),
-        for (final item in _unit2Level3Entries)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: ElevatedButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => QuizPage(
-                    title: item.title,
-                    questions: u2Level3Questions
-                        .where(
-                          (q) => q.knowledgePointId == item.knowledgePointId,
-                        )
-                        .toList(),
-                    scoring: _scoring,
-                    safetyNotice: item.safetyNotice,
-                    guideOpening: unit2OpeningLine,
-                    guideCleared: unit2ClearedLine,
-                  ),
-                ),
-              ),
-              child: Text(item.title),
-            ),
-          ),
       ],
     );
   }
