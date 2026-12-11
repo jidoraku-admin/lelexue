@@ -200,6 +200,34 @@ void main() {
     expect(checked, greaterThan(100));
   });
 
+  test('第 3 节 #4：补全对话、判断短文与教材句型库无连续 8 词相同', () {
+    final sent = jsonDecode(File(sentFile).readAsStringSync()) as Map;
+    final w = RegExp(r"[a-z']+");
+    List<String> tokens(String t) =>
+        w.allMatches(t.toLowerCase()).map((m) => m[0]!).toList();
+    Set<String> grams(List<String> t) => {
+      for (var i = 0; i + 8 <= t.length; i++) t.sublist(i, i + 8).join(' '),
+    };
+    // 来源：句型库按单元顺序拼接为一段参考文本。
+    final ref = <String>{};
+    for (final u in (sent['units'] as Map).values) {
+      ref.addAll(grams(tokens((u as List).join(' '))));
+    }
+    expect(ref, isNotEmpty);
+    var checked = 0;
+    for (final q in all.where(
+      (q) =>
+          q['itemType'] == 'complete_dialogue' ||
+          q['itemType'] == 'judge_passage',
+    )) {
+      checked++;
+      final text = (q['stem'] as Map)['text'] as String;
+      final hit = grams(tokens(text)).intersection(ref);
+      expect(hit, isEmpty, reason: '${q['id']}: $hit');
+    }
+    expect(checked, greaterThan(0));
+  });
+
   test('第 3 节 #6：level 在 1–3，知识点前缀为 english', () {
     for (final q in all) {
       expect([1, 2, 3], contains(q['level']), reason: q['id'] as String);
