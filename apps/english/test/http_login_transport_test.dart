@@ -36,6 +36,27 @@ void main() {
     expect(r.kind, 'PARENT');
   });
 
+  test('会话令牌：解析 sessionToken/expiresAt，退出后清除', () async {
+    final c = ParentLoginController(
+      httpLoginTransport(
+        baseUrl: base,
+        client: MockClient(
+          (_) async => http.Response(
+            '{"userId":"u1","kind":"PARENT","sessionToken":"tok",'
+            '"expiresAt":"2026-12-12T00:00:00Z"}',
+            200,
+          ),
+        ),
+      ),
+    );
+    final o = await c.login('parent01', 'password1');
+    expect(o.success!.sessionToken, 'tok');
+    expect(o.success!.expiresAt, '2026-12-12T00:00:00Z');
+    expect(c.sessionToken, 'tok');
+    c.logout();
+    expect(c.sessionToken, isNull);
+  });
+
   test('与控制器联调：成功、locked、非 JSON 响应、网络异常', () async {
     final ok = await run(
       MockClient(
