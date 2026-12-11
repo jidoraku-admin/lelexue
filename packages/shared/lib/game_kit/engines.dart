@@ -513,3 +513,198 @@ class DragBuildEngine extends _BaseEngine<DragBuildConfig> {
     return result;
   }
 }
+
+/// 排序引擎（S-21）：确定性乱序、拖动与点选换位、线性与循环判定、
+/// 可互换组、关键项上报、锁定在位项、提示。不计分，不读条目含义。
+class SortEngine extends _BaseEngine<SortConfig> {
+  SortEngine({super.nowMs});
+
+  List<String> _order = [];
+  List<String> _initial = [];
+  final Set<String> _locked = {};
+  int _attempt = 0;
+  int _failedStreak = 0;
+  bool _completed = false;
+
+  /// 当前顺序（条目 id）。
+  List<String> get order => List.unmodifiable(_order);
+  int get attempt => _attempt;
+  bool get completed => _completed;
+  bool isLocked(String id) => _locked.contains(id);
+
+  /// 连续 3 次提交未全对后（且学科未关闭）才可展示提示。
+  bool get hintsAvailable =>
+      config.allowHints && !_completed && _failedStreak >= 3;
+
+  /// 提示文案；未到展示条件时返回 null。
+  String? hintFor(String id) {
+    if (!hintsAvailable) return null;
+    return config.items.firstWhere((e) => e.id == id).hint;
+  }
+
+  @override
+  void onStart(SortConfig c) {
+    _validate(c);
+    final rnd = Random(c.shuffleSeed);
+    List<String>? start;
+    for (var i = 0; i < 200 && start == null; i++) {
+      final cand = [for (final e in c.items) e.id]..shuffle(rnd);
+      if (!_solved(c, cand)) start = cand;
+    }
+    if (start == null) {
+      // 极端情形：用确定性的反序与旋转兜底。
+      final base = c.expectedOrder.reversed.toList();
+      for (var r = 0; r < base.length && start == null; r++) {
+        final cand = [...base.sublist(r), ...base.sublist(0, r)];
+        if (!_solved(c, cand)) start = cand;
+      }
+    }
+    if (start == null) {
+      throw ArgumentError('配置下不存在非正确的初始顺序');
+    }
+    _initial = start;
+    _order = [...start];
+    _locked.clear();
+    _attempt = 0;
+    _failedStreak = 0;
+    _completed = false;
+  }
+
+  static void _validate(SortConfig c) {
+    final ids = [for (final e in c.items) e.id];
+    if (ids.length < 3 || ids.length > 8) {
+      throw ArgumentError('排序条目须为 3 至 8 项');
+    }
+    if (ids.toSet().length != ids.length ||
+        c.expectedOrder.toSet().length != c.expectedOrder.length ||
+        ids.length != c.expectedOrder.length ||
+        !ids.toSet().containsAll(c.expectedOrder)) {
+      throw ArgumentError('items 与 expectedOrder 的 id 须一致且不重复');
+    }
+    if (!ids.toSet().containsAll(c.critical)) {
+      throw ArgumentError('critical 含未知 id');
+    }
+    final seen = <String>{};
+    for (final g in c.groups) {
+      if (g.length < 2 || !ids.toSet().containsAll(g)) {
+        throw ArgumentError('groups 含未知 id 或不足两项');
+      }
+      for (final id in g) {
+        if (!seen.add(id)) throw ArgumentError('groups 互相重叠');
+      }
+      final pos = [for (final id in g) c.expectedOrder.indexOf(id)]..sort();
+      if (pos.last - pos.first != g.length - 1) {
+        throw ArgumentError('groups 内条目在 expectedOrder 中须连续');
+      }
+    }
+  }
+
+  /// 逐项在位判定。cyclic 忽略 groups。
+  static Map<String, bool> _inPlace(SortConfig c, List<String> order) {
+    final n = order.length;
+    if (c.mode == SortMode.cyclic) {
+      var best = -1;
+      var bestRot = 0;
+      for (var r = 0; r < n; r++) {
+        var m = 0;
+        for (var i = 0; i < n; i++) {
+          if (order[i] == c.expectedOrder[(i + r) % n]) m++;
+        }
+        if (m > best) {
+          best = m;
+          bestRot = r;
+        }
+      }
+      return {
+        for (var i = 0; i < n; i++)
+          order[i]: order[i] == c.expectedOrder[(i + bestRot) % n],
+      };
+    }
+    final segment = <String, (int, int)>{};
+    for (final g in c.groups) {
+      final pos = [for (final id in g) c.expectedOrder.indexOf(id)]..sort();
+      for (final id in g) {
+        segment[id] = (pos.first, pos.last);
+      }
+    }
+    return {
+      for (var i = 0; i < n; i++)
+        order[i]: segment.containsKey(order[i])
+            ? i >= segment[order[i]]!.$1 && i <= segment[order[i]]!.$2
+            : order[i] == c.expectedOrder[i],
+    };
+  }
+
+  static bool _solved(SortConfig c, List<String> order) =>
+      _inPlace(c, order).values.every((v) => v);
+
+  bool _valid(int i) => i >= 0 && i < _order.length;
+
+  /// 拖动换位：把 [from] 位置的条目移到 [to]，其间条目顺延。
+  /// 涉及锁定位置时返回 false；锁定项原位不动。
+  bool move(int from, int to) {
+    if (_completed || !_valid(from) || !_valid(to)) return false;
+    if (from == to) return true;
+    if (_locked.contains(_order[from]) || _locked.contains(_order[to])) {
+      return false;
+    }
+    final free = [
+      for (var i = 0; i < _order.length; i++)
+        if (!_locked.contains(_order[i])) i,
+    ];
+    final items = [for (final i in free) _order[i]];
+    final item = items.removeAt(free.indexOf(from));
+    items.insert(free.indexOf(to), item);
+    for (var k = 0; k < free.length; k++) {
+      _order[free[k]] = items[k];
+    }
+    return true;
+  }
+
+  /// 点选换位：两项互换。涉及锁定位置时返回 false。
+  bool swap(int a, int b) {
+    if (_completed || !_valid(a) || !_valid(b)) return false;
+    if (_locked.contains(_order[a]) || _locked.contains(_order[b])) {
+      return false;
+    }
+    final t = _order[a];
+    _order[a] = _order[b];
+    _order[b] = t;
+    return true;
+  }
+
+  /// 回到初始乱序，解除锁定，不计错误。
+  void reset() {
+    if (_completed) return;
+    _order = [..._initial];
+    _locked.clear();
+  }
+
+  /// 检查：判定，上报 [GameAnswer] 与 [SortResult]。
+  SortResult submit() {
+    if (_completed) throw StateError('已完成');
+    final c = config;
+    final place = _inPlace(c, _order);
+    final done = place.values.every((v) => v);
+    _attempt++;
+    _failedStreak = done ? 0 : _failedStreak + 1;
+    _completed = done;
+    if (c.lockCorrect && !done) {
+      place.forEach((id, ok) {
+        if (ok) _locked.add(id);
+      });
+    }
+    final result = SortResult(
+      attempt: _attempt,
+      inPlace: Map.unmodifiable(place),
+      misplacedCritical: [
+        for (final id in c.critical)
+          if (place[id] == false) id,
+      ],
+      completed: done,
+    );
+    report(c.id, done);
+    c.onResult?.call(result);
+    return result;
+  }
+}
