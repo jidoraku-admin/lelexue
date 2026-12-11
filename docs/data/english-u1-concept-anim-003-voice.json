@@ -1,0 +1,25 @@
+{
+  "version": "1",
+  "unit": "english.g3.v1.u1",
+  "animation": "concept-003",
+  "title": "打招呼",
+  "source": "docs/product/english-u1-concept-anim-003.md",
+  "wbs": "EN-T-038",
+  "defaults": { "rate": 0.8, "gap_ms": 1000, "format": "mp3", "sample_rate": 44100, "lufs": -16, "max_ratio_of_slot": 0.7 },
+  "note": "与故事段 english-u1-voice-manifest.json 分开存放；声线与交付规格沿用 english-u1-voiceover.md；音频由 0068 的 CI 流程生成，本文件不含音频。",
+  "lines": [
+    { "shot": "c3-2", "speaker": "xiaoli", "text": "Hello!", "slot_s": 9, "repeat": 2, "core": true, "file": "c3-2.mp3" },
+    { "shot": "c3-3", "speaker": "ayuan", "text": "Hello, Xiaoli.", "slot_s": 8, "repeat": 2, "core": true, "file": "c3-3.mp3" },
+    { "shot": "c3-4", "speaker": "xiaoli", "text": "Hi!", "slot_s": 8, "repeat": 2, "core": true, "file": "c3-4.mp3" },
+    { "shot": "c3-5", "speaker": "ayuan", "text": "Hello! Hi! Goodbye! Bye!", "slot_s": 10, "repeat": 1, "gap_ms": 700, "core": true, "file": "c3-5.mp3" },
+    { "shot": "c3-6", "speaker": "xiaoli", "text": "Hello! Hi!", "slot_s": 5, "repeat": 1, "gap_ms": 1000, "core": true, "file": "c3-6.mp3" }
+  ],
+  "subtitles": [
+    { "shot": "c3-1", "start_s": 0, "end_s": 5, "zh": "见到别人，怎么打招呼？", "en": null },
+    { "shot": "c3-2", "start_s": 5, "end_s": 14, "zh": "你好！", "en": "Hello!" },
+    { "shot": "c3-3", "start_s": 14, "end_s": 22, "zh": "你好，小栗。", "en": "Hello, Xiaoli." },
+    { "shot": "c3-4", "start_s": 22, "end_s": 30, "zh": "嗨！", "en": "Hi!", "hint_zh": "Hi. 更随意，和朋友说很自然。" },
+    { "shot": "c3-5", "start_s": 30, "end_s": 40, "zh": "见面说 Hello. / Hi.，分开说 Goodbye. / Bye.", "en": "Hello! Hi! Goodbye! Bye!" },
+    { "shot": "c3-6", "start_s": 40, "end_s": 45, "zh": "你好！嗨！", "en": "Hello! Hi!" }
+  ]
+}
