@@ -1,0 +1,58 @@
+{
+  "unit": "chemistry.g9.v1.u05",
+  "game": "match",
+  "knowledgePointId": "chemistry.g9.v1.u05.k006",
+  "level": 1,
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u5-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "rounds": [
+    {
+      "items": [
+        {
+          "term": "一写",
+          "meaning": "写出反应物和生成物的化学式",
+          "explanation": "第一步是依据事实写出化学式。"
+        },
+        {
+          "term": "二配",
+          "meaning": "使两边各原子数目相等",
+          "explanation": "第二步配平，再补上等号。"
+        },
+        {
+          "term": "三注",
+          "meaning": "注明反应条件和状态符号",
+          "explanation": "第三步注明条件、↑、↓。"
+        }
+      ],
+      "usesDisplayOrder": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "items": [
+        {
+          "term": "↑",
+          "meaning": "生成物中有气体时标注",
+          "explanation": "标在气体化学式右边。"
+        },
+        {
+          "term": "↓",
+          "meaning": "溶液中反应生成固体时标注",
+          "explanation": "标在固体化学式右边。"
+        },
+        {
+          "term": "△",
+          "meaning": "表示反应条件为加热",
+          "explanation": "写在等号上方。"
+        }
+      ],
+      "usesDisplayOrder": [
+        1,
+        2,
+        0
+      ]
+    }
+  ]
+}
