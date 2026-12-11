@@ -1,6 +1,6 @@
 # 化学第 2–7 单元新动画分镜与脚本（CX-02-d，化学-135，隶属 #6）
 
-> 状态：草案，交 C-RV-74 审核并定稿；定稿前不做资产与接入（CX-02 才做素材与接入）。
+> 状态：已定稿（C-RV-74 审核通过，见 #6 留言）；资产与接入由 CX-02 按单元拆 PR 进行。
 > 依据：WBS CX-02-d（docs/planning/wbs-chemistry.md）、决定 0042（概念动画）、0043（视觉健康）、0023（Lottie 引擎）、0026（AI 素材）、docs/product/chemistry.md 第 3 节（安全红线）与第 4.5 节（烧杯形象）、docs/data/chemistry-g9a-u2…u7-summary.md；格式沿用 docs/product/chemistry-unit1-animation-scripts.md。
 > 单元清单依据 `apps/chemistry/assets/data/chemistry_units.json`（C2-00）。动画键 `animKey` 约定为 `u<单元号>_<序号>`，由接入（CX-02）写入清单，本文件只定键名。内容原创，不引用教材原文，图示不入库。
 
