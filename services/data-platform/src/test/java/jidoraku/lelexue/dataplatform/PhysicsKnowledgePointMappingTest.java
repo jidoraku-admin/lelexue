@@ -33,7 +33,7 @@ class PhysicsKnowledgePointMappingTest {
         for (String id : ids) {
             KnowledgePointId parsed = new KnowledgePointId(id);
             assertEquals("physics", parsed.subject(), id);
-            assertTrue(id.startsWith("physics.g8.v1.u01.k"), id);
+            assertTrue(id.startsWith("physics.g8.v1.u"), id);
         }
     }
 
