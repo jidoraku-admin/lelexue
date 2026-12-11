@@ -1,0 +1,815 @@
+{
+ "bank": "physics.g8.v1.u02.review",
+ "items": [
+  {
+   "id": "physics.g8.v1.u02.i701",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：敲响音叉后，用手轻触正在发声的音叉，手指会感到什么？"
+   },
+   "options": [
+    {
+     "text": "没有感觉"
+    },
+    {
+     "text": "麻麻的振动"
+    },
+    {
+     "text": "很烫"
+    },
+    {
+     "text": "很冷"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "发声的物体在振动，手指触到音叉能感到它的振动。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i702",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列哪种情况说明声音由物体振动产生？"
+   },
+   "options": [
+    {
+     "text": "说话时喉咙处能感到振动"
+    },
+    {
+     "text": "声音越大越好听"
+    },
+    {
+     "text": "风吹过没有声音"
+    },
+    {
+     "text": "耳朵能听到声音"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "摸喉咙能感到振动，说明发声体在振动。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i703",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：纸屑在敲响的鼓面上跳动，这说明了什么？"
+   },
+   "options": [
+    {
+     "text": "鼓面在振动"
+    },
+    {
+     "text": "鼓面很粗糙"
+    },
+    {
+     "text": "纸屑会发声"
+    },
+    {
+     "text": "空气不流动"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "鼓面振动带动纸屑跳动，说明发声的鼓面在振动。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i704",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：把响铃的闹钟放入玻璃罩并抽出空气，声音会怎样？"
+   },
+   "options": [
+    {
+     "text": "越来越大"
+    },
+    {
+     "text": "越来越小直至听不到"
+    },
+    {
+     "text": "音调变高"
+    },
+    {
+     "text": "不变"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "真空不能传声，抽出空气后声音越来越小。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i705",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：隔着墙能听到邻居说话，主要说明了什么？"
+   },
+   "options": [
+    {
+     "text": "声音只在空气中传播"
+    },
+    {
+     "text": "固体也能传声"
+    },
+    {
+     "text": "墙会发声"
+    },
+    {
+     "text": "声音没有速度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "声音可以通过固体（墙）传播。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i706",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列哪种介质中声音传播最快？"
+   },
+   "options": [
+    {
+     "text": "真空"
+    },
+    {
+     "text": "空气"
+    },
+    {
+     "text": "水"
+    },
+    {
+     "text": "钢铁"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "一般来说声音在固体中传播最快，气体中最慢，真空中不能传播。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i707",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：弹拨一根拉紧的琴弦，弦越短越紧，音调会怎样？"
+   },
+   "options": [
+    {
+     "text": "越低"
+    },
+    {
+     "text": "越高"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "变成噪声"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "弦越短越紧，振动越快，频率越高，音调越高。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i708",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：音调的高低由发声体的什么决定？"
+   },
+   "options": [
+    {
+     "text": "振幅"
+    },
+    {
+     "text": "频率"
+    },
+    {
+     "text": "材料颜色"
+    },
+    {
+     "text": "距离"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "音调由振动频率决定，频率越高音调越高。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i709",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：同一把尺伸出桌边越长，拨动时发出的声音音调怎样？"
+   },
+   "options": [
+    {
+     "text": "越高"
+    },
+    {
+     "text": "越低"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "没有声音"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "伸出越长，振动越慢，频率越低，音调越低。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i710",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：医生用 B 超检查身体，利用的是什么？"
+   },
+   "options": [
+    {
+     "text": "次声"
+    },
+    {
+     "text": "超声"
+    },
+    {
+     "text": "可见光"
+    },
+    {
+     "text": "红外线"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "B 超利用超声波传递信息，检查身体内部。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i711",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：频率低于 20 Hz 的声音叫什么？"
+   },
+   "options": [
+    {
+     "text": "超声"
+    },
+    {
+     "text": "次声"
+    },
+    {
+     "text": "噪声"
+    },
+    {
+     "text": "乐音"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "低于 20 Hz 的声叫次声，高于 20000 Hz 的叫超声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i712",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列哪项属于利用超声传递能量？"
+   },
+   "options": [
+    {
+     "text": "倒车雷达"
+    },
+    {
+     "text": "超声波清洗眼镜"
+    },
+    {
+     "text": "B 超检查"
+    },
+    {
+     "text": "回声测距"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "超声清洗利用超声的振动能量去除污垢。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i713",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：蝙蝠在黑暗中飞行并避开障碍，靠的是什么？"
+   },
+   "options": [
+    {
+     "text": "视觉"
+    },
+    {
+     "text": "回声定位"
+    },
+    {
+     "text": "嗅觉"
+    },
+    {
+     "text": "触觉"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "蝙蝠发出超声并接收回声来判断障碍物位置。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i714",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：向山谷喊话 2 s 后听到回声，已知声速 340 m/s，山谷约多远？"
+   },
+   "options": [
+    {
+     "text": "340 m"
+    },
+    {
+     "text": "680 m"
+    },
+    {
+     "text": "170 m"
+    },
+    {
+     "text": "1360 m"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "声音往返 2 s，单程 1 s，距离 = 340 m/s × 1 s = 340 m。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i715",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列哪个装置利用回声定位原理？"
+   },
+   "options": [
+    {
+     "text": "潜艇声呐"
+    },
+    {
+     "text": "放大镜"
+    },
+    {
+     "text": "温度计"
+    },
+    {
+     "text": "指南针"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "声呐发射声波并接收回声，测定水下物体位置。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i716",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：声音强弱的等级常用什么单位表示？"
+   },
+   "options": [
+    {
+     "text": "赫兹"
+    },
+    {
+     "text": "分贝"
+    },
+    {
+     "text": "米"
+    },
+    {
+     "text": "秒"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "声音强弱等级用分贝（dB）表示。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i717",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：在教室门口装隔音门，属于在哪个环节控制噪声？"
+   },
+   "options": [
+    {
+     "text": "声源处"
+    },
+    {
+     "text": "传播过程中"
+    },
+    {
+     "text": "人耳处"
+    },
+    {
+     "text": "都不是"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "隔音门阻断噪声传播，属于在传播过程中减弱。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i718",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列做法属于在声源处减弱噪声的是？"
+   },
+   "options": [
+    {
+     "text": "戴耳塞"
+    },
+    {
+     "text": "路边建隔音墙"
+    },
+    {
+     "text": "禁止鸣笛"
+    },
+    {
+     "text": "关紧窗户"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "禁止鸣笛使声源不发声，是在声源处减弱噪声。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第二章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
