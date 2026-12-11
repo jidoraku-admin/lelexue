@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/av_safety.dart';
+import '../domain/daily_complete.dart';
 import '../domain/daily_gather.dart';
 import '../domain/daily_session.dart';
 import '../domain/story_player.dart';
@@ -23,6 +24,7 @@ class DailySessionPage extends StatefulWidget {
     this.storySegments,
     this.onOpenLearn,
     this.onOpenReview,
+    this.completeSummary,
     this.restTick = const Duration(minutes: 1),
     this.restTickCredit,
   });
@@ -36,6 +38,9 @@ class DailySessionPage extends StatefulWidget {
   final List<StorySegment>? storySegments;
   final AsyncCallback? onOpenLearn;
   final AsyncCallback? onOpenReview;
+
+  /// 完成页内容（WBS 5.3，EN-T-024）：今日已完成与明日预告；为空则只显示简短完成语。
+  final DailyCompleteSummary? completeSummary;
 
   /// 休息提示的计时粒度（0043 第 5 条：连续学习约 20 分钟提示休息）。
   final Duration restTick;
@@ -194,12 +199,13 @@ class _DailySessionPageState extends State<DailySessionPage> {
         ];
       case SessionPhase.complete:
         return [
-          const Text(
-            '今天的学习完成啦！',
-            key: ValueKey('session-done'),
-            style: TextStyle(fontSize: 22),
+          Text(
+            widget.completeSummary?.headlineZh ?? '今天的学习完成啦！',
+            key: const ValueKey('session-done'),
+            style: const TextStyle(fontSize: 22),
           ),
           const SizedBox(height: 12),
+          if (widget.completeSummary case final c?) ..._summary(c),
           if (_session.canReplayStory) _replay(),
           FilledButton(
             key: const ValueKey('session-exit'),
@@ -209,6 +215,26 @@ class _DailySessionPageState extends State<DailySessionPage> {
         ];
     }
   }
+
+  /// 完成页：已完成数、本周天数与明日预告；不计分、不引导继续刷。
+  List<Widget> _summary(DailyCompleteSummary c) => [
+    Text(
+      '今日已完成 ${c.doneCount}/${c.totalCount} 项',
+      key: const ValueKey('session-done-count'),
+    ),
+    Text(
+      '本周学了 ${c.weekDays} 天${c.weekBadge ? "，周徽章到手" : ""}',
+      key: const ValueKey('session-week'),
+    ),
+    Card(
+      child: ListTile(
+        leading: const Icon(Icons.wb_twilight),
+        title: const Text('明日预告'),
+        subtitle: Text(c.tomorrowZh, key: const ValueKey('session-tomorrow')),
+      ),
+    ),
+    const SizedBox(height: 12),
+  ];
 
   Widget _replay() => TextButton(
     key: const ValueKey('session-replay-story'),

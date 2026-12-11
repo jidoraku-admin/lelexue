@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/domain/daily_complete.dart';
 import 'package:lelexue_english/domain/daily_gather.dart';
 import 'package:lelexue_english/domain/daily_session.dart';
 import 'package:lelexue_english/ui/daily_session_page.dart';
@@ -21,6 +22,38 @@ Widget _app(SessionPlan plan, {VoidCallback? onLearn}) => MaterialApp(
 );
 
 void main() {
+  testWidgets('完成页显示今日已完成与明日预告', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: DailySessionPage(
+          unitCode: 'U1',
+          plan: const SessionPlan(
+            hasStory: false,
+            hasLearn: false,
+            hasReview: false,
+          ),
+          gather: _gather,
+          completeSummary: const DailyCompleteSummary(
+            doneCount: 3,
+            totalCount: 3,
+            allDone: true,
+            headlineZh: '今日已完成，明天见',
+            carryOverCount: 0,
+            weekDays: 2,
+            weekBadge: false,
+            tomorrowZh: '明天有新的据点等你',
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('session-next')));
+    await tester.pump();
+    expect(find.text('今日已完成，明天见'), findsOneWidget);
+    expect(find.text('今日已完成 3/3 项'), findsOneWidget);
+    expect(find.text('本周学了 2 天'), findsOneWidget);
+    expect(find.text('明天有新的据点等你'), findsOneWidget);
+  });
+
   testWidgets('完整流程：集结→故事(跳过)→新学→复习→完成', (tester) async {
     var opened = 0;
     await tester.pumpWidget(
