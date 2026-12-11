@@ -1,0 +1,115 @@
+{
+  "source": "docs/source-texts/math-g3a-u07-p92..p103（仅内部核验，原文不入产品，见 0012）；清单为原创概括，对应 docs/data/math-g3-unit07-proofread.md",
+  "status": "数学第七单元「复习与关联」（书页 92–103）知识点清单（MA-19-7a，#3）。编码格式 <subject>.g<grade>.v<volume>.u<unit>.k<seq>（0029 第 4 条）。validation 为 pending，待 MA-RV-57 审核。level 只声明 1★（0009）。",
+  "subject": "math",
+  "grade": 3,
+  "volume": 1,
+  "units": {
+    "Unit 7": [
+      {
+        "id": "math.g3.v1.u07.k001",
+        "name": "多位数乘一位数的口算与笔算（复习）",
+        "pages": "92、97",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u07.k002",
+        "name": "数位理解：几个千、几个百、几个十、几个一",
+        "pages": "92",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u07.k003",
+        "name": "同级混合运算：从左往右依次计算",
+        "pages": "92、98",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u07.k004",
+        "name": "先乘除后加减",
+        "pages": "92、98",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u07.k005",
+        "name": "带括号的混合运算：先算括号里面的",
+        "pages": "92、98",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u07.k006",
+        "name": "分数的认识：几分之几",
+        "pages": "92、96",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u07.k007",
+        "name": "同分母分数的加减",
+        "pages": "92、98",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u07.k008",
+        "name": "长度单位换算：千米、米、分米、厘米、毫米",
+        "pages": "94、97",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u07.k009",
+        "name": "质量单位：克、千克、吨及换算，合适的单位",
+        "pages": "94、95、97",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u07.k010",
+        "name": "线段、射线、直线，以及直角、锐角、钝角",
+        "pages": "94、95、98",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u07.k011",
+        "name": "搭配问题：每步选择数相乘",
+        "pages": "101、102",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u07.k012",
+        "name": "两两比赛的场次（有序配对不重复）",
+        "pages": "102",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u07.k013",
+        "name": "数量关系与应用：比多少、几倍多几、估算",
+        "pages": "93、95、98、99、100",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      }
+    ]
+  }
+}
