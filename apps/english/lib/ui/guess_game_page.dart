@@ -3,7 +3,8 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/unit_repository.dart';
-import '../domain/twenty_questions.dart';
+import '../domain/kit_guess_round.dart';
+import '../domain/twenty_questions.dart' show YesNoQuestion;
 import '../domain/english_game_adapter.dart';
 import '../domain/game_item.dart';
 import '../domain/unit.dart';
@@ -22,12 +23,12 @@ class _GuessGamePageState extends State<GuessGamePage> {
   late final Future<Unit> _future = const UnitRepository().load(
     widget.assetPath,
   );
-  TwentyQuestions? _game;
+  KitGuessRound? _game;
   YesNoQuestion? _pending;
   final List<String> _log = [];
 
   /// 每局随机选答案，不使用固定种子，避免每次答案相同。
-  TwentyQuestions _newRound(Unit unit) => TwentyQuestions(
+  KitGuessRound _newRound(Unit unit) => KitGuessRound(
     items: wordsToItems(unit.words),
     secretIndex: Random().nextInt(unit.words.length),
   );
@@ -87,14 +88,14 @@ class _GuessGamePageState extends State<GuessGamePage> {
                 child: Padding(
                   padding: const EdgeInsets.all(12),
                   child: Text(
-                    '系统想好了一个本单元的英文单词。选一个「是/否」问题提问，缩小范围；候选词少的时候可以直接猜。最多问 ${TwentyQuestions.defaultMax} 次。',
+                    '系统想好了一个本单元的英文单词。选一个「是/否」问题提问，缩小范围；候选词少的时候可以直接猜。最多问 ${KitGuessRound.defaultMax} 次。',
                     style: theme.textTheme.bodyMedium,
                   ),
                 ),
               ),
               const SizedBox(height: 12),
               Text(
-                '已问 ${game.asked}/${TwentyQuestions.defaultMax}　还剩 $candidates 个候选词',
+                '已问 ${game.asked}/${KitGuessRound.defaultMax}　还剩 $candidates 个候选词',
                 style: theme.textTheme.titleMedium,
                 textAlign: TextAlign.center,
               ),

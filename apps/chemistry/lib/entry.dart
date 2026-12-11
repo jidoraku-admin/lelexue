@@ -8,7 +8,6 @@ import 'content/chemistry_guide.dart';
 import 'content/question.dart';
 import 'content/unit1_question_loader.dart';
 import 'content/unit_manifest.dart';
-import 'content/chemistry_unit2_level2_content.dart';
 import 'content/chemistry_unit1_drop_content.dart';
 import 'content/chemistry_unit1_drop_level2_content.dart';
 import 'scoring/chemistry_scoring.dart';
@@ -69,6 +68,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
 
   // 单元清单与各单元题目从数据文件加载（0024，C2-00）。
   late final Future<_UnitsData> _units = _loadUnits(rootBundle);
+  // 第二单元题目（C2-05 起 2★ 来自数据文件，0024）。
+  late final Future<UnitQuestionSet> _unit2 = loadUnitQuestions(rootBundle, 2);
 
   @override
   Widget build(BuildContext context) {
@@ -194,29 +195,82 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           },
         ),
         const SizedBox(height: 24),
-        for (final item in _unit2Level2Entries)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: ElevatedButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => QuizPage(
-                    title: item.title,
-                    questions: u2Level2Questions
-                        .where(
-                          (q) => q.knowledgePointId == item.knowledgePointId,
-                        )
-                        .toList(),
-                    scoring: _scoring,
-                    safetyNotice: item.safetyNotice,
-                    guideOpening: unit2OpeningLine,
-                    guideCleared: unit2ClearedLine,
-                  ),
+        FutureBuilder<UnitQuestionSet>(
+          future: _unit2,
+          builder: (context, snap) {
+            final data = snap.data;
+            if (data == null) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Center(
+                  child: snap.hasError
+                      ? const Text('第二单元题目加载失败，请稍后重试')
+                      : const CircularProgressIndicator(),
                 ),
-              ),
-              child: Text(item.title),
-            ),
-          ),
+              );
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final item in _unit2Level2Entries)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: ElevatedButton(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => QuizPage(
+                            title: item.title,
+                            questions: data
+                                .of(unit2SetL2)
+                                .where(
+                                  (q) =>
+                                      q.knowledgePointId ==
+                                      item.knowledgePointId,
+                                )
+                                .toList(),
+                            scoring: _scoring,
+                            safetyNotice: item.safetyNotice,
+                            guideOpening: unit2OpeningLine,
+                            guideCleared: unit2ClearedLine,
+                          ),
+                        ),
+                      ),
+                      child: Text(item.title),
+                    ),
+                  ),
+                const SizedBox(height: 12),
+                for (final item in _unit2Level3Entries)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: ElevatedButton(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => QuizPage(
+                            title: item.title,
+                            questions: [
+                              for (final set in unit2Level3Sets)
+                                ...data.of(set),
+                            ]
+                                .where(
+                                  (q) =>
+                                      q.knowledgePointId ==
+                                      item.knowledgePointId,
+                                )
+                                .toList(),
+                            scoring: _scoring,
+                            safetyNotice: item.safetyNotice,
+                            guideOpening: unit2OpeningLine,
+                            guideCleared: unit2ClearedLine,
+                          ),
+                        ),
+                      ),
+                      child: Text(item.title),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
       ],
     );
   }
@@ -236,6 +290,30 @@ class _Unit2Entry {
   final String knowledgePointId;
   final String safetyNotice;
 }
+
+/// 第二单元 3★ 迁移入口（每个知识点一页，题目为新语境，安全提示与 2★ 一致）。
+const List<_Unit2Entry> _unit2Level3Entries = [
+  _Unit2Entry(
+    title: 'U2 迁移 氧气的收集（3★）',
+    knowledgePointId: 'chemistry.g9.v1.u02.k001',
+    safetyNotice: '收集结束后，先移出导管再熄灭热源，防止水倒吸。',
+  ),
+  _Unit2Entry(
+    title: 'U2 迁移 过氧化氢制氧（3★）',
+    knowledgePointId: 'chemistry.g9.v1.u02.k002',
+    safetyNotice: '注意滴加速度，防止冲出。',
+  ),
+  _Unit2Entry(
+    title: 'U2 迁移 氧气的检验（3★）',
+    knowledgePointId: 'chemistry.g9.v1.u02.k003',
+    safetyNotice: '木条用后熄灭，不用明火。',
+  ),
+  _Unit2Entry(
+    title: 'U2 迁移 木炭、铁丝在氧气中燃烧（3★）',
+    knowledgePointId: 'chemistry.g9.v1.u02.k004',
+    safetyNotice: '铁丝燃烧时瓶底放少量水或细沙，不直视强光。',
+  ),
+];
 
 const List<_Unit2Entry> _unit2Level2Entries = [
   _Unit2Entry(
@@ -320,12 +398,6 @@ class _Unit1Section extends StatelessWidget {
                         questions: data.questions[unit.unit]!.of(entry.set),
                         scoring: scoring,
                         safetyNotice: entry.safetyNotice,
-                        guideOpening: unit.unit == 2
-                            ? unit2OpeningLine
-                            : guideOpeningLine,
-                        guideCleared: unit.unit == 2
-                            ? unit2ClearedLine
-                            : guideClearedLine,
                       ),
                     ),
                   ),

@@ -6,7 +6,6 @@ import 'package:lelexue_chemistry/content/chemistry_content.dart';
 
 import 'unit1_fixture.dart';
 
-import 'package:lelexue_chemistry/content/chemistry_unit2_level2_content.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:shared/core/core.dart';
 
@@ -22,6 +21,7 @@ const _unit2Kps = [
 ];
 
 final _unit1 = loadUnit1Fixture();
+final u2Level2Questions = loadUnitFixture(2).of(unit2SetL2);
 
 /// 第二单元 3★ 题目来自数据文件（C2-06，0024），四个题组按知识点划分。
 final _unit2 = parseUnitQuestions(
