@@ -14,6 +14,7 @@ public final class AiGateway {
     private final ModelBackend privateBackend; // 可为 null：第一期未部署
     private final AuditLog audit;
     private final Clock clock;
+    private final ContentIndex index = new ContentIndex();
 
     public AiGateway(StudentDataDetector detector, RateLimiter limiter, ModelBackend cloud,
                      ModelBackend privateBackend, AuditLog audit, Clock clock) {
@@ -56,6 +57,33 @@ public final class AiGateway {
         audit.record(new AuditLog.Entry(req.subject(), req.purpose(), res.route(), res.status(),
             clock.millis() - t0, hits));
         return res;
+    }
+
+    /** 建索引：先向量化（同 embed 规则），成功后按 ids 与 texts 一一对应写入该学科索引。 */
+    public EmbedResult indexContent(GatewayRequest req, List<String> ids) {
+        if (ids == null || ids.size() != req.texts().size()) {
+            return new EmbedResult(Status.REJECTED, Route.NONE, null, List.of("ids-mismatch"));
+        }
+        EmbedResult r = embed(req);
+        if (r.status() == Status.OK && r.vectors().size() == ids.size()) {
+            for (int i = 0; i < ids.size(); i++) {
+                index.put(req.subject(), ids.get(i), req.texts().get(i), r.vectors().get(i));
+            }
+        }
+        return r;
+    }
+
+    /** 检索：texts 仅一条查询；查询按 embed 规则判定与向量化，只在请求学科的索引内检索。 */
+    public RetrieveResult retrieve(GatewayRequest req, int topK) {
+        if (req.texts().size() != 1) {
+            return new RetrieveResult(Status.REJECTED, Route.NONE, null, List.of("QueryRequired"));
+        }
+        EmbedResult r = embed(req);
+        if (r.status() != Status.OK || r.vectors().isEmpty()) {
+            return new RetrieveResult(r.status(), r.route(), null, r.rejectedFields());
+        }
+        return new RetrieveResult(Status.OK, Route.CLOUD,
+            index.search(req.subject(), r.vectors().get(0), topK), List.of());
     }
 
     private EmbedResult routeEmbed(GatewayRequest req, List<String> hits) {
