@@ -1,0 +1,58 @@
+{
+  "unit": "chemistry.g9.v1.u06",
+  "game": "match",
+  "knowledgePointId": "chemistry.g9.v1.u06.k001",
+  "level": 1,
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u6-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "rounds": [
+    {
+      "items": [
+        {
+          "term": "金刚石",
+          "meaning": "天然最硬的物质之一，可切割玻璃",
+          "explanation": "碳原子排列紧密而坚固。"
+        },
+        {
+          "term": "石墨",
+          "meaning": "质软、导电，可做铅笔芯和电极",
+          "explanation": "层状结构，质地软且能导电。"
+        },
+        {
+          "term": "活性炭",
+          "meaning": "疏松多孔，吸附能力强",
+          "explanation": "可用于净水和防毒面具。"
+        }
+      ],
+      "usesDisplayOrder": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "items": [
+        {
+          "term": "二氧化碳",
+          "meaning": "能使澄清石灰水变浑浊",
+          "explanation": "生成碳酸钙沉淀。"
+        },
+        {
+          "term": "一氧化碳",
+          "meaning": "有毒，可燃，有还原性",
+          "explanation": "易与血红蛋白结合。"
+        },
+        {
+          "term": "碳酸钙",
+          "meaning": "石灰石的主要成分，与稀盐酸反应生成二氧化碳",
+          "explanation": "实验室制取二氧化碳的原料。"
+        }
+      ],
+      "usesDisplayOrder": [
+        1,
+        2,
+        0
+      ]
+    }
+  ]
+}
