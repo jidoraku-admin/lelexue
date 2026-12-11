@@ -94,3 +94,71 @@ SortConfig extends GameMechanicConfig {
 
 1. 进入实现的时间：由项目总监在 #25 汇总后排期（当前首批尚未全部验收）。
 2. 光路拖缆（物理）的 `judge` 函数形态，需物理对话确认是否满足 §8.1 的输入。
+
+## 9. SortOrder 接口定义 v0.3（WBS S-21-a，2026-12-11）
+
+> 依据：WBS S-21-a；需求来源：物理 PH-305（三态循环排序）、PH-603（测量步骤排序）、化学 F-02（实验步骤排序，含安全红线）；0010、0030 第 5 条解除、0075。
+> 状态：接口定义，交审核泳道定稿后由 S-21 实现。本节取代 §8.2 的草案；§8.2 的输入与规则保留，只增补以下字段。
+> 范围：只定义交互、判定与数据字段，不含实现。
+
+### 9.1 配置与数据字段
+
+```text
+SortConfig extends GameMechanicConfig {
+  id: String                     // 题目 id（上报 GameAnswer.itemId 用）
+  items: List<SortItem>          // 3 至 8 项；SortItem { id, label, hint? }
+  expectedOrder: List<String>    // 学科提供，id 列表，与 items 一一对应
+  mode: SortMode                 // linear（默认）| cyclic
+  groups?: List<List<String>>    // 可互换组：同组内的条目顺序不计对错（如两个互不依赖的称量）
+  critical?: List<String>        // 关键条目 id（如化学安全红线步骤）；错位时单独上报
+  lockCorrect: bool = false      // 提交后是否锁定已在位的条目（降低反复试错）
+  shuffleSeed: int               // 初始乱序用固定种子，保证可复现
+}
+
+SortItem { id: String, label: String, hint?: String }
+```
+
+与题目模型对接：题目 `itemType = sequence`，答案 `{ order: string[] }`，`options` 的 `id` 与条目一一对应（question-model.md 第 72 行）。学科适配层把题目映射为 `SortConfig`；`mode`、`groups`、`critical` 放题目的 `extra` 字段，校验器（S-14-b）按下列规则检查。
+
+### 9.2 交互
+
+1. 拖动换位：长按条目拖到目标位置，松手落位。
+2. 点选换位（无障碍与低龄兜底）：点第一项再点第二项，两项互换；键盘可用方向键移动、回车确认。与拖动并存，不得只做拖动。
+3. 提交：有「检查」按钮，点了才判定；不做倒计时，不因超时扣分（0043、未成年人友好）。
+4. 反馈：判定后每项显示在位或不在位；不在位项不直接给答案位置，只标记。`lockCorrect = true` 时在位项锁定，剩余项继续排。
+5. 初始乱序：用 `shuffleSeed` 洗牌，且初始顺序不得等于正确顺序（含 `groups` 与 `cyclic` 的等价顺序）。
+6. 重置：可随时回到初始乱序，不计错误。
+7. 连续提交 3 次未全对后，可展示条目的 `hint`（有则显示），仍不显示答案；学科可通过配置关闭。
+
+### 9.3 判定规则
+
+- `linear`：第 i 个位置的条目 id 等于 `expectedOrder[i]` 即该项在位；`groups` 内的条目，只要位置落在该组占据的连续位置段内即视为在位。
+- `cyclic`（如固态→液态→气态→固态的循环）：把 `expectedOrder` 当作环，提交顺序与其任意旋转相同即全对；不接受反向。逐项在位的判定以与提交顺序对齐程度最高的那个旋转为准。
+- 全部在位即「完成」。`items` 与 `expectedOrder` 的 id 集合必须一致、不重复，否则 `start` 抛 `ArgumentError`。
+- 框架不判断排序的学科含义，不读取 `label` 内容。
+
+### 9.4 输出
+
+每次提交上报一个 `GameAnswer`：`itemId = config.id`，`correct` 为本次是否全部在位，`durationMs` 为距上一次提交或开局的时间。逐项结果与关键项通过附加回调给出，不改变 `GameAnswer`：
+
+```text
+typedef SortResultReporter = void Function(SortResult r);
+SortResult { attempt: int, inPlace: Map<String,bool>, misplacedCritical: List<String>, completed: bool }
+```
+
+- `misplacedCritical` 非空时，学科适配层负责展示安全提示（框架只给出 id，不写提示文案）。化学 F-02 以此对应安全红线（chemistry.md §3）。
+- 不计分，不引用经验或掌握度；是否扣星、给几星由学科适配层按 `attempt` 决定。
+
+### 9.5 与学科需求的对应
+
+| 需求 | 用法 |
+| --- | --- |
+| 物理 PH-305 三态循环排序 | `mode = cyclic`；条目为物态与变化过程 |
+| 物理 PH-603 测量步骤排序 | `linear`；互不依赖的步骤用 `groups` |
+| 化学 F-02 实验步骤排序 | `linear`；安全相关步骤列入 `critical`，错位时由化学适配层展示提示 |
+| 语文 #72 的排序（列第二批） | `linear`；语文如另有需求在 #23 提 |
+
+### 9.6 测试与验收
+
+- 单元测试由共通在 S-21 中写：线性与循环判定、`groups` 互换、非法配置、初始乱序不等于答案、`lockCorrect`、`critical` 上报、点选与拖动两种操作产生相同结果。
+- 学科测试只覆盖题目数据与适配层。S-21-e 由总监验收泳道按本节逐项核对。
