@@ -2,6 +2,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/acceptance_gate.dart';
+import '../data/daily_plan_store.dart';
+import '../domain/daily_complete.dart';
 import '../domain/daily_gather.dart';
 import '../domain/knowledge_status.dart';
 import '../domain/progress.dart';
@@ -99,9 +101,17 @@ class _UnitMapPageState extends State<UnitMapPage> {
           // 新学与复习直接打开对应关卡，结束后回到编排页；没有可开的关时退回地图。
           onOpenLearn: () => _openFromSession(context, unit, progress, false),
           onOpenReview: () => _openFromSession(context, unit, progress, true),
+          loadComplete: _loadComplete,
         ),
       ),
     );
+  }
+
+  Future<DailyCompleteSummary?> _loadComplete() async {
+    final ledger = await const DailyPlanStore().load();
+    final today = ledger.dayRecord(DateTime.now());
+    if (today == null) return null;
+    return buildDailyComplete(today: today, ledger: ledger);
   }
 
   Future<void> _openFromSession(
