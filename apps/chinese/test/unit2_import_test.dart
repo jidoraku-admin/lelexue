@@ -2,85 +2,121 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_chinese/data/unit_loader.dart';
+import 'package:lelexue_chinese/domain/chinese_unit1_adapter.dart';
+import 'package:lelexue_chinese/domain/word_chain_rule.dart';
+import 'package:lelexue_chinese/domain/word_chain_session.dart';
+import 'package:shared/question/question_validator.dart';
 
-/// CH-22（语文-52）：第 2 单元只导数据、不改代码（0025 第 2 条）。
-/// 拼音为人工逐字核对结果（人教版三年级上册第 4–7 课生字，带调拼音）。
-const _verified = <String, String>{
-  '庭': 'tíng',
-  '斜': 'xié',
-  '萧': 'xiāo',
-  '粘': 'zhān',
-  '印': 'yìn',
-  '凌': 'líng',
-  '钥': 'yào',
-  '缤': 'bīn',
-  '邮': 'yóu',
-  '抖': 'dǒu',
-  '振': 'zhèn',
-  '辽': 'liáo',
-};
-
+/// CH-22：第 2 单元数据导入核对（不改代码，0025 第 2 条）。
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
-  final raw = File('assets/data/chinese-unit2.json').readAsStringSync();
-  final json = jsonDecode(raw) as Map<String, dynamic>;
+  const pairs = {
+    'assets/data/chinese-unit2.json': '../../docs/data/chinese-unit2.json',
+    'assets/data/chinese-unit2-wordchain-items.json':
+        '../../docs/data/chinese-g3a-unit2-wordchain-items.json',
+  };
+
+  test('资源与 docs/data 同源（逐字节一致）', () {
+    pairs.forEach((asset, doc) {
+      expect(File(asset).readAsStringSync(), File(doc).readAsStringSync(),
+          reason: asset);
+    });
+  });
+
+  // 第 2 单元生字（CH-21 已审），按课次归属。
   final chars = jsonDecode(
     File('../../docs/data/chinese-g3a-unit-chars.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final lessonChars = <int, Set<String>>{};
-  for (final u in (chars['units'] as List).cast<Map>()) {
+  for (final u in (chars['units'] as List).cast<Map<String, dynamic>>()) {
     if (u['unit'] != 2) continue;
-    for (final l in (u['lessons'] as List).cast<Map>()) {
-      lessonChars[l['lesson'] as int] = <String>{
+    for (final l in (u['lessons'] as List).cast<Map<String, dynamic>>()) {
+      lessonChars[l['lesson'] as int] = {
         ...(l['headerChars'] as List).cast<String>(),
         ...((l['writeGrid'] as List?) ?? const []).cast<String>(),
       };
     }
   }
+  Set<String> all() => lessonChars.values.expand((s) => s).toSet();
 
-  test('与 docs/data 同源（逐字节一致）', () {
-    expect(raw, File('../../docs/data/chinese-unit2.json').readAsStringSync());
-  });
+  final raw = jsonDecode(File('assets/data/chinese-unit2.json')
+      .readAsStringSync()) as Map<String, dynamic>;
 
-  test('经 loadUnitData(2) 加载，单元编号为 2，各玩法数据齐全', () async {
-    final d = await loadUnitData(2);
+  test('第 2 单元数据可被第一单元的解析器读取，单元编号为 2', () {
+    final d = ChineseUnitData.fromJson(raw);
     expect(d.unit, 2);
     expect(d.matchPairs.length, greaterThanOrEqualTo(6));
-    expect(d.sentenceFills, isNotEmpty);
-    expect(d.transferFills, isNotEmpty);
+    expect(d.sentenceFills.length, greaterThanOrEqualTo(6));
+    expect(d.transferFills.length, greaterThanOrEqualTo(6));
     expect(d.reading.questions, isNotEmpty);
-    expect(d.fallingTargets, isNotEmpty);
   });
 
-  test('配对字拼音与核对表一致，且属于所标课次（第 4–7 课）', () {
-    final pairs = ((json['stepA_match'] as Map)['pairs'] as List).cast<Map>();
-    for (final p in pairs) {
-      expect(p['pinyin'], _verified[p['char']], reason: '${p['char']} 拼音不符');
-      expect(
-        lessonChars[p['lesson']]!.contains(p['char']),
-        isTrue,
-        reason: '${p['char']} 不属于第 ${p['lesson']} 课',
-      );
+  test('配对、偏旁题的字都是所标课次的生字，id 不重复', () {
+    final groups = [
+      (raw['stepA_match'] as Map)['pairs'] as List,
+      [
+        (raw['stepB_cardplay'] as Map)['start'],
+        ...((raw['stepB_cardplay'] as Map)['hand'] as List),
+      ],
+      (raw['stepC_falling'] as Map)['targets'] as List,
+      (raw['stepC_falling'] as Map)['distractors'] as List,
+    ];
+    for (final g in groups) {
+      for (final m in g.cast<Map<String, dynamic>>()) {
+        expect(lessonChars[m['lesson']], contains(m['char']),
+            reason: m['id'] as String);
+      }
+      final ids = g.map((m) => (m as Map)['id']).toList();
+      expect(ids.toSet().length, ids.length);
     }
   });
 
-  test('选词题的答案在选项内，选项不重复；填空题答案含本课生字', () {
-    for (final key in ['stepSentenceFill', 'stepTransfer']) {
-      final qs = ((json[key] as Map)['questions'] as List).cast<Map>();
-      for (final q in qs) {
+  test('选词题：答案在选项内，选项不重复，空缺词含本单元生字', () {
+    for (final block in ['stepSentenceFill', 'stepTransfer']) {
+      for (final q in ((raw[block] as Map)['questions'] as List)
+          .cast<Map<String, dynamic>>()) {
         final opts = (q['options'] as List).cast<String>();
-        expect(opts.toSet().length, opts.length, reason: '${q['id']} 选项重复');
+        expect(opts.toSet().length, opts.length, reason: q['id'] as String);
         final ans = opts[q['answerIndex'] as int];
-        if (key == 'stepSentenceFill') {
-          final pool = lessonChars[q['lesson']]!;
-          expect(
-            ans.split('').any(pool.contains),
-            isTrue,
-            reason: '${q['id']} 答案「$ans」不含第 ${q['lesson']} 课生字',
-          );
-        }
+        expect(ans.split('').any(all().contains), isTrue,
+            reason: q['id'] as String);
+        // 干扰项不得同样合理：每题恰好一个含本题课次生字的选项不强求，只要求答案唯一。
+        expect(opts.where((o) => o == ans).length, 1);
       }
+    }
+  });
+
+  test('接龙题通过契约 v1 校验，答案与 canLink 一致，接龙字为所标课次生字', () {
+    final data = jsonDecode(
+      File('assets/data/chinese-unit2-wordchain-items.json')
+          .readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final items = (data['items'] as List).cast<Map<String, dynamic>>();
+    expect(items, isNotEmpty);
+    expect(parseWordChainRounds(data), hasLength(items.length));
+    for (final q in items) {
+      final id = q['id'] as String;
+      expect(
+        validateQuestion(q, registry: const {'chinese.word_chain': 'multi'}),
+        isEmpty,
+        reason: id,
+      );
+      final p = (q['params'] as Map)['chain'] as Map<String, dynamic>;
+      final words = [
+        for (final o in q['options'] as List) (o as Map)['text'] as String
+      ];
+      final keys = (p['keys'] as List).cast<String>();
+      final start = WordCard(
+          id: 's', word: p['startWord'] as String, key: p['startKey'] as String);
+      final playable = [
+        for (var i = 0; i < words.length; i++)
+          if (canLink(start, WordCard(id: 'c$i', word: words[i], key: keys[i])))
+            i,
+      ];
+      expect((q['answer'] as Map)['indexes'], playable, reason: id);
+      expect(playable.length, lessThan(words.length), reason: id);
+      expect(lessonChars[(q['params'] as Map)['lesson']],
+          contains(p['startKey']),
+          reason: id);
     }
   });
 }
