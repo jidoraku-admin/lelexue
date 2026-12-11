@@ -105,4 +105,27 @@ void main() {
       ]);
     });
   }
+
+  final audioKeys =
+      (jsonDecode(File('assets/audio/audio_index.json').readAsStringSync())
+              as Map<String, dynamic>)
+          .keys;
+  for (final n in [1, 2, 3]) {
+    test('Unit $n 每个单词都有跟读示范音（口语映射）', () {
+      final json = jsonDecode(
+        File('assets/data/unit$n.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final words = [
+        for (final w in json['words'] as List) (w as Map)['en'] as String,
+      ];
+      expect(audit.wordsWithoutModelAudio(words, audioKeys), isEmpty);
+    });
+  }
+
+  test('口语映射审计：忽略大小写与标点，缺示范音的单词会被列出', () {
+    expect(
+      audit.wordsWithoutModelAudio(['Bye', 'zebra'], ['Bye!', 'Good']),
+      ['zebra'],
+    );
+  });
 }
