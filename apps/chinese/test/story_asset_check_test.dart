@@ -15,8 +15,8 @@ void main() {
       .toList();
   String rel(File f) => f.path.substring('assets/art/'.length);
 
-  test('静图共 30 张，命名为小写英文、数字、连字符', () {
-    expect(svgs.length, 30);
+  test('静图共 36 张，命名为小写英文、数字、连字符', () {
+    expect(svgs.length, 36);
     final name = RegExp(r'^[a-z0-9-]+\.svg$');
     for (final f in svgs) {
       expect(name.hasMatch(f.uri.pathSegments.last), isTrue, reason: rel(f));
@@ -45,7 +45,7 @@ void main() {
   test('每张静图在 SOURCES.md 有记录，且无多余记录（0048）', () {
     final src = File('assets/art/SOURCES.md').readAsStringSync();
     final listed = RegExp(
-      r'^\| (\S+\.svg) \| (CN-U1-A-\d{3}) \|',
+      r'^\| (\S+\.svg) \| (CN-U[12]-A-\d{3}) \|',
       multiLine: true,
     ).allMatches(src).map((m) => m.group(1)!).toList();
     expect(listed.toSet().length, listed.length, reason: '记录重复');
@@ -53,8 +53,13 @@ void main() {
     expect(src.contains('`ai`'), isTrue);
   });
 
-  test('需求 id 覆盖 CN-U1-A-001…030', () {
+  test('需求 id 覆盖 CN-U1-A-001…030 与 CN-U2-A-001…006', () {
     final src = File('assets/art/SOURCES.md').readAsStringSync();
+    final u2 = RegExp(r'CN-U2-A-(\d{3})')
+        .allMatches(src)
+        .map((m) => int.parse(m.group(1)!))
+        .toSet();
+    expect(u2, List<int>.generate(6, (i) => i + 1).toSet());
     final ids = RegExp(r'CN-U1-A-(\d{3})')
         .allMatches(src)
         .map((m) => int.parse(m.group(1)!))
@@ -69,6 +74,7 @@ void main() {
       'assets/art/story/ch1/',
       'assets/art/story/ch2/',
       'assets/art/story/ch3/',
+      'assets/art/story/ch4/',
     ]) {
       expect(p.contains('- $d'), isTrue, reason: d);
     }

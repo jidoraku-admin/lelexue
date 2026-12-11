@@ -1,0 +1,57 @@
+# 注意：GitHub App 无 workflows 权限，不能直接推到 .github/workflows/。需有权限者复制到 .github/workflows/chinese-ch4-voice.yml 后启用。
+name: 语文第 4 章配音生成（Piper，参照决定 0068）
+
+# 手动触发：用开源离线 Piper 按 manifest 生成第 4 章配音，校验后把音频推到分支并开 PR。
+# 不使用付费 TTS、不需要 API Key；只处理脚本化剧情文本。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装 Piper 与 ffmpeg
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          pip install piper-tts
+
+      - name: 下载声线模型（Piper 公开仓库）
+        run: |
+          mkdir -p voices
+          python -m piper.download_voices --download-dir voices zh_CN-huayan-medium
+          ls -l voices
+
+      - name: 生成并校验
+        run: python3 apps/chinese/tool/gen_ch4_voice.py --voices-dir voices --out apps/chinese/assets/voice/ch4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chinese-ch4-voice
+          path: apps/chinese/assets/voice/ch4
+
+      - name: 推送分支并开 PR
+        run: |
+          branch="bot/chinese-ch4-voice-${GITHUB_RUN_ID}"
+          git config user.name "claude[bot]"
+          git config user.email "noreply@anthropic.com"
+          git checkout -b "$branch"
+          git add apps/chinese/assets/voice/ch4
+          git commit -m "feat(chinese): 第 4 章配音音频入库（Piper，CH-50，Refs #4 #4）"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "feat(chinese): 第 4 章配音音频入库（CH-50，Refs #4 #4）" \
+            --body "由 chinese-ch4-voice 工作流用 Piper 生成，校验（时长、大小、文件名与 manifest 一致）已通过。上线前总监按 0026 验收听审。"
