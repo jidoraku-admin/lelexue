@@ -49,3 +49,4 @@
 - [0073 审核通过且 head 未变时自动合并（2026-12-11）](0073-auto-merge-on-review-pass-2026-12-11.md)
 - [0074 在途 PR 不整科停等；审核行审核槽按余量自动伸缩（2026-12-11）](0074-loop-throughput-review-slots-2026-12-11.md)
 - [0075 推广材料退到市场推广阶段；各科后续、未排期行全部排期（2026-12-11）](0075-followup-rows-scheduled-promotion-deferred-2026-12-11.md)
+- [0076 AI 网关解除暂缓，第一期接 Cloudflare Workers AI，只处理不含学生数据的请求（2026-12-11）](0076-ai-gateway-cloudflare-phase1-2026-12-11.md)
