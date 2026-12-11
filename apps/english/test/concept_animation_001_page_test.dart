@@ -7,7 +7,7 @@ import 'package:lelexue_english/ui/concept_animation_001_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  test('6 镜都有对应素材文件', () {
+  test('问候时段 6 镜都有镜头图，且通过验收', () {
     for (final c in concept001Segment.cues) {
       expect(
         File(ConceptAnimation001Page.artPath(c.shot)).existsSync(),
@@ -15,6 +15,7 @@ void main() {
         reason: c.shot,
       );
     }
+    expect(validateConcept001(concept001Segment), isEmpty);
   });
 
   testWidgets('问候时段页：显示字幕，可跳过', (tester) async {
