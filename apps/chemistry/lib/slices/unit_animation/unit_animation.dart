@@ -49,6 +49,40 @@ const UnitAnimationSpec u2OxygenSpec = UnitAnimationSpec(
   ],
 );
 
+/// 第三单元：分子在不停运动（u3_01，52 秒，S3 安全提示条）。
+const UnitAnimationSpec u3MoleculeSpec = UnitAnimationSpec(
+  animKey: 'u3_01',
+  title: '分子在不停运动',
+  safetyStates: {'S3'},
+  safetyText: '安全提示：热水小心烫',
+  scenes: [
+    UnitScene('S0', 6, '我们用放大镜，看看看不见的小粒子。'),
+    UnitScene('S1', 8, '花香飘到鼻子里，是因为分子在不停地运动。'),
+    UnitScene('S2', 8, '红墨水慢慢散开，说明分子会从一处跑到另一处。'),
+    UnitScene('S3', 8, '温度越高，分子运动越快。'),
+    UnitScene('S4', 8, '分子之间有间隔，所以混合后体积会变小一点。'),
+    UnitScene('S5', 8, '小粒子在动，粒子之间有空隙。'),
+    UnitScene('END', 6, '下次闻到香味，想想是谁在运动。'),
+  ],
+);
+
+/// 第四单元：自来水怎样变干净（u4_01，54 秒，S4 安全提示条）。
+const UnitAnimationSpec u4WaterSpec = UnitAnimationSpec(
+  animKey: 'u4_01',
+  title: '自来水怎样变干净',
+  safetyStates: {'S4'},
+  safetyText: '安全提示：蒸馏加热时要注意安全，不用火焰示范',
+  scenes: [
+    UnitScene('S0', 6, '河水怎样变成能喝的水？我们一步步来。'),
+    UnitScene('S1', 8, '先静置，大颗粒会沉到底部。'),
+    UnitScene('S2', 10, '过滤要一贴二低三靠，滤纸上留下不溶的杂质。'),
+    UnitScene('S3', 8, '活性炭能吸附色素和异味。'),
+    UnitScene('S4', 8, '蒸馏得到的水最纯，加热时要注意安全。'),
+    UnitScene('S5', 8, '沉降、过滤、吸附、蒸馏，净化程度一步比一步高。'),
+    UnitScene('END', 6, '现在你可以自己搭一个小净水器了。'),
+  ],
+);
+
 AnimationService buildUnitAnimationService(UnitAnimationSpec spec) {
   final s = DefaultAnimationService();
   s.register(
