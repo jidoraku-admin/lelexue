@@ -24,7 +24,7 @@
       "branch_prefix": "feat/english-",
       "enabled": true,
       "parallel": true,
-      "slots": 2
+      "slots": 4
     },
     {
       "key": "math",
