@@ -13,6 +13,17 @@ void main() {
     }
   });
 
+  test('u3_01：7 个分镜，总 52 秒，字幕不超 30 字，仅 S3 带安全条', () {
+    expect(u3MoleculeSpec.scenes.length, 7);
+    expect(u3MoleculeSpec.totalSeconds, 52);
+    expect(u3MoleculeSpec.key.value, 'chemistry.u3_01');
+    expect(u3MoleculeSpec.safetyStates, {'S3'});
+    for (final s in u3MoleculeSpec.scenes) {
+      expect(s.caption.length <= 30, isTrue, reason: s.caption);
+      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
+    }
+  });
+
   testWidgets('逐步播放、安全条常驻、可跳过与重看', (tester) async {
     var finished = false;
     await tester.pumpWidget(
