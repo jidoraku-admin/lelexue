@@ -27,6 +27,7 @@ class UnitSpec {
     this.conceptKey,
     this.conceptKeys = const [],
     this.tool,
+    this.applyDataFile,
   });
 
   /// 教材单元号（也是岛屿编号）。
@@ -37,6 +38,9 @@ class UnitSpec {
 
   /// 题目数据资源路径；数据尚未入库的单元为 null（只开放入口）。
   final String? dataFile;
+
+  /// 2★ 应用题数据资源路径（MA-34，题型 math.apply_choice）；尚未导入的单元为 null。
+  final String? applyDataFile;
 
   /// 允许的题型（itemType 去掉 `math.` 前缀）。
   final Set<String> allowedGames;
@@ -81,7 +85,8 @@ const List<UnitSpec> mathUnitManifest = [
     unitNo: 2,
     title: '混合运算',
     dataFile: 'assets/data/math-g3-unit02-items.json',
-    allowedGames: {'observe_choice'},
+    applyDataFile: 'assets/data/math-g3-unit02-apply-items.json',
+    allowedGames: {'observe_choice', 'apply_choice'},
     guideOpening: '视视：先算哪一步？顺序对了，答案就对啦！',
     entryText: '第 2 岛 混合运算（11 个知识点，66 题）',
     unlockLevel: 2,

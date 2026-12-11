@@ -34,3 +34,14 @@ const MasteryRuleDecl mathLevel1Rule = MasteryRuleDecl(
 
 /// 数学声明的全部规则（目前只有 1★）。
 const List<MasteryRuleDecl> mathMasteryRules = [mathLevel1Rule];
+
+/// 数学 2★ 声明（MA-18 定稿，MA-34 接入）：只统计 math.apply_choice 的作答，
+/// 正确率 ≥80% 且不少于 5 题，window=all；与 mastery-rules/math.json 一致（D-06e）。
+/// 经验按 MA-18 第二节第 6 条随后续批次写入配置，暂不加入 [mathMasteryRules]。
+const String mathLevel2ItemType = 'math.apply_choice';
+const MasteryRuleDecl mathLevel2Rule = MasteryRuleDecl(
+  level: 2,
+  minAccuracy: 0.8,
+  minAttempts: 5,
+  grantsExperience: false,
+);
