@@ -59,4 +59,29 @@ class AnalyticsReceiverTest {
                     receiver.receive(payload("en-u1-joint-" + i++, t, "{}")), t);
         }
     }
+
+    @Test
+    void httpHandlerMountedAtIngestPath() throws Exception {
+        var server = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext(AnalyticsReceiver.INGEST_PATH, receiver.httpHandler());
+        server.start();
+        try {
+            var client = java.net.http.HttpClient.newHttpClient();
+            var uri = java.net.URI.create("http://127.0.0.1:" + server.getAddress().getPort()
+                    + AnalyticsReceiver.INGEST_PATH);
+            String p = payload("en-u1-0100", "first_outpost_complete",
+                    "{\"attempts\":1,\"elapsedSeconds\":9.5,\"passed\":true}");
+            var post = java.net.http.HttpRequest.newBuilder(uri)
+                    .POST(java.net.http.HttpRequest.BodyPublishers.ofString(p)).build();
+            var r1 = client.send(post, java.net.http.HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, r1.statusCode());
+            assertTrue(r1.body().contains("accepted"));
+            assertTrue(client.send(post, java.net.http.HttpResponse.BodyHandlers.ofString()).body()
+                    .contains("duplicate"));
+            var get = java.net.http.HttpRequest.newBuilder(uri).GET().build();
+            assertEquals(405, client.send(get, java.net.http.HttpResponse.BodyHandlers.ofString()).statusCode());
+        } finally {
+            server.stop(0);
+        }
+    }
 }

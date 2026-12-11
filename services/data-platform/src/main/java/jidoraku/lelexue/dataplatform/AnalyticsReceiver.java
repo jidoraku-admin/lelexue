@@ -28,6 +28,9 @@ public final class AnalyticsReceiver {
         }
     }
 
+    /** 对外约定路径，与英语 HttpAnalyticsTransport.analyticsIngestPath 一致。 */
+    public static final String INGEST_PATH = "/api/data-platform/analytics/events";
+
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private static final int MAX_BODY_BYTES = 8192;
 
