@@ -34,6 +34,10 @@ class GatewayHttpServerTest {
                 public String complete(GatewayRequest r) { return "生成文本"; }
                 public List<List<Double>> embed(GatewayRequest r) { return List.of(List.of(0.5, 0.25)); }
             }, null, log::add, clock);
+        var idx = new InMemoryContentIndex();
+        idx.add("english", "a", "apple", java.util.Map.of("unit", "1"), List.of(0.5, 0.25));
+        idx.add("math", "m", "triangle", java.util.Map.of("unit", "1"), List.of(0.5, 0.25));
+        gw.withIndex(idx);
         server = new GatewayHttpServer(gw, auth, new InetSocketAddress("127.0.0.1", 0));
         server.start();
     }
@@ -129,5 +133,31 @@ class GatewayHttpServerTest {
         var r = post("/v1/embed", "tok-en", body);
         assertEquals(422, r.statusCode());
         assertFalse(r.body().contains("0.5"));
+    }
+
+    private static final String RETRIEVE_BODY =
+        "{\"subject\":\"english\",\"query\":\"fruit\",\"filter\":{\"unit\":\"1\"},\"topK\":3}";
+
+    @Test
+    void retrieveReturnsChunksOfOwnSubjectOnly() throws Exception {
+        var r = post("/v1/retrieve", "tok-en", RETRIEVE_BODY);
+        assertEquals(200, r.statusCode());
+        assertTrue(r.body().contains("apple"));
+        assertFalse(r.body().contains("triangle"));
+    }
+
+    @Test
+    void retrieveRequiresMatchingToken() throws Exception {
+        assertEquals(401, post("/v1/retrieve", null, RETRIEVE_BODY).statusCode());
+        assertEquals(401, post("/v1/retrieve", "tok-en", RETRIEVE_BODY.replace("english", "math")).statusCode());
+    }
+
+    @Test
+    void retrieveBadRequestIs400AndStudentFilterKeyIs422() throws Exception {
+        assertEquals(400, post("/v1/retrieve", "tok-en", "{\"subject\":\"english\"}").statusCode());
+        var body = "{\"subject\":\"english\",\"query\":\"x\",\"filter\":{\"userId\":\"u1\"}}";
+        var r = post("/v1/retrieve", "tok-en", body);
+        assertEquals(422, r.statusCode());
+        assertFalse(r.body().contains("apple"));
     }
 }
