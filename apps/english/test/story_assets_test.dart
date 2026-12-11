@@ -35,8 +35,8 @@ void main() {
     // 18 条配音（见 assets/voice/u1/SOURCES.md）。
     final voiced = shots
         .where(
-          (c) => File('assets/${StoryRepository.voiceName(c.shot)}')
-              .existsSync(),
+          (c) =>
+              File('assets/${StoryRepository.voiceName(c.shot)}').existsSync(),
         )
         .length;
     expect(voiced, 18);
@@ -51,7 +51,9 @@ void main() {
   testWidgets('播放器：显示字幕，可跳过本段、跳过全部并重看', (tester) async {
     SpeechPlayer.enabled = false;
     await tester.pumpWidget(
-      MaterialApp(home: StoryPlayerPage(segments: segs, playerName: 'Amy')),
+      MaterialApp(
+        home: StoryPlayerPage(segments: segs, playerName: 'Amy'),
+      ),
     );
     await tester.pump();
     await tester.tap(find.byKey(const Key('story-subtitle')));
@@ -73,7 +75,9 @@ void main() {
     SpeechPlayer.enabled = false;
     final hs = StoryHookState(StoryHook.unit1);
     await tester.pumpWidget(
-      MaterialApp(home: StoryPlayerPage(segments: segs, hookState: hs)),
+      MaterialApp(
+        home: StoryPlayerPage(segments: segs, hookState: hs),
+      ),
     );
     await tester.pump();
     for (var i = 0; i <= StoryHook.unit1.breakSegment; i++) {
