@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/coverage_audit.dart';
+import 'package:lelexue_english/domain/grammar_note.dart';
+import 'package:lelexue_english/domain/unit_loader.dart';
 
 /// v0.16 §6.3 覆盖率审计：Unit 1–3 的每个词汇、句型都要映射到至少一个关卡。
 void main() {
@@ -63,5 +65,29 @@ void main() {
     ) as Map<String, dynamic>;
     json['sentences'] = ["I'M ___!"];
     expect(audit.run(jsonEncode(json)).isComplete, isTrue);
+  });
+
+  test('Unit 1 语法讲解映射的句型全部出现在关卡中（EN-T-017）', () {
+    final unit = const UnitLoader().parse(
+      File('assets/data/unit1.json').readAsStringSync(),
+    );
+    expect(audit.uncoveredGrammarPatterns(unit, unit1GrammarNotes), isEmpty);
+  });
+
+  test('语法讲解映射了关卡里没有的句型时，审计列出该句型', () {
+    final unit = const UnitLoader().parse(
+      File('assets/data/unit1.json').readAsStringSync(),
+    );
+    final notes = [
+      GrammarNote(
+        id: 'g-x',
+        point: 'p',
+        explanation: 'e',
+        patterns: ['Zebras eat purple clocks.'],
+      ),
+    ];
+    expect(audit.uncoveredGrammarPatterns(unit, notes), [
+      'Zebras eat purple clocks.',
+    ]);
   });
 }
