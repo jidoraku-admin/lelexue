@@ -1,0 +1,380 @@
+{
+  "subject": "chinese",
+  "stage": "primary",
+  "grade": 3,
+  "volume": 1,
+  "unit": 2,
+  "status": "unit2-import-ch22",
+  "note": "第 2 单元数据导入（CH-22，0025 第 2 条）：只导数据、不改代码，由 loadUnitData(2) 加载。字符均取自 docs/data/chinese-g3a-unit-chars.json 第 4–7 课；题目为原创，不含课文原文（0003）。偏旁选字沿用第一单元口径，偏旁表待 CH-05-c 判定；question-model 题库（词语接龙等）待后续数据审核，本文件不含。待办：拼音与偏旁上线前逐字对照原书核对。",
+  "stepA_match": {
+    "pairs": [
+      {
+        "id": "ting",
+        "char": "庭",
+        "pinyin": "tíng",
+        "lesson": 4
+      },
+      {
+        "id": "xie",
+        "char": "斜",
+        "pinyin": "xié",
+        "lesson": 4
+      },
+      {
+        "id": "xiao",
+        "char": "萧",
+        "pinyin": "xiāo",
+        "lesson": 4
+      },
+      {
+        "id": "zhan",
+        "char": "粘",
+        "pinyin": "zhān",
+        "lesson": 5
+      },
+      {
+        "id": "yin",
+        "char": "印",
+        "pinyin": "yìn",
+        "lesson": 5
+      },
+      {
+        "id": "ling",
+        "char": "凌",
+        "pinyin": "líng",
+        "lesson": 5
+      },
+      {
+        "id": "yao",
+        "char": "钥",
+        "pinyin": "yào",
+        "lesson": 6
+      },
+      {
+        "id": "bin",
+        "char": "缤",
+        "pinyin": "bīn",
+        "lesson": 6
+      },
+      {
+        "id": "you",
+        "char": "邮",
+        "pinyin": "yóu",
+        "lesson": 6
+      },
+      {
+        "id": "dou",
+        "char": "抖",
+        "pinyin": "dǒu",
+        "lesson": 7
+      },
+      {
+        "id": "zhen",
+        "char": "振",
+        "pinyin": "zhèn",
+        "lesson": 7
+      },
+      {
+        "id": "liao",
+        "char": "辽",
+        "pinyin": "liáo",
+        "lesson": 7
+      }
+    ]
+  },
+  "stepB_cardplay": {
+    "start": {
+      "id": "c-start-tiao",
+      "char": "挑",
+      "radical": "扌",
+      "lesson": 4
+    },
+    "hand": [
+      {
+        "id": "c-dou",
+        "char": "抖",
+        "radical": "扌",
+        "lesson": 7
+      },
+      {
+        "id": "c-zhen",
+        "char": "振",
+        "radical": "扌",
+        "lesson": 7
+      },
+      {
+        "id": "c-lve",
+        "char": "掠",
+        "radical": "扌",
+        "lesson": 7
+      },
+      {
+        "id": "c-yao",
+        "char": "钥",
+        "radical": "钅",
+        "lesson": 6
+      },
+      {
+        "id": "c-ju",
+        "char": "橘",
+        "radical": "木",
+        "lesson": 6
+      },
+      {
+        "id": "c-la",
+        "char": "喇",
+        "radical": "口",
+        "lesson": 6
+      }
+    ]
+  },
+  "stepC_falling": {
+    "targets": [
+      {
+        "id": "t-tiao",
+        "char": "挑",
+        "radical": "扌",
+        "lesson": 4
+      },
+      {
+        "id": "t-dou",
+        "char": "抖",
+        "radical": "扌",
+        "lesson": 7
+      },
+      {
+        "id": "t-zhen",
+        "char": "振",
+        "radical": "扌",
+        "lesson": 7
+      }
+    ],
+    "distractors": [
+      {
+        "id": "d-la",
+        "char": "喇",
+        "radical": "口",
+        "lesson": 6
+      },
+      {
+        "id": "d-yao",
+        "char": "钥",
+        "radical": "钅",
+        "lesson": 6
+      },
+      {
+        "id": "d-ju",
+        "char": "橘",
+        "radical": "木",
+        "lesson": 6
+      },
+      {
+        "id": "d-yin",
+        "char": "吟",
+        "radical": "口",
+        "lesson": 7
+      }
+    ],
+    "question": "选出偏旁为「扌」的字"
+  },
+  "stepSentenceFill": {
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 4–6 课生字组成的词。",
+    "questions": [
+      {
+        "id": "sf1",
+        "lesson": 4,
+        "sentence": "奶奶在___里种了一排金黄的菊花。",
+        "options": [
+          "庭院",
+          "萧瑟",
+          "未来"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sf2",
+        "lesson": 4,
+        "sentence": "深秋的田野光秃秃的，显得很___。",
+        "options": [
+          "庭院",
+          "未来",
+          "萧瑟"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sf3",
+        "lesson": 5,
+        "sentence": "他用胶水把碎纸片___在本子上。",
+        "options": [
+          "列车",
+          "粘贴",
+          "印象"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sf4",
+        "lesson": 5,
+        "sentence": "这次秋游给我留下了深刻的___。",
+        "options": [
+          "印象",
+          "粘贴",
+          "凌乱"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sf5",
+        "lesson": 5,
+        "sentence": "风一吹，桌上的纸张变得很___。",
+        "options": [
+          "列车",
+          "增加",
+          "凌乱"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sf6",
+        "lesson": 6,
+        "sentence": "他掏出___，打开了家门。",
+        "options": [
+          "邮局",
+          "钥匙",
+          "喇叭"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sf7",
+        "lesson": 6,
+        "sentence": "妈妈去___寄一封信。",
+        "options": [
+          "邮局",
+          "钥匙",
+          "缤纷"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sf8",
+        "lesson": 6,
+        "sentence": "公园里菊花盛开，五彩___。",
+        "options": [
+          "喇叭",
+          "频繁",
+          "缤纷"
+        ],
+        "answerIndex": 2
+      }
+    ]
+  },
+  "stepTransfer": {
+    "note": "举一反三选词迁移（学科内静态题）。句子为原创，不复制课文原文（0003）；词语取自第 7 课及前述生字。",
+    "questions": [
+      {
+        "id": "tr1",
+        "lesson": 7,
+        "sentence": "秋天的凉风吹来，让人觉得很___。",
+        "options": [
+          "凉爽",
+          "辽阔",
+          "颤抖"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr2",
+        "lesson": 7,
+        "sentence": "站在山顶，眼前是一片___的草原。",
+        "options": [
+          "凉爽",
+          "振奋",
+          "辽阔"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr3",
+        "lesson": 7,
+        "sentence": "小狗冷得浑身___。",
+        "options": [
+          "吟诵",
+          "颤抖",
+          "掠过"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr4",
+        "lesson": 7,
+        "sentence": "一只燕子从水面轻轻___而过。",
+        "options": [
+          "掠过",
+          "颤抖",
+          "辽阔"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr5",
+        "lesson": 7,
+        "sentence": "听到好消息，大家都很___。",
+        "options": [
+          "辽阔",
+          "吟诵",
+          "振奋"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr6",
+        "lesson": 7,
+        "sentence": "诗人在月下低声___着心爱的诗句。",
+        "options": [
+          "振奋",
+          "吟诵",
+          "凉爽"
+        ],
+        "answerIndex": 1
+      }
+    ]
+  },
+  "stepD_reading": {
+    "note": "阅读选择题（学科内静态题）。短文为语文对话原创，不复制课文原文（0003）。",
+    "passage": "秋天来了，操场边的银杏树披上了金黄的外衣。早晨，同学们在树下做操，一阵风吹过，叶子像小扇子一样飘落下来。放学后，小林捡了几片最漂亮的叶子，夹在书里，说要送给远方的奶奶。",
+    "questions": [
+      {
+        "id": "r1",
+        "question": "短文写的是哪个季节的景象？",
+        "options": [
+          "春天",
+          "秋天",
+          "冬天"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "r2",
+        "question": "叶子飘落的样子像什么？",
+        "options": [
+          "小扇子",
+          "小雨伞",
+          "小喇叭"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "r3",
+        "question": "小林为什么要捡叶子夹在书里？",
+        "options": [
+          "想自己做书签玩",
+          "想把它送给远方的奶奶",
+          "老师要求带回家"
+        ],
+        "answerIndex": 1
+      }
+    ]
+  }
+}
