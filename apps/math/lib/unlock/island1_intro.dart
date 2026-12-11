@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
 
+import '../units/unit_concepts.dart';
+
 final AnimationKey island1IntroKey = AnimationKey('math.island1.intro');
 
 /// 过场总长与分镜数（每镜 2 秒，共 12 秒）。
@@ -25,6 +27,8 @@ AnimationService buildMathAnimationService() {
   s.register(AnimationKey('math.concept.frontcount'), AnimationKind.oneShot);
   s.register(AnimationKey('math.concept.occlusion'), AnimationKind.oneShot);
   s.register(AnimationKey('math.concept.cubefaces'), AnimationKind.oneShot);
+  // MA-32-b：第 2–7 单元概念动画（11 段）。
+  registerUnitConcepts(s);
   // MA-05-d：视视向导状态机（键与 unit01/shishi_guide.dart 一致）。
   s.register(AnimationKey('math.guide.shishi'), AnimationKind.stateMachine);
   return s;
