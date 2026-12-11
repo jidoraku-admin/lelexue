@@ -63,6 +63,7 @@ jobs:
       issue: ${{ steps.pick.outputs.issue }}
       ref: ${{ steps.pick.outputs.ref }}
       slots: ${{ steps.pick.outputs.slots }}
+      slot_count: ${{ steps.pick.outputs.slot_count }}
       track: ${{ steps.pick.outputs.track }}
       row: ${{ steps.pick.outputs.row }}
     steps:
@@ -126,9 +127,14 @@ jobs:
             echo "row=${INPUT_ROW:-}"
             # 并行槽：工作模式默认两槽；自派发与守门续跑只跑本槽（INPUT_SLOT）；审核与其他模式只跑一槽
             PAR=$(echo "$ROW" | jq -r '.parallel // false')
-            if [ "$MODE" = "work" ] && [ -n "${INPUT_SLOT:-}" ]; then echo 'slots=["'"$INPUT_SLOT"'"]'
-            elif [ "$MODE" = "work" ] && [ "$PAR" = "true" ]; then echo 'slots=["1","2"]'
-            else echo 'slots=["1"]'; fi
+            if [ "$MODE" = "work" ] && [ -n "${INPUT_SLOT:-}" ]; then
+              echo 'slots=["'"$INPUT_SLOT"'"]'
+              echo "slot_count=$(echo "$ROW" | jq -r '.slots // 2')"
+            elif [ "$MODE" = "work" ] && [ "$PAR" = "true" ]; then
+              N=$(echo "$ROW" | jq -r '.slots // 2')
+              echo "slots=$(jq -cn --argjson n "$N" '[range(1; $n + 1) | tostring]')"
+              echo "slot_count=$N"
+            else echo 'slots=["1"]'; echo "slot_count=1"; fi
           } >> "$GITHUB_OUTPUT"
 
   loop:
@@ -298,10 +304,17 @@ jobs:
           LIST=""
           for n in $(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq ".[] | select(.head.ref | startswith(\"$PREFIX\")) | .number"); do
             st=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n" --jq '.mergeable_state')
-            # 冲突（dirty）或 Flutter 检查失败（unstable）均走快速通道
-            if [ "$st" = "dirty" ] || [ "$st" = "unstable" ]; then LIST="$LIST #$n"; continue; fi
+            # 冲突（dirty）走快速通道
+            if [ "$st" = "dirty" ]; then LIST="$LIST #$n"; continue; fi
+            SHA=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n" --jq '.head.sha')
+            H7=${SHA:0:7}
+            # unstable 只在有检查真的失败时走快速通道：忽略「科目循环」开头的检查（审核作业进行中也会让 PR 显示 unstable）
+            if [ "$st" = "unstable" ]; then
+              BAD=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100" \
+                --jq '[.check_runs[] | select(.name | startswith("科目循环") | not) | select(.status == "completed") | select(.conclusion as $c | ["success","skipped","neutral"] | index($c) | not)] | length')
+              if [ "${BAD:-0}" -gt 0 ]; then LIST="$LIST #$n"; continue; fi
+            fi
             # 当前 head 已有「需修改/需修复/不通过」审核结论的本科 PR 也走快速通道（S-44-03）
-            H7=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n" --jq '.head.sha[0:7]')
             if gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments?per_page=100" --jq '.[].body' \
                  | grep -F "$H7" | grep -qE '需修改|需修复|不通过'; then LIST="$LIST #$n"; fi
           done
@@ -333,13 +346,27 @@ jobs:
             done
           fi
 
+      - name: 派发：待审 PR 队列（决定 0070，S-44-01）
+        id: prq
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
+        env:
+          SUBJECT: ${{ needs.resolve.outputs.subject }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 scripts/wbs/pr_review_queue.py "$SUBJECT" --json > "$RUNNER_TEMP/prq.json"
+          COUNT=$(jq 'length' "$RUNNER_TEMP/prq.json")
+          LIST=$(jq -r '[.[] | "#\(.pr)（head \(.head_sha[0:7])）"] | join("、")' "$RUNNER_TEMP/prq.json")
+          echo "待审 PR：${LIST:-无}"
+          { echo "count=$COUNT"; echo "list=$LIST"; } >> "$GITHUB_OUTPUT"
+
       - name: 记录本轮开始时间
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         run: echo "RUN_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
 
       - name: 工作模式：唤起科目对话推进一步
         id: work
-        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0')
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -352,8 +379,9 @@ jobs:
             你是乐乐学项目的「${{ needs.resolve.outputs.label }}对话」，负责 #${{ needs.resolve.outputs.issue }}。
             签名格式为【工作类型｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】，工作类型按 CLAUDE.md（设计、开发、运营、能力）。
             这是无人值守运行，不要提问；大事由你决定并记录。
-            ${{ steps.dirty.outputs.count != '0' && format('【快速通道｜优先】本科有与 main 冲突（dirty）或 Flutter 检查失败（unstable）的 PR：{0}。本轮先解决，不领取新的开发行。对每个 PR：git fetch origin；git checkout 该 PR 的分支（不新开分支）；若 dirty 则 git merge origin/main 并解决冲突，冲突解决须保持该 PR 原有改动的意图；若 unstable 则按 PR 评论中的 Flutter 检查输出修复 analyze/test（例如 analyze 信息项，在本科目负责目录内修正或按 CI 口径配置 analysis_options）；只改本科目负责目录，以及该 PR 对应的 WBS 行「状态」列；提交并推送回原分支（禁止推送 main）；推送后在 #{1} 留一句结论（签名格式同上）。冲突无法安全解决（涉及他科文件或需要产品决定）时，给 #{1} 加 needs-decision 并附冲突文件列表后停止。', steps.dirty.outputs.list, needs.resolve.outputs.issue) || '' }}
-            并行槽：你是本科目的第 ${{ matrix.slot }} 槽（同科目共 2 槽并行，各槽互不交叉）。
+            ${{ steps.prq.outputs.count != '0' && format('【待审 PR 队列｜决定 0070】本科开放且当前 head sha 尚无审核结论的 PR：{0}。各 PR 互不依赖，由本科审核泳道并行审核：逐个核对改动在负责范围内、analyze/test 输出与 head sha 对应、WBS 状态已回写；在 PR 下留含 head sha 前 7 位与「审核通过」或「需修改」的结论评论（不合并，合并按 0032 流程）。不要求存在对应审核行。', steps.prq.outputs.list) || '' }}
+            ${{ steps.dirty.outputs.count != '0' && format('【快速通道｜优先】本科有与 main 冲突（dirty）、Flutter 检查失败（unstable）或当前 head 审核结论为需修复/需修改/不通过的 PR：{0}。本轮先解决，不领取新的开发行。对每个 PR：git fetch origin；git checkout 该 PR 的分支（不新开分支）；若 dirty 则 git merge origin/main 并解决冲突，冲突解决须保持该 PR 原有改动的意图；若 unstable 则按 PR 评论中的 Flutter 检查输出修复 analyze/test（例如 analyze 信息项，在本科目负责目录内修正或按 CI 口径配置 analysis_options）；若当前 head 已有「需修复/需修改/不通过」审核结论，则读取该 PR 下（评论与 review）最新的审核结论，逐项修复其中列出的全部修改项（含 WBS 状态列未回写等），修复后再自检一遍；只改本科目负责目录，以及该 PR 对应的 WBS 行「状态」列；提交并推送回原分支（禁止推送 main）；推送后在 #{1} 留一句结论（签名格式同上）。冲突无法安全解决（涉及他科文件或需要产品决定）时，给 #{1} 加 needs-decision 并附冲突文件列表后停止。', steps.dirty.outputs.list, needs.resolve.outputs.issue) || '' }}
+            并行槽：你是本科目的第 ${{ matrix.slot }} 槽（同科目共 ${{ needs.resolve.outputs.slot_count || 2 }} 槽并行，各槽互不交叉）。
             已核实可认领泳道（由脚本依据 WBS 状态、PR 实际合并情况与依赖计算，这是认领的唯一依据，不要再凭 prose 判断阻塞）：
             ${{ steps.claim.outputs.list }}
             你只能从上表「可认领」中认领，按行号顺序排列，已有仍在进行的 issue（open 且 72 小时内有更新）的泳道视为已被认领；已合并 PR 不代表该行完成（进行中行仍可认领）、跳过；已关闭或超过 72 小时无更新的旧 issue 不占位，可以认领；你只认领排在第 ${{ matrix.slot }} 位的那一条。上表阻塞行一律不认领。若该槽位没有可认领的泳道，按第 2 条的规则留言说明后退出。
@@ -467,8 +495,12 @@ jobs:
       - name: 审核前同步 main（不 force-push，冲突时仅记录）
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 用 LOOP_GH_TOKEN：GITHUB_TOKEN 产生的 github-actions[bot] 提交会让新 head 的检查变 action_required，
+          # 自动合并因此卡住（决定 0073）。未设置时退回 GITHUB_TOKEN。
+          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
+          # git push 也用 GH_TOKEN（清掉 checkout 写入的 GITHUB_TOKEN 认证头）
+          push_ref() { git -c http.https://github.com/.extraheader= push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:$1"; }
           N=${{ github.event.pull_request.number }}
           # 已合并或已关闭的 PR 不需要同步，直接退出（否则会在已结束的 PR 下误报冲突）
           if [ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$N" --jq .state)" != "open" ]; then
@@ -484,7 +516,7 @@ jobs:
           git fetch -q origin "$REF" main
           git checkout -q -B "$REF" "origin/$REF"
           if git merge -q --no-edit origin/main >/dev/null 2>&1; then
-            git push -q origin "HEAD:$REF" && echo "main 已合并（本地无冲突）。"
+            push_ref "$REF" && echo "main 已合并（本地无冲突）。"
             exit 0
           fi
           CONFLICTS=$(git diff --name-only --diff-filter=U)
@@ -492,7 +524,7 @@ jobs:
           OTHER=$(echo "$CONFLICTS" | grep -v -E '^docs/planning/wbs-[^/]+\.md$' | grep -v '^$' || true)
           if [ -n "$WBS" ] && [ -z "$OTHER" ] && python3 scripts/wbs/rowmerge.py $WBS; then
             git -c user.name="自动循环" -c user.email="noreply@anthropic.com" commit -q -m "merge main（WBS 按行 ID 合并，scripts/wbs/rowmerge.py）"
-            git push -q origin "HEAD:$REF" && echo "WBS 冲突已按行解决并推送。"
+            push_ref "$REF" && echo "WBS 冲突已按行解决并推送。"
             exit 0
           fi
           git merge --abort 2>/dev/null || true
@@ -512,9 +544,9 @@ jobs:
             这是无人值守运行，不要提问。
 
             1. 读取 CLAUDE.md、docs/ownership.md、本科目的 WBS、docs/decisions/（尤其 0032、0036、0040）以及本 PR 的改动与描述。
-            1a. 在 WBS 中找到本 PR 对应的交付行（S-xx），再找到其审核泳道：WBS 中「审核与合并」泳道里，写着「审核 共通-NN 产出（…含本 PR 的交付行…）」的那一行（如 S-43-01 … S-43-12；共通 S-42-a 为持续审核）。按该审核泳道的要求审核；审核泳道的状态与 WBS 一致。找不到对应审核行时，按 S-42-a 的口径审核，并在结论中写明。
+            1a. 在 WBS 中找到本 PR 对应的交付行（S-xx），再找到其审核泳道：WBS 中「审核与合并」泳道里，写着「审核 共通-NN 产出（…含本 PR 的交付行…）」的那一行（如 S-43-01 … S-43-12），按该审核泳道的要求审核。找不到对应审核行时不再补救、也不阻塞：PR 本身即入队（决定 0070），按本条 2 的检查项审核并在结论中写明「无对应审核行」。
             2. 检查：改动只在负责目录内；没有直接推送 main；analyze/test 输出齐全且与 head sha 对应；符合 WBS 的依赖与决定记录。
-            3. 通过：在本 PR 下留一句结论（写明对应审核泳道 S-43-xx 或 S-42-a、检查过的 head sha 与测试输出结论），结论中必须写明检查过的 head sha 前 7 位（合并步骤据此判定，决定 0073），并在 #${{ needs.resolve.outputs.issue }} 留一句结论，签名【自动审核｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】。
+            3. 通过：在本 PR 下留一句结论（写明对应审核泳道 S-43-xx（无则写「无对应审核行」）、检查过的 head sha 与测试输出结论），结论中必须写明检查过的 head sha 前 7 位（合并步骤据此判定，决定 0073），并在 #${{ needs.resolve.outputs.issue }} 留一句结论，签名【自动审核｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】。
             3a. 无论通过与否，都必须在本 PR 下留一条结论评论；不得静默退出。
             3b. 给出通过结论前，确认本 PR 对应 WBS 行的「状态」列已更新为「已完成（PR #N）」或「进行中（PR #N）」；未更新则在本分支补改并提交，待下一次审核，不合并。
             4. 小问题：在 PR 下留言列出需修复项，然后退出，由作者修复后再审。
