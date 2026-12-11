@@ -51,4 +51,25 @@ class RetentionPolicyTest {
         store.purge(NOW);
         assertEquals(1, store.deadLetters().size());
     }
+
+    @Test
+    void fromConfigUsesDefaultsWhenUnset() {
+        assertEquals(RetentionPolicy.DEFAULT, RetentionPolicy.fromConfig(k -> null));
+        assertEquals(RetentionPolicy.DEFAULT, RetentionPolicy.fromConfig(k -> " "));
+    }
+
+    @Test
+    void fromConfigReadsValues() {
+        java.util.Map<String, String> m = java.util.Map.of(
+                RetentionPolicy.SENT_DAYS_KEY, "14", RetentionPolicy.DEAD_DAYS_KEY, " 60 ");
+        assertEquals(RetentionPolicy.ofDays(14, 60), RetentionPolicy.fromConfig(m::get));
+    }
+
+    @Test
+    void fromConfigRejectsInvalid() {
+        assertThrows(IllegalArgumentException.class,
+                () -> RetentionPolicy.fromConfig(k -> "abc"));
+        assertThrows(IllegalArgumentException.class,
+                () -> RetentionPolicy.fromConfig(k -> "0"));
+    }
 }
