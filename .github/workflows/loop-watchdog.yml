@@ -26,14 +26,26 @@ jobs:
     runs-on: ${{ (contains(format(',{0},', vars.SELF_HOSTED_JOBS), ',watchdog,') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","lelexue"]') || 'ubuntu-latest' }}
     timeout-minutes: 10
     env:
-      # 只读查询用 LOOP_GH_TOKEN（独立额度）；派发用 GITHUB_TOKEN
+      # 只读查询用 App 令牌（已配置时）或 LOOP_GH_TOKEN（独立额度）；派发用 GITHUB_TOKEN
       GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
       GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       R: ${{ github.repository }}
     steps:
+      - name: 生成 GitHub App 令牌（仓库变量 LOOP_APP_ID 已设置时；失败不影响后续）
+        id: app
+        if: vars.LOOP_APP_ID != ''
+        continue-on-error: true
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.LOOP_APP_ID }}
+          private-key: ${{ secrets.LOOP_APP_PRIVATE_KEY }}
+
       - name: 检查并派发停止的科目
+        env:
+          APP_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           set -euo pipefail
+          [ -n "${APP_TOKEN:-}" ] && export GH_TOKEN="$APP_TOKEN"
           # 登记表（main）
           gh api "repos/$R/contents/docs/automation/subjects.json?ref=main" --jq '.content' | base64 -d > subjects.json
           # 当前正在运行或排队的科目循环（按 job 名称中的科目标签）
