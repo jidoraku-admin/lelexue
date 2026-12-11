@@ -74,6 +74,22 @@ void main() {
     expect(audit.uncoveredGrammarPatterns(unit, unit1GrammarNotes), isEmpty);
   });
 
+  for (final e in {2: unit2GrammarNotes, 3: unit3GrammarNotes}.entries) {
+    test('Unit ${e.key} 语法讲解映射的句型都是本单元句型且出现在关卡中（EN-T-017）', () {
+      final raw = File('assets/data/unit${e.key}.json').readAsStringSync();
+      final sentences =
+          ((jsonDecode(raw) as Map<String, dynamic>)['sentences'] as List)
+              .cast<String>();
+      for (final n in e.value) {
+        for (final p in n.patterns) {
+          expect(sentences, contains(p), reason: '${n.id}: $p');
+        }
+      }
+      final unit = const UnitLoader().parse(raw);
+      expect(audit.uncoveredGrammarPatterns(unit, e.value), isEmpty);
+    });
+  }
+
   test('语法讲解映射了关卡里没有的句型时，审计列出该句型', () {
     final unit = const UnitLoader().parse(
       File('assets/data/unit1.json').readAsStringSync(),
@@ -106,10 +122,9 @@ void main() {
     });
   }
 
-  final audioKeys =
-      (jsonDecode(File('assets/audio/audio_index.json').readAsStringSync())
-              as Map<String, dynamic>)
-          .keys;
+  final audioKeys = (jsonDecode(
+    File('assets/audio/audio_index.json').readAsStringSync(),
+  ) as Map<String, dynamic>).keys;
   for (final n in [1, 2, 3]) {
     test('Unit $n 每个单词都有跟读示范音（口语映射）', () {
       final json = jsonDecode(
@@ -123,9 +138,8 @@ void main() {
   }
 
   test('口语映射审计：忽略大小写与标点，缺示范音的单词会被列出', () {
-    expect(
-      audit.wordsWithoutModelAudio(['Bye', 'zebra'], ['Bye!', 'Good']),
-      ['zebra'],
-    );
+    expect(audit.wordsWithoutModelAudio(['Bye', 'zebra'], ['Bye!', 'Good']), [
+      'zebra',
+    ]);
   });
 }
