@@ -1,0 +1,81 @@
+// 单元清单（MA-30，#2053）：每个单元一条记录，入口菜单、岛屿表、加载器都从这里读取。
+// 第 2 单元起只需新增一条清单与一个数据文件，不改代码（0030 第 5 项）。
+
+/// 一个教材单元的配置。
+class UnitSpec {
+  const UnitSpec({
+    required this.unitNo,
+    required this.title,
+    required this.dataFile,
+    required this.allowedGames,
+    required this.guideOpening,
+    required this.entryText,
+    required this.unlockLevel,
+    this.correctText = '对啦！你已经会从不同的地方看啦。',
+    this.conceptKey,
+  });
+
+  /// 教材单元号（也是岛屿编号）。
+  final int unitNo;
+
+  /// 单元标题，也是岛名。
+  final String title;
+
+  /// 题目数据资源路径；数据尚未入库的单元为 null（只开放入口）。
+  final String? dataFile;
+
+  /// 允许的题型（itemType 去掉 `math.` 前缀）。
+  final Set<String> allowedGames;
+
+  /// 向导开场白。
+  final String guideOpening;
+
+  /// 入口按钮文案。
+  final String entryText;
+
+  /// 开岛所需等级（占位，后台可配置）。
+  final int unlockLevel;
+
+  /// 答对后的向导反馈。
+  final String correctText;
+
+  /// 概念动画键，可为空。
+  final String? conceptKey;
+
+  bool get hasData => dataFile != null;
+}
+
+/// 三年级上册单元清单。第 1 单元行为与此前一致；第 2 单元数据由 MA-17 导入。
+const List<UnitSpec> mathUnitManifest = [
+  UnitSpec(
+    unitNo: 1,
+    title: '观察物体',
+    dataFile: 'assets/data/math-g3-unit01-items.json',
+    allowedGames: {'match_viewpoint', 'observe_choice'},
+    guideOpening: '视视：我是视视！同一个东西，换个地方看，样子可能不一样哦。',
+    entryText: '第 1 单元 观察物体（6 个知识点，30 题）',
+    unlockLevel: 1,
+    conceptKey: 'viewpoint',
+  ),
+  UnitSpec(
+    unitNo: 2,
+    title: '混合运算',
+    dataFile: 'assets/data/math-g3-unit02-items.json',
+    allowedGames: {'observe_choice'},
+    guideOpening: '视视：先算哪一步？顺序对了，答案就对啦！',
+    entryText: '第 2 岛 混合运算（11 个知识点，66 题）',
+    unlockLevel: 2,
+    correctText: '对啦！顺序排对了。',
+  ),
+];
+
+/// 按单元号取清单；不存在时返回 null。
+UnitSpec? unitSpecFor(int unitNo) {
+  for (final u in mathUnitManifest) {
+    if (u.unitNo == unitNo) return u;
+  }
+  return null;
+}
+
+/// hub 作为依赖引用数学包时的资源路径（#191）。
+String packageAssetPath(String dataFile) => 'packages/lelexue_math/$dataFile';

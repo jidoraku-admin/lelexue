@@ -7,62 +7,6 @@ import 'question.dart';
 ///   第一版为学科内「选择条件、预测现象、看真实结果」，框架第二批上线后改为拖拽组装（#197）。
 /// E3 对应 chemistry.g9.v1.u02.k003（氧气检验，现象预测）
 /// E4 对应 chemistry.g9.v1.u02.k004（木炭、铁丝在氧气中燃烧，现象预测；设计稿第 4 节「后续切片」）
-final List<Question> e1Questions = [
-  Question(
-    id: 'e1-q1',
-    knowledgePointId: 'chemistry.g9.v1.u02.k001',
-    level: 1,
-    prompt: '收集较纯净的氧气，最好选择哪种方法？',
-    options: ['排水法', '向上排空气法', '向下排空气法'],
-    answerIndex: 0,
-    explanation: '氧气不易溶于水，用排水法收集得到的气体较纯净。',
-  ),
-  Question(
-    id: 'e1-q2',
-    knowledgePointId: 'chemistry.g9.v1.u02.k001',
-    level: 1,
-    prompt: '用排水法收集氧气，什么时候开始收集？',
-    options: ['刚开始冒出气泡时', '导管口有连续均匀气泡冒出时', '集气瓶装满水后'],
-    answerIndex: 1,
-    explanation: '刚开始排出的是装置内的空气，等导管口有连续均匀的气泡再收集。',
-  ),
-  Question(
-    id: 'e1-q3',
-    knowledgePointId: 'chemistry.g9.v1.u02.k001',
-    level: 1,
-    prompt: '用向上排空气法收集氧气时，怎样验满？',
-    options: ['将带火星的木条放在集气瓶口，木条复燃', '将燃着的木条伸入集气瓶底部', '闻气味'],
-    answerIndex: 0,
-    explanation: '氧气能使带火星的木条复燃，验满要把木条放在瓶口，而不是伸入瓶中。',
-  ),
-  Question(
-    id: 'e1-q4',
-    knowledgePointId: 'chemistry.g9.v1.u02.k001',
-    level: 1,
-    prompt: '用向上排空气法收集氧气时，导管应伸到集气瓶的哪个位置？',
-    options: ['集气瓶底部', '集气瓶中部', '集气瓶口'],
-    answerIndex: 0,
-    explanation: '氧气的密度比空气略大，导管伸到瓶底，才能把空气从瓶口向上排出。',
-  ),
-  Question(
-    id: 'e1-q5',
-    knowledgePointId: 'chemistry.g9.v1.u02.k001',
-    level: 1,
-    prompt: '实验室收集氧气常用排水法，主要理由是什么？',
-    options: ['氧气不易溶于水', '氧气密度比空气大', '氧气能与水反应'],
-    answerIndex: 0,
-    explanation: '氧气不易溶于水，也不与水反应，所以可以用排水法收集。',
-  ),
-  Question(
-    id: 'e1-q6',
-    knowledgePointId: 'chemistry.g9.v1.u02.k001',
-    level: 1,
-    prompt: '用排水法收集氧气，实验结束时应先做什么？',
-    options: ['先熄灭酒精灯，再把导管移出水面', '先把导管移出水面，再熄灭酒精灯', '两者同时进行'],
-    answerIndex: 1,
-    explanation: '先把导管移出水面，再熄灭酒精灯，可以防止水倒吸使试管炸裂。',
-  ),
-];
 
 /// E2 每一步都显示的安全提示（设计稿第 3 节安全红线）。
 const String e2SafetyNotice = '注意滴加速度，防止冲出';

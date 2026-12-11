@@ -6,8 +6,32 @@ import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
 import '../data/unit_index.dart';
 import '../domain/analytics.dart';
+import '../domain/identity_service_config.dart';
+import '../domain/parent_login.dart';
 import 'english_session.dart';
+import 'parent_login_page.dart';
 import 'unit_map_page.dart';
+
+/// 打开家长登录页；服务地址未配置时只提示，不发请求（WBS 17.1，#889）。
+void openParentLogin(
+  BuildContext context, {
+  ParentLoginController? Function()? controllerFactory,
+}) {
+  final c = (controllerFactory ?? createParentLoginController)();
+  if (c == null) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('家长登录暂未开放')));
+    return;
+  }
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (routeContext) => ParentLoginPage(
+        controller: c,
+        onSuccess: (_) => Navigator.of(routeContext).pop(),
+      ),
+    ),
+  );
+}
 
 /// 首页：列出所有单元。单元来自索引，新增单元不需要改这里。
 class UnitListPage extends StatefulWidget {
@@ -46,6 +70,12 @@ class _UnitListPageState extends State<UnitListPage> {
       appBar: AppBar(
         title: const Text('乐乐学 · 英语（人教版三年级上）'),
         actions: [
+          IconButton(
+            key: const Key('openParentLogin'),
+            tooltip: '家长登录',
+            icon: const Icon(Icons.family_restroom),
+            onPressed: () => openParentLogin(context),
+          ),
           // 页面读取 hub 传入的身份（WBS 17.6）：只显示是否已登录，不展示 UserId。
           if (EnglishSession.identityOf(context).userId != null)
             const Padding(

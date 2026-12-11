@@ -1,0 +1,48 @@
+{
+  "unit": "chemistry.g9.v1.u04",
+  "game": "match",
+  "knowledgePointId": "chemistry.g9.v1.u04.k002",
+  "level": 1,
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u4-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "rounds": [
+    {
+      "items": [
+        {
+          "term": "过滤",
+          "meaning": "分离液体与不溶性固体",
+          "explanation": "滤纸能挡住不溶的固体。"
+        },
+        {
+          "term": "吸附",
+          "meaning": "除去色素和异味",
+          "explanation": "活性炭具有吸附性。"
+        },
+        {
+          "term": "蒸馏",
+          "meaning": "得到纯度较高的水",
+          "explanation": "蒸馏净化程度较高。"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "term": "H₂O",
+          "meaning": "水的化学式",
+          "explanation": "表示水这种物质，也表示一个水分子。"
+        },
+        {
+          "term": "O₂",
+          "meaning": "氧气的化学式",
+          "explanation": "双原子分子，元素符号加右下角数字。"
+        },
+        {
+          "term": "CO₂",
+          "meaning": "二氧化碳的化学式",
+          "explanation": "由碳、氧两种元素组成。"
+        }
+      ]
+    }
+  ]
+}
