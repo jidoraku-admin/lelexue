@@ -77,6 +77,16 @@ const List<UnitSpec> mathUnitManifest = [
     unlockLevel: 3,
     correctText: '对啦！选对单位啦。',
   ),
+  UnitSpec(
+    unitNo: 4,
+    title: '乘法游乐园',
+    dataFile: 'assets/data/math-g3-unit04-items.json',
+    allowedGames: {'observe_choice'},
+    guideOpening: '视视：先从最简单的开始吧，20 元的过山车，3 个人要多少钱呢？',
+    entryText: '第 4 岛 乘法游乐园（12 个知识点，72 题）',
+    unlockLevel: 4,
+    correctText: '对啦！乘得对！',
+  ),
 ];
 
 /// 按单元号取清单；不存在时返回 null。
