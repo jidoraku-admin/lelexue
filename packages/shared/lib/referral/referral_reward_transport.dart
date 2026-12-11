@@ -43,7 +43,7 @@ Map<String, Object> referralRewardedToJson(ReferralRewarded e) => {
   'trigger': e.trigger.name,
   'kind': e.kind.name,
   'amount': e.amount,
-  'occurredAt': e.occurredAt.toIso8601String(),
+  'occurredAt': e.occurredAt.toUtc().toIso8601String(),
 };
 
 /// 经 [ReferralRewardTransport] 投递的发布出口。
