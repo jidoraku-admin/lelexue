@@ -131,6 +131,10 @@ def effective_done(row):
     # 「进行中」是部分完成（CLAUDE.md WBS 状态规则），即使引用的 PR 已合并也不算完成
     if s.startswith("进行中"):
         return False
+    # 「未开始/未做」即使写了已合并的 PR（如「未开始（PR #1333 进行中）」「未开始（PR #1534 已改，待复核）」）也不算完成，
+    # 否则复核/验收永远不派发，下游却按已完成往下走（S-09-h、EN-T-012 曾因此停住）
+    if s.startswith("未开始") or s.startswith("未做"):
+        return False
     m = PR_REF.search(s)
     return bool(m) and pr_merged(m.group(1))
 
