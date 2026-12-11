@@ -464,7 +464,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: true
+          cache: ${{ runner.environment == 'github-hosted' }}
 
       - name: 安装 JDK 21（后端 mvn test）
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
@@ -472,7 +472,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-          cache: maven
+          cache: ${{ runner.environment == 'github-hosted' && 'maven' || '' }}
 
       - name: 准备测试数据库（identity_test、dp_test）
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
