@@ -1,0 +1,101 @@
+package jidoraku.lelexue.aigateway;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+class GatewayHttpServerTest {
+    private GatewayHttpServer server;
+    private final List<AuditLog.Entry> log = new ArrayList<>();
+    private final HttpClient client = HttpClient.newHttpClient();
+    private ServiceTokenAuthenticator auth;
+
+    @BeforeEach
+    void start() throws Exception {
+        Clock clock = Clock.fixed(Instant.parse("2026-12-11T00:00:00Z"), ZoneOffset.UTC);
+        auth = new ServiceTokenAuthenticator(
+            List.of(new ServiceTokenAuthenticator.ServiceToken("english", "tok-en", null)), clock);
+        var gw = new AiGateway(StudentDataDetector.withDefaults(), new RateLimiter(1, 60_000, clock),
+            r -> "生成文本", null, log::add, clock);
+        server = new GatewayHttpServer(gw, auth, new InetSocketAddress("127.0.0.1", 0));
+        server.start();
+    }
+
+    @AfterEach
+    void stop() { server.stop(); }
+
+    private HttpResponse<String> post(String token, String body) throws Exception {
+        var b = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + server.port() + "/v1/complete"))
+            .POST(HttpRequest.BodyPublishers.ofString(body));
+        if (token != null) {
+            b.header("Authorization", "Bearer " + token);
+        }
+        return client.send(b.build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    private static final String OK_BODY =
+        "{\"subject\":\"english\",\"purpose\":\"item_gen\",\"fieldNames\":[\"topic\"],\"texts\":[\"unit 1\"]}";
+
+    @Test
+    void validTokenReturnsOk() throws Exception {
+        var r = post("tok-en", OK_BODY);
+        assertEquals(200, r.statusCode());
+        assertTrue(r.body().contains("\"status\":\"OK\""));
+        assertTrue(r.body().contains("生成文本"));
+        assertEquals(1, log.size());
+    }
+
+    @Test
+    void missingOrWrongTokenIs401AndNotAudited() throws Exception {
+        assertEquals(401, post(null, OK_BODY).statusCode());
+        assertEquals(401, post("bad", OK_BODY).statusCode());
+        assertEquals(2, auth.rejectedCount());
+        assertEquals(0, log.size());
+    }
+
+    @Test
+    void subjectMismatchIs401() throws Exception {
+        var body = OK_BODY.replace("english", "math");
+        assertEquals(401, post("tok-en", body).statusCode());
+    }
+
+    @Test
+    void badJsonOrPurposeIs400() throws Exception {
+        assertEquals(400, post("tok-en", "not json").statusCode());
+        assertEquals(400, post("tok-en", OK_BODY.replace("item_gen", "chat")).statusCode());
+    }
+
+    @Test
+    void studentDataIsRejectedNotSentToCloud() throws Exception {
+        var body = "{\"subject\":\"english\",\"purpose\":\"item_gen\",\"userId\":\"u1\",\"fieldNames\":[\"topic\"]}";
+        var r = post("tok-en", body);
+        assertEquals(422, r.statusCode());
+        assertFalse(r.body().contains("生成文本"));
+    }
+
+    @Test
+    void rateLimitedIs429() throws Exception {
+        assertEquals(200, post("tok-en", OK_BODY).statusCode());
+        assertEquals(429, post("tok-en", OK_BODY).statusCode());
+    }
+
+    @Test
+    void getIs405() throws Exception {
+        var req = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + server.port() + "/v1/complete")).GET().build();
+        assertEquals(405, client.send(req, HttpResponse.BodyHandlers.ofString()).statusCode());
+    }
+}
