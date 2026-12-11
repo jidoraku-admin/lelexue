@@ -23,6 +23,10 @@ class AutoMergeTest(unittest.TestCase):
         self.assertEqual(classify(["审核通过 abcdef1", "需修复 abcdef1"], SHA), "fail")
         self.assertEqual(classify(["审核不通过 abcdef1"], SHA), "fail")
 
+    def test_later_pass_on_same_head_overrides_earlier_fail(self):
+        b = ["不通过，已补改，新 head abcdef1，待重审", "abcdef1：审核通过"]
+        self.assertEqual(classify(b, SHA), "pass")
+
     def test_not_clean_draft_workflows(self):
         b = ["审核通过 abcdef1"]
         self.assertFalse(decide(pr(mergeable_state="blocked"), [], b)[0])
