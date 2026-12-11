@@ -1,0 +1,22 @@
+{
+  "source": "docs/source-texts/math-g3a-u02-p06..p19（仅内部核验，原文不入产品，见 0012）；清单为原创概括，对应 docs/data/math-g3-unit02-textbook-notes.md",
+  "status": "数学第二单元「混合运算」知识点清单（MA-15，#2045）。编码格式 <subject>.g<grade>.v<volume>.u<unit>.k<seq>（0029 第 4 条）。尚无题库数据，validation 为 pending，待 MA-16 内容设计与 MA-30 单元清单使用。level 只声明 1★（0009）。",
+  "subject": "math",
+  "grade": 3,
+  "volume": 1,
+  "units": {
+    "Unit 2": [
+      { "id": "math.g3.v1.u02.k001", "name": "同级运算：只有加减或只有乘除，从左往右依次算", "pages": [6, 7, 9], "level": 1, "validation": "pending" },
+      { "id": "math.g3.v1.u02.k002", "name": "两级运算：先算乘除，再算加减", "pages": [7, 9, 10], "level": 1, "validation": "pending" },
+      { "id": "math.g3.v1.u02.k003", "name": "小括号：先算括号里面的，括号改变运算顺序", "pages": [8, 10, 19], "level": 1, "validation": "pending" },
+      { "id": "math.g3.v1.u02.k004", "name": "比一比：有无括号时顺序与结果的不同", "pages": [8, 10, 19], "level": 1, "validation": "pending" },
+      { "id": "math.g3.v1.u02.k005", "name": "把分步算式合并成综合算式", "pages": [6, 8, 11, 12], "level": 1, "validation": "pending" },
+      { "id": "math.g3.v1.u02.k006", "name": "判断运算过程是否正确并改错", "pages": [9], "level": 1, "validation": "pending" },
+      { "id": "math.g3.v1.u02.k007", "name": "用混合运算解决两步实际问题（同级）", "pages": [6, 12, 15, 16], "level": 1, "validation": "pending" },
+      { "id": "math.g3.v1.u02.k008", "name": "用混合运算解决两步实际问题（两级，含倍数关系）", "pages": [13, 15, 16, 17], "level": 1, "validation": "pending" },
+      { "id": "math.g3.v1.u02.k009", "name": "同一问题的两种思路与综合算式比较", "pages": [12, 14], "level": 1, "validation": "pending" },
+      { "id": "math.g3.v1.u02.k010", "name": "运算顺序与大小比较（填 >、<、=）", "pages": [10, 11], "level": 1, "validation": "pending" },
+      { "id": "math.g3.v1.u02.k011", "name": "线段图分析数量关系", "pages": [11, 12, 13, 17], "level": 1, "validation": "pending" }
+    ]
+  }
+}
