@@ -1,0 +1,58 @@
+{
+  "unit": "chemistry.g9.v1.u03",
+  "game": "match",
+  "knowledgePointId": "chemistry.g9.v1.u03.k004",
+  "level": 1,
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u3-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "rounds": [
+    {
+      "items": [
+        {
+          "term": "质子",
+          "meaning": "带正电，在原子核内",
+          "explanation": "每个质子带一个单位正电荷。"
+        },
+        {
+          "term": "中子",
+          "meaning": "不带电，在原子核内",
+          "explanation": "中子不带电。"
+        },
+        {
+          "term": "电子",
+          "meaning": "带负电，在核外运动",
+          "explanation": "电子带一个单位负电荷。"
+        }
+      ],
+      "usesDisplayOrder": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "items": [
+        {
+          "term": "分子",
+          "meaning": "保持物质化学性质的最小粒子（由分子构成时）",
+          "explanation": "分子保持由分子构成的物质的化学性质。"
+        },
+        {
+          "term": "原子",
+          "meaning": "化学变化中的最小粒子",
+          "explanation": "化学变化中原子不再分。"
+        },
+        {
+          "term": "离子",
+          "meaning": "带电的原子",
+          "explanation": "原子得失电子后形成离子。"
+        }
+      ],
+      "usesDisplayOrder": [
+        1,
+        2,
+        0
+      ]
+    }
+  ]
+}
