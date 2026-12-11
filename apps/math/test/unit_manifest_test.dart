@@ -32,7 +32,8 @@ void main() {
     expect(unitSpecFor(1)!.hasData, isTrue);
     expect(unitSpecFor(2)!.hasData, isTrue);
     expect(unitSpecFor(9), isNull);
-    expect(mathIslands.map((i) => i.name), ['观察物体', '混合运算']);
+    expect(mathIslands.map((i) => i.name), ['观察物体', '混合运算', '量一量岛']);
+    expect(unitSpecFor(3)!.hasData, isTrue);
     expect(const IslandUnlockTable().levelFor(2), 2);
   });
 
@@ -78,6 +79,43 @@ void main() {
     }
     expect(perKp.length, 11);
     expect(perKp.values.every((n) => n == 6), isTrue);
+  });
+
+  test('MA-19-3b：第 3 岛数据与 docs/data 同源，60 题、10 个知识点各 6 题', () {
+    final asset =
+        File('assets/data/math-g3-unit03-items.json').readAsStringSync();
+    expect(
+      asset,
+      File('../../docs/data/math-g3-unit03-items.json').readAsStringSync(),
+    );
+    final spec = unitSpecFor(3)!;
+    expect(
+      parseUnit01Items(asset, allowedGames: spec.allowedGames),
+      hasLength(60),
+    );
+    final json = jsonDecode(asset) as Map<String, dynamic>;
+    final perKp = <String, int>{};
+    for (final i in json['items'] as List) {
+      final kp = (i['knowledgePoints'] as List).single as String;
+      perKp[kp] = (perKp[kp] ?? 0) + 1;
+    }
+    expect(perKp.length, 10);
+    expect(perKp.values.every((n) => n == 6), isTrue);
+  });
+
+  testWidgets('第 3 岛按清单加载题目', (tester) async {
+    final source =
+        File('assets/data/math-g3-unit03-items.json').readAsStringSync();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Unit01Loader(unitNo: 3, loadSource: () async => source),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('题目数据读取失败'), findsNothing);
+    expect(find.textContaining('1 厘米里面有几个 1 毫米'), findsOneWidget);
   });
 
   testWidgets('第 2 岛按清单加载题目', (tester) async {
