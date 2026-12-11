@@ -17,11 +17,20 @@ class StoryPlayerPage extends StatefulWidget {
     super.key,
     this.playerName = '',
     this.segments,
+    this.title,
+    this.artPathOf = StoryRepository.artPath,
+    this.voiceOf,
     this.hookState,
   });
 
   final String playerName;
 
+  /// 自定义页标题（如开场）；为空则用段标题。
+  final String? title;
+
+  /// 镜头图路径；voiceOf 为空时用 Unit 1 配音路径。
+  final String Function(String shot) artPathOf;
+  final String? Function(String shot)? voiceOf;
   /// 断点与悬念；为空则不设断点。练习完成（已解锁）后才继续后续段。
   final StoryHookState? hookState;
 
@@ -69,7 +78,11 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
     try {
       _audio ??= AudioPlayer();
       await _audio!.stop();
-      await _audio!.play(AssetSource(StoryRepository.voiceName(shot)));
+      final voice = widget.voiceOf == null
+          ? StoryRepository.voiceName(shot)
+          : widget.voiceOf!(shot);
+      if (voice == null) return;
+      await _audio!.play(AssetSource(voice));
     } catch (_) {
       // 无配音的镜头或音频失败，只显示字幕。
     }
@@ -113,7 +126,7 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
     final p = _player;
     return Scaffold(
       appBar: AppBar(
-        title: Text(p == null ? '故事' : p.segment.title),
+        title: Text(widget.title ?? (p == null ? '故事' : p.segment.title)),
         actions: [
           if (p != null && !p.isFinished)
             TextButton(
@@ -142,7 +155,7 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
         children: [
           Expanded(
             child: SvgPicture.asset(
-              StoryRepository.artPath(cue.shot),
+              widget.artPathOf(cue.shot),
               key: ValueKey(cue.shot),
               fit: BoxFit.contain,
               width: double.infinity,
