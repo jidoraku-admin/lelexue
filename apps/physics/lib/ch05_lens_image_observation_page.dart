@@ -1,13 +1,32 @@
 // 第五章「凸透镜成像的规律」观测关页面：先预测档位 A 的成像性质，调节至少 3 档后对照。
 // 模拟当前用 widget 回退绘制（设计 2.2：S-12-d 未登记时回退 widget）。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
+import 'package:shared/animation/animation_impl.dart';
 
 import 'ch05_lens_image_observation.dart';
 
+/// 凸透镜成像模拟的资源键（决定 0023：学科只经 S-12 封装按键调用，不直接依赖 flame）。
+final AnimationKey kLensSimKey = AnimationKey('physics.ch05.lens_image_sim');
+
+/// 创建物理第五章的动画服务：只登记键；Flame 后端由共通在应用启动时传入。
+DefaultAnimationService buildLensAnimationService({
+  List<AnimationBackend> backends = const [],
+}) {
+  final service = DefaultAnimationService(backends: backends);
+  service.register(kLensSimKey, AnimationKind.simulation);
+  return service;
+}
+
 class Ch05LensImageObservationPage extends StatefulWidget {
-  const Ch05LensImageObservationPage({super.key, required this.data});
+  Ch05LensImageObservationPage({
+    super.key,
+    required this.data,
+    AnimationService? animationService,
+  }) : animationService = animationService ?? buildLensAnimationService();
 
   final LensData data;
+  final AnimationService animationService;
 
   @override
   State<Ch05LensImageObservationPage> createState() =>
@@ -23,6 +42,23 @@ class _Ch05LensImageObservationPageState
   String? _stage;
   final Set<String> _tried = {};
   bool _compared = false;
+  AnimationHandle? _handle;
+
+  /// 调档时：Flame 场景已登记则播放；未登记或加载失败时保持下方 widget 回退图示。
+  void _playSim() {
+    _handle?.dispose();
+    _handle = null;
+    if (MediaQuery.of(context).disableAnimations) return;
+    if (widget.animationService.isAvailable(kLensSimKey)) {
+      _handle = widget.animationService.create(kLensSimKey)..play();
+    }
+  }
+
+  @override
+  void dispose() {
+    _handle?.dispose();
+    super.dispose();
+  }
 
   bool get _canSubmit =>
       _size != null && _upright != null && _virtual != null && !_submitted;
@@ -113,6 +149,7 @@ class _Ch05LensImageObservationPageState
                         : (_) => setState(() {
                             _stage = s.label;
                             _tried.add(s.label);
+                            _playSim();
                           }),
                   ),
               ],
