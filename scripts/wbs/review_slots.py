@@ -7,7 +7,7 @@
 
 规则（决定 0074）：
 - 起点：docs/automation/subjects.json 的 review_slots（缺省 1）。
-- 上限：仓库变量 ACTIONS_CONCURRENCY_CAP（默认 20），预留 4 个作业给 PR 检查与审核模式。
+- 上限：仓库变量 ACTIONS_CONCURRENCY_CAP（默认 20，托管并发），预留 4 个作业给 PR 检查与审核模式；按 SELF_HOSTED_JOBS 落在自托管上的运行不计入。
 - 加槽：无排队作业、进行中作业 < 上限 − 4、1 小时内无限流时，按待审行数比例追加，每轮每科最多 +1，单科不超过其待审行数。
 - 收槽：有排队、进行中达到上限 − 4 时（用户 12-11 起不再因 Claude 限流收槽），先收回追加槽，再语文、化学降到 2，再逐科降到 1。开发槽不减。
 - 按行派发：运行名「审核行 <科目> <行号>」；同一行已在运行或排队时不再派发；6 小时内跑过的行不重派
@@ -106,6 +106,23 @@ def gh(path, jq=None, method=None, fields=()):
     return out.stdout
 
 
+SELF_RUN_NAME = re.compile(r"^循环 (\S+) 槽(\d+)$")
+
+
+def on_self_hosted(r, jobs=None):
+    """该运行是否按仓库变量 SELF_HOSTED_JOBS 落在自托管运行器上（自托管不占托管并发上限，统计时排除）。"""
+    names = set(filter(None, (jobs if jobs is not None else os.environ.get("SELF_HOSTED_JOBS", "")).split(",")))
+    if not names:
+        return False
+    path = r.get("path", "")
+    if path.endswith("pr-flutter-checks.yml"):
+        return "flutter" in names
+    if path.endswith("loop-watchdog.yml"):
+        return "watchdog" in names
+    m = SELF_RUN_NAME.match(r.get("display_title") or "")
+    return bool(m and path.endswith("subject-role-loop.yml") and f"{m.group(1)}-{m.group(2)}" in names)
+
+
 def actions_state(self_run, cap):
     """返回 (进行中作业数, 排队作业数, {科目: {运行中审核行}})。"""
     runs = []
@@ -122,7 +139,7 @@ def actions_state(self_run, cap):
             running.setdefault(m.group(1), set()).add(m.group(2))
     # pending 是并发组内串行等待（本工作流自己的排队），不代表 Actions 运行器不足，不计入排队
     queued = sum(1 for r in runs if r["status"] in ("queued", "waiting", "requested"))
-    inprog = [r for r in runs if r["status"] == "in_progress"]
+    inprog = [r for r in runs if r["status"] == "in_progress" and not on_self_hosted(r)]
     if len(inprog) >= cap - RESERVE:
         return len(inprog), queued, running  # 已到线，不再逐个查作业，省调用
     active = 0
