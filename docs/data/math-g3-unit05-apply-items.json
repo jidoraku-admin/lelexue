@@ -20,28 +20,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "手电筒的光从灯口射向远方，光线可以看作什么？"
+        "text": "小明把一根橡皮筋拉直，绷成一条线段，这条线段有几个端点？"
       },
       "options": [
         {
-          "text": "射线"
+          "text": "1 个"
         },
         {
-          "text": "线段"
+          "text": "2 个"
         },
         {
-          "text": "直线"
+          "text": "没有端点"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 1
       },
       "params": {
-        "hint": "视视：线段两头停住，射线一头停住，直线两头都不停。"
+        "hint": "视视：线段是直直的，两头都停住，各有一个端点。"
       },
       "explanation": {
-        "text": "手电筒的光有一个起点，向一边无限延伸，像射线。"
+        "text": "线段两头都有端点，共 2 个。"
       },
       "source": {
         "origin": "original",
@@ -65,28 +65,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一根拉紧的跳绳两端被两位同学握住，绷直的绳子像什么？"
+        "text": "一根拉紧的跳绳可以看成线段。它的两头一共有几个端点？"
       },
       "options": [
         {
-          "text": "射线"
+          "text": "3 个"
         },
         {
-          "text": "线段"
+          "text": "无数个"
         },
         {
-          "text": "直线"
+          "text": "2 个"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 2
       },
       "params": {
-        "hint": "视视：线段两头停住，射线一头停住，直线两头都不停。"
+        "hint": "视视：线段是直直的，两头都停住，各有一个端点。"
       },
       "explanation": {
-        "text": "绷直的绳子有两个端点，可以量出长度，像线段。"
+        "text": "线段只有两头的 2 个端点。"
       },
       "source": {
         "origin": "original",
@@ -110,28 +110,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "小明想在纸上画一条能量出长度的线，应该画什么？"
+        "text": "纸上画了一条线段，老师说“数数它的端点”。应该数出几个？"
       },
       "options": [
         {
-          "text": "射线"
+          "text": "2 个"
         },
         {
-          "text": "直线"
+          "text": "1 个"
         },
         {
-          "text": "线段"
+          "text": "4 个"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 0
       },
       "params": {
-        "hint": "视视：线段两头停住，射线一头停住，直线两头都不停。"
+        "hint": "视视：线段是直直的，两头都停住，各有一个端点。"
       },
       "explanation": {
-        "text": "只有线段有两个端点，才能量出长度。"
+        "text": "一条线段有 2 个端点。"
       },
       "source": {
         "origin": "original",
@@ -155,28 +155,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "下面哪一种线可以向两端无限延伸？"
+        "text": "两根拉紧的线各是一条线段，两条线段一共有几个端点？"
       },
       "options": [
         {
-          "text": "直线"
+          "text": "2 个"
         },
         {
-          "text": "线段"
+          "text": "4 个"
         },
         {
-          "text": "射线"
+          "text": "3 个"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 1
       },
       "params": {
-        "hint": "视视：线段两头停住，射线一头停住，直线两头都不停。"
+        "hint": "视视：线段是直直的，两头都停住，各有一个端点。"
       },
       "explanation": {
-        "text": "直线没有端点，向两端无限延伸。"
+        "text": "每条线段 2 个端点，2 × 2 = 4（个）。"
       },
       "source": {
         "origin": "original",
@@ -200,28 +200,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "火车铁轨抽象成一条一直向前、向后延伸的线，更像什么？"
+        "text": "三条线段首尾不连接地摆在桌上，一共有几个端点？"
       },
       "options": [
         {
-          "text": "线段"
+          "text": "3 个"
         },
         {
-          "text": "直线"
+          "text": "9 个"
         },
         {
-          "text": "射线"
+          "text": "6 个"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 2
       },
       "params": {
-        "hint": "视视：线段两头停住，射线一头停住，直线两头都不停。"
+        "hint": "视视：线段是直直的，两头都停住，各有一个端点。"
       },
       "explanation": {
-        "text": "铁轨向两头延伸，没有端点，可以看作直线。"
+        "text": "每条 2 个端点，3 × 2 = 6（个）。"
       },
       "source": {
         "origin": "original",
@@ -245,28 +245,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "射线有几个端点，线段有几个端点？"
+        "text": "一把直尺的边可以看成线段。这条边的两头叫什么？"
       },
       "options": [
         {
-          "text": "射线 2 个，线段 1 个"
+          "text": "端点"
         },
         {
-          "text": "射线 1 个，线段 1 个"
+          "text": "顶点"
         },
         {
-          "text": "射线 1 个，线段 2 个"
+          "text": "中点"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 0
       },
       "params": {
-        "hint": "视视：线段两头停住，射线一头停住，直线两头都不停。"
+        "hint": "视视：线段是直直的，两头都停住，各有一个端点。"
       },
       "explanation": {
-        "text": "射线只有 1 个端点，线段有 2 个端点。"
+        "text": "线段的两头叫端点。"
       },
       "source": {
         "origin": "original",
@@ -290,28 +290,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "端点是 P、Q 的线段，可以记作什么？"
+        "text": "小路的两端是 M 和 N，把这条小路看成线段，应记作什么？"
       },
       "options": [
         {
-          "text": "线段 PQ"
+          "text": "射线 MN"
         },
         {
-          "text": "射线 PQ"
+          "text": "直线 MN"
         },
         {
-          "text": "直线 PQ"
+          "text": "线段 MN"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：线段用两个端点的字母表示，射线端点写在前面。"
+        "hint": "视视：线段用两个端点的字母来命名。"
       },
       "explanation": {
-        "text": "线段用两个端点的字母表示，记作线段 PQ。"
+        "text": "两端点是 M、N，记作线段 MN。"
       },
       "source": {
         "origin": "original",
@@ -335,28 +335,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "从点 O 出发经过点 M 的射线，应该怎样记？"
+        "text": "在纸上画一条线段，两个端点标成 P 和 Q，可以怎样读？"
       },
       "options": [
         {
-          "text": "射线 MO"
+          "text": "线段 PQ"
         },
         {
-          "text": "射线 OM"
+          "text": "线段 P"
         },
         {
-          "text": "线段 OM"
+          "text": "线段 PQP"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：线段用两个端点的字母表示，射线端点写在前面。"
+        "hint": "视视：线段用两个端点的字母来命名。"
       },
       "explanation": {
-        "text": "射线端点写在前面，所以记作射线 OM。"
+        "text": "线段用两个端点的字母表示。"
       },
       "source": {
         "origin": "original",
@@ -380,28 +380,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "射线 EF 的端点是哪个点？"
+        "text": "线段 CD 的两个端点是哪两个点？"
       },
       "options": [
         {
-          "text": "点 F"
+          "text": "C 和 C"
         },
         {
-          "text": "点 E 和点 F"
+          "text": "C 和 D"
         },
         {
-          "text": "点 E"
+          "text": "D 和 D"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：线段用两个端点的字母表示，射线端点写在前面。"
+        "hint": "视视：线段用两个端点的字母来命名。"
       },
       "explanation": {
-        "text": "射线的端点写在最前面，射线 EF 的端点是点 E。"
+        "text": "线段 CD 的端点是 C 和 D。"
       },
       "source": {
         "origin": "original",
@@ -425,28 +425,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "小红画了一条线段，两个端点分别是 C 和 D。下面哪个名字不对？"
+        "text": "旗杆底部是 A，顶端是 B，把旗杆看成线段，应怎样记？"
       },
       "options": [
         {
-          "text": "射线 CD"
+          "text": "射线 AB"
         },
         {
-          "text": "线段 CD"
+          "text": "直线 AB"
         },
         {
-          "text": "线段 DC"
+          "text": "线段 AB"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：线段用两个端点的字母表示，射线端点写在前面。"
+        "hint": "视视：线段用两个端点的字母来命名。"
       },
       "explanation": {
-        "text": "线段可以写作线段 CD 或线段 DC；射线 CD 是另一种图形。"
+        "text": "有两个端点，是线段，记作线段 AB。"
       },
       "source": {
         "origin": "original",
@@ -470,28 +470,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "要画“射线 AB”，应从哪一点开始画？"
+        "text": "线段 EF 和线段 FE 是同一条线段吗？"
       },
       "options": [
         {
-          "text": "点 B"
+          "text": "是同一条"
         },
         {
-          "text": "点 A"
+          "text": "不是同一条"
         },
         {
-          "text": "任意一点"
+          "text": "无法判断"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：线段用两个端点的字母表示，射线端点写在前面。"
+        "hint": "视视：线段用两个端点的字母来命名。"
       },
       "explanation": {
-        "text": "射线 AB 的端点是点 A，从 A 开始向 B 一侧延伸。"
+        "text": "端点相同就是同一条线段，只是读法的顺序不同。"
       },
       "source": {
         "origin": "original",
@@ -515,28 +515,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "线段 AB 和线段 BA 有什么关系？"
+        "text": "画一条线段需要标出几个字母才能说出它的名字？"
       },
       "options": [
         {
-          "text": "是两条不同的线段"
+          "text": "1 个"
         },
         {
-          "text": "长短不一样"
+          "text": "2 个"
         },
         {
-          "text": "是同一条线段"
+          "text": "3 个"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：线段用两个端点的字母表示，射线端点写在前面。"
+        "hint": "视视：线段用两个端点的字母来命名。"
       },
       "explanation": {
-        "text": "线段两个端点的字母可以交换，线段 AB 就是线段 BA。"
+        "text": "线段的名字由 2 个端点的字母组成。"
       },
       "source": {
         "origin": "original",
@@ -560,17 +560,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "小丽从学校到图书馆，可以走直路，也可以绕过公园。走哪条路最近？"
+        "text": "小兔从 A 地到 B 地，走哪条路最近？"
       },
       "options": [
         {
-          "text": "走直路"
+          "text": "沿线段直走"
         },
         {
-          "text": "绕过公园"
+          "text": "绕着弯走"
         },
         {
-          "text": "一样近"
+          "text": "走折线"
         }
       ],
       "answer": {
@@ -578,10 +578,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：两点之间所有连线里，直直的线段最短。"
+        "hint": "视视：两点之间所有的线里，直直的线段最短。"
       },
       "explanation": {
-        "text": "两点之间线段最短，直路最近。"
+        "text": "两点之间线段最短。"
       },
       "source": {
         "origin": "original",
@@ -605,17 +605,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "把一根绳子在 A、B 两点间拉直，再换成弯曲的，哪种情况绳子用得最少？"
+        "text": "家和学校之间有直路和弯路，想走最短的路，应选哪条？"
       },
       "options": [
         {
-          "text": "弯曲时"
+          "text": "弯路"
         },
         {
-          "text": "拉直时"
+          "text": "直路"
         },
         {
-          "text": "一样多"
+          "text": "一样长"
         }
       ],
       "answer": {
@@ -623,10 +623,10 @@
         "index": 1
       },
       "params": {
-        "hint": "视视：两点之间所有连线里，直直的线段最短。"
+        "hint": "视视：两点之间所有的线里，直直的线段最短。"
       },
       "explanation": {
-        "text": "两点之间线段最短，拉直时用绳最少。"
+        "text": "两点之间，线段最短。"
       },
       "source": {
         "origin": "original",
@@ -650,17 +650,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "小鸟从树 A 飞到树 B，飞得最短的路线是什么样的？"
+        "text": "把 A、B 两点之间连一条线段、一条折线、一条曲线，哪条最短？"
       },
       "options": [
         {
-          "text": "一条曲线"
+          "text": "折线"
         },
         {
-          "text": "一条折线"
+          "text": "曲线"
         },
         {
-          "text": "一条线段"
+          "text": "线段"
         }
       ],
       "answer": {
@@ -668,10 +668,10 @@
         "index": 2
       },
       "params": {
-        "hint": "视视：两点之间所有连线里，直直的线段最短。"
+        "hint": "视视：两点之间所有的线里，直直的线段最短。"
       },
       "explanation": {
-        "text": "两点之间线段最短，沿线段飞最近。"
+        "text": "两点之间线段最短。"
       },
       "source": {
         "origin": "original",
@@ -695,17 +695,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "两点间的距离指的是什么？"
+        "text": "爸爸沿着公园里的弯弯小路走，小红沿直线穿过草地，同样从入口到出口，谁走的路更短？"
       },
       "options": [
         {
-          "text": "连接两点的线段长度"
+          "text": "小红"
         },
         {
-          "text": "连接两点的曲线长度"
+          "text": "爸爸"
         },
         {
-          "text": "连接两点的折线长度"
+          "text": "一样长"
         }
       ],
       "answer": {
@@ -713,10 +713,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：两点之间所有连线里，直直的线段最短。"
+        "hint": "视视：两点之间所有的线里，直直的线段最短。"
       },
       "explanation": {
-        "text": "两点间的距离是连接两点的线段的长度。"
+        "text": "直线（线段）最短。"
       },
       "source": {
         "origin": "original",
@@ -740,17 +740,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "小华家到学校有 3 条路，长度分别是 300 米、450 米、500 米，其中一条是直路。直路最可能是哪一条？"
+        "text": "拉紧一根线连接两个钉子，这样放的线比松松弯着的线怎么样？"
       },
       "options": [
         {
-          "text": "450 米"
+          "text": "更长"
         },
         {
-          "text": "300 米"
+          "text": "更短"
         },
         {
-          "text": "500 米"
+          "text": "一样长"
         }
       ],
       "answer": {
@@ -758,10 +758,10 @@
         "index": 1
       },
       "params": {
-        "hint": "视视：两点之间所有连线里，直直的线段最短。"
+        "hint": "视视：两点之间所有的线里，直直的线段最短。"
       },
       "explanation": {
-        "text": "直路是线段，最短，所以最可能是 300 米那条。"
+        "text": "拉直成线段，两点之间最短。"
       },
       "source": {
         "origin": "original",
@@ -785,17 +785,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "把弯弯的小路改成笔直的小路，路程会怎样？"
+        "text": "蚂蚁从点 P 爬到点 Q，要想爬得最少，应该怎样爬？"
       },
       "options": [
         {
-          "text": "变长"
+          "text": "绕圈爬"
         },
         {
-          "text": "不变"
+          "text": "走折线"
         },
         {
-          "text": "变短"
+          "text": "沿线段爬"
         }
       ],
       "answer": {
@@ -803,10 +803,10 @@
         "index": 2
       },
       "params": {
-        "hint": "视视：两点之间所有连线里，直直的线段最短。"
+        "hint": "视视：两点之间所有的线里，直直的线段最短。"
       },
       "explanation": {
-        "text": "两点之间线段最短，改直后路程变短。"
+        "text": "两点之间线段最短，沿线段爬路程最少。"
       },
       "source": {
         "origin": "original",
@@ -830,28 +830,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "线段 AB 长 5 厘米，线段 CD 长 7 厘米，哪条更长？"
+        "text": "小华没有尺子，想知道两条线段哪条长，可以借助什么？"
       },
       "options": [
         {
-          "text": "线段 CD"
+          "text": "橡皮"
         },
         {
-          "text": "线段 AB"
+          "text": "圆规"
         },
         {
-          "text": "一样长"
+          "text": "铅笔盒"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 1
       },
       "params": {
-        "hint": "视视：圆规能把长度“搬”过来，重合就相等。"
+        "hint": "视视：圆规的两只脚能把长度“搬”过来。"
       },
       "explanation": {
-        "text": "7 厘米大于 5 厘米，线段 CD 更长。"
+        "text": "圆规能把线段的长度搬过来比较。"
       },
       "source": {
         "origin": "original",
@@ -875,28 +875,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "用圆规量线段 AB，再放到线段 CD 上，两端正好对齐。说明什么？"
+        "text": "用圆规把线段 AB 的长度搬到另一条线上，这样做是为了做什么？"
       },
       "options": [
         {
-          "text": "AB > CD"
+          "text": "测量角的大小"
         },
         {
-          "text": "AB = CD"
+          "text": "画直角"
         },
         {
-          "text": "AB < CD"
+          "text": "比较线段长短"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 2
       },
       "params": {
-        "hint": "视视：圆规能把长度“搬”过来，重合就相等。"
+        "hint": "视视：圆规的两只脚能把长度“搬”过来。"
       },
       "explanation": {
-        "text": "两条线段完全重合，长度相等。"
+        "text": "圆规用来比较线段长短。"
       },
       "source": {
         "origin": "original",
@@ -920,28 +920,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "小明画了三条线段，长度分别是 4 厘米、6 厘米、5 厘米。最长的是几厘米？"
+        "text": "想在纸上画出一条与已知线段同样长的线段，不用尺子，用什么最合适？"
       },
       "options": [
         {
-          "text": "4 厘米"
+          "text": "圆规"
         },
         {
-          "text": "5 厘米"
+          "text": "剪刀"
         },
         {
-          "text": "6 厘米"
+          "text": "胶带"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 0
       },
       "params": {
-        "hint": "视视：圆规能把长度“搬”过来，重合就相等。"
+        "hint": "视视：圆规的两只脚能把长度“搬”过来。"
       },
       "explanation": {
-        "text": "6 > 5 > 4，最长的是 6 厘米。"
+        "text": "用圆规量出长度再画出。"
       },
       "source": {
         "origin": "original",
@@ -965,28 +965,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "线段 AB 比线段 CD 长 2 厘米，CD 长 8 厘米，AB 长多少？"
+        "text": "圆规的两脚张开的距离，正好等于什么？"
       },
       "options": [
         {
-          "text": "10 厘米"
+          "text": "角的度数"
         },
         {
-          "text": "6 厘米"
+          "text": "线段的长度"
         },
         {
-          "text": "16 厘米"
+          "text": "纸的厚度"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 1
       },
       "params": {
-        "hint": "视视：圆规能把长度“搬”过来，重合就相等。"
+        "hint": "视视：圆规的两只脚能把长度“搬”过来。"
       },
       "explanation": {
-        "text": "8 + 2 = 10（厘米）。"
+        "text": "两脚间距离就是量取的线段长度。"
       },
       "source": {
         "origin": "original",
@@ -1010,28 +1010,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "不用尺子比两根筷子的长短，可以怎么做？"
+        "text": "要判断甲、乙两条线段是否一样长，不用尺子，哪种做法可行？"
       },
       "options": [
         {
-          "text": "只看颜色"
+          "text": "凭感觉猜"
         },
         {
-          "text": "把一端对齐，看另一端"
+          "text": "用胶水粘一粘"
         },
         {
-          "text": "数筷子的根数"
+          "text": "用圆规分别量一量"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 2
       },
       "params": {
-        "hint": "视视：圆规能把长度“搬”过来，重合就相等。"
+        "hint": "视视：圆规的两只脚能把长度“搬”过来。"
       },
       "explanation": {
-        "text": "一端对齐，另一端长出来的那根更长。"
+        "text": "圆规量取后比较，可以判断长短。"
       },
       "source": {
         "origin": "original",
@@ -1055,28 +1055,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "线段 AB 长 9 厘米，线段 CD 长 3 厘米。AB 的长度是 CD 的几倍？"
+        "text": "用圆规比较两条线段，圆规的两脚先对准第一条线段的什么位置？"
       },
       "options": [
         {
-          "text": "6 倍"
+          "text": "两个端点"
         },
         {
-          "text": "12 倍"
+          "text": "中间一点"
         },
         {
-          "text": "3 倍"
+          "text": "任意位置"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 0
       },
       "params": {
-        "hint": "视视：圆规能把长度“搬”过来，重合就相等。"
+        "hint": "视视：圆规的两只脚能把长度“搬”过来。"
       },
       "explanation": {
-        "text": "9 ÷ 3 = 3，是 3 倍。"
+        "text": "两脚对准两个端点才能取到线段长度。"
       },
       "source": {
         "origin": "original",
@@ -1100,28 +1100,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "折扇打开后，两根相邻扇骨与扇钉组成什么？"
+        "text": "打开的剪刀有两个刀片，从同一个转轴点伸出。把它看成角，转轴点相当于角的什么？"
       },
       "options": [
         {
-          "text": "一个角"
+          "text": "边"
         },
         {
-          "text": "一条线段"
+          "text": "端点"
         },
         {
-          "text": "一条直线"
+          "text": "顶点"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：一个顶点、两条边，就组成一个角。"
+        "hint": "视视：想想折扇，所有扇骨从同一个点出发。"
       },
       "explanation": {
-        "text": "从一点引出两条射线组成角，扇钉是顶点，扇骨是边。"
+        "text": "两条边的公共点是顶点。"
       },
       "source": {
         "origin": "original",
@@ -1145,28 +1145,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一个角的两条边相交的那个点叫什么？"
+        "text": "折扇打开后，从扇钉处伸出的两根扇骨，在角里相当于什么？"
       },
       "options": [
         {
-          "text": "端点"
+          "text": "两条边"
         },
         {
-          "text": "顶点"
+          "text": "两个顶点"
         },
         {
-          "text": "中点"
+          "text": "两个端点"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：一个顶点、两条边，就组成一个角。"
+        "hint": "视视：想想折扇，所有扇骨从同一个点出发。"
       },
       "explanation": {
-        "text": "角的两条边的公共端点叫顶点。"
+        "text": "从顶点引出的两条射线是角的两条边。"
       },
       "source": {
         "origin": "original",
@@ -1190,28 +1190,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "剪刀张开时，两个刀片和转轴组成的图形像什么？"
+        "text": "一个角有几个顶点？"
       },
       "options": [
         {
-          "text": "圆"
+          "text": "2 个"
         },
         {
-          "text": "线段"
+          "text": "1 个"
         },
         {
-          "text": "角"
+          "text": "3 个"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：一个顶点、两条边，就组成一个角。"
+        "hint": "视视：想想折扇，所有扇骨从同一个点出发。"
       },
       "explanation": {
-        "text": "两个刀片是边，转轴是顶点，像一个角。"
+        "text": "一个角只有 1 个顶点。"
       },
       "source": {
         "origin": "original",
@@ -1235,28 +1235,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一个角有几个顶点、几条边？"
+        "text": "一个角有几条边？"
       },
       "options": [
         {
-          "text": "1 个顶点，2 条边"
+          "text": "1 条"
         },
         {
-          "text": "2 个顶点，1 条边"
+          "text": "3 条"
         },
         {
-          "text": "1 个顶点，3 条边"
+          "text": "2 条"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：一个顶点、两条边，就组成一个角。"
+        "hint": "视视：想想折扇，所有扇骨从同一个点出发。"
       },
       "explanation": {
-        "text": "角由一个顶点和两条边组成。"
+        "text": "角有 2 条边。"
       },
       "source": {
         "origin": "original",
@@ -1280,28 +1280,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "钟表的时针和分针在中心点相连，它们组成什么？"
+        "text": "时钟上的时针和分针从同一个点出发，它们之间可以组成什么？"
       },
       "options": [
-        {
-          "text": "一条线段"
-        },
         {
           "text": "一个角"
         },
         {
-          "text": "两条直线"
+          "text": "一条线段"
+        },
+        {
+          "text": "一个圆"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：一个顶点、两条边，就组成一个角。"
+        "hint": "视视：想想折扇，所有扇骨从同一个点出发。"
       },
       "explanation": {
-        "text": "两根指针是边，中心是顶点，组成一个角。"
+        "text": "两条射线从一点出发组成角。"
       },
       "source": {
         "origin": "original",
@@ -1325,28 +1325,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "角的大小与什么有关？"
+        "text": "角的两条边是什么线？"
       },
       "options": [
         {
-          "text": "边画得多长"
+          "text": "线段"
         },
         {
-          "text": "顶点的颜色"
+          "text": "射线"
         },
         {
-          "text": "两条边张开的大小"
+          "text": "曲线"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：一个顶点、两条边，就组成一个角。"
+        "hint": "视视：想想折扇，所有扇骨从同一个点出发。"
       },
       "explanation": {
-        "text": "角的大小看两边张开的程度，与边画多长无关。"
+        "text": "角的两条边是从顶点引出的两条射线。"
       },
       "source": {
         "origin": "original",
@@ -1370,17 +1370,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "数学书封面的一个角是什么角？"
+        "text": "小明拿一块三角尺，想找出它的直角，可以怎样确定？"
       },
       "options": [
         {
-          "text": "直角"
+          "text": "找到像书本角那样方正的角"
         },
         {
-          "text": "锐角"
+          "text": "找最尖的角"
         },
         {
-          "text": "钝角"
+          "text": "找最大的边"
         }
       ],
       "answer": {
@@ -1388,10 +1388,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：用三角尺上的直角去比一比。"
+        "hint": "视视：三角尺上有一个特别的角，可以拿来比别的角。"
       },
       "explanation": {
-        "text": "书本封面的角是直角。"
+        "text": "直角像书本的角一样方正。"
       },
       "source": {
         "origin": "original",
@@ -1415,17 +1415,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一块三角尺上的直角，可以用来做什么？"
+        "text": "用三角尺的直角去比黑板的一个角，刚好完全重合，这个角是什么角？"
       },
       "options": [
         {
-          "text": "量线段的长度"
+          "text": "锐角"
         },
         {
-          "text": "检验一个角是不是直角"
+          "text": "直角"
         },
         {
-          "text": "画圆"
+          "text": "钝角"
         }
       ],
       "answer": {
@@ -1433,10 +1433,10 @@
         "index": 1
       },
       "params": {
-        "hint": "视视：用三角尺上的直角去比一比。"
+        "hint": "视视：三角尺上有一个特别的角，可以拿来比别的角。"
       },
       "explanation": {
-        "text": "把三角尺的直角与要检验的角比一比，就能判断是否是直角。"
+        "text": "与三角尺直角重合的是直角。"
       },
       "source": {
         "origin": "original",
@@ -1460,17 +1460,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "黑板的四个角都是什么角？"
+        "text": "一块三角尺有几个直角？"
       },
       "options": [
         {
-          "text": "锐角"
+          "text": "2 个"
         },
         {
-          "text": "钝角"
+          "text": "3 个"
         },
         {
-          "text": "直角"
+          "text": "1 个"
         }
       ],
       "answer": {
@@ -1478,10 +1478,10 @@
         "index": 2
       },
       "params": {
-        "hint": "视视：用三角尺上的直角去比一比。"
+        "hint": "视视：三角尺上有一个特别的角，可以拿来比别的角。"
       },
       "explanation": {
-        "text": "黑板是长方形，四个角都是直角。"
+        "text": "每块三角尺上有 1 个直角。"
       },
       "source": {
         "origin": "original",
@@ -1505,17 +1505,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "小明用三角尺的直角去比一个角，两条边都能对上。这个角是什么角？"
+        "text": "两块一样的三角尺，一共有几个直角？"
       },
       "options": [
         {
-          "text": "直角"
+          "text": "2 个"
         },
         {
-          "text": "锐角"
+          "text": "1 个"
         },
         {
-          "text": "钝角"
+          "text": "4 个"
         }
       ],
       "answer": {
@@ -1523,10 +1523,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：用三角尺上的直角去比一比。"
+        "hint": "视视：三角尺上有一个特别的角，可以拿来比别的角。"
       },
       "explanation": {
-        "text": "两边都对上，说明这个角和直角一样大。"
+        "text": "每块有 1 个，共 2 个。"
       },
       "source": {
         "origin": "original",
@@ -1550,17 +1550,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一张长方形纸对折两次后，折痕相交处的角是什么角？"
+        "text": "课本封面的每个角都是直角，一共有几个直角？"
       },
       "options": [
         {
-          "text": "锐角"
+          "text": "2 个"
         },
         {
-          "text": "直角"
+          "text": "4 个"
         },
         {
-          "text": "钝角"
+          "text": "3 个"
         }
       ],
       "answer": {
@@ -1568,10 +1568,10 @@
         "index": 1
       },
       "params": {
-        "hint": "视视：用三角尺上的直角去比一比。"
+        "hint": "视视：三角尺上有一个特别的角，可以拿来比别的角。"
       },
       "explanation": {
-        "text": "对折两次得到直角。"
+        "text": "长方形封面有 4 个直角。"
       },
       "source": {
         "origin": "original",
@@ -1595,17 +1595,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一个长方形有几个直角？"
+        "text": "要检查桌角是不是直角，最方便的做法是用什么比一比？"
       },
       "options": [
         {
-          "text": "2 个"
+          "text": "橡皮"
         },
         {
-          "text": "3 个"
+          "text": "细绳"
         },
         {
-          "text": "4 个"
+          "text": "三角尺的直角"
         }
       ],
       "answer": {
@@ -1613,10 +1613,10 @@
         "index": 2
       },
       "params": {
-        "hint": "视视：用三角尺上的直角去比一比。"
+        "hint": "视视：三角尺上有一个特别的角，可以拿来比别的角。"
       },
       "explanation": {
-        "text": "长方形的四个角都是直角，共 4 个。"
+        "text": "用三角尺的直角去比即可。"
       },
       "source": {
         "origin": "original",
@@ -1640,28 +1640,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一个角比直角小，它是什么角？"
+        "text": "一个角用三角尺的直角比，发现比直角小，它是什么角？"
       },
       "options": [
+        {
+          "text": "直角"
+        },
         {
           "text": "锐角"
         },
         {
           "text": "钝角"
-        },
-        {
-          "text": "直角"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 1
       },
       "params": {
-        "hint": "视视：先比直角，小的是锐角，大的是钝角。"
+        "hint": "视视：先用三角尺的直角比一比，比它小的是锐角。"
       },
       "explanation": {
-        "text": "比直角小的角是锐角。"
+        "text": "比直角小的是锐角。"
       },
       "source": {
         "origin": "original",
@@ -1685,28 +1685,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一个角比直角大，它是什么角？"
+        "text": "三角尺上有三个角，其中一个是直角，另外两个比直角小，它们是什么角？"
       },
       "options": [
-        {
-          "text": "锐角"
-        },
         {
           "text": "钝角"
         },
         {
           "text": "直角"
+        },
+        {
+          "text": "锐角"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 2
       },
       "params": {
-        "hint": "视视：先比直角，小的是锐角，大的是钝角。"
+        "hint": "视视：先用三角尺的直角比一比，比它小的是锐角。"
       },
       "explanation": {
-        "text": "比直角大的角是钝角。"
+        "text": "比直角小的角是锐角。"
       },
       "source": {
         "origin": "original",
@@ -1730,28 +1730,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "小红把剪刀张开一点点，两个刀片之间的角是什么角？"
+        "text": "钟面上 1 点整，时针和分针夹成的角比直角小，这个角是什么角？"
       },
       "options": [
+        {
+          "text": "锐角"
+        },
         {
           "text": "钝角"
         },
         {
           "text": "直角"
-        },
-        {
-          "text": "锐角"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 0
       },
       "params": {
-        "hint": "视视：先比直角，小的是锐角，大的是钝角。"
+        "hint": "视视：先用三角尺的直角比一比，比它小的是锐角。"
       },
       "explanation": {
-        "text": "张开得很小，比直角小，是锐角。"
+        "text": "小于直角的是锐角。"
       },
       "source": {
         "origin": "original",
@@ -1775,28 +1775,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "把门开得很大，门和门框之间的角比直角大，这个角是什么角？"
+        "text": "小红画了一个很尖的角，它比直角小，应该叫什么角？"
       },
       "options": [
         {
-          "text": "钝角"
+          "text": "直角"
         },
         {
           "text": "锐角"
         },
         {
-          "text": "直角"
+          "text": "钝角"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 1
       },
       "params": {
-        "hint": "视视：先比直角，小的是锐角，大的是钝角。"
+        "hint": "视视：先用三角尺的直角比一比，比它小的是锐角。"
       },
       "explanation": {
-        "text": "比直角大的角是钝角。"
+        "text": "比直角小，所以是锐角。"
       },
       "source": {
         "origin": "original",
@@ -1820,28 +1820,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "三个角分别是锐角、直角、钝角，从小到大排列正确的是哪一个？"
+        "text": "用剪刀张开一点点，两刀片之间的角比直角小，这个角是？"
       },
       "options": [
         {
-          "text": "钝角、直角、锐角"
+          "text": "钝角"
         },
         {
-          "text": "锐角、直角、钝角"
+          "text": "直角"
         },
         {
-          "text": "直角、锐角、钝角"
+          "text": "锐角"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 2
       },
       "params": {
-        "hint": "视视：先比直角，小的是锐角，大的是钝角。"
+        "hint": "视视：先用三角尺的直角比一比，比它小的是锐角。"
       },
       "explanation": {
-        "text": "锐角 < 直角 < 钝角。"
+        "text": "比直角小是锐角。"
       },
       "source": {
         "origin": "original",
@@ -1865,28 +1865,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "时钟 3 时整，时针和分针的夹角是什么角？"
+        "text": "一块三角尺上有几个锐角？"
       },
       "options": [
         {
-          "text": "锐角"
+          "text": "2 个"
         },
         {
-          "text": "钝角"
+          "text": "1 个"
         },
         {
-          "text": "直角"
+          "text": "3 个"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 0
       },
       "params": {
-        "hint": "视视：先比直角，小的是锐角，大的是钝角。"
+        "hint": "视视：先用三角尺的直角比一比，比它小的是锐角。"
       },
       "explanation": {
-        "text": "3 时整，两针成直角。"
+        "text": "一块三角尺有 1 个直角和 2 个锐角。"
       },
       "source": {
         "origin": "original",
@@ -1910,28 +1910,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "直线上有 A、B 两个点，以它们为端点的射线一共有几条？"
+        "text": "直线上有 A、B 两个点，以这两个点为端点，一共可以画出几条射线？"
       },
       "options": [
-        {
-          "text": "4 条"
-        },
         {
           "text": "2 条"
         },
         {
-          "text": "1 条"
+          "text": "3 条"
+        },
+        {
+          "text": "4 条"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：每个点向左、向右各能引出一条射线；线段看两个端点。"
+        "hint": "视视：每个点都可以向左、向右各引出一条射线。"
       },
       "explanation": {
-        "text": "每个点向左右各引一条射线，2 × 2 = 4（条）。"
+        "text": "每个点向两个方向各引出 1 条，2 × 2 = 4（条）。"
       },
       "source": {
         "origin": "original",
@@ -1955,28 +1955,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "直线上有 A、B 两个点，一共有几条线段？"
+        "text": "直线上有 A、B、C、D 四个点，以这四个点为端点，一共可以画出几条射线？"
       },
       "options": [
         {
-          "text": "2 条"
+          "text": "8 条"
         },
         {
-          "text": "1 条"
+          "text": "4 条"
         },
         {
-          "text": "3 条"
+          "text": "6 条"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：每个点向左、向右各能引出一条射线；线段看两个端点。"
+        "hint": "视视：每个点都可以向左、向右各引出一条射线。"
       },
       "explanation": {
-        "text": "只有线段 AB 一条。"
+        "text": "4 × 2 = 8（条）。"
       },
       "source": {
         "origin": "original",
@@ -2000,28 +2000,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "直线上有 A、B、C、D 四个点，一共有几条线段？"
+        "text": "直线上有 1 个点，以这个点为端点，可以画出几条射线？"
       },
       "options": [
         {
-          "text": "4 条"
+          "text": "1 条"
+        },
+        {
+          "text": "2 条"
         },
         {
           "text": "3 条"
-        },
-        {
-          "text": "6 条"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：每个点向左、向右各能引出一条射线；线段看两个端点。"
+        "hint": "视视：每个点都可以向左、向右各引出一条射线。"
       },
       "explanation": {
-        "text": "AB、AC、AD、BC、BD、CD，共 6 条。"
+        "text": "一个点向左、向右各 1 条，共 2 条。"
       },
       "source": {
         "origin": "original",
@@ -2045,28 +2045,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "直线上有 4 个点，以这 4 个点为端点的射线一共有几条？"
+        "text": "直线上有 5 个点，每个点向两边各引出一条射线，一共有几条？"
       },
       "options": [
+        {
+          "text": "5 条"
+        },
         {
           "text": "8 条"
         },
         {
-          "text": "4 条"
-        },
-        {
-          "text": "6 条"
+          "text": "10 条"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：每个点向左、向右各能引出一条射线；线段看两个端点。"
+        "hint": "视视：每个点都可以向左、向右各引出一条射线。"
       },
       "explanation": {
-        "text": "每个点 2 条，4 × 2 = 8（条）。"
+        "text": "5 × 2 = 10（条）。"
       },
       "source": {
         "origin": "original",
@@ -2090,28 +2090,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一条线段上有 A、B、C 三个点（含两个端点），A、C 是端点，这条线段上共有几条线段？"
+        "text": "直线上有 3 个点，如果只画向右的射线，可以画出几条？"
       },
       "options": [
-        {
-          "text": "2 条"
-        },
         {
           "text": "3 条"
         },
         {
-          "text": "4 条"
+          "text": "6 条"
+        },
+        {
+          "text": "2 条"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：每个点向左、向右各能引出一条射线；线段看两个端点。"
+        "hint": "视视：每个点都可以向左、向右各引出一条射线。"
       },
       "explanation": {
-        "text": "线段有 AB、AC、BC，共 3 条。"
+        "text": "每个点向右 1 条，共 3 条。"
       },
       "source": {
         "origin": "original",
@@ -2135,28 +2135,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "小明说：“一条直线上有 5 个点，可以画 10 条线段。”对吗？"
+        "text": "直线上有 6 个点，以这些点为端点画射线（左右都画），一共有几条？"
       },
       "options": [
         {
-          "text": "不对，是 8 条"
+          "text": "6 条"
         },
         {
-          "text": "不对，是 5 条"
+          "text": "12 条"
         },
         {
-          "text": "对"
+          "text": "10 条"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：每个点向左、向右各能引出一条射线；线段看两个端点。"
+        "hint": "视视：每个点都可以向左、向右各引出一条射线。"
       },
       "explanation": {
-        "text": "5 个点任选 2 个：4 + 3 + 2 + 1 = 10，所以是对的。"
+        "text": "6 × 2 = 12（条）。"
       },
       "source": {
         "origin": "original",
@@ -2180,14 +2180,14 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一个三角形有几个角？"
+        "text": "一张正方形的纸有几个角？"
       },
       "options": [
         {
-          "text": "3 个"
+          "text": "4 个"
         },
         {
-          "text": "4 个"
+          "text": "3 个"
         },
         {
           "text": "2 个"
@@ -2198,10 +2198,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：沿着图形的边走一圈，数数有几个顶点就有几个角。"
+        "hint": "视视：沿着图形的边走一圈，数数拐了几个弯。"
       },
       "explanation": {
-        "text": "三角形有 3 个顶点，就有 3 个角。"
+        "text": "正方形有 4 个角。"
       },
       "source": {
         "origin": "original",
@@ -2225,17 +2225,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一个五边形有几个角？"
+        "text": "一个三角形的纸片有几个角？"
       },
       "options": [
         {
           "text": "4 个"
         },
         {
-          "text": "5 个"
+          "text": "3 个"
         },
         {
-          "text": "6 个"
+          "text": "2 个"
         }
       ],
       "answer": {
@@ -2243,10 +2243,10 @@
         "index": 1
       },
       "params": {
-        "hint": "视视：沿着图形的边走一圈，数数有几个顶点就有几个角。"
+        "hint": "视视：沿着图形的边走一圈，数数拐了几个弯。"
       },
       "explanation": {
-        "text": "五边形有 5 个顶点，有 5 个角。"
+        "text": "三角形有 3 个角。"
       },
       "source": {
         "origin": "original",
@@ -2270,17 +2270,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一张长方形纸剪去一个角，剩下的图形有几个角？"
+        "text": "一本数学书的封面有几个角？"
       },
       "options": [
         {
-          "text": "3 个"
+          "text": "2 个"
+        },
+        {
+          "text": "6 个"
         },
         {
           "text": "4 个"
-        },
-        {
-          "text": "5 个"
         }
       ],
       "answer": {
@@ -2288,10 +2288,10 @@
         "index": 2
       },
       "params": {
-        "hint": "视视：沿着图形的边走一圈，数数有几个顶点就有几个角。"
+        "hint": "视视：沿着图形的边走一圈，数数拐了几个弯。"
       },
       "explanation": {
-        "text": "剪去一个角后多出一个边，变成五边形，有 5 个角。"
+        "text": "封面是长方形，有 4 个角。"
       },
       "source": {
         "origin": "original",
@@ -2315,17 +2315,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "三角尺有 3 个角，其中直角有几个？"
+        "text": "两张一样的长方形纸，一共有几个角？"
       },
       "options": [
         {
-          "text": "1 个"
+          "text": "8 个"
         },
         {
-          "text": "2 个"
+          "text": "4 个"
         },
         {
-          "text": "3 个"
+          "text": "6 个"
         }
       ],
       "answer": {
@@ -2333,10 +2333,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：沿着图形的边走一圈，数数有几个顶点就有几个角。"
+        "hint": "视视：沿着图形的边走一圈，数数拐了几个弯。"
       },
       "explanation": {
-        "text": "每块三角尺只有 1 个直角。"
+        "text": "每张 4 个角，2 × 4 = 8（个）。"
       },
       "source": {
         "origin": "original",
@@ -2360,17 +2360,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "两条直线相交，所组成的 4 个角里，有一个直角，其余几个角？"
+        "text": "一个三角形和一个长方形放在一起，一共有几个角？"
       },
       "options": [
         {
-          "text": "都是锐角"
+          "text": "6 个"
         },
         {
-          "text": "也都是直角"
+          "text": "7 个"
         },
         {
-          "text": "都是钝角"
+          "text": "8 个"
         }
       ],
       "answer": {
@@ -2378,10 +2378,10 @@
         "index": 1
       },
       "params": {
-        "hint": "视视：沿着图形的边走一圈，数数有几个顶点就有几个角。"
+        "hint": "视视：沿着图形的边走一圈，数数拐了几个弯。"
       },
       "explanation": {
-        "text": "相交成一个直角时，四个角都是直角。"
+        "text": "3 + 4 = 7（个）。"
       },
       "source": {
         "origin": "original",
@@ -2405,17 +2405,17 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一个正方形有几个角，它们是什么角？"
+        "text": "一个五边形有几个角？"
       },
       "options": [
         {
-          "text": "4 个锐角"
+          "text": "4 个"
         },
         {
-          "text": "4 个钝角"
+          "text": "6 个"
         },
         {
-          "text": "4 个直角"
+          "text": "5 个"
         }
       ],
       "answer": {
@@ -2423,10 +2423,10 @@
         "index": 2
       },
       "params": {
-        "hint": "视视：沿着图形的边走一圈，数数有几个顶点就有几个角。"
+        "hint": "视视：沿着图形的边走一圈，数数拐了几个弯。"
       },
       "explanation": {
-        "text": "正方形有 4 个角，都是直角。"
+        "text": "五边形有 5 条边、5 个角。"
       },
       "source": {
         "origin": "original",
