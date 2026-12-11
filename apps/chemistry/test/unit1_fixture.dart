@@ -1,9 +1,11 @@
 import 'dart:io';
 
 import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
+import 'package:lelexue_chemistry/content/e1_question_loader.dart';
 import 'package:lelexue_chemistry/content/question.dart';
 import 'package:lelexue_chemistry/content/unit1_question_loader.dart';
 
+export 'package:lelexue_chemistry/content/e1_question_loader.dart';
 export 'package:lelexue_chemistry/content/unit1_question_loader.dart';
 
 /// 测试用：从数据文件读取第一单元题组（0024：题目不在 Dart 中）。
@@ -16,3 +18,8 @@ Unit1QuestionSet loadUnit1Fixture() {
 List<Question> loadU1DropFixture() {
   return parseU1DropQuestions(File(u1DropAssetPath).readAsStringSync());
 }
+
+/// 测试用：E1 氧气收集方法题目（C2-01，数据文件）。
+final List<Question> e1Questions = parseE1Questions(
+  File(e1QuestionsAssetPath).readAsStringSync(),
+);
