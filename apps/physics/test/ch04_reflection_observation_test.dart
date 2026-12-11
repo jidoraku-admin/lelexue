@@ -1,0 +1,61 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/ch04_reflection_observation.dart';
+import 'package:lelexue_physics/ch04_reflection_observation_page.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  final data = parseReflectionData(
+    File('assets/data/ch04-observation-reflection.json').readAsStringSync(),
+  );
+
+  test('关系由读数推出', () {
+    expect(data.angles, [20, 30, 45, 60]);
+    expect(data.overallRelation, AngleRelation.equal);
+    expect(const ReflectionReading(30, 40).relation, AngleRelation.greater);
+    expect(const ReflectionReading(30, 20).relation, AngleRelation.less);
+    expect(isRelationCorrect(AngleRelation.equal, data), isTrue);
+    expect(isRelationCorrect(AngleRelation.less, data), isFalse);
+    expect(isDegreeCorrect(20, data.readingFor(20)), isTrue);
+    expect(isDegreeCorrect(30, data.readingFor(20)), isFalse);
+  });
+
+  test('至少调 2 档才可对照', () {
+    expect(canCompare({20}), isFalse);
+    expect(canCompare({20, 45}), isTrue);
+  });
+
+  test('5 道小题，4 个互不相同选项，答案下标在范围内', () {
+    expect(data.questions.length, 5);
+    for (final q in data.questions) {
+      expect(q.options.toSet().length, 4);
+      expect(q.answer, inInclusiveRange(0, 3));
+      expect(q.isCorrect(q.answer), isTrue);
+      expect(q.isCorrect((q.answer + 1) % 4), isFalse);
+    }
+  });
+
+  testWidgets('先预测、调 2 档后才能对照', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(home: Ch04ReflectionObservationPage(data: data)),
+    );
+    expect(find.byKey(const Key('refl-compare')), findsNothing);
+    await tester.tap(find.byKey(const Key('refl-rel-equal')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('refl-deg-20')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('refl-set-30')));
+    await tester.pump();
+    var btn = tester.widget<ElevatedButton>(
+      find.byKey(const Key('refl-compare')),
+    );
+    expect(btn.onPressed, isNull);
+    await tester.tap(find.byKey(const Key('refl-set-45')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('refl-compare')));
+    await tester.pump();
+    expect(find.textContaining('预测正确。反射角'), findsOneWidget);
+    expect(find.text('度数预测正确。'), findsOneWidget);
+  });
+}

@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 网关内网 HTTP 入口（ai-gateway.md 第 9 节）：POST /v1/complete，
+ * 网关内网 HTTP 入口（ai-gateway.md 第 9 节）：POST /v1/complete 与 POST /v1/embed（仅 embed_content 用途），
  * 请求头 Authorization: Bearer 服务令牌，令牌须与请求 subject 匹配。
  * 只绑定调用方给定的内网地址，不提供公网入口；不记录请求内容与令牌。
  * 状态码：OK 200、REJECTED 422、RATE_LIMITED 429、DEGRADED/NOT_AVAILABLE 503、鉴权失败 401、请求无效 400。
@@ -31,7 +31,8 @@ public final class GatewayHttpServer {
         this.gateway = gateway;
         this.auth = auth;
         this.server = HttpServer.create(bind, 0);
-        server.createContext("/v1/complete", this::handle);
+        server.createContext("/v1/complete", ex -> handle(ex, false));
+        server.createContext("/v1/embed", ex -> handle(ex, true));
     }
 
     public void start() { server.start(); }
@@ -40,7 +41,7 @@ public final class GatewayHttpServer {
 
     public int port() { return server.getAddress().getPort(); }
 
-    private void handle(HttpExchange ex) throws IOException {
+    private void handle(HttpExchange ex, boolean embed) throws IOException {
         try (ex) {
             if (!"POST".equals(ex.getRequestMethod())) {
                 reply(ex, 405, error("method-not-allowed"));
@@ -62,15 +63,26 @@ public final class GatewayHttpServer {
                 reply(ex, 401, error("unauthorized"));
                 return;
             }
-            GatewayResult r = gateway.complete(req);
             ObjectNode out = JSON.createObjectNode();
-            out.put("status", r.status().name());
-            out.put("route", r.route().name());
-            if (r.text() != null) {
-                out.put("text", r.text());
+            Status status;
+            if (embed) {
+                EmbedResult r = gateway.embed(req);
+                status = r.status();
+                out.put("status", status.name());
+                out.put("route", r.route().name());
+                out.set("vectors", JSON.valueToTree(r.vectors()));
+                out.set("rejectedFields", JSON.valueToTree(r.rejectedFields()));
+            } else {
+                GatewayResult r = gateway.complete(req);
+                status = r.status();
+                out.put("status", status.name());
+                out.put("route", r.route().name());
+                if (r.text() != null) {
+                    out.put("text", r.text());
+                }
+                out.set("rejectedFields", JSON.valueToTree(r.rejectedFields()));
             }
-            out.set("rejectedFields", JSON.valueToTree(r.rejectedFields()));
-            reply(ex, code(r.status()), out);
+            reply(ex, code(status), out);
         }
     }
 

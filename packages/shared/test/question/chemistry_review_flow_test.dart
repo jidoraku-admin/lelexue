@@ -164,6 +164,21 @@ void main() {
     }
   });
 
+  test('清单 #4：第一单元选择题文件带安全提示，含「三分之一」', () {
+    final tip = readJson('chemistry_unit1_questions.json')['safetyTip']
+        as String?;
+    expect(tip, isNotNull);
+    expect(tip!.contains('三分之一'), isTrue);
+  });
+
+  test('清单 #6：level 与 difficulty 一致，且在 1–3 范围内', () {
+    for (final q in all) {
+      final l = q['level'] as int;
+      expect(l >= 1 && l <= 3, isTrue, reason: q['id'] as String);
+      expect(q['difficulty'], l, reason: q['id'] as String);
+    }
+  });
+
   test('知识点前缀须为 chemistry（V5）', () {
     final bad = Map<String, dynamic>.from(all.first)
       ..['knowledgePoints'] = ['physics.g8.v1.u01.k001'];
