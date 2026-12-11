@@ -32,10 +32,10 @@ void main() {
     expect(right(4), '37.5 ℃'); // 37 + 5 × 0.1
   });
 
-  test('温度计读数暂不登记 levels.json（登记见 PH-3L）', () {
+  test('温度计读数已登记 levels.json（PH-3L）', () {
     final index = loader.parseIndex(
       File('assets/data/levels.json').readAsStringSync(),
     );
-    expect(index.any((e) => e.id == 'ch03-thermometer-reading'), isFalse);
+    expect(index.any((e) => e.id == 'ch03-thermometer-reading'), isTrue);
   });
 }

@@ -38,10 +38,10 @@ void main() {
     }
   });
 
-  test('暂不登记 levels.json（登记见 PH-3L）', () {
+  test('已登记 levels.json（PH-3L）', () {
     final index = loader.parseIndex(
       File('assets/data/levels.json').readAsStringSync(),
     );
-    expect(index.any((e) => e.id == 'ch03-temperature-concept'), isFalse);
+    expect(index.any((e) => e.id == 'ch03-temperature-concept'), isTrue);
   });
 }
