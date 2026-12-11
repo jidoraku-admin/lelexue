@@ -86,3 +86,18 @@
 | story/ch5/5-6.svg | CN-U3-A-006 | 小芽与犟龟爷爷在桥上并肩，预测桥安静 |
 
 说明：SVG 1280×720，图内无文字、无闪烁；犟龟爷爷为抽象卡通乌龟形象，沿用第 1 章画风。配音音频待 CI 以 Piper 生成（清单 docs/data/chinese-story-ch5-voice-manifest.json），音频入库前不登记 voice/ch5。
+
+# 语文第 6 章（第 4 单元）美术来源记录（CH-50，语文-157，#4）
+
+依据：docs/product/chinese-unit2-8-story-art-voice-script.md 第 4 单元；0026、0043、0048。通用字段（以下 6 个素材相同）：工具 = Claude Sonnet 5.5（claude-sonnet-5-5），脚本拼装手写 SVG 图形，不用图像模型；种子或参数 = 无；生成日期 = 2026-12-11；`authored_by` = `ai`；人工修改 = 否。提示词摘要仅含角色与画面描述，不含个人信息、学生数据、第三方 IP。
+
+| 文件 | 需求 id | 提示词摘要 |
+| --- | --- | --- |
+| story/ch6/6-1.svg | CN-U4-A-001 | 童话岛草地，宝葫芦笑脸飘起 |
+| story/ch6/6-2.svg | CN-U4-A-002 | 小芽追上宝葫芦 |
+| story/ch6/6-3.svg | CN-U4-A-003 | 宝葫芦摇，奶酪落下，蚂蚁挤在一旁 |
+| story/ch6/6-4.svg | CN-U4-A-004 | 奶酪与蚂蚁，宝葫芦居中，选择画面（无文字） |
+| story/ch6/6-5.svg | CN-U4-A-005 | 柔光渐亮 1 次（约 1s），小芽与宝葫芦并排 |
+| story/ch6/6-6.svg | CN-U4-A-006 | 小芽、宝葫芦、蚂蚁与奶酪，安静收尾 |
+
+说明：SVG 1280×720，图内无文字、无闪烁；宝葫芦只画笑脸，不画魔法爆炸。配音音频待 CI 以 Piper 生成（清单 docs/data/chinese-story-ch6-voice-manifest.json），音频入库前不登记 voice/ch6。
