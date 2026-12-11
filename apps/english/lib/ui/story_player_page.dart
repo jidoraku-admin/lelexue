@@ -60,7 +60,7 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
     final cue = p?.currentCue;
     if (p == null || p.isFinished || cue == null) return;
     if (widget.hookState?.blocksStory ?? false) return;
-    _timer =Timer(cue.duration, () => _advance(p.next));
+    _timer = Timer(cue.duration, () => _advance(p.next));
     _playVoice(cue.shot);
   }
 
