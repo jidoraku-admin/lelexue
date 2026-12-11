@@ -36,6 +36,15 @@ def review_target_rows(r, pre, rows):
     return []
 
 
+def done_for(x, rid):
+    """被审行对这一审核行而言是否已交付：已完成；或「进行中」且状态写明在等这一审核行（如 PH-2D「进行中（PR #2244；…待 PH-RV-66 定稿）」）。
+    否则开发行等审核行定稿、审核行等开发行完成，两边互等，永远不派发。"""
+    if effective_done(x):
+        return True
+    s = x["status"]
+    return s.startswith("进行中") and re.search(rf"待\s*{re.escape(rid)}(?![\w-])", s) is not None and "退回" not in s
+
+
 def pending_rows(key, rows, claimed):
     """某科依赖已完成、尚无人执行的审核/验收行（供 review_slots.py 复用）。"""
     out = []
@@ -62,7 +71,7 @@ def pending_rows(key, rows, claimed):
                 if not pre:
                     continue
                 dev_rows = review_target_rows(r, pre, rows)
-                if not dev_rows or not all(effective_done(x) for x in dev_rows):
+                if not dev_rows or not all(done_for(x, rid) for x in dev_rows):
                     continue
             elif not (s.startswith("已定") or s.startswith("未做") or s.startswith("未开始")):
                 continue
@@ -73,7 +82,7 @@ def pending_rows(key, rows, claimed):
         if start_gate_blocked(r.get("dep", "") + s + r["title"], started):
             continue
         deps = dep_ids(r["dep"] + " " + s, rows)
-        if not all(dep_done(t, rows)[0] for t in deps):
+        if not all(dep_done(t, rows)[0] or (t in rows and done_for(rows[t], rid)) for t in deps):
             continue
         # 数字式依赖（英语 WBS 的「3.3」「23.2」）：只看同一 WBS 文件中二级功能编号相同的行
         if idx is None:
