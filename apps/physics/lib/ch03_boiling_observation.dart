@@ -1,0 +1,137 @@
+// 第三章第 3 节「汽化和液化」观测关的纯逻辑（PH-304，原创）。
+//
+// 玩法：先预测水沸腾时的温度变化，再逐分钟对照曲线。答案由数据 points 推出，不写死。
+// 仅界面模拟，不给出真实加热操作（未成年人保护）。
+
+import 'dart:convert';
+
+/// 对「沸腾时温度」的预测。
+enum BoilingPrediction { rising, constant, falling }
+
+extension BoilingPredictionLabel on BoilingPrediction {
+  String get label => switch (this) {
+    BoilingPrediction.rising => '继续升高',
+    BoilingPrediction.constant => '保持不变',
+    BoilingPrediction.falling => '开始下降',
+  };
+}
+
+/// 一道选择小题（来自数据文件）。
+class BoilingQuestion {
+  const BoilingQuestion({
+    required this.id,
+    required this.prompt,
+    required this.options,
+    required this.correctIndex,
+  });
+
+  final String id;
+  final String prompt;
+  final List<String> options;
+  final int correctIndex;
+
+  bool judge(int index) => index == correctIndex;
+}
+
+/// 曲线上的一个点：分钟与温度（℃）。
+typedef BoilingPoint = ({int minute, double temp});
+
+class BoilingObservation {
+  BoilingObservation({
+    required this.prompt,
+    required this.points,
+    required this.bubbleBefore,
+    required this.bubbleBoiling,
+    required this.pressureHint,
+    required this.questions,
+  }) {
+    if (points.length < 3) {
+      throw const FormatException('曲线至少需要 3 个点');
+    }
+  }
+
+  factory BoilingObservation.parse(String source) {
+    final m = jsonDecode(source) as Map<String, dynamic>;
+    final bubble = m['bubbleStage'] as Map<String, dynamic>;
+    return BoilingObservation(
+      prompt: m['prompt'] as String,
+      points: [
+        for (final p in m['points'] as List<dynamic>)
+          (
+            minute: (p as List<dynamic>)[0] as int,
+            temp: (p[1] as num).toDouble(),
+          ),
+      ],
+      bubbleBefore: bubble['before'] as String,
+      bubbleBoiling: bubble['boiling'] as String,
+      pressureHint: m['pressureHint'] as String,
+      questions: [
+        for (final q in m['questions'] as List<dynamic>)
+          BoilingQuestion(
+            id: (q as Map<String, dynamic>)['id'] as String,
+            prompt: q['prompt'] as String,
+            options: List<String>.from(q['options'] as List<dynamic>),
+            correctIndex: q['correctIndex'] as int,
+          ),
+      ],
+    );
+  }
+
+  final String prompt;
+  final List<BoilingPoint> points;
+  final String bubbleBefore;
+  final String bubbleBoiling;
+  final String pressureHint;
+  final List<BoilingQuestion> questions;
+
+  /// 末段平台起点下标（温度与最后一点相等的连续段）；无平台返回 null。
+  int? get plateauStart {
+    final last = points.last.temp;
+    var i = points.length - 1;
+    while (i > 0 && points[i - 1].temp == last) {
+      i--;
+    }
+    return i == points.length - 1 ? null : i;
+  }
+
+  /// 沸腾时温度趋势：由数据推出（有平台为保持不变，否则看末段升降）。
+  BoilingPrediction get trend {
+    if (plateauStart != null) return BoilingPrediction.constant;
+    final d = points.last.temp - points[points.length - 2].temp;
+    return d > 0 ? BoilingPrediction.rising : BoilingPrediction.falling;
+  }
+
+  /// 沸点：平台温度；无平台为 null。
+  double? get boilingPoint => plateauStart == null ? null : points.last.temp;
+
+  bool isPredictionCorrect(BoilingPrediction p) => p == trend;
+
+  /// 沸点判读题：选项与正确项下标，正确项由数据推出。
+  ({List<String> options, int correctIndex}) boilingPointQuestion() {
+    final bp = boilingPoint;
+    if (bp == null) throw StateError('曲线没有平台，无法出沸点题');
+    final values = <double>[bp, bp - 8, bp - 16, bp + 8];
+    return (
+      options: [for (final v in values) '${v.round()} ℃'],
+      correctIndex: 0,
+    );
+  }
+
+  /// 已画出的点（第 0 分钟到第 [revealed] 分钟）。
+  List<BoilingPoint> revealedPoints(int revealed) {
+    if (revealed < 0 || revealed >= points.length) {
+      throw RangeError.range(revealed, 0, points.length - 1, 'revealed');
+    }
+    return points.sublist(0, revealed + 1);
+  }
+
+  /// 该分钟是否已沸腾（进入平台）。
+  bool isBoilingAt(int minute) {
+    final s = plateauStart;
+    return s != null && minute >= s;
+  }
+
+  String conclusion(BoilingPrediction p) => isPredictionCorrect(p)
+      ? '预测正确。水沸腾时需要持续吸热，温度保持不变。'
+      : '预测与观测不一致。看曲线：沸腾后温度不再变化，温度不变。';
+}
