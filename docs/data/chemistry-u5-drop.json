@@ -1,0 +1,46 @@
+{
+  "unit": "chemistry.g9.v1.u05",
+  "game": "drop",
+  "knowledgePointId": "chemistry.g9.v1.u05.k005",
+  "level": 1,
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u5-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "questions": [
+    {
+      "id": "u5drop-q1",
+      "prompt": "2H₂ + O₂ 点燃 2H₂O",
+      "answer": "balanced",
+      "explanation": "两边氢、氧原子数目都相等，已配平。"
+    },
+    {
+      "id": "u5drop-q2",
+      "prompt": "H₂ + O₂ 点燃 H₂O",
+      "answer": "unbalanced",
+      "explanation": "右边氧原子少一个，没有配平。"
+    },
+    {
+      "id": "u5drop-q3",
+      "prompt": "2H₂O₂ 二氧化锰 2H₂O + O₂↑",
+      "answer": "balanced",
+      "explanation": "两边氢、氧原子数目相等，已配平。"
+    },
+    {
+      "id": "u5drop-q4",
+      "prompt": "Mg + O₂ 点燃 MgO",
+      "answer": "unbalanced",
+      "explanation": "两边氧原子数目不等，应配成 2Mg + O₂ → 2MgO。"
+    },
+    {
+      "id": "u5drop-q5",
+      "prompt": "CaCO₃ 高温 CaO + CO₂↑",
+      "answer": "balanced",
+      "explanation": "钙、碳、氧原子数目两边都相等。"
+    },
+    {
+      "id": "u5drop-q6",
+      "prompt": "KClO₃ 加热 KCl + O₂↑",
+      "answer": "unbalanced",
+      "explanation": "氧原子数目不等，应配成 2KClO₃ → 2KCl + 3O₂。"
+    }
+  ]
+}

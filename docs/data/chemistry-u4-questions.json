@@ -1,0 +1,257 @@
+{
+  "unit": "chemistry.g9.v1.u04",
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u4-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "safetyTip": "安全提示：点燃氢气前必须检验纯度；电解水、蒸馏等实验须在老师指导下进行。",
+  "sets": [
+    {
+      "set": "U4A",
+      "questions": [
+        {
+          "id": "u4a-q1",
+          "knowledgePointId": "chemistry.g9.v1.u04.k001",
+          "level": 1,
+          "prompt": "地球上的水很多，但人类容易利用的水为什么仍然紧张？",
+          "options": [
+            "可直接利用的淡水只占很少一部分",
+            "水会不断变成别的元素",
+            "水都在高空中"
+          ],
+          "answerIndex": 0,
+          "explanation": "海水占绝大部分，淡水中还有不少是冰川等难以利用的形式。"
+        },
+        {
+          "id": "u4a-q2",
+          "knowledgePointId": "chemistry.g9.v1.u04.k001",
+          "level": 1,
+          "prompt": "下面哪种做法有利于保护水资源？",
+          "options": [
+            "把工业废水直接排入河中",
+            "推广节水器具和节水灌溉",
+            "大量抽取地下水不加限制"
+          ],
+          "answerIndex": 1,
+          "explanation": "保护水资源既要节约用水，又要防治水体污染。"
+        },
+        {
+          "id": "u4a-q3",
+          "knowledgePointId": "chemistry.g9.v1.u04.k002",
+          "level": 1,
+          "prompt": "自来水厂净水时，加入絮凝剂的目的是？",
+          "options": [
+            "杀死所有分子",
+            "把水变成纯水",
+            "让细小悬浮物聚集沉降"
+          ],
+          "answerIndex": 2,
+          "explanation": "絮凝剂使悬浮的小颗粒聚成大块，便于沉淀。"
+        },
+        {
+          "id": "u4a-q4",
+          "knowledgePointId": "chemistry.g9.v1.u04.k002",
+          "level": 1,
+          "prompt": "活性炭在净水中主要起什么作用？",
+          "options": [
+            "吸附色素和异味",
+            "让硬水变软水",
+            "把水分解成氢和氧"
+          ],
+          "answerIndex": 0,
+          "explanation": "活性炭疏松多孔，具有吸附性。"
+        },
+        {
+          "id": "u4a-q5",
+          "knowledgePointId": "chemistry.g9.v1.u04.k003",
+          "level": 1,
+          "prompt": "过滤操作中，漏斗里液面应该？",
+          "options": [
+            "高于滤纸边缘",
+            "低于滤纸边缘",
+            "与烧杯口齐平"
+          ],
+          "answerIndex": 1,
+          "explanation": "液面高于滤纸边缘，液体会从滤纸外流下，达不到过滤效果。"
+        },
+        {
+          "id": "u4a-q6",
+          "knowledgePointId": "chemistry.g9.v1.u04.k003",
+          "level": 1,
+          "prompt": "过滤能除去水中的哪类杂质？",
+          "options": [
+            "溶于水的盐",
+            "所有的气味",
+            "不溶于水的固体"
+          ],
+          "answerIndex": 2,
+          "explanation": "过滤只能分离液体和不溶性固体，除不掉溶解的物质。"
+        }
+      ]
+    },
+    {
+      "set": "U4B",
+      "questions": [
+        {
+          "id": "u4b-q1",
+          "knowledgePointId": "chemistry.g9.v1.u04.k004",
+          "level": 1,
+          "prompt": "含较多可溶性钙、镁化合物的水叫？",
+          "options": [
+            "硬水",
+            "软水",
+            "蒸馏水"
+          ],
+          "answerIndex": 0,
+          "explanation": "硬水加热时容易产生水垢。"
+        },
+        {
+          "id": "u4b-q2",
+          "knowledgePointId": "chemistry.g9.v1.u04.k004",
+          "level": 1,
+          "prompt": "下列净水方法中，得到水的纯度最高的是？",
+          "options": [
+            "沉降",
+            "蒸馏",
+            "过滤"
+          ],
+          "answerIndex": 1,
+          "explanation": "蒸馏能得到纯度较高的水。"
+        },
+        {
+          "id": "u4b-q3",
+          "knowledgePointId": "chemistry.g9.v1.u04.k004",
+          "level": 1,
+          "prompt": "蒸馏时在烧瓶里加碎瓷片，目的是？",
+          "options": [
+            "增加水的硬度",
+            "吸附杂质",
+            "防止暴沸"
+          ],
+          "answerIndex": 2,
+          "explanation": "碎瓷片可以防止液体暴沸。"
+        },
+        {
+          "id": "u4b-q4",
+          "knowledgePointId": "chemistry.g9.v1.u04.k005",
+          "level": 1,
+          "prompt": "电解水时，水通电后生成了什么？",
+          "options": [
+            "氢气和氧气",
+            "氢气和氮气",
+            "氧气和二氧化碳"
+          ],
+          "answerIndex": 0,
+          "explanation": "水分解生成氢气和氧气，说明水由氢、氧两种元素组成。"
+        },
+        {
+          "id": "u4b-q5",
+          "knowledgePointId": "chemistry.g9.v1.u04.k005",
+          "level": 1,
+          "prompt": "电解水的实验说明水是由什么组成的？",
+          "options": [
+            "氢分子和氧分子",
+            "氢元素和氧元素",
+            "氢气和氧气两种物质混合"
+          ],
+          "answerIndex": 1,
+          "explanation": "水由氢元素和氧元素组成，而不是含有氢气和氧气。"
+        },
+        {
+          "id": "u4b-q6",
+          "knowledgePointId": "chemistry.g9.v1.u04.k005",
+          "level": 1,
+          "prompt": "点燃氢气前必须先做什么？",
+          "options": [
+            "检验纯度",
+            "加入大量水",
+            "盖紧瓶塞"
+          ],
+          "answerIndex": 0,
+          "explanation": "不纯的氢气点燃可能爆炸。"
+        }
+      ]
+    },
+    {
+      "set": "U4C",
+      "questions": [
+        {
+          "id": "u4c-q1",
+          "knowledgePointId": "chemistry.g9.v1.u04.k006",
+          "level": 1,
+          "prompt": "只由一种元素组成的纯净物叫？",
+          "options": [
+            "化合物",
+            "单质",
+            "混合物"
+          ],
+          "answerIndex": 1,
+          "explanation": "单质只含一种元素；化合物含两种或以上元素。"
+        },
+        {
+          "id": "u4c-q2",
+          "knowledgePointId": "chemistry.g9.v1.u04.k006",
+          "level": 1,
+          "prompt": "二氧化碳属于下面哪一类？",
+          "options": [
+            "化合物",
+            "单质",
+            "混合物"
+          ],
+          "answerIndex": 0,
+          "explanation": "二氧化碳是由碳、氧两种元素组成的纯净物，是化合物。"
+        },
+        {
+          "id": "u4c-q3",
+          "knowledgePointId": "chemistry.g9.v1.u04.k007",
+          "level": 1,
+          "prompt": "化学式 H₂O 中右下角的 2 表示？",
+          "options": [
+            "水中有 2 个氧原子",
+            "有 2 个水分子",
+            "一个水分子中有 2 个氢原子"
+          ],
+          "answerIndex": 2,
+          "explanation": "右下角数字表示一个分子中该原子的个数。"
+        },
+        {
+          "id": "u4c-q4",
+          "knowledgePointId": "chemistry.g9.v1.u04.k007",
+          "level": 1,
+          "prompt": "NaCl 一般读作？",
+          "options": [
+            "氯化钠",
+            "钠化氯",
+            "一氯一钠"
+          ],
+          "answerIndex": 0,
+          "explanation": "一般从右向左读作“某化某”。"
+        },
+        {
+          "id": "u4c-q5",
+          "knowledgePointId": "chemistry.g9.v1.u04.k008",
+          "level": 1,
+          "prompt": "单质中元素的化合价是多少？",
+          "options": [
+            "+1",
+            "0",
+            "−1"
+          ],
+          "answerIndex": 1,
+          "explanation": "单质中元素的化合价为 0。"
+        },
+        {
+          "id": "u4c-q6",
+          "knowledgePointId": "chemistry.g9.v1.u04.k008",
+          "level": 1,
+          "prompt": "化合物中，正价总数与负价总数的代数和应等于？",
+          "options": [
+            "0",
+            "1",
+            "正价总数"
+          ],
+          "answerIndex": 0,
+          "explanation": "化合物对外不显电性，所以代数和为 0。"
+        }
+      ]
+    }
+  ]
+}
