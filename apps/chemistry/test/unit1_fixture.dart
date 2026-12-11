@@ -14,6 +14,13 @@ Unit1QuestionSet loadUnit1Fixture() {
   return parseUnit1Questions(File(unit1QuestionsAssetPath).readAsStringSync());
 }
 
+/// 测试用：从数据文件读取 E2 题组（C2-02，题目不在 Dart 中）。
+List<Question> loadE2Fixture() {
+  final raw = File('assets/data/chemistry_unit2_questions.json')
+      .readAsStringSync();
+  return parseUnitQuestions(raw).of('U2-E2');
+}
+
 /// 测试用：从数据文件读取下落选择 1★ 题目。
 List<Question> loadU1DropFixture() {
   return parseU1DropQuestions(File(u1DropAssetPath).readAsStringSync());
