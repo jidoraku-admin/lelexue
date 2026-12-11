@@ -405,7 +405,8 @@ jobs:
               if [ "${BAD:-0}" -gt 0 ]; then LIST="$LIST #$n"; continue; fi
             fi
             # 当前 head 已有「需修改/需修复/不通过」审核结论的本科 PR 也走快速通道（S-44-03）
-            if gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments?per_page=100" --jq '.[].body' \
+            # 每条评论压成一行再匹配：结论里 sha 与「不通过」常在不同行，按行 grep 会漏判（#1858、#1844 因此挂了 10 小时）
+            if gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments?per_page=100" --jq '.[].body | gsub("[\r\n]+"; " ")' \
                  | grep -F "$H7" | grep -qE '需修改|需修复|不通过'; then LIST="$LIST #$n"; fi
           done
           echo "与 main 冲突的本科 PR：${LIST:-无}"
