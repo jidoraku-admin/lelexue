@@ -48,3 +48,4 @@
 - [0072 引擎 PoC 暂不做 iOS 构建与帧率测试，全部交付后由真人统一测（2026-12-10）](0072-poc-skip-ios-framerate-2026-12-10.md)
 - [0073 审核通过且 head 未变时自动合并（2026-12-11）](0073-auto-merge-on-review-pass-2026-12-11.md)
 - [0074 在途 PR 不整科停等；审核行审核槽按余量自动伸缩（2026-12-11）](0074-loop-throughput-review-slots-2026-12-11.md)
+- [0075 推广材料退到市场推广阶段；各科后续、未排期行全部排期（2026-12-11）](0075-followup-rows-scheduled-promotion-deferred-2026-12-11.md)
