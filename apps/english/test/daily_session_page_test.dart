@@ -59,4 +59,29 @@ void main() {
     expect(find.byKey(const ValueKey('session-done')), findsOneWidget);
     expect(find.byKey(const ValueKey('session-replay-story')), findsNothing);
   });
+
+  testWidgets('连续学习满 20 分钟出现休息提示，可关闭，再满 20 分钟再次提示', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: DailySessionPage(
+          unitCode: 'U1',
+          plan: SessionPlan(hasStory: false, hasLearn: true, hasReview: false),
+          gather: _gather,
+          restTick: Duration(seconds: 1),
+          restTickCredit: Duration(minutes: 10),
+        ),
+      ),
+    );
+    const banner = ValueKey('session-rest-banner');
+    expect(find.byKey(banner), findsNothing);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byKey(banner), findsNothing);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byKey(banner), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('session-rest-dismiss')));
+    await tester.pump();
+    expect(find.byKey(banner), findsNothing);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byKey(banner), findsOneWidget);
+  });
 }

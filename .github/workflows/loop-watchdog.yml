@@ -21,8 +21,9 @@ concurrency:
 
 jobs:
   watchdog:
-    # 自托管运行器开关：仓库变量 SELF_HOSTED_ENABLED="true" 时用 Lisa 自托管（fork PR 一律托管）；改为 false 即退回托管
-    runs-on: ${{ (vars.SELF_HOSTED_ENABLED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","lelexue"]') || 'ubuntu-latest' }}
+    # 按作业分流到 Lisa 自托管运行器：仓库变量 SELF_HOSTED_JOBS 为逗号分隔、无空格的清单（本作业的名字是 watchdog），
+    # 命中的作业用 [self-hosted, lelexue]，其余照旧托管；清空变量即全部退回托管。fork 的 PR 一律托管。
+    runs-on: ${{ (contains(format(',{0},', vars.SELF_HOSTED_JOBS), ',watchdog,') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","lelexue"]') || 'ubuntu-latest' }}
     timeout-minutes: 10
     env:
       # 只读查询用 LOOP_GH_TOKEN（独立额度）；派发用 GITHUB_TOKEN
