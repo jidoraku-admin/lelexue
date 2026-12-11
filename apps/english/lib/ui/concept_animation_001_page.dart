@@ -24,12 +24,19 @@ class ConceptAnimation001Page extends StatelessWidget {
 
   static String artPath(String shot) => '$_base/${_shotArt[shot]}';
 
+  /// 有配音的镜头（与 english-u1-concept-anim-001-voice.json 一致，其余镜无配音）；
+  /// 音频由 0068 工作流入库，缺文件时播放器捕获异常，只显示字幕。
+  static const voicedShots = {'c1-2', 'c1-3', 'c1-4', 'c1-5', 'c1-6'};
+
+  static String? voicePath(String shot) =>
+      voicedShots.contains(shot) ? 'voice/concept/001/$shot.mp3' : null;
+
   @override
   Widget build(BuildContext context) => StoryPlayerPage(
     title: '问候时段',
     playerName: playerName,
     segments: const [concept001Segment],
     artPathOf: artPath,
-    voiceOf: (_) => null,
+    voiceOf: voicePath,
   );
 }

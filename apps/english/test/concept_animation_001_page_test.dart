@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -16,6 +17,25 @@ void main() {
       );
     }
     expect(validateConcept001(concept001Segment), isEmpty);
+  });
+
+  test('配音路径与 manifest 的文件名一致，无配音镜返回空', () {
+    final lines =
+        (jsonDecode(
+              File(
+                '../../docs/data/english-u1-concept-anim-001-voice.json',
+              ).readAsStringSync(),
+            )
+            as Map)['lines']
+        as List;
+    for (final l in lines) {
+      expect(
+        ConceptAnimation001Page.voicePath(l['shot'] as String),
+        'voice/concept/001/${l['file']}',
+      );
+    }
+    expect(lines.length, ConceptAnimation001Page.voicedShots.length);
+    expect(ConceptAnimation001Page.voicePath('c1-1'), isNull);
   });
 
   testWidgets('问候时段页：显示字幕，可跳过', (tester) async {
