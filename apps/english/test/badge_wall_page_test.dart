@@ -19,4 +19,29 @@ void main() {
     expect(find.byType(CoinCounter), findsOneWidget);
     expect(find.text('一次通过 Boss'), findsOneWidget);
   });
+
+  test('新徽章提示文案', () {
+    expect(newBadgeMessage({}), isNull);
+    expect(newBadgeMessage({badgeStreak3Days}), '获得新徽章：连续三天');
+  });
+
+  testWidgets('新授予徽章显示 RewardToast 并到时移除', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: BadgeWallPage(
+        owned: {badgeStreak3Days},
+        newlyGranted: {badgeStreak3Days},
+      ),
+    ));
+    expect(find.byType(RewardToast), findsOneWidget);
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+    expect(find.byType(RewardToast), findsNothing);
+  });
+
+  testWidgets('没有新徽章时不显示 RewardToast', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: BadgeWallPage(owned: {badgeStreak3Days}),
+    ));
+    expect(find.byType(RewardToast), findsNothing);
+  });
 }
