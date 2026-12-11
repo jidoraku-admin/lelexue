@@ -6,6 +6,7 @@ import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
 import '../data/unit_index.dart';
 import '../domain/analytics.dart';
+import 'english_session.dart';
 import 'unit_map_page.dart';
 
 /// 首页：列出所有单元。单元来自索引，新增单元不需要改这里。
@@ -42,7 +43,17 @@ class _UnitListPageState extends State<UnitListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('乐乐学 · 英语（人教版三年级上）')),
+      appBar: AppBar(
+        title: const Text('乐乐学 · 英语（人教版三年级上）'),
+        actions: [
+          // 页面读取 hub 传入的身份（WBS 17.6）：只显示是否已登录，不展示 UserId。
+          if (EnglishSession.identityOf(context).userId != null)
+            const Padding(
+              padding: EdgeInsets.only(right: 12),
+              child: Icon(Icons.verified_user, semanticLabel: '已登录'),
+            ),
+        ],
+      ),
       body: FutureBuilder<List<UnitIndexEntry>>(
         future: _units,
         builder: (context, snapshot) {

@@ -5,6 +5,7 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:lelexue_english/domain/student_identity.dart';
 import 'package:lelexue_english/ui/english_session.dart';
+import 'package:lelexue_english/ui/unit_list_page.dart';
 
 void main() {
   testWidgets('返回键调用 onExit，且不直接弹出路由', (tester) async {
@@ -50,6 +51,23 @@ void main() {
     );
     final ctx = tester.element(find.byType(EnglishSession));
     expect(EnglishSession.identityOf(ctx).userId, 'stu-001');
+  });
+
+  testWidgets('单元列表页读取 hub 身份：有则显示已登录标记，无则不显示', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: buildSubjectEntry(
+          userId: UserId('stu-001'),
+          subject: SubjectCode.english,
+          onExit: () {},
+        ),
+      ),
+    );
+    expect(find.bySemanticsLabel('已登录'), findsOneWidget);
+    expect(find.text('stu-001'), findsNothing);
+
+    await tester.pumpWidget(const MaterialApp(home: UnitListPage()));
+    expect(find.bySemanticsLabel('已登录'), findsNothing);
   });
 
   testWidgets('没有会话时返回无身份，不伪造', (tester) async {
