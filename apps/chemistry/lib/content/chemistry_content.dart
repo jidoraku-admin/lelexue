@@ -11,63 +11,6 @@ import 'question.dart';
 /// E2 每一步都显示的安全提示（设计稿第 3 节安全红线）。
 const String e2SafetyNotice = '注意滴加速度，防止冲出';
 
-final List<Question> e3Questions = [
-  Question(
-    id: 'e3-q1',
-    knowledgePointId: 'chemistry.g9.v1.u02.k003',
-    level: 1,
-    prompt: '预测：把带火星的木条伸入一瓶无色气体，木条复燃。该气体最可能是？',
-    options: ['氧气', '氮气', '二氧化碳'],
-    answerIndex: 0,
-    explanation: '能使带火星的木条复燃的气体是氧气。',
-  ),
-  Question(
-    id: 'e3-q2',
-    knowledgePointId: 'chemistry.g9.v1.u02.k003',
-    level: 1,
-    prompt: '预测：把燃着的木条伸入一瓶氮气中，木条的现象是？',
-    options: ['木条熄灭', '木条燃烧更旺', '木条没有变化'],
-    answerIndex: 0,
-    explanation: '氮气不燃烧也不支持燃烧，燃着的木条会熄灭。',
-  ),
-  Question(
-    id: 'e3-q3',
-    knowledgePointId: 'chemistry.g9.v1.u02.k003',
-    level: 1,
-    prompt: '预测：把燃着的木条伸入一瓶空气中，木条的现象是？',
-    options: ['燃烧更旺', '木条继续燃烧但不如在氧气中剧烈', '立刻变成蓝色火焰'],
-    answerIndex: 1,
-    explanation: '空气中氧气含量约21%，木条能继续燃烧，但不如在纯氧中剧烈。',
-  ),
-  Question(
-    id: 'e3-q4',
-    knowledgePointId: 'chemistry.g9.v1.u02.k003',
-    level: 1,
-    prompt: '预测：把燃着的木条伸入一瓶二氧化碳中，木条的现象是？',
-    options: ['木条熄灭', '木条燃烧更旺', '木条发出蓝色火焰'],
-    answerIndex: 0,
-    explanation: '二氧化碳不燃烧也不支持燃烧，燃着的木条会熄灭。',
-  ),
-  Question(
-    id: 'e3-q5',
-    knowledgePointId: 'chemistry.g9.v1.u02.k003',
-    level: 1,
-    prompt: '检验一瓶无色气体是否为氧气，最合适的操作是？',
-    options: ['将带火星的木条伸入瓶中，观察是否复燃', '闻气味', '观察气体颜色'],
-    answerIndex: 0,
-    explanation: '氧气能使带火星的木条复燃，这是检验氧气的常用方法；氧气没有气味，也没有颜色，不能靠闻或看来判断。',
-  ),
-  Question(
-    id: 'e3-q6',
-    knowledgePointId: 'chemistry.g9.v1.u02.k003',
-    level: 1,
-    prompt: '预测：向一瓶无色气体中伸入带火星的木条，木条没有复燃。这说明什么？',
-    options: ['该气体不是氧气，或氧气含量很少', '该气体一定是氧气', '木条已经损坏，与气体无关'],
-    answerIndex: 0,
-    explanation: '木条不复燃，说明气体中氧气很少或不是氧气；这一步不能确定它是哪种气体。',
-  ),
-];
-
 /// E4 每一步都显示的安全提示（设计稿第 3 节：铁丝燃烧时瓶底放少量水或细沙；不直视强光）。
 const String e4SafetyNotice = '铁丝燃烧时瓶底放少量水或细沙，不直视强光';
 
