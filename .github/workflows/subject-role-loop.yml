@@ -5,6 +5,7 @@ name: 科目事件循环
 #   守门的 resume_later 与自派发都带 slot；空转计数按槽（loop-idle-slot-N）。
 # 两种模式：
 #   work   ：PR 合并 → 唤起该科对话，推进一步，开新 PR。
+#   review_rows：审核行独立审核槽（决定 0071、S-44-03）：工作模式派发依赖已完成的审核行，每行一个独立运行，本科审核泳道按行留言结论并回写状态列；开发槽不再接收审核派发。
 #   review ：PR 打开或更新 → 自动审核助手在 PR 下留言结论；通过后由合并步骤按决定 0073 自动合并。
 # 总开关：仓库变量 SHARED_LOOP_ENABLED = "true"，且仓库 Secrets 中有 ANTHROPIC_API_KEY。
 # 科目开关：subjects.json 中该科 enabled = true。
@@ -25,6 +26,16 @@ on:
         type: string
       slot:
         description: 并行槽（1 或 2）；留空则两槽都跑
+        required: false
+        type: string
+        default: ""
+      mode:
+        description: 运行模式：work（默认）或 review_rows（审核行独立审核槽，决定 0071、S-44-03）
+        required: false
+        type: string
+        default: work
+      row:
+        description: review_rows 模式下要审核的 WBS 行号，如 C-RV-21
         required: false
         type: string
         default: ""
@@ -53,6 +64,7 @@ jobs:
       ref: ${{ steps.pick.outputs.ref }}
       slots: ${{ steps.pick.outputs.slots }}
       track: ${{ steps.pick.outputs.track }}
+      row: ${{ steps.pick.outputs.row }}
     steps:
       - name: 检出 main（读取登记表）
         uses: actions/checkout@v4
@@ -68,6 +80,8 @@ jobs:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
           INPUT_SUBJECT: ${{ inputs.subject }}
           INPUT_SLOT: ${{ inputs.slot }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_ROW: ${{ inputs.row }}
           LABEL_NAME: ${{ github.event.label.name }}
           ISSUE_NUM: ${{ github.event.issue.number }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -76,6 +90,8 @@ jobs:
           REG=docs/automation/subjects.json
           if [ "$EVENT" = "workflow_dispatch" ]; then
             KEY="$INPUT_SUBJECT"; MODE=work; REF=main
+            # 审核行独立审核槽：必须带行号，否则按工作模式处理
+            if [ "${INPUT_MODE:-work}" = "review_rows" ] && [ -n "${INPUT_ROW:-}" ]; then MODE=review_rows; fi
           elif [ "$EVENT" = "issues" ]; then
             # 启动：科目 issue 被加上 lanes-approved 标签，即开工
             # 启动：lanes-approved 加上即开工；needs-decision 移除后（且仍有 lanes-approved）也重新开工
@@ -107,6 +123,7 @@ jobs:
             echo "issue=$(echo "$ROW" | jq -r .issue)"
             echo "ref=$REF"
             echo "track=$(echo "$ROW" | jq -r '.track // "dev"')"
+            echo "row=${INPUT_ROW:-}"
             # 并行槽：工作模式默认两槽；自派发与守门续跑只跑本槽（INPUT_SLOT）；审核与其他模式只跑一槽
             PAR=$(echo "$ROW" | jq -r '.parallel // false')
             if [ "$MODE" = "work" ] && [ -n "${INPUT_SLOT:-}" ]; then echo 'slots=["'"$INPUT_SLOT"'"]'
@@ -144,7 +161,7 @@ jobs:
       matrix:
         slot: ${{ fromJSON(needs.resolve.outputs.slots) }}
     concurrency:
-      group: ${{ needs.resolve.outputs.mode == 'review' && format('subject-review-{0}', github.event.pull_request.number || github.run_id) || format('subject-loop-{0}-{1}', needs.resolve.outputs.subject, matrix.slot) }}
+      group: ${{ needs.resolve.outputs.mode == 'review_rows' && format('subject-reviewrow-{0}-{1}', needs.resolve.outputs.subject, needs.resolve.outputs.row) || needs.resolve.outputs.mode == 'review' && format('subject-review-{0}', github.event.pull_request.number || github.run_id) || format('subject-loop-{0}-{1}', needs.resolve.outputs.subject, matrix.slot) }}
       cancel-in-progress: false
     steps:
       - name: 检出
@@ -282,7 +299,11 @@ jobs:
           for n in $(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq ".[] | select(.head.ref | startswith(\"$PREFIX\")) | .number"); do
             st=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n" --jq '.mergeable_state')
             # 冲突（dirty）或 Flutter 检查失败（unstable）均走快速通道
-            if [ "$st" = "dirty" ] || [ "$st" = "unstable" ]; then LIST="$LIST #$n"; fi
+            if [ "$st" = "dirty" ] || [ "$st" = "unstable" ]; then LIST="$LIST #$n"; continue; fi
+            # 当前 head 已有「需修改/需修复/不通过」审核结论的本科 PR 也走快速通道（S-44-03）
+            H7=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n" --jq '.head.sha[0:7]')
+            if gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments?per_page=100" --jq '.[].body' \
+                 | grep -F "$H7" | grep -qE '需修改|需修复|不通过'; then LIST="$LIST #$n"; fi
           done
           COUNT=$(printf '%s' "$LIST" | wc -w | tr -d ' ')
           echo "与 main 冲突的本科 PR：${LIST:-无}"
@@ -302,6 +323,15 @@ jobs:
           LIST=$(jq -r '[.[].id] | join(" ")' rev.json)
           echo "待审核/验收行：${LIST:-无}"
           { echo "count=$COUNT"; echo "list=$LIST"; } >> "$GITHUB_OUTPUT"
+          # 决定 0071、S-44-03：审核行不再交给开发槽（开发槽会拒做），改为每行派发一个独立审核槽运行（review_rows 模式）。
+          # 仅槽 1 派发，避免两槽重复；每轮最多 6 行；同行并发组串行，审核槽自行幂等（已有结论则退出）。
+          if [ "${{ matrix.slot }}" = "1" ]; then
+            for ROW in $(jq -r '.[0:6][].id' rev.json); do
+              gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/dispatches" \
+                -f ref=main -f "inputs[subject]=$KEY" -f "inputs[mode]=review_rows" -f "inputs[row]=$ROW" > /dev/null \
+                && echo "已派发审核槽：$ROW" || echo "派发审核槽失败：$ROW"
+            done
+          fi
 
       - name: 派发：待审 PR 队列（决定 0070，S-44-01）
         id: prq
@@ -323,7 +353,7 @@ jobs:
 
       - name: 工作模式：唤起科目对话推进一步
         id: work
-        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.revdisp.outputs.count != '0' || steps.prq.outputs.count != '0')
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -336,7 +366,6 @@ jobs:
             你是乐乐学项目的「${{ needs.resolve.outputs.label }}对话」，负责 #${{ needs.resolve.outputs.issue }}。
             签名格式为【工作类型｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】，工作类型按 CLAUDE.md（设计、开发、运营、能力）。
             这是无人值守运行，不要提问；大事由你决定并记录。
-            ${{ steps.revdisp.outputs.count != '0' && format('【审核/验收派发｜决定 0063】以下审核、验收或定稿行依赖已全部完成，由审核泳道执行：{0}。逐行按 WBS 行的描述核对（审核给结论；验收按功能核对，决定 0053）；标注「未定稿」的行由审核泳道完成设计定稿，写入对应 docs 设计文件并开 PR。结论写到对应 issue 或 PR，并把该行「状态」列回写为「已完成」（如有 PR 则「已完成（PR #N）」）；如需文档改动，以 jidoraku-admin 身份开 PR（分支 feat/{1}-<行号>）。不改负责人、泳道与审核口径。法务与待确认事项不在本派发范围内。', steps.revdisp.outputs.list, needs.resolve.outputs.subject) || '' }}
             ${{ steps.prq.outputs.count != '0' && format('【待审 PR 队列｜决定 0070】本科开放且当前 head sha 尚无审核结论的 PR：{0}。各 PR 互不依赖，由本科审核泳道并行审核：逐个核对改动在负责范围内、analyze/test 输出与 head sha 对应、WBS 状态已回写；在 PR 下留含 head sha 前 7 位与「审核通过」或「需修改」的结论评论（不合并，合并按 0032 流程）。不要求存在对应审核行。', steps.prq.outputs.list) || '' }}
             ${{ steps.dirty.outputs.count != '0' && format('【快速通道｜优先】本科有与 main 冲突（dirty）或 Flutter 检查失败（unstable）的 PR：{0}。本轮先解决，不领取新的开发行。对每个 PR：git fetch origin；git checkout 该 PR 的分支（不新开分支）；若 dirty 则 git merge origin/main 并解决冲突，冲突解决须保持该 PR 原有改动的意图；若 unstable 则按 PR 评论中的 Flutter 检查输出修复 analyze/test（例如 analyze 信息项，在本科目负责目录内修正或按 CI 口径配置 analysis_options）；只改本科目负责目录，以及该 PR 对应的 WBS 行「状态」列；提交并推送回原分支（禁止推送 main）；推送后在 #{1} 留一句结论（签名格式同上）。冲突无法安全解决（涉及他科文件或需要产品决定）时，给 #{1} 加 needs-decision 并附冲突文件列表后停止。', steps.dirty.outputs.list, needs.resolve.outputs.issue) || '' }}
             并行槽：你是本科目的第 ${{ matrix.slot }} 槽（同科目共 2 槽并行，各槽互不交叉）。
@@ -429,6 +458,26 @@ jobs:
           gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
             -f ref=main -f "inputs[subject]=$SUBJECT" -f "inputs[slot]=${{ matrix.slot }}"
           echo "本轮有推送但未开 PR，已派发下一轮。"
+
+      - name: 审核行模式：本科审核泳道按行审核（决定 0071，S-44-03）
+        id: rowreview
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review_rows'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.LOOP_GH_TOKEN }}
+          allowed_bots: 'claude,github-actions'
+          claude_args: --model ${{ env.MODEL }} --allowedTools "Bash(git:*),Bash(gh:*),Bash(jq:*),Bash(grep:*),Bash(sed:*),Bash(awk:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(find:*),Bash(date:*),Bash(python3:*),Bash(flutter:*),Bash(dart:*),Bash(mvn:*),Read,Edit,Write,Glob,Grep"
+          prompt: |
+            你是乐乐学项目的「${{ needs.resolve.outputs.label }}审核泳道」（不是开发槽；本槽专做审核行，不领取开发行），科目 issue 为 #${{ needs.resolve.outputs.issue }}。
+            签名格式为【审核｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】。这是无人值守运行，不要提问。
+            本槽负责的 WBS 审核行：${{ needs.resolve.outputs.row }}（依赖已全部完成）。依决定 0063、0071 执行：
+            1. 读取 CLAUDE.md（「WBS 审核行的含义」）、docs/ownership.md、docs/decisions/0063、0071、0053，以及 docs/planning/ 中该行所在 WBS 的这一行与它审核的开发行。
+            2. 幂等检查：若 #${{ needs.resolve.outputs.issue }} 已有针对该行且含当前 main 提交号或被审 head sha 的审核结论留言，或该行状态已是「已完成」，或已有开放 PR 回写该行，则直接退出，不重复留言。
+            3. 逐项核对：被审对象（已合并 PR 或产物文件）的 0018 证据、head sha、范围在负责目录内、设计定稿（标注「未定稿」的行由本槽完成定稿并写入 docs 设计文件）；验收行按功能核对（决定 0053）。法务与待确认事项不在本派发范围内。
+            4. 结论以 #${{ needs.resolve.outputs.issue }} 的留言发布，首行签名，写明被审对象（文件路径或已合并 PR 号）与 head sha 或 main 提交号。
+            5. 通过：新开分支 feat/${{ needs.resolve.outputs.subject }}-${{ needs.resolve.outputs.row }} 基于最新 main，只改该行 WBS「状态」列为「已完成（审核结论见 #${{ needs.resolve.outputs.issue }} 留言）」（有 PR 则「已完成（PR #N）」），用 gh api 开 PR；该 PR 按 0070 进入审核队列。不通过或需修改：状态保持「待审」，在留言列出修改项，由开发槽修复。
+            6. 不改负责人、泳道与审核口径；不直接推送 main；不创建定时任务或 agent。
 
       - name: 审核前同步 main（不 force-push，冲突时仅记录）
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
