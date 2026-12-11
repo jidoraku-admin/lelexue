@@ -18,7 +18,23 @@ final AnimationKey frontCountConceptKey = AnimationKey(
 final AnimationKey occlusionConceptKey = AnimationKey('math.concept.occlusion');
 final AnimationKey cubeFacesConceptKey = AnimationKey('math.concept.cubefaces');
 
-enum ConceptKind { viewpoint, topview, frontCount, occlusion, cubeFaces }
+final AnimationKey u02OrderConceptKey = AnimationKey(
+  'math.concept.u02_order_a',
+);
+final AnimationKey u02ParenConceptKey = AnimationKey(
+  'math.concept.u02_paren_b',
+);
+
+enum ConceptKind {
+  viewpoint,
+  topview,
+  frontCount,
+  occlusion,
+  cubeFaces,
+  // MA-32-b：第 2 单元概念动画（分镜见 apps/math/docs/ma-32-a-*）。
+  u02Order,
+  u02Paren,
+}
 
 const Duration conceptDuration = Duration(seconds: 12);
 const int conceptShots = 4;
@@ -52,6 +68,8 @@ const Map<ConceptKind, List<String>> conceptCaptions = {
     '把 6 个面摊开',
     '6 个面都是正方形，大小一样',
   ],
+  ConceptKind.u02Order: ['这道算式有两种运算', '乘除跑得快，先算它', '先把它算出来', '再算加减'],
+  ConceptKind.u02Paren: ['括号来了', '先算括号里面的', '顺序不同，结果可能不同', '先看括号，再动手'],
 };
 
 AnimationKey conceptKey(ConceptKind k) => switch (k) {
@@ -60,6 +78,8 @@ AnimationKey conceptKey(ConceptKind k) => switch (k) {
   ConceptKind.frontCount => frontCountConceptKey,
   ConceptKind.occlusion => occlusionConceptKey,
   ConceptKind.cubeFaces => cubeFacesConceptKey,
+  ConceptKind.u02Order => u02OrderConceptKey,
+  ConceptKind.u02Paren => u02ParenConceptKey,
 };
 
 const Color _teal = Color(0xFF46BEBE);
@@ -207,6 +227,10 @@ class ConceptPainter extends CustomPainter {
         _occlusion(canvas, c, s);
       case ConceptKind.cubeFaces:
         _cubeFaces(canvas, c, s);
+      case ConceptKind.u02Order:
+        _u02Order(canvas, c, s);
+      case ConceptKind.u02Paren:
+        _u02Paren(canvas, c, s);
     }
   }
 
@@ -456,6 +480,146 @@ class ConceptPainter extends CustomPainter {
       );
     }
     if (_shot == 4) _shishi(canvas, c + Offset(0, s * 1.4), k);
+  }
+
+  // MA-32-b：u02_order_a。方块串「□ + □□ × □」：先乘后加（抽象方块，不含具体题）。
+  void _u02Order(Canvas canvas, Offset c, double s) {
+    final k = _k;
+    final u = s * 0.5;
+    // 镜 1：算式三段依次淡入（间隔 ≥ 0.6s）；其后保持。
+    double a(int i) => _shot == 0 ? ((k - i * 0.25) * 4).clamp(0.0, 1.0) : 1.0;
+    final add = Offset(-u * 3.2, 0);
+    final mul = Offset(u * 1.6, 0);
+    // 镜 3：圈内两块平移合并为一个结果块。
+    final merge = _shot == 2
+        ? (k * 1.5).clamp(0.0, 1.0)
+        : (_shot > 2 ? 1.0 : 0.0);
+    canvas.drawRect(
+      Rect.fromCenter(center: c + add, width: u, height: u),
+      _fill(_mid, a(0)),
+    );
+    canvas.drawCircle(c + Offset(-u * 1.6, 0), u * 0.12, _fill(_lamp, a(1)));
+    final left = Offset.lerp(Offset(u * 0.6, 0), Offset(u * 1.1, 0), merge)!;
+    final right = Offset.lerp(Offset(u * 2.6, 0), Offset(u * 1.1, 0), merge)!;
+    final w = merge >= 1 ? u * 1.6 : u;
+    canvas.drawRect(
+      Rect.fromCenter(center: c + left, width: w, height: u),
+      _fill(_teal, a(2)),
+    );
+    if (merge < 1) {
+      canvas.drawRect(
+        Rect.fromCenter(center: c + right, width: u, height: u),
+        _fill(_teal, a(2)),
+      );
+    }
+    if (_shot >= 1) {
+      final frame = Paint()
+        ..color = _lamp.withValues(
+          alpha: _shot == 1 ? (k * 2).clamp(0.0, 1.0) : 1,
+        )
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 4;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: c + mul, width: u * 4.4, height: u * 1.8),
+          const Radius.circular(8),
+        ),
+        frame,
+      );
+    }
+    if (_shot == 3) {
+      canvas.drawLine(
+        c + add + Offset(u, 0),
+        c + mul - Offset(u * 2.3, 0),
+        Paint()
+          ..color = _lamp.withValues(alpha: (k * 2).clamp(0.0, 1.0))
+          ..strokeWidth = 4,
+      );
+      _shishi(canvas, c + Offset(-u * 1.6, u * 2), k);
+    }
+  }
+
+  // MA-32-b：u02_paren_b。同一串方块加括号；有 / 无括号两条路线，无闪烁。
+  void _u02Paren(Canvas canvas, Offset c, double s) {
+    final k = _k;
+    final u = s * 0.5;
+    final stroke = Paint()
+      ..color = _lamp
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5;
+    Rect cell(int i, Offset o) => Rect.fromCenter(
+      center: c + o + Offset((i - 1) * u * 1.4, 0),
+      width: u,
+      height: u,
+    );
+    if (_shot <= 1) {
+      for (var i = 0; i < 3; i++) {
+        canvas.drawRect(cell(i, Offset.zero), _fill(i == 0 ? _mid : _teal));
+      }
+      // 镜 1：括号自两侧滑入；镜 2：括号内淡入高亮。
+      final slide = _shot == 0 ? (k * 1.5).clamp(0.0, 1.0) : 1.0;
+      final half = u * 1.0 * (1.2 - 0.2 * slide) + u * 0.45;
+      final x0 = c.dx + u * 0.7 - half - u * 0.3;
+      final x1 = c.dx + u * 0.7 + half + u * 0.3;
+      canvas.drawRect(
+        Rect.fromLTRB(x0, c.dy - u, x0 + 6, c.dy + u),
+        _fill(_lamp, slide),
+      );
+      canvas.drawRect(
+        Rect.fromLTRB(x1 - 6, c.dy - u, x1, c.dy + u),
+        _fill(_lamp, slide),
+      );
+      if (_shot == 1) {
+        canvas.drawRect(
+          Rect.fromLTRB(x0 + 6, c.dy - u, x1 - 6, c.dy + u),
+          _fill(_lamp, 0.25 * (k * 2).clamp(0.0, 1.0)),
+        );
+      }
+      return;
+    }
+    // 镜 3：左右两条路线箭头依次出现（间隔 ≥ 0.6s）；镜 4：两个结果块并排。
+    final aL = _shot == 2 ? ((k - 0.1) * 4).clamp(0.0, 1.0) : 1.0;
+    final aR = _shot == 2 ? ((k - 0.4) * 4).clamp(0.0, 1.0) : 1.0;
+    final l = c + Offset(-s * 1.3, 0);
+    final r = c + Offset(s * 1.3, 0);
+    if (_shot == 2) {
+      for (final e in [(l, aL), (r, aR)]) {
+        canvas.drawLine(
+          e.$1 - Offset(0, u),
+          e.$1 + Offset(0, u),
+          Paint()
+            ..color = _teal.withValues(alpha: e.$2)
+            ..strokeWidth = 5,
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(e.$1.dx - 10, e.$1.dy + u - 12)
+            ..lineTo(e.$1.dx, e.$1.dy + u)
+            ..lineTo(e.$1.dx + 10, e.$1.dy + u - 12),
+          Paint()
+            ..color = _teal.withValues(alpha: e.$2)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 5,
+        );
+      }
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: l, width: u * 3, height: u * 2.6),
+          const Radius.circular(8),
+        ),
+        stroke..color = _lamp.withValues(alpha: aL),
+      );
+    } else {
+      canvas.drawRect(
+        Rect.fromCenter(center: l, width: u * 1.4, height: u * 1.4),
+        _fill(_teal, (k * 2).clamp(0.0, 1.0)),
+      );
+      canvas.drawRect(
+        Rect.fromCenter(center: r, width: u * 2.2, height: u * 1.4),
+        _fill(_mid, (k * 2).clamp(0.0, 1.0)),
+      );
+      _shishi(canvas, c + Offset(0, s * 1.4), k);
+    }
   }
 
   // 视视占位：灯黄小圆，轻微上下起伏（非人形，0006 A4）。
