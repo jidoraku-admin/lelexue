@@ -120,6 +120,26 @@ bool _hasExpression(Object? node) {
   return false;
 }
 
+final RegExp _authoredBy =
+    RegExp(r'authored_by`?\s*[=:：]\s*`?(ai\+human|ai|human)\b');
+final RegExp _authoredCell = RegExp(r'\|\s*(ai\+human|ai|human)\s*\|');
+
+/// 核对 SOURCES.md 来源记录（0048，pipeline 第 4 节）：必须声明 authored_by
+/// （ai / human / ai+human），且每个素材（相对路径或文件名）都被记录。
+List<String> checkSourcesRecord(String sourcesMd, Iterable<String> assetPaths) {
+  final issues = <String>[];
+  if (!_authoredBy.hasMatch(sourcesMd) && !_authoredCell.hasMatch(sourcesMd)) {
+    issues.add('来源记录缺少 authored_by（ai / human / ai+human）');
+  }
+  for (final p in assetPaths) {
+    final name = p.split('/').last;
+    if (!sourcesMd.contains(p) && !sourcesMd.contains(name)) {
+      issues.add('来源记录未列出素材: $p');
+    }
+  }
+  return issues;
+}
+
 const int staticImageMaxBytes = 150 * 1024;
 
 final RegExp _imageName = RegExp(r'^[a-z0-9-]+\.(svg|webp)$');
