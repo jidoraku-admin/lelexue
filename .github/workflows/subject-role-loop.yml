@@ -1,4 +1,6 @@
 name: 科目事件循环
+# 运行名：审核行运行写成「审核行 <科目> <行号>」，供 scripts/wbs/review_slots.py 统计占槽与按行去重（决定 0074）
+run-name: ${{ github.event_name == 'workflow_dispatch' && (inputs.mode == 'review_rows' && format('审核行 {0} {1}', inputs.subject, inputs.row) || format('循环 {0} 槽{1}', inputs.subject, inputs.slot)) || github.event.pull_request.title || github.event.issue.title || '科目事件循环' }}
 
 # 事件驱动，不使用定时任务。各科按 docs/automation/subjects.json 陆续开通。
 # 工作模式并行（#710）：仅 subjects.json 中 parallel 为 true 的科目两槽并行；其余单槽。resolve 声明 slots 输出；并发组按科目+槽；
@@ -25,7 +27,7 @@ on:
         required: true
         type: string
       slot:
-        description: 并行槽（1 或 2）；留空则两槽都跑
+        description: 并行槽（1～slots）；留空则全部槽都跑
         required: false
         type: string
         default: ""
@@ -252,33 +254,6 @@ jobs:
           chmod +x "$HOOKS/pre-push"
           git config --global core.hooksPath "$HOOKS"
 
-      - name: 预装 Flutter（工作运行的测试环境，由工作流安装，不交给对话安装）
-        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - name: 安装 JDK 21（后端 mvn test）
-        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "21"
-          cache: maven
-
-      - name: 准备测试数据库（identity_test、dp_test）
-        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
-        run: |
-          mysql -h 127.0.0.1 -P 3306 -uroot -pci-root-only-ephemeral -e "
-            CREATE DATABASE IF NOT EXISTS identity_test;
-            CREATE DATABASE IF NOT EXISTS dp_test;
-            CREATE USER IF NOT EXISTS 'identity_ci'@'%' IDENTIFIED BY 'ci-ephemeral-password';
-            CREATE USER IF NOT EXISTS 'dp_ci'@'%' IDENTIFIED BY 'ci-ephemeral-password';
-            GRANT ALL ON identity_test.* TO 'identity_ci'@'%';
-            GRANT ALL ON dp_test.* TO 'dp_ci'@'%';
-            FLUSH PRIVILEGES;"
-
       - name: 核实可认领泳道（按 PR 实际合并与依赖，只读）
         id: claim
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
@@ -322,12 +297,13 @@ jobs:
           echo "与 main 冲突的本科 PR：${LIST:-无}"
           { echo "count=$COUNT"; echo "list=$LIST"; } >> "$GITHUB_OUTPUT"
 
-      - name: 派发：依赖已完成的审核/验收行（决定 0063）
+      - name: 派发：依赖已完成的审核/验收行（决定 0063；审核槽按余量伸缩，决定 0074）
         id: revdisp
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         env:
           SUBJECT: ${{ needs.resolve.outputs.subject }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTIONS_CONCURRENCY_CAP: ${{ vars.ACTIONS_CONCURRENCY_CAP || '20' }}
         run: |
           set -euo pipefail
           KEY=$(jq -r --arg k "$SUBJECT" '.subjects[] | select(.key == $k) | .key' docs/automation/subjects.json)
@@ -336,14 +312,11 @@ jobs:
           LIST=$(jq -r '[.[].id] | join(" ")' rev.json)
           echo "待审核/验收行：${LIST:-无}"
           { echo "count=$COUNT"; echo "list=$LIST"; } >> "$GITHUB_OUTPUT"
-          # 决定 0071、S-44-03：审核行不再交给开发槽（开发槽会拒做），改为每行派发一个独立审核槽运行（review_rows 模式）。
-          # 仅槽 1 派发，避免两槽重复；每轮最多 6 行；同行并发组串行，审核槽自行幂等（已有结论则退出）。
-          if [ "${{ matrix.slot }}" = "1" ]; then
-            for ROW in $(jq -r '.[0:6][].id' rev.json); do
-              gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/dispatches" \
-                -f ref=main -f "inputs[subject]=$KEY" -f "inputs[mode]=review_rows" -f "inputs[row]=$ROW" > /dev/null \
-                && echo "已派发审核槽：$ROW" || echo "派发审核槽失败：$ROW"
-            done
+          # 决定 0071、0074：审核行不交给开发槽，按行派发给独立审核槽（review_rows 模式）。
+          # 槽数从 subjects.json 的 review_slots 起步，按 Actions 余量与限流自动伸缩（scripts/wbs/review_slots.py）；
+          # 同一行在运行/排队中、6 小时内跑过或已有开放回写 PR 时不重派。仅槽 1 派发，避免多槽重复。
+          if [ "${{ matrix.slot }}" = "1" ] && [ "$COUNT" != "0" ]; then
+            python3 scripts/wbs/review_slots.py "$KEY" --dispatch || echo "审核槽派发失败（不影响开发槽），等下一轮。"
           fi
 
       - name: 派发：待审 PR 队列（决定 0070，S-44-01）
@@ -359,6 +332,33 @@ jobs:
           LIST=$(jq -r '[.[] | "#\(.pr)（head \(.head_sha[0:7])）"] | join("、")' "$RUNNER_TEMP/prq.json")
           echo "待审 PR：${LIST:-无}"
           { echo "count=$COUNT"; echo "list=$LIST"; } >> "$GITHUB_OUTPUT"
+
+      - name: 预装 Flutter（工作运行的测试环境，由工作流安装，不交给对话安装）
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: 安装 JDK 21（后端 mvn test）
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: 准备测试数据库（identity_test、dp_test）
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -uroot -pci-root-only-ephemeral -e "
+            CREATE DATABASE IF NOT EXISTS identity_test;
+            CREATE DATABASE IF NOT EXISTS dp_test;
+            CREATE USER IF NOT EXISTS 'identity_ci'@'%' IDENTIFIED BY 'ci-ephemeral-password';
+            CREATE USER IF NOT EXISTS 'dp_ci'@'%' IDENTIFIED BY 'ci-ephemeral-password';
+            GRANT ALL ON identity_test.* TO 'identity_ci'@'%';
+            GRANT ALL ON dp_test.* TO 'dp_ci'@'%';
+            FLUSH PRIVILEGES;"
 
       - name: 记录本轮开始时间
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
@@ -407,7 +407,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-      - name: 工作模式收尾：有新 PR 则等待事件；无则计数并自派发下一轮
+      - name: 工作模式收尾：计数；有推进且还有可认领行则自派发本槽下一轮（在途 PR 不停等，决定 0074）
         if: always() && steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -431,7 +431,7 @@ jobs:
           # 本轮推送到本科前缀分支（即使未开 PR）也算进展：推送事件来自本仓库事件流
           ACTIVE=$(gh api "repos/$R/events?per_page=100" \
             | jq --arg p "refs/heads/$PREFIX" --arg t "$RUN_START" '[.[] | select(.type == "PushEvent") | select(.created_at >= $t) | select(.payload.ref | startswith($p))] | length')
-          # 科目是否有在途（未合并）PR：有则不算空转，不派发下一轮，等 PR 合并事件推进
+          # 科目是否有在途（未合并）PR：有则不算空转（决定 0074 起不再因此停派下一轮）
           OPEN=$(gh api "repos/$R/pulls?state=open&per_page=100" \
             | jq --arg p "$PREFIX" '[.[] | select(.head.ref | startswith($p))] | length')
           # 连续无 PR 的轮数，记在 issue 正文末尾的标记里
@@ -456,21 +456,25 @@ jobs:
             gh api -X POST "repos/$R/issues/$ISSUE/comments" \
               -f body="$(printf '【事件循环｜%s｜#%s】本轮无新 PR，对话最终说明：\n\n%s' "$SUBJECT" "$ISSUE" "$FINAL")" > /dev/null || true
           fi
-          if [ "$NEW_PR" -gt 0 ]; then
-            echo "本轮已开新 PR，等待 PR 事件推进。"
-            exit 0
-          fi
-          if [ "$OPEN" -gt 0 ]; then
-            echo "科目有 $OPEN 个在途 PR，等待审核合并事件推进，本轮不派发。"
-            exit 0
-          fi
           if [ "$NEW_PR" -eq 0 ] && [ "$ACTIVE" -eq 0 ]; then
             echo "本轮无推进（连续 $NEXT 轮）：不自派发、不加 needs-decision，等待看门狗定时唤醒。"
             exit 0
           fi
-          gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
-            -f ref=main -f "inputs[subject]=$SUBJECT" -f "inputs[slot]=${{ matrix.slot }}"
-          echo "本轮有推送但未开 PR，已派发下一轮。"
+          # 决定 0074：科目有在途 PR 不再整科停等。本轮有推进时，按 main 重新核实可认领行
+          # （claimable.py 已排除在途 PR 对应的行与依赖未合并产出的行），还有排到本槽的行就派发本槽下一轮。
+          REMAIN=0
+          TMPMAIN=$(mktemp -d)
+          if git fetch -q origin main && git archive FETCH_HEAD docs/planning docs/automation scripts/wbs | tar -x -C "$TMPMAIN"; then
+            REMAIN=$(cd "$TMPMAIN" && python3 scripts/wbs/claimable.py "$SUBJECT" | head -1 | grep -oE '可认领 [0-9]+' | grep -oE '[0-9]+' || echo 0)
+          fi
+          echo "本轮后剩余可认领：${REMAIN:-0} 行（在途 PR：$OPEN 个）"
+          if [ "${REMAIN:-0}" -ge "$SLOT" ] || { [ "$NEW_PR" -eq 0 ] && [ "$OPEN" -eq 0 ]; }; then
+            gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
+              -f ref=main -f "inputs[subject]=$SUBJECT" -f "inputs[slot]=$SLOT"
+            echo "已派发第 $SLOT 槽下一轮（不因在途 PR 停等）。"
+          else
+            echo "剩余可认领行排不到第 $SLOT 槽，等待 PR 合并事件或看门狗唤醒。"
+          fi
 
       - name: 审核行模式：本科审核泳道按行审核（决定 0071，S-44-03）
         id: rowreview
@@ -491,6 +495,44 @@ jobs:
             4. 结论以 #${{ needs.resolve.outputs.issue }} 的留言发布，首行签名，写明被审对象（文件路径或已合并 PR 号）与 head sha 或 main 提交号。
             5. 通过：新开分支 feat/${{ needs.resolve.outputs.subject }}-${{ needs.resolve.outputs.row }} 基于最新 main，只改该行 WBS「状态」列为「已完成（审核结论见 #${{ needs.resolve.outputs.issue }} 留言）」（有 PR 则「已完成（PR #N）」），用 gh api 开 PR；该 PR 按 0070 进入审核队列。不通过或需修改：状态保持「待审」，在留言列出修改项，由开发槽修复。
             6. 不改负责人、泳道与审核口径；不直接推送 main；不创建定时任务或 agent。
+
+      - name: 记录限流（遇 429/额度不足时写标记，审核槽据此收槽，决定 0074）
+        if: always() && steps.guard.outputs.stop == 'false' && (steps.work.outcome == 'failure' || steps.rowreview.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 限流标记统一写在 #23 正文，scripts/wbs/review_slots.py 一次请求即可读到
+          ISSUE: "23"
+          F1: ${{ steps.work.outputs.execution_file }}
+          F2: ${{ steps.rowreview.outputs.execution_file }}
+        run: |
+          set -uo pipefail
+          HIT=""
+          for F in "${F1:-}" "${F2:-}"; do
+            [ -n "$F" ] && [ -f "$F" ] || continue
+            # 只看最终结果条目，避免对话内容里偶然出现的关键词误判
+            if jq -r '[.[]? | select(.type == "result")] | last | tostring' "$F" 2>/dev/null \
+                 | grep -qiE 'rate[ _-]?limit|\b429\b|usage limit|quota|overloaded|额度'; then HIT=1; fi
+          done
+          [ -n "$HIT" ] || { echo "失败原因不是限流，不写标记。"; exit 0; }
+          NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          BODY=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE" --jq .body) || exit 0
+          CLEAN=$(printf '%s' "$BODY" | sed '/<!-- loop-ratelimit: [^ ]* -->/d')
+          printf '%s\n\n<!-- loop-ratelimit: %s -->\n' "$CLEAN" "$NOW" > "$RUNNER_TEMP/rl.md"
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$ISSUE" -F "body=@$RUNNER_TEMP/rl.md" > /dev/null || true
+          echo "已记录限流：$NOW（#$ISSUE）"
+
+      - name: 审核行收尾：按余量续派本科下一批审核行（决定 0074）
+        if: always() && steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review_rows'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUBJECT: ${{ needs.resolve.outputs.subject }}
+          ACTIONS_CONCURRENCY_CAP: ${{ vars.ACTIONS_CONCURRENCY_CAP || '20' }}
+        run: |
+          set -uo pipefail
+          # 检出的是 main，但审核槽可能切过分支：从 main 取一份脚本与 WBS 再计算
+          TMPMAIN=$(mktemp -d)
+          git fetch -q origin main && git archive FETCH_HEAD docs/planning docs/automation scripts/wbs | tar -x -C "$TMPMAIN" || exit 0
+          cd "$TMPMAIN" && python3 scripts/wbs/review_slots.py "$SUBJECT" --dispatch --self-run "$GITHUB_RUN_ID" || echo "续派失败，等下一轮工作模式派发。"
 
       - name: 审核前同步 main（不 force-push，冲突时仅记录）
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
