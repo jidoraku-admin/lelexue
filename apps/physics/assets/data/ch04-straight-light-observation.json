@@ -1,0 +1,10 @@
+{
+  "id": "ch04-straight-light-observation",
+  "scenarios": [
+    { "name": "三块挡板的孔排成一行", "holes": [2, 2, 2] },
+    { "name": "中间挡板的孔偏高一格", "holes": [2, 3, 2] },
+    { "name": "最后一块挡板的孔偏低两格", "holes": [2, 2, 0] },
+    { "name": "第一块挡板的孔偏高一格", "holes": [3, 2, 2] },
+    { "name": "三块挡板的孔都在最上一档", "holes": [4, 4, 4] }
+  ]
+}
