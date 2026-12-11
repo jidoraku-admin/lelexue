@@ -52,7 +52,9 @@ List<Unit01Item> parseUnit01Items(String source) {
     if (!isValidKnowledgePointId(id)) {
       throw FormatException('knowledgePointId 不合法：$id');
     }
-    if (!seenIds.add(id)) {
+    // 同一知识点可有多道题（MA-07-e：每点不少于 5 题）；有题目 id 时按题目 id 判重，没有时按知识点判重。
+    final itemId = entry['id'];
+    if (!seenIds.add(itemId is String && itemId.isNotEmpty ? itemId : id)) {
       throw FormatException('id 重复：$id');
     }
     if (!itemType.startsWith(_itemTypePrefix) ||

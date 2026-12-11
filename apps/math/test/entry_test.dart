@@ -48,7 +48,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final prompts = <String>[];
-    for (var i = 0; i < 6; i++) {
+    for (var i = 0; i < 30; i++) {
       final prompt = tester.widget<Text>(find.byKey(const Key('prompt')));
       prompts.add(prompt.data!);
       final option = find.byWidgetPredicate(
@@ -56,13 +56,15 @@ void main() {
       );
       await tester.tap(option.first);
       await tester.pump();
+      // MA-07-e：第 15、30 题会升级，升级页播完（或被跳过）再继续。
+      await tester.pumpAndSettle();
       await tester.tap(find.text('下一题'));
       // MA-04-i：下一题前可能先播概念动画，等其播完再继续。
       await tester.pumpAndSettle();
     }
     final items = parseUnit01Items(_source);
     final p2 = items.where((e) => RegExp(r'k00[4-6]$').hasMatch(e.id));
-    expect(p2.length, 3);
+    expect(p2.length, 15);
     for (final item in p2) {
       expect(prompts, contains(item.prompt));
     }
@@ -105,7 +107,7 @@ void main() {
       home: MathEntry(userId: user, storage: storage, onExit: () {}),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('等级 3｜经验 120'), findsOneWidget);
+    expect(find.text('等级 5｜经验 120'), findsOneWidget);
   });
 
   testWidgets('换一个 UserId 不读到他人进度（MA-12-a）', (tester) async {

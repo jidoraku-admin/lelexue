@@ -18,8 +18,14 @@ void main() {
     expect(File(_sourcePath).readAsStringSync(), source);
   });
 
-  test('六道题全部可解析，玩法均在本单元允许范围内', () {
-    expect(items.length, 6);
+  test('30 道题全部可解析，每个知识点不少于 5 题，玩法均在本单元允许范围内', () {
+    expect(items.length, 30);
+    final perKp = <String, int>{};
+    for (final item in items) {
+      perKp[item.id] = (perKp[item.id] ?? 0) + 1;
+    }
+    expect(perKp.length, 6);
+    expect(perKp.values.every((n) => n >= 5), isTrue);
     for (final item in items) {
       expect(unit01Games, contains(item.game), reason: item.id);
     }
