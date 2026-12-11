@@ -1,0 +1,2710 @@
+{
+  "_meta": {
+    "format": "question-model v1（MA-34；2★ 应用题，规则见 docs/product/math-2star-3star-draft.md）",
+    "subject": "math",
+    "unit": "第 6 单元 分数的初步认识（人教版三年级上册）",
+    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；10 个知识点各 6 题共 60 题；status=draft，发布需真人题库审核（0016）；MA-34 第 5 批（第 6 单元），第 1 单元与第 7 单元后续批次导入"
+  },
+  "items": [
+    {
+      "id": "math.g3.v1.u06.a001",
+      "legacyId": "math.g3.v1.u06.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一块蛋糕平均分给 4 个人，每人分到这块蛋糕的几分之几？"
+      },
+      "options": [
+        {
+          "text": "4/1"
+        },
+        {
+          "text": "1/3"
+        },
+        {
+          "text": "1/4"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：平均分成几份，每份就是几分之一。"
+      },
+      "explanation": {
+        "text": "平均分成 4 份，每份是 1/4。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a002",
+      "legacyId": "math.g3.v1.u06.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "妈妈把一根绳子平均剪成 3 段，其中 1 段是这根绳子的几分之几？"
+      },
+      "options": [
+        {
+          "text": "1/3"
+        },
+        {
+          "text": "3/1"
+        },
+        {
+          "text": "1/2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：平均分成几份，每份就是几分之一。"
+      },
+      "explanation": {
+        "text": "平均分成 3 段，每段是 1/3。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a003",
+      "legacyId": "math.g3.v1.u06.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "要表示「把一张纸平均分成 8 份，取其中 1 份」，应该写成哪个分数？"
+      },
+      "options": [
+        {
+          "text": "8/1"
+        },
+        {
+          "text": "1/8"
+        },
+        {
+          "text": "1/6"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：平均分成几份，每份就是几分之一。"
+      },
+      "explanation": {
+        "text": "平均分成 8 份取 1 份，是 1/8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a004",
+      "legacyId": "math.g3.v1.u06.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个披萨平均分成 6 块，小华吃了 1 块，他吃了披萨的几分之几？"
+      },
+      "options": [
+        {
+          "text": "6/1"
+        },
+        {
+          "text": "1/5"
+        },
+        {
+          "text": "1/6"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：平均分成几份，每份就是几分之一。"
+      },
+      "explanation": {
+        "text": "平均分成 6 块，1 块是 1/6。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a005",
+      "legacyId": "math.g3.v1.u06.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪种分法，每份可以用 1/2 表示？"
+      },
+      "options": [
+        {
+          "text": "把一张纸平均分成 2 份"
+        },
+        {
+          "text": "把一张纸分成 2 份，一份大一份小"
+        },
+        {
+          "text": "把一张纸平均分成 3 份"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：平均分成几份，每份就是几分之一。"
+      },
+      "explanation": {
+        "text": "只有平均分成 2 份，每份才是 1/2。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a006",
+      "legacyId": "math.g3.v1.u06.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一堆糖平均分成 5 份，每份是这堆糖的几分之几？"
+      },
+      "options": [
+        {
+          "text": "5/1"
+        },
+        {
+          "text": "1/5"
+        },
+        {
+          "text": "1/4"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：平均分成几份，每份就是几分之一。"
+      },
+      "explanation": {
+        "text": "平均分成 5 份，每份是 1/5。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a007",
+      "legacyId": "math.g3.v1.u06.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "在分数 3/7 中，分母是几，表示什么？"
+      },
+      "options": [
+        {
+          "text": "7，表示平均分成 7 份"
+        },
+        {
+          "text": "3，表示取了 3 份"
+        },
+        {
+          "text": "7，表示取了 7 份"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分数线下面是分母，上面是分子。"
+      },
+      "explanation": {
+        "text": "分母 7 表示把整体平均分成 7 份。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a008",
+      "legacyId": "math.g3.v1.u06.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "5/9 应该怎么读？"
+      },
+      "options": [
+        {
+          "text": "五分之九"
+        },
+        {
+          "text": "九分之五"
+        },
+        {
+          "text": "五九分"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：分数线下面是分母，上面是分子。"
+      },
+      "explanation": {
+        "text": "先读分母再读分子，读作九分之五。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a009",
+      "legacyId": "math.g3.v1.u06.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个分数的分子是 2，分母是 5，这个分数是？"
+      },
+      "options": [
+        {
+          "text": "5/2"
+        },
+        {
+          "text": "2/7"
+        },
+        {
+          "text": "2/5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：分数线下面是分母，上面是分子。"
+      },
+      "explanation": {
+        "text": "分子写在分数线上面，分母写在下面，是 2/5。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a010",
+      "legacyId": "math.g3.v1.u06.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "在分数 4/6 中，分子 4 表示什么？"
+      },
+      "options": [
+        {
+          "text": "取了 4 份"
+        },
+        {
+          "text": "平均分成 4 份"
+        },
+        {
+          "text": "平均分成 6 份"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分数线下面是分母，上面是分子。"
+      },
+      "explanation": {
+        "text": "分子表示取的份数，4 表示取了 4 份。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a011",
+      "legacyId": "math.g3.v1.u06.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "「八分之三」写成分数，正确的是？"
+      },
+      "options": [
+        {
+          "text": "8/3"
+        },
+        {
+          "text": "3/8"
+        },
+        {
+          "text": "3/5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：分数线下面是分母，上面是分子。"
+      },
+      "explanation": {
+        "text": "分母 8 写在下面，分子 3 写在上面，是 3/8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a012",
+      "legacyId": "math.g3.v1.u06.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "在 2/3 中，分数线下面的 3 叫什么，表示什么？"
+      },
+      "options": [
+        {
+          "text": "分子，表示平均分成 3 份"
+        },
+        {
+          "text": "分母，表示取了 3 份"
+        },
+        {
+          "text": "分母，表示平均分成 3 份"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：分数线下面是分母，上面是分子。"
+      },
+      "explanation": {
+        "text": "分数线下面的数叫分母，表示平均分的总份数。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a013",
+      "legacyId": "math.g3.v1.u06.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "3/5 里面有几个 1/5？"
+      },
+      "options": [
+        {
+          "text": "5 个"
+        },
+        {
+          "text": "3 个"
+        },
+        {
+          "text": "2 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：几分之几就是几个几分之一。"
+      },
+      "explanation": {
+        "text": "3/5 就是 3 个 1/5。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a014",
+      "legacyId": "math.g3.v1.u06.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一块巧克力平均分成 8 块，小红吃了 5 块，她吃了这块巧克力的几分之几？"
+      },
+      "options": [
+        {
+          "text": "3/8"
+        },
+        {
+          "text": "8/5"
+        },
+        {
+          "text": "5/8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：几分之几就是几个几分之一。"
+      },
+      "explanation": {
+        "text": "平均分成 8 块，取 5 块，是 5/8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a015",
+      "legacyId": "math.g3.v1.u06.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "4 个 1/7 合起来是多少？"
+      },
+      "options": [
+        {
+          "text": "4/7"
+        },
+        {
+          "text": "7/4"
+        },
+        {
+          "text": "4/1"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：几分之几就是几个几分之一。"
+      },
+      "explanation": {
+        "text": "4 个 1/7 是 4/7。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a016",
+      "legacyId": "math.g3.v1.u06.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一根彩带平均分成 6 段，用去 2 段，用去彩带的几分之几？"
+      },
+      "options": [
+        {
+          "text": "4/6"
+        },
+        {
+          "text": "2/6"
+        },
+        {
+          "text": "6/2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：几分之几就是几个几分之一。"
+      },
+      "explanation": {
+        "text": "取 2 段，是 2/6。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a017",
+      "legacyId": "math.g3.v1.u06.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "5/9 是几个 1/9？"
+      },
+      "options": [
+        {
+          "text": "9 个"
+        },
+        {
+          "text": "4 个"
+        },
+        {
+          "text": "5 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：几分之几就是几个几分之一。"
+      },
+      "explanation": {
+        "text": "5/9 里面有 5 个 1/9。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a018",
+      "legacyId": "math.g3.v1.u06.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个蛋糕平均分成 10 份，还剩 3 份没吃，剩下的是这个蛋糕的几分之几？"
+      },
+      "options": [
+        {
+          "text": "3/10"
+        },
+        {
+          "text": "7/10"
+        },
+        {
+          "text": "10/3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：几分之几就是几个几分之一。"
+      },
+      "explanation": {
+        "text": "剩下 3 份，是 3/10。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a019",
+      "legacyId": "math.g3.v1.u06.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明吃了一个蛋糕的 3/8，小丽吃了同样大蛋糕的 5/8，谁吃得多？"
+      },
+      "options": [
+        {
+          "text": "小明"
+        },
+        {
+          "text": "一样多"
+        },
+        {
+          "text": "小丽"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：分母相同，分子大的分数大。"
+      },
+      "explanation": {
+        "text": "分母相同，5 > 3，所以 5/8 > 3/8，小丽吃得多。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a020",
+      "legacyId": "math.g3.v1.u06.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面三个分数中，哪个最大？"
+      },
+      "options": [
+        {
+          "text": "7/9"
+        },
+        {
+          "text": "2/9"
+        },
+        {
+          "text": "4/9"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分母相同，分子大的分数大。"
+      },
+      "explanation": {
+        "text": "分母相同，分子 7 最大，所以 7/9 最大。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a021",
+      "legacyId": "math.g3.v1.u06.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "在 ○ 里选符号：4/7 ○ 3/7"
+      },
+      "options": [
+        {
+          "text": "4/7 < 3/7"
+        },
+        {
+          "text": "4/7 > 3/7"
+        },
+        {
+          "text": "4/7 = 3/7"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：分母相同，分子大的分数大。"
+      },
+      "explanation": {
+        "text": "分母相同，4 > 3，所以 4/7 > 3/7。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a022",
+      "legacyId": "math.g3.v1.u06.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "两根同样长的彩带，红带用去 5/6，蓝带用去 1/6，哪根用去的多？"
+      },
+      "options": [
+        {
+          "text": "蓝带"
+        },
+        {
+          "text": "一样多"
+        },
+        {
+          "text": "红带"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：分母相同，分子大的分数大。"
+      },
+      "explanation": {
+        "text": "5/6 > 1/6，红带用去的多。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a023",
+      "legacyId": "math.g3.v1.u06.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "把 2/5、4/5、1/5 按从大到小排列，正确的是？"
+      },
+      "options": [
+        {
+          "text": "4/5、2/5、1/5"
+        },
+        {
+          "text": "1/5、2/5、4/5"
+        },
+        {
+          "text": "2/5、4/5、1/5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分母相同，分子大的分数大。"
+      },
+      "explanation": {
+        "text": "分母相同，分子大的大，4 > 2 > 1。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a024",
+      "legacyId": "math.g3.v1.u06.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "下面哪个分数比 3/10 大？"
+      },
+      "options": [
+        {
+          "text": "1/10"
+        },
+        {
+          "text": "7/10"
+        },
+        {
+          "text": "2/10"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：分母相同，分子大的分数大。"
+      },
+      "explanation": {
+        "text": "分母相同，7 > 3，所以 7/10 比 3/10 大。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a025",
+      "legacyId": "math.g3.v1.u06.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "1/3 和 1/5 比，哪个大？"
+      },
+      "options": [
+        {
+          "text": "1/3"
+        },
+        {
+          "text": "1/5"
+        },
+        {
+          "text": "一样大"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分子都是 1，分母越大，分数越小。"
+      },
+      "explanation": {
+        "text": "分子都是 1，分母小的分数大，所以 1/3 大。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a026",
+      "legacyId": "math.g3.v1.u06.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "两块同样大的饼，小明吃了 1/8，小华吃了 1/4，谁吃得多？"
+      },
+      "options": [
+        {
+          "text": "小明"
+        },
+        {
+          "text": "小华"
+        },
+        {
+          "text": "一样多"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：分子都是 1，分母越大，分数越小。"
+      },
+      "explanation": {
+        "text": "1/4 > 1/8，小华吃得多。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a027",
+      "legacyId": "math.g3.v1.u06.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "1/2、1/6、1/4 中，最大的是哪个？"
+      },
+      "options": [
+        {
+          "text": "1/6"
+        },
+        {
+          "text": "1/4"
+        },
+        {
+          "text": "1/2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：分子都是 1，分母越大，分数越小。"
+      },
+      "explanation": {
+        "text": "分子都是 1，分母最小的 1/2 最大。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a028",
+      "legacyId": "math.g3.v1.u06.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "同样大的两张纸，分别平均分成 4 份和 9 份，各取 1 份，哪份大？"
+      },
+      "options": [
+        {
+          "text": "平均分成 4 份的那份"
+        },
+        {
+          "text": "平均分成 9 份的那份"
+        },
+        {
+          "text": "一样大"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分子都是 1，分母越大，分数越小。"
+      },
+      "explanation": {
+        "text": "1/4 > 1/9，所以平均分成 4 份的那份大。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a029",
+      "legacyId": "math.g3.v1.u06.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "在 ○ 里选符号：1/7 ○ 1/10"
+      },
+      "options": [
+        {
+          "text": "1/7 < 1/10"
+        },
+        {
+          "text": "1/7 > 1/10"
+        },
+        {
+          "text": "1/7 = 1/10"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：分子都是 1，分母越大，分数越小。"
+      },
+      "explanation": {
+        "text": "分子相同都是 1，分母小的大，1/7 > 1/10。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a030",
+      "legacyId": "math.g3.v1.u06.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "把 1/3、1/9、1/5 按从小到大排列，正确的是？"
+      },
+      "options": [
+        {
+          "text": "1/3、1/5、1/9"
+        },
+        {
+          "text": "1/5、1/9、1/3"
+        },
+        {
+          "text": "1/9、1/5、1/3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：分子都是 1，分母越大，分数越小。"
+      },
+      "explanation": {
+        "text": "分母越大分数越小，所以 1/9 < 1/5 < 1/3。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a031",
+      "legacyId": "math.g3.v1.u06.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明喝了一瓶牛奶的 2/7，又喝了 3/7，一共喝了这瓶牛奶的几分之几？"
+      },
+      "options": [
+        {
+          "text": "5/14"
+        },
+        {
+          "text": "5/7"
+        },
+        {
+          "text": "1/7"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：分母相同，只把分子相加或相减。"
+      },
+      "explanation": {
+        "text": "2/7 + 3/7 = 5/7。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a032",
+      "legacyId": "math.g3.v1.u06.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一块布，先用去 6/9，又用去 2/9，一共用去几分之几？"
+      },
+      "options": [
+        {
+          "text": "4/9"
+        },
+        {
+          "text": "8/18"
+        },
+        {
+          "text": "8/9"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：分母相同，只把分子相加或相减。"
+      },
+      "explanation": {
+        "text": "6/9 + 2/9 = 8/9。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a033",
+      "legacyId": "math.g3.v1.u06.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "3/8 + 4/8 等于多少？"
+      },
+      "options": [
+        {
+          "text": "7/8"
+        },
+        {
+          "text": "7/16"
+        },
+        {
+          "text": "1/8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分母相同，只把分子相加或相减。"
+      },
+      "explanation": {
+        "text": "分母不变，分子相加：3 + 4 = 7，是 7/8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a034",
+      "legacyId": "math.g3.v1.u06.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小红有 7/10 个面包，吃掉 3/10 个，还剩几分之几个？"
+      },
+      "options": [
+        {
+          "text": "5/10"
+        },
+        {
+          "text": "4/10"
+        },
+        {
+          "text": "10/10"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：分母相同，只把分子相加或相减。"
+      },
+      "explanation": {
+        "text": "7/10 − 3/10 = 4/10。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a035",
+      "legacyId": "math.g3.v1.u06.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "9/11 − 4/11 等于多少？"
+      },
+      "options": [
+        {
+          "text": "13/11"
+        },
+        {
+          "text": "5/22"
+        },
+        {
+          "text": "5/11"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：分母相同，只把分子相加或相减。"
+      },
+      "explanation": {
+        "text": "分母不变，分子相减：9 − 4 = 5，是 5/11。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a036",
+      "legacyId": "math.g3.v1.u06.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "花坛里 2/9 种红花，3/9 种黄花，红花和黄花一共占花坛的几分之几？应该怎么算？"
+      },
+      "options": [
+        {
+          "text": "加法，5/9"
+        },
+        {
+          "text": "减法，1/9"
+        },
+        {
+          "text": "加法，5/18"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分母相同，只把分子相加或相减。"
+      },
+      "explanation": {
+        "text": "求合起来是多少用加法，2/9 + 3/9 = 5/9。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a037",
+      "legacyId": "math.g3.v1.u06.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "1 − 3/5 等于多少？"
+      },
+      "options": [
+        {
+          "text": "4/5"
+        },
+        {
+          "text": "1/5"
+        },
+        {
+          "text": "2/5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：把 1 看成分母相同的分数再减。"
+      },
+      "explanation": {
+        "text": "1 = 5/5，5/5 − 3/5 = 2/5。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a038",
+      "legacyId": "math.g3.v1.u06.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一桶水用去了 2/7，还剩这桶水的几分之几？"
+      },
+      "options": [
+        {
+          "text": "5/7"
+        },
+        {
+          "text": "3/7"
+        },
+        {
+          "text": "2/7"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把 1 看成分母相同的分数再减。"
+      },
+      "explanation": {
+        "text": "1 − 2/7 = 7/7 − 2/7 = 5/7。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a039",
+      "legacyId": "math.g3.v1.u06.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "1 − 1/4 等于多少？"
+      },
+      "options": [
+        {
+          "text": "1/4"
+        },
+        {
+          "text": "3/4"
+        },
+        {
+          "text": "4/3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：把 1 看成分母相同的分数再减。"
+      },
+      "explanation": {
+        "text": "1 = 4/4，4/4 − 1/4 = 3/4。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a040",
+      "legacyId": "math.g3.v1.u06.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一本书，小明已经看了 5/9，还剩几分之几没看？"
+      },
+      "options": [
+        {
+          "text": "5/9"
+        },
+        {
+          "text": "6/9"
+        },
+        {
+          "text": "4/9"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：把 1 看成分母相同的分数再减。"
+      },
+      "explanation": {
+        "text": "1 − 5/9 = 9/9 − 5/9 = 4/9。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a041",
+      "legacyId": "math.g3.v1.u06.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "计算 1 − 3/8 时，可以先把 1 看成哪个分数？"
+      },
+      "options": [
+        {
+          "text": "8/8"
+        },
+        {
+          "text": "3/8"
+        },
+        {
+          "text": "1/8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把 1 看成分母相同的分数再减。"
+      },
+      "explanation": {
+        "text": "要和 3/8 分母相同，所以把 1 看成 8/8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a042",
+      "legacyId": "math.g3.v1.u06.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一块地，种菜占 4/12，其余种花，种花占这块地的几分之几？"
+      },
+      "options": [
+        {
+          "text": "4/12"
+        },
+        {
+          "text": "8/12"
+        },
+        {
+          "text": "12/8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：把 1 看成分母相同的分数再减。"
+      },
+      "explanation": {
+        "text": "1 − 4/12 = 12/12 − 4/12 = 8/12。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a043",
+      "legacyId": "math.g3.v1.u06.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "绳子长 9/10 米，剪去 4/10 米，还剩多少米？"
+      },
+      "options": [
+        {
+          "text": "5/10 米"
+        },
+        {
+          "text": "13/10 米"
+        },
+        {
+          "text": "4/10 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先想清楚是求剩下的，还是求相差的。"
+      },
+      "explanation": {
+        "text": "9/10 − 4/10 = 5/10（米）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a044",
+      "legacyId": "math.g3.v1.u06.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明做了作业的 5/8，小丽做了同样作业的 3/8，小明比小丽多做几分之几？"
+      },
+      "options": [
+        {
+          "text": "8/8"
+        },
+        {
+          "text": "2/8"
+        },
+        {
+          "text": "1/8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先想清楚是求剩下的，还是求相差的。"
+      },
+      "explanation": {
+        "text": "求相差用减法，5/8 − 3/8 = 2/8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a045",
+      "legacyId": "math.g3.v1.u06.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个水池，上午放掉水的 2/9，下午放掉 3/9，还剩几分之几？"
+      },
+      "options": [
+        {
+          "text": "5/9"
+        },
+        {
+          "text": "1/9"
+        },
+        {
+          "text": "4/9"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先想清楚是求剩下的，还是求相差的。"
+      },
+      "explanation": {
+        "text": "放掉 2/9 + 3/9 = 5/9，还剩 1 − 5/9 = 4/9。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a046",
+      "legacyId": "math.g3.v1.u06.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "红绳长 7/10 米，蓝绳长 4/10 米，红绳比蓝绳长多少米？"
+      },
+      "options": [
+        {
+          "text": "3/10 米"
+        },
+        {
+          "text": "11/10 米"
+        },
+        {
+          "text": "4/10 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先想清楚是求剩下的，还是求相差的。"
+      },
+      "explanation": {
+        "text": "求长多少用减法，7/10 − 4/10 = 3/10（米）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a047",
+      "legacyId": "math.g3.v1.u06.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一盘水果，小明吃了 3/12，妹妹吃了 4/12，还剩这盘水果的几分之几？"
+      },
+      "options": [
+        {
+          "text": "7/12"
+        },
+        {
+          "text": "5/12"
+        },
+        {
+          "text": "1/12"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先想清楚是求剩下的，还是求相差的。"
+      },
+      "explanation": {
+        "text": "吃了 3/12 + 4/12 = 7/12，剩 1 − 7/12 = 5/12。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a048",
+      "legacyId": "math.g3.v1.u06.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "想知道两个分数相差多少，一般用什么运算？"
+      },
+      "options": [
+        {
+          "text": "加法"
+        },
+        {
+          "text": "都不能用"
+        },
+        {
+          "text": "减法"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先想清楚是求剩下的，还是求相差的。"
+      },
+      "explanation": {
+        "text": "求相差多少用减法。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a049",
+      "legacyId": "math.g3.v1.u06.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "把 8 个苹果平均分成 4 份，每份是这些苹果的几分之几？"
+      },
+      "options": [
+        {
+          "text": "1/8"
+        },
+        {
+          "text": "1/4"
+        },
+        {
+          "text": "4/8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先数清一共几个，再看取了几个。"
+      },
+      "explanation": {
+        "text": "平均分成 4 份，每份是 1/4。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a050",
+      "legacyId": "math.g3.v1.u06.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "12 颗糖平均分成 3 份，取其中 2 份，取的是这些糖的几分之几？"
+      },
+      "options": [
+        {
+          "text": "2/12"
+        },
+        {
+          "text": "1/3"
+        },
+        {
+          "text": "2/3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先数清一共几个，再看取了几个。"
+      },
+      "explanation": {
+        "text": "平均分成 3 份取 2 份，是 2/3。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a051",
+      "legacyId": "math.g3.v1.u06.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一盒有 10 支铅笔，其中 4 支是红色的，红铅笔占这盒铅笔的几分之几？"
+      },
+      "options": [
+        {
+          "text": "4/10"
+        },
+        {
+          "text": "6/10"
+        },
+        {
+          "text": "10/4"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先数清一共几个，再看取了几个。"
+      },
+      "explanation": {
+        "text": "10 支里有 4 支，占 4/10。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a052",
+      "legacyId": "math.g3.v1.u06.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "把 6 个气球平均分成 2 份，每份占这些气球的几分之几？"
+      },
+      "options": [
+        {
+          "text": "1/6"
+        },
+        {
+          "text": "1/2"
+        },
+        {
+          "text": "2/6"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先数清一共几个，再看取了几个。"
+      },
+      "explanation": {
+        "text": "平均分成 2 份，每份是 1/2。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a053",
+      "legacyId": "math.g3.v1.u06.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "篮子里有 9 个鸡蛋，其中 3 个是破的，没破的占几分之几？"
+      },
+      "options": [
+        {
+          "text": "3/9"
+        },
+        {
+          "text": "9/6"
+        },
+        {
+          "text": "6/9"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先数清一共几个，再看取了几个。"
+      },
+      "explanation": {
+        "text": "没破的有 6 个，占 6/9。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a054",
+      "legacyId": "math.g3.v1.u06.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "把 15 个球平均分成 5 份，每份是这些球的几分之几？"
+      },
+      "options": [
+        {
+          "text": "1/5"
+        },
+        {
+          "text": "1/15"
+        },
+        {
+          "text": "5/15"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先数清一共几个，再看取了几个。"
+      },
+      "explanation": {
+        "text": "平均分成 5 份，每份是 1/5。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a055",
+      "legacyId": "math.g3.v1.u06.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "12 个苹果的 1/3 是多少个？"
+      },
+      "options": [
+        {
+          "text": "3 个"
+        },
+        {
+          "text": "9 个"
+        },
+        {
+          "text": "4 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先求 1 份是多少，再乘取的份数。"
+      },
+      "explanation": {
+        "text": "12 ÷ 3 = 4（个）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a056",
+      "legacyId": "math.g3.v1.u06.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "20 元的 1/4 是多少元？"
+      },
+      "options": [
+        {
+          "text": "5 元"
+        },
+        {
+          "text": "4 元"
+        },
+        {
+          "text": "16 元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先求 1 份是多少，再乘取的份数。"
+      },
+      "explanation": {
+        "text": "20 ÷ 4 = 5（元）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a057",
+      "legacyId": "math.g3.v1.u06.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一班有 18 人，其中 1/6 是小组长，小组长有几人？"
+      },
+      "options": [
+        {
+          "text": "6 人"
+        },
+        {
+          "text": "3 人"
+        },
+        {
+          "text": "12 人"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先求 1 份是多少，再乘取的份数。"
+      },
+      "explanation": {
+        "text": "18 ÷ 6 = 3（人）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a058",
+      "legacyId": "math.g3.v1.u06.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "24 颗珠子的 3/8 是多少颗？"
+      },
+      "options": [
+        {
+          "text": "3 颗"
+        },
+        {
+          "text": "16 颗"
+        },
+        {
+          "text": "9 颗"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先求 1 份是多少，再乘取的份数。"
+      },
+      "explanation": {
+        "text": "先求 1/8：24 ÷ 8 = 3，再乘 3：3 × 3 = 9（颗）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a059",
+      "legacyId": "math.g3.v1.u06.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一根绳子长 15 米，用去它的 2/5，用去几米？"
+      },
+      "options": [
+        {
+          "text": "6 米"
+        },
+        {
+          "text": "3 米"
+        },
+        {
+          "text": "10 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先求 1 份是多少，再乘取的份数。"
+      },
+      "explanation": {
+        "text": "15 ÷ 5 = 3，3 × 2 = 6（米）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u06.a060",
+      "legacyId": "math.g3.v1.u06.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "math.g3.v1.u06.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明有 16 张画片，送给朋友 1/4，还剩多少张？"
+      },
+      "options": [
+        {
+          "text": "4 张"
+        },
+        {
+          "text": "12 张"
+        },
+        {
+          "text": "8 张"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先求 1 份是多少，再乘取的份数。"
+      },
+      "explanation": {
+        "text": "送出 16 ÷ 4 = 4（张），还剩 16 − 4 = 12（张）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 分数的初步认识（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
