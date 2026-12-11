@@ -1,0 +1,40 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:lelexue_chemistry/slices/unit_animation/unit_animation.dart';
+
+void main() {
+  test('u2_01：7 个分镜，总 52 秒，落在 30–60 秒，字幕不超 30 字', () {
+    expect(u2OxygenSpec.scenes.length, 7);
+    expect(u2OxygenSpec.totalSeconds, 52);
+    expect(u2OxygenSpec.key.value, 'chemistry.u2_01');
+    for (final s in u2OxygenSpec.scenes) {
+      expect(s.caption.length <= 30, isTrue, reason: s.caption);
+      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
+    }
+  });
+
+  testWidgets('逐步播放、安全条常驻、可跳过与重看', (tester) async {
+    var finished = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: UnitAnimation(
+            spec: u2OxygenSpec,
+            onFinished: () => finished = true,
+          ),
+        ),
+      ),
+    );
+    expect(find.byKey(const Key('unit-anim-safety')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('unit-anim-next')));
+    await tester.pump();
+    expect(find.textContaining('带火星的木条'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('unit-anim-skip')));
+    await tester.pump();
+    expect(finished, isTrue);
+    expect(find.textContaining('再验证一遍'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('unit-anim-replay')));
+    await tester.pump();
+    expect(find.textContaining('密度和溶解性'), findsOneWidget);
+  });
+}
