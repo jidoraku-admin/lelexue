@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
+import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
 
 import 'domain/student_identity.dart';
@@ -11,10 +12,12 @@ import 'ui/unit_list_page.dart';
 /// 独立运行的 main.dart 保留。
 /// 返回英语单元列表页；[userId] 由 hub 传入，经 [EnglishSession] 提供给子树（WBS 17.6）。
 /// 返回（系统返回键或页面返回按钮）时调用 [onExit]，由 hub 回到入口页（契约第 4 节）。
+/// 可选 [stage] 为学生资料中的学段（0029 第 3 条）；null 表示用学科自身起步学段。当前不改变内容（S-19-c）。
 Widget buildSubjectEntry({
   required UserId userId,
   required SubjectCode subject,
   required VoidCallback onExit,
+  Stage? stage,
 }) {
   return EnglishSession(
     identity: HubStudentIdentity(userId.value),
