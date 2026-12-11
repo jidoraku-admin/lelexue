@@ -1,7 +1,10 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/acceptance_gate.dart';
+import '../data/daily_plan_store.dart';
+import '../domain/daily_complete.dart';
 import '../domain/daily_gather.dart';
 import '../domain/knowledge_status.dart';
 import '../domain/progress.dart';
@@ -14,6 +17,7 @@ import '../data/progress_store.dart';
 import 'acceptance_page.dart';
 import '../domain/daily_session.dart';
 import 'daily_session_page.dart';
+import '../domain/session_entry.dart';
 import 'level_page.dart';
 import 'game_hub_page.dart';
 import 'story_intro_page.dart';
@@ -95,12 +99,40 @@ class _UnitMapPageState extends State<UnitMapPage> {
             hasLearn: gather.learnPoints.isNotEmpty,
             hasReview: gather.reviewPointNames.isNotEmpty,
           ),
-          // 新学与复习都在单元地图上进入据点：先回到地图。
-          onOpenLearn: () async => Navigator.of(context).pop(),
-          onOpenReview: () async => Navigator.of(context).pop(),
+          // 新学与复习直接打开对应关卡，结束后回到编排页；没有可开的关时退回地图。
+          onOpenLearn: () => _openFromSession(context, unit, progress, false),
+          onOpenReview: () => _openFromSession(context, unit, progress, true),
+          loadComplete: _loadComplete,
         ),
       ),
     );
+  }
+
+  Future<DailyCompleteSummary?> _loadComplete() async {
+    final ledger = await const DailyPlanStore().load();
+    final today = ledger.dayRecord(DateTime.now());
+    if (today == null) return null;
+    return buildDailyComplete(today: today, ledger: ledger);
+  }
+
+  Future<void> _openFromSession(
+    BuildContext context,
+    Unit unit,
+    Progress progress,
+    bool review,
+  ) async {
+    final path = progress.path(unit);
+    final pick = review ? reviewLevel : nextLearnLevel;
+    final level = pick(
+      path,
+      progress,
+      firstLevelLocked: widget.firstLevelLocked,
+    );
+    if (level == null) {
+      Navigator.of(context).pop();
+      return;
+    }
+    await _open(unit, progress, level);
   }
 
   void _showKnowledge(BuildContext context, Unit unit, Progress progress) {
@@ -200,9 +232,20 @@ class _UnitMapPageState extends State<UnitMapPage> {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Text(
-                    '等级 ${levelForXp(xp)} · 经验 $xp',
+                  child: Row(
                     key: const ValueKey<String>('xp-badge'),
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      LevelBadge(level: levelForXp(xp)),
+                      const SizedBox(width: 8),
+                      SizedBox(
+                        width: 120,
+                        child: XpBar(
+                          current: xp - (levelForXp(xp) - 1) * xpPerLevel,
+                          total: xpPerLevel,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               );

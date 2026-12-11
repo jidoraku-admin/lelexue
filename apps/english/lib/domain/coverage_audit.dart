@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'grammar_note.dart';
 import 'unit.dart';
 import 'unit_loader.dart';
 
@@ -64,6 +65,70 @@ class CoverageAudit {
       uncoveredWords: uncoveredWords,
       uncoveredSentences: uncoveredSentences,
     );
+  }
+
+  /// 语法映射审计（EN-T-017）：每条语法小讲解映射的句型，都要出现在本单元某个关卡的
+  /// 题面或正确选项里；返回未映射到关卡的句型（未映射即缺陷）。
+  List<String> uncoveredGrammarPatterns(Unit unit, List<GrammarNote> notes) {
+    final texts = [
+      for (final l in unit.levels)
+        for (final q in l.questions) ...[
+          _normalize(q.prompt),
+          _normalize(q.options[q.answer]),
+        ],
+    ];
+    return [
+      for (final n in notes)
+        for (final p in n.patterns)
+          if (!_variants(p).any((re) => texts.any(re.hasMatch))) p,
+    ];
+  }
+
+  /// 听力映射审计（EN-T-017）：句型的某种写法要在听选题的朗读音频（stem.audio）里出现；
+  /// 返回没有任何听选题朗读的句型。
+  List<String> uncoveredListeningSentences(
+    List<String> sentences,
+    Iterable<String> listenBankSources,
+  ) {
+    final heard = <String>[
+      for (final source in listenBankSources)
+        for (final raw
+            in ((jsonDecode(source) as Map<String, dynamic>)['questions']
+                    as List? ??
+                const []))
+          if (raw is Map &&
+              raw['stem'] is Map &&
+              (raw['stem'] as Map)['audio'] is String)
+            _normalize((raw['stem'] as Map)['audio'] as String),
+    ];
+    return [
+      for (final s in sentences)
+        if (!_heard(s, heard)) s,
+    ];
+  }
+
+  /// 口语映射审计（EN-T-017）：逐词跟读需要示范音，返回在音频索引里找不到示范音的单词
+  /// （索引键忽略大小写与标点）。
+  List<String> wordsWithoutModelAudio(
+    List<String> words,
+    Iterable<String> audioIndexKeys,
+  ) {
+    final have = {for (final k in audioIndexKeys) _normalize(k)};
+    return [
+      for (final w in words)
+        if (!have.contains(_normalize(w))) w,
+    ];
+  }
+
+  /// 整句匹配；复合句型（如 `Hi, ___. I'm ___.`）没有整句音频时，按分句逐个匹配。
+  static bool _heard(String pattern, List<String> heard) {
+    if (_variants(pattern).any((re) => heard.any(re.hasMatch))) return true;
+    final parts = pattern
+        .split(RegExp(r'[,.!?]'))
+        .where((p) => _normalize(p).replaceAll('___', '').trim().isNotEmpty)
+        .toList();
+    return parts.length > 1 &&
+        parts.every((p) => _variants(p).any((re) => heard.any(re.hasMatch)));
   }
 
   static List<RegExp> _variants(String pattern) => [

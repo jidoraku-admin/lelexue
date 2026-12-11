@@ -1,6 +1,7 @@
 name: 科目循环看门狗
 
-# 每当有 PR 关闭（合并）时检查：登记表中已开通、已 lanes-approved、未 needs-decision、无在途 PR 的科目，
+# 每当有 PR 关闭（合并）时检查：登记表中已开通、已 lanes-approved、未 needs-decision 的科目
+# （决定 0074 起有在途 PR 也不跳过：循环内 claimable.py 只认领与在途 PR 不冲突的行），
 # 若当前没有该科目的循环任务在运行或排队，则派发一次循环。
 # 合并是跨科目解锁的信号（如 #92 合并后，依赖它的科目才可认领新行），因此唤醒所有科目，而不是只唤醒合并的那一个。
 # 每个科目是否真有可认领泳道由循环内的 scripts/wbs/claimable.py 判定，没有则不唤醒对话、不烧额度。
@@ -20,15 +21,43 @@ concurrency:
 
 jobs:
   watchdog:
-    runs-on: ubuntu-latest
+    # 按作业分流到 Lisa 自托管运行器：仓库变量 SELF_HOSTED_JOBS 为逗号分隔、无空格的清单（本作业的名字是 watchdog），
+    # 命中的作业用 [self-hosted, lelexue]，其余照旧托管；清空变量即全部退回托管。fork 的 PR 一律托管。
+    runs-on: ${{ (contains(format(',{0},', vars.SELF_HOSTED_JOBS), ',watchdog,') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","lelexue"]') || 'ubuntu-latest' }}
     timeout-minutes: 10
     env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # 只读查询用 App 令牌（已配置时）或 LOOP_GH_TOKEN（独立额度）；派发用 GITHUB_TOKEN
+      GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+      GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       R: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: scripts/wbs
+
+      - name: 补扫审核已通过、未合并的 PR（决定 0073）
+        # 审核步骤末尾的合并只判定一次，当时检查未完成就会错过；每次 PR 关闭时补扫全部开放 PR。合并用 PAT。
+        continue-on-error: true
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/wbs/auto_merge.py --sweep
+
+      - name: 生成 GitHub App 令牌（仓库变量 LOOP_APP_ID 已设置时；失败不影响后续）
+        id: app
+        if: vars.LOOP_APP_ID != ''
+        continue-on-error: true
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.LOOP_APP_ID }}
+          private-key: ${{ secrets.LOOP_APP_PRIVATE_KEY }}
+
       - name: 检查并派发停止的科目
+        env:
+          APP_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           set -euo pipefail
+          [ -n "${APP_TOKEN:-}" ] && export GH_TOKEN="$APP_TOKEN"
           # 登记表（main）
           gh api "repos/$R/contents/docs/automation/subjects.json?ref=main" --jq '.content' | base64 -d > subjects.json
           # 当前正在运行或排队的科目循环（按 job 名称中的科目标签）
@@ -46,10 +75,7 @@ jobs:
             case " $LABELS " in *" lanes-approved "*) ;; *) echo "$LABEL：未 lanes-approved，跳过"; continue;; esac
             case " $LABELS " in *" needs-decision "*) echo "$LABEL：needs-decision，跳过"; continue;; esac
             if echo "$ACTIVE" | grep -qx "$LABEL"; then echo "$LABEL：正在运行，跳过"; continue; fi
-            PFX=$(echo "$row" | jq -r .branch_prefix)
-            OPENPR=$(gh api "repos/$R/pulls?state=open&per_page=100" --jq "[.[] | select(.head.ref | startswith(\"$PFX\"))] | length")
-            if [ "$OPENPR" -gt 0 ]; then echo "$LABEL：有 $OPENPR 个在途 PR，等待合并事件，跳过"; continue; fi
-            gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
+            GH_TOKEN="$GH_WRITE_TOKEN" gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
               -f ref=main -f "inputs[subject]=$KEY" -f "inputs[slot]=" > /dev/null
             echo "$LABEL：已派发（$KEY）"
           done

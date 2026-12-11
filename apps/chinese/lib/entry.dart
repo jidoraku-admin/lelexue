@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
+import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
@@ -26,10 +27,12 @@ const currentChineseUnit = 1;
 /// 当前开放 §6B 第一步「字义与词义」的字音配对与偏旁选字，第二步「句中运用」的选词填空，以及第四步的阅读选择题。
 /// [userId] 由入口保存，供学习进度与计分按 UserId 存取（CH-17-b）。
 /// [loader] 与 [onAnswer] 仅供测试注入。
+/// 可选 [stage] 为学生资料中的学段（0029 第 3 条）；null 表示用学科自身起步学段。当前不改变内容（S-19-c）。
 Widget buildSubjectEntry({
   required UserId userId,
   required SubjectCode subject,
   required VoidCallback onExit,
+  Stage? stage,
   Future<ChineseUnitData> Function()? loader,
   AnswerReporter? onAnswer,
   Future<StoryChapter> Function(int chapter)? storyLoader,

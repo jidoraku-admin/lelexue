@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/domain/daily_complete.dart';
 import 'package:lelexue_english/domain/daily_gather.dart';
+import 'package:lelexue_english/domain/daily_plan.dart';
 import 'package:lelexue_english/domain/daily_session.dart';
 import 'package:lelexue_english/ui/daily_session_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -58,5 +60,89 @@ void main() {
     await tester.pump();
     expect(find.byKey(const ValueKey('session-done')), findsOneWidget);
     expect(find.byKey(const ValueKey('session-replay-story')), findsNothing);
+  });
+
+  testWidgets('连续学习满 20 分钟出现休息提示，可关闭，再满 20 分钟再次提示', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: DailySessionPage(
+          unitCode: 'U1',
+          plan: SessionPlan(hasStory: false, hasLearn: true, hasReview: false),
+          gather: _gather,
+          restTick: Duration(seconds: 1),
+          restTickCredit: Duration(minutes: 10),
+        ),
+      ),
+    );
+    const banner = ValueKey('session-rest-banner');
+    expect(find.byKey(banner), findsNothing);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byKey(banner), findsNothing);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byKey(banner), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('session-rest-dismiss')));
+    await tester.pump();
+    expect(find.byKey(banner), findsNothing);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byKey(banner), findsOneWidget);
+  });
+
+  testWidgets('完成页显示今日已完成与明日预告（EN-T-024）', (tester) async {
+    const a = DailyTask(id: 'a', kind: DailyTaskKind.learn);
+    final rec = DailyPlanDay(
+      day: DateTime(2026, 12, 11),
+      tasks: [a],
+      doneIds: {'a'},
+    );
+    final summary = buildDailyComplete(
+      today: rec,
+      ledger: DailyPlanLedger({rec.day: rec}),
+      teaserZh: '门后有只小箱子',
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: DailySessionPage(
+          unitCode: 'U1',
+          plan: const SessionPlan(
+            hasStory: false,
+            hasLearn: false,
+            hasReview: false,
+          ),
+          gather: _gather,
+          loadComplete: () async => summary,
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('session-next')));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('今日已完成，明天见'), findsOneWidget);
+    expect(find.text('今日完成 1/1 项'), findsOneWidget);
+    expect(find.textContaining('门后有只小箱子'), findsOneWidget);
+  });
+
+  testWidgets('完成页读取失败时仍显示默认完成语', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: DailySessionPage(
+          unitCode: 'U1',
+          plan: const SessionPlan(
+            hasStory: false,
+            hasLearn: false,
+            hasReview: false,
+          ),
+          gather: _gather,
+          loadComplete: () async => throw StateError('x'),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('session-next')));
+    await tester.pump();
+    await tester.pump();
+    expect(find.byKey(const ValueKey('session-done')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('session-complete-headline')),
+      findsNothing,
+    );
   });
 }

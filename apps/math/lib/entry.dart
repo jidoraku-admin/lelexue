@@ -13,6 +13,7 @@ import 'unlock/island2_unlock.dart';
 import 'unlock/island_entry_page.dart';
 import 'unlock/island_unlock.dart';
 import 'unit01/unit01_loader.dart';
+import 'units/unit_manifest.dart';
 import 'xp/xp_effects.dart';
 import 'xp/xp_ledger.dart';
 
@@ -21,10 +22,12 @@ import 'xp/xp_ledger.dart';
 final ProgressStorage _sharedStorage = InMemoryProgressStorage();
 
 /// hub 调用的学科入口。只接收 [userId] 与 [subject]，返回时调用 [onExit]。
+/// 可选 [stage] 为学生资料中的学段（0029 第 3 条）；null 表示用学科自身起步学段。当前不改变内容（S-19-c）。
 Widget buildSubjectEntry({
   required UserId userId,
   required SubjectCode subject,
   required VoidCallback onExit,
+  Stage? stage,
 }) {
   return MathEntry(
     userId: userId,
@@ -85,13 +88,14 @@ class _MathEntryState extends State<MathEntry> {
     });
   }
 
-  void _openUnit01() {
+  void _openUnit(UnitSpec spec) {
     final nav = Navigator.of(context);
     void openUnit() => nav.push(
       MaterialPageRoute(
         builder: (_) => Scaffold(
-          appBar: AppBar(title: const Text('第 1 单元 观察物体')),
+          appBar: AppBar(title: Text('第 ${spec.unitNo} 单元 ${spec.title}')),
           body: Unit01Loader(
+            unitNo: spec.unitNo,
             loadSource: widget.loadUnit01Source,
             onMasteryDrafts: _onMasteryDrafts,
           ),
@@ -217,27 +221,30 @@ class _MathEntryState extends State<MathEntry> {
           const SizedBox(height: 12),
           ElevatedButton(
             key: const Key('math-unit01'),
-            onPressed: _openUnit01,
-            child: const Text('第 1 单元 观察物体（6 关）'),
+            onPressed: () => _openUnit(unitSpecFor(1)!),
+            child: Text(unitSpecFor(1)!.entryText),
           ),
           const SizedBox(height: 12),
-          ElevatedButton(
-            key: const Key('math-island-2'),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => IslandEntryPage(
-                  island: mathIslands.firstWhere((i) => i.number == 2),
-                  level: _ledger.level,
-                  table: _unlocks,
+          for (final u in mathUnitManifest.where((u) => u.unitNo > 1)) ...[
+            ElevatedButton(
+              key: Key('math-island-${u.unitNo}'),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => IslandEntryPage(
+                    island: mathIslands.firstWhere((i) => i.number == u.unitNo),
+                    level: _ledger.level,
+                    table: _unlocks,
+                  ),
                 ),
               ),
+              child: Text(
+                _unlocks.isUnlocked(u.unitNo, _ledger.level)
+                    ? '第 ${u.unitNo} 岛 ${u.title}'
+                    : '第 ${u.unitNo} 岛 ${u.title}（升到 ${_unlocks.levelFor(u.unitNo)} 级开放）',
+              ),
             ),
-            child: Text(
-              _unlocks.isUnlocked(2, _ledger.level)
-                  ? '第 2 岛 混合运算'
-                  : '第 2 岛 混合运算（升到 ${_unlocks.levelFor(2)} 级开放）',
-            ),
-          ),
+            const SizedBox(height: 12),
+          ],
         ],
       ),
     );

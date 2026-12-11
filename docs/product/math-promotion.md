@@ -27,8 +27,20 @@
 ## 5. 禁止用语
 - 不写「提分」「保证」「名校」等效果承诺；不使用竞赛、排名施压措辞；不出现教材原文。
 
+正文草稿见 math-promotion-materials-draft.md。
+
 ## 6. 发布前清单（全部满足才可推广）
-- [ ] #191 总监验收通过（结论写入 issue）。
-- [ ] 家长页与分享文案经法务复核（未成年人、个人信息）。
-- [ ] 文案与第 2 节逐条对照实际功能。
+- [x] #191 总监验收通过（MA-11-b，PR #1947）。
+- [ ] 家长页与分享文案经法务复核（未成年人、个人信息）。分享文案与文章正文草稿见 math-promotion-materials-draft.md 第 5、6 节。
+- [x] 文案与第 2 节逐条对照实际功能（2026-12-11，见下表；「进度跨会话保留」已可宣称，见下表）。
 - [ ] 总监在 #25 确认推广开始。
+
+### 卖点与功能对照（2026-12-11）
+| 卖点 | 代码依据（apps/math） | 结论 |
+| --- | --- | --- |
+| 视角配对、观察选择，k001–k006 | lib/unit01/（已通过 MA-11-b 验收，PR #1947） | 可用 |
+| 答对得经验、升级特效、解锁第 2 岛 | lib/entry.dart（island2_unlock.dart，MA-10-c） | 可用；低正确率无升级反馈见 math-promotion-materials-draft.md §4 |
+| 概念动画可跳过 | lib/unit01/concept_animation.dart（Key concept-skip，0043） | 可用 |
+| 休息提示可关闭 | lib/unit01/rest_reminder.dart（可关闭，20 分钟后再提示；无「不再提示」） | 可用；文案写「可关闭」，不写「可永久关闭」 |
+| 进度跨会话保留 | lib/progress/math_progress.dart；lib/entry.dart 以 UserId 键存取（MA-12-a PR #1679；MA-12-b PR #1182；MA-12-c PR #1187；test/math_progress_sessions_test.dart） | 可用（经验、等级、解锁；2026-12-11 复核）；文案可写「进度自动保存」，不写跨设备同步 |
+| 首版不使用 AI | lib 内无模型调用 | 可用 |

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>指向自己的手势气泡</title>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="110" cy="96" rx="92" ry="72" fill="#ffffff"/><path d="M70 160 L50 204 L100 164 Z" fill="#ffffff"/>
+<circle cx="110" cy="64" r="20" fill="#f7d9a0"/><path d="M70 130 Q110 90 150 130 Z" fill="#f7d9a0"/>
+<path d="M110 100 V128" fill="none" stroke-width="8"/></g>
+</svg>
