@@ -83,6 +83,23 @@ const UnitAnimationSpec u4WaterSpec = UnitAnimationSpec(
   ],
 );
 
+/// 第五单元：质量守恒与供氧器（u5_01，52 秒，S2 安全提示条）。
+const UnitAnimationSpec u5MassSpec = UnitAnimationSpec(
+  animKey: 'u5_01',
+  title: '质量守恒与供氧器',
+  safetyStates: {'S2'},
+  safetyText: '安全提示：不直接闻气体，不用火焰做示范',
+  scenes: [
+    UnitScene('S0', 6, '反应前后，东西的总质量会变吗？我们称一称。'),
+    UnitScene('S1', 8, '在密闭容器里反应，天平始终是平的。'),
+    UnitScene('S2', 8, '敞口的时候，气体跑掉了，天平才会偏。'),
+    UnitScene('S3', 10, '反应时分子拆成原子，原子重新组合，种类和个数都没变。'),
+    UnitScene('S4', 6, '所以方程式两边，每种原子数要相等。'),
+    UnitScene('S5', 8, '原子的种类、数目、质量不变，总质量就不变。'),
+    UnitScene('END', 6, '想想看：简易供氧器里，质量跑去哪了？'),
+  ],
+);
+
 AnimationService buildUnitAnimationService(UnitAnimationSpec spec) {
   final s = DefaultAnimationService();
   s.register(
