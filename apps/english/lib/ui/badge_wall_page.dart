@@ -17,7 +17,7 @@ List<BadgeView> englishBadgeViews(Set<String> owned) => [
     ];
 
 /// 英语徽章页：使用共通 BadgeWall 与 CoinCounter（S-23-d）。
-/// 徽章只对应掌握表现，不付费不随机（english-reward-design §2）。
+/// 徽章只对应掌握表现，不可买、不随机（english-reward-design §2）。
 class BadgeWallPage extends StatelessWidget {
   const BadgeWallPage({super.key, required this.owned, this.coins = 0});
 
