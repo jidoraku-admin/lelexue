@@ -1,0 +1,137 @@
+// 第四章「平面镜成像」观测关页面：先预测像的位置，调节物距至少 2 档后对照。
+import 'package:material_ui/material_ui.dart';
+
+import 'ch04_mirror_image_observation.dart';
+
+class Ch04MirrorImageObservationPage extends StatefulWidget {
+  const Ch04MirrorImageObservationPage({super.key, required this.data});
+
+  final MirrorData data;
+
+  @override
+  State<Ch04MirrorImageObservationPage> createState() =>
+      _Ch04MirrorImageObservationPageState();
+}
+
+class _Ch04MirrorImageObservationPageState
+    extends State<Ch04MirrorImageObservationPage> {
+  int? _guess;
+  int? _distance;
+  final Set<int> _tried = {};
+  bool _compared = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final d = widget.data;
+    final first = d.readingFor(d.distances.first);
+    return Scaffold(
+      appBar: AppBar(title: const Text('第四章 光现象 · 平面镜成像（观测）')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text('灯灯：蜡烛立在镜前 ${first.object} 厘米处。先预测像在镜后多远，提交后不可更改。（情境为界面模拟）'),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final (i, a) in d.distances.indexed)
+                OutlinedButton(
+                  key: Key('mirror-guess-$a'),
+                  onPressed: _guess != null
+                      ? null
+                      : () => setState(() => _guess = a),
+                  child: Text('${String.fromCharCode(65 + i)}：$a 厘米'),
+                ),
+            ],
+          ),
+          if (_guess != null) ...[
+            const SizedBox(height: 12),
+            const Text('移动蜡烛（至少试 2 档）：'),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final a in d.distances)
+                  ChoiceChip(
+                    key: Key('mirror-set-$a'),
+                    label: Text('$a 厘米'),
+                    selected: _distance == a,
+                    onSelected: _compared
+                        ? null
+                        : (_) => setState(() {
+                            _distance = a;
+                            _tried.add(a);
+                          }),
+                  ),
+              ],
+            ),
+            if (_distance != null) ...[
+              SizedBox(
+                height: 80,
+                width: double.infinity,
+                child: CustomPaint(
+                  key: const Key('mirror-diagram'),
+                  painter: _MirrorImagePainter(
+                    d.readingFor(_distance!).object,
+                    d.readingFor(_distance!).image,
+                    d.distances.last,
+                    Theme.of(context).colorScheme.primary,
+                  ),
+                ),
+              ),
+              Text(
+                '读数：物到镜面 ${d.readingFor(_distance!).object} 厘米，'
+                '像到镜面 ${d.readingFor(_distance!).image} 厘米',
+              ),
+            ],
+            ElevatedButton(
+              key: const Key('mirror-compare'),
+              onPressed: canCompare(_tried) && !_compared
+                  ? () => setState(() => _compared = true)
+                  : null,
+              child: const Text('对照预测'),
+            ),
+          ],
+          if (_compared)
+            Text(mirrorConclusion(isImagePredictionCorrect(_guess!, first), d)),
+        ],
+      ),
+    );
+  }
+}
+
+class _MirrorImagePainter extends CustomPainter {
+  _MirrorImagePainter(this.object, this.image, this.maxDist, this.color);
+
+  final int object;
+  final int image;
+  final int maxDist;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final mid = size.width / 2;
+    final unit = (size.width / 2 - 16) / maxDist;
+    final y = size.height / 2;
+    final p = Paint()
+      ..color = color
+      ..strokeWidth = 3;
+    canvas.drawLine(Offset(mid, 4), Offset(mid, size.height - 4), p);
+    canvas.drawCircle(
+      Offset(mid - object * unit, y),
+      8,
+      Paint()..color = color,
+    );
+    // 虚像：空心圆
+    canvas.drawCircle(
+      Offset(mid + image * unit, y),
+      8,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_MirrorImagePainter old) =>
+      old.object != object || old.image != image;
+}

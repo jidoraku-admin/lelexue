@@ -44,6 +44,7 @@ enum GameMechanicKind {
   fallingChoice,
   cardPlay,
   guess,
+  dragBuild,
 }
 
 /// 玩法配置的公共部分。每种玩法各有一个子类。
@@ -148,6 +149,123 @@ class GuessQuestion {
 
   /// 判断某个候选是否满足该特征。
   final bool Function(GameItem candidate) matches;
+}
+
+/// 拖拽搭建的布局：free 为槽位自由摆放，grid 为行列网格。
+enum BuildLayout { free, grid }
+
+/// 判定时机：onSubmit 点「检查」才判，onPlace 每次放置即判。
+enum CheckMode { onSubmit, onPlace }
+
+/// 搭建槽位。free 布局用 x、y、w、h；grid 布局用 row、col。
+class DragSlot {
+  const DragSlot({
+    required this.id,
+    required this.acceptsKind,
+    this.x,
+    this.y,
+    this.w,
+    this.h,
+    this.row,
+    this.col,
+  });
+
+  final String id;
+  final Set<String> acceptsKind;
+  final double? x;
+  final double? y;
+  final double? w;
+  final double? h;
+  final int? row;
+  final int? col;
+}
+
+/// 可拖动的部件。框架不读取 [label] 的含义。
+class DragPart {
+  const DragPart({
+    required this.id,
+    required this.kind,
+    this.label,
+    this.hint,
+    this.reusable = false,
+  });
+
+  final String id;
+  final String kind;
+  final String? label;
+  final String? hint;
+
+  /// true 时可同时放入多个槽位（方块搭建）。
+  final bool reusable;
+}
+
+/// 槽位 id → 部件 id；空槽不出现。
+typedef Placements = Map<String, String>;
+
+/// 学科自定义判定的返回值。[perSlot] 缺省时只给整体对错。
+class JudgeResult {
+  const JudgeResult({required this.correct, this.perSlot});
+
+  final bool correct;
+  final Map<String, bool>? perSlot;
+}
+
+/// 每次判定的详细结果（接口 §10.4）。
+class BuildResult {
+  const BuildResult({
+    required this.attempt,
+    required this.perSlot,
+    required this.wrongCritical,
+    required this.completed,
+  });
+
+  final int attempt;
+  final Map<String, bool>? perSlot;
+  final List<String> wrongCritical;
+  final bool completed;
+}
+
+typedef BuildResultReporter = void Function(BuildResult r);
+
+/// 拖拽搭建（S-20，接口见 game-kit.md §10）。
+class DragBuildConfig extends GameMechanicConfig {
+  const DragBuildConfig({
+    required super.onAnswer,
+    this.onResult,
+    required this.id,
+    required this.slots,
+    required this.parts,
+    this.layout = BuildLayout.free,
+    this.solution,
+    this.judge,
+    this.ordered = false,
+    this.checkMode = CheckMode.onSubmit,
+    this.critical = const [],
+    this.lockCorrect = false,
+    this.allowHints = true,
+    this.shuffleSeed = 0,
+  });
+
+  final BuildResultReporter? onResult;
+  final String id;
+  final List<DragSlot> slots;
+  final List<DragPart> parts;
+  final BuildLayout layout;
+
+  /// 槽位 id → 部件 id；`ordered` 时 Map 的声明顺序即正确放置顺序。
+  final Map<String, String>? solution;
+  final JudgeResult Function(Placements placements)? judge;
+  final bool ordered;
+  final CheckMode checkMode;
+  final List<String> critical;
+  final bool lockCorrect;
+
+  /// 学科可关闭提示（§10.2 第 6 条）。
+  final bool allowHints;
+  final int shuffleSeed;
+
+  @override
+  GameMechanicKind get kind => GameMechanicKind.dragBuild;
 }
 
 /// 玩法入口的抽象契约。框架各玩法实现这个接口。

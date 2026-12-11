@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'data/analytics_startup.dart';
 import 'ui/unit_list_page.dart';
 
 void main() {
@@ -15,7 +16,12 @@ class LelexueEnglishApp extends StatelessWidget {
       title: '乐乐学 英语',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.green, useMaterial3: true),
-      home: const UnitListPage(),
+      home: AnalyticsFlushScope(
+        uploader: createAnalyticsUploader(),
+        // 学生登录会话尚未接入应用壳；未登录时事件留在本地队列。
+        userId: () => null,
+        child: const UnitListPage(),
+      ),
     );
   }
 }

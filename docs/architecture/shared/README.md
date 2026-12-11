@@ -16,7 +16,7 @@
 | 题库契约 question-bank | `question-bank.md` | 题目模型、校验、审核状态机、检索接口 | **题目内容存各学科自己的数据库**；共享层不集中存题 |
 | AI 网关 ai-gateway | `ai-gateway.md` | 统一入口；无学生数据走 Cloudflare（第一期），学生数据拒绝或走私有化，限流、审计、降级 | 只存调用元数据，不存学生原文 |
 | 游戏化 gamification | `gamification.md` | 消费掌握度等事件，计算经验、徽章、粟米；提供展示组件 | 共享游戏化库，只存奖励结果 |
-| 内容 content | 未写 | 版本化内容包发布（排期后再写） | — |
+| 内容 content | `content-package.md` | 版本化内容包：清单、发布指针、回滚（v0.3，S-26-a） | — |
 
 ### 1.1 学科独立存储（项目说明与 report-v3 第 3 节）
 

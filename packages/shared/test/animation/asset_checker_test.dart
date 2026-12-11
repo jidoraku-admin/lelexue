@@ -89,4 +89,22 @@ void main() {
         hasLength(2));
     expect(checkRegistration(k, AnimationKind.simulation, '', ''), isEmpty);
   });
+
+  test('来源记录：authored_by 与素材清单', () {
+    const md = '`authored_by` = `ai`\n| cat-01.webp | EN-1 |';
+    expect(checkSourcesRecord(md, ['english/cat-01.webp']), isEmpty);
+    expect(checkSourcesRecord(md, ['dog.webp']), hasLength(1));
+    expect(checkSourcesRecord('| cat-01.webp |', ['cat-01.webp']), hasLength(1));
+  });
+
+  test('静态图：svg/webp、命名、体积、头部', () {
+    final webp = [...'RIFF'.codeUnits, 0, 0, 0, 0, ...'WEBP'.codeUnits];
+    expect(checkStaticImage('english/u1/cat-01.webp', webp), isEmpty);
+    expect(checkStaticImage('english/u1/cat-01.svg', utf8.encode('<svg/>')),
+        isEmpty);
+    expect(checkStaticImage('a/Cat 1.png', webp), isNotEmpty);
+    expect(checkStaticImage('a/cat.webp', List.filled(150 * 1024 + 1, 0)),
+        hasLength(2));
+    expect(checkStaticImage('a/cat.svg', utf8.encode('hi')), isNotEmpty);
+  });
 }

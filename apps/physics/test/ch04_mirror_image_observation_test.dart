@@ -1,0 +1,64 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/ch04_mirror_image_observation.dart';
+import 'package:lelexue_physics/ch04_mirror_image_observation_page.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  final data = parseMirrorData(
+    File('assets/data/ch04-observation-mirror-image.json').readAsStringSync(),
+  );
+
+  test('像距等于物距由读数推出', () {
+    expect(data.distances, [10, 15, 20]);
+    expect(data.allEqual, isTrue);
+    expect(const MirrorReading(10, 12, true, true).equalDistance, isFalse);
+    expect(isImagePredictionCorrect(10, data.readingFor(10)), isTrue);
+    expect(isImagePredictionCorrect(15, data.readingFor(10)), isFalse);
+  });
+
+  test('至少调 2 档才可对照', () {
+    expect(canCompare({10}), isFalse);
+    expect(canCompare({10, 20}), isTrue);
+  });
+
+  test('5 道小题，4 个互不相同选项，答案下标在范围内', () {
+    expect(data.questions.length, 5);
+    for (final q in data.questions) {
+      expect(q.options.toSet().length, 4);
+      expect(q.answer, inInclusiveRange(0, 3));
+      expect(q.isCorrect(q.answer), isTrue);
+      expect(q.isCorrect((q.answer + 1) % 4), isFalse);
+    }
+  });
+
+  testWidgets('先预测、调 2 档后才能对照', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(home: Ch04MirrorImageObservationPage(data: data)),
+    );
+    expect(find.byKey(const Key('mirror-set-10')), findsNothing);
+    await tester.tap(find.byKey(const Key('mirror-guess-10')));
+    await tester.pump();
+    expect(
+      tester
+          .widget<OutlinedButton>(find.byKey(const Key('mirror-guess-15')))
+          .onPressed,
+      isNull,
+    );
+    await tester.tap(find.byKey(const Key('mirror-set-10')));
+    await tester.pump();
+    expect(
+      tester
+          .widget<ElevatedButton>(find.byKey(const Key('mirror-compare')))
+          .onPressed,
+      isNull,
+    );
+    await tester.tap(find.byKey(const Key('mirror-set-20')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('mirror-compare')));
+    await tester.pump();
+    expect(find.textContaining('预测正确'), findsOneWidget);
+    expect(find.textContaining('虚像'), findsOneWidget);
+  });
+}
