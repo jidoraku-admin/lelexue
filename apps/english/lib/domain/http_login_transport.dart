@@ -56,3 +56,23 @@ LoginTransport httpLoginTransport({
     );
   };
 }
+
+/// 真实登出传输层：`POST /api/identity/sessions/logout`，体 `{sessionToken}`。
+/// 服务端幂等；令牌只在请求体里出现，不写日志。
+LogoutTransport httpLogoutTransport({
+  required Uri baseUrl,
+  http.Client? client,
+  Duration timeout = const Duration(seconds: 10),
+}) {
+  final c = client ?? http.Client();
+  return (String sessionToken) async {
+    final base = baseUrl.toString().replaceAll(RegExp(r'/+$'), '');
+    await c
+        .post(
+          Uri.parse('$base/api/identity/sessions/logout'),
+          headers: const {'content-type': 'application/json'},
+          body: jsonEncode({'sessionToken': sessionToken}),
+        )
+        .timeout(timeout);
+  };
+}

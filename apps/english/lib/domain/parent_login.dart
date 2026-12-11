@@ -47,6 +47,9 @@ typedef LoginTransport = Future<LoginResponse> Function(
   String password,
 );
 
+/// 登出传输层：POST /sessions/logout，幂等；失败由调用方忽略（本地已清除）。
+typedef LogoutTransport = Future<void> Function(String sessionToken);
+
 /// 登录结果：成功或失败二选一。
 class LoginOutcome {
   const LoginOutcome.success(LoginSuccess this.success) : error = null;
@@ -75,9 +78,12 @@ bool isParentPassword(String password, String loginName) =>
 
 /// 家长登录控制器：同时作为 [StudentIdentity] 的来源，英语其余代码只读 userId。
 class ParentLoginController implements StudentIdentity {
-  ParentLoginController(this._transport);
+  ParentLoginController(this._transport, {LogoutTransport? logoutTransport})
+    // ignore: prefer_initializing_formals
+    : _logoutTransport = logoutTransport;
 
   final LoginTransport _transport;
+  final LogoutTransport? _logoutTransport;
   String? _userId;
   String? _sessionToken;
 
@@ -124,8 +130,15 @@ class ParentLoginController implements StudentIdentity {
     });
   }
 
+  /// 先清本地状态，再尽力通知服务端撤销令牌（identity.md §9.7，幂等）。
+  /// 网络失败不影响本地登出；令牌过期后服务端同样失效。
   void logout() {
+    final token = _sessionToken;
     _userId = null;
     _sessionToken = null;
+    final t = _logoutTransport;
+    if (token != null && t != null) {
+      t(token).catchError((Object _) {});
+    }
   }
 }
