@@ -20,28 +20,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一块巧克力平均分成 6 份，小红吃了 1 份，吃了几分之几？"
+        "text": "小红把一块蛋糕平均切成 4 块，她吃了其中 1 块，吃了这块蛋糕的几分之几？"
       },
       "options": [
         {
-          "text": "6/1"
+          "text": "1/3"
         },
         {
-          "text": "1/5"
+          "text": "1/4"
         },
         {
-          "text": "1/6"
+          "text": "4/1"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：先看是不是平均分，再数分成了几份。"
+        "hint": "视视：先看平均分成了几份。"
       },
       "explanation": {
-        "text": "平均分成 6 份，取 1 份，是 1/6。"
+        "text": "平均分成 4 份，取 1 份，是 1/4。"
       },
       "source": {
         "origin": "original",
@@ -65,28 +65,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一根彩带平均剪成 8 段，每段是全长的几分之几？"
+        "text": "一根彩带平均剪成 3 段，每段是这根彩带的几分之几？"
       },
       "options": [
         {
-          "text": "1/8"
+          "text": "1/2"
         },
         {
-          "text": "1/7"
+          "text": "3/1"
         },
         {
-          "text": "8/1"
+          "text": "1/3"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：先看是不是平均分，再数分成了几份。"
+        "hint": "视视：分成几份，分母就是几。"
       },
       "explanation": {
-        "text": "平均分成 8 段，每段是 1/8。"
+        "text": "平均分成 3 段，每段是 1/3。"
       },
       "source": {
         "origin": "original",
@@ -110,28 +110,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "妈妈把一个西瓜平均切成 2 块，爷爷和奶奶各拿 1 块，爷爷拿了西瓜的几分之几？"
+        "text": "妈妈把一张饼平均分给 2 个孩子，每个孩子分到这张饼的几分之几？"
       },
       "options": [
-        {
-          "text": "2/1"
-        },
         {
           "text": "1/2"
         },
         {
-          "text": "1/3"
+          "text": "2/1"
+        },
+        {
+          "text": "1/4"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：先看是不是平均分，再数分成了几份。"
+        "hint": "视视：两个孩子分得一样多。"
       },
       "explanation": {
-        "text": "平均分成 2 块，每块是 1/2。"
+        "text": "平均分成 2 份，每人 1/2。"
       },
       "source": {
         "origin": "original",
@@ -155,28 +155,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "下面哪种做法，涂色的 1 份可以用 1/4 表示？"
+        "text": "一条巧克力平均分成 5 小块，淘淘吃了 1 块，吃了它的几分之几？"
       },
       "options": [
         {
-          "text": "把圆分成 4 份（大小不同），涂其中 1 份"
+          "text": "1/4"
         },
         {
-          "text": "把圆平均分成 3 份，涂其中 1 份"
+          "text": "1/5"
         },
         {
-          "text": "把圆平均分成 4 份，涂其中 1 份"
+          "text": "5/1"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：先看是不是平均分，再数分成了几份。"
+        "hint": "视视：数一数一共分成几块。"
       },
       "explanation": {
-        "text": "必须平均分成 4 份，取 1 份，才是 1/4。"
+        "text": "平均分成 5 块，吃 1 块，是 1/5。"
       },
       "source": {
         "origin": "original",
@@ -200,28 +200,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "小华把一张纸平均分成 10 份，取 1 份，是这张纸的几分之几？"
+        "text": "把一个正方形纸平均折成 8 份，其中 1 份是这张纸的几分之几？"
       },
       "options": [
         {
-          "text": "1/10"
+          "text": "1/6"
         },
         {
-          "text": "10/1"
+          "text": "8/1"
         },
         {
-          "text": "1/9"
+          "text": "1/8"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：先看是不是平均分，再数分成了几份。"
+        "hint": "视视：折成 8 份，每份一样大。"
       },
       "explanation": {
-        "text": "平均分成 10 份，取 1 份，是 1/10。"
+        "text": "平均分成 8 份，1 份是 1/8。"
       },
       "source": {
         "origin": "original",
@@ -245,28 +245,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "要得到一张纸的 1/5，应该怎样做？"
+        "text": "小明把一张圆形披萨平均切成 6 块，他拿走 1 块，拿走了披萨的几分之几？"
       },
       "options": [
         {
-          "text": "平均分成 4 份，取 1 份"
+          "text": "1/6"
         },
         {
-          "text": "平均分成 5 份，取 1 份"
+          "text": "1/5"
         },
         {
-          "text": "分成 5 份，取最大的 1 份"
+          "text": "6/1"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：先看是不是平均分，再数分成了几份。"
+        "hint": "视视：平均分成 6 块。"
       },
       "explanation": {
-        "text": "1/5 表示平均分成 5 份中的 1 份。"
+        "text": "平均分成 6 份，1 块是 1/6。"
       },
       "source": {
         "origin": "original",
@@ -290,28 +290,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "分数 3/5 中，分母是几？"
+        "text": "在分数 2/7 中，分子是几？"
       },
       "options": [
         {
-          "text": "5"
+          "text": "7"
         },
         {
-          "text": "3"
+          "text": "9"
         },
         {
-          "text": "8"
+          "text": "2"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：分数线下面是分母，上面是分子。"
+        "hint": "视视：分数线上面的数叫分子。"
       },
       "explanation": {
-        "text": "分数线下面的数是分母，所以分母是 5。"
+        "text": "分数线上面的 2 是分子。"
       },
       "source": {
         "origin": "original",
@@ -335,28 +335,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "读作“七分之二”的分数是哪一个？"
+        "text": "一个分数的分母是 6，表示把整体平均分成几份？"
       },
       "options": [
         {
-          "text": "7/2"
+          "text": "6 份"
         },
         {
-          "text": "2/7"
+          "text": "1 份"
         },
         {
-          "text": "2/9"
+          "text": "12 份"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：分数线下面是分母，上面是分子。"
+        "hint": "视视：分母表示平均分成的份数。"
       },
       "explanation": {
-        "text": "读分数先读分母再读分子，七分之二写作 2/7。"
+        "text": "分母 6 表示平均分成 6 份。"
       },
       "source": {
         "origin": "original",
@@ -380,28 +380,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "分数 4/9 中，4 叫做什么？"
+        "text": "小华说：“我吃了蛋糕的 3/8。”这里的 3 表示什么？"
       },
       "options": [
         {
-          "text": "分母"
+          "text": "平均分成 3 份"
         },
         {
-          "text": "分数线"
+          "text": "取了 3 份"
         },
         {
-          "text": "分子"
+          "text": "一共 8 个"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：分数线下面是分母，上面是分子。"
+        "hint": "视视：分子表示取了几份。"
       },
       "explanation": {
-        "text": "分数线上面的数叫分子。"
+        "text": "分子 3 表示取了其中的 3 份。"
       },
       "source": {
         "origin": "original",
@@ -425,28 +425,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "在 5/8 中，表示把整体平均分成几份的数是哪个？"
+        "text": "分数 5/9 读作什么？"
       },
       "options": [
         {
-          "text": "8"
+          "text": "五分之九"
         },
         {
-          "text": "5"
+          "text": "五九分之"
         },
         {
-          "text": "13"
+          "text": "九分之五"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：分数线下面是分母，上面是分子。"
+        "hint": "视视：先读分母，再读分子。"
       },
       "explanation": {
-        "text": "分母表示平均分成的份数，是 8。"
+        "text": "分母 9、分子 5，读作九分之五。"
       },
       "source": {
         "origin": "original",
@@ -470,28 +470,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "分数 1/6 应该怎么读？"
+        "text": "下面哪个分数的分母是 4？"
       },
       "options": [
         {
-          "text": "一分之六"
+          "text": "3/4"
         },
         {
-          "text": "六分之一"
+          "text": "4/5"
         },
         {
-          "text": "六分一"
+          "text": "4/9"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：分数线下面是分母，上面是分子。"
+        "hint": "视视：分母在分数线下面。"
       },
       "explanation": {
-        "text": "先读分母再读分子，读作六分之一。"
+        "text": "3/4 的分数线下面是 4，分母是 4。"
       },
       "source": {
         "origin": "original",
@@ -515,28 +515,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "小丽把一张纸平均分成 7 份，涂了其中 3 份，写成分数后，分子是几？"
+        "text": "分数 7/10 里，分母比分子大几？"
       },
       "options": [
         {
           "text": "7"
         },
         {
-          "text": "4"
+          "text": "3"
         },
         {
-          "text": "3"
+          "text": "10"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：分数线下面是分母，上面是分子。"
+        "hint": "视视：用分母减去分子。"
       },
       "explanation": {
-        "text": "涂了 3 份，写成 3/7，分子是 3。"
+        "text": "10 − 7 = 3，分母比分子大 3。"
       },
       "source": {
         "origin": "original",
@@ -560,28 +560,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "3 个 1/5 合起来是几分之几？"
+        "text": "一块饼平均分成 5 份，小丽吃了 2 份，吃了这块饼的几分之几？"
       },
       "options": [
         {
-          "text": "1/15"
+          "text": "2/5"
+        },
+        {
+          "text": "2/3"
         },
         {
           "text": "3/5"
-        },
-        {
-          "text": "5/3"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：分母看平均分成几份，分子看取了几份。"
+        "hint": "视视：取了几份，分子就是几。"
       },
       "explanation": {
-        "text": "3 个 1/5 是 3/5。"
+        "text": "平均分成 5 份，取 2 份，是 2/5。"
       },
       "source": {
         "origin": "original",
@@ -605,11 +605,11 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一块蛋糕平均分成 8 份，小明吃了 5 份，吃了这块蛋糕的几分之几？"
+        "text": "一根绳子平均分成 8 段，用去了 3 段，用去了绳子的几分之几？"
       },
       "options": [
         {
-          "text": "8/5"
+          "text": "3/5"
         },
         {
           "text": "3/8"
@@ -620,13 +620,13 @@
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：分母看平均分成几份，分子看取了几份。"
+        "hint": "视视：用去 3 段，分子是 3。"
       },
       "explanation": {
-        "text": "8 份中取 5 份，是 5/8。"
+        "text": "分成 8 段，取 3 段，是 3/8。"
       },
       "source": {
         "origin": "original",
@@ -650,28 +650,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "4/7 里面有几个 1/7？"
+        "text": "4 个 1/7 合起来是多少？"
       },
       "options": [
         {
-          "text": "4 个"
+          "text": "4/4"
         },
         {
-          "text": "7 个"
+          "text": "1/28"
         },
         {
-          "text": "3 个"
+          "text": "4/7"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：分母看平均分成几份，分子看取了几份。"
+        "hint": "视视：几个几分之一就是几分之几。"
       },
       "explanation": {
-        "text": "4/7 就是 4 个 1/7。"
+        "text": "4 个 1/7 是 4/7。"
       },
       "source": {
         "origin": "original",
@@ -695,28 +695,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一根绳子平均分成 6 段，用去 2 段，用去了这根绳子的几分之几？"
+        "text": "把一张纸平均分成 6 份，涂了 5 份，涂色部分占这张纸的几分之几？"
       },
       "options": [
         {
-          "text": "6/2"
+          "text": "5/6"
         },
         {
-          "text": "2/6"
+          "text": "1/6"
         },
         {
-          "text": "4/6"
+          "text": "6/5"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：分母看平均分成几份，分子看取了几份。"
+        "hint": "视视：涂了 5 份，分子是 5。"
       },
       "explanation": {
-        "text": "6 段中取 2 段，是 2/6。"
+        "text": "分成 6 份，取 5 份，是 5/6。"
       },
       "source": {
         "origin": "original",
@@ -740,28 +740,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "把一张纸平均分成 9 份，涂色 4 份，没涂色的部分是几分之几？"
+        "text": "一盒彩笔，淘淘用了它的 3/10，这表示把这盒彩笔平均分成几份？"
       },
       "options": [
         {
-          "text": "4/9"
+          "text": "3 份"
         },
         {
-          "text": "9/5"
+          "text": "10 份"
         },
         {
-          "text": "5/9"
+          "text": "13 份"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：分母看平均分成几份，分子看取了几份。"
+        "hint": "视视：看分母。"
       },
       "explanation": {
-        "text": "没涂色的有 9-4=5 份，是 5/9。"
+        "text": "分母是 10，表示平均分成 10 份。"
       },
       "source": {
         "origin": "original",
@@ -785,28 +785,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "5 个 1/9 合起来是几分之几？"
+        "text": "6/9 里面有几个 1/9？"
       },
       "options": [
         {
-          "text": "5/9"
+          "text": "9 个"
         },
         {
-          "text": "4/9"
+          "text": "3 个"
         },
         {
-          "text": "9/5"
+          "text": "6 个"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：分母看平均分成几份，分子看取了几份。"
+        "hint": "视视：分子是几，就有几个。"
       },
       "explanation": {
-        "text": "5 个 1/9 是 5/9。"
+        "text": "分子是 6，所以有 6 个 1/9。"
       },
       "source": {
         "origin": "original",
@@ -830,28 +830,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "比较 3/7 和 5/7，谁大？"
+        "text": "小明吃了一块蛋糕的 3/7，小红吃了同样大蛋糕的 5/7，谁吃得多？"
       },
       "options": [
         {
-          "text": "3/7 大"
+          "text": "小明"
         },
         {
-          "text": "一样大"
+          "text": "小红"
         },
         {
-          "text": "5/7 大"
+          "text": "一样多"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：分母相同，分子大的分数就大。"
+        "hint": "视视：分母相同，分子大的大。"
       },
       "explanation": {
-        "text": "分母相同，分子大的分数大，5/7 大。"
+        "text": "分母相同，5 > 3，所以 5/7 > 3/7，小红吃得多。"
       },
       "source": {
         "origin": "original",
@@ -875,28 +875,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一块饼，小明吃了 2/9，小红吃了 6/9，谁吃得多？"
+        "text": "两根同样长的彩带，红的剪去 2/9，蓝的剪去 6/9，哪根剪去的多？"
       },
       "options": [
         {
-          "text": "小红"
-        },
-        {
-          "text": "小明"
+          "text": "红彩带"
         },
         {
           "text": "一样多"
+        },
+        {
+          "text": "蓝彩带"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：分母相同，分子大的分数就大。"
+        "hint": "视视：比较 2 和 6。"
       },
       "explanation": {
-        "text": "6/9 大于 2/9，小红吃得多。"
+        "text": "分母相同，6 > 2，蓝彩带剪去的多。"
       },
       "source": {
         "origin": "original",
@@ -920,28 +920,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "下面哪个分数最大？"
+        "text": "同样的两杯水，甲喝了 4/8，乙喝了 4/8，谁喝得多？"
       },
       "options": [
         {
-          "text": "2/8"
+          "text": "一样多"
         },
         {
-          "text": "7/8"
+          "text": "甲"
         },
         {
-          "text": "5/8"
+          "text": "乙"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：分母相同，分子大的分数就大。"
+        "hint": "视视：两个分数一样吗？"
       },
       "explanation": {
-        "text": "分母相同，分子 7 最大，所以 7/8 最大。"
+        "text": "4/8 = 4/8，一样多。"
       },
       "source": {
         "origin": "original",
@@ -965,28 +965,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "把 4/6、1/6、5/6 从小到大排，排在中间的是哪个？"
+        "text": "下面哪个分数最大？"
       },
       "options": [
         {
-          "text": "1/6"
+          "text": "3/10"
         },
         {
-          "text": "5/6"
+          "text": "7/10"
         },
         {
-          "text": "4/6"
+          "text": "5/10"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：分母相同，分子大的分数就大。"
+        "hint": "视视：分母相同，看分子。"
       },
       "explanation": {
-        "text": "从小到大是 1/6、4/6、5/6，中间是 4/6。"
+        "text": "分母都是 10，分子 7 最大，所以 7/10 最大。"
       },
       "source": {
         "origin": "original",
@@ -1010,28 +1010,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "两根同样长的绳子，甲剪去它的 3/5，乙剪去它的 2/5，哪根剪去得多？"
+        "text": "下面哪个分数最小？"
       },
       "options": [
         {
-          "text": "甲"
+          "text": "4/6"
         },
         {
-          "text": "乙"
+          "text": "5/6"
         },
         {
-          "text": "一样多"
+          "text": "1/6"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：分母相同，分子大的分数就大。"
+        "hint": "视视：分母相同，分子小的小。"
       },
       "explanation": {
-        "text": "3/5 大于 2/5，甲剪去得多。"
+        "text": "分母都是 6，分子 1 最小，所以 1/6 最小。"
       },
       "source": {
         "origin": "original",
@@ -1055,28 +1055,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "要使 □/10 比 7/10 大，□ 里可以填几？"
+        "text": "把 2/5、4/5、1/5 从小到大排，第二个是哪个？"
       },
       "options": [
         {
-          "text": "6"
+          "text": "2/5"
         },
         {
-          "text": "9"
+          "text": "1/5"
         },
         {
-          "text": "7"
+          "text": "4/5"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：分母相同，分子大的分数就大。"
+        "hint": "视视：先比分子 1、2、4。"
       },
       "explanation": {
-        "text": "分子要比 7 大，可以填 9。"
+        "text": "从小到大是 1/5、2/5、4/5，第二个是 2/5。"
       },
       "source": {
         "origin": "original",
@@ -1100,28 +1100,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "比较 1/3 和 1/5，哪个大？"
+        "text": "两张同样大的纸，甲平均分成 4 份取 1 份，乙平均分成 6 份取 1 份，谁取得多？"
       },
       "options": [
         {
-          "text": "1/3"
+          "text": "乙"
         },
         {
-          "text": "1/5"
+          "text": "一样多"
         },
         {
-          "text": "一样大"
+          "text": "甲"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：分子都是 1，分母越大，每一份越小。"
+        "hint": "视视：分得越多，每份越小。"
       },
       "explanation": {
-        "text": "分子都是 1，分母小的分数大，1/3 大。"
+        "text": "1/4 > 1/6，所以甲取得多。"
       },
       "source": {
         "origin": "original",
@@ -1145,14 +1145,14 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "两块同样大的蛋糕，甲平均分成 4 份取 1 份，乙平均分成 8 份取 1 份，谁取得多？"
+        "text": "同样的两块蛋糕，哥哥吃了 1/3，弟弟吃了 1/5，谁吃得多？"
       },
       "options": [
         {
-          "text": "乙"
+          "text": "哥哥"
         },
         {
-          "text": "甲"
+          "text": "弟弟"
         },
         {
           "text": "一样多"
@@ -1160,13 +1160,13 @@
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：分子都是 1，分母越大，每一份越小。"
+        "hint": "视视：分子都是 1，比分母。"
       },
       "explanation": {
-        "text": "1/4 大于 1/8，甲取得多。"
+        "text": "分子相同，分母小的分数大，1/3 > 1/5，哥哥吃得多。"
       },
       "source": {
         "origin": "original",
@@ -1190,28 +1190,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "下面哪个分数最小？"
+        "text": "下面哪个分数最大？"
       },
       "options": [
+        {
+          "text": "1/5"
+        },
         {
           "text": "1/2"
         },
         {
-          "text": "1/4"
-        },
-        {
-          "text": "1/6"
+          "text": "1/8"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：分子都是 1，分母越大，每一份越小。"
+        "hint": "视视：分子都是 1，分母越小越大。"
       },
       "explanation": {
-        "text": "分子都是 1，分母最大的最小，1/6 最小。"
+        "text": "分母 2 最小，所以 1/2 最大。"
       },
       "source": {
         "origin": "original",
@@ -1235,28 +1235,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "把 1/9、1/3、1/7 从大到小排，排第一的是哪个？"
+        "text": "下面哪个分数最小？"
       },
       "options": [
         {
           "text": "1/3"
         },
         {
-          "text": "1/9"
+          "text": "1/4"
         },
         {
-          "text": "1/7"
+          "text": "1/9"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：分子都是 1，分母越大，每一份越小。"
+        "hint": "视视：分母越大，每份越小。"
       },
       "explanation": {
-        "text": "分母最小的 1/3 最大。"
+        "text": "分母 9 最大，所以 1/9 最小。"
       },
       "source": {
         "origin": "original",
@@ -1280,14 +1280,14 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "两根同样长的彩带，小丽用了它的 1/6，小刚用了它的 1/10，谁用得少？"
+        "text": "同样长的两根绳子，甲用去 1/7，乙用去 1/4，谁用去的少？"
       },
       "options": [
         {
-          "text": "小丽"
+          "text": "甲"
         },
         {
-          "text": "小刚"
+          "text": "乙"
         },
         {
           "text": "一样多"
@@ -1295,13 +1295,13 @@
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：分子都是 1，分母越大，每一份越小。"
+        "hint": "视视：比较 1/7 和 1/4。"
       },
       "explanation": {
-        "text": "1/10 小于 1/6，小刚用得少。"
+        "text": "1/7 < 1/4，所以甲用去的少。"
       },
       "source": {
         "origin": "original",
@@ -1325,28 +1325,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "分子是 1 的分数，分母越大，分数怎样？"
+        "text": "把 1/6、1/2、1/4 从大到小排，第一个是哪个？"
       },
       "options": [
         {
-          "text": "越大"
+          "text": "1/4"
         },
         {
-          "text": "不变"
+          "text": "1/2"
         },
         {
-          "text": "越小"
+          "text": "1/6"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：分子都是 1，分母越大，每一份越小。"
+        "hint": "视视：分子相同，分母小的大。"
       },
       "explanation": {
-        "text": "分母越大，平均分的份数越多，每份就越小。"
+        "text": "从大到小是 1/2、1/4、1/6，第一个是 1/2。"
       },
       "source": {
         "origin": "original",
@@ -1370,28 +1370,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "2/7 + 3/7 等于多少？"
+        "text": "一块蛋糕，小明吃了它的 2/9，小红吃了它的 4/9，两人一共吃了几分之几？"
       },
       "options": [
         {
-          "text": "5/14"
+          "text": "6/9"
         },
         {
-          "text": "5/7"
+          "text": "6/18"
         },
         {
-          "text": "1/7"
+          "text": "2/9"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：分母不变，只把分子加起来或减掉。"
+        "hint": "视视：分母不变，分子相加。"
       },
       "explanation": {
-        "text": "分母不变，分子相加：2+3=5，得 5/7。"
+        "text": "2/9 + 4/9 = 6/9。"
       },
       "source": {
         "origin": "original",
@@ -1415,28 +1415,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "小明吃了一块蛋糕的 1/8，小红吃了 3/8，两人一共吃了几分之几？"
+        "text": "妈妈买了 3/10 袋糖，又买了 5/10 袋糖，一共买了几分之几袋？"
       },
       "options": [
         {
-          "text": "4/16"
+          "text": "8/20"
         },
         {
-          "text": "2/8"
+          "text": "8/10"
         },
         {
-          "text": "4/8"
+          "text": "2/10"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：分母不变，只把分子加起来或减掉。"
+        "hint": "视视：同分母相加，分母不变。"
       },
       "explanation": {
-        "text": "1/8+3/8=4/8。"
+        "text": "3/10 + 5/10 = 8/10 袋。"
       },
       "source": {
         "origin": "original",
@@ -1460,28 +1460,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "6/9 - 2/9 等于多少？"
+        "text": "1/7 + 5/7 = ？"
       },
       "options": [
         {
-          "text": "4/9"
+          "text": "6/14"
         },
         {
-          "text": "8/9"
+          "text": "4/7"
         },
         {
-          "text": "4/18"
+          "text": "6/7"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：分母不变，只把分子加起来或减掉。"
+        "hint": "视视：分子 1 + 5。"
       },
       "explanation": {
-        "text": "分母不变，分子相减：6-2=4，得 4/9。"
+        "text": "1 + 5 = 6，分母不变，是 6/7。"
       },
       "source": {
         "origin": "original",
@@ -1505,28 +1505,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一根绳子，先用去 3/10，又用去 4/10，一共用去几分之几？"
+        "text": "一根绳子，第一次用去 2/8，第二次用去 3/8，两次一共用去它的几分之几？"
       },
       "options": [
         {
-          "text": "1/10"
+          "text": "5/8"
         },
         {
-          "text": "7/10"
+          "text": "5/16"
         },
         {
-          "text": "7/20"
+          "text": "1/8"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：分母不变，只把分子加起来或减掉。"
+        "hint": "视视：两次用的相加。"
       },
       "explanation": {
-        "text": "3/10+4/10=7/10。"
+        "text": "2/8 + 3/8 = 5/8。"
       },
       "source": {
         "origin": "original",
@@ -1550,28 +1550,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "5/6 - 1/6 等于多少？"
+        "text": "3/11 + 4/11 = ？"
       },
       "options": [
         {
-          "text": "5/12"
+          "text": "7/22"
         },
         {
-          "text": "6/6"
+          "text": "7/11"
         },
         {
-          "text": "4/6"
+          "text": "1/11"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：分母不变，只把分子加起来或减掉。"
+        "hint": "视视：只加分子。"
       },
       "explanation": {
-        "text": "分母不变，分子相减：5-1=4，得 4/6。"
+        "text": "3 + 4 = 7，是 7/11。"
       },
       "source": {
         "origin": "original",
@@ -1595,28 +1595,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "2/5 + 2/5 等于多少？"
+        "text": "小红读了一本书的 1/6，又读了 2/6，一共读了这本书的几分之几？"
       },
       "options": [
         {
-          "text": "4/5"
+          "text": "3/12"
         },
         {
-          "text": "4/10"
+          "text": "1/6"
         },
         {
-          "text": "2/5"
+          "text": "3/6"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：分母不变，只把分子加起来或减掉。"
+        "hint": "视视：把读的份数加起来。"
       },
       "explanation": {
-        "text": "分母不变，分子相加：2+2=4，得 4/5。"
+        "text": "1/6 + 2/6 = 3/6。"
       },
       "source": {
         "origin": "original",
@@ -1640,28 +1640,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "1 - 2/5 等于多少？"
+        "text": "一块饼，吃了 3/8，还剩它的几分之几？"
       },
       "options": [
         {
-          "text": "2/5"
+          "text": "3/8"
         },
         {
-          "text": "1/5"
+          "text": "5/8"
         },
         {
-          "text": "3/5"
+          "text": "2/8"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：把 1 看成 1 个整体，想想它是几分之几。"
+        "hint": "视视：把整块看成 8/8。"
       },
       "explanation": {
-        "text": "把 1 看成 5/5，5/5-2/5=3/5。"
+        "text": "1 − 3/8 = 8/8 − 3/8 = 5/8。"
       },
       "source": {
         "origin": "original",
@@ -1685,28 +1685,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一块巧克力吃掉了 3/8，还剩它的几分之几？"
+        "text": "一杯果汁喝了 2/5，还剩这杯的几分之几？"
       },
       "options": [
         {
-          "text": "5/8"
+          "text": "2/5"
         },
         {
-          "text": "3/8"
+          "text": "1/5"
         },
         {
-          "text": "4/8"
+          "text": "3/5"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：把 1 看成 1 个整体，想想它是几分之几。"
+        "hint": "视视：整杯是 5/5。"
       },
       "explanation": {
-        "text": "1-3/8=8/8-3/8=5/8。"
+        "text": "1 − 2/5 = 3/5。"
       },
       "source": {
         "origin": "original",
@@ -1730,28 +1730,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一桶水用去了 1/4，还剩几分之几？"
+        "text": "7/9 − 2/9 = ？"
       },
       "options": [
         {
-          "text": "1/4"
+          "text": "5/9"
         },
         {
-          "text": "3/4"
+          "text": "5/0"
         },
         {
-          "text": "2/4"
+          "text": "9/9"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：把 1 看成 1 个整体，想想它是几分之几。"
+        "hint": "视视：分母不变，分子相减。"
       },
       "explanation": {
-        "text": "1-1/4=3/4。"
+        "text": "7 − 2 = 5，是 5/9。"
       },
       "source": {
         "origin": "original",
@@ -1775,28 +1775,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "1 - 4/9 等于多少？"
+        "text": "一根绳子用去 4/7，还剩它的几分之几？"
       },
       "options": [
         {
-          "text": "4/9"
+          "text": "4/7"
         },
         {
-          "text": "3/9"
+          "text": "3/7"
         },
         {
-          "text": "5/9"
+          "text": "1/7"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：把 1 看成 1 个整体，想想它是几分之几。"
+        "hint": "视视：用 7/7 减去 4/7。"
       },
       "explanation": {
-        "text": "把 1 看成 9/9，9/9-4/9=5/9。"
+        "text": "1 − 4/7 = 7/7 − 4/7 = 3/7。"
       },
       "source": {
         "origin": "original",
@@ -1820,28 +1820,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一根木棒锯去了它的 5/6，剩下的是它的几分之几？"
+        "text": "一张纸涂色部分是 5/6，没涂色部分是几分之几？"
       },
       "options": [
-        {
-          "text": "1/6"
-        },
         {
           "text": "5/6"
         },
         {
           "text": "4/6"
+        },
+        {
+          "text": "1/6"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：把 1 看成 1 个整体，想想它是几分之几。"
+        "hint": "视视：整张纸是 6/6。"
       },
       "explanation": {
-        "text": "1-5/6=6/6-5/6=1/6。"
+        "text": "1 − 5/6 = 1/6。"
       },
       "source": {
         "origin": "original",
@@ -1865,28 +1865,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "把一张纸看作 1，涂色部分是 2/7，没涂色的部分是几分之几？"
+        "text": "9/10 − 4/10 = ？"
       },
       "options": [
         {
-          "text": "2/7"
+          "text": "5/10"
         },
         {
-          "text": "5/7"
+          "text": "5/0"
         },
         {
-          "text": "3/7"
+          "text": "13/10"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：把 1 看成 1 个整体，想想它是几分之几。"
+        "hint": "视视：只减分子。"
       },
       "explanation": {
-        "text": "1-2/7=7/7-2/7=5/7。"
+        "text": "9 − 4 = 5，是 5/10。"
       },
       "source": {
         "origin": "original",
@@ -1910,28 +1910,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一本书，小明第一天看了它的 2/9，第二天看了 4/9，第二天比第一天多看了几分之几？"
+        "text": "一条路，第一天修了 2/9，第二天修了 3/9，两天一共修了全路的几分之几？"
       },
       "options": [
         {
-          "text": "2/9"
+          "text": "1/9"
         },
         {
-          "text": "6/9"
+          "text": "5/18"
         },
         {
-          "text": "4/9"
+          "text": "5/9"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：先想清楚是求剩下的，还是求谁多谁少。"
+        "hint": "视视：两天相加。"
       },
       "explanation": {
-        "text": "4/9-2/9=2/9。"
+        "text": "2/9 + 3/9 = 5/9。"
       },
       "source": {
         "origin": "original",
@@ -1955,28 +1955,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "两筐同样多的水果，苹果卖了 5/8，梨卖了 2/8，苹果比梨多卖了几分之几？"
+        "text": "一盒饼干，小明吃了 1/10，小红吃了 3/10，还剩这盒饼干的几分之几？"
       },
       "options": [
         {
-          "text": "7/8"
+          "text": "6/10"
         },
         {
-          "text": "3/8"
+          "text": "4/10"
         },
         {
-          "text": "5/8"
+          "text": "2/10"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：先想清楚是求剩下的，还是求谁多谁少。"
+        "hint": "视视：先算吃了多少，再用 1 去减。"
       },
       "explanation": {
-        "text": "5/8-2/8=3/8。"
+        "text": "吃了 1/10 + 3/10 = 4/10，还剩 1 − 4/10 = 6/10。"
       },
       "source": {
         "origin": "original",
@@ -2000,28 +2000,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一块菜地，黄瓜占 3/7，其余种青菜，青菜占几分之几？"
+        "text": "一桶水，用去了 4/7，还剩几分之几？"
       },
       "options": [
+        {
+          "text": "4/7"
+        },
         {
           "text": "3/7"
         },
         {
           "text": "5/7"
-        },
-        {
-          "text": "4/7"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：先想清楚是求剩下的，还是求谁多谁少。"
+        "hint": "视视：整桶是 7/7。"
       },
       "explanation": {
-        "text": "1-3/7=4/7。"
+        "text": "7/7 − 4/7 = 3/7。"
       },
       "source": {
         "origin": "original",
@@ -2045,28 +2045,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一杯牛奶，小明喝了 2/6，妹妹喝了 1/6，还剩几分之几？"
+        "text": "一块地种花占 2/8，种菜占 5/8，种花和种菜一共占这块地的几分之几？"
       },
       "options": [
         {
-          "text": "3/6"
+          "text": "3/8"
         },
         {
-          "text": "5/6"
+          "text": "7/16"
         },
         {
-          "text": "1/6"
+          "text": "7/8"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：先想清楚是求剩下的，还是求谁多谁少。"
+        "hint": "视视：两部分相加。"
       },
       "explanation": {
-        "text": "喝了 2/6+1/6=3/6，还剩 1-3/6=3/6。"
+        "text": "2/8 + 5/8 = 7/8。"
       },
       "source": {
         "origin": "original",
@@ -2090,28 +2090,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "两张同样大的纸，甲用了 7/10，乙用了 4/10，乙比甲少用了几分之几？"
+        "text": "一本书，小华第一天看了 3/12，第二天比第一天多看 2/12，第二天看了几分之几？"
       },
       "options": [
         {
-          "text": "11/10"
+          "text": "5/12"
         },
         {
-          "text": "3/10"
+          "text": "1/12"
         },
         {
-          "text": "4/10"
+          "text": "5/24"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：先想清楚是求剩下的，还是求谁多谁少。"
+        "hint": "视视：多看就是加上。"
       },
       "explanation": {
-        "text": "7/10-4/10=3/10。"
+        "text": "3/12 + 2/12 = 5/12。"
       },
       "source": {
         "origin": "original",
@@ -2135,28 +2135,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一堆沙子，先运走 1/5，又运走 2/5，还剩几分之几？"
+        "text": "一个果盘，苹果占 3/8，其余是梨，梨占几分之几？"
       },
       "options": [
         {
-          "text": "3/5"
+          "text": "3/8"
         },
         {
-          "text": "1/5"
+          "text": "5/8"
         },
         {
-          "text": "2/5"
+          "text": "4/8"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：先想清楚是求剩下的，还是求谁多谁少。"
+        "hint": "视视：把整个果盘看成 8/8。"
       },
       "explanation": {
-        "text": "运走 1/5+2/5=3/5，还剩 1-3/5=2/5。"
+        "text": "1 − 3/8 = 5/8。"
       },
       "source": {
         "origin": "original",
@@ -2180,28 +2180,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "有 8 个苹果，平均分成 4 份，每份是这些苹果的几分之几？"
+        "text": "把 12 个气球平均分成 3 份，每份是这些气球的几分之几？"
       },
       "options": [
         {
-          "text": "1/8"
+          "text": "1/3"
         },
         {
-          "text": "1/4"
+          "text": "1/12"
         },
         {
-          "text": "4/1"
+          "text": "3/12"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：先数出一共有几个，再看取了几个。"
+        "hint": "视视：分成几份，每份就是几分之一。"
       },
       "explanation": {
-        "text": "平均分成 4 份，每份是 1/4。"
+        "text": "平均分成 3 份，每份是 1/3，每份有 4 个。"
       },
       "source": {
         "origin": "original",
@@ -2225,28 +2225,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "树上有 6 只小鸟，飞走了 2 只，飞走的占小鸟总数的几分之几？"
+        "text": "10 颗糖平均分给 2 人，每人分到这些糖的几分之几？"
       },
       "options": [
         {
-          "text": "6/2"
+          "text": "1/10"
         },
         {
-          "text": "4/6"
+          "text": "1/2"
         },
         {
-          "text": "2/6"
+          "text": "2/10"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：先数出一共有几个，再看取了几个。"
+        "hint": "视视：看平均分成几份。"
       },
       "explanation": {
-        "text": "6 只里面的 2 只，是 2/6。"
+        "text": "平均分成 2 份，每人 1/2，是 5 颗。"
       },
       "source": {
         "origin": "original",
@@ -2270,28 +2270,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一盒有 10 支彩笔，其中 3 支是红色的，红色彩笔占这盒彩笔的几分之几？"
+        "text": "把 6 个梨平均分成 6 份，每份是这些梨的几分之几？"
       },
       "options": [
         {
-          "text": "3/10"
+          "text": "6/1"
         },
         {
-          "text": "10/3"
+          "text": "1/3"
         },
         {
-          "text": "7/10"
+          "text": "1/6"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：先数出一共有几个，再看取了几个。"
+        "hint": "视视：6 份里的 1 份。"
       },
       "explanation": {
-        "text": "10 支里面的 3 支，是 3/10。"
+        "text": "平均分成 6 份，每份是 1/6，每份 1 个。"
       },
       "source": {
         "origin": "original",
@@ -2315,28 +2315,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "把 12 个气球平均分成 3 份，每份是这些气球的几分之几？"
+        "text": "20 本书平均放在 4 层书架上，每层书是这些书的几分之几？"
       },
       "options": [
         {
-          "text": "1/12"
-        },
-        {
-          "text": "1/3"
-        },
-        {
           "text": "1/4"
+        },
+        {
+          "text": "1/20"
+        },
+        {
+          "text": "4/20"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：先数出一共有几个，再看取了几个。"
+        "hint": "视视：平均放 4 层，就是分成 4 份。"
       },
       "explanation": {
-        "text": "平均分成 3 份，每份是 1/3。"
+        "text": "分成 4 份，每层是 1/4，有 5 本。"
       },
       "source": {
         "origin": "original",
@@ -2360,28 +2360,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "篮子里有 9 个橘子，吃掉了 4 个，剩下的占总数的几分之几？"
+        "text": "把 15 朵花平均分成 5 束，每束占全部花的几分之几？"
       },
       "options": [
         {
-          "text": "4/9"
+          "text": "1/15"
         },
         {
-          "text": "9/5"
+          "text": "1/5"
         },
         {
-          "text": "5/9"
+          "text": "5/15"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：先数出一共有几个，再看取了几个。"
+        "hint": "视视：5 束一样多。"
       },
       "explanation": {
-        "text": "剩下 9-4=5 个，占 5/9。"
+        "text": "平均分成 5 份，每束是 1/5，有 3 朵。"
       },
       "source": {
         "origin": "original",
@@ -2405,28 +2405,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "班里有 20 人，其中男生 9 人，男生占全班人数的几分之几？"
+        "text": "把 16 个球平均分成 8 份，每份有几个，是这些球的几分之几？"
       },
       "options": [
         {
-          "text": "9/20"
+          "text": "8 个，1/2"
         },
         {
-          "text": "11/20"
+          "text": "2 个，1/16"
         },
         {
-          "text": "20/9"
+          "text": "2 个，1/8"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：先数出一共有几个，再看取了几个。"
+        "hint": "视视：16 ÷ 8，再看分成几份。"
       },
       "explanation": {
-        "text": "20 人里面的 9 人，是 9/20。"
+        "text": "16 ÷ 8 = 2（个），平均分成 8 份，每份是 1/8。"
       },
       "source": {
         "origin": "original",
@@ -2450,28 +2450,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "12 个苹果的 1/3 是多少个？"
+        "text": "一班有 15 名学生，其中 1/5 是小队长，小队长有几人？"
       },
       "options": [
         {
-          "text": "36 个"
+          "text": "5 人"
         },
         {
-          "text": "3 个"
+          "text": "3 人"
         },
         {
-          "text": "4 个"
+          "text": "10 人"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：先求 1 份是多少，再看取几份。"
+        "hint": "视视：先算 1 份有几人，用除法。"
       },
       "explanation": {
-        "text": "12÷3=4，所以是 4 个。"
+        "text": "15 ÷ 5 = 3（人）。"
       },
       "source": {
         "origin": "original",
@@ -2495,28 +2495,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一袋糖有 20 颗，小明吃了其中的 1/4，吃了多少颗？"
+        "text": "果园有 20 棵树，其中 1/4 是桃树，桃树有几棵？"
       },
       "options": [
         {
-          "text": "5 颗"
+          "text": "4 棵"
         },
         {
-          "text": "80 颗"
+          "text": "16 棵"
         },
         {
-          "text": "4 颗"
+          "text": "5 棵"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：先求 1 份是多少，再看取几份。"
+        "hint": "视视：20 平均分成 4 份。"
       },
       "explanation": {
-        "text": "20÷4=5，吃了 5 颗。"
+        "text": "20 ÷ 4 = 5（棵）。"
       },
       "source": {
         "origin": "original",
@@ -2540,28 +2540,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一根绳长 18 米，剪下它的 1/6，剪下多少米？"
+        "text": "18 个气球，红气球占 2/3，红气球有几个？"
       },
       "options": [
         {
-          "text": "108 米"
+          "text": "12 个"
         },
         {
-          "text": "3 米"
+          "text": "6 个"
         },
         {
-          "text": "12 米"
+          "text": "9 个"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：先求 1 份是多少，再看取几份。"
+        "hint": "视视：先算 1/3 是几个，再乘 2。"
       },
       "explanation": {
-        "text": "18÷6=3，剪下 3 米。"
+        "text": "18 ÷ 3 = 6（个），6 × 2 = 12（个）。"
       },
       "source": {
         "origin": "original",
@@ -2585,28 +2585,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一盒有 15 支笔，其中 2/5 是红笔，红笔有几支？"
+        "text": "一袋有 24 颗糖，小明吃了其中的 1/6，吃了几颗？"
       },
       "options": [
         {
-          "text": "3 支"
+          "text": "6 颗"
         },
         {
-          "text": "10 支"
+          "text": "4 颗"
         },
         {
-          "text": "6 支"
+          "text": "18 颗"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 2
+        "index": 1
       },
       "params": {
-        "hint": "视视：先求 1 份是多少，再看取几份。"
+        "hint": "视视：24 ÷ 6。"
       },
       "explanation": {
-        "text": "15÷5=3，3×2=6，红笔有 6 支。"
+        "text": "24 ÷ 6 = 4（颗）。"
       },
       "source": {
         "origin": "original",
@@ -2630,28 +2630,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "一本书 24 页，小红读了它的 3/8，读了多少页？"
+        "text": "40 元钱，买书花了 3/8，买书花了多少元？"
       },
       "options": [
         {
-          "text": "9 页"
+          "text": "5 元"
         },
         {
-          "text": "3 页"
+          "text": "25 元"
         },
         {
-          "text": "16 页"
+          "text": "15 元"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 0
+        "index": 2
       },
       "params": {
-        "hint": "视视：先求 1 份是多少，再看取几份。"
+        "hint": "视视：先算 1/8 是几元，再乘 3。"
       },
       "explanation": {
-        "text": "24÷8=3，3×3=9，读了 9 页。"
+        "text": "40 ÷ 8 = 5（元），5 × 3 = 15（元）。"
       },
       "source": {
         "origin": "original",
@@ -2675,28 +2675,28 @@
       "itemType": "math.apply_choice",
       "difficulty": 2,
       "stem": {
-        "text": "学校有 40 棵树，其中 1/8 是松树，松树有多少棵？"
+        "text": "一堆有 30 个苹果，卖出了 1/5 后，还剩几个？"
       },
       "options": [
         {
-          "text": "8 棵"
+          "text": "24 个"
         },
         {
-          "text": "5 棵"
+          "text": "6 个"
         },
         {
-          "text": "32 棵"
+          "text": "25 个"
         }
       ],
       "answer": {
         "kind": "choice",
-        "index": 1
+        "index": 0
       },
       "params": {
-        "hint": "视视：先求 1 份是多少，再看取几份。"
+        "hint": "视视：先算卖出多少，再用总数去减。"
       },
       "explanation": {
-        "text": "40÷8=5，松树有 5 棵。"
+        "text": "30 ÷ 5 = 6（个），30 − 6 = 24（个）。"
       },
       "source": {
         "origin": "original",
