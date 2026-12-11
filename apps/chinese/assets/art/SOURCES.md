@@ -56,3 +56,18 @@
 | story/ch3/3-8.svg | CN-U1-A-030 | 小芽开心，森林明亮 |
 
 说明：同第 1、2 章，SVG 1280×720，图内无文字、无闪烁。
+
+# 语文第 4 章（第 2 单元·金秋时节）美术来源记录（CH-50，语文-157，#2473）
+
+依据：docs/product/chinese-u2-u8-story-assets.md；docs/product/chinese-unit2-8-story-art-voice-script.md；依 0048 标注来源。通用字段（以下 6 个素材相同）：工具 = Claude Sonnet 5.5（claude-sonnet-5-5），手写 SVG 图形，不用图像模型；种子或参数 = 无；生成日期 = 2026-12-11；`authored_by` = `ai`；人工修改 = 否。提示词摘要仅含角色与画面描述，不含个人信息、学生数据、第三方 IP。
+
+| 文件 | 需求 id | 提示词摘要 |
+| --- | --- | --- |
+| story/ch4/4-1.svg | CN-U2-A-001 | 秋风谷全景，枫树与落叶，风用线条表现 |
+| story/ch4/4-2.svg | CN-U2-A-002 | 小芽站在落叶间 |
+| story/ch4/4-3.svg | CN-U2-A-003 | 枫婆婆（枫叶形和蔼老婆婆）招手，小芽在旁 |
+| story/ch4/4-4.svg | CN-U2-A-004 | 小芽听风，枫婆婆在侧，风线条 |
+| story/ch4/4-5.svg | CN-U2-A-005 | 枫婆婆居中微笑，小芽在旁，落叶 |
+| story/ch4/4-6.svg | CN-U2-A-006 | 秋风谷热闹，小芽与枫婆婆并排 |
+
+说明：SVG 1280×720，图内无文字、无闪烁；配音待 CI 生成（清单 docs/data/chinese-story-ch4-voice-manifest.json，状态 audio-pending）。

@@ -1,0 +1,44 @@
+{
+  "chapter": 4,
+  "source": "docs/data/chinese-story-ch4.json",
+  "note": "CH-50 第 2 单元配音稿清单，供离线 TTS（决定 0068 Piper）生成；音频待 CI 生成入库，仅含剧情正文，无学生数据。{玩家} 朗读为“小朋友”。上线前总监验收（0026）。",
+  "status": "audio-pending",
+  "lines": [
+    {
+      "id": "ch4-01",
+      "file": "ch4-01.wav",
+      "role": "旁白",
+      "text": "秋风谷凉爽，枫飘落，落坡。"
+    },
+    {
+      "id": "ch4-02",
+      "file": "ch4-02.wav",
+      "role": "枫婆婆",
+      "text": "枫婆婆：“小芽，小朋友，挑，读！”"
+    },
+    {
+      "id": "ch4-03",
+      "file": "ch4-03.wav",
+      "role": "旁白",
+      "text": "小芽挑，朗读：霜，枫，落，飘。"
+    },
+    {
+      "id": "ch4-04",
+      "file": "ch4-04.wav",
+      "role": "旁白",
+      "text": "小朋友读：爽，笛，湿，狂。"
+    },
+    {
+      "id": "ch4-05",
+      "file": "ch4-05.wav",
+      "role": "枫婆婆",
+      "text": "枫婆婆喜：“准，朗朗，爽！”"
+    },
+    {
+      "id": "ch4-06",
+      "file": "ch4-06.wav",
+      "role": "旁白",
+      "text": "秋风谷热闹，小芽喜。"
+    }
+  ]
+}
