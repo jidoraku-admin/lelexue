@@ -13,6 +13,7 @@ dependencies:
   flame: ^1.18.0
   rive: ^0.14.11
   lottie: ^3.3.0
+  crypto: ^3.0.3
 
 dev_dependencies:
   flutter_test:
