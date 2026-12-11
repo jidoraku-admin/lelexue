@@ -1,0 +1,16 @@
+{
+  "units": [
+    {
+      "unit": 1,
+      "title": "第一单元",
+      "questionSets": [
+        {"set": "U1A", "quizTitle": "U1 物理变化与化学变化", "label": "U1 物理变化与化学变化", "review": true},
+        {"set": "U1B", "quizTitle": "U1 仪器与基本操作", "label": "U1 仪器与基本操作", "review": true},
+        {"set": "U1A-L2", "quizTitle": "U1 应用 物理变化与化学变化", "label": "U1 应用 物理变化与化学变化（2★）", "review": true},
+        {"set": "U1B-L2", "quizTitle": "U1 应用 仪器与基本操作", "label": "U1 应用 仪器与基本操作（2★）", "review": true},
+        {"set": "U1A-L3", "quizTitle": "U1 迁移 物理变化与化学变化", "label": "U1 迁移 物理变化与化学变化（3★）", "review": true},
+        {"set": "U1B-L3", "quizTitle": "U1 迁移 仪器与基本操作", "label": "U1 迁移 仪器与基本操作（3★）", "review": true, "safetyNotice": "加热试管时，液体不超过试管容积的三分之一，并注意加热安全。"}
+      ]
+    }
+  ]
+}
