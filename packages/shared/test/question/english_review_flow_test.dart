@@ -21,7 +21,7 @@ List<Map<String, dynamic>> load() {
   final files = Directory(dir)
       .listSync()
       .whereType<File>()
-      .where((f) => f.path.endsWith('.json'))
+      .where((f) => RegExp(r'unit1_[^/]*\.json$').hasMatch(f.path))
       .toList()
     ..sort((a, b) => a.path.compareTo(b.path));
   final out = <Map<String, dynamic>>[];
