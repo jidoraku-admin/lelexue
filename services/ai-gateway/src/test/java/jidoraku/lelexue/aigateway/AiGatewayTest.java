@@ -111,4 +111,34 @@ class AiGatewayTest {
         assertEquals(List.of("answers"), log.get(0).hitFieldNames());
         assertFalse(log.get(0).toString().contains("SECRET-VALUE"));
     }
+
+    @Test
+    void embedOnlyForEmbedContentAndNeverWithStudentData() {
+        Clock clock = Clock.fixed(Instant.parse("2026-12-11T00:00:00Z"), ZoneOffset.UTC);
+        int[] calls = {0};
+        ModelBackend cloud = new ModelBackend() {
+            public String complete(GatewayRequest r) { return "ok"; }
+            public java.util.List<java.util.List<Double>> embed(GatewayRequest r) {
+                calls[0]++;
+                return List.of(List.of(1.0));
+            }
+        };
+        var g = new AiGateway(StudentDataDetector.withDefaults(), new RateLimiter(5, 60_000, clock),
+            cloud, null, log::add, clock);
+        var ok = g.embed(req(Purpose.EMBED_CONTENT, null, List.of("stem"), List.of("apple")));
+        assertEquals(Status.OK, ok.status());
+        assertEquals(1, ok.vectors().size());
+        assertEquals(Status.REJECTED, g.embed(req(Purpose.ITEM_GEN, null, List.of("stem"), List.of("a"))).status());
+        var hit = g.embed(req(Purpose.EMBED_CONTENT, null, List.of("answers"), List.of("a")));
+        assertEquals(Status.REJECTED, hit.status());
+        assertTrue(hit.rejectedFields().contains("answers"));
+        assertEquals(Status.REJECTED, g.embed(req(Purpose.EMBED_CONTENT, "u1", List.of(), List.of("a"))).status());
+        assertEquals(1, calls[0]);
+    }
+
+    @Test
+    void embedDegradesWhenBackendLacksEmbed() {
+        var r = gw(5).embed(req(Purpose.EMBED_CONTENT, null, List.of("stem"), List.of("a")));
+        assertEquals(Status.DEGRADED, r.status());
+    }
 }

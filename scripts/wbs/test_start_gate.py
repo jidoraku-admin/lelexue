@@ -44,5 +44,20 @@ class ReviewTargetRowsTest(unittest.TestCase):
         self.assertEqual(review_target_rows(rv("其他"), "数学-9999", rows), [])
 
 
+
+class EffectiveDoneTest(unittest.TestCase):
+    def test_not_started_with_merged_pr_is_not_done(self):
+        import claimable
+        orig = claimable.pr_merged
+        claimable.pr_merged = lambda n: True
+        try:
+            self.assertFalse(claimable.effective_done({"status": "未开始（依 S-10-b，PR #1333 进行中）"}))
+            self.assertFalse(claimable.effective_done({"status": "未做（PR #1 草稿）"}))
+            self.assertTrue(claimable.effective_done({"status": "在审（PR #1）"}))
+            self.assertTrue(claimable.effective_done({"status": "已完成（审核结论见 #6）"}))
+        finally:
+            claimable.pr_merged = orig
+
+
 if __name__ == "__main__":
     unittest.main()
