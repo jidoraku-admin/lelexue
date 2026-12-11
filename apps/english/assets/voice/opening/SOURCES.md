@@ -1,4 +1,13 @@
-# 开场配音资产来源（占位）
-- 配音 manifest：docs/data/english-opening-voice.json（EN-T-018）。
-- 音频由 english-concept-voice 工作流（决定 0068，Piper 离线合成，xiaoli 声线）生成后入库；入库时改写本文件为来源清单。
-- 未入库前，开场页只显示双语字幕（播放失败静默降级）。
+# opening 配音来源（决定 0068）
+
+工具：Piper TTS（MIT，离线，GitHub Actions 生成）；人工修改：无。
+
+依据：docs/product/english-user-attraction.md §2.2（EN-T-018）；生成日期：2026-12-11
+
+| 文件 | 角色 | 声线模型 | 时长(s) | 大小(B) |
+|---|---|---|---|---|
+| open-1.mp3 | xiaoli | en_US-amy-medium | 2.32 | 14332 |
+| open-2.mp3 | xiaoli | en_US-amy-medium | 2.75 | 16996 |
+| open-3.mp3 | xiaoli | en_US-amy-medium | 4.36 | 26714 |
+| open-4.mp3 | xiaoli | en_US-amy-medium | 1.95 | 12138 |
+| open-5.mp3 | xiaoli | en_US-amy-medium | 1.86 | 11667 |
