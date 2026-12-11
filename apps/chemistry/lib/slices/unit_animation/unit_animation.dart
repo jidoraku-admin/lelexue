@@ -100,6 +100,23 @@ const UnitAnimationSpec u5MassSpec = UnitAnimationSpec(
   ],
 );
 
+/// 第六单元：二氧化碳的性质与制取（u6_01，54 秒，安全提示条常驻）。
+const UnitAnimationSpec u6CarbonDioxideSpec = UnitAnimationSpec(
+  animKey: 'u6_01',
+  title: '二氧化碳的性质与制取',
+  safetyStates: {'S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'END'},
+  safetyText: '安全提示：不直接闻气体，不用火焰做示范',
+  scenes: [
+    UnitScene('S0', 6, '二氧化碳看不见，我们用实验认识它。'),
+    UnitScene('S1', 8, '大理石遇到稀盐酸，会不断放出二氧化碳。'),
+    UnitScene('S2', 8, '二氧化碳比空气重，所以用向上排空气法收集。'),
+    UnitScene('S3', 8, '石灰水变浑浊，就证明是二氧化碳。'),
+    UnitScene('S4', 8, '二氧化碳不支持燃烧，也不自己燃烧，还比空气重。'),
+    UnitScene('S5', 10, '性质决定用途：可以灭火，也可以做汽水。'),
+    UnitScene('END', 6, '根据气体的性质，你已经能选对装置了。'),
+  ],
+);
+
 AnimationService buildUnitAnimationService(UnitAnimationSpec spec) {
   final s = DefaultAnimationService();
   s.register(
