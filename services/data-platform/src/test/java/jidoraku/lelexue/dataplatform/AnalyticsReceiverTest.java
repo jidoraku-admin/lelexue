@@ -47,4 +47,16 @@ class AnalyticsReceiverTest {
         assertEquals(AnalyticsReceiver.Outcome.REJECTED, receiver.receive("not json"));
         assertEquals(AnalyticsReceiver.Outcome.REJECTED, receiver.receive("{}"));
     }
+
+    /** D-22 联调：英语 AnalyticsEventType 的 8 个 wireName 全部被接收端接受（apps/english/lib/domain/analytics.dart）。 */
+    @Test
+    void acceptsAllEnglishEventWireNames() {
+        String[] types = {"login", "practice_submit", "acceptance_submit", "review_complete",
+                "daily_plan_complete", "remediation_complete", "diagnostic_complete", "first_outpost_complete"};
+        int i = 0;
+        for (String t : types) {
+            assertEquals(AnalyticsReceiver.Outcome.ACCEPTED,
+                    receiver.receive(payload("en-u1-joint-" + i++, t, "{}")), t);
+        }
+    }
 }
