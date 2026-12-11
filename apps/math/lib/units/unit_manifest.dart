@@ -1,6 +1,17 @@
 // 单元清单（MA-30，#2053）：每个单元一条记录，入口菜单、岛屿表、加载器都从这里读取。
 // 第 2 单元起只需新增一条清单与一个数据文件，不改代码（0030 第 5 项）。
 
+/// 单元工具（MA-24/MA-33）：只辅助看题，不给答案。
+class UnitTool {
+  const UnitTool({required this.id, required this.name, required this.purpose});
+
+  final String id;
+  final String name;
+
+  /// 作用说明（占位文案，不含答案提示）。
+  final String purpose;
+}
+
 /// 一个教材单元的配置。
 class UnitSpec {
   const UnitSpec({
@@ -13,6 +24,7 @@ class UnitSpec {
     required this.unlockLevel,
     this.correctText = '对啦！你已经会从不同的地方看啦。',
     this.conceptKey,
+    this.tool,
   });
 
   /// 教材单元号（也是岛屿编号）。
@@ -42,6 +54,10 @@ class UnitSpec {
   /// 概念动画键，可为空。
   final String? conceptKey;
 
+  /// 本单元的学习辅助工具（MA-24 定稿）；第 1 单元为 null。
+  /// 开放等级取自 [unlockLevel]，不单独写死。
+  final UnitTool? tool;
+
   bool get hasData => dataFile != null;
 }
 
@@ -65,6 +81,7 @@ const List<UnitSpec> mathUnitManifest = [
     guideOpening: '视视：先算哪一步？顺序对了，答案就对啦！',
     entryText: '第 2 岛 混合运算（11 个知识点，66 题）',
     unlockLevel: 2,
+    tool: UnitTool(id: 'tool-u02-order', name: '算序笔', purpose: '自己在算式上标出先算哪一步，只做标记'),
     correctText: '对啦！顺序排对了。',
   ),
   UnitSpec(
@@ -75,6 +92,7 @@ const List<UnitSpec> mathUnitManifest = [
     guideOpening: '视视：先从最小的毫米开始吧，1 厘米里藏着 10 个 1 毫米哦！',
     entryText: '第 3 岛 量一量岛（10 个知识点，60 题）',
     unlockLevel: 3,
+    tool: UnitTool(id: 'tool-u03-ruler', name: '刻度尺', purpose: '对照毫米、分米、米的刻度，可拖动对齐'),
     correctText: '对啦！选对单位啦。',
   ),
   UnitSpec(
@@ -85,6 +103,7 @@ const List<UnitSpec> mathUnitManifest = [
     guideOpening: '视视：先从最简单的开始吧，20 元的过山车，3 个人要多少钱呢？',
     entryText: '第 4 岛 乘法游乐园（12 个知识点，72 题）',
     unlockLevel: 4,
+    tool: UnitTool(id: 'tool-u04-grid', name: '竖式格', purpose: '按数位对齐的空格，自己填写'),
     correctText: '对啦！乘得对！',
   ),
   UnitSpec(
@@ -95,6 +114,7 @@ const List<UnitSpec> mathUnitManifest = [
     guideOpening: '视视：先来数一数，拉紧的线有几个端点吧！',
     entryText: '第 5 岛 线角岛（9 个知识点，54 题）',
     unlockLevel: 5,
+    tool: UnitTool(id: 'tool-u05-corner', name: '角卡', purpose: '拖动角卡去叠比两个角的大小'),
     correctText: '对啦！答对啦！',
   ),
   UnitSpec(
@@ -105,6 +125,7 @@ const List<UnitSpec> mathUnitManifest = [
     guideOpening: '视视：把一个月饼平均分成 2 份，每份是它的几分之几呢？',
     entryText: '第 6 岛 分数小岛（10 个知识点，60 题）',
     unlockLevel: 6,
+    tool: UnitTool(id: 'tool-u06-fraction', name: '分块条', purpose: '把图形平均分成几份并涂色'),
     correctText: '对啦！分得对！',
   ),
   UnitSpec(
@@ -115,6 +136,7 @@ const List<UnitSpec> mathUnitManifest = [
     guideOpening: '视视：先热热身吧，12 × 3 等于多少呢？',
     entryText: '第 7 岛 复习总站（13 个知识点，78 题）',
     unlockLevel: 7,
+    tool: UnitTool(id: 'tool-u07-review', name: '回看册', purpose: '回看自己已掌握的知识点名称'),
     correctText: '对啦！复习得真棒！',
   ),
 ];
