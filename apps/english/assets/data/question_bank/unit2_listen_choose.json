@@ -1,0 +1,827 @@
+{
+ "unit": "u02",
+ "itemType": "listen_choose",
+ "audioNote": "stem.audio 为 assets/audio/audio_index.json 的键；音频核实归 WBS 9.6（英语-47）",
+ "validation": "not_checked: Unit 2 原文未入库（#44），原文核对完成前保持 not_checked",
+ "questions": [
+  {
+   "id": "english.g3.v1.u02.lc001",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "I have a pencil box.",
+    "text": "听一听，说话人有什么？"
+   },
+   "options": [
+    {
+     "text": "铅笔盒"
+    },
+    {
+     "text": "尺子"
+    },
+    {
+     "text": "橡皮"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I have a pencil box. 是“我有一个铅笔盒”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：说自己有物品"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc002",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Me too.",
+    "text": "听一听，同学说 I have a pencil box.，你也有，可以怎么回应？"
+   },
+   "options": [
+    {
+     "text": "Sorry."
+    },
+    {
+     "text": "Me too."
+    },
+    {
+     "text": "You're welcome!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Me too. 表示“我也是”，用来回应对方说自己有的东西。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：说自己有物品"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc003",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "I have a pencil box.",
+    "text": "听一听，哪一句和你听到的意思一致？"
+   },
+   "options": [
+    {
+     "text": "我有一个铅笔盒"
+    },
+    {
+     "text": "我找不到铅笔盒"
+    },
+    {
+     "text": "我有一把尺子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I have a ... 是“我有……”；找不到要说 I can't find my ...。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：说自己有物品"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc004",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "I can't find my ruler.",
+    "text": "听一听，说话人找不到什么？"
+   },
+   "options": [
+    {
+     "text": "橡皮"
+    },
+    {
+     "text": "书包"
+    },
+    {
+     "text": "尺子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "I can't find my ruler. 是“我找不到我的尺子”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：说找不到物品"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc005",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "I can't find my eraser.",
+    "text": "听一听，说话人现在需要什么帮助？"
+   },
+   "options": [
+    {
+     "text": "说谢谢"
+    },
+    {
+     "text": "帮忙找橡皮"
+    },
+    {
+     "text": "借一支笔"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "I can't find my ... 表示找不到，需要别人帮忙找。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：说找不到物品"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc006",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "I can't find my schoolbag.",
+    "text": "听一听，哪一句说的是同一件事？"
+   },
+   "options": [
+    {
+     "text": "我找不到我的书包"
+    },
+    {
+     "text": "这是书包吗？"
+    },
+    {
+     "text": "我有一个书包"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I can't find my schoolbag. 是“我找不到我的书包”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：说找不到物品"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc007",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Can I use your pen?",
+    "text": "听一听，说话人想借什么？"
+   },
+   "options": [
+    {
+     "text": "钢笔"
+    },
+    {
+     "text": "尺子"
+    },
+    {
+     "text": "橡皮"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Can I use your pen? 是“我可以用你的钢笔吗？”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：请求借用"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc008",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Can I use your ruler?",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "说找不到尺子"
+    },
+    {
+     "text": "说自己有尺子"
+    },
+    {
+     "text": "请求借用尺子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Can I use your ...? 用来请求借用别人的东西。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：请求借用"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc009",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Can I use your eraser?",
+    "text": "听一听，同学想借橡皮，你愿意借，可以怎么回答？"
+   },
+   "options": [
+    {
+     "text": "I can't find my eraser."
+    },
+    {
+     "text": "Me too."
+    },
+    {
+     "text": "Sure, here you are."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "愿意借时说 Sure, here you are.，并把东西递给对方。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：请求借用"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc010",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Sure, here you are.",
+    "text": "听一听，说话人是什么意思？"
+   },
+   "options": [
+    {
+     "text": "同意并递东西"
+    },
+    {
+     "text": "说抱歉没有"
+    },
+    {
+     "text": "说找不到"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Sure, here you are. 是“当然可以，给你”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：同意与递送"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc011",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Here you are.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "夸赞物品"
+    },
+    {
+     "text": "请求借用"
+    },
+    {
+     "text": "递给对方东西"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Here you are. 是把东西递给别人时说的话。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：同意与递送"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc012",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Sure, here you are.",
+    "text": "听一听，别人问 Can I use your pen?，这句话是怎样的回答？"
+   },
+   "options": [
+    {
+     "text": "同意并递笔"
+    },
+    {
+     "text": "夸赞"
+    },
+    {
+     "text": "拒绝"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Sure 表示同意，here you are 表示递给你。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：同意与递送"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc013",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Sorry, I don't have a ruler.",
+    "text": "听一听，说话人没有什么？"
+   },
+   "options": [
+    {
+     "text": "尺子"
+    },
+    {
+     "text": "铅笔盒"
+    },
+    {
+     "text": "橡皮"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Sorry, I don't have a ruler. 是“抱歉，我没有尺子”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：抱歉说没有"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc014",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Sorry, I don't have a pencil box.",
+    "text": "听一听，别人想借铅笔盒，这句话是什么意思？"
+   },
+   "options": [
+    {
+     "text": "我也有铅笔盒"
+    },
+    {
+     "text": "可以借给你"
+    },
+    {
+     "text": "抱歉，没有铅笔盒"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Sorry, I don't have a ... 用来礼貌地说自己没有。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：抱歉说没有"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc015",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Sorry, I don't have a ball.",
+    "text": "听一听，说话人为什么不能借给你？"
+   },
+   "options": [
+    {
+     "text": "因为没有"
+    },
+    {
+     "text": "因为很喜欢"
+    },
+    {
+     "text": "因为找不到"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "don't have 表示“没有”，所以不能借。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：抱歉说没有"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc016",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Thank you!",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "道谢"
+    },
+    {
+     "text": "告别"
+    },
+    {
+     "text": "问名字"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Thank you! 是“谢谢”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：道谢与回应"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc017",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "You're welcome!",
+    "text": "听一听，这句话在回应什么？"
+   },
+   "options": [
+    {
+     "text": "别人问名字"
+    },
+    {
+     "text": "别人说谢谢"
+    },
+    {
+     "text": "别人说再见"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "别人说 Thank you! 时，回答 You're welcome!（不客气）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：道谢与回应"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc018",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k006"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "You're welcome!",
+    "text": "听一听，同学接过笔对你说 Thank you!，你应该说什么？"
+   },
+   "options": [
+    {
+     "text": "You're welcome!"
+    },
+    {
+     "text": "Me too."
+    },
+    {
+     "text": "Sorry."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回应道谢用 You're welcome!。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：道谢与回应"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc019",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k007"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "It's nice!",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "夸赞物品"
+    },
+    {
+     "text": "请求借用"
+    },
+    {
+     "text": "说找不到"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "It's nice! 是“它真好”，用来夸赞物品。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：夸赞物品"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc020",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k007"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "It's nice!",
+    "text": "听一听，你看到同学的新书包，可以说哪一句？"
+   },
+   "options": [
+    {
+     "text": "Sorry, I don't have one."
+    },
+    {
+     "text": "I can't find it."
+    },
+    {
+     "text": "It's nice!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "夸赞别人的东西可以说 It's nice!。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：夸赞物品"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u02.lc021",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u02.k007"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "It's so nice!",
+    "text": "听一听，这句话和 It's nice! 相比，语气怎样？"
+   },
+   "options": [
+    {
+     "text": "在拒绝"
+    },
+    {
+     "text": "在道歉"
+    },
+    {
+     "text": "更夸张，更喜欢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "so 让语气更强，“真的很好”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：夸赞物品"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  }
+ ]
+}
