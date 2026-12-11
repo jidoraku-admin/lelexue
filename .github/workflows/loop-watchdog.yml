@@ -31,6 +31,18 @@ jobs:
       GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       R: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: scripts/wbs
+
+      - name: 补扫审核已通过、未合并的 PR（决定 0073）
+        # 审核步骤末尾的合并只判定一次，当时检查未完成就会错过；每次 PR 关闭时补扫全部开放 PR。合并用 PAT。
+        continue-on-error: true
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/wbs/auto_merge.py --sweep
+
       - name: 生成 GitHub App 令牌（仓库变量 LOOP_APP_ID 已设置时；失败不影响后续）
         id: app
         if: vars.LOOP_APP_ID != ''
