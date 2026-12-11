@@ -11,12 +11,14 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from claimable import (claimed_ids, dep_done, dep_ids, effective_done, load_rows,  # noqa: E402
-                       start_decisions, start_gate_blocked)
+                       num_deps, num_index, start_decisions, start_gate_blocked)
 
 
 def is_review(r, rid):
     # 审核/验收行；以及标注「未定稿」的开发行（定稿由审核泳道完成，决定 0063）
-    return "RV" in rid or "审核" in r["lane"] or "总监" in r["owner"] or "未定稿" in r["status"] or "待总监定稿" in r["status"]
+    # 泳道写「总监泳道」「总监-C」的行（英语 WBS 的审核/验收行）claimable.py 不认领，这里必须派发，否则两边都不管
+    return ("RV" in rid or "审核" in r["lane"] or "总监" in r["lane"] or "总监" in r["owner"]
+            or "未定稿" in r["status"] or "待总监定稿" in r["status"])
 
 
 def review_target_rows(r, pre, rows):
@@ -37,6 +39,7 @@ def review_target_rows(r, pre, rows):
 def pending_rows(key, rows, claimed):
     """某科依赖已完成、尚无人执行的审核/验收行（供 review_slots.py 复用）。"""
     out = []
+    idx = None
     started = set(start_decisions().get(key, {}))
     for rid, r in rows.items():
         if not r["file"].startswith(f"wbs-{key}"):
@@ -67,6 +70,12 @@ def pending_rows(key, rows, claimed):
             continue
         deps = dep_ids(r["dep"] + " " + s, rows)
         if not all(dep_done(t, rows)[0] for t in deps):
+            continue
+        # 数字式依赖（英语 WBS 的「3.3」「23.2」）：只看同一 WBS 文件中二级功能编号相同的行
+        if idx is None:
+            idx = num_index(rows)
+        if not all(effective_done(rows[x]) for t in num_deps(r["dep"], idx)
+                   for x in idx[t] if rows[x]["file"] == r["file"]):
             continue
         out.append({"id": rid, "title": r["title"], "lane": r["lane"], "status": s})
     return out
