@@ -15,12 +15,17 @@ class ConceptAnimation002Page extends StatelessWidget {
       ? 'assets/art/concept/002/bg-branch.svg'
       : 'assets/art/concept/002/bg-road.svg';
 
+  /// 配音路径（manifest 中 c2-2～c2-6 有配音，c2-1 无）；音频由 0068 工作流入库，
+  /// 缺文件时播放器捕获异常，只显示字幕。
+  static String? voicePath(String shot) =>
+      shot == 'c2-1' ? null : 'voice/concept/002/$shot.mp3';
+
   @override
   Widget build(BuildContext context) => StoryPlayerPage(
     title: '告别',
     playerName: playerName,
     segments: const [concept002Segment],
     artPathOf: artPath,
-    voiceOf: (_) => null,
+    voiceOf: voicePath,
   );
 }

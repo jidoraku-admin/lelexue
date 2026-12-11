@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/av_safety.dart';
 import '../domain/daily_gather.dart';
 import '../domain/daily_session.dart';
 import '../domain/story_player.dart';
@@ -20,6 +23,8 @@ class DailySessionPage extends StatefulWidget {
     this.storySegments,
     this.onOpenLearn,
     this.onOpenReview,
+    this.restTick = const Duration(minutes: 1),
+    this.restTickCredit,
   });
 
   final String unitCode;
@@ -32,12 +37,37 @@ class DailySessionPage extends StatefulWidget {
   final AsyncCallback? onOpenLearn;
   final AsyncCallback? onOpenReview;
 
+  /// 休息提示的计时粒度（0043 第 5 条：连续学习约 20 分钟提示休息）。
+  final Duration restTick;
+
+  /// 每次计时累计的学习时长；默认等于 [restTick]，测试可放大以快进。
+  final Duration? restTickCredit;
+
   @override
   State<DailySessionPage> createState() => _DailySessionPageState();
 }
 
 class _DailySessionPageState extends State<DailySessionPage> {
   late final DailySession _session = DailySession(widget.plan);
+  final RestReminder _rest = RestReminder();
+  Timer? _restTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _restTimer = Timer.periodic(widget.restTick, (_) {
+      if (!mounted) return;
+      setState(
+        () => _rest.addStudyTime(widget.restTickCredit ?? widget.restTick),
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _restTimer?.cancel();
+    super.dispose();
+  }
 
   static String _label(SessionPhase p) => switch (p) {
     SessionPhase.gather => '集结',
@@ -73,6 +103,19 @@ class _DailySessionPageState extends State<DailySessionPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (_rest.shouldShow)
+            Card(
+              key: const ValueKey('session-rest-banner'),
+              child: ListTile(
+                leading: const Icon(Icons.self_improvement),
+                title: const Text('已经学了一会儿啦，歇一歇，看看远处吧。'),
+                trailing: TextButton(
+                  key: const ValueKey('session-rest-dismiss'),
+                  onPressed: () => setState(_rest.dismiss),
+                  child: const Text('知道了'),
+                ),
+              ),
+            ),
           Wrap(
             spacing: 8,
             children: [
