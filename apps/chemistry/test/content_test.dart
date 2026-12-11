@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/chemistry_content.dart';
+import 'unit1_fixture.dart';
 
 final _kpPattern = RegExp(r'^chemistry\.g\d+\.v\d+\.u\d+\.k\d{3}$');
 
