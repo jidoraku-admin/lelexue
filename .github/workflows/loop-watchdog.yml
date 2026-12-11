@@ -1,6 +1,7 @@
 name: 科目循环看门狗
 
-# 每当有 PR 关闭（合并）时检查：登记表中已开通、已 lanes-approved、未 needs-decision、无在途 PR 的科目，
+# 每当有 PR 关闭（合并）时检查：登记表中已开通、已 lanes-approved、未 needs-decision 的科目
+# （决定 0074 起有在途 PR 也不跳过：循环内 claimable.py 只认领与在途 PR 不冲突的行），
 # 若当前没有该科目的循环任务在运行或排队，则派发一次循环。
 # 合并是跨科目解锁的信号（如 #92 合并后，依赖它的科目才可认领新行），因此唤醒所有科目，而不是只唤醒合并的那一个。
 # 每个科目是否真有可认领泳道由循环内的 scripts/wbs/claimable.py 判定，没有则不唤醒对话、不烧额度。
@@ -23,7 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # 只读查询用 LOOP_GH_TOKEN（独立额度）；派发用 GITHUB_TOKEN
+      GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+      GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       R: ${{ github.repository }}
     steps:
       - name: 检查并派发停止的科目
@@ -46,10 +49,7 @@ jobs:
             case " $LABELS " in *" lanes-approved "*) ;; *) echo "$LABEL：未 lanes-approved，跳过"; continue;; esac
             case " $LABELS " in *" needs-decision "*) echo "$LABEL：needs-decision，跳过"; continue;; esac
             if echo "$ACTIVE" | grep -qx "$LABEL"; then echo "$LABEL：正在运行，跳过"; continue; fi
-            PFX=$(echo "$row" | jq -r .branch_prefix)
-            OPENPR=$(gh api "repos/$R/pulls?state=open&per_page=100" --jq "[.[] | select(.head.ref | startswith(\"$PFX\"))] | length")
-            if [ "$OPENPR" -gt 0 ]; then echo "$LABEL：有 $OPENPR 个在途 PR，等待合并事件，跳过"; continue; fi
-            gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
+            GH_TOKEN="$GH_WRITE_TOKEN" gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
               -f ref=main -f "inputs[subject]=$KEY" -f "inputs[slot]=" > /dev/null
             echo "$LABEL：已派发（$KEY）"
           done

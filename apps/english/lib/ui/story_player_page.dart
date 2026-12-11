@@ -6,14 +6,24 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/speech_player.dart';
 import '../data/story_repository.dart';
+import '../domain/story_hook.dart';
 import '../domain/story_player.dart';
 
 /// 故事播放器（WBS 6.5）：镜头图 + 配音 + 双语字幕（中文在英文下方）。
 /// 可跳过本段/整个故事、可重看，不计分、段末不弹题（R-1）。
+/// 传入 [hookState] 时，在断点段末停下（WBS 4.4，EN-T-021）。
 class StoryPlayerPage extends StatefulWidget {
-  const StoryPlayerPage({super.key, this.playerName = '', this.segments});
+  const StoryPlayerPage({
+    super.key,
+    this.playerName = '',
+    this.segments,
+    this.hookState,
+  });
 
   final String playerName;
+
+  /// 断点与悬念；为空则不设断点。练习完成（已解锁）后才继续后续段。
+  final StoryHookState? hookState;
 
   /// 测试可直接传入；为空则读取 Unit 1 故事数据。
   final List<StorySegment>? segments;
@@ -49,6 +59,7 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
     final p = _player;
     final cue = p?.currentCue;
     if (p == null || p.isFinished || cue == null) return;
+    if (widget.hookState?.blocksStory ?? false) return;
     _timer = Timer(cue.duration, () => _advance(p.next));
     _playVoice(cue.shot);
   }
@@ -66,7 +77,27 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
 
   void _advance(void Function() action) {
     if (!mounted) return;
-    setState(action);
+    final p = _player;
+    final hs = widget.hookState;
+    setState(() {
+      final before = p?.segmentIndex ?? 0;
+      final wasFinished = p?.isFinished ?? false;
+      action();
+      if (p == null || hs == null || wasFinished) return;
+      if (p.isFinished || p.segmentIndex != before) {
+        // 跳过整个故事时也停在断点，不越过断点段。
+        final at = p.isFinished && before < hs.hook.breakSegment
+            ? hs.hook.breakSegment
+            : (p.isFinished ? p.segments.length - 1 : before);
+        if (hs.onSegmentEnd(at) && p.isFinished) {
+          final next = hs.hook.breakSegment + 1;
+          if (next < p.segments.length) p.replaySegment(next);
+        }
+      }
+      if (p.isFinished && hs.phase == StoryHookPhase.unlocked) {
+        hs.onEpisodeEnd();
+      }
+    });
     _enterCue();
   }
 
@@ -94,6 +125,8 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
       ),
       body: p == null
           ? const Center(child: CircularProgressIndicator())
+          : (widget.hookState?.blocksStory ?? false)
+          ? _buildBreak(widget.hookState!)
           : p.isFinished
           ? _buildFinished(p)
           : _buildCue(p),
@@ -146,6 +179,29 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
               onPressed: () => _advance(p.skipSegment),
               child: const Text('跳过本段'),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 断点：小乐说“这下只能靠你了”，不计分，只引导去练习。
+  Widget _buildBreak(StoryHookState hs) {
+    return Center(
+      key: const Key('story-break'),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            hs.prompt ?? '',
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          FilledButton(
+            key: const Key('story-break-practice'),
+            onPressed: () => Navigator.of(context).maybePop(),
+            child: const Text('去练习'),
           ),
         ],
       ),
