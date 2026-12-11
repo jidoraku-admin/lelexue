@@ -45,7 +45,7 @@ class UnitSpec {
   bool get hasData => dataFile != null;
 }
 
-/// 三年级上册单元清单。第 1 单元行为与此前一致；第 2 单元数据待 MA-16 入库。
+/// 三年级上册单元清单。第 1 单元行为与此前一致；第 2 单元数据由 MA-17 导入。
 const List<UnitSpec> mathUnitManifest = [
   UnitSpec(
     unitNo: 1,
@@ -60,10 +60,10 @@ const List<UnitSpec> mathUnitManifest = [
   UnitSpec(
     unitNo: 2,
     title: '混合运算',
-    dataFile: null,
+    dataFile: 'assets/data/math-g3-unit02-items.json',
     allowedGames: {'observe_choice'},
     guideOpening: '视视：先算哪一步？顺序对了，答案就对啦！',
-    entryText: '第 2 岛 混合运算',
+    entryText: '第 2 岛 混合运算（11 个知识点，66 题）',
     unlockLevel: 2,
     correctText: '对啦！顺序排对了。',
   ),
