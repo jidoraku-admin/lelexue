@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><title>栗子镇广场</title>
+<rect width="1280" height="720" fill="#fde7c4"/><rect y="500" width="1280" height="220" fill="#cfe3a6"/>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="640" cy="620" rx="420" ry="70" fill="#e8c88f"/>
+<path d="M140 520 V300" fill="none" stroke-width="14"/><circle cx="140" cy="260" r="90" fill="#9fcf7a"/>
+<path d="M1140 520 V320" fill="none" stroke-width="14"/><circle cx="1140" cy="280" r="80" fill="#9fcf7a"/>
+<circle cx="980" cy="140" r="56" fill="#f4a65a"/>
+<rect x="540" y="330" width="200" height="170" rx="12" fill="#f7d9a0"/><path d="M520 330 L640 250 L760 330 Z" fill="#e58a6b"/>
+</g>
+</svg>
