@@ -10,6 +10,16 @@ import 'race_story.dart';
 /// 动画故事的资源键（登记见 [storyServiceFor]）。
 final storyAnimationKey = AnimationKey('physics.ch01.story_race');
 
+/// 第二章「回声山谷」动画故事的资源键（PH-206）。
+final echoAnimationKey = AnimationKey('physics.ch02.story_echo');
+
+/// 第二章故事服务：登记为一次性动画，无引擎时回退 widget。
+AnimationService echoServiceFor() {
+  final s = DefaultAnimationService();
+  s.register(echoAnimationKey, AnimationKind.oneShot);
+  return s;
+}
+
 /// 默认服务：登记为一次性动画，无引擎时回退 widget。
 AnimationService storyServiceFor() {
   final s = DefaultAnimationService();
@@ -22,11 +32,13 @@ class StoryChain extends StatefulWidget {
     super.key,
     this.segments = raceStory,
     required this.service,
+    this.animationKey,
     this.onFinished,
   });
 
   final List<StorySegment> segments;
   final AnimationService service;
+  final AnimationKey? animationKey;
 
   /// 全部播完或被跳过后回调；参数 true 表示被跳过。
   final void Function(bool skipped)? onFinished;
@@ -59,7 +71,7 @@ class _StoryChainState extends State<StoryChain> {
         ConceptPlayer(
           key: ValueKey(seg.id),
           segment: seg,
-          animationKey: storyAnimationKey,
+          animationKey: widget.animationKey ?? storyAnimationKey,
           service: widget.service,
           onFinished: _onSegmentDone,
         ),
