@@ -39,13 +39,33 @@ class ReviewSession {
   bool get isEmpty => cards.isEmpty;
 }
 
-class Ch01ReviewSelector {
-  const Ch01ReviewSelector(
+/// 第二章复习题库文件（PH-205，物理-31）。
+const ch02ReviewAsset = 'assets/data/ch02-review.json';
+
+/// 第二章知识点名称（编号以 ch02-review.json 登记为准）。
+const ch02KnowledgePointNames = <String, String>{
+  'physics.g8.v1.u02.k001': '声音的产生',
+  'physics.g8.v1.u02.k002': '声音的传播',
+  'physics.g8.v1.u02.k003': '音调与频率',
+  'physics.g8.v1.u02.k004': '超声与次声的应用',
+  'physics.g8.v1.u02.k005': '回声定位',
+  'physics.g8.v1.u02.k006': '分贝与噪声控制',
+};
+
+/// 复习题选取，按章注入知识点名称（PH-205 泛化；第一章为默认）。
+class ReviewSelector {
+  const ReviewSelector(
     this.bank, {
     this.pointsPerSession = 3,
     this.questionsPerPoint = 2,
     this.names = ch01KnowledgePointNames,
   });
+
+  /// 第二章：知识点名称换为第二章，其余参数不变。
+  const ReviewSelector.ch02(this.bank)
+      : pointsPerSession = 3,
+        questionsPerPoint = 2,
+        names = ch02KnowledgePointNames;
 
   final QuestionBank bank;
   final int pointsPerSession;
@@ -92,3 +112,6 @@ class Ch01ReviewSelector {
     return wrongFirst.take(count).toList();
   }
 }
+
+/// 第一章选题器（保留原名，行为不变）。
+typedef Ch01ReviewSelector = ReviewSelector;
