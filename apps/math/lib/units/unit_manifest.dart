@@ -25,6 +25,7 @@ class UnitSpec {
     required this.unlockLevel,
     this.correctText = '对啦！你已经会从不同的地方看啦。',
     this.conceptKey,
+    this.conceptKeys = const [],
     this.tool,
     this.applyDataFile,
   });
@@ -59,6 +60,9 @@ class UnitSpec {
   /// 概念动画键，可为空。
   final String? conceptKey;
 
+  /// 单元内全部概念动画键（MA-32-b；同一单元两段以 _a、_b 结尾，见 MA-30 约定）。
+  final List<String> conceptKeys;
+
   /// 本单元的工具；第 1 单元为 null（总监裁定不含工具）。
   final ToolSpec? tool;
 
@@ -86,6 +90,8 @@ const List<UnitSpec> mathUnitManifest = [
     guideOpening: '视视：先算哪一步？顺序对了，答案就对啦！',
     entryText: '第 2 岛 混合运算（11 个知识点，66 题）',
     unlockLevel: 2,
+    conceptKey: 'u02_order_a',
+    conceptKeys: ['u02_order_a', 'u02_paren_b'],
     tool: ToolSpec(id: 'tool-u02-order', name: '算序笔'),
     correctText: '对啦！顺序排对了。',
   ),

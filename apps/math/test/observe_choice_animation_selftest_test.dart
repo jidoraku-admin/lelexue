@@ -24,7 +24,7 @@ void main() {
   Unit01Item byK(String k) => items.firstWhere((i) => i.id.endsWith(k));
 
   test('视觉健康：单段 ≤ 60 秒，镜头切换不超过每秒 3 次，字幕对比度 ≥ 4.5', () {
-    expect(ConceptKind.values.length, 5);
+    expect(ConceptKind.values.length, 7); // MA-32-b 增加第 2 单元两段
     for (final kind in ConceptKind.values) {
       final d = conceptDurationOf(kind);
       expect(d.inSeconds, lessThanOrEqualTo(60), reason: kind.name);
