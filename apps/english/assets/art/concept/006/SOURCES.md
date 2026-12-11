@@ -1,3 +1,7 @@
-# 知识点动画 006 art 资产来源（占位）
-- 本目录已在 pubspec.yaml 预先登记（WBS S-44-02，决定 0074）：知识点动画 001～006 的素材入库时不必再改 pubspec.yaml，六行可并行开发，互不冲突。
-- 素材入库时由对应 WBS 行（EN-T-036～041）把本文件改写为来源清单（工具、人工修改、依据、日期）。
+# 知识点动画 006（互相介绍）资产来源
+- 关联：#2、#885；EN-T-041；分镜 docs/product/english-u1-concept-anim-006.md（审核通过：english-u1-concept-anim-review-2026-12-08.md）
+- 来源：原创矢量，按 english-art-spec.md 手工绘制，无第三方素材；日期 2026-12-11；未用位图。
+- 场景 1 张（1280×720）：bg-plaza（栗子镇广场）；图内无文字。
+- 图标 5 张（220×220）：wave-icon（挥手，与 002 同款）、bubble（头像气泡）、nameplate（名牌）、block-hi（积木 Hi 名字）、block-im（积木 I'm 名字）；头像与名字由播放器叠加，图内无文字。
+- 角色复用 art 目录下 xiaoli、abu、tuantuan 三个 svg，不改造型。
+- 未含：播放器接入与场景/图标的调用，另行处理。

@@ -107,6 +107,19 @@ class CoverageAudit {
     ];
   }
 
+  /// 口语映射审计（EN-T-017）：逐词跟读需要示范音，返回在音频索引里找不到示范音的单词
+  /// （索引键忽略大小写与标点）。
+  List<String> wordsWithoutModelAudio(
+    List<String> words,
+    Iterable<String> audioIndexKeys,
+  ) {
+    final have = {for (final k in audioIndexKeys) _normalize(k)};
+    return [
+      for (final w in words)
+        if (!have.contains(_normalize(w))) w,
+    ];
+  }
+
   /// 整句匹配；复合句型（如 `Hi, ___. I'm ___.`）没有整句音频时，按分句逐个匹配。
   static bool _heard(String pattern, List<String> heard) {
     if (_variants(pattern).any((re) => heard.any(re.hasMatch))) return true;
