@@ -187,7 +187,8 @@ jobs:
           --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci-root-only-ephemeral"
           --health-interval=5s
           --health-timeout=5s
-          --health-retries=30
+          --health-retries=60
+          --tmpfs /var/lib/mysql
     env:
       IDENTITY_TEST_DB_USER: identity_ci
       IDENTITY_TEST_DB_PASSWORD: ci-ephemeral-password
