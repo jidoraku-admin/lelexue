@@ -7,4 +7,5 @@ export 'coin_counter.dart';
 export 'level_badge.dart';
 export 'notification_list.dart';
 export 'reward_toast.dart';
+export 'sort_order_view.dart';
 export 'xp_bar.dart';
