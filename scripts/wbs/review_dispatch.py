@@ -10,7 +10,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from claimable import claimed_ids, dep_done, dep_ids, effective_done, load_rows  # noqa: E402
+from claimable import (claimed_ids, dep_done, dep_ids, effective_done, load_rows,  # noqa: E402
+                       start_decisions, start_gate_blocked)
 
 
 def is_review(r, rid):
@@ -21,6 +22,7 @@ def is_review(r, rid):
 def pending_rows(key, rows, claimed):
     """某科依赖已完成、尚无人执行的审核/验收行（供 review_slots.py 复用）。"""
     out = []
+    started = set(start_decisions().get(key, {}))
     for rid, r in rows.items():
         if not r["file"].startswith(f"wbs-{key}"):
             continue
@@ -45,8 +47,9 @@ def pending_rows(key, rows, claimed):
         if any(k in r["title"] + s for k in ("法务", "待确认", "上线前复核", "试玩")):
             continue
         # 受开工闸门约束的行（开工决定/单元闸门，决定 0056、0062）不派发，闸门打开前不定稿
-        if any(k in r.get("dep", "") + s + r["title"] for k in ("开工决定", "开工条件")):
-            continue  # 法务复核与待确认事项不由审核泳道自动派发
+        # 本科已开工的单元（docs/automation/start-decisions.json）解开对应的单元开工门槛
+        if start_gate_blocked(r.get("dep", "") + s + r["title"], started):
+            continue
         deps = dep_ids(r["dep"] + " " + s, rows)
         if not all(dep_done(t, rows)[0] for t in deps):
             continue
