@@ -406,8 +406,10 @@ jobs:
             fi
             # 当前 head 已有「需修改/需修复/不通过」审核结论的本科 PR 也走快速通道（S-44-03）
             # 每条评论压成一行再匹配：结论里 sha 与「不通过」常在不同行，按行 grep 会漏判（#1858、#1844 因此挂了 10 小时）
-            if gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments?per_page=100" --jq '.[].body | gsub("[\r\n]+"; " ")' \
-                 | grep -F "$H7" | grep -qE '需修改|需修复|不通过'; then LIST="$LIST #$n"; fi
+            # 不用 grep -q：它读到匹配就退出，上游 grep 收到 SIGPIPE，在 pipefail 下整条管道判为失败，结论永远漏判（#2410、#2463 因此挂了数小时）
+            HITS=$(gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments?per_page=100" --jq '.[].body | gsub("[\r\n]+"; " ")' \
+                 | grep -F "$H7" | grep -cE '需修改|需修复|不通过' || true)
+            if [ "${HITS:-0}" -gt 0 ]; then LIST="$LIST #$n"; fi
           done
           echo "与 main 冲突的本科 PR：${LIST:-无}"
           # 按槽分配：第 k 槽只修第 k 个待修 PR，其余槽照常认领开发行（避免一个冲突 PR 让全科所有槽都停下认领）
