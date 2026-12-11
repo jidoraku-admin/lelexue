@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'grammar_note.dart';
 import 'unit.dart';
 import 'unit_loader.dart';
 
@@ -64,6 +65,23 @@ class CoverageAudit {
       uncoveredWords: uncoveredWords,
       uncoveredSentences: uncoveredSentences,
     );
+  }
+
+  /// 语法映射审计（EN-T-017）：每条语法小讲解映射的句型，都要出现在本单元某个关卡的
+  /// 题面或正确选项里；返回未映射到关卡的句型（未映射即缺陷）。
+  List<String> uncoveredGrammarPatterns(Unit unit, List<GrammarNote> notes) {
+    final texts = [
+      for (final l in unit.levels)
+        for (final q in l.questions) ...[
+          _normalize(q.prompt),
+          _normalize(q.options[q.answer]),
+        ],
+    ];
+    return [
+      for (final n in notes)
+        for (final p in n.patterns)
+          if (!_variants(p).any((re) => texts.any(re.hasMatch))) p,
+    ];
   }
 
   static List<RegExp> _variants(String pattern) => [
