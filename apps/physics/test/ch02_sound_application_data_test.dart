@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
 
-// 第二章应用关数据（PH-203，决定 0024：题目走数据文件）。上线前不登记 levels.json。
+// 第二章应用关数据（PH-203，决定 0024：题目走数据文件）。已登记 levels.json（PH-2L）。
 void main() {
   const loader = ChoiceLevelLoader();
 
@@ -20,10 +20,10 @@ void main() {
     }
   });
 
-  test('第二章应用关暂不登记 levels.json（登记见 PH-2L）', () {
+  test('第二章应用关已登记 levels.json（PH-2L）', () {
     final index = loader.parseIndex(
       File('assets/data/levels.json').readAsStringSync(),
     );
-    expect(index.any((e) => e.id == 'ch02-sound-application'), isFalse);
+    expect(index.any((e) => e.id == 'ch02-sound-application'), isTrue);
   });
 }
