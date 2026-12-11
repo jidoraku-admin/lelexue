@@ -60,7 +60,7 @@ class UnitSpec {
   /// 概念动画键，可为空。
   final String? conceptKey;
 
-  /// 单元内全部概念动画键（MA-32-b；同一单元两段以 _a、_b 结尾，见 MA-30 约定）。
+  /// MA-32-b：第 2–7 单元概念动画键（u0X_<名>_a / _b），与 unit_concepts.dart 一一对应。
   final List<String> conceptKeys;
 
   /// 本单元的工具；第 1 单元为 null（总监裁定不含工具）。
@@ -91,7 +91,6 @@ const List<UnitSpec> mathUnitManifest = [
     guideOpening: '视视：先算哪一步？顺序对了，答案就对啦！',
     entryText: '第 2 岛 混合运算（11 个知识点，66 题）',
     unlockLevel: 2,
-    conceptKey: 'u02_order_a',
     conceptKeys: ['u02_order_a', 'u02_paren_b'],
     tool: ToolSpec(id: 'tool-u02-order', name: '算序笔'),
     correctText: '对啦！顺序排对了。',
@@ -105,6 +104,7 @@ const List<UnitSpec> mathUnitManifest = [
     guideOpening: '视视：先从最小的毫米开始吧，1 厘米里藏着 10 个 1 毫米哦！',
     entryText: '第 3 岛 量一量岛（10 个知识点，60 题）',
     unlockLevel: 3,
+    conceptKeys: ['u03_unit10_a', 'u03_kg_b'],
     tool: ToolSpec(id: 'tool-u03-ruler', name: '刻度尺'),
     correctText: '对啦！选对单位啦。',
   ),
@@ -117,6 +117,7 @@ const List<UnitSpec> mathUnitManifest = [
     guideOpening: '视视：先从最简单的开始吧，20 元的过山车，3 个人要多少钱呢？',
     entryText: '第 4 岛 乘法游乐园（12 个知识点，72 题）',
     unlockLevel: 4,
+    conceptKeys: ['u04_split_a', 'u04_carry_b'],
     tool: ToolSpec(id: 'tool-u04-grid', name: '竖式格'),
     correctText: '对啦！乘得对！',
   ),
@@ -129,6 +130,7 @@ const List<UnitSpec> mathUnitManifest = [
     guideOpening: '视视：先来数一数，拉紧的线有几个端点吧！',
     entryText: '第 5 岛 线角岛（9 个知识点，54 题）',
     unlockLevel: 5,
+    conceptKeys: ['u05_line_a', 'u05_angle_b'],
     tool: ToolSpec(id: 'tool-u05-corner', name: '角卡'),
     correctText: '对啦！答对啦！',
   ),
@@ -141,6 +143,7 @@ const List<UnitSpec> mathUnitManifest = [
     guideOpening: '视视：把一个月饼平均分成 2 份，每份是它的几分之几呢？',
     entryText: '第 6 岛 分数小岛（10 个知识点，60 题）',
     unlockLevel: 6,
+    conceptKeys: ['u06_unit_fraction_a', 'u06_same_denominator_b'],
     tool: ToolSpec(id: 'tool-u06-fraction', name: '分块条'),
     correctText: '对啦！分得对！',
   ),
@@ -153,6 +156,7 @@ const List<UnitSpec> mathUnitManifest = [
     guideOpening: '视视：先热热身吧，12 × 3 等于多少呢？',
     entryText: '第 7 岛 复习总站（13 个知识点，78 题）',
     unlockLevel: 7,
+    conceptKeys: ['u07_pairing_a'],
     tool: ToolSpec(id: 'tool-u07-review', name: '回看册'),
     correctText: '对啦！复习得真棒！',
   ),
