@@ -101,3 +101,18 @@
 | story/ch6/6-6.svg | CN-U4-A-006 | 出洞见阳光，小芽、宝葫芦与蚂蚁并排 |
 
 说明：SVG 1280×720，图内无文字、无闪烁；宝葫芦为圆滚滚笑脸葫芦（不画魔法爆炸），沿用第 1 章画风。配音音频待 CI 以 Piper 生成（清单 docs/data/chinese-story-ch6-voice-manifest.json），音频入库前不登记 voice/ch6。
+
+# 语文第 7 章（第 5 单元）美术来源记录（CH-50，语文-157，#4）
+
+依据：docs/product/chinese-unit2-8-story-art-voice-script.md 第 7 章（7-1…7-6）；0026、0043、0048。通用字段（以下 6 个素材相同）：工具 = Claude Sonnet 5.5（claude-sonnet-5-5），脚本拼装手写 SVG 图形，不用图像模型；种子或参数 = 无；生成日期 = 2026-12-11；`authored_by` = `ai`；人工修改 = 否。提示词摘要仅含角色与画面描述，不含个人信息、学生数据、第三方 IP。
+
+| 文件 | 需求 id | 提示词摘要 |
+| --- | --- | --- |
+| story/ch7/7-1.svg | CN-U5-A-001 | 观察亭旁小船漂在静静的水面 |
+| story/ch7/7-2.svg | CN-U5-A-002 | 翠鸟停在船头，羽毛在光里（小芽在旁） |
+| story/ch7/7-3.svg | CN-U5-A-003 | 特写翠鸟的羽毛与嘴（缓慢放大，静图） |
+| story/ch7/7-4.svg | CN-U5-A-004 | 翠鸟俯冲入水，水纹散开（线条，无强对比） |
+| story/ch7/7-5.svg | CN-U5-A-005 | 翠鸟衔小鱼回到船头，小芽在岸边看 |
+| story/ch7/7-6.svg | CN-U5-A-006 | 小芽与翠鸟对看微笑 |
+
+说明：SVG 1280×720，图内无文字、无闪烁；翠鸟为蓝羽卡通小鸟，沿用第 1 章画风。配音音频待 CI 以 Piper 生成（清单 docs/data/chinese-story-ch7-voice-manifest.json），音频入库前不登记 voice/ch7。
