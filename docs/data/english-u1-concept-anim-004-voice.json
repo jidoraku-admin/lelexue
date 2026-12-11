@@ -1,0 +1,26 @@
+{
+  "version": "1",
+  "unit": "english.g3.v1.u1",
+  "animation": "concept-004",
+  "title": "询问名字",
+  "source": "docs/product/english-u1-concept-anim-004.md",
+  "wbs": "EN-T-039",
+  "defaults": { "rate": 0.8, "gap_ms": 1000, "format": "mp3", "sample_rate": 44100, "lufs": -16, "max_ratio_of_slot": 0.7 },
+  "note": "与故事段 english-u1-voice-manifest.json 分开存放；声线与交付规格沿用 english-u1-voiceover.md；音频由 0068 的 CI 流程生成，本文件不含音频。第 6 镜为点按重播，复用第 3、4 镜音频，不另录。",
+  "lines": [
+    { "shot": "c4-2", "speaker": "xiaoli", "text": "Hello! Hi!", "slot_s": 6, "repeat": 1, "gap_ms": 1000, "core": false, "file": "c4-2.mp3" },
+    { "shot": "c4-3", "speaker": "xiaoli", "text": "What's your name?", "slot_s": 9, "repeat": 2, "core": true, "file": "c4-3.mp3" },
+    { "shot": "c4-4", "speaker": "tuantuan", "text": "I'm Tuantuan.", "slot_s": 8, "repeat": 1, "core": false, "file": "c4-4.mp3" },
+    { "shot": "c4-5", "speaker": "xiaoli", "text": "What's your name?", "slot_s": 8, "repeat": 1, "core": true, "file": "c4-5.mp3" },
+    { "shot": "c4-7", "speaker": "ayuan", "text": "What's your name?", "slot_s": 5, "repeat": 1, "core": true, "file": "c4-7.mp3" }
+  ],
+  "subtitles": [
+    { "shot": "c4-1", "start_s": 0, "end_s": 5, "zh": "想知道对方叫什么，怎么问？", "en": null },
+    { "shot": "c4-2", "start_s": 5, "end_s": 11, "zh": "你好！/ 嗨！", "en": "Hello! / Hi!" },
+    { "shot": "c4-3", "start_s": 11, "end_s": 20, "zh": "你叫什么名字？", "en": "What's your name?", "hint_zh": "问名字用 What's your name?，回答的句子在下一个动画再学。" },
+    { "shot": "c4-4", "start_s": 20, "end_s": 28, "zh": "我是团团。", "en": "I'm Tuantuan." },
+    { "shot": "c4-5", "start_s": 28, "end_s": 36, "zh": "你叫什么名字？", "en": "What's your name?" },
+    { "shot": "c4-6", "start_s": 36, "end_s": 45, "zh": "问：What's your name?；答：I'm ……", "en": "What's your name? / I'm …" },
+    { "shot": "c4-7", "start_s": 45, "end_s": 50, "zh": "你叫什么名字？", "en": "What's your name?" }
+  ]
+}
