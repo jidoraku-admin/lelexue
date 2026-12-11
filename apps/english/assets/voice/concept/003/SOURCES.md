@@ -1,3 +1,13 @@
-# 知识点动画 003 voice 资产来源（占位）
-- 本目录已在 pubspec.yaml 预先登记（WBS S-44-02，决定 0074）：知识点动画 001～006 的素材入库时不必再改 pubspec.yaml，六行可并行开发，互不冲突。
-- 素材入库时由对应 WBS 行（EN-T-036～041）把本文件改写为来源清单（工具、人工修改、依据、日期）。
+# concept-003 配音来源（决定 0068）
+
+工具：Piper TTS（MIT，离线，GitHub Actions 生成）；人工修改：无。
+
+依据：docs/product/english-u1-concept-anim-003.md（EN-T-038）；生成日期：2026-12-11
+
+| 文件 | 角色 | 声线模型 | 时长(s) | 大小(B) |
+|---|---|---|---|---|
+| c3-2.mp3 | xiaoli | en_US-amy-medium | 3.99 | 24363 |
+| c3-3.mp3 | ayuan | en_US-ryan-medium | 1.57 | 9787 |
+| c3-4.mp3 | xiaoli | en_US-amy-medium | 3.62 | 22169 |
+| c3-5.mp3 | xiaoli | en_US-amy-medium | 5.16 | 31416 |
+| c3-6.mp3 | ayuan | en_US-ryan-medium | 1.19 | 7592 |
