@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>问号气泡</title>
-<g stroke="#2b2118" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-<path d="M40 40 H180 Q200 40 200 60 V130 Q200 150 180 150 H120 L90 190 V150 H40 Q20 150 20 130 V60 Q20 40 40 40 Z" fill="#fff6dc"/>
-<path d="M85 85 Q85 62 110 62 Q135 62 135 85 Q135 100 118 108 Q110 113 110 124" fill="none"/>
-<circle cx="110" cy="136" r="4" fill="#2b2118"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>问号气泡图标</title>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="15" y="15" width="190" height="190" rx="28" fill="#fdf2d8"/>
+<path d="M60 60 H160 Q175 60 175 75 V120 Q175 135 160 135 H110 L80 165 V135 H60 Q45 135 45 120 V75 Q45 60 60 60 Z" fill="#ffffff"/>
+<path d="M90 90 a20 20 0 1 1 30 17 q-10 6 -10 15" fill="none" stroke-width="8"/><circle cx="110" cy="128" r="3" fill="#2b2118"/>
 </g>
 </svg>

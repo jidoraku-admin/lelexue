@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>名牌（空白）</title>
-<g stroke="#2b2118" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-<rect x="20" y="60" width="180" height="100" rx="16" fill="#fff6dc"/>
-<circle cx="45" cy="85" r="8" fill="#f4a65a"/>
-<path d="M65 120 H175" fill="none" stroke-dasharray="2 14"/>
-</g>
-</svg>

@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>小星星</title>
-<g stroke="#2b2118" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-<path d="M110 20 L138 82 L204 88 L154 132 L170 198 L110 162 L50 198 L66 132 L16 88 L82 82 Z" fill="#ffd95a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>小星星图标</title>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="15" y="15" width="190" height="190" rx="28" fill="#fdf2d8"/>
+<path d="M110 40 L130 90 L184 94 L142 128 L156 180 L110 150 L64 180 L78 128 L36 94 L90 90 Z" fill="#f4b942"/>
 </g>
 </svg>

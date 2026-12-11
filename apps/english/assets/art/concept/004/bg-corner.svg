@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><title>栗子镇街角</title>
-<rect width="1280" height="720" fill="#e3f0f7"/><rect y="520" width="1280" height="200" fill="#cfe3a6"/>
-<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-<rect x="860" y="260" width="260" height="260" fill="#f6d9a8"/><path d="M840 260 L990 160 L1140 260 Z" fill="#e58f6a"/>
-<rect x="960" y="400" width="60" height="120" fill="#b98a5a"/>
-<path d="M0 620 Q400 560 800 600 T1280 590 V720 H0 Z" fill="#e8c88f"/>
-<path d="M140 540 V340" fill="none" stroke-width="14"/><circle cx="140" cy="300" r="85" fill="#9fcf7a"/>
-</g>
-</svg>

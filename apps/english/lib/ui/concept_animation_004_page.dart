@@ -12,8 +12,8 @@ class ConceptAnimation004Page extends StatelessWidget {
 
   /// 第 5 镜换到街角场景，其余在广场。
   static String artPath(String shot) => shot == 'c4-5'
-      ? 'assets/art/concept/004/bg-corner.svg'
-      : 'assets/art/concept/004/bg-plaza.svg';
+      ? 'assets/art/concept/004/bg-lane.svg'
+      : 'assets/art/concept/004/bg-square.svg';
 
   /// 配音路径；manifest 只含 c4-2～c4-5、c4-7，c4-1 与 c4-6 无配音。
   /// 缺文件时播放器捕获异常，只显示字幕。
