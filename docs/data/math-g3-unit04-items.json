@@ -1,0 +1,3250 @@
+{
+  "_meta": {
+    "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
+    "subject": "math",
+    "unit": "第 4 单元 多位数乘一位数（人教版三年级上册，含数字编码，书页 39–60）",
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；12 个知识点，每点 6 题，共 72 题，不依赖图片"
+  },
+  "items": [
+    {
+      "id": "math.g3.v1.u04.i001",
+      "legacyId": "math.g3.v1.u04.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "30 × 4 = ？"
+      },
+      "options": [
+        {
+          "text": "120"
+        },
+        {
+          "text": "12"
+        },
+        {
+          "text": "1200"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先算 3 × 4，再看 30 里有几个十。"
+      },
+      "explanation": {
+        "text": "30 × 4 = 120。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i002",
+      "legacyId": "math.g3.v1.u04.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "500 × 6 = ？"
+      },
+      "options": [
+        {
+          "text": "300"
+        },
+        {
+          "text": "30000"
+        },
+        {
+          "text": "3000"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：5 个百乘 6，先算 5 × 6 = 30，再补上两个 0。"
+      },
+      "explanation": {
+        "text": "500 × 6 = 3000。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i003",
+      "legacyId": "math.g3.v1.u04.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "2000 × 3 = ？"
+      },
+      "options": [
+        {
+          "text": "600"
+        },
+        {
+          "text": "6000"
+        },
+        {
+          "text": "5000"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：2 个千乘 3，想 2 × 3，再在后面写三个 0。"
+      },
+      "explanation": {
+        "text": "2000 × 3 = 6000。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i004",
+      "legacyId": "math.g3.v1.u04.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "70 × 8 = ？"
+      },
+      "options": [
+        {
+          "text": "560"
+        },
+        {
+          "text": "56"
+        },
+        {
+          "text": "5600"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：7 个十乘 8，先算 7 × 8，积再补一个 0。"
+      },
+      "explanation": {
+        "text": "70 × 8 = 560。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i005",
+      "legacyId": "math.g3.v1.u04.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "300 × 7，可以先算 3 × 7 = 21，那么 300 × 7 = ？"
+      },
+      "options": [
+        {
+          "text": "210"
+        },
+        {
+          "text": "21000"
+        },
+        {
+          "text": "2100"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：3 个百乘 7 是 21 个百，也就是 2100。"
+      },
+      "explanation": {
+        "text": "3 个百 × 7 = 21 个百，21 个百就是 2100。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i006",
+      "legacyId": "math.g3.v1.u04.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "过山车每人 20 元，5 个人一共要多少元？"
+      },
+      "options": [
+        {
+          "text": "10 元"
+        },
+        {
+          "text": "100 元"
+        },
+        {
+          "text": "1000 元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：2 个十乘 5 是 10 个十，10 个十是多少？"
+      },
+      "explanation": {
+        "text": "20 × 5 = 100（元）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i007",
+      "legacyId": "math.g3.v1.u04.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "12 × 4 = ？"
+      },
+      "options": [
+        {
+          "text": "408"
+        },
+        {
+          "text": "48"
+        },
+        {
+          "text": "44"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：把 12 拆成 10 和 2，分别乘 4 再相加：40 + 8。"
+      },
+      "explanation": {
+        "text": "12 × 4 = 48。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i008",
+      "legacyId": "math.g3.v1.u04.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "21 × 3 = ？"
+      },
+      "options": [
+        {
+          "text": "63"
+        },
+        {
+          "text": "53"
+        },
+        {
+          "text": "603"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把 21 拆成 20 和 1，分别乘 3 再相加。"
+      },
+      "explanation": {
+        "text": "21 × 3 = 63。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i009",
+      "legacyId": "math.g3.v1.u04.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "32 × 3 = ？"
+      },
+      "options": [
+        {
+          "text": "66"
+        },
+        {
+          "text": "906"
+        },
+        {
+          "text": "96"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：30 × 3 和 2 × 3 分别是多少？再加起来。"
+      },
+      "explanation": {
+        "text": "32 × 3 = 96。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i010",
+      "legacyId": "math.g3.v1.u04.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "23 × 2 = ？"
+      },
+      "options": [
+        {
+          "text": "26"
+        },
+        {
+          "text": "46"
+        },
+        {
+          "text": "56"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：20 × 2 = 40，3 × 2 = 6，再相加。"
+      },
+      "explanation": {
+        "text": "23 × 2 = 46。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i011",
+      "legacyId": "math.g3.v1.u04.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "口算 14 × 2，先算 10 × 2 和 4 × 2，再相加，结果是多少？"
+      },
+      "options": [
+        {
+          "text": "28"
+        },
+        {
+          "text": "208"
+        },
+        {
+          "text": "18"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先分别算 20 和 8，再把两个积加起来。"
+      },
+      "explanation": {
+        "text": "10 × 2 = 20，4 × 2 = 8，20 + 8 = 28。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i012",
+      "legacyId": "math.g3.v1.u04.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "口算 42 × 2 时，可以先拆成哪两个乘法算式？"
+      },
+      "options": [
+        {
+          "text": "40 × 2 和 4 × 2"
+        },
+        {
+          "text": "4 × 2 和 2 × 2"
+        },
+        {
+          "text": "40 × 2 和 2 × 2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：42 是由 4 个十和 2 个一组成的。"
+      },
+      "explanation": {
+        "text": "42 = 40 + 2，所以先算 40 × 2 = 80 和 2 × 2 = 4，再相加得 84。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i013",
+      "legacyId": "math.g3.v1.u04.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "24 × 2 = ？"
+      },
+      "options": [
+        {
+          "text": "46"
+        },
+        {
+          "text": "28"
+        },
+        {
+          "text": "48"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：个位 4 × 2，十位 2 × 2，别忘了十位上的 4 表示 40。"
+      },
+      "explanation": {
+        "text": "24 × 2 = 48。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i014",
+      "legacyId": "math.g3.v1.u04.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "312 × 3 = ？"
+      },
+      "options": [
+        {
+          "text": "906"
+        },
+        {
+          "text": "936"
+        },
+        {
+          "text": "963"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：从个位起，分别算 2 × 3、1 × 3、3 × 3。"
+      },
+      "explanation": {
+        "text": "312 × 3 = 936。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i015",
+      "legacyId": "math.g3.v1.u04.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "211 × 4 = ？"
+      },
+      "options": [
+        {
+          "text": "844"
+        },
+        {
+          "text": "824"
+        },
+        {
+          "text": "8044"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：个位、十位、百位依次乘 4，都不用进位。"
+      },
+      "explanation": {
+        "text": "211 × 4 = 844。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i016",
+      "legacyId": "math.g3.v1.u04.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "34 × 2 = ？"
+      },
+      "options": [
+        {
+          "text": "38"
+        },
+        {
+          "text": "66"
+        },
+        {
+          "text": "68"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：个位 4 × 2 = 8，十位 3 × 2 = 6。"
+      },
+      "explanation": {
+        "text": "34 × 2 = 68。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i017",
+      "legacyId": "math.g3.v1.u04.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "竖式计算 123 × 3，百位上的 1 乘 3 得 3，这个 3 表示什么？"
+      },
+      "options": [
+        {
+          "text": "3 个十，也就是 30"
+        },
+        {
+          "text": "3 个百，也就是 300"
+        },
+        {
+          "text": "3 个一，也就是 3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：百位上的数乘出来的积，表示几个百。"
+      },
+      "explanation": {
+        "text": "百位 1 表示 1 个百，1 个百乘 3 是 3 个百，即 300。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i018",
+      "legacyId": "math.g3.v1.u04.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "213 × 2 = ？"
+      },
+      "options": [
+        {
+          "text": "426"
+        },
+        {
+          "text": "416"
+        },
+        {
+          "text": "436"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：个位 3 × 2，十位 1 × 2，百位 2 × 2。"
+      },
+      "explanation": {
+        "text": "213 × 2 = 426。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i019",
+      "legacyId": "math.g3.v1.u04.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "16 × 3 = ？"
+      },
+      "options": [
+        {
+          "text": "48"
+        },
+        {
+          "text": "38"
+        },
+        {
+          "text": "318"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：个位 6 × 3 = 18，向十位进 1，十位 1 × 3 再加进位的 1。"
+      },
+      "explanation": {
+        "text": "16 × 3 = 48。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i020",
+      "legacyId": "math.g3.v1.u04.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "27 × 2 = ？"
+      },
+      "options": [
+        {
+          "text": "44"
+        },
+        {
+          "text": "414"
+        },
+        {
+          "text": "54"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：个位 7 × 2 = 14，写 4 进 1，十位 2 × 2 + 1。"
+      },
+      "explanation": {
+        "text": "27 × 2 = 54。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i021",
+      "legacyId": "math.g3.v1.u04.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "39 × 2 = ？"
+      },
+      "options": [
+        {
+          "text": "68"
+        },
+        {
+          "text": "78"
+        },
+        {
+          "text": "618"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：个位 9 × 2 = 18，写 8 进 1，十位 3 × 2 + 1。"
+      },
+      "explanation": {
+        "text": "39 × 2 = 78。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i022",
+      "legacyId": "math.g3.v1.u04.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "41 × 8 = ？"
+      },
+      "options": [
+        {
+          "text": "328"
+        },
+        {
+          "text": "288"
+        },
+        {
+          "text": "3208"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：个位 1 × 8 = 8，十位 4 × 8 = 32。"
+      },
+      "explanation": {
+        "text": "41 × 8 = 328。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i023",
+      "legacyId": "math.g3.v1.u04.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "竖式计算 16 × 3，个位 6 × 3 = 18，应该怎么写？"
+      },
+      "options": [
+        {
+          "text": "个位写 18，不进位"
+        },
+        {
+          "text": "个位写 1，向十位进 8"
+        },
+        {
+          "text": "个位写 8，向十位进 1"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：积是 18，满十就要向前一位进。"
+      },
+      "explanation": {
+        "text": "18 = 1 个十 + 8 个一，个位写 8，向十位进 1。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i024",
+      "legacyId": "math.g3.v1.u04.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "162 × 4 = ？"
+      },
+      "options": [
+        {
+          "text": "628"
+        },
+        {
+          "text": "648"
+        },
+        {
+          "text": "658"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：个位 2 × 4 = 8，十位 6 × 4 = 24 要进位，百位再加进位。"
+      },
+      "explanation": {
+        "text": "162 × 4 = 648。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i025",
+      "legacyId": "math.g3.v1.u04.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "326 × 8 = ？"
+      },
+      "options": [
+        {
+          "text": "2408"
+        },
+        {
+          "text": "2608"
+        },
+        {
+          "text": "2618"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：每一位乘 8 时，满几十就向前一位进几。"
+      },
+      "explanation": {
+        "text": "326 × 8 = 2608。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i026",
+      "legacyId": "math.g3.v1.u04.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "48 × 7 = ？"
+      },
+      "options": [
+        {
+          "text": "336"
+        },
+        {
+          "text": "286"
+        },
+        {
+          "text": "326"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：个位 8 × 7 = 56，写 6 进 5；十位 4 × 7 + 5。"
+      },
+      "explanation": {
+        "text": "48 × 7 = 336。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i027",
+      "legacyId": "math.g3.v1.u04.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "64 × 8 = ？"
+      },
+      "options": [
+        {
+          "text": "482"
+        },
+        {
+          "text": "502"
+        },
+        {
+          "text": "512"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：个位 4 × 8 = 32，写 2 进 3；十位 6 × 8 + 3。"
+      },
+      "explanation": {
+        "text": "64 × 8 = 512。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i028",
+      "legacyId": "math.g3.v1.u04.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "137 × 6 = ？"
+      },
+      "options": [
+        {
+          "text": "722"
+        },
+        {
+          "text": "822"
+        },
+        {
+          "text": "812"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：个位 7 × 6 = 42 进 4，十位 3 × 6 + 4 = 22 进 2，再算百位。"
+      },
+      "explanation": {
+        "text": "137 × 6 = 822。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i029",
+      "legacyId": "math.g3.v1.u04.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "笔算多位数乘一位数时，应该怎样依次相乘？"
+      },
+      "options": [
+        {
+          "text": "从个位起，用一位数依次乘每一位"
+        },
+        {
+          "text": "从最高位起，只乘最高位"
+        },
+        {
+          "text": "只用一位数乘个位"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：每一位上的数都要乘到。"
+      },
+      "explanation": {
+        "text": "笔算要从个位起，依次乘多位数的每一位，哪一位满几十就向前一位进几。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i030",
+      "legacyId": "math.g3.v1.u04.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "179 × 4 = ？"
+      },
+      "options": [
+        {
+          "text": "696"
+        },
+        {
+          "text": "616"
+        },
+        {
+          "text": "716"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：个位 9 × 4 = 36，进 3；十位 7 × 4 + 3 = 31，进 3；再算百位。"
+      },
+      "explanation": {
+        "text": "179 × 4 = 716。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i031",
+      "legacyId": "math.g3.v1.u04.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "0 × 8 = ？"
+      },
+      "options": [
+        {
+          "text": "8"
+        },
+        {
+          "text": "80"
+        },
+        {
+          "text": "0"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：0 和任何数相乘，都得……"
+      },
+      "explanation": {
+        "text": "0 × 8 = 0。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i032",
+      "legacyId": "math.g3.v1.u04.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "9 × 0 = ？"
+      },
+      "options": [
+        {
+          "text": "9"
+        },
+        {
+          "text": "0"
+        },
+        {
+          "text": "90"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：9 个 0 加起来是多少？"
+      },
+      "explanation": {
+        "text": "9 × 0 = 0。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i033",
+      "legacyId": "math.g3.v1.u04.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "6 个盘子里每个盘子都是空的（0 个桃子），一共有多少个桃子？"
+      },
+      "options": [
+        {
+          "text": "0 个"
+        },
+        {
+          "text": "6 个"
+        },
+        {
+          "text": "60 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：0 × 6，或者 6 个 0 相加。"
+      },
+      "explanation": {
+        "text": "0 × 6 = 0，一共 0 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i034",
+      "legacyId": "math.g3.v1.u04.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "5 + 0 = ？"
+      },
+      "options": [
+        {
+          "text": "0"
+        },
+        {
+          "text": "50"
+        },
+        {
+          "text": "5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：加 0 和乘 0 不一样，加 0 数不变。"
+      },
+      "explanation": {
+        "text": "一个数加 0 还得原数，5 + 0 = 5。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i035",
+      "legacyId": "math.g3.v1.u04.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "在 ○ 里填运算符号：4 ○ 0 = 0"
+      },
+      "options": [
+        {
+          "text": "+"
+        },
+        {
+          "text": "×"
+        },
+        {
+          "text": "−"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：4 + 0 和 4 − 0 都得 4。"
+      },
+      "explanation": {
+        "text": "4 × 0 = 0，填「×」。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i036",
+      "legacyId": "math.g3.v1.u04.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "在 ○ 里填运算符号：7 ○ 7 = 0"
+      },
+      "options": [
+        {
+          "text": "−"
+        },
+        {
+          "text": "×"
+        },
+        {
+          "text": "+"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想想两个相同的数怎样运算得 0。"
+      },
+      "explanation": {
+        "text": "7 − 7 = 0，填「−」；7 × 7 = 49，7 + 7 = 14。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i037",
+      "legacyId": "math.g3.v1.u04.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "604 × 8 = ？"
+      },
+      "options": [
+        {
+          "text": "4832"
+        },
+        {
+          "text": "4802"
+        },
+        {
+          "text": "4872"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：600 × 8 = 4800，再加上 4 × 8。"
+      },
+      "explanation": {
+        "text": "604 × 8 = 4832。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i038",
+      "legacyId": "math.g3.v1.u04.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "280 × 3 = ？"
+      },
+      "options": [
+        {
+          "text": "84"
+        },
+        {
+          "text": "8400"
+        },
+        {
+          "text": "840"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先算 28 × 3，再在积的末尾添上 1 个 0。"
+      },
+      "explanation": {
+        "text": "280 × 3 = 840。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i039",
+      "legacyId": "math.g3.v1.u04.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "106 × 4 = ？"
+      },
+      "options": [
+        {
+          "text": "404"
+        },
+        {
+          "text": "424"
+        },
+        {
+          "text": "4024"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：十位是 0，乘出来也要写 0 占位，再加进位。"
+      },
+      "explanation": {
+        "text": "106 × 4 = 424。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i040",
+      "legacyId": "math.g3.v1.u04.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "205 × 4 = ？"
+      },
+      "options": [
+        {
+          "text": "820"
+        },
+        {
+          "text": "810"
+        },
+        {
+          "text": "8020"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：200 × 4 = 800，再加 5 × 4 = 20。"
+      },
+      "explanation": {
+        "text": "205 × 4 = 820。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i041",
+      "legacyId": "math.g3.v1.u04.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "420 × 6 = ？"
+      },
+      "options": [
+        {
+          "text": "252"
+        },
+        {
+          "text": "2420"
+        },
+        {
+          "text": "2520"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先算 42 × 6，再补末尾的 0。"
+      },
+      "explanation": {
+        "text": "420 × 6 = 2520。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i042",
+      "legacyId": "math.g3.v1.u04.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "370 × 5 = ？"
+      },
+      "options": [
+        {
+          "text": "185"
+        },
+        {
+          "text": "1850"
+        },
+        {
+          "text": "1750"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先算 37 × 5，再补末尾的 0。"
+      },
+      "explanation": {
+        "text": "370 × 5 = 1850。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i043",
+      "legacyId": "math.g3.v1.u04.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "某班有 398 人去参观，每人门票 5 元，带 2000 元够不够？"
+      },
+      "options": [
+        {
+          "text": "不够"
+        },
+        {
+          "text": "够"
+        },
+        {
+          "text": "无法判断"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：把 398 看成 400，估大了都够，就一定够。"
+      },
+      "explanation": {
+        "text": "398 < 400，400 × 5 = 2000，所以实际钱数比 2000 元少，够。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i044",
+      "legacyId": "math.g3.v1.u04.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "估一估：49 × 6 大约是多少？"
+      },
+      "options": [
+        {
+          "text": "300"
+        },
+        {
+          "text": "240"
+        },
+        {
+          "text": "3000"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把 49 看成接近的整十数 50。"
+      },
+      "explanation": {
+        "text": "49 ≈ 50，50 × 6 = 300。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i045",
+      "legacyId": "math.g3.v1.u04.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "估一估：312 × 3 大约是多少？"
+      },
+      "options": [
+        {
+          "text": "90"
+        },
+        {
+          "text": "600"
+        },
+        {
+          "text": "900"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：把 312 看成 300。"
+      },
+      "explanation": {
+        "text": "312 ≈ 300，300 × 3 = 900。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i046",
+      "legacyId": "math.g3.v1.u04.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "买 5 双鞋，每双 218 元，带 1000 元够不够？"
+      },
+      "options": [
+        {
+          "text": "够"
+        },
+        {
+          "text": "不够"
+        },
+        {
+          "text": "无法判断"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：把 218 看小成 200，也要 1000 元了。"
+      },
+      "explanation": {
+        "text": "218 > 200，200 × 5 = 1000，实际钱数比 1000 元多，不够（218 × 5 = 1090）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i047",
+      "legacyId": "math.g3.v1.u04.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "估一估：96 × 4 大约是多少？"
+      },
+      "options": [
+        {
+          "text": "400"
+        },
+        {
+          "text": "40"
+        },
+        {
+          "text": "4000"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把 96 看成 100。"
+      },
+      "explanation": {
+        "text": "96 ≈ 100，100 × 4 = 400。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i048",
+      "legacyId": "math.g3.v1.u04.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "做一朵纽扣花要 7 颗纽扣，做 68 朵，买 500 颗够不够？"
+      },
+      "options": [
+        {
+          "text": "不够"
+        },
+        {
+          "text": "无法判断"
+        },
+        {
+          "text": "够"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：把 68 看成 70，估大了仍不到 500，就一定够。"
+      },
+      "explanation": {
+        "text": "68 ≈ 70，70 × 7 = 490 < 500，所以够（68 × 7 = 476）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i049",
+      "legacyId": "math.g3.v1.u04.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "碰碰车每人 12 元，4 人一共要多少元？"
+      },
+      "options": [
+        {
+          "text": "16 元"
+        },
+        {
+          "text": "408 元"
+        },
+        {
+          "text": "48 元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：求 4 个 12 是多少，用乘法。"
+      },
+      "explanation": {
+        "text": "12 × 4 = 48（元）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i050",
+      "legacyId": "math.g3.v1.u04.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "每筐西红柿重 20 千克，运来 6 筐，一共多少千克？"
+      },
+      "options": [
+        {
+          "text": "26 千克"
+        },
+        {
+          "text": "120 千克"
+        },
+        {
+          "text": "12 千克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：每筐一样重，用乘法。"
+      },
+      "explanation": {
+        "text": "20 × 6 = 120（千克）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i051",
+      "legacyId": "math.g3.v1.u04.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一只东北虎重 213 千克，北极熊的体重是它的 3 倍，北极熊重多少千克？"
+      },
+      "options": [
+        {
+          "text": "639 千克"
+        },
+        {
+          "text": "216 千克"
+        },
+        {
+          "text": "629 千克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：几倍就是几个 213。"
+      },
+      "explanation": {
+        "text": "213 × 3 = 639（千克）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i052",
+      "legacyId": "math.g3.v1.u04.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一栋楼有 6 个单元，每个单元住 18 户，一共住多少户？"
+      },
+      "options": [
+        {
+          "text": "98 户"
+        },
+        {
+          "text": "118 户"
+        },
+        {
+          "text": "108 户"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：6 个 18 是多少？"
+      },
+      "explanation": {
+        "text": "18 × 6 = 108（户）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i053",
+      "legacyId": "math.g3.v1.u04.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "快递员平均每天投递 121 件，6 天投递多少件？"
+      },
+      "options": [
+        {
+          "text": "716 件"
+        },
+        {
+          "text": "726 件"
+        },
+        {
+          "text": "626 件"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：每天一样多，用乘法。"
+      },
+      "explanation": {
+        "text": "121 × 6 = 726（件）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i054",
+      "legacyId": "math.g3.v1.u04.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "骑车每分钟行 185 米，9 分钟行多少米？"
+      },
+      "options": [
+        {
+          "text": "1665 米"
+        },
+        {
+          "text": "1565 米"
+        },
+        {
+          "text": "1655 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：路程 = 每分钟的路程 × 分钟数。"
+      },
+      "explanation": {
+        "text": "185 × 9 = 1665（米）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i055",
+      "legacyId": "math.g3.v1.u04.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小乐算 15 × 6 = 80，他算得对吗？"
+      },
+      "options": [
+        {
+          "text": "错误，应为 90"
+        },
+        {
+          "text": "正确"
+        },
+        {
+          "text": "错误，应为 100"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：自己再算一遍，看看哪一步错了。"
+      },
+      "explanation": {
+        "text": "15 × 6 = 90，所以题中算式错误。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i056",
+      "legacyId": "math.g3.v1.u04.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小乐算 38 × 2 = 66，他算得对吗？"
+      },
+      "options": [
+        {
+          "text": "正确"
+        },
+        {
+          "text": "错误，应为 86"
+        },
+        {
+          "text": "错误，应为 76"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：自己再算一遍，看看哪一步错了。"
+      },
+      "explanation": {
+        "text": "38 × 2 = 76，所以题中算式错误。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i057",
+      "legacyId": "math.g3.v1.u04.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小乐算 124 × 3 = 372，他算得对吗？"
+      },
+      "options": [
+        {
+          "text": "错误，应为 382"
+        },
+        {
+          "text": "正确"
+        },
+        {
+          "text": "错误，应为 362"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：自己再算一遍，和题里的积比一比。"
+      },
+      "explanation": {
+        "text": "124 × 3 = 372，所以题中算式正确。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i058",
+      "legacyId": "math.g3.v1.u04.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小乐算 205 × 4 = 8020，他算得对吗？"
+      },
+      "options": [
+        {
+          "text": "错误，应为 820"
+        },
+        {
+          "text": "正确"
+        },
+        {
+          "text": "错误，应为 830"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：自己再算一遍，看看哪一步错了。"
+      },
+      "explanation": {
+        "text": "205 × 4 = 820，所以题中算式错误。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i059",
+      "legacyId": "math.g3.v1.u04.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小乐算 45 × 3 = 125，他算得对吗？"
+      },
+      "options": [
+        {
+          "text": "正确"
+        },
+        {
+          "text": "错误，应为 145"
+        },
+        {
+          "text": "错误，应为 135"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：自己再算一遍，看看哪一步错了。"
+      },
+      "explanation": {
+        "text": "45 × 3 = 135，所以题中算式错误。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i060",
+      "legacyId": "math.g3.v1.u04.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小乐算 163 × 3 = 489，他算得对吗？"
+      },
+      "options": [
+        {
+          "text": "错误，应为 499"
+        },
+        {
+          "text": "正确"
+        },
+        {
+          "text": "错误，应为 479"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：自己再算一遍，和题里的积比一比。"
+      },
+      "explanation": {
+        "text": "163 × 3 = 489，所以题中算式正确。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i061",
+      "legacyId": "math.g3.v1.u04.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "公民身份号码一共有多少位数字？"
+      },
+      "options": [
+        {
+          "text": "15 位"
+        },
+        {
+          "text": "18 位"
+        },
+        {
+          "text": "6 位"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：回忆身份号码由地址码、出生日期码、顺序码、校验码组成。"
+      },
+      "explanation": {
+        "text": "公民身份号码由 18 位数字组成。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i062",
+      "legacyId": "math.g3.v1.u04.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "某身份号码的第 17 位数字是 5，这个人是男性还是女性？"
+      },
+      "options": [
+        {
+          "text": "男性"
+        },
+        {
+          "text": "女性"
+        },
+        {
+          "text": "无法判断"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：第 17 位：单数是男性，双数是女性。"
+      },
+      "explanation": {
+        "text": "第 17 位数字 5 是单数，表示男性。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i063",
+      "legacyId": "math.g3.v1.u04.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "邮政编码由几位数字组成？"
+      },
+      "options": [
+        {
+          "text": "8 位"
+        },
+        {
+          "text": "11 位"
+        },
+        {
+          "text": "6 位"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：想想信封上方的那一排小方格。"
+      },
+      "explanation": {
+        "text": "邮政编码由 6 位数字组成，用来定位邮政地址。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i064",
+      "legacyId": "math.g3.v1.u04.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "邮政编码的前两位数字表示什么？"
+      },
+      "options": [
+        {
+          "text": "县"
+        },
+        {
+          "text": "省（市）"
+        },
+        {
+          "text": "街道"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：邮政编码从大地区到小地区逐级定位。"
+      },
+      "explanation": {
+        "text": "邮政编码前两位表示省（市）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i065",
+      "legacyId": "math.g3.v1.u04.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一对双胞胎的公民身份号码会一样吗？"
+      },
+      "options": [
+        {
+          "text": "不一样，每个人的号码都是唯一的"
+        },
+        {
+          "text": "一样，因为同年同月同日出生"
+        },
+        {
+          "text": "一样，因为他们住在一起"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：身份号码是每个人唯一、终身不变的代码。"
+      },
+      "explanation": {
+        "text": "身份号码唯一，双胞胎的顺序码等也不同，所以不一样。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i066",
+      "legacyId": "math.g3.v1.u04.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "生活中的数字编码，作用是什么？"
+      },
+      "options": [
+        {
+          "text": "只是用来比大小"
+        },
+        {
+          "text": "只是用来做加减乘除"
+        },
+        {
+          "text": "给事物编制「身份号码」，方便识别和管理"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：想想银行卡号、图书条形码、手机号码。"
+      },
+      "explanation": {
+        "text": "数字编码是按一定标准给事物编制的「身份号码」，方便识别和管理。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i067",
+      "legacyId": "math.g3.v1.u04.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k012"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "某校学号规定：前两位是班级，后两位是座号。学号 0305 表示几班几号？"
+      },
+      "options": [
+        {
+          "text": "30 班 5 号"
+        },
+        {
+          "text": "3 班 50 号"
+        },
+        {
+          "text": "3 班 5 号"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：把 0305 拆成两个两位数：03 和 05。"
+      },
+      "explanation": {
+        "text": "03 是 3 班，05 是 5 号。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i068",
+      "legacyId": "math.g3.v1.u04.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k012"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "某校学号共 6 位：前 2 位是入学年份后两位，中间 2 位是班级，后 2 位是座号。学号 240312 表示？"
+      },
+      "options": [
+        {
+          "text": "2 年入学，40 班，31 号"
+        },
+        {
+          "text": "24 年入学，3 班，12 号"
+        },
+        {
+          "text": "24 年入学，31 班，2 号"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：按 2 位、2 位、2 位分开：24、03、12。"
+      },
+      "explanation": {
+        "text": "240312 分成 24、03、12，依次是入学年份、班级、座号。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i069",
+      "legacyId": "math.g3.v1.u04.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k012"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一个年级最多有 12 个班，班级编码至少要用几位数字？"
+      },
+      "options": [
+        {
+          "text": "2 位"
+        },
+        {
+          "text": "1 位"
+        },
+        {
+          "text": "3 位"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：12 是几位数？"
+      },
+      "explanation": {
+        "text": "最大的班号 12 是两位数，所以至少用 2 位。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i070",
+      "legacyId": "math.g3.v1.u04.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k012"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "每班最多 48 人，座号编码至少要用几位数字？"
+      },
+      "options": [
+        {
+          "text": "1 位"
+        },
+        {
+          "text": "3 位"
+        },
+        {
+          "text": "2 位"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：最大的座号 48 是几位数？"
+      },
+      "explanation": {
+        "text": "48 是两位数，座号至少用 2 位。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i071",
+      "legacyId": "math.g3.v1.u04.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k012"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "给学生编学号时，为什么每个学号都要不一样？"
+      },
+      "options": [
+        {
+          "text": "这样学号更好看"
+        },
+        {
+          "text": "这样一个学号只对应一个学生"
+        },
+        {
+          "text": "这样学号越长越好"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：学号就是学生的「身份号码」。"
+      },
+      "explanation": {
+        "text": "学号要唯一，才能准确找到对应的学生。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u04.i072",
+      "legacyId": "math.g3.v1.u04.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "math.g3.v1.u04.k012"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "只用两位「座号」当学号，给全校学生编号可行吗？"
+      },
+      "options": [
+        {
+          "text": "不可行，不同班的学生会出现相同学号"
+        },
+        {
+          "text": "可行，因为座号最好记"
+        },
+        {
+          "text": "可行，因为座号不会重复"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想想每个班都有 1 号。"
+      },
+      "explanation": {
+        "text": "不同班都有 1 号、2 号……学号会重复，需要加上班级、年级等信息。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 多位数乘一位数（含数字编码，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
