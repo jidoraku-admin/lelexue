@@ -45,19 +45,34 @@ void main() {
     }
   });
 
-  testWidgets('现状：第 1 单元每个知识点仅 1 题，6 题全对也不发经验、不触发升级', (tester) async {
+  testWidgets('MA-07-e：30 题全对，每点第 5 题掌握并发经验，升到 3 级（每级 30）', (tester) async {
     await _pumpEntry(tester);
-    for (var i = 0; i < 6; i++) {
+    var levelUps = 0;
+    for (var i = 0; i < 30; i++) {
       await _answerCorrect(tester);
-      expect(find.byKey(const Key('xp-gain-text')), findsNothing);
-      expect(find.byKey(const Key('levelup-skip')), findsNothing);
+      final mastered = (i + 1) % 5 == 0;
+      // 第 15、30 题升级（等级 1→2、2→3）；经验提示叠在升级页之上。
+      final levelUp = i + 1 == 15 || i + 1 == 30;
+      expect(find.byKey(const Key('xp-gain-text')),
+          mastered ? findsOneWidget : findsNothing,
+          reason: '第 ${i + 1} 题');
+      if (levelUp) await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(const Key('levelup-skip')),
+          levelUp ? findsOneWidget : findsNothing,
+          reason: '第 ${i + 1} 题');
+      if (find.byKey(const Key('levelup-skip')).evaluate().isNotEmpty) {
+        levelUps++;
+        await tester.tap(find.byKey(const Key('levelup-skip')));
+        await tester.pumpAndSettle();
+      }
       await tester.tap(find.text('下一题'));
       // MA-04-i：下一题前可能先播概念动画，等其播完再继续。
       await tester.pumpAndSettle();
     }
+    expect(levelUps, 2);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text('等级 1｜经验 0'), findsOneWidget);
+    expect(find.text('等级 3｜经验 60'), findsOneWidget);
   });
 
   testWidgets('升级特效叠在原页面上：跳过后回到原页面，只回调一次', (tester) async {
