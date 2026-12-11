@@ -1,0 +1,257 @@
+{
+  "unit": "chemistry.g9.v1.u05",
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u5-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "safetyTip": "安全提示：本单元涉及的称量与加热实验须在老师指导下进行，注意通风与防护。",
+  "sets": [
+    {
+      "set": "U5A",
+      "questions": [
+        {
+          "id": "u5a-q1",
+          "knowledgePointId": "chemistry.g9.v1.u05.k001",
+          "level": 1,
+          "prompt": "参加化学反应的各物质质量总和与生成物质量总和的关系是？",
+          "options": [
+            "相等",
+            "前者更大",
+            "后者更大"
+          ],
+          "answerIndex": 0,
+          "explanation": "质量守恒定律：反应前后物质的质量总和相等。"
+        },
+        {
+          "id": "u5a-q2",
+          "knowledgePointId": "chemistry.g9.v1.u05.k001",
+          "level": 1,
+          "prompt": "10 g 物质 A 与 5 g 物质 B 恰好完全反应，只生成一种产物 C，C 的质量是？",
+          "options": [
+            "10 g",
+            "5 g",
+            "15 g"
+          ],
+          "answerIndex": 2,
+          "explanation": "生成物质量总和等于参加反应的物质质量总和。"
+        },
+        {
+          "id": "u5a-q3",
+          "knowledgePointId": "chemistry.g9.v1.u05.k002",
+          "level": 1,
+          "prompt": "化学反应前后，一定不变的是？",
+          "options": [
+            "物质的种类",
+            "原子的种类和数目",
+            "分子的种类"
+          ],
+          "answerIndex": 1,
+          "explanation": "反应是原子重新组合，原子种类、数目、质量都不变。"
+        },
+        {
+          "id": "u5a-q4",
+          "knowledgePointId": "chemistry.g9.v1.u05.k002",
+          "level": 1,
+          "prompt": "为什么化学反应遵守质量守恒定律？",
+          "options": [
+            "原子只是重新组合，种类、数目、质量不变",
+            "分子数目不变",
+            "物质种类不变"
+          ],
+          "answerIndex": 0,
+          "explanation": "原子的种类、数目和质量不变，所以总质量不变。"
+        },
+        {
+          "id": "u5a-q5",
+          "knowledgePointId": "chemistry.g9.v1.u05.k003",
+          "level": 1,
+          "prompt": "用敞口容器验证“碳酸钙与稀盐酸反应”的质量关系，天平读数变小，原因是？",
+          "options": [
+            "质量守恒定律不适用",
+            "反应物消失了",
+            "生成的二氧化碳气体逸出"
+          ],
+          "answerIndex": 2,
+          "explanation": "气体逸出，剩余质量变小；密闭装置中总质量不变。"
+        },
+        {
+          "id": "u5a-q6",
+          "knowledgePointId": "chemistry.g9.v1.u05.k003",
+          "level": 1,
+          "prompt": "验证有气体参加或生成的反应，较合理的做法是？",
+          "options": [
+            "不用称量",
+            "在密闭装置中进行",
+            "在敞口烧杯中进行"
+          ],
+          "answerIndex": 1,
+          "explanation": "密闭装置能防止气体逸出或进入，便于比较前后总质量。"
+        }
+      ]
+    },
+    {
+      "set": "U5B",
+      "questions": [
+        {
+          "id": "u5b-q1",
+          "knowledgePointId": "chemistry.g9.v1.u05.k004",
+          "level": 1,
+          "prompt": "化学方程式不能表示的是？",
+          "options": [
+            "反应物与生成物",
+            "反应条件",
+            "反应的快慢"
+          ],
+          "answerIndex": 2,
+          "explanation": "方程式表示反应物、生成物、条件及量的关系，不表示快慢。"
+        },
+        {
+          "id": "u5b-q2",
+          "knowledgePointId": "chemistry.g9.v1.u05.k004",
+          "level": 1,
+          "prompt": "化学方程式中各物质的质量比由什么决定？",
+          "options": [
+            "状态",
+            "相对分子质量与化学计量数",
+            "颜色"
+          ],
+          "answerIndex": 1,
+          "explanation": "质量比等于各物质相对分子质量与系数乘积之比。"
+        },
+        {
+          "id": "u5b-q3",
+          "knowledgePointId": "chemistry.g9.v1.u05.k005",
+          "level": 1,
+          "prompt": "书写化学方程式的三步依次是？",
+          "options": [
+            "写、配、注",
+            "配、写、注",
+            "注、写、配"
+          ],
+          "answerIndex": 0,
+          "explanation": "先写出化学式，再配平，最后注明条件和状态。"
+        },
+        {
+          "id": "u5b-q4",
+          "knowledgePointId": "chemistry.g9.v1.u05.k005",
+          "level": 1,
+          "prompt": "配平的目的是使式子两边？",
+          "options": [
+            "分子数相等",
+            "物质状态相同",
+            "各原子的种类和数目相等"
+          ],
+          "answerIndex": 2,
+          "explanation": "配平体现了反应前后原子种类和数目不变。"
+        },
+        {
+          "id": "u5b-q5",
+          "knowledgePointId": "chemistry.g9.v1.u05.k006",
+          "level": 1,
+          "prompt": "生成物中有气体、反应物中没有气体时，在气体化学式右边标？",
+          "options": [
+            "△",
+            "↑",
+            "↓"
+          ],
+          "answerIndex": 1,
+          "explanation": "“↑”表示气体生成。"
+        },
+        {
+          "id": "u5b-q6",
+          "knowledgePointId": "chemistry.g9.v1.u05.k006",
+          "level": 1,
+          "prompt": "“△”写在等号上方，表示？",
+          "options": [
+            "加热",
+            "点燃",
+            "催化剂"
+          ],
+          "answerIndex": 0,
+          "explanation": "“△”常用来表示反应条件为加热。"
+        }
+      ]
+    },
+    {
+      "set": "U5C",
+      "questions": [
+        {
+          "id": "u5c-q1",
+          "knowledgePointId": "chemistry.g9.v1.u05.k007",
+          "level": 1,
+          "prompt": "根据化学方程式计算的第一步是？",
+          "options": [
+            "写答案",
+            "设未知量",
+            "列比例式"
+          ],
+          "answerIndex": 1,
+          "explanation": "一般步骤：设、写、找、列、答。"
+        },
+        {
+          "id": "u5c-q2",
+          "knowledgePointId": "chemistry.g9.v1.u05.k007",
+          "level": 1,
+          "prompt": "“找出已知量与未知量的质量关系”这一步要写出？",
+          "options": [
+            "相关物质的相对分子质量总和与已知、未知质量",
+            "所有物质的颜色",
+            "反应的快慢"
+          ],
+          "answerIndex": 0,
+          "explanation": "用相对质量与实际质量建立比例。"
+        },
+        {
+          "id": "u5c-q3",
+          "knowledgePointId": "chemistry.g9.v1.u05.k008",
+          "level": 1,
+          "prompt": "2H₂ + O₂ 点燃 2H₂O 中，H₂、O₂、H₂O 的质量比是？",
+          "options": [
+            "2∶1∶2",
+            "1∶16∶18",
+            "4∶32∶36"
+          ],
+          "answerIndex": 2,
+          "explanation": "相对分子质量乘系数：2×2=4，32，2×18=36。"
+        },
+        {
+          "id": "u5c-q4",
+          "knowledgePointId": "chemistry.g9.v1.u05.k008",
+          "level": 1,
+          "prompt": "高温煅烧 100 份质量的碳酸钙，生成 56 份氧化钙，则同时生成二氧化碳的质量份数是？",
+          "options": [
+            "100",
+            "44",
+            "56"
+          ],
+          "answerIndex": 1,
+          "explanation": "据质量守恒：100−56=44。"
+        },
+        {
+          "id": "u5c-q5",
+          "knowledgePointId": "chemistry.g9.v1.u05.k009",
+          "level": 1,
+          "prompt": "工业生产中原料往往不纯，计算时应？",
+          "options": [
+            "考虑实际情况，用纯物质质量计算",
+            "直接把混合物质量代入",
+            "不用计算"
+          ],
+          "answerIndex": 0,
+          "explanation": "化学方程式中的质量必须是纯净物的质量。"
+        },
+        {
+          "id": "u5c-q6",
+          "knowledgePointId": "chemistry.g9.v1.u05.k009",
+          "level": 1,
+          "prompt": "根据化学方程式计算时，下列做法错误的是？",
+          "options": [
+            "按质量比列比例式",
+            "先写出配平的方程式",
+            "为了凑数改变反应的客观事实"
+          ],
+          "answerIndex": 2,
+          "explanation": "计算必须以客观事实为基础，不能改变反应本身。"
+        }
+      ]
+    }
+  ]
+}
