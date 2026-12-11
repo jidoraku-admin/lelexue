@@ -8,7 +8,6 @@ import 'content/chemistry_guide.dart';
 import 'content/question.dart';
 import 'content/unit1_question_loader.dart';
 import 'content/unit_manifest.dart';
-import 'content/chemistry_unit2_level2_content.dart';
 import 'content/chemistry_unit1_drop_content.dart';
 import 'content/chemistry_unit1_drop_level2_content.dart';
 import 'content/chemistry_unit2_level3_content.dart';
@@ -70,6 +69,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
 
   // 单元清单与各单元题目从数据文件加载（0024，C2-00）。
   late final Future<_UnitsData> _units = _loadUnits(rootBundle);
+  // 第二单元题目（C2-05 起 2★ 来自数据文件，0024）。
+  late final Future<UnitQuestionSet> _unit2 = loadUnitQuestions(rootBundle, 2);
 
   @override
   Widget build(BuildContext context) {
@@ -195,29 +196,53 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           },
         ),
         const SizedBox(height: 24),
-        for (final item in _unit2Level2Entries)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: ElevatedButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => QuizPage(
-                    title: item.title,
-                    questions: u2Level2Questions
-                        .where(
-                          (q) => q.knowledgePointId == item.knowledgePointId,
-                        )
-                        .toList(),
-                    scoring: _scoring,
-                    safetyNotice: item.safetyNotice,
-                    guideOpening: unit2OpeningLine,
-                    guideCleared: unit2ClearedLine,
-                  ),
+        FutureBuilder<UnitQuestionSet>(
+          future: _unit2,
+          builder: (context, snap) {
+            final data = snap.data;
+            if (data == null) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Center(
+                  child: snap.hasError
+                      ? const Text('第二单元题目加载失败，请稍后重试')
+                      : const CircularProgressIndicator(),
                 ),
-              ),
-              child: Text(item.title),
-            ),
-          ),
+              );
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final item in _unit2Level2Entries)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: ElevatedButton(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => QuizPage(
+                            title: item.title,
+                            questions: data
+                                .of(unit2SetL2)
+                                .where(
+                                  (q) =>
+                                      q.knowledgePointId ==
+                                      item.knowledgePointId,
+                                )
+                                .toList(),
+                            scoring: _scoring,
+                            safetyNotice: item.safetyNotice,
+                            guideOpening: unit2OpeningLine,
+                            guideCleared: unit2ClearedLine,
+                          ),
+                        ),
+                      ),
+                      child: Text(item.title),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
         const SizedBox(height: 24),
         for (final item in _unit2Level3Entries)
           Padding(
