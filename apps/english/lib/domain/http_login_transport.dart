@@ -23,19 +23,25 @@ LoginTransport httpLoginTransport({
           Uri.parse('$base/api/identity/login'),
           headers: const {'content-type': 'application/json'},
           body: jsonEncode({
-          'type': 'parent',
-          'loginName': loginName,
-          'password': password,
-        }),
+            'type': 'parent',
+            'loginName': loginName,
+            'password': password,
+          }),
         )
         .timeout(timeout);
-    String? userId, kind, error;
+    String? userId, kind, error, sessionToken, expiresAt;
     try {
       final body = jsonDecode(utf8.decode(res.bodyBytes));
       if (body is Map) {
         userId = body['userId'] is String ? body['userId'] as String : null;
         kind = body['kind'] is String ? body['kind'] as String : null;
         error = body['error'] is String ? body['error'] as String : null;
+        sessionToken = body['sessionToken'] is String
+            ? body['sessionToken'] as String
+            : null;
+        expiresAt = body['expiresAt'] is String
+            ? body['expiresAt'] as String
+            : null;
       }
     } catch (_) {
       // 响应体不是 JSON：只按状态码处理。
@@ -45,6 +51,8 @@ LoginTransport httpLoginTransport({
       userId: userId,
       kind: kind,
       error: error,
+      sessionToken: sessionToken,
+      expiresAt: expiresAt,
     );
   };
 }
