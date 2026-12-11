@@ -34,16 +34,10 @@ void main() {
     expect(ledger.xp, 25);
   });
 
-  test('3★ 经验为 1★ 的 2 倍，只发一次', () {
-    final ledger = XpLedger();
-    expect(ledger.award([_draft(kp1, level: 3)]), 20);
-    expect(ledger.award([_draft(kp1, level: 3)]), 0);
-    expect(ledger.xp, 20);
-  });
-
   test('未声明的级别（4★）不计经验', () {
     final ledger = XpLedger();
     expect(ledger.award([_draft(kp1, level: 4)]), 0);
+    expect(ledger.xp, 0);
   });
 
   test('等级按占位曲线增长，从 1 级开始', () {

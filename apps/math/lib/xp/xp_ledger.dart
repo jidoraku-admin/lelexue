@@ -16,13 +16,9 @@ class XpConfig {
   /// 每级所需经验（线性占位曲线）。
   final int xpPerLevel;
 
-  /// 某级别的经验：2★ 为 1★ 的 1.5 倍（MA-18 第二节第 6 条），
-  /// 3★ 为 1★ 的 2 倍（小事，随 MA-34 写入配置），1★ 为基础值。
-  int xpFor(int masteryLevel) => switch (masteryLevel) {
-        2 => xpPerMastery * 3 ~/ 2,
-        3 => xpPerMastery * 2,
-        _ => xpPerMastery,
-      };
+  /// 某级别的经验：2★ 为 1★ 的 1.5 倍（MA-18 第二节第 6 条），其余同 1★。
+  int xpFor(int masteryLevel) =>
+      masteryLevel == 2 ? xpPerMastery * 3 ~/ 2 : xpPerMastery;
 }
 
 class XpLedger {
@@ -55,10 +51,9 @@ class XpLedger {
   int award(List<MasteryDraft> drafts) {
     var gained = 0;
     for (final d in drafts) {
-      final grants =
-          mathMasteryRules.any((r) => r.level == d.level && r.grantsExperience) ||
-              (d.level == mathLevel3Rule.level &&
-                  mathLevel3Rule.grantsExperience);
+      final grants = mathMasteryRules
+              .any((r) => r.level == d.level && r.grantsExperience) ||
+          (d.level == mathLevel3Rule.level && mathLevel3Rule.grantsExperience);
       if (!grants) continue;
       if (!_awarded.add('${d.knowledgePointId}|${d.level}')) continue;
       gained += config.xpFor(d.level);
