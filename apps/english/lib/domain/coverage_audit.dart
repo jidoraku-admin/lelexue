@@ -84,6 +84,40 @@ class CoverageAudit {
     ];
   }
 
+  /// 听力映射审计（EN-T-017）：句型的某种写法要在听选题的朗读音频（stem.audio）里出现；
+  /// 返回没有任何听选题朗读的句型。
+  List<String> uncoveredListeningSentences(
+    List<String> sentences,
+    Iterable<String> listenBankSources,
+  ) {
+    final heard = <String>[
+      for (final source in listenBankSources)
+        for (final raw
+            in ((jsonDecode(source) as Map<String, dynamic>)['questions']
+                    as List? ??
+                const []))
+          if (raw is Map &&
+              raw['stem'] is Map &&
+              (raw['stem'] as Map)['audio'] is String)
+            _normalize((raw['stem'] as Map)['audio'] as String),
+    ];
+    return [
+      for (final s in sentences)
+        if (!_heard(s, heard)) s,
+    ];
+  }
+
+  /// 整句匹配；复合句型（如 `Hi, ___. I'm ___.`）没有整句音频时，按分句逐个匹配。
+  static bool _heard(String pattern, List<String> heard) {
+    if (_variants(pattern).any((re) => heard.any(re.hasMatch))) return true;
+    final parts = pattern
+        .split(RegExp(r'[,.!?]'))
+        .where((p) => _normalize(p).replaceAll('___', '').trim().isNotEmpty)
+        .toList();
+    return parts.length > 1 &&
+        parts.every((p) => _variants(p).any((re) => heard.any(re.hasMatch)));
+  }
+
   static List<RegExp> _variants(String pattern) => [
     for (final v in pattern.split('/'))
       if (_normalize(v).isNotEmpty)
