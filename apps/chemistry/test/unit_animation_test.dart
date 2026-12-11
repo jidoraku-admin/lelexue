@@ -35,6 +35,17 @@ void main() {
     }
   });
 
+  test('u5_01：7 个分镜，总 52 秒，字幕不超 30 字，仅 S2 带安全条', () {
+    expect(u5MassSpec.scenes.length, 7);
+    expect(u5MassSpec.totalSeconds, 52);
+    expect(u5MassSpec.key.value, 'chemistry.u5_01');
+    expect(u5MassSpec.safetyStates, {'S2'});
+    for (final s in u5MassSpec.scenes) {
+      expect(s.caption.length <= 30, isTrue, reason: s.caption);
+      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
+    }
+  });
+
   testWidgets('逐步播放、安全条常驻、可跳过与重看', (tester) async {
     var finished = false;
     await tester.pumpWidget(
