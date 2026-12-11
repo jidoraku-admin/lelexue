@@ -1,0 +1,384 @@
+{
+  "subject": "chinese",
+  "stage": "primary",
+  "grade": 3,
+  "volume": 1,
+  "unit": 4,
+  "status": "unit4-lesson-assigned",
+  "note": "第 4 单元数据导入（CH-34）。字符取自 docs/data/chinese-g3a-unit-chars.json 第 4 单元（依 docs/source-texts 第 48、51、53 页核对，CH-24 映射、CH-RV-65 审核），玩法只映射到第一单元已有模板（0039 裁-6）。题目为原创，不含课文原文（0003）。偏旁采用通用部首，随 CH-05-c 结论复核；拼音与偏旁上线前按原书核对。",
+  "stepA_match": {
+    "pairs": [
+      {
+        "id": "ju",
+        "char": "矩",
+        "pinyin": "jǔ",
+        "lesson": 11
+      },
+      {
+        "id": "gong",
+        "char": "宫",
+        "pinyin": "gōng",
+        "lesson": 11
+      },
+      {
+        "id": "jue",
+        "char": "掘",
+        "pinyin": "jué",
+        "lesson": 11
+      },
+      {
+        "id": "shou",
+        "char": "瘦",
+        "pinyin": "shòu",
+        "lesson": 11
+      },
+      {
+        "id": "ge",
+        "char": "嗝",
+        "pinyin": "gé",
+        "lesson": 12
+      },
+      {
+        "id": "tun",
+        "char": "吞",
+        "pinyin": "tūn",
+        "lesson": 12
+      },
+      {
+        "id": "wei",
+        "char": "胃",
+        "pinyin": "wèi",
+        "lesson": 12
+      },
+      {
+        "id": "you",
+        "char": "诱",
+        "pinyin": "yòu",
+        "lesson": 13
+      },
+      {
+        "id": "zha",
+        "char": "渣",
+        "pinyin": "zhā",
+        "lesson": 13
+      }
+    ]
+  },
+  "stepB_cardplay": {
+    "start": {
+      "id": "c-start-ge",
+      "char": "嗝",
+      "radical": "口",
+      "lesson": 12
+    },
+    "hand": [
+      {
+        "id": "c-yan",
+        "char": "咽",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-tun",
+        "char": "吞",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "c-jue",
+        "char": "掘",
+        "radical": "扌",
+        "lesson": 11
+      },
+      {
+        "id": "c-shou",
+        "char": "瘦",
+        "radical": "疒",
+        "lesson": 11
+      },
+      {
+        "id": "c-fan",
+        "char": "犯",
+        "radical": "犭",
+        "lesson": 13
+      },
+      {
+        "id": "c-kong",
+        "char": "恐",
+        "radical": "心",
+        "lesson": 13
+      }
+    ]
+  },
+  "stepC_falling": {
+    "targets": [
+      {
+        "id": "t-ge",
+        "char": "嗝",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "t-yan",
+        "char": "咽",
+        "radical": "口",
+        "lesson": 12
+      },
+      {
+        "id": "t-tun",
+        "char": "吞",
+        "radical": "口",
+        "lesson": 12
+      }
+    ],
+    "distractors": [
+      {
+        "id": "d-jue",
+        "char": "掘",
+        "radical": "扌",
+        "lesson": 11
+      },
+      {
+        "id": "d-shou",
+        "char": "瘦",
+        "radical": "疒",
+        "lesson": 11
+      },
+      {
+        "id": "d-fan",
+        "char": "犯",
+        "radical": "犭",
+        "lesson": 13
+      },
+      {
+        "id": "d-kong",
+        "char": "恐",
+        "radical": "心",
+        "lesson": 13
+      }
+    ],
+    "question": "选出偏旁为「口」的字"
+  },
+  "stepSentenceFill": {
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 4 单元生字组成的词。",
+    "questions": [
+      {
+        "id": "sf1",
+        "lesson": 11,
+        "sentence": "同学们都___你能在比赛中取得好成绩。",
+        "options": [
+          "希望",
+          "答应",
+          "聚会"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sf2",
+        "lesson": 11,
+        "sentence": "遇到困难时，要主动___老师，请他帮忙。",
+        "options": [
+          "宣布",
+          "联系",
+          "毁坏"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sf3",
+        "lesson": 11,
+        "sentence": "下课铃一响，他就___出了教室。",
+        "options": [
+          "吞",
+          "罢",
+          "冲"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sf4",
+        "lesson": 12,
+        "sentence": "妈妈叫我，我马上___一声就跑了过去。",
+        "options": [
+          "答应",
+          "宣布",
+          "聚会"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sf5",
+        "lesson": 12,
+        "sentence": "吃药时要多喝水，才能顺利___下去。",
+        "options": [
+          "卷",
+          "掘",
+          "吞"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sf6",
+        "lesson": 12,
+        "sentence": "小狗在院子里埋了一根___。",
+        "options": [
+          "纪律",
+          "骨头",
+          "旅行"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sf7",
+        "lesson": 13,
+        "sentence": "校长在大会上___了比赛的结果。",
+        "options": [
+          "宣布",
+          "聚会",
+          "禁止"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sf8",
+        "lesson": 13,
+        "sentence": "图书馆里___大声说话。",
+        "options": [
+          "宣布",
+          "聚会",
+          "禁止"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sf9",
+        "lesson": 13,
+        "sentence": "上课要遵守___，不能随便讲话。",
+        "options": [
+          "希望",
+          "纪律",
+          "联系"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sf10",
+        "lesson": 13,
+        "sentence": "周末，亲戚们在奶奶家___，十分热闹。",
+        "options": [
+          "毁坏",
+          "禁止",
+          "聚会"
+        ],
+        "answerIndex": 2
+      }
+    ]
+  },
+  "stepTransfer": {
+    "note": "举一反三：同类字词放入新语境的迁移选词题，学科内静态题。句子为语文对话原创，不复制课文原文（0003）。",
+    "questions": [
+      {
+        "id": "tr1",
+        "lesson": 11,
+        "sentence": "工人们用铲子往下___，想挖出一口井。",
+        "options": [
+          "掘",
+          "咽",
+          "罢"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr2",
+        "lesson": 11,
+        "sentence": "他长得又高又___，像一根竹竿。",
+        "options": [
+          "旧",
+          "瘦",
+          "罢"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr3",
+        "lesson": 12,
+        "sentence": "每天早晚刷牙，才能保护好牙___。",
+        "options": [
+          "齿",
+          "胃",
+          "骨"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr4",
+        "lesson": 12,
+        "sentence": "吃得太多，他觉得___里很难受。",
+        "options": [
+          "齿",
+          "胃",
+          "咽"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr5",
+        "lesson": 13,
+        "sentence": "小明不小心___了规则，被裁判提醒了。",
+        "options": [
+          "禁",
+          "聚",
+          "犯"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr6",
+        "lesson": 13,
+        "sentence": "这本书很___了，封面都磨破了。",
+        "options": [
+          "强",
+          "恐",
+          "旧"
+        ],
+        "answerIndex": 2
+      }
+    ]
+  },
+  "stepD_reading": {
+    "note": "阅读选择题（学科内静态题），体现童话中人物关系与品质的理解。短文为语文对话原创，不复制课文原文（0003）。",
+    "passage": "小松鼠和小刺猬约好一起去山坡上摘野果。路上，小刺猬的脚被石头划破了，小松鼠没有先跑去摘果子，而是停下来帮它包扎。后来，它们把摘到的果子平分了，高高兴兴地回了家。",
+    "questions": [
+      {
+        "id": "r1",
+        "question": "小松鼠为什么停下脚步？",
+        "options": [
+          "想先去摘更多的果子",
+          "要帮受伤的小刺猬",
+          "它已经走累了"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "r2",
+        "question": "从哪件事可以看出它们是好朋友？",
+        "options": [
+          "它们住在同一座山上",
+          "它们走得一样快",
+          "小松鼠照顾朋友，还和朋友平分果子"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "r3",
+        "question": "这个小故事想告诉我们什么？",
+        "options": [
+          "朋友之间要互相关心、互相帮助",
+          "摘果子要比谁摘得多",
+          "下雨天不要出门"
+        ],
+        "answerIndex": 0
+      }
+    ]
+  }
+}
