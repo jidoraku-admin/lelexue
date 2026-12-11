@@ -333,13 +333,27 @@ jobs:
             done
           fi
 
+      - name: 派发：待审 PR 队列（决定 0070，S-44-01）
+        id: prq
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
+        env:
+          SUBJECT: ${{ needs.resolve.outputs.subject }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 scripts/wbs/pr_review_queue.py "$SUBJECT" --json > "$RUNNER_TEMP/prq.json"
+          COUNT=$(jq 'length' "$RUNNER_TEMP/prq.json")
+          LIST=$(jq -r '[.[] | "#\(.pr)（head \(.head_sha[0:7])）"] | join("、")' "$RUNNER_TEMP/prq.json")
+          echo "待审 PR：${LIST:-无}"
+          { echo "count=$COUNT"; echo "list=$LIST"; } >> "$GITHUB_OUTPUT"
+
       - name: 记录本轮开始时间
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         run: echo "RUN_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
 
       - name: 工作模式：唤起科目对话推进一步
         id: work
-        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0')
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -352,6 +366,7 @@ jobs:
             你是乐乐学项目的「${{ needs.resolve.outputs.label }}对话」，负责 #${{ needs.resolve.outputs.issue }}。
             签名格式为【工作类型｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】，工作类型按 CLAUDE.md（设计、开发、运营、能力）。
             这是无人值守运行，不要提问；大事由你决定并记录。
+            ${{ steps.prq.outputs.count != '0' && format('【待审 PR 队列｜决定 0070】本科开放且当前 head sha 尚无审核结论的 PR：{0}。各 PR 互不依赖，由本科审核泳道并行审核：逐个核对改动在负责范围内、analyze/test 输出与 head sha 对应、WBS 状态已回写；在 PR 下留含 head sha 前 7 位与「审核通过」或「需修改」的结论评论（不合并，合并按 0032 流程）。不要求存在对应审核行。', steps.prq.outputs.list) || '' }}
             ${{ steps.dirty.outputs.count != '0' && format('【快速通道｜优先】本科有与 main 冲突（dirty）或 Flutter 检查失败（unstable）的 PR：{0}。本轮先解决，不领取新的开发行。对每个 PR：git fetch origin；git checkout 该 PR 的分支（不新开分支）；若 dirty 则 git merge origin/main 并解决冲突，冲突解决须保持该 PR 原有改动的意图；若 unstable 则按 PR 评论中的 Flutter 检查输出修复 analyze/test（例如 analyze 信息项，在本科目负责目录内修正或按 CI 口径配置 analysis_options）；只改本科目负责目录，以及该 PR 对应的 WBS 行「状态」列；提交并推送回原分支（禁止推送 main）；推送后在 #{1} 留一句结论（签名格式同上）。冲突无法安全解决（涉及他科文件或需要产品决定）时，给 #{1} 加 needs-decision 并附冲突文件列表后停止。', steps.dirty.outputs.list, needs.resolve.outputs.issue) || '' }}
             并行槽：你是本科目的第 ${{ matrix.slot }} 槽（同科目共 2 槽并行，各槽互不交叉）。
             已核实可认领泳道（由脚本依据 WBS 状态、PR 实际合并情况与依赖计算，这是认领的唯一依据，不要再凭 prose 判断阻塞）：
@@ -512,9 +527,9 @@ jobs:
             这是无人值守运行，不要提问。
 
             1. 读取 CLAUDE.md、docs/ownership.md、本科目的 WBS、docs/decisions/（尤其 0032、0036、0040）以及本 PR 的改动与描述。
-            1a. 在 WBS 中找到本 PR 对应的交付行（S-xx），再找到其审核泳道：WBS 中「审核与合并」泳道里，写着「审核 共通-NN 产出（…含本 PR 的交付行…）」的那一行（如 S-43-01 … S-43-12；共通 S-42-a 为持续审核）。按该审核泳道的要求审核；审核泳道的状态与 WBS 一致。找不到对应审核行时，按 S-42-a 的口径审核，并在结论中写明。
+            1a. 在 WBS 中找到本 PR 对应的交付行（S-xx），再找到其审核泳道：WBS 中「审核与合并」泳道里，写着「审核 共通-NN 产出（…含本 PR 的交付行…）」的那一行（如 S-43-01 … S-43-12），按该审核泳道的要求审核。找不到对应审核行时不再补救、也不阻塞：PR 本身即入队（决定 0070），按本条 2 的检查项审核并在结论中写明「无对应审核行」。
             2. 检查：改动只在负责目录内；没有直接推送 main；analyze/test 输出齐全且与 head sha 对应；符合 WBS 的依赖与决定记录。
-            3. 通过：在本 PR 下留一句结论（写明对应审核泳道 S-43-xx 或 S-42-a、检查过的 head sha 与测试输出结论），结论中必须写明检查过的 head sha 前 7 位（合并步骤据此判定，决定 0073），并在 #${{ needs.resolve.outputs.issue }} 留一句结论，签名【自动审核｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】。
+            3. 通过：在本 PR 下留一句结论（写明对应审核泳道 S-43-xx（无则写「无对应审核行」）、检查过的 head sha 与测试输出结论），结论中必须写明检查过的 head sha 前 7 位（合并步骤据此判定，决定 0073），并在 #${{ needs.resolve.outputs.issue }} 留一句结论，签名【自动审核｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】。
             3a. 无论通过与否，都必须在本 PR 下留一条结论评论；不得静默退出。
             3b. 给出通过结论前，确认本 PR 对应 WBS 行的「状态」列已更新为「已完成（PR #N）」或「进行中（PR #N）」；未更新则在本分支补改并提交，待下一次审核，不合并。
             4. 小问题：在 PR 下留言列出需修复项，然后退出，由作者修复后再审。
