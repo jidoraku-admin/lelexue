@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
 
-// PH-601 仪器关「天平读数」数据（决定 0024：题目走数据文件）。上线前不登记 levels.json。
+// PH-601 仪器关「天平读数」数据（决定 0024：题目走数据文件）。已于 PH-6L 登记 levels.json。
 void main() {
   const loader = ChoiceLevelLoader();
   final raw = File('assets/data/ch06-balance-reading.json').readAsStringSync();
@@ -30,10 +30,10 @@ void main() {
     expect(right(3), '2.6 g'); // 2 + 3 × 0.2
   });
 
-  test('天平读数暂不登记 levels.json（登记见 PH-6L）', () {
+  test('天平读数已登记 levels.json（PH-6L）', () {
     final index = loader.parseIndex(
       File('assets/data/levels.json').readAsStringSync(),
     );
-    expect(index.any((e) => e.id == 'ch06-balance-reading'), isFalse);
+    expect(index.any((e) => e.id == 'ch06-balance-reading'), isTrue);
   });
 }
