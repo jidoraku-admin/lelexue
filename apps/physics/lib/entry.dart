@@ -3,7 +3,9 @@ import 'package:shared/core/core.dart';
 
 import 'ch01_boss_page.dart';
 import 'ch03_boiling_observation_page.dart';
+import 'ch05_boss_page.dart';
 import 'ch05_lens_concept_page.dart';
+import 'data/ch05_boss_questions.dart';
 import 'ch02_pitch_observation_page.dart';
 import 'choice_level_page.dart';
 import 'core/slice_progress.dart';
@@ -189,6 +191,18 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               MaterialPageRoute(builder: (_) => const Ch05LensConceptPage()),
             ),
             child: const Text('第五章 概念关：透镜的会聚与发散'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => Ch05BossLoader(
+                  builder: (_, q) =>
+                      Ch05BossPage(questions: q.formal, reserve: q.reserve),
+                ),
+              ),
+            ),
+            child: const Text('第五章 章 Boss：透镜综合挑战'),
           ),
         ],
       ),
