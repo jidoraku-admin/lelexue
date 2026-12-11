@@ -26,14 +26,15 @@ void main() {
     expect(ledger.xp, 20);
   });
 
-  test('2★ 经验为 1★ 的 1.5 倍，同一知识点只给一次', () {
+  test('2★ 经验为 1★ 的 1.5 倍，且与 1★ 各发一次', () {
     final ledger = XpLedger();
     expect(ledger.award([_draft(kp1, level: 2)]), 15);
     expect(ledger.award([_draft(kp1, level: 2)]), 0);
-    expect(ledger.award([_draft(kp1)]), 10, reason: '1★ 与 2★ 各自一次');
+    expect(ledger.award([_draft(kp1)]), 10);
+    expect(ledger.xp, 25);
   });
 
-  test('未声明发放经验的级别（3★ 由数据平台调度）不计经验', () {
+  test('未声明发放经验的级别（3★）不计经验', () {
     final ledger = XpLedger();
     expect(ledger.award([_draft(kp1, level: 3)]), 0);
     expect(ledger.xp, 0);

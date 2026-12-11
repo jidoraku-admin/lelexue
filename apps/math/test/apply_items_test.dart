@@ -42,5 +42,6 @@ void main() {
     expect(l2['threshold'], mathLevel2Rule.minAccuracy);
     expect(l2['minCount'], mathLevel2Rule.minAttempts);
     expect(mathMasteryRules, [mathLevel1Rule, mathLevel2Rule]);
+    expect(mathLevel2Rule.grantsExperience, isTrue);
   });
 }

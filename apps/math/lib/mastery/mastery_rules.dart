@@ -32,9 +32,12 @@ const MasteryRuleDecl mathLevel1Rule = MasteryRuleDecl(
   grantsExperience: true,
 );
 
+/// 数学声明的全部规则（1★、2★；3★ 为间隔复习，由数据平台调度，数学侧待 D-06e 调度可用后启用）。
+const List<MasteryRuleDecl> mathMasteryRules = [mathLevel1Rule, mathLevel2Rule];
+
 /// 数学 2★ 声明（MA-18 定稿，MA-34 接入）：只统计 math.apply_choice 的作答，
 /// 正确率 ≥80% 且不少于 5 题，window=all；与 mastery-rules/math.json 一致（D-06e）。
-/// 经验按 MA-18 第二节第 6 条：与 1★ 同一规则，数值取 1★ 的 1.5 倍（见 xp_ledger.dart）。
+/// 经验按 MA-18 第二节第 6 条：2★ 为 1★ 的 1.5 倍（见 xp/xp_ledger.dart）。
 const String mathLevel2ItemType = 'math.apply_choice';
 const MasteryRuleDecl mathLevel2Rule = MasteryRuleDecl(
   level: 2,
@@ -42,6 +45,3 @@ const MasteryRuleDecl mathLevel2Rule = MasteryRuleDecl(
   minAttempts: 5,
   grantsExperience: true,
 );
-
-/// 数学声明的全部规则（1★、2★；3★ 间隔复习由数据平台调度，数学不自行判定）。
-const List<MasteryRuleDecl> mathMasteryRules = [mathLevel1Rule, mathLevel2Rule];

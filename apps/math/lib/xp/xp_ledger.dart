@@ -15,6 +15,10 @@ class XpConfig {
 
   /// 每级所需经验（线性占位曲线）。
   final int xpPerLevel;
+
+  /// 某级别的经验：2★ 为 1★ 的 1.5 倍（MA-18 第二节第 6 条），其余同 1★。
+  int xpFor(int masteryLevel) =>
+      masteryLevel == 2 ? xpPerMastery * 3 ~/ 2 : xpPerMastery;
 }
 
 class XpLedger {
@@ -51,10 +55,7 @@ class XpLedger {
           .any((r) => r.level == d.level && r.grantsExperience);
       if (!grants) continue;
       if (!_awarded.add('${d.knowledgePointId}|${d.level}')) continue;
-      // 2★ 经验取 1★ 的 1.5 倍（MA-18 第二节第 6 条）。
-      gained += d.level == 2
-          ? config.xpPerMastery * 3 ~/ 2
-          : config.xpPerMastery;
+      gained += config.xpFor(d.level);
     }
     _xp += gained;
     return gained;
