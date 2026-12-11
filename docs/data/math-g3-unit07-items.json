@@ -1,0 +1,2440 @@
+{
+  "_meta": {
+    "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
+    "subject": "math",
+    "unit": "第 7 单元 复习与关联（人教版三年级上册，书页 92–103）",
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；9 个知识点，每点 6 题，共 54 题，不依赖图片"
+  },
+  "items": [
+    {
+      "id": "math.g3.v1.u07.i001",
+      "legacyId": "math.g3.v1.u07.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：12 × 3 = ？"
+      },
+      "options": [
+        {
+          "text": "36"
+        },
+        {
+          "text": "312"
+        },
+        {
+          "text": "46"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先算 10 × 3，再算 2 × 3，最后加起来。"
+      },
+      "explanation": {
+        "text": "10 × 3 = 30，2 × 3 = 6，30 + 6 = 36。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i002",
+      "legacyId": "math.g3.v1.u07.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：326 × 8 = ？"
+      },
+      "options": [
+        {
+          "text": "2408"
+        },
+        {
+          "text": "2608"
+        },
+        {
+          "text": "2628"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：把 326 拆成 300 和 26，分别乘 8。"
+      },
+      "explanation": {
+        "text": "300 × 8 = 2400，26 × 8 = 208，2400 + 208 = 2608。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i003",
+      "legacyId": "math.g3.v1.u07.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：204 × 7 = ？"
+      },
+      "options": [
+        {
+          "text": "1408"
+        },
+        {
+          "text": "1498"
+        },
+        {
+          "text": "1428"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：200 × 7 和 4 × 7 都别漏。"
+      },
+      "explanation": {
+        "text": "200 × 7 = 1400，4 × 7 = 28，合起来是 1428。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i004",
+      "legacyId": "math.g3.v1.u07.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "估一估：302 × 8 的结果最接近哪个数？"
+      },
+      "options": [
+        {
+          "text": "2400"
+        },
+        {
+          "text": "240"
+        },
+        {
+          "text": "24000"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把 302 看成 300 再乘。"
+      },
+      "explanation": {
+        "text": "302 约是 300，300 × 8 = 2400，所以结果接近 2400。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i005",
+      "legacyId": "math.g3.v1.u07.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：15 × 6 = ？"
+      },
+      "options": [
+        {
+          "text": "80"
+        },
+        {
+          "text": "90"
+        },
+        {
+          "text": "900"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：10 × 6 加 5 × 6。"
+      },
+      "explanation": {
+        "text": "10 × 6 = 60，5 × 6 = 30，60 + 30 = 90。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i006",
+      "legacyId": "math.g3.v1.u07.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：2600 × 4 = ？"
+      },
+      "options": [
+        {
+          "text": "1040"
+        },
+        {
+          "text": "10040"
+        },
+        {
+          "text": "10400"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先算 26 × 4，再看后面补几个 0。"
+      },
+      "explanation": {
+        "text": "26 × 4 = 104，2600 是 26 个一百，所以结果是 10400。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i007",
+      "legacyId": "math.g3.v1.u07.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "3 个千、5 个百、2 个十、8 个一合起来是多少？"
+      },
+      "options": [
+        {
+          "text": "3528"
+        },
+        {
+          "text": "3258"
+        },
+        {
+          "text": "5328"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：从高位到低位，千、百、十、一依次写。"
+      },
+      "explanation": {
+        "text": "千位 3，百位 5，十位 2，个位 8，所以是 3528。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i008",
+      "legacyId": "math.g3.v1.u07.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "4706 的百位上是几？"
+      },
+      "options": [
+        {
+          "text": "4"
+        },
+        {
+          "text": "7"
+        },
+        {
+          "text": "0"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：从右往左数，个位、十位、百位。"
+      },
+      "explanation": {
+        "text": "4706 的个位是 6，十位是 0，百位是 7，千位是 4。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i009",
+      "legacyId": "math.g3.v1.u07.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "9 个千加 4 个十加 2 个一是多少？"
+      },
+      "options": [
+        {
+          "text": "9402"
+        },
+        {
+          "text": "942"
+        },
+        {
+          "text": "9042"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：没有的数位要用 0 占位。"
+      },
+      "explanation": {
+        "text": "这个数没有百，百位写 0，所以是 9042。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i010",
+      "legacyId": "math.g3.v1.u07.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "6080 中的 6 在哪一位，表示多少？"
+      },
+      "options": [
+        {
+          "text": "千位，表示 6 个千"
+        },
+        {
+          "text": "百位，表示 6 个百"
+        },
+        {
+          "text": "十位，表示 6 个十"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：6 在最左边，是第四位。"
+      },
+      "explanation": {
+        "text": "6080 是四位数，最左边的 6 在千位，表示 6 个千。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i011",
+      "legacyId": "math.g3.v1.u07.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "5 个百加 3 个一是多少？"
+      },
+      "options": [
+        {
+          "text": "530"
+        },
+        {
+          "text": "503"
+        },
+        {
+          "text": "53"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：十位上一个也没有，要写 0。"
+      },
+      "explanation": {
+        "text": "5 个百、0 个十、3 个一，合起来是 503。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i012",
+      "legacyId": "math.g3.v1.u07.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "10 个百合起来是多少？"
+      },
+      "options": [
+        {
+          "text": "100"
+        },
+        {
+          "text": "10000"
+        },
+        {
+          "text": "1000"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：10 个一百，满十进一。"
+      },
+      "explanation": {
+        "text": "10 个一百就是 1 个一千，即 1000。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i013",
+      "legacyId": "math.g3.v1.u07.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：24 − 13 + 15 = ？"
+      },
+      "options": [
+        {
+          "text": "26"
+        },
+        {
+          "text": "52"
+        },
+        {
+          "text": "4"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：只有加减，从左往右算。"
+      },
+      "explanation": {
+        "text": "24 − 13 = 11，11 + 15 = 26。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i014",
+      "legacyId": "math.g3.v1.u07.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：4 + 6 × 3 = ？"
+      },
+      "options": [
+        {
+          "text": "30"
+        },
+        {
+          "text": "22"
+        },
+        {
+          "text": "13"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：有乘法，先算乘法。"
+      },
+      "explanation": {
+        "text": "先算 6 × 3 = 18，再算 4 + 18 = 22。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i015",
+      "legacyId": "math.g3.v1.u07.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：(25 + 15) ÷ 8 = ？"
+      },
+      "options": [
+        {
+          "text": "40"
+        },
+        {
+          "text": "3"
+        },
+        {
+          "text": "5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：有括号，先算括号里面的。"
+      },
+      "explanation": {
+        "text": "先算 25 + 15 = 40，再算 40 ÷ 8 = 5。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i016",
+      "legacyId": "math.g3.v1.u07.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：54 −（62 − 34）= ？"
+      },
+      "options": [
+        {
+          "text": "26"
+        },
+        {
+          "text": "82"
+        },
+        {
+          "text": "28"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先算括号里的减法。"
+      },
+      "explanation": {
+        "text": "先算 62 − 34 = 28，再算 54 − 28 = 26。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i017",
+      "legacyId": "math.g3.v1.u07.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：87 × 5 + 13 × 5 = ？"
+      },
+      "options": [
+        {
+          "text": "435"
+        },
+        {
+          "text": "500"
+        },
+        {
+          "text": "65"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先分别算两个乘法，再相加。"
+      },
+      "explanation": {
+        "text": "87 × 5 = 435，13 × 5 = 65，435 + 65 = 500。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i018",
+      "legacyId": "math.g3.v1.u07.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：72 + 8 × 65 = ？"
+      },
+      "options": [
+        {
+          "text": "5200"
+        },
+        {
+          "text": "520"
+        },
+        {
+          "text": "592"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先乘后加，别先算 72 + 8。"
+      },
+      "explanation": {
+        "text": "先算 8 × 65 = 520，再算 72 + 520 = 592。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i019",
+      "legacyId": "math.g3.v1.u07.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "把一块蛋糕平均分成 4 份，取其中的 3 份，是这块蛋糕的几分之几？"
+      },
+      "options": [
+        {
+          "text": "3/4"
+        },
+        {
+          "text": "4/3"
+        },
+        {
+          "text": "1/4"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分母看平均分成几份，分子看取了几份。"
+      },
+      "explanation": {
+        "text": "平均分成 4 份，取 3 份，就是 3/4。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i020",
+      "legacyId": "math.g3.v1.u07.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：1/4 + 2/4 = ？"
+      },
+      "options": [
+        {
+          "text": "3/8"
+        },
+        {
+          "text": "3/4"
+        },
+        {
+          "text": "2/4"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：分母相同，只把分子相加。"
+      },
+      "explanation": {
+        "text": "分母不变，1 + 2 = 3，结果是 3/4。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i021",
+      "legacyId": "math.g3.v1.u07.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：3/5 + 1/5 = ？"
+      },
+      "options": [
+        {
+          "text": "4/10"
+        },
+        {
+          "text": "2/5"
+        },
+        {
+          "text": "4/5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：同分母相加，分母不变。"
+      },
+      "explanation": {
+        "text": "3 + 1 = 4，分母还是 5，结果是 4/5。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i022",
+      "legacyId": "math.g3.v1.u07.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：5/7 − 2/7 = ？"
+      },
+      "options": [
+        {
+          "text": "3/7"
+        },
+        {
+          "text": "7/7"
+        },
+        {
+          "text": "3/14"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：同分母相减，分母不变。"
+      },
+      "explanation": {
+        "text": "5 − 2 = 3，分母还是 7，结果是 3/7。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i023",
+      "legacyId": "math.g3.v1.u07.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "算一算：6/6 − 3/6 = ？"
+      },
+      "options": [
+        {
+          "text": "9/6"
+        },
+        {
+          "text": "3/6"
+        },
+        {
+          "text": "0"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：6/6 就是 1 个整体。"
+      },
+      "explanation": {
+        "text": "分母不变，6 − 3 = 3，结果是 3/6。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i024",
+      "legacyId": "math.g3.v1.u07.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "1 里面有几个 1/3？"
+      },
+      "options": [
+        {
+          "text": "1 个"
+        },
+        {
+          "text": "6 个"
+        },
+        {
+          "text": "3 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：把 1 平均分成 3 份，每份是 1/3。"
+      },
+      "explanation": {
+        "text": "1 平均分成 3 份，每份是 1/3，所以 1 里面有 3 个 1/3。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i025",
+      "legacyId": "math.g3.v1.u07.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "4 千米 = （ ）米"
+      },
+      "options": [
+        {
+          "text": "4000"
+        },
+        {
+          "text": "400"
+        },
+        {
+          "text": "40"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：1 千米 = 1000 米。"
+      },
+      "explanation": {
+        "text": "1 千米是 1000 米，4 千米是 4000 米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i026",
+      "legacyId": "math.g3.v1.u07.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "5 厘米 = （ ）毫米"
+      },
+      "options": [
+        {
+          "text": "5"
+        },
+        {
+          "text": "50"
+        },
+        {
+          "text": "500"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：1 厘米 = 10 毫米。"
+      },
+      "explanation": {
+        "text": "1 厘米是 10 毫米，5 厘米是 50 毫米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i027",
+      "legacyId": "math.g3.v1.u07.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "70 厘米 = （ ）分米"
+      },
+      "options": [
+        {
+          "text": "70"
+        },
+        {
+          "text": "700"
+        },
+        {
+          "text": "7"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：1 分米 = 10 厘米。"
+      },
+      "explanation": {
+        "text": "10 厘米是 1 分米，70 厘米是 7 分米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i028",
+      "legacyId": "math.g3.v1.u07.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "8000 千克 = （ ）吨"
+      },
+      "options": [
+        {
+          "text": "8"
+        },
+        {
+          "text": "80"
+        },
+        {
+          "text": "800"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：1 吨 = 1000 千克。"
+      },
+      "explanation": {
+        "text": "1000 千克是 1 吨，8000 千克是 8 吨。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i029",
+      "legacyId": "math.g3.v1.u07.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一部手机大约厚 7（ ），括号里填什么单位合适？"
+      },
+      "options": [
+        {
+          "text": "厘米"
+        },
+        {
+          "text": "毫米"
+        },
+        {
+          "text": "分米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：想想手机薄不薄，一个指甲有多厚。"
+      },
+      "explanation": {
+        "text": "手机很薄，约 7 毫米；7 厘米太厚了。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i030",
+      "legacyId": "math.g3.v1.u07.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一辆大货车的载重约 8（ ），括号里填什么单位合适？"
+      },
+      "options": [
+        {
+          "text": "克"
+        },
+        {
+          "text": "千米"
+        },
+        {
+          "text": "吨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：载重要用质量单位，而且货车很重。"
+      },
+      "explanation": {
+        "text": "载货质量用「吨」合适；克太轻，千米是长度单位。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i031",
+      "legacyId": "math.g3.v1.u07.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "射线有几个端点？"
+      },
+      "options": [
+        {
+          "text": "1 个"
+        },
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "没有端点"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：射线像手电筒的光，一头固定。"
+      },
+      "explanation": {
+        "text": "射线只有一个端点，可以向一端无限延伸。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i032",
+      "legacyId": "math.g3.v1.u07.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "从一个点引出两条射线，得到的图形是什么？"
+      },
+      "options": [
+        {
+          "text": "线段"
+        },
+        {
+          "text": "角"
+        },
+        {
+          "text": "直线"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：这个点叫顶点，两条射线是角的边。"
+      },
+      "explanation": {
+        "text": "从一点引出两条射线组成角，这个点是角的顶点。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i033",
+      "legacyId": "math.g3.v1.u07.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "比直角小的角叫什么角？"
+      },
+      "options": [
+        {
+          "text": "钝角"
+        },
+        {
+          "text": "圆角"
+        },
+        {
+          "text": "锐角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：像尖尖的铅笔头，比直角「尖」。"
+      },
+      "explanation": {
+        "text": "比直角小的角是锐角，比直角大的角是钝角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i034",
+      "legacyId": "math.g3.v1.u07.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "钟面上 3 时整，时针和分针所成的角是什么角？"
+      },
+      "options": [
+        {
+          "text": "直角"
+        },
+        {
+          "text": "锐角"
+        },
+        {
+          "text": "钝角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：3 时整，两根针像三角尺上的直角。"
+      },
+      "explanation": {
+        "text": "3 时整时针指向 3，分针指向 12，成直角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i035",
+      "legacyId": "math.g3.v1.u07.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "经过两个点，可以画几条直线？"
+      },
+      "options": [
+        {
+          "text": "2 条"
+        },
+        {
+          "text": "1 条"
+        },
+        {
+          "text": "无数条"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：两点确定一条直线，用尺子靠一靠。"
+      },
+      "explanation": {
+        "text": "经过两点只能画 1 条直线。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i036",
+      "legacyId": "math.g3.v1.u07.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "钟面上 4 时整，时针和分针所成的角是什么角？"
+      },
+      "options": [
+        {
+          "text": "锐角"
+        },
+        {
+          "text": "直角"
+        },
+        {
+          "text": "钝角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：4 时整比 3 时整，两针张得更大。"
+      },
+      "explanation": {
+        "text": "4 时整两针的夹角比直角大，是钝角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i037",
+      "legacyId": "math.g3.v1.u07.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小芳跳了 160 个，比小红多跳 8 个，小红跳了多少个？"
+      },
+      "options": [
+        {
+          "text": "152"
+        },
+        {
+          "text": "168"
+        },
+        {
+          "text": "8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：小芳比小红多，小红就比小芳少。"
+      },
+      "explanation": {
+        "text": "小红比小芳少 8 个，160 − 8 = 152（个）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i038",
+      "legacyId": "math.g3.v1.u07.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小亮收集了 20 个标本，比小军收集的 2 倍还多 4 个，小军收集了多少个？"
+      },
+      "options": [
+        {
+          "text": "10"
+        },
+        {
+          "text": "8"
+        },
+        {
+          "text": "24"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先去掉多出的 4 个，再平均分成 2 份。"
+      },
+      "explanation": {
+        "text": "先算 20 − 4 = 16，再算 16 ÷ 2 = 8（个）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i039",
+      "legacyId": "math.g3.v1.u07.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "张阿姨每小时编 4 个中国结，刘阿姨每小时编 3 个，两人一起编 8 小时，能编完 50 个吗？"
+      },
+      "options": [
+        {
+          "text": "不能，一共编 24 个"
+        },
+        {
+          "text": "不能，一共编 32 个"
+        },
+        {
+          "text": "能，一共编 56 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先算两人 1 小时一共编几个。"
+      },
+      "explanation": {
+        "text": "(4 + 3) × 8 = 56（个），56 大于 50，所以能编完。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i040",
+      "legacyId": "math.g3.v1.u07.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一架飞机载客 164 人，估一估，5 架这样的飞机能一次运走 1000 人吗？"
+      },
+      "options": [
+        {
+          "text": "不能，约 800 人"
+        },
+        {
+          "text": "能，约 1000 人"
+        },
+        {
+          "text": "能，约 1200 人"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把 164 看成 160 再乘 5。"
+      },
+      "explanation": {
+        "text": "164 × 5 约是 160 × 5 = 800，不到 1000，所以不能。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i041",
+      "legacyId": "math.g3.v1.u07.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "王叔叔和 3 名同事共 4 人坐火车，往返都买二等座，票价每张 245 元，2000 元够吗？"
+      },
+      "options": [
+        {
+          "text": "不够，需要 2040 元"
+        },
+        {
+          "text": "够，需要 1960 元"
+        },
+        {
+          "text": "够，需要 980 元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：4 个人，往返要买 2 张票。"
+      },
+      "explanation": {
+        "text": "245 × 4 × 2 = 1960（元），1960 小于 2000，够。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i042",
+      "legacyId": "math.g3.v1.u07.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "工厂原计划每天做 200 台，4 天完成。实际每天多做 50 台，多用了 2 天，追加了多少台？"
+      },
+      "options": [
+        {
+          "text": "1500 台"
+        },
+        {
+          "text": "500 台"
+        },
+        {
+          "text": "700 台"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先算实际一共做了多少，再减原计划。"
+      },
+      "explanation": {
+        "text": "实际 (200 + 50) × (4 + 2) = 1500（台），1500 − 200 × 4 = 700（台）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i043",
+      "legacyId": "math.g3.v1.u07.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小红有 2 件上装、3 件下装，每次各选 1 件，一共有多少种搭配？"
+      },
+      "options": [
+        {
+          "text": "6 种"
+        },
+        {
+          "text": "5 种"
+        },
+        {
+          "text": "8 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：每件上装都能配 3 件下装。"
+      },
+      "explanation": {
+        "text": "2 × 3 = 6（种）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i044",
+      "legacyId": "math.g3.v1.u07.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "去 A 市有 2 班飞机和 3 班高铁，只选一班出行，有多少种走法？"
+      },
+      "options": [
+        {
+          "text": "6 种"
+        },
+        {
+          "text": "5 种"
+        },
+        {
+          "text": "1 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：只选一班，不是两步搭配。"
+      },
+      "explanation": {
+        "text": "飞机和高铁二选一，直接相加：2 + 3 = 5（种）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i045",
+      "legacyId": "math.g3.v1.u07.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "午餐有 3 种主食和 4 种菜，主食和菜各选 1 种，有多少种搭配？"
+      },
+      "options": [
+        {
+          "text": "7 种"
+        },
+        {
+          "text": "10 种"
+        },
+        {
+          "text": "12 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先选主食，再选菜，分两步。"
+      },
+      "explanation": {
+        "text": "3 × 4 = 12（种）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i046",
+      "legacyId": "math.g3.v1.u07.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小店有 5 种饮料和 2 种点心，每人各选 1 种，一共有多少种选法？"
+      },
+      "options": [
+        {
+          "text": "10 种"
+        },
+        {
+          "text": "7 种"
+        },
+        {
+          "text": "12 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：每种饮料都能配 2 种点心。"
+      },
+      "explanation": {
+        "text": "5 × 2 = 10（种）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i047",
+      "legacyId": "math.g3.v1.u07.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "用数字 1、2、3 组成两位数，十位和个位数字不同，一共能组成几个？"
+      },
+      "options": [
+        {
+          "text": "3 个"
+        },
+        {
+          "text": "6 个"
+        },
+        {
+          "text": "9 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先选十位有 3 种，个位剩 2 种。"
+      },
+      "explanation": {
+        "text": "十位 3 种选法，个位 2 种选法，3 × 2 = 6（个）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i048",
+      "legacyId": "math.g3.v1.u07.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "从家经书店到学校，家到书店有 3 条路，书店到学校有 3 条路，一共有多少种走法？"
+      },
+      "options": [
+        {
+          "text": "6 种"
+        },
+        {
+          "text": "33 种"
+        },
+        {
+          "text": "9 种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先走第一段，再走第二段。"
+      },
+      "explanation": {
+        "text": "每条第一段路都能接 3 条第二段路，3 × 3 = 9（种）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i049",
+      "legacyId": "math.g3.v1.u07.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "三年级有 4 个班，每 2 个班踢一场足球赛，一共要踢多少场？"
+      },
+      "options": [
+        {
+          "text": "6 场"
+        },
+        {
+          "text": "8 场"
+        },
+        {
+          "text": "12 场"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：每个班要和另外 3 个班各踢一场，注意不要重复。"
+      },
+      "explanation": {
+        "text": "4 × 3 ÷ 2 = 6（场），也可以 3 + 2 + 1 = 6。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i050",
+      "legacyId": "math.g3.v1.u07.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "3 个小朋友互相握手，每两人握一次，一共握几次？"
+      },
+      "options": [
+        {
+          "text": "6 次"
+        },
+        {
+          "text": "3 次"
+        },
+        {
+          "text": "2 次"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：甲乙、甲丙、乙丙，数一数。"
+      },
+      "explanation": {
+        "text": "握手的组合有甲乙、甲丙、乙丙，共 3 次。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i051",
+      "legacyId": "math.g3.v1.u07.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "平面上有 5 个点，其中任意 3 点不在同一条直线上，两两连线最多能画几条线段？"
+      },
+      "options": [
+        {
+          "text": "5 条"
+        },
+        {
+          "text": "20 条"
+        },
+        {
+          "text": "10 条"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：4 + 3 + 2 + 1。"
+      },
+      "explanation": {
+        "text": "4 + 3 + 2 + 1 = 10（条）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i052",
+      "legacyId": "math.g3.v1.u07.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "6 个班两两比赛一场，一共要赛多少场？"
+      },
+      "options": [
+        {
+          "text": "15 场"
+        },
+        {
+          "text": "30 场"
+        },
+        {
+          "text": "12 场"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：5 + 4 + 3 + 2 + 1。"
+      },
+      "explanation": {
+        "text": "5 + 4 + 3 + 2 + 1 = 15（场）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i053",
+      "legacyId": "math.g3.v1.u07.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "4 个小组两两进行一次拔河比赛，已经赛了 3 场，还要赛几场？"
+      },
+      "options": [
+        {
+          "text": "6 场"
+        },
+        {
+          "text": "3 场"
+        },
+        {
+          "text": "1 场"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先算一共要赛几场。"
+      },
+      "explanation": {
+        "text": "4 个小组共赛 3 + 2 + 1 = 6 场，已赛 3 场，还剩 3 场。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i054",
+      "legacyId": "math.g3.v1.u07.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "三年级有 7 个班，每两个班踢一场，一共要踢多少场？"
+      },
+      "options": [
+        {
+          "text": "14 场"
+        },
+        {
+          "text": "42 场"
+        },
+        {
+          "text": "21 场"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：6 + 5 + 4 + 3 + 2 + 1。"
+      },
+      "explanation": {
+        "text": "6 + 5 + 4 + 3 + 2 + 1 = 21（场）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
