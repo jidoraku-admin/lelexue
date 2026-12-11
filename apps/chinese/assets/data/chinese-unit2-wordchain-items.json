@@ -1,0 +1,275 @@
+{
+  "_meta": {
+    "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
+    "subject": "chinese",
+    "unit": "第 2 单元（人教版三年级上册）词语接龙，CH-22",
+    "source": "按 CH-07-a 同字接龙规则原创出 4 题；接龙字均为本单元生字，词语为含该生字的通用规范词语",
+    "note": "原创题目，不含课文原文（0003）；status=draft，发布需审核记录；知识点按题编码 k021–k024；链规则放 params.chain，keys 与 options 一一对应"
+  },
+  "items": [
+    {
+      "id": "chinese.g3a.u02.i201",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k021"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「频」。起始词语「频繁」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "频道"
+        },
+        {
+          "text": "频率"
+        },
+        {
+          "text": "邮票"
+        },
+        {
+          "text": "爽快"
+        },
+        {
+          "text": "抖动"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 6,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "频繁",
+          "startKey": "频",
+          "keys": [
+            "频",
+            "频",
+            "邮",
+            "爽",
+            "抖"
+          ]
+        },
+        "hint": "看看哪些词语里也有「频」字。"
+      },
+      "explanation": {
+        "text": "「频道」「频率」都含有「频」字，可以接在「频繁」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 第 6 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u02.i202",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k022"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「邮」。起始词语「邮票」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "邮局"
+        },
+        {
+          "text": "邮件"
+        },
+        {
+          "text": "梨花"
+        },
+        {
+          "text": "抖动"
+        },
+        {
+          "text": "增加"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 6,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "邮票",
+          "startKey": "邮",
+          "keys": [
+            "邮",
+            "邮",
+            "梨",
+            "抖",
+            "增"
+          ]
+        },
+        "hint": "看看哪些词语里也有「邮」字。"
+      },
+      "explanation": {
+        "text": "「邮局」「邮件」都含有「邮」字，可以接在「邮票」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 第 6 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u02.i203",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k023"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「增」。起始词语「增加」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "增长"
+        },
+        {
+          "text": "增添"
+        },
+        {
+          "text": "印象"
+        },
+        {
+          "text": "排列"
+        },
+        {
+          "text": "凌晨"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 5,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "增加",
+          "startKey": "增",
+          "keys": [
+            "增",
+            "增",
+            "印",
+            "列",
+            "凌"
+          ]
+        },
+        "hint": "看看哪些词语里也有「增」字。"
+      },
+      "explanation": {
+        "text": "「增长」「增添」都含有「增」字，可以接在「增加」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 第 5 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u02.i204",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "chinese.g3.v1.u02.k024"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「斜」。起始词语「斜坡」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "斜阳"
+        },
+        {
+          "text": "斜线"
+        },
+        {
+          "text": "庭院"
+        },
+        {
+          "text": "磨刀"
+        },
+        {
+          "text": "萧条"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 4,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "斜坡",
+          "startKey": "斜",
+          "keys": [
+            "斜",
+            "斜",
+            "庭",
+            "磨",
+            "萧"
+          ]
+        },
+        "hint": "看看哪些词语里也有「斜」字。"
+      },
+      "explanation": {
+        "text": "「斜阳」「斜线」都含有「斜」字，可以接在「斜坡」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 第 4 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
