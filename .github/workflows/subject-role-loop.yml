@@ -405,9 +405,12 @@ jobs:
             if gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments?per_page=100" --jq '.[].body' \
                  | grep -F "$H7" | grep -qE '需修改|需修复|不通过'; then LIST="$LIST #$n"; fi
           done
-          COUNT=$(printf '%s' "$LIST" | wc -w | tr -d ' ')
           echo "与 main 冲突的本科 PR：${LIST:-无}"
-          { echo "count=$COUNT"; echo "list=$LIST"; } >> "$GITHUB_OUTPUT"
+          # 按槽分配：第 k 槽只修第 k 个待修 PR，其余槽照常认领开发行（避免一个冲突 PR 让全科所有槽都停下认领）
+          SLOT="${{ matrix.slot }}"
+          MINE=$(printf '%s\n' $LIST | sed -n "${SLOT}p")
+          if [ -n "$MINE" ]; then COUNT=1; echo "本槽（第 $SLOT 槽）负责修：$MINE"; else COUNT=0; echo "本槽（第 $SLOT 槽）无待修 PR，照常认领。"; fi
+          { echo "count=$COUNT"; echo "list=$MINE"; } >> "$GITHUB_OUTPUT"
 
       - name: 派发：依赖已完成的审核/验收行（决定 0063；审核槽按余量伸缩，决定 0074）
         id: revdisp
