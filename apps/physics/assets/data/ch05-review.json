@@ -1,0 +1,815 @@
+{
+ "bank": "physics.g8.v1.u05.review",
+ "items": [
+  {
+   "id": "physics.g8.v1.u05.i701",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：一束平行于主光轴的光射向凸透镜，折射后会怎样？"
+   },
+   "options": [
+    {
+     "text": "向外发散"
+    },
+    {
+     "text": "会聚到一点"
+    },
+    {
+     "text": "方向不变"
+    },
+    {
+     "text": "被吸收"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "凸透镜对光线有会聚作用，平行光会聚到焦点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i702",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：露珠能把叶脉放大，是因为它像哪种透镜？"
+   },
+   "options": [
+    {
+     "text": "中间薄的凹透镜"
+    },
+    {
+     "text": "中间厚的凸透镜"
+    },
+    {
+     "text": "平面镜"
+    },
+    {
+     "text": "三棱镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "中间厚、边缘薄的是凸透镜，能会聚光线。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i703",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：备选——凸透镜的焦点是指什么？"
+   },
+   "options": [
+    {
+     "text": "光线发散的点"
+    },
+    {
+     "text": "平行于主光轴的光折射后会聚的点"
+    },
+    {
+     "text": "透镜的中心"
+    },
+    {
+     "text": "透镜的边缘"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "平行光经凸透镜折射后会聚的点叫焦点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i704",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：平行于主光轴的光射向凹透镜，折射后会怎样？"
+   },
+   "options": [
+    {
+     "text": "会聚到一点"
+    },
+    {
+     "text": "变成平行光"
+    },
+    {
+     "text": "向外发散"
+    },
+    {
+     "text": "原路返回"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "凹透镜对光线有发散作用。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i705",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：哪种透镜中间薄、边缘厚？"
+   },
+   "options": [
+    {
+     "text": "凸透镜"
+    },
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "平面镜"
+    },
+    {
+     "text": "凸面镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "中间薄边缘厚的是凹透镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i706",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：备选——下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "凹透镜能会聚光线"
+    },
+    {
+     "text": "凹透镜能发散光线"
+    },
+    {
+     "text": "凹透镜不改变光路"
+    },
+    {
+     "text": "凹透镜能成实像放大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "凹透镜对光线有发散作用。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i707",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：照相机成像时，物体到镜头的距离与焦距的关系是？"
+   },
+   "options": [
+    {
+     "text": "小于焦距"
+    },
+    {
+     "text": "大于二倍焦距"
+    },
+    {
+     "text": "等于焦距"
+    },
+    {
+     "text": "在一倍到二倍焦距之间"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "照相机物距大于二倍焦距，成倒立缩小的实像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i708",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：投影仪的胶片应放在镜头的什么位置？"
+   },
+   "options": [
+    {
+     "text": "一倍焦距以内"
+    },
+    {
+     "text": "一倍到二倍焦距之间"
+    },
+    {
+     "text": "大于二倍焦距"
+    },
+    {
+     "text": "正好在焦点上"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "物距在一倍到二倍焦距之间，成倒立放大的实像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i709",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：备选——用放大镜看小虫，虫子应放在？"
+   },
+   "options": [
+    {
+     "text": "一倍焦距以内"
+    },
+    {
+     "text": "二倍焦距以外"
+    },
+    {
+     "text": "二倍焦距处"
+    },
+    {
+     "text": "没有要求"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "物距小于一倍焦距，成正立放大的虚像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i710",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：物距小于一倍焦距时，凸透镜成什么像？"
+   },
+   "options": [
+    {
+     "text": "倒立缩小实像"
+    },
+    {
+     "text": "倒立放大实像"
+    },
+    {
+     "text": "正立放大虚像"
+    },
+    {
+     "text": "不成像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "物距小于焦距时成正立、放大的虚像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i711",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：物体由远处靠近凸透镜（仍在焦点外），像会怎样变化？"
+   },
+   "options": [
+    {
+     "text": "变小"
+    },
+    {
+     "text": "变大"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "先小后大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "物距减小，像距增大，像变大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i712",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：备选——实像与虚像相比，下列哪项正确？"
+   },
+   "options": [
+    {
+     "text": "实像能在光屏上呈现"
+    },
+    {
+     "text": "虚像能在光屏上呈现"
+    },
+    {
+     "text": "两者都不能"
+    },
+    {
+     "text": "两者都一定正立"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "实像由光线会聚而成，可以在光屏上呈现。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i713",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：近视眼应佩戴哪种镜片矫正？"
+   },
+   "options": [
+    {
+     "text": "凸透镜"
+    },
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "平面镜"
+    },
+    {
+     "text": "凸面镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "近视眼像成在视网膜前，需凹透镜发散光线。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i714",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：近视眼看远处模糊，是因为像成在视网膜的？"
+   },
+   "options": [
+    {
+     "text": "前方"
+    },
+    {
+     "text": "后方"
+    },
+    {
+     "text": "正上方"
+    },
+    {
+     "text": "正中"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "晶状体偏凸，像落在视网膜前。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i715",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：备选——凹透镜矫正近视，利用了它的什么作用？"
+   },
+   "options": [
+    {
+     "text": "会聚"
+    },
+    {
+     "text": "发散"
+    },
+    {
+     "text": "反射"
+    },
+    {
+     "text": "吸收"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "凹透镜发散光线，使像后移到视网膜上。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i716",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：远视眼应佩戴哪种镜片矫正？"
+   },
+   "options": [
+    {
+     "text": "凸透镜"
+    },
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "平面镜"
+    },
+    {
+     "text": "墨镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "远视眼像成在视网膜后，需凸透镜会聚光线。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i717",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：远视眼的像成在视网膜的？"
+   },
+   "options": [
+    {
+     "text": "前方"
+    },
+    {
+     "text": "后方"
+    },
+    {
+     "text": "正中"
+    },
+    {
+     "text": "外侧"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "晶状体偏平，像落在视网膜后。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i718",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：备选——老花眼镜是哪种透镜？"
+   },
+   "options": [
+    {
+     "text": "凹透镜"
+    },
+    {
+     "text": "凸透镜"
+    },
+    {
+     "text": "平面镜"
+    },
+    {
+     "text": "三棱镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "老花属远视，用凸透镜矫正。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
