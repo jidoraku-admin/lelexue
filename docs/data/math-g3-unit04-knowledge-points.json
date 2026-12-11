@@ -1,0 +1,107 @@
+{
+  "source": "docs/source-texts/math-g3a-u04-p39..p60（仅内部核验，原文不入产品，见 0012）；清单为原创概括，对应 docs/data/math-g3-unit04-proofread.md",
+  "status": "数学第四单元「多位数乘一位数」（含数字编码，书页 39–60）知识点清单（MA-19-4a，#3）。编码格式 <subject>.g<grade>.v<volume>.u<unit>.k<seq>（0029 第 4 条）。validation 为 pending，待 MA-RV-51 审核。level 只声明 1★（0009）。",
+  "subject": "math",
+  "grade": 3,
+  "volume": 1,
+  "units": {
+    "Unit 4": [
+      {
+        "id": "math.g3.v1.u04.k001",
+        "name": "整十、整百、整千数乘一位数的口算",
+        "pages": "40、41、42、52",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u04.k002",
+        "name": "两位数乘一位数的口算（拆成整十数和一位数）",
+        "pages": "40、41",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u04.k003",
+        "name": "笔算乘法：不进位",
+        "pages": "43",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u04.k004",
+        "name": "笔算乘法：有进位",
+        "pages": "44、46",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u04.k005",
+        "name": "笔算乘法：连续进位与多位数乘一位数的算法",
+        "pages": "45、46、56",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u04.k006",
+        "name": "0 和任何数相乘都得 0",
+        "pages": "49、52",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u04.k007",
+        "name": "因数中间或末尾有 0 的乘法",
+        "pages": "50、52、56",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u04.k008",
+        "name": "乘法估算：够不够",
+        "pages": "47、51、56",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u04.k009",
+        "name": "用乘法解决实际问题（含倍数问题）",
+        "pages": "39、41、46、47、53",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u04.k010",
+        "name": "判断乘法计算对错",
+        "pages": "47、53",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u04.k011",
+        "name": "认识数字编码：身份证号码与邮政编码",
+        "pages": "57、58",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u04.k012",
+        "name": "编制学号：设计简单的数字编码",
+        "pages": "59、60",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
+      }
+    ]
+  }
+}
