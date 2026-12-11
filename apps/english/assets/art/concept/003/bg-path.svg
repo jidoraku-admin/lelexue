@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><title>栗子镇小路清晨</title>
+<rect width="1280" height="720" fill="#fdf2d8"/><rect y="520" width="1280" height="200" fill="#cfe3a6"/>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M440 720 L560 520 H720 L840 720 Z" fill="#e8d3a4"/>
+<path d="M160 520 V340" fill="none" stroke-width="14"/><circle cx="160" cy="300" r="76" fill="#9fcf7a"/>
+<path d="M1120 520 V360" fill="none" stroke-width="14"/><circle cx="1120" cy="320" r="66" fill="#9fcf7a"/>
+<circle cx="1000" cy="150" r="54" fill="#f4b942"/>
+</g>
+</svg>
