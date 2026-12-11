@@ -97,6 +97,16 @@ const List<UnitSpec> mathUnitManifest = [
     unlockLevel: 5,
     correctText: '对啦！答对啦！',
   ),
+  UnitSpec(
+    unitNo: 6,
+    title: '分数小岛',
+    dataFile: 'assets/data/math-g3-unit06-items.json',
+    allowedGames: {'observe_choice'},
+    guideOpening: '视视：把一个月饼平均分成 2 份，每份是它的几分之几呢？',
+    entryText: '第 6 岛 分数小岛（10 个知识点，60 题）',
+    unlockLevel: 6,
+    correctText: '对啦！分得对！',
+  ),
 ];
 
 /// 按单元号取清单；不存在时返回 null。
