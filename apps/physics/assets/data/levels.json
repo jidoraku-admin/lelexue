@@ -44,6 +44,21 @@
       "id": "ch06-mass-density",
       "entryLabel": "第六章 概念关：质量与密度",
       "asset": "assets/data/ch06-mass-density.json"
+    },
+    {
+      "id": "ch06-balance-reading",
+      "entryLabel": "第六章 仪器关：天平读数",
+      "asset": "assets/data/ch06-balance-reading.json"
+    },
+    {
+      "id": "ch06-density-calculation",
+      "entryLabel": "第六章 计算关：密度计算与 m-V 图像",
+      "asset": "assets/data/ch06-density-calculation.json"
+    },
+    {
+      "id": "ch06-density-application",
+      "entryLabel": "第六章 应用关：密度的应用",
+      "asset": "assets/data/ch06-density-application.json"
     }
   ]
 }
