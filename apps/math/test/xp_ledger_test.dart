@@ -34,9 +34,9 @@ void main() {
     expect(ledger.xp, 25);
   });
 
-  test('未声明发放经验的级别（3★）不计经验', () {
+  test('未声明的级别（4★）不计经验', () {
     final ledger = XpLedger();
-    expect(ledger.award([_draft(kp1, level: 3)]), 0);
+    expect(ledger.award([_draft(kp1, level: 4)]), 0);
     expect(ledger.xp, 0);
   });
 
