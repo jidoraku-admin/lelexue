@@ -12,12 +12,15 @@ class OpeningPage extends StatelessWidget {
 
   static String artPath(String shot) => 'assets/art/story/opening/$shot.svg';
 
+  /// 配音路径（相对 assets/）；音频未入库时播放失败静默降级为仅字幕。
+  static String voicePath(String shot) => 'voice/opening/$shot.mp3';
+
   @override
   Widget build(BuildContext context) => StoryPlayerPage(
     title: '开场',
     playerName: playerName,
     segments: const [openingSegment],
     artPathOf: artPath,
-    voiceOf: (_) => null,
+    voiceOf: voicePath,
   );
 }
