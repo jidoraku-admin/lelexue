@@ -1,0 +1,2440 @@
+{
+  "_meta": {
+    "format": "question-model v1（MA-34；2★ 应用题，规则见 docs/product/math-2star-3star-draft.md）",
+    "subject": "math",
+    "unit": "第 5 单元 线和角（人教版三年级上册）",
+    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；9 个知识点各 6 题共 54 题；status=draft，发布需真人题库审核（0016）；MA-34 第 4 批（第 5 单元），第 1 单元与第 6–7 单元后续批次导入"
+  },
+  "items": [
+    {
+      "id": "math.g3.v1.u05.a001",
+      "legacyId": "math.g3.v1.u05.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明把一根橡皮筋拉直，绷成一条线段，这条线段有几个端点？"
+      },
+      "options": [
+        {
+          "text": "1 个"
+        },
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "没有端点"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：线段是直直的，两头都停住，各有一个端点。"
+      },
+      "explanation": {
+        "text": "线段两头都有端点，共 2 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a002",
+      "legacyId": "math.g3.v1.u05.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一根拉紧的跳绳可以看成线段。它的两头一共有几个端点？"
+      },
+      "options": [
+        {
+          "text": "3 个"
+        },
+        {
+          "text": "无数个"
+        },
+        {
+          "text": "2 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：线段是直直的，两头都停住，各有一个端点。"
+      },
+      "explanation": {
+        "text": "线段只有两头的 2 个端点。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a003",
+      "legacyId": "math.g3.v1.u05.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "纸上画了一条线段，老师说“数数它的端点”。应该数出几个？"
+      },
+      "options": [
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "1 个"
+        },
+        {
+          "text": "4 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：线段是直直的，两头都停住，各有一个端点。"
+      },
+      "explanation": {
+        "text": "一条线段有 2 个端点。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a004",
+      "legacyId": "math.g3.v1.u05.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "两根拉紧的线各是一条线段，两条线段一共有几个端点？"
+      },
+      "options": [
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "4 个"
+        },
+        {
+          "text": "3 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：线段是直直的，两头都停住，各有一个端点。"
+      },
+      "explanation": {
+        "text": "每条线段 2 个端点，2 × 2 = 4（个）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a005",
+      "legacyId": "math.g3.v1.u05.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "三条线段首尾不连接地摆在桌上，一共有几个端点？"
+      },
+      "options": [
+        {
+          "text": "3 个"
+        },
+        {
+          "text": "9 个"
+        },
+        {
+          "text": "6 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：线段是直直的，两头都停住，各有一个端点。"
+      },
+      "explanation": {
+        "text": "每条 2 个端点，3 × 2 = 6（个）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a006",
+      "legacyId": "math.g3.v1.u05.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一把直尺的边可以看成线段。这条边的两头叫什么？"
+      },
+      "options": [
+        {
+          "text": "端点"
+        },
+        {
+          "text": "顶点"
+        },
+        {
+          "text": "中点"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：线段是直直的，两头都停住，各有一个端点。"
+      },
+      "explanation": {
+        "text": "线段的两头叫端点。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a007",
+      "legacyId": "math.g3.v1.u05.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小路的两端是 M 和 N，把这条小路看成线段，应记作什么？"
+      },
+      "options": [
+        {
+          "text": "射线 MN"
+        },
+        {
+          "text": "直线 MN"
+        },
+        {
+          "text": "线段 MN"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：线段用两个端点的字母来命名。"
+      },
+      "explanation": {
+        "text": "两端点是 M、N，记作线段 MN。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a008",
+      "legacyId": "math.g3.v1.u05.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "在纸上画一条线段，两个端点标成 P 和 Q，可以怎样读？"
+      },
+      "options": [
+        {
+          "text": "线段 PQ"
+        },
+        {
+          "text": "线段 P"
+        },
+        {
+          "text": "线段 PQP"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：线段用两个端点的字母来命名。"
+      },
+      "explanation": {
+        "text": "线段用两个端点的字母表示。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a009",
+      "legacyId": "math.g3.v1.u05.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "线段 CD 的两个端点是哪两个点？"
+      },
+      "options": [
+        {
+          "text": "C 和 C"
+        },
+        {
+          "text": "C 和 D"
+        },
+        {
+          "text": "D 和 D"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：线段用两个端点的字母来命名。"
+      },
+      "explanation": {
+        "text": "线段 CD 的端点是 C 和 D。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a010",
+      "legacyId": "math.g3.v1.u05.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "旗杆底部是 A，顶端是 B，把旗杆看成线段，应怎样记？"
+      },
+      "options": [
+        {
+          "text": "射线 AB"
+        },
+        {
+          "text": "直线 AB"
+        },
+        {
+          "text": "线段 AB"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：线段用两个端点的字母来命名。"
+      },
+      "explanation": {
+        "text": "有两个端点，是线段，记作线段 AB。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a011",
+      "legacyId": "math.g3.v1.u05.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "线段 EF 和线段 FE 是同一条线段吗？"
+      },
+      "options": [
+        {
+          "text": "是同一条"
+        },
+        {
+          "text": "不是同一条"
+        },
+        {
+          "text": "无法判断"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：线段用两个端点的字母来命名。"
+      },
+      "explanation": {
+        "text": "端点相同就是同一条线段，只是读法的顺序不同。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a012",
+      "legacyId": "math.g3.v1.u05.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "画一条线段需要标出几个字母才能说出它的名字？"
+      },
+      "options": [
+        {
+          "text": "1 个"
+        },
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "3 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：线段用两个端点的字母来命名。"
+      },
+      "explanation": {
+        "text": "线段的名字由 2 个端点的字母组成。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a013",
+      "legacyId": "math.g3.v1.u05.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小兔从 A 地到 B 地，走哪条路最近？"
+      },
+      "options": [
+        {
+          "text": "沿线段直走"
+        },
+        {
+          "text": "绕着弯走"
+        },
+        {
+          "text": "走折线"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：两点之间所有的线里，直直的线段最短。"
+      },
+      "explanation": {
+        "text": "两点之间线段最短。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a014",
+      "legacyId": "math.g3.v1.u05.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "家和学校之间有直路和弯路，想走最短的路，应选哪条？"
+      },
+      "options": [
+        {
+          "text": "弯路"
+        },
+        {
+          "text": "直路"
+        },
+        {
+          "text": "一样长"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：两点之间所有的线里，直直的线段最短。"
+      },
+      "explanation": {
+        "text": "两点之间，线段最短。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a015",
+      "legacyId": "math.g3.v1.u05.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "把 A、B 两点之间连一条线段、一条折线、一条曲线，哪条最短？"
+      },
+      "options": [
+        {
+          "text": "折线"
+        },
+        {
+          "text": "曲线"
+        },
+        {
+          "text": "线段"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：两点之间所有的线里，直直的线段最短。"
+      },
+      "explanation": {
+        "text": "两点之间线段最短。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a016",
+      "legacyId": "math.g3.v1.u05.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "爸爸沿着公园里的弯弯小路走，小红沿直线穿过草地，同样从入口到出口，谁走的路更短？"
+      },
+      "options": [
+        {
+          "text": "小红"
+        },
+        {
+          "text": "爸爸"
+        },
+        {
+          "text": "一样长"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：两点之间所有的线里，直直的线段最短。"
+      },
+      "explanation": {
+        "text": "直线（线段）最短。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a017",
+      "legacyId": "math.g3.v1.u05.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "拉紧一根线连接两个钉子，这样放的线比松松弯着的线怎么样？"
+      },
+      "options": [
+        {
+          "text": "更长"
+        },
+        {
+          "text": "更短"
+        },
+        {
+          "text": "一样长"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：两点之间所有的线里，直直的线段最短。"
+      },
+      "explanation": {
+        "text": "拉直成线段，两点之间最短。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a018",
+      "legacyId": "math.g3.v1.u05.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "蚂蚁从点 P 爬到点 Q，要想爬得最少，应该怎样爬？"
+      },
+      "options": [
+        {
+          "text": "绕圈爬"
+        },
+        {
+          "text": "走折线"
+        },
+        {
+          "text": "沿线段爬"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：两点之间所有的线里，直直的线段最短。"
+      },
+      "explanation": {
+        "text": "两点之间线段最短，沿线段爬路程最少。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a019",
+      "legacyId": "math.g3.v1.u05.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小华没有尺子，想知道两条线段哪条长，可以借助什么？"
+      },
+      "options": [
+        {
+          "text": "橡皮"
+        },
+        {
+          "text": "圆规"
+        },
+        {
+          "text": "铅笔盒"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：圆规的两只脚能把长度“搬”过来。"
+      },
+      "explanation": {
+        "text": "圆规能把线段的长度搬过来比较。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a020",
+      "legacyId": "math.g3.v1.u05.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用圆规把线段 AB 的长度搬到另一条线上，这样做是为了做什么？"
+      },
+      "options": [
+        {
+          "text": "测量角的大小"
+        },
+        {
+          "text": "画直角"
+        },
+        {
+          "text": "比较线段长短"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：圆规的两只脚能把长度“搬”过来。"
+      },
+      "explanation": {
+        "text": "圆规用来比较线段长短。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a021",
+      "legacyId": "math.g3.v1.u05.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "想在纸上画出一条与已知线段同样长的线段，不用尺子，用什么最合适？"
+      },
+      "options": [
+        {
+          "text": "圆规"
+        },
+        {
+          "text": "剪刀"
+        },
+        {
+          "text": "胶带"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：圆规的两只脚能把长度“搬”过来。"
+      },
+      "explanation": {
+        "text": "用圆规量出长度再画出。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a022",
+      "legacyId": "math.g3.v1.u05.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "圆规的两脚张开的距离，正好等于什么？"
+      },
+      "options": [
+        {
+          "text": "角的度数"
+        },
+        {
+          "text": "线段的长度"
+        },
+        {
+          "text": "纸的厚度"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：圆规的两只脚能把长度“搬”过来。"
+      },
+      "explanation": {
+        "text": "两脚间距离就是量取的线段长度。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a023",
+      "legacyId": "math.g3.v1.u05.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "要判断甲、乙两条线段是否一样长，不用尺子，哪种做法可行？"
+      },
+      "options": [
+        {
+          "text": "凭感觉猜"
+        },
+        {
+          "text": "用胶水粘一粘"
+        },
+        {
+          "text": "用圆规分别量一量"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：圆规的两只脚能把长度“搬”过来。"
+      },
+      "explanation": {
+        "text": "圆规量取后比较，可以判断长短。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a024",
+      "legacyId": "math.g3.v1.u05.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用圆规比较两条线段，圆规的两脚先对准第一条线段的什么位置？"
+      },
+      "options": [
+        {
+          "text": "两个端点"
+        },
+        {
+          "text": "中间一点"
+        },
+        {
+          "text": "任意位置"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：圆规的两只脚能把长度“搬”过来。"
+      },
+      "explanation": {
+        "text": "两脚对准两个端点才能取到线段长度。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a025",
+      "legacyId": "math.g3.v1.u05.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "打开的剪刀有两个刀片，从同一个转轴点伸出。把它看成角，转轴点相当于角的什么？"
+      },
+      "options": [
+        {
+          "text": "边"
+        },
+        {
+          "text": "端点"
+        },
+        {
+          "text": "顶点"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：想想折扇，所有扇骨从同一个点出发。"
+      },
+      "explanation": {
+        "text": "两条边的公共点是顶点。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a026",
+      "legacyId": "math.g3.v1.u05.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "折扇打开后，从扇钉处伸出的两根扇骨，在角里相当于什么？"
+      },
+      "options": [
+        {
+          "text": "两条边"
+        },
+        {
+          "text": "两个顶点"
+        },
+        {
+          "text": "两个端点"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想想折扇，所有扇骨从同一个点出发。"
+      },
+      "explanation": {
+        "text": "从顶点引出的两条射线是角的两条边。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a027",
+      "legacyId": "math.g3.v1.u05.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个角有几个顶点？"
+      },
+      "options": [
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "1 个"
+        },
+        {
+          "text": "3 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：想想折扇，所有扇骨从同一个点出发。"
+      },
+      "explanation": {
+        "text": "一个角只有 1 个顶点。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a028",
+      "legacyId": "math.g3.v1.u05.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个角有几条边？"
+      },
+      "options": [
+        {
+          "text": "1 条"
+        },
+        {
+          "text": "3 条"
+        },
+        {
+          "text": "2 条"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：想想折扇，所有扇骨从同一个点出发。"
+      },
+      "explanation": {
+        "text": "角有 2 条边。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a029",
+      "legacyId": "math.g3.v1.u05.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "时钟上的时针和分针从同一个点出发，它们之间可以组成什么？"
+      },
+      "options": [
+        {
+          "text": "一个角"
+        },
+        {
+          "text": "一条线段"
+        },
+        {
+          "text": "一个圆"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想想折扇，所有扇骨从同一个点出发。"
+      },
+      "explanation": {
+        "text": "两条射线从一点出发组成角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a030",
+      "legacyId": "math.g3.v1.u05.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "角的两条边是什么线？"
+      },
+      "options": [
+        {
+          "text": "线段"
+        },
+        {
+          "text": "射线"
+        },
+        {
+          "text": "曲线"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：想想折扇，所有扇骨从同一个点出发。"
+      },
+      "explanation": {
+        "text": "角的两条边是从顶点引出的两条射线。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a031",
+      "legacyId": "math.g3.v1.u05.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明拿一块三角尺，想找出它的直角，可以怎样确定？"
+      },
+      "options": [
+        {
+          "text": "找到像书本角那样方正的角"
+        },
+        {
+          "text": "找最尖的角"
+        },
+        {
+          "text": "找最大的边"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：三角尺上有一个特别的角，可以拿来比别的角。"
+      },
+      "explanation": {
+        "text": "直角像书本的角一样方正。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a032",
+      "legacyId": "math.g3.v1.u05.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用三角尺的直角去比黑板的一个角，刚好完全重合，这个角是什么角？"
+      },
+      "options": [
+        {
+          "text": "锐角"
+        },
+        {
+          "text": "直角"
+        },
+        {
+          "text": "钝角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：三角尺上有一个特别的角，可以拿来比别的角。"
+      },
+      "explanation": {
+        "text": "与三角尺直角重合的是直角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a033",
+      "legacyId": "math.g3.v1.u05.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一块三角尺有几个直角？"
+      },
+      "options": [
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "3 个"
+        },
+        {
+          "text": "1 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：三角尺上有一个特别的角，可以拿来比别的角。"
+      },
+      "explanation": {
+        "text": "每块三角尺上有 1 个直角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a034",
+      "legacyId": "math.g3.v1.u05.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "两块一样的三角尺，一共有几个直角？"
+      },
+      "options": [
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "1 个"
+        },
+        {
+          "text": "4 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：三角尺上有一个特别的角，可以拿来比别的角。"
+      },
+      "explanation": {
+        "text": "每块有 1 个，共 2 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a035",
+      "legacyId": "math.g3.v1.u05.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "课本封面的每个角都是直角，一共有几个直角？"
+      },
+      "options": [
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "4 个"
+        },
+        {
+          "text": "3 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：三角尺上有一个特别的角，可以拿来比别的角。"
+      },
+      "explanation": {
+        "text": "长方形封面有 4 个直角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a036",
+      "legacyId": "math.g3.v1.u05.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "要检查桌角是不是直角，最方便的做法是用什么比一比？"
+      },
+      "options": [
+        {
+          "text": "橡皮"
+        },
+        {
+          "text": "细绳"
+        },
+        {
+          "text": "三角尺的直角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：三角尺上有一个特别的角，可以拿来比别的角。"
+      },
+      "explanation": {
+        "text": "用三角尺的直角去比即可。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a037",
+      "legacyId": "math.g3.v1.u05.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个角用三角尺的直角比，发现比直角小，它是什么角？"
+      },
+      "options": [
+        {
+          "text": "直角"
+        },
+        {
+          "text": "锐角"
+        },
+        {
+          "text": "钝角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先用三角尺的直角比一比，比它小的是锐角。"
+      },
+      "explanation": {
+        "text": "比直角小的是锐角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a038",
+      "legacyId": "math.g3.v1.u05.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "三角尺上有三个角，其中一个是直角，另外两个比直角小，它们是什么角？"
+      },
+      "options": [
+        {
+          "text": "钝角"
+        },
+        {
+          "text": "直角"
+        },
+        {
+          "text": "锐角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先用三角尺的直角比一比，比它小的是锐角。"
+      },
+      "explanation": {
+        "text": "比直角小的角是锐角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a039",
+      "legacyId": "math.g3.v1.u05.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "钟面上 1 点整，时针和分针夹成的角比直角小，这个角是什么角？"
+      },
+      "options": [
+        {
+          "text": "锐角"
+        },
+        {
+          "text": "钝角"
+        },
+        {
+          "text": "直角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先用三角尺的直角比一比，比它小的是锐角。"
+      },
+      "explanation": {
+        "text": "小于直角的是锐角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a040",
+      "legacyId": "math.g3.v1.u05.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小红画了一个很尖的角，它比直角小，应该叫什么角？"
+      },
+      "options": [
+        {
+          "text": "直角"
+        },
+        {
+          "text": "锐角"
+        },
+        {
+          "text": "钝角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先用三角尺的直角比一比，比它小的是锐角。"
+      },
+      "explanation": {
+        "text": "比直角小，所以是锐角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a041",
+      "legacyId": "math.g3.v1.u05.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用剪刀张开一点点，两刀片之间的角比直角小，这个角是？"
+      },
+      "options": [
+        {
+          "text": "钝角"
+        },
+        {
+          "text": "直角"
+        },
+        {
+          "text": "锐角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先用三角尺的直角比一比，比它小的是锐角。"
+      },
+      "explanation": {
+        "text": "比直角小是锐角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a042",
+      "legacyId": "math.g3.v1.u05.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一块三角尺上有几个锐角？"
+      },
+      "options": [
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "1 个"
+        },
+        {
+          "text": "3 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先用三角尺的直角比一比，比它小的是锐角。"
+      },
+      "explanation": {
+        "text": "一块三角尺有 1 个直角和 2 个锐角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a043",
+      "legacyId": "math.g3.v1.u05.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "直线上有 A、B 两个点，以这两个点为端点，一共可以画出几条射线？"
+      },
+      "options": [
+        {
+          "text": "2 条"
+        },
+        {
+          "text": "3 条"
+        },
+        {
+          "text": "4 条"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：每个点都可以向左、向右各引出一条射线。"
+      },
+      "explanation": {
+        "text": "每个点向两个方向各引出 1 条，2 × 2 = 4（条）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a044",
+      "legacyId": "math.g3.v1.u05.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "直线上有 A、B、C、D 四个点，以这四个点为端点，一共可以画出几条射线？"
+      },
+      "options": [
+        {
+          "text": "8 条"
+        },
+        {
+          "text": "4 条"
+        },
+        {
+          "text": "6 条"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：每个点都可以向左、向右各引出一条射线。"
+      },
+      "explanation": {
+        "text": "4 × 2 = 8（条）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a045",
+      "legacyId": "math.g3.v1.u05.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "直线上有 1 个点，以这个点为端点，可以画出几条射线？"
+      },
+      "options": [
+        {
+          "text": "1 条"
+        },
+        {
+          "text": "2 条"
+        },
+        {
+          "text": "3 条"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：每个点都可以向左、向右各引出一条射线。"
+      },
+      "explanation": {
+        "text": "一个点向左、向右各 1 条，共 2 条。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a046",
+      "legacyId": "math.g3.v1.u05.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "直线上有 5 个点，每个点向两边各引出一条射线，一共有几条？"
+      },
+      "options": [
+        {
+          "text": "5 条"
+        },
+        {
+          "text": "8 条"
+        },
+        {
+          "text": "10 条"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：每个点都可以向左、向右各引出一条射线。"
+      },
+      "explanation": {
+        "text": "5 × 2 = 10（条）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a047",
+      "legacyId": "math.g3.v1.u05.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "直线上有 3 个点，如果只画向右的射线，可以画出几条？"
+      },
+      "options": [
+        {
+          "text": "3 条"
+        },
+        {
+          "text": "6 条"
+        },
+        {
+          "text": "2 条"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：每个点都可以向左、向右各引出一条射线。"
+      },
+      "explanation": {
+        "text": "每个点向右 1 条，共 3 条。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a048",
+      "legacyId": "math.g3.v1.u05.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "直线上有 6 个点，以这些点为端点画射线（左右都画），一共有几条？"
+      },
+      "options": [
+        {
+          "text": "6 条"
+        },
+        {
+          "text": "12 条"
+        },
+        {
+          "text": "10 条"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：每个点都可以向左、向右各引出一条射线。"
+      },
+      "explanation": {
+        "text": "6 × 2 = 12（条）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a049",
+      "legacyId": "math.g3.v1.u05.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一张正方形的纸有几个角？"
+      },
+      "options": [
+        {
+          "text": "4 个"
+        },
+        {
+          "text": "3 个"
+        },
+        {
+          "text": "2 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：沿着图形的边走一圈，数数拐了几个弯。"
+      },
+      "explanation": {
+        "text": "正方形有 4 个角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a050",
+      "legacyId": "math.g3.v1.u05.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个三角形的纸片有几个角？"
+      },
+      "options": [
+        {
+          "text": "4 个"
+        },
+        {
+          "text": "3 个"
+        },
+        {
+          "text": "2 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：沿着图形的边走一圈，数数拐了几个弯。"
+      },
+      "explanation": {
+        "text": "三角形有 3 个角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a051",
+      "legacyId": "math.g3.v1.u05.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一本数学书的封面有几个角？"
+      },
+      "options": [
+        {
+          "text": "2 个"
+        },
+        {
+          "text": "6 个"
+        },
+        {
+          "text": "4 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：沿着图形的边走一圈，数数拐了几个弯。"
+      },
+      "explanation": {
+        "text": "封面是长方形，有 4 个角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a052",
+      "legacyId": "math.g3.v1.u05.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "两张一样的长方形纸，一共有几个角？"
+      },
+      "options": [
+        {
+          "text": "8 个"
+        },
+        {
+          "text": "4 个"
+        },
+        {
+          "text": "6 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：沿着图形的边走一圈，数数拐了几个弯。"
+      },
+      "explanation": {
+        "text": "每张 4 个角，2 × 4 = 8（个）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a053",
+      "legacyId": "math.g3.v1.u05.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个三角形和一个长方形放在一起，一共有几个角？"
+      },
+      "options": [
+        {
+          "text": "6 个"
+        },
+        {
+          "text": "7 个"
+        },
+        {
+          "text": "8 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：沿着图形的边走一圈，数数拐了几个弯。"
+      },
+      "explanation": {
+        "text": "3 + 4 = 7（个）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u05.a054",
+      "legacyId": "math.g3.v1.u05.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "math.g3.v1.u05.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个五边形有几个角？"
+      },
+      "options": [
+        {
+          "text": "4 个"
+        },
+        {
+          "text": "6 个"
+        },
+        {
+          "text": "5 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：沿着图形的边走一圈，数数拐了几个弯。"
+      },
+      "explanation": {
+        "text": "五边形有 5 条边、5 个角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 线和角（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
