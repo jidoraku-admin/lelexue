@@ -500,7 +500,8 @@ jobs:
         if: always() && steps.guard.outputs.stop == 'false' && (steps.work.outcome == 'failure' || steps.rowreview.outcome == 'failure')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ISSUE: ${{ needs.resolve.outputs.issue }}
+          # 限流标记统一写在 #23 正文，scripts/wbs/review_slots.py 一次请求即可读到
+          ISSUE: "23"
           F1: ${{ steps.work.outputs.execution_file }}
           F2: ${{ steps.rowreview.outputs.execution_file }}
         run: |
