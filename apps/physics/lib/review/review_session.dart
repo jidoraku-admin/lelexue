@@ -52,6 +52,19 @@ const ch02KnowledgePointNames = <String, String>{
   'physics.g8.v1.u02.k006': '分贝与噪声控制',
 };
 
+/// 第五章复习题库文件（PH-504，物理-41）。
+const ch05ReviewAsset = 'assets/data/ch05-review.json';
+
+/// 第五章知识点名称（编号以 ch05-review.json 登记为准）。
+const ch05KnowledgePointNames = <String, String>{
+  'physics.g8.v1.u05.k001': '凸透镜会聚',
+  'physics.g8.v1.u05.k002': '凹透镜发散',
+  'physics.g8.v1.u05.k003': '照相机、投影仪、放大镜',
+  'physics.g8.v1.u05.k004': '物距与成像性质',
+  'physics.g8.v1.u05.k005': '近视的矫正',
+  'physics.g8.v1.u05.k006': '远视的矫正',
+};
+
 /// 复习题选取，按章注入知识点名称（PH-205 泛化；第一章为默认）。
 class ReviewSelector {
   const ReviewSelector(
@@ -66,6 +79,12 @@ class ReviewSelector {
       : pointsPerSession = 3,
         questionsPerPoint = 2,
         names = ch02KnowledgePointNames;
+
+  /// 第五章：知识点名称换为第五章，其余参数不变。
+  const ReviewSelector.ch05(this.bank)
+      : pointsPerSession = 3,
+        questionsPerPoint = 2,
+        names = ch05KnowledgePointNames;
 
   final QuestionBank bank;
   final int pointsPerSession;
