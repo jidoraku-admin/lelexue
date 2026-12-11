@@ -1,0 +1,44 @@
+{
+  "chapter": 8,
+  "source": "docs/data/chinese-story-ch8.json",
+  "note": "CH-50 配音稿清单，供 CI 离线 TTS（决定 0068 Piper）生成；音频暂未入库。{玩家} 朗读时替换为“小朋友”。上线前总监验收（0026）。",
+  "status": "audio-pending",
+  "lines": [
+    {
+      "id": "ch8-01",
+      "file": "ch8-01.wav",
+      "role": "旁白",
+      "text": "西沙岛，蓝，浅，深，景优。"
+    },
+    {
+      "id": "ch8-02",
+      "file": "ch8-02.wav",
+      "role": "小芽",
+      "text": "小芽：“小朋友，渔帆，渔，滩！”"
+    },
+    {
+      "id": "ch8-03",
+      "file": "ch8-03.wav",
+      "role": "旁白",
+      "text": "小兴安岭，景优，茂密。"
+    },
+    {
+      "id": "ch8-04",
+      "file": "ch8-04.wav",
+      "role": "旁白",
+      "text": "小朋友读：帆，渔，滩，景。"
+    },
+    {
+      "id": "ch8-05",
+      "file": "ch8-05.wav",
+      "role": "旁白",
+      "text": "祖国景优，小芽喜。"
+    },
+    {
+      "id": "ch8-06",
+      "file": "ch8-06.wav",
+      "role": "小芽",
+      "text": "小芽：“读，读，朗朗！”"
+    }
+  ]
+}
