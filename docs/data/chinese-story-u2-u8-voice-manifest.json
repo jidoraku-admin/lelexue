@@ -1,0 +1,511 @@
+{
+ "source": "docs/data/chinese-story-u2-u8.json",
+ "note": "CH-50-d 配音稿清单，供 CI 离线 TTS（0068 Piper 方案，同第 1-3 章 gen_ch*_voice.py 体例）生成。含{玩家}处不读名字，脚本留 0.6s 停顿；readAloud 行（玩家朗读环节）只读引导语，字表由界面显示。仅含剧情正文。上线前总监验收（0026）。",
+ "status": "script-only",
+ "lines": [
+  {
+   "id": "ch4-01",
+   "chapter": 4,
+   "file": "ch4-01.wav",
+   "role": "旁白",
+   "text": "字之森凉，枫枫斜，落，落，落。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch4-02",
+   "chapter": 4,
+   "file": "ch4-02.wav",
+   "role": "枫枫",
+   "text": "枫枫急：“庭，庭，未静！”",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch4-03",
+   "chapter": 4,
+   "file": "ch4-03.wav",
+   "role": "小芽",
+   "text": "小芽：“{玩家}，挑，准备！”",
+   "playerPause": true,
+   "readAloud": false
+  },
+  {
+   "id": "ch4-04",
+   "chapter": 4,
+   "file": "ch4-04.wav",
+   "role": "旁白",
+   "text": "小芽挑枫，深，朗朗。霜，寒，径，落。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch4-05",
+   "chapter": 4,
+   "file": "ch4-05.wav",
+   "role": "小芽",
+   "text": "小芽：“{玩家}，读准！”",
+   "playerPause": true,
+   "readAloud": false
+  },
+  {
+   "id": "ch4-06",
+   "chapter": 4,
+   "file": "ch4-06.wav",
+   "role": "旁白",
+   "text": "{玩家}读准：庭，斜，枫，霜。",
+   "playerPause": true,
+   "readAloud": true
+  },
+  {
+   "id": "ch4-07",
+   "chapter": 4,
+   "file": "ch4-07.wav",
+   "role": "枫枫",
+   "text": "枫枫喜：“深，朗；功！”",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch4-08",
+   "chapter": 4,
+   "file": "ch4-08.wav",
+   "role": "旁白",
+   "text": "寒径静，枫落，小芽喜，朗朗。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch5-01",
+   "chapter": 5,
+   "file": "ch5-01.wav",
+   "role": "旁白",
+   "text": "字之森静，老屋斜，厚，深，危。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch5-02",
+   "chapter": 5,
+   "file": "ch5-02.wav",
+   "role": "老屋",
+   "text": "老屋急：“等，等，等！”",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch5-03",
+   "chapter": 5,
+   "file": "ch5-03.wav",
+   "role": "小芽",
+   "text": "小芽：“{玩家}，老屋危，准备！”",
+   "playerPause": true,
+   "readAloud": false
+  },
+  {
+   "id": "ch5-04",
+   "chapter": 5,
+   "file": "ch5-04.wav",
+   "role": "旁白",
+   "text": "小芽挑瓦，深，朗朗。谈，访，讨，记。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch5-05",
+   "chapter": 5,
+   "file": "ch5-05.wav",
+   "role": "小芽",
+   "text": "小芽：“{玩家}，读准！”",
+   "playerPause": true,
+   "readAloud": false
+  },
+  {
+   "id": "ch5-06",
+   "chapter": 5,
+   "file": "ch5-06.wav",
+   "role": "旁白",
+   "text": "{玩家}读准：谈，访，讨，记。",
+   "playerPause": true,
+   "readAloud": true
+  },
+  {
+   "id": "ch5-07",
+   "chapter": 5,
+   "file": "ch5-07.wav",
+   "role": "老屋",
+   "text": "老屋喜：“持，持，持，功！”",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch5-08",
+   "chapter": 5,
+   "file": "ch5-08.wav",
+   "role": "旁白",
+   "text": "老屋静，小芽喜，朗朗。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch6-01",
+   "chapter": 6,
+   "file": "ch6-01.wav",
+   "role": "旁白",
+   "text": "字之森静，葫芦厚，深，灰。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch6-02",
+   "chapter": 6,
+   "file": "ch6-02.wav",
+   "role": "葫芦",
+   "text": "葫芦急：“普，普，错！”",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch6-03",
+   "chapter": 6,
+   "file": "ch6-03.wav",
+   "role": "小芽",
+   "text": "小芽：“{玩家}，纪准，准备！”",
+   "playerPause": true,
+   "readAloud": false
+  },
+  {
+   "id": "ch6-04",
+   "chapter": 6,
+   "file": "ch6-04.wav",
+   "role": "旁白",
+   "text": "小芽挑葫芦，希，冲，联，系。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch6-05",
+   "chapter": 6,
+   "file": "ch6-05.wav",
+   "role": "小芽",
+   "text": "小芽：“{玩家}，读准！”",
+   "playerPause": true,
+   "readAloud": false
+  },
+  {
+   "id": "ch6-06",
+   "chapter": 6,
+   "file": "ch6-06.wav",
+   "role": "旁白",
+   "text": "{玩家}读准：普，宫，冲，联。",
+   "playerPause": true,
+   "readAloud": true
+  },
+  {
+   "id": "ch6-07",
+   "chapter": 6,
+   "file": "ch6-07.wav",
+   "role": "葫芦",
+   "text": "葫芦喜：“答，应，功！”",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch6-08",
+   "chapter": 6,
+   "file": "ch6-08.wav",
+   "role": "旁白",
+   "text": "葫芦静，小芽喜，朗朗。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch7-01",
+   "chapter": 7,
+   "file": "ch7-01.wav",
+   "role": "旁白",
+   "text": "字之森蓝，翠翠羽翠，停，望。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch7-02",
+   "chapter": 7,
+   "file": "ch7-02.wav",
+   "role": "翠翠",
+   "text": "翠翠急：“帆，帆，未停！”",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch7-03",
+   "chapter": 7,
+   "file": "ch7-03.wav",
+   "role": "小芽",
+   "text": "小芽：“{玩家}，搭，准备！”",
+   "playerPause": true,
+   "readAloud": false
+  },
+  {
+   "id": "ch7-04",
+   "chapter": 7,
+   "file": "ch7-04.wav",
+   "role": "旁白",
+   "text": "小芽搭帆，静，悄，察，望。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch7-05",
+   "chapter": 7,
+   "file": "ch7-05.wav",
+   "role": "小芽",
+   "text": "小芽：“{玩家}，读准！”",
+   "playerPause": true,
+   "readAloud": false
+  },
+  {
+   "id": "ch7-06",
+   "chapter": 7,
+   "file": "ch7-06.wav",
+   "role": "旁白",
+   "text": "{玩家}读准：搭，羽，翠，蓝。",
+   "playerPause": true,
+   "readAloud": true
+  },
+  {
+   "id": "ch7-07",
+   "chapter": 7,
+   "file": "ch7-07.wav",
+   "role": "翠翠",
+   "text": "翠翠喜：“察，准；功！”",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch7-08",
+   "chapter": 7,
+   "file": "ch7-08.wav",
+   "role": "旁白",
+   "text": "帆停，蓝静，小芽喜，朗朗。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch8-01",
+   "chapter": 8,
+   "file": "ch8-01.wav",
+   "role": "旁白",
+   "text": "字之森滨，螺螺鸣，滩，渔，帆。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch8-02",
+   "chapter": 8,
+   "file": "ch8-02.wav",
+   "role": "螺螺",
+   "text": "螺螺急：“帆，帆，乱！”",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch8-03",
+   "chapter": 8,
+   "file": "ch8-03.wav",
+   "role": "小芽",
+   "text": "小芽：“{玩家}，帆，准备！”",
+   "playerPause": true,
+   "readAloud": false
+  },
+  {
+   "id": "ch8-04",
+   "chapter": 8,
+   "file": "ch8-04.wav",
+   "role": "旁白",
+   "text": "小芽挑帆，优，淡，浅，深。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch8-05",
+   "chapter": 8,
+   "file": "ch8-05.wav",
+   "role": "小芽",
+   "text": "小芽：“{玩家}，读准！”",
+   "playerPause": true,
+   "readAloud": false
+  },
+  {
+   "id": "ch8-06",
+   "chapter": 8,
+   "file": "ch8-06.wav",
+   "role": "旁白",
+   "text": "{玩家}读准：滨，滩，帆，渔。",
+   "playerPause": true,
+   "readAloud": true
+  },
+  {
+   "id": "ch8-07",
+   "chapter": 8,
+   "file": "ch8-07.wav",
+   "role": "螺螺",
+   "text": "螺螺喜：“景，优；功！”",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch8-08",
+   "chapter": 8,
+   "file": "ch8-08.wav",
+   "role": "旁白",
+   "text": "帆静，滩静，小芽喜，朗朗。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch9-01",
+   "chapter": 9,
+   "file": "ch9-01.wav",
+   "role": "旁白",
+   "text": "字之森静，鹿鹿望岩，望，望，望。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch9-02",
+   "chapter": 9,
+   "file": "ch9-02.wav",
+   "role": "鹿鹿",
+   "text": "鹿鹿急：“鸣，鸣，鸣！”",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch9-03",
+   "chapter": 9,
+   "file": "ch9-03.wav",
+   "role": "小芽",
+   "text": "小芽：“{玩家}，读，准备！”",
+   "playerPause": true,
+   "readAloud": false
+  },
+  {
+   "id": "ch9-04",
+   "chapter": 9,
+   "file": "ch9-04.wav",
+   "role": "旁白",
+   "text": "小芽读，鸣，柔，淡，荣，枯。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch9-05",
+   "chapter": 9,
+   "file": "ch9-05.wav",
+   "role": "小芽",
+   "text": "小芽：“{玩家}，读准！”",
+   "playerPause": true,
+   "readAloud": false
+  },
+  {
+   "id": "ch9-06",
+   "chapter": 9,
+   "file": "ch9-06.wav",
+   "role": "旁白",
+   "text": "{玩家}读准：鸣，岩，柔，荣。",
+   "playerPause": true,
+   "readAloud": true
+  },
+  {
+   "id": "ch9-07",
+   "chapter": 9,
+   "file": "ch9-07.wav",
+   "role": "鹿鹿",
+   "text": "鹿鹿喜：“读，准；功！”",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch9-08",
+   "chapter": 9,
+   "file": "ch9-08.wav",
+   "role": "旁白",
+   "text": "岩静，鸣停，小芽喜，朗朗。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch10-01",
+   "chapter": 10,
+   "file": "ch10-01.wav",
+   "role": "旁白",
+   "text": "字之森晒，司司望缸，急，急，急。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch10-02",
+   "chapter": 10,
+   "file": "ch10-02.wav",
+   "role": "司司",
+   "text": "司司急：“救，救，救！”",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch10-03",
+   "chapter": 10,
+   "file": "ch10-03.wav",
+   "role": "小芽",
+   "text": "小芽：“{玩家}，司司救，准备！”",
+   "playerPause": true,
+   "readAloud": false
+  },
+  {
+   "id": "ch10-04",
+   "chapter": 10,
+   "file": "ch10-04.wav",
+   "role": "旁白",
+   "text": "小芽挑瓦，差，均，考，试，奋。",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch10-05",
+   "chapter": 10,
+   "file": "ch10-05.wav",
+   "role": "小芽",
+   "text": "小芽：“{玩家}，读准！”",
+   "playerPause": true,
+   "readAloud": false
+  },
+  {
+   "id": "ch10-06",
+   "chapter": 10,
+   "file": "ch10-06.wav",
+   "role": "旁白",
+   "text": "{玩家}读准：司，弃，击，奋。",
+   "playerPause": true,
+   "readAloud": true
+  },
+  {
+   "id": "ch10-07",
+   "chapter": 10,
+   "file": "ch10-07.wav",
+   "role": "司司",
+   "text": "司司喜：“救，准；功！”",
+   "playerPause": false,
+   "readAloud": false
+  },
+  {
+   "id": "ch10-08",
+   "chapter": 10,
+   "file": "ch10-08.wav",
+   "role": "旁白",
+   "text": "缸静，司司喜，小芽喜，朗朗。",
+   "playerPause": false,
+   "readAloud": false
+  }
+ ]
+}
