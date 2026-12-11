@@ -32,7 +32,31 @@ const MasteryRuleDecl mathLevel1Rule = MasteryRuleDecl(
   grantsExperience: true,
 );
 
-/// 数学声明的全部规则（1★、2★；3★ 为间隔复习，由数据平台调度，数学侧待 D-06e 调度可用后启用）。
+/// 数学 3★ 声明（MA-18 第三节，MA-34 接入；D-06e 已在 mastery-rules/math.json 追加）：
+/// 知识点达 2★ 后间隔 ≥3 个 UTC 自然日，复习题答对一次即通过（spaced_review_pass）。
+/// 调度与判定由数据平台承担，数学只提供题目选择与展示；间隔天数为规则文件字段，可调。
+class SpacedReviewRuleDecl {
+  const SpacedReviewRuleDecl({
+    required this.level,
+    required this.minPasses,
+    required this.reviewGapDays,
+    required this.grantsExperience,
+  });
+
+  final int level;
+  final int minPasses;
+  final int reviewGapDays;
+  final bool grantsExperience;
+}
+
+const SpacedReviewRuleDecl mathLevel3Rule = SpacedReviewRuleDecl(
+  level: 3,
+  minPasses: 1,
+  reviewGapDays: 3,
+  grantsExperience: true,
+);
+
+/// 数学声明的全部正确率规则（1★、2★；3★ 为间隔复习，见 [mathLevel3Rule]，由数据平台调度）。
 const List<MasteryRuleDecl> mathMasteryRules = [mathLevel1Rule, mathLevel2Rule];
 
 /// 数学 2★ 声明（MA-18 定稿，MA-34 接入）：只统计 math.apply_choice 的作答，
