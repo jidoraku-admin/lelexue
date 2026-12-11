@@ -1,0 +1,17 @@
+{
+  "chapter": 1,
+  "source": "docs/data/chinese-story-ch1.json",
+  "note": "CH-03-f 剩余（CN-U1-V-001…009）配音稿清单，依据 docs/product/chinese-u1-ch1-asset-requests.md 第 2 节，供 CI 离线 TTS（决定 0068 的 Piper 方案）生成。玩家占位符处不读名字，脚本在该处留 0.6s 停顿；第 5、7 行为玩家朗读环节，只读引导语，字表由界面显示。仅含剧情正文，无学生数据。上线前总监验收（0026）。",
+  "status": "audio-pending",
+  "lines": [
+    {"id": "ch1-01", "file": "ch1-01.wav", "role": "旁白", "text": "字之森热闹。大青爷爷粗壮，茂密，凉爽。"},
+    {"id": "ch1-02", "file": "ch1-02.wav", "role": "小芽", "text": "小芽昂扬，招呼{玩家}：“大青爷爷！”"},
+    {"id": "ch1-03", "file": "ch1-03.wav", "role": "旁白", "text": "大青爷爷晃晃，字种子飘扬，落坡，跌落。"},
+    {"id": "ch1-04", "file": "ch1-04.wav", "role": "小芽", "text": "字种子落坡！{玩家}，朗读，挑！"},
+    {"id": "ch1-05", "file": "ch1-05.wav", "role": "旁白", "text": "{玩家}朗读："},
+    {"id": "ch1-06", "file": "ch1-06.wav", "role": "小芽", "text": "读准，招呼，字种子返大青爷爷！"},
+    {"id": "ch1-07", "file": "ch1-07.wav", "role": "旁白", "text": "{玩家}读："},
+    {"id": "ch1-08", "file": "ch1-08.wav", "role": "旁白", "text": "大青爷爷晃晃，热闹，爽朗。字种子返，大青爷爷荣！"},
+    {"id": "ch1-09", "file": "ch1-09.wav", "role": "小芽", "text": "朗读，努，奋！"}
+  ]
+}
