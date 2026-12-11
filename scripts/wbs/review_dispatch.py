@@ -48,6 +48,10 @@ def pending_rows(key, rows, claimed):
             continue
         s = r["status"]
         pending_finalize = "待总监定稿" in s  # 进行中但仍待定稿的行（决定 0063，定稿由审核泳道完成）
+        # 开发侧已交付、写明等审核泳道出结论的「进行中」验收行（如 C1-09「进行中（PR #2355；…待审核泳道出结论）」）：
+        # 开发槽会把状态回写成「进行中」，若因此跳过，验收永远没人做
+        if s.startswith("进行中") and re.search(r"待审核泳道|待总监验收|待验收结论", s) and "退回" not in s:
+            pending_finalize = True
         if not pending_finalize:
             if s.startswith("进行中") or s.startswith("后续") or s.startswith("上线前"):
                 continue
