@@ -1,6 +1,6 @@
 # 物理第四章新玩法设计（PH-4D，物理-192）
 
-> 状态：设计稿，提交审核泳道（PH-RV-68）含定稿；定稿前不开发 PH-402 至 PH-406（硬性规则 1）。
+> 状态：已定稿（PH-RV-68，审核泳道，2026-12-11，基于 main 0b2b68ed；被审 PR #2272 head 2370a28）。PH-402 至 PH-406 可开工。
 > 依据：WBS PH-4D、PH-402 至 PH-406；决定 0025 第 4 点（玩法分类）、0043（视觉健康）、0075（排期）；`docs/product/physics.md` 第 2.2、2.4、4 节、第 6.4 节（第四章行）；`docs/architecture/shared/game-kit.md` 第 8.1 节（DragBuild）；`docs/data/physics-g8a-ch02-06-knowledge-check.md` 第四章；第二章同类设计 `physics-ch2-new-gameplay-design.md`；第一章实现 `apps/physics/lib/ch01_observation*.dart`、`ch01_boss_logic.dart`。
 > 本文件只把第一章已验收口径套用到第四章，不改学习路径与游戏机制。拖拽光路用 S-20（DragBuild）现有接口，不新增框架需求；S-20-a 若调整字段，以 S-20-a 定稿为准，本文件只写物理侧适配。内容为物理原创，不引用教材原文。
 
