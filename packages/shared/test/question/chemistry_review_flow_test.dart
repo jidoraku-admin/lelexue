@@ -147,6 +147,23 @@ void main() {
     expect(validateUniqueness(all), isEmpty);
   });
 
+  test('清单 #2：选择题与下落题选项互不重复，答案下标在范围内', () {
+    for (final q in [...choiceItems(), ...dropItems()]) {
+      final opts = [for (final o in q['options'] as List) o['text']];
+      expect(opts.toSet().length, opts.length, reason: q['id'] as String);
+      final idx = (q['answer'] as Map)['index'] as int;
+      expect(idx >= 0 && idx < opts.length, isTrue, reason: q['id'] as String);
+    }
+  });
+
+  test('清单 #5：选择题与下落题均预写解析（0016）', () {
+    for (final q in [...choiceItems(), ...dropItems()]) {
+      final e = (q['explanation'] as Map?)?['text'] as String?;
+      expect(e != null && e.trim().isNotEmpty, isTrue,
+          reason: q['id'] as String);
+    }
+  });
+
   test('知识点前缀须为 chemistry（V5）', () {
     final bad = Map<String, dynamic>.from(all.first)
       ..['knowledgePoints'] = ['physics.g8.v1.u01.k001'];
