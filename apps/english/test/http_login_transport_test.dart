@@ -96,4 +96,38 @@ void main() {
     ).login('parent01', 'password1');
     expect(out.error, LoginError.network);
   });
+
+  test('logout 清本地并 POST /sessions/logout 带令牌；网络失败不抛', () async {
+    final seen = <http.Request>[];
+    var fail = false;
+    final m = MockClient((r) async {
+      if (r.url.path.endsWith('/login')) {
+        return http.Response(
+          '{"userId":"u1","kind":"PARENT","sessionToken":"tok"}',
+          200,
+        );
+      }
+      seen.add(r);
+      if (fail) throw Exception('offline');
+      return http.Response('{"status":"ok"}', 200);
+    });
+    final c = ParentLoginController(
+      httpLoginTransport(baseUrl: base, client: m),
+      logoutTransport: httpLogoutTransport(baseUrl: base, client: m),
+    );
+    await c.login('parent01', 'password1');
+    c.logout();
+    await Future<void>.delayed(Duration.zero);
+    expect(c.signedIn, isFalse);
+    expect(seen.single.url.path, '/api/identity/sessions/logout');
+    expect(jsonDecode(seen.single.body), {'sessionToken': 'tok'});
+
+    fail = true;
+    await c.login('parent01', 'password1');
+    c.logout();
+    await Future<void>.delayed(Duration.zero);
+    expect(c.sessionToken, isNull);
+    c.logout(); // 未登录再登出：不发请求
+    expect(seen.length, 2);
+  });
 }
