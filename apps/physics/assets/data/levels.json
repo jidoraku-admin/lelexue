@@ -31,6 +31,16 @@
       "asset": "assets/data/ch04-dispersion-concept.json"
     },
     {
+      "id": "ch05-lens-concept",
+      "entryLabel": "第五章 概念关：透镜",
+      "asset": "assets/data/ch05-lens-concept.json"
+    },
+    {
+      "id": "ch05-lens-application",
+      "entryLabel": "第五章 应用关：生活中的透镜与眼睛和眼镜",
+      "asset": "assets/data/ch05-lens-application.json"
+    },
+    {
       "id": "ch06-mass-density",
       "entryLabel": "第六章 概念关：质量与密度",
       "asset": "assets/data/ch06-mass-density.json"
