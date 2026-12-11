@@ -6,6 +6,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'ch02_boss_logic.dart';
+import 'story/echo_story.dart';
+import 'story/story_chain.dart';
 
 class Ch02BossPage extends StatefulWidget {
   const Ch02BossPage({
@@ -89,10 +91,36 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
     });
   }
 
+  // 回声山谷第 4 段（PH-206，前置于 Boss）：弹层可选观看，跳过或播完都不影响进度。
+  void _openStory() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: SingleChildScrollView(
+          child: StoryChain(
+            segments: [echoStory[3]],
+            service: echoServiceFor(),
+            animationKey: echoAnimationKey,
+            onFinished: (_) => Navigator.of(ctx).pop(),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('第二章 声现象 · 章 Boss')),
+      appBar: AppBar(
+        title: const Text('第二章 声现象 · 章 Boss'),
+        actions: [
+          TextButton(
+            key: const Key('echo-story-open'),
+            onPressed: _openStory,
+            child: const Text('看回声故事'),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
