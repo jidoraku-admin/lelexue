@@ -87,6 +87,16 @@ const List<UnitSpec> mathUnitManifest = [
     unlockLevel: 4,
     correctText: '对啦！乘得对！',
   ),
+  UnitSpec(
+    unitNo: 5,
+    title: '线角岛',
+    dataFile: 'assets/data/math-g3-unit05-items.json',
+    allowedGames: {'observe_choice'},
+    guideOpening: '视视：先来数一数，拉紧的线有几个端点吧！',
+    entryText: '第 5 岛 线角岛（9 个知识点，54 题）',
+    unlockLevel: 5,
+    correctText: '对啦！答对啦！',
+  ),
 ];
 
 /// 按单元号取清单；不存在时返回 null。

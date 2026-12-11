@@ -32,8 +32,9 @@ void main() {
     expect(unitSpecFor(1)!.hasData, isTrue);
     expect(unitSpecFor(2)!.hasData, isTrue);
     expect(unitSpecFor(9), isNull);
-    expect(mathIslands.map((i) => i.name), ['观察物体', '混合运算', '量一量岛', '乘法游乐园']);
+    expect(mathIslands.map((i) => i.name), ['观察物体', '混合运算', '量一量岛', '乘法游乐园', '线角岛']);
     expect(unitSpecFor(4)!.hasData, isTrue);
+    expect(unitSpecFor(5)!.hasData, isTrue);
     expect(unitSpecFor(3)!.hasData, isTrue);
     expect(const IslandUnlockTable().levelFor(2), 2);
   });
@@ -140,6 +141,30 @@ void main() {
       perKp[kp] = (perKp[kp] ?? 0) + 1;
     }
     expect(perKp.length, 12);
+    expect(perKp.values.every((n) => n == 6), isTrue);
+  });
+
+  test('MA-19-5b：第 5 岛数据与 docs/data 同源，54 题、9 个知识点各 6 题', () {
+    final asset =
+        File('assets/data/math-g3-unit05-items.json').readAsStringSync();
+    expect(
+      jsonDecode(asset),
+      jsonDecode(
+        File('../../docs/data/math-g3-unit05-items.json').readAsStringSync(),
+      ),
+    );
+    final spec = unitSpecFor(5)!;
+    expect(
+      parseUnit01Items(asset, allowedGames: spec.allowedGames),
+      hasLength(54),
+    );
+    final json = jsonDecode(asset) as Map<String, dynamic>;
+    final perKp = <String, int>{};
+    for (final i in json['items'] as List) {
+      final kp = (i['knowledgePoints'] as List).single as String;
+      perKp[kp] = (perKp[kp] ?? 0) + 1;
+    }
+    expect(perKp.length, 9);
     expect(perKp.values.every((n) => n == 6), isTrue);
   });
 
