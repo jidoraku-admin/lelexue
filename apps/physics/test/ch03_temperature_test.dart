@@ -23,7 +23,7 @@ void main() {
     }
   });
 
-  testWidgets('入口可进入第三章概念关，并答对第一题', (tester) async {
+  testWidgets('入口由数据登记生成，可进入第三章概念关', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: buildSubjectEntry(
@@ -33,17 +33,11 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
+    // PH-3L：入口改由 levels.json 生成，进入数据关卡页。
     await tester.tap(find.text('第三章 概念关：温度'));
     await tester.pumpAndSettle();
-    expect(find.byType(Ch03TemperaturePage), findsOneWidget);
-
-    await tester.tap(
-      find.byKey(
-        Key('ch3s1-option-${ch03TemperatureQuestions.first.correctIndex}'),
-      ),
-    );
-    await tester.pump();
-    expect(find.textContaining('回答正确'), findsOneWidget);
+    expect(find.text('第三章 物态变化 · 温度（概念关）'), findsOneWidget);
   });
 
   testWidgets('选错给出追问，且只能作答一次', (tester) async {
