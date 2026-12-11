@@ -1,7 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_chemistry/content/chemistry_unit2_level2_content.dart';
 import 'package:lelexue_chemistry/content/chemistry_content.dart';
+
 import 'unit1_fixture.dart';
+
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 
 final _kpPattern = RegExp(r'^chemistry\.g\d+\.v\d+\.u\d+\.k\d{3}$');
@@ -14,6 +15,7 @@ const _unit2Kps = [
 ];
 
 final _unit1 = loadUnit1Fixture();
+final u2Level2Questions = loadUnitFixture(2).of(unit2SetL2);
 
 void main() {
   test('第二单元 2★ 题目结构合法', () {

@@ -19,6 +19,9 @@ const String unit1SetU1bL2 = 'U1B-L2';
 const String unit1SetU1aL3 = 'U1A-L3';
 const String unit1SetU1bL3 = 'U1B-L3';
 
+/// 第二单元 2★ 题组标识（C2-05）。
+const String unit2SetL2 = 'U2-L2';
+
 /// 解析后的单元题组（C2-00：各单元共用同一格式，第一单元沿用旧名 [Unit1QuestionSet]）。
 class UnitQuestionSet {
   const UnitQuestionSet({required this.safetyTip, required this.sets});
