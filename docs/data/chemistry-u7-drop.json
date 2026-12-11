@@ -1,0 +1,46 @@
+{
+  "unit": "chemistry.g9.v1.u07",
+  "game": "drop",
+  "knowledgePointId": "chemistry.g9.v1.u07.k006",
+  "level": 1,
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u7-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "questions": [
+    {
+      "id": "u7drop-q1",
+      "prompt": "古代生物遗骸演变而成，不可再生",
+      "answer": "fossil",
+      "explanation": "化石能源储量有限，不可再生。"
+    },
+    {
+      "id": "u7drop-q2",
+      "prompt": "燃烧产物只有水，清洁高能",
+      "answer": "new",
+      "explanation": "氢气燃烧只生成水，是新能源。"
+    },
+    {
+      "id": "u7drop-q3",
+      "prompt": "煤、石油、天然气",
+      "answer": "fossil",
+      "explanation": "三大化石能源。"
+    },
+    {
+      "id": "u7drop-q4",
+      "prompt": "太阳能、风能、潮汐能",
+      "answer": "new",
+      "explanation": "这些都是可持续开发的新能源。"
+    },
+    {
+      "id": "u7drop-q5",
+      "prompt": "燃烧可能产生二氧化硫，导致酸雨",
+      "answer": "fossil",
+      "explanation": "煤中含硫，燃烧生成二氧化硫。"
+    },
+    {
+      "id": "u7drop-q6",
+      "prompt": "地热能、核能、生物质能",
+      "answer": "new",
+      "explanation": "属于正在开发利用的新能源。"
+    }
+  ]
+}
