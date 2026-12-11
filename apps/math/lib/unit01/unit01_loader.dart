@@ -6,13 +6,13 @@ import 'package:material_ui/material_ui.dart';
 import 'items_loader.dart';
 import 'judge.dart';
 import '../mastery/mastery_tracker.dart';
+import 'rest_reminder.dart';
 import 'unit01_page.dart';
 
 const String unit01AssetPath = 'assets/data/math-g3-unit01-items.json';
 
 /// hub 作为依赖引用数学包时，资源需按包路径读取（#191 预审修正）。
-const String unit01PackageAssetPath =
-    'packages/lelexue_math/$unit01AssetPath';
+const String unit01PackageAssetPath = 'packages/lelexue_math/$unit01AssetPath';
 
 class Unit01Loader extends StatefulWidget {
   const Unit01Loader({super.key, this.loadSource, this.onMasteryDrafts});
@@ -31,8 +31,9 @@ class _Unit01LoaderState extends State<Unit01Loader> {
   late final Future<List<Unit01Item>> _items = _load();
 
   Future<List<Unit01Item>> _load() async {
-    final source = await (widget.loadSource ??
-        () => rootBundle.loadString(unit01AssetPath))();
+    final source =
+        await (widget.loadSource ??
+            () => rootBundle.loadString(unit01AssetPath))();
     return parseUnit01Items(source);
   }
 
@@ -47,7 +48,12 @@ class _Unit01LoaderState extends State<Unit01Loader> {
         if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
         }
-        return Unit01Page(items: snapshot.data!, onMasteryDrafts: widget.onMasteryDrafts);
+        return RestReminderBanner(
+          child: Unit01Page(
+            items: snapshot.data!,
+            onMasteryDrafts: widget.onMasteryDrafts,
+          ),
+        );
       },
     );
   }
