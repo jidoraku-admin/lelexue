@@ -92,7 +92,7 @@ void main() {
         home: FallingGamePage(
           assetPath: _assetPath,
           kind: FallingKind.frog,
-          seed: 7,
+          seed: 1,
         ),
       ),
     );
