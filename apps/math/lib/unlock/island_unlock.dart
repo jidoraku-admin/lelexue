@@ -4,6 +4,8 @@
 // 解锁表为后台配置的占位值：第 2 岛需要等级 2。代码中不写死为定稿数值，
 // 后续由 [IslandUnlockTable] 的构造参数接管。等级只增不减，解锁一经达到不回退。
 
+import '../units/unit_manifest.dart';
+
 class Island {
   const Island({
     required this.number,
@@ -22,16 +24,20 @@ class Island {
 }
 
 /// 已知岛屿。第 1 岛已开放（无门槛）；第 2 岛「混合运算」入口见 #241。
-const List<Island> mathIslands = [
-  Island(number: 1, name: '观察物体', unitNo: 1),
-  Island(number: 2, name: '混合运算', unitNo: 2),
+final List<Island> mathIslands = [
+  for (final u in mathUnitManifest)
+    Island(number: u.unitNo, name: u.title, unitNo: u.unitNo),
 ];
 
 class IslandUnlockTable {
   /// 占位值：岛屿编号 → 所需等级。未列出的岛视为无门槛（已开放）。
-  const IslandUnlockTable([this.requiredLevel = const {1: 1, 2: 2}]);
+  const IslandUnlockTable([this._override]);
 
-  final Map<int, int> requiredLevel;
+  final Map<int, int>? _override;
+
+
+  Map<int, int> get requiredLevel =>
+      _override ?? {for (final u in mathUnitManifest) u.unitNo: u.unlockLevel};
 
   /// 岛屿所需等级；未配置时返回 1。
   int levelFor(int islandNumber) => requiredLevel[islandNumber] ?? 1;
