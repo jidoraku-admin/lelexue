@@ -214,21 +214,35 @@ jobs:
           echo "IDENTITY_TEST_DB_URL=jdbc:mysql://127.0.0.1:$P/identity_test?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC" >> "$GITHUB_ENV"
           echo "DP_TEST_MYSQL_URL=jdbc:mysql://127.0.0.1:$P/dp_test?allowPublicKeyRetrieval=true&useSSL=false" >> "$GITHUB_ENV"
 
+      - name: 选择只读令牌（LOOP_GH_TOKEN 与 GITHUB_TOKEN 取剩余额度多的一份）
+        env:
+          TOKEN_A: ${{ secrets.LOOP_GH_TOKEN }}
+          TOKEN_B: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # 只读查询分摊到两份额度（PAT 每小时 5000、GITHUB_TOKEN 每小时 1000），避免单份打满后守门长时间等待占用并发
+          RA=0; RB=0
+          [ -n "${TOKEN_A:-}" ] && RA=$(GH_TOKEN="$TOKEN_A" gh api rate_limit --jq '.resources.core.remaining' 2>/dev/null || echo 0)
+          RB=$(GH_TOKEN="$TOKEN_B" gh api rate_limit --jq '.resources.core.remaining' 2>/dev/null || echo 0)
+          echo "剩余额度：LOOP_GH_TOKEN=${RA:-0}，GITHUB_TOKEN=${RB:-0}"
+          if [ "${RA:-0}" -ge "${RB:-0}" ] && [ -n "${TOKEN_A:-}" ]; then T="$TOKEN_A"; else T="$TOKEN_B"; fi
+          echo "READ_TOKEN=$T" >> "$GITHUB_ENV"
+
       - name: 守门（启动开关、停止标签、每日上限）
         id: guard
         env:
           # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
-          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          # 只读令牌由「选择只读令牌」步骤按两份令牌的剩余额度选定
+          GH_TOKEN: ${{ env.READ_TOKEN }}
           GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE: ${{ needs.resolve.outputs.issue }}
         run: |
           set -euo pipefail
           # 读取标签失败（接口偶发 5xx）：等待 5 分钟后自派发同一科目，不让链条断掉。
-          # 遇限流（rate limit）时等 20 分钟再派发，避免短间隔自派发继续消耗额度。
+          # 遇限流（rate limit）时等 5 分钟再派发（只读令牌已按余量分摊，长等会白占并发）。
           ERR="$RUNNER_TEMP/gh_err.txt"; : > "$ERR"
           resume_later() {
             if grep -qi 'rate limit' "$ERR"; then
-              echo "接口限流，20 分钟后再派发。"; sleep 1200
+              echo "接口限流，5 分钟后再派发（不长时间占用并发）。"; sleep 300
             else
               sleep 300
             fi
@@ -303,7 +317,8 @@ jobs:
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         env:
           # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
-          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          # 只读令牌由「选择只读令牌」步骤按两份令牌的剩余额度选定
+          GH_TOKEN: ${{ env.READ_TOKEN }}
           GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SUBJECT: ${{ needs.resolve.outputs.subject }}
         run: |
@@ -318,7 +333,8 @@ jobs:
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         env:
           # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
-          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          # 只读令牌由「选择只读令牌」步骤按两份令牌的剩余额度选定
+          GH_TOKEN: ${{ env.READ_TOKEN }}
           GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SUBJECT: ${{ needs.resolve.outputs.subject }}
         run: |
@@ -351,7 +367,8 @@ jobs:
         env:
           SUBJECT: ${{ needs.resolve.outputs.subject }}
           # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
-          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          # 只读令牌由「选择只读令牌」步骤按两份令牌的剩余额度选定
+          GH_TOKEN: ${{ env.READ_TOKEN }}
           GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ACTIONS_CONCURRENCY_CAP: ${{ vars.ACTIONS_CONCURRENCY_CAP || '20' }}
         run: |
@@ -375,7 +392,8 @@ jobs:
         env:
           SUBJECT: ${{ needs.resolve.outputs.subject }}
           # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
-          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          # 只读令牌由「选择只读令牌」步骤按两份令牌的剩余额度选定
+          GH_TOKEN: ${{ env.READ_TOKEN }}
           GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
@@ -463,7 +481,8 @@ jobs:
         if: always() && steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         env:
           # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
-          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          # 只读令牌由「选择只读令牌」步骤按两份令牌的剩余额度选定
+          GH_TOKEN: ${{ env.READ_TOKEN }}
           GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE: ${{ needs.resolve.outputs.issue }}
           SUBJECT: ${{ needs.resolve.outputs.subject }}
@@ -554,7 +573,8 @@ jobs:
         if: always() && steps.guard.outputs.stop == 'false' && (steps.work.outcome == 'failure' || steps.rowreview.outcome == 'failure')
         env:
           # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
-          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          # 只读令牌由「选择只读令牌」步骤按两份令牌的剩余额度选定
+          GH_TOKEN: ${{ env.READ_TOKEN }}
           GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # 限流标记统一写在 #23 正文，scripts/wbs/review_slots.py 一次请求即可读到
           ISSUE: "23"
@@ -581,7 +601,8 @@ jobs:
         if: always() && steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review_rows'
         env:
           # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
-          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          # 只读令牌由「选择只读令牌」步骤按两份令牌的剩余额度选定
+          GH_TOKEN: ${{ env.READ_TOKEN }}
           GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SUBJECT: ${{ needs.resolve.outputs.subject }}
           ACTIONS_CONCURRENCY_CAP: ${{ vars.ACTIONS_CONCURRENCY_CAP || '20' }}
