@@ -25,6 +25,9 @@ AnimationService buildMathAnimationService() {
   s.register(AnimationKey('math.concept.frontcount'), AnimationKind.oneShot);
   s.register(AnimationKey('math.concept.occlusion'), AnimationKind.oneShot);
   s.register(AnimationKey('math.concept.cubefaces'), AnimationKind.oneShot);
+  // MA-32-b：第 2 单元概念动画（键与 unit01/concept_animation.dart 一致）。
+  s.register(AnimationKey('math.concept.u02_order_a'), AnimationKind.oneShot);
+  s.register(AnimationKey('math.concept.u02_paren_b'), AnimationKind.oneShot);
   // MA-05-d：视视向导状态机（键与 unit01/shishi_guide.dart 一致）。
   s.register(AnimationKey('math.guide.shishi'), AnimationKind.stateMachine);
   return s;
