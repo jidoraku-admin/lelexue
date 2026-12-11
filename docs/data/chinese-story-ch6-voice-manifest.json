@@ -1,0 +1,44 @@
+{
+  "chapter": 6,
+  "source": "docs/data/chinese-story-ch6.json",
+  "note": "CH-50 配音稿清单，供 CI 离线 TTS（决定 0068 Piper）生成；音频暂未入库。{玩家} 朗读时替换为“小朋友”。上线前总监验收（0026）。",
+  "status": "audio-pending",
+  "lines": [
+    {
+      "id": "ch6-01",
+      "file": "ch6-01.wav",
+      "role": "旁白",
+      "text": "童话岛热闹，宝葫芦飘。"
+    },
+    {
+      "id": "ch6-02",
+      "file": "ch6-02.wav",
+      "role": "小芽",
+      "text": "小芽：“小朋友，宝葫芦，旅，救！”"
+    },
+    {
+      "id": "ch6-03",
+      "file": "ch6-03.wav",
+      "role": "旁白",
+      "text": "宝葫芦摇，奶酪落，蚂蚁挤。"
+    },
+    {
+      "id": "ch6-04",
+      "file": "ch6-04.wav",
+      "role": "旁白",
+      "text": "小朋友挑：旅，救，争，另。"
+    },
+    {
+      "id": "ch6-05",
+      "file": "ch6-05.wav",
+      "role": "宝葫芦",
+      "text": "宝葫芦喜：“救，亲，准！”"
+    },
+    {
+      "id": "ch6-06",
+      "file": "ch6-06.wav",
+      "role": "旁白",
+      "text": "童话岛静，小芽展。"
+    }
+  ]
+}
