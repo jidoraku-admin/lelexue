@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch05_lens_image_observation.dart';
 import 'package:lelexue_physics/ch05_lens_image_observation_page.dart';
+import 'package:shared/animation/animation.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -100,5 +101,33 @@ void main() {
     await tester.tap(find.byKey(const Key('lens-compare')));
     await tester.pump();
     expect(find.textContaining('预测正确'), findsOneWidget);
+  });
+
+  test('封装接入：无后端时键可用并回退 widget', () {
+    final s = buildLensAnimationService();
+    expect(s.isAvailable(kLensSimKey), isTrue);
+    final h = s.create(kLensSimKey);
+    expect(h.kind, AnimationKind.simulation);
+    h.play();
+    expect(h.playState, AnimationPlayState.playing);
+    h.dispose();
+  });
+
+  testWidgets('调档时经封装播放模拟，仍显示回退图示', (tester) async {
+    tester.view.physicalSize = const Size(800, 2000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(home: Ch05LensImageObservationPage(data: data)),
+    );
+    await tester.tap(find.byKey(const Key('lens-size-smaller')));
+    await tester.tap(find.byKey(const Key('lens-upright-false')));
+    await tester.tap(find.byKey(const Key('lens-virtual-false')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('lens-submit')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('lens-set-C')));
+    await tester.pump();
+    expect(find.byKey(const Key('lens-diagram')), findsOneWidget);
   });
 }
