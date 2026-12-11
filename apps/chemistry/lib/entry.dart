@@ -27,10 +27,12 @@ import 'slices/u1_match/u1_match_page.dart';
 ///
 /// 只接收 [userId] 与 [subject]，返回时调用 [onExit]，由 hub 回到入口页。
 /// 独立运行的 main.dart 保留，不受影响。
+/// 可选 [stage] 为学生资料中的学段（0029 第 3 条）；null 表示用学科自身起步学段。当前不改变内容（S-19-c）。
 Widget buildSubjectEntry({
   required UserId userId,
   required SubjectCode subject,
   required VoidCallback onExit,
+  Stage? stage,
   // 学科进度存储（0031 第 1 条）。未传入时用内存实现（仅开发与测试，不落盘）。
   ProgressStorage? storage,
 }) {
