@@ -298,10 +298,17 @@ jobs:
           LIST=""
           for n in $(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq ".[] | select(.head.ref | startswith(\"$PREFIX\")) | .number"); do
             st=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n" --jq '.mergeable_state')
-            # 冲突（dirty）或 Flutter 检查失败（unstable）均走快速通道
-            if [ "$st" = "dirty" ] || [ "$st" = "unstable" ]; then LIST="$LIST #$n"; continue; fi
+            # 冲突（dirty）走快速通道
+            if [ "$st" = "dirty" ]; then LIST="$LIST #$n"; continue; fi
+            SHA=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n" --jq '.head.sha')
+            H7=${SHA:0:7}
+            # unstable 只在有检查真的失败时走快速通道：忽略「科目循环」开头的检查（审核作业进行中也会让 PR 显示 unstable）
+            if [ "$st" = "unstable" ]; then
+              BAD=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100" \
+                --jq '[.check_runs[] | select(.name | startswith("科目循环") | not) | select(.status == "completed") | select(.conclusion as $c | ["success","skipped","neutral"] | index($c) | not)] | length')
+              if [ "${BAD:-0}" -gt 0 ]; then LIST="$LIST #$n"; continue; fi
+            fi
             # 当前 head 已有「需修改/需修复/不通过」审核结论的本科 PR 也走快速通道（S-44-03）
-            H7=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n" --jq '.head.sha[0:7]')
             if gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments?per_page=100" --jq '.[].body' \
                  | grep -F "$H7" | grep -qE '需修改|需修复|不通过'; then LIST="$LIST #$n"; fi
           done
