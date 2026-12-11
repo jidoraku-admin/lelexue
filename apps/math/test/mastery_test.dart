@@ -11,7 +11,7 @@ void main() {
     expect(mathLevel1Rule.minAccuracy, 0.8);
     expect(mathLevel1Rule.minAttempts, 5);
     expect(mathLevel1Rule.grantsExperience, isTrue);
-    expect(mathMasteryRules, [mathLevel1Rule]);
+    expect(mathMasteryRules, [mathLevel1Rule, mathLevel2Rule]);
   });
 
   test('不足 5 次时即使全对也不达标', () {
