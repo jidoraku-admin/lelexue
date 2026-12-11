@@ -4,6 +4,7 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
 
+import 'data/analytics_startup.dart';
 import 'domain/student_identity.dart';
 import 'ui/english_session.dart';
 import 'ui/unit_list_page.dart';
@@ -21,7 +22,12 @@ Widget buildSubjectEntry({
 }) {
   return EnglishSession(
     identity: HubStudentIdentity(userId.value),
-    child: _HubEntry(onExit: onExit),
+    // 经 hub 进入时学生 id 已知：启动与回前台时上报本地埋点队列（EN-T-101，#949）。
+    child: AnalyticsFlushScope(
+      uploader: createAnalyticsUploader(),
+      userId: () => userId.value,
+      child: _HubEntry(onExit: onExit),
+    ),
   );
 }
 
