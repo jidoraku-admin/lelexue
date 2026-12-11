@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -21,6 +22,20 @@ void main() {
       expect(it.answerKind, 'choice');
       expect(it.explanation, isNotEmpty);
       expect(it.options.toSet().length, it.options.length);
+    }
+  });
+
+  test('PH-202/203 解冻后核对：题目编号唯一，且不与应用关题干重复，音调与噪声点均覆盖', () {
+    final bank = _bank();
+    expect(bank.items.map((i) => i.id).toSet().length, bank.items.length);
+    final app = jsonDecode(File('assets/data/ch02-sound-application.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final prompts = [for (final q in app['questions'] as List) (q as Map)['prompt'] as String];
+    for (final it in bank.items) {
+      expect(prompts.any((p) => it.stem.contains(p)), isFalse, reason: it.id);
+    }
+    for (final kp in ['physics.g8.v1.u02.k003', 'physics.g8.v1.u02.k006']) {
+      expect(bank.items.where((i) => i.knowledgePoint == kp).length, 3, reason: kp);
     }
   });
 
