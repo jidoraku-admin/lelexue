@@ -4,7 +4,8 @@ import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
 import '../domain/unit.dart';
 import '../domain/english_game_adapter.dart';
-import '../domain/word_uno.dart';
+import '../domain/kit_uno_round.dart';
+import '../domain/word_uno.dart' show UnoCard;
 
 /// 单词 UNO：顶牌是英文或中文；同色、或是它的另一半，才能出。出完手牌即胜利。
 class WordUnoPage extends StatefulWidget {
@@ -21,7 +22,7 @@ class _WordUnoPageState extends State<WordUnoPage> {
     widget.assetPath,
   );
   final SpeechPlayer _speech = SpeechPlayer();
-  WordUno? _game;
+  KitUnoRound? _game;
   int _seed = 0;
   String? _message;
   UnoCard? _pickingWild; // 正在为哪张万能牌选颜色
@@ -34,7 +35,7 @@ class _WordUnoPageState extends State<WordUnoPage> {
 
   void _newGame(Unit unit) {
     setState(() {
-      _game = WordUno.fromItems(wordsToItems(unit.words), seed: _seed++);
+      _game = KitUnoRound.fromItems(wordsToItems(unit.words), seed: _seed++);
       _message = null;
       _pickingWild = null;
     });
@@ -97,7 +98,10 @@ class _WordUnoPageState extends State<WordUnoPage> {
             return const Center(child: CircularProgressIndicator());
           }
           final unit = snapshot.data!;
-          final game = _game ??= WordUno.fromItems(wordsToItems(unit.words), seed: _seed++);
+          final game = _game ??= KitUnoRound.fromItems(
+            wordsToItems(unit.words),
+            seed: _seed++,
+          );
           final theme = Theme.of(context);
           return Padding(
             padding: const EdgeInsets.all(16),
