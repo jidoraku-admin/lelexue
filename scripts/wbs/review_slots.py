@@ -96,7 +96,11 @@ def gh(path, jq=None, method=None, fields=()):
         cmd += ["-f", f]
     if jq:
         cmd += ["--jq", jq]
-    out = subprocess.run(cmd, capture_output=True, text=True)
+    env = None
+    if method and os.environ.get("GH_WRITE_TOKEN"):
+        # 写操作（派发）用 GITHUB_TOKEN；只读查询用调用方设置的 GH_TOKEN（循环里是 LOOP_GH_TOKEN）
+        env = dict(os.environ, GH_TOKEN=os.environ["GH_WRITE_TOKEN"])
+    out = subprocess.run(cmd, capture_output=True, text=True, env=env)
     if out.returncode != 0:
         raise RuntimeError(out.stderr.strip()[:300])
     return out.stdout
@@ -105,9 +109,10 @@ def gh(path, jq=None, method=None, fields=()):
 def actions_state(self_run, cap):
     """返回 (进行中作业数, 排队作业数, {科目: {运行中审核行}})。"""
     runs = []
-    for st in ("in_progress", "queued", "pending", "waiting", "requested"):
+    # 只查三种状态（waiting/requested 极少出现）；每次调用都占仓库 GITHUB_TOKEN 每小时额度
+    for st in ("in_progress", "queued", "pending"):
         runs += json.loads(gh(f"repos/{REPO}/actions/runs?status={st}&per_page=100",
-                              "[.workflow_runs[] | {id, status, name, display_title, path}]") or "[]")
+                              "[.workflow_runs[] | {id, status, name, display_title, path, event}]") or "[]")
     running = {}
     for r in runs:
         if str(r["id"]) == str(self_run):
@@ -122,6 +127,11 @@ def actions_state(self_run, cap):
         return len(inprog), queued, running  # 已到线，不再逐个查作业，省调用
     active = 0
     for r in inprog:
+        # 单作业运行（其他工作流、手动派发的单槽/审核行运行）按 1 个作业计，不逐个查；
+        # 只有本工作流由 PR/issue 事件触发的运行（合并后多槽）才查作业数
+        if not (r.get("path", "").endswith("subject-role-loop.yml") and r.get("event") != "workflow_dispatch"):
+            active += 1
+            continue
         jobs = json.loads(gh(f"repos/{REPO}/actions/runs/{r['id']}/jobs?filter=latest&per_page=100",
                              "[.jobs[].status]") or "[]")
         active += sum(1 for s in jobs if s == "in_progress")
@@ -139,7 +149,7 @@ def recent_rows(hours=6):
     for page in range(1, 6):
         try:
             titles = json.loads(gh(f"repos/{REPO}/actions/workflows/subject-role-loop.yml/runs"
-                                   f"?status=completed&created=%3E%3D{since}&per_page=100&page={page}",
+                                   f"?event=workflow_dispatch&status=completed&created=%3E%3D{since}&per_page=100&page={page}",
                                    "[.workflow_runs[].display_title]") or "[]")
         except RuntimeError:
             break
@@ -152,23 +162,25 @@ def recent_rows(hours=6):
     return done
 
 
-def last_limit_age(subjects):
-    """各科 issue 正文中的限流标记（由循环在遇到 429/额度不足时写入），取最近一次，返回距今分钟数。"""
+LIMIT_ISSUE = 23  # 限流标记统一写在 #23 正文（一次请求即可读到，见工作流「记录限流」步骤）
+
+
+def last_limit_age():
+    """#23 正文中的限流标记（由循环在遇到 429/额度不足时写入），返回距今分钟数；1 小时内无则 None。"""
     now = dt.datetime.now(dt.timezone.utc)
+    try:
+        body = gh(f"repos/{REPO}/issues/{LIMIT_ISSUE}", ".body") or ""
+    except RuntimeError:
+        return None
     best = None
-    for s in subjects:
+    for ts in LIMIT_MARK.findall(body):
         try:
-            body = gh(f"repos/{REPO}/issues/{s['issue']}", ".body") or ""
-        except RuntimeError:
+            t = dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+        except ValueError:
             continue
-        for ts in LIMIT_MARK.findall(body):
-            try:
-                t = dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
-            except ValueError:
-                continue
-            age = (now - t).total_seconds() / 60
-            if age < 60 and (best is None or age < best):
-                best = age
+        age = (now - t).total_seconds() / 60
+        if age < 60 and (best is None or age < best):
+            best = age
     return best
 
 
@@ -190,7 +202,7 @@ def main():
     inflight = match_inflight(open_prs(), list(rows))
     pending = {k: [r["id"] for r in pending_rows(k, rows, claimed) if r["id"] not in inflight] for k in base}
     active, queued, running = actions_state(self_run, cap)
-    age = last_limit_age(subjects)
+    age = last_limit_age()
     targets, mode = plan(base, pending, running, active, queued, cap, age)
     mine = running.get(key, set())
     recent = recent_rows().get(key, set())

@@ -39,7 +39,9 @@ def claimed_ids():
     # 已关闭的旧认领不占位；仍开着但 72 小时内无更新的 issue 视为僵尸认领，不再占位（否则会永久锁住该行）
     import datetime as _dt
     cutoff = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=72)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    out = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/issues?state=all&per_page=100",
+    # 只取开放且 72 小时内有更新的（since 按 updated_at 过滤），不再翻全部历史 issue：
+    # 原来 state=all 每次约 20 页请求，多槽并发时会耗尽仓库 GITHUB_TOKEN 的每小时额度（2026-12-11 PR 检查因此报限流）
+    out = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/issues?state=open&since={cutoff}&per_page=100",
                           "--jq", ".[] | select((.state == \"open\" and .updated_at >= \"" + cutoff + "\")) | .title"],
                          capture_output=True, text=True)
     ids = set()
