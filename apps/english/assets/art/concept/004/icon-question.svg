@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>问号气泡</title>
+<g stroke="#2b2118" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M40 40 H180 Q200 40 200 60 V130 Q200 150 180 150 H120 L90 190 V150 H40 Q20 150 20 130 V60 Q20 40 40 40 Z" fill="#fff6dc"/>
+<path d="M85 85 Q85 62 110 62 Q135 62 135 85 Q135 100 118 108 Q110 113 110 124" fill="none"/>
+<circle cx="110" cy="136" r="4" fill="#2b2118"/>
+</g>
+</svg>
