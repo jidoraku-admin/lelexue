@@ -16,21 +16,24 @@ const registry = <String, String>{
 
 const dir = '../../apps/english/assets/data/question_bank';
 const kpFile = '../../docs/data/english-g3a-knowledge-points.json';
+const vocabFile = '../../docs/data/english-g3a-vocab.json';
+const sentFile = '../../docs/data/english-g3a-sentences.json';
 const audioIndex = '../../apps/english/assets/audio/audio_index.json';
 
 List<Map<String, dynamic>> load() {
-  final files = Directory(dir)
-      .listSync()
-      .whereType<File>()
-      .where((f) => RegExp(r'unit\d+_[^/]*\.json$').hasMatch(f.path))
-      .toList()
-    ..sort((a, b) => a.path.compareTo(b.path));
+  final files =
+      Directory(dir)
+          .listSync()
+          .whereType<File>()
+          .where((f) => RegExp(r'unit\d+_[^/]*\.json$').hasMatch(f.path))
+          .toList()
+        ..sort((a, b) => a.path.compareTo(b.path));
   final out = <Map<String, dynamic>>[];
   for (final f in files) {
     final d = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
     for (final q in (d['questions'] as List).cast<Map<String, dynamic>>()) {
-      final m =
-          RegExp(r'^english\.g(\d+)\.v(\d)\.').firstMatch(q['id'] as String)!;
+      final m = RegExp(r'^english\.g(\d+)\.v(\d)\.')
+          .firstMatch(q['id'] as String)!;
       out.add(<String, dynamic>{
         'subject': 'english',
         'stage': 'primary',
@@ -47,8 +50,7 @@ List<Map<String, dynamic>> load() {
 Iterable<Map<String, dynamic>> byKind(
   List<Map<String, dynamic>> all,
   String kind,
-) =>
-    all.where((q) => (q['answer'] as Map)['kind'] == kind);
+) => all.where((q) => (q['answer'] as Map)['kind'] == kind);
 
 void main() {
   final all = load();
@@ -83,8 +85,9 @@ void main() {
 
   test('第 3 节 #2：选择类选项互不相同，答案下标在范围内', () {
     for (final q in byKind(all, 'choice')) {
-      final texts =
-          (q['options'] as List).map((o) => (o as Map)['text']).toList();
+      final texts = (q['options'] as List)
+          .map((o) => (o as Map)['text'])
+          .toList();
       expect(texts.toSet().length, texts.length, reason: q['id'] as String);
       final i = (q['answer'] as Map)['index'] as int;
       expect(i >= 0 && i < texts.length, isTrue, reason: q['id'] as String);
@@ -154,6 +157,47 @@ void main() {
         expect(k.contains('.$unit.'), isTrue, reason: id);
       }
     }
+  });
+
+  test('第 3 节 #1：纯英文正确选项的单词均在词表或句型内（课文人名、冠词除外）', () {
+    const allowed = <String>{
+      'amy', 'mike', 'sam', 'lily', 'tom', 'white', 'an', 'the', //
+    };
+    final vocab = jsonDecode(File(vocabFile).readAsStringSync()) as Map;
+    final sent = jsonDecode(File(sentFile).readAsStringSync()) as Map;
+    final w = RegExp(r"[a-z']+");
+    final known = <String>{...allowed};
+    for (final u in (vocab['units'] as Map).values) {
+      for (final e in u as List) {
+        known.addAll(
+          w
+              .allMatches(((e as Map)['en'] as String).toLowerCase())
+              .map((m) => m[0]!),
+        );
+      }
+    }
+    for (final u in (sent['units'] as Map).values) {
+      for (final s in u as List) {
+        known.addAll(
+          w.allMatches((s as String).toLowerCase()).map((m) => m[0]!),
+        );
+      }
+    }
+    var checked = 0;
+    for (final q in byKind(all, 'choice')) {
+      final i = (q['answer'] as Map)['index'] as int;
+      final t = ((q['options'] as List)[i] as Map)['text'] as String;
+      if (!RegExp(r"^[A-Za-z' ,.!?]+$").hasMatch(t)) continue;
+      checked++;
+      for (final m in w.allMatches(t.toLowerCase())) {
+        expect(
+          known.contains(m[0]),
+          isTrue,
+          reason: '${q['id']}: $t -> ${m[0]}',
+        );
+      }
+    }
+    expect(checked, greaterThan(100));
   });
 
   test('第 3 节 #6：level 在 1–3，知识点前缀为 english', () {

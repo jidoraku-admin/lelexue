@@ -59,5 +59,20 @@ class EffectiveDoneTest(unittest.TestCase):
             claimable.pr_merged = orig
 
 
+
+
+class MutualWaitTest(unittest.TestCase):
+    """被审行「进行中…待 <审核行> 定稿」时，对该审核行视为已交付（互等解锁）。"""
+
+    def test_done_for(self):
+        from review_dispatch import done_for
+        x = {"status": "进行中（PR #2244；设计稿，待 PH-RV-66 定稿）"}
+        self.assertTrue(done_for(x, "PH-RV-66"))
+        self.assertFalse(done_for(x, "PH-RV-6"))
+        self.assertFalse(done_for(x, "PH-RV-67"))
+        self.assertFalse(done_for({"status": "进行中（待 PH-RV-66 定稿；已退回）"}, "PH-RV-66"))
+        self.assertFalse(done_for({"status": "未开始（待 PH-RV-66）"}, "PH-RV-66"))
+
+
 if __name__ == "__main__":
     unittest.main()

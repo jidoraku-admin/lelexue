@@ -1,6 +1,6 @@
 # 物理第二章新玩法设计（PH-2D，物理-188）
 
-> 状态：设计稿，提交审核泳道（PH-RV-66）含定稿；定稿前不开发 PH-202、PH-204（硬性规则 1）。
+> 状态：已定稿（PH-RV-66，审核对象 PR #2244 head b0f6f27，main 3caf1579；定稿日 2026-12-11）。PH-202、PH-204 可按本文开工。
 > 依据：WBS PH-2D、PH-202、PH-204；决定 0025 第 4 点（玩法分类）、0075（后续行排期）、0043（视觉健康）；`docs/product/physics.md` 第 2.2、2.4、6.4、6.4.1 节；`docs/product/physics-ch1-boss-params.md`；第一章实现 `apps/physics/lib/ch01_observation*.dart`、`ch01_boss_logic.dart`。
 > 本文件只把第一章已验收的口径套用到第二章，不改学习路径与游戏机制，不新增框架需求（不需向 #23 提需求）。
 
