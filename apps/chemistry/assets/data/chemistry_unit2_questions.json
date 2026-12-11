@@ -1,0 +1,92 @@
+{
+  "unit": "chemistry.g9.v1.u02",
+  "source": "原创题干与解释；E2 过氧化氢制氧（C2-02，由 Dart 常量迁移，题面不变）；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "safetyTip": "安全提示：注意滴加速度，防止冲出。",
+  "sets": [
+    {
+      "set": "U2-E2",
+      "questions": [
+        {
+          "id": "e2-q1",
+          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "level": 1,
+          "prompt": "条件：向盛有少量二氧化锰的试管中滴加过氧化氢溶液。预测会看到什么现象？",
+          "options": [
+            "迅速产生大量气泡",
+            "没有任何变化",
+            "溶液立即变成蓝色"
+          ],
+          "answerIndex": 0,
+          "explanation": "真实结果：迅速产生气泡。二氧化锰能加快过氧化氢分解，放出氧气。"
+        },
+        {
+          "id": "e2-q2",
+          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "level": 1,
+          "prompt": "条件：常温下，试管中只有过氧化氢溶液，不加二氧化锰。预测现象是？",
+          "options": [
+            "迅速产生大量气泡",
+            "只有很少的气泡，带火星的木条不能复燃",
+            "溶液剧烈沸腾"
+          ],
+          "answerIndex": 1,
+          "explanation": "真实结果：常温下过氧化氢分解很慢，产生的氧气很少，带火星的木条难以复燃。"
+        },
+        {
+          "id": "e2-q3",
+          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "level": 1,
+          "prompt": "过氧化氢溶液制氧时，二氧化锰的作用是什么？",
+          "options": [
+            "提供氧气",
+            "改变反应速率",
+            "与过氧化氢反应生成氧气",
+            "不影响反应"
+          ],
+          "answerIndex": 1,
+          "explanation": "二氧化锰是催化剂，只改变（这里是加快）反应速率，本身不提供氧气。"
+        },
+        {
+          "id": "e2-q4",
+          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "level": 1,
+          "prompt": "预测：反应结束后，把二氧化锰过滤、洗涤、干燥再称量，它的质量和化学性质会怎样？",
+          "options": [
+            "质量减少，性质改变",
+            "质量和化学性质都不变",
+            "质量增加，性质不变"
+          ],
+          "answerIndex": 1,
+          "explanation": "真实结果：催化剂在反应前后质量和化学性质都不变，可以再次使用。"
+        },
+        {
+          "id": "e2-q5",
+          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "level": 1,
+          "prompt": "条件：向盛有过氧化氢溶液的试管中加入少量二氧化锰，把带火星的木条放在试管口。预测现象是？",
+          "options": [
+            "带火星的木条复燃",
+            "带火星的木条熄灭",
+            "木条没有变化"
+          ],
+          "answerIndex": 0,
+          "explanation": "真实结果：产生的氧气能使带火星的木条复燃。"
+        },
+        {
+          "id": "e2-q6",
+          "knowledgePointId": "chemistry.g9.v1.u02.k002",
+          "level": 1,
+          "prompt": "用过氧化氢溶液制氧时，若想控制产生氧气的快慢，最合适的做法是？",
+          "options": [
+            "控制滴加过氧化氢溶液的速度",
+            "加入尽可能多的二氧化锰",
+            "把试管加热到沸腾"
+          ],
+          "answerIndex": 0,
+          "explanation": "通过控制滴加过氧化氢溶液的速度，可以控制反应速率；这也是 E2 安全提示「注意滴加速度」的原因。"
+        }
+      ]
+    }
+  ]
+}

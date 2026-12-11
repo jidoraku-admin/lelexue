@@ -4,6 +4,10 @@ import 'package:lelexue_chemistry/chemistry.dart';
 import 'package:lelexue_chemistry/content/chemistry_content.dart';
 import 'package:shared/core/core.dart';
 
+import 'unit1_fixture.dart';
+
+final e2Questions = loadE2Fixture();
+
 Widget _app() => MaterialApp(
   home: Builder(
     builder: (_) => buildSubjectEntry(
@@ -13,6 +17,18 @@ Widget _app() => MaterialApp(
     ),
   ),
 );
+
+/// 等待数据文件读取完成（真实异步），直到不再显示加载转圈。
+Future<void> _waitLoaded(WidgetTester tester) async {
+  for (var i = 0; i < 50; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    if (find.byType(CircularProgressIndicator).evaluate().isEmpty) break;
+  }
+  await tester.pumpAndSettle();
+}
 
 void main() {
   testWidgets('入口中 E2 位于 E1 与 E3 之间', (tester) async {
@@ -26,9 +42,14 @@ void main() {
 
   testWidgets('E2 从入口进入并完成一次作答，每一步都显示安全提示', (tester) async {
     await tester.pumpWidget(_app());
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
     await tester.pump();
     await tester.tap(find.text('E2 过氧化氢制氧'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    // 题目来自数据文件，异步读取需真实时间（加载转圈不会让 pumpAndSettle 结束）。
+    await _waitLoaded(tester);
 
     for (final q in e2Questions) {
       expect(find.text(q.prompt), findsOneWidget);
@@ -49,9 +70,14 @@ void main() {
 
   testWidgets('E2 二氧化锰作用题选错：判为错误并显示正确答案', (tester) async {
     await tester.pumpWidget(_app());
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
     await tester.pump();
     await tester.tap(find.text('E2 过氧化氢制氧'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    // 题目来自数据文件，异步读取需真实时间（加载转圈不会让 pumpAndSettle 结束）。
+    await _waitLoaded(tester);
 
     // 前两题答对，跳到第 3 题（样例题 1）。
     for (final q in e2Questions.take(2)) {

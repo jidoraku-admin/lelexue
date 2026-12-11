@@ -14,6 +14,7 @@ const _unit2Kps = [
 ];
 
 final _unit1 = loadUnit1Fixture();
+final e2Questions = loadE2Fixture();
 
 void main() {
   test('第二单元 2★ 题目结构合法', () {
