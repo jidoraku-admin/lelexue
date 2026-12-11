@@ -1,0 +1,71 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/ch04_straight_light_observation.dart';
+import 'package:lelexue_physics/ch04_straight_light_observation_page.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  final scenarios = parseLightScenarios(
+    File('assets/data/ch04-straight-light-observation.json').readAsStringSync(),
+  );
+
+  test('5 道小题，孔位合法，出现与不出现都有', () {
+    expect(scenarios.length, 5);
+    for (final s in scenarios) {
+      expect(s.holes.length, 3);
+      expect(s.holes.every((h) => h >= 0 && h < holeLevels), isTrue);
+    }
+    expect(scenarios.any((s) => s.spotAppears), isTrue);
+    expect(scenarios.any((s) => !s.spotAppears), isTrue);
+  });
+
+  test('结果由孔位推出，调节中间挡板可改变结果', () {
+    expect(scenarios[0].spotAppears, isTrue);
+    expect(scenarios[1].spotAppears, isFalse);
+    expect(scenarios[1].spotAppearsWithMiddleAt(2), isTrue);
+    expect(scenarios[0].spotAppearsWithMiddleAt(0), isFalse);
+    expect(() => scenarios[0].spotAppearsWithMiddleAt(5), throwsRangeError);
+  });
+
+  test('判定、对照条件与结论', () {
+    expect(
+      isSpotPredictionCorrect(SpotPrediction.appears, scenarios[0]),
+      isTrue,
+    );
+    expect(
+      isSpotPredictionCorrect(SpotPrediction.appears, scenarios[1]),
+      isFalse,
+    );
+    expect(canCompare({1}), isFalse);
+    expect(canCompare({1, 2}), isTrue);
+    expect(
+      lightConclusion(SpotPrediction.appears, scenarios[1]),
+      contains('想一想'),
+    );
+  });
+
+  testWidgets('先预测、调节 2 档后才能对照', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Ch04StraightLightObservationPage(scenario: scenarios[1]),
+      ),
+    );
+    expect(find.byKey(const Key('light-level-0')), findsNothing);
+    await tester.tap(find.byKey(const Key('light-predict-none')));
+    await tester.pump();
+    var btn = tester.widget<ElevatedButton>(
+      find.byKey(const Key('light-compare')),
+    );
+    expect(btn.onPressed, isNull);
+    await tester.tap(find.byKey(const Key('light-level-2')));
+    await tester.pump();
+    btn = tester.widget<ElevatedButton>(find.byKey(const Key('light-compare')));
+    expect(btn.onPressed, isNull);
+    await tester.tap(find.byKey(const Key('light-level-3')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('light-compare')));
+    await tester.pump();
+    expect(find.textContaining('预测正确'), findsOneWidget);
+  });
+}
