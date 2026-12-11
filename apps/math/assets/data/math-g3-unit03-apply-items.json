@@ -3,7 +3,7 @@
   "format": "question-model v1（MA-34；2★ 应用题，规则见 docs/product/math-2star-3star-draft.md）",
   "subject": "math",
   "unit": "第 3 单元 毫米、分米和千米（人教版三年级上册，含质量内容）",
-  "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；10 个知识点各 6 题共 60 题；status=draft，发布需真人题库审核（0016）；MA-34 第 2 批（第 3 单元）"
+  "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；10 个知识点各 6 题共 60 题；status=draft，发布需真人题库审核（0016）；MA-34 第 2 批（第 3 单元），第 1 单元与第 4–7 单元后续批次导入"
  },
  "items": [
   {
@@ -20,7 +20,7 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一枚硬币厚约 2 毫米，5 枚硬币叠在一起厚多少毫米？"
+    "text": "一枚硬币厚约 2 毫米，5 枚同样的硬币叠起来厚约多少毫米？"
    },
    "options": [
     {
@@ -38,7 +38,7 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：1 厘米 = 10 毫米，厘米换毫米要乘 10。"
+    "hint": "视视：1 厘米 = 10 毫米，先想清楚要把哪个单位换成哪个单位。"
    },
    "explanation": {
     "text": "2 × 5 = 10（毫米）。"
@@ -65,17 +65,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "小红的橡皮长 4 厘米，合多少毫米？"
+    "text": "一支铅笔长 15 厘米，合多少毫米？"
    },
    "options": [
     {
-     "text": "4 毫米"
+     "text": "15 毫米"
     },
     {
-     "text": "40 毫米"
+     "text": "150 毫米"
     },
     {
-     "text": "400 毫米"
+     "text": "105 毫米"
     }
    ],
    "answer": {
@@ -83,10 +83,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：1 厘米 = 10 毫米，厘米换毫米要乘 10。"
+    "hint": "视视：1 厘米 = 10 毫米，先想清楚要把哪个单位换成哪个单位。"
    },
    "explanation": {
-    "text": "1 厘米 = 10 毫米，4 × 10 = 40（毫米）。"
+    "text": "1 厘米 = 10 毫米，15 × 10 = 150（毫米）。"
    },
    "source": {
     "origin": "original",
@@ -110,17 +110,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一支铅笔长 15 厘米，一支水彩笔长 150 毫米。哪个说法对？"
+    "text": "一本数学书厚 8 毫米，3 本同样的书叠起来厚多少毫米？"
    },
    "options": [
     {
-     "text": "铅笔更长"
+     "text": "11 毫米"
     },
     {
-     "text": "水彩笔更长"
+     "text": "5 毫米"
     },
     {
-     "text": "一样长"
+     "text": "24 毫米"
     }
    ],
    "answer": {
@@ -128,10 +128,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：1 厘米 = 10 毫米，厘米换毫米要乘 10。"
+    "hint": "视视：1 厘米 = 10 毫米，先想清楚要把哪个单位换成哪个单位。"
    },
    "explanation": {
-    "text": "15 厘米 = 150 毫米，一样长。"
+    "text": "8 × 3 = 24（毫米）。"
    },
    "source": {
     "origin": "original",
@@ -155,17 +155,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一张卡片厚 1 毫米，30 张叠起来厚几厘米？"
+    "text": "一张卡片宽 6 厘米，要加宽到 7 厘米，还要加宽多少毫米？"
    },
    "options": [
     {
-     "text": "3 厘米"
+     "text": "10 毫米"
     },
     {
-     "text": "30 厘米"
+     "text": "1 毫米"
     },
     {
-     "text": "300 厘米"
+     "text": "100 毫米"
     }
    ],
    "answer": {
@@ -173,10 +173,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：1 厘米 = 10 毫米，厘米换毫米要乘 10。"
+    "hint": "视视：1 厘米 = 10 毫米，先想清楚要把哪个单位换成哪个单位。"
    },
    "explanation": {
-    "text": "30 × 1 = 30 毫米，10 毫米 = 1 厘米，所以是 3 厘米。"
+    "text": "7 − 6 = 1（厘米），1 厘米 = 10 毫米。"
    },
    "source": {
     "origin": "original",
@@ -200,17 +200,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "小明用直尺量一颗纽扣，直径是 1 厘米 2 毫米，合多少毫米？"
+    "text": "用直尺量一粒纽扣，从 0 刻度量到 2 厘米后再多 5 小格，纽扣直径是多少毫米？"
    },
    "options": [
     {
-     "text": "3 毫米"
+     "text": "7 毫米"
     },
     {
-     "text": "12 毫米"
+     "text": "25 毫米"
     },
     {
-     "text": "102 毫米"
+     "text": "250 毫米"
     }
    ],
    "answer": {
@@ -218,10 +218,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：1 厘米 = 10 毫米，厘米换毫米要乘 10。"
+    "hint": "视视：1 厘米 = 10 毫米，先想清楚要把哪个单位换成哪个单位。"
    },
    "explanation": {
-    "text": "1 厘米 = 10 毫米，10 + 2 = 12（毫米）。"
+    "text": "2 厘米 = 20 毫米，再加 5 小格 5 毫米，一共 25 毫米。"
    },
    "source": {
     "origin": "original",
@@ -245,17 +245,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一只蚂蚁爬了 60 毫米，合几厘米？"
+    "text": "一块橡皮长 4 厘米，用“毫米”作单位，它长多少毫米？"
    },
    "options": [
     {
-     "text": "600 厘米"
+     "text": "4 毫米"
     },
     {
-     "text": "60 厘米"
+     "text": "400 毫米"
     },
     {
-     "text": "6 厘米"
+     "text": "40 毫米"
     }
    ],
    "answer": {
@@ -263,10 +263,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：1 厘米 = 10 毫米，厘米换毫米要乘 10。"
+    "hint": "视视：1 厘米 = 10 毫米，先想清楚要把哪个单位换成哪个单位。"
    },
    "explanation": {
-    "text": "10 毫米 = 1 厘米，60 ÷ 10 = 6（厘米）。"
+    "text": "4 × 10 = 40（毫米）。"
    },
    "source": {
     "origin": "original",
@@ -290,7 +290,7 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一根彩带长 3 分米，合多少厘米？"
+    "text": "一根绳子长 3 分米，合多少厘米？"
    },
    "options": [
     {
@@ -308,7 +308,7 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：1 分米 = 10 厘米，分米和厘米之间差 10 倍。"
+    "hint": "视视：1 分米 = 10 厘米，1 米 = 10 分米，先统一单位再算。"
    },
    "explanation": {
     "text": "1 分米 = 10 厘米，3 × 10 = 30（厘米）。"
@@ -335,7 +335,7 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "小华的文具盒长 2 分米，宽 1 分米。长比宽多多少厘米？"
+    "text": "铅笔盒长 2 分米，宽 1 分米，长比宽多多少厘米？"
    },
    "options": [
     {
@@ -353,10 +353,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：1 分米 = 10 厘米，分米和厘米之间差 10 倍。"
+    "hint": "视视：1 分米 = 10 厘米，1 米 = 10 分米，先统一单位再算。"
    },
    "explanation": {
-    "text": "2 分米 = 20 厘米，1 分米 = 10 厘米，20 − 10 = 10（厘米）。"
+    "text": "2 − 1 = 1（分米），1 分米 = 10 厘米。"
    },
    "source": {
     "origin": "original",
@@ -380,17 +380,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "60 厘米合几分米？"
+    "text": "一条彩带长 5 分米，剪去 2 分米，还剩多少厘米？"
    },
    "options": [
     {
-     "text": "60 分米"
+     "text": "3 厘米"
     },
     {
-     "text": "600 分米"
+     "text": "70 厘米"
     },
     {
-     "text": "6 分米"
+     "text": "30 厘米"
     }
    ],
    "answer": {
@@ -398,10 +398,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：1 分米 = 10 厘米，分米和厘米之间差 10 倍。"
+    "hint": "视视：1 分米 = 10 厘米，1 米 = 10 分米，先统一单位再算。"
    },
    "explanation": {
-    "text": "10 厘米 = 1 分米，60 ÷ 10 = 6（分米）。"
+    "text": "5 − 2 = 3（分米），3 分米 = 30 厘米。"
    },
    "source": {
     "origin": "original",
@@ -425,17 +425,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一根绳子长 5 分米，剪下 20 厘米后还剩多少厘米？"
+    "text": "教室门宽 1 米，合多少分米？"
    },
    "options": [
     {
-     "text": "30 厘米"
+     "text": "10 分米"
     },
     {
-     "text": "3 厘米"
+     "text": "1 分米"
     },
     {
-     "text": "25 厘米"
+     "text": "100 分米"
     }
    ],
    "answer": {
@@ -443,10 +443,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：1 分米 = 10 厘米，分米和厘米之间差 10 倍。"
+    "hint": "视视：1 分米 = 10 厘米，1 米 = 10 分米，先统一单位再算。"
    },
    "explanation": {
-    "text": "5 分米 = 50 厘米，50 − 20 = 30（厘米）。"
+    "text": "1 米 = 10 分米。"
    },
    "source": {
     "origin": "original",
@@ -470,17 +470,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一块布长 4 分米，每 1 分米做一个小袋，能做几个？"
+    "text": "一根丝带长 2 米，剪成每段 1 分米的小段，能剪多少段？"
    },
    "options": [
     {
-     "text": "40 个"
+     "text": "2 段"
     },
     {
-     "text": "4 个"
+     "text": "20 段"
     },
     {
-     "text": "1 个"
+     "text": "200 段"
     }
    ],
    "answer": {
@@ -488,10 +488,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：1 分米 = 10 厘米，分米和厘米之间差 10 倍。"
+    "hint": "视视：1 分米 = 10 厘米，1 米 = 10 分米，先统一单位再算。"
    },
    "explanation": {
-    "text": "4 ÷ 1 = 4（个）。"
+    "text": "2 米 = 20 分米，20 ÷ 1 = 20（段）。"
    },
    "source": {
     "origin": "original",
@@ -515,17 +515,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "桌子宽 7 分米，合多少厘米？"
+    "text": "小亮身高 13 分米，比 1 米高多少分米？"
    },
    "options": [
     {
-     "text": "7 厘米"
+     "text": "23 分米"
     },
     {
-     "text": "27 厘米"
+     "text": "10 分米"
     },
     {
-     "text": "70 厘米"
+     "text": "3 分米"
     }
    ],
    "answer": {
@@ -533,10 +533,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：1 分米 = 10 厘米，分米和厘米之间差 10 倍。"
+    "hint": "视视：1 分米 = 10 厘米，1 米 = 10 分米，先统一单位再算。"
    },
    "explanation": {
-    "text": "7 分米 = 70 厘米。"
+    "text": "1 米 = 10 分米，13 − 10 = 3（分米）。"
    },
    "source": {
     "origin": "original",
@@ -560,17 +560,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一根木条长 500 毫米，合几分米？"
+    "text": "一块木板长 3 米 5 分米，一共是多少分米？"
    },
    "options": [
     {
-     "text": "5 分米"
+     "text": "35 分米"
     },
     {
-     "text": "50 分米"
+     "text": "8 分米"
     },
     {
-     "text": "500 分米"
+     "text": "305 分米"
     }
    ],
    "answer": {
@@ -578,10 +578,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：100 毫米 = 1 分米，先看有几个 100 毫米。"
+    "hint": "视视：先换成同一个单位，再加、减或比较。"
    },
    "explanation": {
-    "text": "100 毫米 = 1 分米，500 ÷ 100 = 5（分米）。"
+    "text": "3 米 = 30 分米，30 + 5 = 35（分米）。"
    },
    "source": {
     "origin": "original",
@@ -605,17 +605,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一张纸宽 300 毫米，合几厘米？"
+    "text": "一支笔长 14 厘米 5 毫米，合多少毫米？"
    },
    "options": [
     {
-     "text": "3 厘米"
+     "text": "19 毫米"
     },
     {
-     "text": "30 厘米"
+     "text": "145 毫米"
     },
     {
-     "text": "300 厘米"
+     "text": "1450 毫米"
     }
    ],
    "answer": {
@@ -623,10 +623,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：100 毫米 = 1 分米，先看有几个 100 毫米。"
+    "hint": "视视：先换成同一个单位，再加、减或比较。"
    },
    "explanation": {
-    "text": "10 毫米 = 1 厘米，300 ÷ 10 = 30（厘米）。"
+    "text": "14 厘米 = 140 毫米，140 + 5 = 145（毫米）。"
    },
    "source": {
     "origin": "original",
@@ -650,17 +650,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一条丝带长 9 分米，合多少毫米？"
+    "text": "一块布长 5 米，剪下 200 厘米，还剩多少米？"
    },
    "options": [
     {
-     "text": "90 毫米"
+     "text": "300 米"
     },
     {
-     "text": "9 毫米"
+     "text": "4 米"
     },
     {
-     "text": "900 毫米"
+     "text": "3 米"
     }
    ],
    "answer": {
@@ -668,10 +668,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：100 毫米 = 1 分米，先看有几个 100 毫米。"
+    "hint": "视视：先换成同一个单位，再加、减或比较。"
    },
    "explanation": {
-    "text": "1 分米 = 100 毫米，9 × 100 = 900（毫米）。"
+    "text": "200 厘米 = 2 米，5 − 2 = 3（米）。"
    },
    "source": {
     "origin": "original",
@@ -695,17 +695,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "小明身高 1 米 3 分米，合多少毫米？"
+    "text": "小明跳远 2 米 4 分米，小华跳了 250 厘米，谁跳得远？"
    },
    "options": [
     {
-     "text": "1300 毫米"
+     "text": "小华"
     },
     {
-     "text": "130 毫米"
+     "text": "小明"
     },
     {
-     "text": "13000 毫米"
+     "text": "一样远"
     }
    ],
    "answer": {
@@ -713,10 +713,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：100 毫米 = 1 分米，先看有几个 100 毫米。"
+    "hint": "视视：先换成同一个单位，再加、减或比较。"
    },
    "explanation": {
-    "text": "1 米 = 1000 毫米，3 分米 = 300 毫米，共 1300 毫米。"
+    "text": "2 米 4 分米 = 240 厘米，250 厘米 > 240 厘米，小华跳得远。"
    },
    "source": {
     "origin": "original",
@@ -740,17 +740,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一根铁丝长 800 毫米，剪成 2 段一样长，每段长几分米？"
+    "text": "一本书厚 2 厘米 8 毫米，合多少毫米？"
    },
    "options": [
     {
-     "text": "8 分米"
+     "text": "208 毫米"
     },
     {
-     "text": "4 分米"
+     "text": "28 毫米"
     },
     {
-     "text": "40 分米"
+     "text": "10 毫米"
     }
    ],
    "answer": {
@@ -758,10 +758,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：100 毫米 = 1 分米，先看有几个 100 毫米。"
+    "hint": "视视：先换成同一个单位，再加、减或比较。"
    },
    "explanation": {
-    "text": "800 ÷ 2 = 400 毫米，400 毫米 = 4 分米。"
+    "text": "2 厘米 = 20 毫米，20 + 8 = 28（毫米）。"
    },
    "source": {
     "origin": "original",
@@ -785,17 +785,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "2 分米和 150 毫米相比，哪个更长？"
+    "text": "一根竹竿长 4 米，截去 15 分米，还剩多少分米？"
    },
    "options": [
     {
-     "text": "150 毫米"
+     "text": "11 分米"
     },
     {
-     "text": "一样长"
+     "text": "35 分米"
     },
     {
-     "text": "2 分米"
+     "text": "25 分米"
     }
    ],
    "answer": {
@@ -803,10 +803,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：100 毫米 = 1 分米，先看有几个 100 毫米。"
+    "hint": "视视：先换成同一个单位，再加、减或比较。"
    },
    "explanation": {
-    "text": "2 分米 = 200 毫米，200 毫米 > 150 毫米。"
+    "text": "4 米 = 40 分米，40 − 15 = 25（分米）。"
    },
    "source": {
     "origin": "original",
@@ -830,7 +830,7 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "测量操场跑道一圈的长度，用什么单位最合适？"
+    "text": "测量学校操场跑道一圈有多长，用哪个单位合适？"
    },
    "options": [
     {
@@ -840,7 +840,7 @@
      "text": "毫米"
     },
     {
-     "text": "千米"
+     "text": "厘米"
     }
    ],
    "answer": {
@@ -848,10 +848,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：先想想这个东西有多长（多重），再选合适的单位。"
+    "hint": "视视：先想想这个东西大概有多长，再选单位。"
    },
    "explanation": {
-    "text": "一圈约 400 米，用米合适。"
+    "text": "跑道一圈有几百米，用“米”最合适。"
    },
    "source": {
     "origin": "original",
@@ -875,7 +875,7 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "要测一粒米的长度，用什么单位最合适？"
+    "text": "量一粒米的长度，用哪个单位合适？"
    },
    "options": [
     {
@@ -885,7 +885,7 @@
      "text": "毫米"
     },
     {
-     "text": "分米"
+     "text": "千米"
     }
    ],
    "answer": {
@@ -893,10 +893,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：先想想这个东西有多长（多重），再选合适的单位。"
+    "hint": "视视：先想想这个东西大概有多长，再选单位。"
    },
    "explanation": {
-    "text": "一粒米很小，用毫米合适。"
+    "text": "一粒米很小，只有几毫米，用“毫米”最合适。"
    },
    "source": {
     "origin": "original",
@@ -920,17 +920,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "从学校走路到公园要 20 分钟，路程大约是 1（ ），括号里填什么？"
+    "text": "小丽的课桌高约 7（　），括号里填什么单位？"
    },
    "options": [
     {
      "text": "毫米"
     },
     {
-     "text": "分米"
+     "text": "千米"
     },
     {
-     "text": "千米"
+     "text": "分米"
     }
    ],
    "answer": {
@@ -938,10 +938,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：先想想这个东西有多长（多重），再选合适的单位。"
+    "hint": "视视：先想想这个东西大概有多长，再选单位。"
    },
    "explanation": {
-    "text": "走 20 分钟约 1 千米。"
+    "text": "课桌高约 70 厘米，也就是 7 分米。"
    },
    "source": {
     "origin": "original",
@@ -965,17 +965,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一头大象体重约 5（ ），括号里填什么？"
+    "text": "从学校到公园，坐车约 2（　），括号里填什么单位？"
    },
    "options": [
     {
-     "text": "吨"
+     "text": "千米"
     },
     {
-     "text": "克"
+     "text": "米"
     },
     {
-     "text": "千克"
+     "text": "毫米"
     }
    ],
    "answer": {
@@ -983,10 +983,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：先想想这个东西有多长（多重），再选合适的单位。"
+    "hint": "视视：先想想这个东西大概有多长，再选单位。"
    },
    "explanation": {
-    "text": "大象很重，约 5 吨。"
+    "text": "距离较远，用“千米”最合适。"
    },
    "source": {
     "origin": "original",
@@ -1010,17 +1010,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一个苹果重约 200（ ），括号里填什么？"
+    "text": "一张银行卡厚约 1（　），括号里填什么单位？"
    },
    "options": [
     {
-     "text": "千克"
+     "text": "分米"
     },
     {
-     "text": "克"
+     "text": "毫米"
     },
     {
-     "text": "吨"
+     "text": "米"
     }
    ],
    "answer": {
@@ -1028,10 +1028,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：先想想这个东西有多长（多重），再选合适的单位。"
+    "hint": "视视：先想想这个东西大概有多长，再选单位。"
    },
    "explanation": {
-    "text": "一个苹果约 200 克。"
+    "text": "银行卡很薄，约 1 毫米。"
    },
    "source": {
     "origin": "original",
@@ -1055,14 +1055,14 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "数学书厚约 7（ ），括号里填什么？"
+    "text": "一只蚂蚁长约 5（　），括号里填什么单位？"
    },
    "options": [
     {
-     "text": "千米"
+     "text": "分米"
     },
     {
-     "text": "分米"
+     "text": "千米"
     },
     {
      "text": "毫米"
@@ -1073,10 +1073,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：先想想这个东西有多长（多重），再选合适的单位。"
+    "hint": "视视：先想想这个东西大概有多长，再选单位。"
    },
    "explanation": {
-    "text": "数学书不太厚，约 7 毫米。"
+    "text": "蚂蚁很小，长约 5 毫米。"
    },
    "source": {
     "origin": "original",
@@ -1100,17 +1100,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "小明说「3 米比 30 分米长」，对吗？"
+    "text": "三根铁丝分别长 40 厘米、5 分米、480 毫米，哪一根最长？"
    },
    "options": [
     {
-     "text": "不对，一样长"
+     "text": "5 分米"
     },
     {
-     "text": "对"
+     "text": "40 厘米"
     },
     {
-     "text": "不对，3 米更短"
+     "text": "480 毫米"
     }
    ],
    "answer": {
@@ -1118,10 +1118,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：单位不同不能直接比，先换成同一个单位。"
+    "hint": "视视：把它们都换成同一个单位，再比大小。"
    },
    "explanation": {
-    "text": "3 米 = 30 分米，一样长。"
+    "text": "统一成厘米：40 厘米、50 厘米、48 厘米，5 分米最长。"
    },
    "source": {
     "origin": "original",
@@ -1145,17 +1145,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "比一比：2 千米 ○ 1500 米，○ 里填什么？"
+    "text": "小红的跳绳长 2 米，小明的长 25 分米，谁的跳绳更长？"
    },
    "options": [
     {
-     "text": "＜"
+     "text": "小红的"
     },
     {
-     "text": "＞"
+     "text": "小明的"
     },
     {
-     "text": "＝"
+     "text": "一样长"
     }
    ],
    "answer": {
@@ -1163,10 +1163,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：单位不同不能直接比，先换成同一个单位。"
+    "hint": "视视：把它们都换成同一个单位，再比大小。"
    },
    "explanation": {
-    "text": "2 千米 = 2000 米，2000 > 1500。"
+    "text": "2 米 = 20 分米，25 分米 > 20 分米，小明的更长。"
    },
    "source": {
     "origin": "original",
@@ -1190,17 +1190,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "比一比：5000 克 ○ 5 千克，○ 里填什么？"
+    "text": "下面三个长度，哪一个最短？"
    },
    "options": [
     {
-     "text": "＞"
+     "text": "3 分米"
     },
     {
-     "text": "＜"
+     "text": "290 毫米"
     },
     {
-     "text": "＝"
+     "text": "28 厘米"
     }
    ],
    "answer": {
@@ -1208,10 +1208,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：单位不同不能直接比，先换成同一个单位。"
+    "hint": "视视：把它们都换成同一个单位，再比大小。"
    },
    "explanation": {
-    "text": "5 千克 = 5000 克，一样重。"
+    "text": "统一成厘米：30 厘米、28 厘米、29 厘米，28 厘米最短。"
    },
    "source": {
     "origin": "original",
@@ -1235,17 +1235,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "比一比：70 厘米 ○ 8 分米，○ 里填什么？"
+    "text": "1 米的彩带比 90 厘米的彩带长多少厘米？"
    },
    "options": [
     {
-     "text": "＜"
+     "text": "10 厘米"
     },
     {
-     "text": "＞"
+     "text": "1 厘米"
     },
     {
-     "text": "＝"
+     "text": "90 厘米"
     }
    ],
    "answer": {
@@ -1253,10 +1253,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：单位不同不能直接比，先换成同一个单位。"
+    "hint": "视视：把它们都换成同一个单位，再比大小。"
    },
    "explanation": {
-    "text": "8 分米 = 80 厘米，70 < 80。"
+    "text": "1 米 = 100 厘米，100 − 90 = 10（厘米）。"
    },
    "source": {
     "origin": "original",
@@ -1280,14 +1280,14 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "小红的跳绳长 2 米，小明的跳绳长 150 厘米。谁的更长？"
+    "text": "爷爷的步子长 7 分米，奶奶的步子长 65 厘米，谁的步子更长？"
    },
    "options": [
     {
-     "text": "小明的"
+     "text": "奶奶"
     },
     {
-     "text": "小红的"
+     "text": "爷爷"
     },
     {
      "text": "一样长"
@@ -1298,10 +1298,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：单位不同不能直接比，先换成同一个单位。"
+    "hint": "视视：把它们都换成同一个单位，再比大小。"
    },
    "explanation": {
-    "text": "2 米 = 200 厘米，200 > 150。"
+    "text": "7 分米 = 70 厘米，70 厘米 > 65 厘米，爷爷的步子更长。"
    },
    "source": {
     "origin": "original",
@@ -1325,17 +1325,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "比一比：3 吨 ○ 3500 千克，○ 里填什么？"
+    "text": "三条彩带分别长 1 米、12 分米、110 厘米，哪一条最长？"
    },
    "options": [
     {
-     "text": "＞"
+     "text": "1 米"
     },
     {
-     "text": "＝"
+     "text": "110 厘米"
     },
     {
-     "text": "＜"
+     "text": "12 分米"
     }
    ],
    "answer": {
@@ -1343,10 +1343,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：单位不同不能直接比，先换成同一个单位。"
+    "hint": "视视：把它们都换成同一个单位，再比大小。"
    },
    "explanation": {
-    "text": "3 吨 = 3000 千克，3000 < 3500。"
+    "text": "统一成厘米：100 厘米、120 厘米、110 厘米，12 分米最长。"
    },
    "source": {
     "origin": "original",
@@ -1370,17 +1370,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "从家到学校有 3000 米，合几千米？"
+    "text": "小明家到学校 2 千米，合多少米？"
    },
    "options": [
     {
-     "text": "3 千米"
+     "text": "2000 米"
     },
     {
-     "text": "30 千米"
+     "text": "200 米"
     },
     {
-     "text": "300 千米"
+     "text": "20 米"
     }
    ],
    "answer": {
@@ -1388,10 +1388,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：1 千米 = 1000 米，米换千米要除以 1000。"
+    "hint": "视视：1 千米 = 1000 米，先看单位一样不一样。"
    },
    "explanation": {
-    "text": "1000 米 = 1 千米，3000 ÷ 1000 = 3（千米）。"
+    "text": "1 千米 = 1000 米，2 × 1000 = 2000（米）。"
    },
    "source": {
     "origin": "original",
@@ -1415,17 +1415,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一座桥长 2 千米，合多少米？"
+    "text": "一条公路长 3000 米，合多少千米？"
    },
    "options": [
     {
-     "text": "200 米"
+     "text": "30 千米"
     },
     {
-     "text": "2000 米"
+     "text": "3 千米"
     },
     {
-     "text": "20 米"
+     "text": "300 千米"
     }
    ],
    "answer": {
@@ -1433,10 +1433,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：1 千米 = 1000 米，米换千米要除以 1000。"
+    "hint": "视视：1 千米 = 1000 米，先看单位一样不一样。"
    },
    "explanation": {
-    "text": "2 × 1000 = 2000（米）。"
+    "text": "3000 ÷ 1000 = 3（千米）。"
    },
    "source": {
     "origin": "original",
@@ -1460,17 +1460,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "哪个距离最长？"
+    "text": "校园跑道一圈 400 米，跑 5 圈一共多少千米？"
    },
    "options": [
     {
-     "text": "1200 米"
+     "text": "20 千米"
     },
     {
-     "text": "900 米"
+     "text": "9 千米"
     },
     {
-     "text": "1 千米 500 米"
+     "text": "2 千米"
     }
    ],
    "answer": {
@@ -1478,10 +1478,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：1 千米 = 1000 米，米换千米要除以 1000。"
+    "hint": "视视：1 千米 = 1000 米，先看单位一样不一样。"
    },
    "explanation": {
-    "text": "1 千米 500 米 = 1500 米，最长。"
+    "text": "400 × 5 = 2000（米），2000 米 = 2 千米。"
    },
    "source": {
     "origin": "original",
@@ -1505,17 +1505,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "小明家离书店 1 千米，他已经走了 400 米，还要走多少米？"
+    "text": "高铁每分钟约行驶 5 千米，2 分钟约行驶多少千米？"
    },
    "options": [
     {
-     "text": "600 米"
+     "text": "10 千米"
     },
     {
-     "text": "400 米"
+     "text": "7 千米"
     },
     {
-     "text": "1400 米"
+     "text": "25 千米"
     }
    ],
    "answer": {
@@ -1523,10 +1523,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：1 千米 = 1000 米，米换千米要除以 1000。"
+    "hint": "视视：1 千米 = 1000 米，先看单位一样不一样。"
    },
    "explanation": {
-    "text": "1 千米 = 1000 米，1000 − 400 = 600（米）。"
+    "text": "5 × 2 = 10（千米）。"
    },
    "source": {
     "origin": "original",
@@ -1550,17 +1550,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "4500 米是几千米几百米？"
+    "text": "从甲地到乙地 5 千米，小红已经走了 3000 米，还要走多少米？"
    },
    "options": [
     {
-     "text": "45 千米"
+     "text": "2 米"
     },
     {
-     "text": "4 千米 500 米"
+     "text": "2000 米"
     },
     {
-     "text": "4 千米 50 米"
+     "text": "8000 米"
     }
    ],
    "answer": {
@@ -1568,10 +1568,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：1 千米 = 1000 米，米换千米要除以 1000。"
+    "hint": "视视：1 千米 = 1000 米，先看单位一样不一样。"
    },
    "explanation": {
-    "text": "4500 = 4000 + 500，是 4 千米 500 米。"
+    "text": "5 千米 = 5000 米，5000 − 3000 = 2000（米）。"
    },
    "source": {
     "origin": "original",
@@ -1595,17 +1595,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "飞机场跑道长 3 千米，合多少米？"
+    "text": "小刚走 100 米要 2 分钟，照这样走 1 千米要多少分钟？"
    },
    "options": [
     {
-     "text": "300 米"
+     "text": "10 分钟"
     },
     {
-     "text": "30 米"
+     "text": "200 分钟"
     },
     {
-     "text": "3000 米"
+     "text": "20 分钟"
     }
    ],
    "answer": {
@@ -1613,10 +1613,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：1 千米 = 1000 米，米换千米要除以 1000。"
+    "hint": "视视：1 千米 = 1000 米，先看单位一样不一样。"
    },
    "explanation": {
-    "text": "3 × 1000 = 3000（米）。"
+    "text": "1 千米 = 1000 米，1000 ÷ 100 = 10，10 × 2 = 20（分钟）。"
    },
    "source": {
     "origin": "original",
@@ -1640,17 +1640,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "小华每天跑步 500 米，4 天一共跑了几千米？"
+    "text": "小明从家走 800 米到书店，再走 1200 米到学校，一共走了多少千米？"
    },
    "options": [
     {
      "text": "2 千米"
     },
     {
-     "text": "20 千米"
+     "text": "1 千米"
     },
     {
-     "text": "200 千米"
+     "text": "2000 千米"
     }
    ],
    "answer": {
@@ -1658,10 +1658,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：先算一共多少米，再换成千米。"
+    "hint": "视视：先把千米和米统一，再算一共或还剩多少。"
    },
    "explanation": {
-    "text": "500 × 4 = 2000 米 = 2 千米。"
+    "text": "800 + 1200 = 2000（米），2000 米 = 2 千米。"
    },
    "source": {
     "origin": "original",
@@ -1685,17 +1685,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一列火车每小时行 80 千米，3 小时行多少千米？"
+    "text": "公共汽车先行 3 千米到第一站，再行 2500 米到第二站，一共行了多少米？"
    },
    "options": [
     {
-     "text": "83 千米"
+     "text": "550 米"
     },
     {
-     "text": "240 千米"
+     "text": "5500 米"
     },
     {
-     "text": "160 千米"
+     "text": "5 千米"
     }
    ],
    "answer": {
@@ -1703,10 +1703,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：先算一共多少米，再换成千米。"
+    "hint": "视视：先把千米和米统一，再算一共或还剩多少。"
    },
    "explanation": {
-    "text": "80 × 3 = 240（千米）。"
+    "text": "3 千米 = 3000 米，3000 + 2500 = 5500（米）。"
    },
    "source": {
     "origin": "original",
@@ -1730,14 +1730,14 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "小明家到学校 1 千米，他早上去、中午回、下午又去又回，一天走几千米？"
+    "text": "全程 10 千米的自行车赛，小华已经骑了 6000 米，还剩多少千米？"
    },
    "options": [
     {
-     "text": "2 千米"
+     "text": "6 千米"
     },
     {
-     "text": "1 千米"
+     "text": "16 千米"
     },
     {
      "text": "4 千米"
@@ -1748,10 +1748,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：先算一共多少米，再换成千米。"
+    "hint": "视视：先把千米和米统一，再算一共或还剩多少。"
    },
    "explanation": {
-    "text": "每次 1 千米，共 4 次，4 千米。"
+    "text": "6000 米 = 6 千米，10 − 6 = 4（千米）。"
    },
    "source": {
     "origin": "original",
@@ -1775,17 +1775,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一条路长 6 千米，已经修了 2500 米，还剩多少米？"
+    "text": "李叔叔每天骑车 3 千米，4 天一共骑多少千米？"
    },
    "options": [
     {
-     "text": "3500 米"
+     "text": "12 千米"
     },
     {
-     "text": "4000 米"
+     "text": "7 千米"
     },
     {
-     "text": "3000 米"
+     "text": "1200 米"
     }
    ],
    "answer": {
@@ -1793,10 +1793,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：先算一共多少米，再换成千米。"
+    "hint": "视视：先把千米和米统一，再算一共或还剩多少。"
    },
    "explanation": {
-    "text": "6 千米 = 6000 米，6000 − 2500 = 3500（米）。"
+    "text": "3 × 4 = 12（千米）。"
    },
    "source": {
     "origin": "original",
@@ -1820,17 +1820,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一圈跑道 400 米，跑 10 圈是多少千米？"
+    "text": "小丽家离公园 1 千米，她已经走了 650 米，还要走多少米？"
    },
    "options": [
     {
-     "text": "40 千米"
+     "text": "450 米"
     },
     {
-     "text": "4 千米"
+     "text": "350 米"
     },
     {
-     "text": "400 千米"
+     "text": "1650 米"
     }
    ],
    "answer": {
@@ -1838,10 +1838,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：先算一共多少米，再换成千米。"
+    "hint": "视视：先把千米和米统一，再算一共或还剩多少。"
    },
    "explanation": {
-    "text": "400 × 10 = 4000 米 = 4 千米。"
+    "text": "1 千米 = 1000 米，1000 − 650 = 350（米）。"
    },
    "source": {
     "origin": "original",
@@ -1865,17 +1865,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "自行车每分钟骑 200 米，骑 15 分钟，骑了几千米？"
+    "text": "一条路长 5 千米，已经修了 3 千米 500 米，还剩多少米？"
    },
    "options": [
     {
-     "text": "30 千米"
+     "text": "2500 米"
     },
     {
      "text": "2 千米"
     },
     {
-     "text": "3 千米"
+     "text": "1500 米"
     }
    ],
    "answer": {
@@ -1883,10 +1883,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：先算一共多少米，再换成千米。"
+    "hint": "视视：先把千米和米统一，再算一共或还剩多少。"
    },
    "explanation": {
-    "text": "200 × 15 = 3000 米 = 3 千米。"
+    "text": "5 千米 = 5000 米，3 千米 500 米 = 3500 米，5000 − 3500 = 1500（米）。"
    },
    "source": {
     "origin": "original",
@@ -1910,17 +1910,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一袋盐重 500 克，2 袋盐共重多少克？"
+    "text": "一袋盐重 500 克，2 袋盐合起来重多少千克？"
    },
    "options": [
     {
-     "text": "1000 克"
+     "text": "1 千克"
     },
     {
-     "text": "502 克"
+     "text": "10 千克"
     },
     {
-     "text": "250 克"
+     "text": "100 千克"
     }
    ],
    "answer": {
@@ -1928,10 +1928,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：1 千克 = 1000 克，轻的东西用克，重一些用千克。"
+    "hint": "视视：1 千克 = 1000 克，先统一单位再算。"
    },
    "explanation": {
-    "text": "500 × 2 = 1000（克），也是 1 千克。"
+    "text": "500 × 2 = 1000（克），1000 克 = 1 千克。"
    },
    "source": {
     "origin": "original",
@@ -1955,17 +1955,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "小明买了 2 千克苹果，合多少克？"
+    "text": "一个鸡蛋约重 50 克，20 个这样的鸡蛋约重多少千克？"
    },
    "options": [
     {
-     "text": "200 克"
+     "text": "10 千克"
     },
     {
-     "text": "2000 克"
+     "text": "1 千克"
     },
     {
-     "text": "20 克"
+     "text": "100 千克"
     }
    ],
    "answer": {
@@ -1973,10 +1973,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：1 千克 = 1000 克，轻的东西用克，重一些用千克。"
+    "hint": "视视：1 千克 = 1000 克，先统一单位再算。"
    },
    "explanation": {
-    "text": "2 × 1000 = 2000（克）。"
+    "text": "50 × 20 = 1000（克），1000 克 = 1 千克。"
    },
    "source": {
     "origin": "original",
@@ -2000,17 +2000,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "妈妈买了 1 千克土豆，用了 300 克，还剩多少克？"
+    "text": "一袋大米重 5 千克，吃了 2000 克，还剩多少千克？"
    },
    "options": [
     {
-     "text": "300 克"
+     "text": "3000 千克"
     },
     {
-     "text": "1300 克"
+     "text": "2 千克"
     },
     {
-     "text": "700 克"
+     "text": "3 千克"
     }
    ],
    "answer": {
@@ -2018,10 +2018,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：1 千克 = 1000 克，轻的东西用克，重一些用千克。"
+    "hint": "视视：1 千克 = 1000 克，先统一单位再算。"
    },
    "explanation": {
-    "text": "1 千克 = 1000 克，1000 − 300 = 700（克）。"
+    "text": "2000 克 = 2 千克，5 − 2 = 3（千克）。"
    },
    "source": {
     "origin": "original",
@@ -2045,17 +2045,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "4000 克合几千克？"
+    "text": "妈妈买了 1 千克苹果，正好是 4 个同样重的苹果，每个苹果重多少克？"
    },
    "options": [
     {
-     "text": "4 千克"
+     "text": "250 克"
     },
     {
-     "text": "40 千克"
+     "text": "25 克"
     },
     {
-     "text": "400 千克"
+     "text": "4 克"
     }
    ],
    "answer": {
@@ -2063,10 +2063,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：1 千克 = 1000 克，轻的东西用克，重一些用千克。"
+    "hint": "视视：1 千克 = 1000 克，先统一单位再算。"
    },
    "explanation": {
-    "text": "1000 克 = 1 千克，4000 ÷ 1000 = 4（千克）。"
+    "text": "1 千克 = 1000 克，1000 ÷ 4 = 250（克）。"
    },
    "source": {
     "origin": "original",
@@ -2090,17 +2090,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一盒饼干重 250 克，4 盒共重几千克？"
+    "text": "一个书包重 2 千克 300 克，合多少克？"
    },
    "options": [
     {
-     "text": "10 千克"
+     "text": "230 克"
     },
     {
-     "text": "1 千克"
+     "text": "2300 克"
     },
     {
-     "text": "2 千克"
+     "text": "203 克"
     }
    ],
    "answer": {
@@ -2108,10 +2108,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：1 千克 = 1000 克，轻的东西用克，重一些用千克。"
+    "hint": "视视：1 千克 = 1000 克，先统一单位再算。"
    },
    "explanation": {
-    "text": "250 × 4 = 1000 克 = 1 千克。"
+    "text": "2 千克 = 2000 克，2000 + 300 = 2300（克）。"
    },
    "source": {
     "origin": "original",
@@ -2135,17 +2135,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一个鸡蛋约重 50 克，20 个鸡蛋约重多少？"
+    "text": "一块巧克力重 100 克，小明吃了 40 克，还剩多少克？"
    },
    "options": [
     {
-     "text": "10 千克"
+     "text": "140 克"
     },
     {
-     "text": "100 克"
+     "text": "40 克"
     },
     {
-     "text": "1 千克"
+     "text": "60 克"
     }
    ],
    "answer": {
@@ -2153,10 +2153,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：1 千克 = 1000 克，轻的东西用克，重一些用千克。"
+    "hint": "视视：1 千克 = 1000 克，先统一单位再算。"
    },
    "explanation": {
-    "text": "50 × 20 = 1000 克 = 1 千克。"
+    "text": "100 − 40 = 60（克）。"
    },
    "source": {
     "origin": "original",
@@ -2180,7 +2180,7 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一辆卡车载重 3 吨，合多少千克？"
+    "text": "一辆卡车运了 3 吨货物，合多少千克？"
    },
    "options": [
     {
@@ -2198,10 +2198,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：1 吨 = 1000 千克，很重的东西才用吨。"
+    "hint": "视视：1 吨 = 1000 千克，先把吨换成千克再算。"
    },
    "explanation": {
-    "text": "3 × 1000 = 3000（千克）。"
+    "text": "1 吨 = 1000 千克，3 × 1000 = 3000（千克）。"
    },
    "source": {
     "origin": "original",
@@ -2225,17 +2225,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "5000 千克合几吨？"
+    "text": "仓库里有 2000 千克大米，合多少吨？"
    },
    "options": [
     {
-     "text": "50 吨"
+     "text": "20 吨"
     },
     {
-     "text": "5 吨"
+     "text": "2 吨"
     },
     {
-     "text": "500 吨"
+     "text": "200 吨"
     }
    ],
    "answer": {
@@ -2243,10 +2243,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：1 吨 = 1000 千克，很重的东西才用吨。"
+    "hint": "视视：1 吨 = 1000 千克，先把吨换成千克再算。"
    },
    "explanation": {
-    "text": "1000 千克 = 1 吨，5000 ÷ 1000 = 5（吨）。"
+    "text": "2000 ÷ 1000 = 2（吨）。"
    },
    "source": {
     "origin": "original",
@@ -2270,17 +2270,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "仓库里有大米 2 吨，运走 800 千克，还剩多少千克？"
+    "text": "一头大象约重 5 吨，约合多少千克？"
    },
    "options": [
     {
-     "text": "1000 千克"
+     "text": "500 千克"
     },
     {
-     "text": "2800 千克"
+     "text": "50 千克"
     },
     {
-     "text": "1200 千克"
+     "text": "5000 千克"
     }
    ],
    "answer": {
@@ -2288,10 +2288,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：1 吨 = 1000 千克，很重的东西才用吨。"
+    "hint": "视视：1 吨 = 1000 千克，先把吨换成千克再算。"
    },
    "explanation": {
-    "text": "2 吨 = 2000 千克，2000 − 800 = 1200（千克）。"
+    "text": "5 × 1000 = 5000（千克）。"
    },
    "source": {
     "origin": "original",
@@ -2315,17 +2315,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一辆小货车每次运 500 千克，运 6 次共运几吨？"
+    "text": "一辆货车限重 4 吨，已经装了 3000 千克，还能再装多少千克？"
    },
    "options": [
     {
-     "text": "3 吨"
+     "text": "1000 千克"
     },
     {
-     "text": "30 吨"
+     "text": "100 千克"
     },
     {
-     "text": "300 吨"
+     "text": "7000 千克"
     }
    ],
    "answer": {
@@ -2333,10 +2333,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：1 吨 = 1000 千克，很重的东西才用吨。"
+    "hint": "视视：1 吨 = 1000 千克，先把吨换成千克再算。"
    },
    "explanation": {
-    "text": "500 × 6 = 3000 千克 = 3 吨。"
+    "text": "4 吨 = 4000 千克，4000 − 3000 = 1000（千克）。"
    },
    "source": {
     "origin": "original",
@@ -2360,17 +2360,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一只鲸重约 20 吨，一头大象重约 5 吨。鲸比大象重多少吨？"
+    "text": "一桶水约重 20 千克，要凑够 1 吨，需要这样的水多少桶？"
    },
    "options": [
     {
-     "text": "25 吨"
+     "text": "5 桶"
     },
     {
-     "text": "15 吨"
+     "text": "50 桶"
     },
     {
-     "text": "4 吨"
+     "text": "500 桶"
     }
    ],
    "answer": {
@@ -2378,10 +2378,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：1 吨 = 1000 千克，很重的东西才用吨。"
+    "hint": "视视：1 吨 = 1000 千克，先把吨换成千克再算。"
    },
    "explanation": {
-    "text": "20 − 5 = 15（吨）。"
+    "text": "1 吨 = 1000 千克，1000 ÷ 20 = 50（桶）。"
    },
    "source": {
     "origin": "original",
@@ -2405,17 +2405,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "哪个最重？"
+    "text": "下面哪个物体的质量适合用“吨”作单位？"
    },
    "options": [
     {
-     "text": "900 千克"
+     "text": "一个苹果"
     },
     {
-     "text": "500 千克"
+     "text": "一本书"
     },
     {
-     "text": "1 吨"
+     "text": "一辆公共汽车"
     }
    ],
    "answer": {
@@ -2423,10 +2423,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：1 吨 = 1000 千克，很重的东西才用吨。"
+    "hint": "视视：1 吨 = 1000 千克，先把吨换成千克再算。"
    },
    "explanation": {
-    "text": "1 吨 = 1000 千克，最重。"
+    "text": "公共汽车很重，约有几吨；苹果和书用克或千克。"
    },
    "source": {
     "origin": "original",
@@ -2450,17 +2450,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一袋大米重 5 公斤，合多少斤？"
+    "text": "妈妈买了 2 公斤苹果，合多少斤？"
    },
    "options": [
     {
-     "text": "10 斤"
+     "text": "4 斤"
     },
     {
-     "text": "5 斤"
+     "text": "2 斤"
     },
     {
-     "text": "25 斤"
+     "text": "20 斤"
     }
    ],
    "answer": {
@@ -2468,10 +2468,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：1 公斤 = 1 千克 = 2 斤。"
+    "hint": "视视：1 公斤 = 1 千克 = 2 斤，先统一单位再比较。"
    },
    "explanation": {
-    "text": "1 公斤 = 2 斤，5 × 2 = 10（斤）。"
+    "text": "1 公斤 = 2 斤，2 × 2 = 4（斤）。"
    },
    "source": {
     "origin": "original",
@@ -2495,17 +2495,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "妈妈买了 6 斤青菜，合几公斤？"
+    "text": "一袋面粉重 5 公斤，合多少斤？"
    },
    "options": [
     {
-     "text": "12 公斤"
+     "text": "5 斤"
     },
     {
-     "text": "3 公斤"
+     "text": "10 斤"
     },
     {
-     "text": "6 公斤"
+     "text": "25 斤"
     }
    ],
    "answer": {
@@ -2513,10 +2513,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：1 公斤 = 1 千克 = 2 斤。"
+    "hint": "视视：1 公斤 = 1 千克 = 2 斤，先统一单位再比较。"
    },
    "explanation": {
-    "text": "2 斤 = 1 公斤，6 ÷ 2 = 3（公斤）。"
+    "text": "5 × 2 = 10（斤）。"
    },
    "source": {
     "origin": "original",
@@ -2540,17 +2540,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一个西瓜重 4 公斤，一个南瓜重 6 斤。哪个更重？"
+    "text": "菜市场里一捆菜重 6 斤，合多少公斤？"
    },
    "options": [
     {
-     "text": "南瓜"
+     "text": "12 公斤"
     },
     {
-     "text": "一样重"
+     "text": "6 公斤"
     },
     {
-     "text": "西瓜"
+     "text": "3 公斤"
     }
    ],
    "answer": {
@@ -2558,10 +2558,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：1 公斤 = 1 千克 = 2 斤。"
+    "hint": "视视：1 公斤 = 1 千克 = 2 斤，先统一单位再比较。"
    },
    "explanation": {
-    "text": "4 公斤 = 8 斤，8 > 6。"
+    "text": "2 斤 = 1 公斤，6 ÷ 2 = 3（公斤）。"
    },
    "source": {
     "origin": "original",
@@ -2585,17 +2585,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一袋面粉 10 斤，用了 2 公斤，还剩几斤？"
+    "text": "一包糖重 1 千克 500 克，合多少克？"
    },
    "options": [
     {
-     "text": "6 斤"
+     "text": "1500 克"
     },
     {
-     "text": "8 斤"
+     "text": "150 克"
     },
     {
-     "text": "12 斤"
+     "text": "15 克"
     }
    ],
    "answer": {
@@ -2603,10 +2603,10 @@
     "index": 0
    },
    "params": {
-    "hint": "视视：1 公斤 = 1 千克 = 2 斤。"
+    "hint": "视视：1 公斤 = 1 千克 = 2 斤，先统一单位再比较。"
    },
    "explanation": {
-    "text": "2 公斤 = 4 斤，10 − 4 = 6（斤）。"
+    "text": "1 千克 = 1000 克，1000 + 500 = 1500（克）。"
    },
    "source": {
     "origin": "original",
@@ -2630,17 +2630,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一箱牛奶重 3 公斤，2 箱共重多少斤？"
+    "text": "小明体重 30 千克，小红体重 28 千克 500 克，谁更重？"
    },
    "options": [
     {
-     "text": "6 斤"
+     "text": "小红"
     },
     {
-     "text": "12 斤"
+     "text": "小明"
     },
     {
-     "text": "3 斤"
+     "text": "一样重"
     }
    ],
    "answer": {
@@ -2648,10 +2648,10 @@
     "index": 1
    },
    "params": {
-    "hint": "视视：1 公斤 = 1 千克 = 2 斤。"
+    "hint": "视视：1 公斤 = 1 千克 = 2 斤，先统一单位再比较。"
    },
    "explanation": {
-    "text": "3 × 2 = 6 公斤 = 12 斤。"
+    "text": "28 千克 500 克 = 28500 克，30 千克 = 30000 克，小明更重。"
    },
    "source": {
     "origin": "original",
@@ -2675,17 +2675,17 @@
    "itemType": "math.apply_choice",
    "difficulty": 2,
    "stem": {
-    "text": "一包糖重 1 公斤，吃掉 1 斤，还剩几斤？"
+    "text": "一袋大米重 10 斤，另一袋重 4 公斤，哪一袋更重？"
    },
    "options": [
     {
-     "text": "0 斤"
+     "text": "4 公斤的那袋"
     },
     {
-     "text": "2 斤"
+     "text": "一样重"
     },
     {
-     "text": "1 斤"
+     "text": "10 斤的那袋"
     }
    ],
    "answer": {
@@ -2693,10 +2693,10 @@
     "index": 2
    },
    "params": {
-    "hint": "视视：1 公斤 = 1 千克 = 2 斤。"
+    "hint": "视视：1 公斤 = 1 千克 = 2 斤，先统一单位再比较。"
    },
    "explanation": {
-    "text": "1 公斤 = 2 斤，2 − 1 = 1（斤）。"
+    "text": "4 公斤 = 8 斤，10 斤 > 8 斤，10 斤的那袋更重。"
    },
    "source": {
     "origin": "original",
