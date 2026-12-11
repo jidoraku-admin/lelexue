@@ -1,0 +1,31 @@
+{
+  "version": "1",
+  "unit": "english.opening",
+  "animation": "opening",
+  "title": "开场动画",
+  "source": "docs/product/english-user-attraction.md §2.2",
+  "wbs": "EN-T-018",
+  "defaults": {
+    "rate": 0.8,
+    "gap_ms": 600,
+    "format": "mp3",
+    "sample_rate": 44100,
+    "lufs": -16,
+    "max_ratio_of_slot": 0.7
+  },
+  "note": "小乐旁白用 xiaoli 声线（english-u1-voiceover.md）。open-4 的配音不含玩家名，字幕在运行时追加玩家名。音频由 0068 的 english-concept-voice 工作流生成（manifest=本文件，out=apps/english/assets/voice/opening）。",
+  "lines": [
+    {"shot": "open-1", "speaker": "xiaoli", "text": "Hi, I'm Xiaole!", "slot_s": 5, "repeat": 1, "file": "open-1.mp3"},
+    {"shot": "open-2", "speaker": "xiaoli", "text": "Welcome to Lele Island.", "slot_s": 6, "repeat": 1, "file": "open-2.mp3"},
+    {"shot": "open-3", "speaker": "xiaoli", "text": "Oh no! The word tails are gone!", "slot_s": 7, "repeat": 1, "file": "open-3.mp3"},
+    {"shot": "open-4", "speaker": "xiaoli", "text": "Can you help me?", "slot_s": 6, "repeat": 1, "file": "open-4.mp3"},
+    {"shot": "open-5", "speaker": "xiaoli", "text": "Let's go!", "slot_s": 6, "repeat": 1, "file": "open-5.mp3"}
+  ],
+  "subtitles": [
+    {"shot": "open-1", "start_s": 0, "end_s": 5, "zh": "嗨，我是小乐！", "en": "Hi, I'm Xiaole!"},
+    {"shot": "open-2", "start_s": 5, "end_s": 11, "zh": "欢迎来到乐乐岛。", "en": "Welcome to Lele Island."},
+    {"shot": "open-3", "start_s": 11, "end_s": 18, "zh": "哎呀！单词的尾巴被偷走了！", "en": "Oh no! The word tails are gone!"},
+    {"shot": "open-4", "start_s": 18, "end_s": 24, "zh": "你能帮帮我吗？", "en": "Can you help me?"},
+    {"shot": "open-5", "start_s": 24, "end_s": 30, "zh": "出发吧！", "en": "Let's go!"}
+  ]
+}
