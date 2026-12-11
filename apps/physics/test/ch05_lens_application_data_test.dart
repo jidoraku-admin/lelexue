@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
 
-// 第五章应用关「生活中的透镜」「眼睛和眼镜」数据（PH-502，决定 0024）。上线前不登记 levels.json。
+// 第五章应用关「生活中的透镜」「眼睛和眼镜」数据（PH-502，决定 0024）。已于 PH-5L 登记 levels.json。
 void main() {
   const loader = ChoiceLevelLoader();
   late ChoiceLevel level;
@@ -26,10 +26,10 @@ void main() {
     }
   });
 
-  test('暂不登记 levels.json（登记见 PH-5L）', () {
+  test('已登记 levels.json（PH-5L）', () {
     final index = loader.parseIndex(
       File('assets/data/levels.json').readAsStringSync(),
     );
-    expect(index.any((e) => e.id == 'ch05-lens-application'), isFalse);
+    expect(index.any((e) => e.id == 'ch05-lens-application'), isTrue);
   });
 }
