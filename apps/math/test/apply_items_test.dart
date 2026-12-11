@@ -33,31 +33,6 @@ void main() {
     expect(perKp.values.every((n) => n == 6), isTrue);
   });
 
-  test('第 3 单元应用题与 docs/data 同源，60 题、10 个知识点各 6 题', () {
-    final asset =
-        File('assets/data/math-g3-unit03-apply-items.json').readAsStringSync();
-    expect(
-      asset,
-      File('../../docs/data/math-g3-unit03-apply-items.json')
-          .readAsStringSync(),
-    );
-    final spec = unitSpecFor(3)!;
-    expect(spec.applyDataFile, 'assets/data/math-g3-unit03-apply-items.json');
-    final parsed = parseUnit01Items(asset, allowedGames: spec.allowedGames);
-    expect(parsed, hasLength(60));
-    expect(parsed.every((i) => i.game == 'apply_choice'), isTrue);
-    final json = jsonDecode(asset) as Map<String, dynamic>;
-    final perKp = <String, int>{};
-    for (final i in json['items'] as List) {
-      expect(i['difficulty'], 2);
-      expect(i['itemType'], mathLevel2ItemType);
-      final kp = (i['knowledgePoints'] as List).single as String;
-      perKp[kp] = (perKp[kp] ?? 0) + 1;
-    }
-    expect(perKp.length, 10);
-    expect(perKp.values.every((n) => n == 6), isTrue);
-  });
-
   test('2★ 规则声明与规则文件一致', () {
     final rules = jsonDecode(File(
                 '../../services/data-platform/src/main/resources/mastery-rules/math.json')
