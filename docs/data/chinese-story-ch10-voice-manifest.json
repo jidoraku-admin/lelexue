@@ -1,0 +1,44 @@
+{
+  "chapter": 10,
+  "source": "docs/data/chinese-story-ch10.json",
+  "note": "CH-50 配音稿清单，供 CI 离线 TTS（决定 0068 Piper）生成；音频暂未入库。{玩家} 朗读时替换为“小朋友”。上线前总监验收（0026）。",
+  "status": "audio-pending",
+  "lines": [
+    {
+      "id": "ch10-01",
+      "file": "ch10-01.wav",
+      "role": "旁白",
+      "text": "争气桥深，司马光至。"
+    },
+    {
+      "id": "ch10-02",
+      "file": "ch10-02.wav",
+      "role": "小芽",
+      "text": "小芽：“小朋友，品质，救，强！”"
+    },
+    {
+      "id": "ch10-03",
+      "file": "ch10-03.wav",
+      "role": "旁白",
+      "text": "司马光救，强，毅，准。"
+    },
+    {
+      "id": "ch10-04",
+      "file": "ch10-04.wav",
+      "role": "旁白",
+      "text": "小朋友读：救，强，毅，诵。"
+    },
+    {
+      "id": "ch10-05",
+      "file": "ch10-05.wav",
+      "role": "司马光",
+      "text": "司马光喜：“毅，强，准！”"
+    },
+    {
+      "id": "ch10-06",
+      "file": "ch10-06.wav",
+      "role": "旁白",
+      "text": "争气桥静，小芽喜。"
+    }
+  ]
+}
