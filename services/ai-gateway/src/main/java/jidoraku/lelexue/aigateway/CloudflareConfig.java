@@ -7,9 +7,13 @@ import java.util.Map;
  * toString 不含令牌。
  */
 public record CloudflareConfig(String accountId, String apiToken, String textModel,
-                               String baseUrl, int timeoutMs) {
+                               String baseUrl, int timeoutMs, String embedModel) {
     public static final String DEFAULT_BASE_URL = "https://api.cloudflare.com/client/v4";
     public static final int DEFAULT_TIMEOUT_MS = 30_000;
+
+    public CloudflareConfig(String accountId, String apiToken, String textModel, String baseUrl, int timeoutMs) {
+        this(accountId, apiToken, textModel, baseUrl, timeoutMs, null);
+    }
 
     public CloudflareConfig {
         require(accountId, "CF_ACCOUNT_ID");
@@ -24,7 +28,8 @@ public record CloudflareConfig(String accountId, String apiToken, String textMod
         String t = env.get("AI_GATEWAY_TIMEOUT_MS");
         int timeout = (t == null || t.isBlank()) ? 0 : Integer.parseInt(t.trim());
         return new CloudflareConfig(env.get("CF_ACCOUNT_ID"), env.get("CF_API_TOKEN"),
-            env.get("AI_GATEWAY_TEXT_MODEL"), env.get("CF_API_BASE_URL"), timeout);
+            env.get("AI_GATEWAY_TEXT_MODEL"), env.get("CF_API_BASE_URL"), timeout,
+            env.get("AI_GATEWAY_EMBED_MODEL"));
     }
 
     private static void require(String v, String name) {
