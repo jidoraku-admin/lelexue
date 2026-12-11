@@ -33,6 +33,52 @@ public final class GatewayHttpServer {
         this.server = HttpServer.create(bind, 0);
         server.createContext("/v1/complete", ex -> handle(ex, false));
         server.createContext("/v1/embed", ex -> handle(ex, true));
+        server.createContext("/v1/retrieve", this::handleRetrieve);
+    }
+
+    /** POST /v1/retrieve：{subject, query, filter?, topK?}；只在 subject 的索引内检索，topK 限 1 至 20。 */
+    private void handleRetrieve(HttpExchange ex) throws IOException {
+        try (ex) {
+            if (!"POST".equals(ex.getRequestMethod())) {
+                reply(ex, 405, error("method-not-allowed"));
+                return;
+            }
+            byte[] raw = ex.getRequestBody().readNBytes(MAX_BODY + 1);
+            if (raw.length > MAX_BODY) {
+                reply(ex, 413, error("body-too-large"));
+                return;
+            }
+            String subject;
+            String query;
+            Map<String, String> filter = new HashMap<>();
+            int topK;
+            try {
+                JsonNode n = JSON.readTree(raw);
+                subject = text(n, "subject");
+                query = text(n, "query");
+                if (subject == null || subject.isBlank() || query == null || query.isBlank()) {
+                    throw new IllegalArgumentException("missing field");
+                }
+                if (n.hasNonNull("filter")) {
+                    n.get("filter").fields().forEachRemaining(e -> filter.put(e.getKey(), e.getValue().asText()));
+                }
+                topK = Math.max(1, Math.min(n.hasNonNull("topK") ? n.get("topK").asInt(5) : 5, 20));
+            } catch (IOException | RuntimeException e) {
+                reply(ex, 400, error("bad-request"));
+                return;
+            }
+            if (!auth.authorize(bearer(ex.getRequestHeaders().getFirst("Authorization")), subject)) {
+                reply(ex, 401, error("unauthorized"));
+                return;
+            }
+            RetrieveResult r = gateway.retrieve(subject, query, filter, topK);
+            ObjectNode out = JSON.createObjectNode();
+            out.put("status", r.status().name());
+            out.put("route", r.route().name());
+            out.set("chunks", JSON.valueToTree(r.chunks()));
+            out.set("rejectedFields", JSON.valueToTree(r.rejectedFields()));
+            reply(ex, code(r.status()), out);
+        }
     }
 
     public void start() { server.start(); }
