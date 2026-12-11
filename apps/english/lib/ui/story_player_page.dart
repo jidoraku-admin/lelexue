@@ -11,9 +11,23 @@ import '../domain/story_player.dart';
 /// 故事播放器（WBS 6.5）：镜头图 + 配音 + 双语字幕（中文在英文下方）。
 /// 可跳过本段/整个故事、可重看，不计分、段末不弹题（R-1）。
 class StoryPlayerPage extends StatefulWidget {
-  const StoryPlayerPage({super.key, this.playerName = '', this.segments});
+  const StoryPlayerPage({
+    super.key,
+    this.playerName = '',
+    this.segments,
+    this.title,
+    this.artPathOf = StoryRepository.artPath,
+    this.voiceOf,
+  });
 
   final String playerName;
+
+  /// 自定义页标题（如开场）；为空则用段标题。
+  final String? title;
+
+  /// 镜头图路径；voiceOf 为空时用 Unit 1 配音路径。
+  final String Function(String shot) artPathOf;
+  final String? Function(String shot)? voiceOf;
 
   /// 测试可直接传入；为空则读取 Unit 1 故事数据。
   final List<StorySegment>? segments;
@@ -58,7 +72,11 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
     try {
       _audio ??= AudioPlayer();
       await _audio!.stop();
-      await _audio!.play(AssetSource(StoryRepository.voiceName(shot)));
+      final voice = widget.voiceOf == null
+          ? StoryRepository.voiceName(shot)
+          : widget.voiceOf!(shot);
+      if (voice == null) return;
+      await _audio!.play(AssetSource(voice));
     } catch (_) {
       // 无配音的镜头或音频失败，只显示字幕。
     }
@@ -82,7 +100,7 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
     final p = _player;
     return Scaffold(
       appBar: AppBar(
-        title: Text(p == null ? '故事' : p.segment.title),
+        title: Text(widget.title ?? (p == null ? '故事' : p.segment.title)),
         actions: [
           if (p != null && !p.isFinished)
             TextButton(
@@ -109,7 +127,7 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
         children: [
           Expanded(
             child: SvgPicture.asset(
-              StoryRepository.artPath(cue.shot),
+              widget.artPathOf(cue.shot),
               key: ValueKey(cue.shot),
               fit: BoxFit.contain,
               width: double.infinity,
