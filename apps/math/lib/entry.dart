@@ -21,10 +21,12 @@ import 'xp/xp_ledger.dart';
 final ProgressStorage _sharedStorage = InMemoryProgressStorage();
 
 /// hub 调用的学科入口。只接收 [userId] 与 [subject]，返回时调用 [onExit]。
+/// 可选 [stage] 为学生资料中的学段（0029 第 3 条）；null 表示用学科自身起步学段。当前不改变内容（S-19-c）。
 Widget buildSubjectEntry({
   required UserId userId,
   required SubjectCode subject,
   required VoidCallback onExit,
+  Stage? stage,
 }) {
   return MathEntry(
     userId: userId,

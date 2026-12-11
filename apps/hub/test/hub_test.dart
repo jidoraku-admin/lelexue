@@ -28,9 +28,10 @@ void main() {
     );
   });
 
-  test('五个学科均已登记入口（entry 非 null）', () {
+  test('五个学科均已登记带学段的入口（S-19-c：stagedEntry 非 null）', () {
     for (final m in subjectRegistry) {
-      expect(m.entry, isNotNull, reason: '${m.displayName} 未登记入口');
+      expect(m.hasEntry, isTrue, reason: '${m.displayName} 未登记入口');
+      expect(m.stagedEntry, isNotNull, reason: '${m.displayName} 未接收 stage');
     }
   });
 
