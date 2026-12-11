@@ -144,6 +144,9 @@ def main():
             continue
         if rid in claimed:
             continue
+        # 英语「产出审核」行（题目审核、审核合并 #N 等）由审核泳道执行，不进入开发认领队列（S-44-02）
+        if r["file"].startswith("wbs-english") and "审核" in (r["title"] + r["sec"]):
+            continue
         if rid in gates:
             blocked.append({"id": rid, "waiting_for": "外部门槛：" + gates[rid]})
             continue
