@@ -1,4 +1,4 @@
-# 数学第 2 岛「混合运算」入口文案（MA-14，数学-43，v1，待总监定稿）
+# 数学第 2 岛「混合运算」入口文案（MA-14，数学-43，v1，已定稿）
 
 - 依据：WBS 修订 13 的 MA-14（向导沿用视视，不新增角色；门槛取自单元清单）；决定 0045、0049（岛序与占位门槛）；`apps/math/lib/unlock/island_unlock.dart`、`island_entry_page.dart`、`entry.dart` 现有文案；`docs/product/math-unit01-guide-hints-draft.md`（视视设定）。
 - 取代：已关闭的 PR #259（提议新角色「算算」），本稿按修订 13 重做。
