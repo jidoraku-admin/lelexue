@@ -1,0 +1,64 @@
+{
+  "id": "ch02-pitch-observation",
+  "type": "observation",
+  "source": "人教版八年级上册第二章第 2 节（频率决定音调，概括，不入库原文）。情境与参数为原创，正确答案不写在数据里，由各档位振动次数推出。设计依据：docs/product/physics-ch2-new-gameplay-design.md（PH-2D/PH-202）。上线前须教研抽查。",
+  "scenarios": [
+    {
+      "id": "ch02-pitch-ruler-fast",
+      "prompt": "灯灯：把同一把钢尺伸出桌边拨动。让它振动得更快（频率变大），音调会怎样？先预测，再调节档位来对照。",
+      "conditionLabel": "尺子振动频率",
+      "followUp": "想一想：同样长的时间里，振动次数变多，耳朵听到的声音是更尖还是更低？",
+      "trials": [
+        { "level": 1, "cycles": 1 },
+        { "level": 2, "cycles": 2 },
+        { "level": 3, "cycles": 3 },
+        { "level": 4, "cycles": 4 },
+        { "level": 5, "cycles": 5 }
+      ]
+    },
+    {
+      "id": "ch02-pitch-string-tight",
+      "prompt": "灯灯：把一根琴弦拧得更紧，它振动得更快（频率变大）。音调会怎样？先预测，再调节档位来对照。",
+      "conditionLabel": "琴弦振动频率",
+      "followUp": "想一想：弦拧紧后振动变快，频率变大，音调跟频率之间是什么关系？",
+      "trials": [
+        { "level": 1, "cycles": 2 },
+        { "level": 2, "cycles": 3 },
+        { "level": 3, "cycles": 5 }
+      ]
+    },
+    {
+      "id": "ch02-pitch-ruler-long",
+      "prompt": "灯灯：钢尺伸出桌边的部分越长，振动得越慢（频率变小）。音调会怎样？先预测，再调节档位来对照。",
+      "conditionLabel": "钢尺振动频率",
+      "followUp": "想一想：振动变慢，同一时间内振动的次数是变多还是变少？",
+      "trials": [
+        { "level": 1, "cycles": 5 },
+        { "level": 2, "cycles": 3 },
+        { "level": 3, "cycles": 1 }
+      ]
+    },
+    {
+      "id": "ch02-pitch-bottle-water",
+      "prompt": "灯灯：用筷子敲瓶子，瓶中水越少，瓶子振动得越慢（频率变小）。音调会怎样？先预测，再调节档位来对照。",
+      "conditionLabel": "瓶子振动频率",
+      "followUp": "想一想：频率变小意味着同一时间内振动变多还是变少？音调随之如何变化？",
+      "trials": [
+        { "level": 1, "cycles": 4 },
+        { "level": 2, "cycles": 3 },
+        { "level": 3, "cycles": 2 }
+      ]
+    },
+    {
+      "id": "ch02-pitch-same-frequency",
+      "prompt": "灯灯：拨动同一根琴弦，只是拨得更用力（振幅变大），每秒振动的次数不变。音调会怎样？先预测，再调节档位来对照。",
+      "conditionLabel": "拨弦力度（振幅）",
+      "followUp": "想一想：音调由什么决定？拨得更用力时，这个量变了吗？",
+      "trials": [
+        { "level": 1, "cycles": 3 },
+        { "level": 2, "cycles": 3 },
+        { "level": 3, "cycles": 3 }
+      ]
+    }
+  ]
+}

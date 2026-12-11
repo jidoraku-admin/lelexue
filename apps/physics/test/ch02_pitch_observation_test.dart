@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch02_pitch_observation.dart';
 import 'package:lelexue_physics/ch02_pitch_observation_page.dart';
@@ -5,20 +7,31 @@ import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
+List<PitchScenario> _loadData() => parsePitchScenarios(
+  File('assets/data/ch02-pitch-observation.json').readAsStringSync(),
+);
+
 void main() {
-  group('观测关纯逻辑', () {
-    test('正确预测为变高，其余为错', () {
-      expect(kCorrectPitchPrediction, PitchPrediction.higher);
-      expect(isPredictionCorrect(PitchPrediction.higher), isTrue);
-      expect(isPredictionCorrect(PitchPrediction.lower), isFalse);
-      expect(isPredictionCorrect(PitchPrediction.same), isFalse);
+  group('观测数据与纯逻辑', () {
+    test('数据文件可解析：5 题，答案由数据推出', () {
+      final s = _loadData();
+      expect(s.length, 5);
+      expect(s[0].correctPrediction, PitchPrediction.higher);
+      expect(s[1].correctPrediction, PitchPrediction.higher);
+      expect(s[2].correctPrediction, PitchPrediction.lower);
+      expect(s[3].correctPrediction, PitchPrediction.lower);
+      expect(s[4].correctPrediction, PitchPrediction.same);
+      expect(s[0].isPredictionCorrect(PitchPrediction.higher), isTrue);
+      expect(s[0].isPredictionCorrect(PitchPrediction.lower), isFalse);
+      expect(s[4].isPredictionCorrect(PitchPrediction.same), isTrue);
     });
 
-    test('档位与振动次数一一对应，越界报错', () {
-      expect(cyclesForLevel(kPitchLevelMin), 1);
-      expect(cyclesForLevel(kPitchLevelMax), 5);
-      expect(() => cyclesForLevel(0), throwsRangeError);
-      expect(() => cyclesForLevel(6), throwsRangeError);
+    test('档位与振动次数对应，越界报错', () {
+      final s = _loadData().first;
+      expect(s.cyclesForLevel(1), 1);
+      expect(s.cyclesForLevel(5), 5);
+      expect(() => s.cyclesForLevel(0), throwsRangeError);
+      expect(() => s.cyclesForLevel(6), throwsRangeError);
     });
 
     test('波形采样点数量正确，取值在 [-1, 1]', () {
@@ -28,7 +41,7 @@ void main() {
       expect(pts.first.abs() < 1e-9, isTrue);
     });
 
-    test('档位越高，波形过零点越多（振动更密）', () {
+    test('振动次数越多，波形过零点越多', () {
       int zeroCrossings(List<double> ys) {
         var n = 0;
         for (var i = 1; i < ys.length; i++) {
@@ -37,14 +50,54 @@ void main() {
         return n;
       }
 
-      final low = zeroCrossings(wavePoints(cycles: 1));
-      final high = zeroCrossings(wavePoints(cycles: 5));
-      expect(high, greaterThan(low));
+      expect(
+        zeroCrossings(wavePoints(cycles: 5)),
+        greaterThan(zeroCrossings(wavePoints(cycles: 1))),
+      );
     });
 
-    test('对照结论区分预测正确与错误', () {
-      expect(observationConclusion(PitchPrediction.higher), contains('预测正确'));
-      expect(observationConclusion(PitchPrediction.lower), contains('不一致'));
+    test('对照结论区分预测正确与错误，并含数据数值', () {
+      final s = _loadData().first;
+      expect(s.conclusion(PitchPrediction.higher), contains('预测正确'));
+      expect(s.conclusion(PitchPrediction.lower), contains('不一致'));
+      expect(s.conclusion(PitchPrediction.lower), contains('1 次变为 5 次'));
+    });
+
+    test('格式错误会被拒绝', () {
+      expect(
+        () => parsePitchScenarios('[]'),
+        throwsA(isA<PitchObservationFormatException>()),
+      );
+      expect(
+        () => parsePitchScenarios('{"scenarios":[]}'),
+        throwsA(isA<PitchObservationFormatException>()),
+      );
+      PitchScenario make(List<PitchTrial> t) => PitchScenario(
+        id: 'x',
+        prompt: 'p',
+        conditionLabel: 'c',
+        followUp: 'f',
+        trials: t,
+      );
+      expect(
+        () => make(const [PitchTrial(level: 1, cycles: 1)]),
+        throwsA(isA<PitchObservationFormatException>()),
+      );
+      expect(
+        () => make(const [
+          PitchTrial(level: 1, cycles: 1),
+          PitchTrial(level: 2, cycles: 4),
+          PitchTrial(level: 3, cycles: 2),
+        ]),
+        throwsA(isA<PitchObservationFormatException>()),
+      );
+      expect(
+        () => make(const [
+          PitchTrial(level: 2, cycles: 1),
+          PitchTrial(level: 2, cycles: 2),
+        ]),
+        throwsA(isA<PitchObservationFormatException>()),
+      );
     });
   });
 
@@ -64,20 +117,21 @@ void main() {
       expect(find.byType(Ch02PitchObservationPage), findsOneWidget);
     });
 
-    testWidgets('未预测前不能调节，预测后才出现滑块', (tester) async {
+    testWidgets('未预测前不能调节', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(home: Ch02PitchObservationPage()),
+        MaterialApp(home: Ch02PitchObservationPage(scenarios: _loadData())),
       );
       expect(find.byKey(const Key('pitch-slider')), findsNothing);
     });
 
     testWidgets('预测错误给出追问，只能预测一次', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(home: Ch02PitchObservationPage()),
+        MaterialApp(home: Ch02PitchObservationPage(scenarios: _loadData())),
       );
       await tester.tap(find.byKey(const Key('pitch-predict-lower')));
       await tester.pump();
       expect(find.textContaining('别急'), findsOneWidget);
+      expect(find.textContaining('想一想'), findsOneWidget);
       expect(find.byKey(const Key('pitch-slider')), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('pitch-predict-higher')));
@@ -85,26 +139,46 @@ void main() {
       expect(find.text('你的预测：变低。'), findsOneWidget);
     });
 
-    testWidgets('调节后才能对照，对照给出结论', (tester) async {
+    testWidgets('至少调节两个档位才能对照；5 题全对后给出总结', (tester) async {
+      final all = _loadData();
+      tester.view.physicalSize = const Size(800, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       await tester.pumpWidget(
-        const MaterialApp(home: Ch02PitchObservationPage()),
+        MaterialApp(home: Ch02PitchObservationPage(scenarios: all)),
       );
-      await tester.tap(find.byKey(const Key('pitch-predict-higher')));
-      await tester.pump();
+      for (var i = 0; i < all.length; i++) {
+        final s = all[i];
+        await tester.tap(
+          find.byKey(Key('pitch-predict-${s.correctPrediction.name}')),
+        );
+        await tester.pump();
 
-      final compare = find.byKey(const Key('pitch-compare'));
-      expect(tester.widget<ElevatedButton>(compare).onPressed, isNull);
+        final compare = find.byKey(const Key('pitch-compare'));
+        expect(tester.widget<ElevatedButton>(compare).onPressed, isNull);
+        final slider = tester.widget<Slider>(
+          find.byKey(const Key('pitch-slider')),
+        );
+        slider.onChanged!(s.minLevel.toDouble());
+        await tester.pump();
+        expect(tester.widget<ElevatedButton>(compare).onPressed, isNull);
+        tester.widget<Slider>(find.byKey(const Key('pitch-slider'))).onChanged!(
+          s.maxLevel.toDouble(),
+        );
+        await tester.pump();
+        expect(tester.widget<ElevatedButton>(compare).onPressed, isNotNull);
 
-      tester.widget<Slider>(find.byKey(const Key('pitch-slider'))).onChanged!(
-        4,
-      );
-      await tester.pump();
-      expect(find.textContaining('第 4 档'), findsOneWidget);
-      expect(tester.widget<ElevatedButton>(compare).onPressed, isNotNull);
-
-      await tester.tap(compare);
-      await tester.pump();
-      expect(find.textContaining('预测正确'), findsOneWidget);
+        await tester.ensureVisible(compare);
+        await tester.pumpAndSettle();
+        await tester.tap(compare);
+        await tester.pump();
+        expect(find.textContaining('预测正确'), findsWidgets);
+        await tester.ensureVisible(find.byKey(const Key('pitch-next')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('pitch-next')));
+        await tester.pump();
+      }
+      expect(find.textContaining('5 / 5'), findsOneWidget);
     });
   });
 }
