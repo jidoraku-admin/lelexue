@@ -1,0 +1,450 @@
+{
+  "subject": "chinese",
+  "stage": "primary",
+  "grade": 3,
+  "volume": 1,
+  "unit": 2,
+  "status": "unit2-import-ch22",
+  "note": "第 2 单元数据（CH-22，依据 docs/product/chinese-unit2-mapping.md）。字符均取自 docs/data/chinese-g3a-unit-chars.json 第 2 单元（第 4–7 课），每项标注课次（lesson）。题目为原创，不含课文原文（0003）。偏旁按通用部首标注，上线前随 CH-05-c 判定复核。",
+  "stepA_match": {
+    "pairs": [
+      {
+        "id": "ting",
+        "char": "庭",
+        "pinyin": "tíng",
+        "lesson": 4
+      },
+      {
+        "id": "xie",
+        "char": "斜",
+        "pinyin": "xié",
+        "lesson": 4
+      },
+      {
+        "id": "zhan",
+        "char": "粘",
+        "pinyin": "zhān",
+        "lesson": 5
+      },
+      {
+        "id": "yin",
+        "char": "印",
+        "pinyin": "yìn",
+        "lesson": 5
+      },
+      {
+        "id": "you",
+        "char": "邮",
+        "pinyin": "yóu",
+        "lesson": 6
+      },
+      {
+        "id": "shuang",
+        "char": "爽",
+        "pinyin": "shuǎng",
+        "lesson": 6
+      },
+      {
+        "id": "dou",
+        "char": "抖",
+        "pinyin": "dǒu",
+        "lesson": 7
+      },
+      {
+        "id": "zhen",
+        "char": "振",
+        "pinyin": "zhèn",
+        "lesson": 7
+      }
+    ]
+  },
+  "stepB_cardplay": {
+    "start": {
+      "id": "c-start-tiao",
+      "char": "挑",
+      "radical": "扌",
+      "lesson": 4
+    },
+    "hand": [
+      {
+        "id": "c-dou",
+        "char": "抖",
+        "radical": "扌",
+        "lesson": 7
+      },
+      {
+        "id": "c-lve",
+        "char": "掠",
+        "radical": "扌",
+        "lesson": 7
+      },
+      {
+        "id": "c-mei",
+        "char": "枚",
+        "radical": "木",
+        "lesson": 6
+      },
+      {
+        "id": "c-ju",
+        "char": "橘",
+        "radical": "木",
+        "lesson": 6
+      },
+      {
+        "id": "c-yue",
+        "char": "钥",
+        "radical": "钅",
+        "lesson": 6
+      },
+      {
+        "id": "c-you",
+        "char": "邮",
+        "radical": "阝",
+        "lesson": 6
+      }
+    ]
+  },
+  "stepC_falling": {
+    "targets": [
+      {
+        "id": "t-tiao",
+        "char": "挑",
+        "radical": "扌",
+        "lesson": 4
+      },
+      {
+        "id": "t-dou",
+        "char": "抖",
+        "radical": "扌",
+        "lesson": 7
+      },
+      {
+        "id": "t-zhen",
+        "char": "振",
+        "radical": "扌",
+        "lesson": 7
+      },
+      {
+        "id": "t-lve",
+        "char": "掠",
+        "radical": "扌",
+        "lesson": 7
+      }
+    ],
+    "distractors": [
+      {
+        "id": "d-yue",
+        "char": "钥",
+        "radical": "钅",
+        "lesson": 6
+      },
+      {
+        "id": "d-ju",
+        "char": "橘",
+        "radical": "木",
+        "lesson": 6
+      },
+      {
+        "id": "d-yin",
+        "char": "吟",
+        "radical": "口",
+        "lesson": 7
+      },
+      {
+        "id": "d-la",
+        "char": "喇",
+        "radical": "口",
+        "lesson": 6
+      }
+    ],
+    "question": "选出偏旁为「扌」的字"
+  },
+  "stepSentenceFill": {
+    "note": "句中选词填空（学科内静态题）；句子原创，空缺词语含第 2 单元生字（0003）。",
+    "questions": [
+      {
+        "id": "u2sf1",
+        "lesson": 4,
+        "sentence": "校园里的___种着一棵老桂花树，秋天满院飘香。",
+        "options": [
+          "庭院",
+          "钥匙",
+          "邮票"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "u2sf2",
+        "lesson": 4,
+        "sentence": "风雨过后，路边的小树被吹得有些___。",
+        "options": [
+          "倾斜",
+          "发抖",
+          "邮寄"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "u2sf3",
+        "lesson": 4,
+        "sentence": "深秋的田野一片___，树叶都落光了。",
+        "options": [
+          "爽快",
+          "萧瑟",
+          "钥匙"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "u2sf4",
+        "lesson": 4,
+        "sentence": "妈妈在门口不停地___我快点出门。",
+        "options": [
+          "印刷",
+          "列队",
+          "催促"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "u2sf5",
+        "lesson": 5,
+        "sentence": "升旗时，同学们按班级___入场。",
+        "options": [
+          "列队",
+          "粘贴",
+          "增加"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "u2sf6",
+        "lesson": 5,
+        "sentence": "他把照片用胶水___在本子上。",
+        "options": [
+          "增加",
+          "凌乱",
+          "粘贴"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "u2sf7",
+        "lesson": 5,
+        "sentence": "桌上的书本摆得很___，找起来真不方便。",
+        "options": [
+          "凌乱",
+          "粘贴",
+          "棕色"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "u2sf8",
+        "lesson": 5,
+        "sentence": "随着年龄___，他的个子也长高了。",
+        "options": [
+          "列队",
+          "增长",
+          "印象"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "u2sf9",
+        "lesson": 6,
+        "sentence": "果园里挂满了金黄的___，香气扑鼻。",
+        "options": [
+          "钥匙",
+          "橘子",
+          "邮票"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "u2sf10",
+        "lesson": 6,
+        "sentence": "我买了一张纪念___，准备寄给远方的朋友。",
+        "options": [
+          "梨子",
+          "喇叭",
+          "邮票"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "u2sf11",
+        "lesson": 6,
+        "sentence": "走出教室，一阵___的秋风吹来，让人精神一振。",
+        "options": [
+          "凉爽",
+          "频繁",
+          "勾画"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "u2sf12",
+        "lesson": 6,
+        "sentence": "他___地向窗外张望，盼着爸爸早点回来。",
+        "options": [
+          "凉爽",
+          "频频",
+          "邮票"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "u2sf13",
+        "lesson": 7,
+        "sentence": "寒风中，小狗冷得不停地___。",
+        "options": [
+          "掠过",
+          "辽阔",
+          "发抖"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "u2sf14",
+        "lesson": 7,
+        "sentence": "海燕从海面上___而过，翅膀沾着水珠。",
+        "options": [
+          "掠过",
+          "发抖",
+          "吟诵"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "u2sf15",
+        "lesson": 7,
+        "sentence": "站在山顶向远处望去，大地显得无比___。",
+        "options": [
+          "振奋",
+          "辽阔",
+          "发抖"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "u2sf16",
+        "lesson": 7,
+        "sentence": "听到比赛获胜的消息，大家都很___。",
+        "options": [
+          "辽阔",
+          "发抖",
+          "振奋"
+        ],
+        "answerIndex": 2
+      }
+    ]
+  },
+  "stepTransfer": {
+    "note": "举一反三迁移选词题（学科内静态题）；句子原创（0003）。",
+    "questions": [
+      {
+        "id": "u2tr1",
+        "lesson": 7,
+        "sentence": "秋天的天空高远___，一眼望不到边。",
+        "options": [
+          "凌乱",
+          "辽阔",
+          "催促"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "u2tr2",
+        "lesson": 4,
+        "sentence": "诗人坐在亭子里轻声___，抒发心中的思念。",
+        "options": [
+          "粘贴",
+          "发抖",
+          "吟诵"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "u2tr3",
+        "lesson": 5,
+        "sentence": "秋风吹过，路上的落叶被吹得___，到处都是。",
+        "options": [
+          "辽阔",
+          "凌乱",
+          "频繁"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "u2tr4",
+        "lesson": 5,
+        "sentence": "他每天坚持存钱，存折上的数字不断___。",
+        "options": [
+          "印刷",
+          "增加",
+          "橘色"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "u2tr5",
+        "lesson": 6,
+        "sentence": "妈妈买了一个大___，削了一个给我吃。",
+        "options": [
+          "梨子",
+          "钥匙",
+          "喇叭"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "u2tr6",
+        "lesson": 6,
+        "sentence": "他拿出___，打开了家门。",
+        "options": [
+          "邮票",
+          "橘子",
+          "钥匙"
+        ],
+        "answerIndex": 2
+      }
+    ]
+  },
+  "stepD_reading": {
+    "note": "阅读选择题（学科内静态题）；短文原创（0003）。",
+    "passage": "秋天来了，操场边的银杏树披上了金黄的外衣。风一吹，叶子像一只只小蝴蝶飞下来，落在草地上。课间，同学们捡起最漂亮的叶子，夹进书里做书签。",
+    "questions": [
+      {
+        "id": "u2r1",
+        "question": "短文主要写的是什么？",
+        "options": [
+          "一次春游",
+          "银杏叶落下，同学们捡叶子",
+          "一场大雪"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "u2r2",
+        "question": "短文把飘落的叶子比作什么？",
+        "options": [
+          "小雨点",
+          "小船",
+          "小蝴蝶"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "u2r3",
+        "question": "同学们捡叶子是为了做什么？",
+        "options": [
+          "做书签",
+          "喂小鸟",
+          "扔进垃圾桶"
+        ],
+        "answerIndex": 0
+      }
+    ]
+  }
+}
