@@ -96,7 +96,11 @@ def gh(path, jq=None, method=None, fields=()):
         cmd += ["-f", f]
     if jq:
         cmd += ["--jq", jq]
-    out = subprocess.run(cmd, capture_output=True, text=True)
+    env = None
+    if method and os.environ.get("GH_WRITE_TOKEN"):
+        # 写操作（派发）用 GITHUB_TOKEN；只读查询用调用方设置的 GH_TOKEN（循环里是 LOOP_GH_TOKEN）
+        env = dict(os.environ, GH_TOKEN=os.environ["GH_WRITE_TOKEN"])
+    out = subprocess.run(cmd, capture_output=True, text=True, env=env)
     if out.returncode != 0:
         raise RuntimeError(out.stderr.strip()[:300])
     return out.stdout
