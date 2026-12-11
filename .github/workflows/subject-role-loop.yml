@@ -57,8 +57,7 @@ jobs:
   resolve:
     name: 判定科目与模式
     if: vars.SHARED_LOOP_ENABLED == 'true'
-    # 自托管运行器开关：仓库变量 SELF_HOSTED_ENABLED="true" 时用 Lisa 自托管（fork PR 一律托管）；改为 false 即退回托管
-    runs-on: ${{ (vars.SELF_HOSTED_ENABLED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","lelexue"]') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     outputs:
       mode: ${{ steps.pick.outputs.mode }}
       subject: ${{ steps.pick.outputs.subject }}
@@ -172,8 +171,9 @@ jobs:
     name: 科目循环（${{ needs.resolve.outputs.label }}）
     needs: resolve
     if: needs.resolve.outputs.mode != 'none'
-    # 自托管运行器开关：仓库变量 SELF_HOSTED_ENABLED="true" 时用 Lisa 自托管（fork PR 一律托管）；改为 false 即退回托管
-    runs-on: ${{ (vars.SELF_HOSTED_ENABLED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","linux","lelexue"]') || 'ubuntu-latest' }}
+    # 按作业分流到 Lisa 自托管运行器：仓库变量 SELF_HOSTED_JOBS 为逗号分隔、无空格的清单（工作模式按「科目-槽」，如 english-7,english-8），
+    # 命中的作业用 [self-hosted, lelexue]，其余照旧托管；清空变量即全部退回托管。fork 的 PR 一律托管。
+    runs-on: ${{ (contains(format(',{0},', vars.SELF_HOSTED_JOBS), format(',{0}-{1},', needs.resolve.outputs.subject, matrix.slot)) && needs.resolve.outputs.mode == 'work') && fromJSON('["self-hosted","lelexue"]') || 'ubuntu-latest' }}
     timeout-minutes: 60
     services:
       mysql:
@@ -371,6 +371,8 @@ jobs:
           GH_TOKEN: ${{ env.READ_TOKEN }}
           GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ACTIONS_CONCURRENCY_CAP: ${{ vars.ACTIONS_CONCURRENCY_CAP || '20' }}
+          # 自托管作业不占托管并发，review_slots.py 统计时排除
+          SELF_HOSTED_JOBS: ${{ vars.SELF_HOSTED_JOBS }}
         run: |
           set -euo pipefail
           KEY=$(jq -r --arg k "$SUBJECT" '.subjects[] | select(.key == $k) | .key' docs/automation/subjects.json)
@@ -606,6 +608,8 @@ jobs:
           GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SUBJECT: ${{ needs.resolve.outputs.subject }}
           ACTIONS_CONCURRENCY_CAP: ${{ vars.ACTIONS_CONCURRENCY_CAP || '20' }}
+          # 自托管作业不占托管并发，review_slots.py 统计时排除
+          SELF_HOSTED_JOBS: ${{ vars.SELF_HOSTED_JOBS }}
         run: |
           set -uo pipefail
           # 检出的是 main，但审核槽可能切过分支：从 main 取一份脚本与 WBS 再计算
