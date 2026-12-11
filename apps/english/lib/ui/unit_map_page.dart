@@ -14,6 +14,7 @@ import '../data/progress_store.dart';
 import 'acceptance_page.dart';
 import '../domain/daily_session.dart';
 import 'daily_session_page.dart';
+import '../domain/session_entry.dart';
 import 'level_page.dart';
 import 'game_hub_page.dart';
 import 'story_intro_page.dart';
@@ -95,12 +96,32 @@ class _UnitMapPageState extends State<UnitMapPage> {
             hasLearn: gather.learnPoints.isNotEmpty,
             hasReview: gather.reviewPointNames.isNotEmpty,
           ),
-          // 新学与复习都在单元地图上进入据点：先回到地图。
-          onOpenLearn: () async => Navigator.of(context).pop(),
-          onOpenReview: () async => Navigator.of(context).pop(),
+          // 新学与复习直接打开对应关卡，结束后回到编排页；没有可开的关时退回地图。
+          onOpenLearn: () => _openFromSession(context, unit, progress, false),
+          onOpenReview: () => _openFromSession(context, unit, progress, true),
         ),
       ),
     );
+  }
+
+  Future<void> _openFromSession(
+    BuildContext context,
+    Unit unit,
+    Progress progress,
+    bool review,
+  ) async {
+    final path = progress.path(unit);
+    final pick = review ? reviewLevel : nextLearnLevel;
+    final level = pick(
+      path,
+      progress,
+      firstLevelLocked: widget.firstLevelLocked,
+    );
+    if (level == null) {
+      Navigator.of(context).pop();
+      return;
+    }
+    await _open(unit, progress, level);
   }
 
   void _showKnowledge(BuildContext context, Unit unit, Progress progress) {
