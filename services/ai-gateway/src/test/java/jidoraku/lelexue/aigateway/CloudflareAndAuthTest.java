@@ -82,6 +82,29 @@ class CloudflareAndAuthTest {
         assertThrows(ModelBackend.BackendUnavailableException.class, () -> backend().complete(req(List.of("x"))));
     }
 
+    private CloudflareBackend embedBackend(String model) {
+        var cfg = new CloudflareConfig("acct1", "secret-token", "@cf/test/model",
+            "http://127.0.0.1:" + server.getAddress().getPort(), 2000, model);
+        return new CloudflareBackend(cfg);
+    }
+
+    @Test
+    void embedParsesVectorsAndUsesEmbedModel() throws Exception {
+        reply = "{\"success\":true,\"result\":{\"data\":[[0.5,1.0],[2.0,3.0]]}}";
+        var v = embedBackend("@cf/test/embed").embed(req(List.of("a", "b")));
+        assertEquals(List.of(List.of(0.5, 1.0), List.of(2.0, 3.0)), v);
+        assertEquals("/accounts/acct1/ai/run/@cf/test/embed", path.get());
+        assertTrue(body.get().contains("\"text\""));
+    }
+
+    @Test
+    void embedUnavailableWhenModelMissingOrResponseMismatch() {
+        assertThrows(ModelBackend.BackendUnavailableException.class, () -> embedBackend(null).embed(req(List.of("a"))));
+        reply = "{\"success\":true,\"result\":{\"data\":[[1.0]]}}";
+        assertThrows(ModelBackend.BackendUnavailableException.class,
+            () -> embedBackend("@cf/test/embed").embed(req(List.of("a", "b"))));
+    }
+
     @Test
     void gatewayDegradesWhenCloudflareDown() {
         server.stop(0);
