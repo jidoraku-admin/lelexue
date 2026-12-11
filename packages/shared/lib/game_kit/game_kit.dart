@@ -38,13 +38,14 @@ class GameAnswer {
 /// 作答回调。由学科适配层注入，用于接收结果并决定计分与记录。
 typedef AnswerReporter = void Function(GameAnswer answer);
 
-/// 首批玩法的种类。第二批候选（拖拽搭建、排序）待项目总监确认后再加入。
+/// 玩法的种类。首批四个；第二批已加入拖拽搭建（S-20）与排序（S-21）。
 enum GameMechanicKind {
   match,
   fallingChoice,
   cardPlay,
   guess,
   dragBuild,
+  sort,
 }
 
 /// 玩法配置的公共部分。每种玩法各有一个子类。
@@ -266,6 +267,77 @@ class DragBuildConfig extends GameMechanicConfig {
 
   @override
   GameMechanicKind get kind => GameMechanicKind.dragBuild;
+}
+
+/// 排序条目。框架不读取 [label] 的含义。
+class SortItem {
+  const SortItem({required this.id, required this.label, this.hint});
+
+  final String id;
+  final String label;
+
+  /// 连续 3 次未全对后可展示的提示，仍不是答案。
+  final String? hint;
+}
+
+/// 排序方式：线性，或首尾相接的循环（任意旋转都算对，不接受反向）。
+enum SortMode { linear, cyclic }
+
+/// 一次提交的逐项结果。
+class SortResult {
+  const SortResult({
+    required this.attempt,
+    required this.inPlace,
+    required this.misplacedCritical,
+    required this.completed,
+  });
+
+  final int attempt;
+  final Map<String, bool> inPlace;
+
+  /// 错位的关键条目 id；提示文案由学科适配层负责。
+  final List<String> misplacedCritical;
+  final bool completed;
+}
+
+typedef SortResultReporter = void Function(SortResult result);
+
+/// 排序（docs/architecture/shared/game-kit.md §9）。
+class SortConfig extends GameMechanicConfig {
+  const SortConfig({
+    required super.onAnswer,
+    required this.id,
+    required this.items,
+    required this.expectedOrder,
+    required this.shuffleSeed,
+    this.mode = SortMode.linear,
+    this.groups = const [],
+    this.critical = const [],
+    this.lockCorrect = false,
+    this.allowHints = true,
+    this.onResult,
+  });
+
+  /// 题目 id，上报 [GameAnswer.itemId] 用。
+  final String id;
+
+  /// 3 至 8 项。
+  final List<SortItem> items;
+  final List<String> expectedOrder;
+  final SortMode mode;
+
+  /// 可互换组：组内条目在期望顺序中须连续，组内顺序不计对错（仅 linear）。
+  final List<List<String>> groups;
+  final List<String> critical;
+  final bool lockCorrect;
+
+  /// 学科可关闭连续 3 次未全对后的提示。
+  final bool allowHints;
+  final int shuffleSeed;
+  final SortResultReporter? onResult;
+
+  @override
+  GameMechanicKind get kind => GameMechanicKind.sort;
 }
 
 /// 玩法入口的抽象契约。框架各玩法实现这个接口。
