@@ -1,2 +1,5 @@
 # 构建产物（部署机 Web 构建输出）
 dist/
+# Python 编译缓存
+__pycache__/
+*.pyc
