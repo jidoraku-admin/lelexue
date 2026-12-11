@@ -67,6 +67,16 @@ const List<UnitSpec> mathUnitManifest = [
     unlockLevel: 2,
     correctText: '对啦！顺序排对了。',
   ),
+  UnitSpec(
+    unitNo: 3,
+    title: '量一量岛',
+    dataFile: 'assets/data/math-g3-unit03-items.json',
+    allowedGames: {'observe_choice'},
+    guideOpening: '视视：先从最小的毫米开始吧，1 厘米里藏着 10 个 1 毫米哦！',
+    entryText: '第 3 岛 量一量岛（10 个知识点，60 题）',
+    unlockLevel: 3,
+    correctText: '对啦！选对单位啦。',
+  ),
 ];
 
 /// 按单元号取清单；不存在时返回 null。
