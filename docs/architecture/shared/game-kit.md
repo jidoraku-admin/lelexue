@@ -162,3 +162,77 @@ SortResult { attempt: int, inPlace: Map<String,bool>, misplacedCritical: List<St
 
 - 单元测试由共通在 S-21 中写：线性与循环判定、`groups` 互换、非法配置、初始乱序不等于答案、`lockCorrect`、`critical` 上报、点选与拖动两种操作产生相同结果。
 - 学科测试只覆盖题目数据与适配层。S-21-e 由总监验收泳道按本节逐项核对。
+
+## 10. DragBuild 接口定义 v0.3（WBS S-20-a，2026-12-11）
+
+> 依据：WBS S-20-a；需求来源：数学 MA-13（方块搭建）、化学 F-01（E2 装置组装，含安全红线）、物理 PH-405（光路拖拽）与工坊 PH-W2、PH-W3、PH-W5；0010、0030 第 5 条解除、0075。
+> 状态：接口定义，交审核泳道定稿后由 S-20 实现。本节取代 §8.1 的草案；§8.1 的输入与规则保留，只增补以下字段。与 §9 SortOrder 共用 `GameMechanic`、`AnswerReporter` 与交互约束。
+> 范围：只定义交互、判定与数据字段，不含实现。
+
+### 10.1 配置与数据字段
+
+```text
+DragBuildConfig extends GameMechanicConfig {
+  id: String                      // 题目 id（上报 GameAnswer.itemId 用）
+  slots: List<DragSlot>           // DragSlot { id, acceptsKind: Set<String>, x, y, w, h }，1 至 12 个
+  parts: List<DragPart>           // DragPart { id, kind, label?, hint?, reusable: bool = false }，不少于槽位数
+  layout: BuildLayout             // free（槽位自由摆放，光路与装置图）| grid（行列网格，方块搭建）
+  solution?: Map<String,String>   // 槽位 id → 部件 id；有唯一正解时由学科给出
+  judge?: (Placements) -> JudgeResult   // 无唯一正解时由学科提供；solution 与 judge 至少给一个
+  ordered: bool = false           // true 时放置顺序也计入判定（如装置装配顺序）
+  checkMode: CheckMode            // onSubmit（默认）| onPlace（每次放置即判，用于光路等即时反馈）
+  critical?: List<String>         // 关键槽位 id（如化学安全红线）；放错时单独上报
+  lockCorrect: bool = false       // 判定后是否锁定已正确的槽位
+  shuffleSeed: int                // 部件托盘的初始排列种子，保证可复现
+}
+
+Placements = Map<String,String>   // slotId → partId（空槽不出现）
+JudgeResult { correct: bool, perSlot?: Map<String,bool> }
+```
+
+- `layout = grid` 时槽位以 `row`、`col` 取代 `x`、`y`，部件可重复使用（`reusable = true`）以支持方块搭建。
+- 与题目模型对接：题目 `itemType = build`（新增，需随 S-14 校验器登记），答案 `{ placements: {slotId: partId} }`；学科适配层映射为 `DragBuildConfig`，`ordered`、`critical`、`layout` 放题目 `extra`，校验器检查 id 一致、`solution` 引用有效、`kind` 兼容。
+
+### 10.2 交互
+
+1. 拖放：长按部件拖到槽位，松手吸附；放到不兼容（`acceptsKind` 不含该部件 `kind`）的槽位时弹回托盘，不算错误。
+2. 点选放置（无障碍与低龄兜底）：先点部件再点槽位；键盘用方向键与回车。与拖动并存，不得只做拖动。
+3. 撤回：支持撤回上一步与「清空重来」，均不计错误。
+4. 提交：`onSubmit` 模式有「检查」按钮，点了才判定；不做倒计时、不因超时扣分（0043、未成年人友好）。
+5. 反馈：判定后每个槽位显示正确或不正确；不直接显示正确部件。`lockCorrect = true` 时已正确的槽位锁定。
+6. 连续判定 3 次未全对后，可展示部件的 `hint`（有则显示），仍不显示答案；学科可关闭。
+7. 部件托盘按 `shuffleSeed` 排列，初始摆放不得已构成正解。
+
+### 10.3 判定规则
+
+- 有 `solution` 且无 `judge`：框架逐槽比对；`ordered = true` 时再比对放置顺序与 `solution` 声明顺序是否一致。
+- 有 `judge`：框架只调用并采信其返回；`perSlot` 缺省时只给整体对错，不逐槽标记。同时给出 `solution` 与 `judge` 时以 `judge` 为准。
+- 空槽视为不正确；全部槽位正确即「完成」。
+- 配置非法（id 重复、`solution` 引用不存在的槽位或部件、`kind` 不兼容、两者皆缺）时 `start` 抛 `ArgumentError`。
+- 框架不判断搭建结果的物理或化学含义，不读取 `label` 内容（同 §8.1）。
+
+### 10.4 输出
+
+每次判定上报一个 `GameAnswer`：`itemId = config.id`，`correct` 为整体是否全对，`durationMs` 为距上一次判定或开局的时间。逐槽结果与关键项通过附加回调给出，不改变 `GameAnswer`：
+
+```text
+typedef BuildResultReporter = void Function(BuildResult r);
+BuildResult { attempt: int, perSlot: Map<String,bool>?, wrongCritical: List<String>, completed: bool }
+```
+
+- `wrongCritical` 非空时，学科适配层负责展示安全提示（框架只给 id，不写文案）。化学 F-01 以此对应安全红线（chemistry.md §3）。
+- 不计分，不引用经验或掌握度；星级由学科适配层按 `attempt` 决定。
+
+### 10.5 与学科需求的对应
+
+| 需求 | 用法 |
+| --- | --- |
+| 数学 MA-13 方块搭建 | `layout = grid`，部件 `reusable`，用 `judge` 判体积、视图等（数学自己判） |
+| 化学 F-01 装置组装 | `free`，`ordered = true`，装配顺序错或安全相关槽位放错进 `wrongCritical` |
+| 物理 PH-405 光路 | `free`，`judge` 由物理判光路是否过焦点（对应 §8.4 第 2 条，物理在 PH-RV-68 确认形态）；可用 `onPlace` |
+| 物理工坊 PH-W2、W3、W5 | `free`，`solution` 或 `judge`，由物理适配层提供 |
+
+### 10.6 测试与验收
+
+- 单元测试由共通在 S-20 中写：`solution` 比对与 `ordered`、`judge` 采信、`kind` 不兼容弹回、非法配置、托盘初始不等于正解、`lockCorrect`、`critical` 上报、撤回与清空、点选与拖动结果一致、`onPlace` 模式。
+- 学科测试只覆盖题目数据与适配层。S-20-e 由总监验收泳道按本节逐项核对。
