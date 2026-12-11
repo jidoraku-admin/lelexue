@@ -28,5 +28,21 @@ class StartGateTest(unittest.TestCase):
         self.assertTrue(start_gate_blocked("开工条件：第一章 stage:acceptance 通过", U2))
 
 
+
+class ReviewTargetRowsTest(unittest.TestCase):
+    def test_fallbacks(self):
+        from review_dispatch import review_target_rows
+        rows = {
+            "MA-01": {"lane": "数学-01", "title": "x", "status": "已完成"},
+            "MA-12-b": {"lane": "数学-20", "title": "y", "status": "已完成"},
+            "MA-08": {"lane": "数学-08", "title": "z", "status": "进行中"},
+        }
+        rv = lambda t: {"lane": "数学-47", "title": t, "status": "待审"}
+        self.assertEqual(review_target_rows(rv("MA-08 产出审核"), "数学-08", rows), [rows["MA-08"]])
+        self.assertEqual(review_target_rows(rv("MA-12-b 产出审核"), "MA-12-b", rows), [rows["MA-12-b"]])
+        self.assertEqual(review_target_rows(rv("MA-01 产出审核（0032）"), "数学-9001", rows), [rows["MA-01"]])
+        self.assertEqual(review_target_rows(rv("其他"), "数学-9999", rows), [])
+
+
 if __name__ == "__main__":
     unittest.main()
