@@ -15,22 +15,22 @@ const registry = <String, String>{
 };
 
 const dir = '../../apps/english/assets/data/question_bank';
+const kpFile = '../../docs/data/english-g3a-knowledge-points.json';
 const audioIndex = '../../apps/english/assets/audio/audio_index.json';
 
 List<Map<String, dynamic>> load() {
-  final files =
-      Directory(dir)
-          .listSync()
-          .whereType<File>()
-          .where((f) => RegExp(r'unit\d+_[^/]*\.json$').hasMatch(f.path))
-          .toList()
-        ..sort((a, b) => a.path.compareTo(b.path));
+  final files = Directory(dir)
+      .listSync()
+      .whereType<File>()
+      .where((f) => RegExp(r'unit\d+_[^/]*\.json$').hasMatch(f.path))
+      .toList()
+    ..sort((a, b) => a.path.compareTo(b.path));
   final out = <Map<String, dynamic>>[];
   for (final f in files) {
     final d = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
     for (final q in (d['questions'] as List).cast<Map<String, dynamic>>()) {
-      final m = RegExp(r'^english\.g(\d+)\.v(\d)\.')
-          .firstMatch(q['id'] as String)!;
+      final m =
+          RegExp(r'^english\.g(\d+)\.v(\d)\.').firstMatch(q['id'] as String)!;
       out.add(<String, dynamic>{
         'subject': 'english',
         'stage': 'primary',
@@ -47,7 +47,8 @@ List<Map<String, dynamic>> load() {
 Iterable<Map<String, dynamic>> byKind(
   List<Map<String, dynamic>> all,
   String kind,
-) => all.where((q) => (q['answer'] as Map)['kind'] == kind);
+) =>
+    all.where((q) => (q['answer'] as Map)['kind'] == kind);
 
 void main() {
   final all = load();
@@ -82,9 +83,8 @@ void main() {
 
   test('第 3 节 #2：选择类选项互不相同，答案下标在范围内', () {
     for (final q in byKind(all, 'choice')) {
-      final texts = (q['options'] as List)
-          .map((o) => (o as Map)['text'])
-          .toList();
+      final texts =
+          (q['options'] as List).map((o) => (o as Map)['text']).toList();
       expect(texts.toSet().length, texts.length, reason: q['id'] as String);
       final i = (q['answer'] as Map)['index'] as int;
       expect(i >= 0 && i < texts.length, isTrue, reason: q['id'] as String);
@@ -136,6 +136,23 @@ void main() {
         'original',
         reason: q['id'] as String,
       );
+    }
+  });
+
+  test('第 3 节 #1：知识点均在 english-g3a-knowledge-points.json 内，且与所属单元一致', () {
+    final kp = jsonDecode(File(kpFile).readAsStringSync()) as Map;
+    final ids = <String>{
+      for (final u in (kp['units'] as Map).values)
+        for (final k in u as List) (k as Map)['id'] as String,
+    };
+    for (final q in all) {
+      final id = q['id'] as String;
+      final unit = RegExp(r'\.(u\d+)\.').firstMatch(id)!.group(1);
+      expect(q['unit'], unit, reason: id);
+      for (final k in (q['knowledgePoints'] as List).cast<String>()) {
+        expect(ids.contains(k), isTrue, reason: '$id: $k');
+        expect(k.contains('.$unit.'), isTrue, reason: id);
+      }
     }
   });
 
