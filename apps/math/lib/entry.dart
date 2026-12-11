@@ -218,7 +218,7 @@ class _MathEntryState extends State<MathEntry> {
           ElevatedButton(
             key: const Key('math-unit01'),
             onPressed: _openUnit01,
-            child: const Text('第 1 单元 观察物体（6 关）'),
+            child: const Text('第 1 单元 观察物体（6 个知识点，30 题）'),
           ),
           const SizedBox(height: 12),
           ElevatedButton(
