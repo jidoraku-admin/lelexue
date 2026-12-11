@@ -352,7 +352,7 @@ jobs:
             你是乐乐学项目的「${{ needs.resolve.outputs.label }}对话」，负责 #${{ needs.resolve.outputs.issue }}。
             签名格式为【工作类型｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】，工作类型按 CLAUDE.md（设计、开发、运营、能力）。
             这是无人值守运行，不要提问；大事由你决定并记录。
-            ${{ steps.dirty.outputs.count != '0' && format('【快速通道｜优先】本科有与 main 冲突（dirty）或 Flutter 检查失败（unstable）的 PR：{0}。本轮先解决，不领取新的开发行。对每个 PR：git fetch origin；git checkout 该 PR 的分支（不新开分支）；若 dirty 则 git merge origin/main 并解决冲突，冲突解决须保持该 PR 原有改动的意图；若 unstable 则按 PR 评论中的 Flutter 检查输出修复 analyze/test（例如 analyze 信息项，在本科目负责目录内修正或按 CI 口径配置 analysis_options）；只改本科目负责目录，以及该 PR 对应的 WBS 行「状态」列；提交并推送回原分支（禁止推送 main）；推送后在 #{1} 留一句结论（签名格式同上）。冲突无法安全解决（涉及他科文件或需要产品决定）时，给 #{1} 加 needs-decision 并附冲突文件列表后停止。', steps.dirty.outputs.list, needs.resolve.outputs.issue) || '' }}
+            ${{ steps.dirty.outputs.count != '0' && format('【快速通道｜优先】本科有与 main 冲突（dirty）、Flutter 检查失败（unstable）或当前 head 审核结论为需修复/需修改/不通过的 PR：{0}。本轮先解决，不领取新的开发行。对每个 PR：git fetch origin；git checkout 该 PR 的分支（不新开分支）；若 dirty 则 git merge origin/main 并解决冲突，冲突解决须保持该 PR 原有改动的意图；若 unstable 则按 PR 评论中的 Flutter 检查输出修复 analyze/test（例如 analyze 信息项，在本科目负责目录内修正或按 CI 口径配置 analysis_options）；若当前 head 已有「需修复/需修改/不通过」审核结论，则读取该 PR 下（评论与 review）最新的审核结论，逐项修复其中列出的全部修改项（含 WBS 状态列未回写等），修复后再自检一遍；只改本科目负责目录，以及该 PR 对应的 WBS 行「状态」列；提交并推送回原分支（禁止推送 main）；推送后在 #{1} 留一句结论（签名格式同上）。冲突无法安全解决（涉及他科文件或需要产品决定）时，给 #{1} 加 needs-decision 并附冲突文件列表后停止。', steps.dirty.outputs.list, needs.resolve.outputs.issue) || '' }}
             并行槽：你是本科目的第 ${{ matrix.slot }} 槽（同科目共 2 槽并行，各槽互不交叉）。
             已核实可认领泳道（由脚本依据 WBS 状态、PR 实际合并情况与依赖计算，这是认领的唯一依据，不要再凭 prose 判断阻塞）：
             ${{ steps.claim.outputs.list }}
@@ -467,8 +467,12 @@ jobs:
       - name: 审核前同步 main（不 force-push，冲突时仅记录）
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 用 LOOP_GH_TOKEN：GITHUB_TOKEN 产生的 github-actions[bot] 提交会让新 head 的检查变 action_required，
+          # 自动合并因此卡住（决定 0073）。未设置时退回 GITHUB_TOKEN。
+          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
+          # git push 也用 GH_TOKEN（清掉 checkout 写入的 GITHUB_TOKEN 认证头）
+          push_ref() { git -c http.https://github.com/.extraheader= push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:$1"; }
           N=${{ github.event.pull_request.number }}
           # 已合并或已关闭的 PR 不需要同步，直接退出（否则会在已结束的 PR 下误报冲突）
           if [ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$N" --jq .state)" != "open" ]; then
@@ -484,7 +488,7 @@ jobs:
           git fetch -q origin "$REF" main
           git checkout -q -B "$REF" "origin/$REF"
           if git merge -q --no-edit origin/main >/dev/null 2>&1; then
-            git push -q origin "HEAD:$REF" && echo "main 已合并（本地无冲突）。"
+            push_ref "$REF" && echo "main 已合并（本地无冲突）。"
             exit 0
           fi
           CONFLICTS=$(git diff --name-only --diff-filter=U)
@@ -492,7 +496,7 @@ jobs:
           OTHER=$(echo "$CONFLICTS" | grep -v -E '^docs/planning/wbs-[^/]+\.md$' | grep -v '^$' || true)
           if [ -n "$WBS" ] && [ -z "$OTHER" ] && python3 scripts/wbs/rowmerge.py $WBS; then
             git -c user.name="自动循环" -c user.email="noreply@anthropic.com" commit -q -m "merge main（WBS 按行 ID 合并，scripts/wbs/rowmerge.py）"
-            git push -q origin "HEAD:$REF" && echo "WBS 冲突已按行解决并推送。"
+            push_ref "$REF" && echo "WBS 冲突已按行解决并推送。"
             exit 0
           fi
           git merge --abort 2>/dev/null || true
