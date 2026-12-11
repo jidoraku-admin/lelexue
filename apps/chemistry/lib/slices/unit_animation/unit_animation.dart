@@ -66,6 +66,23 @@ const UnitAnimationSpec u3MoleculeSpec = UnitAnimationSpec(
   ],
 );
 
+/// 第四单元：自来水怎样变干净（u4_01，54 秒，S4 安全提示条）。
+const UnitAnimationSpec u4WaterSpec = UnitAnimationSpec(
+  animKey: 'u4_01',
+  title: '自来水怎样变干净',
+  safetyStates: {'S4'},
+  safetyText: '安全提示：蒸馏加热时要注意安全，不用火焰示范',
+  scenes: [
+    UnitScene('S0', 6, '河水怎样变成能喝的水？我们一步步来。'),
+    UnitScene('S1', 8, '先静置，大颗粒会沉到底部。'),
+    UnitScene('S2', 10, '过滤要一贴二低三靠，滤纸上留下不溶的杂质。'),
+    UnitScene('S3', 8, '活性炭能吸附色素和异味。'),
+    UnitScene('S4', 8, '蒸馏得到的水最纯，加热时要注意安全。'),
+    UnitScene('S5', 8, '沉降、过滤、吸附、蒸馏，净化程度一步比一步高。'),
+    UnitScene('END', 6, '现在你可以自己搭一个小净水器了。'),
+  ],
+);
+
 AnimationService buildUnitAnimationService(UnitAnimationSpec spec) {
   final s = DefaultAnimationService();
   s.register(
