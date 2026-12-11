@@ -26,10 +26,10 @@ void main() {
     }
   });
 
-  test('暂不登记 levels.json（登记见 PH-4L）', () {
+  test('已登记 levels.json（PH-4L）', () {
     final index = loader.parseIndex(
       File('assets/data/levels.json').readAsStringSync(),
     );
-    expect(index.any((e) => e.id == 'ch04-dispersion-concept'), isFalse);
+    expect(index.any((e) => e.id == 'ch04-dispersion-concept'), isTrue);
   });
 }
