@@ -1,0 +1,275 @@
+{
+  "_meta": {
+    "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
+    "subject": "chinese",
+    "unit": "第 4 单元（人教版三年级上册）词语接龙，CH-34",
+    "source": "按 CH-07-a 同字接龙规则原创出 4 题；接龙字均为本单元生字，词语为含该生字的通用规范词语",
+    "note": "原创题目，不含课文原文（0003）；status=draft，发布需审核记录；知识点按题编码 k041–k044；链规则放 params.chain，keys 与 options 一一对应"
+  },
+  "items": [
+    {
+      "id": "chinese.g3a.u04.i401",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "chinese.g3.v1.u04.k041"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「聚」。起始词语「聚会」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "聚集"
+        },
+        {
+          "text": "相聚"
+        },
+        {
+          "text": "宣传"
+        },
+        {
+          "text": "吞咽"
+        },
+        {
+          "text": "恐惧"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 13,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "聚会",
+          "startKey": "聚",
+          "keys": [
+            "聚",
+            "聚",
+            "宣",
+            "吞",
+            "恐"
+          ]
+        },
+        "hint": "看看哪些词语里也有「聚」字。"
+      },
+      "explanation": {
+        "text": "「聚集」「相聚」都含有「聚」字，可以接在「聚会」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 第 13 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u04.i402",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "chinese.g3.v1.u04.k042"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「宣」。起始词语「宣布」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "宣传"
+        },
+        {
+          "text": "宣读"
+        },
+        {
+          "text": "毁坏"
+        },
+        {
+          "text": "聚会"
+        },
+        {
+          "text": "恐惧"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 13,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "宣布",
+          "startKey": "宣",
+          "keys": [
+            "宣",
+            "宣",
+            "毁",
+            "聚",
+            "恐"
+          ]
+        },
+        "hint": "看看哪些词语里也有「宣」字。"
+      },
+      "explanation": {
+        "text": "「宣传」「宣读」都含有「宣」字，可以接在「宣布」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 第 13 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u04.i403",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "chinese.g3.v1.u04.k043"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「骨」。起始词语「骨头」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "骨架"
+        },
+        {
+          "text": "排骨"
+        },
+        {
+          "text": "吞咽"
+        },
+        {
+          "text": "胃口"
+        },
+        {
+          "text": "牙齿"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 12,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "骨头",
+          "startKey": "骨",
+          "keys": [
+            "骨",
+            "骨",
+            "吞",
+            "胃",
+            "齿"
+          ]
+        },
+        "hint": "看看哪些词语里也有「骨」字。"
+      },
+      "explanation": {
+        "text": "「骨架」「排骨」都含有「骨」字，可以接在「骨头」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 第 12 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u04.i404",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u04",
+      "knowledgePoints": [
+        "chinese.g3.v1.u04.k044"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「瘦」。起始词语「瘦小」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "瘦弱"
+        },
+        {
+          "text": "消瘦"
+        },
+        {
+          "text": "规矩"
+        },
+        {
+          "text": "希望"
+        },
+        {
+          "text": "联系"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 11,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "瘦小",
+          "startKey": "瘦",
+          "keys": [
+            "瘦",
+            "瘦",
+            "矩",
+            "希",
+            "联"
+          ]
+        },
+        "hint": "看看哪些词语里也有「瘦」字。"
+      },
+      "explanation": {
+        "text": "「瘦弱」「消瘦」都含有「瘦」字，可以接在「瘦小」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 4 单元 第 11 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}

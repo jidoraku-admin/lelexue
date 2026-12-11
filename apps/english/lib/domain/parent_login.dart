@@ -11,9 +11,16 @@ enum LoginError { invalidCredentials, locked, badRequest, network }
 
 /// 登录成功结果：只带 userId 与角色。
 class LoginSuccess {
-  const LoginSuccess({required this.userId, required this.kind});
+  const LoginSuccess({
+    required this.userId,
+    required this.kind,
+    this.sessionToken,
+    this.expiresAt,
+  });
   final String userId;
   final String kind; // PARENT 或 STUDENT
+  final String? sessionToken; // S-31-a：会话令牌，只放内存
+  final String? expiresAt;
 }
 
 /// 传输层响应（HTTP 状态码 + 响应体里的 error 字段）。
@@ -23,16 +30,22 @@ class LoginResponse {
     this.userId,
     this.kind,
     this.error,
+    this.sessionToken,
+    this.expiresAt,
   });
   final int status;
   final String? userId;
   final String? kind;
+  final String? sessionToken;
+  final String? expiresAt;
   final String? error;
 }
 
 /// 传输层：真实实现 POST /login，测试用假实现。网络异常抛出任意异常。
-typedef LoginTransport =
-    Future<LoginResponse> Function(String loginName, String password);
+typedef LoginTransport = Future<LoginResponse> Function(
+  String loginName,
+  String password,
+);
 
 /// 登录结果：成功或失败二选一。
 class LoginOutcome {
@@ -66,6 +79,10 @@ class ParentLoginController implements StudentIdentity {
 
   final LoginTransport _transport;
   String? _userId;
+  String? _sessionToken;
+
+  /// 会话令牌，仅内存持有，不落盘、不写日志。
+  String? get sessionToken => _sessionToken;
 
   @override
   String? get userId => _userId;
@@ -86,8 +103,14 @@ class ParentLoginController implements StudentIdentity {
     }
     if (r.status == 200 && r.userId != null && r.kind == 'PARENT') {
       _userId = r.userId;
+      _sessionToken = r.sessionToken;
       return LoginOutcome.success(
-        LoginSuccess(userId: r.userId!, kind: r.kind!),
+        LoginSuccess(
+          userId: r.userId!,
+          kind: r.kind!,
+          sessionToken: r.sessionToken,
+          expiresAt: r.expiresAt,
+        ),
       );
     }
     // 角色不符（学生账号走了家长入口）按凭证无效处理，不暴露账号类型。
@@ -101,5 +124,8 @@ class ParentLoginController implements StudentIdentity {
     });
   }
 
-  void logout() => _userId = null;
+  void logout() {
+    _userId = null;
+    _sessionToken = null;
+  }
 }
