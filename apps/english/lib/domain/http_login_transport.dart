@@ -22,7 +22,11 @@ LoginTransport httpLoginTransport({
         .post(
           Uri.parse('$base/api/identity/login'),
           headers: const {'content-type': 'application/json'},
-          body: jsonEncode({'loginName': loginName, 'password': password}),
+          body: jsonEncode({
+          'type': 'parent',
+          'loginName': loginName,
+          'password': password,
+        }),
         )
         .timeout(timeout);
     String? userId, kind, error;
