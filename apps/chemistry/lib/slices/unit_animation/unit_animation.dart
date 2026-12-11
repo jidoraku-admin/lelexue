@@ -117,6 +117,23 @@ const UnitAnimationSpec u6CarbonDioxideSpec = UnitAnimationSpec(
   ],
 );
 
+/// 第七单元：燃烧条件与灭火（u7_01，54 秒，安全提示条常驻，无火焰素材）。
+const UnitAnimationSpec u7CombustionSpec = UnitAnimationSpec(
+  animKey: 'u7_01',
+  title: '燃烧条件与灭火',
+  safetyStates: {'S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'END'},
+  safetyText: '安全提示：遇到火情要远离并报警',
+  scenes: [
+    UnitScene('S0', 6, '燃烧是怎么发生的？今天只看原理，不动手点火。'),
+    UnitScene('S1', 10, '三个条件同时满足，才会燃烧，缺一不可。'),
+    UnitScene('S2', 8, '盖上锅盖，隔绝氧气，火就灭了。'),
+    UnitScene('S3', 8, '浇水降温，温度低于着火点，燃烧停止。'),
+    UnitScene('S4', 8, '把可燃物移走，也能灭火。'),
+    UnitScene('S5', 8, '破坏任意一个条件，就能灭火。'),
+    UnitScene('END', 6, '遇到火情先远离、再报警，别逞强。'),
+  ],
+);
+
 AnimationService buildUnitAnimationService(UnitAnimationSpec spec) {
   final s = DefaultAnimationService();
   s.register(
