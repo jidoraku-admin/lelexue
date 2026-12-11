@@ -1,6 +1,6 @@
 # 物理第三章新玩法设计（PH-3D，物理-190）
 
-> 状态：设计稿，提交审核泳道（PH-RV-67）含定稿；定稿前不开发 PH-303 至 PH-306（硬性规则 1）。
+> 状态：已定稿（PH-RV-67，审核泳道，2026-12-11，基于 main 8399166d；被审 PR #2271 head 55681e5）。PH-303 至 PH-306 可开工。
 > 依据：WBS PH-3D、PH-303 至 PH-306；决定 0025 第 4 点（玩法分类）、0043（视觉健康）、0075（排期）；`docs/product/physics.md` 第 2.2、2.4、4、6.4 节与第三章关卡表；`docs/data/physics-g8a-ch02-06-knowledge-check.md` 第三章；`docs/architecture/shared/game-kit.md` 第 9 节（SortOrder v0.3）；`docs/product/physics-ch2-new-gameplay-design.md`（口径模板）；`docs/product/physics-ch1-boss-params.md`。
 > 本文件把第一、二章已验收口径套用到第三章，不改学习路径与游戏机制。排序关用共通 S-21，接口已在 game-kit 第 9 节定义，不新增需求（不需向 #23 提需求）。教材依据：人教版八年级上册第三章；情境、数据与文字原创，温度数值为示意。
 
