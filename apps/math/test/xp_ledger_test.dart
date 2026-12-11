@@ -26,9 +26,17 @@ void main() {
     expect(ledger.xp, 20);
   });
 
-  test('未声明发放经验的级别不计经验', () {
+  test('2★ 经验为 1★ 的 1.5 倍，且与 1★ 各发一次', () {
     final ledger = XpLedger();
+    expect(ledger.award([_draft(kp1, level: 2)]), 15);
     expect(ledger.award([_draft(kp1, level: 2)]), 0);
+    expect(ledger.award([_draft(kp1)]), 10);
+    expect(ledger.xp, 25);
+  });
+
+  test('未声明的级别（4★）不计经验', () {
+    final ledger = XpLedger();
+    expect(ledger.award([_draft(kp1, level: 4)]), 0);
     expect(ledger.xp, 0);
   });
 

@@ -1,0 +1,3520 @@
+{
+  "_meta": {
+    "format": "question-model v1（MA-34；2★ 应用题，规则见 docs/product/math-2star-3star-draft.md）",
+    "subject": "math",
+    "unit": "第 7 单元 复习与关联（人教版三年级上册）",
+    "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；13 个知识点各 6 题共 78 题；status=draft，发布需真人题库审核（0016）；MA-34 第 6 批（第 7 单元），第 1 单元后续批次导入"
+  },
+  "items": [
+    {
+      "id": "math.g3.v1.u07.a001",
+      "legacyId": "math.g3.v1.u07.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明每天读 12 页书，3 天一共读了多少页？"
+      },
+      "options": [
+        {
+          "text": "46"
+        },
+        {
+          "text": "36"
+        },
+        {
+          "text": "-64"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：用乘法，从个位开始一位一位乘，注意进位。"
+      },
+      "explanation": {
+        "text": "12 × 3 = 36。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a002",
+      "legacyId": "math.g3.v1.u07.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "每盒装 23 支笔，4 盒一共有多少支？"
+      },
+      "options": [
+        {
+          "text": "102"
+        },
+        {
+          "text": "-8"
+        },
+        {
+          "text": "92"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：用乘法，从个位开始一位一位乘，注意进位。"
+      },
+      "explanation": {
+        "text": "23 × 4 = 92。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a003",
+      "legacyId": "math.g3.v1.u07.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "每箱有 105 本本子，6 箱一共有多少本？"
+      },
+      "options": [
+        {
+          "text": "630"
+        },
+        {
+          "text": "640"
+        },
+        {
+          "text": "530"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：用乘法，从个位开始一位一位乘，注意进位。"
+      },
+      "explanation": {
+        "text": "105 × 6 = 630。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a004",
+      "legacyId": "math.g3.v1.u07.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "果园每筐装 214 个苹果，3 筐一共有多少个？"
+      },
+      "options": [
+        {
+          "text": "652"
+        },
+        {
+          "text": "642"
+        },
+        {
+          "text": "542"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：用乘法，从个位开始一位一位乘，注意进位。"
+      },
+      "explanation": {
+        "text": "214 × 3 = 642。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a005",
+      "legacyId": "math.g3.v1.u07.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "礼堂每排有 326 个座位，8 排一共有多少个座位？"
+      },
+      "options": [
+        {
+          "text": "2618"
+        },
+        {
+          "text": "2508"
+        },
+        {
+          "text": "2608"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：用乘法，从个位开始一位一位乘，注意进位。"
+      },
+      "explanation": {
+        "text": "326 × 8 = 2608。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a006",
+      "legacyId": "math.g3.v1.u07.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k001"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "工厂每小时做 418 个零件，5 小时做多少个？"
+      },
+      "options": [
+        {
+          "text": "2090"
+        },
+        {
+          "text": "2100"
+        },
+        {
+          "text": "1990"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：用乘法，从个位开始一位一位乘，注意进位。"
+      },
+      "explanation": {
+        "text": "418 × 5 = 2090。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a007",
+      "legacyId": "math.g3.v1.u07.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "仓库里有 4 个千、0 个百、7 个十、2 个一件货物，一共多少件？"
+      },
+      "options": [
+        {
+          "text": "472"
+        },
+        {
+          "text": "4072"
+        },
+        {
+          "text": "4702"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：没有的数位用 0 占位。"
+      },
+      "explanation": {
+        "text": "千位 4，百位 0，十位 7，个位 2，是 4072。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a008",
+      "legacyId": "math.g3.v1.u07.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "体育馆有 3 个千、5 个百、2 个十、6 个一个座位，一共有多少个座位？"
+      },
+      "options": [
+        {
+          "text": "3256"
+        },
+        {
+          "text": "5326"
+        },
+        {
+          "text": "3526"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：从高位写起。"
+      },
+      "explanation": {
+        "text": "3000 + 500 + 20 + 6 = 3526。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a009",
+      "legacyId": "math.g3.v1.u07.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小军家的门牌号是 3805，其中百位上的 8 表示几个百？"
+      },
+      "options": [
+        {
+          "text": "8"
+        },
+        {
+          "text": "80"
+        },
+        {
+          "text": "800"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：数字在哪一位，就表示几个这样的计数单位。"
+      },
+      "explanation": {
+        "text": "百位上的 8 表示 8 个百。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a010",
+      "legacyId": "math.g3.v1.u07.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个数的千位是 6，百位是 0，十位是 9，个位是 1，这个数是多少？"
+      },
+      "options": [
+        {
+          "text": "6901"
+        },
+        {
+          "text": "6091"
+        },
+        {
+          "text": "609"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：百位是 0，要用 0 占位。"
+      },
+      "explanation": {
+        "text": "写作 6091。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a011",
+      "legacyId": "math.g3.v1.u07.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "图书馆有 2 个千、1 个百、0 个十、8 个一本书，一共有多少本？"
+      },
+      "options": [
+        {
+          "text": "218"
+        },
+        {
+          "text": "2180"
+        },
+        {
+          "text": "2108"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：十位没有，要写 0。"
+      },
+      "explanation": {
+        "text": "2000 + 100 + 0 + 8 = 2108。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a012",
+      "legacyId": "math.g3.v1.u07.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k002"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "5207 本书中，百位上的数字是 2，它表示多少本？"
+      },
+      "options": [
+        {
+          "text": "200"
+        },
+        {
+          "text": "20"
+        },
+        {
+          "text": "2000"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：百位上的 2 表示 2 个百。"
+      },
+      "explanation": {
+        "text": "2 个百就是 200。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a013",
+      "legacyId": "math.g3.v1.u07.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小红有 24 张贴纸，送出 13 张，又买了 15 张，现在有多少张？算式 24 − 13 + 15"
+      },
+      "options": [
+        {
+          "text": "52"
+        },
+        {
+          "text": "26"
+        },
+        {
+          "text": "11"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：只有加减，从左往右依次算。"
+      },
+      "explanation": {
+        "text": "24 − 13 = 11，11 + 15 = 26。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a014",
+      "legacyId": "math.g3.v1.u07.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "水池有 40 升水，用去 25 升，又用去 8 升，还剩多少升？算式 40 − 25 − 8"
+      },
+      "options": [
+        {
+          "text": "23"
+        },
+        {
+          "text": "17"
+        },
+        {
+          "text": "7"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：从左往右依次减。"
+      },
+      "explanation": {
+        "text": "40 − 25 = 15，15 − 8 = 7。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a015",
+      "legacyId": "math.g3.v1.u07.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "每层 15 块积木，每个塔 5 层，搭 7 个塔，一共多少块？算式 15 × 5 × 7"
+      },
+      "options": [
+        {
+          "text": "525"
+        },
+        {
+          "text": "105"
+        },
+        {
+          "text": "375"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：只有乘法，从左往右算。"
+      },
+      "explanation": {
+        "text": "15 × 5 = 75，75 × 7 = 525。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a016",
+      "legacyId": "math.g3.v1.u07.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "72 个苹果平均分给 8 人，每人再买 3 个，每人共有几个？算式 72 ÷ 8 × 3"
+      },
+      "options": [
+        {
+          "text": "3"
+        },
+        {
+          "text": "27"
+        },
+        {
+          "text": "12"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：乘除同级，从左往右。"
+      },
+      "explanation": {
+        "text": "72 ÷ 8 = 9，9 × 3 = 27。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a017",
+      "legacyId": "math.g3.v1.u07.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "把 36 个球先平均分成 9 份，再把每份平均分给 2 人，每人几个？算式 36 ÷ 9 ÷ 2"
+      },
+      "options": [
+        {
+          "text": "8"
+        },
+        {
+          "text": "72"
+        },
+        {
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：连除，从左往右。"
+      },
+      "explanation": {
+        "text": "36 ÷ 9 = 4，4 ÷ 2 = 2。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a018",
+      "legacyId": "math.g3.v1.u07.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k003"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小华有 18 元，妈妈又给 7 元，买书花了 6 元，还剩多少元？算式 18 + 7 − 6"
+      },
+      "options": [
+        {
+          "text": "19"
+        },
+        {
+          "text": "17"
+        },
+        {
+          "text": "25"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：加减同级，从左往右。"
+      },
+      "explanation": {
+        "text": "18 + 7 = 25，25 − 6 = 19。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a019",
+      "legacyId": "math.g3.v1.u07.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小丽买 4 支铅笔，每支 3 元，再买 1 本 6 元的本子，一共用多少元？算式 4 × 3 + 6"
+      },
+      "options": [
+        {
+          "text": "30"
+        },
+        {
+          "text": "18"
+        },
+        {
+          "text": "12"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先乘，后加。"
+      },
+      "explanation": {
+        "text": "4 × 3 = 12，12 + 6 = 18。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a020",
+      "legacyId": "math.g3.v1.u07.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "买 1 个书包 72 元，再买 8 支笔，每支 6 元，一共多少元？算式 72 + 8 × 6"
+      },
+      "options": [
+        {
+          "text": "480"
+        },
+        {
+          "text": "60"
+        },
+        {
+          "text": "120"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先算 8 × 6。"
+      },
+      "explanation": {
+        "text": "8 × 6 = 48，72 + 48 = 120。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a021",
+      "legacyId": "math.g3.v1.u07.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小军有 50 元，买了 3 本书，每本 8 元，还剩多少元？算式 50 − 3 × 8"
+      },
+      "options": [
+        {
+          "text": "26"
+        },
+        {
+          "text": "376"
+        },
+        {
+          "text": "42"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先算乘法。"
+      },
+      "explanation": {
+        "text": "3 × 8 = 24，50 − 24 = 26。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a022",
+      "legacyId": "math.g3.v1.u07.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "算式 45 ÷ 5 + 7 × 2 的结果是多少？"
+      },
+      "options": [
+        {
+          "text": "14"
+        },
+        {
+          "text": "23"
+        },
+        {
+          "text": "29"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先算除法和乘法，再相加。"
+      },
+      "explanation": {
+        "text": "45 ÷ 5 = 9，7 × 2 = 14，9 + 14 = 23。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a023",
+      "legacyId": "math.g3.v1.u07.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "商店有 100 个气球，把 36 个气球平均分给 4 个班后，剩下多少个？算式 100 − 36 ÷ 4"
+      },
+      "options": [
+        {
+          "text": "16"
+        },
+        {
+          "text": "64"
+        },
+        {
+          "text": "91"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先除后减。"
+      },
+      "explanation": {
+        "text": "36 ÷ 4 = 9，100 − 9 = 91。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a024",
+      "legacyId": "math.g3.v1.u07.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k004"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "商店有 5 箱牛奶，每箱 24 瓶，已卖出 38 瓶，还剩多少瓶？算式 5 × 24 − 38"
+      },
+      "options": [
+        {
+          "text": "82"
+        },
+        {
+          "text": "62"
+        },
+        {
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先乘后减。"
+      },
+      "explanation": {
+        "text": "5 × 24 = 120，120 − 38 = 82。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a025",
+      "legacyId": "math.g3.v1.u07.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "25 个红球和 15 个蓝球放在一起，平均分给 8 人，每人几个？算式 (25 + 15) ÷ 8"
+      },
+      "options": [
+        {
+          "text": "28"
+        },
+        {
+          "text": "5"
+        },
+        {
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先算括号里面的。"
+      },
+      "explanation": {
+        "text": "25 + 15 = 40，40 ÷ 8 = 5。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a026",
+      "legacyId": "math.g3.v1.u07.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "每份 (182 − 18) 元，买 2 份一共多少元？算式 (182 − 18) × 2"
+      },
+      "options": [
+        {
+          "text": "182"
+        },
+        {
+          "text": "196"
+        },
+        {
+          "text": "328"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先算括号。"
+      },
+      "explanation": {
+        "text": "182 − 18 = 164，164 × 2 = 328。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a027",
+      "legacyId": "math.g3.v1.u07.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "3 个班各有 (12 + 8) 人，一共多少人？算式 (12 + 8) × 3"
+      },
+      "options": [
+        {
+          "text": "60"
+        },
+        {
+          "text": "44"
+        },
+        {
+          "text": "36"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先算括号。"
+      },
+      "explanation": {
+        "text": "12 + 8 = 20，20 × 3 = 60。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a028",
+      "legacyId": "math.g3.v1.u07.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小亮有 100 元，花了 (24 + 16) 元，还剩多少元？算式 100 − (24 + 16)"
+      },
+      "options": [
+        {
+          "text": "92"
+        },
+        {
+          "text": "60"
+        },
+        {
+          "text": "140"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：括号里的先算。"
+      },
+      "explanation": {
+        "text": "24 + 16 = 40，100 − 40 = 60。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a029",
+      "legacyId": "math.g3.v1.u07.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "每组 7 人，共 (9 − 4) 组，一共多少人？算式 7 × (9 − 4)"
+      },
+      "options": [
+        {
+          "text": "59"
+        },
+        {
+          "text": "63"
+        },
+        {
+          "text": "35"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先算括号里的减法。"
+      },
+      "explanation": {
+        "text": "9 − 4 = 5，7 × 5 = 35。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a030",
+      "legacyId": "math.g3.v1.u07.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k005"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "把 (36 + 12) 颗糖平均分给 6 个人，每人几颗？算式 (36 + 12) ÷ 6"
+      },
+      "options": [
+        {
+          "text": "8"
+        },
+        {
+          "text": "18"
+        },
+        {
+          "text": "14"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先算括号。"
+      },
+      "explanation": {
+        "text": "36 + 12 = 48，48 ÷ 6 = 8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a031",
+      "legacyId": "math.g3.v1.u07.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一块巧克力平均分成 4 份，小明吃了其中 3 份，吃了几分之几？"
+      },
+      "options": [
+        {
+          "text": "1/4"
+        },
+        {
+          "text": "3/4"
+        },
+        {
+          "text": "4/3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：分母是平均分的份数，分子是取的份数。"
+      },
+      "explanation": {
+        "text": "平均分的份数是分母，取的份数是分子，答案是 3/4。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a032",
+      "legacyId": "math.g3.v1.u07.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一根绳子平均分成 5 段，用了其中 2 段，用了几分之几？"
+      },
+      "options": [
+        {
+          "text": "5/2"
+        },
+        {
+          "text": "2/3"
+        },
+        {
+          "text": "2/5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：分母是平均分的份数，分子是取的份数。"
+      },
+      "explanation": {
+        "text": "平均分的份数是分母，取的份数是分子，答案是 2/5。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a033",
+      "legacyId": "math.g3.v1.u07.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一张纸平均分成 8 份，涂色 5 份，涂色部分占几分之几？"
+      },
+      "options": [
+        {
+          "text": "5/8"
+        },
+        {
+          "text": "3/8"
+        },
+        {
+          "text": "8/5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分母是平均分的份数，分子是取的份数。"
+      },
+      "explanation": {
+        "text": "平均分的份数是分母，取的份数是分子，答案是 5/8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a034",
+      "legacyId": "math.g3.v1.u07.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一盒有 6 个蛋糕，吃了 1 个，吃了几分之几？"
+      },
+      "options": [
+        {
+          "text": "6/1"
+        },
+        {
+          "text": "1/6"
+        },
+        {
+          "text": "1/5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：分母是平均分的份数，分子是取的份数。"
+      },
+      "explanation": {
+        "text": "平均分的份数是分母，取的份数是分子，答案是 1/6。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a035",
+      "legacyId": "math.g3.v1.u07.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个披萨平均切成 8 块，还剩 3 块，剩下的占几分之几？"
+      },
+      "options": [
+        {
+          "text": "5/8"
+        },
+        {
+          "text": "8/3"
+        },
+        {
+          "text": "3/8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：分母是平均分的份数，分子是取的份数。"
+      },
+      "explanation": {
+        "text": "平均分的份数是分母，取的份数是分子，答案是 3/8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a036",
+      "legacyId": "math.g3.v1.u07.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k006"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "把一桶水平均分成 3 份，倒出 2 份，倒出几分之几？"
+      },
+      "options": [
+        {
+          "text": "2/3"
+        },
+        {
+          "text": "3/2"
+        },
+        {
+          "text": "1/3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分母是平均分的份数，分子是取的份数。"
+      },
+      "explanation": {
+        "text": "平均分的份数是分母，取的份数是分子，答案是 2/3。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a037",
+      "legacyId": "math.g3.v1.u07.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明吃了一块蛋糕的 3/8，妹妹吃了 2/8，两人一共吃了几分之几？"
+      },
+      "options": [
+        {
+          "text": "5/16"
+        },
+        {
+          "text": "5/8"
+        },
+        {
+          "text": "1/8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：分母相同，分母不变，分子相加或相减。"
+      },
+      "explanation": {
+        "text": "3/8 + 2/8 = 5/8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a038",
+      "legacyId": "math.g3.v1.u07.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一条绳子用掉 2/9，又用掉 4/9，一共用了几分之几？"
+      },
+      "options": [
+        {
+          "text": "6/18"
+        },
+        {
+          "text": "2/9"
+        },
+        {
+          "text": "6/9"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：分母相同，分母不变，分子相加或相减。"
+      },
+      "explanation": {
+        "text": "2/9 + 4/9 = 6/9。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a039",
+      "legacyId": "math.g3.v1.u07.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "水桶有 5/7 桶水，倒出 2/7 桶，还剩几分之几桶？"
+      },
+      "options": [
+        {
+          "text": "3/7"
+        },
+        {
+          "text": "7/7"
+        },
+        {
+          "text": "3/0"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分母相同，分母不变，分子相加或相减。"
+      },
+      "explanation": {
+        "text": "5/7 − 2/7 = 3/7。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a040",
+      "legacyId": "math.g3.v1.u07.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一盘水果吃了 1/6，又吃了 3/6，一共吃了几分之几？"
+      },
+      "options": [
+        {
+          "text": "4/12"
+        },
+        {
+          "text": "4/6"
+        },
+        {
+          "text": "2/6"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：分母相同，分母不变，分子相加或相减。"
+      },
+      "explanation": {
+        "text": "1/6 + 3/6 = 4/6。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a041",
+      "legacyId": "math.g3.v1.u07.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "布料有 7/10 米，用去 4/10 米，还剩几分之几米？"
+      },
+      "options": [
+        {
+          "text": "11/10"
+        },
+        {
+          "text": "3/0"
+        },
+        {
+          "text": "3/10"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：分母相同，分母不变，分子相加或相减。"
+      },
+      "explanation": {
+        "text": "7/10 − 4/10 = 3/10。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a042",
+      "legacyId": "math.g3.v1.u07.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k007"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小红已做了作业的 3/5，还要做几分之几才做完？（整份是 5/5）"
+      },
+      "options": [
+        {
+          "text": "2/5"
+        },
+        {
+          "text": "3/5"
+        },
+        {
+          "text": "8/5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：分母相同，分母不变，分子相加或相减。"
+      },
+      "explanation": {
+        "text": "5/5 − 3/5 = 2/5。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a043",
+      "legacyId": "math.g3.v1.u07.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "从学校到公园是 3 千米，合多少米？"
+      },
+      "options": [
+        {
+          "text": "300"
+        },
+        {
+          "text": "3000"
+        },
+        {
+          "text": "30"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：想想相邻单位之间的进率。"
+      },
+      "explanation": {
+        "text": "1 千米 = 1000 米，3 × 1000 = 3000。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a044",
+      "legacyId": "math.g3.v1.u07.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一支铅笔长 18 厘米，合多少毫米？"
+      },
+      "options": [
+        {
+          "text": "18"
+        },
+        {
+          "text": "1800"
+        },
+        {
+          "text": "180"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：想想相邻单位之间的进率。"
+      },
+      "explanation": {
+        "text": "1 厘米 = 10 毫米，18 × 10 = 180。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a045",
+      "legacyId": "math.g3.v1.u07.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明身高 135 厘米，是 1 米多少厘米？"
+      },
+      "options": [
+        {
+          "text": "35"
+        },
+        {
+          "text": "135"
+        },
+        {
+          "text": "100"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想想相邻单位之间的进率。"
+      },
+      "explanation": {
+        "text": "1 米 = 100 厘米，135 − 100 = 35。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a046",
+      "legacyId": "math.g3.v1.u07.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "跑道长 2 千米 500 米，合多少米？"
+      },
+      "options": [
+        {
+          "text": "2050"
+        },
+        {
+          "text": "2500"
+        },
+        {
+          "text": "250"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：想想相邻单位之间的进率。"
+      },
+      "explanation": {
+        "text": "2000 + 500 = 2500。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a047",
+      "legacyId": "math.g3.v1.u07.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "课桌长 8 分米，合多少厘米？"
+      },
+      "options": [
+        {
+          "text": "800"
+        },
+        {
+          "text": "8"
+        },
+        {
+          "text": "80"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：想想相邻单位之间的进率。"
+      },
+      "explanation": {
+        "text": "1 分米 = 10 厘米，8 × 10 = 80。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a048",
+      "legacyId": "math.g3.v1.u07.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k008"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一条路长 6000 米，合多少千米？"
+      },
+      "options": [
+        {
+          "text": "6"
+        },
+        {
+          "text": "60"
+        },
+        {
+          "text": "600"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想想相邻单位之间的进率。"
+      },
+      "explanation": {
+        "text": "6000 ÷ 1000 = 6。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a049",
+      "legacyId": "math.g3.v1.u07.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一袋大米重 5 千克，合多少克？"
+      },
+      "options": [
+        {
+          "text": "500"
+        },
+        {
+          "text": "5000"
+        },
+        {
+          "text": "50"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：想想 1 千克 = 1000 克，1 吨 = 1000 千克。"
+      },
+      "explanation": {
+        "text": "1 千克 = 1000 克，5 × 1000 = 5000。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a050",
+      "legacyId": "math.g3.v1.u07.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一辆卡车载重 3 吨，合多少千克？"
+      },
+      "options": [
+        {
+          "text": "300"
+        },
+        {
+          "text": "30"
+        },
+        {
+          "text": "3000"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：想想 1 千克 = 1000 克，1 吨 = 1000 千克。"
+      },
+      "explanation": {
+        "text": "1 吨 = 1000 千克，3 × 1000 = 3000。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a051",
+      "legacyId": "math.g3.v1.u07.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个鸡蛋约重 50（ ）。"
+      },
+      "options": [
+        {
+          "text": "克"
+        },
+        {
+          "text": "千克"
+        },
+        {
+          "text": "吨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想想 1 千克 = 1000 克，1 吨 = 1000 千克。"
+      },
+      "explanation": {
+        "text": "鸡蛋很轻，用克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a052",
+      "legacyId": "math.g3.v1.u07.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一头大象约重 4（ ）。"
+      },
+      "options": [
+        {
+          "text": "克"
+        },
+        {
+          "text": "吨"
+        },
+        {
+          "text": "厘米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：想想 1 千克 = 1000 克，1 吨 = 1000 千克。"
+      },
+      "explanation": {
+        "text": "大象很重，用吨；厘米是长度单位。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a053",
+      "legacyId": "math.g3.v1.u07.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "2 千克 300 克合多少克？"
+      },
+      "options": [
+        {
+          "text": "230"
+        },
+        {
+          "text": "2030"
+        },
+        {
+          "text": "2300"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：想想 1 千克 = 1000 克，1 吨 = 1000 千克。"
+      },
+      "explanation": {
+        "text": "2000 + 300 = 2300。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a054",
+      "legacyId": "math.g3.v1.u07.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k009"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "7000 千克合多少吨？"
+      },
+      "options": [
+        {
+          "text": "7"
+        },
+        {
+          "text": "70"
+        },
+        {
+          "text": "700"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想想 1 千克 = 1000 克，1 吨 = 1000 千克。"
+      },
+      "explanation": {
+        "text": "7000 ÷ 1000 = 7。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a055",
+      "legacyId": "math.g3.v1.u07.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "要量出两根木桩之间的距离，应该画哪种线？"
+      },
+      "options": [
+        {
+          "text": "射线"
+        },
+        {
+          "text": "线段"
+        },
+        {
+          "text": "直线"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：线段有两个端点，射线有一个端点，直线没有端点。"
+      },
+      "explanation": {
+        "text": "线段有两个端点，能量出长度。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a056",
+      "legacyId": "math.g3.v1.u07.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "手电筒的光从一点出发向一个方向无限延伸，像什么？"
+      },
+      "options": [
+        {
+          "text": "线段"
+        },
+        {
+          "text": "直线"
+        },
+        {
+          "text": "射线"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：线段有两个端点，射线有一个端点，直线没有端点。"
+      },
+      "explanation": {
+        "text": "只有一个端点，向一端无限延伸，是射线。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a057",
+      "legacyId": "math.g3.v1.u07.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个角比直角小，这个角是什么角？"
+      },
+      "options": [
+        {
+          "text": "锐角"
+        },
+        {
+          "text": "钝角"
+        },
+        {
+          "text": "直角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：线段有两个端点，射线有一个端点，直线没有端点。"
+      },
+      "explanation": {
+        "text": "小于直角的角是锐角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a058",
+      "legacyId": "math.g3.v1.u07.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "钟面 3 时整，时针和分针成什么角？"
+      },
+      "options": [
+        {
+          "text": "锐角"
+        },
+        {
+          "text": "直角"
+        },
+        {
+          "text": "钝角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：线段有两个端点，射线有一个端点，直线没有端点。"
+      },
+      "explanation": {
+        "text": "3 时整正好是直角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a059",
+      "legacyId": "math.g3.v1.u07.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一个角比直角大、比平角小，这个角是什么角？"
+      },
+      "options": [
+        {
+          "text": "锐角"
+        },
+        {
+          "text": "直角"
+        },
+        {
+          "text": "钝角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：线段有两个端点，射线有一个端点，直线没有端点。"
+      },
+      "explanation": {
+        "text": "大于直角小于平角是钝角。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a060",
+      "legacyId": "math.g3.v1.u07.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k010"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "过两个点可以画出几条直线？"
+      },
+      "options": [
+        {
+          "text": "1 条"
+        },
+        {
+          "text": "2 条"
+        },
+        {
+          "text": "无数条"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：线段有两个端点，射线有一个端点，直线没有端点。"
+      },
+      "explanation": {
+        "text": "过两点只能画 1 条直线。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a061",
+      "legacyId": "math.g3.v1.u07.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k011"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小丽有 2 件上衣、3 条裙子，各选 1 件，共有几种搭配？"
+      },
+      "options": [
+        {
+          "text": "5"
+        },
+        {
+          "text": "6"
+        },
+        {
+          "text": "8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：第一类的每一种，都能和第二类的每一种搭配。"
+      },
+      "explanation": {
+        "text": "2 × 3 = 6。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a062",
+      "legacyId": "math.g3.v1.u07.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k011"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "早餐有 3 种主食、4 种饮料，各选 1 种，有几种搭配？"
+      },
+      "options": [
+        {
+          "text": "7"
+        },
+        {
+          "text": "15"
+        },
+        {
+          "text": "12"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：第一类的每一种，都能和第二类的每一种搭配。"
+      },
+      "explanation": {
+        "text": "3 × 4 = 12。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a063",
+      "legacyId": "math.g3.v1.u07.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k011"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "有 4 种冰淇淋口味、3 种甜筒，各选 1 种，有几种搭配？"
+      },
+      "options": [
+        {
+          "text": "12"
+        },
+        {
+          "text": "7"
+        },
+        {
+          "text": "16"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：第一类的每一种，都能和第二类的每一种搭配。"
+      },
+      "explanation": {
+        "text": "4 × 3 = 12。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a064",
+      "legacyId": "math.g3.v1.u07.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k011"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "有 5 顶帽子、2 条围巾，各选 1 件，有几种搭配？"
+      },
+      "options": [
+        {
+          "text": "7"
+        },
+        {
+          "text": "10"
+        },
+        {
+          "text": "15"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：第一类的每一种，都能和第二类的每一种搭配。"
+      },
+      "explanation": {
+        "text": "5 × 2 = 10。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a065",
+      "legacyId": "math.g3.v1.u07.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k011"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "从 A 到 B 有 3 条路，从 B 到 C 有 3 条路，从 A 经 B 到 C 有几种走法？"
+      },
+      "options": [
+        {
+          "text": "6"
+        },
+        {
+          "text": "12"
+        },
+        {
+          "text": "9"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：第一类的每一种，都能和第二类的每一种搭配。"
+      },
+      "explanation": {
+        "text": "3 × 3 = 9。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a066",
+      "legacyId": "math.g3.v1.u07.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k011"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "有 4 本故事书、5 本科学书，各选 1 本，有几种选法？"
+      },
+      "options": [
+        {
+          "text": "20"
+        },
+        {
+          "text": "9"
+        },
+        {
+          "text": "24"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：第一类的每一种，都能和第二类的每一种搭配。"
+      },
+      "explanation": {
+        "text": "4 × 5 = 20。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a067",
+      "legacyId": "math.g3.v1.u07.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k012"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "3 位同学互相下一盘棋（每两人下一盘），一共几盘？"
+      },
+      "options": [
+        {
+          "text": "6"
+        },
+        {
+          "text": "3"
+        },
+        {
+          "text": "9"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：A 与 B 和 B 与 A 是同一场，别重复数。"
+      },
+      "explanation": {
+        "text": "2+1 = 3。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a068",
+      "legacyId": "math.g3.v1.u07.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k012"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "4 个班踢足球循环赛，每两个班踢一场，一共几场？"
+      },
+      "options": [
+        {
+          "text": "12"
+        },
+        {
+          "text": "16"
+        },
+        {
+          "text": "6"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：A 与 B 和 B 与 A 是同一场，别重复数。"
+      },
+      "explanation": {
+        "text": "3+2+1 = 6。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a069",
+      "legacyId": "math.g3.v1.u07.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k012"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "5 位同学互相握手一次，一共握几次？"
+      },
+      "options": [
+        {
+          "text": "10"
+        },
+        {
+          "text": "20"
+        },
+        {
+          "text": "25"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：A 与 B 和 B 与 A 是同一场，别重复数。"
+      },
+      "explanation": {
+        "text": "4+3+2+1 = 10。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a070",
+      "legacyId": "math.g3.v1.u07.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k012"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "6 个小组两两比赛一次，一共几场？"
+      },
+      "options": [
+        {
+          "text": "30"
+        },
+        {
+          "text": "15"
+        },
+        {
+          "text": "36"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：A 与 B 和 B 与 A 是同一场，别重复数。"
+      },
+      "explanation": {
+        "text": "5+4+3+2+1 = 15。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a071",
+      "legacyId": "math.g3.v1.u07.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k012"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "7 人参加乒乓球循环赛，每两人赛一场，一共几场？"
+      },
+      "options": [
+        {
+          "text": "42"
+        },
+        {
+          "text": "49"
+        },
+        {
+          "text": "21"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：A 与 B 和 B 与 A 是同一场，别重复数。"
+      },
+      "explanation": {
+        "text": "6+5+4+3+2+1 = 21。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a072",
+      "legacyId": "math.g3.v1.u07.k012",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k012"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "8 个队互相比赛一次，一共几场？"
+      },
+      "options": [
+        {
+          "text": "28"
+        },
+        {
+          "text": "56"
+        },
+        {
+          "text": "64"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：A 与 B 和 B 与 A 是同一场，别重复数。"
+      },
+      "explanation": {
+        "text": "7+6+5+4+3+2+1 = 28。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a073",
+      "legacyId": "math.g3.v1.u07.k013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k013"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小芳跳了 160 个，比小红多跳 8 个，小红跳了多少个？"
+      },
+      "options": [
+        {
+          "text": "168"
+        },
+        {
+          "text": "152"
+        },
+        {
+          "text": "8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：小芳多，所以小红比 160 少。"
+      },
+      "explanation": {
+        "text": "160 − 8 = 152。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a074",
+      "legacyId": "math.g3.v1.u07.k013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k013"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小亮有 20 个标本，比小军的 2 倍还多 4 个，小军有几个？"
+      },
+      "options": [
+        {
+          "text": "12"
+        },
+        {
+          "text": "24"
+        },
+        {
+          "text": "8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先去掉多的 4 个，再除以 2。"
+      },
+      "explanation": {
+        "text": "(20 − 4) ÷ 2 = 8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a075",
+      "legacyId": "math.g3.v1.u07.k013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k013"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "果园有苹果树 32 棵，梨树的棵数是苹果树的 3 倍，梨树有几棵？"
+      },
+      "options": [
+        {
+          "text": "96"
+        },
+        {
+          "text": "35"
+        },
+        {
+          "text": "29"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：几倍用乘法。"
+      },
+      "explanation": {
+        "text": "32 × 3 = 96。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a076",
+      "legacyId": "math.g3.v1.u07.k013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k013"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "一本书 198 页，每天读 50 页，大约几天读完？"
+      },
+      "options": [
+        {
+          "text": "3"
+        },
+        {
+          "text": "4"
+        },
+        {
+          "text": "5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：把 198 看成 200 来估算。"
+      },
+      "explanation": {
+        "text": "200 ÷ 50 = 4。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a077",
+      "legacyId": "math.g3.v1.u07.k013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k013"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明有 15 张卡片，是小华的 3 倍，小华有几张？"
+      },
+      "options": [
+        {
+          "text": "45"
+        },
+        {
+          "text": "18"
+        },
+        {
+          "text": "5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：已知倍数求一倍数，用除法。"
+      },
+      "explanation": {
+        "text": "15 ÷ 3 = 5。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.a078",
+      "legacyId": "math.g3.v1.u07.k013",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k013"
+      ],
+      "itemType": "math.apply_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "哥哥有 36 元，比弟弟的 4 倍还多 4 元，弟弟有几元？"
+      },
+      "options": [
+        {
+          "text": "8"
+        },
+        {
+          "text": "9"
+        },
+        {
+          "text": "32"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先去掉多出的 4 元。"
+      },
+      "explanation": {
+        "text": "(36 − 4) ÷ 4 = 8。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}

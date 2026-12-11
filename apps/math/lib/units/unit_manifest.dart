@@ -1,6 +1,18 @@
 // 单元清单（MA-30，#2053）：每个单元一条记录，入口菜单、岛屿表、加载器都从这里读取。
 // 第 2 单元起只需新增一条清单与一个数据文件，不改代码（0030 第 5 项）。
 
+/// 单元附带的学习辅助工具（MA-24 定稿；只辅助，不给答案）。
+/// 开放等级不单独存放：取所属单元的 unlockLevel。
+class ToolSpec {
+  const ToolSpec({required this.id, required this.name});
+
+  /// 工具编号，如 tool-u02-order。
+  final String id;
+
+  /// 工具名称（占位文案）。
+  final String name;
+}
+
 /// 一个教材单元的配置。
 class UnitSpec {
   const UnitSpec({
@@ -13,6 +25,9 @@ class UnitSpec {
     required this.unlockLevel,
     this.correctText = '对啦！你已经会从不同的地方看啦。',
     this.conceptKey,
+    this.conceptKeys = const [],
+    this.tool,
+    this.applyDataFile,
   });
 
   /// 教材单元号（也是岛屿编号）。
@@ -23,6 +38,9 @@ class UnitSpec {
 
   /// 题目数据资源路径；数据尚未入库的单元为 null（只开放入口）。
   final String? dataFile;
+
+  /// 2★ 应用题数据资源路径（MA-34，题型 math.apply_choice）；尚未导入的单元为 null。
+  final String? applyDataFile;
 
   /// 允许的题型（itemType 去掉 `math.` 前缀）。
   final Set<String> allowedGames;
@@ -42,6 +60,12 @@ class UnitSpec {
   /// 概念动画键，可为空。
   final String? conceptKey;
 
+  /// 单元内全部概念动画键（MA-32-b；同一单元两段以 _a、_b 结尾，见 MA-30 约定）。
+  final List<String> conceptKeys;
+
+  /// 本单元的工具；第 1 单元为 null（总监裁定不含工具）。
+  final ToolSpec? tool;
+
   bool get hasData => dataFile != null;
 }
 
@@ -51,7 +75,8 @@ const List<UnitSpec> mathUnitManifest = [
     unitNo: 1,
     title: '观察物体',
     dataFile: 'assets/data/math-g3-unit01-items.json',
-    allowedGames: {'match_viewpoint', 'observe_choice'},
+    applyDataFile: 'assets/data/math-g3-unit01-apply-items.json',
+    allowedGames: {'match_viewpoint', 'observe_choice', 'apply_choice'},
     guideOpening: '视视：我是视视！同一个东西，换个地方看，样子可能不一样哦。',
     entryText: '第 1 单元 观察物体（6 个知识点，30 题）',
     unlockLevel: 1,
@@ -61,60 +86,74 @@ const List<UnitSpec> mathUnitManifest = [
     unitNo: 2,
     title: '混合运算',
     dataFile: 'assets/data/math-g3-unit02-items.json',
-    allowedGames: {'observe_choice'},
+    applyDataFile: 'assets/data/math-g3-unit02-apply-items.json',
+    allowedGames: {'observe_choice', 'apply_choice'},
     guideOpening: '视视：先算哪一步？顺序对了，答案就对啦！',
     entryText: '第 2 岛 混合运算（11 个知识点，66 题）',
     unlockLevel: 2,
+    conceptKey: 'u02_order_a',
+    conceptKeys: ['u02_order_a', 'u02_paren_b'],
+    tool: ToolSpec(id: 'tool-u02-order', name: '算序笔'),
     correctText: '对啦！顺序排对了。',
   ),
   UnitSpec(
     unitNo: 3,
     title: '量一量岛',
     dataFile: 'assets/data/math-g3-unit03-items.json',
-    allowedGames: {'observe_choice'},
+    applyDataFile: 'assets/data/math-g3-unit03-apply-items.json',
+    allowedGames: {'observe_choice', 'apply_choice'},
     guideOpening: '视视：先从最小的毫米开始吧，1 厘米里藏着 10 个 1 毫米哦！',
     entryText: '第 3 岛 量一量岛（10 个知识点，60 题）',
     unlockLevel: 3,
+    tool: ToolSpec(id: 'tool-u03-ruler', name: '刻度尺'),
     correctText: '对啦！选对单位啦。',
   ),
   UnitSpec(
     unitNo: 4,
     title: '乘法游乐园',
     dataFile: 'assets/data/math-g3-unit04-items.json',
-    allowedGames: {'observe_choice'},
+    applyDataFile: 'assets/data/math-g3-unit04-apply-items.json',
+    allowedGames: {'observe_choice', 'apply_choice'},
     guideOpening: '视视：先从最简单的开始吧，20 元的过山车，3 个人要多少钱呢？',
     entryText: '第 4 岛 乘法游乐园（12 个知识点，72 题）',
     unlockLevel: 4,
+    tool: ToolSpec(id: 'tool-u04-grid', name: '竖式格'),
     correctText: '对啦！乘得对！',
   ),
   UnitSpec(
     unitNo: 5,
     title: '线角岛',
     dataFile: 'assets/data/math-g3-unit05-items.json',
-    allowedGames: {'observe_choice'},
+    applyDataFile: 'assets/data/math-g3-unit05-apply-items.json',
+    allowedGames: {'observe_choice', 'apply_choice'},
     guideOpening: '视视：先来数一数，拉紧的线有几个端点吧！',
     entryText: '第 5 岛 线角岛（9 个知识点，54 题）',
     unlockLevel: 5,
+    tool: ToolSpec(id: 'tool-u05-corner', name: '角卡'),
     correctText: '对啦！答对啦！',
   ),
   UnitSpec(
     unitNo: 6,
     title: '分数小岛',
     dataFile: 'assets/data/math-g3-unit06-items.json',
-    allowedGames: {'observe_choice'},
+    applyDataFile: 'assets/data/math-g3-unit06-apply-items.json',
+    allowedGames: {'observe_choice', 'apply_choice'},
     guideOpening: '视视：把一个月饼平均分成 2 份，每份是它的几分之几呢？',
     entryText: '第 6 岛 分数小岛（10 个知识点，60 题）',
     unlockLevel: 6,
+    tool: ToolSpec(id: 'tool-u06-fraction', name: '分块条'),
     correctText: '对啦！分得对！',
   ),
   UnitSpec(
     unitNo: 7,
     title: '复习总站',
     dataFile: 'assets/data/math-g3-unit07-items.json',
-    allowedGames: {'observe_choice'},
+    applyDataFile: 'assets/data/math-g3-unit07-apply-items.json',
+    allowedGames: {'observe_choice', 'apply_choice'},
     guideOpening: '视视：先热热身吧，12 × 3 等于多少呢？',
     entryText: '第 7 岛 复习总站（13 个知识点，78 题）',
     unlockLevel: 7,
+    tool: ToolSpec(id: 'tool-u07-review', name: '回看册'),
     correctText: '对啦！复习得真棒！',
   ),
 ];

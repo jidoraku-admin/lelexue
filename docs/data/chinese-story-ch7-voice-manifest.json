@@ -1,0 +1,44 @@
+{
+  "chapter": 7,
+  "source": "docs/data/chinese-story-ch7.json",
+  "note": "CH-50 配音稿清单，供 CI 离线 TTS（决定 0068 Piper）生成；音频暂未入库。{玩家} 朗读时替换为“小朋友”。上线前总监验收（0026）。",
+  "status": "audio-pending",
+  "lines": [
+    {
+      "id": "ch7-01",
+      "file": "ch7-01.wav",
+      "role": "旁白",
+      "text": "观察亭静，翠鸟落岸。"
+    },
+    {
+      "id": "ch7-02",
+      "file": "ch7-02.wav",
+      "role": "小芽",
+      "text": "小芽：“小朋友，察，翠鸟！”"
+    },
+    {
+      "id": "ch7-03",
+      "file": "ch7-03.wav",
+      "role": "旁白",
+      "text": "翠鸟羽蓝，捕，吞，静。"
+    },
+    {
+      "id": "ch7-04",
+      "file": "ch7-04.wav",
+      "role": "旁白",
+      "text": "小朋友读：翠，羽，蓝，捕。"
+    },
+    {
+      "id": "ch7-05",
+      "file": "ch7-05.wav",
+      "role": "翠鸟",
+      "text": "翠鸟喜：“静，察，准！”"
+    },
+    {
+      "id": "ch7-06",
+      "file": "ch7-06.wav",
+      "role": "旁白",
+      "text": "观察亭静，小芽喜。"
+    }
+  ]
+}

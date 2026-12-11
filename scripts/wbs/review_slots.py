@@ -123,13 +123,26 @@ def on_self_hosted(r, jobs=None):
     return bool(m and path.endswith("subject-role-loop.yml") and f"{m.group(1)}-{m.group(2)}" in names)
 
 
+STALE_QUEUE_MIN = 60
+
+
+def stale(r, now=None):
+    """排队已超过 STALE_QUEUE_MIN 分钟的运行（正常排队几分钟到几十分钟就会开始）。"""
+    ts = r.get("created_at")
+    if not ts:
+        return False
+    now = now or dt.datetime.now(dt.timezone.utc)
+    t = dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    return (now - t).total_seconds() / 60 > STALE_QUEUE_MIN
+
+
 def actions_state(self_run, cap):
     """返回 (进行中作业数, 排队作业数, {科目: {运行中审核行}})。"""
     runs = []
     # 只查三种状态（waiting/requested 极少出现）；每次调用都占仓库 GITHUB_TOKEN 每小时额度
     for st in ("in_progress", "queued", "pending"):
         runs += json.loads(gh(f"repos/{REPO}/actions/runs?status={st}&per_page=100",
-                              "[.workflow_runs[] | {id, status, name, display_title, path, event}]") or "[]")
+                              "[.workflow_runs[] | {id, status, name, display_title, path, event, created_at}]") or "[]")
     running = {}
     for r in runs:
         if str(r["id"]) == str(self_run):
@@ -138,7 +151,9 @@ def actions_state(self_run, cap):
         if m and r.get("path", "").endswith("subject-role-loop.yml"):
             running.setdefault(m.group(1), set()).add(m.group(2))
     # pending 是并发组内串行等待（本工作流自己的排队），不代表 Actions 运行器不足，不计入排队
-    queued = sum(1 for r in runs if r["status"] in ("queued", "waiting", "requested"))
+    # 排队超过 STALE_QUEUE_MIN 分钟仍未开始的运行视为僵尸（如 12-10 的 run 48496269167、没有作业的 PR 运行），
+    # 不计入排队：否则「有排队」恒成立，审核槽永远停在收缩模式，每科只剩 1～2 槽
+    queued = sum(1 for r in runs if r["status"] in ("queued", "waiting", "requested") and not stale(r))
     inprog = [r for r in runs if r["status"] == "in_progress" and not on_self_hosted(r)]
     if len(inprog) >= cap - RESERVE:
         return len(inprog), queued, running  # 已到线，不再逐个查作业，省调用

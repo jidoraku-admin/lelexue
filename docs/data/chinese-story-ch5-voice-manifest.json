@@ -1,0 +1,44 @@
+{
+  "chapter": 5,
+  "source": "docs/data/chinese-story-ch5.json",
+  "note": "CH-50 配音稿清单，供 CI 离线 TTS（决定 0068 Piper）生成；音频暂未入库。{玩家} 朗读时替换为“小朋友”。上线前总监验收（0026）。",
+  "status": "audio-pending",
+  "lines": [
+    {
+      "id": "ch5-01",
+      "file": "ch5-01.wav",
+      "role": "旁白",
+      "text": "小芽至预测桥，深深望。"
+    },
+    {
+      "id": "ch5-02",
+      "file": "ch5-02.wav",
+      "role": "犟龟爷爷",
+      "text": "犟龟爷爷：“爬，爬，爬，等等！”"
+    },
+    {
+      "id": "ch5-03",
+      "file": "ch5-03.wav",
+      "role": "小芽",
+      "text": "小芽：“小朋友，察，望：爬至岸，喜？”"
+    },
+    {
+      "id": "ch5-04",
+      "file": "ch5-04.wav",
+      "role": "旁白",
+      "text": "小朋友挑：喜，急，等，乱。"
+    },
+    {
+      "id": "ch5-05",
+      "file": "ch5-05.wav",
+      "role": "犟龟爷爷",
+      "text": "犟龟爷爷：“准！深察，望准。”"
+    },
+    {
+      "id": "ch5-06",
+      "file": "ch5-06.wav",
+      "role": "旁白",
+      "text": "预测桥静，小芽喜。"
+    }
+  ]
+}
