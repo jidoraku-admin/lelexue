@@ -21,6 +21,7 @@ const _unit2Kps = [
 ];
 
 final _unit1 = loadUnit1Fixture();
+final e2Questions = loadE2Fixture();
 final u2Level2Questions = loadUnitFixture(2).of(unit2SetL2);
 
 /// 第二单元 3★ 题目来自数据文件（C2-06，0024），四个题组按知识点划分。

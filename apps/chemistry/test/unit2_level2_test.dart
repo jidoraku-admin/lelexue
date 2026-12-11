@@ -15,6 +15,7 @@ const _unit2Kps = [
 ];
 
 final _unit1 = loadUnit1Fixture();
+final e2Questions = loadE2Fixture();
 final u2Level2Questions = loadUnitFixture(2).of(unit2SetL2);
 
 void main() {
