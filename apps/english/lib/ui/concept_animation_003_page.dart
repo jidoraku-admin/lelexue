@@ -4,7 +4,7 @@ import '../domain/concept_animation_003.dart';
 import 'story_player_page.dart';
 
 /// 知识点动画 003「打招呼」页（WBS 7.8，EN-T-038）：可跳过、可重看，不计分。
-/// 场景图在 assets/art/concept/003/；配音待 0068 CI 生成，现仅双语字幕。
+/// 场景图在 assets/art/concept/003/；配音在 assets/voice/concept/003/（决定 0068），并配双语字幕。
 class ConceptAnimation003Page extends StatelessWidget {
   const ConceptAnimation003Page({super.key, this.playerName = ''});
 
