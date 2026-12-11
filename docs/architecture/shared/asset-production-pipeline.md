@@ -62,15 +62,19 @@
 - [ ] 每个动画或分镜段已标注视觉健康（闪烁次数）
 - [ ] 涉及未成年人与个人信息的内容：已列入上线前法务复核清单（CLAUDE.md 硬性规则 3）
 
-## 7. 各科规范现状（截至 2026-12-05，缺口由各科补）
+## 7. 各科规范现状（截至 2026-12-11，缺口由各科补）
 
 | 学科 | 美术规范 | 分镜 | 状态 |
 | --- | --- | --- | --- |
 | 英语 | `docs/product/english-art-spec.md` | `docs/product/english-u1-storyboard.md` | 已有 |
-| 语文 | `docs/product/chinese-art-spec-storyboard.md` | 同左（第 1 单元，CH-03-d） | 已有 |
+| 语文 | `docs/product/chinese-art-spec-storyboard.md` | 同左（第 1 单元，CH-03-d）；动画脚本 `chinese-unit1-animation-scripts.md` | 已有（第 2 单元起待提交） |
 | 数学 | 缺 | 缺 | 学科提交 |
-| 物理 | 缺（PH-116-b 未定） | 缺 | 学科提交 |
-| 化学 | 缺（CD-12 未定） | 缺 | 学科提交 |
+| 物理 | `docs/product/physics-lamp-art-spec.md`（灯泡）；其余待 PH-116-b | `physics-ch1-storyboard-*.md`（第 1 章 gate、k1–k6、lamp）；第 3 章玩法设计 `physics-ch3-new-gameplay-design.md` | 第 1 章已有；第 3–6 章待提交 |
+| 化学 | 缺（CD-12 未定） | 动画脚本 `chemistry-unit1-animation-scripts.md`、`chemistry-units2-7-animation-scripts.md`，尚非分镜表 | 学科提交 |
+
+### 交付检查基线（`python3 scripts/assets/check_delivery.py`，2026-12-11）
+
+检查 apps/chinese 与 apps/english 的 art、voice 共 4 个目录，违规 41 条，全部为「缺 SOURCES.md」（均在 apps/english/assets/art：words 24、story 5、根目录 12），无命名与体积违规；语文目录 0 条。补 SOURCES.md 由英语对话完成（0048）。
 
 ## 8. 不在本文件范围
 
