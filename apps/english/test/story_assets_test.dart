@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/data/story_repository.dart';
+import 'package:lelexue_english/domain/story_hook.dart';
 import 'package:lelexue_english/ui/story_player_page.dart';
 
 void main() {
@@ -34,8 +35,8 @@ void main() {
     // 18 条配音（见 assets/voice/u1/SOURCES.md）。
     final voiced = shots
         .where(
-          (c) => File('assets/${StoryRepository.voiceName(c.shot)}')
-              .existsSync(),
+          (c) =>
+              File('assets/${StoryRepository.voiceName(c.shot)}').existsSync(),
         )
         .length;
     expect(voiced, 18);
@@ -50,7 +51,9 @@ void main() {
   testWidgets('播放器：显示字幕，可跳过本段、跳过全部并重看', (tester) async {
     SpeechPlayer.enabled = false;
     await tester.pumpWidget(
-      MaterialApp(home: StoryPlayerPage(segments: segs, playerName: 'Amy')),
+      MaterialApp(
+        home: StoryPlayerPage(segments: segs, playerName: 'Amy'),
+      ),
     );
     await tester.pump();
     await tester.tap(find.byKey(const Key('story-subtitle')));
@@ -65,6 +68,26 @@ void main() {
     await tester.tap(find.byKey(const Key('story-replay-0')));
     await tester.pump();
     expect(find.text('镇口的门'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('断点：跳过本段到断点段末停下，提示去练习，不计分', (tester) async {
+    SpeechPlayer.enabled = false;
+    final hs = StoryHookState(StoryHook.unit1);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: StoryPlayerPage(segments: segs, hookState: hs),
+      ),
+    );
+    await tester.pump();
+    for (var i = 0; i <= StoryHook.unit1.breakSegment; i++) {
+      await tester.tap(find.byKey(const Key('story-skip-segment')));
+      await tester.pump();
+    }
+    expect(hs.blocksStory, isTrue);
+    expect(find.byKey(const Key('story-break')), findsOneWidget);
+    expect(find.textContaining('这下只能靠你了'), findsOneWidget);
+    expect(hs.score, 0);
     await tester.pumpWidget(const SizedBox());
   });
 }

@@ -74,4 +74,9 @@ jobs:
           \`\`\`
           </details>"
           fi
-          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$BODY" >/dev/null
+          # 贴评论失败（如仓库 GITHUB_TOKEN 每小时额度耗尽）不影响检查结论：结论只看上一步测试结果
+          for TRY in 1 2 3; do
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$BODY" >/dev/null && break
+            echo "贴结果评论失败（第 $TRY 次），稍后重试。"; sleep $((TRY * 20))
+          done
+          exit 0

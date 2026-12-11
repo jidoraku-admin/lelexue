@@ -87,7 +87,9 @@ jobs:
           INPUT_ROW: ${{ inputs.row }}
           LABEL_NAME: ${{ github.event.label.name }}
           ISSUE_NUM: ${{ github.event.issue.number }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
+          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           REG=docs/automation/subjects.json
@@ -181,21 +183,29 @@ jobs:
       - name: 守门（启动开关、停止标签、每日上限）
         id: guard
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
+          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE: ${{ needs.resolve.outputs.issue }}
         run: |
           set -euo pipefail
-          # 读取标签失败（接口偶发 5xx）：等待 5 分钟后自派发同一科目，不让链条断掉
+          # 读取标签失败（接口偶发 5xx）：等待 5 分钟后自派发同一科目，不让链条断掉。
+          # 遇限流（rate limit）时等 20 分钟再派发，避免短间隔自派发继续消耗额度。
+          ERR="$RUNNER_TEMP/gh_err.txt"; : > "$ERR"
           resume_later() {
-            sleep 300
-            gh api -X POST repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/dispatches \
+            if grep -qi 'rate limit' "$ERR"; then
+              echo "接口限流，20 分钟后再派发。"; sleep 1200
+            else
+              sleep 300
+            fi
+            GH_TOKEN="$GH_WRITE_TOKEN" gh api -X POST repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/dispatches \
               -f ref=main -f "inputs[subject]=${{ needs.resolve.outputs.subject }}" -f "inputs[slot]=${{ matrix.slot }}" > /dev/null || true
             echo "接口错误，已等待后重新派发本科目。"
             echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0
           }
           LABELS=""
           for TRY in 1 2 3; do
-            if LABELS=$(gh issue view "$ISSUE" --json labels --jq '.labels[].name'); then break; fi
+            if LABELS=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE" --jq '.labels[].name' 2>>"$ERR"); then break; fi
             LABELS=""; sleep $((TRY * 20))
           done
           [ -n "$LABELS" ] || resume_later
@@ -215,7 +225,7 @@ jobs:
           # 接口失败（重试三次后仍失败）则保守停止本轮。
           TOTAL=""
           for TRY in 1 2 3; do
-            if TOTAL=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/runs?created=%3E%3D${TODAY}&per_page=1" --jq '.total_count'); then break; fi
+            if TOTAL=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/subject-role-loop.yml/runs?created=%3E%3D${TODAY}&per_page=1" --jq '.total_count' 2>>"$ERR"); then break; fi
             TOTAL=""; sleep $((TRY * 15))
           done
           [ -n "$TOTAL" ] || resume_later
@@ -258,7 +268,9 @@ jobs:
         id: claim
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
+          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SUBJECT: ${{ needs.resolve.outputs.subject }}
         run: |
           set -euo pipefail
@@ -271,7 +283,9 @@ jobs:
         id: dirty
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
+          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SUBJECT: ${{ needs.resolve.outputs.subject }}
         run: |
           set -euo pipefail
@@ -302,7 +316,9 @@ jobs:
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         env:
           SUBJECT: ${{ needs.resolve.outputs.subject }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
+          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ACTIONS_CONCURRENCY_CAP: ${{ vars.ACTIONS_CONCURRENCY_CAP || '20' }}
         run: |
           set -euo pipefail
@@ -324,7 +340,9 @@ jobs:
         if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         env:
           SUBJECT: ${{ needs.resolve.outputs.subject }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
+          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           python3 scripts/wbs/pr_review_queue.py "$SUBJECT" --json > "$RUNNER_TEMP/prq.json"
@@ -410,7 +428,9 @@ jobs:
       - name: 工作模式收尾：计数；有推进且还有可认领行则自派发本槽下一轮（在途 PR 不停等，决定 0074）
         if: always() && steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
+          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE: ${{ needs.resolve.outputs.issue }}
           SUBJECT: ${{ needs.resolve.outputs.subject }}
           AGENT_FILE: ${{ steps.work.outputs.execution_file }}
@@ -435,7 +455,7 @@ jobs:
           OPEN=$(gh api "repos/$R/pulls?state=open&per_page=100" \
             | jq --arg p "$PREFIX" '[.[] | select(.head.ref | startswith($p))] | length')
           # 连续无 PR 的轮数，记在 issue 正文末尾的标记里
-          BODY=$(gh issue view "$ISSUE" --json body --jq .body)
+          BODY=$(gh api "repos/$R/issues/$ISSUE" --jq .body)
           SLOT="${{ matrix.slot }}"
           IDLE=$(printf '%s' "$BODY" | grep -o "<!-- loop-idle-slot-$SLOT: [0-9]* -->" | grep -o '[0-9]*' | tail -1 || true)
           IDLE=${IDLE:-0}
@@ -449,11 +469,11 @@ jobs:
           MARK=$NEXT
           CLEAN=$(printf '%s' "$BODY" | sed "/<!-- loop-idle-slot-$SLOT: [0-9]* -->/d")
           printf '%s\n\n<!-- loop-idle-slot-%s: %s -->\n' "$CLEAN" "$SLOT" "$MARK" > /tmp/body.md
-          gh api -X PATCH "repos/$R/issues/$ISSUE" -F "body=@/tmp/body.md" > /dev/null
+          GH_TOKEN="$GH_WRITE_TOKEN" gh api -X PATCH "repos/$R/issues/$ISSUE" -F "body=@/tmp/body.md" > /dev/null
           # 说明贴出条件：首次空转；或「有可认领行却没有产出」时每 5 轮贴一次，避免静默卡住看不见原因
           if [ "$NEW_PR" -eq 0 ] && [ "$ACTIVE" -eq 0 ] && [ "$OPEN" -eq 0 ] && { [ "$NEXT" -eq 1 ] || { [ "${CLAIM_COUNT:-0}" -gt 0 ] && [ $((NEXT % 5)) -eq 0 ]; }; }; then
             [ -n "$FINAL" ] || FINAL="（本轮对话没有输出文字说明）"
-            gh api -X POST "repos/$R/issues/$ISSUE/comments" \
+            GH_TOKEN="$GH_WRITE_TOKEN" gh api -X POST "repos/$R/issues/$ISSUE/comments" \
               -f body="$(printf '【事件循环｜%s｜#%s】本轮无新 PR，对话最终说明：\n\n%s' "$SUBJECT" "$ISSUE" "$FINAL")" > /dev/null || true
           fi
           if [ "$NEW_PR" -eq 0 ] && [ "$ACTIVE" -eq 0 ]; then
@@ -469,7 +489,7 @@ jobs:
           fi
           echo "本轮后剩余可认领：${REMAIN:-0} 行（在途 PR：$OPEN 个）"
           if [ "${REMAIN:-0}" -ge "$SLOT" ] || { [ "$NEW_PR" -eq 0 ] && [ "$OPEN" -eq 0 ]; }; then
-            gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
+            GH_TOKEN="$GH_WRITE_TOKEN" gh api -X POST "repos/$R/actions/workflows/subject-role-loop.yml/dispatches" \
               -f ref=main -f "inputs[subject]=$SUBJECT" -f "inputs[slot]=$SLOT"
             echo "已派发第 $SLOT 槽下一轮（不因在途 PR 停等）。"
           else
@@ -499,8 +519,11 @@ jobs:
       - name: 记录限流（遇 429/额度不足时写标记，审核槽据此收槽，决定 0074）
         if: always() && steps.guard.outputs.stop == 'false' && (steps.work.outcome == 'failure' || steps.rowreview.outcome == 'failure')
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ISSUE: ${{ needs.resolve.outputs.issue }}
+          # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
+          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 限流标记统一写在 #23 正文，scripts/wbs/review_slots.py 一次请求即可读到
+          ISSUE: "23"
           F1: ${{ steps.work.outputs.execution_file }}
           F2: ${{ steps.rowreview.outputs.execution_file }}
         run: |
@@ -517,13 +540,15 @@ jobs:
           BODY=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE" --jq .body) || exit 0
           CLEAN=$(printf '%s' "$BODY" | sed '/<!-- loop-ratelimit: [^ ]* -->/d')
           printf '%s\n\n<!-- loop-ratelimit: %s -->\n' "$CLEAN" "$NOW" > "$RUNNER_TEMP/rl.md"
-          gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$ISSUE" -F "body=@$RUNNER_TEMP/rl.md" > /dev/null || true
+          GH_TOKEN="$GH_WRITE_TOKEN" gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$ISSUE" -F "body=@$RUNNER_TEMP/rl.md" > /dev/null || true
           echo "已记录限流：$NOW（#$ISSUE）"
 
       - name: 审核行收尾：按余量续派本科下一批审核行（决定 0074）
         if: always() && steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'review_rows'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 只读查询用 LOOP_GH_TOKEN（PAT，独立每小时额度），写操作（派发、改 issue、留言）仍用 GITHUB_TOKEN（GH_WRITE_TOKEN）
+          GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_WRITE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SUBJECT: ${{ needs.resolve.outputs.subject }}
           ACTIONS_CONCURRENCY_CAP: ${{ vars.ACTIONS_CONCURRENCY_CAP || '20' }}
         run: |
