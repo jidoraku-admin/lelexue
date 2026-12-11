@@ -1,0 +1,2710 @@
+{
+  "_meta": {
+    "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
+    "subject": "math",
+    "unit": "第 3 单元 毫米、分米和千米（人教版三年级上册，含质量内容，书页 20–38）",
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；10 个知识点，每点 6 题，共 60 题，不依赖图片"
+  },
+  "items": [
+    {
+      "id": "math.g3.v1.u03.i001",
+      "legacyId": "math.g3.v1.u03.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "1 厘米里面有几个 1 毫米？"
+      },
+      "options": [
+        {
+          "text": "100 个"
+        },
+        {
+          "text": "1 个"
+        },
+        {
+          "text": "10 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：想想直尺上 1 厘米被分成了多少小格，每一小格就是 1 毫米。"
+      },
+      "explanation": {
+        "text": "直尺上 1 厘米被分成 10 小格，每小格是 1 毫米，所以 1 厘米 = 10 毫米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i002",
+      "legacyId": "math.g3.v1.u03.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "测量一枚硬币的厚度，用哪个长度单位最合适？"
+      },
+      "options": [
+        {
+          "text": "毫米"
+        },
+        {
+          "text": "千米"
+        },
+        {
+          "text": "米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：硬币很薄，要用比厘米还小的单位。"
+      },
+      "explanation": {
+        "text": "硬币的厚度只有一点点，用毫米作单位最合适。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i003",
+      "legacyId": "math.g3.v1.u03.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "3 厘米是多少毫米？"
+      },
+      "options": [
+        {
+          "text": "3 毫米"
+        },
+        {
+          "text": "30 毫米"
+        },
+        {
+          "text": "300 毫米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：1 厘米是 10 毫米，3 厘米就是 3 个 10 毫米。"
+      },
+      "explanation": {
+        "text": "3 个 10 毫米是 30 毫米，所以 3 厘米 = 30 毫米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i004",
+      "legacyId": "math.g3.v1.u03.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一枚回形针长 2 厘米 5 毫米，一共是多少毫米？"
+      },
+      "options": [
+        {
+          "text": "7 毫米"
+        },
+        {
+          "text": "25 毫米"
+        },
+        {
+          "text": "250 毫米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先把 2 厘米换成毫米，再加上 5 毫米。"
+      },
+      "explanation": {
+        "text": "2 厘米 = 20 毫米，20 毫米 + 5 毫米 = 25 毫米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i005",
+      "legacyId": "math.g3.v1.u03.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "下面哪样东西的厚度最接近 1 毫米？"
+      },
+      "options": [
+        {
+          "text": "一张银行卡"
+        },
+        {
+          "text": "一块橡皮"
+        },
+        {
+          "text": "一本字典"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想一想，哪样东西最薄。"
+      },
+      "explanation": {
+        "text": "银行卡很薄，厚度约 1 毫米；字典和橡皮都厚得多。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i006",
+      "legacyId": "math.g3.v1.u03.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "40 毫米是几厘米？"
+      },
+      "options": [
+        {
+          "text": "40 厘米"
+        },
+        {
+          "text": "4 厘米"
+        },
+        {
+          "text": "400 厘米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：10 毫米是 1 厘米，40 毫米里面有几个 10 毫米？"
+      },
+      "explanation": {
+        "text": "40 毫米里有 4 个 10 毫米，也就是 4 个 1 厘米，所以是 4 厘米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i007",
+      "legacyId": "math.g3.v1.u03.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "1 分米等于多少厘米？"
+      },
+      "options": [
+        {
+          "text": "1 厘米"
+        },
+        {
+          "text": "100 厘米"
+        },
+        {
+          "text": "10 厘米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：在直尺上从 0 数到 10 厘米，这一段就是 1 分米。"
+      },
+      "explanation": {
+        "text": "10 厘米的长度是 1 分米，所以 1 分米 = 10 厘米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i008",
+      "legacyId": "math.g3.v1.u03.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "3 分米是多少厘米？"
+      },
+      "options": [
+        {
+          "text": "30 厘米"
+        },
+        {
+          "text": "3 厘米"
+        },
+        {
+          "text": "300 厘米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：1 分米是 10 厘米，3 分米是 3 个 10 厘米。"
+      },
+      "explanation": {
+        "text": "3 个 10 厘米是 30 厘米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i009",
+      "legacyId": "math.g3.v1.u03.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "1 米等于多少分米？"
+      },
+      "options": [
+        {
+          "text": "1000 分米"
+        },
+        {
+          "text": "10 分米"
+        },
+        {
+          "text": "100 分米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：1 米是 100 厘米，每 10 厘米是 1 分米。"
+      },
+      "explanation": {
+        "text": "100 厘米里面有 10 个 10 厘米，所以 1 米 = 10 分米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i010",
+      "legacyId": "math.g3.v1.u03.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "20 厘米是几分米？"
+      },
+      "options": [
+        {
+          "text": "20 分米"
+        },
+        {
+          "text": "200 分米"
+        },
+        {
+          "text": "2 分米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：每 10 厘米是 1 分米，看看 20 厘米里有几个 10 厘米。"
+      },
+      "explanation": {
+        "text": "20 厘米里有 2 个 10 厘米，所以是 2 分米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i011",
+      "legacyId": "math.g3.v1.u03.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一支新铅笔约长 18 厘米，最接近几分米？"
+      },
+      "options": [
+        {
+          "text": "2 分米"
+        },
+        {
+          "text": "18 分米"
+        },
+        {
+          "text": "2 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：10 厘米是 1 分米，18 厘米快到 20 厘米了。"
+      },
+      "explanation": {
+        "text": "18 厘米接近 20 厘米，也就是接近 2 分米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i012",
+      "legacyId": "math.g3.v1.u03.k002",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k002"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "5 米是多少分米？"
+      },
+      "options": [
+        {
+          "text": "5 分米"
+        },
+        {
+          "text": "50 分米"
+        },
+        {
+          "text": "500 分米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：1 米是 10 分米，5 米是 5 个 10 分米。"
+      },
+      "explanation": {
+        "text": "5 个 10 分米是 50 分米，所以 5 米 = 50 分米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i013",
+      "legacyId": "math.g3.v1.u03.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "700 毫米是几分米？"
+      },
+      "options": [
+        {
+          "text": "70 分米"
+        },
+        {
+          "text": "7 分米"
+        },
+        {
+          "text": "700 分米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先想 100 毫米是 1 分米（10 厘米 = 100 毫米）。"
+      },
+      "explanation": {
+        "text": "1 分米 = 10 厘米 = 100 毫米，700 毫米里有 7 个 100 毫米，是 7 分米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i014",
+      "legacyId": "math.g3.v1.u03.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "4 米是多少厘米？"
+      },
+      "options": [
+        {
+          "text": "40 厘米"
+        },
+        {
+          "text": "4000 厘米"
+        },
+        {
+          "text": "400 厘米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：1 米是 100 厘米。"
+      },
+      "explanation": {
+        "text": "4 个 100 厘米是 400 厘米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i015",
+      "legacyId": "math.g3.v1.u03.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "90 厘米是多少毫米？"
+      },
+      "options": [
+        {
+          "text": "9000 毫米"
+        },
+        {
+          "text": "900 毫米"
+        },
+        {
+          "text": "90 毫米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：1 厘米是 10 毫米，90 厘米是 90 个 10 毫米。"
+      },
+      "explanation": {
+        "text": "90 × 10 = 900，所以 90 厘米 = 900 毫米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i016",
+      "legacyId": "math.g3.v1.u03.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "3 分米 5 厘米是多少厘米？"
+      },
+      "options": [
+        {
+          "text": "35 厘米"
+        },
+        {
+          "text": "305 厘米"
+        },
+        {
+          "text": "8 厘米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先把 3 分米换成厘米，再加上 5 厘米。"
+      },
+      "explanation": {
+        "text": "3 分米 = 30 厘米，30 厘米 + 5 厘米 = 35 厘米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i017",
+      "legacyId": "math.g3.v1.u03.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "6 厘米 7 毫米是多少毫米？"
+      },
+      "options": [
+        {
+          "text": "67 毫米"
+        },
+        {
+          "text": "13 毫米"
+        },
+        {
+          "text": "607 毫米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先把 6 厘米换成毫米。"
+      },
+      "explanation": {
+        "text": "6 厘米 = 60 毫米，60 毫米 + 7 毫米 = 67 毫米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i018",
+      "legacyId": "math.g3.v1.u03.k003",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k003"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "50 分米是几米？"
+      },
+      "options": [
+        {
+          "text": "5 米"
+        },
+        {
+          "text": "50 米"
+        },
+        {
+          "text": "500 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：10 分米是 1 米。"
+      },
+      "explanation": {
+        "text": "50 分米里有 5 个 10 分米，所以是 5 米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i019",
+      "legacyId": "math.g3.v1.u03.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "教室门高约 2（ ），括号里填什么单位？"
+      },
+      "options": [
+        {
+          "text": "米"
+        },
+        {
+          "text": "千米"
+        },
+        {
+          "text": "厘米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：想一想，门比你高，大约是两个你的身高。"
+      },
+      "explanation": {
+        "text": "教室门高约 2 米；2 厘米太矮，2 千米太长。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i020",
+      "legacyId": "math.g3.v1.u03.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一粒米的厚度约 2（ ），括号里填什么单位？"
+      },
+      "options": [
+        {
+          "text": "米"
+        },
+        {
+          "text": "分米"
+        },
+        {
+          "text": "毫米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：米粒很小很薄，要用很小的单位。"
+      },
+      "explanation": {
+        "text": "米粒很薄，约 2 毫米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i021",
+      "legacyId": "math.g3.v1.u03.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "数学课本约宽 18（ ），括号里填什么单位？"
+      },
+      "options": [
+        {
+          "text": "米"
+        },
+        {
+          "text": "千米"
+        },
+        {
+          "text": "厘米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：课本宽度和一支铅笔长度差不多。"
+      },
+      "explanation": {
+        "text": "课本约宽 18 厘米；18 米、18 千米都太长了。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i022",
+      "legacyId": "math.g3.v1.u03.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一张课桌约高 7（ ），括号里填什么单位？"
+      },
+      "options": [
+        {
+          "text": "毫米"
+        },
+        {
+          "text": "千米"
+        },
+        {
+          "text": "分米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：课桌大约到你的腰，比 1 米矮一些。"
+      },
+      "explanation": {
+        "text": "7 分米 = 70 厘米，正好是课桌的高度。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i023",
+      "legacyId": "math.g3.v1.u03.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一支粉笔约长 8（ ），括号里填什么单位？"
+      },
+      "options": [
+        {
+          "text": "米"
+        },
+        {
+          "text": "千米"
+        },
+        {
+          "text": "厘米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：粉笔拿在手里，比手掌短一点。"
+      },
+      "explanation": {
+        "text": "粉笔约长 8 厘米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i024",
+      "legacyId": "math.g3.v1.u03.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一支铅笔芯约粗 1（ ），括号里填什么单位？"
+      },
+      "options": [
+        {
+          "text": "毫米"
+        },
+        {
+          "text": "米"
+        },
+        {
+          "text": "千米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：铅笔芯细细的，用最小的单位。"
+      },
+      "explanation": {
+        "text": "铅笔芯很细，约 1 毫米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i025",
+      "legacyId": "math.g3.v1.u03.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "8 分米 ○ 80 厘米，○ 里应填什么？"
+      },
+      "options": [
+        {
+          "text": "="
+        },
+        {
+          "text": "<"
+        },
+        {
+          "text": ">"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先把 8 分米换成厘米再比。"
+      },
+      "explanation": {
+        "text": "8 分米 = 80 厘米，两边一样长。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i026",
+      "legacyId": "math.g3.v1.u03.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "30 毫米 ○ 4 厘米，○ 里应填什么？"
+      },
+      "options": [
+        {
+          "text": "<"
+        },
+        {
+          "text": "="
+        },
+        {
+          "text": ">"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把 4 厘米换成毫米再比。"
+      },
+      "explanation": {
+        "text": "4 厘米 = 40 毫米，30 毫米比 40 毫米短。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i027",
+      "legacyId": "math.g3.v1.u03.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "2 米 ○ 15 分米，○ 里应填什么？"
+      },
+      "options": [
+        {
+          "text": ">"
+        },
+        {
+          "text": "<"
+        },
+        {
+          "text": "="
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把 2 米换成分米再比。"
+      },
+      "explanation": {
+        "text": "2 米 = 20 分米，20 分米比 15 分米长。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i028",
+      "legacyId": "math.g3.v1.u03.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "9 厘米 ○ 90 毫米，○ 里应填什么？"
+      },
+      "options": [
+        {
+          "text": "="
+        },
+        {
+          "text": ">"
+        },
+        {
+          "text": "<"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把 9 厘米换成毫米再比。"
+      },
+      "explanation": {
+        "text": "9 厘米 = 90 毫米，一样长。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i029",
+      "legacyId": "math.g3.v1.u03.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "3 千米 ○ 2500 米，○ 里应填什么？"
+      },
+      "options": [
+        {
+          "text": "<"
+        },
+        {
+          "text": ">"
+        },
+        {
+          "text": "="
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：把 3 千米换成米再比。"
+      },
+      "explanation": {
+        "text": "3 千米 = 3000 米，比 2500 米长。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i030",
+      "legacyId": "math.g3.v1.u03.k005",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k005"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "600 毫米 ○ 5 分米，○ 里应填什么？"
+      },
+      "options": [
+        {
+          "text": "<"
+        },
+        {
+          "text": ">"
+        },
+        {
+          "text": "="
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：1 分米是 100 毫米，5 分米是多少毫米？"
+      },
+      "explanation": {
+        "text": "5 分米 = 500 毫米，600 毫米比 500 毫米长。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i031",
+      "legacyId": "math.g3.v1.u03.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "1 千米等于多少米？"
+      },
+      "options": [
+        {
+          "text": "10 米"
+        },
+        {
+          "text": "1000 米"
+        },
+        {
+          "text": "100 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：想想跑道，2 圈半约是 1000 米。"
+      },
+      "explanation": {
+        "text": "1 千米 = 1000 米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i032",
+      "legacyId": "math.g3.v1.u03.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "4 千米是多少米？"
+      },
+      "options": [
+        {
+          "text": "4000 米"
+        },
+        {
+          "text": "400 米"
+        },
+        {
+          "text": "40 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：1 千米是 1000 米，4 千米是 4 个 1000 米。"
+      },
+      "explanation": {
+        "text": "4 个 1000 米是 4000 米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i033",
+      "legacyId": "math.g3.v1.u03.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "7000 米是几千米？"
+      },
+      "options": [
+        {
+          "text": "70 千米"
+        },
+        {
+          "text": "7 千米"
+        },
+        {
+          "text": "700 千米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：1000 米是 1 千米，看看 7000 米里有几个 1000 米。"
+      },
+      "explanation": {
+        "text": "7000 米里有 7 个 1000 米，所以是 7 千米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i034",
+      "legacyId": "math.g3.v1.u03.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "从家到公园步行约 2（ ），括号里填什么单位？"
+      },
+      "options": [
+        {
+          "text": "厘米"
+        },
+        {
+          "text": "千米"
+        },
+        {
+          "text": "毫米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：走路要走一段不短的路，要用很大的单位。"
+      },
+      "explanation": {
+        "text": "步行到公园的距离适合用千米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i035",
+      "legacyId": "math.g3.v1.u03.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "3 千米 500 米是多少米？"
+      },
+      "options": [
+        {
+          "text": "3500 米"
+        },
+        {
+          "text": "350 米"
+        },
+        {
+          "text": "3050 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先把 3 千米换成米，再加 500 米。"
+      },
+      "explanation": {
+        "text": "3 千米 = 3000 米，3000 米 + 500 米 = 3500 米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i036",
+      "legacyId": "math.g3.v1.u03.k006",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k006"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "2500 米是几千米几米？"
+      },
+      "options": [
+        {
+          "text": "2 千米 50 米"
+        },
+        {
+          "text": "2 千米 500 米"
+        },
+        {
+          "text": "25 千米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：2500 米里面有几个 1000 米，还剩多少米？"
+      },
+      "explanation": {
+        "text": "2500 = 2000 + 500，所以是 2 千米 500 米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i037",
+      "legacyId": "math.g3.v1.u03.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "操场跑道一圈 400 米，小红跑了 5 圈，一共跑了几千米？"
+      },
+      "options": [
+        {
+          "text": "200 千米"
+        },
+        {
+          "text": "20 千米"
+        },
+        {
+          "text": "2 千米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先算一共多少米，再换成千米。"
+      },
+      "explanation": {
+        "text": "400 × 5 = 2000 米，2000 米 = 2 千米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i038",
+      "legacyId": "math.g3.v1.u03.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "游泳池长 50 米，游 1 个来回一共游多少米？"
+      },
+      "options": [
+        {
+          "text": "100 米"
+        },
+        {
+          "text": "50 米"
+        },
+        {
+          "text": "200 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：来回就是去一次、再回来一次。"
+      },
+      "explanation": {
+        "text": "50 米 + 50 米 = 100 米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i039",
+      "legacyId": "math.g3.v1.u03.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "游 1 个来回是 100 米，游 1 千米要游几个来回？"
+      },
+      "options": [
+        {
+          "text": "5 个"
+        },
+        {
+          "text": "20 个"
+        },
+        {
+          "text": "10 个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：1 千米是 1000 米，1000 米里有几个 100 米？"
+      },
+      "explanation": {
+        "text": "1000 ÷ 100 = 10，要游 10 个来回。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i040",
+      "legacyId": "math.g3.v1.u03.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小华每分钟走 80 米，走 10 分钟一共走了多少米？"
+      },
+      "options": [
+        {
+          "text": "8000 米"
+        },
+        {
+          "text": "80 米"
+        },
+        {
+          "text": "800 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：每分钟走 80 米，10 分钟就是 10 个 80 米。"
+      },
+      "explanation": {
+        "text": "80 × 10 = 800，一共走了 800 米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i041",
+      "legacyId": "math.g3.v1.u03.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "学校到图书馆 2 千米，小明已经走了 700 米，还要走多少米？"
+      },
+      "options": [
+        {
+          "text": "1700 米"
+        },
+        {
+          "text": "2700 米"
+        },
+        {
+          "text": "1300 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先把 2 千米换成米，再减去已经走的。"
+      },
+      "explanation": {
+        "text": "2 千米 = 2000 米，2000 − 700 = 1300 米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i042",
+      "legacyId": "math.g3.v1.u03.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一辆汽车每小时行 60 千米，3 小时行多少千米？"
+      },
+      "options": [
+        {
+          "text": "180 千米"
+        },
+        {
+          "text": "120 千米"
+        },
+        {
+          "text": "63 千米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：每小时行 60 千米，3 小时就是 3 个 60 千米。"
+      },
+      "explanation": {
+        "text": "60 × 3 = 180，行了 180 千米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i043",
+      "legacyId": "math.g3.v1.u03.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "1 千克等于多少克？"
+      },
+      "options": [
+        {
+          "text": "10 克"
+        },
+        {
+          "text": "1000 克"
+        },
+        {
+          "text": "100 克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：称较轻的东西用克，称较重的东西用千克。"
+      },
+      "explanation": {
+        "text": "1 千克 = 1000 克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i044",
+      "legacyId": "math.g3.v1.u03.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一个鸡蛋约重 50（ ），括号里填什么单位？"
+      },
+      "options": [
+        {
+          "text": "千克"
+        },
+        {
+          "text": "吨"
+        },
+        {
+          "text": "克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：鸡蛋拿在手里很轻，要用较小的单位。"
+      },
+      "explanation": {
+        "text": "一个鸡蛋约重 50 克；50 千克是一个小朋友的体重。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i045",
+      "legacyId": "math.g3.v1.u03.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一位小学生体重约 30（ ），括号里填什么单位？"
+      },
+      "options": [
+        {
+          "text": "千克"
+        },
+        {
+          "text": "吨"
+        },
+        {
+          "text": "克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：人的体重比鸡蛋重得多。"
+      },
+      "explanation": {
+        "text": "一位小学生体重约 30 千克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i046",
+      "legacyId": "math.g3.v1.u03.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "2 千克是多少克？"
+      },
+      "options": [
+        {
+          "text": "2000 克"
+        },
+        {
+          "text": "200 克"
+        },
+        {
+          "text": "20 克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：1 千克是 1000 克，2 千克是 2 个 1000 克。"
+      },
+      "explanation": {
+        "text": "2 个 1000 克是 2000 克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i047",
+      "legacyId": "math.g3.v1.u03.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "3000 克是几千克？"
+      },
+      "options": [
+        {
+          "text": "30 千克"
+        },
+        {
+          "text": "3 千克"
+        },
+        {
+          "text": "300 千克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：1000 克是 1 千克，3000 克里有几个 1000 克？"
+      },
+      "explanation": {
+        "text": "3000 克里有 3 个 1000 克，所以是 3 千克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i048",
+      "legacyId": "math.g3.v1.u03.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "日常生活中说的「公斤」，就是我们学的哪个单位？"
+      },
+      "options": [
+        {
+          "text": "吨"
+        },
+        {
+          "text": "克"
+        },
+        {
+          "text": "千克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：买菜时常说几公斤，用的是比较大的质量单位。"
+      },
+      "explanation": {
+        "text": "公斤就是千克，1 公斤 = 1 千克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i049",
+      "legacyId": "math.g3.v1.u03.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "1 吨等于多少千克？"
+      },
+      "options": [
+        {
+          "text": "100 千克"
+        },
+        {
+          "text": "10 千克"
+        },
+        {
+          "text": "1000 千克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：比较重的大宗物品常用吨作单位。"
+      },
+      "explanation": {
+        "text": "1 吨 = 1000 千克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i050",
+      "legacyId": "math.g3.v1.u03.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一辆大卡车载重约 5（ ），括号里填什么单位？"
+      },
+      "options": [
+        {
+          "text": "千克"
+        },
+        {
+          "text": "克"
+        },
+        {
+          "text": "吨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：卡车载很多货物，要用最大的质量单位。"
+      },
+      "explanation": {
+        "text": "大卡车载重约 5 吨。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i051",
+      "legacyId": "math.g3.v1.u03.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "3 吨是多少千克？"
+      },
+      "options": [
+        {
+          "text": "30 千克"
+        },
+        {
+          "text": "300 千克"
+        },
+        {
+          "text": "3000 千克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：1 吨是 1000 千克，3 吨是 3 个 1000 千克。"
+      },
+      "explanation": {
+        "text": "3 个 1000 千克是 3000 千克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i052",
+      "legacyId": "math.g3.v1.u03.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "4000 千克是几吨？"
+      },
+      "options": [
+        {
+          "text": "4 吨"
+        },
+        {
+          "text": "400 吨"
+        },
+        {
+          "text": "40 吨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：1000 千克是 1 吨，4000 千克里有几个 1000 千克？"
+      },
+      "explanation": {
+        "text": "4000 千克里有 4 个 1000 千克，是 4 吨。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i053",
+      "legacyId": "math.g3.v1.u03.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一头成年大象的质量约为 5（ ），括号里填什么单位？"
+      },
+      "options": [
+        {
+          "text": "千克"
+        },
+        {
+          "text": "克"
+        },
+        {
+          "text": "吨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：大象非常重，想想卡车能载多少。"
+      },
+      "explanation": {
+        "text": "成年大象约重 5 吨。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i054",
+      "legacyId": "math.g3.v1.u03.k009",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k009"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一袋大米重 50 千克，20 袋大米一共重多少吨？"
+      },
+      "options": [
+        {
+          "text": "1 吨"
+        },
+        {
+          "text": "100 吨"
+        },
+        {
+          "text": "10 吨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先算一共多少千克，再换成吨。"
+      },
+      "explanation": {
+        "text": "50 × 20 = 1000 千克，1000 千克 = 1 吨。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i055",
+      "legacyId": "math.g3.v1.u03.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "1 公斤等于几斤？"
+      },
+      "options": [
+        {
+          "text": "5 斤"
+        },
+        {
+          "text": "2 斤"
+        },
+        {
+          "text": "10 斤"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：买菜时 1 公斤的东西，也常说成几斤。"
+      },
+      "explanation": {
+        "text": "1 公斤 = 2 斤。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i056",
+      "legacyId": "math.g3.v1.u03.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "1 斤等于几两？"
+      },
+      "options": [
+        {
+          "text": "10 两"
+        },
+        {
+          "text": "100 两"
+        },
+        {
+          "text": "2 两"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：在生活中，1 斤分成了很多份，每份是 1 两。"
+      },
+      "explanation": {
+        "text": "1 斤 = 10 两。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i057",
+      "legacyId": "math.g3.v1.u03.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "1 斤等于多少克？"
+      },
+      "options": [
+        {
+          "text": "500 克"
+        },
+        {
+          "text": "50 克"
+        },
+        {
+          "text": "100 克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：1 公斤是 1000 克，1 公斤是 2 斤。"
+      },
+      "explanation": {
+        "text": "1000 克 ÷ 2 = 500 克，所以 1 斤 = 500 克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i058",
+      "legacyId": "math.g3.v1.u03.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "3 公斤是几斤？"
+      },
+      "options": [
+        {
+          "text": "3 斤"
+        },
+        {
+          "text": "6 斤"
+        },
+        {
+          "text": "30 斤"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：1 公斤是 2 斤，3 公斤是 3 个 2 斤。"
+      },
+      "explanation": {
+        "text": "3 个 2 斤是 6 斤。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i059",
+      "legacyId": "math.g3.v1.u03.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "2 千克 500 克是多少克？"
+      },
+      "options": [
+        {
+          "text": "2500 克"
+        },
+        {
+          "text": "250 克"
+        },
+        {
+          "text": "2050 克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先把 2 千克换成克，再加 500 克。"
+      },
+      "explanation": {
+        "text": "2 千克 = 2000 克，2000 + 500 = 2500 克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i060",
+      "legacyId": "math.g3.v1.u03.k010",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一包盐重 500 克，2 包盐一共重几千克？"
+      },
+      "options": [
+        {
+          "text": "5 千克"
+        },
+        {
+          "text": "1 千克"
+        },
+        {
+          "text": "2 千克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先算一共多少克，再换成千克。"
+      },
+      "explanation": {
+        "text": "500 × 2 = 1000 克，1000 克 = 1 千克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
