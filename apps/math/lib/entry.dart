@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import 'mastery/mastery_publisher.dart';
 import 'mastery/mastery_tracker.dart';
 import 'progress/math_progress.dart';
 import 'unlock/island1_intro.dart';
@@ -45,6 +46,7 @@ class MathEntry extends StatefulWidget {
     required this.onExit,
     this.loadUnit01Source,
     this.storage,
+    this.masterySender,
     this.playIsland1Intro = true,
     this.playIsland2Unlock = true,
   });
@@ -54,6 +56,9 @@ class MathEntry extends StatefulWidget {
 
   /// 进度存储（MA-12-a）；为空则不持久化。
   final ProgressStorage? storage;
+
+  /// 掌握事件发布函数（MA-26）；由数据平台接入后传入，为空则不发布。
+  final MasteryPublisherSender? masterySender;
 
   /// 第 1 单元数据读取方式；测试时可替换。
   final Future<String> Function()? loadUnit01Source;
@@ -72,11 +77,16 @@ class _MathEntryState extends State<MathEntry> {
   // 经验与等级（#191）：按 UserId 从存储恢复，获得经验后写回（MA-12-a）。
   XpLedger _ledger = XpLedger();
   MathProgressRepository? _repo;
+  MasteryPublisher? _publisher;
   bool _introPlayed = false;
 
   @override
   void initState() {
     super.initState();
+    final sender = widget.masterySender;
+    if (sender != null) {
+      _publisher = MasteryPublisher(userId: widget.userId, sender: sender);
+    }
     final storage = widget.storage;
     if (storage == null) return;
     final repo = MathProgressRepository(storage, userId: widget.userId);
@@ -165,6 +175,8 @@ class _MathEntryState extends State<MathEntry> {
   static const _unlocks = IslandUnlockTable();
 
   void _onMasteryDrafts(List<MasteryDraft> drafts) {
+    _publisher?.enqueue(drafts);
+    _publisher?.flush();
     final before = _unlocks.unlockedAt(_ledger.level);
     final levelBefore = _ledger.level;
     var gained = 0;
