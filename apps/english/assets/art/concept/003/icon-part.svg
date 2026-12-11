@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><title>分开图标：两人背向走远</title>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="15" y="15" width="190" height="190" rx="28" fill="#fdf2d8"/>
+<circle cx="55" cy="90" r="22" fill="#f4c89a"/><path d="M55 112 V150 M55 150 L40 180 M55 150 L70 180" fill="none"/>
+<circle cx="165" cy="90" r="22" fill="#f4c89a"/><path d="M165 112 V150 M165 150 L150 180 M165 150 L180 180" fill="none"/>
+<path d="M100 50 H120 M110 40 L100 50 L110 60 M120 50 H140 M130 40 L140 50 L130 60" fill="none"/>
+</g>
+</svg>

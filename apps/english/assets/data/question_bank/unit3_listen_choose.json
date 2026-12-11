@@ -1,0 +1,866 @@
+{
+ "unit": "u03",
+ "itemType": "listen_choose",
+ "audioNote": "stem.audio 为 assets/audio/audio_index.json 的键；音频核实归 WBS 9.6（英语-47）",
+ "validation": "not_checked: Unit 3 原文未入库（#44），原文核对完成前保持 not_checked",
+ "questions": [
+  {
+   "id": "english.g3.v1.u03.lc001",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "What's this?",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "问这是什么"
+    },
+    {
+     "text": "说自己有玩具"
+    },
+    {
+     "text": "道谢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "What's this? 是“这是什么？”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：问东西是什么"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc002",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "What's this?",
+    "text": "听一听，别人这样问你，你可以回答哪一句？"
+   },
+   "options": [
+    {
+     "text": "Bye!"
+    },
+    {
+     "text": "It's a cat."
+    },
+    {
+     "text": "Thank you!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "用 It's a ... 回答 What's this?。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：问东西是什么"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc003",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "What's this? It's a cat.",
+    "text": "听一听，这段话一问一答，说了什么动物？"
+   },
+   "options": [
+    {
+     "text": "狗"
+    },
+    {
+     "text": "鸭子"
+    },
+    {
+     "text": "猫"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "It's a cat. 是“它是一只猫”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：问东西是什么"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc004",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "What's this? It's a cat.",
+    "text": "听一听，答句 It's a cat. 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "它是一只猫"
+    },
+    {
+     "text": "我有一只猫"
+    },
+    {
+     "text": "我找不到猫"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "It's a ... 表示“它是……”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：说东西是什么"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc005",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "What's this? It's a cat.",
+    "text": "听一听，哪一句是问句？"
+   },
+   "options": [
+    {
+     "text": "两句都是"
+    },
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "It's a cat."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "What's this? 是问句；It's a cat. 是回答。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：说东西是什么"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc006",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "What's this? It's a cat.",
+    "text": "听一听，说话人回答的是哪一句？"
+   },
+   "options": [
+    {
+     "text": "It's a cat."
+    },
+    {
+     "text": "Sure, here you are."
+    },
+    {
+     "text": "Can I play with it?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答 What's this? 要说 It's a ... 。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：说东西是什么"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc007",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Can I play with your toy doll?",
+    "text": "听一听，说话人想玩什么？"
+   },
+   "options": [
+    {
+     "text": "娃娃"
+    },
+    {
+     "text": "自行车"
+    },
+    {
+     "text": "球"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Can I play with your toy doll? 是“我可以玩你的玩具娃娃吗？”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：请求一起玩"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc008",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Can I play with your bike?",
+    "text": "听一听，说话人想玩什么？"
+   },
+   "options": [
+    {
+     "text": "娃娃"
+    },
+    {
+     "text": "风筝"
+    },
+    {
+     "text": "自行车"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Can I play with your ...? 用来请求玩别人的玩具。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：请求一起玩"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc009",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Can I play with it?",
+    "text": "听一听，这句话是在做什么？"
+   },
+   "options": [
+    {
+     "text": "说没有"
+    },
+    {
+     "text": "道谢"
+    },
+    {
+     "text": "请求一起玩"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Can I play with it? 是“我可以玩它吗？”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：请求一起玩"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc010",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Sure, here you are.",
+    "text": "听一听，别人问 Can I play with your bike?，这句话是什么意思？"
+   },
+   "options": [
+    {
+     "text": "同意并递给你"
+    },
+    {
+     "text": "拒绝"
+    },
+    {
+     "text": "夸赞"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Sure, here you are. 是“当然可以，给你”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：同意"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc011",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Sure, here you are.",
+    "text": "听一听，同学想玩你的玩具，你愿意，应该说哪一句？"
+   },
+   "options": [
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "Sure, here you are."
+    },
+    {
+     "text": "Sorry, I don't have a ball."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "愿意时说 Sure, here you are.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：同意"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc012",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Sorry, I don't have a kite.",
+    "text": "听一听，这句话是同意还是不同意？"
+   },
+   "options": [
+    {
+     "text": "不能借，因为没有"
+    },
+    {
+     "text": "在夸赞"
+    },
+    {
+     "text": "同意"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Sorry, I don't have ... 说明没有，所以不能借出。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：同意"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc013",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Look! I have a ball!",
+    "text": "听一听，说话人有什么？"
+   },
+   "options": [
+    {
+     "text": "球"
+    },
+    {
+     "text": "风筝"
+    },
+    {
+     "text": "娃娃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Look! I have a ball! 是“看！我有一个球！”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：展示与夸赞"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc014",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Look! I have a kite!",
+    "text": "听一听，说话人有什么？"
+   },
+   "options": [
+    {
+     "text": "自行车"
+    },
+    {
+     "text": "风筝"
+    },
+    {
+     "text": "拼图"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Look! I have a kite! 是“看！我有一个风筝！”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：展示与夸赞"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc015",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "It's so nice!",
+    "text": "听一听，同学给你看新玩具，你说这句话，是什么意思？"
+   },
+   "options": [
+    {
+     "text": "我没有"
+    },
+    {
+     "text": "谢谢你"
+    },
+    {
+     "text": "真好看"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "It's so nice! 是“它真好”，用来夸赞。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：展示与夸赞"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc016",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Look! I have a jigsaw!",
+    "text": "听一听，说话人想让你做什么？"
+   },
+   "options": [
+    {
+     "text": "看他的拼图"
+    },
+    {
+     "text": "借他的尺子"
+    },
+    {
+     "text": "说再见"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Look! 是“看”，请你看他有的东西。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：展示与夸赞"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc017",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "This is a gift for you.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "告别"
+    },
+    {
+     "text": "送礼物"
+    },
+    {
+     "text": "问名字"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "This is a gift for you. 是“这是送给你的礼物”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：送礼与分享"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc018",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k006"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "This is a gift for you.",
+    "text": "听一听，朋友这样对你说，你可以回答什么？"
+   },
+   "options": [
+    {
+     "text": "Sorry."
+    },
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "Thank you!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "收到礼物要说 Thank you!。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：送礼与分享"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc019",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k006"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Thank you!",
+    "text": "听一听，这句话在回应什么？"
+   },
+   "options": [
+    {
+     "text": "别人送的礼物"
+    },
+    {
+     "text": "别人问名字"
+    },
+    {
+     "text": "别人说再见"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Thank you! 用来感谢，比如收到礼物时。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：送礼与分享"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc020",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k007"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Happy birthday!",
+    "text": "听一听，这是什么场合的祝福？"
+   },
+   "options": [
+    {
+     "text": "告别"
+    },
+    {
+     "text": "生日"
+    },
+    {
+     "text": "早上问候"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Happy birthday! 是“生日快乐”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：生日祝福"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc021",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k007"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Happy birthday!",
+    "text": "听一听，同学过生日，你应该对他说哪一句？"
+   },
+   "options": [
+    {
+     "text": "Sorry."
+    },
+    {
+     "text": "I can't find it."
+    },
+    {
+     "text": "Happy birthday!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "祝福生日说 Happy birthday!。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：生日祝福"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u03.lc022",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u03.k007"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Happy birthday!",
+    "text": "听一听，听到这句话，你可以回答什么？"
+   },
+   "options": [
+    {
+     "text": "Thank you!"
+    },
+    {
+     "text": "Me too."
+    },
+    {
+     "text": "Bye!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "别人祝你生日快乐，回答 Thank you!。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：生日祝福"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  }
+ ]
+}

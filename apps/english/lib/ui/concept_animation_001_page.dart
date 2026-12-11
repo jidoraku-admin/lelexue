@@ -4,7 +4,7 @@ import '../domain/concept_animation_001.dart';
 import 'story_player_page.dart';
 
 /// 知识点动画讲解 001：问候时段页（WBS 7.6，EN-T-036）。
-/// 复用故事播放器：可随时跳过、可重看、不计分；配音音频待生成，现仅双语字幕。
+/// 复用故事播放器：可随时跳过、可重看、不计分；配音音频入库前仅显示双语字幕。
 class ConceptAnimation001Page extends StatelessWidget {
   const ConceptAnimation001Page({super.key, this.playerName = ''});
 
@@ -24,12 +24,16 @@ class ConceptAnimation001Page extends StatelessWidget {
 
   static String artPath(String shot) => '$_base/${_shotArt[shot]}';
 
+  /// 配音路径（相对 assets/）；c1-1 无配音。音频入库前播放器捕获异常，只显示字幕。
+  static String? voicePath(String shot) =>
+      shot == 'c1-1' ? null : 'voice/concept/001/$shot.mp3';
+
   @override
   Widget build(BuildContext context) => StoryPlayerPage(
     title: '问候时段',
     playerName: playerName,
     segments: const [concept001Segment],
     artPathOf: artPath,
-    voiceOf: (_) => null,
+    voiceOf: voicePath,
   );
 }

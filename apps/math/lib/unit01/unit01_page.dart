@@ -161,7 +161,7 @@ class _Unit01PageState extends State<Unit01Page> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 16),
-          for (final option in item.options)
+          for (final option in displayOptions(item))
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: ElevatedButton(
