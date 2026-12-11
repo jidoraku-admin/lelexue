@@ -107,4 +107,22 @@ void main() {
         hasLength(2));
     expect(checkStaticImage('a/cat.svg', utf8.encode('hi')), isNotEmpty);
   });
+
+  test('整包核对：分派、来源记录与未知类型', () {
+    final webp = [...'RIFF'.codeUnits, 0, 0, 0, 0, ...'WEBP'.codeUnits];
+    final ok = <String, List<int>>{
+      'english/cat-01.webp': webp,
+      'english/SOURCES.md': utf8.encode('`authored_by` = `ai`\n| cat-01.webp |'),
+    };
+    expect(checkDeliveryPackage(ok), isEmpty);
+    expect(checkDeliveryPackage({'english/cat-01.webp': webp}).keys,
+        ['SOURCES.md']);
+    final r = checkDeliveryPackage({
+      ...ok,
+      'english/Dog.webp': webp,
+      'english/a.mp3': [1],
+    });
+    expect(r.keys, containsAll(['english/Dog.webp', 'english/a.mp3']));
+    expect(r.containsKey('english/cat-01.webp'), isFalse);
+  });
 }

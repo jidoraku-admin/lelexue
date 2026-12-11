@@ -140,6 +140,44 @@ List<String> checkSourcesRecord(String sourcesMd, Iterable<String> assetPaths) {
   return issues;
 }
 
+/// 整包核对（AI 生产流程交付，pipeline 第 5 节）：[files] 为相对路径到内容，
+/// 含 SOURCES.md（任一层级）。按扩展名分派到各核对器，并核对来源记录覆盖全部素材。
+/// 返回「路径 -> 问题」，空表示通过；镜头表 `.shots.md` 与 SOURCES.md 本身不算素材。
+Map<String, List<String>> checkDeliveryPackage(Map<String, List<int>> files) {
+  final result = <String, List<String>>{};
+  final assets = <String>[];
+  String? sources;
+  String? sourcesPath;
+  files.forEach((path, bytes) {
+    final name = path.split('/').last;
+    if (name == 'SOURCES.md') {
+      sources = utf8.decode(bytes, allowMalformed: true);
+      sourcesPath = path;
+      return;
+    }
+    if (name.endsWith('.shots.md')) return;
+    final List<String> issues;
+    if (name.endsWith('.json')) {
+      issues = checkLottie(path, bytes);
+    } else if (name.endsWith('.riv')) {
+      issues = checkRive(path, bytes);
+    } else if (name.endsWith('.svg') || name.endsWith('.webp')) {
+      issues = checkStaticImage(path, bytes);
+    } else {
+      issues = ['不支持的交付文件类型: $name'];
+    }
+    assets.add(path);
+    if (issues.isNotEmpty) result[path] = issues;
+  });
+  if (assets.isNotEmpty) {
+    final s = sources;
+    final issues =
+        s == null ? ['交付包缺少 SOURCES.md'] : checkSourcesRecord(s, assets);
+    if (issues.isNotEmpty) result[sourcesPath ?? 'SOURCES.md'] = issues;
+  }
+  return result;
+}
+
 const int staticImageMaxBytes = 150 * 1024;
 
 final RegExp _imageName = RegExp(r'^[a-z0-9-]+\.(svg|webp)$');
