@@ -119,3 +119,31 @@ bool _hasExpression(Object? node) {
   if (node is List) return node.any(_hasExpression);
   return false;
 }
+
+const int staticImageMaxBytes = 150 * 1024;
+
+final RegExp _imageName = RegExp(r'^[a-z0-9-]+\.(svg|webp)$');
+
+/// 核对静态图（asset-production-pipeline.md 第 5 节）：SVG 或 WebP、
+/// 命名为小写英文、数字与连字符、单张不超过 150 KB。
+List<String> checkStaticImage(String path, List<int> bytes) {
+  final issues = <String>[];
+  final name = path.split('/').last;
+  if (!_imageName.hasMatch(name)) {
+    issues.add('静态图只收 svg/webp，文件名只能用小写英文、数字与连字符: $name');
+  }
+  if (bytes.length > staticImageMaxBytes) {
+    issues.add('超过 150 KB: ${bytes.length} 字节');
+  }
+  if (name.endsWith('.webp')) {
+    final ok = bytes.length >= 12 &&
+        String.fromCharCodes(bytes.take(4)) == 'RIFF' &&
+        String.fromCharCodes(bytes.sublist(8, 12)) == 'WEBP';
+    if (!ok) issues.add('不是 WebP 文件（头部不是 RIFF/WEBP）');
+  } else if (name.endsWith('.svg')) {
+    if (!utf8.decode(bytes, allowMalformed: true).contains('<svg')) {
+      issues.add('不是 SVG 文件（缺少 <svg 根元素）');
+    }
+  }
+  return issues;
+}
