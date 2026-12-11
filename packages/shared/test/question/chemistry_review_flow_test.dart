@@ -97,12 +97,17 @@ List<Map<String, dynamic>> matchItems() {
   return out;
 }
 
-List<Map<String, dynamic>> dropItems() {
-  final j = readJson('unit1_drop_level2.json');
+List<Map<String, dynamic>> dropItems() => [
+      ..._dropFile('unit1_drop.json', 500),
+      ..._dropFile('unit1_drop_level2.json', 600),
+    ];
+
+List<Map<String, dynamic>> _dropFile(String file, int start) {
+  final j = readJson(file);
   const labels = <String, String>{'chemical': '化学变化', 'physical': '物理变化'};
   final opts = labels.values.toList();
   final out = <Map<String, dynamic>>[];
-  var n = 500;
+  var n = start;
   for (final q in j['questions'] as List) {
     n++;
     out.add(base(
@@ -125,9 +130,9 @@ List<Map<String, dynamic>> dropItems() {
 void main() {
   final all = [...choiceItems(), ...matchItems(), ...dropItems()];
 
-  test('第一单元旧格式数据题量：选择 36、下落 6、配对非空', () {
+  test('第一单元旧格式数据题量：选择 36、下落 12（1★、2★ 各 6）、配对非空', () {
     expect(choiceItems().length, 36);
-    expect(dropItems().length, 6);
+    expect(dropItems().length, 12);
     expect(matchItems(), isNotEmpty);
   });
 
