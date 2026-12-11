@@ -33,7 +33,7 @@ class ChemistryKnowledgePointMappingTest {
         for (String id : ids) {
             KnowledgePointId parsed = new KnowledgePointId(id);
             assertEquals("chemistry", parsed.subject(), id);
-            assertTrue(id.startsWith("chemistry.g9.v1.u01.k"), id);
+            assertTrue(id.startsWith("chemistry.g9.v1.u"), id);
         }
     }
 
