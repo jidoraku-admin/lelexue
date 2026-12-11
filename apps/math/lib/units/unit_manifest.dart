@@ -107,6 +107,16 @@ const List<UnitSpec> mathUnitManifest = [
     unlockLevel: 6,
     correctText: '对啦！分得对！',
   ),
+  UnitSpec(
+    unitNo: 7,
+    title: '复习总站',
+    dataFile: 'assets/data/math-g3-unit07-items.json',
+    allowedGames: {'observe_choice'},
+    guideOpening: '视视：先热热身吧，12 × 3 等于多少呢？',
+    entryText: '第 7 岛 复习总站（13 个知识点，78 题）',
+    unlockLevel: 7,
+    correctText: '对啦！复习得真棒！',
+  ),
 ];
 
 /// 按单元号取清单；不存在时返回 null。
