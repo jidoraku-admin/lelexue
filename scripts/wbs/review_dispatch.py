@@ -18,10 +18,8 @@ def is_review(r, rid):
     return "RV" in rid or "审核" in r["lane"] or "总监" in r["owner"] or "未定稿" in r["status"] or "待总监定稿" in r["status"]
 
 
-def main():
-    key = sys.argv[1]
-    rows = load_rows()
-    claimed = claimed_ids()
+def pending_rows(key, rows, claimed):
+    """某科依赖已完成、尚无人执行的审核/验收行（供 review_slots.py 复用）。"""
     out = []
     for rid, r in rows.items():
         if not r["file"].startswith(f"wbs-{key}"):
@@ -53,7 +51,12 @@ def main():
         if not all(dep_done(t, rows)[0] for t in deps):
             continue
         out.append({"id": rid, "title": r["title"], "lane": r["lane"], "status": s})
-    print(json.dumps(out, ensure_ascii=False))
+    return out
+
+
+def main():
+    key = sys.argv[1]
+    print(json.dumps(pending_rows(key, load_rows(), claimed_ids()), ensure_ascii=False))
 
 
 if __name__ == "__main__":
