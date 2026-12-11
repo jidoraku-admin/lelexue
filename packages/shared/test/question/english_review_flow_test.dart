@@ -110,6 +110,35 @@ void main() {
     }
   });
 
+  test('第 3 节 #5：text 答案 accepted 非空、去空白后不重复', () {
+    final tx = byKind(all, 'text').toList();
+    expect(tx, isNotEmpty);
+    for (final q in tx) {
+      final acc = ((q['answer'] as Map)['accepted'] as List)
+          .map((e) => (e as String).trim())
+          .toList();
+      expect(acc, isNotEmpty, reason: q['id'] as String);
+      expect(acc.every((e) => e.isNotEmpty), isTrue, reason: q['id'] as String);
+      expect(acc.toSet().length, acc.length, reason: q['id'] as String);
+    }
+  });
+
+  test('第 3 节 #4：补全对话、判断短文均为原创（source.origin=original）', () {
+    final qs = all.where(
+      (q) =>
+          q['itemType'] == 'complete_dialogue' ||
+          q['itemType'] == 'judge_passage',
+    );
+    expect(qs, isNotEmpty);
+    for (final q in qs) {
+      expect(
+        (q['source'] as Map)['origin'],
+        'original',
+        reason: q['id'] as String,
+      );
+    }
+  });
+
   test('第 3 节 #6：level 在 1–3，知识点前缀为 english', () {
     for (final q in all) {
       expect([1, 2, 3], contains(q['level']), reason: q['id'] as String);
