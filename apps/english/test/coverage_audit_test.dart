@@ -6,7 +6,7 @@ import 'package:lelexue_english/domain/coverage_audit.dart';
 import 'package:lelexue_english/domain/grammar_note.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 
-/// v0.16 §6.3 覆盖率审计：Unit 1–3 的每个词汇、句型都要映射到至少一个关卡。
+/// v0.16 §6.3 覆盖率审计：Unit 1–4 的每个词汇、句型都要映射到至少一个关卡。
 void main() {
   const audit = CoverageAudit();
   final index = jsonDecode(
@@ -16,8 +16,8 @@ void main() {
     for (final u in index['units'] as List) (u as Map)['file'] as String,
   ];
 
-  test('索引包含 Unit 1–3', () {
-    expect(files, containsAll(['unit1.json', 'unit2.json', 'unit3.json']));
+  test('索引包含 Unit 1–4', () {
+    expect(files, containsAll(['unit1.json', 'unit2.json', 'unit3.json', 'unit4.json']));
   });
 
   for (final file in files) {
