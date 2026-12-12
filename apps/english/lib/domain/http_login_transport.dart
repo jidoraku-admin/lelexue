@@ -12,6 +12,7 @@ import 'parent_login.dart';
 /// 网络异常与超时直接抛出，由 [ParentLoginController] 映射为 network。
 LoginTransport httpLoginTransport({
   required Uri baseUrl,
+  String type = 'parent',
   http.Client? client,
   Duration timeout = const Duration(seconds: 10),
 }) {
@@ -23,7 +24,7 @@ LoginTransport httpLoginTransport({
           Uri.parse('$base/api/identity/login'),
           headers: const {'content-type': 'application/json'},
           body: jsonEncode({
-            'type': 'parent',
+            'type': type,
             'loginName': loginName,
             'password': password,
           }),
