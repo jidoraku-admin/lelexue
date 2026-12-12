@@ -14,7 +14,7 @@ import 'support/unit_files.dart';
 void main() {
   const acceptance = UnitAcceptance();
 
-  for (final file in ['unit1.json', 'unit2.json', 'unit3.json', 'unit4.json', 'unit5.json']) {
+  for (final file in ['unit1.json', 'unit2.json', 'unit3.json', 'unit4.json', 'unit5.json', 'unit6.json']) {
     final unit = loadUnitFile(file);
     final points = unit.knowledgePoints;
 
