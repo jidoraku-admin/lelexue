@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build（game-kit §10.5）",
+    "subject": "math",
+    "unit": "第 5 单元 线和角（人教版三年级上册）",
+    "note": "MA-13 第二批方块搭建 B6 角卡拼搭 6 题；部件为直角卡、半直角卡，按角的类别（锐角/直角/钝角）判定，不出现具体度数；原创（0003）；status=draft"
+  },
+  "items": [
+    {"id": "math.g3.v1.u05.b001", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "请帮视视用角卡搭出一个锐角。", "hint": "锐角比直角小，想想用哪种卡。", "target": "acute"},
+    {"id": "math.g3.v1.u05.b002", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "用角卡搭出一个直角。", "hint": "直角卡本身就是直角；两张半直角卡拼起来也行。", "target": "right"},
+    {"id": "math.g3.v1.u05.b003", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "用角卡搭出一个钝角。", "hint": "钝角比直角大，但还没有摆成一条直直的线。", "target": "obtuse"},
+    {"id": "math.g3.v1.u05.b004", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "搭出一个比直角小的角。", "hint": "比直角小的角叫什么角？", "target": "acute"},
+    {"id": "math.g3.v1.u05.b005", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "搭出一个比直角大的角，但不要摆成一条直线。", "hint": "在直角的基础上再加一点，注意别加太多。", "target": "obtuse"},
+    {"id": "math.g3.v1.u05.b006", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "只用半直角卡，搭出一个直角。", "hint": "想一想，几张半直角卡合起来正好是一张直角卡？", "target": "right"}
+  ]
+}
