@@ -311,4 +311,16 @@ void main() {
       expect(q['version'], 1, reason: q['id'] as String);
     }
   });
+
+  test('第 2 节：explanation.text 非空；source 的 origin、generator、reference 非空', () {
+    for (final q in all) {
+      final id = q['id'] as String;
+      final ex = q['explanation'] as Map;
+      expect((ex['text'] as String).trim(), isNotEmpty, reason: id);
+      final src = q['source'] as Map;
+      for (final k in ['origin', 'generator', 'reference']) {
+        expect((src[k] as String).trim(), isNotEmpty, reason: '$id $k');
+      }
+    }
+  });
 }
