@@ -1,0 +1,69 @@
+{
+  "note": "仅作教材实验示意，不在家操作。原创部件标签与解释，无剂量（F-01-d §3）。",
+  "builds": [
+    {
+      "id": "chemistry.g9.v1.u02.build.001",
+      "unit": 2,
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "itemType": "build",
+      "level": 2,
+      "title": "B2-1 常温制取氧气的装置",
+      "safety": "",
+      "options": {
+        "slots": [
+          { "id": "sl1", "acceptsKind": ["vessel"], "x": 0.15, "y": 0.60, "w": 0.2, "h": 0.25 },
+          { "id": "sl2", "acceptsKind": ["feed"], "x": 0.15, "y": 0.15, "w": 0.2, "h": 0.25 },
+          { "id": "sl3", "acceptsKind": ["stopper"], "x": 0.42, "y": 0.35, "w": 0.2, "h": 0.25 },
+          { "id": "sl4", "acceptsKind": ["collector"], "x": 0.70, "y": 0.55, "w": 0.2, "h": 0.25 }
+        ],
+        "parts": [
+          { "id": "p1", "kind": "vessel", "label": "锥形瓶", "hint": "液体与固体在瓶中反应，不需要加热" },
+          { "id": "p2", "kind": "vessel", "label": "烧杯", "hint": "烧杯不能塞紧并引出气体" },
+          { "id": "p3", "kind": "feed", "label": "长颈漏斗（下端伸入液面以下）", "hint": "加液仪器下端要被液体封住" },
+          { "id": "p4", "kind": "feed", "label": "长颈漏斗（下端在液面以上）", "hint": "气体会从漏斗口跑掉" },
+          { "id": "p5", "kind": "stopper", "label": "带导管的单孔塞", "hint": "塞子要把瓶口塞紧并引出气体" },
+          { "id": "p6", "kind": "collector", "label": "向上排空气法集气瓶", "hint": "想一想氧气的密度比空气大还是小" },
+          { "id": "p7", "kind": "collector", "label": "向下排空气法集气瓶", "hint": "氧气的密度比空气略大" }
+        ]
+      },
+      "answer": { "placements": { "sl1": "p1", "sl2": "p3", "sl3": "p5", "sl4": "p6" } },
+      "extra": { "layout": "free", "ordered": true, "critical": ["sl2"], "lockCorrect": false, "shuffleSeed": 7, "source": "人教版九年级上册 第二单元 实验室制氧" },
+      "explain": "加液仪器下端伸入液面以下才能封住气体；氧气密度比空气略大，可用向上排空气法收集。"
+    },
+    {
+      "id": "chemistry.g9.v1.u02.build.002",
+      "unit": 2,
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "itemType": "build",
+      "level": 2,
+      "title": "B2-2 加热固体制取氧气的装配",
+      "safety": "加热时不要触碰灯焰和灯芯，不用时盖好灯帽；仅作示意，不在家操作。",
+      "options": {
+        "slots": [
+          { "id": "sl1", "acceptsKind": ["support"], "x": 0.10, "y": 0.20, "w": 0.18, "h": 0.25 },
+          { "id": "sl2", "acceptsKind": ["vessel"], "x": 0.33, "y": 0.40, "w": 0.18, "h": 0.25 },
+          { "id": "sl3", "acceptsKind": ["stopper"], "x": 0.55, "y": 0.30, "w": 0.18, "h": 0.25 },
+          { "id": "sl4", "acceptsKind": ["heater"], "x": 0.33, "y": 0.72, "w": 0.18, "h": 0.22 },
+          { "id": "sl5", "acceptsKind": ["collector"], "x": 0.78, "y": 0.55, "w": 0.18, "h": 0.25 }
+        ],
+        "parts": [
+          { "id": "p1", "kind": "support", "label": "铁架台与试管夹" },
+          { "id": "p2", "kind": "vessel", "label": "试管（口略向下倾斜）", "hint": "冷凝水会流向管口，而不是管底" },
+          { "id": "p3", "kind": "vessel", "label": "试管（口向上倾斜）", "hint": "冷凝水会倒流到热的管底" },
+          { "id": "p4", "kind": "stopper", "label": "带导管的塞子（导管刚露出塞子）" },
+          { "id": "p5", "kind": "heater", "label": "酒精灯" },
+          { "id": "p6", "kind": "collector", "label": "集气瓶（导管伸到瓶底）", "hint": "导管伸到瓶底才能排尽空气" },
+          { "id": "p7", "kind": "collector", "label": "集气瓶（导管只到瓶口）" },
+          { "id": "p8", "kind": "support", "label": "石棉网" }
+        ]
+      },
+      "answer": { "placements": { "sl1": "p1", "sl2": "p2", "sl3": "p4", "sl4": "p5", "sl5": "p6" } },
+      "extra": { "layout": "free", "ordered": true, "critical": ["sl2", "sl5"], "lockCorrect": false, "shuffleSeed": 11, "source": "人教版九年级上册 第二单元 加热固体制氧" },
+      "explain": "试管口略向下倾斜，可防冷凝水倒流使试管破裂；导管伸到集气瓶底，能把空气排尽。"
+    }
+  ],
+  "criticalTips": {
+    "chemistry.g9.v1.u02.build.001": "加液仪器没被液体封住，气体会从加液口逸出，收集不到氧气。",
+    "chemistry.g9.v1.u02.build.002": "试管口向上倾斜，冷凝水倒流会使热试管破裂；导管太短会收集不满氧气。"
+  }
+}
