@@ -1,0 +1,432 @@
+{
+  "subject": "chinese",
+  "stage": "primary",
+  "grade": 3,
+  "volume": 1,
+  "unit": 7,
+  "status": "unit7-lesson-assigned",
+  "note": "第 7 单元数据导入（CH-37）。字符取自 docs/data/chinese-g3a-unit-chars.json 第 7 单元（依 docs/source-texts p85/p87/p90 逐页核对，CH-27 清单，CH-RV-71 审核），玩法只映射到第一单元已有模板（0039 裁-6）；古诗文不转录原文，口语交际、习作、摘抄不做玩法；识字加油站 6 字待 CH-05-c 不入玩法。题目为原创，不含课文原文（0003）。偏旁采用通用部首，随 CH-05-c 结论复核；拼音与偏旁上线前按原书核对。",
+  "stepA_match": {
+    "pairs": [
+      {
+        "id": "fan",
+        "char": "返",
+        "pinyin": "fǎn",
+        "lesson": 20
+      },
+      {
+        "id": "yi",
+        "char": "宜",
+        "pinyin": "yí",
+        "lesson": 20
+      },
+      {
+        "id": "miao",
+        "char": "妙",
+        "pinyin": "miào",
+        "lesson": 21
+      },
+      {
+        "id": "zou",
+        "char": "奏",
+        "pinyin": "zòu",
+        "lesson": 21
+      },
+      {
+        "id": "ji",
+        "char": "激",
+        "pinyin": "jī",
+        "lesson": 21
+      },
+      {
+        "id": "wei",
+        "char": "伟",
+        "pinyin": "wěi",
+        "lesson": 21
+      },
+      {
+        "id": "zi",
+        "char": "姿",
+        "pinyin": "zī",
+        "lesson": 22
+      },
+      {
+        "id": "ao",
+        "char": "奥",
+        "pinyin": "ào",
+        "lesson": 22
+      }
+    ]
+  },
+  "stepB_cardplay": {
+    "start": {
+      "id": "c-start-ne",
+      "char": "呢",
+      "radical": "口",
+      "lesson": 21
+    },
+    "hand": [
+      {
+        "id": "c-nan",
+        "char": "喃",
+        "radical": "口",
+        "lesson": 21
+      },
+      {
+        "id": "c-ming",
+        "char": "鸣",
+        "radical": "口",
+        "lesson": 21
+      },
+      {
+        "id": "c-miao",
+        "char": "妙",
+        "radical": "女",
+        "lesson": 21
+      },
+      {
+        "id": "c-zi",
+        "char": "姿",
+        "radical": "女",
+        "lesson": 22
+      },
+      {
+        "id": "c-tai",
+        "char": "苔",
+        "radical": "艹",
+        "lesson": 20
+      },
+      {
+        "id": "c-li",
+        "char": "梨",
+        "radical": "木",
+        "lesson": 22
+      }
+    ]
+  },
+  "stepC_falling": {
+    "targets": [
+      {
+        "id": "t-ne",
+        "char": "呢",
+        "radical": "口",
+        "lesson": 21
+      },
+      {
+        "id": "t-nan",
+        "char": "喃",
+        "radical": "口",
+        "lesson": 21
+      },
+      {
+        "id": "t-ming",
+        "char": "鸣",
+        "radical": "口",
+        "lesson": 21
+      }
+    ],
+    "distractors": [
+      {
+        "id": "d-miao",
+        "char": "妙",
+        "radical": "女",
+        "lesson": 21
+      },
+      {
+        "id": "d-tai",
+        "char": "苔",
+        "radical": "艹",
+        "lesson": 20
+      },
+      {
+        "id": "d-ku",
+        "char": "枯",
+        "radical": "木",
+        "lesson": 22
+      },
+      {
+        "id": "d-mo",
+        "char": "抹",
+        "radical": "扌",
+        "lesson": 20
+      }
+    ],
+    "question": "选出偏旁为「口」的字"
+  },
+  "stepSentenceFill": {
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 7 单元生字组成的词。",
+    "questions": [
+      {
+        "id": "sf1",
+        "lesson": 20,
+        "sentence": "傍晚，小明从外婆家___，路上遇到了老师。",
+        "options": [
+          "留下",
+          "返回",
+          "出发"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sf2",
+        "lesson": 20,
+        "sentence": "春天的天气暖和又___，很适合出门散步。",
+        "options": [
+          "烦人",
+          "宜人",
+          "吓人"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sf3",
+        "lesson": 20,
+        "sentence": "小猫独自坐在窗边，显得有些___。",
+        "options": [
+          "热闹",
+          "高兴",
+          "孤单"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sf4",
+        "lesson": 20,
+        "sentence": "小船慢慢划向河的___。",
+        "options": [
+          "屋里",
+          "对岸",
+          "天空"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sf5",
+        "lesson": 20,
+        "sentence": "突然停电，电视节目被迫___了。",
+        "options": [
+          "加快",
+          "中断",
+          "变大"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sf6",
+        "lesson": 21,
+        "sentence": "小提琴的声音真___，大家都听得入了迷。",
+        "options": [
+          "难听",
+          "吵闹",
+          "美妙"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sf7",
+        "lesson": 21,
+        "sentence": "音乐会上，乐队正在___一首欢快的曲子。",
+        "options": [
+          "演奏",
+          "购买",
+          "书写"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sf8",
+        "lesson": 21,
+        "sentence": "听到比赛获胜的好消息，大家心里十分___。",
+        "options": [
+          "害怕",
+          "无聊",
+          "激动"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sf9",
+        "lesson": 21,
+        "sentence": "微风像妈妈___的手，轻轻拂过脸颊。",
+        "options": [
+          "冰冷",
+          "粗糙",
+          "温柔"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sf10",
+        "lesson": 21,
+        "sentence": "夏夜，___里传来一阵阵蛙叫。",
+        "options": [
+          "书包",
+          "大海",
+          "池塘"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sf11",
+        "lesson": 22,
+        "sentence": "大自然里有许多___，等着我们去探索。",
+        "options": [
+          "玩具",
+          "衣服",
+          "奥秘"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sf12",
+        "lesson": 22,
+        "sentence": "老师请大家按照座号的先后___排好队。",
+        "options": [
+          "次序",
+          "声音",
+          "颜色"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sf13",
+        "lesson": 22,
+        "sentence": "花园里有蜜蜂、蝴蝶和各种___。",
+        "options": [
+          "家具",
+          "文具",
+          "昆虫"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sf14",
+        "lesson": 22,
+        "sentence": "他坐得端端正正，___很好看。",
+        "options": [
+          "名字",
+          "味道",
+          "姿势"
+        ],
+        "answerIndex": 2
+      }
+    ]
+  },
+  "stepTransfer": {
+    "note": "举一反三：同类字词放入新语境的迁移选词题，学科内静态题。句子为语文对话原创，不复制课文原文（0003）。",
+    "questions": [
+      {
+        "id": "tr1",
+        "lesson": 20,
+        "sentence": "放学后，我沿着原路___回家。",
+        "options": [
+          "返",
+          "反",
+          "饭"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr2",
+        "lesson": 20,
+        "sentence": "妈妈用湿毛巾___去桌子上的灰尘。",
+        "options": [
+          "抹",
+          "末",
+          "沫"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr3",
+        "lesson": 21,
+        "sentence": "小明弹的钢琴曲十分美___。",
+        "options": [
+          "秒",
+          "妙",
+          "炒"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr4",
+        "lesson": 21,
+        "sentence": "湍急的河水___起了白色的浪花。",
+        "options": [
+          "激",
+          "急",
+          "击"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr5",
+        "lesson": 22,
+        "sentence": "冬天到了，树上的叶子都___黄了。",
+        "options": [
+          "苦",
+          "枯",
+          "姑"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr6",
+        "lesson": 22,
+        "sentence": "玫瑰花茎上长着尖尖的___。",
+        "options": [
+          "赐",
+          "次",
+          "刺"
+        ],
+        "answerIndex": 2
+      }
+    ]
+  },
+  "stepD_reading": {
+    "note": "阅读选择题（学科内静态题），围绕段落大意与细节。短文为语文对话原创，不复制课文原文（0003）；古诗三首不转录诗句。",
+    "passage": "清晨，小河边格外热闹。风轻轻地吹过竹林，发出沙沙的声音；小鸟站在枝头唱歌，青蛙也在池塘边加入了合唱。大自然就像一支大乐队，每一种声音都很美妙。",
+    "questions": [
+      {
+        "id": "r1",
+        "question": "风吹过竹林，发出什么声音？",
+        "options": [
+          "轰隆隆",
+          "沙沙",
+          "叮咚"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "r2",
+        "question": "谁在池塘边加入了合唱？",
+        "options": [
+          "青蛙",
+          "小鸟",
+          "蜜蜂"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "r3",
+        "question": "小鸟站在哪里唱歌？",
+        "options": [
+          "屋顶上",
+          "水面上",
+          "枝头"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "r4",
+        "question": "作者把大自然比作什么？",
+        "options": [
+          "一支大乐队",
+          "一本画册",
+          "一座大花园"
+        ],
+        "answerIndex": 0
+      }
+    ]
+  }
+}

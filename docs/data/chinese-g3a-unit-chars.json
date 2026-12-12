@@ -4,7 +4,7 @@
   "volume": 1,
   "source": "国家中小学智慧教育平台，人教版语文三年级上册电子教材（同 docs/data/chinese-g3a-char-lists.json 的来源页面）。2026-11-24 由语文对话从页面读取，只记字符与拼音，不记课文正文（0003）。",
   "status": "partial",
-  "pending": "第 2、4、5、6、8 单元已并入（CH-21、CH-34、CH-35、CH-36、CH-28）；第 7 单元采集结果保存在分支 chinese-units-2-3-chars，待各行单独审核",
+  "pending": "第 2、4、5、6、7、8 单元已并入（CH-21、CH-34、CH-35、CH-36、CH-37、CH-28）；语文园地（七）识字加油站 6 字（螺、蛳、蟹、鲤、鲫、鲨，p93）仅登记，不入玩法（待 CH-05-c 偏旁结论）",
   "units": [
     {
       "unit": 1,
@@ -551,6 +551,107 @@
           ],
           "status": "verified-source-p79",
           "note": "对照 docs/source-texts/chinese-g3a-u06-p79.md；田字格本页未见（插图占位），第 2 字「愧」字形入库前按识字表复核，本行不出题"
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "lessons": [
+        {
+          "lesson": 20,
+          "title": "古诗三首",
+          "page": 85,
+          "headerChars": [
+            "返",
+            "苔",
+            "亦",
+            "抹",
+            "宜"
+          ],
+          "writeGrid": [
+            "返",
+            "望",
+            "断",
+            "楚",
+            "至",
+            "岸",
+            "孤",
+            "饮",
+            "亦",
+            "欲",
+            "抹",
+            "宜"
+          ],
+          "status": "verified-source-p85",
+          "note": "对照 docs/source-texts/chinese-g3a-u07-p85.md；表头与田字格的「返」「亦」「抹」「宜」重合属页面原样"
+        },
+        {
+          "lesson": 21,
+          "title": "大自然的声音",
+          "page": 87,
+          "headerChars": [
+            "妙",
+            "奏",
+            "呢",
+            "喃",
+            "激",
+            "伟",
+            "充",
+            "击",
+            "器",
+            "汇",
+            "哩"
+          ],
+          "writeGrid": [
+            "妙",
+            "奏",
+            "琴",
+            "柔",
+            "感",
+            "充",
+            "咸",
+            "器",
+            "汇",
+            "鸣",
+            "塘"
+          ],
+          "status": "verified-source-p87",
+          "note": "对照 docs/source-texts/chinese-g3a-u07-p87.md；表头末字为「哩」、田字格第 7 字为「咸」（采集分支 chinese-units-2-3-chars 的「哗」「戚」为低清晰度误读，以逐页核对为准）"
+        },
+        {
+          "lesson": 22,
+          "title": "读不完的大书",
+          "page": 90,
+          "headerChars": [
+            "麻",
+            "旋",
+            "序",
+            "贝",
+            "姿",
+            "萝",
+            "超",
+            "凡",
+            "俗",
+            "奥",
+            "秘"
+          ],
+          "writeGrid": [
+            "虾",
+            "昆",
+            "仅",
+            "序",
+            "荣",
+            "枯",
+            "姿",
+            "态",
+            "刺",
+            "梨",
+            "部",
+            "奥",
+            "秘"
+          ],
+          "status": "verified-source-p90",
+          "note": "对照 docs/source-texts/chinese-g3a-u07-p90.md；表头第 4、6 字为「贝」「萝」（分支误读为「贡」「笋」）；「序」「姿」「奥」「秘」重合属页面原样"
         }
       ]
     },

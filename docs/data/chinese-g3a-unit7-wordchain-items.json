@@ -1,0 +1,209 @@
+{
+  "_meta": {
+    "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
+    "subject": "chinese",
+    "unit": "第 7 单元（人教版三年级上册）词语接龙，CH-37",
+    "source": "按 CH-07-a 同字接龙规则原创出 3 题；接龙字均为本单元生字，词语为含该生字的通用规范词语",
+    "note": "原创题目，不含课文原文（0003）；status=draft，发布需审核记录；知识点按题编码 k071–k073；链规则放 params.chain，keys 与 options 一一对应"
+  },
+  "items": [
+    {
+      "id": "chinese.g3a.u07.i701",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k071"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「孤」。起始词语「孤单」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "孤独"
+        },
+        {
+          "text": "孤岛"
+        },
+        {
+          "text": "返回"
+        },
+        {
+          "text": "岸边"
+        },
+        {
+          "text": "饮料"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 20,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "孤单",
+          "startKey": "孤",
+          "keys": [
+            "孤",
+            "孤",
+            "返",
+            "岸",
+            "饮"
+          ]
+        },
+        "hint": "看看哪些词语里也有「孤」字。"
+      },
+      "explanation": {
+        "text": "「孤独」「孤岛」都含有「孤」字，可以接在「孤单」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 第 20 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u07.i702",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k072"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「器」。起始词语「乐器」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "器材"
+        },
+        {
+          "text": "容器"
+        },
+        {
+          "text": "演奏"
+        },
+        {
+          "text": "感动"
+        },
+        {
+          "text": "池塘"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 21,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "乐器",
+          "startKey": "器",
+          "keys": [
+            "器",
+            "器",
+            "奏",
+            "感",
+            "塘"
+          ]
+        },
+        "hint": "看看哪些词语里也有「器」字。"
+      },
+      "explanation": {
+        "text": "「器材」「容器」都含有「器」字，可以接在「乐器」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 第 21 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u07.i703",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k073"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「姿」。起始词语「姿势」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "姿态"
+        },
+        {
+          "text": "舞姿"
+        },
+        {
+          "text": "昆虫"
+        },
+        {
+          "text": "部分"
+        },
+        {
+          "text": "梨树"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 22,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "姿势",
+          "startKey": "姿",
+          "keys": [
+            "姿",
+            "姿",
+            "昆",
+            "部",
+            "梨"
+          ]
+        },
+        "hint": "看看哪些词语里也有「姿」字。"
+      },
+      "explanation": {
+        "text": "「姿态」「舞姿」都含有「姿」字，可以接在「姿势」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 第 22 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
