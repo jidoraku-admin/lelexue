@@ -1,0 +1,275 @@
+{
+  "_meta": {
+    "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
+    "subject": "chinese",
+    "unit": "第 6 单元（人教版三年级上册）词语接龙，CH-36",
+    "source": "按 CH-07-a 同字接龙规则原创出 4 题；接龙字均为本单元生字，词语为含该生字的通用规范词语",
+    "note": "原创题目，不含课文原文（0003）；status=draft，发布需审核记录；知识点按题编码 k061–k064；链规则放 params.chain，keys 与 options 一一对应"
+  },
+  "items": [
+    {
+      "id": "chinese.g3a.u06.i601",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "chinese.g3.v1.u06.k061"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「景」。起始词语「景色」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "景象"
+        },
+        {
+          "text": "风景"
+        },
+        {
+          "text": "优秀"
+        },
+        {
+          "text": "茂盛"
+        },
+        {
+          "text": "厚度"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 16,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "景色",
+          "startKey": "景",
+          "keys": [
+            "景",
+            "景",
+            "优",
+            "茂",
+            "厚"
+          ]
+        },
+        "hint": "看看哪些词语里也有「景」字。"
+      },
+      "explanation": {
+        "text": "「景象」「风景」都含有「景」字，可以接在「景色」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 第 16 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u06.i602",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "chinese.g3.v1.u06.k062"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「渔」。起始词语「渔船」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "渔民"
+        },
+        {
+          "text": "打渔"
+        },
+        {
+          "text": "帆船"
+        },
+        {
+          "text": "海滩"
+        },
+        {
+          "text": "院子"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 17,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "渔船",
+          "startKey": "渔",
+          "keys": [
+            "渔",
+            "渔",
+            "帆",
+            "滩",
+            "院"
+          ]
+        },
+        "hint": "看看哪些词语里也有「渔」字。"
+      },
+      "explanation": {
+        "text": "「渔民」「打渔」都含有「渔」字，可以接在「渔船」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 第 17 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u06.i603",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "chinese.g3.v1.u06.k063"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「药」。起始词语「药店」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "药水"
+        },
+        {
+          "text": "中药"
+        },
+        {
+          "text": "封面"
+        },
+        {
+          "text": "睡眠"
+        },
+        {
+          "text": "材料"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 18,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "药店",
+          "startKey": "药",
+          "keys": [
+            "药",
+            "药",
+            "封",
+            "眠",
+            "材"
+          ]
+        },
+        "hint": "看看哪些词语里也有「药」字。"
+      },
+      "explanation": {
+        "text": "「药水」「中药」都含有「药」字，可以接在「药店」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 第 18 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u06.i604",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u06",
+      "knowledgePoints": [
+        "chinese.g3.v1.u06.k064"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「议」。起始词语「议论」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "会议"
+        },
+        {
+          "text": "建议"
+        },
+        {
+          "text": "政府"
+        },
+        {
+          "text": "澳门"
+        },
+        {
+          "text": "贸易"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 19,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "议论",
+          "startKey": "议",
+          "keys": [
+            "议",
+            "议",
+            "政",
+            "澳",
+            "贸"
+          ]
+        },
+        "hint": "看看哪些词语里也有「议」字。"
+      },
+      "explanation": {
+        "text": "「会议」「建议」都含有「议」字，可以接在「议论」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 6 单元 第 19 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
