@@ -19,15 +19,27 @@ void main() {
     const gate = UnitAcceptance();
     final now = DateTime.utc(2026, 11, 30, 12);
     expect(
-      gate.canAttempt(attemptsToday: 2, lastAttemptAt: now.subtract(const Duration(hours: 3)), now: now),
+      gate.canAttempt(
+        attemptsToday: 2,
+        lastAttemptAt: now.subtract(const Duration(hours: 3)),
+        now: now,
+      ),
       isFalse,
     );
     expect(
-      gate.canAttempt(attemptsToday: 1, lastAttemptAt: now.subtract(const Duration(hours: 1)), now: now),
+      gate.canAttempt(
+        attemptsToday: 1,
+        lastAttemptAt: now.subtract(const Duration(hours: 1)),
+        now: now,
+      ),
       isFalse,
     );
     expect(
-      gate.canAttempt(attemptsToday: 1, lastAttemptAt: now.subtract(const Duration(hours: 2)), now: now),
+      gate.canAttempt(
+        attemptsToday: 1,
+        lastAttemptAt: now.subtract(const Duration(hours: 2)),
+        now: now,
+      ),
       isTrue,
     );
   });

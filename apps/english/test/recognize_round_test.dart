@@ -5,12 +5,12 @@ import 'package:lelexue_english/domain/judge_listen_choose.dart'
 import 'package:lelexue_english/domain/recognize_round.dart';
 
 ChooseQuestion _q(String id, {int answer = 0}) => ChooseQuestion(
-      id: id,
-      stem: 's',
-      options: const ['a', 'b', 'c'],
-      answerIndex: answer,
-      explanation: '',
-    );
+  id: id,
+  stem: 's',
+  options: const ['a', 'b', 'c'],
+  answerIndex: answer,
+  explanation: '',
+);
 
 void main() {
   test('最多取题数，过关需 2/3', () {

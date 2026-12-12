@@ -33,8 +33,11 @@ void main() {
       final s = subs.firstWhere((e) => e['shot'] == l['shot']);
       final en = (s['en'] as String).replaceAll(' / ', ' ');
       expect(en, l['text'], reason: l['shot']);
-      expect(s['end_s'] - s['start_s'] >= l['slot_s'] - 1, isTrue,
-          reason: l['shot']);
+      expect(
+        s['end_s'] - s['start_s'] >= l['slot_s'] - 1,
+        isTrue,
+        reason: l['shot'],
+      );
     }
   });
 

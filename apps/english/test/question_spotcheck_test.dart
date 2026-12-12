@@ -36,7 +36,8 @@ void main() {
 
   test('题目 id 跨五类全局唯一', () {
     final ids = [
-      for (final qs in banks.values) for (final q in qs) q['id'] as String,
+      for (final qs in banks.values)
+        for (final q in qs) q['id'] as String,
     ];
     expect(ids.toSet().length, ids.length);
   });
@@ -69,10 +70,14 @@ void main() {
   test('每类题型覆盖每个知识点', () {
     for (final e in banks.entries) {
       final covered = {
-        for (final q in e.value) ...(q['knowledgePoints'] as List).cast<String>(),
+        for (final q in e.value)
+          ...(q['knowledgePoints'] as List).cast<String>(),
       };
-      expect(covered.containsAll(kpIds), isTrue,
-          reason: '${e.key} 缺 ${kpIds.difference(covered)}');
+      expect(
+        covered.containsAll(kpIds),
+        isTrue,
+        reason: '${e.key} 缺 ${kpIds.difference(covered)}',
+      );
     }
   });
 
@@ -80,8 +85,11 @@ void main() {
     for (final e in banks.entries) {
       for (final q in e.value) {
         expect([1, 2, 3], contains(q['level']), reason: '${q['id']}');
-        expect(q['difficulty'] as int, inInclusiveRange(1, 5),
-            reason: '${q['id']}');
+        expect(
+          q['difficulty'] as int,
+          inInclusiveRange(1, 5),
+          reason: '${q['id']}',
+        );
       }
     }
   });
@@ -92,10 +100,16 @@ void main() {
         final options = q['options'] as List;
         final a = q['answer'] as Map<String, dynamic>;
         expect(a['kind'], 'choice', reason: '${q['id']}');
-        expect(a['index'] as int, inInclusiveRange(0, options.length - 1),
-            reason: '${q['id']}');
-        expect(options.toSet().length, options.length,
-            reason: '${q['id']} 选项重复');
+        expect(
+          a['index'] as int,
+          inInclusiveRange(0, options.length - 1),
+          reason: '${q['id']}',
+        );
+        expect(
+          options.toSet().length,
+          options.length,
+          reason: '${q['id']} 选项重复',
+        );
       }
     }
   });

@@ -15,11 +15,8 @@ import 'judge_listen_choose.dart' show JudgeVerdict;
 enum ShopDealState { waiting, done, failed }
 
 class ShopRound {
-  ShopRound(
-    List<ChooseQuestion> bank, {
-    int deals = 3,
-    this.maxAttempts = 2,
-  }) : questions = List.unmodifiable(bank.take(deals)) {
+  ShopRound(List<ChooseQuestion> bank, {int deals = 3, this.maxAttempts = 2})
+    : questions = List.unmodifiable(bank.take(deals)) {
     _states = List.filled(questions.length, ShopDealState.waiting);
   }
 
@@ -32,8 +29,7 @@ class ShopRound {
   List<ShopDealState> get states => List.unmodifiable(_states);
   int get currentIndex => _current;
   bool get finished => _current >= questions.length;
-  ChooseQuestion? get currentQuestion =>
-      finished ? null : questions[_current];
+  ChooseQuestion? get currentQuestion => finished ? null : questions[_current];
   int get doneCount => _states.where((s) => s == ShopDealState.done).length;
 
   /// 需成交的笔数：总数的 2/3 向上取整，至少 1。

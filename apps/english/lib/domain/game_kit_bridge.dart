@@ -50,10 +50,8 @@ kit.CardPlayConfig buildCardPlayConfig({
   required kit.AnswerReporter onAnswer,
   int colors = 4,
 }) {
-  kit.GameCard card(GameItem item, int index) => kit.GameCard(
-    item: toKitItem(item),
-    attribute: 'color${index % colors}',
-  );
+  kit.GameCard card(GameItem item, int index) =>
+      kit.GameCard(item: toKitItem(item), attribute: 'color${index % colors}');
   return kit.CardPlayConfig(
     onAnswer: onAnswer,
     hand: [for (var i = 0; i < hand.length; i++) card(hand[i], i)],

@@ -65,7 +65,9 @@ void main() {
     expect(find.text('新口令需 8–32 位，且不能与账号相同'), findsOneWidget);
     expect(got, isNull);
     await t.enterText(
-        find.byKey(const Key('parentNewPassword')), 'newpass5678');
+      find.byKey(const Key('parentNewPassword')),
+      'newpass5678',
+    );
     await t.tap(find.byKey(const Key('parentChangeSubmit')));
     await t.pumpAndSettle();
     expect(got?.userId, 'u1');

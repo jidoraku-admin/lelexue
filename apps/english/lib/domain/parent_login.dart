@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_initializing_formals
 import 'student_identity.dart';
 
 /// 家长登录接入（WBS 17.1，英语-87，#889）。
@@ -114,9 +115,9 @@ class ParentLoginController implements StudentIdentity {
     LogoutTransport? logoutTransport,
     RefreshTransport? refreshTransport,
     ChangePasswordTransport? changePasswordTransport,
-  }) : _changePasswordTransport = changePasswordTransport, // ignore: prefer_initializing_formals
-       _logoutTransport = logoutTransport, // ignore: prefer_initializing_formals
-       _refreshTransport = refreshTransport; // ignore: prefer_initializing_formals
+  }) : _changePasswordTransport = changePasswordTransport,
+       _logoutTransport = logoutTransport,
+       _refreshTransport = refreshTransport;
 
   final LoginTransport _transport;
   final LogoutTransport? _logoutTransport;

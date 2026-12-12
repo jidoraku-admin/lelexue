@@ -26,14 +26,16 @@ void main() {
 
   testWidgets('卡片显示词、义、例句，喇叭回调音频', (tester) async {
     String? played;
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: VocabCardView(
-          card: unit1VocabCards.first,
-          onPlayAudio: (a) => played = a,
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: VocabCardView(
+            card: unit1VocabCards.first,
+            onPlayAudio: (a) => played = a,
+          ),
         ),
       ),
-    ));
+    );
     expect(find.byKey(const Key('vc-en')), findsOneWidget);
     expect(find.byKey(const Key('vc-zh')), findsOneWidget);
     expect(find.byKey(const Key('vc-example')), findsOneWidget);
