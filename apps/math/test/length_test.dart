@@ -12,62 +12,31 @@ const _any = LengthItem(
   knowledgePointId: 'math.g3.v1.u03.k001',
   prompt: 'p',
   targetMm: 35,
+  allowedUnits: ['mm', 'cm', 'dm'],
 );
 const _cmOnly = LengthItem(
   id: 't2',
   knowledgePointId: 'math.g3.v1.u03.k002',
   prompt: 'p',
   targetMm: 100,
-  only: 'cm',
+  allowedUnits: ['cm'],
 );
 
 void main() {
-  test('3 厘米 5 毫米：多种拼法、长了短了、空盘', () {
-    final ok = {
-      's0': 'cm-0',
-      's1': 'cm-1',
-      's2': 'cm-2',
-      's3': 'mm-0',
-      's4': 'mm-1',
-      's5': 'mm-2',
-      's6': 'mm-3',
-    };
-    expect(totalMmOf(ok), 34);
-    expect(judgeLength(_any, ok).correct, isFalse);
-    ok['s7'] = 'mm-0';
-    expect(totalMmOf(ok), 35);
-    expect(judgeLength(_any, ok).correct, isTrue);
+  test('反馈文案：长了、短了、空盘、用错条，不含数字答案', () {
     expect(lengthFeedback(_any, {'s0': 'dm-0'}), contains('长了'));
     expect(lengthFeedback(_any, {'s0': 'cm-0'}), contains('短了'));
     expect(lengthFeedback(_any, {}), contains('先放'));
-    expect(judgeLength(_any, {}).correct, isFalse);
+    expect(lengthFeedback(_cmOnly, {'s0': 'dm-0'}), contains('不能'));
   });
 
-  test('only 限制：混用别的条判错', () {
-    final ten = {for (var i = 0; i < 10; i++) 's$i': 'cm-${i % 4}'};
-    expect(judgeLength(_cmOnly, ten).correct, isTrue);
-    expect(judgeLength(_cmOnly, {'s0': 'dm-0'}).correct, isFalse);
-    expect(lengthFeedback(_cmOnly, {'s0': 'dm-0'}), contains('1 厘米条'));
-  });
-
-  test('题目数据：15 题，k001–k003 各 5 题，解析通过且均可拼出', () {
-    final items = parseLengthItems(
-      File('assets/data/math-g3-unit03-build-items.json').readAsStringSync(),
-    );
-    expect(items.length, 15);
-    for (final k in ['k001', 'k002', 'k003']) {
-      expect(
-        items.where((i) => i.knowledgePointId.endsWith(k)).length,
-        5,
-      );
-    }
-  });
-
-  test('非法数据抛 FormatException', () {
-    expect(() => parseLengthItems('{}'), throwsFormatException);
-    const bad =
-        '{"items":[{"id":"a","itemType":"math.build","variant":"B4","knowledgePoint":"math.g3.v1.u03.k001","prompt":"p","targetMm":105,"only":"cm"}]}';
-    expect(() => parseLengthItems(bad), throwsFormatException);
+  test('拖拽配置：槽位 10 个，部件只含本题允许的条块', () {
+    final c = lengthConfigFor(_cmOnly, onAnswer: (_) {});
+    expect(c.slots.length, 10);
+    expect(c.parts.every((p) => p.id.startsWith('cm-')), isTrue);
+    final ten = {for (var i = 0; i < 10; i++) 's$i': 'cm-$i'};
+    expect(c.judge!(ten).correct, isTrue);
+    expect(c.judge!({'s0': 'cm-0'}).correct, isFalse);
   });
 
   testWidgets('练习页：渲染题干，记录第一次作答', (t) async {

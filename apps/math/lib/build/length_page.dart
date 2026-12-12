@@ -12,6 +12,66 @@ import 'length_judge.dart';
 const String lengthItemsAssetPath =
     'assets/data/math-g3-unit03-build-items.json';
 
+// —— 适配共通 DragBuild：数据与判定规则在 length_judge.dart（#2758），此处只做拖拽配置与反馈文案 ——
+const String lengthKind = 'bar';
+const Map<String, String> lengthBarLabel = {
+  'mm': '1 毫米条',
+  'cm': '1 厘米条',
+  'dm': '1 分米条',
+};
+
+String lengthBarOf(String partId) => partId.substring(0, partId.indexOf('-'));
+
+/// 把拖拽放置结果转成条块种类列表（按槽位顺序）。
+List<String> lengthPartsOf(Placements p) => [
+  for (final id in p.values) lengthBarOf(id),
+];
+
+/// 答错提示：只说长了/短了/用错了条，不给数字。
+String lengthFeedback(LengthItem item, Placements p) {
+  final parts = lengthPartsOf(p);
+  if (parts.isEmpty) return '先放几根条块试试吧。';
+  if (parts.any((b) => !item.allowedUnits.contains(b))) {
+    return '这一题的条块不能这样选哦。';
+  }
+  final t = judgeLength(item, parts).totalMm;
+  return t > item.targetMm ? '拼得有点长了，再调一调。' : '拼得有点短了，再调一调。';
+}
+
+DragBuildConfig lengthConfigFor(
+  LengthItem item, {
+  required AnswerReporter onAnswer,
+  BuildResultReporter? onResult,
+}) {
+  var seed = 11;
+  for (final c in item.id.codeUnits) {
+    seed = (seed * 31 + c) & 0x7fffffff;
+  }
+  return DragBuildConfig(
+    onAnswer: onAnswer,
+    onResult: onResult,
+    id: item.id,
+    layout: BuildLayout.grid,
+    slots: [
+      for (var i = 0; i < lengthMaxSlots; i++)
+        DragSlot(id: 's$i', acceptsKind: const {lengthKind}, row: 0, col: i),
+    ],
+    parts: [
+      for (final bar in item.allowedUnits)
+        for (var k = 0; k < lengthMaxSlots; k++)
+          DragPart(
+            id: '$bar-$k',
+            kind: lengthKind,
+            label: lengthBarLabel[bar]!,
+            reusable: true,
+          ),
+    ],
+    judge: (p) =>
+        JudgeResult(correct: judgeLength(item, lengthPartsOf(p)).correct),
+    shuffleSeed: seed,
+  );
+}
+
 class LengthPracticeLoader extends StatelessWidget {
   const LengthPracticeLoader({
     super.key,

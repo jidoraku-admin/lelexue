@@ -126,6 +126,31 @@
           "review": false
         }
       ]
+    },
+    {
+      "unit": 5,
+      "title": "第五单元",
+      "questionSets": [
+        {
+          "set": "U5A",
+          "quizTitle": "U5 质量守恒定律",
+          "label": "U5 质量守恒定律",
+          "review": false
+        },
+        {
+          "set": "U5B",
+          "quizTitle": "U5 化学方程式的书写",
+          "label": "U5 化学方程式的书写",
+          "review": false
+        },
+        {
+          "set": "U5C",
+          "quizTitle": "U5 根据化学方程式计算",
+          "label": "U5 根据化学方程式计算",
+          "review": false,
+          "safetyNotice": "本单元涉及的称量与加热实验须在老师指导下进行，注意通风与防护。"
+        }
+      ]
     }
   ]
 }

@@ -1,25 +1,12 @@
 // 第 3 单元 B4「条块搭长度」判定与题目模型（MA-13，#3；设计见 docs/product/math-dragbuild-design.md 的 B4）。
-// 部件：1 毫米条、1 厘米条、1 分米条（可重复）；单行最多 10 格，judge 按总长（毫米）相等判定。
-// 不给换算结果；答错只提示「长了」「短了」，不显示摆法。
+// 部件：1 毫米条、1 厘米条、1 分米条（可重复）；单行最多 10 个槽位；按总长度（毫米）相等判定，不给换算结果。
 import 'dart:convert';
 
-import 'package:shared/game_kit/game_kit.dart';
+/// 条块种类对应的毫米数。
+const Map<String, int> lengthUnitMm = {'mm': 1, 'cm': 10, 'dm': 100};
 
-const int lengthSlots = 10;
-const int lengthCopies = 4;
-const String lengthKind = 'bar';
-
-/// 条块种类 → 毫米数。
-const Map<String, int> lengthBarMm = {'mm': 1, 'cm': 10, 'dm': 100};
-const Map<String, String> lengthBarLabel = {
-  'mm': '1 毫米条',
-  'cm': '1 厘米条',
-  'dm': '1 分米条',
-};
-
-String lengthSlotId(int i) => 's$i';
-String lengthPartId(String bar, int copy) => '$bar-$copy';
-String lengthBarOf(String partId) => partId.substring(0, partId.indexOf('-'));
+/// 单行槽位上限（设计稿 §四：≤10）。
+const int lengthMaxSlots = 10;
 
 class LengthItem {
   const LengthItem({
@@ -27,85 +14,47 @@ class LengthItem {
     required this.knowledgePointId,
     required this.prompt,
     required this.targetMm,
-    this.only,
+    required this.allowedUnits,
     this.hint,
   });
 
   final String id;
   final String knowledgePointId;
   final String prompt;
-
-  /// 目标总长（毫米）。
   final int targetMm;
 
-  /// 只许用这一种条（如「用厘米条拼出 1 分米」）；为空则不限。
-  final String? only;
+  /// 本题可用的条块种类（mm / cm / dm 的子集）。
+  final List<String> allowedUnits;
   final String? hint;
 }
 
-int totalMmOf(Placements p) =>
-    p.values.fold(0, (a, id) => a + lengthBarMm[lengthBarOf(id)]!);
+class LengthResult {
+  const LengthResult({required this.correct, required this.totalMm});
+  final bool correct;
 
-bool _usesOther(LengthItem item, Placements p) =>
-    item.only != null &&
-    p.values.any((id) => lengthBarOf(id) != item.only);
-
-/// 判定：总长相等，且（若有限制）只用指定的条；允许多种拼法。
-JudgeResult judgeLength(LengthItem item, Placements p) {
-  return JudgeResult(
-    correct: !_usesOther(item, p) && totalMmOf(p) == item.targetMm,
-  );
+  /// 学生当前拼出的总长度（毫米）；只用于「太长/太短」方向提示，不显示目标值。
+  final int totalMm;
 }
 
-/// 答错提示：只说长了/短了/用错了条，不给数字。
-String lengthFeedback(LengthItem item, Placements p) {
-  if (_usesOther(item, p)) return '这一题只能用${lengthBarLabel[item.only]}哦。';
-  final t = totalMmOf(p);
-  if (t == 0) return '先放几根条块试试吧。';
-  return t > item.targetMm ? '拼得有点长了，再调一调。' : '拼得有点短了，再调一调。';
-}
-
-DragBuildConfig lengthConfigFor(
-  LengthItem item, {
-  required AnswerReporter onAnswer,
-  BuildResultReporter? onResult,
-}) {
-  var seed = 11;
-  for (final c in item.id.codeUnits) {
-    seed = (seed * 31 + c) & 0x7fffffff;
+/// [parts] 为学生摆出的条块种类。出现题目不允许的种类、或超过槽位上限，一律判错。
+LengthResult judgeLength(LengthItem item, List<String> parts) {
+  var total = 0;
+  var legal = parts.length <= lengthMaxSlots;
+  for (final p in parts) {
+    final mm = lengthUnitMm[p];
+    if (mm == null || !item.allowedUnits.contains(p)) {
+      legal = false;
+      continue;
+    }
+    total += mm;
   }
-  return DragBuildConfig(
-    onAnswer: onAnswer,
-    onResult: onResult,
-    id: item.id,
-    layout: BuildLayout.grid,
-    slots: [
-      for (var i = 0; i < lengthSlots; i++)
-        DragSlot(
-          id: lengthSlotId(i),
-          acceptsKind: const {lengthKind},
-          row: 0,
-          col: i,
-        ),
-    ],
-    parts: [
-      for (final bar in lengthBarMm.keys)
-        for (var k = 0; k < lengthCopies; k++)
-          DragPart(
-            id: lengthPartId(bar, k),
-            kind: lengthKind,
-            label: lengthBarLabel[bar]!,
-            reusable: true,
-          ),
-    ],
-    judge: (p) => judgeLength(item, p),
-    shuffleSeed: seed,
+  return LengthResult(
+    correct: legal && parts.isNotEmpty && total == item.targetMm,
+    totalMm: total,
   );
 }
 
 final RegExp _kpPattern = RegExp(r'^math\.g\d{1,2}\.v[12]\.u\d{2}\.k\d{3}$');
-
-int _minBars(int mm) => mm ~/ 100 + (mm % 100) ~/ 10 + mm % 10;
 
 /// 解析 math-g3-unit03-build-items.json。格式不合法抛 [FormatException]。
 List<LengthItem> parseLengthItems(String source) {
@@ -136,17 +85,15 @@ List<LengthItem> parseLengthItems(String source) {
     if (target is! int || target <= 0) {
       throw FormatException('$id：targetMm 须为正整数');
     }
-    final only = e['only'];
-    if (only != null && (only is! String || !lengthBarMm.containsKey(only))) {
-      throw FormatException('$id：only 须为 mm、cm、dm 之一');
+    final units = e['allowedUnits'];
+    if (units is! List ||
+        units.isEmpty ||
+        units.any((u) => u is! String || !lengthUnitMm.containsKey(u))) {
+      throw FormatException('$id：allowedUnits 须为 mm/cm/dm 的非空子集');
     }
-    if (only is String) {
-      final unit = lengthBarMm[only]!;
-      if (target % unit != 0 || target ~/ unit > lengthSlots) {
-        throw FormatException('$id：目标长度无法用 $only 在 $lengthSlots 格内拼出');
-      }
-    } else if (_minBars(target) > lengthSlots) {
-      throw FormatException('$id：目标长度超过 $lengthSlots 格');
+    final allowed = units.cast<String>();
+    if (!_reachable(target, allowed)) {
+      throw FormatException('$id：在 $lengthMaxSlots 个槽位内无法拼出目标长度');
     }
     items.add(
       LengthItem(
@@ -154,11 +101,25 @@ List<LengthItem> parseLengthItems(String source) {
         knowledgePointId: kp,
         prompt: prompt,
         targetMm: target,
-        only: only as String?,
+        allowedUnits: allowed,
         hint: e['hint'] as String?,
       ),
     );
   }
   if (items.isEmpty) throw const FormatException('items 不能为空');
   return items;
+}
+
+/// 目标是否能在槽位上限内用允许的条块拼出（贪心：先大后小，对 1/10/100 体系成立）。
+bool _reachable(int target, List<String> allowed) {
+  var rest = target;
+  var count = 0;
+  final sorted = allowed.toList()
+    ..sort((a, b) => lengthUnitMm[b]!.compareTo(lengthUnitMm[a]!));
+  for (final u in sorted) {
+    final mm = lengthUnitMm[u]!;
+    count += rest ~/ mm;
+    rest %= mm;
+  }
+  return rest == 0 && count <= lengthMaxSlots;
 }
