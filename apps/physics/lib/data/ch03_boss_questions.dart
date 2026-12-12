@@ -1,6 +1,8 @@
 // 第三章 Boss 题目读取（PH-306，决定 0024、0034）。
 //
 // 题库文件为 S-13 契约 v1（assets/data/ch03-boss.json）；备用题以 params.role = reserve 标记。
+import 'package:material_ui/material_ui.dart';
+
 import '../ch03_boss_logic.dart';
 import 'choice_level.dart' show LevelFormatException;
 import 'question_bank.dart';
@@ -48,6 +50,47 @@ class Ch03BossQuestions {
       options: it.options,
       correctIndex: index,
       explanation: it.explanation,
+    );
+  }
+}
+
+/// 读取题库后构建界面；读取中显示进度，失败时提示。
+class Ch03BossLoader extends StatefulWidget {
+  const Ch03BossLoader({super.key, required this.builder});
+
+  final Widget Function(BuildContext context, Ch03BossQuestions questions)
+      builder;
+
+  @override
+  State<Ch03BossLoader> createState() => _Ch03BossLoaderState();
+}
+
+class _Ch03BossLoaderState extends State<Ch03BossLoader> {
+  Future<Ch03BossQuestions>? _future;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _future ??= QuestionBankRepository(DefaultAssetBundle.of(context))
+        .load(ch03BossAsset)
+        .then(Ch03BossQuestions.fromBank);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Ch03BossQuestions>(
+      future: _future,
+      builder: (context, snapshot) {
+        if (snapshot.hasData) return widget.builder(context, snapshot.data!);
+        return Scaffold(
+          appBar: AppBar(),
+          body: Center(
+            child: snapshot.hasError
+                ? const Text('题目数据读取失败，请稍后再试。')
+                : const CircularProgressIndicator(),
+          ),
+        );
+      },
     );
   }
 }
