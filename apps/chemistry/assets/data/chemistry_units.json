@@ -101,6 +101,31 @@
           "review": false
         }
       ]
+    },
+    {
+      "unit": 4,
+      "title": "第四单元",
+      "questionSets": [
+        {
+          "set": "U4A",
+          "quizTitle": "U4 水资源与水的净化",
+          "label": "U4 水资源与水的净化",
+          "review": false
+        },
+        {
+          "set": "U4B",
+          "quizTitle": "U4 硬水软水、蒸馏与电解水",
+          "label": "U4 硬水软水、蒸馏与电解水",
+          "review": false,
+          "safetyNotice": "点燃氢气前必须检验纯度；电解水、蒸馏等实验须在老师指导下进行。"
+        },
+        {
+          "set": "U4C",
+          "quizTitle": "U4 物质组成的表示",
+          "label": "U4 物质组成的表示",
+          "review": false
+        }
+      ]
     }
   ]
 }
