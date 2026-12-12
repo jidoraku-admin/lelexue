@@ -50,6 +50,17 @@ void main() {
     expect(() => parseBuildQuestions(raw), throwsFormatException);
   });
 
+  test('solution 引用不存在的部件、加热仪器无 safety 均被拒绝', () {
+    String raw(String part, String kind, String safety) =>
+        '{"builds":[{"id":"x","knowledgePointId":"k","level":2,"title":"t","explain":"e","safety":"$safety","answer":{"placements":{"s":"$part"}},"extra":{"critical":[]},"options":{"slots":[{"id":"s","acceptsKind":["a","heater"],"x":0,"y":0}],"parts":[{"id":"p","kind":"$kind","label":"仪器"}]}}]}';
+    expect(() => parseBuildQuestions(raw('zz', 'a', '')), throwsFormatException);
+    expect(
+      () => parseBuildQuestions(raw('p', 'heater', '')),
+      throwsFormatException,
+    );
+    expect(parseBuildQuestions(raw('p', 'heater', '不触碰灯焰')).length, 1);
+  });
+
   testWidgets('页面：先读安全提示，再显示拖拽区', (tester) async {
     final q = _load()[1];
     await tester.pumpWidget(
