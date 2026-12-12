@@ -173,4 +173,22 @@ void main() {
     expect(c.signedIn, isFalse);
     expect(c.sessionToken, isNull);
   });
+
+  test('解析 mustChangePassword', () async {
+    final c = ParentLoginController(
+      httpLoginTransport(
+        baseUrl: base,
+        client: MockClient(
+          (_) async => http.Response(
+            '{"userId":"u1","kind":"PARENT","sessionToken":"tok",'
+            '"mustChangePassword":true}',
+            200,
+          ),
+        ),
+      ),
+    );
+    final o = await c.login('parent01', 'password1');
+    expect(o.success!.mustChangePassword, isTrue);
+    expect(c.mustChangePassword, isTrue);
+  });
 }
