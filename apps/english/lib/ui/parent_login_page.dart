@@ -23,16 +23,28 @@ String loginErrorText(LoginError e) => switch (e) {
   LoginError.network => '网络不通，请稍后再试',
 };
 
+/// 改口令错误码到提示文案。
+String changePasswordErrorText(ChangePasswordError e) => switch (e) {
+  ChangePasswordError.notSignedIn => '登录已失效，请重新登录',
+  ChangePasswordError.invalidNewPassword => '新口令需 8–32 位，且不能与账号相同',
+  ChangePasswordError.invalidCredentials => '原口令不正确',
+  ChangePasswordError.locked => '尝试次数过多，请稍后再试',
+  ChangePasswordError.network => '网络不通，请稍后再试',
+};
+
 class _ParentLoginPageState extends State<ParentLoginPage> {
   final _name = TextEditingController();
   final _password = TextEditingController();
+  final _newPassword = TextEditingController();
   bool _busy = false;
   String? _message;
+  LoginSuccess? _pending; // 服务端要求先改口令时暂存
 
   @override
   void dispose() {
     _name.dispose();
     _password.dispose();
+    _newPassword.dispose();
     super.dispose();
   }
 
@@ -47,11 +59,57 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
       _busy = false;
       _message = o.ok ? null : loginErrorText(o.error!);
     });
-    if (o.ok) widget.onSuccess?.call(o.success!);
+    if (!o.ok) return;
+    if (o.success!.mustChangePassword) {
+      setState(() => _pending = o.success);
+      return;
+    }
+    widget.onSuccess?.call(o.success!);
+  }
+
+  Future<void> _change() async {
+    setState(() {
+      _busy = true;
+      _message = null;
+    });
+    final e = await widget.controller
+        .changePassword(_name.text, _password.text, _newPassword.text);
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _message = e == null ? null : changePasswordErrorText(e);
+    });
+    if (e == null) widget.onSuccess?.call(_pending!);
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_pending != null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('请先修改口令')),
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              TextField(
+                key: const Key('parentNewPassword'),
+                controller: _newPassword,
+                obscureText: true,
+                decoration: const InputDecoration(labelText: '新口令'),
+              ),
+              const SizedBox(height: 16),
+              if (_message != null)
+                Text(_message!, key: const Key('parentChangeError')),
+              ElevatedButton(
+                key: const Key('parentChangeSubmit'),
+                onPressed: _busy ? null : _change,
+                child: const Text('修改口令'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     return Scaffold(
       appBar: AppBar(title: const Text('家长登录')),
       body: Padding(
