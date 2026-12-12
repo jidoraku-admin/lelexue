@@ -1,0 +1,209 @@
+{
+  "_meta": {
+    "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
+    "subject": "chinese",
+    "unit": "第 8 单元（人教版三年级上册）词语接龙，CH-38",
+    "source": "按 CH-07-a 同字接龙规则原创出 3 题；接龙字均为本单元生字，词语为含该生字的通用规范词语",
+    "note": "原创题目，不含课文原文（0003）；status=draft，发布需审核记录；知识点按题编码 k081–k083；链规则放 params.chain，keys 与 options 一一对应"
+  },
+  "items": [
+    {
+      "id": "chinese.g3a.u08.i801",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k081"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「持」。起始词语「坚持」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "支持"
+        },
+        {
+          "text": "持久"
+        },
+        {
+          "text": "登山"
+        },
+        {
+          "text": "跌倒"
+        },
+        {
+          "text": "弃权"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 23,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "坚持",
+          "startKey": "持",
+          "keys": [
+            "持",
+            "持",
+            "登",
+            "跌",
+            "弃"
+          ]
+        },
+        "hint": "看看哪些词语里也有「持」字。"
+      },
+      "explanation": {
+        "text": "「支持」「持久」都含有「持」字，可以接在「坚持」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 8 单元 第 23 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u08.i802",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k082"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「速」。起始词语「迅速」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "速度"
+        },
+        {
+          "text": "加速"
+        },
+        {
+          "text": "夺冠"
+        },
+        {
+          "text": "医生"
+        },
+        {
+          "text": "血液"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 25,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "迅速",
+          "startKey": "速",
+          "keys": [
+            "速",
+            "速",
+            "夺",
+            "医",
+            "血"
+          ]
+        },
+        "hint": "看看哪些词语里也有「速」字。"
+      },
+      "explanation": {
+        "text": "「速度」「加速」都含有「速」字，可以接在「迅速」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 8 单元 第 25 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u08.i803",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k083"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「抗」。起始词语「对抗」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "抵抗"
+        },
+        {
+          "text": "抗旱"
+        },
+        {
+          "text": "瓷器"
+        },
+        {
+          "text": "锅盖"
+        },
+        {
+          "text": "灶台"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 26,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "对抗",
+          "startKey": "抗",
+          "keys": [
+            "抗",
+            "抗",
+            "瓷",
+            "锅",
+            "灶"
+          ]
+        },
+        "hint": "看看哪些词语里也有「抗」字。"
+      },
+      "explanation": {
+        "text": "「抵抗」「抗旱」都含有「抗」字，可以接在「对抗」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 8 单元 第 26 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
