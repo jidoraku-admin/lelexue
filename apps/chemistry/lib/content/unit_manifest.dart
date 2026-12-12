@@ -28,17 +28,47 @@ class UnitQuestionSetEntry {
   final String? safetyNotice;
 }
 
+/// 清单中的一个实验交互入口（CX-01，设计稿 §3）：id 与玩法类型。
+class UnitExperimentEntry {
+  const UnitExperimentEntry({
+    required this.id,
+    required this.kind,
+    required this.label,
+  });
+
+  /// 与实验、搭建、排序数据中的 id 对应。
+  final String id;
+
+  /// prediction、variableControl、spotError、choice、match、build、sort。
+  final String kind;
+  final String label;
+}
+
+const Set<String> unitExperimentKinds = {
+  'prediction',
+  'variableControl',
+  'spotError',
+  'choice',
+  'match',
+  'build',
+  'sort',
+};
+
 /// 清单中的一个单元。
 class UnitManifestEntry {
   const UnitManifestEntry({
     required this.unit,
     required this.title,
     required this.questionSets,
+    this.experiments = const [],
   });
 
   final int unit;
   final String title;
   final List<UnitQuestionSetEntry> questionSets;
+
+  /// 本单元的新实验交互入口；没有则为空。
+  final List<UnitExperimentEntry> experiments;
 }
 
 /// 解析单元清单；格式不合法时抛出 FormatException。
@@ -93,8 +123,37 @@ List<UnitManifestEntry> parseUnitManifest(String raw) {
         ),
       );
     }
+    final rawExperiments = u['experiments'] ?? const [];
+    if (rawExperiments is! List) {
+      throw FormatException('单元 $unit 的 experiments 必须是数组');
+    }
+    final experiments = <UnitExperimentEntry>[];
+    final expIds = <String>{};
+    for (final e in rawExperiments) {
+      if (e is! Map<String, dynamic>) {
+        throw FormatException('单元 $unit 含非法实验入口');
+      }
+      final id = e['id'];
+      final kind = e['kind'];
+      final label = e['label'];
+      if (id is! String || kind is! String || label is! String) {
+        throw FormatException('单元 $unit 实验入口字段类型不正确');
+      }
+      if (!unitExperimentKinds.contains(kind)) {
+        throw FormatException('单元 $unit 实验类型未知：$kind');
+      }
+      if (!expIds.add(id)) {
+        throw FormatException('单元 $unit 实验 id 重复：$id');
+      }
+      experiments.add(UnitExperimentEntry(id: id, kind: kind, label: label));
+    }
     result.add(
-      UnitManifestEntry(unit: unit, title: title, questionSets: entries),
+      UnitManifestEntry(
+        unit: unit,
+        title: title,
+        questionSets: entries,
+        experiments: experiments,
+      ),
     );
   }
   return result;

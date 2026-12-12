@@ -41,6 +41,13 @@
           "review": true,
           "safetyNotice": "加热试管时，液体不超过试管容积的三分之一，并注意加热安全。"
         }
+      ],
+      "experiments": [
+        {
+          "id": "chemistry.g9.v1.u01.sort.001",
+          "kind": "sort",
+          "label": "排序"
+        }
       ]
     },
     {
@@ -75,6 +82,38 @@
           "review": false,
           "safetyNotice": "铁丝燃烧时瓶底放少量水或细沙，不直视强光。"
         }
+      ],
+      "experiments": [
+        {
+          "id": "U2-X2-2-a",
+          "kind": "prediction",
+          "label": "X2-2 现象预测"
+        },
+        {
+          "id": "U2-X2-2-b",
+          "kind": "prediction",
+          "label": "X2-2 现象预测"
+        },
+        {
+          "id": "chemistry.g9.v1.u02.build.001",
+          "kind": "build",
+          "label": "搭建"
+        },
+        {
+          "id": "chemistry.g9.v1.u02.build.002",
+          "kind": "build",
+          "label": "搭建"
+        },
+        {
+          "id": "chemistry.g9.v1.u02.sort.002",
+          "kind": "sort",
+          "label": "排序"
+        },
+        {
+          "id": "chemistry.g9.v1.u02.sort.001",
+          "kind": "sort",
+          "label": "排序"
+        }
       ]
     },
     {
@@ -99,6 +138,18 @@
           "quizTitle": "U3 元素与相对原子质量",
           "label": "U3 元素与相对原子质量",
           "review": false
+        }
+      ],
+      "experiments": [
+        {
+          "id": "U3-X3-1-a",
+          "kind": "prediction",
+          "label": "X3-1 现象预测"
+        },
+        {
+          "id": "U3-X3-1-b",
+          "kind": "prediction",
+          "label": "X3-1 现象预测"
         }
       ]
     },
@@ -125,6 +176,53 @@
           "label": "U4 物质组成的表示",
           "review": false
         }
+      ],
+      "experiments": [
+        {
+          "id": "U4-X4-3-a",
+          "kind": "prediction",
+          "label": "X4-3 现象预测"
+        },
+        {
+          "id": "U4-X4-3-b",
+          "kind": "prediction",
+          "label": "X4-3 现象预测"
+        },
+        {
+          "id": "U4-X4-1-a",
+          "kind": "spotError",
+          "label": "X4-1 找错"
+        },
+        {
+          "id": "U4-X4-3-c",
+          "kind": "match",
+          "label": "X4-3 配对"
+        },
+        {
+          "id": "chemistry.g9.v1.u04.build.001",
+          "kind": "build",
+          "label": "搭建"
+        },
+        {
+          "id": "chemistry.g9.v1.u04.build.003",
+          "kind": "build",
+          "label": "搭建"
+        },
+        {
+          "id": "chemistry.g9.v1.u04.sort.002",
+          "kind": "sort",
+          "label": "排序"
+        },
+        {
+          "id": "chemistry.g9.v1.u04.sort.003",
+          "kind": "sort",
+          "label": "排序"
+        },
+        {
+          "id": "chemistry.g9.v1.u04.sort.001",
+          "kind": "sort",
+          "label": "排序"
+        }
       ]
     },
     {
@@ -149,6 +247,13 @@
           "label": "U5 根据化学方程式计算",
           "review": false,
           "safetyNotice": "本单元涉及的称量与加热实验须在老师指导下进行，注意通风与防护。"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "chemistry.g9.v1.u05.build.001",
+          "kind": "build",
+          "label": "搭建"
         }
       ]
     },
@@ -175,6 +280,33 @@
           "review": false,
           "safetyNotice": "实验室制取气体与燃烧实验须在老师指导下进行，注意通风；一氧化碳有毒，切勿自行尝试。"
         }
+      ],
+      "experiments": [
+        {
+          "id": "U6-X6-1-a",
+          "kind": "prediction",
+          "label": "X6-1 现象预测"
+        },
+        {
+          "id": "U6-X6-1-b",
+          "kind": "prediction",
+          "label": "X6-1 现象预测"
+        },
+        {
+          "id": "U6-X6-2-a",
+          "kind": "prediction",
+          "label": "X6-2 现象预测"
+        },
+        {
+          "id": "chemistry.g9.v1.u06.build.001",
+          "kind": "build",
+          "label": "搭建"
+        },
+        {
+          "id": "chemistry.g9.v1.u06.sort.001",
+          "kind": "sort",
+          "label": "排序"
+        }
       ]
     },
     {
@@ -200,6 +332,33 @@
           "label": "U7 化石能源与新能源",
           "review": false,
           "safetyNotice": "点燃氢气前必须检验纯度；制取气体的实验须在老师指导下进行。"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "U7-X7-3-a",
+          "kind": "prediction",
+          "label": "X7-3 现象预测"
+        },
+        {
+          "id": "U7-X7-1-a",
+          "kind": "variableControl",
+          "label": "X7-1 变量控制"
+        },
+        {
+          "id": "U7-X7-1-b",
+          "kind": "variableControl",
+          "label": "X7-1 变量控制"
+        },
+        {
+          "id": "U7-X7-2-a",
+          "kind": "match",
+          "label": "X7-2 配对"
+        },
+        {
+          "id": "chemistry.g9.v1.u07.sort.001",
+          "kind": "sort",
+          "label": "排序"
         }
       ]
     }
