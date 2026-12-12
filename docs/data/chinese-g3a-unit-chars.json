@@ -4,7 +4,7 @@
   "volume": 1,
   "source": "国家中小学智慧教育平台，人教版语文三年级上册电子教材（同 docs/data/chinese-g3a-char-lists.json 的来源页面）。2026-11-24 由语文对话从页面读取，只记字符与拼音，不记课文正文（0003）。",
   "status": "partial",
-  "pending": "第 2、4、5、8 单元已并入（CH-21、CH-34、CH-35、CH-28）；第 6、7 单元采集结果保存在分支 chinese-units-2-3-chars，待各行单独审核",
+  "pending": "第 2、4、5、8 单元已并入（CH-21、CH-34、CH-35、CH-28）；第 6–7 单元采集结果保存在分支 chinese-units-2-3-chars，待各行单独审核",
   "units": [
     {
       "unit": 1,
@@ -359,6 +359,70 @@
           "writeGrid": null,
           "status": "verified-source-p53",
           "note": "对照 p53；本课田字格页面采集未记，待核"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "lessons": [
+        {
+          "lesson": 14,
+          "title": "搭船的鸟",
+          "page": 61,
+          "headerChars": [
+            "舱",
+            "啦",
+            "鹦",
+            "鹉",
+            "衔"
+          ],
+          "writeGrid": [
+            "搭",
+            "亲",
+            "祖",
+            "披",
+            "摇",
+            "停",
+            "羽",
+            "翠",
+            "蓝",
+            "静",
+            "悄",
+            "吞",
+            "捕"
+          ],
+          "status": "verified-source-p61",
+          "note": "对照 docs/source-texts/chinese-g3a-u05-p61.md"
+        },
+        {
+          "lesson": 15,
+          "title": "金色的草地",
+          "page": 63,
+          "headerChars": [
+            "蒲",
+            "英",
+            "耍",
+            "茸",
+            "欠",
+            "拢"
+          ],
+          "writeGrid": [
+            "蒲",
+            "英",
+            "盛",
+            "耍",
+            "使",
+            "劲",
+            "脸",
+            "欠",
+            "朝",
+            "钓",
+            "察",
+            "拢",
+            "喜"
+          ],
+          "status": "verified-source-p63",
+          "note": "对照 p63；钓字已按 p62 正文「钓鱼」对照"
         }
       ]
     },

@@ -4,7 +4,7 @@
     "subject": "chinese",
     "unit": "第 5 单元（人教版三年级上册）词语接龙，CH-35",
     "source": "按 CH-07-a 同字接龙规则原创出 4 题；接龙字均为本单元生字，词语为含该生字的通用规范词语",
-    "note": "原创题目，不含课文原文（0003）；status=draft，发布需审核记录；知识点按题编码 k041–k044；链规则放 params.chain，keys 与 options 一一对应"
+    "note": "原创题目，不含课文原文（0003）；status=draft，发布需审核记录；知识点按题编码 k051–k054；链规则放 params.chain，keys 与 options 一一对应"
   },
   "items": [
     {
@@ -20,23 +20,23 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「搭」。起始词语「搭配」，哪些词语可以接上？"
+        "text": "接龙字是「捕」。起始词语「捕鱼」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "搭建"
+          "text": "捕捉"
         },
         {
-          "text": "搭档"
+          "text": "追捕"
         },
         {
-          "text": "披风"
+          "text": "搭船"
         },
         {
-          "text": "摇晃"
+          "text": "羽毛"
         },
         {
-          "text": "停止"
+          "text": "安静"
         }
       ],
       "answer": {
@@ -50,20 +50,20 @@
         "lesson": 14,
         "chain": {
           "rule": "same-key",
-          "startWord": "搭配",
-          "startKey": "搭",
+          "startWord": "捕鱼",
+          "startKey": "捕",
           "keys": [
+            "捕",
+            "捕",
             "搭",
-            "搭",
-            "披",
-            "摇",
-            "停"
+            "羽",
+            "静"
           ]
         },
-        "hint": "看看哪些词语里也有「搭」字。"
+        "hint": "看看哪些词语里也有「捕」字。"
       },
       "explanation": {
-        "text": "「搭建」「搭档」都含有「搭」字，可以接在「搭配」后面。"
+        "text": "「捕捉」「追捕」都含有「捕」字，可以接在「捕鱼」后面。"
       },
       "source": {
         "origin": "original",
@@ -86,23 +86,23 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「悄」。起始词语「悄悄」，哪些词语可以接上？"
+        "text": "接龙字是「翠」。起始词语「翠鸟」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "悄然"
+          "text": "翠绿"
         },
         {
-          "text": "悄声"
-        },
-        {
-          "text": "羽毛"
-        },
-        {
-          "text": "静止"
+          "text": "翡翠"
         },
         {
           "text": "蓝天"
+        },
+        {
+          "text": "悄悄"
+        },
+        {
+          "text": "摇动"
         }
       ],
       "answer": {
@@ -116,20 +116,20 @@
         "lesson": 14,
         "chain": {
           "rule": "same-key",
-          "startWord": "悄悄",
-          "startKey": "悄",
+          "startWord": "翠鸟",
+          "startKey": "翠",
           "keys": [
+            "翠",
+            "翠",
+            "蓝",
             "悄",
-            "悄",
-            "羽",
-            "静",
-            "蓝"
+            "摇"
           ]
         },
-        "hint": "看看哪些词语里也有「悄」字。"
+        "hint": "看看哪些词语里也有「翠」字。"
       },
       "explanation": {
-        "text": "「悄然」「悄声」都含有「悄」字，可以接在「悄悄」后面。"
+        "text": "「翠绿」「翡翠」都含有「翠」字，可以接在「翠鸟」后面。"
       },
       "source": {
         "origin": "original",
@@ -152,23 +152,23 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「蒲」。起始词语「蒲扇」，哪些词语可以接上？"
+        "text": "接龙字是「察」。起始词语「观察」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "蒲公英"
+          "text": "察看"
         },
         {
-          "text": "蒲草"
+          "text": "考察"
         },
         {
-          "text": "英雄"
+          "text": "钓鱼"
         },
         {
-          "text": "耍赖"
+          "text": "玩耍"
         },
         {
-          "text": "欠债"
+          "text": "合拢"
         }
       ],
       "answer": {
@@ -182,20 +182,20 @@
         "lesson": 15,
         "chain": {
           "rule": "same-key",
-          "startWord": "蒲扇",
-          "startKey": "蒲",
+          "startWord": "观察",
+          "startKey": "察",
           "keys": [
-            "蒲",
-            "蒲",
-            "英",
+            "察",
+            "察",
+            "钓",
             "耍",
-            "欠"
+            "拢"
           ]
         },
-        "hint": "看看哪些词语里也有「蒲」字。"
+        "hint": "看看哪些词语里也有「察」字。"
       },
       "explanation": {
-        "text": "「蒲公英」「蒲草」都含有「蒲」字，可以接在「蒲扇」后面。"
+        "text": "「察看」「考察」都含有「察」字，可以接在「观察」后面。"
       },
       "source": {
         "origin": "original",
@@ -218,23 +218,23 @@
       "itemType": "chinese.word_chain",
       "difficulty": 2,
       "stem": {
-        "text": "接龙字是「英」。起始词语「英雄」，哪些词语可以接上？"
+        "text": "接龙字是「盛」。起始词语「盛开」，哪些词语可以接上？"
       },
       "options": [
         {
-          "text": "英勇"
+          "text": "盛大"
         },
         {
-          "text": "精英"
+          "text": "茂盛"
         },
         {
-          "text": "盛开"
+          "text": "蒲公英"
         },
         {
-          "text": "劲头"
+          "text": "脸色"
         },
         {
-          "text": "察觉"
+          "text": "喜欢"
         }
       ],
       "answer": {
@@ -248,20 +248,20 @@
         "lesson": 15,
         "chain": {
           "rule": "same-key",
-          "startWord": "英雄",
-          "startKey": "英",
+          "startWord": "盛开",
+          "startKey": "盛",
           "keys": [
-            "英",
-            "英",
             "盛",
-            "劲",
-            "察"
+            "盛",
+            "蒲",
+            "脸",
+            "喜"
           ]
         },
-        "hint": "看看哪些词语里也有「英」字。"
+        "hint": "看看哪些词语里也有「盛」字。"
       },
       "explanation": {
-        "text": "「英勇」「精英」都含有「英」字，可以接在「英雄」后面。"
+        "text": "「盛大」「茂盛」都含有「盛」字，可以接在「盛开」后面。"
       },
       "source": {
         "origin": "original",

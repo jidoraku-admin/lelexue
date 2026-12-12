@@ -41,7 +41,7 @@ void main() {
   final raw = jsonDecode(File('assets/data/chinese-unit5.json')
       .readAsStringSync()) as Map<String, dynamic>;
 
-  test('第 5 单元数据可被第一单元的解析器读取，单元编号为 4', () {
+  test('第 5 单元数据可被第一单元的解析器读取，单元编号为 5', () {
     final d = ChineseUnitData.fromJson(raw);
     expect(d.unit, 5);
     expect(lessonChars.keys, containsAll([14, 15]));
