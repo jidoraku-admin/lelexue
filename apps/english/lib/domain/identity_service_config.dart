@@ -1,5 +1,6 @@
 import 'package:http/http.dart' as http;
 
+import 'http_change_password_transport.dart';
 import 'http_login_transport.dart';
 import 'parent_login.dart';
 
@@ -31,5 +32,9 @@ ParentLoginController? createParentLoginController({
     httpLoginTransport(baseUrl: u, client: client),
     logoutTransport: httpLogoutTransport(baseUrl: u, client: client),
     refreshTransport: httpRefreshTransport(baseUrl: u, client: client),
+    changePasswordTransport: httpChangePasswordTransport(
+      baseUrl: u,
+      client: client,
+    ),
   );
 }
