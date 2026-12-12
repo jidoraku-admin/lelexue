@@ -174,6 +174,20 @@ void main() {
     ]);
   });
 
+  test('Unit 6 单词跟读示范音缺口清单（待 WBS 9.6 录制，补齐后改为 isEmpty）', () {
+    final json =
+        jsonDecode(File('assets/data/unit6.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final words = [
+      for (final w in json['words'] as List) (w as Map)['en'] as String,
+    ];
+    expect(audit.wordsWithoutModelAudio(words, audioKeys), [
+      'cake', 'bread', 'rice', 'noodle', 'soup', 'egg', 'chicken', 'fish', //
+      'tomato', 'potato', 'food', 'but', 'hungry', 'dinner', 'need',
+      'vegetable', 'tomatoes with eggs', 'What about ...?',
+    ]);
+  });
+
   test('口语映射审计：忽略大小写与标点，缺示范音的单词会被列出', () {
     expect(audit.wordsWithoutModelAudio(['Bye', 'zebra'], ['Bye!', 'Good']), [
       'zebra',
