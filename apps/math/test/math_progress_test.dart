@@ -20,10 +20,8 @@ void main() {
       ProgressKey(subject: SubjectCode.math, userId: u, scope: 'progress');
 
   test('空存储返回空进度', () async {
-    final p = await MathProgressRepository(
-      InMemoryProgressStorage(),
-      userId: a,
-    ).load();
+    final p = await MathProgressRepository(InMemoryProgressStorage(), userId: a)
+        .load();
     expect(p.xp, 0);
     expect(p.awarded, isEmpty);
   });
@@ -35,10 +33,8 @@ void main() {
     expect(keyOf(a).value, 'math.stu-a.progress');
     expect(await s.read(keyOf(a)), isNotNull);
 
-    final restored = (await MathProgressRepository(
-      s,
-      userId: a,
-    ).load()).toLedger();
+    final restored =
+        (await MathProgressRepository(s, userId: a).load()).toLedger();
     expect(restored.xp, 60);
     expect(restored.level, 3);
     expect(const IslandUnlockTable().isUnlocked(2, restored.level), isTrue);
@@ -46,11 +42,7 @@ void main() {
     expect(
       restored.award([
         const MasteryDraft(
-          knowledgePointId: 'k001',
-          level: 1,
-          attempts: 3,
-          correct: 3,
-        ),
+            knowledgePointId: 'k001', level: 1, attempts: 3, correct: 3),
       ]),
       0,
     );
@@ -58,10 +50,8 @@ void main() {
 
   test('不同 UserId 互不可见', () async {
     final s = InMemoryProgressStorage();
-    await MathProgressRepository(
-      s,
-      userId: a,
-    ).save(XpLedger.restore(xp: 10, awarded: {'k001|1'}));
+    await MathProgressRepository(s, userId: a)
+        .save(XpLedger.restore(xp: 10, awarded: {'k001|1'}));
     expect((await MathProgressRepository(s, userId: b).load()).xp, 0);
   });
 
@@ -84,10 +74,8 @@ void main() {
 
   test('写入失败不抛出', () async {
     expect(
-      await MathProgressRepository(
-        _FailingStorage(),
-        userId: a,
-      ).save(XpLedger()),
+      await MathProgressRepository(_FailingStorage(), userId: a)
+          .save(XpLedger()),
       isFalse,
     );
   });

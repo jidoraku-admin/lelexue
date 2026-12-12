@@ -13,14 +13,8 @@ void main() {
     for (final s in all) {
       expect(s.requiredLevel, unitSpecFor(s.unitNo)!.unlockLevel);
     }
-    expect(all.map((s) => s.tool.name), [
-      '算序笔',
-      '刻度尺',
-      '竖式格',
-      '角卡',
-      '分块条',
-      '回看册',
-    ]);
+    expect(all.map((s) => s.tool.name),
+        ['算序笔', '刻度尺', '竖式格', '角卡', '分块条', '回看册']);
     expect(all.map((s) => s.tool.id).toSet().length, 6);
   });
 
@@ -44,7 +38,8 @@ void main() {
     expect(table.newlyUnlocked(2, 2), isEmpty);
     expect(table.newlyUnlocked(3, 2), isEmpty);
     expect(table.newlyUnlocked(1, 4).length, 3);
-    expect(ToolUnlockTable.newToolMessage(unitSpecFor(3)!.tool!), '新工具已开放：刻度尺');
+    expect(ToolUnlockTable.newToolMessage(unitSpecFor(3)!.tool!),
+        '新工具已开放：刻度尺');
   });
 
   test('后台覆盖门槛', () {

@@ -38,49 +38,35 @@ void main() {
   testWidgets('过场字幕等级与解锁表一致，入口页同级别时为开放态', (tester) async {
     const table = IslandUnlockTable({1: 1, 2: 3});
     final needed = table.levelFor(2);
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Island2UnlockPage(neededLevel: needed, onDone: () {}),
-      ),
-    );
+    await tester.pumpWidget(MaterialApp(
+      home: Island2UnlockPage(neededLevel: needed, onDone: () {}),
+    ));
     await tester.pump(const Duration(milliseconds: 2500));
     expect(find.text('升到 3 级，新岛屿开放'), findsOneWidget);
 
-    await tester.pumpWidget(
-      MaterialApp(
-        home: IslandEntryPage(island: _island2, level: needed, table: table),
-      ),
-    );
+    await tester.pumpWidget(MaterialApp(
+      home: IslandEntryPage(island: _island2, level: needed, table: table),
+    ));
     expect(find.text('欢迎来到混合运算岛。'), findsOneWidget);
-    await tester.pumpWidget(
-      MaterialApp(
-        home: IslandEntryPage(
-          island: _island2,
-          level: needed - 1,
-          table: table,
-        ),
-      ),
-    );
+    await tester.pumpWidget(MaterialApp(
+      home: IslandEntryPage(island: _island2, level: needed - 1, table: table),
+    ));
     expect(find.text('升到 3 级开放。当前等级 2。'), findsOneWidget);
   });
 
   testWidgets('未升级时入口保持锁定且不出现解锁过场', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        home: MathEntry(userId: UserId('dev-test'), onExit: () {}),
-      ),
-    );
+    await tester.pumpWidget(MaterialApp(
+      home: MathEntry(userId: UserId('dev-test'), onExit: () {}),
+    ));
     expect(find.byKey(const Key('island2-unlock-skip')), findsNothing);
     expect(find.text('第 2 岛 混合运算（升到 2 级开放）'), findsOneWidget);
   });
 
   testWidgets('过场可跳过，跳过后回调一次', (tester) async {
     var done = 0;
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Island2UnlockPage(neededLevel: 2, onDone: () => done++),
-      ),
-    );
+    await tester.pumpWidget(MaterialApp(
+      home: Island2UnlockPage(neededLevel: 2, onDone: () => done++),
+    ));
     expect(find.byKey(const Key('island2-unlock-skip')), findsOneWidget);
     await tester.tap(find.byKey(const Key('island2-unlock-skip')));
     expect(done, 1);

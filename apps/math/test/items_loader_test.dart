@@ -23,18 +23,13 @@ void main() {
     expect(items[5].options, ['3', '1', '2']);
     expect(items[5].game, 'observe_choice');
     expect(items[0].game, 'match_viewpoint');
-    expect(
-      items.every((i) => i.hint != null && i.hint!.startsWith('视视：')),
-      isTrue,
-    );
+    expect(items.every((i) => i.hint != null && i.hint!.startsWith('视视：')), isTrue);
   });
 
   test('answer.index 不在第 0 位时，答案取对应选项，其余为干扰项', () {
-    final item = parseUnit01Items(
-      _one({
-        'answer': {'kind': 'choice', 'index': 2},
-      }),
-    ).single;
+    final item = parseUnit01Items(_one({
+      'answer': {'kind': 'choice', 'index': 2},
+    })).single;
     expect(item.answer, '3');
     expect(item.distractors, ['2', '1']);
   });
@@ -46,11 +41,7 @@ void main() {
 
   test('hint 为空字符串时报错', () {
     expect(
-      () => parseUnit01Items(
-        _one({
-          'params': {'hint': ''},
-        }),
-      ),
+      () => parseUnit01Items(_one({'params': {'hint': ''}})),
       throwsFormatException,
     );
   });
@@ -61,16 +52,10 @@ void main() {
   });
 
   test('knowledgePoints 为空或编码不合法时报错', () {
+    expect(() => parseUnit01Items(_one({'knowledgePoints': <String>[]})),
+        throwsFormatException);
     expect(
-      () => parseUnit01Items(_one({'knowledgePoints': <String>[]})),
-      throwsFormatException,
-    );
-    expect(
-      () => parseUnit01Items(
-        _one({
-          'knowledgePoints': ['math.g3.v1.u1.k1'],
-        }),
-      ),
+      () => parseUnit01Items(_one({'knowledgePoints': ['math.g3.v1.u1.k1']})),
       throwsFormatException,
     );
   });
@@ -95,62 +80,48 @@ void main() {
 
   test('选项重复或少于两项时报错', () {
     expect(
-      () => parseUnit01Items(
-        _one({
-          'options': [
-            {'text': '1'},
-            {'text': '1'},
-          ],
-        }),
-      ),
+      () => parseUnit01Items(_one({
+        'options': [{'text': '1'}, {'text': '1'}],
+      })),
       throwsFormatException,
     );
     expect(
-      () => parseUnit01Items(
-        _one({
-          'options': [
-            {'text': '1'},
-          ],
-        }),
-      ),
+      () => parseUnit01Items(_one({
+        'options': [{'text': '1'}],
+      })),
       throwsFormatException,
     );
   });
 
   test('answer.kind 不是 choice 或 index 越界时报错', () {
     expect(
-      () => parseUnit01Items(
-        _one({
-          'answer': {'kind': 'text', 'index': 0},
-        }),
-      ),
+      () => parseUnit01Items(_one({
+        'answer': {'kind': 'text', 'index': 0},
+      })),
       throwsFormatException,
     );
     expect(
-      () => parseUnit01Items(
-        _one({
-          'answer': {'kind': 'choice', 'index': 3},
-        }),
-      ),
+      () => parseUnit01Items(_one({
+        'answer': {'kind': 'choice', 'index': 3},
+      })),
       throwsFormatException,
     );
   });
 }
 
 Map<String, dynamic> _item([Map<String, dynamic> overrides = const {}]) => {
-  'knowledgePoints': ['math.g3.v1.u01.k001'],
-  'itemType': 'math.observe_choice',
-  'stem': {'text': '从左边看，看到几个方块？'},
-  'options': [
-    {'text': '2'},
-    {'text': '1'},
-    {'text': '3'},
-  ],
-  'answer': {'kind': 'choice', 'index': 0},
-  'params': {'hint': '视视：数一数。'},
-  ...overrides,
-};
+      'knowledgePoints': ['math.g3.v1.u01.k001'],
+      'itemType': 'math.observe_choice',
+      'stem': {'text': '从左边看，看到几个方块？'},
+      'options': [
+        {'text': '2'},
+        {'text': '1'},
+        {'text': '3'},
+      ],
+      'answer': {'kind': 'choice', 'index': 0},
+      'params': {'hint': '视视：数一数。'},
+      ...overrides,
+    };
 
-String _one(Map<String, dynamic> overrides) => jsonEncode({
-  'items': [_item(overrides)],
-});
+String _one(Map<String, dynamic> overrides) =>
+    jsonEncode({'items': [_item(overrides)]});

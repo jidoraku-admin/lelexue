@@ -15,28 +15,21 @@ double _channel(double v) =>
 double _luminance(Color c) =>
     0.2126 * _channel(c.r) + 0.7152 * _channel(c.g) + 0.0722 * _channel(c.b);
 
-final _items =
-    parseUnit01Items(
-          File('assets/data/math-g3-unit01-items.json').readAsStringSync(),
-        )
-        .where((i) => i.game == 'match_viewpoint')
-        .fold<List<Unit01Item>>([], (acc, i) {
-          // MA-07-e 起每点 5 题，这里每个知识点只取第一题（k001、k004）。
-          if (!acc.any((e) => e.id == i.id)) acc.add(i);
-          return acc;
-        });
+final _items = parseUnit01Items(
+  File('assets/data/math-g3-unit01-items.json').readAsStringSync(),
+).where((i) => i.game == 'match_viewpoint').fold<List<Unit01Item>>([], (acc, i) {
+  // MA-07-e 起每点 5 题，这里每个知识点只取第一题（k001、k004）。
+  if (!acc.any((e) => e.id == i.id)) acc.add(i);
+  return acc;
+});
 
 Future<void> _pump(WidgetTester tester, {bool reduce = false}) =>
-    tester.pumpWidget(
-      MaterialApp(
-        home: MediaQuery(
-          data: MediaQueryData(disableAnimations: reduce),
-          child: Scaffold(
-            body: Unit01Page(key: UniqueKey(), items: _items),
-          ),
-        ),
+    tester.pumpWidget(MaterialApp(
+      home: MediaQuery(
+        data: MediaQueryData(disableAnimations: reduce),
+        child: Scaffold(body: Unit01Page(key: UniqueKey(), items: _items)),
       ),
-    );
+    ));
 
 Future<void> _skipAll(WidgetTester tester) async {
   while (find.byKey(const Key('concept-skip')).evaluate().isNotEmpty) {
@@ -55,8 +48,7 @@ void main() {
   });
 
   test('视觉健康：字幕白字对深蓝灰底对比度 ≥ 4.5，每种动画 4 条字幕', () {
-    final ratio =
-        (_luminance(const Color(0xFFFFFFFF)) + 0.05) /
+    final ratio = (_luminance(const Color(0xFFFFFFFF)) + 0.05) /
         (_luminance(const Color(0xFF233246)) + 0.05);
     expect(ratio, greaterThanOrEqualTo(4.5));
     for (final k in ConceptKind.values) {

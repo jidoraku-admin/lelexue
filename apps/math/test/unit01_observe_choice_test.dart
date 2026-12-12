@@ -14,9 +14,7 @@ const _correct = '对啦！你已经会从不同的地方看啦。';
 
 void main() {
   final all = parseUnit01Items(File(_assetPath).readAsStringSync());
-  final observe = _firstPerKp(all)
-      .where((i) => i.game == 'observe_choice')
-      .toList();
+  final observe = _firstPerKp(all).where((i) => i.game == 'observe_choice').toList();
 
   Future<void> pump(WidgetTester tester, List<Unit01Item> items) =>
       tester.pumpWidget(
@@ -84,8 +82,5 @@ void main() {
 /// 每个知识点取第一题（MA-07-e 起每点 5 题；本测试只验玩法与结算）。
 List<Unit01Item> _firstPerKp(List<Unit01Item> all) {
   final seen = <String>{};
-  return [
-    for (final i in all)
-      if (seen.add(i.id)) i,
-  ];
+  return [for (final i in all) if (seen.add(i.id)) i];
 }

@@ -32,15 +32,7 @@ void main() {
     expect(unitSpecFor(1)!.hasData, isTrue);
     expect(unitSpecFor(2)!.hasData, isTrue);
     expect(unitSpecFor(9), isNull);
-    expect(mathIslands.map((i) => i.name), [
-      '观察物体',
-      '混合运算',
-      '量一量岛',
-      '乘法游乐园',
-      '线角岛',
-      '分数小岛',
-      '复习总站',
-    ]);
+    expect(mathIslands.map((i) => i.name), ['观察物体', '混合运算', '量一量岛', '乘法游乐园', '线角岛', '分数小岛', '复习总站']);
     expect(unitSpecFor(4)!.hasData, isTrue);
     expect(unitSpecFor(5)!.hasData, isTrue);
     expect(unitSpecFor(6)!.hasData, isTrue);
@@ -94,8 +86,8 @@ void main() {
   });
 
   test('MA-19-3b：第 3 岛数据与 docs/data 同源，60 题、10 个知识点各 6 题', () {
-    final asset = File('assets/data/math-g3-unit03-items.json')
-        .readAsStringSync();
+    final asset =
+        File('assets/data/math-g3-unit03-items.json').readAsStringSync();
     expect(
       asset,
       File('../../docs/data/math-g3-unit03-items.json').readAsStringSync(),
@@ -116,8 +108,8 @@ void main() {
   });
 
   testWidgets('第 3 岛按清单加载题目', (tester) async {
-    final source = File('assets/data/math-g3-unit03-items.json')
-        .readAsStringSync();
+    final source =
+        File('assets/data/math-g3-unit03-items.json').readAsStringSync();
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
@@ -131,8 +123,8 @@ void main() {
   });
 
   test('MA-19-4b：第 4 岛数据与 docs/data 同源，72 题、12 个知识点各 6 题', () {
-    final asset = File('assets/data/math-g3-unit04-items.json')
-        .readAsStringSync();
+    final asset =
+        File('assets/data/math-g3-unit04-items.json').readAsStringSync();
     expect(
       jsonDecode(asset),
       jsonDecode(
@@ -155,8 +147,8 @@ void main() {
   });
 
   test('MA-19-5b：第 5 岛数据与 docs/data 同源，54 题、9 个知识点各 6 题', () {
-    final asset = File('assets/data/math-g3-unit05-items.json')
-        .readAsStringSync();
+    final asset =
+        File('assets/data/math-g3-unit05-items.json').readAsStringSync();
     expect(
       jsonDecode(asset),
       jsonDecode(
@@ -179,8 +171,8 @@ void main() {
   });
 
   test('MA-19-6b：第 6 岛数据与 docs/data 同源，60 题、10 个知识点各 6 题', () {
-    final asset = File('assets/data/math-g3-unit06-items.json')
-        .readAsStringSync();
+    final asset =
+        File('assets/data/math-g3-unit06-items.json').readAsStringSync();
     expect(
       jsonDecode(asset),
       jsonDecode(
@@ -203,8 +195,8 @@ void main() {
   });
 
   test('MA-19-7b：第 7 岛数据与 docs/data 同源，78 题、13 个知识点各 6 题', () {
-    final asset = File('assets/data/math-g3-unit07-items.json')
-        .readAsStringSync();
+    final asset =
+        File('assets/data/math-g3-unit07-items.json').readAsStringSync();
     expect(
       jsonDecode(asset),
       jsonDecode(

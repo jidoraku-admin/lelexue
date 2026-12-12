@@ -2,8 +2,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/mastery/mastery_tracker.dart';
 import 'package:lelexue_math/xp/xp_ledger.dart';
 
-MasteryDraft _draft(String id, {int level = 1}) =>
-    MasteryDraft(knowledgePointId: id, level: level, attempts: 5, correct: 4);
+MasteryDraft _draft(String id, {int level = 1}) => MasteryDraft(
+      knowledgePointId: id,
+      level: level,
+      attempts: 5,
+      correct: 4,
+    );
 
 void main() {
   const kp1 = 'math.g3.v1.u01.k001';
@@ -37,9 +41,7 @@ void main() {
   });
 
   test('等级按占位曲线增长，从 1 级开始', () {
-    final ledger = XpLedger(
-      config: const XpConfig(xpPerMastery: 10, xpPerLevel: 20),
-    );
+    final ledger = XpLedger(config: const XpConfig(xpPerMastery: 10, xpPerLevel: 20));
     expect(ledger.level, 1);
     ledger.award([_draft(kp1), _draft(kp2)]);
     expect(ledger.level, 2);

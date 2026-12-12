@@ -11,29 +11,26 @@ import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
 // 与 hub 打包的资源同一文件，确保 k004–k006 能经入口进入。
-final _source = File('assets/data/math-g3-unit01-items.json')
-    .readAsStringSync();
+final _source = File('assets/data/math-g3-unit01-items.json').readAsStringSync();
 
 Widget _host({required VoidCallback onExit}) => MaterialApp(
-  home: MathEntry(
-    userId: UserId('dev-test'),
-    onExit: onExit,
-    loadUnit01Source: () async => _source,
-    playIsland1Intro: false,
-  ),
-);
+      home: MathEntry(
+        userId: UserId('dev-test'),
+        onExit: onExit,
+        loadUnit01Source: () async => _source,
+        playIsland1Intro: false,
+      ),
+    );
 
 void main() {
   testWidgets('buildSubjectEntry 返回数学入口', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        home: buildSubjectEntry(
-          userId: UserId('dev-test'),
-          subject: SubjectCode.math,
-          onExit: () {},
-        ),
+    await tester.pumpWidget(MaterialApp(
+      home: buildSubjectEntry(
+        userId: UserId('dev-test'),
+        subject: SubjectCode.math,
+        onExit: () {},
       ),
-    );
+    ));
     expect(find.text('乐乐学·数学'), findsOneWidget);
     expect(find.byKey(const Key('math-unit01')), findsOneWidget);
   });
@@ -78,23 +75,20 @@ void main() {
     final requested = <String>[];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMessageHandler('flutter/assets', (message) async {
-          requested.add(utf8.decode(message!.buffer.asUint8List()));
-          return null;
-        });
-    addTearDown(
-      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMessageHandler('flutter/assets', null),
-    );
+      requested.add(utf8.decode(message!.buffer.asUint8List()));
+      return null;
+    });
+    addTearDown(() => TestDefaultBinaryMessengerBinding
+        .instance.defaultBinaryMessenger
+        .setMockMessageHandler('flutter/assets', null));
 
-    await tester.pumpWidget(
-      MaterialApp(
-        home: buildSubjectEntry(
-          userId: UserId('dev-test'),
-          subject: SubjectCode.math,
-          onExit: () {},
-        ),
+    await tester.pumpWidget(MaterialApp(
+      home: buildSubjectEntry(
+        userId: UserId('dev-test'),
+        subject: SubjectCode.math,
+        onExit: () {},
       ),
-    );
+    ));
     await tester.tap(find.byKey(const Key('math-unit01')));
     await tester.pumpAndSettle();
 
@@ -106,30 +100,23 @@ void main() {
   testWidgets('入口启动时按 UserId 恢复已存的经验与等级（MA-12-a）', (tester) async {
     final storage = InMemoryProgressStorage();
     final user = UserId('dev-test');
-    await MathProgressRepository(
-      storage,
-      userId: user,
-    ).save(const MathProgress(xp: 120, awarded: {'k001|1'}).toLedger());
-    await tester.pumpWidget(
-      MaterialApp(
-        home: MathEntry(userId: user, storage: storage, onExit: () {}),
-      ),
+    await MathProgressRepository(storage, userId: user).save(
+      const MathProgress(xp: 120, awarded: {'k001|1'}).toLedger(),
     );
+    await tester.pumpWidget(MaterialApp(
+      home: MathEntry(userId: user, storage: storage, onExit: () {}),
+    ));
     await tester.pumpAndSettle();
     expect(find.text('等级 5｜经验 120'), findsOneWidget);
   });
 
   testWidgets('换一个 UserId 不读到他人进度（MA-12-a）', (tester) async {
     final storage = InMemoryProgressStorage();
-    await MathProgressRepository(
-      storage,
-      userId: UserId('a'),
-    ).save(const MathProgress(xp: 120).toLedger());
-    await tester.pumpWidget(
-      MaterialApp(
-        home: MathEntry(userId: UserId('b'), storage: storage, onExit: () {}),
-      ),
-    );
+    await MathProgressRepository(storage, userId: UserId('a'))
+        .save(const MathProgress(xp: 120).toLedger());
+    await tester.pumpWidget(MaterialApp(
+      home: MathEntry(userId: UserId('b'), storage: storage, onExit: () {}),
+    ));
     await tester.pumpAndSettle();
     expect(find.text('等级 1｜经验 0'), findsOneWidget);
   });
