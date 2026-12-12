@@ -94,6 +94,17 @@ void main() {
     }
   });
 
+  test('第 3 节 #2：选择类至少 3 个选项（含干扰项），选项文字非空', () {
+    for (final q in byKind(all, 'choice')) {
+      final opts = (q['options'] as List).cast<Map>();
+      expect(opts.length >= 3, isTrue, reason: q['id'] as String);
+      for (final o in opts) {
+        expect('${o['text']}'.trim().isNotEmpty, isTrue,
+            reason: q['id'] as String);
+      }
+    }
+  });
+
   test('第 3 节 #3：听选题音频键在 audio_index.json 内', () {
     final idx = jsonDecode(File(audioIndex).readAsStringSync()) as Map;
     final lc = all.where((q) => q['itemType'] == 'listen_choose').toList();
