@@ -180,13 +180,115 @@ class SpotErrorExperiment {
   int get errorCount => hotspots.where((h) => h.isError).length;
 }
 
+/// 选择检验方法（X6-2）：单选题，答案为 options 的下标。
+class ChoiceExperiment {
+  const ChoiceExperiment({
+    required this.id,
+    required this.unit,
+    required this.safety,
+    required this.question,
+    required this.options,
+    required this.answerIndex,
+    required this.explain,
+    required this.source,
+  });
+
+  factory ChoiceExperiment.fromJson(Map<String, dynamic> m) {
+    final options = _list(m, 'options').cast<String>();
+    final answer = m['answer'];
+    if (options.length < 2 ||
+        answer is! int ||
+        answer < 0 ||
+        answer >= options.length) {
+      throw const FormatException('answer 必须是 options 的下标，且选项不少于 2 个');
+    }
+    return ChoiceExperiment(
+      id: _str(m, 'id'),
+      unit: _str(m, 'unit'),
+      safety: (m['safety'] as String?) ?? '',
+      question: _str(m, 'question'),
+      options: options,
+      answerIndex: answer,
+      explain: _str(m, 'explain'),
+      source: _str(m, 'source'),
+    );
+  }
+
+  final String id;
+  final String unit;
+  final String safety;
+  final String question;
+  final List<String> options;
+  final int answerIndex;
+  final String explain;
+  final String source;
+
+  bool isCorrect(int selected) => selected == answerIndex;
+}
+
+/// 配对（X7-2）：左项与右项一一对应。
+class MatchExperiment {
+  const MatchExperiment({
+    required this.id,
+    required this.unit,
+    required this.safety,
+    required this.prompt,
+    required this.lefts,
+    required this.rights,
+    required this.explain,
+    required this.source,
+  });
+
+  factory MatchExperiment.fromJson(Map<String, dynamic> m) {
+    final pairs = _list(m, 'pairs').map(_obj).toList();
+    if (pairs.length < 2) throw const FormatException('pairs 至少 2 对');
+    final lefts = pairs.map((e) => _str(e, 'left')).toList();
+    final rights = pairs.map((e) => _str(e, 'right')).toList();
+    if (lefts.toSet().length != lefts.length ||
+        rights.toSet().length != rights.length) {
+      throw const FormatException('配对两侧不得重复');
+    }
+    return MatchExperiment(
+      id: _str(m, 'id'),
+      unit: _str(m, 'unit'),
+      safety: (m['safety'] as String?) ?? '',
+      prompt: _str(m, 'prompt'),
+      lefts: lefts,
+      rights: rights,
+      explain: _str(m, 'explain'),
+      source: _str(m, 'source'),
+    );
+  }
+
+  final String id;
+  final String unit;
+  final String safety;
+  final String prompt;
+
+  /// lefts[i] 对应 rights[i]。
+  final List<String> lefts;
+  final List<String> rights;
+  final String explain;
+  final String source;
+
+  /// [chosen][i] 是学生为 lefts[i] 选的右项下标；全部正确返回 true。
+  bool judge(List<int> chosen) =>
+      chosen.length == lefts.length &&
+      List.generate(lefts.length, (i) => chosen[i] == i).every((e) => e);
+}
+
 /// 一个单元的实验数据文件。
 class ExperimentSet {
   const ExperimentSet({
     required this.predictions,
     required this.variableControls,
     required this.spotErrors,
+    this.choices = const [],
+    this.matches = const [],
   });
+
+  final List<ChoiceExperiment> choices;
+  final List<MatchExperiment> matches;
 
   final List<PredictionExperiment> predictions;
   final List<VariableControlExperiment> variableControls;
@@ -210,11 +312,15 @@ ExperimentSet parseExperimentSet(String raw) {
       VariableControlExperiment.fromJson,
     ),
     spotErrors: read('spotErrors', SpotErrorExperiment.fromJson),
+    choices: read('choices', ChoiceExperiment.fromJson),
+    matches: read('matches', MatchExperiment.fromJson),
   );
   final ids = <String>[
     ...set.predictions.map((e) => e.id),
     ...set.variableControls.map((e) => e.id),
     ...set.spotErrors.map((e) => e.id),
+    ...set.choices.map((e) => e.id),
+    ...set.matches.map((e) => e.id),
   ];
   if (ids.isEmpty) throw const FormatException('至少包含一个实验');
   if (ids.toSet().length != ids.length) {
