@@ -83,6 +83,39 @@ final List<GrammarNote> unit3GrammarNotes = [
   ),
 ];
 
+/// Unit 4 涉及的语法点（句型取自 assets/data/unit4.json 的 sentences）。
+final List<GrammarNote> unit4GrammarNotes = [
+  GrammarNote(
+    id: 'g-this-is-my',
+    point: 'This is my ___. 介绍身边的人',
+    explanation: '介绍朋友或家人，用 This is my ___.，my 表示「我的」。',
+    patterns: ['This is my ___.'],
+  ),
+  GrammarNote(
+    id: 'g-she-he-is',
+    point: 'She is ... / He is ... 描述人',
+    explanation: '说女孩用 She is ___.，说男孩用 He is ___.；is 跟在 she、he 后面。',
+    patterns: ['She is ___. / He is ___.', 'She is tall. / She is short.'],
+  ),
+  GrammarNote(
+    id: 'g-she-he-has',
+    point: 'She has ... / He has ... 描述外貌',
+    explanation: '说她或他「有」什么，用 has；说我用 have：I have a friend.',
+    patterns: [
+      'She has ___. / He has ___.',
+      'I have a friend.',
+      'She has big eyes and long hair.',
+      'He has big ears and a big nose.',
+    ],
+  ),
+  GrammarNote(
+    id: 'g-who-look-like',
+    point: 'Who is ...? What does he or she look like?',
+    explanation: '问是谁用 Who is ...?，问长什么样用 What does he or she look like?',
+    patterns: ['Who is your best friend? What does he or she look like?'],
+  ),
+];
+
 /// 句型 → 语法小讲解；答错该句型时取用。无映射返回空列表。
 List<GrammarNote> grammarNotesForPattern(
   String pattern,
