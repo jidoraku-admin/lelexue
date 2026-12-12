@@ -161,3 +161,9 @@ Future<List<BuildQuestion>> loadUnit2Builds(AssetBundle bundle) async =>
 
 Future<List<BuildQuestion>> loadUnit45Builds(AssetBundle bundle) async =>
     parseBuildQuestions(await bundle.loadString(unit45BuildAssetPath));
+
+const String moreBuildAssetPath = 'assets/data/chemistry_more_build.json';
+
+/// 其余单元（B4-4、B6-1）搭建题（CX-01）。
+Future<List<BuildQuestion>> loadMoreBuilds(AssetBundle bundle) async =>
+    parseBuildQuestions(await bundle.loadString(moreBuildAssetPath));
