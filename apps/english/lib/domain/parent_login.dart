@@ -57,6 +57,30 @@ typedef LogoutTransport = Future<void> Function(String sessionToken);
 /// 刷新传输层：POST /sessions/refresh，轮换令牌，响应与 login 同形。
 typedef RefreshTransport = Future<LoginResponse> Function(String sessionToken);
 
+/// 改口令传输层：POST /accounts/{userId}/password，返回状态码与 error 字段。
+/// keepSessionToken 保留当前会话，服务端撤销其他会话。
+typedef ChangePasswordTransport = Future<ChangePasswordResponse> Function(
+  String userId,
+  String oldPassword,
+  String newPassword,
+  String keepSessionToken,
+);
+
+class ChangePasswordResponse {
+  const ChangePasswordResponse(this.status, [this.error]);
+  final int status;
+  final String? error;
+}
+
+/// 改口令失败原因。
+enum ChangePasswordError {
+  notSignedIn,
+  invalidNewPassword,
+  invalidCredentials,
+  locked,
+  network,
+}
+
 /// 登录结果：成功或失败二选一。
 class LoginOutcome {
   const LoginOutcome.success(LoginSuccess this.success) : error = null;
@@ -89,12 +113,15 @@ class ParentLoginController implements StudentIdentity {
     this._transport, {
     LogoutTransport? logoutTransport,
     RefreshTransport? refreshTransport,
-  }) : _logoutTransport = logoutTransport, // ignore: prefer_initializing_formals
+    ChangePasswordTransport? changePasswordTransport,
+  }) : _changePasswordTransport = changePasswordTransport, // ignore: prefer_initializing_formals
+       _logoutTransport = logoutTransport, // ignore: prefer_initializing_formals
        _refreshTransport = refreshTransport; // ignore: prefer_initializing_formals
 
   final LoginTransport _transport;
   final LogoutTransport? _logoutTransport;
   final RefreshTransport? _refreshTransport;
+  final ChangePasswordTransport? _changePasswordTransport;
   String? _userId;
   String? _sessionToken;
   bool _mustChangePassword = false;
@@ -187,5 +214,38 @@ class ParentLoginController implements StudentIdentity {
       _mustChangePassword = false;
     }
     return false;
+  }
+
+  /// 改口令（identity.md §9.1、§9.8）：成功后清除 mustChangePassword。
+  /// 返回 null 表示成功；新口令本地先校验，不合规不发请求。口令不保存、不写日志。
+  Future<ChangePasswordError?> changePassword(
+    String loginName,
+    String oldPassword,
+    String newPassword,
+  ) async {
+    final uid = _userId;
+    final token = _sessionToken;
+    final t = _changePasswordTransport;
+    if (uid == null || token == null || t == null) {
+      return ChangePasswordError.notSignedIn;
+    }
+    if (!isParentPassword(newPassword, loginName)) {
+      return ChangePasswordError.invalidNewPassword;
+    }
+    final ChangePasswordResponse r;
+    try {
+      r = await t(uid, oldPassword, newPassword, token);
+    } catch (_) {
+      return ChangePasswordError.network;
+    }
+    if (r.status == 200) {
+      _mustChangePassword = false;
+      return null;
+    }
+    return switch (r.error) {
+      'locked' => ChangePasswordError.locked,
+      'bad_request' => ChangePasswordError.invalidNewPassword,
+      _ => ChangePasswordError.invalidCredentials,
+    };
   }
 }
