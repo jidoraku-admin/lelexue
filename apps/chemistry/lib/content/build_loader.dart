@@ -159,6 +159,12 @@ List<BuildQuestion> parseBuildQuestions(String raw) {
 Future<List<BuildQuestion>> loadUnit2Builds(AssetBundle bundle) async =>
     parseBuildQuestions(await bundle.loadString(unit2BuildAssetPath));
 
+/// CX-01：第 4 单元拖拽搭建（X4-1 过滤装置、X4-4 自制净水器）。
+const String unit4BuildAssetPath = 'assets/data/chemistry_unit4_build.json';
+
+Future<List<BuildQuestion>> loadUnit4Builds(AssetBundle bundle) async =>
+    parseBuildQuestions(await bundle.loadString(unit4BuildAssetPath));
+
 Future<List<BuildQuestion>> loadUnit45Builds(AssetBundle bundle) async =>
     parseBuildQuestions(await bundle.loadString(unit45BuildAssetPath));
 
