@@ -9,6 +9,7 @@ import '../domain/analytics.dart';
 import '../domain/identity_service_config.dart';
 import '../domain/parent_login.dart';
 import 'english_session.dart';
+import 'legal_page.dart';
 import 'parent_login_page.dart';
 import 'unit_map_page.dart';
 
@@ -75,6 +76,16 @@ class _UnitListPageState extends State<UnitListPage> {
             tooltip: '家长登录',
             icon: const Icon(Icons.family_restroom),
             onPressed: () => openParentLogin(context),
+          ),
+          PopupMenuButton<String>(
+            key: const Key('openLegalMenu'),
+            tooltip: '隐私与协议',
+            icon: const Icon(Icons.policy),
+            onSelected: (asset) => openLegal(context, asset),
+            itemBuilder: (_) => const [
+              PopupMenuItem(value: legalPrivacyAsset, child: Text('隐私政策')),
+              PopupMenuItem(value: legalAgreementAsset, child: Text('用户协议')),
+            ],
           ),
           // 页面读取 hub 传入的身份（WBS 17.6）：只显示是否已登录，不展示 UserId。
           if (EnglishSession.identityOf(context).userId != null)
