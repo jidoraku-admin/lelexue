@@ -154,9 +154,7 @@ class _BuildPracticePageState extends State<BuildPracticePage> {
               child: FilledButton(
                 key: const Key('build-next'),
                 onPressed: _next,
-                child: Text(
-                  _index + 1 < widget.items.length ? '下一题' : '完成',
-                ),
+                child: Text(_index + 1 < widget.items.length ? '下一题' : '完成'),
               ),
             ),
         ],

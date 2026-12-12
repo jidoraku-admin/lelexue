@@ -65,7 +65,8 @@ List<String> topViewOf(List<List<int>> h) => [
 /// 从正面看：每列最高值。
 List<int> frontViewOf(List<List<int>> h) => [
   for (var c = 0; c < buildSize; c++)
-    [for (var r = 0; r < buildSize; r++) h[r][c]].reduce((a, b) => a > b ? a : b),
+    [for (var r = 0; r < buildSize; r++) h[r][c]]
+        .reduce((a, b) => a > b ? a : b),
 ];
 
 int totalOf(List<List<int>> h) =>
@@ -154,9 +155,7 @@ List<BuildItem> parseBuildItems(String source) {
         kp is! String ||
         variant is! String ||
         prompt is! String) {
-      throw const FormatException(
-        'id、knowledgePoint、variant、prompt 必须是字符串',
-      );
+      throw const FormatException('id、knowledgePoint、variant、prompt 必须是字符串');
     }
     if (e['itemType'] != 'math.build') {
       throw FormatException('$id：itemType 必须是 math.build');
