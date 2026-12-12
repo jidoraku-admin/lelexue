@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch03_sublimation_page.dart';
 import 'package:lelexue_physics/ch03_sublimation_questions.dart';
+import 'package:lelexue_physics/mastery/mastery_settlement.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -66,5 +67,22 @@ void main() {
     await tester.tap(find.text('检查'));
     await tester.pump();
     expect(find.byKey(const Key('ch3s5-next')), findsOneWidget);
+  });
+
+  test('星级结算：5 题全对判 2★，答错 2 题不足 2★（PH-305）', () {
+    expect(
+      starsEarned(
+        kind: MasteryKind.application,
+        results: [true, true, true, true, true],
+      ),
+      2,
+    );
+    expect(
+      starsEarned(
+        kind: MasteryKind.application,
+        results: [true, true, true, false, false],
+      ),
+      0,
+    );
   });
 }
