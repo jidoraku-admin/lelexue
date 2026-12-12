@@ -78,7 +78,8 @@ def pending_rows(key, rows, claimed):
                 dev_rows = review_target_rows(r, pre, rows)
                 if not dev_rows or not all(done_for(x, rid) for x in dev_rows):
                     continue
-            elif not (s.startswith("已定") or s.startswith("未做") or s.startswith("未开始")):
+            # 「可验收（…待总监验收）」：开发侧已交付、等审核泳道验收（C1-03-f 挡住化学 C1-09 第一单元全流程验收）
+            elif not (s.startswith("已定") or s.startswith("未做") or s.startswith("未开始") or s.startswith("可验收")):
                 continue
         if any(k in r["title"] + s for k in ("法务", "待确认", "上线前复核", "试玩")):
             continue
