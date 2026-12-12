@@ -10,6 +10,10 @@ void main() {
     );
     expect(set.predictions.length, 2);
     expect(set.spotErrors.length, 1);
+    expect(set.matches.length, 1);
+    final m = set.matches.single;
+    expect(m.judge([0, 1, 2]), isTrue);
+    expect(m.judge([1, 0, 2]), isFalse);
     final dosage = RegExp(r'\d\s*(mL|ml|g|克|毫升)');
     for (final p in set.predictions) {
       expect(p.unit, 'U4');
