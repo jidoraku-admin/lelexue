@@ -9,8 +9,7 @@ library;
 import 'story_player.dart';
 
 /// 第 3 镜的补充提示，由播放器显示。
-const String conceptAskName004Hint =
-    "问名字用 What's your name?，回答的句子在下一个动画再学。";
+const String conceptAskName004Hint = "问名字用 What's your name?，回答的句子在下一个动画再学。";
 
 /// 分镜：总长 50 秒；第 1 镜无台词（只有中文提示）。
 const StorySegment concept004Segment = StorySegment(

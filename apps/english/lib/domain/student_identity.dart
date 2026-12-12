@@ -20,9 +20,9 @@ class NoStudentIdentity implements StudentIdentity {
 class HubStudentIdentity implements StudentIdentity {
   /// [userId] 为空白时抛出 [ArgumentError]，避免带着空身份发送数据。
   HubStudentIdentity(String userId)
-      : userId = userId.trim().isEmpty
-            ? throw ArgumentError.value(userId, 'userId', 'must not be empty')
-            : userId;
+    : userId = userId.trim().isEmpty
+          ? throw ArgumentError.value(userId, 'userId', 'must not be empty')
+          : userId;
 
   @override
   final String userId;

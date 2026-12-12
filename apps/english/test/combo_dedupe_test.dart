@@ -11,16 +11,23 @@ void main() {
     expect(isSameCombo(['a'], null), false);
   });
   test('pickNonRepeating 跳过重复组合', () {
-    final r = pickNonRepeating([
-      ['a', 'b'],
-      ['a', 'c'],
-    ], ['b', 'a']);
+    final r = pickNonRepeating(
+      [
+        ['a', 'b'],
+        ['a', 'c'],
+      ],
+      ['b', 'a'],
+    );
     expect(r, ['a', 'c']);
     expect(
-        pickNonRepeating([
-          ['a', 'b']
-        ], ['a', 'b']),
-        isNull);
+      pickNonRepeating(
+        [
+          ['a', 'b'],
+        ],
+        ['a', 'b'],
+      ),
+      isNull,
+    );
   });
   test('ComboHistory 按学生记录，只约束连续两次', () {
     final h = ComboHistory();

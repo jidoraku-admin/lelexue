@@ -48,14 +48,8 @@ void main() {
         knowledgePointId: 'kp',
         masteredOn: d(1),
       );
-      expect(
-        base.review(correct: 4, total: 5, today: d(2)).intervalIndex,
-        1,
-      );
-      expect(
-        base.review(correct: 3, total: 4, today: d(2)).intervalIndex,
-        0,
-      );
+      expect(base.review(correct: 4, total: 5, today: d(2)).intervalIndex, 1);
+      expect(base.review(correct: 3, total: 4, today: d(2)).intervalIndex, 0);
     });
 
     test('总题数为 0 或得分越界时抛出异常', () {

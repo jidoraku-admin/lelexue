@@ -40,10 +40,12 @@ void main() {
   testWidgets('创建成功后回调并可重置口令', (t) async {
     final calls = <String>[];
     String? got;
-    await t.pumpWidget(_app(
-      _svc(const AdminResponse(status: 201, userId: 'sid1'), calls: calls),
-      created: (id) => got = id,
-    ));
+    await t.pumpWidget(
+      _app(
+        _svc(const AdminResponse(status: 201, userId: 'sid1'), calls: calls),
+        created: (id) => got = id,
+      ),
+    );
     await _fill(t, 'lele01', 'abc123');
     await t.tap(find.byKey(const Key('studentAdminCreate')));
     await t.pumpAndSettle();
@@ -56,9 +58,9 @@ void main() {
   });
 
   testWidgets('登录名重复：提示换一个', (t) async {
-    await t.pumpWidget(_app(
-      _svc(const AdminResponse(status: 409, error: 'login_name_taken')),
-    ));
+    await t.pumpWidget(
+      _app(_svc(const AdminResponse(status: 409, error: 'login_name_taken'))),
+    );
     await _fill(t, 'lele01', 'abc123');
     await t.tap(find.byKey(const Key('studentAdminCreate')));
     await t.pumpAndSettle();
@@ -67,9 +69,9 @@ void main() {
 
   testWidgets('登录名不合法：本地拦截，不发请求', (t) async {
     final calls = <String>[];
-    await t.pumpWidget(_app(
-      _svc(const AdminResponse(status: 201, userId: 'x'), calls: calls),
-    ));
+    await t.pumpWidget(
+      _app(_svc(const AdminResponse(status: 201, userId: 'x'), calls: calls)),
+    );
     await _fill(t, 'ab', 'abc123');
     await t.tap(find.byKey(const Key('studentAdminCreate')));
     await t.pumpAndSettle();

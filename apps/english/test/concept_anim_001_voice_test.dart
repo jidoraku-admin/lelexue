@@ -14,10 +14,12 @@ void main() {
   test('配音行：4 句核心句 + 1 条串读，文件名唯一', () {
     expect(lines.length, 5);
     expect(lines.map((l) => l['file']).toSet().length, 5);
-    expect(
-      lines.take(4).map((l) => l['text']),
-      ['Good morning!', 'Good afternoon!', 'Good evening!', 'Good night!'],
-    );
+    expect(lines.take(4).map((l) => l['text']), [
+      'Good morning!',
+      'Good afternoon!',
+      'Good evening!',
+      'Good night!',
+    ]);
   });
 
   test('字幕：连续无重叠、总长 30–60 秒、覆盖对应配音', () {

@@ -5,16 +5,18 @@ import 'package:lelexue_english/ui/recognize_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 ChooseQuestion _q(String id, {int answer = 0}) => ChooseQuestion(
-      id: id,
-      stem: 's',
-      options: const ['cat', 'dog', 'pen'],
-      answerIndex: answer,
-      explanation: '',
-    );
+  id: id,
+  stem: 's',
+  options: const ['cat', 'dog', 'pen'],
+  answerIndex: answer,
+  explanation: '',
+);
 
 Widget _app(List<ChooseQuestion> qs, void Function(bool, int, int)? done) =>
     MaterialApp(
-      home: Scaffold(body: RecognizePage(questions: qs, onFinished: done)),
+      home: Scaffold(
+        body: RecognizePage(questions: qs, onFinished: done),
+      ),
     );
 
 void main() {
@@ -24,7 +26,8 @@ void main() {
     await tester.pump();
     // 作答后不能再点。
     expect(
-      tester.widget<OutlinedButton>(find.byKey(const Key('rec-option-1')))
+      tester
+          .widget<OutlinedButton>(find.byKey(const Key('rec-option-1')))
           .onPressed,
       isNull,
     );

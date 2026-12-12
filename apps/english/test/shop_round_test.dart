@@ -5,12 +5,12 @@ import 'package:lelexue_english/domain/judge_listen_choose.dart'
 import 'package:lelexue_english/domain/shop_round.dart';
 
 ChooseQuestion _q(String id, {int answer = 0}) => ChooseQuestion(
-      id: id,
-      stem: 's',
-      options: const ['a', 'b', 'c'],
-      answerIndex: answer,
-      explanation: '',
-    );
+  id: id,
+  stem: 's',
+  options: const ['a', 'b', 'c'],
+  answerIndex: answer,
+  explanation: '',
+);
 
 void main() {
   test('最多取交易数，成交需 2/3', () {

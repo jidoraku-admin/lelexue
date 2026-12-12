@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/judge_choose.dart';
-import 'package:lelexue_english/domain/judge_listen_choose.dart' show JudgeVerdict;
+import 'package:lelexue_english/domain/judge_listen_choose.dart'
+    show JudgeVerdict;
 
 void main() {
   ChooseJudgement j({int answer = 1, int? chosen = 1, int n = 4}) =>

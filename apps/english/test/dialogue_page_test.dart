@@ -6,9 +6,8 @@ import 'package:lelexue_english/ui/dialogue_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 List<DialogueQuestion> _bank() => parseDialogueBank(
-  File(
-    'assets/data/question_bank/unit1_complete_dialogue.json',
-  ).readAsStringSync(),
+  File('assets/data/question_bank/unit1_complete_dialogue.json')
+      .readAsStringSync(),
 );
 
 String _one(String stem) =>

@@ -56,8 +56,7 @@ class _RecognizePageState extends State<RecognizePage> {
       _reveal = _round.lastRevealIndex;
       _glow = ok;
     });
-    final ms =
-        ok ? RecognizeRound.correctGlowMs : RecognizeRound.wrongRevealMs;
+    final ms = ok ? RecognizeRound.correctGlowMs : RecognizeRound.wrongRevealMs;
     _timer = Timer(Duration(milliseconds: ms), _advance);
   }
 

@@ -5,10 +5,10 @@ import 'package:lelexue_english/domain/progress.dart';
 import 'package:lelexue_english/domain/student_identity.dart';
 
 MasteryAchievement _a(int i) => MasteryAchievement(
-      knowledgePointId: 'english.g3.v1.u01.k00$i',
-      level: 2,
-      achievedAt: DateTime.utc(2026, 12, 8, 1, i),
-    );
+  knowledgePointId: 'english.g3.v1.u01.k00$i',
+  level: 2,
+  achievedAt: DateTime.utc(2026, 12, 8, 1, i),
+);
 
 void main() {
   test('没有 UserId 时不发送，队列保留', () async {
@@ -34,8 +34,10 @@ void main() {
     expect(p.pendingAchievements, isEmpty);
     expect(sent.first['userId'], 'stu-001');
     expect(sent.first.containsKey('eventId'), isFalse);
-    expect(sent.map((m) => m['knowledgePointId']),
-        ['english.g3.v1.u01.k001', 'english.g3.v1.u01.k002']);
+    expect(sent.map((m) => m['knowledgePointId']), [
+      'english.g3.v1.u01.k001',
+      'english.g3.v1.u01.k002',
+    ]);
   });
 
   test('发送失败即停，失败及之后的保留，下次可续发', () async {
