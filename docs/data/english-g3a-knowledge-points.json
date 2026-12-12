@@ -1,6 +1,6 @@
 {
   "source": "docs/data/english-g3a-sentences.json（Unit 1 目标句型）",
-  "status": "英语第 1–3 单元知识点清单。Unit 1 为 v1（#95）。Unit 2、Unit 3 为 v0 草稿（#190）：依据 apps/english/assets/data/unit2.json、unit3.json 的目标句型划分，共 7 个知识点；docs/source-texts 中尚无英语原文，待原文入库后核对，核对完成前 validation 保持 not_checked。编码格式为 <subject>.g<grade>.v<volume>.u<unit>.k<seq>。level 1/2/3 对应 1★ 识别、2★ 应用、3★ 迁移。",
+  "status": "英语第 1–3 单元知识点清单。Unit 1 为 v1（#95）。Unit 2、Unit 3 为 v0 草稿（#190）：依据 apps/english/assets/data/unit2.json、unit3.json 的目标句型划分，共 7 个知识点；docs/source-texts 中尚无英语原文，待原文入库后核对，核对完成前 validation 保持 not_checked。编码格式为 <subject>.g<grade>.v<volume>.u<unit>.k<seq>。level 1/2/3 对应 1★ 识别、2★ 应用、3★ 迁移。 Unit 4 为 v0 草稿（EN-T-017）：依据 unit4.json 的目标句型划分，共 5 个知识点，原文核对完成前 validation 保持 not_checked。",
   "subject": "english",
   "grade": 3,
   "volume": 1,
@@ -109,6 +109,33 @@
         "id": "english.g3.v1.u03.k007",
         "name": "生日祝福",
         "pattern": "Happy birthday!"
+      }
+    ],
+    "Unit 4": [
+      {
+        "id": "english.g3.v1.u04.k001",
+        "name": "问朋友是谁",
+        "pattern": "This is my ___. / I have a friend."
+      },
+      {
+        "id": "english.g3.v1.u04.k002",
+        "name": "说他是谁、她是谁",
+        "pattern": "She is ___. / He is ___."
+      },
+      {
+        "id": "english.g3.v1.u04.k003",
+        "name": "描述高矮",
+        "pattern": "She is tall. / She is short."
+      },
+      {
+        "id": "english.g3.v1.u04.k004",
+        "name": "描述五官的大小长短",
+        "pattern": "She has big eyes and long hair. / He has big ears and a big nose."
+      },
+      {
+        "id": "english.g3.v1.u04.k005",
+        "name": "问最好的朋友长什么样",
+        "pattern": "Who is your best friend? What does he or she look like?"
       }
     ]
   }

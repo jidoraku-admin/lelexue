@@ -4,9 +4,16 @@ import 'package:material_ui/material_ui.dart';
 import 'ch04_mirror_image_observation.dart';
 
 class Ch04MirrorImageObservationPage extends StatefulWidget {
-  const Ch04MirrorImageObservationPage({super.key, required this.data});
+  const Ch04MirrorImageObservationPage({
+    super.key,
+    required this.data,
+    this.onCompared,
+  });
 
   final MirrorData data;
+
+  /// 对照后回调预测是否正确。
+  final ValueChanged<bool>? onCompared;
 
   @override
   State<Ch04MirrorImageObservationPage> createState() =>
@@ -85,7 +92,12 @@ class _Ch04MirrorImageObservationPageState
             ElevatedButton(
               key: const Key('mirror-compare'),
               onPressed: canCompare(_tried) && !_compared
-                  ? () => setState(() => _compared = true)
+                  ? () {
+                      setState(() => _compared = true);
+                      widget.onCompared?.call(
+                        isImagePredictionCorrect(_guess!, first),
+                      );
+                    }
                   : null,
               child: const Text('对照预测'),
             ),

@@ -17,6 +17,12 @@
       "code": "Unit 3",
       "title": "Toys",
       "validation": "not_checked"
+    },
+    {
+      "file": "unit4.json",
+      "code": "Unit 4",
+      "title": "Friends",
+      "validation": "not_checked"
     }
   ]
 }

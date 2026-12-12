@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch04_mirror_image_observation.dart';
 import 'package:lelexue_physics/ch04_mirror_image_observation_page.dart';
+import 'package:lelexue_physics/ch04_mirror_image_series_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -60,5 +61,37 @@ void main() {
     await tester.pump();
     expect(find.textContaining('预测正确'), findsOneWidget);
     expect(find.textContaining('虚像'), findsOneWidget);
+  });
+
+  test('星级：预测与小题各 1★', () {
+    expect(mirrorStars(true, 5, 5), 2);
+    expect(mirrorStars(true, 3, 5), 1);
+    expect(mirrorStars(false, 4, 5), 1);
+    expect(mirrorStars(false, 2, 5), 0);
+  });
+
+  testWidgets('整关：预测对照后答 5 题全对得 2★', (tester) async {
+    final src = File('assets/data/ch04-observation-mirror-image.json')
+        .readAsStringSync();
+    await tester.pumpWidget(
+      MaterialApp(home: Ch04MirrorImageSeriesPage(source: src)),
+    );
+    await tester.tap(find.byKey(const Key('mirror-guess-10')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('mirror-set-10')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('mirror-set-20')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('mirror-compare')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('mirror-series-start')));
+    await tester.pump();
+    for (final q in data.questions) {
+      await tester.tap(find.byKey(Key('mirror-opt-${q.answer}')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('mirror-series-next')));
+      await tester.pump();
+    }
+    expect(find.text('小题答对 5 / 5，获得 2★'), findsOneWidget);
   });
 }
