@@ -147,9 +147,9 @@ void main() {
   }
 
   test('Unit 4 单词跟读示范音缺口清单（待 WBS 9.6 录制，补齐后改为 isEmpty）', () {
-    final json =
-        jsonDecode(File('assets/data/unit4.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final json = jsonDecode(
+      File('assets/data/unit4.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final words = [
       for (final w in json['words'] as List) (w as Map)['en'] as String,
     ];
@@ -160,9 +160,9 @@ void main() {
   });
 
   test('Unit 5 单词跟读示范音缺口清单（待 WBS 9.6 录制，补齐后改为 isEmpty）', () {
-    final json =
-        jsonDecode(File('assets/data/unit5.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final json = jsonDecode(
+      File('assets/data/unit5.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final words = [
       for (final w in json['words'] as List) (w as Map)['en'] as String,
     ];
@@ -175,9 +175,9 @@ void main() {
   });
 
   test('Unit 6 单词跟读示范音缺口清单（待 WBS 9.6 录制，补齐后改为 isEmpty）', () {
-    final json =
-        jsonDecode(File('assets/data/unit6.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final json = jsonDecode(
+      File('assets/data/unit6.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final words = [
       for (final w in json['words'] as List) (w as Map)['en'] as String,
     ];

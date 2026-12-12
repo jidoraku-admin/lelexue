@@ -24,8 +24,10 @@ void main() {
     expect(r.shouldShow, false);
     r.addStudyTime(const Duration(minutes: 20));
     expect(r.shouldShow, true);
-    r.addStudyTime(const Duration(minutes: 1),
-        gap: const Duration(minutes: 10));
+    r.addStudyTime(
+      const Duration(minutes: 1),
+      gap: const Duration(minutes: 10),
+    );
     expect(r.shouldShow, false);
   });
   test('每天最多 5 个奖励弹窗，超出进收藏箱，跨天保留', () {
@@ -40,9 +42,13 @@ void main() {
     expect(l.collectionBox, ['r5']);
   });
   test('讲解语音播放时压低背景音乐', () {
-    expect(musicVolumeFor(base: defaultVolume, voicePlaying: true),
-        lessThan(defaultVolume));
-    expect(musicVolumeFor(base: defaultVolume, voicePlaying: false),
-        defaultVolume);
+    expect(
+      musicVolumeFor(base: defaultVolume, voicePlaying: true),
+      lessThan(defaultVolume),
+    );
+    expect(
+      musicVolumeFor(base: defaultVolume, voicePlaying: false),
+      defaultVolume,
+    );
   });
 }

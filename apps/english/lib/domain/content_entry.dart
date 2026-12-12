@@ -5,8 +5,9 @@
 library;
 
 /// 知识点编码：english.g<年级>.v<册>.u<单元>.k<序号>，例 english.g3.v1.u01.k001。
-final RegExp kKnowledgeCodePattern =
-    RegExp(r'^english\.g\d+\.v\d+\.u\d{2}\.k\d{3}$');
+final RegExp kKnowledgeCodePattern = RegExp(
+  r'^english\.g\d+\.v\d+\.u\d{2}\.k\d{3}$',
+);
 
 class EntryError {
   const EntryError(this.field, this.message);

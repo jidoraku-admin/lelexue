@@ -14,7 +14,10 @@ void main() {
       final kitRound = KitUnoRound.fromItems(_items(), pairs: 4, seed: seed);
       final plain = WordUno.fromItems(_items(), pairs: 4, seed: seed);
       for (var i = 0; i < plain.hand.length; i++) {
-        expect(kitRound.canPlay(kitRound.hand[i]), plain.canPlay(plain.hand[i]));
+        expect(
+          kitRound.canPlay(kitRound.hand[i]),
+          plain.canPlay(plain.hand[i]),
+        );
       }
     }
   });

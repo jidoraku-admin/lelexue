@@ -43,9 +43,7 @@ class MatchGame {
     final cards = <MatchCard>[];
     for (var i = 0; i < chosen.length; i++) {
       cards.add(MatchCard(pairId: i, text: chosen[i].text, isEnglish: true));
-      cards.add(
-        MatchCard(pairId: i, text: chosen[i].label, isEnglish: false),
-      );
+      cards.add(MatchCard(pairId: i, text: chosen[i].label, isEnglish: false));
     }
     cards.shuffle(Random(seed));
     return MatchGame._(cards, scoreForStreak);
