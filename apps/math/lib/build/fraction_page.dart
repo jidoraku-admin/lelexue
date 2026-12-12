@@ -12,19 +12,17 @@ import 'fraction_judge.dart';
 const String fractionItemsAssetPath =
     'assets/data/math-g3-unit06-build-items.json';
 
-const String fractionKind = 'piece';
+// —— 适配共通 DragBuild：数据与判定规则在 fraction_judge.dart，此处只做拖拽配置与反馈文案 ——
+const String fractionKind = 'slice';
 
-/// 学生摆出的份块数（已放入槽位的部件数）。
-int fractionCountOf(Placements p) => p.length;
-
-/// 答错提示：只说多了/少了，不给具体份数。
+/// 答错提示：只说多了/少了，不给份数。
 String fractionFeedback(FractionItem item, Placements p) {
-  final n = fractionCountOf(p);
-  if (n == 0) return '先放几块份块试试吧。';
-  final tooMany =
-      item.mode == FractionMode.exact ? n > item.count : n > item.parts;
-  if (tooMany) return '摆多了一些，再调一调。';
-  return '摆少了一些，再调一调。';
+  final n = p.length;
+  if (n == 0) return '先放几块试试吧。';
+  final tooFew = item.mode == FractionMode.exact
+      ? n < item.count
+      : n <= item.count;
+  return tooFew ? '摆得有点少了，再调一调。' : '摆得有点多了，再调一调。';
 }
 
 DragBuildConfig fractionConfigFor(
@@ -32,7 +30,7 @@ DragBuildConfig fractionConfigFor(
   required AnswerReporter onAnswer,
   BuildResultReporter? onResult,
 }) {
-  var seed = 17;
+  var seed = 13;
   for (final c in item.id.codeUnits) {
     seed = (seed * 31 + c) & 0x7fffffff;
   }
@@ -47,15 +45,9 @@ DragBuildConfig fractionConfigFor(
     ],
     parts: [
       for (var k = 0; k < item.parts; k++)
-        DragPart(
-          id: 'piece-$k',
-          kind: fractionKind,
-          label: '1/${item.parts} 份块',
-          reusable: true,
-        ),
+        DragPart(id: 'f-$k', kind: fractionKind, label: '1/${item.parts} 块'),
     ],
-    judge: (p) =>
-        JudgeResult(correct: judgeFraction(item, fractionCountOf(p)).correct),
+    judge: (p) => JudgeResult(correct: judgeFraction(item, p.length).correct),
     shuffleSeed: seed,
   );
 }
@@ -159,7 +151,7 @@ class _FractionPracticePageState extends State<FractionPracticePage> {
     if (_index >= widget.items.length) {
       return Center(
         child: Text(
-          '分块练习完成！本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
+          '份块练习完成！本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
           key: const Key('fraction-summary'),
         ),
       );
