@@ -654,7 +654,7 @@ jobs:
             签名格式为【审核｜${{ needs.resolve.outputs.label }}｜#${{ needs.resolve.outputs.issue }}】。这是无人值守运行，不要提问。
             本槽负责的 WBS 审核行：${{ needs.resolve.outputs.row }}（依赖已全部完成）。依决定 0063、0071 执行：
             1. 读取 CLAUDE.md（「WBS 审核行的含义」）、docs/ownership.md、docs/decisions/0063、0071、0053，以及 docs/planning/ 中该行所在 WBS 的这一行与它审核的开发行。
-            2. 幂等检查：若 #${{ needs.resolve.outputs.issue }} 已有针对该行且含当前 main 提交号或被审 head sha 的审核结论留言，或该行状态已是「已完成」，或已有开放 PR 回写该行，则直接退出，不重复留言。
+            2. 幂等检查：若 #${{ needs.resolve.outputs.issue }} 已有针对该行且含当前 main 提交号或被审 head sha 的审核结论留言，或该行状态已是「已完成」，或已有开放 PR 回写该行，则不重复留言。其中：若已有「通过」结论（含 PR 自动审核的通过结论），而该行状态仍不是「已完成」且没有开放 PR 回写该行，不要退出，直接执行第 5 步回写状态（引用已有结论，不再重复审核）；其余情况直接退出。
             3. 逐项核对：被审对象（已合并 PR 或产物文件）的 0018 证据、head sha、范围在负责目录内、设计定稿（标注「未定稿」的行由本槽完成定稿并写入 docs 设计文件）；验收行按功能核对（决定 0053）。法务与待确认事项不在本派发范围内。
             4. 结论以 #${{ needs.resolve.outputs.issue }} 的留言发布，首行签名，写明被审对象（文件路径或已合并 PR 号）与 head sha 或 main 提交号。
             5. 通过：新开分支 feat/${{ needs.resolve.outputs.subject }}-${{ needs.resolve.outputs.row }} 基于最新 main，只改该行 WBS「状态」列为「已完成（审核结论见 #${{ needs.resolve.outputs.issue }} 留言）」（有 PR 则「已完成（PR #N）」），用 gh api 开 PR；该 PR 按 0070 进入审核队列。不通过或需修改：状态保持「待审」，在留言列出修改项，由开发槽修复。
