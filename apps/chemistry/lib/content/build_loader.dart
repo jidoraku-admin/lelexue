@@ -6,6 +6,9 @@ import 'package:shared/game_kit/game_kit.dart';
 /// F-01 拖拽搭建题目的数据加载与适配（0024 数据化；设计 chemistry-f01-dragbuild-design.md）。
 const String unit2BuildAssetPath = 'assets/data/chemistry_unit2_build.json';
 
+/// CX-01 第 4、5 单元搭建题（X4-4 净水器、X5-1 供氧器）。
+const String unit45BuildAssetPath = 'assets/data/chemistry_unit4_5_build.json';
+
 /// 一道搭建题（已校验）。
 class BuildQuestion {
   const BuildQuestion({
@@ -155,6 +158,9 @@ List<BuildQuestion> parseBuildQuestions(String raw) {
 
 Future<List<BuildQuestion>> loadUnit2Builds(AssetBundle bundle) async =>
     parseBuildQuestions(await bundle.loadString(unit2BuildAssetPath));
+
+Future<List<BuildQuestion>> loadUnit45Builds(AssetBundle bundle) async =>
+    parseBuildQuestions(await bundle.loadString(unit45BuildAssetPath));
 
 const String moreBuildAssetPath = 'assets/data/chemistry_more_build.json';
 

@@ -1,0 +1,61 @@
+{
+  "note": "仅作教材活动示意，不在家自制。原创部件标签与解释，无药品、无用量（CX-01-d X4-4、X5-1）。",
+  "builds": [
+    {
+      "id": "chemistry.g9.v1.u04.build.001",
+      "unit": 4,
+      "knowledgePointId": "chemistry.g9.v1.u04.k002",
+      "itemType": "build",
+      "level": 2,
+      "title": "X4-4 自制净水器的材料层",
+      "safety": "自制净水器净化后的水仍含可溶物，不能直接饮用；仅作教材活动示意。",
+      "options": {
+        "slots": [
+          { "id": "sl1", "acceptsKind": ["coarse"], "x": 0.35, "y": 0.10, "w": 0.3, "h": 0.2 },
+          { "id": "sl2", "acceptsKind": ["adsorb"], "x": 0.35, "y": 0.35, "w": 0.3, "h": 0.2 },
+          { "id": "sl3", "acceptsKind": ["filter"], "x": 0.35, "y": 0.60, "w": 0.3, "h": 0.2 }
+        ],
+        "parts": [
+          { "id": "p1", "kind": "coarse", "label": "小卵石层", "hint": "先挡住大块的杂质" },
+          { "id": "p2", "kind": "adsorb", "label": "活性炭层", "hint": "能吸附色素和异味" },
+          { "id": "p3", "kind": "adsorb", "label": "纯棉布层", "hint": "只能挡住较大颗粒，不吸附色素" },
+          { "id": "p4", "kind": "filter", "label": "石英砂层", "hint": "颗粒细小，能挡住较小的不溶物" },
+          { "id": "p5", "kind": "filter", "label": "大块石头层", "hint": "缝隙大，挡不住细小杂质" }
+        ]
+      },
+      "answer": { "placements": { "sl1": "p1", "sl2": "p2", "sl3": "p4" } },
+      "extra": { "layout": "free", "ordered": true, "critical": ["sl2"], "lockCorrect": false, "shuffleSeed": 5, "source": "人教版九年级上册 跨学科实践活动 3" },
+      "explain": "水先过粗颗粒层，再经活性炭吸附色素和异味，最后过细砂层挡住小颗粒；净化后的水仍含可溶物，不是纯水。"
+    },
+    {
+      "id": "chemistry.g9.v1.u05.build.001",
+      "unit": 5,
+      "knowledgePointId": "chemistry.g9.v1.u05.k008",
+      "itemType": "build",
+      "level": 2,
+      "title": "X5-1 简易供氧器的部件",
+      "safety": "仅作教材活动示意，不在家自制；不涉及药品获取与用量。",
+      "options": {
+        "slots": [
+          { "id": "sl1", "acceptsKind": ["reactor"], "x": 0.15, "y": 0.55, "w": 0.25, "h": 0.28 },
+          { "id": "sl2", "acceptsKind": ["bubbler"], "x": 0.60, "y": 0.55, "w": 0.25, "h": 0.28 },
+          { "id": "sl3", "acceptsKind": ["pipe"], "x": 0.40, "y": 0.20, "w": 0.2, "h": 0.2 }
+        ],
+        "parts": [
+          { "id": "p1", "kind": "reactor", "label": "反应仓（产生氧气）", "hint": "氧气在这里产生" },
+          { "id": "p2", "kind": "reactor", "label": "加湿仓", "hint": "它不产生氧气" },
+          { "id": "p3", "kind": "bubbler", "label": "加湿过滤仓（导管伸入水中）", "hint": "气泡能观察气流，也能使气体湿润" },
+          { "id": "p4", "kind": "bubbler", "label": "空瓶（导管不入水）", "hint": "看不到气泡，无法判断氧气是否连续" },
+          { "id": "p5", "kind": "pipe", "label": "连接导管" }
+        ]
+      },
+      "answer": { "placements": { "sl1": "p1", "sl2": "p3", "sl3": "p5" } },
+      "extra": { "layout": "free", "ordered": false, "critical": ["sl2"], "lockCorrect": false, "shuffleSeed": 9, "source": "人教版九年级上册 跨学科实践活动 4" },
+      "explain": "供氧器由产生氧气的反应仓和加湿过滤仓组成；氧气通过水时出现气泡，既能观察供氧速率，又能使气体湿润。"
+    }
+  ],
+  "criticalTips": {
+    "chemistry.g9.v1.u04.build.001": "活性炭层放错，色素和异味就除不掉，水看起来仍浑黄。",
+    "chemistry.g9.v1.u05.build.001": "导管不入水看不到气泡，无法判断氧气是否连续输出。"
+  }
+}
