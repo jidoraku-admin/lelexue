@@ -8,6 +8,16 @@
 | --- | --- | --- |
 | story/ch2/valley-bg.svg | PH-U2-A-009 | 回声山谷场景底图：谷口、两侧山壁、玻璃罩台；暖色低饱和，静态无动效，图内无字 |
 
+## 第 2 章第 1 段分镜静态插图（PH-206，#2859）
+
+通用字段同上（工具 = Claude Sonnet 5.5 手写 SVG；生成日期 = 2026-12-12；`authored_by` = `ai`；人工修改 = 否）。对应需求 PH-U2-A-001（段 1 动画）的分镜静帧，静态、图内无字、无闪烁。
+
+| 文件 | 需求 id | 提示词摘要 |
+| --- | --- | --- |
+| story/ch2/e1-s1-string.svg | PH-U2-A-001（E1-S1） | 琴弦振动：弦的两个振动极限位置与声波弧线 |
+| story/ch2/e1-s2-vacuum-bell.svg | PH-U2-A-001（E1-S2） | 玻璃罩内的铃、抽气口与管道，铃周围声波变淡 |
+| story/ch2/e1-s3-media.svg | PH-U2-A-001（E1-S3） | 空气、水、固体三种介质中的同心圆传声 |
+
 # 物理第 3 章美术来源记录（PH-306，物理-65，#5）
 
 依据：docs/product/physics-ch3-asset-requests.md；决定 0026、0048。通用字段同第 2 章（工具 = Claude Sonnet 5.5 手写 SVG；生成日期 = 2026-12-12；`authored_by` = `ai`；人工修改 = 否）。
