@@ -4,6 +4,7 @@ import 'package:shared/core/core.dart';
 import 'ch01_boss_page.dart';
 import 'ch03_boiling_observation_page.dart';
 import 'ch03_melting_series_page.dart';
+import 'ch03_sublimation_page.dart';
 import 'ch04_mirror_image_series_page.dart';
 import 'ch04_refraction_series_page.dart';
 import 'ch04_straight_light_series_page.dart';
@@ -258,6 +259,13 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               ),
             ),
             child: const Text('第二章 章 Boss：声现象综合挑战'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const Ch03SublimationPage()),
+            ),
+            child: const Text('第三章 概念关：升华和凝华'),
           ),
           const SizedBox(height: 12),
           ElevatedButton(
