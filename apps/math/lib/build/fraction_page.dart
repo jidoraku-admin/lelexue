@@ -21,7 +21,10 @@ int fractionCountOf(Placements p) => p.length;
 String fractionFeedback(FractionItem item, Placements p) {
   final n = fractionCountOf(p);
   if (n == 0) return '先放几块份块试试吧。';
-  return n > item.maxCount ? '摆多了一些，再调一调。' : '摆少了一些，再调一调。';
+  final tooMany =
+      item.mode == FractionMode.exact ? n > item.count : n > item.parts;
+  if (tooMany) return '摆多了一些，再调一调。';
+  return '摆少了一些，再调一调。';
 }
 
 DragBuildConfig fractionConfigFor(
@@ -39,15 +42,15 @@ DragBuildConfig fractionConfigFor(
     id: item.id,
     layout: BuildLayout.grid,
     slots: [
-      for (var i = 0; i < item.denominator; i++)
+      for (var i = 0; i < item.parts; i++)
         DragSlot(id: 's$i', acceptsKind: const {fractionKind}, row: 0, col: i),
     ],
     parts: [
-      for (var k = 0; k < item.denominator; k++)
+      for (var k = 0; k < item.parts; k++)
         DragPart(
           id: 'piece-$k',
           kind: fractionKind,
-          label: '1/${item.denominator} 份块',
+          label: '1/${item.parts} 份块',
           reusable: true,
         ),
     ],

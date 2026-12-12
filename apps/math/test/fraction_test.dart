@@ -22,38 +22,38 @@ void main() {
       expect(items.where((i) => i.knowledgePointId.endsWith(kp)).length, 5);
     }
     expect(
-      items.every((i) => i.denominator >= 2 && i.denominator <= 8),
+      items.every((i) => i.parts >= 2 && i.parts <= 8),
       isTrue,
     );
   });
 
   test('精确题：3/4 只认 3 份', () {
-    final it = items[5];
+    final it = items[1];
     expect(judgeFraction(it, 3).correct, isTrue);
     expect(judgeFraction(it, 2).correct, isFalse);
     expect(judgeFraction(it, 4).correct, isFalse);
     expect(judgeFraction(it, 0).correct, isFalse);
   });
 
-  test('区间题：比 1/2 大但不满，多种份数都对', () {
-    final it = items[12];
-    expect(judgeFraction(it, 5).correct, isTrue);
-    expect(judgeFraction(it, 7).correct, isTrue);
-    expect(judgeFraction(it, 4).correct, isFalse);
-    expect(judgeFraction(it, 8).correct, isFalse);
+  test('比较题：比 3/8 大，多种份数都对', () {
+    final it = items[14];
+    expect(judgeFraction(it, 4).correct, isTrue);
+    expect(judgeFraction(it, 8).correct, isTrue);
+    expect(judgeFraction(it, 3).correct, isFalse);
+    expect(judgeFraction(it, 0).correct, isFalse);
   });
 
   test('非法数据抛 FormatException', () {
     expect(
       () => parseFractionItems(
-        '{"items":[{"id":"a","itemType":"math.build","variant":"B5","knowledgePoint":"math.g3.v1.u06.k001","prompt":"p","denominator":9,"minCount":1,"maxCount":1}]}',
+        '{"items":[{"id":"a","itemType":"math.build","variant":"B5","knowledgePoint":"math.g3.v1.u06.k001","prompt":"p","parts":9,"mode":"exact","count":1}]}',
       ),
       throwsFormatException,
     );
   });
 
   test('拖拽配置：槽位数等于分母，反馈不含数字答案', () {
-    final it = items[5];
+    final it = items[1];
     final c = fractionConfigFor(it, onAnswer: (_) {});
     expect(c.slots.length, 4);
     expect(fractionFeedback(it, {}), contains('先放'));
