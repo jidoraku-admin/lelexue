@@ -5,7 +5,9 @@ import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
 
 import 'data/analytics_startup.dart';
+import 'domain/identity_service_config.dart';
 import 'domain/student_identity.dart';
+import 'ui/minor_mode_scope.dart';
 import 'ui/english_session.dart';
 import 'ui/screen_time_scope.dart';
 import 'ui/unit_list_page.dart';
@@ -27,7 +29,11 @@ Widget buildSubjectEntry({
     child: AnalyticsFlushScope(
       uploader: createAnalyticsUploader(),
       userId: () => userId.value,
-      child: _HubEntry(onExit: onExit),
+      child: MinorModeScope(
+        userId: userId.value,
+        transport: createMinorStateTransport(),
+        child: _HubEntry(onExit: onExit),
+      ),
     ),
   );
 }

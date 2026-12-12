@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch03_sublimation_page.dart';
 import 'package:lelexue_physics/ch03_sublimation_questions.dart';
+import 'package:lelexue_physics/mastery/mastery_settlement.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -66,5 +67,64 @@ void main() {
     await tester.tap(find.text('检查'));
     await tester.pump();
     expect(find.byKey(const Key('ch3s5-next')), findsOneWidget);
+  });
+
+  test('星级结算：5 题全对判 2★，答错 2 题不足 2★（PH-305）', () {
+    expect(
+      starsEarned(
+        kind: MasteryKind.application,
+        results: [true, true, true, true, true],
+      ),
+      2,
+    );
+    expect(
+      starsEarned(
+        kind: MasteryKind.application,
+        results: [true, true, true, false, false],
+      ),
+      0,
+    );
+  });
+
+  testWidgets('页面：排序题先答错一次再答对，错误计入作答（PH-305）', (tester) async {
+    tester.view.physicalSize = const Size(900, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const MaterialApp(home: Ch03SublimationPage()));
+
+    Future<void> solve(dynamic q) async {
+      for (var pos = 0; pos < q.ring.length; pos++) {
+        final labels = [
+          for (final t in tester.widgetList<Text>(find.byType(Text)))
+            if (q.ring.contains(t.data)) t.data!,
+        ];
+        if (labels[pos] != q.ring[pos]) {
+          await tester.tap(find.text(labels[pos]));
+          await tester.pump();
+          await tester.tap(find.text(q.ring[pos] as String));
+          await tester.pump();
+        }
+      }
+      await tester.tap(find.text('检查'));
+      await tester.pump();
+    }
+
+    // 第 1 题先直接检查（乱序，判错），再摆对。
+    await tester.tap(find.text('检查'));
+    await tester.pump();
+    expect(find.byKey(const Key('ch3s5-next')), findsNothing);
+    for (final q in ch03SublimationSortQuestions) {
+      await solve(q);
+      await tester.tap(find.byKey(const Key('ch3s5-next')));
+      await tester.pump();
+    }
+    await tester.tap(
+      find.byKey(Key('ch3s5-option-${ch03SublimationChoice.correctIndex}')),
+    );
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('ch3s5-next')));
+    await tester.pump();
+    // 6 次作答、5 对 1 错（83%）→ 2★。
+    expect(find.textContaining('达到 2★'), findsOneWidget);
   });
 }
