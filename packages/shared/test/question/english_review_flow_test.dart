@@ -267,6 +267,18 @@ void main() {
     }
   });
 
+  test('第 2 节：题目顶层字段均在契约 v1 已知字段内（未知字段拒绝）', () {
+    const known = <String>{
+      'id', 'subject', 'stage', 'grade', 'volume', 'unit', 'knowledgePoints',
+      'itemType', 'difficulty', 'stem', 'answer', 'source', 'version', 'status',
+      'explanation', 'review', 'options', 'level', 'validation',
+    };
+    for (final q in all) {
+      final extra = q.keys.where((k) => !known.contains(k)).toList();
+      expect(extra, isEmpty, reason: q['id'] as String);
+    }
+  });
+
   test('第 3 节 #6：level 与 difficulty 一致（level = min(difficulty, 3)，difficulty 为 1–5）', () {
     for (final q in all) {
       final d = q['difficulty'] as int;
