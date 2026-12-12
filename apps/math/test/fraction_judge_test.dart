@@ -12,9 +12,9 @@ void main() {
     );
   });
 
-  test('数据：6 题，id 不重复，份数在 2–8', () {
-    expect(items.length, 6);
-    expect(items.map((i) => i.id).toSet().length, 6);
+  test('数据：15 题，id 不重复，份数在 2–8', () {
+    expect(items.length, 15);
+    expect(items.map((i) => i.id).toSet().length, 15);
     expect(items.every((i) => i.parts >= 2 && i.parts <= 8), isTrue);
   });
 
