@@ -3,6 +3,7 @@ import 'package:shared/core/core.dart';
 
 import 'ch01_boss_page.dart';
 import 'ch03_boiling_observation_page.dart';
+import 'ch03_melting_series_page.dart';
 import 'ch02_boss_page.dart';
 import 'ch05_boss_page.dart';
 import 'ch05_lens_concept_page.dart';
@@ -194,6 +195,13 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               ),
             ),
             child: const Text('第三章 观测：水的沸腾（先预测再对照）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const Ch03MeltingSeriesPage()),
+            ),
+            child: const Text('第三章 观测：熔化和凝固（先预测再对照）'),
           ),
           const SizedBox(height: 12),
           ElevatedButton(
