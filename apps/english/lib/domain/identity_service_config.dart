@@ -4,6 +4,8 @@ import 'guardian_consent.dart';
 import 'http_change_password_transport.dart';
 import 'http_guardian_consent_transport.dart';
 import 'http_login_transport.dart';
+import 'http_minor_state_transport.dart';
+import 'minor_mode.dart';
 import 'parent_login.dart';
 import 'http_student_accounts_transport.dart';
 import 'student_accounts.dart';
@@ -90,6 +92,17 @@ StudentLoginController? createStudentLoginController({
     httpLoginTransport(baseUrl: u, type: 'student', client: client),
     enabled: enabled,
   );
+}
+
+/// 创建未成年人状态读取函数（WBS 17.7，#907）；地址未配置或非法时返回 null，
+/// 调用方按未成年人处理。
+MinorStateTransport? createMinorStateTransport({
+  String baseUrl = identityBaseUrlFromEnv,
+  http.Client? client,
+}) {
+  final u = parseIdentityBaseUrl(baseUrl);
+  if (u == null) return null;
+  return httpMinorStateTransport(baseUrl: u, client: client);
 }
 
 /// 创建家长侧学生账号管理服务；地址未配置或非法时返回 null。
