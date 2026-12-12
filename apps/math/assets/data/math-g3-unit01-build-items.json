@@ -1,0 +1,166 @@
+{
+  "source": "MA-13 方块搭建第 1 单元 B1、B2（原创，设计见 docs/product/math-dragbuild-design.md 第九节）",
+  "itemType": "build",
+  "items": [
+    {
+      "id": "math.g3.v1.u01.build.b1-01",
+      "kind": "B1",
+      "knowledgePointId": "math.g3.v1.u01.k002",
+      "prompt": "请你帮视视把积木按图搭好：上面看到的形状和正面看到的高度都要对。",
+      "top": [
+        "...",
+        ".XX",
+        "..."
+      ],
+      "front": [
+        0,
+        1,
+        2
+      ],
+      "hint": "先看从上面看，每个有图的格子至少有一块；再想想正面每一列最高是几块。",
+      "shuffleSeed": 101
+    },
+    {
+      "id": "math.g3.v1.u01.build.b1-02",
+      "kind": "B1",
+      "knowledgePointId": "math.g3.v1.u01.k005",
+      "prompt": "请你帮视视把积木按图搭好：上面看到的形状和正面看到的高度都要对。",
+      "top": [
+        "X..",
+        "X..",
+        "X.."
+      ],
+      "front": [
+        3,
+        0,
+        0
+      ],
+      "hint": "先看从上面看，每个有图的格子至少有一块；再想想正面每一列最高是几块。",
+      "shuffleSeed": 102
+    },
+    {
+      "id": "math.g3.v1.u01.build.b1-03",
+      "kind": "B1",
+      "knowledgePointId": "math.g3.v1.u01.k002",
+      "prompt": "请你帮视视把积木按图搭好：上面看到的形状和正面看到的高度都要对。",
+      "top": [
+        "XX.",
+        "...",
+        "..."
+      ],
+      "front": [
+        1,
+        2,
+        0
+      ],
+      "hint": "先看从上面看，每个有图的格子至少有一块；再想想正面每一列最高是几块。",
+      "shuffleSeed": 103
+    },
+    {
+      "id": "math.g3.v1.u01.build.b1-04",
+      "kind": "B1",
+      "knowledgePointId": "math.g3.v1.u01.k005",
+      "prompt": "请你帮视视把积木按图搭好：上面看到的形状和正面看到的高度都要对。",
+      "top": [
+        "XXX",
+        "...",
+        "..."
+      ],
+      "front": [
+        2,
+        1,
+        3
+      ],
+      "hint": "先看从上面看，每个有图的格子至少有一块；再想想正面每一列最高是几块。",
+      "shuffleSeed": 104
+    },
+    {
+      "id": "math.g3.v1.u01.build.b1-05",
+      "kind": "B1",
+      "knowledgePointId": "math.g3.v1.u01.k005",
+      "prompt": "请你帮视视把积木按图搭好：上面看到的形状和正面看到的高度都要对。",
+      "top": [
+        "XX.",
+        ".X.",
+        "..."
+      ],
+      "front": [
+        2,
+        3,
+        0
+      ],
+      "hint": "先看从上面看，每个有图的格子至少有一块；再想想正面每一列最高是几块。",
+      "shuffleSeed": 105
+    },
+    {
+      "id": "math.g3.v1.u01.build.b2-01",
+      "kind": "B2",
+      "knowledgePointId": "math.g3.v1.u01.k002",
+      "prompt": "从上面看是这个形状，请搭出一共 3 块。",
+      "top": [
+        "XX.",
+        "...",
+        "..."
+      ],
+      "total": 3,
+      "hint": "先让每个有图的格子都有块，再数一数还差几块。",
+      "shuffleSeed": 201
+    },
+    {
+      "id": "math.g3.v1.u01.build.b2-02",
+      "kind": "B2",
+      "knowledgePointId": "math.g3.v1.u01.k002",
+      "prompt": "从上面看是这个形状，请搭出一共 5 块。",
+      "top": [
+        "X..",
+        "X..",
+        "..."
+      ],
+      "total": 5,
+      "hint": "先让每个有图的格子都有块，再数一数还差几块。",
+      "shuffleSeed": 202
+    },
+    {
+      "id": "math.g3.v1.u01.build.b2-03",
+      "kind": "B2",
+      "knowledgePointId": "math.g3.v1.u01.k002",
+      "prompt": "从上面看是这个形状，请搭出一共 6 块。",
+      "top": [
+        ".X.",
+        "XXX",
+        "..."
+      ],
+      "total": 6,
+      "hint": "先让每个有图的格子都有块，再数一数还差几块。",
+      "shuffleSeed": 203
+    },
+    {
+      "id": "math.g3.v1.u01.build.b2-04",
+      "kind": "B2",
+      "knowledgePointId": "math.g3.v1.u01.k002",
+      "prompt": "从上面看是这个形状，请搭出一共 9 块。",
+      "top": [
+        "XXX",
+        "XXX",
+        "..."
+      ],
+      "total": 9,
+      "hint": "先让每个有图的格子都有块，再数一数还差几块。",
+      "shuffleSeed": 204
+    },
+    {
+      "id": "math.g3.v1.u01.build.b2-05",
+      "kind": "B2",
+      "knowledgePointId": "math.g3.v1.u01.k002",
+      "prompt": "从上面看是这个形状，请搭出一共 7 块。",
+      "top": [
+        "X.X",
+        ".X.",
+        "X.X"
+      ],
+      "total": 7,
+      "hint": "先让每个有图的格子都有块，再数一数还差几块。",
+      "shuffleSeed": 205
+    }
+  ]
+}
