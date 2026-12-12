@@ -13,16 +13,17 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * D-18d：化学掌握事件接入（发布端，供化学 C1-07-b 学习进度页读取）。使用真实的
- * mastery-rules/chemistry.json（D-06d），经 MysqlMasteryService 判定 → 发件箱 → OutboxPublisher →
- * 消费端去重，验证 MasteryChanged 字段与 eventId（D-21）。
+ * D-18d：化学掌握事件接入（平台侧，供学习进度页 C1-07-b 读取）。使用真实的
+ * mastery-rules/chemistry.json（D-06d），经 MysqlMasteryService 判定 → 发件箱 →
+ * OutboxPublisher → 消费端去重，验证 MasteryChanged 字段与 eventId（D-21）。
  */
 class ChemistryMasteryPublishingTest {
 
     private static final Instant T0 = Instant.parse("2026-12-12T10:00:00Z");
     private static final Clock CLOCK = Clock.fixed(T0, ZoneOffset.UTC);
     private static final KnowledgePointId KP = new KnowledgePointId("chemistry.g9.v1.u01.k001");
-    private static final String EVENT_ID_1 = "chemistry:s1:chemistry.g9.v1.u01.k001:1";
+    private static final String EVENT_ID = "chemistry:s1:chemistry.g9.v1.u01.k001:1";
+    private static final String EVENT_ID_2 = "chemistry:s1:chemistry.g9.v1.u01.k001:2";
 
     private DataSource ds;
     private MysqlMasteryService svc;
@@ -40,17 +41,20 @@ class ChemistryMasteryPublishingTest {
     }
 
     @Test
-    void fifthCorrectAnswerPublishesLevel1EventWithAgreedFields() {
+    void fifthCorrectAnswerPublishesLevel1AndLevel2EventsWithAgreedFields() {
         List<MasteryChangedEvent> all = new ArrayList<>();
         for (int i = 0; i < 5; i++) all.addAll(svc.record("s1", KP, answer(true, i)));
-        assertFalse(all.isEmpty());
-        MasteryChangedEvent e = all.stream().filter(x -> x.level() == 1).findFirst().orElseThrow();
-        assertEquals(EVENT_ID_1, e.eventId());
+        // 化学 1★、2★ 规则相同（准确率 0.8、至少 5 题），第 5 题同时达成两级；3★ 为间隔复习，见 D-25
+        assertEquals(2, all.size());
+        assertEquals(EVENT_ID_2, all.get(1).eventId());
+        assertEquals(2, all.get(1).level());
+        MasteryChangedEvent e = all.get(0);
+        assertEquals(EVENT_ID, e.eventId());
         assertEquals("s1", e.userId());
         assertEquals("chemistry", e.subject());
         assertEquals(KP, e.knowledgePointId());
+        assertEquals(1, e.level());
         assertEquals(T0, e.achievedAt());
-        assertTrue(all.stream().noneMatch(x -> x.level() == 3), "3★ 由间隔复习判定，不在此发布");
     }
 
     @Test
@@ -66,8 +70,8 @@ class ChemistryMasteryPublishingTest {
     void publishedEventReachesConsumerExactlyOnceDespiteRetries() {
         for (int i = 0; i < 5; i++) svc.record("s1", KP, answer(true, i));
         svc.record("s1", KP, answer(true, 4)); // 重复提交同一 attemptId
-        for (int i = 5; i < 8; i++) svc.record("s1", KP, answer(true, i)); // 继续答题不再发布
-        assertEquals(1, count("SELECT COUNT(*) FROM outbox_event WHERE event_id = '" + EVENT_ID_1 + "'"));
+        assertEquals(1, count("SELECT COUNT(*) FROM outbox_event WHERE event_id = '" + EVENT_ID + "'"));
+        assertEquals(1, count("SELECT COUNT(*) FROM outbox_event WHERE event_id = '" + EVENT_ID_2 + "'"));
 
         JdbcConsumerDedupe consumer = new JdbcConsumerDedupe(ds, CLOCK);
         List<MasteryChangedEvent> granted = new ArrayList<>();
@@ -75,11 +79,10 @@ class ChemistryMasteryPublishingTest {
                 e -> {
                     if (consumer.accept(e)) granted.add(e);
                 }, 10, 3, CLOCK);
-        int first = p.pollOnce();
-        assertTrue(first >= 1);
+        assertEquals(2, p.pollOnce());
         assertEquals(0, p.pollOnce());
-        assertEquals(first, granted.size());
-        assertEquals(1, granted.stream().filter(e -> EVENT_ID_1.equals(e.eventId())).count());
+        assertEquals(2, granted.size());
+        assertEquals(EVENT_ID, granted.get(0).eventId());
     }
 
     private int count(String sql) {
