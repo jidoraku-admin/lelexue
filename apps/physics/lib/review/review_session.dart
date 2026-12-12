@@ -77,6 +77,19 @@ const ch05KnowledgePointNames = <String, String>{
   'physics.g8.v1.u05.k006': '远视的矫正',
 };
 
+/// 第六章复习题库文件（PH-605）。
+const ch06ReviewAsset = 'assets/data/ch06-review.json';
+
+/// 第六章知识点名称（编号以 ch06-review.json 登记为准）。
+const ch06KnowledgePointNames = <String, String>{
+  'physics.g8.v1.u06.k001': '天平的使用与读数',
+  'physics.g8.v1.u06.k002': '质量单位换算',
+  'physics.g8.v1.u06.k003': '密度定义与同种物质密度一定',
+  'physics.g8.v1.u06.k004': '密度公式的变形应用',
+  'physics.g8.v1.u06.k005': '量筒测不规则固体体积',
+  'physics.g8.v1.u06.k006': '用密度间接求质量或体积',
+};
+
 /// 复习题选取，按章注入知识点名称（PH-205 泛化；第一章为默认）。
 class ReviewSelector {
   const ReviewSelector(
@@ -103,6 +116,12 @@ class ReviewSelector {
       : pointsPerSession = 3,
         questionsPerPoint = 2,
         names = ch05KnowledgePointNames;
+
+  /// 第六章：知识点名称换为第六章，其余参数不变。
+  const ReviewSelector.ch06(this.bank)
+      : pointsPerSession = 3,
+        questionsPerPoint = 2,
+        names = ch06KnowledgePointNames;
 
   final QuestionBank bank;
   final int pointsPerSession;
