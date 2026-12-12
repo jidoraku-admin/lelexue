@@ -157,6 +157,16 @@ void main() {
     expect(res.version, isNull);
   });
 
+  test('不同包互不影响：同步一个包不改变另一个包的本地版本', () async {
+    final t = FakeTransport()..publish([item(1)]);
+    final store = MemoryContentStore();
+    final r = ContentReader(t, store);
+    await r.sync(id);
+    expect(store.current('math/other'), isNull);
+    expect(r.readQuestions('math/other'), isEmpty);
+    expect(r.readQuestions(id), hasLength(1));
+  });
+
   test('学科适配器含未发布题时组装失败', () {
     final bad = item(1)..['status'] = 'draft';
     expect(
