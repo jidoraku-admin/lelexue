@@ -240,35 +240,6 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                       child: Text(item.title),
                     ),
                   ),
-                const SizedBox(height: 12),
-                for (final item in _unit2Level3Entries)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: ElevatedButton(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => QuizPage(
-                            title: item.title,
-                            questions: [
-                              for (final set in unit2Level3Sets)
-                                ...data.of(set),
-                            ]
-                                .where(
-                                  (q) =>
-                                      q.knowledgePointId ==
-                                      item.knowledgePointId,
-                                )
-                                .toList(),
-                            scoring: _scoring,
-                            safetyNotice: item.safetyNotice,
-                            guideOpening: unit2OpeningLine,
-                            guideCleared: unit2ClearedLine,
-                          ),
-                        ),
-                      ),
-                      child: Text(item.title),
-                    ),
-                  ),
               ],
             );
           },
@@ -293,29 +264,7 @@ class _Unit2Entry {
   final String safetyNotice;
 }
 
-/// 第二单元 3★ 迁移入口（每个知识点一页，题目为新语境，安全提示与 2★ 一致）。
-const List<_Unit2Entry> _unit2Level3Entries = [
-  _Unit2Entry(
-    title: 'U2 迁移 氧气的收集（3★）',
-    knowledgePointId: 'chemistry.g9.v1.u02.k001',
-    safetyNotice: '收集结束后，先移出导管再熄灭热源，防止水倒吸。',
-  ),
-  _Unit2Entry(
-    title: 'U2 迁移 过氧化氢制氧（3★）',
-    knowledgePointId: 'chemistry.g9.v1.u02.k002',
-    safetyNotice: '注意滴加速度，防止冲出。',
-  ),
-  _Unit2Entry(
-    title: 'U2 迁移 氧气的检验（3★）',
-    knowledgePointId: 'chemistry.g9.v1.u02.k003',
-    safetyNotice: '木条用后熄灭，不用明火。',
-  ),
-  _Unit2Entry(
-    title: 'U2 迁移 木炭、铁丝在氧气中燃烧（3★）',
-    knowledgePointId: 'chemistry.g9.v1.u02.k004',
-    safetyNotice: '铁丝燃烧时瓶底放少量水或细沙，不直视强光。',
-  ),
-];
+/// 第二单元 3★ 入口由单元清单（chemistry_units.json）生成，不在此处硬编码（C2-08）。
 
 const List<_Unit2Entry> _unit2Level2Entries = [
   _Unit2Entry(
