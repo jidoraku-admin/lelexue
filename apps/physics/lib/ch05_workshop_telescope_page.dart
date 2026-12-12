@@ -25,6 +25,7 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
   bool _predictSubmitted = false;
   int? _gap;
   int? _summary;
+  int _attempt = 0;
 
   TelescopeData get _d => widget.data;
 
@@ -44,6 +45,7 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
   int get _eyeFocal => _d.part(_engine.placements['eyepiece']!).focal!;
 
   void _onBuilt(BuildResult r) {
+    _attempt++;
     if (r.completed) setState(() => _built = true);
   }
 
@@ -153,6 +155,17 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
               ? '✓ 物镜先成一个缩小的实像，目镜再把它放大看。'
               : '再想想：像是物镜成的，目镜像放大镜一样放大它。',
         ),
+      if (_summary == _d.summaryAnswer) _starsText(),
     ];
+  }
+
+  Widget _starsText() {
+    final r = objectiveImage(_d, _objFocal);
+    final ok = _predict != null && predictionMatches(_predict!, r);
+    final stars = telescopeStars(attempt: _attempt, predictionOk: ok);
+    return Text(
+      '工坊完成！本关 $stars★（搭建第 $_attempt 次通过，预测${ok ? '正确' : '有偏差'}）。',
+      key: const Key('w5-stars'),
+    );
   }
 }
