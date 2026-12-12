@@ -210,6 +210,19 @@ void main() {
     }
   });
 
+  test('清单 #2：第一单元选择题均为 3 个选项，下落题 2 个选项，配对每轮 3 对', () {
+    for (final q in choiceItems()) {
+      expect((q['options'] as List).length, 3, reason: q['id'] as String);
+    }
+    for (final q in dropItems()) {
+      expect((q['options'] as List).length, 2, reason: q['id'] as String);
+    }
+    for (final q in matchItems()) {
+      expect(((q['answer'] as Map)['pairs'] as List).length, 3,
+          reason: q['id'] as String);
+    }
+  });
+
   test('知识点前缀须为 chemistry（V5）', () {
     final bad = Map<String, dynamic>.from(all.first)
       ..['knowledgePoints'] = ['physics.g8.v1.u01.k001'];
