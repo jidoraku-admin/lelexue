@@ -20,6 +20,16 @@ AnimationService echoServiceFor() {
   return s;
 }
 
+/// 第三章「雾凇工坊」动画故事的资源键（PH-306）。
+final frostAnimationKey = AnimationKey('physics.ch03.story_frost');
+
+/// 第三章故事服务：登记为一次性动画，无引擎时回退 widget。
+AnimationService frostServiceFor() {
+  final s = DefaultAnimationService();
+  s.register(frostAnimationKey, AnimationKind.oneShot);
+  return s;
+}
+
 /// 默认服务：登记为一次性动画，无引擎时回退 widget。
 AnimationService storyServiceFor() {
   final s = DefaultAnimationService();
