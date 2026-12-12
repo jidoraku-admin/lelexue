@@ -171,6 +171,17 @@ void main() {
     expect(tip!.contains('三分之一'), isTrue);
   });
 
+  test('清单 #2：第一单元配对题每轮仪器与用途均不重复，且不为空', () {
+    for (final q in matchItems()) {
+      final pairs = (q['answer'] as Map)['pairs'] as List;
+      expect(pairs, isNotEmpty, reason: q['id'] as String);
+      final lefts = [for (final p in pairs) p[0]];
+      final rights = [for (final p in pairs) p[1]];
+      expect(lefts.toSet().length, lefts.length, reason: q['id'] as String);
+      expect(rights.toSet().length, rights.length, reason: q['id'] as String);
+    }
+  });
+
   test('清单 #6：level 与 difficulty 一致，且在 1–3 范围内', () {
     for (final q in all) {
       final l = q['level'] as int;
