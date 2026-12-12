@@ -4,7 +4,7 @@
   "volume": 1,
   "source": "国家中小学智慧教育平台，人教版语文三年级上册电子教材（同 docs/data/chinese-g3a-char-lists.json 的来源页面）。2026-11-24 由语文对话从页面读取，只记字符与拼音，不记课文正文（0003）。",
   "status": "partial",
-  "pending": "第 2、4、5、8 单元已并入（CH-21、CH-34、CH-35、CH-28）；第 6–7 单元采集结果保存在分支 chinese-units-2-3-chars，待各行单独审核",
+  "pending": "第 2、4、5、6、8 单元已并入（CH-21、CH-34、CH-35、CH-36、CH-28）；第 7 单元采集结果保存在分支 chinese-units-2-3-chars，待各行单独审核",
   "units": [
     {
       "unit": 1,
@@ -423,6 +423,134 @@
           ],
           "status": "verified-source-p63",
           "note": "对照 p63；钓字已按 p62 正文「钓鱼」对照"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "lessons": [
+        {
+          "lesson": 16,
+          "title": "富饶的西沙群岛",
+          "page": 72,
+          "headerChars": [
+            "饶",
+            "优",
+            "崖",
+            "参",
+            "懒",
+            "划",
+            "威",
+            "武",
+            "插",
+            "栖",
+            "厚",
+            "粪",
+            "辈"
+          ],
+          "writeGrid": [
+            "景",
+            "优",
+            "淡",
+            "浅",
+            "底",
+            "岩",
+            "鹿",
+            "划",
+            "布",
+            "茂",
+            "密",
+            "厚",
+            "料"
+          ],
+          "status": "verified-source-p72",
+          "note": "对照 docs/source-texts/chinese-g3a-u06-p72.md"
+        },
+        {
+          "lesson": 17,
+          "title": "海滨小城",
+          "page": 74,
+          "headerChars": [
+            "滨",
+            "胳",
+            "臂",
+            "滩",
+            "睬",
+            "载",
+            "逢"
+          ],
+          "writeGrid": [
+            "滨",
+            "棕",
+            "帆",
+            "灰",
+            "跟",
+            "渔",
+            "壳",
+            "眯",
+            "院",
+            "透",
+            "除",
+            "踩"
+          ],
+          "status": "verified-source-p74",
+          "note": "对照 docs/source-texts/chinese-g3a-u06-p74.md"
+        },
+        {
+          "lesson": 18,
+          "title": "美丽的小兴安岭",
+          "page": 77,
+          "headerChars": [
+            "兴",
+            "融",
+            "侧",
+            "欣",
+            "封",
+            "浸",
+            "乳",
+            "梢",
+            "宿",
+            "含",
+            "药",
+            "眠"
+          ],
+          "writeGrid": [
+            "抽",
+            "封",
+            "严",
+            "挡",
+            "坛",
+            "显",
+            "苍",
+            "药",
+            "材",
+            "软",
+            "刮",
+            "捉"
+          ],
+          "status": "verified-source-p77",
+          "note": "对照 docs/source-texts/chinese-g3a-u06-p77.md"
+        },
+        {
+          "lesson": 19,
+          "title": "香港，璀璨的明珠",
+          "page": 79,
+          "headerChars": [
+            "贸",
+            "愧",
+            "仅",
+            "议",
+            "政",
+            "府",
+            "赠",
+            "幻",
+            "焰",
+            "澳",
+            "扮",
+            "角"
+          ],
+          "status": "verified-source-p79",
+          "note": "对照 docs/source-texts/chinese-g3a-u06-p79.md；田字格本页未见（插图占位），第 2 字「愧」字形入库前按识字表复核，本行不出题"
         }
       ]
     },
