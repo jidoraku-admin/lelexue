@@ -18,4 +18,19 @@ void main() {
     expect(s.contains('frost-bg.svg'), isTrue);
     expect(s.contains('PH-U3-A-009'), isTrue);
   });
+
+  test('四段分镜静态插图：尺寸、无文字、无动画、有来源记录', () {
+    final src = File('assets/art/SOURCES.md').readAsStringSync();
+    for (final n in ['seg1-thermometer', 'seg2-melting', 'seg3-boiling', 'seg4-hoarfrost']) {
+      final f = File('assets/art/story/ch3/$n.svg');
+      expect(f.existsSync(), isTrue, reason: n);
+      expect(f.lengthSync() < 150 * 1024, isTrue);
+      final s = f.readAsStringSync();
+      expect(s.contains('viewBox="0 0 1280 720"'), isTrue);
+      for (final bad in ['<text', '<animate', '<script', 'href=', '<image']) {
+        expect(s.contains(bad), isFalse, reason: '$n $bad');
+      }
+      expect(src.contains('$n.svg'), isTrue, reason: n);
+    }
+  });
 }

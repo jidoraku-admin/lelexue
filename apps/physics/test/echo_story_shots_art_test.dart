@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  const files = ['e1-s1-string.svg', 'e1-s2-bell-jar.svg', 'e1-s3-media.svg'];
+  const files = ['e1-s1-string.svg', 'e1-s2-vacuum-bell.svg', 'e1-s3-media.svg'];
   for (final f in files) {
     test('$f 合规', () {
       final file = File('assets/art/story/ch2/$f');

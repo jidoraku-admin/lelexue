@@ -8,6 +8,16 @@
 | --- | --- | --- |
 | story/ch2/valley-bg.svg | PH-U2-A-009 | 回声山谷场景底图：谷口、两侧山壁、玻璃罩台；暖色低饱和，静态无动效，图内无字 |
 
+## 第 2 章第 1 段分镜静态插图（PH-206，#2859）
+
+通用字段同上（工具 = Claude Sonnet 5.5 手写 SVG；生成日期 = 2026-12-12；`authored_by` = `ai`；人工修改 = 否）。对应需求 PH-U2-A-001（段 1 动画）的分镜静帧，静态、图内无字、无闪烁。
+
+| 文件 | 需求 id | 提示词摘要 |
+| --- | --- | --- |
+| story/ch2/e1-s1-string.svg | PH-U2-A-001（E1-S1） | 琴弦振动：弦的两个振动极限位置与声波弧线 |
+| story/ch2/e1-s2-vacuum-bell.svg | PH-U2-A-001（E1-S2） | 玻璃罩内的铃、抽气口与管道，铃周围声波变淡 |
+| story/ch2/e1-s3-media.svg | PH-U2-A-001（E1-S3） | 空气、水、固体三种介质中的同心圆传声 |
+
 # 物理第 3 章美术来源记录（PH-306，物理-65，#5）
 
 依据：docs/product/physics-ch3-asset-requests.md；决定 0026、0048。通用字段同第 2 章（工具 = Claude Sonnet 5.5 手写 SVG；生成日期 = 2026-12-12；`authored_by` = `ai`；人工修改 = 否）。
@@ -15,13 +25,7 @@
 | 文件 | 需求 id | 提示词摘要 |
 | --- | --- | --- |
 | story/ch3/frost-bg.svg | PH-U3-A-009 | 雾凇工坊场景底图：小屋、模拟炉、挂白霜的枝头；低饱和，静态无动效，图内无字 |
-
-# 第 2 章段 1 分镜插画（PH-206，物理-32，#2859）
-
-通用字段同第 2 章（工具 = Claude Sonnet 5.5 手写 SVG；生成日期 = 2026-12-13；`authored_by` = `ai`；人工修改 = 否）。静态无动效，图内无字，灯灯另行叠加。
-
-| 文件 | 需求 id | 提示词摘要 |
-| --- | --- | --- |
-| story/ch2/e1-s1-string.svg | PH-U2-A-001（E1-S1） | 琴弦振动，示意弦的上下振动与声波线 |
-| story/ch2/e1-s2-bell-jar.svg | PH-U2-A-001（E1-S2） | 玻璃罩内的铃，抽气管通向抽气泵 |
-| story/ch2/e1-s3-media.svg | PH-U2-A-001（E1-S3） | 同心圆声波，下方空气、水、固体三块介质 |
+| story/ch3/seg1-thermometer.svg | PH-U3-A-001 静态插图 | 段1温度计与冰水、热水两杯；静态，图内无字 |
+| story/ch3/seg2-melting.svg | PH-U3-A-003 静态插图 | 段2海波与石蜡两杯及温度计；静态，图内无字 |
+| story/ch3/seg3-boiling.svg | PH-U3-A-005 静态插图 | 段3烧杯沸腾冒泡与水蒸气；静态，图内无字，无真实烹饪操作 |
+| story/ch3/seg4-hoarfrost.svg | PH-U3-A-007 静态插图 | 段4挂霜枝头与冰晶；静态，图内无字 |
