@@ -104,6 +104,16 @@ void main() {
     }
   });
 
+  test('第 3 节 #3：听选题音频键对应的文件在 assets/audio 内真实存在', () {
+    final idx = jsonDecode(File(audioIndex).readAsStringSync()) as Map;
+    final base = File(audioIndex).parent.path;
+    for (final q in all.where((q) => q['itemType'] == 'listen_choose')) {
+      final a = (q['stem'] as Map)['audio'];
+      final f = File('$base/${idx[a]}');
+      expect(f.existsSync(), isTrue, reason: '${q['id']}: $a -> ${idx[a]}');
+    }
+  });
+
   test('第 3 节 #5：sequence 答案引用的选项 id 存在且不重复', () {
     for (final q in byKind(all, 'sequence')) {
       final ids = (q['options'] as List).map((o) => (o as Map)['id']).toSet();
