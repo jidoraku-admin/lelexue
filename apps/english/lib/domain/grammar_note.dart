@@ -132,6 +132,32 @@ final List<GrammarNote> unit5GrammarNotes = [
   ),
 ];
 
+/// Unit 6 涉及的语法点（句型取自 assets/data/unit6.json 的 sentences）。
+final List<GrammarNote> unit6GrammarNotes = [
+  GrammarNote(
+    id: 'g-have-some',
+    point: 'Have some ___. 请对方吃/喝',
+    explanation: '请别人吃或喝什么，用 Have some ___.；收到后说 Thank you.',
+    patterns: ['Have some ___.', 'Thank you.'],
+  ),
+  GrammarNote(
+    id: 'g-what-do-you-want',
+    point: 'What do you want for dinner? 问想要什么',
+    explanation: '问晚饭想吃什么，用 What do you want for dinner?；回答用 I want ___.，也可用 I like ___. 说喜欢。',
+    patterns: ['What do you want for dinner?', 'I want ___.', 'I like ___.'],
+  ),
+  GrammarNote(
+    id: 'g-you-need',
+    point: 'You need ___. / What about ___? 建议与询问',
+    explanation: "建议对方需要什么用 You need ___.；换个话题或提议用 What about ___?；不喜欢要礼貌说 Thank you. But I don't like ___.",
+    patterns: [
+      'You need ___.',
+      'What about ___?',
+      "Thank you. But I don't like ___.",
+    ],
+  ),
+];
+
 /// 句型 → 语法小讲解；答错该句型时取用。无映射返回空列表。
 List<GrammarNote> grammarNotesForPattern(
   String pattern,
