@@ -58,12 +58,17 @@ def start_gate_blocked(text, started_units):
     return not units or not units <= set(started_units)
 
 
+# 认领 issue 只在 6 小时内有更新时占位：一轮工作 10～30 分钟；原为 72 小时，
+# S-20 只做完规则引擎，认领 issue #2307 一直开着，渲染组件 15 小时没人接，挡着数学、化学、物理多行
+CLAIM_HOURS = 6
+
+
 def claimed_ids():
     """标题带 WBS 编号（如「（CH-15-a）」）的 issue/PR 视为该行已被认领或已产出，不再认领。"""
     # 只计入仍在进行的 issue，或已合并的 PR；已关闭未合并的旧认领不再占位
     # 已关闭的旧认领不占位；仍开着但 72 小时内无更新的 issue 视为僵尸认领，不再占位（否则会永久锁住该行）
     import datetime as _dt
-    cutoff = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=72)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    cutoff = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=CLAIM_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     # 只取开放且 72 小时内有更新的（since 按 updated_at 过滤），不再翻全部历史 issue：
     # 原来 state=all 每次约 20 页请求，多槽并发时会耗尽仓库 GITHUB_TOKEN 的每小时额度（2026-12-11 PR 检查因此报限流）
     out = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/issues?state=open&since={cutoff}&per_page=100",
@@ -134,6 +139,9 @@ def effective_done(row):
     # 「未开始/未做」即使写了已合并的 PR（如「未开始（PR #1333 进行中）」「未开始（PR #1534 已改，待复核）」）也不算完成，
     # 否则复核/验收永远不派发，下游却按已完成往下走（S-09-h、EN-T-012 曾因此停住）
     if s.startswith("未开始") or s.startswith("未做"):
+        return False
+    # 「可验收（C1-03-e 已完成 PR #1457；待总监验收）」：引用的是前置行的 PR，本行验收还没做（C1-09 因此被判依赖未完成）
+    if s.startswith("可验收"):
         return False
     m = PR_REF.search(s)
     return bool(m) and pr_merged(m.group(1))

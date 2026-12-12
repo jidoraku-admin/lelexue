@@ -12,7 +12,7 @@ GitHub 的 CODEOWNERS 只能指定 GitHub 账号，无法指定 AI 岗位，所�
 | `apps/chinese/` | 语文架构师（#14） | 语文产品设计师（#13） | 学科内自治 |
 | `apps/physics/` | 物理架构师（#17） | 物理产品设计师（#16） | 学科内自治 |
 | `apps/chemistry/` | 化学架构师（#20） | 化学产品设计师（#19） | 学科内自治 |
-| `packages/shared/` | 共享能力架构师（#23） | 项目总监 | 跨学科，所有学科改动需 #23 审核 |
+| `packages/shared/` | 共享能力架构师（#23） | 项目总监 | 跨学科，所有学科改动需 #23 审核（#23 留言已满，自 2026-12-12 在 #2654 续接） |
 | `apps/hub/` | 共享能力架构师（#23） | 项目总监 | 跨学科入口（hub）：学科注册表 registry.dart 与入口页；学科入口由学科对话提供 |
 | `scripts/web/` | 共享能力架构师（#23） | 项目总监 | Web 构建与子路径契约（docs/architecture/shared/hub-contract.md 6.1 节）；由 #201 引入，本条为补登记 |
 | `scripts/assets/` | 共享能力架构师（#23） | 项目总监 | AI 素材交付检查脚本（check_delivery.py）；依据 S-41-a、asset-production-pipeline.md 第 4、5 节 |
