@@ -22,6 +22,7 @@ import 'ch05_workshop_telescope.dart';
 import 'ch05_workshop_telescope_page.dart';
 import 'ch02_workshop_soundproof_page.dart';
 import 'story/echo_story.dart';
+import 'story/gem_story.dart';
 import 'choice_level_page.dart';
 import 'core/slice_progress.dart';
 import 'data/ch01_questions.dart';
@@ -110,6 +111,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               story: switch (level.id) {
                 'ch02-sound-concept' => echoStory[0],
                 'ch02-sound-application' => echoStory[2],
+                'ch06-balance-reading' => gemStory[0],
+                'ch06-mass-density' => gemStory[1],
+                'ch06-density-calculation' => gemStory[2],
                 _ => null,
               },
             )));
