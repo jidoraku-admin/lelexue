@@ -47,6 +47,21 @@ const Map<String, IconData> _byWord = {
   'egg': Icons.egg,
   'fish': Icons.set_meal,
   'dinner': Icons.dinner_dining,
+  'sharpener': Icons.content_cut,
+  'hair': Icons.face_3,
+  'nose': Icons.face_retouching_natural,
+  'mouth': Icons.sentiment_very_satisfied,
+  'juice': Icons.local_bar,
+  'cola': Icons.sports_bar,
+  'banana': Icons.lunch_dining,
+  'orange': Icons.circle,
+  'grape': Icons.bubble_chart,
+  'lemon': Icons.light_mode,
+  'candy': Icons.cookie,
+  'noodle': Icons.ramen_dining,
+  'chicken': Icons.egg_alt,
+  'tomato': Icons.local_pizza,
+  'potato': Icons.eco,
 };
 
 const List<IconData> _fallback = [
