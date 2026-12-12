@@ -1,0 +1,83 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../content/experiment_models.dart';
+
+/// 现象预测页（设计稿 §2.1）：安全提示读完才进入 → 选预测 → 看结果与解释。
+/// 答错不扣分；结果以文字呈现（颜色之外附文字），无闪烁动效，动画键留给 CX-02。
+class PredictionPage extends StatefulWidget {
+  const PredictionPage({super.key, required this.experiment, this.onAnswered});
+
+  final PredictionExperiment experiment;
+
+  /// 作答后回调（是否答对），由调用方记入掌握事件。
+  final void Function(bool correct)? onAnswered;
+
+  @override
+  State<PredictionPage> createState() => _PredictionPageState();
+}
+
+class _PredictionPageState extends State<PredictionPage> {
+  late bool _safetyRead = !widget.experiment.needsSafetyGate;
+  int? _selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = widget.experiment;
+    return Scaffold(
+      appBar: AppBar(title: Text('现象预测 ${e.id}')),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: !_safetyRead
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text('安全提示：${e.safety}', key: const Key('safety-gate')),
+                  const Spacer(),
+                  ElevatedButton(
+                    onPressed: () => setState(() => _safetyRead = true),
+                    child: const Text('我读完了'),
+                  ),
+                ],
+              )
+            : _body(e),
+      ),
+    );
+  }
+
+  Widget _body(PredictionExperiment e) {
+    final answered = _selected != null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (e.needsSafetyGate) Text('安全提示：${e.safety}'),
+        const SizedBox(height: 12),
+        Text(e.setup, style: const TextStyle(fontSize: 18)),
+        const SizedBox(height: 16),
+        for (var i = 0; i < e.options.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: OutlinedButton(
+              onPressed: answered
+                  ? null
+                  : () {
+                      setState(() => _selected = i);
+                      widget.onAnswered?.call(e.isCorrect(i));
+                    },
+              child: Text(e.options[i]),
+            ),
+          ),
+        if (answered) ...[
+          Text(
+            e.isCorrect(_selected!)
+                ? '预测正确。'
+                : '再想想。结果是：${e.options[e.answerIndex]}',
+            key: const Key('prediction-result'),
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 4),
+          Text(e.explain),
+        ],
+      ],
+    );
+  }
+}
