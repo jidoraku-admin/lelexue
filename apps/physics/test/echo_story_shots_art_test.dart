@@ -10,6 +10,9 @@ void main() {
     'e2-s1-strings.svg',
     'e2-s2-tension.svg',
     'e2-s3-summary.svg',
+    'e3-s1-reflect.svg',
+    'e3-s2-overlap.svg',
+    'e3-s3-sonar.svg',
   ];
   for (final f in files) {
     test('$f 合规', () {
