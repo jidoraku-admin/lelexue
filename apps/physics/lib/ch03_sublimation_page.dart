@@ -42,7 +42,7 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
       ..start(
         q.toConfig(
           onAnswer: (a) {
-            if (a.correct) _results.add(true);
+            _results.add(a.correct);
           },
         ),
       );
