@@ -1,0 +1,44 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/data/question_bank.dart';
+import 'package:lelexue_physics/review/review_page.dart';
+import 'package:lelexue_physics/review/review_schedule_book.dart';
+import 'package:lelexue_physics/review/review_session.dart';
+import 'package:material_ui/material_ui.dart';
+
+// PH-605：第六章复习关数据、选题、与调度簿联调、界面标题。
+QuestionBank _bank() =>
+    const QuestionBankLoader().parse(File(ch06ReviewAsset).readAsStringSync());
+
+void main() {
+  test('数据：6 个知识点各 3 题（2 正式 + 1 备选），均为选择题且有解释', () {
+    final bank = _bank();
+    for (final kp in ch06KnowledgePointNames.keys) {
+      expect(bank.items.where((i) => i.knowledgePoint == kp).length, 3, reason: kp);
+    }
+    for (final it in bank.items) {
+      expect(it.answerKind, 'choice');
+      expect(it.explanation, isNotEmpty);
+      expect(it.options.toSet().length, it.options.length);
+    }
+  });
+
+  test('间隔复习联调：到期知识点生成复习卡，3 点 × 2 题', () {
+    final book = PhysicsReviewBook();
+    for (final kp in ch06KnowledgePointNames.keys.take(4)) {
+      book.registerMastered(kp, DateTime(2026, 12, 10));
+    }
+    final s = ReviewSelector.ch06(_bank()).build(book.planToday(DateTime(2026, 12, 11)));
+    expect(s.cards.length, 3);
+    expect(s.cards.every((c) => c.items.length == 2), isTrue);
+    expect(s.cards.first.title, isNot(startsWith('physics.')));
+  });
+
+  testWidgets('界面：可注入标题', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+        home: ReviewPage(
+            title: '第六章 复习', session: const ReviewSession([]), onFinished: (_) {})));
+    expect(find.text('第六章 复习'), findsOneWidget);
+  });
+}
