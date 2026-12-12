@@ -137,6 +137,60 @@
         "name": "问最好的朋友长什么样",
         "pattern": "Who is your best friend? What does he or she look like?"
       }
+    ],
+    "Unit 5": [
+      {
+        "id": "english.g3.v1.u05.k001",
+        "name": "问买什么饮料",
+        "pattern": "Let's buy some ___."
+      },
+      {
+        "id": "english.g3.v1.u05.k002",
+        "name": "同意与补充",
+        "pattern": "OK. / Let's buy some ___ too."
+      },
+      {
+        "id": "english.g3.v1.u05.k003",
+        "name": "问喜欢哪种水果",
+        "pattern": "Do you like ___?"
+      },
+      {
+        "id": "english.g3.v1.u05.k004",
+        "name": "说喜欢",
+        "pattern": "Yes, I do."
+      },
+      {
+        "id": "english.g3.v1.u05.k005",
+        "name": "说不喜欢",
+        "pattern": "No, I don't."
+      }
+    ],
+    "Unit 6": [
+      {
+        "id": "english.g3.v1.u06.k001",
+        "name": "劝人吃东西与道谢",
+        "pattern": "Have some ___. / Thank you."
+      },
+      {
+        "id": "english.g3.v1.u06.k002",
+        "name": "说喜欢吃什么",
+        "pattern": "I like ___."
+      },
+      {
+        "id": "english.g3.v1.u06.k003",
+        "name": "问晚饭想吃什么",
+        "pattern": "What do you want for dinner? / I want ___."
+      },
+      {
+        "id": "english.g3.v1.u06.k004",
+        "name": "提醒与建议",
+        "pattern": "You need ___. / What about ___?"
+      },
+      {
+        "id": "english.g3.v1.u06.k005",
+        "name": "礼貌说不喜欢",
+        "pattern": "Thank you. But I don't like ___."
+      }
     ]
   }
 }

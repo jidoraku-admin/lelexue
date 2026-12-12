@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build（game-kit §10.5）",
+    "subject": "math",
+    "unit": "第 1 单元 观察物体（人教版三年级上册）",
+    "note": "MA-13 第二批方块搭建 B3 找出被挡住的方块 6 题；摆法固定，学生标块位；原创（0003）；行 0 在后、行 2 在前；status=draft"
+  },
+  "items": [
+    {"id": "math.g3.v1.u01.b013", "itemType": "math.build", "variant": "B3", "knowledgePoint": "math.g3.v1.u01.k005", "prompt": "视视从正面看这堆积木：中间一列前面有 2 块，后面还有 1 块。请你标出从正面看不到的那块。", "hint": "后面的块要和前面的比一比高矮。", "heights": [[0,1,0],[0,0,0],[0,2,0]]},
+    {"id": "math.g3.v1.u01.b014", "itemType": "math.build", "variant": "B3", "knowledgePoint": "math.g3.v1.u01.k005", "prompt": "左边一列前面 1 块、后面 2 块。从正面看，哪一块被挡住了？", "hint": "前面只有 1 块，后面的第几层比它高？", "heights": [[2,0,0],[0,0,0],[1,0,0]]},
+    {"id": "math.g3.v1.u01.b015", "itemType": "math.build", "variant": "B3", "knowledgePoint": "math.g3.v1.u01.k005", "prompt": "左右两列都是前面 2 块、后面 1 块。把从正面看不到的块都标出来。", "hint": "两列要分别看。", "heights": [[1,0,1],[0,0,0],[2,0,2]]},
+    {"id": "math.g3.v1.u01.b016", "itemType": "math.build", "variant": "B3", "knowledgePoint": "math.g3.v1.u01.k005", "prompt": "一列从前往后是 1、2、3 块，像台阶。从正面看，哪些块看不到？", "hint": "台阶后面的块，有的比前面高，就露出来了。", "heights": [[3,0,0],[2,0,0],[1,0,0]]},
+    {"id": "math.g3.v1.u01.b017", "itemType": "math.build", "variant": "B3", "knowledgePoint": "math.g3.v1.u01.k005", "prompt": "中间一列前后各有 2 块，中间一行的左边还有 1 块。找出所有被挡住的块。", "hint": "先看每一列，再比一比前后。", "heights": [[0,2,0],[1,0,0],[0,2,0]]},
+    {"id": "math.g3.v1.u01.b018", "itemType": "math.build", "variant": "B3", "knowledgePoint": "math.g3.v1.u01.k005", "prompt": "三列都是后面 2 块、中间 1 块、前面没有。从正面看，哪些块被挡住？", "hint": "前面没有块的地方，后面的块能看到。", "heights": [[2,2,2],[1,1,1],[0,0,0]]}
+  ]
+}

@@ -1,0 +1,398 @@
+{
+ "unit": "u06",
+ "itemType": "listen_choose",
+ "audioNote": "stem.audio 为句子原文；Unit 6 示范音尚未入 assets/audio/audio_index.json，音频生成与核实归 WBS 9.6（英语-47）",
+ "validation": "not_checked: Unit 6 原文仅内部核验，保持 not_checked",
+ "questions": [
+  {
+   "id": "english.g3.v1.u06.lc001",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Have some chicken.",
+    "text": "听一听，妈妈请你吃什么？"
+   },
+   "options": [
+    {
+     "text": "面包"
+    },
+    {
+     "text": "鸡肉"
+    },
+    {
+     "text": "汤"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Have some chicken. 是“请吃一些鸡肉吧。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.lc002",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Have some rice. Thank you.",
+    "text": "听一听，下面哪一样没有听到？"
+   },
+   "options": [
+    {
+     "text": "米饭"
+    },
+    {
+     "text": "谢谢"
+    },
+    {
+     "text": "鱼肉"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "听到了 rice（米饭）和 Thank you（谢谢），没有 fish（鱼肉）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.lc003",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "I like cake.",
+    "text": "听一听，他喜欢吃什么？"
+   },
+   "options": [
+    {
+     "text": "蛋糕"
+    },
+    {
+     "text": "面包"
+    },
+    {
+     "text": "汤"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I like cake. 是“我喜欢蛋糕。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.lc004",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "I like noodles and eggs.",
+    "text": "听一听，下面哪一样没有听到？"
+   },
+   "options": [
+    {
+     "text": "面条"
+    },
+    {
+     "text": "米饭"
+    },
+    {
+     "text": "鸡蛋"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "听到了 noodles（面条）和 eggs（鸡蛋），没有 rice（米饭）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.lc005",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "What do you want for dinner?",
+    "text": "听一听，这句话在问什么？"
+   },
+   "options": [
+    {
+     "text": "你想吃什么晚饭？"
+    },
+    {
+     "text": "你饿了吗？"
+    },
+    {
+     "text": "你喜欢什么？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "What do you want for dinner? 是“你晚饭想吃什么？”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.lc006",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "I want fish and rice for dinner.",
+    "text": "听一听，晚饭想吃什么？"
+   },
+   "options": [
+    {
+     "text": "鸡肉和面条"
+    },
+    {
+     "text": "鱼和米饭"
+    },
+    {
+     "text": "鱼和面包"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "I want fish and rice for dinner. 是“我晚饭想吃鱼和米饭。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.lc007",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "You need vegetables.",
+    "text": "听一听，他需要什么？"
+   },
+   "options": [
+    {
+     "text": "蔬菜"
+    },
+    {
+     "text": "蛋糕"
+    },
+    {
+     "text": "汤"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "You need vegetables. 是“你需要吃蔬菜。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.lc008",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "What about tomatoes with eggs?",
+    "text": "听一听，建议吃什么？"
+   },
+   "options": [
+    {
+     "text": "土豆"
+    },
+    {
+     "text": "鱼肉"
+    },
+    {
+     "text": "西红柿炒鸡蛋"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "What about tomatoes with eggs? 是“西红柿炒鸡蛋怎么样？”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.lc009",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Thank you. But I don't like fish.",
+    "text": "听一听，他不喜欢什么？"
+   },
+   "options": [
+    {
+     "text": "鸡肉"
+    },
+    {
+     "text": "鸡蛋"
+    },
+    {
+     "text": "鱼肉"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "But I don't like fish. 是“但是我不喜欢鱼。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.lc010",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Thank you. But I don't like potatoes.",
+    "text": "听一听，他不喜欢什么？"
+   },
+   "options": [
+    {
+     "text": "马铃薯"
+    },
+    {
+     "text": "番茄"
+    },
+    {
+     "text": "米饭"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "But I don't like potatoes. 是“但是我不喜欢土豆。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  }
+ ]
+}

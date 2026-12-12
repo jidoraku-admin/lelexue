@@ -81,6 +81,8 @@ void main() {
     2: unit2GrammarNotes,
     3: unit3GrammarNotes,
     4: unit4GrammarNotes,
+    5: unit5GrammarNotes,
+    6: unit6GrammarNotes,
   }.entries) {
     test('Unit ${e.key} 语法讲解映射的句型都是本单元句型且出现在关卡中（EN-T-017）', () {
       final raw = File('assets/data/unit${e.key}.json').readAsStringSync();
@@ -114,7 +116,7 @@ void main() {
     ]);
   });
 
-  for (final n in [1, 2, 3, 4]) {
+  for (final n in [1, 2, 3, 4, 5, 6]) {
     test('Unit $n 每个句型都有听选题朗读（听力映射）', () {
       final json = jsonDecode(
         File('assets/data/unit$n.json').readAsStringSync(),
@@ -154,6 +156,35 @@ void main() {
     expect(audit.wordsWithoutModelAudio(words, audioKeys), [
       'face', 'hair', 'eye', 'ear', 'nose', 'mouth', 'long', 'short', 'big', //
       'small', 'tall', "let's", 'OK', 'his', 'he', 'or', 'her', 'are',
+    ]);
+  });
+
+  test('Unit 5 单词跟读示范音缺口清单（待 WBS 9.6 录制，补齐后改为 isEmpty）', () {
+    final json =
+        jsonDecode(File('assets/data/unit5.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final words = [
+      for (final w in json['words'] as List) (w as Map)['en'] as String,
+    ];
+    expect(audit.wordsWithoutModelAudio(words, audioKeys), [
+      'milk', 'water', 'tea', 'juice', 'cola', 'apple', 'banana', 'orange', //
+      'grape', 'lemon', 'drink', 'fruit', 'buy', 'some', 'too', 'tomorrow',
+      'like', 'yes', 'no', 'want', 'make', 'say', 'ice cream', 'candy',
+      'they', 'bad',
+    ]);
+  });
+
+  test('Unit 6 单词跟读示范音缺口清单（待 WBS 9.6 录制，补齐后改为 isEmpty）', () {
+    final json =
+        jsonDecode(File('assets/data/unit6.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final words = [
+      for (final w in json['words'] as List) (w as Map)['en'] as String,
+    ];
+    expect(audit.wordsWithoutModelAudio(words, audioKeys), [
+      'cake', 'bread', 'rice', 'noodle', 'soup', 'egg', 'chicken', 'fish', //
+      'tomato', 'potato', 'food', 'but', 'hungry', 'dinner', 'need',
+      'vegetable', 'tomatoes with eggs', 'What about ...?',
     ]);
   });
 
