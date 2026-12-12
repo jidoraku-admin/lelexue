@@ -33,4 +33,17 @@ void main() {
       expect(src.contains('$n.svg'), isTrue, reason: n);
     }
   });
+  test('段1 关键帧静态、无文字、有来源记录', () {
+    final src = File('assets/art/SOURCES.md').readAsStringSync();
+    for (final n in ['f1-s1', 'f1-s2', 'f1-s3']) {
+      final f = File('assets/art/story/ch3/$n.svg');
+      expect(f.existsSync(), isTrue, reason: n);
+      final s = f.readAsStringSync();
+      expect(s.contains('viewBox="0 0 1280 720"'), isTrue);
+      for (final bad in ['<text', '<animate', '<script', 'href=', '<image']) {
+        expect(s.contains(bad), isFalse, reason: '$n $bad');
+      }
+      expect(src.contains('$n.svg'), isTrue, reason: n);
+    }
+  });
 }
