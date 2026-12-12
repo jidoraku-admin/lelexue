@@ -35,6 +35,7 @@ LoginTransport httpLoginTransport({
 
 LoginResponse _parse(http.Response res) {
   String? userId, kind, error, sessionToken, expiresAt;
+  var mustChange = false;
   try {
     final body = jsonDecode(utf8.decode(res.bodyBytes));
     if (body is Map) {
@@ -44,6 +45,7 @@ LoginResponse _parse(http.Response res) {
       error = str('error');
       sessionToken = str('sessionToken');
       expiresAt = str('expiresAt');
+      mustChange = body['mustChangePassword'] == true;
     }
   } catch (_) {
     // 响应体不是 JSON：只按状态码处理。
@@ -55,6 +57,7 @@ LoginResponse _parse(http.Response res) {
     error: error,
     sessionToken: sessionToken,
     expiresAt: expiresAt,
+    mustChangePassword: mustChange,
   );
 }
 
