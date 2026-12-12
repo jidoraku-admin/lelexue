@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'data/choice_level.dart';
 import 'lamp/lamp_guide.dart';
 import 'story/race_story.dart';
+import 'story/rest_reminder_banner.dart';
 import 'story/story_chain.dart';
 
 class ChoiceLevelPage extends StatefulWidget {
@@ -91,7 +92,16 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
-        child: _finished ? _buildSummary() : _buildQuestion(context),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // 休息提示（0043 第 5 条）：随故事挂接的第二章关卡显示，可关闭。
+            if (story != null) const RestReminderBanner(),
+            Expanded(
+              child: _finished ? _buildSummary() : _buildQuestion(context),
+            ),
+          ],
+        ),
       ),
     );
   }

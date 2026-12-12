@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/choice_level_page.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:lelexue_physics/story/echo_story.dart';
+import 'package:lelexue_physics/story/rest_reminder_banner.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -34,5 +35,17 @@ void main() {
     );
     await tester.pumpWidget(MaterialApp(home: ChoiceLevelPage(level: level)));
     expect(find.byKey(const Key('echo-story-open')), findsNothing);
+  });
+
+  testWidgets('挂接故事的关卡约 20 分钟后出现休息提示', (tester) async {
+    final level = ChoiceLevelLoader().parseLevel(
+      File('assets/data/ch02-sound-concept.json').readAsStringSync(),
+    );
+    await tester.pumpWidget(MaterialApp(
+      home: ChoiceLevelPage(level: level, story: echoStory[0]),
+    ));
+    expect(find.byType(RestReminderBanner), findsOneWidget);
+    await tester.pump(const Duration(minutes: 21));
+    expect(find.textContaining('休息'), findsWidgets);
   });
 }
