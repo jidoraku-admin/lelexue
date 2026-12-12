@@ -16,6 +16,8 @@ import 'data/ch02_boss_questions.dart';
 import 'data/ch04_boss_questions.dart';
 import 'data/ch05_boss_questions.dart';
 import 'ch02_pitch_observation_page.dart';
+import 'ch05_workshop_telescope.dart';
+import 'ch05_workshop_telescope_page.dart';
 import 'story/echo_story.dart';
 import 'choice_level_page.dart';
 import 'core/slice_progress.dart';
@@ -286,8 +288,42 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             ),
             child: const Text('第五章 章 Boss：透镜综合挑战'),
           ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const _TelescopeLoader()),
+            ),
+            child: const Text('第五章 工坊：制作望远镜'),
+          ),
         ],
       ),
+    );
+  }
+}
+
+/// 读取望远镜工坊数据后进入页面；读取中显示进度，失败时提示。
+class _TelescopeLoader extends StatelessWidget {
+  const _TelescopeLoader();
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<TelescopeData>(
+      future: DefaultAssetBundle.of(context)
+          .loadString('assets/data/ch05-workshop-telescope.json')
+          .then(parseTelescopeData),
+      builder: (context, snapshot) {
+        if (snapshot.hasData) {
+          return Ch05WorkshopTelescopePage(data: snapshot.data!);
+        }
+        return Scaffold(
+          appBar: AppBar(),
+          body: Center(
+            child: snapshot.hasError
+                ? const Text('题目数据读取失败，请稍后再试。')
+                : const CircularProgressIndicator(),
+          ),
+        );
+      },
     );
   }
 }
