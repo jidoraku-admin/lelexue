@@ -4,6 +4,7 @@ import 'package:flutter/services.dart' show AssetBundle;
 import 'package:shared/game_kit/game_kit.dart';
 
 /// F-02 实验步骤排序题的数据加载与适配（0024 数据化；设计 chemistry-f02-sort-design.md）。
+const String moreSortAssetPath = 'assets/data/chemistry_more_sort.json';
 const String unit2SortAssetPath = 'assets/data/chemistry_unit2_sort.json';
 
 /// 一道排序题（已校验）。
@@ -129,3 +130,7 @@ List<SortQuestion> parseSortQuestions(String raw) {
 
 Future<List<SortQuestion>> loadUnit2Sorts(AssetBundle bundle) async =>
     parseSortQuestions(await bundle.loadString(unit2SortAssetPath));
+
+/// 其余单元（S1-1、S2-2、S4-1、S4-3、S6-1、S7-1）排序题。
+Future<List<SortQuestion>> loadMoreSorts(AssetBundle bundle) async =>
+    parseSortQuestions(await bundle.loadString(moreSortAssetPath));

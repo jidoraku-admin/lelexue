@@ -22,6 +22,21 @@ void _arrange(SortEngine e, List<String> target) {
 }
 
 void main() {
+  test('其余单元排序题数据通过校验且引擎可启动', () {
+    final qs = parseSortQuestions(
+      File('assets/data/chemistry_more_sort.json').readAsStringSync(),
+    );
+    expect(qs.length, 6);
+    for (final q in qs) {
+      final e = SortEngine()..start(q.toConfig(onAnswer: (_) {}));
+      expect(e.order.length, q.items.length);
+      expect(q.safety, isNotEmpty);
+      for (final c in q.critical) {
+        expect(q.items.any((i) => i.id == c), isTrue);
+      }
+    }
+  });
+
   test('数据通过校验且两道题的引擎可启动', () {
     final qs = _load();
     expect(qs.length, 2);
