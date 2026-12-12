@@ -5,6 +5,8 @@ import 'http_change_password_transport.dart';
 import 'http_guardian_consent_transport.dart';
 import 'http_login_transport.dart';
 import 'parent_login.dart';
+import 'http_student_accounts_transport.dart';
+import 'student_accounts.dart';
 import 'student_identity.dart';
 
 /// 共通身份服务地址（WBS 17.1，英语-87，#889）。
@@ -73,4 +75,34 @@ createConsentSubmit({
       pw = '';
     }
   };
+}
+
+/// 创建学生登录控制器（WBS 17.2，英语-67，#893）：走 `POST /login`（type=student）。
+/// [enabled] 为上线开关（2027-01-02 前为 false）；地址未配置或非法时返回 null。
+StudentLoginController? createStudentLoginController({
+  String baseUrl = identityBaseUrlFromEnv,
+  bool enabled = false,
+  http.Client? client,
+}) {
+  final u = parseIdentityBaseUrl(baseUrl);
+  if (u == null) return null;
+  return StudentLoginController(
+    httpLoginTransport(baseUrl: u, type: 'student', client: client),
+    enabled: enabled,
+  );
+}
+
+/// 创建家长侧学生账号管理服务；地址未配置或非法时返回 null。
+StudentAdminService? createStudentAdminService({
+  required StudentIdentity parent,
+  String baseUrl = identityBaseUrlFromEnv,
+  http.Client? client,
+}) {
+  final u = parseIdentityBaseUrl(baseUrl);
+  if (u == null) return null;
+  return StudentAdminService(
+    parent: parent,
+    create: httpCreateStudentTransport(baseUrl: u, client: client),
+    reset: httpResetPasswordTransport(baseUrl: u, client: client),
+  );
 }
