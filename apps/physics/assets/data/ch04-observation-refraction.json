@@ -1,0 +1,48 @@
+{
+  "id": "ch04-observation-refraction",
+  "indices": {"空气": 1.0, "水": 1.33, "玻璃": 1.5},
+  "predictions": [
+    {"q": "光从空气斜射入水中，折射光线会怎样偏折？", "from": "空气", "to": "水", "options": ["向法线偏折", "远离法线偏折", "不偏折"]},
+    {"q": "光从空气斜射入玻璃中，折射光线会怎样偏折？", "from": "空气", "to": "玻璃", "options": ["向法线偏折", "远离法线偏折", "不偏折"]}
+  ],
+  "builds": [
+    {
+      "id": "refr-pool",
+      "story": "池底有一枚硬币。拼出完整光路，解释池水为什么看起来变浅。",
+      "from": "空气", "to": "水",
+      "slots": [
+        {"id": "incident", "label": "入射光线（空气中）", "x": 10, "y": 10},
+        {"id": "normal", "label": "法线", "x": 130, "y": 10},
+        {"id": "refracted", "label": "折射光线（水中）", "x": 10, "y": 80},
+        {"id": "apparent", "label": "眼睛看到的方向", "x": 130, "y": 80}
+      ],
+      "parts": [
+        {"id": "p-incident", "kind": "incident", "label": "斜射向水面的光线"},
+        {"id": "p-normal", "kind": "normal", "label": "垂直于水面的虚线"},
+        {"id": "p-toward", "kind": "refracted", "bend": "toward", "label": "折射光线，向法线偏折"},
+        {"id": "p-away", "kind": "refracted", "bend": "away", "label": "折射光线，远离法线偏折", "hint": "光从空气进入水，传播速度变小，想想偏折方向。"},
+        {"id": "p-straight", "kind": "refracted", "bend": "straight", "label": "光线沿直线穿过", "hint": "斜射时界面两侧的传播方向会改变。"},
+        {"id": "p-apparent", "kind": "apparent", "label": "折射光线的反向延长线"}
+      ]
+    },
+    {
+      "id": "refr-glass",
+      "story": "一束光从空气斜射入玻璃砖，拼出光在玻璃中的路径。",
+      "from": "空气", "to": "玻璃",
+      "slots": [
+        {"id": "incident", "label": "入射光线（空气中）", "x": 10, "y": 10},
+        {"id": "normal", "label": "法线", "x": 130, "y": 10},
+        {"id": "refracted", "label": "折射光线（玻璃中）", "x": 10, "y": 80},
+        {"id": "apparent", "label": "眼睛看到的方向", "x": 130, "y": 80}
+      ],
+      "parts": [
+        {"id": "p-incident", "kind": "incident", "label": "斜射向玻璃面的光线"},
+        {"id": "p-normal", "kind": "normal", "label": "垂直于玻璃面的虚线"},
+        {"id": "p-toward", "kind": "refracted", "bend": "toward", "label": "折射光线，向法线偏折"},
+        {"id": "p-away", "kind": "refracted", "bend": "away", "label": "折射光线，远离法线偏折", "hint": "玻璃比空气更「密」，光在其中传播更慢。"},
+        {"id": "p-straight", "kind": "refracted", "bend": "straight", "label": "光线沿直线穿过"},
+        {"id": "p-apparent", "kind": "apparent", "label": "折射光线的反向延长线"}
+      ]
+    }
+  ]
+}
