@@ -1,0 +1,20 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build（game-kit §10.5）",
+    "subject": "math",
+    "unit": "第 5 单元 线和角（人教版三年级上册）",
+    "note": "MA-13 第二批方块搭建 B6 角卡拼搭 10 题；部件为直角卡与半直角卡，按角度区间判定（锐角/直角/钝角），题面不出现度数；原创（0003）；status=draft"
+  },
+  "items": [
+    {"id": "math.g3.v1.u05.b001", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "搭出一个锐角。", "hint": "锐角比直角小，试试只用半直角卡。", "target": "acute"},
+    {"id": "math.g3.v1.u05.b002", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "请帮视视用角卡搭出一个直角。", "hint": "一张直角卡，或两张半直角卡拼起来。", "target": "right"},
+    {"id": "math.g3.v1.u05.b003", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "搭出一个钝角。", "hint": "钝角比直角大，要比一个直角多。", "target": "obtuse"},
+    {"id": "math.g3.v1.u05.b004", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "用角卡搭出一个比直角小的角。", "hint": "比直角小，就是锐角。", "target": "acute"},
+    {"id": "math.g3.v1.u05.b005", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "用角卡搭出一个比直角大的角。", "hint": "直角卡再加一张半直角卡试试。", "target": "obtuse"},
+    {"id": "math.g3.v1.u05.b006", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "用两张半直角卡拼出一个直角。", "hint": "两张半直角卡刚好和直角一样大。", "target": "right"},
+    {"id": "math.g3.v1.u05.b007", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "搭出一个既不是锐角也不是钝角的角。", "hint": "不大也不小，正好是直角。", "target": "right"},
+    {"id": "math.g3.v1.u05.b008", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "请搭出一个比直角卡大的角。", "hint": "摆的卡要比一个直角多。", "target": "obtuse"},
+    {"id": "math.g3.v1.u05.b009", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "搭出一个比直角卡小的角。", "hint": "摆的卡要比一个直角少。", "target": "acute"},
+    {"id": "math.g3.v1.u05.b010", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "搭出一个和直角卡一样大的角。", "hint": "和直角卡一样大的角就是直角。", "target": "right"}
+  ]
+}
