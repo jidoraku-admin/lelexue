@@ -1,0 +1,242 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../game_kit/engines.dart';
+import '../game_kit/game_kit.dart';
+
+/// 拖拽搭建玩法的渲染组件（S-20，game-kit.md §10）。
+/// 只负责展示与交互，放置、判定、锁定、提示全部由 [DragBuildEngine] 完成；
+/// 不读部件含义，不计分。支持拖放与「点选部件再点槽位」两种放置方式。
+class DragBuildView extends StatefulWidget {
+  const DragBuildView({
+    super.key,
+    required this.engine,
+    this.submitLabel = '检查',
+    this.undoLabel = '撤回',
+    this.clearLabel = '清空',
+    this.onSubmitted,
+  });
+
+  /// 已 start 的引擎。
+  final DragBuildEngine engine;
+  final String submitLabel;
+  final String undoLabel;
+  final String clearLabel;
+
+  /// 每次提交后回调（引擎本身也会上报）。
+  final ValueChanged<BuildResult>? onSubmitted;
+
+  @override
+  State<DragBuildView> createState() => _DragBuildViewState();
+}
+
+class _DragBuildViewState extends State<DragBuildView> {
+  BuildResult? _last;
+
+  DragBuildEngine get _e => widget.engine;
+
+  DragPart _part(String id) => _e.config.parts.firstWhere((p) => p.id == id);
+
+  void _place(String slotId, String partId) {
+    setState(() {
+      _e.place(slotId, partId);
+      _last = null;
+    });
+  }
+
+  void _tapSlot(DragSlot slot) {
+    setState(() {
+      if (_e.selectedPart != null) {
+        _e.tapSlot(slot.id);
+        _last = null;
+      } else if (_e.placements.containsKey(slot.id)) {
+        _e.remove(slot.id);
+        _last = null;
+      }
+    });
+  }
+
+  void _submit() {
+    setState(() => _last = _e.submit());
+    widget.onSubmitted?.call(_last!);
+  }
+
+  String _labelOf(String partId) => _part(partId).label ?? partId;
+
+  @override
+  Widget build(BuildContext context) {
+    final done = _e.completed;
+    final hints = <String>[
+      if (_last != null && !done && _e.hintsAvailable)
+        for (final id in _e.placements.values.toSet())
+          if (_e.hintFor(id) != null) _e.hintFor(id)!,
+    ];
+    final placed = _e.placements.values.toSet();
+    final trayIds = [
+      for (final id in _e.tray)
+        if (_part(id).reusable || !placed.contains(id)) id,
+    ];
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _board(),
+        const SizedBox(height: 8),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [for (final id in trayIds) _trayPart(id, done)],
+        ),
+        if (done) const Text('搭建完成！', textAlign: TextAlign.center),
+        for (final h in hints) Text('提示：$h'),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TextButton(
+              onPressed: done || !_e.canUndo
+                  ? null
+                  : () => setState(() {
+                        _e.undo();
+                        _last = null;
+                      }),
+              child: Text(widget.undoLabel),
+            ),
+            TextButton(
+              onPressed: done
+                  ? null
+                  : () => setState(() {
+                        _e.clear();
+                        _last = null;
+                      }),
+              child: Text(widget.clearLabel),
+            ),
+            const SizedBox(width: 12),
+            FilledButton(
+              onPressed: done ? null : _submit,
+              child: Text(widget.submitLabel),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _board() {
+    final c = _e.config;
+    if (c.layout == BuildLayout.grid) {
+      final rows = <int, List<DragSlot>>{};
+      for (final s in c.slots) {
+        rows.putIfAbsent(s.row!, () => []).add(s);
+      }
+      final keys = rows.keys.toList()..sort();
+      return Column(
+        children: [
+          for (final r in keys)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (final s in (rows[r]!..sort((a, b) => a.col!.compareTo(b.col!))))
+                  Padding(
+                    padding: const EdgeInsets.all(3),
+                    child: _slot(s, 64, 56),
+                  ),
+              ],
+            ),
+        ],
+      );
+    }
+    var width = 0.0, height = 0.0;
+    for (final s in c.slots) {
+      final right = s.x! + (s.w ?? 80);
+      final bottom = s.y! + (s.h ?? 56);
+      if (right > width) width = right;
+      if (bottom > height) height = bottom;
+    }
+    return Center(
+      child: SizedBox(
+        width: width,
+        height: height,
+        child: Stack(
+          children: [
+            for (final s in c.slots)
+              Positioned(
+                left: s.x,
+                top: s.y,
+                child: _slot(s, s.w ?? 80, s.h ?? 56),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _slot(DragSlot slot, double w, double h) {
+    final partId = _e.placements[slot.id];
+    final ok = _last?.perSlot?[slot.id];
+    final locked = _e.isLocked(slot.id);
+    Color color = const Color(0xFFF3F3F3);
+    if (ok == true && partId != null) color = const Color(0xFFDFF5E1);
+    if (ok == false) color = const Color(0xFFFFE3E0);
+    return DragTarget<String>(
+      key: ValueKey('slot-${slot.id}'),
+      onWillAcceptWithDetails: (d) =>
+          slot.acceptsKind.contains(_part(d.data).kind) && !locked,
+      onAcceptWithDetails: (d) => _place(slot.id, d.data),
+      builder: (context, candidate, _) => GestureDetector(
+        onTap: () => _tapSlot(slot),
+        child: Container(
+          width: w,
+          height: h,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              width: candidate.isNotEmpty ? 2 : 1,
+              color: candidate.isNotEmpty
+                  ? const Color(0xFF2962FF)
+                  : const Color(0xFFBDBDBD),
+            ),
+          ),
+          child: partId == null
+              ? null
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (locked) const Icon(Icons.lock, size: 14),
+                    Flexible(child: Text(_labelOf(partId))),
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+
+  Widget _trayPart(String id, bool done) {
+    final selected = _e.selectedPart == id;
+    final chip = Material(
+      color: const Color(0xFFF3F3F3),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        side: selected
+            ? const BorderSide(width: 2, color: Color(0xFF2962FF))
+            : BorderSide.none,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        child: Text(_labelOf(id)),
+      ),
+    );
+    if (done) return KeyedSubtree(key: ValueKey('part-$id'), child: chip);
+    return Draggable<String>(
+      key: ValueKey('part-$id'),
+      data: id,
+      feedback: Opacity(opacity: 0.8, child: chip),
+      childWhenDragging: Opacity(opacity: 0.3, child: chip),
+      child: GestureDetector(
+        onTap: () => setState(() => _e.selectPart(id)),
+        child: chip,
+      ),
+    );
+  }
+}
