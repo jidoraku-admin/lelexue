@@ -1,0 +1,275 @@
+{
+  "_meta": {
+    "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
+    "subject": "chinese",
+    "unit": "第 5 单元（人教版三年级上册）词语接龙，CH-35",
+    "source": "按 CH-07-a 同字接龙规则原创出 4 题；接龙字均为本单元生字，词语为含该生字的通用规范词语",
+    "note": "原创题目，不含课文原文（0003）；status=draft，发布需审核记录；知识点按题编码 k041–k044；链规则放 params.chain，keys 与 options 一一对应"
+  },
+  "items": [
+    {
+      "id": "chinese.g3a.u05.i501",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "chinese.g3.v1.u05.k051"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「搭」。起始词语「搭配」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "搭建"
+        },
+        {
+          "text": "搭档"
+        },
+        {
+          "text": "披风"
+        },
+        {
+          "text": "摇晃"
+        },
+        {
+          "text": "停止"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 14,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "搭配",
+          "startKey": "搭",
+          "keys": [
+            "搭",
+            "搭",
+            "披",
+            "摇",
+            "停"
+          ]
+        },
+        "hint": "看看哪些词语里也有「搭」字。"
+      },
+      "explanation": {
+        "text": "「搭建」「搭档」都含有「搭」字，可以接在「搭配」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 第 14 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u05.i502",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "chinese.g3.v1.u05.k052"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「悄」。起始词语「悄悄」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "悄然"
+        },
+        {
+          "text": "悄声"
+        },
+        {
+          "text": "羽毛"
+        },
+        {
+          "text": "静止"
+        },
+        {
+          "text": "蓝天"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 14,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "悄悄",
+          "startKey": "悄",
+          "keys": [
+            "悄",
+            "悄",
+            "羽",
+            "静",
+            "蓝"
+          ]
+        },
+        "hint": "看看哪些词语里也有「悄」字。"
+      },
+      "explanation": {
+        "text": "「悄然」「悄声」都含有「悄」字，可以接在「悄悄」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 第 14 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u05.i503",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "chinese.g3.v1.u05.k053"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「蒲」。起始词语「蒲扇」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "蒲公英"
+        },
+        {
+          "text": "蒲草"
+        },
+        {
+          "text": "英雄"
+        },
+        {
+          "text": "耍赖"
+        },
+        {
+          "text": "欠债"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 15,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "蒲扇",
+          "startKey": "蒲",
+          "keys": [
+            "蒲",
+            "蒲",
+            "英",
+            "耍",
+            "欠"
+          ]
+        },
+        "hint": "看看哪些词语里也有「蒲」字。"
+      },
+      "explanation": {
+        "text": "「蒲公英」「蒲草」都含有「蒲」字，可以接在「蒲扇」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 第 15 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u05.i504",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "chinese.g3.v1.u05.k054"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「英」。起始词语「英雄」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "英勇"
+        },
+        {
+          "text": "精英"
+        },
+        {
+          "text": "盛开"
+        },
+        {
+          "text": "劲头"
+        },
+        {
+          "text": "察觉"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 15,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "英雄",
+          "startKey": "英",
+          "keys": [
+            "英",
+            "英",
+            "盛",
+            "劲",
+            "察"
+          ]
+        },
+        "hint": "看看哪些词语里也有「英」字。"
+      },
+      "explanation": {
+        "text": "「英勇」「精英」都含有「英」字，可以接在「英雄」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 第 15 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
