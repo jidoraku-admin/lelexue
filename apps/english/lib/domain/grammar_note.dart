@@ -116,6 +116,22 @@ final List<GrammarNote> unit4GrammarNotes = [
   ),
 ];
 
+/// Unit 5 涉及的语法点（句型取自 assets/data/unit5.json 的 sentences）。
+final List<GrammarNote> unit5GrammarNotes = [
+  GrammarNote(
+    id: 'g-lets-buy',
+    point: "Let's buy some ___. 提议买东西",
+    explanation: "提议一起买什么，用 Let's buy some ___.；同意用 OK.，还想加别的用 too。",
+    patterns: ["Let's buy some ___.", "Let's buy some ___ too.", 'OK.'],
+  ),
+  GrammarNote(
+    id: 'g-do-you-like',
+    point: 'Do you like ___? 问喜欢',
+    explanation: '问对方喜不喜欢，用 Do you like ___?；喜欢答 Yes, I do.，不喜欢答 No, I don\'t.',
+    patterns: ['Do you like ___?', 'Yes, I do.', "No, I don't."],
+  ),
+];
+
 /// 句型 → 语法小讲解；答错该句型时取用。无映射返回空列表。
 List<GrammarNote> grammarNotesForPattern(
   String pattern,
