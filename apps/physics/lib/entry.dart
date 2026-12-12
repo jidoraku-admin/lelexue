@@ -11,10 +11,12 @@ import 'ch04_straight_light_series_page.dart';
 import 'ch02_boss_page.dart';
 import 'ch04_boss_page.dart';
 import 'ch05_boss_page.dart';
+import 'ch06_boss_page.dart';
 import 'ch05_lens_concept_page.dart';
 import 'data/ch02_boss_questions.dart';
 import 'data/ch04_boss_questions.dart';
 import 'data/ch05_boss_questions.dart';
+import 'data/ch06_boss_questions.dart';
 import 'ch02_pitch_observation_page.dart';
 import 'story/echo_story.dart';
 import 'choice_level_page.dart';
@@ -285,6 +287,18 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               ),
             ),
             child: const Text('第五章 章 Boss：透镜综合挑战'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => Ch06BossLoader(
+                  builder: (_, q) =>
+                      Ch06BossPage(questions: q.formal, reserve: q.reserve),
+                ),
+              ),
+            ),
+            child: const Text('第六章 章 Boss：宝石称重综合挑战'),
           ),
         ],
       ),
