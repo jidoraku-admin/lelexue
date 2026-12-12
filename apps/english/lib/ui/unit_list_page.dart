@@ -6,9 +6,12 @@ import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
 import '../data/unit_index.dart';
 import '../domain/analytics.dart';
+import '../domain/guardian_consent.dart' show ConsentOutcome;
 import '../domain/identity_service_config.dart';
 import '../domain/parent_login.dart';
+import '../domain/legal_document.dart';
 import 'english_session.dart';
+import 'guardian_consent_page.dart';
 import 'legal_page.dart';
 import 'parent_login_page.dart';
 import 'unit_map_page.dart';
@@ -28,7 +31,56 @@ void openParentLogin(
     MaterialPageRoute<void>(
       builder: (routeContext) => ParentLoginPage(
         controller: c,
-        onSuccess: (_) => Navigator.of(routeContext).pop(),
+        onSuccess: (ok) {
+          final nav = Navigator.of(routeContext);
+          nav.pop();
+          if (ok.kind == 'PARENT') {
+            openGuardianConsent(context, parentId: ok.userId);
+          }
+        },
+      ),
+    ),
+  );
+}
+
+/// 家长登录成功后打开监护人同意页（WBS 17.9，#911）。
+/// 需要：已知学生 id（hub 传入）、服务地址已配置、隐私政策为法务已审版本；
+/// 任一不满足就不打开，也不自拟条款。同意版本取隐私政策版本号。
+Future<void> openGuardianConsent(
+  BuildContext context, {
+  required String parentId,
+  Future<LegalDocument> Function()? loadPolicy,
+  Future<ConsentOutcome> Function(String, bool)? Function(
+    String parentId,
+    String studentId,
+    String version,
+  )?
+  submitFactory,
+}) async {
+  final studentId = EnglishSession.identityOf(context).userId;
+  if (studentId == null) return;
+  final navigator = Navigator.of(context);
+  LegalDocument doc;
+  try {
+    doc = await (loadPolicy ?? () => LegalPage.load(legalPrivacyAsset))();
+  } catch (_) {
+    return;
+  }
+  if (!doc.publishable) return;
+  final submit = submitFactory != null
+      ? submitFactory(parentId, studentId, doc.version)
+      : createConsentSubmit(
+          parentId: parentId,
+          studentId: studentId,
+          version: doc.version,
+        );
+  if (submit == null) return;
+  navigator.push(
+    MaterialPageRoute<void>(
+      builder: (routeContext) => GuardianConsentPage(
+        studentId: studentId,
+        onSubmit: submit,
+        onDone: (_) => Navigator.of(routeContext).pop(),
       ),
     ),
   );
