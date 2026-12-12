@@ -1,0 +1,209 @@
+{
+  "_meta": {
+    "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
+    "subject": "chinese",
+    "unit": "第 7 单元（人教版三年级上册）词语接龙，CH-37",
+    "source": "按 CH-07-a 同字接龙规则原创出 3 题；接龙字均为本单元生字，词语为含该生字的通用规范词语",
+    "note": "原创题目，不含课文原文（0003）；status=draft，发布需审核记录；知识点按题编码 k071–k073；链规则放 params.chain，keys 与 options 一一对应"
+  },
+  "items": [
+    {
+      "id": "chinese.g3a.u07.i701",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k071"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「宜」。起始词语「适宜」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "宜人"
+        },
+        {
+          "text": "便宜"
+        },
+        {
+          "text": "返回"
+        },
+        {
+          "text": "青苔"
+        },
+        {
+          "text": "孤单"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 20,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "适宜",
+          "startKey": "宜",
+          "keys": [
+            "宜",
+            "宜",
+            "返",
+            "苔",
+            "孤"
+          ]
+        },
+        "hint": "看看哪些词语里也有「宜」字。"
+      },
+      "explanation": {
+        "text": "「宜人」「便宜」都含有「宜」字，可以接在「适宜」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 第 20 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u07.i702",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k072"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「奏」。起始词语「演奏」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "伴奏"
+        },
+        {
+          "text": "节奏"
+        },
+        {
+          "text": "美妙"
+        },
+        {
+          "text": "池塘"
+        },
+        {
+          "text": "汇报"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 21,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "演奏",
+          "startKey": "奏",
+          "keys": [
+            "奏",
+            "奏",
+            "妙",
+            "塘",
+            "汇"
+          ]
+        },
+        "hint": "看看哪些词语里也有「奏」字。"
+      },
+      "explanation": {
+        "text": "「伴奏」「节奏」都含有「奏」字，可以接在「演奏」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 第 21 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u07.i703",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k073"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「秘」。起始词语「秘密」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "神秘"
+        },
+        {
+          "text": "奥秘"
+        },
+        {
+          "text": "姿态"
+        },
+        {
+          "text": "荣誉"
+        },
+        {
+          "text": "昆虫"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 22,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "秘密",
+          "startKey": "秘",
+          "keys": [
+            "秘",
+            "秘",
+            "姿",
+            "荣",
+            "昆"
+          ]
+        },
+        "hint": "看看哪些词语里也有「秘」字。"
+      },
+      "explanation": {
+        "text": "「神秘」「奥秘」都含有「秘」字，可以接在「秘密」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 第 22 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}

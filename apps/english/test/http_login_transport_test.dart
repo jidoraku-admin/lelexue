@@ -10,31 +10,36 @@ void main() {
   final base = Uri.parse('https://api.example.test/');
 
   Future<LoginOutcome> run(MockClient m) =>
-      ParentLoginController(
-        httpLoginTransport(baseUrl: base, client: m),
-      ).login('parent01', 'password1');
+      ParentLoginController(httpLoginTransport(baseUrl: base, client: m))
+          .login('parent01', 'password1');
 
-  test('POST /api/identity/login，请求体含 type=parent、loginName 与 password', () async {
-    late http.Request seen;
-    final t = httpLoginTransport(
-      baseUrl: base,
-      client: MockClient((r) async {
-        seen = r;
-        return http.Response('{"userId":"u1","kind":"PARENT"}', 200);
-      }),
-    );
-    final r = await t('parent01', 'password1');
-    expect(seen.method, 'POST');
-    expect(seen.url.toString(), 'https://api.example.test/api/identity/login');
-    expect(jsonDecode(seen.body), {
-      'type': 'parent',
-      'loginName': 'parent01',
-      'password': 'password1',
-    });
-    expect(r.status, 200);
-    expect(r.userId, 'u1');
-    expect(r.kind, 'PARENT');
-  });
+  test(
+    'POST /api/identity/login，请求体含 type=parent、loginName 与 password',
+    () async {
+      late http.Request seen;
+      final t = httpLoginTransport(
+        baseUrl: base,
+        client: MockClient((r) async {
+          seen = r;
+          return http.Response('{"userId":"u1","kind":"PARENT"}', 200);
+        }),
+      );
+      final r = await t('parent01', 'password1');
+      expect(seen.method, 'POST');
+      expect(
+        seen.url.toString(),
+        'https://api.example.test/api/identity/login',
+      );
+      expect(jsonDecode(seen.body), {
+        'type': 'parent',
+        'loginName': 'parent01',
+        'password': 'password1',
+      });
+      expect(r.status, 200);
+      expect(r.userId, 'u1');
+      expect(r.kind, 'PARENT');
+    },
+  );
 
   test('会话令牌：解析 sessionToken/expiresAt，退出后清除', () async {
     final c = ParentLoginController(
@@ -129,5 +134,43 @@ void main() {
     expect(c.sessionToken, isNull);
     c.logout(); // 未登录再登出：不发请求
     expect(seen.length, 2);
+  });
+
+  test('refresh 轮换令牌；401 清会话；网络失败保留会话', () async {
+    var mode = 'ok';
+    final bodies = <String>[];
+    final m = MockClient((r) async {
+      if (r.url.path.endsWith('/login')) {
+        return http.Response(
+          '{"userId":"u1","kind":"PARENT","sessionToken":"tok1"}',
+          200,
+        );
+      }
+      bodies.add(r.body);
+      if (mode == 'offline') throw Exception('offline');
+      if (mode == '401') {
+        return http.Response('{"error":"invalid_session"}', 401);
+      }
+      return http.Response(
+        '{"userId":"u1","kind":"PARENT","sessionToken":"tok2","expiresAt":"x"}',
+        200,
+      );
+    });
+    final c = ParentLoginController(
+      httpLoginTransport(baseUrl: base, client: m),
+      refreshTransport: httpRefreshTransport(baseUrl: base, client: m),
+    );
+    expect(await c.refresh(), isFalse); // 未登录
+    await c.login('parent01', 'password1');
+    expect(await c.refresh(), isTrue);
+    expect(c.sessionToken, 'tok2');
+    expect(jsonDecode(bodies.single), {'sessionToken': 'tok1'});
+    mode = 'offline';
+    expect(await c.refresh(), isFalse);
+    expect(c.signedIn, isTrue);
+    mode = '401';
+    expect(await c.refresh(), isFalse);
+    expect(c.signedIn, isFalse);
+    expect(c.sessionToken, isNull);
   });
 }
