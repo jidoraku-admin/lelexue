@@ -12,34 +12,28 @@ import 'angle_judge.dart';
 const String angleItemsAssetPath =
     'assets/data/math-g3-unit05-build-items.json';
 
-// —— 适配共通 DragBuild：数据与判定规则在 angle_judge.dart，此处只做拖拽配置与反馈文案 ——
-const String angleRightKind = 'right';
-const String angleHalfKind = 'half';
+const String angleRightKind = 'right-card';
+const String angleHalfKind = 'half-card';
 
-/// 统计摆出的（直角卡，半直角卡）张数。部件 id 以 r- / h- 开头。
-(int, int) angleCounts(Placements p) {
-  var r = 0, h = 0;
-  for (final part in p.values) {
-    if (part.startsWith('r-')) {
-      r++;
-    } else {
-      h++;
-    }
-  }
-  return (r, h);
-}
+/// 统计摆出的直角卡、半直角卡张数。
+({int right, int half}) angleCountsOf(Placements p) => (
+  right: p.values.where((v) => v.startsWith('r-')).length,
+  half: p.values.where((v) => v.startsWith('h-')).length,
+);
 
-/// 答错提示：只说摆出的是什么角，不给目标之外的答案。
+/// 答错提示：只说比目标大了或小了，不给度数。
 String angleFeedback(AngleItem item, Placements p) {
   if (p.isEmpty) return '先放几张卡试试吧。';
-  final (r, h) = angleCounts(p);
-  final res = judgeAngle(item, r, h);
-  return switch (res.kind) {
-    null => '摆得太大了，换几张卡再试试。',
-    AngleTarget.acute => '你现在摆的是锐角，再调一调。',
-    AngleTarget.right => '你现在摆的是直角，再调一调。',
-    AngleTarget.obtuse => '你现在摆的是钝角，再调一调。',
+  final c = angleCountsOf(p);
+  final r = judgeAngle(item, c.right, c.half);
+  if (r.kind == null) return '拼得太大了，拿掉一张试试。';
+  final units = c.right * 2 + c.half;
+  final targetUnits = switch (item.target) {
+    AngleTarget.acute => 1,
+    AngleTarget.right => 2,
+    AngleTarget.obtuse => 3,
   };
+  return units < targetUnits ? '拼得有点小了，再调一调。' : '拼得有点大了，再调一调。';
 }
 
 DragBuildConfig angleConfigFor(
@@ -47,17 +41,18 @@ DragBuildConfig angleConfigFor(
   required AnswerReporter onAnswer,
   BuildResultReporter? onResult,
 }) {
-  var seed = 13;
+  var seed = 17;
   for (final c in item.id.codeUnits) {
     seed = (seed * 31 + c) & 0x7fffffff;
   }
+  const slotCount = angleMaxCards * 2;
   return DragBuildConfig(
     onAnswer: onAnswer,
     onResult: onResult,
     id: item.id,
     layout: BuildLayout.grid,
     slots: [
-      for (var i = 0; i < 4; i++)
+      for (var i = 0; i < slotCount; i++)
         DragSlot(
           id: 's$i',
           acceptsKind: const {angleRightKind, angleHalfKind},
@@ -72,8 +67,8 @@ DragBuildConfig angleConfigFor(
         DragPart(id: 'h-$k', kind: angleHalfKind, label: '半直角卡'),
     ],
     judge: (p) {
-      final (r, h) = angleCounts(p);
-      return JudgeResult(correct: judgeAngle(item, r, h).correct);
+      final c = angleCountsOf(p);
+      return JudgeResult(correct: judgeAngle(item, c.right, c.half).correct);
     },
     shuffleSeed: seed,
   );
@@ -159,7 +154,7 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
     }
     setState(() {
       _feedback = r.completed
-          ? '摆对啦！这个角正合适。'
+          ? '拼对啦！这个角正好。'
           : angleFeedback(item, _engine.placements);
     });
   }

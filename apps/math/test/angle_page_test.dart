@@ -1,4 +1,4 @@
-// MA-13 B6：角卡拼搭练习页与拖拽配置（#3）。
+// MA-13 B6：角卡拼搭练习页（#3）。
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -15,22 +15,19 @@ void main() {
     );
   });
 
-  test('拖拽配置：2 张半直角卡拼成直角判对，1 张判锐角', () {
-    final it = items[1]; // 直角
-    final c = angleConfigFor(it, onAnswer: (_) {});
-    expect(c.slots.length, 4);
-    expect(c.parts.length, 6);
-    expect(c.judge!({'s0': 'h-0', 's1': 'h-1'}).correct, isTrue);
-    expect(c.judge!({'s0': 'r-0'}).correct, isTrue);
-    expect(c.judge!({'s0': 'h-0'}).correct, isFalse);
+  test('摆法统计与反馈：不含度数，太大/太小/空盘', () {
+    final obtuse = items[2];
+    expect(angleFeedback(obtuse, {}), contains('先放'));
+    expect(angleFeedback(obtuse, {'s0': 'h-0'}), contains('小'));
+    expect(angleFeedback(items[0], {'s0': 'r-0'}), contains('大'));
+    expect(angleFeedback(obtuse, {'s0': 'r-0', 's1': 'r-1'}), contains('太大'));
   });
 
-  test('反馈文案：空盘、锐角、钝角、过大', () {
-    final it = items[1];
-    expect(angleFeedback(it, {}), contains('先放'));
-    expect(angleFeedback(it, {'s0': 'h-0'}), contains('锐角'));
-    expect(angleFeedback(it, {'s0': 'r-0', 's1': 'h-0'}), contains('钝角'));
-    expect(angleFeedback(it, {'s0': 'r-0', 's1': 'r-1'}), contains('太大'));
+  test('拖拽配置：一张直角卡判直角，两张半直角卡判直角', () {
+    final c = angleConfigFor(items[1], onAnswer: (_) {});
+    expect(c.judge!({'s0': 'r-0'}).correct, isTrue);
+    expect(c.judge!({'s0': 'h-0', 's1': 'h-1'}).correct, isTrue);
+    expect(c.judge!({'s0': 'h-0'}).correct, isFalse);
   });
 
   testWidgets('练习页：渲染题干与进度', (t) async {
