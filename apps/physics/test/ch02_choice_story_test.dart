@@ -1,0 +1,38 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/choice_level_page.dart';
+import 'package:lelexue_physics/data/choice_level.dart';
+import 'package:lelexue_physics/story/echo_story.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  const cases = [
+    ('assets/data/ch02-sound-concept.json', 0, '山谷无声'),
+    ('assets/data/ch02-sound-application.json', 2, '回声迷路'),
+  ];
+  for (final c in cases) {
+    final path = c.$1;
+    testWidgets('$path 可看回声故事并跳过', (tester) async {
+      final level =
+          ChoiceLevelLoader().parseLevel(File(c.$1).readAsStringSync());
+      await tester.pumpWidget(MaterialApp(
+        home: ChoiceLevelPage(level: level, story: echoStory[c.$2]),
+      ));
+      await tester.tap(find.byKey(const Key('echo-story-open')));
+      await tester.pump();
+      expect(find.textContaining(c.$3), findsOneWidget);
+      await tester.tap(find.text('跳过'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(c.$3), findsNothing);
+    });
+  }
+
+  testWidgets('未传故事段时不显示入口', (tester) async {
+    final level = ChoiceLevelLoader().parseLevel(
+      File('assets/data/ch02-sound-concept.json').readAsStringSync(),
+    );
+    await tester.pumpWidget(MaterialApp(home: ChoiceLevelPage(level: level)));
+    expect(find.byKey(const Key('echo-story-open')), findsNothing);
+  });
+}
