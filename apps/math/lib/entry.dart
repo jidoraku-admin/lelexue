@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import 'build/angle_page.dart';
 import 'build/build_page.dart';
 import 'build/fraction_page.dart';
 import 'build/length_page.dart';
@@ -53,6 +54,7 @@ class MathEntry extends StatefulWidget {
     this.loadOcclusionSource,
     this.loadLengthSource,
     this.loadFractionSource,
+    this.loadAngleSource,
     this.storage,
     this.masterySender,
     this.playIsland1Intro = true,
@@ -82,6 +84,9 @@ class MathEntry extends StatefulWidget {
 
   /// B5 分块拼分数题数据读取方式（MA-13）；为空则用包内资源。
   final Future<String> Function()? loadFractionSource;
+
+  /// B6 角卡拼搭题数据读取方式（MA-13）；为空则用包内资源。
+  final Future<String> Function()? loadAngleSource;
 
   /// 首次进入第 1 岛时播放入岛过场（MA-02-c，可跳过）；测试可关闭。
   final bool playIsland1Intro;
@@ -223,6 +228,24 @@ class _MathEntryState extends State<MathEntry> {
     );
   }
 
+  void _openAnglePractice() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: const Text('角卡拼搭')),
+          body: AnglePracticeLoader(
+            loadSource:
+                widget.loadAngleSource ??
+                () => rootBundle.loadString(
+                  packageAssetPath(angleItemsAssetPath),
+                ),
+            onMasteryDrafts: _onMasteryDrafts,
+          ),
+        ),
+      ),
+    );
+  }
+
   // 特效 A：获得经验飘字，盖在当前页面上，不拦截操作，约 1.5 秒后移除。
   void _showXpGain(int gained) {
     final overlay = Overlay.maybeOf(context, rootOverlay: true);
@@ -352,6 +375,12 @@ class _MathEntryState extends State<MathEntry> {
             key: const Key('math-fraction-practice'),
             onPressed: _openFractionPractice,
             child: const Text('分块拼分数（第 6 单元）'),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton(
+            key: const Key('math-angle-practice'),
+            onPressed: _openAnglePractice,
+            child: const Text('角卡拼搭（第 5 单元）'),
           ),
           const SizedBox(height: 12),
           for (final u in mathUnitManifest.where((u) => u.unitNo > 1)) ...[
