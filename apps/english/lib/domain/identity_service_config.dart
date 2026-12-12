@@ -1,8 +1,11 @@
 import 'package:http/http.dart' as http;
 
+import 'guardian_consent.dart';
 import 'http_change_password_transport.dart';
+import 'http_guardian_consent_transport.dart';
 import 'http_login_transport.dart';
 import 'parent_login.dart';
+import 'student_identity.dart';
 
 /// 共通身份服务地址（WBS 17.1，英语-87，#889）。
 /// 构建时用 `--dart-define=LELEXUE_IDENTITY_BASE_URL=https://…` 注入；
@@ -37,4 +40,37 @@ ParentLoginController? createParentLoginController({
       client: client,
     ),
   );
+}
+
+/// 创建监护人同意提交函数（WBS 17.9，#911）；地址未配置或非法时返回 null。
+/// 口令只在一次提交期间放在闭包里，提交结束即清空，不缓存。
+Future<ConsentOutcome> Function(String password, bool confirmed)?
+createConsentSubmit({
+  required String parentId,
+  required String studentId,
+  required String version,
+  String baseUrl = identityBaseUrlFromEnv,
+  http.Client? client,
+}) {
+  final u = parseIdentityBaseUrl(baseUrl);
+  if (u == null) return null;
+  var pw = '';
+  final service = GuardianConsentService(
+    parent: HubStudentIdentity(parentId),
+    submit: httpSubmitConsentTransport(
+      baseUrl: u,
+      password: () async => pw,
+      client: client,
+    ),
+    load: httpLoadConsentTransport(baseUrl: u, client: client),
+    currentVersion: version,
+  );
+  return (password, confirmed) async {
+    pw = password;
+    try {
+      return await service.give(studentId: studentId, confirmed: confirmed);
+    } finally {
+      pw = '';
+    }
+  };
 }
