@@ -7,6 +7,7 @@ import 'package:shared/core/user_id.dart';
 import 'data/analytics_startup.dart';
 import 'domain/student_identity.dart';
 import 'ui/english_session.dart';
+import 'ui/screen_time_scope.dart';
 import 'ui/unit_list_page.dart';
 
 /// 统一入口（apps/hub）调用的英语入口（契约第 2 节）。
@@ -44,7 +45,8 @@ class _HubEntry extends StatelessWidget {
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop) onExit();
       },
-      child: const UnitListPage(),
+      // 未成年人限制与后台配置接入前 enabled 为 false，不累计、不提醒（EN-T-093）。
+      child: const ScreenTimeScope(child: UnitListPage()),
     );
   }
 }
