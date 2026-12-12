@@ -1,0 +1,275 @@
+{
+  "_meta": {
+    "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
+    "subject": "chinese",
+    "unit": "第 7 单元（人教版三年级上册）词语接龙，CH-37",
+    "source": "按 CH-07-a 同字接龙规则原创出 4 题；接龙字均为本单元生字，词语为含该生字的通用规范词语",
+    "note": "原创题目，不含课文原文（0003）；status=draft，发布需审核记录；知识点按题编码 k071–k074；链规则放 params.chain，keys 与 options 一一对应"
+  },
+  "items": [
+    {
+      "id": "chinese.g3a.u07.i701",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k071"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「妙」。起始词语「美妙」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "奇妙"
+        },
+        {
+          "text": "巧妙"
+        },
+        {
+          "text": "奏乐"
+        },
+        {
+          "text": "充足"
+        },
+        {
+          "text": "汇合"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 21,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "美妙",
+          "startKey": "妙",
+          "keys": [
+            "妙",
+            "妙",
+            "奏",
+            "充",
+            "汇"
+          ]
+        },
+        "hint": "看看哪些词语里也有「妙」字。"
+      },
+      "explanation": {
+        "text": "「奇妙」「巧妙」都含有「妙」字，可以接在「美妙」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 第 21 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u07.i702",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k072"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「奏」。起始词语「演奏」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "伴奏"
+        },
+        {
+          "text": "节奏"
+        },
+        {
+          "text": "妙趣"
+        },
+        {
+          "text": "器乐"
+        },
+        {
+          "text": "激动"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 21,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "演奏",
+          "startKey": "奏",
+          "keys": [
+            "奏",
+            "奏",
+            "妙",
+            "器",
+            "激"
+          ]
+        },
+        "hint": "看看哪些词语里也有「奏」字。"
+      },
+      "explanation": {
+        "text": "「伴奏」「节奏」都含有「奏」字，可以接在「演奏」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 第 21 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u07.i703",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k073"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「奥」。起始词语「奥秘」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "奥运"
+        },
+        {
+          "text": "深奥"
+        },
+        {
+          "text": "秘密"
+        },
+        {
+          "text": "超过"
+        },
+        {
+          "text": "姿势"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 22,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "奥秘",
+          "startKey": "奥",
+          "keys": [
+            "奥",
+            "奥",
+            "秘",
+            "超",
+            "姿"
+          ]
+        },
+        "hint": "看看哪些词语里也有「奥」字。"
+      },
+      "explanation": {
+        "text": "「奥运」「深奥」都含有「奥」字，可以接在「奥秘」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 第 22 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u07.i704",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "chinese.g3.v1.u07.k074"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「孤」。起始词语「孤单」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "孤独"
+        },
+        {
+          "text": "孤岛"
+        },
+        {
+          "text": "欲望"
+        },
+        {
+          "text": "返回"
+        },
+        {
+          "text": "宜人"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 20,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "孤单",
+          "startKey": "孤",
+          "keys": [
+            "孤",
+            "孤",
+            "欲",
+            "返",
+            "宜"
+          ]
+        },
+        "hint": "看看哪些词语里也有「孤」字。"
+      },
+      "explanation": {
+        "text": "「孤独」「孤岛」都含有「孤」字，可以接在「孤单」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 第 20 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
