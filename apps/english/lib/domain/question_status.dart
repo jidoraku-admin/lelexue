@@ -15,9 +15,9 @@ enum QuestionStatus {
   final String code;
 
   static QuestionStatus parse(String code) => QuestionStatus.values.firstWhere(
-        (s) => s.code == code,
-        orElse: () => throw ArgumentError('未知状态: $code'),
-      );
+    (s) => s.code == code,
+    orElse: () => throw ArgumentError('未知状态: $code'),
+  );
 }
 
 /// 一道题在流转中的快照。
@@ -50,7 +50,10 @@ class IllegalTransition implements Exception {
 QuestionRecord submitForReview(QuestionRecord q) {
   _require(q.status == QuestionStatus.draft, '只有草稿可以提交审核');
   return QuestionRecord(
-      id: q.id, version: q.version, status: QuestionStatus.pendingReview);
+    id: q.id,
+    version: q.version,
+    status: QuestionStatus.pendingReview,
+  );
 }
 
 /// 审核通过：pending_review → published，必须是真人审核。
@@ -58,10 +61,11 @@ QuestionRecord approve(QuestionRecord q, {required bool byHuman}) {
   _require(q.status == QuestionStatus.pendingReview, '只有待审题目可以通过');
   _require(byHuman, '发布前必须有真人审核记录');
   return QuestionRecord(
-      id: q.id,
-      version: q.version,
-      status: QuestionStatus.published,
-      hasPassedReview: true);
+    id: q.id,
+    version: q.version,
+    status: QuestionStatus.published,
+    hasPassedReview: true,
+  );
 }
 
 /// 打回：pending_review → draft，必须写原因。
@@ -69,27 +73,32 @@ QuestionRecord reject(QuestionRecord q, {required String reason}) {
   _require(q.status == QuestionStatus.pendingReview, '只有待审题目可以打回');
   _require(reason.trim().isNotEmpty, '打回必须记录原因');
   return QuestionRecord(
-      id: q.id,
-      version: q.version,
-      status: QuestionStatus.draft,
-      rejectReason: reason.trim());
+    id: q.id,
+    version: q.version,
+    status: QuestionStatus.draft,
+    rejectReason: reason.trim(),
+  );
 }
 
 /// 修改已发布题目：生成新版本（version + 1），回到待审。
 QuestionRecord reviseContent(QuestionRecord q) {
   _require(q.status == QuestionStatus.published, '只有已发布题目的修改才生成新版本');
   return QuestionRecord(
-      id: q.id, version: q.version + 1, status: QuestionStatus.pendingReview);
+    id: q.id,
+    version: q.version + 1,
+    status: QuestionStatus.pendingReview,
+  );
 }
 
 /// 下线（抽检不合格或教材版本变化）：published → retired，不可恢复。
 QuestionRecord retire(QuestionRecord q) {
   _require(q.status == QuestionStatus.published, '只有已发布题目可以下线');
   return QuestionRecord(
-      id: q.id,
-      version: q.version,
-      status: QuestionStatus.retired,
-      hasPassedReview: q.hasPassedReview);
+    id: q.id,
+    version: q.version,
+    status: QuestionStatus.retired,
+    hasPassedReview: q.hasPassedReview,
+  );
 }
 
 /// 学生端只能看到已发布且有通过记录的题。

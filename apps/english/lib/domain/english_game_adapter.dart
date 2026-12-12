@@ -3,12 +3,8 @@ import 'unit.dart';
 
 /// 英语适配层：把英语的 Word 转为小游戏通用的 GameItem，并保存英语专用的释义裁剪与计分规则。
 /// 小游戏的领域代码不引用本文件。
-GameItem wordToItem(Word w) => GameItem(
-  id: w.en,
-  text: w.en,
-  label: shortMeaning(w.zh),
-  detail: w.zh,
-);
+GameItem wordToItem(Word w) =>
+    GameItem(id: w.en, text: w.en, label: shortMeaning(w.zh), detail: w.zh);
 
 List<GameItem> wordsToItems(List<Word> words) => words.map(wordToItem).toList();
 

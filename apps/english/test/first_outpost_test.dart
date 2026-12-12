@@ -21,7 +21,12 @@ void main() {
     ];
     expect(pickEasiestWord(bank)!.id, 'c');
     expect(pickEasiestWord(const []), isNull);
-    expect(pickEasiestWord([q('bad', ['x'], 0)]), isNull);
+    expect(
+      pickEasiestWord([
+        q('bad', ['x'], 0),
+      ]),
+      isNull,
+    );
   });
 
   test('一次答对即点亮，在预算内', () {

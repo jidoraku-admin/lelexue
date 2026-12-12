@@ -15,11 +15,13 @@ StudentLoginController _ctl(LoginResponse r, {List<String>? calls}) =>
       return r;
     });
 
-Widget _app(StudentLoginController c,
-        {bool enabled = true, void Function(LoginSuccess)? ok}) =>
-    MaterialApp(
-      home: StudentLoginPage(controller: c, enabled: enabled, onSuccess: ok),
-    );
+Widget _app(
+  StudentLoginController c, {
+  bool enabled = true,
+  void Function(LoginSuccess)? ok,
+}) => MaterialApp(
+  home: StudentLoginPage(controller: c, enabled: enabled, onSuccess: ok),
+);
 
 Future<void> _fill(WidgetTester t) async {
   await t.enterText(find.byKey(const Key('studentLoginName')), 'lele01');
@@ -31,20 +33,24 @@ Future<void> _fill(WidgetTester t) async {
 void main() {
   testWidgets('学生登录成功回调 userId', (t) async {
     LoginSuccess? got;
-    await t.pumpWidget(_app(
-      _ctl(const LoginResponse(status: 200, userId: 's1', kind: 'STUDENT')),
-      ok: (s) => got = s,
-    ));
+    await t.pumpWidget(
+      _app(
+        _ctl(const LoginResponse(status: 200, userId: 's1', kind: 'STUDENT')),
+        ok: (s) => got = s,
+      ),
+    );
     await _fill(t);
     expect(got?.userId, 's1');
   });
 
   testWidgets('口令错误：统一提示，不回调', (t) async {
     LoginSuccess? got;
-    await t.pumpWidget(_app(
-      _ctl(const LoginResponse(status: 401, error: 'invalid_credentials')),
-      ok: (s) => got = s,
-    ));
+    await t.pumpWidget(
+      _app(
+        _ctl(const LoginResponse(status: 401, error: 'invalid_credentials')),
+        ok: (s) => got = s,
+      ),
+    );
     await _fill(t);
     expect(find.text('账号或口令不正确'), findsOneWidget);
     expect(got, isNull);
@@ -52,20 +58,24 @@ void main() {
 
   testWidgets('家长账号（kind=PARENT）不能从学生入口登录', (t) async {
     LoginSuccess? got;
-    await t.pumpWidget(_app(
-      _ctl(const LoginResponse(status: 200, userId: 'p1', kind: 'PARENT')),
-      ok: (s) => got = s,
-    ));
+    await t.pumpWidget(
+      _app(
+        _ctl(const LoginResponse(status: 200, userId: 'p1', kind: 'PARENT')),
+        ok: (s) => got = s,
+      ),
+    );
     await _fill(t);
     expect(find.text('账号或口令不正确'), findsOneWidget);
     expect(got, isNull);
   });
 
   testWidgets('上线开关关闭：只显示说明，没有输入框', (t) async {
-    await t.pumpWidget(_app(
-      _ctl(const LoginResponse(status: 200, userId: 's1', kind: 'STUDENT')),
-      enabled: false,
-    ));
+    await t.pumpWidget(
+      _app(
+        _ctl(const LoginResponse(status: 200, userId: 's1', kind: 'STUDENT')),
+        enabled: false,
+      ),
+    );
     expect(find.byKey(const Key('studentLoginClosed')), findsOneWidget);
     expect(find.byKey(const Key('studentLoginName')), findsNothing);
   });

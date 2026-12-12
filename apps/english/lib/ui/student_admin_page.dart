@@ -23,8 +23,7 @@ class StudentAdminPage extends StatefulWidget {
 
 /// 错误码到提示文案。
 String studentAdminErrorText(StudentAdminError e) => switch (e) {
-  StudentAdminError.badRequest =>
-    '登录名需 4–16 位小写字母或数字，口令需 6–32 位且不能与登录名相同',
+  StudentAdminError.badRequest => '登录名需 4–16 位小写字母或数字，口令需 6–32 位且不能与登录名相同',
   StudentAdminError.loginNameTaken => '这个登录名已被使用，请换一个',
   StudentAdminError.noSeat => '学生名额已满',
   StudentAdminError.forbidden => '登录已失效或无权操作，请重新登录',

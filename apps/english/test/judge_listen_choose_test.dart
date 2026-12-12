@@ -2,8 +2,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/judge_listen_choose.dart';
 
 void main() {
-  ListenChooseJudgement j({int answer = 1, int? chosen = 1, int n = 3, bool audio = true}) =>
-      judgeListenChoose(answerIndex: answer, chosen: chosen, optionCount: n, hasAudio: audio);
+  ListenChooseJudgement j({
+    int answer = 1,
+    int? chosen = 1,
+    int n = 3,
+    bool audio = true,
+  }) => judgeListenChoose(
+    answerIndex: answer,
+    chosen: chosen,
+    optionCount: n,
+    hasAudio: audio,
+  );
 
   test('答对得 1 分', () {
     expect(j().verdict, JudgeVerdict.correct);

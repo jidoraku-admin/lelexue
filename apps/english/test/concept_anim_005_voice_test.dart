@@ -36,7 +36,9 @@ void main() {
 
   test('第 6 镜标记玩家名槽位；第 4 镜带用法提示', () {
     expect(
-        subs.firstWhere((s) => s['shot'] == 'c5-6')['player_name_slot'], isTrue);
+      subs.firstWhere((s) => s['shot'] == 'c5-6')['player_name_slot'],
+      isTrue,
+    );
     expect(subs.firstWhere((s) => s['shot'] == 'c5-4')['hint_zh'], isNotNull);
   });
 }

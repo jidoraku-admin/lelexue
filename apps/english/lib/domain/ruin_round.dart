@@ -66,8 +66,8 @@ class RuinRound {
   }
 
   RuinRound._(this.ruins, this.overflow)
-      : _correct = List.filled(ruins.length, 0),
-        _wrong = [for (final _ in ruins) <String>[]];
+    : _correct = List.filled(ruins.length, 0),
+      _wrong = [for (final _ in ruins) <String>[]];
 
   final List<Ruin> ruins;
 
@@ -112,16 +112,20 @@ class RuinRound {
     final out = <RuinResult>[];
     for (var i = 0; i < ruins.length; i++) {
       final total = ruins[i].questions.length;
-      out.add(RuinResult(
-        knowledgePointId: ruins[i].knowledgePointId,
-        correct: _correct[i],
-        total: total,
-        repaired: _correct[i] / total >= spacedReviewPassRate,
-        next: ruins[i]
-            .schedule
-            .review(correct: _correct[i], total: total, today: today),
-        wrongQuestionIds: List.unmodifiable(_wrong[i]),
-      ));
+      out.add(
+        RuinResult(
+          knowledgePointId: ruins[i].knowledgePointId,
+          correct: _correct[i],
+          total: total,
+          repaired: _correct[i] / total >= spacedReviewPassRate,
+          next: ruins[i].schedule.review(
+            correct: _correct[i],
+            total: total,
+            today: today,
+          ),
+          wrongQuestionIds: List.unmodifiable(_wrong[i]),
+        ),
+      );
     }
     return out;
   }

@@ -51,10 +51,13 @@ Future<void> openLegal(
     doc = await (loader ?? LegalPage.load)(asset);
   } catch (_) {
     doc = const LegalDocument(
-        title: '法务文档', version: '', reviewed: false, body: '');
+      title: '法务文档',
+      version: '',
+      reviewed: false,
+      body: '',
+    );
   }
   if (!context.mounted) return;
-  await Navigator.of(context).push(
-    MaterialPageRoute<void>(builder: (_) => LegalPage(document: doc)),
-  );
+  await Navigator.of(context)
+      .push(MaterialPageRoute<void>(builder: (_) => LegalPage(document: doc)));
 }

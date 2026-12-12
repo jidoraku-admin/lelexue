@@ -72,8 +72,11 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
       _busy = true;
       _message = null;
     });
-    final e = await widget.controller
-        .changePassword(_name.text, _password.text, _newPassword.text);
+    final e = await widget.controller.changePassword(
+      _name.text,
+      _password.text,
+      _newPassword.text,
+    );
     if (!mounted) return;
     setState(() {
       _busy = false;
