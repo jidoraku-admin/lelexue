@@ -1,0 +1,53 @@
+// 第三章 Boss 题目读取（PH-306，决定 0024、0034）。
+//
+// 题库文件为 S-13 契约 v1（assets/data/ch03-boss.json）；备用题以 params.role = reserve 标记。
+import '../ch03_boss_logic.dart';
+import 'choice_level.dart' show LevelFormatException;
+import 'question_bank.dart';
+
+const ch03BossAsset = 'assets/data/ch03-boss.json';
+
+/// 第三章 Boss 的正式题与备用题。
+class Ch03BossQuestions {
+  const Ch03BossQuestions({required this.formal, required this.reserve});
+
+  final List<Ch03BossQuestion> formal;
+  final Map<Ch03BossPoint, Ch03BossQuestion> reserve;
+
+  factory Ch03BossQuestions.fromBank(QuestionBank bank) {
+    final formal = <Ch03BossQuestion>[];
+    final reserve = <Ch03BossPoint, Ch03BossQuestion>{};
+    for (final it in bank.items) {
+      final q = _question(it);
+      if (it.params['role'] == 'reserve') {
+        if (reserve.containsKey(q.point)) {
+          throw LevelFormatException('${it.id} 的备用题知识点重复');
+        }
+        reserve[q.point] = q;
+      } else {
+        formal.add(q);
+      }
+    }
+    return Ch03BossQuestions(formal: formal, reserve: reserve);
+  }
+
+  static Ch03BossQuestion _question(BankItem it) {
+    // 知识点 k001–k004 对应教材第 1–4 节。
+    final point = switch (it.knowledgePoint) {
+      'physics.g8.v1.u03.k001' => Ch03BossPoint.s1,
+      'physics.g8.v1.u03.k002' => Ch03BossPoint.s2,
+      'physics.g8.v1.u03.k003' => Ch03BossPoint.s3,
+      'physics.g8.v1.u03.k004' => Ch03BossPoint.s4,
+      final kp => throw LevelFormatException('${it.id} 的知识点不属于第三章：$kp'),
+    };
+    final index = it.correctIndex;
+    if (index == null) throw LevelFormatException('${it.id} 不是选择题');
+    return Ch03BossQuestion(
+      it.stem,
+      point: point,
+      options: it.options,
+      correctIndex: index,
+      explanation: it.explanation,
+    );
+  }
+}
