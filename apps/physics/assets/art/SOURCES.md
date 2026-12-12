@@ -8,6 +8,16 @@
 | --- | --- | --- |
 | story/ch2/valley-bg.svg | PH-U2-A-009 | 回声山谷场景底图：谷口、两侧山壁、玻璃罩台；暖色低饱和，静态无动效，图内无字 |
 
+## 第 2 章第 1 段分镜静态插图（PH-206，#2859）
+
+通用字段同上（工具 = Claude Sonnet 5.5 手写 SVG；生成日期 = 2026-12-12；`authored_by` = `ai`；人工修改 = 否）。对应需求 PH-U2-A-001（段 1 动画）的分镜静帧，静态、图内无字、无闪烁。
+
+| 文件 | 需求 id | 提示词摘要 |
+| --- | --- | --- |
+| story/ch2/e1-s1-string.svg | PH-U2-A-001（E1-S1） | 琴弦振动：弦的两个振动极限位置与声波弧线 |
+| story/ch2/e1-s2-vacuum-bell.svg | PH-U2-A-001（E1-S2） | 玻璃罩内的铃、抽气口与管道，铃周围声波变淡 |
+| story/ch2/e1-s3-media.svg | PH-U2-A-001（E1-S3） | 空气、水、固体三种介质中的同心圆传声 |
+
 # 物理第 3 章美术来源记录（PH-306，物理-65，#5）
 
 依据：docs/product/physics-ch3-asset-requests.md；决定 0026、0048。通用字段同第 2 章（工具 = Claude Sonnet 5.5 手写 SVG；生成日期 = 2026-12-12；`authored_by` = `ai`；人工修改 = 否）。
@@ -18,3 +28,7 @@
 | story/ch3/f1-s1.svg | PH-U3-A-001 | 段1 F1-S1：两支温度计，液柱一高一低，箭头示受热上升、受冷下降；静态，无字 |
 | story/ch3/f1-s2.svg | PH-U3-A-001 | 段1 F1-S2：冰水与沸水旁各一条刻线；静态，无字 |
 | story/ch3/f1-s3.svg | PH-U3-A-001 | 段1 F1-S3：校准后读数稳定，对勾；静态，无字 |
+| story/ch3/seg1-thermometer.svg | PH-U3-A-001 静态插图 | 段1温度计与冰水、热水两杯；静态，图内无字 |
+| story/ch3/seg2-melting.svg | PH-U3-A-003 静态插图 | 段2海波与石蜡两杯及温度计；静态，图内无字 |
+| story/ch3/seg3-boiling.svg | PH-U3-A-005 静态插图 | 段3烧杯沸腾冒泡与水蒸气；静态，图内无字，无真实烹饪操作 |
+| story/ch3/seg4-hoarfrost.svg | PH-U3-A-007 静态插图 | 段4挂霜枝头与冰晶；静态，图内无字 |
