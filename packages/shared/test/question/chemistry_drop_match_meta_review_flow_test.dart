@@ -32,6 +32,11 @@ void main() {
         expect(RegExp(r'^chemistry\.g9\.v1\.u\d\d\.k\d{3}$').hasMatch(kp),
             isTrue,
             reason: kp);
+        // 知识点所属单元须与文件所属单元一致。
+        final m = RegExp(r'(?:chemistry-u(\d)-|unit(\d)_)').firstMatch(path)!;
+        final unit = int.parse(m.group(1) ?? m.group(2)!);
+        expect(kp.contains('.u${unit.toString().padLeft(2, '0')}.'), isTrue,
+            reason: '$path -> $kp');
       });
     });
   });
