@@ -1,0 +1,20 @@
+// PH-206 段 1 分镜插画核对（PH-U2-A-001，Refs #2859）：静态、无文字、有来源记录。
+import 'dart:io';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  const files = ['e1-s1-string.svg', 'e1-s2-bell-jar.svg', 'e1-s3-media.svg'];
+  for (final f in files) {
+    test('$f 合规', () {
+      final file = File('assets/art/story/ch2/$f');
+      expect(file.existsSync(), isTrue);
+      expect(file.lengthSync() < 150 * 1024, isTrue);
+      final s = file.readAsStringSync();
+      expect(s.contains('viewBox="0 0 1280 720"'), isTrue);
+      for (final bad in ['<text', '<animate', '<script', 'href=', '<image']) {
+        expect(s.contains(bad), isFalse, reason: bad);
+      }
+      expect(File('assets/art/SOURCES.md').readAsStringSync().contains(f), isTrue);
+    });
+  }
+}
