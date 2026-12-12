@@ -52,6 +52,18 @@ const ch02KnowledgePointNames = <String, String>{
   'physics.g8.v1.u02.k006': '分贝与噪声控制',
 };
 
+/// 第四章复习题库文件（PH-406，物理-68）。
+const ch04ReviewAsset = 'assets/data/ch04-review.json';
+
+/// 第四章知识点名称（编号以 ch04-review.json 登记为准）。
+const ch04KnowledgePointNames = <String, String>{
+  'physics.g8.v1.u04.k001': '光沿直线传播的条件',
+  'physics.g8.v1.u04.k002': '反射定律',
+  'physics.g8.v1.u04.k003': '平面镜成像特点',
+  'physics.g8.v1.u04.k004': '折射时光线偏折方向',
+  'physics.g8.v1.u04.k005': '白光色散与三原色',
+};
+
 /// 第五章复习题库文件（PH-504，物理-41）。
 const ch05ReviewAsset = 'assets/data/ch05-review.json';
 
@@ -79,6 +91,12 @@ class ReviewSelector {
       : pointsPerSession = 3,
         questionsPerPoint = 2,
         names = ch02KnowledgePointNames;
+
+  /// 第四章：知识点名称换为第四章，其余参数不变。
+  const ReviewSelector.ch04(this.bank)
+      : pointsPerSession = 3,
+        questionsPerPoint = 2,
+        names = ch04KnowledgePointNames;
 
   /// 第五章：知识点名称换为第五章，其余参数不变。
   const ReviewSelector.ch05(this.bank)
