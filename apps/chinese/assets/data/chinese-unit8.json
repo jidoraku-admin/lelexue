@@ -1,0 +1,399 @@
+{
+  "subject": "chinese",
+  "stage": "primary",
+  "grade": 3,
+  "volume": 1,
+  "unit": 8,
+  "status": "unit8-lesson-assigned",
+  "note": "第 8 单元数据导入（CH-38）。字符取自 docs/data/chinese-g3a-unit-chars.json 第 8 单元（依 docs/source-texts p96/p99/p102/p104 与 docs/product/chinese-unit8-mapping.md 核对），玩法只映射到第一单元已有模板（0039 裁-6）；《司马光》文言只考词义，不转录原文；略读课题量从少；口语交际、习作、日积月累不做玩法。题目为原创，不含课文原文（0003）。偏旁采用通用部首，随 CH-05-c 结论复核；拼音与偏旁上线前按原书核对。",
+  "stepA_match": {
+    "pairs": [
+      {
+        "id": "si",
+        "char": "司",
+        "pinyin": "sī",
+        "lesson": 23
+      },
+      {
+        "id": "qi",
+        "char": "弃",
+        "pinyin": "qì",
+        "lesson": 23
+      },
+      {
+        "id": "shou",
+        "char": "授",
+        "pinyin": "shòu",
+        "lesson": 24
+      },
+      {
+        "id": "li",
+        "char": "励",
+        "pinyin": "lì",
+        "lesson": 24
+      },
+      {
+        "id": "xun",
+        "char": "迅",
+        "pinyin": "xùn",
+        "lesson": 25
+      },
+      {
+        "id": "duo",
+        "char": "夺",
+        "pinyin": "duó",
+        "lesson": 25
+      },
+      {
+        "id": "ci",
+        "char": "瓷",
+        "pinyin": "cí",
+        "lesson": 26
+      },
+      {
+        "id": "zhai",
+        "char": "债",
+        "pinyin": "zhài",
+        "lesson": 26
+      }
+    ]
+  },
+  "stepB_cardplay": {
+    "start": {
+      "id": "c-start-chi",
+      "char": "持",
+      "radical": "扌",
+      "lesson": 23
+    },
+    "hand": [
+      {
+        "id": "c-shou",
+        "char": "授",
+        "radical": "扌",
+        "lesson": 24
+      },
+      {
+        "id": "c-kang",
+        "char": "抗",
+        "radical": "扌",
+        "lesson": 26
+      },
+      {
+        "id": "c-die",
+        "char": "跌",
+        "radical": "足",
+        "lesson": 23
+      },
+      {
+        "id": "c-zhou",
+        "char": "洲",
+        "radical": "氵",
+        "lesson": 24
+      },
+      {
+        "id": "c-guo",
+        "char": "锅",
+        "radical": "钅",
+        "lesson": 26
+      },
+      {
+        "id": "c-ci",
+        "char": "瓷",
+        "radical": "瓦",
+        "lesson": 26
+      }
+    ]
+  },
+  "stepC_falling": {
+    "targets": [
+      {
+        "id": "t-chi",
+        "char": "持",
+        "radical": "扌",
+        "lesson": 23
+      },
+      {
+        "id": "t-shou",
+        "char": "授",
+        "radical": "扌",
+        "lesson": 24
+      },
+      {
+        "id": "t-kang",
+        "char": "抗",
+        "radical": "扌",
+        "lesson": 26
+      }
+    ],
+    "distractors": [
+      {
+        "id": "d-die",
+        "char": "跌",
+        "radical": "足",
+        "lesson": 23
+      },
+      {
+        "id": "d-zhou",
+        "char": "洲",
+        "radical": "氵",
+        "lesson": 24
+      },
+      {
+        "id": "d-guo",
+        "char": "锅",
+        "radical": "钅",
+        "lesson": 26
+      },
+      {
+        "id": "d-ci",
+        "char": "瓷",
+        "radical": "瓦",
+        "lesson": 26
+      }
+    ],
+    "question": "选出偏旁为「扌」的字"
+  },
+  "stepSentenceFill": {
+    "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 8 单元生字组成的词。",
+    "questions": [
+      {
+        "id": "sf1",
+        "lesson": 23,
+        "sentence": "他一不小心___倒在地上，膝盖摔破了。",
+        "options": [
+          "跌",
+          "铁",
+          "迭"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sf2",
+        "lesson": 23,
+        "sentence": "听到比赛获胜的消息，在场的人___大欢喜。",
+        "options": [
+          "偕",
+          "皆",
+          "阶"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sf3",
+        "lesson": 23,
+        "sentence": "遇到困难时，我们不能轻易放___。",
+        "options": [
+          "气",
+          "器",
+          "弃"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sf4",
+        "lesson": 24,
+        "sentence": "姐姐在国外___学多年，学成后回到了家乡。",
+        "options": [
+          "留",
+          "流",
+          "榴"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sf5",
+        "lesson": 24,
+        "sentence": "他学习十分___力，成绩进步很快。",
+        "options": [
+          "奴",
+          "努",
+          "怒"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sf6",
+        "lesson": 25,
+        "sentence": "一只兔子动作很___，一眨眼就跑远了。",
+        "options": [
+          "迅速",
+          "缓慢",
+          "安静"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sf7",
+        "lesson": 25,
+        "sentence": "他的手指被划破了，伤口流出了鲜___。",
+        "options": [
+          "雪",
+          "皿",
+          "血"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "sf8",
+        "lesson": 26,
+        "sentence": "妈妈把热腾腾的饭菜盛进一只___碗里。",
+        "options": [
+          "次",
+          "瓷",
+          "磁"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "sf9",
+        "lesson": 26,
+        "sentence": "大家团结一心，一起___击洪水。",
+        "options": [
+          "抗",
+          "炕",
+          "杭"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "sf10",
+        "lesson": 26,
+        "sentence": "听了这个感人的故事，她情不自___地流下了眼泪。",
+        "options": [
+          "紧",
+          "噤",
+          "禁"
+        ],
+        "answerIndex": 2
+      }
+    ]
+  },
+  "stepTransfer": {
+    "note": "举一反三：同类字词放入新语境的迁移选词题，学科内静态题。句子为语文对话原创，不复制课文原文（0003）。",
+    "questions": [
+      {
+        "id": "tr1",
+        "lesson": 23,
+        "sentence": "他坚___每天早晨跑步，身体越来越好。",
+        "options": [
+          "持",
+          "待",
+          "特"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr2",
+        "lesson": 24,
+        "sentence": "中国在亚洲，而法国在___洲。",
+        "options": [
+          "鸥",
+          "欧",
+          "呕"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr3",
+        "lesson": 24,
+        "sentence": "老师常常鼓___我们大胆发言。",
+        "options": [
+          "厉",
+          "历",
+          "励"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr4",
+        "lesson": 25,
+        "sentence": "他___忙赶到车站，生怕错过火车。",
+        "options": [
+          "葱",
+          "匆",
+          "总"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr5",
+        "lesson": 25,
+        "sentence": "小明在比赛中___得了第一名。",
+        "options": [
+          "夺",
+          "奔",
+          "奋"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr6",
+        "lesson": 26,
+        "sentence": "奶奶正在厨房的___台前做饭。",
+        "options": [
+          "灯",
+          "炮",
+          "灶"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr7",
+        "lesson": 26,
+        "sentence": "借了别人的钱，就要按时还___。",
+        "options": [
+          "债",
+          "责",
+          "渍"
+        ],
+        "answerIndex": 0
+      }
+    ]
+  },
+  "stepD_reading": {
+    "note": "阅读选择题（学科内静态题），围绕人物品质与细节。短文为语文对话原创，不复制课文原文（0003）。",
+    "passage": "小林的自行车坏了，他推着车走了很远的路。路上遇到一位老奶奶提着重重的菜篮子，小林二话不说，把篮子挂在车把上，陪她走回了家。到学校时，上课铃已经响了，他没有找借口，只是对老师说：“对不起，我迟到了。”",
+    "questions": [
+      {
+        "id": "r1",
+        "question": "小林为什么要推着车走路？",
+        "options": [
+          "自行车坏了",
+          "他不想骑车",
+          "天下雨了"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "r2",
+        "question": "路上小林帮了谁？",
+        "options": [
+          "一位老奶奶",
+          "一位老师",
+          "一个同学"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "r3",
+        "question": "小林到学校时发生了什么？",
+        "options": [
+          "上课铃已经响了",
+          "同学们都放学了",
+          "老师在等他"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "r4",
+        "question": "这段话主要表现了小林什么品质？",
+        "options": [
+          "乐于助人、不找借口",
+          "爱睡懒觉",
+          "胆小怕事"
+        ],
+        "answerIndex": 0
+      }
+    ]
+  }
+}
