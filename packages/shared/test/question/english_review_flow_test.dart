@@ -21,18 +21,19 @@ const sentFile = '../../docs/data/english-g3a-sentences.json';
 const audioIndex = '../../apps/english/assets/audio/audio_index.json';
 
 List<Map<String, dynamic>> load() {
-  final files = Directory(dir)
-      .listSync()
-      .whereType<File>()
-      .where((f) => RegExp(r'unit\d+_[^/]*\.json$').hasMatch(f.path))
-      .toList()
-    ..sort((a, b) => a.path.compareTo(b.path));
+  final files =
+      Directory(dir)
+          .listSync()
+          .whereType<File>()
+          .where((f) => RegExp(r'unit\d+_[^/]*\.json$').hasMatch(f.path))
+          .toList()
+        ..sort((a, b) => a.path.compareTo(b.path));
   final out = <Map<String, dynamic>>[];
   for (final f in files) {
     final d = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
     for (final q in (d['questions'] as List).cast<Map<String, dynamic>>()) {
-      final m =
-          RegExp(r'^english\.g(\d+)\.v(\d)\.').firstMatch(q['id'] as String)!;
+      final m = RegExp(r'^english\.g(\d+)\.v(\d)\.')
+          .firstMatch(q['id'] as String)!;
       out.add(<String, dynamic>{
         'subject': 'english',
         'stage': 'primary',
@@ -49,8 +50,7 @@ List<Map<String, dynamic>> load() {
 Iterable<Map<String, dynamic>> byKind(
   List<Map<String, dynamic>> all,
   String kind,
-) =>
-    all.where((q) => (q['answer'] as Map)['kind'] == kind);
+) => all.where((q) => (q['answer'] as Map)['kind'] == kind);
 
 void main() {
   final all = load();
@@ -85,8 +85,9 @@ void main() {
 
   test('第 3 节 #2：选择类选项互不相同，答案下标在范围内', () {
     for (final q in byKind(all, 'choice')) {
-      final texts =
-          (q['options'] as List).map((o) => (o as Map)['text']).toList();
+      final texts = (q['options'] as List)
+          .map((o) => (o as Map)['text'])
+          .toList();
       expect(texts.toSet().length, texts.length, reason: q['id'] as String);
       final i = (q['answer'] as Map)['index'] as int;
       expect(i >= 0 && i < texts.length, isTrue, reason: q['id'] as String);
@@ -191,9 +192,9 @@ void main() {
   test('第 3 节 #1：纯英文正确选项的单词均在词表或句型内（课文人名、冠词除外）', () {
     const allowed = <String>{
       'amy', 'mike', 'sam', 'lily', 'tom', 'white', 'an', 'the', 'mouse', //
-      // 第 5–6 单元题库：词表词的复数/第三人称变形与功能词
-      'bananas', 'oranges', 'grapes', 'lemons', 'apples', 'buys', 'drinks', //
-      'noodles', 'potatoes', 'vegetables', 'to', 'not', //
+      // Unit 4–6 新题：词表词的复数/三单变形与功能词
+      'bananas', 'oranges', 'grapes', 'lemons', 'apples', 'drinks', //
+      'noodles', 'potatoes', 'vegetables', 'buys', 'to', 'not', //
     };
     final vocab = jsonDecode(File(vocabFile).readAsStringSync()) as Map;
     final sent = jsonDecode(File(sentFile).readAsStringSync()) as Map;
@@ -238,8 +239,8 @@ void main() {
     List<String> tokens(String t) =>
         w.allMatches(t.toLowerCase()).map((m) => m[0]!).toList();
     Set<String> grams(List<String> t) => {
-          for (var i = 0; i + 8 <= t.length; i++) t.sublist(i, i + 8).join(' '),
-        };
+      for (var i = 0; i + 8 <= t.length; i++) t.sublist(i, i + 8).join(' '),
+    };
     // 来源：句型库按单元顺序拼接为一段参考文本。
     final ref = <String>{};
     for (final u in (sent['units'] as Map).values) {
@@ -271,25 +272,9 @@ void main() {
 
   test('第 2 节：题目顶层字段均在契约 v1 已知字段内（未知字段拒绝）', () {
     const known = <String>{
-      'id',
-      'subject',
-      'stage',
-      'grade',
-      'volume',
-      'unit',
-      'knowledgePoints',
-      'itemType',
-      'difficulty',
-      'stem',
-      'answer',
-      'source',
-      'version',
-      'status',
-      'explanation',
-      'review',
-      'options',
-      'level',
-      'validation',
+      'id', 'subject', 'stage', 'grade', 'volume', 'unit', 'knowledgePoints',
+      'itemType', 'difficulty', 'stem', 'answer', 'source', 'version', 'status',
+      'explanation', 'review', 'options', 'level', 'validation',
     };
     for (final q in all) {
       final extra = q.keys.where((k) => !known.contains(k)).toList();
@@ -306,16 +291,13 @@ void main() {
 
   test('第 2 节：题目 id 中的单元段与 unit 字段一致', () {
     for (final q in all) {
-      final seg =
-          RegExp(r'\.u(\d+)\.').firstMatch(q['id'] as String)!.group(1)!;
+      final seg = RegExp(r'\.u(\d+)\.').firstMatch(q['id'] as String)!.group(1)!;
       final u = int.parse('${q['unit']}'.replaceAll(RegExp(r'\D'), ''));
       expect(int.parse(seg), u, reason: q['id'] as String);
     }
   });
 
-  test(
-      '第 3 节 #6：level 与 difficulty 一致（level = min(difficulty, 3)，difficulty 为 1–5）',
-      () {
+  test('第 3 节 #6：level 与 difficulty 一致（level = min(difficulty, 3)，difficulty 为 1–5）', () {
     for (final q in all) {
       final d = q['difficulty'] as int;
       expect(d, inInclusiveRange(1, 5), reason: q['id'] as String);
