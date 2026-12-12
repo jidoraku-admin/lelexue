@@ -137,6 +137,33 @@
         "name": "问最好的朋友长什么样",
         "pattern": "Who is your best friend? What does he or she look like?"
       }
+    ],
+    "Unit 5": [
+      {
+        "id": "english.g3.v1.u05.k001",
+        "name": "问买什么饮料",
+        "pattern": "Let's buy some ___."
+      },
+      {
+        "id": "english.g3.v1.u05.k002",
+        "name": "同意与补充",
+        "pattern": "OK. / Let's buy some ___ too."
+      },
+      {
+        "id": "english.g3.v1.u05.k003",
+        "name": "问喜欢哪种水果",
+        "pattern": "Do you like ___?"
+      },
+      {
+        "id": "english.g3.v1.u05.k004",
+        "name": "说喜欢",
+        "pattern": "Yes, I do."
+      },
+      {
+        "id": "english.g3.v1.u05.k005",
+        "name": "说不喜欢",
+        "pattern": "No, I don't."
+      }
     ]
   }
 }
