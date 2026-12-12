@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:shared/core/core.dart';
+
 import '../scoring/chemistry_scoring.dart';
 
 /// 进度页（设计稿第 4.6 节：家长可看到学生掌握了哪些知识点）。
@@ -7,9 +9,17 @@ import '../scoring/chemistry_scoring.dart';
 /// 只读：状态依据掌握事件（答题达到掌握门槛），不依据学习时长。
 /// 进度只保留在本次打开期间；持久化依赖数据平台发布（#92）。
 class ProgressPage extends StatelessWidget {
-  const ProgressPage({super.key, required this.scoring});
+  const ProgressPage({
+    super.key,
+    required this.scoring,
+    this.masteryEvents = const [],
+  });
 
   final ChemistryScoring scoring;
+
+  /// 数据平台返回的本学生化学掌握事件（C1-07-b，D-18d）。
+  /// 事件里出现的（知识点，星级）显示已掌握；只认本学生、化学学科的事件。
+  final List<MasteryChanged> masteryEvents;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +39,11 @@ class ProgressPage extends StatelessWidget {
             for (final kp in entry.value)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: _KnowledgePointRow(kp: kp, scoring: scoring),
+                child: _KnowledgePointRow(
+                  kp: kp,
+                  scoring: scoring,
+                  events: masteryEvents,
+                ),
               ),
             const SizedBox(height: 8),
           ],
@@ -49,10 +63,15 @@ class ProgressPage extends StatelessWidget {
 }
 
 class _KnowledgePointRow extends StatelessWidget {
-  const _KnowledgePointRow({required this.kp, required this.scoring});
+  const _KnowledgePointRow({
+    required this.kp,
+    required this.scoring,
+    required this.events,
+  });
 
   final ChemistryKnowledgePoint kp;
   final ChemistryScoring scoring;
+  final List<MasteryChanged> events;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +97,14 @@ class _KnowledgePointRow extends StatelessWidget {
 
   String _statusOf(int level) {
     if (level == 3 && scoring.reviewInterval == null) return '尚未启用';
-    return scoring.isMastered(kp.id, level) ? '已掌握' : '未掌握';
+    final fromEvent = events.any(
+      (e) =>
+          e.subject == SubjectCode.chemistry &&
+          e.userId == scoring.userId &&
+          e.knowledgePointId == kp.id &&
+          e.level == level,
+    );
+    return fromEvent || scoring.isMastered(kp.id, level) ? '已掌握' : '未掌握';
   }
 }
 

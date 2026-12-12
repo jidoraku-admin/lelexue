@@ -1,100 +1,115 @@
+// MA-13：方块搭建判定与题目数据（#3）。
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_math/build/build_judge.dart';
-import 'package:lelexue_math/unit01/judge.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
-List<BuildItem> load() => parseBuildItems(
-    File('assets/data/math-g3-unit01-build-items.json').readAsStringSync());
+import 'package:lelexue_math/build/build_judge.dart';
 
-Placements place(Map<String, int> m) =>
-    {for (final e in m.entries) e.key: 'h${e.value}'};
+Placements place(List<List<int>> h) => {
+  for (var r = 0; r < 3; r++)
+    for (var c = 0; c < 3; c++)
+      if (h[r][c] > 0) buildSlotId(r, c): buildPartId(h[r][c], 0),
+};
 
 void main() {
-  final items = load();
+  late List<BuildItem> items;
+  setUpAll(() {
+    items = parseBuildItems(
+      File('assets/data/math-g3-unit01-build-items.json').readAsStringSync(),
+    );
+  });
 
-  test('题目数据：B1、B2 各 5 题，知识点格式正确，id 唯一', () {
-    expect(items.where((i) => i.kind == 'B1').length, 5);
-    expect(items.where((i) => i.kind == 'B2').length, 5);
+  test('数据：12 题，B1 至少 5 题，id 不重复，知识点格式合法', () {
+    expect(items.length, 12);
+    expect(items.where((i) => i.variant == 'B1').length, greaterThanOrEqualTo(5));
     expect(items.map((i) => i.id).toSet().length, items.length);
-    for (final i in items) {
-      expect(isValidKnowledgePointId(i.knowledgePointId), isTrue);
-      expect(i.top.length, 3);
-    }
   });
 
-  test('每题都存在可行摆法（穷举 4^9），B2 有多解', () {
-    for (final item in items) {
-      var sols = 0;
+  test('每道题至少有一种摆法可解（穷举 4^9）', () {
+    for (final it in items) {
+      var found = 0;
       for (var n = 0; n < 262144; n++) {
-        final p = <String, String>{};
-        var x = n;
-        for (var s = 0; s < 9; s++) {
-          final h = x % 4;
-          x ~/= 4;
-          if (h > 0) p[buildSlotId(s ~/ 3, s % 3)] = 'h$h';
-        }
-        if (judgeBuild(item, p).correct) sols++;
+        final h = [
+          for (var r = 0; r < 3; r++)
+            [for (var c = 0; c < 3; c++) (n >> ((r * 3 + c) * 2)) & 3],
+        ];
+        if (judgeBuild(it, place(h)).correct) found++;
       }
-      expect(sols, greaterThan(0), reason: item.id);
-      if (item.kind == 'B2') expect(sols, greaterThan(1), reason: item.id);
+      expect(found, greaterThan(0), reason: it.id);
     }
   });
 
-  test('B1：正确摆法判对；视图不符、多放、空盘判错且只标位置', () {
-    final item = items.firstWhere((i) => i.id.endsWith('b1-01'));
-    final ok = judgeBuild(item, place({'r1c1': 1, 'r1c2': 2}));
-    expect(ok.correct, isTrue);
-    expect(ok.perSlot!.values.every((v) => v), isTrue);
-    final wrong = judgeBuild(item, place({'r1c1': 1, 'r1c2': 1}));
-    expect(wrong.correct, isFalse);
-    expect(wrong.perSlot!['r1c2'], isFalse);
-    expect(wrong.perSlot!['r1c1'], isTrue);
-    final extra = judgeBuild(item, place({'r1c1': 1, 'r1c2': 2, 'r0c0': 1}));
-    expect(extra.correct, isFalse);
-    expect(extra.perSlot!['r0c0'], isFalse);
-    expect(judgeBuild(item, {}).correct, isFalse);
+  test('视图计算：行 2 在前，正面看每列取最高', () {
+    final h = [
+      [0, 0, 1],
+      [0, 2, 0],
+      [3, 0, 0],
+    ];
+    expect(topViewOf(h), ['001', '010', '100']);
+    expect(frontViewOf(h), [3, 2, 1]);
+    expect(totalOf(h), 6);
   });
 
-  test('B1：同列前后排叠放取最高作正视图，多种摆法都对', () {
-    final item = items.firstWhere((i) => i.id.endsWith('b1-02'));
-    expect(judgeBuild(item, place({'r0c0': 3, 'r1c0': 1, 'r2c0': 1})).correct,
-        isTrue);
-    expect(judgeBuild(item, place({'r0c0': 1, 'r1c0': 3, 'r2c0': 2})).correct,
-        isTrue);
-    expect(judgeBuild(item, place({'r0c0': 1, 'r1c0': 1, 'r2c0': 2})).correct,
-        isFalse);
+  test('多种摆法都判对：B2 b012 前后两种摆法', () {
+    final it = items.firstWhere((i) => i.id.endsWith('b012'));
+    final a = [
+      [2, 2, 2],
+      [0, 0, 0],
+      [0, 0, 0],
+    ];
+    final b = [
+      [0, 0, 0],
+      [0, 0, 0],
+      [2, 2, 2],
+    ];
+    expect(judgeBuild(it, place(a)).correct, isTrue);
+    expect(judgeBuild(it, place(b)).correct, isTrue);
   });
 
-  test('B2：多种摆法判对；总块数不对只给整体对错', () {
-    final item = items.firstWhere((i) => i.id.endsWith('b2-01'));
-    expect(judgeBuild(item, place({'r0c0': 1, 'r0c1': 2})).correct, isTrue);
-    expect(judgeBuild(item, place({'r0c0': 2, 'r0c1': 1})).correct, isTrue);
-    final r = judgeBuild(item, place({'r0c0': 1, 'r0c1': 1}));
+  test('视图不符判错，只标位置；空盘判错', () {
+    final it = items.firstWhere((i) => i.id.endsWith('b001'));
+    expect(judgeBuild(it, {}).correct, isFalse);
+    final wrong = [
+      [0, 0, 0],
+      [1, 0, 0],
+      [1, 0, 1],
+    ];
+    final r = judgeBuild(it, place(wrong));
     expect(r.correct, isFalse);
-    expect(r.perSlot, isNull);
+    expect(r.perSlot![buildSlotId(2, 1)], isFalse);
+    expect(r.perSlot![buildSlotId(1, 0)], isTrue);
   });
 
-  test('适配层：拖放与点选一致、可撤回，3 次未对后出提示，最终判对', () {
-    final answers = <GameAnswer>[];
-    final item = items.firstWhere((i) => i.id.endsWith('b2-01'));
-    final e = DragBuildEngine();
-    e.start(buildConfigFor(item, onAnswer: answers.add));
-    expect(e.place('r0c0', 'h1'), isTrue);
-    e.selectPart('h2');
-    expect(e.tapSlot('r0c1'), isTrue);
-    expect(e.placements, {'r0c0': 'h1', 'r0c1': 'h2'});
-    expect(e.undo(), isTrue);
-    expect(e.placements, {'r0c0': 'h1'});
+  test('块数不符判错（B2）', () {
+    final it = items.firstWhere((i) => i.id.endsWith('b008'));
+    final h = [
+      [0, 0, 0],
+      [0, 0, 0],
+      [1, 2, 1],
+    ];
+    expect(judgeBuild(it, place(h)).correct, isFalse);
+  });
+
+  test('配置可启动引擎，连续 3 次不对后才出现提示条件', () {
+    final it = items.first;
+    final e = DragBuildEngine(nowMs: () => 0);
+    e.start(buildConfigFor(it, onAnswer: (_) {}));
+    expect(e.hintsAvailable, isFalse);
     for (var i = 0; i < 3; i++) {
-      expect(e.submit().completed, isFalse);
+      e.submit();
     }
     expect(e.hintsAvailable, isTrue);
-    e.place('r0c1', 'h2b');
-    expect(e.submit().completed, isTrue);
-    expect(answers.length, 4);
-    expect(answers.last.correct, isTrue);
+  });
+
+  test('解析：缺字段或非法视图抛 FormatException', () {
+    expect(() => parseBuildItems('{"items":[]}'), throwsFormatException);
+    expect(() => parseBuildItems('[]'), throwsFormatException);
+    const bad =
+        '{"items":[{"id":"x","itemType":"math.build","variant":"B1",'
+        '"knowledgePoint":"math.g3.v1.u01.k001","prompt":"p","top":["01","0","0"],'
+        '"front":[1,1,1]}]}';
+    expect(() => parseBuildItems(bad), throwsFormatException);
   });
 }

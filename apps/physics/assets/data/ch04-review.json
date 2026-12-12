@@ -1,0 +1,680 @@
+{
+ "bank": "physics.g8.v1.u04.review",
+ "items": [
+  {
+   "id": "physics.g8.v1.u04.i701",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：光在同一种均匀介质中沿什么路径传播？"
+   },
+   "options": [
+    {
+     "text": "沿直线"
+    },
+    {
+     "text": "沿曲线"
+    },
+    {
+     "text": "沿折线"
+    },
+    {
+     "text": "绕着障碍物"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "光在同种均匀介质中沿直线传播。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i702",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：影子的形成说明了什么？"
+   },
+   "options": [
+    {
+     "text": "光会反射"
+    },
+    {
+     "text": "光沿直线传播"
+    },
+    {
+     "text": "光会折射"
+    },
+    {
+     "text": "光会色散"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "光被不透明物体挡住，后面形成暗区，这是光沿直线传播的结果。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i703",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：备选——要检验三个小孔是否在一条直线上，可以怎么做？"
+   },
+   "options": [
+    {
+     "text": "看光能否穿过三个孔"
+    },
+    {
+     "text": "用手摸"
+    },
+    {
+     "text": "用水浇"
+    },
+    {
+     "text": "用声音听"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "光沿直线传播，光能穿过三孔说明三孔在同一直线上。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i704",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：一束光以 30° 的入射角射到平面镜上，反射角是多少？"
+   },
+   "options": [
+    {
+     "text": "30°"
+    },
+    {
+     "text": "60°"
+    },
+    {
+     "text": "15°"
+    },
+    {
+     "text": "90°"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "反射角等于入射角。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i705",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：反射时，反射光线、入射光线与法线的关系是？"
+   },
+   "options": [
+    {
+     "text": "在同一平面内，分居法线两侧"
+    },
+    {
+     "text": "在不同平面内"
+    },
+    {
+     "text": "在法线同侧"
+    },
+    {
+     "text": "互相平行"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "反射光线、入射光线和法线在同一平面内，反射光线与入射光线分居法线两侧。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i706",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：备选——入射光线垂直射向镜面，反射角是多少？"
+   },
+   "options": [
+    {
+     "text": "0°"
+    },
+    {
+     "text": "90°"
+    },
+    {
+     "text": "45°"
+    },
+    {
+     "text": "180°"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "垂直入射时入射角为 0°，反射角也为 0°。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i707",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：人站在平面镜前 1.5 m，像到镜面的距离是多少？"
+   },
+   "options": [
+    {
+     "text": "1.5 m"
+    },
+    {
+     "text": "3 m"
+    },
+    {
+     "text": "0.75 m"
+    },
+    {
+     "text": "无法确定"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "平面镜成像时，像距等于物距。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i708",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：平面镜所成的像是什么性质？"
+   },
+   "options": [
+    {
+     "text": "正立、等大的虚像"
+    },
+    {
+     "text": "倒立、缩小的实像"
+    },
+    {
+     "text": "正立、放大的实像"
+    },
+    {
+     "text": "倒立、等大的虚像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "平面镜成正立、等大的虚像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i709",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：备选——人远离平面镜时，镜中像的大小怎样变化？"
+   },
+   "options": [
+    {
+     "text": "不变"
+    },
+    {
+     "text": "变大"
+    },
+    {
+     "text": "变小"
+    },
+    {
+     "text": "先大后小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "平面镜所成的像与物等大，大小不随距离改变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i710",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：光从空气斜射入水中，折射光线向哪个方向偏折？"
+   },
+   "options": [
+    {
+     "text": "靠近法线"
+    },
+    {
+     "text": "远离法线"
+    },
+    {
+     "text": "不偏折"
+    },
+    {
+     "text": "沿原方向反射"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "光从空气斜射入水中，折射角小于入射角，折射光线靠近法线。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i711",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：水中的筷子看起来「变弯」，是因为什么？"
+   },
+   "options": [
+    {
+     "text": "光的折射"
+    },
+    {
+     "text": "光的反射"
+    },
+    {
+     "text": "光的直线传播"
+    },
+    {
+     "text": "光的色散"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "水中筷子反射的光从水斜射入空气时发生折射，看起来位置变浅、变弯。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i712",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：备选——光垂直射向水面，传播方向会怎样？"
+   },
+   "options": [
+    {
+     "text": "不改变"
+    },
+    {
+     "text": "向法线偏"
+    },
+    {
+     "text": "远离法线"
+    },
+    {
+     "text": "被全部反射"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "垂直入射时光传播方向不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i713",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：太阳光通过三棱镜后被分成多种色光，这种现象叫什么？"
+   },
+   "options": [
+    {
+     "text": "光的色散"
+    },
+    {
+     "text": "光的反射"
+    },
+    {
+     "text": "光的直线传播"
+    },
+    {
+     "text": "光的折射成像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "白光经三棱镜分解成各色光，叫光的色散。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i714",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：光的三原色是哪三种？"
+   },
+   "options": [
+    {
+     "text": "红、绿、蓝"
+    },
+    {
+     "text": "红、黄、蓝"
+    },
+    {
+     "text": "黄、绿、紫"
+    },
+    {
+     "text": "红、橙、黄"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "光的三原色是红、绿、蓝。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i715",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：备选——彩虹的形成属于什么现象？"
+   },
+   "options": [
+    {
+     "text": "光的色散"
+    },
+    {
+     "text": "光的反射成像"
+    },
+    {
+     "text": "影子"
+    },
+    {
+     "text": "小孔成像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "雨后空气中的小水珠使太阳光发生色散，形成彩虹。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
