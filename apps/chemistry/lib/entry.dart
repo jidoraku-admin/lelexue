@@ -35,16 +35,29 @@ Widget buildSubjectEntry({
   Stage? stage,
   // 学科进度存储（0031 第 1 条）。未传入时用内存实现（仅开发与测试，不落盘）。
   ProgressStorage? storage,
+  // 掌握事件来源（C1-07-b，D-18d）。由平台出口提供后传入；未传入时学习进度页只显示本地计分。
+  MasteryEventSource? masteryEvents,
 }) {
-  return _ChemistryEntry(userId: userId, onExit: onExit, storage: storage);
+  return _ChemistryEntry(
+    userId: userId,
+    onExit: onExit,
+    storage: storage,
+    masteryEvents: masteryEvents,
+  );
 }
+
+/// 拉取当前用户的掌握事件。失败时调用方按空列表处理。
+typedef MasteryEventSource = Future<List<MasteryChanged>> Function();
 
 class _ChemistryEntry extends StatefulWidget {
   const _ChemistryEntry({
     required this.userId,
     required this.onExit,
     this.storage,
+    this.masteryEvents,
   });
+
+  final MasteryEventSource? masteryEvents;
 
   final UserId userId;
   final VoidCallback onExit;
@@ -100,9 +113,21 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       padding: const EdgeInsets.all(16),
       children: [
         ElevatedButton(
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => ProgressPage(scoring: _scoring)),
-          ),
+          onPressed: () async {
+            var events = const <MasteryChanged>[];
+            try {
+              events = await widget.masteryEvents?.call() ?? events;
+            } catch (_) {
+              // 平台出口不可用时退回本地计分，不影响进度页。
+            }
+            if (!context.mounted) return;
+            await Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) =>
+                    ProgressPage(scoring: _scoring, masteryEvents: events),
+              ),
+            );
+          },
           child: const Text('学习进度'),
         ),
         const SizedBox(height: 12),
