@@ -51,8 +51,21 @@ class _HubEntry extends StatelessWidget {
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop) onExit();
       },
-      // 未成年人限制与后台配置接入前 enabled 为 false，不累计、不提醒（EN-T-093）。
-      child: const ScreenTimeScope(child: UnitListPage()),
+      child: const _ScreenTimeGate(),
+    );
+  }
+}
+
+/// 服务端下发 playtime_limit 时才启用时长提醒（EN-T-093）。
+/// 后台时长配置接口未提供前不传 configProvider：未配置上限则不提醒。
+class _ScreenTimeGate extends StatelessWidget {
+  const _ScreenTimeGate();
+
+  @override
+  Widget build(BuildContext context) {
+    return ScreenTimeScope(
+      enabled: MinorModeScope.of(context).playtimeLimitEnforced,
+      child: const UnitListPage(),
     );
   }
 }
