@@ -1,0 +1,275 @@
+{
+  "_meta": {
+    "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
+    "subject": "chinese",
+    "unit": "第 5 单元（人教版三年级上册）词语接龙，CH-35",
+    "source": "按 CH-07-a 同字接龙规则原创出 4 题；接龙字均为本单元生字，词语为含该生字的通用规范词语",
+    "note": "原创题目，不含课文原文（0003）；status=draft，发布需审核记录；知识点按题编码 k051–k054；链规则放 params.chain，keys 与 options 一一对应"
+  },
+  "items": [
+    {
+      "id": "chinese.g3a.u05.i501",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "chinese.g3.v1.u05.k051"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「搭」。起始词语「搭车」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "搭配"
+        },
+        {
+          "text": "搭桥"
+        },
+        {
+          "text": "摇头"
+        },
+        {
+          "text": "翠绿"
+        },
+        {
+          "text": "静止"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 14,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "搭车",
+          "startKey": "搭",
+          "keys": [
+            "搭",
+            "搭",
+            "摇",
+            "翠",
+            "静"
+          ]
+        },
+        "hint": "看看哪些词语里也有「搭」字。"
+      },
+      "explanation": {
+        "text": "「搭配」「搭桥」都含有「搭」字，可以接在「搭车」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 第 14 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u05.i502",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "chinese.g3.v1.u05.k052"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「静」。起始词语「安静」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "静止"
+        },
+        {
+          "text": "平静"
+        },
+        {
+          "text": "悄然"
+        },
+        {
+          "text": "羽毛"
+        },
+        {
+          "text": "捕捉"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 14,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "安静",
+          "startKey": "静",
+          "keys": [
+            "静",
+            "静",
+            "悄",
+            "羽",
+            "捕"
+          ]
+        },
+        "hint": "看看哪些词语里也有「静」字。"
+      },
+      "explanation": {
+        "text": "「静止」「平静」都含有「静」字，可以接在「安静」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 第 14 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u05.i503",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "chinese.g3.v1.u05.k053"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「察」。起始词语「观察」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "察看"
+        },
+        {
+          "text": "考察"
+        },
+        {
+          "text": "喜欢"
+        },
+        {
+          "text": "盛开"
+        },
+        {
+          "text": "蒲公英"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 15,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "观察",
+          "startKey": "察",
+          "keys": [
+            "察",
+            "察",
+            "喜",
+            "盛",
+            "蒲"
+          ]
+        },
+        "hint": "看看哪些词语里也有「察」字。"
+      },
+      "explanation": {
+        "text": "「察看」「考察」都含有「察」字，可以接在「观察」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 第 15 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u05.i504",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u05",
+      "knowledgePoints": [
+        "chinese.g3.v1.u05.k054"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「劲」。起始词语「使劲」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "劲头"
+        },
+        {
+          "text": "干劲"
+        },
+        {
+          "text": "朝阳"
+        },
+        {
+          "text": "脸盆"
+        },
+        {
+          "text": "拢住"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 15,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "使劲",
+          "startKey": "劲",
+          "keys": [
+            "劲",
+            "劲",
+            "朝",
+            "脸",
+            "拢"
+          ]
+        },
+        "hint": "看看哪些词语里也有「劲」字。"
+      },
+      "explanation": {
+        "text": "「劲头」「干劲」都含有「劲」字，可以接在「使劲」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 5 单元 第 15 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
