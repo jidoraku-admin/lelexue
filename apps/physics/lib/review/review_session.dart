@@ -52,6 +52,17 @@ const ch02KnowledgePointNames = <String, String>{
   'physics.g8.v1.u02.k006': '分贝与噪声控制',
 };
 
+/// 第三章复习题库文件（PH-306，物理-65）。
+const ch03ReviewAsset = 'assets/data/ch03-review.json';
+
+/// 第三章知识点名称（编号以 ch03-review.json 登记为准）。
+const ch03KnowledgePointNames = <String, String>{
+  'physics.g8.v1.u03.k001': '温度计原理与摄氏温度',
+  'physics.g8.v1.u03.k002': '晶体与非晶体、熔点',
+  'physics.g8.v1.u03.k003': '沸腾吸热且温度不变',
+  'physics.g8.v1.u03.k004': '升华、凝华与三态循环',
+};
+
 /// 第四章复习题库文件（PH-406，物理-68）。
 const ch04ReviewAsset = 'assets/data/ch04-review.json';
 
@@ -104,6 +115,12 @@ class ReviewSelector {
       : pointsPerSession = 3,
         questionsPerPoint = 2,
         names = ch02KnowledgePointNames;
+
+  /// 第三章：知识点名称换为第三章，其余参数不变。
+  const ReviewSelector.ch03(this.bank)
+      : pointsPerSession = 3,
+        questionsPerPoint = 2,
+        names = ch03KnowledgePointNames;
 
   /// 第四章：知识点名称换为第四章，其余参数不变。
   const ReviewSelector.ch04(this.bank)
