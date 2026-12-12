@@ -2,6 +2,7 @@
 // 结束时把每个知识点的答对数与题数交给 [onFinished]，由调用方写回 [PhysicsReviewBook]。
 import 'package:material_ui/material_ui.dart';
 
+import '../story/rest_reminder_banner.dart';
 import 'review_session.dart';
 
 /// 一张复习卡的结果。
@@ -77,13 +78,20 @@ class _ReviewPageState extends State<ReviewPage> {
     }
     return Scaffold(
       appBar: AppBar(title: Text(widget.title)),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: widget.session.isEmpty
-            ? const Text('今天没有需要复习的知识点。')
-            : _finished
-                ? _summary()
-                : _question_(context),
+      body: Column(
+        children: [
+          const RestReminderBanner(),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: widget.session.isEmpty
+                  ? const Text('今天没有需要复习的知识点。')
+                  : _finished
+                      ? _summary()
+                      : _question_(context),
+            ),
+          ),
+        ],
       ),
     );
   }
