@@ -14,13 +14,13 @@ double _luminance(Color c) =>
     0.2126 * _channel(c.r) + 0.7152 * _channel(c.g) + 0.0722 * _channel(c.b);
 
 MaterialApp _app({bool playIntro = true}) => MaterialApp(
-      home: MathEntry(
-        userId: UserId('dev-test'),
-        onExit: () {},
-        loadUnit01Source: () async => '{}',
-        playIsland1Intro: playIntro,
-      ),
-    );
+  home: MathEntry(
+    userId: UserId('dev-test'),
+    onExit: () {},
+    loadUnit01Source: () async => '{}',
+    playIsland1Intro: playIntro,
+  ),
+);
 
 Future<void> _openUnit01(WidgetTester tester) async {
   await tester.tap(find.byKey(const Key('math-unit01')));

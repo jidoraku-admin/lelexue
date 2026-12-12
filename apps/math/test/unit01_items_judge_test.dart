@@ -34,8 +34,7 @@ void main() {
   test('每道题的选项为 答案 + 干扰项，三项互不重复', () {
     for (final item in items) {
       expect(item.options.length, 3, reason: item.id);
-      expect(item.options.toSet().length, item.options.length,
-          reason: item.id);
+      expect(item.options.toSet().length, item.options.length, reason: item.id);
       expect(item.options.first, item.answer, reason: item.id);
     }
   });
@@ -49,8 +48,11 @@ void main() {
   test('选中任一干扰项判为错误', () {
     for (final item in items) {
       for (final distractor in item.distractors) {
-        expect(judgeChoice(item, distractor), isFalse,
-            reason: '${item.id} 干扰项 $distractor');
+        expect(
+          judgeChoice(item, distractor),
+          isFalse,
+          reason: '${item.id} 干扰项 $distractor',
+        );
       }
     }
   });
@@ -58,8 +60,11 @@ void main() {
   test('选项之外的作答一律判为错误', () {
     for (final item in items) {
       expect(judgeChoice(item, ''), isFalse, reason: item.id);
-      expect(judgeChoice(item, '${item.answer}（非选项）'), isFalse,
-          reason: item.id);
+      expect(
+        judgeChoice(item, '${item.answer}（非选项）'),
+        isFalse,
+        reason: item.id,
+      );
     }
   });
 

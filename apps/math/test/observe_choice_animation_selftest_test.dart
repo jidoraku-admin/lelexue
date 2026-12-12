@@ -16,8 +16,9 @@ double _channel(double v) =>
 double _lum(Color c) =>
     0.2126 * _channel(c.r) + 0.7152 * _channel(c.g) + 0.0722 * _channel(c.b);
 
-Widget _app(List<Unit01Item> items) =>
-    MaterialApp(home: Scaffold(body: Unit01Page(items: items)));
+Widget _app(List<Unit01Item> items) => MaterialApp(
+  home: Scaffold(body: Unit01Page(items: items)),
+);
 
 void main() {
   final items = parseUnit01Items(File(_dataPath).readAsStringSync());

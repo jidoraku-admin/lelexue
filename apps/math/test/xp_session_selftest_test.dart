@@ -8,7 +8,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 // MA-07-d 自测：升级特效在会话内的触发与收尾；视觉健康验收（0043）。
-final _source = File('assets/data/math-g3-unit01-items.json').readAsStringSync();
+final _source = File('assets/data/math-g3-unit01-items.json')
+    .readAsStringSync();
 
 Future<void> _pumpEntry(WidgetTester tester) async {
   await tester.pumpWidget(
@@ -53,13 +54,17 @@ void main() {
       final mastered = (i + 1) % 5 == 0;
       // 第 15、30 题升级（等级 1→2、2→3）；经验提示叠在升级页之上。
       final levelUp = i + 1 == 15 || i + 1 == 30;
-      expect(find.byKey(const Key('xp-gain-text')),
-          mastered ? findsOneWidget : findsNothing,
-          reason: '第 ${i + 1} 题');
+      expect(
+        find.byKey(const Key('xp-gain-text')),
+        mastered ? findsOneWidget : findsNothing,
+        reason: '第 ${i + 1} 题',
+      );
       if (levelUp) await tester.pump(const Duration(milliseconds: 400));
-      expect(find.byKey(const Key('levelup-skip')),
-          levelUp ? findsOneWidget : findsNothing,
-          reason: '第 ${i + 1} 题');
+      expect(
+        find.byKey(const Key('levelup-skip')),
+        levelUp ? findsOneWidget : findsNothing,
+        reason: '第 ${i + 1} 题',
+      );
       if (find.byKey(const Key('levelup-skip')).evaluate().isNotEmpty) {
         levelUps++;
         await tester.tap(find.byKey(const Key('levelup-skip')));

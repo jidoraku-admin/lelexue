@@ -11,12 +11,14 @@ const _kp = 'math.g3.v1.u01.k001';
 
 void main() {
   test('3★ 声明与 mastery-rules/math.json 一致', () {
-    final json = jsonDecode(File(
-            '../../services/data-platform/src/main/resources/mastery-rules/math.json')
-        .readAsStringSync()) as Map<String, dynamic>;
-    final l3 = (json['rules'] as List)
-        .cast<Map<String, dynamic>>()
-        .firstWhere((r) => r['level'] == 3);
+    final json = jsonDecode(
+      File(
+        '../../services/data-platform/src/main/resources/mastery-rules/math.json',
+      ).readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final l3 = (json['rules'] as List).cast<Map<String, dynamic>>().firstWhere(
+      (r) => r['level'] == 3,
+    );
     expect(l3['metric'], 'spaced_review_pass');
     expect(l3['reviewGapDays'], mathLevel3Rule.reviewGapDays);
     expect(l3['minCount'], mathLevel3Rule.minPasses);
@@ -25,10 +27,11 @@ void main() {
   test('3★ 经验只发一次，数值同 1★', () {
     final ledger = XpLedger();
     const d = MasteryDraft(
-        knowledgePointId: 'math.g3.v1.u02.k001',
-        level: 3,
-        attempts: 1,
-        correct: 1);
+      knowledgePointId: 'math.g3.v1.u02.k001',
+      level: 3,
+      attempts: 1,
+      correct: 1,
+    );
     expect(ledger.award([d]), 10);
     expect(ledger.award([d]), 0);
   });
@@ -75,8 +78,10 @@ void main() {
   });
 
   test('知识点编号不合法时拒绝记录', () {
-    expect(() => MasteryTracker().record('physics.g8.v1.u01.k001', true),
-        throwsArgumentError);
+    expect(
+      () => MasteryTracker().record('physics.g8.v1.u01.k001', true),
+      throwsArgumentError,
+    );
   });
 
   test('合计按全部知识点累加', () {

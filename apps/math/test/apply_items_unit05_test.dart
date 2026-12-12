@@ -9,8 +9,8 @@ import 'package:lelexue_math/units/unit_manifest.dart';
 
 void main() {
   test('第 5 单元应用题与 docs/data 同源，54 题、9 个知识点各 6 题', () {
-    final asset =
-        File('assets/data/math-g3-unit05-apply-items.json').readAsStringSync();
+    final asset = File('assets/data/math-g3-unit05-apply-items.json')
+        .readAsStringSync();
     expect(
       asset,
       File('../../docs/data/math-g3-unit05-apply-items.json')
