@@ -19,8 +19,8 @@ class TreasureRound {
     int spots = 3,
     this.maxAttempts = 2,
     ListeningPlayer? player,
-  })  : questions = List.unmodifiable(bank.take(spots)),
-        player = player ?? ListeningPlayer() {
+  }) : questions = List.unmodifiable(bank.take(spots)),
+       player = player ?? ListeningPlayer() {
     _states = List.filled(questions.length, TreasureState.hidden);
   }
 

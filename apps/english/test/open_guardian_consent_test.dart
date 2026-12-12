@@ -78,9 +78,7 @@ void main() {
   });
 
   testWidgets('学生未知不打开', (t) async {
-    await t.pumpWidget(
-      _host(const NoStudentIdentity(), () async => _reviewed),
-    );
+    await t.pumpWidget(_host(const NoStudentIdentity(), () async => _reviewed));
     await t.tap(find.byKey(const Key('go')));
     await t.pumpAndSettle();
     expect(find.byType(GuardianConsentPage), findsNothing);
@@ -88,11 +86,7 @@ void main() {
 
   testWidgets('服务未配置不打开', (t) async {
     await t.pumpWidget(
-      _host(
-        HubStudentIdentity('s1'),
-        () async => _reviewed,
-        configured: false,
-      ),
+      _host(HubStudentIdentity('s1'), () async => _reviewed, configured: false),
     );
     await t.tap(find.byKey(const Key('go')));
     await t.pumpAndSettle();

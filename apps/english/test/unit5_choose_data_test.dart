@@ -6,10 +6,15 @@ import 'package:lelexue_english/domain/content_entry.dart';
 
 /// Unit 5 选择题数据检查（WBS 3.3，EN-T-017）：每个知识点不少于 20 题。
 void main() {
-  final bank = jsonDecode(File('assets/data/question_bank/unit5_choose.json').readAsStringSync())
-      as Map<String, dynamic>;
-  final unit = jsonDecode(File('assets/data/unit5.json').readAsStringSync()) as Map<String, dynamic>;
-  final kpIds = [for (final k in unit['knowledgePoints'] as List) (k as Map)['id'] as String];
+  final bank = jsonDecode(
+    File('assets/data/question_bank/unit5_choose.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final unit = jsonDecode(
+    File('assets/data/unit5.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final kpIds = [
+    for (final k in unit['knowledgePoints'] as List) (k as Map)['id'] as String,
+  ];
   final qs = (bank['questions'] as List).cast<Map<String, dynamic>>();
 
   test('id 唯一，题型为 choose', () {
@@ -22,10 +27,16 @@ void main() {
   test('每个知识点不少于 20 题，且 1、2、3 星都有题', () {
     expect(kpIds.length, 5);
     for (final kp in kpIds) {
-      final mine = qs.where((q) => (q['knowledgePoints'] as List).contains(kp)).toList();
+      final mine = qs
+          .where((q) => (q['knowledgePoints'] as List).contains(kp))
+          .toList();
       expect(mine.length, greaterThanOrEqualTo(20), reason: kp);
       for (final lv in [1, 2, 3]) {
-        expect(mine.where((q) => q['level'] == lv), isNotEmpty, reason: '$kp $lv★');
+        expect(
+          mine.where((q) => q['level'] == lv),
+          isNotEmpty,
+          reason: '$kp $lv★',
+        );
       }
     }
   });
@@ -34,10 +45,16 @@ void main() {
     for (final q in qs) {
       final id = q['id'] as String;
       for (final kp in q['knowledgePoints'] as List) {
-        expect(kKnowledgeCodePattern.hasMatch(kp as String), isTrue, reason: id);
+        expect(
+          kKnowledgeCodePattern.hasMatch(kp as String),
+          isTrue,
+          reason: id,
+        );
         expect(kpIds, contains(kp));
       }
-      final opts = [for (final o in q['options'] as List) (o as Map)['text'] as String];
+      final opts = [
+        for (final o in q['options'] as List) (o as Map)['text'] as String,
+      ];
       expect(opts.toSet().length, opts.length, reason: id);
       final lv = q['level'] as int;
       if (lv == 1) expect(opts.length, 3, reason: id);

@@ -26,7 +26,11 @@ void main() {
       for (final name in forbidden) {
         expect(source.contains(name), isFalse, reason: '$path 不应引用 $name');
       }
-      expect(RegExp(r'\bWord\b').hasMatch(source), isFalse, reason: '$path 不应使用 Word');
+      expect(
+        RegExp(r'\bWord\b').hasMatch(source),
+        isFalse,
+        reason: '$path 不应使用 Word',
+      );
     });
   }
 }

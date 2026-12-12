@@ -21,12 +21,10 @@ void main() {
   test('配音路径与 manifest 一致，c4-1、c4-6 无配音', () {
     final lines =
         (jsonDecode(
-              File(
-                '../../docs/data/english-u1-concept-anim-004-voice.json',
-              ).readAsStringSync(),
-            )
-            as Map)['lines']
-        as List;
+              File('../../docs/data/english-u1-concept-anim-004-voice.json')
+                  .readAsStringSync(),
+            ) as Map)['lines']
+            as List;
     final voiced = <String>{};
     for (final l in lines) {
       final shot = l['shot'] as String;
