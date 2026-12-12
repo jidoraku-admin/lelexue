@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch03_melting_observation.dart';
 import 'package:lelexue_physics/ch03_melting_observation_page.dart';
+import 'package:lelexue_physics/ch03_melting_series_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -26,6 +27,56 @@ void main() {
     expect(isMeltPredictionCorrect(MeltTrend.plateau, curves[0]), isTrue);
     expect(isMeltPredictionCorrect(MeltTrend.rising, curves[0]), isFalse);
     expect(meltConclusion(MeltTrend.rising, curves[0]), contains('48'));
+  });
+
+  final src = File('assets/data/ch03-melting-observation.json')
+      .readAsStringSync();
+  final qs = parseMeltQuestions(src);
+
+  test('选择题答案与曲线数据一致', () {
+    expect(qs.length, 2);
+    final mp = qs[0];
+    expect(
+      mp.options[mp.correctIndex],
+      '${curves[mp.curveIndex].meltingPoint} ℃',
+    );
+    final kind = qs[1];
+    expect(curves[kind.curveIndex].kind, 'amorphous');
+    expect(kind.options[kind.correctIndex], '非晶体');
+  });
+
+  test('凝固曲线状态标签先液后固；星级', () {
+    expect(stateLabel(curves[2], 1), '液');
+    expect(stateLabel(curves[2], 5), '固液共存');
+    expect(stateLabel(curves[2], 9), '固');
+    expect(meltStars(4, 5), 2);
+    expect(meltStars(3, 5), 1);
+    expect(meltStars(0, 5), 0);
+  });
+
+  testWidgets('整关 5 题全对得 2★', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(home: Ch03MeltingSeriesPage(source: src)),
+    );
+    for (final a in ['plateau', 'rising', 'plateau']) {
+      await tester.tap(find.byKey(Key('melt-predict-$a')));
+      await tester.pump();
+      for (var i = 0; i < 10; i++) {
+        await tester.tap(find.byKey(const Key('melt-step')));
+        await tester.pump();
+      }
+      await tester.tap(find.byKey(const Key('melt-compare')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('melt-series-next')));
+      await tester.pump();
+    }
+    for (final q in qs) {
+      await tester.tap(find.byKey(Key('melt-q-option-${q.correctIndex}')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('melt-series-next')));
+      await tester.pump();
+    }
+    expect(find.text('答对 5 / 5 题，获得 2★'), findsOneWidget);
   });
 
   testWidgets('先预测、看完曲线才能对照', (tester) async {
