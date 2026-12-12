@@ -190,6 +190,26 @@ void main() {
     }
   });
 
+  test('清单 #2：第一单元题干、选项、配对文字与配对解析均非空白', () {
+    for (final q in all) {
+      final id = q['id'] as String;
+      expect(((q['stem'] as Map)['text'] as String).trim(), isNotEmpty,
+          reason: id);
+      for (final o in (q['options'] as List?) ?? const []) {
+        expect((o['text'] as String).trim(), isNotEmpty, reason: id);
+      }
+    }
+    for (final q in matchItems()) {
+      final id = q['id'] as String;
+      for (final p in (q['answer'] as Map)['pairs'] as List) {
+        expect((p[0] as String).trim(), isNotEmpty, reason: id);
+        expect((p[1] as String).trim(), isNotEmpty, reason: id);
+      }
+      final e = (q['explanation'] as Map?)?['text'] as String?;
+      expect(e != null && e.trim().isNotEmpty, isTrue, reason: id);
+    }
+  });
+
   test('知识点前缀须为 chemistry（V5）', () {
     final bad = Map<String, dynamic>.from(all.first)
       ..['knowledgePoints'] = ['physics.g8.v1.u01.k001'];
