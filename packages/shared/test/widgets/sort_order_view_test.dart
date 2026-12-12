@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
@@ -8,7 +9,11 @@ void main() {
   const ids = ['a', 'b', 'c', 'd'];
   late List<SortResult> results;
 
-  SortEngine start({bool lock = false}) {
+  SortEngine start({
+    bool lock = false,
+    SortMode mode = SortMode.linear,
+    List<String> critical = const [],
+  }) {
     final e = SortEngine(nowMs: () => 0);
     e.start(SortConfig(
       onAnswer: (_) {},
@@ -18,6 +23,8 @@ void main() {
       expectedOrder: ids,
       shuffleSeed: 3,
       lockCorrect: lock,
+      mode: mode,
+      critical: critical,
     ));
     return e;
   }
@@ -76,7 +83,10 @@ void main() {
     await tester.pumpWidget(host(e));
     await tester.tap(find.text('检查'));
     await tester.pump();
-    final lockedIds = [for (final i in ids) if (e.isLocked(i)) i];
+    final lockedIds = [
+      for (final i in ids)
+        if (e.isLocked(i)) i
+    ];
     if (lockedIds.isEmpty) return; // 初始乱序恰无任何项在位时无锁定可测
     final before = e.order;
     await tester.tap(find.text('项${lockedIds.first}'));
@@ -85,5 +95,65 @@ void main() {
     await tester.tap(find.text('项$other'));
     await tester.pump();
     expect(e.order, before);
+  });
+
+  testWidgets('键盘：点选后方向键上移下移所选项，回车确认', (tester) async {
+    final e = start();
+    final got = <SortResult>[];
+    await tester.pumpWidget(host(e, on: got.add));
+    final id = e.order[2];
+    await tester.tap(find.text('项$id'));
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    await tester.pump();
+    expect(e.order.indexOf(id), 1);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    await tester.pump();
+    expect(e.order.indexOf(id), 0, reason: '到顶不越界');
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pump();
+    expect(e.order.indexOf(id), 1);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(got, hasLength(1), reason: '回车提交一次');
+    expect(results, hasLength(1));
+  });
+
+  testWidgets('循环模式：旋转后的顺序经视图提交也算全对', (tester) async {
+    final e = start(mode: SortMode.cyclic);
+    final got = <SortResult>[];
+    await tester.pumpWidget(host(e, on: got.add));
+    // 用点选换位把顺序摆成 b c d a（正确顺序的旋转）。
+    const want = ['b', 'c', 'd', 'a'];
+    for (var pos = 0; pos < want.length; pos++) {
+      if (e.order[pos] == want[pos]) continue;
+      await tester.tap(find.text('项${e.order[pos]}'));
+      await tester.pump();
+      await tester.tap(find.text('项${want[pos]}'));
+      await tester.pump();
+    }
+    expect(e.order, want);
+    await tester.tap(find.text('检查'));
+    await tester.pump();
+    expect(got.single.completed, isTrue);
+    expect(results.single.completed, isTrue);
+    expect(find.text('全部在位！'), findsOneWidget);
+  });
+
+  testWidgets('critical 的错位项经视图提交后在结果里透传', (tester) async {
+    final e = start(critical: ['a', 'b', 'c', 'd']);
+    final got = <SortResult>[];
+    await tester.pumpWidget(host(e, on: got.add));
+    await tester.tap(find.text('检查'));
+    await tester.pump();
+    final expected = [
+      for (final i in ids)
+        if (got.single.inPlace[i] == false) i
+    ];
+    expect(expected, isNotEmpty);
+    expect(got.single.misplacedCritical.toSet(), expected.toSet());
+    expect(results.single.misplacedCritical.toSet(), expected.toSet());
   });
 }
