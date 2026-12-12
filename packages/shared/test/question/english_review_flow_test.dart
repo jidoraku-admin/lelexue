@@ -301,4 +301,14 @@ void main() {
       expect(q['level'], d > 3 ? 3 : d, reason: q['id'] as String);
     }
   });
+
+  test('第 2 节：stem.text 非空；status 为 draft，version 为 1', () {
+    for (final q in all) {
+      final stem = q['stem'] as Map;
+      expect((stem['text'] as String).trim(), isNotEmpty,
+          reason: q['id'] as String);
+      expect(q['status'], 'draft', reason: q['id'] as String);
+      expect(q['version'], 1, reason: q['id'] as String);
+    }
+  });
 }
