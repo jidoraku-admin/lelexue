@@ -57,6 +57,33 @@ void main() {
     expect(find.text('这是虚拟实验，不替代课堂与实验室操作。'), findsOneWidget);
   });
 
+  testWidgets('C1-07-b：掌握事件显示已掌握，他人与他科事件不计', (tester) async {
+    MasteryChanged ev(int level, {UserId? u, SubjectCode? sub}) =>
+        MasteryChanged(
+          eventId: 'e-$level-${u?.value}-${sub?.name}',
+          userId: u ?? user,
+          subject: sub ?? SubjectCode.chemistry,
+          knowledgePointId: _k001,
+          level: level,
+          achievedAt: DateTime.utc(2026, 12, 15),
+        );
+    final s = ChemistryScoring(userId: user);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ProgressPage(
+          scoring: s,
+          masteryEvents: [
+            ev(2),
+            ev(1, u: UserId('other')),
+            ev(1, sub: SubjectCode.math),
+          ],
+        ),
+      ),
+    );
+    expect(find.text('2★ 应用：已掌握'), findsOneWidget);
+    expect(find.text('1★ 识别：已掌握'), findsNothing);
+  });
+
   testWidgets('入口中可从学习进度页回到同一份计分状态', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
