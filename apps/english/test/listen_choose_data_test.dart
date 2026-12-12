@@ -109,8 +109,8 @@ void main() {
     });
   }
 
-  // Unit 4、5 示范音尚未生成（WBS 9.6），此处只检查结构与判题，不检查音频索引。
-  for (final n in [4, 5]) {
+  // Unit 4、5、6 示范音尚未生成（WBS 9.6），此处只检查结构与判题，不检查音频索引。
+  for (final n in [4, 5, 6]) {
     group('Unit $n', () {
       final bank = jsonDecode(
         File('assets/data/question_bank/unit${n}_listen_choose.json')
