@@ -5,6 +5,8 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import 'ch02_pitch_observation.dart';
+import 'story/echo_story.dart';
+import 'story/story_chain.dart';
 
 class Ch02PitchObservationPage extends StatefulWidget {
   const Ch02PitchObservationPage({super.key, this.scenarios});
@@ -90,11 +92,37 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
       ? '回答正确。灯灯：「先想一想，再看结果，这样记得更牢。」'
       : '灯灯：「别急，调一调档位，看看波形有什么变化。」${s.followUp}';
 
+  // 回声山谷第 2 段（PH-206，前置于音调观测）：弹层可选观看，跳过或播完都不影响进度。
+  void _openStory() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: SingleChildScrollView(
+          child: StoryChain(
+            segments: [echoStory[1]],
+            service: echoServiceFor(),
+            animationKey: echoAnimationKey,
+            onFinished: (_) => Navigator.of(ctx).pop(),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final all = _scenarios;
     return Scaffold(
-      appBar: AppBar(title: const Text('第二章 声音 · 音调（观测）')),
+      appBar: AppBar(
+        title: const Text('第二章 声音 · 音调（观测）'),
+        actions: [
+          TextButton(
+            key: const Key('echo-story-open'),
+            onPressed: _openStory,
+            child: const Text('看回声故事'),
+          ),
+        ],
+      ),
       body: _error != null
           ? const Center(child: Text('关卡数据读取失败，请稍后再试。'))
           : all == null
