@@ -246,4 +246,12 @@ void main() {
       }
     }
   });
+
+  test('第 3 节 #6：level 与 difficulty 一致（level = min(difficulty, 3)，difficulty 为 1–5）', () {
+    for (final q in all) {
+      final d = q['difficulty'] as int;
+      expect(d, inInclusiveRange(1, 5), reason: q['id'] as String);
+      expect(q['level'], d > 3 ? 3 : d, reason: q['id'] as String);
+    }
+  });
 }
