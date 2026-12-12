@@ -72,6 +72,14 @@ class MutualWaitTest(unittest.TestCase):
         self.assertFalse(done_for(x, "PH-RV-67"))
         self.assertFalse(done_for({"status": "进行中（待 PH-RV-66 定稿；已退回）"}, "PH-RV-66"))
         self.assertFalse(done_for({"status": "未开始（待 PH-RV-66）"}, "PH-RV-66"))
+        self.assertTrue(done_for({"status": "进行中（PR #2251；回归核对通过，待总监验收）"}, "PH-RV-74"))
+
+    def test_review_target_excludes_self(self):
+        from review_dispatch import review_target_rows
+        rv = {"lane": "共通-115", "title": "审核 S-44-03 产出", "status": "待审"}
+        dev = {"lane": "共通-115", "title": "执行入口", "status": "已完成"}
+        rows = {"S-43-50": rv, "S-44-03": dev}
+        self.assertEqual(review_target_rows(rv, "共通-115", rows), [dev])
 
 
 if __name__ == "__main__":

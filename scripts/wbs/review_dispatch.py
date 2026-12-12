@@ -25,7 +25,8 @@ def review_target_rows(r, pre, rows):
     """「待审（<前置> 完成后当日处理）」的被审开发行。
     前置先按泳道号找（如「数学-08」）；找不到时按行号找（如「MA-12-b」「S-44-01」）；
     仍找不到（泳道号写错或为占位，如「数学-9001」「__NEW__」）时，取标题「<行号> 产出审核」中的行。"""
-    dev = [v for k, v in rows.items() if v["lane"].strip() == pre and "RV" not in k]
+    # 排除审核行自己：S-43-50 等审核行与被审行同一泳道号（共通-115），否则把自己当被审行，永远等自己完成
+    dev = [v for k, v in rows.items() if v["lane"].strip() == pre and "RV" not in k and v is not r]
     if dev:
         return dev
     if pre in rows and "RV" not in pre:
@@ -42,7 +43,11 @@ def done_for(x, rid):
     if effective_done(x):
         return True
     s = x["status"]
-    return s.startswith("进行中") and re.search(rf"待\s*{re.escape(rid)}(?![\w-])", s) is not None and "退回" not in s
+    if not s.startswith("进行中") or "退回" in s:
+        return False
+    # 写明在等本审核行，或泛称在等审核/验收结论（如 PH-117「进行中（PR #2251；…待总监验收）」与 PH-RV-74 互等）
+    return (re.search(rf"待\s*{re.escape(rid)}(?![\w-])", s) is not None
+            or re.search(r"待(审核泳道|总监验收|总监审核|验收结论|审核结论)", s) is not None)
 
 
 def pending_rows(key, rows, claimed):
