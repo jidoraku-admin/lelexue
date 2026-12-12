@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'ch02_pitch_observation.dart';
 import 'story/echo_story.dart';
+import 'story/rest_reminder_banner.dart';
 import 'story/story_chain.dart';
 
 class Ch02PitchObservationPage extends StatefulWidget {
@@ -150,6 +151,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        const RestReminderBanner(),
         Text('第 ${_index + 1} / ${all.length} 题'),
         const SizedBox(height: 8),
         Text(s.prompt),
