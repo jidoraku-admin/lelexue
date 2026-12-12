@@ -26,6 +26,14 @@ void main() {
           terms.addAll(ts);
         }
         expect(terms.toSet().length, terms.length, reason: '术语跨轮重复');
+        for (final k in ['meaning', 'explanation']) {
+          final vals = [
+            for (final r in rounds)
+              for (final i in (r['items'] as List).cast<Map>())
+                i[k].toString().trim()
+          ];
+          expect(vals.toSet().length, vals.length, reason: '$k 跨轮重复');
+        }
       });
     }
   });
