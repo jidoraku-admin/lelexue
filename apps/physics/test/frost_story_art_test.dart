@@ -35,7 +35,7 @@ void main() {
   });
   test('段1 关键帧静态、无文字、有来源记录', () {
     final src = File('assets/art/SOURCES.md').readAsStringSync();
-    for (final n in ['f1-s1', 'f1-s2', 'f1-s3', 'f2-s1', 'f2-s2', 'f2-s3']) {
+    for (final n in ['f1-s1', 'f1-s2', 'f1-s3', 'f2-s1', 'f2-s2', 'f2-s3', 'f3-s1', 'f3-s2', 'f3-s3']) {
       final f = File('assets/art/story/ch3/$n.svg');
       expect(f.existsSync(), isTrue, reason: n);
       final s = f.readAsStringSync();
