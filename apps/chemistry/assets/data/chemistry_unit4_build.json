@@ -2,7 +2,7 @@
   "note": "仅作教材实验示意，不在家操作。原创部件标签与解释，无剂量（F-01-d §3）。",
   "builds": [
     {
-      "id": "chemistry.g9.v1.u04.build.001",
+      "id": "chemistry.g9.v1.u04.build.003",
       "unit": 4,
       "knowledgePointId": "chemistry.g9.v1.u04.k001",
       "itemType": "build",
@@ -11,54 +11,97 @@
       "safety": "玻璃仪器轻拿轻放，不用手直接碰碎玻璃。",
       "options": {
         "slots": [
-          { "id": "sl1", "acceptsKind": ["paper"], "x": 0.2, "y": 0.2, "w": 0.3, "h": 0.18 },
-          { "id": "sl2", "acceptsKind": ["rod"], "x": 0.55, "y": 0.2, "w": 0.3, "h": 0.18 },
-          { "id": "sl3", "acceptsKind": ["funnel_tip"], "x": 0.55, "y": 0.6, "w": 0.3, "h": 0.18 }
+          {
+            "id": "sl1",
+            "acceptsKind": [
+              "paper"
+            ],
+            "x": 0.2,
+            "y": 0.2,
+            "w": 0.3,
+            "h": 0.18
+          },
+          {
+            "id": "sl2",
+            "acceptsKind": [
+              "rod"
+            ],
+            "x": 0.55,
+            "y": 0.2,
+            "w": 0.3,
+            "h": 0.18
+          },
+          {
+            "id": "sl3",
+            "acceptsKind": [
+              "funnel_tip"
+            ],
+            "x": 0.55,
+            "y": 0.6,
+            "w": 0.3,
+            "h": 0.18
+          }
         ],
         "parts": [
-          { "id": "p1", "kind": "paper", "label": "滤纸边缘低于漏斗口，紧贴漏斗内壁", "hint": "一贴二低三靠：滤纸要贴紧漏斗" },
-          { "id": "p2", "kind": "paper", "label": "滤纸边缘高于漏斗口", "hint": "液体会从滤纸上方漫出" },
-          { "id": "p3", "kind": "rod", "label": "玻璃棒引流，下端靠在三层滤纸一侧", "hint": "玻璃棒用来引流" },
-          { "id": "p4", "kind": "rod", "label": "直接倾倒，不用玻璃棒", "hint": "液体会冲破滤纸" },
-          { "id": "p5", "kind": "funnel_tip", "label": "漏斗下端管口紧靠烧杯内壁", "hint": "防止滤液溅出" },
-          { "id": "p6", "kind": "funnel_tip", "label": "漏斗下端悬在烧杯中央", "hint": "滤液会溅出" }
+          {
+            "id": "p1",
+            "kind": "paper",
+            "label": "滤纸边缘低于漏斗口，紧贴漏斗内壁",
+            "hint": "一贴二低三靠：滤纸要贴紧漏斗"
+          },
+          {
+            "id": "p2",
+            "kind": "paper",
+            "label": "滤纸边缘高于漏斗口",
+            "hint": "液体会从滤纸上方漫出"
+          },
+          {
+            "id": "p3",
+            "kind": "rod",
+            "label": "玻璃棒引流，下端靠在三层滤纸一侧",
+            "hint": "玻璃棒用来引流"
+          },
+          {
+            "id": "p4",
+            "kind": "rod",
+            "label": "直接倾倒，不用玻璃棒",
+            "hint": "液体会冲破滤纸"
+          },
+          {
+            "id": "p5",
+            "kind": "funnel_tip",
+            "label": "漏斗下端管口紧靠烧杯内壁",
+            "hint": "防止滤液溅出"
+          },
+          {
+            "id": "p6",
+            "kind": "funnel_tip",
+            "label": "漏斗下端悬在烧杯中央",
+            "hint": "滤液会溅出"
+          }
         ]
       },
-      "answer": { "placements": { "sl1": "p1", "sl2": "p3", "sl3": "p5" } },
-      "extra": { "layout": "free", "ordered": false, "critical": ["sl1"], "lockCorrect": false, "shuffleSeed": 17, "source": "人教版九年级上册 第四单元 实验4-2" },
+      "answer": {
+        "placements": {
+          "sl1": "p1",
+          "sl2": "p3",
+          "sl3": "p5"
+        }
+      },
+      "extra": {
+        "layout": "free",
+        "ordered": false,
+        "critical": [
+          "sl1"
+        ],
+        "lockCorrect": false,
+        "shuffleSeed": 17,
+        "source": "人教版九年级上册 第四单元 实验4-2"
+      },
       "explain": "过滤要做到「一贴二低三靠」：滤纸紧贴漏斗，边缘低于漏斗口，玻璃棒引流并靠在三层滤纸一侧，漏斗下端靠烧杯内壁。"
-    },
-    {
-      "id": "chemistry.g9.v1.u04.build.002",
-      "unit": 4,
-      "knowledgePointId": "chemistry.g9.v1.u04.k002",
-      "itemType": "build",
-      "level": 2,
-      "title": "X4-4 自制净水器的材料层顺序",
-      "safety": "自制净水器的水不能直接饮用；仅作教材活动示意，不在家操作。",
-      "options": {
-        "slots": [
-          { "id": "sl1", "acceptsKind": ["layer_top"], "x": 0.35, "y": 0.08, "w": 0.3, "h": 0.18 },
-          { "id": "sl2", "acceptsKind": ["layer_mid"], "x": 0.35, "y": 0.32, "w": 0.3, "h": 0.18 },
-          { "id": "sl3", "acceptsKind": ["layer_adsorb"], "x": 0.35, "y": 0.56, "w": 0.3, "h": 0.18 },
-          { "id": "sl4", "acceptsKind": ["layer_base"], "x": 0.35, "y": 0.8, "w": 0.3, "h": 0.18 }
-        ],
-        "parts": [
-          { "id": "p1", "kind": "layer_top", "label": "蓬松棉", "hint": "最上面先挡住大块杂质" },
-          { "id": "p2", "kind": "layer_mid", "label": "石英砂", "hint": "细砂粒滤去较小的不溶性杂质" },
-          { "id": "p3", "kind": "layer_adsorb", "label": "活性炭", "hint": "疏松多孔，能吸附色素和异味" },
-          { "id": "p4", "kind": "layer_base", "label": "小卵石", "hint": "颗粒大，托住上面的材料" },
-          { "id": "p5", "kind": "layer_mid", "label": "纱布（放在石英砂层位置）", "hint": "纱布孔隙太大，滤不掉细小杂质" },
-          { "id": "p6", "kind": "layer_adsorb", "label": "大块石头（放在吸附层位置）", "hint": "石头不能吸附色素和异味" }
-        ]
-      },
-      "answer": { "placements": { "sl1": "p1", "sl2": "p2", "sl3": "p3", "sl4": "p4" } },
-      "extra": { "layout": "free", "ordered": true, "critical": ["sl3"], "lockCorrect": false, "shuffleSeed": 13, "source": "人教版九年级上册 第四单元 跨学科实践活动3" },
-      "explain": "水自上而下依次经过蓬松棉、石英砂、活性炭、小卵石：先滤去不溶性杂质，再吸附色素异味。净化后仍含可溶物，不是纯水，不能直接饮用。"
     }
   ],
   "criticalTips": {
-    "chemistry.g9.v1.u04.build.001": "滤纸高出漏斗口，液体会从边缘漫出，过滤不干净。",
-    "chemistry.g9.v1.u04.build.002": "吸附层要用活性炭：它疏松多孔，才能吸附水中的色素和异味。"
+    "chemistry.g9.v1.u04.build.003": "滤纸高出漏斗口，液体会从边缘漫出，过滤不干净。"
   }
 }

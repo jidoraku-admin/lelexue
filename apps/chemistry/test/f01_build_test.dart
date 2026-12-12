@@ -13,6 +13,21 @@ List<BuildQuestion> _load() => parseBuildQuestions(
 );
 
 void main() {
+  test('X4-4、X5-1 搭建题通过校验且引擎可完成', () {
+    final qs = parseBuildQuestions(
+      File('assets/data/chemistry_unit4_5_build.json').readAsStringSync(),
+    );
+    expect(qs.length, 2);
+    for (final q in qs) {
+      expect(q.safety, isNotEmpty);
+      final e = DragBuildEngine()..start(q.toConfig(onAnswer: (_) {}));
+      for (final en in q.solution.entries) {
+        e.place(en.key, en.value);
+      }
+      expect(e.submit().completed, isTrue);
+    }
+  });
+
   test('数据通过校验且两道题的引擎可启动', () {
     final qs = _load();
     expect(qs.length, 2);
