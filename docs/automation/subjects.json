@@ -4,7 +4,7 @@
     {
       "key": "shared",
       "label": "共通",
-      "issue": 23,
+      "issue": 2654,
       "branch_prefix": "feat/shared-",
       "enabled": true,
       "parallel": true,
