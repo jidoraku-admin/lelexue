@@ -176,6 +176,32 @@
           "safetyNotice": "实验室制取气体与燃烧实验须在老师指导下进行，注意通风；一氧化碳有毒，切勿自行尝试。"
         }
       ]
+    },
+    {
+      "unit": 7,
+      "title": "第七单元",
+      "questionSets": [
+        {
+          "set": "U7A",
+          "quizTitle": "U7 燃烧条件与灭火原理",
+          "label": "U7 燃烧条件与灭火原理",
+          "review": false,
+          "safetyNotice": "燃烧与灭火实验须在老师指导下进行；遇到火情请立即撤离并拨打火警电话。"
+        },
+        {
+          "set": "U7B",
+          "quizTitle": "U7 燃料的安全使用与能量变化",
+          "label": "U7 燃料的安全使用与能量变化",
+          "review": false
+        },
+        {
+          "set": "U7C",
+          "quizTitle": "U7 化石能源与新能源",
+          "label": "U7 化石能源与新能源",
+          "review": false,
+          "safetyNotice": "点燃氢气前必须检验纯度；制取气体的实验须在老师指导下进行。"
+        }
+      ]
     }
   ]
 }
