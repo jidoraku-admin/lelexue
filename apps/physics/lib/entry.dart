@@ -4,6 +4,7 @@ import 'package:shared/core/core.dart';
 import 'ch01_boss_page.dart';
 import 'ch03_boiling_observation_page.dart';
 import 'ch03_melting_series_page.dart';
+import 'ch04_mirror_image_series_page.dart';
 import 'ch04_straight_light_series_page.dart';
 import 'ch02_boss_page.dart';
 import 'ch05_boss_page.dart';
@@ -212,6 +213,15 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               ),
             ),
             child: const Text('第四章 观测：光的直线传播（先预测再对照）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const Ch04MirrorImageSeriesPage(),
+              ),
+            ),
+            child: const Text('第四章 观测：平面镜成像（先预测再对照）'),
           ),
           const SizedBox(height: 12),
           ElevatedButton(
