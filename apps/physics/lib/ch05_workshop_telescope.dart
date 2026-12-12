@@ -134,6 +134,14 @@ bool predictionMatches(int choice, LensResult r) {
   return choice == idx;
 }
 
+/// 星级（适配层按 attempt 决定，框架不计分）：第 1–2 次搭建通过且预测正确 3★；
+/// 第 3–4 次通过或预测错 2★；其余 1★。
+int telescopeStars({required int attempt, required bool predictionOk}) {
+  if (attempt <= 2 && predictionOk) return 3;
+  if (attempt <= 4) return 2;
+  return 1;
+}
+
 enum GapQuality { clear, slightlyBlurred, blurred }
 
 /// 间距档位（相对两焦距之和的偏移厘米）：判定只比较档位区间。
