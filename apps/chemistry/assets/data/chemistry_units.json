@@ -76,6 +76,31 @@
           "safetyNotice": "铁丝燃烧时瓶底放少量水或细沙，不直视强光。"
         }
       ]
+    },
+    {
+      "unit": 3,
+      "title": "第三单元",
+      "questionSets": [
+        {
+          "set": "U3A",
+          "quizTitle": "U3 分子的性质与变化",
+          "label": "U3 分子的性质与变化",
+          "review": false,
+          "safetyNotice": "实验探究（如浓氨水）须在老师指导下进行，注意通风。"
+        },
+        {
+          "set": "U3B",
+          "quizTitle": "U3 原子的构成与离子",
+          "label": "U3 原子的构成与离子",
+          "review": false
+        },
+        {
+          "set": "U3C",
+          "quizTitle": "U3 元素与相对原子质量",
+          "label": "U3 元素与相对原子质量",
+          "review": false
+        }
+      ]
     }
   ]
 }
