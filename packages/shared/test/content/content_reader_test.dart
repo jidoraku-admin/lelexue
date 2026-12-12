@@ -167,6 +167,24 @@ void main() {
     expect(r.readQuestions(id), hasLength(1));
   });
 
+  test('从未同步的包读题返回空表', () {
+    final r = ContentReader(FakeTransport(), MemoryContentStore());
+    expect(r.readQuestions(id), isEmpty);
+  });
+
+  test('校验失败且本地从未有包：保留空状态并返回 integrityFailed', () async {
+    final t = FakeTransport()..publish([item(1)]);
+    t.corrupt.add(1);
+    final store = MemoryContentStore();
+    final r = ContentReader(t, store);
+    final res = await r.sync(id);
+    expect(res.outcome, SyncOutcome.keptOld);
+    expect(res.version, isNull);
+    expect(res.error!.code, ContentError.integrityFailed);
+    expect(store.current(id), isNull);
+    expect(r.readQuestions(id), isEmpty);
+  });
+
   test('学科适配器含未发布题时组装失败', () {
     final bad = item(1)..['status'] = 'draft';
     expect(
