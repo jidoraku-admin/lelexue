@@ -9,6 +9,7 @@ import 'ch05_lens_concept_page.dart';
 import 'data/ch02_boss_questions.dart';
 import 'data/ch05_boss_questions.dart';
 import 'ch02_pitch_observation_page.dart';
+import 'story/echo_story.dart';
 import 'choice_level_page.dart';
 import 'core/slice_progress.dart';
 import 'data/ch01_questions.dart';
@@ -92,7 +93,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     }
     if (!mounted) return;
     await Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => ChoiceLevelPage(level: level)));
+        .push(MaterialPageRoute(builder: (_) => ChoiceLevelPage(
+              level: level,
+              story: switch (level.id) {
+                'ch02-sound-concept' => echoStory[0],
+                'ch02-sound-application' => echoStory[2],
+                _ => null,
+              },
+            )));
   }
 
   Future<void> _open(SliceLevel level) async {
