@@ -81,6 +81,7 @@ void main() {
     2: unit2GrammarNotes,
     3: unit3GrammarNotes,
     4: unit4GrammarNotes,
+    5: unit5GrammarNotes,
   }.entries) {
     test('Unit ${e.key} 语法讲解映射的句型都是本单元句型且出现在关卡中（EN-T-017）', () {
       final raw = File('assets/data/unit${e.key}.json').readAsStringSync();
