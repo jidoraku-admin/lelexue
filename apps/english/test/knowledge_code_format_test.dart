@@ -13,6 +13,7 @@ void main() {
     'unit1.json': 'Unit 1',
     'unit2.json': 'Unit 2',
     'unit3.json': 'Unit 3',
+    'unit4.json': 'Unit 4',
   };
 
   for (final entry in files.entries) {
