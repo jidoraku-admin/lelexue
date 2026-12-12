@@ -15,3 +15,7 @@
 | 文件 | 需求 id | 提示词摘要 |
 | --- | --- | --- |
 | story/ch3/frost-bg.svg | PH-U3-A-009 | 雾凇工坊场景底图：小屋、模拟炉、挂白霜的枝头；低饱和，静态无动效，图内无字 |
+| story/ch3/seg1-thermometer.svg | PH-U3-A-001 静态插图 | 段1温度计与冰水、热水两杯；静态，图内无字 |
+| story/ch3/seg2-melting.svg | PH-U3-A-003 静态插图 | 段2海波与石蜡两杯及温度计；静态，图内无字 |
+| story/ch3/seg3-boiling.svg | PH-U3-A-005 静态插图 | 段3烧杯沸腾冒泡与水蒸气；静态，图内无字，无真实烹饪操作 |
+| story/ch3/seg4-hoarfrost.svg | PH-U3-A-007 静态插图 | 段4挂霜枝头与冰晶；静态，图内无字 |
