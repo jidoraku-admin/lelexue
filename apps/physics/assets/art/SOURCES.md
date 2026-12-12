@@ -17,6 +17,9 @@
 | story/ch2/e1-s1-string.svg | PH-U2-A-001（E1-S1） | 琴弦振动：弦的两个振动极限位置与声波弧线 |
 | story/ch2/e1-s2-vacuum-bell.svg | PH-U2-A-001（E1-S2） | 玻璃罩内的铃、抽气口与管道，铃周围声波变淡 |
 | story/ch2/e1-s3-media.svg | PH-U2-A-001（E1-S3） | 空气、水、固体三种介质中的同心圆传声 |
+| story/ch2/e2-s1-strings.svg | PH-U2-A-003（E2-S1） | 粗细两根弦：粗弦振幅大、波形疏，细弦波形密；静态，图内无字 |
+| story/ch2/e2-s2-tension.svg | PH-U2-A-003（E2-S2） | 拉紧弦前后两条波形曲线（疏→密）与调弦旋钮；静态，图内无字 |
+| story/ch2/e2-s3-summary.svg | PH-U2-A-003（E2-S3） | 小结：低频疏波与高频密波并列对照；静态，图内无字 |
 
 # 物理第 3 章美术来源记录（PH-306，物理-65，#5）
 
