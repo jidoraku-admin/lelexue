@@ -167,6 +167,6 @@ class WrongBook {
   Map<String, dynamic> toJson() => {'questionIds': questionIds.toList()};
 
   factory WrongBook.fromJson(Map<String, dynamic> json) => WrongBook({
-        for (final e in (json['questionIds'] as List? ?? const [])) e as String,
-      });
+    for (final e in (json['questionIds'] as List? ?? const [])) e as String,
+  });
 }

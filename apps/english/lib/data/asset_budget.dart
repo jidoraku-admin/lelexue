@@ -59,12 +59,12 @@ AssetBudgetReport checkAssetBudget(
   final indexFile = File('$root/audio/audio_index.json');
   final referenced = indexFile.existsSync()
       ? (jsonDecode(indexFile.readAsStringSync()) as Map<String, dynamic>)
-          .values
-          .cast<String>()
-          .toSet()
+            .values
+            .cast<String>()
+            .toSet()
       : <String>{};
-  final unreferenced =
-      audioFiles.where((f) => !referenced.contains(f)).toList()..sort();
+  final unreferenced = audioFiles.where((f) => !referenced.contains(f)).toList()
+    ..sort();
   oversized.sort();
   return AssetBudgetReport(
     totalBytes: total,

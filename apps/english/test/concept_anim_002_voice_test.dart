@@ -14,10 +14,11 @@ void main() {
   test('配音行：5 条，文件名唯一，前 3 条为核心句', () {
     expect(lines.length, 5);
     expect(lines.map((l) => l['file']).toSet().length, 5);
-    expect(
-      lines.take(3).map((l) => l['text']),
-      ['Goodbye!', 'Goodbye, Tuantuan.', 'Bye!'],
-    );
+    expect(lines.take(3).map((l) => l['text']), [
+      'Goodbye!',
+      'Goodbye, Tuantuan.',
+      'Bye!',
+    ]);
   });
 
   test('字幕：连续无重叠、总长 30–60 秒、覆盖对应配音', () {

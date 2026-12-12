@@ -31,6 +31,7 @@ class StoryPlayerPage extends StatefulWidget {
   /// 镜头图路径；voiceOf 为空时用 Unit 1 配音路径。
   final String Function(String shot) artPathOf;
   final String? Function(String shot)? voiceOf;
+
   /// 断点与悬念；为空则不设断点。练习完成（已解锁）后才继续后续段。
   final StoryHookState? hookState;
 

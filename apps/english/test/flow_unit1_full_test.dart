@@ -50,9 +50,7 @@ void main() {
           findsOneWidget,
           reason: '${level.id} ${q.id}',
         );
-        await tester.ensureVisible(
-          find.byKey(const ValueKey<String>('next')),
-        );
+        await tester.ensureVisible(find.byKey(const ValueKey<String>('next')));
         await tester.tap(find.byKey(const ValueKey<String>('next')));
         await tester.pump(const Duration(milliseconds: 300));
       }

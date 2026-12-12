@@ -22,8 +22,13 @@ class VocabCard {
   final String audioAsset;
 
   /// 图、音、义、例句四项齐全。
-  bool get isComplete => [en, zh, example, imageAsset, audioAsset]
-      .every((s) => s.trim().isNotEmpty);
+  bool get isComplete => [
+    en,
+    zh,
+    example,
+    imageAsset,
+    audioAsset,
+  ].every((s) => s.trim().isNotEmpty);
 }
 
 /// Unit 1 词汇卡，顺序与 word.tsv 一致。
