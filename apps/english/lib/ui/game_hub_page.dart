@@ -4,6 +4,7 @@ import 'falling_game_page.dart';
 import 'guess_game_page.dart';
 import 'word_uno_page.dart';
 import 'match_game_page.dart';
+import 'recognize_game_page.dart';
 
 /// 游戏大厅：同一个单元的词，用不同的玩法来练。玩家自己选。
 class GameHubPage extends StatelessWidget {
@@ -37,6 +38,12 @@ class GameHubPage extends StatelessWidget {
         desc: '看中文提示，点中正确的单词虫子。',
         icon: Icons.pest_control,
         page: FallingGamePage(assetPath: assetPath, kind: FallingKind.frog),
+      ),
+      _Game(
+        title: '看图选词',
+        desc: '看图，从几个单词里选出对的那一个。',
+        icon: Icons.image_search,
+        page: RecognizeGamePage(assetPath: assetPath),
       ),
     ];
     return Scaffold(
