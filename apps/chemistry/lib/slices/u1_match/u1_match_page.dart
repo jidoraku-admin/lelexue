@@ -164,8 +164,9 @@ class _U1MatchPageState extends State<U1MatchPage> {
     final round = _round;
     final last = _lastInstrument;
     final feedbackVisible = last != null;
-    final judgement =
-        feedbackVisible ? judgeU1Match(round, last, _paired[last]!) : null;
+    final judgement = feedbackVisible
+        ? judgeU1Match(round, last, _paired[last]!)
+        : null;
     final lastCorrect = judgement?.correct ?? false;
 
     return SingleChildScrollView(
@@ -200,10 +201,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
-            Text(
-              judgement!.explanation,
-              key: const Key('match-explanation'),
-            ),
+            Text(judgement!.explanation, key: const Key('match-explanation')),
             if (!lastCorrect) ...[
               const SizedBox(height: 4),
               Text('向导：$guideMatchWrongLine', key: const Key('guide-wrong')),
@@ -214,9 +212,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
             ElevatedButton(
               key: const Key('next-round'),
               onPressed: _nextRound,
-              child: Text(
-                _roundIndex + 1 >= _rounds.length ? '查看结果' : '下一轮',
-              ),
+              child: Text(_roundIndex + 1 >= _rounds.length ? '查看结果' : '下一轮'),
             ),
         ],
       ),
@@ -237,7 +233,9 @@ class _U1MatchPageState extends State<U1MatchPage> {
                     ? const Color(0xFFD6E9F8)
                     : null,
               ),
-              onPressed: _paired.containsKey(i) ? null : () => _selectInstrument(i),
+              onPressed: _paired.containsKey(i)
+                  ? null
+                  : () => _selectInstrument(i),
               child: Text(round.instruments[i]),
             ),
           ),
@@ -289,11 +287,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
 
 /// 从资源包读取数据后进入配对页；读取失败时显示错误，不崩溃。
 class U1MatchLoader extends StatelessWidget {
-  const U1MatchLoader({
-    super.key,
-    required this.scoring,
-    this.bundle,
-  });
+  const U1MatchLoader({super.key, required this.scoring, this.bundle});
 
   final ChemistryScoring scoring;
 
@@ -312,7 +306,9 @@ class U1MatchLoader extends StatelessWidget {
           );
         }
         if (!snapshot.hasData) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator()));
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
         }
         return U1MatchPage(scoring: scoring, unit: snapshot.data!);
       },

@@ -11,10 +11,13 @@ void main() {
 
   testWidgets('安全提示条常驻、可跳过与重看', (tester) async {
     var finished = false;
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-          body: HeatTubeAnimation(onFinished: () => finished = true)),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: HeatTubeAnimation(onFinished: () => finished = true),
+        ),
+      ),
+    );
     expect(find.byKey(const Key('heat-tube-safety')), findsOneWidget);
     await tester.tap(find.byKey(const Key('heat-tube-next')));
     await tester.pump();

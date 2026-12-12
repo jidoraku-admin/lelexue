@@ -22,9 +22,9 @@ void main() {
   });
 
   test('2★ 数据文件元信息：level=2、k001、game=drop，每题含必填字段', () {
-    final root =
-        jsonDecode(File(u1DropLevel2AssetPath).readAsStringSync())
-            as Map<String, dynamic>;
+    final root = jsonDecode(
+      File(u1DropLevel2AssetPath).readAsStringSync(),
+    ) as Map<String, dynamic>;
     expect(root['game'], 'drop');
     expect(root['level'], 2);
     expect(root['knowledgePointId'], 'chemistry.g9.v1.u01.k001');

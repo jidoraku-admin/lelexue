@@ -20,7 +20,10 @@ Question _q(String id, int level, {String kp = _kp}) => Question(
 
 /// 用 5 道 2★ 题（q1 至 q5）全部答对，使 2★ 在 [_t0] 达到。
 ChemistryScoring _scoringWithTwoStar({Duration? interval = _interval}) {
-  final scoring = ChemistryScoring(userId: UserId('test-user'), reviewInterval: interval);
+  final scoring = ChemistryScoring(
+    userId: UserId('test-user'),
+    reviewInterval: interval,
+  );
   for (var i = 1; i <= 5; i++) {
     scoring.recordAnswer(
       knowledgePointId: _kp,
@@ -33,10 +36,7 @@ ChemistryScoring _scoringWithTwoStar({Duration? interval = _interval}) {
   return scoring;
 }
 
-final _pool = [
-  for (var i = 1; i <= 5; i++) _q('q$i', 2),
-  _q('r1', 2),
-];
+final _pool = [for (var i = 1; i <= 5; i++) _q('q$i', 2), _q('r1', 2)];
 
 void main() {
   group('间隔未配置（null）', () {
@@ -57,7 +57,11 @@ void main() {
     test('间隔未到不出题', () {
       final scoring = _scoringWithTwoStar();
       expect(
-        dueReviewQuestions(scoring: scoring, pool: _pool, now: _t0.add(const Duration(hours: 23))),
+        dueReviewQuestions(
+          scoring: scoring,
+          pool: _pool,
+          now: _t0.add(const Duration(hours: 23)),
+        ),
         isEmpty,
       );
     });
@@ -73,7 +77,10 @@ void main() {
     });
 
     test('2★ 题目 id 未记录时不出题（无法保证复习题不同）', () {
-      final scoring = ChemistryScoring(userId: UserId('test-user'), reviewInterval: _interval);
+      final scoring = ChemistryScoring(
+        userId: UserId('test-user'),
+        reviewInterval: _interval,
+      );
       for (var i = 1; i <= 5; i++) {
         scoring.recordAnswer(
           knowledgePointId: _kp,
@@ -83,7 +90,11 @@ void main() {
         );
       }
       expect(
-        dueReviewQuestions(scoring: scoring, pool: _pool, now: _t0.add(_interval)),
+        dueReviewQuestions(
+          scoring: scoring,
+          pool: _pool,
+          now: _t0.add(_interval),
+        ),
         isEmpty,
       );
     });
@@ -91,29 +102,51 @@ void main() {
     test('通过复习后不再出题', () {
       final scoring = _scoringWithTwoStar();
       final later = _t0.add(_interval);
-      scoring.recordReview(knowledgePointId: _kp, correct: true, answeredAt: later);
+      scoring.recordReview(
+        knowledgePointId: _kp,
+        correct: true,
+        answeredAt: later,
+      );
       expect(scoring.isReviewPassed(_kp), isTrue);
-      expect(dueReviewQuestions(scoring: scoring, pool: _pool, now: later), isEmpty);
+      expect(
+        dueReviewQuestions(scoring: scoring, pool: _pool, now: later),
+        isEmpty,
+      );
     });
 
     test('答错后仍然到期，可再次出题', () {
       final scoring = _scoringWithTwoStar();
       final later = _t0.add(_interval);
       expect(
-        scoring.recordReview(knowledgePointId: _kp, correct: false, answeredAt: later),
+        scoring.recordReview(
+          knowledgePointId: _kp,
+          correct: false,
+          answeredAt: later,
+        ),
         isFalse,
       );
       expect(scoring.isReviewPassed(_kp), isFalse);
       expect(
-        dueReviewQuestions(scoring: scoring, pool: _pool, now: later).map((q) => q.id),
+        dueReviewQuestions(
+          scoring: scoring,
+          pool: _pool,
+          now: later,
+        ).map((q) => q.id),
         ['r1'],
       );
     });
 
     test('没有 2★ 达到的知识点不出题', () {
-      final scoring = ChemistryScoring(userId: UserId('test-user'), reviewInterval: _interval);
+      final scoring = ChemistryScoring(
+        userId: UserId('test-user'),
+        reviewInterval: _interval,
+      );
       expect(
-        dueReviewQuestions(scoring: scoring, pool: _pool, now: _t0.add(const Duration(days: 9))),
+        dueReviewQuestions(
+          scoring: scoring,
+          pool: _pool,
+          now: _t0.add(const Duration(days: 9)),
+        ),
         isEmpty,
       );
     });

@@ -30,9 +30,11 @@ const _questions = [
 void main() {
   testWidgets('开场台词只在第一题显示，答错后显示出错台词，通关后显示通关台词', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
-    await tester.pumpWidget(MaterialApp(
-      home: QuizPage(title: '测试', questions: _questions, scoring: scoring),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizPage(title: '测试', questions: _questions, scoring: scoring),
+      ),
+    );
 
     expect(find.byKey(const Key('guide-opening')), findsOneWidget);
     expect(find.text('向导：$guideOpeningLine'), findsOneWidget);
@@ -57,15 +59,17 @@ void main() {
 
   testWidgets('可以替换为氧博士的开场与通关台词', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
-    await tester.pumpWidget(MaterialApp(
-      home: QuizPage(
-        title: '测试',
-        questions: _questions,
-        scoring: scoring,
-        guideOpening: unit2OpeningLine,
-        guideCleared: unit2ClearedLine,
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizPage(
+          title: '测试',
+          questions: _questions,
+          scoring: scoring,
+          guideOpening: unit2OpeningLine,
+          guideCleared: unit2ClearedLine,
+        ),
       ),
-    ));
+    );
     expect(find.text('向导：$unit2OpeningLine'), findsOneWidget);
     await tester.tap(find.text('甲'));
     await tester.pump();

@@ -11,9 +11,13 @@ void main() {
 
   testWidgets('逐步播放、蜡烛分镜带安全提示、可跳过与重看', (tester) async {
     var finished = false;
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(body: ChangeAnimation(onFinished: () => finished = true)),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ChangeAnimation(onFinished: () => finished = true),
+        ),
+      ),
+    );
     expect(find.byKey(const Key('change-safety')), findsNothing);
     for (var i = 0; i < 4; i++) {
       await tester.tap(find.byKey(const Key('change-next')));

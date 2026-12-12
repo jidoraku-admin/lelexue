@@ -51,4 +51,23 @@ void main() {
       throwsFormatException,
     );
   });
+
+  test('第二单元只靠清单运行：8 个入口（2★、3★ 各 4），按知识点取题均非空', () async {
+    final manifest = await loadUnitManifest(rootBundle);
+    final u2 = manifest.firstWhere((u) => u.unit == 2);
+    expect(u2.questionSets.length, 8);
+    final set = await loadUnitQuestions(rootBundle, 2);
+    for (final e in u2.questionSets) {
+      final qs = set
+          .of(e.set)
+          .where(
+            (q) =>
+                e.knowledgePointId == null ||
+                q.knowledgePointId == e.knowledgePointId,
+          )
+          .toList();
+      expect(qs, isNotEmpty, reason: e.label);
+      expect(e.review, isFalse);
+    }
+  });
 }

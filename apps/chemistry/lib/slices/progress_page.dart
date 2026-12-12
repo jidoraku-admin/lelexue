@@ -23,8 +23,10 @@ class ProgressPage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           for (final entry in units.entries) ...[
-            Text(entry.key,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text(
+              entry.key,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 8),
             for (final kp in entry.value)
               Padding(
@@ -38,10 +40,7 @@ class ProgressPage extends StatelessWidget {
             style: TextStyle(fontSize: 14),
           ),
           const SizedBox(height: 8),
-          const Text(
-            '这是虚拟实验，不替代课堂与实验室操作。',
-            style: TextStyle(fontSize: 14),
-          ),
+          const Text('这是虚拟实验，不替代课堂与实验室操作。', style: TextStyle(fontSize: 14)),
         ],
       ),
     );
@@ -85,7 +84,11 @@ class _KnowledgePointRow extends StatelessWidget {
 const Map<int, String> _levelLabel = {1: '1★ 识别', 2: '2★ 应用', 3: '3★ 迁移'};
 
 class ChemistryKnowledgePoint {
-  const ChemistryKnowledgePoint({required this.id, required this.unitTitle, required this.title});
+  const ChemistryKnowledgePoint({
+    required this.id,
+    required this.unitTitle,
+    required this.title,
+  });
 
   final String id;
   final String unitTitle;

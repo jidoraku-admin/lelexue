@@ -14,6 +14,9 @@ class UnitQuestionSetEntry {
     required this.label,
     required this.review,
     this.safetyNotice,
+    this.knowledgePointId,
+    this.guideOpening,
+    this.guideCleared,
   });
 
   /// 与题目数据文件中 `sets[].set` 对应。
@@ -26,6 +29,13 @@ class UnitQuestionSetEntry {
   /// 是否进入 3★ 复习题池。
   final bool review;
   final String? safetyNotice;
+
+  /// 非空时只取题组中该知识点的题目（同一题组按知识点拆成多个入口）。
+  final String? knowledgePointId;
+
+  /// 向导开场与通关台词（可选）。
+  final String? guideOpening;
+  final String? guideCleared;
 }
 
 /// 清单中的一个单元。
@@ -76,11 +86,17 @@ List<UnitManifestEntry> parseUnitManifest(String raw) {
       final label = s['label'];
       final review = s['review'] ?? false;
       final notice = s['safetyNotice'];
+      final kp = s['knowledgePointId'];
+      final opening = s['guideOpening'];
+      final cleared = s['guideCleared'];
       if (set is! String ||
           quizTitle is! String ||
           label is! String ||
           review is! bool ||
-          (notice != null && notice is! String)) {
+          (notice != null && notice is! String) ||
+          (kp != null && kp is! String) ||
+          (opening != null && opening is! String) ||
+          (cleared != null && cleared is! String)) {
         throw FormatException('单元 $unit 题组入口字段类型不正确');
       }
       entries.add(
@@ -90,6 +106,9 @@ List<UnitManifestEntry> parseUnitManifest(String raw) {
           label: label,
           review: review,
           safetyNotice: notice as String?,
+          knowledgePointId: kp as String?,
+          guideOpening: opening as String?,
+          guideCleared: cleared as String?,
         ),
       );
     }

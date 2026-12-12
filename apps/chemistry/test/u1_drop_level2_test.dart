@@ -18,7 +18,10 @@ void main() {
   final questions = parseU1DropLevel2(raw);
 
   test('下落选择 2★ 数据文件解析通过，题数不少于最少作答数', () {
-    expect(questions.length, greaterThanOrEqualTo(ChemistryScoring.minAttempts));
+    expect(
+      questions.length,
+      greaterThanOrEqualTo(ChemistryScoring.minAttempts),
+    );
   });
 
   test('下落选择 2★ 题目结构合法：固定两个选项，知识点 k001，2★', () {
@@ -27,7 +30,8 @@ void main() {
       expect(q.level, 2, reason: q.id);
       expect(q.options, u1DropOptions, reason: q.id);
       expect(
-        q.answerIndex == u1DropChemicalIndex || q.answerIndex == u1DropPhysicalIndex,
+        q.answerIndex == u1DropChemicalIndex ||
+            q.answerIndex == u1DropPhysicalIndex,
         isTrue,
         reason: q.id,
       );
@@ -37,14 +41,20 @@ void main() {
   });
 
   test('下落选择 2★ 答案两类都出现', () {
-    final chem = questions.where((q) => q.answerIndex == u1DropChemicalIndex).length;
-    final phys = questions.where((q) => q.answerIndex == u1DropPhysicalIndex).length;
+    final chem = questions
+        .where((q) => q.answerIndex == u1DropChemicalIndex)
+        .length;
+    final phys = questions
+        .where((q) => q.answerIndex == u1DropPhysicalIndex)
+        .length;
     expect(chem, greaterThanOrEqualTo(2));
     expect(phys, greaterThanOrEqualTo(2));
   });
 
   test('下落选择 2★ 题目 id 与其他 U1 题目均不重复', () {
-    final unit1 = parseUnit1Questions(File(unit1QuestionsAssetPath).readAsStringSync());
+    final unit1 = parseUnit1Questions(
+      File(unit1QuestionsAssetPath).readAsStringSync(),
+    );
     final ids = [
       ...u1DropQuestions,
       ...questions,
@@ -87,11 +97,13 @@ void main() {
       ),
     );
     for (final q in questions) {
-      await tester.tap(find.byKey(
-        q.answerIndex == u1DropChemicalIndex
-            ? const Key('bin-chemical')
-            : const Key('bin-physical'),
-      ));
+      await tester.tap(
+        find.byKey(
+          q.answerIndex == u1DropChemicalIndex
+              ? const Key('bin-chemical')
+              : const Key('bin-physical'),
+        ),
+      );
       await tester.pump();
       await tester.tap(find.byType(ElevatedButton));
       await tester.pump();

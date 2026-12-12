@@ -56,7 +56,11 @@ U1MatchJudgement judgeU1Match(
   int instrumentIndex,
   int useIndex,
 ) {
-  RangeError.checkValidIndex(instrumentIndex, round.instruments, 'instrumentIndex');
+  RangeError.checkValidIndex(
+    instrumentIndex,
+    round.instruments,
+    'instrumentIndex',
+  );
   RangeError.checkValidIndex(useIndex, round.uses, 'useIndex');
   final right = round.correctUseIndexes[instrumentIndex];
   return U1MatchJudgement(

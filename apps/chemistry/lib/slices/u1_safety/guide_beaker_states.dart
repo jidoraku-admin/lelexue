@@ -111,12 +111,13 @@ class GuideStateMachine {
 /// 向导烧杯占位 widget：静态色块加文字，无抖动、无闪烁、不用红色；
 /// 默认即「减少动效」静态图。状态变化经封装 setState 同步给状态机。
 class GuideBeaker extends StatefulWidget {
-  const GuideBeaker(
-      {super.key,
-      required this.state,
-      this.heat = false,
-      this.explanation,
-      this.service});
+  const GuideBeaker({
+    super.key,
+    required this.state,
+    this.heat = false,
+    this.explanation,
+    this.service,
+  });
 
   final GuideState state;
   final bool heat;
@@ -135,8 +136,9 @@ class _GuideBeakerState extends State<GuideBeaker> {
   @override
   void initState() {
     super.initState();
-    _handle = (widget.service ?? buildGuideBeakerAnimationService())
-        .create(guideBeakerKey);
+    _handle = (widget.service ?? buildGuideBeakerAnimationService()).create(
+      guideBeakerKey,
+    );
     _handle.play();
     _handle.setState(widget.state.name);
   }
@@ -179,15 +181,19 @@ class _GuideBeakerState extends State<GuideBeaker> {
             height: 96,
             alignment: Alignment.center,
             color: const Color(0xFF5BA4D9),
-            child: Text('烧杯·${guideExpression[state]}',
-                style: const TextStyle(color: Color(0xFF1A1A1A))),
+            child: Text(
+              '烧杯·${guideExpression[state]}',
+              style: const TextStyle(color: Color(0xFF1A1A1A)),
+            ),
           ),
           if (state == GuideState.cheer)
             const Text('★ ★ ★', key: Key('guide-stars')),
           if (text.isNotEmpty)
-            Text(text,
-                key: const Key('guide-bubble'),
-                style: const TextStyle(color: Color(0xFF333333), fontSize: 16)),
+            Text(
+              text,
+              key: const Key('guide-bubble'),
+              style: const TextStyle(color: Color(0xFF333333), fontSize: 16),
+            ),
           if (state == GuideState.hint && heat)
             Container(
               key: const Key('guide-safety'),
@@ -195,8 +201,10 @@ class _GuideBeakerState extends State<GuideBeaker> {
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(6),
               color: const Color(0xFFFFE0B2),
-              child: const Text('安全提示：仅作示意，请在老师指导下实验',
-                  style: TextStyle(color: Color(0xFF333333))),
+              child: const Text(
+                '安全提示：仅作示意，请在老师指导下实验',
+                style: TextStyle(color: Color(0xFF333333)),
+              ),
             ),
         ],
       ),

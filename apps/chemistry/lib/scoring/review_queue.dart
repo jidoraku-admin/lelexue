@@ -22,7 +22,8 @@ List<Question> dueReviewQuestions({
     final twoStarAt = scoring.twoStarAchievedAt(kp);
     if (twoStarAt == null) continue;
     if (scoring.isReviewPassed(kp) || scoring.isMastered(kp, 3)) continue;
-    if (!isReviewDue(twoStarAt: twoStarAt, interval: interval, now: now)) continue;
+    if (!isReviewDue(twoStarAt: twoStarAt, interval: interval, now: now))
+      continue;
     final question = pickReviewQuestionExcluding(
       pool: pool,
       knowledgePointId: kp,

@@ -41,8 +41,8 @@ bool canEnableThreeStar({
   required String twoStarQuestionId,
 }) =>
     pickReviewQuestion(
-          pool: pool,
-          knowledgePointId: knowledgePointId,
-          twoStarQuestionId: twoStarQuestionId,
-        ) !=
-        null;
+      pool: pool,
+      knowledgePointId: knowledgePointId,
+      twoStarQuestionId: twoStarQuestionId,
+    ) !=
+    null;
