@@ -1,0 +1,50 @@
+{
+  "id": "ph-w3-kitchen",
+  "title": "厨房中的物态变化",
+  "analysis": [
+    "一锅冰块煮成热汤，会经历哪些物态变化？",
+    "水沸腾以后，继续加大火力，水温还会升高吗？",
+    "锅盖上的小水珠是怎么来的？",
+    "怎样让这锅汤更快煮开、更省能量？"
+  ],
+  "slots": [
+    {"id": "heat", "label": "火力", "kind": "heat", "x": 0, "y": 0, "w": 150, "h": 70},
+    {"id": "lid", "label": "锅盖", "kind": "lid", "x": 160, "y": 0, "w": 150, "h": 70},
+    {"id": "prep", "label": "食材处理", "kind": "prep", "x": 80, "y": 80, "w": 150, "h": 70}
+  ],
+  "parts": [
+    {"id": "low-after-boil", "kind": "heat", "label": "沸腾后调小火", "tier": 2, "hint": "沸腾时温度不再升高，小火就能维持"},
+    {"id": "always-high", "kind": "heat", "label": "一直大火", "tier": 0, "hint": "沸腾后水温不变，只会更快蒸发"},
+    {"id": "lid-on", "kind": "lid", "label": "盖上锅盖", "tier": 2, "hint": "减少热量与水蒸气散失"},
+    {"id": "lid-off", "kind": "lid", "label": "不盖锅盖", "tier": 0, "hint": "热量和水蒸气容易散失"},
+    {"id": "thaw-first", "kind": "prep", "label": "提前解冻", "tier": 2, "hint": "熔化需要吸热，提前完成可缩短加热时间"},
+    {"id": "ice-direct", "kind": "prep", "label": "直接冰块下锅", "tier": 0, "hint": "锅里要先花热量让冰熔化"}
+  ],
+  "prediction": {
+    "q": "采用你搭好的方案后，这锅汤煮开所需的时间与常规做法（12 分钟，示意值）相比会怎样？",
+    "options": [
+      {"id": "shorter", "label": "更短"},
+      {"id": "same", "label": "不变"},
+      {"id": "longer", "label": "更长"}
+    ],
+    "why": "想一想：每个部位的选择是帮助保留热量，还是让热量白白散失？"
+  },
+  "sort": {
+    "id": "ph-w3-process",
+    "shuffleSeed": 5,
+    "items": [
+      {"id": "melt", "label": "冰块变成水（熔化，吸热）", "hint": "固态变液态"},
+      {"id": "warm", "label": "水被加热升温（吸热）", "hint": "温度逐渐升高"},
+      {"id": "boil", "label": "水沸腾产生水蒸气（汽化，吸热）", "hint": "液态变气态"},
+      {"id": "cool", "label": "蒸汽遇到较冷的锅盖（放热）", "hint": "水蒸气向锅盖放出热量"},
+      {"id": "drop", "label": "锅盖上出现小水珠（液化，放热）", "hint": "气态变液态"}
+    ],
+    "expectedOrder": ["melt", "warm", "boil", "cool", "drop"]
+  },
+  "summary": {
+    "q": "锅盖内侧出现的小水珠，是下列哪种物态变化形成的？",
+    "options": ["水蒸气液化（放热）", "水蒸气升华（吸热）", "水熔化（吸热）"],
+    "answer": 0,
+    "why": "水蒸气遇冷放出热量，由气态变成液态，这就是液化；熔化、汽化吸热，液化、凝固放热。"
+  }
+}
