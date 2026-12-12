@@ -1,0 +1,70 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/ch03_sublimation_page.dart';
+import 'package:lelexue_physics/ch03_sublimation_questions.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/game_kit/engines.dart';
+import 'package:shared/game_kit/game_kit.dart';
+
+void main() {
+  test('4 道排序题映射为 cyclic SortConfig，数据自洽', () {
+    expect(ch03SublimationSortQuestions.length, 4);
+    for (final q in ch03SublimationSortQuestions) {
+      final c = q.toConfig(onAnswer: (_) {});
+      expect(c.mode, SortMode.cyclic);
+      expect(c.lockCorrect, isFalse);
+      expect(c.critical, isEmpty);
+      expect(c.groups, isEmpty);
+      expect(c.items.every((i) => i.hint != null), isTrue, reason: q.id);
+      final e = SortEngine()..start(c);
+      expect(e.order.toSet(), q.ring.toSet());
+    }
+  });
+
+  test('任意旋转算对，反向不算对', () {
+    final q = ch03SublimationSortQuestions[0];
+    final e = SortEngine()..start(q.toConfig(onAnswer: (_) {}));
+    final rot = [...q.ring.sublist(2), ...q.ring.sublist(0, 2)];
+    for (var i = 0; i < rot.length; i++) {
+      e.move(e.order.indexOf(rot[i]), i);
+    }
+    expect(e.submit().completed, isTrue);
+
+    final e2 = SortEngine()..start(q.toConfig(onAnswer: (_) {}));
+    final rev = q.ring.reversed.toList();
+    for (var i = 0; i < rev.length; i++) {
+      e2.move(e2.order.indexOf(rev[i]), i);
+    }
+    expect(e2.submit().completed, isFalse);
+  });
+
+  test('选择题只有凝华判对', () {
+    final q = ch03SublimationChoice;
+    expect(q.options[q.correctIndex], '凝华');
+    expect(q.judge(0), isFalse);
+  });
+
+  testWidgets('页面：第一题摆好后可进入下一题', (tester) async {
+    tester.view.physicalSize = const Size(900, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const MaterialApp(home: Ch03SublimationPage()));
+    expect(find.text('第 1 / 5 题'), findsOneWidget);
+    expect(find.byKey(const Key('ch3s5-next')), findsNothing);
+    final q = ch03SublimationSortQuestions[0];
+    for (var pos = 0; pos < q.ring.length; pos++) {
+      final labels = [
+        for (final t in tester.widgetList<Text>(find.byType(Text)))
+          if (q.ring.contains(t.data)) t.data!,
+      ];
+      if (labels[pos] != q.ring[pos]) {
+        await tester.tap(find.text(labels[pos]));
+        await tester.pump();
+        await tester.tap(find.text(q.ring[pos]));
+        await tester.pump();
+      }
+    }
+    await tester.tap(find.text('检查'));
+    await tester.pump();
+    expect(find.byKey(const Key('ch3s5-next')), findsOneWidget);
+  });
+}
