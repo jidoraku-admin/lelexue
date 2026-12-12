@@ -1,7 +1,7 @@
 # 化学第一单元全流程验收包（C1-09，化学-78，issue #1531，隶属 #6）
 
 > 依据：决定 0025 第 5 条。本文件是验收清单与证据索引，验收结论由项目总监写在 #1531，不由化学对话自评。
-> 基线（2026-12-12 复验）：main `a831a224`；`flutter analyze`：No issues found!；`flutter test`：185 tests passed（apps/chemistry）。2026-12-11 c757c2f3 之后第二至七单元动画与第二单元数据化已合入，第一单元用例无回退。
+> 基线（2026-12-12 复验）：main `f099ebb7`；`flutter analyze`：No issues found!；`flutter test`：185 tests passed（apps/chemistry）。2026-12-11 c757c2f3 之后第二至七单元动画与第二单元数据化已合入，第一单元用例无回退。
 
 ## 一、子项验收状态（取自 wbs-chemistry.md）
 
