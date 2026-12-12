@@ -16,11 +16,13 @@ class LoginSuccess {
     required this.kind,
     this.sessionToken,
     this.expiresAt,
+    this.mustChangePassword = false,
   });
   final String userId;
   final String kind; // PARENT 或 STUDENT
   final String? sessionToken; // S-31-a：会话令牌，只放内存
   final String? expiresAt;
+  final bool mustChangePassword; // 服务端要求先改口令
 }
 
 /// 传输层响应（HTTP 状态码 + 响应体里的 error 字段）。
@@ -32,6 +34,7 @@ class LoginResponse {
     this.error,
     this.sessionToken,
     this.expiresAt,
+    this.mustChangePassword = false,
   });
   final int status;
   final String? userId;
@@ -39,6 +42,7 @@ class LoginResponse {
   final String? sessionToken;
   final String? expiresAt;
   final String? error;
+  final bool mustChangePassword;
 }
 
 /// 传输层：真实实现 POST /login，测试用假实现。网络异常抛出任意异常。
@@ -93,6 +97,10 @@ class ParentLoginController implements StudentIdentity {
   final RefreshTransport? _refreshTransport;
   String? _userId;
   String? _sessionToken;
+  bool _mustChangePassword = false;
+
+  /// 服务端要求先改口令时为 true；界面据此引导，客户端不自行改写。
+  bool get mustChangePassword => _mustChangePassword;
 
   /// 会话令牌，仅内存持有，不落盘、不写日志。
   String? get sessionToken => _sessionToken;
@@ -117,12 +125,14 @@ class ParentLoginController implements StudentIdentity {
     if (r.status == 200 && r.userId != null && r.kind == 'PARENT') {
       _userId = r.userId;
       _sessionToken = r.sessionToken;
+      _mustChangePassword = r.mustChangePassword;
       return LoginOutcome.success(
         LoginSuccess(
           userId: r.userId!,
           kind: r.kind!,
           sessionToken: r.sessionToken,
           expiresAt: r.expiresAt,
+          mustChangePassword: r.mustChangePassword,
         ),
       );
     }
@@ -143,6 +153,7 @@ class ParentLoginController implements StudentIdentity {
     final token = _sessionToken;
     _userId = null;
     _sessionToken = null;
+    _mustChangePassword = false;
     final t = _logoutTransport;
     if (token != null && t != null) {
       t(token).catchError((Object _) {});
@@ -167,11 +178,13 @@ class ParentLoginController implements StudentIdentity {
         r.kind == 'PARENT' &&
         r.sessionToken != null) {
       _sessionToken = r.sessionToken;
+      _mustChangePassword = r.mustChangePassword;
       return true;
     }
     if (r.status == 401) {
       _userId = null;
       _sessionToken = null;
+      _mustChangePassword = false;
     }
     return false;
   }
