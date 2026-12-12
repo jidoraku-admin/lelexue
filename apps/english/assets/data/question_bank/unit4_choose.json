@@ -1,0 +1,3807 @@
+{
+ "unit": "u04",
+ "itemType": "choose",
+ "validation": "not_checked: Unit 4 原文核对完成前保持 not_checked",
+ "questions": [
+  {
+   "id": "english.g3.v1.u04.ch001",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "向同学介绍你的朋友，应该说："
+   },
+   "options": [
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "Good night!"
+    },
+    {
+     "text": "This is my friend."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "介绍人时说 This is my ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch002",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“This is my friend.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "这是我的朋友。"
+    },
+    {
+     "text": "这是我的铅笔。"
+    },
+    {
+     "text": "我有一个球。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "This is my friend. 用来介绍朋友。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch003",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想告诉别人你有一个朋友，应该说："
+   },
+   "options": [
+    {
+     "text": "I have a ball."
+    },
+    {
+     "text": "I have a friend."
+    },
+    {
+     "text": "It's a friend."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "I have a friend. 表示我有一个朋友。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch004",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“I have a friend.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我是一个朋友。"
+    },
+    {
+     "text": "这是一个朋友。"
+    },
+    {
+     "text": "我有一个朋友。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "have 表示“有”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch005",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "把 “This is my ___.” 补完整，介绍你的好朋友：This is my ___."
+   },
+   "options": [
+    {
+     "text": "friend"
+    },
+    {
+     "text": "face"
+    },
+    {
+     "text": "ear"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "friend 是朋友，其余是五官。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch006",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小老鼠指着旁边的女孩，向小牛介绍，应该说："
+   },
+   "options": [
+    {
+     "text": "Can I use your pencil?"
+    },
+    {
+     "text": "This is my friend."
+    },
+    {
+     "text": "Happy birthday!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "介绍人用 This is my friend."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch007",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "下面哪句是在介绍朋友？"
+   },
+   "options": [
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "Look at the ball!"
+    },
+    {
+     "text": "This is my friend."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "This is my ___. 用来介绍人。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch008",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "别人问你“你有朋友吗？”，你想说“我有一个朋友”，应该答："
+   },
+   "options": [
+    {
+     "text": "I have a friend."
+    },
+    {
+     "text": "I'm a friend."
+    },
+    {
+     "text": "This is a friend toy."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I have ___. 表示我有……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch009",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“friend” 的意思是："
+   },
+   "options": [
+    {
+     "text": "面孔"
+    },
+    {
+     "text": "朋友"
+    },
+    {
+     "text": "嘴"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "friend 是朋友。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch010",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你想把好朋友 Amy 介绍给妈妈，应该说："
+   },
+   "options": [
+    {
+     "text": "What's this, Amy?"
+    },
+    {
+     "text": "Good morning, Amy's."
+    },
+    {
+     "text": "This is my friend, Amy."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "介绍人用 This is my friend."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch011",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "哪句话的意思是“这是我的朋友”？"
+   },
+   "options": [
+    {
+     "text": "This is my friend."
+    },
+    {
+     "text": "This is my face."
+    },
+    {
+     "text": "This is my mouth."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "friend 是朋友。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch012",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小牛想告诉小老鼠“我有一个朋友”，应该说："
+   },
+   "options": [
+    {
+     "text": "I has a friend."
+    },
+    {
+     "text": "I have a friend."
+    },
+    {
+     "text": "I am have a friend."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "主语是 I 时用 have。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch013",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“I have a friend.” 里的 have 是什么意思？"
+   },
+   "options": [
+    {
+     "text": "是"
+    },
+    {
+     "text": "看"
+    },
+    {
+     "text": "有"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "have 表示“有”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch014",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "要介绍的是你的朋友，句子 This is my ___. 里应填："
+   },
+   "options": [
+    {
+     "text": "friend"
+    },
+    {
+     "text": "friends are"
+    },
+    {
+     "text": "friend is"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "This is my 后面接一个名词。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch015",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "向老师介绍你的朋友，开头最合适的是："
+   },
+   "options": [
+    {
+     "text": "What's ..."
+    },
+    {
+     "text": "This is my ..."
+    },
+    {
+     "text": "Let's ..."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "介绍人用 This is my ..."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch016",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪句能让对方知道你有朋友？"
+   },
+   "options": [
+    {
+     "text": "I have a long."
+    },
+    {
+     "text": "I have tall."
+    },
+    {
+     "text": "I have a friend."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "I have a friend. 表示我有一个朋友。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch017",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "同桌指着一个新同学问你，你想说“这是我的朋友”："
+   },
+   "options": [
+    {
+     "text": "This is my friend."
+    },
+    {
+     "text": "This is my mouth."
+    },
+    {
+     "text": "This is my hair."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "friend 是朋友。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch018",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“This is my ___.” 句子的开头 This is 表示："
+   },
+   "options": [
+    {
+     "text": "那是……"
+    },
+    {
+     "text": "这是……"
+    },
+    {
+     "text": "他是……"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "This is 用来指近处的人或物。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch019",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小老鼠介绍朋友时先说一句，应该是："
+   },
+   "options": [
+    {
+     "text": "Is my this friend?"
+    },
+    {
+     "text": "My friend this is!"
+    },
+    {
+     "text": "This is my friend!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "英语句子顺序：This is my friend."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch020",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪个句子顺序是对的？"
+   },
+   "options": [
+    {
+     "text": "I have a friend."
+    },
+    {
+     "text": "Have I friend a."
+    },
+    {
+     "text": "Friend a I have."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "正确语序：I have a friend."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch021",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "介绍一个女孩 Amy，应该说："
+   },
+   "options": [
+    {
+     "text": "She is Amy."
+    },
+    {
+     "text": "He is Amy."
+    },
+    {
+     "text": "It's Amy."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "女孩用 She is ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch022",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "介绍一个男孩 Tom，应该说："
+   },
+   "options": [
+    {
+     "text": "She is Tom."
+    },
+    {
+     "text": "He is Tom."
+    },
+    {
+     "text": "What's Tom?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "男孩用 He is ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch023",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“she” 的意思是："
+   },
+   "options": [
+    {
+     "text": "他"
+    },
+    {
+     "text": "我"
+    },
+    {
+     "text": "她"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "she 指女孩或女士。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch024",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“he” 的意思是："
+   },
+   "options": [
+    {
+     "text": "他"
+    },
+    {
+     "text": "她"
+    },
+    {
+     "text": "你"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "he 指男孩或男士。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch025",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "指着一位男同学，说“他是我的朋友”，主语应该用："
+   },
+   "options": [
+    {
+     "text": "She"
+    },
+    {
+     "text": "He"
+    },
+    {
+     "text": "It"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "男生用 He。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch026",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "指着一位女同学，说“她是我的朋友”："
+   },
+   "options": [
+    {
+     "text": "He is my friend."
+    },
+    {
+     "text": "It is my friend."
+    },
+    {
+     "text": "She is my friend."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "女生用 She。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch027",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“She is Lily.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "她是莉莉。"
+    },
+    {
+     "text": "他是莉莉。"
+    },
+    {
+     "text": "这是莉莉的。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "She is ___. 表示她是……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch028",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“He is Mike.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "她是迈克。"
+    },
+    {
+     "text": "他是迈克。"
+    },
+    {
+     "text": "我是迈克。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "He is ___. 表示他是……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch029",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小老鼠是女孩，小牛介绍小老鼠时说："
+   },
+   "options": [
+    {
+     "text": "He is Mouse."
+    },
+    {
+     "text": "I am Mouse."
+    },
+    {
+     "text": "She is Mouse."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "介绍女孩用 She is ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch030",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "Tom 是男孩。请把句子补完整：___ is Tom."
+   },
+   "options": [
+    {
+     "text": "He"
+    },
+    {
+     "text": "She"
+    },
+    {
+     "text": "This are"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "男孩用 He。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch031",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "Amy 是女孩。请把句子补完整：___ is Amy."
+   },
+   "options": [
+    {
+     "text": "He"
+    },
+    {
+     "text": "She"
+    },
+    {
+     "text": "They"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "女孩用 She。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch032",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "说她有一个大鼻子，应该说："
+   },
+   "options": [
+    {
+     "text": "She is a big nose."
+    },
+    {
+     "text": "She have a big nose."
+    },
+    {
+     "text": "She has a big nose."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "She has ___. 表示她有……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch033",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "说他有一张大嘴，应该说："
+   },
+   "options": [
+    {
+     "text": "He has a big mouth."
+    },
+    {
+     "text": "He is a big mouth."
+    },
+    {
+     "text": "He have a big mouth."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "He has ___. 表示他有……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch034",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪句话用错了？（Mike 是男孩）"
+   },
+   "options": [
+    {
+     "text": "He is Mike."
+    },
+    {
+     "text": "She is Mike."
+    },
+    {
+     "text": "Mike is a boy."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "男孩要用 He，不能用 She。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch035",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "选出正确的句子："
+   },
+   "options": [
+    {
+     "text": "She have long hair."
+    },
+    {
+     "text": "She is long hair."
+    },
+    {
+     "text": "She has long hair."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "she 后面用 has。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch036",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "选出正确的句子："
+   },
+   "options": [
+    {
+     "text": "He has big ears."
+    },
+    {
+     "text": "He have big ears."
+    },
+    {
+     "text": "He are big ears."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "he 后面用 has。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch037",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“his” 的意思是："
+   },
+   "options": [
+    {
+     "text": "她的"
+    },
+    {
+     "text": "他的"
+    },
+    {
+     "text": "我的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "his 是“他的”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch038",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“her” 的意思是："
+   },
+   "options": [
+    {
+     "text": "他的"
+    },
+    {
+     "text": "你的"
+    },
+    {
+     "text": "她的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "her 是“她的”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch039",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "看图：一个女孩，应该说："
+   },
+   "options": [
+    {
+     "text": "She is a girl."
+    },
+    {
+     "text": "He is a girl."
+    },
+    {
+     "text": "It is a girl."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "女孩用 She。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch040",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“She has a big nose.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "她是一个大鼻子。"
+    },
+    {
+     "text": "她有一个大鼻子。"
+    },
+    {
+     "text": "他有一个大鼻子。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "She has ___. 表示她有……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch041",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "描述一个个子很高的女孩，应该说："
+   },
+   "options": [
+    {
+     "text": "She is short."
+    },
+    {
+     "text": "She is tall."
+    },
+    {
+     "text": "She has tall."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "tall 是高的，She is tall."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch042",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "描述一个个子矮的女孩，应该说："
+   },
+   "options": [
+    {
+     "text": "She is tall."
+    },
+    {
+     "text": "She is long."
+    },
+    {
+     "text": "She is short."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "short 表示矮的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch043",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“tall” 的意思是："
+   },
+   "options": [
+    {
+     "text": "高的"
+    },
+    {
+     "text": "矮的"
+    },
+    {
+     "text": "大的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "tall 是高的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch044",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“short” 的意思是（描述个子）："
+   },
+   "options": [
+    {
+     "text": "高的"
+    },
+    {
+     "text": "矮的"
+    },
+    {
+     "text": "长的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "short 可以表示矮的、短的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch045",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“She is tall.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "她很矮。"
+    },
+    {
+     "text": "她有个高鼻子。"
+    },
+    {
+     "text": "她很高。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "tall 是高的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch046",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“He is short.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "他很矮。"
+    },
+    {
+     "text": "他很高。"
+    },
+    {
+     "text": "他有短头发。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "short 在这里表示矮的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch047",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小老鼠的朋友个子很高，小老鼠应该说："
+   },
+   "options": [
+    {
+     "text": "She is small."
+    },
+    {
+     "text": "She is tall."
+    },
+    {
+     "text": "She has tall."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "描述个子高用 is tall。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch048",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "描述一个个子很高的男孩，应该说："
+   },
+   "options": [
+    {
+     "text": "He has tall."
+    },
+    {
+     "text": "She is tall."
+    },
+    {
+     "text": "He is tall."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "男孩用 He is tall."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch049",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "描述一个个子矮的男孩，应该说："
+   },
+   "options": [
+    {
+     "text": "He is short."
+    },
+    {
+     "text": "He is tall."
+    },
+    {
+     "text": "She is short."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "男孩用 He is short."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch050",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "tall 的反义词是："
+   },
+   "options": [
+    {
+     "text": "big"
+    },
+    {
+     "text": "short"
+    },
+    {
+     "text": "long"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "tall 的反义词是 short。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch051",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "short（矮的）的反义词是："
+   },
+   "options": [
+    {
+     "text": "small"
+    },
+    {
+     "text": "long"
+    },
+    {
+     "text": "tall"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "矮的反义词是高的 tall。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch052",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "“Is she tall or short?” 是在问："
+   },
+   "options": [
+    {
+     "text": "她是高还是矮？"
+    },
+    {
+     "text": "她有大眼睛吗？"
+    },
+    {
+     "text": "她叫什么名字？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "tall or short 是“高还是矮”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch053",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“or” 的意思是："
+   },
+   "options": [
+    {
+     "text": "和"
+    },
+    {
+     "text": "或者，还是"
+    },
+    {
+     "text": "是"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "or 用来引出另一种可能。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch054",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "问“他是高还是矮？”，应该说："
+   },
+   "options": [
+    {
+     "text": "Is he tall and short?"
+    },
+    {
+     "text": "He tall or short?"
+    },
+    {
+     "text": "Is he tall or short?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "tall or short 表示二选一。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch055",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "别人问 “Is she tall or short?”，她很高，应该答："
+   },
+   "options": [
+    {
+     "text": "She is tall."
+    },
+    {
+     "text": "She is short."
+    },
+    {
+     "text": "She has tall."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "她高，所以说 She is tall."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch056",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "别人问 “Is he tall or short?”，他很矮，应该答："
+   },
+   "options": [
+    {
+     "text": "He is tall."
+    },
+    {
+     "text": "He is short."
+    },
+    {
+     "text": "He has short."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "他矮，所以说 He is short."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch057",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "哪个句子是对的？"
+   },
+   "options": [
+    {
+     "text": "She tall is."
+    },
+    {
+     "text": "She are tall."
+    },
+    {
+     "text": "She is tall."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "正确语序：She is tall."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch058",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "哪个句子是对的？"
+   },
+   "options": [
+    {
+     "text": "He is short."
+    },
+    {
+     "text": "He has short."
+    },
+    {
+     "text": "He short."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "描述个子用 is，不用 has。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch059",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "描述个子高矮时，句子里要用："
+   },
+   "options": [
+    {
+     "text": "has"
+    },
+    {
+     "text": "is"
+    },
+    {
+     "text": "have"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "She/He is tall/short."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch060",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小牛比小老鼠高很多，小老鼠想说“小牛很高”："
+   },
+   "options": [
+    {
+     "text": "He is small."
+    },
+    {
+     "text": "He is long."
+    },
+    {
+     "text": "He is tall."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "个子高用 tall。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch061",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "描述一个女孩有大眼睛和长头发，应该说："
+   },
+   "options": [
+    {
+     "text": "She is big eyes and long hair."
+    },
+    {
+     "text": "He has big eyes and long hair."
+    },
+    {
+     "text": "She has big eyes and long hair."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "女孩用 She has ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch062",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "描述一个男孩有大耳朵和大鼻子，应该说："
+   },
+   "options": [
+    {
+     "text": "He has big ears and a big nose."
+    },
+    {
+     "text": "He is big ears and a big nose."
+    },
+    {
+     "text": "She has big ears and a big nose."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "男孩用 He has ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch063",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“eye” 的意思是："
+   },
+   "options": [
+    {
+     "text": "耳朵"
+    },
+    {
+     "text": "眼睛"
+    },
+    {
+     "text": "鼻子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "eye 是眼睛。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch064",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“ear” 的意思是："
+   },
+   "options": [
+    {
+     "text": "眼睛"
+    },
+    {
+     "text": "嘴"
+    },
+    {
+     "text": "耳朵"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "ear 是耳朵。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch065",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“nose” 的意思是："
+   },
+   "options": [
+    {
+     "text": "鼻子"
+    },
+    {
+     "text": "嘴"
+    },
+    {
+     "text": "头发"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "nose 是鼻子。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch066",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“mouth” 的意思是："
+   },
+   "options": [
+    {
+     "text": "脸"
+    },
+    {
+     "text": "嘴"
+    },
+    {
+     "text": "耳朵"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "mouth 是嘴。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch067",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“hair” 的意思是："
+   },
+   "options": [
+    {
+     "text": "眼睛"
+    },
+    {
+     "text": "脸"
+    },
+    {
+     "text": "头发"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "hair 是头发。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch068",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“face” 的意思是："
+   },
+   "options": [
+    {
+     "text": "脸"
+    },
+    {
+     "text": "鼻子"
+    },
+    {
+     "text": "嘴"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "face 是脸。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch069",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“big” 的意思是："
+   },
+   "options": [
+    {
+     "text": "小的"
+    },
+    {
+     "text": "大的"
+    },
+    {
+     "text": "长的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "big 是大的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch070",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“small” 的意思是："
+   },
+   "options": [
+    {
+     "text": "大的"
+    },
+    {
+     "text": "高的"
+    },
+    {
+     "text": "小的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "small 是小的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch071",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“long” 的意思是："
+   },
+   "options": [
+    {
+     "text": "长的"
+    },
+    {
+     "text": "短的"
+    },
+    {
+     "text": "小的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "long 是长的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch072",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "long 的反义词是："
+   },
+   "options": [
+    {
+     "text": "big"
+    },
+    {
+     "text": "short"
+    },
+    {
+     "text": "tall"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "long 的反义词是 short。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch073",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "big 的反义词是："
+   },
+   "options": [
+    {
+     "text": "long"
+    },
+    {
+     "text": "tall"
+    },
+    {
+     "text": "small"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "big 的反义词是 small。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch074",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“She has long hair.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "她有长头发。"
+    },
+    {
+     "text": "她是长头发。"
+    },
+    {
+     "text": "他有长头发。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "has 表示有。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch075",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“He has big ears.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "她有大耳朵。"
+    },
+    {
+     "text": "他有大耳朵。"
+    },
+    {
+     "text": "他有小耳朵。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "big 是大。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch076",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "说她有一张小嘴，应该说："
+   },
+   "options": [
+    {
+     "text": "She is a small mouth."
+    },
+    {
+     "text": "She have a small mouth."
+    },
+    {
+     "text": "She has a small mouth."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "She has ___. 描述五官。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch077",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "说他有短头发，应该说："
+   },
+   "options": [
+    {
+     "text": "He has short hair."
+    },
+    {
+     "text": "He is short hair."
+    },
+    {
+     "text": "He have short hair."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "He has ___. 描述五官。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch078",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪个词不是五官？"
+   },
+   "options": [
+    {
+     "text": "nose"
+    },
+    {
+     "text": "tall"
+    },
+    {
+     "text": "mouth"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "tall 是高的，不是五官。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch079",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "哪句话是对的？"
+   },
+   "options": [
+    {
+     "text": "He is big eyes."
+    },
+    {
+     "text": "He have big eyes."
+    },
+    {
+     "text": "He has big eyes."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "描述五官用 has。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch080",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "她有两只小眼睛，应该说："
+   },
+   "options": [
+    {
+     "text": "She has small eyes."
+    },
+    {
+     "text": "She is small eyes."
+    },
+    {
+     "text": "She small eyes has."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "She has small eyes."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch081",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想知道对方最好的朋友长什么样，应该问："
+   },
+   "options": [
+    {
+     "text": "Who is your best friend? What does he or she look like?"
+    },
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "Can I use your pencil?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "这样问朋友是谁、长什么样。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch082",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Who is your best friend?” 的意思是："
+   },
+   "options": [
+    {
+     "text": "你最好的朋友在哪儿？"
+    },
+    {
+     "text": "谁是你最好的朋友？"
+    },
+    {
+     "text": "你有朋友吗？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Who 是“谁”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch083",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“What does he look like?” 的意思是："
+   },
+   "options": [
+    {
+     "text": "他是谁？"
+    },
+    {
+     "text": "他喜欢什么？"
+    },
+    {
+     "text": "他长什么样？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "look like 表示“看起来像”，问长相。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch084",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“What does she look like?” 是在问："
+   },
+   "options": [
+    {
+     "text": "她长什么样？"
+    },
+    {
+     "text": "她是谁？"
+    },
+    {
+     "text": "她几岁？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问女孩的长相。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch085",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“best friend” 的意思是："
+   },
+   "options": [
+    {
+     "text": "新朋友"
+    },
+    {
+     "text": "最好的朋友"
+    },
+    {
+     "text": "老朋友"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "best 是最好的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch086",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "问“谁是你最好的朋友？”应该说："
+   },
+   "options": [
+    {
+     "text": "What is your best friend?"
+    },
+    {
+     "text": "Where is your best friend?"
+    },
+    {
+     "text": "Who is your best friend?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "问人用 Who。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch087",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "问“他长什么样？”应该说："
+   },
+   "options": [
+    {
+     "text": "What does he look like?"
+    },
+    {
+     "text": "What does he is?"
+    },
+    {
+     "text": "Who does he look?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问长相用 What does he look like?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch088",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "问“她长什么样？”应该说："
+   },
+   "options": [
+    {
+     "text": "What do she look like?"
+    },
+    {
+     "text": "What does she look like?"
+    },
+    {
+     "text": "What she look like?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "she 要配 does。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch089",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "别人问 “Who is your best friend?”，你的好朋友是 Amy，应该答："
+   },
+   "options": [
+    {
+     "text": "Amy has my friend."
+    },
+    {
+     "text": "Amy looks me."
+    },
+    {
+     "text": "Amy is my best friend."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "回答 Who 要说出人。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch090",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "别人问 “What does she look like?”，应该答："
+   },
+   "options": [
+    {
+     "text": "She is tall and has long hair."
+    },
+    {
+     "text": "She is Amy."
+    },
+    {
+     "text": "Yes, she does."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问长相要回答高矮和五官。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch091",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "别人问 “What does he look like?”，应该答："
+   },
+   "options": [
+    {
+     "text": "He is Tom."
+    },
+    {
+     "text": "He has big ears."
+    },
+    {
+     "text": "He is my teacher."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "问长相要回答外貌。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch092",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Who” 用来问："
+   },
+   "options": [
+    {
+     "text": "在哪里"
+    },
+    {
+     "text": "是什么"
+    },
+    {
+     "text": "是谁"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Who 问人。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch093",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“What does he look like?” 问的是："
+   },
+   "options": [
+    {
+     "text": "外貌"
+    },
+    {
+     "text": "名字"
+    },
+    {
+     "text": "年龄"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "look like 问长相。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch094",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小老鼠想知道小牛最好的朋友是谁，应该问："
+   },
+   "options": [
+    {
+     "text": "What's your friend?"
+    },
+    {
+     "text": "Who is your best friend?"
+    },
+    {
+     "text": "This is your friend."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "问人用 Who。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch095",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "朋友告诉你 “He is tall. He has big ears.”，他是在回答："
+   },
+   "options": [
+    {
+     "text": "Who are you?"
+    },
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "What does he look like?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "描述了高矮和五官，回答长相。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch096",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "这个问题怎么问最完整：问谁是最好的朋友、再问长相？"
+   },
+   "options": [
+    {
+     "text": "Who is your best friend? What does he or she look like?"
+    },
+    {
+     "text": "Who is you? What like?"
+    },
+    {
+     "text": "What is friend? Who look?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "完整问句：Who is your best friend? What does he or she look like?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch097",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“he or she” 的意思是："
+   },
+   "options": [
+    {
+     "text": "他和她"
+    },
+    {
+     "text": "他或者她"
+    },
+    {
+     "text": "他是她"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "or 是“或者”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch098",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "你不知道朋友是男孩还是女孩，问长相时说："
+   },
+   "options": [
+    {
+     "text": "What does it look like?"
+    },
+    {
+     "text": "What do you look he?"
+    },
+    {
+     "text": "What does he or she look like?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "不确定性别时用 he or she。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch099",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "把句子排对：best / is / Who / your / friend / ?"
+   },
+   "options": [
+    {
+     "text": "Who is your best friend?"
+    },
+    {
+     "text": "Is who best your friend?"
+    },
+    {
+     "text": "Your best who is friend?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Who is your best friend?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.ch100",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪个是在问“长什么样”？"
+   },
+   "options": [
+    {
+     "text": "Who is she?"
+    },
+    {
+     "text": "What does she look like?"
+    },
+    {
+     "text": "Where is she?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "look like 问外貌。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit4.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  }
+ ]
+}
