@@ -39,4 +39,31 @@ void main() {
     expect(c.userId, 'u1');
     expect(seen.toString(), 'https://id.example.com/api/identity/login');
   });
+
+  test('工厂控制器的刷新与登出走配置的服务地址', () async {
+    final paths = <String>[];
+    final client = MockClient((req) async {
+      paths.add(req.url.toString());
+      final tok = req.url.path.endsWith('/login') ? 'tok1' : 'tok2';
+      return http.Response(
+        jsonEncode({'userId': 'u1', 'kind': 'PARENT', 'sessionToken': tok}),
+        200,
+        headers: {'content-type': 'application/json'},
+      );
+    });
+    final c = createParentLoginController(
+      baseUrl: 'https://id.example.com',
+      client: client,
+    )!;
+    await c.login('parent01', 'password123');
+    expect(await c.refresh(), isTrue);
+    expect(c.sessionToken, 'tok2');
+    c.logout();
+    await Future<void>.delayed(Duration.zero);
+    expect(paths, [
+      'https://id.example.com/api/identity/login',
+      'https://id.example.com/api/identity/sessions/refresh',
+      'https://id.example.com/api/identity/sessions/logout',
+    ]);
+  });
 }
