@@ -39,3 +39,22 @@ class LegalPage extends StatelessWidget {
     );
   }
 }
+
+/// 读取资源并打开法务页；读取失败按“未审”处理，不展示任何条款。
+Future<void> openLegal(
+  BuildContext context,
+  String asset, {
+  Future<LegalDocument> Function(String asset)? loader,
+}) async {
+  LegalDocument doc;
+  try {
+    doc = await (loader ?? LegalPage.load)(asset);
+  } catch (_) {
+    doc = const LegalDocument(
+        title: '法务文档', version: '', reviewed: false, body: '');
+  }
+  if (!context.mounted) return;
+  await Navigator.of(context).push(
+    MaterialPageRoute<void>(builder: (_) => LegalPage(document: doc)),
+  );
+}
