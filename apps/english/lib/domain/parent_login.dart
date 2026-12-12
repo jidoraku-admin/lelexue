@@ -50,6 +50,9 @@ typedef LoginTransport = Future<LoginResponse> Function(
 /// 登出传输层：POST /sessions/logout，幂等；失败由调用方忽略（本地已清除）。
 typedef LogoutTransport = Future<void> Function(String sessionToken);
 
+/// 刷新传输层：POST /sessions/refresh，轮换令牌，响应与 login 同形。
+typedef RefreshTransport = Future<LoginResponse> Function(String sessionToken);
+
 /// 登录结果：成功或失败二选一。
 class LoginOutcome {
   const LoginOutcome.success(LoginSuccess this.success) : error = null;
@@ -78,12 +81,16 @@ bool isParentPassword(String password, String loginName) =>
 
 /// 家长登录控制器：同时作为 [StudentIdentity] 的来源，英语其余代码只读 userId。
 class ParentLoginController implements StudentIdentity {
-  ParentLoginController(this._transport, {LogoutTransport? logoutTransport})
-    // ignore: prefer_initializing_formals
-    : _logoutTransport = logoutTransport;
+  ParentLoginController(
+    this._transport, {
+    LogoutTransport? logoutTransport,
+    RefreshTransport? refreshTransport,
+  }) : _logoutTransport = logoutTransport, // ignore: prefer_initializing_formals
+       _refreshTransport = refreshTransport; // ignore: prefer_initializing_formals
 
   final LoginTransport _transport;
   final LogoutTransport? _logoutTransport;
+  final RefreshTransport? _refreshTransport;
   String? _userId;
   String? _sessionToken;
 
@@ -140,5 +147,32 @@ class ParentLoginController implements StudentIdentity {
     if (token != null && t != null) {
       t(token).catchError((Object _) {});
     }
+  }
+
+  /// 刷新会话令牌（identity.md §9.7，旧令牌作废）。
+  /// 令牌无效（401）按已过期处理：清本地状态并返回 false，需重新登录；
+  /// 网络失败保留现有会话，返回 false，稍后可重试。
+  Future<bool> refresh() async {
+    final token = _sessionToken;
+    final t = _refreshTransport;
+    if (token == null || t == null) return false;
+    final LoginResponse r;
+    try {
+      r = await t(token);
+    } catch (_) {
+      return false;
+    }
+    if (r.status == 200 &&
+        r.userId == _userId &&
+        r.kind == 'PARENT' &&
+        r.sessionToken != null) {
+      _sessionToken = r.sessionToken;
+      return true;
+    }
+    if (r.status == 401) {
+      _userId = null;
+      _sessionToken = null;
+    }
+    return false;
   }
 }
