@@ -109,47 +109,52 @@ void main() {
     });
   }
 
-  // Unit 4 示范音尚未生成（WBS 9.6），此处只检查结构与判题，不检查音频索引。
-  group('Unit 4', () {
-    final bank = jsonDecode(
-      File('assets/data/question_bank/unit4_listen_choose.json')
-          .readAsStringSync(),
-    ) as Map<String, dynamic>;
-    final unit = jsonDecode(
-      File('assets/data/unit4.json').readAsStringSync(),
-    ) as Map<String, dynamic>;
-    final kpIds = [
-      for (final k in unit['knowledgePoints'] as List) (k as Map)['id'] as String,
-    ];
-    final qs = (bank['questions'] as List).cast<Map<String, dynamic>>();
+  // Unit 4、5 示范音尚未生成（WBS 9.6），此处只检查结构与判题，不检查音频索引。
+  for (final n in [4, 5]) {
+    group('Unit $n', () {
+      final bank = jsonDecode(
+        File('assets/data/question_bank/unit${n}_listen_choose.json')
+            .readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final unit = jsonDecode(
+        File('assets/data/unit$n.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final kpIds = [
+        for (final k in unit['knowledgePoints'] as List)
+          (k as Map)['id'] as String,
+      ];
+      final qs = (bank['questions'] as List).cast<Map<String, dynamic>>();
 
-    test('Unit 4 id 唯一，每个知识点 1、2 星都有题，答案可判题', () {
-      expect(qs.map((q) => q['id']).toSet().length, qs.length);
-      for (final kp in kpIds) {
-        final mine = qs.where((q) => (q['knowledgePoints'] as List).contains(kp));
-        expect(mine.where((q) => q['level'] == 1), isNotEmpty, reason: kp);
-        expect(mine.where((q) => q['level'] == 2), isNotEmpty, reason: kp);
-      }
-      for (final q in qs) {
-        expect(q['itemType'], 'listen_choose');
-        expect((q['stem'] as Map)['audio'] as String, isNotEmpty);
-        final opts = [
-          for (final o in q['options'] as List) (o as Map)['text'] as String,
-        ];
-        expect(opts.toSet().length, opts.length, reason: q['id'] as String);
-        final idx = (q['answer'] as Map)['index'] as int;
-        final j = judgeListenChoose(
-          answerIndex: idx,
-          chosen: idx,
-          optionCount: opts.length,
-          hasAudio: true,
+      test('Unit $n id 唯一，每个知识点 1、2 星都有题，答案可判题', () {
+        expect(qs.map((q) => q['id']).toSet().length, qs.length);
+        for (final kp in kpIds) {
+          final mine = qs.where(
+            (q) => (q['knowledgePoints'] as List).contains(kp),
+          );
+          expect(mine.where((q) => q['level'] == 1), isNotEmpty, reason: kp);
+          expect(mine.where((q) => q['level'] == 2), isNotEmpty, reason: kp);
+        }
+        for (final q in qs) {
+          expect(q['itemType'], 'listen_choose');
+          expect((q['stem'] as Map)['audio'] as String, isNotEmpty);
+          final opts = [
+            for (final o in q['options'] as List) (o as Map)['text'] as String,
+          ];
+          expect(opts.toSet().length, opts.length, reason: q['id'] as String);
+          final idx = (q['answer'] as Map)['index'] as int;
+          final j = judgeListenChoose(
+            answerIndex: idx,
+            chosen: idx,
+            optionCount: opts.length,
+            hasAudio: true,
+          );
+          expect(j.verdict, JudgeVerdict.correct, reason: q['id'] as String);
+        }
+        expect(
+          qs.map((q) => (q['answer'] as Map)['index']).toSet().length,
+          greaterThan(1),
         );
-        expect(j.verdict, JudgeVerdict.correct, reason: q['id'] as String);
-      }
-      expect(
-        qs.map((q) => (q['answer'] as Map)['index']).toSet().length,
-        greaterThan(1),
-      );
+      });
     });
-  });
+  }
 }

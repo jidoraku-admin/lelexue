@@ -114,7 +114,7 @@ void main() {
     ]);
   });
 
-  for (final n in [1, 2, 3, 4]) {
+  for (final n in [1, 2, 3, 4, 5]) {
     test('Unit $n 每个句型都有听选题朗读（听力映射）', () {
       final json = jsonDecode(
         File('assets/data/unit$n.json').readAsStringSync(),
