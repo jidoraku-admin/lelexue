@@ -23,6 +23,12 @@
       "code": "Unit 4",
       "title": "Friends",
       "validation": "not_checked"
+    },
+    {
+      "file": "unit5.json",
+      "code": "Unit 5",
+      "title": "Drinks and fruits",
+      "validation": "not_checked"
     }
   ]
 }
