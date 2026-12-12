@@ -1,6 +1,6 @@
 // 第 1 单元 B3「找出被挡住的方块」练习页（MA-13，#3）。
-// 摆法固定，学生点选从正面看不到的块；检查后只提示标错的位置与漏标数量，
-// 不显示正确答案。无倒计时、无扣分；掌握度只记第一次检查。
+// 摆法固定，学生点块位标出「从正面看不到的块」；再点一次取消。
+// 只记第一次检查；答错只标出标错的块并提示漏标数量，不显示正确位置；无倒计时、无扣分。
 import 'package:material_ui/material_ui.dart';
 
 import '../mastery/mastery_tracker.dart';
@@ -10,7 +10,6 @@ import 'occlusion_judge.dart';
 const String occlusionItemsAssetPath =
     'assets/data/math-g3-unit01-occlusion-items.json';
 
-/// 读取资源后进入 B3 练习；加载失败只提示。
 class OcclusionPracticeLoader extends StatelessWidget {
   const OcclusionPracticeLoader({
     super.key,
@@ -28,7 +27,7 @@ class OcclusionPracticeLoader extends StatelessWidget {
       builder: (context, snap) {
         if (snap.hasError) {
           return const Center(
-            key: Key('occ-load-error'),
+            key: Key('occlusion-load-error'),
             child: Text('这组题暂时打不开，先去做别的题吧。'),
           );
         }
@@ -63,55 +62,50 @@ class OcclusionPracticePage extends StatefulWidget {
 class _OcclusionPracticePageState extends State<OcclusionPracticePage> {
   late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
   int _index = 0;
-  int _checks = 0;
-  bool _recorded = false;
+  int _tries = 0;
   bool _done = false;
-  String? _feedback;
+  Set<String> _marks = {};
   Set<String> _wrong = {};
-  final Set<String> _marks = {};
+  String? _feedback;
 
   OcclusionItem get _item => widget.items[_index];
 
   void _toggle(String id) {
     if (_done) return;
     setState(() {
-      if (!_marks.remove(id)) _marks.add(id);
+      _marks = {..._marks};
+      if (!_marks.add(id)) _marks.remove(id);
       _wrong = {};
-      _feedback = null;
     });
   }
 
   void _check() {
     final r = judgeOcclusion(_item, _marks);
-    _checks++;
-    if (!_recorded) {
-      _recorded = true;
+    if (_tries == 0) {
       _tracker.record(_item.knowledgePointId, r.correct);
       final drafts = _tracker.takeNewDrafts();
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
+    _tries++;
     setState(() {
       _wrong = r.wrongMarks;
       _done = r.correct;
-      if (r.correct) {
-        _feedback = '找对啦！这些块都被前面的挡住了。';
-      } else if (r.wrongMarks.isNotEmpty) {
-        _feedback = '红色的块从正面其实看得到（或那里没有块），再想想。';
-      } else {
-        _feedback = '还有 ${r.missed} 块没找到，再看看。';
-      }
+      _feedback = r.correct
+          ? '找对啦！这些块被前面的块挡住了。'
+          : r.wrongMarks.isNotEmpty
+          ? '有 ${r.wrongMarks.length} 个标错了，红框的再想想。'
+          : '还有 ${r.missed} 个被挡住的块没找到。';
     });
   }
 
   void _next() {
     setState(() {
       _index++;
-      _checks = 0;
-      _recorded = false;
+      _tries = 0;
       _done = false;
-      _feedback = null;
+      _marks = {};
       _wrong = {};
-      _marks.clear();
+      _feedback = null;
     });
   }
 
@@ -119,96 +113,85 @@ class _OcclusionPracticePageState extends State<OcclusionPracticePage> {
     final id = occlusionCellId(r, c, level);
     final marked = _marks.contains(id);
     final bad = _wrong.contains(id);
-    return Padding(
-      padding: const EdgeInsets.all(1),
-      child: InkWell(
-        key: ValueKey('occ-$id'),
-        onTap: () => _toggle(id),
-        child: Container(
-          width: 32,
-          height: 24,
-          alignment: Alignment.center,
-          color: bad
-              ? Colors.red.shade200
-              : marked
-              ? Colors.orange.shade300
-              : Colors.blue.shade100,
-          child: Text(marked ? '✕' : ''),
+    return GestureDetector(
+      key: Key('block-$id'),
+      onTap: () => _toggle(id),
+      child: Container(
+        width: 56,
+        height: 36,
+        margin: const EdgeInsets.all(2),
+        decoration: BoxDecoration(
+          color: marked ? const Color(0xFFFFE08A) : const Color(0xFFBFD9F5),
+          border: Border.all(
+            color: bad ? const Color(0xFFD32F2F) : const Color(0xFF4A78A8),
+            width: bad ? 3 : 1,
+          ),
         ),
+        alignment: Alignment.center,
+        child: Text(marked ? '挡' : ''),
       ),
+    );
+  }
+
+  Widget _cell(int r, int c) {
+    final h = _item.heights[r][c];
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var level = h; level >= 1; level--) _block(r, c, level),
+        if (h == 0) const SizedBox(width: 60, height: 40),
+      ],
     );
   }
 
   @override
   Widget build(BuildContext context) {
     if (_index >= widget.items.length) {
-      return Center(
-        child: Text(
-          '练习完成！本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-          key: const Key('occ-summary'),
-        ),
+      return const Center(
+        child: Text('找方块练习完成！', key: Key('occlusion-summary')),
       );
     }
     final item = _item;
+    final hint = _tries >= 3 && !_done ? item.hint : null;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         children: [
           Text(
             '第 ${_index + 1} / ${widget.items.length} 题',
-            key: const Key('occ-progress'),
+            key: const Key('occlusion-progress'),
           ),
           const SizedBox(height: 8),
           Text(
             item.prompt,
-            key: const Key('occ-prompt'),
+            key: const Key('occlusion-prompt'),
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 4),
-          const Text('上面一行在后面，下面一行离你最近。点一下标记，再点取消。'),
+          const Text('上面一行在后面，下面一行离你最近。点一下块做标记，再点取消。'),
           const SizedBox(height: 12),
           for (var r = 0; r < buildSize; r++)
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                for (var c = 0; c < buildSize; c++)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: SizedBox(
-                      height: 3 * 26.0,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          for (var l = item.heights[r][c]; l >= 1; l--)
-                            _block(r, c, l),
-                        ],
-                      ),
-                    ),
-                  ),
-              ],
+              children: [for (var c = 0; c < buildSize; c++) _cell(r, c)],
             ),
           const SizedBox(height: 12),
           if (!_done)
             FilledButton(
-              key: const Key('occ-check'),
-              onPressed: _marks.isEmpty ? null : _check,
+              key: const Key('occlusion-check'),
+              onPressed: _check,
               child: const Text('检查'),
             ),
-          if (_feedback != null) ...[
-            const SizedBox(height: 8),
-            Text(_feedback!, key: const Key('occ-feedback')),
-          ],
-          if (_checks >= 3 && !_done && item.hint != null)
-            Text('视视提示：${item.hint}', key: const Key('occ-hint')),
+          if (_feedback != null)
+            Text(_feedback!, key: const Key('occlusion-feedback')),
+          if (hint != null)
+            Text('视视提示：$hint', key: const Key('occlusion-hint')),
           if (_done)
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: FilledButton(
-                key: const Key('occ-next'),
-                onPressed: _next,
-                child: Text(_index + 1 < widget.items.length ? '下一题' : '完成'),
-              ),
+            FilledButton(
+              key: const Key('occlusion-next'),
+              onPressed: _next,
+              child: Text(_index + 1 < widget.items.length ? '下一题' : '完成'),
             ),
         ],
       ),
