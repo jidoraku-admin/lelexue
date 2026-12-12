@@ -17,7 +17,10 @@ void main() {
   ];
 
   test('索引包含 Unit 1–4', () {
-    expect(files, containsAll(['unit1.json', 'unit2.json', 'unit3.json', 'unit4.json']));
+    expect(
+      files,
+      containsAll(['unit1.json', 'unit2.json', 'unit3.json', 'unit4.json']),
+    );
   });
 
   for (final file in files) {
@@ -74,7 +77,11 @@ void main() {
     expect(audit.uncoveredGrammarPatterns(unit, unit1GrammarNotes), isEmpty);
   });
 
-  for (final e in {2: unit2GrammarNotes, 3: unit3GrammarNotes}.entries) {
+  for (final e in {
+    2: unit2GrammarNotes,
+    3: unit3GrammarNotes,
+    4: unit4GrammarNotes,
+  }.entries) {
     test('Unit ${e.key} 语法讲解映射的句型都是本单元句型且出现在关卡中（EN-T-017）', () {
       final raw = File('assets/data/unit${e.key}.json').readAsStringSync();
       final sentences =
