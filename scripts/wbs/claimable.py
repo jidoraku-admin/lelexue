@@ -140,6 +140,9 @@ def effective_done(row):
     # 否则复核/验收永远不派发，下游却按已完成往下走（S-09-h、EN-T-012 曾因此停住）
     if s.startswith("未开始") or s.startswith("未做"):
         return False
+    # 「可验收（C1-03-e 已完成 PR #1457；待总监验收）」：引用的是前置行的 PR，本行验收还没做（C1-09 因此被判依赖未完成）
+    if s.startswith("可验收"):
+        return False
     m = PR_REF.search(s)
     return bool(m) and pr_merged(m.group(1))
 
