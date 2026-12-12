@@ -76,6 +76,30 @@
           "safetyNotice": "铁丝燃烧时瓶底放少量水或细沙，不直视强光。"
         }
       ]
+    },
+    {
+      "unit": 3,
+      "title": "第三单元",
+      "questionSets": [
+        {
+          "set": "U3A",
+          "quizTitle": "U3 分子的性质",
+          "label": "U3 分子的性质",
+          "review": false
+        },
+        {
+          "set": "U3B",
+          "quizTitle": "U3 原子的构成",
+          "label": "U3 原子的构成",
+          "review": false
+        },
+        {
+          "set": "U3C",
+          "quizTitle": "U3 元素",
+          "label": "U3 元素",
+          "review": false
+        }
+      ]
     }
   ]
 }
