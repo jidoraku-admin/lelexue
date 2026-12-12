@@ -1,0 +1,22 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build（game-kit §10.5）",
+    "subject": "math",
+    "unit": "第 5 单元 线和角（人教版三年级上册）",
+    "note": "MA-13 第二批方块搭建 B6 角卡拼搭 12 题；部件直角卡、半直角卡，单行 ≤4 槽；按拼出的角落入的区间判定（锐角/直角/钝角），不出现具体度数；原创（0003）；status=draft"
+  },
+  "items": [
+    {"id": "math.g3.v1.u05.b001", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "请帮视视用直角卡搭出一个直角。", "hint": "一张直角卡摆出来，就是一个直角。", "target": "right", "allowedCards": ["right"]},
+    {"id": "math.g3.v1.u05.b002", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "只用半直角卡，搭出一个直角。", "hint": "两个半直角合起来是什么角？", "target": "right", "allowedCards": ["half"]},
+    {"id": "math.g3.v1.u05.b003", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "用直角卡和半直角卡，搭出一个直角。", "hint": "想想哪一种卡一张就够了。", "target": "right", "allowedCards": ["half", "right"]},
+    {"id": "math.g3.v1.u05.b004", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "搭出一个锐角。", "hint": "锐角比直角小，想想少放一点。", "target": "acute", "allowedCards": ["half"]},
+    {"id": "math.g3.v1.u05.b005", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "用直角卡和半直角卡，搭出一个比直角小的角。", "hint": "直角卡一张就已经是直角了。", "target": "acute", "allowedCards": ["half", "right"]},
+    {"id": "math.g3.v1.u05.b006", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "搭出一个钝角。", "hint": "钝角比直角大，要多放几张。", "target": "obtuse", "allowedCards": ["half"]},
+    {"id": "math.g3.v1.u05.b007", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "用直角卡和半直角卡，搭出一个钝角。", "hint": "先放一个直角，再想想怎样让它更大。", "target": "obtuse", "allowedCards": ["half", "right"]},
+    {"id": "math.g3.v1.u05.b008", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "搭出一个比直角大的角，看看它叫什么角。", "hint": "比直角大又没有拉成一条直线的角。", "target": "obtuse", "allowedCards": ["half", "right"]},
+    {"id": "math.g3.v1.u05.b009", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "用半直角卡搭出一个比直角小的角，再想想它叫什么角。", "hint": "半直角卡只放一张试试。", "target": "acute", "allowedCards": ["half"]},
+    {"id": "math.g3.v1.u05.b010", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "桌面的角是直角。请用卡片搭出一个和它一样大的角。", "hint": "直角卡或两张半直角卡都可以。", "target": "right", "allowedCards": ["half", "right"]},
+    {"id": "math.g3.v1.u05.b011", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "折扇打开得比直角还大，请搭出这样的角。", "hint": "比直角大的角叫钝角。", "target": "obtuse", "allowedCards": ["half", "right"]},
+    {"id": "math.g3.v1.u05.b012", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "剪刀张开一点点，请搭出这样的小角。", "hint": "角很小，卡片放得很少。", "target": "acute", "allowedCards": ["half", "right"]}
+  ]
+}
