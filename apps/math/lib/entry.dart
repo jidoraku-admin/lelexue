@@ -7,6 +7,7 @@ import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'build/build_page.dart';
+import 'build/fraction_page.dart';
 import 'build/length_page.dart';
 import 'build/occlusion_page.dart';
 import 'mastery/mastery_publisher.dart';
@@ -51,6 +52,7 @@ class MathEntry extends StatefulWidget {
     this.loadBuildSource,
     this.loadOcclusionSource,
     this.loadLengthSource,
+    this.loadFractionSource,
     this.storage,
     this.masterySender,
     this.playIsland1Intro = true,
@@ -77,6 +79,9 @@ class MathEntry extends StatefulWidget {
 
   /// B4 条块搭长度题数据读取方式（MA-13）；为空则用包内资源。
   final Future<String> Function()? loadLengthSource;
+
+  /// B5 分块拼分数题数据读取方式（MA-13）；为空则用包内资源。
+  final Future<String> Function()? loadFractionSource;
 
   /// 首次进入第 1 岛时播放入岛过场（MA-02-c，可跳过）；测试可关闭。
   final bool playIsland1Intro;
@@ -192,6 +197,24 @@ class _MathEntryState extends State<MathEntry> {
                 widget.loadLengthSource ??
                 () => rootBundle.loadString(
                   packageAssetPath(lengthItemsAssetPath),
+                ),
+            onMasteryDrafts: _onMasteryDrafts,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openFractionPractice() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: const Text('分块拼分数')),
+          body: FractionPracticeLoader(
+            loadSource:
+                widget.loadFractionSource ??
+                () => rootBundle.loadString(
+                  packageAssetPath(fractionItemsAssetPath),
                 ),
             onMasteryDrafts: _onMasteryDrafts,
           ),
@@ -323,6 +346,12 @@ class _MathEntryState extends State<MathEntry> {
             key: const Key('math-length-practice'),
             onPressed: _openLengthPractice,
             child: const Text('条块搭长度（第 3 单元）'),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton(
+            key: const Key('math-fraction-practice'),
+            onPressed: _openFractionPractice,
+            child: const Text('分块拼分数（第 6 单元）'),
           ),
           const SizedBox(height: 12),
           for (final u in mathUnitManifest.where((u) => u.unitNo > 1)) ...[
