@@ -1,0 +1,226 @@
+// 第 5 单元 B6「角卡拼搭」练习页（MA-13，#3）。
+// 放置、撤回、判定由共通 DragBuildView 完成；数学只负责题干、反馈文案与掌握度（只记第一次提交）。
+// 无倒计时、无扣分；答错只说多了或少了，不显示正确份数。
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/game_kit/engines.dart';
+import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../mastery/mastery_tracker.dart';
+import 'angle_judge.dart';
+
+const String angleItemsAssetPath =
+    'assets/data/math-g3-unit05-build-items.json';
+
+// —— 适配共通 DragBuild：数据与判定规则在 angle_judge.dart，此处只做拖拽配置与反馈文案 ——
+const String angleRightKind = 'right';
+const String angleHalfKind = 'half';
+
+/// 统计摆出的（直角卡，半直角卡）张数。部件 id 以 r- / h- 开头。
+(int, int) angleCounts(Placements p) {
+  var r = 0, h = 0;
+  for (final part in p.values) {
+    if (part.startsWith('r-')) {
+      r++;
+    } else {
+      h++;
+    }
+  }
+  return (r, h);
+}
+
+/// 答错提示：只说摆出的是什么角，不给目标之外的答案。
+String angleFeedback(AngleItem item, Placements p) {
+  if (p.isEmpty) return '先放几张卡试试吧。';
+  final (r, h) = angleCounts(p);
+  final res = judgeAngle(item, r, h);
+  return switch (res.kind) {
+    null => '摆得太大了，换几张卡再试试。',
+    AngleTarget.acute => '你现在摆的是锐角，再调一调。',
+    AngleTarget.right => '你现在摆的是直角，再调一调。',
+    AngleTarget.obtuse => '你现在摆的是钝角，再调一调。',
+  };
+}
+
+DragBuildConfig angleConfigFor(
+  AngleItem item, {
+  required AnswerReporter onAnswer,
+  BuildResultReporter? onResult,
+}) {
+  var seed = 13;
+  for (final c in item.id.codeUnits) {
+    seed = (seed * 31 + c) & 0x7fffffff;
+  }
+  return DragBuildConfig(
+    onAnswer: onAnswer,
+    onResult: onResult,
+    id: item.id,
+    layout: BuildLayout.grid,
+    slots: [
+      for (var i = 0; i < 4; i++)
+        DragSlot(
+          id: 's$i',
+          acceptsKind: const {angleRightKind, angleHalfKind},
+          row: 0,
+          col: i,
+        ),
+    ],
+    parts: [
+      for (var k = 0; k < angleMaxCards; k++)
+        DragPart(id: 'r-$k', kind: angleRightKind, label: '直角卡'),
+      for (var k = 0; k < angleMaxCards; k++)
+        DragPart(id: 'h-$k', kind: angleHalfKind, label: '半直角卡'),
+    ],
+    judge: (p) {
+      final (r, h) = angleCounts(p);
+      return JudgeResult(correct: judgeAngle(item, r, h).correct);
+    },
+    shuffleSeed: seed,
+  );
+}
+
+class AnglePracticeLoader extends StatelessWidget {
+  const AnglePracticeLoader({
+    super.key,
+    required this.loadSource,
+    this.onMasteryDrafts,
+  });
+
+  final Future<String> Function() loadSource;
+  final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<String>(
+      future: loadSource(),
+      builder: (context, snap) {
+        if (snap.hasError) {
+          return const Center(
+            key: Key('angle-load-error'),
+            child: Text('这组题暂时打不开，先去做别的题吧。'),
+          );
+        }
+        if (!snap.hasData) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        return AnglePracticePage(
+          items: parseAngleItems(snap.data!),
+          onMasteryDrafts: onMasteryDrafts,
+        );
+      },
+    );
+  }
+}
+
+class AnglePracticePage extends StatefulWidget {
+  const AnglePracticePage({
+    super.key,
+    required this.items,
+    this.tracker,
+    this.onMasteryDrafts,
+  });
+
+  final List<AngleItem> items;
+  final MasteryTracker? tracker;
+  final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+
+  @override
+  State<AnglePracticePage> createState() => _AnglePracticePageState();
+}
+
+class _AnglePracticePageState extends State<AnglePracticePage> {
+  late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
+  int _index = 0;
+  bool _recorded = false;
+  String? _feedback;
+  late DragBuildEngine _engine = _newEngine();
+
+  AngleItem get _item => widget.items[_index];
+
+  DragBuildEngine _newEngine() {
+    final e = DragBuildEngine();
+    e.start(
+      angleConfigFor(
+        widget.items[_index],
+        onAnswer: (_) {},
+        onResult: _onResult,
+      ),
+    );
+    return e;
+  }
+
+  void _onResult(BuildResult r) {
+    final item = _item;
+    if (!_recorded) {
+      _recorded = true;
+      _tracker.record(item.knowledgePointId, r.completed);
+      final drafts = _tracker.takeNewDrafts();
+      if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
+    }
+    setState(() {
+      _feedback = r.completed
+          ? '摆对啦！这个角正合适。'
+          : angleFeedback(item, _engine.placements);
+    });
+  }
+
+  void _next() {
+    setState(() {
+      _index++;
+      _recorded = false;
+      _feedback = null;
+      if (_index < widget.items.length) _engine = _newEngine();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_index >= widget.items.length) {
+      return Center(
+        child: Text(
+          '角卡练习完成！本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
+          key: const Key('angle-summary'),
+        ),
+      );
+    }
+    final item = _item;
+    final hint = _engine.hintsAvailable ? item.hint : null;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        children: [
+          Text(
+            '第 ${_index + 1} / ${widget.items.length} 题',
+            key: const Key('angle-progress'),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            item.prompt,
+            key: const Key('angle-prompt'),
+            style: const TextStyle(fontSize: 20),
+          ),
+          const SizedBox(height: 12),
+          DragBuildView(
+            key: ValueKey(item.id),
+            engine: _engine,
+            submitLabel: '检查',
+          ),
+          if (_feedback != null) ...[
+            const SizedBox(height: 8),
+            Text(_feedback!, key: const Key('angle-feedback')),
+          ],
+          if (hint != null) Text('视视提示：$hint', key: const Key('angle-hint')),
+          if (_engine.completed)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: FilledButton(
+                key: const Key('angle-next'),
+                onPressed: _next,
+                child: Text(_index + 1 < widget.items.length ? '下一题' : '完成'),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
