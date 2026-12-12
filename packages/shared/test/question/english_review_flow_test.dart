@@ -279,6 +279,21 @@ void main() {
     }
   });
 
+  test('第 3 节 #2：选择类答案只有一个正确下标（answer 仅含 kind 与 index）', () {
+    for (final q in byKind(all, 'choice')) {
+      final a = (q['answer'] as Map).keys.toSet();
+      expect(a, {'kind', 'index'}, reason: q['id'] as String);
+    }
+  });
+
+  test('第 2 节：题目 id 中的单元段与 unit 字段一致', () {
+    for (final q in all) {
+      final seg = RegExp(r'\.u(\d+)\.').firstMatch(q['id'] as String)!.group(1)!;
+      final u = int.parse('${q['unit']}'.replaceAll(RegExp(r'\D'), ''));
+      expect(int.parse(seg), u, reason: q['id'] as String);
+    }
+  });
+
   test('第 3 节 #6：level 与 difficulty 一致（level = min(difficulty, 3)，difficulty 为 1–5）', () {
     for (final q in all) {
       final d = q['difficulty'] as int;
