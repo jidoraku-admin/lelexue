@@ -1,0 +1,150 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build（game-kit §10.5）",
+    "subject": "math",
+    "unit": "第 3 单元 毫米、分米和千米（人教版三年级上册）",
+    "note": "MA-13 B4 条块搭长度 15 题（k001、k002、k003 各 5 题）；原创，不复制教材原文（0003）；judge 按总毫米数相等判定，only 限定只用某种条；status=draft"
+  },
+  "items": [
+    {
+      "id": "math.g3.v1.u03.b001",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k001",
+      "prompt": "请你帮视视拼一拼：用 1 毫米条拼出和 1 厘米条一样长。",
+      "hint": "1 厘米里藏着几个 1 毫米？",
+      "targetMm": 10,
+      "only": "mm"
+    },
+    {
+      "id": "math.g3.v1.u03.b002",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k001",
+      "prompt": "请你帮视视拼一拼：拼出 5 毫米长。",
+      "hint": "每根 1 毫米条有多长？数一数。",
+      "targetMm": 5
+    },
+    {
+      "id": "math.g3.v1.u03.b003",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k001",
+      "prompt": "请你帮视视拼一拼：拼出 1 厘米 3 毫米长。",
+      "hint": "先放 1 根厘米条，再补毫米条。",
+      "targetMm": 13
+    },
+    {
+      "id": "math.g3.v1.u03.b004",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k001",
+      "prompt": "请你帮视视拼一拼：用 1 毫米条和 1 厘米条拼出 2 厘米 4 毫米。",
+      "hint": "先想想 2 厘米要几根厘米条。",
+      "targetMm": 24
+    },
+    {
+      "id": "math.g3.v1.u03.b005",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k001",
+      "prompt": "请你帮视视拼一拼：拼出 9 毫米长。",
+      "hint": "毫米条不够 10 根，就不到 1 厘米哦。",
+      "targetMm": 9
+    },
+    {
+      "id": "math.g3.v1.u03.b006",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k002",
+      "prompt": "请你帮视视拼一拼：用厘米条拼出 1 分米长。",
+      "hint": "1 分米里有几个 1 厘米？",
+      "targetMm": 100,
+      "only": "cm"
+    },
+    {
+      "id": "math.g3.v1.u03.b007",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k002",
+      "prompt": "请你帮视视拼一拼：拼出 1 分米长，用 1 根条就够。",
+      "hint": "哪一根条最长？",
+      "targetMm": 100,
+      "only": "dm"
+    },
+    {
+      "id": "math.g3.v1.u03.b008",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k002",
+      "prompt": "请你帮视视拼一拼：用厘米条拼出半分米（5 厘米）长。",
+      "hint": "1 分米是 10 厘米，一半是几个？",
+      "targetMm": 50,
+      "only": "cm"
+    },
+    {
+      "id": "math.g3.v1.u03.b009",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k002",
+      "prompt": "请你帮视视拼一拼：拼出 1 分米 2 厘米长。",
+      "hint": "先放 1 根分米条，再补厘米条。",
+      "targetMm": 120
+    },
+    {
+      "id": "math.g3.v1.u03.b010",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k002",
+      "prompt": "请你帮视视拼一拼：拼出 3 厘米长。",
+      "hint": "1 厘米条要放几根？",
+      "targetMm": 30
+    },
+    {
+      "id": "math.g3.v1.u03.b011",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k003",
+      "prompt": "请你帮视视拼一拼：拼出 3 厘米 5 毫米长。",
+      "hint": "先放厘米条，再补毫米条。",
+      "targetMm": 35
+    },
+    {
+      "id": "math.g3.v1.u03.b012",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k003",
+      "prompt": "请你帮视视拼一拼：用厘米条和毫米条拼出 4 厘米 2 毫米。",
+      "hint": "4 厘米是几毫米？先拼它。",
+      "targetMm": 42
+    },
+    {
+      "id": "math.g3.v1.u03.b013",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k003",
+      "prompt": "请你帮视视拼一拼：拼出 25 毫米长。",
+      "hint": "25 毫米里有几个 10 毫米？",
+      "targetMm": 25
+    },
+    {
+      "id": "math.g3.v1.u03.b014",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k003",
+      "prompt": "请你帮视视拼一拼：拼出 1 分米 5 毫米长。",
+      "hint": "1 分米条加上几根毫米条？",
+      "targetMm": 105
+    },
+    {
+      "id": "math.g3.v1.u03.b015",
+      "itemType": "math.build",
+      "variant": "B4",
+      "knowledgePoint": "math.g3.v1.u03.k003",
+      "prompt": "请你帮视视拼一拼：用厘米条拼出 60 毫米长。",
+      "hint": "60 毫米是几厘米？",
+      "targetMm": 60,
+      "only": "cm"
+    }
+  ]
+}
