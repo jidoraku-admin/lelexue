@@ -4,9 +4,16 @@ import 'package:material_ui/material_ui.dart';
 import 'ch04_straight_light_observation.dart';
 
 class Ch04StraightLightObservationPage extends StatefulWidget {
-  const Ch04StraightLightObservationPage({super.key, required this.scenario});
+  const Ch04StraightLightObservationPage({
+    super.key,
+    required this.scenario,
+    this.onCompared,
+  });
 
   final LightScenario scenario;
+
+  /// 对照后回调预测是否正确（一次对照记 1 题）。
+  final ValueChanged<bool>? onCompared;
 
   @override
   State<Ch04StraightLightObservationPage> createState() =>
@@ -73,7 +80,12 @@ class _Ch04StraightLightObservationPageState
             ElevatedButton(
               key: const Key('light-compare'),
               onPressed: canCompare(_tried) && !_compared
-                  ? () => setState(() => _compared = true)
+                  ? () {
+                      setState(() => _compared = true);
+                      widget.onCompared?.call(
+                        isSpotPredictionCorrect(_prediction!, s),
+                      );
+                    }
                   : null,
               child: const Text('对照预测'),
             ),
