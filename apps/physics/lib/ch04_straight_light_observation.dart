@@ -58,3 +58,7 @@ String lightConclusion(SpotPrediction p, LightScenario s) {
       ? '预测正确。$fact'
       : '预测与现象不一致。$fact 想一想：光在同种均匀介质中沿什么路线传播？';
 }
+
+/// 5 题正确率 ≥80% 得本关 1★（设计：观测关 1★）。
+int lightStars(int correct, int total) =>
+    total >= 5 && correct / total >= 0.8 ? 1 : 0;
