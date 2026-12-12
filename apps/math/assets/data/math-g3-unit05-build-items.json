@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build（game-kit §10.5）",
+    "subject": "math",
+    "unit": "第 5 单元 线和角（人教版三年级上册）",
+    "note": "MA-13 第二批方块搭建 B6 角卡拼搭 15 题；直角卡、半直角卡，按角度区间判定（acute/right/obtuse），不出现度数；原创（0003）；status=draft"
+  },
+  "items": [
+    {"id": "math.g3.v1.u05.b001", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "用卡片搭出一个锐角。", "hint": "锐角比直角小。", "target": "acute"},
+    {"id": "math.g3.v1.u05.b002", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "用卡片搭出一个直角。", "hint": "一张直角卡就是直角，两张半直角卡也能拼成。", "target": "right"},
+    {"id": "math.g3.v1.u05.b003", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "用卡片搭出一个钝角。", "hint": "钝角比直角大。", "target": "obtuse"},
+    {"id": "math.g3.v1.u05.b004", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "请帮视视拼一个比直角小的角。", "hint": "只用小一点的卡试试。", "target": "acute"},
+    {"id": "math.g3.v1.u05.b005", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "请帮视视拼一个比直角大的角。", "hint": "直角卡再加一张卡看看。", "target": "obtuse"},
+    {"id": "math.g3.v1.u05.b006", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "用两张半直角卡拼出一个直角。", "hint": "两个半直角合起来是一个直角。", "target": "right"},
+    {"id": "math.g3.v1.u05.b007", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "搭出一个锐角，再比一比它和直角谁大。", "hint": "锐角比直角小。", "target": "acute"},
+    {"id": "math.g3.v1.u05.b008", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "搭出一个钝角，再比一比它和直角谁大。", "hint": "钝角比直角大。", "target": "obtuse"},
+    {"id": "math.g3.v1.u05.b009", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "搭出一个和三角尺上直角一样大的角。", "hint": "直角卡的角就是直角。", "target": "right"},
+    {"id": "math.g3.v1.u05.b010", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "视视想要一个比直角小的角，请搭出来。", "hint": "半直角卡比直角小。", "target": "acute"},
+    {"id": "math.g3.v1.u05.b011", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "视视想要一个比直角大的角，请搭出来。", "hint": "可以把直角卡和半直角卡拼在一起。", "target": "obtuse"},
+    {"id": "math.g3.v1.u05.b012", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "只用半直角卡搭出一个锐角。", "hint": "只摆一张半直角卡。", "target": "acute"},
+    {"id": "math.g3.v1.u05.b013", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "用一张直角卡再加半直角卡，搭出一个钝角。", "hint": "直角加一点点，就比直角大。", "target": "obtuse"},
+    {"id": "math.g3.v1.u05.b014", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "搭出一个直角，想想一张或两张卡怎么拼。", "hint": "一张直角卡，或两张半直角卡。", "target": "right"},
+    {"id": "math.g3.v1.u05.b015", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "搭出一个钝角，注意别拼得太大。", "hint": "两张直角卡拼出的角太大了。", "target": "obtuse"}
+  ]
+}

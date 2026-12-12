@@ -116,6 +116,48 @@ final List<GrammarNote> unit4GrammarNotes = [
   ),
 ];
 
+/// Unit 5 涉及的语法点（句型取自 assets/data/unit5.json 的 sentences）。
+final List<GrammarNote> unit5GrammarNotes = [
+  GrammarNote(
+    id: 'g-lets-buy',
+    point: "Let's buy some ___. 提议买东西",
+    explanation: "提议一起买什么，用 Let's buy some ___.；同意用 OK.，还想加别的用 too。",
+    patterns: ["Let's buy some ___.", "Let's buy some ___ too.", 'OK.'],
+  ),
+  GrammarNote(
+    id: 'g-do-you-like',
+    point: 'Do you like ___? 问喜欢',
+    explanation: '问对方喜不喜欢，用 Do you like ___?；喜欢答 Yes, I do.，不喜欢答 No, I don\'t.',
+    patterns: ['Do you like ___?', 'Yes, I do.', "No, I don't."],
+  ),
+];
+
+/// Unit 6 涉及的语法点（句型取自 assets/data/unit6.json 的 sentences）。
+final List<GrammarNote> unit6GrammarNotes = [
+  GrammarNote(
+    id: 'g-have-some',
+    point: 'Have some ___. 请对方吃/喝',
+    explanation: '请别人吃或喝什么，用 Have some ___.；收到后说 Thank you.',
+    patterns: ['Have some ___.', 'Thank you.'],
+  ),
+  GrammarNote(
+    id: 'g-what-do-you-want',
+    point: 'What do you want for dinner? 问想要什么',
+    explanation: '问晚饭想吃什么，用 What do you want for dinner?；回答用 I want ___.，也可用 I like ___. 说喜欢。',
+    patterns: ['What do you want for dinner?', 'I want ___.', 'I like ___.'],
+  ),
+  GrammarNote(
+    id: 'g-you-need',
+    point: 'You need ___. / What about ___? 建议与询问',
+    explanation: "建议对方需要什么用 You need ___.；换个话题或提议用 What about ___?；不喜欢要礼貌说 Thank you. But I don't like ___.",
+    patterns: [
+      'You need ___.',
+      'What about ___?',
+      "Thank you. But I don't like ___.",
+    ],
+  ),
+];
+
 /// 句型 → 语法小讲解；答错该句型时取用。无映射返回空列表。
 List<GrammarNote> grammarNotesForPattern(
   String pattern,
