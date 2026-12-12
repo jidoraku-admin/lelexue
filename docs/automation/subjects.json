@@ -23,7 +23,7 @@
     {
       "key": "english",
       "label": "英语",
-      "issue": 2,
+      "issue": 2858,
       "branch_prefix": "feat/english-",
       "enabled": true,
       "parallel": true,
@@ -53,7 +53,7 @@
     {
       "key": "physics",
       "label": "物理",
-      "issue": 5,
+      "issue": 2859,
       "branch_prefix": "feat/physics-",
       "enabled": true,
       "parallel": true,

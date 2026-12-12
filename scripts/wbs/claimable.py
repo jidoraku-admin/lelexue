@@ -131,7 +131,8 @@ def load_rows():
 
 def effective_done(row):
     s = row["status"]
-    if s.startswith("已完成"):
+    # 「已合并（#314）」「已合并（核验）」是早期英语行的完成写法（EN-T-050 即 9.1 因此挡住 EN-T-043、EN-T-020）
+    if s.startswith("已完成") or s.startswith("已合并"):
         return True
     # 「进行中」是部分完成（CLAUDE.md WBS 状态规则），即使引用的 PR 已合并也不算完成
     if s.startswith("进行中"):

@@ -81,7 +81,8 @@ def pending_rows(key, rows, claimed):
             # 「可验收（…待总监验收）」：开发侧已交付、等审核泳道验收（C1-03-f 挡住化学 C1-09 第一单元全流程验收）
             elif not (s.startswith("已定") or s.startswith("未做") or s.startswith("未开始") or s.startswith("可验收")):
                 continue
-        if any(k in r["title"] + s for k in ("法务", "待确认", "上线前复核", "试玩")):
+        # 状态写明「不影响验收」的行（如 S-17-e：标题注明上线开关待法务，验收本身可做）不因标题里的「法务」跳过
+        if any(k in r["title"] + s for k in ("法务", "待确认", "上线前复核", "试玩")) and "不影响验收" not in s:
             continue
         # 受开工闸门约束的行（开工决定/单元闸门，决定 0056、0062）不派发，闸门打开前不定稿
         # 本科已开工的单元（docs/automation/start-decisions.json）解开对应的单元开工门槛
