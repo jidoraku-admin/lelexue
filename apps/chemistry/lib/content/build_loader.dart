@@ -107,6 +107,27 @@ List<BuildQuestion> parseBuildQuestions(String raw) {
     if ((m['title'] as String).contains('加热') && safety.isEmpty) {
       throw FormatException('$id 加热类题须有 safety');
     }
+    if (slots.isEmpty || slots.length > 12) {
+      throw FormatException('$id 槽位数须在 1–12');
+    }
+    if (parts.length < slots.length) {
+      throw FormatException('$id 部件数少于槽位数');
+    }
+    final partById = {for (final p in parts) p.id: p};
+    final slotById = {for (final s in slots) s.id: s};
+    for (final e in solution.entries) {
+      final slot = slotById[e.key];
+      final part = partById[e.value];
+      if (slot == null || part == null) {
+        throw FormatException('$id solution 引用了不存在的槽位或部件');
+      }
+      if (!slot.acceptsKind.contains(part.kind)) {
+        throw FormatException('$id solution 的部件类别与槽位不兼容');
+      }
+    }
+    if (parts.any((p) => p.kind == 'heater') && safety.isEmpty) {
+      throw FormatException('$id 含加热仪器须有 safety');
+    }
     if (!slots.map((s) => s.id).toSet().containsAll(critical)) {
       throw FormatException('$id critical 含未知槽位');
     }
