@@ -1,0 +1,63 @@
+{
+  "id": "ph-w2-soundproof",
+  "title": "隔音房间模型",
+  "analysis": [
+    "哪些物品能充当房间的墙、门、窗？",
+    "隔音材料有什么要求：厚实、密实、能吸收声音。",
+    "声音是怎样从房间外传到房间里的？",
+    "怎样测试房间安静不安静？"
+  ],
+  "slots": [
+    {"id": "wall", "label": "外墙", "kind": "wall", "x": 0, "y": 0, "w": 150, "h": 70},
+    {"id": "door", "label": "门", "kind": "door", "x": 160, "y": 0, "w": 150, "h": 70},
+    {"id": "window", "label": "窗", "kind": "window", "x": 0, "y": 80, "w": 150, "h": 70},
+    {"id": "floor", "label": "地面", "kind": "floor", "x": 160, "y": 80, "w": 150, "h": 70},
+    {"id": "inner", "label": "内壁（吸声层）", "kind": "inner", "x": 80, "y": 160, "w": 150, "h": 70}
+  ],
+  "parts": [
+    {"id": "brick", "kind": "wall", "label": "厚实砖墙", "tier": 2, "hint": "厚而密实，声音难以透过"},
+    {"id": "wood", "kind": "wall", "label": "单层薄木板", "tier": 1, "hint": "较薄"},
+    {"id": "hollow", "kind": "wall", "label": "空心薄板", "tier": 0, "hint": "又薄又空"},
+    {"id": "solid-door", "kind": "door", "label": "实心厚门", "tier": 2, "hint": "厚实无缝"},
+    {"id": "thin-door", "kind": "door", "label": "普通薄门", "tier": 1, "hint": "较薄"},
+    {"id": "gap-door", "kind": "door", "label": "带缝隙的门", "tier": 0, "hint": "缝隙会漏声"},
+    {"id": "double-glass", "kind": "window", "label": "双层玻璃", "tier": 2, "hint": "两层之间有空气层"},
+    {"id": "single-glass", "kind": "window", "label": "单层玻璃", "tier": 1, "hint": "单层"},
+    {"id": "open-window", "kind": "window", "label": "不关的窗", "tier": 0, "hint": "敞开着"},
+    {"id": "carpet", "kind": "floor", "label": "厚地毯", "tier": 2, "hint": "松软，能吸收声音"},
+    {"id": "tile", "kind": "floor", "label": "光滑瓷砖", "tier": 0, "hint": "光滑坚硬，容易反射声音"},
+    {"id": "foam", "kind": "inner", "label": "吸音棉", "tier": 2, "hint": "多孔松软，能吸收声音"},
+    {"id": "smooth", "kind": "inner", "label": "光滑墙面", "tier": 0, "hint": "光滑坚硬，容易反射声音"},
+    {"id": "speaker", "kind": "extra", "label": "大音箱", "tier": 0, "hint": "它本身是声源"},
+    {"id": "cardboard", "kind": "extra", "label": "纸板", "tier": 0, "hint": "又薄又软"}
+  ],
+  "prediction": {
+    "q": "按你搭好的方案，噪声最可能从哪里漏进来？",
+    "options": [
+      {"id": "wall", "label": "外墙"},
+      {"id": "door", "label": "门"},
+      {"id": "window", "label": "窗"},
+      {"id": "floor", "label": "地面"},
+      {"id": "inner", "label": "内壁"},
+      {"id": "none", "label": "基本不漏"}
+    ],
+    "why": "想一想：哪个部位的材料隔声档最低？"
+  },
+  "sort": {
+    "id": "ph-w2-path",
+    "shuffleSeed": 7,
+    "items": [
+      {"id": "src", "label": "声源振动", "hint": "先有振动"},
+      {"id": "air", "label": "空气传声", "hint": "声音靠介质传播"},
+      {"id": "hit", "label": "遇墙体（部分吸收、部分反射、部分透过）", "hint": "墙体处会分流"},
+      {"id": "in", "label": "传入房间", "hint": "最后到达耳朵"}
+    ],
+    "expectedOrder": ["src", "air", "hit", "in"]
+  },
+  "summary": {
+    "q": "「在窗外种树挡住噪声」属于哪条控制途径？",
+    "options": ["在声源处减弱", "在传播途中减弱", "在人耳处减弱"],
+    "answer": 1,
+    "why": "噪声控制有三条途径：声源处（如给机器装消声器）、传播途中（如隔音墙、种树）、人耳处（如戴耳塞）。"
+  }
+}
