@@ -1,0 +1,101 @@
+// 第二章 Boss 题目读取（PH-204，决定 0024、0034）。
+//
+// 题库文件为 S-13 契约 v1（assets/data/ch02-boss.json）；备用题以 params.role = reserve 标记。
+import 'package:material_ui/material_ui.dart';
+
+import '../ch02_boss_logic.dart';
+import 'choice_level.dart' show LevelFormatException;
+import 'question_bank.dart';
+
+const ch02BossAsset = 'assets/data/ch02-boss.json';
+
+/// 第二章 Boss 的正式题与备用题。
+class Ch02BossQuestions {
+  const Ch02BossQuestions({required this.formal, required this.reserve});
+
+  final List<Ch02BossQuestion> formal;
+  final Map<Ch02BossPoint, Ch02BossQuestion> reserve;
+
+  factory Ch02BossQuestions.fromBank(QuestionBank bank) {
+    final formal = <Ch02BossQuestion>[];
+    final reserve = <Ch02BossPoint, Ch02BossQuestion>{};
+    for (final it in bank.items) {
+      final q = _question(it);
+      if (it.params['role'] == 'reserve') {
+        if (reserve.containsKey(q.point)) {
+          throw LevelFormatException('${it.id} 的备用题知识点重复');
+        }
+        reserve[q.point] = q;
+      } else {
+        formal.add(q);
+      }
+    }
+    return Ch02BossQuestions(formal: formal, reserve: reserve);
+  }
+
+  static Ch02BossQuestion _question(BankItem it) {
+    // 知识点 k001–k006 对应教材第 1–4 节：
+    // k001、k002 产生与传播；k003 特性；k004、k005 声的利用；k006 噪声。
+    final point = switch (it.knowledgePoint) {
+      'physics.g8.v1.u02.k001' ||
+      'physics.g8.v1.u02.k002' =>
+        Ch02BossPoint.s1,
+      'physics.g8.v1.u02.k003' => Ch02BossPoint.s2,
+      'physics.g8.v1.u02.k004' ||
+      'physics.g8.v1.u02.k005' =>
+        Ch02BossPoint.s3,
+      'physics.g8.v1.u02.k006' => Ch02BossPoint.s4,
+      final kp => throw LevelFormatException('${it.id} 的知识点不属于第二章：$kp'),
+    };
+    final index = it.correctIndex;
+    if (index == null) throw LevelFormatException('${it.id} 不是选择题');
+    return Ch02BossQuestion(
+      it.stem,
+      point: point,
+      options: it.options,
+      correctIndex: index,
+      explanation: it.explanation,
+    );
+  }
+}
+
+/// 读取题库后构建界面；读取中显示进度，失败时提示。
+class Ch02BossLoader extends StatefulWidget {
+  const Ch02BossLoader({super.key, required this.builder});
+
+  final Widget Function(BuildContext context, Ch02BossQuestions questions)
+      builder;
+
+  @override
+  State<Ch02BossLoader> createState() => _Ch02BossLoaderState();
+}
+
+class _Ch02BossLoaderState extends State<Ch02BossLoader> {
+  Future<Ch02BossQuestions>? _future;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _future ??= QuestionBankRepository(DefaultAssetBundle.of(context))
+        .load(ch02BossAsset)
+        .then(Ch02BossQuestions.fromBank);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Ch02BossQuestions>(
+      future: _future,
+      builder: (context, snapshot) {
+        if (snapshot.hasData) return widget.builder(context, snapshot.data!);
+        return Scaffold(
+          appBar: AppBar(),
+          body: Center(
+            child: snapshot.hasError
+                ? const Text('题目数据读取失败，请稍后再试。')
+                : const CircularProgressIndicator(),
+          ),
+        );
+      },
+    );
+  }
+}

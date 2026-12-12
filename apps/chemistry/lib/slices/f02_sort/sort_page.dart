@@ -1,0 +1,96 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/game_kit/engines.dart';
+import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/sort_order_view.dart';
+
+import '../../content/sort_loader.dart';
+import '../../scoring/chemistry_scoring.dart';
+
+/// F-02 实验步骤排序页（化学适配层）。无倒计时；首次提交计一次作答（一次成功才算正确），
+/// 之后重试只给反馈，不再计入。安全步骤错位时弹原理提示；在位/不在位由框架用图标加文字区分。
+class SortPage extends StatefulWidget {
+  const SortPage({super.key, required this.scoring, required this.question});
+
+  final ChemistryScoring scoring;
+  final SortQuestion question;
+
+  @override
+  State<SortPage> createState() => _SortPageState();
+}
+
+class _SortPageState extends State<SortPage> {
+  late final SortEngine _engine;
+  late bool _ready;
+  String? _tip;
+  String? _result;
+
+  @override
+  void initState() {
+    super.initState();
+    _ready = widget.question.safety.isEmpty;
+    _engine = SortEngine()
+      ..start(widget.question.toConfig(onAnswer: (_) {}, onResult: _onResult));
+  }
+
+  void _onResult(SortResult r) {
+    if (r.attempt == 1) {
+      widget.scoring.recordAnswer(
+        knowledgePointId: widget.question.knowledgePointId,
+        level: widget.question.level,
+        correct: r.completed,
+        answeredAt: DateTime.now().toUtc(),
+        questionId: widget.question.id,
+      );
+    }
+    _tip = r.misplacedCritical.isNotEmpty ? widget.question.criticalTip : null;
+    _result = r.completed
+        ? '✓ 顺序正确（第 ${r.attempt} 次）。${widget.question.explain}'
+        : '✗ 还有步骤不在位，再试试（不扣分）。';
+  }
+
+  @override
+  void dispose() {
+    _engine.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final q = widget.question;
+    if (!_ready) {
+      return Scaffold(
+        appBar: AppBar(title: Text(q.title)),
+        body: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('安全提示：${q.safety}'),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => setState(() => _ready = true),
+                child: const Text('我读完了'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(title: Text(q.title)),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SortOrderView(engine: _engine, onSubmitted: (_) => setState(() {})),
+            if (_tip != null) Text('安全提示：$_tip'),
+            if (_result != null) Text(_result!),
+            const SizedBox(height: 8),
+            const Text('仅作教材实验示意，不在家操作'),
+          ],
+        ),
+      ),
+    );
+  }
+}

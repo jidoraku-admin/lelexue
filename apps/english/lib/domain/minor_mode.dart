@@ -31,10 +31,10 @@ class MinorState {
 
   /// 无法确认时使用：按未成年人，全部限制项生效。
   factory MinorState.assumeMinor() => MinorState(
-        minor: true,
-        source: 'default',
-        restrictionCodes: [for (final r in MinorRestriction.values) r.code],
-      );
+    minor: true,
+    source: 'default',
+    restrictionCodes: [for (final r in MinorRestriction.values) r.code],
+  );
 
   /// 解析服务端 JSON；缺字段或类型不对时按未成年人处理。
   factory MinorState.fromJson(Object? json) {
@@ -81,11 +81,11 @@ class MinorModePolicy {
   /// 服务端下发了对应限制项时，该功能关闭。
   /// 英语 MVP 本身没有社交与消费入口，这里是兜底开关。
   bool isAllowed(GatedFeature f) => switch (f) {
-        GatedFeature.social => !state.has(MinorRestriction.noSocial),
-        GatedFeature.purchase => !state.has(MinorRestriction.noPurchase),
-        GatedFeature.pushNotification => true,
-        GatedFeature.playtimeReminder => true,
-      };
+    GatedFeature.social => !state.has(MinorRestriction.noSocial),
+    GatedFeature.purchase => !state.has(MinorRestriction.noPurchase),
+    GatedFeature.pushNotification => true,
+    GatedFeature.playtimeReminder => true,
+  };
 
   /// 夜间静默是否强制（22:00–8:00 不推送，17.3）。
   bool get nightQuietEnforced => state.has(MinorRestriction.pushNightQuiet);

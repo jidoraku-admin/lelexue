@@ -1,0 +1,557 @@
+{
+ "bank": "physics.g8.v1.u06.boss",
+ "items": [
+  {
+   "id": "physics.g8.v1.u06.i601",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "使用托盘天平称量前，正确的调节步骤是？"
+   },
+   "options": [
+    {
+     "text": "先放被测物体，再调节平衡螺母"
+    },
+    {
+     "text": "把游码移到标尺零刻度线处，再调节平衡螺母使横梁平衡"
+    },
+    {
+     "text": "先加最大的砝码，再移动游码"
+    },
+    {
+     "text": "直接称量，称完后再调平"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "称量前先将游码归零，再调节平衡螺母使横梁平衡；称量过程中不能再动平衡螺母。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i602",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "天平右盘中砝码为 50 g、20 g、5 g，游码在标尺上指示 2.4 g，横梁平衡。被测物体的质量是？"
+   },
+   "options": [
+    {
+     "text": "77.4 g"
+    },
+    {
+     "text": "72.4 g"
+    },
+    {
+     "text": "75 g"
+    },
+    {
+     "text": "79.4 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "物体质量等于砝码总质量加游码示数：50 + 20 + 5 + 2.4 = 77.4 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i603",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "把一块铁块切成两半，每一半的密度与原来相比？"
+   },
+   "options": [
+    {
+     "text": "变为原来的一半"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "变为原来的 2 倍"
+    },
+    {
+     "text": "无法确定"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "密度是物质的特性，同种物质密度一定，与质量、体积的大小无关。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i604",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "一块石蜡质量 18 g，体积 20 cm³，它的密度是多少？"
+   },
+   "options": [
+    {
+     "text": "360 g/cm³"
+    },
+    {
+     "text": "1.1 g/cm³"
+    },
+    {
+     "text": "0.9 g/cm³"
+    },
+    {
+     "text": "2 g/cm³"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "ρ = m / V = 18 g ÷ 20 cm³ = 0.9 g/cm³。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i605",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "量筒中原有水 40 mL，放入一块不规则小石块后水面升到 65 mL。小石块的体积是多少？"
+   },
+   "options": [
+    {
+     "text": "25 cm³"
+    },
+    {
+     "text": "105 cm³"
+    },
+    {
+     "text": "65 cm³"
+    },
+    {
+     "text": "40 cm³"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "体积等于水面升高的数值：65 mL − 40 mL = 25 mL，而 1 mL = 1 cm³，所以是 25 cm³。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i606",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 3,
+   "stem": {
+    "text": "某物质的 m-V 图像是一条过原点的直线，图像上 V = 10 cm³ 对应 m = 20 g。该物质的密度是多少？"
+   },
+   "options": [
+    {
+     "text": "0.5 g/cm³"
+    },
+    {
+     "text": "2 g/cm³"
+    },
+    {
+     "text": "10 g/cm³"
+    },
+    {
+     "text": "200 g/cm³"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "图像上任一点的 m 与 V 之比就是密度：20 g ÷ 10 cm³ = 2 g/cm³。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i607",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 3,
+   "stem": {
+    "text": "一块实心铜块的体积是 20 cm³，铜的密度是 8.9 g/cm³。它的质量是多少？"
+   },
+   "options": [
+    {
+     "text": "2.25 g"
+    },
+    {
+     "text": "178 g"
+    },
+    {
+     "text": "28.9 g"
+    },
+    {
+     "text": "1.78 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "m = ρV = 8.9 g/cm³ × 20 cm³ = 178 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i608",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 3,
+   "stem": {
+    "text": "质量为 120 g 的酒精，酒精的密度是 0.8 g/cm³。它的体积是多少？"
+   },
+   "options": [
+    {
+     "text": "96 cm³"
+    },
+    {
+     "text": "150 cm³"
+    },
+    {
+     "text": "120.8 cm³"
+    },
+    {
+     "text": "0.0067 cm³"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "V = m / ρ = 120 g ÷ 0.8 g/cm³ = 150 cm³。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i611",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "下列质量单位换算正确的是？"
+   },
+   "options": [
+    {
+     "text": "2.5 kg = 25 g"
+    },
+    {
+     "text": "2.5 kg = 250 g"
+    },
+    {
+     "text": "2.5 kg = 2500 g"
+    },
+    {
+     "text": "2.5 kg = 0.25 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "1 kg = 1000 g，所以 2.5 kg = 2500 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft",
+   "params": {
+    "role": "reserve"
+   }
+  },
+  {
+   "id": "physics.g8.v1.u06.i612",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "关于密度，下列说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "同种物质的质量与体积之比是一定值"
+    },
+    {
+     "text": "物质的质量越大，密度越大"
+    },
+    {
+     "text": "物体的体积越大，密度越小"
+    },
+    {
+     "text": "密度与物体的形状有关"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "密度是物质的特性，同种物质质量与体积的比值一定。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft",
+   "params": {
+    "role": "reserve"
+   }
+  },
+  {
+   "id": "physics.g8.v1.u06.i613",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "用量筒测水的体积，读数时视线应与什么相平？"
+   },
+   "options": [
+    {
+     "text": "凹液面的最高处"
+    },
+    {
+     "text": "凹液面的最低处"
+    },
+    {
+     "text": "量筒口"
+    },
+    {
+     "text": "量筒底部"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "读数时视线应与凹液面最低处相平，俯视或仰视都会造成误差。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft",
+   "params": {
+    "role": "reserve"
+   }
+  },
+  {
+   "id": "physics.g8.v1.u06.i614",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 3,
+   "stem": {
+    "text": "实心木块的体积是 50 cm³，木材的密度是 0.6 g/cm³。它的质量是多少？"
+   },
+   "options": [
+    {
+     "text": "30 g"
+    },
+    {
+     "text": "83 g"
+    },
+    {
+     "text": "0.012 g"
+    },
+    {
+     "text": "300 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "m = ρV = 0.6 g/cm³ × 50 cm³ = 30 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft",
+   "params": {
+    "role": "reserve"
+   }
+  }
+ ]
+}

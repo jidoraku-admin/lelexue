@@ -1,0 +1,398 @@
+{
+ "unit": "u05",
+ "itemType": "listen_choose",
+ "audioNote": "stem.audio 为句子原文；Unit 5 示范音尚未入 assets/audio/audio_index.json，音频生成与核实归 WBS 9.6（英语-47）",
+ "validation": "not_checked: Unit 5 原文仅内部核验，保持 not_checked",
+ "questions": [
+  {
+   "id": "english.g3.v1.u05.lc001",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Let's buy some milk.",
+    "text": "听一听，他们想买什么？"
+   },
+   "options": [
+    {
+     "text": "牛奶"
+    },
+    {
+     "text": "茶"
+    },
+    {
+     "text": "苹果"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Let's buy some milk. 是“我们买些牛奶吧。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.lc002",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Let's buy some juice, tea and water.",
+    "text": "听一听，下面哪一样没有听到？"
+   },
+   "options": [
+    {
+     "text": "果汁"
+    },
+    {
+     "text": "可乐"
+    },
+    {
+     "text": "水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "听到了 juice（果汁）、tea（茶）和 water（水），没有 cola（可乐）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.lc003",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "OK. Let's buy some apples too.",
+    "text": "听一听，说话人同意了吗？还想买什么？"
+   },
+   "options": [
+    {
+     "text": "不同意，想买香蕉"
+    },
+    {
+     "text": "同意，还想买苹果"
+    },
+    {
+     "text": "同意，还想买牛奶"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "OK. 表示同意；Let's buy some apples too. 是“我们也买些苹果吧。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.lc004",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Let's buy some bananas too.",
+    "text": "听一听，too 在这里的意思是什么？"
+   },
+   "options": [
+    {
+     "text": "太多了"
+    },
+    {
+     "text": "也"
+    },
+    {
+     "text": "两个"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "句末的 too 是“也”，Let's buy some bananas too. 是“我们也买些香蕉吧。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.lc005",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Do you like oranges?",
+    "text": "听一听，别人在问你什么？"
+   },
+   "options": [
+    {
+     "text": "你喜欢橙子吗"
+    },
+    {
+     "text": "你想买橙子吗"
+    },
+    {
+     "text": "你有橙子吗"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Do you like oranges? 是“你喜欢橙子吗？”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.lc006",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Do you like grapes?",
+    "text": "听一听，别人问的是哪种水果？"
+   },
+   "options": [
+    {
+     "text": "香蕉"
+    },
+    {
+     "text": "柠檬"
+    },
+    {
+     "text": "葡萄"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "grapes 是“葡萄”，Do you like grapes? 是“你喜欢葡萄吗？”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.lc007",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Yes, I do.",
+    "text": "听一听，说话人的意思是什么？"
+   },
+   "options": [
+    {
+     "text": "不，我不喜欢"
+    },
+    {
+     "text": "是的，我喜欢"
+    },
+    {
+     "text": "我想买"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Yes, I do. 是“是的，我喜欢。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.lc008",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Yes, I do. I like lemons.",
+    "text": "听一听，说话人喜欢什么？"
+   },
+   "options": [
+    {
+     "text": "柠檬"
+    },
+    {
+     "text": "香蕉"
+    },
+    {
+     "text": "葡萄"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Yes, I do. 表示喜欢；I like lemons. 是“我喜欢柠檬。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.lc009",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "No, I don't.",
+    "text": "听一听，说话人的意思是什么？"
+   },
+   "options": [
+    {
+     "text": "是的，我喜欢"
+    },
+    {
+     "text": "好的"
+    },
+    {
+     "text": "不，我不喜欢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "No, I don't. 是“不，我不喜欢。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.lc010",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "No, I don't. I like apples.",
+    "text": "听一听，说话人喜欢什么？"
+   },
+   "options": [
+    {
+     "text": "苹果"
+    },
+    {
+     "text": "橙子"
+    },
+    {
+     "text": "牛奶"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "No, I don't. 表示不喜欢；I like apples. 是“我喜欢苹果。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  }
+ ]
+}

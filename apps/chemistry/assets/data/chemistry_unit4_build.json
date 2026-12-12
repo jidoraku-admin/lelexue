@@ -1,0 +1,107 @@
+{
+  "note": "仅作教材实验示意，不在家操作。原创部件标签与解释，无剂量（F-01-d §3）。",
+  "builds": [
+    {
+      "id": "chemistry.g9.v1.u04.build.003",
+      "unit": 4,
+      "knowledgePointId": "chemistry.g9.v1.u04.k001",
+      "itemType": "build",
+      "level": 2,
+      "title": "X4-1 过滤装置的搭建",
+      "safety": "玻璃仪器轻拿轻放，不用手直接碰碎玻璃。",
+      "options": {
+        "slots": [
+          {
+            "id": "sl1",
+            "acceptsKind": [
+              "paper"
+            ],
+            "x": 0.2,
+            "y": 0.2,
+            "w": 0.3,
+            "h": 0.18
+          },
+          {
+            "id": "sl2",
+            "acceptsKind": [
+              "rod"
+            ],
+            "x": 0.55,
+            "y": 0.2,
+            "w": 0.3,
+            "h": 0.18
+          },
+          {
+            "id": "sl3",
+            "acceptsKind": [
+              "funnel_tip"
+            ],
+            "x": 0.55,
+            "y": 0.6,
+            "w": 0.3,
+            "h": 0.18
+          }
+        ],
+        "parts": [
+          {
+            "id": "p1",
+            "kind": "paper",
+            "label": "滤纸边缘低于漏斗口，紧贴漏斗内壁",
+            "hint": "一贴二低三靠：滤纸要贴紧漏斗"
+          },
+          {
+            "id": "p2",
+            "kind": "paper",
+            "label": "滤纸边缘高于漏斗口",
+            "hint": "液体会从滤纸上方漫出"
+          },
+          {
+            "id": "p3",
+            "kind": "rod",
+            "label": "玻璃棒引流，下端靠在三层滤纸一侧",
+            "hint": "玻璃棒用来引流"
+          },
+          {
+            "id": "p4",
+            "kind": "rod",
+            "label": "直接倾倒，不用玻璃棒",
+            "hint": "液体会冲破滤纸"
+          },
+          {
+            "id": "p5",
+            "kind": "funnel_tip",
+            "label": "漏斗下端管口紧靠烧杯内壁",
+            "hint": "防止滤液溅出"
+          },
+          {
+            "id": "p6",
+            "kind": "funnel_tip",
+            "label": "漏斗下端悬在烧杯中央",
+            "hint": "滤液会溅出"
+          }
+        ]
+      },
+      "answer": {
+        "placements": {
+          "sl1": "p1",
+          "sl2": "p3",
+          "sl3": "p5"
+        }
+      },
+      "extra": {
+        "layout": "free",
+        "ordered": false,
+        "critical": [
+          "sl1"
+        ],
+        "lockCorrect": false,
+        "shuffleSeed": 17,
+        "source": "人教版九年级上册 第四单元 实验4-2"
+      },
+      "explain": "过滤要做到「一贴二低三靠」：滤纸紧贴漏斗，边缘低于漏斗口，玻璃棒引流并靠在三层滤纸一侧，漏斗下端靠烧杯内壁。"
+    }
+  ],
+  "criticalTips": {
+    "chemistry.g9.v1.u04.build.003": "滤纸高出漏斗口，液体会从边缘漫出，过滤不干净。"
+  }
+}

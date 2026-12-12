@@ -6,7 +6,7 @@ import 'package:lelexue_english/domain/coverage_audit.dart';
 import 'package:lelexue_english/domain/grammar_note.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 
-/// v0.16 §6.3 覆盖率审计：Unit 1–3 的每个词汇、句型都要映射到至少一个关卡。
+/// v0.16 §6.3 覆盖率审计：Unit 1–4 的每个词汇、句型都要映射到至少一个关卡。
 void main() {
   const audit = CoverageAudit();
   final index = jsonDecode(
@@ -16,8 +16,11 @@ void main() {
     for (final u in index['units'] as List) (u as Map)['file'] as String,
   ];
 
-  test('索引包含 Unit 1–3', () {
-    expect(files, containsAll(['unit1.json', 'unit2.json', 'unit3.json']));
+  test('索引包含 Unit 1–4', () {
+    expect(
+      files,
+      containsAll(['unit1.json', 'unit2.json', 'unit3.json', 'unit4.json']),
+    );
   });
 
   for (final file in files) {
@@ -74,7 +77,13 @@ void main() {
     expect(audit.uncoveredGrammarPatterns(unit, unit1GrammarNotes), isEmpty);
   });
 
-  for (final e in {2: unit2GrammarNotes, 3: unit3GrammarNotes}.entries) {
+  for (final e in {
+    2: unit2GrammarNotes,
+    3: unit3GrammarNotes,
+    4: unit4GrammarNotes,
+    5: unit5GrammarNotes,
+    6: unit6GrammarNotes,
+  }.entries) {
     test('Unit ${e.key} 语法讲解映射的句型都是本单元句型且出现在关卡中（EN-T-017）', () {
       final raw = File('assets/data/unit${e.key}.json').readAsStringSync();
       final sentences =
@@ -107,7 +116,7 @@ void main() {
     ]);
   });
 
-  for (final n in [1, 2, 3]) {
+  for (final n in [1, 2, 3, 4, 5, 6]) {
     test('Unit $n 每个句型都有听选题朗读（听力映射）', () {
       final json = jsonDecode(
         File('assets/data/unit$n.json').readAsStringSync(),
@@ -136,6 +145,48 @@ void main() {
       expect(audit.wordsWithoutModelAudio(words, audioKeys), isEmpty);
     });
   }
+
+  test('Unit 4 单词跟读示范音缺口清单（待 WBS 9.6 录制，补齐后改为 isEmpty）', () {
+    final json = jsonDecode(
+      File('assets/data/unit4.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final words = [
+      for (final w in json['words'] as List) (w as Map)['en'] as String,
+    ];
+    expect(audit.wordsWithoutModelAudio(words, audioKeys), [
+      'face', 'hair', 'eye', 'ear', 'nose', 'mouth', 'long', 'short', 'big', //
+      'small', 'tall', "let's", 'OK', 'his', 'he', 'or', 'her', 'are',
+    ]);
+  });
+
+  test('Unit 5 单词跟读示范音缺口清单（待 WBS 9.6 录制，补齐后改为 isEmpty）', () {
+    final json = jsonDecode(
+      File('assets/data/unit5.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final words = [
+      for (final w in json['words'] as List) (w as Map)['en'] as String,
+    ];
+    expect(audit.wordsWithoutModelAudio(words, audioKeys), [
+      'milk', 'water', 'tea', 'juice', 'cola', 'apple', 'banana', 'orange', //
+      'grape', 'lemon', 'drink', 'fruit', 'buy', 'some', 'too', 'tomorrow',
+      'like', 'yes', 'no', 'want', 'make', 'say', 'ice cream', 'candy',
+      'they', 'bad',
+    ]);
+  });
+
+  test('Unit 6 单词跟读示范音缺口清单（待 WBS 9.6 录制，补齐后改为 isEmpty）', () {
+    final json = jsonDecode(
+      File('assets/data/unit6.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final words = [
+      for (final w in json['words'] as List) (w as Map)['en'] as String,
+    ];
+    expect(audit.wordsWithoutModelAudio(words, audioKeys), [
+      'cake', 'bread', 'rice', 'noodle', 'soup', 'egg', 'chicken', 'fish', //
+      'tomato', 'potato', 'food', 'but', 'hungry', 'dinner', 'need',
+      'vegetable', 'tomatoes with eggs', 'What about ...?',
+    ]);
+  });
 
   test('口语映射审计：忽略大小写与标点，缺示范音的单词会被列出', () {
     expect(audit.wordsWithoutModelAudio(['Bye', 'zebra'], ['Bye!', 'Good']), [

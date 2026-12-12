@@ -8,6 +8,7 @@ import 'concept_animation.dart';
 import '../unlock/island1_intro.dart';
 import 'judge.dart';
 import 'shishi_guide.dart';
+import '../units/unit_concepts.dart';
 import '../units/unit_manifest.dart';
 
 class Unit01Page extends StatefulWidget {
@@ -61,6 +62,10 @@ class _Unit01PageState extends State<Unit01Page> {
   /// 当前题答题前要播的概念动画；播完或跳过后取下一段或置空。
   ConceptKind? _concept;
 
+  /// MA-32-b：第 2–7 单元的概念动画（每段只播一次）。
+  UnitConcept? _unitConcept;
+  final Set<String> _unitPlayed = {};
+
   @override
   void initState() {
     super.initState();
@@ -70,17 +75,24 @@ class _Unit01PageState extends State<Unit01Page> {
   /// match_viewpoint 题前：首次先播「视点换位」；k001、k004 另播一次「俯视」。
   void _maybeConcept() {
     _concept = null;
+    _unitConcept = null;
     if (!widget.showConcepts || _index >= widget.items.length) return;
     final item = widget.items[_index];
     if (item.game == 'observe_choice') {
       // MA-04-i：k002 并排计数、k005 遮挡、k006 六个面，各自答题前播一次。
-      final kind = switch (item.id.split('.').last) {
-        'k002' => ConceptKind.frontCount,
-        'k005' => ConceptKind.occlusion,
-        'k006' => ConceptKind.cubeFaces,
-        _ => null,
-      };
+      final uc = unitConceptForItem(item.id);
+      final kind = uc != null
+          ? null
+          : switch (item.id.split('.').last) {
+              'k002' => ConceptKind.frontCount,
+              'k005' => ConceptKind.occlusion,
+              'k006' => ConceptKind.cubeFaces,
+              _ => null,
+            };
       if (kind != null && _played.add(kind)) _concept = kind;
+      if (uc != null && _unitPlayed.add(uc.key)) {
+        _unitConcept = uc;
+      }
       return;
     }
     if (item.game != 'match_viewpoint') return;
@@ -106,7 +118,9 @@ class _Unit01PageState extends State<Unit01Page> {
     setState(() {
       _solved = correct;
       _guide = correct ? ShishiState.cheer : ShishiState.wrong;
-      _feedback = correct ? (widget.spec ?? mathUnitManifest.first).correctText : (item.hint ?? '别着急，换个角度再看一次。');
+      _feedback = correct
+          ? (widget.spec ?? mathUnitManifest.first).correctText
+          : (item.hint ?? '别着急，换个角度再看一次。');
     });
   }
 
@@ -136,6 +150,15 @@ class _Unit01PageState extends State<Unit01Page> {
             ),
           ],
         ),
+      );
+    }
+    final unitConcept = _unitConcept;
+    if (unitConcept != null) {
+      return UnitConceptAnimation(
+        key: ValueKey('unit-concept-$_index-${unitConcept.key}'),
+        concept: unitConcept,
+        service: widget.service,
+        onDone: () => setState(_maybeConcept),
       );
     }
     final concept = _concept;

@@ -1,0 +1,94 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/build_loader.dart';
+import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
+import 'package:lelexue_chemistry/slices/f01_build/build_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/core.dart';
+import 'package:shared/game_kit/engines.dart';
+
+List<BuildQuestion> _load() => parseBuildQuestions(
+  File('assets/data/chemistry_unit2_build.json').readAsStringSync(),
+);
+
+void main() {
+  test('X4-4、X5-1 搭建题通过校验且引擎可完成', () {
+    final qs = parseBuildQuestions(
+      File('assets/data/chemistry_unit4_5_build.json').readAsStringSync(),
+    );
+    expect(qs.length, 2);
+    for (final q in qs) {
+      expect(q.safety, isNotEmpty);
+      final e = DragBuildEngine()..start(q.toConfig(onAnswer: (_) {}));
+      for (final en in q.solution.entries) {
+        e.place(en.key, en.value);
+      }
+      expect(e.submit().completed, isTrue);
+    }
+  });
+
+  test('数据通过校验且两道题的引擎可启动', () {
+    final qs = _load();
+    expect(qs.length, 2);
+    for (final q in qs) {
+      expect(q.parts.length, greaterThanOrEqualTo(q.slots.length));
+      final e = DragBuildEngine()..start(q.toConfig(onAnswer: (_) {}));
+      expect(e.tray.length, q.parts.length);
+    }
+    expect(qs[1].safety, isNotEmpty);
+  });
+
+  test('放错关键槽位上报 wrongCritical，改正后完成', () {
+    final q = _load()[0];
+    final answers = <bool>[];
+    final e = DragBuildEngine()
+      ..start(q.toConfig(onAnswer: (a) => answers.add(a.correct)));
+    e.place('sl1', 'p1');
+    e.place('sl2', 'p4');
+    e.place('sl3', 'p5');
+    e.place('sl4', 'p6');
+    final bad = e.submit();
+    expect(bad.completed, isFalse);
+    expect(bad.wrongCritical, ['sl2']);
+    e.clear();
+    e.place('sl1', 'p1');
+    e.place('sl2', 'p3');
+    e.place('sl3', 'p5');
+    e.place('sl4', 'p6');
+    expect(e.submit().completed, isTrue);
+    expect(answers, [false, true]);
+  });
+
+  test('含剂量的标签被拒绝', () {
+    final raw = '''{"builds":[{"id":"x","knowledgePointId":"chemistry.g9.v1.u02.k002","level":2,"title":"t","explain":"e","answer":{"placements":{"s":"p"}},"extra":{"critical":[]},"options":{"slots":[{"id":"s","acceptsKind":["a"],"x":0,"y":0}],"parts":[{"id":"p","kind":"a","label":"盐水 20 mL"}]}}]}''';
+    expect(() => parseBuildQuestions(raw), throwsFormatException);
+  });
+
+  test('solution 引用不存在的部件、加热仪器无 safety 均被拒绝', () {
+    String raw(String part, String kind, String safety) =>
+        '{"builds":[{"id":"x","knowledgePointId":"k","level":2,"title":"t","explain":"e","safety":"$safety","answer":{"placements":{"s":"$part"}},"extra":{"critical":[]},"options":{"slots":[{"id":"s","acceptsKind":["a","heater"],"x":0,"y":0}],"parts":[{"id":"p","kind":"$kind","label":"仪器"}]}}]}';
+    expect(() => parseBuildQuestions(raw('zz', 'a', '')), throwsFormatException);
+    expect(
+      () => parseBuildQuestions(raw('p', 'heater', '')),
+      throwsFormatException,
+    );
+    expect(parseBuildQuestions(raw('p', 'heater', '不触碰灯焰')).length, 1);
+  });
+
+  testWidgets('页面：先读安全提示，再显示拖拽区', (tester) async {
+    final q = _load()[1];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BuildPage(
+          scoring: ChemistryScoring(userId: UserId('u')),
+          question: q,
+        ),
+      ),
+    );
+    expect(find.textContaining('安全提示'), findsOneWidget);
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    expect(find.text('仅作教材实验示意，不在家操作'), findsOneWidget);
+  });
+}

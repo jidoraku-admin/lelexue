@@ -5,11 +5,12 @@
 /// - 回滚：把当前版本指回历史版本，不删除任何版本。
 /// - 只影响新学：已开始学习的学生固定在其开始时的版本（[ContentReleaseStore.pinFor]），
 ///   发布与回滚只改变尚未固定学生看到的版本。
-/// 二人确认、来源记录属 1.6，覆盖率门槛属 1.8，不在此处。
+/// 二人确认、来源记录属 1.6，覆盖率门槛（1.8）见 [coverageIssues]：未映射项标红，未达标不发布。
 library;
 
 import 'content_entry.dart';
 import 'content_validation.dart';
+import 'coverage_audit.dart';
 
 class ContentRelease {
   const ContentRelease(this.version, this.entries, this.publishedAt, this.note);
@@ -56,12 +57,24 @@ class ContentReleaseStore {
   List<ContentIssue> preview(List<ContentEntry> draft) =>
       validateContent(draft);
 
+  /// 覆盖率门槛（WBS 1.8）：每个未映射的词汇、句型生成一条红色问题。
+  static List<ContentIssue> coverageIssues(Iterable<CoverageReport> reports) =>
+      [
+        for (final r in reports) ...[
+          for (final w in r.uncoveredWords)
+            ContentIssue(EntryKind.word, '', r.unit, '词汇未映射到关卡：$w'),
+          for (final s in r.uncoveredSentences)
+            ContentIssue(EntryKind.sentence, '', r.unit, '句型未映射到关卡：$s'),
+        ],
+      ];
+
   PublishResult publish(
     List<ContentEntry> draft,
     DateTime at, {
     String note = '',
+    Iterable<CoverageReport> coverage = const [],
   }) {
-    final issues = validateContent(draft);
+    final issues = [...validateContent(draft), ...coverageIssues(coverage)];
     if (issues.isNotEmpty) return PublishResult.rejected(issues);
     final r = ContentRelease(
       _history.length + 1,

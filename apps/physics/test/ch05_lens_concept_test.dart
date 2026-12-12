@@ -39,6 +39,8 @@ void main() {
       find.byType(ListView),
       const Offset(0, -100),
     );
+    await tester.ensureVisible(find.text(label));
+    await tester.pump();
     await tester.tap(find.text(label));
     await tester.pumpAndSettle();
     expect(find.byType(Ch05LensConceptPage), findsOneWidget);

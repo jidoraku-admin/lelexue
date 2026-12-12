@@ -51,3 +51,4 @@
 - [0075 推广材料退到市场推广阶段；各科后续、未排期行全部排期（2026-12-11）](0075-followup-rows-scheduled-promotion-deferred-2026-12-11.md)
 - [0076 AI 网关解除暂缓，第一期接 Cloudflare Workers AI，只处理不含学生数据的请求（2026-12-11）](0076-ai-gateway-cloudflare-phase1-2026-12-11.md)
 - [0077 部署路线、冷启动期数据最小化与可迁移性（2026-12-11）](0077-deployment-coldstart-data-minimization-2026-12-11.md)
+- [0078 首期只做内部测试；真人步骤移到整体测试疏通第二步；私有 AI 首期不排（2026-12-12）](0078-phase1-internal-test-human-steps-deferred-2026-12-12.md)

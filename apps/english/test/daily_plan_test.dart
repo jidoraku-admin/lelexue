@@ -168,9 +168,7 @@ void main() {
       final loaded = await store.load();
       expect(loaded.completedDays, {d(3)});
 
-      SharedPreferences.setMockInitialValues({
-        DailyPlanStore.key: 'not-json',
-      });
+      SharedPreferences.setMockInitialValues({DailyPlanStore.key: 'not-json'});
       final broken = await const DailyPlanStore().load();
       expect(broken.completedDays, isEmpty);
     });

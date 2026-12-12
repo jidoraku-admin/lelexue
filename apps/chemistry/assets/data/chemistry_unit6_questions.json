@@ -1,0 +1,257 @@
+{
+  "unit": "chemistry.g9.v1.u06",
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u6-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "safetyTip": "安全提示：实验室制取气体与燃烧实验须在老师指导下进行，注意通风；一氧化碳有毒，切勿自行尝试。",
+  "sets": [
+    {
+      "set": "U6A",
+      "questions": [
+        {
+          "id": "u6a-q1",
+          "knowledgePointId": "chemistry.g9.v1.u06.k001",
+          "level": 1,
+          "prompt": "金刚石和石墨都由碳元素组成，物理性质却差别很大，原因是？",
+          "options": [
+            "碳原子的排列方式不同",
+            "碳原子的质量不同",
+            "含有的杂质不同"
+          ],
+          "answerIndex": 0,
+          "explanation": "碳原子排列方式不同，决定了硬度、导电性等差异。"
+        },
+        {
+          "id": "u6a-q2",
+          "knowledgePointId": "chemistry.g9.v1.u06.k001",
+          "level": 1,
+          "prompt": "下面哪种碳单质质地软、能导电，可做电极？",
+          "options": [
+            "石墨",
+            "金刚石",
+            "木炭"
+          ],
+          "answerIndex": 0,
+          "explanation": "石墨质软且导电性好。"
+        },
+        {
+          "id": "u6a-q3",
+          "knowledgePointId": "chemistry.g9.v1.u06.k001",
+          "level": 1,
+          "prompt": "C60 分子由多少个碳原子构成？",
+          "options": [
+            "60 个",
+            "6 个",
+            "600 个"
+          ],
+          "answerIndex": 0,
+          "explanation": "C60 由 60 个碳原子构成，形似足球。"
+        },
+        {
+          "id": "u6a-q4",
+          "knowledgePointId": "chemistry.g9.v1.u06.k002",
+          "level": 1,
+          "prompt": "活性炭能除去水中的异味和色素，利用的是它的？",
+          "options": [
+            "吸附性",
+            "还原性",
+            "可燃性"
+          ],
+          "answerIndex": 0,
+          "explanation": "活性炭疏松多孔，吸附能力强。"
+        },
+        {
+          "id": "u6a-q5",
+          "knowledgePointId": "chemistry.g9.v1.u06.k002",
+          "level": 1,
+          "prompt": "防毒面具的滤毒罐里常用什么物质吸附有毒气体？",
+          "options": [
+            "活性炭",
+            "金刚石",
+            "石墨"
+          ],
+          "answerIndex": 0,
+          "explanation": "活性炭吸附能力强。"
+        },
+        {
+          "id": "u6a-q6",
+          "knowledgePointId": "chemistry.g9.v1.u06.k003",
+          "level": 1,
+          "prompt": "古代字画能长期保存，是因为常温下碳的化学性质？",
+          "options": [
+            "不活泼",
+            "很活泼",
+            "会被氧气氧化"
+          ],
+          "answerIndex": 0,
+          "explanation": "常温下碳不容易与其他物质反应。"
+        }
+      ]
+    },
+    {
+      "set": "U6B",
+      "questions": [
+        {
+          "id": "u6b-q1",
+          "knowledgePointId": "chemistry.g9.v1.u06.k003",
+          "level": 1,
+          "prompt": "碳在氧气充足时燃烧，主要生成？",
+          "options": [
+            "二氧化碳",
+            "一氧化碳",
+            "碳酸"
+          ],
+          "answerIndex": 0,
+          "explanation": "充分燃烧生成二氧化碳。"
+        },
+        {
+          "id": "u6b-q2",
+          "knowledgePointId": "chemistry.g9.v1.u06.k003",
+          "level": 1,
+          "prompt": "木炭与氧化铜在高温下反应，体现了碳的什么性质？",
+          "options": [
+            "还原性",
+            "吸附性",
+            "导电性"
+          ],
+          "answerIndex": 0,
+          "explanation": "碳夺去氧化铜中的氧，生成铜，说明具有还原性。"
+        },
+        {
+          "id": "u6b-q3",
+          "knowledgePointId": "chemistry.g9.v1.u06.k003",
+          "level": 1,
+          "prompt": "氧气不足时碳燃烧，可能生成？",
+          "options": [
+            "一氧化碳",
+            "氧气",
+            "氢气"
+          ],
+          "answerIndex": 0,
+          "explanation": "氧气不充足时生成一氧化碳。"
+        },
+        {
+          "id": "u6b-q4",
+          "knowledgePointId": "chemistry.g9.v1.u06.k004",
+          "level": 1,
+          "prompt": "把二氧化碳倒入有燃着蜡烛的烧杯，蜡烛会？",
+          "options": [
+            "熄灭，说明二氧化碳不助燃且密度比空气大",
+            "燃烧更旺",
+            "没有变化"
+          ],
+          "answerIndex": 0,
+          "explanation": "二氧化碳不燃烧也不支持燃烧，密度比空气大。"
+        },
+        {
+          "id": "u6b-q5",
+          "knowledgePointId": "chemistry.g9.v1.u06.k004",
+          "level": 1,
+          "prompt": "向装满二氧化碳的塑料瓶加水振荡，瓶子变瘪，说明？",
+          "options": [
+            "二氧化碳能溶于水",
+            "二氧化碳有毒",
+            "二氧化碳很轻"
+          ],
+          "answerIndex": 0,
+          "explanation": "二氧化碳溶于水使瓶内气压减小。"
+        },
+        {
+          "id": "u6b-q6",
+          "knowledgePointId": "chemistry.g9.v1.u06.k005",
+          "level": 1,
+          "prompt": "检验二氧化碳常用什么试剂？",
+          "options": [
+            "澄清石灰水",
+            "紫色石蕊",
+            "食盐水"
+          ],
+          "answerIndex": 0,
+          "explanation": "二氧化碳使澄清石灰水变浑浊。"
+        }
+      ]
+    },
+    {
+      "set": "U6C",
+      "questions": [
+        {
+          "id": "u6c-q1",
+          "knowledgePointId": "chemistry.g9.v1.u06.k005",
+          "level": 1,
+          "prompt": "二氧化碳与水反应生成的物质能使紫色石蕊变成？",
+          "options": [
+            "红色",
+            "蓝色",
+            "绿色"
+          ],
+          "answerIndex": 0,
+          "explanation": "生成碳酸，碳酸使石蕊变红。"
+        },
+        {
+          "id": "u6c-q2",
+          "knowledgePointId": "chemistry.g9.v1.u06.k006",
+          "level": 1,
+          "prompt": "下列哪种做法有助于低碳生活？",
+          "options": [
+            "乘公共交通出行",
+            "随手开着空调出门",
+            "多使用一次性用品"
+          ],
+          "answerIndex": 0,
+          "explanation": "减少化石燃料使用就能减少二氧化碳排放。"
+        },
+        {
+          "id": "u6c-q3",
+          "knowledgePointId": "chemistry.g9.v1.u06.k006",
+          "level": 1,
+          "prompt": "大气中二氧化碳过多会引起？",
+          "options": [
+            "温室效应",
+            "臭氧层变厚",
+            "酸雨变少"
+          ],
+          "answerIndex": 0,
+          "explanation": "二氧化碳能保留热量，导致温室效应。"
+        },
+        {
+          "id": "u6c-q4",
+          "knowledgePointId": "chemistry.g9.v1.u06.k007",
+          "level": 1,
+          "prompt": "冬天用煤炉取暖要注意通风，是为了防止哪种气体中毒？",
+          "options": [
+            "一氧化碳",
+            "二氧化碳",
+            "氮气"
+          ],
+          "answerIndex": 0,
+          "explanation": "一氧化碳会与血红蛋白结合，使人缺氧。"
+        },
+        {
+          "id": "u6c-q5",
+          "knowledgePointId": "chemistry.g9.v1.u06.k007",
+          "level": 1,
+          "prompt": "关于一氧化碳，下列说法正确的是？",
+          "options": [
+            "能燃烧，火焰呈蓝色",
+            "能使石灰水变浑浊",
+            "密度比空气大且无毒"
+          ],
+          "answerIndex": 0,
+          "explanation": "一氧化碳能燃烧且有毒，不能使石灰水变浑浊。"
+        },
+        {
+          "id": "u6c-q6",
+          "knowledgePointId": "chemistry.g9.v1.u06.k008",
+          "level": 1,
+          "prompt": "实验室制取二氧化碳常用什么原料？",
+          "options": [
+            "石灰石与稀盐酸",
+            "木炭与氧气",
+            "碳酸与水"
+          ],
+          "answerIndex": 0,
+          "explanation": "石灰石（主要成分碳酸钙）与稀盐酸常温反应；碳酸不稳定，不用来制取。"
+        }
+      ]
+    }
+  ]
+}

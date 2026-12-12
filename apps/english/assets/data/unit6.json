@@ -1,0 +1,330 @@
+{
+  "unit": "Unit 6",
+  "title": "Food",
+  "source": "人教版（精通）三年级上册 Unit 6 Food；词表依据书后 Vocabulary in each unit（课本第 87-90 页）；句型依据课本 Self-check；原文仅内部核验，见 docs/source-texts/english-g3a-source-record.md",
+  "validation": "not_checked",
+  "knowledgePoints": [
+    {
+      "id": "english.g3.v1.u06.k001",
+      "name": "劝人吃东西与道谢",
+      "pattern": "Have some ___. / Thank you."
+    },
+    {
+      "id": "english.g3.v1.u06.k002",
+      "name": "说喜欢吃什么",
+      "pattern": "I like ___."
+    },
+    {
+      "id": "english.g3.v1.u06.k003",
+      "name": "问晚饭想吃什么",
+      "pattern": "What do you want for dinner? / I want ___."
+    },
+    {
+      "id": "english.g3.v1.u06.k004",
+      "name": "提醒与建议",
+      "pattern": "You need ___. / What about ___?"
+    },
+    {
+      "id": "english.g3.v1.u06.k005",
+      "name": "礼貌说不喜欢",
+      "pattern": "Thank you. But I don't like ___."
+    }
+  ],
+  "scenario": "小老鼠和小牛在家吃晚饭。你要学会劝家人吃东西、说出自己喜欢什么，还要礼貌地说出不喜欢。",
+  "characters": [
+    {
+      "id": "mouse",
+      "name": "小老鼠",
+      "kind": "老鼠",
+      "asset": "assets/art/mouse.svg",
+      "line": "请吃一些鸡肉吧！"
+    },
+    {
+      "id": "cow",
+      "name": "小牛",
+      "kind": "牛",
+      "asset": "assets/art/cow.svg",
+      "line": "谢谢，但是我不喜欢鱼。"
+    }
+  ],
+  "words": [
+    {
+      "en": "cake",
+      "zh": "蛋糕",
+      "page": 68
+    },
+    {
+      "en": "bread",
+      "zh": "面包",
+      "page": 68
+    },
+    {
+      "en": "rice",
+      "zh": "大米；米饭",
+      "page": 68
+    },
+    {
+      "en": "noodle",
+      "zh": "（常用复数形式 noodles）面条",
+      "page": 68
+    },
+    {
+      "en": "soup",
+      "zh": "汤；羹",
+      "page": 68
+    },
+    {
+      "en": "egg",
+      "zh": "蛋；鸡蛋",
+      "page": 68
+    },
+    {
+      "en": "chicken",
+      "zh": "鸡肉",
+      "page": 70
+    },
+    {
+      "en": "fish",
+      "zh": "鱼肉",
+      "page": 70
+    },
+    {
+      "en": "tomato",
+      "zh": "番茄；西红柿",
+      "page": 70
+    },
+    {
+      "en": "potato",
+      "zh": "马铃薯；土豆",
+      "page": 70
+    },
+    {
+      "en": "food",
+      "zh": "食物",
+      "page": 66
+    },
+    {
+      "en": "have",
+      "zh": "吃；喝",
+      "page": 68
+    },
+    {
+      "en": "but",
+      "zh": "然而；但是",
+      "page": 68
+    },
+    {
+      "en": "hungry",
+      "zh": "饥饿的",
+      "page": 70
+    },
+    {
+      "en": "dinner",
+      "zh": "主餐，正餐",
+      "page": 70
+    },
+    {
+      "en": "need",
+      "zh": "需要",
+      "page": 70
+    },
+    {
+      "en": "vegetable",
+      "zh": "蔬菜",
+      "page": 70
+    },
+    {
+      "en": "tomatoes with eggs",
+      "zh": "西红柿炒鸡蛋",
+      "page": 70
+    },
+    {
+      "en": "What about ...?",
+      "zh": "（用于提出建议）……怎么样？",
+      "page": 70
+    }
+  ],
+  "sentences": [
+    "Have some ___.",
+    "Thank you.",
+    "I like ___.",
+    "What do you want for dinner?",
+    "I want ___.",
+    "You need ___.",
+    "What about ___?",
+    "Thank you. But I don't like ___."
+  ],
+  "sentenceQuestions": [
+    {
+      "id": "s6-have-cake",
+      "knowledgePointId": "english.g3.v1.u06.k001",
+      "prompt": "想请妈妈吃蛋糕，应该说？",
+      "options": [
+        "Have some cake.",
+        "Do you like cake?",
+        "Good night!",
+        "I can't find the cake."
+      ],
+      "answer": 0,
+      "explanation": "劝人吃东西用 Have some ___."
+    },
+    {
+      "id": "s6-thanks",
+      "knowledgePointId": "english.g3.v1.u06.k001",
+      "prompt": "妈妈说 Have some soup. 你接受并道谢，应该说？",
+      "options": [
+        "Thank you.",
+        "No, I don't.",
+        "Goodbye.",
+        "What's this?"
+      ],
+      "answer": 0,
+      "explanation": "收到好意要说 Thank you."
+    },
+    {
+      "id": "s6-like-fish",
+      "knowledgePointId": "english.g3.v1.u06.k002",
+      "prompt": "想告诉妈妈你喜欢鱼肉，应该说？",
+      "options": [
+        "I like fish.",
+        "I want fish dinner.",
+        "Let's buy some fish.",
+        "Have some fish, please."
+      ],
+      "answer": 0,
+      "explanation": "表达喜欢用 I like ___."
+    },
+    {
+      "id": "s6-like-noodles",
+      "knowledgePointId": "english.g3.v1.u06.k002",
+      "prompt": "你喜欢面条，应该说？",
+      "options": [
+        "I like noodles.",
+        "I need noodles.",
+        "Do you like noodles?",
+        "Yes, I do."
+      ],
+      "answer": 0,
+      "explanation": "I like ___. 表示我喜欢……"
+    },
+    {
+      "id": "s6-dinner",
+      "knowledgePointId": "english.g3.v1.u06.k003",
+      "prompt": "想问爸爸晚饭想吃什么，应该说？",
+      "options": [
+        "What do you want for dinner?",
+        "What's your name?",
+        "Have some dinner.",
+        "Do you like dinner?"
+      ],
+      "answer": 0,
+      "explanation": "问想吃什么用 What do you want for dinner?"
+    },
+    {
+      "id": "s6-want-chicken",
+      "knowledgePointId": "english.g3.v1.u06.k003",
+      "prompt": "爸爸想吃鸡肉，应该回答？",
+      "options": [
+        "I want chicken.",
+        "I like chicken dinner.",
+        "Thank you, chicken.",
+        "No, I don't."
+      ],
+      "answer": 0,
+      "explanation": "回答想要什么用 I want ___."
+    },
+    {
+      "id": "s6-need",
+      "knowledgePointId": "english.g3.v1.u06.k004",
+      "prompt": "提醒弟弟要吃蔬菜，应该说？",
+      "options": [
+        "You need vegetables.",
+        "You like vegetables do.",
+        "Have vegetables thank you.",
+        "I want vegetables you."
+      ],
+      "answer": 0,
+      "explanation": "提醒别人需要什么用 You need ___."
+    },
+    {
+      "id": "s6-about",
+      "knowledgePointId": "english.g3.v1.u06.k004",
+      "prompt": "想建议大家吃西红柿炒鸡蛋，应该说？",
+      "options": [
+        "What about tomatoes with eggs?",
+        "What do you want tomatoes?",
+        "I like what tomatoes.",
+        "Let's buy some tomatoes."
+      ],
+      "answer": 0,
+      "explanation": "提出建议用 What about ___?"
+    },
+    {
+      "id": "s6-but",
+      "knowledgePointId": "english.g3.v1.u06.k005",
+      "prompt": "别人给你鸡蛋，你不喜欢，应该礼貌地说？",
+      "options": [
+        "Thank you. But I don't like eggs.",
+        "Yes, I do.",
+        "I don't like you.",
+        "Have some eggs."
+      ],
+      "answer": 0,
+      "explanation": "先道谢再说 But I don't like ___. 更有礼貌"
+    },
+    {
+      "id": "s6-but2",
+      "knowledgePointId": "english.g3.v1.u06.k005",
+      "prompt": "妈妈说 Have some potatoes. 你不喜欢土豆，应该说？",
+      "options": [
+        "Thank you. But I don't like potatoes.",
+        "Yes, I do.",
+        "I want potatoes.",
+        "What about potatoes?"
+      ],
+      "answer": 0,
+      "explanation": "礼貌拒绝：Thank you. But I don't like ___."
+    }
+  ],
+  "useQuestions": [
+    {
+      "id": "u6-table",
+      "knowledgePointId": "english.g3.v1.u06.k001",
+      "prompt": "晚饭时，奶奶请小老鼠吃面包，奶奶应该说？",
+      "options": [
+        "Have some bread.",
+        "Let's buy some bread.",
+        "Good morning!",
+        "It's a gift for you."
+      ],
+      "answer": 0,
+      "explanation": "劝人吃东西用 Have some ___."
+    },
+    {
+      "id": "u6-ask",
+      "knowledgePointId": "english.g3.v1.u06.k003",
+      "prompt": "妈妈想知道孩子晚饭想吃什么，应该问？",
+      "options": [
+        "What do you want for dinner?",
+        "Do you like dinner?",
+        "What about dinner?",
+        "Thank you."
+      ],
+      "answer": 0,
+      "explanation": "问晚饭想吃什么用 What do you want for dinner?"
+    },
+    {
+      "id": "u6-refuse",
+      "knowledgePointId": "english.g3.v1.u06.k005",
+      "prompt": "小牛不喜欢鱼肉，有人请他吃鱼，小牛应该说？",
+      "options": [
+        "Thank you. But I don't like fish.",
+        "Yes, I do.",
+        "I want fish.",
+        "Have some fish."
+      ],
+      "answer": 0,
+      "explanation": "Thank you. But I don't like ___."
+    }
+  ]
+}

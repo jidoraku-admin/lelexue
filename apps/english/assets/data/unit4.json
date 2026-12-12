@@ -1,0 +1,325 @@
+{
+  "unit": "Unit 4",
+  "title": "Friends",
+  "source": "人教版（精通）三年级上册 Unit 4 Friends；词表依据书后 Vocabulary in each unit（课本第 87-90 页）；原文仅内部核验，见 docs/source-texts/english-g3a-source-record.md",
+  "validation": "not_checked",
+  "knowledgePoints": [
+    {
+      "id": "english.g3.v1.u04.k001",
+      "name": "问朋友是谁",
+      "pattern": "This is my ___. / I have a friend."
+    },
+    {
+      "id": "english.g3.v1.u04.k002",
+      "name": "说他是谁、她是谁",
+      "pattern": "She is ___. / He is ___."
+    },
+    {
+      "id": "english.g3.v1.u04.k003",
+      "name": "描述高矮",
+      "pattern": "She is tall. / She is short."
+    },
+    {
+      "id": "english.g3.v1.u04.k004",
+      "name": "描述五官的大小长短",
+      "pattern": "She has big eyes and long hair. / He has big ears and a big nose."
+    },
+    {
+      "id": "english.g3.v1.u04.k005",
+      "name": "问最好的朋友长什么样",
+      "pattern": "Who is your best friend? What does he or she look like?"
+    }
+  ],
+  "scenario": "小老鼠和小牛在介绍自己的好朋友。你要学会说朋友是谁、高矮和五官长什么样。",
+  "characters": [
+    {
+      "id": "mouse",
+      "name": "小老鼠",
+      "kind": "老鼠",
+      "asset": "assets/art/mouse.svg",
+      "line": "这是我的好朋友！她很高，有长头发。"
+    },
+    {
+      "id": "cow",
+      "name": "小牛",
+      "kind": "牛",
+      "asset": "assets/art/cow.svg",
+      "line": "他有大耳朵和大鼻子！"
+    }
+  ],
+  "words": [
+    {
+      "en": "face",
+      "zh": "脸；面孔",
+      "page": 44
+    },
+    {
+      "en": "hair",
+      "zh": "头发",
+      "page": 44
+    },
+    {
+      "en": "eye",
+      "zh": "眼睛",
+      "page": 44
+    },
+    {
+      "en": "ear",
+      "zh": "耳朵",
+      "page": 44
+    },
+    {
+      "en": "nose",
+      "zh": "鼻子",
+      "page": 44
+    },
+    {
+      "en": "mouth",
+      "zh": "嘴",
+      "page": 44
+    },
+    {
+      "en": "long",
+      "zh": "长的",
+      "page": 46
+    },
+    {
+      "en": "short",
+      "zh": "短的；矮的",
+      "page": 46
+    },
+    {
+      "en": "big",
+      "zh": "大的",
+      "page": 46
+    },
+    {
+      "en": "small",
+      "zh": "小的",
+      "page": 46
+    },
+    {
+      "en": "tall",
+      "zh": "高的",
+      "page": 46
+    },
+    {
+      "en": "let's",
+      "zh": "（let us）（提出建议时说）我们……吧！",
+      "page": 44
+    },
+    {
+      "en": "OK",
+      "zh": "对；好；行",
+      "page": 44
+    },
+    {
+      "en": "his",
+      "zh": "他的",
+      "page": 44
+    },
+    {
+      "en": "he",
+      "zh": "他",
+      "page": 44
+    },
+    {
+      "en": "or",
+      "zh": "（用以引出另一种可能性）或者，还是",
+      "page": 46
+    },
+    {
+      "en": "her",
+      "zh": "她的",
+      "page": 46
+    },
+    {
+      "en": "are",
+      "zh": "（用于 we、you、they 或复数名词等后边）是",
+      "page": 48
+    }
+  ],
+  "sentences": [
+    "This is my ___.",
+    "She is ___. / He is ___.",
+    "She has ___. / He has ___.",
+    "I have a friend.",
+    "She is tall. / She is short.",
+    "She has big eyes and long hair.",
+    "He has big ears and a big nose.",
+    "Who is your best friend? What does he or she look like?"
+  ],
+  "sentenceQuestions": [
+    {
+      "id": "s4-this",
+      "knowledgePointId": "english.g3.v1.u04.k001",
+      "prompt": "向同学介绍你的朋友，应该说？",
+      "options": [
+        "This is my friend.",
+        "What's this?",
+        "Good night!",
+        "Can I use your pencil?"
+      ],
+      "answer": 0,
+      "explanation": "介绍人时说 This is my ___."
+    },
+    {
+      "id": "s4-have",
+      "knowledgePointId": "english.g3.v1.u04.k001",
+      "prompt": "想告诉别人你有一个朋友，应该说？",
+      "options": [
+        "I have a friend.",
+        "I can't find my friend.",
+        "It's a friend toy.",
+        "Sorry, I don't have a ball."
+      ],
+      "answer": 0,
+      "explanation": "I have a friend. 表示我有一个朋友。"
+    },
+    {
+      "id": "s4-she",
+      "knowledgePointId": "english.g3.v1.u04.k002",
+      "prompt": "介绍一个女孩 Amy，应该说？",
+      "options": [
+        "She is Amy.",
+        "He is Amy.",
+        "It's Amy.",
+        "This Amy is."
+      ],
+      "answer": 0,
+      "explanation": "女孩用 She is ___."
+    },
+    {
+      "id": "s4-he",
+      "knowledgePointId": "english.g3.v1.u04.k002",
+      "prompt": "介绍一个男孩 Tom，应该说？",
+      "options": [
+        "He is Tom.",
+        "She is Tom.",
+        "What's Tom?",
+        "I'm Tom's."
+      ],
+      "answer": 0,
+      "explanation": "男孩用 He is ___."
+    },
+    {
+      "id": "s4-has",
+      "knowledgePointId": "english.g3.v1.u04.k002",
+      "prompt": "说她有一个大鼻子，应该说？",
+      "options": [
+        "She has a big nose.",
+        "She is a big nose.",
+        "She have a big nose.",
+        "She big nose."
+      ],
+      "answer": 0,
+      "explanation": "She has ___. 表示她有……"
+    },
+    {
+      "id": "s4-tall",
+      "knowledgePointId": "english.g3.v1.u04.k003",
+      "prompt": "描述一个个子很高的女孩，应该说？",
+      "options": [
+        "She is tall.",
+        "She is short.",
+        "She has tall.",
+        "He is short."
+      ],
+      "answer": 0,
+      "explanation": "tall 是高的，She is tall."
+    },
+    {
+      "id": "s4-short",
+      "knowledgePointId": "english.g3.v1.u04.k003",
+      "prompt": "描述一个个子矮的女孩，应该说？",
+      "options": [
+        "She is short.",
+        "She is tall.",
+        "She is long.",
+        "She has short."
+      ],
+      "answer": 0,
+      "explanation": "short 表示矮的。"
+    },
+    {
+      "id": "s4-eyes",
+      "knowledgePointId": "english.g3.v1.u04.k004",
+      "prompt": "描述一个女孩有大眼睛和长头发，应该说？",
+      "options": [
+        "She has big eyes and long hair.",
+        "She is big eyes and long hair.",
+        "He has big eyes and long hair.",
+        "She has small ears."
+      ],
+      "answer": 0,
+      "explanation": "She has big eyes and long hair."
+    },
+    {
+      "id": "s4-ears",
+      "knowledgePointId": "english.g3.v1.u04.k004",
+      "prompt": "描述一个男孩有大耳朵和大鼻子，应该说？",
+      "options": [
+        "He has big ears and a big nose.",
+        "She has big ears and a big nose.",
+        "He is big ears.",
+        "He has a small mouth."
+      ],
+      "answer": 0,
+      "explanation": "男孩用 He has ___."
+    },
+    {
+      "id": "s4-best",
+      "knowledgePointId": "english.g3.v1.u04.k005",
+      "prompt": "想知道对方最好的朋友长什么样，应该问？",
+      "options": [
+        "Who is your best friend? What does he or she look like?",
+        "What's your name?",
+        "Can I play with it?",
+        "Do you like milk?"
+      ],
+      "answer": 0,
+      "explanation": "先问是谁，再问外貌。"
+    }
+  ],
+  "useQuestions": [
+    {
+      "id": "u4-friend",
+      "knowledgePointId": "english.g3.v1.u04.k001",
+      "prompt": "小老鼠指着一个男孩，向小牛介绍自己的朋友，应该说？",
+      "options": [
+        "This is my friend. He is tall.",
+        "Good night!",
+        "It's a gift for you.",
+        "I can't find my pencil."
+      ],
+      "answer": 0,
+      "explanation": "介绍朋友用 This is my friend."
+    },
+    {
+      "id": "u4-describe",
+      "knowledgePointId": "english.g3.v1.u04.k004",
+      "prompt": "小牛的朋友有大耳朵和大鼻子，小牛应该怎么说？",
+      "options": [
+        "He has big ears and a big nose.",
+        "He is big ears.",
+        "She has small eyes.",
+        "It's a nose."
+      ],
+      "answer": 0,
+      "explanation": "用 has 描述五官。"
+    },
+    {
+      "id": "u4-ask",
+      "knowledgePointId": "english.g3.v1.u04.k005",
+      "prompt": "小老鼠想知道小牛最好的朋友是谁、长什么样，应该问？",
+      "options": [
+        "Who is your best friend? What does he or she look like?",
+        "What's this?",
+        "Hello, I'm Mouse.",
+        "Sure, here you are."
+      ],
+      "answer": 0,
+      "explanation": "这是问最好朋友的完整说法。"
+    }
+  ]
+}

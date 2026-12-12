@@ -71,3 +71,8 @@ String mirrorConclusion(bool predictionCorrect, MirrorData d) {
   if (!d.allEqual) return '读数不一致，请重新观测。';
   return predictionCorrect ? '预测正确。$fact' : '预测与读数不一致。$fact 想一想：像能否用光屏接到？';
 }
+
+/// 2★：预测像距正确得 1★，5 道小题正确率 ≥80% 再得 1★。
+int mirrorStars(bool predictionCorrect, int correct, int total) =>
+    (predictionCorrect ? 1 : 0) +
+    (total >= 5 && correct / total >= 0.8 ? 1 : 0);

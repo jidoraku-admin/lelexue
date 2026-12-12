@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch04_straight_light_observation.dart';
 import 'package:lelexue_physics/ch04_straight_light_observation_page.dart';
+import 'package:lelexue_physics/ch04_straight_light_series_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -67,5 +68,34 @@ void main() {
     await tester.tap(find.byKey(const Key('light-compare')));
     await tester.pump();
     expect(find.textContaining('预测正确'), findsOneWidget);
+  });
+
+  test('星级：5 题答对 ≥4 得 1★', () {
+    expect(lightStars(5, 5), 1);
+    expect(lightStars(4, 5), 1);
+    expect(lightStars(3, 5), 0);
+  });
+
+  testWidgets('整关 5 题全对得 1★', (tester) async {
+    final src = File('assets/data/ch04-straight-light-observation.json')
+        .readAsStringSync();
+    await tester.pumpWidget(
+      MaterialApp(home: Ch04StraightLightSeriesPage(source: src)),
+    );
+    for (final sc in scenarios) {
+      await tester.tap(
+        find.byKey(Key('light-predict-${sc.spotAppears ? 'appears' : 'none'}')),
+      );
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('light-level-0')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('light-level-1')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('light-compare')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('light-series-next')));
+      await tester.pump();
+    }
+    expect(find.text('答对 5 / 5 题，获得 1★'), findsOneWidget);
   });
 }

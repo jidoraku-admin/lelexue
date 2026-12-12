@@ -3,10 +3,29 @@ import 'package:shared/core/core.dart';
 
 import 'ch01_boss_page.dart';
 import 'ch03_boiling_observation_page.dart';
+import 'ch03_boss_page.dart';
+import 'ch03_melting_series_page.dart';
+import 'ch03_sublimation_page.dart';
+import 'ch03_workshop_kitchen_page.dart';
+import 'ch04_mirror_image_series_page.dart';
+import 'ch04_refraction_series_page.dart';
+import 'ch04_straight_light_series_page.dart';
+import 'ch02_boss_page.dart';
+import 'ch04_boss_page.dart';
 import 'ch05_boss_page.dart';
+import 'ch06_boss_page.dart';
 import 'ch05_lens_concept_page.dart';
+import 'data/ch02_boss_questions.dart';
+import 'data/ch03_boss_questions.dart';
+import 'data/ch04_boss_questions.dart';
 import 'data/ch05_boss_questions.dart';
+import 'data/ch06_boss_questions.dart';
 import 'ch02_pitch_observation_page.dart';
+import 'ch05_workshop_telescope.dart';
+import 'ch05_workshop_telescope_page.dart';
+import 'ch02_workshop_soundproof_page.dart';
+import 'story/echo_story.dart';
+import 'story/gem_story.dart';
 import 'choice_level_page.dart';
 import 'core/slice_progress.dart';
 import 'data/ch01_questions.dart';
@@ -90,7 +109,17 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     }
     if (!mounted) return;
     await Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => ChoiceLevelPage(level: level)));
+        .push(MaterialPageRoute(builder: (_) => ChoiceLevelPage(
+              level: level,
+              story: switch (level.id) {
+                'ch02-sound-concept' => echoStory[0],
+                'ch02-sound-application' => echoStory[2],
+                'ch06-balance-reading' => gemStory[0],
+                'ch06-mass-density' => gemStory[1],
+                'ch06-density-calculation' => gemStory[2],
+                _ => null,
+              },
+            )));
   }
 
   Future<void> _open(SliceLevel level) async {
@@ -180,10 +209,103 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           ElevatedButton(
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(
+                builder: (_) => const Ch02WorkshopSoundproofPage(),
+              ),
+            ),
+            child: const Text('第二章 工坊：隔音房间模型'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
                 builder: (_) => const Ch03BoilingObservationPage(),
               ),
             ),
             child: const Text('第三章 观测：水的沸腾（先预测再对照）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const Ch03MeltingSeriesPage()),
+            ),
+            child: const Text('第三章 观测：熔化和凝固（先预测再对照）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const Ch04StraightLightSeriesPage(),
+              ),
+            ),
+            child: const Text('第四章 观测：光的直线传播（先预测再对照）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const Ch04MirrorImageSeriesPage(),
+              ),
+            ),
+            child: const Text('第四章 观测：平面镜成像（先预测再对照）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const Ch04RefractionSeriesPage(),
+              ),
+            ),
+            child: const Text('第四章 观测：光的折射（先预测再拖拽光路）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => Ch04BossLoader(
+                  builder: (_, q) =>
+                      Ch04BossPage(questions: q.formal, reserve: q.reserve),
+                ),
+              ),
+            ),
+            child: const Text('第四章 章 Boss：光现象综合挑战'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => Ch02BossLoader(
+                  builder: (_, q) =>
+                      Ch02BossPage(questions: q.formal, reserve: q.reserve),
+                ),
+              ),
+            ),
+            child: const Text('第二章 章 Boss：声现象综合挑战'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => Ch03BossLoader(
+                  builder: (_, q) =>
+                      Ch03BossPage(questions: q.formal, reserve: q.reserve),
+                ),
+              ),
+            ),
+            child: const Text('第三章 章 Boss：物态变化综合挑战'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const Ch03SublimationPage()),
+            ),
+            child: const Text('第三章 概念关：升华和凝华'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const Ch03WorkshopKitchenPage()),
+            ),
+            child: const Text('第三章 工坊：厨房中的物态变化'),
           ),
           const SizedBox(height: 12),
           ElevatedButton(
@@ -204,8 +326,54 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             ),
             child: const Text('第五章 章 Boss：透镜综合挑战'),
           ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const _TelescopeLoader()),
+            ),
+            child: const Text('第五章 工坊：制作望远镜'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => Ch06BossLoader(
+                  builder: (_, q) =>
+                      Ch06BossPage(questions: q.formal, reserve: q.reserve),
+                ),
+              ),
+            ),
+            child: const Text('第六章 章 Boss：宝石称重综合挑战'),
+          ),
         ],
       ),
+    );
+  }
+}
+
+/// 读取望远镜工坊数据后进入页面；读取中显示进度，失败时提示。
+class _TelescopeLoader extends StatelessWidget {
+  const _TelescopeLoader();
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<TelescopeData>(
+      future: DefaultAssetBundle.of(context)
+          .loadString('assets/data/ch05-workshop-telescope.json')
+          .then(parseTelescopeData),
+      builder: (context, snapshot) {
+        if (snapshot.hasData) {
+          return Ch05WorkshopTelescopePage(data: snapshot.data!);
+        }
+        return Scaffold(
+          appBar: AppBar(),
+          body: Center(
+            child: snapshot.hasError
+                ? const Text('题目数据读取失败，请稍后再试。')
+                : const CircularProgressIndicator(),
+          ),
+        );
+      },
     );
   }
 }

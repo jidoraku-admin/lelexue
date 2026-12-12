@@ -1,0 +1,125 @@
+{
+  "note": "仅作教材实验示意，不在家操作。原创步骤标签与解释，无剂量（F-02-d §0）。",
+  "criticalTips": {
+    "chemistry.g9.v1.u01.sort.001": "先预热再集中加热；热试管不要立刻用冷水冲洗。",
+    "chemistry.g9.v1.u04.sort.003": "先断开电源，再检验气体。"
+  },
+  "sorts": [
+    {
+      "id": "chemistry.g9.v1.u01.sort.001",
+      "unit": 1,
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "itemType": "sequence",
+      "level": 1,
+      "title": "S1-1 给试管中液体加热的基本操作",
+      "safety": "加热时试管口不要对着人，不要触碰灯焰；仅作示意，不在家操作。",
+      "options": [
+        { "id": "s1", "label": "检查仪器是否完好", "hint": "先确认试管没有裂痕" },
+        { "id": "s2", "label": "取适量液体放入试管", "hint": "先装好液体再加热" },
+        { "id": "s3", "label": "用试管夹固定试管", "hint": "夹在靠近试管口的位置" },
+        { "id": "s4", "label": "先均匀预热", "hint": "受热不均试管容易破裂" },
+        { "id": "s5", "label": "集中加热液体部位", "hint": "预热之后再集中" },
+        { "id": "s6", "label": "停止加热，让试管自然冷却", "hint": "热试管不能立刻遇冷水" }
+      ],
+      "answer": { "order": ["s1", "s2", "s3", "s4", "s5", "s6"] },
+      "extra": { "critical": ["s4", "s6"], "lockCorrect": false, "shuffleSeed": 3, "source": "人教版九年级上册 第一单元 课题2" },
+      "explain": "先预热再集中加热，防止试管受热不均而破裂；热试管要自然冷却，不能马上冷水冲洗。"
+    },
+    {
+      "id": "chemistry.g9.v1.u02.sort.002",
+      "unit": 2,
+      "knowledgePointId": "chemistry.g9.v1.u02.k003",
+      "itemType": "sequence",
+      "level": 2,
+      "title": "S2-2 对比二氧化锰对过氧化氢分解的影响",
+      "safety": "用带火星的木条检验时远离易燃物；仅作示意，不在家操作。",
+      "options": [
+        { "id": "s1", "label": "准备两支盛有相同过氧化氢溶液的试管", "hint": "对比实验要保证其他条件相同" },
+        { "id": "s2", "label": "向其中一支加入少量二氧化锰", "hint": "只改变一个条件" },
+        { "id": "s3", "label": "观察两支试管中的气泡", "hint": "先看现象" },
+        { "id": "s4", "label": "用带火星的木条检验产生的气体", "hint": "检验要在有气体之后" },
+        { "id": "s5", "label": "比较现象，得出二氧化锰的作用", "hint": "最后总结" }
+      ],
+      "answer": { "order": ["s1", "s2", "s3", "s4", "s5"] },
+      "extra": { "critical": [], "lockCorrect": false, "shuffleSeed": 7, "source": "人教版九年级上册 第二单元 实验 2-6" },
+      "explain": "对比实验先控制变量，再只改变一个条件，观察现象后才能下结论。"
+    },
+    {
+      "id": "chemistry.g9.v1.u04.sort.002",
+      "unit": 4,
+      "knowledgePointId": "chemistry.g9.v1.u04.k001",
+      "itemType": "sequence",
+      "level": 2,
+      "title": "S4-1 过滤的操作顺序",
+      "safety": "玻璃仪器轻拿轻放；仅作示意，不在家操作。",
+      "options": [
+        { "id": "s1", "label": "折叠滤纸", "hint": "先做出滤纸" },
+        { "id": "s2", "label": "把滤纸放入漏斗并用水润湿", "hint": "让滤纸紧贴漏斗壁" },
+        { "id": "s3", "label": "架好漏斗，下方放接液的烧杯", "hint": "漏斗下端紧靠烧杯内壁" },
+        { "id": "s4", "label": "用玻璃棒引流，倒入待过滤的液体", "hint": "沿玻璃棒缓缓倒入" },
+        { "id": "s5", "label": "观察滤液", "hint": "最后观察结果" }
+      ],
+      "answer": { "order": ["s1", "s2", "s3", "s4", "s5"] },
+      "extra": { "critical": [], "lockCorrect": false, "shuffleSeed": 9, "source": "人教版九年级上册 第四单元 实验 4-2" },
+      "explain": "先准备好滤纸和漏斗，再引流；引流可防止液体冲破滤纸或洒出。"
+    },
+    {
+      "id": "chemistry.g9.v1.u04.sort.003",
+      "unit": 4,
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "itemType": "sequence",
+      "level": 3,
+      "title": "S4-3 水的电解：现象检验顺序",
+      "safety": "电解装置只在教师指导下使用，仅作示意，不在家操作。",
+      "options": [
+        { "id": "s1", "label": "连接好装置", "hint": "先装好再通电" },
+        { "id": "s2", "label": "接通电源", "hint": "通电后才有气体" },
+        { "id": "s3", "label": "观察两极气体的体积", "hint": "先看体积" },
+        { "id": "s4", "label": "断开电源", "hint": "检验气体前要先断电" },
+        { "id": "s5", "label": "检验一极产生的气体", "hint": "先检验一个" },
+        { "id": "s6", "label": "检验另一极产生的气体", "hint": "再检验另一个" }
+      ],
+      "answer": { "order": ["s1", "s2", "s3", "s4", "s5", "s6"] },
+      "extra": { "critical": ["s4"], "lockCorrect": false, "shuffleSeed": 13, "source": "人教版九年级上册 第四单元 实验活动2" },
+      "explain": "先断电再检验气体，保证操作安全；两极气体体积要在通电期间观察。"
+    },
+    {
+      "id": "chemistry.g9.v1.u06.sort.001",
+      "unit": 6,
+      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "itemType": "sequence",
+      "level": 2,
+      "title": "S6-1 实验室制取二氧化碳的操作顺序",
+      "safety": "酸液不要接触皮肤，沾上要立即冲洗并告诉老师；仅作示意，不在家操作。",
+      "options": [
+        { "id": "s1", "label": "检查装置气密性", "hint": "装药品之前先检查" },
+        { "id": "s2", "label": "向容器中装入块状固体", "hint": "先放固体" },
+        { "id": "s3", "label": "再加入酸液", "hint": "后加液体" },
+        { "id": "s4", "label": "用向上排空气法收集", "hint": "二氧化碳密度比空气大" },
+        { "id": "s5", "label": "用燃着的木条放在瓶口验满", "hint": "验满在瓶口，不伸入瓶内" }
+      ],
+      "answer": { "order": ["s1", "s2", "s3", "s4", "s5"] },
+      "extra": { "critical": [], "lockCorrect": false, "shuffleSeed": 17, "source": "人教版九年级上册 第六单元 实验活动3" },
+      "explain": "先查气密性避免漏气；先固后液便于控制；验满放在瓶口检验是否已集满。"
+    },
+    {
+      "id": "chemistry.g9.v1.u07.sort.001",
+      "unit": 7,
+      "knowledgePointId": "chemistry.g9.v1.u07.k003",
+      "itemType": "sequence",
+      "level": 3,
+      "title": "S7-1 发现火情后的处理流程",
+      "safety": "遇到火情先保证自身安全并报告老师或拨打火警电话；只做静态示意。",
+      "options": [
+        { "id": "s1", "label": "发现火情，保持冷静", "hint": "先稳住" },
+        { "id": "s2", "label": "判断着火物是什么", "hint": "不同可燃物灭火方式不同" },
+        { "id": "s3", "label": "选择合适的灭火方式", "hint": "依据着火物选择" },
+        { "id": "s4", "label": "隔绝空气或降低温度灭火", "hint": "落实灭火原理" },
+        { "id": "s5", "label": "确认火已熄灭", "hint": "最后确认" }
+      ],
+      "answer": { "order": ["s1", "s2", "s3", "s4", "s5"] },
+      "extra": { "critical": [], "lockCorrect": false, "shuffleSeed": 19, "source": "人教版九年级上册 第七单元 课题1" },
+      "explain": "灭火的原理是清除可燃物、隔绝空气或降温到着火点以下，先判断再处理。"
+    }
+  ]
+}

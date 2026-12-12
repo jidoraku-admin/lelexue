@@ -1,0 +1,34 @@
+name: 科目循环心跳
+
+# 看门狗的定时（schedule */15）在本仓库实测不触发（#2555 合并后 100 分钟 0 次 schedule 运行），
+# 而循环空闲时不自派发、只等看门狗唤醒；没有 PR 合并时全项目就停住。
+# 本工作流自成一条链：等 10 分钟 → 派发看门狗 → 派发自己。并发组只保留一条链。
+# 公开仓库 Actions 分钟不计费；常驻只占 1 个并发。停用：在 Actions 页面禁用本工作流即可。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: loop-heartbeat
+  cancel-in-progress: false
+
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      R: ${{ github.repository }}
+    steps:
+      - name: 等 10 分钟
+        run: sleep 600
+      - name: 派发看门狗（唤醒空闲科目、补扫已通过未合并的 PR）
+        run: gh api -X POST "repos/$R/actions/workflows/loop-watchdog.yml/dispatches" -f ref=main || echo "看门狗派发失败，下一拍再试。"
+      - name: 派发下一拍
+        if: always()
+        run: gh api -X POST "repos/$R/actions/workflows/loop-heartbeat.yml/dispatches" -f ref=main

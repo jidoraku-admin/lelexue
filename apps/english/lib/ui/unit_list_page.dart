@@ -6,11 +6,93 @@ import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
 import '../data/unit_index.dart';
 import '../domain/analytics.dart';
+import '../domain/guardian_consent.dart' show ConsentOutcome;
 import '../domain/identity_service_config.dart';
 import '../domain/parent_login.dart';
+import '../domain/legal_document.dart';
+import '../domain/student_accounts.dart';
+import '../domain/student_identity.dart';
 import 'english_session.dart';
+import 'guardian_consent_page.dart';
+import 'legal_page.dart';
 import 'parent_login_page.dart';
+import 'parent_overview_page.dart';
+import 'student_admin_page.dart';
+import 'student_login_page.dart';
 import 'unit_map_page.dart';
+
+/// 学生登录对外开放日（决定 0028）；此前入口只显示未开放说明，不发请求。
+final DateTime studentLoginOpenDate = DateTime(2027, 1, 2);
+
+/// 打开学生登录页（WBS 17.2，EN-T-087）；服务地址未配置时只提示。
+void openStudentLogin(
+  BuildContext context, {
+  StudentLoginController? Function(bool enabled)? controllerFactory,
+  DateTime? now,
+}) {
+  final enabled = !(now ?? DateTime.now()).isBefore(studentLoginOpenDate);
+  final c = controllerFactory != null
+      ? controllerFactory(enabled)
+      : createStudentLoginController(enabled: enabled);
+  if (c == null) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('学生登录暂未开放')));
+    return;
+  }
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (routeContext) => StudentLoginPage(
+        controller: c,
+        enabled: enabled,
+        onSuccess: (_) => Navigator.of(routeContext).pop(),
+      ),
+    ),
+  );
+}
+
+/// 家长登录后进入学生账号管理页（WBS 17.2，EN-T-087）；未配置服务地址时只提示。
+void openStudentAdmin(
+  BuildContext context, {
+  ParentLoginController? Function()? controllerFactory,
+  StudentAdminService? Function(StudentIdentity parent)? serviceFactory,
+  String Function()? newStudentId,
+}) {
+  final c = (controllerFactory ?? createParentLoginController)();
+  if (c == null) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('学生账号管理暂未开放')));
+    return;
+  }
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (routeContext) => ParentLoginPage(
+        controller: c,
+        onSuccess: (ok) {
+          final nav = Navigator.of(routeContext);
+          final svc = ok.kind == 'PARENT'
+              ? (serviceFactory != null
+                    ? serviceFactory(c)
+                    : createStudentAdminService(parent: c))
+              : null;
+          if (svc == null) {
+            nav.pop();
+            return;
+          }
+          nav.pushReplacement(
+            MaterialPageRoute<void>(
+              builder: (_) => StudentAdminPage(
+                service: svc,
+                newStudentId:
+                    newStudentId ??
+                    () => 'stu-${DateTime.now().microsecondsSinceEpoch}',
+              ),
+            ),
+          );
+        },
+      ),
+    ),
+  );
+}
 
 /// 打开家长登录页；服务地址未配置时只提示，不发请求（WBS 17.1，#889）。
 void openParentLogin(
@@ -27,7 +109,56 @@ void openParentLogin(
     MaterialPageRoute<void>(
       builder: (routeContext) => ParentLoginPage(
         controller: c,
-        onSuccess: (_) => Navigator.of(routeContext).pop(),
+        onSuccess: (ok) {
+          final nav = Navigator.of(routeContext);
+          nav.pop();
+          if (ok.kind == 'PARENT') {
+            openGuardianConsent(context, parentId: ok.userId);
+          }
+        },
+      ),
+    ),
+  );
+}
+
+/// 家长登录成功后打开监护人同意页（WBS 17.9，#911）。
+/// 需要：已知学生 id（hub 传入）、服务地址已配置、隐私政策为法务已审版本；
+/// 任一不满足就不打开，也不自拟条款。同意版本取隐私政策版本号。
+Future<void> openGuardianConsent(
+  BuildContext context, {
+  required String parentId,
+  Future<LegalDocument> Function()? loadPolicy,
+  Future<ConsentOutcome> Function(String, bool)? Function(
+    String parentId,
+    String studentId,
+    String version,
+  )?
+  submitFactory,
+}) async {
+  final studentId = EnglishSession.identityOf(context).userId;
+  if (studentId == null) return;
+  final navigator = Navigator.of(context);
+  LegalDocument doc;
+  try {
+    doc = await (loadPolicy ?? () => LegalPage.load(legalPrivacyAsset))();
+  } catch (_) {
+    return;
+  }
+  if (!doc.publishable) return;
+  final submit = submitFactory != null
+      ? submitFactory(parentId, studentId, doc.version)
+      : createConsentSubmit(
+          parentId: parentId,
+          studentId: studentId,
+          version: doc.version,
+        );
+  if (submit == null) return;
+  navigator.push(
+    MaterialPageRoute<void>(
+      builder: (routeContext) => GuardianConsentPage(
+        studentId: studentId,
+        onSubmit: submit,
+        onDone: (_) => Navigator.of(routeContext).pop(),
       ),
     ),
   );
@@ -75,6 +206,38 @@ class _UnitListPageState extends State<UnitListPage> {
             tooltip: '家长登录',
             icon: const Icon(Icons.family_restroom),
             onPressed: () => openParentLogin(context),
+          ),
+          IconButton(
+            key: const Key('openStudentLogin'),
+            tooltip: '学生登录',
+            icon: const Icon(Icons.school),
+            onPressed: () => openStudentLogin(context),
+          ),
+          IconButton(
+            key: const Key('openStudentAdmin'),
+            tooltip: '学生账号管理（家长）',
+            icon: const Icon(Icons.manage_accounts),
+            onPressed: () => openStudentAdmin(context),
+          ),
+          IconButton(
+            key: const Key('openParentOverview'),
+            tooltip: '孩子的学习情况',
+            icon: const Icon(Icons.insights),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const ParentOverviewPage(),
+              ),
+            ),
+          ),
+          PopupMenuButton<String>(
+            key: const Key('openLegalMenu'),
+            tooltip: '隐私与协议',
+            icon: const Icon(Icons.policy),
+            onSelected: (asset) => openLegal(context, asset),
+            itemBuilder: (_) => const [
+              PopupMenuItem(value: legalPrivacyAsset, child: Text('隐私政策')),
+              PopupMenuItem(value: legalAgreementAsset, child: Text('用户协议')),
+            ],
           ),
           // 页面读取 hub 传入的身份（WBS 17.6）：只显示是否已登录，不展示 UserId。
           if (EnglishSession.identityOf(context).userId != null)

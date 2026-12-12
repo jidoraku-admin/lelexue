@@ -1,0 +1,257 @@
+{
+  "unit": "chemistry.g9.v1.u03",
+  "source": "原创题干与解释；依据 docs/data/chemistry-g9a-u3-summary.md 的知识点概括；不引用教材原文",
+  "reviewStatus": "pending-human-review",
+  "safetyTip": "安全提示：本单元以微观想象为主，实验探究（如浓氨水）须在老师指导下进行，注意通风。",
+  "sets": [
+    {
+      "set": "U3A",
+      "questions": [
+        {
+          "id": "u3a-q1",
+          "knowledgePointId": "chemistry.g9.v1.u03.k001",
+          "level": 1,
+          "prompt": "闻到远处的花香，说明分子具有什么性质？",
+          "options": [
+            "分子在不断运动",
+            "分子可以再分",
+            "分子的质量很大"
+          ],
+          "answerIndex": 0,
+          "explanation": "花香分子运动到鼻腔，所以能闻到香味。"
+        },
+        {
+          "id": "u3a-q2",
+          "knowledgePointId": "chemistry.g9.v1.u03.k001",
+          "level": 1,
+          "prompt": "湿衣服在太阳下比在阴凉处干得快，主要是因为？",
+          "options": [
+            "温度升高，分子运动加快",
+            "分子变大了",
+            "分子分解了"
+          ],
+          "answerIndex": 0,
+          "explanation": "温度越高，分子运动越快，水分蒸发也越快。"
+        },
+        {
+          "id": "u3a-q3",
+          "knowledgePointId": "chemistry.g9.v1.u03.k002",
+          "level": 1,
+          "prompt": "气体容易被压缩，说明？",
+          "options": [
+            "分子之间有间隔",
+            "分子很大",
+            "分子会变成原子"
+          ],
+          "answerIndex": 0,
+          "explanation": "气体分子之间间隔较大，所以能被压缩。"
+        },
+        {
+          "id": "u3a-q4",
+          "knowledgePointId": "chemistry.g9.v1.u03.k003",
+          "level": 1,
+          "prompt": "在化学变化中，分子与原子的变化是？",
+          "options": [
+            "分子分成原子，原子重新组合",
+            "原子再分成更小的原子",
+            "分子不变，原子改变"
+          ],
+          "answerIndex": 0,
+          "explanation": "化学变化中分子分成原子，原子再重新组合成新分子，原子本身不再分。"
+        },
+        {
+          "id": "u3a-q5",
+          "knowledgePointId": "chemistry.g9.v1.u03.k003",
+          "level": 1,
+          "prompt": "下列粒子中，是化学变化中的最小粒子的是？",
+          "options": [
+            "原子",
+            "分子",
+            "水滴"
+          ],
+          "answerIndex": 0,
+          "explanation": "在化学变化中原子不能再分，所以原子是最小粒子。"
+        },
+        {
+          "id": "u3a-q6",
+          "knowledgePointId": "chemistry.g9.v1.u03.k002",
+          "level": 1,
+          "prompt": "水蒸发变成水蒸气时，发生改变的是？",
+          "options": [
+            "分子之间的间隔",
+            "分子的种类",
+            "原子的种类"
+          ],
+          "answerIndex": 0,
+          "explanation": "物理变化中分子本身不变，只是间隔和运动状态改变。"
+        }
+      ]
+    },
+    {
+      "set": "U3B",
+      "questions": [
+        {
+          "id": "u3b-q1",
+          "knowledgePointId": "chemistry.g9.v1.u03.k004",
+          "level": 1,
+          "prompt": "原子由什么构成？",
+          "options": [
+            "原子核和核外电子",
+            "质子和分子",
+            "中子和离子"
+          ],
+          "answerIndex": 0,
+          "explanation": "原子由居于中心的原子核和核外电子构成。"
+        },
+        {
+          "id": "u3b-q2",
+          "knowledgePointId": "chemistry.g9.v1.u03.k004",
+          "level": 1,
+          "prompt": "原子核中不带电的粒子是？",
+          "options": [
+            "中子",
+            "质子",
+            "电子"
+          ],
+          "answerIndex": 0,
+          "explanation": "质子带正电，电子带负电，中子不带电。"
+        },
+        {
+          "id": "u3b-q3",
+          "knowledgePointId": "chemistry.g9.v1.u03.k004",
+          "level": 1,
+          "prompt": "原子整体不显电性，是因为？",
+          "options": [
+            "质子数等于核外电子数",
+            "中子数等于质子数",
+            "电子数等于中子数"
+          ],
+          "answerIndex": 0,
+          "explanation": "核内正电荷数与核外电子数相等，正负抵消。"
+        },
+        {
+          "id": "u3b-q4",
+          "knowledgePointId": "chemistry.g9.v1.u03.k005",
+          "level": 1,
+          "prompt": "一个原子的最外层有 8 个电子（氦为 2 个），它的化学性质？",
+          "options": [
+            "很稳定，不活泼",
+            "很活泼，易失电子",
+            "很活泼，易得电子"
+          ],
+          "answerIndex": 0,
+          "explanation": "最外层电子数达到稳定结构的原子化学性质不活泼，如稀有气体。"
+        },
+        {
+          "id": "u3b-q5",
+          "knowledgePointId": "chemistry.g9.v1.u03.k005",
+          "level": 1,
+          "prompt": "金属原子的最外层电子数一般少于 4 个，在反应中容易？",
+          "options": [
+            "失去电子",
+            "得到电子",
+            "不变"
+          ],
+          "answerIndex": 0,
+          "explanation": "最外层电子少的原子倾向于失去电子形成阳离子。"
+        },
+        {
+          "id": "u3b-q6",
+          "knowledgePointId": "chemistry.g9.v1.u03.k006",
+          "level": 1,
+          "prompt": "钠原子失去 1 个电子后变成？",
+          "options": [
+            "钠离子",
+            "氯原子",
+            "中子"
+          ],
+          "answerIndex": 0,
+          "explanation": "原子失去电子带正电，成为离子。"
+        }
+      ]
+    },
+    {
+      "set": "U3C",
+      "questions": [
+        {
+          "id": "u3c-q1",
+          "knowledgePointId": "chemistry.g9.v1.u03.k007",
+          "level": 1,
+          "prompt": "元素是具有相同什么的一类原子的总称？",
+          "options": [
+            "质子数（核电荷数）",
+            "中子数",
+            "电子层数"
+          ],
+          "answerIndex": 0,
+          "explanation": "质子数相同的原子属于同一种元素。"
+        },
+        {
+          "id": "u3c-q2",
+          "knowledgePointId": "chemistry.g9.v1.u03.k007",
+          "level": 1,
+          "prompt": "地壳中含量最多的元素是？",
+          "options": [
+            "氧",
+            "硅",
+            "铁"
+          ],
+          "answerIndex": 0,
+          "explanation": "地壳中氧元素含量最多，其次是硅。"
+        },
+        {
+          "id": "u3c-q3",
+          "knowledgePointId": "chemistry.g9.v1.u03.k007",
+          "level": 1,
+          "prompt": "一百多种元素能组成数量巨大的物质，说明？",
+          "options": [
+            "元素可以按不同方式组合",
+            "元素会不断消失",
+            "每种元素只能组成一种物质"
+          ],
+          "answerIndex": 0,
+          "explanation": "不同元素或不同组合方式可以形成许多物质。"
+        },
+        {
+          "id": "u3c-q4",
+          "knowledgePointId": "chemistry.g9.v1.u03.k008",
+          "level": 1,
+          "prompt": "相对原子质量是以什么原子质量的 1/12 为标准？",
+          "options": [
+            "碳-12",
+            "氢",
+            "氧"
+          ],
+          "answerIndex": 0,
+          "explanation": "相对原子质量以碳-12 原子质量的 1/12 作标准。"
+        },
+        {
+          "id": "u3c-q5",
+          "knowledgePointId": "chemistry.g9.v1.u03.k008",
+          "level": 1,
+          "prompt": "相对原子质量的单位通常是？",
+          "options": [
+            "1（一般省略不写）",
+            "千克",
+            "克"
+          ],
+          "answerIndex": 0,
+          "explanation": "它是比值，单位为 1，通常不写。"
+        },
+        {
+          "id": "u3c-q6",
+          "knowledgePointId": "chemistry.g9.v1.u03.k009",
+          "level": 1,
+          "prompt": "元素周期表中同一个方格通常不包含？",
+          "options": [
+            "教材页码",
+            "元素符号",
+            "相对原子质量"
+          ],
+          "answerIndex": 0,
+          "explanation": "方格中一般给出原子序数、元素符号、名称和相对原子质量。"
+        }
+      ]
+    }
+  ]
+}

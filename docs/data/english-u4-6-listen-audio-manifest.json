@@ -1,0 +1,348 @@
+{
+  "animation": "英语 Unit 4–6 听选题音频（lc001–lc010）",
+  "source": "apps/english/assets/data/question_bank unit04–06 listen_choose",
+  "wbs": "回归修复（english_review_flow_test 第 3 节 #3）",
+  "note": "经 english-concept-voice 工作流用 Piper en_US-amy-medium（与现有 audio/*.wav 同声线）生成 mp3，再转为 22050 Hz 单声道 16 bit wav 放入 apps/english/assets/audio/ 并登记 audio_index.json。",
+  "defaults": {
+    "rate": 1.0,
+    "gap_ms": 0,
+    "format": "mp3",
+    "sample_rate": 22050,
+    "lufs": -16,
+    "max_ratio_of_slot": 0.7
+  },
+  "lines": [
+    {
+      "shot": "this-is-my-friend",
+      "speaker": "xiaoli",
+      "text": "This is my friend.",
+      "slot_s": 20,
+      "file": "this-is-my-friend.mp3"
+    },
+    {
+      "shot": "i-have-a-friend",
+      "speaker": "xiaoli",
+      "text": "I have a friend.",
+      "slot_s": 20,
+      "file": "i-have-a-friend.mp3"
+    },
+    {
+      "shot": "she-is-my-friend",
+      "speaker": "xiaoli",
+      "text": "She is my friend.",
+      "slot_s": 20,
+      "file": "she-is-my-friend.mp3"
+    },
+    {
+      "shot": "he-is-my-friend",
+      "speaker": "xiaoli",
+      "text": "He is my friend.",
+      "slot_s": 20,
+      "file": "he-is-my-friend.mp3"
+    },
+    {
+      "shot": "she-is-tall",
+      "speaker": "xiaoli",
+      "text": "She is tall.",
+      "slot_s": 20,
+      "file": "she-is-tall.mp3"
+    },
+    {
+      "shot": "she-is-short",
+      "speaker": "xiaoli",
+      "text": "She is short.",
+      "slot_s": 20,
+      "file": "she-is-short.mp3"
+    },
+    {
+      "shot": "she-has-big-eyes-and-long-hair",
+      "speaker": "xiaoli",
+      "text": "She has big eyes and long hair.",
+      "slot_s": 20,
+      "file": "she-has-big-eyes-and-long-hair.mp3"
+    },
+    {
+      "shot": "he-has-big-ears-and-a-big-nose",
+      "speaker": "xiaoli",
+      "text": "He has big ears and a big nose.",
+      "slot_s": 20,
+      "file": "he-has-big-ears-and-a-big-nose.mp3"
+    },
+    {
+      "shot": "who-is-your-best-friend",
+      "speaker": "xiaoli",
+      "text": "Who is your best friend?",
+      "slot_s": 20,
+      "file": "who-is-your-best-friend.mp3"
+    },
+    {
+      "shot": "what-does-he-or-she-look-like",
+      "speaker": "xiaoli",
+      "text": "What does he or she look like?",
+      "slot_s": 20,
+      "file": "what-does-he-or-she-look-like.mp3"
+    },
+    {
+      "shot": "let-s-buy-some-milk",
+      "speaker": "xiaoli",
+      "text": "Let's buy some milk.",
+      "slot_s": 20,
+      "file": "let-s-buy-some-milk.mp3"
+    },
+    {
+      "shot": "let-s-buy-some-juice-tea-and-water",
+      "speaker": "xiaoli",
+      "text": "Let's buy some juice, tea and water.",
+      "slot_s": 20,
+      "file": "let-s-buy-some-juice-tea-and-water.mp3"
+    },
+    {
+      "shot": "ok-let-s-buy-some-apples-too",
+      "speaker": "xiaoli",
+      "text": "OK. Let's buy some apples too.",
+      "slot_s": 20,
+      "file": "ok-let-s-buy-some-apples-too.mp3"
+    },
+    {
+      "shot": "let-s-buy-some-bananas-too",
+      "speaker": "xiaoli",
+      "text": "Let's buy some bananas too.",
+      "slot_s": 20,
+      "file": "let-s-buy-some-bananas-too.mp3"
+    },
+    {
+      "shot": "do-you-like-oranges",
+      "speaker": "xiaoli",
+      "text": "Do you like oranges?",
+      "slot_s": 20,
+      "file": "do-you-like-oranges.mp3"
+    },
+    {
+      "shot": "do-you-like-grapes",
+      "speaker": "xiaoli",
+      "text": "Do you like grapes?",
+      "slot_s": 20,
+      "file": "do-you-like-grapes.mp3"
+    },
+    {
+      "shot": "yes-i-do",
+      "speaker": "xiaoli",
+      "text": "Yes, I do.",
+      "slot_s": 20,
+      "file": "yes-i-do.mp3"
+    },
+    {
+      "shot": "yes-i-do-i-like-lemons",
+      "speaker": "xiaoli",
+      "text": "Yes, I do. I like lemons.",
+      "slot_s": 20,
+      "file": "yes-i-do-i-like-lemons.mp3"
+    },
+    {
+      "shot": "no-i-don-t",
+      "speaker": "xiaoli",
+      "text": "No, I don't.",
+      "slot_s": 20,
+      "file": "no-i-don-t.mp3"
+    },
+    {
+      "shot": "no-i-don-t-i-like-apples",
+      "speaker": "xiaoli",
+      "text": "No, I don't. I like apples.",
+      "slot_s": 20,
+      "file": "no-i-don-t-i-like-apples.mp3"
+    },
+    {
+      "shot": "have-some-chicken",
+      "speaker": "xiaoli",
+      "text": "Have some chicken.",
+      "slot_s": 20,
+      "file": "have-some-chicken.mp3"
+    },
+    {
+      "shot": "have-some-rice-thank-you",
+      "speaker": "xiaoli",
+      "text": "Have some rice. Thank you.",
+      "slot_s": 20,
+      "file": "have-some-rice-thank-you.mp3"
+    },
+    {
+      "shot": "i-like-cake",
+      "speaker": "xiaoli",
+      "text": "I like cake.",
+      "slot_s": 20,
+      "file": "i-like-cake.mp3"
+    },
+    {
+      "shot": "i-like-noodles-and-eggs",
+      "speaker": "xiaoli",
+      "text": "I like noodles and eggs.",
+      "slot_s": 20,
+      "file": "i-like-noodles-and-eggs.mp3"
+    },
+    {
+      "shot": "what-do-you-want-for-dinner",
+      "speaker": "xiaoli",
+      "text": "What do you want for dinner?",
+      "slot_s": 20,
+      "file": "what-do-you-want-for-dinner.mp3"
+    },
+    {
+      "shot": "i-want-fish-and-rice-for-dinner",
+      "speaker": "xiaoli",
+      "text": "I want fish and rice for dinner.",
+      "slot_s": 20,
+      "file": "i-want-fish-and-rice-for-dinner.mp3"
+    },
+    {
+      "shot": "you-need-vegetables",
+      "speaker": "xiaoli",
+      "text": "You need vegetables.",
+      "slot_s": 20,
+      "file": "you-need-vegetables.mp3"
+    },
+    {
+      "shot": "what-about-tomatoes-with-eggs",
+      "speaker": "xiaoli",
+      "text": "What about tomatoes with eggs?",
+      "slot_s": 20,
+      "file": "what-about-tomatoes-with-eggs.mp3"
+    },
+    {
+      "shot": "thank-you-but-i-don-t-like-fish",
+      "speaker": "xiaoli",
+      "text": "Thank you. But I don't like fish.",
+      "slot_s": 20,
+      "file": "thank-you-but-i-don-t-like-fish.mp3"
+    },
+    {
+      "shot": "thank-you-but-i-don-t-like-potatoes",
+      "speaker": "xiaoli",
+      "text": "Thank you. But I don't like potatoes.",
+      "slot_s": 20,
+      "file": "thank-you-but-i-don-t-like-potatoes.mp3"
+    }
+  ],
+  "subtitles": [
+    {
+      "shot": "this-is-my-friend",
+      "en": "This is my friend."
+    },
+    {
+      "shot": "i-have-a-friend",
+      "en": "I have a friend."
+    },
+    {
+      "shot": "she-is-my-friend",
+      "en": "She is my friend."
+    },
+    {
+      "shot": "he-is-my-friend",
+      "en": "He is my friend."
+    },
+    {
+      "shot": "she-is-tall",
+      "en": "She is tall."
+    },
+    {
+      "shot": "she-is-short",
+      "en": "She is short."
+    },
+    {
+      "shot": "she-has-big-eyes-and-long-hair",
+      "en": "She has big eyes and long hair."
+    },
+    {
+      "shot": "he-has-big-ears-and-a-big-nose",
+      "en": "He has big ears and a big nose."
+    },
+    {
+      "shot": "who-is-your-best-friend",
+      "en": "Who is your best friend?"
+    },
+    {
+      "shot": "what-does-he-or-she-look-like",
+      "en": "What does he or she look like?"
+    },
+    {
+      "shot": "let-s-buy-some-milk",
+      "en": "Let's buy some milk."
+    },
+    {
+      "shot": "let-s-buy-some-juice-tea-and-water",
+      "en": "Let's buy some juice, tea and water."
+    },
+    {
+      "shot": "ok-let-s-buy-some-apples-too",
+      "en": "OK. Let's buy some apples too."
+    },
+    {
+      "shot": "let-s-buy-some-bananas-too",
+      "en": "Let's buy some bananas too."
+    },
+    {
+      "shot": "do-you-like-oranges",
+      "en": "Do you like oranges?"
+    },
+    {
+      "shot": "do-you-like-grapes",
+      "en": "Do you like grapes?"
+    },
+    {
+      "shot": "yes-i-do",
+      "en": "Yes, I do."
+    },
+    {
+      "shot": "yes-i-do-i-like-lemons",
+      "en": "Yes, I do. I like lemons."
+    },
+    {
+      "shot": "no-i-don-t",
+      "en": "No, I don't."
+    },
+    {
+      "shot": "no-i-don-t-i-like-apples",
+      "en": "No, I don't. I like apples."
+    },
+    {
+      "shot": "have-some-chicken",
+      "en": "Have some chicken."
+    },
+    {
+      "shot": "have-some-rice-thank-you",
+      "en": "Have some rice. Thank you."
+    },
+    {
+      "shot": "i-like-cake",
+      "en": "I like cake."
+    },
+    {
+      "shot": "i-like-noodles-and-eggs",
+      "en": "I like noodles and eggs."
+    },
+    {
+      "shot": "what-do-you-want-for-dinner",
+      "en": "What do you want for dinner?"
+    },
+    {
+      "shot": "i-want-fish-and-rice-for-dinner",
+      "en": "I want fish and rice for dinner."
+    },
+    {
+      "shot": "you-need-vegetables",
+      "en": "You need vegetables."
+    },
+    {
+      "shot": "what-about-tomatoes-with-eggs",
+      "en": "What about tomatoes with eggs?"
+    },
+    {
+      "shot": "thank-you-but-i-don-t-like-fish",
+      "en": "Thank you. But I don't like fish."
+    },
+    {
+      "shot": "thank-you-but-i-don-t-like-potatoes",
+      "en": "Thank you. But I don't like potatoes."
+    }
+  ]
+}

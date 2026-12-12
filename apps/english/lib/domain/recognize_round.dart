@@ -14,7 +14,7 @@ enum RecognizeState { waiting, correct, wrong }
 
 class RecognizeRound {
   RecognizeRound(List<ChooseQuestion> bank, {int count = 5})
-      : questions = List.unmodifiable(bank.take(count)) {
+    : questions = List.unmodifiable(bank.take(count)) {
     _states = List.filled(questions.length, RecognizeState.waiting);
   }
 
@@ -34,8 +34,7 @@ class RecognizeRound {
   List<RecognizeState> get states => List.unmodifiable(_states);
   int get currentIndex => _current;
   bool get finished => _current >= questions.length;
-  ChooseQuestion? get currentQuestion =>
-      finished ? null : questions[_current];
+  ChooseQuestion? get currentQuestion => finished ? null : questions[_current];
   int get correctCount =>
       _states.where((s) => s == RecognizeState.correct).length;
 
@@ -44,8 +43,7 @@ class RecognizeRound {
       ? 0
       : ((questions.length * 2 + 2) ~/ 3).clamp(1, questions.length);
 
-  bool get passed =>
-      finished && questions.isNotEmpty && correctCount >= needed;
+  bool get passed => finished && questions.isNotEmpty && correctCount >= needed;
 
   /// 提交所选索引；未选或越界（invalid）不作答、不推进。每题只作答一次。
   JudgeVerdict submit(int? chosen) {

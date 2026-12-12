@@ -1,0 +1,206 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build（game-kit §10.5）",
+    "subject": "math",
+    "unit": "第 1 单元 观察物体（人教版三年级上册）",
+    "note": "MA-13 首批方块搭建：B1 照视图搭 7 题、B2 补全 5 题；原创，不复制教材原文（0003）；行 0 在后、行 2 在前；无唯一正解，由 judge 按视图与块数判定；status=draft"
+  },
+  "items": [
+    {
+      "id": "math.g3.v1.u01.b001",
+      "itemType": "math.build",
+      "variant": "B1",
+      "knowledgePoint": "math.g3.v1.u01.k001",
+      "prompt": "请你帮视视把积木搭好：从上面看是一个小「L」，从正面看，左边和中间各是 1 块。",
+      "hint": "先想想从上面看是几行，每个有图的格子至少放一块。",
+      "top": [
+        "000",
+        "100",
+        "110"
+      ],
+      "front": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "math.g3.v1.u01.b002",
+      "itemType": "math.build",
+      "variant": "B1",
+      "knowledgePoint": "math.g3.v1.u01.k002",
+      "prompt": "请你帮视视把积木搭好：从正面看是并排的 3 块，从上面看是一行。",
+      "hint": "从正面数一数，一共并排几列？",
+      "top": [
+        "000",
+        "000",
+        "111"
+      ],
+      "front": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "math.g3.v1.u01.b003",
+      "itemType": "math.build",
+      "variant": "B1",
+      "knowledgePoint": "math.g3.v1.u01.k001",
+      "prompt": "请你帮视视把积木搭好：从上面看是一个正方形（2 行 2 列），从正面看，中间和右边两列各 1 块高。",
+      "hint": "从上面看有图的格子，每格至少放一块。",
+      "top": [
+        "000",
+        "011",
+        "011"
+      ],
+      "front": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "math.g3.v1.u01.b004",
+      "itemType": "math.build",
+      "variant": "B1",
+      "knowledgePoint": "math.g3.v1.u01.k002",
+      "prompt": "请你帮视视把积木搭好：从正面看，中间一列是 2 块高，两边没有；从上面看是竖着的一条。",
+      "hint": "先想想从正面看，中间那一列最高有几块。",
+      "top": [
+        "010",
+        "010",
+        "010"
+      ],
+      "front": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "math.g3.v1.u01.b005",
+      "itemType": "math.build",
+      "variant": "B1",
+      "knowledgePoint": "math.g3.v1.u01.k005",
+      "prompt": "请你帮视视把积木搭好：从上面看是 3 个格子，从正面看，左边 1 块，中间 2 块。",
+      "hint": "从正面看，前面的块会挡住后面的块，想想谁更高。",
+      "top": [
+        "000",
+        "010",
+        "110"
+      ],
+      "front": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "math.g3.v1.u01.b006",
+      "itemType": "math.build",
+      "variant": "B1",
+      "knowledgePoint": "math.g3.v1.u01.k005",
+      "prompt": "请你帮视视把积木搭好：从上面看是斜着的 3 个格子，从正面看三列分别是 3 块、2 块、1 块。",
+      "hint": "看每一列，被挡住的块在后面。",
+      "top": [
+        "001",
+        "010",
+        "100"
+      ],
+      "front": [
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "math.g3.v1.u01.b007",
+      "itemType": "math.build",
+      "variant": "B1",
+      "knowledgePoint": "math.g3.v1.u01.k001",
+      "prompt": "请你帮视视把积木搭好：从上面看是一个「T」，从正面看三列都有块，中间一列 1 块高。",
+      "hint": "先按从上面看的形状，把有图的格子放上积木。",
+      "top": [
+        "111",
+        "010",
+        "010"
+      ],
+      "front": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "math.g3.v1.u01.b008",
+      "itemType": "math.build",
+      "variant": "B2",
+      "knowledgePoint": "math.g3.v1.u01.k002",
+      "prompt": "从正面看，三列分别是 1 块、2 块、1 块，一共用 6 块，请你搭出来。",
+      "hint": "先让每一列从正面看到的块数对，再数一数一共几块。",
+      "front": [
+        1,
+        2,
+        1
+      ],
+      "total": 6
+    },
+    {
+      "id": "math.g3.v1.u01.b009",
+      "itemType": "math.build",
+      "variant": "B2",
+      "knowledgePoint": "math.g3.v1.u01.k005",
+      "prompt": "从上面看是横着的 3 个格子，一共用 5 块，请你搭出来。",
+      "hint": "每个有图的格子至少 1 块，多出来的块叠在上面。",
+      "top": [
+        "000",
+        "000",
+        "111"
+      ],
+      "total": 5
+    },
+    {
+      "id": "math.g3.v1.u01.b010",
+      "itemType": "math.build",
+      "variant": "B2",
+      "knowledgePoint": "math.g3.v1.u01.k005",
+      "prompt": "从正面看，左边 2 块、中间没有、右边 2 块，一共用 5 块，请你搭出来。",
+      "hint": "有的块可以藏在别的块后面，从正面看不到它。",
+      "front": [
+        2,
+        0,
+        2
+      ],
+      "total": 5
+    },
+    {
+      "id": "math.g3.v1.u01.b011",
+      "itemType": "math.build",
+      "variant": "B2",
+      "knowledgePoint": "math.g3.v1.u01.k001",
+      "prompt": "从上面看是一个「十」字形，一共用 7 块，请你搭出来。",
+      "hint": "先摆出「十」字，再想想多出来的块放哪里。",
+      "top": [
+        "010",
+        "111",
+        "010"
+      ],
+      "total": 7
+    },
+    {
+      "id": "math.g3.v1.u01.b012",
+      "itemType": "math.build",
+      "variant": "B2",
+      "knowledgePoint": "math.g3.v1.u01.k002",
+      "prompt": "从正面看，三列都是 2 块高，只用 6 块，请你搭出来。",
+      "hint": "每一列只要有一堆 2 块高的就够了。",
+      "front": [
+        2,
+        2,
+        2
+      ],
+      "total": 6
+    }
+  ]
+}

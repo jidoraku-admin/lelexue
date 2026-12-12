@@ -1,0 +1,162 @@
+// 第六章「测量液体和固体的密度」观测关整关流程（PH-603）：
+// 先做预测小题（提交后不可更改），再逐题排序测量步骤，全对后对照读数，最后结算。
+// 答错不扣经验，无计时。
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/game_kit/engines.dart';
+import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import 'ch06_density_observation.dart';
+
+class Ch06DensityObservationPage extends StatefulWidget {
+  const Ch06DensityObservationPage({super.key, this.source, this.onAnswer});
+
+  /// 测试可直接注入 JSON 文本；为空则读取资源文件。
+  final String? source;
+
+  /// 每次提交排序后上报（GameAnswer，itemId 为题目 id）。
+  final AnswerReporter? onAnswer;
+
+  @override
+  State<Ch06DensityObservationPage> createState() =>
+      _Ch06DensityObservationPageState();
+}
+
+class _Ch06DensityObservationPageState
+    extends State<Ch06DensityObservationPage> {
+  static const _title = '第六章 质量与密度 · 测量密度（观测）';
+  DensityData? _data;
+  Object? _error;
+  int _step = 0; // 0..predictions-1 预测；其后每题一个排序步骤；最后结算
+  int? _picked;
+  int _predOk = 0;
+  SortEngine? _engine;
+  bool _sortDone = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.source != null) {
+      _data = parseDensityData(widget.source!);
+    } else {
+      rootBundle
+          .loadString('assets/data/ch06-observation-density.json')
+          .then((s) {
+            if (mounted) setState(() => _data = parseDensityData(s));
+          })
+          .catchError((Object e) {
+            if (mounted) setState(() => _error = e);
+          });
+    }
+  }
+
+  void _startSort(DensitySort s) {
+    final e = SortEngine();
+    e.start(
+      s.toConfig(
+        onAnswer: (a) => widget.onAnswer?.call(a),
+        onResult: (r) {
+          if (r.completed) _sortDone = true;
+        },
+      ),
+    );
+    _engine = e;
+    _sortDone = false;
+  }
+
+  void _next(DensityData d) {
+    setState(() {
+      _step++;
+      _picked = null;
+      _engine = null;
+      _sortDone = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_error != null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text(_title)),
+        body: const Center(child: Text('关卡数据读取失败，请稍后再试。')),
+      );
+    }
+    final d = _data;
+    if (d == null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text(_title)),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+    final np = d.predictions.length;
+    final children = <Widget>[];
+    if (_step < np) {
+      final p = d.predictions[_step];
+      children.addAll([
+        Text('预测 ${_step + 1}/$np：${p.q}'),
+        for (var i = 0; i < p.options.length; i++)
+          OutlinedButton(
+            key: Key('dens-opt-$i'),
+            onPressed: _picked != null
+                ? null
+                : () => setState(() => _picked = i),
+            child: Text(p.options[i]),
+          ),
+        if (_picked != null) ...[
+          Text(
+            p.isCorrect(_picked!)
+                ? '预测正确。'
+                : '与答案不一致，再想想，不扣经验。正确答案：${p.options[p.answer]}。',
+          ),
+          ElevatedButton(
+            key: const Key('dens-pred-next'),
+            onPressed: () {
+              if (p.isCorrect(_picked!)) _predOk++;
+              _next(d);
+            },
+            child: const Text('下一步'),
+          ),
+        ],
+      ]);
+    } else if (_step < np + d.sorts.length) {
+      final s = d.sorts[_step - np];
+      if (_engine == null) _startSort(s);
+      children.addAll([
+        Text(
+          '排序 ${_step - np + 1}/${d.sorts.length}（${'★' * s.stars}）：${s.story}',
+        ),
+        const Text('点选两项互换，或拖动调整顺序，排好后点「检查」。无时间限制。'),
+        SortOrderView(
+          key: ValueKey('dens-sort-${s.id}'),
+          engine: _engine!,
+          onSubmitted: (r) {
+            if (r.completed) setState(() {});
+          },
+        ),
+        if (_sortDone) ...[
+          const SizedBox(height: 8),
+          Text(
+            '对照读数：${densityConclusion(s)}',
+            key: const Key('dens-conclusion'),
+          ),
+          ElevatedButton(
+            key: const Key('dens-sort-next'),
+            onPressed: () => _next(d),
+            child: const Text('继续'),
+          ),
+        ],
+      ]);
+    } else {
+      children.addAll([
+        const Text('观测关完成！'),
+        Text('预测答对 $_predOk/$np 题；排序 ${d.sorts.length} 题全部排对。'),
+        const Text('密度由质量和体积算出，测量步骤的先后会影响结果的准确。'),
+      ]);
+    }
+    return Scaffold(
+      appBar: AppBar(title: const Text(_title)),
+      body: ListView(padding: const EdgeInsets.all(16), children: children),
+    );
+  }
+}

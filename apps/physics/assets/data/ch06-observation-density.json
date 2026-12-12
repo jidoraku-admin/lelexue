@@ -1,0 +1,54 @@
+{
+  "id": "ch06-observation-density",
+  "predictions": [
+    {"q": "要测出一块石头的密度，需要测哪两个量？", "options": ["质量和体积", "只测质量", "只测体积"], "answer": 0},
+    {"q": "量筒读数时，视线应与哪里相平？", "options": ["凹液面的最低处", "量筒口", "量筒外壁刻度的上沿"], "answer": 0},
+    {"q": "50 mL 等于多少 cm³？", "options": ["5 cm³", "50 cm³", "500 cm³"], "answer": 1},
+    {"q": "用量筒测小石块体积，V1 = 20 mL，放入后 V2 = 38 mL，石块体积是？", "options": ["18 cm³", "20 cm³", "38 cm³"], "answer": 0},
+    {"q": "质量 36 g、体积 30 cm³ 的液体，密度是多少？", "options": ["0.83 g/cm³", "1.2 g/cm³", "6 g/cm³"], "answer": 1}
+  ],
+  "sorts": [
+    {
+      "id": "ch06-sort-stone", "stars": 2, "shuffleSeed": 6031, "mode": "linear",
+      "story": "宝石商人递来一块不规则小石块，请排出测它密度的步骤。玻璃量筒要轻拿轻放。",
+      "items": [
+        {"id": "level", "label": "把天平放平并调平", "hint": "测量之前先做什么准备？"},
+        {"id": "mass", "label": "用天平称出石块质量 m", "hint": "石块带水会使质量偏大，须在入水之前称。"},
+        {"id": "v1", "label": "量筒倒入适量水，读出体积 V1", "hint": "水要能淹没石块，又不能太满。"},
+        {"id": "v2", "label": "用细线系住石块放入水中，读出 V2", "hint": "要先有 V1 才能比较水面升高了多少。"},
+        {"id": "calc", "label": "计算 ρ = m /（V2 − V1）", "hint": "数据都读完之后才能算。"}
+      ],
+      "expectedOrder": ["level", "mass", "v1", "v2", "calc"],
+      "groups": [["mass", "v1"]],
+      "reading": {"m": 54, "v1": 20, "v2": 40}
+    },
+    {
+      "id": "ch06-sort-brine", "stars": 3, "shuffleSeed": 6032, "mode": "linear",
+      "story": "再测一杯盐水的密度，请排出步骤。烧杯、量筒轻拿轻放。",
+      "items": [
+        {"id": "level", "label": "把天平放平并调平", "hint": "先做准备。"},
+        {"id": "m1", "label": "称出空烧杯的质量 m1", "hint": "要得到盐水质量，须先知道杯子多重。"},
+        {"id": "m2", "label": "倒入盐水，称出总质量 m2", "hint": "在倒入量筒之前称。"},
+        {"id": "v", "label": "把盐水倒入量筒，读出体积 V", "hint": "质量称完之后才倒入量筒。"},
+        {"id": "calc", "label": "计算 ρ =（m2 − m1）/ V", "hint": "读数都有了才能算。"},
+        {"id": "tidy", "label": "整理器材", "hint": "最后一步。"}
+      ],
+      "expectedOrder": ["level", "m1", "m2", "v", "calc", "tidy"],
+      "groups": [],
+      "reading": {"m1": 30, "m2": 66, "v": 30}
+    },
+    {
+      "id": "ch06-sort-brine-less-error", "stars": 3, "shuffleSeed": 6033, "mode": "linear",
+      "story": "小明想减小盐水倒入量筒时烧杯壁残留带来的误差，请排出误差更小的做法。",
+      "items": [
+        {"id": "m2", "label": "称出烧杯和盐水的总质量 m2", "hint": "先称带盐水的杯子。"},
+        {"id": "v", "label": "把盐水倒入量筒，读出体积 V", "hint": "倒出之后杯里还留有一点盐水。"},
+        {"id": "m1", "label": "称出倒出后剩余烧杯的质量 m1", "hint": "杯壁残留的盐水也要一起称进去。"},
+        {"id": "calc", "label": "计算 ρ =（m2 − m1）/ V", "hint": "最后计算。"}
+      ],
+      "expectedOrder": ["m2", "v", "m1", "calc"],
+      "groups": [],
+      "reading": {"m1": 36, "m2": 72, "v": 30}
+    }
+  ]
+}

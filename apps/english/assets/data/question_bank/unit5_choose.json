@@ -1,0 +1,3960 @@
+{
+ "unit": "u05",
+ "itemType": "choose",
+ "validation": "not_checked: Unit 5 原文核对完成前保持 not_checked",
+ "questions": [
+  {
+   "id": "english.g3.v1.u05.ch001",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想提议买牛奶，应该说："
+   },
+   "options": [
+    {
+     "text": "Do you like milk?"
+    },
+    {
+     "text": "Let's buy some milk."
+    },
+    {
+     "text": "What's this?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "提议买东西用 Let's buy some ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch002",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Let's buy some water.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我喜欢水。"
+    },
+    {
+     "text": "这是水。"
+    },
+    {
+     "text": "我们买些水吧。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Let's buy some ___. 表示我们买一些……吧。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch003",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想提议买茶，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's buy some tea."
+    },
+    {
+     "text": "Let's play a game."
+    },
+    {
+     "text": "Good night!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "买茶：Let's buy some tea."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch004",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想提议买可乐，应该说："
+   },
+   "options": [
+    {
+     "text": "I have a cola."
+    },
+    {
+     "text": "Let's buy some cola."
+    },
+    {
+     "text": "Yes, I do."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "提议用 Let's buy some ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch005",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想提议买果汁，应该说："
+   },
+   "options": [
+    {
+     "text": "Do you like juice?"
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Let's buy some juice."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Let's buy some juice. 表示我们买些果汁吧。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch006",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Let's buy some apples.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我们买些苹果吧。"
+    },
+    {
+     "text": "我们吃苹果吧。"
+    },
+    {
+     "text": "我有苹果。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "buy 的意思是“买”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch007",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想提议买香蕉，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's go home."
+    },
+    {
+     "text": "Let's buy some bananas."
+    },
+    {
+     "text": "What's your name?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "水果多买时用复数 bananas。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch008",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "buy 的意思是："
+   },
+   "options": [
+    {
+     "text": "喜欢"
+    },
+    {
+     "text": "做"
+    },
+    {
+     "text": "买"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "buy 是“买”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch009",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "妈妈想买橙子，她会说："
+   },
+   "options": [
+    {
+     "text": "Let's buy some orange to."
+    },
+    {
+     "text": "Let's buy some oranges."
+    },
+    {
+     "text": "Do you buy oranges?"
+    },
+    {
+     "text": "I like buy oranges."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "提议句型是 Let's buy some ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch010",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小老鼠想买葡萄，下面哪句最合适？"
+   },
+   "options": [
+    {
+     "text": "Let's buys some grapes."
+    },
+    {
+     "text": "Let buy some grapes."
+    },
+    {
+     "text": "Let's buy some grapes."
+    },
+    {
+     "text": "Let's some buy grapes."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "句型顺序：Let's buy some + 东西。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch011",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“some” 的意思是："
+   },
+   "options": [
+    {
+     "text": "也"
+    },
+    {
+     "text": "明天"
+    },
+    {
+     "text": "一些"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "some 表示“一些”，Let's buy some ___. 里要用。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch012",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想提议买柠檬，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's buy some lemons."
+    },
+    {
+     "text": "Let's buy some lemon too."
+    },
+    {
+     "text": "Do you like lemons?"
+    },
+    {
+     "text": "Let's make some lemons."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "提议买柠檬：Let's buy some lemons."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch013",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Let's buy some ___. 空格里应该放哪个词？"
+   },
+   "options": [
+    {
+     "text": "buy"
+    },
+    {
+     "text": "milk"
+    },
+    {
+     "text": "yes"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "空格里放要买的东西，如 milk。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch014",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“Let's buy some drinks.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我们喝饮料吧。"
+    },
+    {
+     "text": "我喜欢饮料。"
+    },
+    {
+     "text": "我们买些饮料吧。"
+    },
+    {
+     "text": "这是饮料。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "drink 是“饮料”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch015",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“Let's buy some fruit.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我们吃水果吧。"
+    },
+    {
+     "text": "你喜欢水果吗？"
+    },
+    {
+     "text": "我没有水果。"
+    },
+    {
+     "text": "我们买些水果吧。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "fruit 是“水果”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch016",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想提议买冰激凌，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's buy some ice cream."
+    },
+    {
+     "text": "Let's buy some ice cream too."
+    },
+    {
+     "text": "Do you like ice cream?"
+    },
+    {
+     "text": "I buy ice cream."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "ice cream 是“冰激凌”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch017",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪句是提议买东西？"
+   },
+   "options": [
+    {
+     "text": "Do you like milk?"
+    },
+    {
+     "text": "Let's buy some milk."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "提议买东西用 Let's buy some ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch018",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "把句子排成正确顺序：buy / Let's / tea / some"
+   },
+   "options": [
+    {
+     "text": "Let's some buy tea."
+    },
+    {
+     "text": "Buy let's some tea."
+    },
+    {
+     "text": "Let's buy some tea."
+    },
+    {
+     "text": "Let's tea buy some."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "正确顺序：Let's buy some tea."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch019",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "小牛想和你一起买糖果，它会说："
+   },
+   "options": [
+    {
+     "text": "Let's buy some candy to."
+    },
+    {
+     "text": "Do you like buy candy?"
+    },
+    {
+     "text": "Let's buys some candy."
+    },
+    {
+     "text": "Let's buy some candy."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "candy 是“糖果”，提议句型不变。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch020",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪句话有错？"
+   },
+   "options": [
+    {
+     "text": "Let's buys some milk."
+    },
+    {
+     "text": "Let's buy some milk."
+    },
+    {
+     "text": "Let's buy some juice."
+    },
+    {
+     "text": "Let's buy some tea."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Let's 后面用动词原形 buy。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch021",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "妈妈说 Let's buy some water. 你同意，应该说："
+   },
+   "options": [
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Goodbye."
+    },
+    {
+     "text": "OK."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "同意别人的提议可以说 OK."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch022",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“OK.” 在这里的意思是："
+   },
+   "options": [
+    {
+     "text": "好的。"
+    },
+    {
+     "text": "不行。"
+    },
+    {
+     "text": "再见。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "OK. 表示同意。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch023",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想说“我们也买些牛奶吧”，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's buy some milk to."
+    },
+    {
+     "text": "Let's buy some milk too."
+    },
+    {
+     "text": "Do you like milk?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "too 放在句末，表示“也”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch024",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "too 的意思是："
+   },
+   "options": [
+    {
+     "text": "买"
+    },
+    {
+     "text": "明天"
+    },
+    {
+     "text": "也；还"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "too 通常放在句末。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch025",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "朋友说 Let's buy some tea. 你想同意，应该说："
+   },
+   "options": [
+    {
+     "text": "OK."
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "What's this?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "同意提议说 OK."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch026",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想说“我们也买些苹果吧”，应该说："
+   },
+   "options": [
+    {
+     "text": "Do you like apples too?"
+    },
+    {
+     "text": "Let's buy some apples too."
+    },
+    {
+     "text": "I have apples."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "too 放在句末。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch027",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Let's buy some juice too.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我喜欢果汁。"
+    },
+    {
+     "text": "我们喝果汁吧。"
+    },
+    {
+     "text": "我们也买些果汁吧。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "too 表示“也”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch028",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "同学说 Let's buy some bananas. 你同意，应该说："
+   },
+   "options": [
+    {
+     "text": "OK."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Good night."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "提议用 OK. 回答，不用 Yes, I do."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch029",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "已经说要买牛奶，还想再加上茶，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's buy some tea to."
+    },
+    {
+     "text": "Let's some tea buy too."
+    },
+    {
+     "text": "Let's buy some tea too."
+    },
+    {
+     "text": "Do you like tea too?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "补充用 too，放在句末。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch030",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "too 应该放在句子的哪里？"
+   },
+   "options": [
+    {
+     "text": "句首"
+    },
+    {
+     "text": "buy 前面"
+    },
+    {
+     "text": "句末"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "too 通常放在句末。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch031",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "妈妈说 Let's buy some grapes. 你同意并想再买橙子，可以说："
+   },
+   "options": [
+    {
+     "text": "OK. Let's buy some oranges too."
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "OK. Do you like oranges?"
+    },
+    {
+     "text": "Let's grapes buy."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "先同意，再补充：Let's buy some ___ too."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch032",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想补充“我们也买些可乐吧”，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's buy cola some too."
+    },
+    {
+     "text": "Let's buy some cola too."
+    },
+    {
+     "text": "Let's buy some cola to."
+    },
+    {
+     "text": "Let's cola buy some too."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "句型：Let's buy some ___ too."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch033",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“OK.” 可以用来回答："
+   },
+   "options": [
+    {
+     "text": "Do you like milk?"
+    },
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "Let's buy some milk."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "OK. 用来同意提议。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch034",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想补充“我们也买些香蕉吧”，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's buy some bananas to."
+    },
+    {
+     "text": "Do you like bananas too?"
+    },
+    {
+     "text": "I buy bananas too."
+    },
+    {
+     "text": "Let's buy some bananas too."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "too 放在句末表示“也”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch035",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪一句表示补充？"
+   },
+   "options": [
+    {
+     "text": "Let's buy some lemons too."
+    },
+    {
+     "text": "Let's buy some lemons."
+    },
+    {
+     "text": "OK."
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "带 too 的是补充。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch036",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“Let's buy some water too.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我也喜欢水。"
+    },
+    {
+     "text": "我们也买些水吧。"
+    },
+    {
+     "text": "我们不买水。"
+    },
+    {
+     "text": "这也是水。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "too 表示“也”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch037",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "同学说 Let's buy some milk. 下面哪个回答最合适？"
+   },
+   "options": [
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "OK. Let's buy some juice too."
+    },
+    {
+     "text": "Do you like milk?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "同意并补充。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch038",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "哪句话中的 too 位置正确？"
+   },
+   "options": [
+    {
+     "text": "Let's too buy some tea."
+    },
+    {
+     "text": "Too let's buy some tea."
+    },
+    {
+     "text": "Let's buy too some tea."
+    },
+    {
+     "text": "Let's buy some tea too."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "too 放在句末。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch039",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "把句子排成正确顺序：too / buy / Let's / some / cola"
+   },
+   "options": [
+    {
+     "text": "Let's buy some cola too."
+    },
+    {
+     "text": "Let's too buy some cola."
+    },
+    {
+     "text": "Let's some buy cola too."
+    },
+    {
+     "text": "Too let's buy some cola."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "句末加 too。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch040",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪句话有错？"
+   },
+   "options": [
+    {
+     "text": "Let's buy some tea too."
+    },
+    {
+     "text": "Let's buy some tea to."
+    },
+    {
+     "text": "OK."
+    },
+    {
+     "text": "Let's buy some milk too."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "“也”要写 too，不是 to。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch041",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想问对方是否喜欢苹果，应该说："
+   },
+   "options": [
+    {
+     "text": "Do you like apples?"
+    },
+    {
+     "text": "Let's buy some apples."
+    },
+    {
+     "text": "Yes, I do."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问喜欢用 Do you like ___?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch042",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Do you like bananas?” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我们买香蕉吧。"
+    },
+    {
+     "text": "你喜欢香蕉吗？"
+    },
+    {
+     "text": "我喜欢香蕉。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Do you like ___? 问对方是否喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch043",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想问对方喜不喜欢橙子，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's buy some oranges."
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Do you like oranges?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "问喜欢：Do you like ___?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch044",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "like 的意思是："
+   },
+   "options": [
+    {
+     "text": "喜欢"
+    },
+    {
+     "text": "买"
+    },
+    {
+     "text": "要"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "like 是“喜欢”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch045",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想问对方是否喜欢葡萄，应该说："
+   },
+   "options": [
+    {
+     "text": "Do you buy grapes?"
+    },
+    {
+     "text": "Do you like grapes?"
+    },
+    {
+     "text": "I like grapes."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "问喜欢用 Do you like。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch046",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想问对方是否喜欢柠檬，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's buy lemons."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Do you like lemons?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Do you like lemons? 问喜欢柠檬吗。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch047",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Do you like milk?” 的意思是："
+   },
+   "options": [
+    {
+     "text": "你喜欢牛奶吗？"
+    },
+    {
+     "text": "我们买牛奶吧。"
+    },
+    {
+     "text": "我有牛奶。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "这是一般疑问句。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch048",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想问对方是否喜欢果汁，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's buy juice."
+    },
+    {
+     "text": "Do you like juice?"
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "问喜欢：Do you like juice?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch049",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小牛想知道你喜不喜欢冰激凌，它会问："
+   },
+   "options": [
+    {
+     "text": "Does you like ice cream?"
+    },
+    {
+     "text": "You like ice cream do?"
+    },
+    {
+     "text": "Do like you ice cream?"
+    },
+    {
+     "text": "Do you like ice cream?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "句型：Do you like ___?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch050",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Do you like ___? 的空格里应该放："
+   },
+   "options": [
+    {
+     "text": "apples"
+    },
+    {
+     "text": "yes"
+    },
+    {
+     "text": "too"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "空格里放喜欢的东西，如 apples。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch051",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想问对方是否喜欢茶，应该说："
+   },
+   "options": [
+    {
+     "text": "Do you likes tea?"
+    },
+    {
+     "text": "Do you like tea?"
+    },
+    {
+     "text": "Are you like tea?"
+    },
+    {
+     "text": "You do like tea?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Do you like 后接东西。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch052",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“Do you like cola?” 是在问："
+   },
+   "options": [
+    {
+     "text": "你要买可乐吗？"
+    },
+    {
+     "text": "这是可乐吗？"
+    },
+    {
+     "text": "你喜欢可乐吗？"
+    },
+    {
+     "text": "你有可乐吗？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "like 表示“喜欢”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch053",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想问对方是否喜欢糖果，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's like candy."
+    },
+    {
+     "text": "Do you buy candy?"
+    },
+    {
+     "text": "Yes, I like candy."
+    },
+    {
+     "text": "Do you like candy?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "问喜欢用 Do you like。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch054",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪句是在问“喜欢”？"
+   },
+   "options": [
+    {
+     "text": "Do you like water?"
+    },
+    {
+     "text": "Let's buy some water."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "OK."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Do you like ___? 是问喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch055",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想问对方是否喜欢水果，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's buy some fruit."
+    },
+    {
+     "text": "Do you like fruit?"
+    },
+    {
+     "text": "I like fruit too."
+    },
+    {
+     "text": "Do you fruit like?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "fruit 是“水果”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch056",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想问对方是否喜欢饮料，应该说："
+   },
+   "options": [
+    {
+     "text": "Let's buy some drinks."
+    },
+    {
+     "text": "Do you drinks like?"
+    },
+    {
+     "text": "Do you like drinks?"
+    },
+    {
+     "text": "Yes, I do."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "drink 是“饮料”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch057",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "把句子排成正确顺序：like / you / Do / grapes"
+   },
+   "options": [
+    {
+     "text": "Do like you grapes?"
+    },
+    {
+     "text": "You do like grapes?"
+    },
+    {
+     "text": "Like you do grapes?"
+    },
+    {
+     "text": "Do you like grapes?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "正确顺序：Do you like ___?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch058",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪句话有错？"
+   },
+   "options": [
+    {
+     "text": "Does you like apples?"
+    },
+    {
+     "text": "Do you like apples?"
+    },
+    {
+     "text": "Do you like milk?"
+    },
+    {
+     "text": "Do you like tea?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "和 you 搭配用 Do。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch059",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "小老鼠想知道小牛喜不喜欢柠檬，它应该问："
+   },
+   "options": [
+    {
+     "text": "Let's buy some lemons."
+    },
+    {
+     "text": "Do you like lemons?"
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "问喜欢要用疑问句。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch060",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "哪个问题可以用 Yes, I do. 回答？"
+   },
+   "options": [
+    {
+     "text": "Let's buy some bananas."
+    },
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "Do you like bananas?"
+    },
+    {
+     "text": "Let's buy some bananas too."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Do you like ___? 才能用 Yes/No 回答。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch061",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "有人问 Do you like apples? 你喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "OK."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "喜欢就说 Yes, I do."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch062",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Yes, I do.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "不，我不喜欢。"
+    },
+    {
+     "text": "好的。"
+    },
+    {
+     "text": "是的，我喜欢。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Yes, I do. 表示肯定。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch063",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "yes 的意思是："
+   },
+   "options": [
+    {
+     "text": "是；对；好的"
+    },
+    {
+     "text": "不；不是"
+    },
+    {
+     "text": "买"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "yes 表示肯定。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch064",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "有人问 Do you like milk? 你喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Let's buy some milk."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "喜欢用 Yes, I do."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch065",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "有人问 Do you like bananas? 你很喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Goodbye."
+    },
+    {
+     "text": "Yes, I do."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "肯定回答：Yes, I do."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch066",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "哪句可以回答 Do you like juice?（喜欢）"
+   },
+   "options": [
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Let's buy some juice."
+    },
+    {
+     "text": "OK, too."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问 Do you like 用 Yes, I do. 答。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch067",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "有人问 Do you like oranges? 你喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "What's this?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "喜欢就说 Yes, I do."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch068",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Yes, I do.” 用来回答哪种问题？"
+   },
+   "options": [
+    {
+     "text": "Let's buy some grapes."
+    },
+    {
+     "text": "What's your name?"
+    },
+    {
+     "text": "Do you like grapes?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "回答 Do you like ___? 的肯定句。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch069",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小牛问：Do you like cola? 你喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Yes, I don't."
+    },
+    {
+     "text": "No, I do."
+    },
+    {
+     "text": "Yes, I like."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "肯定回答：Yes, I do."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch070",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪句是喜欢的回答？"
+   },
+   "options": [
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Let's buy some tea."
+    },
+    {
+     "text": "Do you like tea?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Yes, I do. 表示喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch071",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "有人问 Do you like tea? 你喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "Yes, I does."
+    },
+    {
+     "text": "Yes, you do."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "I do yes."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "肯定回答固定为 Yes, I do."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch072",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "有人问 Do you like lemons? 你喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Let's buy some lemons."
+    },
+    {
+     "text": "OK, lemons."
+    },
+    {
+     "text": "Yes, I do."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "喜欢：Yes, I do."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch073",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "Yes, I do. 中的 do 代替的是："
+   },
+   "options": [
+    {
+     "text": "buy"
+    },
+    {
+     "text": "like"
+    },
+    {
+     "text": "too"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "I do = I like。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch074",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小老鼠问：Do you like ice cream? 你喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "Yes, I don't."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "No, I do."
+    },
+    {
+     "text": "I like yes."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "肯定回答：Yes, I do."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch075",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "有人问 Do you like candy? 你喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Let's buy some candy."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "OK, too."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "喜欢：Yes, I do."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch076",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“Yes, I do.” 表示："
+   },
+   "options": [
+    {
+     "text": "我不喜欢"
+    },
+    {
+     "text": "我喜欢"
+    },
+    {
+     "text": "我们买"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "do 代替 like。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch077",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "哪个回答和 Do you like water? 搭配并表示喜欢？"
+   },
+   "options": [
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Yes, I don't."
+    },
+    {
+     "text": "Let's buy some water."
+    },
+    {
+     "text": "No, I do."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Yes, I do. 是肯定回答。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch078",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪句话有错？"
+   },
+   "options": [
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Yes, I don't."
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "OK."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Yes 后面要接 do，don't 是不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch079",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "小牛问你喜不喜欢苹果，你很喜欢，应该这样说："
+   },
+   "options": [
+    {
+     "text": "Yes, I don't."
+    },
+    {
+     "text": "No, I do."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Yes, you do."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "喜欢：Yes, I do."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch080",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪组问答是对的？"
+   },
+   "options": [
+    {
+     "text": "Do you like milk? — Let's buy some."
+    },
+    {
+     "text": "Let's buy some milk. — Yes, I do."
+    },
+    {
+     "text": "Do you like milk? — Yes, I don't."
+    },
+    {
+     "text": "Do you like milk? — Yes, I do."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "Do you like 问句可以用 Yes, I do. 回答。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch081",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "有人问 Do you like lemons? 你不喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "OK."
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "不喜欢就说 No, I don't."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch082",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“No, I don't.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "不，我不喜欢。"
+    },
+    {
+     "text": "是的，我喜欢。"
+    },
+    {
+     "text": "好的。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "No, I don't. 表示否定。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch083",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "no 的意思是："
+   },
+   "options": [
+    {
+     "text": "是；对"
+    },
+    {
+     "text": "不；不是；没有"
+    },
+    {
+     "text": "买"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "no 表示否定。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch084",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "有人问 Do you like milk? 你不喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Let's buy some milk."
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "不喜欢用 No, I don't."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch085",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "有人问 Do you like tea? 你不喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Goodbye."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "否定回答：No, I don't."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch086",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "哪句可以回答 Do you like cola?（不喜欢）"
+   },
+   "options": [
+    {
+     "text": "Let's buy some cola."
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "OK, too."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "否定回答 No, I don't."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch087",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "有人问 Do you like grapes? 你不喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "不喜欢就说 No, I don't."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch088",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“No, I don't.” 用来回答哪种问题？"
+   },
+   "options": [
+    {
+     "text": "Do you like bananas?"
+    },
+    {
+     "text": "Let's buy some bananas."
+    },
+    {
+     "text": "What's your name?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答 Do you like ___? 的否定句。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch089",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小牛问：Do you like candy? 你不喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "No, I do."
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Yes, I don't."
+    },
+    {
+     "text": "No, I doesn't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "否定回答：No, I don't."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch090",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪句是不喜欢的回答？"
+   },
+   "options": [
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Let's buy some tea."
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Do you like tea?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "No, I don't. 表示不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch091",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "有人问 Do you like apples? 你不喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "No, I do."
+    },
+    {
+     "text": "No, you don't."
+    },
+    {
+     "text": "I don't no."
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "否定回答固定为 No, I don't."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch092",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "don't 是下面哪个词组的缩写？"
+   },
+   "options": [
+    {
+     "text": "does not"
+    },
+    {
+     "text": "do not"
+    },
+    {
+     "text": "did not"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "don't = do not。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch093",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小老鼠问：Do you like ice cream? 你不喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "Yes, I don't."
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "No, I do."
+    },
+    {
+     "text": "Don't, I no."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "否定：No, I don't."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch094",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "有人问 Do you like juice? 你不喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Let's buy some juice."
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "OK, too."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "不喜欢：No, I don't."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch095",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“No, I don't.” 表示："
+   },
+   "options": [
+    {
+     "text": "我喜欢"
+    },
+    {
+     "text": "我不喜欢"
+    },
+    {
+     "text": "我们买"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "don't like = 不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch096",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "有人问 Do you like oranges? 你不喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "No, I do."
+    },
+    {
+     "text": "Yes, I don't."
+    },
+    {
+     "text": "I no don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "否定：No, I don't."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch097",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "哪个回答和 Do you like water? 搭配并表示不喜欢？"
+   },
+   "options": [
+    {
+     "text": "No, I do."
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Yes, I don't."
+    },
+    {
+     "text": "Let's buy some water."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "No, I don't. 是否定回答。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch098",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪句话有错？"
+   },
+   "options": [
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "No, I do."
+    },
+    {
+     "text": "OK."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "No 后面要接 don't。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch099",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "小牛问你喜不喜欢柠檬，你不喜欢，应该这样说："
+   },
+   "options": [
+    {
+     "text": "No, I do."
+    },
+    {
+     "text": "Yes, I don't."
+    },
+    {
+     "text": "No, you don't."
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "不喜欢：No, I don't."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u05.ch100",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪组问答是对的？"
+   },
+   "options": [
+    {
+     "text": "Do you like lemons? — No, I don't."
+    },
+    {
+     "text": "Do you like lemons? — Let's buy some."
+    },
+    {
+     "text": "Let's buy some lemons. — No, I don't."
+    },
+    {
+     "text": "Do you like lemons? — No, I do."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Do you like 问句可以用 No, I don't. 回答。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit5.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  }
+ ]
+}

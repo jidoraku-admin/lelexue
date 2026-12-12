@@ -171,11 +171,55 @@ void main() {
     expect(tip!.contains('三分之一'), isTrue);
   });
 
+  test('清单 #2：第一单元配对题每轮仪器与用途均不重复，且不为空', () {
+    for (final q in matchItems()) {
+      final pairs = (q['answer'] as Map)['pairs'] as List;
+      expect(pairs, isNotEmpty, reason: q['id'] as String);
+      final lefts = [for (final p in pairs) p[0]];
+      final rights = [for (final p in pairs) p[1]];
+      expect(lefts.toSet().length, lefts.length, reason: q['id'] as String);
+      expect(rights.toSet().length, rights.length, reason: q['id'] as String);
+    }
+  });
+
   test('清单 #6：level 与 difficulty 一致，且在 1–3 范围内', () {
     for (final q in all) {
       final l = q['level'] as int;
       expect(l >= 1 && l <= 3, isTrue, reason: q['id'] as String);
       expect(q['difficulty'], l, reason: q['id'] as String);
+    }
+  });
+
+  test('清单 #2：第一单元题干、选项、配对文字与配对解析均非空白', () {
+    for (final q in all) {
+      final id = q['id'] as String;
+      expect(((q['stem'] as Map)['text'] as String).trim(), isNotEmpty,
+          reason: id);
+      for (final o in (q['options'] as List?) ?? const []) {
+        expect((o['text'] as String).trim(), isNotEmpty, reason: id);
+      }
+    }
+    for (final q in matchItems()) {
+      final id = q['id'] as String;
+      for (final p in (q['answer'] as Map)['pairs'] as List) {
+        expect((p[0] as String).trim(), isNotEmpty, reason: id);
+        expect((p[1] as String).trim(), isNotEmpty, reason: id);
+      }
+      final e = (q['explanation'] as Map?)?['text'] as String?;
+      expect(e != null && e.trim().isNotEmpty, isTrue, reason: id);
+    }
+  });
+
+  test('清单 #2：第一单元选择题均为 3 个选项，下落题 2 个选项，配对每轮 3 对', () {
+    for (final q in choiceItems()) {
+      expect((q['options'] as List).length, 3, reason: q['id'] as String);
+    }
+    for (final q in dropItems()) {
+      expect((q['options'] as List).length, 2, reason: q['id'] as String);
+    }
+    for (final q in matchItems()) {
+      expect(((q['answer'] as Map)['pairs'] as List).length, 3,
+          reason: q['id'] as String);
     }
   });
 

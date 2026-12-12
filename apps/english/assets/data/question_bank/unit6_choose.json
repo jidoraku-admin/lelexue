@@ -1,0 +1,4001 @@
+{
+ "unit": "u06",
+ "itemType": "choose",
+ "validation": "not_checked: Unit 6 原文核对完成前保持 not_checked",
+ "questions": [
+  {
+   "id": "english.g3.v1.u06.ch001",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想请妈妈吃蛋糕，应该说："
+   },
+   "options": [
+    {
+     "text": "Do you like cake?"
+    },
+    {
+     "text": "Have some cake."
+    },
+    {
+     "text": "Good night!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "劝人吃东西用 Have some ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch002",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想请妈妈吃面包，应该说："
+   },
+   "options": [
+    {
+     "text": "Do you like bread?"
+    },
+    {
+     "text": "Good night!"
+    },
+    {
+     "text": "Have some bread."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "劝人吃东西用 Have some ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch003",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想请妈妈吃米饭，应该说："
+   },
+   "options": [
+    {
+     "text": "Have some rice."
+    },
+    {
+     "text": "Do you like rice?"
+    },
+    {
+     "text": "Good night!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "劝人吃东西用 Have some ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch004",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想请妈妈吃面条，应该说："
+   },
+   "options": [
+    {
+     "text": "Do you like noodles?"
+    },
+    {
+     "text": "Have some noodles."
+    },
+    {
+     "text": "Good night!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "劝人吃东西用 Have some ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch005",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想请妈妈吃汤，应该说："
+   },
+   "options": [
+    {
+     "text": "Do you like soup?"
+    },
+    {
+     "text": "Good night!"
+    },
+    {
+     "text": "Have some soup."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "劝人吃东西用 Have some ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch006",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Have some eggs.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "请吃一些鸡蛋吧。"
+    },
+    {
+     "text": "我喜欢鸡蛋。"
+    },
+    {
+     "text": "我不吃鸡蛋。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Have some ___. 表示请吃一些……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch007",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Have some chicken.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我喜欢鸡肉。"
+    },
+    {
+     "text": "请吃一些鸡肉吧。"
+    },
+    {
+     "text": "我不吃鸡肉。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Have some ___. 表示请吃一些……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch008",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“Have some fish.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我喜欢鱼肉。"
+    },
+    {
+     "text": "我不吃鱼肉。"
+    },
+    {
+     "text": "请吃一些鱼肉吧。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Have some ___. 表示请吃一些……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch009",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "妈妈说 Have some soup. 你接受并道谢，应该说："
+   },
+   "options": [
+    {
+     "text": "Thank you."
+    },
+    {
+     "text": "Goodbye."
+    },
+    {
+     "text": "What's this?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "收到好意要说 Thank you."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch010",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "别人给你吃的，你想表示感谢，应该说："
+   },
+   "options": [
+    {
+     "text": "Good morning."
+    },
+    {
+     "text": "Thank you."
+    },
+    {
+     "text": "I can't find it."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Thank you. 表示谢谢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch011",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想请客人吃面包，应该说："
+   },
+   "options": [
+    {
+     "text": "I like bread."
+    },
+    {
+     "text": "Have some bread."
+    },
+    {
+     "text": "What about bread?"
+    },
+    {
+     "text": "I need bread."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "劝人吃东西用 Have some ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch012",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“Thank you.” 用在什么时候？"
+   },
+   "options": [
+    {
+     "text": "别人招待你、你表示感谢时"
+    },
+    {
+     "text": "自己说喜欢时"
+    },
+    {
+     "text": "问别人想吃什么时"
+    },
+    {
+     "text": "说再见时"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Thank you. 是道谢的话。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch013",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "妈妈说：Have some rice. 你应该回答："
+   },
+   "options": [
+    {
+     "text": "Have some rice."
+    },
+    {
+     "text": "I want dinner."
+    },
+    {
+     "text": "Goodbye."
+    },
+    {
+     "text": "Thank you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "别人劝你吃东西，先说 Thank you."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch014",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪句是劝人吃鱼肉？"
+   },
+   "options": [
+    {
+     "text": "I like fish."
+    },
+    {
+     "text": "I want fish."
+    },
+    {
+     "text": "Have some fish."
+    },
+    {
+     "text": "You need fish."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Have some ___. 是劝人吃东西。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch015",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "在 Have some ___. 中，空格里应该放："
+   },
+   "options": [
+    {
+     "text": "Thank you"
+    },
+    {
+     "text": "食物名称，如 cake"
+    },
+    {
+     "text": "dinner time"
+    },
+    {
+     "text": "Goodbye"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Have some 后面接食物。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch016",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "爸爸递给你一碗汤，你应该说："
+   },
+   "options": [
+    {
+     "text": "Thank you."
+    },
+    {
+     "text": "Have some soup."
+    },
+    {
+     "text": "Let's go."
+    },
+    {
+     "text": "What about soup?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "收到食物时表示感谢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch017",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪组对话是对的？"
+   },
+   "options": [
+    {
+     "text": "Have some cake. — Have some cake."
+    },
+    {
+     "text": "Thank you. — Have some cake, please go."
+    },
+    {
+     "text": "Thank you. — Thank you cake."
+    },
+    {
+     "text": "Have some cake. — Thank you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "劝吃用 Have some，答话用 Thank you."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch018",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "小老鼠想请小牛吃鸡肉，应该说："
+   },
+   "options": [
+    {
+     "text": "I like chicken."
+    },
+    {
+     "text": "Thank you chicken."
+    },
+    {
+     "text": "Have some chicken."
+    },
+    {
+     "text": "What do you want chicken?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "劝人吃东西用 Have some ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch019",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "哪一句使用正确？"
+   },
+   "options": [
+    {
+     "text": "Has some noodles."
+    },
+    {
+     "text": "Have some noodles."
+    },
+    {
+     "text": "Have some noodles you."
+    },
+    {
+     "text": "Having some noodles."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Have some ___. 是固定说法。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch020",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "小牛把土豆递给你。哪一组表达最合适？"
+   },
+   "options": [
+    {
+     "text": "Have some potatoes. — Thank you."
+    },
+    {
+     "text": "Thank you. — Have some potatoes."
+    },
+    {
+     "text": "I like. — Have some thank you."
+    },
+    {
+     "text": "Have some. — Potatoes you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "递食物的人先说 Have some，接受的人说 Thank you."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch021",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想告诉妈妈你喜欢蛋糕，应该说："
+   },
+   "options": [
+    {
+     "text": "I like cake."
+    },
+    {
+     "text": "I need cake."
+    },
+    {
+     "text": "Goodbye."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "表达喜欢用 I like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch022",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想告诉妈妈你喜欢面包，应该说："
+   },
+   "options": [
+    {
+     "text": "I need bread."
+    },
+    {
+     "text": "I like bread."
+    },
+    {
+     "text": "Goodbye."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "表达喜欢用 I like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch023",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想告诉妈妈你喜欢米饭，应该说："
+   },
+   "options": [
+    {
+     "text": "I need rice."
+    },
+    {
+     "text": "Goodbye."
+    },
+    {
+     "text": "I like rice."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "表达喜欢用 I like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch024",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想告诉妈妈你喜欢面条，应该说："
+   },
+   "options": [
+    {
+     "text": "I like noodles."
+    },
+    {
+     "text": "I need noodles."
+    },
+    {
+     "text": "Goodbye."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "表达喜欢用 I like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch025",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想告诉妈妈你喜欢汤，应该说："
+   },
+   "options": [
+    {
+     "text": "I need soup."
+    },
+    {
+     "text": "I like soup."
+    },
+    {
+     "text": "Goodbye."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "表达喜欢用 I like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch026",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想告诉妈妈你喜欢鸡蛋，应该说："
+   },
+   "options": [
+    {
+     "text": "I need eggs."
+    },
+    {
+     "text": "Goodbye."
+    },
+    {
+     "text": "I like eggs."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "表达喜欢用 I like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch027",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“I like chicken.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我喜欢鸡肉。"
+    },
+    {
+     "text": "我需要鸡肉。"
+    },
+    {
+     "text": "请吃鸡肉。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I like ___. 表示我喜欢……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch028",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“I like fish.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我需要鱼肉。"
+    },
+    {
+     "text": "我喜欢鱼肉。"
+    },
+    {
+     "text": "请吃鱼肉。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "I like ___. 表示我喜欢……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch029",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“I like tomatoes.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我需要西红柿。"
+    },
+    {
+     "text": "请吃西红柿。"
+    },
+    {
+     "text": "我喜欢西红柿。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "I like ___. 表示我喜欢……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch030",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想说“我喜欢汤”，应该说："
+   },
+   "options": [
+    {
+     "text": "I like soup."
+    },
+    {
+     "text": "Thank you soup."
+    },
+    {
+     "text": "What's soup?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I like ___. 表示我喜欢……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch031",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想说“我喜欢土豆”，应该说："
+   },
+   "options": [
+    {
+     "text": "Have some, please."
+    },
+    {
+     "text": "I like potatoes."
+    },
+    {
+     "text": "Thank you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "I like ___. 表示我喜欢……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch032",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小牛喜欢鱼肉，它会说："
+   },
+   "options": [
+    {
+     "text": "I like fish."
+    },
+    {
+     "text": "I want dinner."
+    },
+    {
+     "text": "You need fish."
+    },
+    {
+     "text": "What about fish?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I like ___. 说自己喜欢什么。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch033",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“I like cake.” 下面哪种理解对？"
+   },
+   "options": [
+    {
+     "text": "说话的人需要蛋糕"
+    },
+    {
+     "text": "说话的人在问晚饭"
+    },
+    {
+     "text": "说话的人在道谢"
+    },
+    {
+     "text": "说话的人喜欢蛋糕"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "like 是“喜欢”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch034",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想说你喜欢面包和鸡蛋，应该说："
+   },
+   "options": [
+    {
+     "text": "I need bread and eggs."
+    },
+    {
+     "text": "Have bread and eggs."
+    },
+    {
+     "text": "I like bread and eggs."
+    },
+    {
+     "text": "What about eggs?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "I like ___ and ___. 可以说喜欢两样。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch035",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "I like ___. 中 like 的意思是："
+   },
+   "options": [
+    {
+     "text": "需要"
+    },
+    {
+     "text": "喜欢"
+    },
+    {
+     "text": "晚饭"
+    },
+    {
+     "text": "但是"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "like 表示喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch036",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "哪句是说“我喜欢西红柿”？"
+   },
+   "options": [
+    {
+     "text": "I like tomatoes."
+    },
+    {
+     "text": "I want tomatoes dinner."
+    },
+    {
+     "text": "Have some tomatoes."
+    },
+    {
+     "text": "Thank you, tomatoes."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I like ___. 表示我喜欢……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch037",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "别人问你喜欢什么，你喜欢米饭，应该答："
+   },
+   "options": [
+    {
+     "text": "Have some rice."
+    },
+    {
+     "text": "You need rice."
+    },
+    {
+     "text": "Thank you."
+    },
+    {
+     "text": "I like rice."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "回答喜欢什么用 I like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch038",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪句话是对的？"
+   },
+   "options": [
+    {
+     "text": "I likes noodles."
+    },
+    {
+     "text": "Me like noodles."
+    },
+    {
+     "text": "I like noodles."
+    },
+    {
+     "text": "I liking noodles."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "主语是 I 时用 like。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch039",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "小老鼠喜欢鸡肉和鱼肉，它可以说："
+   },
+   "options": [
+    {
+     "text": "I like chicken fish and."
+    },
+    {
+     "text": "I like chicken and fish."
+    },
+    {
+     "text": "Like I chicken and fish."
+    },
+    {
+     "text": "I chicken like and fish."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "I like ___ and ___. 语序要正确。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch040",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "哪一组中，喜欢的句子配对正确？"
+   },
+   "options": [
+    {
+     "text": "我喜欢汤。— I like soup."
+    },
+    {
+     "text": "我喜欢汤。— Have some soup."
+    },
+    {
+     "text": "我喜欢汤。— I need soup."
+    },
+    {
+     "text": "我喜欢汤。— Thank you soup."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I like ___. 对应“我喜欢……”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch041",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "I like ___. 里空格最适合放："
+   },
+   "options": [
+    {
+     "text": "thank you"
+    },
+    {
+     "text": "dinner is"
+    },
+    {
+     "text": "but"
+    },
+    {
+     "text": "cake"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "like 后面可以接喜欢的东西。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch042",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "晚饭你想吃蛋糕，应该说："
+   },
+   "options": [
+    {
+     "text": "I want cake."
+    },
+    {
+     "text": "I like cake dinner."
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答想吃什么用 I want ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch043",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "晚饭你想吃面包，应该说："
+   },
+   "options": [
+    {
+     "text": "I like bread dinner."
+    },
+    {
+     "text": "I want bread."
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "回答想吃什么用 I want ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch044",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "晚饭你想吃米饭，应该说："
+   },
+   "options": [
+    {
+     "text": "I like rice dinner."
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "I want rice."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "回答想吃什么用 I want ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch045",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "晚饭你想吃面条，应该说："
+   },
+   "options": [
+    {
+     "text": "I want noodles."
+    },
+    {
+     "text": "I like noodles dinner."
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答想吃什么用 I want ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch046",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“I want chicken.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我不喜欢鸡肉。"
+    },
+    {
+     "text": "我想要鸡肉。"
+    },
+    {
+     "text": "请吃鸡肉。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "I want ___. 表示我想要……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch047",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“I want fish.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我不喜欢鱼肉。"
+    },
+    {
+     "text": "请吃鱼肉。"
+    },
+    {
+     "text": "我想要鱼肉。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "I want ___. 表示我想要……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch048",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“I want tomatoes.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我想要西红柿。"
+    },
+    {
+     "text": "我不喜欢西红柿。"
+    },
+    {
+     "text": "请吃西红柿。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I want ___. 表示我想要……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch049",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想问爸爸晚饭想吃什么，应该说："
+   },
+   "options": [
+    {
+     "text": "What's your name?"
+    },
+    {
+     "text": "What do you want for dinner?"
+    },
+    {
+     "text": "Have some dinner."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "问想吃什么用 What do you want for dinner?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch050",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“What do you want for dinner?” 的意思是："
+   },
+   "options": [
+    {
+     "text": "你喜欢晚饭吗？"
+    },
+    {
+     "text": "你叫什么名字？"
+    },
+    {
+     "text": "你晚饭想吃什么？"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "for dinner 是“作为晚饭”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch051",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "晚饭你想吃面条，应该回答："
+   },
+   "options": [
+    {
+     "text": "I want noodles."
+    },
+    {
+     "text": "I'm hungry."
+    },
+    {
+     "text": "Thank you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I want ___. 说想要的东西。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch052",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "dinner 的意思是："
+   },
+   "options": [
+    {
+     "text": "早饭"
+    },
+    {
+     "text": "晚饭，正餐"
+    },
+    {
+     "text": "鱼肉"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "dinner 是主餐、正餐。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch053",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "妈妈问：What do you want for dinner? 你想吃米饭，应该答："
+   },
+   "options": [
+    {
+     "text": "I need rice."
+    },
+    {
+     "text": "Have some rice."
+    },
+    {
+     "text": "What about rice?"
+    },
+    {
+     "text": "I want rice."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "回答想吃什么用 I want ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch054",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“I want fish.” 是在回答哪个问题？"
+   },
+   "options": [
+    {
+     "text": "Do you like fish?"
+    },
+    {
+     "text": "What's your name?"
+    },
+    {
+     "text": "What do you want for dinner?"
+    },
+    {
+     "text": "How are you?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "I want ___. 回答 What do you want ...?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch055",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想问弟弟晚饭想吃什么，应该说："
+   },
+   "options": [
+    {
+     "text": "What about dinner?"
+    },
+    {
+     "text": "What do you want for dinner?"
+    },
+    {
+     "text": "I want dinner."
+    },
+    {
+     "text": "Have some dinner."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "问想吃什么用 What do you want for dinner?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch056",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小牛晚饭想吃土豆，它会说："
+   },
+   "options": [
+    {
+     "text": "I want potatoes."
+    },
+    {
+     "text": "I like dinner."
+    },
+    {
+     "text": "What do you want?"
+    },
+    {
+     "text": "Thank you, but no."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I want ___. 表示想要……"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch057",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "在 What do you want for dinner? 中，for dinner 指："
+   },
+   "options": [
+    {
+     "text": "在晚上睡觉"
+    },
+    {
+     "text": "给妈妈"
+    },
+    {
+     "text": "很饿"
+    },
+    {
+     "text": "作为晚饭"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "for dinner 表示晚饭吃什么。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch058",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪组问答是对的？"
+   },
+   "options": [
+    {
+     "text": "What do you want for dinner? — Thank you soup."
+    },
+    {
+     "text": "I want soup. — What do you want for dinner? Yes."
+    },
+    {
+     "text": "What do you want for dinner? — I want soup."
+    },
+    {
+     "text": "What do you want for dinner? — Have some, no."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "问句问想吃什么，回答用 I want ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch059",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "小老鼠想吃鸡蛋和西红柿，应该说："
+   },
+   "options": [
+    {
+     "text": "I want and eggs tomatoes."
+    },
+    {
+     "text": "I want eggs and tomatoes."
+    },
+    {
+     "text": "Want I eggs and tomatoes."
+    },
+    {
+     "text": "I eggs want and tomatoes."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "I want ___ and ___. 语序要正确。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch060",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪句话是对的？"
+   },
+   "options": [
+    {
+     "text": "What do you want for dinner?"
+    },
+    {
+     "text": "What you do want for dinner?"
+    },
+    {
+     "text": "What do want you for dinner?"
+    },
+    {
+     "text": "Do what you want for dinner?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问句语序是 What do you want ...?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch061",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "妈妈问晚饭想吃什么，哪个回答最合适？"
+   },
+   "options": [
+    {
+     "text": "Have some chicken and rice."
+    },
+    {
+     "text": "I'm chicken and rice."
+    },
+    {
+     "text": "What about chicken and rice dinner?"
+    },
+    {
+     "text": "I want chicken and rice."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "想要的东西用 I want ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch062",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“You need vegetables.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "你喜欢蔬菜。"
+    },
+    {
+     "text": "你想吃蔬菜。"
+    },
+    {
+     "text": "你需要蔬菜。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "need 是“需要”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch063",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "提醒小牛要吃蔬菜，应该说："
+   },
+   "options": [
+    {
+     "text": "You need vegetables."
+    },
+    {
+     "text": "I like vegetables."
+    },
+    {
+     "text": "Thank you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "提醒别人用 You need ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch064",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“What about fish?” 的意思是："
+   },
+   "options": [
+    {
+     "text": "鱼肉在哪里？"
+    },
+    {
+     "text": "鱼肉怎么样？"
+    },
+    {
+     "text": "我喜欢鱼肉。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "What about ___? 用来提出建议。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch065",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "建议吃西红柿炒鸡蛋，应该说："
+   },
+   "options": [
+    {
+     "text": "I like tomatoes."
+    },
+    {
+     "text": "Thank you."
+    },
+    {
+     "text": "What about tomatoes with eggs?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "What about ___? 是提建议。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch066",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "vegetable 的意思是："
+   },
+   "options": [
+    {
+     "text": "蔬菜"
+    },
+    {
+     "text": "米饭"
+    },
+    {
+     "text": "晚饭"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "vegetable 是蔬菜。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch067",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "need 的意思是："
+   },
+   "options": [
+    {
+     "text": "喜欢"
+    },
+    {
+     "text": "需要"
+    },
+    {
+     "text": "但是"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "need 是需要。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch068",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "hungry 的意思是："
+   },
+   "options": [
+    {
+     "text": "高兴的"
+    },
+    {
+     "text": "喜欢的"
+    },
+    {
+     "text": "饥饿的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "hungry 表示肚子饿。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch069",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "想建议吃汤，应该说："
+   },
+   "options": [
+    {
+     "text": "What about soup?"
+    },
+    {
+     "text": "I want soup dinner."
+    },
+    {
+     "text": "Have soup you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "What about ___? 用来提建议。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch070",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "妈妈提醒你要吃土豆，应该说："
+   },
+   "options": [
+    {
+     "text": "You like potatoes."
+    },
+    {
+     "text": "What do you want?"
+    },
+    {
+     "text": "You need potatoes."
+    },
+    {
+     "text": "Thank you potatoes."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "提醒别人用 You need ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch071",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "不知道吃什么，想建议吃面条，应该说："
+   },
+   "options": [
+    {
+     "text": "I need noodles."
+    },
+    {
+     "text": "What about noodles?"
+    },
+    {
+     "text": "Have noodles."
+    },
+    {
+     "text": "I like."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "What about ___? 用来提出建议。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch072",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“What about rice?” 是在："
+   },
+   "options": [
+    {
+     "text": "提建议"
+    },
+    {
+     "text": "道谢"
+    },
+    {
+     "text": "说再见"
+    },
+    {
+     "text": "说不喜欢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "What about ___? 是建议。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch073",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“You need eggs.” 是在："
+   },
+   "options": [
+    {
+     "text": "说自己喜欢鸡蛋"
+    },
+    {
+     "text": "问对方想吃什么"
+    },
+    {
+     "text": "向对方道谢"
+    },
+    {
+     "text": "提醒对方需要鸡蛋"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "You need ___. 是提醒。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch074",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小牛很饿，小老鼠提醒它要吃蔬菜，应该说："
+   },
+   "options": [
+    {
+     "text": "I need vegetables."
+    },
+    {
+     "text": "What about hungry?"
+    },
+    {
+     "text": "You need vegetables."
+    },
+    {
+     "text": "Have vegetables."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "提醒别人用 You need ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch075",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "晚饭想吃什么，爸爸建议吃鸡肉，他会说："
+   },
+   "options": [
+    {
+     "text": "You like chicken."
+    },
+    {
+     "text": "What about chicken?"
+    },
+    {
+     "text": "Thank you chicken."
+    },
+    {
+     "text": "I want chicken for you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "What about ___? 提出建议。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch076",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪句是提建议？"
+   },
+   "options": [
+    {
+     "text": "What about fish?"
+    },
+    {
+     "text": "I like fish."
+    },
+    {
+     "text": "You need fish."
+    },
+    {
+     "text": "Thank you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "What about ___? 是提建议。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch077",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“I'm hungry.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我喜欢。"
+    },
+    {
+     "text": "我需要。"
+    },
+    {
+     "text": "我饿了。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "hungry 是饿。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch078",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪组配对是对的？"
+   },
+   "options": [
+    {
+     "text": "What about noodles? — Have some thanks."
+    },
+    {
+     "text": "You need noodles. — What about?"
+    },
+    {
+     "text": "What about noodles? — Good idea."
+    },
+    {
+     "text": "Noodles about what? — Thank you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "建议后可以回应 Good idea."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch079",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "小牛饿了，小老鼠想提醒并建议，哪组最合适？"
+   },
+   "options": [
+    {
+     "text": "You like vegetables. Need tomatoes?"
+    },
+    {
+     "text": "You need vegetables. What about tomatoes?"
+    },
+    {
+     "text": "What about you need? Vegetables."
+    },
+    {
+     "text": "Need you vegetables. Tomatoes about?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "You need ___. 提醒，What about ___? 建议。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch080",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪句话是对的？"
+   },
+   "options": [
+    {
+     "text": "What about tomatoes with eggs?"
+    },
+    {
+     "text": "What tomatoes about with eggs?"
+    },
+    {
+     "text": "About what tomatoes with eggs?"
+    },
+    {
+     "text": "What eggs about tomatoes with?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "What about ___? 语序固定。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch081",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "哪句话用来提醒别人？"
+   },
+   "options": [
+    {
+     "text": "What about rice?"
+    },
+    {
+     "text": "I like rice."
+    },
+    {
+     "text": "Have some rice?"
+    },
+    {
+     "text": "You need rice."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "You need ___. 是提醒需要什么。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch082",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "别人请你吃鱼肉，你不喜欢，礼貌地说："
+   },
+   "options": [
+    {
+     "text": "I like fish."
+    },
+    {
+     "text": "Thank you. But I don't like fish."
+    },
+    {
+     "text": "Goodbye."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "先道谢，再说 But I don't like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch083",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "别人请你吃西红柿，你不喜欢，礼貌地说："
+   },
+   "options": [
+    {
+     "text": "I like tomatoes."
+    },
+    {
+     "text": "Goodbye."
+    },
+    {
+     "text": "Thank you. But I don't like tomatoes."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "先道谢，再说 But I don't like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch084",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "别人请你吃土豆，你不喜欢，礼貌地说："
+   },
+   "options": [
+    {
+     "text": "Thank you. But I don't like potatoes."
+    },
+    {
+     "text": "I like potatoes."
+    },
+    {
+     "text": "Goodbye."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "先道谢，再说 But I don't like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch085",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "别人请你吃蛋糕，你不喜欢，礼貌地说："
+   },
+   "options": [
+    {
+     "text": "I like cake."
+    },
+    {
+     "text": "Thank you. But I don't like cake."
+    },
+    {
+     "text": "Goodbye."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "先道谢，再说 But I don't like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch086",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“But I don't like fish.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "但是我喜欢鱼肉。"
+    },
+    {
+     "text": "但是我需要鱼肉。"
+    },
+    {
+     "text": "但是我不喜欢鱼肉。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "don't like 表示不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch087",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "but 的意思是："
+   },
+   "options": [
+    {
+     "text": "但是"
+    },
+    {
+     "text": "晚饭"
+    },
+    {
+     "text": "需要"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "but 表示转折。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch088",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "礼貌拒绝别人时，先说："
+   },
+   "options": [
+    {
+     "text": "Go away."
+    },
+    {
+     "text": "Thank you."
+    },
+    {
+     "text": "I want it."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "先道谢更礼貌。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch089",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "“I don't like soup.” 的意思是："
+   },
+   "options": [
+    {
+     "text": "我喜欢汤。"
+    },
+    {
+     "text": "我想要汤。"
+    },
+    {
+     "text": "我不喜欢汤。"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "don't like 是不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch090",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "妈妈说 Have some fish. 你不喜欢鱼，应该说："
+   },
+   "options": [
+    {
+     "text": "Thank you. I like fish."
+    },
+    {
+     "text": "I want fish."
+    },
+    {
+     "text": "Thank you. But I don't like fish."
+    },
+    {
+     "text": "You need fish."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "先道谢，再礼貌地说不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch091",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "小牛不喜欢鱼肉，它会说："
+   },
+   "options": [
+    {
+     "text": "I like fish."
+    },
+    {
+     "text": "Thank you. But I don't like fish."
+    },
+    {
+     "text": "What about fish?"
+    },
+    {
+     "text": "Have some fish."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "礼貌地表示不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch092",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪句话比较有礼貌？"
+   },
+   "options": [
+    {
+     "text": "Thank you. But I don't like rice."
+    },
+    {
+     "text": "I don't like rice. Go away."
+    },
+    {
+     "text": "No rice!"
+    },
+    {
+     "text": "Rice is bad."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "拒绝时先说 Thank you."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch093",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "“I don't like ___.” 表示："
+   },
+   "options": [
+    {
+     "text": "喜欢"
+    },
+    {
+     "text": "需要"
+    },
+    {
+     "text": "想要"
+    },
+    {
+     "text": "不喜欢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "don't like 是不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch094",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "爸爸给你西红柿，你不喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "Thank you. I like tomatoes."
+    },
+    {
+     "text": "Have some tomatoes."
+    },
+    {
+     "text": "Thank you. But I don't like tomatoes."
+    },
+    {
+     "text": "What about tomatoes?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "先道谢，再说不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch095",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "表示不喜欢鸡肉，应该说："
+   },
+   "options": [
+    {
+     "text": "I like chicken."
+    },
+    {
+     "text": "I don't like chicken."
+    },
+    {
+     "text": "I want chicken."
+    },
+    {
+     "text": "You need chicken."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "don't like 是不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch096",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "在 Thank you. But I don't like ___. 中，But 前面先说："
+   },
+   "options": [
+    {
+     "text": "Thank you."
+    },
+    {
+     "text": "I like it."
+    },
+    {
+     "text": "Have some."
+    },
+    {
+     "text": "What about?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "先感谢别人的好意。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch097",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "哪句是“谢谢，但是我不喜欢土豆”？"
+   },
+   "options": [
+    {
+     "text": "Thank you. But I like potatoes."
+    },
+    {
+     "text": "Thank you. I want potatoes."
+    },
+    {
+     "text": "But thank you, potatoes."
+    },
+    {
+     "text": "Thank you. But I don't like potatoes."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "Thank you. But I don't like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch098",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "下面哪组对话是对的？"
+   },
+   "options": [
+    {
+     "text": "Have some fish. — Thank you. But I like fish no."
+    },
+    {
+     "text": "Have some fish. — I don't thank you fish."
+    },
+    {
+     "text": "Have some fish. — Thank you. But I don't like fish."
+    },
+    {
+     "text": "Have some fish. — But Thank you I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "先道谢，再礼貌说不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch099",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "哪句话是对的？"
+   },
+   "options": [
+    {
+     "text": "I no like noodles."
+    },
+    {
+     "text": "I don't like noodles."
+    },
+    {
+     "text": "I doesn't like noodles."
+    },
+    {
+     "text": "Don't I like noodles."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "主语是 I，用 don't like。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch100",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "小牛不想吃鸡蛋，又想礼貌，应该说："
+   },
+   "options": [
+    {
+     "text": "Thank you. But I don't like eggs."
+    },
+    {
+     "text": "But I don't like eggs. Thank you no."
+    },
+    {
+     "text": "I don't like thank you eggs."
+    },
+    {
+     "text": "Thank you. I but don't like eggs."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "语序：Thank you. But I don't like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u06.ch101",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "如果你喜欢汤，别人请你喝，哪句最合适？"
+   },
+   "options": [
+    {
+     "text": "Thank you. But I don't like soup."
+    },
+    {
+     "text": "I don't like soup."
+    },
+    {
+     "text": "What about soup?"
+    },
+    {
+     "text": "Thank you. I like soup."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "喜欢时直接道谢，不用说 But I don't like."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 unit6.json 目标句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  }
+ ]
+}

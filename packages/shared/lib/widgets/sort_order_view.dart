@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../game_kit/engines.dart';
@@ -5,7 +6,8 @@ import '../game_kit/game_kit.dart';
 
 /// 排序玩法的渲染组件（S-21，game-kit.md §9）。
 /// 只负责展示与交互，判定、锁定、提示全部由 [SortEngine] 完成；
-/// 不读条目含义，不计分。支持拖动换位与点选两项互换。
+/// 不读条目含义，不计分。支持拖动换位、点选两项互换，
+/// 以及键盘：方向键上移/下移所选项，回车确认（§9.2 第 2 条）。
 class SortOrderView extends StatefulWidget {
   const SortOrderView({
     super.key,
@@ -28,12 +30,20 @@ class SortOrderView extends StatefulWidget {
 }
 
 class _SortOrderViewState extends State<SortOrderView> {
+  final FocusNode _focus = FocusNode(debugLabel: 'SortOrderView');
   int? _selected;
   SortResult? _last;
 
   SortEngine get _e => widget.engine;
 
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
   void _tap(int index) {
+    _focus.requestFocus(); // 点选后键盘即可接手
     if (_e.completed) return;
     final sel = _selected;
     setState(() {
@@ -55,11 +65,35 @@ class _SortOrderViewState extends State<SortOrderView> {
   }
 
   void _submit() {
+    if (_e.completed) return;
     setState(() {
       _last = _e.submit();
       _selected = null;
     });
     widget.onSubmitted?.call(_last!);
+  }
+
+  /// 方向键移动所选项一格；回车提交。未选中时方向键不动作。
+  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    if (event is KeyUpEvent || _e.completed) return KeyEventResult.ignored;
+    final key = event.logicalKey;
+    if (key == LogicalKeyboardKey.enter ||
+        key == LogicalKeyboardKey.numpadEnter) {
+      if (event is KeyDownEvent) _submit();
+      return KeyEventResult.handled;
+    }
+    final up = key == LogicalKeyboardKey.arrowUp;
+    if (!up && key != LogicalKeyboardKey.arrowDown) {
+      return KeyEventResult.ignored;
+    }
+    final sel = _selected;
+    if (sel == null) return KeyEventResult.ignored;
+    final to = sel + (up ? -1 : 1);
+    final id = _e.order[sel];
+    setState(() {
+      if (_e.move(sel, to)) _selected = _e.order.indexOf(id);
+    });
+    return KeyEventResult.handled;
   }
 
   @override
@@ -73,43 +107,47 @@ class _SortOrderViewState extends State<SortOrderView> {
           if (_last!.inPlace[id] == false && _e.hintFor(id) != null)
             _e.hintFor(id)!,
     ];
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ReorderableListView(
-          shrinkWrap: true,
-          buildDefaultDragHandles: false,
-          physics: const NeverScrollableScrollPhysics(),
-          onReorderItem: done ? (_, __) {} : _reorder,
-          children: [
-            for (var i = 0; i < order.length; i++)
-              _tile(i, order[i], labels[order[i]] ?? order[i], done),
-          ],
-        ),
-        if (done) const Text('全部在位！', textAlign: TextAlign.center),
-        for (final h in hints) Text('提示：$h'),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TextButton(
-              onPressed: done
-                  ? null
-                  : () => setState(() {
-                        _e.reset();
-                        _last = null;
-                        _selected = null;
-                      }),
-              child: Text(widget.resetLabel),
-            ),
-            const SizedBox(width: 12),
-            FilledButton(
-              onPressed: done ? null : _submit,
-              child: Text(widget.submitLabel),
-            ),
-          ],
-        ),
-      ],
+    return Focus(
+      focusNode: _focus,
+      onKeyEvent: _onKey,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ReorderableListView(
+            shrinkWrap: true,
+            buildDefaultDragHandles: false,
+            physics: const NeverScrollableScrollPhysics(),
+            onReorderItem: done ? (_, __) {} : _reorder,
+            children: [
+              for (var i = 0; i < order.length; i++)
+                _tile(i, order[i], labels[order[i]] ?? order[i], done),
+            ],
+          ),
+          if (done) const Text('全部在位！', textAlign: TextAlign.center),
+          for (final h in hints) Text('提示：$h'),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              TextButton(
+                onPressed: done
+                    ? null
+                    : () => setState(() {
+                          _e.reset();
+                          _last = null;
+                          _selected = null;
+                        }),
+                child: Text(widget.resetLabel),
+              ),
+              const SizedBox(width: 12),
+              FilledButton(
+                onPressed: done ? null : _submit,
+                child: Text(widget.submitLabel),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 

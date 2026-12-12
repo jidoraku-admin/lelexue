@@ -1,0 +1,50 @@
+{
+  "note": "仅作教材实验示意，不在家操作。原创步骤标签与解释，无剂量（F-02-d §0）。",
+  "criticalTips": {
+    "chemistry.g9.v1.u02.sort.001": "先把导管移出水面，再熄灭酒精灯，否则水会倒吸进热试管。",
+    "chemistry.g9.v1.u04.sort.001": "先通冷凝水再加热，蒸馏结束先停加热、再停水。"
+  },
+  "sorts": [
+    {
+      "id": "chemistry.g9.v1.u02.sort.001",
+      "unit": 2,
+      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "itemType": "sequence",
+      "level": 2,
+      "title": "S2-1 加热固体制氧：装配后的操作顺序",
+      "safety": "加热时不要触碰灯焰和灯芯，不用时盖好灯帽；仅作示意，不在家操作。",
+      "options": [
+        { "id": "s1", "label": "检查装置气密性", "hint": "任何气体实验都要先确认装置不漏气" },
+        { "id": "s2", "label": "装入药品", "hint": "药品要在检查气密性之后再装" },
+        { "id": "s3", "label": "固定好装置", "hint": "加热前先把仪器固定稳" },
+        { "id": "s4", "label": "点燃酒精灯加热", "hint": "收集气体之前要先产生气体" },
+        { "id": "s5", "label": "收集氧气", "hint": "加热之后才有气体可收集" },
+        { "id": "s6", "label": "把导管移出水面", "hint": "想一想停止加热后管内气压会怎样变化" },
+        { "id": "s7", "label": "熄灭酒精灯", "hint": "这是最后一步" }
+      ],
+      "answer": { "order": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"] },
+      "extra": { "critical": ["s6", "s7"], "lockCorrect": true, "shuffleSeed": 11, "source": "人教版九年级上册 第二单元 实验 2-5" },
+      "explain": "先查气密性再装药品，保证收集到气体；结束时先移导管再熄灯，防止水倒吸使试管炸裂。"
+    },
+    {
+      "id": "chemistry.g9.v1.u04.sort.001",
+      "unit": 4,
+      "knowledgePointId": "chemistry.g9.v1.u04.k001",
+      "itemType": "sequence",
+      "level": 2,
+      "title": "S4-2 蒸馏的操作顺序",
+      "safety": "加热时不要触碰灯焰，不要把水蒸干；仅作示意，不在家操作。",
+      "options": [
+        { "id": "s1", "label": "检查装置", "hint": "先确认装置连接牢固" },
+        { "id": "s2", "label": "加入待蒸馏的水和碎瓷片", "hint": "加热之前要先装好液体" },
+        { "id": "s3", "label": "通入冷凝水", "hint": "蒸气出来之前冷凝就要工作" },
+        { "id": "s4", "label": "点燃酒精灯加热", "hint": "冷凝水就绪后再加热" },
+        { "id": "s5", "label": "收集蒸馏水", "hint": "加热之后才有蒸馏水" },
+        { "id": "s6", "label": "先停止加热，再停冷凝水", "hint": "停火后还有余热蒸气" }
+      ],
+      "answer": { "order": ["s1", "s2", "s3", "s4", "s5", "s6"] },
+      "extra": { "critical": ["s3", "s6"], "lockCorrect": false, "shuffleSeed": 5, "source": "人教版九年级上册 第四单元 实验 4-3" },
+      "explain": "蒸气需要被冷凝才能收集，所以冷凝水先于加热；停火后仍有余热，冷凝水要最后关。"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build（game-kit §10.5）",
+    "subject": "math",
+    "unit": "第 3 单元 毫米、分米和千米（人教版三年级上册）",
+    "note": "MA-13 第二批方块搭建 B4 条块搭长度 6 题；部件 1 毫米条、1 厘米条、1 分米条，单行 ≤10 槽；按总长度（毫米）判定；原创（0003）；status=draft"
+  },
+  "items": [
+    {"id": "math.g3.v1.u03.b001", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k001", "prompt": "请帮视视用 1 毫米条拼出 5 毫米长的小纸条。", "hint": "每一块都是 1 毫米，想想要几块。", "targetMm": 5, "allowedUnits": ["mm"]},
+    {"id": "math.g3.v1.u03.b002", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k001", "prompt": "搭出 3 厘米 5 毫米。", "hint": "先放厘米条，再补毫米条。", "targetMm": 35, "allowedUnits": ["mm", "cm"]},
+    {"id": "math.g3.v1.u03.b003", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k002", "prompt": "只用厘米条，拼出 1 分米。", "hint": "一块厘米条是 10 毫米，1 分米比一比。", "targetMm": 100, "allowedUnits": ["cm"]},
+    {"id": "math.g3.v1.u03.b004", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k002", "prompt": "用 1 分米条和厘米条，拼出 1 分米 4 厘米。", "hint": "大的先放，再补小的。", "targetMm": 140, "allowedUnits": ["cm", "dm"]},
+    {"id": "math.g3.v1.u03.b005", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k003", "prompt": "拼出 2 厘米 3 毫米，多几块也算对。", "hint": "厘米条和毫米条一起用。", "targetMm": 23, "allowedUnits": ["mm", "cm"]},
+    {"id": "math.g3.v1.u03.b006", "itemType": "math.build", "variant": "B4", "knowledgePoint": "math.g3.v1.u03.k003", "prompt": "搭出一条 1 分米 2 厘米 5 毫米长的彩带。", "hint": "三种条块都可以用，一种一种数。", "targetMm": 125, "allowedUnits": ["mm", "cm", "dm"]}
+  ]
+}

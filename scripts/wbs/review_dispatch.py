@@ -25,7 +25,8 @@ def review_target_rows(r, pre, rows):
     """「待审（<前置> 完成后当日处理）」的被审开发行。
     前置先按泳道号找（如「数学-08」）；找不到时按行号找（如「MA-12-b」「S-44-01」）；
     仍找不到（泳道号写错或为占位，如「数学-9001」「__NEW__」）时，取标题「<行号> 产出审核」中的行。"""
-    dev = [v for k, v in rows.items() if v["lane"].strip() == pre and "RV" not in k]
+    # 排除审核行自己：S-43-50 等审核行与被审行同一泳道号（共通-115），否则把自己当被审行，永远等自己完成
+    dev = [v for k, v in rows.items() if v["lane"].strip() == pre and "RV" not in k and v is not r]
     if dev:
         return dev
     if pre in rows and "RV" not in pre:
@@ -34,6 +35,19 @@ def review_target_rows(r, pre, rows):
     if m and m.group(1) in rows:
         return [rows[m.group(1)]]
     return []
+
+
+def done_for(x, rid):
+    """被审行对这一审核行而言是否已交付：已完成；或「进行中」且状态写明在等这一审核行（如 PH-2D「进行中（PR #2244；…待 PH-RV-66 定稿）」）。
+    否则开发行等审核行定稿、审核行等开发行完成，两边互等，永远不派发。"""
+    if effective_done(x):
+        return True
+    s = x["status"]
+    if not s.startswith("进行中") or "退回" in s:
+        return False
+    # 写明在等本审核行，或泛称在等审核/验收结论（如 PH-117「进行中（PR #2251；…待总监验收）」与 PH-RV-74 互等）
+    return (re.search(rf"待\s*{re.escape(rid)}(?![\w-])", s) is not None
+            or re.search(r"待(审核泳道|总监验收|总监审核|验收结论|审核结论)", s) is not None)
 
 
 def pending_rows(key, rows, claimed):
@@ -62,18 +76,20 @@ def pending_rows(key, rows, claimed):
                 if not pre:
                     continue
                 dev_rows = review_target_rows(r, pre, rows)
-                if not dev_rows or not all(effective_done(x) for x in dev_rows):
+                if not dev_rows or not all(done_for(x, rid) for x in dev_rows):
                     continue
-            elif not (s.startswith("已定") or s.startswith("未做") or s.startswith("未开始")):
+            # 「可验收（…待总监验收）」：开发侧已交付、等审核泳道验收（C1-03-f 挡住化学 C1-09 第一单元全流程验收）
+            elif not (s.startswith("已定") or s.startswith("未做") or s.startswith("未开始") or s.startswith("可验收")):
                 continue
-        if any(k in r["title"] + s for k in ("法务", "待确认", "上线前复核", "试玩")):
+        # 状态写明「不影响验收」的行（如 S-17-e：标题注明上线开关待法务，验收本身可做）不因标题里的「法务」跳过
+        if any(k in r["title"] + s for k in ("法务", "待确认", "上线前复核", "试玩")) and "不影响验收" not in s:
             continue
         # 受开工闸门约束的行（开工决定/单元闸门，决定 0056、0062）不派发，闸门打开前不定稿
         # 本科已开工的单元（docs/automation/start-decisions.json）解开对应的单元开工门槛
         if start_gate_blocked(r.get("dep", "") + s + r["title"], started):
             continue
         deps = dep_ids(r["dep"] + " " + s, rows)
-        if not all(dep_done(t, rows)[0] for t in deps):
+        if not all(dep_done(t, rows)[0] or (t in rows and done_for(rows[t], rid)) for t in deps):
             continue
         # 数字式依赖（英语 WBS 的「3.3」「23.2」）：只看同一 WBS 文件中二级功能编号相同的行
         if idx is None:

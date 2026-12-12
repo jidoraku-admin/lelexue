@@ -13,8 +13,9 @@ void main() {
   });
 
   test('缺必填字段逐项报错', () {
-    final errs =
-        validateEntry(const ContentEntry(EntryKind.word, {'en': 'cat'}));
+    final errs = validateEntry(
+      const ContentEntry(EntryKind.word, {'en': 'cat'}),
+    );
     expect(errs.map((x) => x.field), containsAll(['zh', 'unitId', 'page']));
   });
 
@@ -29,8 +30,12 @@ void main() {
   });
 
   test('页码与英文校验', () {
-    const e = ContentEntry(EntryKind.word,
-        {'en': '123', 'zh': '数', 'unitId': 'u01', 'page': '0'});
+    const e = ContentEntry(EntryKind.word, {
+      'en': '123',
+      'zh': '数',
+      'unitId': 'u01',
+      'page': '0',
+    });
     expect(validateEntry(e).map((x) => x.field), containsAll(['page', 'en']));
   });
 
@@ -45,11 +50,17 @@ void main() {
   });
 
   test('重复编号', () {
-    const a = ContentEntry(
-        EntryKind.unit, {'id': 'u01', 'bookId': 'b', 'title': 't'});
+    const a = ContentEntry(EntryKind.unit, {
+      'id': 'u01',
+      'bookId': 'b',
+      'title': 't',
+    });
     expect(duplicateIds([a, a]), ['u01']);
-    const b = ContentEntry(
-        EntryKind.book, {'id': 'u01', 'stageId': 's', 'name': 'n'});
+    const b = ContentEntry(EntryKind.book, {
+      'id': 'u01',
+      'stageId': 's',
+      'name': 'n',
+    });
     expect(duplicateIds([a, b]), isEmpty);
   });
 }

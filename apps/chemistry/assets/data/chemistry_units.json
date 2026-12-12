@@ -41,6 +41,13 @@
           "review": true,
           "safetyNotice": "加热试管时，液体不超过试管容积的三分之一，并注意加热安全。"
         }
+      ],
+      "experiments": [
+        {
+          "id": "chemistry.g9.v1.u01.sort.001",
+          "kind": "sort",
+          "label": "排序"
+        }
       ]
     },
     {
@@ -74,6 +81,284 @@
           "label": "U2 迁移 木炭、铁丝在氧气中燃烧（3★）",
           "review": false,
           "safetyNotice": "铁丝燃烧时瓶底放少量水或细沙，不直视强光。"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "U2-X2-2-a",
+          "kind": "prediction",
+          "label": "X2-2 现象预测"
+        },
+        {
+          "id": "U2-X2-2-b",
+          "kind": "prediction",
+          "label": "X2-2 现象预测"
+        },
+        {
+          "id": "chemistry.g9.v1.u02.build.001",
+          "kind": "build",
+          "label": "搭建"
+        },
+        {
+          "id": "chemistry.g9.v1.u02.build.002",
+          "kind": "build",
+          "label": "搭建"
+        },
+        {
+          "id": "chemistry.g9.v1.u02.sort.002",
+          "kind": "sort",
+          "label": "排序"
+        },
+        {
+          "id": "chemistry.g9.v1.u02.sort.001",
+          "kind": "sort",
+          "label": "排序"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第三单元",
+      "questionSets": [
+        {
+          "set": "U3A",
+          "quizTitle": "U3 分子的性质与变化",
+          "label": "U3 分子的性质与变化",
+          "review": false,
+          "safetyNotice": "实验探究（如浓氨水）须在老师指导下进行，注意通风。"
+        },
+        {
+          "set": "U3B",
+          "quizTitle": "U3 原子的构成与离子",
+          "label": "U3 原子的构成与离子",
+          "review": false
+        },
+        {
+          "set": "U3C",
+          "quizTitle": "U3 元素与相对原子质量",
+          "label": "U3 元素与相对原子质量",
+          "review": false
+        }
+      ],
+      "experiments": [
+        {
+          "id": "U3-X3-1-a",
+          "kind": "prediction",
+          "label": "X3-1 现象预测"
+        },
+        {
+          "id": "U3-X3-1-b",
+          "kind": "prediction",
+          "label": "X3-1 现象预测"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "第四单元",
+      "questionSets": [
+        {
+          "set": "U4A",
+          "quizTitle": "U4 水资源与水的净化",
+          "label": "U4 水资源与水的净化",
+          "review": false
+        },
+        {
+          "set": "U4B",
+          "quizTitle": "U4 硬水软水、蒸馏与电解水",
+          "label": "U4 硬水软水、蒸馏与电解水",
+          "review": false,
+          "safetyNotice": "点燃氢气前必须检验纯度；电解水、蒸馏等实验须在老师指导下进行。"
+        },
+        {
+          "set": "U4C",
+          "quizTitle": "U4 物质组成的表示",
+          "label": "U4 物质组成的表示",
+          "review": false
+        }
+      ],
+      "experiments": [
+        {
+          "id": "U4-X4-3-a",
+          "kind": "prediction",
+          "label": "X4-3 现象预测"
+        },
+        {
+          "id": "U4-X4-3-b",
+          "kind": "prediction",
+          "label": "X4-3 现象预测"
+        },
+        {
+          "id": "U4-X4-1-a",
+          "kind": "spotError",
+          "label": "X4-1 找错"
+        },
+        {
+          "id": "U4-X4-3-c",
+          "kind": "match",
+          "label": "X4-3 配对"
+        },
+        {
+          "id": "chemistry.g9.v1.u04.build.001",
+          "kind": "build",
+          "label": "搭建"
+        },
+        {
+          "id": "chemistry.g9.v1.u04.build.003",
+          "kind": "build",
+          "label": "搭建"
+        },
+        {
+          "id": "chemistry.g9.v1.u04.sort.002",
+          "kind": "sort",
+          "label": "排序"
+        },
+        {
+          "id": "chemistry.g9.v1.u04.sort.003",
+          "kind": "sort",
+          "label": "排序"
+        },
+        {
+          "id": "chemistry.g9.v1.u04.sort.001",
+          "kind": "sort",
+          "label": "排序"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "第五单元",
+      "questionSets": [
+        {
+          "set": "U5A",
+          "quizTitle": "U5 质量守恒定律",
+          "label": "U5 质量守恒定律",
+          "review": false
+        },
+        {
+          "set": "U5B",
+          "quizTitle": "U5 化学方程式的书写",
+          "label": "U5 化学方程式的书写",
+          "review": false
+        },
+        {
+          "set": "U5C",
+          "quizTitle": "U5 根据化学方程式计算",
+          "label": "U5 根据化学方程式计算",
+          "review": false,
+          "safetyNotice": "本单元涉及的称量与加热实验须在老师指导下进行，注意通风与防护。"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "chemistry.g9.v1.u05.build.001",
+          "kind": "build",
+          "label": "搭建"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "第六单元",
+      "questionSets": [
+        {
+          "set": "U6A",
+          "quizTitle": "U6 碳单质与碳的用途",
+          "label": "U6 碳单质与碳的用途",
+          "review": false
+        },
+        {
+          "set": "U6B",
+          "quizTitle": "U6 碳的性质与二氧化碳",
+          "label": "U6 碳的性质与二氧化碳",
+          "review": false
+        },
+        {
+          "set": "U6C",
+          "quizTitle": "U6 二氧化碳、一氧化碳与低碳",
+          "label": "U6 二氧化碳、一氧化碳与低碳",
+          "review": false,
+          "safetyNotice": "实验室制取气体与燃烧实验须在老师指导下进行，注意通风；一氧化碳有毒，切勿自行尝试。"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "U6-X6-1-a",
+          "kind": "prediction",
+          "label": "X6-1 现象预测"
+        },
+        {
+          "id": "U6-X6-1-b",
+          "kind": "prediction",
+          "label": "X6-1 现象预测"
+        },
+        {
+          "id": "U6-X6-2-a",
+          "kind": "prediction",
+          "label": "X6-2 现象预测"
+        },
+        {
+          "id": "chemistry.g9.v1.u06.build.001",
+          "kind": "build",
+          "label": "搭建"
+        },
+        {
+          "id": "chemistry.g9.v1.u06.sort.001",
+          "kind": "sort",
+          "label": "排序"
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "第七单元",
+      "questionSets": [
+        {
+          "set": "U7A",
+          "quizTitle": "U7 燃烧条件与灭火原理",
+          "label": "U7 燃烧条件与灭火原理",
+          "review": false,
+          "safetyNotice": "燃烧与灭火实验须在老师指导下进行；遇到火情请立即撤离并拨打火警电话。"
+        },
+        {
+          "set": "U7B",
+          "quizTitle": "U7 燃料的安全使用与能量变化",
+          "label": "U7 燃料的安全使用与能量变化",
+          "review": false
+        },
+        {
+          "set": "U7C",
+          "quizTitle": "U7 化石能源与新能源",
+          "label": "U7 化石能源与新能源",
+          "review": false,
+          "safetyNotice": "点燃氢气前必须检验纯度；制取气体的实验须在老师指导下进行。"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "U7-X7-3-a",
+          "kind": "prediction",
+          "label": "X7-3 现象预测"
+        },
+        {
+          "id": "U7-X7-1-a",
+          "kind": "variableControl",
+          "label": "X7-1 变量控制"
+        },
+        {
+          "id": "U7-X7-1-b",
+          "kind": "variableControl",
+          "label": "X7-1 变量控制"
+        },
+        {
+          "id": "U7-X7-2-a",
+          "kind": "match",
+          "label": "X7-2 配对"
+        },
+        {
+          "id": "chemistry.g9.v1.u07.sort.001",
+          "kind": "sort",
+          "label": "排序"
         }
       ]
     }

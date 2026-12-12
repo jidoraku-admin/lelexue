@@ -77,4 +77,30 @@ void main() {
     expect((await c.login('parent01', 'pass1234')).error, LoginError.network);
     expect(calls, 1);
   });
+
+  test('服务端要求改口令：登录与刷新带出标记，登出后清除', () async {
+    final c = ParentLoginController(
+      (n, p) async => const LoginResponse(
+        status: 200,
+        userId: 'u1',
+        kind: 'PARENT',
+        sessionToken: 't1',
+        mustChangePassword: true,
+      ),
+      refreshTransport: (t) async => const LoginResponse(
+        status: 200,
+        userId: 'u1',
+        kind: 'PARENT',
+        sessionToken: 't2',
+        mustChangePassword: false,
+      ),
+    );
+    final o = await c.login('parent01', 'pass1234');
+    expect(o.success!.mustChangePassword, isTrue);
+    expect(c.mustChangePassword, isTrue);
+    expect(await c.refresh(), isTrue);
+    expect(c.mustChangePassword, isFalse);
+    c.logout();
+    expect(c.mustChangePassword, isFalse);
+  });
 }

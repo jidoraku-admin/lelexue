@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/content_entry.dart';
 import 'package:lelexue_english/domain/content_release.dart';
+import 'package:lelexue_english/domain/coverage_audit.dart';
 
 List<ContentEntry> draft(String unitTitle) => [
   const ContentEntry(EntryKind.stage, {'id': 's3', 'name': '三年级'}),
@@ -19,6 +20,25 @@ List<ContentEntry> draft(String unitTitle) => [
 final t0 = DateTime(2026, 12, 4);
 
 void main() {
+  test('覆盖率未达标不发布，达标可发布（WBS 1.8）', () {
+    final s = ContentReleaseStore();
+    const bad = CoverageReport(
+      unit: 'U1',
+      uncoveredWords: ['cat'],
+      uncoveredSentences: ['Hi, ___.'],
+    );
+    final r = s.publish(draft('A'), t0, coverage: [bad]);
+    expect(r.ok, isFalse);
+    expect(r.issues.length, 2);
+    expect(s.history, isEmpty);
+    const good = CoverageReport(
+      unit: 'U1',
+      uncoveredWords: [],
+      uncoveredSentences: [],
+    );
+    expect(s.publish(draft('A'), t0, coverage: [good]).ok, isTrue);
+  });
+
   test('校验不通过不发布', () {
     final s = ContentReleaseStore();
     final r = s.publish([

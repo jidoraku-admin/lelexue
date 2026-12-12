@@ -1,0 +1,815 @@
+{
+ "bank": "physics.g8.v1.u06.review",
+ "items": [
+  {
+   "id": "physics.g8.v1.u06.i701",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "调平天平时，应调节哪个部件使横梁平衡？"
+   },
+   "options": [
+    {
+     "text": "平衡螺母"
+    },
+    {
+     "text": "游码"
+    },
+    {
+     "text": "砝码"
+    },
+    {
+     "text": "托盘"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "称量前通过平衡螺母调平横梁；称量中不可再动。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i702",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "称量物体时，指针偏向分度盘右侧，接下来应该怎么做？"
+   },
+   "options": [
+    {
+     "text": "向右调节平衡螺母"
+    },
+    {
+     "text": "取下最小砝码或将游码向左移"
+    },
+    {
+     "text": "向左调节平衡螺母"
+    },
+    {
+     "text": "再往右盘加砝码"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "指针偏右说明右盘偏重，应减少砝码或把游码向左移。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i703",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "右盘砝码为 100 g、20 g，游码示数为 3 g，横梁平衡。物体质量是多少？"
+   },
+   "options": [
+    {
+     "text": "120 g"
+    },
+    {
+     "text": "117 g"
+    },
+    {
+     "text": "123 g"
+    },
+    {
+     "text": "103 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "100 + 20 + 3 = 123 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i711",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "3.2 t 等于多少 kg？"
+   },
+   "options": [
+    {
+     "text": "32 kg"
+    },
+    {
+     "text": "3200 kg"
+    },
+    {
+     "text": "320 kg"
+    },
+    {
+     "text": "32000 kg"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "1 t = 1000 kg，3.2 t = 3200 kg。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i712",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "450 g 等于多少 kg？"
+   },
+   "options": [
+    {
+     "text": "0.45 kg"
+    },
+    {
+     "text": "4.5 kg"
+    },
+    {
+     "text": "45 kg"
+    },
+    {
+     "text": "0.045 kg"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "1 kg = 1000 g，450 g = 0.45 kg。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i713",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "0.06 kg 等于多少 g？"
+   },
+   "options": [
+    {
+     "text": "6 g"
+    },
+    {
+     "text": "600 g"
+    },
+    {
+     "text": "60 g"
+    },
+    {
+     "text": "0.6 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "0.06 × 1000 = 60 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i721",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "密度的定义是？"
+   },
+   "options": [
+    {
+     "text": "某种物质单位体积的质量"
+    },
+    {
+     "text": "物体所含物质的多少"
+    },
+    {
+     "text": "物体的体积与质量之比"
+    },
+    {
+     "text": "物体的轻重程度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "密度是单位体积某种物质的质量，ρ = m / V。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i722",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "一杯水倒掉一半，剩下的水的密度？"
+   },
+   "options": [
+    {
+     "text": "变为原来的一半"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "变为原来的 2 倍"
+    },
+    {
+     "text": "变为零"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "同种物质密度一定，与质量、体积多少无关。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i723",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "同种物质的两个物体，质量之比为 2∶1，则它们的体积之比为？"
+   },
+   "options": [
+    {
+     "text": "2∶1"
+    },
+    {
+     "text": "1∶2"
+    },
+    {
+     "text": "1∶1"
+    },
+    {
+     "text": "4∶1"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "密度一定时，质量与体积成正比，所以体积之比也是 2∶1。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i731",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "由 ρ = m / V 变形，求质量的公式是？"
+   },
+   "options": [
+    {
+     "text": "m = V / ρ"
+    },
+    {
+     "text": "m = ρ / V"
+    },
+    {
+     "text": "m = ρV"
+    },
+    {
+     "text": "m = ρ + V"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "两边同乘 V，得 m = ρV。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i732",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "由 ρ = m / V 变形，求体积的公式是？"
+   },
+   "options": [
+    {
+     "text": "V = m / ρ"
+    },
+    {
+     "text": "V = ρ / m"
+    },
+    {
+     "text": "V = ρm"
+    },
+    {
+     "text": "V = m − ρ"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "两边同除 ρ 再换位置，得 V = m / ρ。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i733",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "某物体质量 60 g，体积 30 cm³，它的密度是多少？"
+   },
+   "options": [
+    {
+     "text": "0.5 g/cm³"
+    },
+    {
+     "text": "2 g/cm³"
+    },
+    {
+     "text": "90 g/cm³"
+    },
+    {
+     "text": "1800 g/cm³"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "ρ = m / V = 60 g ÷ 30 cm³ = 2 g/cm³。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i741",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "用量筒测不规则固体的体积，固体的体积等于？"
+   },
+   "options": [
+    {
+     "text": "放入后的读数减去放入前的读数"
+    },
+    {
+     "text": "放入后的读数"
+    },
+    {
+     "text": "放入前的读数"
+    },
+    {
+     "text": "两次读数之和"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "水面升高的体积就是固体的体积。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i742",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "量筒中原有水 30 mL，放入小金属块后水面升到 50 mL，金属块的体积是多少？"
+   },
+   "options": [
+    {
+     "text": "20 cm³"
+    },
+    {
+     "text": "80 cm³"
+    },
+    {
+     "text": "50 cm³"
+    },
+    {
+     "text": "30 cm³"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "50 mL − 30 mL = 20 mL = 20 cm³。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i743",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "排水法测体积时，固体必须怎样放入水中？"
+   },
+   "options": [
+    {
+     "text": "浮在水面上"
+    },
+    {
+     "text": "只浸入一半"
+    },
+    {
+     "text": "完全浸没在水中"
+    },
+    {
+     "text": "悬在量筒口"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "只有完全浸没，水面升高的体积才等于固体体积。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i751",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "水的密度是 1 g/cm³，250 cm³ 的水质量是多少？"
+   },
+   "options": [
+    {
+     "text": "25 g"
+    },
+    {
+     "text": "250 g"
+    },
+    {
+     "text": "2500 g"
+    },
+    {
+     "text": "0.25 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "m = ρV = 1 g/cm³ × 250 cm³ = 250 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i752",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "一块铁的质量是 79 g，铁的密度是 7.9 g/cm³，它的体积是多少？"
+   },
+   "options": [
+    {
+     "text": "10 cm³"
+    },
+    {
+     "text": "0.1 cm³"
+    },
+    {
+     "text": "624 cm³"
+    },
+    {
+     "text": "71 cm³"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "V = m / ρ = 79 g ÷ 7.9 g/cm³ = 10 cm³。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i753",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "冰的密度是 0.9 g/cm³，100 cm³ 的冰质量是多少？"
+   },
+   "options": [
+    {
+     "text": "111 g"
+    },
+    {
+     "text": "9 g"
+    },
+    {
+     "text": "900 g"
+    },
+    {
+     "text": "90 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "m = ρV = 0.9 g/cm³ × 100 cm³ = 90 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1–4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

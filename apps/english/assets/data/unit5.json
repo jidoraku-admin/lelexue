@@ -1,0 +1,363 @@
+{
+  "unit": "Unit 5",
+  "title": "Drinks and fruits",
+  "source": "人教版（精通）三年级上册 Unit 5 Drinks and fruits；词表依据书后 Vocabulary in each unit（课本第 87-90 页）；句型依据课本第 63 页 Self-check；原文仅内部核验，见 docs/source-texts/english-g3a-source-record.md",
+  "validation": "not_checked",
+  "knowledgePoints": [
+    {
+      "id": "english.g3.v1.u05.k001",
+      "name": "问买什么饮料",
+      "pattern": "Let's buy some ___."
+    },
+    {
+      "id": "english.g3.v1.u05.k002",
+      "name": "同意与补充",
+      "pattern": "OK. / Let's buy some ___ too."
+    },
+    {
+      "id": "english.g3.v1.u05.k003",
+      "name": "问喜欢哪种水果",
+      "pattern": "Do you like ___?"
+    },
+    {
+      "id": "english.g3.v1.u05.k004",
+      "name": "说喜欢",
+      "pattern": "Yes, I do."
+    },
+    {
+      "id": "english.g3.v1.u05.k005",
+      "name": "说不喜欢",
+      "pattern": "No, I don't."
+    }
+  ],
+  "scenario": "小老鼠和小牛一起去买饮料和水果。你要学会提议买东西，也要会问对方喜不喜欢，并说出自己喜欢或不喜欢。",
+  "characters": [
+    {
+      "id": "mouse",
+      "name": "小老鼠",
+      "kind": "老鼠",
+      "asset": "assets/art/mouse.svg",
+      "line": "我们去买一些牛奶吧！"
+    },
+    {
+      "id": "cow",
+      "name": "小牛",
+      "kind": "牛",
+      "asset": "assets/art/cow.svg",
+      "line": "你喜欢苹果吗？我不喜欢柠檬。"
+    }
+  ],
+  "words": [
+    {
+      "en": "milk",
+      "zh": "奶",
+      "page": 56
+    },
+    {
+      "en": "water",
+      "zh": "水",
+      "page": 56
+    },
+    {
+      "en": "tea",
+      "zh": "茶；茶叶",
+      "page": 56
+    },
+    {
+      "en": "juice",
+      "zh": "果汁",
+      "page": 56
+    },
+    {
+      "en": "cola",
+      "zh": "可乐",
+      "page": 56
+    },
+    {
+      "en": "apple",
+      "zh": "苹果",
+      "page": 58
+    },
+    {
+      "en": "banana",
+      "zh": "香蕉",
+      "page": 58
+    },
+    {
+      "en": "orange",
+      "zh": "橙子",
+      "page": 58
+    },
+    {
+      "en": "grape",
+      "zh": "葡萄",
+      "page": 58
+    },
+    {
+      "en": "lemon",
+      "zh": "柠檬",
+      "page": 58
+    },
+    {
+      "en": "drink",
+      "zh": "饮料",
+      "page": 54
+    },
+    {
+      "en": "fruit",
+      "zh": "水果",
+      "page": 54
+    },
+    {
+      "en": "buy",
+      "zh": "买",
+      "page": 56
+    },
+    {
+      "en": "some",
+      "zh": "一些",
+      "page": 56
+    },
+    {
+      "en": "too",
+      "zh": "（通常置于句末）也；还",
+      "page": 56
+    },
+    {
+      "en": "tomorrow",
+      "zh": "明天",
+      "page": 56
+    },
+    {
+      "en": "like",
+      "zh": "喜欢",
+      "page": 58
+    },
+    {
+      "en": "yes",
+      "zh": "是；对；好的",
+      "page": 58
+    },
+    {
+      "en": "no",
+      "zh": "不；不是；没有",
+      "page": 58
+    },
+    {
+      "en": "want",
+      "zh": "要；想要",
+      "page": 58
+    },
+    {
+      "en": "make",
+      "zh": "做；制作",
+      "page": 58
+    },
+    {
+      "en": "say",
+      "zh": "说",
+      "page": 60
+    },
+    {
+      "en": "ice cream",
+      "zh": "冰激凌",
+      "page": 60
+    },
+    {
+      "en": "candy",
+      "zh": "糖果",
+      "page": 60
+    },
+    {
+      "en": "they",
+      "zh": "他们；她们；它们",
+      "page": 60
+    },
+    {
+      "en": "bad",
+      "zh": "不好的；有害的",
+      "page": 60
+    }
+  ],
+  "sentences": [
+    "Let's buy some ___.",
+    "Let's buy some ___ too.",
+    "OK.",
+    "Do you like ___?",
+    "Yes, I do.",
+    "No, I don't."
+  ],
+  "sentenceQuestions": [
+    {
+      "id": "s5-buy-milk",
+      "knowledgePointId": "english.g3.v1.u05.k001",
+      "prompt": "想和妈妈一起买牛奶，应该说？",
+      "options": [
+        "Let's buy some milk.",
+        "Let's play a game.",
+        "Good night!",
+        "I can't find my milk."
+      ],
+      "answer": 0,
+      "explanation": "提议买东西用 Let's buy some ___."
+    },
+    {
+      "id": "s5-buy-juice",
+      "knowledgePointId": "english.g3.v1.u05.k001",
+      "prompt": "想提议买果汁，应该说？",
+      "options": [
+        "Let's buy some juice.",
+        "Do you like juice?",
+        "Sorry, I don't have a juice.",
+        "What's this?"
+      ],
+      "answer": 0,
+      "explanation": "Let's buy some ___. 表示我们买……吧。"
+    },
+    {
+      "id": "s5-ok",
+      "knowledgePointId": "english.g3.v1.u05.k002",
+      "prompt": "妈妈说 Let's buy some water. 你同意，应该说？",
+      "options": [
+        "OK.",
+        "No, I don't.",
+        "Goodbye.",
+        "Sorry, I can't."
+      ],
+      "answer": 0,
+      "explanation": "同意别人的提议可以说 OK."
+    },
+    {
+      "id": "s5-too",
+      "knowledgePointId": "english.g3.v1.u05.k002",
+      "prompt": "想说「我们也买些牛奶吧」，应该说？",
+      "options": [
+        "Let's buy some milk too.",
+        "Let's buy some milk to.",
+        "Do you like milk?",
+        "I have some milk."
+      ],
+      "answer": 0,
+      "explanation": "too 放在句末，表示「也」。"
+    },
+    {
+      "id": "s5-like-apple",
+      "knowledgePointId": "english.g3.v1.u05.k003",
+      "prompt": "想问对方是否喜欢苹果，应该说？",
+      "options": [
+        "Do you like apples?",
+        "Let's buy some apples.",
+        "Yes, I do.",
+        "What's this?"
+      ],
+      "answer": 0,
+      "explanation": "问是否喜欢用 Do you like ___?"
+    },
+    {
+      "id": "s5-like-lemon",
+      "knowledgePointId": "english.g3.v1.u05.k003",
+      "prompt": "想问爸爸是否喜欢柠檬，应该说？",
+      "options": [
+        "Do you like lemons?",
+        "Do you buy lemons?",
+        "You like lemons do?",
+        "Can I play with lemons?"
+      ],
+      "answer": 0,
+      "explanation": "Do you like ___? 用来问喜欢不喜欢。"
+    },
+    {
+      "id": "s5-yes",
+      "knowledgePointId": "english.g3.v1.u05.k004",
+      "prompt": "别人问 Do you like oranges? 你喜欢，应该回答？",
+      "options": [
+        "Yes, I do.",
+        "No, I don't.",
+        "OK.",
+        "It's an orange."
+      ],
+      "answer": 0,
+      "explanation": "喜欢就回答 Yes, I do."
+    },
+    {
+      "id": "s5-yes2",
+      "knowledgePointId": "english.g3.v1.u05.k004",
+      "prompt": "问 Do you like bananas? 你喜欢香蕉，应该回答？",
+      "options": [
+        "Yes, I do.",
+        "Yes, I am.",
+        "Yes, it is.",
+        "No, I don't."
+      ],
+      "answer": 0,
+      "explanation": "Do you ...? 的肯定回答是 Yes, I do."
+    },
+    {
+      "id": "s5-no",
+      "knowledgePointId": "english.g3.v1.u05.k005",
+      "prompt": "爸爸不喜欢柠檬，被问 Do you like lemons? 他应该回答？",
+      "options": [
+        "No, I don't.",
+        "Yes, I do.",
+        "OK.",
+        "Sorry, I do."
+      ],
+      "answer": 0,
+      "explanation": "不喜欢就回答 No, I don't."
+    },
+    {
+      "id": "s5-no2",
+      "knowledgePointId": "english.g3.v1.u05.k005",
+      "prompt": "你不喜欢可乐，被问 Do you like cola? 应该回答？",
+      "options": [
+        "No, I don't.",
+        "No, I do.",
+        "Yes, I don't.",
+        "Let's buy some cola."
+      ],
+      "answer": 0,
+      "explanation": "否定回答是 No, I don't."
+    }
+  ],
+  "useQuestions": [
+    {
+      "id": "u5-shop",
+      "knowledgePointId": "english.g3.v1.u05.k001",
+      "prompt": "小老鼠和小牛去超市，小老鼠想买一些水，应该说？",
+      "options": [
+        "Let's buy some water.",
+        "Do you like water?",
+        "Good morning!",
+        "It's a gift for you."
+      ],
+      "answer": 0,
+      "explanation": "提议买东西用 Let's buy some ___."
+    },
+    {
+      "id": "u5-ask",
+      "knowledgePointId": "english.g3.v1.u05.k003",
+      "prompt": "小牛想知道小老鼠喜不喜欢葡萄，应该问？",
+      "options": [
+        "Do you like grapes?",
+        "Let's buy some grapes.",
+        "What's your name?",
+        "Yes, I do."
+      ],
+      "answer": 0,
+      "explanation": "问喜欢不喜欢用 Do you like ___?"
+    },
+    {
+      "id": "u5-answer",
+      "knowledgePointId": "english.g3.v1.u05.k005",
+      "prompt": "小老鼠不喜欢柠檬，小牛问 Do you like lemons? 小老鼠应该说？",
+      "options": [
+        "No, I don't.",
+        "Yes, I do.",
+        "OK.",
+        "Let's buy some lemons."
+      ],
+      "answer": 0,
+      "explanation": "不喜欢就说 No, I don't."
+    }
+  ]
+}

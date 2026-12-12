@@ -1,0 +1,66 @@
+{
+  "note": "仅作教材实验示意，不在家操作。原创部件标签与解释，无剂量（F-01-d §3）。",
+  "builds": [
+    {
+      "id": "chemistry.g9.v1.u04.build.001",
+      "unit": 4,
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "itemType": "build",
+      "level": 2,
+      "title": "B4-4 自制简易净水器的材料层",
+      "safety": "自制净水器得到的水仍不能直接饮用；仅作示意，不在家操作。",
+      "options": {
+        "slots": [
+          { "id": "sl1", "acceptsKind": ["coarse"], "x": 0.30, "y": 0.10, "w": 0.4, "h": 0.18 },
+          { "id": "sl2", "acceptsKind": ["fine"], "x": 0.30, "y": 0.32, "w": 0.4, "h": 0.18 },
+          { "id": "sl3", "acceptsKind": ["adsorb"], "x": 0.30, "y": 0.54, "w": 0.4, "h": 0.18 },
+          { "id": "sl4", "acceptsKind": ["support"], "x": 0.30, "y": 0.76, "w": 0.4, "h": 0.18 }
+        ],
+        "parts": [
+          { "id": "p1", "kind": "coarse", "label": "小卵石", "hint": "先除去水中较大的颗粒" },
+          { "id": "p2", "kind": "fine", "label": "石英砂", "hint": "再除去较小的颗粒" },
+          { "id": "p3", "kind": "adsorb", "label": "活性炭", "hint": "能吸附色素和异味" },
+          { "id": "p4", "kind": "support", "label": "蓬松棉", "hint": "托住上面的材料，防止漏出" },
+          { "id": "p5", "kind": "coarse", "label": "细沙（放在最上层）", "hint": "颗粒太细放最上层容易堵住水流" },
+          { "id": "p6", "kind": "support", "label": "不放托层", "hint": "没有托层，上面的材料会被水冲走" }
+        ]
+      },
+      "answer": { "placements": { "sl1": "p1", "sl2": "p2", "sl3": "p3", "sl4": "p4" } },
+      "extra": { "layout": "free", "ordered": true, "critical": ["sl3"], "lockCorrect": false, "shuffleSeed": 5, "source": "人教版九年级上册 第四单元 跨学科实践活动 3" },
+      "explain": "水由上往下流，先除大颗粒、再除小颗粒、再吸附色素异味，最后由蓬松棉托住。净化后的水仍含可溶性杂质，不是纯水，不能直接饮用。"
+    },
+    {
+      "id": "chemistry.g9.v1.u06.build.001",
+      "unit": 6,
+      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "itemType": "build",
+      "level": 2,
+      "title": "B6-1 实验室制取二氧化碳的装置",
+      "safety": "酸液不要接触皮肤；仅作示意，不在家操作。",
+      "options": {
+        "slots": [
+          { "id": "sl1", "acceptsKind": ["vessel"], "x": 0.15, "y": 0.60, "w": 0.2, "h": 0.25 },
+          { "id": "sl2", "acceptsKind": ["feed"], "x": 0.15, "y": 0.15, "w": 0.2, "h": 0.25 },
+          { "id": "sl3", "acceptsKind": ["stopper"], "x": 0.42, "y": 0.35, "w": 0.2, "h": 0.25 },
+          { "id": "sl4", "acceptsKind": ["collector"], "x": 0.70, "y": 0.55, "w": 0.2, "h": 0.25 }
+        ],
+        "parts": [
+          { "id": "p1", "kind": "vessel", "label": "锥形瓶", "hint": "固体与液体在瓶中反应，不需要加热" },
+          { "id": "p2", "kind": "vessel", "label": "蒸发皿", "hint": "蒸发皿不能塞紧并引出气体" },
+          { "id": "p3", "kind": "feed", "label": "长颈漏斗（下端伸入液面以下）", "hint": "加液仪器下端要被液体封住" },
+          { "id": "p4", "kind": "feed", "label": "长颈漏斗（下端在液面以上）", "hint": "气体会从漏斗口跑掉" },
+          { "id": "p5", "kind": "stopper", "label": "带导管的单孔塞", "hint": "塞子要把瓶口塞紧并引出气体" },
+          { "id": "p6", "kind": "collector", "label": "向上排空气法集气瓶（导管伸到瓶底）", "hint": "二氧化碳的密度比空气大" },
+          { "id": "p7", "kind": "collector", "label": "向下排空气法集气瓶", "hint": "想一想二氧化碳比空气重还是轻" }
+        ]
+      },
+      "answer": { "placements": { "sl1": "p1", "sl2": "p3", "sl3": "p5", "sl4": "p6" } },
+      "extra": { "layout": "free", "ordered": true, "critical": ["sl2", "sl4"], "lockCorrect": false, "shuffleSeed": 9, "source": "人教版九年级上册 第六单元 实验活动 3" },
+      "explain": "固体与液体常温反应不需要加热；加液仪器下端要伸入液面以下；二氧化碳密度比空气大，用向上排空气法收集，导管伸到瓶底。"
+    }
+  ],
+  "criticalTips": {
+    "chemistry.g9.v1.u04.build.001": "活性炭层负责吸附色素和异味，位置放错会让净水效果变差。",
+    "chemistry.g9.v1.u06.build.001": "加液仪器没被液体封住或收集方法选错，都收集不到纯净的二氧化碳。"
+  }
+}

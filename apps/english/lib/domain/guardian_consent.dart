@@ -30,12 +30,17 @@ class ConsentOutcome {
 }
 
 /// 传输层：提交同意。返回 HTTP 状态码；网络异常抛出。
-typedef SubmitConsentTransport =
-    Future<int> Function(String parentId, String studentId, String version);
+typedef SubmitConsentTransport = Future<int> Function(
+  String parentId,
+  String studentId,
+  String version,
+);
 
 /// 传输层：读取已记录的同意版本，没有记录返回 null。
-typedef LoadConsentTransport =
-    Future<String?> Function(String parentId, String studentId);
+typedef LoadConsentTransport = Future<String?> Function(
+  String parentId,
+  String studentId,
+);
 
 class GuardianConsentService {
   GuardianConsentService({

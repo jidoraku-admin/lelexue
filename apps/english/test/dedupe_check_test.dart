@@ -12,23 +12,28 @@ void main() {
 
   test('原创题通过', () {
     const q = DedupeItem(
-        stem: 'Which word do you say when you meet a friend?',
-        options: ['Hi', 'Bye', 'Sorry']);
+      stem: 'Which word do you say when you meet a friend?',
+      options: ['Hi', 'Bye', 'Sorry'],
+    );
     expect(checkDuplicate(q, [src]), isEmpty);
   });
 
   test('连续 8 词相同命中，7 词不命中（忽略大小写与标点）', () {
-    const eight =
-        DedupeItem(stem: 'Look: SAYS hello to mike in the morning at!');
+    const eight = DedupeItem(
+      stem: 'Look: SAYS hello to mike in the morning at!',
+    );
     expect(reasons(eight, [src]), contains(DedupeReason.sharedRun));
-    const seven =
-        DedupeItem(stem: 'says hello to mike in the morning, then play');
+    const seven = DedupeItem(
+      stem: 'says hello to mike in the morning, then play',
+    );
     expect(reasons(seven, [src]), isNot(contains(DedupeReason.sharedRun)));
   });
 
   test('选项完全相同（顺序无关）命中；只换一个词命中', () {
-    const same =
-        DedupeItem(stem: 'Pick one.', options: ['Thanks', 'Hello', 'Goodbye']);
+    const same = DedupeItem(
+      stem: 'Pick one.',
+      options: ['Thanks', 'Hello', 'Goodbye'],
+    );
     expect(reasons(same, [src]), contains(DedupeReason.sameOptions));
     const a = DedupeItem(stem: 'x', options: ['good morning to you', 'bye']);
     const b = DedupeItem(stem: 'y', options: ['good morning to all', 'bye']);
@@ -41,8 +46,12 @@ void main() {
   });
 
   test('只换人名或数字的同句式命中', () {
-    const s = DedupeItem(stem: 'Mike has 3 red apples and Amy has 5 green pears.');
-    const q = DedupeItem(stem: 'Tom has 4 red apples and Sam has 9 green pears.');
+    const s = DedupeItem(
+      stem: 'Mike has 3 red apples and Amy has 5 green pears.',
+    );
+    const q = DedupeItem(
+      stem: 'Tom has 4 red apples and Sam has 9 green pears.',
+    );
     expect(reasons(q, [s]), contains(DedupeReason.sameStructure));
   });
 

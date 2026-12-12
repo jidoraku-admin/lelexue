@@ -31,6 +31,11 @@
       "asset": "assets/data/ch04-dispersion-concept.json"
     },
     {
+      "id": "ch04-application",
+      "entryLabel": "第四章 应用关：镜子迷宫",
+      "asset": "assets/data/ch04-application.json"
+    },
+    {
       "id": "ch05-lens-concept",
       "entryLabel": "第五章 概念关：透镜",
       "asset": "assets/data/ch05-lens-concept.json"

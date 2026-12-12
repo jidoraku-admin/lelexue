@@ -74,9 +74,10 @@ bool isMeltPredictionCorrect(MeltTrend prediction, MeltCurve curve) =>
 String stateLabel(MeltCurve curve, int minute) {
   final p = curve.plateau;
   if (p == null) return '逐渐变软';
-  if (minute < p[0]) return '固';
+  final cooling = curve.temps.first > curve.temps.last; // 凝固：先液后固
+  if (minute < p[0]) return cooling ? '液' : '固';
   if (minute <= p[1]) return '固液共存';
-  return '液';
+  return cooling ? '固' : '液';
 }
 
 String meltConclusion(MeltTrend prediction, MeltCurve curve) {
@@ -88,3 +89,40 @@ String meltConclusion(MeltTrend prediction, MeltCurve curve) {
       ? '预测正确。$fact'
       : '预测与曲线不一致。$fact 想一想：吸收的热量用在了哪里？';
 }
+
+/// 熔点判读、晶体与非晶体判别两道选择小题（数据文件 questions）。
+class MeltQuestion {
+  const MeltQuestion({
+    required this.id,
+    required this.prompt,
+    required this.options,
+    required this.correctIndex,
+    required this.curveIndex,
+  });
+
+  factory MeltQuestion.fromJson(Map<String, dynamic> j) => MeltQuestion(
+    id: j['id'] as String,
+    prompt: j['prompt'] as String,
+    options: List<String>.from(j['options'] as List),
+    correctIndex: j['correctIndex'] as int,
+    curveIndex: j['curveIndex'] as int,
+  );
+
+  final String id;
+  final String prompt;
+  final List<String> options;
+  final int correctIndex;
+  final int curveIndex; // 依据的曲线下标，用于与数据核对
+
+  bool judge(int index) => index == correctIndex;
+}
+
+List<MeltQuestion> parseMeltQuestions(String source) => [
+  for (final q
+      in (jsonDecode(source) as Map<String, dynamic>)['questions'] as List)
+    MeltQuestion.fromJson(q as Map<String, dynamic>),
+];
+
+/// 5 题应用正确率 ≥80%（设计 2.4）得 2★。
+int meltStars(int correct, int total) =>
+    total >= 5 && correct / total >= 0.8 ? 2 : (correct > 0 ? 1 : 0);

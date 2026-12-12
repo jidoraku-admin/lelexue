@@ -4,11 +4,17 @@ import 'package:material_ui/material_ui.dart';
 
 import 'data/choice_level.dart';
 import 'lamp/lamp_guide.dart';
+import 'story/race_story.dart';
+import 'story/rest_reminder_banner.dart';
+import 'story/story_chain.dart';
 
 class ChoiceLevelPage extends StatefulWidget {
-  const ChoiceLevelPage({super.key, required this.level});
+  const ChoiceLevelPage({super.key, required this.level, this.story});
 
   final ChoiceLevel level;
+
+  /// 可选的前置动画故事段（PH-206）；为空则不显示入口。
+  final StorySegment? story;
 
   @override
   State<ChoiceLevelPage> createState() => _ChoiceLevelPageState();
@@ -52,13 +58,50 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
     });
   }
 
+  // 弹层可选观看，跳过或播完都不影响进度（视觉健康 0043）。
+  void _openStory(StorySegment seg) {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: SingleChildScrollView(
+          child: StoryChain(
+            segments: [seg],
+            service: echoServiceFor(),
+            animationKey: echoAnimationKey,
+            onFinished: (_) => Navigator.of(ctx).pop(),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final story = widget.story;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.level.title)),
+      appBar: AppBar(
+        title: Text(widget.level.title),
+        actions: [
+          if (story != null)
+            TextButton(
+              key: const Key('echo-story-open'),
+              onPressed: () => _openStory(story),
+              child: const Text('看回声故事'),
+            ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
-        child: _finished ? _buildSummary() : _buildQuestion(context),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // 休息提示（0043 第 5 条）：随故事挂接的第二章关卡显示，可关闭。
+            if (story != null) const RestReminderBanner(),
+            Expanded(
+              child: _finished ? _buildSummary() : _buildQuestion(context),
+            ),
+          ],
+        ),
       ),
     );
   }

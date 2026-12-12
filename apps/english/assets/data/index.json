@@ -17,6 +17,24 @@
       "code": "Unit 3",
       "title": "Toys",
       "validation": "not_checked"
+    },
+    {
+      "file": "unit4.json",
+      "code": "Unit 4",
+      "title": "Friends",
+      "validation": "not_checked"
+    },
+    {
+      "file": "unit5.json",
+      "code": "Unit 5",
+      "title": "Drinks and fruits",
+      "validation": "not_checked"
+    },
+    {
+      "file": "unit6.json",
+      "code": "Unit 6",
+      "title": "Food",
+      "validation": "not_checked"
     }
   ]
 }

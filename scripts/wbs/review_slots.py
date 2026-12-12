@@ -174,8 +174,12 @@ def actions_state(self_run, cap):
     return active, queued, running
 
 
-def recent_rows(hours=6):
-    """最近 hours 小时内已跑完的审核行运行（同一行不在短时间内反复派发，例如结论为「需修改」、等开发槽修复的行）。"""
+RECENT_HOURS = 1.5
+
+
+def recent_rows(hours=RECENT_HOURS):
+    """最近 hours 小时内已跑完的审核行运行（同一行不在短时间内反复派发，例如结论为「需修改」、等开发槽修复的行）。
+    原为 6 小时：被审行刚完成、审核行先跑了一次空转（幂等退出）时，要等 6 小时才再派，验收链整段停住（如 CH-30）。"""
     since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
     done = {}
     for page in range(1, 6):

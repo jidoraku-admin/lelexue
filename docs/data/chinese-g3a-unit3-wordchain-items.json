@@ -1,0 +1,275 @@
+{
+  "_meta": {
+    "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
+    "subject": "chinese",
+    "unit": "第 3 单元（人教版三年级上册）词语接龙，CH-33",
+    "source": "按 CH-07-a 同字接龙规则原创出 4 题；接龙字均为本单元生字，词语为含该生字的通用规范词语",
+    "note": "原创题目，不含课文原文（0003）；status=draft，发布需审核记录；知识点按题编码 k031–k034；链规则放 params.chain，keys 与 options 一一对应"
+  },
+  "items": [
+    {
+      "id": "chinese.g3a.u03.i301",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "chinese.g3.v1.u03.k031"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「婚」。起始词语「婚礼」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "婚事"
+        },
+        {
+          "text": "结婚"
+        },
+        {
+          "text": "途中"
+        },
+        {
+          "text": "倍数"
+        },
+        {
+          "text": "汪汪"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 9,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "婚礼",
+          "startKey": "婚",
+          "keys": [
+            "婚",
+            "婚",
+            "途",
+            "倍",
+            "汪"
+          ]
+        },
+        "hint": "看看哪些词语里也有「婚」字。"
+      },
+      "explanation": {
+        "text": "「婚事」「结婚」都含有「婚」字，可以接在「婚礼」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 第 9 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u03.i302",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "chinese.g3.v1.u03.k032"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「途」。起始词语「旅途」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "途中"
+        },
+        {
+          "text": "用途"
+        },
+        {
+          "text": "婚礼"
+        },
+        {
+          "text": "历史"
+        },
+        {
+          "text": "坚持"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 9,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "旅途",
+          "startKey": "途",
+          "keys": [
+            "途",
+            "途",
+            "婚",
+            "史",
+            "持"
+          ]
+        },
+        "hint": "看看哪些词语里也有「途」字。"
+      },
+      "explanation": {
+        "text": "「途中」「用途」都含有「途」字，可以接在「旅途」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 第 9 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u03.i303",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "chinese.g3.v1.u03.k033"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「持」。起始词语「坚持」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "持续"
+        },
+        {
+          "text": "支持"
+        },
+        {
+          "text": "讨厌"
+        },
+        {
+          "text": "委屈"
+        },
+        {
+          "text": "访问"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 9,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "坚持",
+          "startKey": "持",
+          "keys": [
+            "持",
+            "持",
+            "讨",
+            "屈",
+            "访"
+          ]
+        },
+        "hint": "看看哪些词语里也有「持」字。"
+      },
+      "explanation": {
+        "text": "「持续」「支持」都含有「持」字，可以接在「坚持」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 第 9 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u03.i304",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "chinese.g3.v1.u03.k034"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「偶」。起始词语「偶然」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "偶尔"
+        },
+        {
+          "text": "木偶"
+        },
+        {
+          "text": "缝补"
+        },
+        {
+          "text": "喵喵"
+        },
+        {
+          "text": "疯狂"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 8,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "偶然",
+          "startKey": "偶",
+          "keys": [
+            "偶",
+            "偶",
+            "缝",
+            "喵",
+            "疯"
+          ]
+        },
+        "hint": "看看哪些词语里也有「偶」字。"
+      },
+      "explanation": {
+        "text": "「偶尔」「木偶」都含有「偶」字，可以接在「偶然」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 第 8 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}

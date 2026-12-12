@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -24,6 +25,20 @@ void main() {
     }
   });
 
+  test('PH-202/203 解冻后核对：题目编号唯一，且不与应用关题干重复，音调与噪声点均覆盖', () {
+    final bank = _bank();
+    expect(bank.items.map((i) => i.id).toSet().length, bank.items.length);
+    final app = jsonDecode(File('assets/data/ch02-sound-application.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final prompts = [for (final q in app['questions'] as List) (q as Map)['prompt'] as String];
+    for (final it in bank.items) {
+      expect(prompts.any((p) => it.stem.contains(p)), isFalse, reason: it.id);
+    }
+    for (final kp in ['physics.g8.v1.u02.k003', 'physics.g8.v1.u02.k006']) {
+      expect(bank.items.where((i) => i.knowledgePoint == kp).length, 3, reason: kp);
+    }
+  });
+
   test('间隔复习联调：到期知识点生成复习卡，3 点 × 2 题', () {
     final book = PhysicsReviewBook();
     for (final kp in ch02KnowledgePointNames.keys.take(4)) {
@@ -44,5 +59,18 @@ void main() {
         home: ReviewPage(
             title: '第二章 复习', session: const ReviewSession([]), onFinished: (_) {})));
     expect(find.text('第二章 复习'), findsOneWidget);
+  });
+
+  testWidgets('复习页：满 20 分钟弹出休息提示，可关闭（0043 第 5 条）', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+        home: ReviewPage(session: const ReviewSession([]), onFinished: (_) {})));
+    expect(find.byKey(const Key('rest-reminder')), findsNothing);
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(minutes: 1));
+    }
+    expect(find.byKey(const Key('rest-reminder')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('rest-reminder-dismiss')));
+    await tester.pump();
+    expect(find.byKey(const Key('rest-reminder')), findsNothing);
   });
 }

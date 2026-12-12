@@ -1,0 +1,26 @@
+{
+  "id": "ph-w5-telescope",
+  "title": "制作望远镜",
+  "objectDistance": 5000,
+  "objectName": "校园远处的一棵树",
+  "safetyTip": "不要用望远镜直接看太阳。",
+  "slots": [
+    {"id": "objective", "label": "物镜（靠近被观测物体）", "acceptsKind": ["convex"], "x": 0.15, "y": 0.5, "w": 0.3, "h": 0.4},
+    {"id": "eyepiece", "label": "目镜（靠近眼睛）", "acceptsKind": ["convex"], "x": 0.55, "y": 0.5, "w": 0.3, "h": 0.4}
+  ],
+  "parts": [
+    {"id": "convex30", "kind": "convex", "label": "凸透镜 焦距 30 厘米", "focal": 30},
+    {"id": "convex15", "kind": "convex", "label": "凸透镜 焦距 15 厘米", "focal": 15},
+    {"id": "convex5", "kind": "convex", "label": "凸透镜 焦距 5 厘米", "focal": 5},
+    {"id": "concave", "kind": "concave", "label": "凹透镜"},
+    {"id": "plane", "kind": "plane", "label": "平面镜"}
+  ],
+  "bounceTip": "本项目用两组凸透镜。",
+  "gapOffsets": [-10, -5, 0, 5, 10],
+  "predictOptions": ["倒立缩小的实像", "倒立放大的实像", "正立放大的虚像"],
+  "summary": {
+    "q": "望远镜的两步原理是哪一个？",
+    "options": ["物镜成像、目镜放大", "目镜成像、物镜放大", "两个镜子都只起遮光作用"],
+    "answer": 0
+  }
+}

@@ -4,9 +4,16 @@ import 'package:material_ui/material_ui.dart';
 import 'ch03_melting_observation.dart';
 
 class Ch03MeltingObservationPage extends StatefulWidget {
-  const Ch03MeltingObservationPage({super.key, required this.curve});
+  const Ch03MeltingObservationPage({
+    super.key,
+    required this.curve,
+    this.onCompared,
+  });
 
   final MeltCurve curve;
+
+  /// 对照后回调预测是否正确（一次对照记 1 题）。
+  final ValueChanged<bool>? onCompared;
 
   @override
   State<Ch03MeltingObservationPage> createState() =>
@@ -71,7 +78,12 @@ class _Ch03MeltingObservationPageState
             ElevatedButton(
               key: const Key('melt-compare'),
               onPressed: _seenAll && !_compared
-                  ? () => setState(() => _compared = true)
+                  ? () {
+                      setState(() => _compared = true);
+                      widget.onCompared?.call(
+                        isMeltPredictionCorrect(_prediction!, c),
+                      );
+                    }
                   : null,
               child: const Text('对照预测'),
             ),

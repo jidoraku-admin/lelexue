@@ -1,0 +1,398 @@
+{
+ "unit": "u04",
+ "itemType": "listen_choose",
+ "audioNote": "stem.audio 为句子原文；Unit 4 示范音尚未入 assets/audio/audio_index.json，音频生成与核实归 WBS 9.6（英语-47）",
+ "validation": "not_checked: Unit 4 原文仅内部核验，保持 not_checked",
+ "questions": [
+  {
+   "id": "english.g3.v1.u04.lc001",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "This is my friend.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "问这是什么"
+    },
+    {
+     "text": "介绍自己的朋友"
+    },
+    {
+     "text": "道谢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "This is my friend. 是“这是我的朋友。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.lc002",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "I have a friend.",
+    "text": "听一听，说话人想告诉你什么？"
+   },
+   "options": [
+    {
+     "text": "他有一支铅笔"
+    },
+    {
+     "text": "他要去睡觉"
+    },
+    {
+     "text": "他有一个朋友"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "I have a friend. 是“我有一个朋友。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.lc003",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "She is my friend.",
+    "text": "听一听，说的人是谁？"
+   },
+   "options": [
+    {
+     "text": "她是我的朋友"
+    },
+    {
+     "text": "他是我的朋友"
+    },
+    {
+     "text": "这是我的书"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "She 是“她”，She is my friend. 是“她是我的朋友。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.lc004",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "He is my friend.",
+    "text": "听一听，说的人是男孩还是女孩？"
+   },
+   "options": [
+    {
+     "text": "女孩"
+    },
+    {
+     "text": "男孩"
+    },
+    {
+     "text": "听不出来"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "He 是“他”，说的是男孩。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.lc005",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "She is tall.",
+    "text": "听一听，她怎么样？"
+   },
+   "options": [
+    {
+     "text": "很矮"
+    },
+    {
+     "text": "很小"
+    },
+    {
+     "text": "很高"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "tall 是“高的”，She is tall. 是“她很高。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.lc006",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "She is short.",
+    "text": "听一听，下面哪一句和你听到的意思相反？"
+   },
+   "options": [
+    {
+     "text": "She is tall."
+    },
+    {
+     "text": "She is short."
+    },
+    {
+     "text": "She is big."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "short 是“矮的”，与 tall（高的）相反。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.lc007",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "She has big eyes and long hair.",
+    "text": "听一听，她有什么？"
+   },
+   "options": [
+    {
+     "text": "大耳朵和大鼻子"
+    },
+    {
+     "text": "大眼睛和长头发"
+    },
+    {
+     "text": "小眼睛和短头发"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "big eyes 是大眼睛，long hair 是长头发。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.lc008",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "He has big ears and a big nose.",
+    "text": "听一听，他有什么？"
+   },
+   "options": [
+    {
+     "text": "大眼睛和长头发"
+    },
+    {
+     "text": "小嘴巴"
+    },
+    {
+     "text": "大耳朵和大鼻子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "big ears 是大耳朵，a big nose 是大鼻子。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.lc009",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Who is your best friend?",
+    "text": "听一听，别人在问你什么？"
+   },
+   "options": [
+    {
+     "text": "你最好的朋友是谁"
+    },
+    {
+     "text": "你叫什么名字"
+    },
+    {
+     "text": "你几岁了"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Who is your best friend? 是“你最好的朋友是谁？”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  },
+  {
+   "id": "english.g3.v1.u04.lc010",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "What does he or she look like?",
+    "text": "听一听，别人想知道什么？"
+   },
+   "options": [
+    {
+     "text": "他或她在哪里"
+    },
+    {
+     "text": "他或她长什么样"
+    },
+    {
+     "text": "他或她几岁"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "What does he or she look like? 是“他或她长什么样？”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，题型参考：听句子选意思"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked"
+  }
+ ]
+}

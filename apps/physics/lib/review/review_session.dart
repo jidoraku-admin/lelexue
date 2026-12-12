@@ -52,6 +52,29 @@ const ch02KnowledgePointNames = <String, String>{
   'physics.g8.v1.u02.k006': '分贝与噪声控制',
 };
 
+/// 第三章复习题库文件（PH-306，物理-65）。
+const ch03ReviewAsset = 'assets/data/ch03-review.json';
+
+/// 第三章知识点名称（编号以 ch03-review.json 登记为准）。
+const ch03KnowledgePointNames = <String, String>{
+  'physics.g8.v1.u03.k001': '温度计原理与摄氏温度',
+  'physics.g8.v1.u03.k002': '晶体与非晶体、熔点',
+  'physics.g8.v1.u03.k003': '沸腾吸热且温度不变',
+  'physics.g8.v1.u03.k004': '升华、凝华与三态循环',
+};
+
+/// 第四章复习题库文件（PH-406，物理-68）。
+const ch04ReviewAsset = 'assets/data/ch04-review.json';
+
+/// 第四章知识点名称（编号以 ch04-review.json 登记为准）。
+const ch04KnowledgePointNames = <String, String>{
+  'physics.g8.v1.u04.k001': '光沿直线传播的条件',
+  'physics.g8.v1.u04.k002': '反射定律',
+  'physics.g8.v1.u04.k003': '平面镜成像特点',
+  'physics.g8.v1.u04.k004': '折射时光线偏折方向',
+  'physics.g8.v1.u04.k005': '白光色散与三原色',
+};
+
 /// 第五章复习题库文件（PH-504，物理-41）。
 const ch05ReviewAsset = 'assets/data/ch05-review.json';
 
@@ -63,6 +86,19 @@ const ch05KnowledgePointNames = <String, String>{
   'physics.g8.v1.u05.k004': '物距与成像性质',
   'physics.g8.v1.u05.k005': '近视的矫正',
   'physics.g8.v1.u05.k006': '远视的矫正',
+};
+
+/// 第六章复习题库文件（PH-605）。
+const ch06ReviewAsset = 'assets/data/ch06-review.json';
+
+/// 第六章知识点名称（编号以 ch06-review.json 登记为准）。
+const ch06KnowledgePointNames = <String, String>{
+  'physics.g8.v1.u06.k001': '天平的使用与读数',
+  'physics.g8.v1.u06.k002': '质量单位换算',
+  'physics.g8.v1.u06.k003': '密度定义与同种物质密度一定',
+  'physics.g8.v1.u06.k004': '密度公式的变形应用',
+  'physics.g8.v1.u06.k005': '量筒测不规则固体体积',
+  'physics.g8.v1.u06.k006': '用密度间接求质量或体积',
 };
 
 /// 复习题选取，按章注入知识点名称（PH-205 泛化；第一章为默认）。
@@ -80,11 +116,29 @@ class ReviewSelector {
         questionsPerPoint = 2,
         names = ch02KnowledgePointNames;
 
+  /// 第三章：知识点名称换为第三章，其余参数不变。
+  const ReviewSelector.ch03(this.bank)
+      : pointsPerSession = 3,
+        questionsPerPoint = 2,
+        names = ch03KnowledgePointNames;
+
+  /// 第四章：知识点名称换为第四章，其余参数不变。
+  const ReviewSelector.ch04(this.bank)
+      : pointsPerSession = 3,
+        questionsPerPoint = 2,
+        names = ch04KnowledgePointNames;
+
   /// 第五章：知识点名称换为第五章，其余参数不变。
   const ReviewSelector.ch05(this.bank)
       : pointsPerSession = 3,
         questionsPerPoint = 2,
         names = ch05KnowledgePointNames;
+
+  /// 第六章：知识点名称换为第六章，其余参数不变。
+  const ReviewSelector.ch06(this.bank)
+      : pointsPerSession = 3,
+        questionsPerPoint = 2,
+        names = ch06KnowledgePointNames;
 
   final QuestionBank bank;
   final int pointsPerSession;

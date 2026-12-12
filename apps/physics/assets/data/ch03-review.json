@@ -1,0 +1,545 @@
+{
+ "bank": "physics.g8.v1.u03.review",
+ "items": [
+  {
+   "id": "physics.g8.v1.u03.i801",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：常用液体温度计是根据什么原理制成的？"
+   },
+   "options": [
+    {
+     "text": "液体的热胀冷缩"
+    },
+    {
+     "text": "液体的蒸发"
+    },
+    {
+     "text": "液体的凝固"
+    },
+    {
+     "text": "液体的沸腾"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "液体受热膨胀、受冷收缩，液柱高度随温度变化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i802",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：摄氏温度规定，标准大气压下冰水混合物的温度是多少？"
+   },
+   "options": [
+    {
+     "text": "−10 ℃"
+    },
+    {
+     "text": "0 ℃"
+    },
+    {
+     "text": "10 ℃"
+    },
+    {
+     "text": "100 ℃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "标准大气压下冰水混合物为 0 ℃，沸水为 100 ℃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i803",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：室内 20 ℃，室外 −5 ℃，温差是多少？"
+   },
+   "options": [
+    {
+     "text": "15 ℃"
+    },
+    {
+     "text": "20 ℃"
+    },
+    {
+     "text": "25 ℃"
+    },
+    {
+     "text": "5 ℃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "温差 = 20 ℃ − (−5 ℃) = 25 ℃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i804",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：关于晶体，下列说法正确的是哪一项？"
+   },
+   "options": [
+    {
+     "text": "熔化时有固定的熔点"
+    },
+    {
+     "text": "熔化时没有固定熔点"
+    },
+    {
+     "text": "熔化时温度一直升高"
+    },
+    {
+     "text": "没有固定的凝固点"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "晶体有固定熔点，熔化时吸热但温度不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i805",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：某物质熔化时，温度在 80 ℃保持了 4 分钟不变，它的熔点是多少？"
+   },
+   "options": [
+    {
+     "text": "40 ℃"
+    },
+    {
+     "text": "80 ℃"
+    },
+    {
+     "text": "100 ℃"
+    },
+    {
+     "text": "60 ℃"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "温度保持不变的那一段对应的温度就是熔点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i806",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列哪种物质属于非晶体？"
+   },
+   "options": [
+    {
+     "text": "冰"
+    },
+    {
+     "text": "海波"
+    },
+    {
+     "text": "石蜡"
+    },
+    {
+     "text": "食盐"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "石蜡熔化时温度不断升高，没有固定熔点，是非晶体。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i807",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：水沸腾时，继续加热，水的温度会怎样？"
+   },
+   "options": [
+    {
+     "text": "不断升高"
+    },
+    {
+     "text": "保持不变"
+    },
+    {
+     "text": "不断降低"
+    },
+    {
+     "text": "先升后降"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "沸腾要吸热，但温度保持在沸点不变。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i808",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：水要持续沸腾，需要满足什么条件？"
+   },
+   "options": [
+    {
+     "text": "持续吸热"
+    },
+    {
+     "text": "持续放热"
+    },
+    {
+     "text": "不吸热也不放热"
+    },
+    {
+     "text": "降低气压"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "撤去热源后吸热停止，沸腾也就停止。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i809",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：水沸腾时温度保持 98 ℃不变，这个温度叫什么？"
+   },
+   "options": [
+    {
+     "text": "熔点"
+    },
+    {
+     "text": "凝固点"
+    },
+    {
+     "text": "沸点"
+    },
+    {
+     "text": "露点"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "液体沸腾时的温度叫沸点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i810",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：冬天窗玻璃上的冰花，是水蒸气直接变成固态形成的，这叫什么？"
+   },
+   "options": [
+    {
+     "text": "升华"
+    },
+    {
+     "text": "凝华"
+    },
+    {
+     "text": "液化"
+    },
+    {
+     "text": "凝固"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "气态直接变成固态叫凝华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i811",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：衣柜里的樟脑球会慢慢变小，这是什么物态变化？"
+   },
+   "options": [
+    {
+     "text": "熔化"
+    },
+    {
+     "text": "汽化"
+    },
+    {
+     "text": "升华"
+    },
+    {
+     "text": "液化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "固态直接变成气态叫升华。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i812",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列过程中，需要放热的是哪一个？"
+   },
+   "options": [
+    {
+     "text": "升华"
+    },
+    {
+     "text": "熔化"
+    },
+    {
+     "text": "汽化"
+    },
+    {
+     "text": "凝华"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "凝华、凝固、液化放热；升华、熔化、汽化吸热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章（概括，不入库原文）。每点第 3 题为备选。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
