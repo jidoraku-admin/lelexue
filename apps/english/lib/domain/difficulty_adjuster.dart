@@ -39,8 +39,7 @@ DifficultyOutcome adjustDifficulty(DifficultyState s, {required bool correct}) {
       return DifficultyOutcome(DifficultyState(difficulty: d));
     }
     return DifficultyOutcome(
-      DifficultyState(difficulty: s.difficulty, correctStreak: streak),
-    );
+        DifficultyState(difficulty: s.difficulty, correctStreak: streak));
   }
   final streak = s.wrongStreak + 1;
   if (streak >= wrongStreakToLower) {
@@ -48,6 +47,5 @@ DifficultyOutcome adjustDifficulty(DifficultyState s, {required bool correct}) {
     return DifficultyOutcome(DifficultyState(difficulty: d), explain: true);
   }
   return DifficultyOutcome(
-    DifficultyState(difficulty: s.difficulty, wrongStreak: streak),
-  );
+      DifficultyState(difficulty: s.difficulty, wrongStreak: streak));
 }

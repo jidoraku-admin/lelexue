@@ -152,8 +152,13 @@ void main() {
     });
 
     test('存储损坏时返回 false，不抛异常', () async {
-      SharedPreferences.setMockInitialValues({DailyPlanStore.key: 'not-json'});
-      final tracker = DailyPlanTracker(recorder: recorder, clock: () => d(3));
+      SharedPreferences.setMockInitialValues({
+        DailyPlanStore.key: 'not-json',
+      });
+      final tracker = DailyPlanTracker(
+        recorder: recorder,
+        clock: () => d(3),
+      );
       expect(await tracker.markTaskDone(taskId: learn1.id), isFalse);
       expect(await recorder.pending(), isEmpty);
     });

@@ -12,11 +12,9 @@ void main() {
   });
 
   testWidgets('徽章页使用 BadgeWall 与 CoinCounter', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: BadgeWallPage(owned: {badgeBossFirstTry}, coins: 5),
-      ),
-    );
+    await tester.pumpWidget(const MaterialApp(
+      home: BadgeWallPage(owned: {badgeBossFirstTry}, coins: 5),
+    ));
     expect(find.byType(BadgeWall), findsOneWidget);
     expect(find.byType(CoinCounter), findsOneWidget);
     expect(find.text('一次通过 Boss'), findsOneWidget);
@@ -28,14 +26,12 @@ void main() {
   });
 
   testWidgets('新授予徽章显示 RewardToast 并到时移除', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: BadgeWallPage(
-          owned: {badgeStreak3Days},
-          newlyGranted: {badgeStreak3Days},
-        ),
+    await tester.pumpWidget(const MaterialApp(
+      home: BadgeWallPage(
+        owned: {badgeStreak3Days},
+        newlyGranted: {badgeStreak3Days},
       ),
-    );
+    ));
     expect(find.byType(RewardToast), findsOneWidget);
     await tester.pump(const Duration(seconds: 4));
     await tester.pumpAndSettle();
@@ -43,9 +39,9 @@ void main() {
   });
 
   testWidgets('没有新徽章时不显示 RewardToast', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(home: BadgeWallPage(owned: {badgeStreak3Days})),
-    );
+    await tester.pumpWidget(const MaterialApp(
+      home: BadgeWallPage(owned: {badgeStreak3Days}),
+    ));
     expect(find.byType(RewardToast), findsNothing);
   });
 }

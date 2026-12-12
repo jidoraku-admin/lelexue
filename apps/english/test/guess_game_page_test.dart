@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   testWidgets('20 个问题：有玩法说明，候选词默认收起，可以提问', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(home: GuessGamePage(assetPath: 'assets/data/unit1.json')),
+      MaterialApp(
+        home: GuessGamePage(assetPath: 'assets/data/unit1.json'),
+      ),
     );
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 300)),

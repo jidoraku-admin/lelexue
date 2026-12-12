@@ -26,9 +26,9 @@ class EffectSpec {
 
 /// 返回超过闪烁上限的动效名称；空列表表示通过。
 List<String> findFlashViolations(Iterable<EffectSpec> effects) => [
-  for (final e in effects)
-    if (e.flashesPerSecond > maxFlashesPerSecond) e.name,
-];
+      for (final e in effects)
+        if (e.flashesPerSecond > maxFlashesPerSecond) e.name,
+    ];
 
 /// 运行时限频：返回允许使用的闪烁频率。
 /// 未成年人模式默认降低动效强度（0043 第 6 条），上限减半。

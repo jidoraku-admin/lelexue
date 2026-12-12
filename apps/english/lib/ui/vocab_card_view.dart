@@ -25,9 +25,7 @@ class VocabCardView extends StatelessWidget {
                     card.en,
                     key: const Key('vc-en'),
                     style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                    ),
+                        fontSize: 24, fontWeight: FontWeight.bold),
                   ),
                 ),
                 IconButton(

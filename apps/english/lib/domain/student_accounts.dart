@@ -107,7 +107,12 @@ class StudentAdminService {
     }
     final AdminResponse r;
     try {
-      r = await create(pid, studentId, normaliseLoginName(loginName), password);
+      r = await create(
+        pid,
+        studentId,
+        normaliseLoginName(loginName),
+        password,
+      );
     } catch (_) {
       return const StudentAdminOutcome.failure(StudentAdminError.network);
     }

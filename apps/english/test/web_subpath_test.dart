@@ -5,12 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 /// WBS 24.1：英语 Web 版按 hub 子路径契约（hub-contract §6.1）发布的自查。
 /// 契约条件 1：base 标签使用 FLUTTER_BASE_HREF 占位；条件 2：不使用以 / 开头的绝对资源路径。
 void main() {
-  List<File> dartFiles() =>
-      Directory('lib')
-          .listSync(recursive: true)
-          .whereType<File>()
-          .where((f) => f.path.endsWith('.dart'))
-          .toList();
+  List<File> dartFiles() => Directory('lib')
+      .listSync(recursive: true)
+      .whereType<File>()
+      .where((f) => f.path.endsWith('.dart'))
+      .toList();
 
   test('web/index.html 的 base 标签由构建脚本注入', () {
     final html = File('web/index.html').readAsStringSync();

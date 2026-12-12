@@ -5,9 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/opening_animation.dart';
 
 void main() {
-  final j = jsonDecode(
-    File('../../docs/data/english-opening-voice.json').readAsStringSync(),
-  ) as Map<String, dynamic>;
+  final j =
+      jsonDecode(
+            File('../../docs/data/english-opening-voice.json').readAsStringSync(),
+          )
+          as Map<String, dynamic>;
   final lines = (j['lines'] as List).cast<Map<String, dynamic>>();
 
   test('配音 manifest 与开场分镜逐镜对应（玩家名除外）', () {

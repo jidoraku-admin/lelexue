@@ -184,8 +184,7 @@ class DailyPlanLedger {
   factory DailyPlanLedger.fromJson(Map<String, dynamic> json) {
     final list = (json['days'] as List<dynamic>? ?? const []);
     final records = [
-      for (final raw in list)
-        DailyPlanDay.fromJson(raw as Map<String, dynamic>),
+      for (final raw in list) DailyPlanDay.fromJson(raw as Map<String, dynamic>),
     ];
     return DailyPlanLedger({for (final r in records) r.day: r});
   }

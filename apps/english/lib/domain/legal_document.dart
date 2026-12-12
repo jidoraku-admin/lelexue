@@ -20,11 +20,11 @@ class LegalDocument {
       reviewed && version.trim().isNotEmpty && body.trim().isNotEmpty;
 
   factory LegalDocument.fromJson(Map<String, dynamic> j) => LegalDocument(
-    title: (j['title'] as String?) ?? '',
-    version: (j['version'] as String?) ?? '',
-    reviewed: (j['reviewed'] as bool?) ?? false,
-    body: (j['body'] as String?) ?? '',
-  );
+        title: (j['title'] as String?) ?? '',
+        version: (j['version'] as String?) ?? '',
+        reviewed: (j['reviewed'] as bool?) ?? false,
+        body: (j['body'] as String?) ?? '',
+      );
 
   factory LegalDocument.parse(String source) =>
       LegalDocument.fromJson(jsonDecode(source) as Map<String, dynamic>);

@@ -20,8 +20,8 @@ class GateRound {
     int guards = 3,
     this.maxAttempts = 2,
   }) : questions = List.unmodifiable(
-         bank.where((q) => q.level == 2).take(guards),
-       ) {
+          bank.where((q) => q.level == 2).take(guards),
+        ) {
     _states = List.filled(questions.length, GateGuardState.waiting);
   }
 

@@ -77,9 +77,7 @@ void main() {
 
   test('空词表不开始', () async {
     final s = ReadAlongSession(
-      words: [],
-      recorder: FakeRecorder(MicPermission.granted),
-    );
+        words: [], recorder: FakeRecorder(MicPermission.granted));
     expect(await s.startRecording(), isFalse);
     expect(s.currentWord, isNull);
   });

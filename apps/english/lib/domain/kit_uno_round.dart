@@ -40,7 +40,8 @@ class KitUnoRound {
   int bestColorForHand() => _game.bestColorForHand();
 
   /// 能否出这张牌（只看，不上报）。
-  bool canPlay(UnoCard card) => card.isWild || _kitPlay(card, (_) {}) == true;
+  bool canPlay(UnoCard card) =>
+      card.isWild || _kitPlay(card, (_) {}) == true;
 
   kitm.GameCard _toCard(UnoCard c, int index) => kitm.GameCard(
     item: kitm.GameItem(

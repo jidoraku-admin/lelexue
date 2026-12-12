@@ -14,10 +14,13 @@ void main() {
   });
 
   test('字幕与配音数据文件的台词、时长一致', () {
-    final j = jsonDecode(
-      File('../../docs/data/english-u1-concept-anim-004-voice.json')
-          .readAsStringSync(),
-    ) as Map<String, dynamic>;
+    final j =
+        jsonDecode(
+              File(
+                '../../docs/data/english-u1-concept-anim-004-voice.json',
+              ).readAsStringSync(),
+            )
+            as Map<String, dynamic>;
     final subs = (j['subtitles'] as List).cast<Map<String, dynamic>>();
     expect(subs.length, concept004Segment.cues.length);
     for (var i = 0; i < subs.length; i++) {

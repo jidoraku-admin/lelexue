@@ -14,8 +14,8 @@ void main() {
 
   test('资产符合美术规范：viewBox、体积、无文字、无位图与外链', () {
     final svgs = dir.listSync().whereType<File>().where(
-      (f) => f.path.endsWith('.svg'),
-    );
+          (f) => f.path.endsWith('.svg'),
+        );
     expect(svgs.length, 6);
     for (final f in svgs) {
       final s = f.readAsStringSync();

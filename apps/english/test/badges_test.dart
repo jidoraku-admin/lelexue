@@ -5,11 +5,7 @@ void main() {
   DateTime d(int n) => DateTime(2026, 12, n, 9);
 
   test('一次通过 Boss 授予徽章，已有则不重复', () {
-    const f = BossPassFacts(
-      unit: 'u1',
-      attemptsUsed: 1,
-      weaknessCleared: false,
-    );
+    const f = BossPassFacts(unit: 'u1', attemptsUsed: 1, weaknessCleared: false);
     expect(badgesForBossPass(f, <String>{}), [badgeBossFirstTry]);
     expect(badgesForBossPass(f, {badgeBossFirstTry}), isEmpty);
   });

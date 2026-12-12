@@ -21,25 +21,10 @@ void main() {
     expect(starForAnswer(correct: true, hintUsed: false, earnedStar: 0), 1);
   });
   test('用提示的题不计入 2★、3★ 判定', () {
-    expect(
-      countsTowardStar(correct: true, hintUsed: true, targetStar: 2),
-      false,
-    );
-    expect(
-      countsTowardStar(correct: true, hintUsed: true, targetStar: 3),
-      false,
-    );
-    expect(
-      countsTowardStar(correct: true, hintUsed: false, targetStar: 2),
-      true,
-    );
-    expect(
-      countsTowardStar(correct: true, hintUsed: false, targetStar: 3),
-      true,
-    );
-    expect(
-      countsTowardStar(correct: false, hintUsed: false, targetStar: 2),
-      false,
-    );
+    expect(countsTowardStar(correct: true, hintUsed: true, targetStar: 2), false);
+    expect(countsTowardStar(correct: true, hintUsed: true, targetStar: 3), false);
+    expect(countsTowardStar(correct: true, hintUsed: false, targetStar: 2), true);
+    expect(countsTowardStar(correct: true, hintUsed: false, targetStar: 3), true);
+    expect(countsTowardStar(correct: false, hintUsed: false, targetStar: 2), false);
   });
 }

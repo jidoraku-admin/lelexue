@@ -12,9 +12,9 @@ const Map<String, String> englishBadgeNames = {
 
 /// 把已拥有的徽章编码转为共通 [BadgeView] 列表（顺序固定）。
 List<BadgeView> englishBadgeViews(Set<String> owned) => [
-  for (final e in englishBadgeNames.entries)
-    BadgeView(id: e.key, name: e.value, unlocked: owned.contains(e.key)),
-];
+      for (final e in englishBadgeNames.entries)
+        BadgeView(id: e.key, name: e.value, unlocked: owned.contains(e.key)),
+    ];
 
 /// 新授予徽章的提示文案；没有新徽章返回 null。不含考试成绩或提分表述。
 String? newBadgeMessage(Set<String> newlyGranted) {
@@ -67,9 +67,7 @@ class _BadgeWallPageState extends State<BadgeWallPage> {
           Padding(
             padding: const EdgeInsets.all(16),
             child: BadgeWall(
-              badges: englishBadgeViews(widget.owned),
-              crossAxisCount: 3,
-            ),
+                badges: englishBadgeViews(widget.owned), crossAxisCount: 3),
           ),
           if (message != null && !_toastDone)
             Positioned(

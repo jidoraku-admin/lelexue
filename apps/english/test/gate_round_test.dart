@@ -14,13 +14,13 @@ TransformQuestion _text(String id, String ans, {int level = 2}) =>
     );
 
 TransformQuestion _seq(String id) => TransformQuestion(
-  id: id,
-  stem: 's',
-  level: 2,
-  explanation: '',
-  tokens: const [('a', 'Hi'), ('b', 'Tom')],
-  order: const ['a', 'b'],
-);
+      id: id,
+      stem: 's',
+      level: 2,
+      explanation: '',
+      tokens: const [('a', 'Hi'), ('b', 'Tom')],
+      order: const ['a', 'b'],
+    );
 
 void main() {
   test('只取 2★ 题，最多守卫数', () {

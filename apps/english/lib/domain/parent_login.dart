@@ -114,12 +114,9 @@ class ParentLoginController implements StudentIdentity {
     LogoutTransport? logoutTransport,
     RefreshTransport? refreshTransport,
     ChangePasswordTransport? changePasswordTransport,
-  }) : _changePasswordTransport =
-           changePasswordTransport, // ignore: prefer_initializing_formals
-       _logoutTransport =
-           logoutTransport, // ignore: prefer_initializing_formals
-       _refreshTransport =
-           refreshTransport; // ignore: prefer_initializing_formals
+  }) : _changePasswordTransport = changePasswordTransport, // ignore: prefer_initializing_formals
+       _logoutTransport = logoutTransport, // ignore: prefer_initializing_formals
+       _refreshTransport = refreshTransport; // ignore: prefer_initializing_formals
 
   final LoginTransport _transport;
   final LogoutTransport? _logoutTransport;

@@ -13,11 +13,12 @@ import 'transform_page.dart';
 
 /// 题型路由注册（WBS 9.7，英语-31）：题库 itemType 到页面的唯一写入点。
 /// 新增题型只改这里。
-typedef QuestionPageBuilder = Widget Function(
-  String bankSource,
-  void Function(int score, int total)? onFinished,
-  void Function(String audioKey, double rate) onSpeak,
-);
+typedef QuestionPageBuilder =
+    Widget Function(
+      String bankSource,
+      void Function(int score, int total)? onFinished,
+      void Function(String audioKey, double rate) onSpeak,
+    );
 
 final Map<String, QuestionPageBuilder> questionRoutes = {
   'choose': (src, done, _) =>

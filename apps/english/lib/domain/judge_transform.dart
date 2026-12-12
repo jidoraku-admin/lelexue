@@ -27,8 +27,7 @@ ChooseJudgement judgeTransformText({
   required int level,
 }) {
   if (level != 2 && level != 3) return _invalid;
-  if (accepted.isEmpty || accepted.any((a) => _norm(a).isEmpty))
-    return _invalid;
+  if (accepted.isEmpty || accepted.any((a) => _norm(a).isEmpty)) return _invalid;
   if (input == null || _norm(input).isEmpty) return _invalid;
   final got = _norm(input);
   return accepted.any((a) => _norm(a) == got) ? _correct : _wrong;

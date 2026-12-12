@@ -1,21 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/judge_choose.dart';
 import 'package:lelexue_english/domain/judge_complete_dialogue.dart';
-import 'package:lelexue_english/domain/judge_listen_choose.dart'
-    show JudgeVerdict;
+import 'package:lelexue_english/domain/judge_listen_choose.dart' show JudgeVerdict;
 
 void main() {
-  ChooseJudgement judge({
-    int answer = 1,
-    int? chosen = 1,
-    int n = 3,
-    int level = 2,
-  }) => judgeCompleteDialogue(
-    answerIndex: answer,
-    chosen: chosen,
-    optionCount: n,
-    level: level,
-  );
+  ChooseJudgement judge({int answer = 1, int? chosen = 1, int n = 3, int level = 2}) =>
+      judgeCompleteDialogue(
+          answerIndex: answer, chosen: chosen, optionCount: n, level: level);
 
   test('2、3 星答对得 1 分', () {
     expect(judge().verdict, JudgeVerdict.correct);

@@ -53,33 +53,34 @@ void main() {
   });
 
   test('未登录家长：拒绝', () async {
-    final o = await svc(parent: _NoUser())
-        .give(studentId: 's1', confirmed: true);
+    final o = await svc(
+      parent: _NoUser(),
+    ).give(studentId: 's1', confirmed: true);
     expect(o.error, ConsentError.notParent);
   });
 
   test('网络异常与服务端拒绝', () async {
-    final net = await svc(submit: (a, b, c) async => throw Exception('x'))
-        .give(studentId: 's1', confirmed: true);
+    final net = await svc(
+      submit: (a, b, c) async => throw Exception('x'),
+    ).give(studentId: 's1', confirmed: true);
     expect(net.error, ConsentError.network);
-    final rej = await svc(submit: (a, b, c) async => 403)
-        .give(studentId: 's1', confirmed: true);
+    final rej = await svc(
+      submit: (a, b, c) async => 403,
+    ).give(studentId: 's1', confirmed: true);
     expect(rej.error, ConsentError.rejected);
   });
 
   test('有效同意：版本一致才算；过期、无记录、失败均未同意', () async {
     expect(await svc().hasValidConsent('s1'), isTrue);
-    expect(
-      await svc(load: (a, b) async => 'v0').hasValidConsent('s1'),
-      isFalse,
-    );
+    expect(await svc(load: (a, b) async => 'v0').hasValidConsent('s1'), isFalse);
     expect(
       await svc(load: (a, b) async => null).hasValidConsent('s1'),
       isFalse,
     );
     expect(
-      await svc(load: (a, b) async => throw Exception('x'))
-          .hasValidConsent('s1'),
+      await svc(
+        load: (a, b) async => throw Exception('x'),
+      ).hasValidConsent('s1'),
       isFalse,
     );
     expect(await svc(parent: _NoUser()).hasValidConsent('s1'), isFalse);

@@ -21,10 +21,12 @@ void main() {
   test('配音路径与 manifest 的文件名一致，开场镜无配音', () {
     final lines =
         (jsonDecode(
-              File('../../docs/data/english-u1-concept-anim-002-voice.json')
-                  .readAsStringSync(),
-            ) as Map)['lines']
-            as List;
+              File(
+                '../../docs/data/english-u1-concept-anim-002-voice.json',
+              ).readAsStringSync(),
+            )
+            as Map)['lines']
+        as List;
     for (final l in lines) {
       expect(
         ConceptAnimation002Page.voicePath(l['shot'] as String),

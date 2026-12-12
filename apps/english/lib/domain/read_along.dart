@@ -64,8 +64,7 @@ class ReadAlongSession {
   /// 回放自己的录音，播放后进入自检。
   Future<void> playBack() async {
     final p = _path;
-    if (_stage != ReadAlongStage.playback &&
-        _stage != ReadAlongStage.selfCheck) {
+    if (_stage != ReadAlongStage.playback && _stage != ReadAlongStage.selfCheck) {
       return;
     }
     if (p == null) return;

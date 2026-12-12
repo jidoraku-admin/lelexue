@@ -37,8 +37,8 @@ void main() {
 
   test('分镜图符合美术规范：viewBox、体积、无文字、无外链位图', () {
     final svgs = dir.listSync().whereType<File>().where(
-      (f) => f.path.endsWith('.svg'),
-    );
+          (f) => f.path.endsWith('.svg'),
+        );
     expect(svgs, isNotEmpty);
     for (final f in svgs) {
       final s = f.readAsStringSync();

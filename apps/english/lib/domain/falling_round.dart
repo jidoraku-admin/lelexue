@@ -31,7 +31,6 @@ class FallingRound {
 
   final List<GameItem> items;
   final int goal;
-
   /// 计分规则由调用方注入，框架本身不计分。
   final int Function(int streak) scoreForStreak;
   final Random _random;

@@ -34,12 +34,7 @@ void main() {
   });
 
   test('畸形响应按未成年人处理', () {
-    for (final bad in [
-      null,
-      'x',
-      <String, Object?>{},
-      {'minor': 'yes'},
-    ]) {
+    for (final bad in [null, 'x', <String, Object?>{}, {'minor': 'yes'}]) {
       final p = MinorModePolicy(MinorState.fromJson(bad));
       expect(p.active, isTrue);
       expect(p.isAllowed(GatedFeature.purchase), isFalse);

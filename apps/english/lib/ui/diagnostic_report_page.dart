@@ -22,10 +22,8 @@ class DiagnosticReportPageView extends StatelessWidget {
             const SizedBox(height: 12),
             Text(page.next, key: const Key('report-next')),
             const SizedBox(height: 12),
-            Text(
-              '已学习 ${page.studyMinutes} 分钟',
-              key: const Key('report-minutes'),
-            ),
+            Text('已学习 ${page.studyMinutes} 分钟',
+                key: const Key('report-minutes')),
             if (page.stoppedEarly) ...[
               const SizedBox(height: 12),
               const Text('本次诊断中途结束，结果仅供参考', key: Key('report-early')),

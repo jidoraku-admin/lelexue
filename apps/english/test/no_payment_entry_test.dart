@@ -5,32 +5,12 @@ import 'package:flutter_test/flutter_test.dart';
 // WBS 17.4（EN-T-089）：学生端无付费入口。
 // 检查界面层源码、入口与依赖中不出现付费相关词与插件。
 const _banned = [
-  '购买',
-  '付费',
-  '支付',
-  '充值',
-  '会员',
-  '订阅',
-  '价格',
-  '优惠',
-  '¥',
-  '￥',
-  '钻石',
-  'purchase',
-  'payment',
-  'subscri',
-  'premium',
-  'checkout',
-  'paywall',
+  '购买', '付费', '支付', '充值', '会员', '订阅', '价格', '优惠', '¥', '￥',
+  '钻石', 'purchase', 'payment', 'subscri', 'premium', 'checkout', 'paywall',
 ];
 const _bannedDeps = [
-  'in_app_purchase',
-  'purchases_flutter',
-  'flutter_stripe',
-  'pay',
-  'fluwx',
-  'tobias',
-  'razorpay_flutter',
+  'in_app_purchase', 'purchases_flutter', 'flutter_stripe', 'pay',
+  'fluwx', 'tobias', 'razorpay_flutter',
 ];
 
 void main() {

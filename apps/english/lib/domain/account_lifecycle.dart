@@ -27,11 +27,12 @@ class LifecycleOutcome {
 }
 
 /// 传输层：POST /parents/{parentId}/students/{studentId}/{freeze|unfreeze|delete}。
-typedef LifecycleTransport = Future<AdminResponse> Function(
-  String parentId,
-  String studentId,
-  LifecycleAction action,
-);
+typedef LifecycleTransport =
+    Future<AdminResponse> Function(
+      String parentId,
+      String studentId,
+      LifecycleAction action,
+    );
 
 /// 清除某学生在本机的英语学习数据（进度、错题、埋点队列等）。
 typedef LocalDataWipe = Future<void> Function(String studentId);

@@ -7,18 +7,15 @@ void main() {
 
   test('小雾怪三阶段形象齐全，命名合规', () {
     for (var i = 1; i <= 3; i++) {
-      expect(
-        File('${dir.path}/xiaowuguai-$i.svg').existsSync(),
-        isTrue,
-        reason: 'xiaowuguai-$i',
-      );
+      expect(File('${dir.path}/xiaowuguai-$i.svg').existsSync(), isTrue,
+          reason: 'xiaowuguai-$i');
     }
   });
 
   test('Boss 形象符合美术规范：viewBox、体积、无文字、无外链位图', () {
     final svgs = dir.listSync().whereType<File>().where(
-      (f) => f.path.endsWith('.svg'),
-    );
+          (f) => f.path.endsWith('.svg'),
+        );
     expect(svgs.length, 3);
     for (final f in svgs) {
       final s = f.readAsStringSync();

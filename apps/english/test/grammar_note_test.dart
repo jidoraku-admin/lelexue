@@ -8,17 +8,14 @@ void main() {
   });
 
   test('按句型取讲解', () {
-    expect(
-      grammarNotesForPattern("I'm ___.", unit1GrammarNotes).single.id,
-      'g-be-person',
-    );
+    expect(grammarNotesForPattern("I'm ___.", unit1GrammarNotes).single.id,
+        'g-be-person');
     expect(grammarNotesForPattern('Hello. / Hi.', unit1GrammarNotes), isEmpty);
   });
 
   test('空讲解被拒绝', () {
     expect(
-      () => GrammarNote(id: 'x', point: 'p', explanation: '', patterns: ['a']),
-      throwsArgumentError,
-    );
+        () => GrammarNote(id: 'x', point: 'p', explanation: '', patterns: ['a']),
+        throwsArgumentError);
   });
 }

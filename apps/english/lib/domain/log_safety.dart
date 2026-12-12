@@ -35,10 +35,8 @@ Map<String, Object> sanitizeLogRecord(Map<String, Object?> raw) {
 }
 
 /// 返回被丢弃的字段名，供自检与开发期提示。
-List<String> droppedFields(Map<String, Object?> raw) => [
-  for (final k in raw.keys)
-    if (!logFieldWhitelist.contains(k)) k,
-];
+List<String> droppedFields(Map<String, Object?> raw) =>
+    [for (final k in raw.keys) if (!logFieldWhitelist.contains(k)) k];
 
 /// 告警规则：错误率超过阈值且样本足够时告警。
 class AlertRule {

@@ -74,12 +74,10 @@ void main() {
     late StudentIdentity id;
     await tester.pumpWidget(
       MaterialApp(
-        home: Builder(
-          builder: (c) {
-            id = EnglishSession.identityOf(c);
-            return const SizedBox();
-          },
-        ),
+        home: Builder(builder: (c) {
+          id = EnglishSession.identityOf(c);
+          return const SizedBox();
+        }),
       ),
     );
     expect(id.userId, isNull);

@@ -5,12 +5,13 @@ import 'package:lelexue_english/domain/ruin_round.dart';
 import 'package:lelexue_english/domain/spaced_review.dart';
 
 Ruin _ruin(String kp, int n) => Ruin(
-  schedule: ReviewSchedule(knowledgePointId: kp, dueDay: DateTime(2026, 12, 5)),
-  questions: [
-    for (var i = 0; i < n; i++)
-      RuinQuestion(id: '$kp-$i', answerIndex: 0, optionCount: 3),
-  ],
-);
+      schedule: ReviewSchedule(
+          knowledgePointId: kp, dueDay: DateTime(2026, 12, 5)),
+      questions: [
+        for (var i = 0; i < n; i++)
+          RuinQuestion(id: '$kp-$i', answerIndex: 0, optionCount: 3),
+      ],
+    );
 
 void main() {
   final today = DateTime(2026, 12, 5);

@@ -45,7 +45,8 @@ List<String> badgesForBossPass(BossPassFacts facts, Set<String> owned) {
 bool hasStreakOfThree(Iterable<DateTime> studyDays) {
   final days = <DateTime>{
     for (final d in studyDays) DateTime.utc(d.year, d.month, d.day),
-  }.toList()..sort();
+  }.toList()
+    ..sort();
   var run = 0;
   DateTime? prev;
   for (final d in days) {
@@ -59,5 +60,5 @@ bool hasStreakOfThree(Iterable<DateTime> studyDays) {
 /// 连续三天徽章：满足且未拥有时授予。
 String? streakBadge(Iterable<DateTime> studyDays, Set<String> owned) =>
     !owned.contains(badgeStreak3Days) && hasStreakOfThree(studyDays)
-    ? badgeStreak3Days
-    : null;
+        ? badgeStreak3Days
+        : null;
