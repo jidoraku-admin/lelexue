@@ -37,6 +37,9 @@
 | story/ch3/f2-s1.svg | PH-U3-A-003 | 段2 F2-S1：两块料放进炉子；静态，无字 |
 | story/ch3/f2-s2.svg | PH-U3-A-003 | 段2 F2-S2：海波熔化，温度计液柱停住不动；静态，无字 |
 | story/ch3/f2-s3.svg | PH-U3-A-003 | 段2 F2-S3：石蜡边软边升温，液柱上升；静态，无字 |
+| story/ch3/f3-s1.svg | PH-U3-A-005 | 段3 F3-S1：烧杯里水加热冒出小气泡；静态，无字，无真实烹饪操作 |
+| story/ch3/f3-s2.svg | PH-U3-A-005 | 段3 F3-S2：沸腾后气泡变大，温度计液柱停在刻线；静态，无字 |
+| story/ch3/f3-s3.svg | PH-U3-A-005 | 段3 F3-S3：撤去热源，火焰消失，温度保持水平线；静态，无字 |
 | story/ch3/seg1-thermometer.svg | PH-U3-A-001 静态插图 | 段1温度计与冰水、热水两杯；静态，图内无字 |
 | story/ch3/seg2-melting.svg | PH-U3-A-003 静态插图 | 段2海波与石蜡两杯及温度计；静态，图内无字 |
 | story/ch3/seg3-boiling.svg | PH-U3-A-005 静态插图 | 段3烧杯沸腾冒泡与水蒸气；静态，图内无字，无真实烹饪操作 |
