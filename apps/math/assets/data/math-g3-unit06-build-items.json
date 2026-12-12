@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build（game-kit §10.5）",
+    "subject": "math",
+    "unit": "第 6 单元 分数的初步认识（人教版三年级上册）",
+    "note": "MA-13 第二批方块搭建 B5 分块拼分数 15 题；同分母，份数 2–8；按所摆份数区间判定；原创（0003）；status=draft"
+  },
+  "items": [
+    {"id": "math.g3.v1.u06.b001", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k001", "prompt": "把一个圆平均分成 2 份，摆出其中的 1 份（1/2）。", "hint": "平均分成 2 份，取 1 份。", "denominator": 2, "minCount": 1, "maxCount": 1},
+    {"id": "math.g3.v1.u06.b002", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k001", "prompt": "把一个长方形平均分成 4 份，摆出 1/4。", "hint": "1/4 就是 4 份里的 1 份。", "denominator": 4, "minCount": 1, "maxCount": 1},
+    {"id": "math.g3.v1.u06.b003", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k001", "prompt": "把一张纸平均分成 3 份，摆出 1/3。", "hint": "先数一数一共分成几份。", "denominator": 3, "minCount": 1, "maxCount": 1},
+    {"id": "math.g3.v1.u06.b004", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k001", "prompt": "把一个整体平均分成 8 份，摆出 1/8。", "hint": "8 份里取 1 份。", "denominator": 8, "minCount": 1, "maxCount": 1},
+    {"id": "math.g3.v1.u06.b005", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k001", "prompt": "把一个整体平均分成 5 份，摆出 1/5。", "hint": "只放 1 块份块。", "denominator": 5, "minCount": 1, "maxCount": 1},
+    {"id": "math.g3.v1.u06.b006", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k003", "prompt": "把一个整体平均分成 4 份，摆出 3/4。", "hint": "分母是 4，取 3 份。", "denominator": 4, "minCount": 3, "maxCount": 3},
+    {"id": "math.g3.v1.u06.b007", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k003", "prompt": "把一个整体平均分成 8 份，摆出 5/8。", "hint": "取 5 份。", "denominator": 8, "minCount": 5, "maxCount": 5},
+    {"id": "math.g3.v1.u06.b008", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k003", "prompt": "把一个整体平均分成 6 份，摆出 2/6。", "hint": "分子是几，就取几份。", "denominator": 6, "minCount": 2, "maxCount": 2},
+    {"id": "math.g3.v1.u06.b009", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k003", "prompt": "把一个整体平均分成 5 份，摆出 4/5。", "hint": "4 份在 5 份里。", "denominator": 5, "minCount": 4, "maxCount": 4},
+    {"id": "math.g3.v1.u06.b010", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k003", "prompt": "把一个整体平均分成 7 份，摆出 3/7。", "hint": "一共 7 个位置，放 3 块。", "denominator": 7, "minCount": 3, "maxCount": 3},
+    {"id": "math.g3.v1.u06.b011", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "把一个整体平均分成 4 份，摆出比 1/2 大、但不满的一份。", "hint": "1/2 是 2 份，要比它多。", "denominator": 4, "minCount": 3, "maxCount": 3},
+    {"id": "math.g3.v1.u06.b012", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "把一个整体平均分成 6 份，摆出比 1/2 小的一份（至少放 1 块）。", "hint": "1/2 是 3 份，要比它少。", "denominator": 6, "minCount": 1, "maxCount": 2},
+    {"id": "math.g3.v1.u06.b013", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "把一个整体平均分成 8 份，摆出比 1/2 大、但不满的一份。", "hint": "1/2 是 4 份。", "denominator": 8, "minCount": 5, "maxCount": 7},
+    {"id": "math.g3.v1.u06.b014", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "把一个整体平均分成 5 份，摆出比 3/5 大的一份。", "hint": "比 3 份多。", "denominator": 5, "minCount": 4, "maxCount": 5},
+    {"id": "math.g3.v1.u06.b015", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "把一个整体平均分成 8 份，摆出比 3/8 小的一份（至少放 1 块）。", "hint": "比 3 份少。", "denominator": 8, "minCount": 1, "maxCount": 2}
+  ]
+}
