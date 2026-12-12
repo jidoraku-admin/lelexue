@@ -191,7 +191,7 @@ void main() {
 
   test('第 3 节 #1：纯英文正确选项的单词均在词表或句型内（课文人名、冠词除外）', () {
     const allowed = <String>{
-      'amy', 'mike', 'sam', 'lily', 'tom', 'white', 'an', 'the', 'mouse', //
+      'amy', 'mike', 'sam', 'lily', 'tom', 'white', 'an', 'the', //
     };
     final vocab = jsonDecode(File(vocabFile).readAsStringSync()) as Map;
     final sent = jsonDecode(File(sentFile).readAsStringSync()) as Map;
