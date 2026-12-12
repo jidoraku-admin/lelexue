@@ -1,0 +1,129 @@
+// 第六章「测量液体和固体的密度」观测关（PH-603）：先预测，再排序测量步骤（S-21 SortOrder），
+// 最后对照读数算出密度。框架只管排序；密度由读数推出，不写死。
+import 'dart:convert';
+
+import 'package:shared/game_kit/game_kit.dart';
+
+class DensityPrediction {
+  const DensityPrediction(this.q, this.options, this.answer);
+
+  final String q;
+  final List<String> options;
+  final int answer;
+
+  bool isCorrect(int choice) => choice == answer;
+}
+
+/// 对照用读数。石块用 m、v1、v2；液体用 m1、m2、v。
+class DensityReading {
+  const DensityReading({this.m, this.m1, this.m2, this.v1, this.v2, this.v});
+
+  final double? m;
+  final double? m1;
+  final double? m2;
+  final double? v1;
+  final double? v2;
+  final double? v;
+
+  double get mass => m ?? (m2! - m1!);
+  double get volume => v ?? (v2! - v1!);
+
+  /// ρ = m / V，单位 g/cm³（1 mL = 1 cm³）。
+  double get density => mass / volume;
+}
+
+class DensitySort {
+  const DensitySort({
+    required this.id,
+    required this.stars,
+    required this.story,
+    required this.shuffleSeed,
+    required this.items,
+    required this.expectedOrder,
+    required this.groups,
+    required this.reading,
+  });
+
+  final String id;
+  final int stars;
+  final String story;
+  final int shuffleSeed;
+  final List<SortItem> items;
+  final List<String> expectedOrder;
+  final List<List<String>> groups;
+  final DensityReading reading;
+
+  SortConfig toConfig({
+    required AnswerReporter onAnswer,
+    SortResultReporter? onResult,
+  }) => SortConfig(
+    onAnswer: onAnswer,
+    id: id,
+    items: items,
+    expectedOrder: expectedOrder,
+    shuffleSeed: shuffleSeed,
+    groups: groups,
+    onResult: onResult,
+  );
+}
+
+class DensityData {
+  const DensityData(this.predictions, this.sorts);
+
+  final List<DensityPrediction> predictions;
+  final List<DensitySort> sorts;
+}
+
+DensityData parseDensityData(String source) {
+  final j = jsonDecode(source) as Map<String, dynamic>;
+  double? n(Map r, String k) => (r[k] as num?)?.toDouble();
+  DensityReading reading(Map r) => DensityReading(
+    m: n(r, 'm'),
+    m1: n(r, 'm1'),
+    m2: n(r, 'm2'),
+    v1: n(r, 'v1'),
+    v2: n(r, 'v2'),
+    v: n(r, 'v'),
+  );
+  return DensityData(
+    [
+      for (final p in j['predictions'] as List)
+        DensityPrediction((p as Map)['q'] as String, [
+          for (final o in p['options'] as List) o as String,
+        ], (p['answer'] as num).toInt()),
+    ],
+    [
+      for (final s in j['sorts'] as List)
+        DensitySort(
+          id: (s as Map)['id'] as String,
+          stars: (s['stars'] as num).toInt(),
+          story: s['story'] as String,
+          shuffleSeed: (s['shuffleSeed'] as num).toInt(),
+          items: [
+            for (final i in s['items'] as List)
+              SortItem(
+                id: (i as Map)['id'] as String,
+                label: i['label'] as String,
+                hint: i['hint'] as String?,
+              ),
+          ],
+          expectedOrder: [
+            for (final e in s['expectedOrder'] as List) e as String,
+          ],
+          groups: [
+            for (final g in s['groups'] as List)
+              [for (final e in g as List) e as String],
+          ],
+          reading: reading(s['reading'] as Map),
+        ),
+    ],
+  );
+}
+
+/// 对照文案：由读数算出质量、体积与密度。
+String densityConclusion(DensitySort s) {
+  final r = s.reading;
+  return '质量 ${r.mass.toStringAsFixed(0)} g，'
+      '体积 ${r.volume.toStringAsFixed(0)} cm³，'
+      'ρ = m / V = ${r.density.toStringAsFixed(2)} g/cm³。';
+}
