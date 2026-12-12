@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import 'build/build_page.dart';
 import 'mastery/mastery_publisher.dart';
 import 'mastery/mastery_tracker.dart';
 import 'progress/math_progress.dart';
@@ -45,6 +46,7 @@ class MathEntry extends StatefulWidget {
     required this.userId,
     required this.onExit,
     this.loadUnit01Source,
+    this.loadBuildSource,
     this.storage,
     this.masterySender,
     this.playIsland1Intro = true,
@@ -62,6 +64,9 @@ class MathEntry extends StatefulWidget {
 
   /// 第 1 单元数据读取方式；测试时可替换。
   final Future<String> Function()? loadUnit01Source;
+
+  /// 方块搭建题数据读取方式（MA-13）；为空则用包内资源。
+  final Future<String> Function()? loadBuildSource;
 
   /// 首次进入第 1 岛时播放入岛过场（MA-02-c，可跳过）；测试可关闭。
   final bool playIsland1Intro;
@@ -125,6 +130,25 @@ class _MathEntryState extends State<MathEntry> {
             nav.pop();
             openUnit();
           },
+        ),
+      ),
+    );
+  }
+
+  // MA-13：第 1 单元方块搭建练习分支，与选择题共用单元进度，不另设门槛（0045）。
+  void _openBuildPractice() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: const Text('方块搭建')),
+          body: BuildPracticeLoader(
+            loadSource:
+                widget.loadBuildSource ??
+                () => rootBundle.loadString(
+                  packageAssetPath(buildItemsAssetPath),
+                ),
+            onMasteryDrafts: _onMasteryDrafts,
+          ),
         ),
       ),
     );
@@ -235,6 +259,12 @@ class _MathEntryState extends State<MathEntry> {
             key: const Key('math-unit01'),
             onPressed: () => _openUnit(unitSpecFor(1)!),
             child: Text(unitSpecFor(1)!.entryText),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton(
+            key: const Key('math-build-practice'),
+            onPressed: _openBuildPractice,
+            child: const Text('方块搭建练习（第 1 单元）'),
           ),
           const SizedBox(height: 12),
           for (final u in mathUnitManifest.where((u) => u.unitNo > 1)) ...[
