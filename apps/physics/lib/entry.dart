@@ -18,6 +18,7 @@ import 'data/ch04_boss_questions.dart';
 import 'data/ch05_boss_questions.dart';
 import 'data/ch06_boss_questions.dart';
 import 'ch02_pitch_observation_page.dart';
+import 'ch02_workshop_soundproof_page.dart';
 import 'story/echo_story.dart';
 import 'choice_level_page.dart';
 import 'core/slice_progress.dart';
@@ -194,6 +195,15 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               ),
             ),
             child: const Text('第二章 观测：声音的音调（先预测再对照）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const Ch02WorkshopSoundproofPage(),
+              ),
+            ),
+            child: const Text('第二章 工坊：隔音房间模型'),
           ),
           const SizedBox(height: 12),
           ElevatedButton(
