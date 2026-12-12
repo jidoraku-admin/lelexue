@@ -39,6 +39,38 @@ void main() {
     expect(find.text('账号或口令不正确'), findsOneWidget);
   });
 
+  testWidgets('要求改口令：先改口令再回调成功', (t) async {
+    LoginSuccess? got;
+    final c = ParentLoginController(
+      (n, p) async => const LoginResponse(
+        status: 200,
+        userId: 'u1',
+        kind: 'PARENT',
+        sessionToken: 'tok',
+        mustChangePassword: true,
+      ),
+      changePasswordTransport: (u, o, n, k) async =>
+          const ChangePasswordResponse(200),
+    );
+    await t.pumpWidget(
+      MaterialApp(
+        home: ParentLoginPage(controller: c, onSuccess: (s) => got = s),
+      ),
+    );
+    await _enter(t, 'parent01', 'pass1234');
+    expect(got, isNull);
+    await t.enterText(find.byKey(const Key('parentNewPassword')), 'short');
+    await t.tap(find.byKey(const Key('parentChangeSubmit')));
+    await t.pumpAndSettle();
+    expect(find.text('新口令需 8–32 位，且不能与账号相同'), findsOneWidget);
+    expect(got, isNull);
+    await t.enterText(
+        find.byKey(const Key('parentNewPassword')), 'newpass5678');
+    await t.tap(find.byKey(const Key('parentChangeSubmit')));
+    await t.pumpAndSettle();
+    expect(got?.userId, 'u1');
+  });
+
   testWidgets('网络异常提示', (t) async {
     final c = ParentLoginController((n, p) async => throw Exception('x'));
     await t.pumpWidget(MaterialApp(home: ParentLoginPage(controller: c)));
