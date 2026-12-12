@@ -6,7 +6,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'ch03_boss_logic.dart';
+import 'story/frost_story.dart';
 import 'story/rest_reminder_banner.dart';
+import 'story/story_chain.dart';
 
 class Ch03BossPage extends StatefulWidget {
   const Ch03BossPage({
@@ -33,6 +35,23 @@ class _Ch03BossPageState extends State<Ch03BossPage> {
   List<Ch03BossPoint> _weak = const [];
   List<Ch03BossQuestion> _remediation = const [];
   int _remIndex = 0;
+
+  // 雾凇工坊（PH-306）：弹层可选观看，跳过或播完都不影响进度（0043）。
+  void _openStory() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        child: SingleChildScrollView(
+          child: StoryChain(
+            segments: frostStory,
+            service: frostServiceFor(),
+            animationKey: frostAnimationKey,
+            onFinished: (_) => Navigator.of(ctx).pop(),
+          ),
+        ),
+      ),
+    );
+  }
 
   void _answerChallenge(int chosen) {
     if (_chosen != null) return;
@@ -93,7 +112,16 @@ class _Ch03BossPageState extends State<Ch03BossPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('第三章 物态变化 · 章 Boss')),
+      appBar: AppBar(
+        title: const Text('第三章 物态变化 · 章 Boss'),
+        actions: [
+          TextButton(
+            key: const Key('frost-story-open'),
+            onPressed: _openStory,
+            child: const Text('看雾凇故事'),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
