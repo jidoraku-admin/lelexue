@@ -96,7 +96,7 @@ void main() {
       for (var pos = 0; pos < q.ring.length; pos++) {
         final labels = [
           for (final t in tester.widgetList<Text>(find.byType(Text)))
-            if (q.ring.contains(t.data)) t.data! as String,
+            if (q.ring.contains(t.data)) t.data!,
         ];
         if (labels[pos] != q.ring[pos]) {
           await tester.tap(find.text(labels[pos]));
