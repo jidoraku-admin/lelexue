@@ -30,5 +30,6 @@ ParentLoginController? createParentLoginController({
   return ParentLoginController(
     httpLoginTransport(baseUrl: u, client: client),
     logoutTransport: httpLogoutTransport(baseUrl: u, client: client),
+    refreshTransport: httpRefreshTransport(baseUrl: u, client: client),
   );
 }
