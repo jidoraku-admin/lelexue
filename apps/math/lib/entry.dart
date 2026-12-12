@@ -7,6 +7,7 @@ import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'build/build_page.dart';
+import 'build/occlusion_page.dart';
 import 'mastery/mastery_publisher.dart';
 import 'mastery/mastery_tracker.dart';
 import 'progress/math_progress.dart';
@@ -47,6 +48,7 @@ class MathEntry extends StatefulWidget {
     required this.onExit,
     this.loadUnit01Source,
     this.loadBuildSource,
+    this.loadOcclusionSource,
     this.storage,
     this.masterySender,
     this.playIsland1Intro = true,
@@ -67,6 +69,9 @@ class MathEntry extends StatefulWidget {
 
   /// 方块搭建题数据读取方式（MA-13）；为空则用包内资源。
   final Future<String> Function()? loadBuildSource;
+
+  /// B3 找被挡住方块题数据读取方式（MA-13）；为空则用包内资源。
+  final Future<String> Function()? loadOcclusionSource;
 
   /// 首次进入第 1 岛时播放入岛过场（MA-02-c，可跳过）；测试可关闭。
   final bool playIsland1Intro;
@@ -146,6 +151,24 @@ class _MathEntryState extends State<MathEntry> {
                 widget.loadBuildSource ??
                 () => rootBundle.loadString(
                   packageAssetPath(buildItemsAssetPath),
+                ),
+            onMasteryDrafts: _onMasteryDrafts,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openOcclusionPractice() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: const Text('找出被挡住的方块')),
+          body: OcclusionPracticeLoader(
+            loadSource:
+                widget.loadOcclusionSource ??
+                () => rootBundle.loadString(
+                  packageAssetPath(occlusionItemsAssetPath),
                 ),
             onMasteryDrafts: _onMasteryDrafts,
           ),
@@ -265,6 +288,12 @@ class _MathEntryState extends State<MathEntry> {
             key: const Key('math-build-practice'),
             onPressed: _openBuildPractice,
             child: const Text('方块搭建练习（第 1 单元）'),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton(
+            key: const Key('math-occlusion-practice'),
+            onPressed: _openOcclusionPractice,
+            child: const Text('找出被挡住的方块（第 1 单元）'),
           ),
           const SizedBox(height: 12),
           for (final u in mathUnitManifest.where((u) => u.unitNo > 1)) ...[
