@@ -5,6 +5,7 @@ import 'package:shared/game_kit/engines.dart';
 import 'package:shared/widgets/sort_order_view.dart';
 
 import 'ch03_sublimation_questions.dart';
+import 'mastery/mastery_settlement.dart';
 
 class Ch03SublimationPage extends StatefulWidget {
   const Ch03SublimationPage({super.key});
@@ -38,9 +39,13 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
     }
     final q = ch03SublimationSortQuestions[_index];
     _engine = SortEngine()
-      ..start(q.toConfig(onAnswer: (a) {
-        if (a.correct) _results.add(true);
-      }));
+      ..start(
+        q.toConfig(
+          onAnswer: (a) {
+            _results.add(a.correct);
+          },
+        ),
+      );
     _sortDone = false;
   }
 
@@ -140,6 +145,16 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
 
   Widget _summary() {
     final correct = _results.where((r) => r).length;
-    return Text('本关结束：答对 $correct / $_total');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('本关结束：答对 $correct / $_total'),
+        const SizedBox(height: 8),
+        Text(
+          settlementText(kind: MasteryKind.application, results: _results),
+          key: const Key('ch3s5-settlement'),
+        ),
+      ],
+    );
   }
 }

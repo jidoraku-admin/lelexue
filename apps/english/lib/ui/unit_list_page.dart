@@ -208,16 +208,6 @@ class _UnitListPageState extends State<UnitListPage> {
             onPressed: () => openParentLogin(context),
           ),
           IconButton(
-            key: const Key('openParentOverview'),
-            tooltip: '学习情况（家长）',
-            icon: const Icon(Icons.assessment),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const ParentOverviewPage(),
-              ),
-            ),
-          ),
-          IconButton(
             key: const Key('openStudentLogin'),
             tooltip: '学生登录',
             icon: const Icon(Icons.school),
@@ -228,6 +218,16 @@ class _UnitListPageState extends State<UnitListPage> {
             tooltip: '学生账号管理（家长）',
             icon: const Icon(Icons.manage_accounts),
             onPressed: () => openStudentAdmin(context),
+          ),
+          IconButton(
+            key: const Key('openParentOverview'),
+            tooltip: '孩子的学习情况',
+            icon: const Icon(Icons.insights),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const ParentOverviewPage(),
+              ),
+            ),
           ),
           PopupMenuButton<String>(
             key: const Key('openLegalMenu'),
