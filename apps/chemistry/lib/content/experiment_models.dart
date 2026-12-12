@@ -1,0 +1,224 @@
+import 'dart:convert';
+
+/// 第 2–7 单元新实验交互的数据模型（CX-01，设计稿 docs/product/chemistry-experiments-u2-u7.md §2）。
+/// 三类学科内交互：现象预测、变量控制、找错。题面一律数据化（0024）。
+
+String _str(Map<String, dynamic> m, String k) {
+  final v = m[k];
+  if (v is! String || v.trim().isEmpty) {
+    throw FormatException('字段 $k 必须是非空字符串');
+  }
+  return v;
+}
+
+List<dynamic> _list(Map<String, dynamic> m, String k) {
+  final v = m[k];
+  if (v is! List || v.isEmpty) throw FormatException('字段 $k 必须是非空数组');
+  return v;
+}
+
+Map<String, dynamic> _obj(Object? v) {
+  if (v is! Map<String, dynamic>) throw const FormatException('元素必须是对象');
+  return v;
+}
+
+/// 现象预测（X2-2、X3-1、X4-3、X6-1、X7-3）：先读安全提示，再选预测，再看结果与解释。
+class PredictionExperiment {
+  const PredictionExperiment({
+    required this.id,
+    required this.unit,
+    required this.safety,
+    required this.setup,
+    required this.options,
+    required this.answerIndex,
+    required this.explain,
+    required this.phenomenonKey,
+    required this.source,
+  });
+
+  factory PredictionExperiment.fromJson(Map<String, dynamic> m) {
+    final options = _list(m, 'options').cast<String>();
+    final answer = m['answer'];
+    if (answer is! int || answer < 0 || answer >= options.length) {
+      throw const FormatException('answer 必须是 options 的下标');
+    }
+    final safety = m['safety'];
+    if (safety != null && safety is! String) {
+      throw const FormatException('safety 必须是字符串');
+    }
+    return PredictionExperiment(
+      id: _str(m, 'id'),
+      unit: _str(m, 'unit'),
+      safety: (safety as String?) ?? '',
+      setup: _str(m, 'setup'),
+      options: options,
+      answerIndex: answer,
+      explain: _str(m, 'explain'),
+      phenomenonKey: _str(m, 'phenomenonKey'),
+      source: _str(m, 'source'),
+    );
+  }
+
+  final String id;
+  final String unit;
+
+  /// 非空时必须先展示并确认，才进入预测。
+  final String safety;
+  final String setup;
+  final List<String> options;
+  final int answerIndex;
+  final String explain;
+
+  /// 结果动画键（CX-02-d 分镜）。
+  final String phenomenonKey;
+  final String source;
+
+  bool get needsSafetyGate => safety.trim().isNotEmpty;
+  bool isCorrect(int selected) => selected == answerIndex;
+}
+
+/// 变量控制（X7-1）：恰好一个因素改变才是合格对照。
+class VariableControlExperiment {
+  const VariableControlExperiment({
+    required this.id,
+    required this.safety,
+    required this.factors,
+    required this.varied,
+    required this.expectedResult,
+    required this.explain,
+  });
+
+  factory VariableControlExperiment.fromJson(Map<String, dynamic> m) {
+    final factors = _list(m, 'factors').cast<String>();
+    final varied = _str(m, 'varied');
+    if (!factors.contains(varied)) {
+      throw const FormatException('varied 必须在 factors 中');
+    }
+    return VariableControlExperiment(
+      id: _str(m, 'id'),
+      safety: (m['safety'] as String?) ?? '',
+      factors: factors,
+      varied: varied,
+      expectedResult: _str(m, 'expectedResult'),
+      explain: _str(m, 'explain'),
+    );
+  }
+
+  final String id;
+  final String safety;
+  final List<String> factors;
+
+  /// 应当唯一改变的因素。
+  final String varied;
+  final String expectedResult;
+  final String explain;
+
+  /// 判定：[changed] 是学生设为「改变」的因素集合。
+  /// 返回 null 表示合格；否则返回错误说明（「你同时改变了 A 和 B」）。
+  String? judge(Set<String> changed) {
+    if (changed.length == 1 && changed.first == varied) return null;
+    if (changed.isEmpty) return '没有改变任何因素，无法比较。需要改变：$varied';
+    if (changed.length > 1) {
+      return '你同时改变了 ${changed.join(' 和 ')}，无法判断是哪一个起作用。';
+    }
+    return '本次应只改变 $varied，而不是 ${changed.first}。';
+  }
+}
+
+/// 找错热点（X4-1）。
+class Hotspot {
+  const Hotspot({
+    required this.id,
+    required this.label,
+    required this.isError,
+    required this.explain,
+  });
+
+  factory Hotspot.fromJson(Map<String, dynamic> m) {
+    final e = m['isError'];
+    if (e is! bool) throw const FormatException('isError 必须是布尔值');
+    return Hotspot(
+      id: _str(m, 'id'),
+      label: _str(m, 'label'),
+      isError: e,
+      explain: _str(m, 'explain'),
+    );
+  }
+
+  final String id;
+  final String label;
+  final bool isError;
+  final String explain;
+}
+
+class SpotErrorExperiment {
+  const SpotErrorExperiment({
+    required this.id,
+    required this.safety,
+    required this.hotspots,
+  });
+
+  factory SpotErrorExperiment.fromJson(Map<String, dynamic> m) {
+    final spots = _list(
+      m,
+      'hotspots',
+    ).map((e) => Hotspot.fromJson(_obj(e))).toList();
+    if (!spots.any((h) => h.isError)) {
+      throw const FormatException('hotspots 至少有一个错误处');
+    }
+    return SpotErrorExperiment(
+      id: _str(m, 'id'),
+      safety: (m['safety'] as String?) ?? '',
+      hotspots: spots,
+    );
+  }
+
+  final String id;
+  final String safety;
+  final List<Hotspot> hotspots;
+
+  int get errorCount => hotspots.where((h) => h.isError).length;
+}
+
+/// 一个单元的实验数据文件。
+class ExperimentSet {
+  const ExperimentSet({
+    required this.predictions,
+    required this.variableControls,
+    required this.spotErrors,
+  });
+
+  final List<PredictionExperiment> predictions;
+  final List<VariableControlExperiment> variableControls;
+  final List<SpotErrorExperiment> spotErrors;
+}
+
+/// 解析实验数据文本；格式不合法时抛出 FormatException，id 全局唯一。
+ExperimentSet parseExperimentSet(String raw) {
+  final root = _obj(jsonDecode(raw));
+  List<T> read<T>(String key, T Function(Map<String, dynamic>) f) {
+    final v = root[key];
+    if (v == null) return const [];
+    if (v is! List) throw FormatException('$key 必须是数组');
+    return v.map((e) => f(_obj(e))).toList();
+  }
+
+  final set = ExperimentSet(
+    predictions: read('predictions', PredictionExperiment.fromJson),
+    variableControls: read(
+      'variableControls',
+      VariableControlExperiment.fromJson,
+    ),
+    spotErrors: read('spotErrors', SpotErrorExperiment.fromJson),
+  );
+  final ids = <String>[
+    ...set.predictions.map((e) => e.id),
+    ...set.variableControls.map((e) => e.id),
+    ...set.spotErrors.map((e) => e.id),
+  ];
+  if (ids.isEmpty) throw const FormatException('至少包含一个实验');
+  if (ids.toSet().length != ids.length) {
+    throw const FormatException('实验 id 重复');
+  }
+  return set;
+}
