@@ -2,18 +2,20 @@
 // 部件：同一整体平均分成 N 份后的「份块」（同分母，N 取 2–8）；按所摆份数判定。
 import 'dart:convert';
 
-const int fractionMinDenominator = 2;
-const int fractionMaxDenominator = 8;
+const int fractionMinParts = 2;
+const int fractionMaxParts = 8;
+
+/// exact：摆出恰好 [FractionItem.count] 份；greater：摆出的份数比 [FractionItem.count] 份多。
+enum FractionMode { exact, greater }
 
 class FractionItem {
   const FractionItem({
     required this.id,
     required this.knowledgePointId,
     required this.prompt,
-    required this.denominator,
-    this.exact,
-    this.minParts,
-    this.maxParts,
+    required this.parts,
+    required this.mode,
+    required this.count,
     this.hint,
   });
 
@@ -21,37 +23,31 @@ class FractionItem {
   final String knowledgePointId;
   final String prompt;
 
-  /// 整体平均分成几份（2–8）；槽位数等于该值。
-  final int denominator;
+  /// 整体平均分成的份数 N（分母）。
+  final int parts;
+  final FractionMode mode;
 
-  /// 目标：摆出恰好 [exact] 份；或份数落在 [minParts]–[maxParts]（含）之间。
-  final int? exact;
-  final int? minParts;
-  final int? maxParts;
+  /// exact 为目标份数；greater 为比较基准份数（如比 1/2 大，N=4 时基准为 2）。
+  final int count;
   final String? hint;
 }
 
 class FractionResult {
-  const FractionResult({required this.correct, required this.count});
+  const FractionResult({required this.correct, required this.placed});
   final bool correct;
 
-  /// 学生当前摆出的份数；只用于「多了/少了」方向提示，不显示目标值。
-  final int count;
+  /// 学生当前摆出的份数；只用于提示，不显示目标。
+  final int placed;
 }
 
-/// [count] 为学生摆出的份块数。为 0 或超过总份数一律判错。
-FractionResult judgeFraction(FractionItem item, int count) {
-  var ok = count > 0 && count <= item.denominator;
-  if (ok) {
-    if (item.exact != null) {
-      ok = count == item.exact;
-    } else {
-      ok =
-          count >= (item.minParts ?? 1) &&
-          count <= (item.maxParts ?? item.denominator);
-    }
-  }
-  return FractionResult(correct: ok, count: count);
+/// [placed] 为学生摆出的份块数。超过整体份数判错；空盘判错。
+FractionResult judgeFraction(FractionItem item, int placed) {
+  final legal = placed > 0 && placed <= item.parts;
+  final ok = switch (item.mode) {
+    FractionMode.exact => placed == item.count,
+    FractionMode.greater => placed > item.count,
+  };
+  return FractionResult(correct: legal && ok, placed: placed);
 }
 
 final RegExp _kpPattern = RegExp(r'^math\.g\d{1,2}\.v[12]\.u\d{2}\.k\d{3}$');
@@ -81,35 +77,33 @@ List<FractionItem> parseFractionItems(String source) {
     if (!_kpPattern.hasMatch(kp)) {
       throw FormatException('$id：knowledgePoint 格式不合法');
     }
-    final d = e['denominator'];
-    if (d is! int || d < fractionMinDenominator || d > fractionMaxDenominator) {
-      throw FormatException('$id：denominator 须为 2–8 的整数');
+    final parts = e['parts'];
+    if (parts is! int || parts < fractionMinParts || parts > fractionMaxParts) {
+      throw FormatException(
+        '$id：parts 须为 $fractionMinParts–$fractionMaxParts 的整数',
+      );
     }
-    final exact = e['exact'];
-    final lo = e['minParts'];
-    final hi = e['maxParts'];
-    if ((exact != null) == (lo != null || hi != null)) {
-      throw FormatException('$id：exact 与 minParts/maxParts 必须二选一');
+    final mode = switch (e['mode']) {
+      'exact' => FractionMode.exact,
+      'greater' => FractionMode.greater,
+      _ => throw FormatException('$id：mode 须为 exact 或 greater'),
+    };
+    final count = e['count'];
+    if (count is! int || count < 1 || count > parts) {
+      throw FormatException('$id：count 须为 1 到 parts 的整数');
     }
-    if (exact != null && (exact is! int || exact < 1 || exact > d)) {
-      throw FormatException('$id：exact 须在 1–denominator 之间');
-    }
-    if (exact == null) {
-      final l = lo ?? 1;
-      final h = hi ?? d;
-      if (l is! int || h is! int || l < 1 || h > d || l > h) {
-        throw FormatException('$id：minParts/maxParts 范围不合法');
-      }
+    // greater 须至少存在一种正确摆法（基准份数 < 总份数）。
+    if (mode == FractionMode.greater && count >= parts) {
+      throw FormatException('$id：greater 的基准份数须小于 parts');
     }
     items.add(
       FractionItem(
         id: id,
         knowledgePointId: kp,
         prompt: prompt,
-        denominator: d,
-        exact: exact as int?,
-        minParts: lo as int?,
-        maxParts: hi as int?,
+        parts: parts,
+        mode: mode,
+        count: count,
         hint: e['hint'] as String?,
       ),
     );

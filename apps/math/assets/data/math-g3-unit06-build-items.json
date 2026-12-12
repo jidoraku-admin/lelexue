@@ -3,20 +3,14 @@
     "format": "question-model v1，itemType=math.build（game-kit §10.5）",
     "subject": "math",
     "unit": "第 6 单元 分数的初步认识（人教版三年级上册）",
-    "note": "MA-13 第二批方块搭建 B5 分块拼分数 12 题；同分母份块，份数 2–8；按所摆份数判定；原创（0003）；status=draft"
+    "note": "MA-13 第二批方块搭建 B5 分块拼分数 6 题；同一整体平均分成 N 份（N 取 2–8），按所摆份数判定；greater 题基准份数为与比较分数同分母的份数；原创（0003）；status=draft"
   },
   "items": [
-    {"id": "math.g3.v1.u06.b001", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k001", "prompt": "把一块饼平均分成 2 份，摆出其中的 1 份，也就是 1/2。", "hint": "每一块是整体的一半。", "denominator": 2, "exact": 1},
-    {"id": "math.g3.v1.u06.b002", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k001", "prompt": "把一块饼平均分成 4 份，摆出其中的 1 份，也就是 1/4。", "hint": "整体分成 4 份，只取 1 份。", "denominator": 4, "exact": 1},
-    {"id": "math.g3.v1.u06.b003", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k001", "prompt": "把一条彩带平均分成 3 份，摆出 2 份，也就是 2/3。", "hint": "取几份，就摆几块。", "denominator": 3, "exact": 2},
-    {"id": "math.g3.v1.u06.b004", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k003", "prompt": "整体平均分成 4 份，摆出 3/4。", "hint": "分子是 3，就取 3 份。", "denominator": 4, "exact": 3},
-    {"id": "math.g3.v1.u06.b005", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k003", "prompt": "整体平均分成 8 份，摆出 5/8。", "hint": "分母 8 是总份数，分子 5 是取的份数。", "denominator": 8, "exact": 5},
-    {"id": "math.g3.v1.u06.b006", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k003", "prompt": "整体平均分成 6 份，摆出 1/6。", "hint": "1/6 只取 1 份。", "denominator": 6, "exact": 1},
-    {"id": "math.g3.v1.u06.b007", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k003", "prompt": "整体平均分成 5 份，摆出 4/5。", "hint": "取 4 份，剩下 1 份不摆。", "denominator": 5, "exact": 4},
-    {"id": "math.g3.v1.u06.b008", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "整体平均分成 4 份，摆出比 1/2 大、但不摆满的一份。", "hint": "1/2 是 2 块，比它大就要多于 2 块。", "denominator": 4, "minParts": 3, "maxParts": 3},
-    {"id": "math.g3.v1.u06.b009", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "整体平均分成 8 份，摆出比 1/2 小的一份（至少摆 1 块）。", "hint": "1/2 是 4 块，比它小就要少于 4 块。", "denominator": 8, "minParts": 1, "maxParts": 3},
-    {"id": "math.g3.v1.u06.b010", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "整体平均分成 6 份，摆出比 1/2 大、但还没摆满的一份。", "hint": "1/2 是 3 块，再多一些，但不到 6 块。", "denominator": 6, "minParts": 4, "maxParts": 5},
-    {"id": "math.g3.v1.u06.b011", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "整体平均分成 2 份，摆出和 1/2 一样大的一份。", "hint": "整体分成 2 份，取 1 份。", "denominator": 2, "exact": 1},
-    {"id": "math.g3.v1.u06.b012", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "整体平均分成 8 份，摆出比 1/2 大、但不摆满的一份。", "hint": "1/2 是 4 块，比它大要超过 4 块。", "denominator": 8, "minParts": 5, "maxParts": 7}
+    {"id": "math.g3.v1.u06.b001", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k001", "prompt": "圆饼平均分成 2 份，请帮视视摆出它的 1/2。", "hint": "平均分成 2 份，取其中的 1 份。", "parts": 2, "mode": "exact", "count": 1},
+    {"id": "math.g3.v1.u06.b002", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k001", "prompt": "长条平均分成 4 份，摆出 3/4。", "hint": "分母 4 表示分成 4 份，分子 3 表示取 3 份。", "parts": 4, "mode": "exact", "count": 3},
+    {"id": "math.g3.v1.u06.b003", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k003", "prompt": "圆饼平均分成 8 份，摆出 5/8。", "hint": "数一数，要取几份。", "parts": 8, "mode": "exact", "count": 5},
+    {"id": "math.g3.v1.u06.b004", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k003", "prompt": "长条平均分成 6 份，摆出 1/6。", "hint": "只取 1 份。", "parts": 6, "mode": "exact", "count": 1},
+    {"id": "math.g3.v1.u06.b005", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "圆饼平均分成 4 份，摆出一个比 1/2 大的分数。", "hint": "1/2 就是 4 份里的 2 份，要比它多。", "parts": 4, "mode": "greater", "count": 2},
+    {"id": "math.g3.v1.u06.b006", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "长条平均分成 8 份，摆出一个比 1/2 大的分数。", "hint": "1/2 就是 8 份里的 4 份。", "parts": 8, "mode": "greater", "count": 4}
   ]
 }

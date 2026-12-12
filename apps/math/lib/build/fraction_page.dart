@@ -19,8 +19,10 @@ const String fractionKind = 'slice';
 String fractionFeedback(FractionItem item, Placements p) {
   final n = p.length;
   if (n == 0) return '先放几块试试吧。';
-  final lo = item.exact ?? item.minParts ?? 1;
-  return n < lo ? '摆得有点少了，再调一调。' : '摆得有点多了，再调一调。';
+  final tooFew = item.mode == FractionMode.exact
+      ? n < item.count
+      : n <= item.count;
+  return tooFew ? '摆得有点少了，再调一调。' : '摆得有点多了，再调一调。';
 }
 
 DragBuildConfig fractionConfigFor(
@@ -38,16 +40,12 @@ DragBuildConfig fractionConfigFor(
     id: item.id,
     layout: BuildLayout.grid,
     slots: [
-      for (var i = 0; i < item.denominator; i++)
+      for (var i = 0; i < item.parts; i++)
         DragSlot(id: 's$i', acceptsKind: const {fractionKind}, row: 0, col: i),
     ],
     parts: [
-      for (var k = 0; k < item.denominator; k++)
-        DragPart(
-          id: 'f-$k',
-          kind: fractionKind,
-          label: '1/${item.denominator} 块',
-        ),
+      for (var k = 0; k < item.parts; k++)
+        DragPart(id: 'f-$k', kind: fractionKind, label: '1/${item.parts} 块'),
     ],
     judge: (p) => JudgeResult(correct: judgeFraction(item, p.length).correct),
     shuffleSeed: seed,
