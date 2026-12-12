@@ -1,0 +1,140 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../domain/choose_question.dart';
+import '../domain/judge_listen_choose.dart' show JudgeVerdict;
+import '../domain/recognize_round.dart';
+import 'word_icon.dart';
+
+/// 1★ 认词·看图选词界面（WBS 8.2，英语-25）：把 [RecognizeRound] 的回合规则接到界面。
+///
+/// 一张静态图加 3–4 个候选词，每题只答一次，无倒计时；
+/// 答对道具渐亮一次（[RecognizeRound.correctGlowMs]），
+/// 答错高亮正确答案 [RecognizeRound.wrongRevealMs] 毫秒后进入下一题。
+/// 图用正确答案词的图标（word_icon.dart），有插画后在 [pictureFor] 替换。
+class RecognizePage extends StatefulWidget {
+  const RecognizePage({
+    super.key,
+    required this.questions,
+    this.pictureFor,
+    this.onFinished,
+  });
+
+  final List<ChooseQuestion> questions;
+
+  /// 自定义题图；缺省用正确答案词的图标。
+  final Widget Function(ChooseQuestion q)? pictureFor;
+
+  /// 回合结束回调：是否过关、答对数、题数。
+  final void Function(bool passed, int correct, int total)? onFinished;
+
+  @override
+  State<RecognizePage> createState() => _RecognizePageState();
+}
+
+class _RecognizePageState extends State<RecognizePage> {
+  late final RecognizeRound _round = RecognizeRound(widget.questions);
+  Timer? _timer;
+  bool _locked = false;
+  int? _reveal;
+  bool _glow = false;
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  void _choose(int index) {
+    if (_locked || _round.finished) return;
+    final verdict = _round.submit(index);
+    if (verdict == JudgeVerdict.invalid) return;
+    final ok = verdict == JudgeVerdict.correct;
+    setState(() {
+      _locked = true;
+      _reveal = _round.lastRevealIndex;
+      _glow = ok;
+    });
+    final ms =
+        ok ? RecognizeRound.correctGlowMs : RecognizeRound.wrongRevealMs;
+    _timer = Timer(Duration(milliseconds: ms), _advance);
+  }
+
+  void _advance() {
+    if (!mounted) return;
+    setState(() {
+      _locked = false;
+      _reveal = null;
+      _glow = false;
+    });
+    if (_round.finished) {
+      widget.onFinished?.call(
+        _round.passed,
+        _round.correctCount,
+        _round.questions.length,
+      );
+    }
+  }
+
+  Widget _picture(ChooseQuestion q) {
+    final custom = widget.pictureFor;
+    if (custom != null) return custom(q);
+    final word = q.options[q.answerIndex];
+    return AnimatedContainer(
+      key: const Key('rec-picture'),
+      duration: const Duration(milliseconds: RecognizeRound.correctGlowMs),
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: _glow ? Colors.amber.shade200 : Colors.grey.shade200,
+      ),
+      child: Icon(wordIcon(word), size: 96),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_round.questions.isEmpty) {
+      return const Center(child: Text('暂无看图选词题'));
+    }
+    if (_round.finished && !_locked) {
+      return Center(
+        key: const Key('rec-done'),
+        child: Text(
+          _round.passed
+              ? '过关！答对 ${_round.correctCount} / ${_round.questions.length}'
+              : '再来一次：答对 ${_round.correctCount} / ${_round.questions.length}',
+        ),
+      );
+    }
+    // 作答后 _round 已推进，展示刚答的那一题直到提示结束。
+    final shown = _locked ? _round.currentIndex - 1 : _round.currentIndex;
+    final q = _round.questions[shown];
+    return Column(
+      children: [
+        Text(
+          '第 ${shown + 1} / ${_round.questions.length} 题',
+          key: const Key('rec-progress'),
+        ),
+        const SizedBox(height: 16),
+        _picture(q),
+        const SizedBox(height: 16),
+        for (var i = 0; i < q.options.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: OutlinedButton(
+              key: Key('rec-option-$i'),
+              style: i == _reveal
+                  ? OutlinedButton.styleFrom(
+                      backgroundColor: Colors.green.shade200,
+                    )
+                  : null,
+              onPressed: _locked ? null : () => _choose(i),
+              child: Text(q.options[i]),
+            ),
+          ),
+      ],
+    );
+  }
+}
