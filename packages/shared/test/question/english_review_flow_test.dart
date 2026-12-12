@@ -323,4 +323,14 @@ void main() {
       }
     }
   });
+
+  test('第 2 节：knowledgePoints 至少 1 个且互不重复；itemType 已登记', () {
+    for (final q in all) {
+      final id = q['id'] as String;
+      final kps = (q['knowledgePoints'] as List).cast<String>();
+      expect(kps, isNotEmpty, reason: id);
+      expect(kps.toSet().length, kps.length, reason: id);
+      expect(registry.containsKey(q['itemType']), isTrue, reason: id);
+    }
+  });
 }
