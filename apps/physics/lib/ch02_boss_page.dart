@@ -3,10 +3,13 @@
 // 流程与第一章一致（docs/product/physics.md 第 2.2、2.3 节）：
 // 挑战 → 未达门槛则标出薄弱知识点 → 补救关全部答对 → 可再次挑战 → 通过后结束。
 // 不设时限与连击加成（docs/product/physics-ch2-new-gameplay-design.md 第 4 节）。
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'ch02_boss_logic.dart';
 import 'story/echo_story.dart';
+import 'story/rest_reminder.dart';
 import 'story/story_chain.dart';
 
 class Ch02BossPage extends StatefulWidget {
@@ -30,6 +33,26 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
   late Ch02BossAttempt _attempt = Ch02BossAttempt(widget.questions);
   int _index = 0;
   int? _chosen;
+
+  // 休息提示（0043 第 5 条）：页面停留累计满约 20 分钟弹出可关闭的远眺提示。
+  final PhysicsRestReminder _rest = PhysicsRestReminder();
+  Timer? _restTimer;
+  static const Duration _restTick = Duration(minutes: 1);
+
+  @override
+  void initState() {
+    super.initState();
+    _restTimer = Timer.periodic(_restTick, (_) {
+      _rest.addStudyTime(_restTick);
+      if (_rest.shouldShow && mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _restTimer?.cancel();
+    super.dispose();
+  }
 
   List<Ch02BossPoint> _weak = const [];
   List<Ch02BossQuestion> _remediation = const [];
@@ -124,6 +147,18 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (_rest.shouldShow)
+            Card(
+              key: const Key('rest-reminder'),
+              child: ListTile(
+                title: const Text('已经学了约 20 分钟，看看远处，休息一下眼睛吧。'),
+                trailing: TextButton(
+                  key: const Key('rest-reminder-dismiss'),
+                  onPressed: () => setState(_rest.dismiss),
+                  child: const Text('知道了'),
+                ),
+              ),
+            ),
           switch (_phase) {
             _Phase.challenge => _buildChallenge(context),
             _Phase.failed => _buildFailed(context),
