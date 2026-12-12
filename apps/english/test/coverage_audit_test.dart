@@ -144,6 +144,19 @@ void main() {
     });
   }
 
+  test('Unit 4 单词跟读示范音缺口清单（待 WBS 9.6 录制，补齐后改为 isEmpty）', () {
+    final json =
+        jsonDecode(File('assets/data/unit4.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final words = [
+      for (final w in json['words'] as List) (w as Map)['en'] as String,
+    ];
+    expect(audit.wordsWithoutModelAudio(words, audioKeys), [
+      'face', 'hair', 'eye', 'ear', 'nose', 'mouth', 'long', 'short', 'big', //
+      'small', 'tall', "let's", 'OK', 'his', 'he', 'or', 'her', 'are',
+    ]);
+  });
+
   test('口语映射审计：忽略大小写与标点，缺示范音的单词会被列出', () {
     expect(audit.wordsWithoutModelAudio(['Bye', 'zebra'], ['Bye!', 'Good']), [
       'zebra',
