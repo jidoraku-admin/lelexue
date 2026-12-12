@@ -52,6 +52,14 @@ void main() {
     expect(d.gapOffsets.length, 5);
   });
 
+  test('星级：第 1–2 次且预测对 3★，第 3–4 次或预测错 2★，其余 1★', () {
+    expect(telescopeStars(attempt: 1, predictionOk: true), 3);
+    expect(telescopeStars(attempt: 2, predictionOk: true), 3);
+    expect(telescopeStars(attempt: 2, predictionOk: false), 2);
+    expect(telescopeStars(attempt: 4, predictionOk: true), 2);
+    expect(telescopeStars(attempt: 5, predictionOk: true), 1);
+  });
+
   testWidgets('页面：显示搭建界面与安全提示', (tester) async {
     await tester.binding.setSurfaceSize(const Size(900, 2400));
     await tester.pumpWidget(
