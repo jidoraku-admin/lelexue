@@ -123,6 +123,15 @@ void main() {
     }
   });
 
+  test('第 3 节 #5：sequence 答案顺序覆盖全部选项，选项 id 互不相同', () {
+    for (final q in byKind(all, 'sequence')) {
+      final ids = (q['options'] as List).map((o) => (o as Map)['id']).toList();
+      final order = (q['answer'] as Map)['order'] as List;
+      expect(ids.toSet().length, ids.length, reason: q['id'] as String);
+      expect(order.length, ids.length, reason: q['id'] as String);
+    }
+  });
+
   test('第 3 节 #5：text 答案 accepted 非空、去空白后不重复', () {
     final tx = byKind(all, 'text').toList();
     expect(tx, isNotEmpty);
