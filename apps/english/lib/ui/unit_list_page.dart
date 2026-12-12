@@ -16,6 +16,7 @@ import 'english_session.dart';
 import 'guardian_consent_page.dart';
 import 'legal_page.dart';
 import 'parent_login_page.dart';
+import 'parent_overview_page.dart';
 import 'student_admin_page.dart';
 import 'student_login_page.dart';
 import 'unit_map_page.dart';
@@ -217,6 +218,16 @@ class _UnitListPageState extends State<UnitListPage> {
             tooltip: '学生账号管理（家长）',
             icon: const Icon(Icons.manage_accounts),
             onPressed: () => openStudentAdmin(context),
+          ),
+          IconButton(
+            key: const Key('openParentOverview'),
+            tooltip: '孩子的学习情况',
+            icon: const Icon(Icons.insights),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const ParentOverviewPage(),
+              ),
+            ),
           ),
           PopupMenuButton<String>(
             key: const Key('openLegalMenu'),
