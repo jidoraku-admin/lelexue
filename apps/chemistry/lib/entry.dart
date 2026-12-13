@@ -1,10 +1,14 @@
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'config.dart';
+import 'content/build_loader.dart';
 import 'content/chemistry_guide.dart';
+import 'content/experiment_models.dart';
+import 'content/sort_loader.dart';
+import 'content/unit2_experiment_loader.dart';
 import 'content/question.dart';
 import 'content/unit1_question_loader.dart';
 import 'content/unit_manifest.dart';
@@ -17,6 +21,9 @@ import 'slices/e1_collect_method/e1_page.dart';
 import 'slices/e2_h2o2_oxygen/e2_page.dart';
 import 'slices/e3_oxygen_test/e3_page.dart';
 import 'slices/e4_charcoal_iron/e4_page.dart';
+import 'slices/experiment/prediction_page.dart';
+import 'slices/f01_build/build_page.dart';
+import 'slices/f02_sort/sort_page.dart';
 import 'slices/progress_page.dart';
 import 'slices/quiz_page.dart';
 import 'slices/review/review_page.dart';
@@ -86,6 +93,18 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   late final Future<_UnitsData> _units = _loadUnits(rootBundle);
   // 第二单元题目（C2-05 起 2★ 来自数据文件，0024）。
   late final Future<UnitQuestionSet> _unit2 = loadUnitQuestions(rootBundle, 2);
+
+  late final Future<_PlayEntries> _play = _loadPlay(rootBundle);
+
+  Widget _playButton(String label, Widget Function() page) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: ElevatedButton(
+      onPressed: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => page())),
+      child: Text(label),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -184,6 +203,35 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             MaterialPageRoute(builder: (_) => U1MatchLoader(scoring: _scoring)),
           ),
           child: const Text('U1 仪器配对 仪器与用途'),
+        ),
+        const SizedBox(height: 24),
+        // 实验与玩法页入口（C-IN-1）：现象预测、拖拽搭建、步骤排序，题目来自第 2 单元数据文件。
+        FutureBuilder<_PlayEntries>(
+          future: _play,
+          builder: (context, snap) {
+            final data = snap.data;
+            if (data == null) return const SizedBox.shrink();
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final e in data.predictions)
+                  _playButton(
+                    '现象预测 ${e.id}',
+                    () => PredictionPage(experiment: e),
+                  ),
+                for (final q in data.builds)
+                  _playButton(
+                    '拖拽搭建 ${q.title}',
+                    () => BuildPage(scoring: _scoring, question: q),
+                  ),
+                for (final q in data.sorts)
+                  _playButton(
+                    '步骤排序 ${q.title}',
+                    () => SortPage(scoring: _scoring, question: q),
+                  ),
+              ],
+            );
+          },
         ),
         const SizedBox(height: 24),
         // 单元动画入口（C-IN-3）：第 2–7 单元各一段动画，可跳过。
@@ -292,6 +340,23 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       ],
     );
   }
+}
+
+/// 实验与玩法页的题目集合（C-IN-1）。
+class _PlayEntries {
+  const _PlayEntries(this.predictions, this.builds, this.sorts);
+  final List<PredictionExperiment> predictions;
+  final List<BuildQuestion> builds;
+  final List<SortQuestion> sorts;
+}
+
+Future<_PlayEntries> _loadPlay(AssetBundle bundle) async {
+  final exp = await loadUnit2Experiments(bundle);
+  return _PlayEntries(
+    exp.predictions,
+    await loadUnit2Builds(bundle),
+    await loadUnit2Sorts(bundle),
+  );
 }
 
 /// 第一单元可用于 3★ 复习的题库（复习题只从第一单元题库取，0035 第 7 条）。
