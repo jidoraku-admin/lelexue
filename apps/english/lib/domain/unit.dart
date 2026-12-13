@@ -29,6 +29,7 @@ class Question {
     required this.explanation,
     this.knowledgePointId,
     this.picture,
+    this.hint,
   });
 
   final String id;
@@ -39,6 +40,9 @@ class Question {
 
   /// 看图选词：若非空，表示以该英文词的图标作为题面（选项为英文词）。
   final String? picture;
+
+  /// 提示（WBS 10.2）：指向规则、不直接给答案；为 null 表示本题没有提示。
+  final String? hint;
 
   /// 所属知识点编码（格式 english.g<年级>.v<册>.u<单元>.k<序号>）。
   /// 未标注的题目（如认词题）为 null，不参与掌握记录。
@@ -51,6 +55,7 @@ class Question {
     answer: json['answer'] as int,
     explanation: json['explanation'] as String,
     knowledgePointId: json['knowledgePointId'] as String?,
+    hint: json['hint'] as String?,
   );
 }
 

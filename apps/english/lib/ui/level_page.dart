@@ -70,6 +70,9 @@ class _LevelPageState extends State<LevelPage> {
       ? SkillCardContext.review
       : SkillCardContext.practice;
 
+  bool get _canUseHint =>
+      !run.lastCorrect && !run.hintUsedOnCurrent && run.current.hint != null;
+
   bool get _canUseCard {
     final kp = run.current.knowledgePointId;
     return kp != null &&
@@ -320,6 +323,24 @@ class _LevelPageState extends State<LevelPage> {
               ),
             ),
           if (run.feedback != null && !run.lastCorrect) _wrongCards(q),
+          if (_canUseHint)
+            OutlinedButton.icon(
+              key: const ValueKey('use-hint'),
+              onPressed: () => setState(run.useHint),
+              icon: const Icon(Icons.lightbulb_outline),
+              label: const Text('看提示（本题最多 1★）'),
+            ),
+          if (run.hintUsedOnCurrent)
+            Container(
+              key: const ValueKey('hint-text'),
+              margin: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.amber.shade50,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text('提示：${q.hint}'),
+            ),
           if (_canUseCard)
             OutlinedButton.icon(
               key: const ValueKey('use-skill-card'),

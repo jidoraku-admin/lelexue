@@ -1,4 +1,5 @@
 import 'difficulty_adjuster.dart';
+import 'hint_rule.dart';
 import 'unit.dart';
 
 /// 一次关卡挑战（v0.16 §2.3）。
@@ -44,6 +45,9 @@ class LevelRun {
   /// 但仍计入通过线（1★）。
   bool cardUsedOnCurrent = false;
 
+  /// 本题是否用了提示（WBS 10.2）。用提示的题最多计 1★，不计入 2★、3★ 的判定。
+  bool hintUsedOnCurrent = false;
+
   /// 首次即答对、但用过卡的题数：通过线照算，星级判定里扣除。
   int _cardFirstTryCorrect = 0;
 
@@ -54,6 +58,14 @@ class LevelRun {
   bool useSkillCard() {
     if (finished || lastCorrect || cardUsedOnCurrent) return false;
     cardUsedOnCurrent = true;
+    return true;
+  }
+
+  /// 对当前题使用提示。题目没有提示、已答对或已用过则无效，返回是否生效。
+  bool useHint() {
+    if (finished || lastCorrect || hintUsedOnCurrent) return false;
+    if (current.hint == null) return false;
+    hintUsedOnCurrent = true;
     return true;
   }
 
@@ -80,7 +92,13 @@ class LevelRun {
     if (ok) {
       if (!_wrongOnCurrent) {
         firstTryCorrect++;
-        if (cardUsedOnCurrent) _cardFirstTryCorrect++;
+        if (!countsTowardStar(
+          correct: true,
+          hintUsed: cardUsedOnCurrent || hintUsedOnCurrent,
+          targetStar: 2,
+        )) {
+          _cardFirstTryCorrect++;
+        }
       }
       feedback = '正确！';
     } else {
@@ -100,6 +118,7 @@ class LevelRun {
     feedback = null;
     _wrongOnCurrent = false;
     cardUsedOnCurrent = false;
+    hintUsedOnCurrent = false;
     extraExplain = false;
   }
 
