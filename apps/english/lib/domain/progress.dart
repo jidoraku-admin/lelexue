@@ -59,6 +59,10 @@ class Progress {
     List<ReviewSchedule>? reviews,
     this.acceptancePassed = false,
     int? xp,
+    this.bossAttempts = 0,
+    this.bossPassAttempts = 0,
+    this.remediationCleared = false,
+    this.remedialComeback = false,
   }) : xp = xp ?? 0,
        acceptanceAttempts = acceptanceAttempts ?? [],
        acceptanceRemediation = acceptanceRemediation ?? [],
@@ -97,6 +101,27 @@ class Progress {
   /// 本单元是否已通过单元验收（分数率 ≥ 90%）。通过后解锁下一单元首关（#25 2026-12-01 中事决定 A）。
   /// 只影响下一单元的入口，不改变本单元的星级解锁规则（[isUnlocked]）。
   bool acceptancePassed;
+
+  /// 本单元 Boss 已挑战次数（含通过那次），供徽章判定（14.3）。
+  int bossAttempts;
+
+  /// 首次通过 Boss 时已用的挑战次数；0 表示尚未记录到通过。
+  int bossPassAttempts;
+
+  /// 是否通过过补救关（弱点关）。
+  bool remediationCleared;
+
+  /// 首次通过 Boss 时此前已通过补救关（补救后逆袭）。
+  bool remedialComeback;
+
+  /// 记录一次 Boss 挑战结果；首次通过时固定挑战次数与是否补救后逆袭。
+  void recordBossRun({required bool passed}) {
+    bossAttempts++;
+    if (passed && bossPassAttempts == 0) {
+      bossPassAttempts = bossAttempts;
+      remedialComeback = remediationCleared;
+    }
+  }
 
   /// 英语经验（本地，首次达到 2★ 时获得，见 xp.dart）。
   int xp;
@@ -297,6 +322,10 @@ class Progress {
     'acceptanceRemediation': acceptanceRemediation,
     'acceptancePassed': acceptancePassed,
     'xp': xp,
+    'bossAttempts': bossAttempts,
+    'bossPassAttempts': bossPassAttempts,
+    'remediationCleared': remediationCleared,
+    'remedialComeback': remedialComeback,
     'pendingAchievements': [for (final m in pendingAchievements) m.toJson()],
     'reviews': [for (final r in reviews) r.toJson()],
   };
@@ -320,6 +349,10 @@ class Progress {
         ?.cast<String>(),
     acceptancePassed: json['acceptancePassed'] as bool? ?? false,
     xp: json['xp'] as int?,
+    bossAttempts: json['bossAttempts'] as int? ?? 0,
+    bossPassAttempts: json['bossPassAttempts'] as int? ?? 0,
+    remediationCleared: json['remediationCleared'] as bool? ?? false,
+    remedialComeback: json['remedialComeback'] as bool? ?? false,
     pendingAchievements: [
       for (final m in (json['pendingAchievements'] as List?) ?? const [])
         MasteryAchievement.fromJson(m as Map<String, dynamic>),
