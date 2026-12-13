@@ -24,6 +24,7 @@ import '../domain/learn_content.dart';
 import 'learn_cards_page.dart';
 import 'concept_list_page.dart';
 import 'game_hub_page.dart';
+import 'question_type_page.dart';
 import 'story_intro_page.dart';
 
 /// 单元地图：按路径展示关卡，已通过、可挑战、未解锁三种状态。
@@ -412,6 +413,20 @@ class _UnitMapPageState extends State<UnitMapPage> {
                       ),
                     ),
                   ],
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: FilledButton.tonalIcon(
+                      key: const Key('open-question-types'),
+                      icon: const Icon(Icons.extension),
+                      label: const Text('题型挑战'),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              QuestionTypePage(assetPath: widget.assetPath),
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 8),
