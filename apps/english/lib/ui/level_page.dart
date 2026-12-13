@@ -9,6 +9,10 @@ import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
 import '../domain/analytics.dart';
 import '../domain/unit.dart';
+import '../domain/grammar_note.dart';
+import '../domain/knowledge_points.dart';
+import '../domain/learn_content.dart';
+import 'error_explanation_card.dart';
 import '../data/speech_player.dart';
 import 'word_icon.dart';
 
@@ -21,6 +25,7 @@ class LevelPage extends StatefulWidget {
     required this.progress,
     required this.store,
     this.characters = const [],
+    this.knowledgePoints = const [],
   });
 
   final Level level;
@@ -29,6 +34,9 @@ class LevelPage extends StatefulWidget {
 
   /// 单元角色。句型关与运用关里，题目由角色轮流说出。
   final List<Character> characters;
+
+  /// 单元知识点，答错时用来找对应的语法小讲解。
+  final List<KnowledgePoint> knowledgePoints;
 
   @override
   State<LevelPage> createState() => _LevelPageState();
@@ -259,6 +267,7 @@ class _LevelPageState extends State<LevelPage> {
               ),
               child: Text(run.feedback!, style: const TextStyle(fontSize: 16)),
             ),
+          if (run.feedback != null && !run.lastCorrect) _wrongCards(q),
           const SizedBox(height: 16),
           if (run.lastCorrect)
             FilledButton(
@@ -268,6 +277,34 @@ class _LevelPageState extends State<LevelPage> {
             ),
         ],
       ),
+    );
+  }
+
+  /// 答错时的讲解卡（WBS 7.3～7.5）：预写错因卡 + 本题知识点对应的语法小讲解。
+  Widget _wrongCards(Question q) {
+    final content = learnContentForUnit(widget.store.unitCode);
+    if (content == null) return const SizedBox.shrink();
+    final ee = content.errorBank.lookup(errorKindForStage(widget.level.stage));
+    final pattern = widget.knowledgePoints
+        .where((k) => k.id == q.knowledgePointId)
+        .map((k) => k.pattern)
+        .firstOrNull;
+    final notes = pattern == null
+        ? const <GrammarNote>[]
+        : grammarNotesForPattern(pattern, content.grammar);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (ee != null) ErrorExplanationCard(explanation: ee),
+        for (final n in notes)
+          Card(
+            key: ValueKey('grammar-note-${n.id}'),
+            child: ListTile(
+              title: Text(n.point),
+              subtitle: Text(n.explanation),
+            ),
+          ),
+      ],
     );
   }
 
