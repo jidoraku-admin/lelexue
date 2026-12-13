@@ -69,6 +69,15 @@ const Map<String, IconData> _byWord = {
   'fruit': Icons.local_grocery_store,
   'food': Icons.restaurant,
   'vegetable': Icons.grass,
+  'tall': Icons.height,
+  'long': Icons.straighten,
+  'big': Icons.zoom_out_map,
+  'small': Icons.zoom_in_map,
+  'hungry': Icons.restaurant_menu,
+  'stand up': Icons.accessibility_new,
+  'sit down': Icons.event_seat,
+  'happy birthday!': Icons.cake,
+  'tomatoes with eggs': Icons.dinner_dining,
 };
 
 const List<IconData> _fallback = [
