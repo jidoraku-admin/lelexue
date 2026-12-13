@@ -7,6 +7,17 @@
 /// 界面接入与法务确认范围（17.7/17.8）待后续。
 library;
 
+import 'package:shared/playtime/playtime.dart';
+
+/// 把共通下发的 [PlaytimeConfig]（分钟）转成英语领域配置；null 表示未取得配置，不提醒。
+ScreenTimeConfig screenTimeConfigFromPlaytime(PlaytimeConfig? c) {
+  if (c == null) return const ScreenTimeConfig();
+  return ScreenTimeConfig(
+    dailyLimit: Duration(minutes: c.dailyLimitMinutes),
+    warnBefore: Duration(minutes: c.reminderLeadMinutes),
+  );
+}
+
 /// 后台下发的配置。[dailyLimit] 为 null 表示未配置，此时不提醒。
 class ScreenTimeConfig {
   const ScreenTimeConfig({this.dailyLimit, this.warnBefore});
