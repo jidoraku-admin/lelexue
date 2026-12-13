@@ -22,6 +22,7 @@ import sys
 import time
 
 FAIL_WORDS = ("不通过", "需修复", "需修改")
+NEGATED = re.compile(r"(无|不|毋)需要?再?(修复|修改)")
 SELF_CHECK_PREFIX = "科目循环"
 OK_CONCLUSIONS = ("success", "skipped", "neutral")
 BAD_STATES = ("dirty", "blocked", "behind", "draft", "unknown", None)
@@ -40,6 +41,8 @@ def classify(bodies, head_sha):
     for body in bodies:
         if not body or s7 not in body:
             continue
+        # 「无需再修改」「无需修复」「不需要修改」是否定说法，不算不通过（#2984 因快速通道留言「无需再修改」被判 fail）
+        body = NEGATED.sub("", body)
         if any(w in body for w in FAIL_WORDS):
             verdict = "fail"
         elif "通过" in body:
