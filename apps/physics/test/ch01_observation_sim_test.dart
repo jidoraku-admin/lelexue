@@ -3,6 +3,8 @@ import 'package:lelexue_physics/ch01_observation.dart';
 import 'package:lelexue_physics/ch01_observation_sim.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
+import 'package:shared/animation/flame_backend.dart';
+import 'package:shared/animation/physics_scenes.dart';
 
 // 测试夹具（仅用于测试）。
 const _trial = ObservationTrial(level: 2, distanceM: 1.0, timeS: 2.0);
@@ -30,6 +32,29 @@ void main() {
       expect(s.isAvailable(kObservationSimKey), isTrue);
       final h = s.create(kObservationSimKey);
       expect(h.kind, AnimationKind.simulation);
+      h.play();
+      expect(h.playState, AnimationPlayState.playing);
+      h.dispose();
+    });
+  });
+
+  group('共通登记的 Flame 场景（S-46-a）', () {
+    test('资源键与共通登记一致，传入 Flame 后端后可创建并播放', () {
+      expect(kObservationSimKey.value, kPhysicsObservationSimKey.value);
+      final backend = FlameAnimationBackend();
+      registerPhysicsScenes(backend);
+      expect(backend.supports(kObservationSimKey, AnimationKind.simulation),
+          isTrue);
+      final s = buildPhysicsAnimationService(backends: [backend]);
+      final h = s.create(kObservationSimKey);
+      h.play();
+      expect(h.playState, AnimationPlayState.playing);
+      h.dispose();
+    });
+
+    test('后端未登记场景时仍回退 widget', () {
+      final s = buildPhysicsAnimationService(backends: [FlameAnimationBackend()]);
+      final h = s.create(kObservationSimKey);
       h.play();
       expect(h.playState, AnimationPlayState.playing);
       h.dispose();
