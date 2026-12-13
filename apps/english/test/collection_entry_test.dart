@@ -32,6 +32,25 @@ void main() {
     expect(ownedSkillCards(p), {'kp.a', 'kp.c'});
   });
 
+  test('Boss 一次通过发徽章；失败后补救再通过发逆袭徽章，不发一次通过', () {
+    final first = Progress()..recordBossRun(passed: true);
+    expect(ownedBadges(first), {'english.boss_first_try'});
+
+    final retry = Progress()
+      ..recordBossRun(passed: false)
+      ..remediationCleared = true
+      ..recordBossRun(passed: true);
+    expect(ownedBadges(retry), {'english.remedial_comeback'});
+
+    // 通过后再挑战不改变已记录的结果；旧存档（无记录）不补发。
+    first.recordBossRun(passed: false);
+    expect(first.bossPassAttempts, 1);
+    expect(ownedBadges(Progress()), isEmpty);
+
+    final back = Progress.fromJson(retry.toJson());
+    expect(ownedBadges(back), {'english.remedial_comeback'});
+  });
+
   testWidgets('从 main.dart 进 Unit 1 地图可打开收集页，五个分区可达', (tester) async {
     SharedPreferences.setMockInitialValues({
       'english.firstExperience.done.v1': true,
