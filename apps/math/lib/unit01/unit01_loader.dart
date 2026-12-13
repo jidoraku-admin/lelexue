@@ -21,6 +21,7 @@ class Unit01Loader extends StatefulWidget {
     super.key,
     this.unitNo = 1,
     this.loadSource,
+    this.loadAsset,
     this.onMasteryDrafts,
   });
 
@@ -30,6 +31,10 @@ class Unit01Loader extends StatefulWidget {
   /// 读取数据全文；测试时可替换，默认读取 [unit01AssetPath]。
   final Future<String> Function()? loadSource;
 
+  /// 按资源路径读取数据（题目与 2★ 应用题共用）；为空时先按包路径读、再按本包路径读。
+  /// [loadSource] 优先用于题目文件。
+  final Future<String> Function(String dataFile)? loadAsset;
+
   /// 新达到 1★ 的掌握草稿，交给上层计算经验（#191）。
   final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
 
@@ -37,8 +42,20 @@ class Unit01Loader extends StatefulWidget {
   State<Unit01Loader> createState() => _Unit01LoaderState();
 }
 
+/// 默认读取：hub 引用时资源在包路径下，独立运行时在本包路径下（两者都试）。
+Future<String> loadMathAsset(String dataFile) async {
+  try {
+    return await rootBundle.loadString(packageAssetPath(dataFile));
+  } catch (_) {
+    return rootBundle.loadString(dataFile);
+  }
+}
+
 class _Unit01LoaderState extends State<Unit01Loader> {
   late final Future<List<Unit01Item>> _items = _load();
+
+  /// 2★ 应用题（MA-34）另行读取，不阻塞 1★ 题；读到后在结算页显示「应用挑战」入口。
+  List<Unit01Item> _apply = const [];
 
   Future<List<Unit01Item>> _load() async {
     final spec = unitSpecFor(widget.unitNo);
@@ -46,9 +63,27 @@ class _Unit01LoaderState extends State<Unit01Loader> {
     if (spec == null || file == null) {
       throw StateError('第 ${widget.unitNo} 单元尚无题目数据');
     }
-    final source =
-        await (widget.loadSource ?? () => rootBundle.loadString(file))();
+    final read = widget.loadAsset ?? loadMathAsset;
+    final source = await (widget.loadSource ?? () => read(file))();
+    _loadApply(spec);
     return parseUnit01Items(source, allowedGames: spec.allowedGames);
+  }
+
+  Future<void> _loadApply(UnitSpec spec) async {
+    final applyFile = spec.applyDataFile;
+    // 只注入题目读取方式（旧测试）时不读应用题。
+    if (applyFile == null ||
+        (widget.loadSource != null && widget.loadAsset == null)) {
+      return;
+    }
+    try {
+      final read = widget.loadAsset ?? loadMathAsset;
+      final apply = parseUnit01Items(await read(applyFile),
+          allowedGames: spec.allowedGames);
+      if (mounted) setState(() => _apply = apply);
+    } catch (_) {
+      // 读取失败不影响 1★ 题。
+    }
   }
 
   @override
@@ -65,6 +100,7 @@ class _Unit01LoaderState extends State<Unit01Loader> {
         return RestReminderBanner(
           child: Unit01Page(
             items: snapshot.data!,
+            applyItems: _apply,
             spec: unitSpecFor(widget.unitNo),
             onMasteryDrafts: widget.onMasteryDrafts,
           ),
