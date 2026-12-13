@@ -8,6 +8,7 @@ import 'package:shared/playtime/playtime_config_source.dart';
 import 'data/analytics_startup.dart';
 import 'domain/identity_service_config.dart';
 import 'domain/screen_time_limit.dart';
+import 'domain/screen_time_usage_store.dart';
 import 'domain/student_identity.dart';
 import 'ui/minor_mode_scope.dart';
 import 'ui/english_session.dart';
@@ -100,6 +101,7 @@ class _ScreenTimeGateState extends State<_ScreenTimeGate> {
     return ScreenTimeScope(
       enabled: MinorModeScope.of(context).playtimeLimitEnforced,
       configProvider: () => _config,
+      usageStore: PrefsScreenTimeUsageStore(),
       child: const UnitListPage(),
     );
   }
