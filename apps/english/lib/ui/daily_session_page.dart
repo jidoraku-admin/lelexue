@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../domain/av_safety.dart';
 import '../domain/daily_complete.dart';
 import '../domain/daily_gather.dart';
+import '../domain/review_card.dart';
 import '../domain/daily_session.dart';
 import '../domain/story_player.dart';
 import 'story_player_page.dart';
@@ -24,6 +25,8 @@ class DailySessionPage extends StatefulWidget {
     this.storySegments,
     this.onOpenLearn,
     this.onOpenReview,
+    this.reviewCard,
+    this.pointNames = const {},
     this.loadComplete,
     this.restTick = const Duration(minutes: 1),
     this.restTickCredit,
@@ -38,6 +41,12 @@ class DailySessionPage extends StatefulWidget {
   final List<StorySegment>? storySegments;
   final AsyncCallback? onOpenLearn;
   final AsyncCallback? onOpenReview;
+
+  /// 复习卡（WBS 11.2）：当天最需要复习的至多 3 个知识点；为空则不显示卡片。
+  final ReviewCard? reviewCard;
+
+  /// 知识点编号 → 名称，用于复习卡展示；缺失时显示编号。
+  final Map<String, String> pointNames;
 
   /// 读取完成页内容（今日已完成与明日预告，EN-T-024）；为空或读取失败时只显示默认完成语。
   final Future<DailyCompleteSummary?> Function()? loadComplete;
@@ -226,6 +235,8 @@ class _DailySessionPageState extends State<DailySessionPage> {
         return [
           Text('复习：${widget.gather.reviewPointNames.join("、")}'),
           const SizedBox(height: 12),
+          if (widget.reviewCard case final card? when !card.isEmpty)
+            _reviewCardView(card),
           if (widget.onOpenReview != null)
             FilledButton(
               key: const ValueKey('session-open-review'),
@@ -262,6 +273,24 @@ class _DailySessionPageState extends State<DailySessionPage> {
     onPressed: _openStory,
     child: const Text('重看故事'),
   );
+
+  Widget _reviewCardView(ReviewCard card) {
+    final names = [
+      for (final id in card.knowledgePointIds) widget.pointNames[id] ?? id,
+    ];
+    return Card(
+      key: const ValueKey('session-review-card'),
+      child: ListTile(
+        leading: const Icon(Icons.history),
+        title: Text('最需要复习：${names.join("、")}'),
+        subtitle: Text(
+          card.remaining > 0
+              ? '约 ${card.questionCount} 题；另有 ${card.remaining} 个明天继续'
+              : '约 ${card.questionCount} 题',
+        ),
+      ),
+    );
+  }
 
   Widget _next(String text) => Padding(
     padding: const EdgeInsets.only(top: 12),

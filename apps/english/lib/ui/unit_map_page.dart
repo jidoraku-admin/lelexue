@@ -9,6 +9,7 @@ import '../domain/daily_complete.dart';
 import '../domain/daily_gather.dart';
 import '../domain/knowledge_status.dart';
 import '../domain/progress.dart';
+import '../domain/review_card.dart';
 import '../domain/spaced_review.dart';
 import '../domain/xp.dart';
 import '../domain/unit.dart';
@@ -104,6 +105,8 @@ class _UnitMapPageState extends State<UnitMapPage> {
           // 新学与复习直接打开对应关卡，结束后回到编排页；没有可开的关时退回地图。
           onOpenLearn: () => _openFromSession(context, unit, progress, false),
           onOpenReview: () => _openFromSession(context, unit, progress, true),
+          reviewCard: buildReviewCard(schedules: progress.reviews, today: now),
+          pointNames: {for (final p in unit.knowledgePoints) p.id: p.name},
           loadComplete: _loadComplete,
         ),
       ),
