@@ -4,7 +4,9 @@ import 'package:shared/playtime/playtime_config_source.dart';
 
 import 'prefs_playtime_store.dart';
 
+import 'account_lifecycle.dart';
 import 'guardian_consent.dart';
+import 'http_account_lifecycle_transport.dart';
 import 'http_change_password_transport.dart';
 import 'http_guardian_consent_transport.dart';
 import 'http_login_transport.dart';
@@ -144,5 +146,20 @@ StudentAdminService? createStudentAdminService({
     parent: parent,
     create: httpCreateStudentTransport(baseUrl: u, client: client),
     reset: httpResetPasswordTransport(baseUrl: u, client: client),
+  );
+}
+
+/// 创建冻结/注销服务（WBS 17.5）；地址未配置或非法时返回 null。
+AccountLifecycleService? createAccountLifecycleService({
+  required StudentIdentity parent,
+  String baseUrl = identityBaseUrlFromEnv,
+  http.Client? client,
+}) {
+  final u = parseIdentityBaseUrl(baseUrl);
+  if (u == null) return null;
+  return AccountLifecycleService(
+    parentId: parent.userId,
+    transport: httpLifecycleTransport(baseUrl: u, client: client),
+    wipeLocal: wipeLocalEnglishData,
   );
 }
