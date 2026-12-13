@@ -22,6 +22,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/
+    - mastery-rules/
     - assets/art/
     - assets/art/story/ch1/
     - assets/art/story/ch2/
