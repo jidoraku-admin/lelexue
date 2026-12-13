@@ -24,7 +24,9 @@ void main() {
   });
 
   testWidgets('第 1 单元全部关卡可按顺序通关', (tester) async {
-    SharedPreferences.setMockInitialValues({'english.firstExperience.done.v1': true});
+    SharedPreferences.setMockInitialValues({
+      'english.firstExperience.done.v1': true,
+    });
     final unit = const UnitLoader().parse(
       File('assets/data/unit1.json').readAsStringSync(),
     );
