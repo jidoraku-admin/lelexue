@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/account_lifecycle.dart';
 import '../domain/student_accounts.dart';
 
 /// 家长侧：创建学生账号与重置学生口令的界面（WBS 17.2，英语-67，EN-T-087，#893）。
@@ -11,11 +12,15 @@ class StudentAdminPage extends StatefulWidget {
     required this.service,
     required this.newStudentId,
     this.onCreated,
+    this.lifecycle,
   });
 
   final StudentAdminService service;
   final String Function() newStudentId;
   final void Function(String studentId)? onCreated;
+
+  /// 冻结/注销服务（WBS 17.5）；为空时不显示该区。
+  final AccountLifecycleService? lifecycle;
 
   @override
   State<StudentAdminPage> createState() => _StudentAdminPageState();
@@ -31,12 +36,21 @@ String studentAdminErrorText(StudentAdminError e) => switch (e) {
   StudentAdminError.network => '网络不通，请稍后再试',
 };
 
+String lifecycleErrorText(LifecycleError e) => switch (e) {
+  LifecycleError.forbidden => '登录已失效或无权操作，请重新登录',
+  LifecycleError.notFound => '找不到该学生账号',
+  LifecycleError.confirmMismatch => '输入的登录名不一致，未注销',
+  LifecycleError.network => '网络不通，请稍后再试',
+  LifecycleError.badRequest => '操作失败，请稍后再试',
+};
+
 class _StudentAdminPageState extends State<StudentAdminPage> {
   final _name = TextEditingController();
   final _password = TextEditingController();
   bool _busy = false;
   String? _message;
   String? _lastStudentId;
+  String? _loginName;
 
   @override
   void dispose() {
@@ -59,7 +73,10 @@ class _StudentAdminPageState extends State<StudentAdminPage> {
     setState(() {
       _busy = false;
       _message = o.ok ? okText : studentAdminErrorText(o.error!);
-      if (o.ok) _lastStudentId = o.userId;
+      if (o.ok) {
+        _lastStudentId = o.userId;
+        _loginName = _name.text;
+      }
     });
     if (o.ok) onOk?.call(o.userId!);
   }
@@ -94,6 +111,72 @@ class _StudentAdminPageState extends State<StudentAdminPage> {
     );
   }
 
+  Future<void> _lifecycle(LifecycleAction a) async {
+    final svc = widget.lifecycle!;
+    final id = _lastStudentId;
+    if (id == null) {
+      setState(() => _message = '请先创建学生账号');
+      return;
+    }
+    var confirmName = '';
+    if (a == LifecycleAction.delete) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: const Text('注销学生账号'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('注销后无法恢复，本机学习数据将被清除。请输入该学生的登录名确认。'),
+              TextField(
+                key: const Key('lifecycleConfirmName'),
+                onChanged: (v) => confirmName = v,
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              key: const Key('lifecycleCancel'),
+              onPressed: () => Navigator.of(c).pop(false),
+              child: const Text('取消'),
+            ),
+            TextButton(
+              key: const Key('lifecycleConfirm'),
+              onPressed: () => Navigator.of(c).pop(true),
+              child: const Text('确认注销'),
+            ),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return;
+    }
+    setState(() {
+      _busy = true;
+      _message = null;
+    });
+    final o = switch (a) {
+      LifecycleAction.freeze => await svc.freeze(id),
+      LifecycleAction.unfreeze => await svc.unfreeze(id),
+      LifecycleAction.delete => await svc.delete(
+        studentId: id,
+        loginName: _loginName ?? '',
+        confirmName: confirmName,
+      ),
+    };
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _message = o.ok
+          ? switch (a) {
+              LifecycleAction.freeze => '账号已冻结',
+              LifecycleAction.unfreeze => '账号已恢复',
+              LifecycleAction.delete => '账号已注销，本机数据已清除',
+            }
+          : lifecycleErrorText(o.error!);
+      if (o.ok && a == LifecycleAction.delete) _lastStudentId = null;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -126,6 +209,29 @@ class _StudentAdminPageState extends State<StudentAdminPage> {
               onPressed: _busy ? null : _reset,
               child: const Text('重置口令'),
             ),
+            if (widget.lifecycle != null) ...[
+              OutlinedButton(
+                key: const Key('studentAdminFreeze'),
+                onPressed: _busy
+                    ? null
+                    : () => _lifecycle(LifecycleAction.freeze),
+                child: const Text('冻结账号'),
+              ),
+              OutlinedButton(
+                key: const Key('studentAdminUnfreeze'),
+                onPressed: _busy
+                    ? null
+                    : () => _lifecycle(LifecycleAction.unfreeze),
+                child: const Text('恢复账号'),
+              ),
+              OutlinedButton(
+                key: const Key('studentAdminDelete'),
+                onPressed: _busy
+                    ? null
+                    : () => _lifecycle(LifecycleAction.delete),
+                child: const Text('注销账号'),
+              ),
+            ],
           ],
         ),
       ),
