@@ -20,4 +20,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('高低不齐'), findsNothing);
   });
+
+  testWidgets('音调观测页停留约 20 分钟弹出休息提示，可关闭（0043）', (tester) async {
+    final data = parsePitchScenarios(
+      File('assets/data/ch02-pitch-observation.json').readAsStringSync(),
+    );
+    await tester.pumpWidget(
+      MaterialApp(home: Ch02PitchObservationPage(scenarios: data)),
+    );
+    expect(find.byKey(const Key('rest-reminder')), findsNothing);
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(minutes: 1));
+    }
+    expect(find.byKey(const Key('rest-reminder')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('rest-reminder-dismiss')));
+    await tester.pump();
+    expect(find.byKey(const Key('rest-reminder')), findsNothing);
+  });
 }
