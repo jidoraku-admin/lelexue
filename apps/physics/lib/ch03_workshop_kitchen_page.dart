@@ -1,6 +1,6 @@
 // 第三章工坊「厨房中的物态变化」页面（PH-W3，只做界面模拟）：情境 → 排序 → 设计 → 预测 → 检验 → 总结。
 // 失败可撤回、清空、再挑战，不扣经验；无计时；预测提交后不可更改；不出现可模仿的真实操作步骤。
-import 'package:flutter/services.dart' show rootBundle;
+import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -40,8 +40,7 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
     if (widget.source != null) {
       _data = parseKitchenData(widget.source!);
     } else {
-      rootBundle
-          .loadString('assets/data/ch03-workshop-kitchen.json')
+      loadPhysicsString('assets/data/ch03-workshop-kitchen.json')
           .then((s) {
             if (mounted) setState(() => _data = parseKitchenData(s));
           })

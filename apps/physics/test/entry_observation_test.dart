@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+
+import 'support/unlocked_storage.dart';
 import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
@@ -12,11 +14,12 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       home: buildSubjectEntry(
         userId: UserId('test-student'),
+        storage: unlockedPhysicsStorage(UserId('test-student')),
         subject: SubjectCode.physics,
         onExit: () {},
       ),
     ));
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const Key('entry-ch01-observation')));
     await tester.pumpAndSettle();
@@ -24,6 +27,8 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(
+        find.byKey(const Key('entry-ch03-temperature')), 200);
     await tester.tap(find.byKey(const Key('entry-ch03-temperature')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('entry-ch03-temperature')), findsNothing);
