@@ -1,0 +1,73 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/ui/dialogue_branch_page.dart';
+import 'package:lelexue_english/ui/game_hub_page.dart';
+import 'package:material_ui/material_ui.dart';
+
+String _bank() => jsonEncode({
+  'questions': [
+    for (var i = 1; i <= 3; i++)
+      {
+        'id': 'd$i',
+        'itemType': 'complete_dialogue',
+        'level': 2,
+        'stem': {'text': 'A$i: Hi!\n____\nA$i: Nice.'},
+        'options': [
+          {'text': '对'},
+          {'text': '错'},
+        ],
+        'answer': {'kind': 'choice', 'index': 0},
+        'explanation': {'text': '解释$i'},
+      },
+  ],
+});
+
+Widget _page(String src) => MaterialApp(
+  home: DialogueBranchPage(
+    assetPath: 'assets/data/unit1.json',
+    bankSource: src,
+  ),
+);
+
+void main() {
+  testWidgets('游戏大厅可进入对话分支，真实题库出对话', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: GameHubPage(assetPath: 'assets/data/unit1.json')),
+    );
+    await tester.scrollUntilVisible(find.text('对话分支'), 200);
+    await tester.tap(find.text('对话分支'));
+    await tester.pump();
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(DialogueBranchPage), findsOneWidget);
+    expect(find.byKey(const Key('branch-progress')), findsOneWidget);
+  });
+
+  testWidgets('选对顺利，错两次走岔路，顺利数达标聊天成功', (tester) async {
+    await tester.pumpWidget(_page(_bank()));
+    await tester.pumpAndSettle();
+    Future<void> pick(int i) async {
+      await tester.tap(find.byKey(Key('dl-option-$i')));
+      await tester.pumpAndSettle();
+    }
+
+    await pick(0);
+    expect(find.text('第 2 / 3 句'), findsOneWidget);
+    await pick(1);
+    expect(find.byKey(const Key('branch-retry')), findsOneWidget);
+    await pick(1);
+    expect(find.text('第 3 / 3 句'), findsOneWidget);
+    await pick(0);
+    expect(find.byKey(const Key('branch-result')), findsOneWidget);
+    expect(find.textContaining('聊得很顺利'), findsOneWidget);
+  });
+
+  testWidgets('没有题库时显示暂无', (tester) async {
+    await tester.pumpWidget(_page(jsonEncode({'questions': []})));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('branch-empty')), findsOneWidget);
+  });
+}
