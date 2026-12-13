@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../domain/judge_listen_choose.dart';
 import '../domain/listen_choose_question.dart';
 import '../domain/listening_player.dart';
+import 'feedback_button.dart';
 import 'listen_choose_card.dart';
 
 /// 听选页面（WBS 9.5，英语-37）：把题目数据、界面组件、判题与播放次数限制连起来。
@@ -91,6 +92,7 @@ class _ListenChoosePageState extends State<ListenChoosePage> {
             _verdict == JudgeVerdict.correct ? '答对了！' : '再想想：${q.explanation}',
             key: const Key('lcp-feedback'),
           ),
+          FeedbackButton(questionId: q.id),
           ElevatedButton(
             key: const Key('lcp-next'),
             onPressed: _next,
