@@ -20,6 +20,7 @@ import '../domain/daily_session.dart';
 import 'daily_session_page.dart';
 import '../domain/session_entry.dart';
 import 'level_page.dart';
+import 'collection_page.dart';
 import 'concept_list_page.dart';
 import 'game_hub_page.dart';
 import 'story_intro_page.dart';
@@ -266,6 +267,24 @@ class _UnitMapPageState extends State<UnitMapPage> {
               icon: const Icon(Icons.campaign),
               onPressed: s.hasData
                   ? () => _openGather(context, s.data!.unit, s.data!.progress)
+                  : null,
+            ),
+          ),
+          FutureBuilder<_Loaded>(
+            future: _future,
+            builder: (context, s) => IconButton(
+              key: const ValueKey<String>('collection-entry'),
+              tooltip: '我的收集',
+              icon: const Icon(Icons.collections_bookmark),
+              onPressed: s.hasData
+                  ? () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => CollectionPage(
+                          points: s.data!.unit.knowledgePoints,
+                          mastered: s.data!.progress.mastered,
+                        ),
+                      ),
+                    )
                   : null,
             ),
           ),
