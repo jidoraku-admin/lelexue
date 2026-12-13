@@ -20,4 +20,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('1 / 4'), findsNothing);
   });
+
+  testWidgets('Boss 页停留约 20 分钟弹出休息提示，可关闭（0043）', (tester) async {
+    final text = File('assets/data/ch03-boss.json').readAsStringSync();
+    final data = Ch03BossQuestions.fromBank(const QuestionBankLoader().parse(text));
+    await tester.pumpWidget(MaterialApp(
+      home: Ch03BossPage(questions: data.formal, reserve: data.reserve),
+    ));
+    expect(find.byKey(const Key('rest-reminder')), findsNothing);
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(minutes: 1));
+    }
+    expect(find.byKey(const Key('rest-reminder')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('rest-reminder-dismiss')));
+    await tester.pump();
+    expect(find.byKey(const Key('rest-reminder')), findsNothing);
+  });
 }
