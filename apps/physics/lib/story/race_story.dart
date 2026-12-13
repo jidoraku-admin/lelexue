@@ -108,19 +108,25 @@ class StoryShotView extends StatelessWidget {
     final art = echo ?? frost;
     if (art != null) {
       final dir = echo != null ? 'ch2' : 'ch3';
+      // 0043 视觉健康：镜头切换用 0.6 秒渐变（≥0.5 秒），系统减少动画时直接切换。
+      final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
       return Semantics(
         label: '${shot.state} 画面：${shot.scene}',
-        child: Container(
-          color: const Color(0xFFFFF8EE),
-          padding: const EdgeInsets.all(8),
-          child: Column(
-            children: [
-              Expanded(child: SvgPicture.asset('assets/art/story/$dir/$art.svg', fit: BoxFit.contain)),
-              const SizedBox(height: 4),
-              Text(shot.subtitle,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: ink, fontSize: 18)),
-            ],
+        child: AnimatedSwitcher(
+          duration: reduce ? Duration.zero : const Duration(milliseconds: 600),
+          child: Container(
+            key: ValueKey('$dir/$art'),
+            color: const Color(0xFFFFF8EE),
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              children: [
+                Expanded(child: SvgPicture.asset('assets/art/story/$dir/$art.svg', fit: BoxFit.contain)),
+                const SizedBox(height: 4),
+                Text(shot.subtitle,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: ink, fontSize: 18)),
+              ],
+            ),
           ),
         ),
       );
