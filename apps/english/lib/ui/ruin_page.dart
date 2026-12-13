@@ -1,0 +1,159 @@
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:material_ui/material_ui.dart';
+
+import '../domain/choose_question.dart';
+import '../domain/judge_listen_choose.dart' show JudgeVerdict;
+import '../domain/ruin_round.dart';
+import '../domain/spaced_review.dart';
+import 'choose_card.dart';
+
+/// 遗迹修复页面（WBS 8.7，英语-30）：把 RuinRound 接到选择题库与 ChooseCard。
+/// 每处遗迹对应一组复习题（每题只答一次），正确率 ≥ 80% 即修复成功。
+class RuinPage extends StatefulWidget {
+  const RuinPage({
+    super.key,
+    required this.assetPath,
+    this.bankSource,
+    this.today,
+    this.questionsPerRuin = 3,
+  });
+
+  final String assetPath;
+
+  /// 测试可直接传入题库原文；为空时按 assetPath 读取。
+  final String? bankSource;
+
+  /// 测试可固定日期；为空取当天。
+  final DateTime? today;
+
+  final int questionsPerRuin;
+
+  /// unit1.json → question_bank/unit1_choose.json。
+  static String bankPathFor(String unitAssetPath) {
+    final slash = unitAssetPath.lastIndexOf('/');
+    final dir = slash < 0 ? '' : unitAssetPath.substring(0, slash + 1);
+    final name = unitAssetPath.substring(slash + 1).replaceAll('.json', '');
+    return '${dir}question_bank/${name}_choose.json';
+  }
+
+  @override
+  State<RuinPage> createState() => _RuinPageState();
+}
+
+class _RuinPageState extends State<RuinPage> {
+  RuinRound? _round;
+  bool _loaded = false;
+  int _cardSeed = 0;
+  int _answered = 0;
+  final Map<String, ChooseQuestion> _byId = {};
+
+  DateTime get _today => widget.today ?? DateTime.now();
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    var bank = <ChooseQuestion>[];
+    try {
+      final src =
+          widget.bankSource ??
+          await rootBundle.loadString(RuinPage.bankPathFor(widget.assetPath));
+      bank = parseChooseBank(src);
+    } catch (_) {
+      // 该单元没有选择题库：显示「暂无」。
+    }
+    final n = widget.questionsPerRuin;
+    final ruins = <Ruin>[];
+    for (var i = 0; i + n <= bank.length; i += n) {
+      final group = bank.sublist(i, i + n);
+      ruins.add(
+        Ruin(
+          schedule: ReviewSchedule(
+            knowledgePointId: 'ruin-${i ~/ n + 1}',
+            dueDay: _today,
+          ),
+          questions: [
+            for (final q in group)
+              RuinQuestion(
+                id: q.id,
+                answerIndex: q.answerIndex,
+                optionCount: q.options.length,
+              ),
+          ],
+        ),
+      );
+    }
+    _byId.addAll({for (final q in bank) q.id: q});
+    if (!mounted) return;
+    setState(() {
+      _round = RuinRound(ruins);
+      _loaded = true;
+    });
+  }
+
+  void _choose(int index) {
+    final v = _round!.submit(index);
+    if (v == JudgeVerdict.invalid) return;
+    setState(() {
+      _answered++;
+      _cardSeed++;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = _round;
+    return Scaffold(
+      appBar: AppBar(title: const Text('遗迹修复')),
+      body: !_loaded
+          ? const Center(child: CircularProgressIndicator())
+          : r!.ruins.isEmpty
+          ? const Center(key: Key('ruin-empty'), child: Text('这个单元暂时没有遗迹'))
+          : r.finished
+          ? _result(r)
+          : _repair(r),
+    );
+  }
+
+  Widget _repair(RuinRound r) {
+    final q = _byId[r.currentQuestion!.id]!;
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text(
+          '已完成题目 $_answered / ${r.totalQuestions}',
+          key: const Key('ruin-progress'),
+        ),
+        ChooseCard(
+          key: ValueKey('${q.id}-$_cardSeed'),
+          stemText: q.stem,
+          options: q.options,
+          onChoose: _choose,
+        ),
+      ],
+    );
+  }
+
+  Widget _result(RuinRound r) {
+    final results = r.results(_today);
+    final repaired = results.where((e) => e.repaired).length;
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            repaired == results.length ? Icons.account_balance : Icons.build,
+          ),
+          Text(
+            '修复了 $repaired / ${results.length} 处遗迹',
+            key: const Key('ruin-result'),
+          ),
+          if (r.overflow > 0) Text('另有 ${r.overflow} 处遗迹明天再修'),
+        ],
+      ),
+    );
+  }
+}
