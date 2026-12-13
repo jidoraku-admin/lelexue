@@ -33,8 +33,22 @@ class LevelRun {
   String? feedback;
   bool _wrongOnCurrent = false;
 
+  /// 本题是否用了技能卡（WBS 14.6）。用卡的题目与提示一样，不计入 2★、3★ 的判定，
+  /// 但仍计入通过线（1★）。
+  bool cardUsedOnCurrent = false;
+
+  /// 首次即答对、但用过卡的题数：通过线照算，星级判定里扣除。
+  int _cardFirstTryCorrect = 0;
+
   Question get current => level.questions[index];
   bool get finished => index >= level.questions.length;
+
+  /// 对当前题使用技能卡。已答对或已用过则无效，返回是否生效。
+  bool useSkillCard() {
+    if (finished || lastCorrect || cardUsedOnCurrent) return false;
+    cardUsedOnCurrent = true;
+    return true;
+  }
 
   /// 作答当前题。返回是否正确。
   bool answer(int choice) {
@@ -48,7 +62,10 @@ class LevelRun {
       );
     }
     if (ok) {
-      if (!_wrongOnCurrent) firstTryCorrect++;
+      if (!_wrongOnCurrent) {
+        firstTryCorrect++;
+        if (cardUsedOnCurrent) _cardFirstTryCorrect++;
+      }
       feedback = '正确！';
     } else {
       if (!_wrongOnCurrent) missed.add(q);
@@ -66,6 +83,7 @@ class LevelRun {
     lastChoice = null;
     feedback = null;
     _wrongOnCurrent = false;
+    cardUsedOnCurrent = false;
   }
 
   double get score =>
@@ -78,8 +96,12 @@ class LevelRun {
   /// 星级：达到通过线为 1 星，80% 以上 2 星，满分 3 星；未通过为 0。
   int get stars {
     if (!passed) return 0;
-    if (score >= 1) return 3;
-    if (score >= 0.8) return 2;
+    final total = level.questions.length;
+    final starScore = total == 0
+        ? 0.0
+        : (firstTryCorrect - _cardFirstTryCorrect) / total;
+    if (starScore >= 1) return 3;
+    if (starScore >= 0.8) return 2;
     return 1;
   }
 }
