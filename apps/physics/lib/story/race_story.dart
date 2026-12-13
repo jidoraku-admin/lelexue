@@ -80,6 +80,9 @@ const echoShotArt = <String, String>{
   'E2-S1': 'e2-s1-strings', 'E2-S2': 'e2-s2-tension', 'E2-S3': 'e2-s3-summary',
   'E3-S1': 'e3-s1-reflect', 'E3-S2': 'e3-s2-overlap', 'E3-S3': 'e3-s3-sonar',
   'E4-S1': 'e4-s1-decibel', 'E4-S2': 'e4-s2-three-places', 'E4-S3': 'e4-s3-quiet-valley',
+  // 开场（S0）与收束（END）镜头共用场景底图（PH-U2-A-009）。
+  'E1-S0': 'valley-bg', 'E1-END': 'valley-bg', 'E2-S0': 'valley-bg', 'E2-END': 'valley-bg',
+  'E3-S0': 'valley-bg', 'E3-END': 'valley-bg', 'E4-S0': 'valley-bg', 'E4-END': 'valley-bg',
 };
 
 /// 第三章分镜静帧（PH-306）：分镜号 → 插画文件（F{段}-S1/S2/S3 → f{段}-s{n}）。
