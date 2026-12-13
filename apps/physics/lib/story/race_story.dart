@@ -91,6 +91,9 @@ const frostShotArt = <String, String>{
   'F2-S1': 'f2-s1', 'F2-S2': 'f2-s2', 'F2-S3': 'f2-s3',
   'F3-S1': 'f3-s1', 'F3-S2': 'f3-s2', 'F3-S3': 'f3-s3',
   'F4-S1': 'f4-s1', 'F4-S2': 'f4-s2', 'F4-S3': 'f4-s3',
+  // 开场（S0）与收束（END）镜头共用场景底图（PH-U3-A-009）。
+  'F1-S0': 'frost-bg', 'F1-END': 'frost-bg', 'F2-S0': 'frost-bg', 'F2-END': 'frost-bg',
+  'F3-S0': 'frost-bg', 'F3-END': 'frost-bg', 'F4-S0': 'frost-bg', 'F4-END': 'frost-bg',
 };
 
 class StoryShotView extends StatelessWidget {
