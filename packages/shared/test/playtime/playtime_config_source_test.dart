@@ -76,4 +76,58 @@ void main() {
     await s.load(u);
     expect(await s.load(UserId('u2')), isNull);
   });
+
+  group('identityPlaytimeConfigFetcher', () {
+    final base = Uri.parse('http://identity.internal:8080/');
+
+    test('请求路径、头与 200 响应体', () async {
+      Uri? seen;
+      Map<String, String>? seenHeaders;
+      final f = identityPlaytimeConfigFetcher(
+        baseUrl: base,
+        headers: const {'X-Test': '1'},
+        httpGet: (uri, headers) async {
+          seen = uri;
+          seenHeaders = headers;
+          return (status: 200, body: good);
+        },
+      );
+      expect(await f(UserId('a b')), good);
+      expect(
+        seen.toString(),
+        'http://identity.internal:8080/api/identity/accounts/a%20b/playtime-config',
+      );
+      expect(seenHeaders, {'X-Test': '1'});
+    });
+
+    test('404 返回 null，其他状态抛异常', () async {
+      var status = 404;
+      final f = identityPlaytimeConfigFetcher(
+        baseUrl: base,
+        httpGet: (_, __) async => (status: status, body: ''),
+      );
+      expect(await f(u), isNull);
+      status = 500;
+      expect(() => f(u), throwsStateError);
+    });
+
+    test('404 清除旧缓存，5xx 仍回退缓存', () async {
+      final store = InMemoryPlaytimeStore();
+      var status = 200;
+      final s = CachedPlaytimeConfigSource(
+        identityPlaytimeConfigFetcher(
+          baseUrl: base,
+          httpGet: (_, __) async => (status: status, body: good),
+        ),
+        store,
+      );
+      expect((await s.load(u))!.dailyLimitMinutes, 10);
+      status = 500;
+      expect((await s.load(u))!.dailyLimitMinutes, 10);
+      status = 404;
+      expect(await s.load(u), isNull);
+      status = 500;
+      expect(await s.load(u), isNull);
+    });
+  });
 }
