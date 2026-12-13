@@ -84,3 +84,51 @@ AcceptancePaper generateByBlueprint({
   }
   return AcceptancePaper(unit: unit.code, questions: picked);
 }
+
+/// 页面用的验收卷生成（WBS 12.2，EN-T-213）：先按蓝图从「题库 + 关卡」中抽学生没做过的题
+/// （题库在前，沿用中事 A2 的优先级）；某知识点没有足够新题时，退回
+/// [UnitAcceptance.generate]（允许重做旧题），保证验收不会因题不够而打不开。
+AcceptancePaper generateAcceptancePaper({
+  required Unit unit,
+  required Set<String> practicedQuestionIds,
+  List<Question> bank = const [],
+  int rotation = 0,
+  AcceptanceBlueprint blueprint = const AcceptanceBlueprint(),
+  Iterable<String>? previousPaperIds,
+}) {
+  final merged = Unit(
+    code: unit.code,
+    title: unit.title,
+    scenario: unit.scenario,
+    characters: unit.characters,
+    words: unit.words,
+    levels: [
+      if (bank.isNotEmpty)
+        Level(
+          id: '${unit.code}-bank',
+          stage: Stage.review,
+          title: '验收题库',
+          questions: bank,
+          passRate: 1,
+        ),
+      ...unit.levels,
+    ],
+    validation: unit.validation,
+    knowledgePoints: unit.knowledgePoints,
+  );
+  try {
+    return generateByBlueprint(
+      unit: merged,
+      blueprint: blueprint,
+      practicedQuestionIds: practicedQuestionIds,
+      previousPaperIds: previousPaperIds,
+    );
+  } on AcceptanceException {
+    return const UnitAcceptance().generate(
+      unit: unit,
+      practicedQuestionIds: practicedQuestionIds,
+      bank: bank,
+      rotation: rotation,
+    );
+  }
+}
