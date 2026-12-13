@@ -1,3 +1,4 @@
+import 'difficulty_adjuster.dart';
 import 'unit.dart';
 
 /// 一次关卡挑战（v0.16 §2.3）。
@@ -29,6 +30,12 @@ class LevelRun {
   /// 每题的首次作答结果（只记录第一次选择），供掌握记录使用。
   final List<FirstAnswer> firstAnswers = [];
   bool lastCorrect = false;
+
+  /// 难度升降（WBS 10.1）：按知识点记录本关内的难度状态，只依据每题首次作答。
+  final Map<String, DifficultyState> difficulty = {};
+
+  /// 当前题所在知识点连续答错 2 题、难度已下调，须附加讲解。
+  bool extraExplain = false;
   int? lastChoice;
   String? feedback;
   bool _wrongOnCurrent = false;
@@ -60,6 +67,15 @@ class LevelRun {
       firstAnswers.add(
         FirstAnswer(question: q, correct: ok, stage: level.stage),
       );
+      final kp = q.knowledgePointId;
+      if (kp != null) {
+        final out = adjustDifficulty(
+          difficulty[kp] ?? const DifficultyState(difficulty: 3),
+          correct: ok,
+        );
+        difficulty[kp] = out.state;
+        extraExplain = out.explain;
+      }
     }
     if (ok) {
       if (!_wrongOnCurrent) {
@@ -84,6 +100,7 @@ class LevelRun {
     feedback = null;
     _wrongOnCurrent = false;
     cardUsedOnCurrent = false;
+    extraExplain = false;
   }
 
   double get score =>

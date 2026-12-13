@@ -310,6 +310,15 @@ class _LevelPageState extends State<LevelPage> {
               child: Text(run.feedback!, style: const TextStyle(fontSize: 16)),
             ),
           if (run.lastCorrect && _comboFeedback != null) _comboBanner(),
+          if (run.extraExplain && !run.lastCorrect)
+            const Padding(
+              padding: EdgeInsets.only(top: 8),
+              child: Text(
+                '这个知识点连续错了两题，先把讲解再看一遍，后面的题会简单一些。',
+                key: ValueKey('difficulty-explain'),
+                style: TextStyle(fontSize: 14, color: Colors.deepOrange),
+              ),
+            ),
           if (run.feedback != null && !run.lastCorrect) _wrongCards(q),
           if (_canUseCard)
             OutlinedButton.icon(
