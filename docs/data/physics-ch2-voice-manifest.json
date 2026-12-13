@@ -1,0 +1,168 @@
+{
+ "chapter": 2,
+ "source": "apps/physics/lib/story/echo_story.dart；docs/product/physics-ch2-story-design.md 第 3 节",
+ "note": "PH-206 第二章「回声山谷」配音稿（PH-U2-A-002/004/006/008），供 CI 离线 TTS（决定 0068 Piper 方案）生成；每行时长不超过对应分镜秒数，音量突变 ≤ 6 dB。仅含剧情正文，无学生数据。上线前总监验收（0026）。",
+ "status": "audio-pending",
+ "lines": [
+  {
+   "id": "e1-s0",
+   "asset": "PH-U2-A-002",
+   "file": "e1-s0.wav",
+   "role": "旁白",
+   "text": "山谷里的声音出了问题，我们去看看。",
+   "max_seconds": 8
+  },
+  {
+   "id": "e1-s1",
+   "asset": "PH-U2-A-002",
+   "file": "e1-s1.wav",
+   "role": "旁白",
+   "text": "声音由物体振动产生。弦停了，声音也停了。",
+   "max_seconds": 14
+  },
+  {
+   "id": "e1-s2",
+   "asset": "PH-U2-A-002",
+   "file": "e1-s2.wav",
+   "role": "旁白",
+   "text": "声音传播需要介质。没有空气，铃在动，却听不到。",
+   "max_seconds": 16
+  },
+  {
+   "id": "e1-s3",
+   "asset": "PH-U2-A-002",
+   "file": "e1-s3.wav",
+   "role": "旁白",
+   "text": "空气、水、固体都能传声。",
+   "max_seconds": 12
+  },
+  {
+   "id": "e1-end",
+   "asset": "PH-U2-A-002",
+   "file": "e1-end.wav",
+   "role": "旁白",
+   "text": "先看看声音是怎么传的。",
+   "max_seconds": 4
+  },
+  {
+   "id": "e2-s0",
+   "asset": "PH-U2-A-004",
+   "file": "e2-s0.wav",
+   "role": "旁白",
+   "text": "这里的声音高低不对。",
+   "max_seconds": 6
+  },
+  {
+   "id": "e2-s1",
+   "asset": "PH-U2-A-004",
+   "file": "e2-s1.wav",
+   "role": "旁白",
+   "text": "振动越快，频率越高。",
+   "max_seconds": 16
+  },
+  {
+   "id": "e2-s2",
+   "asset": "PH-U2-A-004",
+   "file": "e2-s2.wav",
+   "role": "旁白",
+   "text": "频率越高，音调越高。",
+   "max_seconds": 18
+  },
+  {
+   "id": "e2-s3",
+   "asset": "PH-U2-A-004",
+   "file": "e2-s3.wav",
+   "role": "旁白",
+   "text": "音调由频率决定。",
+   "max_seconds": 10
+  },
+  {
+   "id": "e2-end",
+   "asset": "PH-U2-A-004",
+   "file": "e2-end.wav",
+   "role": "旁白",
+   "text": "去把音调准。",
+   "max_seconds": 4
+  },
+  {
+   "id": "e3-s0",
+   "asset": "PH-U2-A-006",
+   "file": "e3-s0.wav",
+   "role": "旁白",
+   "text": "喊一声，回声去哪了？",
+   "max_seconds": 6
+  },
+  {
+   "id": "e3-s1",
+   "asset": "PH-U2-A-006",
+   "file": "e3-s1.wav",
+   "role": "旁白",
+   "text": "声音遇到山壁会反射，传回来就是回声。",
+   "max_seconds": 16
+  },
+  {
+   "id": "e3-s2",
+   "asset": "PH-U2-A-006",
+   "file": "e3-s2.wav",
+   "role": "旁白",
+   "text": "间隔太短，回声和原声会混在一起。",
+   "max_seconds": 16
+  },
+  {
+   "id": "e3-s3",
+   "asset": "PH-U2-A-006",
+   "file": "e3-s3.wav",
+   "role": "旁白",
+   "text": "蝙蝠和测距仪都靠回声定位。",
+   "max_seconds": 14
+  },
+  {
+   "id": "e3-end",
+   "asset": "PH-U2-A-006",
+   "file": "e3-end.wav",
+   "role": "旁白",
+   "text": "去把回声找回来。",
+   "max_seconds": 4
+  },
+  {
+   "id": "e4-s0",
+   "asset": "PH-U2-A-008",
+   "file": "e4-s0.wav",
+   "role": "旁白",
+   "text": "太吵了，怎么让它安静？",
+   "max_seconds": 6
+  },
+  {
+   "id": "e4-s1",
+   "asset": "PH-U2-A-008",
+   "file": "e4-s1.wav",
+   "role": "旁白",
+   "text": "分贝用来描述声音的强弱。",
+   "max_seconds": 14
+  },
+  {
+   "id": "e4-s2",
+   "asset": "PH-U2-A-008",
+   "file": "e4-s2.wav",
+   "role": "旁白",
+   "text": "可以在声源处、传播中、人耳处减弱噪声。",
+   "max_seconds": 18
+  },
+  {
+   "id": "e4-s3",
+   "asset": "PH-U2-A-008",
+   "file": "e4-s3.wav",
+   "role": "旁白",
+   "text": "回声回来了，山谷安静了。",
+   "max_seconds": 12
+  },
+  {
+   "id": "e4-end",
+   "asset": "PH-U2-A-008",
+   "file": "e4-end.wav",
+   "role": "旁白",
+   "text": "去挑战最后一关。",
+   "max_seconds": 4
+  }
+ ]
+}
