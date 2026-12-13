@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/combo_crit.dart';
 import '../domain/level_run.dart';
 import '../domain/progress.dart';
 import '../data/analytics_recorder.dart';
@@ -47,6 +48,11 @@ class _LevelPageState extends State<LevelPage> {
   bool saved = false;
   final SpeechPlayer _speech = SpeechPlayer();
 
+  /// 连击与暴击（WBS 15.2）：只影响提示文字，不加 XP、不影响判分。
+  /// 运用关（Stage.use）的新语境题按 3★ 迁移题计暴击。
+  final ComboCritTracker _combo = ComboCritTracker();
+  ComboFeedback? _comboFeedback;
+
   /// 错误选项的红色提示停留 1.5 秒后淡去；讲解文字保留，直到选中正确选项。
   static const _wrongFlashDuration = Duration(milliseconds: 1500);
   bool _wrongFlash = false;
@@ -61,7 +67,15 @@ class _LevelPageState extends State<LevelPage> {
 
   void _choose(int i) {
     if (run.lastCorrect || run.finished) return;
+    final firstTry = run.firstAnswers.length;
     final ok = run.answer(i);
+    if (run.firstAnswers.length > firstTry) {
+      // 只记每题首次作答，连击在首次答错时中断。
+      _comboFeedback = _combo.record(
+        correct: ok,
+        isTransfer: run.level.stage == Stage.use,
+      );
+    }
     _wrongTimer?.cancel();
     _wrongFlash = !ok;
     if (!ok) {
@@ -162,6 +176,8 @@ class _LevelPageState extends State<LevelPage> {
     setState(() {
       run = LevelRun(widget.level);
       saved = false;
+      _combo.reset();
+      _comboFeedback = null;
     });
   }
 
@@ -267,6 +283,7 @@ class _LevelPageState extends State<LevelPage> {
               ),
               child: Text(run.feedback!, style: const TextStyle(fontSize: 16)),
             ),
+          if (run.lastCorrect && _comboFeedback != null) _comboBanner(),
           if (run.feedback != null && !run.lastCorrect) _wrongCards(q),
           const SizedBox(height: 16),
           if (run.lastCorrect)
@@ -276,6 +293,24 @@ class _LevelPageState extends State<LevelPage> {
               child: Text(run.index + 1 == total ? '完成' : '下一题'),
             ),
         ],
+      ),
+    );
+  }
+
+  Widget _comboBanner() {
+    final f = _comboFeedback!;
+    final parts = <String>[
+      if (f.showCombo) '${f.streak} 连击！',
+      if (f.isCrit) '暴击！',
+    ];
+    if (parts.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Text(
+        parts.join(' '),
+        key: const ValueKey('combo-banner'),
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -355,6 +390,10 @@ class _LevelPageState extends State<LevelPage> {
             Text(
               '首次作答正确率 ${run.percent}%（通过线 ${(widget.level.passRate * 100).round()}%）',
             ),
+            if (_combo.showKnowledgeUsed) ...[
+              const SizedBox(height: 8),
+              const Text('你用上了新的知识', key: ValueKey('knowledge-used')),
+            ],
             if (passed && isBoss) ...[
               const SizedBox(height: 12),
               const Text('单元 Boss 通过！回到地图查看单元总结。', textAlign: TextAlign.center),
