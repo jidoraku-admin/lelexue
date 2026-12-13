@@ -4,7 +4,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/combo_crit.dart';
+import '../domain/collection_content.dart';
 import '../domain/level_run.dart';
+import '../domain/skill_card.dart';
 import '../domain/progress.dart';
 import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
@@ -57,6 +59,28 @@ class _LevelPageState extends State<LevelPage> {
   static const _wrongFlashDuration = Duration(milliseconds: 1500);
   bool _wrongFlash = false;
   Timer? _wrongTimer;
+
+  /// 已拥有的技能卡（知识点 id），进入关卡时按进度推导。
+  late final Set<String> _ownedCards = ownedSkillCards(widget.progress);
+
+  /// 本关是否允许用卡：Boss 战不可用，复习关按复习场景，其余按练习场景。
+  SkillCardContext get _cardContext => widget.level.isBoss
+      ? SkillCardContext.boss
+      : widget.level.id == Progress.reviewId
+      ? SkillCardContext.review
+      : SkillCardContext.practice;
+
+  bool get _canUseCard {
+    final kp = run.current.knowledgePointId;
+    return kp != null &&
+        !run.lastCorrect &&
+        !run.cardUsedOnCurrent &&
+        canUseSkillCard(
+          context: _cardContext,
+          knowledgePointId: kp,
+          owned: _ownedCards,
+        );
+  }
 
   @override
   void dispose() {
@@ -287,6 +311,24 @@ class _LevelPageState extends State<LevelPage> {
             ),
           if (run.lastCorrect && _comboFeedback != null) _comboBanner(),
           if (run.feedback != null && !run.lastCorrect) _wrongCards(q),
+          if (_canUseCard)
+            OutlinedButton.icon(
+              key: const ValueKey('use-skill-card'),
+              onPressed: () => setState(run.useSkillCard),
+              icon: const Icon(Icons.style),
+              label: const Text('使用技能卡（本题不计星）'),
+            ),
+          if (run.cardUsedOnCurrent)
+            Container(
+              key: const ValueKey('skill-card-hint'),
+              margin: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.blue.shade50,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text('技能卡提示：${q.explanation}'),
+            ),
           const SizedBox(height: 16),
           if (run.lastCorrect)
             FilledButton(
