@@ -651,6 +651,63 @@ public final class IdentityService {
         }
     }
 
+    /** 后台配置的时长数值（S-46-b）。无默认值。 */
+    public record PlaytimeConfig(int dailyLimitMinutes, int reminderLeadMinutes) {}
+
+    /** 运营设置全局时长配置。校验同客户端 PlaytimeConfig：上限 > 0，0 <= 提前量 < 上限。 */
+    public void setPlaytimeConfig(String operatorId, AccountKind operatorKind, int dailyLimitMinutes, int reminderLeadMinutes) {
+        if (operatorKind != AccountKind.OPERATOR) {
+            throw new IdentityException(IdentityException.FORBIDDEN, "operator role required");
+        }
+        if (dailyLimitMinutes <= 0 || reminderLeadMinutes < 0 || reminderLeadMinutes >= dailyLimitMinutes) {
+            throw new IdentityException("invalid playtime config");
+        }
+        try (Connection c = dataSource.getConnection()) {
+            try (PreparedStatement up = c.prepareStatement(
+                    "UPDATE identity_playtime_config SET daily_limit_minutes = ?, reminder_lead_minutes = ?, "
+                            + "updated_by = ?, updated_at = CURRENT_TIMESTAMP(3) WHERE id = 1")) {
+                up.setInt(1, dailyLimitMinutes);
+                up.setInt(2, reminderLeadMinutes);
+                up.setString(3, operatorId);
+                if (up.executeUpdate() > 0) {
+                    return;
+                }
+            }
+            try (PreparedStatement ins = c.prepareStatement(
+                    "INSERT INTO identity_playtime_config (id, daily_limit_minutes, reminder_lead_minutes, updated_by) "
+                            + "VALUES (1, ?, ?, ?)")) {
+                ins.setInt(1, dailyLimitMinutes);
+                ins.setInt(2, reminderLeadMinutes);
+                ins.setString(3, operatorId);
+                ins.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("set playtime config failed: " + e.getMessage());
+        }
+    }
+
+    /**
+     * 按用户下发时长配置：账号不存在、不是带 playtime_limit 的未成年人、或后台尚未配置，一律 NOT_FOUND
+     * （客户端据此不提醒，不自行假设数值）。
+     */
+    public PlaytimeConfig getPlaytimeConfig(String userId) {
+        MinorState state = getMinorState(userId);
+        if (!state.restrictions().contains("playtime_limit")) {
+            throw new IdentityException(IdentityException.NOT_FOUND, "no playtime limit for account");
+        }
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT daily_limit_minutes, reminder_lead_minutes FROM identity_playtime_config WHERE id = 1");
+             ResultSet rs = ps.executeQuery()) {
+            if (!rs.next()) {
+                throw new IdentityException(IdentityException.NOT_FOUND, "playtime config not set");
+            }
+            return new PlaytimeConfig(rs.getInt(1), rs.getInt(2));
+        } catch (SQLException e) {
+            throw new IdentityException("get playtime config failed: " + e.getMessage());
+        }
+    }
+
     /** 已占用的席位数。 */
     public int seatsUsed(String parentId) {
         try (Connection c = dataSource.getConnection()) {
