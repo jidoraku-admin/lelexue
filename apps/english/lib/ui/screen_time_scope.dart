@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/screen_time_limit.dart';
+import '../domain/screen_time_usage_store.dart';
 
 /// 防沉迷时长提醒的界面接入（WBS 17.8，EN-T-093）。
 ///
@@ -18,6 +19,7 @@ class ScreenTimeScope extends StatefulWidget {
     this.configProvider,
     this.tick = const Duration(seconds: 30),
     this.now = DateTime.now,
+    this.usageStore,
   });
 
   final Widget child;
@@ -25,6 +27,9 @@ class ScreenTimeScope extends StatefulWidget {
   final ScreenTimeConfig Function()? configProvider;
   final Duration tick;
   final DateTime Function() now;
+
+  /// 当天累计的本地存储；为 null 时只在内存累计。
+  final ScreenTimeUsageStore? usageStore;
 
   @override
   State<ScreenTimeScope> createState() => _ScreenTimeScopeState();
@@ -43,7 +48,24 @@ class _ScreenTimeScopeState extends State<ScreenTimeScope>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _time = _fresh();
+    _restore(_time);
     _start();
+  }
+
+  Future<void> _restore(DailyScreenTime t) async {
+    final store = widget.usageStore;
+    if (store == null) return;
+    Duration saved;
+    try {
+      saved = await store.load(t.day);
+    } catch (_) {
+      return; // 存储不可用时退回只在内存累计
+    }
+    if (!mounted || !identical(t, _time)) return;
+    setState(() {
+      t.add(saved);
+      _lastStatus = t.status;
+    });
   }
 
   DailyScreenTime _fresh() {
@@ -67,6 +89,7 @@ class _ScreenTimeScopeState extends State<ScreenTimeScope>
       _dismissed = false;
     }
     _time.add(widget.tick);
+    _persist();
     final cfg = widget.configProvider?.call();
     if (cfg != null) _time.updateConfig(cfg);
     final s = _time.status;
@@ -74,6 +97,12 @@ class _ScreenTimeScopeState extends State<ScreenTimeScope>
       if (s != _lastStatus) _dismissed = false;
       _lastStatus = s;
     });
+  }
+
+  Future<void> _persist() async {
+    try {
+      await widget.usageStore?.save(_time.day, _time.total);
+    } catch (_) {}
   }
 
   @override
