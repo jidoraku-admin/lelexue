@@ -255,6 +255,20 @@ void main() {
     debugPrint('[playtest] 验收入口｜${trace.join('｜')}');
     expect(acceptanceLabel(tester), '单元验收', reason: '全对学生应能解锁单元验收');
 
+    // 收集页（EN-T-214）：打完关后图鉴已点亮、技能卡已获得。
+    await tester.tap(find.byTooltip('我的收集'));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey<String>('collection-album')),
+      findsOneWidget,
+    );
+    expect(find.textContaining('已点亮 0/'), findsNothing, reason: '打完关后图鉴应有点亮');
+    await tester.tap(find.text('技能卡'));
+    await tester.pumpAndSettle();
+    expect(find.text('已获得'), findsWidgets, reason: '2★ 的知识点应获得技能卡');
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
     // 做单元验收（每题选正确答案）。
     final entry = find.byKey(const ValueKey<String>('acceptance-entry'));
     await tester.ensureVisible(entry);
