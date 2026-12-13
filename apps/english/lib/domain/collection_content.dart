@@ -67,11 +67,25 @@ Set<String> ownedSkillCards(Progress progress) {
   return owned;
 }
 
-/// 已拥有的徽章：目前只有「连续三天」能由已保存的作答日期推导；
-/// Boss 一次通过与补救逆袭需要挑战次数记录，保存前保持未解锁，不误发。
+/// 已拥有的徽章：连续三天由作答日期推导；Boss 一次通过与补救逆袭由保存的挑战次数推导
+/// （只对记录之后的通过生效，旧存档不补发）。
 Set<String> ownedBadges(Progress progress) {
-  final badge = streakBadge([
+  final out = <String>{};
+  final streak = streakBadge([
     for (final a in progress.attempts) a.answeredAt.toLocal(),
   ], const <String>{});
-  return {?badge};
+  if (streak != null) out.add(streak);
+  if (progress.bossPassAttempts > 0) {
+    out.addAll(
+      badgesForBossPass(
+        BossPassFacts(
+          unit: '',
+          attemptsUsed: progress.bossPassAttempts,
+          weaknessCleared: progress.remedialComeback,
+        ),
+        const <String>{},
+      ),
+    );
+  }
+  return out;
 }
