@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/speech_player.dart';
+import '../data/unit_repository.dart';
 import '../domain/read_along.dart';
+import '../domain/unit.dart';
 
 /// 平台还没有接入录音插件时的默认录音器：权限视为被拒，不影响其他学习。
 class UnavailableRecorder implements Recorder {
@@ -147,5 +149,54 @@ class _ReadAlongPageState extends State<ReadAlongPage> {
       case ReadAlongStage.done:
         return const [];
     }
+  }
+}
+
+/// 跟读：游戏大厅入口，加载单元词表后取前几个词逐词跟读（WBS 16.4）。录音只在本机，不评分。
+class ReadAlongGamePage extends StatefulWidget {
+  const ReadAlongGamePage({
+    super.key,
+    required this.assetPath,
+    this.recorder = const UnavailableRecorder(),
+    this.maxWords = 5,
+  });
+
+  final String assetPath;
+  final Recorder recorder;
+  final int maxWords;
+
+  @override
+  State<ReadAlongGamePage> createState() => _ReadAlongGamePageState();
+}
+
+class _ReadAlongGamePageState extends State<ReadAlongGamePage> {
+  late final Future<Unit> _future = const UnitRepository().load(
+    widget.assetPath,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Unit>(
+      future: _future,
+      builder: (context, snapshot) {
+        if (snapshot.hasData) {
+          return ReadAlongPage(
+            words: snapshot.data!.words
+                .map((w) => w.en)
+                .take(widget.maxWords)
+                .toList(),
+            recorder: widget.recorder,
+          );
+        }
+        return Scaffold(
+          appBar: AppBar(title: const Text('跟读练习')),
+          body: Center(
+            child: snapshot.hasError
+                ? Text('加载失败：${snapshot.error}')
+                : const CircularProgressIndicator(),
+          ),
+        );
+      },
+    );
   }
 }

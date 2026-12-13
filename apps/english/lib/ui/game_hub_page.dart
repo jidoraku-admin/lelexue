@@ -6,6 +6,7 @@ import 'gate_page.dart';
 import 'guess_game_page.dart';
 import 'word_uno_page.dart';
 import 'match_game_page.dart';
+import 'read_along_page.dart';
 import 'recognize_game_page.dart';
 import 'ruin_page.dart';
 import 'shop_page.dart';
@@ -55,6 +56,12 @@ class GameHubPage extends StatelessWidget {
         desc: '用句型转换题闯过守卫，打开机关门。',
         icon: Icons.door_front_door,
         page: GatePage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '跟读',
+        desc: '听示范、录下自己的声音再回放，自己判断像不像。录音不上传。',
+        icon: Icons.mic,
+        page: ReadAlongGamePage(assetPath: assetPath),
       ),
       _Game(
         title: '商店交易',
