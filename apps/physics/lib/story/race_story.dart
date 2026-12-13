@@ -3,6 +3,7 @@
 // 分镜与台词依据 docs/product/physics-ch1-story-race-timing.md（PH-114-a）。
 // 视觉健康（0043）：仅静态画面；缓入缓出由 PH-114-c 接入时处理。
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../lamp/lamp_mascot.dart';
 
@@ -73,6 +74,14 @@ const raceStory = <StorySegment>[
 ];
 
 /// 单镜头占位画面：暖白底、深灰字，标注「占位」。
+/// 第二章分镜静帧（PH-206）：分镜号 → 插画文件；无对应项的镜头仍用占位。
+const echoShotArt = <String, String>{
+  'E1-S1': 'e1-s1-string', 'E1-S2': 'e1-s2-vacuum-bell', 'E1-S3': 'e1-s3-media',
+  'E2-S1': 'e2-s1-strings', 'E2-S2': 'e2-s2-tension', 'E2-S3': 'e2-s3-summary',
+  'E3-S1': 'e3-s1-reflect', 'E3-S2': 'e3-s2-overlap', 'E3-S3': 'e3-s3-sonar',
+  'E4-S1': 'e4-s1-decibel', 'E4-S2': 'e4-s2-three-places', 'E4-S3': 'e4-s3-quiet-valley',
+};
+
 class StoryShotView extends StatelessWidget {
   const StoryShotView({super.key, required this.shot});
   final StoryShot shot;
@@ -80,6 +89,25 @@ class StoryShotView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const ink = Color(0xFF333333);
+    final art = echoShotArt[shot.state];
+    if (art != null) {
+      return Semantics(
+        label: '${shot.state} 画面：${shot.scene}',
+        child: Container(
+          color: const Color(0xFFFFF8EE),
+          padding: const EdgeInsets.all(8),
+          child: Column(
+            children: [
+              Expanded(child: SvgPicture.asset('assets/art/story/ch2/$art.svg', fit: BoxFit.contain)),
+              const SizedBox(height: 4),
+              Text(shot.subtitle,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: ink, fontSize: 18)),
+            ],
+          ),
+        ),
+      );
+    }
     return Semantics(
       label: '${shot.state} 占位画面：${shot.scene}',
       child: Container(
