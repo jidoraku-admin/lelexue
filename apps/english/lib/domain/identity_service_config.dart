@@ -1,7 +1,8 @@
 import 'package:http/http.dart' as http;
 import 'package:shared/playtime/local_playtime_tracker.dart';
 import 'package:shared/playtime/playtime_config_source.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
+import 'prefs_playtime_store.dart';
 
 import 'guardian_consent.dart';
 import 'http_change_password_transport.dart';
@@ -108,36 +109,9 @@ MinorStateTransport? createMinorStateTransport({
   return httpMinorStateTransport(baseUrl: u, client: client);
 }
 
-/// 创建家长侧学生账号管理服务；地址未配置或非法时返回 null。
-StudentAdminService? createStudentAdminService({
-  required StudentIdentity parent,
-  String baseUrl = identityBaseUrlFromEnv,
-  http.Client? client,
-}) {
-  final u = parseIdentityBaseUrl(baseUrl);
-  if (u == null) return null;
-  return StudentAdminService(
-    parent: parent,
-    create: httpCreateStudentTransport(baseUrl: u, client: client),
-    reset: httpResetPasswordTransport(baseUrl: u, client: client),
-  );
-}
-
-/// shared_preferences 实现的本机键值存储，供时长配置缓存使用（EN-T-093）。
-class PrefsPlaytimeStore implements PlaytimeStore {
-  @override
-  Future<String?> read(String key) async =>
-      (await SharedPreferences.getInstance()).getString(key);
-
-  @override
-  Future<void> write(String key, String value) async {
-    await (await SharedPreferences.getInstance()).setString(key, value);
-  }
-}
-
-/// 创建防沉迷时长配置来源（EN-T-093，S-46-b）：
-/// `GET {baseUrl}/api/identity/accounts/{userId}/playtime-config`，失败回退本机缓存。
-/// 地址未配置或非法时返回 null，调用方按「未取得配置、不提醒」处理，不假设任何数值。
+/// 创建时长配置来源（EN-T-093，S-46-b）：走身份服务
+/// `GET /api/identity/accounts/{userId}/playtime-config`，失败回退本机缓存。
+/// 地址未配置或非法时返回 null（不提醒，不假设数值）。
 PlaytimeConfigSource? createPlaytimeConfigSource({
   String baseUrl = identityBaseUrlFromEnv,
   http.Client? client,
@@ -155,5 +129,20 @@ PlaytimeConfigSource? createPlaytimeConfigSource({
       },
     ),
     store ?? PrefsPlaytimeStore(),
+  );
+}
+
+/// 创建家长侧学生账号管理服务；地址未配置或非法时返回 null。
+StudentAdminService? createStudentAdminService({
+  required StudentIdentity parent,
+  String baseUrl = identityBaseUrlFromEnv,
+  http.Client? client,
+}) {
+  final u = parseIdentityBaseUrl(baseUrl);
+  if (u == null) return null;
+  return StudentAdminService(
+    parent: parent,
+    create: httpCreateStudentTransport(baseUrl: u, client: client),
+    reset: httpResetPasswordTransport(baseUrl: u, client: client),
   );
 }
