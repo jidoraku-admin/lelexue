@@ -109,6 +109,7 @@ class _LevelPageState extends State<LevelPage> {
     }
     if (level.id == Progress.remediationId && run.passed) {
       progress.remediation.clear();
+      progress.remediationCleared = true;
       progress.stars.remove(Progress.remediationId);
     }
     if (level.id == Progress.reviewId) {
@@ -122,6 +123,7 @@ class _LevelPageState extends State<LevelPage> {
     } else {
       progress.addMissed(run.missed.map((q) => q.id));
     }
+    if (level.isBoss) progress.recordBossRun(passed: run.passed);
     if (level.isBoss && !run.passed) {
       progress.remediation
         ..clear()
