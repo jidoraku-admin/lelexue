@@ -133,6 +133,10 @@ class _LevelPageState extends State<LevelPage> {
     if (level.id == Progress.reviewId) {
       // 间隔复习：复习关的首次作答更新对应知识点的排程（features §4）。
       progress.applyReviewRun(run.firstAnswers, now);
+      // 记录本次复习组合，下次抽题时避开（WBS 10.3）。
+      progress.lastReviewIds
+        ..clear()
+        ..addAll(level.questions.map((q) => q.id));
     }
     if (level.id == Progress.remediationId && run.passed) {
       progress.remediation.clear();
