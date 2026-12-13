@@ -27,6 +27,17 @@
 | story/ch2/e4-s2-three-places.svg | PH-U2-A-007（E4-S2） | 声源处、传播中、人耳处三处降噪示意；静态，图内无字 |
 | story/ch2/e4-s3-quiet-valley.svg | PH-U2-A-007（E4-S3） | 山谷恢复安静的远景；静态，图内无字 |
 
+## 第 2 章四段整段静态插图（PH-206，#2859）
+
+通用字段同上。与第 3 章 seg 插图对应，作为各段整段动画（Lottie）到位前的静态代替；静态、图内无字、无闪烁。
+
+| 文件 | 需求 id | 提示词摘要 |
+| --- | --- | --- |
+| story/ch2/seg1-vibration.svg | PH-U2-A-001 静态插图 | 段1琴弦振动两个极限位置与向外扩散的声波弧线；静态，图内无字 |
+| story/ch2/seg2-pitch.svg | PH-U2-A-003 静态插图 | 段2疏波与密波对照及调弦旋钮；静态，图内无字 |
+| story/ch2/seg3-echo.svg | PH-U2-A-005 静态插图 | 段3两侧山壁间声波去程与回程弧线；静态，图内无字 |
+| story/ch2/seg4-quiet.svg | PH-U2-A-007 静态插图 | 段4分贝表盘与恢复安静的山谷；静态，图内无字 |
+
 # 物理第 3 章美术来源记录（PH-306，物理-65，#5）
 
 依据：docs/product/physics-ch3-asset-requests.md；决定 0026、0048。通用字段同第 2 章（工具 = Claude Sonnet 5.5 手写 SVG；生成日期 = 2026-12-12；`authored_by` = `ai`；人工修改 = 否）。
