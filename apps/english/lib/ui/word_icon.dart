@@ -100,6 +100,12 @@ const Map<String, IconData> _byWord = {
   'want': Icons.volunteer_activism,
   'have': Icons.pan_tool,
   'need': Icons.help_outline,
+  'here you are': Icons.front_hand,
+  "you're welcome": Icons.sentiment_satisfied_alt,
+  'ok': Icons.check,
+  'sure': Icons.done_all,
+  'miss': Icons.school,
+  'mr': Icons.school,
   'tomatoes with eggs': Icons.dinner_dining,
 };
 
