@@ -19,9 +19,14 @@ import 'acceptance_page.dart';
 import '../domain/daily_session.dart';
 import 'daily_session_page.dart';
 import '../domain/session_entry.dart';
+import 'collection_page.dart';
 import 'level_page.dart';
+import '../domain/learn_content.dart';
+import 'learn_cards_page.dart';
 import 'concept_list_page.dart';
 import 'game_hub_page.dart';
+import 'review_hub_page.dart';
+import 'question_type_page.dart';
 import 'story_intro_page.dart';
 
 /// 单元地图：按路径展示关卡，已通过、可挑战、未解锁三种状态。
@@ -68,6 +73,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
           progress: progress,
           store: store,
           characters: unit.characters,
+          knowledgePoints: unit.knowledgePoints,
         ),
       ),
     );
@@ -271,6 +277,64 @@ class _UnitMapPageState extends State<UnitMapPage> {
           ),
           FutureBuilder<_Loaded>(
             future: _future,
+            builder: (context, s) {
+              final content = s.hasData
+                  ? learnContentForUnit(s.data!.unit.code)
+                  : null;
+              if (content == null) return const SizedBox.shrink();
+              return IconButton(
+                key: const ValueKey<String>('learn-cards-entry'),
+                tooltip: '讲解卡',
+                icon: const Icon(Icons.menu_book),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => LearnCardsPage(content: content),
+                  ),
+                ),
+              );
+            },
+          ),
+          FutureBuilder<_Loaded>(
+            future: _future,
+            builder: (context, s) => IconButton(
+              tooltip: '我的收集',
+              icon: const Icon(Icons.collections_bookmark),
+              onPressed: s.hasData
+                  ? () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => CollectionPage(
+                          unit: s.data!.unit,
+                          progress: s.data!.progress,
+                        ),
+                      ),
+                    )
+                  : null,
+            ),
+          ),
+          FutureBuilder<_Loaded>(
+            future: _future,
+            builder: (context, s) => IconButton(
+              key: const ValueKey<String>('review-hub-entry'),
+              tooltip: '复习',
+              icon: const Icon(Icons.history),
+              onPressed: s.hasData
+                  ? () async {
+                      final changed = await Navigator.of(context).push<bool>(
+                        MaterialPageRoute(
+                          builder: (_) => ReviewHubPage(
+                            unit: s.data!.unit,
+                            progress: s.data!.progress,
+                            store: store,
+                          ),
+                        ),
+                      );
+                      if (changed == true) _reload();
+                    }
+                  : null,
+            ),
+          ),
+          FutureBuilder<_Loaded>(
+            future: _future,
             builder: (context, s) => IconButton(
               tooltip: '知识点学情',
               icon: const Icon(Icons.insights),
@@ -390,6 +454,20 @@ class _UnitMapPageState extends State<UnitMapPage> {
                       ),
                     ),
                   ],
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: FilledButton.tonalIcon(
+                      key: const Key('open-question-types'),
+                      icon: const Icon(Icons.extension),
+                      label: const Text('题型挑战'),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              QuestionTypePage(assetPath: widget.assetPath),
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 8),
