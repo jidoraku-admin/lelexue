@@ -17,8 +17,11 @@ from claimable import (claimed_ids, dep_done, dep_ids, effective_done, load_rows
 def is_review(r, rid):
     # 审核/验收行；以及标注「未定稿」的开发行（定稿由审核泳道完成，决定 0063）
     # 泳道写「总监泳道」「总监-C」的行（英语 WBS 的审核/验收行）claimable.py 不认领，这里必须派发，否则两边都不管
-    return ("RV" in rid or "审核" in r["lane"] or "总监" in r["lane"] or "总监" in r["owner"]
+    return ("RV" in rid or "审核" in r["lane"] or "总监" in r["lane"] or "总监" in r.get("owner", "")
             or "未定稿" in r["status"] or "待总监定稿" in r["status"])
+
+
+NON_DELIVERABLE = ("见明细", "汇总行", "已裁定", "上线前", "持续", "记载", "后续", "已定")
 
 
 def review_target_rows(r, pre, rows):
@@ -26,9 +29,18 @@ def review_target_rows(r, pre, rows):
     前置先按泳道号找（如「数学-08」）；找不到时按行号找（如「MA-12-b」「S-44-01」）；
     仍找不到（泳道号写错或为占位，如「数学-9001」「__NEW__」）时，取标题「<行号> 产出审核」中的行。"""
     # 排除审核行自己：S-43-50 等审核行与被审行同一泳道号（共通-115），否则把自己当被审行，永远等自己完成
-    dev = [v for k, v in rows.items() if v["lane"].strip() == pre and "RV" not in k and v is not r]
+    # 同泳道里不产出可审对象的行（汇总行「见明细」「汇总行」、已裁定不做、上线前/法务门槛、持续、记载、后续、仅定稿「已定」）
+    # 及同泳道的其他审核/验收行不算被审行：它们永远不会变成「已完成」，审核行会因此永远不派发（MA-RV-04、C-RV-18、S-43-22 等）
+    lane = [(k, v) for k, v in rows.items() if v["lane"].strip() == pre and "RV" not in k and v is not r]
+    dev = [v for k, v in lane if not v["status"].startswith(NON_DELIVERABLE) and not is_review(v, k)]
     if dev:
         return dev
+    if lane:
+        # 同泳道只有不产出可审对象的行（泳道号常写成汇总行的泳道）：按标题「<行号> 产出审核」找被审行，找不到就不派发
+        m = re.match(r"^\s*(\S+?)\s*产出审核", r.get("title", ""))
+        if m and m.group(1) in rows and not rows[m.group(1)]["status"].startswith(NON_DELIVERABLE):
+            return [rows[m.group(1)]]
+        return []
     if pre in rows and "RV" not in pre:
         return [rows[pre]]
     m = re.match(r"^\s*(\S+?)\s*产出审核", r.get("title", ""))
