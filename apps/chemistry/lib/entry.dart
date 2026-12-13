@@ -22,6 +22,7 @@ import 'slices/quiz_page.dart';
 import 'slices/review/review_page.dart';
 import 'slices/u1_drop_select/u1_drop_select_page.dart';
 import 'slices/u1_match/u1_match_page.dart';
+import 'slices/unit_animation/unit_animation.dart';
 
 /// hub 调用的学科入口（契约 #141 第 2 节）。
 ///
@@ -185,6 +186,25 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           child: const Text('U1 仪器配对 仪器与用途'),
         ),
         const SizedBox(height: 24),
+        // 单元动画入口（C-IN-3）：第 2–7 单元各一段动画，可跳过。
+        for (final spec in _unitAnimationSpecs) ...[
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => Scaffold(
+                  appBar: AppBar(title: Text(spec.title)),
+                  body: UnitAnimation(
+                    spec: spec,
+                    onFinished: () => Navigator.of(context).maybePop(),
+                  ),
+                ),
+              ),
+            ),
+            child: Text('动画 ${spec.title}'),
+          ),
+          const SizedBox(height: 12),
+        ],
+        const SizedBox(height: 24),
         // 3★ 间隔复习：只有到期且间隔已配置时才出现（config.dart 未配置时为空）。
         // 题池取自第一单元数据文件（0024），与旧的 Dart 常量题池等价。
         FutureBuilder<_UnitsData>(
@@ -275,6 +295,15 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
 }
 
 /// 第一单元可用于 3★ 复习的题库（复习题只从第一单元题库取，0035 第 7 条）。
+
+const List<UnitAnimationSpec> _unitAnimationSpecs = [
+  u2OxygenSpec,
+  u3MoleculeSpec,
+  u4WaterSpec,
+  u5MassSpec,
+  u6CarbonDioxideSpec,
+  u7CombustionSpec,
+];
 
 /// 第二单元 2★ 入口（每个知识点一页，安全提示按实验设置）。
 class _Unit2Entry {
