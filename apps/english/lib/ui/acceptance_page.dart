@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
 import '../domain/analytics.dart';
+import '../domain/acceptance_blueprint.dart';
 import '../domain/boss_battle.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
@@ -67,7 +68,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
     _blocked = _blockReason();
     if (_blocked == null) {
       try {
-        _paper = _gate.generate(
+        _paper = generateAcceptancePaper(
           unit: widget.unit,
           practicedQuestionIds: {
             for (final a in widget.progress.attempts) a.questionId,
