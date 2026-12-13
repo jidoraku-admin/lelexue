@@ -66,12 +66,18 @@ class UnitAcceptance {
     ];
   }
 
-  /// 生成验收卷。每个知识点取一道未做过的题；某知识点没有可用题时抛出异常，
-  /// 不生成不完整的卷子（未覆盖的单元不允许发布）。题量超过 [acceptanceMaxQuestions]
-  /// 时抛出异常，需由单元题目设计调整知识点数量。
+  /// 生成验收卷。每个知识点取一道题，按以下顺序找候选（总监 2026-12-13 中事 A2）：
+  /// 1. 题库 [bank]（question_bank/`unit<N>_choose.json`）中学生没做过的题；
+  /// 2. 单元关卡中没做过的题；
+  /// 3. 题库中做过的题；4. 单元关卡中做过的题。
+  /// 关卡题都在练习路径上，学生达到 2★ 时通常都已做过，所以验收以题库为主。
+  /// [rotation] 让同一候选列表在多次验收间轮换（可传已验收次数）。
+  /// 某知识点一题都没有时才抛出异常；题量超过 [acceptanceMaxQuestions] 时抛出异常。
   AcceptancePaper generate({
     required Unit unit,
     required Set<String> practicedQuestionIds,
+    List<Question> bank = const [],
+    int rotation = 0,
   }) {
     final kps = knowledgePointIds(unit);
     if (kps.isEmpty) {
@@ -82,20 +88,30 @@ class UnitAcceptance {
         '${unit.code} 的知识点 ${kps.length} 个，超过验收卷上限 $acceptanceMaxQuestions 题',
       );
     }
+    final levelQuestions = [for (final l in unit.levels) ...l.questions];
     final picked = <Question>[];
     for (final kp in kps) {
-      final candidates = [
-        for (final l in unit.levels)
-          for (final q in l.questions)
-            if (q.knowledgePointId == kp &&
-                !practicedQuestionIds.contains(q.id) &&
-                !picked.any((p) => p.id == q.id))
-              q,
+      List<Question> from(Iterable<Question> source, {required bool done}) => [
+        for (final q in source)
+          if (q.knowledgePointId == kp &&
+              practicedQuestionIds.contains(q.id) == done &&
+              !picked.any((p) => p.id == q.id))
+            q,
       ];
+      final tiers = [
+        from(bank, done: false),
+        from(levelQuestions, done: false),
+        from(bank, done: true),
+        from(levelQuestions, done: true),
+      ];
+      final candidates = tiers.firstWhere(
+        (t) => t.isNotEmpty,
+        orElse: () => const [],
+      );
       if (candidates.isEmpty) {
-        throw AcceptanceException('${unit.code} 的知识点 $kp 没有可用的未做过题目');
+        throw AcceptanceException('${unit.code} 的知识点 $kp 没有可用题目');
       }
-      picked.add(candidates.first);
+      picked.add(candidates[rotation.abs() % candidates.length]);
     }
     return AcceptancePaper(unit: unit.code, questions: picked);
   }

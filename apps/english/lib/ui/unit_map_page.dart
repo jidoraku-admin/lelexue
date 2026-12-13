@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../domain/acceptance_gate.dart';
+import '../data/acceptance_bank.dart';
 import '../data/daily_plan_store.dart';
 import '../domain/daily_complete.dart';
 import '../domain/daily_gather.dart';
@@ -204,10 +205,16 @@ class _UnitMapPageState extends State<UnitMapPage> {
   }
 
   Future<void> _openAcceptance(Unit unit, Progress progress) async {
+    final bank = await const AcceptanceBankRepository().load(widget.assetPath);
+    if (!mounted) return;
     final changed = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
-        builder: (_) =>
-            AcceptancePage(unit: unit, progress: progress, store: store),
+        builder: (_) => AcceptancePage(
+          unit: unit,
+          progress: progress,
+          store: store,
+          bank: bank,
+        ),
       ),
     );
     if (changed == true) _reload();

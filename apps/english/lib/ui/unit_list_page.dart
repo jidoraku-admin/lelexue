@@ -313,6 +313,10 @@ class _UnitListPageState extends State<UnitListPage> {
                   entry: units[i],
                   // 进度读取完成前，非首单元按锁定处理，避免误入。
                   locked: _firstLevelLocked(units, i),
+                  // 从单元地图返回时重读锁定状态：刚通过验收，下一单元当场解锁。
+                  onReturn: () {
+                    if (mounted) setState(_locks.clear);
+                  },
                 ),
             ],
           );
@@ -323,10 +327,15 @@ class _UnitListPageState extends State<UnitListPage> {
 }
 
 class _UnitTile extends StatelessWidget {
-  const _UnitTile({required this.entry, required this.locked});
+  const _UnitTile({
+    required this.entry,
+    required this.locked,
+    required this.onReturn,
+  });
 
   final UnitIndexEntry entry;
   final Future<bool> locked;
+  final VoidCallback onReturn;
 
   @override
   Widget build(BuildContext context) {
@@ -346,14 +355,16 @@ class _UnitTile extends StatelessWidget {
             title: Text('${entry.code} ${entry.title}'),
             subtitle: Text(subtitle),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => UnitMapPage(
-                  assetPath: entry.assetPath,
-                  firstLevelLocked: firstLevelLocked,
-                ),
-              ),
-            ),
+            onTap: () => Navigator.of(context)
+                .push(
+                  MaterialPageRoute(
+                    builder: (_) => UnitMapPage(
+                      assetPath: entry.assetPath,
+                      firstLevelLocked: firstLevelLocked,
+                    ),
+                  ),
+                )
+                .then((_) => onReturn()),
           );
         },
       ),

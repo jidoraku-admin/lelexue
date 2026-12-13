@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/data/acceptance_bank.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 import 'package:lelexue_english/main.dart';
@@ -225,14 +226,19 @@ void main() {
     });
   }
 
-  testWidgets('全对学生：单元验收入口解锁 → 做验收 → 第 2 单元能否进入', (tester) async {
+  testWidgets('全对学生：单元验收入口解锁 → 通过验收 → 第 2 单元可进入', (tester) async {
     SharedPreferences.setMockInitialValues({
       'english.firstExperience.done.v1': true,
     });
     final unit = const UnitLoader().parse(
       File('assets/data/unit1.json').readAsStringSync(),
     );
-    final all = [for (final l in unit.levels) ...l.questions];
+    final all = [
+      for (final l in unit.levels) ...l.questions,
+      ...parseAcceptanceBank(
+        File('assets/data/question_bank/unit1_choose.json').readAsStringSync(),
+      ),
+    ];
     await openUnit1(tester);
     final p = Profile('全对', firstTryWrong: (_) => false);
     final r = Report();
@@ -257,22 +263,15 @@ void main() {
       tester,
       find.byKey(const ValueKey<String>('acceptance-start')),
     );
-    final start = find.byKey(const ValueKey<String>('acceptance-start'));
-    if (start.evaluate().isEmpty) {
-      // 记录事实：验收卷生成不了时，页面显示原因，不在此断言（结论写入自评文档）。
-      final reason = tester
-          .widgetList<Text>(find.byType(Text))
-          .map((t) => t.data ?? '')
-          .firstWhere(
-            (t) => t.startsWith('暂时无法') || t.contains('验收'),
-            orElse: () => '',
-          );
-      debugPrint('[playtest] 验收卷｜无法开始：$reason');
-      return;
-    }
+    expect(
+      find.byKey(const ValueKey<String>('acceptance-start')),
+      findsOneWidget,
+      reason: '验收卷应能生成（题库抽题，中事 A2）',
+    );
     await tester.tap(find.byKey(const ValueKey<String>('acceptance-start')));
     await tester.pumpAndSettle();
     var answered = 0;
+    final paperIds = <String>[];
     while (find
             .byKey(const ValueKey<String>('acceptance-next'))
             .evaluate()
@@ -291,6 +290,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey<String>('acceptance-next')));
       await tester.pumpAndSettle();
+      paperIds.add(q.id);
       answered++;
     }
     await waitFor(tester, find.text('通过验收！'));
@@ -302,15 +302,30 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     await waitFor(tester, find.textContaining('Unit 2'));
-    final sameSession = find.text('上一单元验收通过后解锁').evaluate().isEmpty;
+    final lockText = find.text('上一单元验收通过后解锁');
+    for (var i = 0; i < 30 && lockText.evaluate().length > 4; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    // 6 个单元：通过第 1 单元验收后，只有第 3～6 单元仍显示锁定。
+    final sameSession = lockText.evaluate().length == 4;
     // 重新打开应用再看一次。
     await tester.pumpWidget(const SizedBox());
     await openApp(tester);
     await waitFor(tester, find.textContaining('Unit 2'));
-    final afterRestart = find.text('上一单元验收通过后解锁').evaluate().isEmpty;
+    for (var i = 0; i < 30 && lockText.evaluate().length != 4; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final afterRestart = lockText.evaluate().length == 4;
     debugPrint(
-      '[playtest] 验收｜作答 $answered 题，通过｜第 2 单元解锁：同一会话 ${sameSession ? '是' : '否（需重开应用）'}、重开应用后 ${afterRestart ? '是' : '否'}',
+      '[playtest] 验收｜作答 $answered 题（题库 ${paperIds.where((id) => id.contains('.ch')).length} 题），通过｜第 2 单元解锁：同一会话 ${sameSession ? '是' : '否'}、重开应用后 ${afterRestart ? '是' : '否'}',
     );
+    expect(sameSession, isTrue, reason: '通过验收回到单元列表，第 2 单元应当场解锁');
     expect(afterRestart, isTrue, reason: '通过第 1 单元验收后第 2 单元应解锁');
     await tester.tap(find.textContaining('Unit 2').first);
     await waitFor(tester, find.text('认词关 1'));

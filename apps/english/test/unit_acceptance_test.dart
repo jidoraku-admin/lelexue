@@ -63,11 +63,57 @@ void main() {
     expect(paper.questions.map((e) => e.id), ['w2', 's2', 's3']);
   });
 
-  test('某知识点无可用题时拒绝生成不完整的卷子', () {
-    expect(
-      () => acceptance.generate(unit: unit, practicedQuestionIds: const {'s3'}),
-      throwsA(isA<AcceptanceException>()),
+  test('某知识点关卡题都做过、又没有题库时，退回用做过的题，不报错（中事 A2）', () {
+    final paper = acceptance.generate(
+      unit: unit,
+      practicedQuestionIds: const {'s3'},
     );
+    expect(paper.questions.map((e) => e.id), ['w1', 's1', 's3']);
+  });
+
+  test('优先从题库抽没做过的题，单元关卡题只用于练习（中事 A2）', () {
+    final bank = [q('b1', 'k1'), q('b2', 'k1'), q('b3', 'k2'), q('b4', 'k3')];
+    final paper = acceptance.generate(
+      unit: unit,
+      practicedQuestionIds: const {'w1', 'w2', 's1', 's2', 's3', 'b1'},
+      bank: bank,
+    );
+    expect(paper.questions.map((e) => e.id), ['b2', 'b3', 'b4']);
+  });
+
+  test('题库没有某知识点的未做过题时，依次退回关卡未做过题、题库做过题、关卡做过题', () {
+    final bank = [q('b1', 'k1'), q('b3', 'k2')];
+    final paper = acceptance.generate(
+      unit: unit,
+      practicedQuestionIds: const {'b1', 'w1', 'w2', 'b3', 's1', 's2', 's3'},
+      bank: bank,
+    );
+    // k1：题库与关卡都做过 → 题库做过题 b1；k2 同理 b3；k3 只有关卡做过题 s3。
+    expect(paper.questions.map((e) => e.id), ['b1', 'b3', 's3']);
+    final mixed = acceptance.generate(
+      unit: unit,
+      practicedQuestionIds: const {'b1', 'w1'},
+      bank: bank,
+    );
+    // k1：题库做过、关卡 w2 没做过 → w2。
+    expect(mixed.questions.first.id, 'w2');
+  });
+
+  test('rotation 让多次验收在候选题之间轮换', () {
+    final bank = [q('b1', 'k1'), q('b2', 'k1')];
+    final first = acceptance.generate(
+      unit: unit,
+      practicedQuestionIds: const {},
+      bank: bank,
+    );
+    final second = acceptance.generate(
+      unit: unit,
+      practicedQuestionIds: const {},
+      bank: bank,
+      rotation: 1,
+    );
+    expect(first.questions.first.id, 'b1');
+    expect(second.questions.first.id, 'b2');
   });
 
   test('分数率 90% 为通过，89% 不通过', () {
