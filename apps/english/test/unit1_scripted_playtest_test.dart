@@ -383,6 +383,13 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 1));
     debugPrint('[playtest] 首次启动｜点击 $taps 次点亮首个据点｜估算 $seconds 秒');
     expect(seconds, lessThanOrEqualTo(60));
+    // 点亮后进入入门诊断（可随时停下），停下后看报告，返回即回到单元列表。
+    expect(find.byKey(const Key('diagnostic-stop')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('diagnostic-stop')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('report-where')), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle(const Duration(seconds: 1));
     expect(find.text('Unit 1 Greetings'), findsOneWidget, reason: '完成后回到单元列表');
   });
 }

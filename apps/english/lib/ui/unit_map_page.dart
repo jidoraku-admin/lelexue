@@ -25,6 +25,7 @@ import '../domain/learn_content.dart';
 import 'learn_cards_page.dart';
 import 'concept_list_page.dart';
 import 'game_hub_page.dart';
+import 'review_hub_page.dart';
 import 'question_type_page.dart';
 import 'story_intro_page.dart';
 
@@ -307,6 +308,28 @@ class _UnitMapPageState extends State<UnitMapPage> {
                         ),
                       ),
                     )
+                  : null,
+            ),
+          ),
+          FutureBuilder<_Loaded>(
+            future: _future,
+            builder: (context, s) => IconButton(
+              key: const ValueKey<String>('review-hub-entry'),
+              tooltip: '复习',
+              icon: const Icon(Icons.history),
+              onPressed: s.hasData
+                  ? () async {
+                      final changed = await Navigator.of(context).push<bool>(
+                        MaterialPageRoute(
+                          builder: (_) => ReviewHubPage(
+                            unit: s.data!.unit,
+                            progress: s.data!.progress,
+                            store: store,
+                          ),
+                        ),
+                      );
+                      if (changed == true) _reload();
+                    }
                   : null,
             ),
           ),
