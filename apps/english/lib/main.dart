@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'data/analytics_startup.dart';
+import 'data/progress_sync_scope.dart';
 import 'ui/unit_list_page.dart';
 
 void main() {
@@ -20,7 +21,11 @@ class LelexueEnglishApp extends StatelessWidget {
         uploader: createAnalyticsUploader(),
         // 学生登录会话尚未接入应用壳；未登录时事件留在本地队列。
         userId: () => null,
-        child: const UnitListPage(),
+        child: ProgressSyncScope(
+          uploader: createProgressUploader(userId: () => null),
+          userId: () => null,
+          child: const UnitListPage(),
+        ),
       ),
     );
   }

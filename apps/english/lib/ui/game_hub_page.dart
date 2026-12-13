@@ -1,10 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'dialogue_branch_page.dart';
 import 'falling_game_page.dart';
+import 'gate_page.dart';
 import 'guess_game_page.dart';
 import 'word_uno_page.dart';
 import 'match_game_page.dart';
+import 'read_along_page.dart';
 import 'recognize_game_page.dart';
+import 'ruin_page.dart';
+import 'shop_page.dart';
+import 'treasure_page.dart';
 
 /// 游戏大厅：同一个单元的词，用不同的玩法来练。玩家自己选。
 class GameHubPage extends StatelessWidget {
@@ -44,6 +50,42 @@ class GameHubPage extends StatelessWidget {
         desc: '看图，从几个单词里选出对的那一个。',
         icon: Icons.image_search,
         page: RecognizeGamePage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '机关门',
+        desc: '用句型转换题闯过守卫，打开机关门。',
+        icon: Icons.door_front_door,
+        page: GatePage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '跟读',
+        desc: '听示范、录下自己的声音再回放，自己判断像不像。录音不上传。',
+        icon: Icons.mic,
+        page: ReadAlongGamePage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '商店交易',
+        desc: '在店里选对词，和店员做成买卖。',
+        icon: Icons.storefront,
+        page: ShopPage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '对话分支',
+        desc: '选对回应，让对话顺利聊下去。',
+        icon: Icons.forum,
+        page: DialogueBranchPage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '寻宝配对',
+        desc: '听音频，找出对应的宝藏。',
+        icon: Icons.diamond,
+        page: TreasurePage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '遗迹修复',
+        desc: '复习旧知识，把遗迹一处处修好。',
+        icon: Icons.account_balance,
+        page: RuinPage(assetPath: assetPath),
       ),
     ];
     return Scaffold(

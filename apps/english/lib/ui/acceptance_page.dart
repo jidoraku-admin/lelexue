@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
 import '../domain/analytics.dart';
+import '../domain/acceptance_blueprint.dart';
+import '../domain/boss_battle.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
 import '../domain/unit_acceptance.dart';
@@ -22,6 +24,7 @@ class AcceptancePage extends StatefulWidget {
     required this.progress,
     required this.store,
     this.bank = const [],
+    this.level = 'primary',
     DateTime Function()? clock,
   }) : clock = clock ?? DateTime.now;
 
@@ -31,6 +34,9 @@ class AcceptancePage extends StatefulWidget {
 
   /// 验收卷题库（question_bank/`unit<N>_choose.json`），优先从中抽学生没做过的题（中事 A2）。
   final List<Question> bank;
+
+  /// 学段（primary/junior/senior），决定 Boss 攻击间隔（12.3b）。
+  final String level;
 
   /// 当前时间来源，测试可注入。
   final DateTime Function() clock;
@@ -48,6 +54,8 @@ class _AcceptancePageState extends State<AcceptancePage> {
   final Map<String, int> _answers = {};
   AcceptanceResult? _result;
   bool _saved = false;
+  BossBattle? _boss;
+  String? _bossNote;
 
   @override
   void initState() {
@@ -60,7 +68,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
     _blocked = _blockReason();
     if (_blocked == null) {
       try {
-        _paper = _gate.generate(
+        _paper = generateAcceptancePaper(
           unit: widget.unit,
           practicedQuestionIds: {
             for (final a in widget.progress.attempts) a.questionId,
@@ -101,6 +109,16 @@ class _AcceptancePageState extends State<AcceptancePage> {
     return '两次验收之间需要间隔 ${acceptanceMinInterval.inHours} 小时，先复习一会儿吧。';
   }
 
+  /// 今天还剩几次验收挑战（12.5），只用于开始页提示。
+  int _remainingToday() {
+    final now = widget.clock().toLocal();
+    final today = widget.progress.acceptanceAttempts
+        .where((t) => _sameDay(t.toLocal(), now))
+        .length;
+    final left = acceptanceDailyLimit - today;
+    return left < 0 ? 0 : left;
+  }
+
   static bool _sameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
 
@@ -112,7 +130,24 @@ class _AcceptancePageState extends State<AcceptancePage> {
       _answers.clear();
       _result = null;
       _saved = true;
+      _boss = BossBattle.start(total: _paper!.total, level: widget.level);
+      _bossNote = null;
     });
+  }
+
+  /// 把本题结果交给 Boss（12.3a/b）：只改变视听表现，判分仍由 grade 完成。
+  void _hitBoss(Question q) {
+    final boss = _boss;
+    if (boss == null) return;
+    final step = boss.answer(correct: _answers[q.id] == q.answer);
+    _boss = step.state;
+    _bossNote = step.shieldBroken
+        ? '护盾破碎！'
+        : step.shieldRaised
+        ? 'Boss 升起了护盾，下一题是关键题'
+        : step.attacked
+        ? 'Boss 发动攻击（不扣任何东西）'
+        : null;
   }
 
   Future<void> _submit() async {
@@ -220,6 +255,11 @@ class _AcceptancePageState extends State<AcceptancePage> {
               Text('共 ${_paper!.total} 题，每题只做一次，没有时间限制。'),
               const SizedBox(height: 8),
               const Text('达到 90% 即通过验收。'),
+              const SizedBox(height: 8),
+              Text(
+                '今天还可以挑战 ${_remainingToday()} 次（每天最多 $acceptanceDailyLimit 次）',
+                key: const ValueKey<String>('acceptance-remaining'),
+              ),
               const SizedBox(height: 24),
               FilledButton(
                 key: const ValueKey<String>('acceptance-start'),
@@ -245,6 +285,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (_boss != null) _bossBar(_boss!),
           LinearProgressIndicator(value: (_index + 1) / paper.total),
           const SizedBox(height: 8),
           Text(
@@ -274,6 +315,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
             onPressed: picked == null
                 ? null
                 : () {
+                    _hitBoss(q);
                     if (isLast) {
                       _submit();
                     } else {
@@ -282,6 +324,32 @@ class _AcceptancePageState extends State<AcceptancePage> {
                   },
             child: Text(isLast ? '提交验收' : '下一题'),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _bossBar(BossBattle boss) {
+    final health = boss.health;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'Boss 第 ${health.phase} 阶段${boss.charging ? '（蓄力中）' : ''}',
+            key: const ValueKey<String>('boss-phase'),
+          ),
+          const SizedBox(height: 4),
+          LinearProgressIndicator(
+            key: const ValueKey<String>('boss-health'),
+            value: health.health / 100,
+            color: Colors.red,
+          ),
+          if (boss.isKeyQuestion)
+            const Text('关键题：答对即可破盾', key: ValueKey<String>('boss-shield')),
+          if (_bossNote != null)
+            Text(_bossNote!, key: const ValueKey<String>('boss-note')),
         ],
       ),
     );

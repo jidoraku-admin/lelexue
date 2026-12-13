@@ -1,0 +1,108 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+import 'package:material_ui/material_ui.dart';
+
+import '../domain/http_analytics_transport.dart';
+import 'progress_store.dart';
+import 'progress_sync.dart';
+import 'unit_index.dart';
+
+/// 进度上传路径（服务端接口约定待共通对话确认，见 #3035；未配置地址时不发请求）。
+const String progressSyncPath = '/api/data-platform/progress/sync';
+
+/// 用服务地址创建进度上传函数；地址未配置或非法时返回 null。
+/// 上传失败（非 2xx、网络异常、超时）抛错，由 [ProgressSync] 保留待同步标记。
+ProgressUploader? createProgressUploader({
+  required String? Function() userId,
+  String baseUrl = dataPlatformBaseUrlFromEnv,
+  http.Client? client,
+}) {
+  final u = parseDataPlatformBaseUrl(baseUrl);
+  if (u == null) return null;
+  final base = u.toString().replaceAll(RegExp(r'/+$'), '');
+  final c = client ?? http.Client();
+  return (unitCode, json) async {
+    final id = userId();
+    if (id == null) throw StateError('not logged in');
+    final res = await c
+        .post(
+          Uri.parse('$base$progressSyncPath'),
+          headers: const {'content-type': 'application/json'},
+          body: jsonEncode({
+            'userId': id,
+            'unit': unitCode,
+            'progress': jsonDecode(json),
+          }),
+        )
+        .timeout(const Duration(seconds: 10));
+    if (res.statusCode < 200 || res.statusCode >= 300) {
+      throw StateError('sync failed ${res.statusCode}');
+    }
+  };
+}
+
+/// 应用启动与回到前台时，把带「待同步」标记的单元进度补传（WBS 16.2，EN-T-215，#3035）。
+/// [uploader] 为 null 或 [userId] 返回 null 时什么都不做，进度留在本地；
+/// 失败不影响学习，下次启动或回到前台再试。
+class ProgressSyncScope extends StatefulWidget {
+  const ProgressSyncScope({
+    super.key,
+    required this.uploader,
+    required this.userId,
+    required this.child,
+    this.onFlushed,
+  });
+
+  final ProgressUploader? uploader;
+  final String? Function() userId;
+  final Widget child;
+
+  /// 测试用：每轮同步结束后回调仍未同步的单元代码。
+  final void Function(List<String> pending)? onFlushed;
+
+  @override
+  State<ProgressSyncScope> createState() => _ProgressSyncScopeState();
+}
+
+class _ProgressSyncScopeState extends State<ProgressSyncScope>
+    with WidgetsBindingObserver {
+  ProgressSync? _sync;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    final up = widget.uploader;
+    if (up != null) _sync = ProgressSync(uploader: up);
+    _flush();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _flush();
+  }
+
+  Future<void> _flush() async {
+    final sync = _sync;
+    if (sync == null || widget.userId() == null) return;
+    try {
+      final units = await const UnitIndex().load();
+      final pending = await sync.flush([
+        for (final u in units) ProgressStore(unitCode: u.code),
+      ]);
+      widget.onFlushed?.call(pending);
+    } catch (_) {
+      // 同步失败不影响学习。
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}

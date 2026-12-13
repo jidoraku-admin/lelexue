@@ -1,14 +1,21 @@
+import 'dart:async';
+
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/collection_store.dart';
 import '../domain/acceptance_gate.dart';
+import '../domain/collection_content.dart';
 import '../data/acceptance_bank.dart';
 import '../data/daily_plan_store.dart';
+import '../data/daily_plan_tracker.dart';
+import '../domain/daily_plan.dart';
 import '../domain/daily_complete.dart';
 import '../domain/daily_gather.dart';
 import '../domain/knowledge_status.dart';
 import '../domain/progress.dart';
+import '../domain/review_card.dart';
 import '../domain/spaced_review.dart';
 import '../domain/xp.dart';
 import '../domain/unit.dart';
@@ -19,8 +26,14 @@ import 'acceptance_page.dart';
 import '../domain/daily_session.dart';
 import 'daily_session_page.dart';
 import '../domain/session_entry.dart';
+import 'collection_page.dart';
 import 'level_page.dart';
+import '../domain/learn_content.dart';
+import 'learn_cards_page.dart';
+import 'concept_list_page.dart';
 import 'game_hub_page.dart';
+import 'review_hub_page.dart';
+import 'question_type_page.dart';
 import 'story_intro_page.dart';
 
 /// 单元地图：按路径展示关卡，已通过、可挑战、未解锁三种状态。
@@ -49,7 +62,8 @@ class _UnitMapPageState extends State<UnitMapPage> {
     final unit = await const UnitRepository().load(widget.assetPath);
     store = ProgressStore(unitCode: unit.code);
     final progress = await store.load();
-    return _Loaded(unit, progress);
+    final decos = await const CollectionStore().chestDecorations();
+    return _Loaded(unit, progress, decos);
   }
 
   void _reload() {
@@ -67,6 +81,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
           progress: progress,
           store: store,
           characters: unit.characters,
+          knowledgePoints: unit.knowledgePoints,
         ),
       ),
     );
@@ -75,6 +90,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
 
   void _openGather(BuildContext context, Unit unit, Progress progress) {
     final now = DateTime.now();
+    unawaited(_ensureTodayPlan(unit.code, progress, now));
     final statuses = knowledgeStatus(
       points: unit.knowledgePoints,
       attempts: progress.attempts,
@@ -103,8 +119,56 @@ class _UnitMapPageState extends State<UnitMapPage> {
           // 新学与复习直接打开对应关卡，结束后回到编排页；没有可开的关时退回地图。
           onOpenLearn: () => _openFromSession(context, unit, progress, false),
           onOpenReview: () => _openFromSession(context, unit, progress, true),
+          reviewCard: buildReviewCard(schedules: progress.reviews, today: now),
+          pointNames: {for (final p in unit.knowledgePoints) p.id: p.name},
           loadComplete: _loadComplete,
+          onPhaseDone: (phase) => _markPhaseDone(unit.code, phase),
         ),
+      ),
+    );
+  }
+
+  static String _taskId(String unitCode, SessionPhase phase) =>
+      '$unitCode-${phase.name}';
+
+  /// 进入今日学习时生成当天计划（新学、复习各一项），已有当天记录则不动；失败不影响学习。
+  Future<void> _ensureTodayPlan(
+    String unitCode,
+    Progress progress,
+    DateTime now,
+  ) async {
+    try {
+      const store = DailyPlanStore();
+      final ledger = await store.load();
+      if (ledger.dayRecord(now) != null) return;
+      final hasReview = planDailyReview(
+        schedules: progress.reviews,
+        today: now,
+      ).knowledgePointIds.isNotEmpty;
+      final day = planDay(
+        today: now,
+        ledger: ledger,
+        newTasks: [
+          DailyTask(
+            id: _taskId(unitCode, SessionPhase.learn),
+            kind: DailyTaskKind.learn,
+          ),
+          if (hasReview)
+            DailyTask(
+              id: _taskId(unitCode, SessionPhase.review),
+              kind: DailyTaskKind.review,
+            ),
+        ],
+      );
+      await store.save(ledger.withDay(day));
+    } catch (_) {}
+  }
+
+  void _markPhaseDone(String unitCode, SessionPhase phase) {
+    unawaited(
+      DailyPlanTracker().markTaskDone(
+        taskId: _taskId(unitCode, phase),
+        unitCode: unitCode,
       ),
     );
   }
@@ -270,6 +334,64 @@ class _UnitMapPageState extends State<UnitMapPage> {
           ),
           FutureBuilder<_Loaded>(
             future: _future,
+            builder: (context, s) {
+              final content = s.hasData
+                  ? learnContentForUnit(s.data!.unit.code)
+                  : null;
+              if (content == null) return const SizedBox.shrink();
+              return IconButton(
+                key: const ValueKey<String>('learn-cards-entry'),
+                tooltip: '讲解卡',
+                icon: const Icon(Icons.menu_book),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => LearnCardsPage(content: content),
+                  ),
+                ),
+              );
+            },
+          ),
+          FutureBuilder<_Loaded>(
+            future: _future,
+            builder: (context, s) => IconButton(
+              tooltip: '我的收集',
+              icon: const Icon(Icons.collections_bookmark),
+              onPressed: s.hasData
+                  ? () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => CollectionPage(
+                          unit: s.data!.unit,
+                          progress: s.data!.progress,
+                        ),
+                      ),
+                    )
+                  : null,
+            ),
+          ),
+          FutureBuilder<_Loaded>(
+            future: _future,
+            builder: (context, s) => IconButton(
+              key: const ValueKey<String>('review-hub-entry'),
+              tooltip: '复习',
+              icon: const Icon(Icons.history),
+              onPressed: s.hasData
+                  ? () async {
+                      final changed = await Navigator.of(context).push<bool>(
+                        MaterialPageRoute(
+                          builder: (_) => ReviewHubPage(
+                            unit: s.data!.unit,
+                            progress: s.data!.progress,
+                            store: store,
+                          ),
+                        ),
+                      );
+                      if (changed == true) _reload();
+                    }
+                  : null,
+            ),
+          ),
+          FutureBuilder<_Loaded>(
+            future: _future,
             builder: (context, s) => IconButton(
               tooltip: '知识点学情',
               icon: const Icon(Icons.insights),
@@ -345,6 +467,13 @@ class _UnitMapPageState extends State<UnitMapPage> {
                   ],
                 ),
               ),
+              _decorationStrip(
+                ownedDecorationIds(
+                  unit: unit,
+                  progress: progress,
+                  chestDecorations: loaded.chestDecorations,
+                ),
+              ),
               const SizedBox(height: 8),
               Row(
                 children: [
@@ -369,6 +498,36 @@ class _UnitMapPageState extends State<UnitMapPage> {
                         MaterialPageRoute(
                           builder: (_) =>
                               GameHubPage(assetPath: widget.assetPath),
+                        ),
+                      ),
+                    ),
+                  ),
+                  // 知识点动画讲解目前只有 Unit 1（EN-T-209）。
+                  if (widget.assetPath.endsWith('unit1.json')) ...[
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: FilledButton.tonalIcon(
+                        key: const ValueKey<String>('concept-entry'),
+                        icon: const Icon(Icons.school),
+                        label: const Text('新学讲解'),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const ConceptListPage(),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: FilledButton.tonalIcon(
+                      key: const Key('open-question-types'),
+                      icon: const Icon(Icons.extension),
+                      label: const Text('题型挑战'),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              QuestionTypePage(assetPath: widget.assetPath),
                         ),
                       ),
                     ),
@@ -403,10 +562,30 @@ class _UnitMapPageState extends State<UnitMapPage> {
   }
 }
 
+/// 首页的装饰展示（14.4）：已拥有的装饰摆在场景下方，没有则不显示。
+Widget _decorationStrip(List<String> ids) {
+  if (ids.isEmpty) return const SizedBox.shrink();
+  return Padding(
+    key: const ValueKey<String>('home-decorations'),
+    padding: const EdgeInsets.only(top: 8),
+    child: Wrap(
+      spacing: 8,
+      children: [
+        for (final id in ids)
+          Chip(
+            avatar: const Icon(Icons.home_work, size: 18),
+            label: Text(decorationNames[id] ?? id),
+          ),
+      ],
+    ),
+  );
+}
+
 class _Loaded {
-  const _Loaded(this.unit, this.progress);
+  const _Loaded(this.unit, this.progress, this.chestDecorations);
   final Unit unit;
   final Progress progress;
+  final Set<String> chestDecorations;
 }
 
 class _LevelTile extends StatelessWidget {

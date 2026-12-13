@@ -1,0 +1,31 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/data/unit_loader.dart';
+import 'package:lelexue_chinese/entry.dart';
+import 'package:lelexue_chinese/ui/growth_panel.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/subject_code.dart';
+import 'package:shared/core/user_id.dart';
+import 'package:shared/widgets/widgets.dart';
+
+// CH-IN-1：成长面板从入口（buildSubjectEntry）可达。使用真实资源加载。
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('入口页显示成长面板，零经验为 Lv.1', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(900, 2400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: buildSubjectEntry(
+          userId: UserId('s-gp'),
+          subject: SubjectCode.chinese,
+          onExit: () {},
+          loader: () => loadUnitData(currentChineseUnit),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(GrowthPanel), findsOneWidget);
+    expect(tester.widget<LevelBadge>(find.byType(LevelBadge)).level, 1);
+  });
+}

@@ -2,12 +2,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 import 'ch01_boss_page.dart';
+import 'ch01_observation.dart';
+import 'ch01_observation_page.dart';
+import 'ch03_temperature_page.dart';
 import 'ch03_boiling_observation_page.dart';
 import 'ch03_boss_page.dart';
 import 'ch03_melting_series_page.dart';
 import 'ch03_sublimation_page.dart';
 import 'ch03_workshop_kitchen_page.dart';
 import 'ch04_mirror_image_series_page.dart';
+import 'ch04_reflection_observation.dart';
+import 'ch04_reflection_observation_page.dart';
+import 'ch05_lens_image_observation.dart';
+import 'ch05_lens_image_observation_page.dart';
+import 'ch06_density_observation_page.dart';
 import 'ch04_refraction_series_page.dart';
 import 'ch04_straight_light_series_page.dart';
 import 'ch02_boss_page.dart';
@@ -35,6 +43,7 @@ import 'main.dart' show FirstSlicePage;
 import 'p2_speed_page.dart';
 import 'p3_uniform_page.dart';
 import 'p4_frame_page.dart';
+import 'review/review_loader.dart';
 
 /// hub 调用的学科入口（hub 契约第 2 节）。
 ///
@@ -198,6 +207,22 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           ),
           const SizedBox(height: 12),
           ElevatedButton(
+            key: const Key('entry-ch01-observation'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const _Ch01ObservationLoader()),
+            ),
+            child: const Text('第一章 观测：速度变化（先预测再对照）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            key: const Key('entry-ch03-temperature'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const Ch03TemperaturePage()),
+            ),
+            child: const Text('第三章 概念：温度与温度计'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => const Ch02PitchObservationPage(),
@@ -336,6 +361,35 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           const SizedBox(height: 12),
           ElevatedButton(
             onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const _AssetLoader<ReflectionData>(
+                asset: 'assets/data/ch04-observation-reflection.json',
+                parse: parseReflectionData,
+                pageOf: _buildReflection,
+              )),
+            ),
+            child: const Text('第四章 观测：光的反射（先预测再对照）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const _AssetLoader<LensData>(
+                asset: 'assets/data/ch05-observation-lens-image.json',
+                parse: parseLensData,
+                pageOf: _buildLens,
+              )),
+            ),
+            child: const Text('第五章 观测：凸透镜成像（先预测再对照）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const Ch06DensityObservationPage()),
+            ),
+            child: const Text('第六章 观测：测量液体和固体的密度'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => Ch06BossLoader(
                   builder: (_, q) =>
@@ -345,6 +399,17 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             ),
             child: const Text('第六章 章 Boss：宝石称重综合挑战'),
           ),
+          for (final chapter in reviewChapters) ...[
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => ReviewLoader(chapter: chapter),
+                ),
+              ),
+              child: Text('${chapter.title}：间隔复习'),
+            ),
+          ],
         ],
       ),
     );
@@ -364,6 +429,68 @@ class _TelescopeLoader extends StatelessWidget {
       builder: (context, snapshot) {
         if (snapshot.hasData) {
           return Ch05WorkshopTelescopePage(data: snapshot.data!);
+        }
+        return Scaffold(
+          appBar: AppBar(),
+          body: Center(
+            child: snapshot.hasError
+                ? const Text('题目数据读取失败，请稍后再试。')
+                : const CircularProgressIndicator(),
+          ),
+        );
+      },
+    );
+  }
+}
+
+Widget _buildReflection(ReflectionData d) =>
+    Ch04ReflectionObservationPage(data: d);
+Widget _buildLens(LensData d) => Ch05LensImageObservationPage(data: d);
+
+/// 读取观测关 JSON 后进入页面；读取中显示进度，失败时提示。
+class _AssetLoader<T> extends StatelessWidget {
+  const _AssetLoader({
+    required this.asset,
+    required this.parse,
+    required this.pageOf,
+  });
+
+  final String asset;
+  final T Function(String) parse;
+  final Widget Function(T) pageOf;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<T>(
+      future: DefaultAssetBundle.of(context).loadString(asset).then(parse),
+      builder: (context, snapshot) {
+        if (snapshot.hasData) return pageOf(snapshot.data as T);
+        return Scaffold(
+          appBar: AppBar(),
+          body: Center(
+            child: snapshot.hasError
+                ? const Text('题目数据读取失败，请稍后再试。')
+                : const CircularProgressIndicator(),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// 读取第一章观测关数据后进入页面（取第一个场景）；读取中显示进度，失败时提示。
+class _Ch01ObservationLoader extends StatelessWidget {
+  const _Ch01ObservationLoader();
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<List<ObservationScenario>>(
+      future: DefaultAssetBundle.of(context)
+          .loadString('assets/data/ch01_observation.json')
+          .then(parseObservationScenarios),
+      builder: (context, snapshot) {
+        if (snapshot.hasData) {
+          return Ch01ObservationPage(scenario: snapshot.data!.first);
         }
         return Scaffold(
           appBar: AppBar(),

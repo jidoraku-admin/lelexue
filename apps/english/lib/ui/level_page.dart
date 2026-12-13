@@ -3,12 +3,19 @@ import 'dart:async';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/combo_crit.dart';
+import '../domain/collection_content.dart';
 import '../domain/level_run.dart';
+import '../domain/skill_card.dart';
 import '../domain/progress.dart';
 import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
 import '../domain/analytics.dart';
 import '../domain/unit.dart';
+import '../domain/grammar_note.dart';
+import '../domain/knowledge_points.dart';
+import '../domain/learn_content.dart';
+import 'error_explanation_card.dart';
 import '../data/speech_player.dart';
 import 'word_icon.dart';
 
@@ -21,6 +28,7 @@ class LevelPage extends StatefulWidget {
     required this.progress,
     required this.store,
     this.characters = const [],
+    this.knowledgePoints = const [],
   });
 
   final Level level;
@@ -29,6 +37,9 @@ class LevelPage extends StatefulWidget {
 
   /// 单元角色。句型关与运用关里，题目由角色轮流说出。
   final List<Character> characters;
+
+  /// 单元知识点，答错时用来找对应的语法小讲解。
+  final List<KnowledgePoint> knowledgePoints;
 
   @override
   State<LevelPage> createState() => _LevelPageState();
@@ -39,10 +50,40 @@ class _LevelPageState extends State<LevelPage> {
   bool saved = false;
   final SpeechPlayer _speech = SpeechPlayer();
 
+  /// 连击与暴击（WBS 15.2）：只影响提示文字，不加 XP、不影响判分。
+  /// 运用关（Stage.use）的新语境题按 3★ 迁移题计暴击。
+  final ComboCritTracker _combo = ComboCritTracker();
+  ComboFeedback? _comboFeedback;
+
   /// 错误选项的红色提示停留 1.5 秒后淡去；讲解文字保留，直到选中正确选项。
   static const _wrongFlashDuration = Duration(milliseconds: 1500);
   bool _wrongFlash = false;
   Timer? _wrongTimer;
+
+  /// 已拥有的技能卡（知识点 id），进入关卡时按进度推导。
+  late final Set<String> _ownedCards = ownedSkillCards(widget.progress);
+
+  /// 本关是否允许用卡：Boss 战不可用，复习关按复习场景，其余按练习场景。
+  SkillCardContext get _cardContext => widget.level.isBoss
+      ? SkillCardContext.boss
+      : widget.level.id == Progress.reviewId
+      ? SkillCardContext.review
+      : SkillCardContext.practice;
+
+  bool get _canUseHint =>
+      !run.lastCorrect && !run.hintUsedOnCurrent && run.current.hint != null;
+
+  bool get _canUseCard {
+    final kp = run.current.knowledgePointId;
+    return kp != null &&
+        !run.lastCorrect &&
+        !run.cardUsedOnCurrent &&
+        canUseSkillCard(
+          context: _cardContext,
+          knowledgePointId: kp,
+          owned: _ownedCards,
+        );
+  }
 
   @override
   void dispose() {
@@ -53,7 +94,15 @@ class _LevelPageState extends State<LevelPage> {
 
   void _choose(int i) {
     if (run.lastCorrect || run.finished) return;
+    final firstTry = run.firstAnswers.length;
     final ok = run.answer(i);
+    if (run.firstAnswers.length > firstTry) {
+      // 只记每题首次作答，连击在首次答错时中断。
+      _comboFeedback = _combo.record(
+        correct: ok,
+        isTransfer: run.level.stage == Stage.use,
+      );
+    }
     _wrongTimer?.cancel();
     _wrongFlash = !ok;
     if (!ok) {
@@ -84,9 +133,14 @@ class _LevelPageState extends State<LevelPage> {
     if (level.id == Progress.reviewId) {
       // 间隔复习：复习关的首次作答更新对应知识点的排程（features §4）。
       progress.applyReviewRun(run.firstAnswers, now);
+      // 记录本次复习组合，下次抽题时避开（WBS 10.3）。
+      progress.lastReviewIds
+        ..clear()
+        ..addAll(level.questions.map((q) => q.id));
     }
     if (level.id == Progress.remediationId && run.passed) {
       progress.remediation.clear();
+      progress.remediationCleared = true;
       progress.stars.remove(Progress.remediationId);
     }
     if (level.id == Progress.reviewId) {
@@ -100,6 +154,7 @@ class _LevelPageState extends State<LevelPage> {
     } else {
       progress.addMissed(run.missed.map((q) => q.id));
     }
+    if (level.isBoss) progress.recordBossRun(passed: run.passed);
     if (level.isBoss && !run.passed) {
       progress.remediation
         ..clear()
@@ -154,6 +209,8 @@ class _LevelPageState extends State<LevelPage> {
     setState(() {
       run = LevelRun(widget.level);
       saved = false;
+      _combo.reset();
+      _comboFeedback = null;
     });
   }
 
@@ -259,6 +316,53 @@ class _LevelPageState extends State<LevelPage> {
               ),
               child: Text(run.feedback!, style: const TextStyle(fontSize: 16)),
             ),
+          if (run.lastCorrect && _comboFeedback != null) _comboBanner(),
+          if (run.extraExplain && !run.lastCorrect)
+            const Padding(
+              padding: EdgeInsets.only(top: 8),
+              child: Text(
+                '这个知识点连续错了两题，先把讲解再看一遍，后面的题会简单一些。',
+                key: ValueKey('difficulty-explain'),
+                style: TextStyle(fontSize: 14, color: Colors.deepOrange),
+              ),
+            ),
+          if (run.feedback != null && !run.lastCorrect) _wrongCards(q),
+          if (_canUseHint)
+            OutlinedButton.icon(
+              key: const ValueKey('use-hint'),
+              onPressed: () => setState(run.useHint),
+              icon: const Icon(Icons.lightbulb_outline),
+              label: const Text('看提示（本题最多 1★）'),
+            ),
+          if (run.hintUsedOnCurrent)
+            Container(
+              key: const ValueKey('hint-text'),
+              margin: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.amber.shade50,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text('提示：${q.hint}'),
+            ),
+          if (_canUseCard)
+            OutlinedButton.icon(
+              key: const ValueKey('use-skill-card'),
+              onPressed: () => setState(run.useSkillCard),
+              icon: const Icon(Icons.style),
+              label: const Text('使用技能卡（本题不计星）'),
+            ),
+          if (run.cardUsedOnCurrent)
+            Container(
+              key: const ValueKey('skill-card-hint'),
+              margin: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.blue.shade50,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text('技能卡提示：${q.explanation}'),
+            ),
           const SizedBox(height: 16),
           if (run.lastCorrect)
             FilledButton(
@@ -268,6 +372,52 @@ class _LevelPageState extends State<LevelPage> {
             ),
         ],
       ),
+    );
+  }
+
+  Widget _comboBanner() {
+    final f = _comboFeedback!;
+    final parts = <String>[
+      if (f.showCombo) '${f.streak} 连击！',
+      if (f.isCrit) '暴击！',
+    ];
+    if (parts.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Text(
+        parts.join(' '),
+        key: const ValueKey('combo-banner'),
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+      ),
+    );
+  }
+
+  /// 答错时的讲解卡（WBS 7.3～7.5）：预写错因卡 + 本题知识点对应的语法小讲解。
+  Widget _wrongCards(Question q) {
+    final content = learnContentForUnit(widget.store.unitCode);
+    if (content == null) return const SizedBox.shrink();
+    final ee = content.errorBank.lookup(errorKindForStage(widget.level.stage));
+    final pattern = widget.knowledgePoints
+        .where((k) => k.id == q.knowledgePointId)
+        .map((k) => k.pattern)
+        .firstOrNull;
+    final notes = pattern == null
+        ? const <GrammarNote>[]
+        : grammarNotesForPattern(pattern, content.grammar);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (ee != null) ErrorExplanationCard(explanation: ee),
+        for (final n in notes)
+          Card(
+            key: ValueKey('grammar-note-${n.id}'),
+            child: ListTile(
+              title: Text(n.point),
+              subtitle: Text(n.explanation),
+            ),
+          ),
+      ],
     );
   }
 
@@ -318,6 +468,10 @@ class _LevelPageState extends State<LevelPage> {
             Text(
               '首次作答正确率 ${run.percent}%（通过线 ${(widget.level.passRate * 100).round()}%）',
             ),
+            if (_combo.showKnowledgeUsed) ...[
+              const SizedBox(height: 8),
+              const Text('你用上了新的知识', key: ValueKey('knowledge-used')),
+            ],
             if (passed && isBoss) ...[
               const SizedBox(height: 12),
               const Text('单元 Boss 通过！回到地图查看单元总结。', textAlign: TextAlign.center),

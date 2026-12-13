@@ -1,3 +1,5 @@
+import 'difficulty_adjuster.dart';
+import 'hint_rule.dart';
 import 'unit.dart';
 
 /// 一次关卡挑战（v0.16 §2.3）。
@@ -29,12 +31,43 @@ class LevelRun {
   /// 每题的首次作答结果（只记录第一次选择），供掌握记录使用。
   final List<FirstAnswer> firstAnswers = [];
   bool lastCorrect = false;
+
+  /// 难度升降（WBS 10.1）：按知识点记录本关内的难度状态，只依据每题首次作答。
+  final Map<String, DifficultyState> difficulty = {};
+
+  /// 当前题所在知识点连续答错 2 题、难度已下调，须附加讲解。
+  bool extraExplain = false;
   int? lastChoice;
   String? feedback;
   bool _wrongOnCurrent = false;
 
+  /// 本题是否用了技能卡（WBS 14.6）。用卡的题目与提示一样，不计入 2★、3★ 的判定，
+  /// 但仍计入通过线（1★）。
+  bool cardUsedOnCurrent = false;
+
+  /// 本题是否用了提示（WBS 10.2）。用提示的题最多计 1★，不计入 2★、3★ 的判定。
+  bool hintUsedOnCurrent = false;
+
+  /// 首次即答对、但用过卡的题数：通过线照算，星级判定里扣除。
+  int _cardFirstTryCorrect = 0;
+
   Question get current => level.questions[index];
   bool get finished => index >= level.questions.length;
+
+  /// 对当前题使用技能卡。已答对或已用过则无效，返回是否生效。
+  bool useSkillCard() {
+    if (finished || lastCorrect || cardUsedOnCurrent) return false;
+    cardUsedOnCurrent = true;
+    return true;
+  }
+
+  /// 对当前题使用提示。题目没有提示、已答对或已用过则无效，返回是否生效。
+  bool useHint() {
+    if (finished || lastCorrect || hintUsedOnCurrent) return false;
+    if (current.hint == null) return false;
+    hintUsedOnCurrent = true;
+    return true;
+  }
 
   /// 作答当前题。返回是否正确。
   bool answer(int choice) {
@@ -46,9 +79,27 @@ class LevelRun {
       firstAnswers.add(
         FirstAnswer(question: q, correct: ok, stage: level.stage),
       );
+      final kp = q.knowledgePointId;
+      if (kp != null) {
+        final out = adjustDifficulty(
+          difficulty[kp] ?? const DifficultyState(difficulty: 3),
+          correct: ok,
+        );
+        difficulty[kp] = out.state;
+        extraExplain = out.explain;
+      }
     }
     if (ok) {
-      if (!_wrongOnCurrent) firstTryCorrect++;
+      if (!_wrongOnCurrent) {
+        firstTryCorrect++;
+        if (!countsTowardStar(
+          correct: true,
+          hintUsed: cardUsedOnCurrent || hintUsedOnCurrent,
+          targetStar: 2,
+        )) {
+          _cardFirstTryCorrect++;
+        }
+      }
       feedback = '正确！';
     } else {
       if (!_wrongOnCurrent) missed.add(q);
@@ -66,6 +117,9 @@ class LevelRun {
     lastChoice = null;
     feedback = null;
     _wrongOnCurrent = false;
+    cardUsedOnCurrent = false;
+    hintUsedOnCurrent = false;
+    extraExplain = false;
   }
 
   double get score =>
@@ -78,8 +132,12 @@ class LevelRun {
   /// 星级：达到通过线为 1 星，80% 以上 2 星，满分 3 星；未通过为 0。
   int get stars {
     if (!passed) return 0;
-    if (score >= 1) return 3;
-    if (score >= 0.8) return 2;
+    final total = level.questions.length;
+    final starScore = total == 0
+        ? 0.0
+        : (firstTryCorrect - _cardFirstTryCorrect) / total;
+    if (starScore >= 1) return 3;
+    if (starScore >= 0.8) return 2;
     return 1;
   }
 }

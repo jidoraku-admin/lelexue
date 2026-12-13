@@ -255,6 +255,20 @@ void main() {
     debugPrint('[playtest] 验收入口｜${trace.join('｜')}');
     expect(acceptanceLabel(tester), '单元验收', reason: '全对学生应能解锁单元验收');
 
+    // 收集页（EN-T-214）：打完关后图鉴已点亮、技能卡已获得。
+    await tester.tap(find.byTooltip('我的收集'));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey<String>('collection-album')),
+      findsOneWidget,
+    );
+    expect(find.textContaining('已点亮 0/'), findsNothing, reason: '打完关后图鉴应有点亮');
+    await tester.tap(find.text('技能卡'));
+    await tester.pumpAndSettle();
+    expect(find.text('已获得'), findsWidgets, reason: '2★ 的知识点应获得技能卡');
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
     // 做单元验收（每题选正确答案）。
     final entry = find.byKey(const ValueKey<String>('acceptance-entry'));
     await tester.ensureVisible(entry);
@@ -383,6 +397,13 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 1));
     debugPrint('[playtest] 首次启动｜点击 $taps 次点亮首个据点｜估算 $seconds 秒');
     expect(seconds, lessThanOrEqualTo(60));
+    // 点亮后进入入门诊断（可随时停下），停下后看报告，返回即回到单元列表。
+    expect(find.byKey(const Key('diagnostic-stop')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('diagnostic-stop')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('report-where')), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle(const Duration(seconds: 1));
     expect(find.text('Unit 1 Greetings'), findsOneWidget, reason: '完成后回到单元列表');
   });
 }

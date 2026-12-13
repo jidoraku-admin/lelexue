@@ -3,6 +3,7 @@ import 'package:lelexue_english/domain/daily_complete.dart';
 import 'package:lelexue_english/domain/daily_gather.dart';
 import 'package:lelexue_english/domain/daily_plan.dart';
 import 'package:lelexue_english/domain/daily_session.dart';
+import 'package:lelexue_english/domain/review_card.dart';
 import 'package:lelexue_english/ui/daily_session_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -144,5 +145,91 @@ void main() {
       find.byKey(const ValueKey('session-complete-headline')),
       findsNothing,
     );
+  });
+
+  testWidgets('复习环节显示复习卡（WBS 11.2），空卡片不显示', (tester) async {
+    Widget app(ReviewCard? card) => MaterialApp(
+      home: DailySessionPage(
+        unitCode: 'U1',
+        plan: const SessionPlan(
+          hasStory: false,
+          hasLearn: false,
+          hasReview: true,
+        ),
+        gather: _gather,
+        reviewCard: card,
+        pointNames: const {'kp1': '问候'},
+      ),
+    );
+    await tester.pumpWidget(
+      app(
+        const ReviewCard(
+          knowledgePointIds: ['kp1', 'kp9'],
+          questionCount: 10,
+          remaining: 2,
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('session-next')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('session-review-card')), findsOneWidget);
+    expect(find.text('最需要复习：问候、kp9'), findsOneWidget);
+    expect(find.text('约 10 题；另有 2 个明天继续'), findsOneWidget);
+
+    await tester.pumpWidget(
+      app(
+        const ReviewCard(knowledgePointIds: [], questionCount: 0, remaining: 0),
+      ),
+    );
+    expect(find.byKey(const ValueKey('session-review-card')), findsNothing);
+  });
+
+  testWidgets('新学与复习点「这一段完成了」时通知 onPhaseDone（20.2）', (tester) async {
+    final done = <SessionPhase>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: DailySessionPage(
+          unitCode: 'U1',
+          plan: const SessionPlan(
+            hasStory: false,
+            hasLearn: true,
+            hasReview: true,
+          ),
+          gather: _gather,
+          onPhaseDone: done.add,
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('session-next'))); // 出发
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('session-next'))); // 新学完成
+    await tester.pump();
+    expect(done, [SessionPhase.learn]);
+    await tester.tap(find.byKey(const ValueKey('session-next'))); // 复习完成
+    await tester.pump();
+    expect(done, [SessionPhase.learn, SessionPhase.review]);
+    expect(find.byKey(const ValueKey('session-done')), findsOneWidget);
+  });
+
+  testWidgets('onPhaseDone 抛错不影响学习流程', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: DailySessionPage(
+          unitCode: 'U1',
+          plan: const SessionPlan(
+            hasStory: false,
+            hasLearn: true,
+            hasReview: false,
+          ),
+          gather: _gather,
+          onPhaseDone: (_) => throw StateError('x'),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('session-next')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('session-next')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('session-done')), findsOneWidget);
   });
 }

@@ -15,6 +15,7 @@ import '../domain/parent_login.dart';
 import '../domain/legal_document.dart';
 import '../domain/student_accounts.dart';
 import '../domain/student_identity.dart';
+import 'diagnostic_page.dart';
 import 'english_session.dart';
 import 'first_experience_flow.dart';
 import 'guardian_consent_page.dart';
@@ -86,6 +87,7 @@ void openStudentAdmin(
             MaterialPageRoute<void>(
               builder: (_) => StudentAdminPage(
                 service: svc,
+                lifecycle: createAccountLifecycleService(parent: c),
                 newStudentId:
                     newStudentId ??
                     () => 'stu-${DateTime.now().microsecondsSinceEpoch}',
@@ -217,6 +219,13 @@ class _UnitListPageState extends State<UnitListPage> {
               Navigator.of(routeContext).pop();
             },
           ),
+        ),
+      );
+      // 首个据点之后接入入门诊断（WBS 4.2/18.2）：可随时停下，报告页关闭即回到单元列表。
+      if (!mounted) return;
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => DiagnosticPage(questions: questions),
         ),
       );
     } catch (_) {
