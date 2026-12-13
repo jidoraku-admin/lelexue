@@ -87,6 +87,7 @@ void openStudentAdmin(
             MaterialPageRoute<void>(
               builder: (_) => StudentAdminPage(
                 service: svc,
+                lifecycle: createAccountLifecycleService(parent: c),
                 newStudentId:
                     newStudentId ??
                     () => 'stu-${DateTime.now().microsecondsSinceEpoch}',
