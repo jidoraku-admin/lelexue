@@ -53,7 +53,7 @@ void main() {
 
   // 两个玩法放在同一个用例里顺序验证：同一个应用实例中多次加载资源，分开写会互相干扰。
   testWidgets('单元 1：动画开场 → 返回地图 → 翻卡挑战', (tester) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'english.firstExperience.done.v1': true});
     await openUnit1(tester);
 
     // 动画开场：角色出场，逐句台词，最后可以开始学习。
