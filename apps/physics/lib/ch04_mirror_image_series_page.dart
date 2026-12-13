@@ -1,5 +1,5 @@
 // 第四章「平面镜成像」观测关整关流程（PH-404）：预测并对照，再答 5 道小题，结算 2★。
-import 'package:flutter/services.dart' show rootBundle;
+import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'ch04_mirror_image_observation.dart';
@@ -32,8 +32,7 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
     if (widget.source != null) {
       _data = parseMirrorData(widget.source!);
     } else {
-      rootBundle
-          .loadString('assets/data/ch04-observation-mirror-image.json')
+      loadPhysicsString('assets/data/ch04-observation-mirror-image.json')
           .then((s) {
             if (mounted) setState(() => _data = parseMirrorData(s));
           })

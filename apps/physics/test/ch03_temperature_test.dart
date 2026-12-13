@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+
+import 'support/unlocked_storage.dart';
 import 'package:lelexue_physics/ch03_temperature_page.dart';
 import 'package:lelexue_physics/ch03_temperature_questions.dart';
 import 'package:lelexue_physics/entry.dart';
@@ -28,6 +30,7 @@ void main() {
       MaterialApp(
         home: buildSubjectEntry(
           userId: UserId('test-student'),
+          storage: unlockedPhysicsStorage(UserId('test-student')),
           subject: SubjectCode.physics,
           onExit: () {},
         ),
@@ -35,6 +38,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     // PH-3L：入口改由 levels.json 生成，进入数据关卡页。
+    await tester.scrollUntilVisible(find.text('第三章 概念关：温度'), 200);
+    await tester.ensureVisible(find.text('第三章 概念关：温度'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('第三章 概念关：温度'));
     await tester.pumpAndSettle();
     expect(find.text('第三章 物态变化 · 温度（概念关）'), findsOneWidget);

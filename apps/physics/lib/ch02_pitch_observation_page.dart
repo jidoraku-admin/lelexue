@@ -1,7 +1,7 @@
 // 第二章第 2 节「声音的特性」观测关页面（PH-202）：先预测，再调节档位对照示意波形。
 // 题目由 assets/data/ch02-pitch-observation.json 提供，逐题进行，答案由数据推出。
 // 视觉健康（0043）：波形静态绘制，无闪烁；结论以文字给出，不依赖单一颜色。
-import 'package:flutter/services.dart' show rootBundle;
+import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'ch02_pitch_observation.dart';
@@ -35,8 +35,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
     super.initState();
     _scenarios = widget.scenarios;
     if (_scenarios == null) {
-      rootBundle
-          .loadString('assets/data/ch02-pitch-observation.json')
+      loadPhysicsString('assets/data/ch02-pitch-observation.json')
           .then((s) {
             if (mounted) {
               setState(() {

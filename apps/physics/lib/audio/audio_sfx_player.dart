@@ -24,7 +24,14 @@ class AudioSfxPlayer implements SfxPlayer {
       final path = kSfxAssets[cue]!.replaceFirst('assets/', '');
       _player ??= AudioPlayer();
       await _player!.stop();
-      await _player!.play(AssetSource(path));
+      try {
+        await _player!.play(AssetSource(path));
+      } catch (_) {
+        // hub 引用时资源在包路径下（packages/lelexue_physics/assets/...）。
+        _player!.audioCache =
+            AudioCache(prefix: 'packages/lelexue_physics/assets/');
+        await _player!.play(AssetSource(path));
+      }
     } catch (_) {
       // 音频失败不影响答题。
     }
