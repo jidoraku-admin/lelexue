@@ -10,7 +10,9 @@ import 'package:lelexue_english/domain/progress.dart';
 import 'package:lelexue_english/domain/unit.dart';
 import 'package:lelexue_english/main.dart';
 import 'package:lelexue_english/ui/error_explanation_card.dart';
+import 'package:lelexue_english/domain/read_along.dart';
 import 'package:lelexue_english/ui/level_page.dart';
+import 'package:lelexue_english/ui/read_along_page.dart';
 import 'package:lelexue_english/ui/vocab_card_view.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -100,4 +102,53 @@ void main() {
     expect(find.byType(ErrorExplanationCard), findsOneWidget);
     await t.pump(const Duration(seconds: 2));
   });
+
+  testWidgets('讲解卡页进入跟读：无麦克风权限时提示且不影响学习', (t) async {
+    await t.pumpWidget(const LelexueEnglishApp());
+    await pumpUntil(t, find.text('Unit 1 Greetings'));
+    await t.tap(find.text('Unit 1 Greetings'));
+    final entry = find.byKey(const ValueKey<String>('learn-cards-entry'));
+    await pumpUntil(t, entry);
+    await t.pumpAndSettle();
+    await t.tap(entry);
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('read-along-entry')));
+    await t.pumpAndSettle();
+    expect(find.byType(ReadAlongPage), findsOneWidget);
+    await t.tap(find.byKey(const Key('read-along-record')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('read-along-notice')), findsOneWidget);
+  });
+
+  testWidgets('跟读流程：录音、回放、自检后结束', (t) async {
+    await t.pumpWidget(
+      const MaterialApp(
+        home: ReadAlongPage(words: ['hi'], recorder: _FakeRecorder()),
+      ),
+    );
+    for (final k in [
+      'read-along-record',
+      'read-along-stop',
+      'read-along-playback',
+      'read-along-ok',
+    ]) {
+      await t.tap(find.byKey(Key(k)));
+      await t.pumpAndSettle();
+    }
+    expect(find.byKey(const Key('read-along-done')), findsOneWidget);
+  });
+}
+
+class _FakeRecorder implements Recorder {
+  const _FakeRecorder();
+  @override
+  Future<MicPermission> requestPermission() async => MicPermission.granted;
+  @override
+  Future<void> start() async {}
+  @override
+  Future<String> stop() async => '/tmp/x';
+  @override
+  Future<void> play(String path) async {}
+  @override
+  Future<void> discard(String path) async {}
 }
