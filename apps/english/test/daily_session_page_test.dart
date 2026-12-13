@@ -3,6 +3,7 @@ import 'package:lelexue_english/domain/daily_complete.dart';
 import 'package:lelexue_english/domain/daily_gather.dart';
 import 'package:lelexue_english/domain/daily_plan.dart';
 import 'package:lelexue_english/domain/daily_session.dart';
+import 'package:lelexue_english/domain/review_card.dart';
 import 'package:lelexue_english/ui/daily_session_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -144,5 +145,42 @@ void main() {
       find.byKey(const ValueKey('session-complete-headline')),
       findsNothing,
     );
+  });
+
+  testWidgets('复习环节显示复习卡（WBS 11.2），空卡片不显示', (tester) async {
+    Widget app(ReviewCard? card) => MaterialApp(
+      home: DailySessionPage(
+        unitCode: 'U1',
+        plan: const SessionPlan(
+          hasStory: false,
+          hasLearn: false,
+          hasReview: true,
+        ),
+        gather: _gather,
+        reviewCard: card,
+        pointNames: const {'kp1': '问候'},
+      ),
+    );
+    await tester.pumpWidget(
+      app(
+        const ReviewCard(
+          knowledgePointIds: ['kp1', 'kp9'],
+          questionCount: 10,
+          remaining: 2,
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('session-next')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('session-review-card')), findsOneWidget);
+    expect(find.text('最需要复习：问候、kp9'), findsOneWidget);
+    expect(find.text('约 10 题；另有 2 个明天继续'), findsOneWidget);
+
+    await tester.pumpWidget(
+      app(
+        const ReviewCard(knowledgePointIds: [], questionCount: 0, remaining: 0),
+      ),
+    );
+    expect(find.byKey(const ValueKey('session-review-card')), findsNothing);
   });
 }
