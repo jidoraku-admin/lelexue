@@ -82,6 +82,14 @@ const echoShotArt = <String, String>{
   'E4-S1': 'e4-s1-decibel', 'E4-S2': 'e4-s2-three-places', 'E4-S3': 'e4-s3-quiet-valley',
 };
 
+/// 第三章分镜静帧（PH-306）：分镜号 → 插画文件（F{段}-S1/S2/S3 → f{段}-s{n}）。
+const frostShotArt = <String, String>{
+  'F1-S1': 'f1-s1', 'F1-S2': 'f1-s2', 'F1-S3': 'f1-s3',
+  'F2-S1': 'f2-s1', 'F2-S2': 'f2-s2', 'F2-S3': 'f2-s3',
+  'F3-S1': 'f3-s1', 'F3-S2': 'f3-s2', 'F3-S3': 'f3-s3',
+  'F4-S1': 'f4-s1', 'F4-S2': 'f4-s2', 'F4-S3': 'f4-s3',
+};
+
 class StoryShotView extends StatelessWidget {
   const StoryShotView({super.key, required this.shot});
   final StoryShot shot;
@@ -89,8 +97,11 @@ class StoryShotView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const ink = Color(0xFF333333);
-    final art = echoShotArt[shot.state];
+    final echo = echoShotArt[shot.state];
+    final frost = frostShotArt[shot.state];
+    final art = echo ?? frost;
     if (art != null) {
+      final dir = echo != null ? 'ch2' : 'ch3';
       return Semantics(
         label: '${shot.state} 画面：${shot.scene}',
         child: Container(
@@ -98,7 +109,7 @@ class StoryShotView extends StatelessWidget {
           padding: const EdgeInsets.all(8),
           child: Column(
             children: [
-              Expanded(child: SvgPicture.asset('assets/art/story/ch2/$art.svg', fit: BoxFit.contain)),
+              Expanded(child: SvgPicture.asset('assets/art/story/$dir/$art.svg', fit: BoxFit.contain)),
               const SizedBox(height: 4),
               Text(shot.subtitle,
                   textAlign: TextAlign.center,
