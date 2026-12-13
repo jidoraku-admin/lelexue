@@ -6,6 +6,7 @@ import 'package:shared/core/user_id.dart';
 import 'package:shared/playtime/playtime_config_source.dart';
 
 import 'data/analytics_startup.dart';
+import 'data/mastery_sender.dart';
 import 'domain/identity_service_config.dart';
 import 'domain/screen_time_limit.dart';
 import 'domain/screen_time_usage_store.dart';
@@ -29,6 +30,7 @@ Widget buildSubjectEntry({
 }) {
   return EnglishSession(
     identity: HubStudentIdentity(userId.value),
+    masterySender: createMasterySender(),
     // 经 hub 进入时学生 id 已知：启动与回前台时上报本地埋点队列（EN-T-101，#949）。
     child: AnalyticsFlushScope(
       uploader: createAnalyticsUploader(),
