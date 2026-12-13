@@ -4,6 +4,8 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/english_assets.dart';
+
 import '../data/speech_player.dart';
 import '../data/story_repository.dart';
 import '../domain/story_hook.dart';
@@ -83,7 +85,7 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
           ? StoryRepository.voiceName(shot)
           : widget.voiceOf!(shot);
       if (voice == null) return;
-      await _audio!.play(AssetSource(voice));
+      await playEnglishAsset(_audio!, voice);
     } catch (_) {
       // 无配音的镜头或音频失败，只显示字幕。
     }

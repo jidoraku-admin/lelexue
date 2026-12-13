@@ -1,4 +1,4 @@
-import 'package:flutter/services.dart' show rootBundle;
+import '../data/english_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/speech_player.dart';
@@ -47,7 +47,7 @@ class _TreasurePageState extends State<TreasurePage> {
     try {
       final src =
           widget.bankSource ??
-          await rootBundle.loadString(
+          await englishBundle.loadString(
             TreasurePage.bankPathFor(widget.assetPath),
           );
       bank = parseListenChooseBank(src);

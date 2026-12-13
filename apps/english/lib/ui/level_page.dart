@@ -16,6 +16,7 @@ import '../domain/unit.dart';
 import '../domain/grammar_note.dart';
 import '../domain/knowledge_points.dart';
 import '../domain/learn_content.dart';
+import '../domain/immediate_feedback.dart';
 import 'error_explanation_card.dart';
 import '../data/speech_player.dart';
 import 'english_session.dart';
@@ -330,7 +331,29 @@ class _LevelPageState extends State<LevelPage> {
                     : Colors.orange.shade50,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Text(run.feedback!, style: const TextStyle(fontSize: 16)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // 即时反馈（WBS 15.1，game-design §9.1）：答错先指向知识点，再给题目讲解。
+                  if (!run.lastCorrect && _pointOf(q) != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Text(
+                        buildImmediateFeedback(
+                          correct: false,
+                          explanation: '',
+                          knowledgePoint: _pointOf(q),
+                        ).headline,
+                        key: const ValueKey('feedback-knowledge-point'),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  Text(run.feedback!, style: const TextStyle(fontSize: 16)),
+                ],
+              ),
             ),
           if (run.lastCorrect && _comboFeedback != null) _comboBanner(),
           if (run.extraExplain && !run.lastCorrect)
@@ -408,6 +431,10 @@ class _LevelPageState extends State<LevelPage> {
       ),
     );
   }
+
+  KnowledgePoint? _pointOf(Question q) => widget.knowledgePoints
+      .where((k) => k.id == q.knowledgePointId)
+      .firstOrNull;
 
   /// 答错时的讲解卡（WBS 7.3～7.5）：预写错因卡 + 本题知识点对应的语法小讲解。
   Widget _wrongCards(Question q) {

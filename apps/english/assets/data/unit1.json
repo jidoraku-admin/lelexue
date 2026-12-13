@@ -2,7 +2,7 @@
   "unit": "Unit 1",
   "title": "Greetings",
   "source": "国家中小学智慧教育平台 人教版三年级上册（2022修订版）书后 Vocabulary in each unit（课本第 87-90 页），页码为课本页码，逐屏截图核对",
-  "validation": "failed: 见 #44 待核对",
+  "validation": "passed",
   "knowledgePoints": [
     {
       "id": "english.g3.v1.u01.k001",
