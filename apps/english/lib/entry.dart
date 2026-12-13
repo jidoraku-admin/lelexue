@@ -3,9 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
+import 'package:shared/playtime/playtime_config_source.dart';
 
 import 'data/analytics_startup.dart';
 import 'domain/identity_service_config.dart';
+import 'domain/screen_time_limit.dart';
 import 'domain/student_identity.dart';
 import 'ui/minor_mode_scope.dart';
 import 'ui/english_session.dart';
@@ -22,6 +24,7 @@ Widget buildSubjectEntry({
   required SubjectCode subject,
   required VoidCallback onExit,
   Stage? stage,
+  PlaytimeConfigSource? playtimeConfigSource,
 }) {
   return EnglishSession(
     identity: HubStudentIdentity(userId.value),
@@ -32,16 +35,22 @@ Widget buildSubjectEntry({
       child: MinorModeScope(
         userId: userId.value,
         transport: createMinorStateTransport(),
-        child: _HubEntry(onExit: onExit),
+        child: _HubEntry(
+          onExit: onExit,
+          userId: userId,
+          source: playtimeConfigSource,
+        ),
       ),
     ),
   );
 }
 
 class _HubEntry extends StatelessWidget {
-  const _HubEntry({required this.onExit});
+  const _HubEntry({required this.onExit, this.userId, this.source});
 
   final VoidCallback onExit;
+  final UserId? userId;
+  final PlaytimeConfigSource? source;
 
   @override
   Widget build(BuildContext context) {
@@ -51,20 +60,46 @@ class _HubEntry extends StatelessWidget {
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop) onExit();
       },
-      child: const _ScreenTimeGate(),
+      child: _ScreenTimeGate(userId: userId, source: source),
     );
   }
 }
 
 /// 服务端下发 playtime_limit 时才启用时长提醒（EN-T-093）。
-/// 后台时长配置接口未提供前不传 configProvider：未配置上限则不提醒。
-class _ScreenTimeGate extends StatelessWidget {
-  const _ScreenTimeGate();
+/// 时长数值由后台经共通 [PlaytimeConfigSource] 下发；来源为 null 或未取得配置时不提醒。
+class _ScreenTimeGate extends StatefulWidget {
+  const _ScreenTimeGate({this.userId, this.source});
+
+  final UserId? userId;
+  final PlaytimeConfigSource? source;
+
+  @override
+  State<_ScreenTimeGate> createState() => _ScreenTimeGateState();
+}
+
+class _ScreenTimeGateState extends State<_ScreenTimeGate> {
+  ScreenTimeConfig _config = const ScreenTimeConfig();
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final s = widget.source;
+    final u = widget.userId;
+    if (s == null || u == null) return;
+    final c = await s.load(u);
+    if (!mounted) return;
+    setState(() => _config = screenTimeConfigFromPlaytime(c));
+  }
 
   @override
   Widget build(BuildContext context) {
     return ScreenTimeScope(
       enabled: MinorModeScope.of(context).playtimeLimitEnforced,
+      configProvider: () => _config,
       child: const UnitListPage(),
     );
   }
