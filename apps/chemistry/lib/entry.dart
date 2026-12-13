@@ -20,7 +20,12 @@ import 'slices/e4_charcoal_iron/e4_page.dart';
 import 'slices/progress_page.dart';
 import 'slices/quiz_page.dart';
 import 'slices/review/review_page.dart';
+import 'slices/intro_gate.dart';
+import 'slices/u1_drop_select/change_animation.dart';
+import 'slices/u1_drop_select/property_animation.dart';
 import 'slices/u1_drop_select/u1_drop_select_page.dart';
+import 'slices/u1_match/instrument_use_animation.dart';
+import 'slices/u1_safety/u1_safety_page.dart';
 import 'slices/u1_match/u1_match_page.dart';
 
 /// hub 调用的学科入口（契约 #141 第 2 节）。
@@ -167,10 +172,14 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             if (!context.mounted) return;
             await Navigator.of(context).push(
               MaterialPageRoute(
-                builder: (_) => U1DropSelectPage(
-                  scoring: _scoring,
-                  questions: questions,
-                  title: 'U1 下落选择 应用 物理变化与化学变化',
+                builder: (_) => IntroGate(
+                  title: 'U1 性质与变化 讲解',
+                  intro: const PropertyAnimation(),
+                  next: U1DropSelectPage(
+                    scoring: _scoring,
+                    questions: questions,
+                    title: 'U1 下落选择 应用 物理变化与化学变化',
+                  ),
                 ),
               ),
             );
@@ -180,9 +189,22 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         const SizedBox(height: 12),
         ElevatedButton(
           onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => U1MatchLoader(scoring: _scoring)),
+            MaterialPageRoute(
+              builder: (_) => IntroGate(
+                title: 'U1 仪器用途 讲解',
+                intro: const InstrumentUseAnimation(),
+                next: U1MatchLoader(scoring: _scoring),
+              ),
+            ),
           ),
           child: const Text('U1 仪器配对 仪器与用途'),
+        ),
+        const SizedBox(height: 12),
+        ElevatedButton(
+          onPressed: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const U1SafetyPage())),
+          child: const Text('U1 实验安全讲解'),
         ),
         const SizedBox(height: 24),
         // 3★ 间隔复习：只有到期且间隔已配置时才出现（config.dart 未配置时为空）。
@@ -387,9 +409,13 @@ class _Unit1Section extends StatelessWidget {
                 if (!context.mounted) return;
                 await Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (_) => U1DropSelectPage(
-                      scoring: scoring,
-                      questions: questions,
+                    builder: (_) => IntroGate(
+                      title: 'U1 物质变化 讲解',
+                      intro: const ChangeAnimation(),
+                      next: U1DropSelectPage(
+                        scoring: scoring,
+                        questions: questions,
+                      ),
                     ),
                   ),
                 );
