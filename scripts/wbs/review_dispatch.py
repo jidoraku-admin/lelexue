@@ -17,7 +17,8 @@ from claimable import (claimed_ids, dep_done, dep_ids, effective_done, load_rows
 def is_review(r, rid):
     # 审核/验收行；以及标注「未定稿」的开发行（定稿由审核泳道完成，决定 0063）
     # 泳道写「总监泳道」「总监-C」的行（英语 WBS 的审核/验收行）claimable.py 不认领，这里必须派发，否则两边都不管
-    return ("RV" in rid or "审核" in r["lane"] or "总监" in r["lane"] or "总监" in r.get("owner", "")
+    # 英语 EN-T-167 等审核行负责人写「英语」、行号无 RV，只能靠标题「产出审核」识别
+    return ("RV" in rid or "产出审核" in r.get("title", "") or "审核" in r["lane"] or "总监" in r["lane"] or "总监" in r.get("owner", "")
             or "未定稿" in r["status"] or "待总监定稿" in r["status"])
 
 
