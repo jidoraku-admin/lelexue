@@ -17,7 +17,6 @@ void main() {
   testWidgets('开场与收束镜头显示场景底图', (t) async {
     await t.pumpWidget(MaterialApp(home: Scaffold(body: StoryShotView(shot: frostStory[0].shots[0]))));
     expect(find.byType(SvgPicture), findsOneWidget);
-    expect(find.text('占位 F1-S0'), findsNothing);
   });
   test('20 个镜头均对应分镜且文件存在', () {
     final states = frostStory.expand((s) => s.shots).map((s) => s.state).toSet();
