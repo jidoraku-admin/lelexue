@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'falling_game_page.dart';
+import 'gate_page.dart';
 import 'guess_game_page.dart';
 import 'word_uno_page.dart';
 import 'match_game_page.dart';
@@ -44,6 +45,12 @@ class GameHubPage extends StatelessWidget {
         desc: '看图，从几个单词里选出对的那一个。',
         icon: Icons.image_search,
         page: RecognizeGamePage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '机关门',
+        desc: '用句型转换题闯过守卫，打开机关门。',
+        icon: Icons.door_front_door,
+        page: GatePage(assetPath: assetPath),
       ),
     ];
     return Scaffold(
