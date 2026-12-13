@@ -4,6 +4,7 @@ import '../domain/dialogue_question.dart';
 import '../domain/judge_complete_dialogue.dart';
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
 import 'dialogue_card.dart';
+import 'feedback_button.dart';
 
 /// 补全对话页面（WBS 9.5，英语-39）：把题目数据、界面组件与判题连起来。
 class DialoguePage extends StatefulWidget {
@@ -79,6 +80,7 @@ class _DialoguePageState extends State<DialoguePage> {
             _verdict == JudgeVerdict.correct ? '答对了！' : '再想想：${q.explanation}',
             key: const Key('dlp-feedback'),
           ),
+          FeedbackButton(questionId: q.id),
           ElevatedButton(
             key: const Key('dlp-next'),
             onPressed: _next,
