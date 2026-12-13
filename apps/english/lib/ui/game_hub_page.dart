@@ -7,6 +7,7 @@ import 'guess_game_page.dart';
 import 'word_uno_page.dart';
 import 'match_game_page.dart';
 import 'recognize_game_page.dart';
+import 'ruin_page.dart';
 import 'shop_page.dart';
 import 'treasure_page.dart';
 
@@ -72,6 +73,12 @@ class GameHubPage extends StatelessWidget {
         desc: '听音频，找出对应的宝藏。',
         icon: Icons.diamond,
         page: TreasurePage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '遗迹修复',
+        desc: '复习旧知识，把遗迹一处处修好。',
+        icon: Icons.account_balance,
+        page: RuinPage(assetPath: assetPath),
       ),
     ];
     return Scaffold(
