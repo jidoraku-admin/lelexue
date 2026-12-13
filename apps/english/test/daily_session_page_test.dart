@@ -49,6 +49,34 @@ void main() {
     expect(find.byKey(const ValueKey('session-replay-story')), findsOneWidget);
   });
 
+  testWidgets('新学与复习段点完成时回调 onPhaseDone（20.2 每日任务完成）', (tester) async {
+    final done = <SessionPhase>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: DailySessionPage(
+          unitCode: 'U1',
+          plan: const SessionPlan(
+            hasStory: false,
+            hasLearn: true,
+            hasReview: true,
+          ),
+          gather: _gather,
+          onPhaseDone: done.add,
+        ),
+      ),
+    );
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.byKey(const ValueKey('session-next')));
+      await tester.pump();
+    }
+    expect(done, [
+      SessionPhase.gather,
+      SessionPhase.learn,
+      SessionPhase.review,
+    ]);
+    expect(find.byKey(const ValueKey('session-done')), findsOneWidget);
+  });
+
   testWidgets('没有内容的段被略去', (tester) async {
     await tester.pumpWidget(
       _app(

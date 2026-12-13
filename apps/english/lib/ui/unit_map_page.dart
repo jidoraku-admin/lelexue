@@ -5,6 +5,8 @@ import 'package:shared/widgets/widgets.dart';
 import '../domain/acceptance_gate.dart';
 import '../data/acceptance_bank.dart';
 import '../data/daily_plan_store.dart';
+import '../data/daily_plan_tracker.dart';
+import '../domain/daily_plan.dart';
 import '../domain/daily_complete.dart';
 import '../domain/daily_gather.dart';
 import '../domain/knowledge_status.dart';
@@ -97,6 +99,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
           DateTime.utc(now.year, now.month, now.day).millisecondsSinceEpoch ~/
           Duration.millisecondsPerDay,
     );
+    _ensureTodayPlan(unit.code, gather);
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => DailySessionPage(
@@ -114,8 +117,55 @@ class _UnitMapPageState extends State<UnitMapPage> {
           reviewCard: buildReviewCard(schedules: progress.reviews, today: now),
           pointNames: {for (final p in unit.knowledgePoints) p.id: p.name},
           loadComplete: _loadComplete,
+          onPhaseDone: (phase) => _markSessionPhase(unit.code, phase),
         ),
       ),
+    );
+  }
+
+  static String _taskId(String unitCode, DailyTaskKind kind) =>
+      '$unitCode.${kind.name}';
+
+  /// 今天还没有计划记录时，按集结内容建立当天任务（新学、复习），并顺延昨天未完成的任务。
+  /// 已有记录不覆盖；存储出错不影响进入学习。
+  Future<void> _ensureTodayPlan(String unitCode, DailyGather gather) async {
+    try {
+      const store = DailyPlanStore();
+      final ledger = await store.load();
+      final today = DateTime.now();
+      if (ledger.dayRecord(today) != null) return;
+      final day = planDay(
+        today: today,
+        ledger: ledger,
+        newTasks: [
+          if (gather.learnPoints.isNotEmpty)
+            DailyTask(
+              id: _taskId(unitCode, DailyTaskKind.learn),
+              kind: DailyTaskKind.learn,
+            ),
+          if (gather.reviewPointNames.isNotEmpty)
+            DailyTask(
+              id: _taskId(unitCode, DailyTaskKind.review),
+              kind: DailyTaskKind.review,
+            ),
+        ],
+      );
+      if (day.tasks.isEmpty) return;
+      await store.save(ledger.withDay(day));
+    } catch (_) {}
+  }
+
+  /// 新学练习段、复习段点完成时记录当天任务完成；当天计划刚完成时由追踪器记一次埋点（20.2）。
+  void _markSessionPhase(String unitCode, SessionPhase phase) {
+    final kind = switch (phase) {
+      SessionPhase.learn => DailyTaskKind.learn,
+      SessionPhase.review => DailyTaskKind.review,
+      _ => null,
+    };
+    if (kind == null) return;
+    DailyPlanTracker().markTaskDone(
+      taskId: _taskId(unitCode, kind),
+      unitCode: unitCode,
     );
   }
 

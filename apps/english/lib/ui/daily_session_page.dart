@@ -28,6 +28,7 @@ class DailySessionPage extends StatefulWidget {
     this.reviewCard,
     this.pointNames = const {},
     this.loadComplete,
+    this.onPhaseDone,
     this.restTick = const Duration(minutes: 1),
     this.restTickCredit,
   });
@@ -50,6 +51,9 @@ class DailySessionPage extends StatefulWidget {
 
   /// 读取完成页内容（今日已完成与明日预告，EN-T-024）；为空或读取失败时只显示默认完成语。
   final Future<DailyCompleteSummary?> Function()? loadComplete;
+
+  /// 某一内容段（新学练习、复习）点「这一段完成了」时回调，用于记录每日任务完成（20.2）。
+  final void Function(SessionPhase phase)? onPhaseDone;
 
   /// 休息提示的计时粒度（0043 第 5 条：连续学习约 20 分钟提示休息）。
   final Duration restTick;
@@ -296,7 +300,10 @@ class _DailySessionPageState extends State<DailySessionPage> {
     padding: const EdgeInsets.only(top: 12),
     child: FilledButton.tonal(
       key: const ValueKey('session-next'),
-      onPressed: () => setState(_session.advance),
+      onPressed: () {
+        widget.onPhaseDone?.call(_session.current);
+        setState(_session.advance);
+      },
       child: Text(text),
     ),
   );
