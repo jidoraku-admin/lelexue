@@ -21,6 +21,7 @@ import 'daily_session_page.dart';
 import '../domain/session_entry.dart';
 import 'level_page.dart';
 import 'game_hub_page.dart';
+import 'review_hub_page.dart';
 import 'story_intro_page.dart';
 
 /// 单元地图：按路径展示关卡，已通过、可挑战、未解锁三种状态。
@@ -265,6 +266,28 @@ class _UnitMapPageState extends State<UnitMapPage> {
               icon: const Icon(Icons.campaign),
               onPressed: s.hasData
                   ? () => _openGather(context, s.data!.unit, s.data!.progress)
+                  : null,
+            ),
+          ),
+          FutureBuilder<_Loaded>(
+            future: _future,
+            builder: (context, s) => IconButton(
+              key: const ValueKey<String>('review-hub-entry'),
+              tooltip: '复习',
+              icon: const Icon(Icons.history),
+              onPressed: s.hasData
+                  ? () async {
+                      final changed = await Navigator.of(context).push<bool>(
+                        MaterialPageRoute(
+                          builder: (_) => ReviewHubPage(
+                            unit: s.data!.unit,
+                            progress: s.data!.progress,
+                            store: store,
+                          ),
+                        ),
+                      );
+                      if (changed == true) _reload();
+                    }
                   : null,
             ),
           ),
