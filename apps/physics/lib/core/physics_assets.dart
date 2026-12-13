@@ -1,0 +1,39 @@
+// 物理资源读取（全面自评 2026-12-13）：hub 以 path 依赖引用物理包时，
+// 物理的资源只在 `packages/lelexue_physics/` 前缀下；独立运行与测试时不带前缀。
+// 两种路径依次尝试，页面代码继续写 `assets/...` 即可。
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+const String physicsPackage = 'lelexue_physics';
+
+String physicsPackagedKey(String key) => 'packages/$physicsPackage/$key';
+
+/// 先按原路径读，失败再按包路径读。
+class PhysicsAssetBundle extends CachingAssetBundle {
+  PhysicsAssetBundle([AssetBundle? parent]) : _parent = parent ?? rootBundle;
+
+  final AssetBundle _parent;
+
+  @override
+  Future<ByteData> load(String key) async {
+    try {
+      return await _parent.load(key);
+    } catch (_) {
+      if (key.startsWith('packages/')) rethrow;
+      return _parent.load(physicsPackagedKey(key));
+    }
+  }
+}
+
+/// 读取文本资源（两种路径依次尝试）。
+Future<String> loadPhysicsString(String key) async {
+  try {
+    return await rootBundle.loadString(key);
+  } catch (_) {
+    return rootBundle.loadString(physicsPackagedKey(key));
+  }
+}
+
+/// 给物理入口包一层资源包，使 DefaultAssetBundle、Image.asset、SvgPicture.asset 在 hub 中也能读到物理资源。
+Widget withPhysicsAssets(Widget child) =>
+    DefaultAssetBundle(bundle: PhysicsAssetBundle(), child: child);

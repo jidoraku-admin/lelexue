@@ -103,6 +103,42 @@ void main() {
     await t.pump(const Duration(seconds: 2));
   });
 
+  testWidgets('关卡答错先指出本题知识点（15.1 即时反馈）', (t) async {
+    const level = Level(
+      id: 's1',
+      stage: Stage.sentence,
+      title: '句型关',
+      passRate: 0.8,
+      questions: [
+        Question(
+          id: 'q1',
+          prompt: '— Hello! — ___',
+          options: ['Hello!', 'Goodbye!'],
+          answer: 0,
+          explanation: '别人打招呼时回应 Hello!',
+          knowledgePointId: 'k001',
+        ),
+      ],
+    );
+    await t.pumpWidget(
+      MaterialApp(
+        home: LevelPage(
+          level: level,
+          progress: Progress(),
+          store: const ProgressStore(unitCode: 'Unit 1'),
+          knowledgePoints: const <KnowledgePoint>[
+            KnowledgePoint(id: 'k001', name: '打招呼', pattern: 'Hello! / Hi!'),
+          ],
+        ),
+      ),
+    );
+    await t.tap(find.byKey(const ValueKey('option-1')));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('这里考的是「打招呼」：Hello! / Hi!'), findsOneWidget);
+    expect(find.text('别人打招呼时回应 Hello!'), findsOneWidget);
+    await t.pump(const Duration(seconds: 2));
+  });
+
   testWidgets('讲解卡页进入跟读：无麦克风权限时提示且不影响学习', (t) async {
     await t.pumpWidget(const LelexueEnglishApp());
     await pumpUntil(t, find.text('Unit 1 Greetings'));

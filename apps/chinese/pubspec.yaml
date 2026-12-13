@@ -10,6 +10,9 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.11.1
+  # 剧情配图（SVG）与配音（mp3），与英语、物理同款。
+  flutter_svg: ^2.5.0
+  audioplayers: ^6.8.1
   shared:
     path: ../../packages/shared
 

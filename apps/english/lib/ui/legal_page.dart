@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import '../data/english_assets.dart';
 
 import '../domain/legal_document.dart';
 
@@ -14,7 +14,7 @@ class LegalPage extends StatelessWidget {
   final LegalDocument document;
 
   static Future<LegalDocument> load(String asset) async =>
-      LegalDocument.parse(await rootBundle.loadString(asset));
+      LegalDocument.parse(await englishBundle.loadString(asset));
 
   @override
   Widget build(BuildContext context) {

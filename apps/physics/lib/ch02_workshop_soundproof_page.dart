@@ -1,6 +1,6 @@
 // 第二章工坊「隔音房间模型」页面（PH-W2）：情境 → 设计 → 预测 → 检验 → 总结。
 // 失败可撤回、清空、再挑战，不扣经验；无计时；预测提交后不可更改。
-import 'package:flutter/services.dart' show rootBundle;
+import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -41,8 +41,7 @@ class _Ch02WorkshopSoundproofPageState
     if (widget.source != null) {
       _data = parseSoundproofData(widget.source!);
     } else {
-      rootBundle
-          .loadString('assets/data/ch02-workshop-soundproof.json')
+      loadPhysicsString('assets/data/ch02-workshop-soundproof.json')
           .then((s) {
             if (mounted) setState(() => _data = parseSoundproofData(s));
           })

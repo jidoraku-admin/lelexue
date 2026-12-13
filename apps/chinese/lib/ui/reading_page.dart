@@ -13,6 +13,7 @@ class ReadingPage extends StatefulWidget {
     required this.data,
     required this.onAnswer,
     this.onExit,
+    this.onComplete,
   });
 
   final ReadingData data;
@@ -22,6 +23,9 @@ class ReadingPage extends StatefulWidget {
 
   /// 由入口注入的返回动作；为空时不显示返回按钮。
   final VoidCallback? onExit;
+
+  /// 本步全部完成（通关）时回调一次，供入口记录单元进度。
+  final VoidCallback? onComplete;
 
   @override
   State<ReadingPage> createState() => _ReadingPageState();
@@ -48,6 +52,7 @@ class _ReadingPageState extends State<ReadingPage> {
       switch (outcome) {
         case ReadingOutcome.correct:
           _feedback = _session.isComplete ? '全部答完！' : '对了！';
+          if (_session.isComplete) widget.onComplete?.call();
           _watch
             ..reset()
             ..start();

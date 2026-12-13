@@ -3,6 +3,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 
+import '../mastery/mastery_rules.dart';
 import '../mastery/mastery_tracker.dart';
 import 'concept_animation.dart';
 import '../unlock/island1_intro.dart';
@@ -15,6 +16,7 @@ class Unit01Page extends StatefulWidget {
   const Unit01Page({
     super.key,
     required this.items,
+    this.applyItems = const [],
     this.tracker,
     this.onMasteryDrafts,
     this.service,
@@ -32,6 +34,9 @@ class Unit01Page extends StatefulWidget {
   final AnimationService? service;
 
   final List<Unit01Item> items;
+
+  /// 2★ 应用题（MA-34，math.apply_choice）；1★ 题做完后可进入「应用挑战」。为空则不显示入口。
+  final List<Unit01Item> applyItems;
 
   /// 掌握度记录（#3 F5）；不传时界面内部新建一个。
   final MasteryTracker? tracker;
@@ -76,6 +81,7 @@ class _Unit01PageState extends State<Unit01Page> {
   void _maybeConcept() {
     _concept = null;
     _unitConcept = null;
+    if (_applyPhase) return;
     if (!widget.showConcepts || _index >= widget.items.length) return;
     final item = widget.items[_index];
     if (item.game == 'observe_choice') {
@@ -107,12 +113,34 @@ class _Unit01PageState extends State<Unit01Page> {
 
   late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
 
+  /// 2★ 只统计应用题的作答（MA-18 定稿，mathLevel2Rule）。
+  final MasteryTracker _applyTracker = MasteryTracker(rule: mathLevel2Rule);
+
+  /// false：1★ 题；true：应用挑战（2★）。
+  bool _applyPhase = false;
+
+  List<Unit01Item> get _items => _applyPhase ? widget.applyItems : widget.items;
+
+  void _startApply() {
+    setState(() {
+      _applyPhase = true;
+      _index = 0;
+      _feedback = null;
+      _guide = ShishiState.idle;
+      _solved = false;
+      _recorded = false;
+      _concept = null;
+      _unitConcept = null;
+    });
+  }
+
   void _answer(Unit01Item item, String choice) {
     final correct = judgeChoice(item, choice);
     if (!_recorded) {
       _recorded = true;
-      _tracker.record(item.id, correct);
-      final drafts = _tracker.takeNewDrafts();
+      final tracker = _applyPhase ? _applyTracker : _tracker;
+      tracker.record(item.id, correct);
+      final drafts = tracker.takeNewDrafts();
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
     setState(() {
@@ -137,17 +165,43 @@ class _Unit01PageState extends State<Unit01Page> {
 
   @override
   Widget build(BuildContext context) {
-    if (_index >= widget.items.length) {
+    if (_index >= _items.length) {
+      final spec = widget.spec ?? mathUnitManifest.first;
+      if (_applyPhase) {
+        return Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text('应用挑战完成！'),
+              const SizedBox(height: 8),
+              Text(
+                '应用题答对 ${_applyTracker.totalCorrect} / ${_applyTracker.totalAttempts} 题',
+                key: const Key('apply-summary'),
+              ),
+            ],
+          ),
+        );
+      }
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('这一单元你学会了从不同位置观察，下一站再见！'),
+            Text(spec.unitNo == 1
+                ? '这一单元你学会了从不同位置观察，下一站再见！'
+                : '「${spec.title}」这一轮完成啦，下一站再见！'),
             const SizedBox(height: 8),
             Text(
               '本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
               key: const Key('summary'),
             ),
+            if (widget.applyItems.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              ElevatedButton(
+                key: const Key('math-apply-start'),
+                onPressed: _startApply,
+                child: Text('应用挑战（2★，${widget.applyItems.length} 题）'),
+              ),
+            ],
           ],
         ),
       );
@@ -170,7 +224,7 @@ class _Unit01PageState extends State<Unit01Page> {
         onDone: () => setState(_maybeConcept),
       );
     }
-    final item = widget.items[_index];
+    final item = _items[_index];
     return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(

@@ -12,12 +12,16 @@ class RadicalPickPage extends StatefulWidget {
     super.key,
     required this.config,
     this.onExit,
+    this.onComplete,
   });
 
   final RadicalPickConfig config;
 
   /// 由入口注入的返回动作；为空时只显示内容，不显示返回按钮。
   final VoidCallback? onExit;
+
+  /// 本步全部完成（通关）时回调一次，供入口记录单元进度。
+  final VoidCallback? onComplete;
 
   @override
   State<RadicalPickPage> createState() => _RadicalPickPageState();
@@ -36,6 +40,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
       switch (_session.pick(index)) {
         case RadicalOutcome.correct:
           _feedback = _session.isComplete ? '全部答完！' : '对了！';
+          if (_session.isComplete) widget.onComplete?.call();
         case RadicalOutcome.wrong:
           _feedback = '再看看，这个字的偏旁不一样';
       }

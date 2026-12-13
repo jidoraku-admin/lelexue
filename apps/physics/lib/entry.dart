@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_store.dart';
 
 import 'ch01_boss_page.dart';
 import 'ch01_observation.dart';
@@ -33,8 +34,12 @@ import 'ch05_workshop_telescope.dart';
 import 'ch05_workshop_telescope_page.dart';
 import 'ch02_workshop_soundproof_page.dart';
 import 'story/echo_story.dart';
+import 'story/garden_story.dart';
 import 'story/gem_story.dart';
+import 'story/mirror_maze_story.dart';
 import 'choice_level_page.dart';
+import 'core/chapter_progress.dart';
+import 'core/physics_assets.dart';
 import 'core/slice_progress.dart';
 import 'data/ch01_questions.dart';
 import 'data/choice_level.dart';
@@ -45,45 +50,88 @@ import 'p3_uniform_page.dart';
 import 'p4_frame_page.dart';
 import 'review/review_loader.dart';
 
+
 /// hub 调用的学科入口（hub 契约第 2 节）。
 ///
 /// 接收 [userId] 与 [subject]，返回时调用 [onExit]，由 hub 回到入口页。
 /// 可选 [stage] 为学生资料中的学段（0029 第 3 条）；null 表示使用物理自身起步学段。
-/// 物理当前只覆盖初中（八年级上册第一章，0025），[stage] 暂不改变内容，仅随入口保存。
+/// 物理当前只覆盖初中（八年级上册），[stage] 暂不改变内容，仅随入口保存。
+/// [storage] 为章节进度存储；为空时用本入口的进程内存储（共通 S-38 就绪后替换）。
 /// 独立运行的 main.dart 保留，不受影响。
 Widget buildSubjectEntry({
   required UserId userId,
   required SubjectCode subject,
   required VoidCallback onExit,
   Stage? stage,
+  ProgressStorage? storage,
 }) {
-  return _PhysicsEntry(userId: userId, onExit: onExit, stage: stage);
+  // hub 以包依赖引用物理时，资源在 packages/lelexue_physics/ 下（见 core/physics_assets.dart）。
+  return withPhysicsAssets(_PhysicsEntry(
+    userId: userId,
+    onExit: onExit,
+    stage: stage,
+    storage: storage ?? _sharedStorage,
+  ));
 }
+
+final ProgressStorage _sharedStorage = InMemoryProgressStorage();
 
 class _PhysicsEntry extends StatefulWidget {
   const _PhysicsEntry({
     required this.userId,
     required this.onExit,
+    required this.storage,
     this.stage,
   });
 
-  // 掌握度事件接入前暂不使用；保留以符合契约。
   final UserId userId;
   final VoidCallback onExit;
+  final ProgressStorage storage;
   final Stage? stage;
 
   @override
   State<_PhysicsEntry> createState() => _PhysicsEntryState();
 }
 
+/// 一个入口按钮。
+typedef _Item = ({Key? key, String label, VoidCallback onTap});
+
 class _PhysicsEntryState extends State<_PhysicsEntry> {
-  SliceProgress _progress = const SliceProgress();
+  ChapterProgress _progress = const ChapterProgress();
+  late final ChapterProgressRepository _repo =
+      ChapterProgressRepository(widget.storage, userId: widget.userId);
+
+  @override
+  void initState() {
+    super.initState();
+    _repo.load().then((p) {
+      if (!mounted) return;
+      setState(() => _progress = ChapterProgress(
+            slices: {...p.slices, ..._progress.slices},
+            bosses: {...p.bosses, ..._progress.bosses},
+          ));
+    });
+  }
+
+  void _update(ChapterProgress next) {
+    setState(() => _progress = next);
+    _repo.save(next);
+  }
 
   static const _titles = {
     SliceLevel.p1: 'P1 赛道测速：刻度尺读数',
     SliceLevel.p2: 'P2 测量小车的平均速度',
     SliceLevel.p3: 'P3 判断匀速与变速',
     SliceLevel.p4: 'P4 选择参照物',
+  };
+
+  static const _chapterNames = {
+    1: '第一章 机械运动',
+    2: '第二章 声现象',
+    3: '第三章 物态变化',
+    4: '第四章 光现象',
+    5: '第五章 透镜及其应用',
+    6: '第六章 质量与密度',
   };
 
   Widget _pageFor(SliceLevel level) {
@@ -126,6 +174,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                 'ch06-balance-reading' => gemStory[0],
                 'ch06-mass-density' => gemStory[1],
                 'ch06-density-calculation' => gemStory[2],
+                // 第四章「镜子迷宫」、第五章「显微花园」动画故事（PH-406、PH-504）。
+                'ch04-application' => mirrorMazeStory[0],
+                'ch05-lens-concept' => gardenStory[0],
+                'ch05-lens-application' => gardenStory[3],
                 _ => null,
               },
             )));
@@ -135,12 +187,156 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     final passed = await Navigator.of(context)
         .push<bool>(MaterialPageRoute(builder: (_) => _pageFor(level)));
     if (passed == true && mounted) {
-      setState(() => _progress = _progress.markPassed(level));
+      _update(_progress.withSlice(level));
     }
   }
 
+  void _push(Widget page) =>
+      Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+
+  // 章 Boss 通过：记入进度，下一章开放（physics.md 第 3 节）。
+  void _bossPassed(int chapter) {
+    if (!mounted || _progress.bosses.contains(chapter)) return;
+    _update(_progress.withBoss(chapter));
+    if (chapter < physicsChapterCount) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          key: const Key('chapter-unlocked-toast'),
+          content: Text('${_chapterNames[chapter]} Boss 通过，'
+              '${_chapterNames[chapter + 1]}已开放！'),
+        ),
+      );
+    }
+  }
+
+  // 各章 Boss（放在本章最后）。
+  _Item _boss(int ch) {
+    final label = switch (ch) {
+      1 => '第一章 章 Boss：机械运动综合挑战',
+      2 => '第二章 章 Boss：声现象综合挑战',
+      3 => '第三章 章 Boss：物态变化综合挑战',
+      4 => '第四章 章 Boss：光现象综合挑战',
+      5 => '第五章 章 Boss：透镜综合挑战',
+      _ => '第六章 章 Boss：宝石称重综合挑战',
+    };
+    void onPassed() => _bossPassed(ch);
+    final Widget page = switch (ch) {
+      1 => Ch01Loader(
+          builder: (_, q) => Ch01BossPage(
+              questions: q.boss, reserve: q.bossReserve, onPassed: onPassed)),
+      2 => Ch02BossLoader(
+          builder: (_, q) => Ch02BossPage(
+              questions: q.formal, reserve: q.reserve, onPassed: onPassed)),
+      3 => Ch03BossLoader(
+          builder: (_, q) => Ch03BossPage(
+              questions: q.formal, reserve: q.reserve, onPassed: onPassed)),
+      4 => Ch04BossLoader(
+          builder: (_, q) => Ch04BossPage(
+              questions: q.formal, reserve: q.reserve, onPassed: onPassed)),
+      5 => Ch05BossLoader(
+          builder: (_, q) => Ch05BossPage(
+              questions: q.formal, reserve: q.reserve, onPassed: onPassed)),
+      _ => Ch06BossLoader(
+          builder: (_, q) => Ch06BossPage(
+              questions: q.formal, reserve: q.reserve, onPassed: onPassed)),
+    };
+    final done = _progress.bosses.contains(ch);
+    return (
+      key: Key('entry-boss-$ch'),
+      label: done ? '$label（已通过）' : label,
+      onTap: () => _push(page),
+    );
+  }
+
+  // 各章的关卡（按教材节次：概念/观测/仪器 → 应用 → 工坊 → 复习 → Boss）。
+  List<_Item> _itemsOf(int ch, List<LevelIndexEntry> data) {
+    _Item go(String label, Widget page, [Key? key]) =>
+        (key: key, label: label, onTap: () => _push(page));
+    final levels = [
+      for (final e in data)
+        if (e.id.startsWith('ch0$ch-'))
+          (key: Key('entry-level-${e.id}'), label: e.entryLabel, onTap: () => _openDataLevel(e)),
+    ];
+    final review = (
+      key: Key('entry-review-$ch'),
+      label: '${reviewChapters[ch - 1].title}：间隔复习',
+      onTap: () => _push(ReviewLoader(chapter: reviewChapters[ch - 1])),
+    );
+    switch (ch) {
+      case 1:
+        return [
+          go('第一章 观测：速度变化（先预测再对照）', const _Ch01ObservationLoader(),
+              const Key('entry-ch01-observation')),
+          ...levels,
+          review,
+          _boss(1),
+        ];
+      case 2:
+        return [
+          ...levels.take(1),
+          go('第二章 观测：声音的音调（先预测再对照）', const Ch02PitchObservationPage()),
+          ...levels.skip(1),
+          go('第二章 工坊：隔音房间模型', const Ch02WorkshopSoundproofPage()),
+          review,
+          _boss(2),
+        ];
+      case 3:
+        return [
+          go('第三章 概念：温度与温度计', const Ch03TemperaturePage(),
+              const Key('entry-ch03-temperature')),
+          ...levels,
+          go('第三章 观测：熔化和凝固（先预测再对照）', const Ch03MeltingSeriesPage()),
+          go('第三章 观测：水的沸腾（先预测再对照）', const Ch03BoilingObservationPage()),
+          go('第三章 概念关：升华和凝华', const Ch03SublimationPage()),
+          go('第三章 工坊：厨房中的物态变化', const Ch03WorkshopKitchenPage()),
+          review,
+          _boss(3),
+        ];
+      case 4:
+        return [
+          go('第四章 观测：光的直线传播（先预测再对照）', const Ch04StraightLightSeriesPage()),
+          go('第四章 观测：光的反射（先预测再对照）', const _AssetLoader<ReflectionData>(
+            asset: 'assets/data/ch04-observation-reflection.json',
+            parse: parseReflectionData,
+            pageOf: _buildReflection,
+          )),
+          go('第四章 观测：平面镜成像（先预测再对照）', const Ch04MirrorImageSeriesPage()),
+          go('第四章 观测：光的折射（先预测再拖拽光路）', const Ch04RefractionSeriesPage()),
+          ...levels,
+          review,
+          _boss(4),
+        ];
+      case 5:
+        return [
+          go('第五章 概念关：透镜的会聚与发散', const Ch05LensConceptPage()),
+          ...levels,
+          go('第五章 观测：凸透镜成像（先预测再对照）', const _AssetLoader<LensData>(
+            asset: 'assets/data/ch05-observation-lens-image.json',
+            parse: parseLensData,
+            pageOf: _buildLens,
+          )),
+          go('第五章 工坊：制作望远镜', const _TelescopeLoader()),
+          review,
+          _boss(5),
+        ];
+      default:
+        return [
+          ...levels,
+          go('第六章 观测：测量液体和固体的密度', const Ch06DensityObservationPage()),
+          review,
+          _boss(6),
+        ];
+    }
+  }
+
+  Widget _button(_Item i) => Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: ElevatedButton(key: i.key, onPressed: i.onTap, child: Text(i.label)),
+      );
+
   @override
   Widget build(BuildContext context) {
+    final slice = _progress.slice;
     return Scaffold(
       appBar: AppBar(
         title: const Text('乐乐学·物理'),
@@ -149,272 +345,68 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           onPressed: widget.onExit,
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          for (final level in SliceLevel.values) ...[
-            ElevatedButton(
-              onPressed: _progress.isUnlocked(level)
-                  ? () => _open(level)
-                  : null,
-              child: Text(
-                _progress.isPassed(level)
-                    ? '${_titles[level]}（已通关）'
-                    : _progress.isUnlocked(level)
-                    ? _titles[level]!
-                    : '${_titles[level]}（先通过上一关）',
+      body: FutureBuilder<List<LevelIndexEntry>>(
+        future: _dataLevels,
+        builder: (context, snapshot) {
+          final data = snapshot.data ?? const <LevelIndexEntry>[];
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Text(
+                '已通过 ${_progress.bosses.length} / $physicsChapterCount 章 Boss；'
+                '每章 Boss 通过后开放下一章',
+                key: const Key('physics-progress'),
               ),
-            ),
-            const SizedBox(height: 12),
-          ],
-          if (_progress.badgeEarned) const Text('已获得「机械运动观测区」徽章（本地预览，尚未上报）。'),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => Ch01Loader(
-                  builder: (_, q) =>
-                      Ch01BossPage(questions: q.boss, reserve: q.bossReserve),
-                ),
-              ),
-            ),
-            child: const Text('第一章 章 Boss：机械运动综合挑战'),
-          ),
-          // 数据关卡：按 assets/data/levels.json 登记的顺序生成入口（决定 0024）。
-          FutureBuilder<List<LevelIndexEntry>>(
-            future: _dataLevels,
-            builder: (context, snapshot) {
-              if (snapshot.hasError) {
-                return const Padding(
+              if (snapshot.hasError)
+                const Padding(
                   padding: EdgeInsets.only(top: 12),
                   child: Text('关卡数据读取失败，请稍后再试。'),
-                );
-              }
-              final entries = snapshot.data ?? const <LevelIndexEntry>[];
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final entry in entries) ...[
-                    const SizedBox(height: 12),
-                    ElevatedButton(
-                      onPressed: () => _openDataLevel(entry),
-                      child: Text(entry.entryLabel),
+                ),
+              for (var ch = 1; ch <= physicsChapterCount; ch++) ...[
+                Padding(
+                  padding: const EdgeInsets.only(top: 20),
+                  child: Text(
+                    _progress.isChapterUnlocked(ch)
+                        ? _chapterNames[ch]!
+                        : '${_chapterNames[ch]}（通过上一章 Boss 后开放）',
+                    key: Key('chapter-$ch'),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                if (_progress.isChapterUnlocked(ch)) ...[
+                  // 第一章闯关 P1→P4（顺序解锁）。
+                  if (ch == 1)
+                    for (final level in SliceLevel.values)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: ElevatedButton(
+                          onPressed:
+                              slice.isUnlocked(level) ? () => _open(level) : null,
+                          child: Text(
+                            slice.isPassed(level)
+                                ? '${_titles[level]}（已通关）'
+                                : slice.isUnlocked(level)
+                                    ? _titles[level]!
+                                    : '${_titles[level]}（先通过上一关）',
+                          ),
+                        ),
+                      ),
+                  if (ch == 1 && slice.badgeEarned)
+                    const Padding(
+                      padding: EdgeInsets.only(top: 12),
+                      child: Text('已获得「机械运动观测区」徽章（本地预览，尚未上报）。'),
                     ),
-                  ],
+                  for (final i in _itemsOf(ch, data)) _button(i),
                 ],
-              );
-            },
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            key: const Key('entry-ch01-observation'),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const _Ch01ObservationLoader()),
-            ),
-            child: const Text('第一章 观测：速度变化（先预测再对照）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            key: const Key('entry-ch03-temperature'),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const Ch03TemperaturePage()),
-            ),
-            child: const Text('第三章 概念：温度与温度计'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => const Ch02PitchObservationPage(),
-              ),
-            ),
-            child: const Text('第二章 观测：声音的音调（先预测再对照）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => const Ch02WorkshopSoundproofPage(),
-              ),
-            ),
-            child: const Text('第二章 工坊：隔音房间模型'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => const Ch03BoilingObservationPage(),
-              ),
-            ),
-            child: const Text('第三章 观测：水的沸腾（先预测再对照）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const Ch03MeltingSeriesPage()),
-            ),
-            child: const Text('第三章 观测：熔化和凝固（先预测再对照）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => const Ch04StraightLightSeriesPage(),
-              ),
-            ),
-            child: const Text('第四章 观测：光的直线传播（先预测再对照）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => const Ch04MirrorImageSeriesPage(),
-              ),
-            ),
-            child: const Text('第四章 观测：平面镜成像（先预测再对照）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => const Ch04RefractionSeriesPage(),
-              ),
-            ),
-            child: const Text('第四章 观测：光的折射（先预测再拖拽光路）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => Ch04BossLoader(
-                  builder: (_, q) =>
-                      Ch04BossPage(questions: q.formal, reserve: q.reserve),
-                ),
-              ),
-            ),
-            child: const Text('第四章 章 Boss：光现象综合挑战'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => Ch02BossLoader(
-                  builder: (_, q) =>
-                      Ch02BossPage(questions: q.formal, reserve: q.reserve),
-                ),
-              ),
-            ),
-            child: const Text('第二章 章 Boss：声现象综合挑战'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => Ch03BossLoader(
-                  builder: (_, q) =>
-                      Ch03BossPage(questions: q.formal, reserve: q.reserve),
-                ),
-              ),
-            ),
-            child: const Text('第三章 章 Boss：物态变化综合挑战'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const Ch03SublimationPage()),
-            ),
-            child: const Text('第三章 概念关：升华和凝华'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const Ch03WorkshopKitchenPage()),
-            ),
-            child: const Text('第三章 工坊：厨房中的物态变化'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const Ch05LensConceptPage()),
-            ),
-            child: const Text('第五章 概念关：透镜的会聚与发散'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => Ch05BossLoader(
-                  builder: (_, q) =>
-                      Ch05BossPage(questions: q.formal, reserve: q.reserve),
-                ),
-              ),
-            ),
-            child: const Text('第五章 章 Boss：透镜综合挑战'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const _TelescopeLoader()),
-            ),
-            child: const Text('第五章 工坊：制作望远镜'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const _AssetLoader<ReflectionData>(
-                asset: 'assets/data/ch04-observation-reflection.json',
-                parse: parseReflectionData,
-                pageOf: _buildReflection,
-              )),
-            ),
-            child: const Text('第四章 观测：光的反射（先预测再对照）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const _AssetLoader<LensData>(
-                asset: 'assets/data/ch05-observation-lens-image.json',
-                parse: parseLensData,
-                pageOf: _buildLens,
-              )),
-            ),
-            child: const Text('第五章 观测：凸透镜成像（先预测再对照）'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const Ch06DensityObservationPage()),
-            ),
-            child: const Text('第六章 观测：测量液体和固体的密度'),
-          ),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => Ch06BossLoader(
-                  builder: (_, q) =>
-                      Ch06BossPage(questions: q.formal, reserve: q.reserve),
-                ),
-              ),
-            ),
-            child: const Text('第六章 章 Boss：宝石称重综合挑战'),
-          ),
-          for (final chapter in reviewChapters) ...[
-            const SizedBox(height: 12),
-            ElevatedButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => ReviewLoader(chapter: chapter),
-                ),
-              ),
-              child: Text('${chapter.title}：间隔复习'),
-            ),
-          ],
-        ],
+              ],
+            ],
+          );
+        },
       ),
     );
   }
 }
+
 
 /// 读取望远镜工坊数据后进入页面；读取中显示进度，失败时提示。
 class _TelescopeLoader extends StatelessWidget {

@@ -12,10 +12,14 @@ class Ch04BossPage extends StatefulWidget {
     super.key,
     required this.questions,
     required this.reserve,
+    this.onPassed,
   });
 
   final List<Ch04BossQuestion> questions;
   final Map<Ch04BossPoint, Ch04BossQuestion> reserve;
+
+  /// 章 Boss 通过时回调一次（入口据此开放下一章，physics.md 第 3 节）。
+  final VoidCallback? onPassed;
 
   @override
   State<Ch04BossPage> createState() => _Ch04BossPageState();
@@ -48,6 +52,7 @@ class _Ch04BossPageState extends State<Ch04BossPage> {
       if (_index >= widget.questions.length) {
         if (_attempt.passed) {
           _phase = _Phase.cleared;
+          Future.microtask(() => widget.onPassed?.call());
         } else {
           _weak = _attempt.weakPoints;
           _phase = _Phase.failed;

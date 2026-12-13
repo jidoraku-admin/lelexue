@@ -1,4 +1,4 @@
-import 'package:flutter/services.dart' show rootBundle;
+import 'english_assets.dart';
 
 /// 题型挑战的题型清单（WBS 25.3）：题库 itemType、界面名称。
 /// 选择题（choose）已是关卡与验收卷的主体，这里只列另外四类。
@@ -26,7 +26,7 @@ class QuestionTypeBankRepository {
     final result = <String, String>{};
     for (final e in questionTypeEntries) {
       try {
-        result[e.itemType] = await rootBundle.loadString(
+        result[e.itemType] = await englishBundle.loadString(
           bankPathFor(unitAssetPath, e.itemType),
         );
       } catch (_) {

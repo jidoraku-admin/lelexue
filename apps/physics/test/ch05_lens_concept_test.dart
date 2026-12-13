@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+
+import 'support/unlocked_storage.dart';
 import 'package:lelexue_physics/ch05_lens_concept_page.dart';
 import 'package:lelexue_physics/ch05_lens_concept_questions.dart';
 import 'package:lelexue_physics/entry.dart';
@@ -28,6 +30,7 @@ void main() {
       MaterialApp(
         home: buildSubjectEntry(
           userId: UserId('test-student'),
+          storage: unlockedPhysicsStorage(UserId('test-student')),
           subject: SubjectCode.physics,
           onExit: () {},
         ),
