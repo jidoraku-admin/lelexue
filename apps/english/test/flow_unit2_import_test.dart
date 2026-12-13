@@ -28,7 +28,9 @@ void main() {
   });
 
   testWidgets('第 2 单元仅靠数据导入即可按顺序通关', (tester) async {
-    SharedPreferences.setMockInitialValues({'english.firstExperience.done.v1': true});
+    SharedPreferences.setMockInitialValues({
+      'english.firstExperience.done.v1': true,
+    });
     // 单元解锁规则（#25 中事决定 A）：Unit 1 验收通过后 Unit 2 首关解锁。
     await const ProgressStore(unitCode: 'Unit 1')
         .save(Progress()..markAcceptancePassed());

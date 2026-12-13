@@ -89,3 +89,20 @@ Set<String> ownedBadges(Progress progress) {
   }
   return out;
 }
+
+/// 已拥有的装饰 id（先 Boss 固定奖励，再宝箱装饰），用于首页展示（WBS 14.4）。
+List<String> ownedDecorationIds({
+  required Unit unit,
+  required Progress progress,
+  required Set<String> chestDecorations,
+}) {
+  final fixed = unlocksForPassedBosses(
+    rewards: bossRewards,
+    passedUnits: {if (bossPassed(unit, progress)) unit.code},
+  ).decorationIds;
+  return [
+    ...decorationNames.keys.where(
+      (id) => fixed.contains(id) || chestDecorations.contains(id),
+    ),
+  ];
+}

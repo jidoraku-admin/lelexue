@@ -36,9 +36,9 @@ class ConceptListPage extends StatelessWidget {
                 leading: const Icon(Icons.movie),
                 title: Text(e.title),
                 subtitle: const Text('动画讲解 · 不计分，可跳过'),
-                onTap: () => Navigator.of(
-                  context,
-                ).push(MaterialPageRoute(builder: (_) => e.build())),
+                onTap: () =>
+                    Navigator.of(context)
+                        .push(MaterialPageRoute(builder: (_) => e.build())),
               ),
             ),
         ],
