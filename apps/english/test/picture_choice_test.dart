@@ -30,6 +30,7 @@ void main() {
   test('占位图标不算专门图标；已有专门图标的词才看图选词', () {
     expect(hasDedicatedIcon('cat'), isTrue);
     expect(hasDedicatedIcon('CAT'), isTrue);
+    expect(hasDedicatedIcon('Happy birthday!'), isTrue);
     expect(hasDedicatedIcon('zzz-unknown'), isFalse);
     expect(wordIcon('cat'), Icons.pets);
   });
