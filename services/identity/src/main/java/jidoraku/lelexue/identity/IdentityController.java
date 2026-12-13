@@ -84,6 +84,23 @@ public class IdentityController {
         return service.getMinorState(userId);
     }
 
+    public record PlaytimeConfigRequest(int dailyLimitMinutes, int reminderLeadMinutes) {}
+
+    /** 管理员配置防沉迷时长数值（S-46-b，0030 第 7 条）。 */
+    @PutMapping("/admin/playtime-config")
+    public Map<String, Integer> setPlaytimeConfig(@RequestBody PlaytimeConfigRequest body) {
+        service.setPlaytimeConfig(body.dailyLimitMinutes(), body.reminderLeadMinutes());
+        return Map.of("dailyLimitMinutes", body.dailyLimitMinutes(), "reminderLeadMinutes", body.reminderLeadMinutes());
+    }
+
+    /** 按用户下发时长配置；无 playtime_limit 或未配置时 204。字段名与 shared parsePlaytimeConfig 一致。 */
+    @GetMapping("/accounts/{userId}/playtime-config")
+    public ResponseEntity<Map<String, Integer>> playtimeConfig(@PathVariable String userId) {
+        return service.getPlaytimeConfig(userId)
+                .map(v -> ResponseEntity.ok(Map.of("dailyLimitMinutes", v[0], "reminderLeadMinutes", v[1])))
+                .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
     @GetMapping("/parents/{parentId}/seats")
     public Map<String, Integer> seats(@PathVariable String parentId) {
         return Map.of("used", service.seatsUsed(parentId));

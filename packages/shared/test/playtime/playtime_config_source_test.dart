@@ -76,4 +76,32 @@ void main() {
     await s.load(u);
     expect(await s.load(UserId('u2')), isNull);
   });
+
+  // 身份服务抓取实现（S-46-b）。
+  test('抓取实现：拼接接口地址并在 200 时返回正文', () async {
+    Uri? seen;
+    final f = identityPlaytimeConfigFetcher(Uri.parse('https://gw.test/base/'),
+        (url) async {
+      seen = url;
+      return const PlaytimeHttpResponse(200, good);
+    });
+    expect(await f(UserId('stu 1')), good);
+    expect(seen.toString(),
+        'https://gw.test/base/api/identity/accounts/stu%201/playtime-config');
+  });
+
+  test('抓取实现：204 返回 null；其他状态码抛错并由缓存来源回退', () async {
+    final f204 = identityPlaytimeConfigFetcher(Uri.parse('https://gw.test'),
+        (_) async => const PlaytimeHttpResponse(204, ''));
+    expect(await f204(u), isNull);
+
+    final f500 = identityPlaytimeConfigFetcher(Uri.parse('https://gw.test'),
+        (_) async => const PlaytimeHttpResponse(500, ''));
+    expect(() => f500(u), throwsStateError);
+
+    final store = InMemoryPlaytimeStore();
+    await CachedPlaytimeConfigSource((_) async => good, store).load(u);
+    final src = CachedPlaytimeConfigSource(f500, store);
+    expect((await src.load(u))!.dailyLimitMinutes, 10);
+  });
 }

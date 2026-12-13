@@ -69,3 +69,37 @@ class CachedPlaytimeConfigSource implements PlaytimeConfigSource {
     }
   }
 }
+
+/// 最小 HTTP 响应：只需状态码与正文。
+class PlaytimeHttpResponse {
+  const PlaytimeHttpResponse(this.statusCode, this.body);
+  final int statusCode;
+  final String body;
+}
+
+/// 平台侧注入的 GET 实现（鉴权头、超时、网关地址由平台决定，本包不依赖具体 HTTP 库，也不持有任何密钥）。
+typedef PlaytimeHttpGet = Future<PlaytimeHttpResponse> Function(Uri url);
+
+/// 身份服务时长配置下发接口的抓取实现（S-46-b）：
+/// `GET {baseUrl}/api/identity/accounts/{userId}/playtime-config`。
+/// - 200：返回正文，交 [CachedPlaytimeConfigSource] 解析并缓存；
+/// - 204：该用户无 playtime_limit 或后台尚未配置，返回 null（不假设任何数值）；
+/// - 其他状态码：抛出 [StateError]，由 [CachedPlaytimeConfigSource] 回退缓存。
+PlaytimeConfigFetcher identityPlaytimeConfigFetcher(
+  Uri baseUrl,
+  PlaytimeHttpGet get,
+) {
+  return (UserId userId) async {
+    final base = baseUrl.path.endsWith('/')
+        ? baseUrl.path.substring(0, baseUrl.path.length - 1)
+        : baseUrl.path;
+    final url = baseUrl.replace(
+      path:
+          '$base/api/identity/accounts/${Uri.encodeComponent(userId.value)}/playtime-config',
+    );
+    final res = await get(url);
+    if (res.statusCode == 200) return res.body;
+    if (res.statusCode == 204) return null;
+    throw StateError('playtime-config HTTP ${res.statusCode}');
+  };
+}

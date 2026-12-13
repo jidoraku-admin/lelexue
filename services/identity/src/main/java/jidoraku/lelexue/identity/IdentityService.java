@@ -651,6 +651,54 @@ public final class IdentityService {
         }
     }
 
+    /** 管理员写入时长配置（S-46-b）。数值由管理员给出，仓库不含默认值。 */
+    public void setPlaytimeConfig(int dailyLimitMinutes, int reminderLeadMinutes) {
+        if (dailyLimitMinutes <= 0 || reminderLeadMinutes < 0 || reminderLeadMinutes >= dailyLimitMinutes) {
+            throw new IdentityException("invalid playtime config");
+        }
+        try (Connection c = dataSource.getConnection()) {
+            try (PreparedStatement ps = c.prepareStatement(
+                    "UPDATE identity_playtime_config SET daily_limit_minutes = ?, reminder_lead_minutes = ?, "
+                            + "updated_at = CURRENT_TIMESTAMP(3) WHERE id = 1")) {
+                ps.setInt(1, dailyLimitMinutes);
+                ps.setInt(2, reminderLeadMinutes);
+                if (ps.executeUpdate() > 0) {
+                    return;
+                }
+            }
+            try (PreparedStatement ps = c.prepareStatement(
+                    "INSERT INTO identity_playtime_config (id, daily_limit_minutes, reminder_lead_minutes) VALUES (1, ?, ?)")) {
+                ps.setInt(1, dailyLimitMinutes);
+                ps.setInt(2, reminderLeadMinutes);
+                ps.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("set playtime config failed: " + e.getMessage());
+        }
+    }
+
+    /**
+     * 按用户下发时长配置：该用户的未成年人状态含 playtime_limit 且管理员已配置时返回，否则 empty。
+     * 账号不存在抛 NOT_FOUND。
+     */
+    public java.util.Optional<int[]> getPlaytimeConfig(String userId) {
+        MinorState state = getMinorState(userId);
+        if (!state.restrictions().contains("playtime_limit")) {
+            return java.util.Optional.empty();
+        }
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT daily_limit_minutes, reminder_lead_minutes FROM identity_playtime_config WHERE id = 1");
+             ResultSet rs = ps.executeQuery()) {
+            if (!rs.next()) {
+                return java.util.Optional.empty();
+            }
+            return java.util.Optional.of(new int[] {rs.getInt(1), rs.getInt(2)});
+        } catch (SQLException e) {
+            throw new IdentityException("get playtime config failed: " + e.getMessage());
+        }
+    }
+
     /** 已占用的席位数。 */
     public int seatsUsed(String parentId) {
         try (Connection c = dataSource.getConnection()) {
