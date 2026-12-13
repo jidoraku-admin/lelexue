@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
 import '../domain/judge_passage.dart';
 import '../domain/passage_question.dart';
+import 'feedback_button.dart';
 import 'passage_card.dart';
 
 /// 短文判断页面（WBS 9.5，英语-41）：把题目数据、界面组件与判题连起来。
@@ -78,6 +79,7 @@ class _PassagePageState extends State<PassagePage> {
             _verdict == JudgeVerdict.correct ? '答对了！' : '再想想：${q.explanation}',
             key: const Key('psp-feedback'),
           ),
+          FeedbackButton(questionId: q.id),
           ElevatedButton(
             key: const Key('psp-next'),
             onPressed: _next,

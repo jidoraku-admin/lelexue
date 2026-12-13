@@ -4,6 +4,7 @@ import '../domain/judge_choose.dart' show ChooseJudgement;
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
 import '../domain/judge_transform.dart';
 import '../domain/transform_question.dart';
+import 'feedback_button.dart';
 import 'transform_card.dart';
 
 /// 句型转换页面（WBS 9.5，英语-40）：把题目数据、界面组件与判题连起来。
@@ -90,6 +91,7 @@ class _TransformPageState extends State<TransformPage> {
             _verdict == JudgeVerdict.correct ? '答对了！' : '再想想：${q.explanation}',
             key: const Key('tfp-feedback'),
           ),
+          FeedbackButton(questionId: q.id),
           ElevatedButton(
             key: const Key('tfp-next'),
             onPressed: _next,
