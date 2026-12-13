@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -5,6 +7,8 @@ import 'package:shared/widgets/widgets.dart';
 import '../domain/acceptance_gate.dart';
 import '../data/acceptance_bank.dart';
 import '../data/daily_plan_store.dart';
+import '../data/daily_plan_tracker.dart';
+import '../domain/daily_plan.dart';
 import '../domain/daily_complete.dart';
 import '../domain/daily_gather.dart';
 import '../domain/knowledge_status.dart';
@@ -83,6 +87,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
 
   void _openGather(BuildContext context, Unit unit, Progress progress) {
     final now = DateTime.now();
+    unawaited(_ensureTodayPlan(unit.code, progress, now));
     final statuses = knowledgeStatus(
       points: unit.knowledgePoints,
       attempts: progress.attempts,
@@ -114,7 +119,53 @@ class _UnitMapPageState extends State<UnitMapPage> {
           reviewCard: buildReviewCard(schedules: progress.reviews, today: now),
           pointNames: {for (final p in unit.knowledgePoints) p.id: p.name},
           loadComplete: _loadComplete,
+          onPhaseDone: (phase) => _markPhaseDone(unit.code, phase),
         ),
+      ),
+    );
+  }
+
+  static String _taskId(String unitCode, SessionPhase phase) =>
+      '$unitCode-${phase.name}';
+
+  /// 进入今日学习时生成当天计划（新学、复习各一项），已有当天记录则不动；失败不影响学习。
+  Future<void> _ensureTodayPlan(
+    String unitCode,
+    Progress progress,
+    DateTime now,
+  ) async {
+    try {
+      const store = DailyPlanStore();
+      final ledger = await store.load();
+      if (ledger.dayRecord(now) != null) return;
+      final hasReview = planDailyReview(
+        schedules: progress.reviews,
+        today: now,
+      ).knowledgePointIds.isNotEmpty;
+      final day = planDay(
+        today: now,
+        ledger: ledger,
+        newTasks: [
+          DailyTask(
+            id: _taskId(unitCode, SessionPhase.learn),
+            kind: DailyTaskKind.learn,
+          ),
+          if (hasReview)
+            DailyTask(
+              id: _taskId(unitCode, SessionPhase.review),
+              kind: DailyTaskKind.review,
+            ),
+        ],
+      );
+      await store.save(ledger.withDay(day));
+    } catch (_) {}
+  }
+
+  void _markPhaseDone(String unitCode, SessionPhase phase) {
+    unawaited(
+      DailyPlanTracker().markTaskDone(
+        taskId: _taskId(unitCode, phase),
+        unitCode: unitCode,
       ),
     );
   }
