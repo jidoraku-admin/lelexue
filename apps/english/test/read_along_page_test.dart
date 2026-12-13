@@ -19,19 +19,17 @@ class _FakeRecorder implements Recorder {
   Future<void> discard(String path) async => discarded.add(path);
 }
 
-Widget _host(ReadAlongSession s) => MaterialApp(
-  home: Scaffold(body: ReadAlongPage(session: s)),
-);
+Widget _host(List<String> words, Recorder r) =>
+    MaterialApp(home: ReadAlongPage(words: words, recorder: r));
 
 void main() {
   setUp(() => SpeechPlayer.enabled = false);
 
   testWidgets('跟读：录音、回放、自检后进入下一词并丢弃录音', (tester) async {
     final rec = _FakeRecorder();
-    final session = ReadAlongSession(words: ['cat', 'dog'], recorder: rec);
-    await tester.pumpWidget(_host(session));
+    await tester.pumpWidget(_host(['cat', 'dog'], rec));
     expect(find.text('cat'), findsOneWidget);
-    for (final k in ['record', 'stop', 'play', 'ok']) {
+    for (final k in ['record', 'stop', 'playback', 'ok']) {
       await tester.tap(find.byKey(Key('read-along-$k')));
       await tester.pump();
     }
@@ -40,14 +38,10 @@ void main() {
   });
 
   testWidgets('麦克风权限被拒：给出提示，留在示范阶段', (tester) async {
-    final session = ReadAlongSession(
-      words: ['cat'],
-      recorder: const UnavailableRecorder(),
-    );
-    await tester.pumpWidget(_host(session));
+    await tester.pumpWidget(_host(['cat'], const UnavailableRecorder()));
     await tester.tap(find.byKey(const Key('read-along-record')));
     await tester.pump();
-    expect(find.byKey(const Key('read-along-denied')), findsOneWidget);
+    expect(find.byKey(const Key('read-along-notice')), findsOneWidget);
     expect(find.byKey(const Key('read-along-record')), findsOneWidget);
   });
 
