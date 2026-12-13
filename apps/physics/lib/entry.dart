@@ -443,7 +443,6 @@ class _TelescopeLoader extends StatelessWidget {
   }
 }
 
-<<<<<<< HEAD
 Widget _buildReflection(ReflectionData d) =>
     Ch04ReflectionObservationPage(data: d);
 Widget _buildLens(LensData d) => Ch05LensImageObservationPage(data: d);
@@ -466,7 +465,19 @@ class _AssetLoader<T> extends StatelessWidget {
       future: DefaultAssetBundle.of(context).loadString(asset).then(parse),
       builder: (context, snapshot) {
         if (snapshot.hasData) return pageOf(snapshot.data as T);
-=======
+        return Scaffold(
+          appBar: AppBar(),
+          body: Center(
+            child: snapshot.hasError
+                ? const Text('题目数据读取失败，请稍后再试。')
+                : const CircularProgressIndicator(),
+          ),
+        );
+      },
+    );
+  }
+}
+
 /// 读取第一章观测关数据后进入页面（取第一个场景）；读取中显示进度，失败时提示。
 class _Ch01ObservationLoader extends StatelessWidget {
   const _Ch01ObservationLoader();
@@ -481,7 +492,6 @@ class _Ch01ObservationLoader extends StatelessWidget {
         if (snapshot.hasData) {
           return Ch01ObservationPage(scenario: snapshot.data!.first);
         }
->>>>>>> origin/main
         return Scaffold(
           appBar: AppBar(),
           body: Center(
