@@ -6,6 +6,9 @@ import 'package:shared/core/user_id.dart';
 import 'package:lelexue_english/domain/student_identity.dart';
 import 'package:lelexue_english/ui/english_session.dart';
 import 'package:lelexue_english/ui/unit_list_page.dart';
+import 'package:lelexue_english/ui/screen_time_scope.dart';
+import 'package:shared/playtime/playtime.dart';
+import 'package:shared/playtime/playtime_config_source.dart';
 
 void main() {
   testWidgets('返回键调用 onExit，且不直接弹出路由', (tester) async {
@@ -89,4 +92,54 @@ void main() {
     expect(() => HubStudentIdentity(' '), throwsArgumentError);
     expect(HubStudentIdentity('stu-9').userId, 'stu-9');
   });
+
+  testWidgets('入口按下发配置启用时长提醒，来源为空时不假设数值（EN-T-093）', (tester) async {
+    final src = _FakeSource(
+      PlaytimeConfig(dailyLimitMinutes: 40, reminderLeadMinutes: 5),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: buildSubjectEntry(
+          userId: UserId('stu-001'),
+          subject: SubjectCode.english,
+          onExit: () {},
+          playtimeConfigSource: src,
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(src.loaded.map((u) => u.value), ['stu-001']);
+    final scope = tester.widget<ScreenTimeScope>(find.byType(ScreenTimeScope));
+    final c = scope.configProvider!();
+    expect(c.dailyLimit, const Duration(minutes: 40));
+    expect(c.warnBefore, const Duration(minutes: 5));
+
+    final empty = _FakeSource(null);
+    await tester.pumpWidget(
+      MaterialApp(
+        key: UniqueKey(),
+        home: buildSubjectEntry(
+          userId: UserId('stu-002'),
+          subject: SubjectCode.english,
+          onExit: () {},
+          playtimeConfigSource: empty,
+        ),
+      ),
+    );
+    await tester.pump();
+    final s2 = tester.widget<ScreenTimeScope>(find.byType(ScreenTimeScope));
+    expect(s2.configProvider!().dailyLimit, isNull);
+  });
+}
+
+class _FakeSource implements PlaytimeConfigSource {
+  _FakeSource(this.config);
+  final PlaytimeConfig? config;
+  final List<UserId> loaded = [];
+
+  @override
+  Future<PlaytimeConfig?> load(UserId userId) async {
+    loaded.add(userId);
+    return config;
+  }
 }
