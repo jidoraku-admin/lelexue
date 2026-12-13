@@ -19,8 +19,9 @@ class _FakeRecorder implements Recorder {
   Future<void> discard(String path) async => discarded.add(path);
 }
 
-Widget _host(List<String> words, Recorder r) =>
-    MaterialApp(home: ReadAlongPage(words: words, recorder: r));
+Widget _host(List<String> words, Recorder r) => MaterialApp(
+  home: ReadAlongPage(words: words, recorder: r),
+);
 
 void main() {
   setUp(() => SpeechPlayer.enabled = false);
