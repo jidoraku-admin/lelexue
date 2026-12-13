@@ -20,6 +20,7 @@ import '../domain/daily_session.dart';
 import 'daily_session_page.dart';
 import '../domain/session_entry.dart';
 import 'level_page.dart';
+import 'concept_list_page.dart';
 import 'game_hub_page.dart';
 import 'story_intro_page.dart';
 
@@ -373,6 +374,22 @@ class _UnitMapPageState extends State<UnitMapPage> {
                       ),
                     ),
                   ),
+                  // 知识点动画讲解目前只有 Unit 1（EN-T-209）。
+                  if (widget.assetPath.endsWith('unit1.json')) ...[
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: FilledButton.tonalIcon(
+                        key: const ValueKey<String>('concept-entry'),
+                        icon: const Icon(Icons.school),
+                        label: const Text('新学讲解'),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const ConceptListPage(),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
               const SizedBox(height: 8),
