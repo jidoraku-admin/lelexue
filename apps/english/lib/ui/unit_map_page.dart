@@ -20,6 +20,8 @@ import '../domain/daily_session.dart';
 import 'daily_session_page.dart';
 import '../domain/session_entry.dart';
 import 'level_page.dart';
+import '../domain/learn_content.dart';
+import 'learn_cards_page.dart';
 import 'game_hub_page.dart';
 import 'story_intro_page.dart';
 
@@ -67,6 +69,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
           progress: progress,
           store: store,
           characters: unit.characters,
+          knowledgePoints: unit.knowledgePoints,
         ),
       ),
     );
@@ -267,6 +270,25 @@ class _UnitMapPageState extends State<UnitMapPage> {
                   ? () => _openGather(context, s.data!.unit, s.data!.progress)
                   : null,
             ),
+          ),
+          FutureBuilder<_Loaded>(
+            future: _future,
+            builder: (context, s) {
+              final content = s.hasData
+                  ? learnContentForUnit(s.data!.unit.code)
+                  : null;
+              if (content == null) return const SizedBox.shrink();
+              return IconButton(
+                key: const ValueKey<String>('learn-cards-entry'),
+                tooltip: '讲解卡',
+                icon: const Icon(Icons.menu_book),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => LearnCardsPage(content: content),
+                  ),
+                ),
+              );
+            },
           ),
           FutureBuilder<_Loaded>(
             future: _future,
