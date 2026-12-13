@@ -9,6 +9,7 @@ import '../domain/level_run.dart';
 import '../domain/skill_card.dart';
 import '../domain/progress.dart';
 import '../data/analytics_recorder.dart';
+import '../data/mastery_publisher.dart';
 import '../data/progress_store.dart';
 import '../domain/analytics.dart';
 import '../domain/unit.dart';
@@ -17,6 +18,7 @@ import '../domain/knowledge_points.dart';
 import '../domain/learn_content.dart';
 import 'error_explanation_card.dart';
 import '../data/speech_player.dart';
+import 'english_session.dart';
 import 'word_icon.dart';
 
 /// 关卡页：逐题作答，答错即时讲解，结束后结算并保存进度。
@@ -161,7 +163,21 @@ class _LevelPageState extends State<LevelPage> {
         ..addAll(run.missed.map((q) => q.id));
     }
     await widget.store.save(progress);
+    await _publishMastery(progress);
     _track(level, run);
+  }
+
+  /// 10.4 判定后发布掌握事件：有发送函数与身份才发；成功的条目出队后再存一次。失败不影响结算。
+  Future<void> _publishMastery(Progress progress) async {
+    if (!mounted) return;
+    final sender = EnglishSession.masterySenderOf(context);
+    if (sender == null || progress.pendingAchievements.isEmpty) return;
+    final identity = EnglishSession.identityOf(context);
+    final sent = await MasteryPublisher(
+      identity: identity,
+      sender: sender,
+    ).flush(progress);
+    if (sent > 0) await widget.store.save(progress);
   }
 
   /// 埋点：练习提交每次都记；复习关与补救关另记对应事件。失败不影响结算。
