@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'dialogue_branch_page.dart';
 import 'falling_game_page.dart';
 import 'gate_page.dart';
 import 'guess_game_page.dart';
@@ -65,6 +66,12 @@ class GameHubPage extends StatelessWidget {
         desc: '在店里选对词，和店员做成买卖。',
         icon: Icons.storefront,
         page: ShopPage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '对话分支',
+        desc: '选对回应，让对话顺利聊下去。',
+        icon: Icons.forum,
+        page: DialogueBranchPage(assetPath: assetPath),
       ),
     ];
     return Scaffold(
