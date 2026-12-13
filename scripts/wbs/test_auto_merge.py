@@ -24,6 +24,7 @@ class AutoMergeTest(unittest.TestCase):
         self.assertEqual(classify(["审核不通过 abcdef1"], SHA), "fail")
         # 否定说法不算不通过（#2984）
         self.assertEqual(classify(["审核通过 abcdef1", "快速通道 abcdef1 审核通过，无需再修改"], SHA), "pass")
+        self.assertEqual(classify(["abcdef1 需修改", "head abcdef1：审核通过。上一条「需修改」的两项已解决"], SHA), "pass")
 
     def test_later_pass_on_same_head_overrides_earlier_fail(self):
         b = ["不通过，已补改，新 head abcdef1，待重审", "abcdef1：审核通过"]
