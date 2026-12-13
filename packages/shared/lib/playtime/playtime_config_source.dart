@@ -69,3 +69,40 @@ class CachedPlaytimeConfigSource implements PlaytimeConfigSource {
     }
   }
 }
+
+/// 平台侧最小 HTTP GET 传输：返回状态码与响应体。鉴权头（服务密钥或会话）由传输层自行附加，
+/// 本库不持有任何密钥。网络失败请抛出异常。
+typedef PlaytimeHttpGet = Future<({int status, String body})> Function(Uri url);
+
+/// 构造调用身份服务 `GET /api/identity/accounts/{userId}/playtime-config` 的抓取函数（S-46-b）。
+/// - 200：返回响应体 JSON 文本；
+/// - 204：该用户无 playtime_limit（成年人）或后台尚未配置，返回 null；
+/// - 其他状态码：抛出 [StateError]，由 [CachedPlaytimeConfigSource] 回退缓存。
+PlaytimeConfigFetcher httpPlaytimeConfigFetcher(
+  Uri identityBaseUrl,
+  PlaytimeHttpGet get,
+) {
+  return (UserId userId) async {
+    final base = identityBaseUrl.path.endsWith('/')
+        ? identityBaseUrl.path.substring(0, identityBaseUrl.path.length - 1)
+        : identityBaseUrl.path;
+    final url = identityBaseUrl.replace(
+      path:
+          '$base/api/identity/accounts/${Uri.encodeComponent(userId.value)}/playtime-config',
+    );
+    final res = await get(url);
+    if (res.status == 200) return res.body;
+    if (res.status == 204) return null;
+    throw StateError('playtime config fetch failed: ${res.status}');
+  };
+}
+
+/// 一步构造：身份服务地址 + 传输 + 本机存储 → 带缓存回退的来源。英语只需注入 [PlaytimeConfigSource]。
+PlaytimeConfigSource remotePlaytimeConfigSource({
+  required Uri identityBaseUrl,
+  required PlaytimeHttpGet get,
+  required PlaytimeStore store,
+}) => CachedPlaytimeConfigSource(
+  httpPlaytimeConfigFetcher(identityBaseUrl, get),
+  store,
+);

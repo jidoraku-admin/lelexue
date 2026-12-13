@@ -76,4 +76,63 @@ void main() {
     await s.load(u);
     expect(await s.load(UserId('u2')), isNull);
   });
+
+  group('HTTP 抓取实现', () {
+    test('请求身份服务下发路径；200 解析并缓存，204 无配置', () async {
+      final urls = <Uri>[];
+      var status = 200;
+      final s = remotePlaytimeConfigSource(
+        identityBaseUrl: Uri.parse('http://identity.internal:8081/'),
+        get: (url) async {
+          urls.add(url);
+          return (status: status, body: status == 200 ? good : '');
+        },
+        store: InMemoryPlaytimeStore(),
+      );
+      expect((await s.load(u))!.dailyLimitMinutes, 10);
+      expect(
+        urls.single.toString(),
+        'http://identity.internal:8081/api/identity/accounts/u1/playtime-config',
+      );
+      // 204 且有缓存：回退缓存；无缓存用户：null
+      status = 204;
+      expect((await s.load(u))!.dailyLimitMinutes, 10);
+      expect(await s.load(UserId('u2')), isNull);
+    });
+
+    test('非 200/204 与网络异常回退缓存或返回 null', () async {
+      var mode = 'ok';
+      final s = remotePlaytimeConfigSource(
+        identityBaseUrl: Uri.parse('http://h/svc'),
+        get: (url) async {
+          if (mode == 'net') throw Exception('offline');
+          return mode == 'ok'
+              ? (status: 200, body: good)
+              : (status: 500, body: 'err');
+        },
+        store: InMemoryPlaytimeStore(),
+      );
+      expect(await s.load(UserId('x')), isNotNull);
+      mode = '500';
+      expect((await s.load(UserId('x')))!.reminderLeadMinutes, 2);
+      mode = 'net';
+      expect((await s.load(UserId('x')))!.reminderLeadMinutes, 2);
+      expect(await s.load(UserId('y')), isNull);
+    });
+
+    test('用户 ID 与路径前缀正确编码', () async {
+      Uri? seen;
+      final f = httpPlaytimeConfigFetcher(Uri.parse('http://h/svc'), (
+        url,
+      ) async {
+        seen = url;
+        return (status: 204, body: '');
+      });
+      expect(await f(UserId('a b/c')), isNull);
+      expect(
+        seen!.path,
+        '/svc/api/identity/accounts/a%20b%2Fc/playtime-config',
+      );
+    });
+  });
 }

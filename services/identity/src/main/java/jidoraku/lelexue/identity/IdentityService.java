@@ -625,6 +625,48 @@ public final class IdentityService {
         return getMinorState(userId, java.time.Year.now().getValue());
     }
 
+    /** 防沉迷时长配置（S-46-b）。数值由运营后台配置，仓库不写默认值。 */
+    public record PlaytimeConfig(int dailyLimitMinutes, int reminderLeadMinutes) {}
+
+    /** 运营设置全局时长配置。约束与客户端 PlaytimeConfig 一致：上限>0，提前量>=0 且小于上限。 */
+    public void setPlaytimeConfig(String operatorId, AccountKind operatorKind, int dailyLimitMinutes, int reminderLeadMinutes) {
+        if (operatorKind != AccountKind.OPERATOR) {
+            throw new IdentityException(IdentityException.FORBIDDEN, "operator role required");
+        }
+        if (dailyLimitMinutes <= 0 || reminderLeadMinutes < 0 || reminderLeadMinutes >= dailyLimitMinutes) {
+            throw new IdentityException("invalid playtime config");
+        }
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "INSERT INTO identity_playtime_config (id, daily_limit_minutes, reminder_lead_minutes, updated_by) "
+                             + "VALUES (1, ?, ?, ?) ON DUPLICATE KEY UPDATE daily_limit_minutes = VALUES(daily_limit_minutes), "
+                             + "reminder_lead_minutes = VALUES(reminder_lead_minutes), updated_by = VALUES(updated_by), "
+                             + "updated_at = CURRENT_TIMESTAMP(3)")) {
+            ps.setInt(1, dailyLimitMinutes);
+            ps.setInt(2, reminderLeadMinutes);
+            ps.setString(3, operatorId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new IdentityException("set playtime config failed: " + e.getMessage());
+        }
+    }
+
+    /** 按用户下发：账号不存在抛 NOT_FOUND；非未成年人模式或尚未配置返回 null。 */
+    public PlaytimeConfig getPlaytimeConfig(String userId) {
+        MinorState state = getMinorState(userId);
+        if (!state.minor() || !state.restrictions().contains("playtime_limit")) {
+            return null;
+        }
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT daily_limit_minutes, reminder_lead_minutes FROM identity_playtime_config WHERE id = 1");
+             ResultSet rs = ps.executeQuery()) {
+            return rs.next() ? new PlaytimeConfig(rs.getInt(1), rs.getInt(2)) : null;
+        } catch (SQLException e) {
+            throw new IdentityException("get playtime config failed: " + e.getMessage());
+        }
+    }
+
     MinorState getMinorState(String userId, int currentYear) {
         try (Connection c = dataSource.getConnection();
              PreparedStatement ps = c.prepareStatement(

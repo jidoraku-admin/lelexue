@@ -84,6 +84,30 @@ public class IdentityController {
         return service.getMinorState(userId);
     }
 
+    public record PlaytimeConfigRequest(int dailyLimitMinutes, int reminderLeadMinutes) {}
+
+    /** 运营后台设置防沉迷时长配置（S-46-b）。须带运营会话令牌。 */
+    @PutMapping("/admin/playtime-config")
+    public Map<String, Integer> setPlaytimeConfig(
+            @RequestHeader(value = "X-Lelexue-Operator-Token", required = false) String token,
+            @RequestBody PlaytimeConfigRequest body) {
+        SessionService.Session operator;
+        try {
+            operator = sessions.validate(token);
+        } catch (CredentialException e) {
+            throw new IdentityException(IdentityException.FORBIDDEN, "operator role required");
+        }
+        service.setPlaytimeConfig(operator.userId(), operator.kind(), body.dailyLimitMinutes(), body.reminderLeadMinutes());
+        return Map.of("dailyLimitMinutes", body.dailyLimitMinutes(), "reminderLeadMinutes", body.reminderLeadMinutes());
+    }
+
+    /** 按用户下发时长配置（S-46-b）。非未成年人或尚未配置返回 204。 */
+    @GetMapping("/accounts/{userId}/playtime-config")
+    public ResponseEntity<IdentityService.PlaytimeConfig> playtimeConfig(@PathVariable String userId) {
+        IdentityService.PlaytimeConfig cfg = service.getPlaytimeConfig(userId);
+        return cfg == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(cfg);
+    }
+
     @GetMapping("/parents/{parentId}/seats")
     public Map<String, Integer> seats(@PathVariable String parentId) {
         return Map.of("used", service.seatsUsed(parentId));
