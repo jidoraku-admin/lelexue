@@ -1,0 +1,168 @@
+{
+ "chapter": 3,
+ "source": "apps/physics/lib/story/frost_story.dart",
+ "note": "PH-306 第三章「雾凇工坊」配音稿（PH-U3-A-002/004/006/008），供 CI 离线 TTS（决定 0068 Piper 方案）生成；每行时长不超过对应分镜秒数，音量突变 ≤ 6 dB。仅含剧情正文，无学生数据。上线前总监验收（0026）。",
+ "status": "audio-pending",
+ "lines": [
+  {
+   "id": "f1-s0",
+   "asset": "PH-U3-A-002",
+   "file": "f1-s0.wav",
+   "role": "旁白",
+   "text": "工坊的温度计失灵了。",
+   "max_seconds": 8
+  },
+  {
+   "id": "f1-s1",
+   "asset": "PH-U3-A-002",
+   "file": "f1-s1.wav",
+   "role": "旁白",
+   "text": "液体受热膨胀，受冷收缩。",
+   "max_seconds": 16
+  },
+  {
+   "id": "f1-s2",
+   "asset": "PH-U3-A-002",
+   "file": "f1-s2.wav",
+   "role": "旁白",
+   "text": "标准气压下，冰水混合物是 0 ℃，沸水是 100 ℃。",
+   "max_seconds": 18
+  },
+  {
+   "id": "f1-s3",
+   "asset": "PH-U3-A-002",
+   "file": "f1-s3.wav",
+   "role": "旁白",
+   "text": "校准之后，读数就稳了。",
+   "max_seconds": 8
+  },
+  {
+   "id": "f1-end",
+   "asset": "PH-U3-A-002",
+   "file": "f1-end.wav",
+   "role": "旁白",
+   "text": "去认识温度。",
+   "max_seconds": 4
+  },
+  {
+   "id": "f2-s0",
+   "asset": "PH-U3-A-004",
+   "file": "f2-s0.wav",
+   "role": "旁白",
+   "text": "海波和石蜡，一起进炉。",
+   "max_seconds": 8
+  },
+  {
+   "id": "f2-s1",
+   "asset": "PH-U3-A-004",
+   "file": "f2-s1.wav",
+   "role": "旁白",
+   "text": "海波熔化时，温度停在熔点。",
+   "max_seconds": 16
+  },
+  {
+   "id": "f2-s2",
+   "asset": "PH-U3-A-004",
+   "file": "f2-s2.wav",
+   "role": "旁白",
+   "text": "晶体有固定熔点，非晶体没有。",
+   "max_seconds": 18
+  },
+  {
+   "id": "f2-s3",
+   "asset": "PH-U3-A-004",
+   "file": "f2-s3.wav",
+   "role": "旁白",
+   "text": "要稳定的熔点，就选海波。",
+   "max_seconds": 10
+  },
+  {
+   "id": "f2-end",
+   "asset": "PH-U3-A-004",
+   "file": "f2-end.wav",
+   "role": "旁白",
+   "text": "去画熔化曲线。",
+   "max_seconds": 4
+  },
+  {
+   "id": "f3-s0",
+   "asset": "PH-U3-A-006",
+   "file": "f3-s0.wav",
+   "role": "旁白",
+   "text": "水加热，开始冒泡。",
+   "max_seconds": 8
+  },
+  {
+   "id": "f3-s1",
+   "asset": "PH-U3-A-006",
+   "file": "f3-s1.wav",
+   "role": "旁白",
+   "text": "水沸腾后，温度不再升高。",
+   "max_seconds": 16
+  },
+  {
+   "id": "f3-s2",
+   "asset": "PH-U3-A-006",
+   "file": "f3-s2.wav",
+   "role": "旁白",
+   "text": "撤去热源，沸腾就停了。",
+   "max_seconds": 18
+  },
+  {
+   "id": "f3-s3",
+   "asset": "PH-U3-A-006",
+   "file": "f3-s3.wav",
+   "role": "旁白",
+   "text": "沸腾要持续吸热，温度保持不变。",
+   "max_seconds": 10
+  },
+  {
+   "id": "f3-end",
+   "asset": "PH-U3-A-006",
+   "file": "f3-end.wav",
+   "role": "旁白",
+   "text": "去看沸腾曲线。",
+   "max_seconds": 4
+  },
+  {
+   "id": "f4-s0",
+   "asset": "PH-U3-A-008",
+   "file": "f4-s0.wav",
+   "role": "旁白",
+   "text": "夜里很冷，空中有水蒸气。",
+   "max_seconds": 8
+  },
+  {
+   "id": "f4-s1",
+   "asset": "PH-U3-A-008",
+   "file": "f4-s1.wav",
+   "role": "旁白",
+   "text": "气态直接变成固态，叫凝华。",
+   "max_seconds": 16
+  },
+  {
+   "id": "f4-s2",
+   "asset": "PH-U3-A-008",
+   "file": "f4-s2.wav",
+   "role": "旁白",
+   "text": "固态直接变成气态，叫升华。",
+   "max_seconds": 18
+  },
+  {
+   "id": "f4-s3",
+   "asset": "PH-U3-A-008",
+   "file": "f4-s3.wav",
+   "role": "旁白",
+   "text": "固、液、气三态，可以循环变化。",
+   "max_seconds": 12
+  },
+  {
+   "id": "f4-end",
+   "asset": "PH-U3-A-008",
+   "file": "f4-end.wav",
+   "role": "旁白",
+   "text": "去排三态循环。",
+   "max_seconds": 4
+  }
+ ]
+}
