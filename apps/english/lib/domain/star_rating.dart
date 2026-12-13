@@ -11,6 +11,7 @@
 library;
 
 import 'mastery.dart';
+import 'progress.dart';
 
 /// 题目所属的判定类别。
 enum StarCategory { recognize, apply, transfer }
@@ -94,4 +95,18 @@ List<MasteryAchievement> evaluateStars({
     }
   }
   return result;
+}
+
+/// 2★ 发布门：该知识点的应用题剔除提示题后，仍满足最少题数与正确率。
+bool appliedWithoutHint(String knowledgePointId, List<QuestionAttempt> all) {
+  final list = all
+      .where(
+        (a) =>
+            a.knowledgePointId == knowledgePointId &&
+            a.itemType == 'use' &&
+            !a.hintUsed,
+      )
+      .toList();
+  if (list.length < starMinCount) return false;
+  return list.where((a) => a.correct).length / list.length >= starPassRate;
 }

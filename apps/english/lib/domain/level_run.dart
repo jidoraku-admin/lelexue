@@ -11,6 +11,7 @@ class FirstAnswer {
     required this.question,
     required this.correct,
     this.stage = Stage.word,
+    this.hintUsed = false,
   });
 
   final Question question;
@@ -18,6 +19,9 @@ class FirstAnswer {
 
   /// 题目所在关卡的类型（如 use 为应用题），用于掌握规则的题型筛选。
   final Stage stage;
+
+  /// 该题首次作答时是否用过提示或词卡（提示题不计入 2★，WBS 10.2/10.4）。
+  final bool hintUsed;
 }
 
 class LevelRun {
@@ -77,7 +81,12 @@ class LevelRun {
     lastCorrect = ok;
     if (!_wrongOnCurrent) {
       firstAnswers.add(
-        FirstAnswer(question: q, correct: ok, stage: level.stage),
+        FirstAnswer(
+          question: q,
+          correct: ok,
+          stage: level.stage,
+          hintUsed: cardUsedOnCurrent || hintUsedOnCurrent,
+        ),
       );
       final kp = q.knowledgePointId;
       if (kp != null) {

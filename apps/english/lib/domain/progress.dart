@@ -3,6 +3,7 @@ import 'level_run.dart';
 import 'mastery.dart';
 import 'mastery_rules.dart';
 import 'spaced_review.dart';
+import 'star_rating.dart';
 import 'xp.dart';
 import 'unit.dart';
 
@@ -15,6 +16,7 @@ class QuestionAttempt {
     required this.correct,
     required this.answeredAt,
     this.itemType,
+    this.hintUsed = false,
   });
 
   final String questionId;
@@ -26,6 +28,9 @@ class QuestionAttempt {
   /// 题型（Stage 名称，如 use）。旧记录没有该字段，为 null。
   final String? itemType;
 
+  /// 首次作答时是否用过提示（旧记录为 false）。
+  final bool hintUsed;
+
   Map<String, dynamic> toJson() => {
     'questionId': questionId,
     'knowledgePointId': knowledgePointId,
@@ -33,6 +38,7 @@ class QuestionAttempt {
     'correct': correct,
     'answeredAt': answeredAt.toUtc().toIso8601String(),
     if (itemType != null) 'itemType': itemType,
+    if (hintUsed) 'hintUsed': true,
   };
 
   factory QuestionAttempt.fromJson(Map<String, dynamic> json) =>
@@ -43,6 +49,7 @@ class QuestionAttempt {
         correct: json['correct'] as bool,
         answeredAt: DateTime.parse(json['answeredAt'] as String),
         itemType: json['itemType'] as String?,
+        hintUsed: json['hintUsed'] == true,
       );
 }
 
@@ -163,6 +170,7 @@ class Progress {
           correct: a.correct,
           answeredAt: answeredAt,
           itemType: a.stage.name,
+          hintUsed: a.hintUsed,
         ),
       );
     }
@@ -184,6 +192,10 @@ class Progress {
       now: now,
     );
     for (final m in found) {
+      // 星级发布门（WBS 10.4）：用过提示的题不计入 2★，剔除后仍须达标才发布。
+      if (m.level == 2 && !appliedWithoutHint(m.knowledgePointId, attempts)) {
+        continue;
+      }
       mastered.add(m.key);
       pendingAchievements.add(m);
       if (m.level == xpMasteryLevel) xp += xpPerMastery;
