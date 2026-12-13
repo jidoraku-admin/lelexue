@@ -22,9 +22,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     SpeechPlayer.enabled = false;
     await tester.pumpWidget(
-      const MaterialApp(
-        home: UnitMapPage(assetPath: 'assets/data/unit1.json'),
-      ),
+      const MaterialApp(home: UnitMapPage(assetPath: 'assets/data/unit1.json')),
     );
     await tester.pumpAndSettle();
     final entry = find.byKey(const ValueKey<String>('concept-entry'));

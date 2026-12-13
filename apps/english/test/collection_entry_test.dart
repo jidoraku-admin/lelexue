@@ -26,6 +26,24 @@ void main() {
         });
   });
 
+  test('Boss 一次通过授予徽章，且只授予一次并随进度保存', () {
+    final p = Progress();
+    expect(p.recordBossRun('boss', 'Unit 1', passed: true), [
+      'english.boss_first_try',
+    ]);
+    expect(p.recordBossRun('boss', 'Unit 1', passed: true), isEmpty);
+    final back = Progress.fromJson(p.toJson());
+    expect(ownedBadges(back), contains('english.boss_first_try'));
+  });
+
+  test('先失败后通过授予补救逆袭，不授予一次通过', () {
+    final p = Progress();
+    expect(p.recordBossRun('boss', 'Unit 1', passed: false), isEmpty);
+    expect(p.recordBossRun('boss', 'Unit 1', passed: true), [
+      'english.remedial_comeback',
+    ]);
+  });
+
   test('知识点星级取掌握记录中的最高等级，2★ 才发技能卡', () {
     final p = Progress(mastered: ['kp.a#1', 'kp.a#2', 'kp.b#1', 'kp.c#3']);
     expect(knowledgePointStars(p), {'kp.a': 2, 'kp.b': 1, 'kp.c': 3});

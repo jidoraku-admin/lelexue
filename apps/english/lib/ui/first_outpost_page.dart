@@ -75,10 +75,7 @@ class _FirstOutpostPageState extends State<FirstOutpostPage> {
       children: [
         Text(q.stem, key: const Key('fo-stem')),
         if (reveal != null)
-          Text(
-            '提示：正确答案是「${q.options[reveal]}」',
-            key: const Key('fo-hint'),
-          ),
+          Text('提示：正确答案是「${q.options[reveal]}」', key: const Key('fo-hint')),
         for (final i in s.visibleOptions)
           Padding(
             padding: const EdgeInsets.only(top: 8),

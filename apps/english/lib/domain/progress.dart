@@ -1,3 +1,4 @@
+import 'badges.dart';
 import 'level_run.dart';
 import 'mastery.dart';
 import 'mastery_rules.dart';
@@ -57,6 +58,9 @@ class Progress {
     List<DateTime>? acceptanceAttempts,
     List<String>? acceptanceRemediation,
     List<ReviewSchedule>? reviews,
+    Map<String, int>? bossAttempts,
+    List<String>? badges,
+    List<String>? bossCleared,
     this.acceptancePassed = false,
     int? xp,
   }) : xp = xp ?? 0,
@@ -68,10 +72,41 @@ class Progress {
        attempts = attempts ?? [],
        pendingAchievements = pendingAchievements ?? [],
        mastered = mastered ?? [],
-       reviews = reviews ?? [];
+       reviews = reviews ?? [],
+       bossAttempts = bossAttempts ?? {},
+       badges = badges ?? [],
+       bossCleared = bossCleared ?? [];
 
   /// 间隔复习排程，每个知识点至多一条（features §4）。首次达到 2★ 时登记，复习关结算时更新。
   final List<ReviewSchedule> reviews;
+
+  /// Boss 关 id → 已挑战次数（含通过那次），徽章「一次通过 Boss」依据。
+  final Map<String, int> bossAttempts;
+
+  /// 已授予的 Boss 相关徽章编码（同一徽章只授予一次）。
+  final List<String> badges;
+
+  /// 已首次通过的 Boss 关 id；之后重玩不再结算徽章。
+  final List<String> bossCleared;
+
+  /// 记录一次 Boss 挑战；通过时返回新授予的徽章编码（补救关须先通过才能再挑战 Boss，故第 2 次起通过即为补救逆袭）。
+  List<String> recordBossRun(
+    String levelId,
+    String unit, {
+    required bool passed,
+  }) {
+    if (bossCleared.contains(levelId)) return const [];
+    final n = (bossAttempts[levelId] ?? 0) + 1;
+    bossAttempts[levelId] = n;
+    if (!passed) return const [];
+    bossCleared.add(levelId);
+    final earned = badgesForBossPass(
+      BossPassFacts(unit: unit, attemptsUsed: n, weaknessCleared: n > 1),
+      badges.toSet(),
+    );
+    badges.addAll(earned);
+    return earned;
+  }
 
   /// 关卡 id → 历史最高星级（0 表示未通过）。
   final Map<String, int> stars;
@@ -299,9 +334,17 @@ class Progress {
     'xp': xp,
     'pendingAchievements': [for (final m in pendingAchievements) m.toJson()],
     'reviews': [for (final r in reviews) r.toJson()],
+    'bossAttempts': bossAttempts,
+    'badges': badges,
+    'bossCleared': bossCleared,
   };
 
   factory Progress.fromJson(Map<String, dynamic> json) => Progress(
+    bossAttempts: (json['bossAttempts'] as Map?)?.map(
+      (k, v) => MapEntry(k as String, v as int),
+    ),
+    badges: (json['badges'] as List?)?.cast<String>(),
+    bossCleared: (json['bossCleared'] as List?)?.cast<String>(),
     stars: (json['stars'] as Map?)?.map(
       (k, v) => MapEntry(k as String, v as int),
     ),

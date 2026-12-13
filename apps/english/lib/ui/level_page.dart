@@ -108,6 +108,13 @@ class _LevelPageState extends State<LevelPage> {
     } else {
       progress.addMissed(run.missed.map((q) => q.id));
     }
+    if (level.isBoss) {
+      progress.recordBossRun(
+        level.id,
+        widget.store.unitCode,
+        passed: run.passed,
+      );
+    }
     if (level.isBoss && !run.passed) {
       progress.remediation
         ..clear()
