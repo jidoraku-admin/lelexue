@@ -2,14 +2,21 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/speech_player.dart';
 import '../domain/learn_content.dart';
+import '../domain/read_along.dart';
+import 'read_along_page.dart';
 import 'sentence_card_view.dart';
 import 'vocab_card_view.dart';
 
 /// 新学讲解页（WBS 7.1～7.3，EN-T-208）：词汇卡、句型讲解卡、语法小讲解。
 class LearnCardsPage extends StatefulWidget {
-  const LearnCardsPage({super.key, required this.content});
+  const LearnCardsPage({
+    super.key,
+    required this.content,
+    this.recorder = const UnavailableRecorder(),
+  });
 
   final LearnContent content;
+  final Recorder recorder;
 
   @override
   State<LearnCardsPage> createState() => _LearnCardsPageState();
@@ -35,6 +42,22 @@ class _LearnCardsPageState extends State<LearnCardsPage> {
         padding: const EdgeInsets.all(16),
         children: [
           Text('词汇卡', style: h),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              key: const Key('read-along-entry'),
+              icon: const Icon(Icons.mic),
+              label: const Text('跟读练习'),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => ReadAlongPage(
+                    words: [for (final v in c.vocab) v.en],
+                    recorder: widget.recorder,
+                  ),
+                ),
+              ),
+            ),
+          ),
           for (final v in c.vocab)
             VocabCardView(card: v, onPlayAudio: (_) => _speech.speak(v.en)),
           const SizedBox(height: 12),
