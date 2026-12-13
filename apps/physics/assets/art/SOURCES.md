@@ -43,6 +43,9 @@
 | story/ch3/f3-s1.svg | PH-U3-A-005 | 段3 F3-S1：烧杯里水加热冒出小气泡；静态，无字，无真实烹饪操作 |
 | story/ch3/f3-s2.svg | PH-U3-A-005 | 段3 F3-S2：沸腾后气泡变大，温度计液柱停在刻线；静态，无字 |
 | story/ch3/f3-s3.svg | PH-U3-A-005 | 段3 F3-S3：撤去热源，火焰消失，温度保持水平线；静态，无字 |
+| story/ch3/f4-s1.svg | PH-U3-A-007 | 段4 F4-S1：夜里枝头上方有水蒸气线条；静态，无字 |
+| story/ch3/f4-s2.svg | PH-U3-A-007 | 段4 F4-S2：冰晶附在枝头，箭头示意水蒸气上升；静态，无字 |
+| story/ch3/f4-s3.svg | PH-U3-A-007 | 段4 F4-S3：固、液、气三态循环示意；静态，无字 |
 | story/ch3/seg1-thermometer.svg | PH-U3-A-001 静态插图 | 段1温度计与冰水、热水两杯；静态，图内无字 |
 | story/ch3/seg2-melting.svg | PH-U3-A-003 静态插图 | 段2海波与石蜡两杯及温度计；静态，图内无字 |
 | story/ch3/seg3-boiling.svg | PH-U3-A-005 静态插图 | 段3烧杯沸腾冒泡与水蒸气；静态，图内无字，无真实烹饪操作 |
