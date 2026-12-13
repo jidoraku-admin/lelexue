@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/stage.dart';
@@ -7,16 +10,37 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'data/story_loader.dart';
 import 'data/unit_loader.dart';
 import 'domain/chinese_unit1_adapter.dart';
+import 'domain/mastery.dart';
 import 'domain/radical_pick_adapter.dart';
 import 'domain/sentence_fill_adapter.dart';
 import 'domain/word_chain_session.dart';
 import 'ui/falling_page.dart';
+import 'ui/growth_panel.dart';
 import 'ui/match_page.dart';
 import 'ui/radical_pick_page.dart';
 import 'ui/reading_page.dart';
 import 'ui/sentence_fill_page.dart';
 import 'ui/story_page.dart';
 import 'ui/word_chain_page.dart';
+
+/// 读取经验与星级规则（mastery-rules/chinese.json、chinese-xp.json）。
+Future<ChineseMastery> loadChineseMastery() async {
+  Future<Map<String, dynamic>> read(String n) async {
+    for (final k in [
+      'packages/lelexue_chinese/mastery-rules/$n',
+      'mastery-rules/$n',
+    ]) {
+      try {
+        return jsonDecode(await rootBundle.loadString(k))
+            as Map<String, dynamic>;
+      } catch (_) {}
+    }
+    throw StateError('mastery rule missing: $n');
+  }
+
+  return ChineseMastery.fromJson(
+      await read('chinese.json'), await read('chinese-xp.json'));
+}
 
 /// 当前开放的单元编号（0025：各学科只开发第一单元；其他单元只导入数据）。
 const currentChineseUnit = 1;
@@ -37,6 +61,9 @@ Widget buildSubjectEntry({
   AnswerReporter? onAnswer,
   Future<StoryChapter> Function(int chapter)? storyLoader,
   Future<List<WordChainRound>> Function()? wordChainLoader,
+  Future<ChineseMastery> Function()? masteryLoader,
+  int totalXp = 0,
+  Map<String, int> stars = const {},
 }) {
   return ChineseEntry(
     userId: userId,
@@ -46,6 +73,9 @@ Widget buildSubjectEntry({
     storyLoader: storyLoader ?? loadStoryChapter,
     wordChainLoader:
         wordChainLoader ?? () => loadWordChainRounds(currentChineseUnit),
+    masteryLoader: masteryLoader ?? loadChineseMastery,
+    totalXp: totalXp,
+    stars: stars,
   );
 }
 
@@ -58,6 +88,9 @@ class ChineseEntry extends StatefulWidget {
     required this.onAnswer,
     required this.storyLoader,
     required this.wordChainLoader,
+    required this.masteryLoader,
+    this.totalXp = 0,
+    this.stars = const {},
   });
 
   final UserId userId;
@@ -66,6 +99,9 @@ class ChineseEntry extends StatefulWidget {
   final AnswerReporter onAnswer;
   final Future<StoryChapter> Function(int chapter) storyLoader;
   final Future<List<WordChainRound>> Function() wordChainLoader;
+  final Future<ChineseMastery> Function() masteryLoader;
+  final int totalXp;
+  final Map<String, int> stars;
 
   @override
   State<ChineseEntry> createState() => _ChineseEntryState();
@@ -73,6 +109,7 @@ class ChineseEntry extends StatefulWidget {
 
 class _ChineseEntryState extends State<ChineseEntry> {
   late final Future<ChineseUnitData> _data = widget.loader();
+  late final Future<ChineseMastery> _mastery = widget.masteryLoader();
 
   Widget _storyButton(BuildContext context, int chapter, String lesson) {
     return ElevatedButton(
@@ -132,6 +169,22 @@ class _ChineseEntryState extends State<ChineseEntry> {
               children: [
                 Text('三年级上册 · 第 ${data.unit} 单元'),
                 const SizedBox(height: 12),
+                FutureBuilder<ChineseMastery>(
+                  future: _mastery,
+                  builder: (context, ms) {
+                    final m = ms.data;
+                    if (m == null) return const SizedBox.shrink();
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: GrowthPanel(
+                        key: const ValueKey('growth-panel'),
+                        mastery: m,
+                        totalXp: widget.totalXp,
+                        stars: widget.stars,
+                      ),
+                    );
+                  },
+                ),
                 _storyButton(context, 1, '大青树下的小学'),
                 const SizedBox(height: 12),
                 _storyButton(context, 2, '花的学校'),
