@@ -38,6 +38,7 @@ import 'main.dart' show FirstSlicePage;
 import 'p2_speed_page.dart';
 import 'p3_uniform_page.dart';
 import 'p4_frame_page.dart';
+import 'review/review_loader.dart';
 
 /// hub 调用的学科入口（hub 契约第 2 节）。
 ///
@@ -364,6 +365,17 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             ),
             child: const Text('第六章 章 Boss：宝石称重综合挑战'),
           ),
+          for (final chapter in reviewChapters) ...[
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => ReviewLoader(chapter: chapter),
+                ),
+              ),
+              child: Text('${chapter.title}：间隔复习'),
+            ),
+          ],
         ],
       ),
     );

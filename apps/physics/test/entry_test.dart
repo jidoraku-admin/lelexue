@@ -79,4 +79,18 @@ void main() {
       expect(find.byType(Scaffold), findsWidgets);
     }
   });
+
+  testWidgets('入口可进入第一章与第六章复习页（PH-IN-3）', (tester) async {
+    for (final title in ['第一章 复习', '第六章 复习']) {
+      await tester.pumpWidget(_app(onExit: () {}));
+      final btn = find.text('$title：间隔复习');
+      await tester.scrollUntilVisible(btn, 200,
+          scrollable: find.byType(Scrollable).first);
+      await tester.tap(btn);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('review-card-title')), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+  });
 }
