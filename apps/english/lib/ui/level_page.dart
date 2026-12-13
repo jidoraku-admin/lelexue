@@ -19,6 +19,7 @@ import '../domain/learn_content.dart';
 import 'error_explanation_card.dart';
 import '../data/speech_player.dart';
 import 'english_session.dart';
+import 'question_type_page.dart';
 import 'word_icon.dart';
 
 /// 关卡页：逐题作答，答错即时讲解，结束后结算并保存进度。
@@ -31,6 +32,7 @@ class LevelPage extends StatefulWidget {
     required this.store,
     this.characters = const [],
     this.knowledgePoints = const [],
+    this.unitAssetPath,
   });
 
   final Level level;
@@ -42,6 +44,9 @@ class LevelPage extends StatefulWidget {
 
   /// 单元知识点，答错时用来找对应的语法小讲解。
   final List<KnowledgePoint> knowledgePoints;
+
+  /// 单元题库路径。给出时，过关结算页提供「题型加练」入口（WBS 25.3）。
+  final String? unitAssetPath;
 
   @override
   State<LevelPage> createState() => _LevelPageState();
@@ -505,6 +510,19 @@ class _LevelPageState extends State<LevelPage> {
               child: const Text('返回地图'),
             ),
             const SizedBox(height: 8),
+            if (passed && widget.unitAssetPath != null) ...[
+              OutlinedButton(
+                key: const Key('level-question-types'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        QuestionTypePage(assetPath: widget.unitAssetPath!),
+                  ),
+                ),
+                child: const Text('题型加练'),
+              ),
+              const SizedBox(height: 8),
+            ],
             if (!passed && !(isBoss && run.missed.isNotEmpty))
               OutlinedButton(onPressed: _restart, child: const Text('立即再挑战')),
           ],
