@@ -4,6 +4,7 @@ import '../domain/choose_question.dart';
 import '../domain/judge_choose.dart';
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
 import 'choose_card.dart';
+import 'feedback_button.dart';
 
 /// 选择页面（WBS 9.5，英语-38）：把题目数据、界面组件与判题连起来。
 class ChoosePage extends StatefulWidget {
@@ -77,6 +78,7 @@ class _ChoosePageState extends State<ChoosePage> {
             _verdict == JudgeVerdict.correct ? '答对了！' : '再想想：${q.explanation}',
             key: const Key('chp-feedback'),
           ),
+          FeedbackButton(questionId: q.id),
           ElevatedButton(
             key: const Key('chp-next'),
             onPressed: _next,
