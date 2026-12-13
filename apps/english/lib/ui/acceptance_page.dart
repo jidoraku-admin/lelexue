@@ -108,6 +108,16 @@ class _AcceptancePageState extends State<AcceptancePage> {
     return '两次验收之间需要间隔 ${acceptanceMinInterval.inHours} 小时，先复习一会儿吧。';
   }
 
+  /// 今天还剩几次验收挑战（12.5），只用于开始页提示。
+  int _remainingToday() {
+    final now = widget.clock().toLocal();
+    final today = widget.progress.acceptanceAttempts
+        .where((t) => _sameDay(t.toLocal(), now))
+        .length;
+    final left = acceptanceDailyLimit - today;
+    return left < 0 ? 0 : left;
+  }
+
   static bool _sameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
 
@@ -244,6 +254,11 @@ class _AcceptancePageState extends State<AcceptancePage> {
               Text('共 ${_paper!.total} 题，每题只做一次，没有时间限制。'),
               const SizedBox(height: 8),
               const Text('达到 90% 即通过验收。'),
+              const SizedBox(height: 8),
+              Text(
+                '今天还可以挑战 ${_remainingToday()} 次（每天最多 $acceptanceDailyLimit 次）',
+                key: const ValueKey<String>('acceptance-remaining'),
+              ),
               const SizedBox(height: 24),
               FilledButton(
                 key: const ValueKey<String>('acceptance-start'),
