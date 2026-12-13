@@ -9,6 +9,7 @@ import 'match_game_page.dart';
 import 'read_along_page.dart';
 import 'recognize_game_page.dart';
 import 'shop_page.dart';
+import 'treasure_page.dart';
 
 /// 游戏大厅：同一个单元的词，用不同的玩法来练。玩家自己选。
 class GameHubPage extends StatelessWidget {
@@ -72,6 +73,12 @@ class GameHubPage extends StatelessWidget {
         desc: '选对回应，让对话顺利聊下去。',
         icon: Icons.forum,
         page: DialogueBranchPage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '寻宝配对',
+        desc: '听音频，找出对应的宝藏。',
+        icon: Icons.diamond,
+        page: TreasurePage(assetPath: assetPath),
       ),
     ];
     return Scaffold(
