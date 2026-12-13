@@ -1,0 +1,295 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/data/speech_player.dart';
+import 'package:lelexue_english/main.dart';
+import 'package:lelexue_english/ui/first_outpost_page.dart';
+import 'package:lelexue_english/ui/level_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+// 英语第一单元脚本化试玩（非真人，决定 0069；学科自评依据，0053 第 2 条）。
+// 从独立入口 LelexueEnglishApp 开始，按默认设置模拟几类学生：
+// 首次启动（开场动画 → 首个据点）→ 单元列表 → Unit 1 地图 → 按顺序挑战全部关卡 → 单元验收入口。
+// 时长为虚拟估算：每题思考 6 秒，答错后读讲解 4 秒，动画按「立即跳过」计。
+// 记录见 docs/product/english-unit1-selfassessment.md。
+
+const _think = 6;
+const _readHint = 4;
+
+class Profile {
+  const Profile(
+    this.name, {
+    required this.firstTryWrong,
+    this.tapInOrder = false,
+  });
+
+  final String name;
+
+  /// 第 n 题（全程累计，0 起）第一次是否故意答错；答错后读讲解再改对。
+  final bool Function(int n) firstTryWrong;
+
+  /// true：不看题，从第一个选项起依次点，直到答对。
+  final bool tapInOrder;
+}
+
+class Report {
+  int seconds = 0;
+  int questions = 0;
+  int firstTryCorrect = 0;
+  int? firstFeedbackAt;
+  final Map<String, String> results = {};
+  String acceptance = '';
+
+  String line(String name) =>
+      '[playtest] $name｜作答 $questions 题｜首次答对 $firstTryCorrect｜'
+      '首次反馈 ${firstFeedbackAt ?? '-'} 秒｜估算用时 ${(seconds / 60).toStringAsFixed(1)} 分钟｜'
+      '${results.entries.map((e) => '${e.key}:${e.value}').join('、')}｜验收入口：$acceptance';
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  SpeechPlayer.enabled = false;
+
+  setUpAll(() {
+    // 音频插件在测试环境没有实现，模拟掉（同 prototype_v2_test）。
+    for (final ch in [
+      'xyz.luan/audioplayers.global',
+      'xyz.luan/audioplayers.global/events',
+      'xyz.luan/audioplayers',
+    ]) {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMessageHandler(ch, (message) async => null);
+    }
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMessageHandler('flutter/assets', (message) async {
+          final key = utf8.decode(message!.buffer.asUint8List());
+          final file = File(key);
+          if (!file.existsSync()) return null;
+          return ByteData.sublistView(file.readAsBytesSync());
+        });
+  });
+
+  // 资源缓存的 Future 属于上一个用例的假时钟，不清掉会让下一个用例永远等不到加载完成。
+  setUp(rootBundle.clear);
+
+  /// 资源与本地存储为异步读取：反复让出真实时间并刷新，直到 [f] 出现。
+  Future<void> waitFor(WidgetTester tester, Finder f) async {
+    for (var i = 0; i < 60 && f.evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Future<void> openUnit1(WidgetTester tester) async {
+    await tester.pumpWidget(const LelexueEnglishApp());
+    await waitFor(tester, find.text('Unit 1 Greetings'));
+    await tester.tap(find.text('Unit 1 Greetings'));
+    await waitFor(tester, find.text('认词关 1'));
+    await tester.pumpAndSettle();
+  }
+
+  /// 在当前关卡页答一题。
+  Future<void> answer(WidgetTester tester, Profile p, Report r) async {
+    final page = tester.widget<LevelPage>(find.byType(LevelPage));
+    final counter = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data ?? '')
+        .firstWhere((s) => RegExp(r'^第 \d+ / \d+ 题$').hasMatch(s));
+    final idx = int.parse(RegExp(r'\d+').firstMatch(counter)!.group(0)!) - 1;
+    final q = page.level.questions[idx];
+    r.seconds += _think;
+    final n = r.questions++;
+    final order = p.tapInOrder
+        ? [for (var i = 0; i < q.options.length; i++) i]
+        : [if (p.firstTryWrong(n)) (q.answer + 1) % q.options.length, q.answer];
+    var first = true;
+    for (final i in order) {
+      final opt = find.byKey(ValueKey('option-$i'));
+      await tester.ensureVisible(opt);
+      await tester.tap(opt);
+      await tester.pump(const Duration(milliseconds: 300));
+      r.firstFeedbackAt ??= r.seconds;
+      final ok = find.byKey(const ValueKey('next')).evaluate().isNotEmpty;
+      if (first && ok) r.firstTryCorrect++;
+      first = false;
+      if (ok) break;
+      r.seconds += _readHint;
+    }
+    final next = find.byKey(const ValueKey('next'));
+    expect(next, findsOneWidget, reason: '${page.level.id} ${q.id} 应能答对进入下一题');
+    await tester.ensureVisible(next);
+    await tester.tap(next);
+    await tester.pump(const Duration(milliseconds: 300));
+  }
+
+  /// 打开地图上的关卡 [title]，答完全部题目，返回结算文字。未解锁时返回「未解锁」。
+  Future<String> playLevel(
+    WidgetTester tester,
+    String title,
+    Profile p,
+    Report r,
+  ) async {
+    final tile = find.text(title);
+    if (tile.evaluate().isEmpty) return '不在地图上';
+    await tester.ensureVisible(tile.first);
+    await tester.pumpAndSettle();
+    await tester.tap(tile.first);
+    await tester.pumpAndSettle();
+    await waitFor(tester, find.byType(LevelPage));
+    if (find.byType(LevelPage).evaluate().isEmpty) return '未解锁';
+    var guard = 0;
+    while (find.text('返回地图').evaluate().isEmpty && guard++ < 60) {
+      await answer(tester, p, r);
+    }
+    await tester.pumpAndSettle();
+    final passed = find.text('过关！').evaluate().isNotEmpty;
+    final rate = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data ?? '')
+        .firstWhere((s) => s.startsWith('首次作答正确率'), orElse: () => '');
+    await tester.tap(find.text('返回地图'));
+    await tester.pumpAndSettle();
+    await waitFor(tester, find.text('认词关 1'));
+    return '${passed ? '通过' : '未通过'}（${rate.replaceAll('首次作答正确率 ', '')}）';
+  }
+
+  String acceptanceLabel(WidgetTester tester) {
+    final f = find.byKey(const ValueKey<String>('acceptance-entry'));
+    if (f.evaluate().isEmpty) return '无';
+    final texts = tester
+        .widgetList<Text>(find.descendant(of: f, matching: find.byType(Text)))
+        .map((t) => t.data ?? '');
+    return texts.join();
+  }
+
+  const levels = ['认词关 1', '认词关 2', '认词关 3', '句型关', '运用关', '单元 Boss', '复习关'];
+
+  final retry = Profile('再挑战', firstTryWrong: (n) => n % 5 == 4);
+  final perfect = Profile('全对', firstTryWrong: (_) => false);
+
+  final profiles = [
+    Profile('全对', firstTryWrong: (_) => false),
+    Profile('一般（每 4 题错 1）', firstTryWrong: (n) => n % 4 == 3),
+    Profile('吃力（每 2 题错 1）', firstTryWrong: (n) => n.isOdd),
+    Profile('乱点（按顺序点到对）', firstTryWrong: (_) => false, tapInOrder: true),
+  ];
+
+  for (final p in profiles) {
+    testWidgets('模拟学生「${p.name}」走完第 1 单元地图', (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'english.firstExperience.done.v1': true,
+      });
+      await openUnit1(tester);
+      final r = Report();
+      for (final title in levels) {
+        var result = await playLevel(tester, title, p, r);
+        // 未通过时再挑战一次：看过讲解后，按「一般」学生的正确率作答（真实学生最常见的做法）。
+        if (result.startsWith('未通过') && title != '单元 Boss') {
+          result = '$result→${await playLevel(tester, title, retry, r)}';
+        }
+        // Boss 未通过：先做补救关（通过线 100%，最多 3 次，第 3 次按全对计），再挑战 Boss 一次。
+        if (result.startsWith('未通过') && title == '单元 Boss') {
+          final tries = <String>[];
+          for (var k = 0; k < 3; k++) {
+            final t = await playLevel(
+              tester,
+              '补救关',
+              k < 2 ? retry : perfect,
+              r,
+            );
+            tries.add(t);
+            if (t.startsWith('通过')) break;
+          }
+          r.results['补救关'] = tries.join('→');
+          result = '$result→${await playLevel(tester, title, retry, r)}';
+        }
+        if (result != '不在地图上') r.results[title] = result;
+      }
+      r.acceptance = acceptanceLabel(tester);
+      debugPrint(r.line(p.name));
+      expect(
+        r.results['认词关 1']!.split('→').last,
+        startsWith('通过'),
+        reason: '首关应可通过（含一次再挑战）',
+      );
+    });
+  }
+
+  testWidgets('全对学生反复挑战运用关后，单元验收入口能否解锁', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'english.firstExperience.done.v1': true,
+    });
+    await openUnit1(tester);
+    final p = Profile('全对', firstTryWrong: (_) => false);
+    final r = Report();
+    for (final title in levels) {
+      await playLevel(tester, title, p, r);
+    }
+    final trace = <String>['第 1 轮后：${acceptanceLabel(tester)}'];
+    for (var round = 2; round <= 8; round++) {
+      await playLevel(tester, '运用关', p, r);
+      trace.add('运用关第 $round 次后：${acceptanceLabel(tester)}');
+    }
+    debugPrint('[playtest] 验收入口｜${trace.join('｜')}');
+    // 记录事实，不在此断言通过与否；结论写入自评文档。
+  });
+
+  testWidgets('首次启动：开场可跳过，首个据点第 1 分钟内给出反馈并回到单元列表', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const LelexueEnglishApp());
+    final skip = find.byKey(const Key('story-skip-all'));
+    // 首次启动要先读本地标记与首个据点题库（异步），再推出开场动画。
+    await waitFor(tester, skip);
+    var seconds = 0;
+    expect(skip, findsOneWidget, reason: '首次启动应先播开场动画，且可跳过');
+    seconds += 2;
+    // 等页面转场结束、学生看清按钮再点。
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(skip);
+    await tester.pumpAndSettle();
+    // 跳过后若停在断点页或「故事看完啦！」页，学生再点一次按钮进入首个据点。
+    var extraTaps = 0;
+    for (final f in [
+      find.byKey(const Key('story-break-practice')),
+      find.widgetWithText(TextButton, '返回'),
+      find.widgetWithText(FilledButton, '返回'),
+      find.text('返回'),
+    ]) {
+      if (find.byType(FirstOutpostPage).evaluate().isNotEmpty) break;
+      if (f.evaluate().isEmpty) continue;
+      seconds += 2;
+      extraTaps++;
+      await tester.tap(f.first);
+      await tester.pumpAndSettle();
+    }
+    await waitFor(tester, find.byType(FirstOutpostPage));
+    debugPrint('[playtest] 首次启动｜跳过开场后另点 $extraTaps 次进入首个据点');
+    expect(
+      find.byType(FirstOutpostPage),
+      findsOneWidget,
+      reason: '跳过开场后进入首个据点',
+    );
+    var taps = 0;
+    for (
+      var i = 0;
+      i < 4 && find.byKey(const Key('fo-lit')).evaluate().isEmpty;
+      i++
+    ) {
+      seconds += _think;
+      taps++;
+      await tester.tap(find.byKey(Key('fo-option-$i')));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    debugPrint('[playtest] 首次启动｜点击 $taps 次点亮首个据点｜估算 $seconds 秒');
+    expect(seconds, lessThanOrEqualTo(60));
+    expect(find.text('Unit 1 Greetings'), findsOneWidget, reason: '完成后回到单元列表');
+  });
+}
