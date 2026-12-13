@@ -2,6 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 import 'ch01_boss_page.dart';
+import 'ch01_observation.dart';
+import 'ch01_observation_page.dart';
+import 'ch03_temperature_page.dart';
 import 'ch03_boiling_observation_page.dart';
 import 'ch03_boss_page.dart';
 import 'ch03_melting_series_page.dart';
@@ -198,6 +201,22 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           ),
           const SizedBox(height: 12),
           ElevatedButton(
+            key: const Key('entry-ch01-observation'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const _Ch01ObservationLoader()),
+            ),
+            child: const Text('第一章 观测：速度变化（先预测再对照）'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            key: const Key('entry-ch03-temperature'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const Ch03TemperaturePage()),
+            ),
+            child: const Text('第三章 概念：温度与温度计'),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => const Ch02PitchObservationPage(),
@@ -364,6 +383,33 @@ class _TelescopeLoader extends StatelessWidget {
       builder: (context, snapshot) {
         if (snapshot.hasData) {
           return Ch05WorkshopTelescopePage(data: snapshot.data!);
+        }
+        return Scaffold(
+          appBar: AppBar(),
+          body: Center(
+            child: snapshot.hasError
+                ? const Text('题目数据读取失败，请稍后再试。')
+                : const CircularProgressIndicator(),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// 读取第一章观测关数据后进入页面（取第一个场景）；读取中显示进度，失败时提示。
+class _Ch01ObservationLoader extends StatelessWidget {
+  const _Ch01ObservationLoader();
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<List<ObservationScenario>>(
+      future: DefaultAssetBundle.of(context)
+          .loadString('assets/data/ch01_observation.json')
+          .then(parseObservationScenarios),
+      builder: (context, snapshot) {
+        if (snapshot.hasData) {
+          return Ch01ObservationPage(scenario: snapshot.data!.first);
         }
         return Scaffold(
           appBar: AppBar(),
