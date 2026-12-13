@@ -12,14 +12,19 @@ void main() {
     expect(find.byType(SvgPicture), findsOneWidget);
     expect(find.text(shot.subtitle), findsOneWidget);
   });
-  testWidgets('无插画的镜头仍为占位', (t) async {
+  testWidgets('开场与收束镜头显示场景底图', (t) async {
     await t.pumpWidget(MaterialApp(home: Scaffold(body: StoryShotView(shot: echoStory[0].shots[0]))));
-    expect(find.byType(SvgPicture), findsNothing);
-    expect(find.text('占位 E1-S0'), findsOneWidget);
+    expect(find.byType(SvgPicture), findsOneWidget);
+    expect(find.text('占位 E1-S0'), findsNothing);
   });
-  test('12 张插画均对应分镜', () {
+  testWidgets('其他章节无插画的镜头仍为占位', (t) async {
+    await t.pumpWidget(MaterialApp(home: Scaffold(body: StoryShotView(shot: raceStory[0].shots[0]))));
+    expect(find.byType(SvgPicture), findsNothing);
+    expect(find.text('占位 A1-S0'), findsOneWidget);
+  });
+  test('20 个镜头均对应分镜', () {
     final states = echoStory.expand((s) => s.shots).map((s) => s.state).toSet();
-    expect(echoShotArt.length, 12);
+    expect(echoShotArt.length, 20);
     for (final k in echoShotArt.keys) {
       expect(states.contains(k), isTrue);
     }
