@@ -10,7 +10,9 @@ import 'domain/chinese_unit1_adapter.dart';
 import 'domain/radical_pick_adapter.dart';
 import 'domain/sentence_fill_adapter.dart';
 import 'domain/word_chain_session.dart';
+import 'domain/mastery.dart';
 import 'ui/falling_page.dart';
+import 'ui/growth_panel.dart';
 import 'ui/match_page.dart';
 import 'ui/radical_pick_page.dart';
 import 'ui/reading_page.dart';
@@ -37,6 +39,8 @@ Widget buildSubjectEntry({
   AnswerReporter? onAnswer,
   Future<StoryChapter> Function(int chapter)? storyLoader,
   Future<List<WordChainRound>> Function()? wordChainLoader,
+  Future<ChineseMastery> Function()? masteryLoader,
+  int totalXp = 0,
 }) {
   return ChineseEntry(
     userId: userId,
@@ -46,6 +50,8 @@ Widget buildSubjectEntry({
     storyLoader: storyLoader ?? loadStoryChapter,
     wordChainLoader:
         wordChainLoader ?? () => loadWordChainRounds(currentChineseUnit),
+    masteryLoader: masteryLoader ?? loadMastery,
+    totalXp: totalXp,
   );
 }
 
@@ -58,6 +64,8 @@ class ChineseEntry extends StatefulWidget {
     required this.onAnswer,
     required this.storyLoader,
     required this.wordChainLoader,
+    required this.masteryLoader,
+    this.totalXp = 0,
   });
 
   final UserId userId;
@@ -66,6 +74,10 @@ class ChineseEntry extends StatefulWidget {
   final AnswerReporter onAnswer;
   final Future<StoryChapter> Function(int chapter) storyLoader;
   final Future<List<WordChainRound>> Function() wordChainLoader;
+  final Future<ChineseMastery> Function() masteryLoader;
+
+  /// 当前累计经验；经验持久化未做前由调用方传入，默认 0。
+  final int totalXp;
 
   @override
   State<ChineseEntry> createState() => _ChineseEntryState();
@@ -73,6 +85,7 @@ class ChineseEntry extends StatefulWidget {
 
 class _ChineseEntryState extends State<ChineseEntry> {
   late final Future<ChineseUnitData> _data = widget.loader();
+  late final Future<ChineseMastery> _mastery = widget.masteryLoader();
 
   Widget _storyButton(BuildContext context, int chapter, String lesson) {
     return ElevatedButton(
@@ -131,6 +144,20 @@ class _ChineseEntryState extends State<ChineseEntry> {
               padding: const EdgeInsets.all(16),
               children: [
                 Text('三年级上册 · 第 ${data.unit} 单元'),
+                const SizedBox(height: 12),
+                FutureBuilder<ChineseMastery>(
+                  future: _mastery,
+                  builder: (context, ms) {
+                    final m = ms.data;
+                    // 规则加载失败或未就绪时不显示面板，不阻塞学习。
+                    if (m == null) return const SizedBox.shrink();
+                    return GrowthPanel(
+                      key: const ValueKey('growth-panel'),
+                      mastery: m,
+                      totalXp: widget.totalXp,
+                    );
+                  },
+                ),
                 const SizedBox(height: 12),
                 _storyButton(context, 1, '大青树下的小学'),
                 const SizedBox(height: 12),

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
 
 import '../domain/chinese_unit1_adapter.dart';
+import '../domain/mastery.dart';
 import '../domain/word_chain_session.dart';
 
 /// 单元数据的资源键，按单元编号生成（0009、0024：应用按单元加载，不写死单元）。
@@ -50,4 +51,28 @@ Future<List<WordChainRound>> loadWordChainRounds(
     }
   }
   throw lastError!;
+}
+
+/// 读取掌握度与经验规则（CH-IN-1：成长面板接入）。
+Future<ChineseMastery> loadMastery([AssetBundle? bundle]) async {
+  final b = bundle ?? rootBundle;
+  Future<Map<String, dynamic>> read(String name) async {
+    Object? lastError;
+    for (final key in [
+      'packages/lelexue_chinese/mastery-rules/$name',
+      'mastery-rules/$name',
+    ]) {
+      try {
+        return jsonDecode(await b.loadString(key)) as Map<String, dynamic>;
+      } on FlutterError catch (e) {
+        lastError = e;
+      }
+    }
+    throw lastError!;
+  }
+
+  return ChineseMastery.fromJson(
+    await read('chinese.json'),
+    await read('chinese-xp.json'),
+  );
 }
