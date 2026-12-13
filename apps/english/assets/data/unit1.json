@@ -323,6 +323,71 @@
       ],
       "answer": 2,
       "explanation": "Bye! 是告别语（再见）。"
+    },
+    {
+      "id": "u-name-1",
+      "knowledgePointId": "english.g3.v1.u01.k004",
+      "prompt": "镇口来了一位新朋友，你想知道他叫什么，应该问？",
+      "options": [
+        "What's your name?",
+        "I'm Tom.",
+        "Goodbye!",
+        "Good night!"
+      ],
+      "answer": 0,
+      "explanation": "问对方的名字用 What's your name?（你叫什么名字？）。"
+    },
+    {
+      "id": "u-name-2",
+      "knowledgePointId": "english.g3.v1.u01.k004",
+      "prompt": "小栗问你 What's your name?，她想知道什么？",
+      "options": [
+        "你几岁",
+        "现在几点",
+        "你的名字",
+        "你好吗"
+      ],
+      "answer": 2,
+      "explanation": "name 是名字，What's your name? 是问你叫什么名字。"
+    },
+    {
+      "id": "u-name-3",
+      "knowledgePointId": "english.g3.v1.u01.k004",
+      "prompt": "阿圆说完 I'm Amy.，还想知道你的名字，她应该说？",
+      "options": [
+        "Good morning!",
+        "What's your name?",
+        "Bye!",
+        "Hi, Amy."
+      ],
+      "answer": 1,
+      "explanation": "想知道对方的名字，就问 What's your name?。"
+    },
+    {
+      "id": "u-name-4",
+      "knowledgePointId": "english.g3.v1.u01.k004",
+      "prompt": "补全问句：What's your ___?（你叫什么名字？）",
+      "options": [
+        "morning",
+        "name",
+        "bye",
+        "Miss"
+      ],
+      "answer": 1,
+      "explanation": "name 是名字，问句是 What's your name?。"
+    },
+    {
+      "id": "u-name-5",
+      "knowledgePointId": "english.g3.v1.u01.k004",
+      "prompt": "你先打招呼，再问团团的名字，应该怎么说？",
+      "options": [
+        "Goodbye! What's your name?",
+        "Good night! What's your name?",
+        "Bye! What's your name?",
+        "Hello! What's your name?"
+      ],
+      "answer": 3,
+      "explanation": "见面先说 Hello!，再问 What's your name?；Goodbye 和 Bye 是告别。"
     }
   ]
 }
