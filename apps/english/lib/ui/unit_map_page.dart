@@ -82,6 +82,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
           store: store,
           characters: unit.characters,
           knowledgePoints: unit.knowledgePoints,
+          unitAssetPath: widget.assetPath,
         ),
       ),
     );
