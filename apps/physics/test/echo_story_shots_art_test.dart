@@ -13,6 +13,9 @@ void main() {
     'e3-s1-reflect.svg',
     'e3-s2-overlap.svg',
     'e3-s3-sonar.svg',
+    'e4-s1-decibel.svg',
+    'e4-s2-three-places.svg',
+    'e4-s3-quiet-valley.svg',
   ];
   for (final f in files) {
     test('$f 合规', () {
