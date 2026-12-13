@@ -74,10 +74,7 @@ class _GatePageState extends State<GatePage> {
       body: !_loaded
           ? const Center(child: CircularProgressIndicator())
           : r!.questions.isEmpty
-          ? const Center(
-              key: Key('gate-empty'),
-              child: Text('这个单元暂时没有机关门'),
-            )
+          ? const Center(key: Key('gate-empty'), child: Text('这个单元暂时没有机关门'))
           : r.finished
           ? _result(r)
           : _guard(r),

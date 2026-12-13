@@ -4,7 +4,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../data/collection_store.dart';
 import '../domain/acceptance_gate.dart';
+import '../domain/collection_content.dart';
 import '../data/acceptance_bank.dart';
 import '../data/daily_plan_store.dart';
 import '../data/daily_plan_tracker.dart';
@@ -60,7 +62,8 @@ class _UnitMapPageState extends State<UnitMapPage> {
     final unit = await const UnitRepository().load(widget.assetPath);
     store = ProgressStore(unitCode: unit.code);
     final progress = await store.load();
-    return _Loaded(unit, progress);
+    final decos = await const CollectionStore().chestDecorations();
+    return _Loaded(unit, progress, decos);
   }
 
   void _reload() {
@@ -464,6 +467,13 @@ class _UnitMapPageState extends State<UnitMapPage> {
                   ],
                 ),
               ),
+              _decorationStrip(
+                ownedDecorationIds(
+                  unit: unit,
+                  progress: progress,
+                  chestDecorations: loaded.chestDecorations,
+                ),
+              ),
               const SizedBox(height: 8),
               Row(
                 children: [
@@ -552,10 +562,30 @@ class _UnitMapPageState extends State<UnitMapPage> {
   }
 }
 
+/// 首页的装饰展示（14.4）：已拥有的装饰摆在场景下方，没有则不显示。
+Widget _decorationStrip(List<String> ids) {
+  if (ids.isEmpty) return const SizedBox.shrink();
+  return Padding(
+    key: const ValueKey<String>('home-decorations'),
+    padding: const EdgeInsets.only(top: 8),
+    child: Wrap(
+      spacing: 8,
+      children: [
+        for (final id in ids)
+          Chip(
+            avatar: const Icon(Icons.home_work, size: 18),
+            label: Text(decorationNames[id] ?? id),
+          ),
+      ],
+    ),
+  );
+}
+
 class _Loaded {
-  const _Loaded(this.unit, this.progress);
+  const _Loaded(this.unit, this.progress, this.chestDecorations);
   final Unit unit;
   final Progress progress;
+  final Set<String> chestDecorations;
 }
 
 class _LevelTile extends StatelessWidget {

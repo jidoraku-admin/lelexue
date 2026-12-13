@@ -75,8 +75,7 @@ class _OverviewCard extends StatelessWidget {
             Text('星星 ${o.starsEarned}/${o.starsTotal}'),
             Text('验收：${o.acceptanceLabel}'),
             if (o.acceptanceAttempts > 0) Text('已验收 ${o.acceptanceAttempts} 次'),
-            if (o.weakPoints.isNotEmpty)
-              Text('需要补救：${o.weakPoints.join('、')}'),
+            if (o.weakPoints.isNotEmpty) Text('需要补救：${o.weakPoints.join('、')}'),
           ],
         ),
       ),

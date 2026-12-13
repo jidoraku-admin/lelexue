@@ -24,7 +24,9 @@ void main() {
   });
 
   testWidgets('地图 → 认词关 1 完整通关', (tester) async {
-    SharedPreferences.setMockInitialValues({'english.firstExperience.done.v1': true});
+    SharedPreferences.setMockInitialValues({
+      'english.firstExperience.done.v1': true,
+    });
     final source = File('assets/data/unit1.json').readAsStringSync();
     final unit = const UnitLoader().parse(source);
     final level = unit.levels.first;
