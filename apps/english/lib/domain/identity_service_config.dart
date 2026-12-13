@@ -1,4 +1,8 @@
 import 'package:http/http.dart' as http;
+import 'package:shared/playtime/local_playtime_tracker.dart';
+import 'package:shared/playtime/playtime_config_source.dart';
+
+import 'prefs_playtime_store.dart';
 
 import 'guardian_consent.dart';
 import 'http_change_password_transport.dart';
@@ -103,6 +107,29 @@ MinorStateTransport? createMinorStateTransport({
   final u = parseIdentityBaseUrl(baseUrl);
   if (u == null) return null;
   return httpMinorStateTransport(baseUrl: u, client: client);
+}
+
+/// 创建时长配置来源（EN-T-093，S-46-b）：走身份服务
+/// `GET /api/identity/accounts/{userId}/playtime-config`，失败回退本机缓存。
+/// 地址未配置或非法时返回 null（不提醒，不假设数值）。
+PlaytimeConfigSource? createPlaytimeConfigSource({
+  String baseUrl = identityBaseUrlFromEnv,
+  http.Client? client,
+  PlaytimeStore? store,
+}) {
+  final u = parseIdentityBaseUrl(baseUrl);
+  if (u == null) return null;
+  final c = client ?? http.Client();
+  return CachedPlaytimeConfigSource(
+    identityPlaytimeConfigFetcher(
+      baseUrl: u,
+      httpGet: (uri, headers) async {
+        final r = await c.get(uri, headers: headers);
+        return (status: r.statusCode, body: r.body);
+      },
+    ),
+    store ?? PrefsPlaytimeStore(),
+  );
 }
 
 /// 创建家长侧学生账号管理服务；地址未配置或非法时返回 null。

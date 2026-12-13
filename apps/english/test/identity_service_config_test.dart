@@ -4,8 +4,42 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lelexue_english/domain/identity_service_config.dart';
+import 'package:shared/core/user_id.dart';
+import 'package:shared/playtime/local_playtime_tracker.dart';
 
 void main() {
+  test('时长配置来源：未配置地址为 null；配置后走下发接口并解析', () async {
+    expect(createPlaytimeConfigSource(baseUrl: ''), isNull);
+    Uri? seen;
+    final src = createPlaytimeConfigSource(
+      baseUrl: 'https://id.example.com',
+      store: InMemoryPlaytimeStore(),
+      client: MockClient((req) async {
+        seen = req.url;
+        return http.Response(
+          '{"dailyLimitMinutes":40,"reminderLeadMinutes":5}',
+          200,
+        );
+      }),
+    )!;
+    final c = await src.load(UserId('stu-1'));
+    expect(
+      seen.toString(),
+      'https://id.example.com/api/identity/accounts/stu-1/playtime-config',
+    );
+    expect(c!.dailyLimitMinutes, 40);
+    expect(c.reminderLeadMinutes, 5);
+  });
+
+  test('时长配置来源：404 为 null', () async {
+    final src = createPlaytimeConfigSource(
+      baseUrl: 'https://id.example.com',
+      store: InMemoryPlaytimeStore(),
+      client: MockClient((_) async => http.Response('', 404)),
+    )!;
+    expect(await src.load(UserId('stu-1')), isNull);
+  });
+
   test('地址解析：空、无主机、非 http 协议均为 null', () {
     expect(parseIdentityBaseUrl(''), isNull);
     expect(parseIdentityBaseUrl('  '), isNull);

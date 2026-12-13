@@ -38,7 +38,7 @@ Widget buildSubjectEntry({
         child: _HubEntry(
           onExit: onExit,
           userId: userId,
-          source: playtimeConfigSource,
+          source: playtimeConfigSource ?? createPlaytimeConfigSource(),
         ),
       ),
     ),
