@@ -32,6 +32,13 @@ void main() {
     }
   });
 
+  test('单段时长约 30–60 秒，4 段均在区间内（0043 第 4 条）', () {
+    expect(echoStory.length, 4);
+    for (final s in echoStory) {
+      expect(s.totalSeconds, inInclusiveRange(30, 60), reason: s.id);
+    }
+  });
+
   test('休息提示：满约 20 分钟出现，可关闭（0043 第 5 条）', () {
     final r = PhysicsRestReminder();
     expect(r.shouldShow, isFalse);
