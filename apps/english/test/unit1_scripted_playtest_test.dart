@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/data/acceptance_bank.dart';
 import 'package:lelexue_english/data/speech_player.dart';
+import 'package:lelexue_english/domain/unit_loader.dart';
 import 'package:lelexue_english/main.dart';
 import 'package:lelexue_english/ui/first_outpost_page.dart';
 import 'package:lelexue_english/ui/level_page.dart';
@@ -85,9 +87,13 @@ void main() {
     }
   }
 
-  Future<void> openUnit1(WidgetTester tester) async {
+  Future<void> openApp(WidgetTester tester) async {
     await tester.pumpWidget(const LelexueEnglishApp());
     await waitFor(tester, find.text('Unit 1 Greetings'));
+  }
+
+  Future<void> openUnit1(WidgetTester tester) async {
+    await openApp(tester);
     await tester.tap(find.text('Unit 1 Greetings'));
     await waitFor(tester, find.text('认词关 1'));
     await tester.pumpAndSettle();
@@ -220,10 +226,19 @@ void main() {
     });
   }
 
-  testWidgets('全对学生反复挑战运用关后，单元验收入口能否解锁', (tester) async {
+  testWidgets('全对学生：单元验收入口解锁 → 通过验收 → 第 2 单元可进入', (tester) async {
     SharedPreferences.setMockInitialValues({
       'english.firstExperience.done.v1': true,
     });
+    final unit = const UnitLoader().parse(
+      File('assets/data/unit1.json').readAsStringSync(),
+    );
+    final all = [
+      for (final l in unit.levels) ...l.questions,
+      ...parseAcceptanceBank(
+        File('assets/data/question_bank/unit1_choose.json').readAsStringSync(),
+      ),
+    ];
     await openUnit1(tester);
     final p = Profile('全对', firstTryWrong: (_) => false);
     final r = Report();
@@ -231,12 +246,90 @@ void main() {
       await playLevel(tester, title, p, r);
     }
     final trace = <String>['第 1 轮后：${acceptanceLabel(tester)}'];
-    for (var round = 2; round <= 8; round++) {
+    var round = 1;
+    while (acceptanceLabel(tester) != '单元验收' && round < 8) {
+      round++;
       await playLevel(tester, '运用关', p, r);
       trace.add('运用关第 $round 次后：${acceptanceLabel(tester)}');
     }
     debugPrint('[playtest] 验收入口｜${trace.join('｜')}');
-    // 记录事实，不在此断言通过与否；结论写入自评文档。
+    expect(acceptanceLabel(tester), '单元验收', reason: '全对学生应能解锁单元验收');
+
+    // 做单元验收（每题选正确答案）。
+    final entry = find.byKey(const ValueKey<String>('acceptance-entry'));
+    await tester.ensureVisible(entry);
+    await tester.tap(entry);
+    await waitFor(
+      tester,
+      find.byKey(const ValueKey<String>('acceptance-start')),
+    );
+    expect(
+      find.byKey(const ValueKey<String>('acceptance-start')),
+      findsOneWidget,
+      reason: '验收卷应能生成（题库抽题，中事 A2）',
+    );
+    await tester.tap(find.byKey(const ValueKey<String>('acceptance-start')));
+    await tester.pumpAndSettle();
+    var answered = 0;
+    final paperIds = <String>[];
+    while (find
+            .byKey(const ValueKey<String>('acceptance-next'))
+            .evaluate()
+            .isNotEmpty &&
+        answered < 40) {
+      final texts = tester
+          .widgetList<Text>(find.byType(Text))
+          .map((t) => t.data ?? '')
+          .toSet();
+      final q = all.firstWhere(
+        (q) => texts.contains(q.prompt) && q.options.every(texts.contains),
+      );
+      final opt = find.widgetWithText(OutlinedButton, q.options[q.answer]);
+      await tester.ensureVisible(opt.first);
+      await tester.tap(opt.first);
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey<String>('acceptance-next')));
+      await tester.pumpAndSettle();
+      paperIds.add(q.id);
+      answered++;
+    }
+    await waitFor(tester, find.text('通过验收！'));
+    expect(find.text('通过验收！'), findsOneWidget);
+    await tester.tap(find.text('返回地图'));
+    await tester.pumpAndSettle();
+
+    // 回到单元列表，看第 2 单元是否解锁。
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await waitFor(tester, find.textContaining('Unit 2'));
+    final lockText = find.text('上一单元验收通过后解锁');
+    for (var i = 0; i < 30 && lockText.evaluate().length > 4; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    // 6 个单元：通过第 1 单元验收后，只有第 3～6 单元仍显示锁定。
+    final sameSession = lockText.evaluate().length == 4;
+    // 重新打开应用再看一次。
+    await tester.pumpWidget(const SizedBox());
+    await openApp(tester);
+    await waitFor(tester, find.textContaining('Unit 2'));
+    for (var i = 0; i < 30 && lockText.evaluate().length != 4; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final afterRestart = lockText.evaluate().length == 4;
+    debugPrint(
+      '[playtest] 验收｜作答 $answered 题（题库 ${paperIds.where((id) => id.contains('.ch')).length} 题），通过｜第 2 单元解锁：同一会话 ${sameSession ? '是' : '否'}、重开应用后 ${afterRestart ? '是' : '否'}',
+    );
+    expect(sameSession, isTrue, reason: '通过验收回到单元列表，第 2 单元应当场解锁');
+    expect(afterRestart, isTrue, reason: '通过第 1 单元验收后第 2 单元应解锁');
+    await tester.tap(find.textContaining('Unit 2').first);
+    await waitFor(tester, find.text('认词关 1'));
+    expect(find.text('完成上一单元的单元验收（90% 通过）后解锁本单元。'), findsNothing);
   });
 
   testWidgets('首次启动：开场可跳过，首个据点第 1 分钟内给出反馈并回到单元列表', (tester) async {

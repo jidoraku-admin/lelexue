@@ -21,12 +21,16 @@ class AcceptancePage extends StatefulWidget {
     required this.unit,
     required this.progress,
     required this.store,
+    this.bank = const [],
     DateTime Function()? clock,
   }) : clock = clock ?? DateTime.now;
 
   final Unit unit;
   final Progress progress;
   final ProgressStore store;
+
+  /// 验收卷题库（question_bank/`unit<N>_choose.json`），优先从中抽学生没做过的题（中事 A2）。
+  final List<Question> bank;
 
   /// 当前时间来源，测试可注入。
   final DateTime Function() clock;
@@ -61,6 +65,8 @@ class _AcceptancePageState extends State<AcceptancePage> {
           practicedQuestionIds: {
             for (final a in widget.progress.attempts) a.questionId,
           },
+          bank: widget.bank,
+          rotation: widget.progress.acceptanceAttempts.length,
         );
       } on AcceptanceException catch (e) {
         _blocked = '暂时无法生成验收卷：${e.message}';
