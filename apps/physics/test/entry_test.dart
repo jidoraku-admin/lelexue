@@ -80,6 +80,23 @@ void main() {
     }
   });
 
+  for (final c in const [
+    ('第四章 观测：光的反射（先预测再对照）', 'Ch04ReflectionObservationPage'),
+    ('第五章 观测：凸透镜成像（先预测再对照）', 'Ch05LensImageObservationPage'),
+    ('第六章 观测：测量液体和固体的密度', 'Ch06DensityObservationPage'),
+  ]) {
+    testWidgets('入口可进入 ${c.$1}', (tester) async {
+      await tester.pumpWidget(_app(onExit: () {}));
+      await tester.pumpAndSettle();
+      final f = find.text(c.$1);
+      await tester.scrollUntilVisible(f, 300);
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+      expect(find.byWidgetPredicate((w) => w.runtimeType.toString() == c.$2),
+          findsOneWidget);
+    });
+  }
+
   testWidgets('入口可进入第一章与第六章复习页（PH-IN-3）', (tester) async {
     for (final title in ['第一章 复习', '第六章 复习']) {
       await tester.pumpWidget(_app(onExit: () {}));
