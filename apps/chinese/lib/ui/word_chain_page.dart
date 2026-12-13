@@ -14,11 +14,15 @@ class WordChainPage extends StatefulWidget {
     required this.rounds,
     required this.onAnswer,
     this.onExit,
+    this.onComplete,
   });
 
   final List<WordChainRound> rounds;
   final AnswerReporter onAnswer;
   final VoidCallback? onExit;
+
+  /// 本步全部完成（通关）时回调一次，供入口记录单元进度。
+  final VoidCallback? onComplete;
 
   @override
   State<WordChainPage> createState() => _WordChainPageState();
@@ -41,6 +45,7 @@ class _WordChainPageState extends State<WordChainPage> {
       final ok = _session.play(index);
       _feedback = ok ? '接上了！' : '再看看接龙字';
     });
+    if (_session.finished && _last) widget.onComplete?.call();
   }
 
   void _goto(int roundIndex) {
