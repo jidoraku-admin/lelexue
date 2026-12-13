@@ -84,6 +84,34 @@ public class IdentityController {
         return service.getMinorState(userId);
     }
 
+    public record PlaytimeConfigRequest(int dailyLimitMinutes, int reminderLeadMinutes) {}
+
+    /** 防沉迷时长配置下发（S-46-b）：无限制账号或后台未配置返回 204，客户端按「不提醒」处理。 */
+    @GetMapping("/accounts/{userId}/playtime-config")
+    public ResponseEntity<IdentityService.PlaytimeConfig> playtimeConfig(@PathVariable String userId) {
+        return service.getPlaytimeConfig(userId)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
+    /** 运营后台设置时长配置（须运营会话令牌）。 */
+    @PutMapping("/admin/playtime-config")
+    public Map<String, Integer> setPlaytimeConfig(
+            @RequestHeader(value = "X-Lelexue-Operator-Token", required = false) String token,
+            @RequestBody PlaytimeConfigRequest body) {
+        SessionService.Session operator;
+        try {
+            operator = sessions.validate(token);
+        } catch (CredentialException e) {
+            throw new IdentityException(IdentityException.FORBIDDEN, "operator role required");
+        }
+        if (operator.kind() != AccountKind.OPERATOR) {
+            throw new IdentityException(IdentityException.FORBIDDEN, "operator role required");
+        }
+        service.setPlaytimeConfig(operator.userId(), body.dailyLimitMinutes(), body.reminderLeadMinutes());
+        return Map.of("dailyLimitMinutes", body.dailyLimitMinutes(), "reminderLeadMinutes", body.reminderLeadMinutes());
+    }
+
     @GetMapping("/parents/{parentId}/seats")
     public Map<String, Integer> seats(@PathVariable String parentId) {
         return Map.of("used", service.seatsUsed(parentId));
