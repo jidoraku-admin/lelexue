@@ -1,0 +1,67 @@
+import '../scoring/chemistry_scoring.dart';
+import 'question.dart';
+import 'unit1_question_loader.dart';
+
+/// 单元与星级开放规则（全面自评 2026-12-13）。
+///
+/// - 单元按顺序开放（docs/product/chemistry.md「单元按教材顺序解锁」）：
+///   第一单元始终开放；第 N 单元的 1★ 题组里出现的知识点全部达到 1★，才开放第 N+1 单元。
+/// - 单元内 1★ → 2★ → 3★ 依序开放（docs/product/chemistry-unit1-acceptance.md 第 1 条）：
+///   L★ 题组里的知识点，如果本单元有它的 (L−1)★ 题，就要先达到 (L−1)★。
+///   本单元没有它的低一级题时不设门槛，避免永远打不开。
+class ChemistryUnitGate {
+  const ChemistryUnitGate(this.units, this.scoring);
+
+  /// 单元号 → 本单元题目。
+  final Map<int, UnitQuestionSet> units;
+  final ChemistryScoring scoring;
+
+  static Iterable<Question> _all(UnitQuestionSet q) =>
+      q.sets.values.expand((l) => l);
+
+  /// 第 [unit] 单元需要达到 1★ 的知识点。
+  Set<String> oneStarPoints(int unit) {
+    final q = units[unit];
+    if (q == null) return const {};
+    return {
+      for (final x in _all(q))
+        if (x.level == 1) x.knowledgePointId,
+    };
+  }
+
+  /// 第 [unit] 单元已达到 1★ 的知识点个数。
+  int oneStarDone(int unit) =>
+      oneStarPoints(unit).where((k) => scoring.isMastered(k, 1)).length;
+
+  bool unitCleared(int unit) =>
+      oneStarPoints(unit).every((k) => scoring.isMastered(k, 1));
+
+  bool unitUnlocked(int unit) {
+    for (var u = 1; u < unit; u++) {
+      if (!unitCleared(u)) return false;
+    }
+    return true;
+  }
+
+  /// 第 [unit] 单元里，[questions]（同一题组）开放前还没达到前一级的知识点。为空表示已开放。
+  List<String> blockers(int unit, List<Question> questions) {
+    final q = units[unit];
+    if (q == null || questions.isEmpty) return const [];
+    final out = <String>{};
+    for (final x in questions) {
+      final need = x.level - 1;
+      if (need < 1) continue;
+      final hasLower = _all(
+        q,
+      ).any((y) => y.knowledgePointId == x.knowledgePointId && y.level == need);
+      if (hasLower && !scoring.isMastered(x.knowledgePointId, need)) {
+        out.add(x.knowledgePointId);
+      }
+    }
+    return out.toList();
+  }
+
+  /// 题组的星级（取题目最高等级）。
+  static int levelOf(List<Question> questions) =>
+      questions.fold(1, (m, x) => x.level > m ? x.level : m);
+}

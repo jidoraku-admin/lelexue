@@ -1,4 +1,4 @@
-import 'package:flutter/services.dart' show rootBundle;
+import '../../content/chemistry_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../content/e3_question_loader.dart';
@@ -23,7 +23,7 @@ class E3Page extends StatefulWidget {
 class _E3PageState extends State<E3Page> {
   late final Future<List<Question>> _questions = widget.questions != null
       ? Future.value(widget.questions)
-      : loadE3Questions(rootBundle);
+      : loadE3Questions(chemistryBundle);
 
   @override
   Widget build(BuildContext context) {
