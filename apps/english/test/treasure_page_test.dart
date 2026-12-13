@@ -1,0 +1,72 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/data/speech_player.dart';
+import 'package:lelexue_english/ui/game_hub_page.dart';
+import 'package:lelexue_english/ui/treasure_page.dart';
+import 'package:material_ui/material_ui.dart';
+
+String _bank() => jsonEncode({
+  'questions': [
+    for (var i = 1; i <= 3; i++)
+      {
+        'id': 't$i',
+        'itemType': 'listen_choose',
+        'stem': {'text': '听音选图$i', 'audio': 'apple'},
+        'options': [
+          {'text': '对'},
+          {'text': '错'},
+        ],
+        'answer': {'kind': 'choice', 'index': 0},
+        'explanation': {'text': '解释$i'},
+      },
+  ],
+});
+
+Widget _page(String src) => MaterialApp(
+  home: TreasurePage(assetPath: 'assets/data/unit1.json', bankSource: src),
+);
+
+void main() {
+  setUp(() => SpeechPlayer.enabled = false);
+
+  testWidgets('游戏大厅可进入寻宝配对，真实题库出宝藏', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: GameHubPage(assetPath: 'assets/data/unit1.json')),
+    );
+    await tester.scrollUntilVisible(find.text('寻宝配对'), 200);
+    await tester.tap(find.text('寻宝配对'));
+    await tester.pump();
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(TreasurePage), findsOneWidget);
+    expect(find.byKey(const Key('treasure-progress')), findsOneWidget);
+  });
+
+  testWidgets('选对找到宝藏，错两次错过，找到数达标则成功', (tester) async {
+    await tester.pumpWidget(_page(_bank()));
+    await tester.pumpAndSettle();
+    Future<void> pick(int i) async {
+      await tester.tap(find.byKey(Key('lc-option-$i')));
+      await tester.pumpAndSettle();
+    }
+
+    await pick(0);
+    expect(find.text('第 2 / 3 处'), findsOneWidget);
+    await pick(1);
+    expect(find.byKey(const Key('treasure-retry')), findsOneWidget);
+    await pick(1);
+    expect(find.text('第 3 / 3 处'), findsOneWidget);
+    await pick(0);
+    expect(find.byKey(const Key('treasure-result')), findsOneWidget);
+    expect(find.textContaining('寻宝成功'), findsOneWidget);
+  });
+
+  testWidgets('没有题库时显示暂无', (tester) async {
+    await tester.pumpWidget(_page(jsonEncode({'questions': []})));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('treasure-empty')), findsOneWidget);
+  });
+}
