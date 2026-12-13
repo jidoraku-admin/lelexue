@@ -24,7 +24,7 @@ void main() {
   });
 
   testWidgets('单元未达 2★ 时，地图末尾的单元验收入口不可点击并显示还差几个知识点', (tester) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'english.firstExperience.done.v1': true});
     await tester.pumpWidget(const LelexueEnglishApp());
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.text('Unit 1 Greetings'));

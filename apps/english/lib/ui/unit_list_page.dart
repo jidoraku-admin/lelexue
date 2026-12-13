@@ -1,11 +1,14 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/analytics_recorder.dart';
+import '../data/first_launch_store.dart';
 import '../data/progress_store.dart';
 import '../data/unit_index.dart';
 import '../domain/analytics.dart';
+import '../domain/choose_question.dart';
 import '../domain/guardian_consent.dart' show ConsentOutcome;
 import '../domain/identity_service_config.dart';
 import '../domain/parent_login.dart';
@@ -13,6 +16,7 @@ import '../domain/legal_document.dart';
 import '../domain/student_accounts.dart';
 import '../domain/student_identity.dart';
 import 'english_session.dart';
+import 'first_experience_flow.dart';
 import 'guardian_consent_page.dart';
 import 'legal_page.dart';
 import 'parent_login_page.dart';
@@ -166,7 +170,17 @@ Future<void> openGuardianConsent(
 
 /// 首页：列出所有单元。单元来自索引，新增单元不需要改这里。
 class UnitListPage extends StatefulWidget {
-  const UnitListPage({super.key});
+  const UnitListPage({
+    super.key,
+    this.launchStore = const FirstLaunchStore(),
+    this.loadFirstQuestions,
+  });
+
+  /// 首次启动标记；测试可注入。
+  final FirstLaunchStore launchStore;
+
+  /// 首个据点题目来源；默认读第一单元选择题库。测试可注入。
+  final Future<List<ChooseQuestion>> Function()? loadFirstQuestions;
 
   @override
   State<UnitListPage> createState() => _UnitListPageState();
@@ -184,6 +198,40 @@ class _UnitListPageState extends State<UnitListPage> {
     super.initState();
     // 埋点：每次进入应用记录一次登录。
     unawaited(AnalyticsRecorder.instance.track(AnalyticsEventType.login));
+    unawaited(_maybeFirstExperience());
+  }
+
+  /// 首次启动：开场动画 → 首个据点（WBS 4.1→4.3）。完成后写标记，之后不再出现。
+  /// 任何一步失败都直接留在单元列表，不阻塞学习。
+  Future<void> _maybeFirstExperience() async {
+    try {
+      if (await widget.launchStore.isDone()) return;
+      final questions = await (widget.loadFirstQuestions ?? _loadFirstBank)();
+      if (!mounted || questions.isEmpty) return;
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (routeContext) => FirstExperienceFlow(
+            questions: questions,
+            onDone: () {
+              unawaited(widget.launchStore.markDone());
+              Navigator.of(routeContext).pop();
+            },
+          ),
+        ),
+      );
+    } catch (_) {
+      // 题库或存储异常：跳过首次体验。
+    }
+  }
+
+  Future<List<ChooseQuestion>> _loadFirstBank() async {
+    final units = await _units;
+    if (units.isEmpty) return const [];
+    final code = units.first.assetPath.split('/').last.replaceAll('.json', '');
+    final src = await rootBundle.loadString(
+      'assets/data/question_bank/${code}_choose.json',
+    );
+    return parseChooseBank(src);
   }
 
   /// 第一个单元不锁定；之后每个单元的首关，需要上一单元通过验收（#25 2026-12-01 中事决定 A）。
