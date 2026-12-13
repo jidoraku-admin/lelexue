@@ -21,7 +21,9 @@ import 'daily_session_page.dart';
 import '../domain/session_entry.dart';
 import 'collection_page.dart';
 import 'level_page.dart';
+import 'concept_list_page.dart';
 import 'game_hub_page.dart';
+import 'question_type_page.dart';
 import 'story_intro_page.dart';
 
 /// 单元地图：按路径展示关卡，已通过、可挑战、未解锁三种状态。
@@ -387,6 +389,36 @@ class _UnitMapPageState extends State<UnitMapPage> {
                         MaterialPageRoute(
                           builder: (_) =>
                               GameHubPage(assetPath: widget.assetPath),
+                        ),
+                      ),
+                    ),
+                  ),
+                  // 知识点动画讲解目前只有 Unit 1（EN-T-209）。
+                  if (widget.assetPath.endsWith('unit1.json')) ...[
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: FilledButton.tonalIcon(
+                        key: const ValueKey<String>('concept-entry'),
+                        icon: const Icon(Icons.school),
+                        label: const Text('新学讲解'),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const ConceptListPage(),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: FilledButton.tonalIcon(
+                      key: const Key('open-question-types'),
+                      icon: const Icon(Icons.extension),
+                      label: const Text('题型挑战'),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              QuestionTypePage(assetPath: widget.assetPath),
                         ),
                       ),
                     ),
