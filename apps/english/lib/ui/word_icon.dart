@@ -93,6 +93,13 @@ const Map<String, IconData> _byWord = {
   'make': Icons.build,
   'share': Icons.share,
   'tomorrow': Icons.event,
+  'like': Icons.favorite_border,
+  'play with': Icons.sports_esports,
+  'say': Icons.record_voice_over,
+  'use': Icons.touch_app,
+  'want': Icons.volunteer_activism,
+  'have': Icons.pan_tool,
+  'need': Icons.help_outline,
   'tomatoes with eggs': Icons.dinner_dining,
 };
 

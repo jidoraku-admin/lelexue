@@ -31,6 +31,9 @@ void main() {
     expect(hasDedicatedIcon('cat'), isTrue);
     expect(hasDedicatedIcon('CAT'), isTrue);
     expect(hasDedicatedIcon('Happy birthday!'), isTrue);
+    for (final w in ['like', 'play with', 'say', 'use', 'want', 'have', 'need']) {
+      expect(hasDedicatedIcon(w), isTrue, reason: w);
+    }
     expect(hasDedicatedIcon('zzz-unknown'), isFalse);
     expect(wordIcon('cat'), Icons.pets);
   });
