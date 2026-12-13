@@ -5,6 +5,9 @@ import 'package:lelexue_chemistry/content/unit1_question_loader.dart';
 import 'package:lelexue_chemistry/content/unit_manifest.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_store.dart';
+
+import 'support/unlocked_storage.dart';
 
 // C2-08：第 2 单元只靠数据即可运行（0025 第 2 条）：清单 + 题目数据 → 入口可见、可进入答题。
 Future<void> _waitLoaded(WidgetTester tester) async {
@@ -18,7 +21,13 @@ Future<void> _waitLoaded(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+final Map<String, ProgressStorage> _storage = {};
+
 void main() {
+  setUp(() async {
+    _storage['u2-import'] = await unlockedStorage(UserId('u2-import'));
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('清单含第 1、2 单元，第 2 单元题组题数充足且 3★ 不进复习池', () async {
@@ -39,6 +48,7 @@ void main() {
       MaterialApp(
         home: buildSubjectEntry(
           userId: UserId('u2-import'),
+          storage: _storage['u2-import'],
           subject: SubjectCode.chemistry,
           onExit: () {},
         ),
@@ -46,9 +56,12 @@ void main() {
     );
     await _waitLoaded(tester);
     for (final name in ['氧气的收集', '过氧化氢制氧', '氧气的检验', '木炭、铁丝在氧气中燃烧']) {
+      await findInEntry(tester, find.text('U2 应用 $name（2★）'));
       expect(find.text('U2 应用 $name（2★）'), findsOneWidget, reason: name);
+      await findInEntry(tester, find.text('U2 迁移 $name（3★）'));
       expect(find.text('U2 迁移 $name（3★）'), findsOneWidget, reason: name);
     }
+    await findInEntry(tester, find.text('U2 迁移 氧气的收集（3★）'));
     await tester.tap(find.text('U2 迁移 氧气的收集（3★）'));
     await tester.pumpAndSettle();
     expect(find.text('U2 迁移 氧气的收集'), findsOneWidget);

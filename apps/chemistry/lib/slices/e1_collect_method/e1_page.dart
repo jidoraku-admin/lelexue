@@ -1,4 +1,4 @@
-import 'package:flutter/services.dart' show rootBundle;
+import '../../content/chemistry_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../content/e1_question_loader.dart';
@@ -22,7 +22,7 @@ class E1Page extends StatefulWidget {
 class _E1PageState extends State<E1Page> {
   late final Future<List<Question>> _questions = widget.questions != null
       ? Future.value(widget.questions)
-      : loadE1Questions(rootBundle);
+      : loadE1Questions(chemistryBundle);
 
   @override
   Widget build(BuildContext context) {

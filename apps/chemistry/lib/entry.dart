@@ -1,4 +1,5 @@
-import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+import 'content/chemistry_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -9,8 +10,13 @@ import 'content/chemistry_guide.dart';
 import 'content/experiment_models.dart';
 import 'content/sort_loader.dart';
 import 'content/unit2_experiment_loader.dart';
+import 'content/unit3_experiment_loader.dart';
+import 'content/unit4_experiment_loader.dart';
+import 'content/unit6_experiment_loader.dart';
+import 'content/unit7_experiment_loader.dart';
 import 'content/question.dart';
 import 'content/unit1_question_loader.dart';
+import 'content/unit_gate.dart';
 import 'content/unit_manifest.dart';
 import 'content/chemistry_unit1_drop_content.dart';
 import 'content/chemistry_unit1_drop_level2_content.dart';
@@ -90,21 +96,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   late final Future<bool> _progressLoaded = _repo.load(_scoring);
 
   // 单元清单与各单元题目从数据文件加载（0024，C2-00）。
-  late final Future<_UnitsData> _units = _loadUnits(rootBundle);
-  // 第二单元题目（C2-05 起 2★ 来自数据文件，0024）。
-  late final Future<UnitQuestionSet> _unit2 = loadUnitQuestions(rootBundle, 2);
-
-  late final Future<_PlayEntries> _play = _loadPlay(rootBundle);
-
-  Widget _playButton(String label, Widget Function() page) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: ElevatedButton(
-      onPressed: () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute(builder: (_) => page())),
-      child: Text(label),
-    ),
-  );
+  late final Future<_UnitsData> _units = _loadUnits(chemistryBundle);
+  late final Future<Map<int, _PlayEntries>> _play = _loadPlay(chemistryBundle);
 
   @override
   Widget build(BuildContext context) {
@@ -128,6 +121,31 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     );
   }
 
+  /// 打开页面，返回后刷新（作答可能开放了新的单元或星级）。
+  Future<void> _open(Widget Function() page) async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page()));
+    if (mounted) setState(() {});
+  }
+
+  Widget _button(String label, Widget Function() page, {Key? key}) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: ElevatedButton(
+      key: key,
+      onPressed: () => _open(page),
+      child: Text(label),
+    ),
+  );
+
+  /// 未开放的星级题组：按钮不可点，并说明先做什么。
+  Widget _lockedButton(String label, int needLevel, {Key? key}) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: ElevatedButton(
+      key: key,
+      onPressed: null,
+      child: Text('$label（先让本组知识点达到 $needLevel★）'),
+    ),
+  );
+
   Widget _buildBody(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -150,108 +168,41 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           },
           child: const Text('学习进度'),
         ),
-        const SizedBox(height: 12),
-        ElevatedButton(
-          onPressed: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => E1Page(scoring: _scoring))),
-          child: const Text('E1 氧气的收集'),
-        ),
-        const SizedBox(height: 12),
-        ElevatedButton(
-          onPressed: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => E2Page(scoring: _scoring))),
-          child: const Text('E2 过氧化氢制氧'),
-        ),
-        const SizedBox(height: 12),
-        ElevatedButton(
-          onPressed: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => E3Page(scoring: _scoring))),
-          child: const Text('E3 氧气的检验'),
-        ),
-        const SizedBox(height: 12),
-        ElevatedButton(
-          onPressed: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => E4Page(scoring: _scoring))),
-          child: const Text('E4 木炭、铁丝在氧气中燃烧'),
-        ),
-        const SizedBox(height: 24),
-        _Unit1Section(future: _units, scoring: _scoring),
-        const SizedBox(height: 12),
-        ElevatedButton(
-          onPressed: () async {
-            final questions = await loadU1DropLevel2(rootBundle);
-            if (!context.mounted) return;
-            await Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => U1DropSelectPage(
-                  scoring: _scoring,
-                  questions: questions,
-                  title: 'U1 下落选择 应用 物理变化与化学变化',
-                ),
-              ),
-            );
-          },
-          child: const Text('U1 下落选择 应用 物理变化与化学变化（2★）'),
-        ),
-        const SizedBox(height: 12),
-        ElevatedButton(
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => U1MatchLoader(scoring: _scoring)),
-          ),
-          child: const Text('U1 仪器配对 仪器与用途'),
-        ),
-        const SizedBox(height: 24),
-        // 实验与玩法页入口（C-IN-1）：现象预测、拖拽搭建、步骤排序，题目来自第 2 单元数据文件。
-        FutureBuilder<_PlayEntries>(
-          future: _play,
+        const SizedBox(height: 16),
+        // 按单元分组，按教材顺序开放（全面自评 2026-12-13，见 content/unit_gate.dart）。
+        FutureBuilder<_UnitsData>(
+          future: _units,
           builder: (context, snap) {
             final data = snap.data;
-            if (data == null) return const SizedBox.shrink();
+            if (data == null) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Center(
+                  child: snap.hasError
+                      ? const Text('第一单元题目加载失败，请稍后重试')
+                      : const CircularProgressIndicator(),
+                ),
+              );
+            }
+            final gate = ChemistryUnitGate(data.questions, _scoring);
+            final opened = data.manifest
+                .where((u) => gate.unitUnlocked(u.unit))
+                .length;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (final e in data.predictions)
-                  _playButton(
-                    '现象预测 ${e.id}',
-                    () => PredictionPage(experiment: e),
-                  ),
-                for (final q in data.builds)
-                  _playButton(
-                    '拖拽搭建 ${q.title}',
-                    () => BuildPage(scoring: _scoring, question: q),
-                  ),
-                for (final q in data.sorts)
-                  _playButton(
-                    '步骤排序 ${q.title}',
-                    () => SortPage(scoring: _scoring, question: q),
-                  ),
+                Text(
+                  '已开放 $opened / ${data.manifest.length} 个单元；'
+                  '本单元知识点全部达到 1★ 后开放下一单元',
+                  key: const Key('chem-progress'),
+                ),
+                const SizedBox(height: 12),
+                for (final unit in data.manifest)
+                  ..._unitSection(context, unit, data, gate),
               ],
             );
           },
         ),
-        const SizedBox(height: 24),
-        // 单元动画入口（C-IN-3）：第 2–7 单元各一段动画，可跳过。
-        for (final spec in _unitAnimationSpecs) ...[
-          ElevatedButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => Scaffold(
-                  appBar: AppBar(title: Text(spec.title)),
-                  body: UnitAnimation(
-                    spec: spec,
-                    onFinished: () => Navigator.of(context).maybePop(),
-                  ),
-                ),
-              ),
-            ),
-            child: Text('动画 ${spec.title}'),
-          ),
-          const SizedBox(height: 12),
-        ],
         const SizedBox(height: 24),
         // 3★ 间隔复习：只有到期且间隔已配置时才出现（config.dart 未配置时为空）。
         // 题池取自第一单元数据文件（0024），与旧的 Dart 常量题池等价。
@@ -269,69 +220,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                   pool: pool,
                   now: DateTime.now().toUtc(),
                 ))
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: ElevatedButton(
-                      onPressed: () => Navigator.of(context)
-                          .push(
-                            MaterialPageRoute(
-                              builder: (_) => ReviewPage(
-                                question: question,
-                                scoring: _scoring,
-                              ),
-                            ),
-                          )
-                          .then((_) => setState(() {})),
-                      child: const Text('复查（3★）'),
-                    ),
-                  ),
-              ],
-            );
-          },
-        ),
-        const SizedBox(height: 24),
-        FutureBuilder<UnitQuestionSet>(
-          future: _unit2,
-          builder: (context, snap) {
-            final data = snap.data;
-            if (data == null) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                child: Center(
-                  child: snap.hasError
-                      ? const Text('第二单元题目加载失败，请稍后重试')
-                      : const CircularProgressIndicator(),
-                ),
-              );
-            }
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final item in _unit2Level2Entries)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: ElevatedButton(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => QuizPage(
-                            title: item.title,
-                            questions: data
-                                .of(unit2SetL2)
-                                .where(
-                                  (q) =>
-                                      q.knowledgePointId ==
-                                      item.knowledgePointId,
-                                )
-                                .toList(),
-                            scoring: _scoring,
-                            safetyNotice: item.safetyNotice,
-                            guideOpening: unit2OpeningLine,
-                            guideCleared: unit2ClearedLine,
-                          ),
-                        ),
-                      ),
-                      child: Text(item.title),
-                    ),
+                  _button(
+                    '复查（3★）',
+                    () => ReviewPage(question: question, scoring: _scoring),
                   ),
               ],
             );
@@ -340,7 +231,211 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       ],
     );
   }
+
+  List<Widget> _unitSection(
+    BuildContext context,
+    UnitManifestEntry unit,
+    _UnitsData data,
+    ChemistryUnitGate gate,
+  ) {
+    final n = unit.unit;
+    final unlocked = gate.unitUnlocked(n);
+    final points = gate.oneStarPoints(n);
+    final header = Padding(
+      padding: const EdgeInsets.only(top: 12, bottom: 8),
+      child: Row(
+        children: [
+          Icon(
+            unlocked ? Icons.lock_open : Icons.lock,
+            key: Key('chem-unit-$n-${unlocked ? 'open' : 'locked'}'),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              unit.title.startsWith('第')
+                  ? unit.title
+                  : '第 $n 单元 · ${unit.title}',
+              key: Key('chem-unit-$n'),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          if (unlocked && points.isNotEmpty)
+            Text('1★ ${gate.oneStarDone(n)} / ${points.length}'),
+        ],
+      ),
+    );
+    if (!unlocked) {
+      return [
+        header,
+        Text('（第 ${n - 1} 单元知识点全部达到 1★ 后开放）', key: Key('chem-unit-$n-hint')),
+        const Divider(),
+      ];
+    }
+    final questions = data.questions[n]!;
+    final children = <Widget>[header];
+
+    // 单元动画（C-IN-3）：第 2–7 单元各一段，可跳过，放在本单元开头。
+    if (n >= 2 && n - 2 < _unitAnimationSpecs.length) {
+      final spec = _unitAnimationSpecs[n - 2];
+      children.add(
+        _button(
+          '动画 ${spec.title}',
+          () => Builder(
+            builder: (ctx) => Scaffold(
+              appBar: AppBar(title: Text(spec.title)),
+              body: UnitAnimation(
+                spec: spec,
+                onFinished: () => Navigator.of(ctx).maybePop(),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    if (n == 1) {
+      children.add(
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: ElevatedButton(
+            onPressed: () async {
+              final q = await loadU1Drop(chemistryBundle);
+              if (!mounted) return;
+              await _open(
+                () => U1DropSelectPage(scoring: _scoring, questions: q),
+              );
+            },
+            child: const Text('U1 下落选择 物理变化与化学变化'),
+          ),
+        ),
+      );
+      children.add(
+        _button('U1 仪器配对 仪器与用途', () => U1MatchLoader(scoring: _scoring)),
+      );
+    }
+    if (n == 2) {
+      children.addAll([
+        _button('E1 氧气的收集', () => E1Page(scoring: _scoring)),
+        _button('E2 过氧化氢制氧', () => E2Page(scoring: _scoring)),
+        _button('E3 氧气的检验', () => E3Page(scoring: _scoring)),
+        _button('E4 木炭、铁丝在氧气中燃烧', () => E4Page(scoring: _scoring)),
+      ]);
+    }
+
+    // 清单驱动的选择题题组（0024），按星级 1★ → 2★ → 3★ 排列并依序开放。
+    final entries = [...unit.questionSets]
+      ..sort(
+        (a, b) =>
+            ChemistryUnitGate.levelOf(questions.of(a.set))
+                .compareTo(ChemistryUnitGate.levelOf(questions.of(b.set))),
+      );
+    for (final level in [1, 2, 3]) {
+      for (final entry in entries) {
+        final qs = questions.of(entry.set);
+        if (ChemistryUnitGate.levelOf(qs) != level) continue;
+        if (gate.blockers(n, qs).isNotEmpty) {
+          children.add(_lockedButton(entry.label, level - 1));
+          continue;
+        }
+        children.add(
+          _button(
+            entry.label,
+            () => QuizPage(
+              title: entry.quizTitle,
+              questions: qs,
+              scoring: _scoring,
+              safetyNotice: entry.safetyNotice,
+            ),
+          ),
+        );
+      }
+      if (level == 2 && n == 1) {
+        const label = 'U1 下落选择 应用 物理变化与化学变化（2★）';
+        if (_scoring.isMastered(_u1DropPoint, 1)) {
+          children.add(
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: ElevatedButton(
+                onPressed: () async {
+                  final q = await loadU1DropLevel2(chemistryBundle);
+                  if (!mounted) return;
+                  await _open(
+                    () => U1DropSelectPage(
+                      scoring: _scoring,
+                      questions: q,
+                      title: 'U1 下落选择 应用 物理变化与化学变化',
+                    ),
+                  );
+                },
+                child: const Text(label),
+              ),
+            ),
+          );
+        } else {
+          children.add(_lockedButton(label, 1));
+        }
+      }
+      if (level == 2 && n == 2) {
+        for (final item in _unit2Level2Entries) {
+          final qs = questions
+              .of(unit2SetL2)
+              .where((q) => q.knowledgePointId == item.knowledgePointId)
+              .toList();
+          if (gate.blockers(n, qs).isNotEmpty) {
+            children.add(_lockedButton(item.title, 1));
+            continue;
+          }
+          children.add(
+            _button(
+              item.title,
+              () => QuizPage(
+                title: item.title,
+                questions: qs,
+                scoring: _scoring,
+                safetyNotice: item.safetyNotice,
+                guideOpening: unit2OpeningLine,
+                guideCleared: unit2ClearedLine,
+              ),
+            ),
+          );
+        }
+      }
+    }
+
+    // 实验与玩法页（C-IN-1）：现象预测、拖拽搭建、步骤排序，题目来自各单元数据文件。
+    children.add(
+      FutureBuilder<Map<int, _PlayEntries>>(
+        future: _play,
+        builder: (context, snap) {
+          final d = snap.data?[n];
+          if (d == null) return const SizedBox.shrink();
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final e in d.predictions)
+                _button('现象预测 ${e.id}', () => PredictionPage(experiment: e)),
+              for (final q in d.builds)
+                _button(
+                  '拖拽搭建 ${q.title}',
+                  () => BuildPage(scoring: _scoring, question: q),
+                ),
+              for (final q in d.sorts)
+                _button(
+                  '步骤排序 ${q.title}',
+                  () => SortPage(scoring: _scoring, question: q),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+    children.add(const Divider());
+    return children;
+  }
 }
+
+/// 第一单元下落选择的知识点（unit1_drop.json、unit1_drop_level2.json）。
+const String _u1DropPoint = 'chemistry.g9.v1.u01.k001';
 
 /// 实验与玩法页的题目集合（C-IN-1）。
 class _PlayEntries {
@@ -350,13 +445,41 @@ class _PlayEntries {
   final List<SortQuestion> sorts;
 }
 
-Future<_PlayEntries> _loadPlay(AssetBundle bundle) async {
-  final exp = await loadUnit2Experiments(bundle);
-  return _PlayEntries(
-    exp.predictions,
-    await loadUnit2Builds(bundle),
-    await loadUnit2Sorts(bundle),
+/// 各单元的实验与玩法页（C-IN-1 第 2 单元；全面自评 2026-12-13 补第 3、4、6、7 单元已有数据）。
+/// 某个单元读不到时只跳过该单元，不影响其他单元。
+Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
+  Future<T> safe<T>(Future<T> Function() f, T empty) async {
+    try {
+      return await f();
+    } catch (_) {
+      return empty;
+    }
+  }
+
+  const noBuilds = <BuildQuestion>[];
+  const noSorts = <SortQuestion>[];
+  Future<List<PredictionExperiment>> preds(
+    Future<ExperimentSet> Function(AssetBundle) load,
+  ) => safe(
+    () async => (await load(bundle)).predictions,
+    const <PredictionExperiment>[],
   );
+
+  return {
+    2: _PlayEntries(
+      await preds(loadUnit2Experiments),
+      await safe(() => loadUnit2Builds(bundle), noBuilds),
+      await safe(() => loadUnit2Sorts(bundle), noSorts),
+    ),
+    3: _PlayEntries(await preds(loadUnit3Experiments), noBuilds, noSorts),
+    4: _PlayEntries(
+      await preds(loadUnit4Experiments),
+      await safe(() => loadUnit4Builds(bundle), noBuilds),
+      noSorts,
+    ),
+    6: _PlayEntries(await preds(loadUnit6Experiments), noBuilds, noSorts),
+    7: _PlayEntries(await preds(loadUnit7Experiments), noBuilds, noSorts),
+  };
 }
 
 /// 第一单元可用于 3★ 复习的题库（复习题只从第一单元题库取，0035 第 7 条）。
@@ -430,69 +553,4 @@ Future<_UnitsData> _loadUnits(AssetBundle bundle) async {
       unit.unit: await loadUnitQuestions(bundle, unit.unit),
   };
   return _UnitsData(manifest, questions);
-}
-
-/// 清单驱动的选择题题组按钮区。题目异步加载：加载中显示等待，失败时显示提示，不影响其他入口。
-class _Unit1Section extends StatelessWidget {
-  const _Unit1Section({required this.future, required this.scoring});
-
-  final Future<_UnitsData> future;
-  final ChemistryScoring scoring;
-
-  @override
-  Widget build(BuildContext context) {
-    return FutureBuilder<_UnitsData>(
-      future: future,
-      builder: (context, snap) {
-        final data = snap.data;
-        if (data == null) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            child: Center(
-              child: snap.hasError
-                  ? const Text('第一单元题目加载失败，请稍后重试')
-                  : const CircularProgressIndicator(),
-            ),
-          );
-        }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final unit in data.manifest)
-              for (final entry in unit.questionSets) ...[
-                ElevatedButton(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => QuizPage(
-                        title: entry.quizTitle,
-                        questions: data.questions[unit.unit]!.of(entry.set),
-                        scoring: scoring,
-                        safetyNotice: entry.safetyNotice,
-                      ),
-                    ),
-                  ),
-                  child: Text(entry.label),
-                ),
-                const SizedBox(height: 12),
-              ],
-            ElevatedButton(
-              onPressed: () async {
-                final questions = await loadU1Drop(rootBundle);
-                if (!context.mounted) return;
-                await Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => U1DropSelectPage(
-                      scoring: scoring,
-                      questions: questions,
-                    ),
-                  ),
-                );
-              },
-              child: const Text('U1 下落选择 物理变化与化学变化'),
-            ),
-          ],
-        );
-      },
-    );
-  }
 }
