@@ -6,6 +6,7 @@ import 'package:shared/core/user_id.dart';
 import 'package:shared/playtime/playtime_config_source.dart';
 
 import 'data/analytics_startup.dart';
+import 'data/english_assets.dart';
 import 'data/mastery_sender.dart';
 import 'domain/identity_service_config.dart';
 import 'domain/screen_time_limit.dart';
@@ -28,7 +29,8 @@ Widget buildSubjectEntry({
   Stage? stage,
   PlaytimeConfigSource? playtimeConfigSource,
 }) {
-  return EnglishSession(
+  // hub 以包依赖引用英语时，资源在 packages/lelexue_english/ 下（见 data/english_assets.dart）。
+  return withEnglishAssets(EnglishSession(
     identity: HubStudentIdentity(userId.value),
     masterySender: createMasterySender(),
     // 经 hub 进入时学生 id 已知：启动与回前台时上报本地埋点队列（EN-T-101，#949）。
@@ -45,7 +47,7 @@ Widget buildSubjectEntry({
         ),
       ),
     ),
-  );
+  ));
 }
 
 class _HubEntry extends StatelessWidget {

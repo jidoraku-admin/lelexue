@@ -1,4 +1,4 @@
-import 'package:flutter/services.dart' show rootBundle;
+import 'english_assets.dart';
 
 import '../domain/unit.dart';
 import '../domain/unit_loader.dart';
@@ -9,7 +9,7 @@ class UnitRepository {
   const UnitRepository();
 
   Future<Unit> load(String assetPath) async {
-    final source = await rootBundle.loadString(assetPath);
+    final source = await englishBundle.loadString(assetPath);
     return const UnitLoader().parse(source);
   }
 }

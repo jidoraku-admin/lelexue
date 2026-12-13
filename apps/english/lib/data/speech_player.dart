@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'english_assets.dart';
 
 /// 播放英语语音。语音由 Piper TTS 预先生成，索引见 assets/audio/audio_index.json。
 class SpeechPlayer {
@@ -16,7 +16,7 @@ class SpeechPlayer {
 
   Future<Map<String, String>> _load() async {
     if (_index != null) return _index!;
-    final raw = await rootBundle.loadString('assets/audio/audio_index.json');
+    final raw = await englishBundle.loadString('assets/audio/audio_index.json');
     _index = (jsonDecode(raw) as Map<String, dynamic>).cast<String, String>();
     return _index!;
   }
@@ -30,7 +30,7 @@ class SpeechPlayer {
     try {
       _player ??= AudioPlayer();
       await _player!.stop();
-      await _player!.play(AssetSource('audio/$file'));
+      await playEnglishAsset(_player!, 'audio/$file');
     } catch (_) {
       // 音频失败不影响答题流程。
     }

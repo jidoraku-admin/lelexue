@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart' show rootBundle;
+import 'english_assets.dart';
 
 import '../domain/unit.dart';
 
@@ -21,7 +21,7 @@ class AcceptanceBankRepository {
   /// 读取题库；文件缺失或格式不对时返回空列表，验收退回用关卡题，不报错。
   Future<List<Question>> load(String unitAssetPath) async {
     try {
-      final source = await rootBundle.loadString(bankPathFor(unitAssetPath));
+      final source = await englishBundle.loadString(bankPathFor(unitAssetPath));
       return parseAcceptanceBank(source);
     } catch (_) {
       return const [];
