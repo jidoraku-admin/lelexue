@@ -28,6 +28,7 @@ class DailySessionPage extends StatefulWidget {
     this.reviewCard,
     this.pointNames = const {},
     this.loadComplete,
+    this.onPhaseDone,
     this.restTick = const Duration(minutes: 1),
     this.restTickCredit,
   });
@@ -50,6 +51,9 @@ class DailySessionPage extends StatefulWidget {
 
   /// 读取完成页内容（今日已完成与明日预告，EN-T-024）；为空或读取失败时只显示默认完成语。
   final Future<DailyCompleteSummary?> Function()? loadComplete;
+
+  /// 新学或复习一段点「这一段完成了」时通知调用方（每日计划完成埋点，WBS 20.2）；失败不影响学习。
+  final void Function(SessionPhase phase)? onPhaseDone;
 
   /// 休息提示的计时粒度（0043 第 5 条：连续学习约 20 分钟提示休息）。
   final Duration restTick;
@@ -228,7 +232,7 @@ class _DailySessionPageState extends State<DailySessionPage> {
               onPressed: widget.onOpenLearn,
               child: const Text('去据点'),
             ),
-          _next('这一段完成了'),
+          _next('这一段完成了', SessionPhase.learn),
           if (_session.canReplayStory) _replay(),
         ];
       case SessionPhase.review:
@@ -243,7 +247,7 @@ class _DailySessionPageState extends State<DailySessionPage> {
               onPressed: widget.onOpenReview,
               child: const Text('去复习'),
             ),
-          _next('这一段完成了'),
+          _next('这一段完成了', SessionPhase.review),
         ];
       case SessionPhase.complete:
         if (!_summaryRequested) {
@@ -292,11 +296,20 @@ class _DailySessionPageState extends State<DailySessionPage> {
     );
   }
 
-  Widget _next(String text) => Padding(
+  Widget _next(String text, [SessionPhase? done]) => Padding(
     padding: const EdgeInsets.only(top: 12),
     child: FilledButton.tonal(
       key: const ValueKey('session-next'),
-      onPressed: () => setState(_session.advance),
+      onPressed: () {
+        if (done != null) {
+          try {
+            widget.onPhaseDone?.call(done);
+          } catch (_) {
+            // 埋点失败不影响学习流程。
+          }
+        }
+        setState(_session.advance);
+      },
       child: Text(text),
     ),
   );
