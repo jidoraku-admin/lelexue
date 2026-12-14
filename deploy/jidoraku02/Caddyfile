@@ -8,7 +8,9 @@
 	auto_https off
 }
 
-http://127.0.0.1:{$PROXY_PORT} {
+# 任意 Host（Tunnel 转来的是 API 域名），只监听本机
+http://:{$PROXY_PORT} {
+	bind 127.0.0.1
 	@preflight {
 		method OPTIONS
 		header Origin {$WEB_ORIGIN}
