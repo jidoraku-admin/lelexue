@@ -31,15 +31,18 @@ void main() {
     final a = buildMatchConfig(loaded, noop).pairs;
     final b = buildMatchConfig(direct, noop).pairs;
     expect(a, isNotEmpty);
-    expect([for (final p in a) (p.$1.id, p.$1.prompt, p.$2.prompt)],
-        [for (final p in b) (p.$1.id, p.$1.prompt, p.$2.prompt)]);
+    expect(
+      [for (final p in a) (p.$1.id, p.$1.prompt, p.$2.prompt)],
+      [for (final p in b) (p.$1.id, p.$1.prompt, p.$2.prompt)],
+    );
   });
 
   test('偏旁选字（CH-05）：同一随机种子下题目一致', () {
     final a = buildRadicalPickQuestions(loaded, random: Random(3));
     final b = buildRadicalPickQuestions(direct, random: Random(3));
     expect(a, isNotEmpty);
-    String key(q) => '${q.radical}|${q.answer.id}|${q.options.map((o) => o.id).join(",")}';
+    String key(q) =>
+        '${q.radical}|${q.answer.id}|${q.options.map((o) => o.id).join(",")}';
     expect(a.map(key).toList(), b.map(key).toList());
   });
 

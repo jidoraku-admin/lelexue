@@ -43,11 +43,13 @@ class _ReadingPageState extends State<ReadingPage> {
     if (q == null) return;
     final elapsed = _watch.elapsedMilliseconds;
     final outcome = _session.pick(index);
-    widget.onAnswer(GameAnswer(
-      itemId: q.id,
-      correct: outcome == ReadingOutcome.correct,
-      durationMs: elapsed,
-    ));
+    widget.onAnswer(
+      GameAnswer(
+        itemId: q.id,
+        correct: outcome == ReadingOutcome.correct,
+        durationMs: elapsed,
+      ),
+    );
     setState(() {
       switch (outcome) {
         case ReadingOutcome.correct:
@@ -100,9 +102,11 @@ class _ReadingPageState extends State<ReadingPage> {
             Text(_feedback, key: const ValueKey('feedback')),
             const SizedBox(height: 16),
             if (q != null) ...[
-              Text(q.question,
-                  key: const ValueKey('question'),
-                  style: const TextStyle(fontSize: 18)),
+              Text(
+                q.question,
+                key: const ValueKey('question'),
+                style: const TextStyle(fontSize: 18),
+              ),
               const SizedBox(height: 12),
               for (var i = 0; i < q.options.length; i++) ...[
                 OutlinedButton(

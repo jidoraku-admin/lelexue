@@ -7,11 +7,17 @@ import 'package:shared/progress/progress_store.dart';
 void main() {
   final a = UserId('stu-a');
   final b = UserId('stu-b');
-  ProgressKey keyOf(UserId u) =>
-      ProgressKey(subject: SubjectCode.chinese, userId: u, scope: 'unit1.progress');
+  ProgressKey keyOf(UserId u) => ProgressKey(
+    subject: SubjectCode.chinese,
+    userId: u,
+    scope: 'unit1.progress',
+  );
 
   test('空存储返回空进度', () async {
-    final repo = ChineseProgressRepository(InMemoryProgressStorage(), userId: a);
+    final repo = ChineseProgressRepository(
+      InMemoryProgressStorage(),
+      userId: a,
+    );
     expect((await repo.load(1)).completedSteps, isEmpty);
   });
 
@@ -28,7 +34,10 @@ void main() {
   test('不同 UserId 互不可见', () async {
     final s = InMemoryProgressStorage();
     await ChineseProgressRepository(s, userId: a).completeStep(1, 'match');
-    expect((await ChineseProgressRepository(s, userId: b).load(1)).completedSteps, isEmpty);
+    expect(
+      (await ChineseProgressRepository(s, userId: b).load(1)).completedSteps,
+      isEmpty,
+    );
   });
 
   test('损坏的值按空进度处理，读取时不覆盖，产生新进度后才覆盖', () async {
@@ -44,7 +53,13 @@ void main() {
   });
 
   test('版本不符或类型错误视为损坏', () {
-    expect(ChineseProgress.tryParse('{"version":2,"completedSteps":[]}'), isNull);
-    expect(ChineseProgress.tryParse('{"version":1,"completedSteps":[1]}'), isNull);
+    expect(
+      ChineseProgress.tryParse('{"version":2,"completedSteps":[]}'),
+      isNull,
+    );
+    expect(
+      ChineseProgress.tryParse('{"version":1,"completedSteps":[1]}'),
+      isNull,
+    );
   });
 }

@@ -7,9 +7,9 @@ import 'package:lelexue_chinese/domain/match_session.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 ChineseUnitData loadData() => ChineseUnitData.fromJson(
-      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-          as Map<String, dynamic>,
-    );
+  jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+      as Map<String, dynamic>,
+);
 
 void main() {
   late List<GameAnswer> answers;
@@ -48,7 +48,10 @@ void main() {
     final id = session.leftItems[0].id;
     session.tap(MatchSide.left, 0);
     now = now.add(const Duration(milliseconds: 1500));
-    expect(session.tap(MatchSide.right, rightIndexOf(id)), MatchOutcome.correct);
+    expect(
+      session.tap(MatchSide.right, rightIndexOf(id)),
+      MatchOutcome.correct,
+    );
     expect(answers.single.itemId, id);
     expect(answers.single.correct, isTrue);
     expect(answers.single.durationMs, 1500);
@@ -84,8 +87,10 @@ void main() {
 
   test('rightOrder 不是排列时报错', () {
     final config = buildMatchConfig(loadData(), (_) {});
-    expect(() => MatchSession(config, rightOrder: [0, 0, 1, 2, 3, 4]),
-        throwsArgumentError);
+    expect(
+      () => MatchSession(config, rightOrder: [0, 0, 1, 2, 3, 4]),
+      throwsArgumentError,
+    );
   });
 
   test('内容：每个字的拼音带声调且各不相同', () {
@@ -94,9 +99,13 @@ void main() {
     for (final p in data.matchPairs) {
       expect(p.pinyin, matches(tone), reason: '${p.char} 拼音缺少声调');
     }
-    expect(data.matchPairs.map((p) => p.pinyin).toSet().length,
-        data.matchPairs.length);
-    expect(data.matchPairs.map((p) => p.id).toSet().length,
-        data.matchPairs.length);
+    expect(
+      data.matchPairs.map((p) => p.pinyin).toSet().length,
+      data.matchPairs.length,
+    );
+    expect(
+      data.matchPairs.map((p) => p.id).toSet().length,
+      data.matchPairs.length,
+    );
   });
 }

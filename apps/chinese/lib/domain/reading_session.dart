@@ -43,10 +43,14 @@ class ReadingData {
       if (id is! String || question is! String) {
         throw const FormatException('题目缺少 id 或 question');
       }
-      if (options is! List || options.length < 2 || options.any((o) => o is! String)) {
+      if (options is! List ||
+          options.length < 2 ||
+          options.any((o) => o is! String)) {
         throw FormatException('题目 $id 的选项不合法');
       }
-      if (answerIndex is! int || answerIndex < 0 || answerIndex >= options.length) {
+      if (answerIndex is! int ||
+          answerIndex < 0 ||
+          answerIndex >= options.length) {
         throw FormatException('题目 $id 的答案下标越界');
       }
       return ReadingQuestion(
