@@ -368,7 +368,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       }
       if (level == 2 && n == 1) {
         const label = 'U1 下落选择 应用 物理变化与化学变化（2★）';
-        if (_scoring.isMastered(_u1DropPoint, 1)) {
+        if (chemistryUnlockAll || _scoring.isMastered(_u1DropPoint, 1)) {
           children.add(
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
