@@ -104,7 +104,9 @@ class _StoryPageState extends State<StoryPage> {
               child: SvgPicture.asset(
                 'assets/art/story/ch${widget.chapter.chapter}/'
                 '${widget.chapter.chapter}-${_index + 1}.svg',
-                key: ValueKey('story-art-${widget.chapter.chapter}-${_index + 1}'),
+                key: ValueKey(
+                  'story-art-${widget.chapter.chapter}-${_index + 1}',
+                ),
                 package: _artPackage,
                 fit: BoxFit.contain,
                 errorBuilder: (_, _, _) => const SizedBox.shrink(),

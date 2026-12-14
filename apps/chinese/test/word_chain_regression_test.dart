@@ -9,9 +9,10 @@ import 'package:shared/game_kit/game_kit.dart';
 
 // CH-07-c：词语接龙测试（链判定、回退与界面回归）。
 List<WordChainRound> load() => parseWordChainRounds(
-      jsonDecode(File('assets/data/chinese-unit1-wordchain-items.json')
-          .readAsStringSync()) as Map<String, dynamic>,
-    );
+  jsonDecode(
+    File('assets/data/chinese-unit1-wordchain-items.json').readAsStringSync(),
+  ) as Map<String, dynamic>,
+);
 
 Finder card(String id) => find.byKey(ValueKey('chain-card-$id'));
 
@@ -71,13 +72,17 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final rounds = load();
-    await tester.pumpWidget(MaterialApp(
-      home: WordChainPage(rounds: rounds, onAnswer: (_) {}),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: WordChainPage(rounds: rounds, onAnswer: (_) {}),
+      ),
+    );
     for (var i = 0; i < rounds.length; i++) {
       final r = rounds[i];
-      expect(find.textContaining('第 ${i + 1}/${rounds.length} 题'),
-          findsOneWidget);
+      expect(
+        find.textContaining('第 ${i + 1}/${rounds.length} 题'),
+        findsOneWidget,
+      );
       for (final c in r.hand.where((c) => c.key == r.start.key)) {
         await tester.tap(card(c.id));
         await tester.pump();
@@ -103,9 +108,11 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final rounds = load();
-    await tester.pumpWidget(MaterialApp(
-      home: WordChainPage(rounds: rounds, onAnswer: (_) {}),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: WordChainPage(rounds: rounds, onAnswer: (_) {}),
+      ),
+    );
     final r = rounds.first;
     await tester.tap(card(r.hand.firstWhere((c) => c.key != r.start.key).id));
     await tester.pump();

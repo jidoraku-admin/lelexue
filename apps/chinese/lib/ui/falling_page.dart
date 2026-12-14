@@ -126,8 +126,10 @@ class _FallingPageState extends State<FallingPage>
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            Text(widget.question,
-                style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              widget.question,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             const SizedBox(height: 8),
             Text(
               '生命 ${_engine.lives}，已接住 ${_engine.caughtCount}/${widget.config.targets.length}',

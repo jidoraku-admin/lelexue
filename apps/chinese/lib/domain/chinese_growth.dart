@@ -13,7 +13,7 @@ import 'mastery.dart';
 /// 因此暂以「单元·步骤」为统计单位；改为逐知识点统计时只需换 [keyFor]。
 class ChineseGrowth {
   ChineseGrowth({Map<String, KnowledgeState>? states, this.totalXp = 0})
-      : states = states ?? {};
+    : states = states ?? {};
 
   final Map<String, KnowledgeState> states;
   int totalXp;
@@ -21,14 +21,21 @@ class ChineseGrowth {
   static String keyFor(int unit, String step) => 'u$unit.$step';
 
   /// 运用类步骤（chinese.json 的 application）：句中选词、举一反三、阅读选择。
-  static const Set<String> applicationSteps = {'sentence', 'transfer', 'reading'};
+  static const Set<String> applicationSteps = {
+    'sentence',
+    'transfer',
+    'reading',
+  };
 
   /// 记一次作答，返回新得经验。
   int record(ChineseMastery m, int unit, String step, bool correct) {
     final key = keyFor(unit, step);
     final u = m.recordAnswer(
       states[key] ?? const KnowledgeState(),
-      AnswerRecord(correct: correct, application: applicationSteps.contains(step)),
+      AnswerRecord(
+        correct: correct,
+        application: applicationSteps.contains(step),
+      ),
     );
     states[key] = u.state;
     totalXp += u.xpGained;
@@ -38,18 +45,18 @@ class ChineseGrowth {
   int starsOf(int unit, String step) => states[keyFor(unit, step)]?.stars ?? 0;
 
   String toJson() => jsonEncode({
-        'version': 1,
-        'xp': totalXp,
-        'states': {
-          for (final e in states.entries)
-            e.key: {
-              'stars': e.value.stars,
-              'answers': [
-                for (final a in e.value.answers) [a.correct, a.application],
-              ],
-            },
+    'version': 1,
+    'xp': totalXp,
+    'states': {
+      for (final e in states.entries)
+        e.key: {
+          'stars': e.value.stars,
+          'answers': [
+            for (final a in e.value.answers) [a.correct, a.application],
+          ],
         },
-      });
+    },
+  });
 
   static ChineseGrowth? tryParse(String raw) {
     try {
@@ -84,10 +91,10 @@ class ChineseGrowthRepository {
   final UserId userId;
 
   ProgressKey get _key => ProgressKey(
-        subject: SubjectCode.chinese,
-        userId: userId,
-        scope: 'growth',
-      );
+    subject: SubjectCode.chinese,
+    userId: userId,
+    scope: 'growth',
+  );
 
   Future<ChineseGrowth> load() async {
     try {

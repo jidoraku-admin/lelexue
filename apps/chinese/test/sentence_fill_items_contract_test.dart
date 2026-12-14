@@ -9,22 +9,28 @@ import 'package:shared/question/question_validator.dart';
 const _registry = <String, String>{'chinese.fill_word': 'choice'};
 
 void main() {
-  final items = ((jsonDecode(
-    File('../../docs/data/chinese-g3a-unit1-sentence-fill-items.json')
-        .readAsStringSync(),
-  ) as Map<String, dynamic>)['items'] as List)
-      .cast<Map<String, dynamic>>();
-  final src =
-      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final items =
+      ((jsonDecode(
+                File(
+                  '../../docs/data/chinese-g3a-unit1-sentence-fill-items.json',
+                ).readAsStringSync(),
+              ) as Map<String, dynamic>)['items']
+              as List)
+          .cast<Map<String, dynamic>>();
+  final src = jsonDecode(
+    File('assets/data/chinese-unit1.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final qs = ((src['stepSentenceFill'] as Map)['questions'] as List)
       .cast<Map<String, dynamic>>();
 
   test('每道题通过契约 v1 校验（V1–V10），状态为 draft，id 与知识点唯一', () {
     expect(items, isNotEmpty);
     for (final q in items) {
-      expect(validateQuestion(q, registry: _registry), isEmpty,
-          reason: q['id'] as String);
+      expect(
+        validateQuestion(q, registry: _registry),
+        isEmpty,
+        reason: q['id'] as String,
+      );
       expect(q['status'], 'draft');
     }
     expect(items.map((q) => q['id']).toSet().length, items.length);
@@ -39,9 +45,11 @@ void main() {
       final s = qs[i];
       final id = q['id'] as String;
       expect((q['stem'] as Map)['text'], s['sentence'], reason: id);
-      expect([for (final o in q['options'] as List) (o as Map)['text']],
-          s['options'],
-          reason: id);
+      expect(
+        [for (final o in q['options'] as List) (o as Map)['text']],
+        s['options'],
+        reason: id,
+      );
       expect((q['answer'] as Map)['index'], s['answerIndex'], reason: id);
       expect((q['params'] as Map)['lesson'], s['lesson'], reason: id);
     }

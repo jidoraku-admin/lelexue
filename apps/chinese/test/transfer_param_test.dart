@@ -18,9 +18,9 @@ class _Bundle extends CachingAssetBundle {
 
   @override
   Future<String> loadString(String key, {bool cache = true}) async {
-    final json =
-        jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final json = jsonDecode(
+      File('assets/data/chinese-unit1.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     mutate(json);
     return jsonEncode(json);
   }

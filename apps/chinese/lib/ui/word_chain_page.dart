@@ -89,8 +89,10 @@ class _WordChainPageState extends State<WordChainPage> {
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             Text(_feedback, key: const ValueKey('chain-feedback')),
-            Text('接错 ${_session.mistakes} 次',
-                key: const ValueKey('chain-mistakes')),
+            Text(
+              '接错 ${_session.mistakes} 次',
+              key: const ValueKey('chain-mistakes'),
+            ),
             const SizedBox(height: 12),
             Wrap(
               spacing: 12,

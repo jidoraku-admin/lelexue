@@ -15,9 +15,9 @@ const _verified = <String, String>{
 };
 
 void main() {
-  final data =
-      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final data = jsonDecode(
+    File('assets/data/chinese-unit1.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final pairs = ((data['stepA_match'] as Map)['pairs'] as List).cast<Map>();
   final chars = jsonDecode(
     File('../../docs/data/chinese-g3a-unit1-chars.json').readAsStringSync(),
@@ -39,8 +39,11 @@ void main() {
 
   test('配对字属于所标课次的生字', () {
     for (final p in pairs) {
-      expect(lessonChars[p['lesson']], contains(p['char']),
-          reason: '${p['char']} 不属第 ${p['lesson']} 课');
+      expect(
+        lessonChars[p['lesson']],
+        contains(p['char']),
+        reason: '${p['char']} 不属第 ${p['lesson']} 课',
+      );
     }
   });
 }

@@ -11,8 +11,10 @@ void main() {
   Map<String, dynamic> load(String n) =>
       jsonDecode(File('mastery-rules/$n').readAsStringSync())
           as Map<String, dynamic>;
-  final m =
-      ChineseMastery.fromJson(load('chinese.json'), load('chinese-xp.json'));
+  final m = ChineseMastery.fromJson(
+    load('chinese.json'),
+    load('chinese-xp.json'),
+  );
   const kp = 'chinese.g3.v1.u01.k001';
   final t = DateTime.utc(2026, 12, 17, 10);
 
@@ -26,18 +28,19 @@ void main() {
     return u;
   }
 
-  ChineseMasteryPublisher make(List<Map<String, Object?>> sent,
-          {bool Function()? failing}) =>
-      ChineseMasteryPublisher(
-          userId: UserId('s1'),
-          sender: (p) async {
-            if (failing != null && failing()) throw StateError('offline');
-            sent.add(p);
-          },
-          now: () => t);
+  ChineseMasteryPublisher make(
+    List<Map<String, Object?>> sent, {
+    bool Function()? failing,
+  }) => ChineseMasteryPublisher(
+    userId: UserId('s1'),
+    sender: (p) async {
+      if (failing != null && failing()) throw StateError('offline');
+      sent.add(p);
+    },
+    now: () => t,
+  );
 
-  test('第 5 次答对达到 1★：payload 字段与 D-18b 约定一致，不含 eventId',
-      () async {
+  test('第 5 次答对达到 1★：payload 字段与 D-18b 约定一致，不含 eventId', () async {
     final sent = <Map<String, Object?>>[];
     final p = make(sent);
     p.enqueueUpdate(kp, fiveCorrect());
@@ -55,9 +58,9 @@ void main() {
   test('没有新星级不入队；同知识点同级别只入队一次', () {
     final p = make([]);
     p.enqueueUpdate(
-        kp,
-        m.recordAnswer(
-            const KnowledgeState(), const AnswerRecord(correct: true)));
+      kp,
+      m.recordAnswer(const KnowledgeState(), const AnswerRecord(correct: true)),
+    );
     expect(p.pendingCount, 0);
     final u = fiveCorrect();
     p.enqueueUpdate(kp, u);
@@ -80,8 +83,10 @@ void main() {
 
   test('知识点编号不合法时报错', () {
     final p = make([]);
-    expect(() => p.enqueueUpdate('math.g3.v1.u01.k001', fiveCorrect()),
-        throwsArgumentError);
+    expect(
+      () => p.enqueueUpdate('math.g3.v1.u01.k001', fiveCorrect()),
+      throwsArgumentError,
+    );
     expect(isValidChineseKnowledgePointId(kp), isTrue);
   });
 }
