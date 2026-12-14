@@ -1,0 +1,176 @@
+// 物理跨关卡经验与等级（PH-IN-4，physics.md 第 2.4 节）。
+//
+// 经验只来自掌握：同一知识点的 2★ 经验只给一次（与共享游戏化规则一致）；
+// 1★ 不发经验（mastery_rules.dart）。等级由累计经验决定，只决定装备与观测区域，
+// 不决定能否进入下一章。掌握事件以业务字段入队，由数据平台生成 eventId 并去重。
+import 'dart:convert';
+
+import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_store.dart';
+
+import '../mastery/mastery_settlement.dart';
+
+/// 一次掌握：知识点与星级。
+class MasteryGrant {
+  const MasteryGrant(this.knowledgePointId, this.level);
+  final String knowledgePointId;
+  final int level;
+  String get key => '$knowledgePointId#$level';
+}
+
+/// 第 [level] 级升到下一级所需经验：20、30、40……
+int xpToNextLevel(int level) => 20 + 10 * (level - 1);
+
+class PhysicsGrowth {
+  const PhysicsGrowth({this.xp = 0, this.granted = const {}});
+
+  final int xp;
+
+  /// 已记录的「知识点#星级」。
+  final Set<String> granted;
+
+  /// 当前等级（从 1 起）。
+  int get level => _split().$1;
+
+  /// 本级已获得经验。
+  int get xpInLevel => _split().$2;
+
+  int get xpForThisLevel => xpToNextLevel(level);
+
+  (int, int) _split() {
+    var lv = 1;
+    var left = xp;
+    while (left >= xpToNextLevel(lv)) {
+      left -= xpToNextLevel(lv);
+      lv++;
+    }
+    return (lv, left);
+  }
+
+  /// 记录一次掌握。返回新状态；同一知识点同一星级重复记录不再加经验。
+  /// 只有 2★ 发经验（[physicsLevel2Experience]）。
+  (PhysicsGrowth, bool) record(MasteryGrant g) {
+    if (granted.contains(g.key)) return (this, false);
+    final gain = g.level == 2 ? physicsLevel2Experience : 0;
+    return (PhysicsGrowth(xp: xp + gain, granted: {...granted, g.key}), true);
+  }
+
+  String toJson() => jsonEncode({
+        'version': 1,
+        'xp': xp,
+        'granted': granted.toList()..sort(),
+      });
+
+  static PhysicsGrowth? tryParse(String raw) {
+    try {
+      final m = jsonDecode(raw) as Map<String, dynamic>;
+      if (m['version'] != 1) return null;
+      final xp = m['xp'] as int;
+      if (xp < 0) return null;
+      return PhysicsGrowth(
+        xp: xp,
+        granted: (m['granted'] as List).cast<String>().toSet(),
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
+class PhysicsGrowthRepository {
+  PhysicsGrowthRepository(this._storage, {required this.userId});
+
+  final ProgressStorage _storage;
+  final UserId userId;
+
+  ProgressKey get _key => ProgressKey(
+        subject: SubjectCode.physics,
+        userId: userId,
+        scope: 'growth',
+      );
+
+  Future<PhysicsGrowth> load() async {
+    try {
+      final raw = await _storage.read(_key);
+      return (raw == null ? null : PhysicsGrowth.tryParse(raw)) ??
+          const PhysicsGrowth();
+    } catch (_) {
+      return const PhysicsGrowth();
+    }
+  }
+
+  Future<void> save(PhysicsGrowth g) async {
+    try {
+      await _storage.write(_key, g.toJson());
+    } catch (_) {}
+  }
+}
+
+/// 发布函数：成功正常返回，失败抛错。
+typedef MasterySender = Future<void> Function(Map<String, Object?> payload);
+
+/// MasteryChanged 业务字段（不含 eventId，由数据平台生成）。
+Map<String, Object?> physicsMasteryPayload(
+  MasteryGrant g, {
+  required UserId userId,
+  required DateTime achievedAt,
+}) =>
+    <String, Object?>{
+      'userId': userId.value,
+      'subject': SubjectCode.physics.wireName,
+      'knowledgePointId': g.knowledgePointId,
+      'level': g.level,
+      'achievedAt': achievedAt.toUtc().toIso8601String(),
+    };
+
+/// 掌握事件发布队列：先进先出，失败即停并保留重试；同一知识点同一星级只入队一次。
+class PhysicsMasteryPublisher {
+  PhysicsMasteryPublisher({
+    required this.userId,
+    required this.sender,
+    DateTime Function()? now,
+  }) : _now = now ?? DateTime.now;
+
+  final UserId userId;
+  final MasterySender sender;
+  final DateTime Function() _now;
+  final List<(MasteryGrant, DateTime)> _queue = [];
+  final Set<String> _seen = {};
+  bool _running = false;
+
+  int get pendingCount => _queue.length;
+
+  void enqueue(MasteryGrant g) {
+    if (_seen.add(g.key)) _queue.add((g, _now().toUtc()));
+  }
+
+  Future<int> flush() async {
+    if (_running) return 0;
+    _running = true;
+    var sent = 0;
+    try {
+      while (_queue.isNotEmpty) {
+        final (g, at) = _queue.first;
+        try {
+          await sender(physicsMasteryPayload(g, userId: userId, achievedAt: at));
+        } catch (_) {
+          break;
+        }
+        _queue.removeAt(0);
+        sent++;
+      }
+    } finally {
+      _running = false;
+    }
+    return sent;
+  }
+}
+
+/// 第一章闯关对应的掌握：P1/P3/P4 为识别（1★），P2 为应用（2★）。
+List<MasteryGrant> grantsForSlice(String sliceName) => sliceName == 'p2'
+    ? const [MasteryGrant('physics.ch01.p2', 2)]
+    : [MasteryGrant('physics.ch01.$sliceName', 1)];
+
+/// 章 Boss 通过记应用级（2★）。
+List<MasteryGrant> grantsForBoss(int chapter) =>
+    [MasteryGrant('physics.ch0$chapter.boss', 2)];
