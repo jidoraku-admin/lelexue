@@ -9,6 +9,7 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'data/concept_animations.dart';
+import 'data/mastery_sender.dart';
 import 'data/story_loader.dart';
 import 'data/unit_loader.dart';
 import 'domain/chinese_growth.dart';
@@ -127,7 +128,7 @@ Widget buildSubjectEntry({
         wordChainLoader ?? () => loadWordChainRounds(currentChineseUnit),
     masteryLoader: masteryLoader ?? loadChineseMastery,
     storage: storage ?? _sharedStorage,
-    masterySender: masterySender,
+    masterySender: masterySender ?? createMasterySender(),
     knowledgeMapLoader: knowledgeMapLoader ?? loadChineseKnowledgeMap,
     minorStateTransport: minorStateTransport ?? createMinorStateTransport(),
   );
