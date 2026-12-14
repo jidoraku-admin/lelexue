@@ -43,9 +43,10 @@ const Map<String, int> sliceLesson = {'p1': 1, 'p4': 2, 'p2': 3, 'p3': 3};
 String lessonStepKey(int chapter, int lesson, String stepId) =>
     '${lessonKey(chapter, lesson)}:$stepId';
 
-/// 合并题库在另一课的入口（设计第 2 节：声的利用/噪声、反射/成像、生活中的透镜/眼镜）。
-const Map<String, int> lessonExtra = {
-  'ch02-sound-application': 4,
-  'ch04-application': 3,
-  'ch05-lens-application': 4,
+/// 合并题库在其余各课的入口（设计第 2 节：应用情境、声的利用/噪声、反射/成像、生活中的透镜/眼镜）。
+const Map<String, List<int>> lessonExtra = {
+  'ch01-application': [3, 4],
+  'ch02-sound-application': [4],
+  'ch04-application': [3],
+  'ch05-lens-application': [4],
 };
