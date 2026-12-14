@@ -177,6 +177,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         () => _progress = ChapterProgress(
           slices: {...p.slices, ..._progress.slices},
           bosses: {...p.bosses, ..._progress.bosses},
+          lessonSteps: {..._progress.lessonSteps, ...p.lessonSteps},
         ),
       );
     });
@@ -492,7 +493,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       Padding(
         padding: const EdgeInsets.only(top: 16),
         child: Text(
-          lessonTitle(ch, l),
+          _lessonHeading(ch, l),
           key: Key('lesson-$ch-$l'),
           style: Theme.of(context).textTheme.titleSmall,
         ),
@@ -501,6 +502,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     ],
     for (final i in items.where((i) => i.lesson == 0)) _button(i),
   ];
+
+  // 课标题；已记录通过步骤的课在标题后注明步数。
+  String _lessonHeading(int ch, int l) {
+    final n = _progress.lessonStepCount(ch, l);
+    return n == 0 ? lessonTitle(ch, l) : '${lessonTitle(ch, l)}（已通过 $n 步）';
+  }
 
   Widget _button(_Item i) => Padding(
     padding: const EdgeInsets.only(top: 12),
