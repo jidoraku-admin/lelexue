@@ -32,11 +32,47 @@ class ChineseReviewBook {
   ReviewSchedule? scheduleOf(String kp) => _schedules[kp];
 
   /// 知识点首次达到 2★ 时登记；已登记则不重置。
-  void registerMastered(String kp, DateTime masteredOn) {
-    _schedules[kp] = _scheduler.register(
+  ReviewSchedule registerMastered(String kp, DateTime masteredOn) {
+    final s = _scheduler.register(
       knowledgePointId: kp,
       masteredOn: masteredOn,
       existing: _schedules[kp],
+    );
+    _schedules[kp] = s;
+    return s;
+  }
+
+  /// 直接记一次复习结果。知识点未登记时抛 StateError。
+  ReviewSchedule recordReview({
+    required String knowledgePointId,
+    required int correct,
+    required int total,
+    required DateTime today,
+  }) {
+    final current = _schedules[knowledgePointId];
+    if (current == null) {
+      throw StateError('知识点未登记复习：$knowledgePointId');
+    }
+    final s = _scheduler.recordReview(
+      schedule: current,
+      correct: correct,
+      total: total,
+      today: today,
+    );
+    _schedules[knowledgePointId] = s;
+    return s;
+  }
+
+  factory ChineseReviewBook.fromJson(
+    String source, {
+    SpacedReviewScheduler? scheduler,
+  }) {
+    final list = jsonDecode(source) as List<dynamic>;
+    return ChineseReviewBook(
+      scheduler: scheduler,
+      schedules: [
+        for (final e in list) ReviewSchedule.fromJson(e as Map<String, dynamic>),
+      ],
     );
   }
 
