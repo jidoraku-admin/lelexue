@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/speech_player.dart';
-import 'package:lelexue_english/ui/falling_game_page.dart';
+import 'package:lelexue_english/ui/frog_pond_game_page.dart';
 import 'package:lelexue_english/ui/guess_game_page.dart';
 import 'package:lelexue_english/ui/match_game_page.dart';
 import 'package:lelexue_english/ui/word_uno_page.dart';
@@ -88,9 +88,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await settle(tester, rounds: 2);
       await tester.pumpWidget(
-        MaterialApp(
-          home: FallingGamePage(assetPath: path, kind: FallingKind.frog),
-        ),
+        MaterialApp(home: FrogPondGamePage(assetPath: path)),
       );
       await settleUntil(tester, find.text('开始'));
       expect(find.text('开始'), findsOneWidget, reason: '$unit 青蛙吃虫');
