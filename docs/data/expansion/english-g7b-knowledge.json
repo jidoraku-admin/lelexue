@@ -1,0 +1,2288 @@
+{
+  "key": "english-g7b",
+  "subject": "english",
+  "volume": "七年级下册",
+  "stage": "初中",
+  "source": {
+    "file": "初中_英语_人教版_七年级_（根据2022年版课程标准修订）义务教育教科书·英语_七年级_下册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订",
+    "pdf_pages": 130,
+    "page_offset": 9
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1 Animal Friends",
+      "book_pages": "1-8",
+      "knowledge": [
+        {
+          "code": "english.g7b.v1.u1.k1",
+          "point": "认读动物名称（fox、giraffe 等）",
+          "pages": "2-3"
+        },
+        {
+          "code": "english.g7b.v1.u1.k2",
+          "point": "用 Why do you like ...? 谈喜欢的动物及原因",
+          "pages": "2-3"
+        },
+        {
+          "code": "english.g7b.v1.u1.k3",
+          "point": "用形容词描述动物外形与习性",
+          "pages": "5"
+        },
+        {
+          "code": "english.g7b.v1.u1.k4",
+          "point": "掌握特殊疑问句与名词复数",
+          "pages": "5"
+        },
+        {
+          "code": "english.g7b.v1.u1.k5",
+          "point": "读写：介绍一种最喜欢的动物",
+          "pages": "6-7"
+        },
+        {
+          "code": "english.g7b.v1.u1.k6",
+          "point": "理解保护动物的意义，设计一座动物园",
+          "pages": "8"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "fox",
+          "zh": "n. 狐狸"
+        },
+        {
+          "word": "giraffe",
+          "zh": "n. 长颈鹿"
+        },
+        {
+          "word": "eagle",
+          "zh": "n. 雕；鹰"
+        },
+        {
+          "word": "wolf",
+          "zh": "n. (pl. wolves ) 狼"
+        },
+        {
+          "word": "penguin",
+          "zh": "n. 企鹅"
+        },
+        {
+          "word": "care",
+          "zh": "n. 照顾；护理 v. 关心；在乎"
+        },
+        {
+          "word": "take care of",
+          "zh": "照顾；处理"
+        },
+        {
+          "word": "sandwich",
+          "zh": "n. 三明治"
+        },
+        {
+          "word": "snake",
+          "zh": "n. 蛇"
+        },
+        {
+          "word": "scary",
+          "zh": "adj. 吓人的；恐怖的"
+        },
+        {
+          "word": "neck",
+          "zh": "n. 脖子"
+        },
+        {
+          "word": "guess",
+          "zh": "v. 猜测；估计"
+        },
+        {
+          "word": "shark",
+          "zh": "n. 鲨鱼"
+        },
+        {
+          "word": "whale",
+          "zh": "n. 鲸"
+        },
+        {
+          "word": "huge",
+          "zh": "adj. 巨大的；极多的"
+        },
+        {
+          "word": "dangerous",
+          "zh": "adj. 危险的；有危害的"
+        },
+        {
+          "word": "save",
+          "zh": "v. 救；储蓄；保存"
+        },
+        {
+          "word": "luck",
+          "zh": "n. 幸运；运气"
+        },
+        {
+          "word": "Thai",
+          "zh": "adj.泰国的；泰国人的 n. 泰国人；泰语"
+        },
+        {
+          "word": "trunk",
+          "zh": "n. 象鼻"
+        },
+        {
+          "word": "pick",
+          "zh": "v. 捡；摘"
+        },
+        {
+          "word": "pick up",
+          "zh": "拿起；举起；接载"
+        },
+        {
+          "word": "carry",
+          "zh": "v. 拿；提"
+        },
+        {
+          "word": "playful",
+          "zh": "adj. 爱嬉戏的；爱玩的"
+        },
+        {
+          "word": "swimmer",
+          "zh": "n. 游泳者"
+        },
+        {
+          "word": "one another",
+          "zh": "互相"
+        },
+        {
+          "word": "look after",
+          "zh": "照顾"
+        },
+        {
+          "word": "culture",
+          "zh": "n. 文化；文明"
+        },
+        {
+          "word": "however",
+          "zh": "adv. 然而；不过"
+        },
+        {
+          "word": "danger",
+          "zh": "n. 危险"
+        },
+        {
+          "word": "in danger",
+          "zh": "处于危险之中"
+        },
+        {
+          "word": "forest",
+          "zh": "n. 森林"
+        },
+        {
+          "word": "cut down",
+          "zh": "砍伐；减少"
+        },
+        {
+          "word": "too many",
+          "zh": "太多"
+        },
+        {
+          "word": "kill",
+          "zh": "v. 杀死；弄死"
+        },
+        {
+          "word": "ivory",
+          "zh": "n. 象牙"
+        },
+        {
+          "word": "made of",
+          "zh": "由……制成的"
+        },
+        {
+          "word": "friendly",
+          "zh": "adj. 友好的"
+        },
+        {
+          "word": "quite",
+          "zh": "adv. 相当；完全"
+        },
+        {
+          "word": "quite a",
+          "zh": "相当；非常"
+        },
+        {
+          "word": "not … at all",
+          "zh": "一点也不；完全不"
+        },
+        {
+          "word": "fur",
+          "zh": "n. （动物浓厚的）软毛"
+        },
+        {
+          "word": "blind",
+          "zh": "adj. 瞎的；失明的"
+        },
+        {
+          "word": "hearing",
+          "zh": "n. 听力；听觉"
+        },
+        {
+          "word": "Antarctica",
+          "zh": "南极洲"
+        },
+        {
+          "word": "Africa",
+          "zh": "非洲"
+        },
+        {
+          "word": "Malee",
+          "zh": "马莉"
+        },
+        {
+          "word": "Thailand",
+          "zh": "泰国"
+        }
+      ],
+      "patterns": [
+        "Why do you like ...? — Because they're ...",
+        "Where are ... from? — They're from ...",
+        "What animals do you like? — I like ..."
+      ],
+      "topics": [
+        "动物",
+        "动物保护",
+        "人与动物"
+      ],
+      "grammar": [
+        "Wh- 特殊疑问句",
+        "形容词作表语描述特征",
+        "名词复数（规则与不规则）"
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2 No Rules, No Order",
+      "book_pages": "9-16",
+      "knowledge": [
+        {
+          "code": "english.g7b.v1.u2.k1",
+          "point": "说出学校和家庭中的规则",
+          "pages": "10-11"
+        },
+        {
+          "code": "english.g7b.v1.u2.k2",
+          "point": "用祈使句表达规则（Don't ...）",
+          "pages": "13"
+        },
+        {
+          "code": "english.g7b.v1.u2.k3",
+          "point": "用 can / have to / must 说明许可与义务",
+          "pages": "13"
+        },
+        {
+          "code": "english.g7b.v1.u2.k4",
+          "point": "解释为什么要遵守规则",
+          "pages": "14-15"
+        },
+        {
+          "code": "english.g7b.v1.u2.k5",
+          "point": "讨论并制订班规",
+          "pages": "16"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "rule",
+          "zh": "n. 规则；规章"
+        },
+        {
+          "word": "order",
+          "zh": "n. 秩序；命令 v. 点菜；命令"
+        },
+        {
+          "word": "follow",
+          "zh": "v. 遵循；跟随"
+        },
+        {
+          "word": "late for",
+          "zh": "迟到"
+        },
+        {
+          "word": "arrive",
+          "zh": "v. 到达"
+        },
+        {
+          "word": "on time",
+          "zh": "准时"
+        },
+        {
+          "word": "hallway",
+          "zh": "n. 走廊"
+        },
+        {
+          "word": "uniform",
+          "zh": "n. 校服；制服"
+        },
+        {
+          "word": "litter",
+          "zh": "v. 乱扔 n. 垃圾"
+        },
+        {
+          "word": "polite",
+          "zh": "adj. 有礼貌的"
+        },
+        {
+          "word": "treat",
+          "zh": "v. 对待；招待；治疗 n. 款待"
+        },
+        {
+          "word": "respect",
+          "zh": "n. & v. 尊敬"
+        },
+        {
+          "word": "if",
+          "zh": "conj. 如果"
+        },
+        {
+          "word": "jacket",
+          "zh": "n. 夹克衫；短上衣"
+        },
+        {
+          "word": "have to",
+          "zh": "不得不"
+        },
+        {
+          "word": "everything",
+          "zh": "pron. 每件事；一切"
+        },
+        {
+          "word": "lend",
+          "zh": "v. 借给；借出"
+        },
+        {
+          "word": "sweet",
+          "zh": "n. 糖果 adj. 甜的"
+        },
+        {
+          "word": "snack",
+          "zh": "n. 点心；小吃"
+        },
+        {
+          "word": "of course",
+          "zh": "当然"
+        },
+        {
+          "word": "mobile",
+          "zh": "adj. 可移动的"
+        },
+        {
+          "word": "mobile phone",
+          "zh": "手机"
+        },
+        {
+          "word": "turn off",
+          "zh": "关掉（水、电或煤气）"
+        },
+        {
+          "word": "queue",
+          "zh": "n. 队"
+        },
+        {
+          "word": "jump the queue",
+          "zh": "插队"
+        },
+        {
+          "word": "feed",
+          "zh": "v. 喂养；饲养"
+        },
+        {
+          "word": "leave",
+          "zh": "v. 离开；留下"
+        },
+        {
+          "word": "absent",
+          "zh": "adj. 缺席的；不在的"
+        },
+        {
+          "word": "absent from",
+          "zh": "缺席；不在"
+        },
+        {
+          "word": "shh (= sh)",
+          "zh": "interj. 嘘（用以让别人安静下来）"
+        },
+        {
+          "word": "quietly",
+          "zh": "adv. 轻声地；安静地"
+        },
+        {
+          "word": "put on",
+          "zh": "戴上；穿上；增加"
+        },
+        {
+          "word": "belt",
+          "zh": "n. 安全带；腰带；皮带"
+        },
+        {
+          "word": "noise",
+          "zh": "n. 声音；噪声"
+        },
+        {
+          "word": "unhappy",
+          "zh": "adj. 不快乐的"
+        },
+        {
+          "word": "Dr (= doctor)",
+          "zh": "博士；医生"
+        },
+        {
+          "word": "make sb’s/the bed",
+          "zh": "整理床铺；铺床"
+        },
+        {
+          "word": "either",
+          "zh": "adv. 也（用于否定词组后）"
+        },
+        {
+          "word": "practise",
+          "zh": "v. 训练；练习"
+        },
+        {
+          "word": "hang",
+          "zh": "v. 悬挂"
+        },
+        {
+          "word": "hang out",
+          "zh": "闲逛；常去某处"
+        },
+        {
+          "word": "weekday",
+          "zh": "n. 工作日（星期一至星期五的任何一天）"
+        },
+        {
+          "word": "awful",
+          "zh": "adj. 糟糕的；讨厌的"
+        },
+        {
+          "word": "become",
+          "zh": "v. 变成；成为"
+        },
+        {
+          "word": "better",
+          "zh": "adj. 较好的 adv. 较好地"
+        },
+        {
+          "word": "person",
+          "zh": "n. 人"
+        },
+        {
+          "word": "focus",
+          "zh": "v. 集中（注意力、 精力等）；聚焦"
+        },
+        {
+          "word": "focus on",
+          "zh": "集中（注意力、精力等）于"
+        },
+        {
+          "word": "build",
+          "zh": "v. 创建；建造"
+        },
+        {
+          "word": "spirit",
+          "zh": "n. 精神；情绪"
+        },
+        {
+          "word": "think about",
+          "zh": "思考；考虑"
+        },
+        {
+          "word": "relax",
+          "zh": "v. 放松；休息"
+        },
+        {
+          "word": "advice",
+          "zh": "n. 建议；意见"
+        },
+        {
+          "word": "understand",
+          "zh": "v. 理解；领会"
+        },
+        {
+          "word": "untidy",
+          "zh": "adj. 不整洁的"
+        },
+        {
+          "word": "Mary",
+          "zh": "玛丽"
+        },
+        {
+          "word": "Tony",
+          "zh": "托尼"
+        },
+        {
+          "word": "Anne",
+          "zh": "安妮"
+        },
+        {
+          "word": "Eric",
+          "zh": "埃里克"
+        }
+      ],
+      "patterns": [
+        "Don't ... / ... , please.",
+        "Can we ...? — Yes, we can. / No, we can't.",
+        "We have to / must ..."
+      ],
+      "topics": [
+        "规则",
+        "校规与家规",
+        "秩序"
+      ],
+      "grammar": [
+        "祈使句肯定与否定",
+        "情态动词 can、have to、must",
+        "must 与 have to 的区别"
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3 Keep Fit",
+      "book_pages": "17-24",
+      "knowledge": [
+        {
+          "code": "english.g7b.v1.u3.k1",
+          "point": "谈论运动与锻炼方式",
+          "pages": "18-19"
+        },
+        {
+          "code": "english.g7b.v1.u3.k2",
+          "point": "用 How often do you ...? 询问锻炼频率",
+          "pages": "18-19"
+        },
+        {
+          "code": "english.g7b.v1.u3.k3",
+          "point": "用名词性物主代词表示所属（mine、yours）",
+          "pages": "21"
+        },
+        {
+          "code": "english.g7b.v1.u3.k4",
+          "point": "用频度副词描述运动习惯",
+          "pages": "21"
+        },
+        {
+          "code": "english.g7b.v1.u3.k5",
+          "point": "读写：运动如何帮助保持健康",
+          "pages": "22-23"
+        },
+        {
+          "code": "english.g7b.v1.u3.k6",
+          "point": "调查并比较同学的锻炼习惯",
+          "pages": "24"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "fit",
+          "zh": "adj. 健康的；健壮的 v. 适合"
+        },
+        {
+          "word": "baseball",
+          "zh": "n. 棒球（运动）"
+        },
+        {
+          "word": "glove",
+          "zh": "n.（手指分开的）手套"
+        },
+        {
+          "word": "mat",
+          "zh": "n. 垫子"
+        },
+        {
+          "word": "rope",
+          "zh": "n. 绳子；粗绳"
+        },
+        {
+          "word": "jump rope",
+          "zh": "跳绳用的绳子；跳绳（运动）"
+        },
+        {
+          "word": "racket",
+          "zh": "n. （网球、羽毛球等的）球拍"
+        },
+        {
+          "word": "hardly",
+          "zh": "adv. 几乎不；几乎没有"
+        },
+        {
+          "word": "ever",
+          "zh": "adv. 在任何时候；从来；曾经"
+        },
+        {
+          "word": "hardly ever",
+          "zh": "几乎从不"
+        },
+        {
+          "word": "once",
+          "zh": "adv. 一次；曾经 conj. 一旦"
+        },
+        {
+          "word": "twice",
+          "zh": "adv. 两次；两倍"
+        },
+        {
+          "word": "mine",
+          "zh": "pron. 我的（所有物）"
+        },
+        {
+          "word": "hers",
+          "zh": "pron. 她的（所有物）"
+        },
+        {
+          "word": "maybe",
+          "zh": "adv. 也许；大概"
+        },
+        {
+          "word": "well-used",
+          "zh": "adj. 使用得多的"
+        },
+        {
+          "word": "practice",
+          "zh": "n. 练习；实践"
+        },
+        {
+          "word": "perfect",
+          "zh": "adj. 完美的；极好的"
+        },
+        {
+          "word": "seldom",
+          "zh": "adv. 很少；不常"
+        },
+        {
+          "word": "badminton",
+          "zh": "n. 羽毛球运动"
+        },
+        {
+          "word": "double",
+          "zh": "n. 双打（doubles）；两倍 adj. 成双的；两倍的"
+        },
+        {
+          "word": "sometime",
+          "zh": "adv. 在某个时候"
+        },
+        {
+          "word": "volleyball",
+          "zh": "n. 排球（运动）"
+        },
+        {
+          "word": "theirs",
+          "zh": "pron. 他们的，她们的，它们的（所有物）"
+        },
+        {
+          "word": "ours",
+          "zh": "pron. 我们的（所有物）"
+        },
+        {
+          "word": "jog",
+          "zh": "v. 慢跑"
+        },
+        {
+          "word": "few",
+          "zh": "adj. （表示否定的）很少的；几乎没有的"
+        },
+        {
+          "word": "a few",
+          "zh": "少数；几个"
+        },
+        {
+          "word": "excuse",
+          "zh": "v. 原谅；宽恕"
+        },
+        {
+          "word": "excuse me",
+          "zh": "劳驾；请原谅"
+        },
+        {
+          "word": "over there",
+          "zh": "在那边"
+        },
+        {
+          "word": "just",
+          "zh": "adv. 只是；正好"
+        },
+        {
+          "word": "T-shirt",
+          "zh": "n. T恤衫"
+        },
+        {
+          "word": "belong",
+          "zh": "v. 应在（某处）"
+        },
+        {
+          "word": "belong to",
+          "zh": "属于（某人）"
+        },
+        {
+          "word": "working",
+          "zh": "adj. 工作的"
+        },
+        {
+          "word": "working day",
+          "zh": "工作日"
+        },
+        {
+          "word": "full of",
+          "zh": "有许多；充满"
+        },
+        {
+          "word": "energy",
+          "zh": "n. 精力；能量"
+        },
+        {
+          "word": "group",
+          "zh": "n. 组；群"
+        },
+        {
+          "word": "skateboard",
+          "zh": "n. 滑板"
+        },
+        {
+          "word": "encourage",
+          "zh": "v. 鼓励；激励"
+        },
+        {
+          "word": "trick",
+          "zh": "n. 技巧；戏法"
+        },
+        {
+          "word": "succeed",
+          "zh": "v. 成功；达到目标"
+        },
+        {
+          "word": "skateboarding",
+          "zh": "n. 滑板运动"
+        },
+        {
+          "word": "goal",
+          "zh": "n. 目标；目的"
+        },
+        {
+          "word": "sit-up",
+          "zh": "n. 仰卧起坐"
+        },
+        {
+          "word": "work out",
+          "zh": "锻炼"
+        },
+        {
+          "word": "app (= application)",
+          "zh": "n. 应用程序"
+        },
+        {
+          "word": "progress",
+          "zh": "n. 进步；进展"
+        },
+        {
+          "word": "match",
+          "zh": "n. 比赛；竞赛"
+        },
+        {
+          "word": "team",
+          "zh": "n. 队；组"
+        },
+        {
+          "word": "lose",
+          "zh": "v. 输掉；丢失"
+        },
+        {
+          "word": "teenager",
+          "zh": "n. 青少年"
+        },
+        {
+          "word": "Steve",
+          "zh": "史蒂夫"
+        }
+      ],
+      "patterns": [
+        "How often do you ...? — I ... once/twice a week.",
+        "Whose ... is this? — It's mine/yours/his/hers.",
+        "Is this ... yours? — Yes, it's mine. / No, it's ...'s."
+      ],
+      "topics": [
+        "运动",
+        "健康",
+        "锻炼习惯"
+      ],
+      "grammar": [
+        "名词性物主代词",
+        "频度副词与频率短语（once a week）",
+        "How often 引导的问句"
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4 Eat Well",
+      "book_pages": "25-32",
+      "knowledge": [
+        {
+          "code": "english.g7b.v1.u4.k1",
+          "point": "谈论三餐吃什么",
+          "pages": "26-27"
+        },
+        {
+          "code": "english.g7b.v1.u4.k2",
+          "point": "用 Would you like ... or ...? 询问选择",
+          "pages": "26-27"
+        },
+        {
+          "code": "english.g7b.v1.u4.k3",
+          "point": "区分可数名词与不可数名词谈食物饮料",
+          "pages": "29"
+        },
+        {
+          "code": "english.g7b.v1.u4.k4",
+          "point": "了解不良饮食习惯的危害",
+          "pages": "30-31"
+        },
+        {
+          "code": "english.g7b.v1.u4.k5",
+          "point": "设计一份健康菜单",
+          "pages": "32"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "watermelon",
+          "zh": "n. 西瓜"
+        },
+        {
+          "word": "cabbage",
+          "zh": "n. 卷心菜"
+        },
+        {
+          "word": "mutton",
+          "zh": "n. 羊肉"
+        },
+        {
+          "word": "cookie",
+          "zh": "n. 曲奇饼"
+        },
+        {
+          "word": "onion",
+          "zh": "n. 洋葱；葱头"
+        },
+        {
+          "word": "dumpling",
+          "zh": "n. 饺子"
+        },
+        {
+          "word": "coffee",
+          "zh": "n. 咖啡"
+        },
+        {
+          "word": "bean",
+          "zh": "n. 豆"
+        },
+        {
+          "word": "chip",
+          "zh": "n. 炸薯条"
+        },
+        {
+          "word": "fish and chips",
+          "zh": "炸鱼薯条"
+        },
+        {
+          "word": "salad",
+          "zh": "n. 沙拉；色拉"
+        },
+        {
+          "word": "porridge",
+          "zh": "n. 粥；麦片粥"
+        },
+        {
+          "word": "waiter",
+          "zh": "n.（男）服务员"
+        },
+        {
+          "word": "What about …?",
+          "zh": "……怎么样？"
+        },
+        {
+          "word": "taste",
+          "zh": "v. 有……味道；尝 n. 味道"
+        },
+        {
+          "word": "anything",
+          "zh": "pron. 某事物；任何事物"
+        },
+        {
+          "word": "dish",
+          "zh": "n. 一道菜；盘子"
+        },
+        {
+          "word": "choice",
+          "zh": "n. 选择"
+        },
+        {
+          "word": "meal",
+          "zh": "n. 一餐所吃的食物；一餐"
+        },
+        {
+          "word": "pork",
+          "zh": "n. 猪肉"
+        },
+        {
+          "word": "strawberry",
+          "zh": "n. 草莓"
+        },
+        {
+          "word": "menu",
+          "zh": "n. 菜单"
+        },
+        {
+          "word": "customer",
+          "zh": "n. 顾客"
+        },
+        {
+          "word": "serve",
+          "zh": "v. 提供；服务"
+        },
+        {
+          "word": "waitress",
+          "zh": "n. 女服务员"
+        },
+        {
+          "word": "sir",
+          "zh": "n. 先生"
+        },
+        {
+          "word": "bill",
+          "zh": "n. 账单；钞票"
+        },
+        {
+          "word": "go with",
+          "zh": "搭配；相配"
+        },
+        {
+          "word": "instead",
+          "zh": "adv. 反而；代替"
+        },
+        {
+          "word": "pear",
+          "zh": "n. 梨"
+        },
+        {
+          "word": "too much",
+          "zh": "太多"
+        },
+        {
+          "word": "sugar",
+          "zh": "n. 糖"
+        },
+        {
+          "word": "newsletter",
+          "zh": "n. 内部通讯；简讯"
+        },
+        {
+          "word": "improve",
+          "zh": "v. 改进；改善"
+        },
+        {
+          "word": "habit",
+          "zh": "n. 习惯"
+        },
+        {
+          "word": "fast food",
+          "zh": "快餐"
+        },
+        {
+          "word": "salt",
+          "zh": "n. 盐"
+        },
+        {
+          "word": "fat",
+          "zh": "n. 脂肪 adj. 肥胖的"
+        },
+        {
+          "word": "weight",
+          "zh": "n. 体重；重量"
+        },
+        {
+          "word": "hamburger",
+          "zh": "n. 汉堡包"
+        },
+        {
+          "word": "cause",
+          "zh": "v. 造成；导致"
+        },
+        {
+          "word": "heart",
+          "zh": "n. 心脏；中心"
+        },
+        {
+          "word": "balanced",
+          "zh": "adj. 均衡的；平衡的"
+        },
+        {
+          "word": "too … to",
+          "zh": "太……以至于不能"
+        },
+        {
+          "word": "sleepy",
+          "zh": "adj. 困倦的；想睡的"
+        },
+        {
+          "word": "after all",
+          "zh": "毕竟；终归"
+        },
+        {
+          "word": "away",
+          "zh": "adv. 离开；在别处"
+        },
+        {
+          "word": "poor",
+          "zh": "adj. 不好的；贫穷的；可怜的"
+        },
+        {
+          "word": "result",
+          "zh": "n. 后果；结果"
+        },
+        {
+          "word": "article",
+          "zh": "n. 文章；冠词"
+        },
+        {
+          "word": "common",
+          "zh": "adj. 共同的；普遍的"
+        },
+        {
+          "word": "among",
+          "zh": "prep. 在……中；……之一"
+        },
+        {
+          "word": "soft",
+          "zh": "adj. 柔和的；柔软的"
+        },
+        {
+          "word": "soft drink",
+          "zh": "软饮料（不含酒精）"
+        },
+        {
+          "word": "enough",
+          "zh": "adj. 足够的；充足的 adv. 足够地；充分地 pron. 足够；充分"
+        },
+        {
+          "word": "thirsty",
+          "zh": "adj. 渴的"
+        },
+        {
+          "word": "Gongbao chicken",
+          "zh": "宫保鸡丁"
+        },
+        {
+          "word": "America",
+          "zh": "美国；美洲"
+        },
+        {
+          "word": "Dongpo pork",
+          "zh": "东坡肉"
+        },
+        {
+          "word": "Joy Clinic",
+          "zh": "快乐诊所"
+        }
+      ],
+      "patterns": [
+        "What do you have for breakfast/lunch/dinner? — I have ...",
+        "Would you like ... or ...? — I'd like ...",
+        "What about ...? / How about ...?"
+      ],
+      "topics": [
+        "饮食",
+        "健康饮食",
+        "餐馆点餐"
+      ],
+      "grammar": [
+        "选择疑问句及其语调",
+        "可数名词与不可数名词",
+        "some / any 的用法"
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit 5 Here and Now",
+      "book_pages": "33-40",
+      "knowledge": [
+        {
+          "code": "english.g7b.v1.u5.k1",
+          "point": "用现在进行时谈论此刻正在发生的事",
+          "pages": "34-35"
+        },
+        {
+          "code": "english.g7b.v1.u5.k2",
+          "point": "学会拨打和接听电话",
+          "pages": "34-36"
+        },
+        {
+          "code": "english.g7b.v1.u5.k3",
+          "point": "借助时区理解不同城市的时间差",
+          "pages": "34-37"
+        },
+        {
+          "code": "english.g7b.v1.u5.k4",
+          "point": "了解世界各地人们的生活方式",
+          "pages": "38-39"
+        },
+        {
+          "code": "english.g7b.v1.u5.k5",
+          "point": "描述同一时刻不同人在做的事",
+          "pages": "40"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "right now",
+          "zh": "现在；立刻"
+        },
+        {
+          "word": "ride",
+          "zh": "v. 骑 n. 旅程"
+        },
+        {
+          "word": "moment",
+          "zh": "n. 某个时刻；片刻；瞬间"
+        },
+        {
+          "word": "at the moment",
+          "zh": "现在；此刻"
+        },
+        {
+          "word": "work on",
+          "zh": "做；从事"
+        },
+        {
+          "word": "dragon",
+          "zh": "n. 龙"
+        },
+        {
+          "word": "festival",
+          "zh": "n. 节日"
+        },
+        {
+          "word": "hold",
+          "zh": "v. 拿着；抓住"
+        },
+        {
+          "word": "hold on",
+          "zh": "别挂断电话；等一等"
+        },
+        {
+          "word": "voice",
+          "zh": "n. 嗓音；声音"
+        },
+        {
+          "word": "race",
+          "zh": "n. 比赛；竞赛"
+        },
+        {
+          "word": "darling",
+          "zh": "n. 亲爱的；宝贝"
+        },
+        {
+          "word": "somebody",
+          "zh": "pron. 某人；有人"
+        },
+        {
+          "word": "could",
+          "zh": "modal v. 能；可以"
+        },
+        {
+          "word": "message",
+          "zh": "n. 消息；信息"
+        },
+        {
+          "word": "take a message",
+          "zh": "捎个口信"
+        },
+        {
+          "word": "leave a message",
+          "zh": "留个口信"
+        },
+        {
+          "word": "call back",
+          "zh": "回电话"
+        },
+        {
+          "word": "kick",
+          "zh": "v. 踢；踹"
+        },
+        {
+          "word": "wow",
+          "zh": "interj. 哇；呀"
+        },
+        {
+          "word": "online",
+          "zh": "adj. 在线的"
+        },
+        {
+          "word": "shuttlecock",
+          "zh": "n. 羽毛球"
+        },
+        {
+          "word": "sight",
+          "zh": "n. 名胜；风景；视力"
+        },
+        {
+          "word": "exam (= examination)",
+          "zh": "n. 考试"
+        },
+        {
+          "word": "hope",
+          "zh": "v. & n. 希望"
+        },
+        {
+          "word": "forward",
+          "zh": "adv. 向前"
+        },
+        {
+          "word": "look forward to",
+          "zh": "盼望"
+        },
+        {
+          "word": "skate",
+          "zh": "v. 滑冰"
+        },
+        {
+          "word": "happen",
+          "zh": "v. 发生"
+        },
+        {
+          "word": "zone",
+          "zh": "n. 地区；地带；区域"
+        },
+        {
+          "word": "time zone",
+          "zh": "时区"
+        },
+        {
+          "word": "around the world",
+          "zh": "世界各地"
+        },
+        {
+          "word": "rush",
+          "zh": "v. & n. 冲；奔"
+        },
+        {
+          "word": "in a hurry",
+          "zh": "匆忙"
+        },
+        {
+          "word": "shine",
+          "zh": "v. 发光；照耀 n. 光亮"
+        },
+        {
+          "word": "brightly",
+          "zh": "adv. 明亮地"
+        },
+        {
+          "word": "colourful",
+          "zh": "adj. 色彩鲜艳的"
+        },
+        {
+          "word": "slowly",
+          "zh": "adv. 缓慢地"
+        },
+        {
+          "word": "such",
+          "zh": "adj. 这样的；那样的 pron. 这样（那样）的人或事物"
+        },
+        {
+          "word": "such as",
+          "zh": "例如"
+        },
+        {
+          "word": "painting",
+          "zh": "n. 绘画作品；绘画；油画"
+        },
+        {
+          "word": "market",
+          "zh": "n. 市场"
+        },
+        {
+          "word": "side",
+          "zh": "n. 边；侧"
+        },
+        {
+          "word": "side by side",
+          "zh": "并排；并肩地"
+        },
+        {
+          "word": "rush hour",
+          "zh": "（上下班时的）交通高峰期"
+        },
+        {
+          "word": "subway",
+          "zh": "n. 地铁"
+        },
+        {
+          "word": "bright",
+          "zh": "adj. 鲜艳的；明亮的；聪明的"
+        },
+        {
+          "word": "drop",
+          "zh": "v. 运送；落下 n. 滴；下降"
+        },
+        {
+          "word": "drop off",
+          "zh": "（开车）把某人送到某处"
+        },
+        {
+          "word": "passenger",
+          "zh": "n. 乘客"
+        },
+        {
+          "word": "central",
+          "zh": "adj. 中心的；中央的"
+        },
+        {
+          "word": "explain",
+          "zh": "v. 解释；说明"
+        },
+        {
+          "word": "take part in",
+          "zh": "参加"
+        },
+        {
+          "word": "tour",
+          "zh": "n. & v. 旅行；旅游"
+        },
+        {
+          "word": "sunshine",
+          "zh": "n. 阳光"
+        },
+        {
+          "word": "drive",
+          "zh": "v. 开车；驾驶"
+        },
+        {
+          "word": "Adam",
+          "zh": "亚当"
+        },
+        {
+          "word": "Dragon Boat Festival",
+          "zh": "端午节"
+        },
+        {
+          "word": "Beth",
+          "zh": "贝丝"
+        },
+        {
+          "word": "Nairobi",
+          "zh": "内罗毕（肯尼亚首都）"
+        },
+        {
+          "word": "New York",
+          "zh": "纽约"
+        },
+        {
+          "word": "Kenya",
+          "zh": "肯尼亚"
+        },
+        {
+          "word": "USA",
+          "zh": "美国"
+        },
+        {
+          "word": "Central Park",
+          "zh": "中央公园"
+        }
+      ],
+      "patterns": [
+        "What are you doing? — I'm ...ing.",
+        "Hello, this is ... speaking. / Can I speak to ...?",
+        "What time is it in ...? — It's ..."
+      ],
+      "topics": [
+        "此时此刻",
+        "电话交流",
+        "时区与生活"
+      ],
+      "grammar": [
+        "现在进行时（1）：be + 动词-ing",
+        "动词 -ing 形式的构成规则",
+        "打电话的固定用语"
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Unit 6 Rain or Shine",
+      "book_pages": "41-48",
+      "knowledge": [
+        {
+          "code": "english.g7b.v1.u6.k1",
+          "point": "认读天气词汇并描述天气",
+          "pages": "42-43"
+        },
+        {
+          "code": "english.g7b.v1.u6.k2",
+          "point": "用 What's the weather like? 询问天气",
+          "pages": "42"
+        },
+        {
+          "code": "english.g7b.v1.u6.k3",
+          "point": "用现在进行时和一般现在时谈天气中的活动",
+          "pages": "45"
+        },
+        {
+          "code": "english.g7b.v1.u6.k4",
+          "point": "了解天气对人们生活与情绪的影响",
+          "pages": "46-47"
+        },
+        {
+          "code": "english.g7b.v1.u6.k5",
+          "point": "制作并播报一则天气预报",
+          "pages": "48"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "rain or shine",
+          "zh": "不论是雨或是晴；不管发生什么事"
+        },
+        {
+          "word": "affect",
+          "zh": "v. 影响"
+        },
+        {
+          "word": "dry",
+          "zh": "adj. 干的；干旱的"
+        },
+        {
+          "word": "lightning",
+          "zh": "n. 闪电"
+        },
+        {
+          "word": "stormy",
+          "zh": "adj. 有暴风雨（或暴风雪）的"
+        },
+        {
+          "word": "north",
+          "zh": "n. 北部；北；北方"
+        },
+        {
+          "word": "west",
+          "zh": "n. 西部；西；西方"
+        },
+        {
+          "word": "south",
+          "zh": "n. 南部；南；南方"
+        },
+        {
+          "word": "east",
+          "zh": "n. 东部；东；东方"
+        },
+        {
+          "word": "stay in",
+          "zh": "待在家里；没有外出"
+        },
+        {
+          "word": "lucky",
+          "zh": "adj. 运气好的；带来好运的"
+        },
+        {
+          "word": "lucky you",
+          "zh": "你真幸运"
+        },
+        {
+          "word": "sunbathe",
+          "zh": "v. 沐日光浴；晒太阳"
+        },
+        {
+          "word": "some day",
+          "zh": "将来；有朝一日"
+        },
+        {
+          "word": "temperature",
+          "zh": "n. 温度"
+        },
+        {
+          "word": "snowman",
+          "zh": "n. (pl. snowmen ) 雪人"
+        },
+        {
+          "word": "heavily",
+          "zh": "adv. 大量地；沉重地"
+        },
+        {
+          "word": "snowy",
+          "zh": "adj. 下雪的；雪白的"
+        },
+        {
+          "word": "beach volleyball",
+          "zh": "沙滩排球"
+        },
+        {
+          "word": "high",
+          "zh": "adv. & adj. 高"
+        },
+        {
+          "word": "freezing",
+          "zh": "adj. 极冷的；冰冻的"
+        },
+        {
+          "word": "tourist",
+          "zh": "n. 旅行者；观光客"
+        },
+        {
+          "word": "mount",
+          "zh": "n. （在现代英语里仅用于地名）山；山峰"
+        },
+        {
+          "word": "cloud",
+          "zh": "n. 云；云彩"
+        },
+        {
+          "word": "feel like",
+          "zh": "感觉像"
+        },
+        {
+          "word": "magical",
+          "zh": "adj. 魔法的；神奇的"
+        },
+        {
+          "word": "rock",
+          "zh": "n. 岩石"
+        },
+        {
+          "word": "rest",
+          "zh": "n. 休息；剩余部分"
+        },
+        {
+          "word": "area",
+          "zh": "n. 场地；地区"
+        },
+        {
+          "word": "rest area",
+          "zh": "休息区"
+        },
+        {
+          "word": "make progress",
+          "zh": "取得进展"
+        },
+        {
+          "word": "although",
+          "zh": "conj. 虽然；尽管"
+        },
+        {
+          "word": "still",
+          "zh": "adv. 还；仍然"
+        },
+        {
+          "word": "in high spirits",
+          "zh": "情绪高涨；兴高采烈"
+        },
+        {
+          "word": "experience",
+          "zh": "n. 经历；经验 v. 经历"
+        },
+        {
+          "word": "through",
+          "zh": "prep. 穿过；凭借"
+        },
+        {
+          "word": "glad",
+          "zh": "adj. 高兴的"
+        },
+        {
+          "word": "peak",
+          "zh": "n. 山顶；顶点"
+        },
+        {
+          "word": "grey (AmE gray)",
+          "zh": "adj. 灰色的"
+        },
+        {
+          "word": "because of",
+          "zh": "因为"
+        },
+        {
+          "word": "fog",
+          "zh": "n. 雾"
+        },
+        {
+          "word": "ground",
+          "zh": "n.地面"
+        },
+        {
+          "word": "wet",
+          "zh": "adj. 湿的"
+        },
+        {
+          "word": "tiring",
+          "zh": "adj. 令人疲倦的；累人的"
+        },
+        {
+          "word": "seem",
+          "zh": "v. 似乎；好像"
+        },
+        {
+          "word": "sunlight",
+          "zh": "n. 阳光；日光"
+        },
+        {
+          "word": "at the top",
+          "zh": "在顶部；在顶端"
+        },
+        {
+          "word": "description",
+          "zh": "n. 描述；说明"
+        },
+        {
+          "word": "mountain",
+          "zh": "n. 山；高山"
+        },
+        {
+          "word": "at the start",
+          "zh": "开始；起初"
+        },
+        {
+          "word": "end",
+          "zh": "n. 末尾；结束"
+        },
+        {
+          "word": "at the end",
+          "zh": "最后；在末尾"
+        },
+        {
+          "word": "storm",
+          "zh": "n. 暴风雨；暴风雪"
+        },
+        {
+          "word": "pour",
+          "zh": "v. 倾倒；倒出"
+        },
+        {
+          "word": "wind",
+          "zh": "n. 风"
+        },
+        {
+          "word": "shout",
+          "zh": "v. & n. 喊叫；呼唤"
+        },
+        {
+          "word": "run after",
+          "zh": "追逐"
+        },
+        {
+          "word": "Anna",
+          "zh": "安娜"
+        },
+        {
+          "word": "John",
+          "zh": "约翰"
+        },
+        {
+          "word": "Stockholm",
+          "zh": "斯德哥尔摩（瑞典首都）"
+        },
+        {
+          "word": "Mount Huangshan",
+          "zh": "黄山"
+        },
+        {
+          "word": "Bright Peak",
+          "zh": "光明顶"
+        }
+      ],
+      "patterns": [
+        "What's the weather like (in ...)? — It's ...",
+        "How's it going? — Not bad.",
+        "What are you doing (now)? — I'm ...ing. / I usually ... when it's ..."
+      ],
+      "topics": [
+        "天气",
+        "活动与情绪",
+        "天气播报"
+      ],
+      "grammar": [
+        "现在进行时（2）与一般现在时对比",
+        "天气形容词（sunny、windy、cloudy）",
+        "How's the weather? 等句式"
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "Unit 7 A Day to Remember",
+      "book_pages": "49-56",
+      "knowledge": [
+        {
+          "code": "english.g7b.v1.u7.k1",
+          "point": "用一般过去时谈论过去发生的事",
+          "pages": "50-51"
+        },
+        {
+          "code": "english.g7b.v1.u7.k2",
+          "point": "谈论学校研学与劳动实践经历",
+          "pages": "50-52"
+        },
+        {
+          "code": "english.g7b.v1.u7.k3",
+          "point": "掌握规则与不规则动词的过去式",
+          "pages": "53"
+        },
+        {
+          "code": "english.g7b.v1.u7.k4",
+          "point": "学写日记",
+          "pages": "54-55"
+        },
+        {
+          "code": "english.g7b.v1.u7.k5",
+          "point": "反思特别经历带来的收获",
+          "pages": "56"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "meet up",
+          "zh": "碰头；相聚"
+        },
+        {
+          "word": "museum",
+          "zh": "n. 博物馆"
+        },
+        {
+          "word": "exhibition",
+          "zh": "n. 展览"
+        },
+        {
+          "word": "direction",
+          "zh": "n. 方向"
+        },
+        {
+          "word": "trip",
+          "zh": "n. 旅行"
+        },
+        {
+          "word": "wastewater",
+          "zh": "n. 废水"
+        },
+        {
+          "word": "plant",
+          "zh": "n. 工厂"
+        },
+        {
+          "word": "into",
+          "zh": "prep. 到……里面；进入"
+        },
+        {
+          "word": "screen",
+          "zh": "n. 滤网；隔板；屏障"
+        },
+        {
+          "word": "remove",
+          "zh": "v. 移开；拿走"
+        },
+        {
+          "word": "piece",
+          "zh": "n. 片；块"
+        },
+        {
+          "word": "waste",
+          "zh": "n. 废弃物 v. 浪费"
+        },
+        {
+          "word": "machine",
+          "zh": "n. 机器"
+        },
+        {
+          "word": "germ",
+          "zh": "n. 微生物；细菌"
+        },
+        {
+          "word": "step",
+          "zh": "n. 步骤；脚步"
+        },
+        {
+          "word": "used to",
+          "zh": "过去常常（做）"
+        },
+        {
+          "word": "realize (= realise)",
+          "zh": "v. 认识到；实现"
+        },
+        {
+          "word": "inside",
+          "zh": "prep. 在……里面 adv. 在里面"
+        },
+        {
+          "word": "go on a trip",
+          "zh": "去旅行"
+        },
+        {
+          "word": "process",
+          "zh": "n. 过程"
+        },
+        {
+          "word": "theatre",
+          "zh": "n. 戏院；剧场；电影院"
+        },
+        {
+          "word": "factory",
+          "zh": "n. 工厂"
+        },
+        {
+          "word": "terrible",
+          "zh": "adj. 糟糕的"
+        },
+        {
+          "word": "actor",
+          "zh": "n. 演员"
+        },
+        {
+          "word": "gun",
+          "zh": "n. 枪"
+        },
+        {
+          "word": "try on",
+          "zh": "试穿"
+        },
+        {
+          "word": "along",
+          "zh": "prep. 沿着；顺着"
+        },
+        {
+          "word": "road",
+          "zh": "n. 道路"
+        },
+        {
+          "word": "create",
+          "zh": "v. 创造"
+        },
+        {
+          "word": "record",
+          "zh": "v. 记录 n. 记录"
+        },
+        {
+          "word": "thought",
+          "zh": "n. 想法"
+        },
+        {
+          "word": "skill",
+          "zh": "n. 技能"
+        },
+        {
+          "word": "write down",
+          "zh": "写下；记下"
+        },
+        {
+          "word": "explore",
+          "zh": "v. 探索"
+        },
+        {
+          "word": "tent",
+          "zh": "n. 帐篷"
+        },
+        {
+          "word": "cucumber",
+          "zh": "n. 黄瓜"
+        },
+        {
+          "word": "from … to …",
+          "zh": "从……到……"
+        },
+        {
+          "word": "straight",
+          "zh": "adv. 直接；立即；笔直地 adj. 直的"
+        },
+        {
+          "word": "fill",
+          "zh": "v. 装满；盛满"
+        },
+        {
+          "word": "basket",
+          "zh": "n. 篮子；筐"
+        },
+        {
+          "word": "teach",
+          "zh": "v. (taught ) 教"
+        },
+        {
+          "word": "branch",
+          "zh": "n. 分支；树枝"
+        },
+        {
+          "word": "leaf",
+          "zh": "n. (pl. leaves ) 叶；叶子"
+        },
+        {
+          "word": "finally",
+          "zh": "adv. 终于"
+        },
+        {
+          "word": "think of",
+          "zh": "考虑；想起"
+        },
+        {
+          "word": "grain",
+          "zh": "n. 谷物；谷粒"
+        },
+        {
+          "word": "fresh",
+          "zh": "adj. 新鲜的"
+        },
+        {
+          "word": "certainly",
+          "zh": "adv. 肯定；当然"
+        },
+        {
+          "word": "diary",
+          "zh": "n. 日记；日记本"
+        },
+        {
+          "word": "entry",
+          "zh": "n. （日记的）一则；入口"
+        },
+        {
+          "word": "agree",
+          "zh": "v. 赞成；同意"
+        },
+        {
+          "word": "agree with",
+          "zh": "赞成；同意"
+        }
+      ],
+      "patterns": [
+        "How was your ...? — It was ...",
+        "What did you do? — We ...",
+        "Did you ...? — Yes, I did. / No, I didn't."
+      ],
+      "topics": [
+        "难忘的一天",
+        "研学与劳动",
+        "日记"
+      ],
+      "grammar": [
+        "一般过去时（1）：肯定、否定与疑问",
+        "规则动词过去式及读音",
+        "不规则动词过去式"
+      ]
+    },
+    {
+      "unit": 8,
+      "title": "Unit 8 Once upon a Time",
+      "book_pages": "57-64",
+      "knowledge": [
+        {
+          "code": "english.g7b.v1.u8.k1",
+          "point": "讲述故事并谈论从中得到的启示",
+          "pages": "58-59"
+        },
+        {
+          "code": "english.g7b.v1.u8.k2",
+          "point": "用一般过去时与一般现在时讲故事",
+          "pages": "61"
+        },
+        {
+          "code": "english.g7b.v1.u8.k3",
+          "point": "了解中外流传的经典小故事",
+          "pages": "62-63"
+        },
+        {
+          "code": "english.g7b.v1.u8.k4",
+          "point": "为故事续写结尾",
+          "pages": "62-63"
+        },
+        {
+          "code": "english.g7b.v1.u8.k5",
+          "point": "创编并表演一个短剧",
+          "pages": "64"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "upon",
+          "zh": "prep. 在……上"
+        },
+        {
+          "word": "once upon a time",
+          "zh": "从前；很久以前"
+        },
+        {
+          "word": "bite",
+          "zh": "v. (bit ) 咬；咬伤"
+        },
+        {
+          "word": "bite through",
+          "zh": "咬穿"
+        },
+        {
+          "word": "net",
+          "zh": "n. 网；网状物"
+        },
+        {
+          "word": "hunter",
+          "zh": "n. 猎人；搜寻者"
+        },
+        {
+          "word": "promise",
+          "zh": "v. 承诺；保证 n. 承诺；诺言"
+        },
+        {
+          "word": "long ago",
+          "zh": "很久以前"
+        },
+        {
+          "word": "war",
+          "zh": "n. 战争"
+        },
+        {
+          "word": "neighbour",
+          "zh": "n. 邻居"
+        },
+        {
+          "word": "wise",
+          "zh": "adj. 明智的；高明的"
+        },
+        {
+          "word": "emperor",
+          "zh": "n. 皇帝"
+        },
+        {
+          "word": "lie",
+          "zh": "v. 撒谎 n. 谎言"
+        },
+        {
+          "word": "pretend",
+          "zh": "v. 假装；伪装"
+        },
+        {
+          "word": "official",
+          "zh": "n. 官员；高级职员"
+        },
+        {
+          "word": "silly",
+          "zh": "adj. 愚蠢的；傻的"
+        },
+        {
+          "word": "decide",
+          "zh": "v. 决定"
+        },
+        {
+          "word": "praise",
+          "zh": "v. & n.赞美；表扬"
+        },
+        {
+          "word": "afraid",
+          "zh": "adj. 害怕的；担心的"
+        },
+        {
+          "word": "suddenly",
+          "zh": "adv. 突然地；出乎意料地"
+        },
+        {
+          "word": "at first",
+          "zh": "起初；最初"
+        },
+        {
+          "word": "truth",
+          "zh": "n. 真相；事实"
+        },
+        {
+          "word": "tell the truth",
+          "zh": "说实话"
+        },
+        {
+          "word": "make money",
+          "zh": "赚钱"
+        },
+        {
+          "word": "true",
+          "zh": "adj. 符合事实的；真正的"
+        },
+        {
+          "word": "hate",
+          "zh": "v. 不喜欢；厌恶；讨厌"
+        },
+        {
+          "word": "get out",
+          "zh": "逃脱；离开"
+        },
+        {
+          "word": "king",
+          "zh": "n. 君主；国王"
+        },
+        {
+          "word": "artist",
+          "zh": "n. 美术家；艺术家"
+        },
+        {
+          "word": "quickly",
+          "zh": "adv. 快速地；很快"
+        },
+        {
+          "word": "smile",
+          "zh": "v. 微笑 n. 微笑；笑容"
+        },
+        {
+          "word": "all over",
+          "zh": "到处；遍及"
+        },
+        {
+          "word": "ugly",
+          "zh": "adj. 丑陋的；难看的"
+        },
+        {
+          "word": "duckling",
+          "zh": "n. 小鸭子"
+        },
+        {
+          "word": "real",
+          "zh": "adj. 真的；真正的"
+        },
+        {
+          "word": "laugh at",
+          "zh": "嘲笑"
+        },
+        {
+          "word": "go away",
+          "zh": "走开"
+        },
+        {
+          "word": "search",
+          "zh": "v. 寻找；搜寻"
+        },
+        {
+          "word": "search for",
+          "zh": "寻找"
+        },
+        {
+          "word": "hen",
+          "zh": "n. 母鸡"
+        },
+        {
+          "word": "hopefully",
+          "zh": "adv. 有希望地"
+        },
+        {
+          "word": "purr",
+          "zh": "v. （猫）发出呼噜声"
+        },
+        {
+          "word": "lay",
+          "zh": "v. (laid ) 下（蛋）；放置；搁"
+        },
+        {
+          "word": "swan",
+          "zh": "n. 天鹅"
+        },
+        {
+          "word": "feather",
+          "zh": "n. 羽毛"
+        },
+        {
+          "word": "to sb’s surprise",
+          "zh": "出乎某人的意料"
+        },
+        {
+          "word": "size",
+          "zh": "n. 大小；尺寸"
+        },
+        {
+          "word": "only if",
+          "zh": "只有"
+        },
+        {
+          "word": "fisherman",
+          "zh": "n. (pl. fishermen ) 渔夫"
+        },
+        {
+          "word": "fishing",
+          "zh": "n. 钓鱼；捕鱼"
+        },
+        {
+          "word": "come out",
+          "zh": "出现；盛开"
+        },
+        {
+          "word": "genie",
+          "zh": "n. 妖怪；鬼"
+        },
+        {
+          "word": "die",
+          "zh": "v. 死亡；消失"
+        },
+        {
+          "word": "make a promise",
+          "zh": "许下诺言"
+        },
+        {
+          "word": "someone",
+          "zh": "pron. 某人；有人"
+        },
+        {
+          "word": "set",
+          "zh": "v. 使处于某种状况；使开始"
+        },
+        {
+          "word": "set … free",
+          "zh": "释放"
+        },
+        {
+          "word": "rich",
+          "zh": "adj. 富有的；富含……的"
+        },
+        {
+          "word": "powerful",
+          "zh": "adj. 强大的；有影响力的"
+        },
+        {
+          "word": "anyone",
+          "zh": "pron. 任何人；某个人"
+        },
+        {
+          "word": "instead of",
+          "zh": "而不是；代替"
+        },
+        {
+          "word": "succeed in doing sth",
+          "zh": "成功做成某事"
+        },
+        {
+          "word": "himself",
+          "zh": "pron. 他自己；他本人"
+        },
+        {
+          "word": "in the end",
+          "zh": "最后；终究"
+        },
+        {
+          "word": "Hans Christian Andersen",
+          "zh": "汉斯· 克里斯蒂安· 安徒生"
+        }
+      ],
+      "patterns": [
+        "Once upon a time, there was/were ...",
+        "What happened next? — ...",
+        "At last/In the end, ..."
+      ],
+      "topics": [
+        "故事",
+        "中外文化",
+        "品格"
+      ],
+      "grammar": [
+        "一般过去时（2）：叙事中的连接词",
+        "There was / There were",
+        "讲故事时一般现在时与过去时的切换"
+      ]
+    }
+  ],
+  "gaps": [
+    "时区与时间换算（Here and Now）需要地图/时钟操作玩法，现有题型无法承载。",
+    "天气播报、电话对话、故事表演需要开放式口语输出与评测，read_along 只跟读不评分，dialogue 只能选句。",
+    "日记、故事续写、菜单设计等写作与创作任务，现有题型没有写作批改。"
+  ],
+  "notes": [
+    "偏移 9 已用目录页与正文页脚页码核对，一致。",
+    "单元内 Section A/B、Pronunciation、Grammar Focus、Vocabulary、Project 页码按各单元固定版式（Section A 第 2 页起、Section B 第 6 页起）逐单元核对，一致；Section 标题为图片，文字层只有题号。",
+    "vocabulary 取自书后「Vocabulary in Each Unit」，含专有名词；重点词粗体在文字层无法识别，未标 core。",
+    "书后 Irregular Verbs 表未录入。"
+  ]
+}

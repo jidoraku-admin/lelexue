@@ -1,0 +1,827 @@
+{
+  "key": "english-g5a",
+  "subject": "english",
+  "volume": "五年级上册",
+  "stage": "小学",
+  "source": {
+    "file": "小学_英语_人教版（主编：吴欣）_五年级_（根据2022年版课程标准修订）义务教育教科书•英语_五年级上册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订（PEP，主编吴欣）",
+    "pdf_pages": 95,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1 Different friends",
+      "book_pages": "2-13",
+      "knowledge": [
+        {
+          "code": "english.g5a.v1.u1.k1",
+          "point": "用 What's he/she like? 询问人物特点",
+          "pages": "4"
+        },
+        {
+          "code": "english.g5a.v1.u1.k2",
+          "point": "用 clever、hard-working 等形容词描述朋友",
+          "pages": "4-5"
+        },
+        {
+          "code": "english.g5a.v1.u1.k3",
+          "point": "用 Is he/she good at ...? 询问特长",
+          "pages": "4-7"
+        },
+        {
+          "code": "english.g5a.v1.u1.k4",
+          "point": "用 Can you ...? 谈论自己和朋友会做的事",
+          "pages": "7-8"
+        },
+        {
+          "code": "english.g5a.v1.u1.k5",
+          "point": "用思维导图介绍朋友的才能并写出不同之处",
+          "pages": "9-10"
+        },
+        {
+          "code": "english.g5a.v1.u1.k6",
+          "point": "拼读：字母组合 ai / ay 的读音并写句子",
+          "pages": "6"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "team",
+          "zh": "（游戏或运动的）队；（一起工作的）组，班"
+        },
+        {
+          "word": "player",
+          "zh": "运动员；参赛选手"
+        },
+        {
+          "word": "him",
+          "zh": "他"
+        },
+        {
+          "word": "lovely",
+          "zh": "美丽的；优美的"
+        },
+        {
+          "word": "clever",
+          "zh": "聪明的；聪颖的"
+        },
+        {
+          "word": "young",
+          "zh": "幼小的；年轻的"
+        },
+        {
+          "word": "hard-working",
+          "zh": "工作努力的；辛勤的"
+        },
+        {
+          "word": "science",
+          "zh": "科学；自然科学"
+        },
+        {
+          "word": "robot",
+          "zh": "机器人"
+        },
+        {
+          "word": "jump",
+          "zh": "跳；跃"
+        },
+        {
+          "word": "rope",
+          "zh": "绳；粗绳"
+        },
+        {
+          "word": "piano",
+          "zh": "钢琴"
+        },
+        {
+          "word": "chess",
+          "zh": "国际象棋"
+        },
+        {
+          "word": "front",
+          "zh": "前部"
+        },
+        {
+          "word": "easy",
+          "zh": "容易的；轻易的"
+        },
+        {
+          "word": "star",
+          "zh": "歌唱（或表演）明星"
+        },
+        {
+          "word": "wonderful",
+          "zh": "令人赞叹的；精彩的；绝妙的"
+        },
+        {
+          "word": "Australia",
+          "zh": "澳大利亚"
+        }
+      ],
+      "patterns": [
+        "What's he/she like? — He's/She's ... and ...",
+        "Is he/she good at ...? — Yes, I think he/she is.",
+        "Can you ...? — Yes, I can. / No, I can't."
+      ],
+      "topics": [
+        "朋友",
+        "性格与才能",
+        "欣赏差异"
+      ],
+      "grammar": [
+        "be good at + 名词/动名词",
+        "can 的一般疑问句及回答",
+        "宾格代词 him / her"
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2 My feelings",
+      "book_pages": "14-25",
+      "knowledge": [
+        {
+          "code": "english.g5a.v1.u2.k1",
+          "point": "认读情绪形容词（sad、worried、excited 等）",
+          "pages": "16-17"
+        },
+        {
+          "code": "english.g5a.v1.u2.k2",
+          "point": "用 You look ... What's the matter? 关心他人",
+          "pages": "16"
+        },
+        {
+          "code": "english.g5a.v1.u2.k3",
+          "point": "说明产生某种情绪的原因",
+          "pages": "16-19"
+        },
+        {
+          "code": "english.g5a.v1.u2.k4",
+          "point": "学会帮助别人解决问题、学会倾听",
+          "pages": "19-21"
+        },
+        {
+          "code": "english.g5a.v1.u2.k5",
+          "point": "读写关于情绪的电子邮件",
+          "pages": "20-22"
+        },
+        {
+          "code": "english.g5a.v1.u2.k6",
+          "point": "拼读：字母组合 ee / ea 的读音并写句子",
+          "pages": "18"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "sad",
+          "zh": "悲哀的；难过的"
+        },
+        {
+          "word": "matter",
+          "zh": "事情；问题"
+        },
+        {
+          "word": "project",
+          "zh": "项目；方案"
+        },
+        {
+          "word": "centre",
+          "zh": "中心"
+        },
+        {
+          "word": "agree",
+          "zh": "同意；赞成"
+        },
+        {
+          "word": "finish",
+          "zh": "完成；做好"
+        },
+        {
+          "word": "worried",
+          "zh": "担心的；担忧的"
+        },
+        {
+          "word": "both",
+          "zh": "两者"
+        },
+        {
+          "word": "excited",
+          "zh": "激动的；兴奋的"
+        },
+        {
+          "word": "wrong",
+          "zh": "错误的"
+        },
+        {
+          "word": "angry",
+          "zh": "愤怒的；生气的"
+        },
+        {
+          "word": "afraid",
+          "zh": "担心；害怕"
+        },
+        {
+          "word": "parent",
+          "zh": "父亲；母亲"
+        },
+        {
+          "word": "ask",
+          "zh": "问；询问"
+        },
+        {
+          "word": "laugh",
+          "zh": "笑"
+        },
+        {
+          "word": "move",
+          "zh": "搬家；移动"
+        },
+        {
+          "word": "yours",
+          "zh": "您的（用于书信结尾的签名前）"
+        }
+      ],
+      "patterns": [
+        "You look .... What's the matter? — It's about ...",
+        "Don't be ... / Why not ...?",
+        "It's important to ..."
+      ],
+      "topics": [
+        "情绪",
+        "交流与沟通",
+        "解决问题"
+      ],
+      "grammar": [
+        "look + 形容词（系动词用法）",
+        "It's important to + 动词原形",
+        "Why not + 动词原形? 提建议"
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3 Work and play",
+      "book_pages": "26-37",
+      "knowledge": [
+        {
+          "code": "english.g5a.v1.u3.k1",
+          "point": "认读星期名称与学科名称",
+          "pages": "28-31"
+        },
+        {
+          "code": "english.g5a.v1.u3.k2",
+          "point": "用 What do you have on ...? 谈论每天的课程",
+          "pages": "28"
+        },
+        {
+          "code": "english.g5a.v1.u3.k3",
+          "point": "用 What do you usually do ...? 谈周末活动",
+          "pages": "31"
+        },
+        {
+          "code": "english.g5a.v1.u3.k4",
+          "point": "用频度副词 usually、often、sometimes 描述习惯",
+          "pages": "31"
+        },
+        {
+          "code": "english.g5a.v1.u3.k5",
+          "point": "举例说明学习与玩耍的平衡",
+          "pages": "31-34"
+        },
+        {
+          "code": "english.g5a.v1.u3.k6",
+          "point": "拼读：字母组合 ie / igh 的读音并写句子",
+          "pages": "30"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "Wednesday",
+          "zh": "星期三"
+        },
+        {
+          "word": "subject",
+          "zh": "科目；学科"
+        },
+        {
+          "word": "Tuesday",
+          "zh": "星期二"
+        },
+        {
+          "word": "Friday",
+          "zh": "星期五"
+        },
+        {
+          "word": "because",
+          "zh": "因为"
+        },
+        {
+          "word": "Monday",
+          "zh": "星期一"
+        },
+        {
+          "word": "Thursday",
+          "zh": "星期四"
+        },
+        {
+          "word": "start",
+          "zh": "开始"
+        },
+        {
+          "word": "usually",
+          "zh": "通常地；经常地"
+        },
+        {
+          "word": "weekend",
+          "zh": "周末"
+        },
+        {
+          "word": "sometimes",
+          "zh": "有时；间或"
+        },
+        {
+          "word": "Saturday",
+          "zh": "星期六"
+        },
+        {
+          "word": "Sunday",
+          "zh": "星期日"
+        },
+        {
+          "word": "lesson",
+          "zh": "课；一节课"
+        },
+        {
+          "word": "evening",
+          "zh": "晚上；傍晚"
+        },
+        {
+          "word": "answer",
+          "zh": "答复；回答"
+        },
+        {
+          "word": "ping-pong",
+          "zh": "乒乓球"
+        },
+        {
+          "word": "night",
+          "zh": "夜；夜晚"
+        },
+        {
+          "word": "visit",
+          "zh": "看望；拜访；参观"
+        },
+        {
+          "word": "grandparent",
+          "zh": "祖父；祖母；外祖父；外祖母"
+        }
+      ],
+      "patterns": [
+        "What do you have on ...s? — I have ...",
+        "What do you usually do at the weekend? — I often/sometimes ...",
+        "Does your ... work on ...? — Yes, he/she does. / No, ..."
+      ],
+      "topics": [
+        "课程表",
+        "周末活动",
+        "劳逸结合"
+      ],
+      "grammar": [
+        "一般现在时与频度副词（always、usually、often、sometimes）",
+        "第三人称单数一般疑问句 Does ...?",
+        "介词 on + 星期"
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4 Healthy habits",
+      "book_pages": "38-49",
+      "knowledge": [
+        {
+          "code": "english.g5a.v1.u4.k1",
+          "point": "用 How can we stay healthy? 讨论健康",
+          "pages": "40"
+        },
+        {
+          "code": "english.g5a.v1.u4.k2",
+          "point": "用 We should ... / You shouldn't ... 提出建议",
+          "pages": "40-43"
+        },
+        {
+          "code": "english.g5a.v1.u4.k3",
+          "point": "分享保护牙齿和眼睛的好习惯",
+          "pages": "43"
+        },
+        {
+          "code": "english.g5a.v1.u4.k4",
+          "point": "把好习惯和坏习惯进行分类",
+          "pages": "43-45"
+        },
+        {
+          "code": "english.g5a.v1.u4.k5",
+          "point": "写出健康生活小贴士",
+          "pages": "45-46"
+        },
+        {
+          "code": "english.g5a.v1.u4.k6",
+          "point": "拼读：字母组合 oa / ow 的读音并写句子",
+          "pages": "42"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "stay",
+          "zh": "待；保持；继续是"
+        },
+        {
+          "word": "should",
+          "zh": "（提出或征询建议）该，可以"
+        },
+        {
+          "word": "flu",
+          "zh": "流行性感冒；流感"
+        },
+        {
+          "word": "else",
+          "zh": "其他的；别的"
+        },
+        {
+          "word": "exercise",
+          "zh": "锻炼；训练；操练"
+        },
+        {
+          "word": "enough",
+          "zh": "足够的；充足的；充分的"
+        },
+        {
+          "word": "if",
+          "zh": "如果；假若；倘若"
+        },
+        {
+          "word": "habit",
+          "zh": "习惯"
+        },
+        {
+          "word": "house",
+          "zh": "房子"
+        },
+        {
+          "word": "show",
+          "zh": "（电视或广播）节目"
+        },
+        {
+          "word": "phone",
+          "zh": "电话；电话机"
+        },
+        {
+          "word": "then",
+          "zh": "那么；因此；既然如此"
+        },
+        {
+          "word": "rest",
+          "zh": "休息；放松"
+        },
+        {
+          "word": "take care of",
+          "zh": "爱护；照顾"
+        },
+        {
+          "word": "check",
+          "zh": "查看；查明"
+        },
+        {
+          "word": "less",
+          "zh": "（与不可数名词连用）较少的，更少的"
+        },
+        {
+          "word": "brush",
+          "zh": "（用刷子）刷净，刷亮，刷平顺"
+        },
+        {
+          "word": "tooth",
+          "zh": "（复数 teeth ）牙；齿"
+        },
+        {
+          "word": "twice",
+          "zh": "两次；两遍"
+        },
+        {
+          "word": "hour",
+          "zh": "小时"
+        },
+        {
+          "word": "free",
+          "zh": "没有安排活动的；空闲的"
+        }
+      ],
+      "patterns": [
+        "How can we stay healthy? — We should ...",
+        "You shouldn't ... so often.",
+        "Brush your teeth twice a day."
+      ],
+      "topics": [
+        "健康习惯",
+        "身体保护",
+        "作息"
+      ],
+      "grammar": [
+        "情态动词 should / shouldn't 表示建议",
+        "频率表达 twice a day、every day",
+        "祈使句给出健康建议"
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit 5 Food we eat",
+      "book_pages": "50-61",
+      "knowledge": [
+        {
+          "code": "english.g5a.v1.u5.k1",
+          "point": "用 What would you like to eat? 点餐",
+          "pages": "52"
+        },
+        {
+          "code": "english.g5a.v1.u5.k2",
+          "point": "用 I'd like ... 表达想吃的食物",
+          "pages": "52"
+        },
+        {
+          "code": "english.g5a.v1.u5.k3",
+          "point": "用 Would you like ...? 礼貌询问并作答",
+          "pages": "52-53"
+        },
+        {
+          "code": "english.g5a.v1.u5.k4",
+          "point": "用 Where does ... come from? 说出食物产地",
+          "pages": "55"
+        },
+        {
+          "code": "english.g5a.v1.u5.k5",
+          "point": "认识植物的根、茎、种子等部分及其用途",
+          "pages": "55-57"
+        },
+        {
+          "code": "english.g5a.v1.u5.k6",
+          "point": "拼读：字母组合 oo 的读音并写句子",
+          "pages": "54"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "hungry",
+          "zh": "感到饿的"
+        },
+        {
+          "word": "beef",
+          "zh": "牛肉"
+        },
+        {
+          "word": "ice cream",
+          "zh": "（一份）冰激凌"
+        },
+        {
+          "word": "little",
+          "zh": "少许；一点"
+        },
+        {
+          "word": "dumpling",
+          "zh": "饺子；汤圆"
+        },
+        {
+          "word": "tea",
+          "zh": "茶叶；茶；茶水"
+        },
+        {
+          "word": "hamburger",
+          "zh": "汉堡包；汉堡牛肉饼"
+        },
+        {
+          "word": "Mrs",
+          "zh": "（用于女子的姓氏或姓名前）太太，夫人"
+        },
+        {
+          "word": "coconut",
+          "zh": "椰子"
+        },
+        {
+          "word": "interesting",
+          "zh": "有趣的；有吸引力的"
+        },
+        {
+          "word": "seed",
+          "zh": "种子；籽"
+        },
+        {
+          "word": "pull",
+          "zh": "拔出；抽出"
+        },
+        {
+          "word": "stem",
+          "zh": "（花草的）茎；（花或叶的）梗，柄"
+        },
+        {
+          "word": "root",
+          "zh": "根；根茎"
+        },
+        {
+          "word": "lotus",
+          "zh": "莲属植物"
+        },
+        {
+          "word": "lake",
+          "zh": "湖；湖泊"
+        },
+        {
+          "word": "world",
+          "zh": "世界；地球；天下"
+        },
+        {
+          "word": "round",
+          "zh": "圆形的；环形的；球形的"
+        },
+        {
+          "word": "different",
+          "zh": "不同的；有区别的；有差异的"
+        },
+        {
+          "word": "way",
+          "zh": "方法；手段；途径；方式"
+        }
+      ],
+      "patterns": [
+        "What would you like to eat/drink? — I'd like ...",
+        "Would you like some ... too? — Yes, please.",
+        "Where does ... come from? — It comes from ..."
+      ],
+      "topics": [
+        "食物",
+        "饮食健康",
+        "植物与食物来源"
+      ],
+      "grammar": [
+        "would like 的陈述与疑问",
+        "some 用于请求/提供的问句",
+        "come from 表示来源"
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Unit 6 Nature and us",
+      "book_pages": "62-73",
+      "knowledge": [
+        {
+          "code": "english.g5a.v1.u6.k1",
+          "point": "认读自然景观（river、forest、mountain 等）",
+          "pages": "64-65"
+        },
+        {
+          "code": "english.g5a.v1.u6.k2",
+          "point": "用 Is there ...? / Are there any ...? 问景观",
+          "pages": "64"
+        },
+        {
+          "code": "english.g5a.v1.u6.k3",
+          "point": "用 There will be ... 描述天气预报",
+          "pages": "67"
+        },
+        {
+          "code": "english.g5a.v1.u6.k4",
+          "point": "谈论恶劣天气与自然灾害并注意安全",
+          "pages": "67-69"
+        },
+        {
+          "code": "english.g5a.v1.u6.k5",
+          "point": "给徒步者写出安全提示",
+          "pages": "69-70"
+        },
+        {
+          "code": "english.g5a.v1.u6.k6",
+          "point": "拼读：字母组合 al / au / aw 的读音并写句子",
+          "pages": "66"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "river",
+          "zh": "河；江"
+        },
+        {
+          "word": "nature",
+          "zh": "自然界；大自然"
+        },
+        {
+          "word": "waterfall",
+          "zh": "瀑布"
+        },
+        {
+          "word": "forest",
+          "zh": "森林；林区"
+        },
+        {
+          "word": "famous",
+          "zh": "著名的；出名的"
+        },
+        {
+          "word": "mountain",
+          "zh": "高山；山岳"
+        },
+        {
+          "word": "wind",
+          "zh": "风；气流"
+        },
+        {
+          "word": "trip",
+          "zh": "（尤指短程往返的）旅行，旅游，出行"
+        },
+        {
+          "word": "dangerous",
+          "zh": "有危险的；不安全的"
+        },
+        {
+          "word": "heavy",
+          "zh": "程度大的；严重的"
+        },
+        {
+          "word": "hotel",
+          "zh": "旅馆；旅社"
+        },
+        {
+          "word": "close",
+          "zh": "关；关闭；闭上"
+        },
+        {
+          "word": "umbrella",
+          "zh": "伞；雨伞"
+        },
+        {
+          "word": "raincoat",
+          "zh": "雨衣"
+        },
+        {
+          "word": "worry",
+          "zh": "担心；担忧；发愁"
+        },
+        {
+          "word": "fine",
+          "zh": "晴朗的"
+        },
+        {
+          "word": "fog",
+          "zh": "雾"
+        },
+        {
+          "word": "flood",
+          "zh": "洪水；水灾"
+        },
+        {
+          "word": "fire",
+          "zh": "火；火灾"
+        },
+        {
+          "word": "know",
+          "zh": "知道；了解"
+        },
+        {
+          "word": "before",
+          "zh": "在……之前"
+        },
+        {
+          "word": "go hiking",
+          "zh": "徒步旅行"
+        },
+        {
+          "word": "bring",
+          "zh": "带……到某处；带来；取来"
+        }
+      ],
+      "patterns": [
+        "Is there a ... in the ...? — Yes, there is. / No, there isn't.",
+        "Are there any ... ? — Yes, there are.",
+        "There will be ... in the afternoon. Don't forget to bring ..."
+      ],
+      "topics": [
+        "大自然",
+        "天气与安全",
+        "户外出行"
+      ],
+      "grammar": [
+        "There be 句型的一般疑问句",
+        "any 用于疑问句和否定句",
+        "There will be 表示将来"
+      ]
+    }
+  ],
+  "gaps": [
+    "每单元要求用目标字母组合「写一句话」（ai/ay、ee/ea 等），需要拼写+造句玩法，现有 transform 只做固定答案短答。",
+    "思维导图、习惯分类（good/bad）、植物部位图等需要拖拽归类/标注图示的玩法，match_game 只能一一配对。",
+    "写电子邮件、健康小贴士、安全提示等写作任务，现有题型没有写作与批改。"
+  ],
+  "notes": [
+    "PEP 吴欣版，现用三上为精通版，版本待定（0055）；精通版五上缺，先按 PEP 整理。",
+    "偏移 5 已用目录页与正文页脚页码核对，一致。",
+    "vocabulary 取自书后 Appendix 2「Words in each unit」；文字层每行都带 *，无法区分课标二级词与黑体，未标 core。",
+    "Unit 2 词表中 finish 一行在文字层前面粘连了重复释义，已按词表原意拆出为独立词条。",
+    "patterns 依据 Appendix 4「Useful expressions」概括为句型结构；Part A/B/C 与 Self-check 页码按固定版式推算并抽查核对。"
+  ]
+}

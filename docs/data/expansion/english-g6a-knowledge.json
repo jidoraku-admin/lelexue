@@ -1,0 +1,902 @@
+{
+  "key": "english-g6a",
+  "subject": "english",
+  "volume": "六年级上册",
+  "stage": "小学",
+  "source": {
+    "file": "小学_英语_人教版（主编：吴欣）_六年级_（根据2022年版课程标准修订）义务教育教科书•英语_六年级上册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订（PEP，主编吴欣）",
+    "pdf_pages": 99,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1 Amazing places",
+      "book_pages": "2-13",
+      "knowledge": [
+        {
+          "code": "english.g6a.v1.u1.k1",
+          "point": "列举并介绍国内外名胜（长城、兵马俑等）",
+          "pages": "4-5"
+        },
+        {
+          "code": "english.g6a.v1.u1.k2",
+          "point": "用 How was your weekend? 询问过去的经历",
+          "pages": "4"
+        },
+        {
+          "code": "english.g6a.v1.u1.k3",
+          "point": "用 Where did you go? 等问句谈旅行",
+          "pages": "6-7"
+        },
+        {
+          "code": "english.g6a.v1.u1.k4",
+          "point": "说出旅行中做了什么以及为什么特别",
+          "pages": "6-9"
+        },
+        {
+          "code": "english.g6a.v1.u1.k5",
+          "point": "写一篇自己的旅行点评",
+          "pages": "9-10"
+        },
+        {
+          "code": "english.g6a.v1.u1.k6",
+          "point": "掌握 go、see、eat 等不规则动词过去式",
+          "pages": "4-8"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "was",
+          "zh": "（be 的第一和第三人称单数过去式）"
+        },
+        {
+          "word": "climb",
+          "zh": "攀登；爬"
+        },
+        {
+          "word": "kilometre",
+          "zh": "（=km）千米；公里"
+        },
+        {
+          "word": "gingerbread house",
+          "zh": "姜饼屋"
+        },
+        {
+          "word": "send",
+          "zh": "邮寄；发送"
+        },
+        {
+          "word": "go",
+          "zh": "（过去式went ）去；走"
+        },
+        {
+          "word": "thousand",
+          "zh": "一千"
+        },
+        {
+          "word": "clay",
+          "zh": "黏土；陶土"
+        },
+        {
+          "word": "see",
+          "zh": "（过去式saw ）看见"
+        },
+        {
+          "word": "village",
+          "zh": "村庄；村镇"
+        },
+        {
+          "word": "eat",
+          "zh": "（过去式ate ）吃"
+        },
+        {
+          "word": "dry",
+          "zh": "干的"
+        },
+        {
+          "word": "take",
+          "zh": "（过去式took ）做（某个动作；和名词连用代替某个动词）"
+        },
+        {
+          "word": "view",
+          "zh": "景色"
+        },
+        {
+          "word": "inspiring",
+          "zh": "鼓舞人心的"
+        },
+        {
+          "word": "bamboo",
+          "zh": "竹；竹子"
+        },
+        {
+          "word": "pumpkin",
+          "zh": "南瓜"
+        },
+        {
+          "word": "restaurant",
+          "zh": "餐馆；餐厅"
+        },
+        {
+          "word": "airport",
+          "zh": "机场"
+        },
+        {
+          "word": "New Zealand",
+          "zh": "新西兰"
+        },
+        {
+          "word": "Hong Kong -Zhuhai- Macao Bridge",
+          "zh": "港珠澳大桥"
+        },
+        {
+          "word": "Paris",
+          "zh": "巴黎"
+        },
+        {
+          "word": "Eiffel Tower",
+          "zh": "埃菲尔铁塔"
+        },
+        {
+          "word": "Terracotta Warriors",
+          "zh": "兵马俑"
+        },
+        {
+          "word": "Jinggangshan Revolution Museum",
+          "zh": "井冈山革命博物馆"
+        },
+        {
+          "word": "the Red Army",
+          "zh": "红军"
+        }
+      ],
+      "patterns": [
+        "How was your ...? — It was great!",
+        "Where did you go ...? — I went to ...",
+        "What did you do there? — We ..."
+      ],
+      "topics": [
+        "名胜古迹",
+        "旅行经历",
+        "游记"
+      ],
+      "grammar": [
+        "一般过去时：be 动词 was/were",
+        "一般过去时：规则动词加 -ed，不规则动词 went/saw/ate",
+        "特殊疑问句 Where/What did you ...?"
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2 Getting together",
+      "book_pages": "14-25",
+      "knowledge": [
+        {
+          "code": "english.g6a.v1.u2.k1",
+          "point": "说出节日或大型活动中人们做的事",
+          "pages": "16-17"
+        },
+        {
+          "code": "english.g6a.v1.u2.k2",
+          "point": "用 Did you ...? 问答过去做过的事",
+          "pages": "16"
+        },
+        {
+          "code": "english.g6a.v1.u2.k3",
+          "point": "描述传统节日里的家庭活动（中秋等）",
+          "pages": "16-19"
+        },
+        {
+          "code": "english.g6a.v1.u2.k4",
+          "point": "用 What did you like about it? 谈感受",
+          "pages": "18"
+        },
+        {
+          "code": "english.g6a.v1.u2.k5",
+          "point": "按顺序写出参加节日或活动的经历",
+          "pages": "21-22"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "paste",
+          "zh": "粘贴"
+        },
+        {
+          "word": "dress",
+          "zh": "穿衣服"
+        },
+        {
+          "word": "gala",
+          "zh": "演出；庆典"
+        },
+        {
+          "word": "count down",
+          "zh": "倒计时"
+        },
+        {
+          "word": "marathon",
+          "zh": "马拉松赛跑"
+        },
+        {
+          "word": "as",
+          "zh": "作为"
+        },
+        {
+          "word": "race",
+          "zh": "赛跑；速度竞赛"
+        },
+        {
+          "word": "run",
+          "zh": "（过去式ran ）跑；奔跑"
+        },
+        {
+          "word": "cheer",
+          "zh": "欢呼；加油"
+        },
+        {
+          "word": "book fair",
+          "zh": "书市"
+        },
+        {
+          "word": "writer",
+          "zh": "作家；作者"
+        },
+        {
+          "word": "read",
+          "zh": "（过去式read ）阅读"
+        },
+        {
+          "word": "make",
+          "zh": "（过去式made ）做；使出现"
+        },
+        {
+          "word": "sing",
+          "zh": "（过去式sang ）唱（歌）；演唱"
+        },
+        {
+          "word": "wear",
+          "zh": "（过去式wore ）穿；戴"
+        },
+        {
+          "word": "yesterday",
+          "zh": "昨天"
+        },
+        {
+          "word": "notice",
+          "zh": "通知"
+        },
+        {
+          "word": "wake",
+          "zh": "（过去式woke ）醒；醒来"
+        },
+        {
+          "word": "later",
+          "zh": "随后；后来"
+        },
+        {
+          "word": "judge",
+          "zh": "裁判"
+        },
+        {
+          "word": "begin",
+          "zh": "（过去式began ）开始"
+        },
+        {
+          "word": "win",
+          "zh": "（过去式won ）获胜"
+        },
+        {
+          "word": "winner",
+          "zh": "获胜的人（或队）；成功者"
+        },
+        {
+          "word": "ever",
+          "zh": "（进行比较时用于加强语气）以往任何时候"
+        },
+        {
+          "word": "exciting",
+          "zh": "令人激动的"
+        }
+      ],
+      "patterns": [
+        "How was your ... holiday? — It was ...",
+        "Did you ...? — Yes, we did. / No, we didn't.",
+        "What did you like about it? — I liked ...ing ..."
+      ],
+      "topics": [
+        "传统节日",
+        "集体活动",
+        "家庭团聚"
+      ],
+      "grammar": [
+        "一般过去时的一般疑问句 Did ...?",
+        "like + 动词-ing",
+        "时间状语 last weekend、yesterday"
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3 Healthy life",
+      "book_pages": "26-37",
+      "knowledge": [
+        {
+          "code": "english.g6a.v1.u3.k1",
+          "point": "用 How do you feel? 询问身体状况",
+          "pages": "28"
+        },
+        {
+          "code": "english.g6a.v1.u3.k2",
+          "point": "描述常见病症（fever、cough、runny nose 等）",
+          "pages": "28-29"
+        },
+        {
+          "code": "english.g6a.v1.u3.k3",
+          "point": "用 Maybe you should ... 给出建议",
+          "pages": "28-30"
+        },
+        {
+          "code": "english.g6a.v1.u3.k4",
+          "point": "说出健康生活的方法（饮食、作息、运动）",
+          "pages": "30-31"
+        },
+        {
+          "code": "english.g6a.v1.u3.k5",
+          "point": "关心他人并写出给朋友的建议",
+          "pages": "33-34"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "cold",
+          "zh": "感冒"
+        },
+        {
+          "word": "ill",
+          "zh": "不舒服；生病的"
+        },
+        {
+          "word": "head",
+          "zh": "头；头部"
+        },
+        {
+          "word": "runny nose",
+          "zh": "流鼻涕"
+        },
+        {
+          "word": "soon",
+          "zh": "很快；马上"
+        },
+        {
+          "word": "fever",
+          "zh": "发烧；发热"
+        },
+        {
+          "word": "cough",
+          "zh": "咳嗽"
+        },
+        {
+          "word": "discuss",
+          "zh": "讨论；商量"
+        },
+        {
+          "word": "diet",
+          "zh": "日常饮食"
+        },
+        {
+          "word": "stay up",
+          "zh": "熬夜"
+        },
+        {
+          "word": "cry",
+          "zh": "哭；哭泣"
+        },
+        {
+          "word": "another",
+          "zh": "另一；不同的（人或事物）"
+        },
+        {
+          "word": "call",
+          "zh": "（给……）打电话"
+        },
+        {
+          "word": "email",
+          "zh": "电子邮件"
+        },
+        {
+          "word": "unhappy",
+          "zh": "不快乐的；难过的"
+        },
+        {
+          "word": "glass",
+          "zh": "一杯（的量）；玻璃"
+        },
+        {
+          "word": "may",
+          "zh": "也许；可能"
+        },
+        {
+          "word": "add",
+          "zh": "补充说；增加"
+        },
+        {
+          "word": "video",
+          "zh": "视频；录像"
+        },
+        {
+          "word": "better",
+          "zh": "舒畅些的；（病势）好转的"
+        }
+      ],
+      "patterns": [
+        "How do you feel? — I feel ill. My head hurts.",
+        "I'm sorry to hear that. Maybe you should ...",
+        "How can we live a healthy life? — We need to ... We should ..."
+      ],
+      "topics": [
+        "身体健康",
+        "疾病与关怀",
+        "健康生活方式"
+      ],
+      "grammar": [
+        "should 提建议",
+        "否定祈使句 Don't stay up late.",
+        "feel + 形容词"
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4 Managing money well",
+      "book_pages": "38-49",
+      "knowledge": [
+        {
+          "code": "english.g6a.v1.u4.k1",
+          "point": "区分需要（need）和想要（want）的东西",
+          "pages": "40-41"
+        },
+        {
+          "code": "english.g6a.v1.u4.k2",
+          "point": "用 How are you going to spend it? 谈零花钱",
+          "pages": "40"
+        },
+        {
+          "code": "english.g6a.v1.u4.k3",
+          "point": "用 be going to 说明购物计划",
+          "pages": "40-42"
+        },
+        {
+          "code": "english.g6a.v1.u4.k4",
+          "point": "制订消费计划并决定买什么",
+          "pages": "42-46"
+        },
+        {
+          "code": "english.g6a.v1.u4.k5",
+          "point": "列出人们使用钱的方式，写出理财小贴士",
+          "pages": "43-46"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "money",
+          "zh": "钱"
+        },
+        {
+          "word": "pocket money",
+          "zh": "零花钱"
+        },
+        {
+          "word": "schoolbag",
+          "zh": "书包"
+        },
+        {
+          "word": "goods",
+          "zh": "商品"
+        },
+        {
+          "word": "drink",
+          "zh": "饮料"
+        },
+        {
+          "word": "service",
+          "zh": "服务"
+        },
+        {
+          "word": "haircut",
+          "zh": "理发；发型"
+        },
+        {
+          "word": "microscope",
+          "zh": "显微镜"
+        },
+        {
+          "word": "lucky",
+          "zh": "幸运的"
+        },
+        {
+          "word": "half",
+          "zh": "一半"
+        },
+        {
+          "word": "save up",
+          "zh": "攒钱"
+        },
+        {
+          "word": "sale",
+          "zh": "特价销售；出售"
+        },
+        {
+          "word": "ticket",
+          "zh": "票"
+        },
+        {
+          "word": "manage",
+          "zh": "管理"
+        },
+        {
+          "word": "sell",
+          "zh": "出售；售卖"
+        },
+        {
+          "word": "jar",
+          "zh": "罐子"
+        },
+        {
+          "word": "for example",
+          "zh": "例如"
+        }
+      ],
+      "patterns": [
+        "How are you going to spend it? — I'm going to buy ...",
+        "What else are you going to buy?",
+        "I need ... I want ..."
+      ],
+      "topics": [
+        "零花钱",
+        "消费与储蓄",
+        "理财"
+      ],
+      "grammar": [
+        "一般将来时 be going to + 动词原形",
+        "need 与 want 的用法",
+        "a pair of 等量词搭配"
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit 5 Exploring space",
+      "book_pages": "50-61",
+      "knowledge": [
+        {
+          "code": "english.g6a.v1.u5.k1",
+          "point": "用 What can you see in the sky? 描述天空",
+          "pages": "52"
+        },
+        {
+          "code": "english.g6a.v1.u5.k2",
+          "point": "认读太空词汇（planet、moon、astronaut 等）",
+          "pages": "52-53"
+        },
+        {
+          "code": "english.g6a.v1.u5.k3",
+          "point": "用 Is there any ...? 等问句了解火星",
+          "pages": "54"
+        },
+        {
+          "code": "english.g6a.v1.u5.k4",
+          "point": "比较地球与火星的事实",
+          "pages": "54-55"
+        },
+        {
+          "code": "english.g6a.v1.u5.k5",
+          "point": "谈论探索太空的方式并写航天员的太空生活",
+          "pages": "57-58"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "planet",
+          "zh": "行星"
+        },
+        {
+          "word": "earth (also Earth)",
+          "zh": "地球"
+        },
+        {
+          "word": "sky",
+          "zh": "天；天空"
+        },
+        {
+          "word": "daytime",
+          "zh": "白天"
+        },
+        {
+          "word": "cloud",
+          "zh": "云"
+        },
+        {
+          "word": "moon (also the Moon)",
+          "zh": "月球；月亮；卫星"
+        },
+        {
+          "word": "star",
+          "zh": "恒星；星"
+        },
+        {
+          "word": "space",
+          "zh": "太空；空间"
+        },
+        {
+          "word": "outer space",
+          "zh": "外太空"
+        },
+        {
+          "word": "space station",
+          "zh": "空间站"
+        },
+        {
+          "word": "ocean",
+          "zh": "大海；海洋"
+        },
+        {
+          "word": "marble",
+          "zh": "（玻璃）弹子"
+        },
+        {
+          "word": "satellite",
+          "zh": "人造卫星"
+        },
+        {
+          "word": "soil",
+          "zh": "土壤"
+        },
+        {
+          "word": "alien",
+          "zh": "外星生物"
+        },
+        {
+          "word": "sunrise",
+          "zh": "日出"
+        },
+        {
+          "word": "rover",
+          "zh": "探测器"
+        },
+        {
+          "word": "into",
+          "zh": "朝；进入"
+        },
+        {
+          "word": "telescope",
+          "zh": "望远镜"
+        },
+        {
+          "word": "astronaut",
+          "zh": "航天员；宇航员"
+        },
+        {
+          "word": "spaceship",
+          "zh": "宇宙飞船"
+        },
+        {
+          "word": "month",
+          "zh": "月；月份"
+        },
+        {
+          "word": "taikonaut",
+          "zh": "中国航天员"
+        },
+        {
+          "word": "cloth",
+          "zh": "（一块）布；织物"
+        },
+        {
+          "word": "toothpaste",
+          "zh": "牙膏"
+        },
+        {
+          "word": "question",
+          "zh": "问题"
+        },
+        {
+          "word": "sunset",
+          "zh": "日落"
+        },
+        {
+          "word": "time",
+          "zh": "次；回"
+        },
+        {
+          "word": "Mars",
+          "zh": "火星"
+        }
+      ],
+      "patterns": [
+        "What can you see in the sky? — We can see ...",
+        "Is there any ... on Mars? — Yes, there is. / No, there isn't.",
+        "Are there any ...? — I don't think so."
+      ],
+      "topics": [
+        "太空探索",
+        "中国航天",
+        "地球与火星"
+      ],
+      "grammar": [
+        "There be 句型的疑问与否定（any）",
+        "不可数名词 water、soil 用 is",
+        "专有名词 the Sun / the Moon / Earth 的写法"
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Unit 6 Energy, nature and us",
+      "book_pages": "62-73",
+      "knowledge": [
+        {
+          "code": "english.g6a.v1.u6.k1",
+          "point": "了解水力发电等能源来源",
+          "pages": "64-65"
+        },
+        {
+          "code": "english.g6a.v1.u6.k2",
+          "point": "认读绿色能源词汇（solar、wind power 等）",
+          "pages": "66"
+        },
+        {
+          "code": "english.g6a.v1.u6.k3",
+          "point": "用 How can we save energy? 讨论节能",
+          "pages": "66-67"
+        },
+        {
+          "code": "english.g6a.v1.u6.k4",
+          "point": "遵循 3R 原则举例说明节约能源",
+          "pages": "67-69"
+        },
+        {
+          "code": "english.g6a.v1.u6.k5",
+          "point": "写一封分享节能想法的信",
+          "pages": "69-70"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "power",
+          "zh": "能；能量"
+        },
+        {
+          "word": "electricity",
+          "zh": "电"
+        },
+        {
+          "word": "solar",
+          "zh": "太阳的"
+        },
+        {
+          "word": "type",
+          "zh": "类型；种类"
+        },
+        {
+          "word": "energy",
+          "zh": "能源"
+        },
+        {
+          "word": "light",
+          "zh": "照亮"
+        },
+        {
+          "word": "heat",
+          "zh": "加热；（使）变暖；热量"
+        },
+        {
+          "word": "cool",
+          "zh": "（使）变凉，冷却"
+        },
+        {
+          "word": "run",
+          "zh": "（使）运转"
+        },
+        {
+          "word": "resource",
+          "zh": "资源"
+        },
+        {
+          "word": "run out",
+          "zh": "用完"
+        },
+        {
+          "word": "change",
+          "zh": "（使）不同；改变"
+        },
+        {
+          "word": "quick",
+          "zh": "迅速的；快的"
+        },
+        {
+          "word": "shower",
+          "zh": "淋浴"
+        },
+        {
+          "word": "unplug",
+          "zh": "拔掉……的电源插头"
+        },
+        {
+          "word": "difference",
+          "zh": "差别；不同（之处）"
+        },
+        {
+          "word": "reduce",
+          "zh": "减少"
+        },
+        {
+          "word": "air conditioner",
+          "zh": "空调机"
+        },
+        {
+          "word": "drive",
+          "zh": "驾驶；开车"
+        },
+        {
+          "word": "reuse",
+          "zh": "再次使用；重复使用"
+        },
+        {
+          "word": "own",
+          "zh": "自己的"
+        },
+        {
+          "word": "market",
+          "zh": "集市；市场"
+        },
+        {
+          "word": "bottle",
+          "zh": "瓶子"
+        },
+        {
+          "word": "top",
+          "zh": "（位置、级别或程度）最高的"
+        },
+        {
+          "word": "useful",
+          "zh": "有用的；有益的"
+        },
+        {
+          "word": "dirty",
+          "zh": "脏的"
+        },
+        {
+          "word": "side",
+          "zh": "一面；一边"
+        }
+      ],
+      "patterns": [
+        "How can we save energy? — We can ...",
+        "What should we do? — We should use ... less.",
+        "Where does ... come from?"
+      ],
+      "topics": [
+        "能源",
+        "环境保护",
+        "节约资源"
+      ],
+      "grammar": [
+        "run out 等动词短语",
+        "should 与 can 提建议",
+        "比较级 less 初见"
+      ]
+    }
+  ],
+  "gaps": [
+    "大量不规则动词过去式（went、saw、ate 等）需要「动词变形」专项玩法，transform 可做但缺少原形—过去式配对与规则归纳。",
+    "消费计划需要列预算、比较需要与想要，属于计算与决策类活动，现有 shop 玩法不含预算计划。",
+    "旅行点评、节日经历、建议信、节能信等写作任务需要写作玩法，现有题型覆盖不了。"
+  ],
+  "notes": [
+    "PEP 吴欣版，现用三上为精通版，版本待定（0055）；精通版六上缺，先按 PEP 整理。",
+    "偏移 5 已用目录页与正文页脚页码核对，一致。",
+    "vocabulary 取自书后 Appendix 2「Words in each unit」；文字层每行都带 *，无法区分课标二级词与黑体，未标 core。",
+    "本册 Part B 从单元第 5 页开始（其他 PEP 新版册为第 6 页），已逐单元核对。",
+    "Appendix 5 为不规则动词过去式表，未录入 vocabulary。"
+  ]
+}

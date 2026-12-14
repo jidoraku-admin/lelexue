@@ -1,0 +1,975 @@
+{
+  "key": "english-g5b",
+  "subject": "english",
+  "volume": "五年级下册",
+  "stage": "小学",
+  "source": {
+    "file": "小学_英语_人教版（主编：吴欣）_五年级_义务教育教科书·英语（三年级起点）五年级下册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "未标修订（PEP，主编吴欣；版权页 Copyright © 2013，旧版）",
+    "pdf_pages": 87,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1 My day",
+      "book_pages": "2-11",
+      "knowledge": [
+        {
+          "code": "english.g5b.v1.u1.k1",
+          "point": "用 When do you ...? 询问做事的时间",
+          "pages": "4-5"
+        },
+        {
+          "code": "english.g5b.v1.u1.k2",
+          "point": "说出日常活动词组（eat breakfast 等）",
+          "pages": "5"
+        },
+        {
+          "code": "english.g5b.v1.u1.k3",
+          "point": "用 What do you do on the weekend? 谈周末",
+          "pages": "7-8"
+        },
+        {
+          "code": "english.g5b.v1.u1.k4",
+          "point": "用频度副词 usually、often、sometimes 描述习惯",
+          "pages": "7-9"
+        },
+        {
+          "code": "english.g5b.v1.u1.k5",
+          "point": "用 Why ...? — Because ... 说明原因",
+          "pages": "7"
+        },
+        {
+          "code": "english.g5b.v1.u1.k6",
+          "point": "拼读：辅音连缀 cl、pl",
+          "pages": "6"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "eat breakfast",
+          "zh": "吃早饭"
+        },
+        {
+          "word": "have … class",
+          "zh": "上⋯⋯课"
+        },
+        {
+          "word": "play sports",
+          "zh": "进行体育运动"
+        },
+        {
+          "word": "exercise",
+          "zh": "活动；运动"
+        },
+        {
+          "word": "do morning exercises",
+          "zh": "做早操"
+        },
+        {
+          "word": "eat dinner",
+          "zh": "吃晚饭"
+        },
+        {
+          "word": "clean my room",
+          "zh": "打扫我的房间"
+        },
+        {
+          "word": "go for a walk",
+          "zh": "散步"
+        },
+        {
+          "word": "go shopping",
+          "zh": "去买东西；购物"
+        },
+        {
+          "word": "take",
+          "zh": "学习；上（课）"
+        },
+        {
+          "word": "dancing",
+          "zh": "跳舞；舞蹈"
+        },
+        {
+          "word": "take a dancing class",
+          "zh": "上舞蹈课"
+        },
+        {
+          "word": "when",
+          "zh": "什么时候；何时"
+        },
+        {
+          "word": "after",
+          "zh": "在（时间）后"
+        },
+        {
+          "word": "start",
+          "zh": "开始"
+        },
+        {
+          "word": "usually",
+          "zh": "通常地；惯常地"
+        },
+        {
+          "word": "Spain",
+          "zh": "西班牙"
+        },
+        {
+          "word": "late",
+          "zh": "晚；迟"
+        },
+        {
+          "word": "a.m.",
+          "zh": "午前；上午"
+        },
+        {
+          "word": "p.m.",
+          "zh": "午后；下午"
+        },
+        {
+          "word": "why",
+          "zh": "为什么"
+        },
+        {
+          "word": "shop",
+          "zh": "去买东西；购物"
+        },
+        {
+          "word": "work",
+          "zh": "工作"
+        },
+        {
+          "word": "last",
+          "zh": "上一个的；刚过去的"
+        },
+        {
+          "word": "sound",
+          "zh": "听起来好像"
+        },
+        {
+          "word": "also",
+          "zh": "还；也"
+        },
+        {
+          "word": "busy",
+          "zh": "忙的"
+        },
+        {
+          "word": "need",
+          "zh": "需要"
+        },
+        {
+          "word": "play",
+          "zh": "戏剧；剧本"
+        },
+        {
+          "word": "letter",
+          "zh": "信"
+        },
+        {
+          "word": "live",
+          "zh": "居住"
+        },
+        {
+          "word": "island",
+          "zh": "岛"
+        },
+        {
+          "word": "always",
+          "zh": "总是；一直"
+        },
+        {
+          "word": "cave",
+          "zh": "山洞；洞穴"
+        },
+        {
+          "word": "go swimming",
+          "zh": "去游泳"
+        },
+        {
+          "word": "win",
+          "zh": "获胜"
+        }
+      ],
+      "patterns": [
+        "When do you ...? — I ... at ... o'clock.",
+        "What do you do on the weekend? — I often/usually ...",
+        "Why ...? — Because ..."
+      ],
+      "topics": [
+        "一日作息",
+        "周末活动",
+        "不同国家的生活"
+      ],
+      "grammar": [
+        "一般现在时描述习惯",
+        "频度副词 always / usually / often / sometimes 的位置",
+        "时间介词 at + 钟点；on + 周末"
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2 My favourite season",
+      "book_pages": "12-21",
+      "knowledge": [
+        {
+          "code": "english.g5b.v1.u2.k1",
+          "point": "认读四季名称",
+          "pages": "14-15"
+        },
+        {
+          "code": "english.g5b.v1.u2.k2",
+          "point": "用 Which season do you like best? 谈喜欢的季节",
+          "pages": "17"
+        },
+        {
+          "code": "english.g5b.v1.u2.k3",
+          "point": "用 Because ... 说明喜欢的理由",
+          "pages": "17-18"
+        },
+        {
+          "code": "english.g5b.v1.u2.k4",
+          "point": "说出各季节可以做的活动（go on a picnic 等）",
+          "pages": "15"
+        },
+        {
+          "code": "english.g5b.v1.u2.k5",
+          "point": "读写：描述自己最喜欢的季节",
+          "pages": "19"
+        },
+        {
+          "code": "english.g5b.v1.u2.k6",
+          "point": "拼读：辅音连缀 br、gr",
+          "pages": "16"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "spring",
+          "zh": "春天"
+        },
+        {
+          "word": "summer",
+          "zh": "夏天"
+        },
+        {
+          "word": "autumn",
+          "zh": "秋天"
+        },
+        {
+          "word": "winter",
+          "zh": "冬天"
+        },
+        {
+          "word": "season",
+          "zh": "季节"
+        },
+        {
+          "word": "picnic",
+          "zh": "野餐"
+        },
+        {
+          "word": "go on a picnic",
+          "zh": "去野餐"
+        },
+        {
+          "word": "pick",
+          "zh": "摘；采集"
+        },
+        {
+          "word": "pick apples",
+          "zh": "摘苹果"
+        },
+        {
+          "word": "snowman",
+          "zh": "雪人"
+        },
+        {
+          "word": "make a snowman",
+          "zh": "堆雪人"
+        },
+        {
+          "word": "go swimming",
+          "zh": "去游泳"
+        },
+        {
+          "word": "which",
+          "zh": "哪一个"
+        },
+        {
+          "word": "best",
+          "zh": "最；最高程度地"
+        },
+        {
+          "word": "snow",
+          "zh": "雪"
+        },
+        {
+          "word": "good job",
+          "zh": "做得好"
+        },
+        {
+          "word": "because",
+          "zh": "因为"
+        },
+        {
+          "word": "vacation",
+          "zh": "假期"
+        },
+        {
+          "word": "all",
+          "zh": "全；完全"
+        },
+        {
+          "word": "pink",
+          "zh": "粉色；粉色的"
+        },
+        {
+          "word": "lovely",
+          "zh": "可爱的；美丽的"
+        },
+        {
+          "word": "leaf",
+          "zh": "叶子（复数 leaves ）"
+        },
+        {
+          "word": "fall",
+          "zh": "落下；【美】秋天"
+        },
+        {
+          "word": "paint",
+          "zh": "用颜料绘画"
+        }
+      ],
+      "patterns": [
+        "Which season do you like best? — ...",
+        "Why? — Because I can ...",
+        "I like ... because ..."
+      ],
+      "topics": [
+        "季节",
+        "季节活动",
+        "天气"
+      ],
+      "grammar": [
+        "which 引导的特殊疑问句",
+        "like ... best 表示最喜欢",
+        "because 引导原因"
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3 My school calendar",
+      "book_pages": "22-31",
+      "knowledge": [
+        {
+          "code": "english.g5b.v1.u3.k1",
+          "point": "认读十二个月份名称",
+          "pages": "24-25"
+        },
+        {
+          "code": "english.g5b.v1.u3.k2",
+          "point": "用 When is ...? — It's in ... 问答活动所在月份",
+          "pages": "24-27"
+        },
+        {
+          "code": "english.g5b.v1.u3.k3",
+          "point": "说出学校一年中的活动（sports meet、trip 等）",
+          "pages": "25-27"
+        },
+        {
+          "code": "english.g5b.v1.u3.k4",
+          "point": "认读中外节日名称（劳动节、国庆节、感恩节、圣诞节）",
+          "pages": "27-29"
+        },
+        {
+          "code": "english.g5b.v1.u3.k5",
+          "point": "读写：学校活动邀请与通知",
+          "pages": "29"
+        },
+        {
+          "code": "english.g5b.v1.u3.k6",
+          "point": "拼读：字母组合 ch、sh",
+          "pages": "26"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "January",
+          "zh": "一月"
+        },
+        {
+          "word": "February",
+          "zh": "二月"
+        },
+        {
+          "word": "March",
+          "zh": "三月"
+        },
+        {
+          "word": "April",
+          "zh": "四月"
+        },
+        {
+          "word": "May",
+          "zh": "五月"
+        },
+        {
+          "word": "June",
+          "zh": "六月"
+        },
+        {
+          "word": "July",
+          "zh": "七月"
+        },
+        {
+          "word": "August",
+          "zh": "八月"
+        },
+        {
+          "word": "September",
+          "zh": "九月"
+        },
+        {
+          "word": "October",
+          "zh": "十月"
+        },
+        {
+          "word": "November",
+          "zh": "十一月"
+        },
+        {
+          "word": "December",
+          "zh": "十二月"
+        },
+        {
+          "word": "few",
+          "zh": "不多；很少"
+        },
+        {
+          "word": "a few",
+          "zh": "一些"
+        },
+        {
+          "word": "thing",
+          "zh": "事情"
+        },
+        {
+          "word": "meet",
+          "zh": "集会；开会"
+        },
+        {
+          "word": "sports meet",
+          "zh": "运动会"
+        },
+        {
+          "word": "trip",
+          "zh": "旅行"
+        },
+        {
+          "word": "year",
+          "zh": "年"
+        },
+        {
+          "word": "plant",
+          "zh": "种植"
+        },
+        {
+          "word": "contest",
+          "zh": "比赛；竞赛"
+        },
+        {
+          "word": "labour",
+          "zh": "劳动"
+        },
+        {
+          "word": "Labour Day",
+          "zh": "劳动节"
+        },
+        {
+          "word": "the Great Wall",
+          "zh": "长城"
+        },
+        {
+          "word": "national",
+          "zh": "国家的"
+        },
+        {
+          "word": "National Day",
+          "zh": "国庆日"
+        },
+        {
+          "word": "American",
+          "zh": "美国的"
+        },
+        {
+          "word": "Thanksgiving",
+          "zh": "感恩节"
+        },
+        {
+          "word": "Christmas",
+          "zh": "圣诞节"
+        },
+        {
+          "word": "game",
+          "zh": "游戏"
+        },
+        {
+          "word": "riddle",
+          "zh": "谜；谜语"
+        },
+        {
+          "word": "act",
+          "zh": "扮演"
+        },
+        {
+          "word": "act out",
+          "zh": "把……表演出来"
+        },
+        {
+          "word": "RSVP",
+          "zh": "（尤用于请柬）请赐复"
+        },
+        {
+          "word": "by",
+          "zh": "在……之前"
+        }
+      ],
+      "patterns": [
+        "When is ...? — It's in ...",
+        "There is/are ... in ...",
+        "We'll ... ."
+      ],
+      "topics": [
+        "学校日历",
+        "月份",
+        "节日"
+      ],
+      "grammar": [
+        "介词 in + 月份",
+        "月份首字母大写",
+        "will 表示将要做的事初见"
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4 When is the art show?",
+      "book_pages": "36-45",
+      "knowledge": [
+        {
+          "code": "english.g5b.v1.u4.k1",
+          "point": "认读序数词（first、second、twelfth 等）",
+          "pages": "38-39"
+        },
+        {
+          "code": "english.g5b.v1.u4.k2",
+          "point": "用 When is ...? — It's on + 日期 问答具体日期",
+          "pages": "38"
+        },
+        {
+          "code": "english.g5b.v1.u4.k3",
+          "point": "用 When is your birthday? 问答生日",
+          "pages": "41"
+        },
+        {
+          "code": "english.g5b.v1.u4.k4",
+          "point": "认读日期的缩写形式（1st、2nd、3rd 等）",
+          "pages": "38-41"
+        },
+        {
+          "code": "english.g5b.v1.u4.k5",
+          "point": "读写：日记与特别的日子",
+          "pages": "43"
+        },
+        {
+          "code": "english.g5b.v1.u4.k6",
+          "point": "拼读：字母组合 th 的两种读音",
+          "pages": "40"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "first (1st)",
+          "zh": "第一（的）"
+        },
+        {
+          "word": "second (2nd)",
+          "zh": "第二（的）"
+        },
+        {
+          "word": "third (3rd)",
+          "zh": "第三（的）"
+        },
+        {
+          "word": "fourth (4th)",
+          "zh": "第四（的）"
+        },
+        {
+          "word": "fifth (5th)",
+          "zh": "第五（的）"
+        },
+        {
+          "word": "twelfth (12th)",
+          "zh": "第十二（的）"
+        },
+        {
+          "word": "twentieth (20th)",
+          "zh": "第二十（的）"
+        },
+        {
+          "word": "twenty-first (21st)",
+          "zh": "第二十一（的）"
+        },
+        {
+          "word": "twenty-third (23rd)",
+          "zh": "第二十三（的）"
+        },
+        {
+          "word": "thirtieth (30th)",
+          "zh": "第三十（的）"
+        },
+        {
+          "word": "other",
+          "zh": "其他"
+        },
+        {
+          "word": "special",
+          "zh": "特殊的；特别的"
+        },
+        {
+          "word": "show",
+          "zh": "展览"
+        },
+        {
+          "word": "festival",
+          "zh": "节日"
+        },
+        {
+          "word": "kitten",
+          "zh": "小猫"
+        },
+        {
+          "word": "diary",
+          "zh": "日记"
+        },
+        {
+          "word": "still",
+          "zh": "仍然；依旧；还是"
+        },
+        {
+          "word": "noise",
+          "zh": "声音；响声；噪音"
+        },
+        {
+          "word": "fur",
+          "zh": "（某些动物的）浓密的软毛"
+        },
+        {
+          "word": "open",
+          "zh": "开着的"
+        },
+        {
+          "word": "walk",
+          "zh": "行走"
+        }
+      ],
+      "patterns": [
+        "When is the ...? — It's on May 1st.",
+        "When is your birthday? — My birthday is on ...",
+        "What's the date? — It's ..."
+      ],
+      "topics": [
+        "日期",
+        "生日",
+        "学校活动"
+      ],
+      "grammar": [
+        "序数词的构成与缩写",
+        "介词 on + 具体日期",
+        "名词所有格 Children's Day"
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit 5 Whose dog is it?",
+      "book_pages": "46-55",
+      "knowledge": [
+        {
+          "code": "english.g5b.v1.u5.k1",
+          "point": "认读名词性物主代词（mine、yours、his、hers 等）",
+          "pages": "48-49"
+        },
+        {
+          "code": "english.g5b.v1.u5.k2",
+          "point": "用 Whose ... is it? 问答物品归属",
+          "pages": "48"
+        },
+        {
+          "code": "english.g5b.v1.u5.k3",
+          "point": "用 It's ...'s. / It's mine. 回答归属",
+          "pages": "48"
+        },
+        {
+          "code": "english.g5b.v1.u5.k4",
+          "point": "用现在进行时描述动物正在做的事",
+          "pages": "51-52"
+        },
+        {
+          "code": "english.g5b.v1.u5.k5",
+          "point": "用 Is he ...ing? 等一般疑问句问答",
+          "pages": "51"
+        },
+        {
+          "code": "english.g5b.v1.u5.k6",
+          "point": "拼读：字母组合 ng、nk",
+          "pages": "50"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "mine",
+          "zh": "我的"
+        },
+        {
+          "word": "yours",
+          "zh": "你（们）的"
+        },
+        {
+          "word": "his",
+          "zh": "他的"
+        },
+        {
+          "word": "hers",
+          "zh": "她的"
+        },
+        {
+          "word": "theirs",
+          "zh": "他们的；她们的；它们的"
+        },
+        {
+          "word": "ours",
+          "zh": "我们的"
+        },
+        {
+          "word": "climbing",
+          "zh": "（climb 的-ing形式）（正在）攀登；攀爬"
+        },
+        {
+          "word": "eating",
+          "zh": "（eat的-ing形式）（正在）吃"
+        },
+        {
+          "word": "playing",
+          "zh": "（play的-ing形式）（正在）玩耍"
+        },
+        {
+          "word": "jumping",
+          "zh": "（jump 的-ing形式）（正在）跳"
+        },
+        {
+          "word": "drinking",
+          "zh": "（drink的-ing 形式）（正在）喝（水）"
+        },
+        {
+          "word": "sleeping",
+          "zh": "（sleep 的-ing形式）（正在）睡觉"
+        },
+        {
+          "word": "each",
+          "zh": "每一；各个"
+        },
+        {
+          "word": "each other",
+          "zh": "相互"
+        },
+        {
+          "word": "excited",
+          "zh": "兴奋的；激动的"
+        },
+        {
+          "word": "like",
+          "zh": "像……那样"
+        }
+      ],
+      "patterns": [
+        "Whose ... is it? — It's mine/yours/his/hers/...'s.",
+        "Are these all ours? — Yes, they are.",
+        "Is he/she/it ...ing? — Yes, ... is. / No, ... isn't. He's ...ing."
+      ],
+      "topics": [
+        "物品归属",
+        "动物",
+        "正在发生的事"
+      ],
+      "grammar": [
+        "名词性物主代词与形容词性物主代词对比",
+        "现在进行时 be + 动词-ing",
+        "动词 -ing 形式的构成（climbing、jumping）"
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Unit 6 Work quietly!",
+      "book_pages": "56-65",
+      "knowledge": [
+        {
+          "code": "english.g5b.v1.u6.k1",
+          "point": "用 What are they doing? 问答正在做的事",
+          "pages": "58"
+        },
+        {
+          "code": "english.g5b.v1.u6.k2",
+          "point": "说出正在进行的活动（doing morning exercises 等）",
+          "pages": "58-59"
+        },
+        {
+          "code": "english.g5b.v1.u6.k3",
+          "point": "用祈使句提出公共场所规则（Talk quietly 等）",
+          "pages": "61"
+        },
+        {
+          "code": "english.g5b.v1.u6.k4",
+          "point": "用 Keep ... 表达保持某种状态",
+          "pages": "61-62"
+        },
+        {
+          "code": "english.g5b.v1.u6.k5",
+          "point": "读写：参观展览时的规则",
+          "pages": "63"
+        },
+        {
+          "code": "english.g5b.v1.u6.k6",
+          "point": "拼读：字母组合 wh",
+          "pages": "60"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "doing morning exercises",
+          "zh": "（正在）做早操"
+        },
+        {
+          "word": "having … class",
+          "zh": "（正在）上……课"
+        },
+        {
+          "word": "eating lunch",
+          "zh": "（正在）吃午饭"
+        },
+        {
+          "word": "reading a book",
+          "zh": "（正在）看书"
+        },
+        {
+          "word": "listening to music",
+          "zh": "（正在）听音乐"
+        },
+        {
+          "word": "keep",
+          "zh": "保持某种状态"
+        },
+        {
+          "word": "keep to the right",
+          "zh": "靠右"
+        },
+        {
+          "word": "keep your desk clean",
+          "zh": "保持你的课桌干净"
+        },
+        {
+          "word": "talk quietly",
+          "zh": "小声讲话"
+        },
+        {
+          "word": "turn",
+          "zh": "顺序"
+        },
+        {
+          "word": "take turns",
+          "zh": "按顺序来"
+        },
+        {
+          "word": "bamboo",
+          "zh": "竹子"
+        },
+        {
+          "word": "its",
+          "zh": "（指事物、动物或幼儿）它的；他的；她的"
+        },
+        {
+          "word": "show",
+          "zh": "给人看"
+        },
+        {
+          "word": "anything",
+          "zh": "任何事物"
+        },
+        {
+          "word": "else  els",
+          "zh": "另外；其他"
+        },
+        {
+          "word": "exhibition",
+          "zh": "展览"
+        },
+        {
+          "word": "say",
+          "zh": "说；讲"
+        },
+        {
+          "word": "have a look",
+          "zh": "看一看"
+        },
+        {
+          "word": "sushi",
+          "zh": "寿司"
+        },
+        {
+          "word": "teach",
+          "zh": "教"
+        },
+        {
+          "word": "sure",
+          "zh": "（表示同意）当然"
+        },
+        {
+          "word": "Canadian",
+          "zh": "加拿大的"
+        },
+        {
+          "word": "Spanish",
+          "zh": "西班牙的"
+        }
+      ],
+      "patterns": [
+        "What are they doing? — They're ...ing.",
+        "What's the ... doing? — It's ...ing.",
+        "Talk quietly. / Keep your desk clean. / Take turns."
+      ],
+      "topics": [
+        "公共规则",
+        "文明礼仪",
+        "正在进行的活动"
+      ],
+      "grammar": [
+        "现在进行时的特殊疑问句",
+        "祈使句表示规则",
+        "keep + 宾语 + 形容词"
+      ]
+    }
+  ],
+  "gaps": [
+    "月份、日期、序数词（1st、2nd…）需要日历/日期拼读类玩法，现有选择题能考词但缺少「看日历说日期」的操作。",
+    "辅音连缀与字母组合拼读（cl/pl、br/gr、ch/sh、th、ng/nk、wh）需要拼读/拼写玩法，现有玩法只做整词识别。",
+    "公共场所规则、展览参观等需要情境判断（该做/不该做），可用 choose 但缺少场景图内点选的玩法。"
+  ],
+  "notes": [
+    "PEP 吴欣版，现用三上为精通版，版本待定（0055）；精通版五下缺，先按 PEP 整理。",
+    "版次：文件名未标修订，版权页为 Copyright © 2013（与 Lingo Learning 合编），属旧版 PEP；需在国家平台核对是否已有 2022 修订版。",
+    "偏移 5 已用目录页与正文页脚页码核对，一致。",
+    "vocabulary 取自书后 Appendix 2「Words in each unit」；本册文字层音标残缺（部分只剩斜杠），已清理；无法区分黑体，未标 core。",
+    "单元结构为旧版 Part A/B/C（C 为 Story time），与 2022 修订版不同；Part 页码按各单元固定版式推算并抽查核对。"
+  ]
+}

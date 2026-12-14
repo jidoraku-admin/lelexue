@@ -1,0 +1,1885 @@
+{
+  "key": "english-g7a",
+  "subject": "english",
+  "volume": "七年级上册",
+  "stage": "初中",
+  "source": {
+    "file": "初中_英语_人教版_七年级_（根据2022年版课程标准修订）义务教育教科书•英语_七年级上册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订",
+    "pdf_pages": 138,
+    "page_offset": 9
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Starter Unit 1 Hello!",
+      "book_pages": "1-6",
+      "knowledge": [
+        {
+          "code": "english.g7a.v1.u1.k1",
+          "point": "用 Hello / Hi / Good morning 等打招呼",
+          "pages": "1-2"
+        },
+        {
+          "code": "english.g7a.v1.u1.k2",
+          "point": "用 How are you? 问候并回应",
+          "pages": "2"
+        },
+        {
+          "code": "english.g7a.v1.u1.k3",
+          "point": "用 What's your name? 询问姓名",
+          "pages": "4-5"
+        },
+        {
+          "code": "english.g7a.v1.u1.k4",
+          "point": "用 How do you spell ...? 拼读姓名",
+          "pages": "4-5"
+        },
+        {
+          "code": "english.g7a.v1.u1.k5",
+          "point": "认读 26 个字母及其发音",
+          "pages": "3"
+        },
+        {
+          "code": "english.g7a.v1.u1.k6",
+          "point": "了解常见缩写（PRC、UN、WHO 等）",
+          "pages": "5"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "unit",
+          "zh": "n. 单元"
+        },
+        {
+          "word": "starter unit",
+          "zh": "过渡单元"
+        },
+        {
+          "word": "section",
+          "zh": "n. 部分；地区"
+        },
+        {
+          "word": "greet",
+          "zh": "v. 招呼；问候"
+        },
+        {
+          "word": "oh",
+          "zh": "interj. 哦；啊"
+        },
+        {
+          "word": "everyone",
+          "zh": "pron. 每人；所有人"
+        },
+        {
+          "word": "start",
+          "zh": "v. 开始；着手"
+        },
+        {
+          "word": "conversation",
+          "zh": "n. 谈话；交谈"
+        },
+        {
+          "word": "spell",
+          "zh": "v. 用字母拼；拼写"
+        },
+        {
+          "word": "bell",
+          "zh": "n. 铃（声）；钟（声）"
+        },
+        {
+          "word": "Helen",
+          "zh": "海伦"
+        },
+        {
+          "word": "Ella",
+          "zh": "埃拉"
+        },
+        {
+          "word": "Emma",
+          "zh": "埃玛"
+        },
+        {
+          "word": "Peter",
+          "zh": "彼得"
+        },
+        {
+          "word": "Brown",
+          "zh": "布朗"
+        },
+        {
+          "word": "PRC",
+          "zh": "中华人民共和国"
+        },
+        {
+          "word": "PLA",
+          "zh": "中国人民解放军"
+        },
+        {
+          "word": "VR",
+          "zh": "虚拟现实"
+        },
+        {
+          "word": "WHO",
+          "zh": "世界卫生组织"
+        },
+        {
+          "word": "UN",
+          "zh": "联合国"
+        },
+        {
+          "word": "Miller",
+          "zh": "米勒"
+        }
+      ],
+      "patterns": [
+        "Hi./Hello./Good morning, ... — ...",
+        "How are you? — I'm fine, thanks. And you?",
+        "What's your name? — My name is ...",
+        "How do you spell your name? — ..."
+      ],
+      "topics": [
+        "问候",
+        "自我介绍",
+        "字母"
+      ],
+      "grammar": [
+        "26 个字母的读音与书写",
+        "缩写词的读法（UN、WHO）",
+        "名字的拼读方式"
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Starter Unit 2 Keep Tidy!",
+      "book_pages": "7-12",
+      "knowledge": [
+        {
+          "code": "english.g7a.v1.u2.k1",
+          "point": "认读学习用品与常见物品名称",
+          "pages": "7-8"
+        },
+        {
+          "code": "english.g7a.v1.u2.k2",
+          "point": "用 What do you have in your ...? 谈拥有物品",
+          "pages": "7-8"
+        },
+        {
+          "code": "english.g7a.v1.u2.k3",
+          "point": "用 What colour is/are ...? 问答颜色",
+          "pages": "8-9"
+        },
+        {
+          "code": "english.g7a.v1.u2.k4",
+          "point": "用 in / on / under 描述物品位置",
+          "pages": "10-11"
+        },
+        {
+          "code": "english.g7a.v1.u2.k5",
+          "point": "元音字母 a、e、i、o、u 的发音（1）",
+          "pages": "9"
+        },
+        {
+          "code": "english.g7a.v1.u2.k6",
+          "point": "养成收纳物品、保持整洁的习惯",
+          "pages": "10-12"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "bottle",
+          "zh": "n. 瓶子"
+        },
+        {
+          "word": "eraser",
+          "zh": "n. 橡皮"
+        },
+        {
+          "word": "key",
+          "zh": "n. 钥匙；关键"
+        },
+        {
+          "word": "thing",
+          "zh": "n. 东西；事情"
+        },
+        {
+          "word": "You’re welcome.",
+          "zh": "别客气；不用谢。"
+        }
+      ],
+      "patterns": [
+        "What do you have in your schoolbag? — I have ...",
+        "What colour is the ...? / What colour are the ...? — It's/They're ...",
+        "Some books are in/on/under the box."
+      ],
+      "topics": [
+        "学习用品",
+        "整理物品",
+        "颜色"
+      ],
+      "grammar": [
+        "have 表示拥有",
+        "可数名词复数（rulers、books）",
+        "方位介词 in、on、under"
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Starter Unit 3 Welcome!",
+      "book_pages": "13-18",
+      "knowledge": [
+        {
+          "code": "english.g7a.v1.u3.k1",
+          "point": "认读院子里的动植物名称（carrot、goose 等）",
+          "pages": "13-14"
+        },
+        {
+          "code": "english.g7a.v1.u3.k2",
+          "point": "用 What's this/that? 问答近处与远处的事物",
+          "pages": "13-14"
+        },
+        {
+          "code": "english.g7a.v1.u3.k3",
+          "point": "用 What are these/those? 问答复数事物",
+          "pages": "13-14"
+        },
+        {
+          "code": "english.g7a.v1.u3.k4",
+          "point": "用 How many ...? 询问数量",
+          "pages": "14-15"
+        },
+        {
+          "code": "english.g7a.v1.u3.k5",
+          "point": "元音字母 a、e、i、o、u 的发音（2）",
+          "pages": "15"
+        },
+        {
+          "code": "english.g7a.v1.u3.k6",
+          "point": "描述农场或院子里的趣事",
+          "pages": "16-18"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "fun",
+          "zh": "n. 乐趣；快乐 adj. 有趣的；使人快乐的"
+        },
+        {
+          "word": "yard",
+          "zh": "n. 院子；园圃"
+        },
+        {
+          "word": "carrot",
+          "zh": "n. 胡萝卜"
+        },
+        {
+          "word": "goose",
+          "zh": "n. (pl. geese ) 鹅"
+        },
+        {
+          "word": "count",
+          "zh": "v. 数数"
+        },
+        {
+          "word": "another",
+          "zh": "adj. & pron. 另一；又一（人或事物）"
+        },
+        {
+          "word": "else",
+          "zh": "adv. 其他的；别的"
+        },
+        {
+          "word": "circle",
+          "zh": "v. 圈出 n. 圆形；圆圈"
+        },
+        {
+          "word": "look at",
+          "zh": "看；瞧"
+        }
+      ],
+      "patterns": [
+        "What's this/that? — It's ...",
+        "What are these/those? — They're ...",
+        "How many ... do they have? — They have ..."
+      ],
+      "topics": [
+        "农家小院",
+        "动植物",
+        "数量"
+      ],
+      "grammar": [
+        "指示代词 this/that/these/those",
+        "How many + 可数名词复数",
+        "不规则复数 goose→geese"
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 1 You and Me",
+      "book_pages": "19-26",
+      "knowledge": [
+        {
+          "code": "english.g7a.v1.u4.k1",
+          "point": "介绍自己和他人的基本信息（姓名、年龄、国籍）",
+          "pages": "20-21"
+        },
+        {
+          "code": "english.g7a.v1.u4.k2",
+          "point": "用 be 动词一般现在时谈论个人信息",
+          "pages": "23"
+        },
+        {
+          "code": "english.g7a.v1.u4.k3",
+          "point": "掌握主格人称代词 I/you/he/she/it/we/they",
+          "pages": "23"
+        },
+        {
+          "code": "english.g7a.v1.u4.k4",
+          "point": "读懂交友帖子并写一则回复",
+          "pages": "24-25"
+        },
+        {
+          "code": "english.g7a.v1.u4.k5",
+          "point": "制作个人档案（personal profile）",
+          "pages": "26"
+        },
+        {
+          "code": "english.g7a.v1.u4.k6",
+          "point": "长短元音 /iː/–/ɪ/、/e/–/æ/ 的发音与缩写",
+          "pages": "21"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "make friends",
+          "zh": "交朋友"
+        },
+        {
+          "word": "get to know",
+          "zh": "认识；了解"
+        },
+        {
+          "word": "each",
+          "zh": "adj. & pron.每个；各自"
+        },
+        {
+          "word": "other",
+          "zh": "pron. 另外的人（或物） adj. 另外的；其他的"
+        },
+        {
+          "word": "each other",
+          "zh": "互相；彼此"
+        },
+        {
+          "word": "full",
+          "zh": "adj. 完整的；满的"
+        },
+        {
+          "word": "full name",
+          "zh": "全名"
+        },
+        {
+          "word": "grade",
+          "zh": "n. 年级；等级"
+        },
+        {
+          "word": "last name",
+          "zh": "姓氏"
+        },
+        {
+          "word": "classmate",
+          "zh": "n. 同班同学"
+        },
+        {
+          "word": "class teacher",
+          "zh": "班主任"
+        },
+        {
+          "word": "first name",
+          "zh": "名字"
+        },
+        {
+          "word": "mistake",
+          "zh": "n. 错误；失误"
+        },
+        {
+          "word": "country",
+          "zh": "n. 国家"
+        },
+        {
+          "word": "same",
+          "zh": "adj. 相同的"
+        },
+        {
+          "word": "twin",
+          "zh": "n. 双胞胎之一 adj. 双胞胎之一的"
+        },
+        {
+          "word": "pot",
+          "zh": "n. 锅"
+        },
+        {
+          "word": "tofu",
+          "zh": "n. 豆腐"
+        },
+        {
+          "word": "need",
+          "zh": "v. & n. 需要"
+        },
+        {
+          "word": "parrot",
+          "zh": "n. 鹦鹉"
+        },
+        {
+          "word": "guitar",
+          "zh": "n. 吉他"
+        },
+        {
+          "word": "tennis",
+          "zh": "n. 网球；网球运动"
+        },
+        {
+          "word": "play the guitar",
+          "zh": "弹吉他"
+        },
+        {
+          "word": "would",
+          "zh": "modal v. 想（用于礼貌地邀请或向某人提供某物）；将会"
+        },
+        {
+          "word": "would (’d) like to",
+          "zh": "表示愿意、喜欢"
+        },
+        {
+          "word": "information",
+          "zh": "n. 信息；消息"
+        },
+        {
+          "word": "hobby",
+          "zh": "n. 业余爱好"
+        },
+        {
+          "word": "re",
+          "zh": "prep. （用于回复电子邮件）关于；事由"
+        },
+        {
+          "word": "Green",
+          "zh": "格林"
+        },
+        {
+          "word": "UK",
+          "zh": "英国"
+        },
+        {
+          "word": "US",
+          "zh": "美国"
+        },
+        {
+          "word": "Smith",
+          "zh": "史密斯"
+        },
+        {
+          "word": "Lisa",
+          "zh": "莉萨"
+        },
+        {
+          "word": "Tom",
+          "zh": "汤姆"
+        },
+        {
+          "word": "hot pot",
+          "zh": "火锅"
+        },
+        {
+          "word": "Sally",
+          "zh": "萨莉"
+        },
+        {
+          "word": "Wood",
+          "zh": "伍德"
+        },
+        {
+          "word": "Sydney",
+          "zh": "悉尼（澳大利亚城市）"
+        },
+        {
+          "word": "Australia",
+          "zh": "澳大利亚"
+        },
+        {
+          "word": "Mapo tofu",
+          "zh": "麻婆豆腐"
+        },
+        {
+          "word": "Beijing roast duck",
+          "zh": "北京烤鸭"
+        },
+        {
+          "word": "Singapore",
+          "zh": "新加坡"
+        },
+        {
+          "word": "the Great Wall",
+          "zh": "长城"
+        },
+        {
+          "word": "Pauline",
+          "zh": "保利娜"
+        },
+        {
+          "word": "Lee",
+          "zh": "李"
+        },
+        {
+          "word": "Coco",
+          "zh": "科科"
+        },
+        {
+          "word": "London",
+          "zh": "伦敦（英国首都）"
+        }
+      ],
+      "patterns": [
+        "What's your/his/her name? — My/His/Her name is ...",
+        "Where are you/is he from? — I'm/He's from ...",
+        "How old are you? — I'm ... (years old)."
+      ],
+      "topics": [
+        "结识新朋友",
+        "个人信息",
+        "交友"
+      ],
+      "grammar": [
+        "一般现在时（be）的肯定、否定与疑问",
+        "主格人称代词",
+        "缩写 I'm、he's、isn't 等"
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit 2 We're Family!",
+      "book_pages": "27-34",
+      "knowledge": [
+        {
+          "code": "english.g7a.v1.u5.k1",
+          "point": "介绍家庭成员及其外貌、性格",
+          "pages": "28-29"
+        },
+        {
+          "code": "english.g7a.v1.u5.k2",
+          "point": "用实义动词一般现在时谈论家人的习惯",
+          "pages": "31"
+        },
+        {
+          "code": "english.g7a.v1.u5.k3",
+          "point": "用名词所有格 's 表示所属",
+          "pages": "31"
+        },
+        {
+          "code": "english.g7a.v1.u5.k4",
+          "point": "借助照片描述一个家庭",
+          "pages": "32-33"
+        },
+        {
+          "code": "english.g7a.v1.u5.k5",
+          "point": "制作家谱树并介绍",
+          "pages": "34"
+        },
+        {
+          "code": "english.g7a.v1.u5.k6",
+          "point": "元音 /ɜː/、/ə/、/ʌ/、/ɑː/ 与单词重音（1）",
+          "pages": "29"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "mean",
+          "zh": "v. 意思是；打算"
+        },
+        {
+          "word": "husband",
+          "zh": "n. 丈夫"
+        },
+        {
+          "word": "bat",
+          "zh": "n. 球棒；球拍"
+        },
+        {
+          "word": "ping-pong bat",
+          "zh": "乒乓球拍"
+        },
+        {
+          "word": "play ping-pong",
+          "zh": "打乒乓球"
+        },
+        {
+          "word": "together",
+          "zh": "adv. 在一起；共同"
+        },
+        {
+          "word": "every day",
+          "zh": "每天"
+        },
+        {
+          "word": "spend",
+          "zh": "v. 花（时间、钱等）"
+        },
+        {
+          "word": "a lot of / lots of",
+          "zh": "大量；许多"
+        },
+        {
+          "word": "hey",
+          "zh": "interj. 嘿；喂"
+        },
+        {
+          "word": "really",
+          "zh": "adv. 非常；确实；真正地"
+        },
+        {
+          "word": "member",
+          "zh": "n. 成员；会员"
+        },
+        {
+          "word": "activity",
+          "zh": "n. 活动"
+        },
+        {
+          "word": "chess",
+          "zh": "n. 国际象棋"
+        },
+        {
+          "word": "Chinese chess",
+          "zh": "中国象棋"
+        },
+        {
+          "word": "a lot",
+          "zh": "很；非常"
+        },
+        {
+          "word": "grandparent",
+          "zh": "n. 祖父（母）；外祖父（母）"
+        },
+        {
+          "word": "funny",
+          "zh": "adj. 好笑的；奇怪的"
+        },
+        {
+          "word": "laugh",
+          "zh": "v. 笑；发笑 n. 笑声"
+        },
+        {
+          "word": "different",
+          "zh": "adj. 不同的"
+        },
+        {
+          "word": "have fun",
+          "zh": "玩得高兴"
+        },
+        {
+          "word": "hat",
+          "zh": "n. 帽子"
+        },
+        {
+          "word": "handsome",
+          "zh": "adj. 英俊的"
+        },
+        {
+          "word": "knee",
+          "zh": "n. 膝；膝盖"
+        },
+        {
+          "word": "at night",
+          "zh": "在夜晚"
+        },
+        {
+          "word": "grandchild",
+          "zh": "n. (pl. grandchildren ) （外）孙子；（外）孙女"
+        },
+        {
+          "word": "son",
+          "zh": "n. 儿子"
+        },
+        {
+          "word": "listen to",
+          "zh": "听；倾听"
+        },
+        {
+          "word": "next to",
+          "zh": "紧邻；在……近旁"
+        },
+        {
+          "word": "David",
+          "zh": "戴维"
+        },
+        {
+          "word": "Jim",
+          "zh": "吉姆"
+        },
+        {
+          "word": "Kate",
+          "zh": "凯特"
+        },
+        {
+          "word": "Lily",
+          "zh": "莉莉"
+        },
+        {
+          "word": "Ireland",
+          "zh": "爱尔兰"
+        },
+        {
+          "word": "Fred",
+          "zh": "弗雷德"
+        },
+        {
+          "word": "Sam",
+          "zh": "萨姆"
+        },
+        {
+          "word": "Jane",
+          "zh": "简"
+        },
+        {
+          "word": "Jack",
+          "zh": "杰克"
+        },
+        {
+          "word": "Sarah",
+          "zh": "萨拉"
+        },
+        {
+          "word": "Oscar",
+          "zh": "奥斯卡"
+        },
+        {
+          "word": "Lucy",
+          "zh": "露西"
+        }
+      ],
+      "patterns": [
+        "Who's he/she? — He's/She's my ...",
+        "Is this your ...? — Yes, it is. / No, it isn't.",
+        "He/She has ... / They often ... together."
+      ],
+      "topics": [
+        "家庭成员",
+        "家庭关系",
+        "家庭的意义"
+      ],
+      "grammar": [
+        "一般现在时（do）：第三人称单数加 -s/-es",
+        "名词所有格 's 与 s'",
+        "have / has 的用法"
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Unit 3 My School",
+      "book_pages": "35-42",
+      "knowledge": [
+        {
+          "code": "english.g7a.v1.u6.k1",
+          "point": "认读学校场所（hall、gym、office 等）",
+          "pages": "36-37"
+        },
+        {
+          "code": "english.g7a.v1.u6.k2",
+          "point": "用 there be 结构描述学校设施",
+          "pages": "39"
+        },
+        {
+          "code": "english.g7a.v1.u6.k3",
+          "point": "用 in front of、next to 等介词短语描述位置",
+          "pages": "39"
+        },
+        {
+          "code": "english.g7a.v1.u6.k4",
+          "point": "读写：写邮件向朋友介绍新学校",
+          "pages": "40-41"
+        },
+        {
+          "code": "english.g7a.v1.u6.k5",
+          "point": "说明喜欢学校某处的原因",
+          "pages": "40-42"
+        },
+        {
+          "code": "english.g7a.v1.u6.k6",
+          "point": "元音 /ɔː/–/ɒ/、/uː/–/ʊ/ 与单词重音（2）",
+          "pages": "37"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "hall",
+          "zh": "n. 礼堂；大厅"
+        },
+        {
+          "word": "dining hall",
+          "zh": "餐厅"
+        },
+        {
+          "word": "in front of",
+          "zh": "在……前面"
+        },
+        {
+          "word": "building",
+          "zh": "n. 建筑物；房子"
+        },
+        {
+          "word": "in the middle of",
+          "zh": "在……中间"
+        },
+        {
+          "word": "across",
+          "zh": "adv. & prep. 在（……）对面；横过"
+        },
+        {
+          "word": "across from",
+          "zh": "在对面"
+        },
+        {
+          "word": "centre (= center)",
+          "zh": "n. 中心；中央"
+        },
+        {
+          "word": "gym",
+          "zh": "n. (= gymnasium ) 体育馆，健身房；（尤指学校的）体育活动"
+        },
+        {
+          "word": "field",
+          "zh": "n. 场地；田地"
+        },
+        {
+          "word": "sports field",
+          "zh": "运动场"
+        },
+        {
+          "word": "office",
+          "zh": "n. 办公室"
+        },
+        {
+          "word": "large",
+          "zh": "adj. 大的；大号的"
+        },
+        {
+          "word": "special",
+          "zh": "adj. 特别的；特殊的"
+        },
+        {
+          "word": "smart",
+          "zh": "adj. 智能的；聪明的"
+        },
+        {
+          "word": "whiteboard",
+          "zh": "n. 白板；白色书写板"
+        },
+        {
+          "word": "put up",
+          "zh": "张贴；搭建；举起"
+        },
+        {
+          "word": "important",
+          "zh": "adj. 重要的"
+        },
+        {
+          "word": "notice",
+          "zh": "n. 通知；注意 v. 注意到；意识到"
+        },
+        {
+          "word": "locker",
+          "zh": "n.有锁存物柜；寄物柜"
+        },
+        {
+          "word": "drawer",
+          "zh": "n. 抽屉"
+        },
+        {
+          "word": "at the back (of)",
+          "zh": "在（……）后面"
+        },
+        {
+          "word": "corner",
+          "zh": "n. 角；墙角；街角"
+        },
+        {
+          "word": "bookcase",
+          "zh": "n. 书架；书柜"
+        },
+        {
+          "word": "screen",
+          "zh": "n. 屏幕；银幕"
+        },
+        {
+          "word": "at school",
+          "zh": "在学校"
+        },
+        {
+          "word": "different from",
+          "zh": "与……不一样"
+        },
+        {
+          "word": "modern",
+          "zh": "adj. 现代的；当代的"
+        },
+        {
+          "word": "do exercises",
+          "zh": "做体操"
+        },
+        {
+          "word": "amazing",
+          "zh": "adj. 令人惊奇（惊喜或惊叹）的"
+        },
+        {
+          "word": "raise",
+          "zh": "v. 使升高；提高"
+        },
+        {
+          "word": "flag",
+          "zh": "n. 旗；旗帜"
+        },
+        {
+          "word": "most",
+          "zh": "adj. & pron. 大多数；最多；最大 adv. 最"
+        },
+        {
+          "word": "change",
+          "zh": "v. & n. 改变；变化"
+        },
+        {
+          "word": "seat",
+          "zh": "n. 座位"
+        },
+        {
+          "word": "delicious",
+          "zh": "adj. 美味的；可口的"
+        },
+        {
+          "word": "How about ...?",
+          "zh": "……怎么样？"
+        },
+        {
+          "word": "yours",
+          "zh": "pron. （通常写作Yours，用于书信结尾的签名前）你的；您的"
+        },
+        {
+          "word": "send",
+          "zh": "v. 发送；邮寄"
+        },
+        {
+          "word": "similar",
+          "zh": "adj. 类似的；相像的"
+        },
+        {
+          "word": "similar to",
+          "zh": "和……相似"
+        },
+        {
+          "word": "sound",
+          "zh": "v. 听起来；好像 n. 声音；响声"
+        },
+        {
+          "word": "bye for now",
+          "zh": "再见"
+        },
+        {
+          "word": "Flora",
+          "zh": "弗洛拉"
+        }
+      ],
+      "patterns": [
+        "Is there a ... in your school? — Yes, there is. / No, there isn't.",
+        "Where is the ...? — It's in front of / behind / next to / across from ...",
+        "There are ... in the ..."
+      ],
+      "topics": [
+        "学校设施",
+        "方位",
+        "校园生活"
+      ],
+      "grammar": [
+        "There be 结构的肯定、否定与疑问",
+        "方位介词短语 in front of / behind / between / next to / across from",
+        "There be 的就近一致原则"
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "Unit 4 My Favourite Subject",
+      "book_pages": "43-50",
+      "knowledge": [
+        {
+          "code": "english.g7a.v1.u7.k1",
+          "point": "认读学科名称（biology、geography 等）",
+          "pages": "44-45"
+        },
+        {
+          "code": "english.g7a.v1.u7.k2",
+          "point": "用 What's your favourite subject? 谈论喜好",
+          "pages": "44"
+        },
+        {
+          "code": "english.g7a.v1.u7.k3",
+          "point": "用 Why do you like ...? 说明理由",
+          "pages": "44-45"
+        },
+        {
+          "code": "english.g7a.v1.u7.k4",
+          "point": "用连词 and、but、because 连接信息",
+          "pages": "47"
+        },
+        {
+          "code": "english.g7a.v1.u7.k5",
+          "point": "读写：在帖子中介绍自己的科目",
+          "pages": "48-49"
+        },
+        {
+          "code": "english.g7a.v1.u7.k6",
+          "point": "设计一周课表",
+          "pages": "50"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "biology",
+          "zh": "n. 生物学"
+        },
+        {
+          "word": "IT (= information technology)",
+          "zh": "信息技术"
+        },
+        {
+          "word": "geography",
+          "zh": "n. 地理（学）"
+        },
+        {
+          "word": "history",
+          "zh": "n. 历史；历史课"
+        },
+        {
+          "word": "boring",
+          "zh": "adj. 乏味的；令人生厌的"
+        },
+        {
+          "word": "useful",
+          "zh": "adj. 有用的；有益的"
+        },
+        {
+          "word": "exciting",
+          "zh": "adj. 令人激动的；使人兴奋的"
+        },
+        {
+          "word": "past",
+          "zh": "n. 过去；过去的事情 adj. 过去的 prep. 在……之后"
+        },
+        {
+          "word": "good with",
+          "zh": "善于应付……的"
+        },
+        {
+          "word": "number",
+          "zh": "n. 数字；号码"
+        },
+        {
+          "word": "help sb with",
+          "zh": "帮助某人做（某事）"
+        },
+        {
+          "word": "reason",
+          "zh": "n. 原因；理由"
+        },
+        {
+          "word": "good at",
+          "zh": "擅长"
+        },
+        {
+          "word": "remember",
+          "zh": "v. 记住；记起"
+        },
+        {
+          "word": "as",
+          "zh": "prep. 如同；作为 conj. 当……时；由于"
+        },
+        {
+          "word": "AM (= a.m.)",
+          "zh": "上午"
+        },
+        {
+          "word": "PM (= p.m.)",
+          "zh": "下午；午后"
+        },
+        {
+          "word": "French",
+          "zh": "n. 法语 adj. 法国的；法国人的；法语的"
+        },
+        {
+          "word": "excellent",
+          "zh": "adj. 优秀的；极好的"
+        },
+        {
+          "word": "instrument",
+          "zh": "n. 乐器；器械；工具"
+        },
+        {
+          "word": "singer",
+          "zh": "n. 歌手"
+        },
+        {
+          "word": "future",
+          "zh": "n. 将来；未来"
+        },
+        {
+          "word": "in the future",
+          "zh": "将来；未来"
+        },
+        {
+          "word": "term",
+          "zh": "n. 学期"
+        },
+        {
+          "word": "work out",
+          "zh": "计算出；解决"
+        },
+        {
+          "word": "problem",
+          "zh": "n. 难题；困难"
+        },
+        {
+          "word": "in class",
+          "zh": "在课堂上"
+        },
+        {
+          "word": "magic",
+          "zh": "n. 魔法；魔力；魔术 adj. 有魔力的；有神奇力量的"
+        },
+        {
+          "word": "life",
+          "zh": "n. 生活；生命"
+        },
+        {
+          "word": "scientist",
+          "zh": "n. 科学家"
+        },
+        {
+          "word": "both",
+          "zh": "pron. & adj. 两个；两个都"
+        },
+        {
+          "word": "Baker",
+          "zh": "贝克"
+        },
+        {
+          "word": "Mike",
+          "zh": "迈克"
+        },
+        {
+          "word": "Davis",
+          "zh": "戴维斯"
+        },
+        {
+          "word": "Canada",
+          "zh": "加拿大"
+        }
+      ],
+      "patterns": [
+        "What's your favourite subject? — My favourite subject is ...",
+        "Why do you like ...? — Because it's ...",
+        "I like ..., but ... / ... because ..."
+      ],
+      "topics": [
+        "学校科目",
+        "学习兴趣",
+        "课程表"
+      ],
+      "grammar": [
+        "并列连词 and、but",
+        "原因连词 because",
+        "形容词描述事物（useful、boring、exciting）"
+      ]
+    },
+    {
+      "unit": 8,
+      "title": "Unit 5 Fun Clubs",
+      "book_pages": "51-58",
+      "knowledge": [
+        {
+          "code": "english.g7a.v1.u8.k1",
+          "point": "认读社团与活动名称（drama、chess 等）",
+          "pages": "52-53"
+        },
+        {
+          "code": "english.g7a.v1.u8.k2",
+          "point": "用情态动词 can 谈论能力",
+          "pages": "55"
+        },
+        {
+          "code": "english.g7a.v1.u8.k3",
+          "point": "用 What club do you want to join? 讨论社团",
+          "pages": "52-53"
+        },
+        {
+          "code": "english.g7a.v1.u8.k4",
+          "point": "读懂社团招新广告",
+          "pages": "56"
+        },
+        {
+          "code": "english.g7a.v1.u8.k5",
+          "point": "写邮件申请加入社团",
+          "pages": "57"
+        },
+        {
+          "code": "english.g7a.v1.u8.k6",
+          "point": "清浊辅音 /p/–/b/、/t/–/d/ 等与失去爆破",
+          "pages": "53"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "club",
+          "zh": "n. 俱乐部；社团"
+        },
+        {
+          "word": "join",
+          "zh": "v. 参加；加入"
+        },
+        {
+          "word": "choose",
+          "zh": "v. 选择；挑选"
+        },
+        {
+          "word": "drama",
+          "zh": "n. 戏剧；戏剧表演"
+        },
+        {
+          "word": "play Chinese chess",
+          "zh": "下中国象棋"
+        },
+        {
+          "word": "feeling",
+          "zh": "n. 感觉；情感"
+        },
+        {
+          "word": "news",
+          "zh": "n. 消息；新闻"
+        },
+        {
+          "word": "musical",
+          "zh": "adj. 音乐的；有音乐天赋的"
+        },
+        {
+          "word": "musical instrument",
+          "zh": "乐器"
+        },
+        {
+          "word": "exactly",
+          "zh": "adv. 正是如此；准确地"
+        },
+        {
+          "word": "violin",
+          "zh": "n. 小提琴"
+        },
+        {
+          "word": "drum",
+          "zh": "n. 鼓"
+        },
+        {
+          "word": "ability",
+          "zh": "n. 能力；才能"
+        },
+        {
+          "word": "paint",
+          "zh": "v. 用颜料画；在……上刷油漆 n. 油漆；涂料"
+        },
+        {
+          "word": "climb",
+          "zh": "v. 攀登；爬"
+        },
+        {
+          "word": "even",
+          "zh": "adv. 甚至；连；愈加"
+        },
+        {
+          "word": "more",
+          "zh": "adj. & pron. 更多（的）"
+        },
+        {
+          "word": "act",
+          "zh": "v. 扮演；行动 n. （戏剧等）一幕；行动"
+        },
+        {
+          "word": "act out",
+          "zh": "表演"
+        },
+        {
+          "word": "at home",
+          "zh": "在家里"
+        },
+        {
+          "word": "interested",
+          "zh": "adj. 感兴趣的"
+        },
+        {
+          "word": "interested in",
+          "zh": "对……感兴趣"
+        },
+        {
+          "word": "nature",
+          "zh": "n. 自然界；大自然"
+        },
+        {
+          "word": "hike",
+          "zh": "v. & n. 远足；徒步旅行"
+        },
+        {
+          "word": "beef",
+          "zh": "n. 牛肉"
+        },
+        {
+          "word": "soon",
+          "zh": "adv. 不久；很快"
+        },
+        {
+          "word": "than",
+          "zh": "prep. & conj. （用以引出比较的第二部分）比"
+        },
+        {
+          "word": "more than",
+          "zh": "多于"
+        },
+        {
+          "word": "mind",
+          "zh": "n. 头脑；心思"
+        },
+        {
+          "word": "fall",
+          "zh": "v. & n. 进入；掉落；跌倒 n.（美式）秋天"
+        },
+        {
+          "word": "fall in love with",
+          "zh": "爱上……"
+        },
+        {
+          "word": "take photos",
+          "zh": "拍照"
+        },
+        {
+          "word": "collect",
+          "zh": "v. 收集；采集"
+        },
+        {
+          "word": "insect",
+          "zh": "n. 昆虫"
+        },
+        {
+          "word": "discover",
+          "zh": "v. 发现；发觉"
+        },
+        {
+          "word": "wildlife",
+          "zh": "n. 野生动物；野生生物"
+        },
+        {
+          "word": "Linda",
+          "zh": "琳达"
+        },
+        {
+          "word": "Alice",
+          "zh": "爱丽丝"
+        },
+        {
+          "word": "Bill",
+          "zh": "比尔"
+        },
+        {
+          "word": "Jenny",
+          "zh": "珍妮"
+        }
+      ],
+      "patterns": [
+        "What club do you want to join? — I want to join the ... club.",
+        "Can you ...? — Yes, I can. / No, I can't.",
+        "I can ... but I can't ..."
+      ],
+      "topics": [
+        "学校社团",
+        "能力与兴趣",
+        "发现特长"
+      ],
+      "grammar": [
+        "情态动词 can + 动词原形",
+        "want to + 动词原形",
+        "be interested in / be good at"
+      ]
+    },
+    {
+      "unit": 9,
+      "title": "Unit 6 A Day in the Life",
+      "book_pages": "59-66",
+      "knowledge": [
+        {
+          "code": "english.g7a.v1.u9.k1",
+          "point": "用英语表达钟点时间（quarter、half past 等）",
+          "pages": "60-61"
+        },
+        {
+          "code": "english.g7a.v1.u9.k2",
+          "point": "用 what time / when 询问日常作息",
+          "pages": "63"
+        },
+        {
+          "code": "english.g7a.v1.u9.k3",
+          "point": "描述上学日的作息安排",
+          "pages": "60-62"
+        },
+        {
+          "code": "english.g7a.v1.u9.k4",
+          "point": "了解他国学生的一天（芬兰）",
+          "pages": "64"
+        },
+        {
+          "code": "english.g7a.v1.u9.k5",
+          "point": "写自己的上学日并反思时间管理",
+          "pages": "65-66"
+        },
+        {
+          "code": "english.g7a.v1.u9.k6",
+          "point": "辅音 /s/–/z/、/ʃ/–/ʒ/ 等与句子重音",
+          "pages": "61"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "make use of",
+          "zh": "使用……；利用……"
+        },
+        {
+          "word": "quarter",
+          "zh": "n. 一刻钟；四等份之一"
+        },
+        {
+          "word": "shower",
+          "zh": "n. 淋浴；淋浴器；阵雨 v. 洗淋浴"
+        },
+        {
+          "word": "take a shower",
+          "zh": "淋浴"
+        },
+        {
+          "word": "get dressed",
+          "zh": "穿衣服"
+        },
+        {
+          "word": "brush",
+          "zh": "v. （用刷子）刷 n. 刷子；画笔"
+        },
+        {
+          "word": "tooth",
+          "zh": "n. (pl. teeth ) 牙齿"
+        },
+        {
+          "word": "duty",
+          "zh": "n. 值班；职责"
+        },
+        {
+          "word": "on duty",
+          "zh": "值班"
+        },
+        {
+          "word": "usually",
+          "zh": "adv. 通常地；一般地"
+        },
+        {
+          "word": "get up",
+          "zh": "起床；站起"
+        },
+        {
+          "word": "reporter",
+          "zh": "n. 记者"
+        },
+        {
+          "word": "around",
+          "zh": "adv. & prep. 大约；环绕；到处"
+        },
+        {
+          "word": "homework",
+          "zh": "n. 家庭作业"
+        },
+        {
+          "word": "go to bed",
+          "zh": "上床睡觉"
+        },
+        {
+          "word": "saying",
+          "zh": "n. 谚语；格言"
+        },
+        {
+          "word": "rise",
+          "zh": "v. 起床；升起；增长 n. 增加；增强"
+        },
+        {
+          "word": "stay",
+          "zh": "v. 停留；保持"
+        },
+        {
+          "word": "routine",
+          "zh": "n. 常规"
+        },
+        {
+          "word": "restaurant",
+          "zh": "n. 餐馆；餐厅"
+        },
+        {
+          "word": "housework",
+          "zh": "n. 家务劳动"
+        },
+        {
+          "word": "while",
+          "zh": "n. 一段时间；一会儿 conj. 在……期间；当……的时候"
+        },
+        {
+          "word": "weekend",
+          "zh": "n. 周末"
+        },
+        {
+          "word": "at weekends",
+          "zh": "在周末"
+        },
+        {
+          "word": "daily",
+          "zh": "adj. 每日的；日常的"
+        },
+        {
+          "word": "daily routine",
+          "zh": "日常生活"
+        },
+        {
+          "word": "only",
+          "zh": "adv. 只；仅"
+        },
+        {
+          "word": "break",
+          "zh": "n. 休息；间断 v. （使）破碎；损坏"
+        },
+        {
+          "word": "Finnish",
+          "zh": "n. 芬兰语 adj. 芬兰的；芬兰人的；芬兰语的"
+        },
+        {
+          "word": "finish",
+          "zh": "v. 结束；完成"
+        },
+        {
+          "word": "hockey",
+          "zh": "n. 曲棍球"
+        },
+        {
+          "word": "ice hockey",
+          "zh": "冰球运动；冰上曲棍球"
+        },
+        {
+          "word": "already",
+          "zh": "adv. 已经；早已"
+        },
+        {
+          "word": "dark",
+          "zh": "adj. 昏暗的；深色的"
+        },
+        {
+          "word": "outside",
+          "zh": "adv. & prep. 在（……）外面 adj. 外面的"
+        },
+        {
+          "word": "part",
+          "zh": "n. 部分"
+        },
+        {
+          "word": "everyday",
+          "zh": "adj. 每天的；日常的"
+        },
+        {
+          "word": "prepare",
+          "zh": "v. 把……预备好；准备"
+        },
+        {
+          "word": "prepare sth for",
+          "zh": "为……把某物准备好"
+        },
+        {
+          "word": "Timo",
+          "zh": "蒂莫"
+        },
+        {
+          "word": "Halla",
+          "zh": "哈拉"
+        },
+        {
+          "word": "Helsinki",
+          "zh": "赫尔辛基（芬兰首都）"
+        },
+        {
+          "word": "Finland",
+          "zh": "芬兰"
+        },
+        {
+          "word": "home economics",
+          "zh": "家政学；家庭经济学"
+        }
+      ],
+      "patterns": [
+        "What time do you usually ...? — I usually ... at ...",
+        "When does he/she ...? — He/She ... at ...",
+        "It's ... o'clock. / It's half past ... / It's a quarter to ..."
+      ],
+      "topics": [
+        "日常作息",
+        "时间管理",
+        "不同国家的学校生活"
+      ],
+      "grammar": [
+        "时间表达法（顺读、逆读）",
+        "特殊疑问句 what time / when / what",
+        "一般现在时与频度副词"
+      ]
+    },
+    {
+      "unit": 10,
+      "title": "Unit 7 Happy Birthday!",
+      "book_pages": "67-74",
+      "knowledge": [
+        {
+          "code": "english.g7a.v1.u10.k1",
+          "point": "用 When is your birthday? 问答生日日期",
+          "pages": "68"
+        },
+        {
+          "code": "english.g7a.v1.u10.k2",
+          "point": "用序数词表达日期",
+          "pages": "71"
+        },
+        {
+          "code": "english.g7a.v1.u10.k3",
+          "point": "用 How much ...? 等英语进行购物",
+          "pages": "68-69"
+        },
+        {
+          "code": "english.g7a.v1.u10.k4",
+          "point": "了解中外重要节日与纪念日",
+          "pages": "70-71"
+        },
+        {
+          "code": "english.g7a.v1.u10.k5",
+          "point": "读写：在帖子中写自己如何过生日",
+          "pages": "72-73"
+        },
+        {
+          "code": "english.g7a.v1.u10.k6",
+          "point": "辅音 /h/、/r/、/l/ 等与语调",
+          "pages": "69"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "celebrate",
+          "zh": "v. 庆祝；庆贺"
+        },
+        {
+          "word": "surprise",
+          "zh": "n. 惊奇；惊讶 v. 使感到意外"
+        },
+        {
+          "word": "something",
+          "zh": "pron. 某事；某物"
+        },
+        {
+          "word": "sale",
+          "zh": "n. 出售；销售"
+        },
+        {
+          "word": "kilo (= kilogram, kilogramme)",
+          "zh": "n. (pl. kilos) 千克；公斤"
+        },
+        {
+          "word": "yogurt (= yoghurt)",
+          "zh": "n. 酸奶"
+        },
+        {
+          "word": "total",
+          "zh": "n. 总数；合计 adj. 总的；全体的"
+        },
+        {
+          "word": "price",
+          "zh": "n. 价格"
+        },
+        {
+          "word": "balloon",
+          "zh": "n. 气球"
+        },
+        {
+          "word": "chocolate",
+          "zh": "n. 巧克力"
+        },
+        {
+          "word": "pizza",
+          "zh": "n. 比萨饼"
+        },
+        {
+          "word": "list",
+          "zh": "n. 名单；清单 v. 列表；列清单"
+        },
+        {
+          "word": "own",
+          "zh": "adj. & pron. 自己的；本人的"
+        },
+        {
+          "word": "example",
+          "zh": "n. 例子；范例"
+        },
+        {
+          "word": "for example",
+          "zh": "例如"
+        },
+        {
+          "word": "language",
+          "zh": "n. 语言"
+        },
+        {
+          "word": "international",
+          "zh": "adj. 国际的"
+        },
+        {
+          "word": "mark",
+          "zh": "v. 做记号；纪念；打分 n. 记号"
+        },
+        {
+          "word": "national",
+          "zh": "adj. 国家的；民族的"
+        },
+        {
+          "word": "found",
+          "zh": "v. 创建；创立"
+        },
+        {
+          "word": "meaningful",
+          "zh": "adj. 有意义的；重要的"
+        },
+        {
+          "word": "make a wish",
+          "zh": "许愿"
+        },
+        {
+          "word": "celebration",
+          "zh": "n. 庆典；庆祝（活动）"
+        },
+        {
+          "word": "post",
+          "zh": "n. 帖子；邮政 v. 邮寄；发布"
+        },
+        {
+          "word": "contact",
+          "zh": "n. 联系；接触 v. 联系；联络"
+        },
+        {
+          "word": "symbol",
+          "zh": "n. 象征；符号"
+        },
+        {
+          "word": "take a photo",
+          "zh": "拍照"
+        },
+        {
+          "word": "village",
+          "zh": "n. 村庄；村镇"
+        },
+        {
+          "word": "grow",
+          "zh": "v. 成长；长大；增长"
+        },
+        {
+          "word": "blow",
+          "zh": "v. 吹；刮"
+        },
+        {
+          "word": "blow out",
+          "zh": "吹灭"
+        },
+        {
+          "word": "enjoy",
+          "zh": "v. 享受……的乐趣；喜欢"
+        },
+        {
+          "word": "height",
+          "zh": "n. 身高；高度"
+        },
+        {
+          "word": "later",
+          "zh": "adv. & adj. 以后（的）；后来（的）"
+        },
+        {
+          "word": "next time",
+          "zh": "下次"
+        },
+        {
+          "word": "whom",
+          "zh": "pron. 谁；什么人"
+        },
+        {
+          "word": "William Shakespeare",
+          "zh": "威廉· 莎士比亚"
+        },
+        {
+          "word": "Florence Nightingale",
+          "zh": "弗洛伦斯· 南丁格尔"
+        },
+        {
+          "word": "National Day",
+          "zh": "国庆节"
+        },
+        {
+          "word": "CPC Founding Day",
+          "zh": "中国共产党建党纪念日"
+        },
+        {
+          "word": "PLA Day",
+          "zh": "中国人民解放军建军节"
+        },
+        {
+          "word": "Judy",
+          "zh": "朱迪"
+        },
+        {
+          "word": "Clark",
+          "zh": "克拉克"
+        }
+      ],
+      "patterns": [
+        "When is your birthday? — My birthday is on ...",
+        "How much is/are ...? — It's/They're ... yuan.",
+        "How many ... do we need? — We need ..."
+      ],
+      "topics": [
+        "生日",
+        "日期",
+        "购物",
+        "节日"
+      ],
+      "grammar": [
+        "序数词的构成（first、second、twelfth、twentieth）",
+        "日期的读写方式",
+        "特殊疑问句综合复习"
+      ]
+    }
+  ],
+  "gaps": [
+    "钟点时间、日期、序数词需要「看钟面/日历说时间日期」的操作玩法，现有选择与配对只能考词句。",
+    "每单元 Pronunciation（音素、重音、失去爆破、语调）需要听辨与发音评测，read_along 只做跟读不评分。",
+    "项目活动（个人档案、家谱、课表、社团招新、生日会）与邮件/帖子写作需要写作与创作玩法，现有题型覆盖不了。"
+  ],
+  "notes": [
+    "偏移 9 已用目录页与正文页脚页码核对，一致。",
+    "本册含三个过渡单元（Starter Unit 1–3）和七个正式单元，单元序号连续编为 u1–u10（u1–u3 为过渡单元）。",
+    "单元内 Section A/B、Pronunciation、Grammar Focus、Vocabulary、Project 页码按各单元固定版式（Section A 第 2 页起、Section B 第 6 页起）逐单元核对，一致；Section 标题为图片，文字层只有题号。",
+    "vocabulary 取自书后「Vocabulary in Each Unit」，含人名、地名等专有名词；书中重点词用粗体，文字层无法识别，未标 core。",
+    "书后 Reference Word List（数词表）未录入。"
+  ]
+}
