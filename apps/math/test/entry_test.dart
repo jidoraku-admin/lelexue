@@ -123,6 +123,22 @@ void main() {
     expect(find.text('等级 1｜经验 0'), findsOneWidget);
   });
 
+  testWidgets('MA-40-c：入口使用共通持有者注入的存储（hub 启动时注入持久化实现）', (tester) async {
+    final injected = InMemoryProgressStorage();
+    ProgressStorageHolder.install(injected);
+    addTearDown(ProgressStorageHolder.resetForTest);
+    await tester.pumpWidget(MaterialApp(
+      home: buildSubjectEntry(
+        userId: UserId('dev-ma40c'),
+        subject: SubjectCode.math,
+        onExit: () {},
+      ),
+    ));
+    final entry = tester.widget<MathEntry>(find.byType(MathEntry));
+    expect(identical(entry.storage, injected), isTrue);
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('buildSubjectEntry 使用 hub 注入的持久化存储，重启后进度仍在（MA-40-c）', (tester) async {
     final user = UserId('dev-test');
     SharedPreferences.setMockInitialValues({});
