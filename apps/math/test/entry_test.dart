@@ -8,6 +8,7 @@ import 'package:lelexue_math/unit01/unit01_loader.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_math/progress/math_progress.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
 // 与 hub 打包的资源同一文件，确保 k004–k006 能经入口进入。
@@ -119,5 +120,21 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(find.text('等级 1｜经验 0'), findsOneWidget);
+  });
+
+  testWidgets('MA-40-c：入口使用共通持有者注入的存储（hub 启动时注入持久化实现）', (tester) async {
+    final injected = InMemoryProgressStorage();
+    ProgressStorageHolder.install(injected);
+    addTearDown(ProgressStorageHolder.resetForTest);
+    await tester.pumpWidget(MaterialApp(
+      home: buildSubjectEntry(
+        userId: UserId('dev-ma40c'),
+        subject: SubjectCode.math,
+        onExit: () {},
+      ),
+    ));
+    final entry = tester.widget<MathEntry>(find.byType(MathEntry));
+    expect(identical(entry.storage, injected), isTrue);
+    await tester.pumpAndSettle();
   });
 }
