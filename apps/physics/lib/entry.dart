@@ -212,7 +212,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     }
     if (!mounted) return;
     await Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => ChoiceLevelPage(
+        .push(physicsRoute(ChoiceLevelPage(
               level: level,
               story: switch (level.id) {
                 'ch02-sound-concept' => echoStory[0],
@@ -231,7 +231,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   Future<void> _open(SliceLevel level) async {
     final passed = await Navigator.of(context)
-        .push<bool>(MaterialPageRoute(builder: (_) => _pageFor(level)));
+        .push<bool>(physicsRoute<bool>(_pageFor(level)));
     if (passed == true && mounted) {
       _update(_progress.withSlice(level));
       _grant(grantsForSlice(level.name));
@@ -239,7 +239,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   }
 
   void _push(Widget page) =>
-      Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+      Navigator.of(context).push(physicsRoute(page));
 
   // 章 Boss 通过：记入进度，下一章开放（physics.md 第 3 节）。
   void _bossPassed(int chapter) {
