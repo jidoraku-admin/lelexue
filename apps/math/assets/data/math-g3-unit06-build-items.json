@@ -20,6 +20,9 @@
     {"id": "math.g3.v1.u06.b012", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k003", "prompt": "把一个整体平均分成 6 份，摆出 2/6。", "hint": "分子是几，就取几份。", "parts": 6, "mode": "exact", "count": 2},
     {"id": "math.g3.v1.u06.b013", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "把一个整体平均分成 4 份，摆出比 1/2 大、但不满的一份。", "hint": "1/2 是 2 份，要比它多。", "parts": 4, "mode": "exact", "count": 3},
     {"id": "math.g3.v1.u06.b014", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "把一个整体平均分成 6 份，摆出比 1/2 大的分数。", "hint": "1/2 是 6 份里的 3 份，要比它多。", "parts": 6, "mode": "greater", "count": 3},
-    {"id": "math.g3.v1.u06.b015", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "把一个整体平均分成 8 份，摆出比 3/8 大的分数。", "hint": "比 3 份多。", "parts": 8, "mode": "greater", "count": 3}
+    {"id": "math.g3.v1.u06.b015", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k004", "prompt": "把一个整体平均分成 8 份，摆出比 3/8 大的分数。", "hint": "比 3 份多。", "parts": 8, "mode": "greater", "count": 3},
+    {"id": "math.g3.v1.u06.b016", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "圆饼平均分成 6 份，先摆 2/6，再加 1/6，摆出现在的分数。", "hint": "同分母相加，分子加起来。", "parts": 6, "mode": "exact", "count": 3},
+    {"id": "math.g3.v1.u06.b017", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k007", "prompt": "长条平均分成 8 份，从 5/8 里拿走 2/8，摆出剩下的。", "hint": "分母不变，分子相减。", "parts": 8, "mode": "exact", "count": 3},
+    {"id": "math.g3.v1.u06.b018", "itemType": "math.build", "variant": "B5", "knowledgePoint": "math.g3.v1.u06.k007", "prompt": "圆饼平均分成 5 份，摆出 4/5 减去 1/5 的结果。", "hint": "4 份里拿走 1 份。", "parts": 5, "mode": "exact", "count": 3}
   ]
 }
