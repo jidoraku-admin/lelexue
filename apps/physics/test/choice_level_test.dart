@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+
+import 'support/unlocked_storage.dart';
 import 'package:lelexue_physics/choice_level_page.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:lelexue_physics/entry.dart';
@@ -28,6 +30,7 @@ String _level({Object? answer = 1, List<String>? options, String type = 'choice'
 Widget _entry() => MaterialApp(
       home: buildSubjectEntry(
         userId: UserId('test-student'),
+        storage: unlockedPhysicsStorage(UserId('test-student')),
         subject: SubjectCode.physics,
         onExit: () {},
       ),

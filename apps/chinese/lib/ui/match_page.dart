@@ -14,6 +14,7 @@ class MatchPage extends StatefulWidget {
     required this.config,
     this.rightOrder,
     this.onExit,
+    this.onComplete,
   });
 
   final MatchConfig config;
@@ -23,6 +24,9 @@ class MatchPage extends StatefulWidget {
 
   /// 由入口注入的返回动作；为空时只显示内容，不显示返回按钮。
   final VoidCallback? onExit;
+
+  /// 本步全部完成（通关）时回调一次，供入口记录单元进度。
+  final VoidCallback? onComplete;
 
   @override
   State<MatchPage> createState() => _MatchPageState();
@@ -40,6 +44,7 @@ class _MatchPageState extends State<MatchPage> {
       switch (_session.tap(side, index)) {
         case MatchOutcome.correct:
           _feedback = _session.isComplete ? '全部配对完成！' : '对了！';
+          if (_session.isComplete) widget.onComplete?.call();
         case MatchOutcome.wrong:
           _feedback = '再想想，读一读这个字';
         case MatchOutcome.selected:

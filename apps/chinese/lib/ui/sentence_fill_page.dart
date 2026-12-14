@@ -13,6 +13,7 @@ class SentenceFillPage extends StatefulWidget {
     required this.config,
     this.onExit,
     this.title = '句中运用 · 选词填空',
+    this.onComplete,
   });
 
   final SentenceFillConfig config;
@@ -22,6 +23,9 @@ class SentenceFillPage extends StatefulWidget {
 
   /// 由入口注入的返回动作；为空时只显示内容，不显示返回按钮。
   final VoidCallback? onExit;
+
+  /// 本步全部完成（通关）时回调一次，供入口记录单元进度。
+  final VoidCallback? onComplete;
 
   @override
   State<SentenceFillPage> createState() => _SentenceFillPageState();
@@ -40,6 +44,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
       switch (_session.pick(index)) {
         case SentenceFillOutcome.correct:
           _feedback = _session.isComplete ? '全部答完！' : '对了！';
+          if (_session.isComplete) widget.onComplete?.call();
         case SentenceFillOutcome.wrong:
           _feedback = '再读一读，这个词放进去意思不通';
       }

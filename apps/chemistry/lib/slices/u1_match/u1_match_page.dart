@@ -1,4 +1,4 @@
-import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+import '../../content/chemistry_assets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -303,7 +303,7 @@ class U1MatchLoader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<U1MatchUnit>(
-      future: loadU1MatchUnit(bundle ?? rootBundle),
+      future: loadU1MatchUnit(bundle ?? chemistryBundle),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Scaffold(

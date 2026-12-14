@@ -1,7 +1,7 @@
 // 第六章「测量液体和固体的密度」观测关整关流程（PH-603）：
 // 先做预测小题（提交后不可更改），再逐题排序测量步骤，全对后对照读数，最后结算。
 // 答错不扣经验，无计时。
-import 'package:flutter/services.dart' show rootBundle;
+import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -40,8 +40,7 @@ class _Ch06DensityObservationPageState
     if (widget.source != null) {
       _data = parseDensityData(widget.source!);
     } else {
-      rootBundle
-          .loadString('assets/data/ch06-observation-density.json')
+      loadPhysicsString('assets/data/ch06-observation-density.json')
           .then((s) {
             if (mounted) setState(() => _data = parseDensityData(s));
           })

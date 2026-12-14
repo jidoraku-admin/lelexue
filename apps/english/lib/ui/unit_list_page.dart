@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart' show rootBundle;
+import '../data/english_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/analytics_recorder.dart';
@@ -237,7 +237,7 @@ class _UnitListPageState extends State<UnitListPage> {
     final units = await _units;
     if (units.isEmpty) return const [];
     final code = units.first.assetPath.split('/').last.replaceAll('.json', '');
-    final src = await rootBundle.loadString(
+    final src = await englishBundle.loadString(
       'assets/data/question_bank/${code}_choose.json',
     );
     return parseChooseBank(src);

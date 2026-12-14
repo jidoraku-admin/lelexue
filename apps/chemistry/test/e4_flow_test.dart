@@ -3,21 +3,33 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/chemistry.dart';
 import 'package:lelexue_chemistry/content/chemistry_content.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_store.dart';
+
+import 'support/unlocked_storage.dart';
 
 Widget _app() => MaterialApp(
   home: Builder(
     builder: (_) => buildSubjectEntry(
       userId: UserId('test-user'),
+      storage: _storage['test-user'],
       subject: SubjectCode.chemistry,
       onExit: () {},
     ),
   ),
 );
 
+final Map<String, ProgressStorage> _storage = {};
+
 void main() {
+  setUp(() async {
+    _storage['test-user'] = await unlockedStorage(UserId('test-user'));
+  });
+
   testWidgets('入口中 E4 位于 E3 之后', (tester) async {
     await tester.pumpWidget(_app());
     await tester.pump();
+    await findInEntry(tester, find.text('E3 氧气的检验'));
+    await findInEntry(tester, find.text('E4 木炭、铁丝在氧气中燃烧'));
     final y3 = tester.getTopLeft(find.text('E3 氧气的检验')).dy;
     final y4 = tester.getTopLeft(find.text('E4 木炭、铁丝在氧气中燃烧')).dy;
     expect(y3 < y4, isTrue);
@@ -26,6 +38,7 @@ void main() {
   testWidgets('E4 从入口进入并完成全部作答，每一步都显示安全提示', (tester) async {
     await tester.pumpWidget(_app());
     await tester.pump();
+    await findInEntry(tester, find.text('E4 木炭、铁丝在氧气中燃烧'));
     await tester.tap(find.text('E4 木炭、铁丝在氧气中燃烧'));
     await tester.pumpAndSettle();
 
@@ -49,6 +62,7 @@ void main() {
   testWidgets('E4 石灰水题选错：判为错误并显示正确答案', (tester) async {
     await tester.pumpWidget(_app());
     await tester.pump();
+    await findInEntry(tester, find.text('E4 木炭、铁丝在氧气中燃烧'));
     await tester.tap(find.text('E4 木炭、铁丝在氧气中燃烧'));
     await tester.pumpAndSettle();
 
