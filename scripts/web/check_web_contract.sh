@@ -41,6 +41,8 @@ for s in "${SUBJECTS[@]}"; do
   check_app "$s" optional
 done
 
+python3 -I "$ROOT/scripts/web/check_asset_paths.py" || fail=1
+
 if [ "$fail" -ne 0 ]; then
   echo "Web 构建契约检查未通过"
   exit 1
