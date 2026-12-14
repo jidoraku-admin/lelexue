@@ -1,0 +1,65 @@
+# 注意：GitHub App 无 workflows 权限，不能直接推到 .github/workflows/。需有权限者复制到 .github/workflows/chinese-ch4-10-voice.yml 后启用。
+name: 语文第 4～10 章配音生成（Piper，参照决定 0068）
+
+# 手动触发：用开源离线 Piper 按 manifest 生成第 4～10 章配音，校验后把音频推到分支并开 PR。
+# 不使用付费 TTS、不需要 API Key；只处理脚本化剧情文本。
+# 音频入库后，须在 apps/chinese/pubspec.yaml 的 assets 中补 assets/voice/ch4/ ～ ch10/（本工作流自动补）。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装 Piper 与 ffmpeg
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          pip install piper-tts
+
+      - name: 下载声线模型（Piper 公开仓库）
+        run: |
+          mkdir -p voices
+          python -m piper.download_voices --download-dir voices zh_CN-huayan-medium
+
+      - name: 生成并校验
+        run: python3 apps/chinese/tool/gen_ch4_10_voice.py --voices-dir voices
+
+      - name: 在 pubspec 登记音频目录
+        run: |
+          for n in 4 5 6 7 8 9 10; do
+            grep -q "assets/voice/ch$n/" apps/chinese/pubspec.yaml || \
+              sed -i "s#^\(    - assets/voice/ch3/\)\$#\1\n    - assets/voice/ch$n/#" apps/chinese/pubspec.yaml
+          done
+          grep -n "assets/voice" apps/chinese/pubspec.yaml
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chinese-ch4-10-voice
+          path: apps/chinese/assets/voice
+
+      - name: 推送分支并开 PR
+        run: |
+          branch="bot/chinese-ch4-10-voice-${GITHUB_RUN_ID}"
+          git config user.name "claude[bot]"
+          git config user.email "noreply@anthropic.com"
+          git checkout -b "$branch"
+          git add apps/chinese/assets/voice apps/chinese/pubspec.yaml
+          git commit -m "feat(chinese): 第 4～10 章配音音频入库（Piper，CH-60-b，Refs #4）"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "feat(chinese): 第 4～10 章配音音频入库（CH-60-b，Refs #4）" \
+            --body "由 chinese-ch4-10-voice 工作流用 Piper 生成，校验（时长、大小、文件名与 manifest 一致）已通过。上线前总监按 0026 验收听审。"

@@ -18,6 +18,8 @@ import 'unlock/island1_intro.dart';
 import 'unlock/island2_unlock.dart';
 import 'unlock/island_entry_page.dart';
 import 'unlock/island_unlock.dart';
+import 'unlock/tool_unlock.dart';
+import 'tools/tool_pages.dart';
 import 'unit01/unit01_loader.dart';
 import 'units/unit_manifest.dart';
 import 'xp/xp_effects.dart';
@@ -132,7 +134,10 @@ class _MathEntryState extends State<MathEntry> {
     void openUnit() => nav.push(
       MaterialPageRoute(
         builder: (_) => Scaffold(
-          appBar: AppBar(title: Text('第 ${spec.unitNo} 单元 ${spec.title}')),
+          appBar: AppBar(
+            title: Text('第 ${spec.unitNo} 单元 ${spec.title}'),
+            actions: [if (spec.tool != null) _toolButton(spec)],
+          ),
           body: Unit01Loader(
             unitNo: spec.unitNo,
             // 第 1 单元可由 hub 注入读取方式；其他单元按清单的数据文件读取。
@@ -158,6 +163,30 @@ class _MathEntryState extends State<MathEntry> {
           },
         ),
       ),
+    );
+  }
+
+  // MA-40-a：关卡内的工具入口；未开放时提示升级条件，不进入。
+  Widget _toolButton(UnitSpec spec) {
+    const table = ToolUnlockTable();
+    final tool = spec.tool!;
+    final st = table.statusFor(spec.unitNo, _ledger.level);
+    final open = st == null || st.unlocked;
+    return IconButton(
+      key: Key('tool-button-${spec.unitNo}'),
+      tooltip: open ? tool.name : st.lockedHint,
+      icon: Icon(open ? Icons.handyman : Icons.lock),
+      onPressed: () {
+        final cur = table.statusFor(spec.unitNo, _ledger.level);
+        if (cur != null && !cur.unlocked) {
+          ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+              key: const Key('tool-locked-toast'),
+              content: Text('${tool.name}：${cur.lockedHint}')));
+          return;
+        }
+        Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => ToolPage(tool: tool)));
+      },
     );
   }
 
