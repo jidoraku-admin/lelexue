@@ -111,6 +111,66 @@
       "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字组词（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i408",
+      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["chinese.g3.v1.u01.k071"],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": { "text": "我们沿着长长的___往上走，很快就到了山顶。" },
+      "options": [{ "text": "山坡" }, { "text": "笛子" }, { "text": "荒凉" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "params": { "lesson": 1, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
+      "explanation": { "text": "这里应选「山坡」，句意才通顺。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i409",
+      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["chinese.g3.v1.u01.k072"],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": { "text": "我们都生活在美丽的___上，要爱护它。" },
+      "options": [{ "text": "假期" }, { "text": "地球" }, { "text": "轰隆" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "params": { "lesson": 1, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
+      "explanation": { "text": "这里应选「地球」，句意才通顺。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i410",
+      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["chinese.g3.v1.u01.k073"],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": { "text": "语文课上，老师请同学们大声___这首儿歌。" },
+      "options": [{ "text": "例如" }, { "text": "糊涂" }, { "text": "朗诵" }],
+      "answer": { "kind": "choice", "index": 2 },
+      "params": { "lesson": 3, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
+      "explanation": { "text": "这里应选「朗诵」，句意才通顺。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i411",
+      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["chinese.g3.v1.u01.k074"],
+      "itemType": "chinese.fill_word",
+      "difficulty": 2,
+      "stem": { "text": "水果有很多种，___苹果和香蕉。" },
+      "options": [{ "text": "厉害" }, { "text": "例如" }, { "text": "诵读" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "params": { "lesson": 3, "hint": "读一读句子，想一想哪个词放进去最通顺。" },
+      "explanation": { "text": "这里应选「例如」，句意才通顺。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 3 课生字组词（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
     }
   ]
 }

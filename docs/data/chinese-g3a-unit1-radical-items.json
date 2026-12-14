@@ -111,6 +111,36 @@
       "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 1 课生字（概括，不入库原文）", "generator": "manual" },
       "version": 1,
       "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i108",
+      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["chinese.g3.v1.u01.k015"],
+      "itemType": "chinese.pick_by_radical",
+      "difficulty": 1,
+      "stem": { "text": "哪个字的偏旁是「氵」？" },
+      "options": [{ "text": "招" }, { "text": "湿" }, { "text": "呼" }],
+      "answer": { "kind": "choice", "index": 1 },
+      "params": { "lesson": 2, "radical": "氵", "hint": "先看每个字的左边，找一找哪个是「氵」。" },
+      "explanation": { "text": "「湿」的偏旁是「氵」，其他两个字的偏旁不同。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u01.i109",
+      "subject": "chinese", "stage": "primary", "grade": 3, "volume": 1, "unit": "u01",
+      "knowledgePoints": ["chinese.g3.v1.u01.k016"],
+      "itemType": "chinese.pick_by_radical",
+      "difficulty": 1,
+      "stem": { "text": "哪个字的偏旁是「亻」？" },
+      "options": [{ "text": "假" }, { "text": "读" }, { "text": "热" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "params": { "lesson": 2, "radical": "亻", "hint": "先看每个字的左边，找一找哪个是「亻」。" },
+      "explanation": { "text": "「假」的偏旁是「亻」，其他两个字的偏旁不同。" },
+      "source": { "origin": "original", "reference": "人教版三年级上册第 1 单元 第 2 课生字（概括，不入库原文）", "generator": "manual" },
+      "version": 1,
+      "status": "draft"
     }
   ]
 }

@@ -101,6 +101,24 @@
         "char": "邮",
         "radical": "阝",
         "lesson": 6
+      },
+      {
+        "id": "c-feng",
+        "char": "枫",
+        "radical": "木",
+        "lesson": 4
+      },
+      {
+        "id": "c-zong",
+        "char": "棕",
+        "radical": "木",
+        "lesson": 5
+      },
+      {
+        "id": "c-zhu",
+        "char": "珠",
+        "radical": "王",
+        "lesson": 5
       }
     ]
   },
@@ -123,6 +141,12 @@
         "char": "振",
         "radical": "扌",
         "lesson": 7
+      },
+      {
+        "id": "t-ji",
+        "char": "挤",
+        "radical": "扌",
+        "lesson": 6
       }
     ],
     "distractors": [
@@ -151,7 +175,47 @@
         "lesson": 6
       }
     ],
-    "question": "选出偏旁为「扌」的字"
+    "question": "选出偏旁为「扌」的字",
+    "lessonGroups": [
+      {
+        "lesson": 5,
+        "question": "选出偏旁为「刂」的字",
+        "targets": [
+          {
+            "id": "g5-t-lie",
+            "char": "列",
+            "radical": "刂",
+            "lesson": 5
+          },
+          {
+            "id": "g5-t-ze",
+            "char": "则",
+            "radical": "刂",
+            "lesson": 5
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g5-d-zeng",
+            "char": "增",
+            "radical": "土",
+            "lesson": 5
+          },
+          {
+            "id": "g5-d-zhu",
+            "char": "珠",
+            "radical": "王",
+            "lesson": 5
+          },
+          {
+            "id": "g5-d-nian",
+            "char": "粘",
+            "radical": "米",
+            "lesson": 5
+          }
+        ]
+      }
+    ]
   },
   "stepSentenceFill": {
     "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 2 单元生字组成的词。",
@@ -336,6 +400,28 @@
           "庭院"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr7",
+        "lesson": 4,
+        "sentence": "旗杆被大风吹得有些___。",
+        "options": [
+          "倾斜",
+          "促进",
+          "庭院"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr8",
+        "lesson": 5,
+        "sentence": "同学们站成整齐的___，安静地等着进教室。",
+        "options": [
+          "晶体",
+          "队列",
+          "粘贴"
+        ],
+        "answerIndex": 1
       }
     ]
   },
