@@ -1239,840 +1239,1498 @@
       "lesson": "u05.l1",
       "knowledgePointId": "chemistry.g9.v1.u05.k001",
       "level": 2,
-      "prompt": "镁条在空气中燃烧后，生成的白色固体质量比原来镁条大，原因是？",
+      "prompt": "镁条在空气中燃烧后，生成的白色固体质量比原镁条大。这一现象？",
       "options": [
-        "镁条变成了别的元素",
-        "质量守恒定律不适用",
-        "参加反应的氧气质量也计入了生成物"
+        "符合质量守恒定律，增加的是参加反应的氧气质量",
+        "违背质量守恒定律",
+        "说明镁变成了别的元素"
       ],
-      "answerIndex": 2,
-      "explanation": "生成物氧化镁的质量等于镁与参加反应的氧气质量之和，所以比镁条重。"
+      "answerIndex": 0,
+      "explanation": "参加反应的镁与氧气的质量总和等于生成氧化镁的质量。"
     },
     {
       "id": "lq-u05-l1-02",
       "lesson": "u05.l1",
       "knowledgePointId": "chemistry.g9.v1.u05.k001",
       "level": 2,
-      "prompt": "密闭容器中红磷燃烧，反应前后容器与内容物总质量如何变化？",
+      "prompt": "化学反应前后一定不变的是？",
       "options": [
-        "不变",
-        "变大",
-        "变小"
+        "分子的种类",
+        "原子的种类和数目",
+        "物质的种类"
       ],
-      "answerIndex": 0,
-      "explanation": "密闭体系中没有物质进出，总质量保持不变。"
+      "answerIndex": 1,
+      "explanation": "反应的实质是原子重新组合，原子种类、数目、质量不变。"
     },
     {
       "id": "lq-u05-l1-03",
       "lesson": "u05.l1",
       "knowledgePointId": "chemistry.g9.v1.u05.k002",
       "level": 2,
-      "prompt": "在敞口烧杯中，碳酸钙与稀盐酸反应后称量，示数变小，原因是？",
+      "prompt": "蜡烛燃烧后质量变小，原因是？",
       "options": [
-        "生成的气体逸出到空气中",
-        "碳酸钙消失了",
-        "质量守恒定律失效"
+        "质量守恒定律不适用于燃烧",
+        "蜡烛的原子消失了",
+        "生成的二氧化碳和水蒸气逸散到空气中"
       ],
-      "answerIndex": 0,
-      "explanation": "二氧化碳逸出，剩余物质量减小，但反应本身仍遵守质量守恒。"
+      "answerIndex": 2,
+      "explanation": "生成物为气体逸出，剩余固体质量减小，总质量仍守恒。"
     },
     {
       "id": "lq-u05-l1-04",
       "lesson": "u05.l1",
       "knowledgePointId": "chemistry.g9.v1.u05.k002",
       "level": 2,
-      "prompt": "验证质量守恒定律时，有气体参加或生成的反应应当？",
+      "prompt": "验证质量守恒定律时，凡有气体参加或生成的反应，应在什么条件下进行？",
       "options": [
-        "不必称量",
-        "在敞口容器中进行",
-        "在密闭容器中进行"
+        "密闭容器中",
+        "敞口容器中",
+        "容器越大越好"
       ],
-      "answerIndex": 2,
-      "explanation": "密闭装置能防止气体逸出或进入，使称量结果可靠。"
+      "answerIndex": 0,
+      "explanation": "气体参与或逸出会让称量结果失真，需在密闭装置中进行。"
     },
     {
       "id": "lq-u05-l1-05",
       "lesson": "u05.l1",
       "knowledgePointId": "chemistry.g9.v1.u05.k003",
       "level": 2,
-      "prompt": "从微观看，化学反应前后一定不变的是？",
+      "prompt": "下列变化能用质量守恒定律解释的是？",
       "options": [
-        "原子的种类和数目",
-        "分子的种类",
-        "分子的数目"
+        "10 g 冰融化成 10 g 水",
+        "铁生锈后质量增加",
+        "酒精挥发后质量变小"
       ],
-      "answerIndex": 0,
-      "explanation": "反应只是原子重新组合，原子的种类、数目、质量都不变。"
+      "answerIndex": 1,
+      "explanation": "质量守恒定律适用于化学变化，铁生锈是化学变化；冰融化与酒精挥发是物理变化。"
     },
     {
       "id": "lq-u05-l1-06",
       "lesson": "u05.l1",
       "knowledgePointId": "chemistry.g9.v1.u05.k003",
       "level": 2,
-      "prompt": "10 g 氢气与氧气恰好完全反应生成 90 g 水，参加反应的氧气质量为？",
+      "prompt": "化学反应前后，下列各项一定改变的是？",
       "options": [
-        "100 g",
-        "90 g",
-        "80 g"
+        "元素的种类",
+        "原子的质量",
+        "分子的种类"
       ],
       "answerIndex": 2,
-      "explanation": "氧气质量 = 90 g − 10 g = 80 g。"
+      "explanation": "化学反应生成新物质，分子种类一定改变。"
     },
     {
       "id": "lq-u05-l1-07",
       "lesson": "u05.l1",
       "knowledgePointId": "chemistry.g9.v1.u05.k001",
       "level": 3,
-      "prompt": "某物质 6 g 在氧气中完全燃烧，生成 8.8 g 二氧化碳和 3.6 g 水，参加反应的氧气质量为？",
+      "prompt": "某物质在氧气中完全燃烧只生成二氧化碳和水，则该物质中一定含有的元素是？",
       "options": [
-        "6.4 g",
-        "2.8 g",
-        "12 g"
+        "碳、氢",
+        "碳、氧",
+        "氢、氧"
       ],
       "answerIndex": 0,
-      "explanation": "氧气质量 = 8.8 g + 3.6 g − 6 g = 6.4 g。"
+      "explanation": "生成物含碳、氢、氧，氧可来自氧气，所以可燃物一定含碳、氢，是否含氧无法确定。"
     },
     {
       "id": "lq-u05-l1-08",
       "lesson": "u05.l1",
-      "knowledgePointId": "chemistry.g9.v1.u05.k003",
+      "knowledgePointId": "chemistry.g9.v1.u05.k001",
       "level": 3,
-      "prompt": "某物质完全燃烧只生成二氧化碳和水，由此可推知该物质一定含有？",
+      "prompt": "A 与 B 反应生成 C。10 g A 与 5 g B 恰好完全反应，生成 C 的质量是？",
       "options": [
-        "碳、氢、氧三种元素",
-        "只含碳元素",
-        "碳、氢两种元素"
+        "5 g",
+        "15 g",
+        "10 g"
       ],
-      "answerIndex": 2,
-      "explanation": "元素种类反应前后不变，产物含 C、H，故反应物一定含 C、H，氧可能来自氧气。"
+      "answerIndex": 1,
+      "explanation": "参加反应的物质质量总和等于生成物质量总和。"
     },
     {
       "id": "lq-u05-l1-09",
       "lesson": "u05.l1",
       "knowledgePointId": "chemistry.g9.v1.u05.k002",
       "level": 3,
-      "prompt": "加热氯酸钾和少量二氧化锰至完全反应，固体剩余物质量比反应前小，原因是？",
+      "prompt": "加热高锰酸钾制氧气，反应后试管内固体质量减少，减少的质量等于？",
       "options": [
-        "氯酸钾变成了水",
-        "二氧化锰被消耗了",
-        "生成的氧气逸出"
+        "参加反应的高锰酸钾质量",
+        "生成锰酸钾的质量",
+        "生成氧气的质量"
       ],
       "answerIndex": 2,
-      "explanation": "氧气逸出使剩余固体质量减小，总质量仍守恒。"
+      "explanation": "逸出的氧气带走了质量，减少量即氧气质量。"
     },
     {
       "id": "lq-u05-l1-10",
       "lesson": "u05.l1",
-      "knowledgePointId": "chemistry.g9.v1.u05.k003",
+      "knowledgePointId": "chemistry.g9.v1.u05.k002",
       "level": 3,
-      "prompt": "某微观示意图中，反应前有 2 个甲分子和 1 个乙分子，反应后有 2 个丙分子，下列说法正确的是？",
+      "prompt": "在密闭容器内，甲、乙反应生成丙，反应前后容器和内部物质总质量？",
       "options": [
-        "反应前后原子总数不变",
-        "反应前后元素种类改变",
-        "反应前后分子总数一定不变"
+        "不变",
+        "增大",
+        "减小"
       ],
       "answerIndex": 0,
-      "explanation": "原子总数、元素种类不变，分子数可能改变。"
+      "explanation": "密闭体系中物质没有进出，总质量不变。"
     },
     {
       "id": "lq-u05-l1-11",
       "lesson": "u05.l1",
-      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "knowledgePointId": "chemistry.g9.v1.u05.k003",
       "level": 3,
-      "prompt": "把铁钉放入硫酸铜溶液，反应后总质量不变，主要原因是？",
+      "prompt": "红磷在密闭容器中燃烧，下列描述正确的是？",
       "options": [
-        "铁钉没有参加反应",
-        "溶液质量刚好抵消",
-        "反应无气体进出，总质量守恒"
+        "容器内物质总质量逐渐增大",
+        "容器内物质总质量始终不变",
+        "容器内物质总质量逐渐减小"
       ],
-      "answerIndex": 2,
-      "explanation": "该反应无气体参与，称量总质量前后相等。"
+      "answerIndex": 1,
+      "explanation": "密闭体系总质量保持不变，只是物质形式改变。"
     },
     {
       "id": "lq-u05-l1-12",
       "lesson": "u05.l1",
       "knowledgePointId": "chemistry.g9.v1.u05.k003",
       "level": 3,
-      "prompt": "下列各项中，化学反应前后一定发生变化的是？",
+      "prompt": "从微观上解释质量守恒定律，关键是反应前后？",
       "options": [
-        "物质的种类",
-        "原子的数目",
-        "物质的总质量"
+        "分子数目不变",
+        "分子种类不变",
+        "原子种类、数目、质量都不变"
       ],
-      "answerIndex": 0,
-      "explanation": "化学变化生成新物质，所以物质种类一定变。"
+      "answerIndex": 2,
+      "explanation": "化学变化中分子分成原子，原子重新组合，原子本身不变。"
     },
     {
       "id": "lq-u05-l2-01",
       "lesson": "u05.l2",
       "knowledgePointId": "chemistry.g9.v1.u05.k004",
       "level": 2,
-      "prompt": "书写化学方程式必须遵守的两条原则是？",
+      "prompt": "化学方程式能提供的信息不包括？",
       "options": [
-        "颜色鲜明，书写美观",
-        "反应物越多越好",
-        "以客观事实为基础，遵守质量守恒定律"
+        "反应速率的快慢",
+        "反应物和生成物",
+        "反应条件"
       ],
-      "answerIndex": 2,
-      "explanation": "既要符合事实，又要使两边原子数目相等。"
+      "answerIndex": 0,
+      "explanation": "方程式表示反应物、生成物、条件及质量关系，不表示快慢。"
     },
     {
       "id": "lq-u05-l2-02",
       "lesson": "u05.l2",
       "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "level": 2,
-      "prompt": "配平化学方程式时，可以改动的是？",
+      "prompt": "书写化学方程式必须遵守的两个原则是？",
       "options": [
-        "化学式前面的化学计量数",
-        "物质的种类",
-        "化学式右下角的数字"
+        "越简单越好、条件可省",
+        "以客观事实为依据、遵守质量守恒定律",
+        "物质状态必须画出、系数任意"
       ],
-      "answerIndex": 0,
-      "explanation": "只能在化学式前加系数，不能改动下标。"
+      "answerIndex": 1,
+      "explanation": "既要反应真实存在，也要使两边原子种类、数目相等。"
     },
     {
       "id": "lq-u05-l2-03",
       "lesson": "u05.l2",
       "knowledgePointId": "chemistry.g9.v1.u05.k006",
       "level": 2,
-      "prompt": "化学方程式 2H₂ + O₂ =点燃= 2H₂O 中，氢气、氧气、水的分子个数比为？",
+      "prompt": "配平化学方程式时，可以改变的是？",
       "options": [
-        "2:1:2",
-        "2:2:1",
-        "1:1:1"
+        "化学式右下角的数字",
+        "生成物的种类",
+        "化学式前的系数"
       ],
-      "answerIndex": 0,
-      "explanation": "系数之比即微粒个数比。"
+      "answerIndex": 2,
+      "explanation": "右下角数字改变会变成另一种物质，只能调整系数。"
     },
     {
       "id": "lq-u05-l2-04",
       "lesson": "u05.l2",
       "knowledgePointId": "chemistry.g9.v1.u05.k007",
       "level": 2,
-      "prompt": "化学方程式 2H₂ + O₂ =点燃= 2H₂O 中，氢气与氧气的质量比为？",
+      "prompt": "方程式 2H₂O 通电 2H₂↑ + O₂↑ 中，“通电”表示？",
       "options": [
-        "1:16",
-        "1:1",
-        "1:8"
+        "反应条件",
+        "反应物",
+        "生成物"
       ],
-      "answerIndex": 2,
-      "explanation": "4 : 32 = 1 : 8。"
+      "answerIndex": 0,
+      "explanation": "写在等号上方的是反应条件。"
     },
     {
       "id": "lq-u05-l2-05",
       "lesson": "u05.l2",
       "knowledgePointId": "chemistry.g9.v1.u05.k008",
       "level": 2,
-      "prompt": "下列关于反应条件“点燃”的书写，正确的是？",
+      "prompt": "化学方程式 C + O₂ 点燃 CO₂ 中，碳、氧气、二氧化碳的质量比是？",
       "options": [
-        "写在等号上方",
-        "写在等号下方",
-        "写在反应物前面"
+        "12 : 16 : 28",
+        "12 : 32 : 44",
+        "6 : 16 : 22"
       ],
-      "answerIndex": 0,
-      "explanation": "条件写在等号上方。"
+      "answerIndex": 1,
+      "explanation": "按相对分子质量乘系数：12 : 32 : 44。"
     },
     {
       "id": "lq-u05-l2-06",
       "lesson": "u05.l2",
       "knowledgePointId": "chemistry.g9.v1.u05.k009",
       "level": 2,
-      "prompt": "根据方程式计算时，已知量与未知量的质量比等于？",
+      "prompt": "反应物中没有气体而生成物中有气体时，应在气体化学式右边标？",
       "options": [
-        "系数之比",
-        "相对分子质量与系数乘积之比",
-        "物质颜色之比"
+        "↓",
+        "不标",
+        "↑"
       ],
-      "answerIndex": 1,
-      "explanation": "质量比 = 各物质相对分子质量与化学计量数乘积之比。"
+      "answerIndex": 2,
+      "explanation": "此时气体生成物需标“↑”。"
     },
     {
       "id": "lq-u05-l2-07",
       "lesson": "u05.l2",
-      "knowledgePointId": "chemistry.g9.v1.u05.k005",
+      "knowledgePointId": "chemistry.g9.v1.u05.k004",
       "level": 3,
-      "prompt": "配平：( )Fe + ( )O₂ → ( )Fe₃O₄（点燃），系数依次为？",
+      "prompt": "配平 H₂ + O₂ → H₂O，正确的系数是？",
       "options": [
-        "2、3、1",
-        "1、2、3",
-        "3、2、1"
+        "2、1、2",
+        "1、1、1",
+        "2、2、1"
       ],
-      "answerIndex": 2,
-      "explanation": "3Fe + 2O₂ = Fe₃O₄，两边铁 3 个、氧 4 个。"
+      "answerIndex": 0,
+      "explanation": "2H₂ + O₂ 点燃 2H₂O，两边氢原子 4 个、氧原子 2 个。"
     },
     {
       "id": "lq-u05-l2-08",
       "lesson": "u05.l2",
-      "knowledgePointId": "chemistry.g9.v1.u05.k009",
+      "knowledgePointId": "chemistry.g9.v1.u05.k005",
       "level": 3,
-      "prompt": "电解 36 g 水，理论上最多生成氧气的质量是？",
+      "prompt": "下列化学方程式书写正确的是？",
       "options": [
-        "4 g",
-        "32 g",
-        "16 g"
+        "Mg + O₂ 点燃 MgO₂",
+        "2Mg + O₂ 点燃 2MgO",
+        "Mg + O₂ 点燃 MgO"
       ],
       "answerIndex": 1,
-      "explanation": "2H₂O 电解：36 g 水生成 32 g 氧气和 4 g 氢气。"
+      "explanation": "氧化镁化学式为 MgO，且需配平。"
     },
     {
       "id": "lq-u05-l2-09",
       "lesson": "u05.l2",
-      "knowledgePointId": "chemistry.g9.v1.u05.k009",
+      "knowledgePointId": "chemistry.g9.v1.u05.k006",
       "level": 3,
-      "prompt": "用 6.8 g 过氧化氢分解制氧气（2H₂O₂ = 2H₂O + O₂↑），理论上可得氧气？",
+      "prompt": "配平 Fe + O₂ → Fe₃O₄，系数依次为？",
       "options": [
-        "1.6 g",
-        "3.2 g",
-        "6.4 g"
+        "1、2、3",
+        "2、3、1",
+        "3、2、1"
       ],
-      "answerIndex": 1,
-      "explanation": "68 份质量的过氧化氢产生 32 份质量的氧气，6.8 g 对应 3.2 g。"
+      "answerIndex": 2,
+      "explanation": "3Fe + 2O₂ 点燃 Fe₃O₄，铁 3 个、氧 4 个两边相等。"
     },
     {
       "id": "lq-u05-l2-10",
       "lesson": "u05.l2",
-      "knowledgePointId": "chemistry.g9.v1.u05.k006",
+      "knowledgePointId": "chemistry.g9.v1.u05.k007",
       "level": 3,
-      "prompt": "由方程式 C + O₂ =点燃= CO₂ 不能直接得出的信息是？",
+      "prompt": "根据 2KClO₃ → 2KCl + 3O₂↑，若生成 96 份质量的氧气，需要氯酸钾多少份质量？",
       "options": [
-        "各物质的质量比 12:32:44",
-        "反应物、生成物与条件",
-        "反应速率的快慢"
+        "245",
+        "122.5",
+        "149"
       ],
-      "answerIndex": 2,
-      "explanation": "方程式给出物质、条件与量的关系，不表示速率。"
+      "answerIndex": 0,
+      "explanation": "3O₂ 为 96，对应 2KClO₃ 为 2×122.5=245。"
     },
     {
       "id": "lq-u05-l2-11",
       "lesson": "u05.l2",
       "knowledgePointId": "chemistry.g9.v1.u05.k008",
       "level": 3,
-      "prompt": "关于气体符号“↑”，下列说法正确的是？",
+      "prompt": "已知 2H₂ + O₂ 点燃 2H₂O，参加反应的氢气与氧气质量比是？",
       "options": [
-        "反应物无气体而生成物有气体时，在气体后标↑",
-        "反应物中有气体时，生成的气体也要标↑",
-        "所有生成物都标↑"
+        "1 : 16",
+        "1 : 8",
+        "2 : 1"
       ],
-      "answerIndex": 0,
-      "explanation": "反应物无气体而生成气体时才标↑。"
+      "answerIndex": 1,
+      "explanation": "4 : 32 = 1 : 8。"
     },
     {
       "id": "lq-u05-l2-12",
       "lesson": "u05.l2",
-      "knowledgePointId": "chemistry.g9.v1.u05.k007",
+      "knowledgePointId": "chemistry.g9.v1.u05.k009",
       "level": 3,
-      "prompt": "12 g 碳在足量氧气中完全燃烧，生成二氧化碳质量为？",
+      "prompt": "4 g 氢气与 32 g 氧气恰好完全反应，生成水的质量是？",
       "options": [
-        "44 g",
-        "22 g",
-        "28 g"
+        "28 g",
+        "18 g",
+        "36 g"
       ],
-      "answerIndex": 0,
-      "explanation": "C 与 CO₂ 质量比 12:44，故 44 g。"
+      "answerIndex": 2,
+      "explanation": "质量守恒：4 + 32 = 36。"
     },
     {
       "id": "lq-u05-x4-01",
       "lesson": "u05.x4",
       "knowledgePointId": "chemistry.g9.v1.u05.k001",
       "level": 1,
-      "prompt": "简易供氧器设计中，选用过氧化氢溶液制氧气，主要利用它能？",
+      "prompt": "制作简易供氧器时，产生氧气的反应通常需要用到？",
       "options": [
-        "分解放出氧气",
-        "吸收二氧化碳",
-        "变成氮气"
+        "含氧化合物与催化剂",
+        "纯净的氮气",
+        "大量的细沙"
       ],
       "answerIndex": 0,
-      "explanation": "过氧化氢在催化剂作用下分解生成水和氧气。"
+      "explanation": "过氧化氢等含氧化合物在催化剂作用下可分解产生氧气。"
     },
     {
       "id": "lq-u05-x4-02",
       "lesson": "u05.x4",
-      "knowledgePointId": "chemistry.g9.v1.u05.k004",
+      "knowledgePointId": "chemistry.g9.v1.u05.k002",
       "level": 1,
-      "prompt": "设计简易供氧器时，下列做法合理的是？",
+      "prompt": "简易供氧器中设置“过滤仓”（加水）的作用之一是？",
       "options": [
-        "让氧气通过水，观察气泡快慢",
-        "把装置完全密封不留出口",
-        "靠近明火测试"
+        "使氧气变多",
+        "观察气泡并使氧气变湿润",
+        "使反应变成放热"
       ],
-      "answerIndex": 0,
-      "explanation": "导管通入水中可观察气泡快慢，并使气体湿润；明火和完全密封都不安全。"
+      "answerIndex": 1,
+      "explanation": "气体通过水可看到气泡快慢，也使气体更湿润。"
     },
     {
       "id": "lq-u05-x4-03",
       "lesson": "u05.x4",
-      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "knowledgePointId": "chemistry.g9.v1.u05.k003",
       "level": 1,
-      "prompt": "制作供氧器时，加入药品前应先？",
+      "prompt": "评价自制供氧器是否合适，最合理的标准是？",
       "options": [
-        "检查装置气密性",
-        "拆掉导管",
-        "直接加热"
+        "外观是否漂亮",
+        "体积是否最大",
+        "能持续稳定供氧且操作安全"
       ],
-      "answerIndex": 0,
-      "explanation": "先检查气密性，防止漏气。"
+      "answerIndex": 2,
+      "explanation": "安全、稳定是核心指标。"
     },
     {
       "id": "lq-u05-x4-04",
       "lesson": "u05.x4",
-      "knowledgePointId": "chemistry.g9.v1.u05.k006",
+      "knowledgePointId": "chemistry.g9.v1.u05.k001",
       "level": 1,
-      "prompt": "简易供氧器产生氧气的化学方程式应遵守什么规律？",
+      "prompt": "氧气能供给呼吸，说明氧气具有的性质是？",
       "options": [
-        "颜色守恒",
-        "体积必然守恒",
-        "质量守恒定律"
+        "能支持生命活动",
+        "能燃烧",
+        "能使澄清石灰水变浑浊"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧气可供呼吸，本身不能燃烧。"
+    },
+    {
+      "id": "lq-u06-l1-01",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k001",
+      "level": 2,
+      "prompt": "金刚石和石墨物理性质差异很大的原因是？",
+      "options": [
+        "组成元素不同",
+        "碳原子排列方式不同",
+        "原子种类不同"
+      ],
+      "answerIndex": 1,
+      "explanation": "二者都由碳元素组成，碳原子排列方式不同导致性质不同。"
+    },
+    {
+      "id": "lq-u06-l1-02",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k001",
+      "level": 2,
+      "prompt": "下列物质中硬度最大的天然物质是？",
+      "options": [
+        "石墨",
+        "活性炭",
+        "金刚石"
       ],
       "answerIndex": 2,
-      "explanation": "方程式两边原子种类与数目相等。"
+      "explanation": "金刚石是天然存在最硬的物质。"
+    },
+    {
+      "id": "lq-u06-l1-03",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "level": 2,
+      "prompt": "石墨可用作电极，是因为它具有？",
+      "options": [
+        "良好的导电性",
+        "很大的硬度",
+        "很强的氧化性"
+      ],
+      "answerIndex": 0,
+      "explanation": "石墨能导电且化学性质稳定。"
+    },
+    {
+      "id": "lq-u06-l1-04",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "level": 2,
+      "prompt": "活性炭可用于净水，利用的是它的？",
+      "options": [
+        "可燃性",
+        "吸附性",
+        "还原性"
+      ],
+      "answerIndex": 1,
+      "explanation": "活性炭结构疏松多孔，能吸附色素和异味。"
+    },
+    {
+      "id": "lq-u06-l1-05",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k003",
+      "level": 2,
+      "prompt": "常温下碳的化学性质？",
+      "options": [
+        "非常活泼",
+        "与氧气立即反应",
+        "不活泼"
+      ],
+      "answerIndex": 2,
+      "explanation": "碳原子最外层电子较稳定，常温下化学性质不活泼，高温时才表现出活泼。"
+    },
+    {
+      "id": "lq-u06-l1-06",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k003",
+      "level": 2,
+      "prompt": "古代书画能长久保存，是因为墨中的碳？",
+      "options": [
+        "常温下化学性质稳定",
+        "会不断分解",
+        "能与纸张反应"
+      ],
+      "answerIndex": 0,
+      "explanation": "常温下碳性质稳定，字画不易变色。"
+    },
+    {
+      "id": "lq-u06-l1-07",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k001",
+      "level": 3,
+      "prompt": "C₆₀ 分子的构型像足球，它属于？",
+      "options": [
+        "碳的氧化物",
+        "碳单质",
+        "混合物"
+      ],
+      "answerIndex": 1,
+      "explanation": "C₆₀ 只由碳元素组成，是单质。"
+    },
+    {
+      "id": "lq-u06-l1-08",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k001",
+      "level": 3,
+      "prompt": "下列关于金刚石、石墨、C₆₀ 的说法正确的是？",
+      "options": [
+        "碳原子排列方式相同",
+        "物理性质完全相同",
+        "都由碳元素组成"
+      ],
+      "answerIndex": 2,
+      "explanation": "同种元素可组成不同单质，排列方式不同，物理性质不同。"
+    },
+    {
+      "id": "lq-u06-l1-09",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "level": 3,
+      "prompt": "木炭还原氧化铜的实验中，木炭体现的性质是？",
+      "options": [
+        "还原性",
+        "氧化性",
+        "吸附性"
+      ],
+      "answerIndex": 0,
+      "explanation": "碳夺取氧化铜中的氧，表现还原性。"
+    },
+    {
+      "id": "lq-u06-l1-10",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "level": 3,
+      "prompt": "木炭还原氧化铜实验结束时，应先做什么再停止加热？",
+      "options": [
+        "先熄灭酒精灯",
+        "先把导管移出石灰水",
+        "先拆下试管"
+      ],
+      "answerIndex": 1,
+      "explanation": "防止石灰水倒吸使试管炸裂。"
+    },
+    {
+      "id": "lq-u06-l1-11",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k003",
+      "level": 3,
+      "prompt": "碳在氧气不足时燃烧，主要生成？",
+      "options": [
+        "二氧化碳",
+        "碳酸",
+        "一氧化碳"
+      ],
+      "answerIndex": 2,
+      "explanation": "氧气不充足时不完全燃烧生成一氧化碳。"
+    },
+    {
+      "id": "lq-u06-l1-12",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k003",
+      "level": 3,
+      "prompt": "碳与二氧化碳在高温下反应，生成？",
+      "options": [
+        "一氧化碳",
+        "氧气",
+        "碳酸钙"
+      ],
+      "answerIndex": 0,
+      "explanation": "C + CO₂ 高温 2CO，该反应中碳表现还原性。"
+    },
+    {
+      "id": "lq-u06-l2-01",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "level": 2,
+      "prompt": "下列关于二氧化碳的说法正确的是？",
+      "options": [
+        "能燃烧",
+        "密度比空气大",
+        "有毒"
+      ],
+      "answerIndex": 1,
+      "explanation": "二氧化碳密度大于空气，不燃烧、不支持燃烧，无毒。"
+    },
+    {
+      "id": "lq-u06-l2-02",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "level": 2,
+      "prompt": "检验二氧化碳最常用的试剂是？",
+      "options": [
+        "紫色石蕊溶液",
+        "食盐水",
+        "澄清石灰水"
+      ],
+      "answerIndex": 2,
+      "explanation": "二氧化碳使澄清石灰水变浑浊。"
+    },
+    {
+      "id": "lq-u06-l2-03",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k005",
+      "level": 2,
+      "prompt": "一氧化碳有毒的原因是？",
+      "options": [
+        "与血红蛋白结合，使人体缺氧",
+        "具有强腐蚀性",
+        "能使蛋白质沉淀"
+      ],
+      "answerIndex": 0,
+      "explanation": "一氧化碳与血红蛋白结合能力强，阻碍氧的运输。"
+    },
+    {
+      "id": "lq-u06-l2-04",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k005",
+      "level": 2,
+      "prompt": "一氧化碳具有的化学性质是？",
+      "options": [
+        "助燃性",
+        "可燃性",
+        "酸性"
+      ],
+      "answerIndex": 1,
+      "explanation": "一氧化碳可燃烧，生成二氧化碳。"
+    },
+    {
+      "id": "lq-u06-l2-05",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k007",
+      "level": 2,
+      "prompt": "干冰可用于人工降雨，原因是？",
+      "options": [
+        "本身有可燃性",
+        "能与水反应放热",
+        "升华时吸收大量热"
+      ],
+      "answerIndex": 2,
+      "explanation": "干冰升华吸热，使水蒸气凝结。"
+    },
+    {
+      "id": "lq-u06-l2-06",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k007",
+      "level": 2,
+      "prompt": "二氧化碳通入紫色石蕊溶液，溶液变红，是因为？",
+      "options": [
+        "生成了碳酸",
+        "二氧化碳本身是酸",
+        "石蕊分解了"
+      ],
+      "answerIndex": 0,
+      "explanation": "CO₂ + H₂O → H₂CO₃，碳酸使石蕊变红。"
+    },
+    {
+      "id": "lq-u06-l2-07",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "level": 3,
+      "prompt": "下列关于一氧化碳和二氧化碳的比较，正确的是？",
+      "options": [
+        "性质完全相同",
+        "分子构成不同，化学性质不同",
+        "组成元素不同"
+      ],
+      "answerIndex": 1,
+      "explanation": "二者都由碳、氧两种元素组成，但分子构成不同，性质不同。"
+    },
+    {
+      "id": "lq-u06-l2-08",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "level": 3,
+      "prompt": "向烧杯中倾倒二氧化碳，下层蜡烛先熄灭，说明二氧化碳？",
+      "options": [
+        "能燃烧",
+        "有颜色",
+        "密度比空气大且不支持燃烧"
+      ],
+      "answerIndex": 2,
+      "explanation": "同时体现物理性质与化学性质。"
+    },
+    {
+      "id": "lq-u06-l2-09",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k005",
+      "level": 3,
+      "prompt": "除去二氧化碳中混有的少量一氧化碳，可采用的方法是？",
+      "options": [
+        "通过灼热的氧化铜",
+        "点燃",
+        "通入澄清石灰水"
+      ],
+      "answerIndex": 0,
+      "explanation": "一氧化碳与灼热氧化铜反应生成二氧化碳。"
+    },
+    {
+      "id": "lq-u06-l2-10",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k005",
+      "level": 3,
+      "prompt": "一氧化碳还原氧化铜实验中，尾气需要？",
+      "options": [
+        "直接排放",
+        "点燃或收集处理",
+        "通入水中吸收"
+      ],
+      "answerIndex": 1,
+      "explanation": "一氧化碳有毒且难溶于水，需点燃或收集。"
+    },
+    {
+      "id": "lq-u06-l2-11",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k007",
+      "level": 3,
+      "prompt": "二氧化碳通入澄清石灰水，反应的现象是？",
+      "options": [
+        "产生大量气泡",
+        "溶液变蓝",
+        "溶液变浑浊"
+      ],
+      "answerIndex": 2,
+      "explanation": "生成不溶于水的碳酸钙。"
+    },
+    {
+      "id": "lq-u06-l2-12",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k007",
+      "level": 3,
+      "prompt": "温室效应加剧的主要原因之一是大气中增加了？",
+      "options": [
+        "二氧化碳",
+        "氧气",
+        "氮气"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化碳属于温室气体。"
+    },
+    {
+      "id": "lq-u06-l3-01",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "prompt": "实验室制取二氧化碳常用的药品是？",
+      "options": [
+        "木炭和氧气",
+        "石灰石和稀盐酸",
+        "碳酸钠和浓硫酸"
+      ],
+      "answerIndex": 1,
+      "explanation": "石灰石（大理石）与稀盐酸反应速率适中。"
+    },
+    {
+      "id": "lq-u06-l3-02",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "prompt": "实验室制取二氧化碳的发生装置属于？",
+      "options": [
+        "固体加热型",
+        "固固加热型",
+        "固液不加热型"
+      ],
+      "answerIndex": 2,
+      "explanation": "块状固体与液体常温反应。"
+    },
+    {
+      "id": "lq-u06-l3-03",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "prompt": "收集二氧化碳应采用？",
+      "options": [
+        "向上排空气法",
+        "向下排空气法",
+        "排水法"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化碳密度大于空气且能溶于水。"
+    },
+    {
+      "id": "lq-u06-l3-04",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "prompt": "检验二氧化碳是否收集满的方法是？",
+      "options": [
+        "把木条伸到瓶底",
+        "把燃着的木条放在集气瓶口",
+        "加入石灰水"
+      ],
+      "answerIndex": 1,
+      "explanation": "木条熄灭说明已满。"
+    },
+    {
+      "id": "lq-u06-l3-05",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "prompt": "制取二氧化碳时不宜用稀硫酸与大理石，是因为？",
+      "options": [
+        "反应太剧烈",
+        "不产生气体",
+        "生成微溶的硫酸钙阻碍反应"
+      ],
+      "answerIndex": 2,
+      "explanation": "硫酸钙微溶，覆盖在石灰石表面使反应停止。"
+    },
+    {
+      "id": "lq-u06-l3-06",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 2,
+      "prompt": "检查二氧化碳发生装置气密性，正确的做法是？",
+      "options": [
+        "导管插入水中，双手握住试管观察气泡",
+        "直接加入药品",
+        "点燃酒精灯加热"
+      ],
+      "answerIndex": 0,
+      "explanation": "受热气体膨胀，导管口有气泡冒出，说明不漏气。"
+    },
+    {
+      "id": "lq-u06-l3-07",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 2,
+      "prompt": "制取二氧化碳的反应方程式是？",
+      "options": [
+        "CaCO₃ 高温 CaO + CO₂↑",
+        "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑",
+        "C + O₂ 点燃 CO₂"
+      ],
+      "answerIndex": 1,
+      "explanation": "这是实验室制二氧化碳的原理；高温分解用于工业制取。"
+    },
+    {
+      "id": "lq-u06-l3-08",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 2,
+      "prompt": "实验室制取二氧化碳时，长颈漏斗下端应？",
+      "options": [
+        "在液面以上",
+        "与试管口平齐",
+        "伸入液面以下"
+      ],
+      "answerIndex": 2,
+      "explanation": "防止气体从长颈漏斗逸出。"
+    },
+    {
+      "id": "lq-u06-l3-09",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 2,
+      "prompt": "收集好二氧化碳后，集气瓶应？",
+      "options": [
+        "盖好玻璃片正放在桌上",
+        "倒放在桌上",
+        "敞口放置"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化碳密度比空气大，正放。"
+    },
+    {
+      "id": "lq-u06-l3-10",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 2,
+      "prompt": "相比块状大理石，用粉末状的大理石制取二氧化碳，反应？",
+      "options": [
+        "更缓慢",
+        "更剧烈，不易控制",
+        "不能发生"
+      ],
+      "answerIndex": 1,
+      "explanation": "接触面积越大反应越快。"
+    },
+    {
+      "id": "lq-u06-l3-11",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 2,
+      "prompt": "下列气体中，可以用与二氧化碳相同的发生装置制取的是？",
+      "options": [
+        "氧气（高锰酸钾法）",
+        "一氧化碳（炭还原法）",
+        "氢气"
+      ],
+      "answerIndex": 2,
+      "explanation": "锌与稀硫酸属于固液常温型，装置相同。"
+    },
+    {
+      "id": "lq-u06-l3-12",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 3,
+      "prompt": "实验室制取二氧化碳时，若气体始终收集不满，可能的原因是？",
+      "options": [
+        "装置漏气",
+        "药品太多",
+        "集气瓶太大"
+      ],
+      "answerIndex": 0,
+      "explanation": "气密性不好会使气体外泄。"
+    },
+    {
+      "id": "lq-u06-l3-13",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 3,
+      "prompt": "某同学用燃着木条放在集气瓶瓶口检验，木条没熄灭，应？",
+      "options": [
+        "停止收集",
+        "继续通入气体并重新检验",
+        "熄灭酒精灯"
+      ],
+      "answerIndex": 1,
+      "explanation": "木条没熄灭说明未收集满。"
+    },
+    {
+      "id": "lq-u06-l3-14",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 3,
+      "prompt": "制取并收集一瓶二氧化碳，正确的操作顺序是？",
+      "options": [
+        "装药、连接装置、验满、检查气密性",
+        "验满、收集、装药、连接装置",
+        "连接装置、检查气密性、装药、收集、验满"
+      ],
+      "answerIndex": 2,
+      "explanation": "先检查气密性再装药。"
+    },
+    {
+      "id": "lq-u06-l3-15",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 3,
+      "prompt": "发生装置中用分液漏斗代替长颈漏斗的优点是？",
+      "options": [
+        "可控制反应速率",
+        "使反应更剧烈",
+        "不用检查气密性"
+      ],
+      "answerIndex": 0,
+      "explanation": "能控制液体滴加速度。"
+    },
+    {
+      "id": "lq-u06-l3-16",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 3,
+      "prompt": "制得的二氧化碳中混有少量氯化氢，可用什么除去氯化氢？",
+      "options": [
+        "澄清石灰水",
+        "饱和碳酸氢钠溶液",
+        "氢氧化钠固体"
+      ],
+      "answerIndex": 1,
+      "explanation": "碳酸氢钠与氯化氢反应且不吸收二氧化碳（用石灰水会吸收二氧化碳）。"
+    },
+    {
+      "id": "lq-u06-l3-17",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 3,
+      "prompt": "关于大理石和稀盐酸反应制取 CO₂ 的说法，正确的是？",
+      "options": [
+        "反应后固体质量一定不变",
+        "该反应需要点燃",
+        "反应前后物质总质量不变"
+      ],
+      "answerIndex": 2,
+      "explanation": "遵守质量守恒，常温即可，固体质量会减小。"
+    },
+    {
+      "id": "lq-u06-a3-01",
+      "lesson": "u06.a3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "prompt": "二氧化碳性质实验中，把二氧化碳倒入有燃着蜡烛的烧杯，现象是？",
+      "options": [
+        "蜡烛由下而上熄灭",
+        "蜡烛燃烧更旺",
+        "蜡烛由上而下熄灭"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化碳密度大，先沉在下层。"
+    },
+    {
+      "id": "lq-u06-a3-02",
+      "lesson": "u06.a3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "prompt": "二氧化碳溶于水的实验可以在什么容器中观察？",
+      "options": [
+        "敞口烧杯",
+        "软塑料瓶，振荡后变瘪",
+        "蒸发皿"
+      ],
+      "answerIndex": 1,
+      "explanation": "二氧化碳溶于水使瓶内气压减小。"
+    },
+    {
+      "id": "lq-u06-a3-03",
+      "lesson": "u06.a3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "prompt": "用紫色石蕊验证二氧化碳与水反应，必须设置的对照是？",
+      "options": [
+        "更多的二氧化碳",
+        "加热溶液",
+        "干燥的石蕊试纸"
+      ],
+      "answerIndex": 2,
+      "explanation": "干燥试纸不变色说明二氧化碳本身不显酸性。"
+    },
+    {
+      "id": "lq-u06-a3-04",
+      "lesson": "u06.a3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "prompt": "实验结束后，对废液应怎样处理？",
+      "options": [
+        "倒入指定的废液容器",
+        "倒入下水道",
+        "带回家处理"
+      ],
+      "answerIndex": 0,
+      "explanation": "实验废液需按规定回收。"
+    },
+    {
+      "id": "lq-u06-x5-01",
+      "lesson": "u06.x5",
+      "knowledgePointId": "chemistry.g9.v1.u06.k006",
+      "level": 1,
+      "prompt": "下列做法有利于实现“低碳”的是？",
+      "options": [
+        "随意焚烧秸秆",
+        "步行或乘坐公共交通出行",
+        "长时间开着空调不关"
+      ],
+      "answerIndex": 1,
+      "explanation": "减少化石能源消耗可减少二氧化碳排放。"
+    },
+    {
+      "id": "lq-u06-x5-02",
+      "lesson": "u06.x5",
+      "knowledgePointId": "chemistry.g9.v1.u06.k006",
+      "level": 1,
+      "prompt": "植树造林有利于缓解温室效应，是因为植物能？",
+      "options": [
+        "产生更多二氧化碳",
+        "吸收氧气",
+        "通过光合作用吸收二氧化碳"
+      ],
+      "answerIndex": 2,
+      "explanation": "光合作用吸收二氧化碳并放出氧气。"
     },
     {
       "id": "lq-u07-l1-01",
       "lesson": "u07.l1",
       "knowledgePointId": "chemistry.g9.v1.u07.k001",
       "level": 2,
-      "prompt": "森林着火时，开辟隔离带灭火，利用的原理是？",
+      "prompt": "可燃物燃烧需要同时满足的条件是？",
       "options": [
-        "降低着火点",
-        "隔离可燃物",
-        "隔绝氧气"
+        "与氧气接触且温度达到着火点",
+        "只需与氧气接触",
+        "只需温度够高"
       ],
-      "answerIndex": 1,
-      "explanation": "移走可燃物，破坏燃烧条件之一。"
+      "answerIndex": 0,
+      "explanation": "燃烧三要素：可燃物、与氧气接触、温度达到着火点。"
     },
     {
       "id": "lq-u07-l1-02",
       "lesson": "u07.l1",
-      "knowledgePointId": "chemistry.g9.v1.u07.k002",
+      "knowledgePointId": "chemistry.g9.v1.u07.k001",
       "level": 2,
-      "prompt": "用锅盖盖灭锅中着火的油，利用的灭火原理是？",
+      "prompt": "下列灭火方法中，原理是“隔绝氧气”的是？",
       "options": [
-        "移走可燃物",
-        "降低温度到着火点以下",
-        "隔绝氧气"
+        "用水浇灭木柴火",
+        "用锅盖盖灭锅中着火的油",
+        "移走可燃物"
       ],
-      "answerIndex": 2,
-      "explanation": "盖上锅盖使油与空气隔绝。"
+      "answerIndex": 1,
+      "explanation": "锅盖隔绝空气使火熄灭。"
     },
     {
       "id": "lq-u07-l1-03",
       "lesson": "u07.l1",
-      "knowledgePointId": "chemistry.g9.v1.u07.k003",
+      "knowledgePointId": "chemistry.g9.v1.u07.k002",
       "level": 2,
-      "prompt": "着火点是指？",
+      "prompt": "森林火灾时开辟隔离带，灭火原理是？",
       "options": [
-        "可燃物开始燃烧所需的最低温度",
-        "火焰的温度",
-        "可燃物的熔点"
+        "降低着火点",
+        "隔绝氧气",
+        "移除可燃物"
       ],
-      "answerIndex": 0,
-      "explanation": "达到着火点才能燃烧，着火点是物质固有性质，一般不变。"
+      "answerIndex": 2,
+      "explanation": "隔离带使火无可燃物可烧。"
     },
     {
       "id": "lq-u07-l1-04",
       "lesson": "u07.l1",
-      "knowledgePointId": "chemistry.g9.v1.u07.k004",
+      "knowledgePointId": "chemistry.g9.v1.u07.k002",
       "level": 2,
-      "prompt": "燃烧需要同时满足的三个条件是？",
+      "prompt": "用水灭火的主要原理是？",
       "options": [
-        "可燃物、氧气（空气）、达到着火点",
-        "氧气、氮气、光照",
-        "可燃物、二氧化碳、加压"
+        "降低温度到着火点以下",
+        "降低可燃物着火点",
+        "隔绝可燃物"
       ],
       "answerIndex": 0,
-      "explanation": "三者缺一不可。"
+      "explanation": "着火点是物质的属性，一般不能降低。"
     },
     {
       "id": "lq-u07-l1-05",
       "lesson": "u07.l1",
-      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "knowledgePointId": "chemistry.g9.v1.u07.k003",
       "level": 2,
-      "prompt": "煤炉里把煤做成蜂窝状，目的是？",
+      "prompt": "可燃物与氧气接触面积越大，燃烧通常？",
       "options": [
-        "减少煤的质量",
-        "增大与空气的接触面积，使燃烧更充分",
-        "降低着火点"
+        "越缓慢",
+        "越剧烈越充分",
+        "越不易发生"
       ],
       "answerIndex": 1,
-      "explanation": "接触面积增大，燃烧更充分。"
+      "explanation": "增大接触面积可促进燃烧。"
     },
     {
       "id": "lq-u07-l1-06",
       "lesson": "u07.l1",
-      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "knowledgePointId": "chemistry.g9.v1.u07.k003",
       "level": 2,
-      "prompt": "含碳燃料燃烧不充分时，可能产生的有毒气体是？",
+      "prompt": "煤块粉碎后燃烧得更旺，是因为？",
       "options": [
-        "氧气",
-        "氮气",
-        "一氧化碳"
+        "降低了着火点",
+        "增大了煤的质量",
+        "增大了与氧气的接触面积"
       ],
       "answerIndex": 2,
-      "explanation": "含碳燃料不完全燃烧会生成一氧化碳。"
+      "explanation": "接触面积增大，燃烧更充分。"
     },
     {
       "id": "lq-u07-l1-07",
       "lesson": "u07.l1",
       "knowledgePointId": "chemistry.g9.v1.u07.k001",
       "level": 3,
-      "prompt": "热水中的白磷不燃烧，通入氧气后燃烧，这一事实说明？",
+      "prompt": "白磷放在热水中不燃烧，通入氧气后燃烧，说明燃烧需要？",
       "options": [
-        "热水能提供可燃物",
-        "白磷着火点升高",
-        "燃烧需要与氧气接触"
+        "与氧气接触",
+        "温度达到着火点",
+        "可燃物"
       ],
-      "answerIndex": 2,
-      "explanation": "温度已达着火点，通氧后燃烧，说明需要氧气。"
+      "answerIndex": 0,
+      "explanation": "热水中温度够但无氧气，通氧后燃烧。"
     },
     {
       "id": "lq-u07-l1-08",
       "lesson": "u07.l1",
       "knowledgePointId": "chemistry.g9.v1.u07.k002",
       "level": 3,
-      "prompt": "油库、面粉厂要严禁烟火，主要是因为？",
+      "prompt": "铜片上的白磷燃烧而红磷不燃烧，说明？",
       "options": [
-        "烟头会产生氧气",
-        "火焰会降低着火点",
-        "可燃物与空气混合遇明火可能燃烧甚至爆炸"
+        "红磷不是可燃物",
+        "白磷着火点比红磷低",
+        "铜片能灭火"
       ],
-      "answerIndex": 2,
-      "explanation": "可燃性粉尘或蒸气遇明火易燃烧爆炸。"
+      "answerIndex": 1,
+      "explanation": "同样条件下白磷先燃，说明着火点低。"
     },
     {
       "id": "lq-u07-l1-09",
       "lesson": "u07.l1",
       "knowledgePointId": "chemistry.g9.v1.u07.k003",
       "level": 3,
-      "prompt": "红磷在铜片上不燃烧而白磷燃烧，说明了？",
+      "prompt": "下列关于燃烧与灭火的说法正确的是？",
       "options": [
-        "铜片提供了氧气",
-        "不同可燃物着火点不同",
-        "红磷不是可燃物"
+        "降低着火点可以灭火",
+        "所有火灾都可用水扑灭",
+        "灭火只需破坏燃烧条件之一"
       ],
-      "answerIndex": 1,
-      "explanation": "两者同在空气、同温条件，白磷着火点低。"
+      "answerIndex": 2,
+      "explanation": "破坏任一条件即可灭火；油类、电器火灾不宜用水。"
     },
     {
       "id": "lq-u07-l1-10",
       "lesson": "u07.l1",
       "knowledgePointId": "chemistry.g9.v1.u07.k004",
       "level": 3,
-      "prompt": "用水灭火的主要原理是？",
+      "prompt": "可燃物燃烧不充分时，可能产生的有毒气体是？",
       "options": [
-        "降低可燃物的着火点",
-        "降低温度到可燃物着火点以下",
-        "隔离氧气"
+        "一氧化碳",
+        "二氧化碳",
+        "氮气"
       ],
-      "answerIndex": 1,
-      "explanation": "着火点是物质属性，不会被降低；水吸热使温度降到着火点以下。"
+      "answerIndex": 0,
+      "explanation": "氧气不足时碳燃烧生成一氧化碳。"
     },
     {
       "id": "lq-u07-l1-11",
       "lesson": "u07.l1",
-      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "knowledgePointId": "chemistry.g9.v1.u07.k004",
       "level": 3,
-      "prompt": "为使燃料充分燃烧，应该？",
+      "prompt": "燃气灶火焰呈黄色并出现黑烟，应怎样调节？",
       "options": [
-        "提供足够空气并增大与空气的接触面积",
-        "尽量减少空气",
-        "提高燃料着火点"
+        "减小进风口",
+        "增大进风口",
+        "增加燃气量"
       ],
-      "answerIndex": 0,
-      "explanation": "空气充足、接触充分，燃烧更完全，热量利用更好。"
+      "answerIndex": 1,
+      "explanation": "空气不足造成燃烧不充分。"
     },
     {
       "id": "lq-u07-l1-12",
       "lesson": "u07.l1",
-      "knowledgePointId": "chemistry.g9.v1.u07.k004",
+      "knowledgePointId": "chemistry.g9.v1.u07.k005",
       "level": 3,
-      "prompt": "发现室内燃气泄漏时，正确的做法是？",
+      "prompt": "使燃料充分燃烧的措施是？",
       "options": [
-        "立即关闭阀门并开窗通风，不开关电器",
-        "打开电灯查看",
-        "马上点火检查"
+        "减少空气",
+        "降低温度",
+        "提供足量空气并增大接触面积"
       ],
-      "answerIndex": 0,
-      "explanation": "避免产生火花，通风稀释，保证安全。"
+      "answerIndex": 2,
+      "explanation": "充足氧气与足够接触面积。"
     },
     {
       "id": "lq-u07-l2-01",
       "lesson": "u07.l2",
       "knowledgePointId": "chemistry.g9.v1.u07.k006",
       "level": 2,
-      "prompt": "三大化石燃料是？",
+      "prompt": "下列属于化石燃料的是？",
       "options": [
         "煤、石油、天然气",
-        "酒精、木材、氢气",
-        "风能、水能、太阳能"
+        "氢气",
+        "酒精"
       ],
       "answerIndex": 0,
-      "explanation": "煤、石油、天然气属于化石燃料。"
+      "explanation": "三大化石燃料是煤、石油、天然气。"
     },
     {
       "id": "lq-u07-l2-02",
       "lesson": "u07.l2",
       "knowledgePointId": "chemistry.g9.v1.u07.k006",
       "level": 2,
-      "prompt": "石油经分馏得到汽油、柴油等，这一过程主要是？",
+      "prompt": "石油是？",
       "options": [
-        "利用沸点不同进行分离",
-        "发生化学变化生成新元素",
-        "把石油燃烧"
+        "纯净物",
+        "混合物",
+        "单质"
       ],
-      "answerIndex": 0,
-      "explanation": "分馏是利用各组分沸点不同分离，属于物理变化。"
+      "answerIndex": 1,
+      "explanation": "石油含多种有机物，属于混合物。"
     },
     {
       "id": "lq-u07-l2-03",
       "lesson": "u07.l2",
       "knowledgePointId": "chemistry.g9.v1.u07.k007",
       "level": 2,
-      "prompt": "天然气主要成分完全燃烧的产物是？",
+      "prompt": "煤的燃烧会造成酸雨，原因是产生了？",
       "options": [
-        "氢气和碳",
-        "只有水",
-        "二氧化碳和水"
+        "氧气",
+        "氮气",
+        "二氧化硫等气体"
       ],
       "answerIndex": 2,
-      "explanation": "甲烷完全燃烧生成二氧化碳和水。"
+      "explanation": "煤中含硫，燃烧生成 SO₂。"
     },
     {
       "id": "lq-u07-l2-04",
       "lesson": "u07.l2",
       "knowledgePointId": "chemistry.g9.v1.u07.k007",
       "level": 2,
-      "prompt": "煤燃烧排放的二氧化硫可能造成？",
+      "prompt": "石油分馏是利用各成分的什么性质不同？",
       "options": [
-        "酸雨",
-        "臭氧层变厚",
-        "温室效应"
+        "沸点",
+        "颜色",
+        "密度大小"
       ],
       "answerIndex": 0,
-      "explanation": "二氧化硫是形成酸雨的主要气体之一。"
+      "explanation": "分馏按沸点不同分离，是物理变化。"
     },
     {
       "id": "lq-u07-l2-05",
       "lesson": "u07.l2",
       "knowledgePointId": "chemistry.g9.v1.u07.k008",
       "level": 2,
-      "prompt": "下列属于新能源的是？",
+      "prompt": "下列能源属于新能源的是？",
       "options": [
         "煤",
         "太阳能",
         "石油"
       ],
       "answerIndex": 1,
-      "explanation": "太阳能、风能、氢能等是新能源。"
+      "explanation": "太阳能、风能等为新能源。"
     },
     {
       "id": "lq-u07-l2-06",
       "lesson": "u07.l2",
       "knowledgePointId": "chemistry.g9.v1.u07.k008",
       "level": 2,
-      "prompt": "氢气作为理想燃料的优点之一是？",
+      "prompt": "氢气作为燃料的优点是？",
       "options": [
-        "自然界大量存在单质氢",
-        "储存运输十分容易",
+        "容易储存",
+        "价格最低",
         "燃烧产物只有水，无污染"
       ],
       "answerIndex": 2,
-      "explanation": "氢气燃烧产物是水；制备与储运仍是挑战。"
+      "explanation": "产物为水，热值高。"
     },
     {
       "id": "lq-u07-l2-07",
       "lesson": "u07.l2",
       "knowledgePointId": "chemistry.g9.v1.u07.k006",
       "level": 3,
-      "prompt": "化石燃料属于不可再生能源，是因为？",
+      "prompt": "化石燃料属于？",
       "options": [
-        "形成需要极长时间，短期内难以再生",
-        "燃烧后不产生能量",
-        "只存在于海洋"
+        "不可再生能源",
+        "可再生能源",
+        "取之不尽的能源"
       ],
       "answerIndex": 0,
-      "explanation": "形成周期以百万年计，消耗快于生成。"
+      "explanation": "形成需要极长时间，属于不可再生资源。"
     },
     {
       "id": "lq-u07-l2-08",
       "lesson": "u07.l2",
-      "knowledgePointId": "chemistry.g9.v1.u07.k007",
+      "knowledgePointId": "chemistry.g9.v1.u07.k006",
       "level": 3,
-      "prompt": "下列措施中，有助于减少化石燃料燃烧污染的是？",
+      "prompt": "下列做法不利于节约化石能源的是？",
       "options": [
-        "脱硫处理并开发清洁能源",
-        "把烟囱加高排放",
-        "增加燃煤量"
+        "提高燃料利用率",
+        "随意丢弃未用完的燃料",
+        "开发新能源"
       ],
-      "answerIndex": 0,
-      "explanation": "脱硫、改用清洁能源可从源头减污；加高烟囱只转移污染。"
+      "answerIndex": 1,
+      "explanation": "浪费燃料不利于节能。"
     },
     {
       "id": "lq-u07-l2-09",
       "lesson": "u07.l2",
       "knowledgePointId": "chemistry.g9.v1.u07.k007",
       "level": 3,
-      "prompt": "汽车使用乙醇汽油的好处是？",
+      "prompt": "为减少汽车尾气污染，可采取的措施是？",
       "options": [
-        "节省石油资源并减少污染",
-        "使汽油变成水",
-        "完全不排放任何气体"
+        "增加汽车排量",
+        "燃烧更多化石燃料",
+        "使用乙醇汽油并安装尾气净化装置"
       ],
-      "answerIndex": 0,
-      "explanation": "乙醇可再生，能减少部分污染物排放。"
+      "answerIndex": 2,
+      "explanation": "燃料改进与催化净化。"
     },
     {
       "id": "lq-u07-l2-10",
       "lesson": "u07.l2",
-      "knowledgePointId": "chemistry.g9.v1.u07.k008",
+      "knowledgePointId": "chemistry.g9.v1.u07.k007",
       "level": 3,
-      "prompt": "太阳能、氢气、煤中，使用时对环境几乎无污染的是？",
+      "prompt": "煤隔绝空气加强热得到焦炭、煤焦油等，该变化属于？",
       "options": [
-        "都有严重污染",
-        "只有煤",
-        "太阳能和氢气"
+        "化学变化",
+        "物理变化",
+        "升华"
       ],
-      "answerIndex": 2,
-      "explanation": "太阳能与氢能使用时无污染排放。"
+      "answerIndex": 0,
+      "explanation": "生成新物质，属于化学变化。"
     },
     {
       "id": "lq-u07-l2-11",
       "lesson": "u07.l2",
       "knowledgePointId": "chemistry.g9.v1.u07.k008",
       "level": 3,
-      "prompt": "节能减排的含义是？",
+      "prompt": "天然气的主要成分甲烷完全燃烧生成？",
       "options": [
-        "提高煤炭产量",
-        "节约能源、减少污染物排放",
-        "只开发新能源"
+        "一氧化碳和水",
+        "二氧化碳和水",
+        "碳和氢气"
       ],
       "answerIndex": 1,
-      "explanation": "既要少用能源，又要减少污染物。"
+      "explanation": "CH₄ + 2O₂ 点燃 CO₂ + 2H₂O。"
     },
     {
       "id": "lq-u07-l2-12",
       "lesson": "u07.l2",
-      "knowledgePointId": "chemistry.g9.v1.u07.k006",
+      "knowledgePointId": "chemistry.g9.v1.u07.k008",
       "level": 3,
-      "prompt": "煤的干馏属于？",
+      "prompt": "下列关于能源的说法错误的是？",
       "options": [
-        "物理变化",
-        "化学变化",
-        "没有新物质生成"
+        "风能属于清洁能源",
+        "氢能是理想的清洁能源",
+        "化石燃料用之不竭"
       ],
-      "answerIndex": 1,
-      "explanation": "煤干馏生成焦炭、煤焦油等新物质。"
+      "answerIndex": 2,
+      "explanation": "化石燃料储量有限。"
     },
     {
       "id": "lq-u07-a4-01",
       "lesson": "u07.a4",
       "knowledgePointId": "chemistry.g9.v1.u07.k001",
       "level": 1,
-      "prompt": "探究燃烧条件时，铜片上白磷燃烧而红磷不燃烧，是在比较？",
+      "prompt": "探究燃烧条件的对照实验里，铜片上放白磷和红磷，是为了比较？",
       "options": [
-        "可燃物质量不同",
-        "着火点不同",
-        "氧气浓度不同"
+        "着火点高低",
+        "可燃物颜色",
+        "铜片的导热性"
       ],
-      "answerIndex": 1,
-      "explanation": "同等条件下比较两种可燃物，着火点不同。"
+      "answerIndex": 0,
+      "explanation": "同温同氧下比较二者是否燃烧。"
     },
     {
       "id": "lq-u07-a4-02",
       "lesson": "u07.a4",
-      "knowledgePointId": "chemistry.g9.v1.u07.k003",
+      "knowledgePointId": "chemistry.g9.v1.u07.k001",
       "level": 1,
-      "prompt": "把白磷放入热水并通入氧气，目的是验证？",
+      "prompt": "实验中把白磷放入热水并通氧气是为了验证？",
       "options": [
-        "白磷能溶于水",
-        "燃烧需要可燃物",
-        "燃烧需要氧气"
+        "燃烧需要水",
+        "燃烧需要氧气",
+        "燃烧需要降温"
       ],
-      "answerIndex": 2,
-      "explanation": "其他条件不变，仅改变氧气，属控制变量。"
+      "answerIndex": 1,
+      "explanation": "水中白磷达到温度但无氧，通氧后燃烧。"
     },
     {
       "id": "lq-u07-a4-03",
       "lesson": "u07.a4",
-      "knowledgePointId": "chemistry.g9.v1.u07.k004",
+      "knowledgePointId": "chemistry.g9.v1.u07.k001",
       "level": 1,
-      "prompt": "做燃烧条件实验时应注意？",
+      "prompt": "该实验使用少量白磷并注意防止烫伤，体现的实验原则是？",
       "options": [
-        "大量取用白磷",
-        "用手直接拿白磷",
-        "佩戴护目镜、远离易燃物，白磷少量取用"
+        "追求现象剧烈",
+        "节约时间",
+        "规范与安全"
       ],
       "answerIndex": 2,
-      "explanation": "白磷易燃有毒，需按规范少量操作。"
+      "explanation": "遵守安全规范，不随意加大用量。"
     },
     {
       "id": "lq-u07-a4-04",
       "lesson": "u07.a4",
       "knowledgePointId": "chemistry.g9.v1.u07.k002",
       "level": 1,
-      "prompt": "实验中控制变量的做法是？",
+      "prompt": "燃烧条件探究实验结束后，未用完的白磷应？",
       "options": [
-        "每次只改变一个条件",
-        "不控制条件",
-        "同时改变所有条件"
+        "放回指定位置或按要求处理",
+        "随手丢弃",
+        "带回家"
       ],
       "answerIndex": 0,
-      "explanation": "只改变一个因素才能判断其影响。"
+      "explanation": "危险药品需统一回收。"
     },
     {
       "id": "lq-u07-x6-01",
       "lesson": "u07.x6",
-      "knowledgePointId": "chemistry.g9.v1.u07.k006",
+      "knowledgePointId": "chemistry.g9.v1.u07.k001",
       "level": 1,
-      "prompt": "家用燃料从煤、煤气发展到天然气，主要改进是？",
+      "prompt": "家用燃料从木柴、煤到天然气的变迁，趋势是？",
       "options": [
-        "热值一定更低",
-        "燃烧更充分、污染更小",
-        "价格一定更低"
+        "更污染",
+        "更清洁、更高效",
+        "更贵重"
       ],
       "answerIndex": 1,
-      "explanation": "天然气燃烧更清洁、热效率较高。"
+      "explanation": "燃料向清洁高效方向发展。"
     },
     {
       "id": "lq-u07-x6-02",
       "lesson": "u07.x6",
-      "knowledgePointId": "chemistry.g9.v1.u07.k007",
+      "knowledgePointId": "chemistry.g9.v1.u07.k001",
       "level": 1,
-      "prompt": "比较家用燃料优劣时，应考虑的方面是？",
+      "prompt": "管道天然气相比煤的优点是？",
       "options": [
-        "只看包装",
-        "只看颜色",
-        "热值、安全、污染与成本"
+        "热值一定更低",
+        "不需要氧气",
+        "燃烧更充分、污染更小"
       ],
       "answerIndex": 2,
-      "explanation": "多角度综合比较。"
+      "explanation": "天然气燃烧产物主要为二氧化碳和水。"
     },
     {
       "id": "lq-u07-x6-03",
       "lesson": "u07.x6",
-      "knowledgePointId": "chemistry.g9.v1.u07.k008",
+      "knowledgePointId": "chemistry.g9.v1.u07.k002",
       "level": 1,
-      "prompt": "推广使用清洁燃料对城市的好处是？",
+      "prompt": "调查家用燃料变迁时，较好的做法是？",
       "options": [
-        "减少烟尘和有害气体排放",
-        "提高煤炭使用",
-        "增加空气污染物"
+        "查阅资料并采访长辈、记录整理",
+        "凭想象编写",
+        "只看一个例子"
       ],
       "answerIndex": 0,
-      "explanation": "清洁燃料减少污染。"
+      "explanation": "多渠道收集证据。"
     },
     {
       "id": "lq-u07-x6-04",
       "lesson": "u07.x6",
-      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "knowledgePointId": "chemistry.g9.v1.u07.k002",
       "level": 1,
-      "prompt": "燃气灶火焰呈黄色并有黑烟，可能说明？",
+      "prompt": "使用燃气时，闻到异味应首先？",
       "options": [
-        "着火点升高",
-        "燃料不可燃",
-        "空气不足、燃烧不充分"
+        "立刻点火检查",
+        "关闭阀门、开窗通风，不开关电器",
+        "关紧门窗"
       ],
-      "answerIndex": 2,
-      "explanation": "应调大进风口使燃烧更充分。"
+      "answerIndex": 1,
+      "explanation": "避免明火与电火花引爆。"
     }
   ]
 }
