@@ -25,7 +25,7 @@ void main() {
     expect(table.statusFor(2, 2)!.lockedHint, isNull);
     expect(table.statusFor(1, 5), isNull);
     var prev = 0;
-    for (var l = 1; l <= 8; l++) {
+    for (var l = 1; l <= 60; l++) {
       final n = table.statusAt(l).where((s) => s.unlocked).length;
       expect(n >= prev, isTrue);
       prev = n;
@@ -37,7 +37,7 @@ void main() {
     expect(table.newlyUnlocked(1, 2).map((t) => t.name), ['算序笔']);
     expect(table.newlyUnlocked(2, 2), isEmpty);
     expect(table.newlyUnlocked(3, 2), isEmpty);
-    expect(table.newlyUnlocked(1, 4).length, 3);
+    expect(table.newlyUnlocked(1, 9).length, 2);
     expect(ToolUnlockTable.newToolMessage(unitSpecFor(3)!.tool!),
         '新工具已开放：刻度尺');
   });

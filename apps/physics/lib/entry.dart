@@ -309,7 +309,8 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     final review = (
       key: Key('entry-review-$ch'),
       label: '${reviewChapters[ch - 1].title}：间隔复习',
-      onTap: () => _push(ReviewLoader(chapter: reviewChapters[ch - 1])),
+      onTap: () => _push(ReviewLoader(
+          chapter: reviewChapters[ch - 1], storage: widget.storage, userId: widget.userId)),
     );
     switch (ch) {
       case 1:
