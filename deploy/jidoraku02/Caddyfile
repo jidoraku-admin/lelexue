@@ -1,0 +1,49 @@
+# 测试环境反向代理（S-45-z，jidoraku02）。Cloudflare Tunnel 把 api.<域名> 转到这里。
+# 全部地址与密钥来自环境变量（0077 第 4 条），见 env.example。
+#  - 只对外放行浏览器需要的接口（白名单），其余一律 404；管理接口、建账号接口不对外。
+#  - 身份服务要求服务密钥（ServiceKeyFilter）：由本代理以调用方 web-gateway 注入，密钥不进前端。
+#  - CORS 只允许 WEB_ORIGIN（前端 Pages 域名）。
+{
+	admin off
+	auto_https off
+}
+
+http://127.0.0.1:{$PROXY_PORT} {
+	@preflight {
+		method OPTIONS
+		header Origin {$WEB_ORIGIN}
+	}
+	handle @preflight {
+		header Access-Control-Allow-Origin {$WEB_ORIGIN}
+		header Access-Control-Allow-Methods "GET, POST, OPTIONS"
+		header Access-Control-Allow-Headers "Content-Type, Authorization"
+		header Access-Control-Max-Age 600
+		header Vary Origin
+		respond 204
+	}
+
+	header Access-Control-Allow-Origin {$WEB_ORIGIN}
+	header Vary Origin
+	header -Server
+
+	@identity path_regexp ^/api/identity/(login|sessions/(refresh|logout)|accounts/[A-Za-z0-9_-]{1,64}/(minor-state|playtime-config|entitlement|password))$
+	handle @identity {
+		reverse_proxy 127.0.0.1:{$IDENTITY_PORT} {
+			header_up X-Lelexue-Caller web-gateway
+			header_up X-Lelexue-Service-Key {$LELEXUE_SVC_KEY_WEB_GATEWAY}
+		}
+	}
+
+	@dataplatform path /api/data-platform/analytics/events /api/data-platform/referral/rewards
+	handle @dataplatform {
+		reverse_proxy 127.0.0.1:{$DATA_PLATFORM_PORT}
+	}
+
+	handle /healthz {
+		respond "ok" 200
+	}
+
+	handle {
+		respond 404
+	}
+}
