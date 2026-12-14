@@ -35,7 +35,7 @@ void main() {
             .where((q) => q['lesson'] == lesson && q['level'] == level)
             .length;
         expect(n, greaterThanOrEqualTo(need[level - 1]),
-            reason: '$lesson ${level}★');
+            reason: '$lesson $level★');
       }
     });
   });
