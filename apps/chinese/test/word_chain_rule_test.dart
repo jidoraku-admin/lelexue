@@ -52,7 +52,11 @@ void main() {
 
   test('无解、重复、不合规的出题被拒绝', () {
     expect(
-      () => buildWordChainConfig(start: _start, hand: const [_b], onAnswer: _noop),
+      () => buildWordChainConfig(
+        start: _start,
+        hand: const [_b],
+        onAnswer: _noop,
+      ),
       throwsArgumentError,
     );
     expect(
@@ -66,7 +70,10 @@ void main() {
     expect(
       () => buildWordChainConfig(
         start: _start,
-        hand: const [WordCard(id: 'z', word: '招牌', key: '热'), _a],
+        hand: const [
+          WordCard(id: 'z', word: '招牌', key: '热'),
+          _a,
+        ],
         onAnswer: _noop,
       ),
       throwsArgumentError,

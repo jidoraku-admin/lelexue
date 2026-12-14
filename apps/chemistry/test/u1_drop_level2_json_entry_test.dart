@@ -7,9 +7,18 @@ import 'package:lelexue_chemistry/chemistry.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_drop_level2_content.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_store.dart';
+
+import 'support/unlocked_storage.dart';
 
 // C1-05-e：下落选择 2★ 题目 JSON 的接入测试（资源注册、加载、入口进入页面）。
+final Map<String, ProgressStorage> _storage = {};
+
 void main() {
+  setUp(() async {
+    _storage['test-user'] = await unlockedStorage(UserId('test-user'));
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('2★ 数据文件可由资源包加载并与文件解析一致', () async {
@@ -22,9 +31,9 @@ void main() {
   });
 
   test('2★ 数据文件元信息：level=2、k001、game=drop，每题含必填字段', () {
-    final root =
-        jsonDecode(File(u1DropLevel2AssetPath).readAsStringSync())
-            as Map<String, dynamic>;
+    final root = jsonDecode(
+      File(u1DropLevel2AssetPath).readAsStringSync(),
+    ) as Map<String, dynamic>;
     expect(root['game'], 'drop');
     expect(root['level'], 2);
     expect(root['knowledgePointId'], 'chemistry.g9.v1.u01.k001');
@@ -44,6 +53,7 @@ void main() {
       MaterialApp(
         home: buildSubjectEntry(
           userId: UserId('test-user'),
+          storage: _storage['test-user'],
           subject: SubjectCode.chemistry,
           onExit: () {},
         ),
@@ -54,6 +64,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     const label = 'U1 下落选择 应用 物理变化与化学变化（2★）';
+    await findInEntry(tester, find.text(label));
     await tester.ensureVisible(find.text(label));
     await tester.tap(find.text(label));
     await tester.runAsync(

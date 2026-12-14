@@ -1,6 +1,34 @@
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/story_loader.dart';
+
+/// 剧情配音播放（CH-03-f）：播放失败（无插件、静音、文件缺失）一律静默。
+class StoryVoice {
+  /// 测试环境没有音频插件时可关闭。
+  static bool enabled = true;
+
+  AudioPlayer? _player;
+
+  Future<void> play(int chapter, int line) async {
+    if (!enabled) return;
+    final file =
+        'assets/voice/ch$chapter/ch$chapter-${(line + 1).toString().padLeft(2, '0')}.mp3';
+    try {
+      final p = _player ??= AudioPlayer()..audioCache = AudioCache(prefix: '');
+      await p.stop();
+      // hub 引用时资源在包路径下，独立运行与测试时不带包前缀。
+      try {
+        await p.play(AssetSource('packages/lelexue_chinese/$file'));
+      } catch (_) {
+        await p.play(AssetSource(file));
+      }
+    } catch (_) {}
+  }
+
+  void dispose() => _player?.dispose();
+}
 
 /// 剧情界面：逐句推进，{玩家} 占位符替换为 [playerName]。
 class StoryPage extends StatefulWidget {
@@ -13,14 +41,32 @@ class StoryPage extends StatefulWidget {
 
   final StoryChapter chapter;
   final String playerName;
+
+  /// 资源包名：hub 引用时为 lelexue_chinese；测试中可设为 null 读本包资源。
+  static String? artPackage = 'lelexue_chinese';
   final VoidCallback? onFinished;
 
   @override
   State<StoryPage> createState() => _StoryPageState();
 }
 
+String? get _artPackage => StoryPage.artPackage;
+
 class _StoryPageState extends State<StoryPage> {
   int _index = 0;
+  final StoryVoice _voice = StoryVoice();
+
+  @override
+  void initState() {
+    super.initState();
+    _voice.play(widget.chapter.chapter, 0);
+  }
+
+  @override
+  void dispose() {
+    _voice.dispose();
+    super.dispose();
+  }
 
   bool get _last => _index == widget.chapter.lines.length - 1;
 
@@ -30,6 +76,7 @@ class _StoryPageState extends State<StoryPage> {
       Navigator.of(context).maybePop();
     } else {
       setState(() => _index++);
+      _voice.play(widget.chapter.chapter, _index);
     }
   }
 
@@ -50,8 +97,24 @@ class _StoryPageState extends State<StoryPage> {
               '${_index + 1} / ${lines.length}',
               key: const ValueKey('story-progress'),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 12),
+            // 配图（CH-03-e、CH-50）：第 N 章第 k 句对应 art/story/chN/N-k.svg。
             Expanded(
+              flex: 3,
+              child: SvgPicture.asset(
+                'assets/art/story/ch${widget.chapter.chapter}/'
+                '${widget.chapter.chapter}-${_index + 1}.svg',
+                key: ValueKey(
+                  'story-art-${widget.chapter.chapter}-${_index + 1}',
+                ),
+                package: _artPackage,
+                fit: BoxFit.contain,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              flex: 2,
               child: Text(
                 text,
                 key: const ValueKey('story-line'),

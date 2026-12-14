@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+
+import 'support/unlocked_storage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_physics/p2_speed_page.dart';
 
@@ -12,6 +14,7 @@ Widget _app({required VoidCallback onExit}) => MaterialApp(
   home: Builder(
     builder: (_) => buildSubjectEntry(
       userId: UserId('test-student'),
+      storage: unlockedPhysicsStorage(UserId('test-student')),
       subject: SubjectCode.physics,
       onExit: onExit,
     ),

@@ -9,8 +9,10 @@ void main() {
   Map<String, dynamic> load(String n) =>
       jsonDecode(File('mastery-rules/$n').readAsStringSync())
           as Map<String, dynamic>;
-  final m =
-      ChineseMastery.fromJson(load('chinese.json'), load('chinese-xp.json'));
+  final m = ChineseMastery.fromJson(
+    load('chinese.json'),
+    load('chinese-xp.json'),
+  );
   const ok = AnswerRecord(correct: true);
   const bad = AnswerRecord(correct: false);
   const app = AnswerRecord(correct: true, application: true);
@@ -61,8 +63,16 @@ void main() {
   });
 
   test('未达 ★1 时不会跳级判 ★2', () {
-    final s = feed(const KnowledgeState(),
-        [appBad, appBad, app, app, app, app, app, app]);
+    final s = feed(const KnowledgeState(), [
+      appBad,
+      appBad,
+      app,
+      app,
+      app,
+      app,
+      app,
+      app,
+    ]);
     expect(s.stars, 0, reason: '总正确率 75% 未达 ★1，最近 6 道运用题虽全对也不判 ★2');
   });
 
@@ -74,24 +84,47 @@ void main() {
   });
 
   test('★3：间隔 ≥7 天的复习通过 2 次；间隔不足不计次；失败不扣星', () {
-    final s = feed(const KnowledgeState(),
-        [ok, ok, ok, ok, ok, app, app, app, app, app, app]);
+    final s = feed(const KnowledgeState(), [
+      ok,
+      ok,
+      ok,
+      ok,
+      ok,
+      app,
+      app,
+      app,
+      app,
+      app,
+      app,
+    ]);
     expect(s.stars, 2);
     final t0 = DateTime.utc(2026, 12, 1);
     var u = m.recordReview(s, passed: true, at: t0);
     expect(u.state.reviewPassTimes.length, 1);
-    u = m.recordReview(u.state,
-        passed: true, at: t0.add(const Duration(days: 3)));
+    u = m.recordReview(
+      u.state,
+      passed: true,
+      at: t0.add(const Duration(days: 3)),
+    );
     expect(u.state.reviewPassTimes.length, 1, reason: '间隔不足');
-    u = m.recordReview(u.state,
-        passed: false, at: t0.add(const Duration(days: 8)));
+    u = m.recordReview(
+      u.state,
+      passed: false,
+      at: t0.add(const Duration(days: 8)),
+    );
     expect(u.state.stars, 2);
-    u = m.recordReview(u.state,
-        passed: true, at: t0.add(const Duration(days: 8)));
+    u = m.recordReview(
+      u.state,
+      passed: true,
+      at: t0.add(const Duration(days: 8)),
+    );
     expect(u.state.stars, 3);
     expect(u.xpGained, 50);
-    final after = m.recordReview(u.state,
-        passed: false, at: t0.add(const Duration(days: 20)));
+    final after = m.recordReview(
+      u.state,
+      passed: false,
+      at: t0.add(const Duration(days: 20)),
+    );
     expect(after.state.stars, 3);
   });
 

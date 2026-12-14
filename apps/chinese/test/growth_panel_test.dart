@@ -12,12 +12,19 @@ void main() {
   Map<String, dynamic> load(String n) =>
       jsonDecode(File('mastery-rules/$n').readAsStringSync())
           as Map<String, dynamic>;
-  final m =
-      ChineseMastery.fromJson(load('chinese.json'), load('chinese-xp.json'));
+  final m = ChineseMastery.fromJson(
+    load('chinese.json'),
+    load('chinese-xp.json'),
+  );
 
   Future<void> pump(WidgetTester t, int xp, [Map<String, int> s = const {}]) =>
-      t.pumpWidget(MaterialApp(
-          home: Scaffold(body: GrowthPanel(mastery: m, totalXp: xp, stars: s))));
+      t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: GrowthPanel(mastery: m, totalXp: xp, stars: s),
+          ),
+        ),
+      );
 
   testWidgets('中间等级：Lv.2、经验条按本级区间', (t) async {
     await pump(t, 130, {'偏旁': 2});

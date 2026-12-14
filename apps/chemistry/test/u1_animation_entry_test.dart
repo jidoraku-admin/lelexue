@@ -8,10 +8,18 @@ import 'package:lelexue_chemistry/slices/u1_safety/guide_beaker_states.dart';
 import 'package:lelexue_chemistry/slices/u1_safety/heat_tube_animation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_store.dart';
+
+import 'support/unlocked_storage.dart';
 
 // C-IN-2：第一单元动画从应用入口可达（接入测试）。
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  late ProgressStorage storage;
+  setUp(() async {
+    storage = await unlockedStorage(UserId('test-user'));
+  });
 
   Future<void> settleIo(WidgetTester tester) async {
     for (var i = 0; i < 3; i++) {
@@ -30,6 +38,7 @@ void main() {
       MaterialApp(
         home: buildSubjectEntry(
           userId: UserId('test-user'),
+          storage: storage,
           subject: SubjectCode.chemistry,
           onExit: () {},
         ),
@@ -39,6 +48,7 @@ void main() {
   }
 
   Future<void> openLabel(WidgetTester tester, String label) async {
+    await findInEntry(tester, find.text(label));
     await tester.ensureVisible(find.text(label));
     await tester.tap(find.text(label));
     await settleIo(tester);

@@ -18,7 +18,8 @@ bool isValidChineseKnowledgePointId(String id) => _kpPattern.hasMatch(id);
 
 /// 发布函数：成功正常返回，失败抛错。
 typedef ChineseMasterySender = Future<void> Function(
-    Map<String, Object?> payload);
+  Map<String, Object?> payload,
+);
 
 /// 组装 MasteryChanged 业务字段（不含 eventId）。
 Map<String, Object?> chineseMasteryPayload({
@@ -26,14 +27,13 @@ Map<String, Object?> chineseMasteryPayload({
   required String knowledgePointId,
   required int level,
   required DateTime achievedAt,
-}) =>
-    <String, Object?>{
-      'userId': userId.value,
-      'subject': SubjectCode.chinese.wireName,
-      'knowledgePointId': knowledgePointId,
-      'level': level,
-      'achievedAt': achievedAt.toUtc().toIso8601String(),
-    };
+}) => <String, Object?>{
+  'userId': userId.value,
+  'subject': SubjectCode.chinese.wireName,
+  'knowledgePointId': knowledgePointId,
+  'level': level,
+  'achievedAt': achievedAt.toUtc().toIso8601String(),
+};
 
 class _Pending {
   _Pending(this.knowledgePointId, this.level, this.achievedAt);
@@ -64,8 +64,11 @@ class ChineseMasteryPublisher {
   /// [knowledgePointId] 不合法时抛出 [ArgumentError]。
   void enqueueUpdate(String knowledgePointId, MasteryUpdate update) {
     if (!isValidChineseKnowledgePointId(knowledgePointId)) {
-      throw ArgumentError.value(knowledgePointId, 'knowledgePointId',
-          'must follow chinese.g<grade>.v<volume>.u<unit>.k<seq>');
+      throw ArgumentError.value(
+        knowledgePointId,
+        'knowledgePointId',
+        'must follow chinese.g<grade>.v<volume>.u<unit>.k<seq>',
+      );
     }
     final at = _now().toUtc();
     for (final level in update.newStars) {
@@ -83,11 +86,14 @@ class ChineseMasteryPublisher {
       while (_queue.isNotEmpty) {
         final p = _queue.first;
         try {
-          await sender(chineseMasteryPayload(
+          await sender(
+            chineseMasteryPayload(
               userId: userId,
               knowledgePointId: p.knowledgePointId,
               level: p.level,
-              achievedAt: p.achievedAt));
+              achievedAt: p.achievedAt,
+            ),
+          );
         } catch (_) {
           break;
         }

@@ -18,6 +18,7 @@ class FallingPage extends StatefulWidget {
     this.fallDuration = const Duration(seconds: 6),
     this.random,
     this.onExit,
+    this.onComplete,
   });
 
   final FallingChoiceConfig config;
@@ -32,6 +33,9 @@ class FallingPage extends StatefulWidget {
   final Random? random;
 
   final VoidCallback? onExit;
+
+  /// 本步全部完成（通关）时回调一次，供入口记录单元进度。
+  final VoidCallback? onComplete;
 
   @override
   State<FallingPage> createState() => _FallingPageState();
@@ -93,6 +97,8 @@ class _FallingPageState extends State<FallingPage>
       _feedback = ok ? '接住了！' : '再看看题干';
       _next();
     });
+    // 接住全部目标字即通关（漏接用完生命不算通关，可重玩）。
+    if (_engine.won) widget.onComplete?.call();
   }
 
   @override
@@ -120,8 +126,10 @@ class _FallingPageState extends State<FallingPage>
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            Text(widget.question,
-                style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              widget.question,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             const SizedBox(height: 8),
             Text(
               '生命 ${_engine.lives}，已接住 ${_engine.caughtCount}/${widget.config.targets.length}',

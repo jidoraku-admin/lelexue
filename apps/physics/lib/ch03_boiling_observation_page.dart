@@ -1,6 +1,6 @@
 // 第三章第 3 节「汽化和液化」观测关页面（PH-304）：先预测，再逐分钟对照沸腾曲线。
 // 仅界面模拟；视觉健康（0043）：曲线逐点平滑绘制，无闪烁，平台段用文字与虚线标注。
-import 'package:flutter/services.dart' show rootBundle;
+import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'ch03_boiling_observation.dart';
@@ -30,8 +30,7 @@ class _Ch03BoilingObservationPageState
     super.initState();
     _obs = widget.observation;
     if (_obs == null) {
-      rootBundle
-          .loadString('assets/data/ch03-boiling-observation.json')
+      loadPhysicsString('assets/data/ch03-boiling-observation.json')
           .then((s) {
             if (mounted) setState(() => _obs = BoilingObservation.parse(s));
           })

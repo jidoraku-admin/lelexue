@@ -70,6 +70,8 @@ class UnitSpec {
 }
 
 /// 三年级上册单元清单。第 1 单元行为与此前一致；第 2 单元数据由 MA-17 导入。
+/// MA-40-b：第 3～7 岛开放等级高于「前 N-2 个单元经验上限（每点 1★10+2★15+3★10）」对应等级，
+/// 且不超过前 N-1 个单元上限，故第 1 单元封顶也只开第 2 岛（xpPerLevel=30）。
 const List<UnitSpec> mathUnitManifest = [
   UnitSpec(
     unitNo: 1,
@@ -103,7 +105,7 @@ const List<UnitSpec> mathUnitManifest = [
     allowedGames: {'observe_choice', 'apply_choice'},
     guideOpening: '视视：先从最小的毫米开始吧，1 厘米里藏着 10 个 1 毫米哦！',
     entryText: '第 3 岛 量一量岛（10 个知识点，60 题）',
-    unlockLevel: 3,
+    unlockLevel: 9,
     conceptKeys: ['u03_unit10_a', 'u03_kg_b'],
     tool: ToolSpec(id: 'tool-u03-ruler', name: '刻度尺'),
     correctText: '对啦！选对单位啦。',
@@ -116,7 +118,7 @@ const List<UnitSpec> mathUnitManifest = [
     allowedGames: {'observe_choice', 'apply_choice'},
     guideOpening: '视视：先从最简单的开始吧，20 元的过山车，3 个人要多少钱呢？',
     entryText: '第 4 岛 乘法游乐园（12 个知识点，72 题）',
-    unlockLevel: 4,
+    unlockLevel: 22,
     conceptKeys: ['u04_split_a', 'u04_carry_b'],
     tool: ToolSpec(id: 'tool-u04-grid', name: '竖式格'),
     correctText: '对啦！乘得对！',
@@ -129,7 +131,7 @@ const List<UnitSpec> mathUnitManifest = [
     allowedGames: {'observe_choice', 'apply_choice'},
     guideOpening: '视视：先来数一数，拉紧的线有几个端点吧！',
     entryText: '第 5 岛 线角岛（9 个知识点，54 题）',
-    unlockLevel: 5,
+    unlockLevel: 34,
     conceptKeys: ['u05_line_a', 'u05_angle_b'],
     tool: ToolSpec(id: 'tool-u05-corner', name: '角卡'),
     correctText: '对啦！答对啦！',
@@ -142,7 +144,7 @@ const List<UnitSpec> mathUnitManifest = [
     allowedGames: {'observe_choice', 'apply_choice'},
     guideOpening: '视视：把一个月饼平均分成 2 份，每份是它的几分之几呢？',
     entryText: '第 6 岛 分数小岛（10 个知识点，60 题）',
-    unlockLevel: 6,
+    unlockLevel: 48,
     conceptKeys: ['u06_unit_fraction_a', 'u06_same_denominator_b'],
     tool: ToolSpec(id: 'tool-u06-fraction', name: '分块条'),
     correctText: '对啦！分得对！',
@@ -155,7 +157,7 @@ const List<UnitSpec> mathUnitManifest = [
     allowedGames: {'observe_choice', 'apply_choice'},
     guideOpening: '视视：先热热身吧，12 × 3 等于多少呢？',
     entryText: '第 7 岛 复习总站（13 个知识点，78 题）',
-    unlockLevel: 7,
+    unlockLevel: 58,
     conceptKeys: ['u07_pairing_a'],
     tool: ToolSpec(id: 'tool-u07-review', name: '回看册'),
     correctText: '对啦！复习得真棒！',

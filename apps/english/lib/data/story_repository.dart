@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart' show rootBundle;
+import 'english_assets.dart';
 
 import '../domain/story_player.dart';
 
@@ -12,7 +12,7 @@ class StoryRepository {
   static const u1Path = 'assets/data/story_u1.json';
 
   Future<List<StorySegment>> load([String path = u1Path]) async =>
-      parse(await rootBundle.loadString(path));
+      parse(await englishBundle.loadString(path));
 
   static List<StorySegment> parse(String raw) {
     final j = jsonDecode(raw) as Map<String, dynamic>;

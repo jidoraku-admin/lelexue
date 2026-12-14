@@ -1,4 +1,4 @@
-import 'package:flutter/services.dart' show rootBundle;
+import '../data/english_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/dialogue_question.dart';
@@ -49,7 +49,7 @@ class _DialogueBranchPageState extends State<DialogueBranchPage> {
     try {
       final src =
           widget.bankSource ??
-          await rootBundle.loadString(
+          await englishBundle.loadString(
             DialogueBranchPage.bankPathFor(widget.assetPath),
           );
       bank = parseDialogueBank(src);

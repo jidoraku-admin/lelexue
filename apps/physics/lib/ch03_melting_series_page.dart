@@ -1,5 +1,5 @@
 // 第三章「熔化和凝固」观测关整关流程（PH-303）：3 次预测对照 + 2 道选择小题，共 5 题。
-import 'package:flutter/services.dart' show rootBundle;
+import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'ch03_melting_observation.dart';
@@ -30,8 +30,7 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
     if (widget.source != null) {
       _load(widget.source!);
     } else {
-      rootBundle
-          .loadString('assets/data/ch03-melting-observation.json')
+      loadPhysicsString('assets/data/ch03-melting-observation.json')
           .then((s) {
             if (mounted) setState(() => _load(s));
           })

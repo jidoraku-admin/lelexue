@@ -6,12 +6,17 @@ import 'package:shared/core/core.dart';
 
 import 'unit1_fixture.dart';
 
+import 'package:shared/progress/progress_store.dart';
+
+import 'support/unlocked_storage.dart';
+
 final e2Questions = loadE2Fixture();
 
 Widget _app() => MaterialApp(
   home: Builder(
     builder: (_) => buildSubjectEntry(
       userId: UserId('test-user'),
+      storage: _storage['test-user'],
       subject: SubjectCode.chemistry,
       onExit: () {},
     ),
@@ -30,10 +35,18 @@ Future<void> _waitLoaded(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+final Map<String, ProgressStorage> _storage = {};
+
 void main() {
+  setUp(() async {
+    _storage['test-user'] = await unlockedStorage(UserId('test-user'));
+  });
+
   testWidgets('入口中 E2 位于 E1 与 E3 之间', (tester) async {
     await tester.pumpWidget(_app());
     await tester.pump();
+    await findInEntry(tester, find.text('E1 氧气的收集'));
+    await findInEntry(tester, find.text('E3 氧气的检验'));
     final y1 = tester.getTopLeft(find.text('E1 氧气的收集')).dy;
     final y2 = tester.getTopLeft(find.text('E2 过氧化氢制氧')).dy;
     final y3 = tester.getTopLeft(find.text('E3 氧气的检验')).dy;
@@ -46,6 +59,7 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
     await tester.pump();
+    await findInEntry(tester, find.text('E2 过氧化氢制氧'));
     await tester.tap(find.text('E2 过氧化氢制氧'));
     await tester.pump();
     // 题目来自数据文件，异步读取需真实时间（加载转圈不会让 pumpAndSettle 结束）。
@@ -74,6 +88,7 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
     await tester.pump();
+    await findInEntry(tester, find.text('E2 过氧化氢制氧'));
     await tester.tap(find.text('E2 过氧化氢制氧'));
     await tester.pump();
     // 题目来自数据文件，异步读取需真实时间（加载转圈不会让 pumpAndSettle 结束）。

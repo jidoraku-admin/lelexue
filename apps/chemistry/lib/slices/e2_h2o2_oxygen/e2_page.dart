@@ -1,4 +1,4 @@
-import 'package:flutter/services.dart' show rootBundle;
+import '../../content/chemistry_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../content/chemistry_content.dart';
@@ -12,7 +12,7 @@ const String unit2SetE2 = 'U2-E2';
 
 /// 从第二单元题目数据读取 E2 题组。
 Future<List<Question>> loadE2Questions() async {
-  final raw = await rootBundle.loadString(
+  final raw = await chemistryBundle.loadString(
     unitQuestionsAssetPath(2),
     cache: false,
   );

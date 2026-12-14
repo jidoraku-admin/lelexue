@@ -8,11 +8,9 @@ void main() {
   final docs = File('../../docs/data/chinese-story-ch10.json');
   final asset = File('assets/data/chinese-story-ch10.json');
   final story = jsonDecode(docs.readAsStringSync()) as Map<String, dynamic>;
-  final lists =
-      jsonDecode(
-            File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync(),
-          )
-          as Map<String, dynamic>;
+  final lists = jsonDecode(
+    File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final allowed =
       (lists['shiziBiao_p109_p111'] as String) +
       (lists['xiezibiao_p112_p113'] as String);
@@ -38,18 +36,18 @@ void main() {
   });
 
   test('配音稿与正文逐行一致，且每镜有一张静图', () {
-    final m =
-        jsonDecode(
-              File(
-                '../../docs/data/chinese-story-ch10-voice-manifest.json',
-              ).readAsStringSync(),
-            )
-            as Map<String, dynamic>;
+    final m = jsonDecode(
+      File('../../docs/data/chinese-story-ch10-voice-manifest.json')
+          .readAsStringSync(),
+    ) as Map<String, dynamic>;
     final v = (m['lines'] as List).cast<Map<String, dynamic>>();
     expect(v.length, lines.length);
     for (var i = 0; i < lines.length; i++) {
       expect(v[i]['text'], lines[i].replaceAll('{玩家}', '小朋友'));
-      expect(File('assets/art/story/ch10/10-${i + 1}.svg').existsSync(), isTrue);
+      expect(
+        File('assets/art/story/ch10/10-${i + 1}.svg').existsSync(),
+        isTrue,
+      );
     }
   });
 }

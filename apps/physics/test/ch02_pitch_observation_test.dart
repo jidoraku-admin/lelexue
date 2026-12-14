@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+
+import 'support/unlocked_storage.dart';
 import 'package:lelexue_physics/ch02_pitch_observation.dart';
 import 'package:lelexue_physics/ch02_pitch_observation_page.dart';
 import 'package:lelexue_physics/entry.dart';
@@ -107,11 +109,16 @@ void main() {
         MaterialApp(
           home: buildSubjectEntry(
             userId: UserId('test-student'),
+            storage: unlockedPhysicsStorage(UserId('test-student')),
             subject: SubjectCode.physics,
             onExit: () {},
           ),
         ),
       );
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.textContaining('第二章 观测'), 200);
+      await tester.ensureVisible(find.textContaining('第二章 观测'));
+      await tester.pumpAndSettle();
       await tester.tap(find.textContaining('第二章 观测'));
       await tester.pumpAndSettle();
       expect(find.byType(Ch02PitchObservationPage), findsOneWidget);

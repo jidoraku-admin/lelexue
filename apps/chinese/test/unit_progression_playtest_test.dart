@@ -1,0 +1,244 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/domain/chinese_unit1_adapter.dart';
+import 'package:lelexue_chinese/domain/mastery.dart';
+import 'package:lelexue_chinese/domain/radical_pick_adapter.dart';
+import 'package:lelexue_chinese/domain/sentence_fill_adapter.dart';
+import 'package:lelexue_chinese/domain/word_chain_session.dart';
+import 'package:lelexue_chinese/data/story_loader.dart';
+import 'package:lelexue_chinese/entry.dart';
+import 'package:lelexue_chinese/ui/story_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/user_id.dart';
+import 'package:shared/progress/progress_store.dart';
+
+// 全面自评（0053 第 2 条）脚本化试玩（非真人，0069）：
+// 从语文入口开始，全对学生按顺序通关第 1 单元的 7 个步骤，
+// 检查经验与星级、第 2 单元开放、换单元后题目与剧情随单元变化、重进入口进度保留。
+// 记录见 apps/chinese/docs/selfassessment-full-2026-12-13.md。
+
+Map<String, dynamic> _json(String path) =>
+    jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
+
+ChineseUnitData _unit(int n) =>
+    ChineseUnitData.fromJson(_json('assets/data/chinese-unit$n.json'));
+
+List<WordChainRound> _chain(int n) => parseWordChainRounds(
+  _json('assets/data/chinese-unit$n-wordchain-items.json'),
+);
+
+ChineseMastery _mastery() => ChineseMastery.fromJson(
+  _json('mastery-rules/chinese.json'),
+  _json('mastery-rules/chinese-xp.json'),
+);
+
+class _Student {
+  _Student(this.t);
+  final WidgetTester t;
+  int answers = 0;
+
+  bool has(String k) => find.byKey(ValueKey(k)).evaluate().isNotEmpty;
+
+  Future<void> tapKey(String k) async {
+    await t.ensureVisible(find.byKey(ValueKey(k)));
+    await t.tap(find.byKey(ValueKey(k)));
+    await t.pumpAndSettle();
+  }
+
+  Future<void> back() async {
+    await t.pageBack();
+    await t.pumpAndSettle();
+  }
+
+  Future<void> match(ChineseUnitData d) async {
+    await tapKey('step-match');
+    for (final p in d.matchPairs) {
+      await tapKey('left-${p.id}');
+      await tapKey('right-${p.id}');
+      answers++;
+    }
+    expect(find.text('全部配对完成！'), findsOneWidget);
+    await back();
+  }
+
+  Future<void> radical(ChineseUnitData d) async {
+    await tapKey('step-radical');
+    for (final q in buildRadicalPickConfig(d, (_) {}).questions) {
+      await tapKey('option-${q.answer.id}');
+      answers++;
+    }
+    expect(find.text('全部答完！'), findsOneWidget);
+    await back();
+  }
+
+  Future<void> fill(String step, List<dynamic> questions) async {
+    await tapKey('step-$step');
+    for (final q in questions) {
+      await tapKey('sf-option-${q.answer.id}');
+      answers++;
+    }
+    expect(find.text('全部答完！'), findsOneWidget);
+    await back();
+  }
+
+  Future<void> reading(ChineseUnitData d) async {
+    await tapKey('step-reading');
+    for (final q in d.reading.questions) {
+      await tapKey('reading-option-${q.answerIndex}');
+      answers++;
+    }
+    expect(find.text('全部答完！'), findsOneWidget);
+    await back();
+  }
+
+  Future<void> wordChain(List<WordChainRound> rounds) async {
+    await tapKey('step-wordchain');
+    for (var r = 0; r < rounds.length; r++) {
+      for (final c in rounds[r].hand.where(
+        (c) => c.key == rounds[r].start.key,
+      )) {
+        await tapKey('chain-card-${c.id}');
+        answers++;
+      }
+      expect(has('chain-done'), isTrue);
+      if (r + 1 < rounds.length) await tapKey('chain-next');
+    }
+    await back();
+  }
+
+  Future<void> falling(ChineseUnitData d) async {
+    await t.ensureVisible(find.byKey(const ValueKey('step-falling')));
+    await t.tap(find.byKey(const ValueKey('step-falling')));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
+    final targets = {for (final x in d.fallingTargets) x.id};
+    for (var guard = 0; guard < 40 && !has('falling-restart'); guard++) {
+      final target = targets.where((id) => has('fall-$id')).firstOrNull;
+      if (target != null) {
+        await t.tap(find.byKey(ValueKey('fall-$target')));
+        answers++;
+        await t.pump(const Duration(milliseconds: 300));
+      } else {
+        // 干扰字不接，等它落下（每个 6 秒）。
+        await t.pump(const Duration(seconds: 7));
+      }
+    }
+    expect(find.text('全部接住，太棒了！'), findsOneWidget);
+    await back();
+  }
+
+  Future<void> clearUnit(int n) async {
+    final d = _unit(n);
+    await match(d);
+    await radical(d);
+    await wordChain(_chain(n));
+    await fill('sentence', buildSentenceFillConfig(d, (_) {}).questions);
+    await falling(d);
+    await fill('transfer', buildTransferConfig(d, (_) {}).questions);
+    await reading(d);
+  }
+}
+
+Widget _app(ProgressStorage storage) => MaterialApp(
+  home: ChineseEntry(
+    userId: UserId('playtest-chinese'),
+    onExit: () {},
+    loader: () async => _unit(1),
+    onAnswer: (_) {},
+    storyLoader: (_) async => throw UnimplementedError(),
+    wordChainLoader: () async => _chain(1),
+    masteryLoader: () async => _mastery(),
+    unitLoader: (n) async => _unit(n),
+    unitWordChainLoader: (n) async => _chain(n),
+    storage: storage,
+  ),
+);
+
+void main() {
+  testWidgets('全对学生：第 1 单元 7 步通关 → 获得经验 → 第 2 单元开放并可作答；重进保留', (t) async {
+    await t.binding.setSurfaceSize(const Size(900, 2400));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    final storage = InMemoryProgressStorage();
+    await t.pumpWidget(_app(storage));
+    await t.pumpAndSettle();
+    final s = _Student(t);
+
+    expect(find.text('第 2 单元 🔒'), findsOneWidget);
+    expect(find.text('距下一级还差 100 经验'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('unit-2')));
+    await t.pumpAndSettle();
+    expect(find.text('三年级上册 · 第 1 单元'), findsOneWidget, reason: '未开放的单元点不进去');
+
+    await s.clearUnit(1);
+    debugPrint('[playtest] 第 1 单元作答 ${s.answers} 次');
+    expect(find.text('已通关 7 / 7 步；全部通关后开放下一单元'), findsOneWidget);
+    expect(find.text('第 1 单元 ✓'), findsOneWidget);
+    expect(find.text('第 2 单元'), findsOneWidget);
+    final xpText = find.textContaining('距下一级还差');
+    final xpLine = t.widget<Text>(xpText).data!;
+    debugPrint('[playtest] 第 1 单元后：$xpLine');
+    expect(xpLine, isNot('距下一级还差 100 经验'), reason: '全对通关应获得经验');
+
+    // 进入第 2 单元：题目与剧情随单元变化
+    await t.tap(find.byKey(const ValueKey('unit-2')));
+    await t.pumpAndSettle();
+    expect(find.text('三年级上册 · 第 2 单元'), findsOneWidget);
+    expect(find.byKey(const ValueKey('story-ch4')), findsOneWidget);
+    expect(find.byKey(const ValueKey('story-ch1')), findsNothing);
+    final before = s.answers;
+    await s.match(_unit(2));
+    debugPrint('[playtest] 第 2 单元字音配对作答 ${s.answers - before} 次');
+    expect(find.byKey(const ValueKey('step-match-done')), findsOneWidget);
+    final xpNow = t.widget<Text>(find.textContaining('距下一级还差')).data!;
+    debugPrint('[playtest] 第 2 单元字音配对后：$xpNow');
+
+    // 重进入口：单元进度与经验保留
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(_app(storage));
+    await t.pumpAndSettle();
+    expect(find.text('第 1 单元 ✓'), findsOneWidget);
+    expect(t.widget<Text>(find.textContaining('距下一级还差')).data, xpNow);
+  });
+
+  testWidgets('剧情页逐句显示配图（第 1、4 章）', (t) async {
+    StoryVoice.enabled = false;
+    StoryPage.artPackage = null;
+    addTearDown(() {
+      StoryVoice.enabled = true;
+      StoryPage.artPackage = 'lelexue_chinese';
+    });
+    for (final c in [1, 4]) {
+      final ch = StoryChapter.fromJson(
+        _json('assets/data/chinese-story-ch$c.json'),
+      );
+      await t.pumpWidget(
+        MaterialApp(
+          home: StoryPage(key: UniqueKey(), chapter: ch),
+        ),
+      );
+      await t.pumpAndSettle();
+      for (var i = 1; i <= ch.lines.length; i++) {
+        expect(find.byKey(ValueKey('story-art-$c-$i')), findsOneWidget);
+        expect(File('assets/art/story/ch$c/$c-$i.svg').existsSync(), isTrue);
+        await t.tap(find.byKey(const ValueKey('story-next')));
+        await t.pumpAndSettle();
+      }
+    }
+  });
+
+  testWidgets('8 个单元的数据与接龙题都能被入口读取', (t) async {
+    for (var n = 1; n <= chineseUnitCount; n++) {
+      expect(_unit(n).unit, n);
+      expect(_chain(n), isNotEmpty);
+      expect(storyChaptersOf(n), isNotEmpty);
+      for (final c in storyChaptersOf(n)) {
+        expect(
+          File('assets/data/chinese-story-ch$c.json').existsSync(),
+          isTrue,
+        );
+      }
+    }
+  });
+}

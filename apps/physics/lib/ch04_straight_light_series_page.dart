@@ -1,5 +1,5 @@
 // 第四章「光的直线传播」观测关整关流程（PH-402）：5 道情境依次预测、调节、对照。
-import 'package:flutter/services.dart' show rootBundle;
+import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'ch04_straight_light_observation.dart';
@@ -30,8 +30,7 @@ class _Ch04StraightLightSeriesPageState
     if (widget.source != null) {
       _scenarios = parseLightScenarios(widget.source!);
     } else {
-      rootBundle
-          .loadString('assets/data/ch04-straight-light-observation.json')
+      loadPhysicsString('assets/data/ch04-straight-light-observation.json')
           .then((s) {
             if (mounted) setState(() => _scenarios = parseLightScenarios(s));
           })

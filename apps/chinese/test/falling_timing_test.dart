@@ -10,16 +10,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 ChineseUnitData loadData() => ChineseUnitData.fromJson(
-      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-          as Map<String, dynamic>,
-    );
+  jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+      as Map<String, dynamic>,
+);
 
 void main() {
   late List<GameAnswer> answers;
   late FallingChoiceConfig cfg;
 
-  Future<void> pump(WidgetTester tester,
-      {int lives = 3, Duration fall = const Duration(seconds: 2)}) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    int lives = 3,
+    Duration fall = const Duration(seconds: 2),
+  }) async {
     answers = [];
     final data = loadData();
     final base = buildFallingConfig(data, answers.add);
@@ -29,26 +32,28 @@ void main() {
       distractors: base.distractors,
       lives: lives,
     );
-    await tester.pumpWidget(MaterialApp(
-      home: FallingPage(
-        config: cfg,
-        question: data.fallingQuestion,
-        fallDuration: fall,
-        random: Random(1),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FallingPage(
+          config: cfg,
+          question: data.fallingQuestion,
+          fallDuration: fall,
+          random: Random(1),
+        ),
       ),
-    ));
+    );
   }
 
   Finder falling() => find.byWidgetPredicate(
-        (w) =>
-            w.key is ValueKey &&
-            (w.key as ValueKey).value.toString().startsWith('fall-'),
-      );
+    (w) =>
+        w.key is ValueKey &&
+        (w.key as ValueKey).value.toString().startsWith('fall-'),
+  );
 
   String currentId(WidgetTester tester) =>
-      (tester.widget(falling()).key as ValueKey).value
-          .toString()
-          .substring('fall-'.length);
+      (tester.widget(falling()).key as ValueKey).value.toString().substring(
+        'fall-'.length,
+      );
 
   double top(WidgetTester tester) => tester.getTopLeft(falling()).dy;
 

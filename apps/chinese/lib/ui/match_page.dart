@@ -14,6 +14,7 @@ class MatchPage extends StatefulWidget {
     required this.config,
     this.rightOrder,
     this.onExit,
+    this.onComplete,
   });
 
   final MatchConfig config;
@@ -23,6 +24,9 @@ class MatchPage extends StatefulWidget {
 
   /// 由入口注入的返回动作；为空时只显示内容，不显示返回按钮。
   final VoidCallback? onExit;
+
+  /// 本步全部完成（通关）时回调一次，供入口记录单元进度。
+  final VoidCallback? onComplete;
 
   @override
   State<MatchPage> createState() => _MatchPageState();
@@ -40,6 +44,7 @@ class _MatchPageState extends State<MatchPage> {
       switch (_session.tap(side, index)) {
         case MatchOutcome.correct:
           _feedback = _session.isComplete ? '全部配对完成！' : '对了！';
+          if (_session.isComplete) widget.onComplete?.call();
         case MatchOutcome.wrong:
           _feedback = '再想想，读一读这个字';
         case MatchOutcome.selected:
@@ -61,8 +66,8 @@ class _MatchPageState extends State<MatchPage> {
     final color = matched
         ? Colors.green.shade100
         : selected
-            ? scheme.primaryContainer
-            : scheme.surfaceContainerHighest;
+        ? scheme.primaryContainer
+        : scheme.surfaceContainerHighest;
     final key = '${side.name}-${item.id}';
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -123,19 +128,31 @@ class _MatchPageState extends State<MatchPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
-                        child: Column(children: [
-                          for (var i = 0; i < left.length; i++)
-                            _tile(MatchSide.left, i, left[i],
-                                _session.selectedLeft == i),
-                        ]),
+                        child: Column(
+                          children: [
+                            for (var i = 0; i < left.length; i++)
+                              _tile(
+                                MatchSide.left,
+                                i,
+                                left[i],
+                                _session.selectedLeft == i,
+                              ),
+                          ],
+                        ),
                       ),
                       const SizedBox(width: 16),
                       Expanded(
-                        child: Column(children: [
-                          for (var i = 0; i < right.length; i++)
-                            _tile(MatchSide.right, i, right[i],
-                                _session.selectedRight == i),
-                        ]),
+                        child: Column(
+                          children: [
+                            for (var i = 0; i < right.length; i++)
+                              _tile(
+                                MatchSide.right,
+                                i,
+                                right[i],
+                                _session.selectedRight == i,
+                              ),
+                          ],
+                        ),
                       ),
                     ],
                   ),

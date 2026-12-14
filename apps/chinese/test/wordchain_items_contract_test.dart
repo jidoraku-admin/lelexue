@@ -10,11 +10,13 @@ import 'package:shared/question/question_validator.dart';
 const _registry = <String, String>{'chinese.word_chain': 'multi'};
 
 void main() {
-  final items = ((jsonDecode(
-    File('../../docs/data/chinese-g3a-unit1-wordchain-items.json')
-        .readAsStringSync(),
-  ) as Map<String, dynamic>)['items'] as List)
-      .cast<Map<String, dynamic>>();
+  final items =
+      ((jsonDecode(
+                File('../../docs/data/chinese-g3a-unit1-wordchain-items.json')
+                    .readAsStringSync(),
+              ) as Map<String, dynamic>)['items']
+              as List)
+          .cast<Map<String, dynamic>>();
   final chars = jsonDecode(
     File('../../docs/data/chinese-g3a-unit1-chars.json').readAsStringSync(),
   ) as Map<String, dynamic>;
@@ -29,8 +31,11 @@ void main() {
   test('每道题通过契约 v1 校验（V1–V10），状态为 draft，id 与知识点唯一', () {
     expect(items, isNotEmpty);
     for (final q in items) {
-      expect(validateQuestion(q, registry: _registry), isEmpty,
-          reason: q['id'] as String);
+      expect(
+        validateQuestion(q, registry: _registry),
+        isEmpty,
+        reason: q['id'] as String,
+      );
       expect(q['status'], 'draft');
     }
     expect(items.map((q) => q['id']).toSet().length, items.length);
@@ -41,11 +46,12 @@ void main() {
   test('indexes 与 CH-07-a 的 canLink 判定完全一致，且至少一张可出、至少一张不可出', () {
     for (final q in items) {
       final id = q['id'] as String;
-      final p = (q['params'] as Map<String, dynamic>)['chain']
-          as Map<String, dynamic>;
+      final p =
+          (q['params'] as Map<String, dynamic>)['chain']
+              as Map<String, dynamic>;
       expect(p['rule'], 'same-key', reason: id);
       final words = [
-        for (final o in q['options'] as List) (o as Map)['text'] as String
+        for (final o in q['options'] as List) (o as Map)['text'] as String,
       ];
       final keys = (p['keys'] as List).cast<String>();
       expect(keys.length, words.length, reason: id);

@@ -4,6 +4,7 @@
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'build/angle_page.dart';
@@ -18,14 +19,12 @@ import 'unlock/island1_intro.dart';
 import 'unlock/island2_unlock.dart';
 import 'unlock/island_entry_page.dart';
 import 'unlock/island_unlock.dart';
+import 'unlock/tool_unlock.dart';
+import 'tools/tool_pages.dart';
 import 'unit01/unit01_loader.dart';
 import 'units/unit_manifest.dart';
 import 'xp/xp_effects.dart';
 import 'xp/xp_ledger.dart';
-
-// 共通尚未提供持久存储实现（S-38），暂用进程内存储：同一次运行内重进入口可恢复，
-// 重启后清空。共通提供实现后在此替换即可。
-final ProgressStorage _sharedStorage = InMemoryProgressStorage();
 
 /// hub 调用的学科入口。只接收 [userId] 与 [subject]，返回时调用 [onExit]。
 /// 可选 [stage] 为学生资料中的学段（0029 第 3 条）；null 表示用学科自身起步学段。当前不改变内容（S-19-c）。
@@ -37,7 +36,8 @@ Widget buildSubjectEntry({
 }) {
   return MathEntry(
     userId: userId,
-    storage: _sharedStorage,
+    // S-47-a：经共通持有者取存储；hub 启动时注入持久化实现，重启不清空，未注入时回退内存。
+    storage: ProgressStorageHolder.current,
     onExit: onExit,
     // hub 引用数学包时必须用包路径，否则第 1 单元读取失败（#191）。
     loadUnit01Source: () => rootBundle.loadString(unit01PackageAssetPath),
@@ -50,6 +50,7 @@ class MathEntry extends StatefulWidget {
     required this.userId,
     required this.onExit,
     this.loadUnit01Source,
+    this.loadAsset,
     this.loadBuildSource,
     this.loadOcclusionSource,
     this.loadLengthSource,
@@ -72,6 +73,9 @@ class MathEntry extends StatefulWidget {
 
   /// 第 1 单元数据读取方式；测试时可替换。
   final Future<String> Function()? loadUnit01Source;
+
+  /// 各单元题目与 2★ 应用题的读取方式（按资源路径）；为空时用包内资源。测试可替换。
+  final Future<String> Function(String dataFile)? loadAsset;
 
   /// 方块搭建题数据读取方式（MA-13）；为空则用包内资源。
   final Future<String> Function()? loadBuildSource;
@@ -128,16 +132,21 @@ class _MathEntryState extends State<MathEntry> {
     void openUnit() => nav.push(
       MaterialPageRoute(
         builder: (_) => Scaffold(
-          appBar: AppBar(title: Text('第 ${spec.unitNo} 单元 ${spec.title}')),
+          appBar: AppBar(
+            title: Text('第 ${spec.unitNo} 单元 ${spec.title}'),
+            actions: [if (spec.tool != null) _toolButton(spec)],
+          ),
           body: Unit01Loader(
             unitNo: spec.unitNo,
-            loadSource: widget.loadUnit01Source,
+            // 第 1 单元可由 hub 注入读取方式；其他单元按清单的数据文件读取。
+            loadSource: spec.unitNo == 1 ? widget.loadUnit01Source : null,
+            loadAsset: widget.loadAsset ?? loadMathAsset,
             onMasteryDrafts: _onMasteryDrafts,
           ),
         ),
       ),
     );
-    if (!widget.playIsland1Intro || _introPlayed) {
+    if (spec.unitNo != 1 || !widget.playIsland1Intro || _introPlayed) {
       openUnit();
       return;
     }
@@ -152,6 +161,30 @@ class _MathEntryState extends State<MathEntry> {
           },
         ),
       ),
+    );
+  }
+
+  // MA-40-a：关卡内的工具入口；未开放时提示升级条件，不进入。
+  Widget _toolButton(UnitSpec spec) {
+    const table = ToolUnlockTable();
+    final tool = spec.tool!;
+    final st = table.statusFor(spec.unitNo, _ledger.level);
+    final open = st == null || st.unlocked;
+    return IconButton(
+      key: Key('tool-button-${spec.unitNo}'),
+      tooltip: open ? tool.name : st.lockedHint,
+      icon: Icon(open ? Icons.handyman : Icons.lock),
+      onPressed: () {
+        final cur = table.statusFor(spec.unitNo, _ledger.level);
+        if (cur != null && !cur.unlocked) {
+          ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+              key: const Key('tool-locked-toast'),
+              content: Text('${tool.name}：${cur.lockedHint}')));
+          return;
+        }
+        Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => ToolPage(tool: tool)));
+      },
     );
   }
 
@@ -290,6 +323,24 @@ class _MathEntryState extends State<MathEntry> {
   // 岛屿解锁门槛（占位，见 unlock/island_unlock.dart）。
   static const _unlocks = IslandUnlockTable();
 
+  // 已开放且有题目数据的岛直接进入关卡（MA-22 二：第 2 岛按数据解锁并可进入）；
+  // 未开放时显示锁定页（升到 N 级开放）。
+  void _openIsland(UnitSpec u) {
+    if (_unlocks.isUnlocked(u.unitNo, _ledger.level) && u.hasData) {
+      _openUnit(u);
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => IslandEntryPage(
+          island: mathIslands.firstWhere((i) => i.number == u.unitNo),
+          level: _ledger.level,
+          table: _unlocks,
+        ),
+      ),
+    );
+  }
+
   void _onMasteryDrafts(List<MasteryDraft> drafts) {
     _publisher?.enqueue(drafts);
     _publisher?.flush();
@@ -386,15 +437,7 @@ class _MathEntryState extends State<MathEntry> {
           for (final u in mathUnitManifest.where((u) => u.unitNo > 1)) ...[
             ElevatedButton(
               key: Key('math-island-${u.unitNo}'),
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => IslandEntryPage(
-                    island: mathIslands.firstWhere((i) => i.number == u.unitNo),
-                    level: _ledger.level,
-                    table: _unlocks,
-                  ),
-                ),
-              ),
+              onPressed: () => _openIsland(u),
               child: Text(
                 _unlocks.isUnlocked(u.unitNo, _ledger.level)
                     ? '第 ${u.unitNo} 岛 ${u.title}'
