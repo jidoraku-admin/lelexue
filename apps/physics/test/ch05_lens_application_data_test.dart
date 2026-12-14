@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -31,5 +32,18 @@ void main() {
       File('assets/data/levels.json').readAsStringSync(),
     );
     expect(index.any((e) => e.id == 'ch05-lens-application'), isTrue);
+  });
+
+  // PH-IN-9：按课补题，五/2、五/4 各不少于 5 题，题干不重复。
+  test('按课拆分：ch05-l2、ch05-l4 各不少于 5 题', () {
+    final root = jsonDecode(
+            File('assets/data/ch05-lens-application.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final qs = (root['questions'] as List).cast<Map<String, dynamic>>();
+    for (final l in ['ch05-l2', 'ch05-l4']) {
+      expect(qs.where((q) => q['lesson'] == l).length, greaterThanOrEqualTo(5));
+    }
+    expect(qs.every((q) => q['lesson'] != null), isTrue);
+    expect(qs.map((q) => q['prompt']).toSet().length, qs.length);
   });
 }
