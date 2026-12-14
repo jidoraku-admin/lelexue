@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -14,9 +15,9 @@ void main() {
     );
   });
 
-  test('2★ 判定：5 题，每题 4 个互不相同选项，判题只认正确项', () {
+  test('2★ 判定：11 题，每题 4 个互不相同选项，判题只认正确项', () {
     expect(level.id, 'ch04-application');
-    expect(level.questions.length, 5);
+    expect(level.questions.length, 11);
     for (final q in level.questions) {
       expect(q.options.length, 4, reason: q.prompt);
       expect(q.options.toSet().length, q.options.length, reason: q.prompt);
@@ -31,5 +32,18 @@ void main() {
       File('assets/data/levels.json').readAsStringSync(),
     );
     expect(index.any((e) => e.id == 'ch04-application'), isTrue);
+  });
+
+  // PH-IN-9：按课补题，四/2、四/3 各不少于 5 题，题干不重复。
+  test('第四章应用关按课拆分：ch04-l2、ch04-l3 各不少于 5 题', () {
+    final root = jsonDecode(
+            File('assets/data/ch04-application.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final qs = (root['questions'] as List).cast<Map<String, dynamic>>();
+    for (final l in ['ch04-l2', 'ch04-l3']) {
+      expect(qs.where((q) => q['lesson'] == l).length, greaterThanOrEqualTo(5));
+    }
+    expect(qs.every((q) => q['lesson'] != null), isTrue);
+    expect(qs.map((q) => q['prompt']).toSet().length, qs.length);
   });
 }
