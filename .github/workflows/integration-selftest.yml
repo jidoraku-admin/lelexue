@@ -1,0 +1,92 @@
+name: 联调自测脚本（S-45-b）
+
+# 跑 docs/architecture/shared/internal-test-checklist.md 中只靠脚本、无人值守的项，
+# 结果以评论写到 S-45-b 跟踪 issue（默认 #3088），供共通泳道填结果。
+# 循环里的 Claude 不能直接执行 shell 脚本，所以这些项由本工作流执行；循环不需放宽权限。
+#   E-1 scripts/web/check_web_contract.sh
+#   E-3 scripts/web/build_web.sh（试用构建，HUB_DEV_USER_ID=selftest）
+#   E-4 hub Android debug apk
+#   F-3 仓库中无密钥（gitleaks）
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: 结果写到哪个 issue
+        default: "3088"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE: ${{ inputs.issue }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: E-1 Web 契约检查
+        id: e1
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          bash scripts/web/check_web_contract.sh 2>&1 | tee "$RUNNER_TEMP/e1.txt"
+
+      - name: E-3 Web 构建
+        id: e3
+        continue-on-error: true
+        env:
+          HUB_DEV_USER_ID: selftest
+        run: |
+          set -o pipefail
+          bash scripts/web/build_web.sh "$RUNNER_TEMP/web" 2>&1 | tee "$RUNNER_TEMP/e3.txt"
+          echo "--- base href ---" | tee -a "$RUNNER_TEMP/e3.txt"
+          grep -h "<base href" "$RUNNER_TEMP"/web/index.html "$RUNNER_TEMP"/web/*/index.html 2>&1 | tee -a "$RUNNER_TEMP/e3.txt"
+
+      - name: E-4 Android debug apk
+        id: e4
+        continue-on-error: true
+        working-directory: apps/hub
+        run: |
+          set -o pipefail
+          flutter pub get 2>&1 | tail -5 | tee "$RUNNER_TEMP/e4.txt"
+          flutter build apk --debug 2>&1 | tee -a "$RUNNER_TEMP/e4.txt"
+
+      - name: F-3 密钥扫描
+        id: f3
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks dir . --no-banner --redact 2>&1 | tail -40 | tee "$RUNNER_TEMP/f3.txt"
+
+      - name: 写结果
+        if: always()
+        run: |
+          set -uo pipefail
+          sec() { echo "### $1：$2"; echo; echo '<details><summary>输出（末尾 3000 字节）</summary>'; echo; echo '```'; tail -c 3000 "$RUNNER_TEMP/$3" 2>/dev/null || echo 无输出; echo '```'; echo '</details>'; echo; }
+          {
+            echo "【联调自测脚本｜共通｜S-45-b】main \`$(git rev-parse --short HEAD)\`，运行 ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            sec "E-1 Web 契约" "${{ steps.e1.outcome }}" e1.txt
+            sec "E-3 Web 构建" "${{ steps.e3.outcome }}" e3.txt
+            sec "E-4 Android debug apk" "${{ steps.e4.outcome }}" e4.txt
+            sec "F-3 密钥扫描" "${{ steps.f3.outcome }}" f3.txt
+          } > "$RUNNER_TEMP/body.md"
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+          gh api "repos/${{ github.repository }}/issues/$ISSUE/comments" -F body=@"$RUNNER_TEMP/body.md" >/dev/null || echo "评论失败，结果见运行摘要"
