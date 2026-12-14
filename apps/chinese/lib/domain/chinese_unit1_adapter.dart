@@ -21,7 +21,50 @@ class ChineseUnitData {
     this.sentenceFills = const [],
     this.transferFills = const [],
     this.unit = 1,
+    this.lessons = const {},
   });
+
+  /// 题目 id → 课次（取自各题的 `lesson` 字段，CH-63-c 按课筛选用）。无 `lesson` 的题不在表中。
+  final Map<String, int> lessons;
+
+  bool _in(String id, int lesson) => lessons[id] == lesson;
+
+  /// 本单元出现过题目的课次（升序）。
+  List<int> get lessonNos => (lessons.values.toSet().toList()..sort());
+
+  /// 取某一课的题（字音配对、句中选词、选词迁移、找字）；其余字段原样保留。
+  /// 偏旁选字另见 [buildRadicalPickConfig] 的 `lesson` 参数；阅读为单元级，不按课筛。
+  /// 找字：目标取该课第一个偏旁的字；干扰项为本单元其他偏旁的字（原干扰项加上其他偏旁的目标字）。
+  ChineseUnitData forLesson(int lesson) {
+    final mine = fallingTargets.where((t) => _in(t.id, lesson)).toList();
+    final radical = mine.isEmpty ? null : mine.first.radical;
+    final targets = radical == null
+        ? <({String id, String char, String radical})>[]
+        : mine.where((t) => t.radical == radical).toList();
+    final distractors = radical == null
+        ? <({String id, String char, String radical})>[]
+        : [
+            ...fallingDistractors.where((d) => d.radical != radical),
+            ...fallingTargets.where((t) => t.radical != radical),
+          ];
+    return ChineseUnitData(
+      unit: unit,
+      lessons: lessons,
+      matchPairs: matchPairs.where((p) => _in(p.id, lesson)).toList(),
+      cardStart: cardStart,
+      cardHand: cardHand,
+      fallingTargets: targets,
+      fallingDistractors: distractors,
+      fallingQuestion: radical == null ? fallingQuestion : '选出偏旁为「$radical」的字',
+      reading: reading,
+      sentenceFills: sentenceFills.where((q) => _in(q.id, lesson)).toList(),
+      transferFills: transferFills.where((q) => _in(q.id, lesson)).toList(),
+    );
+  }
+
+  /// 某一课的偏旁卡片（起始卡 + 手牌中属于该课的）。
+  List<({String id, String char, String radical})> cardsOfLesson(int lesson) =>
+      [cardStart, ...cardHand].where((c) => _in(c.id, lesson)).toList();
 
   /// 单元编号，取自 JSON 的 unit 字段（缺失时按 1）。入口据此显示单元名，不写死。
   final int unit;
@@ -72,7 +115,26 @@ class ChineseUnitData {
       throw const FormatException('unit 必须是正整数');
     }
 
+    final lessons = <String, int>{};
+    void collect(Object? items) {
+      if (items is! List) return;
+      for (final m in items) {
+        if (m is Map && m['id'] is String && m['lesson'] is int) {
+          lessons[m['id'] as String] = m['lesson'] as int;
+        }
+      }
+    }
+
+    collect(match['pairs']);
+    collect([card['start']]);
+    collect(card['hand']);
+    collect(falling['targets']);
+    collect(falling['distractors']);
+    collect((json['stepSentenceFill'] as Map?)?['questions']);
+    collect((json['stepTransfer'] as Map?)?['questions']);
+
     return ChineseUnitData(
+      lessons: lessons,
       unit: (unitNo as int?) ?? 1,
       matchPairs: list(match['pairs'], 'pairs')
           .map(
