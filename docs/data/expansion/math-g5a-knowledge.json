@@ -1,0 +1,497 @@
+{
+  "key": "math-g5a",
+  "subject": "math",
+  "volume": "五年级上册",
+  "stage": "小学",
+  "source": {
+    "file": "小学_数学_人教版_五年级_（根据2022年版课程标准修订）义务教育教科书_·_数学五年级上册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订",
+    "pdf_pages": 126,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "一 观察简单组合体",
+      "book_pages": "1-6",
+      "knowledge": [
+        {
+          "code": "math.g5a.v1.u1.k1",
+          "point": "从前面、左面、上面观察简单组合体",
+          "pages": "1-3"
+        },
+        {
+          "code": "math.g5a.v1.u1.k2",
+          "point": "根据一个或两个视图摆出组合体",
+          "pages": "3-5"
+        },
+        {
+          "code": "math.g5a.v1.u1.k3",
+          "point": "判断满足视图的多种摆法",
+          "pages": "5-6"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5a.v1.u1.k1",
+          "type": "复用",
+          "suggestion": "复用 match_viewpoint（视角配对）：组合体与三个方向的视图配对"
+        },
+        {
+          "knowledge": "math.g5a.v1.u1.k2",
+          "type": "复用",
+          "suggestion": "复用 方块搭建（dragbuild）：按视图摆出小方块组合体"
+        },
+        {
+          "knowledge": "math.g5a.v1.u1.k3",
+          "type": "复用",
+          "suggestion": "复用 方块搭建（dragbuild）：找出满足视图的不同摆法"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "二 小数乘法",
+      "book_pages": "7-23",
+      "knowledge": [
+        {
+          "code": "math.g5a.v1.u2.k1",
+          "point": "小数乘整数",
+          "pages": "7-8"
+        },
+        {
+          "code": "math.g5a.v1.u2.k2",
+          "point": "小数乘小数与积的小数位数",
+          "pages": "9-12"
+        },
+        {
+          "code": "math.g5a.v1.u2.k3",
+          "point": "积与第一个乘数的大小关系",
+          "pages": "14"
+        },
+        {
+          "code": "math.g5a.v1.u2.k4",
+          "point": "用四舍五入求积的近似数",
+          "pages": "15-16"
+        },
+        {
+          "code": "math.g5a.v1.u2.k5",
+          "point": "整数乘法运算律推广到小数",
+          "pages": "16-17"
+        },
+        {
+          "code": "math.g5a.v1.u2.k6",
+          "point": "小数乘法的估算与解决问题",
+          "pages": "18-20"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5a.v1.u2.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 竖式格：先按整数乘再点小数点"
+        },
+        {
+          "knowledge": "math.g5a.v1.u2.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 竖式格：竖式格中确定积的小数点位置"
+        },
+        {
+          "knowledge": "math.g5a.v1.u2.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：不计算判断积比乘数大还是小"
+        },
+        {
+          "knowledge": "math.g5a.v1.u2.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出保留两位小数的结果"
+        },
+        {
+          "knowledge": "math.g5a.v1.u2.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 算序笔：选出简便算法"
+        },
+        {
+          "knowledge": "math.g5a.v1.u2.k6",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：分段计费等情境选算式"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "三 小数除法",
+      "book_pages": "24-38",
+      "knowledge": [
+        {
+          "code": "math.g5a.v1.u3.k1",
+          "point": "除数是整数的小数除法",
+          "pages": "24-26"
+        },
+        {
+          "code": "math.g5a.v1.u3.k2",
+          "point": "商的近似数与循环小数",
+          "pages": "27-28"
+        },
+        {
+          "code": "math.g5a.v1.u3.k3",
+          "point": "商与被除数的大小关系",
+          "pages": "30"
+        },
+        {
+          "code": "math.g5a.v1.u3.k4",
+          "point": "除数是小数的除法转化为整数除法",
+          "pages": "31-33"
+        },
+        {
+          "code": "math.g5a.v1.u3.k5",
+          "point": "用进一法、去尾法解决问题",
+          "pages": "35-36"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5a.v1.u3.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 竖式格：竖式格扩展为除法竖式，商的小数点对齐"
+        },
+        {
+          "knowledge": "math.g5a.v1.u3.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：识别循环节并用简便写法"
+        },
+        {
+          "knowledge": "math.g5a.v1.u3.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：不计算判断商与被除数大小"
+        },
+        {
+          "knowledge": "math.g5a.v1.u3.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：小数点滑块：左右移动小数点，看数的大小变化几倍"
+        },
+        {
+          "knowledge": "math.g5a.v1.u3.k5",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：按情境选进一或去尾"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "四 图形的运动",
+      "book_pages": "39-54",
+      "knowledge": [
+        {
+          "code": "math.g5a.v1.u4.k1",
+          "point": "补全轴对称图形",
+          "pages": "39-41"
+        },
+        {
+          "code": "math.g5a.v1.u4.k2",
+          "point": "在方格纸上平移图形",
+          "pages": "42-43"
+        },
+        {
+          "code": "math.g5a.v1.u4.k3",
+          "point": "旋转的中心、方向和角度",
+          "pages": "46-48"
+        },
+        {
+          "code": "math.g5a.v1.u4.k4",
+          "point": "在方格纸上画旋转后的图形",
+          "pages": "48-50"
+        },
+        {
+          "code": "math.g5a.v1.u4.k5",
+          "point": "运用平移、对称、旋转设计图案",
+          "pages": "51"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5a.v1.u4.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：折纸对称：沿对称轴翻折图形，或在网格中补全另一半"
+        },
+        {
+          "knowledge": "math.g5a.v1.u4.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：网格平移：拖动图形按方向和格数平移，对应点自动连线"
+        },
+        {
+          "knowledge": "math.g5a.v1.u4.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：旋转台：设定旋转中心、方向和角度，把图形转到目标位置"
+        },
+        {
+          "knowledge": "math.g5a.v1.u4.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：旋转台：设定旋转中心、方向和角度，把图形转到目标位置"
+        },
+        {
+          "knowledge": "math.g5a.v1.u4.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断图案用了哪种运动"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "五 用字母表示数和数量关系",
+      "book_pages": "55-71",
+      "knowledge": [
+        {
+          "code": "math.g5a.v1.u5.k1",
+          "point": "用字母表示数",
+          "pages": "55-57"
+        },
+        {
+          "code": "math.g5a.v1.u5.k2",
+          "point": "用字母表示数量关系和公式",
+          "pages": "57-59"
+        },
+        {
+          "code": "math.g5a.v1.u5.k3",
+          "point": "等式及等式的基本性质初步",
+          "pages": "59"
+        },
+        {
+          "code": "math.g5a.v1.u5.k4",
+          "point": "含字母式子的简写、化简与求值",
+          "pages": "61-63"
+        },
+        {
+          "code": "math.g5a.v1.u5.k5",
+          "point": "用字母式子表示规律",
+          "pages": "63-68"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5a.v1.u5.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出正确的含字母式子"
+        },
+        {
+          "knowledge": "math.g5a.v1.u5.k2",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：用字母写出路程、面积等公式"
+        },
+        {
+          "knowledge": "math.g5a.v1.u5.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：天平：两边同加同减保持平衡"
+        },
+        {
+          "knowledge": "math.g5a.v1.u5.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：代数式输入机：投入字母取值，预测输出"
+        },
+        {
+          "knowledge": "math.g5a.v1.u5.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：按图形规律选出第n个的式子"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "六 多边形的面积",
+      "book_pages": "72-94",
+      "knowledge": [
+        {
+          "code": "math.g5a.v1.u6.k1",
+          "point": "平行四边形面积公式的推导",
+          "pages": "72-75"
+        },
+        {
+          "code": "math.g5a.v1.u6.k2",
+          "point": "公顷与平方千米",
+          "pages": "76"
+        },
+        {
+          "code": "math.g5a.v1.u6.k3",
+          "point": "三角形面积公式的推导",
+          "pages": "79-82"
+        },
+        {
+          "code": "math.g5a.v1.u6.k4",
+          "point": "梯形面积公式的推导",
+          "pages": "83-86"
+        },
+        {
+          "code": "math.g5a.v1.u6.k5",
+          "point": "组合图形的面积",
+          "pages": "87-89"
+        },
+        {
+          "code": "math.g5a.v1.u6.k6",
+          "point": "估算不规则图形与格点多边形面积",
+          "pages": "90-91"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5a.v1.u6.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：割补拼图：沿高剪下一块拼到另一边，转化成已学图形"
+        },
+        {
+          "knowledge": "math.g5a.v1.u6.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：为大面积选合适单位"
+        },
+        {
+          "knowledge": "math.g5a.v1.u6.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：割补拼图：沿高剪下一块拼到另一边，转化成已学图形"
+        },
+        {
+          "knowledge": "math.g5a.v1.u6.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：割补拼图：沿高剪下一块拼到另一边，转化成已学图形"
+        },
+        {
+          "knowledge": "math.g5a.v1.u6.k5",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出分割或添补后的算式"
+        },
+        {
+          "knowledge": "math.g5a.v1.u6.k6",
+          "type": "新玩法",
+          "suggestion": "新玩法：铺方格：拖面积单位方块铺满图形，数出面积"
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "有趣的密铺",
+      "book_pages": "95-97",
+      "knowledge": [
+        {
+          "code": "math.g5a.v1.u7.k1",
+          "point": "认识密铺现象",
+          "pages": "95"
+        },
+        {
+          "code": "math.g5a.v1.u7.k2",
+          "point": "探索哪些多边形能密铺",
+          "pages": "95-96"
+        },
+        {
+          "code": "math.g5a.v1.u7.k3",
+          "point": "通过图形运动设计密铺图案",
+          "pages": "97"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5a.v1.u7.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断哪些图案是密铺"
+        },
+        {
+          "knowledge": "math.g5a.v1.u7.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：密铺拼贴：拖动多边形瓷砖，看能否无缝铺满"
+        },
+        {
+          "knowledge": "math.g5a.v1.u7.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：密铺设计：对一块瓷砖平移或旋转生成图案"
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "title": "七 可能性",
+      "book_pages": "98-106",
+      "knowledge": [
+        {
+          "code": "math.g5a.v1.u8.k1",
+          "point": "确定事件与不确定事件",
+          "pages": "98-99"
+        },
+        {
+          "code": "math.g5a.v1.u8.k2",
+          "point": "可能性的大小与数量关系",
+          "pages": "100-102"
+        },
+        {
+          "code": "math.g5a.v1.u8.k3",
+          "point": "按要求设计摸球游戏与判断公平",
+          "pages": "103-104"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5a.v1.u8.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断一定、可能、不可能"
+        },
+        {
+          "knowledge": "math.g5a.v1.u8.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：摸球实验：反复摸球记录结果，比较可能性大小"
+        },
+        {
+          "knowledge": "math.g5a.v1.u8.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：涂转盘：按要求涂色，使某种结果可能性最大"
+        }
+      ]
+    },
+    {
+      "unit": 9,
+      "title": "八 复习与关联",
+      "book_pages": "107-118",
+      "knowledge": [
+        {
+          "code": "math.g5a.v1.u9.k1",
+          "point": "整理小数乘除法",
+          "pages": "107-111"
+        },
+        {
+          "code": "math.g5a.v1.u9.k2",
+          "point": "整理多边形面积与图形运动",
+          "pages": "111-115"
+        },
+        {
+          "code": "math.g5a.v1.u9.k3",
+          "point": "数学广角：植树问题",
+          "pages": "116-118"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5a.v1.u9.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 竖式格 + 回看册：回看计算错题"
+        },
+        {
+          "knowledge": "math.g5a.v1.u9.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：综合选择"
+        },
+        {
+          "knowledge": "math.g5a.v1.u9.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：种树线：在路上拖放树苗，看间隔数与棵数关系"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "平行四边形、三角形、梯形面积推导：需「割补拼图」，现有方块搭建与条块玩法不能剪拼平面图形。",
+    "旋转：需设定中心与角度的旋转台，现有玩法无旋转操作。",
+    "可能性：需摸球、转盘的随机实验玩法。",
+    "植树问题、密铺：需路线摆放与平面铺砌的新玩法。"
+  ],
+  "notes": [
+    "页码核对：目录所列各单元首页与正文页码逐一核对，偏移均为 5。（P1 在 PDF 第 6 页。）",
+    "知识点页码按正文小节估计，单元内细分为粗略值。",
+    "2022 修订版本册目录中没有旧版的「位置」「简易方程」单元，代之以「用字母表示数和数量关系」；正文只初步涉及等式性质。"
+  ]
+}

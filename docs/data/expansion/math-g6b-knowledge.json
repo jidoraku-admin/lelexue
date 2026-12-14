@@ -1,0 +1,438 @@
+{
+  "key": "math-g6b",
+  "subject": "math",
+  "volume": "六年级下册",
+  "stage": "小学",
+  "source": {
+    "file": "小学_数学_人教版_六年级_义务教育教科书·数学六年级下册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "未标修订（旧版）",
+    "pdf_pages": 122,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "1 负数",
+      "book_pages": "2-7",
+      "knowledge": [
+        {
+          "code": "math.g6b.v1.u1.k1",
+          "point": "用正负数表示相反意义的量",
+          "pages": "2-4"
+        },
+        {
+          "code": "math.g6b.v1.u1.k2",
+          "point": "0既不是正数也不是负数",
+          "pages": "3-4"
+        },
+        {
+          "code": "math.g6b.v1.u1.k3",
+          "point": "在数轴上表示正负数并比较大小",
+          "pages": "5-7"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g6b.v1.u1.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出正确的正负数记法"
+        },
+        {
+          "knowledge": "math.g6b.v1.u1.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：把数卡分到正数、负数或0"
+        },
+        {
+          "knowledge": "math.g6b.v1.u1.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：数轴放点：把数卡拖到数轴上的准确位置，系统按距离判定"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "2 百分数（二）",
+      "book_pages": "8-14",
+      "knowledge": [
+        {
+          "code": "math.g6b.v1.u2.k1",
+          "point": "折扣的含义与计算",
+          "pages": "8"
+        },
+        {
+          "code": "math.g6b.v1.u2.k2",
+          "point": "成数的含义与计算",
+          "pages": "9"
+        },
+        {
+          "code": "math.g6b.v1.u2.k3",
+          "point": "税率与应纳税额",
+          "pages": "10"
+        },
+        {
+          "code": "math.g6b.v1.u2.k4",
+          "point": "利率与利息",
+          "pages": "11"
+        },
+        {
+          "code": "math.g6b.v1.u2.k5",
+          "point": "比较优惠方案解决问题",
+          "pages": "12-14"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g6b.v1.u2.k1",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出打折后的价钱"
+        },
+        {
+          "knowledge": "math.g6b.v1.u2.k2",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出增产几成后的产量"
+        },
+        {
+          "knowledge": "math.g6b.v1.u2.k3",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出求税额的算式"
+        },
+        {
+          "knowledge": "math.g6b.v1.u2.k4",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出求利息的算式"
+        },
+        {
+          "knowledge": "math.g6b.v1.u2.k5",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：比较两种优惠选出更省的"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "生活与百分数",
+      "book_pages": "15",
+      "knowledge": [
+        {
+          "code": "math.g6b.v1.u3.k1",
+          "point": "了解不同存款方式的利率",
+          "pages": "15"
+        },
+        {
+          "code": "math.g6b.v1.u3.k2",
+          "point": "计算并比较不同方案的利息",
+          "pages": "15"
+        },
+        {
+          "code": "math.g6b.v1.u3.k3",
+          "point": "结合实际选择合适的方案",
+          "pages": "15"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g6b.v1.u3.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：按利率表查出数据"
+        },
+        {
+          "knowledge": "math.g6b.v1.u3.k2",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出利息较多的方案"
+        },
+        {
+          "knowledge": "math.g6b.v1.u3.k3",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：按需求选出方案"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "3 圆柱与圆锥",
+      "book_pages": "16-37",
+      "knowledge": [
+        {
+          "code": "math.g6b.v1.u4.k1",
+          "point": "圆柱的特征与展开图",
+          "pages": "16-18"
+        },
+        {
+          "code": "math.g6b.v1.u4.k2",
+          "point": "圆柱的侧面积和表面积",
+          "pages": "19-23"
+        },
+        {
+          "code": "math.g6b.v1.u4.k3",
+          "point": "圆柱体积公式的推导与计算",
+          "pages": "24-29"
+        },
+        {
+          "code": "math.g6b.v1.u4.k4",
+          "point": "圆锥的特征与高",
+          "pages": "30-31"
+        },
+        {
+          "code": "math.g6b.v1.u4.k5",
+          "point": "圆锥体积是等底等高圆柱的三分之一",
+          "pages": "32-35"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g6b.v1.u4.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：展开图折叠：拖动展开图各面，看能否折成长方体或圆柱"
+        },
+        {
+          "knowledge": "math.g6b.v1.u4.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：展开图折叠：拖动展开图各面，看能否折成长方体或圆柱"
+        },
+        {
+          "knowledge": "math.g6b.v1.u4.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：割补拼图：沿高剪下一块拼到另一边，转化成已学图形"
+        },
+        {
+          "knowledge": "math.g6b.v1.u4.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：在图中指出圆锥的高"
+        },
+        {
+          "knowledge": "math.g6b.v1.u4.k5",
+          "type": "新玩法",
+          "suggestion": "新玩法：倒沙实验：用圆锥容器装沙倒入等底等高的圆柱"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "4 比例",
+      "book_pages": "38-64",
+      "knowledge": [
+        {
+          "code": "math.g6b.v1.u5.k1",
+          "point": "比例的意义和基本性质",
+          "pages": "38-40"
+        },
+        {
+          "code": "math.g6b.v1.u5.k2",
+          "point": "解比例",
+          "pages": "40-42"
+        },
+        {
+          "code": "math.g6b.v1.u5.k3",
+          "point": "正比例的意义与图象",
+          "pages": "43-46"
+        },
+        {
+          "code": "math.g6b.v1.u5.k4",
+          "point": "反比例的意义",
+          "pages": "47-49"
+        },
+        {
+          "code": "math.g6b.v1.u5.k5",
+          "point": "比例尺与图上距离、实际距离",
+          "pages": "51-55"
+        },
+        {
+          "code": "math.g6b.v1.u5.k6",
+          "point": "图形的放大与缩小",
+          "pages": "56-57"
+        },
+        {
+          "code": "math.g6b.v1.u5.k7",
+          "point": "用比例解决问题",
+          "pages": "58-60"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g6b.v1.u5.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断两个比能否组成比例"
+        },
+        {
+          "knowledge": "math.g6b.v1.u5.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出未知项的值"
+        },
+        {
+          "knowledge": "math.g6b.v1.u5.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：坐标描点：描出正比例数据点，看到一条过原点的直线"
+        },
+        {
+          "knowledge": "math.g6b.v1.u5.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断两种量成正比例还是反比例"
+        },
+        {
+          "knowledge": "math.g6b.v1.u5.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 刻度尺：在地图上量距离再按比例尺换算"
+        },
+        {
+          "knowledge": "math.g6b.v1.u5.k6",
+          "type": "新玩法",
+          "suggestion": "新玩法：网格放缩：按比把图形在方格纸上放大或缩小"
+        },
+        {
+          "knowledge": "math.g6b.v1.u5.k7",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出比例式"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "自行车里的数学",
+      "book_pages": "65-66",
+      "knowledge": [
+        {
+          "code": "math.g6b.v1.u6.k1",
+          "point": "前后齿轮齿数与后轮转动圈数",
+          "pages": "65"
+        },
+        {
+          "code": "math.g6b.v1.u6.k2",
+          "point": "计算蹬一圈自行车前进的距离",
+          "pages": "65-66"
+        },
+        {
+          "code": "math.g6b.v1.u6.k3",
+          "point": "比较不同齿轮组合的速度",
+          "pages": "66"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g6b.v1.u6.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：齿轮转速：拨动前齿轮，看后轮转几圈"
+        },
+        {
+          "knowledge": "math.g6b.v1.u6.k2",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出算式"
+        },
+        {
+          "knowledge": "math.g6b.v1.u6.k3",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出最快的组合"
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "5 数学广角—鸽巢问题",
+      "book_pages": "67-70",
+      "knowledge": [
+        {
+          "code": "math.g6b.v1.u7.k1",
+          "point": "把物体放进抽屉的最不利情况",
+          "pages": "67-68"
+        },
+        {
+          "code": "math.g6b.v1.u7.k2",
+          "point": "用除法求至少数",
+          "pages": "68-69"
+        },
+        {
+          "code": "math.g6b.v1.u7.k3",
+          "point": "鸽巢原理的实际应用",
+          "pages": "69-70"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g6b.v1.u7.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：放抽屉：把物体拖进抽屉，找出至少有几个在同一抽屉"
+        },
+        {
+          "knowledge": "math.g6b.v1.u7.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：放抽屉：把物体拖进抽屉，找出至少有几个在同一抽屉"
+        },
+        {
+          "knowledge": "math.g6b.v1.u7.k3",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：识别同类问题"
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "title": "6 整理和复习",
+      "book_pages": "71-111",
+      "knowledge": [
+        {
+          "code": "math.g6b.v1.u8.k1",
+          "point": "数与代数：数的认识、运算与比例",
+          "pages": "71-84"
+        },
+        {
+          "code": "math.g6b.v1.u8.k2",
+          "point": "图形与几何：平面图形和立体图形",
+          "pages": "85-94"
+        },
+        {
+          "code": "math.g6b.v1.u8.k3",
+          "point": "统计与概率：统计图表与可能性",
+          "pages": "95-98"
+        },
+        {
+          "code": "math.g6b.v1.u8.k4",
+          "point": "数学思考：找规律与推理",
+          "pages": "99-103"
+        },
+        {
+          "code": "math.g6b.v1.u8.k5",
+          "point": "综合与实践：旅行计划、制作秤等",
+          "pages": "104-110"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g6b.v1.u8.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 算序笔 + 回看册：回看运算错题"
+        },
+        {
+          "knowledge": "math.g6b.v1.u8.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：综合选择"
+        },
+        {
+          "knowledge": "math.g6b.v1.u8.k3",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：看统计图选结论"
+        },
+        {
+          "knowledge": "math.g6b.v1.u8.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：按规律选出下一项"
+        },
+        {
+          "knowledge": "math.g6b.v1.u8.k5",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：按条件选出方案"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "圆柱展开与体积推导、圆锥体积实验：需展开图折叠、割补和倒沙实验等立体操作玩法。",
+    "正比例图象、图形放缩：需坐标描点与网格放缩玩法。",
+    "鸽巢问题、齿轮转速：需拖放抽屉、齿轮联动的推理玩法。"
+  ],
+  "notes": [
+    "页码核对：目录所列各单元首页与正文页码逐一核对，偏移均为 5。（负数 P2 在 PDF 第 7 页；总复习 P71 在 PDF 第 76 页。）",
+    "知识点页码按正文小节估计，单元内细分为粗略值。",
+    "版本疑点：文件名未标修订，为旧版。第 1 单元「负数」与 2022 修订版六上「生活中的负数」重复；修订版六下应以国家平台核对。",
+    "第 6 单元整理和复习各板块起始页为根据正文内容估计。"
+  ]
+}

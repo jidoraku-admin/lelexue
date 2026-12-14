@@ -1,0 +1,565 @@
+{
+  "key": "math-g5b",
+  "subject": "math",
+  "volume": "五年级下册",
+  "stage": "小学",
+  "source": {
+    "file": "小学_数学_人教版_五年级_义务教育教科书·数学五年级下册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "未标修订（旧版）",
+    "pdf_pages": 131,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "1 观察物体（三）",
+      "book_pages": "1-4",
+      "knowledge": [
+        {
+          "code": "math.g5b.v1.u1.k1",
+          "point": "根据一个方向的视图想象多种摆法",
+          "pages": "1-2"
+        },
+        {
+          "code": "math.g5b.v1.u1.k2",
+          "point": "根据三个方向的视图确定组合体",
+          "pages": "2-3"
+        },
+        {
+          "code": "math.g5b.v1.u1.k3",
+          "point": "用最少或最多的小正方体满足视图",
+          "pages": "3-4"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5b.v1.u1.k1",
+          "type": "复用",
+          "suggestion": "复用 方块搭建（dragbuild）：按一个视图摆出不同组合体"
+        },
+        {
+          "knowledge": "math.g5b.v1.u1.k2",
+          "type": "复用",
+          "suggestion": "复用 match_viewpoint（视角配对）：三视图与组合体配对"
+        },
+        {
+          "knowledge": "math.g5b.v1.u1.k3",
+          "type": "复用",
+          "suggestion": "复用 方块搭建（dragbuild）：试摆找出方块数的范围"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "2 因数和倍数",
+      "book_pages": "5-17",
+      "knowledge": [
+        {
+          "code": "math.g5b.v1.u2.k1",
+          "point": "因数和倍数的意义及找法",
+          "pages": "5-8"
+        },
+        {
+          "code": "math.g5b.v1.u2.k2",
+          "point": "2、5的倍数的特征与奇数偶数",
+          "pages": "9-11"
+        },
+        {
+          "code": "math.g5b.v1.u2.k3",
+          "point": "3的倍数的特征",
+          "pages": "11-13"
+        },
+        {
+          "code": "math.g5b.v1.u2.k4",
+          "point": "质数和合数",
+          "pages": "14-16"
+        },
+        {
+          "code": "math.g5b.v1.u2.k5",
+          "point": "奇偶性在加法中的规律",
+          "pages": "16-17"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5b.v1.u2.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：拼长方形：用n个方块拼出所有长方形，找出因数"
+        },
+        {
+          "knowledge": "math.g5b.v1.u2.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断数是否为2或5的倍数"
+        },
+        {
+          "knowledge": "math.g5b.v1.u2.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：按各位数字之和判断"
+        },
+        {
+          "knowledge": "math.g5b.v1.u2.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：筛数：在百数表中划去倍数，留下质数"
+        },
+        {
+          "knowledge": "math.g5b.v1.u2.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断和是奇数还是偶数"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "3 长方体和正方体",
+      "book_pages": "18-43",
+      "knowledge": [
+        {
+          "code": "math.g5b.v1.u3.k1",
+          "point": "长方体、正方体的面、棱、顶点特征",
+          "pages": "18-21"
+        },
+        {
+          "code": "math.g5b.v1.u3.k2",
+          "point": "长方体、正方体的展开图",
+          "pages": "22-23"
+        },
+        {
+          "code": "math.g5b.v1.u3.k3",
+          "point": "表面积的含义与计算",
+          "pages": "23-26"
+        },
+        {
+          "code": "math.g5b.v1.u3.k4",
+          "point": "体积的含义与体积单位",
+          "pages": "27-29"
+        },
+        {
+          "code": "math.g5b.v1.u3.k5",
+          "point": "长方体、正方体的体积公式",
+          "pages": "29-33"
+        },
+        {
+          "code": "math.g5b.v1.u3.k6",
+          "point": "体积单位间的进率",
+          "pages": "34-36"
+        },
+        {
+          "code": "math.g5b.v1.u3.k7",
+          "point": "容积和容积单位",
+          "pages": "38-40"
+        },
+        {
+          "code": "math.g5b.v1.u3.k8",
+          "point": "用排水法求不规则物体体积",
+          "pages": "40-42"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5b.v1.u3.k1",
+          "type": "复用",
+          "suggestion": "复用 方块搭建（dragbuild）：用小方块搭长方体并数面棱顶点"
+        },
+        {
+          "knowledge": "math.g5b.v1.u3.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：展开图折叠：拖动展开图各面，看能否折成长方体或圆柱"
+        },
+        {
+          "knowledge": "math.g5b.v1.u3.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：展开图折叠：拖动展开图各面，看能否折成长方体或圆柱"
+        },
+        {
+          "knowledge": "math.g5b.v1.u3.k4",
+          "type": "复用",
+          "suggestion": "复用 方块搭建（dragbuild）：用1立方厘米小方块搭出物体"
+        },
+        {
+          "knowledge": "math.g5b.v1.u3.k5",
+          "type": "复用",
+          "suggestion": "复用 方块搭建（dragbuild）：按长宽高搭方块并数总数"
+        },
+        {
+          "knowledge": "math.g5b.v1.u3.k6",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出正确的换算结果"
+        },
+        {
+          "knowledge": "math.g5b.v1.u3.k7",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：为容器选择合适的容积单位"
+        },
+        {
+          "knowledge": "math.g5b.v1.u3.k8",
+          "type": "新玩法",
+          "suggestion": "新玩法：排水法：放入物体，看水面升高算体积"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "探索图形",
+      "book_pages": "44",
+      "knowledge": [
+        {
+          "code": "math.g5b.v1.u4.k1",
+          "point": "大正方体切分后小正方体的个数",
+          "pages": "44"
+        },
+        {
+          "code": "math.g5b.v1.u4.k2",
+          "point": "按涂色面数给小正方体分类",
+          "pages": "44"
+        },
+        {
+          "code": "math.g5b.v1.u4.k3",
+          "point": "从规律推广到n等分的情况",
+          "pages": "44"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5b.v1.u4.k1",
+          "type": "复用",
+          "suggestion": "复用 方块搭建（dragbuild）：把大正方体拆成小方块"
+        },
+        {
+          "knowledge": "math.g5b.v1.u4.k2",
+          "type": "复用",
+          "suggestion": "复用 找出被挡住的方块（occlusion）：标出各类涂色小方块"
+        },
+        {
+          "knowledge": "math.g5b.v1.u4.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：按规律选出第n种情况"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "4 分数的意义和性质",
+      "book_pages": "45-82",
+      "knowledge": [
+        {
+          "code": "math.g5b.v1.u5.k1",
+          "point": "分数的意义、单位1与分数单位",
+          "pages": "45-49"
+        },
+        {
+          "code": "math.g5b.v1.u5.k2",
+          "point": "分数与除法的关系",
+          "pages": "49-52"
+        },
+        {
+          "code": "math.g5b.v1.u5.k3",
+          "point": "真分数和假分数、带分数互化",
+          "pages": "53-56"
+        },
+        {
+          "code": "math.g5b.v1.u5.k4",
+          "point": "分数的基本性质",
+          "pages": "57-59"
+        },
+        {
+          "code": "math.g5b.v1.u5.k5",
+          "point": "最大公因数与约分",
+          "pages": "60-67"
+        },
+        {
+          "code": "math.g5b.v1.u5.k6",
+          "point": "最小公倍数与通分",
+          "pages": "68-76"
+        },
+        {
+          "code": "math.g5b.v1.u5.k7",
+          "point": "分数和小数的互化",
+          "pages": "77-79"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5b.v1.u5.k1",
+          "type": "复用",
+          "suggestion": "复用 分块拼分数（fraction）：用分块条表示把整体平均分"
+        },
+        {
+          "knowledge": "math.g5b.v1.u5.k2",
+          "type": "复用",
+          "suggestion": "复用 分块拼分数（fraction）：把几个整体平均分，看每份是几分之几"
+        },
+        {
+          "knowledge": "math.g5b.v1.u5.k3",
+          "type": "复用",
+          "suggestion": "复用 分块拼分数（fraction）：用多根分块条表示假分数"
+        },
+        {
+          "knowledge": "math.g5b.v1.u5.k4",
+          "type": "复用",
+          "suggestion": "复用 分块拼分数（fraction）：把分块条再细分，看大小不变"
+        },
+        {
+          "knowledge": "math.g5b.v1.u5.k5",
+          "type": "复用",
+          "suggestion": "复用 分块拼分数（fraction）：合并分块，约成最简分数"
+        },
+        {
+          "knowledge": "math.g5b.v1.u5.k6",
+          "type": "复用",
+          "suggestion": "复用 分块拼分数（fraction）：把两条分块条细分成相同份数"
+        },
+        {
+          "knowledge": "math.g5b.v1.u5.k7",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出相等的小数和分数"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "5 图形的运动（三）",
+      "book_pages": "83-88",
+      "knowledge": [
+        {
+          "code": "math.g5b.v1.u6.k1",
+          "point": "旋转的三要素",
+          "pages": "83-85"
+        },
+        {
+          "code": "math.g5b.v1.u6.k2",
+          "point": "在方格纸上画旋转90°后的图形",
+          "pages": "85-86"
+        },
+        {
+          "code": "math.g5b.v1.u6.k3",
+          "point": "运用旋转欣赏和设计图案",
+          "pages": "86-88"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5b.v1.u6.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：旋转台：设定旋转中心、方向和角度，把图形转到目标位置"
+        },
+        {
+          "knowledge": "math.g5b.v1.u6.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：旋转台：设定旋转中心、方向和角度，把图形转到目标位置"
+        },
+        {
+          "knowledge": "math.g5b.v1.u6.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断图案由什么旋转得到"
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "6 分数的加法和减法",
+      "book_pages": "89-101",
+      "knowledge": [
+        {
+          "code": "math.g5b.v1.u7.k1",
+          "point": "同分母分数加减法",
+          "pages": "89-92"
+        },
+        {
+          "code": "math.g5b.v1.u7.k2",
+          "point": "异分母分数加减法",
+          "pages": "93-96"
+        },
+        {
+          "code": "math.g5b.v1.u7.k3",
+          "point": "分数加减混合运算与运算律",
+          "pages": "97-101"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5b.v1.u7.k1",
+          "type": "复用",
+          "suggestion": "复用 分块拼分数（fraction）：拼合或去掉相同的分块"
+        },
+        {
+          "knowledge": "math.g5b.v1.u7.k2",
+          "type": "复用",
+          "suggestion": "复用 分块拼分数（fraction）：先细分成同样份数再拼"
+        },
+        {
+          "knowledge": "math.g5b.v1.u7.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 算序笔：按顺序计算并选简便方法"
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "title": "怎样通知最快",
+      "book_pages": "102-103",
+      "knowledge": [
+        {
+          "code": "math.g5b.v1.u8.k1",
+          "point": "用图示表示打电话通知的过程",
+          "pages": "102"
+        },
+        {
+          "code": "math.g5b.v1.u8.k2",
+          "point": "比较不同方案找出最省时的方法",
+          "pages": "102-103"
+        },
+        {
+          "code": "math.g5b.v1.u8.k3",
+          "point": "发现每分钟人数翻倍的规律",
+          "pages": "103"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5b.v1.u8.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：通知树：拖动连线安排谁通知谁，显示所需分钟数"
+        },
+        {
+          "knowledge": "math.g5b.v1.u8.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：通知树：比较不同方案的用时"
+        },
+        {
+          "knowledge": "math.g5b.v1.u8.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：按规律推算所需时间"
+        }
+      ]
+    },
+    {
+      "unit": 9,
+      "title": "7 折线统计图",
+      "book_pages": "104-111",
+      "knowledge": [
+        {
+          "code": "math.g5b.v1.u9.k1",
+          "point": "单式折线统计图的读与画",
+          "pages": "104-106"
+        },
+        {
+          "code": "math.g5b.v1.u9.k2",
+          "point": "复式折线统计图的读与画",
+          "pages": "107-109"
+        },
+        {
+          "code": "math.g5b.v1.u9.k3",
+          "point": "根据折线变化趋势作预测",
+          "pages": "104-111"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5b.v1.u9.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：折线图描点：按数据描点连线，观察变化趋势"
+        },
+        {
+          "knowledge": "math.g5b.v1.u9.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：折线图描点：按数据描点连线，观察变化趋势"
+        },
+        {
+          "knowledge": "math.g5b.v1.u9.k3",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：看折线图选出合理结论"
+        }
+      ]
+    },
+    {
+      "unit": 10,
+      "title": "8 数学广角——找次品",
+      "book_pages": "112-114",
+      "knowledge": [
+        {
+          "code": "math.g5b.v1.u10.k1",
+          "point": "用天平找出质量不同的次品",
+          "pages": "112-113"
+        },
+        {
+          "code": "math.g5b.v1.u10.k2",
+          "point": "分成三份称量次数最少",
+          "pages": "113-114"
+        },
+        {
+          "code": "math.g5b.v1.u10.k3",
+          "point": "根据总数推算至少称的次数",
+          "pages": "114"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5b.v1.u10.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：天平找次品：分组称量，找出较轻的那个"
+        },
+        {
+          "knowledge": "math.g5b.v1.u10.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：天平找次品：比较不同分组的称量次数"
+        },
+        {
+          "knowledge": "math.g5b.v1.u10.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出最少称量次数"
+        }
+      ]
+    },
+    {
+      "unit": 11,
+      "title": "9 总复习",
+      "book_pages": "115-123",
+      "knowledge": [
+        {
+          "code": "math.g5b.v1.u11.k1",
+          "point": "整理因数倍数与分数",
+          "pages": "115-118"
+        },
+        {
+          "code": "math.g5b.v1.u11.k2",
+          "point": "整理长方体、正方体与图形运动",
+          "pages": "118-121"
+        },
+        {
+          "code": "math.g5b.v1.u11.k3",
+          "point": "整理折线统计图",
+          "pages": "121-123"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g5b.v1.u11.k1",
+          "type": "复用",
+          "suggestion": "复用 分块拼分数（fraction） + 回看册：回看分数错题"
+        },
+        {
+          "knowledge": "math.g5b.v1.u11.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：综合选择"
+        },
+        {
+          "knowledge": "math.g5b.v1.u11.k3",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：综合应用"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "长方体展开图与表面积：需展开图折叠玩法，方块搭建只做堆叠视图。",
+    "质数合数、找次品、打电话：需筛数表、天平称量、通知树等推理类新玩法。",
+    "折线统计图：需描点连线的图表玩法。",
+    "分数单元复用度高：分块拼分数可承载分数意义、基本性质、约分通分和分数加减。"
+  ],
+  "notes": [
+    "页码核对：目录所列各单元首页与正文页码逐一核对，偏移均为 5。（P1 在 PDF 第 6 页；找次品 P112 在 PDF 第 117 页。）",
+    "知识点页码按正文小节估计，单元内细分为粗略值。",
+    "版本疑点：文件名未标修订，为旧版。观察物体（三）与 2022 修订版五上「观察简单组合体」有重复；旋转在修订版五上「图形的运动」中已出现。修订版五下应以国家平台核对。"
+  ]
+}
