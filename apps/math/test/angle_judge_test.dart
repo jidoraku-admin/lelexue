@@ -14,9 +14,9 @@ void main() {
 
   AngleItem of(AngleTarget t) => items.firstWhere((i) => i.target == t);
 
-  test('数据：15 题，id 不重复，三类目标都有，每个知识点至少 5 题', () {
-    expect(items.length, 15);
-    expect(items.map((i) => i.id).toSet().length, 15);
+  test('数据：18 题，id 不重复，三类目标都有，每个知识点至少 5 题', () {
+    expect(items.length, 18);
+    expect(items.map((i) => i.id).toSet().length, 18);
     for (final t in AngleTarget.values) {
       expect(items.any((i) => i.target == t), isTrue);
     }
