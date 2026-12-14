@@ -4,21 +4,19 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import 'knowledge_map.dart';
 import 'mastery.dart';
 
-/// 语文成长记录（全面自评 2026-12-13）：把入口收到的作答按「单元·步骤」累计，
+/// 语文成长记录：把入口收到的作答按**知识点**累计（CH-60-c），
 /// 用 [ChineseMastery]（chinese.json / chinese-xp.json）判定星级与经验。
-///
-/// 题目数据尚未逐题标注知识点编号（docs/data 中的 k 编号未进入 assets），
-/// 因此暂以「单元·步骤」为统计单位；改为逐知识点统计时只需换 [keyFor]。
+/// 知识点编号来自 [ChineseKnowledgeMap]；旧版（version 1）按「单元·步骤」累计的记录
+/// 仍可读取，其键不再被新作答命中。
 class ChineseGrowth {
   ChineseGrowth({Map<String, KnowledgeState>? states, this.totalXp = 0})
     : states = states ?? {};
 
   final Map<String, KnowledgeState> states;
   int totalXp;
-
-  static String keyFor(int unit, String step) => 'u$unit.$step';
 
   /// 运用类步骤（chinese.json 的 application）：句中选词、举一反三、阅读选择。
   static const Set<String> applicationSteps = {
@@ -27,25 +25,32 @@ class ChineseGrowth {
     'reading',
   };
 
-  /// 记一次作答，返回新得经验。
-  int record(ChineseMastery m, int unit, String step, bool correct) {
-    final key = keyFor(unit, step);
+  /// 记一次作答到知识点 [kp]，返回判定结果（新星级供发布掌握事件）。
+  MasteryUpdate record(ChineseMastery m, String kp, String step, bool correct) {
     final u = m.recordAnswer(
-      states[key] ?? const KnowledgeState(),
+      states[kp] ?? const KnowledgeState(),
       AnswerRecord(
         correct: correct,
         application: applicationSteps.contains(step),
       ),
     );
-    states[key] = u.state;
+    states[kp] = u.state;
     totalXp += u.xpGained;
-    return u.xpGained;
+    return u;
   }
 
-  int starsOf(int unit, String step) => states[keyFor(unit, step)]?.stars ?? 0;
+  /// 步骤星级 = 该步骤全部知识点中最低的星级（未作答的知识点按 0 星）。
+  int starsOf(ChineseKnowledgeMap map, int unit, String step) {
+    var min = 99;
+    for (final kp in map.kpsOf(unit, step)) {
+      final s = states[kp]?.stars ?? 0;
+      if (s < min) min = s;
+    }
+    return min == 99 ? 0 : min;
+  }
 
   String toJson() => jsonEncode({
-    'version': 1,
+    'version': 2,
     'xp': totalXp,
     'states': {
       for (final e in states.entries)
@@ -61,7 +66,7 @@ class ChineseGrowth {
   static ChineseGrowth? tryParse(String raw) {
     try {
       final m = jsonDecode(raw) as Map<String, dynamic>;
-      if (m['version'] != 1) return null;
+      if (m['version'] != 1 && m['version'] != 2) return null;
       final states = <String, KnowledgeState>{};
       for (final e in (m['states'] as Map<String, dynamic>).entries) {
         final v = e.value as Map<String, dynamic>;
