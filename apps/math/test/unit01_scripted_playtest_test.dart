@@ -183,7 +183,11 @@ class Player {
     for (var guard = 0; guard < 200; guard++) {
       await overlays();
       if (has('summary')) break;
-      if (has('island1-intro-skip')) {
+      if (has('unit-whole')) {
+        // MA-43-c：单元页先列课，整单元连续练习保留原玩法。
+        await tester.tap(find.byKey(const Key('unit-whole')));
+        await wait(const Duration(milliseconds: 500));
+      } else if (has('island1-intro-skip')) {
         await animation('island1-intro-skip');
       } else if (has('concept-skip')) {
         await animation('concept-skip');
@@ -194,6 +198,8 @@ class Player {
       }
     }
     r.summary = tester.widget<Text>(find.byKey(const Key('summary'))).data!;
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     await tester.pageBack();
     await tester.pumpAndSettle();
     r.level = tester.widget<Text>(find.byKey(const Key('math-level'))).data!;
@@ -298,6 +304,8 @@ void main() {
       ),
     );
     await tester.tap(find.byKey(const Key('math-unit01')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('unit-whole')));
     for (
       var i = 0;
       i < 10 && find.byType(RestReminderBanner).evaluate().isEmpty;

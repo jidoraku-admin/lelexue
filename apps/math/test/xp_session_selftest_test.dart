@@ -24,6 +24,8 @@ Future<void> _pumpEntry(WidgetTester tester) async {
   );
   await tester.tap(find.byKey(const Key('math-unit01')));
   await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const Key('unit-whole')));
+  await tester.pumpAndSettle();
 }
 
 /// 按题面找到正确选项并答对当前题。
@@ -70,6 +72,8 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(levelUps, 2);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('等级 3｜经验 60'), findsOneWidget);

@@ -23,7 +23,15 @@ class Unit01Loader extends StatefulWidget {
     this.loadSource,
     this.loadAsset,
     this.onMasteryDrafts,
+    this.knowledgePoints,
+    this.applyOnly = false,
   });
+
+  /// 按课筛选（MA-43-c）：只保留这些完整知识点编码的题；为空表示整单元。
+  final Set<String>? knowledgePoints;
+
+  /// 只做应用题（2★）步骤：题目取单元应用题文件，直接进入应用挑战。
+  final bool applyOnly;
 
   /// 教材单元号，默认第 1 单元。
   final int unitNo;
@@ -64,9 +72,27 @@ class _Unit01LoaderState extends State<Unit01Loader> {
       throw StateError('第 ${widget.unitNo} 单元尚无题目数据');
     }
     final read = widget.loadAsset ?? loadMathAsset;
+    final kps = widget.knowledgePoints;
+    List<Unit01Item> pick(List<Unit01Item> all) => kps == null
+        ? all
+        : [
+            for (final i in all)
+              if (kps.contains(i.id)) i,
+          ];
+    if (widget.applyOnly) {
+      final applyFile = spec.applyDataFile;
+      if (applyFile == null) return const [];
+      return pick(
+        parseUnit01Items(
+          await read(applyFile),
+          allowedGames: spec.allowedGames,
+        ),
+      );
+    }
     final source = await (widget.loadSource ?? () => read(file))();
-    _loadApply(spec);
-    return parseUnit01Items(source, allowedGames: spec.allowedGames);
+    // 按课进入时 1★ 步骤不带应用挑战入口，应用题是课页上单独的步骤。
+    if (kps == null) _loadApply(spec);
+    return pick(parseUnit01Items(source, allowedGames: spec.allowedGames));
   }
 
   Future<void> _loadApply(UnitSpec spec) async {
@@ -78,8 +104,10 @@ class _Unit01LoaderState extends State<Unit01Loader> {
     }
     try {
       final read = widget.loadAsset ?? loadMathAsset;
-      final apply = parseUnit01Items(await read(applyFile),
-          allowedGames: spec.allowedGames);
+      final apply = parseUnit01Items(
+        await read(applyFile),
+        allowedGames: spec.allowedGames,
+      );
       if (mounted) setState(() => _apply = apply);
     } catch (_) {
       // 读取失败不影响 1★ 题。
@@ -97,10 +125,16 @@ class _Unit01LoaderState extends State<Unit01Loader> {
         if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
         }
+        if (snapshot.data!.isEmpty) {
+          return const Center(
+            child: Text('这一课的题目正在补充中，先去别的课看看吧。', key: Key('lesson-empty')),
+          );
+        }
         return RestReminderBanner(
           child: Unit01Page(
-            items: snapshot.data!,
-            applyItems: _apply,
+            items: widget.applyOnly ? const [] : snapshot.data!,
+            applyItems: widget.applyOnly ? snapshot.data! : _apply,
+            startInApply: widget.applyOnly,
             spec: unitSpecFor(widget.unitNo),
             onMasteryDrafts: widget.onMasteryDrafts,
           ),

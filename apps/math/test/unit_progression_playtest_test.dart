@@ -91,6 +91,8 @@ void main() {
 
     // 第 1 单元 1★ 题
     await tester.tap(find.byKey(const Key('math-unit01')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('unit-whole')));
     await run.playUntil('summary');
     expect(run.answered, 30);
 
@@ -99,6 +101,8 @@ void main() {
     await tester.tap(find.byKey(const Key('math-apply-start')));
     await run.playUntil('apply-summary');
     expect(run.answered, 30 + 36);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     await tester.pageBack();
     await tester.pumpAndSettle();
     final afterUnit1 = run.level();
@@ -111,12 +115,16 @@ void main() {
     await tester.scrollUntilVisible(find.byKey(const Key('math-island-2')), 100);
     await tester.tap(find.byKey(const Key('math-island-2')));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('unit-whole')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('island-hint')), findsNothing);
     final before = run.answered;
     await run.playUntil('summary');
     final unit2 = run.answered - before;
     debugPrint('[playtest] 第 2 单元作答 $unit2 题');
     expect(unit2, greaterThan(0));
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.byKey(const Key('math-level')), -100);

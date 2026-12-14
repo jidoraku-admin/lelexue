@@ -48,6 +48,8 @@ void main() {
     await tester.pumpWidget(_host(onExit: () {}));
     await tester.tap(find.byKey(const Key('math-unit01')));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('unit-whole')));
+    await tester.pumpAndSettle();
 
     final prompts = <String>[];
     for (var i = 0; i < 30; i++) {
@@ -92,6 +94,8 @@ void main() {
       ),
     ));
     await tester.tap(find.byKey(const Key('math-unit01')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('unit-whole')));
     await tester.pumpAndSettle();
 
     expect(unit01PackageAssetPath, startsWith('packages/lelexue_math/'));

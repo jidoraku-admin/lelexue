@@ -21,7 +21,9 @@ import 'unlock/island_entry_page.dart';
 import 'unlock/island_unlock.dart';
 import 'unlock/tool_unlock.dart';
 import 'tools/tool_pages.dart';
+import 'lesson/lesson_pages.dart';
 import 'unit01/unit01_loader.dart';
+import 'units/lesson_manifest.dart';
 import 'units/unit_manifest.dart';
 import 'xp/xp_effects.dart';
 import 'xp/xp_ledger.dart';
@@ -129,20 +131,17 @@ class _MathEntryState extends State<MathEntry> {
 
   void _openUnit(UnitSpec spec) {
     final nav = Navigator.of(context);
+    // MA-43-c：单元 → 课 → 该课的掌握步骤；题目按课筛选。
     void openUnit() => nav.push(
       MaterialPageRoute(
-        builder: (_) => Scaffold(
-          appBar: AppBar(
-            title: Text('${mathUnitLabel(spec.unitNo)} ${spec.title}'),
-            actions: [if (spec.tool != null) _toolButton(spec)],
-          ),
-          body: Unit01Loader(
-            unitNo: spec.unitNo,
-            // 第 1 单元可由 hub 注入读取方式；其他单元按清单的数据文件读取。
-            loadSource: spec.unitNo == 1 ? widget.loadUnit01Source : null,
-            loadAsset: widget.loadAsset ?? loadMathAsset,
-            onMasteryDrafts: _onMasteryDrafts,
-          ),
+        builder: (_) => UnitLessonsPage(
+          unitNo: spec.unitNo,
+          awarded: () => _ledger.awardedKeys,
+          changes: _progressChanged,
+          unlockAll: mathUnlockAll,
+          actions: [if (spec.tool != null) _toolButton(spec)],
+          onOpenLesson: (l) => _openLesson(spec, l),
+          onOpenWholeUnit: () => _openWholeUnit(spec),
         ),
       ),
     );
@@ -162,6 +161,71 @@ class _MathEntryState extends State<MathEntry> {
         ),
       ),
     );
+  }
+
+  // 进度变化通知：课页星级随经验发放刷新。
+  final ValueNotifier<int> _progressChanged = ValueNotifier(0);
+
+  Future<String> _readAsset(String f) => (widget.loadAsset ?? loadMathAsset)(f);
+
+  void _openWholeUnit(UnitSpec spec) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => Scaffold(
+          appBar: AppBar(
+            title: Text('${mathUnitLabel(spec.unitNo)} ${spec.title}'),
+          ),
+          body: Unit01Loader(
+            unitNo: spec.unitNo,
+            // 第 1 单元可由 hub 注入读取方式；其他单元按清单的数据文件读取。
+            loadSource: spec.unitNo == 1 ? widget.loadUnit01Source : null,
+            loadAsset: widget.loadAsset ?? loadMathAsset,
+            onMasteryDrafts: _onMasteryDrafts,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openLesson(UnitSpec spec, LessonSpec l) {
+    final nav = Navigator.of(context);
+    void play(bool apply) => nav.push(
+      MaterialPageRoute(
+        builder: (_) => LessonPlayPage(
+          lesson: l,
+          apply: apply,
+          loadAsset: _readAsset,
+          loadUnit01Source: widget.loadUnit01Source,
+          onMasteryDrafts: _onMasteryDrafts,
+        ),
+      ),
+    );
+    nav.push(
+      MaterialPageRoute(
+        builder: (_) => LessonPage(
+          lesson: l,
+          awarded: () => _ledger.awardedKeys,
+          changes: _progressChanged,
+          loadAsset: _readAsset,
+          loadUnit01Source: widget.loadUnit01Source,
+          onOpenObserve: () => play(false),
+          onOpenApply: () => play(true),
+          onOpenBuild: (b) => switch (b) {
+            BuildStep.build => _openBuildPractice(),
+            BuildStep.occlusion => _openOcclusionPractice(),
+            BuildStep.length => _openLengthPractice(),
+            BuildStep.angle => _openAnglePractice(),
+            BuildStep.fraction => _openFractionPractice(),
+          },
+        ),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _progressChanged.dispose();
+    super.dispose();
   }
 
   // MA-40-a：关卡内的工具入口；未开放时提示升级条件，不进入。
@@ -351,6 +415,7 @@ class _MathEntryState extends State<MathEntry> {
     final levelBefore = _ledger.level;
     var gained = 0;
     setState(() => gained = _ledger.award(drafts));
+    _progressChanged.value++;
     if (gained > 0) _repo?.save(_ledger);
     if (gained > 0) _showXpGain(gained);
     // 等级只增不减，新开放的岛只提示一次。

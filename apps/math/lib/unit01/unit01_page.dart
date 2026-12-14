@@ -22,7 +22,11 @@ class Unit01Page extends StatefulWidget {
     this.service,
     this.showConcepts = true,
     this.spec,
+    this.startInApply = false,
   });
+
+  /// 按课进入「应用题」步骤（MA-43-c）：直接从应用挑战（2★）开始。
+  final bool startInApply;
 
   /// 单元清单项（向导开场白与答对文案）；为空时用第 1 单元默认。
   final UnitSpec? spec;
@@ -74,6 +78,7 @@ class _Unit01PageState extends State<Unit01Page> {
   @override
   void initState() {
     super.initState();
+    if (widget.startInApply && widget.applyItems.isNotEmpty) _applyPhase = true;
     _maybeConcept();
   }
 
@@ -186,9 +191,11 @@ class _Unit01PageState extends State<Unit01Page> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(spec.unitNo == 1
-                ? '这一单元你学会了从不同位置观察，下一站再见！'
-                : '「${spec.title}」这一轮完成啦，下一站再见！'),
+            Text(
+              spec.unitNo == 1
+                  ? '这一单元你学会了从不同位置观察，下一站再见！'
+                  : '「${spec.title}」这一轮完成啦，下一站再见！',
+            ),
             const SizedBox(height: 8),
             Text(
               '本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
