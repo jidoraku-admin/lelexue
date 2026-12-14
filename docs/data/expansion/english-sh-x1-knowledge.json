@@ -1,0 +1,1964 @@
+{
+  "key": "english-sh-x1",
+  "subject": "english",
+  "volume": "选择性必修第一册",
+  "stage": "高中",
+  "source": {
+    "file": "高中_英语_人教版_全学段_普通高中教科书·英语选择性必修_第一册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "普通高中现行版",
+    "pdf_pages": 130,
+    "page_offset": 7
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1 People of Achievement",
+      "theme": "杰出人物",
+      "book_pages": "1-12",
+      "sections": [
+        {
+          "name": "Reading and Thinking",
+          "page": 2,
+          "content": "Tu Youyou Awarded Nobel Prize（Find descriptive words）"
+        },
+        {
+          "name": "Learning About Language",
+          "page": 4,
+          "content": "Build up your vocabulary（P4）；Useful structures（P5）：Non-restrictive relative clauses"
+        },
+        {
+          "name": "Using Language（听说）",
+          "page": 6,
+          "content": "The woman I admire（Listen for reasons；Giving time to think）"
+        },
+        {
+          "name": "Using Language（读写）",
+          "page": 8,
+          "content": "The Man Who Changed Our Understanding of the Universe（写作：A description of someone you admire）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 10,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 11,
+          "content": "Prepare a book report"
+        },
+        {
+          "name": "*Video Time",
+          "page": 12,
+          "content": "Mei Lanfang: Great Artist, Cultural Ambassador"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-x1.v1.u1.k1",
+          "point": "找出描写人物品质的词语",
+          "pages": "2-3"
+        },
+        {
+          "code": "english.sh-x1.v1.u1.k2",
+          "point": "按时间梳理青蒿素发现过程",
+          "pages": "2-3"
+        },
+        {
+          "code": "english.sh-x1.v1.u1.k3",
+          "point": "用非限制性定语从句补充说明人或事",
+          "pages": "5"
+        },
+        {
+          "code": "english.sh-x1.v1.u1.k4",
+          "point": "听懂敬佩某人的理由并争取思考时间",
+          "pages": "6-7"
+        },
+        {
+          "code": "english.sh-x1.v1.u1.k5",
+          "point": "写人物介绍：成就、品质与影响",
+          "pages": "8-9"
+        },
+        {
+          "code": "english.sh-x1.v1.u1.k6",
+          "point": "准备并展示一份读书报告",
+          "pages": "11"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "physiology",
+          "zh": "n. 生理学；生理机能"
+        },
+        {
+          "word": "artemisinin",
+          "zh": "n. [药]青蒿素"
+        },
+        {
+          "word": "crucial",
+          "zh": "adj. 至关重要的；关键性的"
+        },
+        {
+          "word": "malaria",
+          "zh": "n. 疟疾"
+        },
+        {
+          "word": "vital",
+          "zh": "adj. 必不可少的；极其重要的； 充满生机的"
+        },
+        {
+          "word": "committed",
+          "zh": "adj. 尽心尽力的；坚定的； 坚信的"
+        },
+        {
+          "word": "commit",
+          "zh": "vt. 承诺；保证 vi. 忠于；全心全意投入（工作、活动等）"
+        },
+        {
+          "word": "commit oneself to (sth",
+          "zh": "do sth) 承诺；保证（做某事、遵守协议或安排等）"
+        },
+        {
+          "word": "academy",
+          "zh": "n. （艺术、文学、科学等的） 研究院；学会；专科院校"
+        },
+        {
+          "word": "academic",
+          "zh": "adj. 学业的；学术的"
+        },
+        {
+          "word": "objective",
+          "zh": "n. 目标；目的 adj. 客观的"
+        },
+        {
+          "word": "botanical",
+          "zh": "adj. 植物学的"
+        },
+        {
+          "word": "evaluate",
+          "zh": "vt. 评价；评估"
+        },
+        {
+          "word": "property",
+          "zh": "n. 性质；特征；财产"
+        },
+        {
+          "word": "distinct",
+          "zh": "adj. 清晰的；清楚的；有区别的"
+        },
+        {
+          "word": "extract",
+          "zh": "n. 提取物；摘录 vt. 提取；提炼；摘录；（用力）拔出"
+        },
+        {
+          "word": "wormwood",
+          "zh": "n. 蒿；洋艾"
+        },
+        {
+          "word": "boil",
+          "zh": "vt. & vi. （使）沸腾；煮开；烧开 n. 沸腾；沸点"
+        },
+        {
+          "word": "liquid",
+          "zh": "n. 液体 adj. 液体的；液态的"
+        },
+        {
+          "word": "obtain",
+          "zh": "vt. （尤指经努力）获得；赢得 vi. （规章、习俗等）存在；流行"
+        },
+        {
+          "word": "acknowledge",
+          "zh": "vt. 承认（属实、权威等）； （公开）感谢"
+        },
+        {
+          "word": "defeat",
+          "zh": "n. 失败；挫败 vt. 击败；战胜"
+        },
+        {
+          "word": "analyse (NAmE -ze)",
+          "zh": "vt. 分析"
+        },
+        {
+          "word": "apparently",
+          "zh": "adv. 显而易见；看来； 显然"
+        },
+        {
+          "word": "substance",
+          "zh": "n. 物质；物品；事实根据"
+        },
+        {
+          "word": "insist",
+          "zh": "vi. & vt. 坚持；坚决要求"
+        },
+        {
+          "word": "insist on",
+          "zh": "坚决要求"
+        },
+        {
+          "word": "scientific",
+          "zh": "adj. 科学（上）的； 关于科学的"
+        },
+        {
+          "word": "mostly",
+          "zh": "adv. 主要地；一般地"
+        },
+        {
+          "word": "wear and tear",
+          "zh": "（正常使用造成的）磨损；损耗"
+        },
+        {
+          "word": "conclusion",
+          "zh": "n. 结论；推论"
+        },
+        {
+          "word": "penicillin",
+          "zh": "n. 青霉素；盘尼西林"
+        },
+        {
+          "word": "flee",
+          "zh": "vi. & vt. （fled, fled） 迅速离开；逃跑"
+        },
+        {
+          "word": "circumstance",
+          "zh": "n. ［usually pl.］条件； 环境；状况"
+        },
+        {
+          "word": "novelist",
+          "zh": "n. 小说家"
+        },
+        {
+          "word": "novel",
+          "zh": "n. （长篇）小说"
+        },
+        {
+          "word": "flow",
+          "zh": "n. 流；流动；流畅；供应 vi. 流；流动"
+        },
+        {
+          "word": "chart",
+          "zh": "n. 图表 vt. 记录；制订计划"
+        },
+        {
+          "word": "flow chart",
+          "zh": "流程图"
+        },
+        {
+          "word": "found",
+          "zh": "vt. 创建；建立；把……建立在"
+        },
+        {
+          "word": "infer",
+          "zh": "vt. 推断；推定"
+        },
+        {
+          "word": "politician",
+          "zh": "n. 从政者；政治家；政客"
+        },
+        {
+          "word": "numerous",
+          "zh": "adj. 众多的；许多的"
+        },
+        {
+          "word": "theory",
+          "zh": "n. 理论；学说"
+        },
+        {
+          "word": "relativity",
+          "zh": "n. 相对论；相对性"
+        },
+        {
+          "word": "formula",
+          "zh": "n. 公式；方程式；配方"
+        },
+        {
+          "word": "genius",
+          "zh": "n. （pl. geniuses） 天才；天资； 天赋"
+        },
+        {
+          "word": "gentle",
+          "zh": "adj. 温柔的；文静的"
+        },
+        {
+          "word": "patent",
+          "zh": "n. 专利；专利证书；获得专利 adj. 有专利的；受专利保护的"
+        },
+        {
+          "word": "passion",
+          "zh": "n. 酷爱；激情"
+        },
+        {
+          "word": "doctorate",
+          "zh": "n. 博士学位"
+        },
+        {
+          "word": "extraordinary",
+          "zh": "adj. 不一般的；非凡的；意想不到的"
+        },
+        {
+          "word": "gradually",
+          "zh": "adv. 逐渐地；逐步地"
+        },
+        {
+          "word": "photoelectric",
+          "zh": "adj. 光电的"
+        },
+        {
+          "word": "come to power",
+          "zh": "（开始）掌权；上台"
+        },
+        {
+          "word": "institution",
+          "zh": "n. 社会公共机构；制度； 习俗"
+        },
+        {
+          "word": "institute",
+          "zh": "n. （教育、专业等）机构； 机构建筑"
+        },
+        {
+          "word": "consequence",
+          "zh": "n. 结果；后果"
+        },
+        {
+          "word": "take up a position",
+          "zh": "担任；任职"
+        },
+        {
+          "word": "moustache (especially US mustache)",
+          "zh": "n. 上唇的胡子；髭"
+        },
+        {
+          "word": "peculiarity",
+          "zh": "n. 个性；特点； 怪异的性质"
+        },
+        {
+          "word": "encounter",
+          "zh": "vt. 偶然碰到；遇到 n. 邂逅；遭遇"
+        },
+        {
+          "word": "professor",
+          "zh": "n. 教授"
+        },
+        {
+          "word": "mourn",
+          "zh": "vt. & vi. 哀悼；忧伤"
+        },
+        {
+          "word": "brilliant",
+          "zh": "adj. 聪颖的；绝妙的"
+        },
+        {
+          "word": "remarkable",
+          "zh": "adj. 非凡的；显著的"
+        },
+        {
+          "word": "device",
+          "zh": "n. 方法；技巧；装置；仪器"
+        },
+        {
+          "word": "sum",
+          "zh": "vt. 总结；概括 n. 金额；款项；总数；总和"
+        },
+        {
+          "word": "sum up",
+          "zh": "总结；概括"
+        },
+        {
+          "word": "draft",
+          "zh": "n. 草稿；草案 vt. 起草；草拟"
+        },
+        {
+          "word": "Nobel Prize",
+          "zh": "诺贝尔奖"
+        },
+        {
+          "word": "Alexander Fleming",
+          "zh": "亚历山大·弗莱明"
+        },
+        {
+          "word": "Albert Einstein",
+          "zh": "阿尔伯特·爱因斯坦"
+        },
+        {
+          "word": "Hitler",
+          "zh": "希特勒"
+        },
+        {
+          "word": "Florence Nightingale",
+          "zh": "弗洛伦斯·南丁格尔"
+        },
+        {
+          "word": "SARS",
+          "zh": "abbr. 严重急性呼吸综合征"
+        },
+        {
+          "word": "Switzerland",
+          "zh": "瑞士（国家名）"
+        },
+        {
+          "word": "Swiss",
+          "zh": "adj. 瑞士的 n. （pl. Swiss）瑞士人"
+        },
+        {
+          "word": "Isaac Newton",
+          "zh": "艾萨克·牛顿"
+        },
+        {
+          "word": "Jewish",
+          "zh": "adj. 犹太人的；犹太教的"
+        },
+        {
+          "word": "Princeton",
+          "zh": "普林斯顿（美国城市）"
+        }
+      ],
+      "patterns": [
+        "Well, let me think ... / Let me see ...",
+        "The reason why I admire ... is that ...",
+        "..., who/which ..., ...（非限制性定语从句）",
+        "What impressed me most was ...",
+        "... is a person of great ..."
+      ],
+      "topics": [
+        "屠呦呦与青蒿素",
+        "霍金",
+        "令人敬佩的人",
+        "读书报告"
+      ],
+      "grammar": [
+        "非限制性定语从句（which, who, whose, where, when）",
+        "与限制性定语从句的区别"
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2 Looking into the Future",
+      "theme": "展望未来",
+      "book_pages": "13-24",
+      "sections": [
+        {
+          "name": "Reading and Thinking",
+          "page": 14,
+          "content": "Smart Homes to Make Life Easier（Identify purpose and audience）"
+        },
+        {
+          "name": "Learning About Language",
+          "page": 16,
+          "content": "Build up your vocabulary（P16）；Useful structures（P17）：The future progressive tense"
+        },
+        {
+          "name": "Using Language（听说）",
+          "page": 18,
+          "content": "Predictions（Listen for predictions；Making predictions）"
+        },
+        {
+          "name": "Using Language（读写）",
+          "page": 20,
+          "content": "Should We Fight New Technology?（写作：An opinion essay about changes caused by technology）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 22,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 23,
+          "content": "Write a letter to yourself from the future"
+        },
+        {
+          "name": "*Video Time",
+          "page": 24,
+          "content": "Flight of the RoboBee"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-x1.v1.u2.k1",
+          "point": "判断文章写作目的与目标读者",
+          "pages": "14-15"
+        },
+        {
+          "code": "english.sh-x1.v1.u2.k2",
+          "point": "用将来进行时描述未来某时正在做的事",
+          "pages": "17"
+        },
+        {
+          "code": "english.sh-x1.v1.u2.k3",
+          "point": "听懂并做出对未来的预测",
+          "pages": "18-19"
+        },
+        {
+          "code": "english.sh-x1.v1.u2.k4",
+          "point": "写观点作文：科技带来的变化与态度",
+          "pages": "20-21"
+        },
+        {
+          "code": "english.sh-x1.v1.u2.k5",
+          "point": "给未来的自己写一封信",
+          "pages": "23"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "phrase",
+          "zh": "n. 短语；词组"
+        },
+        {
+          "word": "persuade",
+          "zh": "vt. 劝说；说服"
+        },
+        {
+          "word": "switch",
+          "zh": "vt. 转换；交换 vi. & vt. （使）改变；转变 n. 开关；转换器；改变"
+        },
+        {
+          "word": "switch off/on",
+          "zh": "关 / 开（电灯、机器等）"
+        },
+        {
+          "word": "distant",
+          "zh": "adj. 遥远的；远处的；疏远的； 心不在焉的"
+        },
+        {
+          "word": "secure",
+          "zh": "adj. 安全的；安心的；可靠的；牢固的 vt. 获得；拴牢；保护"
+        },
+        {
+          "word": "knob",
+          "zh": "n. 旋钮；球形把手"
+        },
+        {
+          "word": "appliance",
+          "zh": "n. 电器；器具"
+        },
+        {
+          "word": "remote",
+          "zh": "adj. 远程的；偏远的"
+        },
+        {
+          "word": "remote control",
+          "zh": "遥控器；遥控"
+        },
+        {
+          "word": "air conditioner",
+          "zh": "空调机； 空调设备"
+        },
+        {
+          "word": "automatic",
+          "zh": "adj. 自动的"
+        },
+        {
+          "word": "integrated",
+          "zh": "adj. 各部分密切协调的； 综合的"
+        },
+        {
+          "word": "integrate",
+          "zh": "vi. & vt. （使）合并； 成为一体"
+        },
+        {
+          "word": "sensor",
+          "zh": "n. 传感器；敏感元件"
+        },
+        {
+          "word": "efficient",
+          "zh": "adj. 效率高的；有功效的"
+        },
+        {
+          "word": "mode",
+          "zh": "n. 模式；方式；风格"
+        },
+        {
+          "word": "routine",
+          "zh": "n. 常规；正常顺序 adj. 常规的；日常的"
+        },
+        {
+          "word": "daily routine",
+          "zh": "日常生活"
+        },
+        {
+          "word": "preference",
+          "zh": "n. 爱好；偏爱"
+        },
+        {
+          "word": "instant",
+          "zh": "n. 瞬间；片刻 adj. 立即的；速食的；速溶的"
+        },
+        {
+          "word": "command",
+          "zh": "n. 指令；命令；控制 vt. 命令；控制"
+        },
+        {
+          "word": "obey",
+          "zh": "vi. & vt. 服从；遵守"
+        },
+        {
+          "word": "warning",
+          "zh": "n. 警告；警示；先兆"
+        },
+        {
+          "word": "constant",
+          "zh": "adj. 不断的；重复的；不变的 n. 常数；常量"
+        },
+        {
+          "word": "early on",
+          "zh": "在初期；早先"
+        },
+        {
+          "word": "abnormal",
+          "zh": "adj. 不正常的；反常的"
+        },
+        {
+          "word": "critical",
+          "zh": "adj. 严重的；关键的；批判性的"
+        },
+        {
+          "word": "cancer",
+          "zh": "n. 癌；癌症；毒瘤"
+        },
+        {
+          "word": "potentially",
+          "zh": "adv. 潜在地；可能地"
+        },
+        {
+          "word": "potential",
+          "zh": "adj. 可能的；潜在的 n. 潜力；可能性"
+        },
+        {
+          "word": "leak",
+          "zh": "vi. & vt. 漏；渗漏；透露 n. 漏洞；裂缝；透露"
+        },
+        {
+          "word": "electrical",
+          "zh": "adj. 电的；用电的"
+        },
+        {
+          "word": "wiring",
+          "zh": "n. 电线线路；线路系统"
+        },
+        {
+          "word": "wire",
+          "zh": "n. 电线；金属丝（或线） vt. 接通电源；将……连接到"
+        },
+        {
+          "word": "detect",
+          "zh": "vt. 发现；查明"
+        },
+        {
+          "word": "relevant",
+          "zh": "adj. 有关的；有意义的"
+        },
+        {
+          "word": "catch fire",
+          "zh": "着火"
+        },
+        {
+          "word": "fantasy",
+          "zh": "n. 幻想；想象"
+        },
+        {
+          "word": "innovation",
+          "zh": "n. 创新；创造"
+        },
+        {
+          "word": "available",
+          "zh": "adj. 可获得的；可购得的； （人）有空的"
+        },
+        {
+          "word": "in this sense (in … sense)",
+          "zh": "从这种（某种）意义上来讲"
+        },
+        {
+          "word": "nevertheless",
+          "zh": "adv. 尽管如此；不过；然而"
+        },
+        {
+          "word": "structure",
+          "zh": "n. 结构；体系 vt. 系统安排；精心组织"
+        },
+        {
+          "word": "security",
+          "zh": "n. 保护措施；安全工作"
+        },
+        {
+          "word": "crime",
+          "zh": "n. 犯罪活动；不法行为"
+        },
+        {
+          "word": "combine",
+          "zh": "vt. & vi. （使）结合；混合"
+        },
+        {
+          "word": "nanobot",
+          "zh": "n. 纳米机器人"
+        },
+        {
+          "word": "artificial",
+          "zh": "adj. 人工的；人造的；假的"
+        },
+        {
+          "word": "artificial intelligence (AI)",
+          "zh": "人工智能"
+        },
+        {
+          "word": "clone",
+          "zh": "vt. 克隆；以无性繁殖技术复制 n. 克隆动物（或植物）"
+        },
+        {
+          "word": "predict",
+          "zh": "vt. 预测；预言；预料"
+        },
+        {
+          "word": "prediction",
+          "zh": "n. 预测；预言"
+        },
+        {
+          "word": "forecast",
+          "zh": "vt. & n. 预测；预报"
+        },
+        {
+          "word": "occupation",
+          "zh": "n. 职业；占领"
+        },
+        {
+          "word": "oppose",
+          "zh": "vt. 反对；抵制；阻挠"
+        },
+        {
+          "word": "hence",
+          "zh": "adv. 因此；由此"
+        },
+        {
+          "word": "cease",
+          "zh": "vi. & vt. （使）停止；终止"
+        },
+        {
+          "word": "deceased",
+          "zh": "adj. 已死的；亡故的"
+        },
+        {
+          "word": "absence",
+          "zh": "n. 不存在；缺乏；缺席"
+        },
+        {
+          "word": "rural",
+          "zh": "adj. 乡村的；农村的"
+        },
+        {
+          "word": "advocate",
+          "zh": "vt. 提倡；支持；拥护 n. 提倡者；支持者；拥护者"
+        },
+        {
+          "word": "emphasis",
+          "zh": "n. 强调；重视；重要性"
+        },
+        {
+          "word": "luxury",
+          "zh": "n. 奢华"
+        },
+        {
+          "word": "keep in touch (with …)",
+          "zh": "（与……）保持联系； 了解（某课题或领域的情况）"
+        },
+        {
+          "word": "career",
+          "zh": "n. 职业；事业"
+        },
+        {
+          "word": "prospect",
+          "zh": "n. 可能性；前景"
+        },
+        {
+          "word": "resist",
+          "zh": "vi. & vt. 抵制；反抗；抵挡"
+        },
+        {
+          "word": "resistance",
+          "zh": "n. 抵制；反对；抗拒"
+        },
+        {
+          "word": "paragraph",
+          "zh": "n. 段；段落"
+        },
+        {
+          "word": "signpost",
+          "zh": "n. 路标"
+        },
+        {
+          "word": "essay",
+          "zh": "n. 文章"
+        },
+        {
+          "word": "accurate",
+          "zh": "adj. 精确的；准确的"
+        },
+        {
+          "word": "librarian",
+          "zh": "n. 图书管理员；图书馆馆长"
+        },
+        {
+          "word": "Melbourne",
+          "zh": "墨尔本（澳大利亚城市）"
+        },
+        {
+          "word": "Christian",
+          "zh": "n. 基督教徒 adj. 基督教的"
+        },
+        {
+          "word": "the Amish",
+          "zh": "n. 阿曼门诺派"
+        }
+      ],
+      "patterns": [
+        "I think/believe/predict that in the future ...",
+        "It is likely that ... / There's a good chance that ...",
+        "will be doing ...（将来进行时）",
+        "In my opinion, ... On the one hand ... On the other hand ...",
+        "By then, we will be ..."
+      ],
+      "topics": [
+        "智能家居",
+        "未来职业预测",
+        "新技术的利弊",
+        "人工智能"
+      ],
+      "grammar": [
+        "将来进行时 will be doing",
+        "表达预测的多种方式"
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3 Fascinating Parks",
+      "theme": "迷人的公园",
+      "book_pages": "25-36",
+      "sections": [
+        {
+          "name": "Reading and Thinking",
+          "page": 26,
+          "content": "Sarek National Park—Europe's Hidden Natural Treasure（Use subheadings）"
+        },
+        {
+          "name": "Learning About Language",
+          "page": 28,
+          "content": "Build up your vocabulary（P28）；Useful structures（P29）：The -ing form (3) as the subject"
+        },
+        {
+          "name": "Using Language（听说）",
+          "page": 30,
+          "content": "Having fun in Beijing Olympic Forest Park（Listen for directions；Asking for and giving directions）"
+        },
+        {
+          "name": "Using Language（读写）",
+          "page": 32,
+          "content": "Theme Parks—Fun and More Than Fun（写作：An introduction to a park）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 34,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 35,
+          "content": "Create your ideal theme park"
+        },
+        {
+          "name": "*Video Time",
+          "page": 36,
+          "content": "BioBlitz: Life in 24 Hours"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-x1.v1.u3.k1",
+          "point": "借助小标题把握文章结构",
+          "pages": "26-27"
+        },
+        {
+          "code": "english.sh-x1.v1.u3.k2",
+          "point": "用 -ing 形式作主语",
+          "pages": "29"
+        },
+        {
+          "code": "english.sh-x1.v1.u3.k3",
+          "point": "听懂并给出公园内的路线指引",
+          "pages": "30-31"
+        },
+        {
+          "code": "english.sh-x1.v1.u3.k4",
+          "point": "写公园介绍：位置、特色与吸引力",
+          "pages": "32-33"
+        },
+        {
+          "code": "english.sh-x1.v1.u3.k5",
+          "point": "分组设计理想主题公园",
+          "pages": "35"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "buffet",
+          "zh": "vt. 连续猛击；打来打去 n. 自助餐"
+        },
+        {
+          "word": "cloth",
+          "zh": "n. （一块）布；织物；布料"
+        },
+        {
+          "word": "edge",
+          "zh": "n. 边；边缘；边线；刀刃 vt. & vi. （使）徐徐移动；给……加边"
+        },
+        {
+          "word": "valley",
+          "zh": "n. 谷；山谷；溪谷"
+        },
+        {
+          "word": "vast",
+          "zh": "adj. 辽阔的；巨大的；庞大的"
+        },
+        {
+          "word": "melt",
+          "zh": "vi. & vt. （使）融化；熔化；软化"
+        },
+        {
+          "word": "glacier",
+          "zh": "n. 冰川"
+        },
+        {
+          "word": "reindeer",
+          "zh": "n. 驯鹿"
+        },
+        {
+          "word": "territory",
+          "zh": "n. 领土；版图；领域；地盘"
+        },
+        {
+          "word": "ban",
+          "zh": "vt. 明令禁止；取缔 n. 禁令"
+        },
+        {
+          "word": "boundary",
+          "zh": "n. 边界；界限；分界线"
+        },
+        {
+          "word": "cottage",
+          "zh": "n. 小屋；（尤指）村舍；小别墅"
+        },
+        {
+          "word": "visible",
+          "zh": "adj. 看得见的；可见的"
+        },
+        {
+          "word": "on the move",
+          "zh": "在行进中；在移动中"
+        },
+        {
+          "word": "accompany",
+          "zh": "vt. 陪同；陪伴；伴随； （尤指用钢琴）为……伴奏"
+        },
+        {
+          "word": "adopt",
+          "zh": "vt. 采用；采取；采纳 vt. & vi. 领养"
+        },
+        {
+          "word": "sour",
+          "zh": "adj. 酸的；有酸味的"
+        },
+        {
+          "word": "set out",
+          "zh": "出发；启程；（怀着目标）开始工作"
+        },
+        {
+          "word": "bless",
+          "zh": "vt. 祝福"
+        },
+        {
+          "word": "live off",
+          "zh": "依靠……生活；以吃……为生"
+        },
+        {
+          "word": "prohibition",
+          "zh": "n. 禁止；阻止；禁令"
+        },
+        {
+          "word": "prohibit",
+          "zh": "vt. （尤指以法令）禁止；阻止"
+        },
+        {
+          "word": "journalist",
+          "zh": "n. 新闻记者；新闻工作者"
+        },
+        {
+          "word": "sneeze",
+          "zh": "vi. 打喷嚏 n. 喷嚏；喷嚏声"
+        },
+        {
+          "word": "teapot",
+          "zh": "n. 茶壶"
+        },
+        {
+          "word": "label",
+          "zh": "vt. 用标签标明；贴标签 n. 标签；标记"
+        },
+        {
+          "word": "cream",
+          "zh": "n. 奶油；乳脂；护肤霜 adj. 奶油色的；淡黄色的"
+        },
+        {
+          "word": "leopard",
+          "zh": "n. 豹"
+        },
+        {
+          "word": "stretch",
+          "zh": "vi. 延伸；延续 vi. & vt. 伸展；舒展"
+        },
+        {
+          "word": "rewarding",
+          "zh": "adj. 值得做的；有益的"
+        },
+        {
+          "word": "bush",
+          "zh": "n. 灌木"
+        },
+        {
+          "word": "lung",
+          "zh": "n. 肺"
+        },
+        {
+          "word": "cycle",
+          "zh": "n. 自行车；摩托车；循环 vi. 骑自行车"
+        },
+        {
+          "word": "corridor",
+          "zh": "n. 狭长地带；走廊；过道；通道"
+        },
+        {
+          "word": "pedal",
+          "zh": "n. （自行车等的）脚蹬子；踏板 vt. & vi. 骑自行车；踩踏板"
+        },
+        {
+          "word": "fountain",
+          "zh": "n. 喷泉；人工喷泉；喷水池"
+        },
+        {
+          "word": "route",
+          "zh": "n. 路线；路途；途径"
+        },
+        {
+          "word": "ahead",
+          "zh": "adv. 向前；在前面；提前"
+        },
+        {
+          "word": "theme",
+          "zh": "adj. 有特定主题的 n. 主题；主题思想"
+        },
+        {
+          "word": "theme park",
+          "zh": "主题公园；主题乐园"
+        },
+        {
+          "word": "roller coaster",
+          "zh": "过山车"
+        },
+        {
+          "word": "incredible",
+          "zh": "adj. 极好的；极大的； 难以置信的"
+        },
+        {
+          "word": "appeal",
+          "zh": "vi. 有吸引力；呼吁；恳求；上诉 n. 吸引力；呼吁；上诉；请求"
+        },
+        {
+          "word": "appeal to",
+          "zh": "有吸引力；有感染力；呼吁；上诉；打动"
+        },
+        {
+          "word": "pirate",
+          "zh": "n. 海盗；盗版者 vt. 盗印；窃用"
+        },
+        {
+          "word": "adorable",
+          "zh": "adj. 可爱的；讨人喜爱的"
+        },
+        {
+          "word": "wander",
+          "zh": "n. 游荡；闲逛；流浪 vt. & vi. 闲逛；漫游 vi. 走失；离散；走神"
+        },
+        {
+          "word": "amusement",
+          "zh": "n. 娱乐（活动）；愉悦"
+        },
+        {
+          "word": "amuse",
+          "zh": "vt. （提供）消遣；（使）娱乐"
+        },
+        {
+          "word": "enormous",
+          "zh": "adj. 巨大的；极大的"
+        },
+        {
+          "word": "swing",
+          "zh": "vt. & vi. （swung, swung）（使）摆动； 摇摆；转弯；（使）突然转向"
+        },
+        {
+          "word": "iron",
+          "zh": "n. 铁；铁器；铸铁；熨斗 vt. & vi. （用熨斗）熨；烫平"
+        },
+        {
+          "word": "fashion",
+          "zh": "n. 时尚；时兴；流行款式"
+        },
+        {
+          "word": "rare",
+          "zh": "adj. 稀少的；珍贵的；（肉）半熟的"
+        },
+        {
+          "word": "steam",
+          "zh": "n. 蒸汽；水蒸气；蒸汽动力 vi. 蒸发；散发蒸汽；冒水汽"
+        },
+        {
+          "word": "superb",
+          "zh": "adj. 极佳的；卓越的"
+        },
+        {
+          "word": "aquarium",
+          "zh": "n. （pl. aquariums or aquaria ） 水族馆；水族玻璃槽；养鱼缸"
+        },
+        {
+          "word": "up to",
+          "zh": "达到（某数量、程度等）；直到；不多于； （体力或智力上）能胜任"
+        },
+        {
+          "word": "polar",
+          "zh": "adj. （近）极地的；南极（或北极）的； 磁极的"
+        },
+        {
+          "word": "upside down",
+          "zh": "颠倒；倒转；翻转"
+        },
+        {
+          "word": "splendid",
+          "zh": "adj. 壮丽的；雄伟的；极佳的； 非常好的"
+        },
+        {
+          "word": "display",
+          "zh": "n. 展览；陈列；展览品 vt. 显示；陈列"
+        },
+        {
+          "word": "appetite",
+          "zh": "n. 食欲；胃口；强烈欲望"
+        },
+        {
+          "word": "entertainment",
+          "zh": "n. 娱乐；招待； 娱乐活动；文娱节目"
+        },
+        {
+          "word": "column",
+          "zh": "n. （书、报纸印刷页上的）栏； 专栏；柱（形物）"
+        },
+        {
+          "word": "Sami",
+          "zh": "萨米人 （居住在斯堪的纳维亚北部的拉普人）"
+        },
+        {
+          "word": "Sarek National Park",
+          "zh": "萨勒克国家公园"
+        },
+        {
+          "word": "Sweden",
+          "zh": "瑞典（国家名）"
+        },
+        {
+          "word": "the Arctic Circle",
+          "zh": "北极圈"
+        },
+        {
+          "word": "Rapa River",
+          "zh": "拉帕河"
+        },
+        {
+          "word": "Siberian",
+          "zh": "adj. 西伯利亚（人）的 n. 西伯利亚人"
+        },
+        {
+          "word": "Dollywood",
+          "zh": "多莉山主题公园"
+        }
+      ],
+      "patterns": [
+        "Excuse me, how can I get to ...? — Go straight ... and turn left/right at ...",
+        "It's next to / opposite / across from ...",
+        "Doing ... is ...（-ing 作主语）",
+        "... is famous/known for ...",
+        "Whether you ... or ..., you'll find ..."
+      ],
+      "topics": [
+        "国家公园",
+        "城市公园",
+        "主题公园",
+        "生物多样性"
+      ],
+      "grammar": [
+        "-ing 形式（三）作主语"
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4 Body Language",
+      "theme": "肢体语言",
+      "book_pages": "37-48",
+      "sections": [
+        {
+          "name": "Reading and Thinking",
+          "page": 38,
+          "content": "Listening to How Bodies Talk（Make inferences）"
+        },
+        {
+          "name": "Learning About Language",
+          "page": 40,
+          "content": "Build up your vocabulary（P40）；Useful structures（P41）：The -ing form (4) as the object and the predicative"
+        },
+        {
+          "name": "Using Language（听说）",
+          "page": 42,
+          "content": "Non-verbal communication（Infer meaning；Asking for and giving clarification；Pronunciation: sense group）"
+        },
+        {
+          "name": "Using Language（读写）",
+          "page": 44,
+          "content": "How Do I Know My Students?（写作：A description of body language）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 46,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 47,
+          "content": "Make a body language information sheet"
+        },
+        {
+          "name": "*Video Time",
+          "page": 48,
+          "content": "The Immigrant"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-x1.v1.u4.k1",
+          "point": "依据细节推断肢体语言的含义",
+          "pages": "38-39"
+        },
+        {
+          "code": "english.sh-x1.v1.u4.k2",
+          "point": "用 -ing 形式作宾语和表语",
+          "pages": "41"
+        },
+        {
+          "code": "english.sh-x1.v1.u4.k3",
+          "point": "请求与给出澄清，按意群朗读",
+          "pages": "42-43"
+        },
+        {
+          "code": "english.sh-x1.v1.u4.k4",
+          "point": "描写肢体语言及其在不同文化中的意义",
+          "pages": "44-45"
+        },
+        {
+          "code": "english.sh-x1.v1.u4.k5",
+          "point": "制作肢体语言信息单",
+          "pages": "47"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "interaction",
+          "zh": "n. 交流；相互影响"
+        },
+        {
+          "word": "vary",
+          "zh": "vi. （根据情况）变化；改变"
+        },
+        {
+          "word": "appropriate",
+          "zh": "adj. 合适的；恰当的"
+        },
+        {
+          "word": "by contrast",
+          "zh": "相比之下"
+        },
+        {
+          "word": "approve",
+          "zh": "vi. 赞成； 同意 vt. 批准；通过"
+        },
+        {
+          "word": "demonstrate",
+          "zh": "vt. 表现；表达；说明；证明"
+        },
+        {
+          "word": "gesture",
+          "zh": "n. 手势；姿势；姿态"
+        },
+        {
+          "word": "witness",
+          "zh": "vt. 当场看到；目击；见证 n. 目击者；证人"
+        },
+        {
+          "word": "employ",
+          "zh": "vt. 使用；应用；雇用"
+        },
+        {
+          "word": "identical",
+          "zh": "adj. 相同的"
+        },
+        {
+          "word": "interpret",
+          "zh": "vt. 把……理解（解释）为 vi. & vt. 口译"
+        },
+        {
+          "word": "differ",
+          "zh": "vi. 相异；不同于"
+        },
+        {
+          "word": "by comparison",
+          "zh": "（与……）相比较"
+        },
+        {
+          "word": "cheek",
+          "zh": "n. 面颊；脸颊"
+        },
+        {
+          "word": "favour",
+          "zh": "（NAmE -vor） vt. 较喜欢；选择；有利于 n. 帮助；恩惠；赞同"
+        },
+        {
+          "word": "bow",
+          "zh": "vi. 鞠躬；点头 vt. 低（头） n. 弓；蝴蝶结"
+        },
+        {
+          "word": "waist",
+          "zh": "n. 腰；腰部"
+        },
+        {
+          "word": "make inferences",
+          "zh": "推理；推断"
+        },
+        {
+          "word": "break down",
+          "zh": "消除；分解；打破"
+        },
+        {
+          "word": "barrier",
+          "zh": "n. 隔阂；障碍"
+        },
+        {
+          "word": "fake",
+          "zh": "adj. 假装的；假的；冒充的"
+        },
+        {
+          "word": "anger",
+          "zh": "n. 愤怒；怒气 vt. 使生气；激怒"
+        },
+        {
+          "word": "reliable",
+          "zh": "adj. 可靠的；可信赖的"
+        },
+        {
+          "word": "incident",
+          "zh": "n. 发生的事情；严重事件；冲突"
+        },
+        {
+          "word": "trial",
+          "zh": "n. & v. 审讯；审判；试验；试用"
+        },
+        {
+          "word": "slight",
+          "zh": "adj. 轻微的；略微的；细小的"
+        },
+        {
+          "word": "slightly",
+          "zh": "adv. 略微；稍微"
+        },
+        {
+          "word": "twin",
+          "zh": "adj. 双胞胎之一的；孪生之一的 n. 孪生之一；双胞胎之一"
+        },
+        {
+          "word": "nonverbal",
+          "zh": "adj. 不涉及言语的； 非言语的"
+        },
+        {
+          "word": "assessment",
+          "zh": "n. 评价；评定"
+        },
+        {
+          "word": "assess",
+          "zh": "vt. 评估；评价"
+        },
+        {
+          "word": "internal",
+          "zh": "adj. 内部的；里面的"
+        },
+        {
+          "word": "straighten up",
+          "zh": "直起来；整理；收拾整齐"
+        },
+        {
+          "word": "slump",
+          "zh": "vi. 垂头弯腰地走（或坐等）"
+        },
+        {
+          "word": "pose",
+          "zh": "n. 故作姿态；（为画像、拍照等摆的） 姿势 vi. 摆好姿势 vt. 造成（威胁、问题等）"
+        },
+        {
+          "word": "bend",
+          "zh": "vt. & vi. （bent, bent）（使）弯曲； 倾斜；偏向"
+        },
+        {
+          "word": "reveal",
+          "zh": "vt. 揭示；显示；露出"
+        },
+        {
+          "word": "clarify",
+          "zh": "vt. 使更清晰易懂；阐明；澄清"
+        },
+        {
+          "word": "in other words",
+          "zh": "换句话说；也就是说"
+        },
+        {
+          "word": "educator",
+          "zh": "n. 教师；教育工作者；教育家"
+        },
+        {
+          "word": "tick",
+          "zh": "vt. 给（试卷、问题等）打钩号 vi. （钟表）发出嘀嗒声 n. 钩号"
+        },
+        {
+          "word": "tendency",
+          "zh": "n. 趋势；倾向"
+        },
+        {
+          "word": "lower",
+          "zh": "vt. 把……放低；降低；减少 adj. 下面的；下方的；较小的"
+        },
+        {
+          "word": "imply",
+          "zh": "vt. 意味着；暗示"
+        },
+        {
+          "word": "barely",
+          "zh": "adv. 几乎不；勉强才能；刚刚"
+        },
+        {
+          "word": "chin",
+          "zh": "n. 下巴"
+        },
+        {
+          "word": "occupy",
+          "zh": "vt. 占据；占用"
+        },
+        {
+          "word": "stare",
+          "zh": "vi. 盯着看；凝视 n. 凝视"
+        },
+        {
+          "word": "ceiling",
+          "zh": "n. 天花板；上限"
+        },
+        {
+          "word": "distract",
+          "zh": "vt. 分散（注意力）；使分心"
+        },
+        {
+          "word": "perceive",
+          "zh": "vt. 察觉；看待；理解"
+        },
+        {
+          "word": "distinguish",
+          "zh": "vi. & vt. 区分；辨别"
+        },
+        {
+          "word": "anxiety",
+          "zh": "n. 焦虑；担心；害怕"
+        },
+        {
+          "word": "chest",
+          "zh": "n. 胸部；胸膛"
+        },
+        {
+          "word": "embarrassed",
+          "zh": "adj. 难堪的；尴尬的"
+        },
+        {
+          "word": "ashamed",
+          "zh": "adj. 羞愧；惭愧"
+        },
+        {
+          "word": "merely",
+          "zh": "adv. 只是；仅仅；只不过"
+        },
+        {
+          "word": "call on",
+          "zh": "（短暂地）访问；要求（某人讲话等）； 正式邀请"
+        },
+        {
+          "word": "bother",
+          "zh": "vi. & vt. 费心；麻烦；因……操心 n. 麻烦；不便"
+        },
+        {
+          "word": "weep",
+          "zh": "vi. & vt.（wept, wept）哭泣；流泪"
+        },
+        {
+          "word": "at work",
+          "zh": "有某种影响；在工作"
+        },
+        {
+          "word": "conflict",
+          "zh": "n. 矛盾；冲突 vi. 冲突；抵触"
+        },
+        {
+          "word": "inquire",
+          "zh": "(= enquire) vi. & vt. 询问；打听"
+        },
+        {
+          "word": "ultimately",
+          "zh": "adv. 最终；最后"
+        },
+        {
+          "word": "adjust",
+          "zh": "vt. 调整；调节 vi. & vt. 适应；（使）习惯"
+        },
+        {
+          "word": "intervene",
+          "zh": "vi. 干预；介入"
+        },
+        {
+          "word": "react",
+          "zh": "vi. （对……）起反应；回应； （对食物等）有不良反应"
+        },
+        {
+          "word": "component",
+          "zh": "n. 组成部分；零件"
+        },
+        {
+          "word": "tone",
+          "zh": "n. 语气；腔调；口吻"
+        },
+        {
+          "word": "Brazil",
+          "zh": "巴西（国家名）"
+        },
+        {
+          "word": "Bulgaria",
+          "zh": "保加利亚（国家名）"
+        },
+        {
+          "word": "Albania",
+          "zh": "阿尔巴尼亚（国家名）"
+        }
+      ],
+      "patterns": [
+        "What do you mean by ...? / Could you explain ...?",
+        "In other words, ... / What I mean is ...",
+        "enjoy/avoid/keep doing ...（-ing 作宾语）",
+        "His job is teaching ...（-ing 作表语）",
+        "When someone ..., it usually means ..."
+      ],
+      "topics": [
+        "肢体语言的含义",
+        "跨文化差异",
+        "非语言交际",
+        "课堂上的肢体语言"
+      ],
+      "grammar": [
+        "-ing 形式（四）作宾语和表语",
+        "意群停顿"
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit 5 Working the Land",
+      "theme": "农业与土地",
+      "book_pages": "49-60",
+      "sections": [
+        {
+          "name": "Reading and Thinking",
+          "page": 50,
+          "content": "A Pioneer for All People（Use word formation to guess the meaning）"
+        },
+        {
+          "name": "Learning About Language",
+          "page": 52,
+          "content": "Build up your vocabulary（P52）；Useful structures（P53）：Subject clauses"
+        },
+        {
+          "name": "Using Language（听说）",
+          "page": 54,
+          "content": "World hunger（Identify supporting evidence；Sharing your opinions）"
+        },
+        {
+          "name": "Using Language（读写）",
+          "page": 56,
+          "content": "Chemical Versus Organic Farming（写作：An argumentative essay on farming）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 58,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 59,
+          "content": "Make a poster of your favourite dish, from field to plate"
+        },
+        {
+          "name": "*Video Time",
+          "page": 60,
+          "content": "Earth University"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-x1.v1.u5.k1",
+          "point": "利用构词法猜测生词词义",
+          "pages": "50-51"
+        },
+        {
+          "code": "english.sh-x1.v1.u5.k2",
+          "point": "用名词性主语从句及 it 形式主语",
+          "pages": "53"
+        },
+        {
+          "code": "english.sh-x1.v1.u5.k3",
+          "point": "找出支持观点的证据并分享看法",
+          "pages": "54-55"
+        },
+        {
+          "code": "english.sh-x1.v1.u5.k4",
+          "point": "写议论文比较化学与有机农业",
+          "pages": "56-57"
+        },
+        {
+          "code": "english.sh-x1.v1.u5.k5",
+          "point": "制作一道菜从农田到餐桌的海报",
+          "pages": "59"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "hybrid",
+          "zh": "n. 杂交植（动）物；合成物； 混合动力车"
+        },
+        {
+          "word": "devote",
+          "zh": "vt. 把……献（给）；把……专用于； 专心于"
+        },
+        {
+          "word": "devote ... to",
+          "zh": "把……用于；献身；致力；专心"
+        },
+        {
+          "word": "shortage",
+          "zh": "n. 不足；缺少；短缺"
+        },
+        {
+          "word": "tackle",
+          "zh": "vt. 解决（难题）；应付（局面）；处理"
+        },
+        {
+          "word": "crisis",
+          "zh": "n. （pl. crises ）危机； 危急关头"
+        },
+        {
+          "word": "boost",
+          "zh": "vt. 使增长；使兴旺 n. 增长；提高；激励"
+        },
+        {
+          "word": "yield",
+          "zh": "n. 产量；产出 vt. 出产（作物）；产生（收益、效益等） vi. 屈服；让步"
+        },
+        {
+          "word": "convince",
+          "zh": "vt. 使相信；使确信；说服"
+        },
+        {
+          "word": "characteristic",
+          "zh": "n. 特征；特点；品质 adj. 典型的；独特的"
+        },
+        {
+          "word": "attain",
+          "zh": "vt. （通常经过努力）获得；得到"
+        },
+        {
+          "word": "conventional",
+          "zh": "adj. 传统的；习惯的"
+        },
+        {
+          "word": "pollinate",
+          "zh": "vt. 授粉；传粉"
+        },
+        {
+          "word": "assumption",
+          "zh": "n. 假定；设定；（责任的） 承担；（权力的）获得"
+        },
+        {
+          "word": "intense",
+          "zh": "adj. 热切的；十分强烈的；激烈的"
+        },
+        {
+          "word": "overcome",
+          "zh": "vt. （overcame, overcome）克服；解决；战胜"
+        },
+        {
+          "word": "expand",
+          "zh": "vt. & vi. 扩大；增加 vt. 扩展；发展（业务）"
+        },
+        {
+          "word": "output",
+          "zh": "n. 产量；输出；输出量 vt. （output, output）输出"
+        },
+        {
+          "word": "estimate",
+          "zh": "vt. 估计；估价； 估算 n. 估计；估算"
+        },
+        {
+          "word": "domestic",
+          "zh": "adj. 本国的；国内的；家用的； 家庭的"
+        },
+        {
+          "word": "consumption",
+          "zh": "n. 消耗；消耗量；消费"
+        },
+        {
+          "word": "comprise",
+          "zh": "vt. 包括；包含；由……组成"
+        },
+        {
+          "word": "be comprised of",
+          "zh": "包括；包含； 由……组成（或构成）"
+        },
+        {
+          "word": "generate",
+          "zh": "vt. 产生；引起"
+        },
+        {
+          "word": "strain",
+          "zh": "n. （动、植物的）系；品种；拉伤； 压力"
+        },
+        {
+          "word": "leisure",
+          "zh": "n. 闲暇；休闲；空闲"
+        },
+        {
+          "word": "deep down",
+          "zh": "在内心深处；本质上；实际上"
+        },
+        {
+          "word": "soil",
+          "zh": "n. 泥土；土壤；国土；领土"
+        },
+        {
+          "word": "celebrity",
+          "zh": "n. 名望；名誉；名人；名流"
+        },
+        {
+          "word": "envision",
+          "zh": "vt. 展望；想象"
+        },
+        {
+          "word": "sorghum",
+          "zh": "n. 高粱；高粱米"
+        },
+        {
+          "word": "broom",
+          "zh": "n. 扫把；扫帚；金雀花"
+        },
+        {
+          "word": "grain",
+          "zh": "n. 谷物；谷粒；颗粒"
+        },
+        {
+          "word": "vision",
+          "zh": "n. 想象； 视力；视野；影像"
+        },
+        {
+          "word": "reality",
+          "zh": "n. 现实；实际情况；事实"
+        },
+        {
+          "word": "salty",
+          "zh": "adj. 含盐的；咸的"
+        },
+        {
+          "word": "urban",
+          "zh": "adj. 城市的；都市的；城镇的"
+        },
+        {
+          "word": "bomb",
+          "zh": "n. 炸弹 vt. 轰炸；对……投炸弹"
+        },
+        {
+          "word": "tunnel",
+          "zh": "n. 地下通道；地道；隧道"
+        },
+        {
+          "word": "extension",
+          "zh": "n. 扩建部分；扩大；电话分机"
+        },
+        {
+          "word": "chemical",
+          "zh": "adj. 与化学有关的；化学的 n. 化学制品；化学品"
+        },
+        {
+          "word": "wheat",
+          "zh": "n. 小麦；小麦籽"
+        },
+        {
+          "word": "flavour",
+          "zh": "（NAmE -vor） n. 味道； 特点；特色"
+        },
+        {
+          "word": "fertiliser",
+          "zh": "（NAmE -izer） n. 肥料"
+        },
+        {
+          "word": "nutritional",
+          "zh": "adj. 营养（物）的"
+        },
+        {
+          "word": "nutritious",
+          "zh": "adj. 有营养的；营养丰富的"
+        },
+        {
+          "word": "nutrition",
+          "zh": "n. 营养；滋养"
+        },
+        {
+          "word": "alleviate",
+          "zh": "vt. 减轻；缓解"
+        },
+        {
+          "word": "poverty",
+          "zh": "n. 贫穷；贫困"
+        },
+        {
+          "word": "organic",
+          "zh": "adj. 有机的；不使用化肥的； 有机物的"
+        },
+        {
+          "word": "pesticide",
+          "zh": "n. 杀虫剂；除害药物"
+        },
+        {
+          "word": "widespread",
+          "zh": "adj. 分布广的；普遍的； 广泛的"
+        },
+        {
+          "word": "bacterium",
+          "zh": "n. （pl. -ria ）细菌"
+        },
+        {
+          "word": "in turn",
+          "zh": "相应地； 转而；依次；轮流"
+        },
+        {
+          "word": "digest",
+          "zh": "vt. & vi. 消化 vt. 领会；领悟 n. 摘要；文摘"
+        },
+        {
+          "word": "essential",
+          "zh": "adj. 完全必要的；极其重要的"
+        },
+        {
+          "word": "mineral",
+          "zh": "n. 矿物；矿物质"
+        },
+        {
+          "word": "alternative",
+          "zh": "n. 可供选择的事物 adj. 可供替代的；非传统的"
+        },
+        {
+          "word": "grocery",
+          "zh": "n. 食品杂货店；[pl.] 食品杂货"
+        },
+        {
+          "word": "instance",
+          "zh": "n. 例子；实例；事例"
+        },
+        {
+          "word": "for instance",
+          "zh": "例如；比如"
+        },
+        {
+          "word": "batch",
+          "zh": "n. 一批；一组 vt. 分批处理"
+        },
+        {
+          "word": "depth",
+          "zh": "n. 向下（或向里）的距离；深（度）"
+        },
+        {
+          "word": "root",
+          "zh": "n. 根；根茎； 根部；根源"
+        },
+        {
+          "word": "entirely",
+          "zh": "adv. 全部地；完整地；完全地"
+        },
+        {
+          "word": "aspect",
+          "zh": "n. 方面；层面"
+        },
+        {
+          "word": "Vietnam",
+          "zh": "越南（国家名）"
+        },
+        {
+          "word": "LED",
+          "zh": "abbr. （light-emitting diode）发光二极管"
+        },
+        {
+          "word": "DDT",
+          "zh": "n. 滴滴涕（旧时尤用作农业杀虫剂）"
+        }
+      ],
+      "patterns": [
+        "What ... is that ...（主语从句）",
+        "It is ... that ...（形式主语）",
+        "Whether ... is not clear.",
+        "I'd rather ... / In my view, ...",
+        "The evidence shows that ..."
+      ],
+      "topics": [
+        "袁隆平与杂交水稻",
+        "世界粮食问题",
+        "化学农业与有机农业",
+        "从农田到餐桌"
+      ],
+      "grammar": [
+        "主语从句（that, whether, what, who 等引导）",
+        "it 作形式主语"
+      ]
+    }
+  ],
+  "gaps": [
+    "语法转为非谓语动词、名词性从句、长难句等综合分析；现有 transform 只做单句改写，无法标注句子成分或拆分长难句。",
+    "阅读与写作合并为 Using Language 读写板块，要求议论文、书信、演讲稿、简历等文体写作；现有玩法没有写作与文体结构训练。",
+    "单元词表多为学术、抽象词汇和固定搭配（短语占比高）；现有词卡缺少搭配、词族与构词法练习形态。",
+    "听说板块训练争取思考时间、澄清、转换话题等交际策略；现有 dialogue 为固定选项对话，不能开放应答。",
+    "*Project 与 *Video Time 为小组项目和视频观看任务，现有玩法没有视频播放与小组协作形态。",
+    "Unit 4 肢体语言需观看图片或视频判断含义，现有玩法以文字和静态图为主，缺少动作识别类题型。"
+  ],
+  "notes": [
+    "偏移核对：README 统计偏移 7；用目录页所列页码与正文页眉、单元首页（各单元板块标题所在 PDF 页）逐一核对，全部一致，偏移取 7。",
+    "书后 Words and Expressions in Each Unit 已按单元完整录入 knowledge.json 的 vocabulary（含专有名词与短语，共 371 条）；音标在 PDF 文字层中为符号字体乱码，未录入。",
+    "词表注明“黑体为课标词和短语、白体为非课标词”，但 PDF 文字层不保留字体粗细，无法区分，故未标 core；如需标注须对照课标词汇表另行补充。",
+    "目录页（PDF 第 5–6 页）为多栏表格，文字层顺序错乱；板块对应关系以正文各页板块标题为准整理。",
+    "patterns、grammar、knowledge 为自写概括，不含课文、对话原句。",
+    "gaps 对照现有 apps/english/lib 玩法：vocab_card / recognize / match_game / falling_round / word_uno / twenty_questions / choose / listen_choose / dialogue / transform / passage / read_along / sentence_card / grammar_note。"
+  ]
+}

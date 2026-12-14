@@ -1,0 +1,107 @@
+# 英语（人教版）必修第一册 目录结构与页码索引（扩展册数据整理）
+
+来源：Lisa 电脑 10.collection 本地 PDF `高中_英语_人教版_全学段_普通高中教科书·英语必修_第一册.pdf`（人民教育出版社，普通高中教科书·英语，普通高中现行版，主编刘道义、郑旺全），PDF 138 页。
+页码：书页码（= PDF 页码 − 7）。
+范围：仅目录条目（单元、板块、篇名）与页码，不含教材原文（0003、0012）。板块名后的冒号内容为该板块的听力/阅读篇名、阅读策略、语法项目或写作任务名。
+
+## 目录（书页码）
+
+- Welcome Unit（P1）
+  - 主题：高中新生活
+  - Listening and Speaking（P2）：Registering（Making introductions and greetings）
+  - Reading and Thinking（P4）：First Impressions
+  - Discovering Useful Structures（P6）：Basic sentence structures
+  - Listening and Talking（P7）：Learning styles
+  - Reading for Writing（P8）：Student Profiles（写作：A student profile）
+  - Building Up Your Vocabulary（P10）
+- Unit 1 Teenage Life（P11）
+  - 主题：青少年生活
+  - Listening and Speaking（P12）：School clubs（Predict content）
+  - Reading and Thinking（P14）：The Freshman Challenge（Skim）
+  - Discovering Useful Structures（P16）：Noun phrases, adjective phrases, and adverb phrases
+  - Listening and Talking（P17）：Youth camps（Talking about future activities）
+  - Reading for Writing（P18）：A Letter of Advice（写作：A letter of advice）
+  - Assessing Your Progress（P20）
+  - *Project（P21）：Set up a student club
+  - *Video Time（P22）：Learning Across Generations
+- Unit 2 Travelling Around（P23）
+  - 主题：旅行
+  - Listening and Speaking（P24）：Getting ready to travel（Focus on key words）
+  - Reading and Thinking（P26）：Travel Peru（Recognise text type）
+  - Discovering Useful Structures（P28）：The present continuous tense: expressing future plans
+  - Listening and Talking（P29）：Booking air tickets（Making reservations）
+  - Reading for Writing（P30）：A Travel Plan to Xi'an（写作：A travel plan）
+  - Assessing Your Progress（P32）
+  - *Project（P33）：Design a travel brochure
+  - *Video Time（P34）：Machu Picchu
+- Unit 3 Sports and Fitness（P35）
+  - 主题：体育与健康
+  - Listening and Speaking（P36）：Inviting a friend to a sports event（Listen for main ideas）
+  - Reading and Thinking（P38）：Living Legends（Make predictions）
+  - Discovering Useful Structures（P40）：Tag questions
+  - Listening and Talking（P41）：Sportsmanship（Agreeing and disagreeing）
+  - Reading for Writing（P42）：Going Positive（写作：A page in a wellness book）
+  - Assessing Your Progress（P44）
+  - *Project（P45）：Make a survey on sports interests and needs
+  - *Video Time（P46）：The Karsts of China: A Vertical Journey
+- Unit 4 Natural Disasters（P47）
+  - 主题：自然灾害
+  - Listening and Speaking（P48）：News about natural disasters（Listen for details）
+  - Reading and Thinking（P50）：The Night the Earth Didn't Sleep（Use context to understand new words）
+  - Discovering Useful Structures（P52）：Restrictive relative clauses (1) (that, which, who, whom, whose)
+  - Listening and Talking（P53）：Preparing for a disaster（Giving instructions）
+  - Reading for Writing（P54）：Tsunami Hits Asia: Over 6,500 Dead（写作：A summary of a news report）
+  - Assessing Your Progress（P56）
+  - *Project（P57）：Give a presentation on natural disasters
+  - *Video Time（P58）：Tsunami: Killer Wave
+- Unit 5 Languages Around the World（P59）
+  - 主题：世界语言
+  - Listening and Speaking（P60）：Languages around the world（Reference）
+  - Reading and Thinking（P62）：The Chinese Writing System: Connecting the Past and the Present（Scan）
+  - Discovering Useful Structures（P64）：Restrictive relative clauses (2) (where, when, why, prep + which/whom)
+  - Listening and Talking（P65）：Different kinds of English（Asking for clarification）
+  - Reading for Writing（P66）：Learning English（写作：A blog about English study）
+  - Assessing Your Progress（P68）
+  - *Project（P69）：Create your own word bank
+  - *Video Time（P70）：Chinese Characters
+- WORKBOOK（P71–100）
+  - Unit 1 Teenage Life（P71）
+    - Using Words and Expressions（P71）
+    - Using Structures（P72）
+    - Reading and Writing（P74）
+    - *Expanding Your World（P76）
+  - Unit 2 Travelling Around（P77）
+    - Using Words and Expressions（P77）
+    - Using Structures（P78）
+    - Reading and Writing（P80）
+    - *Expanding Your World（P82）
+  - Unit 3 Sports and Fitness（P83）
+    - Using Words and Expressions（P83）
+    - Using Structures（P84）
+    - Reading and Writing（P86）
+    - *Expanding Your World（P88）
+  - Unit 4 Natural Disasters（P89）
+    - Using Words and Expressions（P89）
+    - Using Structures（P90）
+    - Reading and Writing（P92）
+    - *Expanding Your World（P94）
+  - Unit 5 Languages Around the World（P95）
+    - Using Words and Expressions（P95）
+    - Using Structures（P96）
+    - Reading and Writing（P98）
+    - *Expanding Your World（P100）
+- APPENDICES
+  - Notes 注释（P101）
+  - Grammar 语法（P108）
+  - Words and Expressions in Each Unit 各单元生词和习惯用语（P112）
+  - Vocabulary 词汇表（P118）
+  - Irregular Verbs 不规则动词表（P125）
+
+## 备注
+- 偏移核对：README 统计偏移 7；用目录页所列页码与正文页眉、单元首页（各单元板块标题所在 PDF 页）逐一核对，全部一致，偏移取 7。
+- 书后 Words and Expressions in Each Unit 已按单元完整录入 knowledge.json 的 vocabulary（含专有名词与短语，共 362 条）；音标在 PDF 文字层中为符号字体乱码，未录入。
+- 词表注明“黑体为课标词和短语、白体为非课标词”，但 PDF 文字层不保留字体粗细，无法区分，故未标 core；如需标注须对照课标词汇表另行补充。
+- 目录页（PDF 第 5–6 页）为多栏表格，文字层顺序错乱；板块对应关系以正文各页板块标题为准整理。
+- patterns、grammar、knowledge 为自写概括，不含课文、对话原句。
+- Welcome Unit 单独成单元，编号记 0（P1–10，无 Project/Video Time）。
+- 词表第 117 页（PDF 124）文字层先输出右栏，已按版面顺序把该页全部词条归入 Unit 5。

@@ -1,0 +1,2074 @@
+{
+  "key": "english-sh-b2",
+  "subject": "english",
+  "volume": "必修第二册",
+  "stage": "高中",
+  "source": {
+    "file": "高中_英语_人教版_全学段_普通高中教科书·英语必修_第二册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "普通高中现行版",
+    "pdf_pages": 126,
+    "page_offset": 7
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1 Cultural Heritage",
+      "theme": "文化遗产",
+      "book_pages": "1-12",
+      "sections": [
+        {
+          "name": "Listening and Speaking",
+          "page": 2,
+          "content": "An international youth project（Use context to guess words；Starting a conversation）"
+        },
+        {
+          "name": "Reading and Thinking",
+          "page": 4,
+          "content": "From Problems to Solutions（Make a timeline）"
+        },
+        {
+          "name": "Discovering Useful Structures",
+          "page": 6,
+          "content": "Restrictive relative clauses (3)"
+        },
+        {
+          "name": "Listening and Talking",
+          "page": 7,
+          "content": "Visiting interesting places"
+        },
+        {
+          "name": "Reading for Writing",
+          "page": 8,
+          "content": "Promoting Culture Through Digital Images（写作：A news report about cultural heritage protection）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 10,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 11,
+          "content": "Learn about intangible cultural heritage"
+        },
+        {
+          "name": "*Video Time",
+          "page": 12,
+          "content": "The Great Wall"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-b2.v1.u1.k1",
+          "point": "利用语境猜测听力中的生词",
+          "pages": "2-3"
+        },
+        {
+          "code": "english.sh-b2.v1.u1.k2",
+          "point": "按时间线梳理阿斯旺大坝问题与解决过程",
+          "pages": "4-5"
+        },
+        {
+          "code": "english.sh-b2.v1.u1.k3",
+          "point": "综合运用关系代词与关系副词描述人和事",
+          "pages": "6"
+        },
+        {
+          "code": "english.sh-b2.v1.u1.k4",
+          "point": "开启对话并谈论历史文化景点",
+          "pages": "7"
+        },
+        {
+          "code": "english.sh-b2.v1.u1.k5",
+          "point": "按新闻报道结构写文化遗产保护报道",
+          "pages": "8-9"
+        },
+        {
+          "code": "english.sh-b2.v1.u1.k6",
+          "point": "调查介绍一项非物质文化遗产",
+          "pages": "11"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "heritage",
+          "zh": "n. 遗产（指国家或社会长期形成 的历史、传统和特色）"
+        },
+        {
+          "word": "creatively",
+          "zh": "adv. 创造性地；有创造力地"
+        },
+        {
+          "word": "creative",
+          "zh": "adj. 创造性的；有创造力的；有创意的"
+        },
+        {
+          "word": "temple",
+          "zh": "n. 庙；寺"
+        },
+        {
+          "word": "relic",
+          "zh": "n. 遗物；遗迹"
+        },
+        {
+          "word": "mount",
+          "zh": "n. 山峰 vt. 爬上；骑上 vi. 爬；登上"
+        },
+        {
+          "word": "former",
+          "zh": "adj. 以前的；（两者中）前者的"
+        },
+        {
+          "word": "clue",
+          "zh": "n. 线索；提示"
+        },
+        {
+          "word": "preserve",
+          "zh": "vt. 保存；保护；维持 n. 保护区"
+        },
+        {
+          "word": "promote",
+          "zh": "vt. 促进；提升；推销；晋级"
+        },
+        {
+          "word": "cypress",
+          "zh": "n. 柏树"
+        },
+        {
+          "word": "app",
+          "zh": "n. 应用程序；应用软件 （application 的缩略形式）"
+        },
+        {
+          "word": "application",
+          "zh": "n. 申请（表）；用途； 运用；应用（程序）"
+        },
+        {
+          "word": "take part in",
+          "zh": "参与（某事）；参加（某活动）"
+        },
+        {
+          "word": "give way to",
+          "zh": "让步；屈服"
+        },
+        {
+          "word": "balance",
+          "zh": "n. 平衡；均匀 vt. 使平衡"
+        },
+        {
+          "word": "keep a balance",
+          "zh": "保持平衡"
+        },
+        {
+          "word": "lead to",
+          "zh": "导致"
+        },
+        {
+          "word": "dam",
+          "zh": "n. 水坝；拦河坝"
+        },
+        {
+          "word": "proposal",
+          "zh": "n. 提议；建议"
+        },
+        {
+          "word": "make a proposal",
+          "zh": "提出建议"
+        },
+        {
+          "word": "protest",
+          "zh": "n. 抗议 vi. & vt. （公开）反对；抗议"
+        },
+        {
+          "word": "likely",
+          "zh": "adj. 可能的 adv. 可能地"
+        },
+        {
+          "word": "turn to",
+          "zh": "向……求助"
+        },
+        {
+          "word": "committee",
+          "zh": "n. 委员会"
+        },
+        {
+          "word": "establish",
+          "zh": "vt. 建立；创立"
+        },
+        {
+          "word": "limit",
+          "zh": "n. 限度；限制 vt. 限制；限定"
+        },
+        {
+          "word": "prevent",
+          "zh": "vt. 阻止；阻碍；阻挠"
+        },
+        {
+          "word": "prevent … from …",
+          "zh": "阻止；不准"
+        },
+        {
+          "word": "loss",
+          "zh": "n. 丧失；损失"
+        },
+        {
+          "word": "contribution",
+          "zh": "n. 捐款；贡献；捐赠"
+        },
+        {
+          "word": "contribute",
+          "zh": "vi. & vt. 捐献；捐助"
+        },
+        {
+          "word": "department",
+          "zh": "n. 部；司；科"
+        },
+        {
+          "word": "fund",
+          "zh": "n. 基金；专款"
+        },
+        {
+          "word": "within",
+          "zh": "prep. & adv. 在（某段时间、距离或范围）之内"
+        },
+        {
+          "word": "investigate",
+          "zh": "vi. & vt. 调查；研究"
+        },
+        {
+          "word": "issue",
+          "zh": "n. 重要议题；争论的问题 vt. 宣布；公布"
+        },
+        {
+          "word": "conduct",
+          "zh": "n. 行为；举止；管理方法 vt. 组织；安排；带领"
+        },
+        {
+          "word": "document",
+          "zh": "n. 文件；公文；（计算机）文档 vt. 记录；记载(详情)"
+        },
+        {
+          "word": "donate",
+          "zh": "vt.（尤指向慈善机构）捐赠；赠送；献（血）"
+        },
+        {
+          "word": "donate … to …",
+          "zh": "向……捐赠……"
+        },
+        {
+          "word": "disappear",
+          "zh": "vi. 消失；灭绝；消亡"
+        },
+        {
+          "word": "attempt",
+          "zh": "n. & vt. 企图；试图；尝试"
+        },
+        {
+          "word": "make sure",
+          "zh": "确保；设法保证"
+        },
+        {
+          "word": "worthwhile",
+          "zh": "adj. 值得做的；值得花时间的"
+        },
+        {
+          "word": "download",
+          "zh": "vt. 下载 n. 下载；已下载的数据资料"
+        },
+        {
+          "word": "republic",
+          "zh": "n. 共和国"
+        },
+        {
+          "word": "professional",
+          "zh": "adj. 专业的；职业的 n. 专业人员；职业选手"
+        },
+        {
+          "word": "archaeologist",
+          "zh": "n. 考古学家"
+        },
+        {
+          "word": "entrance",
+          "zh": "n. 入口；进入"
+        },
+        {
+          "word": "pyramid",
+          "zh": "n. （古埃及的）金字塔；棱锥体"
+        },
+        {
+          "word": "process",
+          "zh": "n. 过程；进程；步骤 vt. 处理；加工"
+        },
+        {
+          "word": "overseas",
+          "zh": "adj. 海外的 adv. 在海外"
+        },
+        {
+          "word": "day and night",
+          "zh": "日日夜夜；夜以继日"
+        },
+        {
+          "word": "exit",
+          "zh": "n. 出口；通道 vi. & vt. 出去；离去"
+        },
+        {
+          "word": "sheet",
+          "zh": "n. 一张（纸）；床单；被单"
+        },
+        {
+          "word": "parade",
+          "zh": "n. 游行；检阅 vi. 游行庆祝；游行示威"
+        },
+        {
+          "word": "mirror",
+          "zh": "n. 镜子"
+        },
+        {
+          "word": "roof",
+          "zh": "n. 顶部；屋顶"
+        },
+        {
+          "word": "dragon",
+          "zh": "n. 龙"
+        },
+        {
+          "word": "forgive",
+          "zh": "vt. & vi. （forgave, forgiven）原谅；宽恕 vt. 对不起；请原谅"
+        },
+        {
+          "word": "digital",
+          "zh": "adj. 数码的；数字显示的"
+        },
+        {
+          "word": "image",
+          "zh": "n. 图像；形象；印象"
+        },
+        {
+          "word": "cave",
+          "zh": "n. 山洞；洞穴"
+        },
+        {
+          "word": "throughout",
+          "zh": "prep. 各处；遍及；自始至终"
+        },
+        {
+          "word": "quality",
+          "zh": "n. 质量；品质；素质；特征 adj. 优质的；高质量的"
+        },
+        {
+          "word": "all over the world",
+          "zh": "在世界各地"
+        },
+        {
+          "word": "tradition",
+          "zh": "n. 传统；传统的信仰或风俗"
+        },
+        {
+          "word": "further",
+          "zh": "adv. （far 的比较级）更远；进一步"
+        },
+        {
+          "word": "historic",
+          "zh": "adj. 历史上著名（或重要）的；有史时期的"
+        },
+        {
+          "word": "opinion",
+          "zh": "n. 意见；想法；看法"
+        },
+        {
+          "word": "quote",
+          "zh": "vt. 引用"
+        },
+        {
+          "word": "paraphrase",
+          "zh": "n., vi. & vt.（用更容易理解的文字）解释"
+        },
+        {
+          "word": "comparison",
+          "zh": "n. 比较；相比"
+        },
+        {
+          "word": "contrast",
+          "zh": "n. 对比；对照 vt. 对比；对照"
+        },
+        {
+          "word": "identify",
+          "zh": "vt. 确认；认出；找到"
+        },
+        {
+          "word": "forever",
+          "zh": "adv. 永远; 长久地"
+        },
+        {
+          "word": "Aswan Dam",
+          "zh": "阿斯旺大坝"
+        },
+        {
+          "word": "the Nile",
+          "zh": "尼罗河"
+        },
+        {
+          "word": "Egypt",
+          "zh": "埃及（国家名）"
+        },
+        {
+          "word": "Egyptian",
+          "zh": "adj. 埃及的"
+        },
+        {
+          "word": "UNESCO",
+          "zh": "abbr. United Nations Educational, Scientific and Cultural Organization 联合国教科文组织"
+        },
+        {
+          "word": "Cairo",
+          "zh": "开罗（埃及首都）"
+        },
+        {
+          "word": "Tanzania",
+          "zh": "坦桑尼亚（国家名）"
+        },
+        {
+          "word": "the Kremlin",
+          "zh": "克里姆林（宫）"
+        },
+        {
+          "word": "Moscow",
+          "zh": "莫斯科（俄罗斯首都）"
+        },
+        {
+          "word": "Saint Basil’s Cathedral",
+          "zh": "圣瓦西里大教堂"
+        },
+        {
+          "word": "Chiwen",
+          "zh": "鸱吻"
+        },
+        {
+          "word": "the Forbidden City",
+          "zh": "紫禁城"
+        },
+        {
+          "word": "Los Angeles",
+          "zh": "洛杉矶（美国城市）"
+        }
+      ],
+      "patterns": [
+        "Excuse me, are you ...? / Hi, I'm ... Is this your first time ...?",
+        "This is the place where ... / ... is a place which ...",
+        "According to ..., ...",
+        "The aim of the project is to ...",
+        "It is said that ..."
+      ],
+      "topics": [
+        "文化遗产保护",
+        "阿斯旺大坝工程",
+        "数字化保护敦煌",
+        "非物质文化遗产"
+      ],
+      "grammar": [
+        "限制性定语从句（三）：关系代词与关系副词综合运用",
+        "辅音连缀：词首与词尾"
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2 Wildlife Protection",
+      "theme": "野生动物保护",
+      "book_pages": "13-24",
+      "sections": [
+        {
+          "name": "Listening and Speaking",
+          "page": 14,
+          "content": "Saving endangered wildlife（Use visuals to predict content；Expressing purposes）"
+        },
+        {
+          "name": "Reading and Thinking",
+          "page": 16,
+          "content": "A Day in the Clouds（Identify literal and implied meaning）"
+        },
+        {
+          "name": "Discovering Useful Structures",
+          "page": 18,
+          "content": "The present continuous passive voice"
+        },
+        {
+          "name": "Listening and Talking",
+          "page": 19,
+          "content": "Birdwatching"
+        },
+        {
+          "name": "Reading for Writing",
+          "page": 20,
+          "content": "Wildlife Protection Posters（写作：A poster about an endangered species）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 22,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 23,
+          "content": "Plan an animal rescue centre"
+        },
+        {
+          "name": "*Video Time",
+          "page": 24,
+          "content": "The Elephant Whisperers"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-b2.v1.u2.k1",
+          "point": "借助图片预测听力内容",
+          "pages": "14-15"
+        },
+        {
+          "code": "english.sh-b2.v1.u2.k2",
+          "point": "区分字面意义与隐含意义",
+          "pages": "16-17"
+        },
+        {
+          "code": "english.sh-b2.v1.u2.k3",
+          "point": "用现在进行时被动语态报道正在发生的事",
+          "pages": "18"
+        },
+        {
+          "code": "english.sh-b2.v1.u2.k4",
+          "point": "表达目的，谈论帮助身边野生动物",
+          "pages": "19"
+        },
+        {
+          "code": "english.sh-b2.v1.u2.k5",
+          "point": "分析海报要素并设计濒危动物海报",
+          "pages": "20-21"
+        },
+        {
+          "code": "english.sh-b2.v1.u2.k6",
+          "point": "分组规划动物救助中心",
+          "pages": "23"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "poster",
+          "zh": "n. 海报"
+        },
+        {
+          "word": "illegal",
+          "zh": "adj. 不合法的；非法的"
+        },
+        {
+          "word": "illegally",
+          "zh": "adv. 不合法地；非法地"
+        },
+        {
+          "word": "hunt",
+          "zh": "vt. & vi. 打猎；搜寻；追捕"
+        },
+        {
+          "word": "hunter",
+          "zh": "n. 猎人"
+        },
+        {
+          "word": "immediately",
+          "zh": "adv. 立刻"
+        },
+        {
+          "word": "species",
+          "zh": "n. 物种"
+        },
+        {
+          "word": "shark",
+          "zh": "n. 鲨鱼"
+        },
+        {
+          "word": "fin",
+          "zh": "n. （鱼的）鳍"
+        },
+        {
+          "word": "on earth",
+          "zh": "（放在疑问词之后表示强调）究竟；到底"
+        },
+        {
+          "word": "die out",
+          "zh": "灭亡；逐渐消失"
+        },
+        {
+          "word": "alarming",
+          "zh": "adj. 惊人的；使人惊恐的"
+        },
+        {
+          "word": "alarm",
+          "zh": "vt. 使惊恐；使害怕；使担心 n. 恐慌；警报；警报器"
+        },
+        {
+          "word": "rate",
+          "zh": "n. 速度；（比）率 vt. 划分等级"
+        },
+        {
+          "word": "rating",
+          "zh": "n. 等级；级别"
+        },
+        {
+          "word": "extinct",
+          "zh": "adj. 已灭绝的"
+        },
+        {
+          "word": "extinction",
+          "zh": "n. 灭绝"
+        },
+        {
+          "word": "mass",
+          "zh": "adj. 大量的；广泛的 n. 大量；堆；群"
+        },
+        {
+          "word": "habitat",
+          "zh": "n. （动植物的）生活环境；栖息地"
+        },
+        {
+          "word": "aware",
+          "zh": "adj. 知道；发觉；有……意识的"
+        },
+        {
+          "word": "aware of",
+          "zh": "意识到；知道"
+        },
+        {
+          "word": "endanger",
+          "zh": "vt. 使遭受危险；危害"
+        },
+        {
+          "word": "average",
+          "zh": "n. 平均数；平均水平 adj. 平均的；正常的；普通的"
+        },
+        {
+          "word": "on average",
+          "zh": "平均"
+        },
+        {
+          "word": "prince",
+          "zh": "n. 王子；王孙；亲王"
+        },
+        {
+          "word": "make progress",
+          "zh": "取得进步"
+        },
+        {
+          "word": "concern",
+          "zh": "vt. 涉及；让……担忧"
+        },
+        {
+          "word": "concerned",
+          "zh": "adj. 担心的；关切的"
+        },
+        {
+          "word": "concerned about",
+          "zh": "对……关切的；为……担忧的"
+        },
+        {
+          "word": "living",
+          "zh": "adj. 居住的；活的；在用的 n. 生活；生计"
+        },
+        {
+          "word": "adapt",
+          "zh": "vi. 适应 vt. 使适应；使适合"
+        },
+        {
+          "word": "adapt to",
+          "zh": "适应"
+        },
+        {
+          "word": "measure",
+          "zh": "n. 措施；方法 vt. 测量；度量；估量"
+        },
+        {
+          "word": "authority",
+          "zh": "n. 官方；当权；权威"
+        },
+        {
+          "word": "pressure",
+          "zh": "n. 压力；要求"
+        },
+        {
+          "word": "under pressure",
+          "zh": "在压力下；承受压力"
+        },
+        {
+          "word": "whale",
+          "zh": "n. 鲸"
+        },
+        {
+          "word": "antelope",
+          "zh": "n. 羚；羚类动物"
+        },
+        {
+          "word": "Tibetan antelope",
+          "zh": "藏羚羊"
+        },
+        {
+          "word": "reserve",
+          "zh": "n. （动植物）保护区；储藏（量） vt. 预订；预留；保留"
+        },
+        {
+          "word": "plain",
+          "zh": "n. 平原 adj. 简单明了的；直率的；平凡的"
+        },
+        {
+          "word": "make out",
+          "zh": "看清；听清；分清"
+        },
+        {
+          "word": "herd",
+          "zh": "n. 牧群；兽群"
+        },
+        {
+          "word": "observe",
+          "zh": "vt. 观察（到）；注视；遵守"
+        },
+        {
+          "word": "beauty",
+          "zh": "n. 美；美人；美好的东西"
+        },
+        {
+          "word": "remind",
+          "zh": "vt. 提醒；使想起"
+        },
+        {
+          "word": "remind sb of sb/sth",
+          "zh": "使某人想起（类似的人或物）"
+        },
+        {
+          "word": "fur",
+          "zh": "n. 毛（皮）；毛皮衣服"
+        },
+        {
+          "word": "sacred",
+          "zh": "adj. 神圣的；受尊敬的"
+        },
+        {
+          "word": "shoot",
+          "zh": "vt. & vi. （shot, shot）射杀；射伤；发射"
+        },
+        {
+          "word": "profit",
+          "zh": "n. 利润；利益"
+        },
+        {
+          "word": "watch over",
+          "zh": "保护；照管；监督"
+        },
+        {
+          "word": "attack",
+          "zh": "n., vi. & vt. 攻击；抨击"
+        },
+        {
+          "word": "effective",
+          "zh": "adj. 有效的；生效的"
+        },
+        {
+          "word": "recover",
+          "zh": "vi. 恢复；康复 vt. 找回；寻回"
+        },
+        {
+          "word": "remove",
+          "zh": "vt. 去除；移开；脱去"
+        },
+        {
+          "word": "intend",
+          "zh": "vi. & vt. 打算；计划；想要"
+        },
+        {
+          "word": "threat",
+          "zh": "n. 威胁"
+        },
+        {
+          "word": "threaten",
+          "zh": "vt. 威胁；危及"
+        },
+        {
+          "word": "exist",
+          "zh": "vi. 存在；生存"
+        },
+        {
+          "word": "harmony",
+          "zh": "n. 和谐；融洽"
+        },
+        {
+          "word": "goods",
+          "zh": "n. 商品；货物"
+        },
+        {
+          "word": "creature",
+          "zh": "n. 生物；动物"
+        },
+        {
+          "word": "deer",
+          "zh": "n. 鹿"
+        },
+        {
+          "word": "kangaroo",
+          "zh": "n. 袋鼠"
+        },
+        {
+          "word": "reduce",
+          "zh": "vt. 减少"
+        },
+        {
+          "word": "due",
+          "zh": "adj. 由于；预期"
+        },
+        {
+          "word": "due to",
+          "zh": "由于；因为"
+        },
+        {
+          "word": "insect",
+          "zh": "n. 昆虫"
+        },
+        {
+          "word": "net",
+          "zh": "n. ＝Internet；网 adj. 净得的；纯的"
+        },
+        {
+          "word": "neighbourhood (US neighborhood)",
+          "zh": "n. 临近的地方；街区"
+        },
+        {
+          "word": "binoculars",
+          "zh": "n. 双筒望远镜"
+        },
+        {
+          "word": "bird field guide",
+          "zh": "鸟类图鉴"
+        },
+        {
+          "word": "search for",
+          "zh": "搜索；查找"
+        },
+        {
+          "word": "dolphin",
+          "zh": "n. 海豚"
+        },
+        {
+          "word": "Yangtze River Dolphin",
+          "zh": "白 豚"
+        },
+        {
+          "word": "koala",
+          "zh": "n. 树袋熊；考拉"
+        },
+        {
+          "word": "stir",
+          "zh": "vt. 激发；搅动"
+        },
+        {
+          "word": "stir up",
+          "zh": "激起"
+        },
+        {
+          "word": "emotion",
+          "zh": "n. 感情；情感；情绪"
+        },
+        {
+          "word": "skin",
+          "zh": "n. 皮；皮肤"
+        },
+        {
+          "word": "unusual",
+          "zh": "adj. 特别的；不寻常的"
+        },
+        {
+          "word": "Tibetan",
+          "zh": "adj. 西藏的；藏语的；藏族（人）的 n. 西藏人；藏族人；藏语"
+        }
+      ],
+      "patterns": [
+        "We should ... in order to / so that ...",
+        "The purpose of ... is to ...",
+        "... is/are being + 过去分词 ...",
+        "Only when ... can we ...",
+        "Don't let ... disappear! / Help save ..."
+      ],
+      "topics": [
+        "濒危动物",
+        "藏羚羊保护",
+        "身边的野生动物",
+        "保护海报"
+      ],
+      "grammar": [
+        "现在进行时的被动语态 am/is/are being done",
+        "多音节词的词重音"
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3 The Internet",
+      "theme": "互联网",
+      "book_pages": "25-36",
+      "sections": [
+        {
+          "name": "Listening and Speaking",
+          "page": 26,
+          "content": "Online habits（Listen for definitions）"
+        },
+        {
+          "name": "Reading and Thinking",
+          "page": 28,
+          "content": "Stronger Together: How We Have Been Changed by the Internet（Read headlines）"
+        },
+        {
+          "name": "Discovering Useful Structures",
+          "page": 30,
+          "content": "The present perfect passive voice"
+        },
+        {
+          "name": "Listening and Talking",
+          "page": 31,
+          "content": "Choosing apps（Predictions, guesses, and beliefs）"
+        },
+        {
+          "name": "Reading for Writing",
+          "page": 32,
+          "content": "Online Safety（写作：A blog post about online safety）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 34,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 35,
+          "content": "Compare English learning websites/apps"
+        },
+        {
+          "name": "*Video Time",
+          "page": 36,
+          "content": "Social Media and Teen Health"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-b2.v1.u3.k1",
+          "point": "在听力中捕捉词语定义",
+          "pages": "26-27"
+        },
+        {
+          "code": "english.sh-b2.v1.u3.k2",
+          "point": "读新闻标题预测文章内容",
+          "pages": "28-29"
+        },
+        {
+          "code": "english.sh-b2.v1.u3.k3",
+          "point": "用现在完成时被动语态谈论已完成的事",
+          "pages": "30"
+        },
+        {
+          "code": "english.sh-b2.v1.u3.k4",
+          "point": "表达预测、猜测与看法并比较应用",
+          "pages": "31"
+        },
+        {
+          "code": "english.sh-b2.v1.u3.k5",
+          "point": "写网络安全博客：问题、危害、建议",
+          "pages": "32-33"
+        },
+        {
+          "code": "english.sh-b2.v1.u3.k6",
+          "point": "比较英语学习网站或应用并汇报",
+          "pages": "35"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "blog",
+          "zh": "n. 博客 vi. 写博客"
+        },
+        {
+          "word": "blog post",
+          "zh": "博文；博客帖子"
+        },
+        {
+          "word": "blogger",
+          "zh": "n. 博客作者；博主"
+        },
+        {
+          "word": "engine",
+          "zh": "n. 引擎；发动机；火车头"
+        },
+        {
+          "word": "search engine",
+          "zh": "（互联网上的）搜索引擎"
+        },
+        {
+          "word": "chat",
+          "zh": "vi. 聊天；闲聊"
+        },
+        {
+          "word": "stream",
+          "zh": "vt. 流播（不用下载直接在互联网上播放音视频）；流出 vi. 流动 n. 小河；溪流"
+        },
+        {
+          "word": "identity",
+          "zh": "n. 身份；个性"
+        },
+        {
+          "word": "identity card",
+          "zh": "身份证"
+        },
+        {
+          "word": "convenient",
+          "zh": "adj. 方便的；近便的"
+        },
+        {
+          "word": "cash",
+          "zh": "n. 现金；金钱"
+        },
+        {
+          "word": "update",
+          "zh": "vt. 更新；向……提供最新信息 n. 更新；最新消息"
+        },
+        {
+          "word": "database",
+          "zh": "n. 数据库；资料库"
+        },
+        {
+          "word": "software",
+          "zh": "n. 软件"
+        },
+        {
+          "word": "network",
+          "zh": "n. （互联）网络；网状系统；人际网 vt. 将……连接成网络；联播 vi. 建立工作关系"
+        },
+        {
+          "word": "stuck",
+          "zh": "adj. 卡住；陷（入）；困（于）"
+        },
+        {
+          "word": "keep sb company",
+          "zh": "陪伴某人"
+        },
+        {
+          "word": "surf",
+          "zh": "vt. & vi. 浏览；冲浪"
+        },
+        {
+          "word": "benefit",
+          "zh": "n. 益处 vt. 使受益 vi. 得益于"
+        },
+        {
+          "word": "distance",
+          "zh": "n. 距离"
+        },
+        {
+          "word": "inspire",
+          "zh": "vt. 鼓舞；激励；启发思考"
+        },
+        {
+          "word": "now that",
+          "zh": "既然；由于"
+        },
+        {
+          "word": "access",
+          "zh": "n. 通道；（使用、查阅、接近或面见的）机会 vt. 进入；使用；获取"
+        },
+        {
+          "word": "charity",
+          "zh": "n. 慈善；慈善机构（或组织）"
+        },
+        {
+          "word": "go through",
+          "zh": "经历；度过；通读"
+        },
+        {
+          "word": "tough",
+          "zh": "adj. 艰难的；严厉的"
+        },
+        {
+          "word": "province",
+          "zh": "n. 省"
+        },
+        {
+          "word": "conference",
+          "zh": "n. 会议；研讨会；正式会谈"
+        },
+        {
+          "word": "resident",
+          "zh": "n. 居民；（美国的）住院医生 adj. （在某地）居住的"
+        },
+        {
+          "word": "plus",
+          "zh": "conj. 而且；此外 n. 加号；优势 prep. 加；另加"
+        },
+        {
+          "word": "function",
+          "zh": "n. 功能；作用；机能 vi. 起作用；正常工作；运转"
+        },
+        {
+          "word": "battery",
+          "zh": "n. 电池"
+        },
+        {
+          "word": "confirm",
+          "zh": "vt. 确认；使确信"
+        },
+        {
+          "word": "Wi-Fi",
+          "zh": "n. 无线保真（用无线电波而非网线在 计算机网络传输数据的系统）"
+        },
+        {
+          "word": "press",
+          "zh": "vt. 按，压；敦促"
+        },
+        {
+          "word": "button",
+          "zh": "n. 按钮；纽扣"
+        },
+        {
+          "word": "file",
+          "zh": "n. 文件；文件夹；档案"
+        },
+        {
+          "word": "in shape",
+          "zh": "状况良好"
+        },
+        {
+          "word": "keep track of",
+          "zh": "掌握……的最新消息； 了解……的动态"
+        },
+        {
+          "word": "discount",
+          "zh": "n. 折扣 vt. 打折"
+        },
+        {
+          "word": "account",
+          "zh": "n. 账户；描述"
+        },
+        {
+          "word": "click",
+          "zh": "vt. & vi. 点击"
+        },
+        {
+          "word": "privacy",
+          "zh": "n. 隐私；私密"
+        },
+        {
+          "word": "theft",
+          "zh": "n. 偷（窃）；盗窃罪"
+        },
+        {
+          "word": "rude",
+          "zh": "adj. 粗鲁的；无礼的"
+        },
+        {
+          "word": "target",
+          "zh": "n. 目标；对象；靶子 vt. 把……作为攻击目标"
+        },
+        {
+          "word": "troll",
+          "zh": "n. 发挑衅帖子的人；恶意挑衅的帖子"
+        },
+        {
+          "word": "cyberbully",
+          "zh": "n. 网霸 vt. & vi. 网络欺凌"
+        },
+        {
+          "word": "false",
+          "zh": "adj. 假的；错误的"
+        },
+        {
+          "word": "particular",
+          "zh": "adj. 特定的；特别的；讲究的"
+        },
+        {
+          "word": "embarrassing",
+          "zh": "adj. 让人难堪（尴尬；害羞）的"
+        },
+        {
+          "word": "make fun of",
+          "zh": "取笑；戏弄"
+        },
+        {
+          "word": "upset",
+          "zh": "adj. 心烦的；苦恼的；沮丧的 vt. （upset, upset）使烦恼；使生气；搅乱"
+        },
+        {
+          "word": "guideline",
+          "zh": "n. 准则；指导原则"
+        },
+        {
+          "word": "author",
+          "zh": "n. 作者；作家"
+        },
+        {
+          "word": "tip",
+          "zh": "n. 忠告；诀窍；实用的提示"
+        },
+        {
+          "word": "familiar",
+          "zh": "adj. 熟悉；熟知"
+        },
+        {
+          "word": "keep (…) in mind",
+          "zh": "牢记"
+        },
+        {
+          "word": "define",
+          "zh": "vt. 给……下定义；界定；解释"
+        },
+        {
+          "word": "case",
+          "zh": "n. 盒；箱；情况；案件"
+        },
+        {
+          "word": "the World Wide Web",
+          "zh": "abbr. WWW 万维网；环球信息网"
+        },
+        {
+          "word": "Jan Tchamani",
+          "zh": "简·夏曼尼"
+        },
+        {
+          "word": "Birmingham",
+          "zh": "伯明翰（英国城市）"
+        }
+      ],
+      "patterns": [
+        "How often do you ...? — I ... every day.",
+        "I think/guess/believe that ... / I bet ...",
+        "... has/have been + 过去分词 ...",
+        "Be careful when ... / Never ...",
+        "... is defined as ... / ... means ..."
+      ],
+      "topics": [
+        "上网习惯",
+        "网络社区",
+        "应用程序选择",
+        "网络安全"
+      ],
+      "grammar": [
+        "现在完成时的被动语态 has/have been done",
+        "句子重音：实词重读、虚词弱读"
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4 History and Traditions",
+      "theme": "历史与传统",
+      "book_pages": "37-48",
+      "sections": [
+        {
+          "name": "Listening and Speaking",
+          "page": 38,
+          "content": "Visiting Qufu（Understand idioms）"
+        },
+        {
+          "name": "Reading and Thinking",
+          "page": 40,
+          "content": "What's in a Name?（Read a map）"
+        },
+        {
+          "name": "Discovering Useful Structures",
+          "page": 42,
+          "content": "Past participles (1) as the attribute and the object complement"
+        },
+        {
+          "name": "Listening and Talking",
+          "page": 43,
+          "content": "A tourist's view of Pingyao（Expressing excitement, surprise, and disappointment）"
+        },
+        {
+          "name": "Reading for Writing",
+          "page": 44,
+          "content": "Beautiful Ireland and Its Traditions（写作：A description of a beautiful or unusual place）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 46,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 47,
+          "content": "Introduce the traditions of a country/city/village"
+        },
+        {
+          "name": "*Video Time",
+          "page": 48,
+          "content": "An Introduction to Historic London"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-b2.v1.u4.k1",
+          "point": "理解听力中的习语",
+          "pages": "38-39"
+        },
+        {
+          "code": "english.sh-b2.v1.u4.k2",
+          "point": "借助地图理解英国四部分的历史",
+          "pages": "40-41"
+        },
+        {
+          "code": "english.sh-b2.v1.u4.k3",
+          "point": "用过去分词作定语与宾补",
+          "pages": "42"
+        },
+        {
+          "code": "english.sh-b2.v1.u4.k4",
+          "point": "表达兴奋、惊讶与失望",
+          "pages": "43"
+        },
+        {
+          "code": "english.sh-b2.v1.u4.k5",
+          "point": "从五感细节描写一个地方",
+          "pages": "44-45"
+        },
+        {
+          "code": "english.sh-b2.v1.u4.k6",
+          "point": "用海报介绍一地的传统",
+          "pages": "47"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "Confucius",
+          "zh": "孔子"
+        },
+        {
+          "word": "mansion",
+          "zh": "n. 公馆；宅第"
+        },
+        {
+          "word": "cemetery",
+          "zh": "n. 墓地；公墓"
+        },
+        {
+          "word": "philosophy",
+          "zh": "n. 哲学"
+        },
+        {
+          "word": "descendant",
+          "zh": "n. 后裔；后代；子孙"
+        },
+        {
+          "word": "individual",
+          "zh": "adj. 单独的；个别的 n. 个人"
+        },
+        {
+          "word": "heel",
+          "zh": "n. 足跟；（脚、袜子、鞋等的）后跟"
+        },
+        {
+          "word": "Achilles’ heel",
+          "zh": "（喻）（希腊神话） 阿喀琉斯的脚跟，致命的弱点"
+        },
+        {
+          "word": "kingdom",
+          "zh": "n. 王国；领域"
+        },
+        {
+          "word": "chief",
+          "zh": "adj. 最重要的；最高级别的 n. （公司或机构的）首领；酋长"
+        },
+        {
+          "word": "puzzle",
+          "zh": "n. 谜；智力游戏；疑问 vt. 迷惑；使困惑"
+        },
+        {
+          "word": "nearby",
+          "zh": "adj. 附近的；邻近的 adv. 在附近"
+        },
+        {
+          "word": "join … to …",
+          "zh": "把……和……连接或联结起来"
+        },
+        {
+          "word": "break away (from sb/sth)",
+          "zh": "脱离；背叛；逃脱"
+        },
+        {
+          "word": "belong",
+          "zh": "vi. 应在（某处）；适应"
+        },
+        {
+          "word": "belong to",
+          "zh": "属于"
+        },
+        {
+          "word": "as well as",
+          "zh": "同（一样也）；和；还"
+        },
+        {
+          "word": "currency",
+          "zh": "n. 通货；货币"
+        },
+        {
+          "word": "military",
+          "zh": "adj. 军事的；军用的"
+        },
+        {
+          "word": "defence (US defense)",
+          "zh": "n. 防御；保卫"
+        },
+        {
+          "word": "legal",
+          "zh": "adj. 法律的；合法的"
+        },
+        {
+          "word": "surround",
+          "zh": "vt. 围绕；包围"
+        },
+        {
+          "word": "evidence",
+          "zh": "n. 证据；证明"
+        },
+        {
+          "word": "location",
+          "zh": "n. 地方；地点；位置"
+        },
+        {
+          "word": "conquer",
+          "zh": "vt. 占领；征服；控制"
+        },
+        {
+          "word": "battle",
+          "zh": "n. 战役；搏斗 vi. & vt. 搏斗；奋斗"
+        },
+        {
+          "word": "port",
+          "zh": "n. 港口（城市）"
+        },
+        {
+          "word": "fascinating",
+          "zh": "adj. 极有吸引力的；迷人的"
+        },
+        {
+          "word": "keep your eyes open (for)",
+          "zh": "留心；留意"
+        },
+        {
+          "word": "charge",
+          "zh": "n. 收费；指控；主管 vt. 收费；控告；充电"
+        },
+        {
+          "word": "announce",
+          "zh": "vt. 宣布；通知；声称"
+        },
+        {
+          "word": "amount",
+          "zh": "n. 金额；数量"
+        },
+        {
+          "word": "gallery",
+          "zh": "n. （艺术作品的）展览馆；画廊"
+        },
+        {
+          "word": "approach",
+          "zh": "n. 方法；途径；接近 vt. 接近；接洽；着手处理 vi. 靠近"
+        },
+        {
+          "word": "ensure",
+          "zh": "vt. 保证；确保；担保"
+        },
+        {
+          "word": "landscape",
+          "zh": "n. （陆上，尤指乡村的）风景"
+        },
+        {
+          "word": "generous",
+          "zh": "adj. 慷慨的；大方的；丰富的"
+        },
+        {
+          "word": "butter",
+          "zh": "n. 黄油；奶油 vt. 涂黄油于"
+        },
+        {
+          "word": "honey",
+          "zh": "n. 蜂蜜"
+        },
+        {
+          "word": "ancestor",
+          "zh": "n. 祖宗；祖先"
+        },
+        {
+          "word": "position",
+          "zh": "n. 位置；姿态；职位 vt. 安装；安置"
+        },
+        {
+          "word": "courtyard",
+          "zh": "n. 庭院；院子"
+        },
+        {
+          "word": "snack",
+          "zh": "n. 点心；小吃"
+        },
+        {
+          "word": "eager",
+          "zh": "adj. 热切的；渴望的"
+        },
+        {
+          "word": "poet",
+          "zh": "n. 诗人"
+        },
+        {
+          "word": "county",
+          "zh": "n. （英国、爱尔兰的）郡；（美国的）县"
+        },
+        {
+          "word": "feast",
+          "zh": "n. 盛宴；宴会；节日"
+        },
+        {
+          "word": "roll",
+          "zh": "vi. & vt. （使）翻滚；（使）滚动 n. 卷（轴）；翻滚"
+        },
+        {
+          "word": "dot",
+          "zh": "n. 点；小（圆）点 vt. 加点；遍布"
+        },
+        {
+          "word": "cattle",
+          "zh": "n. 牛"
+        },
+        {
+          "word": "roar",
+          "zh": "vi. & n. 吼叫；咆哮"
+        },
+        {
+          "word": "ocean",
+          "zh": "n. 大海；海洋"
+        },
+        {
+          "word": "scent",
+          "zh": "n. 气味；气息"
+        },
+        {
+          "word": "greet",
+          "zh": "vt. 问候；迎接"
+        },
+        {
+          "word": "pub",
+          "zh": "n. 酒吧；酒馆"
+        },
+        {
+          "word": "wine",
+          "zh": "n. 葡萄酒；果酒"
+        },
+        {
+          "word": "beer",
+          "zh": "n. （一杯）啤酒"
+        },
+        {
+          "word": "stew",
+          "zh": "n. 炖菜（有肉和蔬菜） vt. & vi. 炖；煨"
+        },
+        {
+          "word": "custom",
+          "zh": "n. 风俗；习俗；习惯"
+        },
+        {
+          "word": "sensory",
+          "zh": "adj. 感觉的；感官的"
+        },
+        {
+          "word": "striking",
+          "zh": "adj. 引人注目的；显著的"
+        },
+        {
+          "word": "transition",
+          "zh": "n. 过渡；转变；变迁"
+        },
+        {
+          "word": "achievement",
+          "zh": "n. 成就；成绩；达到"
+        },
+        {
+          "word": "crowd",
+          "zh": "n. 人群；一群人；民众 vt. 挤满；使……拥挤"
+        },
+        {
+          "word": "Wales",
+          "zh": "威尔士（英国）"
+        },
+        {
+          "word": "Scotland",
+          "zh": "苏格兰（英国）"
+        },
+        {
+          "word": "Northern Ireland",
+          "zh": "北爱尔兰（英国）"
+        },
+        {
+          "word": "Anglo-Saxon",
+          "zh": "盎格鲁—撒克逊人"
+        },
+        {
+          "word": "Viking",
+          "zh": "n. 维京人；北欧海盗"
+        },
+        {
+          "word": "the Normans",
+          "zh": "诺曼人"
+        },
+        {
+          "word": "Battle of Hastings",
+          "zh": "黑斯廷斯战役"
+        },
+        {
+          "word": "Roman",
+          "zh": "adj. 古罗马的；罗马的 n. 古罗马人；罗马市民"
+        },
+        {
+          "word": "Van Gogh",
+          "zh": "凡·高（又译“梵高”；荷兰画家）"
+        },
+        {
+          "word": "the Emerald Isle",
+          "zh": "绿宝石岛（爱尔兰的别称）"
+        },
+        {
+          "word": "Irish",
+          "zh": "adj. 爱尔兰的；爱尔兰人（或语）的 n. 爱尔兰语"
+        }
+      ],
+      "patterns": [
+        "I was amazed/surprised to find ...",
+        "What a pity! / How disappointing!",
+        "have/get + 宾语 + 过去分词",
+        "The ... built in ... is ...",
+        "When you ..., you can see/hear/smell ..."
+      ],
+      "topics": [
+        "孔子与曲阜",
+        "英国国名的由来",
+        "历史名城平遥",
+        "爱尔兰的风景与传统"
+      ],
+      "grammar": [
+        "过去分词（一）作定语和宾语补足语",
+        "连读"
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit 5 Music",
+      "theme": "音乐",
+      "book_pages": "49-60",
+      "sections": [
+        {
+          "name": "Listening and Speaking",
+          "page": 50,
+          "content": "Music preferences（Paraphrase；Talking about preferences）"
+        },
+        {
+          "name": "Reading and Thinking",
+          "page": 52,
+          "content": "The Virtual Choir（Scan）"
+        },
+        {
+          "name": "Discovering Useful Structures",
+          "page": 54,
+          "content": "Past participles (2) as the predicative and the adverbial"
+        },
+        {
+          "name": "Listening and Talking",
+          "page": 55,
+          "content": "Music festival announcement"
+        },
+        {
+          "name": "Reading for Writing",
+          "page": 56,
+          "content": "A Speech About the Impact of Music（写作：A speech about how music can change a person's life）"
+        },
+        {
+          "name": "Assessing Your Progress",
+          "page": 58,
+          "content": ""
+        },
+        {
+          "name": "*Project",
+          "page": 59,
+          "content": "Explore interesting aspects about music"
+        },
+        {
+          "name": "*Video Time",
+          "page": 60,
+          "content": "World Music"
+        }
+      ],
+      "knowledge": [
+        {
+          "code": "english.sh-b2.v1.u5.k1",
+          "point": "听采访并用复述理解音乐偏好",
+          "pages": "50-51"
+        },
+        {
+          "code": "english.sh-b2.v1.u5.k2",
+          "point": "寻读了解虚拟合唱团的起源与意义",
+          "pages": "52-53"
+        },
+        {
+          "code": "english.sh-b2.v1.u5.k3",
+          "point": "用过去分词作表语与状语描述情感",
+          "pages": "54"
+        },
+        {
+          "code": "english.sh-b2.v1.u5.k4",
+          "point": "听音乐节通知并商量参加计划",
+          "pages": "55"
+        },
+        {
+          "code": "english.sh-b2.v1.u5.k5",
+          "point": "写演讲稿并运用修辞手法",
+          "pages": "56-57"
+        },
+        {
+          "code": "english.sh-b2.v1.u5.k6",
+          "point": "探索音乐的某一方面并展示",
+          "pages": "59"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "classical",
+          "zh": "adj. 古典的；经典的"
+        },
+        {
+          "word": "hip-hop",
+          "zh": "n. 嘻哈音乐；嘻哈文化"
+        },
+        {
+          "word": "techno",
+          "zh": "n. 泰克诺音乐（一种电子音乐）"
+        },
+        {
+          "word": "energy",
+          "zh": "n. 能源；能量；精力"
+        },
+        {
+          "word": "soul",
+          "zh": "n. 灵魂；心灵"
+        },
+        {
+          "word": "bagpipes",
+          "zh": "n. [pl.] 风笛"
+        },
+        {
+          "word": "stringed",
+          "zh": "adj. 有弦的"
+        },
+        {
+          "word": "stringed instrument",
+          "zh": "弦乐器"
+        },
+        {
+          "word": "virtual",
+          "zh": "adj. 很接近的；事实上的；虚拟的"
+        },
+        {
+          "word": "virtual choir",
+          "zh": "虚拟合唱团"
+        },
+        {
+          "word": "composition",
+          "zh": "n. 成分；（音乐、艺术、诗歌的）作品"
+        },
+        {
+          "word": "opportunity",
+          "zh": "n. 机会；时机"
+        },
+        {
+          "word": "perform",
+          "zh": "vi. & vt. 表演；履行；执行"
+        },
+        {
+          "word": "performance",
+          "zh": "n. 表演；演技；表现"
+        },
+        {
+          "word": "performer",
+          "zh": "n. 表演者；演员"
+        },
+        {
+          "word": "onto",
+          "zh": "prep. （朝）向"
+        },
+        {
+          "word": "studio",
+          "zh": "n. 演播室；（音乐的）录音棚；工作室"
+        },
+        {
+          "word": "ordinary",
+          "zh": "adj. 普通的；平凡的"
+        },
+        {
+          "word": "enable",
+          "zh": "vt. 使能够；使可能"
+        },
+        {
+          "word": "prove",
+          "zh": "vt. 证明；展现"
+        },
+        {
+          "word": "award",
+          "zh": "vt. 授予 n. 奖品"
+        },
+        {
+          "word": "composer",
+          "zh": "n. 作曲者；作曲家"
+        },
+        {
+          "word": "conductor",
+          "zh": "n. （乐队、合唱团等的）指挥；（公共汽车的）售票员"
+        },
+        {
+          "word": "fall in love with",
+          "zh": "爱上"
+        },
+        {
+          "word": "original",
+          "zh": "adj. 原来的；独创的；原作的 n. 原件；原作"
+        },
+        {
+          "word": "phenomenon",
+          "zh": "（pl. phenomena ） n. 现象"
+        },
+        {
+          "word": "stage",
+          "zh": "n. （发展或进展的）时期；阶段； （多指剧场中的）舞台"
+        },
+        {
+          "word": "altogether",
+          "zh": "adv.（用以强调）全部；总共"
+        },
+        {
+          "word": "thus",
+          "zh": "adv. 如此；因此"
+        },
+        {
+          "word": "band",
+          "zh": "n. 乐队；带子"
+        },
+        {
+          "word": "rap",
+          "zh": "n. 快速敲击；说唱音乐 vi. & vt. 敲击；（说唱歌中的）念白"
+        },
+        {
+          "word": "nowadays",
+          "zh": "adv. 现在；目前"
+        },
+        {
+          "word": "gradual",
+          "zh": "adj. 逐渐的；渐进的"
+        },
+        {
+          "word": "capable",
+          "zh": "adj. 有能力的；有才能的"
+        },
+        {
+          "word": "relief",
+          "zh": "n. （焦虑、痛苦的）减轻或消除； （不快过后的）宽慰、轻松或解脱"
+        },
+        {
+          "word": "cure",
+          "zh": "vt. 治愈；治好（疾病）；解决（问题） n. 药物；治疗；（解决问题、改善糟糕情况的）措施"
+        },
+        {
+          "word": "absorbed in sth/sb",
+          "zh": "被……吸引住；专心致志"
+        },
+        {
+          "word": "previous",
+          "zh": "adj. 先前的；以往的"
+        },
+        {
+          "word": "unemployed",
+          "zh": "adj. 失业的；待业的"
+        },
+        {
+          "word": "romantic",
+          "zh": "adj. 浪漫的 n. 浪漫的人"
+        },
+        {
+          "word": "album",
+          "zh": "n. 相册；集邮簿；音乐专辑"
+        },
+        {
+          "word": "impact",
+          "zh": "n. 巨大影响；强大作用；冲击力"
+        },
+        {
+          "word": "aim",
+          "zh": "n. 目的；目标 vi. & vt. 力求达到；力争做到；瞄准 vt. 目的是；旨在"
+        },
+        {
+          "word": "set sth up",
+          "zh": "安装好（设备或机器）"
+        },
+        {
+          "word": "equipment",
+          "zh": "n. 设备；装备"
+        },
+        {
+          "word": "try out",
+          "zh": "参加……选拔（或试演）"
+        },
+        {
+          "word": "talent",
+          "zh": "n. 天才；天资；天赋"
+        },
+        {
+          "word": "piano",
+          "zh": "n. 钢琴"
+        },
+        {
+          "word": "assume",
+          "zh": "vt. 以为；假设"
+        },
+        {
+          "word": "addition",
+          "zh": "n. 添加；加法；增加物"
+        },
+        {
+          "word": "in addition (to sb/sth)",
+          "zh": "除……以外（还）"
+        },
+        {
+          "word": "disease",
+          "zh": "n. （疾）病"
+        },
+        {
+          "word": "ache",
+          "zh": "vi. & n. 疼痛"
+        },
+        {
+          "word": "treatment",
+          "zh": "n. 治疗；对待；处理"
+        },
+        {
+          "word": "from (then) on",
+          "zh": "从（那）时起"
+        },
+        {
+          "word": "lean",
+          "zh": "vt. （leant/leaned, leant/leaned）依靠；倾斜"
+        },
+        {
+          "word": "get through",
+          "zh": "（设法）处理；完成"
+        },
+        {
+          "word": "moreover",
+          "zh": "adv. 而且；此外"
+        },
+        {
+          "word": "satisfaction",
+          "zh": "n. 满足；满意；欣慰"
+        },
+        {
+          "word": "being",
+          "zh": "n. 身心；存在；生物"
+        },
+        {
+          "word": "various",
+          "zh": "adj. 各种不同的；各种各样的"
+        },
+        {
+          "word": "somehow",
+          "zh": "adv. 以某种方式（或方法）；不知怎么地"
+        },
+        {
+          "word": "rhetorical",
+          "zh": "adj. 修辞的"
+        },
+        {
+          "word": "metaphor",
+          "zh": "n. 暗喻；隐喻"
+        },
+        {
+          "word": "personification",
+          "zh": "n. 拟人；人格化；化身"
+        },
+        {
+          "word": "repetition",
+          "zh": "n. 重复；重做"
+        },
+        {
+          "word": "simile",
+          "zh": "n. 明喻"
+        },
+        {
+          "word": "outline",
+          "zh": "n. & vt. 概述；概要"
+        },
+        {
+          "word": "reaction",
+          "zh": "n. 反应；回应"
+        },
+        {
+          "word": "Eric Whitacre",
+          "zh": "埃里克·惠塔克"
+        },
+        {
+          "word": "Nevada",
+          "zh": "内华达州（美国）"
+        },
+        {
+          "word": "Mozart",
+          "zh": "莫扎特（奥地利作曲家）"
+        },
+        {
+          "word": "Lux Aurumque",
+          "zh": "《金色光芒》（歌曲名）"
+        },
+        {
+          "word": "UNICEF",
+          "zh": "abbr. United Nations Children’s Fund 联合国儿童基金会"
+        },
+        {
+          "word": "Las Vegas",
+          "zh": "拉斯维加斯（美国城市）"
+        },
+        {
+          "word": "John A. Logan",
+          "zh": "约翰·洛根"
+        }
+      ],
+      "patterns": [
+        "What kind of music do you like? — I prefer ... to ...",
+        "I'm into ... / I'm a big fan of ...",
+        "Moved by ..., he ... / Born in ..., she ...",
+        "... was so ... that ...",
+        "Music can help us ..."
+      ],
+      "topics": [
+        "音乐类型与喜好",
+        "虚拟合唱团",
+        "音乐节",
+        "音乐改变人生"
+      ],
+      "grammar": [
+        "过去分词（二）作表语和状语",
+        "不完全爆破"
+      ]
+    }
+  ],
+  "gaps": [
+    "单元词表含大量一词多义（同一词条有 n./vt./vi. 多个释义），现有 vocab_card 与 recognize 按单义配对设计，无法考查按语境选义。",
+    "阅读篇幅为 600–900 词的语篇并配略读、寻读、推断等策略训练；现有 passage 玩法面向短文单题，承载不了分段任务与策略练习。",
+    "各单元 Reading for Writing 要求写建议信、新闻报道、议论文等完整篇章；现有玩法只有选择、配对、句型转换，没有写作提交与评分。",
+    "语音板块涉及连读、失去爆破、句子重音、语调等语流现象；read_along 只做跟读，不能判断重音与语调是否正确。",
+    "*Project 与 *Video Time 为小组项目和视频观看任务，现有玩法没有视频播放与小组协作形态。",
+    "Unit 2 海报写作、Unit 5 演讲稿修辞分析属多模态/修辞任务，现有玩法无图文设计或修辞辨认。"
+  ],
+  "notes": [
+    "偏移核对：README 统计偏移 7；用目录页所列页码与正文页眉、单元首页（各单元板块标题所在 PDF 页）逐一核对，全部一致，偏移取 7。",
+    "书后 Words and Expressions in Each Unit 已按单元完整录入 knowledge.json 的 vocabulary（含专有名词与短语，共 387 条）；音标在 PDF 文字层中为符号字体乱码，未录入。",
+    "词表注明“黑体为课标词和短语、白体为非课标词”，但 PDF 文字层不保留字体粗细，无法区分，故未标 core；如需标注须对照课标词汇表另行补充。",
+    "目录页（PDF 第 5–6 页）为多栏表格，文字层顺序错乱；板块对应关系以正文各页板块标题为准整理。",
+    "patterns、grammar、knowledge 为自写概括，不含课文、对话原句。",
+    "gaps 对照现有 apps/english/lib 玩法：vocab_card / recognize / match_game / falling_round / word_uno / twenty_questions / choose / listen_choose / dialogue / transform / passage / read_along / sentence_card / grammar_note。"
+  ]
+}
