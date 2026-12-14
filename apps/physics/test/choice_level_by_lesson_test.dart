@@ -32,9 +32,9 @@ void main() {
   });
 
   test('尚未按课标注的题库：筛选返回全部题目，入口不会变空', () {
-    final level = _load('ch04-application.json');
+    final level = _load('ch05-lens-application.json');
     expect(
-      level.forLesson(lessonKey(4, 3)).questions.length,
+      level.forLesson(lessonKey(5, 3)).questions.length,
       level.questions.length,
     );
   });
