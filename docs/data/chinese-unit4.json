@@ -151,7 +151,79 @@
         "lesson": 11
       }
     ],
-    "question": "选出偏旁为「口」的字"
+    "question": "选出偏旁为「口」的字",
+    "lessonGroups": [
+      {
+        "lesson": 11,
+        "question": "选出偏旁为「艹」的字",
+        "targets": [
+          {
+            "id": "g11-t-hu",
+            "char": "葫",
+            "radical": "艹",
+            "lesson": 11
+          },
+          {
+            "id": "g11-t-kui",
+            "char": "葵",
+            "radical": "艹",
+            "lesson": 11
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g11-d-jue",
+            "char": "掘",
+            "radical": "扌",
+            "lesson": 11
+          },
+          {
+            "id": "g11-d-shou",
+            "char": "瘦",
+            "radical": "疒",
+            "lesson": 11
+          },
+          {
+            "id": "g11-d-lian",
+            "char": "怜",
+            "radical": "忄",
+            "lesson": 11
+          }
+        ]
+      },
+      {
+        "lesson": 13,
+        "question": "选出偏旁为「犭」的字",
+        "targets": [
+          {
+            "id": "g13-t-fan",
+            "char": "犯",
+            "radical": "犭",
+            "lesson": 13
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g13-d-zha",
+            "char": "渣",
+            "radical": "氵",
+            "lesson": 13
+          },
+          {
+            "id": "g13-d-you",
+            "char": "诱",
+            "radical": "讠",
+            "lesson": 13
+          },
+          {
+            "id": "g13-d-ji",
+            "char": "纪",
+            "radical": "纟",
+            "lesson": 13
+          }
+        ]
+      }
+    ]
   },
   "stepSentenceFill": {
     "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 4 单元生字组成的词。",

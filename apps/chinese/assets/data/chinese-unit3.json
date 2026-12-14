@@ -101,6 +101,18 @@
         "char": "陌",
         "radical": "阝",
         "lesson": 10
+      },
+      {
+        "id": "c-miao",
+        "char": "喵",
+        "radical": "口",
+        "lesson": 8
+      },
+      {
+        "id": "c-feng",
+        "char": "缝",
+        "radical": "纟",
+        "lesson": 8
       }
     ]
   },
@@ -123,6 +135,12 @@
         "char": "记",
         "radical": "讠",
         "lesson": 10
+      },
+      {
+        "id": "t-tan",
+        "char": "谈",
+        "radical": "讠",
+        "lesson": 9
       }
     ],
     "distractors": [
@@ -151,7 +169,47 @@
         "lesson": 10
       }
     ],
-    "question": "选出偏旁为「讠」的字"
+    "question": "选出偏旁为「讠」的字",
+    "lessonGroups": [
+      {
+        "lesson": 8,
+        "question": "选出偏旁为「口」的字",
+        "targets": [
+          {
+            "id": "g8-t-e",
+            "char": "哦",
+            "radical": "口",
+            "lesson": 8
+          },
+          {
+            "id": "g8-t-miao",
+            "char": "喵",
+            "radical": "口",
+            "lesson": 8
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g8-d-mi",
+            "char": "眯",
+            "radical": "目",
+            "lesson": 8
+          },
+          {
+            "id": "g8-d-feng",
+            "char": "缝",
+            "radical": "纟",
+            "lesson": 8
+          },
+          {
+            "id": "g8-d-ou",
+            "char": "偶",
+            "radical": "亻",
+            "lesson": 8
+          }
+        ]
+      }
+    ]
   },
   "stepSentenceFill": {
     "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 3 单元生字组成的词。",
@@ -336,6 +394,17 @@
           "疯"
         ],
         "answerIndex": 2
+      },
+      {
+        "id": "tr7",
+        "lesson": 8,
+        "sentence": "我们只是___去公园散步，并不是每天都去。",
+        "options": [
+          "偶尔",
+          "喵喵",
+          "缝补"
+        ],
+        "answerIndex": 0
       }
     ]
   },

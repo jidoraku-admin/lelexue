@@ -55,6 +55,30 @@
         "char": "逢",
         "pinyin": "féng",
         "lesson": 17
+      },
+      {
+        "id": "rong",
+        "char": "融",
+        "pinyin": "róng",
+        "lesson": 18
+      },
+      {
+        "id": "jin",
+        "char": "浸",
+        "pinyin": "jìn",
+        "lesson": 18
+      },
+      {
+        "id": "mao",
+        "char": "贸",
+        "pinyin": "mào",
+        "lesson": 19
+      },
+      {
+        "id": "kui",
+        "char": "愧",
+        "pinyin": "kuì",
+        "lesson": 19
       }
     ]
   },
@@ -101,6 +125,24 @@
         "char": "睬",
         "radical": "目",
         "lesson": 17
+      },
+      {
+        "id": "c-lan",
+        "char": "懒",
+        "radical": "忄",
+        "lesson": 16
+      },
+      {
+        "id": "c-ao",
+        "char": "澳",
+        "radical": "氵",
+        "lesson": 19
+      },
+      {
+        "id": "c-ban",
+        "char": "扮",
+        "radical": "扌",
+        "lesson": 19
       }
     ]
   },
@@ -123,6 +165,24 @@
         "char": "渔",
         "radical": "氵",
         "lesson": 17
+      },
+      {
+        "id": "t-dan",
+        "char": "淡",
+        "radical": "氵",
+        "lesson": 16
+      },
+      {
+        "id": "t-jin",
+        "char": "浸",
+        "radical": "氵",
+        "lesson": 18
+      },
+      {
+        "id": "t-ao",
+        "char": "澳",
+        "radical": "氵",
+        "lesson": 19
       }
     ],
     "distractors": [
@@ -265,6 +325,17 @@
           "卖"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "sf11",
+        "lesson": 19,
+        "sentence": "班长召集大家___班会的事情，每个人都发了言。",
+        "options": [
+          "赠送",
+          "商议",
+          "扮演"
+        ],
+        "answerIndex": 1
       }
     ]
   },
@@ -336,6 +407,28 @@
           "药"
         ],
         "answerIndex": 2
+      },
+      {
+        "id": "tr7",
+        "lesson": 19,
+        "sentence": "他知道自己做错了事，心里感到十分___。",
+        "options": [
+          "惭愧",
+          "赠送",
+          "幻想"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr8",
+        "lesson": 19,
+        "sentence": "联欢会上，小明___大灰狼，大家笑个不停。",
+        "options": [
+          "扮演",
+          "议论",
+          "贸易"
+        ],
+        "answerIndex": 0
       }
     ]
   },
