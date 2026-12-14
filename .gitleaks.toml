@@ -1,0 +1,16 @@
+# 联调自测 F-3（S-45-b）用的 gitleaks 配置：沿用默认规则，只精确放行已核实的误报。
+# 2026-12-14 总监核实：以下命中都不是密钥（见 #3088）。
+[extend]
+useDefault = true
+
+[allowlist]
+description = "已核实的误报：学科数据键名、知识点键名、服务端测试里的合成令牌"
+# Java 服务的测试代码只用合成数据（0076），其中的假令牌不是密钥
+paths = ['''^services/[^/]+/src/test/''']
+regexTarget = "line"
+regexes = [
+  # 化学实验数据的现象键名，如 "phenomenonKey": "u3_x3_1_phenolphthalein"
+  '''"phenomenonKey"\s*:\s*"u\d+_[a-z0-9_]+"''',
+  # 数学知识点键名，如 key: 'u06_same_denominator_b'
+  '''^\s*key:\s*'u\d+_[a-z0-9_]+',?\s*$''',
+]

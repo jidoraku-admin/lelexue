@@ -47,8 +47,10 @@ jobs:
           set -o pipefail
           curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar xz gitleaks
           # 在构建前扫描干净检出，避免把 build/ 产物算进去；只列规则与文件位置，不输出密钥内容
-          ./gitleaks dir . --no-banner --redact --report-format json --report-path "$RUNNER_TEMP/f3.json" 2>&1 | tail -5 | tee "$RUNNER_TEMP/f3.txt"
-          rc=${PIPESTATUS[0]}
+          # bash -e 下管道失败会直接退出、跳过后面的位置列表，所以先取退出码
+          rc=0
+          ./gitleaks dir . --no-banner --redact --report-format json --report-path "$RUNNER_TEMP/f3.json" > "$RUNNER_TEMP/f3.log" 2>&1 || rc=$?
+          tail -5 "$RUNNER_TEMP/f3.log" | tee "$RUNNER_TEMP/f3.txt"
           python3 -c "
           import json,collections
           r=json.load(open('$RUNNER_TEMP/f3.json'))
