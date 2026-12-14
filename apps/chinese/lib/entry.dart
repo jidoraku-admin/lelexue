@@ -6,6 +6,7 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'data/concept_animations.dart';
@@ -95,9 +96,6 @@ const List<String> chineseSteps = [
 /// 单元对应的剧情章：第 1 单元为第 1–3 章，第 N 单元（N≥2）为第 N+2 章（CH-50）。
 List<int> storyChaptersOf(int unit) => unit == 1 ? const [1, 2, 3] : [unit + 2];
 
-// 共通尚未提供持久存储实现（S-38），暂用进程内存储：同一次运行内重进入口可恢复。
-final ProgressStorage _sharedStorage = InMemoryProgressStorage();
-
 /// hub 调用的语文入口（契约 #141 第 2 节）。
 ///
 /// 只接收 [userId] 与 [subject]，返回时调用 [onExit]，由 hub 回到入口页。
@@ -129,7 +127,8 @@ Widget buildSubjectEntry({
     wordChainLoader:
         wordChainLoader ?? () => loadWordChainRounds(currentChineseUnit),
     masteryLoader: masteryLoader ?? loadChineseMastery,
-    storage: storage ?? _sharedStorage,
+    // CH-60-e：默认取 hub 注入的持久化存储（S-47-a），重启不清空；未注入时回退进程内存储。
+    storage: storage ?? ProgressStorageHolder.current,
     masterySender: masterySender ?? createMasterySender(),
     knowledgeMapLoader: knowledgeMapLoader ?? loadChineseKnowledgeMap,
     minorStateTransport: minorStateTransport ?? createMinorStateTransport(),
