@@ -23,7 +23,11 @@ class Unit01Loader extends StatefulWidget {
     this.loadSource,
     this.loadAsset,
     this.onMasteryDrafts,
+    this.applyOnly = false,
   });
+
+  /// 按课的应用挑战步骤（MA-43-c）：只读应用题文件，直接进入 2★ 作答。
+  final bool applyOnly;
 
   /// 教材单元号，默认第 1 单元。
   final int unitNo;
@@ -64,6 +68,18 @@ class _Unit01LoaderState extends State<Unit01Loader> {
       throw StateError('第 ${widget.unitNo} 单元尚无题目数据');
     }
     final read = widget.loadAsset ?? loadMathAsset;
+    if (widget.applyOnly) {
+      final applyFile = spec.applyDataFile;
+      if (applyFile == null) {
+        throw StateError('第 ${widget.unitNo} 单元尚无应用题数据');
+      }
+      final apply = parseUnit01Items(
+        await read(applyFile),
+        allowedGames: spec.allowedGames,
+      );
+      _apply = apply;
+      return apply;
+    }
     final source = await (widget.loadSource ?? () => read(file))();
     _loadApply(spec);
     return parseUnit01Items(source, allowedGames: spec.allowedGames);
@@ -78,8 +94,10 @@ class _Unit01LoaderState extends State<Unit01Loader> {
     }
     try {
       final read = widget.loadAsset ?? loadMathAsset;
-      final apply = parseUnit01Items(await read(applyFile),
-          allowedGames: spec.allowedGames);
+      final apply = parseUnit01Items(
+        await read(applyFile),
+        allowedGames: spec.allowedGames,
+      );
       if (mounted) setState(() => _apply = apply);
     } catch (_) {
       // 读取失败不影响 1★ 题。
@@ -101,6 +119,7 @@ class _Unit01LoaderState extends State<Unit01Loader> {
           child: Unit01Page(
             items: snapshot.data!,
             applyItems: _apply,
+            startInApply: widget.applyOnly,
             spec: unitSpecFor(widget.unitNo),
             onMasteryDrafts: widget.onMasteryDrafts,
           ),

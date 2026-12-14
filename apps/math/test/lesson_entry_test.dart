@@ -1,0 +1,178 @@
+// MA-43-c：入口 单元 → 课 → 该课掌握步骤；题目按课筛选；星级按课显示并兼容旧进度。
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_math/progress/math_progress.dart';
+import 'package:lelexue_math/unit01/items_loader.dart';
+import 'package:lelexue_math/units/lesson_manifest.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_store.dart';
+
+import 'lesson_nav.dart';
+
+Widget _app({bool unlockAll = false, InMemoryProgressStorage? storage}) =>
+    MaterialApp(
+      home: mathEntryForTest(
+        userId: UserId('lesson-test'),
+        playIsland1Intro: false,
+        unlockAllLessons: unlockAll,
+        storage: storage,
+      ),
+    );
+
+Future<void> _openUnit(WidgetTester tester, int unit) async {
+  final key = unit == 1 ? 'math-unit01' : 'math-island-$unit';
+  await tester.scrollUntilVisible(find.byKey(Key(key)), 100);
+  await tester.tap(find.byKey(Key(key)));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('单元页列出该单元每一课，第 1 课开放、其后锁定', (tester) async {
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+    await _openUnit(tester, 1);
+    for (final l in lessonsOfUnit(1)) {
+      expect(find.byKey(Key('math-lesson-1-${l.lessonNo}')), findsOneWidget);
+      expect(find.text('第 ${l.lessonNo} 课 ${l.name}'), findsOneWidget);
+    }
+    expect(find.byIcon(Icons.menu_book), findsOneWidget);
+    expect(find.byIcon(Icons.lock), findsNWidgets(2));
+    expect(
+      tester.widget<Text>(find.byKey(const Key('lesson-stars-1-1'))).data,
+      '☆☆',
+    );
+
+    // 点锁定的课：只提示，不进入。
+    await tester.tap(find.byKey(const Key('math-lesson-1-2')));
+    await tester.pump();
+    expect(find.byKey(const Key('lesson-locked-toast')), findsOneWidget);
+    expect(find.byKey(const Key('lesson-step-observe')), findsNothing);
+  });
+
+  testWidgets('课页只列该课有题的步骤：第 1 单元第 1 课有基础、应用与方块搭建，无找被挡方块', (tester) async {
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+    await _openUnit(tester, 1);
+    await tester.tap(find.byKey(const Key('math-lesson-1-1')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('lesson-step-observe')), findsOneWidget);
+    expect(find.byKey(const Key('lesson-step-apply')), findsOneWidget);
+    expect(find.byKey(const Key('lesson-step-build')), findsOneWidget);
+    expect(find.byKey(const Key('lesson-step-occlusion')), findsNothing);
+    expect(find.byKey(const Key('lesson-step-length')), findsNothing);
+  });
+
+  testWidgets('题目按课筛选：第 1 课只出 k001、k002 的题（共 10 题）', (tester) async {
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+    await _openUnit(tester, 1);
+    await enterLessonStep(tester, 1, 1);
+    final prompts = <String>{};
+    for (var i = 0; i < 10; i++) {
+      prompts.add(tester.widget<Text>(find.byKey(const Key('prompt'))).data!);
+      await tester.tap(
+        find
+            .byWidgetPredicate(
+              (w) =>
+                  w is ElevatedButton && w.key.toString().contains('option-'),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('下一题'));
+      await tester.pumpAndSettle();
+    }
+    expect(prompts.length, 10);
+    // 做完 10 题就结算，没有混入第 2、3 课的题。
+    expect(find.byKey(const Key('summary')), findsOneWidget);
+  });
+
+  testWidgets('应用挑战步骤直接从应用题开始，只含本课知识点', (tester) async {
+    // 第 2 岛 2 级开放：先放入 30 点经验。
+    final storage = InMemoryProgressStorage();
+    await MathProgressRepository(
+      storage,
+      userId: UserId('lesson-test'),
+    ).save(const MathProgress(xp: 30).toLedger());
+    await tester.pumpWidget(_app(unlockAll: true, storage: storage));
+    await tester.pumpAndSettle();
+    await _openUnit(tester, 2);
+    await enterLessonStep(tester, 2, 3, step: 'apply'); // k003 k004，各 6 题
+    var n = 0;
+    while (find.byKey(const Key('prompt')).evaluate().isNotEmpty && n < 30) {
+      await tester.tap(
+        find
+            .byWidgetPredicate(
+              (w) =>
+                  w is ElevatedButton && w.key.toString().contains('option-'),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('下一题'));
+      await tester.pumpAndSettle();
+      n++;
+    }
+    expect(n, 12);
+    expect(find.byKey(const Key('apply-summary')), findsOneWidget);
+  });
+
+  testWidgets('旧进度兼容：已有的知识点记录映射到所属课星级，下一课随之开放', (tester) async {
+    final storage = InMemoryProgressStorage();
+    final user = UserId('lesson-test');
+    await MathProgressRepository(storage, userId: user).save(
+      const MathProgress(
+        xp: 60,
+        awarded: {
+          'math.g3.v1.u01.k001|1',
+          'math.g3.v1.u01.k002|1',
+          'math.g3.v1.u01.k001|2',
+          'math.g3.v1.u01.k002|2',
+        },
+      ).toLedger(),
+    );
+    await tester.pumpWidget(_app(storage: storage));
+    await tester.pumpAndSettle();
+    await _openUnit(tester, 1);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('lesson-stars-1-1'))).data,
+      '★★',
+    );
+    // 第 1 课已 ≥1★，第 2 课开放；第 3 课仍锁。
+    expect(find.byIcon(Icons.lock), findsOneWidget);
+    expect(find.byIcon(Icons.menu_book), findsNWidgets(2));
+  });
+
+  testWidgets('做完一课回到课列表，星级刷新且下一课开放', (tester) async {
+    final answers = {
+      for (final i in parseUnit01Items(
+        File('assets/data/math-g3-unit01-items.json').readAsStringSync(),
+      ))
+        i.prompt: i.answer,
+    };
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+    await _openUnit(tester, 1);
+    await enterLessonStep(tester, 1, 1);
+    for (var i = 0; i < 10; i++) {
+      final prompt = tester.widget<Text>(find.byKey(const Key('prompt'))).data!;
+      await tester.tap(find.byKey(Key('option-${answers[prompt]}')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('下一题'));
+      await tester.pumpAndSettle();
+    }
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('lesson-list-1')), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('lesson-stars-1-1'))).data,
+      '★☆',
+    );
+    // 第 2 课随之开放，第 3 课仍锁。
+    expect(find.byIcon(Icons.lock), findsOneWidget);
+  });
+}

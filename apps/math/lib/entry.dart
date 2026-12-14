@@ -22,6 +22,9 @@ import 'unlock/island_unlock.dart';
 import 'unlock/tool_unlock.dart';
 import 'tools/tool_pages.dart';
 import 'unit01/unit01_loader.dart';
+import 'units/lesson_manifest.dart';
+import 'units/lesson_pages.dart';
+import 'units/lesson_progress.dart';
 import 'units/unit_manifest.dart';
 import 'xp/xp_effects.dart';
 import 'xp/xp_ledger.dart';
@@ -60,6 +63,7 @@ class MathEntry extends StatefulWidget {
     this.masterySender,
     this.playIsland1Intro = true,
     this.playIsland2Unlock = true,
+    this.unlockAllLessons = mathUnlockAll,
   });
 
   final UserId userId;
@@ -98,6 +102,9 @@ class MathEntry extends StatefulWidget {
   /// 第 2 岛首次开放时，升级特效结束后播放解锁过场（MA-10-c，可跳过）；测试可关闭。
   final bool playIsland2Unlock;
 
+  /// 全部课开放（LELEXUE_UNLOCK_ALL 同口径；测试可显式打开）。
+  final bool unlockAllLessons;
+
   @override
   State<MathEntry> createState() => _MathEntryState();
 }
@@ -127,6 +134,7 @@ class _MathEntryState extends State<MathEntry> {
     });
   }
 
+  // MA-43-c：单元 → 课 → 该课掌握步骤。单元页是课列表，题目按课所挂知识点筛选。
   void _openUnit(UnitSpec spec) {
     final nav = Navigator.of(context);
     void openUnit() => nav.push(
@@ -136,12 +144,12 @@ class _MathEntryState extends State<MathEntry> {
             title: Text('${mathUnitLabel(spec.unitNo)} ${spec.title}'),
             actions: [if (spec.tool != null) _toolButton(spec)],
           ),
-          body: Unit01Loader(
+          body: LessonListPage(
             unitNo: spec.unitNo,
-            // 第 1 单元可由 hub 注入读取方式；其他单元按清单的数据文件读取。
-            loadSource: spec.unitNo == 1 ? widget.loadUnit01Source : null,
-            loadAsset: widget.loadAsset ?? loadMathAsset,
-            onMasteryDrafts: _onMasteryDrafts,
+            read: _readLessonSource,
+            awardedKeys: () => _ledger.awardedKeys,
+            openStep: _openLessonStep,
+            unlockAll: widget.unlockAllLessons,
           ),
         ),
       ),
@@ -159,6 +167,95 @@ class _MathEntryState extends State<MathEntry> {
             nav.pop();
             openUnit();
           },
+        ),
+      ),
+    );
+  }
+
+  // 读取某单元某步骤的全部题目数据（未按课筛选）；该单元没有这种步骤时返回 null。
+  Future<String?> _readLessonSource(int unitNo, LessonStepKind kind) async {
+    final spec = unitSpecFor(unitNo);
+    final read = widget.loadAsset ?? loadMathAsset;
+    Future<String> pkg(String path) =>
+        rootBundle.loadString(packageAssetPath(path));
+    switch (kind) {
+      case LessonStepKind.observe:
+        if (spec?.dataFile == null) return null;
+        if (unitNo == 1 && widget.loadUnit01Source != null) {
+          return widget.loadUnit01Source!();
+        }
+        return read(spec!.dataFile!);
+      case LessonStepKind.apply:
+        final f = spec?.applyDataFile;
+        return f == null ? null : read(f);
+      case LessonStepKind.build:
+        if (unitNo != 1) return null;
+        return (widget.loadBuildSource ?? () => pkg(buildItemsAssetPath))();
+      case LessonStepKind.occlusion:
+        if (unitNo != 1) return null;
+        return (widget.loadOcclusionSource ??
+            () => pkg(occlusionItemsAssetPath))();
+      case LessonStepKind.length:
+        if (unitNo != 3) return null;
+        return (widget.loadLengthSource ?? () => pkg(lengthItemsAssetPath))();
+      case LessonStepKind.angle:
+        if (unitNo != 5) return null;
+        return (widget.loadAngleSource ?? () => pkg(angleItemsAssetPath))();
+      case LessonStepKind.fraction:
+        if (unitNo != 6) return null;
+        return (widget.loadFractionSource ??
+            () => pkg(fractionItemsAssetPath))();
+    }
+  }
+
+  // 打开课内一个步骤；[source] 已按本课知识点筛选。经验与等级结算仍走 _onMasteryDrafts。
+  void _openLessonStep(LessonSpec lesson, LessonStepKind kind, String source) {
+    Future<String> src() => Future.value(source);
+    final Widget body;
+    switch (kind) {
+      case LessonStepKind.observe:
+      case LessonStepKind.apply:
+        final read = widget.loadAsset ?? loadMathAsset;
+        body = Unit01Loader(
+          unitNo: lesson.unitNo,
+          applyOnly: kind == LessonStepKind.apply,
+          loadSource: kind == LessonStepKind.observe ? src : null,
+          // 应用题文件与题目一样按本课知识点筛选；基础练习步骤不读应用题。
+          loadAsset: (f) async =>
+              filterItemsByKnowledgePoints(await read(f), lesson.kpIds),
+          onMasteryDrafts: _onMasteryDrafts,
+        );
+      case LessonStepKind.build:
+        body = BuildPracticeLoader(
+          loadSource: src,
+          onMasteryDrafts: _onMasteryDrafts,
+        );
+      case LessonStepKind.occlusion:
+        body = OcclusionPracticeLoader(
+          loadSource: src,
+          onMasteryDrafts: _onMasteryDrafts,
+        );
+      case LessonStepKind.length:
+        body = LengthPracticeLoader(
+          loadSource: src,
+          onMasteryDrafts: _onMasteryDrafts,
+        );
+      case LessonStepKind.fraction:
+        body = FractionPracticeLoader(
+          loadSource: src,
+          onMasteryDrafts: _onMasteryDrafts,
+        );
+      case LessonStepKind.angle:
+        body = AnglePracticeLoader(
+          loadSource: src,
+          onMasteryDrafts: _onMasteryDrafts,
+        );
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: Text(kind.label)),
+          body: body,
         ),
       ),
     );
@@ -188,97 +285,6 @@ class _MathEntryState extends State<MathEntry> {
         Navigator.of(context)
             .push(MaterialPageRoute(builder: (_) => ToolPage(tool: tool)));
       },
-    );
-  }
-
-  // MA-13：第 1 单元方块搭建练习分支，与选择题共用单元进度，不另设门槛（0045）。
-  void _openBuildPractice() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => Scaffold(
-          appBar: AppBar(title: const Text('方块搭建')),
-          body: BuildPracticeLoader(
-            loadSource:
-                widget.loadBuildSource ??
-                () => rootBundle.loadString(
-                  packageAssetPath(buildItemsAssetPath),
-                ),
-            onMasteryDrafts: _onMasteryDrafts,
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _openOcclusionPractice() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => Scaffold(
-          appBar: AppBar(title: const Text('找出被挡住的方块')),
-          body: OcclusionPracticeLoader(
-            loadSource:
-                widget.loadOcclusionSource ??
-                () => rootBundle.loadString(
-                  packageAssetPath(occlusionItemsAssetPath),
-                ),
-            onMasteryDrafts: _onMasteryDrafts,
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _openLengthPractice() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => Scaffold(
-          appBar: AppBar(title: const Text('条块搭长度')),
-          body: LengthPracticeLoader(
-            loadSource:
-                widget.loadLengthSource ??
-                () => rootBundle.loadString(
-                  packageAssetPath(lengthItemsAssetPath),
-                ),
-            onMasteryDrafts: _onMasteryDrafts,
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _openFractionPractice() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => Scaffold(
-          appBar: AppBar(title: const Text('分块拼分数')),
-          body: FractionPracticeLoader(
-            loadSource:
-                widget.loadFractionSource ??
-                () => rootBundle.loadString(
-                  packageAssetPath(fractionItemsAssetPath),
-                ),
-            onMasteryDrafts: _onMasteryDrafts,
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _openAnglePractice() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => Scaffold(
-          appBar: AppBar(title: const Text('角卡拼搭')),
-          body: AnglePracticeLoader(
-            loadSource:
-                widget.loadAngleSource ??
-                () => rootBundle.loadString(
-                  packageAssetPath(angleItemsAssetPath),
-                ),
-            onMasteryDrafts: _onMasteryDrafts,
-          ),
-        ),
-      ),
     );
   }
 
@@ -405,36 +411,6 @@ class _MathEntryState extends State<MathEntry> {
             key: const Key('math-unit01'),
             onPressed: () => _openUnit(unitSpecFor(1)!),
             child: Text(unitSpecFor(1)!.entryText),
-          ),
-          const SizedBox(height: 12),
-          OutlinedButton(
-            key: const Key('math-build-practice'),
-            onPressed: _openBuildPractice,
-            child: const Text('方块搭建练习（第一单元）'),
-          ),
-          const SizedBox(height: 12),
-          OutlinedButton(
-            key: const Key('math-occlusion-practice'),
-            onPressed: _openOcclusionPractice,
-            child: const Text('找出被挡住的方块（第一单元）'),
-          ),
-          const SizedBox(height: 12),
-          OutlinedButton(
-            key: const Key('math-length-practice'),
-            onPressed: _openLengthPractice,
-            child: const Text('条块搭长度（第三单元）'),
-          ),
-          const SizedBox(height: 12),
-          OutlinedButton(
-            key: const Key('math-fraction-practice'),
-            onPressed: _openFractionPractice,
-            child: const Text('分块拼分数（第六单元）'),
-          ),
-          const SizedBox(height: 12),
-          OutlinedButton(
-            key: const Key('math-angle-practice'),
-            onPressed: _openAnglePractice,
-            child: const Text('角卡拼搭（第五单元）'),
           ),
           const SizedBox(height: 12),
           for (final u in mathUnitManifest.where((u) => u.unitNo > 1)) ...[
