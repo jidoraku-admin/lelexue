@@ -46,6 +46,7 @@ jobs:
         run: |
           set -o pipefail
           curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar xz gitleaks
+          set +e  # 命中时 gitleaks 退出码为 1，先列出位置再用 rc 退出
           # 在构建前扫描干净检出，避免把 build/ 产物算进去；只列规则与文件位置，不输出密钥内容
           ./gitleaks dir . --no-banner --redact --report-format json --report-path "$RUNNER_TEMP/f3.json" 2>&1 | tail -5 | tee "$RUNNER_TEMP/f3.txt"
           rc=${PIPESTATUS[0]}
