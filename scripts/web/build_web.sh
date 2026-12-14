@@ -26,17 +26,6 @@ if [ -n "${HUB_DEV_USER_ID:-}" ]; then
   echo "试用构建：profile 模式，HUB_DEV_USER_ID=${HUB_DEV_USER_ID}"
 fi
 
-# 部署地址（0077 第 4 条：地址走配置）：WEB_DART_DEFINES 为空格分隔的 KEY=VALUE，
-# 原样作为 --dart-define 传给 hub 与各学科，例如
-#   WEB_DART_DEFINES="IDENTITY_BASE_URL=https://api.example.com/api/identity LELEXUE_IDENTITY_BASE_URL=https://api.example.com"
-# 未设置时行为不变。
-if [ -n "${WEB_DART_DEFINES:-}" ]; then
-  for kv in $WEB_DART_DEFINES; do
-    DEFINE_ARGS+=("--dart-define=$kv")
-  done
-  echo "部署地址：${WEB_DART_DEFINES}"
-fi
-
 if ! command -v "$FLUTTER" >/dev/null 2>&1; then
   echo "未找到 flutter：请加入 PATH 或设置 FLUTTER=/path/to/flutter" >&2
   exit 1
