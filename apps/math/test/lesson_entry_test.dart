@@ -43,14 +43,14 @@ void main() {
       final lessons = lessonsOfUnit(u.unitNo);
       final owned = <String>[for (final l in lessons) ...lessonKpIds(l)];
       expect(owned.toSet().length, owned.length, reason: '${u.title} 知识点重复挂课');
-      // 题库里的每个知识点必须有课；第 3 单元 k011（曹冲称象）等待 MA-43-b 补题。
+      // 题库里的每个知识点必须有课（k011 曹冲称象已由 MA-43-b 补题入库）。
       expect(
         owned.toSet().containsAll(inData),
         isTrue,
         reason: '${u.title} 有知识点未挂课：${inData.difference(owned.toSet())}',
       );
       final extra = owned.toSet().difference(inData);
-      expect(extra, u.unitNo == 3 ? {'math.g3.v1.u03.k011'} : isEmpty);
+      expect(extra, isEmpty, reason: '${u.title} 课表挂了题库没有的知识点');
     }
   });
 
@@ -170,11 +170,11 @@ void main() {
     expect(find.byKey(const Key('step-build-build')), findsOneWidget);
   });
 
-  testWidgets('课页：曹冲称象暂无题时显示补充中，不出现步骤按钮', (tester) async {
+  testWidgets('课页：曹冲称象补题后列出步骤按钮，不再显示补充中', (tester) async {
     await pumpLesson(tester, lessonsOfUnit(3).last, []);
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('lesson-empty')), findsOneWidget);
-    expect(find.byKey(const Key('step-observe')), findsNothing);
-    expect(find.byKey(const Key('step-apply')), findsNothing);
+    expect(find.byKey(const Key('lesson-empty')), findsNothing);
+    expect(find.byKey(const Key('step-observe')), findsOneWidget);
+    expect(find.byKey(const Key('step-apply')), findsOneWidget);
   });
 }
