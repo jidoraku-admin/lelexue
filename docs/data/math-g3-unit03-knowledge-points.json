@@ -85,6 +85,14 @@
         "game": "observe_choice",
         "level": 1,
         "validation": "pending"
+      },
+      {
+        "id": "math.g3.v1.u03.k011",
+        "name": "曹冲称象：等量替换，总量等于各部分之和（综合与实践）",
+        "pages": "31",
+        "game": "observe_choice",
+        "level": 1,
+        "validation": "pending"
       }
     ]
   }
