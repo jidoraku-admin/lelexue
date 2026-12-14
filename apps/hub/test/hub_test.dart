@@ -178,8 +178,9 @@ void main() {
 
   group('S-18-e：物理入口接收 UserId', () {
     // 物理入口组件为私有类，只能按运行时类型名与动态字段访问。
+    // 物理入口外层包了 withPhysicsAssets（DefaultAssetBundle），故挂到树上再按类型名查找。
     testWidgets('注册表构建的物理入口携带 hub 传入的 UserId', (tester) async {
-      // 物理入口外层包了资源包装（DefaultAssetBundle），按运行时类型名在树中查找。
+      await tester.binding.setSurfaceSize(const Size(800, 1200));
       final page = findSubject('physics')!.build(
         userId: UserId('s-phy-1'),
         onExit: () {},
