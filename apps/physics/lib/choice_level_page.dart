@@ -9,7 +9,15 @@ import 'story/rest_reminder_banner.dart';
 import 'story/story_chain.dart';
 
 class ChoiceLevelPage extends StatefulWidget {
-  const ChoiceLevelPage({super.key, required this.level, this.story});
+  const ChoiceLevelPage({
+    super.key,
+    required this.level,
+    this.story,
+    this.onFinished,
+  });
+
+  /// 做完全部题目时回调一次（PH-IN-10：按课记录已通过步骤）。
+  final VoidCallback? onFinished;
 
   final ChoiceLevel level;
 
@@ -56,6 +64,7 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
       _index++;
       _chosen = null;
     });
+    if (_finished) widget.onFinished?.call();
   }
 
   // 弹层可选观看，跳过或播完都不影响进度（视觉健康 0043）。
