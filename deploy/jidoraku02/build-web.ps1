@@ -37,7 +37,13 @@ foreach ($s in $subjects) {
   if (Test-Path (Join-Path $root "apps\$s\web\index.html")) { Build-App $s "/$s/" $s; $built += $s }
   else { Write-Host "跳过 ${s}：apps/$s/web/index.html 不存在" }
 }
-# 学科子路径在前，hub 根回退在后（同 build_web.sh）
-$lines = @($built | ForEach-Object { "/$_/* /$_/index.html 200" }) + '/* /index.html 200'
+# 学科子路径的预览回退保留；hub 不加根回退，并放一个 404.html。
+# 原因：学科资源先按 assets/... 读、读不到（404）再改读 packages/lelexue_<学科>/...（如 english_assets.dart）。
+# 根回退或 Pages 的单页模式（没有顶层 404.html 时自动开启）会把缺失资源回成 index.html（200），
+# 学科拿到 HTML 当 JSON 解析而报错。hub 用 # 路由，不需要根回退。
+$lines = @($built | ForEach-Object { "/$_/* /$_/index.html 200" })
 [IO.File]::WriteAllLines((Join-Path $Out '_redirects'), $lines)
+[IO.File]::WriteAllText((Join-Path $Out '404.html'),
+  '<!DOCTYPE html><html lang="zh"><meta charset="utf-8"><title>404</title><p>页面不存在。<a href="/">回到乐乐学</a></p></html>',
+  (New-Object Text.UTF8Encoding $false))
 Write-Host "完成：$Out"
