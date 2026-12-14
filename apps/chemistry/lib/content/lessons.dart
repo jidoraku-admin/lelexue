@@ -205,3 +205,18 @@ int lessonStars(
   }
   return stars;
 }
+
+/// 课是否开放（设计 §4）：单元内下一课在上一课 1★ 达标后开放；第一课始终开放。
+/// 上一课没有 1★ 题（准备中或纯玩法课）时不设门槛，避免永远打不开。
+bool lessonUnlocked(
+  ChemistryLesson lesson,
+  Iterable<Question> unitQuestions,
+  ChemistryScoring scoring, {
+  bool unlockAll = false,
+}) {
+  if (unlockAll) return true;
+  final lessons = lessonsOfUnit(lesson.unit);
+  final i = lessons.indexWhere((l) => l.id == lesson.id);
+  if (i <= 0) return true;
+  return lessonStepDone(lessons[i - 1], 1, unitQuestions, scoring) != false;
+}
