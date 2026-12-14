@@ -49,6 +49,8 @@ import 'p2_speed_page.dart';
 import 'p3_uniform_page.dart';
 import 'p4_frame_page.dart';
 import 'review/review_loader.dart';
+import 'growth/growth.dart';
+import 'package:shared/widgets/widgets.dart' show XpBar;
 
 
 /// hub 调用的学科入口（hub 契约第 2 节）。
@@ -64,6 +66,7 @@ Widget buildSubjectEntry({
   required VoidCallback onExit,
   Stage? stage,
   ProgressStorage? storage,
+  MasterySender? masterySender,
 }) {
   // hub 以包依赖引用物理时，资源在 packages/lelexue_physics/ 下（见 core/physics_assets.dart）。
   return withPhysicsAssets(_PhysicsEntry(
@@ -71,6 +74,7 @@ Widget buildSubjectEntry({
     onExit: onExit,
     stage: stage,
     storage: storage ?? _sharedStorage,
+    masterySender: masterySender,
   ));
 }
 
@@ -82,7 +86,11 @@ class _PhysicsEntry extends StatefulWidget {
     required this.onExit,
     required this.storage,
     this.stage,
+    this.masterySender,
   });
+
+  /// 掌握事件发布通道；为空时事件留在队列，待数据平台通道接入后发送。
+  final MasterySender? masterySender;
 
   final UserId userId;
   final VoidCallback onExit;
@@ -101,9 +109,48 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   late final ChapterProgressRepository _repo =
       ChapterProgressRepository(widget.storage, userId: widget.userId);
 
+  late final PhysicsGrowthRepository _growthRepo =
+      PhysicsGrowthRepository(widget.storage, userId: widget.userId);
+  PhysicsGrowth _growth = const PhysicsGrowth();
+  late final PhysicsMasteryPublisher _publisher = PhysicsMasteryPublisher(
+    userId: widget.userId,
+    sender: widget.masterySender ??
+        (_) async => throw StateError('mastery channel not connected'),
+  );
+
+  // 记录掌握：首次才加经验并发布事件，升级时提示。
+  void _grant(Iterable<MasteryGrant> grants) {
+    var next = _growth;
+    final before = next.level;
+    for (final g in grants) {
+      final (n, isNew) = next.record(g);
+      if (isNew) _publisher.enqueue(g);
+      next = n;
+    }
+    if (identical(next, _growth)) return;
+    setState(() => _growth = next);
+    _growthRepo.save(next);
+    _publisher.flush();
+    if (next.level > before) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          key: const Key('level-up-toast'),
+          content: Text('升级了！探索员等级 ${next.level}'),
+        ),
+      );
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    _growthRepo.load().then((g) {
+      if (!mounted) return;
+      setState(() => _growth = PhysicsGrowth(
+            xp: g.xp > _growth.xp ? g.xp : _growth.xp,
+            granted: {...g.granted, ..._growth.granted},
+          ));
+    });
     _repo.load().then((p) {
       if (!mounted) return;
       setState(() => _progress = ChapterProgress(
@@ -188,6 +235,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         .push<bool>(MaterialPageRoute(builder: (_) => _pageFor(level)));
     if (passed == true && mounted) {
       _update(_progress.withSlice(level));
+      _grant(grantsForSlice(level.name));
     }
   }
 
@@ -198,6 +246,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   void _bossPassed(int chapter) {
     if (!mounted || _progress.bosses.contains(chapter)) return;
     _update(_progress.withBoss(chapter));
+    _grant(grantsForBoss(chapter));
     if (chapter < physicsChapterCount) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
@@ -352,6 +401,17 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              Text(
+                '探索员等级 ${_growth.level}',
+                key: const Key('physics-level'),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              XpBar(
+                key: const Key('physics-xp-bar'),
+                current: _growth.xpInLevel,
+                total: _growth.xpForThisLevel,
+              ),
+              const SizedBox(height: 8),
               Text(
                 '已通过 ${_progress.bosses.length} / $physicsChapterCount 章 Boss；'
                 '每章 Boss 通过后开放下一章',
