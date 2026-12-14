@@ -1,0 +1,238 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/domain/chinese_progress.dart';
+import 'package:lelexue_chinese/domain/chinese_unit1_adapter.dart';
+import 'package:lelexue_chinese/domain/lesson_progress.dart';
+import 'package:lelexue_chinese/domain/mastery.dart';
+import 'package:lelexue_chinese/domain/radical_pick_adapter.dart';
+import 'package:lelexue_chinese/domain/textbook_toc.dart';
+import 'package:lelexue_chinese/domain/word_chain_session.dart';
+import 'package:lelexue_chinese/entry.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/user_id.dart';
+import 'package:shared/progress/progress_store.dart';
+
+// CH-63-c：入口 单元 → 课 → 该课掌握步骤；题目按 lesson 筛选；进度按课记录并兼容旧进度。
+
+Map<String, dynamic> _json(String path) =>
+    jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
+
+ChineseUnitData _unit(int n) =>
+    ChineseUnitData.fromJson(_json('assets/data/chinese-unit$n.json'));
+
+List<WordChainRound> _chain(int n) => parseWordChainRounds(
+  _json('assets/data/chinese-unit$n-wordchain-items.json'),
+);
+
+ChineseMastery _mastery() => ChineseMastery.fromJson(
+  _json('mastery-rules/chinese.json'),
+  _json('mastery-rules/chinese-xp.json'),
+);
+
+Widget _app(ProgressStorage storage, {String user = 'lesson-u'}) => MaterialApp(
+  home: ChineseEntry(
+    userId: UserId(user),
+    onExit: () {},
+    loader: () async => _unit(1),
+    onAnswer: (_) {},
+    storyLoader: (_) async => throw UnimplementedError(),
+    wordChainLoader: () async => _chain(1),
+    masteryLoader: () async => _mastery(),
+    unitLoader: (n) async => _unit(n),
+    unitWordChainLoader: (n) async => _chain(n),
+    storage: storage,
+  ),
+);
+
+void main() {
+  group('按课筛选（数据）', () {
+    test('第 2 单元：课次来自题目 lesson 字段，forLesson 只留该课的题', () {
+      final d = _unit(2);
+      expect(d.lessonNos, containsAll([4, 5, 6, 7]));
+      for (final l in d.lessonNos) {
+        final f = d.forLesson(l);
+        for (final p in f.matchPairs) {
+          expect(d.lessons[p.id], l);
+        }
+        for (final q in f.sentenceFills) {
+          expect(d.lessons[q.id], l);
+        }
+        for (final t in f.fallingTargets) {
+          expect(d.lessons[t.id], l);
+        }
+      }
+      // 第 7 课找字：目标取该课的「扌」字，干扰项不含同偏旁字。
+      final f7 = d.forLesson(7);
+      expect(f7.fallingTargets, isNotEmpty);
+      expect(f7.fallingQuestion, contains(f7.fallingTargets.first.radical));
+      expect(
+        f7.fallingDistractors.every(
+          (x) => x.radical != f7.fallingTargets.first.radical,
+        ),
+        isTrue,
+      );
+    });
+
+    test('偏旁选字按课出题，干扰项取本单元其他偏旁的字', () {
+      final d = _unit(2);
+      final qs = buildRadicalPickQuestions(d, lesson: 6);
+      final cards = d.cardsOfLesson(6);
+      expect(qs.length, cards.length);
+      expect(qs.map((q) => q.answer.id), containsAll(cards.map((c) => c.id)));
+      for (final q in qs) {
+        expect(q.options.length, greaterThanOrEqualTo(2));
+      }
+    });
+
+    test('接龙题带 lesson，按课筛选', () {
+      final rounds = _chain(1);
+      expect(rounds.every((r) => r.lesson != null), isTrue);
+      expect(rounds.where((r) => r.lesson == 1), isNotEmpty);
+      expect(
+        rounds.where((r) => r.lesson == 1).length,
+        lessThan(rounds.length),
+      );
+    });
+  });
+
+  group('进度口径', () {
+    test('旧整单元步骤名只读映射为每课对应步骤已完成', () {
+      expect(lessonStepDone({'match'}, 3, 'match'), isTrue);
+      expect(lessonStepDone({'match'}, 3, 'radical'), isFalse);
+      expect(lessonStepDone({'lesson3.radical'}, 3, 'radical'), isTrue);
+      expect(lessonStepDone({'lesson3.radical'}, 2, 'radical'), isFalse);
+    });
+
+    test('课星级为六步平均向下取整', () {
+      expect(lessonStars([3, 3, 3, 3, 3, 3]), 3);
+      expect(lessonStars([3, 3, 3, 3, 3, 0]), 2);
+      expect(lessonStars([]), 0);
+    });
+
+    test('单元完成：旧七步全通的用户不回退；新口径需每课一步 + 阅读', () {
+      expect(unitCompleteByLessons(chineseSteps.toSet(), [1, 2, 3]), isTrue);
+      expect(
+        unitCompleteByLessons(
+          {'reading', 'lesson1.match', 'lesson2.match', 'lesson3.radical'},
+          [1, 2, 3],
+        ),
+        isTrue,
+      );
+      expect(
+        unitCompleteByLessons({'reading', 'lesson1.match'}, [1, 2, 3]),
+        isFalse,
+      );
+      expect(
+        unitCompleteByLessons(
+          {'lesson1.match', 'lesson2.match', 'lesson3.match'},
+          [1, 2, 3],
+        ),
+        isFalse,
+        reason: '没有单元阅读不算完成',
+      );
+    });
+  });
+
+  group('入口', () {
+    testWidgets('单元页列出每课；点课进入该课六步；没有题的步骤置灰', (t) async {
+      await t.binding.setSurfaceSize(const Size(900, 2400));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      await t.pumpWidget(_app(InMemoryProgressStorage()));
+      await t.pumpAndSettle();
+      for (final l in chineseTextbookLessons[1]!) {
+        expect(find.byKey(ValueKey('lesson-${l.no}')), findsOneWidget);
+      }
+      // 单元页不再直接列六步，只有单元阅读。
+      expect(find.byKey(const ValueKey('step-match')), findsNothing);
+      expect(find.byKey(const ValueKey('step-reading')), findsOneWidget);
+
+      await t.tap(find.byKey(const ValueKey('lesson-2')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+      for (final s in chineseLessonSteps) {
+        expect(find.byKey(ValueKey('step-$s')), findsOneWidget, reason: s);
+      }
+      // 第 2 课偏旁选字尚无题（缺口由 CH-63-b 补）：置灰并提示。
+      final d = _unit(1);
+      final hasRadical = d.cardsOfLesson(2).isNotEmpty;
+      final btn = t.widget<ElevatedButton>(
+        find.byKey(const ValueKey('step-radical')),
+      );
+      expect(btn.onPressed == null, !hasRadical);
+      await t.tap(find.byKey(const ValueKey('lesson-back')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('lesson-1')), findsOneWidget);
+    });
+
+    testWidgets('完成某课一步：写入 lesson<N>.<step>，不写旧键', (t) async {
+      await t.binding.setSurfaceSize(const Size(900, 2400));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final storage = InMemoryProgressStorage();
+      await t.pumpWidget(_app(storage));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('lesson-1')));
+      await t.pumpAndSettle();
+      final d = _unit(1).forLesson(1);
+      await t.tap(find.byKey(const ValueKey('step-match')));
+      await t.pumpAndSettle();
+      for (final p in d.matchPairs) {
+        await t.tap(find.byKey(ValueKey('left-${p.id}')));
+        await t.tap(find.byKey(ValueKey('right-${p.id}')));
+        await t.pumpAndSettle();
+      }
+      await t.pageBack();
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('step-match-done')), findsOneWidget);
+      final repo = ChineseProgressRepository(
+        storage,
+        userId: UserId('lesson-u'),
+      );
+      final steps = (await repo.load(1)).completedSteps;
+      expect(steps, contains('lesson1.match'));
+      expect(steps, isNot(contains('match')));
+      // 其他课不受影响。
+      await t.tap(find.byKey(const ValueKey('lesson-back')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('lesson-3')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('step-match-todo')), findsOneWidget);
+    });
+
+    testWidgets('旧进度（整单元步骤）：每课对应步骤显示已完成，旧值不被改写', (t) async {
+      await t.binding.setSurfaceSize(const Size(900, 2400));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final storage = InMemoryProgressStorage();
+      final repo = ChineseProgressRepository(
+        storage,
+        userId: UserId('lesson-u'),
+      );
+      await repo.completeStep(1, 'match');
+      await t.pumpWidget(_app(storage));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('lesson-3')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('step-match-done')), findsOneWidget);
+      expect(find.byKey(const ValueKey('step-radical-todo')), findsOneWidget);
+      expect((await repo.load(1)).completedSteps, {'match'});
+    });
+
+    testWidgets('旧进度七步全通：单元仍为完成，第 2 单元仍开放', (t) async {
+      await t.binding.setSurfaceSize(const Size(900, 2400));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final storage = InMemoryProgressStorage();
+      final repo = ChineseProgressRepository(
+        storage,
+        userId: UserId('lesson-u'),
+      );
+      for (final s in chineseSteps) {
+        await repo.completeStep(1, s);
+      }
+      await t.pumpWidget(_app(storage));
+      await t.pumpAndSettle();
+      expect(find.text('第一单元 ✓'), findsOneWidget);
+      expect(find.text('第二单元'), findsOneWidget);
+    });
+  });
+}
