@@ -28,13 +28,8 @@ ai-gateway 只监听 127.0.0.1，不对外（ai-gateway.md 第 9 节）。
 2. 独立 MySQL：`mysqld --initialize-insecure --datadir=<Runtime>\mysql-data\data`，写 my.ini（端口 MYSQL_PORT、bind 127.0.0.1），建库 identity、data_platform 与同名用户。
 3. 启动：`powershell -ExecutionPolicy Bypass -File start-services.ps1 -Runtime <Runtime> -Tools <Tools>`。
 4. 测试账号：`seed-test-accounts.ps1 -Runtime <Runtime> [-Org org01] [-Count 3]`，结果在 `<Runtime>\test-accounts.txt`。
-5. 前端：
-   ```bash
-   WEB_DART_DEFINES="IDENTITY_BASE_URL=https://<API 域名>/api/identity LELEXUE_IDENTITY_BASE_URL=https://<API 域名> LELEXUE_DATA_PLATFORM_BASE_URL=https://<API 域名>" \
-     bash scripts/web/build_web.sh <Runtime>/web
-   npx wrangler pages deploy <Runtime>/web --project-name <Pages 项目>
-   ```
-6. Tunnel：在 Cloudflare 建远程管理隧道，`cloudflared tunnel create` 后 `tunnel route dns <隧道> <API 域名>`，config.yml 的 ingress 指向 `http://127.0.0.1:<PROXY_PORT>`，路径填 `TUNNEL_CONFIG`（或远程管理隧道的令牌填 `TUNNEL_TOKEN`），重跑第 3 步。
+5. 前端：`build-web.ps1 -Out <Runtime>\web -ApiOrigin https://<API 域名> -Flutter <Tools>\flutter\bin\flutter.bat`（与 scripts/web/build_web.sh 同一契约；Windows 的 Git Bash 下跑 build_web.sh 会让 dart2js 崩溃），再 `wrangler pages deploy <Runtime>\web --project-name <Pages 项目> --branch main`。Pages 项目须是直接上传型（已有的 Git 自动构建项目不能直传）。
+6. Tunnel：`cloudflared tunnel create` 后 `tunnel route dns <隧道> <API 域名>`，config.yml 的 ingress 指向 `http://127.0.0.1:<PROXY_PORT>`，路径填 `TUNNEL_CONFIG`（或远程管理隧道的令牌填 `TUNNEL_TOKEN`），重跑第 3 步。
 
 ## 已知缺口（交各泳道）
 
