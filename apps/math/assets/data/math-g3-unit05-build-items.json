@@ -20,6 +20,9 @@
     {"id": "math.g3.v1.u05.b012", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "只用半直角卡搭出一个锐角。", "hint": "只摆一张半直角卡。", "target": "acute"},
     {"id": "math.g3.v1.u05.b013", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "用一张直角卡再加半直角卡，搭出一个钝角。", "hint": "直角加一点点，就比直角大。", "target": "obtuse"},
     {"id": "math.g3.v1.u05.b014", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "搭出一个直角，想想一张或两张卡怎么拼。", "hint": "一张直角卡，或两张半直角卡。", "target": "right"},
-    {"id": "math.g3.v1.u05.b015", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "搭出一个钝角，注意别拼得太大。", "hint": "两张直角卡拼出的角太大了。", "target": "obtuse"}
+    {"id": "math.g3.v1.u05.b015", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "搭出一个钝角，注意别拼得太大。", "hint": "两张直角卡拼出的角太大了。", "target": "obtuse"},
+    {"id": "math.g3.v1.u05.b016", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k005", "prompt": "用卡片搭出一个角，它比直角小。", "hint": "角的两条边张得小一点。", "target": "acute"},
+    {"id": "math.g3.v1.u05.b017", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k005", "prompt": "用卡片搭出一个角，它正好和直角卡一样大。", "hint": "两张半直角卡合起来试试。", "target": "right"},
+    {"id": "math.g3.v1.u05.b018", "itemType": "math.build", "variant": "B6", "knowledgePoint": "math.g3.v1.u05.k005", "prompt": "用卡片搭出一个角，它比直角大。", "hint": "张得比直角更开。", "target": "obtuse"}
   ]
 }
