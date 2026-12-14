@@ -117,6 +117,8 @@ void main() {
       );
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(find.textContaining('第二章 观测'), 200);
+      await tester.ensureVisible(find.textContaining('第二章 观测'));
+      await tester.pumpAndSettle();
       await tester.tap(find.textContaining('第二章 观测'));
       await tester.pumpAndSettle();
       expect(find.byType(Ch02PitchObservationPage), findsOneWidget);
