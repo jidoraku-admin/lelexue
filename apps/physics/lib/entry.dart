@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'ch01_boss_page.dart';
@@ -58,7 +59,7 @@ import 'package:shared/widgets/widgets.dart' show XpBar;
 /// 接收 [userId] 与 [subject]，返回时调用 [onExit]，由 hub 回到入口页。
 /// 可选 [stage] 为学生资料中的学段（0029 第 3 条）；null 表示使用物理自身起步学段。
 /// 物理当前只覆盖初中（八年级上册），[stage] 暂不改变内容，仅随入口保存。
-/// [storage] 为章节进度存储；为空时用本入口的进程内存储（共通 S-38 就绪后替换）。
+/// [storage] 为章节进度存储；为空时用共通 ProgressStorageHolder.current（hub 启动注入持久化实现，S-47-a，重启不清空；未注入时回退进程内存储）。
 /// 独立运行的 main.dart 保留，不受影响。
 Widget buildSubjectEntry({
   required UserId userId,
@@ -73,12 +74,10 @@ Widget buildSubjectEntry({
     userId: userId,
     onExit: onExit,
     stage: stage,
-    storage: storage ?? _sharedStorage,
+    storage: storage ?? ProgressStorageHolder.current,
     masterySender: masterySender,
   ));
 }
-
-final ProgressStorage _sharedStorage = InMemoryProgressStorage();
 
 class _PhysicsEntry extends StatefulWidget {
   const _PhysicsEntry({
