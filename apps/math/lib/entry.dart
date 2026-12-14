@@ -36,7 +36,7 @@ Widget buildSubjectEntry({
 }) {
   return MathEntry(
     userId: userId,
-    // S-47-a：hub 启动时注入持久化存储，重启不清空；未注入（测试/独立运行）回退进程内存储。
+    // S-47-a：经共通持有者取存储；hub 启动时注入持久化实现，重启不清空，未注入时回退内存。
     storage: ProgressStorageHolder.current,
     onExit: onExit,
     // hub 引用数学包时必须用包路径，否则第 1 单元读取失败（#191）。
