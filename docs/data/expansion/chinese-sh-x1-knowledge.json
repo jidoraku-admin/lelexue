@@ -1,0 +1,366 @@
+{
+  "key": "chinese-sh-x1",
+  "subject": "chinese",
+  "volume": "选择性必修上册",
+  "stage": "高中",
+  "source": {
+    "file": "高中_语文_统编版_(默认首项)_全学段_普通高中教科书·语文选择性必修_上册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "普通高中现行版",
+    "pdf_pages": 114,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第一单元",
+      "book_pages": "1-42",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x1.v1.u1.k1",
+          "point": "学习任务群：中国革命传统作品研习",
+          "pages": "1-42"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u1.k2",
+          "point": "结合历史背景研读作品，理解作品内涵",
+          "pages": "2-40"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u1.k3",
+          "point": "政论演讲的庄严风格与感召力",
+          "pages": "2-5"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u1.k4",
+          "point": "回忆录中细节与场面描写的作用",
+          "pages": "6-15"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u1.k5",
+          "point": "新闻作品的现场感与客观叙述中的情感",
+          "pages": "16-28"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u1.k6",
+          "point": "长篇通讯以典型事迹塑造人物",
+          "pages": "18-28"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u1.k7",
+          "point": "欣赏富有时代特征的表达艺术",
+          "pages": "2-40"
+        }
+      ],
+      "texts": [
+        {
+          "title": "中国人民站起来了",
+          "author": "毛泽东",
+          "type": "讲话（政论）",
+          "page": 2
+        },
+        {
+          "title": "长征胜利万岁",
+          "author": "杨成武",
+          "type": "回忆录",
+          "page": 6
+        },
+        {
+          "title": "大战中的插曲",
+          "author": "聂荣臻",
+          "type": "回忆录（自读）",
+          "page": 11
+        },
+        {
+          "title": "别了，“不列颠尼亚”",
+          "author": "周婷 杨兴",
+          "type": "新闻（消息）",
+          "page": 16
+        },
+        {
+          "title": "县委书记的榜样——焦裕禄",
+          "author": "穆青 冯健 周原",
+          "type": "长篇通讯（自读）",
+          "page": 18
+        },
+        {
+          "title": "在民族复兴的历史丰碑上——2020中国抗疫记",
+          "author": "钟华论",
+          "type": "报告文学/政论",
+          "page": 29
+        },
+        {
+          "title": "单元研习任务",
+          "author": "",
+          "type": "单元研习任务",
+          "page": 41
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第二单元",
+      "book_pages": "43-54",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x1.v1.u2.k1",
+          "point": "学习任务群：中华传统文化经典研习（先秦诸子）",
+          "pages": "43-54"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u2.k2",
+          "point": "儒、道、墨各家核心思想的比较",
+          "pages": "44-52"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u2.k3",
+          "point": "《老子》中对立统一的辩证思想",
+          "pages": "48"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u2.k4",
+          "point": "诸子说理方式：语录、寓言、类比推理",
+          "pages": "44-52"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u2.k5",
+          "point": "文言知识：常见实词与虚词的辨析积累",
+          "pages": "44-52"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u2.k6",
+          "point": "文言知识：判断句与宾语前置等句式",
+          "pages": "44-52"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u2.k7",
+          "point": "联系现实思考诸子思想的当代价值",
+          "pages": "53-54"
+        }
+      ],
+      "texts": [
+        {
+          "title": "《论语》十二章",
+          "author": "《论语》",
+          "type": "文言文（语录体）",
+          "page": 44
+        },
+        {
+          "title": "大学之道",
+          "author": "《礼记》",
+          "type": "文言文（论说）",
+          "page": 45
+        },
+        {
+          "title": "人皆有不忍人之心",
+          "author": "《孟子》",
+          "type": "文言文（论说）（自读）",
+          "page": 46
+        },
+        {
+          "title": "《老子》四章",
+          "author": "《老子》",
+          "type": "文言文（哲理韵文）",
+          "page": 48
+        },
+        {
+          "title": "五石之瓠",
+          "author": "《庄子》",
+          "type": "文言文（寓言/论辩）（自读）",
+          "page": 49
+        },
+        {
+          "title": "兼爱",
+          "author": "《墨子》",
+          "type": "文言文（论说）（自读）",
+          "page": 51
+        },
+        {
+          "title": "单元研习任务",
+          "author": "",
+          "type": "单元研习任务",
+          "page": 53
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第三单元",
+      "book_pages": "55-92",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x1.v1.u3.k1",
+          "point": "学习任务群：外国作家作品研习（长篇小说）",
+          "pages": "55-92"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u3.k2",
+          "point": "了解不同国家与时代的小说风格",
+          "pages": "56-90"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u3.k3",
+          "point": "人物心理描写与内心独白",
+          "pages": "56-83"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u3.k4",
+          "point": "“冰山原则”与简约含蓄的叙述",
+          "pages": "73-83"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u3.k5",
+          "point": "魔幻现实主义的叙事特点",
+          "pages": "84-90"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u3.k6",
+          "point": "比较阅读：小说主题与叙述方式的异同",
+          "pages": "56-92"
+        }
+      ],
+      "texts": [
+        {
+          "title": "大卫·科波菲尔（节选）",
+          "author": "狄更斯",
+          "type": "外国小说",
+          "page": 56
+        },
+        {
+          "title": "复活（节选）",
+          "author": "列夫·托尔斯泰",
+          "type": "外国小说",
+          "page": 67
+        },
+        {
+          "title": "老人与海（节选）",
+          "author": "海明威",
+          "type": "外国小说（自读）",
+          "page": 73
+        },
+        {
+          "title": "百年孤独（节选）",
+          "author": "加西亚·马尔克斯",
+          "type": "外国小说（自读）",
+          "page": 84
+        },
+        {
+          "title": "单元研习任务",
+          "author": "",
+          "type": "单元研习任务",
+          "page": 91
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "第四单元 逻辑的力量",
+      "book_pages": "93-101",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x1.v1.u4.k1",
+          "point": "学习任务群：逻辑的力量（思辨性阅读与表达）",
+          "pages": "93-101"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u4.k2",
+          "point": "常见逻辑谬误：偷换概念、以偏概全、循环论证等",
+          "pages": "94"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u4.k3",
+          "point": "演绎推理与归纳推理的基本形式",
+          "pages": "95-96"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u4.k4",
+          "point": "类比推理的作用与局限",
+          "pages": "95-96"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u4.k5",
+          "point": "合理的论证方法：例证、因果、归谬等",
+          "pages": "97-101"
+        }
+      ],
+      "texts": [
+        {
+          "title": "一 发现潜藏的逻辑谬误",
+          "author": "",
+          "type": "学习活动",
+          "page": 94
+        },
+        {
+          "title": "二 运用有效的推理形式",
+          "author": "",
+          "type": "学习活动",
+          "page": 95
+        },
+        {
+          "title": "三 采用合理的论证方法",
+          "author": "",
+          "type": "学习活动",
+          "page": 97
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "古诗词诵读",
+      "book_pages": "102-109",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x1.v1.u5.k1",
+          "point": "诵读中体会古典诗歌的音韵与节奏",
+          "pages": "102-106"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u5.k2",
+          "point": "重章叠句、景理情交融等表现手法",
+          "pages": "102-104"
+        },
+        {
+          "code": "chinese.sh-x1.v1.u5.k3",
+          "point": "悼亡词中虚实结合的写法",
+          "pages": "106"
+        }
+      ],
+      "texts": [
+        {
+          "title": "无衣",
+          "author": "《诗经·秦风》",
+          "type": "古诗词诵读",
+          "page": 102
+        },
+        {
+          "title": "春江花月夜",
+          "author": "张若虚",
+          "type": "古诗词诵读",
+          "page": 103
+        },
+        {
+          "title": "将进酒",
+          "author": "李白",
+          "type": "古诗词诵读",
+          "page": 105
+        },
+        {
+          "title": "江城子·乙卯正月二十日夜记梦",
+          "author": "苏轼",
+          "type": "古诗词诵读",
+          "page": 106
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "逻辑单元（谬误识别、推理形式）适合做“找出逻辑漏洞”判断题，现有玩法没有论证推理类题型，需新增。",
+    "先秦诸子思想比较需“观点—学派”归类，可部分复用 match_page，但思想辨析仍需新玩法。",
+    "外国长篇小说节选研习为开放性鉴赏，现有字词类玩法覆盖不了，可做“叙事手法识别”选择题。"
+  ],
+  "notes": [
+    "偏移核对：第一单元首页 PDF 第 6 页对应 P1，目录 P2《中国人民站起来了》对应 PDF 第 7 页，偏移 5 与 README 一致。",
+    "本册目录无整本书阅读单元；第一单元第 4 课为 2020 抗疫题材，属较新修订内容。",
+    "高中无字词表，不列 lessons；“学习任务群”名称写入每单元第一条知识点，为整理时据课程标准归纳。古诗词诵读作为最后一个单元记录。"
+  ]
+}
