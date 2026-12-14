@@ -237,6 +237,40 @@ class ConceptPainter extends CustomPainter {
   Paint _fill(Color color, [double a = 1]) =>
       Paint()..color = color.withValues(alpha: a.clamp(0.0, 1.0));
 
+  /// MA-41：实物积木画成立体块（斜二测：正面 [front]，顶面、右侧面往右上退后）。
+  /// 只用于「实物」；从某一面看到的形状（视图）仍画平面。
+  void _cube(Canvas canvas, Rect front, Color color, [double a = 1]) {
+    final d = Offset(front.width * 0.38, -front.width * 0.32);
+    final top = Path()
+      ..moveTo(front.left, front.top)
+      ..lineTo(front.right, front.top)
+      ..lineTo(front.right + d.dx, front.top + d.dy)
+      ..lineTo(front.left + d.dx, front.top + d.dy)
+      ..close();
+    final right = Path()
+      ..moveTo(front.right, front.bottom)
+      ..lineTo(front.right + d.dx, front.bottom + d.dy)
+      ..lineTo(front.right + d.dx, front.top + d.dy)
+      ..lineTo(front.right, front.top)
+      ..close();
+    final edge = Paint()
+      ..color = const Color(0xFF1E3C46).withValues(alpha: a.clamp(0.0, 1.0))
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2;
+    canvas.drawPath(
+      top,
+      _fill(Color.lerp(color, const Color(0xFFFFFFFF), 0.4)!, a),
+    );
+    canvas.drawPath(top, edge);
+    canvas.drawPath(
+      right,
+      _fill(Color.lerp(color, const Color(0xFF000000), 0.25)!, a),
+    );
+    canvas.drawPath(right, edge);
+    canvas.drawRect(front, _fill(color, a));
+    canvas.drawRect(front, edge);
+  }
+
   void _viewpoint(Canvas canvas, Offset c, double s) {
     final k = _k;
     // 镜 1：左、上位置标记依次淡入（间隔 0.6s），其后保持；镜 2/3 对应标记亮起。
@@ -255,10 +289,7 @@ class ConceptPainter extends CustomPainter {
     switch (_shot) {
       case 0:
       case 2:
-        canvas.drawRect(
-          Rect.fromCenter(center: c, width: s, height: s),
-          _fill(_teal),
-        );
+        _cube(canvas, Rect.fromCenter(center: c, width: s, height: s), _teal);
       case 1:
         final w = s * (0.3 + 0.3 * k);
         canvas.drawRect(
@@ -270,9 +301,11 @@ class ConceptPainter extends CustomPainter {
           _fill(_mid),
         );
       default:
-        canvas.drawRect(
+        _cube(
+          canvas,
           Rect.fromCenter(center: c + Offset(-s, 0), width: s, height: s),
-          _fill(_teal, k * 2),
+          _teal,
+          k * 2,
         );
         canvas.drawRect(
           Rect.fromCenter(center: c + Offset(s, 0), width: s, height: s * 0.6),
@@ -339,13 +372,15 @@ class ConceptPainter extends CustomPainter {
       // 镜 1：依次滑入（间隔 0.6s，即 k 间隔 0.2）；之后保持。
       final a = _shot == 0 ? ((k - 0.2 * i) * 5).clamp(0.0, 1.0) : 1.0;
       final slide = _shot == 0 ? (1 - a) * s * 0.6 : 0.0;
-      canvas.drawRect(
+      _cube(
+        canvas,
         Rect.fromCenter(
           center: c + Offset((i - 1) * s * 1.3 - slide, 0),
           width: s,
           height: s,
         ),
-        _fill(_shot == 1 ? _lamp : _teal, a),
+        _shot == 1 ? _lamp : _teal,
+        a,
       );
       if (_shot >= 2) {
         // 镜 3：1、2、3 依次淡入（间隔约 0.8s）；用 1、2、3 个点示意数字。
@@ -372,27 +407,33 @@ class ConceptPainter extends CustomPainter {
     final k = _k;
     switch (_shot) {
       case 0:
-        canvas.drawRect(
+        _cube(
+          canvas,
           Rect.fromCenter(center: c + Offset(0, s * 0.5), width: s, height: s),
-          _fill(_mid, k * 4),
+          _mid,
+          k * 4,
         );
         final drop = (1 - (k * 2).clamp(0.0, 1.0)) * s * 0.8;
-        canvas.drawRect(
+        _cube(
+          canvas,
           Rect.fromCenter(
             center: c + Offset(0, -s * 0.5 - drop),
             width: s,
             height: s,
           ),
-          _fill(_teal, (k * 3).clamp(0.0, 1.0)),
+          _teal,
+          (k * 3).clamp(0.0, 1.0),
         );
       case 1:
-        canvas.drawRect(
+        _cube(
+          canvas,
           Rect.fromCenter(center: c + Offset(0, s * 0.5), width: s, height: s),
-          _fill(_mid),
+          _mid,
         );
-        canvas.drawRect(
+        _cube(
+          canvas,
           Rect.fromCenter(center: c + Offset(0, -s * 0.5), width: s, height: s),
-          _fill(_teal),
+          _teal,
         );
         canvas.drawCircle(
           c + Offset(0, -s * 2.2 + s * 0.5 * k),

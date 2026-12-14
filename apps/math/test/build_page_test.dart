@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:lelexue_math/build/block_scene.dart';
 import 'package:lelexue_math/build/build_judge.dart';
 import 'package:lelexue_math/build/build_page.dart';
 import 'package:lelexue_math/mastery/mastery_tracker.dart';
@@ -58,5 +59,25 @@ void main() {
     await t.tap(find.byKey(const Key('build-next')));
     await t.pump();
     expect(find.byKey(const Key('build-summary')), findsOneWidget);
+  });
+
+  testWidgets('放积木后立体图跟着变', (t) async {
+    t.view.physicalSize = const Size(900, 2000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: BuildPracticePage(items: [items.first])),
+      ),
+    );
+    BlockScene scene() =>
+        t.widget<BlockScene>(find.byKey(const Key('build-scene')));
+    expect(scene().paintOrder, isEmpty);
+    await put(t, 'h2-0', 'r2c0');
+    await t.pump();
+    expect(scene().paintOrder, [
+      const BlockPos(2, 0, 1),
+      const BlockPos(2, 0, 2),
+    ]);
   });
 }

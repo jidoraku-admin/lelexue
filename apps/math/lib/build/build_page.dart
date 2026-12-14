@@ -2,12 +2,14 @@
 // 一题一个引擎；放置、撤回、判定由共通 DragBuildView 完成。数学只负责题干、
 // 向导文案、掌握度记录（只记第一次提交，重试不刷次数，规则同选择题）。
 // 无倒计时、无扣分；答错只标位置，不显示正确摆法。
+// MA-41：下方随时画出学生已搭积木的立体图（block_scene.dart）。
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../mastery/mastery_tracker.dart';
+import 'block_scene.dart';
 import 'build_judge.dart';
 
 /// 搭建题资源路径（不含包前缀）。
@@ -138,11 +140,25 @@ class _BuildPracticePageState extends State<BuildPracticePage> {
           const SizedBox(height: 4),
           const Text('上面一行在后面，下面一行离你最近。'),
           const SizedBox(height: 12),
-          DragBuildView(
-            key: ValueKey(item.id),
-            engine: _engine,
-            submitLabel: '检查',
+          // 共通 DragBuildView 没有变化通知；松手后下一拍刷新立体图即可。
+          Listener(
+            onPointerUp: (_) => Future.microtask(() {
+              if (mounted) setState(() {});
+            }),
+            child: DragBuildView(
+              key: ValueKey(item.id),
+              engine: _engine,
+              submitLabel: '检查',
+            ),
           ),
+          const SizedBox(height: 12),
+          const Text('你搭的积木（立体图）：'),
+          const SizedBox(height: 4),
+          BlockScene(
+            key: const Key('build-scene'),
+            heights: heightsOf(_engine.placements),
+          ),
+          const Text('▲ 正面'),
           if (_feedback != null) ...[
             const SizedBox(height: 8),
             Text(_feedback!, key: const Key('build-feedback')),

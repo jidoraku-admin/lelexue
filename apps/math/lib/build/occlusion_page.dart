@@ -1,9 +1,11 @@
 // 第 1 单元 B3「找出被挡住的方块」练习页（MA-13，#3）。
 // 摆法固定，学生点块位标出「从正面看不到的块」；再点一次取消。
+// MA-41：上方画整堆积木的立体图，下方把每排拉开画成立体块供点选（block_scene.dart）。
 // 只记第一次检查；答错只标出标错的块并提示漏标数量，不显示正确位置；无倒计时、无扣分。
 import 'package:material_ui/material_ui.dart';
 
 import '../mastery/mastery_tracker.dart';
+import 'block_scene.dart';
 import 'build_judge.dart';
 import 'occlusion_judge.dart';
 
@@ -109,38 +111,36 @@ class _OcclusionPracticePageState extends State<OcclusionPracticePage> {
     });
   }
 
-  Widget _block(int r, int c, int level) {
-    final id = occlusionCellId(r, c, level);
-    final marked = _marks.contains(id);
-    final bad = _wrong.contains(id);
-    return GestureDetector(
-      key: Key('block-$id'),
-      onTap: () => _toggle(id),
-      child: Container(
-        width: 56,
-        height: 36,
-        margin: const EdgeInsets.all(2),
-        decoration: BoxDecoration(
-          color: marked ? const Color(0xFFFFE08A) : const Color(0xFFBFD9F5),
-          border: Border.all(
-            color: bad ? const Color(0xFFD32F2F) : const Color(0xFF4A78A8),
-            width: bad ? 3 : 1,
-          ),
-        ),
-        alignment: Alignment.center,
-        child: Text(marked ? '挡' : ''),
-      ),
-    );
-  }
+  static const List<String> _rowNames = ['后排', '中排', '前排'];
 
-  Widget _cell(int r, int c) {
-    final h = _item.heights[r][c];
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (var level = h; level >= 1; level--) _block(r, c, level),
-        if (h == 0) const SizedBox(width: 60, height: 40),
-      ],
+  String _id(BlockPos b) => occlusionCellId(b.row, b.col, b.level);
+
+  /// 把一排拉开画成立体积木，点块做标记。
+  Widget _row(int r) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          SizedBox(width: 40, child: Text(_rowNames[r])),
+          BlockScene(
+            key: Key('occlusion-row-$r'),
+            heights: _item.heights,
+            row: r,
+            side: 34,
+            colorOf: (b) => _marks.contains(_id(b))
+                ? BlockColors.marked
+                : BlockColors.normal,
+            labelOf: (b) => _marks.contains(_id(b)) ? '挡' : null,
+            badBlocks: {
+              for (final b in BlockScene(heights: _item.heights).paintOrder)
+                if (_wrong.contains(_id(b))) b,
+            },
+            onTapBlock: (b) => _toggle(_id(b)),
+          ),
+        ],
+      ),
     );
   }
 
@@ -168,14 +168,16 @@ class _OcclusionPracticePageState extends State<OcclusionPracticePage> {
             style: const TextStyle(fontSize: 20),
           ),
           const SizedBox(height: 4),
-          const Text('上面一行在后面，下面一行离你最近。点一下块做标记，再点取消。'),
           const SizedBox(height: 12),
-          for (var r = 0; r < buildSize; r++)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [for (var c = 0; c < buildSize; c++) _cell(r, c)],
-            ),
+          BlockScene(
+            key: const Key('occlusion-scene'),
+            heights: item.heights,
+            side: 44,
+          ),
+          const Text('▲ 正面（视视站在这里看）'),
+          const SizedBox(height: 12),
+          const Text('把积木一排一排拉开：点一下块做标记，再点取消。'),
+          for (var r = 0; r < buildSize; r++) _row(r),
           const SizedBox(height: 12),
           if (!_done)
             FilledButton(
