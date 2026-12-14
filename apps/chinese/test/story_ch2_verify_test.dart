@@ -13,15 +13,16 @@ const _otherLessonChars = '暴乱准备挑朗列展爽停凉喜';
 
 void main() {
   final story = jsonDecode(
-          File('../../docs/data/chinese-story-ch2.json').readAsStringSync())
-      as Map<String, dynamic>;
+    File('../../docs/data/chinese-story-ch2.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final lists = jsonDecode(
-          File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync())
-      as Map<String, dynamic>;
+    File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final unit = jsonDecode(
-          File('../../docs/data/chinese-g3a-unit1-chars.json').readAsStringSync())
-      as Map<String, dynamic>;
-  final allowed = (lists['shiziBiao_p109_p111'] as String) +
+    File('../../docs/data/chinese-g3a-unit1-chars.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final allowed =
+      (lists['shiziBiao_p109_p111'] as String) +
       (lists['xiezibiao_p112_p113'] as String);
   final newChars = story['newChars'] as String;
 
@@ -67,8 +68,10 @@ void main() {
 
   test('本章生字全部在正文出现', () {
     final body = bodyChars();
-    expect(newChars.split('').where((c) => !body.contains(c)).toList(),
-        isEmpty);
+    expect(
+      newChars.split('').where((c) => !body.contains(c)).toList(),
+      isEmpty,
+    );
   });
 
   test('正文用到的他课字固定为 12 个，且都在字表内', () {

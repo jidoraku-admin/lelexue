@@ -20,7 +20,12 @@ void main() {
 
   test('每条规则只含允许字段，每个 level 一条', () {
     const allowed = {
-      'level', 'itemType', 'metric', 'threshold', 'minCount', 'window',
+      'level',
+      'itemType',
+      'metric',
+      'threshold',
+      'minCount',
+      'window',
       'reviewGapDays',
     };
     for (final r in rules) {

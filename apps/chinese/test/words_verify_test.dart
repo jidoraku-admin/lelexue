@@ -33,13 +33,13 @@ const _distractors = <String>{
 };
 
 void main() {
-  final data =
-      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-          as Map<String, dynamic>;
-  final fill =
-      ((data['stepSentenceFill'] as Map)['questions'] as List).cast<Map>();
-  final transfer =
-      ((data['stepTransfer'] as Map)['questions'] as List).cast<Map>();
+  final data = jsonDecode(
+    File('assets/data/chinese-unit1.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final fill = ((data['stepSentenceFill'] as Map)['questions'] as List)
+      .cast<Map>();
+  final transfer = ((data['stepTransfer'] as Map)['questions'] as List)
+      .cast<Map>();
   final chars = jsonDecode(
     File('../../docs/data/chinese-g3a-unit1-chars.json').readAsStringSync(),
   ) as Map<String, dynamic>;
@@ -54,11 +54,7 @@ void main() {
   String answerOf(Map q) =>
       (q['options'] as List)[q['answerIndex'] as int] as String;
 
-  void checkGroup(
-    String name,
-    List<Map> qs,
-    Map<String, String> expected,
-  ) {
+  void checkGroup(String name, List<Map> qs, Map<String, String> expected) {
     test('$name：题目集合与核对表一致', () {
       expect(qs.map((q) => q['id']).toSet(), expected.keys.toSet());
     });
@@ -69,8 +65,11 @@ void main() {
     });
     test('$name：每题恰有一个空、选项互不相同且均为已核对词语', () {
       for (final q in qs) {
-        expect('___'.allMatches(q['sentence'] as String).length, 1,
-            reason: '${q['id']} 空位数不为 1');
+        expect(
+          '___'.allMatches(q['sentence'] as String).length,
+          1,
+          reason: '${q['id']} 空位数不为 1',
+        );
         final opts = (q['options'] as List).cast<String>();
         expect(opts.toSet().length, opts.length, reason: '${q['id']} 选项重复');
         for (final o in opts) {
@@ -86,8 +85,11 @@ void main() {
       for (final q in qs) {
         final w = answerOf(q);
         final set = lessonChars[q['lesson']]!;
-        expect(w.split('').any(set.contains), isTrue,
-            reason: '${q['id']} 「$w」不含第 ${q['lesson']} 课生字');
+        expect(
+          w.split('').any(set.contains),
+          isTrue,
+          reason: '${q['id']} 「$w」不含第 ${q['lesson']} 课生字',
+        );
       }
     });
     test('$name：答案词语不出现在句子里（避免泄题）', () {

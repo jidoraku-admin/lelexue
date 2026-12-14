@@ -66,8 +66,8 @@ class _MatchPageState extends State<MatchPage> {
     final color = matched
         ? Colors.green.shade100
         : selected
-            ? scheme.primaryContainer
-            : scheme.surfaceContainerHighest;
+        ? scheme.primaryContainer
+        : scheme.surfaceContainerHighest;
     final key = '${side.name}-${item.id}';
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -128,19 +128,31 @@ class _MatchPageState extends State<MatchPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
-                        child: Column(children: [
-                          for (var i = 0; i < left.length; i++)
-                            _tile(MatchSide.left, i, left[i],
-                                _session.selectedLeft == i),
-                        ]),
+                        child: Column(
+                          children: [
+                            for (var i = 0; i < left.length; i++)
+                              _tile(
+                                MatchSide.left,
+                                i,
+                                left[i],
+                                _session.selectedLeft == i,
+                              ),
+                          ],
+                        ),
                       ),
                       const SizedBox(width: 16),
                       Expanded(
-                        child: Column(children: [
-                          for (var i = 0; i < right.length; i++)
-                            _tile(MatchSide.right, i, right[i],
-                                _session.selectedRight == i),
-                        ]),
+                        child: Column(
+                          children: [
+                            for (var i = 0; i < right.length; i++)
+                              _tile(
+                                MatchSide.right,
+                                i,
+                                right[i],
+                                _session.selectedRight == i,
+                              ),
+                          ],
+                        ),
                       ),
                     ],
                   ),

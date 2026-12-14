@@ -60,7 +60,7 @@ enum SentenceFillOutcome { correct, wrong }
 
 class SentenceFillSession {
   SentenceFillSession(this.config, {DateTime Function()? clock})
-      : _clock = clock ?? DateTime.now {
+    : _clock = clock ?? DateTime.now {
     _since = _clock();
   }
 
@@ -93,11 +93,13 @@ class SentenceFillSession {
     final chosen = q.options[optionIndex];
     final correct = chosen.id == q.answer.id;
     final now = _clock();
-    config.onAnswer(GameAnswer(
-      itemId: q.id,
-      correct: correct,
-      durationMs: now.difference(_since).inMilliseconds,
-    ));
+    config.onAnswer(
+      GameAnswer(
+        itemId: q.id,
+        correct: correct,
+        durationMs: now.difference(_since).inMilliseconds,
+      ),
+    );
     _since = now;
     if (correct) {
       _index++;

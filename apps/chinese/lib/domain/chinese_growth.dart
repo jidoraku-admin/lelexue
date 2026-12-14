@@ -13,19 +13,26 @@ import 'mastery.dart';
 /// 仍可读取，其键不再被新作答命中。
 class ChineseGrowth {
   ChineseGrowth({Map<String, KnowledgeState>? states, this.totalXp = 0})
-      : states = states ?? {};
+    : states = states ?? {};
 
   final Map<String, KnowledgeState> states;
   int totalXp;
 
   /// 运用类步骤（chinese.json 的 application）：句中选词、举一反三、阅读选择。
-  static const Set<String> applicationSteps = {'sentence', 'transfer', 'reading'};
+  static const Set<String> applicationSteps = {
+    'sentence',
+    'transfer',
+    'reading',
+  };
 
   /// 记一次作答到知识点 [kp]，返回判定结果（新星级供发布掌握事件）。
   MasteryUpdate record(ChineseMastery m, String kp, String step, bool correct) {
     final u = m.recordAnswer(
       states[kp] ?? const KnowledgeState(),
-      AnswerRecord(correct: correct, application: applicationSteps.contains(step)),
+      AnswerRecord(
+        correct: correct,
+        application: applicationSteps.contains(step),
+      ),
     );
     states[kp] = u.state;
     totalXp += u.xpGained;
@@ -43,18 +50,18 @@ class ChineseGrowth {
   }
 
   String toJson() => jsonEncode({
-        'version': 2,
-        'xp': totalXp,
-        'states': {
-          for (final e in states.entries)
-            e.key: {
-              'stars': e.value.stars,
-              'answers': [
-                for (final a in e.value.answers) [a.correct, a.application],
-              ],
-            },
+    'version': 2,
+    'xp': totalXp,
+    'states': {
+      for (final e in states.entries)
+        e.key: {
+          'stars': e.value.stars,
+          'answers': [
+            for (final a in e.value.answers) [a.correct, a.application],
+          ],
         },
-      });
+    },
+  });
 
   static ChineseGrowth? tryParse(String raw) {
     try {
@@ -89,10 +96,10 @@ class ChineseGrowthRepository {
   final UserId userId;
 
   ProgressKey get _key => ProgressKey(
-        subject: SubjectCode.chinese,
-        userId: userId,
-        scope: 'growth',
-      );
+    subject: SubjectCode.chinese,
+    userId: userId,
+    scope: 'growth',
+  );
 
   Future<ChineseGrowth> load() async {
     try {
