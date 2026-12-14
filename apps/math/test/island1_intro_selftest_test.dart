@@ -14,13 +14,13 @@ double _luminance(Color c) =>
     0.2126 * _channel(c.r) + 0.7152 * _channel(c.g) + 0.0722 * _channel(c.b);
 
 MaterialApp _app({bool playIntro = true}) => MaterialApp(
-      home: MathEntry(
-        userId: UserId('dev-test'),
-        onExit: () {},
-        loadUnit01Source: () async => '{}',
-        playIsland1Intro: playIntro,
-      ),
-    );
+  home: MathEntry(
+    userId: UserId('dev-test'),
+    onExit: () {},
+    loadUnit01Source: () async => '{}',
+    playIsland1Intro: playIntro,
+  ),
+);
 
 Future<void> _openUnit01(WidgetTester tester) async {
   await tester.tap(find.byKey(const Key('math-unit01')));
@@ -48,13 +48,13 @@ void main() {
     await tester.pump(island1IntroDuration + const Duration(seconds: 1));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('island1-intro-skip')), findsNothing);
-    expect(find.text('第 1 单元 观察物体'), findsWidgets);
+    expect(find.text('第一单元 观察物体'), findsWidgets);
   });
 
   testWidgets('playIsland1Intro=false 时入口直接进入单元，不出现过场', (tester) async {
     await tester.pumpWidget(_app(playIntro: false));
     await _openUnit01(tester);
     expect(find.byKey(const Key('island1-intro-skip')), findsNothing);
-    expect(find.text('第 1 单元 观察物体'), findsWidgets);
+    expect(find.text('第一单元 观察物体'), findsWidgets);
   });
 }

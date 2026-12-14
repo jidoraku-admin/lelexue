@@ -23,6 +23,7 @@ import 'domain/mastery_publisher.dart';
 import 'domain/minor_mode.dart';
 import 'domain/radical_pick_adapter.dart';
 import 'domain/review_book.dart';
+import 'domain/textbook_toc.dart';
 import 'domain/sentence_fill_adapter.dart';
 import 'domain/word_chain_session.dart';
 import 'ui/concept_animation_page.dart';
@@ -80,6 +81,10 @@ const currentChineseUnit = 1;
 
 /// 已导入数据的单元数（CH-22、CH-33～CH-38）。
 const chineseUnitCount = 8;
+
+/// 测试环境全部解锁（S-45-z 真人反馈 2026-12-14：测试阶段先不上锁）。
+/// 构建时传 `--dart-define=LELEXUE_UNLOCK_ALL=true` 打开；正式版不传，仍按单元顺序开放。
+const chineseUnlockAll = bool.fromEnvironment('LELEXUE_UNLOCK_ALL');
 
 /// 单元的学习步骤（chinese.md 第 1 节：字义与词义 → 句中运用 → 举一反三 → 分析主要意思）。
 /// 单元内全部步骤通关，即完成本单元验收，开放下一单元（chinese.md 第 1 节「验收」）。
@@ -153,9 +158,13 @@ class ChineseEntry extends StatefulWidget {
     this.knowledgeMapLoader = loadChineseKnowledgeMap,
     this.minorStateTransport,
     this.clock = DateTime.now,
+    this.unlockAll = chineseUnlockAll,
   });
 
   final UserId userId;
+
+  /// 全部单元直接开放（测试环境；默认取 [chineseUnlockAll]）。
+  final bool unlockAll;
   final VoidCallback onExit;
 
   /// 第 1 单元数据读取（测试可注入）。
@@ -253,7 +262,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
   bool _unitComplete(int unit) =>
       chineseSteps.every((s) => _done[unit]?.contains(s) ?? false);
 
-  bool _unlocked(int unit) => unit == 1 || _unitComplete(unit - 1);
+  bool _unlocked(int unit) =>
+      widget.unlockAll || unit == 1 || _unitComplete(unit - 1);
 
   void _selectUnit(int unit) {
     if (unit == _unit || !_unlocked(unit)) return;
@@ -338,19 +348,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
           },
         ),
       ),
-      child: Text(
-        _storyTitles[chapter] == null
-            ? '第 $chapter 章 剧情'
-            : '第 $chapter 章 剧情：${_storyTitles[chapter]}',
-      ),
+      child: Text(chineseStoryLabel(chapter)),
     );
   }
-
-  static const Map<int, String> _storyTitles = {
-    1: '大青树下的小学',
-    2: '花的学校',
-    3: '不懂就要问',
-  };
 
   Widget _stepButton(String step, String label, VoidCallback onPressed) {
     final done = _done[_unit]?.contains(step) ?? false;
@@ -393,8 +393,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
             key: ValueKey('unit-$u'),
             label: Text(
               _unlocked(u)
-                  ? (_unitComplete(u) ? '第 $u 单元 ✓' : '第 $u 单元')
-                  : '第 $u 单元 🔒',
+                  ? (_unitComplete(u)
+                        ? '${chineseUnitLabel(u)} ✓'
+                        : chineseUnitLabel(u))
+                  : '${chineseUnitLabel(u)} 🔒',
             ),
             selected: u == _unit,
             onSelected: _unlocked(u) ? (_) => _selectUnit(u) : null,
@@ -461,8 +463,19 @@ class _ChineseEntryState extends State<ChineseEntry> {
                       ),
                     ),
                   Text(
-                    '三年级上册 · 第 ${data.unit} 单元',
+                    '三年级上册 · ${chineseUnitLabel(data.unit)}',
                     key: const ValueKey('unit-title'),
+                  ),
+                  // 单元下列课次与课题（课本目录，S-45-z 真人反馈）。
+                  Wrap(
+                    key: const ValueKey('unit-lessons'),
+                    spacing: 16,
+                    children: [
+                      for (final l
+                          in chineseTextbookLessons[data.unit] ??
+                              const <TextbookLesson>[])
+                        Text(l.label, key: ValueKey('lesson-${l.no}')),
+                    ],
                   ),
                   Text(
                     '已通关 ${_done[unit]?.length ?? 0} / ${chineseSteps.length} 步；全部通关后开放下一单元',

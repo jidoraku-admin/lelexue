@@ -59,6 +59,6 @@ void main() {
     await tester.tap(find.byKey(const Key('island1-intro-skip')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('island1-intro-skip')), findsNothing);
-    expect(find.text('第 1 单元 观察物体'), findsWidgets);
+    expect(find.text('第一单元 观察物体'), findsWidgets);
   });
 }

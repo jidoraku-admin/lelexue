@@ -54,6 +54,10 @@ import 'growth/growth.dart';
 import 'package:shared/widgets/widgets.dart' show XpBar;
 
 
+/// 测试环境全部解锁（S-45-z 真人反馈 2026-12-14：测试阶段先不上锁）。
+/// 构建时传 `--dart-define=LELEXUE_UNLOCK_ALL=true` 打开；正式版不传，仍按章顺序开放。
+const physicsUnlockAll = bool.fromEnvironment('LELEXUE_UNLOCK_ALL');
+
 /// hub 调用的学科入口（hub 契约第 2 节）。
 ///
 /// 接收 [userId] 与 [subject]，返回时调用 [onExit]，由 hub 回到入口页。
@@ -68,6 +72,7 @@ Widget buildSubjectEntry({
   Stage? stage,
   ProgressStorage? storage,
   MasterySender? masterySender,
+  bool unlockAll = physicsUnlockAll,
 }) {
   // hub 以包依赖引用物理时，资源在 packages/lelexue_physics/ 下（见 core/physics_assets.dart）。
   return withPhysicsAssets(_PhysicsEntry(
@@ -76,6 +81,7 @@ Widget buildSubjectEntry({
     stage: stage,
     storage: storage ?? ProgressStorageHolder.current,
     masterySender: masterySender,
+    unlockAll: unlockAll,
   ));
 }
 
@@ -86,7 +92,11 @@ class _PhysicsEntry extends StatefulWidget {
     required this.storage,
     this.stage,
     this.masterySender,
+    this.unlockAll = physicsUnlockAll,
   });
+
+  /// 全部章与关卡直接开放（测试环境）。
+  final bool unlockAll;
 
   /// 掌握事件发布通道；为空时事件留在队列，待数据平台通道接入后发送。
   final MasterySender? masterySender;
@@ -158,6 +168,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           ));
     });
   }
+
+  bool _chapterOpen(int ch) =>
+      widget.unlockAll || _progress.isChapterUnlocked(ch);
+
+  bool _sliceOpen(SliceProgress slice, SliceLevel level) =>
+      widget.unlockAll || slice.isUnlocked(level);
 
   void _update(ChapterProgress next) {
     setState(() => _progress = next);
@@ -426,14 +442,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                 Padding(
                   padding: const EdgeInsets.only(top: 20),
                   child: Text(
-                    _progress.isChapterUnlocked(ch)
+                    _chapterOpen(ch)
                         ? _chapterNames[ch]!
                         : '${_chapterNames[ch]}（通过上一章 Boss 后开放）',
                     key: Key('chapter-$ch'),
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
-                if (_progress.isChapterUnlocked(ch)) ...[
+                if (_chapterOpen(ch)) ...[
                   // 第一章闯关 P1→P4（顺序解锁）。
                   if (ch == 1)
                     for (final level in SliceLevel.values)
@@ -441,11 +457,11 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                         padding: const EdgeInsets.only(top: 12),
                         child: ElevatedButton(
                           onPressed:
-                              slice.isUnlocked(level) ? () => _open(level) : null,
+                              _sliceOpen(slice, level) ? () => _open(level) : null,
                           child: Text(
                             slice.isPassed(level)
                                 ? '${_titles[level]}（已通关）'
-                                : slice.isUnlocked(level)
+                                : _sliceOpen(slice, level)
                                     ? _titles[level]!
                                     : '${_titles[level]}（先通过上一关）',
                           ),

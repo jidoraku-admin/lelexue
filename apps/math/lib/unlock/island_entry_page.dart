@@ -2,6 +2,7 @@
 // 未开放时显示锁定状态与「升到 N 级开放」，不进入任何关卡。
 import 'package:material_ui/material_ui.dart';
 
+import '../units/unit_manifest.dart';
 import 'island_unlock.dart';
 
 class IslandEntryPage extends StatelessWidget {
@@ -21,22 +22,22 @@ class IslandEntryPage extends StatelessWidget {
     final unlocked = table.isUnlocked(island.number, level);
     final needed = table.levelFor(island.number);
     return Scaffold(
-      appBar: AppBar(title: Text('第 ${island.number} 岛 ${island.name}')),
+      appBar: AppBar(
+        title: Text('${mathUnitLabel(island.number)} ${island.name}'),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              unlocked ? '欢迎来到${island.name}岛。' : '${island.name}岛还没有开放。',
+              unlocked ? '欢迎来到「${island.name}」。' : '「${island.name}」还没有开放。',
               key: const Key('island-status'),
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 12),
             Text(
-              unlocked
-                  ? '这座岛的关卡即将上线，敬请期待。'
-                  : '升到 $needed 级开放。当前等级 $level。',
+              unlocked ? '这个单元的关卡即将上线，敬请期待。' : '升到 $needed 级开放。当前等级 $level。',
               key: const Key('island-hint'),
             ),
           ],

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../data/english_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../data/analytics_recorder.dart';
@@ -25,6 +26,7 @@ import 'parent_overview_page.dart';
 import 'student_admin_page.dart';
 import 'student_login_page.dart';
 import 'unit_map_page.dart';
+import '../domain/unlock_all.dart';
 
 /// 学生登录对外开放日（决定 0028）；此前入口只显示未开放说明，不发请求。
 final DateTime studentLoginOpenDate = DateTime(2027, 1, 2);
@@ -245,7 +247,7 @@ class _UnitListPageState extends State<UnitListPage> {
 
   /// 第一个单元不锁定；之后每个单元的首关，需要上一单元通过验收（#25 2026-12-01 中事决定 A）。
   Future<bool> _firstLevelLocked(List<UnitIndexEntry> units, int index) {
-    if (index == 0) return Future.value(false);
+    if (englishUnlockAll || index == 0) return Future.value(false);
     return _locks.putIfAbsent(index, () async {
       final prev = await ProgressStore(unitCode: units[index - 1].code).load();
       return !prev.acceptancePassed;
