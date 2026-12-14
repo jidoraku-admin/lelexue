@@ -12,7 +12,7 @@ void main() {
       File('assets/data/ch01_application.json').readAsStringSync(),
     );
     expect(level.id, 'ch01-application');
-    expect(level.questions.length, 6);
+    expect(level.questions.length, 15);
     for (final q in level.questions) {
       expect(q.options.length, inInclusiveRange(3, 4), reason: q.prompt);
       for (var i = 0; i < q.options.length; i++) {
