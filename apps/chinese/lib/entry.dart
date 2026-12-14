@@ -13,7 +13,9 @@ import 'data/unit_loader.dart';
 import 'domain/chinese_growth.dart';
 import 'domain/chinese_progress.dart';
 import 'domain/chinese_unit1_adapter.dart';
+import 'domain/knowledge_map.dart';
 import 'domain/mastery.dart';
+import 'domain/mastery_publisher.dart';
 import 'domain/radical_pick_adapter.dart';
 import 'domain/sentence_fill_adapter.dart';
 import 'domain/word_chain_session.dart';
@@ -25,6 +27,20 @@ import 'ui/reading_page.dart';
 import 'ui/sentence_fill_page.dart';
 import 'ui/story_page.dart';
 import 'ui/word_chain_page.dart';
+
+/// 读取逐题知识点映射（CH-60-c）；读不到时退回空映射（作答走兜底编号）。
+Future<ChineseKnowledgeMap> loadChineseKnowledgeMap() async {
+  for (final k in [
+    'packages/lelexue_chinese/assets/data/chinese-knowledge-points.json',
+    'assets/data/chinese-knowledge-points.json',
+  ]) {
+    try {
+      return ChineseKnowledgeMap.fromJson(
+          jsonDecode(await rootBundle.loadString(k)) as Map<String, dynamic>);
+    } catch (_) {}
+  }
+  return const ChineseKnowledgeMap.empty();
+}
 
 /// 读取掌握度规则（CH-IN-1）：先带包前缀（hub 依赖引用），再不带。
 Future<ChineseMastery> loadChineseMastery() async {
@@ -91,6 +107,8 @@ Widget buildSubjectEntry({
   Future<List<WordChainRound>> Function()? wordChainLoader,
   Future<ChineseMastery> Function()? masteryLoader,
   ProgressStorage? storage,
+  ChineseMasterySender? masterySender,
+  Future<ChineseKnowledgeMap> Function()? knowledgeMapLoader,
 }) {
   return ChineseEntry(
     userId: userId,
@@ -102,6 +120,8 @@ Widget buildSubjectEntry({
         wordChainLoader ?? () => loadWordChainRounds(currentChineseUnit),
     masteryLoader: masteryLoader ?? loadChineseMastery,
     storage: storage ?? _sharedStorage,
+    masterySender: masterySender,
+    knowledgeMapLoader: knowledgeMapLoader ?? loadChineseKnowledgeMap,
   );
 }
 
@@ -118,6 +138,8 @@ class ChineseEntry extends StatefulWidget {
     this.unitLoader = loadUnitData,
     this.unitWordChainLoader = loadWordChainRounds,
     this.storage,
+    this.masterySender,
+    this.knowledgeMapLoader = loadChineseKnowledgeMap,
   });
 
   final UserId userId;
@@ -139,6 +161,10 @@ class ChineseEntry extends StatefulWidget {
   /// 单元进度与成长记录存储；为空则不持久化（仍在本次会话内生效）。
   final ProgressStorage? storage;
 
+  /// 掌握事件发送函数（数据平台 D-18b）；为空则只入队、不发送。
+  final ChineseMasterySender? masterySender;
+  final Future<ChineseKnowledgeMap> Function() knowledgeMapLoader;
+
   @override
   State<ChineseEntry> createState() => _ChineseEntryState();
 }
@@ -148,6 +174,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
   late Future<ChineseUnitData> _data = _loadUnit(_unit);
   late final Future<ChineseMastery> _mastery = widget.masteryLoader();
   ChineseMastery? _m;
+  ChineseKnowledgeMap _kp = const ChineseKnowledgeMap.empty();
+  late final ChineseMasteryPublisher _publisher = ChineseMasteryPublisher(
+    userId: widget.userId,
+    sender: widget.masterySender ?? (_) async => throw StateError('no sender'),
+  );
 
   /// 各单元已通关的步骤。
   final Map<int, Set<String>> _done = {};
@@ -168,6 +199,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
     super.initState();
     _mastery.then((m) {
       if (mounted) setState(() => _m = m);
+    }, onError: (_) {});
+    widget.knowledgeMapLoader().then((k) {
+      if (mounted) setState(() => _kp = k);
     }, onError: (_) {});
     final storage = widget.storage;
     if (storage == null) return;
@@ -209,9 +243,14 @@ class _ChineseEntryState extends State<ChineseEntry> {
         widget.onAnswer(a);
         final m = _m;
         if (m == null) return;
-        final gained = _growth.record(m, unit, step, a.correct);
+        final kp = _kp.kpFor(unit, step, a.itemId);
+        final u = _growth.record(m, kp, step, a.correct);
         _growthRepo?.save(_growth);
-        if (gained > 0 && mounted) setState(() {});
+        if (u.newStars.isNotEmpty) {
+          _publisher.enqueueUpdate(kp, u);
+          if (widget.masterySender != null) _publisher.flush();
+        }
+        if (u.xpGained > 0 && mounted) setState(() {});
       };
 
   void _complete(int unit, String step) {
@@ -268,7 +307,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
 
   Widget _stepButton(String step, String label, VoidCallback onPressed) {
     final done = _done[_unit]?.contains(step) ?? false;
-    final stars = _growth.starsOf(_unit, step);
+    final stars = _growth.starsOf(_kp, _unit, step);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: ElevatedButton.icon(
