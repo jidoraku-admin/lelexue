@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/domain/chinese_unit1_adapter.dart';
 import 'package:lelexue_chinese/domain/mastery.dart';
+import 'package:lelexue_chinese/domain/textbook_toc.dart';
 import 'package:lelexue_chinese/domain/radical_pick_adapter.dart';
 import 'package:lelexue_chinese/domain/sentence_fill_adapter.dart';
 import 'package:lelexue_chinese/domain/word_chain_session.dart';
@@ -52,8 +53,15 @@ class _Student {
     await t.pumpAndSettle();
   }
 
-  Future<void> match(ChineseUnitData d) async {
-    await tapKey('step-match');
+  /// 展开第 [l] 课（按课组织，CH-63-c）；已展开则不动。
+  Future<void> open(int l) async {
+    if (has('step-lesson$l.match')) return;
+    await tapKey('lesson-$l');
+  }
+
+  Future<void> match(ChineseUnitData d, int l) async {
+    await open(l);
+    await tapKey('step-lesson$l.match');
     for (final p in d.matchPairs) {
       await tapKey('left-${p.id}');
       await tapKey('right-${p.id}');
@@ -63,9 +71,10 @@ class _Student {
     await back();
   }
 
-  Future<void> radical(ChineseUnitData d) async {
-    await tapKey('step-radical');
-    for (final q in buildRadicalPickConfig(d, (_) {}).questions) {
+  Future<void> radical(ChineseUnitData d, int l) async {
+    await open(l);
+    await tapKey('step-lesson$l.radical');
+    for (final q in buildRadicalPickConfig(d, (_) {}, lesson: l).questions) {
       await tapKey('option-${q.answer.id}');
       answers++;
     }
@@ -73,8 +82,9 @@ class _Student {
     await back();
   }
 
-  Future<void> fill(String step, List<dynamic> questions) async {
-    await tapKey('step-$step');
+  Future<void> fill(String step, int l, List<dynamic> questions) async {
+    await open(l);
+    await tapKey('step-lesson$l.$step');
     for (final q in questions) {
       await tapKey('sf-option-${q.answer.id}');
       answers++;
@@ -93,8 +103,10 @@ class _Student {
     await back();
   }
 
-  Future<void> wordChain(List<WordChainRound> rounds) async {
-    await tapKey('step-wordchain');
+  Future<void> wordChain(List<WordChainRound> all, int l) async {
+    final rounds = all.where((r) => r.lesson == l).toList();
+    await open(l);
+    await tapKey('step-lesson$l.wordchain');
     for (var r = 0; r < rounds.length; r++) {
       for (final c in rounds[r].hand.where(
         (c) => c.key == rounds[r].start.key,
@@ -108,13 +120,14 @@ class _Student {
     await back();
   }
 
-  Future<void> falling(ChineseUnitData d) async {
-    await t.ensureVisible(find.byKey(const ValueKey('step-falling')));
-    await t.tap(find.byKey(const ValueKey('step-falling')));
+  Future<void> falling(ChineseUnitData d, int l) async {
+    await open(l);
+    await t.ensureVisible(find.byKey(ValueKey('step-lesson$l.falling')));
+    await t.tap(find.byKey(ValueKey('step-lesson$l.falling')));
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
     // 找字：全部字静止排格（CH-61），逐个点出目标字。
-    for (final x in d.fallingTargets) {
+    for (final x in d.fallingTargets.where((x) => d.lessonOf[x.id] == l)) {
       await t.ensureVisible(find.byKey(ValueKey('pick-${x.id}')));
       await t.tap(find.byKey(ValueKey('pick-${x.id}')));
       answers++;
@@ -126,12 +139,25 @@ class _Student {
 
   Future<void> clearUnit(int n) async {
     final d = _unit(n);
-    await match(d);
-    await radical(d);
-    await wordChain(_chain(n));
-    await fill('sentence', buildSentenceFillConfig(d, (_) {}).questions);
-    await falling(d);
-    await fill('transfer', buildTransferConfig(d, (_) {}).questions);
+    for (final lesson in chineseTextbookLessons[n]!) {
+      final l = lesson.no;
+      final ld = d.forLesson(l);
+      final c = d.lessonCounts(l);
+      if (c['match']! > 0) await match(ld, l);
+      if (c['radical']! > 0) await radical(d, l);
+      if (_chain(n).any((r) => r.lesson == l)) await wordChain(_chain(n), l);
+      if (c['sentence']! > 0) {
+        await fill(
+          'sentence',
+          l,
+          buildSentenceFillConfig(ld, (_) {}).questions,
+        );
+      }
+      if (c['falling']! > 0) await falling(d, l);
+      if (c['transfer']! > 0) {
+        await fill('transfer', l, buildTransferConfig(ld, (_) {}).questions);
+      }
+    }
     await reading(d);
   }
 }
@@ -168,7 +194,6 @@ void main() {
 
     await s.clearUnit(1);
     debugPrint('[playtest] 第 1 单元作答 ${s.answers} 次');
-    expect(find.text('已通关 7 / 7 步；全部通关后开放下一单元'), findsOneWidget);
     expect(find.text('第一单元 ✓'), findsOneWidget);
     expect(find.text('第二单元'), findsOneWidget);
     final xpText = find.textContaining('距下一级还差');
@@ -183,9 +208,12 @@ void main() {
     expect(find.byKey(const ValueKey('story-ch4')), findsOneWidget);
     expect(find.byKey(const ValueKey('story-ch1')), findsNothing);
     final before = s.answers;
-    await s.match(_unit(2));
+    await s.match(_unit(2).forLesson(4), 4);
     debugPrint('[playtest] 第 2 单元字音配对作答 ${s.answers - before} 次');
-    expect(find.byKey(const ValueKey('step-match-done')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('step-lesson4.match-done')),
+      findsOneWidget,
+    );
     final xpNow = t.widget<Text>(find.textContaining('距下一级还差')).data!;
     debugPrint('[playtest] 第 2 单元字音配对后：$xpNow');
 

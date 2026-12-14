@@ -21,7 +21,43 @@ class ChineseUnitData {
     this.sentenceFills = const [],
     this.transferFills = const [],
     this.unit = 1,
+    this.lessonOf = const {},
   });
+
+  /// 题目 id → 课次（取自各题的 lesson 字段；按课组织，CH-63-c）。无 lesson 的题不在表中。
+  final Map<String, int> lessonOf;
+
+  /// 只保留第 [lesson] 课的题；阅读为单元级，保持不变。
+  /// 偏旁选字的干扰项仍需本单元其他课的字，由 [buildRadicalPickQuestions] 的 lesson 参数处理。
+  ChineseUnitData forLesson(int lesson) {
+    bool inL(String id) => lessonOf[id] == lesson;
+    final cards = [cardStart, ...cardHand].where((c) => inL(c.id)).toList();
+    return ChineseUnitData(
+      unit: unit,
+      lessonOf: lessonOf,
+      matchPairs: matchPairs.where((p) => inL(p.id)).toList(),
+      cardStart: cards.isNotEmpty ? cards.first : cardStart,
+      cardHand: cards.length > 1 ? cards.sublist(1) : const [],
+      fallingTargets: fallingTargets.where((c) => inL(c.id)).toList(),
+      fallingDistractors: fallingDistractors,
+      fallingQuestion: fallingQuestion,
+      reading: reading,
+      sentenceFills: sentenceFills.where((q) => inL(q.id)).toList(),
+      transferFills: transferFills.where((q) => inL(q.id)).toList(),
+    );
+  }
+
+  /// 第 [lesson] 课各步骤的题量（偏旁选字按卡片数）。
+  Map<String, int> lessonCounts(int lesson) {
+    bool inL(String id) => lessonOf[id] == lesson;
+    return {
+      'match': matchPairs.where((p) => inL(p.id)).length,
+      'radical': [cardStart, ...cardHand].where((c) => inL(c.id)).length,
+      'sentence': sentenceFills.where((q) => inL(q.id)).length,
+      'falling': fallingTargets.where((c) => inL(c.id)).length,
+      'transfer': transferFills.where((q) => inL(q.id)).length,
+    };
+  }
 
   /// 单元编号，取自 JSON 的 unit 字段（缺失时按 1）。入口据此显示单元名，不写死。
   final int unit;
@@ -72,7 +108,24 @@ class ChineseUnitData {
       throw const FormatException('unit 必须是正整数');
     }
 
+    final lessonOf = <String, int>{};
+    void collect(Object? v) {
+      if (v is List) {
+        v.forEach(collect);
+      } else if (v is Map && v['id'] is String && v['lesson'] is int) {
+        lessonOf[v['id'] as String] = v['lesson'] as int;
+      }
+    }
+
+    collect(match['pairs']);
+    collect(card['start']);
+    collect(card['hand']);
+    collect(falling['targets']);
+    collect((json['stepSentenceFill'] as Map?)?['questions']);
+    collect((json['stepTransfer'] as Map?)?['questions']);
+
     return ChineseUnitData(
+      lessonOf: lessonOf,
       unit: (unitNo as int?) ?? 1,
       matchPairs: list(match['pairs'], 'pairs')
           .map(

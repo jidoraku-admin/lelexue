@@ -47,7 +47,9 @@ void main() {
     expect(find.text('三年级上册 · 第一单元'), findsOneWidget);
 
     // 进入字音配对玩法，再回到入口，UserId 保持不变。
-    await tester.tap(find.byKey(const ValueKey('step-match')));
+    await tester.tap(find.byKey(const ValueKey('lesson-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('step-lesson1.match')));
     await tester.pumpAndSettle();
     expect(find.text('乐乐学·语文'), findsNothing);
     Navigator.of(tester.element(find.byType(Scaffold).last)).pop();

@@ -94,10 +94,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('step-wordchain')));
+    await tester.tap(find.byKey(const ValueKey('lesson-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('step-lesson1.wordchain')));
     await tester.pumpAndSettle();
     expect(find.byType(WordChainPage), findsOneWidget);
-    expect(find.textContaining('第 1/6 题'), findsOneWidget);
+    expect(find.textContaining('第 1/2 题'), findsOneWidget);
   });
 
   testWidgets('界面：接对、接错反馈，完成后进入下一题', (tester) async {

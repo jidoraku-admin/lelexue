@@ -15,7 +15,11 @@ class WordChainRound {
     required this.start,
     required this.hand,
     this.hint = '',
+    this.lesson,
   });
+
+  /// 课次（params.lesson）；数据无此字段时为 null。
+  final int? lesson;
 
   final String id;
   final WordCard start;
@@ -64,6 +68,7 @@ List<WordChainRound> parseWordChainRounds(Map<String, dynamic> json) {
       start: WordCard(id: '$id-start', word: startWord, key: startKey),
       hand: hand,
       hint: hint is String ? hint : '',
+      lesson: params['lesson'] is int ? params['lesson'] as int : null,
     );
     // 出题合规检查（无解、重复、非法词语都会抛出 ArgumentError）。
     buildWordChainConfig(

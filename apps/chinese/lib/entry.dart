@@ -18,6 +18,7 @@ import 'domain/chinese_progress.dart';
 import 'domain/chinese_unit1_adapter.dart';
 import 'domain/http_minor_state_transport.dart';
 import 'domain/knowledge_map.dart';
+import 'domain/lesson_progress.dart';
 import 'domain/mastery.dart';
 import 'domain/mastery_publisher.dart';
 import 'domain/minor_mode.dart';
@@ -259,8 +260,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
     }();
   }
 
-  bool _unitComplete(int unit) =>
-      chineseSteps.every((s) => _done[unit]?.contains(s) ?? false);
+  bool _unitComplete(int unit) => lessonUnitComplete(_done[unit], [
+    for (final l in chineseTextbookLessons[unit] ?? const <TextbookLesson>[])
+      l.no,
+  ], chineseSteps);
 
   bool _unlocked(int unit) =>
       widget.unlockAll || unit == 1 || _unitComplete(unit - 1);
@@ -352,34 +355,184 @@ class _ChineseEntryState extends State<ChineseEntry> {
     );
   }
 
-  Widget _stepButton(String step, String label, VoidCallback onPressed) {
-    final done = _done[_unit]?.contains(step) ?? false;
+  /// 一步的按钮。[lesson] 为空表示单元级步骤（阅读选择）；
+  /// [count] 为本课该步题量，为 0 时显示「题目准备中」且不可点。
+  Widget _stepButton(
+    String step,
+    String label,
+    VoidCallback onPressed, {
+    int? lesson,
+    int? count,
+  }) {
+    final id = lesson == null ? step : lessonStepKey(lesson, step);
+    final done = lesson == null
+        ? (_done[_unit]?.contains(step) ?? false)
+        : lessonStepDone(_done[_unit], lesson, step);
     final stars = _growth.starsOf(_kp, _unit, step);
     final anim = conceptAnimationFor(step);
+    final empty = count == 0;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         children: [
           Expanded(
             child: ElevatedButton.icon(
-              key: ValueKey('step-$step'),
-              onPressed: onPressed,
+              key: ValueKey('step-$id'),
+              onPressed: empty ? null : onPressed,
               icon: Icon(
                 done ? Icons.check_circle : Icons.radio_button_unchecked,
-                key: ValueKey('step-$step-${done ? 'done' : 'todo'}'),
+                key: ValueKey('step-$id-${done ? 'done' : 'todo'}'),
               ),
-              label: Text(stars > 0 ? '$label  ${'★' * stars}' : label),
+              label: Text(
+                empty
+                    ? '$label（题目准备中）'
+                    : (stars > 0 ? '$label  ${'★' * stars}' : label),
+              ),
             ),
           ),
           if (anim != null)
             TextButton(
-              key: ValueKey('anim-$step'),
+              key: ValueKey('anim-$id'),
               // 首次进入不强制播放，学生主动点「看动画」（脚本：交互与接入约束）。
               onPressed: () => _push(ConceptAnimationPage(animation: anim)),
               child: const Text('看动画'),
             ),
         ],
       ),
+    );
+  }
+
+  /// 课星级：该课六步星级平均向下取整（0–3）。
+  /// 知识点按「单元·步骤」归并，课星级暂取所在单元各步星级（CH-63-a 第 3 节）。
+  int _lessonStars() {
+    var sum = 0;
+    for (final s in chineseLessonSteps) {
+      sum += _growth.starsOf(_kp, _unit, s);
+    }
+    return sum ~/ chineseLessonSteps.length;
+  }
+
+  /// 一课：标题 + 该课的六个掌握步骤按钮，题目按课筛选。
+  Widget _lessonTile(ChineseUnitData data, TextbookLesson l) {
+    final unit = _unit;
+    final ld = data.forLesson(l.no);
+    final counts = data.lessonCounts(l.no);
+    final doneCount = chineseLessonSteps
+        .where((s) => lessonStepDone(_done[unit], l.no, s))
+        .length;
+    final stars = _lessonStars();
+    void complete(String step) => _complete(unit, lessonStepKey(l.no, step));
+    return ExpansionTile(
+      key: ValueKey('lesson-tile-${l.no}'),
+      title: Text(
+        '${l.label}${stars > 0 ? '  ${'★' * stars}' : ''}',
+        key: ValueKey('lesson-${l.no}'),
+      ),
+      subtitle: Text('已完成 $doneCount / ${chineseLessonSteps.length} 步'),
+      childrenPadding: const EdgeInsets.only(bottom: 8),
+      children: [
+        _stepButton(
+          'match',
+          '字义与词义：字音配对',
+          () => _push(
+            MatchPage(
+              config: buildMatchConfig(ld, _reporter(unit, 'match')),
+              onComplete: () => complete('match'),
+            ),
+          ),
+          lesson: l.no,
+          count: counts['match'],
+        ),
+        _stepButton(
+          'radical',
+          '字义与词义：偏旁选字',
+          () => _push(
+            RadicalPickPage(
+              config: buildRadicalPickConfig(
+                data,
+                _reporter(unit, 'radical'),
+                lesson: l.no,
+              ),
+              onComplete: () => complete('radical'),
+            ),
+          ),
+          lesson: l.no,
+          count: counts['radical'],
+        ),
+        _stepButton(
+          'wordchain',
+          '字义与词义：词语接龙',
+          () => _push(
+            FutureBuilder<List<WordChainRound>>(
+              future: _loadWordChain(unit),
+              builder: (context, snap) {
+                final all = snap.data;
+                if (all != null) {
+                  final rounds = all.where((r) => r.lesson == l.no).toList();
+                  if (rounds.isEmpty) {
+                    return Scaffold(
+                      appBar: AppBar(),
+                      body: const Center(child: Text('本课题目准备中')),
+                    );
+                  }
+                  return WordChainPage(
+                    rounds: rounds,
+                    onAnswer: _reporter(unit, 'wordchain'),
+                    onComplete: () => complete('wordchain'),
+                  );
+                }
+                return Scaffold(
+                  appBar: AppBar(),
+                  body: Center(
+                    child: snap.hasError
+                        ? const Text('题目加载失败，请稍后再试')
+                        : const CircularProgressIndicator(),
+                  ),
+                );
+              },
+            ),
+          ),
+          lesson: l.no,
+        ),
+        _stepButton(
+          'sentence',
+          '句中运用：选词填空',
+          () => _push(
+            SentenceFillPage(
+              config: buildSentenceFillConfig(ld, _reporter(unit, 'sentence')),
+              onComplete: () => complete('sentence'),
+            ),
+          ),
+          lesson: l.no,
+          count: counts['sentence'],
+        ),
+        _stepButton(
+          'falling',
+          '举一反三：找字（点出偏旁一致的字）',
+          () => _push(
+            RadicalGridPage(
+              config: buildFallingConfig(ld, _reporter(unit, 'falling')),
+              question: ld.fallingQuestion,
+              onComplete: () => complete('falling'),
+            ),
+          ),
+          lesson: l.no,
+          count: counts['falling'],
+        ),
+        _stepButton(
+          'transfer',
+          '举一反三：选词迁移',
+          () => _push(
+            SentenceFillPage(
+              title: '举一反三 · 选词',
+              config: buildTransferConfig(ld, _reporter(unit, 'transfer')),
+              onComplete: () => complete('transfer'),
+            ),
+          ),
+          lesson: l.no,
+          count: counts['transfer'],
+        ),
+      ],
     );
   }
 
@@ -466,19 +619,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
                     '三年级上册 · ${chineseUnitLabel(data.unit)}',
                     key: const ValueKey('unit-title'),
                   ),
-                  // 单元下列课次与课题（课本目录，S-45-z 真人反馈）。
-                  Wrap(
-                    key: const ValueKey('unit-lessons'),
-                    spacing: 16,
-                    children: [
-                      for (final l
-                          in chineseTextbookLessons[data.unit] ??
-                              const <TextbookLesson>[])
-                        Text(l.label, key: ValueKey('lesson-${l.no}')),
-                    ],
-                  ),
                   Text(
-                    '已通关 ${_done[unit]?.length ?? 0} / ${chineseSteps.length} 步；全部通关后开放下一单元',
+                    '已通关 ${_done[unit]?.length ?? 0} 项；每课至少完成一步并完成单元阅读后开放下一单元',
                     key: const ValueKey('unit-progress'),
                   ),
                   const SizedBox(height: 12),
@@ -496,100 +638,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
                     _storyButton(context, c),
                     const SizedBox(height: 12),
                   ],
-                  _stepButton(
-                    'match',
-                    '第一步 字义与词义：字音配对',
-                    () => _push(
-                      MatchPage(
-                        config: buildMatchConfig(
-                          data,
-                          _reporter(unit, 'match'),
-                        ),
-                        onComplete: () => _complete(unit, 'match'),
-                      ),
-                    ),
-                  ),
-                  _stepButton(
-                    'radical',
-                    '第一步 字义与词义：偏旁选字',
-                    () => _push(
-                      RadicalPickPage(
-                        config: buildRadicalPickConfig(
-                          data,
-                          _reporter(unit, 'radical'),
-                        ),
-                        onComplete: () => _complete(unit, 'radical'),
-                      ),
-                    ),
-                  ),
-                  _stepButton(
-                    'wordchain',
-                    '第一步 字义与词义：词语接龙',
-                    () => _push(
-                      FutureBuilder<List<WordChainRound>>(
-                        future: _loadWordChain(unit),
-                        builder: (context, snap) {
-                          final rounds = snap.data;
-                          if (rounds != null) {
-                            return WordChainPage(
-                              rounds: rounds,
-                              onAnswer: _reporter(unit, 'wordchain'),
-                              onComplete: () => _complete(unit, 'wordchain'),
-                            );
-                          }
-                          return Scaffold(
-                            appBar: AppBar(),
-                            body: Center(
-                              child: snap.hasError
-                                  ? const Text('题目加载失败，请稍后再试')
-                                  : const CircularProgressIndicator(),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                  _stepButton(
-                    'sentence',
-                    '第二步 句中运用：选词填空',
-                    () => _push(
-                      SentenceFillPage(
-                        config: buildSentenceFillConfig(
-                          data,
-                          _reporter(unit, 'sentence'),
-                        ),
-                        onComplete: () => _complete(unit, 'sentence'),
-                      ),
-                    ),
-                  ),
-                  _stepButton(
-                    'falling',
-                    '第三步 举一反三：找字（点出偏旁一致的字）',
-                    () => _push(
-                      RadicalGridPage(
-                        config: buildFallingConfig(
-                          data,
-                          _reporter(unit, 'falling'),
-                        ),
-                        question: data.fallingQuestion,
-                        onComplete: () => _complete(unit, 'falling'),
-                      ),
-                    ),
-                  ),
-                  _stepButton(
-                    'transfer',
-                    '第三步 举一反三：选词迁移',
-                    () => _push(
-                      SentenceFillPage(
-                        title: '举一反三 · 选词',
-                        config: buildTransferConfig(
-                          data,
-                          _reporter(unit, 'transfer'),
-                        ),
-                        onComplete: () => _complete(unit, 'transfer'),
-                      ),
-                    ),
-                  ),
+                  // 单元 → 课 → 该课掌握步骤（CH-63-c，与课本目录一致）。
+                  for (final l
+                      in chineseTextbookLessons[data.unit] ??
+                          const <TextbookLesson>[])
+                    _lessonTile(data, l),
+                  const SizedBox(height: 12),
                   _stepButton(
                     'reading',
                     '第四步 分析内容主要意思：阅读选择',
