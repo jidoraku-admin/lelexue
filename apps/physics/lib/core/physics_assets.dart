@@ -9,7 +9,8 @@ const String physicsPackage = 'lelexue_physics';
 String physicsPackagedKey(String key) => 'packages/$physicsPackage/$key';
 
 /// 先按原路径读，失败再按包路径读。
-class PhysicsAssetBundle extends CachingAssetBundle {
+/// 不继承 CachingAssetBundle：缓存交给 rootBundle，避免测试中缓存挂起（英语、化学踩过）。
+class PhysicsAssetBundle extends AssetBundle {
   PhysicsAssetBundle([AssetBundle? parent]) : _parent = parent ?? rootBundle;
 
   final AssetBundle _parent;
@@ -23,6 +24,11 @@ class PhysicsAssetBundle extends CachingAssetBundle {
       return _parent.load(physicsPackagedKey(key));
     }
   }
+
+  @override
+  Future<T> loadStructuredData<T>(
+          String key, Future<T> Function(String value) parser) async =>
+      parser(await loadString(key));
 }
 
 /// 读取文本资源（两种路径依次尝试）。
@@ -37,3 +43,8 @@ Future<String> loadPhysicsString(String key) async {
 /// 给物理入口包一层资源包，使 DefaultAssetBundle、Image.asset、SvgPicture.asset 在 hub 中也能读到物理资源。
 Widget withPhysicsAssets(Widget child) =>
     DefaultAssetBundle(bundle: PhysicsAssetBundle(), child: child);
+
+/// 物理内部打开新页面用的路由：新页面挂在外层（hub）Navigator 下，
+/// 不在 [withPhysicsAssets] 之内，须在路由里再包一层，否则 hub 中读不到题库。
+MaterialPageRoute<T> physicsRoute<T>(Widget page) =>
+    MaterialPageRoute<T>(builder: (_) => withPhysicsAssets(page));
