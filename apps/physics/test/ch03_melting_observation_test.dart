@@ -34,7 +34,10 @@ void main() {
   final qs = parseMeltQuestions(src);
 
   test('选择题答案与曲线数据一致', () {
-    expect(qs.length, 2);
+    // PH-IN-9：三/2 观按课补题，题数不少于 3。
+    expect(qs.length, 3);
+    final fp = qs[2];
+    expect(fp.options[fp.correctIndex], '${curves[fp.curveIndex].meltingPoint} ℃');
     final mp = qs[0];
     expect(
       mp.options[mp.correctIndex],
@@ -54,7 +57,7 @@ void main() {
     expect(meltStars(0, 5), 0);
   });
 
-  testWidgets('整关 5 题全对得 2★', (tester) async {
+  testWidgets('整关 6 题全对得 2★', (tester) async {
     await tester.pumpWidget(
       MaterialApp(home: Ch03MeltingSeriesPage(source: src)),
     );
@@ -76,7 +79,7 @@ void main() {
       await tester.tap(find.byKey(const Key('melt-series-next')));
       await tester.pump();
     }
-    expect(find.text('答对 5 / 5 题，获得 2★'), findsOneWidget);
+    expect(find.text('答对 6 / 6 题，获得 2★'), findsOneWidget);
   });
 
   testWidgets('先预测、看完曲线才能对照', (tester) async {

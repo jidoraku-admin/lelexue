@@ -31,6 +31,13 @@
       "options": ["晶体", "非晶体", "都不是", "无法判断"],
       "correctIndex": 1,
       "curveIndex": 1
+    },
+    {
+      "id": "fp",
+      "prompt": "海波降温凝固时，温度保持不变的那一段对应多少摄氏度？（凝固点）",
+      "options": ["30 ℃", "42 ℃", "48 ℃", "72 ℃"],
+      "correctIndex": 2,
+      "curveIndex": 2
     }
   ]
 }
