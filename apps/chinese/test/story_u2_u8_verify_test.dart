@@ -6,12 +6,13 @@ import 'package:flutter_test/flutter_test.dart';
 /// CH-50-d（语文-155）：第 2–8 单元剧情正文用字与配音稿核对。
 void main() {
   final story = jsonDecode(
-          File('../../docs/data/chinese-story-u2-u8.json').readAsStringSync())
-      as Map<String, dynamic>;
+    File('../../docs/data/chinese-story-u2-u8.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final lists = jsonDecode(
-          File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync())
-      as Map<String, dynamic>;
-  final allowed = (lists['shiziBiao_p109_p111'] as String) +
+    File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final allowed =
+      (lists['shiziBiao_p109_p111'] as String) +
       (lists['xiezibiao_p112_p113'] as String);
   final units = (story['units'] as List).cast<Map<String, dynamic>>();
 

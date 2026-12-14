@@ -41,8 +41,10 @@ class ChineseUnitData {
   sentenceFills;
 
   /// 举一反三的变体选词题（§6B 第 3 步）。数据缺失时为空列表。
-  final List<({String id, String sentence, List<String> options, int answerIndex})>
-      transferFills;
+  final List<
+    ({String id, String sentence, List<String> options, int answerIndex})
+  >
+  transferFills;
 
   /// 从解析后的 JSON（Map）构造。字段缺失或类型不符时抛出 FormatException。
   factory ChineseUnitData.fromJson(Map<String, dynamic> json) {

@@ -29,16 +29,22 @@ void main() {
         .map((f) => f.readAsStringSync().replaceAll(RegExp(r'\s'), ''))
         .join();
     expect(source, isNotEmpty);
-    final reading = (jsonDecode(
-            File('assets/data/chinese-unit1.json').readAsStringSync())
-        as Map<String, dynamic>)['stepD_reading'] as Map<String, dynamic>;
-    expect(longestOverlap(reading['passage'] as String, source),
-        lessThanOrEqualTo(maxOverlap));
+    final reading =
+        (jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+                as Map<String, dynamic>)['stepD_reading']
+            as Map<String, dynamic>;
+    expect(
+      longestOverlap(reading['passage'] as String, source),
+      lessThanOrEqualTo(maxOverlap),
+    );
     for (final q in reading['questions'] as List) {
       final m = q as Map<String, dynamic>;
       final t = (m['question'] as String) + (m['options'] as List).join();
-      expect(longestOverlap(t, source), lessThanOrEqualTo(maxOverlap),
-          reason: m['id'] as String);
+      expect(
+        longestOverlap(t, source),
+        lessThanOrEqualTo(maxOverlap),
+        reason: m['id'] as String,
+      );
     }
   });
 }

@@ -10,15 +10,18 @@ import 'package:lelexue_chinese/ui/radical_pick_page.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 ChineseUnitData loadData() => ChineseUnitData.fromJson(
-      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-          as Map<String, dynamic>,
-    );
+  jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+      as Map<String, dynamic>,
+);
 
 void main() {
   testWidgets('偏旁选字：先点错、再点对，进度加一并上报', (tester) async {
     final answers = <GameAnswer>[];
-    final config =
-        buildRadicalPickConfig(loadData(), answers.add, random: Random(3));
+    final config = buildRadicalPickConfig(
+      loadData(),
+      answers.add,
+      random: Random(3),
+    );
     await tester.pumpWidget(MaterialApp(home: RadicalPickPage(config: config)));
 
     final q = config.questions.first;

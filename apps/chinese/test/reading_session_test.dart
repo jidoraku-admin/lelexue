@@ -5,9 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/domain/reading_session.dart';
 
 ReadingData loadReading() => ReadingData.fromJson(
-      (jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-              as Map<String, dynamic>)['stepD_reading'] as Map<String, dynamic>,
-    );
+  (jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+          as Map<String, dynamic>)['stepD_reading']
+      as Map<String, dynamic>,
+);
 
 void main() {
   test('阅读题数据可解析，题目数与选项合法', () {
@@ -47,7 +48,12 @@ void main() {
       () => ReadingData.fromJson({
         'passage': 'x',
         'questions': [
-          {'id': 'a', 'question': 'q', 'options': ['1', '2'], 'answerIndex': 2}
+          {
+            'id': 'a',
+            'question': 'q',
+            'options': ['1', '2'],
+            'answerIndex': 2,
+          },
         ],
       }),
       throwsFormatException,

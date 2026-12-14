@@ -26,14 +26,14 @@ class StarRule {
   });
 
   factory StarRule.fromJson(Map<String, dynamic> j) => StarRule(
-        level: j['level'] as int,
-        applicationOnly: j['itemType'] == 'application',
-        threshold: (j['threshold'] as num?)?.toDouble(),
-        minCount: j['minCount'] as int,
-        recentOnly: j['window'] == 'attempt',
-        spacedReview: j['metric'] == 'spaced_review_pass',
-        reviewGapDays: (j['reviewGapDays'] as int?) ?? 0,
-      );
+    level: j['level'] as int,
+    applicationOnly: j['itemType'] == 'application',
+    threshold: (j['threshold'] as num?)?.toDouble(),
+    minCount: j['minCount'] as int,
+    recentOnly: j['window'] == 'attempt',
+    spacedReview: j['metric'] == 'spaced_review_pass',
+    reviewGapDays: (j['reviewGapDays'] as int?) ?? 0,
+  );
 
   final int level;
   final bool applicationOnly;
@@ -64,12 +64,11 @@ class KnowledgeState {
     List<AnswerRecord>? answers,
     List<DateTime>? reviewPassTimes,
     int? stars,
-  }) =>
-      KnowledgeState(
-        answers: answers ?? this.answers,
-        reviewPassTimes: reviewPassTimes ?? this.reviewPassTimes,
-        stars: stars ?? this.stars,
-      );
+  }) => KnowledgeState(
+    answers: answers ?? this.answers,
+    reviewPassTimes: reviewPassTimes ?? this.reviewPassTimes,
+    stars: stars ?? this.stars,
+  );
 }
 
 /// 一次更新的结果。
@@ -91,14 +90,17 @@ class ChineseMastery {
     required List<StarRule> rules,
     required Map<int, int> xpPerStar,
     required List<int> levelThresholds,
-  })  : rules = List.unmodifiable(
-            ([...rules]..sort((a, b) => a.level - b.level))),
-        xpPerStar = Map.unmodifiable(xpPerStar),
-        levelThresholds = List.unmodifiable(levelThresholds);
+  }) : rules = List.unmodifiable(
+         ([...rules]..sort((a, b) => a.level - b.level)),
+       ),
+       xpPerStar = Map.unmodifiable(xpPerStar),
+       levelThresholds = List.unmodifiable(levelThresholds);
 
   /// [rulesJson] 为 chinese.json 解码结果，[xpJson] 为 chinese-xp.json 解码结果。
   factory ChineseMastery.fromJson(
-      Map<String, dynamic> rulesJson, Map<String, dynamic> xpJson) {
+    Map<String, dynamic> rulesJson,
+    Map<String, dynamic> xpJson,
+  ) {
     final xp = xpJson['xp'] as Map<String, dynamic>;
     return ChineseMastery(
       rules: (rulesJson['rules'] as List)
@@ -121,8 +123,11 @@ class ChineseMastery {
       _settle(s.copyWith(answers: [...s.answers, a]), s.stars);
 
   /// 记录一次复习结果。未通过不计次、不扣星；通过但距上次计入不足间隔也不计次。
-  MasteryUpdate recordReview(KnowledgeState s,
-      {required bool passed, required DateTime at}) {
+  MasteryUpdate recordReview(
+    KnowledgeState s, {
+    required bool passed,
+    required DateTime at,
+  }) {
     final unchanged = MasteryUpdate(state: s, newStars: const [], xpGained: 0);
     if (!passed) return unchanged;
     final t = at.toUtc();
@@ -133,7 +138,9 @@ class ChineseMastery {
       return unchanged;
     }
     return _settle(
-        s.copyWith(reviewPassTimes: [...s.reviewPassTimes, t]), s.stars);
+      s.copyWith(reviewPassTimes: [...s.reviewPassTimes, t]),
+      s.stars,
+    );
   }
 
   MasteryUpdate _settle(KnowledgeState s, int before) {
@@ -147,7 +154,10 @@ class ChineseMastery {
     }
     final xp = fresh.fold<int>(0, (sum, l) => sum + (xpPerStar[l] ?? 0));
     return MasteryUpdate(
-        state: s.copyWith(stars: stars), newStars: fresh, xpGained: xp);
+      state: s.copyWith(stars: stars),
+      newStars: fresh,
+      xpGained: xp,
+    );
   }
 
   bool _met(StarRule r, KnowledgeState s) {
