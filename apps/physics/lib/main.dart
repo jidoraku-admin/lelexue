@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:shared/progress/persistent_progress_storage.dart';
+
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
 import 'concept/concept_player.dart';
@@ -12,7 +14,12 @@ import 'lamp/lamp_state_machine.dart';
 import 'mastery/mastery_settlement.dart';
 import 'story/story_chain.dart';
 
-void main() => runApp(const PhysicsFirstSliceApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // S-47-a：独立运行同样注入持久化进度存储。
+  await installPersistentProgressStorage();
+  runApp(const PhysicsFirstSliceApp());
+}
 
 class PhysicsFirstSliceApp extends StatelessWidget {
   const PhysicsFirstSliceApp({super.key});
