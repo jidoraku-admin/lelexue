@@ -22,6 +22,7 @@ const int radicalPickDistractorCount = 2;
 List<RadicalQuestion> buildRadicalPickQuestions(
   ChineseUnitData data, {
   Random? random,
+  int? lesson,
 }) {
   final rnd = random ?? Random();
   final pool = <({String id, String char, String radical})>[];
@@ -32,6 +33,8 @@ List<RadicalQuestion> buildRadicalPickQuestions(
 
   final questions = <RadicalQuestion>[];
   for (final c in pool) {
+    // 按课出题（CH-63-c）：题目只取该课的字，干扰项仍取本单元其他偏旁的字。
+    if (lesson != null && data.lessons[c.id] != lesson) continue;
     final distractors = pool
         .where((o) => o.radical != c.radical)
         .take(radicalPickDistractorCount)
@@ -57,9 +60,10 @@ RadicalPickConfig buildRadicalPickConfig(
   ChineseUnitData data,
   AnswerReporter onAnswer, {
   Random? random,
+  int? lesson,
 }) {
   return RadicalPickConfig(
-    questions: buildRadicalPickQuestions(data, random: random),
+    questions: buildRadicalPickQuestions(data, random: random, lesson: lesson),
     onAnswer: onAnswer,
   );
 }

@@ -8,6 +8,7 @@ import 'package:lelexue_chinese/domain/radical_pick_adapter.dart';
 import 'package:lelexue_chinese/domain/sentence_fill_adapter.dart';
 import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/data/story_loader.dart';
+import 'package:lelexue_chinese/domain/textbook_toc.dart';
 import 'package:lelexue_chinese/entry.dart';
 import 'package:lelexue_chinese/ui/story_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,9 +64,13 @@ class _Student {
     await back();
   }
 
-  Future<void> radical(ChineseUnitData d) async {
+  Future<void> radical(ChineseUnitData d, int lesson) async {
     await tapKey('step-radical');
-    for (final q in buildRadicalPickConfig(d, (_) {}).questions) {
+    for (final q in buildRadicalPickConfig(
+      d,
+      (_) {},
+      lesson: lesson,
+    ).questions) {
       await tapKey('option-${q.answer.id}');
       answers++;
     }
@@ -124,14 +129,34 @@ class _Student {
     await back();
   }
 
+  /// 通关一课：该课没有题的步骤（按钮置灰）跳过。
+  Future<void> clearLesson(
+    ChineseUnitData unit,
+    List<WordChainRound> chain,
+    int l,
+  ) async {
+    await tapKey('lesson-$l');
+    final d = unit.forLesson(l);
+    if (d.matchPairs.isNotEmpty) await match(d);
+    if (unit.cardsOfLesson(l).isNotEmpty) await radical(unit, l);
+    final rounds = chain.where((r) => r.lesson == l).toList();
+    if (rounds.isNotEmpty) await wordChain(rounds);
+    if (d.sentenceFills.isNotEmpty) {
+      await fill('sentence', buildSentenceFillConfig(d, (_) {}).questions);
+    }
+    if (d.fallingTargets.isNotEmpty) await falling(d);
+    if (d.transferFills.isNotEmpty) {
+      await fill('transfer', buildTransferConfig(d, (_) {}).questions);
+    }
+    await tapKey('lesson-back');
+  }
+
   Future<void> clearUnit(int n) async {
     final d = _unit(n);
-    await match(d);
-    await radical(d);
-    await wordChain(_chain(n));
-    await fill('sentence', buildSentenceFillConfig(d, (_) {}).questions);
-    await falling(d);
-    await fill('transfer', buildTransferConfig(d, (_) {}).questions);
+    final chain = _chain(n);
+    for (final l in chineseTextbookLessons[n]!) {
+      await clearLesson(d, chain, l.no);
+    }
     await reading(d);
   }
 }
@@ -168,7 +193,7 @@ void main() {
 
     await s.clearUnit(1);
     debugPrint('[playtest] 第 1 单元作答 ${s.answers} 次');
-    expect(find.text('已通关 7 / 7 步；全部通关后开放下一单元'), findsOneWidget);
+    expect(find.textContaining('单元阅读已完成'), findsOneWidget);
     expect(find.text('第一单元 ✓'), findsOneWidget);
     expect(find.text('第二单元'), findsOneWidget);
     final xpText = find.textContaining('距下一级还差');
@@ -183,7 +208,8 @@ void main() {
     expect(find.byKey(const ValueKey('story-ch4')), findsOneWidget);
     expect(find.byKey(const ValueKey('story-ch1')), findsNothing);
     final before = s.answers;
-    await s.match(_unit(2));
+    await s.tapKey('lesson-4');
+    await s.match(_unit(2).forLesson(4));
     debugPrint('[playtest] 第 2 单元字音配对作答 ${s.answers - before} 次');
     expect(find.byKey(const ValueKey('step-match-done')), findsOneWidget);
     final xpNow = t.widget<Text>(find.textContaining('距下一级还差')).data!;
