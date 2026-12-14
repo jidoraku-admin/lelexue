@@ -43,7 +43,9 @@ jobs:
       - name: E-1 Web 契约检查
         id: e1
         continue-on-error: true
-        run: bash scripts/web/check_web_contract.sh 2>&1 | tee "$RUNNER_TEMP/e1.txt"
+        run: |
+          set -o pipefail
+          bash scripts/web/check_web_contract.sh 2>&1 | tee "$RUNNER_TEMP/e1.txt"
 
       - name: E-3 Web 构建
         id: e3
