@@ -202,14 +202,15 @@ class _UnitListPageState extends State<UnitListPage> {
     super.initState();
     // 埋点：每次进入应用记录一次登录。
     unawaited(AnalyticsRecorder.instance.track(AnalyticsEventType.login));
-    unawaited(_maybeFirstExperience());
+    // 测试环境全部解锁时不强制新手流程，直接进单元目录；开场可从右上角「开场」按钮进入。
+    if (!englishUnlockAll) unawaited(_maybeFirstExperience());
   }
 
   /// 首次启动：开场动画 → 首个据点（WBS 4.1→4.3）。完成后写标记，之后不再出现。
   /// 任何一步失败都直接留在单元列表，不阻塞学习。
-  Future<void> _maybeFirstExperience() async {
+  Future<void> _maybeFirstExperience({bool force = false}) async {
     try {
-      if (await widget.launchStore.isDone()) return;
+      if (!force && await widget.launchStore.isDone()) return;
       final questions = await (widget.loadFirstQuestions ?? _loadFirstBank)();
       if (!mounted || questions.isEmpty) return;
       await Navigator.of(context).push<void>(
@@ -260,6 +261,13 @@ class _UnitListPageState extends State<UnitListPage> {
       appBar: AppBar(
         title: const Text('乐乐学 · 英语（人教版三年级上）'),
         actions: [
+          if (englishUnlockAll)
+            IconButton(
+              key: const Key('openFirstExperience'),
+              tooltip: '开场',
+              icon: const Icon(Icons.movie),
+              onPressed: () => _maybeFirstExperience(force: true),
+            ),
           IconButton(
             key: const Key('openParentLogin'),
             tooltip: '家长登录',
