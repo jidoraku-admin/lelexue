@@ -24,6 +24,8 @@ for u in range(1, 9):
         lesson[c['id']] = c['lesson']
     fl = d['stepC_falling']
     fcards = fl['targets'] + fl['distractors']
+    for g in fl.get('lessonGroups', []):  # CH-63-b：按课找字组
+        fcards += g['targets'] + g['distractors']
     for c in fcards:
         lesson[c['id']] = c['lesson']
     steps = {}

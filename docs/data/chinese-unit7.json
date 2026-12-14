@@ -55,6 +55,18 @@
         "char": "伟",
         "pinyin": "wěi",
         "lesson": 21
+      },
+      {
+        "id": "xuan",
+        "char": "旋",
+        "pinyin": "xuán",
+        "lesson": 22
+      },
+      {
+        "id": "su",
+        "char": "俗",
+        "pinyin": "sú",
+        "lesson": 22
       }
     ]
   },
@@ -101,6 +113,12 @@
         "char": "塘",
         "radical": "土",
         "lesson": 21
+      },
+      {
+        "id": "c-xia",
+        "char": "虾",
+        "radical": "虫",
+        "lesson": 22
       }
     ]
   },
@@ -151,7 +169,79 @@
         "lesson": 22
       }
     ],
-    "question": "选出偏旁为「口」的字"
+    "question": "选出偏旁为「口」的字",
+    "lessonGroups": [
+      {
+        "lesson": 20,
+        "question": "选出偏旁为「辶」的字",
+        "targets": [
+          {
+            "id": "g20-t-fan",
+            "char": "返",
+            "radical": "辶",
+            "lesson": 20
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g20-d-tai",
+            "char": "苔",
+            "radical": "艹",
+            "lesson": 20
+          },
+          {
+            "id": "g20-d-mo",
+            "char": "抹",
+            "radical": "扌",
+            "lesson": 20
+          },
+          {
+            "id": "g20-d-gu",
+            "char": "孤",
+            "radical": "子",
+            "lesson": 20
+          }
+        ]
+      },
+      {
+        "lesson": 22,
+        "question": "选出偏旁为「木」的字",
+        "targets": [
+          {
+            "id": "g22-t-ku",
+            "char": "枯",
+            "radical": "木",
+            "lesson": 22
+          },
+          {
+            "id": "g22-t-li",
+            "char": "梨",
+            "radical": "木",
+            "lesson": 22
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g22-d-xia",
+            "char": "虾",
+            "radical": "虫",
+            "lesson": 22
+          },
+          {
+            "id": "g22-d-su",
+            "char": "俗",
+            "radical": "亻",
+            "lesson": 22
+          },
+          {
+            "id": "g22-d-bu",
+            "char": "部",
+            "radical": "阝",
+            "lesson": 22
+          }
+        ]
+      }
+    ]
   },
   "stepSentenceFill": {
     "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 7 单元生字组成的词。",

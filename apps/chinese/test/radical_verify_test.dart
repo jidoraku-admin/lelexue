@@ -15,6 +15,7 @@ const _verified = <String, String>{
   '呼': '口',
   '热': '灬',
   '湿': '氵',
+  '假': '亻',
 };
 
 void main() {

@@ -81,3 +81,9 @@
 
 - CH-63-b：按第 4 节补题，写入原单元数据文件（带 `lesson` 字段），附数据校验测试：每课每步 ≥ 第 2 节最少题量。
 - CH-63-c：入口按第 1、2、3 节实现，题目按 `lesson` 筛选，进度键见第 3 节。
+
+## 7. 补题落地说明（CH-63-b）
+
+- 第 4 节 51 题已全部补入 `apps/chinese/assets/data/chinese-unit{1..8}.json`（与 docs/data 同源）与各单元接龙文件，题目均带 `lesson`，原创，不含课文原文（0003、0012）。第 1 单元另同步补了契约题（偏旁 i108–i109、句中选词 i408–i411、举一反三 i507–i509）。
+- 找字：单元偏旁在该课生字里有字的 6 课（6、9、15、16、18、19）直接补进 `stepC_falling.targets`；单元偏旁在该课无生字的 8 课（2、5、8、11、13、20、22、25）新增 `stepC_falling.lessonGroups[]`（每组含 `lesson`、`question`、`targets`、`distractors`，偏旁取该课生字自己的偏旁），即第 2 节许可的「改用该课字组成的偏旁组」。现有解析器忽略该键，不影响现行玩法；CH-63-c 按课进入「找字」时：该课有 `lessonGroups` 项则用该组，否则用 `targets`（按 `lesson` 筛选）+ `distractors`。
+- `tool/gen_kp_map.py` 已纳入 `lessonGroups` 的字；`test/lesson_item_counts_test.dart` 校验全册 26 课每步达到第 2 节最少题量。
