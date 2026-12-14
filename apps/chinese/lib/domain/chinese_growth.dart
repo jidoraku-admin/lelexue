@@ -49,6 +49,23 @@ class ChineseGrowth {
     return min == 99 ? 0 : min;
   }
 
+  /// 复习结算（3★ 间隔复习通过，CH-60-d）：交 [ChineseMastery.recordReview] 判定并累计经验。
+  MasteryUpdate recordReview(
+    ChineseMastery m,
+    String kp, {
+    required bool passed,
+    required DateTime at,
+  }) {
+    final u = m.recordReview(
+      states[kp] ?? const KnowledgeState(),
+      passed: passed,
+      at: at,
+    );
+    states[kp] = u.state;
+    totalXp += u.xpGained;
+    return u;
+  }
+
   String toJson() => jsonEncode({
     'version': 2,
     'xp': totalXp,
@@ -56,6 +73,9 @@ class ChineseGrowth {
       for (final e in states.entries)
         e.key: {
           'stars': e.value.stars,
+          'reviews': [
+            for (final t in e.value.reviewPassTimes) t.toIso8601String(),
+          ],
           'answers': [
             for (final a in e.value.answers) [a.correct, a.application],
           ],
@@ -72,6 +92,10 @@ class ChineseGrowth {
         final v = e.value as Map<String, dynamic>;
         states[e.key] = KnowledgeState(
           stars: v['stars'] as int,
+          reviewPassTimes: [
+            for (final t in (v['reviews'] as List? ?? const []))
+              DateTime.parse(t as String).toUtc(),
+          ],
           answers: [
             for (final a in v['answers'] as List)
               AnswerRecord(

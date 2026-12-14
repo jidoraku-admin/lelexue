@@ -20,6 +20,7 @@ import 'domain/mastery.dart';
 import 'domain/mastery_publisher.dart';
 import 'domain/minor_mode.dart';
 import 'domain/radical_pick_adapter.dart';
+import 'domain/review_book.dart';
 import 'domain/sentence_fill_adapter.dart';
 import 'domain/word_chain_session.dart';
 import 'ui/concept_animation_page.dart';
@@ -116,6 +117,7 @@ Widget buildSubjectEntry({
   ChineseMasterySender? masterySender,
   Future<ChineseKnowledgeMap> Function()? knowledgeMapLoader,
   MinorStateTransport? minorStateTransport,
+  DateTime Function()? clock,
 }) {
   return ChineseEntry(
     userId: userId,
@@ -130,6 +132,7 @@ Widget buildSubjectEntry({
     masterySender: masterySender,
     knowledgeMapLoader: knowledgeMapLoader ?? loadChineseKnowledgeMap,
     minorStateTransport: minorStateTransport ?? createMinorStateTransport(),
+    clock: clock ?? DateTime.now,
   );
 }
 
@@ -149,6 +152,7 @@ class ChineseEntry extends StatefulWidget {
     this.masterySender,
     this.knowledgeMapLoader = loadChineseKnowledgeMap,
     this.minorStateTransport,
+    this.clock = DateTime.now,
   });
 
   final UserId userId;
@@ -177,6 +181,9 @@ class ChineseEntry extends StatefulWidget {
   /// 身份服务 minor-state 读取；为 null（地址未配置）时按未成年人处理（CH-60-d）。
   final MinorStateTransport? minorStateTransport;
 
+  /// 当前时间（复习调度按日历日；测试可注入）。
+  final DateTime Function() clock;
+
   @override
   State<ChineseEntry> createState() => _ChineseEntryState();
 }
@@ -197,6 +204,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
   ChineseGrowth _growth = ChineseGrowth();
   ChineseProgressRepository? _progressRepo;
   ChineseGrowthRepository? _growthRepo;
+  final ChineseReviewBook _book = ChineseReviewBook();
+  ChineseReviewBookRepository? _bookRepo;
 
   Future<ChineseUnitData> _loadUnit(int unit) =>
       unit == currentChineseUnit ? widget.loader() : widget.unitLoader(unit);
@@ -221,7 +230,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
     final gr = ChineseGrowthRepository(storage, userId: widget.userId);
     _progressRepo = pr;
     _growthRepo = gr;
+    final br = ChineseReviewBookRepository(storage, userId: widget.userId);
+    _bookRepo = br;
     () async {
+      final disk = await br.load();
+      if (mounted) setState(() => _book.absorb(disk));
       final done = <int, Set<String>>{};
       for (var u = 1; u <= chineseUnitCount; u++) {
         done[u] = (await pr.load(u)).completedSteps;
@@ -256,13 +269,34 @@ class _ChineseEntryState extends State<ChineseEntry> {
     final m = _m;
     if (m == null) return;
     final kp = _kp.kpFor(unit, step, a.itemId);
-    final u = _growth.record(m, kp, step, a.correct);
+    final now = widget.clock();
+    var u = _growth.record(m, kp, step, a.correct);
+    // 间隔复习（CH-60-d）：已登记且今日到期的知识点，攒满一批结算；通过则判 3★。
+    final batch = _book.recordAnswer(kp, a.correct, now);
+    if (batch != null) {
+      final r = _growth.recordReview(
+        m,
+        kp,
+        passed: _book.passed(batch.correct, batch.total),
+        at: now,
+      );
+      u = MasteryUpdate(
+        state: r.state,
+        newStars: [...u.newStars, ...r.newStars],
+        xpGained: u.xpGained + r.xpGained,
+      );
+    }
+    // 首次达到 2★：登记复习（次日起到期）。
+    if ((_growth.states[kp]?.stars ?? 0) >= 2 && _book.scheduleOf(kp) == null) {
+      _book.registerMastered(kp, now);
+    }
     _growthRepo?.save(_growth);
+    _bookRepo?.save(_book);
     if (u.newStars.isNotEmpty) {
       _publisher.enqueueUpdate(kp, u);
       if (widget.masterySender != null) _publisher.flush();
     }
-    if (u.xpGained > 0 && mounted) setState(() {});
+    if ((u.xpGained > 0 || batch != null) && mounted) setState(() {});
   };
 
   void _complete(int unit, String step) {
@@ -413,6 +447,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
                       child: Text(
                         MinorModeScope.of(context).noticeText!,
                         key: const ValueKey('minor-notice'),
+                      ),
+                    ),
+                  if (_book
+                      .planToday(widget.clock())
+                      .knowledgePointIds
+                      .isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Text(
+                        '今日有 ${_book.planToday(widget.clock()).knowledgePointIds.length} 个知识点该复习了：再玩一遍对应的步骤，答满 $reviewBatch 题就算一次复习',
+                        key: const ValueKey('review-due'),
                       ),
                     ),
                   Text(
