@@ -93,7 +93,7 @@ void main() {
     expect(perKp.values.every((n) => n == 6), isTrue);
   });
 
-  test('MA-19-3b：第 3 岛数据与 docs/data 同源，60 题、10 个知识点各 6 题', () {
+  test('MA-19-3b：第 3 岛数据与 docs/data 同源，66 题、11 个知识点各 6 题', () {
     final asset = File('assets/data/math-g3-unit03-items.json')
         .readAsStringSync();
     expect(
@@ -103,7 +103,7 @@ void main() {
     final spec = unitSpecFor(3)!;
     expect(
       parseUnit01Items(asset, allowedGames: spec.allowedGames),
-      hasLength(60),
+      hasLength(66),
     );
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final perKp = <String, int>{};
@@ -111,7 +111,7 @@ void main() {
       final kp = (i['knowledgePoints'] as List).single as String;
       perKp[kp] = (perKp[kp] ?? 0) + 1;
     }
-    expect(perKp.length, 10);
+    expect(perKp.length, 11);
     expect(perKp.values.every((n) => n == 6), isTrue);
   });
 
