@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/progress/persistent_progress_storage.dart';
 
 import 'auth.dart';
 import 'identity.dart';
@@ -9,7 +10,10 @@ import 'registry.dart';
 const _identityBaseUrl =
     String.fromEnvironment('IDENTITY_BASE_URL', defaultValue: '/api/identity');
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // S-47-a：注入持久化进度存储，学科入口经 ProgressStorageHolder.current 读取，重启不清空。
+  await installPersistentProgressStorage();
   runApp(HubApp(
     auth: AuthController(HttpAuthClient(baseUrl: _identityBaseUrl)),
   ));
