@@ -12,6 +12,8 @@ import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'lesson_nav.dart';
+
 // 与 hub 打包的资源同一文件，确保 k004–k006 能经入口进入。
 final _source = File('assets/data/math-g3-unit01-items.json').readAsStringSync();
 
@@ -21,6 +23,7 @@ Widget _host({required VoidCallback onExit}) => MaterialApp(
         onExit: onExit,
         loadUnit01Source: () async => _source,
         playIsland1Intro: false,
+        unlockAllLessons: true,
       ),
     );
 
@@ -44,24 +47,33 @@ void main() {
     expect(exited, 1);
   });
 
-  testWidgets('从入口可依次走到 k004–k006 并完成单元', (tester) async {
+  testWidgets('从入口按课依次走到 k004–k006 并完成单元（MA-43-c）', (tester) async {
     await tester.pumpWidget(_host(onExit: () {}));
     await tester.tap(find.byKey(const Key('math-unit01')));
     await tester.pumpAndSettle();
 
     final prompts = <String>[];
-    for (var i = 0; i < 30; i++) {
-      final prompt = tester.widget<Text>(find.byKey(const Key('prompt')));
-      prompts.add(prompt.data!);
-      final option = find.byWidgetPredicate(
-        (w) => w is ElevatedButton && w.key.toString().contains('option-'),
-      );
-      await tester.tap(option.first);
-      await tester.pump();
-      // MA-07-e：第 15、30 题会升级，升级页播完（或被跳过）再继续。
+    // 第 1 单元 3 课：10、15、5 题；做完一课回课列表再进下一课。
+    for (final (lesson, count) in [(1, 10), (2, 15), (3, 5)]) {
+      await enterLessonStep(tester, 1, lesson);
+      for (var i = 0; i < count; i++) {
+        final prompt = tester.widget<Text>(find.byKey(const Key('prompt')));
+        prompts.add(prompt.data!);
+        final option = find.byWidgetPredicate(
+          (w) => w is ElevatedButton && w.key.toString().contains('option-'),
+        );
+        await tester.tap(option.first);
+        await tester.pump();
+        // 第 15、30 题会升级，升级页播完（或被跳过）再继续。
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('下一题'));
+        // 下一题前可能先播概念动画，等其播完再继续。
+        await tester.pumpAndSettle();
+      }
+      expect(find.byKey(const Key('summary')), findsOneWidget);
+      await tester.pageBack();
       await tester.pumpAndSettle();
-      await tester.tap(find.text('下一题'));
-      // MA-04-i：下一题前可能先播概念动画，等其播完再继续。
+      await tester.pageBack();
       await tester.pumpAndSettle();
     }
     final items = parseUnit01Items(_source);
@@ -70,7 +82,7 @@ void main() {
     for (final item in p2) {
       expect(prompts, contains(item.prompt));
     }
-    expect(find.text('这一单元你学会了从不同位置观察，下一站再见！'), findsOneWidget);
+    expect(prompts.length, 30);
   });
 
   testWidgets('hub 入口按包路径读取第 1 单元资源（#191 修正）', (tester) async {
@@ -92,7 +104,10 @@ void main() {
       ),
     ));
     await tester.tap(find.byKey(const Key('math-unit01')));
-    await tester.pumpAndSettle();
+    // 入岛过场（可跳过）结束后进入课列表，课列表读取题目数据；逐秒推进直到请求出现。
+    for (var i = 0; i < 40 && !requested.contains(unit01PackageAssetPath); i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
 
     expect(unit01PackageAssetPath, startsWith('packages/lelexue_math/'));
     expect(requested, contains(unit01PackageAssetPath));

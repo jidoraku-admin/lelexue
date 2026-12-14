@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_math/entry.dart';
+import 'lesson_nav.dart';
 import 'package:lelexue_math/unit01/items_loader.dart';
 import 'package:lelexue_math/unit01/judge.dart';
 import 'package:lelexue_math/unit01/rest_reminder.dart';
@@ -169,7 +169,7 @@ class Player {
   Future<Report> play({ProgressStorage? storage}) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: MathEntry(
+        home: mathEntryForTest(
           userId: UserId('playtest-${profile.name}'),
           onExit: () {},
           storage: storage,
@@ -180,20 +180,35 @@ class Player {
     await wait(const Duration(seconds: 1));
     await tester.tap(find.byKey(const Key('math-unit01')));
     await wait(const Duration(milliseconds: 500));
-    for (var guard = 0; guard < 200; guard++) {
+    // MA-43-c：第 1 单元分 3 课；每课做完（出现 summary）回课列表，再进下一课。
+    var lesson = 0; // 已完成的课数
+    for (var guard = 0; guard < 400; guard++) {
       await overlays();
-      if (has('summary')) break;
+      if (has('summary')) {
+        r.summary = tester.widget<Text>(find.byKey(const Key('summary'))).data!;
+        lesson++;
+        await tester.pageBack(); // 步骤页
+        await tester.pumpAndSettle();
+        await tester.pageBack(); // 课列表
+        await tester.pumpAndSettle();
+        if (lesson == 3) break;
+      }
       if (has('island1-intro-skip')) {
         await animation('island1-intro-skip');
       } else if (has('concept-skip')) {
         await animation('concept-skip');
       } else if (has('prompt')) {
         await question();
+      } else if (has('lesson-step-observe')) {
+        await tester.tap(find.byKey(const Key('lesson-step-observe')));
+        await wait(const Duration(milliseconds: 500));
+      } else if (has('math-lesson-1-${lesson + 1}')) {
+        await tester.tap(find.byKey(Key('math-lesson-1-${lesson + 1}')));
+        await wait(const Duration(milliseconds: 500));
       } else {
         await wait(const Duration(milliseconds: 500));
       }
     }
-    r.summary = tester.widget<Text>(find.byKey(const Key('summary'))).data!;
     await tester.pageBack();
     await tester.pumpAndSettle();
     r.level = tester.widget<Text>(find.byKey(const Key('math-level'))).data!;
@@ -273,7 +288,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(
       MaterialApp(
-        home: MathEntry(
+        home: mathEntryForTest(
           userId: UserId('playtest-${_skipper.name}'),
           onExit: () {},
           storage: storage,
@@ -289,7 +304,7 @@ void main() {
   testWidgets('休息提示（0043）：作答 20 分钟出现，可关闭，再满 20 分钟再次出现', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: MathEntry(
+        home: mathEntryForTest(
           userId: UserId('playtest-rest'),
           onExit: () {},
           loadUnit01Source: () async => _source,
@@ -298,6 +313,8 @@ void main() {
       ),
     );
     await tester.tap(find.byKey(const Key('math-unit01')));
+    await tester.pumpAndSettle();
+    await enterLessonStep(tester, 1, 1);
     for (
       var i = 0;
       i < 10 && find.byType(RestReminderBanner).evaluate().isEmpty;
