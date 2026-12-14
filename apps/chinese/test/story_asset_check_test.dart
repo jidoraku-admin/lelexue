@@ -118,7 +118,11 @@ void main() {
 
   // 配音入库在 assets/voice/chN/（CH-03-e2/e3 实际路径），每章 SOURCES.md 登记。
   // 第 1 章配音（CN-U1-V-001…009）已入库（CH-03-f）。
-  final voiceChapters = {'ch1': 9, 'ch2': 8, 'ch3': 8};
+  final voiceChapters = {
+    'ch1': 9, 'ch2': 8, 'ch3': 8,
+    // CH-60-b：第 4～10 章配音（Piper，各 6 句）
+    for (var i = 4; i <= 10; i++) 'ch$i': 6,
+  };
 
   test('已入库配音：每章 mp3 数量、命名、大小与 SOURCES.md 登记一致', () {
     voiceChapters.forEach((ch, n) {
