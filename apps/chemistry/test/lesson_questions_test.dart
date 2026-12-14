@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// C-IN-6：按课补题数据校验（依据 docs/product/chemistry-by-lesson-design.md 第 3、5 节）。
-/// 已补范围：第三、第四单元；其余单元随后续 PR 追加，并在此扩充 [required]。
+/// 已补范围：第三、第四、第五、第七单元；其余单元随后续 PR 追加，并在此扩充 [required]。
 void main() {
   late List<Map<String, dynamic>> questions;
 
@@ -26,6 +26,13 @@ void main() {
     'u04.l3': [0, 6, 6],
     'u04.a2': [4, 0, 0],
     'u04.x3': [4, 0, 0],
+    'u05.l1': [0, 6, 6],
+    'u05.l2': [0, 6, 6],
+    'u05.x4': [4, 0, 0],
+    'u07.l1': [0, 6, 6],
+    'u07.l2': [0, 6, 6],
+    'u07.a4': [4, 0, 0],
+    'u07.x6': [4, 0, 0],
   };
 
   test('每课每步新增题量不少于缺口清单', () {
