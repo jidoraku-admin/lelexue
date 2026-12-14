@@ -11,9 +11,9 @@ import 'package:shared/core/user_id.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 ChineseUnitData loadData() => ChineseUnitData.fromJson(
-      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-          as Map<String, dynamic>,
-    );
+  jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+      as Map<String, dynamic>,
+);
 
 void main() {
   group('配对界面', () {
@@ -24,12 +24,14 @@ void main() {
       answers = [];
       data = loadData();
       final n = data.matchPairs.length;
-      await tester.pumpWidget(MaterialApp(
-        home: MatchPage(
-          config: buildMatchConfig(data, answers.add),
-          rightOrder: List<int>.generate(n, (i) => n - 1 - i),
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MatchPage(
+            config: buildMatchConfig(data, answers.add),
+            rightOrder: List<int>.generate(n, (i) => n - 1 - i),
+          ),
         ),
-      ));
+      );
     }
 
     testWidgets('显示全部字与拼音', (tester) async {
@@ -82,19 +84,23 @@ void main() {
   });
 
   group('hub 入口', () {
-    Future<List<int>> pumpEntry(WidgetTester tester,
-        {Future<ChineseUnitData> Function()? loader}) async {
+    Future<List<int>> pumpEntry(
+      WidgetTester tester, {
+      Future<ChineseUnitData> Function()? loader,
+    }) async {
       final exits = <int>[];
-      await tester.pumpWidget(MaterialApp(
-        home: Builder(
-          builder: (context) => buildSubjectEntry(
-            userId: UserId('u-test'),
-            subject: SubjectCode.chinese,
-            onExit: () => exits.add(1),
-            loader: loader ?? () async => loadData(),
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => buildSubjectEntry(
+              userId: UserId('u-test'),
+              subject: SubjectCode.chinese,
+              onExit: () => exits.add(1),
+              loader: loader ?? () async => loadData(),
+            ),
           ),
         ),
-      ));
+      );
       await tester.pumpAndSettle();
       return exits;
     }
@@ -114,7 +120,10 @@ void main() {
     });
 
     testWidgets('加载失败时提示', (tester) async {
-      await pumpEntry(tester, loader: () async => throw const FormatException('x'));
+      await pumpEntry(
+        tester,
+        loader: () async => throw const FormatException('x'),
+      );
       expect(find.text('题目加载失败，请稍后再试'), findsOneWidget);
     });
   });

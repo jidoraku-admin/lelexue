@@ -19,8 +19,9 @@ void main() {
   group('适配层 buildSentenceFillConfig', () {
     test('题数与 JSON 一致，每题答案在候选词中且与 answerIndex 对应', () {
       final data = loadData();
-      final raw = (loadRaw()['stepSentenceFill'] as Map<String, dynamic>)['questions']
-          as List;
+      final raw =
+          (loadRaw()['stepSentenceFill'] as Map<String, dynamic>)['questions']
+              as List;
       final config = buildSentenceFillConfig(data, (_) {});
       expect(config.questions.length, raw.length);
       for (var i = 0; i < raw.length; i++) {
@@ -36,7 +37,9 @@ void main() {
 
     test('举一反三：题目可解析，答案与 answerIndex 对应，句子含空缺', () {
       final data = loadData();
-      final raw = (loadRaw()['stepTransfer'] as Map<String, dynamic>)['questions'] as List;
+      final raw =
+          (loadRaw()['stepTransfer'] as Map<String, dynamic>)['questions']
+              as List;
       expect(data.transferFills.length, raw.length);
       final config = buildTransferConfig(data, (_) {});
       for (var i = 0; i < raw.length; i++) {
@@ -44,7 +47,10 @@ void main() {
         final words = (rawQ['options'] as List).cast<String>();
         expect(config.questions[i].id, rawQ['id']);
         expect(config.questions[i].sentence, contains('___'));
-        expect(config.questions[i].answer.prompt, words[rawQ['answerIndex'] as int]);
+        expect(
+          config.questions[i].answer.prompt,
+          words[rawQ['answerIndex'] as int],
+        );
       }
     });
 
@@ -57,7 +63,9 @@ void main() {
 
     test('answerIndex 越界时抛出 FormatException', () {
       final raw = loadRaw();
-      final qs = (raw['stepSentenceFill'] as Map<String, dynamic>)['questions'] as List;
+      final qs =
+          (raw['stepSentenceFill'] as Map<String, dynamic>)['questions']
+              as List;
       (qs.first as Map<String, dynamic>)['answerIndex'] = 9;
       expect(() => ChineseUnitData.fromJson(raw), throwsFormatException);
     });
@@ -71,7 +79,10 @@ void main() {
             SentenceFillQuestion(
               id: 'x',
               sentence: '没有空缺',
-              options: [GameItem(id: 'a', prompt: '甲'), GameItem(id: 'b', prompt: '乙')],
+              options: [
+                GameItem(id: 'a', prompt: '甲'),
+                GameItem(id: 'b', prompt: '乙'),
+              ],
               answer: GameItem(id: 'a', prompt: '甲'),
             ),
           ],
@@ -113,7 +124,9 @@ void main() {
     });
 
     test('越界的选项序号抛出 RangeError', () {
-      final session = SentenceFillSession(buildSentenceFillConfig(loadData(), (_) {}));
+      final session = SentenceFillSession(
+        buildSentenceFillConfig(loadData(), (_) {}),
+      );
       expect(() => session.pick(99), throwsRangeError);
     });
   });

@@ -9,14 +9,17 @@ import 'package:shared/question/question_validator.dart';
 const _registry = <String, String>{'chinese.reading_choice': 'choice'};
 
 void main() {
-  final items = ((jsonDecode(
-    File('../../docs/data/chinese-g3a-unit1-transfer-reading-items.json')
-        .readAsStringSync(),
-  ) as Map<String, dynamic>)['items'] as List)
-      .cast<Map<String, dynamic>>();
-  final src =
-      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final items =
+      ((jsonDecode(
+                File(
+                  '../../docs/data/chinese-g3a-unit1-transfer-reading-items.json',
+                ).readAsStringSync(),
+              ) as Map<String, dynamic>)['items']
+              as List)
+          .cast<Map<String, dynamic>>();
+  final src = jsonDecode(
+    File('assets/data/chinese-unit1.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final transfer = ((src['stepTransfer'] as Map)['questions'] as List)
       .cast<Map<String, dynamic>>();
   final reading = src['stepD_reading'] as Map<String, dynamic>;
@@ -25,8 +28,11 @@ void main() {
   test('每道题通过契约 v1 校验（V1–V10），状态为 draft，id 与知识点唯一', () {
     expect(items.length, transfer.length + rq.length);
     for (final q in items) {
-      expect(validateQuestion(q, registry: _registry), isEmpty,
-          reason: q['id'] as String);
+      expect(
+        validateQuestion(q, registry: _registry),
+        isEmpty,
+        reason: q['id'] as String,
+      );
       expect(q['status'], 'draft');
       expect((q['source'] as Map)['origin'], 'original');
     }
@@ -41,9 +47,11 @@ void main() {
       final s = transfer[i];
       final id = q['id'] as String;
       expect((q['stem'] as Map)['text'], s['sentence'], reason: id);
-      expect([for (final o in q['options'] as List) (o as Map)['text']],
-          s['options'],
-          reason: id);
+      expect(
+        [for (final o in q['options'] as List) (o as Map)['text']],
+        s['options'],
+        reason: id,
+      );
       expect((q['answer'] as Map)['index'], s['answerIndex'], reason: id);
       expect((q['params'] as Map)['lesson'], s['lesson'], reason: id);
       expect((q['stem'] as Map)['text'], contains('___'), reason: id);
@@ -56,9 +64,11 @@ void main() {
       final s = rq[i];
       final id = q['id'] as String;
       expect((q['stem'] as Map)['text'], s['question'], reason: id);
-      expect([for (final o in q['options'] as List) (o as Map)['text']],
-          s['options'],
-          reason: id);
+      expect(
+        [for (final o in q['options'] as List) (o as Map)['text']],
+        s['options'],
+        reason: id,
+      );
       expect((q['answer'] as Map)['index'], s['answerIndex'], reason: id);
       expect((q['params'] as Map)['passage'], reading['passage'], reason: id);
     }

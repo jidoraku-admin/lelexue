@@ -46,10 +46,7 @@ void main() {
     ) as Map<String, dynamic>;
     expect(ChineseUnitData.fromJson(base).unit, 1);
     expect(ChineseUnitData.fromJson({...base, 'unit': 2}).unit, 2);
-    expect(
-      ChineseUnitData.fromJson(Map.of(base)..remove('unit')).unit,
-      1,
-    );
+    expect(ChineseUnitData.fromJson(Map.of(base)..remove('unit')).unit, 1);
     expect(
       () => ChineseUnitData.fromJson({...base, 'unit': 0}),
       throwsA(isA<FormatException>()),

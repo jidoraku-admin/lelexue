@@ -9,14 +9,16 @@ import 'package:shared/question/question_validator.dart';
 const _registry = <String, String>{'chinese.timed_choice': 'choice'};
 
 void main() {
-  final items = ((jsonDecode(
-    File('../../docs/data/chinese-g3a-unit1-timed-items.json')
-        .readAsStringSync(),
-  ) as Map<String, dynamic>)['items'] as List)
-      .cast<Map<String, dynamic>>();
-  final src =
-      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final items =
+      ((jsonDecode(
+                File('../../docs/data/chinese-g3a-unit1-timed-items.json')
+                    .readAsStringSync(),
+              ) as Map<String, dynamic>)['items']
+              as List)
+          .cast<Map<String, dynamic>>();
+  final src = jsonDecode(
+    File('assets/data/chinese-unit1.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final falling = src['stepC_falling'] as Map<String, dynamic>;
   final all = [
     ...(falling['targets'] as List),
@@ -24,12 +26,14 @@ void main() {
   ].cast<Map<String, dynamic>>();
   final known = <String, ({String radical, int lesson})>{
     for (final c in all)
-      c['char'] as String:
-          (radical: c['radical'] as String, lesson: c['lesson'] as int),
+      c['char'] as String: (
+        radical: c['radical'] as String,
+        lesson: c['lesson'] as int,
+      ),
   };
   final targets = [
     for (final t in (falling['targets'] as List).cast<Map>())
-      t['char'] as String
+      t['char'] as String,
   ];
 
   String answerOf(Map<String, dynamic> q) {
@@ -41,8 +45,11 @@ void main() {
   test('每道题通过契约 v1 校验（V1–V10），状态为 draft，id 与知识点唯一', () {
     expect(items, isNotEmpty);
     for (final q in items) {
-      expect(validateQuestion(q, registry: _registry), isEmpty,
-          reason: q['id'] as String);
+      expect(
+        validateQuestion(q, registry: _registry),
+        isEmpty,
+        reason: q['id'] as String,
+      );
       expect(q['status'], 'draft');
     }
     expect(items.map((q) => q['id']).toSet().length, items.length);
@@ -55,15 +62,18 @@ void main() {
       final id = q['id'] as String;
       final params = q['params'] as Map<String, dynamic>;
       final opts = [
-        for (final o in q['options'] as List) (o as Map)['text'] as String
+        for (final o in q['options'] as List) (o as Map)['text'] as String,
       ];
       final radical = params['radical'] as String;
       final ans = answerOf(q);
       expect(known[ans]?.radical, radical, reason: id);
       expect(known[ans]?.lesson, params['lesson'], reason: id);
       expect(opts.every(known.containsKey), isTrue, reason: id);
-      expect(opts.where((o) => known[o]!.radical == radical).length, 1,
-          reason: id);
+      expect(
+        opts.where((o) => known[o]!.radical == radical).length,
+        1,
+        reason: id,
+      );
       expect((q['stem'] as Map)['text'], contains(radical), reason: id);
     }
   });

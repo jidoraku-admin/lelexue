@@ -13,13 +13,16 @@ import 'data/unit_loader.dart';
 import 'domain/chinese_growth.dart';
 import 'domain/chinese_progress.dart';
 import 'domain/chinese_unit1_adapter.dart';
+import 'domain/http_minor_state_transport.dart';
 import 'domain/mastery.dart';
+import 'domain/minor_mode.dart';
 import 'domain/radical_pick_adapter.dart';
 import 'domain/sentence_fill_adapter.dart';
 import 'domain/word_chain_session.dart';
 import 'ui/falling_page.dart';
 import 'ui/growth_panel.dart';
 import 'ui/match_page.dart';
+import 'ui/minor_mode_scope.dart';
 import 'ui/radical_pick_page.dart';
 import 'ui/reading_page.dart';
 import 'ui/sentence_fill_page.dart';
@@ -91,6 +94,7 @@ Widget buildSubjectEntry({
   Future<List<WordChainRound>> Function()? wordChainLoader,
   Future<ChineseMastery> Function()? masteryLoader,
   ProgressStorage? storage,
+  MinorStateTransport? minorStateTransport,
 }) {
   return ChineseEntry(
     userId: userId,
@@ -102,6 +106,7 @@ Widget buildSubjectEntry({
         wordChainLoader ?? () => loadWordChainRounds(currentChineseUnit),
     masteryLoader: masteryLoader ?? loadChineseMastery,
     storage: storage ?? _sharedStorage,
+    minorStateTransport: minorStateTransport ?? createMinorStateTransport(),
   );
 }
 
@@ -118,6 +123,7 @@ class ChineseEntry extends StatefulWidget {
     this.unitLoader = loadUnitData,
     this.unitWordChainLoader = loadWordChainRounds,
     this.storage,
+    this.minorStateTransport,
   });
 
   final UserId userId;
@@ -138,6 +144,9 @@ class ChineseEntry extends StatefulWidget {
 
   /// 单元进度与成长记录存储；为空则不持久化（仍在本次会话内生效）。
   final ProgressStorage? storage;
+
+  /// 身份服务 minor-state 读取；为 null（地址未配置）时按未成年人处理（CH-60-d）。
+  final MinorStateTransport? minorStateTransport;
 
   @override
   State<ChineseEntry> createState() => _ChineseEntryState();
@@ -160,8 +169,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
 
   Future<List<WordChainRound>> _loadWordChain(int unit) =>
       unit == currentChineseUnit
-          ? widget.wordChainLoader()
-          : widget.unitWordChainLoader(unit);
+      ? widget.wordChainLoader()
+      : widget.unitWordChainLoader(unit);
 
   @override
   void initState() {
@@ -206,13 +215,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
 
   /// 作答：先交给外部回调，再按「单元·步骤」计入成长（经验只来自掌握，0022 第 3 条）。
   AnswerReporter _reporter(int unit, String step) => (a) {
-        widget.onAnswer(a);
-        final m = _m;
-        if (m == null) return;
-        final gained = _growth.record(m, unit, step, a.correct);
-        _growthRepo?.save(_growth);
-        if (gained > 0 && mounted) setState(() {});
-      };
+    widget.onAnswer(a);
+    final m = _m;
+    if (m == null) return;
+    final gained = _growth.record(m, unit, step, a.correct);
+    _growthRepo?.save(_growth);
+    if (gained > 0 && mounted) setState(() {});
+  };
 
   void _complete(int unit, String step) {
     final steps = _done[unit] ??= {};
@@ -230,9 +239,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
     }
   }
 
-  void _push(Widget page) => Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => page),
-      );
+  void _push(Widget page) =>
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
 
   Widget _storyButton(BuildContext context, int chapter) {
     return ElevatedButton(
@@ -254,9 +262,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
           },
         ),
       ),
-      child: Text(_storyTitles[chapter] == null
-          ? '第 $chapter 章 剧情'
-          : '第 $chapter 章 剧情：${_storyTitles[chapter]}'),
+      child: Text(
+        _storyTitles[chapter] == null
+            ? '第 $chapter 章 剧情'
+            : '第 $chapter 章 剧情：${_storyTitles[chapter]}',
+      ),
     );
   }
 
@@ -291,9 +301,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
         for (var u = 1; u <= chineseUnitCount; u++)
           ChoiceChip(
             key: ValueKey('unit-$u'),
-            label: Text(_unlocked(u)
-                ? (_unitComplete(u) ? '第 $u 单元 ✓' : '第 $u 单元')
-                : '第 $u 单元 🔒'),
+            label: Text(
+              _unlocked(u)
+                  ? (_unitComplete(u) ? '第 $u 单元 ✓' : '第 $u 单元')
+                  : '第 $u 单元 🔒',
+            ),
             selected: u == _unit,
             onSelected: _unlocked(u) ? (_) => _selectUnit(u) : null,
           ),
@@ -304,143 +316,181 @@ class _ChineseEntryState extends State<ChineseEntry> {
   @override
   Widget build(BuildContext context) {
     final unit = _unit;
-    return PopScope(
-      // 由本入口接管返回：先通知 hub，再由 hub 移除本路由。
-      canPop: false,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) widget.onExit();
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('乐乐学·语文'),
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            tooltip: '返回',
-            onPressed: widget.onExit,
+    return MinorModeScope(
+      userId: widget.userId.value,
+      transport: widget.minorStateTransport,
+      child: PopScope(
+        // 由本入口接管返回：先通知 hub，再由 hub 移除本路由。
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (!didPop) widget.onExit();
+        },
+        child: Scaffold(
+          appBar: AppBar(
+            title: const Text('乐乐学·语文'),
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              tooltip: '返回',
+              onPressed: widget.onExit,
+            ),
           ),
-        ),
-        body: FutureBuilder<ChineseUnitData>(
-          key: ValueKey('unit-body-$unit'),
-          future: _data,
-          builder: (context, snap) {
-            if (snap.hasError) {
-              return const Center(child: Text('题目加载失败，请稍后再试'));
-            }
-            final data = snap.data;
-            if (data == null) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            final m = _m;
-            return ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                _unitBar(),
-                const SizedBox(height: 12),
-                Text('三年级上册 · 第 ${data.unit} 单元',
-                    key: const ValueKey('unit-title')),
-                Text(
-                  '已通关 ${_done[unit]?.length ?? 0} / ${chineseSteps.length} 步；全部通关后开放下一单元',
-                  key: const ValueKey('unit-progress'),
-                ),
-                const SizedBox(height: 12),
-                // 成长面板（CH-IN-1）：经验来自本入口的作答（按单元·步骤判定星级）。
-                if (m != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: GrowthPanel(
-                      key: const ValueKey('growth-panel'),
-                      mastery: m,
-                      totalXp: _growth.totalXp,
-                    ),
-                  ),
-                for (final c in storyChaptersOf(unit)) ...[
-                  _storyButton(context, c),
+          body: FutureBuilder<ChineseUnitData>(
+            key: ValueKey('unit-body-$unit'),
+            future: _data,
+            builder: (context, snap) {
+              if (snap.hasError) {
+                return const Center(child: Text('题目加载失败，请稍后再试'));
+              }
+              final data = snap.data;
+              if (data == null) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              final m = _m;
+              return ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  _unitBar(),
                   const SizedBox(height: 12),
-                ],
-                _stepButton(
-                  'match',
-                  '第一步 字义与词义：字音配对',
-                  () => _push(MatchPage(
-                    config: buildMatchConfig(data, _reporter(unit, 'match')),
-                    onComplete: () => _complete(unit, 'match'),
-                  )),
-                ),
-                _stepButton(
-                  'radical',
-                  '第一步 字义与词义：偏旁选字',
-                  () => _push(RadicalPickPage(
-                    config: buildRadicalPickConfig(
-                        data, _reporter(unit, 'radical')),
-                    onComplete: () => _complete(unit, 'radical'),
-                  )),
-                ),
-                _stepButton(
-                  'wordchain',
-                  '第一步 字义与词义：词语接龙',
-                  () => _push(
-                    FutureBuilder<List<WordChainRound>>(
-                      future: _loadWordChain(unit),
-                      builder: (context, snap) {
-                        final rounds = snap.data;
-                        if (rounds != null) {
-                          return WordChainPage(
-                            rounds: rounds,
-                            onAnswer: _reporter(unit, 'wordchain'),
-                            onComplete: () => _complete(unit, 'wordchain'),
-                          );
-                        }
-                        return Scaffold(
-                          appBar: AppBar(),
-                          body: Center(
-                            child: snap.hasError
-                                ? const Text('题目加载失败，请稍后再试')
-                                : const CircularProgressIndicator(),
-                          ),
-                        );
-                      },
+                  if (MinorModeScope.of(context).noticeText != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Text(
+                        MinorModeScope.of(context).noticeText!,
+                        key: const ValueKey('minor-notice'),
+                      ),
+                    ),
+                  Text(
+                    '三年级上册 · 第 ${data.unit} 单元',
+                    key: const ValueKey('unit-title'),
+                  ),
+                  Text(
+                    '已通关 ${_done[unit]?.length ?? 0} / ${chineseSteps.length} 步；全部通关后开放下一单元',
+                    key: const ValueKey('unit-progress'),
+                  ),
+                  const SizedBox(height: 12),
+                  // 成长面板（CH-IN-1）：经验来自本入口的作答（按单元·步骤判定星级）。
+                  if (m != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: GrowthPanel(
+                        key: const ValueKey('growth-panel'),
+                        mastery: m,
+                        totalXp: _growth.totalXp,
+                      ),
+                    ),
+                  for (final c in storyChaptersOf(unit)) ...[
+                    _storyButton(context, c),
+                    const SizedBox(height: 12),
+                  ],
+                  _stepButton(
+                    'match',
+                    '第一步 字义与词义：字音配对',
+                    () => _push(
+                      MatchPage(
+                        config: buildMatchConfig(
+                          data,
+                          _reporter(unit, 'match'),
+                        ),
+                        onComplete: () => _complete(unit, 'match'),
+                      ),
                     ),
                   ),
-                ),
-                _stepButton(
-                  'sentence',
-                  '第二步 句中运用：选词填空',
-                  () => _push(SentenceFillPage(
-                    config: buildSentenceFillConfig(
-                        data, _reporter(unit, 'sentence')),
-                    onComplete: () => _complete(unit, 'sentence'),
-                  )),
-                ),
-                _stepButton(
-                  'falling',
-                  '第三步 举一反三：限时选择（接住偏旁一致的字）',
-                  () => _push(FallingPage(
-                    config: buildFallingConfig(data, _reporter(unit, 'falling')),
-                    question: data.fallingQuestion,
-                    onComplete: () => _complete(unit, 'falling'),
-                  )),
-                ),
-                _stepButton(
-                  'transfer',
-                  '第三步 举一反三：选词迁移',
-                  () => _push(SentenceFillPage(
-                    title: '举一反三 · 选词',
-                    config: buildTransferConfig(
-                        data, _reporter(unit, 'transfer')),
-                    onComplete: () => _complete(unit, 'transfer'),
-                  )),
-                ),
-                _stepButton(
-                  'reading',
-                  '第四步 分析内容主要意思：阅读选择',
-                  () => _push(ReadingPage(
-                    data: data.reading,
-                    onAnswer: _reporter(unit, 'reading'),
-                    onComplete: () => _complete(unit, 'reading'),
-                  )),
-                ),
-              ],
-            );
-          },
+                  _stepButton(
+                    'radical',
+                    '第一步 字义与词义：偏旁选字',
+                    () => _push(
+                      RadicalPickPage(
+                        config: buildRadicalPickConfig(
+                          data,
+                          _reporter(unit, 'radical'),
+                        ),
+                        onComplete: () => _complete(unit, 'radical'),
+                      ),
+                    ),
+                  ),
+                  _stepButton(
+                    'wordchain',
+                    '第一步 字义与词义：词语接龙',
+                    () => _push(
+                      FutureBuilder<List<WordChainRound>>(
+                        future: _loadWordChain(unit),
+                        builder: (context, snap) {
+                          final rounds = snap.data;
+                          if (rounds != null) {
+                            return WordChainPage(
+                              rounds: rounds,
+                              onAnswer: _reporter(unit, 'wordchain'),
+                              onComplete: () => _complete(unit, 'wordchain'),
+                            );
+                          }
+                          return Scaffold(
+                            appBar: AppBar(),
+                            body: Center(
+                              child: snap.hasError
+                                  ? const Text('题目加载失败，请稍后再试')
+                                  : const CircularProgressIndicator(),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  _stepButton(
+                    'sentence',
+                    '第二步 句中运用：选词填空',
+                    () => _push(
+                      SentenceFillPage(
+                        config: buildSentenceFillConfig(
+                          data,
+                          _reporter(unit, 'sentence'),
+                        ),
+                        onComplete: () => _complete(unit, 'sentence'),
+                      ),
+                    ),
+                  ),
+                  _stepButton(
+                    'falling',
+                    '第三步 举一反三：限时选择（接住偏旁一致的字）',
+                    () => _push(
+                      FallingPage(
+                        config: buildFallingConfig(
+                          data,
+                          _reporter(unit, 'falling'),
+                        ),
+                        question: data.fallingQuestion,
+                        onComplete: () => _complete(unit, 'falling'),
+                      ),
+                    ),
+                  ),
+                  _stepButton(
+                    'transfer',
+                    '第三步 举一反三：选词迁移',
+                    () => _push(
+                      SentenceFillPage(
+                        title: '举一反三 · 选词',
+                        config: buildTransferConfig(
+                          data,
+                          _reporter(unit, 'transfer'),
+                        ),
+                        onComplete: () => _complete(unit, 'transfer'),
+                      ),
+                    ),
+                  ),
+                  _stepButton(
+                    'reading',
+                    '第四步 分析内容主要意思：阅读选择',
+                    () => _push(
+                      ReadingPage(
+                        data: data.reading,
+                        onAnswer: _reporter(unit, 'reading'),
+                        onComplete: () => _complete(unit, 'reading'),
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

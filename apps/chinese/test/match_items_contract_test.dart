@@ -9,21 +9,27 @@ import 'package:shared/question/question_validator.dart';
 const _registry = <String, String>{'chinese.match_char_pinyin': 'pairs'};
 
 void main() {
-  final items = ((jsonDecode(
-    File('../../docs/data/chinese-g3a-unit1-match-items.json')
-        .readAsStringSync(),
-  ) as Map<String, dynamic>)['items'] as List)
-      .cast<Map<String, dynamic>>();
-  final source = ((jsonDecode(
-    File('assets/data/chinese-unit1.json').readAsStringSync(),
-  ) as Map<String, dynamic>)['stepA_match'] as Map<String, dynamic>)['pairs']
-      as List;
+  final items =
+      ((jsonDecode(
+                File('../../docs/data/chinese-g3a-unit1-match-items.json')
+                    .readAsStringSync(),
+              ) as Map<String, dynamic>)['items']
+              as List)
+          .cast<Map<String, dynamic>>();
+  final source =
+      ((jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+                  as Map<String, dynamic>)['stepA_match']
+              as Map<String, dynamic>)['pairs']
+          as List;
 
   test('每道题通过契约 v1 校验（V1–V10），状态为 draft', () {
     expect(items, isNotEmpty);
     for (final q in items) {
-      expect(validateQuestion(q, registry: _registry), isEmpty,
-          reason: q['id'] as String);
+      expect(
+        validateQuestion(q, registry: _registry),
+        isEmpty,
+        reason: q['id'] as String,
+      );
       expect(q['status'], 'draft');
     }
   });

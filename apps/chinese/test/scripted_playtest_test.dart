@@ -11,26 +11,27 @@ import 'package:shared/game_kit/game_kit.dart';
 // 指标是代理指标：首次答对所需点击数、答错后可重试、通关率、再玩一局可行。
 // 只能说明流程可玩，不能替代真人对「成就感」的判断（0069 第 4 条）。
 ChineseUnitData loadData() => ChineseUnitData.fromJson(
-      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-          as Map<String, dynamic>,
-    );
+  jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+      as Map<String, dynamic>,
+);
 
 void main() {
   test('脚本化试玩：首局错一次后重试，通关；再玩一局仍可通关', () {
     final answers = <GameAnswer>[];
     var now = DateTime(2026, 12, 11, 9);
     MatchSession newSession() => MatchSession(
-          buildMatchConfig(loadData(), answers.add),
-          clock: () => now,
-        );
+      buildMatchConfig(loadData(), answers.add),
+      clock: () => now,
+    );
 
     var s = newSession();
     var taps = 0;
     int rightOf(String id) => s.rightItems.indexWhere((it) => it.id == id);
 
     // 先故意选错一次（代表新手试探）。
-    final wrongIdx =
-        s.rightItems.indexWhere((it) => it.id != s.leftItems[0].id);
+    final wrongIdx = s.rightItems.indexWhere(
+      (it) => it.id != s.leftItems[0].id,
+    );
     s.tap(MatchSide.left, 0);
     s.tap(MatchSide.right, wrongIdx);
     taps += 2;
