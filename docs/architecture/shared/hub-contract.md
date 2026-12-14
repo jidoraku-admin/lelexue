@@ -80,6 +80,7 @@ Widget buildSubjectEntry({
 2. 资源（图片、音频、JSON）一律通过 Flutter 资源系统或相对路径加载，不使用以 `/` 开头的绝对路径，否则在子路径下会 404。
 3. 学科 Web 版内的路由不假设自己位于根地址。
 4. 没有 `web/index.html` 的学科不会构建，不影响其他学科和 hub。
+5. 学科以包依赖接入 hub 时，资源（图片、音频、JSON）一律用 `packages/<包名>/` 路径加载（如 `packages/lelexue_math/assets/u1.json`），不直接写 `assets/...`；独立运行与测试时可不带前缀，须经辅助函数统一加前缀。检查脚本 `scripts/web/check_asset_paths.py` 会拒绝把 `assets/` 字面量直接传给 `rootBundle.load*`、`Image.asset`、`AssetImage`（S-47-b）。
 
 重写规则（`_redirects`，由构建脚本生成）：先列已构建的学科 `/<code>/* /<code>/index.html 200`，最后是 hub 回退 `/* /index.html 200`。
 
