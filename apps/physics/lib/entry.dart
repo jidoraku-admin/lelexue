@@ -229,7 +229,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   late final Future<List<LevelIndexEntry>> _dataLevels = _repository
       .loadIndex();
 
-  Future<void> _openDataLevel(LevelIndexEntry entry) async {
+  Future<void> _openDataLevel(LevelIndexEntry entry, {int? lesson}) async {
     final ChoiceLevel level;
     try {
       level = await _repository.loadLevel(entry);
@@ -241,10 +241,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       return;
     }
     if (!mounted) return;
+    // 合并题库按课筛选题目（PH-IN-10）；章号取自关卡 id（chNN-…）。
+    final chapter = int.parse(entry.id.substring(2, 4));
     await Navigator.of(context).push(
       physicsRoute(
         ChoiceLevelPage(
-          level: level,
+          level: lesson == null
+              ? level
+              : level.forLesson(lessonKey(chapter, lesson)),
           story: switch (level.id) {
             'ch02-sound-concept' => echoStory[0],
             'ch02-sound-application' => echoStory[2],
@@ -368,17 +372,18 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         (
           key: Key('entry-level-${e.id}'),
           label: e.entryLabel,
-          onTap: () => _openDataLevel(e),
+          onTap: () =>
+              _openDataLevel(e, lesson: dataLevelLesson[e.id] ?? 1),
           lesson: dataLevelLesson[e.id] ?? 1,
         ),
-      // 合并题库在另一课的入口（同一关卡数据，按课展示）。
+      // 合并题库在其余各课的入口（同一关卡数据，按课筛选题目）。
       for (final e in chapterData)
-        if (lessonExtra.containsKey(e.id))
+        for (final l in lessonExtra[e.id] ?? const <int>[])
           (
-            key: Key('entry-level-${e.id}-l${lessonExtra[e.id]}'),
+            key: Key('entry-level-${e.id}-l$l'),
             label: e.entryLabel,
-            onTap: () => _openDataLevel(e),
-            lesson: lessonExtra[e.id]!,
+            onTap: () => _openDataLevel(e, lesson: l),
+            lesson: l,
           ),
     ];
     final review = (

@@ -21,9 +21,13 @@ class ChoiceQuestion {
     this.prompt, {
     required this.options,
     required this.correctIndex,
+    this.lesson,
   });
 
   final String prompt;
+
+  /// 所属课键（形如 `chNN-lM`，PH-IN-10 按课筛选）；未标注为空。
+  final String? lesson;
   final List<String> options;
   final int correctIndex;
 
@@ -44,6 +48,23 @@ class ChoiceLevel {
   final String correctFeedback;
   final String wrongFeedback;
   final List<ChoiceQuestion> questions;
+
+  /// 只保留属于 [lessonKey] 的题目（合并题库按课展示）；
+  /// 题库尚未按课标注（没有任何题带该课键）时返回原关卡，不让入口变空。
+  ChoiceLevel forLesson(String lessonKey) {
+    final picked = [
+      for (final q in questions)
+        if (q.lesson == lessonKey) q,
+    ];
+    if (picked.isEmpty) return this;
+    return ChoiceLevel(
+      id: id,
+      title: title,
+      correctFeedback: correctFeedback,
+      wrongFeedback: wrongFeedback,
+      questions: picked,
+    );
+  }
 }
 
 /// levels.json 中的一条登记：入口按钮文字与关卡文件路径。
@@ -120,6 +141,11 @@ class ChoiceLevelLoader {
         _string(q['prompt'], '$where.prompt'),
         options: options,
         correctIndex: answer,
+        lesson: switch (q['lesson']) {
+          null => null,
+          final String l when l.trim().isNotEmpty => l,
+          _ => throw LevelFormatException('$where.lesson 须为非空字符串'),
+        },
       ));
     }
     return ChoiceLevel(
