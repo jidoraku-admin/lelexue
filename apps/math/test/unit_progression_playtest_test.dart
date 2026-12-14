@@ -8,6 +8,7 @@ import 'package:lelexue_math/units/unit_manifest.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
+
 // 全面自评（0053 第 2 条）脚本化试玩（非真人，0069）：
 // 从数学入口开始，按默认设置（过场、概念动画、升级特效全部开启，一出现就跳过），
 // 全对学生走完第 1 单元 → 应用挑战（2★）→ 进入已开放的第 2 岛并作答到结算。
@@ -70,6 +71,24 @@ class _Run {
     fail('没有走到 $doneKey');
   }
 
+  /// MA-43-c：做完一课的基础练习（和可选的应用挑战），回到课列表。
+  Future<void> playLesson(int unit, int lesson, {bool apply = false}) async {
+    await tester.tap(find.byKey(Key('math-lesson-$unit-$lesson')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('lesson-step-observe')));
+    await playUntil('summary');
+    await tester.pageBack(); // 步骤页
+    await tester.pumpAndSettle();
+    if (apply) {
+      await tester.tap(find.byKey(const Key('lesson-step-apply')));
+      await playUntil('apply-summary');
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+    await tester.pageBack(); // 课列表
+    await tester.pumpAndSettle();
+  }
+
   String level() => tester.widget<Text>(find.byKey(const Key('math-level'))).data!;
 }
 
@@ -89,15 +108,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(run.level(), '等级 1｜经验 0');
 
-    // 第 1 单元 1★ 题
+    // 第 1 单元按课：3 课，每课先基础练习（1★）再应用挑战（2★）。
     await tester.tap(find.byKey(const Key('math-unit01')));
-    await run.playUntil('summary');
-    expect(run.answered, 30);
-
-    // 应用挑战（2★）
-    expect(find.byKey(const Key('math-apply-start')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('math-apply-start')));
-    await run.playUntil('apply-summary');
+    await tester.pumpAndSettle();
+    for (final lesson in [1, 2, 3]) {
+      await run.playLesson(1, lesson, apply: true);
+    }
     expect(run.answered, 30 + 36);
     await tester.pageBack();
     await tester.pumpAndSettle();
@@ -113,7 +129,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('island-hint')), findsNothing);
     final before = run.answered;
-    await run.playUntil('summary');
+    for (final lesson in [1, 2, 3]) {
+      await run.playLesson(2, lesson);
+    }
     final unit2 = run.answered - before;
     debugPrint('[playtest] 第 2 单元作答 $unit2 题');
     expect(unit2, greaterThan(0));
