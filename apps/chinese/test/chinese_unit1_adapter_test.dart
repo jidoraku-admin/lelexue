@@ -49,8 +49,11 @@ void main() {
       for (final m in items) {
         final lesson = m['lesson'];
         expect(lesson, isA<int>(), reason: '${m['id']} 缺少课次');
-        expect(confirmed[lesson], contains(m['char']),
-            reason: '${m['char']} 不在第 $lesson 课生字表中');
+        expect(
+          confirmed[lesson],
+          contains(m['char']),
+          reason: '${m['char']} 不在第 $lesson 课生字表中',
+        );
       }
       // 首切片覆盖第 1 单元全部三课。
       expect(items.map((m) => m['lesson']).toSet(), {1, 2, 3});
@@ -59,7 +62,7 @@ void main() {
     test('缺少步骤时解析失败（不静默通过）', () {
       expect(
         () => ChineseUnitData.fromJson({
-          'stepA_match': {'pairs': []}
+          'stepA_match': {'pairs': []},
         }),
         throwsA(anything),
       );
@@ -111,7 +114,9 @@ void main() {
       expect(cfg.kind, GameMechanicKind.cardPlay);
       expect(cfg.startCard.attribute, isNotEmpty);
       expect(
-          cfg.hand.where((c) => c.item.id == cfg.startCard.item.id), isEmpty);
+        cfg.hand.where((c) => c.item.id == cfg.startCard.item.id),
+        isEmpty,
+      );
     });
   });
 

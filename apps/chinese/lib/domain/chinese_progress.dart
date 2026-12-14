@@ -20,9 +20,9 @@ class ChineseProgress {
       ChineseProgress(completedSteps: {...completedSteps, step});
 
   String toJson() => jsonEncode({
-        'version': version,
-        'completedSteps': completedSteps.toList()..sort(),
-      });
+    'version': version,
+    'completedSteps': completedSteps.toList()..sort(),
+  });
 
   /// 无法解析时返回 null，由调用方按空进度处理。
   static ChineseProgress? tryParse(String raw) {
@@ -49,10 +49,10 @@ class ChineseProgressRepository {
   bool _corrupt = false;
 
   ProgressKey _key(int unit) => ProgressKey(
-        subject: SubjectCode.chinese,
-        userId: userId,
-        scope: 'unit$unit.progress',
-      );
+    subject: SubjectCode.chinese,
+    userId: userId,
+    scope: 'unit$unit.progress',
+  );
 
   /// 读取；不存在、损坏或存储出错都返回空进度，不阻塞学习。读取本身不写入，不会覆盖原值。
   Future<ChineseProgress> load(int unit) async {

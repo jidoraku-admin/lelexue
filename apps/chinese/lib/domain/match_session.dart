@@ -13,9 +13,10 @@ enum MatchOutcome { selected, correct, wrong }
 
 class MatchSession {
   MatchSession(this.config, {DateTime Function()? clock, List<int>? rightOrder})
-      : _clock = clock ?? DateTime.now,
-        rightOrder = rightOrder ??
-            (List<int>.generate(config.pairs.length, (i) => i)..shuffle()) {
+    : _clock = clock ?? DateTime.now,
+      rightOrder =
+          rightOrder ??
+          (List<int>.generate(config.pairs.length, (i) => i)..shuffle()) {
     if (this.rightOrder.length != config.pairs.length ||
         this.rightOrder.toSet().length != config.pairs.length) {
       throw ArgumentError('rightOrder 必须是 0..${config.pairs.length - 1} 的一个排列');
@@ -35,7 +36,9 @@ class MatchSession {
   final Set<String> _matched = {};
 
   List<GameItem> get leftItems => [for (final p in config.pairs) p.$1];
-  List<GameItem> get rightItems => [for (final i in rightOrder) config.pairs[i].$2];
+  List<GameItem> get rightItems => [
+    for (final i in rightOrder) config.pairs[i].$2,
+  ];
 
   int? get selectedLeft => _selectedLeft;
   int? get selectedRight => _selectedRight;
@@ -64,11 +67,13 @@ class MatchSession {
     final right = rightItems[_selectedRight!];
     final now = _clock();
     final correct = left.id == right.id;
-    config.onAnswer(GameAnswer(
-      itemId: left.id,
-      correct: correct,
-      durationMs: now.difference(_since).inMilliseconds,
-    ));
+    config.onAnswer(
+      GameAnswer(
+        itemId: left.id,
+        correct: correct,
+        durationMs: now.difference(_since).inMilliseconds,
+      ),
+    );
     _since = now;
     _selectedLeft = null;
     _selectedRight = null;

@@ -13,9 +13,10 @@ import 'package:shared/game_kit/game_kit.dart';
 
 // CH-07-b：词语接龙界面与会话（框架出牌）。
 List<WordChainRound> load() => parseWordChainRounds(
-      jsonDecode(File('assets/data/chinese-unit1-wordchain-items.json')
-          .readAsStringSync()) as Map<String, dynamic>,
-    );
+  jsonDecode(
+    File('assets/data/chinese-unit1-wordchain-items.json').readAsStringSync(),
+  ) as Map<String, dynamic>,
+);
 
 Finder card(String id) => find.byKey(ValueKey('chain-card-$id'));
 
@@ -61,13 +62,13 @@ void main() {
           {
             'id': 'x',
             'options': [
-              {'text': '热情'}
+              {'text': '热情'},
             ],
             'params': {
-              'chain': {'startWord': '热闹', 'startKey': '热', 'keys': []}
+              'chain': {'startWord': '热闹', 'startKey': '热', 'keys': []},
             },
-          }
-        ]
+          },
+        ],
       }),
       throwsFormatException,
     );
@@ -81,15 +82,17 @@ void main() {
       jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
           as Map<String, dynamic>,
     );
-    await tester.pumpWidget(MaterialApp(
-      home: buildSubjectEntry(
-        userId: UserId('u-chain-1'),
-        subject: SubjectCode.chinese,
-        onExit: () {},
-        loader: () async => data,
-        wordChainLoader: () async => load(),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: buildSubjectEntry(
+          userId: UserId('u-chain-1'),
+          subject: SubjectCode.chinese,
+          onExit: () {},
+          loader: () async => data,
+          wordChainLoader: () async => load(),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('step-wordchain')));
     await tester.pumpAndSettle();
@@ -100,9 +103,11 @@ void main() {
   testWidgets('界面：接对、接错反馈，完成后进入下一题', (tester) async {
     final answers = <GameAnswer>[];
     final rounds = load();
-    await tester.pumpWidget(MaterialApp(
-      home: WordChainPage(rounds: rounds, onAnswer: answers.add),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: WordChainPage(rounds: rounds, onAnswer: answers.add),
+      ),
+    );
     final r = rounds.first;
     final bad = r.hand.firstWhere((c) => c.key != r.start.key);
     await tester.tap(card(bad.id));

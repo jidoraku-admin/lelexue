@@ -1,0 +1,105 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/data/concept_animations.dart';
+import 'package:lelexue_chinese/data/unit_loader.dart';
+import 'package:lelexue_chinese/entry.dart';
+import 'package:lelexue_chinese/ui/concept_animation_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/subject_code.dart';
+import 'package:shared/core/user_id.dart';
+
+Widget _app(Widget w) => MaterialApp(home: w);
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('七段脚本齐全，时长 30–60 秒，字幕停留不少于 字数÷4', () {
+    expect(conceptAnimations.map((a) => a.step), [
+      'match',
+      'radical',
+      'wordchain',
+      'falling',
+      'sentence',
+      'transfer',
+      'reading',
+    ]);
+    for (final a in conceptAnimations) {
+      expect(a.totalSeconds, inInclusiveRange(30, 60), reason: a.step);
+      expect(a.shots.length, 7);
+      expect(a.shots.first.name, startsWith('S0'));
+      expect(a.shots.last.name, startsWith('END'));
+      for (final s in a.shots) {
+        expect(s.seconds, greaterThanOrEqualTo(2));
+        expect(s.seconds, greaterThanOrEqualTo(s.caption.length / 4),
+            reason: '${a.step} ${s.name}');
+      }
+    }
+  });
+
+  testWidgets('自动推进、暂停、跳过、重看', (tester) async {
+    final a = conceptAnimationFor('match')!;
+    await tester.pumpWidget(_app(ConceptAnimationPage(animation: a)));
+    expect(find.text(a.shots[0].caption), findsOneWidget);
+    await tester.pump(Duration(seconds: a.shots[0].seconds + 1));
+    expect(find.text(a.shots[1].caption), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('anim-pause')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 30));
+    expect(find.text(a.shots[1].caption), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('anim-skip')));
+    await tester.pump();
+    expect(find.text(a.shots.last.caption), findsOneWidget);
+    expect(find.byKey(const ValueKey('anim-try')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('anim-replay')));
+    await tester.pump();
+    expect(find.text(a.shots[0].caption), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('播放结束停在 END', (tester) async {
+    final a = conceptAnimationFor('reading')!;
+    await tester.pumpWidget(_app(ConceptAnimationPage(animation: a)));
+    await tester.pump(Duration(seconds: a.totalSeconds + 1));
+    await tester.pump();
+    expect(find.text(a.shots.last.caption), findsOneWidget);
+  });
+
+  testWidgets('降低动效：无淡入', (tester) async {
+    final a = conceptAnimationFor('match')!;
+    await tester.pumpWidget(
+        _app(ConceptAnimationPage(animation: a, reduceMotion: true)));
+    final o = tester.widget<Opacity>(find.descendant(
+        of: find.byKey(ValueKey('anim-scene-${a.shots[0].name}')),
+        matching: find.byType(Opacity)));
+    expect(o.opacity, 1);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('入口可达：每个步骤都有「看动画」并能打开对应动画', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(900, 2400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: buildSubjectEntry(
+          userId: UserId('s-anim'),
+          subject: SubjectCode.chinese,
+          onExit: () {},
+          loader: () => loadUnitData(currentChineseUnit),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final a in conceptAnimations) {
+      final b = find.byKey(ValueKey('anim-${a.step}'));
+      expect(b, findsOneWidget, reason: a.step);
+      await tester.tap(b);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.text(a.shots[0].caption), findsOneWidget, reason: a.step);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+  });
+}

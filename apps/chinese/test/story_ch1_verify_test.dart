@@ -14,15 +14,16 @@ const _exemptOutsideTable = '字之森种';
 
 void main() {
   final story = jsonDecode(
-          File('../../docs/data/chinese-story-ch1.json').readAsStringSync())
-      as Map<String, dynamic>;
+    File('../../docs/data/chinese-story-ch1.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final lists = jsonDecode(
-          File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync())
-      as Map<String, dynamic>;
+    File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final unit = jsonDecode(
-          File('../../docs/data/chinese-g3a-unit1-chars.json').readAsStringSync())
-      as Map<String, dynamic>;
-  final allowed = (lists['shiziBiao_p109_p111'] as String) +
+    File('../../docs/data/chinese-g3a-unit1-chars.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final allowed =
+      (lists['shiziBiao_p109_p111'] as String) +
       (lists['xiezibiao_p112_p113'] as String);
   final newChars = story['newChars'] as String;
 
@@ -42,14 +43,16 @@ void main() {
 
   test('豁免名单固定为 5 项，名字类字符不在字表内（已复核保留）', () {
     expect(story['exempt'], ['小芽', '大青爷爷', '字之森', '字种子', '{玩家}']);
-    final inTable =
-        _exemptOutsideTable.split('').where(allowed.contains).toList();
+    final inTable = _exemptOutsideTable
+        .split('')
+        .where(allowed.contains)
+        .toList();
     expect(inTable, isEmpty);
   });
 
   test('本章生字与 unit1-chars.json 第 1 课去重后一致', () {
-    final chars =
-        ((unit['lessons'] as List)[0]['chars'] as List).cast<String>();
+    final chars = ((unit['lessons'] as List)[0]['chars'] as List)
+        .cast<String>();
     final seen = <String>[];
     for (final c in chars) {
       if (!seen.contains(c)) seen.add(c);

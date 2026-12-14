@@ -3,11 +3,13 @@ import 'package:lelexue_chinese/domain/minor_mode.dart';
 
 void main() {
   test('成人：无限制、无提示', () {
-    final p = MinorModePolicy(MinorState.fromJson({
-      'minor': false,
-      'source': 'adult',
-      'restrictions': ['no_social'],
-    }));
+    final p = MinorModePolicy(
+      MinorState.fromJson({
+        'minor': false,
+        'source': 'adult',
+        'restrictions': ['no_social'],
+      }),
+    );
     expect(p.active, isFalse);
     expect(p.isAllowed(GatedFeature.social), isTrue);
     expect(p.nightQuietEnforced, isFalse);
@@ -15,16 +17,18 @@ void main() {
   });
 
   test('未成年人：限制生效并给出提示', () {
-    final p = MinorModePolicy(MinorState.fromJson({
-      'minor': true,
-      'source': 'birthYear',
-      'restrictions': [
-        'no_social',
-        'no_purchase',
-        'push_night_quiet',
-        'playtime_limit',
-      ],
-    }));
+    final p = MinorModePolicy(
+      MinorState.fromJson({
+        'minor': true,
+        'source': 'birthYear',
+        'restrictions': [
+          'no_social',
+          'no_purchase',
+          'push_night_quiet',
+          'playtime_limit',
+        ],
+      }),
+    );
     expect(p.active, isTrue);
     expect(p.isAllowed(GatedFeature.social), isFalse);
     expect(p.isAllowed(GatedFeature.purchase), isFalse);
@@ -35,7 +39,12 @@ void main() {
   });
 
   test('畸形响应按未成年人处理', () {
-    for (final bad in [null, 'x', <String, Object?>{}, {'minor': 'yes'}]) {
+    for (final bad in [
+      null,
+      'x',
+      <String, Object?>{},
+      {'minor': 'yes'},
+    ]) {
       final p = MinorModePolicy(MinorState.fromJson(bad));
       expect(p.active, isTrue);
       expect(p.isAllowed(GatedFeature.purchase), isFalse);
