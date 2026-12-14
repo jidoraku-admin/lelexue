@@ -26,9 +26,6 @@ import 'units/unit_manifest.dart';
 import 'xp/xp_effects.dart';
 import 'xp/xp_ledger.dart';
 
-// S-47-a：进度存储由 hub 启动时经 ProgressStorageHolder 注入持久化实现（重启不清空）；
-// 未注入（测试、独立运行）时回退进程内存储。每次进入入口时读取当前存储。
-
 /// hub 调用的学科入口。只接收 [userId] 与 [subject]，返回时调用 [onExit]。
 /// 可选 [stage] 为学生资料中的学段（0029 第 3 条）；null 表示用学科自身起步学段。当前不改变内容（S-19-c）。
 Widget buildSubjectEntry({
@@ -39,6 +36,7 @@ Widget buildSubjectEntry({
 }) {
   return MathEntry(
     userId: userId,
+    // S-47-a：经共通持有者取存储；hub 启动时注入持久化实现，重启不清空，未注入时回退内存。
     storage: ProgressStorageHolder.current,
     onExit: onExit,
     // hub 引用数学包时必须用包路径，否则第 1 单元读取失败（#191）。
