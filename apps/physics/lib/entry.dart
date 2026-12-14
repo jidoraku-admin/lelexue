@@ -249,6 +249,15 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           level: lesson == null
               ? level
               : level.forLesson(lessonKey(chapter, lesson)),
+          onFinished: lesson == null
+              ? null
+              : () {
+                  if (mounted) {
+                    _update(
+                      _progress.withLessonStep(chapter, lesson, level.id),
+                    );
+                  }
+                },
           story: switch (level.id) {
             'ch02-sound-concept' => echoStory[0],
             'ch02-sound-application' => echoStory[2],
@@ -372,8 +381,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         (
           key: Key('entry-level-${e.id}'),
           label: e.entryLabel,
-          onTap: () =>
-              _openDataLevel(e, lesson: dataLevelLesson[e.id] ?? 1),
+          onTap: () => _openDataLevel(e, lesson: dataLevelLesson[e.id] ?? 1),
           lesson: dataLevelLesson[e.id] ?? 1,
         ),
       // 合并题库在其余各课的入口（同一关卡数据，按课筛选题目）。
