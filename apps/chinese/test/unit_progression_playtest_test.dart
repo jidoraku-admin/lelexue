@@ -25,13 +25,14 @@ Map<String, dynamic> _json(String path) =>
 ChineseUnitData _unit(int n) =>
     ChineseUnitData.fromJson(_json('assets/data/chinese-unit$n.json'));
 
-List<WordChainRound> _chain(int n) =>
-    parseWordChainRounds(_json('assets/data/chinese-unit$n-wordchain-items.json'));
+List<WordChainRound> _chain(int n) => parseWordChainRounds(
+  _json('assets/data/chinese-unit$n-wordchain-items.json'),
+);
 
 ChineseMastery _mastery() => ChineseMastery.fromJson(
-      _json('mastery-rules/chinese.json'),
-      _json('mastery-rules/chinese-xp.json'),
-    );
+  _json('mastery-rules/chinese.json'),
+  _json('mastery-rules/chinese-xp.json'),
+);
 
 class _Student {
   _Student(this.t);
@@ -95,7 +96,9 @@ class _Student {
   Future<void> wordChain(List<WordChainRound> rounds) async {
     await tapKey('step-wordchain');
     for (var r = 0; r < rounds.length; r++) {
-      for (final c in rounds[r].hand.where((c) => c.key == rounds[r].start.key)) {
+      for (final c in rounds[r].hand.where(
+        (c) => c.key == rounds[r].start.key,
+      )) {
         await tapKey('chain-card-${c.id}');
         answers++;
       }
@@ -139,19 +142,19 @@ class _Student {
 }
 
 Widget _app(ProgressStorage storage) => MaterialApp(
-      home: ChineseEntry(
-        userId: UserId('playtest-chinese'),
-        onExit: () {},
-        loader: () async => _unit(1),
-        onAnswer: (_) {},
-        storyLoader: (_) async => throw UnimplementedError(),
-        wordChainLoader: () async => _chain(1),
-        masteryLoader: () async => _mastery(),
-        unitLoader: (n) async => _unit(n),
-        unitWordChainLoader: (n) async => _chain(n),
-        storage: storage,
-      ),
-    );
+  home: ChineseEntry(
+    userId: UserId('playtest-chinese'),
+    onExit: () {},
+    loader: () async => _unit(1),
+    onAnswer: (_) {},
+    storyLoader: (_) async => throw UnimplementedError(),
+    wordChainLoader: () async => _chain(1),
+    masteryLoader: () async => _mastery(),
+    unitLoader: (n) async => _unit(n),
+    unitWordChainLoader: (n) async => _chain(n),
+    storage: storage,
+  ),
+);
 
 void main() {
   testWidgets('全对学生：第 1 单元 7 步通关 → 获得经验 → 第 2 单元开放并可作答；重进保留', (t) async {
@@ -207,8 +210,14 @@ void main() {
       StoryPage.artPackage = 'lelexue_chinese';
     });
     for (final c in [1, 4]) {
-      final ch = StoryChapter.fromJson(_json('assets/data/chinese-story-ch$c.json'));
-      await t.pumpWidget(MaterialApp(home: StoryPage(key: UniqueKey(), chapter: ch)));
+      final ch = StoryChapter.fromJson(
+        _json('assets/data/chinese-story-ch$c.json'),
+      );
+      await t.pumpWidget(
+        MaterialApp(
+          home: StoryPage(key: UniqueKey(), chapter: ch),
+        ),
+      );
       await t.pumpAndSettle();
       for (var i = 1; i <= ch.lines.length; i++) {
         expect(find.byKey(ValueKey('story-art-$c-$i')), findsOneWidget);
@@ -225,7 +234,10 @@ void main() {
       expect(_chain(n), isNotEmpty);
       expect(storyChaptersOf(n), isNotEmpty);
       for (final c in storyChaptersOf(n)) {
-        expect(File('assets/data/chinese-story-ch$c.json').existsSync(), isTrue);
+        expect(
+          File('assets/data/chinese-story-ch$c.json').existsSync(),
+          isTrue,
+        );
       }
     }
   });

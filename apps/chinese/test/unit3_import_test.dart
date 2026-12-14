@@ -17,8 +17,11 @@ void main() {
 
   test('资源与 docs/data 同源（逐字节一致）', () {
     pairs.forEach((asset, doc) {
-      expect(File(asset).readAsStringSync(), File(doc).readAsStringSync(),
-          reason: asset);
+      expect(
+        File(asset).readAsStringSync(),
+        File(doc).readAsStringSync(),
+        reason: asset,
+      );
     });
   });
 
@@ -38,8 +41,9 @@ void main() {
   }
   Set<String> all() => lessonChars.values.expand((s) => s).toSet();
 
-  final raw = jsonDecode(File('assets/data/chinese-unit3.json')
-      .readAsStringSync()) as Map<String, dynamic>;
+  final raw = jsonDecode(
+    File('assets/data/chinese-unit3.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
 
   test('第 3 单元数据可被第一单元的解析器读取，单元编号为 3', () {
     final d = ChineseUnitData.fromJson(raw);
@@ -63,8 +67,11 @@ void main() {
     ];
     for (final g in groups) {
       for (final m in g.cast<Map<String, dynamic>>()) {
-        expect(lessonChars[m['lesson']], contains(m['char']),
-            reason: m['id'] as String);
+        expect(
+          lessonChars[m['lesson']],
+          contains(m['char']),
+          reason: m['id'] as String,
+        );
       }
       final ids = g.map((m) => (m as Map)['id']).toList();
       expect(ids.toSet().length, ids.length);
@@ -73,13 +80,17 @@ void main() {
 
   test('选词题：答案在选项内，选项不重复，空缺词含本单元生字', () {
     for (final block in ['stepSentenceFill', 'stepTransfer']) {
-      for (final q in ((raw[block] as Map)['questions'] as List)
-          .cast<Map<String, dynamic>>()) {
+      for (final q
+          in ((raw[block] as Map)['questions'] as List)
+              .cast<Map<String, dynamic>>()) {
         final opts = (q['options'] as List).cast<String>();
         expect(opts.toSet().length, opts.length, reason: q['id'] as String);
         final ans = opts[q['answerIndex'] as int];
-        expect(ans.split('').any(all().contains), isTrue,
-            reason: q['id'] as String);
+        expect(
+          ans.split('').any(all().contains),
+          isTrue,
+          reason: q['id'] as String,
+        );
         expect(opts.where((o) => o == ans).length, 1);
       }
     }
@@ -87,8 +98,7 @@ void main() {
 
   test('接龙题通过契约 v1 校验，答案与 canLink 一致，接龙字为所标课次生字', () {
     final data = jsonDecode(
-      File('assets/data/chinese-unit3-wordchain-items.json')
-          .readAsStringSync(),
+      File('assets/data/chinese-unit3-wordchain-items.json').readAsStringSync(),
     ) as Map<String, dynamic>;
     final items = (data['items'] as List).cast<Map<String, dynamic>>();
     expect(items, isNotEmpty);
@@ -102,11 +112,14 @@ void main() {
       );
       final p = (q['params'] as Map)['chain'] as Map<String, dynamic>;
       final words = [
-        for (final o in q['options'] as List) (o as Map)['text'] as String
+        for (final o in q['options'] as List) (o as Map)['text'] as String,
       ];
       final keys = (p['keys'] as List).cast<String>();
       final start = WordCard(
-          id: 's', word: p['startWord'] as String, key: p['startKey'] as String);
+        id: 's',
+        word: p['startWord'] as String,
+        key: p['startKey'] as String,
+      );
       final playable = [
         for (var i = 0; i < words.length; i++)
           if (canLink(start, WordCard(id: 'c$i', word: words[i], key: keys[i])))
@@ -114,9 +127,11 @@ void main() {
       ];
       expect((q['answer'] as Map)['indexes'], playable, reason: id);
       expect(playable.length, lessThan(words.length), reason: id);
-      expect(lessonChars[(q['params'] as Map)['lesson']],
-          contains(p['startKey']),
-          reason: id);
+      expect(
+        lessonChars[(q['params'] as Map)['lesson']],
+        contains(p['startKey']),
+        reason: id,
+      );
     }
   });
 }

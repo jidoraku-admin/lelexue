@@ -8,17 +8,20 @@ import 'package:lelexue_chinese/ui/reading_page.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 ReadingData loadReading() => ReadingData.fromJson(
-      (jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-              as Map<String, dynamic>)['stepD_reading'] as Map<String, dynamic>,
-    );
+  (jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+          as Map<String, dynamic>)['stepD_reading']
+      as Map<String, dynamic>,
+);
 
 void main() {
   testWidgets('阅读选择：先选错、再选对，进度加一并上报', (tester) async {
     final data = loadReading();
     final answers = <GameAnswer>[];
-    await tester.pumpWidget(MaterialApp(
-      home: ReadingPage(data: data, onAnswer: answers.add),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ReadingPage(data: data, onAnswer: answers.add),
+      ),
+    );
 
     final q = data.questions.first;
     final wrong = (q.answerIndex + 1) % q.options.length;

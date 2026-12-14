@@ -37,11 +37,10 @@ const _readingDistractorKeys = <String, List<String>>{
 };
 
 void main() {
-  final data =
-      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-          as Map<String, dynamic>;
-  List<Map> qs(String k) =>
-      ((data[k] as Map)['questions'] as List).cast<Map>();
+  final data = jsonDecode(
+    File('assets/data/chinese-unit1.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  List<Map> qs(String k) => ((data[k] as Map)['questions'] as List).cast<Map>();
   final blanks = [...qs('stepSentenceFill'), ...qs('stepTransfer')];
   final reading = qs('stepD_reading');
   final passage = (data['stepD_reading'] as Map)['passage'] as String;
@@ -66,10 +65,12 @@ void main() {
     test('语境线索出现在句中，且线索不含答案词语', () {
       for (final q in blanks) {
         final cue = _cues[q['id']]!;
-        expect((q['sentence'] as String).contains(cue), isTrue,
-            reason: '${q['id']} 缺线索「$cue」');
-        expect(cue.contains(answerOf(q)), isFalse,
-            reason: '${q['id']} 线索泄题');
+        expect(
+          (q['sentence'] as String).contains(cue),
+          isTrue,
+          reason: '${q['id']} 缺线索「$cue」',
+        );
+        expect(cue.contains(answerOf(q)), isFalse, reason: '${q['id']} 线索泄题');
       }
     });
     test('每题 3 个选项，answerIndex 在范围内，干扰项不在句中', () {
@@ -78,8 +79,11 @@ void main() {
         expect(opts.length, 3, reason: '${q['id']} 选项数');
         expect(q['answerIndex'] as int, inInclusiveRange(0, 2));
         for (final o in opts) {
-          expect((q['sentence'] as String).contains(o), isFalse,
-              reason: '${q['id']} 选项「$o」已在句中');
+          expect(
+            (q['sentence'] as String).contains(o),
+            isFalse,
+            reason: '${q['id']} 选项「$o」已在句中',
+          );
         }
       }
     });
@@ -103,8 +107,11 @@ void main() {
     test('答案有短文依据，干扰项关键词不在短文中', () {
       for (final q in reading) {
         final id = q['id'] as String;
-        expect(passage.contains(_readingAnswerEvidence[id]!), isTrue,
-            reason: '$id 短文缺依据');
+        expect(
+          passage.contains(_readingAnswerEvidence[id]!),
+          isTrue,
+          reason: '$id 短文缺依据',
+        );
         for (final k in _readingDistractorKeys[id]!) {
           expect(passage.contains(k), isFalse, reason: '$id 干扰项「$k」在短文中');
         }

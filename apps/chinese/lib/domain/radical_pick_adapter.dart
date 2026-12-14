@@ -41,14 +41,13 @@ List<RadicalQuestion> buildRadicalPickQuestions(
     final answer = GameItem(id: c.id, prompt: c.char, hint: c.radical);
     final options = [
       answer,
-      for (final d in distractors) GameItem(id: d.id, prompt: d.char, hint: d.radical),
+      for (final d in distractors)
+        GameItem(id: d.id, prompt: d.char, hint: d.radical),
     ]..shuffle(rnd);
 
-    questions.add(RadicalQuestion(
-      radical: c.radical,
-      options: options,
-      answer: answer,
-    ));
+    questions.add(
+      RadicalQuestion(radical: c.radical, options: options, answer: answer),
+    );
   }
   return questions;
 }

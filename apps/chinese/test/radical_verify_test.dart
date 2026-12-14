@@ -18,9 +18,9 @@ const _verified = <String, String>{
 };
 
 void main() {
-  final data =
-      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final data = jsonDecode(
+    File('assets/data/chinese-unit1.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final card = data['stepB_cardplay'] as Map;
   final falling = data['stepC_falling'] as Map;
   final entries = <Map>[
@@ -49,8 +49,11 @@ void main() {
 
   test('条目字属于所标课次的生字', () {
     for (final e in entries) {
-      expect(lessonChars[e['lesson']], contains(e['char']),
-          reason: '${e['char']} 不属第 ${e['lesson']} 课');
+      expect(
+        lessonChars[e['lesson']],
+        contains(e['char']),
+        reason: '${e['char']} 不属第 ${e['lesson']} 课',
+      );
     }
   });
 

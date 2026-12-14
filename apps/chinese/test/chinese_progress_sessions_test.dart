@@ -34,8 +34,12 @@ void main() {
       seen = (await repo.completeStep(1, step)).completedSteps;
       expect(seen.containsAll(before), isTrue);
     }
-    expect((await _open(s, a).load(1)).completedSteps,
-        {'match', 'radical', 'wordchain', 'reading'});
+    expect((await _open(s, a).load(1)).completedSteps, {
+      'match',
+      'radical',
+      'wordchain',
+      'reading',
+    });
   });
 
   test('重开后重复完成同一步骤不产生重复', () async {
@@ -68,15 +72,21 @@ void main() {
     await _open(s, u).completeStep(1, 'match');
     expect((await _open(s, u).load(1)).completedSteps, {'match'});
     final key = ProgressKey(
-        subject: SubjectCode.chinese, userId: u, scope: 'unit1.progress');
+      subject: SubjectCode.chinese,
+      userId: u,
+      scope: 'unit1.progress',
+    );
     expect(key.value.startsWith('chinese.'), isTrue);
     expect(await s.read(key), isNotNull);
   });
 
   test('同一 UserId 写其他学科的键，不影响语文进度', () async {
     final s = InMemoryProgressStorage();
-    final other =
-        ProgressKey(subject: SubjectCode.math, userId: a, scope: 'progress');
+    final other = ProgressKey(
+      subject: SubjectCode.math,
+      userId: a,
+      scope: 'progress',
+    );
     await s.write(other, 'math-data');
     await _open(s, a).completeStep(1, 'match');
     expect(await s.read(other), 'math-data');
@@ -98,7 +108,10 @@ void main() {
   test('损坏值在新进度写入后恢复，下一会话读到新值', () async {
     final s = InMemoryProgressStorage();
     final key = ProgressKey(
-        subject: SubjectCode.chinese, userId: a, scope: 'unit1.progress');
+      subject: SubjectCode.chinese,
+      userId: a,
+      scope: 'unit1.progress',
+    );
     await s.write(key, 'bad-json');
     await _open(s, a).completeStep(1, 'match');
     final next = _open(s, a);

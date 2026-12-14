@@ -34,11 +34,15 @@ class GrowthPanel extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(children: [
-          LevelBadge(level: lv),
-          const SizedBox(width: 12),
-          Expanded(child: XpBar(current: current, total: total)),
-        ]),
+        Row(
+          children: [
+            LevelBadge(level: lv),
+            const SizedBox(width: 12),
+            Expanded(
+              child: XpBar(current: current, total: total),
+            ),
+          ],
+        ),
         const SizedBox(height: 4),
         Text(next == null ? '已满级' : '距下一级还差 $next 经验'),
         const SizedBox(height: 12),

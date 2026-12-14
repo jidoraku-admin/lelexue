@@ -33,7 +33,9 @@ void main() {
     );
     expect(c.chapter, 2);
     await tester.pumpWidget(
-      MaterialApp(home: StoryPage(chapter: c, playerName: '乐乐')),
+      MaterialApp(
+        home: StoryPage(chapter: c, playerName: '乐乐'),
+      ),
     );
     for (var i = 1; i < c.lines.length; i++) {
       await tester.tap(find.byKey(const ValueKey('story-next')));
@@ -57,7 +59,9 @@ void main() {
     );
     expect(c.chapter, 3);
     await tester.pumpWidget(
-      MaterialApp(home: StoryPage(chapter: c, playerName: '乐乐')),
+      MaterialApp(
+        home: StoryPage(chapter: c, playerName: '乐乐'),
+      ),
     );
     for (var i = 1; i < c.lines.length; i++) {
       await tester.tap(find.byKey(const ValueKey('story-next')));
