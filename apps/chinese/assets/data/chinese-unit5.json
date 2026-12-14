@@ -123,6 +123,12 @@
         "char": "摇",
         "radical": "扌",
         "lesson": 14
+      },
+      {
+        "id": "t-long",
+        "char": "拢",
+        "radical": "扌",
+        "lesson": 15
       }
     ],
     "distractors": [

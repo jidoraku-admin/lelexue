@@ -270,6 +270,72 @@
       },
       "version": 1,
       "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u03.i305",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "chinese.g3.v1.u03.k035"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「讨」。起始词语「讨论」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "讨厌"
+        },
+        {
+          "text": "探讨"
+        },
+        {
+          "text": "访问"
+        },
+        {
+          "text": "委屈"
+        },
+        {
+          "text": "疯狂"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 10,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "讨论",
+          "startKey": "讨",
+          "keys": [
+            "讨",
+            "讨",
+            "访",
+            "委",
+            "疯"
+          ]
+        },
+        "hint": "看看哪些词语里也有「讨」字。"
+      },
+      "explanation": {
+        "text": "「讨厌」「探讨」都含有「讨」字，可以接在「讨论」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 第 10 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
     }
   ]
 }

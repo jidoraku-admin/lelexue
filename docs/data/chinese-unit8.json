@@ -125,6 +125,18 @@
         "char": "伤",
         "radical": "亻",
         "lesson": 25
+      },
+      {
+        "id": "c-jie",
+        "char": "皆",
+        "radical": "白",
+        "lesson": 23
+      },
+      {
+        "id": "c-pan",
+        "char": "盘",
+        "radical": "皿",
+        "lesson": 25
       }
     ]
   },
@@ -175,7 +187,47 @@
         "lesson": 26
       }
     ],
-    "question": "选出偏旁为「扌」的字"
+    "question": "选出偏旁为「扌」的字",
+    "lessonGroups": [
+      {
+        "lesson": 25,
+        "question": "选出偏旁为「辶」的字",
+        "targets": [
+          {
+            "id": "g25-t-xun",
+            "char": "迅",
+            "radical": "辶",
+            "lesson": 25
+          },
+          {
+            "id": "g25-t-su",
+            "char": "速",
+            "radical": "辶",
+            "lesson": 25
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g25-d-bang",
+            "char": "棒",
+            "radical": "木",
+            "lesson": 25
+          },
+          {
+            "id": "g25-d-shang",
+            "char": "伤",
+            "radical": "亻",
+            "lesson": 25
+          },
+          {
+            "id": "g25-d-miao",
+            "char": "秒",
+            "radical": "禾",
+            "lesson": 25
+          }
+        ]
+      }
+    ]
   },
   "stepSentenceFill": {
     "note": "句中选词填空（学科内静态题）。句子为语文对话原创，不复制课文原文（0003）；空缺词语取自第 8 单元生字组成的词。",
@@ -360,6 +412,28 @@
           "钝"
         ],
         "answerIndex": 0
+      },
+      {
+        "id": "tr7",
+        "lesson": 24,
+        "sentence": "这两棵树的高矮相___不大，看起来差不多。",
+        "options": [
+          "耐心",
+          "相差",
+          "授课"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr8",
+        "lesson": 26,
+        "sentence": "妈妈用___炒了一盘青菜，香味飘满了屋子。",
+        "options": [
+          "陶瓷",
+          "抗议",
+          "铁锅"
+        ],
+        "answerIndex": 2
       }
     ]
   },

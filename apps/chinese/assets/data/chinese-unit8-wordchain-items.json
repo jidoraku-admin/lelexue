@@ -204,6 +204,72 @@
       },
       "version": 1,
       "status": "draft"
+    },
+    {
+      "id": "chinese.g3a.u08.i804",
+      "subject": "chinese",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u08",
+      "knowledgePoints": [
+        "chinese.g3.v1.u08.k084"
+      ],
+      "itemType": "chinese.word_chain",
+      "difficulty": 2,
+      "stem": {
+        "text": "接龙字是「励」。起始词语「鼓励」，哪些词语可以接上？"
+      },
+      "options": [
+        {
+          "text": "励志"
+        },
+        {
+          "text": "奖励"
+        },
+        {
+          "text": "授课"
+        },
+        {
+          "text": "耐心"
+        },
+        {
+          "text": "均匀"
+        }
+      ],
+      "answer": {
+        "kind": "multi",
+        "indexes": [
+          0,
+          1
+        ]
+      },
+      "params": {
+        "lesson": 24,
+        "chain": {
+          "rule": "same-key",
+          "startWord": "鼓励",
+          "startKey": "励",
+          "keys": [
+            "励",
+            "励",
+            "授",
+            "耐",
+            "均"
+          ]
+        },
+        "hint": "看看哪些词语里也有「励」字。"
+      },
+      "explanation": {
+        "text": "「励志」「奖励」都含有「励」字，可以接在「鼓励」后面。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 8 单元 第 24 课生字组词（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
     }
   ]
 }
