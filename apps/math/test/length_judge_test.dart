@@ -12,9 +12,9 @@ void main() {
     );
   });
 
-  test('数据：6 题，id 不重复，每题都能在 10 槽内拼出', () {
-    expect(items.length, 6);
-    expect(items.map((i) => i.id).toSet().length, 6);
+  test('数据：9 题，id 不重复，每题都能在 10 槽内拼出', () {
+    expect(items.length, 9);
+    expect(items.map((i) => i.id).toSet().length, 9);
   });
 
   test('3 厘米 5 毫米：多种摆法都对，顺序不限', () {

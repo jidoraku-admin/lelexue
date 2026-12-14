@@ -3,7 +3,7 @@
   "format": "question-model v1（MA-34；2★ 应用题，规则见 docs/product/math-2star-3star-draft.md）",
   "subject": "math",
   "unit": "第 3 单元 毫米、分米和千米（人教版三年级上册，含质量内容）",
-  "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；10 个知识点各 6 题共 60 题；status=draft，发布需真人题库审核（0016）；MA-34 第 2 批（第 3 单元），第 1 单元与第 4–7 单元后续批次导入"
+  "note": "原创应用题，不复制教材原文（0003）；itemType=math.apply_choice，difficulty=2；11 个知识点各 6 题共 66 题（MA-43-b 增 k011 曹冲称象 6 题）；status=draft，发布需真人题库审核（0016）；MA-34 第 2 批（第 3 单元），第 1 单元与第 4–7 单元后续批次导入"
  },
  "items": [
   {
@@ -2701,6 +2701,276 @@
    "source": {
     "origin": "original",
     "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v1.u03.a061",
+   "legacyId": "math.g3.v1.u03.k011",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "math.g3.v1.u03.k011"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "船上放 4 块同样的石头，水位和大象在船上时一样。每块石头重 50 千克，大象重多少千克？"
+   },
+   "options": [
+    {
+     "text": "200 千克"
+    },
+    {
+     "text": "54 千克"
+    },
+    {
+     "text": "100 千克"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "hint": "视视：大象的质量等于 4 块石头的总质量。"
+   },
+   "explanation": {
+    "text": "50 × 4 = 200（千克）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 3 单元 综合与实践 曹冲称象的故事（等量替换，概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v1.u03.a062",
+   "legacyId": "math.g3.v1.u03.k011",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "math.g3.v1.u03.k011"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "1 个面包和 3 个同样的鸡蛋一样重，1 个鸡蛋重 60 克，1 个面包重多少克？"
+   },
+   "options": [
+    {
+     "text": "63 克"
+    },
+    {
+     "text": "20 克"
+    },
+    {
+     "text": "180 克"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "hint": "视视：3 个鸡蛋合起来有多重？"
+   },
+   "explanation": {
+    "text": "60 × 3 = 180（克）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 3 单元 综合与实践 曹冲称象的故事（等量替换，概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v1.u03.a063",
+   "legacyId": "math.g3.v1.u03.k011",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "math.g3.v1.u03.k011"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "一块大石头太重，分 3 次称，分别是 120 千克、85 千克、95 千克。这块大石头重多少千克？"
+   },
+   "options": [
+    {
+     "text": "300 千克"
+    },
+    {
+     "text": "200 千克"
+    },
+    {
+     "text": "290 千克"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "params": {
+    "hint": "视视：总量等于各部分相加。"
+   },
+   "explanation": {
+    "text": "120 + 85 + 95 = 300（千克）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 3 单元 综合与实践 曹冲称象的故事（等量替换，概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v1.u03.a064",
+   "legacyId": "math.g3.v1.u03.k011",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "math.g3.v1.u03.k011"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "1 个大箱子和 5 个同样的小箱子一样重，每个小箱子重 8 千克，大箱子重多少千克？"
+   },
+   "options": [
+    {
+     "text": "13 千克"
+    },
+    {
+     "text": "40 千克"
+    },
+    {
+     "text": "3 千克"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "hint": "视视：5 个小箱子合起来是多少？"
+   },
+   "explanation": {
+    "text": "8 × 5 = 40（千克）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 3 单元 综合与实践 曹冲称象的故事（等量替换，概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v1.u03.a065",
+   "legacyId": "math.g3.v1.u03.k011",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "math.g3.v1.u03.k011"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "1 个西瓜和 4 个同样的苹果一样重，1 个苹果重 500 克，1 个西瓜重多少？"
+   },
+   "options": [
+    {
+     "text": "504 克"
+    },
+    {
+     "text": "4 千克"
+    },
+    {
+     "text": "2 千克"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "params": {
+    "hint": "视视：先算 4 个苹果多少克，再换成千克。"
+   },
+   "explanation": {
+    "text": "500 × 4 = 2000（克），2000 克 = 2 千克。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 3 单元 综合与实践 曹冲称象的故事（等量替换，概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "math.g3.v1.u03.a066",
+   "legacyId": "math.g3.v1.u03.k011",
+   "subject": "math",
+   "stage": "primary",
+   "grade": 3,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "math.g3.v1.u03.k011"
+   ],
+   "itemType": "math.apply_choice",
+   "difficulty": 2,
+   "stem": {
+    "text": "用 6 块同样的石头换下一头小象，每块石头重 40 千克。小象重多少千克？"
+   },
+   "options": [
+    {
+     "text": "46 千克"
+    },
+    {
+     "text": "240 千克"
+    },
+    {
+     "text": "200 千克"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "params": {
+    "hint": "视视：小象的质量等于石头的总质量。"
+   },
+   "explanation": {
+    "text": "40 × 6 = 240（千克）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版三年级上册第 3 单元 综合与实践 曹冲称象的故事（等量替换，概括，不入库原文）",
     "generator": "manual"
    },
    "version": 1,
