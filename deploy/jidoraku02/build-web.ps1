@@ -6,7 +6,8 @@
 param(
   [Parameter(Mandatory = $true)][string]$Out,
   [Parameter(Mandatory = $true)][string]$ApiOrigin,
-  [string]$Flutter = 'flutter'
+  [string]$Flutter = 'flutter',
+  [switch]$NoUnlockAll
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) '..\..')).Path
@@ -15,6 +16,8 @@ $defines = @(
   "--dart-define=IDENTITY_BASE_URL=$api/api/identity",
   "--dart-define=LELEXUE_IDENTITY_BASE_URL=$api",
   "--dart-define=LELEXUE_DATA_PLATFORM_BASE_URL=$api")
+# 测试环境默认五科全部解锁，便于真人测试（S-45-z；PR #3158 的 LELEXUE_UNLOCK_ALL）。正式环境用 -NoUnlockAll。
+if (-not $NoUnlockAll) { $defines += '--dart-define=LELEXUE_UNLOCK_ALL=true' }
 $subjects = 'english', 'math', 'chinese', 'physics', 'chemistry'
 
 function Build-App([string]$app, [string]$base, [string]$sub) {
