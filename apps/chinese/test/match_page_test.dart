@@ -108,6 +108,8 @@ void main() {
     testWidgets('进入配对并返回', (tester) async {
       final exits = await pumpEntry(tester);
       expect(find.text('乐乐学·语文'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('lesson-1')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('step-match')));
       await tester.pumpAndSettle();
       expect(find.byType(MatchPage), findsOneWidget);
