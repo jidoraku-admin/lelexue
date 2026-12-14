@@ -8,7 +8,9 @@ import 'package:lelexue_math/unit01/unit01_loader.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_math/progress/math_progress.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // 与 hub 打包的资源同一文件，确保 k004–k006 能经入口进入。
 final _source = File('assets/data/math-g3-unit01-items.json').readAsStringSync();
@@ -119,5 +121,27 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(find.text('等级 1｜经验 0'), findsOneWidget);
+  });
+
+  testWidgets('buildSubjectEntry 使用 hub 注入的持久化存储，重启后进度仍在（MA-40-c）', (tester) async {
+    final user = UserId('dev-test');
+    SharedPreferences.setMockInitialValues({});
+    addTearDown(ProgressStorageHolder.resetForTest);
+    // 第一次运行：hub 注入持久化存储并写入进度。
+    ProgressStorageHolder.install(await PersistentProgressStorage.open());
+    await MathProgressRepository(ProgressStorageHolder.current, userId: user)
+        .save(const MathProgress(xp: 120, awarded: {'k001|1'}).toLedger());
+    // 模拟重启：丢弃旧存储对象，重新打开同一份落盘数据。
+    ProgressStorageHolder.resetForTest();
+    ProgressStorageHolder.install(await PersistentProgressStorage.open());
+    await tester.pumpWidget(MaterialApp(
+      home: buildSubjectEntry(
+        userId: user,
+        subject: SubjectCode.math,
+        onExit: () {},
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('等级 5｜经验 120'), findsOneWidget);
   });
 }

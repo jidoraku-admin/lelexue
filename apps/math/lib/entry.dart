@@ -4,6 +4,7 @@
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'build/angle_page.dart';
@@ -25,9 +26,8 @@ import 'units/unit_manifest.dart';
 import 'xp/xp_effects.dart';
 import 'xp/xp_ledger.dart';
 
-// 共通尚未提供持久存储实现（S-38），暂用进程内存储：同一次运行内重进入口可恢复，
-// 重启后清空。共通提供实现后在此替换即可。
-final ProgressStorage _sharedStorage = InMemoryProgressStorage();
+// S-47-a：进度存储由 hub 启动时经 ProgressStorageHolder 注入持久化实现（重启不清空）；
+// 未注入（测试、独立运行）时回退进程内存储。每次进入入口时读取当前存储。
 
 /// hub 调用的学科入口。只接收 [userId] 与 [subject]，返回时调用 [onExit]。
 /// 可选 [stage] 为学生资料中的学段（0029 第 3 条）；null 表示用学科自身起步学段。当前不改变内容（S-19-c）。
@@ -39,7 +39,7 @@ Widget buildSubjectEntry({
 }) {
   return MathEntry(
     userId: userId,
-    storage: _sharedStorage,
+    storage: ProgressStorageHolder.current,
     onExit: onExit,
     // hub 引用数学包时必须用包路径，否则第 1 单元读取失败（#191）。
     loadUnit01Source: () => rootBundle.loadString(unit01PackageAssetPath),
