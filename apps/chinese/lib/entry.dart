@@ -8,6 +8,7 @@ import 'package:shared/core/user_id.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import 'data/concept_animations.dart';
 import 'data/story_loader.dart';
 import 'data/unit_loader.dart';
 import 'domain/chinese_growth.dart';
@@ -19,6 +20,7 @@ import 'domain/minor_mode.dart';
 import 'domain/radical_pick_adapter.dart';
 import 'domain/sentence_fill_adapter.dart';
 import 'domain/word_chain_session.dart';
+import 'ui/concept_animation_page.dart';
 import 'ui/falling_page.dart';
 import 'ui/growth_panel.dart';
 import 'ui/match_page.dart';
@@ -279,16 +281,30 @@ class _ChineseEntryState extends State<ChineseEntry> {
   Widget _stepButton(String step, String label, VoidCallback onPressed) {
     final done = _done[_unit]?.contains(step) ?? false;
     final stars = _growth.starsOf(_unit, step);
+    final anim = conceptAnimationFor(step);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: ElevatedButton.icon(
-        key: ValueKey('step-$step'),
-        onPressed: onPressed,
-        icon: Icon(
-          done ? Icons.check_circle : Icons.radio_button_unchecked,
-          key: ValueKey('step-$step-${done ? 'done' : 'todo'}'),
-        ),
-        label: Text(stars > 0 ? '$label  ${'★' * stars}' : label),
+      child: Row(
+        children: [
+          Expanded(
+            child: ElevatedButton.icon(
+              key: ValueKey('step-$step'),
+              onPressed: onPressed,
+              icon: Icon(
+                done ? Icons.check_circle : Icons.radio_button_unchecked,
+                key: ValueKey('step-$step-${done ? 'done' : 'todo'}'),
+              ),
+              label: Text(stars > 0 ? '$label  ${'★' * stars}' : label),
+            ),
+          ),
+          if (anim != null)
+            TextButton(
+              key: ValueKey('anim-$step'),
+              // 首次进入不强制播放，学生主动点「看动画」（脚本：交互与接入约束）。
+              onPressed: () => _push(ConceptAnimationPage(animation: anim)),
+              child: const Text('看动画'),
+            ),
+        ],
       ),
     );
   }
