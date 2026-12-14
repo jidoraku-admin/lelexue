@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'dialogue_branch_page.dart';
-import 'falling_game_page.dart';
+import 'frog_pond_game_page.dart';
 import 'gate_page.dart';
 import 'guess_game_page.dart';
 import 'word_uno_page.dart';
@@ -41,9 +41,9 @@ class GameHubPage extends StatelessWidget {
       ),
       _Game(
         title: '青蛙吃虫',
-        desc: '看中文提示，点中正确的单词虫子。',
+        desc: '看中文提示，点中荷叶上正确的单词虫子（虫子不会动）。',
         icon: Icons.pest_control,
-        page: FallingGamePage(assetPath: assetPath, kind: FallingKind.frog),
+        page: FrogPondGamePage(assetPath: assetPath),
       ),
       _Game(
         title: '看图选词',
