@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -7,12 +8,12 @@ import 'package:lelexue_physics/data/choice_level.dart';
 void main() {
   const loader = ChoiceLevelLoader();
 
-  test('第二章应用关数据：8 题，判题只认正确选项', () {
+  test('第二章应用关数据：10 题，判题只认正确选项', () {
     final level = loader.parseLevel(
       File('assets/data/ch02-sound-application.json').readAsStringSync(),
     );
     expect(level.id, 'ch02-sound-application');
-    expect(level.questions.length, 8);
+    expect(level.questions.length, 10);
     for (final q in level.questions) {
       for (var i = 0; i < q.options.length; i++) {
         expect(q.judge(i), i == q.correctIndex, reason: q.prompt);
@@ -25,5 +26,19 @@ void main() {
       File('assets/data/levels.json').readAsStringSync(),
     );
     expect(index.any((e) => e.id == 'ch02-sound-application'), isTrue);
+  });
+
+  // PH-IN-9：按课补题，二/3、二/4 各不少于 5 题。
+  test('第二章应用关按课拆分：ch02-l3、ch02-l4 各不少于 5 题', () {
+    final root = jsonDecode(
+            File('assets/data/ch02-sound-application.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final qs = (root['questions'] as List).cast<Map<String, dynamic>>();
+    for (final l in ['ch02-l3', 'ch02-l4']) {
+      expect(qs.where((q) => q['lesson'] == l).length, greaterThanOrEqualTo(5));
+    }
+    expect(
+        qs.every((q) => ['ch02-l3', 'ch02-l4'].contains(q['lesson'])), isTrue);
+    expect(qs.map((q) => q['prompt']).toSet().length, qs.length);
   });
 }
