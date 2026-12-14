@@ -33,7 +33,12 @@ import 'slices/f02_sort/sort_page.dart';
 import 'slices/progress_page.dart';
 import 'slices/quiz_page.dart';
 import 'slices/review/review_page.dart';
+import 'slices/intro_gate.dart';
+import 'slices/u1_drop_select/change_animation.dart';
+import 'slices/u1_drop_select/property_animation.dart';
 import 'slices/u1_drop_select/u1_drop_select_page.dart';
+import 'slices/u1_match/instrument_use_animation.dart';
+import 'slices/u1_safety/u1_safety_page.dart';
 import 'slices/u1_match/u1_match_page.dart';
 import 'slices/unit_animation/unit_animation.dart';
 
@@ -302,16 +307,28 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               final q = await loadU1Drop(chemistryBundle);
               if (!mounted) return;
               await _open(
-                () => U1DropSelectPage(scoring: _scoring, questions: q),
+                () => IntroGate(
+                  title: 'U1 物质变化 讲解',
+                  intro: const ChangeAnimation(),
+                  next: U1DropSelectPage(scoring: _scoring, questions: q),
+                ),
               );
             },
             child: const Text('U1 下落选择 物理变化与化学变化'),
           ),
         ),
       );
-      children.add(
-        _button('U1 仪器配对 仪器与用途', () => U1MatchLoader(scoring: _scoring)),
-      );
+      children.addAll([
+        _button(
+          'U1 仪器配对 仪器与用途',
+          () => IntroGate(
+            title: 'U1 仪器用途 讲解',
+            intro: const InstrumentUseAnimation(),
+            next: U1MatchLoader(scoring: _scoring),
+          ),
+        ),
+        _button('U1 实验安全讲解', () => const U1SafetyPage()),
+      ]);
     }
     if (n == 2) {
       children.addAll([
@@ -360,10 +377,14 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                   final q = await loadU1DropLevel2(chemistryBundle);
                   if (!mounted) return;
                   await _open(
-                    () => U1DropSelectPage(
-                      scoring: _scoring,
-                      questions: q,
-                      title: 'U1 下落选择 应用 物理变化与化学变化',
+                    () => IntroGate(
+                      title: 'U1 性质与变化 讲解',
+                      intro: const PropertyAnimation(),
+                      next: U1DropSelectPage(
+                        scoring: _scoring,
+                        questions: q,
+                        title: 'U1 下落选择 应用 物理变化与化学变化',
+                      ),
                     ),
                   );
                 },
