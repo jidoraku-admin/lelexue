@@ -1,0 +1,63 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/lessons.dart';
+import 'package:lelexue_chemistry/entry.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_store.dart';
+
+import 'support/unlocked_storage.dart';
+
+// C-IN-7：入口按 单元 → 课 → 该课掌握步骤 展示，且从 buildSubjectEntry 可达。
+final Map<String, ProgressStorage> _storage = {};
+
+void main() {
+  test('课表：28 课，id 唯一，知识点不重复归属', () {
+    expect(chemistryLessons.length, 28);
+    expect({for (final l in chemistryLessons) l.id}.length, 28);
+    final points = [for (final l in chemistryLessons) ...l.points];
+    expect(points.toSet().length, points.length);
+    expect(
+      chemistryLessons.where((l) => l.kind == LessonKind.lesson).length,
+      18,
+    );
+    expect(lessonsOfUnit(3).map((l) => l.id), [
+      'u03.l1',
+      'u03.l2',
+      'u03.l3',
+      'u03.x2',
+    ]);
+  });
+
+  testWidgets('入口列出各课，课下是该课的掌握步骤与星级', (tester) async {
+    _storage['u-lesson-1'] = await unlockedStorage(UserId('u-lesson-1'));
+    tester.view.physicalSize = const Size(800, 9000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: buildSubjectEntry(
+          userId: UserId('u-lesson-1'),
+          storage: _storage['u-lesson-1'],
+          subject: SubjectCode.chemistry,
+          onExit: () {},
+        ),
+      ),
+    );
+    for (final id in ['u01.l1', 'u02.l1', 'u03.l2', 'u07.x6']) {
+      await findInEntry(tester, find.byKey(Key('chem-lesson-$id')));
+      expect(find.byKey(Key('chem-lesson-$id')), findsOneWidget, reason: id);
+    }
+    // 没有题的课显示准备中，不显示星级。
+    expect(find.byKey(const Key('chem-lesson-u02.l1-empty')), findsOneWidget);
+    expect(find.byKey(const Key('chem-lesson-u02.l1-stars')), findsNothing);
+    // 预置进度已达 2★：第一单元课题1 至少 2★。
+    await findInEntry(
+      tester,
+      find.byKey(const Key('chem-lesson-u01.l1-stars')),
+    );
+    final stars = tester.widget<Text>(
+      find.byKey(const Key('chem-lesson-u01.l1-stars')),
+    );
+    expect(stars.data, startsWith('★★'));
+  });
+}
