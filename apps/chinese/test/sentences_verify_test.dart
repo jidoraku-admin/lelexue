@@ -15,6 +15,11 @@ const _cues = <String, String>{
   'sf5': '雷声',
   'sf6': '高高举起',
   'sf7': '被老师',
+  // CH-63-b 按课补题
+  'sf8': '往上走',
+  'sf9': '生活在',
+  'sf10': '大声',
+  'sf11': '水果有很多种',
   // 举一反三
   'tr1': '朗读',
   'tr2': '枝干',
@@ -22,6 +27,9 @@ const _cues = <String, String>{
   'tr4': '干干净净',
   'tr5': '清清楚楚',
   'tr6': '见面',
+  'tr7': '同学之间',
+  'tr8': '骑车',
+  'tr9': '冷得发抖',
 };
 
 /// 阅读题：答案的依据必须在短文中；干扰项关键词不得出现在短文中。
@@ -49,7 +57,7 @@ void main() {
       (q['options'] as List)[q['answerIndex'] as int] as String;
 
   group('句中选词与举一反三：句子', () {
-    test('题目集合与核对表一致（13 题），id 不重复', () {
+    test('题目集合与核对表一致（20 题），id 不重复', () {
       final ids = blanks.map((q) => q['id']).toList();
       expect(ids.toSet().length, ids.length);
       expect(ids.toSet(), _cues.keys.toSet());
