@@ -162,7 +162,8 @@ CardPlayConfig buildCardPlayConfig(
   );
 }
 
-/// 限时选择（框架：下落选择）。学科规则：选出偏旁与题干一致的字。
+/// 举一反三「找字」（框架：FallingChoiceEngine 判定命中与误选；界面静止排格，不下落，CH-61）。
+/// 学科规则：选出偏旁与题干一致的字。
 FallingChoiceConfig buildFallingConfig(
   ChineseUnitData data,
   AnswerReporter onAnswer,

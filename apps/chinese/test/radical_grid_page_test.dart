@@ -1,0 +1,105 @@
+// CH-61-a：找字（静止排格，替代下落玩法）测试。
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/domain/chinese_unit1_adapter.dart';
+import 'package:lelexue_chinese/ui/radical_grid_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/game_kit/game_kit.dart';
+
+ChineseUnitData loadData() => ChineseUnitData.fromJson(
+  jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+      as Map<String, dynamic>,
+);
+
+void main() {
+  late List<GameAnswer> answers;
+  late FallingChoiceConfig cfg;
+  var completed = 0;
+
+  Future<void> pump(WidgetTester tester, {int lives = 3}) async {
+    answers = [];
+    completed = 0;
+    final data = loadData();
+    final base = buildFallingConfig(data, answers.add);
+    cfg = FallingChoiceConfig(
+      onAnswer: answers.add,
+      targets: base.targets,
+      distractors: base.distractors,
+      lives: lives,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: RadicalGridPage(
+          config: cfg,
+          question: data.fallingQuestion,
+          random: Random(1),
+          onComplete: () => completed++,
+        ),
+      ),
+    );
+  }
+
+  Finder card(String id) => find.byKey(ValueKey('pick-$id'));
+
+  Offset cardPos(WidgetTester tester, String id) => tester.getTopLeft(card(id));
+
+  testWidgets('全部字同时静止显示，时间流逝位置不变（不追视移动物）', (tester) async {
+    await pump(tester);
+    final all = [...cfg.targets, ...cfg.distractors];
+    for (final item in all) {
+      expect(card(item.id), findsOneWidget);
+    }
+    final before = {for (final i in all) i.id: cardPos(tester, i.id)};
+    await tester.pump(const Duration(seconds: 30));
+    for (final i in all) {
+      expect(cardPos(tester, i.id), before[i.id]);
+    }
+    // 不限时：等多久都不扣生命、不上报。
+    expect(find.textContaining('生命 3'), findsOneWidget);
+    expect(answers, isEmpty);
+  });
+
+  testWidgets('点出全部目标字：通关，答对上报，题量与原玩法一致', (tester) async {
+    await pump(tester);
+    for (final t in cfg.targets) {
+      await tester.ensureVisible(card(t.id));
+      await tester.tap(card(t.id));
+      await tester.pump();
+    }
+    expect(find.text('全部找到，太棒了！'), findsOneWidget);
+    expect(answers.where((a) => a.correct).length, cfg.targets.length);
+    expect(answers.where((a) => !a.correct), isEmpty);
+    expect(completed, 1);
+  });
+
+  testWidgets('点错干扰字扣生命并上报错误，同一字不能重复点', (tester) async {
+    await pump(tester);
+    final d = cfg.distractors.first;
+    await tester.ensureVisible(card(d.id));
+    await tester.tap(card(d.id));
+    await tester.pump();
+    expect(answers.where((a) => !a.correct).length, 1);
+    expect(find.textContaining('生命 2'), findsOneWidget);
+    await tester.tap(card(d.id));
+    await tester.pump();
+    expect(answers.length, 1);
+  });
+
+  testWidgets('生命耗尽结束并可重玩，重玩后回到初始值', (tester) async {
+    await pump(tester, lives: 1);
+    final d = cfg.distractors.first;
+    await tester.ensureVisible(card(d.id));
+    await tester.tap(card(d.id));
+    await tester.pump();
+    expect(find.text('这一轮结束了，再来一次吧'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('pick-restart')));
+    await tester.tap(find.byKey(const ValueKey('pick-restart')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('pick-restart')), findsNothing);
+    expect(find.textContaining('生命 1'), findsOneWidget);
+    expect(find.textContaining('已找到 0/'), findsOneWidget);
+  });
+}

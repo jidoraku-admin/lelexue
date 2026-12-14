@@ -113,19 +113,14 @@ class _Student {
     await t.tap(find.byKey(const ValueKey('step-falling')));
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
-    final targets = {for (final x in d.fallingTargets) x.id};
-    for (var guard = 0; guard < 40 && !has('falling-restart'); guard++) {
-      final target = targets.where((id) => has('fall-$id')).firstOrNull;
-      if (target != null) {
-        await t.tap(find.byKey(ValueKey('fall-$target')));
-        answers++;
-        await t.pump(const Duration(milliseconds: 300));
-      } else {
-        // 干扰字不接，等它落下（每个 6 秒）。
-        await t.pump(const Duration(seconds: 7));
-      }
+    // 找字：全部字静止排格（CH-61），逐个点出目标字。
+    for (final x in d.fallingTargets) {
+      await t.ensureVisible(find.byKey(ValueKey('pick-${x.id}')));
+      await t.tap(find.byKey(ValueKey('pick-${x.id}')));
+      answers++;
+      await t.pump(const Duration(milliseconds: 300));
     }
-    expect(find.text('全部接住，太棒了！'), findsOneWidget);
+    expect(find.text('全部找到，太棒了！'), findsOneWidget);
     await back();
   }
 

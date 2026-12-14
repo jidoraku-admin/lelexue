@@ -26,10 +26,10 @@ import 'domain/review_book.dart';
 import 'domain/sentence_fill_adapter.dart';
 import 'domain/word_chain_session.dart';
 import 'ui/concept_animation_page.dart';
-import 'ui/falling_page.dart';
 import 'ui/growth_panel.dart';
 import 'ui/match_page.dart';
 import 'ui/minor_mode_scope.dart';
+import 'ui/radical_grid_page.dart';
 import 'ui/radical_pick_page.dart';
 import 'ui/reading_page.dart';
 import 'ui/sentence_fill_page.dart';
@@ -551,9 +551,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   ),
                   _stepButton(
                     'falling',
-                    '第三步 举一反三：限时选择（接住偏旁一致的字）',
+                    '第三步 举一反三：找字（点出偏旁一致的字）',
                     () => _push(
-                      FallingPage(
+                      RadicalGridPage(
                         config: buildFallingConfig(
                           data,
                           _reporter(unit, 'falling'),
