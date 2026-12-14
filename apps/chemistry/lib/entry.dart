@@ -358,6 +358,39 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final questions = data.questions[n]!;
     final unitQs = questions.sets.values.expand((l) => l).toList();
     final stars = lessonStars(lesson, unitQs, _scoring);
+    if (!isStray &&
+        !lessonUnlocked(
+          lesson,
+          unitQs,
+          _scoring,
+          unlockAll: gate.unlockAll,
+        )) {
+      return [
+        Padding(
+          padding: const EdgeInsets.only(top: 8, bottom: 4),
+          child: Row(
+            children: [
+              const Icon(Icons.lock),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  lesson.title,
+                  key: Key('chem-lesson-${lesson.id}'),
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Text(
+            '（上一课达到 1★ 后开放）',
+            key: Key('chem-lesson-${lesson.id}-locked'),
+          ),
+        ),
+      ];
+    }
     final buttons = <Widget>[];
 
     List<Question> mine(List<Question> qs) =>

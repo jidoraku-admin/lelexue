@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/lessons.dart';
+import 'package:lelexue_chemistry/content/question.dart';
 import 'package:lelexue_chemistry/entry.dart';
+import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -26,6 +28,42 @@ void main() {
       'u03.l3',
       'u03.x2',
     ]);
+  });
+
+  test('逐课解锁：下一课在上一课 1★ 达标后开放', () {
+    final l1 = lessonsOfUnit(1)[0];
+    final l2 = lessonsOfUnit(1)[1];
+    final kp = 'chemistry.g9.v1.${l1.points.first}';
+    final qs = [
+      Question(
+        id: 'q1',
+        knowledgePointId: kp,
+        level: 1,
+        prompt: 'p',
+        options: const ['a', 'b'],
+        answerIndex: 0,
+        explanation: 'e',
+      ),
+    ];
+    final s = ChemistryScoring(userId: UserId('u-lock'));
+    expect(lessonUnlocked(l1, qs, s), isTrue);
+    expect(lessonUnlocked(l2, qs, s), isFalse);
+    expect(lessonUnlocked(l2, qs, s, unlockAll: true), isTrue);
+    for (var i = 0; i < 5; i++) {
+      s.recordAnswer(
+        knowledgePointId: kp,
+        level: 1,
+        correct: true,
+        answeredAt: DateTime.utc(2026, 12, 14),
+        newContext: false,
+      );
+    }
+    expect(lessonUnlocked(l2, qs, s), isTrue);
+    // 上一课没有 1★ 题时不设门槛。
+    expect(
+      lessonUnlocked(l2, const [], ChemistryScoring(userId: UserId('x'))),
+      isTrue,
+    );
   });
 
   testWidgets('入口列出各课，课下是该课的掌握步骤与星级', (tester) async {
