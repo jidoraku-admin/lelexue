@@ -29,8 +29,11 @@ void main() {
       expect(a.shots.last.name, startsWith('END'));
       for (final s in a.shots) {
         expect(s.seconds, greaterThanOrEqualTo(2));
-        expect(s.seconds, greaterThanOrEqualTo(s.caption.length / 4),
-            reason: '${a.step} ${s.name}');
+        expect(
+          s.seconds,
+          greaterThanOrEqualTo(s.caption.length / 4),
+          reason: '${a.step} ${s.name}',
+        );
       }
     }
   });
@@ -69,10 +72,14 @@ void main() {
   testWidgets('降低动效：无淡入', (tester) async {
     final a = conceptAnimationFor('match')!;
     await tester.pumpWidget(
-        _app(ConceptAnimationPage(animation: a, reduceMotion: true)));
-    final o = tester.widget<Opacity>(find.descendant(
+      _app(ConceptAnimationPage(animation: a, reduceMotion: true)),
+    );
+    final o = tester.widget<Opacity>(
+      find.descendant(
         of: find.byKey(ValueKey('anim-scene-${a.shots[0].name}')),
-        matching: find.byType(Opacity)));
+        matching: find.byType(Opacity),
+      ),
+    );
     expect(o.opacity, 1);
     await tester.pumpWidget(const SizedBox());
   });
@@ -91,7 +98,14 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    // 六步在课页，阅读在单元页（CH-63-c）。
+    await tester.tap(find.byKey(const ValueKey('lesson-1')));
+    await tester.pumpAndSettle();
     for (final a in conceptAnimations) {
+      if (a.step == 'reading') {
+        await tester.tap(find.byKey(const ValueKey('lesson-back')));
+        await tester.pumpAndSettle();
+      }
       final b = find.byKey(ValueKey('anim-${a.step}'));
       expect(b, findsOneWidget, reason: a.step);
       await tester.tap(b);
