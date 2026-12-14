@@ -86,6 +86,8 @@ void main() {
   group('页面流程', () {
     testWidgets('入口可进入 Boss 页', (tester) async {
       await tester.pumpWidget(_app());
+      await tester.scrollUntilVisible(
+          find.text('第一章 章 Boss：机械运动综合挑战'), 300);
       await tester.tap(find.text('第一章 章 Boss：机械运动综合挑战'));
       await tester.pumpAndSettle();
       expect(find.byType(Ch01BossPage), findsOneWidget);

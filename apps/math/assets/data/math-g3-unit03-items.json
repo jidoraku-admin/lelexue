@@ -3,7 +3,7 @@
     "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
     "subject": "math",
     "unit": "第 3 单元 毫米、分米和千米（人教版三年级上册，含质量内容，书页 20–38）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；10 个知识点，每点 6 题，共 60 题，不依赖图片"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 66 题（MA-43-b 增 k011 曹冲称象 6 题），不依赖图片"
   },
   "items": [
     {
@@ -2701,6 +2701,276 @@
       "source": {
         "origin": "original",
         "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i061",
+      "legacyId": "math.g3.v1.u03.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "船身上的水位线先记好，再用石头替换大象，让船沉到同一条线。这说明什么？"
+      },
+      "options": [
+        {
+          "text": "石头的总质量和大象的质量一样"
+        },
+        {
+          "text": "石头比大象重很多"
+        },
+        {
+          "text": "石头比大象轻很多"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：水位一样，船受的重量就一样。"
+      },
+      "explanation": {
+        "text": "船沉到同一条线，说明石头的总质量等于大象的质量。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 综合与实践 曹冲称象的故事（等量替换，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i062",
+      "legacyId": "math.g3.v1.u03.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "曹冲称象用到的主要想法是什么？"
+      },
+      "options": [
+        {
+          "text": "把大象切成小块来称"
+        },
+        {
+          "text": "用能称出来的东西替换称不了的东西"
+        },
+        {
+          "text": "让大象自己游到岸上"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：大象太重没法直接称，想想可以用什么替换它。"
+      },
+      "explanation": {
+        "text": "用一堆能分次称的石头替换大象，这就是等量替换。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 综合与实践 曹冲称象的故事（等量替换，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i063",
+      "legacyId": "math.g3.v1.u03.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "天平两边正好平衡，左边放 1 个苹果，右边放 2 个同样的橘子。这说明什么？"
+      },
+      "options": [
+        {
+          "text": "苹果比 2 个橘子重"
+        },
+        {
+          "text": "苹果和 2 个橘子一样重"
+        },
+        {
+          "text": "苹果比 2 个橘子轻"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：天平平衡就是两边一样重。"
+      },
+      "explanation": {
+        "text": "天平平衡，两边的质量相等，所以 1 个苹果和 2 个橘子一样重。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 综合与实践 曹冲称象的故事（等量替换，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i064",
+      "legacyId": "math.g3.v1.u03.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "石头分三次称，分别是 20 千克、30 千克、25 千克。石头一共多少千克？"
+      },
+      "options": [
+        {
+          "text": "50 千克"
+        },
+        {
+          "text": "65 千克"
+        },
+        {
+          "text": "75 千克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：总量等于每一次称的质量加起来。"
+      },
+      "explanation": {
+        "text": "20 + 30 + 25 = 75（千克）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 综合与实践 曹冲称象的故事（等量替换，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i065",
+      "legacyId": "math.g3.v1.u03.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "称象时为什么要先在船身上画一条线？"
+      },
+      "options": [
+        {
+          "text": "为了让船更好看"
+        },
+        {
+          "text": "为了记住大象的名字"
+        },
+        {
+          "text": "为了让两次的水位一样，从而比较质量"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：画线是为了有个对照的标准。"
+      },
+      "explanation": {
+        "text": "先记下水位，再让石头把船压到同一位置，两次的质量才能比较。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 综合与实践 曹冲称象的故事（等量替换，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i066",
+      "legacyId": "math.g3.v1.u03.k011",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k011"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "1 个南瓜和 3 个同样的土豆一样重。要知道南瓜的质量，可以先怎么做？"
+      },
+      "options": [
+        {
+          "text": "称出 1 个土豆的质量"
+        },
+        {
+          "text": "数一数南瓜有几颗籽"
+        },
+        {
+          "text": "量一量南瓜有多高"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把南瓜换成土豆来想。"
+      },
+      "explanation": {
+        "text": "先称出 1 个土豆的质量，再乘 3 就是南瓜的质量。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 综合与实践 曹冲称象的故事（等量替换，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
