@@ -6,12 +6,42 @@ import 'dart:convert';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import 'lessons.dart';
 import 'slice_progress.dart';
 
 const int physicsChapterCount = 6;
 
 class ChapterProgress {
-  const ChapterProgress({this.slices = const {}, this.bosses = const {}});
+  const ChapterProgress({
+    this.slices = const {},
+    this.bosses = const {},
+    Set<String> lessonSteps = const {},
+    // ignore: prefer_initializing_formals
+  }) : _lessonSteps = lessonSteps;
+
+  final Set<String> _lessonSteps;
+
+  /// 已通过的课内步骤键（`chNN-lM:步骤`）。旧进度的 P1–P4 自动映射到第一章各课。
+  Set<String> get lessonSteps => {
+    ..._lessonSteps,
+    for (final s in slices) lessonStepKey(1, sliceLesson[s.name]!, s.name),
+  };
+
+  /// 某课已通过的步骤数。
+  int lessonStepCount(int chapter, int lesson) {
+    final prefix = '${lessonKey(chapter, lesson)}:';
+    return lessonSteps.where((k) => k.startsWith(prefix)).length;
+  }
+
+  ChapterProgress withLessonStep(int chapter, int lesson, String stepId) =>
+      ChapterProgress(
+        slices: slices,
+        bosses: bosses,
+        lessonSteps: {
+          ..._lessonSteps,
+          lessonStepKey(chapter, lesson, stepId),
+        },
+      );
 
   final Set<SliceLevel> slices;
 
@@ -24,15 +54,24 @@ class ChapterProgress {
       chapter <= 1 || bosses.contains(chapter - 1);
 
   ChapterProgress withSlice(SliceLevel l) =>
-      ChapterProgress(slices: {...slices, l}, bosses: bosses);
+      ChapterProgress(
+        slices: {...slices, l},
+        bosses: bosses,
+        lessonSteps: _lessonSteps,
+      );
 
   ChapterProgress withBoss(int chapter) =>
-      ChapterProgress(slices: slices, bosses: {...bosses, chapter});
+      ChapterProgress(
+        slices: slices,
+        bosses: {...bosses, chapter},
+        lessonSteps: _lessonSteps,
+      );
 
   String toJson() => jsonEncode({
         'version': 1,
         'slices': [for (final s in slices) s.name]..sort(),
         'bosses': bosses.toList()..sort(),
+        'lessonSteps': _lessonSteps.toList()..sort(),
       });
 
   static ChapterProgress? tryParse(String raw) {
@@ -45,6 +84,9 @@ class ChapterProgress {
             SliceLevel.values.byName(n),
         },
         bosses: (m['bosses'] as List).cast<int>().toSet(),
+        lessonSteps: ((m['lessonSteps'] as List?) ?? const [])
+            .cast<String>()
+            .toSet(),
       );
     } catch (_) {
       return null;

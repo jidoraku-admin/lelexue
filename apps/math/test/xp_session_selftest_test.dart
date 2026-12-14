@@ -7,6 +7,8 @@ import 'package:lelexue_math/xp/xp_effects.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
+import 'lesson_nav.dart';
+
 // MA-07-d 自测：升级特效在会话内的触发与收尾；视觉健康验收（0043）。
 final _source = File('assets/data/math-g3-unit01-items.json').readAsStringSync();
 
@@ -24,6 +26,7 @@ Future<void> _pumpEntry(WidgetTester tester) async {
   );
   await tester.tap(find.byKey(const Key('math-unit01')));
   await tester.pumpAndSettle();
+  await enterLessonStep(tester, 1, 1);
 }
 
 /// 按题面找到正确选项并答对当前题。
@@ -68,6 +71,15 @@ void main() {
       await tester.tap(find.text('下一题'));
       // MA-04-i：下一题前可能先播概念动画，等其播完再继续。
       await tester.pumpAndSettle();
+      // MA-43-c：第 1 单元分 3 课（10、15、5 题）；每课做完回到课列表，再进下一课。
+      final lessonDone = {10: 2, 25: 3, 30: 0}[i + 1];
+      if (lessonDone != null) {
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        if (lessonDone > 0) await enterLessonStep(tester, 1, lessonDone);
+      }
     }
     expect(levelUps, 2);
     await tester.pageBack();

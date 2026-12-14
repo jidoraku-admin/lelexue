@@ -32,6 +32,17 @@ const Map<String, int> dataLevelLesson = {
   'ch06-density-application': 4,
 };
 
+/// 课键，如 `ch01-l3`（设计第 4 节）。
+String lessonKey(int chapter, int lesson) =>
+    'ch${chapter.toString().padLeft(2, '0')}-l$lesson';
+
+/// 第一章 P1–P4 所在课（旧进度按旧关卡 id 映射到课，不丢进度）。
+const Map<String, int> sliceLesson = {'p1': 1, 'p4': 2, 'p2': 3, 'p3': 3};
+
+/// 步骤键：`<课键>:<步骤 id>`，如 `ch01-l3:p2`。
+String lessonStepKey(int chapter, int lesson, String stepId) =>
+    '${lessonKey(chapter, lesson)}:$stepId';
+
 /// 合并题库在其余各课的入口（设计第 2 节：应用情境、声的利用/噪声、反射/成像、生活中的透镜/眼镜）。
 const Map<String, List<int>> lessonExtra = {
   'ch01-application': [3, 4],
@@ -39,6 +50,3 @@ const Map<String, List<int>> lessonExtra = {
   'ch04-application': [3],
   'ch05-lens-application': [4],
 };
-
-/// 课键，如 `ch02-l3`（题目 lesson 字段与课进度共用）。
-String lessonKey(int chapter, int lesson) => 'ch0$chapter-l$lesson';
