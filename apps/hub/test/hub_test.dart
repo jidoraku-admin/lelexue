@@ -178,14 +178,19 @@ void main() {
 
   group('S-18-e：物理入口接收 UserId', () {
     // 物理入口组件为私有类，只能按运行时类型名与动态字段访问。
-    test('注册表构建的物理入口携带 hub 传入的 UserId', () {
+    testWidgets('注册表构建的物理入口携带 hub 传入的 UserId', (tester) async {
+      // 物理入口外层包了资源包装（DefaultAssetBundle），按运行时类型名在树中查找。
       final page = findSubject('physics')!.build(
         userId: UserId('s-phy-1'),
         onExit: () {},
       );
       expect(page, isNotNull);
-      expect(page.runtimeType.toString(), '_PhysicsEntry');
-      expect((page! as dynamic).userId, UserId('s-phy-1'));
+      await tester.pumpWidget(MaterialApp(home: page!));
+      final finder = find.byWidgetPredicate(
+        (w) => w.runtimeType.toString() == '_PhysicsEntry',
+      );
+      expect(finder, findsOneWidget);
+      expect((tester.widget(finder) as dynamic).userId, UserId('s-phy-1'));
     });
 
     testWidgets('学生登录后进入物理入口页，入口收到登录会话的 UserId', (tester) async {
