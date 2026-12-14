@@ -231,7 +231,7 @@ void main() {
     expect(r.island2Unlock, isNotNull);
     expect(r.level, '等级 3｜经验 60');
     expect(r.elapsed < restReminderAfter, isTrue, reason: '整单元一次走完不超过 20 分钟');
-    expect(find.text('第 2 岛 混合运算'), findsOneWidget);
+    expect(find.text('第二单元 混合运算'), findsOneWidget);
   });
 
   testWidgets('B 典型型：每点 4/5 正确率 80%，仍全部掌握到 3 级', (tester) async {
@@ -283,7 +283,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('等级 3｜经验 60'), findsOneWidget);
-    expect(find.text('第 2 岛 混合运算'), findsOneWidget);
+    expect(find.text('第二单元 混合运算'), findsOneWidget);
   });
 
   testWidgets('休息提示（0043）：作答 20 分钟出现，可关闭，再满 20 分钟再次出现', (tester) async {

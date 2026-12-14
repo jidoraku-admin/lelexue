@@ -2,7 +2,7 @@
   "units": [
     {
       "unit": 1,
-      "title": "第一单元",
+      "title": "第一单元 走进化学世界",
       "questionSets": [
         {
           "set": "U1A",
@@ -52,7 +52,7 @@
     },
     {
       "unit": 2,
-      "title": "第二单元",
+      "title": "第二单元 空气和氧气",
       "questionSets": [
         {
           "set": "U2-K1-L3",
@@ -118,7 +118,7 @@
     },
     {
       "unit": 3,
-      "title": "第三单元",
+      "title": "第三单元 物质构成的奥秘",
       "questionSets": [
         {
           "set": "U3A",
@@ -155,7 +155,7 @@
     },
     {
       "unit": 4,
-      "title": "第四单元",
+      "title": "第四单元 自然界的水",
       "questionSets": [
         {
           "set": "U4A",
@@ -227,7 +227,7 @@
     },
     {
       "unit": 5,
-      "title": "第五单元",
+      "title": "第五单元 化学反应的定量关系",
       "questionSets": [
         {
           "set": "U5A",
@@ -259,7 +259,7 @@
     },
     {
       "unit": 6,
-      "title": "第六单元",
+      "title": "第六单元 碳和碳的氧化物",
       "questionSets": [
         {
           "set": "U6A",
@@ -311,7 +311,7 @@
     },
     {
       "unit": 7,
-      "title": "第七单元",
+      "title": "第七单元 能源的合理利用与开发",
       "questionSets": [
         {
           "set": "U7A",

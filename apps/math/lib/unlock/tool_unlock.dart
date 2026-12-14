@@ -3,6 +3,7 @@
 // 等级只增不减；使用工具不影响掌握度与经验（不在此处理）。
 
 import '../units/unit_manifest.dart';
+import 'island_unlock.dart' show mathUnlockAll;
 
 class ToolStatus {
   const ToolStatus({
@@ -22,7 +23,10 @@ class ToolStatus {
 }
 
 class ToolUnlockTable {
-  const ToolUnlockTable([this._override]);
+  const ToolUnlockTable([this._override, this.unlockAll = mathUnlockAll]);
+
+  /// 全部工具直接开放（测试环境，见 [mathUnlockAll]）。
+  final bool unlockAll;
 
   /// 可选覆盖：工具编号 → 所需等级（后台解锁表接入用）。
   final Map<String, int>? _override;
@@ -41,7 +45,7 @@ class ToolUnlockTable {
             tool: u.tool!,
             unitNo: u.unitNo,
             requiredLevel: _levelOf(u),
-            unlocked: level >= _levelOf(u),
+            unlocked: unlockAll || level >= _levelOf(u),
           ),
       ];
 

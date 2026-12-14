@@ -35,6 +35,7 @@ import 'game_hub_page.dart';
 import 'review_hub_page.dart';
 import 'question_type_page.dart';
 import 'story_intro_page.dart';
+import '../domain/unlock_all.dart';
 
 /// 单元地图：按路径展示关卡，已通过、可挑战、未解锁三种状态。
 class UnitMapPage extends StatefulWidget {
@@ -242,6 +243,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
 
   /// 首关受上一单元验收门槛约束；其余关卡沿用星级解锁规则。
   bool _unlockedAt(List<Level> path, int i, Progress progress) {
+    if (englishUnlockAll) return true;
     if (i == 0 && widget.firstLevelLocked) return false;
     return progress.isUnlocked(path, i);
   }
@@ -256,7 +258,9 @@ class _UnitMapPageState extends State<UnitMapPage> {
   Widget _acceptanceEntry(Unit unit, Progress progress) {
     final mastered = progress.mastered.toSet();
     final points = unit.knowledgePoints;
-    final unlocked = acceptanceUnlocked(unitPoints: points, mastered: mastered);
+    final unlocked =
+        englishUnlockAll ||
+        acceptanceUnlocked(unitPoints: points, mastered: mastered);
     final remaining = pointsBelowTwoStars(
       unitPoints: points,
       mastered: mastered,
