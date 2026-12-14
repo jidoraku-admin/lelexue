@@ -7,7 +7,7 @@
 ```
 浏览器 ──https──> <前端域名>（Cloudflare Pages，scripts/web/build_web.sh 产物）
    │
-   └──https──> api.<前端域名>（Cloudflare Tunnel）──> 127.0.0.1:PROXY_PORT（Caddy，白名单 + CORS + 注入服务密钥）
+   └──https──> <API 域名>（Cloudflare Tunnel；用一级子域名如 lelexue-api.<主域名>，免费证书不覆盖两级子域名）──> 127.0.0.1:PROXY_PORT（Caddy，白名单 + CORS + 注入服务密钥）
                                                         ├─ /api/identity/...      → identity（Spring Boot）
                                                         └─ /api/data-platform/... → data-platform（DataPlatformServer.java）
 ai-gateway 只监听 127.0.0.1，不对外（ai-gateway.md 第 9 节）。
@@ -30,11 +30,11 @@ ai-gateway 只监听 127.0.0.1，不对外（ai-gateway.md 第 9 节）。
 4. 测试账号：`seed-test-accounts.ps1 -Runtime <Runtime> [-Org org01] [-Count 3]`，结果在 `<Runtime>\test-accounts.txt`。
 5. 前端：
    ```bash
-   WEB_DART_DEFINES="IDENTITY_BASE_URL=https://api.<域名>/api/identity LELEXUE_IDENTITY_BASE_URL=https://api.<域名> LELEXUE_DATA_PLATFORM_BASE_URL=https://api.<域名>" \
+   WEB_DART_DEFINES="IDENTITY_BASE_URL=https://<API 域名>/api/identity LELEXUE_IDENTITY_BASE_URL=https://<API 域名> LELEXUE_DATA_PLATFORM_BASE_URL=https://<API 域名>" \
      bash scripts/web/build_web.sh <Runtime>/web
    npx wrangler pages deploy <Runtime>/web --project-name <Pages 项目>
    ```
-6. Tunnel：在 Cloudflare 建远程管理隧道，公共主机名 `api.<域名>` → `http://127.0.0.1:<PROXY_PORT>`，令牌填 `TUNNEL_TOKEN`，重跑第 3 步。
+6. Tunnel：在 Cloudflare 建远程管理隧道，`cloudflared tunnel create` 后 `tunnel route dns <隧道> <API 域名>`，config.yml 的 ingress 指向 `http://127.0.0.1:<PROXY_PORT>`，路径填 `TUNNEL_CONFIG`（或远程管理隧道的令牌填 `TUNNEL_TOKEN`），重跑第 3 步。
 
 ## 已知缺口（交各泳道）
 

@@ -72,11 +72,13 @@ if ($env:CF_ACCOUNT_ID -and $env:CF_API_TOKEN) {
 Start-Component 'proxy' ([int]$env:PROXY_PORT) (Join-Path $Tools 'caddy\caddy.exe') @(
   'run', '--config', "`"$(Join-Path $here 'Caddyfile')`"", '--adapter', 'caddyfile')
 
-# 6. Cloudflare Tunnel（远程管理的隧道，用令牌启动）
-if ($env:TUNNEL_TOKEN) {
+# 6. Cloudflare Tunnel：TUNNEL_CONFIG（本地管理隧道的 config.yml，含 ingress）优先，其次 TUNNEL_TOKEN（远程管理隧道）
+if ($env:TUNNEL_CONFIG -or $env:TUNNEL_TOKEN) {
+  $cfArgs = if ($env:TUNNEL_CONFIG) { @('tunnel', '--no-autoupdate', '--config', "`"$($env:TUNNEL_CONFIG)`"", 'run') }
+            else { @('tunnel', '--no-autoupdate', 'run') }
   if (Get-Process cloudflared -ErrorAction SilentlyContinue) { Write-Host 'cloudflared 已在运行' }
-  else { Start-Component 'cloudflared' 0 (Join-Path $Tools 'cloudflared.exe') @('tunnel', '--no-autoupdate', 'run') }
-} else { Write-Host 'cloudflared 跳过：未配置 TUNNEL_TOKEN' }
+  else { Start-Component 'cloudflared' 0 (Join-Path $Tools 'cloudflared.exe') $cfArgs }
+} else { Write-Host 'cloudflared 跳过：未配置 TUNNEL_CONFIG / TUNNEL_TOKEN' }
 
 Wait-Port 'identity' ([int]$env:IDENTITY_PORT) 120
 Wait-Port 'data-platform' ([int]$env:DATA_PLATFORM_PORT) 120
