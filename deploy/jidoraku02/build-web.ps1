@@ -1,0 +1,52 @@
+﻿<#
+  Windows 上构建 Web 版（与 scripts/web/build_web.sh 同一契约：hub 在 /，学科在 /<学科>/，生成 _redirects）。
+  Git Bash 下跑 build_web.sh 会因盘符路径大小写不一致让 dart2js 崩溃，所以部署机用本脚本。
+  用法：powershell -ExecutionPolicy Bypass -File build-web.ps1 -Out D:\path\to\runtime\web -ApiOrigin https://api.example.com [-Flutter D:\tools\flutter\bin\flutter.bat]
+#>
+param(
+  [Parameter(Mandatory = $true)][string]$Out,
+  [Parameter(Mandatory = $true)][string]$ApiOrigin,
+  [string]$Flutter = 'flutter',
+  [switch]$NoUnlockAll
+)
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) '..\..')).Path
+$api = $ApiOrigin.TrimEnd('/')
+$defines = @(
+  "--dart-define=IDENTITY_BASE_URL=$api/api/identity",
+  "--dart-define=LELEXUE_IDENTITY_BASE_URL=$api",
+  "--dart-define=LELEXUE_DATA_PLATFORM_BASE_URL=$api")
+# 测试环境默认五科全部解锁，便于真人测试（S-45-z；PR #3158 的 LELEXUE_UNLOCK_ALL）。正式环境用 -NoUnlockAll。
+if (-not $NoUnlockAll) { $defines += '--dart-define=LELEXUE_UNLOCK_ALL=true' }
+$subjects = 'english', 'math', 'chinese', 'physics', 'chemistry'
+
+function Build-App([string]$app, [string]$base, [string]$sub) {
+  Write-Host "==> 构建 apps/$app，base href: $base"
+  Push-Location (Join-Path $root "apps\$app")
+  try {
+    & $Flutter build web --release --base-href $base @defines
+    if ($LASTEXITCODE -ne 0) { throw "apps/$app 构建失败" }
+  } finally { Pop-Location }
+  $dest = if ($sub) { Join-Path $Out $sub } else { $Out }
+  New-Item -ItemType Directory -Force $dest | Out-Null
+  Copy-Item -Recurse -Force (Join-Path $root "apps\$app\build\web\*") $dest
+}
+
+if (Test-Path $Out) { Remove-Item -Recurse -Force $Out }
+New-Item -ItemType Directory -Force $Out | Out-Null
+Build-App 'hub' '/' ''
+$built = @()
+foreach ($s in $subjects) {
+  if (Test-Path (Join-Path $root "apps\$s\web\index.html")) { Build-App $s "/$s/" $s; $built += $s }
+  else { Write-Host "跳过 ${s}：apps/$s/web/index.html 不存在" }
+}
+# 学科子路径的预览回退保留；hub 不加根回退，并放一个 404.html。
+# 原因：学科资源先按 assets/... 读、读不到（404）再改读 packages/lelexue_<学科>/...（如 english_assets.dart）。
+# 根回退或 Pages 的单页模式（没有顶层 404.html 时自动开启）会把缺失资源回成 index.html（200），
+# 学科拿到 HTML 当 JSON 解析而报错。hub 用 # 路由，不需要根回退。
+$lines = @($built | ForEach-Object { "/$_/* /$_/index.html 200" })
+[IO.File]::WriteAllLines((Join-Path $Out '_redirects'), $lines)
+[IO.File]::WriteAllText((Join-Path $Out '404.html'),
+  '<!DOCTYPE html><html lang="zh"><meta charset="utf-8"><title>404</title><p>页面不存在。<a href="/">回到乐乐学</a></p></html>',
+  (New-Object Text.UTF8Encoding $false))
+Write-Host "完成：$Out"
