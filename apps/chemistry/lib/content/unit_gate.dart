@@ -9,8 +9,19 @@ import 'unit1_question_loader.dart';
 /// - 单元内 1★ → 2★ → 3★ 依序开放（docs/product/chemistry-unit1-acceptance.md 第 1 条）：
 ///   L★ 题组里的知识点，如果本单元有它的 (L−1)★ 题，就要先达到 (L−1)★。
 ///   本单元没有它的低一级题时不设门槛，避免永远打不开。
+/// 测试环境全部解锁（S-45-z 真人反馈 2026-12-14：测试阶段先不上锁）。
+/// 构建时传 `--dart-define=LELEXUE_UNLOCK_ALL=true` 打开；正式版不传，仍按上面的规则开放。
+const chemistryUnlockAll = bool.fromEnvironment('LELEXUE_UNLOCK_ALL');
+
 class ChemistryUnitGate {
-  const ChemistryUnitGate(this.units, this.scoring);
+  const ChemistryUnitGate(
+    this.units,
+    this.scoring, {
+    this.unlockAll = chemistryUnlockAll,
+  });
+
+  /// 全部单元与星级题组直接开放（测试环境）。
+  final bool unlockAll;
 
   /// 单元号 → 本单元题目。
   final Map<int, UnitQuestionSet> units;
@@ -37,6 +48,7 @@ class ChemistryUnitGate {
       oneStarPoints(unit).every((k) => scoring.isMastered(k, 1));
 
   bool unitUnlocked(int unit) {
+    if (unlockAll) return true;
     for (var u = 1; u < unit; u++) {
       if (!unitCleared(u)) return false;
     }
@@ -46,7 +58,7 @@ class ChemistryUnitGate {
   /// 第 [unit] 单元里，[questions]（同一题组）开放前还没达到前一级的知识点。为空表示已开放。
   List<String> blockers(int unit, List<Question> questions) {
     final q = units[unit];
-    if (q == null || questions.isEmpty) return const [];
+    if (unlockAll || q == null || questions.isEmpty) return const [];
     final out = <String>{};
     for (final x in questions) {
       final need = x.level - 1;

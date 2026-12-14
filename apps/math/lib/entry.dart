@@ -133,7 +133,7 @@ class _MathEntryState extends State<MathEntry> {
       MaterialPageRoute(
         builder: (_) => Scaffold(
           appBar: AppBar(
-            title: Text('第 ${spec.unitNo} 单元 ${spec.title}'),
+            title: Text('${mathUnitLabel(spec.unitNo)} ${spec.title}'),
             actions: [if (spec.tool != null) _toolButton(spec)],
           ),
           body: Unit01Loader(
@@ -177,9 +177,12 @@ class _MathEntryState extends State<MathEntry> {
       onPressed: () {
         final cur = table.statusFor(spec.unitNo, _ledger.level);
         if (cur != null && !cur.unlocked) {
-          ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+            SnackBar(
               key: const Key('tool-locked-toast'),
-              content: Text('${tool.name}：${cur.lockedHint}')));
+              content: Text('${tool.name}：${cur.lockedHint}'),
+            ),
+          );
           return;
         }
         Navigator.of(context)
@@ -365,12 +368,12 @@ class _MathEntryState extends State<MathEntry> {
     if (opened.isNotEmpty) {
       final names = mathIslands
           .where((i) => opened.contains(i.number))
-          .map((i) => '第 ${i.number} 岛 ${i.name}')
+          .map((i) => '${mathUnitLabel(i.number)} ${i.name}')
           .join('、');
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
           key: const Key('island-opened-toast'),
-          content: Text('新岛屿已开放：$names'),
+          content: Text('新单元已开放：$names'),
         ),
       );
     }
@@ -407,31 +410,31 @@ class _MathEntryState extends State<MathEntry> {
           OutlinedButton(
             key: const Key('math-build-practice'),
             onPressed: _openBuildPractice,
-            child: const Text('方块搭建练习（第 1 单元）'),
+            child: const Text('方块搭建练习（第一单元）'),
           ),
           const SizedBox(height: 12),
           OutlinedButton(
             key: const Key('math-occlusion-practice'),
             onPressed: _openOcclusionPractice,
-            child: const Text('找出被挡住的方块（第 1 单元）'),
+            child: const Text('找出被挡住的方块（第一单元）'),
           ),
           const SizedBox(height: 12),
           OutlinedButton(
             key: const Key('math-length-practice'),
             onPressed: _openLengthPractice,
-            child: const Text('条块搭长度（第 3 单元）'),
+            child: const Text('条块搭长度（第三单元）'),
           ),
           const SizedBox(height: 12),
           OutlinedButton(
             key: const Key('math-fraction-practice'),
             onPressed: _openFractionPractice,
-            child: const Text('分块拼分数（第 6 单元）'),
+            child: const Text('分块拼分数（第六单元）'),
           ),
           const SizedBox(height: 12),
           OutlinedButton(
             key: const Key('math-angle-practice'),
             onPressed: _openAnglePractice,
-            child: const Text('角卡拼搭（第 5 单元）'),
+            child: const Text('角卡拼搭（第五单元）'),
           ),
           const SizedBox(height: 12),
           for (final u in mathUnitManifest.where((u) => u.unitNo > 1)) ...[
@@ -440,8 +443,8 @@ class _MathEntryState extends State<MathEntry> {
               onPressed: () => _openIsland(u),
               child: Text(
                 _unlocks.isUnlocked(u.unitNo, _ledger.level)
-                    ? '第 ${u.unitNo} 岛 ${u.title}'
-                    : '第 ${u.unitNo} 岛 ${u.title}（升到 ${_unlocks.levelFor(u.unitNo)} 级开放）',
+                    ? '${mathUnitLabel(u.unitNo)} ${u.title}'
+                    : '${mathUnitLabel(u.unitNo)} ${u.title}（升到 ${_unlocks.levelFor(u.unitNo)} 级开放）',
               ),
             ),
             const SizedBox(height: 12),

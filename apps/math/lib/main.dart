@@ -19,7 +19,7 @@ class LelexueMathApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.orange, useMaterial3: true),
       home: Scaffold(
-        appBar: AppBar(title: const Text('第 1 单元 观察物体')),
+        appBar: AppBar(title: const Text('第一单元 观察物体')),
         body: const Unit01Loader(),
       ),
     );

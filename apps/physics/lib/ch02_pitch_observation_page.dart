@@ -114,7 +114,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
     final all = _scenarios;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('第二章 声音 · 音调（观测）'),
+        title: const Text('第二章 声现象 · 音调（观测）'),
         actions: [
           TextButton(
             key: const Key('echo-story-open'),

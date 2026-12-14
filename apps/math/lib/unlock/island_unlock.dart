@@ -29,12 +29,18 @@ final List<Island> mathIslands = [
     Island(number: u.unitNo, name: u.title, unitNo: u.unitNo),
 ];
 
+/// 测试环境全部解锁（S-45-z 真人反馈 2026-12-14：测试阶段先不上锁）。
+/// 构建时传 `--dart-define=LELEXUE_UNLOCK_ALL=true` 打开；正式版不传，仍按等级开放。
+const mathUnlockAll = bool.fromEnvironment('LELEXUE_UNLOCK_ALL');
+
 class IslandUnlockTable {
   /// 占位值：岛屿编号 → 所需等级。未列出的岛视为无门槛（已开放）。
-  const IslandUnlockTable([this._override]);
+  const IslandUnlockTable([this._override, this.unlockAll = mathUnlockAll]);
 
   final Map<int, int>? _override;
 
+  /// 全部岛直接开放（测试环境）。
+  final bool unlockAll;
 
   Map<int, int> get requiredLevel =>
       _override ?? {for (final u in mathUnitManifest) u.unitNo: u.unlockLevel};
@@ -44,11 +50,11 @@ class IslandUnlockTable {
 
   /// 在 [level] 等级时该岛是否已开放。
   bool isUnlocked(int islandNumber, int level) =>
-      level >= levelFor(islandNumber);
+      unlockAll || level >= levelFor(islandNumber);
 
   /// 岛屿编号集合，用于比较解锁前后的变化。
   Set<int> unlockedAt(int level) => {
-        for (final island in mathIslands)
-          if (isUnlocked(island.number, level)) island.number,
-      };
+    for (final island in mathIslands)
+      if (isUnlocked(island.number, level)) island.number,
+  };
 }

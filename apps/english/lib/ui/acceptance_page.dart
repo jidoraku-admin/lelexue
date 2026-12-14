@@ -11,6 +11,7 @@ import '../domain/progress.dart';
 import '../domain/unit.dart';
 import '../domain/unit_acceptance.dart';
 import 'remediation_page.dart';
+import '../domain/unlock_all.dart';
 
 /// 单元验收页（features §3）：生成验收卷，逐题作答，判分后显示分数率与失分知识点。
 /// 每天最多 [acceptanceDailyLimit] 次，两次之间至少间隔 [acceptanceMinInterval]。
@@ -84,6 +85,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
 
   /// 按 features §3 检查能否开始；返回不能开始的原因，能开始时返回 null。
   String? _blockReason() {
+    if (englishUnlockAll) return null;
     if (widget.progress.remediationPending) {
       return '这次验收未通过，请先完成补救练习，再来挑战验收。';
     }
