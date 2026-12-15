@@ -56,13 +56,13 @@ void main() {
     );
     await _waitLoaded(tester);
     for (final name in ['氧气的收集', '过氧化氢制氧', '氧气的检验', '木炭、铁丝在氧气中燃烧']) {
-      await findInEntry(tester, find.text('U2 应用 $name（2★）'));
-      expect(find.text('U2 应用 $name（2★）'), findsOneWidget, reason: name);
-      await findInEntry(tester, find.text('U2 迁移 $name（3★）'));
-      expect(find.text('U2 迁移 $name（3★）'), findsOneWidget, reason: name);
+      await findInEntry(tester, find.text('应用 $name 2★'));
+      expect(find.text('应用 $name 2★'), findsOneWidget, reason: name);
+      await findInEntry(tester, find.text('迁移 $name 3★'));
+      expect(find.text('迁移 $name 3★'), findsOneWidget, reason: name);
     }
-    await findInEntry(tester, find.text('U2 迁移 氧气的收集（3★）'));
-    await tester.tap(find.text('U2 迁移 氧气的收集（3★）'));
+    await findInEntry(tester, find.text('迁移 氧气的收集 3★'));
+    await tester.tap(find.text('迁移 氧气的收集 3★'));
     await tester.pumpAndSettle();
     expect(find.text('U2 迁移 氧气的收集'), findsOneWidget);
     expect(find.byKey(const Key('guide-opening')), findsOneWidget);
