@@ -8,6 +8,14 @@ import 'package:shared/game_kit/game_kit.dart';
 
 import 'reading_session.dart';
 
+/// 某课的找字组。
+class FallingGroup {
+  const FallingGroup(this.question, this.targets, this.distractors);
+  final String question;
+  final List<({String id, String char, String radical})> targets;
+  final List<({String id, String char, String radical})> distractors;
+}
+
 /// 单元数据（当前为第 1 单元首切片）。解析自 chinese-unit{n}.json。
 class ChineseUnitData {
   const ChineseUnitData({
@@ -22,6 +30,7 @@ class ChineseUnitData {
     this.transferFills = const [],
     this.unit = 1,
     this.lessons = const {},
+    this.fallingGroups = const {},
   });
 
   /// 题目 id → 课次（取自各题的 `lesson` 字段，CH-63-c 按课筛选用）。无 `lesson` 的题不在表中。
@@ -36,6 +45,22 @@ class ChineseUnitData {
   /// 偏旁选字另见 [buildRadicalPickConfig] 的 `lesson` 参数；阅读为单元级，不按课筛。
   /// 找字：目标取该课第一个偏旁的字；干扰项为本单元其他偏旁的字（原干扰项加上其他偏旁的目标字）。
   ChineseUnitData forLesson(int lesson) {
+    final group = fallingGroups[lesson];
+    if (group != null) {
+      return ChineseUnitData(
+        unit: unit,
+        lessons: lessons,
+        matchPairs: matchPairs.where((p) => _in(p.id, lesson)).toList(),
+        cardStart: cardStart,
+        cardHand: cardHand,
+        fallingTargets: group.targets,
+        fallingDistractors: group.distractors,
+        fallingQuestion: group.question,
+        reading: reading,
+        sentenceFills: sentenceFills.where((q) => _in(q.id, lesson)).toList(),
+        transferFills: transferFills.where((q) => _in(q.id, lesson)).toList(),
+      );
+    }
     final mine = fallingTargets.where((t) => _in(t.id, lesson)).toList();
     final radical = mine.isEmpty ? null : mine.first.radical;
     final targets = radical == null
@@ -75,6 +100,10 @@ class ChineseUnitData {
   final List<({String id, String char, String radical})> fallingTargets;
   final List<({String id, String char, String radical})> fallingDistractors;
   final String fallingQuestion;
+
+  /// 按课找字组（stepC_falling.lessonGroups）：单元偏旁在该课无生字时，
+  /// 用该课生字自己的偏旁组成一组。键为课次。
+  final Map<int, FallingGroup> fallingGroups;
   final ReadingData reading;
 
   /// 句中选词填空（§6B 第 2 步）。数据缺失时为空列表。
@@ -130,6 +159,17 @@ class ChineseUnitData {
     collect(card['hand']);
     collect(falling['targets']);
     collect(falling['distractors']);
+    final groups = <int, FallingGroup>{};
+    for (final g in (falling['lessonGroups'] as List?) ?? const []) {
+      final gm = g as Map<String, dynamic>;
+      final no = gm['lesson'];
+      if (no is! int) throw const FormatException('lessonGroups.lesson 必须是整数');
+      final ts = list(gm['targets'], 'targets').map(rad).toList();
+      final ds = list(gm['distractors'], 'distractors').map(rad).toList();
+      groups[no] = FallingGroup(str(gm, 'question'), ts, ds);
+      collect(gm['targets']);
+      collect(gm['distractors']);
+    }
     collect((json['stepSentenceFill'] as Map?)?['questions']);
     collect((json['stepTransfer'] as Map?)?['questions']);
 
@@ -153,6 +193,7 @@ class ChineseUnitData {
         'distractors',
       ).map(rad).toList(),
       fallingQuestion: str(falling, 'question'),
+      fallingGroups: groups,
       reading: ReadingData.fromJson(reading),
       sentenceFills: _parseSentenceFills(json['stepSentenceFill']),
       transferFills: _parseSentenceFills(json['stepTransfer']),

@@ -69,6 +69,26 @@ void main() {
     expect(find.text(a.shots.last.caption), findsOneWidget);
   });
 
+  testWidgets('画面演示：不显示镜头编号与制作说明', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(900, 1600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    for (final a in conceptAnimations) {
+      await tester.pumpWidget(_app(ConceptAnimationPage(animation: a)));
+      for (var i = 0; i < a.shots.length; i++) {
+        await tester.tap(find.byKey(ValueKey('anim-jump-${a.shots[i].name}')));
+        await tester.pump(const Duration(milliseconds: 600));
+        expect(find.textContaining('叠加'), findsNothing, reason: a.step);
+        expect(find.textContaining('从左侧走入'), findsNothing);
+        expect(find.textContaining(RegExp(r'S\d|END')), findsNothing);
+        expect(
+          find.byKey(ValueKey('anim-art-${a.shots[i].name}')),
+          findsOneWidget,
+        );
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('降低动效：无淡入', (tester) async {
     final a = conceptAnimationFor('match')!;
     await tester.pumpWidget(
