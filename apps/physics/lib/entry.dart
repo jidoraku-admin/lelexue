@@ -540,9 +540,27 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         textStyle: const TextStyle(fontSize: 16),
       ),
-      child: Align(alignment: Alignment.centerLeft, child: Text(i.label)),
+      child: Row(
+        children: [
+          Expanded(child: Text(i.label)),
+          if (_statusOf(i) case final s?)
+            Padding(
+              padding: const EdgeInsets.only(left: 12),
+              child: Text(s, style: const TextStyle(fontSize: 14)),
+            ),
+        ],
+      ),
     ),
   );
+
+  // 入口右侧的进度提示（PH-IN-12）：已通过 / 未开放；其余不显示。
+  String? _statusOf(_Item i) {
+    if (i.label.endsWith('（已通关）') || i.label.endsWith('（已通过）')) {
+      return '✓ 已通过';
+    }
+    if (i.onTap == null) return '未开放';
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
