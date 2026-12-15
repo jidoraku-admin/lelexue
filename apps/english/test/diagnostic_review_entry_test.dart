@@ -64,7 +64,11 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await tester.pumpAndSettle(const Duration(seconds: 1));
-    await tester.tap(find.byKey(const ValueKey<String>('review-hub-entry')));
+    await tester.tap(find.byKey(const ValueKey<String>('unit-menu')));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byKey(const ValueKey<String>('unit-menu-review-hub')),
+    );
     await tester.pumpAndSettle(const Duration(seconds: 1));
     expect(find.byType(ReviewHubPage), findsOneWidget);
     expect(find.byKey(const Key('review-card')), findsOneWidget);
