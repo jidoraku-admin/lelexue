@@ -3501,6 +3501,48 @@
       ],
       "answerIndex": 0,
       "explanation": "节能减排。"
+    },
+    {
+      "id": "lq-u02-l2-s2-01",
+      "lesson": "u02.l2",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 2,
+      "prompt": "做铁丝在氧气中燃烧的实验时，集气瓶底要预先放少量水或细沙，目的是？",
+      "options": [
+        "防止高温熔融物溅落使瓶底炸裂",
+        "使氧气变纯",
+        "加快铁丝燃烧"
+      ],
+      "answerIndex": 0,
+      "explanation": "铁丝燃烧生成的高温熔融物会溅落，瓶底需要保护。"
+    },
+    {
+      "id": "lq-u02-l2-s2-02",
+      "lesson": "u02.l2",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 2,
+      "prompt": "红磷在氧气中燃烧的主要现象是？",
+      "options": [
+        "产生大量白烟",
+        "发出蓝紫色火焰",
+        "火星四射"
+      ],
+      "answerIndex": 0,
+      "explanation": "红磷燃烧生成五氧化二磷固体小颗粒，表现为白烟。"
+    },
+    {
+      "id": "lq-u02-l2-s2-03",
+      "lesson": "u02.l2",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 2,
+      "prompt": "下列反应属于化合反应的是？",
+      "options": [
+        "碳 + 氧气 → 二氧化碳",
+        "过氧化氢 → 水 + 氧气",
+        "碳酸 → 水 + 二氧化碳"
+      ],
+      "answerIndex": 0,
+      "explanation": "碳与氧气两种物质生成一种物质，符合“多变一”。"
     }
   ]
 }
