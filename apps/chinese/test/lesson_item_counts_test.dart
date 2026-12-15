@@ -36,15 +36,17 @@ void main() {
   }
 
   final data = {
-    for (var u = 1; u <= 8; u++)
-      u: _json('assets/data/chinese-unit$u.json'),
+    for (var u = 1; u <= 8; u++) u: _json('assets/data/chinese-unit$u.json'),
   };
   final chains = {
     for (var u = 1; u <= 8; u++)
       u: _json('assets/data/chinese-unit$u-wordchain-items.json'),
   };
 
-  Map<int, int> count(Iterable<Map<String, dynamic>> xs, [int Function(Map)? f]) {
+  Map<int, int> count(
+    Iterable<Map<String, dynamic>> xs, [
+    int Function(Map)? f,
+  ]) {
     final m = <int, int>{};
     for (final x in xs) {
       final l = f != null ? f(x) : x['lesson'] as int;
@@ -69,19 +71,45 @@ void main() {
         for (final g in _list(fl['lessonGroups'] ?? const []))
           ..._list(g['targets']),
       ]);
-      final sentence = count(_list((d['stepSentenceFill'] as Map)['questions']));
+      final sentence = count(
+        _list((d['stepSentenceFill'] as Map)['questions']),
+      );
       final transfer = count(_list((d['stepTransfer'] as Map)['questions']));
       final wordchain = count(
         _list(chains[u]!['items']),
         (m) => (m['params'] as Map)['lesson'] as int,
       );
       for (final l in unitLessons[u]!) {
-        expect(match[l] ?? 0, greaterThanOrEqualTo(_minMatch), reason: '第 $l 课字音配对');
-        expect(radical[l] ?? 0, greaterThanOrEqualTo(_minRadical), reason: '第 $l 课偏旁选字');
-        expect(wordchain[l] ?? 0, greaterThanOrEqualTo(_minWordChain), reason: '第 $l 课词语接龙');
-        expect(sentence[l] ?? 0, greaterThanOrEqualTo(_minSentence), reason: '第 $l 课句中选词');
-        expect(falling[l] ?? 0, greaterThanOrEqualTo(_minFalling), reason: '第 $l 课找字');
-        expect(transfer[l] ?? 0, greaterThanOrEqualTo(_minTransfer), reason: '第 $l 课选词迁移');
+        expect(
+          match[l] ?? 0,
+          greaterThanOrEqualTo(_minMatch),
+          reason: '第 $l 课字音配对',
+        );
+        expect(
+          radical[l] ?? 0,
+          greaterThanOrEqualTo(_minRadical),
+          reason: '第 $l 课偏旁选字',
+        );
+        expect(
+          wordchain[l] ?? 0,
+          greaterThanOrEqualTo(_minWordChain),
+          reason: '第 $l 课词语接龙',
+        );
+        expect(
+          sentence[l] ?? 0,
+          greaterThanOrEqualTo(_minSentence),
+          reason: '第 $l 课句中选词',
+        );
+        expect(
+          falling[l] ?? 0,
+          greaterThanOrEqualTo(_minFalling),
+          reason: '第 $l 课找字',
+        );
+        expect(
+          transfer[l] ?? 0,
+          greaterThanOrEqualTo(_minTransfer),
+          reason: '第 $l 课选词迁移',
+        );
       }
     }
   });
@@ -104,8 +132,11 @@ void main() {
       final fallingIds = <String>[];
       for (final g in groups) {
         for (final m in g) {
-          expect(lessonChars[m['lesson']], contains(m['char']),
-              reason: '第 $u 单元 ${m['id']} ${m['char']} 不属第 ${m['lesson']} 课');
+          expect(
+            lessonChars[m['lesson']],
+            contains(m['char']),
+            reason: '第 $u 单元 ${m['id']} ${m['char']} 不属第 ${m['lesson']} 课',
+          );
         }
         final ids = g.map((m) => m['id'] as String).toList();
         expect(ids.toSet().length, ids.length, reason: '第 $u 单元 id 重复');
@@ -120,8 +151,11 @@ void main() {
         ..._list(fl['targets']).map((m) => m['id'] as String),
         ..._list(fl['distractors']).map((m) => m['id'] as String),
       ]);
-      expect(fallingIds.toSet().length, fallingIds.length,
-          reason: '第 $u 单元找字 id（含按课找字组）重复');
+      expect(
+        fallingIds.toSet().length,
+        fallingIds.length,
+        reason: '第 $u 单元找字 id（含按课找字组）重复',
+      );
     }
   });
 
@@ -131,7 +165,9 @@ void main() {
       final fl = data[u]!['stepC_falling'] as Map<String, dynamic>;
       for (final g in _list(fl['lessonGroups'] ?? const [])) {
         n++;
-        final want = RegExp('「(.+)」').firstMatch(g['question'] as String)!.group(1);
+        final want = RegExp('「(.+)」')
+            .firstMatch(g['question'] as String)!
+            .group(1);
         expect(_list(g['targets']), isNotEmpty);
         expect(_list(g['distractors']), isNotEmpty);
         for (final t in _list(g['targets'])) {
@@ -165,8 +201,11 @@ void main() {
           expect(opts.toSet().length, opts.length, reason: '${q['id']}');
           final ans = opts[q['answerIndex'] as int];
           expect((q['sentence'] as String).contains(ans), isFalse);
-          expect(ans.split('').any(lessonChars[q['lesson']]!.contains), isTrue,
-              reason: 'u$u ${q['id']} 「$ans」不含第 ${q['lesson']} 课生字');
+          expect(
+            ans.split('').any(lessonChars[q['lesson']]!.contains),
+            isTrue,
+            reason: 'u$u ${q['id']} 「$ans」不含第 ${q['lesson']} 课生字',
+          );
         }
       }
       expect(seen, ids.length, reason: '第 $u 单元补题数量');
@@ -178,7 +217,11 @@ void main() {
       for (final q in _list(chains[u]!['items'])) {
         final p = q['params'] as Map<String, dynamic>;
         final key = (p['chain'] as Map)['startKey'];
-        expect(lessonChars[p['lesson']], contains(key), reason: q['id'] as String);
+        expect(
+          lessonChars[p['lesson']],
+          contains(key),
+          reason: q['id'] as String,
+        );
       }
     }
   });
