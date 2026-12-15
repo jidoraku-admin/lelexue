@@ -1,0 +1,631 @@
+{
+  "unit": "u04",
+  "itemType": "complete_dialogue",
+  "validation": "not_checked: Unit 4 原文核对完成前保持 not_checked",
+  "questions": [
+    {
+      "id": "english.g3.v1.u04.cd001",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Who is she?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "I have a ruler."
+        },
+        {
+          "text": "She is my friend."
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "介绍朋友时用 She is my friend."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u04.cd002",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k001"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Mum, this is my friend, Amy.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Goodbye, Mum!"
+        },
+        {
+          "text": "It's a ball."
+        },
+        {
+          "text": "Hello, Amy!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "被介绍时先打招呼 Hello, Amy!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u04.cd003",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Who is he?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "She is tall."
+        },
+        {
+          "text": "He is my friend, Tom."
+        },
+        {
+          "text": "I can't find it."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "问男孩是谁，用 He is ___. 回答。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u04.cd004",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k002"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Is she your friend?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Yes, he is my friend."
+        },
+        {
+          "text": "Yes, it's a doll."
+        },
+        {
+          "text": "Yes, she is my friend."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "问的是 she，回答也要用 she。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u04.cd005",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Is your friend tall?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Yes, I have a pen."
+        },
+        {
+          "text": "Yes, she is tall."
+        },
+        {
+          "text": "Sorry, I don't."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "描述高矮用 She is tall."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u04.cd006",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k003"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Look at Tom. ____\nB: Yes. And Amy is short."
+      },
+      "options": [
+        {
+          "text": "He has a big nose."
+        },
+        {
+          "text": "He is a doll."
+        },
+        {
+          "text": "He is tall."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "后一句说 Amy 矮，前一句对比 Tom 高。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u04.cd007",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: What does she look like?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "She is a ball."
+        },
+        {
+          "text": "Thank you."
+        },
+        {
+          "text": "She has long hair."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "描述长相用 She has ___."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u04.cd008",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k004"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: What does he look like?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "She has long hair."
+        },
+        {
+          "text": "He has big eyes and a big nose."
+        },
+        {
+          "text": "I have a pencil box."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "问的是 he，要选用 He has ... 的句子。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u04.cd009",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Who is your best friend?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "It's a kite."
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "Amy is my best friend."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "问最好的朋友是谁，直接回答名字。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u04.cd010",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k005"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Who is your best friend? What does she look like?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Amy. I like apples."
+        },
+        {
+          "text": "Amy. She is tall and has long hair."
+        },
+        {
+          "text": "It's a gift for you."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "要同时回答名字和长相。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u04.cd011",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: What does your best friend look like?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "He is my ruler."
+        },
+        {
+          "text": "I have a friend."
+        },
+        {
+          "text": "He has short hair and big eyes."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "问长相，用 He has ... 描述。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u04.cd012",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k005"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Is your best friend tall or short?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "She has a pen."
+        },
+        {
+          "text": "She is tall."
+        },
+        {
+          "text": "Thank you!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "问高矮，用 She is tall/short. 回答。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u04.cd013",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: This is my friend.\nB: ____ What's his name?"
+      },
+      "options": [
+        {
+          "text": "Sorry!"
+        },
+        {
+          "text": "It's a bike."
+        },
+        {
+          "text": "Hello!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "被介绍后先问好，再问名字。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u04.cd014",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k002"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Who is that girl?\nB: ____ She is my friend, Lily."
+      },
+      "options": [
+        {
+          "text": "Oh, it's a pen!"
+        },
+        {
+          "text": "Oh, she is tall!"
+        },
+        {
+          "text": "Goodbye, Lily!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "围绕朋友长相继续对话。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u04.cd015",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Am I tall?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Yes, you are tall."
+        },
+        {
+          "text": "Yes, you have a pen."
+        },
+        {
+          "text": "You're welcome."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "回答你是否高，用 you are tall."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u04.cd016",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u04.k004"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Look at the mouse. ____\nB: Yes, and it has a long tail."
+      },
+      "options": [
+        {
+          "text": "It has a ruler."
+        },
+        {
+          "text": "It's my birthday."
+        },
+        {
+          "text": "It has big ears."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "后一句补充长相，前一句也在描述外貌。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    }
+  ]
+}

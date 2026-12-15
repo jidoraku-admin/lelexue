@@ -41,7 +41,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u04.lc002",
@@ -80,7 +81,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u04.lc003",
@@ -119,7 +121,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u04.lc004",
@@ -158,7 +161,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u04.lc005",
@@ -197,7 +201,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u04.lc006",
@@ -236,7 +241,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u04.lc007",
@@ -275,7 +281,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u04.lc008",
@@ -314,7 +321,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u04.lc009",
@@ -353,7 +361,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u04.lc010",
@@ -392,7 +401,328 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.v1.u04.lc011",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "This is my best friend.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "介绍自己的朋友"
+    },
+    {
+     "text": "问这是什么"
+    },
+    {
+     "text": "道谢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "This is my best friend. 是“这是我最好的朋友。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.v1.u04.lc012",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "He is Tom.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "说他是谁"
+    },
+    {
+     "text": "说她是谁"
+    },
+    {
+     "text": "问名字"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "He is Tom. 是“他是汤姆。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.v1.u04.lc013",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "He is tall.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "说他很矮"
+    },
+    {
+     "text": "说他很高"
+    },
+    {
+     "text": "说他很胖"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "tall 是高。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.v1.u04.lc014",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "She has big eyes.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "说她头发长"
+    },
+    {
+     "text": "说她鼻子小"
+    },
+    {
+     "text": "说她眼睛大"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "big eyes 是大眼睛。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.v1.u04.lc015",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "What does your best friend look like?",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "问最好的朋友是谁"
+    },
+    {
+     "text": "问最好的朋友长什么样"
+    },
+    {
+     "text": "问最好的朋友几岁"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "look like 是“看起来像”，用来问长相。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.v1.u04.lc016",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "My best friend is Amy.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "问艾米是谁"
+    },
+    {
+     "text": "向艾米道谢"
+    },
+    {
+     "text": "说最好的朋友是艾米"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "My best friend is Amy. 是“我最好的朋友是艾米。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.v1.u04.lc017",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "She is short and has big eyes.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "介绍自己的名字"
+    },
+    {
+     "text": "问朋友在哪里"
+    },
+    {
+     "text": "描述朋友的长相"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "short 是矮，big eyes 是大眼睛，句子在描述长相。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.v1.u04.lc018",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u04.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "audio": "Is she tall or short?",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "问她叫什么"
+    },
+    {
+     "text": "问她是高还是矮"
+    },
+    {
+     "text": "问她喜欢什么"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "tall or short 是“高还是矮”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }

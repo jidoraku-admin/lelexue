@@ -41,7 +41,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u05.lc002",
@@ -80,7 +81,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u05.lc003",
@@ -119,7 +121,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u05.lc004",
@@ -158,7 +161,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u05.lc005",
@@ -197,7 +201,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u05.lc006",
@@ -236,7 +241,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u05.lc007",
@@ -275,7 +281,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u05.lc008",
@@ -314,7 +321,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u05.lc009",
@@ -353,7 +361,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u05.lc010",
@@ -392,7 +401,328 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.v1.u05.lc011",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Let's buy some tea.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "问喜不喜欢茶"
+    },
+    {
+     "text": "道谢"
+    },
+    {
+     "text": "提议买茶"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Let's buy some tea. 是“我们买些茶吧。”"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.v1.u05.lc012",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "OK. Let's buy some water too.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "不同意"
+    },
+    {
+     "text": "同意并补充买水"
+    },
+    {
+     "text": "问价钱"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "too 是“也”，同意之后补充要买的东西。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.v1.u05.lc013",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Do you like pears?",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "问梨在哪里"
+    },
+    {
+     "text": "说自己有梨"
+    },
+    {
+     "text": "问喜不喜欢梨"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Do you like ...? 用来问对方喜不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.v1.u05.lc014",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Yes, I do. I like pears.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "说不喜欢梨"
+    },
+    {
+     "text": "说喜欢梨"
+    },
+    {
+     "text": "问梨多少钱"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Yes, I do. 表示喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.v1.u05.lc015",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "No, I don't. I don't like milk.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "说喜欢牛奶"
+    },
+    {
+     "text": "要买牛奶"
+    },
+    {
+     "text": "说不喜欢牛奶"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "don't like 是不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.v1.u05.lc016",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Do you like tea? No, I don't.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "回答喜欢茶"
+    },
+    {
+     "text": "回答不喜欢茶"
+    },
+    {
+     "text": "要喝茶"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "问喜不喜欢茶，回答 No, I don't. 是不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.v1.u05.lc017",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "No, I don't. I like juice.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "说喜欢但不要果汁"
+    },
+    {
+     "text": "问有没有果汁"
+    },
+    {
+     "text": "说不喜欢，但喜欢果汁"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "先说不喜欢，再说自己喜欢果汁。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.v1.u05.lc018",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u05.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "audio": "I don't like bananas, but I like grapes.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "喜欢香蕉，不喜欢葡萄"
+    },
+    {
+     "text": "不喜欢香蕉，喜欢葡萄"
+    },
+    {
+     "text": "两样都不喜欢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "but 表示转折。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }

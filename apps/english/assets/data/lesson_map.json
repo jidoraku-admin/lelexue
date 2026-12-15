@@ -1,0 +1,100 @@
+{
+ "status": "draft：按 EN-T-230 §2 草案，页码与句型挂接待对照课本核实（缺口清单第 7 项）",
+ "revisions": {
+  "Revision 1": [
+   "u01",
+   "u02",
+   "u03"
+  ],
+  "Revision 2": [
+   "u04",
+   "u05",
+   "u06"
+  ]
+ },
+ "units": {
+  "u01": {
+   "lesson1": [
+    "english.g3.v1.u01.k001",
+    "english.g3.v1.u01.k002"
+   ],
+   "lesson2": [
+    "english.g3.v1.u01.k003",
+    "english.g3.v1.u01.k004"
+   ],
+   "lesson3": [
+    "english.g3.v1.u01.k005",
+    "english.g3.v1.u01.k006"
+   ]
+  },
+  "u02": {
+   "lesson1": [
+    "english.g3.v1.u02.k001",
+    "english.g3.v1.u02.k002"
+   ],
+   "lesson2": [
+    "english.g3.v1.u02.k003",
+    "english.g3.v1.u02.k004",
+    "english.g3.v1.u02.k005"
+   ],
+   "lesson3": [
+    "english.g3.v1.u02.k006",
+    "english.g3.v1.u02.k007"
+   ]
+  },
+  "u03": {
+   "lesson1": [
+    "english.g3.v1.u03.k001",
+    "english.g3.v1.u03.k002"
+   ],
+   "lesson2": [
+    "english.g3.v1.u03.k003",
+    "english.g3.v1.u03.k004"
+   ],
+   "lesson3": [
+    "english.g3.v1.u03.k005",
+    "english.g3.v1.u03.k006",
+    "english.g3.v1.u03.k007"
+   ]
+  },
+  "u04": {
+   "lesson1": [
+    "english.g3.v1.u04.k001",
+    "english.g3.v1.u04.k002"
+   ],
+   "lesson2": [
+    "english.g3.v1.u04.k003",
+    "english.g3.v1.u04.k004"
+   ],
+   "lesson3": [
+    "english.g3.v1.u04.k005"
+   ]
+  },
+  "u05": {
+   "lesson1": [
+    "english.g3.v1.u05.k001",
+    "english.g3.v1.u05.k002"
+   ],
+   "lesson2": [
+    "english.g3.v1.u05.k003",
+    "english.g3.v1.u05.k004"
+   ],
+   "lesson3": [
+    "english.g3.v1.u05.k005"
+   ]
+  },
+  "u06": {
+   "lesson1": [
+    "english.g3.v1.u06.k001",
+    "english.g3.v1.u06.k002"
+   ],
+   "lesson2": [
+    "english.g3.v1.u06.k003",
+    "english.g3.v1.u06.k004"
+   ],
+   "lesson3": [
+    "english.g3.v1.u06.k005"
+   ]
+  }
+ }
+}

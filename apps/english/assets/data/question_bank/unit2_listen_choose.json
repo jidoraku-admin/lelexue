@@ -41,7 +41,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.lc002",
@@ -80,7 +81,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.lc003",
@@ -119,7 +121,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.lc004",
@@ -158,7 +161,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.lc005",
@@ -197,7 +201,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.lc006",
@@ -236,7 +241,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.lc007",
@@ -275,7 +281,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.lc008",
@@ -314,7 +321,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.lc009",
@@ -353,7 +361,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.lc010",
@@ -392,7 +401,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.lc011",
@@ -431,7 +441,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.lc012",
@@ -470,7 +481,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.lc013",
@@ -509,7 +521,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.lc014",
@@ -548,7 +561,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.lc015",
@@ -587,7 +601,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.lc016",
@@ -626,7 +641,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.lc017",
@@ -665,7 +681,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.lc018",
@@ -704,7 +721,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.lc019",
@@ -743,7 +761,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.lc020",
@@ -782,7 +801,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.lc021",
@@ -821,7 +841,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }
