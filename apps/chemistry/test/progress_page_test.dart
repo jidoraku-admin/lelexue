@@ -43,7 +43,7 @@ void main() {
     }
   });
 
-  testWidgets('进度页显示已掌握状态，3★ 迁移同样显示已掌握或未掌握', (tester) async {
+  testWidgets('进度页显示已掌握状态，3★ 与 1★、2★ 同样按掌握显示', (tester) async {
     final s = ChemistryScoring(userId: user);
     _masterLevel1(s, _k001);
     await tester.pumpWidget(MaterialApp(home: ProgressPage(scoring: s)));
