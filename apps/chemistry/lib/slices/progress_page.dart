@@ -7,7 +7,7 @@ import '../scoring/chemistry_scoring.dart';
 /// 进度页（设计稿第 4.6 节：家长可看到学生掌握了哪些知识点）。
 ///
 /// 只读：状态依据掌握事件（答题达到掌握门槛），不依据学习时长。
-/// 进度只保留在本次打开期间；持久化依赖数据平台发布（#92）。
+/// 进度由入口按学科存储持久化（C1-10-b），这里只读展示。
 class ProgressPage extends StatelessWidget {
   const ProgressPage({
     super.key,
@@ -48,7 +48,7 @@ class ProgressPage extends StatelessWidget {
             const SizedBox(height: 8),
           ],
           const Text(
-            '进度依据掌握事件（答题达到掌握标准），不依据学习时长。进度暂只在本次打开期间保留。',
+            '进度依据掌握事件（答题达到掌握标准），不依据学习时长。进度按学生账号保存在本机，下次打开仍在。',
             style: TextStyle(fontSize: 14),
           ),
           const SizedBox(height: 8),
@@ -96,7 +96,7 @@ class _KnowledgePointRow extends StatelessWidget {
   }
 
   String _statusOf(int level) {
-    if (level == 3 && scoring.reviewInterval == null) return '尚未启用';
+    if (level == 3 && scoring.reviewInterval == null) return '隔一段时间复习后计入';
     final fromEvent = events.any(
       (e) =>
           e.subject == SubjectCode.chemistry &&

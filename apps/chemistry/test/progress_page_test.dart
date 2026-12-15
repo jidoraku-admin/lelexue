@@ -52,7 +52,8 @@ void main() {
     expect(find.text('第二单元 空气和氧气'), findsOneWidget);
     expect(find.text('1★ 识别：已掌握'), findsOneWidget);
     expect(find.text('1★ 识别：未掌握'), findsNWidgets(5));
-    expect(find.text('3★ 迁移：尚未启用'), findsNWidgets(6));
+    expect(find.text('3★ 迁移：隔一段时间复习后计入'), findsNWidgets(6));
+    expect(find.textContaining('暂只在本次打开期间'), findsNothing);
     expect(find.textContaining('不依据学习时长'), findsOneWidget);
     expect(find.text('这是虚拟实验，不替代课堂与实验室操作。'), findsOneWidget);
   });

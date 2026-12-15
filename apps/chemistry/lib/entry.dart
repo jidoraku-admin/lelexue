@@ -281,7 +281,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       child: Row(
         children: [
           Icon(
-            unlocked ? Icons.lock_open : Icons.lock,
+            unlocked ? Icons.menu_book : Icons.lock,
             key: Key('chem-unit-$n-${unlocked ? 'open' : 'locked'}'),
           ),
           const SizedBox(width: 8),
@@ -314,7 +314,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       final spec = _unitAnimationSpecs[n - 2];
       children.add(
         _button(
-          '动画 ${spec.title}',
+          '单元动画：${spec.title}',
           () => Builder(
             builder: (ctx) => Scaffold(
               appBar: AppBar(title: Text(spec.title)),
@@ -363,6 +363,12 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     );
     children.add(const Divider());
     return children;
+  }
+
+  /// 去掉标题开头的内部编号（如 S4-1），只留给学生看的名称。
+  static String _stripCode(String title) {
+    final i = title.indexOf(' ');
+    return i < 0 ? title : title.substring(i + 1);
   }
 
   /// 玩法条目的课归属键：预测题用 id，搭建/排序题用标题首词（编号）。
@@ -446,7 +452,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             },
             child: const Align(
               alignment: Alignment.centerLeft,
-              child: Text('U1 下落选择 物理变化与化学变化'),
+              child: Text('物理变化与化学变化 下落选择 1★'),
             ),
           ),
         ),
@@ -455,22 +461,22 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     if (n == 1 && lesson.id == 'u01.l2') {
       buttons.addAll([
         _button(
-          'U1 仪器配对 仪器与用途',
+          '仪器与用途 配对 1★',
           () => IntroGate(
             title: 'U1 仪器用途 讲解',
             intro: const InstrumentUseAnimation(),
             next: U1MatchLoader(scoring: _scoring),
           ),
         ),
-        _button('U1 实验安全讲解', () => const U1SafetyPage()),
+        _button('实验安全讲解', () => const U1SafetyPage()),
       ]);
     }
     if (n == 2 && lesson.id == 'u02.l3') {
       buttons.addAll([
-        _button('E1 氧气的收集', () => E1Page(scoring: _scoring)),
-        _button('E2 过氧化氢制氧', () => E2Page(scoring: _scoring)),
-        _button('E3 氧气的检验', () => E3Page(scoring: _scoring)),
-        _button('E4 木炭、铁丝在氧气中燃烧', () => E4Page(scoring: _scoring)),
+        _button('氧气的收集 实验', () => E1Page(scoring: _scoring)),
+        _button('过氧化氢制氧 实验', () => E2Page(scoring: _scoring)),
+        _button('氧气的检验 实验', () => E3Page(scoring: _scoring)),
+        _button('木炭、铁丝在氧气中燃烧 实验', () => E4Page(scoring: _scoring)),
       ]);
     }
 
@@ -496,7 +502,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         );
       }
       if (level == 2 && n == 1 && has('u01.k001')) {
-        const label = 'U1 下落选择 应用 物理变化与化学变化（2★）';
+        const label = '物理变化与化学变化 下落选择 应用 2★';
         if (chemistryUnlockAll || _scoring.isMastered(_u1DropPoint, 1)) {
           buttons.add(
             Padding(
@@ -562,15 +568,20 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         ? lessonOfPlay(n, key) == null
         : lessonOfPlay(n, key)?.id == lesson.id;
     if (play != null) {
-      for (final e in play.predictions.where((e) => inLesson(e.id))) {
+      final preds = play.predictions.where((e) => inLesson(e.id)).toList();
+      for (var i = 0; i < preds.length; i++) {
+        final e = preds[i];
         buttons.add(
-          _button('现象预测 ${e.id}', () => PredictionPage(experiment: e)),
+          _button(
+            preds.length > 1 ? '现象预测 实验 ${i + 1}' : '现象预测 实验',
+            () => PredictionPage(experiment: e),
+          ),
         );
       }
       for (final q in play.builds.where((q) => inLesson(_playKey(q.title)))) {
         buttons.add(
           _button(
-            '拖拽搭建 ${q.title}',
+            '搭建：${_stripCode(q.title)} 实验',
             () => BuildPage(scoring: _scoring, question: q),
           ),
         );
@@ -578,7 +589,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (final q in play.sorts.where((q) => inLesson(_playKey(q.title)))) {
         buttons.add(
           _button(
-            '步骤排序 ${q.title}',
+            '排序：${_stripCode(q.title)} 实验',
             () => SortPage(scoring: _scoring, question: q),
           ),
         );
@@ -698,22 +709,22 @@ class _Unit2Entry {
 
 const List<_Unit2Entry> _unit2Level2Entries = [
   _Unit2Entry(
-    title: 'U2 应用 氧气的收集（2★）',
+    title: '氧气的收集 应用 2★',
     knowledgePointId: 'chemistry.g9.v1.u02.k001',
     safetyNotice: '收集结束后，先移出导管再熄灭热源，防止水倒吸。',
   ),
   _Unit2Entry(
-    title: 'U2 应用 过氧化氢制氧（2★）',
+    title: '过氧化氢制氧 应用 2★',
     knowledgePointId: 'chemistry.g9.v1.u02.k002',
     safetyNotice: '注意滴加速度，防止冲出。',
   ),
   _Unit2Entry(
-    title: 'U2 应用 氧气的检验（2★）',
+    title: '氧气的检验 应用 2★',
     knowledgePointId: 'chemistry.g9.v1.u02.k003',
     safetyNotice: '木条用后熄灭，不用明火。',
   ),
   _Unit2Entry(
-    title: 'U2 应用 木炭、铁丝在氧气中燃烧（2★）',
+    title: '木炭、铁丝在氧气中燃烧 应用 2★',
     knowledgePointId: 'chemistry.g9.v1.u02.k004',
     safetyNotice: '铁丝燃烧时瓶底放少量水或细沙，不直视强光。',
   ),

@@ -33,10 +33,10 @@ void main() {
     }
     await findInEntry(tester, find.textContaining('现象预测 '));
     expect(find.textContaining('现象预测 '), findsWidgets);
-    await findInEntry(tester, find.textContaining('拖拽搭建 '));
-    expect(find.textContaining('拖拽搭建 '), findsWidgets);
-    await findInEntry(tester, find.textContaining('步骤排序 '));
-    expect(find.textContaining('步骤排序 '), findsWidgets);
+    await findInEntry(tester, find.textContaining('搭建：'));
+    expect(find.textContaining('搭建：'), findsWidgets);
+    await findInEntry(tester, find.textContaining('排序：'));
+    expect(find.textContaining('排序：'), findsWidgets);
     await findInEntry(tester, find.textContaining('现象预测 '));
     await tester.tap(find.textContaining('现象预测 ').first);
     await tester.pumpAndSettle();

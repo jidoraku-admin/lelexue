@@ -56,7 +56,7 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
     await tester.pumpAndSettle();
-    const label = 'U1 下落选择 物理变化与化学变化';
+    const label = '物理变化与化学变化 下落选择 1★';
     await tester.ensureVisible(find.text(label));
     await tester.tap(find.text(label));
     await tester.runAsync(

@@ -75,14 +75,14 @@ void main() {
     expect(find.text('已开放 1 / 7 个单元；本单元知识点全部达到 1★ 后开放下一单元'), findsOneWidget);
 
     // 2★ 题组在 1★ 之前不可点。
-    await findInEntry(tester, find.text('U1 应用 物理变化与化学变化（2★）（先让本组知识点达到 1★）'));
+    await findInEntry(tester, find.text('物理变化与化学变化 下落选择 应用 2★（先让本组知识点达到 1★）'));
     await findInEntry(tester, find.byKey(const Key('chem-unit-2-hint')));
-    expect(find.text('E1 氧气的收集'), findsNothing);
+    expect(find.text('氧气的收集 实验'), findsNothing);
 
     var answered = 0;
     for (final (label, set) in [
-      ('U1 物理变化与化学变化', 'U1A'),
-      ('U1 仪器与基本操作', 'U1B'),
+      ('物理变化与化学变化 1★', 'U1A'),
+      ('仪器与基本操作 1★', 'U1B'),
     ]) {
       await findInEntry(tester, find.text(label));
       await tester.tap(find.text(label));
@@ -93,8 +93,8 @@ void main() {
 
     await findInEntry(tester, find.byKey(const Key('chem-progress')));
     expect(find.text('已开放 2 / 7 个单元；本单元知识点全部达到 1★ 后开放下一单元'), findsOneWidget);
-    await findInEntry(tester, find.text('U1 应用 物理变化与化学变化（2★）'));
-    await findInEntry(tester, find.text('E1 氧气的收集'));
+    await findInEntry(tester, find.text('物理变化与化学变化 应用 2★'));
+    await findInEntry(tester, find.text('氧气的收集 实验'));
     expect(find.byKey(const Key('chem-unit-3-hint')), findsOneWidget);
 
     // 重进入口：进度保留。
@@ -107,10 +107,11 @@ void main() {
   testWidgets('第 3、4、6、7 单元的现象预测已接入入口', (tester) async {
     final storage = await unlockedStorage(UserId('playtest'));
     await tester.pumpWidget(_app(storage));
-    for (final id in ['U3-X3-1-a', 'U4-X4-3-a', 'U6-X6-1-a', 'U7-X7-3-a']) {
-      await findInEntry(tester, find.text('现象预测 $id'));
-      expect(find.text('现象预测 $id'), findsOneWidget);
+    for (final unit in [3, 4, 6, 7]) {
+      await findInEntry(tester, find.byKey(Key('chem-unit-$unit')));
     }
+    await findInEntry(tester, find.textContaining('现象预测 实验'));
+    expect(find.textContaining('现象预测 实验'), findsWidgets);
   });
 
   test('hub 中按包路径读取化学资源', () async {
