@@ -1,5 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/english_assets.dart';
+import '../domain/choose_question.dart';
+import '../domain/dialogue_question.dart';
+import '../domain/listen_choose_question.dart';
+import '../domain/transform_question.dart';
+
 import 'dialogue_branch_page.dart';
 import 'frog_pond_game_page.dart';
 import 'gate_page.dart';
@@ -13,14 +19,69 @@ import 'shop_page.dart';
 import 'treasure_page.dart';
 
 /// 游戏大厅：同一个单元的词，用不同的玩法来练。玩家自己选。
-class GameHubPage extends StatelessWidget {
+class GameHubPage extends StatefulWidget {
   const GameHubPage({super.key, required this.assetPath});
 
   final String assetPath;
 
   @override
+  State<GameHubPage> createState() => _GameHubPageState();
+}
+
+class _GameHubPageState extends State<GameHubPage> {
+  /// 依赖单元题库的游戏：题库缺失或为空时不在列表出现（EN-T-236②）。
+  Set<String>? _empty;
+
+  String get assetPath => widget.assetPath;
+
+  @override
+  void initState() {
+    super.initState();
+    _probe();
+  }
+
+  Future<bool> _hasQuestions(String path, int Function(String) count) async {
+    try {
+      return count(await englishBundle.loadString(path)) > 0;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> _probe() async {
+    final checks = <String, Future<bool>>{
+      '机关门': _hasQuestions(
+        GatePage.bankPathFor(assetPath),
+        (s) => parseTransformBank(s).length,
+      ),
+      '商店交易': _hasQuestions(
+        ShopPage.bankPathFor(assetPath),
+        (s) => parseChooseBank(s).length,
+      ),
+      '对话分支': _hasQuestions(
+        DialogueBranchPage.bankPathFor(assetPath),
+        (s) => parseDialogueBank(s).length,
+      ),
+      '寻宝配对': _hasQuestions(
+        TreasurePage.bankPathFor(assetPath),
+        (s) => parseListenChooseBank(s).length,
+      ),
+      '遗迹修复': _hasQuestions(
+        RuinPage.bankPathFor(assetPath),
+        (s) => parseChooseBank(s).length,
+      ),
+    };
+    final empty = <String>{};
+    for (final e in checks.entries) {
+      if (!await e.value) empty.add(e.key);
+    }
+    if (!mounted) return;
+    setState(() => _empty = empty);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final games = [
+    final all = [
       _Game(
         title: '20 个问题',
         desc: '用「是/否」问题缩小范围，猜出系统想的单词。',
@@ -88,6 +149,15 @@ class GameHubPage extends StatelessWidget {
         page: RuinPage(assetPath: assetPath),
       ),
     ];
+    final empty = _empty;
+    // 探测完成前，只显示不依赖题库的游戏；之后隐藏题库为空的游戏。
+    final games = [
+      for (final g in all)
+        if (empty == null
+            ? !_bankGames.contains(g.title)
+            : !empty.contains(g.title))
+          g,
+    ];
     return Scaffold(
       appBar: AppBar(title: const Text('游戏大厅')),
       body: ListView(
@@ -110,6 +180,8 @@ class GameHubPage extends StatelessWidget {
     );
   }
 }
+
+const _bankGames = {'机关门', '商店交易', '对话分支', '寻宝配对', '遗迹修复'};
 
 class _Game {
   const _Game({

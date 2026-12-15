@@ -50,6 +50,10 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(home: GameHubPage(assetPath: 'assets/data/unit1.json')),
     );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('跟读'));
     await tester.pumpAndSettle();
     expect(find.byType(ReadAlongGamePage), findsOneWidget);

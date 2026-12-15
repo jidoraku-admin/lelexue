@@ -27,6 +27,10 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(home: GameHubPage(assetPath: 'assets/data/unit1.json')),
     );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('机关门'), 200);
     await tester.tap(find.text('机关门'));
     await tester.pump();
