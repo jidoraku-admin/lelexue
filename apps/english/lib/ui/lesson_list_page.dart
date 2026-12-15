@@ -131,13 +131,23 @@ class _LessonListPageState extends State<LessonListPage> {
     }
     final pct = (unitLessonProgress(d.progress, lessons, unit: d.unit) * 100)
         .round();
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Text('单元进度 $pct%', key: const ValueKey<String>('unit-progress')),
-        const SizedBox(height: 8),
-        for (var i = 0; i < lessons.length; i++) _lessonCard(d, lessons, i),
-      ],
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 840),
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Text(
+              '单元进度 $pct%',
+              key: const ValueKey<String>('unit-progress'),
+              style: const TextStyle(fontSize: 16),
+            ),
+            const SizedBox(height: 8),
+            for (var i = 0; i < lessons.length; i++) _lessonCard(d, lessons, i),
+          ],
+        ),
+      ),
     );
   }
 
@@ -155,7 +165,8 @@ class _LessonListPageState extends State<LessonListPage> {
               children: [
                 Text(
                   lesson.title,
-                  style: Theme.of(context).textTheme.titleMedium,
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(fontSize: 18),
                 ),
                 const Spacer(),
                 for (var s = 1; s <= 3; s++)
@@ -201,6 +212,10 @@ class _LessonListPageState extends State<LessonListPage> {
         !unlocked ? Icons.lock : (done ? Icons.check_circle : Icons.play_arrow),
       ),
       label: Text(lessonStepLabel(step.kind)),
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(120, 48),
+        textStyle: const TextStyle(fontSize: 16),
+      ),
       onPressed: unlocked ? () => _openStep(d, step) : null,
     );
   }
