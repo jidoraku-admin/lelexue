@@ -11,9 +11,18 @@ void main() {
   final lists = jsonDecode(
     File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync(),
   ) as Map<String, dynamic>;
-  final allowed =
+  final tableChars =
       (lists['shiziBiao_p109_p111'] as String) +
       (lists['xiezibiao_p112_p113'] as String);
+  final commonList =
+      (jsonDecode(
+            File('../../docs/data/chinese-story-common-chars.json')
+                .readAsStringSync(),
+          ) as Map<String, dynamic>)['chars']
+          as String;
+  final common = story['commonChars'] as String;
+  // 正文可用字：字表 + 本章补充常用字（决定 0080）。
+  final allowed = tableChars + common;
   final lines = (story['lines'] as List).cast<String>();
 
   test('docs 与 assets 正文逐字节一致，章号 4，6 行', () {
@@ -22,7 +31,12 @@ void main() {
     expect(lines.length, 6);
   });
 
-  test('正文用字属字表或豁免名单', () {
+  test('补充常用字属于共用名单，且不与字表重复', () {
+    expect(common.split('').every(commonList.contains), isTrue);
+    expect(common.split('').where(tableChars.contains), isEmpty);
+  });
+
+  test('正文用字属字表、补充常用字或豁免名单', () {
     var t = lines.join('\n');
     for (final e in (story['exempt'] as List)) {
       t = t.replaceAll(e as String, '');
