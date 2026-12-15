@@ -30,7 +30,7 @@ void main() {
     await tester.pump();
   }
 
-  for (final label in ['E2 过氧化氢制氧', 'E4 木炭、铁丝在氧气中燃烧']) {
+  for (final label in ['实验 过氧化氢制氧', '实验 木炭、铁丝在氧气中燃烧']) {
     testWidgets('入口进入「$label」：向导提醒与实验安全提示常驻', (tester) async {
       await openEntry(tester);
       await findInEntry(tester, find.text(label));

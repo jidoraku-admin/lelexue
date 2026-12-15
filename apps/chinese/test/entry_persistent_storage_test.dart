@@ -20,8 +20,10 @@ void main() {
 
     // 第一次运行：注入持久化存储并记录通关步骤。
     ProgressStorageHolder.install(await PersistentProgressStorage.open());
-    await ChineseProgressRepository(ProgressStorageHolder.current, userId: uid)
-        .completeStep(1, 'match');
+    await ChineseProgressRepository(
+      ProgressStorageHolder.current,
+      userId: uid,
+    ).completeStep(1, 'match');
 
     // 模拟重启：丢弃内存状态，仅按落盘内容重新注入。
     ProgressStorageHolder.resetForTest();
@@ -41,8 +43,10 @@ void main() {
     final entry = tester.widget<ChineseEntry>(find.byType(ChineseEntry));
     expect(identical(entry.storage, ProgressStorageHolder.current), isTrue);
     expect(ProgressStorageHolder.isPersistent, isTrue);
-    final p = await ChineseProgressRepository(entry.storage!, userId: uid)
-        .load(1);
+    final p = await ChineseProgressRepository(
+      entry.storage!,
+      userId: uid,
+    ).load(1);
     expect(p.completedSteps, contains('match'));
   });
 

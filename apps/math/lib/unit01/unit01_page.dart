@@ -24,7 +24,11 @@ class Unit01Page extends StatefulWidget {
     this.showConcepts = true,
     this.spec,
     this.startInApply = false,
+    this.guideOpening,
   });
+
+  /// 本课向导开场白（MA-44-a）；为空时用单元开场白。
+  final String? guideOpening;
 
   /// 按课进入「应用挑战」步骤（MA-43-c）：直接从应用题开始。
   final bool startInApply;
@@ -93,7 +97,9 @@ class _Unit01PageState extends State<Unit01Page> {
     if (item.game == 'observe_choice') {
       // MA-04-i：k002 并排计数、k005 遮挡、k006 六个面，各自答题前播一次。
       final uc = unitConceptForItem(item.id);
-      final kind = uc != null
+      // 这三段是第 1 单元「观察物体」的动画，其他单元的同号知识点不播（MA-44-a）。
+      final isUnit1 = (widget.spec?.unitNo ?? 1) == 1;
+      final kind = (uc != null || !isUnit1)
           ? null
           : switch (item.id.split('.').last) {
               'k002' => ConceptKind.frontCount,
@@ -244,7 +250,8 @@ class _Unit01PageState extends State<Unit01Page> {
             ),
             const SizedBox(height: 8),
             Text(
-              (widget.spec ?? mathUnitManifest.first).guideOpening,
+              widget.guideOpening ??
+                  (widget.spec ?? mathUnitManifest.first).guideOpening,
               key: const Key('guide-opening'),
               style: const TextStyle(fontSize: 16),
             ),

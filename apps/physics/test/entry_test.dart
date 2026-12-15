@@ -54,7 +54,7 @@ void main() {
 
   testWidgets('从入口进入 P1 首关', (tester) async {
     await tester.pumpWidget(_app(onExit: () {}));
-    await tester.tap(find.text('P1 赛道测速：刻度尺读数'));
+    await tester.tap(find.text('赛道测速：刻度尺读数'));
     await tester.pumpAndSettle();
     expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
   });

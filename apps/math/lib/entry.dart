@@ -62,7 +62,7 @@ class MathEntry extends StatefulWidget {
     this.loadAngleSource,
     this.storage,
     this.masterySender,
-    this.playIsland1Intro = true,
+    this.playIsland1Intro = false,
     this.playIsland2Unlock = true,
     this.unlockAllLessons = mathUnlockAll,
   });
@@ -220,6 +220,7 @@ class _MathEntryState extends State<MathEntry> {
         body = Unit01Loader(
           unitNo: lesson.unitNo,
           applyOnly: kind == LessonStepKind.apply,
+          guideOpening: lessonGuideOpening(lesson.unitNo, lesson.lessonNo),
           loadSource: kind == LessonStepKind.observe ? src : null,
           // 应用题文件与题目一样按本课知识点筛选；基础练习步骤不读应用题。
           loadAsset: (f) async =>
