@@ -5,6 +5,7 @@ import 'package:shared/animation/animation.dart';
 
 import '../mastery/mastery_rules.dart';
 import '../mastery/mastery_tracker.dart';
+import '../layout/math_layout.dart';
 import 'concept_animation.dart';
 import '../unlock/island1_intro.dart';
 import 'judge.dart';
@@ -238,50 +239,65 @@ class _Unit01PageState extends State<Unit01Page> {
       );
     }
     final item = _items[_index];
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          ShishiGuide(service: _service, state: _guide),
-          const SizedBox(height: 8),
-          Text(
-            widget.guideOpening ??
-                (widget.spec ?? mathUnitManifest.first).guideOpening,
-            key: const Key('guide-opening'),
-          ),
-          const SizedBox(height: 12),
-          if (item.imageAsset != null) ...[
-            Image.asset(
-              item.imageAsset!,
-              key: const Key('prompt-image'),
-              height: 160,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    return MathContentWidth(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: ShishiGuide(service: _service, state: _guide),
             ),
             const SizedBox(height: 8),
-          ],
-          Text(
-            item.prompt,
-            key: const Key('prompt'),
-            style: const TextStyle(fontSize: 20),
-          ),
-          const SizedBox(height: 16),
-          for (final option in displayOptions(item))
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: ElevatedButton(
-                key: Key('option-$option'),
-                onPressed: _solved ? null : () => _answer(item, option),
-                child: Text(option),
+            Text(
+              widget.guideOpening ??
+                  (widget.spec ?? mathUnitManifest.first).guideOpening,
+              key: const Key('guide-opening'),
+              style: const TextStyle(fontSize: 16),
+            ),
+            const SizedBox(height: 12),
+            if (item.imageAsset != null) ...[
+              Image.asset(
+                item.imageAsset!,
+                key: const Key('prompt-image'),
+                height: 160,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
+              const SizedBox(height: 8),
+            ],
+            Text(
+              item.prompt,
+              key: const Key('prompt'),
+              style: const TextStyle(fontSize: 20),
             ),
-          const SizedBox(height: 16),
-          if (_feedback != null) ...[
-            Text(_feedback!, key: const Key('feedback')),
-            const SizedBox(height: 8),
-            ElevatedButton(onPressed: _next, child: const Text('下一题')),
+            const SizedBox(height: 16),
+            MathOptionGrid(
+              children: [
+                for (final option in displayOptions(item))
+                  ElevatedButton(
+                    key: Key('option-$option'),
+                    style: mathAnswerButtonStyle,
+                    onPressed: _solved ? null : () => _answer(item, option),
+                    child: Text(option),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            if (_feedback != null) ...[
+              Text(
+                _feedback!,
+                key: const Key('feedback'),
+                style: const TextStyle(fontSize: 16),
+              ),
+              const SizedBox(height: 8),
+              ElevatedButton(
+                style: mathAnswerButtonStyle,
+                onPressed: _next,
+                child: const Text('下一题'),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
