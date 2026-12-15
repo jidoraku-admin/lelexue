@@ -8,6 +8,8 @@ import '../data/analytics_recorder.dart';
 import '../data/first_launch_store.dart';
 import '../data/progress_store.dart';
 import '../data/unit_index.dart';
+import '../data/unit_repository.dart';
+import '../domain/unit_summary.dart';
 import '../domain/analytics.dart';
 import '../domain/choose_question.dart';
 import '../domain/guardian_consent.dart' show ConsentOutcome;
@@ -373,30 +375,57 @@ class _UnitTile extends StatelessWidget {
           if (firstLevelLocked) {
             subtitle = '上一单元验收通过后解锁';
           } else {
-            subtitle = entry.isValidated ? '已核对' : '词表待核对（仅内部试玩）';
+            subtitle = '';
           }
-          return ListTile(
-            minTileHeight: 56,
-            leading: const CircleAvatar(child: Icon(Icons.menu_book)),
-            title: Text(
-              '${entry.code} ${entry.title}',
-              style: const TextStyle(fontSize: 16),
+          return FutureBuilder<String>(
+            future: firstLevelLocked ? null : _progressText(entry),
+            builder: (context, snap) => _tileBody(
+              context,
+              firstLevelLocked,
+              firstLevelLocked ? subtitle : (snap.data ?? ''),
             ),
-            subtitle: Text(subtitle),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context)
-                .push(
-                  MaterialPageRoute(
-                    builder: (_) => LessonListPage(
-                      assetPath: entry.assetPath,
-                      firstLevelLocked: firstLevelLocked,
-                    ),
-                  ),
-                )
-                .then((_) => onReturn()),
           );
         },
       ),
+    );
+  }
+
+  /// 本单元进度副标题：星星与学会的单词（EN-T-236）。读取失败时留空，不显示内部说明。
+  static Future<String> _progressText(UnitIndexEntry entry) async {
+    try {
+      final unit = await const UnitRepository().load(entry.assetPath);
+      final progress = await ProgressStore(unitCode: unit.code).load();
+      final s = UnitSummary.of(unit, progress);
+      return '★ ${s.starsEarned}/${s.starsTotal} · 已学会 ${s.wordsLearned}/${s.wordsTotal} 个单词';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  Widget _tileBody(
+    BuildContext context,
+    bool firstLevelLocked,
+    String subtitle,
+  ) {
+    return ListTile(
+      minTileHeight: 56,
+      leading: const CircleAvatar(child: Icon(Icons.menu_book)),
+      title: Text(
+        '${entry.code} ${entry.title}',
+        style: const TextStyle(fontSize: 16),
+      ),
+      subtitle: Text(subtitle),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => Navigator.of(context)
+          .push(
+            MaterialPageRoute(
+              builder: (_) => LessonListPage(
+                assetPath: entry.assetPath,
+                firstLevelLocked: firstLevelLocked,
+              ),
+            ),
+          )
+          .then((_) => onReturn()),
     );
   }
 }
