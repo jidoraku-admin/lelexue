@@ -1,4 +1,5 @@
 import '../data/english_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/gate_round.dart';
@@ -45,7 +46,9 @@ class _GatePageState extends State<GatePage> {
     try {
       final src =
           widget.bankSource ??
-          await englishBundle.loadString(GatePage.bankPathFor(widget.assetPath));
+          await englishBundle.loadString(
+            GatePage.bankPathFor(widget.assetPath),
+          );
       bank = parseTransformBank(src);
     } catch (_) {
       // 该单元没有句型题库：显示「暂无」。

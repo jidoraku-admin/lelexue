@@ -59,6 +59,8 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.text('Unit 1 Greetings'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
+    await tester.pumpAndSettle(const Duration(seconds: 1));
     expect(
       find.byKey(const ValueKey<String>('home-decorations')),
       findsNothing,

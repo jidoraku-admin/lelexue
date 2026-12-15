@@ -21,21 +21,17 @@ const _q = [
 ];
 
 void main() {
-  testWidgets(
-    '全部解锁：新账号直接进单元目录，开场按钮可选进入',
-    (tester) async {
-      SharedPreferences.setMockInitialValues({});
-      await tester.pumpWidget(
-        MaterialApp(home: UnitListPage(loadFirstQuestions: () async => _q)),
-      );
-      await tester.pump(const Duration(milliseconds: 200));
-      await tester.pump(const Duration(milliseconds: 200));
-      expect(find.byType(FirstExperienceFlow), findsNothing);
-      await tester.tap(find.byKey(const Key('openFirstExperience')));
-      await tester.pump(const Duration(milliseconds: 200));
-      await tester.pump(const Duration(milliseconds: 200));
-      expect(find.byType(FirstExperienceFlow), findsOneWidget);
-    },
-    skip: !englishUnlockAll,
-  );
+  testWidgets('全部解锁：新账号直接进单元目录，开场按钮可选进入', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      MaterialApp(home: UnitListPage(loadFirstQuestions: () async => _q)),
+    );
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.byType(FirstExperienceFlow), findsNothing);
+    await tester.tap(find.byKey(const Key('openFirstExperience')));
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.byType(FirstExperienceFlow), findsOneWidget);
+  }, skip: !englishUnlockAll);
 }
