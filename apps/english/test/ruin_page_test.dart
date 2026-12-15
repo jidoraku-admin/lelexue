@@ -44,6 +44,10 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(home: GameHubPage(assetPath: 'assets/data/unit1.json')),
     );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('遗迹修复'), 200);
     await tester.tap(find.text('遗迹修复'));
     await tester.pump();
