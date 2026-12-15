@@ -157,13 +157,27 @@ void main() {
       // 第 2 课偏旁选字尚无题（缺口由 CH-63-b 补）：置灰并提示。
       final d = _unit(1);
       final hasRadical = d.cardsOfLesson(2).isNotEmpty;
-      final btn = t.widget<ElevatedButton>(
-        find.byKey(const ValueKey('step-radical')),
-      );
-      expect(btn.onPressed == null, !hasRadical);
+      final btn = t.widget<InkWell>(find.byKey(const ValueKey('step-radical')));
+      expect(btn.onTap == null, !hasRadical);
       await t.tap(find.byKey(const ValueKey('lesson-back')));
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('lesson-1')), findsOneWidget);
+    });
+
+    testWidgets('剧情入口在课内；窄屏不横向溢出，卡片行高≥56', (t) async {
+      await t.binding.setSurfaceSize(const Size(360, 800));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      await t.pumpWidget(_app(InMemoryProgressStorage()));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('story-ch1')), findsNothing);
+      expect(
+        t.getSize(find.byKey(const ValueKey('lesson-1'))).height,
+        greaterThanOrEqualTo(56),
+      );
+      await t.tap(find.byKey(const ValueKey('lesson-1')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('story-ch1')), findsOneWidget);
+      expect(t.takeException(), isNull);
     });
 
     testWidgets('完成某课一步：写入 lesson<N>.<step>，不写旧键', (t) async {

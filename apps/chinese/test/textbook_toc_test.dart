@@ -81,7 +81,9 @@ void main() {
     expect(find.text('第 1 课 大青树下的小学'), findsOneWidget);
     expect(find.text('第 2 课 花的学校'), findsOneWidget);
     expect(find.text('第 3 课 不懂就要问'), findsOneWidget);
-    expect(find.text('第 1 课 大青树下的小学 · 剧情'), findsOneWidget);
+    // 剧情入口改放进对应课内（CH-64-b），单元页不再重复排列。
+    expect(find.text('第 1 课 大青树下的小学 · 剧情'), findsNothing);
+    expect(find.byKey(const ValueKey('content-width')), findsOneWidget);
   });
 
   testWidgets('测试环境全部解锁：第二单元可直接进入', (t) async {
