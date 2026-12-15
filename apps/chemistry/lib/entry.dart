@@ -133,12 +133,21 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     if (mounted) setState(() {});
   }
 
+  /// 左对齐卡片按钮：行高≥56、标题字号≥16（五科布局口径，S-45-z 第二轮）。
+  static final ButtonStyle _cardStyle = ElevatedButton.styleFrom(
+    minimumSize: const Size.fromHeight(56),
+    alignment: Alignment.centerLeft,
+    textStyle: const TextStyle(fontSize: 16),
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+  );
+
   Widget _button(String label, Widget Function() page, {Key? key}) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
     child: ElevatedButton(
       key: key,
+      style: _cardStyle,
       onPressed: () => _open(page),
-      child: Text(label),
+      child: Text(label, textAlign: TextAlign.left),
     ),
   );
 
@@ -147,94 +156,102 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     padding: const EdgeInsets.only(bottom: 12),
     child: ElevatedButton(
       key: key,
+      style: _cardStyle,
       onPressed: null,
-      child: Text('$label（先让本组知识点达到 $needLevel★）'),
+      child: Text('$label（先让本组知识点达到 $needLevel★）', textAlign: TextAlign.left),
     ),
   );
 
   Widget _buildBody(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        ElevatedButton(
-          onPressed: () async {
-            var events = const <MasteryChanged>[];
-            try {
-              events = await widget.masteryEvents?.call() ?? events;
-            } catch (_) {
-              // 平台出口不可用时退回本地计分，不影响进度页。
-            }
-            if (!context.mounted) return;
-            await Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) =>
-                    ProgressPage(scoring: _scoring, masteryEvents: events),
-              ),
-            );
-          },
-          child: const Text('学习进度'),
-        ),
-        const SizedBox(height: 16),
-        // 按单元分组，按教材顺序开放（全面自评 2026-12-13，见 content/unit_gate.dart）。
-        FutureBuilder<_UnitsData>(
-          future: _units,
-          builder: (context, snap) {
-            final data = snap.data;
-            if (data == null) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                child: Center(
-                  child: snap.hasError
-                      ? const Text('第一单元题目加载失败，请稍后重试')
-                      : const CircularProgressIndicator(),
-                ),
-              );
-            }
-            final gate = ChemistryUnitGate(data.questions, _scoring);
-            final opened = data.manifest
-                .where((u) => gate.unitUnlocked(u.unit))
-                .length;
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  '已开放 $opened / ${data.manifest.length} 个单元；'
-                  '本单元知识点全部达到 1★ 后开放下一单元',
-                  key: const Key('chem-progress'),
-                ),
-                const SizedBox(height: 12),
-                for (final unit in data.manifest)
-                  ..._unitSection(context, unit, data, gate),
-              ],
-            );
-          },
-        ),
-        const SizedBox(height: 24),
-        // 3★ 间隔复习：只有到期且间隔已配置时才出现（config.dart 未配置时为空）。
-        // 题池取自第一单元数据文件（0024），与旧的 Dart 常量题池等价。
-        FutureBuilder<_UnitsData>(
-          future: _units,
-          builder: (context, snap) {
-            final data = snap.data;
-            if (data == null) return const SizedBox.shrink();
-            final pool = data.reviewPool();
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final question in dueReviewQuestions(
-                  scoring: _scoring,
-                  pool: pool,
-                  now: DateTime.now().toUtc(),
-                ))
-                  _button(
-                    '复查（3★）',
-                    () => ReviewPage(question: question, scoring: _scoring),
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 840),
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            ElevatedButton(
+              style: _cardStyle,
+              onPressed: () async {
+                var events = const <MasteryChanged>[];
+                try {
+                  events = await widget.masteryEvents?.call() ?? events;
+                } catch (_) {
+                  // 平台出口不可用时退回本地计分，不影响进度页。
+                }
+                if (!context.mounted) return;
+                await Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        ProgressPage(scoring: _scoring, masteryEvents: events),
                   ),
-              ],
-            );
-          },
+                );
+              },
+              child: const Text('学习进度'),
+            ),
+            const SizedBox(height: 16),
+            // 按单元分组，按教材顺序开放（全面自评 2026-12-13，见 content/unit_gate.dart）。
+            FutureBuilder<_UnitsData>(
+              future: _units,
+              builder: (context, snap) {
+                final data = snap.data;
+                if (data == null) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: Center(
+                      child: snap.hasError
+                          ? const Text('第一单元题目加载失败，请稍后重试')
+                          : const CircularProgressIndicator(),
+                    ),
+                  );
+                }
+                final gate = ChemistryUnitGate(data.questions, _scoring);
+                final opened = data.manifest
+                    .where((u) => gate.unitUnlocked(u.unit))
+                    .length;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      '已开放 $opened / ${data.manifest.length} 个单元；'
+                      '本单元知识点全部达到 1★ 后开放下一单元',
+                      key: const Key('chem-progress'),
+                    ),
+                    const SizedBox(height: 12),
+                    for (final unit in data.manifest)
+                      ..._unitSection(context, unit, data, gate),
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: 24),
+            // 3★ 间隔复习：只有到期且间隔已配置时才出现（config.dart 未配置时为空）。
+            // 题池取自第一单元数据文件（0024），与旧的 Dart 常量题池等价。
+            FutureBuilder<_UnitsData>(
+              future: _units,
+              builder: (context, snap) {
+                final data = snap.data;
+                if (data == null) return const SizedBox.shrink();
+                final pool = data.reviewPool();
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final question in dueReviewQuestions(
+                      scoring: _scoring,
+                      pool: pool,
+                      now: DateTime.now().toUtc(),
+                    ))
+                      _button(
+                        '复查（3★）',
+                        () => ReviewPage(question: question, scoring: _scoring),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 
@@ -262,7 +279,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                   ? unit.title
                   : '第 $n 单元 · ${unit.title}',
               key: Key('chem-unit-$n'),
-              style: Theme.of(context).textTheme.titleMedium,
+              style: Theme.of(context).textTheme.titleLarge,
             ),
           ),
           if (unlocked && points.isNotEmpty)
@@ -359,12 +376,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final unitQs = questions.sets.values.expand((l) => l).toList();
     final stars = lessonStars(lesson, unitQs, _scoring);
     if (!isStray &&
-        !lessonUnlocked(
-          lesson,
-          unitQs,
-          _scoring,
-          unlockAll: gate.unlockAll,
-        )) {
+        !lessonUnlocked(lesson, unitQs, _scoring, unlockAll: gate.unlockAll)) {
       return [
         Padding(
           padding: const EdgeInsets.only(top: 8, bottom: 4),
@@ -403,6 +415,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: ElevatedButton(
+            style: _cardStyle,
             onPressed: () async {
               final q = await loadU1Drop(chemistryBundle);
               if (!mounted) return;
@@ -469,6 +482,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: ElevatedButton(
+                style: _cardStyle,
                 onPressed: () async {
                   final q = await loadU1DropLevel2(chemistryBundle);
                   if (!mounted) return;
@@ -562,7 +576,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               child: Text(
                 '${lesson.title}$suffix',
                 key: Key('chem-lesson-${lesson.id}'),
-                style: Theme.of(context).textTheme.titleSmall,
+                style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
             if (lesson.points.isNotEmpty)

@@ -76,9 +76,17 @@ class _QuizPageState extends State<QuizPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(widget.title)),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: _finished ? _buildSummary() : _buildQuestion(),
+      body: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 840),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: _finished
+                ? _buildSummary()
+                : SingleChildScrollView(child: _buildQuestion()),
+          ),
+        ),
       ),
     );
   }
@@ -106,15 +114,20 @@ class _QuizPageState extends State<QuizPage> {
         const SizedBox(height: 12),
         Text(
           q.prompt,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
         for (var i = 0; i < q.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(48),
+                alignment: Alignment.centerLeft,
+                textStyle: const TextStyle(fontSize: 18),
+              ),
               onPressed: answered ? null : () => _choose(i),
-              child: Text(q.options[i]),
+              child: Text(q.options[i], textAlign: TextAlign.left),
             ),
           ),
         if (answered) ...[
@@ -131,7 +144,7 @@ class _QuizPageState extends State<QuizPage> {
             const SizedBox(height: 4),
             Text('向导：$guideWrongLine', key: const Key('guide-wrong')),
           ],
-          const Spacer(),
+          const SizedBox(height: 16),
           ElevatedButton(
             onPressed: _next,
             child: Text(_index + 1 >= widget.questions.length ? '查看结果' : '下一题'),
