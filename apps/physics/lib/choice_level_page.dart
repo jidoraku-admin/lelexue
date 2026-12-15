@@ -99,17 +99,22 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
             ),
         ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // 休息提示（0043 第 5 条）：随故事挂接的第二章关卡显示，可关闭。
-            if (story != null) const RestReminderBanner(),
-            Expanded(
-              child: _finished ? _buildSummary() : _buildQuestion(context),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 840),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // 休息提示（0043 第 5 条）：随故事挂接的第二章关卡显示，可关闭。
+                if (story != null) const RestReminderBanner(),
+                Expanded(
+                  child: _finished ? _buildSummary() : _buildQuestion(context),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -127,17 +132,33 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: 8),
-        Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
+        Text(q.prompt, style: const TextStyle(fontSize: 20, height: 1.5)),
         const SizedBox(height: 16),
-        for (var i = 0; i < q.options.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: FilledButton.tonal(
-              key: Key('choice-option-$i'),
-              onPressed: _answered ? null : () => _choose(i),
-              child: Text(q.options[i]),
-            ),
-          ),
+        LayoutBuilder(
+          builder: (context, c) {
+            // 手机单列，宽屏（≥600）两列。
+            final w = c.maxWidth >= 600 ? (c.maxWidth - 12) / 2 : c.maxWidth;
+            return Wrap(
+              spacing: 12,
+              runSpacing: 8,
+              children: [
+                for (var i = 0; i < q.options.length; i++)
+                  SizedBox(
+                    width: w,
+                    child: FilledButton.tonal(
+                      key: Key('choice-option-$i'),
+                      onPressed: _answered ? null : () => _choose(i),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(48),
+                        textStyle: const TextStyle(fontSize: 18),
+                      ),
+                      child: Text(q.options[i]),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
         const SizedBox(height: 4),
         if (chosen != null)
           Text(

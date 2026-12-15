@@ -531,7 +531,17 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   Widget _button(_Item i) => Padding(
     padding: const EdgeInsets.only(top: 12),
-    child: ElevatedButton(key: i.key, onPressed: i.onTap, child: Text(i.label)),
+    child: ElevatedButton(
+      key: i.key,
+      onPressed: i.onTap,
+      style: ElevatedButton.styleFrom(
+        alignment: Alignment.centerLeft,
+        minimumSize: const Size.fromHeight(56),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        textStyle: const TextStyle(fontSize: 16),
+      ),
+      child: Align(alignment: Alignment.centerLeft, child: Text(i.label)),
+    ),
   );
 
   @override
@@ -549,51 +559,56 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         future: _dataLevels,
         builder: (context, snapshot) {
           final data = snapshot.data ?? const <LevelIndexEntry>[];
-          return ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              Text(
-                '探索员等级 ${_growth.level}',
-                key: const Key('physics-level'),
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              XpBar(
-                key: const Key('physics-xp-bar'),
-                current: _growth.xpInLevel,
-                total: _growth.xpForThisLevel,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                '已通过 ${_progress.bosses.length} / $physicsChapterCount 章 Boss；'
-                '每章 Boss 通过后开放下一章',
-                key: const Key('physics-progress'),
-              ),
-              if (snapshot.hasError)
-                const Padding(
-                  padding: EdgeInsets.only(top: 12),
-                  child: Text('关卡数据读取失败，请稍后再试。'),
-                ),
-              for (var ch = 1; ch <= physicsChapterCount; ch++) ...[
-                Padding(
-                  padding: const EdgeInsets.only(top: 20),
-                  child: Text(
-                    _chapterOpen(ch)
-                        ? _chapterNames[ch]!
-                        : '${_chapterNames[ch]}（通过上一章 Boss 后开放）',
-                    key: Key('chapter-$ch'),
+          return Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 840),
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Text(
+                    '探索员等级 ${_growth.level}',
+                    key: const Key('physics-level'),
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                ),
-                if (_chapterOpen(ch)) ...[
-                  if (ch == 1 && slice.badgeEarned)
+                  XpBar(
+                    key: const Key('physics-xp-bar'),
+                    current: _growth.xpInLevel,
+                    total: _growth.xpForThisLevel,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '已通过 ${_progress.bosses.length} / $physicsChapterCount 章 Boss；'
+                    '每章 Boss 通过后开放下一章',
+                    key: const Key('physics-progress'),
+                  ),
+                  if (snapshot.hasError)
                     const Padding(
                       padding: EdgeInsets.only(top: 12),
-                      child: Text('已获得「机械运动观测区」徽章（本地预览，尚未上报）。'),
+                      child: Text('关卡数据读取失败，请稍后再试。'),
                     ),
-                  ..._lessonSections(ch, _itemsOf(ch, data)),
+                  for (var ch = 1; ch <= physicsChapterCount; ch++) ...[
+                    Padding(
+                      padding: const EdgeInsets.only(top: 20),
+                      child: Text(
+                        _chapterOpen(ch)
+                            ? _chapterNames[ch]!
+                            : '${_chapterNames[ch]}（通过上一章 Boss 后开放）',
+                        key: Key('chapter-$ch'),
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                    if (_chapterOpen(ch)) ...[
+                      if (ch == 1 && slice.badgeEarned)
+                        const Padding(
+                          padding: EdgeInsets.only(top: 12),
+                          child: Text('已获得「机械运动观测区」徽章（本地预览，尚未上报）。'),
+                        ),
+                      ..._lessonSections(ch, _itemsOf(ch, data)),
+                    ],
+                  ],
                 ],
-              ],
-            ],
+              ),
+            ),
           );
         },
       ),
