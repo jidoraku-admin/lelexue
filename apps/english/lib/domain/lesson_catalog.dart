@@ -5,15 +5,19 @@
 /// 课与页码、知识点的挂接为草案（词表释义待复核），EN-T-232 核对后可直接改下表。
 library;
 
+import 'dart:convert';
+
 import 'progress.dart';
 import 'unit.dart';
 import 'unlock_all.dart';
 
-enum LessonStepKind { word, sentence, use, quiz }
+enum LessonStepKind { word, listen, sentence, dialogue, use, quiz }
 
 String lessonStepLabel(LessonStepKind k) => switch (k) {
   LessonStepKind.word => '认读',
+  LessonStepKind.listen => '听选',
   LessonStepKind.sentence => '句型',
+  LessonStepKind.dialogue => '补全对话',
   LessonStepKind.use => '运用',
   LessonStepKind.quiz => '本课小测',
 };
@@ -61,9 +65,50 @@ const Map<String, List<LessonSpec>> lessonSpecs = {
 
 /// 一课里的一个掌握步骤。[level] 的 id 形如 `lesson-1-word`，进度仍存在单元进度的 stars 中。
 class LessonStep {
-  const LessonStep({required this.kind, required this.level});
+  const LessonStep({
+    required this.kind,
+    required this.level,
+    this.bankSource,
+    this.bankCount = 0,
+  });
   final LessonStepKind kind;
   final Level level;
+
+  /// 听选、补全对话步骤：只含本课题目的题库 JSON（题库按 `lesson` 字段筛选）；其余步骤为 null。
+  final String? bankSource;
+  final int bankCount;
+
+  bool get isBank => bankSource != null;
+}
+
+/// 题型题库的 itemType（听选、补全对话步骤用）。
+String? lessonBankType(LessonStepKind k) => switch (k) {
+  LessonStepKind.listen => 'listen_choose',
+  LessonStepKind.dialogue => 'complete_dialogue',
+  _ => null,
+};
+
+/// 按 `lesson` 字段筛出本课题目，返回（筛后题库 JSON，题数）；无法解析时题数为 0。
+(String, int) filterBankByLesson(String source, int lesson) {
+  try {
+    final root = jsonDecode(source) as Map<String, dynamic>;
+    final qs = [
+      for (final q in (root['questions'] as List? ?? const []))
+        if (q is Map && q['lesson'] == lesson) q,
+    ];
+    return (jsonEncode({...root, 'questions': qs}), qs.length);
+  } catch (_) {
+    return ('', 0);
+  }
+}
+
+/// 题型题库的作答结果换星级：正确率 ≥60% 1★、≥80% 2★、全对 3★。
+int bankStepStars(int score, int total) {
+  if (total <= 0) return 0;
+  final r = score / total;
+  if (r >= 1) return 3;
+  if (r >= 0.8) return 2;
+  return r >= 0.6 ? 1 : 0;
 }
 
 class Lesson {
@@ -86,12 +131,15 @@ class Lesson {
 bool _oldLevelFeeds(String oldId, LessonStepKind k) => switch (k) {
   LessonStepKind.word => oldId.startsWith('word-'),
   LessonStepKind.sentence => oldId == 'sentence-1',
+  LessonStepKind.listen => false,
+  LessonStepKind.dialogue => false,
   LessonStepKind.use => oldId == 'use-1',
   LessonStepKind.quiz => false,
 };
 
 /// 按课挂接从单元生成课列表；单元没有挂接定义时返回空。
-List<Lesson> lessonsOf(Unit unit) {
+/// [banks] 为 itemType → 题库原文（听选、补全对话）；不传则这两步不出现。
+List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
   final specs = lessonSpecs[unit.code];
   if (specs == null) return const [];
   final pageOf = {for (final w in unit.words) w.en: w.page};
@@ -143,10 +191,31 @@ List<Lesson> lessonsOf(Unit unit) {
               passRate: rate,
             ),
           );
+    LessonStep? bankStep(LessonStepKind k) {
+      final src = banks[lessonBankType(k)];
+      if (src == null) return null;
+      final (filtered, count) = filterBankByLesson(src, n);
+      if (count == 0) return null;
+      return LessonStep(
+        kind: k,
+        bankSource: filtered,
+        bankCount: count,
+        level: Level(
+          id: 'lesson-$n-${k.name}',
+          stage: Stage.use,
+          title: 'Lesson $n ${lessonStepLabel(k)}',
+          questions: const [],
+          passRate: 0.6,
+        ),
+      );
+    }
+
     final quizQs = [...words, ...sentences, ...uses];
     final steps = [
       step(LessonStepKind.word, words, 0.6),
+      bankStep(LessonStepKind.listen),
       step(LessonStepKind.sentence, sentences, 0.6),
+      bankStep(LessonStepKind.dialogue),
       step(LessonStepKind.use, uses, 0.6),
       // 本课小测：本课全部题目，至少有两步内容时才出现。
       if (quizQs.length > 1) step(LessonStepKind.quiz, quizQs, 0.7),
