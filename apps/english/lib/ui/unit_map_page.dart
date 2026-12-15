@@ -289,6 +289,89 @@ class _UnitMapPageState extends State<UnitMapPage> {
     if (changed == true) _reload();
   }
 
+  /// 顶部菜单：把原先 7 个无文字图标收成一个带文字的菜单，每项都有文字说明。
+  Widget _unitMenu(BuildContext context, _Loaded? loaded) {
+    final learnContent = loaded == null
+        ? null
+        : learnContentForUnit(loaded.unit.code);
+    PopupMenuItem<String> item(
+      String value,
+      IconData icon,
+      String text, {
+      bool enabled = true,
+    }) => PopupMenuItem<String>(
+      key: ValueKey<String>('unit-menu-$value'),
+      value: value,
+      enabled: enabled,
+      child: Row(children: [Icon(icon), const SizedBox(width: 12), Text(text)]),
+    );
+    return PopupMenuButton<String>(
+      key: const ValueKey<String>('unit-menu'),
+      tooltip: '菜单',
+      onSelected: (v) => _onMenu(context, v, loaded),
+      itemBuilder: (_) => [
+        item('gather', Icons.campaign, '今日集结', enabled: loaded != null),
+        if (learnContent != null) item('learn-cards', Icons.menu_book, '讲解卡'),
+        item(
+          'collection',
+          Icons.collections_bookmark,
+          '我的收集',
+          enabled: loaded != null,
+        ),
+        item('review-hub', Icons.history, '复习', enabled: loaded != null),
+        item('knowledge', Icons.insights, '知识点学情', enabled: loaded != null),
+        item('reset', Icons.restart_alt, '重置进度（仅试玩）'),
+      ],
+      child: const Padding(
+        padding: EdgeInsets.symmetric(horizontal: 12),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [Icon(Icons.menu), SizedBox(width: 4), Text('菜单')],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _onMenu(
+    BuildContext context,
+    String value,
+    _Loaded? loaded,
+  ) async {
+    if (value == 'reset') {
+      await _resetProgress();
+      return;
+    }
+    if (loaded == null) return;
+    final unit = loaded.unit;
+    final progress = loaded.progress;
+    switch (value) {
+      case 'gather':
+        _openGather(context, unit, progress);
+      case 'learn-cards':
+        final content = learnContentForUnit(unit.code);
+        if (content == null) return;
+        await Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => LearnCardsPage(content: content)),
+        );
+      case 'collection':
+        await Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => CollectionPage(unit: unit, progress: progress),
+          ),
+        );
+      case 'review-hub':
+        final changed = await Navigator.of(context).push<bool>(
+          MaterialPageRoute(
+            builder: (_) =>
+                ReviewHubPage(unit: unit, progress: progress, store: store),
+          ),
+        );
+        if (changed == true) _reload();
+      case 'knowledge':
+        _showKnowledge(context, unit, progress);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -329,87 +412,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
           ),
           FutureBuilder<_Loaded>(
             future: _future,
-            builder: (context, s) => IconButton(
-              tooltip: '今日集结',
-              icon: const Icon(Icons.campaign),
-              onPressed: s.hasData
-                  ? () => _openGather(context, s.data!.unit, s.data!.progress)
-                  : null,
-            ),
-          ),
-          FutureBuilder<_Loaded>(
-            future: _future,
-            builder: (context, s) {
-              final content = s.hasData
-                  ? learnContentForUnit(s.data!.unit.code)
-                  : null;
-              if (content == null) return const SizedBox.shrink();
-              return IconButton(
-                key: const ValueKey<String>('learn-cards-entry'),
-                tooltip: '讲解卡',
-                icon: const Icon(Icons.menu_book),
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => LearnCardsPage(content: content),
-                  ),
-                ),
-              );
-            },
-          ),
-          FutureBuilder<_Loaded>(
-            future: _future,
-            builder: (context, s) => IconButton(
-              tooltip: '我的收集',
-              icon: const Icon(Icons.collections_bookmark),
-              onPressed: s.hasData
-                  ? () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => CollectionPage(
-                          unit: s.data!.unit,
-                          progress: s.data!.progress,
-                        ),
-                      ),
-                    )
-                  : null,
-            ),
-          ),
-          FutureBuilder<_Loaded>(
-            future: _future,
-            builder: (context, s) => IconButton(
-              key: const ValueKey<String>('review-hub-entry'),
-              tooltip: '复习',
-              icon: const Icon(Icons.history),
-              onPressed: s.hasData
-                  ? () async {
-                      final changed = await Navigator.of(context).push<bool>(
-                        MaterialPageRoute(
-                          builder: (_) => ReviewHubPage(
-                            unit: s.data!.unit,
-                            progress: s.data!.progress,
-                            store: store,
-                          ),
-                        ),
-                      );
-                      if (changed == true) _reload();
-                    }
-                  : null,
-            ),
-          ),
-          FutureBuilder<_Loaded>(
-            future: _future,
-            builder: (context, s) => IconButton(
-              tooltip: '知识点学情',
-              icon: const Icon(Icons.insights),
-              onPressed: s.hasData
-                  ? () =>
-                        _showKnowledge(context, s.data!.unit, s.data!.progress)
-                  : null,
-            ),
-          ),
-          IconButton(
-            tooltip: '重置进度（仅试玩）',
-            icon: const Icon(Icons.restart_alt),
-            onPressed: _resetProgress,
+            builder: (context, s) => _unitMenu(context, s.data),
           ),
         ],
       ),
@@ -426,140 +429,169 @@ class _UnitMapPageState extends State<UnitMapPage> {
           final unit = loaded.unit;
           final progress = loaded.progress;
           final path = progress.path(unit);
-          return ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              if (!unit.isValidated)
-                Card(
-                  color: Colors.amber.shade50,
-                  child: const ListTile(
-                    leading: Icon(Icons.warning_amber),
-                    title: Text('词表待核对（#44），仅供内部试玩'),
-                  ),
-                ),
-              _SummaryCard(summary: UnitSummary.of(unit, progress)),
-              const SizedBox(height: 12),
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SvgPicture.asset(
-                      'assets/art/gate_bg.svg',
-                      height: 140,
-                      fit: BoxFit.cover,
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Row(
-                        children: [
-                          for (final c in unit.characters) ...[
-                            Tooltip(
-                              message: '${c.name}：${c.line}',
-                              child: SvgPicture.asset(
-                                c.asset,
-                                width: 56,
-                                height: 56,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                          ],
-                          const SizedBox(width: 8),
-                          Expanded(child: Text(unit.scenario)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              _decorationStrip(
-                ownedDecorationIds(
-                  unit: unit,
-                  progress: progress,
-                  chestDecorations: loaded.chestDecorations,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Row(
+          return Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 840),
+              child: ListView(
+                padding: const EdgeInsets.all(16),
                 children: [
-                  Expanded(
-                    child: FilledButton.tonalIcon(
-                      icon: const Icon(Icons.movie),
-                      label: const Text('动画开场'),
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              StoryIntroPage(assetPath: widget.assetPath),
-                        ),
+                  if (!unit.isValidated)
+                    Card(
+                      color: Colors.amber.shade50,
+                      child: const ListTile(
+                        leading: Icon(Icons.warning_amber),
+                        title: Text('词表待核对（#44），仅供内部试玩'),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: FilledButton.tonalIcon(
-                      icon: const Icon(Icons.sports_esports),
-                      label: const Text('小游戏'),
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              GameHubPage(assetPath: widget.assetPath),
+                  _SummaryCard(summary: UnitSummary.of(unit, progress)),
+                  const SizedBox(height: 12),
+                  Card(
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SvgPicture.asset(
+                          'assets/art/gate_bg.svg',
+                          height: 140,
+                          fit: BoxFit.cover,
                         ),
-                      ),
-                    ),
-                  ),
-                  // 知识点动画讲解目前只有 Unit 1（EN-T-209）。
-                  if (widget.assetPath.endsWith('unit1.json')) ...[
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: FilledButton.tonalIcon(
-                        key: const ValueKey<String>('concept-entry'),
-                        icon: const Icon(Icons.school),
-                        label: const Text('新学讲解'),
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => const ConceptListPage(),
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  for (final c in unit.characters)
+                                    Tooltip(
+                                      message: '${c.name}：${c.line}',
+                                      child: SvgPicture.asset(
+                                        c.asset,
+                                        width: 56,
+                                        height: 56,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                unit.scenario,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  height: 1.5,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                    ),
-                  ],
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: FilledButton.tonalIcon(
-                      key: const Key('open-question-types'),
-                      icon: const Icon(Icons.extension),
-                      label: const Text('题型挑战'),
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              QuestionTypePage(assetPath: widget.assetPath),
-                        ),
-                      ),
+                      ],
                     ),
                   ),
+                  _decorationStrip(
+                    ownedDecorationIds(
+                      unit: unit,
+                      progress: progress,
+                      chestDecorations: loaded.chestDecorations,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  LayoutBuilder(
+                    builder: (context, c) {
+                      // 手机宽度两列，宽屏四列；按钮不再被挤成逐字竖排。
+                      final cols = c.maxWidth < 600 ? 2 : 4;
+                      final w = (c.maxWidth - 8.0 * (cols - 1)) / cols - 0.5;
+                      Widget entry({required Widget child}) =>
+                          SizedBox(width: w, height: 56, child: child);
+                      return Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          entry(
+                            child: FilledButton.tonalIcon(
+                              icon: const Icon(Icons.movie),
+                              label: const Text('动画开场'),
+                              onPressed: () => Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => StoryIntroPage(
+                                    assetPath: widget.assetPath,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+
+                          entry(
+                            child: FilledButton.tonalIcon(
+                              icon: const Icon(Icons.sports_esports),
+                              label: const Text('小游戏'),
+                              onPressed: () => Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) =>
+                                      GameHubPage(assetPath: widget.assetPath),
+                                ),
+                              ),
+                            ),
+                          ),
+                          // 知识点动画讲解目前只有 Unit 1（EN-T-209）。
+                          if (widget.assetPath.endsWith('unit1.json')) ...[
+                            entry(
+                              child: FilledButton.tonalIcon(
+                                key: const ValueKey<String>('concept-entry'),
+                                icon: const Icon(Icons.school),
+                                label: const Text('新学讲解'),
+                                onPressed: () => Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (_) => const ConceptListPage(),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+
+                          entry(
+                            child: FilledButton.tonalIcon(
+                              key: const Key('open-question-types'),
+                              icon: const Icon(Icons.extension),
+                              label: const Text('题型挑战'),
+                              onPressed: () => Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => QuestionTypePage(
+                                    assetPath: widget.assetPath,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 8),
+                  if (widget.firstLevelLocked)
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 8),
+                      child: Text('完成上一单元的单元验收（90% 通过）后解锁本单元。'),
+                    ),
+                  for (var i = 0; i < path.length; i++)
+                    _LevelTile(
+                      level: path[i],
+                      stars: progress.stars[path[i].id] ?? 0,
+                      unlocked: _unlockedAt(path, i, progress),
+                      onTap: _unlockedAt(path, i, progress)
+                          ? () => _open(unit, progress, path[i])
+                          : null,
+                    ),
+                  // 单元验收位于全部关卡之后。
+                  if (unit.knowledgePoints.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    _acceptanceEntry(unit, progress),
+                  ],
                 ],
               ),
-              const SizedBox(height: 8),
-              if (widget.firstLevelLocked)
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 8),
-                  child: Text('完成上一单元的单元验收（90% 通过）后解锁本单元。'),
-                ),
-              for (var i = 0; i < path.length; i++)
-                _LevelTile(
-                  level: path[i],
-                  stars: progress.stars[path[i].id] ?? 0,
-                  unlocked: _unlockedAt(path, i, progress),
-                  onTap: _unlockedAt(path, i, progress)
-                      ? () => _open(unit, progress, path[i])
-                      : null,
-                ),
-              // 单元验收位于全部关卡之后。
-              if (unit.knowledgePoints.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                _acceptanceEntry(unit, progress),
-              ],
-            ],
+            ),
           );
         },
       ),
@@ -613,6 +645,12 @@ class _LevelTile extends StatelessWidget {
       child: ListTile(
         enabled: unlocked,
         onTap: onTap,
+        minTileHeight: 64,
+        titleTextStyle: theme.textTheme.titleMedium?.copyWith(
+          fontSize: 16,
+          color: unlocked ? null : Colors.grey,
+        ),
+        subtitleTextStyle: theme.textTheme.bodyMedium?.copyWith(fontSize: 13),
         leading: CircleAvatar(
           backgroundColor: unlocked
               ? theme.colorScheme.primary
