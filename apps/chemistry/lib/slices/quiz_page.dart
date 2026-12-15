@@ -76,9 +76,14 @@ class _QuizPageState extends State<QuizPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(widget.title)),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: _finished ? _buildSummary() : _buildQuestion(),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 840),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: _finished ? _buildSummary() : _buildQuestion(),
+          ),
+        ),
       ),
     );
   }
@@ -106,17 +111,35 @@ class _QuizPageState extends State<QuizPage> {
         const SizedBox(height: 12),
         Text(
           q.prompt,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
-        for (var i = 0; i < q.options.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: OutlinedButton(
-              onPressed: answered ? null : () => _choose(i),
-              child: Text(q.options[i]),
-            ),
-          ),
+        // 手机单列、宽屏（内容区≥600）两列；作答按钮高≥48、字号≥18。
+        LayoutBuilder(
+          builder: (context, c) {
+            final twoCols = c.maxWidth >= 600;
+            final w = twoCols ? (c.maxWidth - 8) / 2 : c.maxWidth;
+            return Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (var i = 0; i < q.options.length; i++)
+                  SizedBox(
+                    width: w,
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        alignment: Alignment.centerLeft,
+                        minimumSize: const Size.fromHeight(48),
+                        textStyle: const TextStyle(fontSize: 18),
+                      ),
+                      onPressed: answered ? null : () => _choose(i),
+                      child: Text(q.options[i]),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
         if (answered) ...[
           const SizedBox(height: 8),
           Text(
