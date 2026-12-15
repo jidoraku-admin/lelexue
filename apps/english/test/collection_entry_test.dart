@@ -62,7 +62,11 @@ void main() {
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await tester.pumpAndSettle(const Duration(seconds: 1));
 
-    await tester.tap(find.byTooltip('我的收集'));
+    await tester.tap(find.byKey(const ValueKey<String>('unit-menu')));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byKey(const ValueKey<String>('unit-menu-collection')),
+    );
     await tester.pumpAndSettle();
     expect(
       find.byKey(const ValueKey<String>('collection-album')),

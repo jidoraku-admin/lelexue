@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show ValueKey;
+import 'package:flutter/widgets.dart' show Scrollable;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/progress_store.dart';
 import 'package:lelexue_english/domain/progress.dart';
@@ -47,7 +48,11 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 1));
 
     for (final Level level in unit.levels) {
-      await tester.ensureVisible(find.text(level.title).first);
+      await tester.scrollUntilVisible(
+        find.text(level.title),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text(level.title).first);
       await tester.pumpAndSettle();
