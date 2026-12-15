@@ -12,7 +12,7 @@ class StoryVoice {
 
   /// 剧情文字已重写、配音待 CI 重新生成的章（决定 0080）：这些章暂不播放旧配音，
   /// 重新生成并入库后从此处移除。
-  static const Set<int> staleChapters = {2, 3, 4};
+  static const Set<int> staleChapters = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
   AudioPlayer? _player;
 
