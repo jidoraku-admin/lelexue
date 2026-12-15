@@ -42,7 +42,7 @@ void main() {
   testWidgets('hub 中进入第一章 P1 关卡能读到题目', (tester) async {
     await tester.pumpWidget(_hub());
     await tester.pumpAndSettle();
-    await tester.tap(find.text('P1 赛道测速：刻度尺读数'));
+    await tester.tap(find.text('赛道测速：刻度尺读数'));
     await tester.pumpAndSettle();
     expect(find.text('题目数据读取失败，请稍后再试。'), findsNothing);
     expect(find.textContaining('第 1 / 5 题'), findsOneWidget);

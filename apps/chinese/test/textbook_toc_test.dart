@@ -81,9 +81,13 @@ void main() {
     expect(find.text('第 1 课 大青树下的小学'), findsOneWidget);
     expect(find.text('第 2 课 花的学校'), findsOneWidget);
     expect(find.text('第 3 课 不懂就要问'), findsOneWidget);
-    // 剧情入口改放进对应课内（CH-64-b），单元页不再重复排列。
+    // 剧情入口放进对应课内，单元页不再重复排列（CH-64-b）。
     expect(find.text('第 1 课 大青树下的小学 · 剧情'), findsNothing);
-    expect(find.byKey(const ValueKey('content-width')), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('lesson-1')));
+    await t.pumpAndSettle();
+    expect(find.text('第 1 课 大青树下的小学 · 剧情'), findsOneWidget);
+    // 宽屏内容区最大宽 840 居中。
+    expect(t.getSize(find.byKey(const ValueKey('content-width'))).width, 840);
   });
 
   testWidgets('测试环境全部解锁：第二单元可直接进入', (t) async {
@@ -96,6 +100,9 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('三年级上册 · 第二单元'), findsOneWidget);
     expect(find.text('第 4 课 古诗三首'), findsOneWidget);
+    expect(find.text('第二单元 · 剧情'), findsNothing);
+    await t.tap(find.byKey(const ValueKey('lesson-4')));
+    await t.pumpAndSettle();
     expect(find.text('第二单元 · 剧情'), findsOneWidget);
   });
 }

@@ -12,11 +12,14 @@ Map<String, dynamic> _json(String p) =>
     jsonDecode(File(p).readAsStringSync()) as Map<String, dynamic>;
 
 ChineseMastery _mastery() => ChineseMastery.fromJson(
-    _json('mastery-rules/chinese.json'), _json('mastery-rules/chinese-xp.json'));
+  _json('mastery-rules/chinese.json'),
+  _json('mastery-rules/chinese-xp.json'),
+);
 
 void main() {
   final map = ChineseKnowledgeMap.fromJson(
-      _json('assets/data/chinese-knowledge-points.json'));
+    _json('assets/data/chinese-knowledge-points.json'),
+  );
 
   test('每个单元的字词题都映射到合法知识点编号', () {
     for (var u = 1; u <= 8; u++) {
@@ -57,7 +60,9 @@ void main() {
     final k3 = map.kpFor(1, 'match', 'song'); // 第 3 课
     expect(k1, isNot(k3));
     final pub = ChineseMasteryPublisher(
-        userId: UserId('u-1'), sender: (_) async {});
+      userId: UserId('u-1'),
+      sender: (_) async {},
+    );
     for (var i = 0; i < 5; i++) {
       final u = g.record(m, k1, 'match', true);
       pub.enqueueUpdate(k1, u);
@@ -78,8 +83,10 @@ void main() {
     expect(back.states[k]!.answers.length, 1);
     expect(back.states[k]!.answers.single.application, isTrue);
     expect(
-        ChineseGrowth.tryParse(
-            '{"version":1,"xp":0,"states":{"u1.match":{"stars":1,"answers":[]}}}'),
-        isNotNull);
+      ChineseGrowth.tryParse(
+        '{"version":1,"xp":0,"states":{"u1.match":{"stars":1,"answers":[]}}}',
+      ),
+      isNotNull,
+    );
   });
 }

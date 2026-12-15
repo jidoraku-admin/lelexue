@@ -199,14 +199,14 @@ class ChineseEntry extends StatefulWidget {
 }
 
 class _ChineseEntryState extends State<ChineseEntry> {
+  /// 未成年人模式提示是否已被关闭（一次性提示，CH-64-b）。
+  bool _noticeDismissed = false;
+
   int _unit = currentChineseUnit;
   late Future<ChineseUnitData> _data = _loadUnit(_unit);
 
   /// 当前打开的课（null 表示在单元的课列表页；CH-63-c：单元 → 课 → 该课掌握步骤）。
   int? _lesson;
-
-  /// 未成年人模式提示：一次性显示，关闭后不再占位。
-  bool _noticeClosed = false;
 
   /// 当前单元的词语接龙题（异步读入；按课筛选后进入接龙）。
   List<WordChainRound> _rounds = const [];
@@ -382,62 +382,39 @@ class _ChineseEntryState extends State<ChineseEntry> {
     );
   }
 
-  /// 左对齐入口卡片：标题≥16、副标题≥13、行高≥56，右侧显示星级或进度。
+  /// 左对齐入口卡片：标题≥16、副标题≥13、行高≥56，右侧显示星级或进度（CH-64-b）。
   Widget _entryCard({
     required Key key,
     required String title,
     required VoidCallback? onTap,
     String? subtitle,
     String? trailing,
-    IconData? icon,
-    Key? iconKey,
   }) {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
-      child: InkWell(
+      child: ListTile(
         key: key,
+        minTileHeight: 56,
+        enabled: onTap != null,
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Row(
-              children: [
-                if (icon != null) ...[
-                  Icon(icon, key: iconKey),
-                  const SizedBox(width: 12),
-                ],
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        title,
-                        textAlign: TextAlign.left,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      if (subtitle != null)
-                        Text(
-                          subtitle,
-                          textAlign: TextAlign.left,
-                          style: const TextStyle(fontSize: 13),
-                        ),
-                    ],
-                  ),
-                ),
-                if (trailing != null)
-                  Text(trailing, style: const TextStyle(fontSize: 16)),
-                if (onTap != null) const Icon(Icons.chevron_right),
-              ],
-            ),
-          ),
-        ),
+        title: Text(title, style: const TextStyle(fontSize: 16)),
+        subtitle: subtitle == null
+            ? null
+            : Text(subtitle, style: const TextStyle(fontSize: 13)),
+        trailing: trailing == null
+            ? const Icon(Icons.chevron_right)
+            : Text(trailing, style: const TextStyle(fontSize: 14)),
       ),
     );
+  }
+
+  /// 剧情章放进对应课：第 1 单元每课一章；其他单元的单元剧情放在该单元第一课。
+  List<int> _storiesOfLesson(int unit, int lesson) {
+    if (unit == 1) return lesson <= 3 ? [lesson] : const [];
+    final lessons = chineseTextbookLessons[unit];
+    return lessons != null && lessons.isNotEmpty && lessons.first.no == lesson
+        ? storyChaptersOf(unit)
+        : const [];
   }
 
   String _lessonLabel(int unit, int lesson) {
@@ -503,27 +480,42 @@ class _ChineseEntryState extends State<ChineseEntry> {
         ? (_done[_unit]?.contains(step) ?? false)
         : lessonStepDone(_done[_unit] ?? const {}, lesson, step);
     final anim = conceptAnimationFor(step);
-    return Row(
-      children: [
-        Expanded(
-          child: _entryCard(
-            key: ValueKey('step-$step'),
-            onTap: onPressed,
-            icon: done ? Icons.check_circle : Icons.radio_button_unchecked,
-            iconKey: ValueKey('step-$step-${done ? 'done' : 'todo'}'),
-            title: label,
-            subtitle: onPressed == null ? '题目补充中' : null,
-            trailing: stars > 0 ? '★' * stars : null,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        children: [
+          Expanded(
+            child: ElevatedButton.icon(
+              key: ValueKey('step-$step'),
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size.fromHeight(56),
+                alignment: Alignment.centerLeft,
+                textStyle: const TextStyle(fontSize: 16),
+              ),
+              onPressed: onPressed,
+              icon: Icon(
+                done ? Icons.check_circle : Icons.radio_button_unchecked,
+                key: ValueKey('step-$step-${done ? 'done' : 'todo'}'),
+              ),
+              label: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  onPressed == null
+                      ? '$label（题目补充中）'
+                      : (stars > 0 ? '$label  ${'★' * stars}' : label),
+                ),
+              ),
+            ),
           ),
-        ),
-        if (anim != null)
-          TextButton(
-            key: ValueKey('anim-$step'),
-            // 首次进入不强制播放，学生主动点「看动画」（脚本：交互与接入约束）。
-            onPressed: () => _push(ConceptAnimationPage(animation: anim)),
-            child: const Text('看动画'),
-          ),
-      ],
+          if (anim != null)
+            TextButton(
+              key: ValueKey('anim-$step'),
+              // 首次进入不强制播放，学生主动点「看动画」（脚本：交互与接入约束）。
+              onPressed: () => _push(ConceptAnimationPage(animation: anim)),
+              child: const Text('看动画'),
+            ),
+        ],
+      ),
     );
   }
 
@@ -721,31 +713,22 @@ class _ChineseEntryState extends State<ChineseEntry> {
                     children: [
                       _unitBar(),
                       const SizedBox(height: 12),
-                      if (!_noticeClosed &&
+                      if (!_noticeDismissed &&
                           MinorModeScope.of(context).noticeText != null)
-                        Card(
-                          margin: const EdgeInsets.only(bottom: 12),
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 16),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    MinorModeScope.of(context).noticeText!,
-                                    key: const ValueKey('minor-notice'),
-                                    style: const TextStyle(fontSize: 13),
-                                  ),
-                                ),
-                                IconButton(
-                                  key: const ValueKey('minor-notice-close'),
-                                  tooltip: '知道了',
-                                  icon: const Icon(Icons.close),
-                                  onPressed: () =>
-                                      setState(() => _noticeClosed = true),
-                                ),
-                              ],
-                            ),
+                        MaterialBanner(
+                          key: const ValueKey('minor-notice-banner'),
+                          content: Text(
+                            MinorModeScope.of(context).noticeText!,
+                            key: const ValueKey('minor-notice'),
                           ),
+                          actions: [
+                            TextButton(
+                              key: const ValueKey('minor-notice-dismiss'),
+                              onPressed: () =>
+                                  setState(() => _noticeDismissed = true),
+                              child: const Text('知道了'),
+                            ),
+                          ],
                         ),
                       if (_book
                           .planToday(widget.clock())
@@ -778,9 +761,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
                           ),
                         ),
                       if (_lesson == null) ...[
-                        if (unit != 1)
-                          for (final c in storyChaptersOf(unit))
-                            _storyButton(context, c),
                         _lessonList(data),
                         _stepButton(
                           'reading',
@@ -805,9 +785,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
                           key: const ValueKey('lesson-title'),
                         ),
                         const SizedBox(height: 12),
-                        if (unit == 1 &&
-                            storyChaptersOf(unit).contains(_lesson!))
-                          _storyButton(context, _lesson!),
+                        for (final c in _storiesOfLesson(unit, _lesson!))
+                          _storyButton(context, c),
                         ..._lessonSteps(data, _lesson!),
                       ],
                     ],
