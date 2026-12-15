@@ -11,10 +11,12 @@ void main() {
   final lists = jsonDecode(
     File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync(),
   ) as Map<String, dynamic>;
-  final allowed =
+  final tableChars =
       (lists['shiziBiao_p109_p111'] as String) +
       (lists['xiezibiao_p112_p113'] as String);
-  final punct = RegExp(r'[，。！？：、“”\s]');
+  // 正文可用字：字表 + 本章补充常用字（决定 0080）。
+  final allowed = tableChars + (story['commonChars'] as String);
+  final punct = RegExp(r'[，。！？：；、“”\s]');
 
   String body() {
     var t = (story['lines'] as List).join('\n');

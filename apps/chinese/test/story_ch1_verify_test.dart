@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// 2. 豁免名单逐项复核；
 /// 3. 本章生字与 chinese.md 第 4 节、unit1-chars.json 第 1 课一致；
 /// 4. 记录正文用到的他课字（属字表，符合 0039 裁-8 判据）。
-const _otherLessonChars = '茂密凉爽落跌朗挑准返荣努奋';
+const _otherLessonChars = '准凉努奋密朗爽茂落跌';
 const _exemptOutsideTable = '字之森种';
 
 void main() {
@@ -22,9 +22,18 @@ void main() {
   final unit = jsonDecode(
     File('../../docs/data/chinese-g3a-unit1-chars.json').readAsStringSync(),
   ) as Map<String, dynamic>;
-  final allowed =
+  final tableChars =
       (lists['shiziBiao_p109_p111'] as String) +
       (lists['xiezibiao_p112_p113'] as String);
+  final commonList =
+      (jsonDecode(
+            File('../../docs/data/chinese-story-common-chars.json')
+                .readAsStringSync(),
+          ) as Map<String, dynamic>)['chars']
+          as String;
+  final common = story['commonChars'] as String;
+  // 正文可用字：字表 + 本章补充常用字（决定 0080）。
+  final allowed = tableChars + common;
   final newChars = story['newChars'] as String;
 
   Set<String> bodyChars() {
@@ -32,9 +41,14 @@ void main() {
     for (final e in (story['exempt'] as List)) {
       t = t.replaceAll(e as String, '');
     }
-    t = t.replaceAll(RegExp(r'[，。！？：、“”\s]'), '');
+    t = t.replaceAll(RegExp(r'[，。！？：；、“”\s]'), '');
     return t.runes.map(String.fromCharCode).toSet();
   }
+
+  test('补充常用字属于共用名单，且不与字表重复', () {
+    expect(common.split('').every(commonList.contains), isTrue);
+    expect(common.split('').where(tableChars.contains), isEmpty);
+  });
 
   test('正文每个字都属字表', () {
     final out = bodyChars().where((c) => !allowed.contains(c)).toList();
@@ -45,7 +59,7 @@ void main() {
     expect(story['exempt'], ['小芽', '大青爷爷', '字之森', '字种子', '{玩家}']);
     final inTable = _exemptOutsideTable
         .split('')
-        .where(allowed.contains)
+        .where(tableChars.contains)
         .toList();
     expect(inTable, isEmpty);
   });
@@ -68,9 +82,12 @@ void main() {
     expect(cell, newChars);
   });
 
-  test('正文用到的他课字固定为 13 个，且都在字表内', () {
-    final other = bodyChars().where((c) => !newChars.contains(c)).toList()
-      ..sort();
+  test('正文用到的他课字固定为 10 个，且都在字表内', () {
+    final other =
+        bodyChars()
+            .where((c) => !newChars.contains(c) && !common.contains(c))
+            .toList()
+          ..sort();
     final expected = _otherLessonChars.split('')..sort();
     expect(other, expected);
   });
