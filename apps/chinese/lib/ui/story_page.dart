@@ -10,10 +10,14 @@ class StoryVoice {
   /// 测试环境没有音频插件时可关闭。
   static bool enabled = true;
 
+  /// 剧情文字已重写、配音待 CI 重新生成的章（决定 0080）：这些章暂不播放旧配音，
+  /// 重新生成并入库后从此处移除。
+  static const Set<int> staleChapters = {2, 3, 4};
+
   AudioPlayer? _player;
 
   Future<void> play(int chapter, int line) async {
-    if (!enabled) return;
+    if (!enabled || staleChapters.contains(chapter)) return;
     final file =
         'assets/voice/ch$chapter/ch$chapter-${(line + 1).toString().padLeft(2, '0')}.mp3';
     try {
