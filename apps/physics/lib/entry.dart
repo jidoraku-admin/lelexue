@@ -540,7 +540,16 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         textStyle: const TextStyle(fontSize: 16),
       ),
-      child: Align(alignment: Alignment.centerLeft, child: Text(i.label)),
+      child: Row(
+        children: [
+          Expanded(child: Text(i.label)),
+          const SizedBox(width: 8),
+          // 右侧状态：可进入显示箭头，未开放显示「未开放」。
+          i.onTap == null
+              ? const Text('未开放', style: TextStyle(fontSize: 13))
+              : const Icon(Icons.chevron_right),
+        ],
+      ),
     ),
   );
 
