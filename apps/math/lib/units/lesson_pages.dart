@@ -3,6 +3,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../unlock/island_unlock.dart' show mathUnlockAll;
+import '../layout/math_layout.dart';
 import 'lesson_manifest.dart';
 import 'lesson_progress.dart';
 
@@ -147,14 +148,16 @@ class _LessonListPageState extends State<LessonListPage> {
         final awarded = widget.awardedKeys();
         int starsOf(LessonSpec l) =>
             lessonStars(l, awarded, kpsWithItems: catalog.kpsWithItems);
-        return ListView(
-          key: Key('lesson-list-${widget.unitNo}'),
-          padding: const EdgeInsets.all(16),
-          children: [
-            for (final lesson in lessonsOfUnit(widget.unitNo))
-              if (catalog.stepsOf(lesson).isNotEmpty)
-                _tile(catalog, lesson, starsOf, awarded),
-          ],
+        return MathContentWidth(
+          child: ListView(
+            key: Key('lesson-list-${widget.unitNo}'),
+            padding: const EdgeInsets.all(16),
+            children: [
+              for (final lesson in lessonsOfUnit(widget.unitNo))
+                if (catalog.stepsOf(lesson).isNotEmpty)
+                  _tile(catalog, lesson, starsOf, awarded),
+            ],
+          ),
         );
       },
     );
@@ -168,28 +171,25 @@ class _LessonListPageState extends State<LessonListPage> {
   ) {
     final open = isLessonUnlocked(lesson, starsOf, unlockAll: widget.unlockAll);
     final stars = starsOf(lesson);
-    return Card(
-      child: ListTile(
-        key: Key('math-lesson-${lesson.unitNo}-${lesson.lessonNo}'),
-        leading: Icon(open ? Icons.menu_book : Icons.lock),
-        title: Text('第 ${lesson.lessonNo} 课 ${lesson.name}'),
-        subtitle: Text(
-          open ? starText(stars) : '先拿到上一课的 1★ 再来',
-          key: Key('lesson-stars-${lesson.unitNo}-${lesson.lessonNo}'),
-        ),
-        onTap: () {
-          if (!open) {
-            ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-              const SnackBar(
-                key: Key('lesson-locked-toast'),
-                content: Text('先拿到上一课的 1★，这一课就开放啦。'),
-              ),
-            );
-            return;
-          }
-          _openLesson(catalog, lesson);
-        },
-      ),
+    return MathEntryCard(
+      key: Key('math-lesson-${lesson.unitNo}-${lesson.lessonNo}'),
+      leading: open ? Icons.menu_book : Icons.lock,
+      title: '第 ${lesson.lessonNo} 课 ${lesson.name}',
+      subtitle: open ? '点开选择练习步骤' : '先拿到上一课的 1★ 再来',
+      trailing: open ? starText(stars) : null,
+      trailingKey: Key('lesson-stars-${lesson.unitNo}-${lesson.lessonNo}'),
+      onTap: () {
+        if (!open) {
+          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+            const SnackBar(
+              key: Key('lesson-locked-toast'),
+              content: Text('先拿到上一课的 1★，这一课就开放啦。'),
+            ),
+          );
+          return;
+        }
+        _openLesson(catalog, lesson);
+      },
     );
   }
 }
@@ -212,19 +212,20 @@ class LessonStepsPage extends StatelessWidget {
     final steps = catalog.stepsOf(lesson);
     return Scaffold(
       appBar: AppBar(title: Text('第 ${lesson.lessonNo} 课 ${lesson.name}')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          for (final kind in steps) ...[
-            ElevatedButton(
-              key: Key('lesson-step-${kind.name}'),
-              onPressed: () =>
-                  openStep(lesson, kind, catalog.filtered(lesson, kind)),
-              child: Text(kind.label),
-            ),
-            const SizedBox(height: 12),
+      body: MathContentWidth(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            for (final kind in steps)
+              MathEntryCard(
+                key: Key('lesson-step-${kind.name}'),
+                leading: Icons.play_circle_outline,
+                title: kind.label,
+                onTap: () =>
+                    openStep(lesson, kind, catalog.filtered(lesson, kind)),
+              ),
           ],
-        ],
+        ),
       ),
     );
   }

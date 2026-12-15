@@ -12,6 +12,7 @@ import 'build/build_page.dart';
 import 'build/fraction_page.dart';
 import 'build/length_page.dart';
 import 'build/occlusion_page.dart';
+import 'layout/math_layout.dart';
 import 'mastery/mastery_publisher.dart';
 import 'mastery/mastery_tracker.dart';
 import 'progress/math_progress.dart';
@@ -398,35 +399,37 @@ class _MathEntryState extends State<MathEntry> {
           onPressed: onExit,
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(
-            '等级 ${_ledger.level}｜经验 ${_ledger.xp}',
-            key: const Key('math-level'),
-          ),
-          const SizedBox(height: 8),
-          XpBar(progress: xpProgress(_ledger.xp, _ledger.config.xpPerLevel)),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            key: const Key('math-unit01'),
-            onPressed: () => _openUnit(unitSpecFor(1)!),
-            child: Text(unitSpecFor(1)!.entryText),
-          ),
-          const SizedBox(height: 12),
-          for (final u in mathUnitManifest.where((u) => u.unitNo > 1)) ...[
-            ElevatedButton(
-              key: Key('math-island-${u.unitNo}'),
-              onPressed: () => _openIsland(u),
-              child: Text(
-                _unlocks.isUnlocked(u.unitNo, _ledger.level)
+      body: MathContentWidth(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Text(
+              '等级 ${_ledger.level}｜经验 ${_ledger.xp}',
+              key: const Key('math-level'),
+              style: const TextStyle(fontSize: 16),
+            ),
+            const SizedBox(height: 8),
+            XpBar(progress: xpProgress(_ledger.xp, _ledger.config.xpPerLevel)),
+            const SizedBox(height: 12),
+            MathEntryCard(
+              key: const Key('math-unit01'),
+              leading: Icons.menu_book,
+              title: unitSpecFor(1)!.entryText,
+              onTap: () => _openUnit(unitSpecFor(1)!),
+            ),
+            for (final u in mathUnitManifest.where((u) => u.unitNo > 1))
+              MathEntryCard(
+                key: Key('math-island-${u.unitNo}'),
+                leading: _unlocks.isUnlocked(u.unitNo, _ledger.level)
+                    ? Icons.menu_book
+                    : Icons.lock,
+                title: _unlocks.isUnlocked(u.unitNo, _ledger.level)
                     ? '${mathUnitLabel(u.unitNo)} ${u.title}'
                     : '${mathUnitLabel(u.unitNo)} ${u.title}（升到 ${_unlocks.levelFor(u.unitNo)} 级开放）',
+                onTap: () => _openIsland(u),
               ),
-            ),
-            const SizedBox(height: 12),
           ],
-        ],
+        ),
       ),
     );
   }
