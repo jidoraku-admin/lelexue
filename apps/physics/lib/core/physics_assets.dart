@@ -41,8 +41,28 @@ Future<String> loadPhysicsString(String key) async {
 }
 
 /// 给物理入口包一层资源包，使 DefaultAssetBundle、Image.asset、SvgPicture.asset 在 hub 中也能读到物理资源。
-Widget withPhysicsAssets(Widget child) =>
-    DefaultAssetBundle(bundle: PhysicsAssetBundle(), child: child);
+Widget withPhysicsAssets(Widget child) => DefaultAssetBundle(
+  bundle: PhysicsAssetBundle(),
+  child: PhysicsContentWidth(child: child),
+);
+
+/// 宽屏内容区最大宽（五科统一口径，PH-IN-12）。
+const physicsMaxContentWidth = 840.0;
+
+/// 全局内容区：最大宽 [physicsMaxContentWidth] 并居中，窄屏不受影响，不再整屏拉伸。
+class PhysicsContentWidth extends StatelessWidget {
+  const PhysicsContentWidth({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: physicsMaxContentWidth),
+      child: child,
+    ),
+  );
+}
 
 /// 物理内部打开新页面用的路由：新页面挂在外层（hub）Navigator 下，
 /// 不在 [withPhysicsAssets] 之内，须在路由里再包一层，否则 hub 中读不到题库。

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
 import 'concept/concept_player.dart';
+import 'core/physics_assets.dart';
 import 'concept/k1_ruler_shots.dart';
 import 'effects/first_clear_effect.dart';
 import 'data/ch01_questions.dart';
@@ -22,6 +23,7 @@ class PhysicsFirstSliceApp extends StatelessWidget {
     return MaterialApp(
       title: '乐乐学 · 物理 第一章',
       theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
+      builder: (_, child) => PhysicsContentWidth(child: child!),
       home: Ch01Loader(builder: (_, q) => FirstSlicePage(questions: q.p1)),
     );
   }
