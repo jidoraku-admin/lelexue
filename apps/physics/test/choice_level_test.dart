@@ -107,6 +107,8 @@ void main() {
       await tester.pumpWidget(_entry());
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(find.text('第二章 概念关：声音的产生与传播'), 100);
+      await tester.ensureVisible(find.text('第二章 概念关：声音的产生与传播'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('第二章 概念关：声音的产生与传播'));
       await tester.pumpAndSettle();
       expect(find.byType(ChoiceLevelPage), findsOneWidget);
