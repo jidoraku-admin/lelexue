@@ -1,0 +1,631 @@
+{
+  "unit": "u05",
+  "itemType": "complete_dialogue",
+  "validation": "not_checked: Unit 5 原文核对完成前保持 not_checked",
+  "questions": [
+    {
+      "id": "english.g3.v1.u05.cd001",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Let's buy some milk.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Goodbye!"
+        },
+        {
+          "text": "OK!"
+        },
+        {
+          "text": "Sorry, I don't have a pen."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "同意别人的提议说 OK!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u05.cd002",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k001"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: What do we buy? Let's buy some tea.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "No, I don't."
+        },
+        {
+          "text": "It's a gift for you."
+        },
+        {
+          "text": "OK. Let's buy some water too."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "同意之后补充 Let's buy some ___ too."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u05.cd003",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Let's buy some apples.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Yes, I do."
+        },
+        {
+          "text": "You're welcome."
+        },
+        {
+          "text": "OK. Let's buy some bananas too."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "同意并补充用 too。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u05.cd004",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k002"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Let's buy some juice and milk.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Sorry, I can't find it."
+        },
+        {
+          "text": "OK. Let's buy some water too."
+        },
+        {
+          "text": "I like my friend."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "同意并补充要买的东西。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u05.cd005",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: ____\nB: Yes, I do."
+      },
+      "options": [
+        {
+          "text": "Let's buy some milk."
+        },
+        {
+          "text": "Do you like oranges?"
+        },
+        {
+          "text": "Who is she?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "Yes, I do. 回答的是 Do you like ...?"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u05.cd006",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Do you like grapes?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Yes, he is."
+        },
+        {
+          "text": "It's a ball."
+        },
+        {
+          "text": "Yes, I do."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "喜欢就说 Yes, I do."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u05.cd007",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k003"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Do you like lemons?\nB: ____ I like lemons."
+      },
+      "options": [
+        {
+          "text": "No, I don't."
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "Yes, I do."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "后一句说喜欢柠檬，前一句要肯定回答。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u05.cd008",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k004"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Do you like pears?\nB: Yes, I do. ____"
+      },
+      "options": [
+        {
+          "text": "Goodbye!"
+        },
+        {
+          "text": "Do you like pears too?"
+        },
+        {
+          "text": "Sorry, I don't have a pen."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "回答后可以反问对方。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u05.cd009",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Do you like bananas?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Yes, she is."
+        },
+        {
+          "text": "Let's buy some tea."
+        },
+        {
+          "text": "No, I don't."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "不喜欢要说 No, I don't."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u05.cd010",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k005"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Do you like milk?\nB: No, I don't. ____"
+      },
+      "options": [
+        {
+          "text": "I like my pencil box."
+        },
+        {
+          "text": "I like juice."
+        },
+        {
+          "text": "It's a kite."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "说不喜欢之后可以说出自己喜欢的东西。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u05.cd011",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Do you like tea?\nB: ____ I like water."
+      },
+      "options": [
+        {
+          "text": "Yes, I do."
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "No, I don't."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "后一句说喜欢水，说明前一句是不喜欢茶。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u05.cd012",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k005"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Let's buy some apples.\nB: ____ Let's buy some pears."
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "I don't like apples."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "不喜欢苹果，说出来再提别的建议。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u05.cd013",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: What do you want to drink?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "She is tall."
+        },
+        {
+          "text": "Goodbye."
+        },
+        {
+          "text": "Some water, please."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "回答想喝什么，直接说东西。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u05.cd014",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k002"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Let's buy some bread.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "No, you are tall."
+        },
+        {
+          "text": "It's my birthday."
+        },
+        {
+          "text": "OK. Let's buy some milk too."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "同意并补充，是 Let's 句型的常见回应。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u05.cd015",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Do you like oranges, Tom?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Yes, you do."
+        },
+        {
+          "text": "I can't find it."
+        },
+        {
+          "text": "Yes, I do."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "问 you，回答要用 I。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u05.cd016",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u05.k004"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: I like apples. Do you like apples?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "No, it's a pen."
+        },
+        {
+          "text": "Yes, you're welcome."
+        },
+        {
+          "text": "Yes, I do. Me too!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "也喜欢苹果，可以说 Me too!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    }
+  ]
+}

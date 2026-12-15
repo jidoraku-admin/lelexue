@@ -41,7 +41,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u06.lc002",
@@ -80,7 +81,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u06.lc003",
@@ -119,7 +121,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u06.lc004",
@@ -158,7 +161,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u06.lc005",
@@ -197,7 +201,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u06.lc006",
@@ -236,7 +241,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u06.lc007",
@@ -275,7 +281,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u06.lc008",
@@ -314,7 +321,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u06.lc009",
@@ -353,7 +361,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u06.lc010",
@@ -392,7 +401,328 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.v1.u06.lc011",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Have some noodles.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "说自己想吃面条"
+    },
+    {
+     "text": "说不喜欢面条"
+    },
+    {
+     "text": "请人吃面条"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Have some ... 是请对方吃。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.v1.u06.lc012",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "I like bread and milk.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "问喜不喜欢面包"
+    },
+    {
+     "text": "说喜欢面包和牛奶"
+    },
+    {
+     "text": "说不喜欢牛奶"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "I like ... 是“我喜欢……”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.v1.u06.lc013",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "I want some eggs for dinner.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "说晚饭想吃鸡蛋"
+    },
+    {
+     "text": "问晚饭吃什么"
+    },
+    {
+     "text": "说不喜欢鸡蛋"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "want 是想要。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.v1.u06.lc014",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "You need some vegetables.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "说不喜欢蔬菜"
+    },
+    {
+     "text": "请人吃蔬菜"
+    },
+    {
+     "text": "提醒需要蔬菜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "need 是需要。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.v1.u06.lc015",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Thank you. But I don't like rice.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "说喜欢米饭"
+    },
+    {
+     "text": "道谢，礼貌说不喜欢米饭"
+    },
+    {
+     "text": "要吃米饭"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "先道谢，再用 But 说不喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.v1.u06.lc016",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Thank you. But I don't like chicken.",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "说想吃鸡肉"
+    },
+    {
+     "text": "问鸡肉在哪里"
+    },
+    {
+     "text": "道谢，礼貌说不喜欢鸡肉"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "礼貌拒绝：Thank you. But I don't like ..."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.v1.u06.lc017",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "What about some fish?",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "说不喜欢鱼"
+    },
+    {
+     "text": "建议吃鱼"
+    },
+    {
+     "text": "问鱼多少钱"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "What about ...? 用来提建议。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.v1.u06.lc018",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.v1.u06.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "audio": "I don't like fish. What about eggs?",
+    "text": "听一听，说话人在做什么？"
+   },
+   "options": [
+    {
+     "text": "说喜欢鱼"
+    },
+    {
+     "text": "说想吃鸡蛋和鱼"
+    },
+    {
+     "text": "说不喜欢鱼，建议吃鸡蛋"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "先说不喜欢，再用 What about 提别的建议。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }

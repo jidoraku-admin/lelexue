@@ -1,0 +1,631 @@
+{
+  "unit": "u03",
+  "itemType": "complete_dialogue",
+  "validation": "not_checked: Unit 3 原文核对完成前保持 not_checked",
+  "questions": [
+    {
+      "id": "english.g3.v1.u03.cd001",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: What's this?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "It's a ball."
+        },
+        {
+          "text": "You're welcome."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "问这是什么，用 It's a ___. 回答。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u03.cd002",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k001"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: What's this? It's round and red.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "It's a nice day."
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "It's a ball."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "圆圆的红色玩具，可以回答 It's a ball."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u03.cd003",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Is this a kite?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Yes, it's a kite."
+        },
+        {
+          "text": "Yes, I have a pen."
+        },
+        {
+          "text": "Goodbye."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "回答是不是风筝，用 it's a kite 说明东西。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u03.cd004",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k002"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: What's this?\nB: It's a doll.\nA: ____"
+      },
+      "options": [
+        {
+          "text": "Sorry, I don't have a pen."
+        },
+        {
+          "text": "Good night!"
+        },
+        {
+          "text": "It's a nice doll!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "知道是娃娃后可以夸一句 It's a nice doll!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u03.cd005",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: ____\nB: Sure, here you are."
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Can I play with your toy doll?"
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "借玩具来玩，问 Can I play with your toy ___?"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u03.cd006",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Can I play with your ball?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "It's a kite."
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "同意别人一起玩，说 Sure, here you are."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u03.cd007",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k003"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Can I play with your bike?\nB: Sure, here you are.\nA: ____"
+      },
+      "options": [
+        {
+          "text": "Sorry!"
+        },
+        {
+          "text": "Thank you!"
+        },
+        {
+          "text": "It's a ball."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "别人同意借玩具，要说 Thank you!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u03.cd008",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k004"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Can I play with your kite?\nB: ____ Let's play together."
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "I can't find my pencil."
+        },
+        {
+          "text": "Good night!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "同意之后一起玩，先说 Sure, here you are."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u03.cd009",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Look! I have a new bike!\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Sorry, I don't have a bike."
+        },
+        {
+          "text": "It's so nice!"
+        },
+        {
+          "text": "Goodbye!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "别人展示新东西，要夸赞 It's so nice!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u03.cd010",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: It's a gift for you.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Me too!"
+        },
+        {
+          "text": "I can't find it."
+        },
+        {
+          "text": "Thank you!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "收到礼物要道谢。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u03.cd011",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: I have a big cake. Let's share it.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Sorry, I can't find my pen."
+        },
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "OK! Thank you!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "对方说一起分享，B 可以接受并道谢。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u03.cd012",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Happy birthday!\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Good morning!"
+        },
+        {
+          "text": "Sorry!"
+        },
+        {
+          "text": "Thank you!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "别人祝你生日快乐，回应 Thank you!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u03.cd013",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: It's Amy's birthday today. What do I say?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Good night, Amy!"
+        },
+        {
+          "text": "Happy birthday, Amy!"
+        },
+        {
+          "text": "Me too, Amy!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "给过生日的人说 Happy birthday!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u03.cd014",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k005"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Look! It's a toy car.\nB: ____ Can I play with it?"
+      },
+      "options": [
+        {
+          "text": "Goodbye!"
+        },
+        {
+          "text": "I can't find it."
+        },
+        {
+          "text": "It's so nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "先夸一句再提出一起玩。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u03.cd015",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k006"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: It's a gift for you, Tom. Happy birthday!\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Sorry, I don't have a gift."
+        },
+        {
+          "text": "You're welcome!"
+        },
+        {
+          "text": "Thank you! It's so nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "收礼物后道谢并夸赞。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u03.cd016",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u03.k007"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Happy birthday!\nB: Thank you!\nA: ____"
+      },
+      "options": [
+        {
+          "text": "What's this?"
+        },
+        {
+          "text": "Good night."
+        },
+        {
+          "text": "It's a gift for you."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "祝福之后可以送上礼物。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    }
+  ]
+}

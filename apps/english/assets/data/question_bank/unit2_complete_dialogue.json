@@ -1,0 +1,631 @@
+{
+  "unit": "u02",
+  "itemType": "complete_dialogue",
+  "validation": "not_checked: Unit 2 原文核对完成前保持 not_checked",
+  "questions": [
+    {
+      "id": "english.g3.v1.u02.cd001",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: I have a new pencil.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Me too!"
+        },
+        {
+          "text": "You're welcome!"
+        },
+        {
+          "text": "Goodbye!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "对方说自己有铅笔，我也有时回应 Me too!。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u02.cd002",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k001"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: I have a ruler and a pen.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Sorry, I don't have a pen."
+        },
+        {
+          "text": "I have a ruler too. Me too!"
+        },
+        {
+          "text": "Good night!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "A 说自己有物品，B 用 Me too 表示同样有。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u02.cd003",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Where is my eraser? I can't find my eraser.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "It's here! Look!"
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "Good morning!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "同学找不到橡皮，可以帮忙说 It's here! 指出在哪里。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u02.cd004",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k002"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Oh no! ____\nB: Look in your bag."
+      },
+      "options": [
+        {
+          "text": "I have a pencil."
+        },
+        {
+          "text": "I can't find my crayon."
+        },
+        {
+          "text": "You're welcome."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "后一句让他去书包里找，说明前面在说找不到东西。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u02.cd005",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: ____\nB: Sure, here you are."
+      },
+      "options": [
+        {
+          "text": "Can I use your ruler?"
+        },
+        {
+          "text": "I have a ruler."
+        },
+        {
+          "text": "It's nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "B 回答 Sure, here you are. 是在同意借东西，A 要先问 Can I use ...?"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u02.cd006",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Can I use your pen?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "I can't find it."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "同意借给别人时说 Sure, here you are."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u02.cd007",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k005"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Can I use your crayon?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "Sorry, I don't have a crayon."
+        },
+        {
+          "text": "Me too!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "B 没有蜡笔，要礼貌地说 Sorry, I don't have a crayon."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u02.cd008",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k003"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: I can't find my pencil. ____\nB: Sure, here you are."
+      },
+      "options": [
+        {
+          "text": "Goodbye!"
+        },
+        {
+          "text": "It's nice!"
+        },
+        {
+          "text": "Can I use your pencil?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "自己的铅笔找不到，就问对方 Can I use your pencil?"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u02.cd009",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Here you are.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Sorry!"
+        },
+        {
+          "text": "Thank you!"
+        },
+        {
+          "text": "Good night!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "别人递东西给你，要说 Thank you!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u02.cd010",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k006"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Thank you!\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Me too!"
+        },
+        {
+          "text": "I can't find it."
+        },
+        {
+          "text": "You're welcome!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "别人道谢，回应 You're welcome!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u02.cd011",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Look at my new pencil box!\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Sorry, I don't have one."
+        },
+        {
+          "text": "It's nice!"
+        },
+        {
+          "text": "Good morning!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "夸赞对方的物品用 It's nice!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u02.cd012",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k007"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Look! I have a new bag.\nB: ____ Can I look?"
+      },
+      "options": [
+        {
+          "text": "You're welcome!"
+        },
+        {
+          "text": "Goodbye!"
+        },
+        {
+          "text": "It's nice!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "先夸一句 It's nice!，再问能不能看看。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u02.cd013",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: I can't find my ruler. Can I use your ruler?\nB: Sure, here you are.\nA: ____"
+      },
+      "options": [
+        {
+          "text": "Thank you!"
+        },
+        {
+          "text": "Sorry, I don't have a ruler."
+        },
+        {
+          "text": "Me too!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "收到借来的东西要道谢。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u02.cd014",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k003"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Can I use your eraser?\nB: Sure, here you are.\nA: Thank you!\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Good night!"
+        },
+        {
+          "text": "You're welcome!"
+        },
+        {
+          "text": "I have an eraser."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "对方道谢，用 You're welcome! 回应。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u02.cd015",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k005"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Can I use your sharpener?\nB: Sorry, I don't have a sharpener.\nA: ____"
+      },
+      "options": [
+        {
+          "text": "Sure, here you are."
+        },
+        {
+          "text": "It's nice!"
+        },
+        {
+          "text": "OK. Thank you!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "被拒绝后礼貌回应 OK. Thank you!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u02.cd016",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u02.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: I have a pencil box. It's nice!\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Sorry, I can't find it."
+        },
+        {
+          "text": "Goodbye!"
+        },
+        {
+          "text": "Thank you!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "别人夸你的东西，你说 Thank you!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    }
+  ]
+}

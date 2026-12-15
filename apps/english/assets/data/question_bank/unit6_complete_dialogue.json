@@ -1,0 +1,631 @@
+{
+  "unit": "u06",
+  "itemType": "complete_dialogue",
+  "validation": "not_checked: Unit 6 原文核对完成前保持 not_checked",
+  "questions": [
+    {
+      "id": "english.g3.v1.u06.cd001",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Have some chicken.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Thank you!"
+        },
+        {
+          "text": "Goodbye!"
+        },
+        {
+          "text": "Sorry, I don't have a pen."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "别人请你吃东西要说 Thank you!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u06.cd002",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k001"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Have some rice, Tom.\nB: ____ It's nice!"
+      },
+      "options": [
+        {
+          "text": "You're welcome!"
+        },
+        {
+          "text": "Me too!"
+        },
+        {
+          "text": "Thank you!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "收到食物先道谢，再夸好吃。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u06.cd003",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: What do you like?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "I have a ruler."
+        },
+        {
+          "text": "She is tall."
+        },
+        {
+          "text": "I like cake."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "说喜欢吃什么，用 I like ___."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u06.cd004",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k002"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: I like noodles. What about you?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "I can't find it."
+        },
+        {
+          "text": "I like eggs."
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "A 说了喜欢什么，B 也用 I like ___ 回答。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u06.cd005",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: What do you want for dinner?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "I have a friend."
+        },
+        {
+          "text": "It's a gift."
+        },
+        {
+          "text": "I want fish and rice."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "回答晚饭想吃什么，用 I want ___."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u06.cd006",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k003"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: ____\nB: I want noodles and eggs."
+      },
+      "options": [
+        {
+          "text": "Who is your friend?"
+        },
+        {
+          "text": "Can I use your pen?"
+        },
+        {
+          "text": "What do you want for dinner?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "B 说想吃什么，说明 A 问的是晚饭想吃什么。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u06.cd007",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: You need some vegetables.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Sorry, I don't."
+        },
+        {
+          "text": "OK. Thank you."
+        },
+        {
+          "text": "Me too!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "对方提醒你需要蔬菜，礼貌回应。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u06.cd008",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k004"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: What about tomatoes with eggs?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "It's a ball."
+        },
+        {
+          "text": "Goodbye!"
+        },
+        {
+          "text": "Good idea!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "对建议表示赞同可以说 Good idea!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u06.cd009",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Have some fish.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Yes, I do."
+        },
+        {
+          "text": "Thank you. But I don't like fish."
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "礼貌说不喜欢：先道谢，再说 But I don't like ___."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u06.cd010",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k005"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: Have some potatoes, Tom.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "No, thank you, you're welcome."
+        },
+        {
+          "text": "It's my birthday."
+        },
+        {
+          "text": "Thank you. But I don't like potatoes."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "拒绝要先说 Thank you，再说不喜欢。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u06.cd011",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Have some milk.\nB: Thank you. But I don't like milk. ____"
+      },
+      "options": [
+        {
+          "text": "I like my friend."
+        },
+        {
+          "text": "It's a kite."
+        },
+        {
+          "text": "I like juice."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "拒绝之后可以说出自己喜欢的东西。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u06.cd012",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k005"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: What about some chicken?\nB: ____ I like fish."
+      },
+      "options": [
+        {
+          "text": "Me too!"
+        },
+        {
+          "text": "Thank you. But I don't like chicken."
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "后一句说喜欢鱼，说明前面是礼貌拒绝鸡肉。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.v1.u06.cd013",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Dinner is ready. Have some rice.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Goodbye, Mum!"
+        },
+        {
+          "text": "It's a nice pen."
+        },
+        {
+          "text": "Thank you, Mum!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "家人请你吃饭，说 Thank you."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u06.cd014",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k002"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: I like bread and milk. What do you like?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "I want a ruler."
+        },
+        {
+          "text": "She has long hair."
+        },
+        {
+          "text": "I like cake and juice."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "说自己喜欢吃什么。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.v1.u06.cd015",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: I want some rice for dinner. What about you?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "I'm tall."
+        },
+        {
+          "text": "I want noodles."
+        },
+        {
+          "text": "Sure, here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "用 I want ___. 回答。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.v1.u06.cd016",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.v1.u06.k004"
+      ],
+      "level": 3,
+      "difficulty": 3,
+      "stem": {
+        "text": "A: You need some vegetables for dinner.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "I can't find my pen."
+        },
+        {
+          "text": "OK. Let's buy some tomatoes."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "explanation": {
+        "text": "回应提醒，并说出行动。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，EN-T-232 按课补题，原创，不含课文原文"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    }
+  ]
+}

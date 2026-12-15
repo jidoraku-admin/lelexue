@@ -39,7 +39,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch002",
@@ -77,7 +78,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch003",
@@ -115,7 +117,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch004",
@@ -153,7 +156,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch005",
@@ -191,7 +195,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch006",
@@ -229,7 +234,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch007",
@@ -267,7 +273,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch008",
@@ -305,7 +312,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch009",
@@ -343,7 +351,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch010",
@@ -381,7 +390,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch011",
@@ -419,7 +429,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch012",
@@ -457,7 +468,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch013",
@@ -495,7 +507,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch014",
@@ -533,7 +546,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch015",
@@ -571,7 +585,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch016",
@@ -609,7 +624,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch017",
@@ -647,7 +663,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch018",
@@ -685,7 +702,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch019",
@@ -723,7 +741,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch020",
@@ -761,7 +780,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch021",
@@ -799,7 +819,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch022",
@@ -837,7 +858,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch023",
@@ -875,7 +897,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch024",
@@ -913,7 +936,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch025",
@@ -951,7 +975,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch026",
@@ -989,7 +1014,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch027",
@@ -1027,7 +1053,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch028",
@@ -1065,7 +1092,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch029",
@@ -1103,7 +1131,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch030",
@@ -1141,7 +1170,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch031",
@@ -1179,7 +1209,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch032",
@@ -1217,7 +1248,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch033",
@@ -1255,7 +1287,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch034",
@@ -1293,7 +1326,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch035",
@@ -1331,7 +1365,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch036",
@@ -1369,7 +1404,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch037",
@@ -1407,7 +1443,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch038",
@@ -1445,7 +1482,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch039",
@@ -1483,7 +1521,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch040",
@@ -1521,7 +1560,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch041",
@@ -1559,7 +1599,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch042",
@@ -1597,7 +1638,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch043",
@@ -1635,7 +1677,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch044",
@@ -1673,7 +1716,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch045",
@@ -1711,7 +1755,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch046",
@@ -1749,7 +1794,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch047",
@@ -1787,7 +1833,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch048",
@@ -1825,7 +1872,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch049",
@@ -1863,7 +1911,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch050",
@@ -1901,7 +1950,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch051",
@@ -1939,7 +1989,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch052",
@@ -1977,7 +2028,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch053",
@@ -2015,7 +2067,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch054",
@@ -2053,7 +2106,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch055",
@@ -2091,7 +2145,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch056",
@@ -2129,7 +2184,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch057",
@@ -2167,7 +2223,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch058",
@@ -2205,7 +2262,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch059",
@@ -2243,7 +2301,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch060",
@@ -2281,7 +2340,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch061",
@@ -2319,7 +2379,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch062",
@@ -2357,7 +2418,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch063",
@@ -2395,7 +2457,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch064",
@@ -2433,7 +2496,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch065",
@@ -2471,7 +2535,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch066",
@@ -2509,7 +2574,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch067",
@@ -2547,7 +2613,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch068",
@@ -2585,7 +2652,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch069",
@@ -2623,7 +2691,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch070",
@@ -2661,7 +2730,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch071",
@@ -2699,7 +2769,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch072",
@@ -2737,7 +2808,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch073",
@@ -2775,7 +2847,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch074",
@@ -2813,7 +2886,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch075",
@@ -2851,7 +2925,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch076",
@@ -2889,7 +2964,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch077",
@@ -2927,7 +3003,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch078",
@@ -2965,7 +3042,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch079",
@@ -3003,7 +3081,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch080",
@@ -3041,7 +3120,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch081",
@@ -3079,7 +3159,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch082",
@@ -3117,7 +3198,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch083",
@@ -3155,7 +3237,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch084",
@@ -3193,7 +3276,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch085",
@@ -3231,7 +3315,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch086",
@@ -3269,7 +3354,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch087",
@@ -3307,7 +3393,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch088",
@@ -3345,7 +3432,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch089",
@@ -3383,7 +3471,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch090",
@@ -3421,7 +3510,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch091",
@@ -3459,7 +3549,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch092",
@@ -3497,7 +3588,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch093",
@@ -3535,7 +3627,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch094",
@@ -3573,7 +3666,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch095",
@@ -3611,7 +3705,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch096",
@@ -3649,7 +3744,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch097",
@@ -3687,7 +3783,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch098",
@@ -3725,7 +3822,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch099",
@@ -3763,7 +3861,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch100",
@@ -3801,7 +3900,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch101",
@@ -3839,7 +3939,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch102",
@@ -3877,7 +3978,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch103",
@@ -3915,7 +4017,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch104",
@@ -3953,7 +4056,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch105",
@@ -3991,7 +4095,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch106",
@@ -4029,7 +4134,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch107",
@@ -4067,7 +4173,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch108",
@@ -4105,7 +4212,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch109",
@@ -4143,7 +4251,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch110",
@@ -4181,7 +4290,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch111",
@@ -4219,7 +4329,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch112",
@@ -4257,7 +4368,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch113",
@@ -4295,7 +4407,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch114",
@@ -4333,7 +4446,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch115",
@@ -4371,7 +4485,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch116",
@@ -4409,7 +4524,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch117",
@@ -4447,7 +4563,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch118",
@@ -4485,7 +4602,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch119",
@@ -4523,7 +4641,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch120",
@@ -4561,7 +4680,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 1
   },
   {
    "id": "english.g3.v1.u02.ch121",
@@ -4599,7 +4719,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch122",
@@ -4637,7 +4758,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch123",
@@ -4675,7 +4797,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch124",
@@ -4713,7 +4836,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch125",
@@ -4751,7 +4875,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch126",
@@ -4789,7 +4914,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch127",
@@ -4827,7 +4953,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch128",
@@ -4865,7 +4992,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch129",
@@ -4903,7 +5031,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch130",
@@ -4941,7 +5070,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch131",
@@ -4979,7 +5109,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch132",
@@ -5017,7 +5148,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 2
   },
   {
    "id": "english.g3.v1.u02.ch133",
@@ -5055,7 +5187,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch134",
@@ -5093,7 +5226,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch135",
@@ -5131,7 +5265,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch136",
@@ -5169,7 +5304,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch137",
@@ -5207,7 +5343,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch138",
@@ -5245,7 +5382,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch139",
@@ -5283,7 +5421,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   },
   {
    "id": "english.g3.v1.u02.ch140",
@@ -5321,7 +5460,8 @@
    },
    "version": 1,
    "status": "draft",
-   "validation": "not_checked"
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }
