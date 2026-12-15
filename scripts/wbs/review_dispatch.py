@@ -19,7 +19,10 @@ def is_review(r, rid):
     # 泳道写「总监泳道」「总监-C」的行（英语 WBS 的审核/验收行）claimable.py 不认领，这里必须派发，否则两边都不管
     # 英语 EN-T-167 等审核行负责人写「英语」、行号无 RV，只能靠标题「产出审核」识别
     return ("RV" in rid or "产出审核" in r.get("title", "") or "审核" in r["lane"] or "总监" in r["lane"] or "总监" in r.get("owner", "")
-            or "未定稿" in r["status"] or "待总监定稿" in r["status"])
+            or "未定稿" in r["status"] or "待总监定稿" in r["status"]
+            # 与 claimable.py 一致：英语行负责写「英语」、行号无 RV 的审核/定稿行（如 EN-T-231「设计定稿」，二级功能「审核」）
+            # claimable.py 已排除，这里若不派发则两边都不管
+            or (r.get("file", "").startswith("wbs-english") and "审核" in (r.get("title", "") + r.get("sec", ""))))
 
 
 NON_DELIVERABLE = ("见明细", "汇总行", "已裁定", "上线前", "持续", "记载", "后续", "已定")
