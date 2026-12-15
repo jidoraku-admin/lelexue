@@ -2,12 +2,14 @@ import 'content/chemistry_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'config.dart';
 import 'content/build_loader.dart';
 import 'content/chemistry_guide.dart';
 import 'content/experiment_models.dart';
+import 'content/lesson_question_loader.dart';
 import 'content/lessons.dart';
 import 'content/sort_loader.dart';
 import 'content/unit2_experiment_loader.dart';
@@ -91,7 +93,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   // 复习间隔由后台配置下发（lib/config.dart）；未配置时 3★ 不启用。
   // 进度按 UserId 键读写（C1-10-b）：每次作答后保存，进入时先读取，读完前不显示练习入口。
   late final ChemistryProgressRepository _repo = ChemistryProgressRepository(
-    storage: widget.storage ?? InMemoryProgressStorage(),
+    storage: widget.storage ?? ProgressStorageHolder.current,
     userId: widget.userId,
   );
   late final ChemistryScoring _scoring = ChemistryScoring(
@@ -104,6 +106,11 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   // 单元清单与各单元题目从数据文件加载（0024，C2-00）。
   late final Future<_UnitsData> _units = _loadUnits(chemistryBundle);
   late final Future<Map<int, _PlayEntries>> _play = _loadPlay(chemistryBundle);
+
+  /// 按课补题（C-IN-6 数据）：读取失败时为空，只少这些入口。
+  late final Future<Map<String, List<Question>>> _lessonQs =
+      loadLessonQuestions(chemistryBundle)
+          .catchError((_) => const <String, List<Question>>{});
 
   @override
   Widget build(BuildContext context) {
@@ -167,8 +174,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             if (!context.mounted) return;
             await Navigator.of(context).push(
               MaterialPageRoute(
-                builder: (_) =>
-                    ProgressPage(scoring: _scoring, masteryEvents: events),
+                builder: (_) => ProgressPage(
+                  scoring: _scoring,
+                  masteryEvents: events,
+                  persistent:
+                      widget.storage != null ||
+                      ProgressStorageHolder.isPersistent,
+                ),
               ),
             );
           },
@@ -251,11 +263,11 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       padding: const EdgeInsets.only(top: 12, bottom: 8),
       child: Row(
         children: [
-          Icon(
-            unlocked ? Icons.lock_open : Icons.lock,
-            key: Key('chem-unit-$n-${unlocked ? 'open' : 'locked'}'),
-          ),
-          const SizedBox(width: 8),
+          // 开放后不显示锁标；只有未开放的单元显示锁（C-IN-8）。
+          if (!unlocked) ...[
+            Icon(Icons.lock, key: Key('chem-unit-$n-locked')),
+            const SizedBox(width: 8),
+          ],
           Expanded(
             child: Text(
               unit.title.startsWith('第')
@@ -285,7 +297,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       final spec = _unitAnimationSpecs[n - 2];
       children.add(
         _button(
-          '动画 ${spec.title}',
+          '看动画 · ${spec.title}',
           () => Builder(
             builder: (ctx) => Scaffold(
               appBar: AppBar(title: Text(spec.title)),
@@ -317,19 +329,23 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     children.add(
       FutureBuilder<Map<int, _PlayEntries>>(
         future: _play,
-        builder: (context, snap) {
-          final d = snap.data?[n];
-          final strayPlay = d != null && _hasStrayPlay(n, d);
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final lesson in lessons)
-                ..._lessonSection(context, unit, lesson, data, gate, d),
-              if (strayPoints.isNotEmpty || strayPlay)
-                ..._lessonSection(context, unit, stray, data, gate, d),
-            ],
-          );
-        },
+        builder: (context, snap) => FutureBuilder<Map<String, List<Question>>>(
+          future: _lessonQs,
+          builder: (context, qsSnap) {
+            final d = snap.data?[n];
+            final lq = qsSnap.data ?? const <String, List<Question>>{};
+            final strayPlay = d != null && _hasStrayPlay(n, d);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final lesson in lessons)
+                  ..._lessonSection(context, unit, lesson, data, gate, d, lq),
+                if (strayPoints.isNotEmpty || strayPlay)
+                  ..._lessonSection(context, unit, stray, data, gate, d, lq),
+              ],
+            );
+          },
+        ),
       ),
     );
     children.add(const Divider());
@@ -338,6 +354,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
 
   /// 玩法条目的课归属键：预测题用 id，搭建/排序题用标题首词（编号）。
   static String _playKey(String titleOrId) => titleOrId.split(' ').first;
+
+  /// 去掉标题开头的编号（如 B2-1），只留主题。
+  static String _playTitle(String title) =>
+      title.replaceFirst(RegExp(r'^[A-Z]+\d+(-\d+)*\s+'), '');
 
   bool _hasStrayPlay(int n, _PlayEntries d) =>
       d.predictions.any((e) => lessonOfPlay(n, e.id) == null) ||
@@ -352,19 +372,19 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     _UnitsData data,
     ChemistryUnitGate gate,
     _PlayEntries? play,
+    Map<String, List<Question>> lessonQs,
   ) {
     final n = unit.unit;
     final isStray = lesson.id.endsWith('.other');
     final questions = data.questions[n]!;
-    final unitQs = questions.sets.values.expand((l) => l).toList();
+    final extra = lessonQs[lesson.id] ?? const <Question>[];
+    final unitQs = [
+      ...questions.sets.values.expand((l) => l),
+      ...extra.where((q) => lesson.ownsPoint(q.knowledgePointId)),
+    ];
     final stars = lessonStars(lesson, unitQs, _scoring);
     if (!isStray &&
-        !lessonUnlocked(
-          lesson,
-          unitQs,
-          _scoring,
-          unlockAll: gate.unlockAll,
-        )) {
+        !lessonUnlocked(lesson, unitQs, _scoring, unlockAll: gate.unlockAll)) {
       return [
         Padding(
           padding: const EdgeInsets.only(top: 8, bottom: 4),
@@ -414,7 +434,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 ),
               );
             },
-            child: const Text('U1 下落选择 物理变化与化学变化'),
+            child: Text(stepLabel(1, 'U1 下落选择 物理变化与化学变化')),
           ),
         ),
       );
@@ -422,22 +442,25 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     if (n == 1 && lesson.id == 'u01.l2') {
       buttons.addAll([
         _button(
-          'U1 仪器配对 仪器与用途',
+          stepLabel(1, 'U1 仪器配对 仪器与用途'),
           () => IntroGate(
             title: 'U1 仪器用途 讲解',
             intro: const InstrumentUseAnimation(),
             next: U1MatchLoader(scoring: _scoring),
           ),
         ),
-        _button('U1 实验安全讲解', () => const U1SafetyPage()),
+        _button(experimentLabel('U1 安全讲解'), () => const U1SafetyPage()),
       ]);
     }
     if (n == 2 && lesson.id == 'u02.l3') {
       buttons.addAll([
-        _button('E1 氧气的收集', () => E1Page(scoring: _scoring)),
-        _button('E2 过氧化氢制氧', () => E2Page(scoring: _scoring)),
-        _button('E3 氧气的检验', () => E3Page(scoring: _scoring)),
-        _button('E4 木炭、铁丝在氧气中燃烧', () => E4Page(scoring: _scoring)),
+        _button(experimentLabel('E1 氧气的收集'), () => E1Page(scoring: _scoring)),
+        _button(experimentLabel('E2 过氧化氢制氧'), () => E2Page(scoring: _scoring)),
+        _button(experimentLabel('E3 氧气的检验'), () => E3Page(scoring: _scoring)),
+        _button(
+          experimentLabel('E4 木炭、铁丝在氧气中燃烧'),
+          () => E4Page(scoring: _scoring),
+        ),
       ]);
     }
 
@@ -447,12 +470,12 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         final qs = mine(questions.of(entry.set));
         if (qs.isEmpty || ChemistryUnitGate.levelOf(qs) != level) continue;
         if (gate.blockers(n, qs).isNotEmpty) {
-          buttons.add(_lockedButton(entry.label, level - 1));
+          buttons.add(_lockedButton(stepLabel(level, entry.label), level - 1));
           continue;
         }
         buttons.add(
           _button(
-            entry.label,
+            stepLabel(level, entry.label),
             () => QuizPage(
               title: entry.quizTitle,
               questions: qs,
@@ -463,7 +486,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         );
       }
       if (level == 2 && n == 1 && has('u01.k001')) {
-        const label = 'U1 下落选择 应用 物理变化与化学变化（2★）';
+        final label = stepLabel(2, 'U1 下落选择 应用 物理变化与化学变化（2★）');
         if (chemistryUnlockAll || _scoring.isMastered(_u1DropPoint, 1)) {
           buttons.add(
             Padding(
@@ -484,7 +507,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                     ),
                   );
                 },
-                child: const Text(label),
+                child: Text(label),
               ),
             ),
           );
@@ -500,12 +523,12 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               .where((q) => q.knowledgePointId == item.knowledgePointId)
               .toList();
           if (gate.blockers(n, qs).isNotEmpty) {
-            buttons.add(_lockedButton(item.title, 1));
+            buttons.add(_lockedButton(stepLabel(2, item.title), 1));
             continue;
           }
           buttons.add(
             _button(
-              item.title,
+              stepLabel(2, item.title),
               () => QuizPage(
                 title: item.title,
                 questions: qs,
@@ -520,20 +543,51 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       }
     }
 
+    // 按课补题（C-IN-6 数据）：补齐本课缺少的 1★、2★、3★ 步骤，按步骤依序开放。
+    final lessonPool = [...questions.sets.values.expand((l) => l), ...extra];
+    for (final level in [1, 2, 3]) {
+      final step = extra.where((q) => q.level == level).toList();
+      if (step.isEmpty) continue;
+      final label = stepLabel(level, lessonShortName(lesson));
+      if (!gate.unlockAll &&
+          lessonStepLocked(level, step, lessonPool, _scoring)) {
+        buttons.add(_lockedButton(label, level - 1));
+        continue;
+      }
+      buttons.add(
+        _button(
+          label,
+          () => QuizPage(
+            title: '${lesson.title} $level★',
+            questions: step,
+            scoring: _scoring,
+          ),
+          key: Key('chem-lesson-${lesson.id}-extra-$level'),
+        ),
+      );
+    }
+
     // 实验与玩法页（C-IN-1）：现象预测、拖拽搭建、步骤排序，按课挂载。
     bool inLesson(String key) => isStray
         ? lessonOfPlay(n, key) == null
         : lessonOfPlay(n, key)?.id == lesson.id;
     if (play != null) {
-      for (final e in play.predictions.where((e) => inLesson(e.id))) {
+      final preds = play.predictions.where((e) => inLesson(e.id)).toList();
+      for (var i = 0; i < preds.length; i++) {
+        final e = preds[i];
+        final no = preds.length > 1 ? ' ${i + 1}' : '';
         buttons.add(
-          _button('现象预测 ${e.id}', () => PredictionPage(experiment: e)),
+          _button(
+            experimentLabel('现象预测$no'),
+            () => PredictionPage(experiment: e),
+            key: Key('chem-lesson-${lesson.id}-play-${i + 1}'),
+          ),
         );
       }
       for (final q in play.builds.where((q) => inLesson(_playKey(q.title)))) {
         buttons.add(
           _button(
-            '拖拽搭建 ${q.title}',
+            experimentLabel('拖拽搭建：${_playTitle(q.title)}'),
             () => BuildPage(scoring: _scoring, question: q),
           ),
         );
@@ -541,7 +595,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       for (final q in play.sorts.where((q) => inLesson(_playKey(q.title)))) {
         buttons.add(
           _button(
-            '步骤排序 ${q.title}',
+            experimentLabel('步骤排序：${_playTitle(q.title)}'),
             () => SortPage(scoring: _scoring, question: q),
           ),
         );

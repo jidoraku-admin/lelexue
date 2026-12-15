@@ -45,11 +45,11 @@ void main() {
   testWidgets('入口中 E2 位于 E1 与 E3 之间', (tester) async {
     await tester.pumpWidget(_app());
     await tester.pump();
-    await findInEntry(tester, find.text('E1 氧气的收集'));
-    await findInEntry(tester, find.text('E3 氧气的检验'));
-    final y1 = tester.getTopLeft(find.text('E1 氧气的收集')).dy;
-    final y2 = tester.getTopLeft(find.text('E2 过氧化氢制氧')).dy;
-    final y3 = tester.getTopLeft(find.text('E3 氧气的检验')).dy;
+    await findInEntry(tester, find.text('实验 · 氧气的收集'));
+    await findInEntry(tester, find.text('实验 · 氧气的检验'));
+    final y1 = tester.getTopLeft(find.text('实验 · 氧气的收集')).dy;
+    final y2 = tester.getTopLeft(find.text('实验 · 过氧化氢制氧')).dy;
+    final y3 = tester.getTopLeft(find.text('实验 · 氧气的检验')).dy;
     expect(y1 < y2 && y2 < y3, isTrue);
   });
 
@@ -59,8 +59,8 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
     await tester.pump();
-    await findInEntry(tester, find.text('E2 过氧化氢制氧'));
-    await tester.tap(find.text('E2 过氧化氢制氧'));
+    await findInEntry(tester, find.text('实验 · 过氧化氢制氧'));
+    await tester.tap(find.text('实验 · 过氧化氢制氧'));
     await tester.pump();
     // 题目来自数据文件，异步读取需真实时间（加载转圈不会让 pumpAndSettle 结束）。
     await _waitLoaded(tester);
@@ -88,8 +88,8 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
     await tester.pump();
-    await findInEntry(tester, find.text('E2 过氧化氢制氧'));
-    await tester.tap(find.text('E2 过氧化氢制氧'));
+    await findInEntry(tester, find.text('实验 · 过氧化氢制氧'));
+    await tester.tap(find.text('实验 · 过氧化氢制氧'));
     await tester.pump();
     // 题目来自数据文件，异步读取需真实时间（加载转圈不会让 pumpAndSettle 结束）。
     await _waitLoaded(tester);
