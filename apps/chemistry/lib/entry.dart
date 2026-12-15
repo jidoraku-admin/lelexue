@@ -2,11 +2,13 @@ import 'content/chemistry_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'config.dart';
 import 'content/build_loader.dart';
 import 'content/chemistry_guide.dart';
+import 'content/display_name.dart';
 import 'content/experiment_models.dart';
 import 'content/lessons.dart';
 import 'content/sort_loader.dart';
@@ -102,7 +104,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   // 复习间隔由后台配置下发（lib/config.dart）；未配置时 3★ 不启用。
   // 进度按 UserId 键读写（C1-10-b）：每次作答后保存，进入时先读取，读完前不显示练习入口。
   late final ChemistryProgressRepository _repo = ChemistryProgressRepository(
-    storage: widget.storage ?? InMemoryProgressStorage(),
+    storage: widget.storage ?? ProgressStorageHolder.current,
     userId: widget.userId,
   );
   late final ChemistryScoring _scoring = ChemistryScoring(
@@ -144,18 +146,31 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     if (mounted) setState(() {});
   }
 
-  Widget _button(String label, Widget Function() page, {Key? key}) => Padding(
+  Widget _button(
+    String label,
+    Widget Function() page, {
+    Key? key,
+    int? level,
+  }) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
     child: ElevatedButton(
       key: key,
       style: _entryCardStyle,
       onPressed: () => _open(page),
-      child: Align(alignment: Alignment.centerLeft, child: Text(label)),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Text(displayName(label, level: level)),
+      ),
     ),
   );
 
   /// 未开放的星级题组：按钮不可点，并说明先做什么。
-  Widget _lockedButton(String label, int needLevel, {Key? key}) => Padding(
+  Widget _lockedButton(
+    String label,
+    int needLevel, {
+    Key? key,
+    int? level,
+  }) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
     child: ElevatedButton(
       key: key,
@@ -163,7 +178,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       onPressed: null,
       child: Align(
         alignment: Alignment.centerLeft,
-        child: Text('$label（先让本组知识点达到 $needLevel★）'),
+        child: Text(
+          '${displayName(label, level: level)}（先让本组知识点达到 $needLevel★）',
+        ),
       ),
     ),
   );
@@ -280,11 +297,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       padding: const EdgeInsets.only(top: 12, bottom: 8),
       child: Row(
         children: [
-          Icon(
-            unlocked ? Icons.lock_open : Icons.lock,
-            key: Key('chem-unit-$n-${unlocked ? 'open' : 'locked'}'),
-          ),
-          const SizedBox(width: 8),
+          if (!unlocked) ...[
+            Icon(Icons.lock, key: Key('chem-unit-$n-locked')),
+            const SizedBox(width: 8),
+          ],
           Expanded(
             child: Text(
               unit.title.startsWith('第')
@@ -314,7 +330,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       final spec = _unitAnimationSpecs[n - 2];
       children.add(
         _button(
-          '动画 ${spec.title}',
+          '课前动画 ${spec.title}',
           () => Builder(
             builder: (ctx) => Scaffold(
               appBar: AppBar(title: Text(spec.title)),
@@ -480,12 +496,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         final qs = mine(questions.of(entry.set));
         if (qs.isEmpty || ChemistryUnitGate.levelOf(qs) != level) continue;
         if (gate.blockers(n, qs).isNotEmpty) {
-          buttons.add(_lockedButton(entry.label, level - 1));
+          buttons.add(_lockedButton(entry.label, level - 1, level: level));
           continue;
         }
         buttons.add(
           _button(
             entry.label,
+            level: level,
             () => QuizPage(
               title: entry.quizTitle,
               questions: qs,
