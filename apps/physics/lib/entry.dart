@@ -540,7 +540,21 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         textStyle: const TextStyle(fontSize: 16),
       ),
-      child: Align(alignment: Alignment.centerLeft, child: Text(i.label)),
+      child: Row(
+        children: [
+          Expanded(child: Text(i.label)),
+          const SizedBox(width: 8),
+          // 右侧状态：已通过显示对勾，未开放显示锁，其余显示箭头。
+          Icon(
+            i.onTap == null
+                ? Icons.lock_outline
+                : (i.label.contains('已通关') || i.label.contains('已通过'))
+                ? Icons.check_circle
+                : Icons.chevron_right,
+            size: 20,
+          ),
+        ],
+      ),
     ),
   );
 
