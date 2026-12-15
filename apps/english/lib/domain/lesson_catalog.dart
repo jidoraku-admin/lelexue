@@ -5,15 +5,19 @@
 /// 课与页码、知识点的挂接为草案（词表释义待复核），EN-T-232 核对后可直接改下表。
 library;
 
+import 'dart:convert';
+
 import 'progress.dart';
 import 'unit.dart';
 import 'unlock_all.dart';
 
-enum LessonStepKind { word, sentence, use, quiz }
+enum LessonStepKind { word, listen, sentence, dialogue, use, quiz }
 
 String lessonStepLabel(LessonStepKind k) => switch (k) {
   LessonStepKind.word => '认读',
+  LessonStepKind.listen => '听选',
   LessonStepKind.sentence => '句型',
+  LessonStepKind.dialogue => '对话',
   LessonStepKind.use => '运用',
   LessonStepKind.quiz => '本课小测',
 };
@@ -87,11 +91,17 @@ bool _oldLevelFeeds(String oldId, LessonStepKind k) => switch (k) {
   LessonStepKind.word => oldId.startsWith('word-'),
   LessonStepKind.sentence => oldId == 'sentence-1',
   LessonStepKind.use => oldId == 'use-1',
-  LessonStepKind.quiz => false,
+  _ => false,
 };
 
 /// 按课挂接从单元生成课列表；单元没有挂接定义时返回空。
-List<Lesson> lessonsOf(Unit unit) {
+///
+/// [bankSteps]：课号 → 题库题型步骤（听选、对话）。这两类题在题型题库里（带 lesson 字段），
+/// 不在单元关卡里，由界面按题库统计后传入；传空则只有认读/句型/运用/小测。
+List<Lesson> lessonsOf(
+  Unit unit, {
+  Map<int, Set<LessonStepKind>> bankSteps = const {},
+}) {
   final specs = lessonSpecs[unit.code];
   if (specs == null) return const [];
   final pageOf = {for (final w in unit.words) w.en: w.page};
@@ -146,7 +156,11 @@ List<Lesson> lessonsOf(Unit unit) {
     final quizQs = [...words, ...sentences, ...uses];
     final steps = [
       step(LessonStepKind.word, words, 0.6),
+      if (bankSteps[n]?.contains(LessonStepKind.listen) ?? false)
+        _bankStep(n, LessonStepKind.listen),
       step(LessonStepKind.sentence, sentences, 0.6),
+      if (bankSteps[n]?.contains(LessonStepKind.dialogue) ?? false)
+        _bankStep(n, LessonStepKind.dialogue),
       step(LessonStepKind.use, uses, 0.6),
       // 本课小测：本课全部题目，至少有两步内容时才出现。
       if (quizQs.length > 1) step(LessonStepKind.quiz, quizQs, 0.7),
@@ -154,6 +168,57 @@ List<Lesson> lessonsOf(Unit unit) {
     lessons.add(Lesson(number: n, steps: steps));
   }
   return lessons;
+}
+
+/// 题库题型步骤：关卡不带题目（题目由题库按课筛选），只用 id 记星级。
+LessonStep _bankStep(int n, LessonStepKind k) => LessonStep(
+  kind: k,
+  level: Level(
+    id: 'lesson-$n-${k.name}',
+    stage: Stage.use,
+    title: 'Lesson $n ${lessonStepLabel(k)}',
+    questions: const [],
+    passRate: 0.6,
+  ),
+);
+
+/// 题库题型步骤对应的 itemType；其余步骤返回 null。
+String? lessonStepItemType(LessonStepKind k) => switch (k) {
+  LessonStepKind.listen => 'listen_choose',
+  LessonStepKind.dialogue => 'complete_dialogue',
+  _ => null,
+};
+
+/// 按课号从题型题库原文里只留下该课的题（lesson 字段），返回新的题库原文。
+String filterBankByLesson(String bankSource, int lesson) {
+  final root = jsonDecode(bankSource) as Map<String, dynamic>;
+  final qs = [
+    for (final q in (root['questions'] as List? ?? const []))
+      if (q is Map && q['lesson'] == lesson) q,
+  ];
+  return jsonEncode({...root, 'questions': qs});
+}
+
+/// 题库里每课有题的步骤。[banks] 为 itemType → 题库原文。
+Map<int, Set<LessonStepKind>> bankStepsOf(Map<String, String> banks) {
+  final out = <int, Set<LessonStepKind>>{};
+  for (final k in [LessonStepKind.listen, LessonStepKind.dialogue]) {
+    final src = banks[lessonStepItemType(k)];
+    if (src == null) continue;
+    final root = jsonDecode(src) as Map<String, dynamic>;
+    for (final q in (root['questions'] as List? ?? const [])) {
+      final n = q is Map ? q['lesson'] : null;
+      if (n is int) (out[n] ??= {}).add(k);
+    }
+  }
+  return out;
+}
+
+/// 答题得分换星级：≥60% 1★，≥80% 2★，全对 3★。
+int starsForScore(int score, int total) {
+  if (total <= 0) return 0;
+  final r = score / total;
+  return r >= 1 ? 3 : (r >= 0.8 ? 2 : (r >= 0.6 ? 1 : 0));
 }
 
 /// 课星级 ＝ 各步星级的最小值。

@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/progress_store.dart';
+import '../data/question_type_bank.dart';
 import '../data/unit_repository.dart';
 import '../domain/lesson_catalog.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
 import 'level_page.dart';
+import 'question_type_page.dart';
 import 'unit_map_page.dart';
 
 /// 单元 → 课：列出 Lesson 1～3，每课下是该课的掌握步骤按钮（EN-T-233）。
@@ -25,7 +27,8 @@ class LessonListPage extends StatefulWidget {
 }
 
 class _Loaded {
-  const _Loaded(this.unit, this.progress, this.store);
+  const _Loaded(this.unit, this.progress, this.store, this.banks);
+  final Map<String, String> banks;
   final Unit unit;
   final Progress progress;
   final ProgressStore store;
@@ -37,7 +40,11 @@ class _LessonListPageState extends State<LessonListPage> {
   Future<_Loaded> _load() async {
     final unit = await const UnitRepository().load(widget.assetPath);
     final store = ProgressStore(unitCode: unit.code);
-    return _Loaded(unit, await store.load(), store);
+    Map<String, String> banks = const {};
+    try {
+      banks = await const QuestionTypeBankRepository().load(widget.assetPath);
+    } catch (_) {}
+    return _Loaded(unit, await store.load(), store, banks);
   }
 
   void _reload() {
@@ -45,6 +52,27 @@ class _LessonListPageState extends State<LessonListPage> {
     setState(() {
       _future = next;
     });
+  }
+
+  Future<void> _openBankStep(_Loaded d, int lesson, LessonStep step) async {
+    final itemType = lessonStepItemType(step.kind)!;
+    final src = filterBankByLesson(d.banks[itemType]!, lesson);
+    var saved = false;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => QuestionTypeRunPage(
+          itemType: itemType,
+          title: 'Lesson $lesson ${lessonStepLabel(step.kind)}',
+          bankSource: src,
+          onFinished: (score, total) {
+            d.progress.record(step.level.id, starsForScore(score, total));
+            d.store.save(d.progress);
+            saved = true;
+          },
+        ),
+      ),
+    );
+    if (saved && mounted) _reload();
   }
 
   Future<void> _openStep(_Loaded d, LessonStep step) async {
@@ -99,7 +127,7 @@ class _LessonListPageState extends State<LessonListPage> {
   Widget _body(AsyncSnapshot<_Loaded> snap, _Loaded? d) {
     if (snap.hasError) return Center(child: Text('加载失败：${snap.error}'));
     if (d == null) return const Center(child: CircularProgressIndicator());
-    final lessons = lessonsOf(d.unit);
+    final lessons = lessonsOf(d.unit, bankSteps: bankStepsOf(d.banks));
     if (lessons.isEmpty) {
       // 该单元没有按课挂接：直接用单元总览。
       return UnitMapPage(
@@ -179,7 +207,11 @@ class _LessonListPageState extends State<LessonListPage> {
         !unlocked ? Icons.lock : (done ? Icons.check_circle : Icons.play_arrow),
       ),
       label: Text(lessonStepLabel(step.kind)),
-      onPressed: unlocked ? () => _openStep(d, step) : null,
+      onPressed: !unlocked
+          ? null
+          : (lessonStepItemType(step.kind) != null
+                ? () => _openBankStep(d, lessons[i].number, step)
+                : () => _openStep(d, step)),
     );
   }
 }
