@@ -24,7 +24,12 @@ class ChineseKnowledgeMap {
   }
 
   static const List<String> _stepOrder = [
-    'match', 'radical', 'wordchain', 'sentence', 'falling', 'transfer',
+    'match',
+    'radical',
+    'wordchain',
+    'sentence',
+    'falling',
+    'transfer',
     'reading',
   ];
 
