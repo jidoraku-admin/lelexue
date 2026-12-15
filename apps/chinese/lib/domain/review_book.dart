@@ -71,7 +71,8 @@ class ChineseReviewBook {
     return ChineseReviewBook(
       scheduler: scheduler,
       schedules: [
-        for (final e in list) ReviewSchedule.fromJson(e as Map<String, dynamic>),
+        for (final e in list)
+          ReviewSchedule.fromJson(e as Map<String, dynamic>),
       ],
     );
   }

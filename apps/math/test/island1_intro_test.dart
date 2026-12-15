@@ -49,6 +49,7 @@ void main() {
           userId: UserId('dev-test'),
           onExit: () {},
           loadUnit01Source: () async => '{}',
+          playIsland1Intro: true,
         ),
       ),
     );

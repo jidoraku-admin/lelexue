@@ -220,3 +220,43 @@ bool lessonUnlocked(
   if (i <= 0) return true;
   return lessonStepDone(lessons[i - 1], 1, unitQuestions, scoring) != false;
 }
+
+/// 去掉「课题N / 实验活动N / 跨学科实践活动N」前缀后的课名。
+String lessonShortName(ChemistryLesson lesson) =>
+    lesson.title.replaceFirst(RegExp(r'^(课题|实验活动|跨学科实践活动)\d+\s*'), '');
+
+const Map<int, String> _stepName = {1: '认识', 2: '应用', 3: '迁移'};
+
+/// 关卡名（C-IN-8）：按「步骤 星级 · 主题」命名，不带 U1、E1 之类内部代号，
+/// 如「认识 1★ · 物理变化与化学变化」。[raw] 是原入口名，用来提取主题。
+String stepLabel(int level, String raw) {
+  var t = raw.replaceAll(RegExp(r'（\d★）'), '').trim();
+  t = t.replaceFirst(RegExp(r'^[A-Z]\d+\s*'), '');
+  t = t.replaceAll(RegExp(r'(^|\s)(应用|迁移)\s'), ' ').trim();
+  return '${_stepName[level]} $level★ · $t';
+}
+
+/// 实验类入口名（预测、搭建、排序、实验页）：「实验 · 主题」，去掉代号。
+String experimentLabel(String raw) {
+  final t = raw.replaceFirst(RegExp(r'^[A-Z]\d+(-\d+)?\s+'), '').trim();
+  return '实验 · $t';
+}
+
+/// 补题某步是否还没开放：本步的知识点，在 [lowerPool] 里有 (L−1)★ 题时需先达标。
+bool lessonStepLocked(
+  int level,
+  List<Question> step,
+  Iterable<Question> lowerPool,
+  ChemistryScoring scoring,
+) {
+  if (level <= 1) return false;
+  for (final q in step) {
+    final hasLower = lowerPool.any(
+      (y) => y.knowledgePointId == q.knowledgePointId && y.level == level - 1,
+    );
+    if (hasLower && !scoring.isMastered(q.knowledgePointId, level - 1)) {
+      return true;
+    }
+  }
+  return false;
+}

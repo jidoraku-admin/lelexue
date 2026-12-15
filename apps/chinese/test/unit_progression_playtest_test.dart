@@ -205,10 +205,11 @@ void main() {
     await t.tap(find.byKey(const ValueKey('unit-2')));
     await t.pumpAndSettle();
     expect(find.text('三年级上册 · 第二单元'), findsOneWidget);
-    expect(find.byKey(const ValueKey('story-ch4')), findsOneWidget);
+    expect(find.byKey(const ValueKey('story-ch4')), findsNothing);
     expect(find.byKey(const ValueKey('story-ch1')), findsNothing);
     final before = s.answers;
     await s.tapKey('lesson-4');
+    expect(find.byKey(const ValueKey('story-ch4')), findsOneWidget);
     await s.match(_unit(2).forLesson(4));
     debugPrint('[playtest] 第 2 单元字音配对作答 ${s.answers - before} 次');
     expect(find.byKey(const ValueKey('step-match-done')), findsOneWidget);

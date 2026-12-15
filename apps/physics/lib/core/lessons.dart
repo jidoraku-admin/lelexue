@@ -1,7 +1,7 @@
 // 物理按课组织（PH-IN-8 设计、PH-IN-10 接入）：单元（章）→ 课（节）→ 该课掌握步骤。
 // 课名与教材目录一致，只含目录标题，不含课文原文（0003/0012）。
 
-/// 各章的课（节）标题，下标 0 为第 1 课。
+/// 各章的课（节）标题，下标 0 为第 1 节。
 const Map<int, List<String>> physicsLessons = {
   1: ['长度和时间的测量', '运动的描述', '运动的快慢', '速度的测量'],
   2: ['声音的产生与传播', '声音的特性', '声的利用', '噪声的危害和控制', '跨学科实践：制作隔音房间模型'],
@@ -11,9 +11,9 @@ const Map<int, List<String>> physicsLessons = {
   6: ['质量', '密度', '测量液体和固体的密度', '密度的应用'],
 };
 
-/// 课标题，如「第 3 课 运动的快慢」。[lesson] 从 1 起。
+/// 课标题，如「第 3 节 运动的快慢」。[lesson] 从 1 起。
 String lessonTitle(int chapter, int lesson) =>
-    '第 $lesson 课 ${physicsLessons[chapter]![lesson - 1]}';
+    '第 $lesson 节 ${physicsLessons[chapter]![lesson - 1]}';
 
 /// 关卡 id（levels.json）→ 所在课；合并题库的关卡挂在其首课，另一课由 [lessonExtra] 补入口。
 const Map<String, int> dataLevelLesson = {

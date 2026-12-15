@@ -24,7 +24,11 @@ class Unit01Loader extends StatefulWidget {
     this.loadAsset,
     this.onMasteryDrafts,
     this.applyOnly = false,
+    this.guideOpening,
   });
+
+  /// 本课向导开场白（MA-44-a）。
+  final String? guideOpening;
 
   /// 按课的应用挑战步骤（MA-43-c）：只读应用题文件，直接进入 2★ 作答。
   final bool applyOnly;
@@ -120,6 +124,7 @@ class _Unit01LoaderState extends State<Unit01Loader> {
             items: snapshot.data!,
             applyItems: _apply,
             startInApply: widget.applyOnly,
+            guideOpening: widget.guideOpening,
             spec: unitSpecFor(widget.unitNo),
             onMasteryDrafts: widget.onMasteryDrafts,
           ),

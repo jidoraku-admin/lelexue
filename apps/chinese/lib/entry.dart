@@ -199,6 +199,9 @@ class ChineseEntry extends StatefulWidget {
 }
 
 class _ChineseEntryState extends State<ChineseEntry> {
+  /// 未成年人模式提示是否已被关闭（一次性提示，CH-64-b）。
+  bool _noticeDismissed = false;
+
   int _unit = currentChineseUnit;
   late Future<ChineseUnitData> _data = _loadUnit(_unit);
 
@@ -356,9 +359,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
 
   Widget _storyButton(BuildContext context, int chapter) {
-    return ElevatedButton(
+    return _entryCard(
       key: ValueKey('story-ch$chapter'),
-      onPressed: () => _push(
+      title: chineseStoryLabel(chapter),
+      onTap: () => _push(
         FutureBuilder<StoryChapter>(
           future: widget.storyLoader(chapter),
           builder: (context, snap) {
@@ -375,8 +379,42 @@ class _ChineseEntryState extends State<ChineseEntry> {
           },
         ),
       ),
-      child: Text(chineseStoryLabel(chapter)),
     );
+  }
+
+  /// 左对齐入口卡片：标题≥16、副标题≥13、行高≥56，右侧显示星级或进度（CH-64-b）。
+  Widget _entryCard({
+    required Key key,
+    required String title,
+    required VoidCallback? onTap,
+    String? subtitle,
+    String? trailing,
+  }) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: ListTile(
+        key: key,
+        minTileHeight: 56,
+        enabled: onTap != null,
+        onTap: onTap,
+        title: Text(title, style: const TextStyle(fontSize: 16)),
+        subtitle: subtitle == null
+            ? null
+            : Text(subtitle, style: const TextStyle(fontSize: 13)),
+        trailing: trailing == null
+            ? const Icon(Icons.chevron_right)
+            : Text(trailing, style: const TextStyle(fontSize: 14)),
+      ),
+    );
+  }
+
+  /// 剧情章放进对应课：第 1 单元每课一章；其他单元的单元剧情放在该单元第一课。
+  List<int> _storiesOfLesson(int unit, int lesson) {
+    if (unit == 1) return lesson <= 3 ? [lesson] : const [];
+    final lessons = chineseTextbookLessons[unit];
+    return lessons != null && lessons.isNotEmpty && lessons.first.no == lesson
+        ? storyChaptersOf(unit)
+        : const [];
   }
 
   String _lessonLabel(int unit, int lesson) {
@@ -449,15 +487,23 @@ class _ChineseEntryState extends State<ChineseEntry> {
           Expanded(
             child: ElevatedButton.icon(
               key: ValueKey('step-$step'),
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size.fromHeight(56),
+                alignment: Alignment.centerLeft,
+                textStyle: const TextStyle(fontSize: 16),
+              ),
               onPressed: onPressed,
               icon: Icon(
                 done ? Icons.check_circle : Icons.radio_button_unchecked,
                 key: ValueKey('step-$step-${done ? 'done' : 'todo'}'),
               ),
-              label: Text(
-                onPressed == null
-                    ? '$label（题目补充中）'
-                    : (stars > 0 ? '$label  ${'★' * stars}' : label),
+              label: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  onPressed == null
+                      ? '$label（题目补充中）'
+                      : (stars > 0 ? '$label  ${'★' * stars}' : label),
+                ),
               ),
             ),
           ),
@@ -481,16 +527,14 @@ class _ChineseEntryState extends State<ChineseEntry> {
       children: [
         for (final l
             in chineseTextbookLessons[data.unit] ?? const <TextbookLesson>[])
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: ElevatedButton(
-              key: ValueKey('lesson-${l.no}'),
-              onPressed: () => setState(() => _lesson = l.no),
-              child: Text(() {
-                final stars = _lessonStarsOf(data, l.no);
-                return stars > 0 ? '${l.label}  ${'★' * stars}' : l.label;
-              }()),
-            ),
+          _entryCard(
+            key: ValueKey('lesson-${l.no}'),
+            title: l.label,
+            onTap: () => setState(() => _lesson = l.no),
+            trailing: () {
+              final stars = _lessonStarsOf(data, l.no);
+              return stars > 0 ? '★' * stars : null;
+            }(),
           ),
       ],
     );
@@ -659,81 +703,95 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 return const Center(child: CircularProgressIndicator());
               }
               final m = _m;
-              return ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  _unitBar(),
-                  const SizedBox(height: 12),
-                  if (MinorModeScope.of(context).noticeText != null)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: Text(
-                        MinorModeScope.of(context).noticeText!,
-                        key: const ValueKey('minor-notice'),
-                      ),
-                    ),
-                  if (_book
-                      .planToday(widget.clock())
-                      .knowledgePointIds
-                      .isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: Text(
-                        '今日有 ${_book.planToday(widget.clock()).knowledgePointIds.length} 个知识点该复习了：再玩一遍对应的步骤，答满 $reviewBatch 题就算一次复习',
-                        key: const ValueKey('review-due'),
-                      ),
-                    ),
-                  Text(
-                    '三年级上册 · ${chineseUnitLabel(data.unit)}',
-                    key: const ValueKey('unit-title'),
-                  ),
-                  Text(
-                    _progressText(unit),
-                    key: const ValueKey('unit-progress'),
-                  ),
-                  const SizedBox(height: 12),
-                  // 成长面板（CH-IN-1）：经验来自本入口的作答（按单元·步骤判定星级）。
-                  if (m != null)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: GrowthPanel(
-                        key: const ValueKey('growth-panel'),
-                        mastery: m,
-                        totalXp: _growth.totalXp,
-                      ),
-                    ),
-                  if (_lesson == null) ...[
-                    for (final c in storyChaptersOf(unit)) ...[
-                      _storyButton(context, c),
+              return Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  key: const ValueKey('content-width'),
+                  constraints: const BoxConstraints(maxWidth: 840),
+                  child: ListView(
+                    padding: const EdgeInsets.all(16),
+                    children: [
+                      _unitBar(),
                       const SizedBox(height: 12),
-                    ],
-                    _lessonList(data),
-                    _stepButton(
-                      'reading',
-                      '单元阅读：分析内容主要意思',
-                      () => _push(
-                        ReadingPage(
-                          data: data.reading,
-                          onAnswer: _reporter(unit, 'reading'),
-                          onComplete: () => _complete(unit, 'reading'),
+                      if (!_noticeDismissed &&
+                          MinorModeScope.of(context).noticeText != null)
+                        MaterialBanner(
+                          key: const ValueKey('minor-notice-banner'),
+                          content: Text(
+                            MinorModeScope.of(context).noticeText!,
+                            key: const ValueKey('minor-notice'),
+                          ),
+                          actions: [
+                            TextButton(
+                              key: const ValueKey('minor-notice-dismiss'),
+                              onPressed: () =>
+                                  setState(() => _noticeDismissed = true),
+                              child: const Text('知道了'),
+                            ),
+                          ],
                         ),
+                      if (_book
+                          .planToday(widget.clock())
+                          .knowledgePointIds
+                          .isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: Text(
+                            '今日有 ${_book.planToday(widget.clock()).knowledgePointIds.length} 个知识点该复习了：再玩一遍对应的步骤，答满 $reviewBatch 题就算一次复习',
+                            key: const ValueKey('review-due'),
+                          ),
+                        ),
+                      Text(
+                        '三年级上册 · ${chineseUnitLabel(data.unit)}',
+                        key: const ValueKey('unit-title'),
                       ),
-                    ),
-                  ] else ...[
-                    TextButton.icon(
-                      key: const ValueKey('lesson-back'),
-                      onPressed: () => setState(() => _lesson = null),
-                      icon: const Icon(Icons.chevron_left),
-                      label: const Text('回到课列表'),
-                    ),
-                    Text(
-                      _lessonLabel(unit, _lesson!),
-                      key: const ValueKey('lesson-title'),
-                    ),
-                    const SizedBox(height: 12),
-                    ..._lessonSteps(data, _lesson!),
-                  ],
-                ],
+                      Text(
+                        _progressText(unit),
+                        key: const ValueKey('unit-progress'),
+                      ),
+                      const SizedBox(height: 12),
+                      // 成长面板（CH-IN-1）：经验来自本入口的作答（按单元·步骤判定星级）。
+                      if (m != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: GrowthPanel(
+                            key: const ValueKey('growth-panel'),
+                            mastery: m,
+                            totalXp: _growth.totalXp,
+                          ),
+                        ),
+                      if (_lesson == null) ...[
+                        _lessonList(data),
+                        _stepButton(
+                          'reading',
+                          '单元阅读：分析内容主要意思',
+                          () => _push(
+                            ReadingPage(
+                              data: data.reading,
+                              onAnswer: _reporter(unit, 'reading'),
+                              onComplete: () => _complete(unit, 'reading'),
+                            ),
+                          ),
+                        ),
+                      ] else ...[
+                        TextButton.icon(
+                          key: const ValueKey('lesson-back'),
+                          onPressed: () => setState(() => _lesson = null),
+                          icon: const Icon(Icons.chevron_left),
+                          label: const Text('回到课列表'),
+                        ),
+                        Text(
+                          _lessonLabel(unit, _lesson!),
+                          key: const ValueKey('lesson-title'),
+                        ),
+                        const SizedBox(height: 12),
+                        for (final c in _storiesOfLesson(unit, _lesson!))
+                          _storyButton(context, c),
+                        ..._lessonSteps(data, _lesson!),
+                      ],
+                    ],
+                  ),
+                ),
               );
             },
           ),

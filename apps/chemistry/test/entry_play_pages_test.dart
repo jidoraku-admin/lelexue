@@ -31,14 +31,14 @@ void main() {
     for (var i = 0; i < 5; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    await findInEntry(tester, find.textContaining('现象预测 '));
-    expect(find.textContaining('现象预测 '), findsWidgets);
-    await findInEntry(tester, find.textContaining('拖拽搭建 '));
-    expect(find.textContaining('拖拽搭建 '), findsWidgets);
-    await findInEntry(tester, find.textContaining('步骤排序 '));
-    expect(find.textContaining('步骤排序 '), findsWidgets);
-    await findInEntry(tester, find.textContaining('现象预测 '));
-    await tester.tap(find.textContaining('现象预测 ').first);
+    await findInEntry(tester, find.textContaining('现象预测'));
+    expect(find.textContaining('现象预测'), findsWidgets);
+    await findInEntry(tester, find.textContaining('拖拽搭建'));
+    expect(find.textContaining('拖拽搭建'), findsWidgets);
+    await findInEntry(tester, find.textContaining('步骤排序'));
+    expect(find.textContaining('步骤排序'), findsWidgets);
+    await findInEntry(tester, find.textContaining('现象预测'));
+    await tester.tap(find.textContaining('现象预测').first);
     await tester.pumpAndSettle();
     expect(find.textContaining('安全提示'), findsWidgets);
   });

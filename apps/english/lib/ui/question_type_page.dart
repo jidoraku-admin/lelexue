@@ -85,15 +85,11 @@ class QuestionTypeRunPage extends StatefulWidget {
     required this.itemType,
     required this.title,
     required this.bankSource,
-    this.onFinished,
   });
 
   final String itemType;
   final String title;
   final String bankSource;
-
-  /// 答完全部题目后回调（得分、题数）；按课入口用它记星级。
-  final void Function(int score, int total)? onFinished;
 
   @override
   State<QuestionTypeRunPage> createState() => _QuestionTypeRunPageState();
@@ -115,7 +111,6 @@ class _QuestionTypeRunPageState extends State<QuestionTypeRunPage> {
       page = buildQuestionPage(
         widget.itemType,
         widget.bankSource,
-        onFinished: widget.onFinished,
         // audioKey 即语音索引的键（英文原文）。
         onSpeak: (audioKey, rate) => _speech.speak(audioKey),
       );

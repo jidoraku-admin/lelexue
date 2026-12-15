@@ -88,4 +88,38 @@ void main() {
     );
     expect(lessonStepStars(p, sent, u), 3);
   });
+
+  test('听选、补全对话步骤按课筛题，并按顺序排在句型前后', () {
+    final u = load(2);
+    final banks = {
+      'listen_choose': File(
+        'assets/data/question_bank/unit2_listen_choose.json',
+      ).readAsStringSync(),
+      'complete_dialogue': File(
+        'assets/data/question_bank/unit2_complete_dialogue.json',
+      ).readAsStringSync(),
+    };
+    final ls = lessonsOf(u, banks: banks);
+    for (final l in ls) {
+      final kinds = l.steps.map((s) => s.kind).toList();
+      expect(kinds, contains(LessonStepKind.listen), reason: l.title);
+      expect(kinds, contains(LessonStepKind.dialogue), reason: l.title);
+      for (final s in l.steps.where((s) => s.isBank)) {
+        expect(s.bankCount, greaterThan(0));
+        final (_, again) = filterBankByLesson(s.bankSource!, l.number);
+        expect(again, s.bankCount);
+        expect(filterBankByLesson(s.bankSource!, l.number == 1 ? 2 : 1).$2, 0);
+      }
+    }
+    // 不传题库时与之前一致，不出现这两步。
+    expect(lessonsOf(u).expand((l) => l.steps).any((s) => s.isBank), isFalse);
+  });
+
+  test('题型作答结果换星级', () {
+    expect(bankStepStars(6, 6), 3);
+    expect(bankStepStars(5, 6), 2);
+    expect(bankStepStars(4, 6), 1);
+    expect(bankStepStars(3, 6), 0);
+    expect(bankStepStars(0, 0), 0);
+  });
 }

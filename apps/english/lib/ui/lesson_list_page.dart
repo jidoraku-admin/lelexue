@@ -2,12 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/progress_store.dart';
 import '../data/question_type_bank.dart';
+import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
 import '../domain/lesson_catalog.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
 import 'level_page.dart';
-import 'question_type_page.dart';
+import 'question_router.dart';
 import 'unit_map_page.dart';
 
 /// 单元 → 课：列出 Lesson 1～3，每课下是该课的掌握步骤按钮（EN-T-233）。
@@ -40,10 +41,9 @@ class _LessonListPageState extends State<LessonListPage> {
   Future<_Loaded> _load() async {
     final unit = await const UnitRepository().load(widget.assetPath);
     final store = ProgressStore(unitCode: unit.code);
-    Map<String, String> banks = const {};
-    try {
-      banks = await const QuestionTypeBankRepository().load(widget.assetPath);
-    } catch (_) {}
+    final banks = await const QuestionTypeBankRepository().load(
+      widget.assetPath,
+    );
     return _Loaded(unit, await store.load(), store, banks);
   }
 
@@ -54,28 +54,22 @@ class _LessonListPageState extends State<LessonListPage> {
     });
   }
 
-  Future<void> _openBankStep(_Loaded d, int lesson, LessonStep step) async {
-    final itemType = lessonStepItemType(step.kind)!;
-    final src = filterBankByLesson(d.banks[itemType]!, lesson);
-    var saved = false;
-    await Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (_) => QuestionTypeRunPage(
-          itemType: itemType,
-          title: 'Lesson $lesson ${lessonStepLabel(step.kind)}',
-          bankSource: src,
-          onFinished: (score, total) {
-            d.progress.record(step.level.id, starsForScore(score, total));
-            d.store.save(d.progress);
-            saved = true;
-          },
-        ),
-      ),
-    );
-    if (saved && mounted) _reload();
-  }
-
   Future<void> _openStep(_Loaded d, LessonStep step) async {
+    if (step.isBank) {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => _BankStepPage(
+            step: step,
+            onFinished: (score, total) async {
+              d.progress.record(step.level.id, bankStepStars(score, total));
+              await d.store.save(d.progress);
+            },
+          ),
+        ),
+      );
+      if (mounted) _reload();
+      return;
+    }
     final changed = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
         builder: (_) => LevelPage(
@@ -127,7 +121,7 @@ class _LessonListPageState extends State<LessonListPage> {
   Widget _body(AsyncSnapshot<_Loaded> snap, _Loaded? d) {
     if (snap.hasError) return Center(child: Text('加载失败：${snap.error}'));
     if (d == null) return const Center(child: CircularProgressIndicator());
-    final lessons = lessonsOf(d.unit, bankSteps: bankStepsOf(d.banks));
+    final lessons = lessonsOf(d.unit, banks: d.banks);
     if (lessons.isEmpty) {
       // 该单元没有按课挂接：直接用单元总览。
       return UnitMapPage(
@@ -207,11 +201,47 @@ class _LessonListPageState extends State<LessonListPage> {
         !unlocked ? Icons.lock : (done ? Icons.check_circle : Icons.play_arrow),
       ),
       label: Text(lessonStepLabel(step.kind)),
-      onPressed: !unlocked
-          ? null
-          : (lessonStepItemType(step.kind) != null
-                ? () => _openBankStep(d, lessons[i].number, step)
-                : () => _openStep(d, step)),
+      onPressed: unlocked ? () => _openStep(d, step) : null,
+    );
+  }
+}
+
+/// 听选、补全对话步骤的作答页：题目只含本课题，作答完成后回写本步骤星级。
+class _BankStepPage extends StatefulWidget {
+  const _BankStepPage({required this.step, required this.onFinished});
+  final LessonStep step;
+  final Future<void> Function(int score, int total) onFinished;
+
+  @override
+  State<_BankStepPage> createState() => _BankStepPageState();
+}
+
+class _BankStepPageState extends State<_BankStepPage> {
+  final SpeechPlayer _speech = SpeechPlayer();
+
+  @override
+  void dispose() {
+    _speech.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final type = lessonBankType(widget.step.kind)!;
+    Widget? page;
+    try {
+      page = buildQuestionPage(
+        type,
+        widget.step.bankSource!,
+        onFinished: (s, t) => widget.onFinished(s, t),
+        onSpeak: (audioKey, rate) => _speech.speak(audioKey),
+      );
+    } catch (_) {
+      page = null;
+    }
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.step.level.title)),
+      body: SafeArea(child: page ?? const Center(child: Text('这类题暂时打不开'))),
     );
   }
 }
