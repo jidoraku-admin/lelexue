@@ -324,20 +324,26 @@ class _UnitListPageState extends State<UnitListPage> {
             return const Center(child: CircularProgressIndicator());
           }
           final units = snapshot.data!;
-          return ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              for (var i = 0; i < units.length; i++)
-                _UnitTile(
-                  entry: units[i],
-                  // 进度读取完成前，非首单元按锁定处理，避免误入。
-                  locked: _firstLevelLocked(units, i),
-                  // 从单元地图返回时重读锁定状态：刚通过验收，下一单元当场解锁。
-                  onReturn: () {
-                    if (mounted) setState(_locks.clear);
-                  },
-                ),
-            ],
+          return Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 840),
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  for (var i = 0; i < units.length; i++)
+                    _UnitTile(
+                      entry: units[i],
+                      // 进度读取完成前，非首单元按锁定处理，避免误入。
+                      locked: _firstLevelLocked(units, i),
+                      // 从单元地图返回时重读锁定状态：刚通过验收，下一单元当场解锁。
+                      onReturn: () {
+                        if (mounted) setState(_locks.clear);
+                      },
+                    ),
+                ],
+              ),
+            ),
           );
         },
       ),
@@ -370,8 +376,12 @@ class _UnitTile extends StatelessWidget {
             subtitle = entry.isValidated ? '已核对' : '词表待核对（仅内部试玩）';
           }
           return ListTile(
+            minTileHeight: 56,
             leading: const CircleAvatar(child: Icon(Icons.menu_book)),
-            title: Text('${entry.code} ${entry.title}'),
+            title: Text(
+              '${entry.code} ${entry.title}',
+              style: const TextStyle(fontSize: 16),
+            ),
             subtitle: Text(subtitle),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(context)
