@@ -25,6 +25,8 @@ Future<void> openUnit1(WidgetTester tester) async {
   await settle(tester);
   expect(find.text('Unit 1 Greetings'), findsOneWidget, reason: '单元列表应已加载');
   await tester.tap(find.text('Unit 1 Greetings'));
+  await tester.pumpAndSettle(const Duration(seconds: 1));
+  await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
   await settle(tester);
 }
 

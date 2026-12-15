@@ -31,6 +31,8 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.text('Unit 1 Greetings'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
+    await tester.pumpAndSettle(const Duration(seconds: 1));
 
     final entry = find.byKey(const ValueKey<String>('acceptance-entry'));
     await tester.scrollUntilVisible(

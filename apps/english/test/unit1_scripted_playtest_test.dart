@@ -95,6 +95,8 @@ void main() {
   Future<void> openUnit1(WidgetTester tester) async {
     await openApp(tester);
     await tester.tap(find.text('Unit 1 Greetings'));
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await waitFor(tester, find.text('认词关 1'));
     await tester.pumpAndSettle();
   }
@@ -312,7 +314,9 @@ void main() {
     await tester.tap(find.text('返回地图'));
     await tester.pumpAndSettle();
 
-    // 回到单元列表，看第 2 单元是否解锁。
+    // 回到单元列表（地图 → 课列表 → 单元列表），看第 2 单元是否解锁。
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     await tester.pageBack();
     await tester.pumpAndSettle();
     await waitFor(tester, find.textContaining('Unit 2'));
@@ -342,6 +346,8 @@ void main() {
     expect(sameSession, isTrue, reason: '通过验收回到单元列表，第 2 单元应当场解锁');
     expect(afterRestart, isTrue, reason: '通过第 1 单元验收后第 2 单元应解锁');
     await tester.tap(find.textContaining('Unit 2').first);
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await waitFor(tester, find.text('认词关 1'));
     expect(find.text('完成上一单元的单元验收（90% 通过）后解锁本单元。'), findsNothing);
   });

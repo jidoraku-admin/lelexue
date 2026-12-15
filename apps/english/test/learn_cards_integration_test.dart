@@ -60,6 +60,8 @@ void main() {
     await t.pumpWidget(const LelexueEnglishApp());
     await pumpUntil(t, find.text('Unit 1 Greetings'));
     await t.tap(find.text('Unit 1 Greetings'));
+    await t.pumpAndSettle(const Duration(seconds: 1));
+    await t.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     final entry = find.byKey(const ValueKey<String>('learn-cards-entry'));
     await pumpUntil(t, entry);
     await t.pumpAndSettle();
@@ -143,6 +145,8 @@ void main() {
     await t.pumpWidget(const LelexueEnglishApp());
     await pumpUntil(t, find.text('Unit 1 Greetings'));
     await t.tap(find.text('Unit 1 Greetings'));
+    await t.pumpAndSettle(const Duration(seconds: 1));
+    await t.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     final entry = find.byKey(const ValueKey<String>('learn-cards-entry'));
     await pumpUntil(t, entry);
     await t.pumpAndSettle();

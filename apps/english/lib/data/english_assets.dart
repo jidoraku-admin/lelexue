@@ -33,8 +33,7 @@ class EnglishAssetBundle extends AssetBundle {
   Future<T> loadStructuredData<T>(
     String key,
     Future<T> Function(String value) parser,
-  ) =>
-      _either(key, (k) => _parent.loadStructuredData(k, parser));
+  ) => _either(key, (k) => _parent.loadStructuredData(k, parser));
 
   @override
   void evict(String key) {

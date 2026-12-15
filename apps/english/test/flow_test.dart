@@ -36,6 +36,8 @@ void main() {
     expect(find.text('Unit 1 Greetings'), findsOneWidget);
     await tester.tap(find.text('Unit 1 Greetings'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
+    await tester.pumpAndSettle(const Duration(seconds: 1));
     expect(find.text('认词关 1'), findsOneWidget);
 
     await tester.ensureVisible(find.text('认词关 1'));

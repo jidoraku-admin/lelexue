@@ -35,6 +35,8 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.text('Unit 1 Greetings'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
+    await tester.pumpAndSettle(const Duration(seconds: 1));
 
     for (final Level level in unit.levels) {
       await tester.ensureVisible(find.text(level.title).first);

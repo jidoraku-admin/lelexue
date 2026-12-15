@@ -30,24 +30,26 @@ Widget buildSubjectEntry({
   PlaytimeConfigSource? playtimeConfigSource,
 }) {
   // hub 以包依赖引用英语时，资源在 packages/lelexue_english/ 下（见 data/english_assets.dart）。
-  return withEnglishAssets(EnglishSession(
-    identity: HubStudentIdentity(userId.value),
-    masterySender: createMasterySender(),
-    // 经 hub 进入时学生 id 已知：启动与回前台时上报本地埋点队列（EN-T-101，#949）。
-    child: AnalyticsFlushScope(
-      uploader: createAnalyticsUploader(),
-      userId: () => userId.value,
-      child: MinorModeScope(
-        userId: userId.value,
-        transport: createMinorStateTransport(),
-        child: _HubEntry(
-          onExit: onExit,
-          userId: userId,
-          source: playtimeConfigSource ?? createPlaytimeConfigSource(),
+  return withEnglishAssets(
+    EnglishSession(
+      identity: HubStudentIdentity(userId.value),
+      masterySender: createMasterySender(),
+      // 经 hub 进入时学生 id 已知：启动与回前台时上报本地埋点队列（EN-T-101，#949）。
+      child: AnalyticsFlushScope(
+        uploader: createAnalyticsUploader(),
+        userId: () => userId.value,
+        child: MinorModeScope(
+          userId: userId.value,
+          transport: createMinorStateTransport(),
+          child: _HubEntry(
+            onExit: onExit,
+            userId: userId,
+            source: playtimeConfigSource ?? createPlaytimeConfigSource(),
+          ),
         ),
       ),
     ),
-  ));
+  );
 }
 
 class _HubEntry extends StatelessWidget {

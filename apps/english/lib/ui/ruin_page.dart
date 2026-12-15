@@ -1,4 +1,5 @@
 import '../data/english_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/choose_question.dart';
@@ -60,7 +61,9 @@ class _RuinPageState extends State<RuinPage> {
     try {
       final src =
           widget.bankSource ??
-          await englishBundle.loadString(RuinPage.bankPathFor(widget.assetPath));
+          await englishBundle.loadString(
+            RuinPage.bankPathFor(widget.assetPath),
+          );
       bank = parseChooseBank(src);
     } catch (_) {
       // 该单元没有选择题库：显示「暂无」。
