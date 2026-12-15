@@ -55,11 +55,16 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
     super.dispose();
   }
 
+  /// 取界面叠加里「」中的字，作为画面里字种子上的字。
+  static List<String> _charsOf(String overlay) => [
+    for (final m in RegExp('「(.+?)」').allMatches(overlay)) m.group(1)!,
+  ];
+
   int _shotAt(double seconds) {
     var t = 0;
     for (var i = 0; i < _shots.length; i++) {
       t += _shots[i].seconds;
-      if (seconds < t) return i;
+      if (seconds + 1e-6 < t) return i;
     }
     return _shots.length - 1;
   }
@@ -129,27 +134,11 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
                   curve: Curves.easeInOut,
                   builder: (context, v, child) =>
                       Opacity(opacity: v, child: child),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        s.name,
-                        key: const ValueKey('anim-shot-name'),
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        s.scene,
-                        key: const ValueKey('anim-scene'),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        '叠加：${s.overlay}',
-                        key: const ValueKey('anim-overlay'),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+                  child: _AnimScene(
+                    key: ValueKey('anim-art-${s.name}'),
+                    index: _shot,
+                    count: _shots.length,
+                    chars: _charsOf(s.overlay),
                   ),
                 ),
               ),
@@ -176,7 +165,7 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
                 for (var i = 0; i < _shots.length; i++)
                   ChoiceChip(
                     key: ValueKey('anim-jump-${_shots[i].name}'),
-                    label: Text(_shots[i].name.split(' ').first),
+                    label: Text(i == _shots.length - 1 ? '完' : '${i + 1}'),
                     selected: i == _shot,
                     onSelected: (_) => _jump(i),
                   ),
@@ -216,4 +205,138 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
       ),
     );
   }
+}
+
+/// 画面演示：用图形绘出小芽、字种子、拼音牌与小树，不显示镜头编号和制作说明。
+class _AnimScene extends StatelessWidget {
+  const _AnimScene({
+    super.key,
+    required this.index,
+    required this.count,
+    required this.chars,
+  });
+
+  final int index;
+  final int count;
+  final List<String> chars;
+
+  @override
+  Widget build(BuildContext context) {
+    final seeds = chars.isEmpty ? const ['字'] : chars.take(3).toList();
+    final last = index == count - 1;
+    // 随镜头推进：先落种子，再亮拼音牌，最后种子挂回枝头。
+    final cardsLit = index >= 2;
+    return CustomPaint(
+      painter: _ScenePainter(index: index, count: count),
+      child: SizedBox.expand(
+        child: Align(
+          alignment: Alignment(0, last ? -0.3 : 0.1),
+          child: Wrap(
+            spacing: 16,
+            runSpacing: 12,
+            alignment: WrapAlignment.center,
+            children: [
+              for (final ch in seeds)
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 64,
+                      height: 72,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFE9A8),
+                        borderRadius: BorderRadius.circular(32),
+                        border: Border.all(
+                          color: const Color(0xFFB8860B),
+                          width: 2,
+                        ),
+                      ),
+                      child: Text(
+                        ch,
+                        style: const TextStyle(
+                          fontSize: 32,
+                          color: Color(0xFF333333),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Container(
+                      width: 64,
+                      height: 28,
+                      decoration: BoxDecoration(
+                        color: cardsLit
+                            ? const Color(0xFFFFF59D)
+                            : const Color(0xFFEEEEEE),
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(color: Colors.black26),
+                      ),
+                    ),
+                  ],
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ScenePainter extends CustomPainter {
+  _ScenePainter({required this.index, required this.count});
+  final int index;
+  final int count;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(
+      Rect.fromLTWH(0, size.height * 0.8, size.width, size.height * 0.2),
+      Paint()..color = const Color(0xFFB7D9A8),
+    );
+    // 小树
+    final tx = size.width * 0.86;
+    canvas.drawRect(
+      Rect.fromLTWH(tx - 6, size.height * 0.52, 12, size.height * 0.3),
+      Paint()..color = const Color(0xFF8D6E4B),
+    );
+    canvas.drawCircle(
+      Offset(tx, size.height * 0.46),
+      size.shortestSide * 0.14,
+      Paint()..color = const Color(0xFF6DB36D),
+    );
+    // 小芽：圆脸＋两片嫩叶，随镜头在地面上向右挪动。
+    final progress = count <= 1 ? 0.0 : index / (count - 1);
+    final cx = size.width * (0.14 + 0.1 * progress);
+    final cy = size.height * 0.68;
+    final r = size.shortestSide * 0.1;
+    canvas.drawCircle(
+      Offset(cx, cy),
+      r,
+      Paint()..color = const Color(0xFFA5D6A7),
+    );
+    final leaf = Paint()..color = const Color(0xFF4CAF50);
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(cx - r * 0.5, cy - r * 1.2),
+        width: r,
+        height: r * 0.6,
+      ),
+      leaf,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(cx + r * 0.5, cy - r * 1.3),
+        width: r,
+        height: r * 0.6,
+      ),
+      leaf,
+    );
+    final eye = Paint()..color = const Color(0xFF333333);
+    canvas.drawCircle(Offset(cx - r * 0.35, cy - r * 0.1), r * 0.1, eye);
+    canvas.drawCircle(Offset(cx + r * 0.35, cy - r * 0.1), r * 0.1, eye);
+  }
+
+  @override
+  bool shouldRepaint(_ScenePainter old) =>
+      old.index != index || old.count != count;
 }
