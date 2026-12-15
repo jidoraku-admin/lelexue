@@ -43,7 +43,7 @@ void main() {
     }
   });
 
-  testWidgets('进度页显示已掌握状态，3★ 在复习间隔未配置时显示尚未启用', (tester) async {
+  testWidgets('进度页显示已掌握状态，3★ 迁移同样显示已掌握或未掌握', (tester) async {
     final s = ChemistryScoring(userId: user);
     _masterLevel1(s, _k001);
     await tester.pumpWidget(MaterialApp(home: ProgressPage(scoring: s)));
@@ -52,7 +52,7 @@ void main() {
     expect(find.text('第二单元 空气和氧气'), findsOneWidget);
     expect(find.text('1★ 识别：已掌握'), findsOneWidget);
     expect(find.text('1★ 识别：未掌握'), findsNWidgets(5));
-    expect(find.text('3★ 迁移：尚未启用'), findsNWidgets(6));
+    expect(find.text('3★ 迁移：未掌握'), findsNWidgets(6));
     expect(find.textContaining('不依据学习时长'), findsOneWidget);
     expect(find.text('这是虚拟实验，不替代课堂与实验室操作。'), findsOneWidget);
   });

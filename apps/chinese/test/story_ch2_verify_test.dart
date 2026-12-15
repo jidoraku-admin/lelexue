@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// 2. 豁免名单逐项复核（含本章新增的「花园」）；
 /// 3. 本章生字（识字 7 + 字格 7，去重）与 chinese.md 第 4 节、unit1-chars.json 第 2 课一致，且全部在正文出现；
 /// 4. 记录正文用到的他课字（属字表，符合 0039 裁-8 判据）。
-const _otherLessonChars = '暴乱准备挑朗列展爽停凉喜';
+const _otherLessonChars = '乱停凉刮大懒抖爽相';
 
 void main() {
   final story = jsonDecode(
@@ -21,9 +21,18 @@ void main() {
   final unit = jsonDecode(
     File('../../docs/data/chinese-g3a-unit1-chars.json').readAsStringSync(),
   ) as Map<String, dynamic>;
-  final allowed =
+  final tableChars =
       (lists['shiziBiao_p109_p111'] as String) +
       (lists['xiezibiao_p112_p113'] as String);
+  final commonList =
+      (jsonDecode(
+            File('../../docs/data/chinese-story-common-chars.json')
+                .readAsStringSync(),
+          ) as Map<String, dynamic>)['chars']
+          as String;
+  final common = story['commonChars'] as String;
+  // 正文可用字：字表 + 本章补充常用字（决定 0080）。
+  final allowed = tableChars + common;
   final newChars = story['newChars'] as String;
 
   Set<String> bodyChars() {
@@ -34,6 +43,11 @@ void main() {
     t = t.replaceAll(RegExp(r'[，。！？：；、“”\s]'), '');
     return t.runes.map(String.fromCharCode).toSet();
   }
+
+  test('补充常用字属于共用名单，且不与字表重复', () {
+    expect(common.split('').every(commonList.contains), isTrue);
+    expect(common.split('').where(tableChars.contains), isEmpty);
+  });
 
   test('正文每个字都属字表', () {
     final out = bodyChars().where((c) => !allowed.contains(c)).toList();
@@ -74,11 +88,14 @@ void main() {
     );
   });
 
-  test('正文用到的他课字固定为 12 个，且都在字表内', () {
-    final other = bodyChars().where((c) => !newChars.contains(c)).toList()
-      ..sort();
+  test('正文用到的他课字固定为 9 个，且都在字表内', () {
+    final other =
+        bodyChars()
+            .where((c) => !newChars.contains(c) && !common.contains(c))
+            .toList()
+          ..sort();
     final expected = _otherLessonChars.split('')..sort();
     expect(other, expected);
-    expect(other.every(allowed.contains), isTrue);
+    expect(other.every(tableChars.contains), isTrue);
   });
 }

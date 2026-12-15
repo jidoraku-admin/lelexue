@@ -30,9 +30,9 @@ void main() {
     );
     await tester.pump();
     await tester.pump();
-    expect(find.textContaining('动画 '), findsNWidgets(6));
-    await findInEntry(tester, find.text('动画 氧气的助燃性与制取'));
-    await tester.tap(find.text('动画 氧气的助燃性与制取'));
+    expect(find.textContaining('课前动画 '), findsNWidgets(6));
+    await findInEntry(tester, find.text('课前动画 氧气的助燃性与制取'));
+    await tester.tap(find.text('课前动画 氧气的助燃性与制取'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('氧气的助燃性与制取'), findsWidgets);
