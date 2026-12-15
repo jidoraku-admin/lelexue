@@ -195,10 +195,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   }
 
   static const _titles = {
-    SliceLevel.p1: 'P1 赛道测速：刻度尺读数',
-    SliceLevel.p2: 'P2 测量小车的平均速度',
-    SliceLevel.p3: 'P3 判断匀速与变速',
-    SliceLevel.p4: 'P4 选择参照物',
+    SliceLevel.p1: '赛道测速：刻度尺读数',
+    SliceLevel.p2: '测量小车的平均速度',
+    SliceLevel.p3: '判断匀速与变速',
+    SliceLevel.p4: '选择参照物',
   };
 
   static const _chapterNames = {
@@ -368,6 +368,13 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     );
   }
 
+  // 合并题库在多节出现时，入口名后加节名，避免同名重复（PH-IN-11）。
+  String _levelLabel(LevelIndexEntry e, int lesson) {
+    if (!lessonExtra.containsKey(e.id)) return e.entryLabel;
+    final ch = int.parse(e.id.substring(2, 4));
+    return '${e.entryLabel}（${physicsLessons[ch]![lesson - 1]}）';
+  }
+
   // 各章的关卡，每项标注所在课（PH-IN-8 第 2 节）；复习与 Boss 的 lesson 为 0，放章尾。
   List<_Item> _itemsOf(int ch, List<LevelIndexEntry> data) {
     _Item go(int lesson, String label, Widget page, [Key? key]) =>
@@ -380,7 +387,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       for (final e in chapterData)
         (
           key: Key('entry-level-${e.id}'),
-          label: e.entryLabel,
+          label: _levelLabel(e, dataLevelLesson[e.id] ?? 1),
           onTap: () => _openDataLevel(e, lesson: dataLevelLesson[e.id] ?? 1),
           lesson: dataLevelLesson[e.id] ?? 1,
         ),
@@ -389,7 +396,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         for (final l in lessonExtra[e.id] ?? const <int>[])
           (
             key: Key('entry-level-${e.id}-l$l'),
-            label: e.entryLabel,
+            label: _levelLabel(e, l),
             onTap: () => _openDataLevel(e, lesson: l),
             lesson: l,
           ),

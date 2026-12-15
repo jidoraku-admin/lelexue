@@ -41,7 +41,7 @@ class LampMascot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: '灯灯（占位形象）',
+      label: '灯灯',
       child: SizedBox(
         width: size,
         height: size,
