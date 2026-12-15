@@ -132,17 +132,23 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(s.name,
-                          key: const ValueKey('anim-shot-name'),
-                          style: Theme.of(context).textTheme.titleLarge),
+                      Text(
+                        s.name,
+                        key: const ValueKey('anim-shot-name'),
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
                       const SizedBox(height: 12),
-                      Text(s.scene,
-                          key: const ValueKey('anim-scene'),
-                          textAlign: TextAlign.center),
+                      Text(
+                        s.scene,
+                        key: const ValueKey('anim-scene'),
+                        textAlign: TextAlign.center,
+                      ),
                       const SizedBox(height: 12),
-                      Text('叠加：${s.overlay}',
-                          key: const ValueKey('anim-overlay'),
-                          textAlign: TextAlign.center),
+                      Text(
+                        '叠加：${s.overlay}',
+                        key: const ValueKey('anim-overlay'),
+                        textAlign: TextAlign.center,
+                      ),
                     ],
                   ),
                 ),
@@ -158,7 +164,9 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
                 s.caption,
                 key: const ValueKey('anim-caption'),
                 style: const TextStyle(
-                    color: ConceptAnimationPage.captionColor, fontSize: 18),
+                  color: ConceptAnimationPage.captionColor,
+                  fontSize: 18,
+                ),
               ),
             ),
             const SizedBox(height: 12),
