@@ -7,15 +7,19 @@ import '../scoring/chemistry_scoring.dart';
 /// 进度页（设计稿第 4.6 节：家长可看到学生掌握了哪些知识点）。
 ///
 /// 只读：状态依据掌握事件（答题达到掌握门槛），不依据学习时长。
-/// 进度按课保存在本机（ProgressStorageHolder），读写见入口的 ChemistryProgressRepository。
+/// 进度按知识点存入学科进度存储（课星级由知识点进度推出），重启后仍在。
 class ProgressPage extends StatelessWidget {
   const ProgressPage({
     super.key,
     required this.scoring,
     this.masteryEvents = const [],
+    this.persistent = false,
   });
 
   final ChemistryScoring scoring;
+
+  /// 进度是否保存在本机（hub 注入持久化存储时为真）。
+  final bool persistent;
 
   /// 数据平台返回的本学生化学掌握事件（C1-07-b，D-18d）。
   /// 事件里出现的（知识点，星级）显示已掌握；只认本学生、化学学科的事件。
@@ -33,8 +37,10 @@ class ProgressPage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           for (final entry in units.entries) ...[
-            Text(entry.key,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text(
+              entry.key,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 8),
             for (final kp in entry.value)
               Padding(
@@ -47,15 +53,14 @@ class ProgressPage extends StatelessWidget {
               ),
             const SizedBox(height: 8),
           ],
-          const Text(
-            '进度依据掌握事件（答题达到掌握标准），不依据学习时长。进度会按课保存在本机，下次打开仍在。',
-            style: TextStyle(fontSize: 14),
+          Text(
+            persistent
+                ? '进度依据掌握事件（答题达到掌握标准），不依据学习时长。进度保存在本机，下次打开仍在。'
+                : '进度依据掌握事件（答题达到掌握标准），不依据学习时长。',
+            style: const TextStyle(fontSize: 14),
           ),
           const SizedBox(height: 8),
-          const Text(
-            '这是虚拟实验，不替代课堂与实验室操作。',
-            style: TextStyle(fontSize: 14),
-          ),
+          const Text('这是虚拟实验，不替代课堂与实验室操作。', style: TextStyle(fontSize: 14)),
         ],
       ),
     );
@@ -110,7 +115,11 @@ class _KnowledgePointRow extends StatelessWidget {
 const Map<int, String> _levelLabel = {1: '1★ 识别', 2: '2★ 应用', 3: '3★ 迁移'};
 
 class ChemistryKnowledgePoint {
-  const ChemistryKnowledgePoint({required this.id, required this.unitTitle, required this.title});
+  const ChemistryKnowledgePoint({
+    required this.id,
+    required this.unitTitle,
+    required this.title,
+  });
 
   final String id;
   final String unitTitle;
