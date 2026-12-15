@@ -32,12 +32,20 @@ class _ChooseCardState extends State<ChooseCard> {
       children: [
         if (widget.stemWidget != null) widget.stemWidget!,
         if (widget.stemText != null)
-          Text(widget.stemText!, key: const Key('ch-stem')),
+          Text(
+            widget.stemText!,
+            key: const Key('ch-stem'),
+            style: const TextStyle(fontSize: 20),
+          ),
         for (var i = 0; i < widget.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: OutlinedButton(
               key: Key('ch-option-$i'),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(160, 48),
+                textStyle: const TextStyle(fontSize: 18),
+              ),
               onPressed: _chosen != null
                   ? null
                   : () {
