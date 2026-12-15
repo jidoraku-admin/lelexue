@@ -429,14 +429,6 @@ class _UnitMapPageState extends State<UnitMapPage> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              if (!unit.isValidated)
-                Card(
-                  color: Colors.amber.shade50,
-                  child: const ListTile(
-                    leading: Icon(Icons.warning_amber),
-                    title: Text('词表待核对（#44），仅供内部试玩'),
-                  ),
-                ),
               _SummaryCard(summary: UnitSummary.of(unit, progress)),
               const SizedBox(height: 12),
               Card(
