@@ -22,14 +22,14 @@ void main() {
     await tester.pumpWidget(_app());
     final p3 = tester.widget<ElevatedButton>(
       find.ancestor(
-        of: find.textContaining('P3 判断匀速与变速'),
+        of: find.textContaining('判断匀速与变速'),
         matching: find.byType(ElevatedButton),
       ),
     );
     expect(p3.onPressed, isNull);
     final p4 = tester.widget<ElevatedButton>(
       find.ancestor(
-        of: find.textContaining('P4 选择参照物'),
+        of: find.textContaining('选择参照物'),
         matching: find.byType(ElevatedButton),
       ),
     );
