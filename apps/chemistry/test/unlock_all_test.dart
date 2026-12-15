@@ -48,7 +48,7 @@ void main() {
         () => Future<void>.delayed(const Duration(milliseconds: 200)),
       );
       await tester.pumpAndSettle();
-      const label = 'U1 下落选择 应用 物理变化与化学变化（2★）';
+      const label = '应用 2★ · 下落选择 物理变化与化学变化';
       await findInEntry(tester, find.text(label));
       final button = tester.widget<ElevatedButton>(
         find.ancestor(
