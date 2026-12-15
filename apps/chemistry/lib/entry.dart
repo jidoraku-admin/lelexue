@@ -8,6 +8,7 @@ import 'package:shared/progress/progress_store.dart';
 import 'config.dart';
 import 'content/build_loader.dart';
 import 'content/chemistry_guide.dart';
+import 'content/display_name.dart';
 import 'content/experiment_models.dart';
 import 'content/lesson_question_loader.dart';
 import 'content/lessons.dart';
@@ -67,6 +68,17 @@ Widget buildSubjectEntry({
     masteryEvents: masteryEvents,
   );
 }
+
+/// 目录、课与关卡入口的统一样式（C-IN-9，五科一致）：左对齐卡片，行高≥56，标题字号≥16。
+final ButtonStyle _entryCardStyle = ElevatedButton.styleFrom(
+  alignment: Alignment.centerLeft,
+  minimumSize: const Size.fromHeight(56),
+  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+  textStyle: const TextStyle(fontSize: 16),
+);
+
+/// 内容区最大宽度（宽屏居中，不整屏拉伸）。
+const double _contentMaxWidth = 840;
 
 /// 拉取当前用户的掌握事件。失败时调用方按空列表处理。
 typedef MasteryEventSource = Future<List<MasteryChanged>> Function();
@@ -140,30 +152,56 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     if (mounted) setState(() {});
   }
 
-  Widget _button(String label, Widget Function() page, {Key? key}) => Padding(
+  Widget _button(
+    String label,
+    Widget Function() page, {
+    Key? key,
+    int? level,
+  }) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
     child: ElevatedButton(
       key: key,
+      style: _entryCardStyle,
       onPressed: () => _open(page),
-      child: Text(label),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Text(displayName(label, level: level)),
+      ),
     ),
   );
 
   /// 未开放的星级题组：按钮不可点，并说明先做什么。
-  Widget _lockedButton(String label, int needLevel, {Key? key}) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: ElevatedButton(
-      key: key,
-      onPressed: null,
-      child: Text('$label（先让本组知识点达到 $needLevel★）'),
-    ),
-  );
+  Widget _lockedButton(String label, int needLevel, {Key? key, int? level}) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: ElevatedButton(
+          key: key,
+          style: _entryCardStyle,
+          onPressed: null,
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              '${displayName(label, level: level)}（先让本组知识点达到 $needLevel★）',
+            ),
+          ),
+        ),
+      );
 
   Widget _buildBody(BuildContext context) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
+        child: _buildList(context),
+      ),
+    );
+  }
+
+  Widget _buildList(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
         ElevatedButton(
+          style: _entryCardStyle,
           onPressed: () async {
             var events = const <MasteryChanged>[];
             try {
@@ -184,7 +222,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               ),
             );
           },
-          child: const Text('学习进度'),
+          child: const Align(
+            alignment: Alignment.centerLeft,
+            child: Text('学习进度'),
+          ),
         ),
         const SizedBox(height: 16),
         // 按单元分组，按教材顺序开放（全面自评 2026-12-13，见 content/unit_gate.dart）。
@@ -423,6 +464,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: ElevatedButton(
+            style: _entryCardStyle,
             onPressed: () async {
               final q = await loadU1Drop(chemistryBundle);
               if (!mounted) return;
@@ -434,7 +476,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 ),
               );
             },
-            child: Text(stepLabel(1, 'U1 下落选择 物理变化与化学变化')),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(stepLabel(1, 'U1 下落选择 物理变化与化学变化')),
+            ),
           ),
         ),
       );
@@ -470,12 +515,19 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         final qs = mine(questions.of(entry.set));
         if (qs.isEmpty || ChemistryUnitGate.levelOf(qs) != level) continue;
         if (gate.blockers(n, qs).isNotEmpty) {
-          buttons.add(_lockedButton(stepLabel(level, entry.label), level - 1));
+          buttons.add(
+            _lockedButton(
+              stepLabel(level, entry.label),
+              level - 1,
+              level: level,
+            ),
+          );
           continue;
         }
         buttons.add(
           _button(
             stepLabel(level, entry.label),
+            level: level,
             () => QuizPage(
               title: entry.quizTitle,
               questions: qs,
@@ -492,6 +544,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: ElevatedButton(
+                style: _entryCardStyle,
                 onPressed: () async {
                   final q = await loadU1DropLevel2(chemistryBundle);
                   if (!mounted) return;
@@ -507,12 +560,15 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                     ),
                   );
                 },
-                child: Text(label),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(label),
+                ),
               ),
             ),
           );
         } else {
-          buttons.add(_lockedButton(label, 1));
+          buttons.add(_lockedButton(label, 1, level: 2));
         }
       }
       if (level == 2 && n == 2) {
@@ -523,12 +579,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               .where((q) => q.knowledgePointId == item.knowledgePointId)
               .toList();
           if (gate.blockers(n, qs).isNotEmpty) {
-            buttons.add(_lockedButton(stepLabel(2, item.title), 1));
+            buttons.add(_lockedButton(stepLabel(2, item.title), 1, level: 2));
             continue;
           }
           buttons.add(
             _button(
               stepLabel(2, item.title),
+              level: 2,
               () => QuizPage(
                 title: item.title,
                 questions: qs,
@@ -551,12 +608,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       final label = stepLabel(level, lessonShortName(lesson));
       if (!gate.unlockAll &&
           lessonStepLocked(level, step, lessonPool, _scoring)) {
-        buttons.add(_lockedButton(label, level - 1));
+        buttons.add(_lockedButton(label, level - 1, level: level));
         continue;
       }
       buttons.add(
         _button(
           label,
+          level: level,
           () => QuizPage(
             title: '${lesson.title} $level★',
             questions: step,
@@ -616,12 +674,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               child: Text(
                 '${lesson.title}$suffix',
                 key: Key('chem-lesson-${lesson.id}'),
-                style: Theme.of(context).textTheme.titleSmall,
+                style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
             if (lesson.points.isNotEmpty)
               Text(
                 '${'★' * stars}${'☆' * (3 - stars)}',
+                style: const TextStyle(fontSize: 16),
                 key: Key('chem-lesson-${lesson.id}-stars'),
               ),
           ],
