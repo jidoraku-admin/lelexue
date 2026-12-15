@@ -13,7 +13,11 @@ class UnitLoader {
     this.wordsPerLevel = 8,
     this.bossSize = 12,
     this.reviewSize = 8,
+    this.minLevelSize = 5,
   });
+
+  /// 每关最少题数：认词关末尾不足时并入上一关，运用关不足时用句型题补齐。
+  final int minLevelSize;
 
   final int wordsPerLevel;
   final int bossSize;
@@ -35,11 +39,14 @@ class UnitLoader {
     final levels = <Level>[];
     final wordQuestions = <Question>[];
     for (var i = 0; i < words.length; i += wordsPerLevel) {
-      final end = (i + wordsPerLevel < words.length)
+      var end = (i + wordsPerLevel < words.length)
           ? i + wordsPerLevel
           : words.length;
+      // 末尾剩余不足 minLevelSize 个词时并入本关，避免出现过短的关卡。
+      if (words.length - end < minLevelSize) end = words.length;
       final qs = [for (var j = i; j < end; j++) _wordQuestion(words, j)];
       wordQuestions.addAll(qs);
+      i = end - wordsPerLevel;
       levels.add(
         Level(
           id: 'word-${levels.length + 1}',
@@ -65,7 +72,7 @@ class UnitLoader {
         id: 'use-1',
         stage: Stage.use,
         title: '运用关',
-        questions: useQuestions,
+        questions: _padTo(useQuestions, sentenceQuestions),
         passRate: 0.6,
       ),
     );
@@ -99,6 +106,16 @@ class UnitLoader {
           KnowledgePoint.fromJson(k as Map<String, dynamic>),
       ],
     );
+  }
+
+  /// 题量不足 [minLevelSize] 时，从 [pool] 中取未出现的题补齐。
+  List<Question> _padTo(List<Question> base, List<Question> pool) {
+    final out = [...base];
+    for (final q in pool) {
+      if (out.length >= minLevelSize) break;
+      if (out.every((e) => e.id != q.id)) out.add(q);
+    }
+    return out;
   }
 
   /// 第 [index] 个词的选择题。偶数题英文→中文，奇数题中文→英文，兼顾认读与记忆。
