@@ -72,7 +72,7 @@ void main() {
 
   testWidgets('仪器配对先显示仪器用途动画，开始后进入配对页', (tester) async {
     await openEntry(tester);
-    await openLabel(tester, 'U1 仪器配对 仪器与用途');
+    await openLabel(tester, '仪器配对 仪器与用途');
     expect(find.byType(InstrumentUseAnimation), findsOneWidget);
     await tester.tap(find.byKey(const Key('intro-start')));
     await settleIo(tester);
@@ -81,7 +81,7 @@ void main() {
 
   testWidgets('实验安全讲解页含烧杯固定、试管加热动画与向导烧杯', (tester) async {
     await openEntry(tester);
-    await openLabel(tester, 'U1 实验安全讲解');
+    await openLabel(tester, '实验安全讲解');
     expect(find.byType(BeakerFixAnimation), findsOneWidget);
     expect(find.byType(HeatTubeAnimation), findsOneWidget);
     expect(find.byType(GuideBeaker), findsOneWidget);
