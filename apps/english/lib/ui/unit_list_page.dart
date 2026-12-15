@@ -25,7 +25,7 @@ import 'parent_login_page.dart';
 import 'parent_overview_page.dart';
 import 'student_admin_page.dart';
 import 'student_login_page.dart';
-import 'unit_map_page.dart';
+import 'lesson_list_page.dart';
 import '../domain/unlock_all.dart';
 
 /// 学生登录对外开放日（决定 0028）；此前入口只显示未开放说明，不发请求。
@@ -377,7 +377,7 @@ class _UnitTile extends StatelessWidget {
             onTap: () => Navigator.of(context)
                 .push(
                   MaterialPageRoute(
-                    builder: (_) => UnitMapPage(
+                    builder: (_) => LessonListPage(
                       assetPath: entry.assetPath,
                       firstLevelLocked: firstLevelLocked,
                     ),
