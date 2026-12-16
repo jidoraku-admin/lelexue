@@ -55,6 +55,9 @@ import 'p4_frame_page.dart';
 import 'review/review_loader.dart';
 import 'growth/growth.dart';
 import 'data/server_sync.dart';
+import 'learn/knowledge_album_page.dart';
+import 'learn/learn_data.dart';
+import 'learn/learn_page.dart';
 
 import 'package:shared/widgets/widgets.dart' show XpBar;
 
@@ -80,6 +83,7 @@ Widget buildSubjectEntry({
   String? Function()? sessionToken,
   http.Client? httpClient,
   String dataPlatformBaseUrl = dataPlatformBaseUrlFromEnv,
+  Future<Map<String, LearnLesson>>? learnData,
 }) {
   // hub 以包依赖引用物理时，资源在 packages/lelexue_physics/ 下（见 core/physics_assets.dart）。
   return withPhysicsAssets(
@@ -102,6 +106,7 @@ Widget buildSubjectEntry({
         client: httpClient,
       ),
       unlockAll: unlockAll,
+      learnData: learnData,
     ),
   );
 }
@@ -115,7 +120,11 @@ class _PhysicsEntry extends StatefulWidget {
     this.masterySender,
     this.progressSync,
     this.unlockAll = physicsUnlockAll,
+    this.learnData,
   });
+
+  /// 学习关数据（测试注入）；为空时读 assets/learn。
+  final Future<Map<String, LearnLesson>>? learnData;
 
   /// 进度上传（S-49-a）；无令牌或未配置地址时不发请求，只存本地。
   final PhysicsProgressSync? progressSync;
@@ -150,6 +159,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     userId: widget.userId,
   );
   PhysicsGrowth _growth = const PhysicsGrowth();
+  Map<String, LearnLesson> _learn = const {};
   late final PhysicsMasteryPublisher _publisher = PhysicsMasteryPublisher(
     userId: widget.userId,
     sender:
@@ -184,6 +194,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   @override
   void initState() {
     super.initState();
+    (widget.learnData ?? loadLearnData()).then((d) {
+      if (mounted) setState(() => _learn = d);
+    });
     _growthRepo.load().then((g) {
       if (!mounted) return;
       setState(
@@ -273,6 +286,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           level: lesson == null
               ? level
               : level.forLesson(lessonKey(chapter, lesson)),
+          onGoLearn:
+              lesson != null && _learn.containsKey(lessonKey(chapter, lesson))
+              ? (screen) => _openLearn(chapter, lesson, screen: screen)
+              : null,
           onFinished: lesson == null
               ? null
               : () {
@@ -327,6 +344,49 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       );
     }
   }
+
+  // ---- 先学后练（PH-IN-15）----
+  bool _learned(String key) => _progress.lessonSteps.contains('$key:learn');
+
+  /// 该课有学习数据且未学完、且非测试全开放时，练习暂不开放（首次先学后练）。
+  bool _practiceLocked(int ch, int lesson) {
+    if (widget.unlockAll) return false;
+    final k = lessonKey(ch, lesson);
+    return _learn.containsKey(k) && !_learned(k);
+  }
+
+  Future<void> _openLearn(int ch, int lesson, {int screen = 0}) {
+    final k = lessonKey(ch, lesson);
+    final data = _learn[k];
+    if (data == null) return Future.value();
+    return Navigator.of(context).push(
+      physicsRoute(
+        LearnLessonPage(
+          title: lessonTitle(ch, lesson),
+          lesson: data,
+          initialScreen: screen,
+          onLearned: () {
+            if (mounted && !_learned(k)) {
+              _update(_progress.withLessonStep(ch, lesson, 'learn'));
+            }
+          },
+        ),
+      ),
+    );
+  }
+
+  _Item _learnItem(int ch, int lesson) {
+    final done = _learned(lessonKey(ch, lesson));
+    return (
+      key: Key('entry-learn-$ch-$lesson'),
+      label: done ? '学：本课学习（已通过）' : '学：本课学习',
+      onTap: () => _openLearn(ch, lesson),
+      lesson: lesson,
+    );
+  }
+
+  void _openAlbum() =>
+      _push(KnowledgeAlbumPage(data: _learn, learned: _learned));
 
   // 各章 Boss（放在本章最后）。
   _Item _boss(int ch) {
@@ -387,10 +447,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     return (
       key: Key('entry-boss-$ch'),
       label: done ? '$label（已通过）' : label,
-      onTap: () => _push(page),
+      onTap: _bossOpen(ch) ? () => _push(page) : null,
       lesson: 0,
     );
   }
+
+  // 集齐本章知识卡才开放章 Boss（只加这一条，章解锁不变）。
+  bool _bossOpen(int ch) =>
+      widget.unlockAll || chapterCardsComplete(ch, _learn, _learned);
 
   // 合并题库在多节出现时，入口名后加节名，避免同名重复（PH-IN-11）。
   String _levelLabel(LevelIndexEntry e, int lesson) {
@@ -542,7 +606,18 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           style: Theme.of(context).textTheme.titleSmall,
         ),
       ),
-      for (final i in items.where((i) => i.lesson == l)) _button(i),
+      if (_learn.containsKey(lessonKey(ch, l))) _button(_learnItem(ch, l)),
+      for (final i in items.where((i) => i.lesson == l))
+        _button(
+          _practiceLocked(ch, l)
+              ? (
+                  key: i.key,
+                  label: '${i.label}（先学）',
+                  onTap: null,
+                  lesson: i.lesson,
+                )
+              : i,
+        ),
     ],
     for (final i in items.where((i) => i.lesson == 0)) _button(i),
   ];
@@ -618,6 +693,15 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                     total: _growth.xpForThisLevel,
                   ),
                   const SizedBox(height: 8),
+                  if (_learn.isNotEmpty)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: OutlinedButton(
+                        key: const Key('entry-album'),
+                        onPressed: _openAlbum,
+                        child: const Text('知识卡册'),
+                      ),
+                    ),
                   Text(
                     '已通过 ${_progress.bosses.length} / $physicsChapterCount 章 Boss；'
                     '每章 Boss 通过后开放下一章',

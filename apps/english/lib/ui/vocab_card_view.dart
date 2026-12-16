@@ -1,7 +1,9 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/phonics_split.dart';
 import '../domain/vocab_card.dart';
+import 'phonics_split_view.dart';
 
 /// 词汇卡（WBS 7.1）：自制插画、词、义、例句；喇叭播放正常音，乌龟播放慢速音（EN-T-253）。
 class VocabCardView extends StatelessWidget {
@@ -65,6 +67,8 @@ class VocabCardView extends StatelessWidget {
                 ),
               ],
             ),
+            if (phonicsFor(card.en) != null)
+              PhonicsSplitView(parts: phonicsFor(card.en)!),
             Text(card.zh, key: const Key('vc-zh')),
             const SizedBox(height: 8),
             Text(card.example, key: const Key('vc-example')),

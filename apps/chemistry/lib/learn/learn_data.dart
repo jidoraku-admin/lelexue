@@ -1,0 +1,136 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show AssetBundle;
+
+/// 学习关数据（C-IN-12，设计 docs/product/chemistry-learn-first-design.md 第 2 节）。
+/// 文件：assets/learn/unit01.json … unit07.json；文件头写 source 与 authored_by（0048）。
+enum LearnScreenType { phenomenon, labdemo, card, check, keypoints }
+
+class LearnCheck {
+  const LearnCheck({
+    required this.stem,
+    required this.options,
+    required this.answer,
+    required this.replayScreen,
+  });
+  final String stem;
+  final List<String> options;
+  final int answer;
+
+  /// 答错后重放的屏号（0 起），也是练习页「回到学习」的落点。
+  final int replayScreen;
+}
+
+class LearnScreen {
+  const LearnScreen({
+    required this.type,
+    required this.text,
+    this.animKey,
+    this.labId,
+    this.safety,
+    this.check,
+    this.keyPoints = const [],
+  });
+  final LearnScreenType type;
+  final String text;
+  final String? animKey;
+  final String? labId;
+  final String? safety;
+  final LearnCheck? check;
+  final List<String> keyPoints;
+}
+
+class LearnLesson {
+  const LearnLesson({required this.lessonId, required this.screens});
+
+  /// 对齐课表 id，如 chemistry.g9.v1.u02.l2；[shortId] 为 u02.l2。
+  final String lessonId;
+  final List<LearnScreen> screens;
+
+  String get shortId => lessonId.replaceFirst('chemistry.g9.v1.', '');
+
+  List<String> get keyPoints => [
+    for (final s in screens)
+      if (s.type == LearnScreenType.keypoints) ...s.keyPoints,
+  ];
+}
+
+/// 课 shortId → 学习数据。
+typedef LearnLibrary = Map<String, LearnLesson>;
+
+Never _bad(String m) => throw FormatException('学习数据：$m');
+
+LearnLibrary parseLearnUnit(String raw) {
+  final root = jsonDecode(raw);
+  if (root is! Map<String, dynamic>) _bad('根必须是对象');
+  if ((root['source'] as String?)?.isNotEmpty != true) _bad('缺 source');
+  if (root['authored_by'] != 'ai' && root['authored_by'] != 'human') {
+    _bad('authored_by 必须是 ai 或 human');
+  }
+  if (root['lessons'] is! List) _bad('lessons 必须是数组');
+  final out = <String, LearnLesson>{};
+  for (final l in root['lessons'] as List) {
+    final id = (l as Map<String, dynamic>)['lessonId'] as String?;
+    if (id == null) _bad('缺 lessonId');
+    final screens = <LearnScreen>[];
+    for (final s in l['screens'] as List) {
+      final m = s as Map<String, dynamic>;
+      final type = LearnScreenType.values.asNameMap()[m['type']];
+      if (type == null) _bad('未知屏类型 ${m['type']}（$id）');
+      LearnCheck? check;
+      if (m['check'] is Map<String, dynamic>) {
+        final c = m['check'] as Map<String, dynamic>;
+        final opts = (c['options'] as List).cast<String>();
+        final ans = c['answer'] as int;
+        if (ans < 0 || ans >= opts.length) _bad('小检查答案无效（$id）');
+        check = LearnCheck(
+          stem: c['stem'] as String,
+          options: opts,
+          answer: ans,
+          replayScreen: (c['replayScreen'] as int?) ?? 0,
+        );
+      }
+      if (type == LearnScreenType.check && check == null) {
+        _bad('check 屏缺 check（$id）');
+      }
+      screens.add(
+        LearnScreen(
+          type: type,
+          text: (m['text'] as String?) ?? '',
+          animKey: m['animKey'] as String?,
+          labId: m['labId'] as String?,
+          safety: m['safety'] as String?,
+          check: check,
+          keyPoints: ((m['keyPoints'] as List?) ?? const []).cast<String>(),
+        ),
+      );
+    }
+    if (screens.isEmpty) _bad('课没有屏（$id）');
+    for (final s in screens) {
+      if (s.check != null && s.check!.replayScreen >= screens.length) {
+        _bad('replayScreen 越界（$id）');
+      }
+    }
+    final lesson = LearnLesson(lessonId: id, screens: screens);
+    out[lesson.shortId] = lesson;
+  }
+  return out;
+}
+
+const learnUnitCount = 7;
+
+String learnAssetPath(int unit) =>
+    'assets/learn/unit${unit.toString().padLeft(2, '0')}.json';
+
+/// 读取全部单元的学习数据；某单元文件缺失或损坏时只少该单元（不影响练习入口）。
+Future<LearnLibrary> loadLearnLibrary(AssetBundle bundle) async {
+  final out = <String, LearnLesson>{};
+  for (var n = 1; n <= learnUnitCount; n++) {
+    try {
+      out.addAll(parseLearnUnit(await bundle.loadString(learnAssetPath(n))));
+    } catch (_) {
+      continue;
+    }
+  }
+  return out;
+}
