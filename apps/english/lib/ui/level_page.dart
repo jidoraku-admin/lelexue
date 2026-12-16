@@ -549,7 +549,7 @@ class _LevelPageState extends State<LevelPage> {
             if (learned.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(
-                '本次学会了：' + learned.join('、'),
+                '本次学会了：${learned.join('、')}',
                 key: const ValueKey('learned-summary'),
                 textAlign: TextAlign.center,
               ),
