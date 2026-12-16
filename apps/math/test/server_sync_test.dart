@@ -25,7 +25,10 @@ void main() {
   test('带令牌：进度上传请求头与载荷正确，unit 加 math 前缀', () async {
     final log = <http.Request>[];
     final c = DataPlatformClient(
-        baseUrl: _base, sessionToken: () => 'tok-1', client: _mock(log));
+      baseUrl: _base,
+      sessionToken: () => 'tok-1',
+      client: _mock(log),
+    );
     final up = ProgressUploader(userId: 'stu-1', client: c);
     expect(await up.submit({'version': 1, 'xp': 30}), isTrue);
     expect(log, hasLength(1));
@@ -44,17 +47,22 @@ void main() {
   test('带令牌：掌握事件发到 mastery/events，含 Bearer', () async {
     final log = <http.Request>[];
     final c = DataPlatformClient(
-        baseUrl: _base, sessionToken: () => 'tok-2', client: _mock(log));
+      baseUrl: _base,
+      sessionToken: () => 'tok-2',
+      client: _mock(log),
+    );
     final p = MasteryPublisher(
-        userId: UserId('stu-1'),
-        sender: c.sendMastery,
-        now: () => DateTime.utc(2026, 12, 17));
+      userId: UserId('stu-1'),
+      sender: c.sendMastery,
+      now: () => DateTime.utc(2026, 12, 17),
+    );
     p.enqueue([
       const MasteryDraft(
-          knowledgePointId: 'math.g3.v1.u01.k001',
-          level: 1,
-          attempts: 3,
-          correct: 3)
+        knowledgePointId: 'math.g3.v1.u01.k001',
+        level: 1,
+        attempts: 3,
+        correct: 3,
+      ),
     ]);
     expect(await p.flush(), 1);
     expect(log.single.url.path, '/api/data-platform/mastery/events');
@@ -68,7 +76,10 @@ void main() {
     final log = <http.Request>[];
     String? token;
     final c = DataPlatformClient(
-        baseUrl: _base, sessionToken: () => token, client: _mock(log));
+      baseUrl: _base,
+      sessionToken: () => token,
+      client: _mock(log),
+    );
     final up = ProgressUploader(userId: 'stu-1', client: c);
     expect(await up.submit({'xp': 1}), isFalse);
     expect(log, isEmpty);
@@ -78,9 +89,14 @@ void main() {
     expect(log, hasLength(1));
 
     final c2 = DataPlatformClient(
-        baseUrl: '', sessionToken: () => 'tok', client: _mock(log));
-    expect(await ProgressUploader(userId: 'u', client: c2).submit({'xp': 1}),
-        isFalse);
+      baseUrl: '',
+      sessionToken: () => 'tok',
+      client: _mock(log),
+    );
+    expect(
+      await ProgressUploader(userId: 'u', client: c2).submit({'xp': 1}),
+      isFalse,
+    );
     expect(log, hasLength(1));
   });
 
@@ -133,19 +149,23 @@ void main() {
   testWidgets('从入口进入：带令牌自动上传进度；无令牌不发', (tester) async {
     final log = <http.Request>[];
     final storage = InMemoryProgressStorage();
-    await MathProgressRepository(storage, userId: UserId('stu-9')).save(
-        MathProgress(xp: 40, awarded: {'a'}).toLedger());
+    await MathProgressRepository(
+      storage,
+      userId: UserId('stu-9'),
+    ).save(MathProgress(xp: 40, awarded: {'a'}).toLedger());
 
-    await tester.pumpWidget(MaterialApp(
-      home: MathEntry(
-        userId: UserId('stu-9'),
-        storage: storage,
-        onExit: () {},
-        sessionToken: () => 'tok-9',
-        dataPlatformBaseUrl: _base,
-        httpClient: _mock(log),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MathEntry(
+          userId: UserId('stu-9'),
+          storage: storage,
+          onExit: () {},
+          sessionToken: () => 'tok-9',
+          dataPlatformBaseUrl: _base,
+          httpClient: _mock(log),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
     expect(log, hasLength(1));
     expect(log.single.headers['Authorization'], 'Bearer tok-9');
@@ -154,17 +174,19 @@ void main() {
     expect((body['progress'] as Map)['xp'], 40);
 
     final log2 = <http.Request>[];
-    await tester.pumpWidget(MaterialApp(
-      home: MathEntry(
-        key: UniqueKey(),
-        userId: UserId('stu-9'),
-        storage: storage,
-        onExit: () {},
-        sessionToken: () => null,
-        dataPlatformBaseUrl: _base,
-        httpClient: _mock(log2),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MathEntry(
+          key: UniqueKey(),
+          userId: UserId('stu-9'),
+          storage: storage,
+          onExit: () {},
+          sessionToken: () => null,
+          dataPlatformBaseUrl: _base,
+          httpClient: _mock(log2),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
     expect(log2, isEmpty);
   });

@@ -23,7 +23,10 @@ void main() {
 
   test('数据：12 题，B1 至少 5 题，id 不重复，知识点格式合法', () {
     expect(items.length, 12);
-    expect(items.where((i) => i.variant == 'B1').length, greaterThanOrEqualTo(5));
+    expect(
+      items.where((i) => i.variant == 'B1').length,
+      greaterThanOrEqualTo(5),
+    );
     expect(items.map((i) => i.id).toSet().length, items.length);
   });
 

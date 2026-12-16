@@ -39,7 +39,11 @@ List<Unit01Item> parseUnit01Items(String source, {Set<String>? allowedGames}) {
     final prompt = _requireString(stem, 'text');
     final imageAsset = _optionalString(stem, 'image');
     final options = _requireList(entry, 'options')
-        .map((o) => o is Map<String, dynamic> ? _requireString(o, 'text') : throw const FormatException('选项必须是对象'))
+        .map(
+          (o) => o is Map<String, dynamic>
+              ? _requireString(o, 'text')
+              : throw const FormatException('选项必须是对象'),
+        )
         .toList();
     final answerSpec = _requireMap(entry, 'answer');
     if (answerSpec['kind'] != 'choice') {
@@ -50,7 +54,9 @@ List<Unit01Item> parseUnit01Items(String source, {Set<String>? allowedGames}) {
       throw FormatException('answer.index 超出选项范围：$id');
     }
     final params = entry['params'];
-    final hint = params is Map<String, dynamic> ? _optionalString(params, 'hint') : null;
+    final hint = params is Map<String, dynamic>
+        ? _optionalString(params, 'hint')
+        : null;
 
     if (!isValidKnowledgePointId(id)) {
       throw FormatException('knowledgePointId 不合法：$id');
@@ -69,18 +75,20 @@ List<Unit01Item> parseUnit01Items(String source, {Set<String>? allowedGames}) {
     }
 
     final answer = options[index];
-    items.add(Unit01Item(
-      id: id,
-      game: itemType.substring(_itemTypePrefix.length),
-      prompt: prompt,
-      answer: answer,
-      distractors: [
-        for (var i = 0; i < options.length; i++)
-          if (i != index) options[i],
-      ],
-      hint: hint,
-      imageAsset: imageAsset,
-    ));
+    items.add(
+      Unit01Item(
+        id: id,
+        game: itemType.substring(_itemTypePrefix.length),
+        prompt: prompt,
+        answer: answer,
+        distractors: [
+          for (var i = 0; i < options.length; i++)
+            if (i != index) options[i],
+        ],
+        hint: hint,
+        imageAsset: imageAsset,
+      ),
+    );
   }
   return items;
 }

@@ -32,22 +32,22 @@ class ToolUnlockTable {
   final Map<String, int>? _override;
 
   List<UnitSpec> get _units => [
-        for (final u in mathUnitManifest)
-          if (u.tool != null) u,
-      ]..sort((a, b) => a.unitNo.compareTo(b.unitNo));
+    for (final u in mathUnitManifest)
+      if (u.tool != null) u,
+  ]..sort((a, b) => a.unitNo.compareTo(b.unitNo));
 
   int _levelOf(UnitSpec u) => _override?[u.tool!.id] ?? u.unlockLevel;
 
   /// 全部工具在 [level] 等级时的状态。
   List<ToolStatus> statusAt(int level) => [
-        for (final u in _units)
-          ToolStatus(
-            tool: u.tool!,
-            unitNo: u.unitNo,
-            requiredLevel: _levelOf(u),
-            unlocked: unlockAll || level >= _levelOf(u),
-          ),
-      ];
+    for (final u in _units)
+      ToolStatus(
+        tool: u.tool!,
+        unitNo: u.unitNo,
+        requiredLevel: _levelOf(u),
+        unlocked: unlockAll || level >= _levelOf(u),
+      ),
+  ];
 
   /// 某单元的工具状态；该单元无工具或不存在时返回 null。
   ToolStatus? statusFor(int unitNo, int level) {

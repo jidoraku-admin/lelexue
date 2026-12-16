@@ -5,7 +5,8 @@ import 'package:lelexue_math/units/unit_manifest.dart';
 import 'package:lelexue_math/xp/xp_ledger.dart';
 
 int _kps(int unitNo) => int.parse(
-    RegExp(r'（(\d+) 个知识点').firstMatch(unitSpecFor(unitNo)!.entryText)!.group(1)!);
+  RegExp(r'（(\d+) 个知识点').firstMatch(unitSpecFor(unitNo)!.entryText)!.group(1)!,
+);
 
 void main() {
   const perKp = 10 + 15 + 10; // 1★ + 2★ + 3★ 经验上限
@@ -18,10 +19,16 @@ void main() {
     var prev = 0; // 单元 1..N-1 的经验上限
     for (var n = 1; n <= 7; n++) {
       if (n >= 3) {
-        expect(table.isUnlocked(n, levelAtXp(older)), isFalse,
-            reason: '第 $n 岛不应提前开放');
-        expect(table.isUnlocked(n, levelAtXp(prev)), isTrue,
-            reason: '第 $n 岛应可达');
+        expect(
+          table.isUnlocked(n, levelAtXp(older)),
+          isFalse,
+          reason: '第 $n 岛不应提前开放',
+        );
+        expect(
+          table.isUnlocked(n, levelAtXp(prev)),
+          isTrue,
+          reason: '第 $n 岛应可达',
+        );
       }
       older = prev;
       prev += _kps(n) * perKp;
