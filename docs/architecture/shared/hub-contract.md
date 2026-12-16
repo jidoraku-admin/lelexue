@@ -122,3 +122,47 @@ Cloudflare Pages 项目 `lelexue` 应按此设置（后台现值未核对，由�
 
 1. 学段放在身份服务的学生资料（推荐），还是放在 hub 的本地配置（不推荐：多设备不一致）。
 2. 接口采用可选参数（推荐，兼容现有学科），还是学科各自读取（不推荐：学段规则分散）。
+
+## 9. 学科入口会话令牌与进度上传（S-49-a，共通，2026-12-17）
+
+依据：总监 2026-12-17 决定（中事），五科学习进度与掌握事件存到服务端；后端 D-28（PR #3298、#3301）与 S-48-a（PR #3299）已在 main。涉及未成年人数据，正式上线前法务复核不变；数据最小化按 0077。
+
+### 9.1 入口新增可选参数
+
+```dart
+Widget buildSubjectEntry({
+  required UserId userId,
+  required SubjectCode subject,
+  required VoidCallback onExit,
+  String? Function()? sessionToken, // 新增，可选
+});
+```
+
+- `sessionToken` 是函数，学科每次发请求时调用取当前令牌（刷新后取新值）；未登录或已登出返回 null。
+- 不传或返回 null：学科不向服务端发任何请求，只存本地。
+- 不破坏现有签名：旧调用方不改也能编译。学科不得缓存令牌字符串，不得写入本地存储或日志。
+
+### 9.2 请求头口径
+
+| 接口 | 请求头 |
+| --- | --- |
+| `/api/data-platform/*`（进度、掌握事件，AuthedJsonReceiver） | `Authorization: Bearer <令牌>` |
+| `/api/identity/accounts/{userId}/*`（identity.md §12） | `X-Lelexue-Session-Token: <令牌>` |
+
+### 9.3 载荷
+
+- 进度上传：`POST /api/data-platform/progress/sync`，JSON `{userId, unit, progress}`。`unit` 不超过 32 字符；`progress` 为对象，序列化后不超过 8KB；服务端按 (userId, unit) 覆盖最新快照，重复上传幂等。
+- unit 学科前缀（避免五科互相覆盖）：数学 `math:`、语文 `chinese:`、物理 `physics:`、化学 `chemistry:`，后接本学科原单元码；加前缀后超过 32 字符时，学科须缩短单元码，不得截断。
+- 英语兼容：英语沿用现值（如 `Unit 1`，无前缀，已有数据不迁移）。其他四科必须带前缀，因此不会与英语冲突。
+- 掌握事件：`POST /api/data-platform/mastery/events`，沿用英语格式（#3035），按 `eventId` 去重，重发安全。
+
+### 9.4 地址与失败处理
+
+- 服务地址沿用 `--dart-define=LELEXUE_DATA_PLATFORM_BASE_URL`；未配置不发请求。
+- 本地存储始终为准；服务端是备份与跨端同步。
+- 非 2xx 与断网：保留本地数据，稍后重试（建议指数退避，上限 5 分钟）。
+- 401：不重试，直到 `sessionToken()` 返回的值变化后再试。
+
+### 9.5 检查
+
+`scripts/web/check_hub_entry_contract.sh` 检查五科 `lib/entry.dart` 的 `buildSubjectEntry` 是否声明 `sessionToken`，由 `check_web_contract.sh` 调用。五科令牌行合并前只提示不失败；S-49-b 合并时改用 `STRICT=1`。
