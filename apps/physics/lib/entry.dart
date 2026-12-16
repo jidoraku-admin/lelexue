@@ -6,6 +6,7 @@ import 'package:shared/progress/persistent_progress_storage.dart'
     show ProgressStorageHolder;
 
 import 'ch01_boss_page.dart';
+import 'ch01_lab_puzzle.dart';
 import 'ch01_observation.dart';
 import 'ch01_observation_page.dart';
 import 'ch03_temperature_page.dart';
@@ -526,6 +527,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       case 1:
         steps = [
           for (final level in SliceLevel.values) _sliceItem(level),
+          go(
+            3,
+            '闯：实验室解谜（斜面小车）',
+            const Ch01LabPuzzlePage(),
+            const Key('entry-ch01-lab-puzzle'),
+          ),
           go(
             4,
             '第一章 观测：速度变化（先预测再对照）',
