@@ -105,10 +105,15 @@ StudentLoginController? createStudentLoginController({
 MinorStateTransport? createMinorStateTransport({
   String baseUrl = identityBaseUrlFromEnv,
   http.Client? client,
+  String? Function()? sessionToken,
 }) {
   final u = parseIdentityBaseUrl(baseUrl);
   if (u == null) return null;
-  return httpMinorStateTransport(baseUrl: u, client: client);
+  return httpMinorStateTransport(
+    baseUrl: u,
+    client: client,
+    sessionToken: sessionToken,
+  );
 }
 
 /// 创建时长配置来源（EN-T-093，S-46-b）：走身份服务
@@ -118,6 +123,7 @@ PlaytimeConfigSource? createPlaytimeConfigSource({
   String baseUrl = identityBaseUrlFromEnv,
   http.Client? client,
   PlaytimeStore? store,
+  String? Function()? sessionToken,
 }) {
   final u = parseIdentityBaseUrl(baseUrl);
   if (u == null) return null;
@@ -126,7 +132,15 @@ PlaytimeConfigSource? createPlaytimeConfigSource({
     identityPlaytimeConfigFetcher(
       baseUrl: u,
       httpGet: (uri, headers) async {
-        final r = await c.get(uri, headers: headers);
+        // 契约 9.1：无令牌不发请求（抛错，由缓存回退本机配置）。
+        final token = sessionToken?.call();
+        if (token == null || token.isEmpty) {
+          throw StateError('no session token');
+        }
+        final r = await c.get(
+          uri,
+          headers: {...headers, 'X-Lelexue-Session-Token': token},
+        );
         return (status: r.statusCode, body: r.body);
       },
     ),

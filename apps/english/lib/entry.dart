@@ -8,6 +8,7 @@ import 'package:shared/playtime/playtime_config_source.dart';
 import 'data/analytics_startup.dart';
 import 'data/english_assets.dart';
 import 'data/mastery_sender.dart';
+import 'data/progress_sync_scope.dart';
 import 'domain/identity_service_config.dart';
 import 'domain/screen_time_limit.dart';
 import 'domain/screen_time_usage_store.dart';
@@ -28,23 +29,34 @@ Widget buildSubjectEntry({
   required VoidCallback onExit,
   Stage? stage,
   PlaytimeConfigSource? playtimeConfigSource,
+  String? Function()? sessionToken,
 }) {
   // hub 以包依赖引用英语时，资源在 packages/lelexue_english/ 下（见 data/english_assets.dart）。
   return withEnglishAssets(
     EnglishSession(
       identity: HubStudentIdentity(userId.value),
-      masterySender: createMasterySender(),
+      masterySender: createMasterySender(sessionToken: sessionToken),
       // 经 hub 进入时学生 id 已知：启动与回前台时上报本地埋点队列（EN-T-101，#949）。
       child: AnalyticsFlushScope(
         uploader: createAnalyticsUploader(),
         userId: () => userId.value,
         child: MinorModeScope(
           userId: userId.value,
-          transport: createMinorStateTransport(),
-          child: _HubEntry(
-            onExit: onExit,
-            userId: userId,
-            source: playtimeConfigSource ?? createPlaytimeConfigSource(),
+          transport: createMinorStateTransport(sessionToken: sessionToken),
+          // 从 hub 进入时也上传进度（契约 9.3）；无令牌只存本地。
+          child: ProgressSyncScope(
+            uploader: createProgressUploader(
+              userId: () => userId.value,
+              sessionToken: sessionToken,
+            ),
+            userId: () => userId.value,
+            child: _HubEntry(
+              onExit: onExit,
+              userId: userId,
+              source:
+                  playtimeConfigSource ??
+                  createPlaytimeConfigSource(sessionToken: sessionToken),
+            ),
           ),
         ),
       ),
