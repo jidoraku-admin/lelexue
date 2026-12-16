@@ -1,0 +1,163 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:lelexue_physics/data/server_sync.dart';
+import 'package:lelexue_physics/entry.dart';
+import 'package:lelexue_physics/core/chapter_progress.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_store.dart';
+
+const _base = 'https://example.test';
+
+void main() {
+  test('进度上传：请求头、路径与载荷符合 S-49-a 契约', () async {
+    final reqs = <http.Request>[];
+    final c = MockClient((r) async {
+      reqs.add(r);
+      return http.Response('{}', 200);
+    });
+    final sync = PhysicsProgressSync(
+      userId: 'u1',
+      sessionToken: () => 'tok-1',
+      baseUrl: _base,
+      client: c,
+    );
+    final ok = await sync.sync(const ChapterProgress().withBoss(1).toJson());
+    expect(ok, isTrue);
+    expect(sync.hasPending, isFalse);
+    final r = reqs.single;
+    expect(r.url.toString(), '$_base/api/data-platform/progress/sync');
+    expect(r.headers['Authorization'], 'Bearer tok-1');
+    expect(r.headers.containsKey('X-Lelexue-Session-Token'), isFalse);
+    final body = jsonDecode(r.body) as Map<String, dynamic>;
+    expect(body['userId'], 'u1');
+    expect(body['unit'], 'physics:chapters');
+    expect((body['unit'] as String).length <= 32, isTrue);
+    expect((body['progress'] as Map)['bosses'], [1]);
+    expect(r.body.contains('tok-1'), isFalse);
+  });
+
+  test('无令牌或未配置地址：不发请求，保留待同步', () async {
+    var n = 0;
+    final c = MockClient((r) async {
+      n++;
+      return http.Response('{}', 200);
+    });
+    final noToken = PhysicsProgressSync(
+      userId: 'u1',
+      sessionToken: () => null,
+      baseUrl: _base,
+      client: c,
+    );
+    expect(await noToken.sync('{"version":1}'), isFalse);
+    expect(noToken.hasPending, isTrue);
+    final noGetter = PhysicsProgressSync(
+      userId: 'u1',
+      sessionToken: null,
+      baseUrl: _base,
+      client: c,
+    );
+    expect(await noGetter.sync('{"version":1}'), isFalse);
+    final noUrl = PhysicsProgressSync(
+      userId: 'u1',
+      sessionToken: () => 't',
+      baseUrl: '',
+      client: c,
+    );
+    expect(await noUrl.sync('{"version":1}'), isFalse);
+    expect(n, 0);
+  });
+
+  test('非 2xx 保留重试；401 后令牌不变不再试，令牌变化后再试', () async {
+    var status = 500;
+    var n = 0;
+    var token = 'a';
+    final c = MockClient((r) async {
+      n++;
+      return http.Response('', status);
+    });
+    final sync = PhysicsProgressSync(
+      userId: 'u1',
+      sessionToken: () => token,
+      baseUrl: _base,
+      client: c,
+    );
+    expect(await sync.sync('{"version":1}'), isFalse);
+    expect(sync.hasPending, isTrue);
+    status = 401;
+    expect(await sync.flush(), isFalse);
+    expect(n, 2);
+    expect(await sync.flush(), isFalse);
+    expect(n, 2, reason: '401 后令牌未变不重试');
+    status = 200;
+    token = 'b';
+    expect(await sync.flush(), isTrue);
+    expect(n, 3);
+    expect(sync.hasPending, isFalse);
+  });
+
+  test('掌握事件发送器：带 Bearer，无令牌抛错且不发请求', () async {
+    final reqs = <http.Request>[];
+    final c = MockClient((r) async {
+      reqs.add(r);
+      return http.Response('{}', 200);
+    });
+    String? token = 'tok-2';
+    final send = createPhysicsMasterySender(
+      sessionToken: () => token,
+      baseUrl: _base,
+      client: c,
+    )!;
+    await send({'userId': 'u1', 'subject': 'physics'});
+    expect(reqs.single.url.path, '/api/data-platform/mastery/events');
+    expect(reqs.single.headers['Authorization'], 'Bearer tok-2');
+    token = null;
+    await expectLater(send({'userId': 'u1'}), throwsStateError);
+    expect(reqs.length, 1);
+    expect(
+      createPhysicsMasterySender(sessionToken: null, baseUrl: _base),
+      isNull,
+    );
+  });
+
+  testWidgets('从 entry.dart 进入：带令牌会上传已存进度，无令牌不发', (tester) async {
+    final user = UserId('sync-student');
+    final storage = InMemoryProgressStorage();
+    await ChapterProgressRepository(storage, userId: user)
+        .save(const ChapterProgress().withBoss(1));
+
+    Future<List<http.Request>> run(String? Function()? tokenFn) async {
+      final reqs = <http.Request>[];
+      final c = MockClient((r) async {
+        reqs.add(r);
+        return http.Response('{}', 200);
+      });
+      await tester.pumpWidget(MaterialApp(
+        home: buildSubjectEntry(
+          userId: user,
+          storage: storage,
+          subject: SubjectCode.physics,
+          onExit: () {},
+          sessionToken: tokenFn,
+          httpClient: c,
+          dataPlatformBaseUrl: _base,
+        ),
+      ));
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(const SizedBox());
+      return reqs;
+    }
+
+    final withToken = await run(() => 'tok-3');
+    expect(withToken, isNotEmpty);
+    expect(withToken.first.headers['Authorization'], 'Bearer tok-3');
+    expect(withToken.first.url.path, '/api/data-platform/progress/sync');
+    expect(jsonDecode(withToken.first.body)['userId'], 'sync-student');
+
+    expect(await run(null), isEmpty);
+    expect(await run(() => null), isEmpty);
+  });
+}

@@ -1,0 +1,131 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+/// 数据平台地址：构建时用 `--dart-define=LELEXUE_DATA_PLATFORM_BASE_URL=服务地址` 注入；
+/// 未配置为空串，不发请求（hub-contract.md 第 9.5 节）。
+const String dataPlatformBaseUrlFromEnv = String.fromEnvironment(
+  'LELEXUE_DATA_PLATFORM_BASE_URL',
+);
+
+const String masteryEventsPath = '/api/data-platform/mastery/events';
+const String progressSyncPath = '/api/data-platform/progress/sync';
+
+/// 物理进度上传的单元码（带学科前缀，不超过 32 个字符，hub-contract.md 第 9.3 节）。
+const String physicsProgressUnit = 'physics:chapters';
+
+/// 取当前会话令牌；未登录返回 null。学科只持有函数，不缓存令牌字符串。
+typedef SessionTokenGetter = String? Function();
+
+/// 只接受 http/https 且带主机的绝对地址，否则返回 null。
+Uri? parseDataPlatformBaseUrl(String raw) {
+  final s = raw.trim();
+  if (s.isEmpty) return null;
+  final u = Uri.tryParse(s);
+  if (u == null || !u.hasAuthority || u.host.isEmpty) return null;
+  if (u.scheme != 'http' && u.scheme != 'https') return null;
+  return u;
+}
+
+String _trimUrl(Uri u) => u.toString().replaceAll(RegExp(r'/+$'), '');
+
+/// 创建掌握事件发送函数。地址未配置或非法返回 null；
+/// 无令牌时抛错（事件留在队列，不发请求）；非 2xx、网络异常、超时都抛错。
+Future<void> Function(Map<String, Object?>)? createPhysicsMasterySender({
+  required SessionTokenGetter? sessionToken,
+  String baseUrl = dataPlatformBaseUrlFromEnv,
+  http.Client? client,
+}) {
+  final u = parseDataPlatformBaseUrl(baseUrl);
+  if (u == null || sessionToken == null) return null;
+  final base = _trimUrl(u);
+  final c = client ?? http.Client();
+  return (payload) async {
+    final token = sessionToken();
+    if (token == null) throw StateError('no session token');
+    final res = await c
+        .post(
+          Uri.parse('$base$masteryEventsPath'),
+          headers: {
+            'content-type': 'application/json',
+            'Authorization': 'Bearer $token',
+          },
+          body: jsonEncode(payload),
+        )
+        .timeout(const Duration(seconds: 10));
+    if (res.statusCode < 200 || res.statusCode >= 300) {
+      throw StateError('mastery publish failed ${res.statusCode}');
+    }
+  };
+}
+
+/// 进度上传：本地存储为准，服务端只做备份。
+/// 无令牌或未配置地址时不发请求；失败保留「待同步」，下次 [sync] 再试；
+/// 401 后不重试，直到令牌值变化；400、403 不无限重试。
+class PhysicsProgressSync {
+  PhysicsProgressSync({
+    required this.userId,
+    required this.sessionToken,
+    String baseUrl = dataPlatformBaseUrlFromEnv,
+    http.Client? client,
+  }) : _base = parseDataPlatformBaseUrl(baseUrl),
+       _client = client ?? http.Client();
+
+  final String userId;
+  final SessionTokenGetter? sessionToken;
+  final Uri? _base;
+  final http.Client _client;
+
+  String? _pendingJson;
+  String? _rejectedToken;
+  bool _running = false;
+
+  bool get hasPending => _pendingJson != null;
+
+  /// 记录最新进度并尝试上传；返回是否已上传成功。
+  Future<bool> sync(String progressJson) async {
+    _pendingJson = progressJson;
+    return flush();
+  }
+
+  Future<bool> flush() async {
+    final base = _base;
+    final getter = sessionToken;
+    if (base == null || getter == null || _running) return false;
+    final json = _pendingJson;
+    if (json == null) return true;
+    final token = getter();
+    if (token == null || token == _rejectedToken) return false;
+    _running = true;
+    try {
+      final res = await _client
+          .post(
+            Uri.parse('${_trimUrl(base)}$progressSyncPath'),
+            headers: {
+              'content-type': 'application/json',
+              'Authorization': 'Bearer $token',
+            },
+            body: jsonEncode({
+              'userId': userId,
+              'unit': physicsProgressUnit,
+              'progress': jsonDecode(json),
+            }),
+          )
+          .timeout(const Duration(seconds: 10));
+      if (res.statusCode >= 200 && res.statusCode < 300) {
+        if (identical(_pendingJson, json)) _pendingJson = null;
+        return true;
+      }
+      if (res.statusCode == 401) _rejectedToken = token;
+      if (res.statusCode == 400 || res.statusCode == 403) {
+        // 契约错误：不无限重试，丢弃本次待同步（本地数据不受影响）。
+        if (identical(_pendingJson, json)) _pendingJson = null;
+      }
+      return false;
+    } catch (_) {
+      return false;
+    } finally {
+      _running = false;
+    }
+  }
+}
