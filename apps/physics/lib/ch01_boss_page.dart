@@ -256,6 +256,10 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
           '击败 Boss！造成 ${_attempt.damage} 点伤害，通过第一章章 Boss。',
           style: Theme.of(context).textTheme.titleMedium,
         ),
+        const SizedBox(height: 12),
+        Text('你刚才用到的道理：', style: Theme.of(context).textTheme.labelLarge),
+        for (final p in _attempt.usedPoints)
+          Text('· ${p.principle}', key: Key('boss-principle-${p.name}')),
         const SizedBox(height: 16),
         FilledButton(
           onPressed: () => Navigator.of(context).maybePop(),

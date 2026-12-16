@@ -33,6 +33,21 @@ Future<void> _answer(
 
 void main() {
   group('判定逻辑', () {
+    test('通关后列出刚才用到的道理（PH-IN-18）', () {
+      final a = BossAttempt(ch01BossQuestions);
+      for (var i = 0; i < 8; i++) {
+        a.answer(
+          i < 6
+              ? ch01BossQuestions[i].correctIndex
+              : _wrongOf(ch01BossQuestions[i]),
+        );
+      }
+      expect(a.usedPoints, isNotEmpty);
+      for (final p in a.usedPoints) {
+        expect(p.principle, isNotEmpty);
+      }
+    });
+
     test('正式题共 8 题，每个知识点至少 2 题，备用题覆盖四个知识点', () {
       expect(ch01BossQuestions.length, bossMaxHp);
       for (final p in BossPoint.values) {
