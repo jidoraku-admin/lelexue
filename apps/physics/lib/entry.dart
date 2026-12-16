@@ -626,6 +626,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           style: Theme.of(context).textTheme.titleSmall,
         ),
       ),
+      _lessonLights(ch, l),
       if (_learn.containsKey(lessonKey(ch, l))) _button(_learnItem(ch, l)),
       for (final i in items.where((i) => i.lesson == l))
         _button(
@@ -641,6 +642,43 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     ],
     for (final i in items.where((i) => i.lesson == 0)) _button(i),
   ];
+
+  // 课站点「学、练、闯」三盏灯（PH-IN-18）：学＝学习关已通过；
+  // 练＝已通过至少一个练习步骤；闯＝本章 Boss 已通过。不计时、不扣血、不排名。
+  Widget _lessonLights(int ch, int l) {
+    final k = lessonKey(ch, l);
+    final learned = _learned(k);
+    final practiced = _progress.lessonSteps
+        .where((s) => s.startsWith('$k:') && s != '$k:learn')
+        .isNotEmpty;
+    final dares = _progress.bosses.contains(ch);
+    Widget lamp(String id, String name, bool on) => Padding(
+      padding: const EdgeInsets.only(right: 16),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            on ? Icons.circle : Icons.circle_outlined,
+            key: Key('light-$id-$ch-$l-${on ? 'on' : 'off'}'),
+            size: 16,
+            color: on ? Colors.amber : Colors.grey,
+          ),
+          const SizedBox(width: 4),
+          Text(name),
+        ],
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Row(
+        children: [
+          lamp('learn', '学', learned),
+          lamp('practice', '练', practiced),
+          lamp('dare', '闯', dares),
+        ],
+      ),
+    );
+  }
 
   // 课标题；已记录通过步骤的课在标题后注明步数。
   String _lessonHeading(int ch, int l) {

@@ -55,6 +55,8 @@ void main() {
     final btn = find.text('第一章 复习：间隔复习');
     await tester.scrollUntilVisible(btn, 200,
         scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(btn);
+    await tester.pumpAndSettle();
     await tester.tap(btn);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('review-card-title')), findsOneWidget);
