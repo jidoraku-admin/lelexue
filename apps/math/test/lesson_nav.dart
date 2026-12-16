@@ -35,6 +35,7 @@ MathEntry mathEntryForTest({
   bool playIsland1Intro = true,
   bool playIsland2Unlock = true,
   bool unlockAllLessons = true,
+  Map<String, String> extraAssets = const {},
 }) {
   Future<String> Function() file(String path) =>
       () async => File(path).readAsStringSync();
@@ -43,7 +44,7 @@ MathEntry mathEntryForTest({
     onExit: onExit ?? () {},
     storage: storage,
     loadUnit01Source: loadUnit01Source,
-    loadAsset: (f) async => File(f).readAsStringSync(),
+    loadAsset: (f) async => extraAssets[f] ?? File(f).readAsStringSync(),
     loadBuildSource: file(buildItemsAssetPath),
     loadOcclusionSource: file(occlusionItemsAssetPath),
     loadLengthSource: file(lengthItemsAssetPath),

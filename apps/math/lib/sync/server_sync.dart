@@ -5,8 +5,9 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 /// 数据平台地址：构建时用 `--dart-define=LELEXUE_DATA_PLATFORM_BASE_URL=服务地址` 注入；为空不发请求。
-const String dataPlatformBaseUrlFromEnv =
-    String.fromEnvironment('LELEXUE_DATA_PLATFORM_BASE_URL');
+const String dataPlatformBaseUrlFromEnv = String.fromEnvironment(
+  'LELEXUE_DATA_PLATFORM_BASE_URL',
+);
 
 const String masteryEventsPath = '/api/data-platform/mastery/events';
 const String progressSyncPath = '/api/data-platform/progress/sync';
@@ -34,8 +35,8 @@ class DataPlatformClient {
     required this.sessionToken,
     http.Client? client,
     void Function(String message)? log,
-  })  : _client = client ?? http.Client(),
-        _log = log ?? ((_) {});
+  }) : _client = client ?? http.Client(),
+       _log = log ?? ((_) {});
 
   final String baseUrl;
   final String? Function() sessionToken;
@@ -89,9 +90,11 @@ class DataPlatformClient {
     required String userId,
     required String unit,
     required Map<String, Object?> progress,
-  }) =>
-      post(progressSyncPath,
-          {'userId': userId, 'unit': unit, 'progress': progress});
+  }) => post(progressSyncPath, {
+    'userId': userId,
+    'unit': unit,
+    'progress': progress,
+  });
 }
 
 /// 进度上传：本地存储为准，变化后上传最新快照；失败保留「待同步」，下次再调 [flush] 重试。
@@ -118,7 +121,10 @@ class ProgressUploader {
     _running = true;
     try {
       await client.uploadProgress(
-          userId: userId, unit: mathProgressUnit, progress: snap);
+        userId: userId,
+        unit: mathProgressUnit,
+        progress: snap,
+      );
       if (identical(_pending, snap)) _pending = null;
       return true;
     } catch (_) {

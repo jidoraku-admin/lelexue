@@ -8,7 +8,6 @@ import 'package:lelexue_math/units/unit_manifest.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
-
 // 全面自评（0053 第 2 条）脚本化试玩（非真人，0069）：
 // 从数学入口开始，按默认设置（过场、概念动画、升级特效全部开启，一出现就跳过），
 // 全对学生走完第 1 单元 → 应用挑战（2★）→ 进入已开放的第 2 岛并作答到结算。
@@ -20,7 +19,10 @@ final Map<String, Unit01Item> _byPrompt = {
   for (final u in mathUnitManifest)
     for (final f in [u.dataFile, u.applyDataFile])
       if (f != null)
-        for (final i in parseUnit01Items(_read(f), allowedGames: u.allowedGames))
+        for (final i in parseUnit01Items(
+          _read(f),
+          allowedGames: u.allowedGames,
+        ))
           i.prompt: i,
 };
 
@@ -50,7 +52,9 @@ class _Run {
         continue;
       }
       if (has('prompt')) {
-        final prompt = tester.widget<Text>(find.byKey(const Key('prompt'))).data!;
+        final prompt = tester
+            .widget<Text>(find.byKey(const Key('prompt')))
+            .data!;
         final item = _byPrompt[prompt]!;
         await tester.tap(find.byKey(Key('option-${item.answer}')));
         await tester.pumpAndSettle();
@@ -89,7 +93,8 @@ class _Run {
     await tester.pumpAndSettle();
   }
 
-  String level() => tester.widget<Text>(find.byKey(const Key('math-level'))).data!;
+  String level() =>
+      tester.widget<Text>(find.byKey(const Key('math-level'))).data!;
 }
 
 void main() {
@@ -124,7 +129,10 @@ void main() {
     expect(find.text('第二单元 混合运算'), findsOneWidget);
 
     // 第 2 岛已开放：直接进入关卡，不再是「敬请期待」
-    await tester.scrollUntilVisible(find.byKey(const Key('math-island-2')), 100);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('math-island-2')),
+      100,
+    );
     await tester.tap(find.byKey(const Key('math-island-2')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('island-hint')), findsNothing);
@@ -153,7 +161,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const Key('math-island-2')), 100);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('math-island-2')),
+      100,
+    );
     await tester.tap(find.byKey(const Key('math-island-2')));
     await tester.pumpAndSettle();
     expect(find.text('升到 2 级开放。当前等级 1。'), findsOneWidget);

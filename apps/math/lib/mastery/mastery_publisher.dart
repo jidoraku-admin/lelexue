@@ -16,14 +16,13 @@ Map<String, Object?> masteryChangedPayload(
   MasteryDraft d, {
   required UserId userId,
   required DateTime achievedAt,
-}) =>
-    <String, Object?>{
-      'userId': userId.value,
-      'subject': d.subject.wireName,
-      'knowledgePointId': d.knowledgePointId,
-      'level': d.level,
-      'achievedAt': achievedAt.toUtc().toIso8601String(),
-    };
+}) => <String, Object?>{
+  'userId': userId.value,
+  'subject': d.subject.wireName,
+  'knowledgePointId': d.knowledgePointId,
+  'level': d.level,
+  'achievedAt': achievedAt.toUtc().toIso8601String(),
+};
 
 class _Pending {
   _Pending(this.draft, this.achievedAt);
@@ -67,8 +66,13 @@ class MasteryPublisher {
       while (_queue.isNotEmpty) {
         final p = _queue.first;
         try {
-          await sender(masteryChangedPayload(p.draft,
-              userId: userId, achievedAt: p.achievedAt));
+          await sender(
+            masteryChangedPayload(
+              p.draft,
+              userId: userId,
+              achievedAt: p.achievedAt,
+            ),
+          );
         } catch (_) {
           break;
         }
