@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../learn/learn_data.dart';
 import '../../learn/learn_progress.dart';
+import '../u1_safety/heat_tube_animation.dart';
 import '../u1_safety/u1_safety_page.dart';
 import '../unit_animation/unit_animation.dart';
 
@@ -118,6 +119,11 @@ class _LearnPageState extends State<LearnPage> {
         SizedBox(
           height: 320,
           child: UnitAnimation(key: ValueKey('anim-$_index'), spec: spec),
+        ),
+      if (s.type == LearnScreenType.labdemo && s.labId == 'u1_safety')
+        SizedBox(
+          height: 320,
+          child: HeatTubeAnimation(key: ValueKey('lab-$_index')),
         ),
       if (s.type != LearnScreenType.keypoints && s.type != LearnScreenType.check)
         Text(
