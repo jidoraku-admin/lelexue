@@ -8,7 +8,8 @@ void main() {
   late List<OcclusionItem> items;
   setUpAll(() {
     items = parseOcclusionItems(
-      File('assets/data/math-g3-unit01-occlusion-items.json').readAsStringSync(),
+      File('assets/data/math-g3-unit01-occlusion-items.json')
+          .readAsStringSync(),
     );
   });
 
