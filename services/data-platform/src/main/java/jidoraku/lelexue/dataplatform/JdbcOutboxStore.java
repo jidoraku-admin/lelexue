@@ -45,6 +45,19 @@ public final class JdbcOutboxStore implements OutboxStore {
      * 同一 eventId 重复写入视为幂等；其他错误照常抛出。
      */
     public void appendInTx(Connection c, MasteryChangedEvent e, Instant now) {
+        insert(c, e, now);
+    }
+
+    /** 写入发件箱；返回 true 表示首次写入，false 表示同一 eventId 已存在（D-28 重复上报）。 */
+    public boolean appendIfAbsent(MasteryChangedEvent e, Instant now) {
+        try (Connection c = dataSource.getConnection()) {
+            return insert(c, e, now);
+        } catch (SQLException ex) {
+            throw new IllegalStateException("outbox 写入失败", ex);
+        }
+    }
+
+    private boolean insert(Connection c, MasteryChangedEvent e, Instant now) {
         String sql = """
                 INSERT INTO outbox_event
                   (event_id, user_id, subject, knowledge_point_id, level, achieved_at,
@@ -60,8 +73,10 @@ public final class JdbcOutboxStore implements OutboxStore {
             ps.setObject(7, utc(now));
             ps.setObject(8, utc(now));
             ps.executeUpdate();
+            return true;
         } catch (SQLException ex) {
             if (!isDuplicateKey(ex)) throw new IllegalStateException("outbox 写入失败", ex);
+            return false;
         }
     }
 
