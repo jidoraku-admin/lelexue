@@ -16,6 +16,7 @@ import 'build/fraction_page.dart';
 import 'build/length_page.dart';
 import 'build/occlusion_page.dart';
 import 'layout/math_layout.dart';
+import 'learn/learn_state.dart';
 import 'mastery/mastery_publisher.dart';
 import 'mastery/mastery_tracker.dart';
 import 'progress/math_progress.dart';
@@ -132,6 +133,8 @@ class _MathEntryState extends State<MathEntry> {
   // 经验与等级（#191）：按 UserId 从存储恢复，获得经验后写回（MA-12-a）。
   XpLedger _ledger = XpLedger();
   MathProgressRepository? _repo;
+  LearnStateRepository? _learnRepo;
+  Set<String> _learned = {};
   MasteryPublisher? _publisher;
   ProgressUploader? _uploader;
   bool _introPlayed = false;
@@ -157,6 +160,11 @@ class _MathEntryState extends State<MathEntry> {
     if (storage == null) return;
     final repo = MathProgressRepository(storage, userId: widget.userId);
     _repo = repo;
+    final learnRepo = LearnStateRepository(storage, userId: widget.userId);
+    _learnRepo = learnRepo;
+    learnRepo.load().then((s) {
+      if (mounted) setState(() => _learned = {..._learned, ...s});
+    });
     repo.load().then((p) {
       // 读取期间若已有新经验，以内存为准，避免覆盖。
       if (!mounted || _ledger.xp > 0) return;
@@ -184,6 +192,9 @@ class _MathEntryState extends State<MathEntry> {
             awardedKeys: () => _ledger.awardedKeys,
             openStep: _openLessonStep,
             unlockAll: widget.unlockAllLessons,
+            readLearn: _readLearnSource,
+            learned: () => _learned,
+            onLearned: _markLearned,
           ),
         ),
       ),
@@ -204,6 +215,23 @@ class _MathEntryState extends State<MathEntry> {
         ),
       ),
     );
+  }
+
+  // MA-46-b：学习数据 assets/learn/unitNN.json；读不到返回 null，课页不显示「学」。
+  Future<String?> _readLearnSource(int unitNo) async {
+    try {
+      final read = widget.loadAsset ?? loadMathAsset;
+      final no = unitNo.toString().padLeft(2, '0');
+      return await read('assets/learn/unit$no.json');
+    } catch (_) {
+      return null;
+    }
+  }
+
+  void _markLearned(String lessonId) {
+    if (_learned.contains(lessonId)) return;
+    setState(() => _learned = {..._learned, lessonId});
+    _learnRepo?.save(_learned);
   }
 
   // 读取某单元某步骤的全部题目数据（未按课筛选）；该单元没有这种步骤时返回 null。

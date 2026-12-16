@@ -64,18 +64,25 @@ void main() {
   for (final e in const {'观察选择': 'items', '应用题': 'apply-items'}.entries) {
     test('${e.key}：每课合计 ≥5 题，每个知识点 ≥3 题（全 7 单元）', () {
       for (var u = 1; u <= 7; u++) {
-        final counts =
-            _count('assets/data/math-g3-unit${_p(u)}-${e.value}.json');
+        final counts = _count(
+          'assets/data/math-g3-unit${_p(u)}-${e.value}.json',
+        );
         for (final l in lessonsOfUnit(u)) {
           var total = 0;
           for (final id in l.kpIds) {
             final n = counts[id] ?? 0;
-            expect(n, greaterThanOrEqualTo(3),
-                reason: 'u$u 第 ${l.lessonNo} 课 $id ${e.key}');
+            expect(
+              n,
+              greaterThanOrEqualTo(3),
+              reason: 'u$u 第 ${l.lessonNo} 课 $id ${e.key}',
+            );
             total += n;
           }
-          expect(total, greaterThanOrEqualTo(5),
-              reason: 'u$u 第 ${l.lessonNo} 课 ${e.key}');
+          expect(
+            total,
+            greaterThanOrEqualTo(5),
+            reason: 'u$u 第 ${l.lessonNo} 课 ${e.key}',
+          );
         }
       }
     });
@@ -83,14 +90,18 @@ void main() {
 
   test('搭建类：该课有搭建题时合计 ≥3 题（全单元）', () {
     for (var u = 1; u <= 7; u++) {
-      final counts =
-          _count('assets/data/math-g3-unit${_p(u)}-build-items.json');
+      final counts = _count(
+        'assets/data/math-g3-unit${_p(u)}-build-items.json',
+      );
       if (counts.isEmpty) continue;
       for (final l in lessonsOfUnit(u)) {
         final total = l.kpIds.fold<int>(0, (s, id) => s + (counts[id] ?? 0));
         if (total > 0) {
-          expect(total, greaterThanOrEqualTo(3),
-              reason: 'u$u 第 ${l.lessonNo} 课搭建类');
+          expect(
+            total,
+            greaterThanOrEqualTo(3),
+            reason: 'u$u 第 ${l.lessonNo} 课搭建类',
+          );
         }
       }
     }

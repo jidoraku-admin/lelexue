@@ -9,8 +9,8 @@ import 'package:lelexue_math/units/unit_manifest.dart';
 
 void main() {
   test('第 2 单元应用题与 docs/data 同源，66 题、11 个知识点各 6 题', () {
-    final asset =
-        File('assets/data/math-g3-unit02-apply-items.json').readAsStringSync();
+    final asset = File('assets/data/math-g3-unit02-apply-items.json')
+        .readAsStringSync();
     expect(
       asset,
       File('../../docs/data/math-g3-unit02-apply-items.json')
@@ -34,9 +34,13 @@ void main() {
   });
 
   test('2★ 规则声明与规则文件一致', () {
-    final rules = jsonDecode(File(
-                '../../services/data-platform/src/main/resources/mastery-rules/math.json')
-            .readAsStringSync())['rules'] as List;
+    final rules =
+        jsonDecode(
+              File(
+                '../../services/data-platform/src/main/resources/mastery-rules/math.json',
+              ).readAsStringSync(),
+            )['rules']
+            as List;
     final l2 = rules.firstWhere((r) => r['level'] == 2);
     expect(l2['itemType'], mathLevel2ItemType);
     expect(l2['threshold'], mathLevel2Rule.minAccuracy);
