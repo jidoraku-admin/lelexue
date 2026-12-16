@@ -53,3 +53,4 @@
 - [0077 部署路线、冷启动期数据最小化与可迁移性（2026-12-11）](0077-deployment-coldstart-data-minimization-2026-12-11.md)
 - [0078 首期只做内部测试；真人步骤移到整体测试疏通第二步；私有 AI 首期不排（2026-12-12）](0078-phase1-internal-test-human-steps-deferred-2026-12-12.md)
 - [0079 英语未成年人模式范围确认（2026-12-12）](0079-minor-mode-scope-english-2026-12-12.md)
+- [0081 五科每课「先学后练」、加强玩中学（2026-12-17）](0081-learn-before-practice-2026-12-17.md)
