@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/device_recorder.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
+import '../domain/phonics_split.dart';
 import '../domain/read_along.dart';
 import '../domain/unit.dart';
+import 'phonics_split_view.dart';
 
 /// 平台还没有接入录音插件时的默认录音器：权限视为被拒，不影响其他学习。
 class UnavailableRecorder implements Recorder {
@@ -83,6 +86,8 @@ class _ReadAlongPageState extends State<ReadAlongPage> {
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
+                  if (phonicsFor(word) case final parts?)
+                    PhonicsSplitView(parts: parts),
                   const SizedBox(height: 16),
                   ..._controls(),
                   if (_notice != null)
@@ -157,12 +162,14 @@ class ReadAlongGamePage extends StatefulWidget {
   const ReadAlongGamePage({
     super.key,
     required this.assetPath,
-    this.recorder = const UnavailableRecorder(),
+    this.recorder,
     this.maxWords = 5,
   });
 
   final String assetPath;
-  final Recorder recorder;
+
+  /// 为空时用设备录音器（[DeviceRecorder]，仅本机回放，不上传）。
+  final Recorder? recorder;
   final int maxWords;
 
   @override
@@ -173,6 +180,14 @@ class _ReadAlongGamePageState extends State<ReadAlongGamePage> {
   late final Future<Unit> _future = const UnitRepository().load(
     widget.assetPath,
   );
+  late final Recorder _recorder = widget.recorder ?? DeviceRecorder();
+
+  @override
+  void dispose() {
+    final r = _recorder;
+    if (widget.recorder == null && r is DeviceRecorder) r.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -185,7 +200,7 @@ class _ReadAlongGamePageState extends State<ReadAlongGamePage> {
                 .map((w) => w.en)
                 .take(widget.maxWords)
                 .toList(),
-            recorder: widget.recorder,
+            recorder: _recorder,
           );
         }
         return Scaffold(
