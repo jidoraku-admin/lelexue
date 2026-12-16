@@ -1,0 +1,73 @@
+// 练习页外壳（MA-46-b，MA-RV-79 定稿第 3 节）：练习中随时可点「回到学习」重看本课，
+// 回来后练习进度不丢（学习页压在练习页之上，返回即继续）。
+import 'package:material_ui/material_ui.dart';
+
+import 'learn_data.dart';
+import 'learn_page.dart';
+
+class PracticeShell extends StatefulWidget {
+  const PracticeShell({
+    super.key,
+    required this.title,
+    required this.body,
+    required this.learn,
+    required this.onLearned,
+  });
+
+  final String title;
+  final Widget body;
+
+  /// 本课学习数据；读不到（null）时不显示「回到学习」。
+  final Future<LearnLesson?> learn;
+  final VoidCallback onLearned;
+
+  @override
+  State<PracticeShell> createState() => _PracticeShellState();
+}
+
+class _PracticeShellState extends State<PracticeShell> {
+  LearnLesson? _lesson;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.learn.then(
+      (l) {
+        if (mounted && l != null) setState(() => _lesson = l);
+      },
+      onError: (_) {
+        // 学习数据读不到只隐藏入口，练习不受影响。
+      },
+    );
+  }
+
+  void _back() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => LearnPage(
+          title: '回到学习',
+          lesson: _lesson!,
+          onLearned: widget.onLearned,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.title),
+        actions: [
+          if (_lesson != null)
+            TextButton(
+              key: const Key('practice-back-to-learn'),
+              onPressed: _back,
+              child: const Text('回到学习'),
+            ),
+        ],
+      ),
+      body: widget.body,
+    );
+  }
+}
