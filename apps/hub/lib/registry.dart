@@ -17,7 +17,6 @@ typedef SubjectEntryBuilder = Widget Function({
 
 /// 带学段参数的学科入口签名（hub-contract 8.2 第一步）。
 /// `stage` 为 null 表示学科使用自身起步学段（0007）。学科在 S-19-c 中按需导出。
-/// `sessionToken` 每次请求时取当前会话令牌，未登录或已登出返回 null（S-49-a 契约）。
 typedef StagedSubjectEntryBuilder = Widget Function({
   required UserId userId,
   required SubjectCode subject,
@@ -48,7 +47,8 @@ class SubjectModule {
   /// 入口是否已接入（任一入口非 null）。
   bool get hasEntry => stagedEntry != null || entry != null;
 
-  /// 构建学科入口。有 [stagedEntry] 时传入 [stage] 与 [sessionToken]；否则忽略 [stage] 走旧入口。
+  /// 构建学科入口。有 [stagedEntry] 时传入 [stage] 与 [sessionToken]（S-49-b，
+  /// 每次请求时取当前会话令牌，未登录返回 null）；否则忽略它们走旧入口。
   Widget? build({
     required UserId userId,
     required VoidCallback onExit,

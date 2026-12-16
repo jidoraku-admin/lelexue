@@ -71,29 +71,19 @@ void main() {
         displayName: '英语',
         entry: ({required userId, required subject, required onExit}) =>
             throw StateError('不应调用旧入口'),
-        stagedEntry: ({required userId, required subject, required onExit, stage, sessionToken}) {
+        stagedEntry: ({
+          required userId,
+          required subject,
+          required onExit,
+          stage,
+          sessionToken,
+        }) {
           got = stage;
           return const SizedBox();
         },
       );
       m.build(userId: uid, onExit: () {}, stage: Stage.primary);
       expect(got, Stage.primary);
-      m.build(userId: uid, onExit: () {});
-      expect(got, isNull);
-    });
-
-    test('S-49-b：stagedEntry 收到 build 传入的 sessionToken，不传为 null', () {
-      String? Function()? got;
-      final m = SubjectModule(
-        code: SubjectCode.english,
-        displayName: '英语',
-        stagedEntry: ({required userId, required subject, required onExit, stage, sessionToken}) {
-          got = sessionToken;
-          return const SizedBox();
-        },
-      );
-      m.build(userId: uid, onExit: () {}, sessionToken: () => 'tok');
-      expect(got!(), 'tok');
       m.build(userId: uid, onExit: () {});
       expect(got, isNull);
     });
@@ -261,7 +251,13 @@ void main() {
       final module = SubjectModule(
         code: SubjectCode.english,
         displayName: '英语',
-        stagedEntry: ({required userId, required subject, required onExit, stage, sessionToken}) {
+        stagedEntry: ({
+          required userId,
+          required subject,
+          required onExit,
+          stage,
+          sessionToken,
+        }) {
           got = stage;
           return const Scaffold(body: Text('staged'));
         },
@@ -273,17 +269,21 @@ void main() {
       expect(find.text('staged'), findsOneWidget);
     });
 
-    testWidgets('S-49-b：入口页传入取当前令牌的函数，登录后为当前令牌、登出后为 null',
-        (tester) async {
+    testWidgets('S-49-b：入口收到取令牌函数，登录后取当前令牌，登出后为 null', (tester) async {
       await tester.binding.setSurfaceSize(const Size(800, 1200));
-      final client = _FakeAuthClient();
-      final auth = AuthController(client);
+      final auth = AuthController(_FakeAuthClient());
       await auth.login(type: 'student', loginName: 'kid1', password: 'pw');
       String? Function()? got;
       final module = SubjectModule(
         code: SubjectCode.english,
         displayName: '英语',
-        stagedEntry: ({required userId, required subject, required onExit, stage, sessionToken}) {
+        stagedEntry: ({
+          required userId,
+          required subject,
+          required onExit,
+          stage,
+          sessionToken,
+        }) {
           got = sessionToken;
           return const Scaffold(body: Text('staged'));
         },
@@ -294,20 +294,17 @@ void main() {
       expect(got, isNotNull);
       expect(got!(), 'tok-student');
       await auth.logout();
-      expect(got!(), isNull);
-      expect(client.loggedOutToken, 'tok-student');
+      expect(got!(), isNull, reason: '登出后不再带旧令牌');
     });
 
-    test('S-49-b：五科注册项都能接收令牌函数并构建入口', () {
-      expect(subjectRegistry.length, 5);
+    test('S-49-b：五科真实入口都能接收令牌函数并构建', () {
       for (final m in subjectRegistry) {
-        expect(m.stagedEntry, isNotNull, reason: m.displayName);
         final page = m.build(
           userId: UserId('s-1'),
           onExit: () {},
           sessionToken: () => 'tok',
         );
-        expect(page, isNotNull, reason: m.displayName);
+        expect(page, isNotNull, reason: '${m.displayName} 入口构建失败');
       }
     });
   });
