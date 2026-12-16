@@ -365,6 +365,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           title: lessonTitle(ch, lesson),
           lesson: data,
           initialScreen: screen,
+          simBuilder: (id) => id == 'ch01_observation'
+              ? const _Ch01ObservationLoader()
+              : const SizedBox.shrink(),
           onLearned: () {
             if (mounted && !_learned(k)) {
               _update(_progress.withLessonStep(ch, lesson, 'learn'));

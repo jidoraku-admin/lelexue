@@ -73,6 +73,16 @@ void main() {
     expect(done, 1);
   });
 
+  testWidgets('生词屏显示拼读拆分，每个有拆分的词一块（EN-T-255 ①）', (t) async {
+    await pump(t);
+    await t.tap(find.byKey(const Key('learn-next')));
+    await t.pump();
+    final words = scripts[1]!.screens[1].words;
+    expect(words, isNotEmpty);
+    expect(find.byKey(const Key('phonics-split')), findsNWidgets(words.length));
+    expect(find.text('/h/'), findsWidgets);
+  });
+
   testWidgets('小检查答错先回放对应屏，第二次答错也放行', (t) async {
     await pump(t);
     await toCheck(t);
