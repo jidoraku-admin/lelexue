@@ -1,13 +1,20 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/vocab_card.dart';
 
-/// 词汇卡（WBS 7.1）：词、义、例句；点喇叭回调播放读音。
+/// 词汇卡（WBS 7.1）：自制插画、词、义、例句；喇叭播放正常音，乌龟播放慢速音（EN-T-253）。
 class VocabCardView extends StatelessWidget {
-  const VocabCardView({super.key, required this.card, this.onPlayAudio});
+  const VocabCardView({
+    super.key,
+    required this.card,
+    this.onPlayAudio,
+    this.onPlaySlow,
+  });
 
   final VocabCard card;
   final void Function(String audioAsset)? onPlayAudio;
+  final void Function(String slowAudioAsset)? onPlaySlow;
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +25,17 @@ class VocabCardView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Center(
+              child: Semantics(
+                label: card.en,
+                child: SvgPicture.asset(
+                  card.imageAsset,
+                  key: const Key('vc-image'),
+                  width: 120,
+                  height: 120,
+                ),
+              ),
+            ),
             Row(
               children: [
                 Expanded(
@@ -36,6 +54,14 @@ class VocabCardView extends StatelessWidget {
                   onPressed: onPlayAudio == null
                       ? null
                       : () => onPlayAudio!(card.audioAsset),
+                ),
+                IconButton(
+                  key: const Key('vc-audio-slow'),
+                  tooltip: '慢速',
+                  icon: const Icon(Icons.slow_motion_video),
+                  onPressed: onPlaySlow == null
+                      ? null
+                      : () => onPlaySlow!(card.slowAudioAsset),
                 ),
               ],
             ),
