@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'learn_data.dart';
+import 'learn_sim.dart';
 
 class LearnLessonPage extends StatefulWidget {
   const LearnLessonPage({
@@ -174,8 +175,18 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
             Text(s.text, style: big),
           ],
         );
-      case LearnScreenType.phenomenon:
       case LearnScreenType.sim:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(s.text, style: big),
+            if (s.simId != null) ...[
+              const SizedBox(height: 12),
+              LearnSimView(key: ValueKey('sim-$_i'), simId: s.simId!),
+            ],
+          ],
+        );
+      case LearnScreenType.phenomenon:
         return Text(s.text, style: big);
     }
   }
