@@ -35,6 +35,7 @@ class LevelPage extends StatefulWidget {
     this.knowledgePoints = const [],
     this.unitAssetPath,
     this.onBackToLearn,
+    this.onGoLearn,
   });
 
   final Level level;
@@ -52,6 +53,9 @@ class LevelPage extends StatefulWidget {
 
   /// 答错讲解卡「回到学习」：按本关阶段跳回学习关对应屏；不给则不显示按钮。
   final void Function(Stage stage)? onBackToLearn;
+
+  /// 练习页顶部「先去学」入口：随时回学习关重看；不给则不显示。
+  final VoidCallback? onGoLearn;
 
   @override
   State<LevelPage> createState() => _LevelPageState();
@@ -249,7 +253,16 @@ class _LevelPageState extends State<LevelPage> {
         if (didPop) return;
       },
       child: Scaffold(
-        appBar: AppBar(title: Text(level.title)),
+        appBar: AppBar(
+          title: Text(level.title),
+          actions: [
+            if (widget.onGoLearn != null)
+              TextButton(
+                onPressed: widget.onGoLearn,
+                child: const Text('先去学'),
+              ),
+          ],
+        ),
         body: run.finished ? _result(context) : _question(context),
       ),
     );

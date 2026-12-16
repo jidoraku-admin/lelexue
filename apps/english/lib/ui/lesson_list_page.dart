@@ -141,6 +141,7 @@ class _LessonListPageState extends State<LessonListPage> {
           characters: d.unit.characters,
           knowledgePoints: d.unit.knowledgePoints,
           unitAssetPath: widget.assetPath,
+          onGoLearn: () => _openLearn(d, lesson),
           // 词题回单词屏，句型与运用题回句型屏（设计 §3）。
           onBackToLearn: (stage) => _openLearn(
             d,

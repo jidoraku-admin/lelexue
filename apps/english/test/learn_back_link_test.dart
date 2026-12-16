@@ -91,4 +91,46 @@ void main() {
     expect(find.textContaining('单词屏'), findsWidgets);
     expect(find.textContaining('情景屏'), findsNothing);
   });
+
+  testWidgets('练习页顶部「先去学」：给回调才显示，点击触发', (t) async {
+    SharedPreferences.setMockInitialValues({});
+    const level = Level(
+      id: 'l1',
+      stage: Stage.word,
+      title: '测试关',
+      passRate: 0.8,
+      questions: [
+        Question(
+          id: 'q1',
+          prompt: '题 1',
+          options: ['对', '错'],
+          answer: 0,
+          explanation: '第一项',
+        ),
+      ],
+    );
+    var n = 0;
+    await t.pumpWidget(
+      MaterialApp(
+        home: LevelPage(
+          level: level,
+          progress: Progress(),
+          store: const ProgressStore(unitCode: 'Unit 1'),
+          onGoLearn: () => n++,
+        ),
+      ),
+    );
+    await t.tap(find.text('先去学'));
+    expect(n, 1);
+    await t.pumpWidget(
+      MaterialApp(
+        home: LevelPage(
+          level: level,
+          progress: Progress(),
+          store: const ProgressStore(unitCode: 'Unit 1'),
+        ),
+      ),
+    );
+    expect(find.text('先去学'), findsNothing);
+  });
 }
