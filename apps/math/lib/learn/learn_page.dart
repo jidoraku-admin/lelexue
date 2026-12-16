@@ -1,0 +1,216 @@
+// 学习关播放页与知识卡册（MA-46-b，MA-RV-79 定稿第 1、3 节）。
+// 一屏一件事；无倒计时、无失败画面；答错只回到对应屏重看（0043）。
+import 'package:material_ui/material_ui.dart';
+
+import '../layout/math_layout.dart';
+import 'learn_data.dart';
+
+const _typeLabels = {
+  'scene': '视视的问题',
+  'demo': '动手试一试',
+  'method': '方法小结',
+  'check': '小检查',
+  'keypoints': '本课要点',
+};
+
+/// 播放一课的学习屏；学完（到达并确认「本课要点」）时调用 [onLearned]。
+/// [jumpTo] 为从练习答错回链时的起始屏。
+class LearnPage extends StatefulWidget {
+  const LearnPage({
+    super.key,
+    required this.title,
+    required this.lesson,
+    required this.onLearned,
+    this.jumpTo = 0,
+  });
+
+  final String title;
+  final LearnLesson lesson;
+  final VoidCallback onLearned;
+  final int jumpTo;
+
+  @override
+  State<LearnPage> createState() => _LearnPageState();
+}
+
+class _LearnPageState extends State<LearnPage> {
+  late int _i = widget.jumpTo.clamp(0, widget.lesson.screens.length - 1);
+  int? _picked; // 小检查当前选择
+  bool _demoDone = false;
+
+  LearnScreen get _s => widget.lesson.screens[_i];
+  bool get _last => _i == widget.lesson.screens.length - 1;
+
+  void _go(int i) => setState(() {
+    _i = i;
+    _picked = null;
+    _demoDone = false;
+  });
+
+  void _next() {
+    if (_last) {
+      widget.onLearned();
+      Navigator.of(context).pop();
+    } else {
+      _go(_i + 1);
+    }
+  }
+
+  bool get _canNext {
+    if (_s.type == 'check' && _s.check != null) {
+      return _picked == _s.check!.answer;
+    }
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = _s;
+    final total = widget.lesson.screens.length;
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.title)),
+      body: MathContentWidth(
+        child: ListView(
+          key: const Key('learn-screen'),
+          padding: const EdgeInsets.all(16),
+          children: [
+            Text(
+              '第 ${_i + 1} / $total 屏｜${_typeLabels[s.type] ?? ''}',
+              key: const Key('learn-progress'),
+              style: const TextStyle(fontSize: 14),
+            ),
+            const SizedBox(height: 12),
+            Text(s.text, style: const TextStyle(fontSize: 20, height: 1.5)),
+            const SizedBox(height: 16),
+            if (s.type == 'demo') _demo(),
+            if (s.type == 'check' && s.check != null) _check(s.check!),
+            if (s.type == 'keypoints')
+              for (final k in s.keyPoints)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Text('• $k', style: const TextStyle(fontSize: 18)),
+                ),
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                if (_i > 0)
+                  OutlinedButton(
+                    key: const Key('learn-prev'),
+                    onPressed: () => _go(_i - 1),
+                    child: const Text('上一屏'),
+                  ),
+                const Spacer(),
+                FilledButton(
+                  key: const Key('learn-next'),
+                  onPressed: _canNext ? _next : null,
+                  child: Text(_last ? '学会啦，收进知识卡册' : '下一屏'),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // 可操作演示：学生点「动一动」改变画面状态；按 demoKind 接入具体组件由 MA-46-e 完成。
+  Widget _demo() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          _demoDone ? '你已经动手试过啦。' : '点一点，亲手试一试。',
+          key: const Key('learn-demo-state'),
+          style: const TextStyle(fontSize: 18),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton(
+          key: const Key('learn-demo-act'),
+          onPressed: () => setState(() => _demoDone = true),
+          child: const Text('动一动'),
+        ),
+      ],
+    );
+  }
+
+  Widget _check(LearnCheck c) {
+    final wrong = _picked != null && _picked != c.answer;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(c.stem, style: const TextStyle(fontSize: 18)),
+        const SizedBox(height: 8),
+        for (final (i, o) in c.options.indexed)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: OutlinedButton(
+              key: Key('learn-option-$i'),
+              style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
+              onPressed: () => setState(() => _picked = i),
+              child: Text(o, style: const TextStyle(fontSize: 18)),
+            ),
+          ),
+        if (_picked == c.answer)
+          const Text('对啦！', key: Key('learn-check-ok'))
+        else if (wrong) ...[
+          const Text('再看一遍这一屏的讲解就清楚啦。', key: Key('learn-check-hint')),
+          TextButton(
+            key: const Key('learn-replay'),
+            onPressed: () => _go(c.replayScreen),
+            child: const Text('回到学习'),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// 知识卡册：每学完一课得一张「本课要点」卡。
+class KnowledgeAlbumPage extends StatelessWidget {
+  const KnowledgeAlbumPage({super.key, required this.cards});
+
+  /// 只含已学完的课。
+  final List<({String title, List<String> points})> cards;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('知识卡册')),
+      body: MathContentWidth(
+        child: cards.isEmpty
+            ? const Center(
+                child: Text('学完一课，就能收到一张知识卡。', key: Key('album-empty')),
+              )
+            : ListView(
+                key: const Key('album-list'),
+                padding: const EdgeInsets.all(16),
+                children: [
+                  for (final c in cards)
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              c.title,
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            for (final p in c.points)
+                              Text(
+                                '• $p',
+                                style: const TextStyle(fontSize: 16),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+      ),
+    );
+  }
+}

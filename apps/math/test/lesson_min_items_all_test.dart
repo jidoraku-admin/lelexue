@@ -20,10 +20,7 @@ Map<String, int> _count(String path) {
 
 void main() {
   for (final u in mathUnitManifest) {
-    for (final (label, f) in [
-      ('观察选择', u.dataFile),
-      ('应用题', u.applyDataFile),
-    ]) {
+    for (final (label, f) in [('观察选择', u.dataFile), ('应用题', u.applyDataFile)]) {
       if (f == null) continue;
       test('第 ${u.unitNo} 单元$label：每课 ≥5，每个有题知识点 ≥3', () {
         final c = _count(f);

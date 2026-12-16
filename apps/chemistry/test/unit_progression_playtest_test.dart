@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/chemistry.dart';
 import 'package:lelexue_chemistry/content/chemistry_assets.dart';
+import 'package:lelexue_chemistry/learn/learn_progress.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
@@ -70,6 +71,10 @@ void main() {
 
   testWidgets('新学生：只开放第一单元；1★ 全对后第二单元开放，2★ 依序开放，重进保留', (tester) async {
     final storage = InMemoryProgressStorage();
+    // 先学后练（C-IN-12）：本用例测单元开放，先把第一单元两课标为已学。
+    final learn = LearnProgress(storage: storage, userId: UserId('playtest'));
+    await learn.markLearned('u01.l1');
+    await learn.markLearned('u01.l2');
     await tester.pumpWidget(_app(storage));
     await findInEntry(tester, find.byKey(const Key('chem-progress')));
     expect(find.text('已开放 1 / 7 个单元；本单元知识点全部达到 1★ 后开放下一单元'), findsOneWidget);
@@ -110,10 +115,7 @@ void main() {
     // 预测页按课挂载、按序号命名（不再露出内部编号）。
     for (final lesson in ['u03.l1', 'u04.l3', 'u06.l1', 'u07.l2']) {
       await findInEntry(tester, find.byKey(Key('chem-lesson-$lesson')));
-      await findInEntry(
-        tester,
-        find.byKey(Key('chem-lesson-$lesson-play-1')),
-      );
+      await findInEntry(tester, find.byKey(Key('chem-lesson-$lesson-play-1')));
     }
   });
 
