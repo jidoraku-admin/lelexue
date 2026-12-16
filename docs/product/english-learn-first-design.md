@@ -1,6 +1,6 @@
 # 英语「先学后练、玩中学」设计（EN-T-242，决定 0081）
 
-状态：stage:design-final（四维度自审通过，交英语审核泳道定稿，EN-T-243）。依据：决定 0081（含 7–11 条修订）、`docs/planning/learn-first-play-2026-12-17.md`、`docs/planning/benchmark-langdubao-2026-12-17.md`、`docs/product/english-lesson-structure-design.md`（按课组织，已定稿）。
+状态：已定稿（EN-T-243 审核通过，结论见 PR #3357；基线 main e2ee6264）。依据：决定 0081（含 7–11 条修订）、`docs/planning/learn-first-play-2026-12-17.md`、`docs/planning/benchmark-langdubao-2026-12-17.md`、`docs/product/english-lesson-structure-design.md`（按课组织，已定稿）。
 范围：只写设计与口径，不改代码。开发行为 EN-T-244～247、253、255，须待本设计定稿。
 
 ## 1. 每课「学习关」的屏序与形式
