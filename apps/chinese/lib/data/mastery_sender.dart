@@ -28,16 +28,25 @@ Uri? parseDataPlatformBaseUrl(String raw) {
 ChineseMasterySender? createMasterySender({
   String baseUrl = dataPlatformBaseUrlFromEnv,
   http.Client? client,
+  String? Function()? sessionToken,
 }) {
   final u = parseDataPlatformBaseUrl(baseUrl);
   if (u == null) return null;
   final base = u.toString().replaceAll(RegExp(r'/+$'), '');
   final c = client ?? http.Client();
   return (payload) async {
+    // 无令牌不发请求（S-49-a 9.1）：抛错让发布器保留队列。
+    final token = sessionToken?.call();
+    if (token == null || token.isEmpty) {
+      throw StateError('mastery publish skipped: no session token');
+    }
     final res = await c
         .post(
           Uri.parse('$base$masteryEventsPath'),
-          headers: const {'content-type': 'application/json'},
+          headers: {
+            'content-type': 'application/json',
+            'Authorization': 'Bearer $token',
+          },
           body: jsonEncode(payload),
         )
         .timeout(const Duration(seconds: 10));
