@@ -6,22 +6,28 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/unit1_question_loader.dart';
 
 Map<String, dynamic> _q(String id, {int level = 1, int answer = 0}) => {
-      'id': id,
-      'knowledgePointId': 'k001',
-      'level': level,
-      'prompt': '题干',
-      'options': ['甲', '乙'],
-      'answerIndex': answer,
-      'explanation': '解释',
-    };
+  'id': id,
+  'knowledgePointId': 'k001',
+  'level': level,
+  'prompt': '题干',
+  'options': ['甲', '乙'],
+  'answerIndex': answer,
+  'explanation': '解释',
+};
 
-Map<String, dynamic> _set(String name, List<Map<String, dynamic>> qs) =>
-    {'set': name, 'questions': qs};
+Map<String, dynamic> _set(String name, List<Map<String, dynamic>> qs) => {
+  'set': name,
+  'questions': qs,
+};
 
 String _doc({Object? tip = '提示', Object? sets}) => jsonEncode({
-      'safetyTip': tip,
-      'sets': sets ?? [_set('S', [_q('a')])],
-    });
+  'safetyTip': tip,
+  'sets':
+      sets ??
+      [
+        _set('S', [_q('a')]),
+      ],
+});
 
 class _FakeBundle extends CachingAssetBundle {
   _FakeBundle(this.text);
@@ -37,8 +43,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('真实数据文件', () {
-    final data =
-        parseUnit1Questions(File(unit1QuestionsAssetPath).readAsStringSync());
+    final data = parseUnit1Questions(
+      File(unit1QuestionsAssetPath).readAsStringSync(),
+    );
 
     test('六个题组齐全且非空', () {
       for (final s in [
@@ -86,25 +93,35 @@ void main() {
       'safetyTip 缺失': _doc(tip: null),
       'safetyTip 为空': _doc(tip: ''),
       'sets 为空': _doc(sets: []),
-      '题组重复': _doc(sets: [
-        _set('S', [_q('a')]),
-        _set('S', [_q('b')]),
-      ]),
+      '题组重复': _doc(
+        sets: [
+          _set('S', [_q('a')]),
+          _set('S', [_q('b')]),
+        ],
+      ),
       'questions 为空': _doc(sets: [_set('S', [])]),
-      'id 重复': _doc(sets: [
-        _set('S', [_q('a'), _q('a')]),
-      ]),
-      '等级越界': _doc(sets: [
-        _set('S', [_q('a', level: 4)]),
-      ]),
-      '答案下标越界': _doc(sets: [
-        _set('S', [_q('a', answer: 2)]),
-      ]),
-      '字段类型错误': _doc(sets: [
-        _set('S', [
-          {..._q('a'), 'prompt': 1},
-        ]),
-      ]),
+      'id 重复': _doc(
+        sets: [
+          _set('S', [_q('a'), _q('a')]),
+        ],
+      ),
+      '等级越界': _doc(
+        sets: [
+          _set('S', [_q('a', level: 4)]),
+        ],
+      ),
+      '答案下标越界': _doc(
+        sets: [
+          _set('S', [_q('a', answer: 2)]),
+        ],
+      ),
+      '字段类型错误': _doc(
+        sets: [
+          _set('S', [
+            {..._q('a'), 'prompt': 1},
+          ]),
+        ],
+      ),
     };
     bad.forEach((name, raw) {
       test('拒绝：$name', () {

@@ -48,11 +48,12 @@ class _ReviewPageState extends State<ReviewPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('向导：这是之前 2★ 的回访题，答对即通过一次。',
-                key: Key('review-intro')),
+            const Text('向导：这是之前 2★ 的回访题，答对即通过一次。', key: Key('review-intro')),
             const SizedBox(height: 12),
-            Text(q.prompt,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text(
+              q.prompt,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 16),
             for (var i = 0; i < q.options.length; i++)
               Padding(
@@ -69,13 +70,19 @@ class _ReviewPageState extends State<ReviewPage> {
                     ? (_passed ? '答对了，复查通过。' : '答对了。')
                     : '再想想。正确答案是：${q.options[q.answerIndex]}',
                 key: const Key('review-result'),
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 4),
               Text(q.explanation),
               if (selected != q.answerIndex) ...[
                 const SizedBox(height: 4),
-                Text('向导：$guideWrongLine', key: const Key('review-guide-wrong')),
+                Text(
+                  '向导：$guideWrongLine',
+                  key: const Key('review-guide-wrong'),
+                ),
               ],
               const Spacer(),
               ElevatedButton(
