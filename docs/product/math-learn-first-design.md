@@ -1,6 +1,8 @@
 # 数学「先学后练、玩中学」设计（MA-46-a）
 
 【设计｜数学｜#3】2026-12-17 起草，状态：四维度自审通过，进入 stage:design-final，交总监（MA-RV-79）定稿。
+
+【审核｜数学｜#3】2026-12-16 定稿（MA-RV-79）：依 PR #3337 head 1b5f1f2 的审核通过结论，设计定稿，MA-46-b～e 可按本稿开发。
 依据：决定 0081（含 12-17 修订第 7–11 条）、`docs/planning/learn-first-play-2026-12-17.md`、`docs/planning/benchmark-langdubao-2026-12-17.md`。范围：apps/math 与本文件。
 
 ## 1 每课「学习关」
