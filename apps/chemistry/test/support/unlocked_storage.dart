@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/learn/learn_progress.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/scoring/progress_repository.dart';
 import 'package:shared/core/core.dart';
@@ -46,6 +47,11 @@ Future<ProgressStorage> unlockedStorage(UserId userId) async {
     storage: storage,
     userId: userId,
   ).save(scoring);
+  // 先学后练（C-IN-12）：已有学习数据的课视为学过，直接测练习入口的用例不被学习门拦住。
+  final learn = LearnProgress(storage: storage, userId: userId);
+  for (var l = 1; l <= 12; l++) {
+    await learn.markLearned('u01.l$l');
+  }
   return storage;
 }
 
