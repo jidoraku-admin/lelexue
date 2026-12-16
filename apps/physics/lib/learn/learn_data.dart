@@ -1,0 +1,117 @@
+// 学习关数据（PH-IN-15，设计 physics-learn-first-design 第 2 节）：
+// assets/learn/chNN.json，一章一个文件、一节一条；数据由 PH-IN-16/17 提供。
+import 'dart:convert';
+
+import '../core/lessons.dart';
+import '../core/physics_assets.dart';
+
+enum LearnScreenType { phenomenon, sim, card, check, keypoints }
+
+class LearnCheck {
+  const LearnCheck({
+    required this.stem,
+    required this.options,
+    required this.answer,
+    required this.replayScreen,
+  });
+
+  final String stem;
+  final List<String> options;
+  final int answer;
+
+  /// 答错重放的屏号（从 0 起），也是练习页「回到学习」的落点。
+  final int replayScreen;
+}
+
+class LearnScreen {
+  const LearnScreen({
+    required this.type,
+    required this.text,
+    this.shotKey,
+    this.simId,
+    this.formula,
+    this.check,
+    this.keyPoints = const [],
+  });
+
+  final LearnScreenType type;
+  final String text;
+  final String? shotKey;
+  final String? simId;
+  final String? formula;
+  final LearnCheck? check;
+  final List<String> keyPoints;
+}
+
+class LearnLesson {
+  const LearnLesson({required this.lessonId, required this.screens});
+
+  final String lessonId;
+  final List<LearnScreen> screens;
+
+  /// 本节要点（最后一屏 keypoints）；没有则为空。
+  List<String> get keyPoints {
+    for (final s in screens.reversed) {
+      if (s.type == LearnScreenType.keypoints) return s.keyPoints;
+    }
+    return const [];
+  }
+}
+
+/// 解析一章学习数据；格式不对抛 [FormatException]。
+List<LearnLesson> parseLearnChapter(String raw) {
+  try {
+    final m = jsonDecode(raw) as Map<String, dynamic>;
+    return [
+      for (final l in m['lessons'] as List)
+        LearnLesson(
+          lessonId: (l as Map<String, dynamic>)['lessonId'] as String,
+          screens: [
+            for (final s in l['screens'] as List)
+              _parseScreen(s as Map<String, dynamic>),
+          ],
+        ),
+    ];
+  } catch (e) {
+    throw FormatException('学习数据格式错误：$e');
+  }
+}
+
+LearnScreen _parseScreen(Map<String, dynamic> s) {
+  final c = s['check'] as Map<String, dynamic>?;
+  return LearnScreen(
+    type: LearnScreenType.values.byName(s['type'] as String),
+    text: (s['text'] as String?) ?? '',
+    shotKey: s['shotKey'] as String?,
+    simId: s['simId'] as String?,
+    formula: s['formula'] as String?,
+    check: c == null
+        ? null
+        : LearnCheck(
+            stem: c['stem'] as String,
+            options: (c['options'] as List).cast<String>(),
+            answer: c['answer'] as int,
+            replayScreen: (c['replayScreen'] as int?) ?? 0,
+          ),
+    keyPoints: ((s['keyPoints'] as List?) ?? const []).cast<String>(),
+  );
+}
+
+/// 读取全部章的学习数据：键为课键（`chNN-lM`）。章文件缺失或损坏时该章为空，不拦练习。
+Future<Map<String, LearnLesson>> loadLearnData({
+  Future<String> Function(String asset) read = loadPhysicsString,
+}) async {
+  final out = <String, LearnLesson>{};
+  for (var ch = 1; ch <= physicsLessons.length; ch++) {
+    final name = 'ch${ch.toString().padLeft(2, '0')}';
+    try {
+      final raw = await read('assets/learn/$name.json');
+      for (final l in parseLearnChapter(raw)) {
+        out[l.lessonId] = l;
+      }
+    } catch (_) {
+      // 该章暂无学习数据。
+    }
+  }
+  return out;
+}

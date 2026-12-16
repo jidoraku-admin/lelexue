@@ -1,0 +1,89 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/entry.dart';
+import 'package:lelexue_physics/learn/learn_data.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_store.dart';
+
+// PH-IN-15：先学后练框架（学习关播放、门槛、知识卡册、答错重放）。
+const _raw = '''
+{"source":"测试","authored_by":"human","lessons":[{"lessonId":"ch01-l1","screens":[
+ {"type":"phenomenon","text":"现象"},
+ {"type":"card","text":"规律","formula":"v = s / t"},
+ {"type":"check","check":{"stem":"题","options":["错","对"],"answer":1,"replayScreen":1}},
+ {"type":"keypoints","keyPoints":["要点甲","要点乙","要点丙"]}]}]}
+''';
+
+Widget _app({required bool unlockAll}) => MaterialApp(
+  home: buildSubjectEntry(
+    userId: UserId('learn-first'),
+    subject: SubjectCode.physics,
+    onExit: () {},
+    storage: InMemoryProgressStorage(),
+    unlockAll: unlockAll,
+    learnData: Future.value({
+      for (final l in parseLearnChapter(_raw)) l.lessonId: l,
+    }),
+  ),
+);
+
+void main() {
+  test('解析学习数据；格式错误抛 FormatException', () {
+    final l = parseLearnChapter(_raw).single;
+    expect(l.screens.length, 4);
+    expect(l.keyPoints.length, 3);
+    expect(() => parseLearnChapter('{'), throwsFormatException);
+  });
+
+  testWidgets('首次先学后练：未学练习置灰；学完开放；答错重放对应屏', (t) async {
+    t.view.physicalSize = const Size(800, 6000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(_app(unlockAll: false));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('entry-learn-1-1')), findsOneWidget);
+    ElevatedButton p1() =>
+        t.widget<ElevatedButton>(find.byKey(const Key('entry-slice-p1')));
+    expect(p1().onPressed, isNull);
+    expect(find.textContaining('（先学）'), findsWidgets);
+
+    await t.tap(find.byKey(const Key('entry-learn-1-1')));
+    t.view.physicalSize = const Size(800, 900);
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('learn-next')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('learn-next')));
+    await t.pumpAndSettle();
+    // 答错：重放第 2 屏（规律卡），无失败画面。
+    await t.tap(find.byKey(const Key('learn-option-0')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('learn-formula')), findsOneWidget);
+    await t.tap(find.byKey(const Key('learn-next')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('learn-option-1')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('learn-next')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('learn-card-earned')), findsOneWidget);
+    await t.pageBack();
+    t.view.physicalSize = const Size(800, 6000);
+    await t.pumpAndSettle();
+    expect(p1().onPressed, isNotNull);
+    await t.tap(find.byKey(const Key('entry-album')));
+    await t.pumpAndSettle();
+    expect(find.text('• 要点甲'), findsOneWidget);
+  });
+
+  testWidgets('LELEXUE_UNLOCK_ALL 不拦练习，课页第一项仍是学', (t) async {
+    t.view.physicalSize = const Size(800, 6000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(_app(unlockAll: true));
+    await t.pumpAndSettle();
+    final learn = find.byKey(const Key('entry-learn-1-1'));
+    final p1 = find.byKey(const Key('entry-slice-p1'));
+    expect(learn, findsOneWidget);
+    expect(t.widget<ElevatedButton>(p1).onPressed, isNotNull);
+    expect(t.getTopLeft(learn).dy < t.getTopLeft(p1).dy, isTrue);
+  });
+}

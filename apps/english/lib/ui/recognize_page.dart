@@ -88,7 +88,7 @@ class _RecognizePageState extends State<RecognizePage> {
         shape: BoxShape.circle,
         color: _glow ? Colors.amber.shade200 : Colors.grey.shade200,
       ),
-      child: Icon(wordIcon(word), size: 96),
+      child: wordPicture(word, size: 96),
     );
   }
 

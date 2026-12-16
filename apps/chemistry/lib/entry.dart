@@ -14,6 +14,9 @@ import 'content/display_name.dart';
 import 'content/experiment_models.dart';
 import 'content/lesson_question_loader.dart';
 import 'content/lessons.dart';
+import 'learn/learn_data.dart';
+import 'learn/learn_progress.dart';
+import 'slices/learn/learn_page.dart';
 import 'content/sort_loader.dart';
 import 'content/unit2_experiment_loader.dart';
 import 'content/unit3_experiment_loader.dart';
@@ -67,6 +70,8 @@ Widget buildSubjectEntry({
   // 数据平台地址与 HTTP 客户端：默认取 LELEXUE_DATA_PLATFORM_BASE_URL；仅测试注入。
   String? dataPlatformBaseUrl,
   http.Client? httpClient,
+  // 学习数据资源包：默认化学资源包；仅测试注入（C-IN-12）。
+  AssetBundle? learnBundle,
 }) {
   return _ChemistryEntry(
     userId: userId,
@@ -76,6 +81,7 @@ Widget buildSubjectEntry({
     sessionToken: sessionToken,
     dataPlatformBaseUrl: dataPlatformBaseUrl,
     httpClient: httpClient,
+    learnBundle: learnBundle,
   );
 }
 
@@ -102,8 +108,10 @@ class _ChemistryEntry extends StatefulWidget {
     this.sessionToken,
     this.dataPlatformBaseUrl,
     this.httpClient,
+    this.learnBundle,
   });
 
+  final AssetBundle? learnBundle;
   final MasteryEventSource? masteryEvents;
   final String? Function()? sessionToken;
   final String? dataPlatformBaseUrl;
@@ -151,8 +159,20 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       await _sync?.onProgressChanged(_scoring);
     },
   );
-  late final Future<bool> _progressLoaded = _repo.load(_scoring).then((r) {
+  // 先学后练（C-IN-12）：学习进度与学习数据；数据缺失时该课不出现「学」，练习照常。
+  late final LearnProgress _learn = LearnProgress(
+    storage: widget.storage ?? ProgressStorageHolder.current,
+    userId: widget.userId,
+  );
+  LearnLibrary _learnLib = const {};
+  late final Future<bool> _progressLoaded = _repo.load(_scoring).then((r) async {
     _sync?.enqueueFullProgress(_scoring);
+    await _learn.load();
+    // 学习数据后台加载，到位后刷新；不挡住练习入口。
+    loadLearnLibrary(widget.learnBundle ?? chemistryBundle).then((lib) {
+      _learnLib = lib;
+      if (mounted) setState(() {});
+    });
     return r;
   });
 
@@ -191,6 +211,27 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   Future<void> _open(Widget Function() page) async {
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page()));
     if (mounted) setState(() {});
+  }
+
+  /// 练习答错后「回到学习」：打开该课学习关，落在第一个小检查所指的屏（无小检查则第 1 屏）。
+  Future<void> _backToLearn(LearnLesson lesson, String title) {
+    var at = 0;
+    for (final s in lesson.screens) {
+      if (s.check != null) {
+        at = s.check!.replayScreen;
+        break;
+      }
+    }
+    return Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => LearnPage(
+          lesson: lesson,
+          title: title,
+          progress: _learn,
+          startAt: at,
+        ),
+      ),
+    );
   }
 
   Widget _button(
@@ -268,6 +309,29 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             child: Text('学习进度'),
           ),
         ),
+        if (_learnLib.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          ElevatedButton(
+            key: const Key('chem-album'),
+            style: _entryCardStyle,
+            onPressed: () => _open(
+              () => KnowledgeAlbumPage(
+                lessons: _learnLib.values.toList(),
+                progress: _learn,
+                titleOf: (id) => chemistryLessons
+                    .firstWhere(
+                      (l) => l.id == id,
+                      orElse: () => ChemistryLesson(id, id, LessonKind.lesson),
+                    )
+                    .title,
+              ),
+            ),
+            child: const Align(
+              alignment: Alignment.centerLeft,
+              child: Text('知识卡册'),
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         // 按单元分组，按教材顺序开放（全面自评 2026-12-13，见 content/unit_gate.dart）。
         FutureBuilder<_UnitsData>(
@@ -493,6 +557,12 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         ),
       ];
     }
+    // 先学后练：课页第一项是「学」；首次学完才开放练习，UNLOCK_ALL 不拦并保留「先去学」。
+    final learnLesson = isStray ? null : _learnLib[lesson.id];
+    final learned = learnLesson != null && _learn.isLearned(lesson.id);
+    final practiceGated =
+        learnLesson != null && !learned && !gate.unlockAll;
+    final learnTitle = lesson.title;
     final buttons = <Widget>[];
 
     List<Question> mine(List<Question> qs) =>
@@ -660,6 +730,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             title: '${lesson.title} $level★',
             questions: step,
             scoring: _scoring,
+            onBackToLearn: learnLesson == null
+                ? null
+                : (q) => _backToLearn(learnLesson, learnTitle),
           ),
           key: Key('chem-lesson-${lesson.id}-extra-$level'),
         ),
@@ -701,6 +774,23 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       }
     }
 
+    Widget learnButton(String label, {int? startAt}) => Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: ElevatedButton(
+        key: Key('chem-lesson-${lesson.id}-learn'),
+        style: _entryCardStyle,
+        onPressed: () => _open(
+          () => LearnPage(
+            lesson: learnLesson!,
+            title: learnTitle,
+            progress: _learn,
+            startAt: startAt,
+          ),
+        ),
+        child: Align(alignment: Alignment.centerLeft, child: Text(label)),
+      ),
+    );
+
     final suffix = switch (lesson.kind) {
       LessonKind.lesson => '',
       LessonKind.activity => '（实验活动）',
@@ -727,13 +817,32 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           ],
         ),
       ),
-      if (buttons.isEmpty)
+      if (learnLesson != null)
+        learnButton(learned ? '学 · 重看本课（已学完）' : '学 · 先看本课'),
+      if (practiceGated)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Text(
+            '学完本课题要点后开放练习',
+            key: Key('chem-lesson-${lesson.id}-practice-locked'),
+          ),
+        )
+      else if (buttons.isEmpty)
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: Text('本课练习准备中', key: Key('chem-lesson-${lesson.id}-empty')),
         )
-      else
+      else ...[
+        if (learnLesson != null && !learned)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              '建议先去学',
+              key: Key('chem-lesson-${lesson.id}-learn-hint'),
+            ),
+          ),
         ...buttons,
+      ],
     ];
   }
 }

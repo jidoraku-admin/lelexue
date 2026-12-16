@@ -233,7 +233,7 @@ class _CardView extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     if (isEnglish)
-                      Icon(wordIcon(text), size: 22, color: scheme.primary)
+                      wordPicture(text, size: 22, color: scheme.primary)
                     else
                       const Icon(
                         Icons.translate,

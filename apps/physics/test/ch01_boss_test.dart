@@ -12,6 +12,7 @@ Widget _app() => MaterialApp(
     userId: UserId('test-student'),
     subject: SubjectCode.physics,
     onExit: () {},
+    learnData: Future.value(const {}),
   ),
 );
 

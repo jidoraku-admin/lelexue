@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/unit.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
+import 'package:lelexue_english/domain/vocab_card.dart';
 import 'package:lelexue_english/ui/word_icon.dart';
 
 void main() {
@@ -50,5 +51,13 @@ void main() {
     }
     expect(hasDedicatedIcon('zzz-unknown'), isFalse);
     expect(wordIcon('cat'), Icons.pets);
+  });
+
+  test('Unit 1 每个词汇卡的词都有自制插画，文件存在（EN-T-253）', () {
+    for (final c in unit1VocabCards) {
+      expect(wordIllustration(c.en), c.imageAsset, reason: c.en);
+      expect(File(c.imageAsset).existsSync(), isTrue, reason: c.en);
+    }
+    expect(wordIllustration('cat'), isNull);
   });
 }

@@ -1,12 +1,18 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart'
+    show ByteData, CachingAssetBundle, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/chemistry.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+
+class _NoLearnBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async => throw FlutterError('missing $key');
+}
 
 // C1-04-d：下落选择 1★ 题目 JSON 的接入测试（资源注册、加载、入口进入页面）。
 void main() {
@@ -24,9 +30,9 @@ void main() {
   });
 
   test('数据文件元信息：1★、k001、game=drop，每题含 id/prompt/answer/explanation', () {
-    final root =
-        jsonDecode(File(u1DropAssetPath).readAsStringSync())
-            as Map<String, dynamic>;
+    final root = jsonDecode(
+      File(u1DropAssetPath).readAsStringSync(),
+    ) as Map<String, dynamic>;
     expect(root['game'], 'drop');
     expect(root['level'], 1);
     expect(root['knowledgePointId'], 'chemistry.g9.v1.u01.k001');
@@ -47,6 +53,8 @@ void main() {
         home: buildSubjectEntry(
           userId: UserId('test-user'),
           subject: SubjectCode.chemistry,
+          // 本用例测下落选择入口，不含先学后练：学习数据读不到时不设学习门。
+          learnBundle: _NoLearnBundle(),
           onExit: () {},
         ),
       ),
@@ -70,9 +78,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final first = parseU1DropQuestions(
-      File(u1DropAssetPath).readAsStringSync(),
-    ).first;
+    final first = parseU1DropQuestions(File(u1DropAssetPath).readAsStringSync())
+        .first;
     expect(find.text(first.prompt), findsOneWidget);
     expect(find.byKey(const Key('bin-chemical')), findsOneWidget);
     expect(find.byKey(const Key('bin-physical')), findsOneWidget);
