@@ -14,6 +14,7 @@ void main() {
     final src = createPlaytimeConfigSource(
       baseUrl: 'https://id.example.com',
       store: InMemoryPlaytimeStore(),
+      sessionToken: () => 'tok',
       client: MockClient((req) async {
         seen = req.url;
         return http.Response(
@@ -35,6 +36,7 @@ void main() {
     final src = createPlaytimeConfigSource(
       baseUrl: 'https://id.example.com',
       store: InMemoryPlaytimeStore(),
+      sessionToken: () => 'tok',
       client: MockClient((_) async => http.Response('', 404)),
     )!;
     expect(await src.load(UserId('stu-1')), isNull);

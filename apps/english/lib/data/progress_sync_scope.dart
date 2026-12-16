@@ -17,6 +17,7 @@ ProgressUploader? createProgressUploader({
   required String? Function() userId,
   String baseUrl = dataPlatformBaseUrlFromEnv,
   http.Client? client,
+  String? Function()? sessionToken,
 }) {
   final u = parseDataPlatformBaseUrl(baseUrl);
   if (u == null) return null;
@@ -25,10 +26,16 @@ ProgressUploader? createProgressUploader({
   return (unitCode, json) async {
     final id = userId();
     if (id == null) throw StateError('not logged in');
+    // 契约 9.1：无令牌不发请求，保留待同步标记。
+    final token = sessionToken?.call();
+    if (token == null || token.isEmpty) throw StateError('no session token');
     final res = await c
         .post(
           Uri.parse('$base$progressSyncPath'),
-          headers: const {'content-type': 'application/json'},
+          headers: {
+            'content-type': 'application/json',
+            'Authorization': 'Bearer $token',
+          },
           body: jsonEncode({
             'userId': id,
             'unit': unitCode,

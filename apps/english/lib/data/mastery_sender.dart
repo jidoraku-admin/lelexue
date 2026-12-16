@@ -13,16 +13,23 @@ const String masteryEventsPath = '/api/data-platform/mastery/events';
 MasteryPublisherSender? createMasterySender({
   String baseUrl = dataPlatformBaseUrlFromEnv,
   http.Client? client,
+  String? Function()? sessionToken,
 }) {
   final u = parseDataPlatformBaseUrl(baseUrl);
   if (u == null) return null;
   final base = u.toString().replaceAll(RegExp(r'/+$'), '');
   final c = client ?? http.Client();
   return (payload) async {
+    // 契约 9.1：无令牌不发请求（抛错，队列保留待重试）。
+    final token = sessionToken?.call();
+    if (token == null || token.isEmpty) throw StateError('no session token');
     final res = await c
         .post(
           Uri.parse('$base$masteryEventsPath'),
-          headers: const {'content-type': 'application/json'},
+          headers: {
+            'content-type': 'application/json',
+            'Authorization': 'Bearer $token',
+          },
           body: jsonEncode(payload),
         )
         .timeout(const Duration(seconds: 10));
