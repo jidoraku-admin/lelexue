@@ -1,0 +1,273 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/subject_code.dart';
+import 'package:shared/growth/growth_summary.dart';
+
+import 'auth.dart';
+import 'registry.dart';
+
+/// 数据平台服务地址，构建时用 `--dart-define=DATA_PLATFORM_BASE_URL=...` 覆盖。
+const dataPlatformBaseUrl = String.fromEnvironment('DATA_PLATFORM_BASE_URL',
+    defaultValue: '/api/data-platform');
+
+/// 家长视图开关。法务复核前保持关闭（growth-page.md §8、硬性规则 3）。
+const parentViewEnabled =
+    bool.fromEnvironment('GROWTH_PARENT_VIEW', defaultValue: false);
+
+/// 知识点名称与已上线总数，来自各科内容包清单。
+/// 查不到名称的知识点不显示（growth-page.md §2）；各科名称表由学科行补齐后注入。
+class GrowthCatalog {
+  const GrowthCatalog({this.names = const {}, this.totalOnline = const {}});
+
+  final Map<SubjectCode, Map<String, String>> names;
+  final Map<SubjectCode, int> totalOnline;
+}
+
+/// 经 HTTP 读取汇总；带会话令牌，403 由服务端按令牌判定。
+class HttpMasterySummarySource implements MasterySummarySource {
+  HttpMasterySummarySource({
+    required this.baseUrl,
+    required this.tokenProvider,
+    http.Client? client,
+  }) : _client = client ?? http.Client();
+
+  final String baseUrl;
+  final String? Function() tokenProvider;
+  final http.Client _client;
+
+  @override
+  Future<Map<SubjectCode, List<MasteryRecord>>> fetch(String userId) async {
+    final token = tokenProvider();
+    final res = await _client.get(
+      Uri.parse('$baseUrl/mastery/summary')
+          .replace(queryParameters: {'userId': userId}),
+      headers: {if (token != null) 'Authorization': 'Bearer $token'},
+    );
+    if (res.statusCode != 200) throw GrowthAccessException(res.statusCode);
+    return parseMasterySummary(jsonDecode(utf8.decode(res.bodyBytes)));
+  }
+}
+
+/// 成长一页：孩子看「学会了什么」，家长看五科进度（S-51-b）。
+/// 只读；无排名、无付费入口、无作答明细，页面只用昵称以外不显示任何个人信息。
+class GrowthPage extends StatefulWidget {
+  const GrowthPage({
+    super.key,
+    required this.auth,
+    required this.source,
+    this.catalog = const GrowthCatalog(),
+    this.parentEnabled = parentViewEnabled,
+    this.now,
+  });
+
+  final AuthController auth;
+  final MasterySummarySource source;
+  final GrowthCatalog catalog;
+  final bool parentEnabled;
+
+  /// 测试注入当前时间（UTC）。
+  final DateTime? now;
+
+  @override
+  State<GrowthPage> createState() => _GrowthPageState();
+}
+
+class _GrowthPageState extends State<GrowthPage> {
+  late Future<GrowthSummary> _future = _load();
+
+  Future<GrowthSummary> _load() async {
+    final userId = widget.auth.userId;
+    if (userId == null) throw const GrowthAccessException(401);
+    final records = await widget.source.fetch(userId.value);
+    return GrowthSummary.build(
+      records: records,
+      names: widget.catalog.names,
+      totalOnline: widget.catalog.totalOnline,
+      now: widget.now ?? DateTime.now().toUtc(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isParent = widget.auth.session?.kind == AuthKind.parent;
+    return Scaffold(
+      appBar: AppBar(title: const Text('我的成长')),
+      body: !widget.auth.isLoggedIn
+          ? const Center(child: Text('请先登录'))
+          : isParent && !widget.parentEnabled
+              ? const Center(child: Text('家长查看暂未开放'))
+              : FutureBuilder<GrowthSummary>(
+                  future: _future,
+                  builder: (context, snap) {
+                    if (snap.connectionState != ConnectionState.done) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    if (snap.hasError) {
+                      return Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Text('暂时看不到，稍后再试'),
+                            TextButton(
+                              onPressed: () =>
+                                  setState(() => _future = _load()),
+                              child: const Text('再试一次'),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+                    final summary = snap.data!;
+                    return isParent
+                        ? ParentGrowthView(summary: summary)
+                        : ChildGrowthView(summary: summary);
+                  },
+                ),
+    );
+  }
+}
+
+String _subjectName(SubjectCode c) => subjectRegistry
+    .firstWhere((m) => m.code == c, orElse: () => subjectRegistry.first)
+    .displayName;
+
+String _stars(int level) => '★' * level.clamp(1, 3);
+
+/// 孩子视图：肯定话 + 五科收集册；不列未学会的，不排名，无连续天数。
+class ChildGrowthView extends StatelessWidget {
+  const ChildGrowthView({super.key, required this.summary});
+
+  final GrowthSummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text('你已经学会了 ${summary.learnedTotal} 个知识点',
+            style: theme.textTheme.headlineSmall),
+        if (summary.weekNewTotal > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text('这周新学会 ${summary.weekNewTotal} 个',
+                style: theme.textTheme.titleMedium),
+          ),
+        const SizedBox(height: 12),
+        for (final s in summary.subjects) _ChildSubjectBlock(growth: s),
+      ],
+    );
+  }
+}
+
+class _ChildSubjectBlock extends StatefulWidget {
+  const _ChildSubjectBlock({required this.growth});
+  final SubjectGrowth growth;
+
+  @override
+  State<_ChildSubjectBlock> createState() => _ChildSubjectBlockState();
+}
+
+class _ChildSubjectBlockState extends State<_ChildSubjectBlock> {
+  static const _collapsed = 6;
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = widget.growth;
+    final theme = Theme.of(context);
+    final shown = _expanded ? g.learned : g.learned.take(_collapsed).toList();
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(_subjectName(g.subject), style: theme.textTheme.titleLarge),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final p in shown)
+                  Chip(
+                    avatar: const Icon(Icons.star, size: 16),
+                    label: Text('${p.name} ${_stars(p.level)}'),
+                  ),
+              ],
+            ),
+            if (g.learned.length > _collapsed)
+              TextButton(
+                onPressed: () => setState(() => _expanded = !_expanded),
+                child: Text(_expanded ? '收起' : '看全部 ${g.learned.length} 个'),
+              ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: FilledButton(
+                onPressed: () => Navigator.of(context)
+                    .pushNamed('/subjects/${g.subject.wireName}'),
+                child: const Text('继续学'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 家长视图：五科各一行（总进度、本周新学会、待复习）；点开看已学会列表。
+/// 不展示作答明细、错题、耗时、排名；无导出与分享。
+class ParentGrowthView extends StatelessWidget {
+  const ParentGrowthView({super.key, required this.summary});
+
+  final GrowthSummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        for (final s in summary.subjects)
+          Card(
+            margin: const EdgeInsets.only(bottom: 12),
+            child: ExpansionTile(
+              title: Text(_subjectName(s.subject),
+                  style: theme.textTheme.titleLarge),
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (s.progress != null)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: LinearProgressIndicator(value: s.progress),
+                    ),
+                  Text('已学会 ${s.learnedCount} 个 · 本周新学会 ${s.weekNew} 个'),
+                  if (s.reviewDue != null && s.reviewDue! > 0)
+                    Text('有 ${s.reviewDue} 个要温习'),
+                ],
+              ),
+              children: [
+                for (final p in s.learned)
+                  ListTile(
+                    dense: true,
+                    title: Text(p.name),
+                    trailing: Text(_stars(p.level)),
+                    subtitle: Text(_date(p.achievedAt)),
+                  ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  static String _date(DateTime t) {
+    final l = t.toLocal();
+    return '${l.year}-${l.month.toString().padLeft(2, '0')}-${l.day.toString().padLeft(2, '0')}';
+  }
+}

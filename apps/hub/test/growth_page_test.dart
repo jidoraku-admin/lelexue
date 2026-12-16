@@ -1,0 +1,150 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:lelexue_hub/auth.dart';
+import 'package:lelexue_hub/growth_page.dart';
+import 'package:shared/core/subject_code.dart';
+import 'package:shared/core/user_id.dart';
+import 'package:shared/growth/growth_summary.dart';
+
+class _Auth implements AuthClient {
+  _Auth(this.kind);
+  final AuthKind kind;
+  @override
+  Future<AuthSession> login(
+          {required String type,
+          required String loginName,
+          required String password}) async =>
+      AuthSession(userId: UserId('u1'), kind: kind, sessionToken: 'tok');
+  @override
+  Future<void> logout(String sessionToken) async {}
+}
+
+class _Source implements MasterySummarySource {
+  _Source(this.result);
+  final Object result;
+  @override
+  Future<Map<SubjectCode, List<MasteryRecord>>> fetch(String userId) async {
+    if (result is Exception) throw result as Exception;
+    return result as Map<SubjectCode, List<MasteryRecord>>;
+  }
+}
+
+final _now = DateTime.utc(2026, 12, 16);
+final _catalog = GrowthCatalog(
+  names: {
+    SubjectCode.english: {'e1': '问候', 'e2': '颜色'},
+  },
+  totalOnline: {SubjectCode.english: 4},
+);
+final _records = {
+  SubjectCode.english: [
+    MasteryRecord(
+        knowledgePointId: 'e1', level: 2, achievedAt: DateTime.utc(2026, 12, 15)),
+    MasteryRecord(
+        knowledgePointId: 'e2', level: 1, achievedAt: DateTime.utc(2026, 11, 1)),
+    MasteryRecord(
+        knowledgePointId: 'hidden', level: 1, achievedAt: DateTime.utc(2026, 12, 15)),
+  ],
+};
+
+Future<AuthController> _login(AuthKind kind) async {
+  final a = AuthController(_Auth(kind));
+  await a.login(type: 'x', loginName: 'x', password: 'x');
+  return a;
+}
+
+Widget _app(AuthController auth, MasterySummarySource src,
+        {bool parentEnabled = false}) =>
+    MaterialApp(
+      home: GrowthPage(
+        auth: auth,
+        source: src,
+        catalog: _catalog,
+        parentEnabled: parentEnabled,
+        now: _now,
+      ),
+    );
+
+void main() {
+  testWidgets('孩子视图：累计、本周新学会、星数；无名称的不显示；无排名', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(800, 2000));
+    final auth = await _login(AuthKind.student);
+    await tester.pumpWidget(_app(auth, _Source(_records)));
+    await tester.pumpAndSettle();
+    expect(find.text('你已经学会了 2 个知识点'), findsOneWidget);
+    expect(find.text('这周新学会 1 个'), findsOneWidget);
+    expect(find.text('问候 ★★'), findsOneWidget);
+    expect(find.text('颜色 ★'), findsOneWidget);
+    expect(find.textContaining('hidden'), findsNothing);
+    expect(find.textContaining('排名'), findsNothing);
+    expect(find.text('继续学'), findsNWidgets(5));
+  });
+
+  testWidgets('无新增时只显示累计，不提示没完成', (tester) async {
+    final auth = await _login(AuthKind.student);
+    await tester.pumpWidget(_app(auth, _Source(<SubjectCode, List<MasteryRecord>>{})));
+    await tester.pumpAndSettle();
+    expect(find.text('你已经学会了 0 个知识点'), findsOneWidget);
+    expect(find.textContaining('这周'), findsNothing);
+  });
+
+  testWidgets('家长视图关闭时不请求也不显示数据', (tester) async {
+    final auth = await _login(AuthKind.parent);
+    await tester.pumpWidget(_app(auth, _Source(_records)));
+    await tester.pumpAndSettle();
+    expect(find.text('家长查看暂未开放'), findsOneWidget);
+    expect(find.textContaining('问候'), findsNothing);
+  });
+
+  testWidgets('家长视图开启：五科各一行，进度与已学会数与孩子视图一致', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(800, 1600));
+    final auth = await _login(AuthKind.parent);
+    await tester.pumpWidget(_app(auth, _Source(_records), parentEnabled: true));
+    await tester.pumpAndSettle();
+    for (final n in ['英语', '数学', '语文', '物理', '化学']) {
+      expect(find.text(n), findsOneWidget);
+    }
+    expect(find.text('已学会 2 个 · 本周新学会 1 个'), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+  });
+
+  testWidgets('读取被拒（403）时显示友好提示和重试，不崩溃', (tester) async {
+    final auth = await _login(AuthKind.student);
+    await tester.pumpWidget(_app(auth, _Source(const GrowthAccessException(403))));
+    await tester.pumpAndSettle();
+    expect(find.text('暂时看不到，稍后再试'), findsOneWidget);
+    expect(find.text('再试一次'), findsOneWidget);
+  });
+
+  test('HttpMasterySummarySource：带令牌与 userId，200 解析，403 抛 forbidden', () async {
+    late http.Request seen;
+    final ok = HttpMasterySummarySource(
+      baseUrl: '/api/data-platform',
+      tokenProvider: () => 'tok',
+      client: MockClient((req) async {
+        seen = req;
+        return http.Response(
+            '{"subjects":{"english":[{"knowledgePointId":"e1","level":1,'
+            '"achievedAt":"2026-12-15T00:00:00Z"}]}}',
+            200);
+      }),
+    );
+    final m = await ok.fetch('u1');
+    expect(m[SubjectCode.english]!.single.knowledgePointId, 'e1');
+    expect(seen.url.path, '/api/data-platform/mastery/summary');
+    expect(seen.url.queryParameters['userId'], 'u1');
+    expect(seen.headers['Authorization'], 'Bearer tok');
+
+    final denied = HttpMasterySummarySource(
+      baseUrl: '/api/data-platform',
+      tokenProvider: () => 'tok',
+      client: MockClient((_) async => http.Response('', 403)),
+    );
+    await expectLater(
+        denied.fetch('other'),
+        throwsA(isA<GrowthAccessException>()
+            .having((e) => e.forbidden, 'forbidden', isTrue)));
+  });
+}

@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 
+import 'package:shared/growth/growth_summary.dart';
+
 import 'auth.dart';
+import 'growth_page.dart';
 import 'identity.dart';
 import 'login_widgets.dart';
 import 'registry.dart';
@@ -20,9 +23,18 @@ Future<void> main() async {
 }
 
 class HubApp extends StatelessWidget {
-  const HubApp({super.key, required this.auth});
+  const HubApp({
+    super.key,
+    required this.auth,
+    this.growthSource,
+    this.growthCatalog = const GrowthCatalog(),
+  });
 
   final AuthController auth;
+
+  /// 成长一页的数据源；null 时用数据平台 HTTP 源（S-51-b）。
+  final MasterySummarySource? growthSource;
+  final GrowthCatalog growthCatalog;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +48,20 @@ class HubApp extends StatelessWidget {
           return MaterialPageRoute(
             settings: settings,
             builder: (_) => HubHomePage(auth: auth),
+          );
+        }
+        if (name == '/growth') {
+          return MaterialPageRoute(
+            settings: settings,
+            builder: (_) => GrowthPage(
+              auth: auth,
+              catalog: growthCatalog,
+              source: growthSource ??
+                  HttpMasterySummarySource(
+                    baseUrl: dataPlatformBaseUrl,
+                    tokenProvider: () => auth.session?.sessionToken,
+                  ),
+            ),
           );
         }
         final match = RegExp(r'^/subjects/([a-z]+)$').firstMatch(name);
@@ -67,7 +93,16 @@ class HubHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('乐乐学')),
+      appBar: AppBar(
+        title: const Text('乐乐学'),
+        actions: [
+          IconButton(
+            tooltip: '我的成长',
+            icon: const Icon(Icons.emoji_events_outlined),
+            onPressed: () => Navigator.of(context).pushNamed('/growth'),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           LoginStatusBar(auth: auth),
