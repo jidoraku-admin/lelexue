@@ -1,3 +1,4 @@
+import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -53,6 +54,7 @@ import 'p3_uniform_page.dart';
 import 'p4_frame_page.dart';
 import 'review/review_loader.dart';
 import 'growth/growth.dart';
+import 'data/platform_sync.dart';
 
 import 'package:shared/widgets/widgets.dart' show XpBar;
 
@@ -75,6 +77,9 @@ Widget buildSubjectEntry({
   ProgressStorage? storage,
   MasterySender? masterySender,
   bool unlockAll = physicsUnlockAll,
+  String? Function()? sessionToken,
+  String? dataPlatformBaseUrl,
+  http.Client? httpClient,
 }) {
   // hub 以包依赖引用物理时，资源在 packages/lelexue_physics/ 下（见 core/physics_assets.dart）。
   return withPhysicsAssets(
@@ -85,6 +90,9 @@ Widget buildSubjectEntry({
       storage: storage ?? ProgressStorageHolder.current,
       masterySender: masterySender,
       unlockAll: unlockAll,
+      sessionToken: sessionToken,
+      dataPlatformBaseUrl: dataPlatformBaseUrl ?? dataPlatformBaseUrlFromEnv,
+      httpClient: httpClient,
     ),
   );
 }
@@ -97,7 +105,15 @@ class _PhysicsEntry extends StatefulWidget {
     this.stage,
     this.masterySender,
     this.unlockAll = physicsUnlockAll,
+    this.sessionToken,
+    this.dataPlatformBaseUrl = dataPlatformBaseUrlFromEnv,
+    this.httpClient,
   });
+
+  /// 取当前会话令牌的函数（hub-contract 第 9 节）；null 或返回 null 时不发服务端请求。
+  final String? Function()? sessionToken;
+  final String dataPlatformBaseUrl;
+  final http.Client? httpClient;
 
   /// 全部章与关卡直接开放（测试环境）。
   final bool unlockAll;
@@ -117,7 +133,8 @@ class _PhysicsEntry extends StatefulWidget {
 /// 一个入口按钮。[lesson] 为所在课（从 1 起），0 表示属于章（复习、Boss）；[onTap] 为空时置灰。
 typedef _Item = ({Key? key, String label, VoidCallback? onTap, int lesson});
 
-class _PhysicsEntryState extends State<_PhysicsEntry> {
+class _PhysicsEntryState extends State<_PhysicsEntry>
+    with WidgetsBindingObserver {
   ChapterProgress _progress = const ChapterProgress();
   late final ChapterProgressRepository _repo = ChapterProgressRepository(
     widget.storage,
@@ -133,8 +150,36 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     userId: widget.userId,
     sender:
         widget.masterySender ??
+        createMasterySender(
+          sessionToken: widget.sessionToken,
+          baseUrl: widget.dataPlatformBaseUrl,
+          client: widget.httpClient,
+        ) ??
         (_) async => throw StateError('mastery channel not connected'),
   );
+  late final PhysicsProgressSyncer _syncer = PhysicsProgressSyncer(
+    uploader: createProgressUploader(
+      userId: widget.userId.value,
+      sessionToken: widget.sessionToken,
+      baseUrl: widget.dataPlatformBaseUrl,
+      client: widget.httpClient,
+    ),
+    sessionToken: widget.sessionToken,
+  );
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _syncer.flush();
+      _publisher.flush();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 
   // 记录掌握：首次才加经验并发布事件，升级时提示。
   void _grant(Iterable<MasteryGrant> grants) {
@@ -162,6 +207,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _growthRepo.load().then((g) {
       if (!mounted) return;
       setState(
@@ -180,6 +226,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           lessonSteps: {..._progress.lessonSteps, ...p.lessonSteps},
         ),
       );
+      // 启动时补传：本地为准，上传最新快照并重试未发出的掌握事件。
+      _syncer.submit(_progress.toJson());
+      _publisher.flush();
     });
   }
 
@@ -192,6 +241,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   void _update(ChapterProgress next) {
     setState(() => _progress = next);
     _repo.save(next);
+    _syncer.submit(next.toJson());
   }
 
   static const _titles = {
