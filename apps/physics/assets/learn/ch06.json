@@ -1,0 +1,43 @@
+{
+  "source": "人教版八年级上册第六章「质量与密度」（课本内容提要自写，不含课本原文；依据 docs/data/physics-g8a-ch02-06-knowledge-check.md，知识点已核对；0003/0012）",
+  "authored_by": "ai",
+  "chapter": 6,
+  "lessons": [
+    {
+      "lessonId": "ch06-l1",
+      "screens": [
+        {"type": "phenomenon", "text": "一袋大米和一袋棉花，都是 1 千克，谁含的东西多？质量到底表示什么？"},
+        {"type": "card", "text": "质量表示物体所含物质的多少。常用单位有千克、克、毫克，1 千克等于 1000 克。用天平称质量时，要先把天平放平、游码归零、调平衡。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "2.5 千克等于多少克？", "options": ["2500 克", "250 克", "25 克"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["质量表示物体所含物质的多少", "1 千克 = 1000 克", "天平使用前要放平并调平衡", "物体质量不随形状、位置而变"]}
+      ]
+    },
+    {
+      "lessonId": "ch06-l2",
+      "screens": [
+        {"type": "phenomenon", "text": "一块铁和一块木头体积一样，拿在手里铁沉得多。它们的「沉」有什么不同？"},
+        {"type": "card", "formula": "ρ = m / V", "text": "密度等于质量除以体积。同种物质的密度一定，不同物质的密度一般不同。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "同一种物质，体积变大一倍，密度会怎样？", "options": ["不变", "变成原来的两倍", "变成原来的一半"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["密度 ρ = m / V", "同种物质密度一定", "不同物质密度一般不同", "密度的单位常用克每立方厘米"]}
+      ]
+    },
+    {
+      "lessonId": "ch06-l3",
+      "screens": [
+        {"type": "phenomenon", "text": "小灯想知道一杯盐水的密度，还有一块形状不规则的小石块的密度。可是怎么量体积呢？"},
+        {"type": "card", "formula": "ρ = m / V", "text": "测液体密度，用天平测质量，用量筒测体积，再算 ρ = m / V。不规则小石块的体积，用量筒里水面的差值来测。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "测不规则小石块的体积，可以怎样做？", "options": ["放入量筒，看水面上升的差值", "用刻度尺量一量", "用天平直接称体积"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["液体质量用天平测，体积用量筒测", "小石块体积用量筒水面差值法测", "最后用 ρ = m / V 算密度", "读量筒时视线要与凹液面相平"]}
+      ]
+    },
+    {
+      "lessonId": "ch06-l4",
+      "screens": [
+        {"type": "phenomenon", "text": "一大块金属不方便称，一箱油也不好数有多少升。有没有办法不称也能知道？"},
+        {"type": "card", "formula": "m = ρV", "text": "已知密度，可以由 m = ρV 求质量，也可以由 V = m / ρ 求体积。这样可以间接测量不便直接测量的质量或体积。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "知道密度和体积，怎样求质量？", "options": ["用 m = ρV 来算", "用 m = ρ / V 来算", "质量无法求出"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["m = ρV 可以间接求质量", "V = m / ρ 可以间接求体积", "算之前先统一好单位", "可用密度帮助鉴别物质"]}
+      ]
+    }
+  ]
+}

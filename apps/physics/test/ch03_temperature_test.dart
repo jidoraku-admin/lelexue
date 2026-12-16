@@ -33,6 +33,7 @@ void main() {
           storage: unlockedPhysicsStorage(UserId('test-student')),
           subject: SubjectCode.physics,
           onExit: () {},
+          learnData: Future.value({}),
         ),
       ),
     );

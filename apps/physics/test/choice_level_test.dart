@@ -33,6 +33,7 @@ Widget _entry() => MaterialApp(
         storage: unlockedPhysicsStorage(UserId('test-student')),
         subject: SubjectCode.physics,
         onExit: () {},
+        learnData: Future.value({}),
       ),
     );
 
