@@ -1,11 +1,13 @@
 import 'content/chemistry_assets.dart';
 
+import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'config.dart';
+import 'data/platform_sync.dart';
 import 'content/build_loader.dart';
 import 'content/chemistry_guide.dart';
 import 'content/display_name.dart';
@@ -60,12 +62,20 @@ Widget buildSubjectEntry({
   ProgressStorage? storage,
   // 掌握事件来源（C1-07-b，D-18d）。由平台出口提供后传入；未传入时学习进度页只显示本地计分。
   MasteryEventSource? masteryEvents,
+  // 会话令牌（hub-contract.md §9，S-49-a）：每次发请求时调用取当前值；null 或函数返回 null 时不发服务端请求，只存本地。
+  String? Function()? sessionToken,
+  // 数据平台地址与 HTTP 客户端：默认取 LELEXUE_DATA_PLATFORM_BASE_URL；仅测试注入。
+  String? dataPlatformBaseUrl,
+  http.Client? httpClient,
 }) {
   return _ChemistryEntry(
     userId: userId,
     onExit: onExit,
     storage: storage,
     masteryEvents: masteryEvents,
+    sessionToken: sessionToken,
+    dataPlatformBaseUrl: dataPlatformBaseUrl,
+    httpClient: httpClient,
   );
 }
 
@@ -89,9 +99,15 @@ class _ChemistryEntry extends StatefulWidget {
     required this.onExit,
     this.storage,
     this.masteryEvents,
+    this.sessionToken,
+    this.dataPlatformBaseUrl,
+    this.httpClient,
   });
 
   final MasteryEventSource? masteryEvents;
+  final String? Function()? sessionToken;
+  final String? dataPlatformBaseUrl;
+  final http.Client? httpClient;
 
   final UserId userId;
   final VoidCallback onExit;
@@ -108,12 +124,37 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     storage: widget.storage ?? ProgressStorageHolder.current,
     userId: widget.userId,
   );
+  // 无令牌或未配置地址时为 null：不发任何请求（§9.1、§9.5）。
+  late final ChemistryPlatformSync? _sync = _createSync();
+
+  ChemistryPlatformSync? _createSync() {
+    final token = widget.sessionToken;
+    if (token == null) return null;
+    final base = parseDataPlatformBaseUrl(
+      widget.dataPlatformBaseUrl ?? dataPlatformBaseUrlFromEnv,
+    );
+    if (base == null) return null;
+    return ChemistryPlatformSync(
+      userId: widget.userId,
+      baseUrl: base,
+      sessionToken: token,
+      client: widget.httpClient,
+    );
+  }
+
   late final ChemistryScoring _scoring = ChemistryScoring(
     userId: widget.userId,
     reviewInterval: chemistryReviewInterval,
-    onChanged: () => _repo.save(_scoring),
+    onChanged: () async {
+      // 本地存储为准：先落本地，再尝试上传。
+      await _repo.save(_scoring);
+      await _sync?.onProgressChanged(_scoring);
+    },
   );
-  late final Future<bool> _progressLoaded = _repo.load(_scoring);
+  late final Future<bool> _progressLoaded = _repo.load(_scoring).then((r) {
+    _sync?.enqueueFullProgress(_scoring);
+    return r;
+  });
 
   // 单元清单与各单元题目从数据文件加载（0024，C2-00）。
   late final Future<_UnitsData> _units = _loadUnits(chemistryBundle);
