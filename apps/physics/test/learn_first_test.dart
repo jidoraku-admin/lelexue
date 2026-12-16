@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/entry.dart';
 import 'package:lelexue_physics/learn/learn_data.dart';
+import 'package:lelexue_physics/learn/learn_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -28,6 +29,23 @@ Widget _app({required bool unlockAll}) => MaterialApp(
 );
 
 void main() {
+  testWidgets('sim 屏有「动手试一试」并打开模拟页', (t) async {
+    const raw =
+        '{"source":"t","authored_by":"human","lessons":[{"lessonId":"ch01-l1","screens":[{"type":"sim","simId":"x","text":"先猜"},{"type":"keypoints","keyPoints":["甲","乙","丙"]}]}]}';
+    await t.pumpWidget(
+      MaterialApp(
+        home: LearnLessonPage(
+          title: '课',
+          lesson: parseLearnChapter(raw).single,
+          simBuilder: (id) => Scaffold(body: Text('模拟$id')),
+        ),
+      ),
+    );
+    await t.tap(find.byKey(const Key('learn-open-sim')));
+    await t.pumpAndSettle();
+    expect(find.text('模拟x'), findsOneWidget);
+  });
+
   test('解析学习数据；格式错误抛 FormatException', () {
     final l = parseLearnChapter(_raw).single;
     expect(l.screens.length, 4);
