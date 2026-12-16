@@ -36,6 +36,7 @@ void main() {
     var status = 200;
     final up = createProgressUploader(
       userId: () => 'u1',
+      sessionToken: () => 'tok',
       baseUrl: 'https://x.test/',
       client: MockClient((req) async {
         expect(req.url.toString(), 'https://x.test$progressSyncPath');
