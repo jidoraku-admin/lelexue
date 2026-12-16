@@ -9,6 +9,7 @@ import 'package:lelexue_chemistry/slices/quiz_page.dart';
 import 'package:lelexue_chemistry/learn/learn_data.dart';
 import 'package:lelexue_chemistry/learn/learn_progress.dart';
 import 'package:lelexue_chemistry/slices/learn/learn_page.dart';
+import 'package:lelexue_chemistry/slices/u1_safety/heat_tube_animation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -151,6 +152,39 @@ void main() {
       find.byKey(const Key('chem-lesson-u01.l1-practice-locked')),
       findsNothing,
     );
+  });
+
+  testWidgets('labdemo 屏（u1_safety）播放加热试管演示并显示安全提示', (tester) async {
+    final lesson = parseLearnUnit(jsonEncode({
+      'source': '测试数据',
+      'authored_by': 'human',
+      'lessons': [
+        {
+          'lessonId': 'chemistry.g9.v1.u01.l2',
+          'screens': [
+            {
+              'type': 'labdemo',
+              'labId': 'u1_safety',
+              'safety': '试管口不对人',
+              'text': '加热演示',
+            },
+          ],
+        },
+      ],
+    }))['u01.l2']!;
+    await tester.pumpWidget(MaterialApp(
+      home: LearnPage(
+        lesson: lesson,
+        title: 't',
+        progress: LearnProgress(
+          storage: InMemoryProgressStorage(),
+          userId: UserId('u-learn-lab'),
+        ),
+      ),
+    ));
+    await tester.pump();
+    expect(find.byType(HeatTubeAnimation), findsOneWidget);
+    expect(find.byKey(const Key('learn-safety')), findsOneWidget);
   });
 
   testWidgets('知识卡册只显示学完的课', (tester) async {
