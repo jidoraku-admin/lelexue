@@ -13,6 +13,7 @@ void main() {
     Uri? seen;
     final src = createPlaytimeConfigSource(
       baseUrl: 'https://id.example.com',
+      sessionToken: () => 'tok',
       store: InMemoryPlaytimeStore(),
       client: MockClient((req) async {
         seen = req.url;
@@ -34,6 +35,7 @@ void main() {
   test('时长配置来源：404 为 null', () async {
     final src = createPlaytimeConfigSource(
       baseUrl: 'https://id.example.com',
+      sessionToken: () => 'tok',
       store: InMemoryPlaytimeStore(),
       client: MockClient((_) async => http.Response('', 404)),
     )!;

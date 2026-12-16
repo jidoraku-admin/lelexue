@@ -11,6 +11,7 @@ MinorStateTransport httpMinorStateTransport({
   required Uri baseUrl,
   http.Client? client,
   Duration timeout = const Duration(seconds: 10),
+  String? Function()? sessionToken,
 }) {
   final c = client ?? http.Client();
   return (userId) async {
@@ -18,7 +19,11 @@ MinorStateTransport httpMinorStateTransport({
     final uri = Uri.parse(
       '$base/api/identity/accounts/${Uri.encodeComponent(userId)}/minor-state',
     );
-    final res = await c.get(uri).timeout(timeout);
+    final token = sessionToken?.call();
+    if (token == null || token.isEmpty) throw StateError('no session token');
+    final res = await c
+        .get(uri, headers: {'X-Lelexue-Session-Token': token})
+        .timeout(timeout);
     if (res.statusCode != 200) {
       throw StateError('minor-state failed: ${res.statusCode}');
     }

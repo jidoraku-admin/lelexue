@@ -36,8 +36,10 @@ void main() {
     var status = 200;
     final up = createProgressUploader(
       userId: () => 'u1',
+      sessionToken: () => 'tok',
       baseUrl: 'https://x.test/',
       client: MockClient((req) async {
+        expect(req.headers['Authorization'], 'Bearer tok');
         expect(req.url.toString(), 'https://x.test$progressSyncPath');
         bodies.add(jsonDecode(req.body) as Map<String, dynamic>);
         return http.Response('', status);
@@ -48,6 +50,21 @@ void main() {
     expect(bodies.single['unit'], 'Unit 1');
     status = 503;
     await expectLater(up('Unit 1', '{"xp":3}'), throwsStateError);
+  });
+
+  test('无令牌不发请求', () async {
+    var calls = 0;
+    final up = createProgressUploader(
+      userId: () => 'u1',
+      sessionToken: () => null,
+      baseUrl: 'https://x.test/',
+      client: MockClient((req) async {
+        calls++;
+        return http.Response('', 200);
+      }),
+    )!;
+    await expectLater(up('Unit 1', '{}'), throwsStateError);
+    expect(calls, 0);
   });
 
   testWidgets('启动时补传带待同步标记的单元并清标记', (tester) async {

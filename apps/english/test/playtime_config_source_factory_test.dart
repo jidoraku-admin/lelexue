@@ -21,6 +21,7 @@ void main() {
     });
     final s = createPlaytimeConfigSource(
       baseUrl: 'https://id.example.com',
+      sessionToken: () => 'tok',
       client: client,
       store: InMemoryPlaytimeStore(),
     )!;
@@ -37,6 +38,7 @@ void main() {
     );
     final s = createPlaytimeConfigSource(
       baseUrl: 'https://id.example.com',
+      sessionToken: () => 'tok',
       client: client,
       store: InMemoryPlaytimeStore(),
     )!;
