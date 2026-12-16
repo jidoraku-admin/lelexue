@@ -10,6 +10,7 @@ class LearnLessonPage extends StatefulWidget {
     required this.lesson,
     this.initialScreen = 0,
     this.onLearned,
+    this.simBuilder,
   });
 
   final String title;
@@ -20,6 +21,9 @@ class LearnLessonPage extends StatefulWidget {
 
   /// 看到「本节要点」时回调一次（学完，开放练习，收入知识卡册）。
   final VoidCallback? onLearned;
+
+  /// 按 simId 给出只读模拟页（观测页前移为学习屏；不判星、不产生掌握事件）。
+  final Widget Function(String simId)? simBuilder;
 
   @override
   State<LearnLessonPage> createState() => _LearnLessonPageState();
@@ -174,8 +178,26 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
             Text(s.text, style: big),
           ],
         );
-      case LearnScreenType.phenomenon:
       case LearnScreenType.sim:
+        final id = s.simId;
+        final b = widget.simBuilder;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(s.text, style: big),
+            if (id != null && b != null) ...[
+              const SizedBox(height: 16),
+              FilledButton(
+                key: const Key('learn-open-sim'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => b(id)),
+                ),
+                child: const Text('动手试一试'),
+              ),
+            ],
+          ],
+        );
+      case LearnScreenType.phenomenon:
         return Text(s.text, style: big);
     }
   }
