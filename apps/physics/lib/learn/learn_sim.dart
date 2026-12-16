@@ -8,7 +8,7 @@ import '../ch01_observation_sim.dart';
 
 /// 学习屏可嵌入的模拟 id 对应的观测数据文件；未登记的 id 只显示文字。
 const Map<String, String> kLearnSimAssets = {
-  'ch01_observation': 'assets/data/ch01_observation.json',
+  'ch01_observation_slope': 'assets/data/ch01_observation.json',
 };
 
 class LearnSimView extends StatefulWidget {

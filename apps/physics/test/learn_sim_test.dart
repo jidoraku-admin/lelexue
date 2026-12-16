@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 // PH-IN-15：学习屏嵌入只读模拟；不产生学完回调，可调档、可播放。
 const _raw = '''
 {"source":"测试","authored_by":"human","lessons":[{"lessonId":"ch01-l4","screens":[
- {"type":"sim","text":"调一调","simId":"ch01_observation"},
+ {"type":"sim","text":"调一调","simId":"ch01_observation_slope"},
  {"type":"keypoints","keyPoints":["要点甲","要点乙","要点丙"]}]}]}
 ''';
 
