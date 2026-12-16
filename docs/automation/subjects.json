@@ -63,7 +63,7 @@
     {
       "key": "chemistry",
       "label": "化学",
-      "issue": 6,
+      "issue": 3437,
       "branch_prefix": "feat/chemistry-",
       "enabled": true,
       "parallel": true,
