@@ -11,9 +11,13 @@ class Ch01ObservationPage extends StatefulWidget {
     super.key,
     required this.scenario,
     AnimationService? animationService,
+    this.embedded = false,
   }) : animationService = animationService ?? buildPhysicsAnimationService();
 
   final ObservationScenario scenario;
+
+  /// 只读嵌入模式（PH-IN-15）：用作学习屏，不带 Scaffold，不产生掌握事件。
+  final bool embedded;
 
   /// 动画封装（S-12）；默认只登记键，无引擎时自动回退 widget（PH-111-b）。
   final AnimationService animationService;
@@ -51,64 +55,65 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
   @override
   Widget build(BuildContext context) {
     final trial = _s.trialAt(_index);
-    return Scaffold(
-      appBar: AppBar(title: const Text('第一章 平均速度 · 观测')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+    final children = <Widget>[
+      Text(_s.prompt),
+      const SizedBox(height: 12),
+      Wrap(
+        spacing: 8,
         children: [
-          Text(_s.prompt),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final p in SpeedTrend.values)
-                OutlinedButton(
-                  key: Key('obs-predict-${p.name}'),
-                  onPressed: _predicted ? null : () => _predict(p),
-                  child: Text(p.label),
-                ),
-            ],
-          ),
-          if (_prediction != null) ...[
-            const SizedBox(height: 12),
-            Text('你的预测：${_prediction!.label}。先不揭晓，调一调再对照。'),
-          ],
-          if (_predicted) ...[
-            const SizedBox(height: 24),
-            Text('调节${_s.conditionLabel}，看小车用时的变化。'),
-            Slider(
-              key: const Key('obs-slider'),
-              min: 0,
-              max: (_s.trials.length - 1).toDouble(),
-              divisions: _s.trials.length - 1,
-              value: _index.toDouble(),
-              label: '第 ${trial.level} 档',
-              onChanged: _compared ? null : _setIndex,
+          for (final p in SpeedTrend.values)
+            OutlinedButton(
+              key: Key('obs-predict-${p.name}'),
+              onPressed: _predicted ? null : () => _predict(p),
+              child: Text(p.label),
             ),
-            Text(
-              key: const Key('obs-readout'),
-              '第 ${trial.level} 档：路程 ${trial.distanceM} m，'
-              '用时 ${trial.timeS} s，平均速度 ${trial.speedMps.toStringAsFixed(2)} m/s',
-            ),
-            const SizedBox(height: 8),
-            ObservationSimView(trial: trial, service: widget.animationService),
-            const SizedBox(height: 8),
-            ElevatedButton(
-              key: const Key('obs-compare'),
-              onPressed: (_seen.length >= 2 && !_compared) ? _compare : null,
-              child: const Text('对照预测'),
-            ),
-            if (_seen.length < 2) const Text('至少看过两个档位后才能对照。'),
-            if (_compared) ...[
-              const SizedBox(height: 12),
-              Text(
-                key: const Key('obs-conclusion'),
-                _s.conclusion(_prediction!),
-              ),
-            ],
-          ],
         ],
       ),
+      if (_prediction != null) ...[
+        const SizedBox(height: 12),
+        Text('你的预测：${_prediction!.label}。先不揭晓，调一调再对照。'),
+      ],
+      if (_predicted) ...[
+        const SizedBox(height: 24),
+        Text('调节${_s.conditionLabel}，看小车用时的变化。'),
+        Slider(
+          key: const Key('obs-slider'),
+          min: 0,
+          max: (_s.trials.length - 1).toDouble(),
+          divisions: _s.trials.length - 1,
+          value: _index.toDouble(),
+          label: '第 ${trial.level} 档',
+          onChanged: _compared ? null : _setIndex,
+        ),
+        Text(
+          key: const Key('obs-readout'),
+          '第 ${trial.level} 档：路程 ${trial.distanceM} m，'
+          '用时 ${trial.timeS} s，平均速度 ${trial.speedMps.toStringAsFixed(2)} m/s',
+        ),
+        const SizedBox(height: 8),
+        ObservationSimView(trial: trial, service: widget.animationService),
+        const SizedBox(height: 8),
+        ElevatedButton(
+          key: const Key('obs-compare'),
+          onPressed: (_seen.length >= 2 && !_compared) ? _compare : null,
+          child: const Text('对照预测'),
+        ),
+        if (_seen.length < 2) const Text('至少看过两个档位后才能对照。'),
+        if (_compared) ...[
+          const SizedBox(height: 12),
+          Text(key: const Key('obs-conclusion'), _s.conclusion(_prediction!)),
+        ],
+      ],
+    ];
+    if (widget.embedded) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(title: const Text('第一章 平均速度 · 观测')),
+      body: ListView(padding: const EdgeInsets.all(16), children: children),
     );
   }
 }
