@@ -34,6 +34,7 @@ class LevelPage extends StatefulWidget {
     this.characters = const [],
     this.knowledgePoints = const [],
     this.unitAssetPath,
+    this.onBackToLearn,
   });
 
   final Level level;
@@ -48,6 +49,9 @@ class LevelPage extends StatefulWidget {
 
   /// 单元题库路径。给出时，过关结算页提供「题型加练」入口（WBS 25.3）。
   final String? unitAssetPath;
+
+  /// 答错讲解卡「回到学习」：按本关阶段跳回学习关对应屏；不给则不显示按钮。
+  final void Function(Stage stage)? onBackToLearn;
 
   @override
   State<LevelPage> createState() => _LevelPageState();
@@ -456,7 +460,13 @@ class _LevelPageState extends State<LevelPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (ee != null) ErrorExplanationCard(explanation: ee),
+        if (ee != null)
+          ErrorExplanationCard(
+            explanation: ee,
+            onBackToLearn: widget.onBackToLearn == null
+                ? null
+                : () => widget.onBackToLearn!(widget.level.stage),
+          ),
         for (final n in notes)
           Card(
             key: ValueKey('grammar-note-${n.id}'),
