@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../ch01_observation.dart';
 import '../ch01_observation_page.dart';
 import 'learn_data.dart';
+import 'learn_sim.dart';
 
 class LearnLessonPage extends StatefulWidget {
   const LearnLessonPage({
@@ -199,6 +200,9 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                 ),
                 child: const Text('动手试一试'),
               ),
+            ] else if (id != null) ...[
+              const SizedBox(height: 12),
+              LearnSimView(key: ValueKey('sim-$_i'), simId: id),
             ],
           ],
         );
