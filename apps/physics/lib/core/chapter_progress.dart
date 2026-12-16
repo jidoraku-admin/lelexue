@@ -16,8 +16,23 @@ class ChapterProgress {
     this.slices = const {},
     this.bosses = const {},
     Set<String> lessonSteps = const {},
+    this.partial = const {},
     // ignore: prefer_initializing_formals
   }) : _lessonSteps = lessonSteps;
+
+  /// 练习中途进度（随时可停不丢进度）：`chNN-lM:关卡id` → 已答题数；做完即清除。
+  final Map<String, int> partial;
+
+  ChapterProgress withPartial(String key, int answered) => ChapterProgress(
+    slices: slices,
+    bosses: bosses,
+    lessonSteps: _lessonSteps,
+    partial: {
+      for (final e in partial.entries)
+        if (e.key != key) e.key: e.value,
+      if (answered > 0) key: answered,
+    },
+  );
 
   final Set<String> _lessonSteps;
 
@@ -41,6 +56,10 @@ class ChapterProgress {
           ..._lessonSteps,
           lessonStepKey(chapter, lesson, stepId),
         },
+        partial: {
+          for (final e in partial.entries)
+            if (e.key != lessonStepKey(chapter, lesson, stepId)) e.key: e.value,
+        },
       );
 
   final Set<SliceLevel> slices;
@@ -58,6 +77,7 @@ class ChapterProgress {
         slices: {...slices, l},
         bosses: bosses,
         lessonSteps: _lessonSteps,
+        partial: partial,
       );
 
   ChapterProgress withBoss(int chapter) =>
@@ -65,6 +85,7 @@ class ChapterProgress {
         slices: slices,
         bosses: {...bosses, chapter},
         lessonSteps: _lessonSteps,
+        partial: partial,
       );
 
   String toJson() => jsonEncode({
@@ -72,6 +93,7 @@ class ChapterProgress {
         'slices': [for (final s in slices) s.name]..sort(),
         'bosses': bosses.toList()..sort(),
         'lessonSteps': _lessonSteps.toList()..sort(),
+        if (partial.isNotEmpty) 'partial': partial,
       });
 
   static ChapterProgress? tryParse(String raw) {
@@ -87,6 +109,10 @@ class ChapterProgress {
         lessonSteps: ((m['lessonSteps'] as List?) ?? const [])
             .cast<String>()
             .toSet(),
+        partial: {
+          for (final e in ((m['partial'] as Map?) ?? const {}).entries)
+            e.key as String: e.value as int,
+        },
       );
     } catch (_) {
       return null;
