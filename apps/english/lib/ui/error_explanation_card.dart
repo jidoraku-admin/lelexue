@@ -4,9 +4,16 @@ import '../domain/error_explanation.dart';
 
 /// 错因讲解卡（WBS 7.4）：独立组件，同步渲染预写文字，无网络与异步等待，满足「1 秒内显示」。
 class ErrorExplanationCard extends StatelessWidget {
-  const ErrorExplanationCard({super.key, required this.explanation});
+  const ErrorExplanationCard({
+    super.key,
+    required this.explanation,
+    this.onBackToLearn,
+  });
 
   final ErrorExplanation explanation;
+
+  /// 给出时显示「回到学习」，跳回学习关对应屏（设计 §3 答错回链）。
+  final VoidCallback? onBackToLearn;
 
   Widget _section(String title, String body, Key key) => Padding(
     padding: const EdgeInsets.only(bottom: 8),
@@ -31,6 +38,16 @@ class ErrorExplanationCard extends StatelessWidget {
             _section('规则', explanation.rule, const Key('ee-rule')),
             _section('正确用法', explanation.correctUsage, const Key('ee-usage')),
             _section('本题错在哪里', explanation.whyWrong, const Key('ee-why')),
+            if (onBackToLearn != null)
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  key: const Key('ee-back-to-learn'),
+                  icon: const Icon(Icons.menu_book),
+                  label: const Text('回到学习'),
+                  onPressed: onBackToLearn,
+                ),
+              ),
           ],
         ),
       ),

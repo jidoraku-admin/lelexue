@@ -1,0 +1,78 @@
+// 学习关「sim」屏（PH-IN-15）：把第一章观测关的斜面小车模拟前移为只读学习屏。
+// 只读：不判星、不产生掌握事件，不调用任何进度回调；原观测关页面与判星逻辑不变。
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/animation/animation.dart';
+
+import '../ch01_observation.dart';
+import '../ch01_observation_sim.dart';
+
+/// 学习屏可嵌入的模拟 id 对应的观测数据文件；未登记的 id 只显示文字。
+const Map<String, String> kLearnSimAssets = {
+  'ch01_observation_slope': 'assets/data/ch01_observation.json',
+};
+
+class LearnSimView extends StatefulWidget {
+  LearnSimView({super.key, required this.simId, AnimationService? service})
+    : service = service ?? buildPhysicsAnimationService();
+
+  final String simId;
+  final AnimationService service;
+
+  @override
+  State<LearnSimView> createState() => _LearnSimViewState();
+}
+
+class _LearnSimViewState extends State<LearnSimView> {
+  Future<ObservationScenario>? _future;
+  int _index = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final path = kLearnSimAssets[widget.simId];
+    if (path != null && _future == null) {
+      _future = DefaultAssetBundle.of(context)
+          .loadString(path)
+          .then((s) => parseObservationScenarios(s).first);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final f = _future;
+    if (f == null) return const SizedBox.shrink();
+    return FutureBuilder<ObservationScenario>(
+      future: f,
+      builder: (context, snap) {
+        if (snap.hasError) {
+          return const Text('演示读取失败，可直接看下一屏。', key: Key('learn-sim-error'));
+        }
+        final s = snap.data;
+        if (s == null) return const LinearProgressIndicator();
+        final trial = s.trialAt(_index);
+        return Column(
+          key: const Key('learn-sim'),
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('调一调${s.conditionLabel}，再点「播放模拟」，看用时怎么变。'),
+            Slider(
+              key: const Key('learn-sim-slider'),
+              min: 0,
+              max: (s.trials.length - 1).toDouble(),
+              divisions: s.trials.length - 1,
+              value: _index.toDouble(),
+              label: '第 ${trial.level} 档',
+              onChanged: (v) => setState(() => _index = v.round()),
+            ),
+            Text(
+              key: const Key('learn-sim-readout'),
+              '第 ${trial.level} 档：路程 ${trial.distanceM} m，'
+              '用时 ${trial.timeS} s，平均速度 ${trial.speedMps.toStringAsFixed(2)} m/s',
+            ),
+            ObservationSimView(trial: trial, service: widget.service),
+          ],
+        );
+      },
+    );
+  }
+}

@@ -59,8 +59,19 @@ class _LessonListPageState extends State<LessonListPage> {
     });
   }
 
+  /// 回链落点：取该类型第一屏，找不到回首屏。
+  int _screenIndexOf(LessonScript s, LearnScreenType? t) {
+    if (t == null) return 0;
+    final i = s.screens.indexWhere((e) => e.type == t);
+    return i < 0 ? 0 : i;
+  }
+
   /// 打开本课学习关；点「学完了」后记录课号并刷新。
-  Future<void> _openLearn(_Loaded d, Lesson lesson) async {
+  Future<void> _openLearn(
+    _Loaded d,
+    Lesson lesson, {
+    LearnScreenType? startAt,
+  }) async {
     final content = learnContentForUnit(d.unit.code);
     if (content == null) return;
     Future<void> done() async {
@@ -84,7 +95,11 @@ class _LessonListPageState extends State<LessonListPage> {
     await Navigator.of(context).push<bool>(
       MaterialPageRoute(
         builder: (_) => script != null
-            ? LearnFlowPage(script: script, onComplete: done)
+            ? LearnFlowPage(
+                script: script,
+                onComplete: done,
+                initialScreen: _screenIndexOf(script, startAt),
+              )
             : LearnCardsPage(content: content, onComplete: done),
       ),
     );
@@ -126,6 +141,14 @@ class _LessonListPageState extends State<LessonListPage> {
           characters: d.unit.characters,
           knowledgePoints: d.unit.knowledgePoints,
           unitAssetPath: widget.assetPath,
+          // 词题回单词屏，句型与运用题回句型屏（设计 §3）。
+          onBackToLearn: (stage) => _openLearn(
+            d,
+            lesson,
+            startAt: stage == Stage.word
+                ? LearnScreenType.vocab
+                : LearnScreenType.pattern,
+          ),
         ),
       ),
     );

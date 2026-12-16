@@ -2,14 +2,24 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/speech_player.dart';
 import '../domain/learn_script.dart';
+import '../domain/phonics_split.dart';
+import 'phonics_split_view.dart';
 
 /// 学习关分屏播放（EN-T-244，设计 §1）：一屏只做一件事，可上一屏、下一屏、跳过。
 /// 最后一屏是「本课要点」，点「学完了，去练习」回调 [onComplete] 并返回 true。
 class LearnFlowPage extends StatefulWidget {
-  const LearnFlowPage({super.key, required this.script, this.onComplete});
+  const LearnFlowPage({
+    super.key,
+    required this.script,
+    this.onComplete,
+    this.initialScreen = 0,
+  });
 
   final LessonScript script;
   final Future<void> Function()? onComplete;
+
+  /// 起始屏号（答错回链用）；越界按首屏或要点屏处理。
+  final int initialScreen;
 
   @override
   State<LearnFlowPage> createState() => _LearnFlowPageState();
@@ -17,7 +27,7 @@ class LearnFlowPage extends StatefulWidget {
 
 class _LearnFlowPageState extends State<LearnFlowPage> {
   final SpeechPlayer _speech = SpeechPlayer();
-  int _index = 0;
+  late int _index = widget.initialScreen.clamp(0, widget.script.screens.length);
   int _wrong = 0;
   bool _checkPassed = false;
 
@@ -58,9 +68,8 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       _index = back;
       _checkPassed = false;
     });
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('再看一遍这一屏，然后回来试试。')));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('再看一遍这一屏，然后回来试试。')));
   }
 
   bool get _canNext {
@@ -149,6 +158,16 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
                 ),
             ],
           ),
+          // 拼读拆分（EN-T-255 ①）：字母组合与发音一一对应、分色显示。
+          for (final w in s.words)
+            if (phonicsFor(w) case final parts?)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: PhonicsSplitView(
+                  key: Key('learn-phonics-$w'),
+                  parts: parts,
+                ),
+              ),
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
