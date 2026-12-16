@@ -1,0 +1,47 @@
+{
+  "source": "人教版八年级上册第6章「质量与密度」（课本内容提要自写，不含课本原文；依据 docs/data/physics-g8a-ch02-06-knowledge-check.md；0003/0012）",
+  "authored_by": "ai",
+  "chapter": 6,
+  "lessons": [
+    {
+      "lessonId": "ch06-l1",
+      "screens": [
+        {"type": "phenomenon", "text": "一块铁和一块棉花，哪个“多”？要比“多少”，物理上用什么量？"},
+        {"type": "sim", "simId": "ch06_balance", "text": "用天平称一称，先猜指针偏向哪边，再加减砝码使天平平衡。"},
+        {"type": "card", "text": "质量表示物体含有物质的多少，国际单位是千克。用天平测质量，先把游码归零并调平衡。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "1.5 千克等于多少克？", "options": ["1500 克", "150 克", "15 克"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["质量表示物体含有物质的多少", "质量单位有千克、克、毫克", "1 千克等于 1000 克", "天平使用前要先调平衡"]}
+      ]
+    },
+    {
+      "lessonId": "ch06-l2",
+      "screens": [
+        {"type": "phenomenon", "text": "同样大小的铁块和木块，拿起来重量差很多。它们到底有什么不同？"},
+        {"type": "sim", "simId": "ch06_density_observation", "text": "取不同大小的同种物质，先猜质量与体积的比值，再算一算。"},
+        {"type": "card", "formula": "ρ = m / V", "text": "密度等于质量除以体积。同种物质的密度一定，不同物质的密度一般不同。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "一块物质质量 20 克，体积 10 立方厘米，它的密度是多少？", "options": ["2 克每立方厘米", "0.5 克每立方厘米", "200 克每立方厘米"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["密度 ρ = m / V", "同种物质密度一定", "不同物质密度一般不同", "密度的单位是千克每立方米"]}
+      ]
+    },
+    {
+      "lessonId": "ch06-l3",
+      "screens": [
+        {"type": "phenomenon", "text": "想知道一杯盐水、一块小石头的密度，既不能直接称，又不能直接量，怎么办？"},
+        {"type": "sim", "simId": "ch06_density_observation", "text": "先用天平测质量，再用量筒测体积，先猜密度大概是多少，再算出来。"},
+        {"type": "card", "text": "测液体密度：天平测质量，量筒测体积。不规则固体的体积用量筒水面差值法：放入前后水面的差。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "用量筒测小石块体积，应怎样得到体积？", "options": ["放入前后水面读数相减", "直接读放入后的刻度", "用天平称"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["天平测质量，量筒测体积", "再用 ρ = m / V 算密度", "不规则固体用水面差值测体积", "读数时视线与凹液面相平"]}
+      ]
+    },
+    {
+      "lessonId": "ch06-l4",
+      "screens": [
+        {"type": "phenomenon", "text": "一个金属摆件，不敲碎也能知道它是不是纯金的；一大桶油，也能不称就知道有多重。"},
+        {"type": "sim", "simId": "ch06_density_application", "text": "换不同物质，先猜怎样用密度求质量或体积，再算一算。"},
+        {"type": "card", "formula": "m = ρV", "text": "已知密度和体积，可以求质量：m = ρV；已知密度和质量，可以求体积：V = m / ρ。也可以用密度鉴别物质。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "密度 0.8 克每立方厘米的油，体积是 50 立方厘米，质量是多少？", "options": ["40 克", "62.5 克", "400 克"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["m = ρV，可间接测质量", "V = m / ρ，可间接测体积", "可用密度鉴别物质", "计算时单位要统一"]}
+      ]
+    }
+  ]
+}

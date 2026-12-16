@@ -1,0 +1,57 @@
+{
+  "source": "人教版八年级上册第4章「光现象」（课本内容提要自写，不含课本原文；依据 docs/data/physics-g8a-ch02-06-knowledge-check.md；0003/0012）",
+  "authored_by": "ai",
+  "chapter": 4,
+  "lessons": [
+    {
+      "lessonId": "ch04-l1",
+      "screens": [
+        {"type": "phenomenon", "text": "阳光透过树叶缝隙，地上出现一束束笔直的光；手电筒的光也是一条直线。"},
+        {"type": "sim", "simId": "ch04_straight_light", "text": "把几块挡板排成一列，先猜光能不能穿过去，再看看。"},
+        {"type": "card", "text": "光在同种均匀介质中沿直线传播。影子、小孔成像都是光沿直线传播形成的。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "在什么条件下光才沿直线传播？", "options": ["同种均匀介质中", "任何情况下", "只在真空中"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["光在同种均匀介质中沿直线传播", "影子是光被挡住形成的", "小孔成像也由光的直线传播形成", "光速很大，真空中最快"]}
+      ]
+    },
+    {
+      "lessonId": "ch04-l2",
+      "screens": [
+        {"type": "phenomenon", "text": "对着镜子照一照，镜子里能看到自己；手电筒照向镜子，光会反弹到墙上。"},
+        {"type": "sim", "simId": "ch04_reflection_observation", "text": "改变入射光线的角度，先猜反射光线会跑到哪，再量一量。"},
+        {"type": "card", "text": "反射时，反射角等于入射角，入射光线、反射光线和法线在同一平面内。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "入射角是 30 度，反射角是多少？", "options": ["30 度", "60 度", "90 度"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["反射光线、入射光线、法线在同一平面", "反射角等于入射角", "光路是可逆的", "粗糙表面发生漫反射"]}
+      ]
+    },
+    {
+      "lessonId": "ch04-l3",
+      "screens": [
+        {"type": "phenomenon", "text": "站在镜子前，镜子里的你好像在镜子后面，和你离镜子一样远。它是真的在那里吗？"},
+        {"type": "sim", "simId": "ch04_mirror_image_observation", "text": "前后移动物体，先猜像在哪里，再量物和像离镜面的距离。"},
+        {"type": "card", "text": "平面镜成的像与物大小相同，像到镜面的距离等于物到镜面的距离，像是虚像，不能用光屏接到。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "人离平面镜 2 米，像离平面镜多远？", "options": ["2 米", "4 米", "1 米"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["像与物大小相同", "像到镜面距离等于物到镜面距离", "平面镜成的像是虚像", "像与物关于镜面对称"]}
+      ]
+    },
+    {
+      "lessonId": "ch04-l4",
+      "screens": [
+        {"type": "phenomenon", "text": "把筷子斜插进水里，看起来像是折断了；水池看上去比实际浅。"},
+        {"type": "sim", "simId": "ch04_refraction_observation", "text": "让光斜射入水中，先猜光线会向哪边偏，再看光路。"},
+        {"type": "card", "text": "光从一种介质斜射入另一种介质时，传播方向会改变，这叫光的折射。垂直射入时方向不变。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "光从空气斜射入水中，传播方向会怎样？", "options": ["发生改变", "不变", "原路返回"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["光斜射入另一种介质，方向改变", "垂直入射时方向不变", "折射使水中物体看起来变浅", "折射中光路也是可逆的"]}
+      ]
+    },
+    {
+      "lessonId": "ch04-l5",
+      "screens": [
+        {"type": "phenomenon", "text": "雨后的天空会出现彩虹；电视屏幕上的各种颜色，又是怎么变出来的？"},
+        {"type": "sim", "simId": "ch04_dispersion", "text": "让白光穿过三棱镜，先猜会出现哪些颜色，再混合三种色光。"},
+        {"type": "card", "text": "白光可以分解成红、橙、黄、绿、蓝、靛、紫七色光。红、绿、蓝是色光三原色，混合可得到其他颜色。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "色光的三原色是哪三种？", "options": ["红、绿、蓝", "红、黄、蓝", "黄、绿、紫"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["白光由多种色光混合而成", "三棱镜能把白光分解成七色", "色光三原色是红、绿、蓝", "三原色光混合可得其他颜色"]}
+      ]
+    }
+  ]
+}
