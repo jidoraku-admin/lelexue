@@ -63,7 +63,11 @@ class _LearnCardsPageState extends State<LearnCardsPage> {
             ),
           ),
           for (final v in c.vocab)
-            VocabCardView(card: v, onPlayAudio: (_) => _speech.speak(v.en)),
+            VocabCardView(
+              card: v,
+              onPlayAudio: (_) => _speech.speak(v.en),
+              onPlaySlow: (_) => _speech.speakSlow(v.en),
+            ),
           const SizedBox(height: 12),
           Text('句型讲解', style: h),
           for (final s in c.sentences) SentenceCardView(card: s),
