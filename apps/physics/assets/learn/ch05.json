@@ -1,0 +1,57 @@
+{
+  "source": "人教版八年级上册第5章「透镜及其应用」（课本内容提要自写，不含课本原文；依据 docs/data/physics-g8a-ch02-06-knowledge-check.md；0003/0012）",
+  "authored_by": "ai",
+  "chapter": 5,
+  "lessons": [
+    {
+      "lessonId": "ch05-l1",
+      "screens": [
+        {"type": "phenomenon", "text": "放大镜能把字放大，近视眼镜却让人脸看起来变小。它们有什么不一样？"},
+        {"type": "sim", "simId": "ch05_lens_concept", "text": "让平行光穿过不同的透镜，先猜光线会聚还是发散，再看光路。"},
+        {"type": "card", "text": "凸透镜对光有会聚作用，中间厚、边缘薄；凹透镜对光有发散作用，中间薄、边缘厚。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "对光线有会聚作用的是哪种透镜？", "options": ["凸透镜", "凹透镜", "平面镜"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["凸透镜对光线有会聚作用", "凹透镜对光线有发散作用", "凸透镜中间厚、边缘薄", "凹透镜中间薄、边缘厚"]}
+      ]
+    },
+    {
+      "lessonId": "ch05-l2",
+      "screens": [
+        {"type": "phenomenon", "text": "照相机、投影仪、放大镜都用到凸透镜，可它们得到的像不一样：有的缩小，有的放大。"},
+        {"type": "sim", "simId": "ch05_lens_image_observation", "text": "把物体放在透镜前不同的位置，先猜像是大是小，再看光屏上的像。"},
+        {"type": "card", "text": "照相机成倒立、缩小的实像；投影仪成倒立、放大的实像；放大镜成正立、放大的虚像。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "放大镜成的是什么像？", "options": ["正立、放大的虚像", "倒立、缩小的实像", "倒立、放大的实像"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["照相机成倒立、缩小的实像", "投影仪成倒立、放大的实像", "放大镜成正立、放大的虚像", "它们都用到凸透镜"]}
+      ]
+    },
+    {
+      "lessonId": "ch05-l3",
+      "screens": [
+        {"type": "phenomenon", "text": "把蜡烛在凸透镜前慢慢向远处移，光屏上的像会越来越小；移到很近时，光屏上又接不到像了。"},
+        {"type": "sim", "simId": "ch05_lens_image_observation", "text": "前后移动蜡烛，先猜物距和像的大小有什么关系，再记录。"},
+        {"type": "card", "text": "物距越大，成的实像越小。物体在焦点以内，成正立、放大的虚像。成像情况与物距有关。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "物体离凸透镜越远，成的实像怎样变化？", "options": ["越来越小", "越来越大", "大小不变"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["成像性质由物距决定", "物距大于二倍焦距，成缩小实像", "物距在一倍与二倍焦距之间，成放大实像", "物距小于焦距，成放大虚像"]}
+      ]
+    },
+    {
+      "lessonId": "ch05-l4",
+      "screens": [
+        {"type": "phenomenon", "text": "很多同学看不清黑板，要戴眼镜。眼镜是怎样帮眼睛看清楚的？"},
+        {"type": "sim", "simId": "ch05_eye", "text": "调一调眼睛晶状体的厚薄，先猜像落在视网膜前还是后，再换眼镜试试。"},
+        {"type": "card", "text": "眼睛相当于照相机。近视眼成像在视网膜前，用凹透镜矫正；远视眼成像在视网膜后，用凸透镜矫正。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "近视眼应该配戴哪种透镜？", "options": ["凹透镜", "凸透镜", "平面镜"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["眼睛的晶状体相当于凸透镜", "近视眼像成在视网膜前", "近视眼用凹透镜矫正", "远视眼用凸透镜矫正"]}
+      ]
+    },
+    {
+      "lessonId": "ch05-l5",
+      "screens": [
+        {"type": "phenomenon", "text": "把两个凸透镜组合起来，就能看清远处的景物，这就是望远镜的做法。"},
+        {"type": "sim", "simId": "ch05_telescope_workshop", "text": "换不同焦距的两个凸透镜，先猜哪组看得更清楚，再试一试。"},
+        {"type": "card", "text": "望远镜用两组凸透镜：物镜成缩小的像，目镜把这个像再放大。按需求选择合适的透镜组合。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "望远镜的目镜起什么作用？", "options": ["把物镜成的像再放大", "把物体缩小", "把光线分开"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["望远镜由物镜和目镜组成", "物镜先成一个像", "目镜把这个像再放大", "按需求选择透镜组合"]}
+      ]
+    }
+  ]
+}
