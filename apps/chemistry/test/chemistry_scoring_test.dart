@@ -9,16 +9,22 @@ void main() {
   final user = UserId('u-test-1');
   final at = DateTime.utc(2026, 11, 22, 12);
 
-  ChemistryScoring newScoring() => ChemistryScoring(userId: user, reviewInterval: _interval);
+  ChemistryScoring newScoring() =>
+      ChemistryScoring(userId: user, reviewInterval: _interval);
 
-  bool answer(ChemistryScoring s, bool correct, {int level = 1, bool newContext = false, DateTime? when}) =>
-      s.recordAnswer(
-        knowledgePointId: _kp,
-        level: level,
-        correct: correct,
-        answeredAt: when ?? at,
-        newContext: newContext,
-      );
+  bool answer(
+    ChemistryScoring s,
+    bool correct, {
+    int level = 1,
+    bool newContext = false,
+    DateTime? when,
+  }) => s.recordAnswer(
+    knowledgePointId: _kp,
+    level: level,
+    correct: correct,
+    answeredAt: when ?? at,
+    newContext: newContext,
+  );
 
   /// 把 2★ 推到 [at]，用于后续 3★ 测试。
   ChemistryScoring reachTwoStar() {
@@ -89,7 +95,12 @@ void main() {
   test('非法知识点 id 被拒绝', () {
     final s = newScoring();
     expect(
-      () => s.recordAnswer(knowledgePointId: 'english.g3.v1.u01.k001', level: 1, correct: true, answeredAt: at),
+      () => s.recordAnswer(
+        knowledgePointId: 'english.g3.v1.u01.k001',
+        level: 1,
+        correct: true,
+        answeredAt: at,
+      ),
       throwsArgumentError,
     );
   });
@@ -101,7 +112,10 @@ void main() {
 
   test('3★ 作答必须是新语境，否则拒绝', () {
     final s = reachTwoStar();
-    expect(() => answer(s, true, level: 3, newContext: false), throwsArgumentError);
+    expect(
+      () => answer(s, true, level: 3, newContext: false),
+      throwsArgumentError,
+    );
   });
 
   test('3★ 只有新语境正确率达标，没有间隔复习通过时不掌握', () {
@@ -116,17 +130,29 @@ void main() {
     final s = reachTwoStar();
     // 过早答对：不计
     expect(
-      s.recordReview(knowledgePointId: _kp, correct: true, answeredAt: at.add(const Duration(hours: 1))),
+      s.recordReview(
+        knowledgePointId: _kp,
+        correct: true,
+        answeredAt: at.add(const Duration(hours: 1)),
+      ),
       isFalse,
     );
     // 满间隔后答错：不计
     expect(
-      s.recordReview(knowledgePointId: _kp, correct: false, answeredAt: at.add(_interval)),
+      s.recordReview(
+        knowledgePointId: _kp,
+        correct: false,
+        answeredAt: at.add(_interval),
+      ),
       isFalse,
     );
     // 满间隔后答对：通过一次
     expect(
-      s.recordReview(knowledgePointId: _kp, correct: true, answeredAt: at.add(_interval)),
+      s.recordReview(
+        knowledgePointId: _kp,
+        correct: true,
+        answeredAt: at.add(_interval),
+      ),
       isFalse, // 新语境题还没达标，只是复习通过
     );
     for (var i = 0; i < 5; i++) {
@@ -138,10 +164,20 @@ void main() {
 
   test('3★ 两个条件同时满足时，无论先后，在第二个条件满足时产生草稿', () {
     final s = reachTwoStar();
-    s.recordReview(knowledgePointId: _kp, correct: true, answeredAt: at.add(_interval));
+    s.recordReview(
+      knowledgePointId: _kp,
+      correct: true,
+      answeredAt: at.add(_interval),
+    );
     late bool reached;
     for (var i = 0; i < 5; i++) {
-      reached = answer(s, true, level: 3, newContext: true, when: at.add(_interval));
+      reached = answer(
+        s,
+        true,
+        level: 3,
+        newContext: true,
+        when: at.add(_interval),
+      );
     }
     expect(reached, isTrue);
     expect(s.drainPendingMastery().single.level, 3);
@@ -150,7 +186,11 @@ void main() {
   test('2★ 未达到时，间隔复习不计', () {
     final s = newScoring();
     expect(
-      s.recordReview(knowledgePointId: _kp, correct: true, answeredAt: at.add(_interval)),
+      s.recordReview(
+        knowledgePointId: _kp,
+        correct: true,
+        answeredAt: at.add(_interval),
+      ),
       isFalse,
     );
   });
@@ -158,16 +198,31 @@ void main() {
   test('reviewInterval 为空时 3★ 不启用', () {
     final s = ChemistryScoring(userId: user);
     for (var i = 0; i < 5; i++) {
-      s.recordAnswer(knowledgePointId: _kp, level: 2, correct: true, answeredAt: at);
+      s.recordAnswer(
+        knowledgePointId: _kp,
+        level: 2,
+        correct: true,
+        answeredAt: at,
+      );
     }
     s.drainPendingMastery();
     expect(
-      s.recordReview(knowledgePointId: _kp, correct: true, answeredAt: at.add(_interval)),
+      s.recordReview(
+        knowledgePointId: _kp,
+        correct: true,
+        answeredAt: at.add(_interval),
+      ),
       isFalse,
     );
     for (var i = 0; i < 5; i++) {
       expect(
-        s.recordAnswer(knowledgePointId: _kp, level: 3, correct: true, answeredAt: at, newContext: true),
+        s.recordAnswer(
+          knowledgePointId: _kp,
+          level: 3,
+          correct: true,
+          answeredAt: at,
+          newContext: true,
+        ),
         isFalse,
       );
     }

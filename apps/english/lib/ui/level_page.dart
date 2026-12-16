@@ -16,6 +16,7 @@ import '../domain/unit.dart';
 import '../domain/grammar_note.dart';
 import '../domain/knowledge_points.dart';
 import '../domain/learn_content.dart';
+import '../domain/learned_summary.dart';
 import '../domain/immediate_feedback.dart';
 import 'error_explanation_card.dart';
 import '../data/speech_player.dart';
@@ -34,6 +35,8 @@ class LevelPage extends StatefulWidget {
     this.characters = const [],
     this.knowledgePoints = const [],
     this.unitAssetPath,
+    this.onBackToLearn,
+    this.onGoLearn,
   });
 
   final Level level;
@@ -48,6 +51,12 @@ class LevelPage extends StatefulWidget {
 
   /// 单元题库路径。给出时，过关结算页提供「题型加练」入口（WBS 25.3）。
   final String? unitAssetPath;
+
+  /// 答错讲解卡「回到学习」：按本关阶段跳回学习关对应屏；不给则不显示按钮。
+  final void Function(Stage stage)? onBackToLearn;
+
+  /// 练习页顶部「先去学」入口（设计 §3）：不给则不显示。
+  final VoidCallback? onGoLearn;
 
   @override
   State<LevelPage> createState() => _LevelPageState();
@@ -245,7 +254,17 @@ class _LevelPageState extends State<LevelPage> {
         if (didPop) return;
       },
       child: Scaffold(
-        appBar: AppBar(title: Text(level.title)),
+        appBar: AppBar(
+          title: Text(level.title),
+          actions: [
+            if (widget.onGoLearn != null && !run.finished)
+              TextButton(
+                key: const ValueKey<String>('go-learn'),
+                onPressed: widget.onGoLearn,
+                child: const Text('先去学'),
+              ),
+          ],
+        ),
         body: run.finished ? _result(context) : _question(context),
       ),
     );
@@ -456,7 +475,13 @@ class _LevelPageState extends State<LevelPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (ee != null) ErrorExplanationCard(explanation: ee),
+        if (ee != null)
+          ErrorExplanationCard(
+            explanation: ee,
+            onBackToLearn: widget.onBackToLearn == null
+                ? null
+                : () => widget.onBackToLearn!(widget.level.stage),
+          ),
         for (final n in notes)
           Card(
             key: ValueKey('grammar-note-${n.id}'),
@@ -491,6 +516,7 @@ class _LevelPageState extends State<LevelPage> {
     final theme = Theme.of(context);
     final passed = run.passed;
     final isBoss = widget.level.isBoss;
+    final learned = learnedPointNames(run.firstAnswers, widget.knowledgePoints);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -519,6 +545,14 @@ class _LevelPageState extends State<LevelPage> {
             if (_combo.showKnowledgeUsed) ...[
               const SizedBox(height: 8),
               const Text('你用上了新的知识', key: ValueKey('knowledge-used')),
+            ],
+            if (learned.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                '本次学会了：${learned.join('、')}',
+                key: const ValueKey('learned-summary'),
+                textAlign: TextAlign.center,
+              ),
             ],
             if (passed && isBoss) ...[
               const SizedBox(height: 12),

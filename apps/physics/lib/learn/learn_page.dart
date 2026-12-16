@@ -1,7 +1,10 @@
 // 学习关播放（PH-IN-15）：一屏一件事，可暂停重看；小检查答错只重放对应屏，不出失败画面。
 import 'package:material_ui/material_ui.dart';
 
+import '../ch01_observation.dart';
+import '../ch01_observation_page.dart';
 import 'learn_data.dart';
+import 'learn_sim.dart';
 
 class LearnLessonPage extends StatefulWidget {
   const LearnLessonPage({
@@ -10,6 +13,7 @@ class LearnLessonPage extends StatefulWidget {
     required this.lesson,
     this.initialScreen = 0,
     this.onLearned,
+    this.simBuilder,
   });
 
   final String title;
@@ -20,6 +24,9 @@ class LearnLessonPage extends StatefulWidget {
 
   /// 看到「本节要点」时回调一次（学完，开放练习，收入知识卡册）。
   final VoidCallback? onLearned;
+
+  /// 按 simId 给出只读模拟页（观测页前移为学习屏；不判星、不产生掌握事件）。
+  final Widget Function(String simId)? simBuilder;
 
   @override
   State<LearnLessonPage> createState() => _LearnLessonPageState();
@@ -174,9 +181,57 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
             Text(s.text, style: big),
           ],
         );
-      case LearnScreenType.phenomenon:
       case LearnScreenType.sim:
+        final id = s.simId;
+        final b = widget.simBuilder;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(s.text, style: big),
+            if (id == 'ch01_observation') ...[
+              const SizedBox(height: 12),
+              const _Ch01SimEmbed(),
+            ] else if (id != null && b != null) ...[
+              const SizedBox(height: 16),
+              FilledButton(
+                key: const Key('learn-open-sim'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => b(id)),
+                ),
+                child: const Text('动手试一试'),
+              ),
+            ] else if (id != null) ...[
+              const SizedBox(height: 12),
+              LearnSimView(key: ValueKey('sim-$_i'), simId: id),
+            ],
+          ],
+        );
+      case LearnScreenType.phenomenon:
         return Text(s.text, style: big);
     }
+  }
+}
+
+/// 学习屏内嵌的第一章只读模拟（读取失败时只显示文字，不拦学习）。
+class _Ch01SimEmbed extends StatelessWidget {
+  const _Ch01SimEmbed();
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<List<ObservationScenario>>(
+      future: DefaultAssetBundle.of(context)
+          .loadString('assets/data/ch01_observation.json')
+          .then(parseObservationScenarios),
+      builder: (context, snap) {
+        if (snap.hasData && snap.data!.isNotEmpty) {
+          return Ch01ObservationPage(
+            key: const Key('learn-sim-ch01'),
+            scenario: snap.data!.first,
+            embedded: true,
+          );
+        }
+        return const SizedBox.shrink();
+      },
+    );
   }
 }

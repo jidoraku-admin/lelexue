@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../learn/learn_data.dart';
 import '../../learn/learn_progress.dart';
+import '../u1_safety/heat_tube_animation.dart';
+import '../u1_safety/u1_safety_page.dart';
 import '../unit_animation/unit_animation.dart';
 
 const List<UnitAnimationSpec> _specs = [
@@ -118,12 +120,28 @@ class _LearnPageState extends State<LearnPage> {
           height: 320,
           child: UnitAnimation(key: ValueKey('anim-$_index'), spec: spec),
         ),
-      if (s.type != LearnScreenType.keypoints && s.type != LearnScreenType.check)
+      if (s.type == LearnScreenType.labdemo && s.labId == 'u1_safety')
+        SizedBox(
+          height: 320,
+          child: HeatTubeAnimation(key: ValueKey('lab-$_index')),
+        ),
+      if (s.type != LearnScreenType.keypoints &&
+          s.type != LearnScreenType.check)
         Text(
           s.text,
           key: const Key('learn-text'),
           style: const TextStyle(fontSize: 20),
         ),
+      if (s.type == LearnScreenType.labdemo && s.labId == 'u1_safety') ...[
+        const SizedBox(height: 12),
+        OutlinedButton(
+          key: const Key('learn-open-labdemo'),
+          onPressed: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute<void>(builder: (_) => const U1SafetyPage())),
+          child: const Text('打开可操作演示'),
+        ),
+      ],
       if (s.type == LearnScreenType.check) ..._check(s.check!),
       if (s.type == LearnScreenType.keypoints) ...[
         const Text(
@@ -195,7 +213,8 @@ class _LearnPageState extends State<LearnPage> {
   Widget _nav() {
     final last = _index == _screens.length - 1;
     final needAnswer =
-        _screen.type == LearnScreenType.check && _picked != _screen.check!.answer;
+        _screen.type == LearnScreenType.check &&
+        _picked != _screen.check!.answer;
     return Row(
       children: [
         if (_index > 0)
@@ -237,7 +256,10 @@ class KnowledgeAlbumPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final got = [for (final l in lessons) if (progress.isLearned(l.shortId)) l];
+    final got = [
+      for (final l in lessons)
+        if (progress.isLearned(l.shortId)) l,
+    ];
     return Scaffold(
       appBar: AppBar(title: const Text('知识卡册')),
       body: ListView(

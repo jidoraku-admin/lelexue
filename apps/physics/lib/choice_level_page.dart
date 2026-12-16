@@ -1,5 +1,7 @@
 // 数据驱动的选择题关卡页面：题目、文案与反馈都来自关卡数据文件（决定 0024）。
 // 玩法与原第二章概念关一致：每题只能作答一次，答错给出追问，最后显示答对数。
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'data/choice_level.dart';
@@ -15,7 +17,13 @@ class ChoiceLevelPage extends StatefulWidget {
     this.story,
     this.onFinished,
     this.onGoLearn,
+    this.initialIndex = 0,
+    this.onProgress,
   });
+
+  /// 随时可停不丢进度：从第几题继续（已越界则从头），每答完一题回调已答题数。
+  final int initialIndex;
+  final void Function(int answered)? onProgress;
 
   /// 回到本课学习（PH-IN-15）：参数为落点屏号；为空则不显示「先去学」入口。
   final void Function(int screen)? onGoLearn;
@@ -34,41 +42,77 @@ class ChoiceLevelPage extends StatefulWidget {
 
 class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
   final List<bool> _results = [];
-  int _index = 0;
+  // 先学后练（PH-IN-15）：有学习入口时，答错的题排到本组末尾再来一次，
+  // 答对自动进下一题，小结给连击与「本次学会了」。无学习入口时行为不变。
+  late final List<ChoiceQuestion> _queue = List.of(widget.level.questions);
+  final Set<ChoiceQuestion> _requeued = {};
+  Timer? _autoNext;
+  int _streak = 0;
+  int _bestStreak = 0;
+  late int _index = widget.initialIndex > 0 &&
+          widget.initialIndex < widget.level.questions.length
+      ? widget.initialIndex
+      : 0;
   int? _chosen;
   final LampController _lamp = LampController();
 
   @override
   void dispose() {
+    _autoNext?.cancel();
     _lamp.dispose();
     super.dispose();
   }
 
-  List<ChoiceQuestion> get _questions => widget.level.questions;
+  List<ChoiceQuestion> get _questions => _queue;
+  bool get _learnFirst => widget.onGoLearn != null;
   bool get _finished => _index >= _questions.length;
   bool get _answered => _chosen != null;
 
   void _choose(int i) {
     if (_answered) return;
+    final q = _questions[_index];
+    final ok = q.judge(i);
     setState(() {
       _chosen = i;
-      _results.add(_questions[_index].judge(i));
+      // 重做的题不重复计入首答结果。
+      if (!_requeued.contains(q) || !_isRetry) _results.add(ok);
+      if (ok) {
+        _streak++;
+        if (_streak > _bestStreak) _bestStreak = _streak;
+      } else {
+        _streak = 0;
+        if (_learnFirst && _requeued.add(q)) _queue.add(q);
+      }
     });
     // 灯灯联动：答对鼓励；答错先问再讲，不显示正确答案。
-    if (_questions[_index].judge(i)) {
+    if (ok) {
       _lamp.correct();
+      // 答对自动进下一题（A3）：留约 1 秒读反馈，不倒计时、不催。
+      if (_learnFirst) {
+        _autoNext = Timer(const Duration(milliseconds: 1200), () {
+          if (mounted && _answered) _next();
+        });
+      }
     } else {
       _lamp.wrong(null);
     }
   }
 
+  // 当前题是否为末尾重做（排在原题数之后）。
+  bool get _isRetry => _index >= widget.level.questions.length;
+
   void _next() {
+    _autoNext?.cancel();
     _lamp.userActed();
     setState(() {
       _index++;
       _chosen = null;
     });
-    if (_finished) widget.onFinished?.call();
+    if (_finished) {
+      widget.onFinished?.call();
+    } else if (_index < widget.level.questions.length) {
+      widget.onProgress?.call(_index);
+    }
   }
 
   // 弹层可选观看，跳过或播完都不影响进度（视觉健康 0043）。
@@ -195,7 +239,20 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
     final correct = _results.where((r) => r).length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [Text('本关结束：答对 $correct / ${_results.length}')],
+      children: [
+        Text('本关结束：答对 $correct / ${_results.length}'),
+        if (_learnFirst) ...[
+          const SizedBox(height: 8),
+          Text(
+            key: const Key('practice-learned'),
+            _requeued.isEmpty
+                ? '本次学会了：这一组的题都一次做对。'
+                : '本次学会了：${_requeued.length} 道题再做一次后掌握。',
+          ),
+          if (_bestStreak >= 3)
+            Text(key: const Key('practice-streak'), '最多连对 $_bestStreak 题，真棒！'),
+        ],
+      ],
     );
   }
 }

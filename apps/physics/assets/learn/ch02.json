@@ -1,0 +1,57 @@
+{
+  "source": "人教版八年级上册第2章「声现象」（课本内容提要自写，不含课本原文；依据 docs/data/physics-g8a-ch02-06-knowledge-check.md；0003/0012）",
+  "authored_by": "ai",
+  "chapter": 2,
+  "lessons": [
+    {
+      "lessonId": "ch02-l1",
+      "screens": [
+        {"type": "phenomenon", "text": "鼓面上撒一点米粒，敲鼓时米粒跳起来，一停手就不跳了。声音和什么有关？"},
+        {"type": "sim", "simId": "ch02_vibration", "text": "敲一敲音叉，再用手按住，先猜声音会怎样，再听一听、看一看。再想想：把闹钟放进抽气的罩子里会怎样？"},
+        {"type": "card", "text": "声音由物体振动产生，振动停止，发声也停止。声音要靠空气等介质传播，真空不能传声。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "月球表面没有空气，宇航员面对面为什么不能直接说话？", "options": ["真空不能传声", "月球太冷", "声音太小"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["声音由物体振动产生", "声音靠介质传播", "固体、液体、气体都能传声", "真空不能传声"]}
+      ]
+    },
+    {
+      "lessonId": "ch02-l2",
+      "screens": [
+        {"type": "phenomenon", "text": "同样是拨吉他弦，拨粗弦声音低沉，拨细弦声音尖细；用力拨，声音更大。"},
+        {"type": "sim", "simId": "ch02_pitch_observation", "text": "调一调弦的松紧和拨弦的力度，先猜音调和响度怎么变，再听一听。"},
+        {"type": "card", "text": "频率决定音调：振动越快，音调越高。振幅影响响度：振幅越大，响度越大。音色由发声体的材料和结构决定。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "用力敲鼓，鼓面振幅变大，变大的是声音的哪个特性？", "options": ["响度", "音调", "音色"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["频率决定音调，频率越高音调越高", "振幅影响响度", "音色由发声体的材料和结构决定", "能分辨不同乐器，靠的是音色"]}
+      ]
+    },
+    {
+      "lessonId": "ch02-l3",
+      "screens": [
+        {"type": "phenomenon", "text": "蝙蝠在黑夜里飞行，不会撞到墙；医生用 B 超能看见身体里面的情况。它们靠的是什么？"},
+        {"type": "sim", "simId": "ch02_echo", "text": "点一下发声，听回声多久回来，先猜远处和近处的回声谁来得更晚。"},
+        {"type": "card", "formula": "s = v t / 2", "text": "蝙蝠和声呐靠回声的方位和时间确定目标位置。超声、次声都是人耳听不到的声音，各有用处。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "声呐发出超声，4 秒后收到回波，海水中声速约 1500 米每秒，水深约多少？", "options": ["3000 米", "6000 米", "1500 米"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["超声和次声人耳听不到", "蝙蝠、声呐靠回声定位", "回声往返，单程距离是路程的一半", "超声可用于检查、清洗和测深"]}
+      ]
+    },
+    {
+      "lessonId": "ch02-l4",
+      "screens": [
+        {"type": "phenomenon", "text": "马路边的施工声让人难以入睡，戴上耳塞或关紧窗户就好多了。"},
+        {"type": "sim", "simId": "ch02_noise", "text": "给声音加上不同的隔挡，先猜哪种办法最管用，再看分贝数怎么变。"},
+        {"type": "card", "text": "噪声用分贝（dB）衡量声音的强弱。控制噪声可以从三处入手：声源处、传播途径中、接收处。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "在马路边装隔音板，是在哪个环节控制噪声？", "options": ["传播途径中", "声源处", "接收处"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["噪声的强弱用分贝（dB）衡量", "控制噪声有三条途径", "声源处：不让它发出声音", "传播途径中：把声音挡住或吸收", "接收处：自己戴上耳塞"]}
+      ]
+    },
+    {
+      "lessonId": "ch02-l5",
+      "screens": [
+        {"type": "phenomenon", "text": "想给一个小盒子做一间“隔音房”，让里面的闹钟声传不出来。该用什么材料？"},
+        {"type": "sim", "simId": "ch02_soundproof_workshop", "text": "换几种隔音材料，先猜哪种最好，再比较前后的分贝数。"},
+        {"type": "card", "text": "设计隔音方案时，对照噪声控制的三个途径，选材料、做模型，再用前后对比来检验效果。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "检验隔音方案好不好，最直接的办法是什么？", "options": ["比较隔音前后的声音强弱", "看材料好不好看", "听别人怎么说"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["先明确要控制的声音和目标", "对照三条途径选材料和结构", "用前后对比检验效果", "发现不足就改进方案"]}
+      ]
+    }
+  ]
+}

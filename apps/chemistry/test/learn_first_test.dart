@@ -9,6 +9,7 @@ import 'package:lelexue_chemistry/slices/quiz_page.dart';
 import 'package:lelexue_chemistry/learn/learn_data.dart';
 import 'package:lelexue_chemistry/learn/learn_progress.dart';
 import 'package:lelexue_chemistry/slices/learn/learn_page.dart';
+import 'package:lelexue_chemistry/slices/u1_safety/heat_tube_animation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -153,6 +154,43 @@ void main() {
     );
   });
 
+  testWidgets('labdemo 屏（u1_safety）播放加热试管演示并显示安全提示', (tester) async {
+    final lesson = parseLearnUnit(
+      jsonEncode({
+        'source': '测试数据',
+        'authored_by': 'human',
+        'lessons': [
+          {
+            'lessonId': 'chemistry.g9.v1.u01.l2',
+            'screens': [
+              {
+                'type': 'labdemo',
+                'labId': 'u1_safety',
+                'safety': '试管口不对人',
+                'text': '加热演示',
+              },
+            ],
+          },
+        ],
+      }),
+    )['u01.l2']!;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LearnPage(
+          lesson: lesson,
+          title: 't',
+          progress: LearnProgress(
+            storage: InMemoryProgressStorage(),
+            userId: UserId('u-learn-lab'),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.byType(HeatTubeAnimation), findsOneWidget);
+    expect(find.byKey(const Key('learn-safety')), findsOneWidget);
+  });
+
   testWidgets('知识卡册只显示学完的课', (tester) async {
     final p = LearnProgress(
       storage: InMemoryProgressStorage(),
@@ -213,5 +251,74 @@ void main() {
     await tester.tap(find.text('甲'));
     await tester.pump();
     expect(find.byKey(const Key('quiz-learned-summary')), findsOneWidget);
+  });
+
+  testWidgets('连续答错 2 题给回到学习的降档提示', (tester) async {
+    Question q(String id) => Question(
+      id: id,
+      knowledgePointId: 'chemistry.g9.v1.u01.k001',
+      level: 1,
+      prompt: '题$id',
+      options: const ['甲', '乙'],
+      answerIndex: 0,
+      explanation: '解释$id',
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizPage(
+          title: 't',
+          questions: [q('a'), q('b'), q('c')],
+          scoring: ChemistryScoring(userId: UserId('u-learn-5')),
+          onBackToLearn: (_) async {},
+        ),
+      ),
+    );
+    await tester.tap(find.text('乙'));
+    await tester.pump();
+    expect(find.byKey(const Key('quiz-step-down-hint')), findsNothing);
+    await tester.tap(find.text('下一题'));
+    await tester.pump();
+    await tester.tap(find.text('乙'));
+    await tester.pump();
+    expect(find.byKey(const Key('quiz-step-down-hint')), findsOneWidget);
+  });
+
+  testWidgets('labdemo 屏（u1_safety）可打开可操作演示', (tester) async {
+    final lesson = parseLearnUnit(
+      jsonEncode({
+        'source': '测试数据',
+        'authored_by': 'human',
+        'lessons': [
+          {
+            'lessonId': 'chemistry.g9.v1.u01.l1',
+            'screens': [
+              {
+                'type': 'labdemo',
+                'labId': 'u1_safety',
+                'text': '看演示',
+                'safety': '注意安全',
+              },
+              {
+                'type': 'keypoints',
+                'keyPoints': ['要点一', '要点二', '要点三'],
+              },
+            ],
+          },
+        ],
+      }),
+    )['u01.l1']!;
+    final progress = LearnProgress(
+      storage: InMemoryProgressStorage(),
+      userId: UserId('u-learn-6'),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LearnPage(lesson: lesson, title: 't', progress: progress),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('learn-open-labdemo')));
+    await tester.pumpAndSettle();
+    expect(find.text('U1 实验安全讲解'), findsOneWidget);
   });
 }

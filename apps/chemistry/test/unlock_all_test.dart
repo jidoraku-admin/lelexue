@@ -28,36 +28,32 @@ void main() {
 
   // 只在 `flutter test --dart-define=LELEXUE_UNLOCK_ALL=true` 下运行：
   // 新学生（未达 1★）也能直接进入第一单元 2★ 下落选择应用关（S-45-z 部署实测漏网，12-15）。
-  testWidgets(
-    '全部解锁：新学生入口直接开放 2★ 下落选择',
-    (tester) async {
-      tester.view.physicalSize = const Size(800, 3000);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
-      await tester.pumpWidget(
-        MaterialApp(
-          home: buildSubjectEntry(
-            userId: UserId('new-student'),
-            storage: InMemoryProgressStorage(),
-            subject: SubjectCode.chemistry,
-            onExit: () {},
-          ),
+  testWidgets('全部解锁：新学生入口直接开放 2★ 下落选择', (tester) async {
+    tester.view.physicalSize = const Size(800, 3000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: buildSubjectEntry(
+          userId: UserId('new-student'),
+          storage: InMemoryProgressStorage(),
+          subject: SubjectCode.chemistry,
+          onExit: () {},
         ),
-      );
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 200)),
-      );
-      await tester.pumpAndSettle();
-      const label = '应用 2★ · 下落选择 物理变化与化学变化';
-      await findInEntry(tester, find.text(label));
-      final button = tester.widget<ElevatedButton>(
-        find.ancestor(
-          of: find.text(label),
-          matching: find.byType(ElevatedButton),
-        ),
-      );
-      expect(button.onPressed, isNotNull);
-    },
-    skip: !chemistryUnlockAll,
-  );
+      ),
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
+    await tester.pumpAndSettle();
+    const label = '应用 2★ · 下落选择 物理变化与化学变化';
+    await findInEntry(tester, find.text(label));
+    final button = tester.widget<ElevatedButton>(
+      find.ancestor(
+        of: find.text(label),
+        matching: find.byType(ElevatedButton),
+      ),
+    );
+    expect(button.onPressed, isNotNull);
+  }, skip: !chemistryUnlockAll);
 }

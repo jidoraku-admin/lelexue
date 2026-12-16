@@ -11,10 +11,13 @@ void main() {
 
   testWidgets('安全提示条常驻、可跳过与重看', (tester) async {
     var finished = false;
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-          body: BeakerFixAnimation(onFinished: () => finished = true)),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: BeakerFixAnimation(onFinished: () => finished = true),
+        ),
+      ),
+    );
     expect(find.byKey(const Key('beaker-fix-safety')), findsOneWidget);
     await tester.tap(find.byKey(const Key('beaker-fix-next')));
     await tester.pump();

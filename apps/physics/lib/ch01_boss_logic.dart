@@ -17,6 +17,16 @@ extension BossPointTitle on BossPoint {
       };
 }
 
+/// 每个知识点对应的一句「道理」，游戏结束时告诉学生刚才用到了什么（PH-IN-18）。
+extension BossPointPrinciple on BossPoint {
+  String get principle => switch (this) {
+        BossPoint.p1 => '读刻度尺要估读到分度值的下一位，并带上单位。',
+        BossPoint.p2 => '平均速度等于总路程除以总时间，不是速度的简单平均。',
+        BossPoint.p3 => '相等时间内通过的路程都相等，才是匀速直线运动。',
+        BossPoint.p4 => '运动与静止是相对的，取决于选哪个物体作参照物。',
+      };
+}
+
 /// Boss 生命值：每答对一题造成 1 点伤害。
 const int bossMaxHp = 8;
 
@@ -70,6 +80,15 @@ class BossAttempt {
     final correct = questions[answered].judge(chosenIndex);
     _results.add(correct);
     return correct;
+  }
+
+  /// 本次挑战中至少答对一题的知识点，按关卡顺序。
+  List<BossPoint> get usedPoints {
+    final used = <BossPoint>{};
+    for (var i = 0; i < _results.length; i++) {
+      if (_results[i]) used.add(questions[i].point);
+    }
+    return used.toList()..sort((a, b) => a.index.compareTo(b.index));
   }
 
   /// 本次挑战中出现错误的知识点，错题多的在前，次数相同按关卡顺序。

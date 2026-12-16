@@ -11,10 +11,13 @@ void main() {
 
   testWidgets('逐步播放、可燃性分镜带安全提示、可跳过与重看', (tester) async {
     var finished = false;
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-          body: PropertyAnimation(onFinished: () => finished = true)),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: PropertyAnimation(onFinished: () => finished = true),
+        ),
+      ),
+    );
     expect(find.byKey(const Key('property-safety')), findsNothing);
     for (var i = 0; i < 5; i++) {
       await tester.tap(find.byKey(const Key('property-next')));

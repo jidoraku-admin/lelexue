@@ -6,6 +6,7 @@ import 'package:shared/progress/persistent_progress_storage.dart'
     show ProgressStorageHolder;
 
 import 'ch01_boss_page.dart';
+import 'ch01_lab_puzzle.dart';
 import 'ch01_observation.dart';
 import 'ch01_observation_page.dart';
 import 'ch03_temperature_page.dart';
@@ -213,6 +214,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           slices: {...p.slices, ..._progress.slices},
           bosses: {...p.bosses, ..._progress.bosses},
           lessonSteps: {..._progress.lessonSteps, ...p.lessonSteps},
+          partial: {...p.partial, ..._progress.partial},
         ),
       );
       widget.progressSync?.sync(_progress.toJson());
@@ -290,6 +292,22 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               lesson != null && _learn.containsKey(lessonKey(chapter, lesson))
               ? (screen) => _openLearn(chapter, lesson, screen: screen)
               : null,
+          initialIndex: lesson == null
+              ? 0
+              : _progress.partial[lessonStepKey(chapter, lesson, level.id)] ??
+                    0,
+          onProgress: lesson == null
+              ? null
+              : (n) {
+                  if (mounted) {
+                    _update(
+                      _progress.withPartial(
+                        lessonStepKey(chapter, lesson, level.id),
+                        n,
+                      ),
+                    );
+                  }
+                },
           onFinished: lesson == null
               ? null
               : () {
@@ -365,6 +383,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           title: lessonTitle(ch, lesson),
           lesson: data,
           initialScreen: screen,
+          simBuilder: (id) => id == 'ch01_observation'
+              ? const _Ch01ObservationLoader()
+              : const SizedBox.shrink(),
           onLearned: () {
             if (mounted && !_learned(k)) {
               _update(_progress.withLessonStep(ch, lesson, 'learn'));
@@ -507,6 +528,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         steps = [
           for (final level in SliceLevel.values) _sliceItem(level),
           go(
+            3,
+            '闯：实验室解谜（斜面小车）',
+            const Ch01LabPuzzlePage(),
+            const Key('entry-ch01-lab-puzzle'),
+          ),
+          go(
             4,
             '第一章 观测：速度变化（先预测再对照）',
             const _Ch01ObservationLoader(),
@@ -606,6 +633,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           style: Theme.of(context).textTheme.titleSmall,
         ),
       ),
+      _lessonLights(ch, l),
       if (_learn.containsKey(lessonKey(ch, l))) _button(_learnItem(ch, l)),
       for (final i in items.where((i) => i.lesson == l))
         _button(
@@ -621,6 +649,43 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     ],
     for (final i in items.where((i) => i.lesson == 0)) _button(i),
   ];
+
+  // 课站点「学、练、闯」三盏灯（PH-IN-18）：学＝学习关已通过；
+  // 练＝已通过至少一个练习步骤；闯＝本章 Boss 已通过。不计时、不扣血、不排名。
+  Widget _lessonLights(int ch, int l) {
+    final k = lessonKey(ch, l);
+    final learned = _learned(k);
+    final practiced = _progress.lessonSteps
+        .where((s) => s.startsWith('$k:') && s != '$k:learn')
+        .isNotEmpty;
+    final dares = _progress.bosses.contains(ch);
+    Widget lamp(String id, String name, bool on) => Padding(
+      padding: const EdgeInsets.only(right: 16),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            on ? Icons.circle : Icons.circle_outlined,
+            key: Key('light-$id-$ch-$l-${on ? 'on' : 'off'}'),
+            size: 16,
+            color: on ? Colors.amber : Colors.grey,
+          ),
+          const SizedBox(width: 4),
+          Text(name),
+        ],
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Row(
+        children: [
+          lamp('learn', '学', learned),
+          lamp('practice', '练', practiced),
+          lamp('dare', '闯', dares),
+        ],
+      ),
+    );
+  }
 
   // 课标题；已记录通过步骤的课在标题后注明步数。
   String _lessonHeading(int ch, int l) {
