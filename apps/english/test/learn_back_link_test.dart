@@ -76,6 +76,38 @@ void main() {
     expect(got, Stage.word);
   });
 
+  testWidgets('练习页顶部「先去学」：给回调才显示，点击触发', (t) async {
+    SharedPreferences.setMockInitialValues({});
+    var n = 0;
+    Widget page({VoidCallback? go}) => MaterialApp(
+      home: LevelPage(
+        level: const Level(
+          id: 'l1',
+          stage: Stage.word,
+          title: '测试关',
+          passRate: 0.8,
+          questions: [
+            Question(
+              id: 'q1',
+              prompt: '题 1',
+              options: ['对', '错'],
+              answer: 0,
+              explanation: '第一项',
+            ),
+          ],
+        ),
+        progress: Progress(),
+        store: const ProgressStore(unitCode: 'Unit 1'),
+        onGoLearn: go,
+      ),
+    );
+    await t.pumpWidget(page());
+    expect(find.byKey(const ValueKey('go-learn')), findsNothing);
+    await t.pumpWidget(page(go: () => n++));
+    await t.tap(find.byKey(const ValueKey('go-learn')));
+    expect(n, 1);
+  });
+
   testWidgets('学习关可从指定屏开始', (t) async {
     const script = LessonScript(
       lessonId: 'u1-l1',
