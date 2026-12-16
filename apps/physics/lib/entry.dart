@@ -213,6 +213,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           slices: {...p.slices, ..._progress.slices},
           bosses: {...p.bosses, ..._progress.bosses},
           lessonSteps: {..._progress.lessonSteps, ...p.lessonSteps},
+          partial: {...p.partial, ..._progress.partial},
         ),
       );
       widget.progressSync?.sync(_progress.toJson());
@@ -290,6 +291,22 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               lesson != null && _learn.containsKey(lessonKey(chapter, lesson))
               ? (screen) => _openLearn(chapter, lesson, screen: screen)
               : null,
+          initialIndex: lesson == null
+              ? 0
+              : _progress.partial[lessonStepKey(chapter, lesson, level.id)] ??
+                    0,
+          onProgress: lesson == null
+              ? null
+              : (n) {
+                  if (mounted) {
+                    _update(
+                      _progress.withPartial(
+                        lessonStepKey(chapter, lesson, level.id),
+                        n,
+                      ),
+                    );
+                  }
+                },
           onFinished: lesson == null
               ? null
               : () {
