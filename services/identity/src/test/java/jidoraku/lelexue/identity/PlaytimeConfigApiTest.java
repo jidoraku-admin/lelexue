@@ -31,6 +31,17 @@ class PlaytimeConfigApiTest {
     @Autowired private Flyway flyway;
     @Autowired private IdentityService identity;
 
+    @Autowired
+    private SessionService sessions;
+
+    private RequestPostProcessor as(String userId, AccountKind kind) {
+        String token = sessions.issue(userId, kind).token();
+        return request -> {
+            request.addHeader(IdentityController.SESSION_HEADER, token);
+            return request;
+        };
+    }
+
     private static RequestPostProcessor svc() {
         return request -> {
             request.addHeader("X-Lelexue-Caller", "math");
@@ -71,18 +82,18 @@ class PlaytimeConfigApiTest {
 
     @Test
     void notConfiguredReturnsNotFound() throws Exception {
-        mvc.perform(get(CFG.formatted("pt-s1")).with(svc())).andExpect(status().isNotFound());
+        mvc.perform(get(CFG.formatted("pt-s1")).with(svc()).with(as("pt-s1", AccountKind.STUDENT))).andExpect(status().isNotFound());
     }
 
     @Test
     void operatorConfiguresAndMinorStudentReads() throws Exception {
         String op = login("ptoperator1", "operator-pass-1", null);
         configure(op, OK_JSON).andExpect(status().isOk());
-        mvc.perform(get(CFG.formatted("pt-s1")).with(svc())).andExpect(status().isOk())
+        mvc.perform(get(CFG.formatted("pt-s1")).with(svc()).with(as("pt-s1", AccountKind.STUDENT))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.dailyLimitMinutes").value(40))
                 .andExpect(jsonPath("$.reminderLeadMinutes").value(5));
         configure(op, "{\"dailyLimitMinutes\":30,\"reminderLeadMinutes\":3}").andExpect(status().isOk());
-        mvc.perform(get(CFG.formatted("pt-s1")).with(svc()))
+        mvc.perform(get(CFG.formatted("pt-s1")).with(svc()).with(as("pt-s1", AccountKind.STUDENT)))
                 .andExpect(jsonPath("$.dailyLimitMinutes").value(30));
     }
 
@@ -90,11 +101,11 @@ class PlaytimeConfigApiTest {
     void adultAndUnknownAccountsGetNotFound() throws Exception {
         String op = login("ptoperator1", "operator-pass-1", null);
         configure(op, OK_JSON).andExpect(status().isOk());
-        mvc.perform(get(CFG.formatted("pt-p1")).with(svc())).andExpect(status().isNotFound());
-        mvc.perform(get(CFG.formatted("nobody")).with(svc())).andExpect(status().isNotFound());
+        mvc.perform(get(CFG.formatted("pt-p1")).with(svc()).with(as("pt-p1", AccountKind.PARENT))).andExpect(status().isNotFound());
+        mvc.perform(get(CFG.formatted("nobody")).with(svc()).with(as("nobody", AccountKind.STUDENT))).andExpect(status().isNotFound());
         mvc.perform(put("/api/identity/parents/pt-p1/students/pt-s1/profile").with(svc())
                 .contentType(MediaType.APPLICATION_JSON).content("{\"birthYear\":1990}")).andExpect(status().isOk());
-        mvc.perform(get(CFG.formatted("pt-s1")).with(svc())).andExpect(status().isNotFound());
+        mvc.perform(get(CFG.formatted("pt-s1")).with(svc()).with(as("pt-s1", AccountKind.STUDENT))).andExpect(status().isNotFound());
     }
 
     @Test
@@ -103,7 +114,7 @@ class PlaytimeConfigApiTest {
         configure(parent, OK_JSON)
                 .andExpect(status().isForbidden()).andExpect(jsonPath("$.error").value("forbidden"));
         configure(null, OK_JSON).andExpect(status().isForbidden());
-        mvc.perform(get(CFG.formatted("pt-s1")).with(svc())).andExpect(status().isNotFound());
+        mvc.perform(get(CFG.formatted("pt-s1")).with(svc()).with(as("pt-s1", AccountKind.STUDENT))).andExpect(status().isNotFound());
     }
 
     @Test
@@ -113,6 +124,6 @@ class PlaytimeConfigApiTest {
         configure(op, "{\"dailyLimitMinutes\":10,\"reminderLeadMinutes\":10}").andExpect(status().isBadRequest());
         configure(op, "{\"dailyLimitMinutes\":10,\"reminderLeadMinutes\":-1}").andExpect(status().isBadRequest());
         configure(op, "{\"dailyLimitMinutes\":10}").andExpect(status().isBadRequest());
-        mvc.perform(get(CFG.formatted("pt-s1")).with(svc())).andExpect(status().isNotFound());
+        mvc.perform(get(CFG.formatted("pt-s1")).with(svc()).with(as("pt-s1", AccountKind.STUDENT))).andExpect(status().isNotFound());
     }
 }

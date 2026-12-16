@@ -29,6 +29,17 @@ class IdentityApiTest {
     @Autowired
     private Flyway flyway;
 
+    @Autowired
+    private SessionService sessions;
+
+    private RequestPostProcessor as(String userId, AccountKind kind) {
+        String token = sessions.issue(userId, kind).token();
+        return request -> {
+            request.addHeader(IdentityController.SESSION_HEADER, token);
+            return request;
+        };
+    }
+
     private static RequestPostProcessor svc() {
         return headers(VALID_CALLER, TEST_KEY);
     }
@@ -103,7 +114,7 @@ class IdentityApiTest {
                 .content("{\"paid\":true,\"trialActive\":false}")).andExpect(status().isOk());
         mvc.perform(post("/api/identity/parents/api-p3/students").with(svc()).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"studentId\":\"api-p3-s1\",\"loginName\":\"apip3s1\"}"));
-        mvc.perform(get("/api/identity/accounts/api-p3-s1/entitlement").with(svc()))
+        mvc.perform(get("/api/identity/accounts/api-p3-s1/entitlement").with(svc()).with(as("api-p3-s1", AccountKind.STUDENT)))
                 .andExpect(jsonPath("$.active").value(true));
     }
 
