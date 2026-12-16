@@ -14,9 +14,13 @@ import 'content/display_name.dart';
 import 'content/experiment_models.dart';
 import 'content/lesson_question_loader.dart';
 import 'content/lessons.dart';
+import 'content/recipe_data.dart';
+import 'learn/challenge_progress.dart';
 import 'learn/learn_data.dart';
 import 'learn/learn_progress.dart';
 import 'slices/learn/learn_page.dart';
+import 'slices/lesson_lights.dart';
+import 'slices/recipe/recipe_page.dart';
 import 'content/sort_loader.dart';
 import 'content/unit2_experiment_loader.dart';
 import 'content/unit3_experiment_loader.dart';
@@ -165,9 +169,17 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     userId: widget.userId,
   );
   LearnLibrary _learnLib = const {};
-  late final Future<bool> _progressLoaded = _repo.load(_scoring).then((r) async {
+  // 「闯」进度（C-IN-15）：实验配方通关与待回收错步。
+  late final ChallengeProgress _challenge = ChallengeProgress(
+    storage: widget.storage ?? ProgressStorageHolder.current,
+    userId: widget.userId,
+  );
+  late final Future<bool> _progressLoaded = _repo.load(_scoring).then((
+    r,
+  ) async {
     _sync?.enqueueFullProgress(_scoring);
     await _learn.load();
+    await _challenge.load();
     // 学习数据后台加载，到位后刷新；不挡住练习入口。
     loadLearnLibrary(widget.learnBundle ?? chemistryBundle).then((lib) {
       _learnLib = lib;
@@ -560,10 +572,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     // 先学后练：课页第一项是「学」；首次学完才开放练习，UNLOCK_ALL 不拦并保留「先去学」。
     final learnLesson = isStray ? null : _learnLib[lesson.id];
     final learned = learnLesson != null && _learn.isLearned(lesson.id);
-    final practiceGated =
-        learnLesson != null && !learned && !gate.unlockAll;
+    final practiceGated = learnLesson != null && !learned && !gate.unlockAll;
     final learnTitle = lesson.title;
     final buttons = <Widget>[];
+    final challengeButtons = <Widget>[];
 
     List<Question> mine(List<Question> qs) =>
         qs.where((q) => lesson.ownsPoint(q.knowledgePointId)).toList();
@@ -791,6 +803,46 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       ),
     );
 
+    // 闯（C-IN-15）：实验配方；集齐本单元知识卡才开放单元挑战，UNLOCK_ALL 不拦。
+    final recipe = isStray ? null : recipeOfLesson(lesson.id);
+    if (recipe != null) {
+      final cardsDone = lessonsOfUnit(n)
+          .every((l) => _learnLib[l.id] == null || _learn.isLearned(l.id));
+      final wrong = _challenge.wrongSteps(lesson.id);
+      if (cardsDone || gate.unlockAll) {
+        challengeButtons.add(
+          _button(
+            '闯 · ${recipe.title}',
+            () => RecipePage(recipe: recipe, progress: _challenge),
+            key: Key('chem-lesson-${lesson.id}-challenge'),
+          ),
+        );
+        if (wrong.isNotEmpty) {
+          challengeButtons.add(
+            _button(
+              '错题回收小关（${wrong.length} 步）',
+              () => RecipePage(
+                recipe: recipe,
+                progress: _challenge,
+                onlySteps: wrong,
+              ),
+              key: Key('chem-lesson-${lesson.id}-recycle'),
+            ),
+          );
+        }
+      } else {
+        challengeButtons.add(
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(
+              '集齐本单元知识卡后开放单元挑战',
+              key: Key('chem-lesson-${lesson.id}-challenge-locked'),
+            ),
+          ),
+        );
+      }
+    }
+
     final suffix = switch (lesson.kind) {
       LessonKind.lesson => '',
       LessonKind.activity => '（实验活动）',
@@ -817,6 +869,14 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           ],
         ),
       ),
+      if (!isStray)
+        LessonLights(
+          lessonId: lesson.id,
+          learned: learned,
+          practiced: stars >= 1,
+          challenged: _challenge.isCleared(lesson.id),
+          challengeOpen: recipeOfLesson(lesson.id) != null,
+        ),
       if (learnLesson != null)
         learnButton(learned ? '学 · 重看本课（已学完）' : '学 · 先看本课'),
       if (practiceGated)
@@ -843,6 +903,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           ),
         ...buttons,
       ],
+      ...challengeButtons,
     ];
   }
 }

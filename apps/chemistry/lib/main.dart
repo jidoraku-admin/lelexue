@@ -14,7 +14,10 @@ class ChemistryApp extends StatefulWidget {
   ChemistryApp({super.key});
 
   // 演示用：本地用户与计分。持久化与发布由后续 PR 接入（发件箱 #92）。
-  final ChemistryScoring _scoring = ChemistryScoring(userId: UserId('local-dev'), reviewInterval: const Duration(hours: 24));
+  final ChemistryScoring _scoring = ChemistryScoring(
+    userId: UserId('local-dev'),
+    reviewInterval: const Duration(hours: 24),
+  );
 
   @override
   State<ChemistryApp> createState() => _ChemistryAppState();
@@ -33,14 +36,18 @@ class _ChemistryAppState extends State<ChemistryApp> {
           children: [
             ElevatedButton(
               onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => E1Page(scoring: widget._scoring)),
+                MaterialPageRoute(
+                  builder: (_) => E1Page(scoring: widget._scoring),
+                ),
               ),
               child: const Text('E1 氧气的收集'),
             ),
             const SizedBox(height: 12),
             ElevatedButton(
               onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => E3Page(scoring: widget._scoring)),
+                MaterialPageRoute(
+                  builder: (_) => E3Page(scoring: widget._scoring),
+                ),
               ),
               child: const Text('E3 氧气的检验'),
             ),
