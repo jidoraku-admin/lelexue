@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../unlock/island_unlock.dart' show mathUnlockAll;
 import '../layout/math_layout.dart';
+import '../learn/learn_data.dart';
+import '../learn/learn_page.dart';
 import 'lesson_manifest.dart';
 import 'lesson_progress.dart';
 
@@ -97,10 +99,20 @@ class LessonListPage extends StatefulWidget {
     required this.awardedKeys,
     required this.openStep,
     this.unlockAll = mathUnlockAll,
+    this.readLearn,
+    this.learned,
+    this.onLearned,
   });
 
   final int unitNo;
   final LessonSourceReader read;
+
+  /// 读取本单元学习数据全文（MA-46-b）；为空或读取失败时课页不显示「学」。
+  final Future<String?> Function(int unitNo)? readLearn;
+
+  /// 已学完的 lessonId（每次重绘重新读取）与学完回调。
+  final Set<String> Function()? learned;
+  final void Function(String lessonId)? onLearned;
 
   /// 经验账本已发放的「知识点|级别」键；每次重绘时重新读取，做完一课回来星级即刷新。
   final Set<String> Function() awardedKeys;
@@ -117,6 +129,39 @@ class _LessonListPageState extends State<LessonListPage> {
     widget.read,
   );
 
+  Map<String, LearnLesson> _learn = const {};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLearn();
+  }
+
+  Future<void> _loadLearn() async {
+    try {
+      final raw = await widget.readLearn?.call(widget.unitNo);
+      if (raw == null || !mounted) return;
+      setState(() => _learn = parseLearnUnit(raw));
+    } catch (_) {
+      // 学习数据读不到只隐藏「学」，练习不受影响。
+    }
+  }
+
+  void _openAlbum() {
+    final done = widget.learned?.call() ?? const <String>{};
+    final cards = [
+      for (final l in lessonsOfUnit(widget.unitNo))
+        if (done.contains(learnLessonId(l)) && _learn[learnLessonId(l)] != null)
+          (
+            title: '第 ${l.lessonNo} 课 ${l.name}',
+            points: _learn[learnLessonId(l)]!.keyPoints,
+          ),
+    ];
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => KnowledgeAlbumPage(cards: cards)));
+  }
+
   void _openLesson(LessonCatalog catalog, LessonSpec lesson) {
     Navigator.of(context)
         .push(
@@ -125,6 +170,10 @@ class _LessonListPageState extends State<LessonListPage> {
               lesson: lesson,
               catalog: catalog,
               openStep: widget.openStep,
+              learn: _learn[learnLessonId(lesson)],
+              learned: widget.learned,
+              onLearned: widget.onLearned,
+              unlockAll: widget.unlockAll,
             ),
           ),
         )
@@ -153,6 +202,14 @@ class _LessonListPageState extends State<LessonListPage> {
             key: Key('lesson-list-${widget.unitNo}'),
             padding: const EdgeInsets.all(16),
             children: [
+              if (_learn.isNotEmpty)
+                MathEntryCard(
+                  key: const Key('knowledge-album'),
+                  leading: Icons.collections_bookmark,
+                  title: '知识卡册',
+                  subtitle: '每学完一课收一张本课要点卡',
+                  onTap: _openAlbum,
+                ),
               for (final lesson in lessonsOfUnit(widget.unitNo))
                 if (catalog.stepsOf(lesson).isNotEmpty)
                   _tile(catalog, lesson, starsOf, awarded),
@@ -194,35 +251,111 @@ class _LessonListPageState extends State<LessonListPage> {
   }
 }
 
-/// 课页：该课的掌握步骤按钮（有题才显示）。
-class LessonStepsPage extends StatelessWidget {
+/// 学习数据里的课编号，对齐 [LessonSpec]：`math.g3.v1.uNN.lNN`。
+String learnLessonId(LessonSpec l) {
+  final u = l.unitNo.toString().padLeft(2, '0');
+  final n = l.lessonNo.toString().padLeft(2, '0');
+  return 'math.g3.v1.u$u.l$n';
+}
+
+/// 课页：第一步是「学」，学完后开放该课的掌握步骤按钮（有题才显示）。
+class LessonStepsPage extends StatefulWidget {
   const LessonStepsPage({
     super.key,
     required this.lesson,
     required this.catalog,
     required this.openStep,
+    this.learn,
+    this.learned,
+    this.onLearned,
+    this.unlockAll = false,
   });
 
   final LessonSpec lesson;
   final LessonCatalog catalog;
   final LessonStepOpener openStep;
 
+  /// 本课学习数据；为空表示没有，课页不显示「学」也不拦练习。
+  final LearnLesson? learn;
+  final Set<String> Function()? learned;
+  final void Function(String lessonId)? onLearned;
+
+  /// LELEXUE_UNLOCK_ALL：不拦练习，「学」仍排第一。
+  final bool unlockAll;
+
+  @override
+  State<LessonStepsPage> createState() => _LessonStepsPageState();
+}
+
+class _LessonStepsPageState extends State<LessonStepsPage> {
+  bool get _isLearned =>
+      widget.learned?.call().contains(learnLessonId(widget.lesson)) ?? false;
+
+  void _openLearn() {
+    final learn = widget.learn!;
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute(
+            builder: (_) => LearnPage(
+              title: '学：${widget.lesson.name}',
+              lesson: learn,
+              onLearned: () =>
+                  widget.onLearned?.call(learnLessonId(widget.lesson)),
+            ),
+          ),
+        )
+        .then((_) {
+          if (mounted) setState(() {});
+        });
+  }
+
   @override
   Widget build(BuildContext context) {
-    final steps = catalog.stepsOf(lesson);
+    final lesson = widget.lesson;
+    final steps = widget.catalog.stepsOf(lesson);
+    final hasLearn = widget.learn != null;
+    final practiceOpen = !hasLearn || _isLearned || widget.unlockAll;
     return Scaffold(
       appBar: AppBar(title: Text('第 ${lesson.lessonNo} 课 ${lesson.name}')),
       body: MathContentWidth(
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            if (hasLearn)
+              MathEntryCard(
+                key: const Key('lesson-step-learn'),
+                leading: Icons.lightbulb_outline,
+                title: '学',
+                subtitle: _isLearned ? '已学完，随时可以重看' : '先看视视的问题，再动手试一试',
+                trailing: _isLearned ? '✓' : null,
+                onTap: _openLearn,
+              ),
             for (final kind in steps)
               MathEntryCard(
                 key: Key('lesson-step-${kind.name}'),
-                leading: Icons.play_circle_outline,
+                leading: practiceOpen
+                    ? Icons.play_circle_outline
+                    : Icons.lock_outline,
                 title: kind.label,
-                onTap: () =>
-                    openStep(lesson, kind, catalog.filtered(lesson, kind)),
+                subtitle: practiceOpen
+                    ? (hasLearn ? '想不起来？点上面的「学」再看一遍' : null)
+                    : '学完这一课再来练',
+                onTap: () {
+                  if (!practiceOpen) {
+                    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+                      const SnackBar(
+                        key: Key('learn-first-toast'),
+                        content: Text('先学一学这一课，练习就开放啦。'),
+                      ),
+                    );
+                    return;
+                  }
+                  widget.openStep(
+                    lesson,
+                    kind,
+                    widget.catalog.filtered(lesson, kind),
+                  );
+                },
               ),
           ],
         ),

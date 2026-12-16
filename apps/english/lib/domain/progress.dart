@@ -66,6 +66,7 @@ class Progress {
     List<String>? acceptanceRemediation,
     List<ReviewSchedule>? reviews,
     List<String>? lastReviewIds,
+    List<int>? learned,
     this.acceptancePassed = false,
     int? xp,
     this.bossAttempts = 0,
@@ -82,7 +83,18 @@ class Progress {
        pendingAchievements = pendingAchievements ?? [],
        mastered = mastered ?? [],
        reviews = reviews ?? [],
-       lastReviewIds = lastReviewIds ?? [];
+       lastReviewIds = lastReviewIds ?? [],
+       learned = learned ?? [];
+
+  /// 已完成「学习关」的课号（EN-T-244，只记课号，不记个人信息）。
+  final List<int> learned;
+
+  bool hasLearned(int lessonNumber) => learned.contains(lessonNumber);
+
+  /// 记录某课学习关已完成（重复记录无影响）。
+  void markLearned(int lessonNumber) {
+    if (!learned.contains(lessonNumber)) learned.add(lessonNumber);
+  }
 
   /// 间隔复习排程，每个知识点至多一条（features §4）。首次达到 2★ 时登记，复习关结算时更新。
   final List<ReviewSchedule> reviews;
@@ -357,6 +369,7 @@ class Progress {
     'pendingAchievements': [for (final m in pendingAchievements) m.toJson()],
     'reviews': [for (final r in reviews) r.toJson()],
     'lastReviewIds': lastReviewIds,
+    if (learned.isNotEmpty) 'learned': learned,
   };
 
   factory Progress.fromJson(Map<String, dynamic> json) => Progress(
@@ -391,5 +404,6 @@ class Progress {
         ReviewSchedule.fromJson(r as Map<String, dynamic>),
     ],
     lastReviewIds: (json['lastReviewIds'] as List?)?.cast<String>(),
+    learned: (json['learned'] as List?)?.cast<int>(),
   );
 }

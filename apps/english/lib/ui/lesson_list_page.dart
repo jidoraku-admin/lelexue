@@ -4,9 +4,11 @@ import '../data/progress_store.dart';
 import '../data/question_type_bank.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
+import '../domain/learn_content.dart';
 import '../domain/lesson_catalog.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
+import 'learn_cards_page.dart';
 import 'level_page.dart';
 import 'question_router.dart';
 import 'unit_map_page.dart';
@@ -54,7 +56,35 @@ class _LessonListPageState extends State<LessonListPage> {
     });
   }
 
-  Future<void> _openStep(_Loaded d, LessonStep step) async {
+  /// 打开本课学习关；点「学完了」后记录课号并刷新。
+  Future<void> _openLearn(_Loaded d, Lesson lesson) async {
+    final content = learnContentForUnit(d.unit.code);
+    if (content == null) return;
+    await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => LearnCardsPage(
+          content: content,
+          onComplete: () async {
+            d.progress.markLearned(lesson.number);
+            await d.store.save(d.progress);
+          },
+        ),
+      ),
+    );
+    if (mounted) _reload();
+  }
+
+  Future<void> _openStep(_Loaded d, Lesson lesson, LessonStep step) async {
+    if (lessonNeedsLearnFirst(
+      d.progress,
+      lesson,
+      unit: d.unit,
+      hasLearnContent: learnContentForUnit(d.unit.code) != null,
+    )) {
+      // 首次进课先学（设计 §3）：先开学习关，学完再点练习。
+      await _openLearn(d, lesson);
+      return;
+    }
     if (step.isBank) {
       await Navigator.of(context).push<void>(
         MaterialPageRoute(
@@ -178,6 +208,23 @@ class _LessonListPageState extends State<LessonListPage> {
               ],
             ),
             const SizedBox(height: 8),
+            if (learnContentForUnit(d.unit.code) != null) ...[
+              FilledButton.icon(
+                key: ValueKey<String>('learn-${lesson.number}'),
+                icon: Icon(
+                  lessonLearned(d.progress, lesson, unit: d.unit)
+                      ? Icons.check_circle
+                      : Icons.menu_book,
+                ),
+                label: const Text('学'),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(120, 48),
+                  textStyle: const TextStyle(fontSize: 16),
+                ),
+                onPressed: () => _openLearn(d, lesson),
+              ),
+              const SizedBox(height: 8),
+            ],
             if (lesson.steps.isEmpty)
               const Text('本课题目待补充')
             else
@@ -216,7 +263,7 @@ class _LessonListPageState extends State<LessonListPage> {
         minimumSize: const Size(120, 48),
         textStyle: const TextStyle(fontSize: 16),
       ),
-      onPressed: unlocked ? () => _openStep(d, step) : null,
+      onPressed: unlocked ? () => _openStep(d, lessons[i], step) : null,
     );
   }
 }

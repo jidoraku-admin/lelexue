@@ -8,7 +8,11 @@ import '../units/unit_manifest.dart';
 
 /// 工具页：按工具编号分派到对应界面。
 class ToolPage extends StatelessWidget {
-  const ToolPage({super.key, required this.tool, this.masteredNames = const []});
+  const ToolPage({
+    super.key,
+    required this.tool,
+    this.masteredNames = const [],
+  });
 
   final ToolSpec tool;
 
@@ -46,22 +50,31 @@ class _OrderPenState extends State<OrderPen> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(children: [
-      const Text('视视：点一点，自己决定先算哪一步。'),
-      const SizedBox(height: 16),
-      Wrap(spacing: 12, children: [
-        for (var i = 0; i < ops.length; i++)
-          ChoiceChip(
-            key: Key('order-op-$i'),
-            label: Text(_marked.contains(i)
-                ? '${ops[i]} 第${_marked.indexOf(i) + 1}步'
-                : ops[i]),
-            selected: _marked.contains(i),
-            onSelected: (_) => setState(
-                () => _marked.contains(i) ? _marked.remove(i) : _marked.add(i)),
-          ),
-      ]),
-    ]);
+    return Column(
+      children: [
+        const Text('视视：点一点，自己决定先算哪一步。'),
+        const SizedBox(height: 16),
+        Wrap(
+          spacing: 12,
+          children: [
+            for (var i = 0; i < ops.length; i++)
+              ChoiceChip(
+                key: Key('order-op-$i'),
+                label: Text(
+                  _marked.contains(i)
+                      ? '${ops[i]} 第${_marked.indexOf(i) + 1}步'
+                      : ops[i],
+                ),
+                selected: _marked.contains(i),
+                onSelected: (_) => setState(
+                  () =>
+                      _marked.contains(i) ? _marked.remove(i) : _marked.add(i),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
   }
 }
 
@@ -76,20 +89,22 @@ class _RulerToolState extends State<RulerTool> {
   double _mm = 10;
   @override
   Widget build(BuildContext context) {
-    return Column(children: [
-      const Text('视视：拖一拖，看看同一段长度的不同刻度。'),
-      Slider(
-        key: const Key('ruler-slider'),
-        value: _mm,
-        min: 0,
-        max: 100,
-        divisions: 100,
-        onChanged: (v) => setState(() => _mm = v),
-      ),
-      Text('${_mm.round()} 毫米', key: const Key('ruler-mm')),
-      Text('${(_mm / 10).toStringAsFixed(1)} 厘米'),
-      Text('${(_mm / 100).toStringAsFixed(2)} 分米'),
-    ]);
+    return Column(
+      children: [
+        const Text('视视：拖一拖，看看同一段长度的不同刻度。'),
+        Slider(
+          key: const Key('ruler-slider'),
+          value: _mm,
+          min: 0,
+          max: 100,
+          divisions: 100,
+          onChanged: (v) => setState(() => _mm = v),
+        ),
+        Text('${_mm.round()} 毫米', key: const Key('ruler-mm')),
+        Text('${(_mm / 10).toStringAsFixed(1)} 厘米'),
+        Text('${(_mm / 100).toStringAsFixed(2)} 分米'),
+      ],
+    );
   }
 }
 
@@ -99,26 +114,32 @@ class PlaceValueGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const heads = ['千位', '百位', '十位', '个位'];
-    return Column(children: [
-      const Text('视视：把数字按数位填进格子里。'),
-      const SizedBox(height: 16),
-      Row(children: [
-        for (var i = 0; i < heads.length; i++)
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(4),
-              child: TextField(
-                key: Key('grid-cell-$i'),
-                keyboardType: TextInputType.number,
-                maxLength: 1,
-                textAlign: TextAlign.center,
-                decoration:
-                    InputDecoration(labelText: heads[i], counterText: ''),
+    return Column(
+      children: [
+        const Text('视视：把数字按数位填进格子里。'),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            for (var i = 0; i < heads.length; i++)
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: TextField(
+                    key: Key('grid-cell-$i'),
+                    keyboardType: TextInputType.number,
+                    maxLength: 1,
+                    textAlign: TextAlign.center,
+                    decoration: InputDecoration(
+                      labelText: heads[i],
+                      counterText: '',
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ),
-      ]),
-    ]);
+          ],
+        ),
+      ],
+    );
   }
 }
 
@@ -133,22 +154,26 @@ class _CornerCardState extends State<CornerCard> {
   double _deg = 45;
   @override
   Widget build(BuildContext context) {
-    return Column(children: [
-      const Text('视视：转动角卡，去和要比的角叠一叠。'),
-      SizedBox(
-        height: 160,
-        width: double.infinity,
-        child: CustomPaint(
-            key: const Key('corner-paint'), painter: _CornerPainter(_deg)),
-      ),
-      Slider(
-        key: const Key('corner-slider'),
-        value: _deg,
-        min: 0,
-        max: 180,
-        onChanged: (v) => setState(() => _deg = v),
-      ),
-    ]);
+    return Column(
+      children: [
+        const Text('视视：转动角卡，去和要比的角叠一叠。'),
+        SizedBox(
+          height: 160,
+          width: double.infinity,
+          child: CustomPaint(
+            key: const Key('corner-paint'),
+            painter: _CornerPainter(_deg),
+          ),
+        ),
+        Slider(
+          key: const Key('corner-slider'),
+          value: _deg,
+          min: 0,
+          max: 180,
+          onChanged: (v) => setState(() => _deg = v),
+        ),
+      ],
+    );
   }
 }
 
@@ -182,42 +207,51 @@ class _FractionStripState extends State<FractionStrip> {
   final Set<int> _filled = {};
   @override
   Widget build(BuildContext context) {
-    return Column(children: [
-      const Text('视视：先决定分成几份，再涂一涂。'),
-      Slider(
-        key: const Key('fraction-parts'),
-        value: _parts.toDouble(),
-        min: 2,
-        max: 8,
-        divisions: 6,
-        onChanged: (v) => setState(() {
-          _parts = v.round();
-          _filled.removeWhere((i) => i >= _parts);
-        }),
-      ),
-      Row(children: [
-        for (var i = 0; i < _parts; i++)
-          Expanded(
-            child: GestureDetector(
-              key: Key('fraction-cell-$i'),
-              onTap: () => setState(() =>
-                  _filled.contains(i) ? _filled.remove(i) : _filled.add(i)),
-              child: Container(
-                height: 48,
-                decoration: BoxDecoration(
-                  color: _filled.contains(i)
-                      ? const Color(0xFFFFB300)
-                      : const Color(0xFFEEEEEE),
-                  border: Border.all(),
+    return Column(
+      children: [
+        const Text('视视：先决定分成几份，再涂一涂。'),
+        Slider(
+          key: const Key('fraction-parts'),
+          value: _parts.toDouble(),
+          min: 2,
+          max: 8,
+          divisions: 6,
+          onChanged: (v) => setState(() {
+            _parts = v.round();
+            _filled.removeWhere((i) => i >= _parts);
+          }),
+        ),
+        Row(
+          children: [
+            for (var i = 0; i < _parts; i++)
+              Expanded(
+                child: GestureDetector(
+                  key: Key('fraction-cell-$i'),
+                  onTap: () => setState(
+                    () => _filled.contains(i)
+                        ? _filled.remove(i)
+                        : _filled.add(i),
+                  ),
+                  child: Container(
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: _filled.contains(i)
+                          ? const Color(0xFFFFB300)
+                          : const Color(0xFFEEEEEE),
+                      border: Border.all(),
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
-      ]),
-      const SizedBox(height: 8),
-      Text('平均分成 $_parts 份，涂了 ${_filled.length} 份',
-          key: const Key('fraction-info')),
-    ]);
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(
+          '平均分成 $_parts 份，涂了 ${_filled.length} 份',
+          key: const Key('fraction-info'),
+        ),
+      ],
+    );
   }
 }
 
@@ -230,6 +264,8 @@ class ReviewBook extends StatelessWidget {
     if (names.isEmpty) {
       return const Center(child: Text('还没有已掌握的知识点，继续闯关吧！'));
     }
-    return ListView(children: [for (final n in names) ListTile(title: Text(n))]);
+    return ListView(
+      children: [for (final n in names) ListTile(title: Text(n))],
+    );
   }
 }

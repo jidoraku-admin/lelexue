@@ -34,6 +34,7 @@ Widget _hub() => DefaultAssetBundle(
           storage: unlockedPhysicsStorage(UserId('hub-route-test')),
           subject: SubjectCode.physics,
           onExit: () {},
+          learnData: Future.value(const {}),
         ),
       ),
     );

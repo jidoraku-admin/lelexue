@@ -52,11 +52,7 @@ void main() {
     final svc = buildMathAnimationService();
     await t.pumpWidget(
       _app(
-        ShishiGuide(
-          service: svc,
-          state: ShishiState.hint,
-          caption: '换个角度',
-        ),
+        ShishiGuide(service: svc, state: ShishiState.hint, caption: '换个角度'),
         reduce: true,
       ),
     );

@@ -51,8 +51,10 @@ class XpLedger {
   int award(List<MasteryDraft> drafts) {
     var gained = 0;
     for (final d in drafts) {
-      final grants = mathMasteryRules
-              .any((r) => r.level == d.level && r.grantsExperience) ||
+      final grants =
+          mathMasteryRules.any(
+            (r) => r.level == d.level && r.grantsExperience,
+          ) ||
           (d.level == mathLevel3Rule.level && mathLevel3Rule.grantsExperience);
       if (!grants) continue;
       if (!_awarded.add('${d.knowledgePointId}|${d.level}')) continue;

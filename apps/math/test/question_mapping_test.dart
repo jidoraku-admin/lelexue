@@ -13,9 +13,21 @@ void main() {
 
   test('必填字段齐全（draft 可缺 explanation、review）', () {
     for (final key in [
-      'id', 'subject', 'stage', 'grade', 'volume', 'unit', 'knowledgePoints',
-      'itemType', 'difficulty', 'stem', 'options', 'answer', 'source',
-      'version', 'status',
+      'id',
+      'subject',
+      'stage',
+      'grade',
+      'volume',
+      'unit',
+      'knowledgePoints',
+      'itemType',
+      'difficulty',
+      'stem',
+      'options',
+      'answer',
+      'source',
+      'version',
+      'status',
     ]) {
       expect(example.containsKey(key), isTrue, reason: '缺少 $key');
     }
@@ -37,15 +49,15 @@ void main() {
       RegExp(r'^math\.g3\.v1\.u01\.i\d{3}$').hasMatch(example['id'] as String),
       isTrue,
     );
-    expect(
-      ['math.match_viewpoint', 'math.observe_choice'],
-      contains(example['itemType']),
-    );
+    expect([
+      'math.match_viewpoint',
+      'math.observe_choice',
+    ], contains(example['itemType']));
   });
 
   test('题干、选项、答案、hint 与现有 k001 一致', () {
-    final source =
-        File('assets/data/math-g3-unit01-items.json').readAsStringSync();
+    final source = File('assets/data/math-g3-unit01-items.json')
+        .readAsStringSync();
     final kp = (example['knowledgePoints'] as List).first as String;
     final k001 = parseUnit01Items(source).firstWhere((i) => i.id == kp);
 

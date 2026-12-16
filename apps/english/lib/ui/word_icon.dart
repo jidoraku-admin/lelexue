@@ -1,6 +1,10 @@
-import 'package:material_ui/material_ui.dart' show IconData, Icons;
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart'
+    show Color, Icon, IconData, Icons, Widget;
 
-/// 单词的装饰图标。目前还没有每个单词的插画，先用图标代替；有插画后替换这里即可。
+import '../domain/vocab_card.dart';
+
+/// 单词的装饰图标。Unit 1 的词有自制插画（见 [wordIllustration]），其余词暂用图标。
 const Map<String, IconData> _byWord = {
   'hello': Icons.waving_hand,
   'hi': Icons.waving_hand,
@@ -126,4 +130,21 @@ bool hasDedicatedIcon(String en) {
 IconData wordIcon(String en) {
   final key = en.toLowerCase().replaceAll(RegExp(r'[!?.,]'), '').trim();
   return _byWord[key] ?? _fallback[key.hashCode.abs() % _fallback.length];
+}
+
+String _norm(String en) =>
+    en.toLowerCase().replaceAll(RegExp(r"[!?.,']"), '').trim();
+
+final Map<String, String> _illustrations = {
+  for (final c in unit1VocabCards) _norm(c.en): c.imageAsset,
+};
+
+/// 该单词的自制插画资源路径（EN-T-253，Unit 1 每词一张）；没有则返回 null。
+String? wordIllustration(String en) => _illustrations[_norm(en)];
+
+/// 单词配图：有插画用插画，没有则退回通用图标。
+Widget wordPicture(String en, {required double size, Color? color}) {
+  final asset = wordIllustration(en);
+  if (asset == null) return Icon(wordIcon(en), size: size, color: color);
+  return SvgPicture.asset(asset, width: size, height: size);
 }

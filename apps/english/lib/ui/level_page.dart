@@ -283,8 +283,8 @@ class _LevelPageState extends State<LevelPage> {
                       // 看图选词：静态图标作为题面，不做动画。
                       Semantics(
                         label: '看图选词',
-                        child: Icon(
-                          wordIcon(q.picture!),
+                        child: wordPicture(
+                          q.picture!,
                           size: 96,
                           color: theme.colorScheme.onPrimaryContainer,
                         ),

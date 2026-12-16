@@ -13,7 +13,11 @@ class LearnCardsPage extends StatefulWidget {
     super.key,
     required this.content,
     this.recorder = const UnavailableRecorder(),
+    this.onComplete,
   });
+
+  /// 学习关入口：点底部「完成」时回调（课页用来记录该课已学）。为 null 时不显示按钮。
+  final Future<void> Function()? onComplete;
 
   final LearnContent content;
   final Recorder recorder;
@@ -59,7 +63,11 @@ class _LearnCardsPageState extends State<LearnCardsPage> {
             ),
           ),
           for (final v in c.vocab)
-            VocabCardView(card: v, onPlayAudio: (_) => _speech.speak(v.en)),
+            VocabCardView(
+              card: v,
+              onPlayAudio: (_) => _speech.speak(v.en),
+              onPlaySlow: (_) => _speech.speakSlow(v.en),
+            ),
           const SizedBox(height: 12),
           Text('句型讲解', style: h),
           for (final s in c.sentences) SentenceCardView(card: s),
@@ -73,6 +81,17 @@ class _LearnCardsPageState extends State<LearnCardsPage> {
                 subtitle: Text(g.explanation),
               ),
             ),
+          if (widget.onComplete != null) ...[
+            const SizedBox(height: 16),
+            FilledButton(
+              key: const Key('learn-complete'),
+              onPressed: () async {
+                await widget.onComplete!();
+                if (context.mounted) Navigator.of(context).pop(true);
+              },
+              child: const Text('学完了，去练习'),
+            ),
+          ],
         ],
       ),
     );

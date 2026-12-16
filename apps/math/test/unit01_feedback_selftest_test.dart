@@ -22,7 +22,10 @@ void main() {
   for (final item in items) {
     testWidgets('${item.id}：答错显示本题提示，立即重试答对', (tester) async {
       await tester.pumpWidget(
-          MaterialApp(home: Scaffold(body: Unit01Page(items: [item], showConcepts: false))));
+        MaterialApp(
+          home: Scaffold(body: Unit01Page(items: [item], showConcepts: false)),
+        ),
+      );
       await tester.tap(find.byKey(Key('option-${item.distractors.first}')));
       await tester.pump();
       expect(find.text(item.hint!), findsOneWidget);
