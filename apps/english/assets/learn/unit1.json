@@ -1,0 +1,55 @@
+{
+  "source": "人教版三年级上册 Unit 1 Hello! 课本内容提要（学习目标、句型、小结），页码 4、6、8；依内容提要自写，不含课本原文",
+  "authored_by": "ai",
+  "unit": "Unit 1",
+  "lessons": [
+    {
+      "lessonId": "u1-l1",
+      "screens": [
+        {"type": "scene", "text": "灯灯走到镇口，门上的锁亮着。阿圆说：要用问候才能打开。灯灯先挥挥手说 Hello!"},
+        {"type": "vocab", "text": "先认四个词：hello 和 hi 都是打招呼，I 是我，am 跟在 I 后面。", "words": ["hello", "hi", "I", "am"]},
+        {"type": "vocab", "text": "I'm 是 I am 合在一起的短说法。Miss 放在女老师的姓前面。", "words": ["I'm", "Miss", "what", "is"]},
+        {"type": "vocab", "text": "what's 是 what is，your 是你的，name 是名字。", "words": ["what's", "your", "name"]},
+        {"type": "pattern", "text": "把词块拖进句子：Hi, ___. I'm ___. 先听灯灯示范，再自己拖一遍。", "words": ["hi", "I'm"]},
+        {"type": "check", "text": "小检查：选出对应的一句。", "check": {"prompt": "想问对方叫什么，应该说？", "options": ["What's your name?", "I'm Lily.", "Goodbye."], "answer": 0, "replayScreen": 3}}
+      ],
+      "keyPoints": [
+        "见面先说 Hello. 或 Hi.，不用想太多。",
+        "想知道对方的名字，就问 What's your name?",
+        "介绍自己用 I'm 加名字，比如 I'm Tom.",
+        "Hi 比 Hello 更随意，和朋友说最合适。"
+      ]
+    },
+    {
+      "lessonId": "u1-l2",
+      "screens": [
+        {"type": "scene", "text": "小栗抱着书包跑来，团团也来了。现在是早上，灯灯该怎么向他们问好呢？"},
+        {"type": "vocab", "text": "stand up 是站起来，boy 是男孩，girl 是女孩，and 把两个词连起来。", "words": ["stand up", "boy", "and", "girl"]},
+        {"type": "vocab", "text": "sit down 是坐下。一天里的时间不同，问好的话也不同。", "words": ["sit down", "Good morning!", "Good afternoon!", "Good evening!"]},
+        {"type": "pattern", "text": "把时间词块拖进 Good ___! 里，听听早上、下午、晚上各怎么说。", "words": ["Good morning!", "Good afternoon!", "Good evening!"]},
+        {"type": "check", "text": "小检查：看时间，选问候。", "check": {"prompt": "下午见到同学，应该说？", "options": ["Good afternoon!", "Good morning!", "Good night!"], "answer": 0, "replayScreen": 2}}
+      ],
+      "keyPoints": [
+        "问候看时间：早上 morning，下午 afternoon。",
+        "Good 加时间词，就是一句完整的问候。",
+        "boy and girl 是男孩和女孩，and 表示和。",
+        "听到 stand up 就站起来，sit down 就坐下。"
+      ]
+    },
+    {
+      "lessonId": "u1-l3",
+      "screens": [
+        {"type": "scene", "text": "天快黑了，团团挥着手要回家。灯灯该怎么和朋友道别呢？"},
+        {"type": "vocab", "text": "Mr 放在男老师的姓前面，dad 是爸爸。分别时说 Goodbye! 或 Bye!，睡前说 Good night!。", "words": ["Mr", "dad", "Goodbye!", "Good night!", "Bye!"]},
+        {"type": "pattern", "text": "把词块拖进句子，练一练分别时的话：Goodbye, ___!", "words": ["Goodbye!", "Bye!"]},
+        {"type": "check", "text": "小检查：睡觉前，说哪一句？", "check": {"prompt": "晚上睡觉前，应该说？", "options": ["Good night!", "Good morning!", "Hello!"], "answer": 0, "replayScreen": 1}}
+      ],
+      "keyPoints": [
+        "分别时说 Goodbye! 或更短的 Bye!。",
+        "睡觉前对家人说 Good night!，不是见面问候。",
+        "Mr 加姓，是对男老师的称呼。",
+        "dad 是爸爸，家里人也可以这样问好。"
+      ]
+    }
+  ]
+}
