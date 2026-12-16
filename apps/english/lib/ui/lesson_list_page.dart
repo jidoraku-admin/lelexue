@@ -12,6 +12,7 @@ import '../domain/progress.dart';
 import '../domain/unit.dart';
 import 'learn_cards_page.dart';
 import 'learn_flow_page.dart';
+import 'knowledge_album_page.dart';
 import 'level_page.dart';
 import 'question_router.dart';
 import 'unit_map_page.dart';
@@ -33,7 +34,14 @@ class LessonListPage extends StatefulWidget {
 }
 
 class _Loaded {
-  const _Loaded(this.unit, this.progress, this.store, this.banks);
+  const _Loaded(
+    this.unit,
+    this.progress,
+    this.store,
+    this.banks, [
+    this.scripts = const {},
+  ]);
+  final Map<int, LessonScript> scripts;
   final Map<String, String> banks;
   final Unit unit;
   final Progress progress;
@@ -49,7 +57,14 @@ class _LessonListPageState extends State<LessonListPage> {
     final banks = await const QuestionTypeBankRepository().load(
       widget.assetPath,
     );
-    return _Loaded(unit, await store.load(), store, banks);
+    var scripts = const <int, LessonScript>{};
+    final asset = learnScriptAsset(unit.code);
+    if (asset != null) {
+      try {
+        scripts = parseLearnScripts(await englishBundle.loadString(asset));
+      } catch (_) {}
+    }
+    return _Loaded(unit, await store.load(), store, banks, scripts);
   }
 
   void _reload() {
@@ -105,6 +120,34 @@ class _LessonListPageState extends State<LessonListPage> {
     );
     if (mounted) _reload();
   }
+
+  List<KnowledgeCard> _albumCards(_Loaded d) {
+    final lessons = lessonsOf(d.unit, banks: d.banks);
+    return [
+      for (final l in lessons)
+        if (d.scripts[l.number] != null)
+          KnowledgeCard(
+            lessonNumber: l.number,
+            keyPoints: d.scripts[l.number]!.keyPoints,
+            learned: lessonLearned(d.progress, l, unit: d.unit),
+          ),
+    ];
+  }
+
+  String _albumLabel(_Loaded d) {
+    final cards = _albumCards(d);
+    final star = knowledgeAlbumComplete(cards) ? ' ★' : '';
+    return '卡册 ${knowledgeCardsCollected(cards)}/${cards.length}$star';
+  }
+
+  Future<void> _openAlbum(_Loaded d) => Navigator.of(context).push<void>(
+    MaterialPageRoute(
+      builder: (_) => KnowledgeAlbumPage(
+        unitTitle: '${d.unit.code} ${d.unit.title}',
+        cards: _albumCards(d),
+      ),
+    ),
+  );
 
   Future<void> _openStep(_Loaded d, Lesson lesson, LessonStep step) async {
     if (lessonNeedsLearnFirst(
@@ -168,6 +211,12 @@ class _LessonListPageState extends State<LessonListPage> {
           appBar: AppBar(
             title: Text(d == null ? '' : '${d.unit.code} ${d.unit.title}'),
             actions: [
+              if (d != null && d.scripts.isNotEmpty)
+                TextButton(
+                  key: const ValueKey<String>('open-knowledge-album'),
+                  onPressed: () => _openAlbum(d),
+                  child: Text(_albumLabel(d)),
+                ),
               TextButton(
                 key: const ValueKey<String>('open-unit-overview'),
                 onPressed: () async {

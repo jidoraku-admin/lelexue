@@ -40,7 +40,11 @@ void main() {
     final scoring = _dueScoring();
     scoring.drainPendingMastery(); // 清除 2★ 的掌握草稿，只看复习产生的记录
     final review = _q('r1', 2);
-    await tester.pumpWidget(MaterialApp(home: ReviewPage(question: review, scoring: scoring)));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ReviewPage(question: review, scoring: scoring),
+      ),
+    );
 
     await tester.tap(find.text('甲'));
     await tester.pump();
@@ -55,7 +59,9 @@ void main() {
   testWidgets('答对：计为通过一次', (tester) async {
     final scoring = _dueScoring();
     await tester.pumpWidget(
-      MaterialApp(home: ReviewPage(question: _q('r1', 2), scoring: scoring)),
+      MaterialApp(
+        home: ReviewPage(question: _q('r1', 2), scoring: scoring),
+      ),
     );
 
     await tester.tap(find.text('乙'));
@@ -69,7 +75,9 @@ void main() {
   testWidgets('作答后选项不可再选', (tester) async {
     final scoring = _dueScoring();
     await tester.pumpWidget(
-      MaterialApp(home: ReviewPage(question: _q('r1', 2), scoring: scoring)),
+      MaterialApp(
+        home: ReviewPage(question: _q('r1', 2), scoring: scoring),
+      ),
     );
 
     await tester.tap(find.text('甲'));

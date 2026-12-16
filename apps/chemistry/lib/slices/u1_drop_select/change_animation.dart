@@ -32,10 +32,13 @@ const List<ChangeScene> changeScenes = [
   ChangeScene('S0', 6, '变化分两类，关键看有没有新物质出现。', '还是原来的物质 / 变成新物质'),
   ChangeScene('S1', 8, '水结成冰，还是水，只是状态变了，这是物理变化。', '水 → 冰（物理变化）'),
   ChangeScene('S2', 8, '纸撕成碎片，还是纸，没有新物质，是物理变化。', '纸 → 纸片（物理变化）'),
+  ChangeScene('S3', 8, '铁钉生锈，出现了红褐色的铁锈，这是新物质，是化学变化。', '铁钉 → 铁锈：新物质（化学变化）'),
   ChangeScene(
-      'S3', 8, '铁钉生锈，出现了红褐色的铁锈，这是新物质，是化学变化。', '铁钉 → 铁锈：新物质（化学变化）'),
-  ChangeScene(
-      'S4', 8, '蜡烛燃烧后生成了新的物质，是化学变化。观察时不要靠近火源。', '点燃后：瓶壁水雾、石灰水变浑浊（化学变化）'),
+    'S4',
+    8,
+    '蜡烛燃烧后生成了新的物质，是化学变化。观察时不要靠近火源。',
+    '点燃后：瓶壁水雾、石灰水变浑浊（化学变化）',
+  ),
   ChangeScene('S5', 8, '判断的办法只有一个：看有没有生成新物质。', '有新物质吗？'),
   ChangeScene('END', 6, '下次遇到变化，先问问：有新物质吗？', '去判断试试'),
 ];
@@ -111,8 +114,10 @@ class _ChangeAnimationState extends State<ChangeAnimation> {
               color: const Color(0xFFBFDDF2),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Text(scene.label,
-                style: const TextStyle(color: Color(0xFF333333), fontSize: 16)),
+            child: Text(
+              scene.label,
+              style: const TextStyle(color: Color(0xFF333333), fontSize: 16),
+            ),
           ),
           if (scene.state == 'S4')
             Container(
@@ -120,13 +125,17 @@ class _ChangeAnimationState extends State<ChangeAnimation> {
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(6),
               color: const Color(0xFFFFE0B2),
-              child: const Text('安全提示：观察时不要靠近火源',
-                  style: TextStyle(color: Color(0xFF333333))),
+              child: const Text(
+                '安全提示：观察时不要靠近火源',
+                style: TextStyle(color: Color(0xFF333333)),
+              ),
             ),
           const SizedBox(height: 12),
-          Text(scene.caption,
-              key: const Key('change-caption'),
-              style: const TextStyle(color: Color(0xFF333333), fontSize: 16)),
+          Text(
+            scene.caption,
+            key: const Key('change-caption'),
+            style: const TextStyle(color: Color(0xFF333333), fontSize: 16),
+          ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
