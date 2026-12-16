@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../unlock/island_unlock.dart' show mathUnlockAll;
 import '../layout/math_layout.dart';
+import '../learn/learn_data.dart';
+import '../learn/learn_page.dart';
 import 'lesson_manifest.dart';
 import 'lesson_progress.dart';
 
@@ -26,6 +28,9 @@ typedef LessonSourceReader = Future<String?> Function(
   int unitNo,
   LessonStepKind kind,
 );
+
+/// 读取某课的学习数据；没有则返回 null（该课不显示「学」，也不设先学门槛）。
+typedef LessonLearnReader = Future<LearnLesson?> Function(LessonSpec lesson);
 
 /// 打开一个步骤：[filteredSource] 已按本课知识点筛选。
 typedef LessonStepOpener = void Function(
@@ -97,6 +102,9 @@ class LessonListPage extends StatefulWidget {
     required this.awardedKeys,
     required this.openStep,
     this.unlockAll = mathUnlockAll,
+    this.readLearn,
+    this.learnedIds,
+    this.onLearned,
   });
 
   final int unitNo;
@@ -106,6 +114,11 @@ class LessonListPage extends StatefulWidget {
   final Set<String> Function() awardedKeys;
   final LessonStepOpener openStep;
   final bool unlockAll;
+
+  /// 学习关（MA-46-b）：读取学习数据、已学课、学完回调；为空则不显示「学」。
+  final LessonLearnReader? readLearn;
+  final Set<String> Function()? learnedIds;
+  final void Function(String lessonId)? onLearned;
 
   @override
   State<LessonListPage> createState() => _LessonListPageState();
@@ -117,20 +130,29 @@ class _LessonListPageState extends State<LessonListPage> {
     widget.read,
   );
 
-  void _openLesson(LessonCatalog catalog, LessonSpec lesson) {
-    Navigator.of(context)
+  Future<void> _openLesson(LessonCatalog catalog, LessonSpec lesson) async {
+    LearnLesson? learn;
+    try {
+      learn = await widget.readLearn?.call(lesson);
+    } catch (_) {
+      learn = null;
+    }
+    if (!mounted) return;
+    await Navigator.of(context)
         .push(
           MaterialPageRoute(
             builder: (_) => LessonStepsPage(
               lesson: lesson,
               catalog: catalog,
               openStep: widget.openStep,
+              learn: learn,
+              learnedIds: widget.learnedIds,
+              onLearned: widget.onLearned,
+              unlockAll: widget.unlockAll,
             ),
           ),
-        )
-        .then((_) {
-          if (mounted) setState(() {});
-        });
+        );
+    if (mounted) setState(() {});
   }
 
   @override
@@ -194,39 +216,109 @@ class _LessonListPageState extends State<LessonListPage> {
   }
 }
 
-/// 课页：该课的掌握步骤按钮（有题才显示）。
-class LessonStepsPage extends StatelessWidget {
+/// 课页：第一项固定为「学」（有学习数据时），其后是该课的掌握步骤按钮（有题才显示）。
+/// 首次未学完时练习步骤先提示「先去学」；LELEXUE_UNLOCK_ALL 打开时不拦。
+class LessonStepsPage extends StatefulWidget {
   const LessonStepsPage({
     super.key,
     required this.lesson,
     required this.catalog,
     required this.openStep,
+    this.learn,
+    this.learnedIds,
+    this.onLearned,
+    this.unlockAll = false,
   });
 
   final LessonSpec lesson;
   final LessonCatalog catalog;
   final LessonStepOpener openStep;
+  final LearnLesson? learn;
+  final Set<String> Function()? learnedIds;
+  final void Function(String lessonId)? onLearned;
+  final bool unlockAll;
+
+  @override
+  State<LessonStepsPage> createState() => _LessonStepsPageState();
+}
+
+class _LessonStepsPageState extends State<LessonStepsPage> {
+  final Set<String> _learnedHere = {};
+
+  String get _id => lessonIdOf(widget.lesson.unitNo, widget.lesson.lessonNo);
+
+  bool get _learned =>
+      _learnedHere.contains(_id) ||
+      (widget.learnedIds?.call().contains(_id) ?? false);
+
+  void _openLearn() {
+    final learn = widget.learn!;
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute(
+            builder: (_) => LearnPage(
+              lesson: learn,
+              title: widget.lesson.name,
+              onFinished: () {
+                _learnedHere.add(_id);
+                widget.onLearned?.call(_id);
+              },
+            ),
+          ),
+        )
+        .then((_) {
+          if (mounted) setState(() {});
+        });
+  }
 
   @override
   Widget build(BuildContext context) {
-    final steps = catalog.stepsOf(lesson);
+    final lesson = widget.lesson;
+    final steps = widget.catalog.stepsOf(lesson);
+    final hasLearn = widget.learn != null;
+    final gated = hasLearn && !_learned && !widget.unlockAll;
     return Scaffold(
       appBar: AppBar(title: Text('第 ${lesson.lessonNo} 课 ${lesson.name}')),
       body: MathContentWidth(
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            if (hasLearn)
+              MathEntryCard(
+                key: const Key('lesson-step-learn'),
+                leading: Icons.lightbulb_outline,
+                title: _learned ? '学（可重看）' : '学：先看一看再练',
+                trailing: _learned ? '✓' : null,
+                onTap: _openLearn,
+              ),
             for (final kind in steps)
               MathEntryCard(
                 key: Key('lesson-step-${kind.name}'),
-                leading: Icons.play_circle_outline,
+                leading: gated ? Icons.lock_outline : Icons.play_circle_outline,
                 title: kind.label,
-                onTap: () =>
-                    openStep(lesson, kind, catalog.filtered(lesson, kind)),
+                subtitle: gated ? '先去学' : null,
+                onTap: () {
+                  if (gated) {
+                    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+                      const SnackBar(
+                        key: Key('lesson-learn-first-toast'),
+                        content: Text('先去「学」一遍，练习就开放啦。'),
+                      ),
+                    );
+                    return;
+                  }
+                  _openPractice(kind);
+                },
               ),
           ],
         ),
       ),
     );
   }
+
+  void _openPractice(LessonStepKind kind) => widget.openStep(
+    widget.lesson,
+    kind,
+    widget.catalog.filtered(widget.lesson, kind),
+  );
 }

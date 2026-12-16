@@ -27,6 +27,8 @@ import 'unlock/island_unlock.dart';
 import 'unlock/tool_unlock.dart';
 import 'tools/tool_pages.dart';
 import 'unit01/unit01_loader.dart';
+import 'learn/learn_data.dart';
+import 'learn/learn_store.dart';
 import 'units/lesson_manifest.dart';
 import 'units/lesson_pages.dart';
 import 'units/lesson_progress.dart';
@@ -135,6 +137,8 @@ class _MathEntryState extends State<MathEntry> {
   MasteryPublisher? _publisher;
   ProgressUploader? _uploader;
   bool _introPlayed = false;
+  LearnStore? _learn;
+  final Map<int, Map<String, LearnLesson>> _learnUnits = {};
 
   @override
   void initState() {
@@ -155,6 +159,7 @@ class _MathEntryState extends State<MathEntry> {
     }
     final storage = widget.storage;
     if (storage == null) return;
+    _learn = LearnStore(storage, widget.userId)..load();
     final repo = MathProgressRepository(storage, userId: widget.userId);
     _repo = repo;
     repo.load().then((p) {
@@ -184,6 +189,9 @@ class _MathEntryState extends State<MathEntry> {
             awardedKeys: () => _ledger.awardedKeys,
             openStep: _openLessonStep,
             unlockAll: widget.unlockAllLessons,
+            readLearn: _readLearn,
+            learnedIds: () => _learn?.done ?? const {},
+            onLearned: (id) => _learn?.markDone(id),
           ),
         ),
       ),
@@ -204,6 +212,23 @@ class _MathEntryState extends State<MathEntry> {
         ),
       ),
     );
+  }
+
+  // 学习关数据（MA-46-b）：assets/learn/unitNN.json；读不到或没有该课时返回 null。
+  Future<LearnLesson?> _readLearn(LessonSpec lesson) async {
+    var unit = _learnUnits[lesson.unitNo];
+    if (unit == null) {
+      final n = lesson.unitNo.toString().padLeft(2, '0');
+      final path = 'assets/learn/unit$n.json';
+      try {
+        final read = widget.loadAsset ?? loadMathAsset;
+        unit = parseLearnUnit(await read(path));
+      } catch (_) {
+        unit = const {};
+      }
+      _learnUnits[lesson.unitNo] = unit;
+    }
+    return unit[lessonIdOf(lesson.unitNo, lesson.lessonNo)];
   }
 
   // 读取某单元某步骤的全部题目数据（未按课筛选）；该单元没有这种步骤时返回 null。
