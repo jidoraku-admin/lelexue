@@ -45,6 +45,7 @@ class _QuizPageState extends State<QuizPage> {
   int _newMasteryCount = 0;
   bool _finished = false;
   int _streak = 0;
+  int _wrongRun = 0;
   int _bestStreak = 0;
   late final List<Question> _queue = [...widget.questions];
   final Set<String> _retried = {};
@@ -72,8 +73,10 @@ class _QuizPageState extends State<QuizPage> {
         _streak++;
         if (_streak > _bestStreak) _bestStreak = _streak;
         _learnedPoints.add(q.knowledgePointId);
+        _wrongRun = 0;
       } else {
         _streak = 0;
+        _wrongRun++;
         if (_linked && _retried.add(q.id)) _queue.add(q);
       }
       if (reached) _newMasteryCount++;
@@ -177,6 +180,12 @@ class _QuizPageState extends State<QuizPage> {
             Text('向导：$guideWrongLine', key: const Key('guide-wrong')),
           ],
           const Spacer(),
+          if (_linked && _selected != q.answerIndex && _wrongRun >= 2)
+            const Text(
+              '连续两题没答对，先回到学习看一遍再练，不扣分。',
+              key: Key('quiz-step-down-hint'),
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
           if (_linked)
             TextButton(
               key: const Key('quiz-back-to-learn'),

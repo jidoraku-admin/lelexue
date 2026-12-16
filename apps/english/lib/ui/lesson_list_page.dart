@@ -4,11 +4,14 @@ import '../data/progress_store.dart';
 import '../data/question_type_bank.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
+import '../data/english_assets.dart';
 import '../domain/learn_content.dart';
+import '../domain/learn_script.dart';
 import '../domain/lesson_catalog.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
 import 'learn_cards_page.dart';
+import 'learn_flow_page.dart';
 import 'level_page.dart';
 import 'question_router.dart';
 import 'unit_map_page.dart';
@@ -60,15 +63,29 @@ class _LessonListPageState extends State<LessonListPage> {
   Future<void> _openLearn(_Loaded d, Lesson lesson) async {
     final content = learnContentForUnit(d.unit.code);
     if (content == null) return;
+    Future<void> done() async {
+      d.progress.markLearned(lesson.number);
+      await d.store.save(d.progress);
+    }
+
+    // 有分屏学习数据的单元走学习关播放；没有就退回讲解卡。
+    LessonScript? script;
+    final asset = learnScriptAsset(d.unit.code);
+    if (asset != null) {
+      try {
+        script = parseLearnScripts(
+          await englishBundle.loadString(asset),
+        )[lesson.number];
+      } catch (_) {
+        script = null;
+      }
+    }
+    if (!mounted) return;
     await Navigator.of(context).push<bool>(
       MaterialPageRoute(
-        builder: (_) => LearnCardsPage(
-          content: content,
-          onComplete: () async {
-            d.progress.markLearned(lesson.number);
-            await d.store.save(d.progress);
-          },
-        ),
+        builder: (_) => script != null
+            ? LearnFlowPage(script: script, onComplete: done)
+            : LearnCardsPage(content: content, onComplete: done),
       ),
     );
     if (mounted) _reload();
