@@ -360,3 +360,29 @@ MinorState {
 ### 11.4 验收（S-36-f）
 
 总监按 11.2 逐条核对各学科实现：服务端判定、失败按未成年人、四项限制项对应入口、文案无个人信息。
+
+## 12. 账号查询接口的会话校验（S-48-a，#3293）
+
+依据：测试环境联调发现 `accounts/{userId}/` 查询接口只校验服务密钥，不核对用户本人；真人 2026-12-16 同意新增本行。涉及未成年人信息，正式上线前法务复核不变。
+
+### 12.1 规则
+
+- 适用：`GET /api/identity/accounts/{userId}/minor-state`、`playtime-config`、`entitlement`。
+- 请求头 `X-Lelexue-Session-Token` 必填，值为登录或刷新签发的会话令牌；服务密钥头照旧（服务密钥只证明调用方是哪个服务，不代表用户本人）。
+- 无令牌、令牌无效、过期或已撤销：401 `invalid_session`。
+- 令牌有效但其 UserId 与路径 `{userId}` 不一致：403 `forbidden`。
+- 默认不放行任何例外：家长令牌不能读孩子，服务间调用也不能免令牌。确需放行（如家长查看孩子）须另行写明范围并单独校验，再改本节。
+
+### 12.2 供 data-platform 复用的会话核对方式（D-28）
+
+数据平台接收端不得只信请求体中的 UserId。核对步骤：
+1. 取请求头 `X-Lelexue-Session-Token`；
+2. 在身份服务侧做会话校验（内部为 `SessionService.validate(token)`，返回 `userId`、`kind`、`expiresAt`；无效、过期或已撤销抛 `invalid_session`）；
+3. 比对会话 `userId` 与请求中的 UserId，不一致拒绝（403 `forbidden`），无效会话拒绝（401）；
+4. 只保留校验结论，不记录令牌明文。
+
+身份服务暂无独立的「校验令牌」HTTP 接口；data-platform 如需要，在 #3293 提需求，由共通另派行。
+
+### 12.3 客户端
+
+调用处须带 `X-Lelexue-Session-Token`：共通 `identityPlaytimeConfigFetcher` 已支持经 `headers` 传入令牌；学科 apps/* 内的 minor-state、playtime-config 抓取由各学科对话同步（见 #3293 留言）。

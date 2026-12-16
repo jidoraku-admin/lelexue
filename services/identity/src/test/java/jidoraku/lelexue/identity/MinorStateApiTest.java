@@ -27,6 +27,17 @@ class MinorStateApiTest {
     @Autowired
     private Flyway flyway;
 
+    @Autowired
+    private SessionService sessions;
+
+    private RequestPostProcessor as(String userId, AccountKind kind) {
+        String token = sessions.issue(userId, kind).token();
+        return request -> {
+            request.addHeader(IdentityController.SESSION_HEADER, token);
+            return request;
+        };
+    }
+
     private static RequestPostProcessor svc() {
         return request -> {
             request.addHeader("X-Lelexue-Caller", "math");
@@ -48,7 +59,7 @@ class MinorStateApiTest {
 
     @Test
     void studentDefaultsToMinorWithRestrictions() throws Exception {
-        mvc.perform(get("/api/identity/accounts/m-s1/minor-state").with(svc()))
+        mvc.perform(get("/api/identity/accounts/m-s1/minor-state").with(svc()).with(as("m-s1", AccountKind.STUDENT)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.minor").value(true))
                 .andExpect(jsonPath("$.source").value("default"))
@@ -57,7 +68,7 @@ class MinorStateApiTest {
 
     @Test
     void parentIsAdult() throws Exception {
-        mvc.perform(get("/api/identity/accounts/m-p1/minor-state").with(svc()))
+        mvc.perform(get("/api/identity/accounts/m-p1/minor-state").with(svc()).with(as("m-p1", AccountKind.PARENT)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.minor").value(false))
                 .andExpect(jsonPath("$.source").value("adult"))
@@ -69,7 +80,7 @@ class MinorStateApiTest {
         mvc.perform(put("/api/identity/parents/m-p1/students/m-s1/profile").with(svc())
                 .contentType(MediaType.APPLICATION_JSON).content("{\"birthYear\":1990}"))
                 .andExpect(status().isOk());
-        mvc.perform(get("/api/identity/accounts/m-s1/minor-state").with(svc()))
+        mvc.perform(get("/api/identity/accounts/m-s1/minor-state").with(svc()).with(as("m-s1", AccountKind.STUDENT)))
                 .andExpect(jsonPath("$.minor").value(false))
                 .andExpect(jsonPath("$.source").value("birthYear"));
     }
@@ -80,7 +91,7 @@ class MinorStateApiTest {
         mvc.perform(put("/api/identity/parents/m-p1/students/m-s1/profile").with(svc())
                 .contentType(MediaType.APPLICATION_JSON).content("{\"birthYear\":" + year + "}"))
                 .andExpect(status().isOk());
-        mvc.perform(get("/api/identity/accounts/m-s1/minor-state").with(svc()))
+        mvc.perform(get("/api/identity/accounts/m-s1/minor-state").with(svc()).with(as("m-s1", AccountKind.STUDENT)))
                 .andExpect(jsonPath("$.minor").value(true))
                 .andExpect(jsonPath("$.source").value("birthYear"));
     }
@@ -99,7 +110,7 @@ class MinorStateApiTest {
 
     @Test
     void unknownUserIs404AndMissingServiceKeyIsRejected() throws Exception {
-        mvc.perform(get("/api/identity/accounts/nobody/minor-state").with(svc()))
+        mvc.perform(get("/api/identity/accounts/nobody/minor-state").with(svc()).with(as("nobody", AccountKind.STUDENT)))
                 .andExpect(status().isNotFound());
         mvc.perform(get("/api/identity/accounts/m-s1/minor-state"))
                 .andExpect(status().is4xxClientError());

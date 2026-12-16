@@ -40,6 +40,22 @@ public class IdentityController {
         this.studentLoginEnabled = studentLoginEnabled;
     }
 
+    /** 会话令牌请求头（S-48-a）。 */
+    public static final String SESSION_HEADER = "X-Lelexue-Session-Token";
+
+    /**
+     * S-48-a：accounts/{userId}/ 查询接口要求有效会话，且令牌对应 UserId 与路径一致。
+     * 无令牌、过期、已撤销 → 401 invalid_session；令牌有效但属于他人 → 403 forbidden。
+     * 不默认放行家长查看孩子与服务间调用：服务密钥只证明调用方是哪个服务，不代表用户本人。
+     * 其他服务（如 data-platform）复用同一核对方式：SessionService.validate(token) 取会话后比对 session.userId()。
+     */
+    private void requireOwnSession(String token, String userId) {
+        SessionService.Session session = sessions.validate(token);
+        if (!session.userId().equals(userId)) {
+            throw new IdentityException(IdentityException.FORBIDDEN, "session does not belong to this account");
+        }
+    }
+
     @PostMapping("/parents")
     @ResponseStatus(HttpStatus.CREATED)
     public Map<String, String> registerParent(@RequestBody RegisterParentRequest body) {
@@ -80,7 +96,9 @@ public class IdentityController {
 
     /** 未成年人模式状态（S-36-b）。 */
     @GetMapping("/accounts/{userId}/minor-state")
-    public MinorState minorState(@PathVariable String userId) {
+    public MinorState minorState(@PathVariable String userId,
+                                 @RequestHeader(value = SESSION_HEADER, required = false) String token) {
+        requireOwnSession(token, userId);
         return service.getMinorState(userId);
     }
 
@@ -88,7 +106,9 @@ public class IdentityController {
 
     /** 按用户下发防沉迷时长配置（S-46-b）。数值由运营配置，无默认值；不适用或未配置时 404。 */
     @GetMapping("/accounts/{userId}/playtime-config")
-    public IdentityService.PlaytimeConfig playtimeConfig(@PathVariable String userId) {
+    public IdentityService.PlaytimeConfig playtimeConfig(@PathVariable String userId,
+                                                         @RequestHeader(value = SESSION_HEADER, required = false) String token) {
+        requireOwnSession(token, userId);
         return service.getPlaytimeConfig(userId);
     }
 
@@ -122,7 +142,9 @@ public class IdentityController {
     }
 
     @GetMapping("/accounts/{userId}/entitlement")
-    public EntitlementResponse entitlement(@PathVariable String userId) {
+    public EntitlementResponse entitlement(@PathVariable String userId,
+                                           @RequestHeader(value = SESSION_HEADER, required = false) String token) {
+        requireOwnSession(token, userId);
         Entitlement e = service.getEntitlement(userId);
         return new EntitlementResponse(e.paid(), e.trialActive(), e.active());
     }
