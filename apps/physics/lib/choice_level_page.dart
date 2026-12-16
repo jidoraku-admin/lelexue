@@ -14,7 +14,11 @@ class ChoiceLevelPage extends StatefulWidget {
     required this.level,
     this.story,
     this.onFinished,
+    this.onGoLearn,
   });
+
+  /// 回到本课学习（PH-IN-15）：参数为落点屏号；为空则不显示「先去学」入口。
+  final void Function(int screen)? onGoLearn;
 
   /// 做完全部题目时回调一次（PH-IN-10：按课记录已通过步骤）。
   final VoidCallback? onFinished;
@@ -91,6 +95,12 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
       appBar: AppBar(
         title: Text(widget.level.title),
         actions: [
+          if (widget.onGoLearn != null)
+            TextButton(
+              key: const Key('practice-go-learn'),
+              onPressed: () => widget.onGoLearn!(0),
+              child: const Text('先去学'),
+            ),
           if (story != null)
             TextButton(
               key: const Key('echo-story-open'),
@@ -166,6 +176,12 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
             style: TextStyle(
               color: correct ? Colors.green[800] : Colors.red[800],
             ),
+          ),
+        if (chosen != null && !correct && widget.onGoLearn != null)
+          TextButton(
+            key: const Key('practice-back-to-learn'),
+            onPressed: () => widget.onGoLearn!(0),
+            child: const Text('回到学习'),
           ),
         const Spacer(),
         LampGuide(controller: _lamp, hintText: '先想：题目问的是什么量？'),
