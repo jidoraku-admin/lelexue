@@ -16,7 +16,9 @@ import 'build/fraction_page.dart';
 import 'build/length_page.dart';
 import 'build/occlusion_page.dart';
 import 'layout/math_layout.dart';
+import 'learn/learn_data.dart';
 import 'learn/learn_state.dart';
+import 'learn/practice_shell.dart';
 import 'mastery/mastery_publisher.dart';
 import 'mastery/mastery_tracker.dart';
 import 'progress/math_progress.dart';
@@ -316,12 +318,21 @@ class _MathEntryState extends State<MathEntry> {
     }
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => Scaffold(
-          appBar: AppBar(title: Text(kind.label)),
+        builder: (_) => PracticeShell(
+          title: kind.label,
           body: body,
+          learn: _readLearnLesson(lesson),
+          onLearned: () => _markLearned(learnLessonId(lesson)),
         ),
       ),
     );
+  }
+
+  // 本课学习数据；没有或损坏时返回 null（练习页不显示「回到学习」）。
+  Future<LearnLesson?> _readLearnLesson(LessonSpec lesson) async {
+    final raw = await _readLearnSource(lesson.unitNo);
+    if (raw == null) return null;
+    return parseLearnUnit(raw)[learnLessonId(lesson)];
   }
 
   // MA-40-a：关卡内的工具入口；未开放时提示升级条件，不进入。
