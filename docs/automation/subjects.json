@@ -4,7 +4,7 @@
     {
       "key": "shared",
       "label": "共通",
-      "issue": 3137,
+      "issue": 3293,
       "branch_prefix": "feat/shared-",
       "enabled": true,
       "parallel": true,
@@ -23,7 +23,7 @@
     {
       "key": "english",
       "label": "英语",
-      "issue": 2858,
+      "issue": 3435,
       "branch_prefix": "feat/english-",
       "enabled": true,
       "parallel": true,
