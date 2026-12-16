@@ -3,10 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../data/device_recorder.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
-import '../domain/phonics.dart';
+import '../domain/phonics_split.dart';
 import '../domain/read_along.dart';
 import '../domain/unit.dart';
-import 'phonics_word_view.dart';
+import 'phonics_split_view.dart';
 
 /// 平台还没有接入录音插件时的默认录音器：权限视为被拒，不影响其他学习。
 class UnavailableRecorder implements Recorder {
@@ -30,14 +30,10 @@ class ReadAlongPage extends StatefulWidget {
     super.key,
     required this.words,
     this.recorder = const UnavailableRecorder(),
-    this.phonics,
   });
 
   final List<String> words;
   final Recorder recorder;
-
-  /// 拼读拆分表；有表且词在表中时，单词按字母组合分色并标发音。
-  final PhonicsTable? phonics;
 
   @override
   State<ReadAlongPage> createState() => _ReadAlongPageState();
@@ -90,8 +86,8 @@ class _ReadAlongPageState extends State<ReadAlongPage> {
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
-                  if (widget.phonics?.split(word) != null)
-                    PhonicsWordView(word: word, table: widget.phonics),
+                  if (phonicsFor(word) case final parts?)
+                    PhonicsSplitView(parts: parts),
                   const SizedBox(height: 16),
                   ..._controls(),
                   if (_notice != null)
@@ -184,9 +180,6 @@ class _ReadAlongGamePageState extends State<ReadAlongGamePage> {
   late final Future<Unit> _future = const UnitRepository().load(
     widget.assetPath,
   );
-  late final Future<PhonicsTable?> _phonics = loadPhonicsTable()
-      .then<PhonicsTable?>((t) => t)
-      .catchError((_) => null);
   late final Recorder _recorder = widget.recorder ?? DeviceRecorder();
 
   @override
@@ -202,17 +195,12 @@ class _ReadAlongGamePageState extends State<ReadAlongGamePage> {
       future: _future,
       builder: (context, snapshot) {
         if (snapshot.hasData) {
-          return FutureBuilder<PhonicsTable?>(
-            future: _phonics,
-            builder: (context, ph) => ReadAlongPage(
-              key: ValueKey(ph.data == null),
-              words: snapshot.data!.words
-                  .map((w) => w.en)
-                  .take(widget.maxWords)
-                  .toList(),
-              recorder: _recorder,
-              phonics: ph.data,
-            ),
+          return ReadAlongPage(
+            words: snapshot.data!.words
+                .map((w) => w.en)
+                .take(widget.maxWords)
+                .toList(),
+            recorder: _recorder,
           );
         }
         return Scaffold(
