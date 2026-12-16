@@ -4,9 +4,15 @@ import '../data/progress_store.dart';
 import '../data/question_type_bank.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
+import '../data/english_assets.dart';
+import '../domain/learn_content.dart';
+import '../domain/learn_script.dart';
 import '../domain/lesson_catalog.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
+import 'learn_cards_page.dart';
+import 'learn_flow_page.dart';
+import 'knowledge_album_page.dart';
 import 'level_page.dart';
 import 'question_router.dart';
 import 'unit_map_page.dart';
@@ -28,7 +34,14 @@ class LessonListPage extends StatefulWidget {
 }
 
 class _Loaded {
-  const _Loaded(this.unit, this.progress, this.store, this.banks);
+  const _Loaded(
+    this.unit,
+    this.progress,
+    this.store,
+    this.banks, [
+    this.scripts = const {},
+  ]);
+  final Map<int, LessonScript> scripts;
   final Map<String, String> banks;
   final Unit unit;
   final Progress progress;
@@ -44,7 +57,14 @@ class _LessonListPageState extends State<LessonListPage> {
     final banks = await const QuestionTypeBankRepository().load(
       widget.assetPath,
     );
-    return _Loaded(unit, await store.load(), store, banks);
+    var scripts = const <int, LessonScript>{};
+    final asset = learnScriptAsset(unit.code);
+    if (asset != null) {
+      try {
+        scripts = parseLearnScripts(await englishBundle.loadString(asset));
+      } catch (_) {}
+    }
+    return _Loaded(unit, await store.load(), store, banks, scripts);
   }
 
   void _reload() {
@@ -54,7 +74,92 @@ class _LessonListPageState extends State<LessonListPage> {
     });
   }
 
-  Future<void> _openStep(_Loaded d, LessonStep step) async {
+  /// 回链落点：取该类型第一屏，找不到回首屏。
+  int _screenIndexOf(LessonScript s, LearnScreenType? t) {
+    if (t == null) return 0;
+    final i = s.screens.indexWhere((e) => e.type == t);
+    return i < 0 ? 0 : i;
+  }
+
+  /// 打开本课学习关；点「学完了」后记录课号并刷新。
+  Future<void> _openLearn(
+    _Loaded d,
+    Lesson lesson, {
+    LearnScreenType? startAt,
+  }) async {
+    final content = learnContentForUnit(d.unit.code);
+    if (content == null) return;
+    Future<void> done() async {
+      d.progress.markLearned(lesson.number);
+      await d.store.save(d.progress);
+    }
+
+    // 有分屏学习数据的单元走学习关播放；没有就退回讲解卡。
+    LessonScript? script;
+    final asset = learnScriptAsset(d.unit.code);
+    if (asset != null) {
+      try {
+        script = parseLearnScripts(
+          await englishBundle.loadString(asset),
+        )[lesson.number];
+      } catch (_) {
+        script = null;
+      }
+    }
+    if (!mounted) return;
+    await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => script != null
+            ? LearnFlowPage(
+                script: script,
+                onComplete: done,
+                initialScreen: _screenIndexOf(script, startAt),
+              )
+            : LearnCardsPage(content: content, onComplete: done),
+      ),
+    );
+    if (mounted) _reload();
+  }
+
+  List<KnowledgeCard> _albumCards(_Loaded d) {
+    final lessons = lessonsOf(d.unit, banks: d.banks);
+    return [
+      for (final l in lessons)
+        if (d.scripts[l.number] != null)
+          KnowledgeCard(
+            lessonNumber: l.number,
+            keyPoints: d.scripts[l.number]!.keyPoints,
+            learned: lessonLearned(d.progress, l, unit: d.unit),
+          ),
+    ];
+  }
+
+  String _albumLabel(_Loaded d) {
+    final cards = _albumCards(d);
+    final star = knowledgeAlbumComplete(cards) ? ' ★' : '';
+    return '卡册 ${knowledgeCardsCollected(cards)}/${cards.length}$star';
+  }
+
+  Future<void> _openAlbum(_Loaded d) => Navigator.of(context).push<void>(
+    MaterialPageRoute(
+      builder: (_) => KnowledgeAlbumPage(
+        unitTitle: '${d.unit.code} ${d.unit.title}',
+        cards: _albumCards(d),
+      ),
+    ),
+  );
+
+  Future<void> _openStep(_Loaded d, Lesson lesson, LessonStep step) async {
+    if (lessonNeedsLearnFirst(
+      d.progress,
+      lesson,
+      unit: d.unit,
+      hasLearnContent: learnContentForUnit(d.unit.code) != null,
+    )) {
+      // 首次进课先学（设计 §3）：先开学习关，学完再点练习。
+      await _openLearn(d, lesson);
+      return;
+    }
     if (step.isBank) {
       await Navigator.of(context).push<void>(
         MaterialPageRoute(
@@ -79,6 +184,17 @@ class _LessonListPageState extends State<LessonListPage> {
           characters: d.unit.characters,
           knowledgePoints: d.unit.knowledgePoints,
           unitAssetPath: widget.assetPath,
+          onGoLearn: learnContentForUnit(d.unit.code) == null
+              ? null
+              : () => _openLearn(d, lesson),
+          // 词题回单词屏，句型与运用题回句型屏（设计 §3）。
+          onBackToLearn: (stage) => _openLearn(
+            d,
+            lesson,
+            startAt: stage == Stage.word
+                ? LearnScreenType.vocab
+                : LearnScreenType.pattern,
+          ),
         ),
       ),
     );
@@ -95,6 +211,12 @@ class _LessonListPageState extends State<LessonListPage> {
           appBar: AppBar(
             title: Text(d == null ? '' : '${d.unit.code} ${d.unit.title}'),
             actions: [
+              if (d != null && d.scripts.isNotEmpty)
+                TextButton(
+                  key: const ValueKey<String>('open-knowledge-album'),
+                  onPressed: () => _openAlbum(d),
+                  child: Text(_albumLabel(d)),
+                ),
               TextButton(
                 key: const ValueKey<String>('open-unit-overview'),
                 onPressed: () async {
@@ -178,6 +300,23 @@ class _LessonListPageState extends State<LessonListPage> {
               ],
             ),
             const SizedBox(height: 8),
+            if (learnContentForUnit(d.unit.code) != null) ...[
+              FilledButton.icon(
+                key: ValueKey<String>('learn-${lesson.number}'),
+                icon: Icon(
+                  lessonLearned(d.progress, lesson, unit: d.unit)
+                      ? Icons.check_circle
+                      : Icons.menu_book,
+                ),
+                label: const Text('学'),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(120, 48),
+                  textStyle: const TextStyle(fontSize: 16),
+                ),
+                onPressed: () => _openLearn(d, lesson),
+              ),
+              const SizedBox(height: 8),
+            ],
             if (lesson.steps.isEmpty)
               const Text('本课题目待补充')
             else
@@ -216,7 +355,7 @@ class _LessonListPageState extends State<LessonListPage> {
         minimumSize: const Size(120, 48),
         textStyle: const TextStyle(fontSize: 16),
       ),
-      onPressed: unlocked ? () => _openStep(d, step) : null,
+      onPressed: unlocked ? () => _openStep(d, lessons[i], step) : null,
     );
   }
 }

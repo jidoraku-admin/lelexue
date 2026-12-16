@@ -28,12 +28,18 @@ void main() {
 
   testWidgets('四个状态可独立预览，热源提示带安全条', (tester) async {
     for (final s in GuideState.values) {
-      await tester.pumpWidget(MaterialApp(
-          home: Scaffold(body: GuideBeaker(state: s, heat: true))));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: GuideBeaker(state: s, heat: true)),
+        ),
+      );
       expect(find.byKey(const Key('guide-beaker')), findsOneWidget);
     }
-    await tester.pumpWidget(MaterialApp(
-        home: Scaffold(body: GuideBeaker(state: GuideState.hint, heat: true))));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: GuideBeaker(state: GuideState.hint, heat: true)),
+      ),
+    );
     expect(find.byKey(const Key('guide-safety')), findsOneWidget);
     expect(find.textContaining('不直视强光'), findsOneWidget);
   });
@@ -42,12 +48,20 @@ void main() {
     final service = buildGuideBeakerAnimationService();
     expect(service.isAvailable(guideBeakerKey), isTrue);
     expect(guideBeakerKey.value, 'chemistry.c1.guide_beaker');
-    await tester.pumpWidget(MaterialApp(
+    await tester.pumpWidget(
+      MaterialApp(
         home: Scaffold(
-            body: GuideBeaker(state: GuideState.idle, service: service))));
-    await tester.pumpWidget(MaterialApp(
+          body: GuideBeaker(state: GuideState.idle, service: service),
+        ),
+      ),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
         home: Scaffold(
-            body: GuideBeaker(state: GuideState.cheer, service: service))));
+          body: GuideBeaker(state: GuideState.cheer, service: service),
+        ),
+      ),
+    );
     expect(find.byKey(const Key('guide-stars')), findsOneWidget);
     await tester.pumpWidget(const MaterialApp(home: Scaffold()));
   });

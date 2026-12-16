@@ -1,0 +1,205 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../data/speech_player.dart';
+import '../domain/learn_script.dart';
+import '../domain/phonics_split.dart';
+import 'phonics_split_view.dart';
+
+/// 学习关分屏播放（EN-T-244，设计 §1）：一屏只做一件事，可上一屏、下一屏、跳过。
+/// 最后一屏是「本课要点」，点「学完了，去练习」回调 [onComplete] 并返回 true。
+class LearnFlowPage extends StatefulWidget {
+  const LearnFlowPage({
+    super.key,
+    required this.script,
+    this.onComplete,
+    this.initialScreen = 0,
+  });
+
+  final LessonScript script;
+  final Future<void> Function()? onComplete;
+
+  /// 起始屏号（答错回链用）；越界按首屏或要点屏处理。
+  final int initialScreen;
+
+  @override
+  State<LearnFlowPage> createState() => _LearnFlowPageState();
+}
+
+class _LearnFlowPageState extends State<LearnFlowPage> {
+  final SpeechPlayer _speech = SpeechPlayer();
+  late int _index = widget.initialScreen.clamp(0, widget.script.screens.length);
+  int _wrong = 0;
+  bool _checkPassed = false;
+
+  List<LearnScreen> get _screens => widget.script.screens;
+  bool get _onPoints => _index >= _screens.length;
+
+  @override
+  void dispose() {
+    _speech.dispose();
+    super.dispose();
+  }
+
+  void _go(int to) => setState(() {
+    _index = to.clamp(0, _screens.length);
+    _wrong = 0;
+    _checkPassed = false;
+  });
+
+  Future<void> _finish() async {
+    await widget.onComplete?.call();
+    if (mounted) Navigator.of(context).pop(true);
+  }
+
+  void _answer(LearnCheck c, int i) {
+    if (i == c.answer) {
+      setState(() => _checkPassed = true);
+      return;
+    }
+    _wrong++;
+    if (_wrong >= 2) {
+      // 两次答错也放行，不卡人（设计 §1④）。
+      setState(() => _checkPassed = true);
+      return;
+    }
+    // 答错重放对应屏，不计分。
+    final back = c.replayScreen.clamp(0, _screens.length - 1);
+    setState(() {
+      _index = back;
+      _checkPassed = false;
+    });
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('再看一遍这一屏，然后回来试试。')));
+  }
+
+  bool get _canNext {
+    final s = _screens[_index];
+    return s.type != LearnScreenType.check || _checkPassed;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final total = _screens.length + 1;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('学习 ${_index + 1}/$total'),
+        actions: [
+          TextButton(
+            key: const Key('learn-skip'),
+            onPressed: _onPoints ? null : () => _go(_screens.length),
+            child: const Text('跳过本课学习'),
+          ),
+        ],
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Expanded(child: SingleChildScrollView(child: _body(context))),
+            Row(
+              children: [
+                OutlinedButton(
+                  key: const Key('learn-prev'),
+                  onPressed: _index == 0 ? null : () => _go(_index - 1),
+                  child: const Text('上一屏'),
+                ),
+                const Spacer(),
+                if (!_onPoints)
+                  FilledButton(
+                    key: const Key('learn-next'),
+                    onPressed: _canNext ? () => _go(_index + 1) : null,
+                    child: const Text('下一屏'),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    if (_onPoints) {
+      return Column(
+        key: const Key('learn-points'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('本课要点', style: t.titleLarge),
+          const SizedBox(height: 8),
+          for (final p in widget.script.keyPoints)
+            Card(child: ListTile(title: Text(p))),
+          const SizedBox(height: 16),
+          FilledButton(
+            key: const Key('learn-complete'),
+            onPressed: _finish,
+            child: const Text('学完了，去练习'),
+          ),
+        ],
+      );
+    }
+    final s = _screens[_index];
+    return Column(
+      key: Key('learn-screen-$_index'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(s.text, style: t.titleMedium),
+        if (s.words.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final w in s.words)
+                ActionChip(
+                  avatar: const Icon(Icons.volume_up, size: 18),
+                  label: Text(w),
+                  onPressed: () => _speech.speak(w),
+                ),
+            ],
+          ),
+          // 拼读拆分（EN-T-255 ①）：字母组合与发音一一对应、分色显示。
+          for (final w in s.words)
+            if (phonicsFor(w) case final parts?)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: PhonicsSplitView(
+                  key: Key('learn-phonics-$w'),
+                  parts: parts,
+                ),
+              ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              icon: const Icon(Icons.slow_motion_video),
+              label: const Text('慢速听'),
+              onPressed: () async {
+                for (final w in s.words) {
+                  await _speech.speakSlow(w);
+                }
+              },
+            ),
+          ),
+        ],
+        if (s.check != null) ...[
+          const SizedBox(height: 12),
+          Text(s.check!.prompt, style: t.titleMedium),
+          for (var i = 0; i < s.check!.options.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: OutlinedButton(
+                key: Key('learn-option-$i'),
+                onPressed: _checkPassed ? null : () => _answer(s.check!, i),
+                child: Text(s.check!.options[i]),
+              ),
+            ),
+          if (_checkPassed)
+            const Padding(
+              padding: EdgeInsets.only(top: 8),
+              child: Text('好了，点「下一屏」看本课要点。'),
+            ),
+        ],
+      ],
+    );
+  }
+}

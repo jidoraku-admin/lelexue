@@ -1,0 +1,57 @@
+{
+  "source": "人教版八年级上册第3章「物态变化」（课本内容提要自写，不含课本原文；依据 docs/data/physics-g8a-ch02-06-knowledge-check.md；0003/0012）",
+  "authored_by": "ai",
+  "chapter": 3,
+  "lessons": [
+    {
+      "lessonId": "ch03-l1",
+      "screens": [
+        {"type": "phenomenon", "text": "手摸冷水和热水，感觉不一样，可手感不准。想知道冷热到底是多少，要靠什么？"},
+        {"type": "sim", "simId": "ch03_thermometer", "text": "把温度计放进不同的水里，先猜液柱会升到哪里，再读数。"},
+        {"type": "card", "text": "液体温度计利用液体热胀冷缩的性质制成。摄氏温度规定：标准大气压下冰水混合物为 0 摄氏度，沸水为 100 摄氏度。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "液体温度计是根据什么原理制成的？", "options": ["液体的热胀冷缩", "液体的颜色变化", "液体的蒸发"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["温度表示物体的冷热程度", "温度计利用液体热胀冷缩", "冰水混合物是 0 摄氏度", "沸水是 100 摄氏度（标准大气压）"]}
+      ]
+    },
+    {
+      "lessonId": "ch03-l2",
+      "screens": [
+        {"type": "phenomenon", "text": "冰块放在桌上会变成水，蜡烛烧一会儿也会软、会流。它们熔化时一样吗？"},
+        {"type": "sim", "simId": "ch03_melting_observation", "text": "给冰和蜡慢慢加热，先猜温度怎么变，再看记录出来的曲线。"},
+        {"type": "card", "text": "晶体熔化时温度保持不变，有固定的熔点；非晶体熔化时温度不断上升，没有固定的熔点。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "冰熔化过程中，继续加热，它的温度会怎样？", "options": ["保持不变", "不断升高", "不断降低"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["物质由固态变液态叫熔化", "晶体有固定的熔点", "非晶体没有固定的熔点", "晶体熔化要吸热但温度不变"]}
+      ]
+    },
+    {
+      "lessonId": "ch03-l3",
+      "screens": [
+        {"type": "phenomenon", "text": "烧水时，壶底先冒小泡，后来整锅水翻滚。继续加热，水温还会升高吗？"},
+        {"type": "sim", "simId": "ch03_boiling_observation", "text": "给水加热，先猜沸腾后温度会怎样，再看温度曲线。"},
+        {"type": "card", "text": "液体沸腾时温度保持不变，这个温度叫沸点，但需要持续吸热。气体变成液体叫液化，会放出热量。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "水沸腾以后，撤掉火，沸腾会怎样？", "options": ["停止沸腾", "继续沸腾", "越沸越厉害"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["液体变气体叫汽化", "沸腾时温度保持不变", "沸腾需要持续吸热", "气体变液体叫液化"]}
+      ]
+    },
+    {
+      "lessonId": "ch03-l4",
+      "screens": [
+        {"type": "phenomenon", "text": "冬天的窗玻璃内侧会结上一层冰花，衣柜里的樟脑丸放久了会变小。它们没有变成水，去哪了？"},
+        {"type": "sim", "simId": "ch03_sublimation", "text": "看一看碘从固态直接变气态的演示，先猜中间有没有变成液体。"},
+        {"type": "card", "text": "固态直接变成气态叫升华，气态直接变成固态叫凝华。水在自然界里按固、液、气三态循环。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "冬天窗玻璃上的冰花是什么变化形成的？", "options": ["凝华", "升华", "熔化"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["固态直接变气态叫升华", "气态直接变固态叫凝华", "升华要吸热，凝华要放热", "水的三态循环形成云、雨、雪"]}
+      ]
+    },
+    {
+      "lessonId": "ch03-l5",
+      "screens": [
+        {"type": "phenomenon", "text": "厨房里有很多物态变化：冰箱里的冰、锅里冒的白气、结在锅盖上的水珠。"},
+        {"type": "sim", "simId": "ch03_kitchen_workshop", "text": "找一找厨房里的几个场景，先猜每一个是什么物态变化，再核对。"},
+        {"type": "card", "text": "判断一个现象，先看变化前后各是什么状态，再对应熔化、凝固、汽化、液化、升华、凝华，并想一想怎样改进。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "锅盖上的小水珠是怎么来的？", "options": ["水蒸气遇冷液化", "水熔化", "水凝固"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["先看变化前后各是什么状态", "再对应六种物态变化", "分清吸热还是放热", "可以提出改进厨房做法的建议"]}
+      ]
+    }
+  ]
+}

@@ -293,3 +293,22 @@ bool lessonStepUnlocked(
   }
   return !firstLessonLocked;
 }
+
+/// 本课学习关是否已学（EN-T-244，依据 docs/product/english-learn-first-design.md 第 3 节）。
+/// 有学习记录，或老用户该课已有星级，视为已学。
+bool lessonLearned(Progress p, Lesson lesson, {Unit? unit}) {
+  if (p.hasLearned(lesson.number)) return true;
+  return lessonStars(p, lesson, unit: unit) > 0;
+}
+
+/// 练习是否要先去学：该单元有学习内容、本课未学，且未开 LELEXUE_UNLOCK_ALL。
+bool lessonNeedsLearnFirst(
+  Progress p,
+  Lesson lesson, {
+  Unit? unit,
+  required bool hasLearnContent,
+  bool unlockAll = englishUnlockAll,
+}) {
+  if (unlockAll || !hasLearnContent) return false;
+  return !lessonLearned(p, lesson, unit: unit);
+}

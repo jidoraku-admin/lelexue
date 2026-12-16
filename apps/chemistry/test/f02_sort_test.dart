@@ -94,10 +94,7 @@ void main() {
       () => parseSortQuestions(raw('甲', '["a","b","c"]', '', '加热')),
       throwsFormatException,
     );
-    expect(
-      parseSortQuestions(raw('甲', '["a","b","c"]', '小心', '加热')).length,
-      1,
-    );
+    expect(parseSortQuestions(raw('甲', '["a","b","c"]', '小心', '加热')).length, 1);
   });
 
   testWidgets('页面：先读安全提示，再显示排序区', (tester) async {
