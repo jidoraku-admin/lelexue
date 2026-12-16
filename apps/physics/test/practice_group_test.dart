@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/core/chapter_progress.dart';
 import 'package:lelexue_physics/choice_level_page.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,5 +42,33 @@ void main() {
     await t.tap(find.byKey(const Key('choice-option-0')));
     await t.pump(const Duration(seconds: 2));
     expect(find.text('第 1 / 2 题'), findsOneWidget);
+  });
+
+  testWidgets('随时可停不丢进度：回调已答题数，并从该题继续', (t) async {
+    final seen = <int>[];
+    await t.pumpWidget(
+      MaterialApp(
+        home: ChoiceLevelPage(level: _level, onProgress: seen.add),
+      ),
+    );
+    await t.tap(find.byKey(const Key('choice-option-0')));
+    await t.pump();
+    await t.tap(find.text('下一题'));
+    await t.pump();
+    expect(seen, [1]);
+    await t.pumpWidget(
+      MaterialApp(
+        home: ChoiceLevelPage(level: _level, initialIndex: 1),
+      ),
+    );
+    expect(find.text('第 2 / 2 题'), findsOneWidget);
+  });
+
+  test('ChapterProgress.partial 序列化往返；做完该关即清除', () {
+    const k = 'ch01-l1:t';
+    final p = const ChapterProgress().withPartial(k, 2);
+    expect(ChapterProgress.tryParse(p.toJson())!.partial, {k: 2});
+    expect(p.withLessonStep(1, 1, 't').partial, isEmpty);
+    expect(const ChapterProgress().toJson().contains('partial'), isFalse);
   });
 }

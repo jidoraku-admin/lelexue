@@ -17,7 +17,13 @@ class ChoiceLevelPage extends StatefulWidget {
     this.story,
     this.onFinished,
     this.onGoLearn,
+    this.initialIndex = 0,
+    this.onProgress,
   });
+
+  /// 随时可停不丢进度：从第几题继续（已越界则从头），每答完一题回调已答题数。
+  final int initialIndex;
+  final void Function(int answered)? onProgress;
 
   /// 回到本课学习（PH-IN-15）：参数为落点屏号；为空则不显示「先去学」入口。
   final void Function(int screen)? onGoLearn;
@@ -43,7 +49,10 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
   Timer? _autoNext;
   int _streak = 0;
   int _bestStreak = 0;
-  int _index = 0;
+  late int _index = widget.initialIndex > 0 &&
+          widget.initialIndex < widget.level.questions.length
+      ? widget.initialIndex
+      : 0;
   int? _chosen;
   final LampController _lamp = LampController();
 
@@ -99,7 +108,11 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
       _index++;
       _chosen = null;
     });
-    if (_finished) widget.onFinished?.call();
+    if (_finished) {
+      widget.onFinished?.call();
+    } else if (_index < widget.level.questions.length) {
+      widget.onProgress?.call(_index);
+    }
   }
 
   // 弹层可选观看，跳过或播完都不影响进度（视觉健康 0043）。
