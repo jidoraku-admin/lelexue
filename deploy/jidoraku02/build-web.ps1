@@ -32,6 +32,22 @@ function Build-App([string]$app, [string]$base, [string]$sub) {
   Copy-Item -Recurse -Force (Join-Path $root "apps\$app\build\web\*") $dest
 }
 
+# 入口脚本加内容版本号：Cloudflare 对 .js 下发 4 小时浏览器缓存，不加版本号时发布后仍会运行旧的 main.dart.js。
+# index.html 每次都会重新校验，由它带出新版本号。
+function Set-EntryVersion([string]$dir) {
+  $utf8 = New-Object Text.UTF8Encoding $false
+  $edits = @(
+    @('main.dart.js', 'flutter_bootstrap.js', '"mainJsPath":"main.dart.js"', '"mainJsPath":"main.dart.js?v={0}"'),
+    @('flutter_bootstrap.js', 'index.html', 'src="flutter_bootstrap.js"', 'src="flutter_bootstrap.js?v={0}"'))
+  foreach ($e in $edits) {
+    $v = (Get-FileHash (Join-Path $dir $e[0]) -Algorithm SHA256).Hash.Substring(0, 12).ToLower()
+    $file = Join-Path $dir $e[1]
+    $text = [IO.File]::ReadAllText($file, $utf8)
+    if (-not $text.Contains($e[2])) { throw "$file 中没有 $($e[2])，无法加版本号" }
+    [IO.File]::WriteAllText($file, $text.Replace($e[2], $e[3].Replace('{0}', $v)), $utf8)
+  }
+}
+
 if (Test-Path $Out) { Remove-Item -Recurse -Force $Out }
 New-Item -ItemType Directory -Force $Out | Out-Null
 Build-App 'hub' '/' ''
@@ -40,6 +56,8 @@ foreach ($s in $subjects) {
   if (Test-Path (Join-Path $root "apps\$s\web\index.html")) { Build-App $s "/$s/" $s; $built += $s }
   else { Write-Host "跳过 ${s}：apps/$s/web/index.html 不存在" }
 }
+Set-EntryVersion $Out
+foreach ($s in $built) { Set-EntryVersion (Join-Path $Out $s) }
 # 学科子路径的预览回退保留；hub 不加根回退，并放一个 404.html。
 # 原因：学科资源先按 assets/... 读、读不到（404）再改读 packages/lelexue_<学科>/...（如 english_assets.dart）。
 # 根回退或 Pages 的单页模式（没有顶层 404.html 时自动开启）会把缺失资源回成 index.html（200），
