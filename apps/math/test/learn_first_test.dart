@@ -119,6 +119,21 @@ void main() {
     expect(find.byKey(const Key('lesson-step-learn')), findsNothing);
   });
 
+  testWidgets('练习页有「回到学习」，点开重看后返回练习页', (tester) async {
+    await tester.pumpWidget(_app(unlockAll: true));
+    await tester.pumpAndSettle();
+    await _openLesson1(tester);
+    await _tap(tester, 'lesson-step-observe');
+    expect(find.byKey(const Key('practice-back-to-learn')), findsOneWidget);
+    await _tap(tester, 'practice-back-to-learn');
+    expect(find.byKey(const Key('learn-screen')), findsOneWidget);
+    expect(find.text('视视的问题'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('learn-screen')), findsNothing);
+    expect(find.byKey(const Key('practice-back-to-learn')), findsOneWidget);
+  });
+
   testWidgets('学完收入知识卡册，重启后仍保留', (tester) async {
     final storage = InMemoryProgressStorage();
     final user = UserId('learn-persist');
