@@ -44,7 +44,12 @@ MathEntry mathEntryForTest({
     onExit: onExit ?? () {},
     storage: storage,
     loadUnit01Source: loadUnit01Source,
-    loadAsset: (f) async => extraAssets[f] ?? File(f).readAsStringSync(),
+    loadAsset: (f) async =>
+        extraAssets[f] ??
+        // 旧练习测试不走「先学后练」：学习数据默认置空，需要时用 extraAssets 注入。
+        (f.startsWith('assets/learn/')
+            ? '{"lessons":[]}'
+            : File(f).readAsStringSync()),
     loadBuildSource: file(buildItemsAssetPath),
     loadOcclusionSource: file(occlusionItemsAssetPath),
     loadLengthSource: file(lengthItemsAssetPath),

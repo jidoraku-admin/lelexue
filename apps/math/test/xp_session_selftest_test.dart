@@ -20,6 +20,10 @@ Future<void> _pumpEntry(WidgetTester tester) async {
         userId: UserId('dev-test'),
         onExit: () {},
         loadUnit01Source: () async => _source,
+        // 旧练习测试不走「先学后练」：学习数据置空。
+        loadAsset: (f) async => f.startsWith('assets/learn/')
+            ? '{"lessons":[]}'
+            : File(f).readAsStringSync(),
         playIsland1Intro: false,
         playIsland2Unlock: false,
       ),

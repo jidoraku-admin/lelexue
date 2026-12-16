@@ -105,7 +105,8 @@ void main() {
           userId: UserId('playtest-progression'),
           onExit: () {},
           loadUnit01Source: () async => _read(unitSpecFor(1)!.dataFile!),
-          loadAsset: (f) async => _read(f),
+          loadAsset: (f) async =>
+              f.startsWith('assets/learn/') ? '{"lessons":[]}' : _read(f),
         ),
       ),
     );
@@ -156,7 +157,8 @@ void main() {
         home: MathEntry(
           userId: UserId('playtest-locked'),
           onExit: () {},
-          loadAsset: (f) async => _read(f),
+          loadAsset: (f) async =>
+              f.startsWith('assets/learn/') ? '{"lessons":[]}' : _read(f),
         ),
       ),
     );
