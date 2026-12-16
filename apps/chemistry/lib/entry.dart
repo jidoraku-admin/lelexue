@@ -6,6 +6,7 @@ import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'config.dart';
+import 'data/server_sync.dart';
 import 'content/build_loader.dart';
 import 'content/chemistry_guide.dart';
 import 'content/display_name.dart';
@@ -60,12 +61,18 @@ Widget buildSubjectEntry({
   ProgressStorage? storage,
   // 掌握事件来源（C1-07-b，D-18d）。由平台出口提供后传入；未传入时学习进度页只显示本地计分。
   MasteryEventSource? masteryEvents,
+  // 会话令牌取值函数（hub-contract §9.1）：每次发请求时调用；不传或返回 null 时只存本地。
+  String? Function()? sessionToken,
+  // 测试用：覆盖服务端同步（默认按 LELEXUE_DATA_PLATFORM_BASE_URL 创建）。
+  ChemistryServerSync? serverSync,
 }) {
   return _ChemistryEntry(
     userId: userId,
     onExit: onExit,
     storage: storage,
     masteryEvents: masteryEvents,
+    sessionToken: sessionToken,
+    serverSync: serverSync,
   );
 }
 
@@ -89,7 +96,12 @@ class _ChemistryEntry extends StatefulWidget {
     required this.onExit,
     this.storage,
     this.masteryEvents,
+    this.sessionToken,
+    this.serverSync,
   });
+
+  final String? Function()? sessionToken;
+  final ChemistryServerSync? serverSync;
 
   final MasteryEventSource? masteryEvents;
 
@@ -111,9 +123,21 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   late final ChemistryScoring _scoring = ChemistryScoring(
     userId: widget.userId,
     reviewInterval: chemistryReviewInterval,
-    onChanged: () => _repo.save(_scoring),
+    onChanged: () {
+      _repo.save(_scoring);
+      _sync.sync(_scoring);
+    },
   );
-  late final Future<bool> _progressLoaded = _repo.load(_scoring);
+  late final ChemistryServerSync _sync =
+      widget.serverSync ??
+      ChemistryServerSync(
+        userId: widget.userId,
+        sessionToken: widget.sessionToken,
+      );
+  late final Future<bool> _progressLoaded = _repo.load(_scoring).then((ok) {
+    if (ok) _sync.sync(_scoring); // 启动时补传上次未成功的进度
+    return ok;
+  });
 
   // 单元清单与各单元题目从数据文件加载（0024，C2-00）。
   late final Future<_UnitsData> _units = _loadUnits(chemistryBundle);
