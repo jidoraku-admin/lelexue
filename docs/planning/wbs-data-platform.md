@@ -88,7 +88,7 @@
 | D-27-12 | 审核与合并 | 审核 | 审核 数据-12 产出（D-06d）：0018 证据、head sha、范围、设计定稿；通过即合并（0032） | 数据-37 | 12/10 | 12/10 | 已完成（PR #1598：D-06d 即 PR #1295 审核通过，已合并 merge 039ead50；范围仅 services/data-platform 新增 chemistry.json 与 1 个只读测试及 WBS 状态，未改化学目录；chemistry.json 1★/2★ 阈值 0.8、minCount 5、window=all 与 ChemistryScoring 一致；3★ 留 D-25；本轮未能在本地复跑 mvn，沿用 PR #1295 内测试输出 Tests run: 2, Failures: 0） | D-06d | 与其他审核泳道并行 | 总监 | 待估 |
 | D-27-13 | 审核与合并 | 审核 | 审核 数据-13 产出（D-22a, D-22）：0018 证据、head sha、范围、设计定稿；通过即合并（0032） | 数据-38 | 12/10 | 12/10 | 已完成（PR #1591） | D-22a ; D-22 | 与其他审核泳道并行 | 总监 | 待估 |
 | D-28 | 掌握事件发布 | 进度与掌握事件服务端接收 | 实现：services/data-platform 增加 POST /api/data-platform/mastery/events（发送方 apps/english、apps/chinese 的 lib/data/mastery_sender.dart）与 POST /api/data-platform/progress/sync（发送方 apps/english/lib/data/progress_sync_scope.dart），请求格式以现有客户端为准（约定见 #3035），非 2xx 客户端保留重试；掌握事件按 eventId 去重，重复上报返回成功（0029 第 5 条）；写入前确认调用者就是数据所属账号，不只信请求中的 UserId，会话核对方式与共通 S-48-a 对齐；补测试：正常写入、重复上报、格式错误、身份不符；测试环境的 deploy/jidoraku02 装配与 Caddyfile 放行另由部署处理（测试环境联调发现，派发留言 https://github.com/jidoraku-admin/lelexue/issues/92#issuecomment-7773425825 ，真人 2026-12-16 同意） | 数据-39 | 12/16 | 12/17 | 已完成（PR #3298 接收端与去重、身份核对、测试；PR #3301 JdbcSessionVerifier 真实会话核对；部署装配另由部署处理） | D-13；D-22 | 与共通 S-48-a 并行 | 数据平台 | 待估 |
-| D-27-14 | 审核与合并 | 审核 | 审核 数据-39 产出（D-28）：0018 证据、head sha、范围；核对去重、身份不符被拒、0077 数据最小化；通过即合并（0032） | 数据-40 | 12/17 | 12/17 | 未开始 | D-28 | 与其他审核泳道并行 | 总监 | 待估 |
+| D-27-14 | 审核与合并 | 审核 | 审核 数据-39 产出（D-28）：0018 证据、head sha、范围；核对去重、身份不符被拒、0077 数据最小化；通过即合并（0032） | 数据-40 | 12/17 | 12/17 | 已完成（审核结论见 #92 留言：PR #3298 head 2303c63、PR #3301 head aa27fb4 均已审核通过并合并） | D-28 | 与其他审核泳道并行 | 总监 | 待估 |
 
 ## 3. 里程碑
 
