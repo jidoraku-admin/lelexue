@@ -147,6 +147,7 @@ class _SubjectCard extends StatelessWidget {
 }
 
 /// 学科入口页。未接入的学科显示占位；返回按钮回到入口页（契约第 1 节）。
+/// 未登录时直接显示登录页，登录成功后原地进入该学科（不再停在「请先登录」）。
 class SubjectEntryPage extends StatelessWidget {
   const SubjectEntryPage({super.key, required this.module, required this.auth});
 
@@ -155,10 +156,19 @@ class SubjectEntryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hasEntry = module.hasEntry;
-    if (hasEntry) {
-      final userId = auth.userId ?? currentDevUserId();
-      if (userId != null) {
+    if (!module.hasEntry) {
+      return Scaffold(
+        appBar: AppBar(title: Text(module.displayName)),
+        body: Center(child: Text('${module.displayName}：入口待接入')),
+      );
+    }
+    return ListenableBuilder(
+      listenable: auth,
+      builder: (context, _) {
+        final userId = auth.userId ?? currentDevUserId();
+        if (userId == null) {
+          return SubjectLoginPage(auth: auth, subjectName: module.displayName);
+        }
         // stage 取登录会话中的学生学段；无则 null（学科用起步学段，S-19-c）。
         final page = module.build(
           userId: userId,
@@ -166,15 +176,11 @@ class SubjectEntryPage extends StatelessWidget {
           onExit: () => Navigator.of(context).popUntil((r) => r.isFirst),
         );
         if (page != null) return page;
-      }
-    }
-    return Scaffold(
-      appBar: AppBar(title: Text(module.displayName)),
-      body: Center(
-        child: Text(
-          !hasEntry ? '${module.displayName}：入口待接入' : '请先登录',
-        ),
-      ),
+        return Scaffold(
+          appBar: AppBar(title: Text(module.displayName)),
+          body: Center(child: Text('${module.displayName}：入口待接入')),
+        );
+      },
     );
   }
 }
