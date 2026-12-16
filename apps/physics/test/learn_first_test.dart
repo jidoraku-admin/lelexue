@@ -29,6 +29,33 @@ Widget _app({required bool unlockAll}) => MaterialApp(
 );
 
 void main() {
+  testWidgets('单元地图课站点「学、练、闯」三盏灯随进度点亮（PH-IN-18）', (t) async {
+    t.view.physicalSize = const Size(800, 6000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(_app(unlockAll: false));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('light-learn-1-1-off')), findsOneWidget);
+    expect(find.byKey(const Key('light-practice-1-1-off')), findsOneWidget);
+    expect(find.byKey(const Key('light-dare-1-1-off')), findsOneWidget);
+    await t.tap(find.byKey(const Key('entry-learn-1-1')));
+    t.view.physicalSize = const Size(800, 900);
+    await t.pumpAndSettle();
+    for (var i = 0; i < 2; i++) {
+      await t.tap(find.byKey(const Key('learn-next')));
+      await t.pumpAndSettle();
+    }
+    await t.tap(find.byKey(const Key('learn-option-1')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('learn-next')));
+    await t.pumpAndSettle();
+    await t.pageBack();
+    t.view.physicalSize = const Size(800, 6000);
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('light-learn-1-1-on')), findsOneWidget);
+    expect(find.byKey(const Key('light-practice-1-1-off')), findsOneWidget);
+  });
+
   testWidgets('sim 屏有「动手试一试」并打开模拟页', (t) async {
     const raw =
         '{"source":"t","authored_by":"human","lessons":[{"lessonId":"ch01-l1","screens":[{"type":"sim","simId":"x","text":"先猜"},{"type":"keypoints","keyPoints":["甲","乙","丙"]}]}]}';
