@@ -1,6 +1,6 @@
 # 化学「先学后练、玩中学」设计（C-IN-11）
 
-【设计｜化学｜#6】2026-12-17 起草，状态：四维度自审通过，进入 stage:design-final，交总监（C-RV-86）定稿。
+【设计｜化学｜#6】2026-12-17 起草，状态：已定稿（C-RV-86 审核通过，结论见 #6 留言；基线 main c5797cc7）。
 依据：决定 0081（含 12-17 修订第 7–11 条）、`docs/planning/learn-first-play-2026-12-17.md`、`docs/planning/benchmark-langdubao-2026-12-17.md`、`docs/product/chemistry-by-lesson-design.md`（28 课课表）。范围：apps/chemistry 与本文件。化学无内部原文，下列知识点按 `docs/data/chemistry-g9a-u1~u7-summary.md` 清单写，全部标「待核对」，由审核泳道在定稿时核对教材，只核对不搬原文。
 
 ## 1 每课「学习关」
