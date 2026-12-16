@@ -23,6 +23,7 @@ void main() {
       baseUrl: 'https://id.example.com',
       client: client,
       store: InMemoryPlaytimeStore(),
+      sessionToken: () => 'tok',
     )!;
     final c = await s.load(UserId('u1'));
     expect(seen!.path, '/api/identity/accounts/u1/playtime-config');
@@ -39,6 +40,7 @@ void main() {
       baseUrl: 'https://id.example.com',
       client: client,
       store: InMemoryPlaytimeStore(),
+      sessionToken: () => 'tok',
     )!;
     await s.load(UserId('u1'));
     status = 500;
