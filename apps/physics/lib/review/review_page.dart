@@ -2,6 +2,7 @@
 // 结束时把每个知识点的答对数与题数交给 [onFinished]，由调用方写回 [PhysicsReviewBook]。
 import 'package:material_ui/material_ui.dart';
 
+import '../data/question_bank.dart';
 import '../story/rest_reminder_banner.dart';
 import 'review_session.dart';
 
@@ -39,18 +40,43 @@ class _ReviewPageState extends State<ReviewPage> {
   int? _chosen;
   bool _reported = false;
 
+  // 错题回收小关（PH-IN-18）：本次做错的题集中重闯一遍；只巩固，不改写调度结果。
+  final List<BankItem> _wrongItems = [];
+  List<BankItem> _recycle = const [];
+  int _recycleIndex = 0;
+  bool _inRecycle = false;
+
   bool get _finished => _card >= widget.session.cards.length;
 
   void _choose(int i) {
     if (_chosen != null) return;
-    final item = widget.session.cards[_card].items[_question];
+    final item = _inRecycle
+        ? _recycle[_recycleIndex]
+        : widget.session.cards[_card].items[_question];
     setState(() {
       _chosen = i;
-      if (item.judgeChoice(i)) _right++;
+      if (item.judgeChoice(i)) {
+        if (!_inRecycle) _right++;
+      } else if (!_inRecycle) {
+        _wrongItems.add(item);
+      }
     });
   }
 
+  void _startRecycle() => setState(() {
+        _recycle = List.of(_wrongItems);
+        _recycleIndex = 0;
+        _chosen = null;
+        _inRecycle = true;
+      });
+
+  void _nextRecycle() => setState(() {
+        _chosen = null;
+        _recycleIndex++;
+      });
+
   void _next() {
+    if (_inRecycle) return _nextRecycle();
     final card = widget.session.cards[_card];
     setState(() {
       _chosen = null;
@@ -86,7 +112,9 @@ class _ReviewPageState extends State<ReviewPage> {
               padding: const EdgeInsets.all(16),
               child: widget.session.isEmpty
                   ? const Text('今天没有需要复习的知识点。')
-                  : _finished
+                  : _inRecycle && _recycleIndex >= _recycle.length
+                      ? _recycleDone()
+                  : _finished && !_inRecycle
                       ? _summary()
                       : _question_(context),
             ),
@@ -97,15 +125,19 @@ class _ReviewPageState extends State<ReviewPage> {
   }
 
   Widget _question_(BuildContext context) {
-    final card = widget.session.cards[_card];
-    final item = card.items[_question];
+    final item = _inRecycle
+        ? _recycle[_recycleIndex]
+        : widget.session.cards[_card].items[_question];
     final chosen = _chosen;
     final ok = chosen != null && item.judgeChoice(chosen);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '复习卡 ${_card + 1} / ${widget.session.cards.length}：${card.title}',
+          _inRecycle
+              ? '错题回收 ${_recycleIndex + 1} / ${_recycle.length}'
+              : '复习卡 ${_card + 1} / ${widget.session.cards.length}：'
+                  '${widget.session.cards[_card].title}',
           key: const Key('review-card-title'),
           style: Theme.of(context).textTheme.labelLarge,
         ),
@@ -146,7 +178,21 @@ class _ReviewPageState extends State<ReviewPage> {
         const Text('复习完成'),
         for (var i = 0; i < cards.length; i++)
           Text('${cards[i].title}：答对 ${_correct[i]} / ${cards[i].items.length}'),
+        if (_wrongItems.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Text('有 ${_wrongItems.length} 道题可以再试一次。'),
+          FilledButton(
+            key: const Key('review-recycle'),
+            onPressed: _startRecycle,
+            child: const Text('错题回收小关'),
+          ),
+        ],
       ],
     );
   }
+
+  Widget _recycleDone() => const Text(
+        '错题回收完成，这些道理已经再过了一遍。',
+        key: Key('review-recycle-done'),
+      );
 }
