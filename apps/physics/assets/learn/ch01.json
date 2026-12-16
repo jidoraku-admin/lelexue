@@ -1,0 +1,47 @@
+{
+  "source": "人教版八年级上册第一章「机械运动」（课本内容提要自写，不含课本原文；依据 docs/data/physics-g8a-ch01-knowledge-check.md，第 1 节待核对，停表读分钟要点已按总监决定删除；0003/0012）",
+  "authored_by": "ai",
+  "chapter": 1,
+  "lessons": [
+    {
+      "lessonId": "ch01-l1",
+      "screens": [
+        {"type": "phenomenon", "shotKey": "K1", "text": "小灯想量一量课桌多长。同一把尺，有人读 60.1 厘米，有人读 60.2 厘米。到底谁对？先看看尺子上的格子。"},
+        {"type": "sim", "simId": "ch01_observation", "text": "先猜：这把尺最小的一格是多少？再拖动物体对准刻线，读一读，看看读数最后一位是怎么来的。"},
+        {"type": "card", "text": "分度值：尺上最小一格代表的长度。读数时，读到分度值，再往下多估读一位。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "一把尺的分度值是 1 毫米，读数时最多估读到哪一位？", "options": ["0.1 毫米", "1 毫米", "1 厘米"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["量长度要先看零刻线、量程和分度值", "分度值是尺上最小一格的长度", "读数要读到分度值的下一位（估读）", "估读位是估出来的，允许有一点出入"]}
+      ]
+    },
+    {
+      "lessonId": "ch01-l2",
+      "screens": [
+        {"type": "phenomenon", "shotKey": "K3", "text": "小灯坐在行驶的列车里，看着旁边的列车，觉得自己在后退，可站台明明没动。是谁在动？"},
+        {"type": "sim", "simId": "ch01_observation", "text": "切换「参照物」：先选站台，再选旁边的列车，看同一辆车是向前、向后还是不动。每次先猜再看。"},
+        {"type": "card", "text": "说一个物体动不动，要先选一个参照物。选的参照物不同，说法可以不同。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "坐在行驶的车里，以车厢为参照物，座位上的你是什么状态？", "options": ["静止", "运动", "无法判断"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["物体位置随时间变化，就是在运动", "判断运动先选参照物", "参照物不同，运动的结论可能不同", "运动和静止是相对的"]}
+      ]
+    },
+    {
+      "lessonId": "ch01-l3",
+      "screens": [
+        {"type": "phenomenon", "shotKey": "K4", "text": "红车和蓝车在赛道上赛跑，谁快？有时时间相同比路程，有时路程相同比时间，还有两样都不同的呢？"},
+        {"type": "sim", "simId": "ch01_observation", "text": "拖动起点和终点，先猜两辆车谁的速度大，再看「路程 ÷ 时间」算出的数是不是和你猜的一样。"},
+        {"type": "card", "formula": "v = s / t", "text": "速度等于路程除以时间。10 秒走 5 米，速度是 0.5 米每秒，也就是每秒走 0.5 米。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "一辆车 4 秒走了 8 米，它的速度是多少？", "options": ["2 米每秒", "4 米每秒", "32 米每秒"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["比快慢：时间相同比路程，路程相同比时间", "速度 v = s / t，表示单位时间走的路程", "速度越大，运动得越快", "相同时间内路程总相等，就是匀速运动"]}
+      ]
+    },
+    {
+      "lessonId": "ch01-l4",
+      "screens": [
+        {"type": "phenomenon", "shotKey": "K6", "text": "小车从斜面顶端滑下来，越滑越快。想知道它全程有多快，得量哪两样东西？"},
+        {"type": "sim", "simId": "ch01_observation", "text": "调一调斜面坡度和起点：先猜小车滑完全程要多久，再看路程和时间，算出平均速度。"},
+        {"type": "card", "formula": "v = s / t", "text": "测速度要用刻度尺量路程、用停表测时间，再用 v = s / t 算。小车的速度算出来是平均速度。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "测小车的平均速度，需要的两个工具是什么？", "options": ["刻度尺和停表", "天平和量筒", "温度计和停表"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["测速度要测路程 s 和时间 t", "路程用刻度尺量，时间用停表测", "用 v = s / t 算出平均速度", "坡度变小，小车用时更长，更好测时间"]}
+      ]
+    }
+  ]
+}
