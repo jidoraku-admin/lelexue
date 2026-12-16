@@ -6,6 +6,7 @@ import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'config.dart';
+import 'data/server_sync.dart';
 import 'content/build_loader.dart';
 import 'content/chemistry_guide.dart';
 import 'content/display_name.dart';
@@ -60,8 +61,14 @@ Widget buildSubjectEntry({
   ProgressStorage? storage,
   // 掌握事件来源（C1-07-b，D-18d）。由平台出口提供后传入；未传入时学习进度页只显示本地计分。
   MasteryEventSource? masteryEvents,
+  // 会话令牌取值函数（S-49-a，hub-contract.md §9.1）：每次发请求时调用，返回 null 表示未登录，此时只存本地。
+  String? Function()? sessionToken,
+  // 测试用：替换服务端上传实现；未传时按 LELEXUE_DATA_PLATFORM_BASE_URL 默认创建。
+  ChemistryServerSync? serverSync,
 }) {
   return _ChemistryEntry(
+    sessionToken: sessionToken,
+    serverSync: serverSync,
     userId: userId,
     onExit: onExit,
     storage: storage,
@@ -89,9 +96,13 @@ class _ChemistryEntry extends StatefulWidget {
     required this.onExit,
     this.storage,
     this.masteryEvents,
+    this.sessionToken,
+    this.serverSync,
   });
 
   final MasteryEventSource? masteryEvents;
+  final String? Function()? sessionToken;
+  final ChemistryServerSync? serverSync;
 
   final UserId userId;
   final VoidCallback onExit;
@@ -108,10 +119,19 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     storage: widget.storage ?? ProgressStorageHolder.current,
     userId: widget.userId,
   );
+  late final ChemistryServerSync _sync =
+      widget.serverSync ??
+      ChemistryServerSync(
+        userId: widget.userId.value,
+        sessionToken: widget.sessionToken,
+      );
   late final ChemistryScoring _scoring = ChemistryScoring(
     userId: widget.userId,
     reviewInterval: chemistryReviewInterval,
-    onChanged: () => _repo.save(_scoring),
+    onChanged: () {
+      _repo.save(_scoring);
+      _sync.notifyChanged(_scoring);
+    },
   );
   late final Future<bool> _progressLoaded = _repo.load(_scoring);
 
