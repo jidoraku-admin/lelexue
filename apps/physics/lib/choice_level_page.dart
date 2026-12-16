@@ -34,6 +34,14 @@ class ChoiceLevelPage extends StatefulWidget {
 
 class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
   final List<bool> _results = [];
+  // 题目顺序（先学后练模式下，答错的题在本组末尾追加一次再来，PH-IN-15）。
+  late final List<int> _order = [
+    for (var i = 0; i < widget.level.questions.length; i++) i,
+  ];
+  final Set<int> _retried = {};
+  int _combo = 0;
+  int _bestCombo = 0;
+  int _learned = 0; // 再来一次时答对的题数
   int _index = 0;
   int? _chosen;
   final LampController _lamp = LampController();
@@ -45,18 +53,40 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
   }
 
   List<ChoiceQuestion> get _questions => widget.level.questions;
-  bool get _finished => _index >= _questions.length;
+  bool get _learnFirst => widget.onGoLearn != null;
+  bool get _isRetry => _index >= _questions.length;
+  ChoiceQuestion get _current => _questions[_order[_index]];
+  bool get _finished => _index >= _order.length;
   bool get _answered => _chosen != null;
 
   void _choose(int i) {
     if (_answered) return;
+    final ok = _current.judge(i);
+    final qi = _order[_index];
+    final retry = _isRetry;
     setState(() {
       _chosen = i;
-      _results.add(_questions[_index].judge(i));
+      if (!retry) _results.add(ok);
+      if (ok) {
+        _combo++;
+        if (_combo > _bestCombo) _bestCombo = _combo;
+        if (retry) _learned++;
+      } else {
+        _combo = 0;
+        // 答错：本组末尾再来一次（每题只追加一次，不出失败画面）。
+        if (_learnFirst && _retried.add(qi)) _order.add(qi);
+      }
     });
     // 灯灯联动：答对鼓励；答错先问再讲，不显示正确答案。
-    if (_questions[_index].judge(i)) {
+    if (ok) {
       _lamp.correct();
+      // 答对自动进下一题（A3）；不计时催促，只是短暂停留。
+      if (_learnFirst) {
+        final at = _index;
+        Future<void>.delayed(const Duration(milliseconds: 900), () {
+          if (mounted && _index == at && _answered) _next();
+        });
+      }
     } else {
       _lamp.wrong(null);
     }
@@ -131,14 +161,16 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
   }
 
   Widget _buildQuestion(BuildContext context) {
-    final q = _questions[_index];
+    final q = _current;
     final chosen = _chosen;
     final correct = chosen != null && q.judge(chosen);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '第 ${_index + 1} / ${_questions.length} 题',
+          _isRetry
+              ? '再来一次 ${_index - _questions.length + 1} / ${_order.length - _questions.length}'
+              : '第 ${_index + 1} / ${_questions.length} 题',
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: 8),
@@ -186,7 +218,8 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
         const Spacer(),
         LampGuide(controller: _lamp, hintText: '先想：题目问的是什么量？'),
         const SizedBox(height: 8),
-        if (_answered) FilledButton(onPressed: _next, child: const Text('下一题')),
+        if (_answered && !(_learnFirst && correct))
+          FilledButton(onPressed: _next, child: const Text('下一题')),
       ],
     );
   }
@@ -195,7 +228,18 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
     final correct = _results.where((r) => r).length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [Text('本关结束：答对 $correct / ${_results.length}')],
+      children: [
+        Text('本关结束：答对 $correct / ${_results.length}'),
+        if (_learnFirst) ...[
+          const SizedBox(height: 8),
+          Text(
+            '本次学会了：${_results.length - _retried.length + _learned} / '
+            '${_results.length} 题'
+            '${_bestCombo >= 2 ? '，最长连对 $_bestCombo 题' : ''}',
+            key: const Key('practice-learned-summary'),
+          ),
+        ],
+      ],
     );
   }
 }
