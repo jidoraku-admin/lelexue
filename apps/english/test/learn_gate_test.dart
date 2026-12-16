@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/lesson_catalog.dart';
 import 'package:lelexue_english/domain/progress.dart';
-import 'package:lelexue_english/ui/learn_cards_page.dart';
+import 'package:lelexue_english/ui/learn_flow_page.dart';
 import 'package:lelexue_english/ui/lesson_list_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -83,16 +83,13 @@ void main() {
     expect(find.byKey(const ValueKey<String>('learn-1')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey<String>('step-1-word')));
     await tester.pumpAndSettle();
-    expect(find.byType(LearnCardsPage), findsOneWidget);
+    expect(find.byType(LearnFlowPage), findsOneWidget);
+    await tester.tap(find.byKey(const Key('learn-skip')));
+    await tester.pumpAndSettle();
     final done = find.byKey(const Key('learn-complete'));
-    await tester.scrollUntilVisible(
-      done,
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
     await tester.tap(done);
     await tester.pumpAndSettle();
-    expect(find.byType(LearnCardsPage), findsNothing);
+    expect(find.byType(LearnFlowPage), findsNothing);
     expect(find.byType(LessonListPage), findsOneWidget);
   });
 }
