@@ -21,17 +21,23 @@ void main() {
       expect(c.isComplete, isTrue, reason: c.en);
       expect(File(c.imageAsset).existsSync(), isTrue, reason: c.imageAsset);
       expect(File(c.audioAsset).existsSync(), isTrue, reason: c.audioAsset);
+      // EN-T-253：每词有自制插画（不是气泡占字）与两档音频。
+      expect(File(c.slowAudioAsset).existsSync(), isTrue, reason: c.slowAudioAsset);
+      expect(File(c.imageAsset).readAsStringSync(), isNot(contains('<tspan')), reason: c.imageAsset);
+      expect(c.slowAudioAsset, isNot(c.audioAsset));
     }
   });
 
   testWidgets('卡片显示词、义、例句，喇叭回调音频', (tester) async {
     String? played;
+    String? slow;
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
           body: VocabCardView(
             card: unit1VocabCards.first,
             onPlayAudio: (a) => played = a,
+            onPlaySlow: (a) => slow = a,
           ),
         ),
       ),
@@ -41,5 +47,8 @@ void main() {
     expect(find.byKey(const Key('vc-example')), findsOneWidget);
     await tester.tap(find.byKey(const Key('vc-audio')));
     expect(played, unit1VocabCards.first.audioAsset);
+    await tester.tap(find.byKey(const Key('vc-slow')));
+    expect(slow, unit1VocabCards.first.slowAudioAsset);
+    expect(find.byKey(const Key('vc-image')), findsOneWidget);
   });
 }

@@ -1,8 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <ellipse cx="128" cy="232" rx="117" ry="9" fill="#2b2118" opacity="0.15"/>
-  <path d="M33.6 58.0 H222.4 Q258.4 58.0 258.4 94.0 V142.0 Q258.4 178.0 222.4 178.0 H67.6 L31.6 208.0 L37.6 178.0 H33.6 Q-2.4 178.0 -2.4 142.0 V94.0 Q-2.4 58.0 33.6 58.0 Z"
-        fill="#ffffff" stroke="#2b2118" stroke-width="5" stroke-linejoin="round"/>
-  <text text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
-        font-size="34" font-weight="700" fill="#e8552f"><tspan x="128" y="110.7">Good</tspan><tspan x="128" y="149.8">afternoon!</tspan></text>
-  <path d="M196 56 L204 46 M212 34 L220 24 M226 54 L234 46" stroke="#2b2118" stroke-width="4" stroke-linecap="round"/>
+  <rect x="8" y="8" width="240" height="240" rx="28" fill="#fff6e0"/>
+  <ellipse cx="128" cy="230" rx="70" ry="8" fill="#2b2118" opacity="0.12"/>
+  <rect x="8" y="8" width="240" height="206" rx="28" fill="#8fd0ff"/><line x1="128" y1="52" x2="164.0" y2="52.0" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/><line x1="128" y1="52" x2="153.5" y2="77.5" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/><line x1="128" y1="52" x2="128.0" y2="88.0" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/><line x1="128" y1="52" x2="102.5" y2="77.5" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/><line x1="128" y1="52" x2="92.0" y2="52.0" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/><line x1="128" y1="52" x2="102.5" y2="26.5" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/><line x1="128" y1="52" x2="128.0" y2="16.0" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/><line x1="128" y1="52" x2="153.5" y2="26.5" stroke="#ffb300" stroke-width="5" stroke-linecap="round"/><circle cx="128" cy="52" r="22" fill="#ffb300" stroke="#2b2118" stroke-width="3"/><rect x="8" y="214" width="240" height="34" fill="#9bd37a"/><rect x="8" y="214" width="240" height="3" fill="#2b2118" opacity="0.25"/><rect x="85.6" y="188.6" width="10.8" height="36.0" rx="5" fill="#5b6b8c" stroke="#2b2118" stroke-width="3"/>
+  <rect x="103.6" y="188.6" width="10.8" height="36.0" rx="5" fill="#5b6b8c" stroke="#2b2118" stroke-width="3"/>
+  <rect x="80.2" y="143.6" width="39.6" height="50.4" rx="12" fill="#7ccf7c" stroke="#2b2118" stroke-width="3"/>
+  <path d="M80.2 150.79999999999998 L73.0 185.0" stroke="#2b2118" stroke-width="9.9" stroke-linecap="round"/>
+  <path d="M80.2 150.79999999999998 L73.0 185.0" stroke="#ffd9b3" stroke-width="5.4" stroke-linecap="round"/>
+  <path d="M119.8 150.79999999999998 L143.2 123.79999999999998" stroke="#2b2118" stroke-width="9.9" stroke-linecap="round"/>
+  <path d="M119.8 150.79999999999998 L143.2 123.79999999999998" stroke="#ffd9b3" stroke-width="5.4" stroke-linecap="round"/>
+  <circle cx="100" cy="120.2" r="23.400000000000002" fill="#ffd9b3" stroke="#2b2118" stroke-width="3"/>
+  <path d="M76.6 116.60000000000001 Q76.6 93.2 100 95.0 Q123.4 93.2 123.4 116.60000000000001 Q100 105.8 76.6 116.60000000000001 Z" fill="#3b2a1e"/>
+  <circle cx="91.9" cy="122.0" r="2.7" fill="#2b2118"/><circle cx="108.1" cy="122.0" r="2.7" fill="#2b2118"/>
+  <path d="M92.8 131.0 Q100 138.2 107.2 131.0" stroke="#2b2118" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="150" y="110" width="96" height="40" rx="16" fill="#fff" stroke="#2b2118" stroke-width="3"/><text x="198.0" y="138" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#e8552f">afternoon</text>
 </svg>

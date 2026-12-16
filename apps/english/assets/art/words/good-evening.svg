@@ -1,8 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <ellipse cx="128" cy="232" rx="91" ry="9" fill="#2b2118" opacity="0.15"/>
-  <path d="M62.4 58.0 H193.6 Q229.6 58.0 229.6 94.0 V142.0 Q229.6 178.0 193.6 178.0 H96.4 L60.4 208.0 L66.4 178.0 H62.4 Q26.4 178.0 26.4 142.0 V94.0 Q26.4 58.0 62.4 58.0 Z"
-        fill="#ffffff" stroke="#2b2118" stroke-width="5" stroke-linejoin="round"/>
-  <text text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
-        font-size="34" font-weight="700" fill="#e8552f"><tspan x="128" y="110.7">Good</tspan><tspan x="128" y="149.8">evening!</tspan></text>
-  <path d="M196 56 L204 46 M212 34 L220 24 M226 54 L234 46" stroke="#2b2118" stroke-width="4" stroke-linecap="round"/>
+  <rect x="8" y="8" width="240" height="240" rx="28" fill="#fff6e0"/>
+  <ellipse cx="128" cy="230" rx="70" ry="8" fill="#2b2118" opacity="0.12"/>
+  <rect x="8" y="8" width="240" height="206" rx="28" fill="#ff9a6b"/><circle cx="190" cy="196" r="30" fill="#ffd166" stroke="#2b2118" stroke-width="3"/><rect x="8" y="204" width="240" height="44" fill="#7a5a8c"/><rect x="75.6" y="188.6" width="10.8" height="36.0" rx="5" fill="#5b6b8c" stroke="#2b2118" stroke-width="3"/>
+  <rect x="93.6" y="188.6" width="10.8" height="36.0" rx="5" fill="#5b6b8c" stroke="#2b2118" stroke-width="3"/>
+  <rect x="70.2" y="143.6" width="39.6" height="50.4" rx="12" fill="#4aa3df" stroke="#2b2118" stroke-width="3"/>
+  <path d="M70.2 150.79999999999998 L63.0 185.0" stroke="#2b2118" stroke-width="9.9" stroke-linecap="round"/>
+  <path d="M70.2 150.79999999999998 L63.0 185.0" stroke="#ffd9b3" stroke-width="5.4" stroke-linecap="round"/>
+  <path d="M109.8 150.79999999999998 L133.2 123.79999999999998" stroke="#2b2118" stroke-width="9.9" stroke-linecap="round"/>
+  <path d="M109.8 150.79999999999998 L133.2 123.79999999999998" stroke="#ffd9b3" stroke-width="5.4" stroke-linecap="round"/>
+  <circle cx="90" cy="120.2" r="23.400000000000002" fill="#ffd9b3" stroke="#2b2118" stroke-width="3"/>
+  <path d="M66.6 116.60000000000001 Q66.6 93.2 90 95.0 Q113.4 93.2 113.4 116.60000000000001 Q90 105.8 66.6 116.60000000000001 Z" fill="#3b2a1e"/>
+  <circle cx="81.9" cy="122.0" r="2.7" fill="#2b2118"/><circle cx="98.1" cy="122.0" r="2.7" fill="#2b2118"/>
+  <path d="M82.8 131.0 Q90 138.2 97.2 131.0" stroke="#2b2118" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="130" y="24" width="100" height="40" rx="16" fill="#fff" stroke="#2b2118" stroke-width="3"/><text x="180.0" y="52" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#e8552f">evening</text>
 </svg>

@@ -1,8 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <ellipse cx="128" cy="232" rx="65" ry="9" fill="#2b2118" opacity="0.15"/>
-  <path d="M91.2 72.0 H164.8 Q200.8 72.0 200.8 108.0 V128.0 Q200.8 164.0 164.8 164.0 H125.2 L89.2 194.0 L95.2 164.0 H91.2 Q55.2 164.0 55.2 128.0 V108.0 Q55.2 72.0 91.2 72.0 Z"
-        fill="#ffffff" stroke="#2b2118" stroke-width="5" stroke-linejoin="round"/>
-  <text text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
-        font-size="40" font-weight="700" fill="#e8552f"><tspan x="128" y="132.4">what</tspan></text>
-  <path d="M196 56 L204 46 M212 34 L220 24 M226 54 L234 46" stroke="#2b2118" stroke-width="4" stroke-linecap="round"/>
+  <rect x="8" y="8" width="240" height="240" rx="28" fill="#fff6e0"/>
+  <ellipse cx="128" cy="230" rx="70" ry="8" fill="#2b2118" opacity="0.12"/>
+  <rect x="84.0" y="184.0" width="12.0" height="40.0" rx="5" fill="#5b6b8c" stroke="#2b2118" stroke-width="3"/>
+  <rect x="104.0" y="184.0" width="12.0" height="40.0" rx="5" fill="#5b6b8c" stroke="#2b2118" stroke-width="3"/>
+  <rect x="78.0" y="134.0" width="44.0" height="56.0" rx="12" fill="#ffb347" stroke="#2b2118" stroke-width="3"/>
+  <path d="M78.0 142.0 L56.0 116.0" stroke="#2b2118" stroke-width="11.0" stroke-linecap="round"/>
+  <path d="M78.0 142.0 L56.0 116.0" stroke="#ffd9b3" stroke-width="6.0" stroke-linecap="round"/>
+  <path d="M122.0 142.0 L144.0 116.0" stroke="#2b2118" stroke-width="11.0" stroke-linecap="round"/>
+  <path d="M122.0 142.0 L144.0 116.0" stroke="#ffd9b3" stroke-width="6.0" stroke-linecap="round"/>
+  <circle cx="100" cy="108.0" r="26.0" fill="#ffd9b3" stroke="#2b2118" stroke-width="3"/>
+  <path d="M74.0 104.0 Q74.0 78.0 100 80.0 Q126.0 78.0 126.0 104.0 Q100 92.0 74.0 104.0 Z" fill="#3b2a1e"/>
+  <circle cx="91.0" cy="110.0" r="3.0" fill="#2b2118"/><circle cx="109.0" cy="110.0" r="3.0" fill="#2b2118"/>
+  <path d="M92.0 120.0 Q100 128.0 108.0 120.0" stroke="#2b2118" stroke-width="3" fill="none" stroke-linecap="round"/><text x="190" y="130" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="110" fill="#e8552f" stroke="#2b2118" stroke-width="3">?</text>
 </svg>

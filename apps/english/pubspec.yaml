@@ -29,6 +29,7 @@ flutter:
     - assets/data/question_bank/
     - assets/audio/
     - assets/audio/audio_index.json
+    - assets/audio/slow/
     - assets/art/
     - assets/art/words/
     - assets/art/story/u1/

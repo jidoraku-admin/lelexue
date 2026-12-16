@@ -1,8 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <ellipse cx="128" cy="232" rx="98" ry="9" fill="#2b2118" opacity="0.15"/>
-  <path d="M54.4 72.0 H201.6 Q237.6 72.0 237.6 108.0 V128.0 Q237.6 164.0 201.6 164.0 H88.4 L52.4 194.0 L58.4 164.0 H54.4 Q18.4 164.0 18.4 128.0 V108.0 Q18.4 72.0 54.4 72.0 Z"
-        fill="#ffffff" stroke="#2b2118" stroke-width="5" stroke-linejoin="round"/>
-  <text text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
-        font-size="40" font-weight="700" fill="#e8552f"><tspan x="128" y="132.4">Goodbye!</tspan></text>
-  <path d="M196 56 L204 46 M212 34 L220 24 M226 54 L234 46" stroke="#2b2118" stroke-width="4" stroke-linecap="round"/>
+  <rect x="8" y="8" width="240" height="240" rx="28" fill="#fff6e0"/>
+  <ellipse cx="128" cy="230" rx="70" ry="8" fill="#2b2118" opacity="0.12"/>
+  <rect x="8" y="214" width="240" height="34" fill="#9bd37a"/><rect x="8" y="214" width="240" height="3" fill="#2b2118" opacity="0.25"/><rect x="84.0" y="184.0" width="12.0" height="40.0" rx="5" fill="#5b6b8c" stroke="#2b2118" stroke-width="3"/>
+  <rect x="104.0" y="184.0" width="12.0" height="40.0" rx="5" fill="#5b6b8c" stroke="#2b2118" stroke-width="3"/>
+  <rect x="78.0" y="134.0" width="44.0" height="56.0" rx="12" fill="#4aa3df" stroke="#2b2118" stroke-width="3"/>
+  <path d="M78.0 142.0 L70.0 180.0" stroke="#2b2118" stroke-width="11.0" stroke-linecap="round"/>
+  <path d="M78.0 142.0 L70.0 180.0" stroke="#ffd9b3" stroke-width="6.0" stroke-linecap="round"/>
+  <path d="M122.0 142.0 L148.0 112.0" stroke="#2b2118" stroke-width="11.0" stroke-linecap="round"/>
+  <path d="M122.0 142.0 L148.0 112.0" stroke="#ffd9b3" stroke-width="6.0" stroke-linecap="round"/>
+  <circle cx="100" cy="108.0" r="26.0" fill="#ffd9b3" stroke="#2b2118" stroke-width="3"/>
+  <path d="M74.0 104.0 Q74.0 78.0 100 80.0 Q126.0 78.0 126.0 104.0 Q100 92.0 74.0 104.0 Z" fill="#3b2a1e"/>
+  <circle cx="91.0" cy="110.0" r="3.0" fill="#2b2118"/><circle cx="109.0" cy="110.0" r="3.0" fill="#2b2118"/>
+  <path d="M92.0 120.0 Q100 128.0 108.0 120.0" stroke="#2b2118" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M150 190 h56 M196 178 l12 12 -12 12" stroke="#2b2118" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="120" y="24" width="120" height="40" rx="16" fill="#fff" stroke="#2b2118" stroke-width="3"/><text x="180.0" y="52" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#e8552f">Goodbye!</text>
 </svg>

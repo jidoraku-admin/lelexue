@@ -1,8 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <ellipse cx="128" cy="232" rx="54" ry="9" fill="#2b2118" opacity="0.15"/>
-  <path d="M104.0 72.0 H152.0 Q188.0 72.0 188.0 108.0 V128.0 Q188.0 164.0 152.0 164.0 H138.0 L102.0 194.0 L108.0 164.0 H104.0 Q68.0 164.0 68.0 128.0 V108.0 Q68.0 72.0 104.0 72.0 Z"
-        fill="#ffffff" stroke="#2b2118" stroke-width="5" stroke-linejoin="round"/>
-  <text text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
-        font-size="40" font-weight="700" fill="#e8552f"><tspan x="128" y="132.4">and</tspan></text>
-  <path d="M196 56 L204 46 M212 34 L220 24 M226 54 L234 46" stroke="#2b2118" stroke-width="4" stroke-linecap="round"/>
+  <rect x="8" y="8" width="240" height="240" rx="28" fill="#fff6e0"/>
+  <ellipse cx="128" cy="230" rx="70" ry="8" fill="#2b2118" opacity="0.12"/>
+  <rect x="62.4" y="190.9" width="10.2" height="34.0" rx="5" fill="#5b6b8c" stroke="#2b2118" stroke-width="3"/>
+  <rect x="79.4" y="190.9" width="10.2" height="34.0" rx="5" fill="#5b6b8c" stroke="#2b2118" stroke-width="3"/>
+  <rect x="57.3" y="148.4" width="37.4" height="47.6" rx="12" fill="#4aa3df" stroke="#2b2118" stroke-width="3"/>
+  <path d="M57.3 155.20000000000002 L50.5 187.5" stroke="#2b2118" stroke-width="9.35" stroke-linecap="round"/>
+  <path d="M57.3 155.20000000000002 L50.5 187.5" stroke="#ffd9b3" stroke-width="5.1" stroke-linecap="round"/>
+  <path d="M94.7 155.20000000000002 L101.5 187.5" stroke="#2b2118" stroke-width="9.35" stroke-linecap="round"/>
+  <path d="M94.7 155.20000000000002 L101.5 187.5" stroke="#ffd9b3" stroke-width="5.1" stroke-linecap="round"/>
+  <circle cx="76" cy="126.3" r="22.099999999999998" fill="#ffd9b3" stroke="#2b2118" stroke-width="3"/>
+  <path d="M53.900000000000006 122.89999999999999 Q53.900000000000006 100.8 76 102.5 Q98.1 100.8 98.1 122.89999999999999 Q76 112.7 53.900000000000006 122.89999999999999 Z" fill="#3b2a1e"/>
+  <circle cx="68.35" cy="128.0" r="2.55" fill="#2b2118"/><circle cx="83.65" cy="128.0" r="2.55" fill="#2b2118"/>
+  <path d="M69.2 136.5 Q76 143.3 82.8 136.5" stroke="#2b2118" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="166.4" y="190.9" width="10.2" height="34.0" rx="5" fill="#5b6b8c" stroke="#2b2118" stroke-width="3"/>
+  <rect x="183.4" y="190.9" width="10.2" height="34.0" rx="5" fill="#5b6b8c" stroke="#2b2118" stroke-width="3"/>
+  <path d="M168.1 148.4 H191.9 L202.1 197.7 H157.9 Z" fill="#f28b82" stroke="#2b2118" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M161.3 155.20000000000002 L154.5 187.5" stroke="#2b2118" stroke-width="9.35" stroke-linecap="round"/>
+  <path d="M161.3 155.20000000000002 L154.5 187.5" stroke="#ffd9b3" stroke-width="5.1" stroke-linecap="round"/>
+  <path d="M198.7 155.20000000000002 L205.5 187.5" stroke="#2b2118" stroke-width="9.35" stroke-linecap="round"/>
+  <path d="M198.7 155.20000000000002 L205.5 187.5" stroke="#ffd9b3" stroke-width="5.1" stroke-linecap="round"/>
+  <circle cx="180" cy="126.3" r="22.099999999999998" fill="#ffd9b3" stroke="#2b2118" stroke-width="3"/>
+  <path d="M157.05 129.7 Q154.5 100.8 180 102.5 Q205.5 100.8 202.95 129.7 Q197.0 116.1 180 114.39999999999999 Q163.0 116.1 157.05 129.7 Z" fill="#6b3f1d"/>
+  <circle cx="156.2" cy="134.8" r="5.95" fill="#6b3f1d"/><circle cx="203.8" cy="134.8" r="5.95" fill="#6b3f1d"/>
+  <circle cx="172.35" cy="128.0" r="2.55" fill="#2b2118"/><circle cx="187.65" cy="128.0" r="2.55" fill="#2b2118"/>
+  <path d="M173.2 136.5 Q180 143.3 186.8 136.5" stroke="#2b2118" stroke-width="3" fill="none" stroke-linecap="round"/><text x="128" y="130" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="60" fill="#e8552f" stroke="#2b2118" stroke-width="2">+</text>
 </svg>

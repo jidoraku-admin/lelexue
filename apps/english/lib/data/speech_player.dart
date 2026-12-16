@@ -23,7 +23,7 @@ class SpeechPlayer {
   }
 
   /// 文本没有对应语音时静默跳过。
-  Future<void> speak(String text) async {
+  Future<void> speak(String text, {bool slow = false}) async {
     if (!enabled) return;
     final index = await _load();
     final file = index[text];
@@ -31,7 +31,7 @@ class SpeechPlayer {
     try {
       _player ??= AudioPlayer();
       await _player!.stop();
-      await playEnglishAsset(_player!, 'audio/$file');
+      await playEnglishAsset(_player!, slow ? 'audio/slow/$file' : 'audio/$file');
     } catch (_) {
       // 音频失败不影响答题流程。
     }

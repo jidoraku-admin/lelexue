@@ -1,8 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <ellipse cx="128" cy="232" rx="96" ry="9" fill="#2b2118" opacity="0.15"/>
-  <path d="M57.2 72.0 H198.8 Q234.8 72.0 234.8 108.0 V128.0 Q234.8 164.0 198.8 164.0 H91.2 L55.2 194.0 L61.2 164.0 H57.2 Q21.2 164.0 21.2 128.0 V108.0 Q21.2 72.0 57.2 72.0 Z"
-        fill="#ffffff" stroke="#2b2118" stroke-width="5" stroke-linejoin="round"/>
-  <text text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
-        font-size="40" font-weight="700" fill="#e8552f"><tspan x="128" y="132.4">stand up</tspan></text>
-  <path d="M196 56 L204 46 M212 34 L220 24 M226 54 L234 46" stroke="#2b2118" stroke-width="4" stroke-linecap="round"/>
+  <rect x="8" y="8" width="240" height="240" rx="28" fill="#fff6e0"/>
+  <ellipse cx="128" cy="230" rx="70" ry="8" fill="#2b2118" opacity="0.12"/>
+  <rect x="8" y="214" width="240" height="34" fill="#9bd37a"/><rect x="8" y="214" width="240" height="3" fill="#2b2118" opacity="0.25"/><rect x="94.0" y="184.0" width="12.0" height="40.0" rx="5" fill="#5b6b8c" stroke="#2b2118" stroke-width="3"/>
+  <rect x="114.0" y="184.0" width="12.0" height="40.0" rx="5" fill="#5b6b8c" stroke="#2b2118" stroke-width="3"/>
+  <rect x="88.0" y="134.0" width="44.0" height="56.0" rx="12" fill="#4aa3df" stroke="#2b2118" stroke-width="3"/>
+  <path d="M88.0 142.0 L66.0 116.0" stroke="#2b2118" stroke-width="11.0" stroke-linecap="round"/>
+  <path d="M88.0 142.0 L66.0 116.0" stroke="#ffd9b3" stroke-width="6.0" stroke-linecap="round"/>
+  <path d="M132.0 142.0 L154.0 116.0" stroke="#2b2118" stroke-width="11.0" stroke-linecap="round"/>
+  <path d="M132.0 142.0 L154.0 116.0" stroke="#ffd9b3" stroke-width="6.0" stroke-linecap="round"/>
+  <circle cx="110" cy="108.0" r="26.0" fill="#ffd9b3" stroke="#2b2118" stroke-width="3"/>
+  <path d="M84.0 104.0 Q84.0 78.0 110 80.0 Q136.0 78.0 136.0 104.0 Q110 92.0 84.0 104.0 Z" fill="#3b2a1e"/>
+  <circle cx="101.0" cy="110.0" r="3.0" fill="#2b2118"/><circle cx="119.0" cy="110.0" r="3.0" fill="#2b2118"/>
+  <path d="M102.0 120.0 Q110 128.0 118.0 120.0" stroke="#2b2118" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M200 190 V120 M200 120 l-12 14 M200 120 l12 14" stroke="#2b2118" stroke-width="6" fill="none" stroke-linecap="round"/>
 </svg>

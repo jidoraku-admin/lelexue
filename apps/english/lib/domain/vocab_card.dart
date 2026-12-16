@@ -21,6 +21,10 @@ class VocabCard {
   final String imageAsset;
   final String audioAsset;
 
+  /// 慢速音（EN-T-253，A4）：与正常音同名，放在 assets/audio/slow/。
+  String get slowAudioAsset =>
+      audioAsset.replaceFirst('assets/audio/', 'assets/audio/slow/');
+
   /// 图、音、义、例句四项齐全。
   bool get isComplete => [
     en,
