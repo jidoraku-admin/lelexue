@@ -2,6 +2,7 @@
 // 进入后可选第 1 单元「观察物体」，含 k001–k006 全部关卡。
 // 独立运行的 main.dart 保留，不受影响；hub 注册表由共通负责登记。
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
@@ -16,6 +17,7 @@ import 'layout/math_layout.dart';
 import 'mastery/mastery_publisher.dart';
 import 'mastery/mastery_tracker.dart';
 import 'progress/math_progress.dart';
+import 'sync/data_platform_sync.dart';
 import 'unlock/island1_intro.dart';
 import 'unlock/island2_unlock.dart';
 import 'unlock/island_entry_page.dart';
@@ -37,12 +39,14 @@ Widget buildSubjectEntry({
   required SubjectCode subject,
   required VoidCallback onExit,
   Stage? stage,
+  String? Function()? sessionToken,
 }) {
   return MathEntry(
     userId: userId,
     // S-47-a：经共通持有者取存储；hub 启动时注入持久化实现，重启不清空，未注入时回退内存。
     storage: ProgressStorageHolder.current,
     onExit: onExit,
+    sessionToken: sessionToken,
     // hub 引用数学包时必须用包路径，否则第 1 单元读取失败（#191）。
     loadUnit01Source: () => rootBundle.loadString(unit01PackageAssetPath),
   );
@@ -62,6 +66,9 @@ class MathEntry extends StatefulWidget {
     this.loadAngleSource,
     this.storage,
     this.masterySender,
+    this.sessionToken,
+    this.dataPlatformBaseUrl = dataPlatformBaseUrlFromEnv,
+    this.httpClient,
     this.playIsland1Intro = false,
     this.playIsland2Unlock = true,
     this.unlockAllLessons = mathUnlockAll,
@@ -75,6 +82,13 @@ class MathEntry extends StatefulWidget {
 
   /// 掌握事件发布函数（MA-26）；由数据平台接入后传入，为空则不发布。
   final MasteryPublisherSender? masterySender;
+
+  /// 会话令牌函数（hub-contract §9）：每次发请求时调用；null 或返回 null 则只存本地。
+  final String? Function()? sessionToken;
+
+  /// 数据平台地址与 HTTP 客户端（测试可替换）。
+  final String dataPlatformBaseUrl;
+  final http.Client? httpClient;
 
   /// 第 1 单元数据读取方式；测试时可替换。
   final Future<String> Function()? loadUnit01Source;
@@ -115,12 +129,26 @@ class _MathEntryState extends State<MathEntry> {
   XpLedger _ledger = XpLedger();
   MathProgressRepository? _repo;
   MasteryPublisher? _publisher;
+  ProgressUploader? _uploader;
   bool _introPlayed = false;
 
   @override
   void initState() {
     super.initState();
-    final sender = widget.masterySender;
+    final sender = widget.masterySender ??
+        createMasterySender(
+          sessionToken: widget.sessionToken,
+          baseUrl: widget.dataPlatformBaseUrl,
+          client: widget.httpClient,
+        );
+    if (widget.sessionToken != null) {
+      _uploader = ProgressUploader(
+        userId: widget.userId.value,
+        sessionToken: widget.sessionToken,
+        baseUrl: widget.dataPlatformBaseUrl,
+        client: widget.httpClient,
+      );
+    }
     if (sender != null) {
       _publisher = MasteryPublisher(userId: widget.userId, sender: sender);
     }
@@ -132,6 +160,7 @@ class _MathEntryState extends State<MathEntry> {
       // 读取期间若已有新经验，以内存为准，避免覆盖。
       if (!mounted || _ledger.xp > 0) return;
       setState(() => _ledger = p.toLedger());
+      if (p.xp > 0) _uploader?.upload(p.toJson());
     });
   }
 
@@ -359,7 +388,10 @@ class _MathEntryState extends State<MathEntry> {
     final levelBefore = _ledger.level;
     var gained = 0;
     setState(() => gained = _ledger.award(drafts));
-    if (gained > 0) _repo?.save(_ledger);
+    if (gained > 0) {
+      _repo?.save(_ledger);
+      _uploader?.upload(MathProgress.fromLedger(_ledger).toJson());
+    }
     if (gained > 0) _showXpGain(gained);
     // 等级只增不减，新开放的岛只提示一次。
     final opened = _unlocks
