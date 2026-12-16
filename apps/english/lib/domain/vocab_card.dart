@@ -13,6 +13,7 @@ class VocabCard {
     required this.example,
     required this.imageAsset,
     required this.audioAsset,
+    required this.slowAudioAsset,
   });
 
   final String en;
@@ -21,6 +22,9 @@ class VocabCard {
   final String imageAsset;
   final String audioAsset;
 
+  /// 慢速档发音（正常语速的 0.7 倍，由 tool/gen_slow_audio.py 生成）。
+  final String slowAudioAsset;
+
   /// 图、音、义、例句四项齐全。
   bool get isComplete => [
     en,
@@ -28,6 +32,7 @@ class VocabCard {
     example,
     imageAsset,
     audioAsset,
+    slowAudioAsset,
   ].every((s) => s.trim().isNotEmpty);
 }
 
@@ -39,6 +44,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'Hello, Amy!',
     imageAsset: 'assets/art/words/hello.svg',
     audioAsset: 'assets/audio/hello.wav',
+    slowAudioAsset: 'assets/audio/slow/hello.wav',
   ),
   VocabCard(
     en: 'hi',
@@ -46,6 +52,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'Hi, Tom!',
     imageAsset: 'assets/art/words/hi.svg',
     audioAsset: 'assets/audio/hi.wav',
+    slowAudioAsset: 'assets/audio/slow/hi.wav',
   ),
   VocabCard(
     en: 'I',
@@ -53,6 +60,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'I\'m Tom.',
     imageAsset: 'assets/art/words/i.svg',
     audioAsset: 'assets/audio/i.wav',
+    slowAudioAsset: 'assets/audio/slow/i.wav',
   ),
   VocabCard(
     en: 'am',
@@ -60,6 +68,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'I am Amy.',
     imageAsset: 'assets/art/words/am.svg',
     audioAsset: 'assets/audio/am.wav',
+    slowAudioAsset: 'assets/audio/slow/am.wav',
   ),
   VocabCard(
     en: 'I\'m',
@@ -67,6 +76,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'I\'m Amy.',
     imageAsset: 'assets/art/words/im.svg',
     audioAsset: 'assets/audio/i-m.wav',
+    slowAudioAsset: 'assets/audio/slow/i-m.wav',
   ),
   VocabCard(
     en: 'Miss',
@@ -74,6 +84,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'Hello, Miss Li.',
     imageAsset: 'assets/art/words/miss.svg',
     audioAsset: 'assets/audio/miss.wav',
+    slowAudioAsset: 'assets/audio/slow/miss.wav',
   ),
   VocabCard(
     en: 'what',
@@ -81,6 +92,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'What\'s your name?',
     imageAsset: 'assets/art/words/what.svg',
     audioAsset: 'assets/audio/what.wav',
+    slowAudioAsset: 'assets/audio/slow/what.wav',
   ),
   VocabCard(
     en: 'is',
@@ -88,6 +100,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'My name is Tom.',
     imageAsset: 'assets/art/words/is.svg',
     audioAsset: 'assets/audio/is.wav',
+    slowAudioAsset: 'assets/audio/slow/is.wav',
   ),
   VocabCard(
     en: 'what\'s',
@@ -95,6 +108,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'What\'s your name?',
     imageAsset: 'assets/art/words/whats.svg',
     audioAsset: 'assets/audio/what-s.wav',
+    slowAudioAsset: 'assets/audio/slow/what-s.wav',
   ),
   VocabCard(
     en: 'your',
@@ -102,6 +116,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'What\'s your name?',
     imageAsset: 'assets/art/words/your.svg',
     audioAsset: 'assets/audio/your.wav',
+    slowAudioAsset: 'assets/audio/slow/your.wav',
   ),
   VocabCard(
     en: 'name',
@@ -109,6 +124,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'My name is Amy.',
     imageAsset: 'assets/art/words/name.svg',
     audioAsset: 'assets/audio/name.wav',
+    slowAudioAsset: 'assets/audio/slow/name.wav',
   ),
   VocabCard(
     en: 'stand up',
@@ -116,6 +132,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'Stand up, please.',
     imageAsset: 'assets/art/words/stand-up.svg',
     audioAsset: 'assets/audio/stand-up.wav',
+    slowAudioAsset: 'assets/audio/slow/stand-up.wav',
   ),
   VocabCard(
     en: 'boy',
@@ -123,6 +140,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'I\'m a boy.',
     imageAsset: 'assets/art/words/boy.svg',
     audioAsset: 'assets/audio/boy.wav',
+    slowAudioAsset: 'assets/audio/slow/boy.wav',
   ),
   VocabCard(
     en: 'and',
@@ -130,6 +148,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'Tom and Amy.',
     imageAsset: 'assets/art/words/and.svg',
     audioAsset: 'assets/audio/and.wav',
+    slowAudioAsset: 'assets/audio/slow/and.wav',
   ),
   VocabCard(
     en: 'girl',
@@ -137,6 +156,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'I\'m a girl.',
     imageAsset: 'assets/art/words/girl.svg',
     audioAsset: 'assets/audio/girl.wav',
+    slowAudioAsset: 'assets/audio/slow/girl.wav',
   ),
   VocabCard(
     en: 'sit down',
@@ -144,6 +164,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'Sit down, please.',
     imageAsset: 'assets/art/words/sit-down.svg',
     audioAsset: 'assets/audio/sit-down.wav',
+    slowAudioAsset: 'assets/audio/slow/sit-down.wav',
   ),
   VocabCard(
     en: 'Good morning!',
@@ -151,6 +172,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'Good morning, Miss Li!',
     imageAsset: 'assets/art/words/good-morning.svg',
     audioAsset: 'assets/audio/good-morning.wav',
+    slowAudioAsset: 'assets/audio/slow/good-morning.wav',
   ),
   VocabCard(
     en: 'Good afternoon!',
@@ -158,6 +180,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'Good afternoon, Mr Wang!',
     imageAsset: 'assets/art/words/good-afternoon.svg',
     audioAsset: 'assets/audio/good-afternoon.wav',
+    slowAudioAsset: 'assets/audio/slow/good-afternoon.wav',
   ),
   VocabCard(
     en: 'Good evening!',
@@ -165,6 +188,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'Good evening, Dad!',
     imageAsset: 'assets/art/words/good-evening.svg',
     audioAsset: 'assets/audio/good-evening.wav',
+    slowAudioAsset: 'assets/audio/slow/good-evening.wav',
   ),
   VocabCard(
     en: 'Mr',
@@ -172,6 +196,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'Hello, Mr Wang.',
     imageAsset: 'assets/art/words/mr.svg',
     audioAsset: 'assets/audio/mr.wav',
+    slowAudioAsset: 'assets/audio/slow/mr.wav',
   ),
   VocabCard(
     en: 'dad',
@@ -179,6 +204,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'Hi, Dad!',
     imageAsset: 'assets/art/words/dad.svg',
     audioAsset: 'assets/audio/dad.wav',
+    slowAudioAsset: 'assets/audio/slow/dad.wav',
   ),
   VocabCard(
     en: 'Goodbye!',
@@ -186,6 +212,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'Goodbye, Tom!',
     imageAsset: 'assets/art/words/goodbye.svg',
     audioAsset: 'assets/audio/goodbye.wav',
+    slowAudioAsset: 'assets/audio/slow/goodbye.wav',
   ),
   VocabCard(
     en: 'Good night!',
@@ -193,6 +220,7 @@ const List<VocabCard> unit1VocabCards = [
     example: 'Good night, Dad!',
     imageAsset: 'assets/art/words/good-night.svg',
     audioAsset: 'assets/audio/good-night.wav',
+    slowAudioAsset: 'assets/audio/slow/good-night.wav',
   ),
   VocabCard(
     en: 'Bye!',
@@ -200,5 +228,6 @@ const List<VocabCard> unit1VocabCards = [
     example: 'Bye, Amy!',
     imageAsset: 'assets/art/words/bye.svg',
     audioAsset: 'assets/audio/bye.wav',
+    slowAudioAsset: 'assets/audio/slow/bye.wav',
   ),
 ];
