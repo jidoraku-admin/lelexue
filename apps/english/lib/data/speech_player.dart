@@ -23,7 +23,12 @@ class SpeechPlayer {
   }
 
   /// 文本没有对应语音时静默跳过。
-  Future<void> speak(String text) async {
+  Future<void> speak(String text) => _play(text);
+
+  /// 慢速档（索引键 `slow|文本`）；没有慢速音时静默跳过。
+  Future<void> speakSlow(String text) => _play('slow|$text');
+
+  Future<void> _play(String text) async {
     if (!enabled) return;
     final index = await _load();
     final file = index[text];
