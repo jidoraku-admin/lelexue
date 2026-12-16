@@ -17,11 +17,13 @@ typedef SubjectEntryBuilder = Widget Function({
 
 /// 带学段参数的学科入口签名（hub-contract 8.2 第一步）。
 /// `stage` 为 null 表示学科使用自身起步学段（0007）。学科在 S-19-c 中按需导出。
+/// `sessionToken` 每次请求时取当前会话令牌，未登录或已登出返回 null（S-49-a 契约）。
 typedef StagedSubjectEntryBuilder = Widget Function({
   required UserId userId,
   required SubjectCode subject,
   required VoidCallback onExit,
   Stage? stage,
+  String? Function()? sessionToken,
 });
 
 /// 学科注册项（契约第 2 节）。定义放在 hub 内，因为入口需要 Flutter Widget，
@@ -46,15 +48,22 @@ class SubjectModule {
   /// 入口是否已接入（任一入口非 null）。
   bool get hasEntry => stagedEntry != null || entry != null;
 
-  /// 构建学科入口。有 [stagedEntry] 时传入 [stage]；否则忽略 [stage] 走旧入口。
+  /// 构建学科入口。有 [stagedEntry] 时传入 [stage] 与 [sessionToken]；否则忽略 [stage] 走旧入口。
   Widget? build({
     required UserId userId,
     required VoidCallback onExit,
     Stage? stage,
+    String? Function()? sessionToken,
   }) {
     final staged = stagedEntry;
     if (staged != null) {
-      return staged(userId: userId, subject: code, onExit: onExit, stage: stage);
+      return staged(
+        userId: userId,
+        subject: code,
+        onExit: onExit,
+        stage: stage,
+        sessionToken: sessionToken,
+      );
     }
     final legacy = entry;
     if (legacy == null) return null;

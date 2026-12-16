@@ -173,6 +173,8 @@ class SubjectEntryPage extends StatelessWidget {
         final page = module.build(
           userId: userId,
           stage: auth.stage,
+          // 每次请求时取当前令牌；登出后为 null，开发模式（无会话）为 null。
+          sessionToken: () => auth.session?.sessionToken,
           onExit: () => Navigator.of(context).popUntil((r) => r.isFirst),
         );
         if (page != null) return page;
