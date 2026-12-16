@@ -14,7 +14,12 @@ class QuizPage extends StatefulWidget {
     this.safetyNotice,
     this.guideOpening = guideOpeningLine,
     this.guideCleared = guideClearedLine,
+    this.onBackToLearn,
   });
+
+  /// 先学后练（C-IN-12）：不为空时进入学习联动模式——答对自动进下一题并计连击；
+  /// 答错直接给讲解与「回到学习」按钮，本组末尾再来一次。为空时保持原行为。
+  final Future<void> Function(Question q)? onBackToLearn;
 
   final String title;
   final List<Question> questions;
@@ -39,8 +44,14 @@ class _QuizPageState extends State<QuizPage> {
   int _correctCount = 0;
   int _newMasteryCount = 0;
   bool _finished = false;
+  int _streak = 0;
+  int _bestStreak = 0;
+  late final List<Question> _queue = [...widget.questions];
+  final Set<String> _retried = {};
+  final Set<String> _learnedPoints = {};
 
-  Question get _current => widget.questions[_index];
+  bool get _linked => widget.onBackToLearn != null;
+  Question get _current => _queue[_index];
 
   void _choose(int option) {
     if (_selected != null) return;
@@ -56,13 +67,22 @@ class _QuizPageState extends State<QuizPage> {
     );
     setState(() {
       _selected = option;
-      if (correct) _correctCount++;
+      if (correct) {
+        _correctCount++;
+        _streak++;
+        if (_streak > _bestStreak) _bestStreak = _streak;
+        _learnedPoints.add(q.knowledgePointId);
+      } else {
+        _streak = 0;
+        if (_linked && _retried.add(q.id)) _queue.add(q);
+      }
       if (reached) _newMasteryCount++;
     });
+    if (_linked && correct) _next();
   }
 
   void _next() {
-    if (_index + 1 >= widget.questions.length) {
+    if (_index + 1 >= _queue.length) {
       setState(() => _finished = true);
     } else {
       setState(() {
@@ -105,9 +125,11 @@ class _QuizPageState extends State<QuizPage> {
           const SizedBox(height: 12),
         ],
         Text(
-          '第 ${_index + 1} / ${widget.questions.length} 题',
+          '第 ${_index + 1} / ${_queue.length} 题',
           style: const TextStyle(fontSize: 14),
         ),
+        if (_linked && _streak >= 2)
+          Text('连击 $_streak', key: const Key('quiz-streak')),
         const SizedBox(height: 12),
         Text(
           q.prompt,
@@ -155,9 +177,15 @@ class _QuizPageState extends State<QuizPage> {
             Text('向导：$guideWrongLine', key: const Key('guide-wrong')),
           ],
           const Spacer(),
+          if (_linked)
+            TextButton(
+              key: const Key('quiz-back-to-learn'),
+              onPressed: () => widget.onBackToLearn!(q),
+              child: const Text('回到学习'),
+            ),
           ElevatedButton(
             onPressed: _next,
-            child: Text(_index + 1 >= widget.questions.length ? '查看结果' : '下一题'),
+            child: Text(_index + 1 >= _queue.length ? '查看结果' : '下一题'),
           ),
         ],
       ],
@@ -169,10 +197,15 @@ class _QuizPageState extends State<QuizPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '本轮答对 $_correctCount / ${widget.questions.length}',
+          '本轮答对 $_correctCount / ${_queue.length}',
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
+        if (_linked)
+          Text(
+            '本次学会了：${_learnedPoints.length} 个知识点，最高连击 $_bestStreak',
+            key: const Key('quiz-learned-summary'),
+          ),
         Text('本轮新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）'),
         const SizedBox(height: 12),
         Text('向导：${widget.guideCleared}', key: const Key('guide-cleared')),

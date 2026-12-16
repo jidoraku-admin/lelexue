@@ -20,6 +20,7 @@ Widget _app(ProgressStorage s) => MaterialApp(
         subject: SubjectCode.physics,
         onExit: () {},
         storage: s,
+        learnData: Future.value(const {}),
       ),
     );
 
