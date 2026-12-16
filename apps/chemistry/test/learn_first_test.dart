@@ -155,33 +155,37 @@ void main() {
   });
 
   testWidgets('labdemo 屏（u1_safety）播放加热试管演示并显示安全提示', (tester) async {
-    final lesson = parseLearnUnit(jsonEncode({
-      'source': '测试数据',
-      'authored_by': 'human',
-      'lessons': [
-        {
-          'lessonId': 'chemistry.g9.v1.u01.l2',
-          'screens': [
-            {
-              'type': 'labdemo',
-              'labId': 'u1_safety',
-              'safety': '试管口不对人',
-              'text': '加热演示',
-            },
-          ],
-        },
-      ],
-    }))['u01.l2']!;
-    await tester.pumpWidget(MaterialApp(
-      home: LearnPage(
-        lesson: lesson,
-        title: 't',
-        progress: LearnProgress(
-          storage: InMemoryProgressStorage(),
-          userId: UserId('u-learn-lab'),
+    final lesson = parseLearnUnit(
+      jsonEncode({
+        'source': '测试数据',
+        'authored_by': 'human',
+        'lessons': [
+          {
+            'lessonId': 'chemistry.g9.v1.u01.l2',
+            'screens': [
+              {
+                'type': 'labdemo',
+                'labId': 'u1_safety',
+                'safety': '试管口不对人',
+                'text': '加热演示',
+              },
+            ],
+          },
+        ],
+      }),
+    )['u01.l2']!;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LearnPage(
+          lesson: lesson,
+          title: 't',
+          progress: LearnProgress(
+            storage: InMemoryProgressStorage(),
+            userId: UserId('u-learn-lab'),
+          ),
         ),
       ),
-    ));
+    );
     await tester.pump();
     expect(find.byType(HeatTubeAnimation), findsOneWidget);
     expect(find.byKey(const Key('learn-safety')), findsOneWidget);

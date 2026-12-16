@@ -125,7 +125,8 @@ class _LearnPageState extends State<LearnPage> {
           height: 320,
           child: HeatTubeAnimation(key: ValueKey('lab-$_index')),
         ),
-      if (s.type != LearnScreenType.keypoints && s.type != LearnScreenType.check)
+      if (s.type != LearnScreenType.keypoints &&
+          s.type != LearnScreenType.check)
         Text(
           s.text,
           key: const Key('learn-text'),
@@ -135,9 +136,9 @@ class _LearnPageState extends State<LearnPage> {
         const SizedBox(height: 12),
         OutlinedButton(
           key: const Key('learn-open-labdemo'),
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => const U1SafetyPage()),
-          ),
+          onPressed: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute<void>(builder: (_) => const U1SafetyPage())),
           child: const Text('打开可操作演示'),
         ),
       ],
@@ -212,7 +213,8 @@ class _LearnPageState extends State<LearnPage> {
   Widget _nav() {
     final last = _index == _screens.length - 1;
     final needAnswer =
-        _screen.type == LearnScreenType.check && _picked != _screen.check!.answer;
+        _screen.type == LearnScreenType.check &&
+        _picked != _screen.check!.answer;
     return Row(
       children: [
         if (_index > 0)
@@ -254,7 +256,10 @@ class KnowledgeAlbumPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final got = [for (final l in lessons) if (progress.isLearned(l.shortId)) l];
+    final got = [
+      for (final l in lessons)
+        if (progress.isLearned(l.shortId)) l,
+    ];
     return Scaffold(
       appBar: AppBar(title: const Text('知识卡册')),
       body: ListView(

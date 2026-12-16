@@ -9,9 +9,8 @@ import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/u1_match/u1_match_page.dart';
 import 'package:shared/core/core.dart';
 
-U1MatchUnit _loadUnit() => parseU1MatchUnit(
-      File(u1MatchAssetPath).readAsStringSync(),
-    );
+U1MatchUnit _loadUnit() =>
+    parseU1MatchUnit(File(u1MatchAssetPath).readAsStringSync());
 
 void main() {
   final unit = _loadUnit();
@@ -61,7 +60,10 @@ void main() {
 
   test('仪器配对计分题：知识点 k002，1★，题数不少于 minAttempts', () {
     final questions = u1MatchQuestions(unit);
-    expect(questions.length, greaterThanOrEqualTo(ChemistryScoring.minAttempts));
+    expect(
+      questions.length,
+      greaterThanOrEqualTo(ChemistryScoring.minAttempts),
+    );
     for (final q in questions) {
       expect(q.knowledgePointId, 'chemistry.g9.v1.u01.k002');
       expect(q.level, 1);
@@ -88,7 +90,9 @@ void main() {
   testWidgets('仪器配对：配对正确后显示答对，两件仪器不可再点', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
-      MaterialApp(home: U1MatchPage(scoring: scoring, unit: unit)),
+      MaterialApp(
+        home: U1MatchPage(scoring: scoring, unit: unit),
+      ),
     );
 
     final round = unit.rounds.first;
@@ -109,7 +113,9 @@ void main() {
   testWidgets('仪器配对：配对错误后显示正确用途与向导提示', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
-      MaterialApp(home: U1MatchPage(scoring: scoring, unit: unit)),
+      MaterialApp(
+        home: U1MatchPage(scoring: scoring, unit: unit),
+      ),
     );
 
     final round = unit.rounds.first;
@@ -132,7 +138,9 @@ void main() {
   testWidgets('仪器配对：每轮顶部固定显示向导安全提示', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
-      MaterialApp(home: U1MatchPage(scoring: scoring, unit: unit)),
+      MaterialApp(
+        home: U1MatchPage(scoring: scoring, unit: unit),
+      ),
     );
     expect(find.byKey(const Key('guide-safety')), findsOneWidget);
     expect(find.textContaining('不直视强光，手不靠近热源'), findsOneWidget);
@@ -141,7 +149,9 @@ void main() {
   testWidgets('仪器配对：未选仪器时用途不可点', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
-      MaterialApp(home: U1MatchPage(scoring: scoring, unit: unit)),
+      MaterialApp(
+        home: U1MatchPage(scoring: scoring, unit: unit),
+      ),
     );
     final btn = tester.widget<OutlinedButton>(find.byKey(const Key('use-0')));
     expect(btn.onPressed, isNull);
@@ -150,7 +160,9 @@ void main() {
   testWidgets('仪器配对：全部答对后显示结果并记录 1★ 掌握草稿', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
-      MaterialApp(home: U1MatchPage(scoring: scoring, unit: unit)),
+      MaterialApp(
+        home: U1MatchPage(scoring: scoring, unit: unit),
+      ),
     );
 
     for (final round in unit.rounds) {
@@ -195,8 +207,7 @@ class _FailingBundle extends svc.AssetBundle {
   Future<T> loadStructuredData<T>(
     String key,
     Future<T> Function(String value) parser,
-  ) =>
-      Future.error('missing');
+  ) => Future.error('missing');
 
   @override
   void evict(String key) {}

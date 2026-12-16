@@ -49,8 +49,11 @@ void main() {
         final n = questions
             .where((q) => q['lesson'] == lesson && q['level'] == level)
             .length;
-        expect(n, greaterThanOrEqualTo(need[level - 1]),
-            reason: '$lesson $level★');
+        expect(
+          n,
+          greaterThanOrEqualTo(need[level - 1]),
+          reason: '$lesson $level★',
+        );
       }
     });
   });
@@ -60,8 +63,11 @@ void main() {
     final prompts = <String>{};
     for (final q in questions) {
       expect(ids.add(q['id'] as String), isTrue, reason: 'id 重复 ${q['id']}');
-      expect(prompts.add(q['prompt'] as String), isTrue,
-          reason: '题干重复 ${q['id']}');
+      expect(
+        prompts.add(q['prompt'] as String),
+        isTrue,
+        reason: '题干重复 ${q['id']}',
+      );
       final options = (q['options'] as List).cast<String>();
       expect(options.length, 3, reason: q['id'] as String);
       expect(options.toSet().length, 3, reason: '选项重复 ${q['id']}');
@@ -70,11 +76,18 @@ void main() {
       expect((q['explanation'] as String).trim(), isNotEmpty);
       expect([1, 2, 3], contains(q['level']));
       final lesson = q['lesson'] as String;
-      expect(RegExp(r'^u0[1-7]\.(l|a|x)\d$').hasMatch(lesson), isTrue,
-          reason: lesson);
+      expect(
+        RegExp(r'^u0[1-7]\.(l|a|x)\d$').hasMatch(lesson),
+        isTrue,
+        reason: lesson,
+      );
       expect(
         q['knowledgePointId'],
-        matches(RegExp('^chemistry\\.g9\\.v1\\.${lesson.substring(0, 3)}\\.k\\d{3}\$')),
+        matches(
+          RegExp(
+            '^chemistry\\.g9\\.v1\\.${lesson.substring(0, 3)}\\.k\\d{3}\$',
+          ),
+        ),
         reason: q['id'] as String,
       );
     }
