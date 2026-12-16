@@ -167,4 +167,4 @@ Cloudflare Pages 项目 `lelexue` 应按此设置（后台现值未核对，由�
 
 ### 9.6 检查
 
-检查脚本（检查五科 `entry.dart` 的 `buildSubjectEntry` 是否已声明 `sessionToken`）尚未提供，待后续补入 `scripts/web/`。S-49-b 合并前允许未声明的学科存在；五科行与 S-49-b 全部完成后，脚本改为严格模式，未声明即失败。
+`scripts/web/check_hub_entry_contract.sh` 检查五科 `lib/entry.dart` 的 `buildSubjectEntry` 是否声明 `sessionToken`，由 `scripts/web/check_web_contract.sh` 调用。S-49-b 合并前允许未声明的学科存在（只提示不失败）；五科行与 S-49-b 全部完成后，改用 `STRICT=1`，未声明即失败。
