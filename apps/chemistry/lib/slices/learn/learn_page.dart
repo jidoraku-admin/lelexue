@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../learn/learn_data.dart';
 import '../../learn/learn_progress.dart';
+import '../u1_safety/u1_safety_page.dart';
 import '../unit_animation/unit_animation.dart';
 
 const List<UnitAnimationSpec> _specs = [
@@ -124,6 +125,17 @@ class _LearnPageState extends State<LearnPage> {
           key: const Key('learn-text'),
           style: const TextStyle(fontSize: 20),
         ),
+      if (s.type == LearnScreenType.labdemo && s.labId == 'u1_safety') ...[
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          key: const Key('learn-labdemo'),
+          icon: const Icon(Icons.science),
+          label: const Text('打开演示'),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const U1SafetyPage()),
+          ),
+        ),
+      ],
       if (s.type == LearnScreenType.check) ..._check(s.check!),
       if (s.type == LearnScreenType.keypoints) ...[
         const Text(
