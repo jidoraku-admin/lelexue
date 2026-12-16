@@ -16,6 +16,7 @@ import '../domain/unit.dart';
 import '../domain/grammar_note.dart';
 import '../domain/knowledge_points.dart';
 import '../domain/learn_content.dart';
+import '../domain/learned_summary.dart';
 import '../domain/immediate_feedback.dart';
 import 'error_explanation_card.dart';
 import '../data/speech_player.dart';
@@ -515,6 +516,7 @@ class _LevelPageState extends State<LevelPage> {
     final theme = Theme.of(context);
     final passed = run.passed;
     final isBoss = widget.level.isBoss;
+    final learned = learnedPointNames(run.firstAnswers, widget.knowledgePoints);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -543,6 +545,14 @@ class _LevelPageState extends State<LevelPage> {
             if (_combo.showKnowledgeUsed) ...[
               const SizedBox(height: 8),
               const Text('你用上了新的知识', key: ValueKey('knowledge-used')),
+            ],
+            if (learned.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                '本次学会了：' + learned.join('、'),
+                key: const ValueKey('learned-summary'),
+                textAlign: TextAlign.center,
+              ),
             ],
             if (passed && isBoss) ...[
               const SizedBox(height: 12),
