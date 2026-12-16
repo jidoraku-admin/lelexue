@@ -147,4 +147,38 @@ void main() {
     await _openLesson1(tester);
     expect(find.text('已学完，随时可以重看'), findsOneWidget);
   });
+
+  testWidgets('练习答错出「回到学习」，点后进入学习页', (tester) async {
+    await tester.pumpWidget(_app(unlockAll: true));
+    await tester.pumpAndSettle();
+    await _openLesson1(tester);
+    await _tap(tester, 'lesson-step-observe');
+    // 题前可能先播概念动画，跳过。
+    for (var i = 0; i < 4; i++) {
+      final skip = find.byKey(const Key('concept-skip'));
+      if (skip.evaluate().isEmpty) break;
+      await _tap(tester, 'concept-skip');
+    }
+    expect(find.byKey(const Key('back-to-learn')), findsNothing);
+    // 依次作答，直到出现答错反馈（答对则点「下一题」）。
+    final options = find.byWidgetPredicate(
+      (w) => w.key != null && '${w.key}'.contains("'option-"),
+    );
+    for (var q = 0; q < 6; q++) {
+      if (find.byKey(const Key('back-to-learn')).evaluate().isNotEmpty) break;
+      final f = options.at(0);
+      await tester.ensureVisible(f);
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+      if (find.byKey(const Key('back-to-learn')).evaluate().isNotEmpty) break;
+      final next = find.text('下一题');
+      await tester.ensureVisible(next);
+      await tester.tap(next);
+      await tester.pumpAndSettle();
+    }
+    expect(find.byKey(const Key('back-to-learn')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('back-to-learn')));
+    await _tap(tester, 'back-to-learn');
+    expect(find.byKey(const Key('learn-progress')), findsOneWidget);
+  });
 }

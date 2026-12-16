@@ -25,7 +25,15 @@ class Unit01Page extends StatefulWidget {
     this.spec,
     this.startInApply = false,
     this.guideOpening,
+    this.onReviewLearn,
+    this.keyPoints = const [],
   });
+
+  /// 答错时「回到学习」的回调（MA-46-b）；为空不显示按钮。
+  final VoidCallback? onReviewLearn;
+
+  /// 本课要点；做完一组后在「本次学会了」小结里列出（MA-46-b）。
+  final List<String> keyPoints;
 
   /// 本课向导开场白（MA-44-a）；为空时用单元开场白。
   final String? guideOpening;
@@ -175,6 +183,20 @@ class _Unit01PageState extends State<Unit01Page> {
     });
   }
 
+  Widget _learnedCard() {
+    if (widget.keyPoints.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        key: const Key('learned-summary'),
+        children: [
+          const Text('本次学会了', style: TextStyle(fontWeight: FontWeight.bold)),
+          for (final k in widget.keyPoints) Text('· $k'),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_index >= _items.length) {
@@ -190,6 +212,7 @@ class _Unit01PageState extends State<Unit01Page> {
                 '应用题答对 ${_applyTracker.totalCorrect} / ${_applyTracker.totalAttempts} 题',
                 key: const Key('apply-summary'),
               ),
+              _learnedCard(),
             ],
           ),
         );
@@ -208,6 +231,7 @@ class _Unit01PageState extends State<Unit01Page> {
               '本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
               key: const Key('summary'),
             ),
+            _learnedCard(),
             if (widget.applyItems.isNotEmpty) ...[
               const SizedBox(height: 16),
               ElevatedButton(
@@ -290,6 +314,14 @@ class _Unit01PageState extends State<Unit01Page> {
                 style: const TextStyle(fontSize: 16),
               ),
               const SizedBox(height: 8),
+              if (!_solved && widget.onReviewLearn != null) ...[
+                OutlinedButton(
+                  key: const Key('back-to-learn'),
+                  onPressed: widget.onReviewLearn,
+                  child: const Text('回到学习'),
+                ),
+                const SizedBox(height: 8),
+              ],
               ElevatedButton(
                 style: mathAnswerButtonStyle,
                 onPressed: _next,

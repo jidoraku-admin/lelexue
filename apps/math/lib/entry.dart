@@ -16,6 +16,8 @@ import 'build/fraction_page.dart';
 import 'build/length_page.dart';
 import 'build/occlusion_page.dart';
 import 'layout/math_layout.dart';
+import 'learn/learn_data.dart';
+import 'learn/learn_page.dart';
 import 'learn/learn_state.dart';
 import 'mastery/mastery_publisher.dart';
 import 'mastery/mastery_tracker.dart';
@@ -271,8 +273,19 @@ class _MathEntryState extends State<MathEntry> {
   }
 
   // 打开课内一个步骤；[source] 已按本课知识点筛选。经验与等级结算仍走 _onMasteryDrafts。
-  void _openLessonStep(LessonSpec lesson, LessonStepKind kind, String source) {
+  Future<void> _openLessonStep(
+    LessonSpec lesson,
+    LessonStepKind kind,
+    String source,
+  ) async {
     Future<String> src() => Future.value(source);
+    // MA-46-b：基础练习与应用挑战答错可「回到学习」，做完列「本次学会了」。
+    LearnLesson? learn;
+    if (kind == LessonStepKind.observe || kind == LessonStepKind.apply) {
+      final raw = await _readLearnSource(lesson.unitNo);
+      if (raw != null) learn = parseLearnUnit(raw)[learnLessonId(lesson)];
+      if (!mounted) return;
+    }
     final Widget body;
     switch (kind) {
       case LessonStepKind.observe:
@@ -287,6 +300,18 @@ class _MathEntryState extends State<MathEntry> {
           loadAsset: (f) async =>
               filterItemsByKnowledgePoints(await read(f), lesson.kpIds),
           onMasteryDrafts: _onMasteryDrafts,
+          keyPoints: learn?.keyPoints ?? const [],
+          onReviewLearn: learn == null
+              ? null
+              : () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => LearnPage(
+                      title: '学：${lesson.name}',
+                      lesson: learn!,
+                      onLearned: () => _markLearned(learnLessonId(lesson)),
+                    ),
+                  ),
+                ),
         );
       case LessonStepKind.build:
         body = BuildPracticeLoader(
