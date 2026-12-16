@@ -11,6 +11,7 @@ import 'package:shared/progress/progress_store.dart';
 
 import 'data/concept_animations.dart';
 import 'data/mastery_sender.dart';
+import 'data/progress_sync.dart';
 import 'data/story_loader.dart';
 import 'data/unit_loader.dart';
 import 'domain/chinese_growth.dart';
@@ -123,6 +124,8 @@ Widget buildSubjectEntry({
   Future<ChineseKnowledgeMap> Function()? knowledgeMapLoader,
   MinorStateTransport? minorStateTransport,
   DateTime Function()? clock,
+  String? Function()? sessionToken,
+  ChineseProgressSync? progressSync,
 }) {
   return ChineseEntry(
     userId: userId,
@@ -135,9 +138,15 @@ Widget buildSubjectEntry({
     masteryLoader: masteryLoader ?? loadChineseMastery,
     // CH-60-e：默认取 hub 注入的持久化存储（S-47-a），重启不清空；未注入时回退进程内存储。
     storage: storage ?? ProgressStorageHolder.current,
-    masterySender: masterySender ?? createMasterySender(),
+    masterySender:
+        masterySender ?? createMasterySender(sessionToken: sessionToken),
     knowledgeMapLoader: knowledgeMapLoader ?? loadChineseKnowledgeMap,
-    minorStateTransport: minorStateTransport ?? createMinorStateTransport(),
+    minorStateTransport:
+        minorStateTransport ??
+        createMinorStateTransport(sessionToken: sessionToken),
+    progressSync:
+        progressSync ??
+        ChineseProgressSync(userId: userId.value, sessionToken: sessionToken),
     clock: clock ?? DateTime.now,
   );
 }
@@ -159,6 +168,7 @@ class ChineseEntry extends StatefulWidget {
     this.knowledgeMapLoader = loadChineseKnowledgeMap,
     this.minorStateTransport,
     this.clock = DateTime.now,
+    this.progressSync,
     this.unlockAll = chineseUnlockAll,
   });
 
@@ -193,6 +203,9 @@ class ChineseEntry extends StatefulWidget {
 
   /// 当前时间（复习调度按日历日；测试可注入）。
   final DateTime Function() clock;
+
+  /// 进度上传（CH-65）；为空或无令牌则只存本地。
+  final ChineseProgressSync? progressSync;
 
   @override
   State<ChineseEntry> createState() => _ChineseEntryState();
@@ -266,6 +279,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
         done[u] = (await pr.load(u)).completedSteps;
       }
       final g = await gr.load();
+      for (final e in done.entries) {
+        if (e.value.isNotEmpty) widget.progressSync?.sync(e.key, e.value);
+      }
       if (!mounted) return;
       setState(() {
         for (final e in done.entries) {
@@ -343,6 +359,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
     final steps = _done[unit] ??= {};
     if (!steps.add(key)) return;
     _progressRepo?.completeStep(unit, key);
+    widget.progressSync?.sync(unit, steps);
     if (!mounted) return;
     setState(() {});
     if (_unitComplete(unit) && unit < chineseUnitCount) {

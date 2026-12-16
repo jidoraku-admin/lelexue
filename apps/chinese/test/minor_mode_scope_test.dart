@@ -26,6 +26,7 @@ void main() {
     late Uri seen;
     final ok = httpMinorStateTransport(
       baseUrl: Uri.parse('https://id.example.com/'),
+      sessionToken: () => 'tok',
       client: MockClient((r) async {
         seen = r.url;
         return http.Response('{"minor":false}', 200);
@@ -36,6 +37,7 @@ void main() {
     expect(seen.path, '/api/identity/accounts/u%201/minor-state');
     final bad = httpMinorStateTransport(
       baseUrl: Uri.parse('https://id.example.com'),
+      sessionToken: () => 'tok',
       client: MockClient((r) async => http.Response('', 500)),
     );
     expect(() => bad('u1'), throwsStateError);
