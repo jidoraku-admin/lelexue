@@ -1,3 +1,4 @@
+import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -53,6 +54,7 @@ import 'p3_uniform_page.dart';
 import 'p4_frame_page.dart';
 import 'review/review_loader.dart';
 import 'growth/growth.dart';
+import 'data/server_sync.dart';
 
 import 'package:shared/widgets/widgets.dart' show XpBar;
 
@@ -75,6 +77,9 @@ Widget buildSubjectEntry({
   ProgressStorage? storage,
   MasterySender? masterySender,
   bool unlockAll = physicsUnlockAll,
+  String? Function()? sessionToken,
+  http.Client? httpClient,
+  String dataPlatformBaseUrl = dataPlatformBaseUrlFromEnv,
 }) {
   // hub 以包依赖引用物理时，资源在 packages/lelexue_physics/ 下（见 core/physics_assets.dart）。
   return withPhysicsAssets(
@@ -83,7 +88,19 @@ Widget buildSubjectEntry({
       onExit: onExit,
       stage: stage,
       storage: storage ?? ProgressStorageHolder.current,
-      masterySender: masterySender,
+      masterySender:
+          masterySender ??
+          createPhysicsMasterySender(
+            sessionToken: sessionToken,
+            baseUrl: dataPlatformBaseUrl,
+            client: httpClient,
+          ),
+      progressSync: PhysicsProgressSync(
+        userId: userId.value,
+        sessionToken: sessionToken,
+        baseUrl: dataPlatformBaseUrl,
+        client: httpClient,
+      ),
       unlockAll: unlockAll,
     ),
   );
@@ -96,8 +113,12 @@ class _PhysicsEntry extends StatefulWidget {
     required this.storage,
     this.stage,
     this.masterySender,
+    this.progressSync,
     this.unlockAll = physicsUnlockAll,
   });
+
+  /// 进度上传（S-49-a）；无令牌或未配置地址时不发请求，只存本地。
+  final PhysicsProgressSync? progressSync;
 
   /// 全部章与关卡直接开放（测试环境）。
   final bool unlockAll;
@@ -149,6 +170,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     setState(() => _growth = next);
     _growthRepo.save(next);
     _publisher.flush();
+    widget.progressSync?.flush();
     if (next.level > before) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
@@ -180,6 +202,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           lessonSteps: {..._progress.lessonSteps, ...p.lessonSteps},
         ),
       );
+      widget.progressSync?.sync(_progress.toJson());
     });
   }
 
@@ -192,6 +215,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   void _update(ChapterProgress next) {
     setState(() => _progress = next);
     _repo.save(next);
+    widget.progressSync?.sync(next.toJson());
   }
 
   static const _titles = {
