@@ -2,7 +2,7 @@
 
 > 负责：共通对话（#23 → #3293）。WBS：共通-140 / S-50-a。依据：决定 0081 第 9 条（对标 A1）、`docs/planning/benchmark-langdubao-2026-12-17.md` 第五节；需求留痕 #3293。
 > 后继：S-43-61（总监定稿）→ S-50-b（实现，apps/hub、packages/shared）→ S-43-62（验收）；各科接入另按定稿补学科行。
-> 状态：设计稿，已四维度自审，交项目总监定稿（stage:design-final）。定稿前不开发。
+> 状态：**已定稿（S-43-61，2026-12-16，基于 main e2ee6264）**，可进入 S-50-b 开发。定稿修正与决定见第 9 节。
 
 ## 1. 目标与边界
 
@@ -51,7 +51,7 @@ class DailyTaskResult {
 `apps/hub/lib/registry.dart` 的 `SubjectModule` 增加可选字段，不传即该科暂不出任务（不影响现有接入）：
 
 ```dart
-Future<DailyTaskOffer?> Function(UserId userId, StageBand band)? dailyTaskOffer;
+Future<DailyTaskOffer?> Function(UserId userId, Stage? stage)? dailyTaskOffer;
 ```
 
 学科入口 `buildSubjectEntry` 增加两个可选命名参数（与 §9.1 的 `sessionToken` 一样是新增可选参数，现有调用方不受影响）：
@@ -66,7 +66,7 @@ void Function(DailyTaskResult)? onTaskGroupDone, // 一组做完时调用一次
 - `dailyTaskOffer` 超过 2 秒无返回按 `null` 处理，首页不卡。
 - 一组做完前不调 `onTaskGroupDone`；中途退出不记完成、不提示。
 - hub 把当天完成记录只存本机（日期、学科、`taskKey`、`learnedNames`），不上传、不存学习成绩；换设备后当天卡片重新显示「有任务」，可接受。
-- 学段入口（hub-contract §8）：`StageBand` 决定小学或初中口径，hub 只透传，知识点个数由学科按学段落实。
+- 学段入口（hub-contract §8）：`Stage`（`packages/shared/lib/core/stage.dart`）决定小学或初中口径；`null` 表示学科用自身起步学段（0007），hub 只透传，知识点个数由学科按学段落实。
 
 ## 4. 英语口径衔接（中事，请总监定稿时一并决定）
 
@@ -102,3 +102,11 @@ void Function(DailyTaskResult)? onTaskGroupDone, // 一组做完时调用一次
 
 - 面向未成年人的首页展示：不新增个人信息，不上传完成记录；上线前须法务复核（硬性规则 3）。
 - 各科接入行（题目、降档、经验）按各科负责范围另补，设计定稿后由总监派发，本文不改其他目录。
+
+## 9. 定稿记录（S-43-61，2026-12-16）
+
+- 结论：四维度自审、「不累」七条、验收口径、合规均核对通过，设计定稿；范围仅 docs/architecture/shared 与 packages/shared、apps/hub，在共通负责目录内。
+- 修正：仓库中不存在 `StageBand`，改用 hub-contract §8 的 `Stage`（可空，`null` 用学科起步学段）。
+- 中事决定（第 4 节）：本期不改英语现有 15 分钟口径；英语的 `dailyTaskOffer` 每次出一组（约 5 分钟），「今日学习」保留。是否拆成三组另立设计行，不阻塞 S-50-b。
+- S-50-b 要求：hub 侧对 `knowledgePointCount`、`estimatedMinutes` 做范围校验；`dailyTaskOffer` 2 秒超时按 `null`；附测试；各科接入行由总监另派。
+- 法务：面向未成年人展示须上线前法务复核，不在本次定稿范围。
