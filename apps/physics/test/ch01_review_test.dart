@@ -92,6 +92,32 @@ void main() {
     expect(got!.map((r) => (r.knowledgePointId, r.correct, r.total)),
         [(_k2, 2, 2), (_k4, 0, 2)]);
     expect(find.text('复习完成'), findsOneWidget);
+
+    // 错题回收小关：2 道错题集中重闯。
+    await tester.tap(find.byKey(const Key('review-recycle')));
+    await tester.pumpAndSettle();
+    expect(find.text('第 1 / 2 题'), findsOneWidget);
+    for (var n = 0; n < 2; n++) {
+      await tester.tap(find.byKey(const Key('recycle-option-0')));
+      await tester.pump();
+      expect(find.byKey(const Key('recycle-explanation')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('recycle-next')));
+      await tester.pump();
+    }
+    expect(find.byKey(const Key('recycle-done')), findsOneWidget);
+  });
+
+  testWidgets('界面：全答对时不出现错题回收入口', (tester) async {
+    final session = Ch01ReviewSelector(_bank()).build(_plan([_k2]));
+    await tester.pumpWidget(MaterialApp(
+        home: ReviewPage(session: session, onFinished: (_) {})));
+    for (final it in session.cards.first.items) {
+      await tester.tap(find.byKey(Key('review-option-${it.correctIndex!}')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('review-next')));
+      await tester.pump();
+    }
+    expect(find.byKey(const Key('review-recycle')), findsNothing);
   });
 
   testWidgets('界面：无到期知识点时给出提示', (tester) async {
