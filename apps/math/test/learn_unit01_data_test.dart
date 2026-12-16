@@ -9,7 +9,8 @@ const _path = 'assets/learn/unit01.json';
 const _types = {'scene', 'demo', 'method', 'check', 'keypoints'};
 
 void main() {
-  final data = jsonDecode(File(_path).readAsStringSync()) as Map<String, dynamic>;
+  final data =
+      jsonDecode(File(_path).readAsStringSync()) as Map<String, dynamic>;
   final lessons = (data['lessons'] as List).cast<Map<String, dynamic>>();
 
   test('文件头标 source 与 authored_by（0048）', () {
@@ -28,7 +29,11 @@ void main() {
   test('每课 3–6 屏、类型合法、最后一屏是本课要点', () {
     for (final l in lessons) {
       final screens = (l['screens'] as List).cast<Map<String, dynamic>>();
-      expect(screens.length, inInclusiveRange(3, 6), reason: '${l['lessonId']}');
+      expect(
+        screens.length,
+        inInclusiveRange(3, 6),
+        reason: '${l['lessonId']}',
+      );
       expect(screens.every((s) => _types.contains(s['type'])), isTrue);
       expect(screens.last['type'], 'keypoints');
       expect(screens.every((s) => (s['text'] as String).isNotEmpty), isTrue);

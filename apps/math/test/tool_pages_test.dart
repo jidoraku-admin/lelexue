@@ -17,26 +17,30 @@ void main() {
 
   testWidgets('算序笔标序号，分块条显示份数', (t) async {
     await t.pumpWidget(
-        MaterialApp(home: ToolPage(tool: unitSpecFor(2)!.tool!)));
+      MaterialApp(home: ToolPage(tool: unitSpecFor(2)!.tool!)),
+    );
     await t.tap(find.byKey(const Key('order-op-1')));
     await t.pump();
     expect(find.textContaining('第1步'), findsOneWidget);
     await t.pumpWidget(
-        MaterialApp(home: ToolPage(tool: unitSpecFor(6)!.tool!)));
+      MaterialApp(home: ToolPage(tool: unitSpecFor(6)!.tool!)),
+    );
     await t.tap(find.byKey(const Key('fraction-cell-0')));
     await t.pump();
     expect(find.text('平均分成 4 份，涂了 1 份'), findsOneWidget);
   });
 
   testWidgets('入口：第 2 单元关卡内 1 级时工具为锁定提示', (t) async {
-    await t.pumpWidget(MaterialApp(
-      home: MathEntry(
-        userId: UserId('dev-test'),
-        onExit: () {},
-        loadAsset: (_) async => '[]',
-        playIsland1Intro: false,
+    await t.pumpWidget(
+      MaterialApp(
+        home: MathEntry(
+          userId: UserId('dev-test'),
+          onExit: () {},
+          loadAsset: (_) async => '[]',
+          playIsland1Intro: false,
+        ),
       ),
-    ));
+    );
     // 第 2 岛 1 级未开放，进入锁定页；工具按钮只在关卡内，见下方直接构造。
     expect(find.byKey(const Key('math-island-2')), findsOneWidget);
   });

@@ -13,9 +13,11 @@ bool isReviewDue(
 }) {
   final a = reachedLevel2At.toUtc();
   final b = now.toUtc();
-  final days = DateTime.utc(b.year, b.month, b.day)
-      .difference(DateTime.utc(a.year, a.month, a.day))
-      .inDays;
+  final days = DateTime.utc(
+    b.year,
+    b.month,
+    b.day,
+  ).difference(DateTime.utc(a.year, a.month, a.day)).inDays;
   return days >= rule.reviewGapDays;
 }
 
