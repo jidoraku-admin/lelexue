@@ -16,6 +16,7 @@ import '../domain/unit.dart';
 import '../domain/grammar_note.dart';
 import '../domain/knowledge_points.dart';
 import '../domain/learn_content.dart';
+import '../domain/learned_summary.dart';
 import '../domain/immediate_feedback.dart';
 import 'error_explanation_card.dart';
 import '../data/speech_player.dart';
@@ -455,16 +456,6 @@ class _LevelPageState extends State<LevelPage> {
     );
   }
 
-  /// 「本次学会了」：本组首次答对的题所属知识点名称（去重，保持出现顺序）。
-  List<String> _learnedNames() {
-    final names = <String>[];
-    for (final a in run.firstAnswers.where((a) => a.correct)) {
-      final kp = _pointOf(a.question);
-      if (kp != null && !names.contains(kp.name)) names.add(kp.name);
-    }
-    return names;
-  }
-
   KnowledgePoint? _pointOf(Question q) => widget.knowledgePoints
       .where((k) => k.id == q.knowledgePointId)
       .firstOrNull;
@@ -525,6 +516,7 @@ class _LevelPageState extends State<LevelPage> {
     final theme = Theme.of(context);
     final passed = run.passed;
     final isBoss = widget.level.isBoss;
+    final learned = learnedPointNames(run.firstAnswers, widget.knowledgePoints);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -550,17 +542,17 @@ class _LevelPageState extends State<LevelPage> {
             Text(
               '首次作答正确率 ${run.percent}%（通过线 ${(widget.level.passRate * 100).round()}%）',
             ),
-            if (_learnedNames().isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text(
-                '本次学会了：${_learnedNames().join('、')}',
-                key: const ValueKey('learned-summary'),
-                textAlign: TextAlign.center,
-              ),
-            ],
             if (_combo.showKnowledgeUsed) ...[
               const SizedBox(height: 8),
               const Text('你用上了新的知识', key: ValueKey('knowledge-used')),
+            ],
+            if (learned.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                '本次学会了：${learned.join('、')}',
+                key: const ValueKey('learned-summary'),
+                textAlign: TextAlign.center,
+              ),
             ],
             if (passed && isBoss) ...[
               const SizedBox(height: 12),
