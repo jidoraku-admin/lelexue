@@ -47,8 +47,10 @@ void main() {
   test('块数超过上限判错', () {
     final p = byId('a1'); // 1 级 ≤4 块
     expect(judgePuzzle(p, [1, 0, 0, 1, 0, 0, 1, 0, 0]), isTrue);
-    expect(judgePuzzle(p, [1, 0, 0, 1, 0, 0, 1, 0, 0].map((x) => x).toList()),
-        isTrue);
+    expect(
+      judgePuzzle(p, [1, 0, 0, 1, 0, 0, 1, 0, 0].map((x) => x).toList()),
+      isTrue,
+    );
     expect(judgePuzzle(p, [1, 0, 0, 1, 1, 0, 0, 0, 0]), isFalse); // 正面不一致
   });
 

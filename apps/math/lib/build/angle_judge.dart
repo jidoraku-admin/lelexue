@@ -41,12 +41,12 @@ AngleResult judgeAngle(AngleItem item, int rightCards, int halfCards) {
   final AngleTarget? kind = units <= 0
       ? null
       : units < 2
-          ? AngleTarget.acute
-          : units == 2
-              ? AngleTarget.right
-              : units < 4
-                  ? AngleTarget.obtuse
-                  : null;
+      ? AngleTarget.acute
+      : units == 2
+      ? AngleTarget.right
+      : units < 4
+      ? AngleTarget.obtuse
+      : null;
   return AngleResult(correct: kind != null && kind == item.target, kind: kind);
 }
 
