@@ -23,11 +23,13 @@ class MathProgress {
   XpLedger toLedger({XpConfig config = const XpConfig()}) =>
       XpLedger.restore(config: config, xp: xp, awarded: awarded);
 
-  String toJson() => jsonEncode({
+  Map<String, Object?> toMap() => {
         'version': version,
         'xp': xp,
         'awarded': awarded.toList()..sort(),
-      });
+      };
+
+  String toJson() => jsonEncode(toMap());
 
   /// 无法解析时返回 null，由调用方按空进度处理。
   static MathProgress? tryParse(String raw) {

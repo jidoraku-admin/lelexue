@@ -16,6 +16,7 @@ import 'layout/math_layout.dart';
 import 'mastery/mastery_publisher.dart';
 import 'mastery/mastery_tracker.dart';
 import 'progress/math_progress.dart';
+import 'sync/data_platform_client.dart';
 import 'unlock/island1_intro.dart';
 import 'unlock/island2_unlock.dart';
 import 'unlock/island_entry_page.dart';
@@ -37,9 +38,12 @@ Widget buildSubjectEntry({
   required SubjectCode subject,
   required VoidCallback onExit,
   Stage? stage,
+  // S-49-a / MA-45-a：取当前会话令牌的函数；为空或返回 null 时不发服务端请求，只存本地。
+  String? Function()? sessionToken,
 }) {
   return MathEntry(
     userId: userId,
+    sessionToken: sessionToken,
     // S-47-a：经共通持有者取存储；hub 启动时注入持久化实现，重启不清空，未注入时回退内存。
     storage: ProgressStorageHolder.current,
     onExit: onExit,
@@ -62,6 +66,8 @@ class MathEntry extends StatefulWidget {
     this.loadAngleSource,
     this.storage,
     this.masterySender,
+    this.sessionToken,
+    this.dataPlatform,
     this.playIsland1Intro = false,
     this.playIsland2Unlock = true,
     this.unlockAllLessons = mathUnlockAll,
@@ -75,6 +81,12 @@ class MathEntry extends StatefulWidget {
 
   /// 掌握事件发布函数（MA-26）；由数据平台接入后传入，为空则不发布。
   final MasteryPublisherSender? masterySender;
+
+  /// 取当前会话令牌的函数（hub-contract §9.1）；不缓存令牌。
+  final String? Function()? sessionToken;
+
+  /// 数据平台客户端；为空时按 LELEXUE_DATA_PLATFORM_BASE_URL 与 [sessionToken] 默认创建。测试可替换。
+  final DataPlatformClient? dataPlatform;
 
   /// 第 1 单元数据读取方式；测试时可替换。
   final Future<String> Function()? loadUnit01Source;
@@ -115,12 +127,19 @@ class _MathEntryState extends State<MathEntry> {
   XpLedger _ledger = XpLedger();
   MathProgressRepository? _repo;
   MasteryPublisher? _publisher;
+  ProgressSyncer? _syncer;
   bool _introPlayed = false;
 
   @override
   void initState() {
     super.initState();
-    final sender = widget.masterySender;
+    final platform = widget.dataPlatform ??
+        createDataPlatformClient(sessionToken: widget.sessionToken);
+    if (platform != null) {
+      _syncer = ProgressSyncer(userId: widget.userId, client: platform);
+    }
+    final sender = widget.masterySender ??
+        (platform == null ? null : masterySenderFor(platform));
     if (sender != null) {
       _publisher = MasteryPublisher(userId: widget.userId, sender: sender);
     }
@@ -132,6 +151,8 @@ class _MathEntryState extends State<MathEntry> {
       // 读取期间若已有新经验，以内存为准，避免覆盖。
       if (!mounted || _ledger.xp > 0) return;
       setState(() => _ledger = p.toLedger());
+      // 启动时补传一次本地进度（上次可能没传成功）。
+      _syncer?.sync(p.toMap());
     });
   }
 
@@ -359,7 +380,12 @@ class _MathEntryState extends State<MathEntry> {
     final levelBefore = _ledger.level;
     var gained = 0;
     setState(() => gained = _ledger.award(drafts));
-    if (gained > 0) _repo?.save(_ledger);
+    if (gained > 0) {
+      final snap = MathProgress.fromLedger(_ledger).toMap();
+      _repo?.save(_ledger).then((ok) {
+        if (ok) _syncer?.sync(snap);
+      });
+    }
     if (gained > 0) _showXpGain(gained);
     // 等级只增不减，新开放的岛只提示一次。
     final opened = _unlocks
