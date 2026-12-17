@@ -13,14 +13,17 @@ import 'package:shared/progress/progress_store.dart';
 
 // S-45-z 真人反馈（2026-12-14）：界面上的单元与课的叫法与课本目录一致；测试环境可全部解锁。
 
+/// 册目录只在此处声明：换册只改这一行（T2、T7）。
+const _volumeDir = 'assets/tongbian/g3a';
+
 Map<String, dynamic> _json(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 
 ChineseUnitData _unit(int n) =>
-    ChineseUnitData.fromJson(_json('assets/tongbian/g3a/chinese-unit$n.json'));
+    ChineseUnitData.fromJson(_json('$_volumeDir/chinese-unit$n.json'));
 
 List<WordChainRound> _chain(int n) => parseWordChainRounds(
-  _json('assets/tongbian/g3a/chinese-unit$n-wordchain-items.json'),
+  _json('$_volumeDir/chinese-unit$n-wordchain-items.json'),
 );
 
 Widget _app({bool unlockAll = false, TextbookToc? toc, bool tocFail = false}) =>
@@ -45,7 +48,7 @@ Widget _app({bool unlockAll = false, TextbookToc? toc, bool tocFail = false}) =>
       ),
     );
 
-final _toc = TextbookToc.fromJson(_json('assets/tongbian/g3a/toc.json'));
+final _toc = TextbookToc.fromJson(_json('$_volumeDir/toc.json'));
 
 void main() {
   test('目录数据：课次与课题和课本目录数据（chinese-g3a-unit-chars.json）一致', () {
@@ -76,14 +79,26 @@ void main() {
         for (final c in l.stories) {
           expect(seen.add(c), isTrue, reason: '章 $c 重复');
           expect(
-            File('assets/tongbian/g3a/chinese-story-ch$c.json').existsSync(),
+            File('$_volumeDir/chinese-story-ch$c.json').existsSync(),
             isTrue,
           );
         }
       }
     }
-    expect(_toc.edition, 'tongbian');
-    expect(_toc.volume, 'g3a');
+    // 册元数据与册目录一致，而不是写死具体册。
+    expect(_volumeDir, endsWith('/${_toc.edition}/${_toc.volume}'));
+  });
+
+  test('目录与单元数据一致：每个单元有数据文件，课次覆盖生字数据的课次', () {
+    for (final u in _toc.units) {
+      final data = _unit(u.no);
+      final lessonNos = {for (final l in u.lessons) l.no};
+      expect(
+        data.lessonNos.toSet().difference(lessonNos),
+        isEmpty,
+        reason: '第 ${u.no} 单元课次不在目录内',
+      );
+    }
   });
 
   test('单元与剧情叫法', () {
