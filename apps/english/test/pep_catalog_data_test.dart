@@ -45,4 +45,20 @@ void main() {
             .readAsStringSync();
     expect(rec, contains('未核实'));
   });
+
+  test('知识点每单元非空，编码唯一且单元号一致', () {
+    final kp = load('../../docs/data/english-pep-g3a-knowledge-points.json');
+    final u = kp['units'] as Map<String, dynamic>;
+    expect(u.keys.toList(), (sents['units'] as Map).keys.toList());
+    final ids = <String>{};
+    u.forEach((k, list) {
+      final n = int.parse(k.split(' ').last).toString().padLeft(2, '0');
+      expect(list, isNotEmpty);
+      for (final e in list as List) {
+        final id = (e as Map)['id'] as String;
+        expect(id, contains('.u$n.'));
+        expect(ids.add(id), isTrue);
+      }
+    });
+  });
 }
