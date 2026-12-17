@@ -1,0 +1,54 @@
+{
+  "source": "Unit 2 School things 文具（学习目标、句型、小结）；依内容提要自写，不含课本原文",
+  "authored_by": "ai",
+  "unit": "Unit 2",
+  "lessons": [
+    {
+      "lessonId": "u2-l1",
+      "screens": [
+        {"type": "scene", "text": "小栗的书包里空空的，东西不见了。灯灯想帮忙，先要认识这些文具。"},
+        {"type": "vocab", "text": "先认五样文具：铅笔 pencil、卷笔刀 sharpener、文具盒 pencil box、书包 schoolbag、橡皮 eraser。", "words": ["pencil", "sharpener", "pencil box", "schoolbag", "eraser"]},
+        {"type": "vocab", "text": "再认三样：蜡笔 crayon、钢笔 pen、直尺 ruler。look 是看，have 是有。", "words": ["crayon", "pen", "ruler", "look", "have"]},
+        {"type": "pattern", "text": "把词块拖进句子：I have a ___. 想说找不到，就说 I can't find my ___.", "words": ["have", "find", "my"]},
+        {"type": "check", "text": "小检查：说自己有一支铅笔。", "check": {"prompt": "想说“我有一支铅笔”，应该说？", "options": ["I have a pencil.", "I can't find my pencil.", "Thank you!"], "answer": 0, "replayScreen": 3}}
+      ],
+      "keyPoints": [
+        "有东西说 I have a pen.",
+        "找不到东西，说 I can't find my 加物品。",
+        "my 是我的，放在自己的东西前面。",
+        "a 放在单个物品前，pencil box 是文具盒。"
+      ]
+    },
+    {
+      "lessonId": "u2-l2",
+      "screens": [
+        {"type": "scene", "text": "团团的尺子不见了，小栗的书包里正好有一把。团团该怎么开口借呢？"},
+        {"type": "vocab", "text": "借东西前先问：Can I use your ruler? use 是用，can 是能、会，you 是你。", "words": ["can", "use", "you", "ruler"]},
+        {"type": "vocab", "text": "对方愿意就说 Sure，递东西时说 Here you are.。没有时要说 Sorry，再说 I don't have。", "words": ["sure", "Here you are.", "sorry", "don't"]},
+        {"type": "pattern", "text": "把词块拖进句子：Can I use your ___? 再练一遍回答 Sure, here you are.", "words": ["can", "use", "sure"]},
+        {"type": "check", "text": "小检查：别人借东西，你有。", "check": {"prompt": "别人借尺子，你有，应该说？", "options": ["Sure, here you are.", "Sorry, I don't have a ruler.", "I can't find my ruler."], "answer": 0, "replayScreen": 2}}
+      ],
+      "keyPoints": [
+        "借东西先问 Can I use your 加物品？",
+        "同意就说 Sure，再说 Here you are.",
+        "没有就说 Sorry, I don't have it.",
+        "你是 you，你的是 your，借别人的东西用 your。"
+      ]
+    },
+    {
+      "lessonId": "u2-l3",
+      "screens": [
+        {"type": "scene", "text": "团团借到了尺子，高兴极了。他该对小栗说什么呢？"},
+        {"type": "vocab", "text": "收到东西要说 Thank you!，对方回答 You're welcome!。看到好看的东西，可以说 It's nice!。", "words": ["Thank you!", "You're welcome!", "nice", "new", "it"]},
+        {"type": "pattern", "text": "把词块拖进句子：It's a new ___. It's nice! 再练 Thank you! 和 You're welcome!。", "words": ["new", "nice", "Thank you!"]},
+        {"type": "check", "text": "小检查：别人对你说谢谢。", "check": {"prompt": "别人对你说 Thank you!，应该回答？", "options": ["You're welcome!", "Thank you!", "Sorry."], "answer": 0, "replayScreen": 1}}
+      ],
+      "keyPoints": [
+        "得到帮助说 Thank you!。",
+        "别人说谢谢，回答 You're welcome!。",
+        "夸物品好看，说 It's nice!。",
+        "new 是新的，a new pen 是一支新钢笔。"
+      ]
+    }
+  ]
+}
