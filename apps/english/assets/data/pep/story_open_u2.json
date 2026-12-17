@@ -1,0 +1,30 @@
+{
+  "unit": 2,
+  "title": "Different families",
+  "note": "EN-T-271：PEP 三上第 2 单元故事开场，情节自写，不用课文（0003/0012）；英文句以 EN-T-261 词表定稿为准，定稿后核对微调。",
+  "segments": [
+    {
+      "title": "家里的照片墙",
+      "cues": [
+        {
+          "shot": "o2-1",
+          "en": "",
+          "zh": "小栗在栗子镇的小屋里挂照片。",
+          "seconds": 8
+        },
+        {
+          "shot": "o2-2",
+          "en": "This is my family.",
+          "zh": "这是我的家人。",
+          "seconds": 10
+        },
+        {
+          "shot": "o2-3",
+          "en": "",
+          "zh": "每张照片后面，都藏着一位家人。",
+          "seconds": 8
+        }
+      ]
+    }
+  ]
+}

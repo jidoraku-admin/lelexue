@@ -32,7 +32,9 @@ const _words = [
   'stand_up', 'sit_down', 'mum', 'miss', 'mr', 'hungry', 'buy', 'make', //
   'cute', 'tomatoes_with_eggs', //
   'hello', 'goodbye', 'good_morning', 'good_night', 'happy_birthday', //
-  'thank_you', 'sorry', 'look', 'yes', 'no',
+  'thank_you', 'sorry', 'look', 'yes', 'no', //
+  'good', 'bad', 'new', 'nice', 'like', 'want', 'name', //
+  'good_afternoon', 'good_evening', 'tomorrow',
 ];
 
 void main() {
