@@ -3,7 +3,7 @@ name: 语文第 4～10 章配音生成（Piper，参照决定 0068）
 
 # 手动触发：用开源离线 Piper 按 manifest 生成第 4～10 章配音，校验后把音频推到分支并开 PR。
 # 不使用付费 TTS、不需要 API Key；只处理脚本化剧情文本。
-# 音频入库后，须在 apps/chinese/pubspec.yaml 的 assets 中补 assets/voice/ch4/ ～ ch10/（本工作流自动补）。
+# 音频入库后，须在 apps/chinese/pubspec.yaml 的 assets 中补 assets/tongbian/g3a/voice/ch4/ ～ ch10/（本工作流自动补）。
 on:
   workflow_dispatch:
 
@@ -41,8 +41,8 @@ jobs:
       - name: 在 pubspec 登记音频目录
         run: |
           for n in 4 5 6 7 8 9 10; do
-            grep -q "assets/voice/ch$n/" apps/chinese/pubspec.yaml || \
-              sed -i "s#^\(    - assets/voice/ch3/\)\$#\1\n    - assets/voice/ch$n/#" apps/chinese/pubspec.yaml
+            grep -q "assets/tongbian/g3a/voice/ch$n/" apps/chinese/pubspec.yaml || \
+              sed -i "s#^\(    - assets/tongbian/g3a/voice/ch3/\)\$#\1\n    - assets/tongbian/g3a/voice/ch$n/#" apps/chinese/pubspec.yaml
           done
           grep -n "assets/voice" apps/chinese/pubspec.yaml
 

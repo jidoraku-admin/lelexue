@@ -9,6 +9,7 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import 'data/asset_paths.dart';
 import 'data/concept_animations.dart';
 import 'data/mastery_sender.dart';
 import 'data/progress_sync.dart';
@@ -40,11 +41,15 @@ import 'ui/story_page.dart';
 import 'ui/word_chain_page.dart';
 
 /// 读取逐题知识点映射（CH-60-c）；读不到时退回空映射（作答走兜底编号）。
-Future<ChineseKnowledgeMap> loadChineseKnowledgeMap() async {
-  for (final k in [
-    'packages/lelexue_chinese/assets/data/chinese-knowledge-points.json',
-    'assets/data/chinese-knowledge-points.json',
-  ]) {
+Future<ChineseKnowledgeMap> loadChineseKnowledgeMap({
+  String edition = defaultChineseEdition,
+  String volume = defaultChineseVolume,
+}) async {
+  for (final k in chineseAssetKeys(
+    'chinese-knowledge-points.json',
+    edition: edition,
+    volume: volume,
+  )) {
     try {
       return ChineseKnowledgeMap.fromJson(
         jsonDecode(await rootBundle.loadString(k)) as Map<String, dynamic>,
@@ -122,21 +127,29 @@ Widget buildSubjectEntry({
   String? Function()? sessionToken,
   ChineseProgressSync? progressSync,
 }) {
+  final ed = edition ?? defaultChineseEdition;
+  final vol = volume ?? defaultChineseVolume;
   return ChineseEntry(
+    edition: ed,
+    volume: vol,
     userId: userId,
     onExit: onExit,
     tocLoader:
         tocLoader ?? () => loadTextbookToc(edition: edition, volume: volume),
     loader: loader,
+    unitLoader: (unit) => loadUnitData(unit, null, ed, vol),
+    unitWordChainLoader: (unit) => loadWordChainRounds(unit, null, ed, vol),
     onAnswer: onAnswer ?? (_) {},
-    storyLoader: storyLoader ?? loadStoryChapter,
+    storyLoader: storyLoader ?? (c) => loadStoryChapter(c, null, ed, vol),
     wordChainLoader: wordChainLoader,
     masteryLoader: masteryLoader ?? loadChineseMastery,
     // CH-60-e：默认取 hub 注入的持久化存储（S-47-a），重启不清空；未注入时回退进程内存储。
     storage: storage ?? ProgressStorageHolder.current,
     masterySender:
         masterySender ?? createMasterySender(sessionToken: sessionToken),
-    knowledgeMapLoader: knowledgeMapLoader ?? loadChineseKnowledgeMap,
+    knowledgeMapLoader:
+        knowledgeMapLoader ??
+        () => loadChineseKnowledgeMap(edition: ed, volume: vol),
     minorStateTransport:
         minorStateTransport ??
         createMinorStateTransport(sessionToken: sessionToken),
@@ -167,7 +180,13 @@ class ChineseEntry extends StatefulWidget {
     this.clock = DateTime.now,
     this.progressSync,
     this.unlockAll = chineseUnlockAll,
+    this.edition = defaultChineseEdition,
+    this.volume = defaultChineseVolume,
   });
+
+  /// 版本、册编码（缺省当前册）；数据在 `assets/<版本>/<册>/`（CH-69-c）。
+  final String edition;
+  final String volume;
 
   final UserId userId;
 
@@ -409,7 +428,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
           builder: (context, snap) {
             final c = snap.data;
             if (c != null) {
-              return StoryPage(chapter: c, title: _toc!.storyLabel(chapter));
+              return StoryPage(
+                chapter: c,
+                title: _toc!.storyLabel(chapter),
+                edition: widget.edition,
+                volume: widget.volume,
+              );
             }
             return Scaffold(
               appBar: AppBar(),

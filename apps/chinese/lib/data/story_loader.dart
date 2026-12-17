@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
 
+import 'asset_paths.dart';
+
 /// 一章剧情正文（CH-03-g：章号取自数据，不写死）。
 class StoryChapter {
   const StoryChapter({
@@ -23,18 +25,25 @@ class StoryChapter {
 }
 
 /// 剧情资源键，按章号生成；先带包前缀（hub 依赖引用），再不带。
-List<String> storyAssetKeys(int chapter) => [
-  'packages/lelexue_chinese/assets/data/chinese-story-ch$chapter.json',
-  'assets/data/chinese-story-ch$chapter.json',
-];
+List<String> storyAssetKeys(
+  int chapter, {
+  String edition = defaultChineseEdition,
+  String volume = defaultChineseVolume,
+}) => chineseAssetKeys(
+  'chinese-story-ch$chapter.json',
+  edition: edition,
+  volume: volume,
+);
 
 Future<StoryChapter> loadStoryChapter(
   int chapter, [
   AssetBundle? bundle,
+  String edition = defaultChineseEdition,
+  String volume = defaultChineseVolume,
 ]) async {
   final b = bundle ?? rootBundle;
   Object? lastError;
-  for (final key in storyAssetKeys(chapter)) {
+  for (final key in storyAssetKeys(chapter, edition: edition, volume: volume)) {
     try {
       final raw = await b.loadString(key);
       return StoryChapter.fromJson(jsonDecode(raw) as Map<String, dynamic>);

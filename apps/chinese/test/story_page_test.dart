@@ -7,29 +7,31 @@ import 'package:lelexue_chinese/ui/story_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 StoryChapter ch1() => StoryChapter.fromJson(
-  jsonDecode(File('assets/data/chinese-story-ch1.json').readAsStringSync())
-      as Map<String, dynamic>,
+  jsonDecode(
+    File('assets/tongbian/g3a/chinese-story-ch1.json').readAsStringSync(),
+  ) as Map<String, dynamic>,
 );
 
 void main() {
   test('assets 剧情与 docs/data 同源', () {
     expect(
-      File('assets/data/chinese-story-ch1.json').readAsStringSync(),
+      File('assets/tongbian/g3a/chinese-story-ch1.json').readAsStringSync(),
       File('../../docs/data/chinese-story-ch1.json').readAsStringSync(),
     );
   });
 
   test('第 2 章 assets 与 docs/data 同源', () {
     expect(
-      File('assets/data/chinese-story-ch2.json').readAsStringSync(),
+      File('assets/tongbian/g3a/chinese-story-ch2.json').readAsStringSync(),
       File('../../docs/data/chinese-story-ch2.json').readAsStringSync(),
     );
   });
 
   testWidgets('第 2 章逐句读完', (tester) async {
     final c = StoryChapter.fromJson(
-      jsonDecode(File('assets/data/chinese-story-ch2.json').readAsStringSync())
-          as Map<String, dynamic>,
+      jsonDecode(
+        File('assets/tongbian/g3a/chinese-story-ch2.json').readAsStringSync(),
+      ) as Map<String, dynamic>,
     );
     expect(c.chapter, 2);
     await tester.pumpWidget(
@@ -47,15 +49,16 @@ void main() {
 
   test('第 3 章 assets 与 docs/data 同源', () {
     expect(
-      File('assets/data/chinese-story-ch3.json').readAsStringSync(),
+      File('assets/tongbian/g3a/chinese-story-ch3.json').readAsStringSync(),
       File('../../docs/data/chinese-story-ch3.json').readAsStringSync(),
     );
   });
 
   testWidgets('第 3 章逐句读完', (tester) async {
     final c = StoryChapter.fromJson(
-      jsonDecode(File('assets/data/chinese-story-ch3.json').readAsStringSync())
-          as Map<String, dynamic>,
+      jsonDecode(
+        File('assets/tongbian/g3a/chinese-story-ch3.json').readAsStringSync(),
+      ) as Map<String, dynamic>,
     );
     expect(c.chapter, 3);
     await tester.pumpWidget(
@@ -73,8 +76,8 @@ void main() {
 
   test('资源键按章号生成', () {
     expect(storyAssetKeys(2), [
-      'packages/lelexue_chinese/assets/data/chinese-story-ch2.json',
-      'assets/data/chinese-story-ch2.json',
+      'packages/lelexue_chinese/assets/tongbian/g3a/chinese-story-ch2.json',
+      'assets/tongbian/g3a/chinese-story-ch2.json',
     ]);
   });
 

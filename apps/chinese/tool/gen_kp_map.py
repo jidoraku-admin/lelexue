@@ -1,4 +1,4 @@
-"""生成逐题知识点映射 assets/data/chinese-knowledge-points.json（CH-60-c）。
+"""生成逐题知识点映射 assets/tongbian/g3a/chinese-knowledge-points.json（CH-60-c）。
 
 知识点编号：chinese.g3.v1.u<UU>.k<N>
 - k1<LL>：第 LL 课识字（字音、偏旁、字形）；match / radical / falling 按题目所属课次归入。

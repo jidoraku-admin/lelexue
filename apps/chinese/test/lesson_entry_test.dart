@@ -22,10 +22,10 @@ Map<String, dynamic> _json(String path) =>
 final _toc = TextbookToc.fromJson(_json('assets/tongbian/g3a/toc.json'));
 
 ChineseUnitData _unit(int n) =>
-    ChineseUnitData.fromJson(_json('assets/data/chinese-unit$n.json'));
+    ChineseUnitData.fromJson(_json('assets/tongbian/g3a/chinese-unit$n.json'));
 
 List<WordChainRound> _chain(int n) => parseWordChainRounds(
-  _json('assets/data/chinese-unit$n-wordchain-items.json'),
+  _json('assets/tongbian/g3a/chinese-unit$n-wordchain-items.json'),
 );
 
 ChineseMastery _mastery() => ChineseMastery.fromJson(

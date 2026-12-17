@@ -10,7 +10,8 @@ import 'package:shared/game_kit/game_kit.dart';
 // CH-07-c：词语接龙测试（链判定、回退与界面回归）。
 List<WordChainRound> load() => parseWordChainRounds(
   jsonDecode(
-    File('assets/data/chinese-unit1-wordchain-items.json').readAsStringSync(),
+    File('assets/tongbian/g3a/chinese-unit1-wordchain-items.json')
+        .readAsStringSync(),
   ) as Map<String, dynamic>,
 );
 

@@ -17,7 +17,8 @@ import 'package:shared/game_kit/game_kit.dart';
 // CH-07-b：词语接龙界面与会话（框架出牌）。
 List<WordChainRound> load() => parseWordChainRounds(
   jsonDecode(
-    File('assets/data/chinese-unit1-wordchain-items.json').readAsStringSync(),
+    File('assets/tongbian/g3a/chinese-unit1-wordchain-items.json')
+        .readAsStringSync(),
   ) as Map<String, dynamic>,
 );
 
@@ -26,7 +27,8 @@ Finder card(String id) => find.byKey(ValueKey('chain-card-$id'));
 void main() {
   test('资源与 docs/data 同源（逐字节一致）', () {
     expect(
-      File('assets/data/chinese-unit1-wordchain-items.json').readAsStringSync(),
+      File('assets/tongbian/g3a/chinese-unit1-wordchain-items.json')
+          .readAsStringSync(),
       File('../../docs/data/chinese-g3a-unit1-wordchain-items.json')
           .readAsStringSync(),
     );
@@ -82,8 +84,9 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final data = ChineseUnitData.fromJson(
-      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-          as Map<String, dynamic>,
+      jsonDecode(
+        File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync(),
+      ) as Map<String, dynamic>,
     );
     await tester.pumpWidget(
       MaterialApp(

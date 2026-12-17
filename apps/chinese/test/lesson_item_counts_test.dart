@@ -36,11 +36,12 @@ void main() {
   }
 
   final data = {
-    for (var u = 1; u <= 8; u++) u: _json('assets/data/chinese-unit$u.json'),
+    for (var u = 1; u <= 8; u++)
+      u: _json('assets/tongbian/g3a/chinese-unit$u.json'),
   };
   final chains = {
     for (var u = 1; u <= 8; u++)
-      u: _json('assets/data/chinese-unit$u-wordchain-items.json'),
+      u: _json('assets/tongbian/g3a/chinese-unit$u-wordchain-items.json'),
   };
 
   Map<int, int> count(

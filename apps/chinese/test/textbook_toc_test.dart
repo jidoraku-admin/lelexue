@@ -17,10 +17,10 @@ Map<String, dynamic> _json(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 
 ChineseUnitData _unit(int n) =>
-    ChineseUnitData.fromJson(_json('assets/data/chinese-unit$n.json'));
+    ChineseUnitData.fromJson(_json('assets/tongbian/g3a/chinese-unit$n.json'));
 
 List<WordChainRound> _chain(int n) => parseWordChainRounds(
-  _json('assets/data/chinese-unit$n-wordchain-items.json'),
+  _json('assets/tongbian/g3a/chinese-unit$n-wordchain-items.json'),
 );
 
 Widget _app({bool unlockAll = false, TextbookToc? toc, bool tocFail = false}) =>
@@ -76,7 +76,7 @@ void main() {
         for (final c in l.stories) {
           expect(seen.add(c), isTrue, reason: '章 $c 重复');
           expect(
-            File('assets/data/chinese-story-ch$c.json').existsSync(),
+            File('assets/tongbian/g3a/chinese-story-ch$c.json').existsSync(),
             isTrue,
           );
         }
