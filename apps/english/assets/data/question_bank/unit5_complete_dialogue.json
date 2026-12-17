@@ -292,7 +292,7 @@
           "text": "Goodbye!"
         },
         {
-          "text": "Do you like pears too?"
+          "text": "Do you like apples too?"
         },
         {
           "text": "Sorry, I don't have a pen."
@@ -490,7 +490,7 @@
           "text": "Goodbye."
         },
         {
-          "text": "Some water, please."
+          "text": "Some water."
         }
       ],
       "answer": {
