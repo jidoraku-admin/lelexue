@@ -17,6 +17,9 @@ final String unit01AssetPath = unitSpecFor(1)!.dataFile!;
 final String unit01PackageAssetPath = packageAssetPath(unit01AssetPath);
 
 /// 按单元号加载并作答（MA-30）；单元配置来自 [mathUnitManifest]。
+/// 答对后自动进下一题的等待时长（MA-46-b）；测试可置空以手动点「下一题」。
+Duration? mathAutoAdvanceDelay = const Duration(milliseconds: 1200);
+
 class Unit01Loader extends StatefulWidget {
   const Unit01Loader({
     super.key,
@@ -133,6 +136,7 @@ class _Unit01LoaderState extends State<Unit01Loader> {
             startInApply: widget.applyOnly,
             guideOpening: widget.guideOpening,
             learnLesson: widget.learnLesson,
+            autoAdvanceDelay: mathAutoAdvanceDelay,
             onBackToLearn: widget.onBackToLearn,
             spec: unitSpecFor(widget.unitNo),
             onMasteryDrafts: widget.onMasteryDrafts,

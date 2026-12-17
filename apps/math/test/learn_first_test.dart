@@ -1,3 +1,4 @@
+import 'package:lelexue_math/unit01/unit01_loader.dart';
 // MA-46-b：先学后练框架——课页第一步「学」、学完开放练习、知识卡册、答错回链、状态持久化。
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/learn/learn_data.dart';
@@ -45,6 +46,7 @@ Future<void> _tap(WidgetTester tester, String key) async {
 }
 
 void main() {
+  mathAutoAdvanceDelay = null; // 测试手动点「下一题」（MA-46-b）
   test('学习数据解析：屏、小检查、要点；损坏返回空', () {
     final m = parseLearnUnit(_learnJson);
     final l = m['math.g3.v1.u01.l01']!;
