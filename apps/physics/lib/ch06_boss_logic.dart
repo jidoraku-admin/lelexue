@@ -5,16 +5,14 @@
 // 题目为原创，见 assets/data/ch06-boss.json。
 import 'dart:math' as math;
 
+import 'core/lessons.dart';
+
 /// 知识点（对应第六章第 1–4 节）。
 enum Ch06BossPoint { s1, s2, s3, s4 }
 
 extension Ch06BossPointTitle on Ch06BossPoint {
-  String get title => switch (this) {
-        Ch06BossPoint.s1 => '第 1 节 质量',
-        Ch06BossPoint.s2 => '第 2 节 密度',
-        Ch06BossPoint.s3 => '第 3 节 测量液体和固体的密度',
-        Ch06BossPoint.s4 => '第 4 节 密度的应用',
-      };
+  /// 课名来自目录（core/catalog.dart），第六章即本文件对应的单元；代码不写死课名。
+  String get title => lessonTitle(6, index + 1);
 }
 
 /// Boss 生命值：每答对一题造成 1 点伤害。
@@ -78,11 +76,10 @@ class Ch06BossAttempt {
         wrong[point] = (wrong[point] ?? 0) + 1;
       }
     }
-    return wrong.keys.toList()
-      ..sort((a, b) {
-        final byCount = wrong[b]!.compareTo(wrong[a]!);
-        return byCount != 0 ? byCount : a.index.compareTo(b.index);
-      });
+    return wrong.keys.toList()..sort((a, b) {
+      final byCount = wrong[b]!.compareTo(wrong[a]!);
+      return byCount != 0 ? byCount : a.index.compareTo(b.index);
+    });
   }
 }
 
@@ -90,5 +87,4 @@ class Ch06BossAttempt {
 List<Ch06BossQuestion> ch06RemediationFor(
   List<Ch06BossPoint> weak,
   Map<Ch06BossPoint, Ch06BossQuestion> reserve,
-) =>
-    [for (final point in weak) reserve[point]!];
+) => [for (final point in weak) reserve[point]!];
