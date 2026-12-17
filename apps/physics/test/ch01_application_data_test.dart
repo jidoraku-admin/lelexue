@@ -9,7 +9,7 @@ void main() {
 
   test('应用关数据：6 题（设计 6.4.2 节），判题只认正确选项', () {
     final level = loader.parseLevel(
-      File('assets/data/ch01_application.json').readAsStringSync(),
+      File('assets/pep/g8a/data/ch01_application.json').readAsStringSync(),
     );
     expect(level.id, 'ch01-application');
     expect(level.questions.length, 15);
@@ -23,7 +23,7 @@ void main() {
 
   test('第 3 题平均速度 = 1800 / 300 = 6 m/s', () {
     final level = loader.parseLevel(
-      File('assets/data/ch01_application.json').readAsStringSync(),
+      File('assets/pep/g8a/data/ch01_application.json').readAsStringSync(),
     );
     final q = level.questions[2];
     expect(q.options[q.correctIndex], '${1800 / 300} m/s'.replaceAll('.0', ''));
@@ -31,7 +31,7 @@ void main() {
 
   test('应用关已登记在 levels.json，且为第一项', () {
     final index = loader.parseIndex(
-      File('assets/data/levels.json').readAsStringSync(),
+      File('assets/pep/g8a/data/levels.json').readAsStringSync(),
     );
     expect(index.first.id, 'ch01-application');
   });

@@ -40,7 +40,7 @@ Widget _entry() => MaterialApp(
 void main() {
   group('登记表与全部关卡文件（新增数据文件会自动纳入本检查）', () {
     final index =
-        _loader.parseIndex(File('assets/data/levels.json').readAsStringSync());
+        _loader.parseIndex(File('assets/pep/g8a/data/levels.json').readAsStringSync());
 
     test('登记表非空，每条的文件存在且能解析', () {
       expect(index, isNotEmpty);
@@ -115,7 +115,7 @@ void main() {
       expect(find.byType(ChoiceLevelPage), findsOneWidget);
       expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
 
-      // 第一题标准答案为下标 1（见 assets/data/ch02-sound-concept.json）。
+      // 第一题标准答案为下标 1（见 assets/pep/g8a/data/ch02-sound-concept.json）。
       await tester.tap(find.byKey(const Key('choice-option-1')));
       await tester.pump();
       expect(find.textContaining('回答正确'), findsOneWidget);

@@ -9,7 +9,7 @@ void main() {
 
   test('第六章概念关数据：7 题，第 1 节 4 题、第 2 节 3 题，判题只认正确选项', () {
     final level = loader.parseLevel(
-      File('assets/data/ch06-mass-density.json').readAsStringSync(),
+      File('assets/pep/g8a/data/ch06-mass-density.json').readAsStringSync(),
     );
     expect(level.id, 'ch06-mass-density');
     expect(level.questions.length, 7);
@@ -22,7 +22,7 @@ void main() {
 
   test('第六章概念关已登记在 levels.json', () {
     final index = loader.parseIndex(
-      File('assets/data/levels.json').readAsStringSync(),
+      File('assets/pep/g8a/data/levels.json').readAsStringSync(),
     );
     expect(index.any((e) => e.id == 'ch06-mass-density'), isTrue);
   });

@@ -6,7 +6,7 @@ import 'package:lelexue_physics/core/catalog.dart';
 /// 全部测试共用：先从磁盘读目录（PH-IN-21），代码不再写死课表。
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   PhysicsCatalog.current = PhysicsCatalog.parse(
-    File('assets/data/catalog.json').readAsStringSync(),
+    File('assets/pep/g8a/data/catalog.json').readAsStringSync(),
   );
   await testMain();
 }

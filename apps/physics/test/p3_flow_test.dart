@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'support/ch01_fixture.dart';
 
 // PH-103-b：P3 数据化后的路程-时间数据判读回归。
-// 题目来自 assets/data/ch01-p3-uniform.json（params 的 intervalS / cumulativeM）。
+// 题目来自 assets/pep/g8a/data/ch01-p3-uniform.json（params 的 intervalS / cumulativeM）。
 
 Future<void> _open(WidgetTester tester) async {
   await tester.pumpWidget(

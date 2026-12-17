@@ -9,7 +9,7 @@ import 'package:shared/game_kit/engines.dart';
 
 void main() {
   final d = parseTelescopeData(
-    File('assets/data/ch05-workshop-telescope.json').readAsStringSync(),
+    File('assets/pep/g8a/data/ch05-workshop-telescope.json').readAsStringSync(),
   );
 
   bool judge(Map<String, String> pl) => judgeTelescope(d, pl).correct;

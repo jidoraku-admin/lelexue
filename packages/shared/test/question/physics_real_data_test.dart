@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/question/question_validator.dart';
 
-/// S-14-e：物理第一章真实题库（PH-110-b/c，apps/physics/assets/data/ch01-*.json）
+/// S-14-e：物理第一章真实题库（PH-110-b/c，apps/physics/assets/pep/g8a/data/ch01-*.json）
 /// 过审核流水线的自动校验步（review-physics-execution.md 第 2 节）。
 const registry = <String, String>{
   'physics.choice': 'choice',
@@ -23,7 +23,7 @@ const files = [
 ];
 
 List<Map<String, dynamic>> load(String name) {
-  final f = File('../../apps/physics/assets/data/$name');
+  final f = File('../../apps/physics/assets/pep/g8a/data/$name');
   final j = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
   return [for (final x in j['items'] as List) x as Map<String, dynamic>];
 }

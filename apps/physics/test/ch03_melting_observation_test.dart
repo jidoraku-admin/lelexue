@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   final curves = parseMeltCurves(
-    File('assets/data/ch03-melting-observation.json').readAsStringSync(),
+    File('assets/pep/g8a/data/ch03-melting-observation.json').readAsStringSync(),
   );
 
   test('趋势与熔点由数据推出', () {
@@ -29,7 +29,7 @@ void main() {
     expect(meltConclusion(MeltTrend.rising, curves[0]), contains('48'));
   });
 
-  final src = File('assets/data/ch03-melting-observation.json')
+  final src = File('assets/pep/g8a/data/ch03-melting-observation.json')
       .readAsStringSync();
   final qs = parseMeltQuestions(src);
 
