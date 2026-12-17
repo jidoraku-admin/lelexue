@@ -111,4 +111,24 @@ void main() {
     await tester.pumpWidget(_wrap(const StepProgressBar(step: 9, total: 5)));
     expect(find.text('第 5 / 5 步'), findsOneWidget);
   });
+
+  testWidgets('过渡时长：默认上限 300ms，系统减少动效时为 0', (tester) async {
+    late Duration normal, reduced;
+    await tester.pumpWidget(MediaQuery(
+      data: const MediaQueryData(),
+      child: Builder(builder: (c) {
+        normal = UiTokens.transition(c, const Duration(seconds: 1));
+        return MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: Builder(builder: (c2) {
+            reduced = UiTokens.transition(c2);
+            return const SizedBox();
+          }),
+        );
+      }),
+    ));
+    expect(normal, UiTokens.maxTransition);
+    expect(reduced, Duration.zero);
+    expect(UiTokens.tapFeedback.inMilliseconds, lessThanOrEqualTo(150));
+  });
 }
