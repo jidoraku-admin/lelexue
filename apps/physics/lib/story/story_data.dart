@@ -84,4 +84,5 @@ Future<List<StorySegment>> loadFrostStory() async =>
     parseStorySegments(await loadPhysicsString(frostStoryAsset));
 
 /// 第三章配音资源路径（PH-306，Piper 生成，决定 0068）：分镜号 F1-S1 → assets/voice/ch3/f1-s1.mp3。
-String frostVoiceAsset(String shotState) => 'assets/voice/ch3/${shotState.toLowerCase()}.mp3';
+String frostVoiceAsset(String shotState) =>
+    'assets/voice/ch3/${shotState.toLowerCase()}.mp3';

@@ -1,6 +1,6 @@
 {
   "id": "ch03-story-frost",
-  "note": "第三章动画故事「雾凇工坊」占位数据（PH-306）；分镜依据 docs/product/physics-ch3-new-gameplay-design.md 第 5.3 节；美术与配音待 S-41。视觉健康（0043）：无闪烁；第 3 段只做动画，不给真实烹饪操作。",
+  "note": "第三章动画故事「雾凇工坊」占位数据（PH-306）；分镜依据 docs/product/physics-ch3-new-gameplay-design.md 第 5.3 节；美术与配音待 S-41，现按 0050 用占位。视觉健康（0043）：无闪烁；炉火与冰晶高亮缓入缓出 0.5 秒以上，单段高亮至多 3 次；第 3 段只做动画，不给真实烹饪操作。",
   "segments": [
     {
       "id": "F1",

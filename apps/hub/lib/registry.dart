@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/stage.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
+import 'package:shared/daily_task/daily_task.dart';
 import 'package:lelexue_chemistry/entry.dart' as chemistry;
 import 'package:lelexue_chinese/entry.dart' as chinese;
 import 'package:lelexue_english/entry.dart' as english;
@@ -25,6 +26,17 @@ typedef StagedSubjectEntryBuilder = Widget Function({
   String? Function()? sessionToken,
 });
 
+/// 支持今日任务的学科入口（daily-task.md 第 3 节）。
+/// [initialTaskKey] 非空时直接进入这一组；一组做完时调用一次 [onTaskGroupDone]。
+typedef TaskSubjectEntryBuilder = Widget Function({
+  required UserId userId,
+  required SubjectCode subject,
+  required VoidCallback onExit,
+  Stage? stage,
+  String? initialTaskKey,
+  void Function(DailyTaskResult)? onTaskGroupDone,
+});
+
 /// 学科注册项（契约第 2 节）。定义放在 hub 内，因为入口需要 Flutter Widget，
 /// packages/shared 是纯 Dart 包。
 class SubjectModule {
@@ -33,6 +45,8 @@ class SubjectModule {
     required this.displayName,
     this.entry,
     this.stagedEntry,
+    this.dailyTaskOffer,
+    this.taskEntry,
   });
 
   final SubjectCode code;
@@ -44,8 +58,15 @@ class SubjectModule {
   /// 带学段参数的入口；学科完成 S-19-c 后登记。非 null 时优先于 [entry]。
   final StagedSubjectEntryBuilder? stagedEntry;
 
+  /// 本科今日任务；null 表示本科暂不出任务。返回 null 表示今天没有可出的。
+  final Future<DailyTaskOffer?> Function(UserId userId, Stage? stage)?
+      dailyTaskOffer;
+
+  /// 支持 initialTaskKey 与 onTaskGroupDone 的入口；未提供时 hub 回退到普通入口。
+  final TaskSubjectEntryBuilder? taskEntry;
+
   /// 入口是否已接入（任一入口非 null）。
-  bool get hasEntry => stagedEntry != null || entry != null;
+  bool get hasEntry => taskEntry != null || stagedEntry != null || entry != null;
 
   /// 构建学科入口。有 [stagedEntry] 时传入 [stage] 与 [sessionToken]（S-49-b，
   /// 每次请求时取当前会话令牌，未登录返回 null）；否则忽略它们走旧入口。
@@ -53,8 +74,21 @@ class SubjectModule {
     required UserId userId,
     required VoidCallback onExit,
     Stage? stage,
+    String? initialTaskKey,
+    void Function(DailyTaskResult)? onTaskGroupDone,
     String? Function()? sessionToken,
   }) {
+    final task = taskEntry;
+    if (task != null) {
+      return task(
+        userId: userId,
+        subject: code,
+        onExit: onExit,
+        stage: stage,
+        initialTaskKey: initialTaskKey,
+        onTaskGroupDone: onTaskGroupDone,
+      );
+    }
     final staged = stagedEntry;
     if (staged != null) {
       return staged(
