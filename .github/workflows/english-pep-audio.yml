@@ -1,0 +1,44 @@
+name: 英语 PEP 三上音频生成（Piper，决定 0068、0082，EN-T-267）
+
+# 手动触发：用开源离线 Piper（en_US-amy-medium）为 PEP 三上词、句生成正常与慢速两档音频，
+# 更新 audio_index.json 与清单，推分支开 PR。不使用付费 TTS、不需要 API Key。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装 Piper
+        run: pip install piper-tts
+      - name: 下载声线模型（Piper 公开仓库）
+        run: |
+          mkdir -p voices
+          python -m piper.download_voices --download-dir voices en_US-amy-medium
+      - name: 生成音频
+        run: python3 scripts/english/gen_pep_audio.py --model "$GITHUB_WORKSPACE/voices/en_US-amy-medium.onnx"
+      - name: 推送分支并开 PR
+        run: |
+          branch="feat/english-pep-audio-${GITHUB_RUN_ID}"
+          git config user.name "claude[bot]"
+          git config user.email "noreply@anthropic.com"
+          git checkout -b "$branch"
+          git add apps/english/assets/audio docs/data/english-pep-g3a-audio-manifest.json
+          git commit -m "feat(english): PEP 三上正常与慢速音频（Piper，EN-T-267，Refs #3840, #3435）"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "feat(english): PEP 三上正常与慢速音频（EN-T-267，Refs #3840）" \
+            --body "由 english-pep-audio 工作流用 Piper（en_US-amy-medium）按清单生成词、句正常与慢速音频并更新 audio_index.json，清单 generated=true。依据决定 0068、0082。"
