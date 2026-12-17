@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:shared/core/core.dart';
 
+import '../content/chemistry_catalog.dart';
 import '../scoring/chemistry_scoring.dart';
 
 /// 进度页（设计稿第 4.6 节：家长可看到学生掌握了哪些知识点）。
@@ -126,36 +127,20 @@ class ChemistryKnowledgePoint {
   final String title;
 }
 
-/// 进度页展示的知识点（与设计稿第 4.0 节、第 4 节一致）。
-const List<ChemistryKnowledgePoint> chemistryKnowledgePoints = [
-  ChemistryKnowledgePoint(
-    id: 'chemistry.g9.v1.u01.k001',
-    unitTitle: '第一单元 走进化学世界',
-    title: '物质的变化和性质（物理变化与化学变化）',
-  ),
-  ChemistryKnowledgePoint(
-    id: 'chemistry.g9.v1.u01.k002',
-    unitTitle: '第一单元 走进化学世界',
-    title: '化学实验与科学探究（仪器与基本操作）',
-  ),
-  ChemistryKnowledgePoint(
-    id: 'chemistry.g9.v1.u02.k001',
-    unitTitle: '第二单元 空气和氧气',
-    title: '氧气的收集',
-  ),
-  ChemistryKnowledgePoint(
-    id: 'chemistry.g9.v1.u02.k002',
-    unitTitle: '第二单元 空气和氧气',
-    title: '过氧化氢制氧',
-  ),
-  ChemistryKnowledgePoint(
-    id: 'chemistry.g9.v1.u02.k003',
-    unitTitle: '第二单元 空气和氧气',
-    title: '氧气的检验',
-  ),
-  ChemistryKnowledgePoint(
-    id: 'chemistry.g9.v1.u02.k004',
-    unitTitle: '第二单元 空气和氧气',
-    title: '木炭、铁丝在氧气中燃烧',
-  ),
+/// 进度页展示的知识点，由目录数据（chemistry_catalog.json）与单元清单派生（C-IN-19）。
+List<ChemistryKnowledgePoint> chemistryKnowledgePointsOf(
+  ChemistryCatalog catalog,
+) => [
+  for (final k in catalog.knowledgePoints)
+    ChemistryKnowledgePoint(
+      id: catalog.fullId(k.id),
+      unitTitle:
+          catalog.unitTitles[ChemistryCatalog.unitOf(k.id)] ??
+          k.id.substring(0, 3),
+      title: k.title,
+    ),
 ];
+
+/// 当前目录下进度页展示的知识点。
+List<ChemistryKnowledgePoint> get chemistryKnowledgePoints =>
+    chemistryKnowledgePointsOf(chemistryCatalog);
