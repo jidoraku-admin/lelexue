@@ -83,9 +83,23 @@ const frostStoryAsset = 'assets/data/story-ch03-frost.json';
 Future<List<StorySegment>> loadFrostStory() async =>
     parseStorySegments(await loadPhysicsString(frostStoryAsset));
 
+/// 宝石称重故事文件（第六章，PH-605）。
+const gemStoryAsset = 'assets/data/story-ch06-gem.json';
+
+/// 读取宝石称重故事的全部段（读取或格式失败时抛异常）。
+Future<List<StorySegment>> loadGemStory() async =>
+    parseStorySegments(await loadPhysicsString(gemStoryAsset));
+
 /// 第三章配音资源路径（PH-306，Piper 生成，决定 0068）：分镜号 F1-S1 → assets/voice/ch3/f1-s1.mp3。
 String frostVoiceAsset(String shotState) =>
     'assets/voice/ch3/${shotState.toLowerCase()}.mp3';
+
+/// 显微花园故事文件（第五章，PH-504）。
+const gardenStoryAsset = 'assets/data/story-ch05-garden.json';
+
+/// 读取显微花园故事的全部段（读取或格式失败时抛异常）。
+Future<List<StorySegment>> loadGardenStory() async =>
+    parseStorySegments(await loadPhysicsString(gardenStoryAsset));
 
 /// 镜子迷宫故事文件（第四章，PH-406）。
 const mirrorMazeStoryAsset = 'assets/data/story-ch04-mirror-maze.json';

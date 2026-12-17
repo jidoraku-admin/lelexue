@@ -40,8 +40,6 @@ import 'ch05_workshop_telescope_page.dart';
 import 'ch02_workshop_soundproof_page.dart';
 import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
-import 'story/garden_story.dart';
-import 'story/gem_story.dart';
 import 'choice_level_page.dart';
 import 'core/catalog.dart';
 import 'core/chapter_progress.dart';
@@ -325,13 +323,17 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       }
       if (!mounted) return;
     }
-    // 镜子迷宫故事读自 assets/data/story-ch04-mirror-maze.json（PH-IN-24）；读取失败则不挂故事。
-    List<StorySegment>? maze;
-    if (entry.id.startsWith('ch04-')) {
+    // 镜子迷宫、第五、六章故事读自 assets/data/story-*.json（PH-IN-24）；读取失败则不挂故事。
+    List<StorySegment>? chapterStory;
+    if (entry.id.startsWith('ch04-') || entry.id.startsWith('ch05-') || entry.id.startsWith('ch06-')) {
       try {
-        maze = await loadMirrorMazeStory();
+        chapterStory = await (entry.id.startsWith('ch04-')
+            ? loadMirrorMazeStory()
+            : entry.id.startsWith('ch05-')
+                ? loadGardenStory()
+                : loadGemStory());
       } catch (_) {
-        maze = null;
+        chapterStory = null;
       }
       if (!mounted) return;
     }
@@ -375,13 +377,13 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           story: switch (level.id) {
             'ch02-sound-concept' => echo?[0],
             'ch02-sound-application' => echo?[2],
-            'ch06-balance-reading' => gemStory[0],
-            'ch06-mass-density' => gemStory[1],
-            'ch06-density-calculation' => gemStory[2],
+            'ch06-balance-reading' => chapterStory?[0],
+            'ch06-mass-density' => chapterStory?[1],
+            'ch06-density-calculation' => chapterStory?[2],
             // 第四章「镜子迷宫」、第五章「显微花园」动画故事（PH-406、PH-504）。
-            'ch04-application' => maze?[0],
-            'ch05-lens-concept' => gardenStory[0],
-            'ch05-lens-application' => gardenStory[3],
+            'ch04-application' => chapterStory?[0],
+            'ch05-lens-concept' => chapterStory?[0],
+            'ch05-lens-application' => chapterStory?[3],
             _ => null,
           },
         ),
