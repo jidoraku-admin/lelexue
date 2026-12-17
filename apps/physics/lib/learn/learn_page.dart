@@ -219,15 +219,16 @@ class _Ch01SimEmbed extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<List<ObservationScenario>>(
+    return FutureBuilder<(List<ObservationScenario>, Map<String, dynamic>)>(
       future: DefaultAssetBundle.of(context)
           .loadString(physicsData('ch01_observation.json'))
-          .then(parseObservationScenarios),
+          .then((s) => (parseObservationScenarios(s), parseObservationUi(s))),
       builder: (context, snap) {
-        if (snap.hasData && snap.data!.isNotEmpty) {
+        if (snap.hasData && snap.data!.$1.isNotEmpty) {
           return Ch01ObservationPage(
             key: const Key('learn-sim-ch01'),
-            scenario: snap.data!.first,
+            scenario: snap.data!.$1.first,
+            ui: snap.data!.$2,
             embedded: true,
           );
         }

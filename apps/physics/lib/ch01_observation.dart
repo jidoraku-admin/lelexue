@@ -164,6 +164,16 @@ List<ObservationScenario> parseObservationScenarios(String source) {
   return scenarios;
 }
 
+/// 解析观测关页面固定文案（根节点的 `ui` 块，PH-IN-24）。
+Map<String, dynamic> parseObservationUi(String source) {
+  final decoded = jsonDecode(source);
+  if (decoded is! Map<String, dynamic> ||
+      decoded['ui'] is! Map<String, dynamic>) {
+    throw const ObservationFormatException('缺少 ui 块');
+  }
+  return decoded['ui'] as Map<String, dynamic>;
+}
+
 SpeedTrend _trendBetween(ObservationTrial a, ObservationTrial b) {
   final d = b.speedMps - a.speedMps;
   if (d.abs() <= kSpeedEpsilon) return SpeedTrend.same;

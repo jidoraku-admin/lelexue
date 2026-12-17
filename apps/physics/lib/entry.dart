@@ -830,13 +830,16 @@ class _Ch01ObservationLoader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<List<ObservationScenario>>(
+    return FutureBuilder<(List<ObservationScenario>, Map<String, dynamic>)>(
       future: DefaultAssetBundle.of(context)
           .loadString(physicsData('ch01_observation.json'))
-          .then(parseObservationScenarios),
+          .then((s) => (parseObservationScenarios(s), parseObservationUi(s))),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
-          return Ch01ObservationPage(scenario: snapshot.data!.first);
+          return Ch01ObservationPage(
+            scenario: snapshot.data!.$1.first,
+            ui: snapshot.data!.$2,
+          );
         }
         return Scaffold(
           appBar: AppBar(),
