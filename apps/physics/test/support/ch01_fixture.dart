@@ -1,6 +1,7 @@
 // 测试用：从 assets/data 题库文件读取第一章题目（Dart 常量已在 PH-110-e 删除）。
 import 'dart:io';
 
+import 'knowledge_fixture.dart';
 import 'package:lelexue_physics/ch01_boss_logic.dart';
 import 'package:lelexue_physics/data/ch01_questions.dart';
 import 'package:lelexue_physics/data/question_bank.dart';
@@ -20,6 +21,7 @@ QuestionBank loadBank(String file) => const QuestionBankLoader().parse(
 );
 
 final Ch01Questions ch01 = Ch01Questions.fromBanks(
+  table: knowledgeTable,
   p1: loadBank('ch01-p1-ruler.json'),
   p2: loadBank('ch01-p2-speed.json'),
   p3: loadBank('ch01-p3-uniform.json'),

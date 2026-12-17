@@ -6,6 +6,23 @@ import 'question.dart';
 /// 「课」只是知识点之上的分组层：进度仍按 knowledgePointId 存储，课星级为派生值。
 enum LessonKind { lesson, activity, practice }
 
+/// 课内专用玩法入口（H-4）：由目录数据声明，入口按 [kind] 派发。
+/// kind：drop、drop2、match、safety、experiment（[page] 指 e1～e4）。
+class LessonEntryDef {
+  const LessonEntryDef({
+    required this.kind,
+    required this.label,
+    this.introTitle = '',
+    this.title = '',
+    this.page = '',
+  });
+  final String kind;
+  final String label;
+  final String introTitle;
+  final String title;
+  final String page;
+}
+
 class ChemistryLesson {
   const ChemistryLesson(
     this.id,
@@ -13,6 +30,7 @@ class ChemistryLesson {
     this.kind, {
     this.points = const [],
     this.plays = const [],
+    this.entries = const [],
   });
 
   /// 如 u03.l2。
@@ -25,6 +43,9 @@ class ChemistryLesson {
 
   /// 本课的实验玩法条目：预测题 id，或搭建/排序题标题的编号（如 S4-1）。
   final List<String> plays;
+
+  /// 本课专用玩法入口（按 kind 派发）。
+  final List<LessonEntryDef> entries;
 
   int get unit => int.parse(id.substring(1, 3));
 
