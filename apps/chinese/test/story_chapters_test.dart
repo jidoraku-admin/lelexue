@@ -1,3 +1,4 @@
+import 'package:lelexue_chinese/data/asset_paths.dart';
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -18,7 +19,7 @@ void main() {
       .toList()
     ..sort();
   final lists = jsonDecode(
-    File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync(),
+    File('$testDocsDataDir/chinese-$defaultChineseVolume-char-lists.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final tableChars =
       (lists['shiziBiao_p109_p111'] as String) +
