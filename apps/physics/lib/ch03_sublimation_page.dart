@@ -8,14 +8,17 @@ import 'ch03_sublimation_questions.dart';
 import 'mastery/mastery_settlement.dart';
 
 class Ch03SublimationPage extends StatefulWidget {
-  const Ch03SublimationPage({super.key});
+  const Ch03SublimationPage({super.key, required this.level});
+
+  final SublimationLevel level;
 
   @override
   State<Ch03SublimationPage> createState() => _Ch03SublimationPageState();
 }
 
 class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
-  static final int _total = ch03SublimationSortQuestions.length + 1;
+  SublimationLevel get _level => widget.level;
+  int get _total => _level.total;
 
   final List<bool> _results = [];
   int _index = 0;
@@ -24,7 +27,7 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
   int? _chosen;
 
   bool get _finished => _index >= _total;
-  bool get _isSort => _index < ch03SublimationSortQuestions.length;
+  bool get _isSort => _index < _level.sorts.length;
 
   @override
   void initState() {
@@ -37,7 +40,7 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
       _engine = null;
       return;
     }
-    final q = ch03SublimationSortQuestions[_index];
+    final q = _level.sorts[_index];
     _engine = SortEngine()
       ..start(
         q.toConfig(
@@ -61,14 +64,14 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
     if (_chosen != null) return;
     setState(() {
       _chosen = i;
-      _results.add(ch03SublimationChoice.judge(i));
+      _results.add(_level.choice.judge(i));
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('第三章 物态变化 · 升华和凝华（概念关）')),
+      appBar: AppBar(title: Text(_level.title)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: _finished ? _summary() : _question(context),
@@ -82,7 +85,7 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
       style: Theme.of(context).textTheme.labelLarge,
     );
     if (_isSort) {
-      final q = ch03SublimationSortQuestions[_index];
+      final q = _level.sorts[_index];
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -90,7 +93,7 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
           const SizedBox(height: 8),
           Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 4),
-          const Text('排成环：最后一项之后回到第一项，从哪里开始都可以。'),
+          Text(_level.sortNote),
           const SizedBox(height: 12),
           SortOrderView(
             key: ValueKey(q.id),
@@ -109,7 +112,7 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
         ],
       );
     }
-    final q = ch03SublimationChoice;
+    final q = _level.choice;
     final chosen = _chosen;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -128,11 +131,7 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
             ),
           ),
         if (chosen != null)
-          Text(
-            q.judge(chosen)
-                ? '回答正确。凝华时气体放热变成固体。'
-                : '灯灯：「想想看，物质由气态变成固态，是吸热还是放热？」',
-          ),
+          Text(q.judge(chosen) ? q.correctFeedback : q.wrongFeedback),
         if (chosen != null)
           FilledButton(
             key: const Key('ch3s5-next'),
