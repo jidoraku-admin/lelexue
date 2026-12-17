@@ -6,7 +6,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'ch06_boss_logic.dart';
-import 'story/gem_story.dart';
+import 'story/race_story.dart' show StorySegment;
+import 'story/story_data.dart';
 import 'story/story_chain.dart';
 
 class Ch06BossPage extends StatefulWidget {
@@ -97,13 +98,20 @@ class _Ch06BossPageState extends State<Ch06BossPage> {
   }
 
   // 宝石称重第 4 段（PH-605，前置于 Boss）：弹层可选观看，跳过或播完都不影响进度。
-  void _openStory() {
+  Future<void> _openStory() async {
+    final List<StorySegment> story;
+    try {
+      story = await loadGemStory();
+    } catch (_) {
+      return;
+    }
+    if (!mounted) return;
     showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
         child: SingleChildScrollView(
           child: StoryChain(
-            segments: [gemStory[3]],
+            segments: [story[3]],
             service: echoServiceFor(),
             animationKey: echoAnimationKey,
             onFinished: (_) => Navigator.of(ctx).pop(),
