@@ -1,3 +1,5 @@
+import 'package:lelexue_chinese/data/asset_paths.dart';
+import 'volume_paths.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -25,7 +27,7 @@ void main() {
 
     test('每个字都标有课次，且出现在真人确认的该课生字表中', () {
       final unit = jsonDecode(
-        File('../../docs/data/chinese-g3a-unit1-chars.json').readAsStringSync(),
+        File('$testDocsDataDir/chinese-$defaultChineseVolume-unit1-chars.json').readAsStringSync(),
       ) as Map<String, dynamic>;
       final confirmed = <int, Set<String>>{
         for (final l in (unit['lessons'] as List).cast<Map<String, dynamic>>())
