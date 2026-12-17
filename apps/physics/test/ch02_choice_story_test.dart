@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/choice_level_page.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
-import 'package:lelexue_physics/story/echo_story.dart';
+import 'support/echo_story_fixture.dart';
 import 'package:lelexue_physics/story/rest_reminder_banner.dart';
 import 'package:material_ui/material_ui.dart';
 

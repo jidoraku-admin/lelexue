@@ -38,7 +38,8 @@ import 'ch02_pitch_observation_page.dart';
 import 'ch05_workshop_telescope.dart';
 import 'ch05_workshop_telescope_page.dart';
 import 'ch02_workshop_soundproof_page.dart';
-import 'story/echo_story.dart';
+import 'story/race_story.dart' show StorySegment;
+import 'story/story_data.dart';
 import 'story/garden_story.dart';
 import 'story/gem_story.dart';
 import 'story/mirror_maze_story.dart';
@@ -300,6 +301,16 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       return;
     }
     if (!mounted) return;
+    // 回声山谷故事读自 assets/pep/g8a/data/story-ch02-echo.json（PH-IN-24）；读取失败则不挂故事。
+    List<StorySegment>? echo;
+    if (entry.id.startsWith('ch02-')) {
+      try {
+        echo = await loadEchoStory();
+      } catch (_) {
+        echo = null;
+      }
+      if (!mounted) return;
+    }
     // 合并题库按课筛选题目（PH-IN-10）；章号取自关卡 id（chNN-…）。
     final chapter = PhysicsCatalog.current.chapterOfLevel(entry.id) ?? 1;
     await Navigator.of(context).push(
@@ -338,8 +349,8 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                   }
                 },
           story: switch (level.id) {
-            'ch02-sound-concept' => echoStory[0],
-            'ch02-sound-application' => echoStory[2],
+            'ch02-sound-concept' => echo?[0],
+            'ch02-sound-application' => echo?[2],
             'ch06-balance-reading' => gemStory[0],
             'ch06-mass-density' => gemStory[1],
             'ch06-density-calculation' => gemStory[2],

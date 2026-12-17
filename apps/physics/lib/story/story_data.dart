@@ -1,0 +1,77 @@
+// 动画故事数据解析（PH-IN-24 E2：故事脚本在 assets/pep/g8a/data/story-*.json，不在 Dart 里）。
+// 镜头渲染保留在 race_story.dart / concept_player.dart。
+import 'dart:convert';
+
+import '../core/physics_assets.dart';
+import '../data/choice_level.dart' show LevelFormatException;
+import '../lamp/lamp_mascot.dart';
+import 'race_story.dart';
+
+/// 解析故事文件的 `segments`；格式不符合时抛 [LevelFormatException]。
+List<StorySegment> parseStorySegments(String source) {
+  final root = jsonDecode(source);
+  if (root is! Map<String, dynamic>) {
+    throw LevelFormatException('故事文件须为对象');
+  }
+  final raw = root['segments'];
+  if (raw is! List || raw.isEmpty) {
+    throw LevelFormatException('segments 须为非空数组');
+  }
+  final out = <StorySegment>[];
+  for (var i = 0; i < raw.length; i++) {
+    final w = 'segments[$i]';
+    final m = raw[i];
+    if (m is! Map<String, dynamic>) throw LevelFormatException('$w 须为对象');
+    final shotsRaw = m['shots'];
+    if (shotsRaw is! List || shotsRaw.isEmpty) {
+      throw LevelFormatException('$w.shots 须为非空数组');
+    }
+    final shots = <StoryShot>[];
+    for (var j = 0; j < shotsRaw.length; j++) {
+      final sw = '$w.shots[$j]';
+      final s = shotsRaw[j];
+      if (s is! Map<String, dynamic>) throw LevelFormatException('$sw 须为对象');
+      final seconds = s['seconds'];
+      if (seconds is! int || seconds <= 0) {
+        throw LevelFormatException('$sw.seconds 须为正整数');
+      }
+      final lampName = _str(s['lamp'], '$sw.lamp');
+      final lamp = LampState.values.where((v) => v.name == lampName);
+      if (lamp.isEmpty) {
+        throw LevelFormatException('$sw.lamp 不是有效状态：$lampName');
+      }
+      shots.add(
+        StoryShot(
+          _str(s['state'], '$sw.state'),
+          seconds,
+          _str(s['scene'], '$sw.scene'),
+          _str(s['subtitle'], '$sw.subtitle'),
+          lamp.first,
+        ),
+      );
+    }
+    out.add(
+      StorySegment(
+        _str(m['id'], '$w.id'),
+        _str(m['title'], '$w.title'),
+        _str(m['level'], '$w.level'),
+        shots,
+      ),
+    );
+  }
+  return out;
+}
+
+String _str(Object? v, String where) {
+  if (v is! String || v.isEmpty) {
+    throw LevelFormatException('$where 须为非空字符串');
+  }
+  return v;
+}
+
+/// 回声山谷故事文件（第二章，PH-206）。
+String get echoStoryAsset => physicsData('story-ch02-echo.json');
+
+/// 读取回声山谷故事的全部段（读取或格式失败时抛异常）。
+Future<List<StorySegment>> loadEchoStory() async =>
+    parseStorySegments(await loadPhysicsString(echoStoryAsset));
