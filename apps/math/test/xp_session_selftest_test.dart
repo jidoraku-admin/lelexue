@@ -46,6 +46,7 @@ Future<void> _answerCorrect(WidgetTester tester) async {
 
 void main() {
   mathAutoAdvanceDelay = null; // 测试手动点「下一题」（MA-46-b）
+  mathGroupSize = null; // 测试一次做完全部题（MA-46-b 分组）
   test('视觉健康（0043）：升级特效 4 秒（≤60 秒）、星点间隔 ≥0.35 秒', () {
     expect(levelUpDuration.inSeconds, lessThanOrEqualTo(60));
     for (var i = 1; i < 6; i++) {

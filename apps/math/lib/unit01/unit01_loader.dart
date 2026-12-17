@@ -20,6 +20,9 @@ final String unit01PackageAssetPath = packageAssetPath(unit01AssetPath);
 /// 答对后自动进下一题的等待时长（MA-46-b）；测试可置空以手动点「下一题」。
 Duration? mathAutoAdvanceDelay = const Duration(milliseconds: 1200);
 
+/// 一组题数（MA-46-b：一组约 5 分钟，按每题约 30 秒取 10 题）；测试可置空。
+int? mathGroupSize = 10;
+
 class Unit01Loader extends StatefulWidget {
   const Unit01Loader({
     super.key,
@@ -145,6 +148,7 @@ class _Unit01LoaderState extends State<Unit01Loader> {
             autoAdvanceDelay: mathAutoAdvanceDelay,
             initialIndex: widget.initialIndex,
             onPositionChanged: widget.onPositionChanged,
+            groupSize: mathGroupSize,
             onBackToLearn: widget.onBackToLearn,
             spec: unitSpecFor(widget.unitNo),
             onMasteryDrafts: widget.onMasteryDrafts,
