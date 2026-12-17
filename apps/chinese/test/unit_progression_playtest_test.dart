@@ -79,6 +79,7 @@ class _Student {
       answers++;
     }
     expect(find.text('全部答完！'), findsOneWidget);
+    expect(find.byKey(const ValueKey('session-summary')), findsOneWidget);
     await back();
   }
 
@@ -89,6 +90,7 @@ class _Student {
       answers++;
     }
     expect(find.text('全部答完！'), findsOneWidget);
+    expect(find.byKey(const ValueKey('session-summary')), findsOneWidget);
     await back();
   }
 
@@ -99,6 +101,7 @@ class _Student {
       answers++;
     }
     expect(find.text('全部答完！'), findsOneWidget);
+    expect(find.byKey(const ValueKey('session-summary')), findsOneWidget);
     await back();
   }
 
