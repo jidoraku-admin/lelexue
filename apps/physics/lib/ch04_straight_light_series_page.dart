@@ -30,7 +30,7 @@ class _Ch04StraightLightSeriesPageState
     if (widget.source != null) {
       _scenarios = parseLightScenarios(widget.source!);
     } else {
-      loadPhysicsString('assets/data/ch04-straight-light-observation.json')
+      loadPhysicsString(physicsData('ch04-straight-light-observation.json'))
           .then((s) {
             if (mounted) setState(() => _scenarios = parseLightScenarios(s));
           })

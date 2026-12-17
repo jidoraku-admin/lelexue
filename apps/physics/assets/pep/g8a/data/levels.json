@@ -3,67 +3,67 @@
     {
       "id": "ch01-application",
       "entryLabel": "应用关：赛道外的一天",
-      "asset": "assets/data/ch01_application.json"
+      "asset": "assets/pep/g8a/data/ch01_application.json"
     },
     {
       "id": "ch02-sound-concept",
       "entryLabel": "概念关：声音的产生与传播",
-      "asset": "assets/data/ch02-sound-concept.json"
+      "asset": "assets/pep/g8a/data/ch02-sound-concept.json"
     },
     {
       "id": "ch02-sound-application",
       "entryLabel": "应用关：声的利用与噪声控制",
-      "asset": "assets/data/ch02-sound-application.json"
+      "asset": "assets/pep/g8a/data/ch02-sound-application.json"
     },
     {
       "id": "ch03-temperature-concept",
       "entryLabel": "概念关：温度",
-      "asset": "assets/data/ch03-temperature-concept.json"
+      "asset": "assets/pep/g8a/data/ch03-temperature-concept.json"
     },
     {
       "id": "ch03-thermometer-reading",
       "entryLabel": "仪器关：温度计读数",
-      "asset": "assets/data/ch03-thermometer-reading.json"
+      "asset": "assets/pep/g8a/data/ch03-thermometer-reading.json"
     },
     {
       "id": "ch04-dispersion-concept",
       "entryLabel": "概念关：光的色散与色光",
-      "asset": "assets/data/ch04-dispersion-concept.json"
+      "asset": "assets/pep/g8a/data/ch04-dispersion-concept.json"
     },
     {
       "id": "ch04-application",
       "entryLabel": "应用关：镜子迷宫",
-      "asset": "assets/data/ch04-application.json"
+      "asset": "assets/pep/g8a/data/ch04-application.json"
     },
     {
       "id": "ch05-lens-concept",
       "entryLabel": "概念关：透镜",
-      "asset": "assets/data/ch05-lens-concept.json"
+      "asset": "assets/pep/g8a/data/ch05-lens-concept.json"
     },
     {
       "id": "ch05-lens-application",
       "entryLabel": "应用关：生活中的透镜与眼睛和眼镜",
-      "asset": "assets/data/ch05-lens-application.json"
+      "asset": "assets/pep/g8a/data/ch05-lens-application.json"
     },
     {
       "id": "ch06-mass-density",
       "entryLabel": "概念关：质量与密度",
-      "asset": "assets/data/ch06-mass-density.json"
+      "asset": "assets/pep/g8a/data/ch06-mass-density.json"
     },
     {
       "id": "ch06-balance-reading",
       "entryLabel": "仪器关：天平读数",
-      "asset": "assets/data/ch06-balance-reading.json"
+      "asset": "assets/pep/g8a/data/ch06-balance-reading.json"
     },
     {
       "id": "ch06-density-calculation",
       "entryLabel": "计算关：密度计算与 m-V 图像",
-      "asset": "assets/data/ch06-density-calculation.json"
+      "asset": "assets/pep/g8a/data/ch06-density-calculation.json"
     },
     {
       "id": "ch06-density-application",
       "entryLabel": "应用关：密度的应用",
-      "asset": "assets/data/ch06-density-application.json"
+      "asset": "assets/pep/g8a/data/ch06-density-application.json"
     }
   ]
 }

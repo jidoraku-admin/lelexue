@@ -32,7 +32,7 @@ void main() {
   test('每个 Boss 题库的知识点都登记在表里且是 Boss 考点', () {
     for (var ch = 1; ch <= 6; ch++) {
       final bank = const QuestionBankLoader()
-          .parse(File('assets/data/ch0$ch-boss.json').readAsStringSync());
+          .parse(File('assets/pep/g8a/data/ch0$ch-boss.json').readAsStringSync());
       for (final it in bank.items) {
         expect(knowledgeTable.bossPointOf(it.knowledgePoint), isNotNull,
             reason: it.id);

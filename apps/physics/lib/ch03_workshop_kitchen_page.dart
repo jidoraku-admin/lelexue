@@ -40,7 +40,7 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
     if (widget.source != null) {
       _data = parseKitchenData(widget.source!);
     } else {
-      loadPhysicsString('assets/data/ch03-workshop-kitchen.json')
+      loadPhysicsString(physicsData('ch03-workshop-kitchen.json'))
           .then((s) {
             if (mounted) setState(() => _data = parseKitchenData(s));
           })

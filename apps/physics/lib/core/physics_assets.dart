@@ -4,6 +4,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'catalog.dart';
+
 const String physicsPackage = 'lelexue_physics';
 
 String physicsPackagedKey(String key) => 'packages/$physicsPackage/$key';
@@ -45,6 +47,12 @@ Widget withPhysicsAssets(Widget child) => DefaultAssetBundle(
   bundle: PhysicsAssetBundle(),
   child: PhysicsContentWidth(child: child),
 );
+
+/// 本册数据文件路径：`<册根>/data/<name>`；册根来自目录（`catalog.json` 的 `root`），代码不写死版本与册。
+String physicsData(String name) => '${PhysicsCatalog.current.root}data/$name';
+
+/// 本册学习数据路径：`<册根>/learn/<name>`。
+String physicsLearn(String name) => '${PhysicsCatalog.current.root}learn/$name';
 
 /// 宽屏内容区最大宽（五科统一口径，PH-IN-12）。
 const physicsMaxContentWidth = 840.0;

@@ -8,7 +8,7 @@ import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 void main() {
-  final src = File('assets/data/ch06-observation-density.json')
+  final src = File('assets/pep/g8a/data/ch06-observation-density.json')
       .readAsStringSync();
   final data = parseDensityData(src);
 

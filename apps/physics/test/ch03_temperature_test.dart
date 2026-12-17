@@ -13,7 +13,7 @@ void main() {
   late List<ChoiceQuestion> ch03TemperatureQuestions;
   setUpAll(() {
     ch03TemperatureQuestions = const ChoiceLevelLoader()
-        .parseLevel(File('assets/data/ch03-temperature-concept.json').readAsStringSync())
+        .parseLevel(File('assets/pep/g8a/data/ch03-temperature-concept.json').readAsStringSync())
         .questions;
   });
 

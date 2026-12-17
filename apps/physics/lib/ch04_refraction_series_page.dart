@@ -34,7 +34,7 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
     if (widget.source != null) {
       _data = parseRefractionData(widget.source!);
     } else {
-      loadPhysicsString('assets/data/ch04-observation-refraction.json')
+      loadPhysicsString(physicsData('ch04-observation-refraction.json'))
           .then((s) {
             if (mounted) setState(() => _data = parseRefractionData(s));
           })
