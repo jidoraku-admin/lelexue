@@ -9,6 +9,7 @@
       "shots": [
         {
           "state": "E1-S0",
+          "art": "ch2/valley-bg",
           "seconds": 8,
           "scene": "灯灯带探索员走到谷口，谷里静得出奇",
           "subtitle": "山谷里的声音出了问题，我们去看看。",
@@ -16,6 +17,7 @@
         },
         {
           "state": "E1-S1",
+          "art": "ch2/e1-s1-string",
           "seconds": 14,
           "scene": "琴弦振动慢放，大字：发声的物体在振动",
           "subtitle": "声音由物体振动产生。弦停了，声音也停了。",
@@ -23,6 +25,7 @@
         },
         {
           "state": "E1-S2",
+          "art": "ch2/e1-s2-vacuum-bell",
           "seconds": 16,
           "scene": "玻璃罩里的铃，抽走空气后越来越静",
           "subtitle": "声音传播需要介质。没有空气，铃在动，却听不到。",
@@ -30,6 +33,7 @@
         },
         {
           "state": "E1-S3",
+          "art": "ch2/e1-s3-media",
           "seconds": 12,
           "scene": "空气、水、固体三条路径的同心圆",
           "subtitle": "空气、水、固体都能传声。",
@@ -37,6 +41,7 @@
         },
         {
           "state": "E1-END",
+          "art": "ch2/valley-bg",
           "seconds": 4,
           "scene": "按钮：去观察",
           "subtitle": "先看看声音是怎么传的。",
@@ -51,6 +56,7 @@
       "shots": [
         {
           "state": "E2-S0",
+          "art": "ch2/valley-bg",
           "seconds": 6,
           "scene": "山谷里的音全走调",
           "subtitle": "这里的声音高低不对。",
@@ -58,6 +64,7 @@
         },
         {
           "state": "E2-S1",
+          "art": "ch2/e2-s1-strings",
           "seconds": 16,
           "scene": "粗细不同的弦；大字：频率，每秒振动的次数，单位 Hz",
           "subtitle": "振动越快，频率越高。",
@@ -65,6 +72,7 @@
         },
         {
           "state": "E2-S2",
+          "art": "ch2/e2-s2-tension",
           "seconds": 18,
           "scene": "弦拉紧，频率升高；慢放波形曲线",
           "subtitle": "频率越高，音调越高。",
@@ -72,6 +80,7 @@
         },
         {
           "state": "E2-S3",
+          "art": "ch2/e2-s3-summary",
           "seconds": 10,
           "scene": "小结画面",
           "subtitle": "音调由频率决定。",
@@ -79,6 +88,7 @@
         },
         {
           "state": "E2-END",
+          "art": "ch2/valley-bg",
           "seconds": 4,
           "scene": "按钮：去调音",
           "subtitle": "去把音调准。",
@@ -93,6 +103,7 @@
       "shots": [
         {
           "state": "E3-S0",
+          "art": "ch2/valley-bg",
           "seconds": 6,
           "scene": "探索员喊一声，没听到回声",
           "subtitle": "喊一声，回声去哪了？",
@@ -100,6 +111,7 @@
         },
         {
           "state": "E3-S1",
+          "art": "ch2/e3-s1-reflect",
           "seconds": 16,
           "scene": "声波碰山壁折回；大字：回声，声音遇到障碍物反射回来",
           "subtitle": "声音遇到山壁会反射，传回来就是回声。",
@@ -107,6 +119,7 @@
         },
         {
           "state": "E3-S2",
+          "art": "ch2/e3-s2-overlap",
           "seconds": 16,
           "scene": "间隔太短时回声与原声混在一起",
           "subtitle": "间隔太短，回声和原声会混在一起。",
@@ -114,6 +127,7 @@
         },
         {
           "state": "E3-S3",
+          "art": "ch2/e3-s3-sonar",
           "seconds": 14,
           "scene": "蝙蝠与测距仪回声定位；超声与次声的应用",
           "subtitle": "蝙蝠和测距仪都靠回声定位。",
@@ -121,6 +135,7 @@
         },
         {
           "state": "E3-END",
+          "art": "ch2/valley-bg",
           "seconds": 4,
           "scene": "按钮：去找回声",
           "subtitle": "去把回声找回来。",
@@ -135,6 +150,7 @@
       "shots": [
         {
           "state": "E4-S0",
+          "art": "ch2/valley-bg",
           "seconds": 6,
           "scene": "回声乱成一团，山谷很吵",
           "subtitle": "太吵了，怎么让它安静？",
@@ -142,6 +158,7 @@
         },
         {
           "state": "E4-S1",
+          "art": "ch2/e4-s1-decibel",
           "seconds": 14,
           "scene": "分贝计指针匀速摆动；大字：分贝（dB）描述声音强弱",
           "subtitle": "分贝用来描述声音的强弱。",
@@ -149,6 +166,7 @@
         },
         {
           "state": "E4-S2",
+          "art": "ch2/e4-s2-three-places",
           "seconds": 18,
           "scene": "声源处、传播中、人耳处三个降噪小场景依次出现",
           "subtitle": "可以在声源处、传播中、人耳处减弱噪声。",
@@ -156,6 +174,7 @@
         },
         {
           "state": "E4-S3",
+          "art": "ch2/e4-s3-quiet-valley",
           "seconds": 12,
           "scene": "回声回到正确时间，山谷恢复安静",
           "subtitle": "回声回来了，山谷安静了。",
@@ -163,6 +182,7 @@
         },
         {
           "state": "E4-END",
+          "art": "ch2/valley-bg",
           "seconds": 4,
           "scene": "按钮：去挑战 Boss",
           "subtitle": "去挑战最后一关。",
