@@ -1,10 +1,12 @@
 // 第二章第 2 节「声音的特性」观测关页面（PH-202）：先预测，再调节档位对照示意波形。
 // 题目由 assets/data/ch02-pitch-observation.json 提供，逐题进行，答案由数据推出。
 // 视觉健康（0043）：波形静态绘制，无闪烁；结论以文字给出，不依赖单一颜色。
+import 'dart:convert';
+
 import 'core/catalog.dart';
 import 'core/physics_assets.dart';
-import 'package:material_ui/material_ui.dart';
 
+import 'package:material_ui/material_ui.dart';
 
 import 'ch02_pitch_observation.dart';
 import 'story/race_story.dart' show StorySegment;
@@ -13,10 +15,13 @@ import 'story/rest_reminder_banner.dart';
 import 'story/story_chain.dart';
 
 class Ch02PitchObservationPage extends StatefulWidget {
-  const Ch02PitchObservationPage({super.key, this.scenarios});
+  const Ch02PitchObservationPage({super.key, this.source, this.loader});
 
-  /// 测试可直接注入；为空则读取 assets/data/ch02-pitch-observation.json。
-  final List<PitchScenario>? scenarios;
+  /// 测试可直接注入 JSON 文本；为空则读取 assets/data/ch02-pitch-observation.json。
+  final String? source;
+
+  /// 测试可注入读取函数（用于模拟读取失败）；为空则读取资源文件。
+  final Future<String> Function()? loader;
 
   @override
   State<Ch02PitchObservationPage> createState() =>
@@ -25,6 +30,7 @@ class Ch02PitchObservationPage extends StatefulWidget {
 
 class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
   List<PitchScenario>? _scenarios;
+  Map<String, dynamic> _ui = const {};
   Object? _error;
   int _index = 0;
   int _correct = 0;
@@ -36,23 +42,43 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
   @override
   void initState() {
     super.initState();
-    _scenarios = widget.scenarios;
-    if (_scenarios == null) {
-      loadPhysicsString(physicsData('ch02-pitch-observation.json'))
+    if (widget.source != null) {
+      _load(widget.source!);
+    } else {
+      (widget.loader?.call() ??
+              loadPhysicsString(physicsData('ch02-pitch-observation.json')))
           .then((s) {
-            if (mounted) {
-              setState(() {
-                _scenarios = parsePitchScenarios(s);
-                _level = _scenarios!.first.minLevel;
-              });
+            if (!mounted) return;
+            try {
+              setState(() => _load(s));
+            } catch (e) {
+              setState(() => _error = e);
             }
           })
           .catchError((Object e) {
             if (mounted) setState(() => _error = e);
           });
-    } else {
-      _level = _scenarios!.first.minLevel;
     }
+  }
+
+  void _load(String s) {
+    final ui = (jsonDecode(s) as Map<String, dynamic>)['ui'];
+    if (ui is! Map<String, dynamic>) {
+      throw const FormatException('ch02-pitch-observation：缺少 ui 块');
+    }
+    _scenarios = parsePitchScenarios(s);
+    _level = _scenarios!.first.minLevel;
+    _ui = ui;
+  }
+
+  /// 数据读不到时无法取 ui 文案，使用这条兜底提示。
+  static const _loadFailedFallback = '关卡数据读取失败，请稍后再试。';
+
+  /// 页面固定文案来自关卡数据（PH-IN-24）；{name} 占位符按 [args] 替换。
+  String _t(String key, [Map<String, Object> args = const {}]) {
+    var text = _ui[key] as String;
+    args.forEach((k, v) => text = text.replaceAll('{$k}', '$v'));
+    return text;
   }
 
   bool get _predicted => _prediction != null;
@@ -92,8 +118,8 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
 
   String _feedback(PitchScenario s, PitchPrediction p) =>
       s.isPredictionCorrect(p)
-      ? '回答正确。灯灯：「先想一想，再看结果，这样记得更牢。」'
-      : '灯灯：「别急，调一调档位，看看波形有什么变化。」${s.followUp}';
+      ? _t('correctFeedback')
+      : _t('wrongFeedback', {'followUp': s.followUp});
 
   // 回声山谷第 2 段（PH-206，前置于音调观测）：弹层可选观看，跳过或播完都不影响进度。
   Future<void> _openStory() async {
@@ -124,17 +150,21 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
     final all = _scenarios;
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(2).title} · 音调（观测）'),
+        title: Text(
+          '${PhysicsCatalog.current.unit(2).title} · ${_ui['titleSuffix'] ?? ''}',
+        ),
         actions: [
           TextButton(
             key: const Key('echo-story-open'),
             onPressed: _openStory,
-            child: const Text('看回声故事'),
+            child: Text(_ui['storyButton'] as String? ?? ''),
           ),
         ],
       ),
       body: _error != null
-          ? const Center(child: Text('关卡数据读取失败，请稍后再试。'))
+          ? Center(
+              child: Text(_ui['loadFailed'] as String? ?? _loadFailedFallback),
+            )
           : all == null
           ? const Center(child: CircularProgressIndicator())
           : _index >= all.length
@@ -145,11 +175,17 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
 
   Widget _summary(List<PitchScenario> all) {
     final good = _correct * 5 >= all.length * 4;
-    final tail = good ? '灯灯：「预测很准，继续保持。」' : '灯灯：「再来一次，对照波形多想想为什么。」';
+    final tail = _t(good ? 'summaryGood' : 'summaryRetry');
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Text('观测完成：$_correct / ${all.length} 题预测正确。$tail'),
+        child: Text(
+          _t('summaryTemplate', {
+            'correct': _correct,
+            'total': all.length,
+            'tail': tail,
+          }),
+        ),
       ),
     );
   }
@@ -161,7 +197,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
       padding: const EdgeInsets.all(16),
       children: [
         const RestReminderBanner(),
-        Text('第 ${_index + 1} / ${all.length} 题'),
+        Text(_t('progressTemplate', {'n': _index + 1, 'total': all.length})),
         const SizedBox(height: 8),
         Text(s.prompt),
         const SizedBox(height: 12),
@@ -178,23 +214,29 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
         ),
         if (_prediction != null) ...[
           const SizedBox(height: 12),
-          Text('你的预测：${_prediction!.label}。'),
+          Text(_t('yourPrediction', {'label': _prediction!.label})),
           const SizedBox(height: 4),
           Text(_feedback(s, _prediction!)),
         ],
         if (_predicted) ...[
           const SizedBox(height: 24),
-          const Text('现在调节档位（至少看两个不同档位），观察波形的疏密。'),
+          Text(_t('adjustHint')),
           Slider(
             key: const Key('pitch-slider'),
             min: s.minLevel.toDouble(),
             max: s.maxLevel.toDouble(),
             divisions: s.maxLevel - s.minLevel,
             value: _level.toDouble(),
-            label: '第 $_level 档',
+            label: _t('levelLabel', {'level': _level}),
             onChanged: _compared ? null : _setLevel,
           ),
-          Text('${s.conditionLabel}：第 $_level 档（同一时间内振动 $cycles 次，示意）'),
+          Text(
+            _t('levelDetail', {
+              'condition': s.conditionLabel,
+              'level': _level,
+              'cycles': cycles,
+            }),
+          ),
           const SizedBox(height: 8),
           SizedBox(
             height: 120,
@@ -211,7 +253,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
           ElevatedButton(
             key: const Key('pitch-compare'),
             onPressed: _canCompare ? () => _compare(s) : null,
-            child: const Text('对照预测'),
+            child: Text(_t('compare')),
           ),
           if (_compared) ...[
             const SizedBox(height: 12),
@@ -220,7 +262,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
             ElevatedButton(
               key: const Key('pitch-next'),
               onPressed: () => _next(all),
-              child: Text(_index + 1 < all.length ? '下一题' : '完成'),
+              child: Text(_t(_index + 1 < all.length ? 'next' : 'finish')),
             ),
           ],
         ],
