@@ -1,0 +1,174 @@
+{
+  "id": "ch05-garden-story",
+  "note": "第五章动画故事「显微花园」占位数据（PH-504，Refs #5 #2411）。 分镜依据 docs/product/physics-ch5-new-gameplay-design.md 第 3.3 节；美术与配音待 S-41，现按 0050 用占位。 视觉健康（0043）：无闪烁；光斑与焦点高亮缓入缓出 0.5 秒以上，单段高亮至多 3 次；播放经 StoryChain（可跳过、可重看）。",
+  "segments": [
+    {
+      "id": "G1",
+      "title": "露珠里的世界",
+      "level": "PH-501",
+      "shots": [
+        {
+          "state": "G1-S0",
+          "seconds": 8,
+          "scene": "花园清晨，小虫太小，看不清也找不到",
+          "subtitle": "花园里有只小虫，太小了，看不清。",
+          "lamp": "idle"
+        },
+        {
+          "state": "G1-S1",
+          "seconds": 16,
+          "scene": "露珠让叶脉变大；大字：中间厚的透镜",
+          "subtitle": "露珠中间厚，能把叶脉放大。",
+          "lamp": "hint"
+        },
+        {
+          "state": "G1-S2",
+          "seconds": 18,
+          "scene": "平行光穿过凸透镜会聚到焦点；凹透镜使光发散",
+          "subtitle": "凸透镜会聚光，凹透镜发散光。",
+          "lamp": "idle"
+        },
+        {
+          "state": "G1-S3",
+          "seconds": 10,
+          "scene": "小结画面",
+          "subtitle": "中间厚的玻璃，能把光聚到一点。",
+          "lamp": "idle"
+        },
+        {
+          "state": "G1-END",
+          "seconds": 4,
+          "scene": "按钮：去认识透镜",
+          "subtitle": "去认识透镜。",
+          "lamp": "cheer"
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "title": "三件小工具",
+      "level": "PH-502",
+      "shots": [
+        {
+          "state": "G2-S0",
+          "seconds": 6,
+          "scene": "灯灯摆出三件小工具",
+          "subtitle": "有三件小工具能帮忙。",
+          "lamp": "idle"
+        },
+        {
+          "state": "G2-S1",
+          "seconds": 16,
+          "scene": "照相机：物体在远处，成缩小的像",
+          "subtitle": "照相机：物体离得远，像是缩小的。",
+          "lamp": "idle"
+        },
+        {
+          "state": "G2-S2",
+          "seconds": 16,
+          "scene": "投影仪：物体靠近焦点，成放大的像",
+          "subtitle": "投影仪：物体靠近焦点，像是放大的。",
+          "lamp": "hint"
+        },
+        {
+          "state": "G2-S3",
+          "seconds": 16,
+          "scene": "放大镜：物体在焦点以内，成正立放大的像",
+          "subtitle": "放大镜：物体在焦点以内，像是正立放大的。",
+          "lamp": "idle"
+        },
+        {
+          "state": "G2-END",
+          "seconds": 4,
+          "scene": "按钮：去看生活中的透镜",
+          "subtitle": "去看看它们怎么用。",
+          "lamp": "cheer"
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "title": "找到小虫",
+      "level": "PH-503",
+      "shots": [
+        {
+          "state": "G3-S0",
+          "seconds": 6,
+          "scene": "灯灯拿着放大镜走近小虫",
+          "subtitle": "小虫在哪？慢慢移动看看。",
+          "lamp": "hint"
+        },
+        {
+          "state": "G3-S1",
+          "seconds": 18,
+          "scene": "放大镜前后移动，像由小变大、由倒变正",
+          "subtitle": "物距变小，像由小变大。",
+          "lamp": "idle"
+        },
+        {
+          "state": "G3-S2",
+          "seconds": 18,
+          "scene": "越过焦点，倒立的像变成正立的像",
+          "subtitle": "过了焦点，像由倒立变成正立。",
+          "lamp": "hint"
+        },
+        {
+          "state": "G3-S3",
+          "seconds": 12,
+          "scene": "小虫清晰地出现在视野中",
+          "subtitle": "找到小虫了！",
+          "lamp": "cheer"
+        },
+        {
+          "state": "G3-END",
+          "seconds": 4,
+          "scene": "按钮：去推拉出像",
+          "subtitle": "去推拉出清晰的像。",
+          "lamp": "cheer"
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "title": "模糊的眼睛",
+      "level": "PH-504",
+      "shots": [
+        {
+          "state": "G4-S0",
+          "seconds": 6,
+          "scene": "小朋友看远处，一片模糊",
+          "subtitle": "小朋友看远处，模糊了。",
+          "lamp": "hint"
+        },
+        {
+          "state": "G4-S1",
+          "seconds": 16,
+          "scene": "像成在视网膜前，换凹透镜后移到视网膜上",
+          "subtitle": "近视：像成在视网膜前，凹透镜能纠正。",
+          "lamp": "idle"
+        },
+        {
+          "state": "G4-S2",
+          "seconds": 16,
+          "scene": "远视：像成在视网膜后，凸透镜能纠正",
+          "subtitle": "远视：像成在视网膜后，凸透镜能纠正。",
+          "lamp": "hint"
+        },
+        {
+          "state": "G4-S3",
+          "seconds": 12,
+          "scene": "戴上合适的镜片，画面恢复清晰；预告第六章「称一称」",
+          "subtitle": "换上合适的镜片，看清了。下一站，称一称。",
+          "lamp": "cheer"
+        },
+        {
+          "state": "G4-END",
+          "seconds": 4,
+          "scene": "按钮：去挑战 Boss",
+          "subtitle": "去挑战最后一关。",
+          "lamp": "cheer"
+        }
+      ]
+    }
+  ]
+}
