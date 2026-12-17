@@ -126,8 +126,10 @@ void main() {
   testWidgets('从 entry.dart 进入：带令牌会上传已存进度，无令牌不发', (tester) async {
     final user = UserId('sync-student');
     final storage = InMemoryProgressStorage();
-    await ChapterProgressRepository(storage, userId: user)
-        .save(const ChapterProgress().withBoss(1));
+    await ChapterProgressRepository(
+      storage,
+      userId: user,
+    ).save(const ChapterProgress().withBoss(1));
 
     Future<List<http.Request>> run(String? Function()? tokenFn) async {
       final reqs = <http.Request>[];
@@ -135,20 +137,25 @@ void main() {
         reqs.add(r);
         return http.Response('{}', 200);
       });
-      await tester.pumpWidget(MaterialApp(
-        home: buildSubjectEntry(
-          userId: user,
-          storage: storage,
-          subject: SubjectCode.physics,
-          onExit: () {},
-          sessionToken: tokenFn,
-          httpClient: c,
-          dataPlatformBaseUrl: _base,
+      await tester.pumpWidget(
+        MaterialApp(
+          home: buildSubjectEntry(
+            userId: user,
+            storage: storage,
+            subject: SubjectCode.physics,
+            onExit: () {},
+            sessionToken: tokenFn,
+            httpClient: c,
+            dataPlatformBaseUrl: _base,
+          ),
         ),
-      ));
+      );
       await tester.pumpAndSettle();
       await tester.pumpWidget(const SizedBox());
-      return reqs;
+      return [
+        for (final r in reqs)
+          if (r.method == 'POST') r,
+      ];
     }
 
     final withToken = await run(() => 'tok-3');
@@ -159,5 +166,97 @@ void main() {
 
     expect(await run(null), isEmpty);
     expect(await run(() => null), isEmpty);
+  });
+
+  group('进度取回（S-53-a）', () {
+    final t0 = DateTime.utc(2026, 12, 17);
+    const remoteJson = {
+      'version': 1,
+      'slices': ['p1', 'p2'],
+      'bosses': [1, 2],
+      'lessonSteps': ['ch01-l1:learn'],
+    };
+
+    test('mergeChapterProgress：并集，本地不丢', () {
+      final local = const ChapterProgress().withBoss(3);
+      final m = mergeChapterProgress(local, remoteJson, t0);
+      expect(m.bosses, {1, 2, 3});
+      expect(m.slices.map((e) => e.name), containsAll(['p1', 'p2']));
+      expect(m.lessonSteps, contains('ch01-l1:learn'));
+    });
+
+    test('无令牌不发请求；401 后令牌不变不再请求', () async {
+      var n = 0;
+      final c = MockClient((r) async {
+        n++;
+        return http.Response('', 401);
+      });
+      expect(
+        await PhysicsProgressPull(
+          sessionToken: () => null,
+          baseUrl: _base,
+          client: c,
+        ).pullAndMerge(const ChapterProgress()),
+        isNull,
+      );
+      expect(n, 0);
+      final pull = PhysicsProgressPull(
+        sessionToken: () => 't',
+        baseUrl: _base,
+        client: c,
+      );
+      await pull.pullAndMerge(const ChapterProgress());
+      await pull.pullAndMerge(const ChapterProgress());
+      expect(n, 1);
+    });
+
+    testWidgets('从 entry.dart 进入：新设备空本地取回后显示服务端进度', (tester) async {
+      final user = UserId('pull-student');
+      final storage = InMemoryProgressStorage();
+      final gets = <http.Request>[];
+      final c = MockClient((r) async {
+        if (r.method == 'GET') {
+          gets.add(r);
+          return http.Response(
+            jsonEncode([
+              {
+                'unit': 'physics:chapters',
+                'progress': remoteJson,
+                'updatedAt': t0.toIso8601String(),
+              },
+              {
+                'unit': 'math:chapters',
+                'progress': {'x': 1},
+                'updatedAt': t0.toIso8601String(),
+              },
+            ]),
+            200,
+          );
+        }
+        return http.Response('{}', 200);
+      });
+      await tester.pumpWidget(
+        MaterialApp(
+          home: buildSubjectEntry(
+            userId: user,
+            storage: storage,
+            subject: SubjectCode.physics,
+            onExit: () {},
+            sessionToken: () => 'tok-p',
+            httpClient: c,
+            dataPlatformBaseUrl: _base,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(gets.single.headers['Authorization'], 'Bearer tok-p');
+      expect(gets.single.url.path, '/api/data-platform/progress/snapshots');
+      final saved = await ChapterProgressRepository(
+        storage,
+        userId: user,
+      ).load();
+      expect(saved.bosses, {1, 2});
+      await tester.pumpWidget(const SizedBox());
+    });
   });
 }
