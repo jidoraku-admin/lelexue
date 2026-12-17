@@ -1,6 +1,6 @@
 // PH-406 动画故事「镜子迷宫」：结构与视觉健康（0043）脚本化核对（Refs #5 #2699）。
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/story/mirror_maze_story.dart';
+import 'support/mirror_maze_story_fixture.dart';
 
 void main() {
   test('4 段，每段 50–60 秒（0043 第 4 条）', () {

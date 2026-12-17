@@ -42,7 +42,6 @@ import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
 import 'story/garden_story.dart';
 import 'story/gem_story.dart';
-import 'story/mirror_maze_story.dart';
 import 'choice_level_page.dart';
 import 'core/catalog.dart';
 import 'core/chapter_progress.dart';
@@ -326,6 +325,16 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       }
       if (!mounted) return;
     }
+    // 镜子迷宫故事读自 assets/data/story-ch04-mirror-maze.json（PH-IN-24）；读取失败则不挂故事。
+    List<StorySegment>? maze;
+    if (entry.id.startsWith('ch04-')) {
+      try {
+        maze = await loadMirrorMazeStory();
+      } catch (_) {
+        maze = null;
+      }
+      if (!mounted) return;
+    }
     // 合并题库按课筛选题目（PH-IN-10）；章号取自关卡 id（chNN-…）。
     final chapter = PhysicsCatalog.current.chapterOfLevel(entry.id) ?? 1;
     await Navigator.of(context).push(
@@ -370,7 +379,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             'ch06-mass-density' => gemStory[1],
             'ch06-density-calculation' => gemStory[2],
             // 第四章「镜子迷宫」、第五章「显微花园」动画故事（PH-406、PH-504）。
-            'ch04-application' => mirrorMazeStory[0],
+            'ch04-application' => maze?[0],
             'ch05-lens-concept' => gardenStory[0],
             'ch05-lens-application' => gardenStory[3],
             _ => null,

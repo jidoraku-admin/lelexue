@@ -86,3 +86,10 @@ Future<List<StorySegment>> loadFrostStory() async =>
 /// 第三章配音资源路径（PH-306，Piper 生成，决定 0068）：分镜号 F1-S1 → assets/voice/ch3/f1-s1.mp3。
 String frostVoiceAsset(String shotState) =>
     'assets/voice/ch3/${shotState.toLowerCase()}.mp3';
+
+/// 镜子迷宫故事文件（第四章，PH-406）。
+const mirrorMazeStoryAsset = 'assets/data/story-ch04-mirror-maze.json';
+
+/// 读取镜子迷宫故事的全部段（读取或格式失败时抛异常）。
+Future<List<StorySegment>> loadMirrorMazeStory() async =>
+    parseStorySegments(await loadPhysicsString(mirrorMazeStoryAsset));
