@@ -58,16 +58,13 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            '灯灯：选两块凸透镜做望远镜，靠近被观测物体的是物镜，靠近眼睛的是目镜。'
-            '凹透镜与平面镜这次用不上。（情境为界面模拟）',
-          ),
+          Text(_d.text('intro')),
           const SizedBox(height: 8),
           if (_built)
-            const Text('✓ 搭建完成：物镜焦距大于目镜焦距。')
+            Text(_d.text('builtNote'))
           else
             DragBuildView(engine: _engine, onSubmitted: _onBuilt),
-          if (!_built) const Text('提示：放入凹透镜或平面镜时会弹回，不算错误；检查没通过可以撤回再试，不扣分。'),
+          if (!_built) Text(_d.text('buildHint')),
           if (_built) ..._predictSection(),
           if (_built && _predictSubmitted) ..._testSection(),
           if (_gap != null) ..._summarySection(),
@@ -84,8 +81,11 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
     return [
       const Divider(),
       Text(
-        '预测：${_d.objectName}在物镜前 ${_d.objectDistance} 厘米处，'
-        '物镜（焦距 $_objFocal 厘米）所成像的性质是？提交后不可更改。',
+        _d.text('predictPrompt', {
+          'object': _d.objectName,
+          'distance': _d.objectDistance,
+          'focal': _objFocal,
+        }),
       ),
       for (var i = 0; i < _d.predictOptions.length; i++)
         ListTile(
@@ -107,8 +107,8 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
       else
         Text(
           ok
-              ? '预测正确：物距大于二倍焦距，成${describeResult(r)}。'
-              : '预测与计算不一致：该像为${describeResult(r)}。物距与焦距的关系决定了像的性质。',
+              ? _d.text('predictRight', {'result': describeResult(r)})
+              : _d.text('predictWrong', {'result': describeResult(r)}),
         ),
     ];
   }
@@ -116,7 +116,7 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
   List<Widget> _testSection() {
     return [
       const Divider(),
-      Text('检验：调节两镜间距，观察${_d.objectName}。'),
+      Text(_d.text('testPrompt', {'object': _d.objectName})),
       Wrap(
         spacing: 8,
         children: [
@@ -132,7 +132,7 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
         Text(
           '间距 ${gapCm(_objFocal, _eyeFocal, _gap!)} 厘米：'
           '${gapText(gapQuality(_gap!))}。'
-          '${_gap == 0 ? '间距等于两个焦距之和时像最清晰。' : ''}',
+          '${_gap == 0 ? _d.text('gapBest') : ''}',
         ),
     ];
   }
@@ -154,8 +154,8 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
       if (_summary != null)
         Text(
           _summary == _d.summaryAnswer
-              ? '✓ 物镜先成一个缩小的实像，目镜再把它放大看。'
-              : '再想想：像是物镜成的，目镜像放大镜一样放大它。',
+              ? _d.text('summaryRight')
+              : _d.text('summaryWrong'),
         ),
       if (_summary == _d.summaryAnswer) _starsText(),
     ];
