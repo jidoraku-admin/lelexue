@@ -12,7 +12,7 @@ import 'package:lelexue_physics/review/review_session.dart';
 import 'support/knowledge_fixture.dart';
 
 String _bankText(String kp) => '''
-{"bank":"fake","items":[
+{"bank":"fake","texts":{${ch02BossTextKeys.map((k) => '"$k":"文案"').join(',')}},"items":[
  {"id":"f1","subject":"physics","stage":"junior","grade":9,"volume":9,"unit":"u01",
   "knowledgePoints":["$kp"],"itemType":"physics.choice","level":1,"difficulty":2,
   "stem":{"text":"题干"},"options":[{"text":"甲"},{"text":"乙"}],
