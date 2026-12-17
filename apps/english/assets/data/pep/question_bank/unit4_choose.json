@@ -1,0 +1,555 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u04",
+ "itemType": "choose",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u04.ch001",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你想让朋友看那朵花，应该说："
+   },
+   "options": [
+    {
+     "text": "Look at the flower."
+    },
+    {
+     "text": "I like the seed."
+    },
+    {
+     "text": "It's tall."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "让别人看某样东西，用 Look at the ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.ch002",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你喜欢那棵树，应该说："
+   },
+   "options": [
+    {
+     "text": "Look at the grass."
+    },
+    {
+     "text": "I like the tree."
+    },
+    {
+     "text": "It's red."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "说喜欢某样东西，用 I like the ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.ch003",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "哪个词的意思是“叶子”？"
+   },
+   "options": [
+    {
+     "text": "leaf"
+    },
+    {
+     "text": "seed"
+    },
+    {
+     "text": "grass"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "leaf 是叶子，seed 是种子，grass 是草。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.ch004",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "哪个词的意思是“种子”？"
+   },
+   "options": [
+    {
+     "text": "tree"
+    },
+    {
+     "text": "seed"
+    },
+    {
+     "text": "flower"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "seed 是种子。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.ch005",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯指着草地说：“看那片草。”应该说："
+   },
+   "options": [
+    {
+     "text": "Look at the grass."
+    },
+    {
+     "text": "I like the leaf."
+    },
+    {
+     "text": "It's short."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Look at the grass. 就是“看那片草”。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.ch006",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "那棵树很高，应该说："
+   },
+   "options": [
+    {
+     "text": "It's short."
+    },
+    {
+     "text": "It's tall."
+    },
+    {
+     "text": "It's yellow."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "tall 是高的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.ch007",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "那棵小草很矮，应该说："
+   },
+   "options": [
+    {
+     "text": "It's tall."
+    },
+    {
+     "text": "It's green."
+    },
+    {
+     "text": "It's short."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "short 是矮的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.ch008",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "叶子是绿色的，应该说："
+   },
+   "options": [
+    {
+     "text": "It's red."
+    },
+    {
+     "text": "It's yellow."
+    },
+    {
+     "text": "It's green."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "green 是绿色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.ch009",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "哪个词的意思是“红色”？"
+   },
+   "options": [
+    {
+     "text": "red"
+    },
+    {
+     "text": "yellow"
+    },
+    {
+     "text": "green"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "red 是红色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.ch010",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "花是黄色的，应该说："
+   },
+   "options": [
+    {
+     "text": "It's yellow."
+    },
+    {
+     "text": "It's tall."
+    },
+    {
+     "text": "It's a seed."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "yellow 是黄色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.ch011",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "阿圆想介绍花园，第一句先说："
+   },
+   "options": [
+    {
+     "text": "It's tall."
+    },
+    {
+     "text": "Look at the flower."
+    },
+    {
+     "text": "I like it."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "介绍时先说 Look at the ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u04.ch012",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "介绍完看到的植物，再说样子，应该说："
+   },
+   "options": [
+    {
+     "text": "It's green."
+    },
+    {
+     "text": "Look at the tree."
+    },
+    {
+     "text": "I like the seed."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "说样子用 It's ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u04.ch013",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "最后说自己喜欢，应该说："
+   },
+   "options": [
+    {
+     "text": "I like the flower."
+    },
+    {
+     "text": "It's short."
+    },
+    {
+     "text": "Look at the grass."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "说喜欢用 I like the ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u04.ch014",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪一个是植物的名字？"
+   },
+   "options": [
+    {
+     "text": "grass"
+    },
+    {
+     "text": "bus"
+    },
+    {
+     "text": "ball"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "grass 是草，是植物。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  }
+ ]
+}
