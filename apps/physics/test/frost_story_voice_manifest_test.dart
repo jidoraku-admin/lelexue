@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/story/frost_story.dart';
+import 'support/frost_story_fixture.dart';
 
 void main() {
   final raw = File('../../docs/data/physics-ch3-voice-manifest.json').readAsStringSync();

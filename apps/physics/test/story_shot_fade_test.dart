@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'support/echo_story_fixture.dart';
-import 'package:lelexue_physics/story/frost_story.dart';
+import 'support/frost_story_fixture.dart';
 import 'package:lelexue_physics/story/race_story.dart';
 
 void main() {
