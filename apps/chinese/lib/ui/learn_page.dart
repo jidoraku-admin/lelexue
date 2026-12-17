@@ -208,6 +208,15 @@ class KnowledgeCardBookPage extends StatelessWidget {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                // 集齐本单元全部课的卡：展示徽记（只展示，不改单元解锁口径）。
+                if (cards.length == lessons.length)
+                  const Card(
+                    key: ValueKey('cards-badge'),
+                    child: ListTile(
+                      leading: Icon(Icons.military_tech),
+                      title: Text('本单元知识卡集齐啦！'),
+                    ),
+                  ),
                 for (final l in cards)
                   Card(
                     key: ValueKey('card-${l.lesson}'),
