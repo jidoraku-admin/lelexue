@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
+import 'package:shared/progress/progress_pull.dart';
 
 import 'learn/practice_position.dart';
 import 'learn/wrong_book.dart';
@@ -186,6 +187,7 @@ class _MathEntryState extends State<MathEntry> {
   Map<String, Set<String>> _wrongBook = {};
   MasteryPublisher? _publisher;
   ProgressUploader? _uploader;
+  ProgressPullClient? _puller;
   bool _introPlayed = false;
 
   @override
@@ -200,6 +202,17 @@ class _MathEntryState extends State<MathEntry> {
         client: widget.httpClient,
       );
       _uploader = ProgressUploader(userId: widget.userId.value, client: client);
+      _puller = ProgressPullClient(
+        subject: SubjectCode.math,
+        baseUrl: parseDataPlatformBaseUrl(widget.dataPlatformBaseUrl),
+        tokenOf: tokenFn,
+        httpGet: (uri, headers) async {
+          final res = await (widget.httpClient ?? http.Client())
+              .get(uri, headers: headers)
+              .timeout(const Duration(seconds: 10));
+          return (status: res.statusCode, body: res.body);
+        },
+      );
       sender ??= client.sendMastery;
     }
     if (sender != null) {
@@ -229,7 +242,36 @@ class _MathEntryState extends State<MathEntry> {
       if (!mounted || _ledger.xp > 0) return;
       setState(() => _ledger = p.toLedger());
       _uploader?.submit(_progressJson(p));
-    });
+    }).whenComplete(_pullRemoteProgress);
+  }
+
+  // MA-47：进入后取回服务端进度并按契约合并（并集、取较大值），失败不阻塞。
+  Future<void> _pullRemoteProgress() async {
+    final puller = _puller;
+    final repo = _repo;
+    if (puller == null || repo == null) return;
+    try {
+      final res = await puller.pull();
+      if (!mounted || res.status != ProgressPullStatus.ok) return;
+      final remotes = res.snapshots.where((s) => s.unit == 'all');
+      if (remotes.isEmpty) return;
+      final remote = remotes.reduce(
+        (a, b) => b.updatedAt.isAfter(a.updatedAt) ? b : a,
+      );
+      final local = MathProgress.fromLedger(_ledger);
+      final merged = mergeMathProgress(local, remote);
+      if (merged.toJson() != local.toJson()) {
+        setState(() => _ledger = merged.toLedger());
+        await repo.save(_ledger);
+      }
+      // 合并结果与服务端不同时才上传一次。
+      final mergedJson = _progressJson(merged);
+      if (jsonEncode(mergedJson) != jsonEncode(remote.progress)) {
+        _uploader?.submit(mergedJson);
+      }
+    } catch (_) {
+      // 取回失败保留本地进度，下次进入再取。
+    }
   }
 
   Map<String, Object?> _progressJson(MathProgress p) =>

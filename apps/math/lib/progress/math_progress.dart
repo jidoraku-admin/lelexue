@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
+import 'package:shared/progress/progress_pull.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import '../xp/xp_ledger.dart';
@@ -84,4 +85,21 @@ class MathProgressRepository {
   }
 
   bool get hasCorruptValue => _corrupt;
+}
+
+/// 本科字段合并规则（hub-contract.md 10.2）：经验取较大值，已发放集合取并集。
+const Map<String, MergeKind> mathMergeRules = {
+  'xp': MergeKind.maxValue,
+  'awarded': MergeKind.union,
+};
+
+/// 把服务端快照合并进本地进度（MA-47）；合并结果无法识别时返回本地原样。
+MathProgress mergeMathProgress(MathProgress local, ProgressSnapshot remote) {
+  final merged = mergeProgress(
+    local: jsonDecode(local.toJson()) as Map<String, Object?>,
+    remote: remote.progress,
+    rules: mathMergeRules,
+    remoteUpdatedAt: remote.updatedAt,
+  );
+  return MathProgress.tryParse(jsonEncode(merged)) ?? local;
 }
