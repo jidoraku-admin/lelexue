@@ -21,6 +21,13 @@ String _level({Object? answer = 1, List<String>? options, String type = 'choice'
         'progress': '第 {n} / {total} 题',
         'next': '下一题',
         'summary': '本关结束：答对 {correct} / {total}',
+        'goLearn': '先去学',
+        'story': '看回声故事',
+        'backToLearn': '回到学习',
+        'hint': '先想：题目问的是什么量？',
+        'learnedAll': '本次学会了：这一组的题都一次做对。',
+        'learnedRequeued': '本次学会了：{n} 道题再做一次后掌握。',
+        'streak': '最多连对 {n} 题，真棒！',
       },
       'feedback': {'correct': '对', 'wrong': '再想想'},
       'questions': [
