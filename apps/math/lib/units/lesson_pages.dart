@@ -104,7 +104,12 @@ class LessonListPage extends StatefulWidget {
     this.readLearn,
     this.learned,
     this.onLearned,
+    this.wrongIds,
+    this.onRecycle,
   });
+
+  final Set<String> Function(LessonSpec lesson)? wrongIds;
+  final void Function(LessonSpec lesson, String observeSource)? onRecycle;
 
   final int unitNo;
   final LessonSourceReader read;
@@ -199,6 +204,10 @@ class _LessonListPageState extends State<LessonListPage> {
               learned: widget.learned,
               onLearned: widget.onLearned,
               unlockAll: widget.unlockAll,
+              wrongIds: widget.wrongIds == null
+                  ? null
+                  : () => widget.wrongIds!(lesson),
+              onRecycle: widget.onRecycle,
             ),
           ),
         )
@@ -315,7 +324,13 @@ class LessonStepsPage extends StatefulWidget {
     this.learned,
     this.onLearned,
     this.unlockAll = false,
+    this.wrongIds,
+    this.onRecycle,
   });
+
+  /// 本课仍答错的题号与打开「错题回收」小关（MA-46-e）；无错题时不显示入口。
+  final Set<String> Function()? wrongIds;
+  final void Function(LessonSpec lesson, String observeSource)? onRecycle;
 
   final LessonSpec lesson;
   final LessonCatalog catalog;
@@ -375,6 +390,20 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                 subtitle: _isLearned ? '已学完，随时可以重看' : '先看视视的问题，再动手试一试',
                 trailing: _isLearned ? '✓' : null,
                 onTap: _openLearn,
+              ),
+            if (practiceOpen &&
+                widget.onRecycle != null &&
+                (widget.wrongIds?.call().isNotEmpty ?? false) &&
+                steps.contains(LessonStepKind.observe))
+              MathEntryCard(
+                key: const Key('lesson-step-recycle'),
+                leading: Icons.replay,
+                title: '错题回收小关',
+                subtitle: '把之前没答对的题再试一试，不扣分',
+                onTap: () => widget.onRecycle!(
+                  lesson,
+                  widget.catalog.filtered(lesson, LessonStepKind.observe),
+                ),
               ),
             for (final kind in steps)
               MathEntryCard(

@@ -36,7 +36,11 @@ class Unit01Loader extends StatefulWidget {
     this.onBackToLearn,
     this.initialIndex = 0,
     this.onPositionChanged,
+    this.onItemResult,
   });
+
+  /// 每题首次作答回调（题号，是否答对），用于错题本（MA-46-e）。
+  final void Function(String itemId, bool correct)? onItemResult;
 
   /// 续做位置与保存回调（MA-46-b，A3）。
   final int initialIndex;
@@ -152,6 +156,7 @@ class _Unit01LoaderState extends State<Unit01Loader> {
             onBackToLearn: widget.onBackToLearn,
             spec: unitSpecFor(widget.unitNo),
             onMasteryDrafts: widget.onMasteryDrafts,
+            onItemResult: widget.onItemResult,
           ),
         );
       },
