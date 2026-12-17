@@ -41,7 +41,11 @@ void main() {
   });
 
   testWidgets('偏旁选字：连对两题出现「已连对 2 题」，答错后消失', (tester) async {
-    final config = buildRadicalPickConfig(loadData(), (_) {}, random: Random(3));
+    final config = buildRadicalPickConfig(
+      loadData(),
+      (_) {},
+      random: Random(3),
+    );
     await tester.pumpWidget(MaterialApp(home: RadicalPickPage(config: config)));
 
     Future<void> answer(int i, {required bool right}) async {

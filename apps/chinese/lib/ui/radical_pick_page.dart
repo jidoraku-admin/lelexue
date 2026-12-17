@@ -40,7 +40,8 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
   /// CH-66-b A2：刚答错的题，翻出讲解卡；点「继续」后本组队尾再出一次。
   RadicalQuestion? _explain;
 
-  RadicalPickSession _newSession() => RadicalPickSession(widget.config, requeueOnWrong: true);
+  RadicalPickSession _newSession() =>
+      RadicalPickSession(widget.config, requeueOnWrong: true);
 
   void _pick(int index) {
     final asked = _session.current;
@@ -98,6 +99,8 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
               Text(_feedback, key: const ValueKey('feedback')),
               if (_wrongNow) const BackToLearnButton(kind: 'char'),
               const SizedBox(height: 24),
+              if (_explain == null && q != null && _streak.needsHint)
+                const Text('没关系，这一题给你个提示：看带框的字。', key: ValueKey('hint-note')),
               if (_explain != null) ...[
                 Card(
                   key: const ValueKey('explain-card'),
@@ -135,7 +138,14 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
                     for (var i = 0; i < q.options.length; i++)
                       Material(
                         color: scheme.surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side:
+                              _streak.needsHint &&
+                                  q.options[i].id == q.answer.id
+                              ? BorderSide(color: scheme.primary, width: 3)
+                              : BorderSide.none,
+                        ),
                         child: InkWell(
                           key: ValueKey('option-${q.options[i].id}'),
                           borderRadius: BorderRadius.circular(12),
