@@ -44,5 +44,19 @@
         {"id": "p-apparent", "kind": "apparent", "label": "折射光线的反向延长线"}
       ]
     }
-  ]
+  ],
+  "texts": {
+    "loadFailed": "关卡数据读取失败，请稍后再试。",
+    "settle": "{title} · 结算",
+    "result": "预测答对 {predOk} / {predTotal}，光路完成 {built} / {buildTotal}，获得 {stars}★",
+    "predictTitle": "{title} · 先预测 {n}/{total}",
+    "predictRight": "预测正确。光进入折射率更大的介质，向法线偏折。",
+    "predictWrong": "预测与规律不一致。光从{from}进入{to}，向法线偏折。",
+    "nextStep": "下一步",
+    "buildTitle": "{title} · 拖拽光路 {n}/{total}",
+    "slots": "槽位：{slots}",
+    "slotSep": "、",
+    "next": "下一题",
+    "toSettle": "结算"
+  }
 }

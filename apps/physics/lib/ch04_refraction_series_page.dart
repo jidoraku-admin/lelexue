@@ -1,6 +1,7 @@
 // 第四章「光的折射」观测关整关流程（PH-405）：先预测偏折方向，再拖拽拼光路，结算 2★。
 import 'core/catalog.dart';
 import 'core/physics_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -8,10 +9,13 @@ import 'package:shared/widgets/widgets.dart';
 import 'ch04_refraction_observation.dart';
 
 class Ch04RefractionSeriesPage extends StatefulWidget {
-  const Ch04RefractionSeriesPage({super.key, this.source});
+  const Ch04RefractionSeriesPage({super.key, this.source, this.loader});
 
   /// 测试可直接注入 JSON 文本；为空则读取资源文件。
   final String? source;
+
+  /// 测试可注入读取函数（用于模拟读取失败）；为空则读取资源文件。
+  final Future<String> Function()? loader;
 
   @override
   State<Ch04RefractionSeriesPage> createState() =>
@@ -20,6 +24,9 @@ class Ch04RefractionSeriesPage extends StatefulWidget {
 
 class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
   static String get _ttlName => PhysicsCatalog.current.unit(4).lessons[3].title;
+
+  /// 数据读不到时取不到 texts，使用这条兜底提示。
+  static const _loadFailedFallback = '关卡数据读取失败，请稍后再试。';
   static String get _title => PhysicsCatalog.current.unit(4).lessons[3].title;
   RefractionData? _data;
   Object? _error;
@@ -36,9 +43,17 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
     if (widget.source != null) {
       _data = parseRefractionData(widget.source!);
     } else {
-      loadPhysicsString(physicsData('ch04-observation-refraction.json'))
+      (widget.loader?.call() ??
+              loadPhysicsString(
+                physicsData('ch04-observation-refraction.json'),
+              ))
           .then((s) {
-            if (mounted) setState(() => _data = parseRefractionData(s));
+            if (!mounted) return;
+            try {
+              setState(() => _data = parseRefractionData(s));
+            } catch (e) {
+              setState(() => _error = e);
+            }
           })
           .catchError((Object e) {
             if (mounted) setState(() => _error = e);
@@ -58,7 +73,7 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
     if (_error != null) {
       return Scaffold(
         appBar: AppBar(title: Text(_title)),
-        body: const Center(child: Text('关卡数据读取失败，请稍后再试。')),
+        body: const Center(child: Text(_loadFailedFallback)),
       );
     }
     final d = _data;
@@ -78,10 +93,16 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
     }
     final stars = refractionStars(_predOk, np, _built, nb);
     return Scaffold(
-      appBar: AppBar(title: Text('$_ttlName · 结算')),
+      appBar: AppBar(title: Text(d.text('settle', {'title': _ttlName}))),
       body: Center(
         child: Text(
-          '预测答对 $_predOk / $np，光路完成 $_built / $nb，获得 $stars★',
+          d.text('result', {
+            'predOk': _predOk,
+            'predTotal': np,
+            'built': _built,
+            'buildTotal': nb,
+            'stars': stars,
+          }),
           key: const Key('refr-series-result'),
         ),
       ),
@@ -90,7 +111,15 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
 
   Widget _predictionView(RefractionData d, RefractionPrediction p) {
     return Scaffold(
-      appBar: AppBar(title: Text('$_ttlName · 先预测 ${_step + 1}/${d.predictions.length}')),
+      appBar: AppBar(
+        title: Text(
+          d.text('predictTitle', {
+            'title': _ttlName,
+            'n': _step + 1,
+            'total': d.predictions.length,
+          }),
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -109,8 +138,8 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
           if (_picked != null) ...[
             Text(
               d.isPredictionCorrect(p, _picked!)
-                  ? '预测正确。光进入折射率更大的介质，向法线偏折。'
-                  : '预测与规律不一致。光从${p.from}进入${p.to}，向法线偏折。',
+                  ? d.text('predictRight')
+                  : d.text('predictWrong', {'from': p.from, 'to': p.to}),
             ),
             ElevatedButton(
               key: const Key('refr-next'),
@@ -118,7 +147,7 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
                 _step++;
                 _picked = null;
               }),
-              child: const Text('下一步'),
+              child: Text(d.text('nextStep')),
             ),
           ],
         ],
@@ -129,12 +158,24 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
   Widget _buildView(RefractionData d, RefractionBuild b) {
     final idx = _step - d.predictions.length;
     return Scaffold(
-      appBar: AppBar(title: Text('$_ttlName · 拖拽光路 ${idx + 1}/${d.builds.length}')),
+      appBar: AppBar(
+        title: Text(
+          d.text('buildTitle', {
+            'title': _ttlName,
+            'n': idx + 1,
+            'total': d.builds.length,
+          }),
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(b.story),
-          Text('槽位：${b.slots.map((s) => s.label).join('、')}'),
+          Text(
+            d.text('slots', {
+              'slots': b.slots.map((s) => s.label).join(d.text('slotSep')),
+            }),
+          ),
           DragBuildView(
             engine: _engine!,
             onSubmitted: (r) {
@@ -155,7 +196,11 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
                 _step++;
                 _engine = null;
               }),
-              child: Text(idx == d.builds.length - 1 ? '结算' : '下一题'),
+              child: Text(
+                idx == d.builds.length - 1
+                    ? d.text('toSettle')
+                    : d.text('next'),
+              ),
             ),
         ],
       ),
