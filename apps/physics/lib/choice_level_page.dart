@@ -143,13 +143,13 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
             TextButton(
               key: const Key('practice-go-learn'),
               onPressed: () => widget.onGoLearn!(0),
-              child: const Text('先去学'),
+              child: Text(widget.level.text('goLearn')),
             ),
           if (story != null)
             TextButton(
               key: const Key('echo-story-open'),
               onPressed: () => _openStory(story),
-              child: const Text('看回声故事'),
+              child: Text(widget.level.text('story')),
             ),
         ],
       ),
@@ -228,10 +228,10 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
           TextButton(
             key: const Key('practice-back-to-learn'),
             onPressed: () => widget.onGoLearn!(0),
-            child: const Text('回到学习'),
+            child: Text(widget.level.text('backToLearn')),
           ),
         const Spacer(),
-        LampGuide(controller: _lamp, hintText: '先想：题目问的是什么量？'),
+        LampGuide(controller: _lamp, hintText: widget.level.text('hint')),
         const SizedBox(height: 8),
         if (_answered) FilledButton(onPressed: _next, child: Text(widget.level.text('next'))),
       ],
@@ -254,11 +254,16 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
           Text(
             key: const Key('practice-learned'),
             _requeued.isEmpty
-                ? '本次学会了：这一组的题都一次做对。'
-                : '本次学会了：${_requeued.length} 道题再做一次后掌握。',
+                ? widget.level.text('learnedAll')
+                : widget.level.text('learnedRequeued', {
+                    'n': _requeued.length,
+                  }),
           ),
           if (_bestStreak >= 3)
-            Text(key: const Key('practice-streak'), '最多连对 $_bestStreak 题，真棒！'),
+            Text(
+              key: const Key('practice-streak'),
+              widget.level.text('streak', {'n': _bestStreak}),
+            ),
         ],
       ],
     );

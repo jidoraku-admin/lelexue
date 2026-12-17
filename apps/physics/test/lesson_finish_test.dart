@@ -9,7 +9,9 @@ void main() {
     final level = const ChoiceLevelLoader().parseLevel(
       '{"id":"t","type":"choice","title":"测试关",'
       '"texts":{"progress":"第 {n} / {total} 题","next":"下一题",'
-      '"summary":"本关结束：答对 {correct} / {total}"},'
+      '"summary":"本关结束：答对 {correct} / {total}",'
+      '"goLearn":"先去学","story":"看回声故事","backToLearn":"回到学习","hint":"想",'
+      '"learnedAll":"全对","learnedRequeued":"{n} 道","streak":"{n} 连对"},'
       '"feedback":{"correct":"对","wrong":"再想想"},'
       '"questions":[{"prompt":"题","options":["甲","乙"],"answer":1}]}',
     );

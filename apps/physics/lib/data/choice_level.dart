@@ -79,7 +79,18 @@ class ChoiceLevel {
   }
 }
 
-const choiceTextKeys = ['progress', 'next', 'summary'];
+const choiceTextKeys = [
+  'progress',
+  'next',
+  'summary',
+  'goLearn',
+  'story',
+  'backToLearn',
+  'hint',
+  'learnedAll',
+  'learnedRequeued',
+  'streak',
+];
 
 /// levels.json 中的一条登记：入口按钮文字与关卡文件路径。
 class LevelIndexEntry {
