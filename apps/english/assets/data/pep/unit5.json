@@ -1,0 +1,131 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "Unit 5",
+ "title": "The colourful world",
+ "source": "人教版（PEP，吴欣主编）三年级上册 Unit 5 The colourful world 单元主题与词汇；句型与知识点名称自写，不含课本原文",
+ "authored_by": "ai",
+ "validation": "not_checked",
+ "knowledgePoints": [
+  {
+   "id": "english.g3.pep.u05.k001",
+   "name": "问颜色",
+   "pattern": "What colour is it?"
+  },
+  {
+   "id": "english.g3.pep.u05.k002",
+   "name": "说颜色",
+   "pattern": "It's ___."
+  },
+  {
+   "id": "english.g3.pep.u05.k003",
+   "name": "说喜欢的颜色",
+   "pattern": "I like ___."
+  },
+  {
+   "id": "english.g3.pep.u05.k004",
+   "name": "看颜色",
+   "pattern": "Look at the ___."
+  }
+ ],
+ "words": [
+  {
+   "en": "blue",
+   "zh": "蓝色"
+  },
+  {
+   "en": "black",
+   "zh": "黑色"
+  },
+  {
+   "en": "white",
+   "zh": "白色"
+  },
+  {
+   "en": "orange",
+   "zh": "橙色"
+  },
+  {
+   "en": "pink",
+   "zh": "粉色"
+  },
+  {
+   "en": "purple",
+   "zh": "紫色"
+  },
+  {
+   "en": "brown",
+   "zh": "棕色"
+  },
+  {
+   "en": "look",
+   "zh": "看"
+  },
+  {
+   "en": "like",
+   "zh": "喜欢"
+  },
+  {
+   "en": "what",
+   "zh": "什么"
+  }
+ ],
+ "sentences": [
+  "What colour is it?",
+  "It's blue.",
+  "It's black.",
+  "It's white.",
+  "It's orange.",
+  "I like pink.",
+  "I like purple.",
+  "I like brown."
+ ],
+ "lessons": [
+  {
+   "lessonId": "u5-a",
+   "title": "What colour is it?",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001",
+    "english.g3.pep.u05.k002"
+   ],
+   "words": [
+    "what",
+    "blue",
+    "black",
+    "white",
+    "orange"
+   ]
+  },
+  {
+   "lessonId": "u5-b",
+   "title": "I like pink",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003",
+    "english.g3.pep.u05.k004"
+   ],
+   "words": [
+    "look",
+    "like",
+    "pink",
+    "purple",
+    "brown"
+   ]
+  },
+  {
+   "lessonId": "u5-c",
+   "title": "The colourful world（复习）",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001",
+    "english.g3.pep.u05.k002",
+    "english.g3.pep.u05.k003"
+   ],
+   "words": [
+    "blue",
+    "black",
+    "white",
+    "orange",
+    "pink"
+   ]
+  }
+ ]
+}
