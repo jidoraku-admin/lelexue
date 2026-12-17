@@ -71,7 +71,7 @@ class _Ch05LensImageObservationPageState
     final first = d.stages.first;
     final firstResult = d.resultFor(first);
     return Scaffold(
-      appBar: AppBar(title: Text('${PhysicsCatalog.current.unit(5).title} · 凸透镜成像（观测）')),
+      appBar: AppBar(title: Text('${PhysicsCatalog.current.unit(5).title} · ${PhysicsCatalog.current.unit(5).lessons[2].title}（观测）')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

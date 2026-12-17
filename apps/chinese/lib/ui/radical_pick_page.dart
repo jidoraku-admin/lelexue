@@ -37,9 +37,13 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
   String _feedback = _hintIdle;
   bool _wrongNow = false;
 
-  RadicalPickSession _newSession() => RadicalPickSession(widget.config);
+  /// CH-66-b A2：刚答错的题，翻出讲解卡；点「继续」后本组队尾再出一次。
+  RadicalQuestion? _explain;
+
+  RadicalPickSession _newSession() => RadicalPickSession(widget.config, requeueOnWrong: true);
 
   void _pick(int index) {
+    final asked = _session.current;
     setState(() {
       switch (_session.pick(index)) {
         case RadicalOutcome.correct:
@@ -50,17 +54,9 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
         case RadicalOutcome.wrong:
           _streak.miss();
           _wrongNow = true;
-          _feedback = '这个字的偏旁不一样，先看讲解，点「继续」稍后再来一次';
+          _explain = asked;
+          _feedback = '再看看，这个字的偏旁不一样';
       }
-    });
-  }
-
-  /// 答错讲解点「继续」：该题放到本组队尾再出一次（CH-RV-92 A2）。
-  void _continue() {
-    setState(() {
-      _session.continueAfterWrong();
-      _wrongNow = false;
-      _feedback = _hintIdle;
     });
   }
 
@@ -70,6 +66,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
       _streak.reset();
       _feedback = _hintIdle;
       _wrongNow = false;
+      _explain = null;
     });
   }
 
@@ -99,16 +96,31 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
               ),
               const SizedBox(height: 4),
               Text(_feedback, key: const ValueKey('feedback')),
-              if (_wrongNow) ...[
-                const BackToLearnButton(kind: 'char'),
+              if (_wrongNow) const BackToLearnButton(kind: 'char'),
+              const SizedBox(height: 24),
+              if (_explain != null) ...[
+                Card(
+                  key: const ValueKey('explain-card'),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      '偏旁「${_explain!.radical}」的字是「${_explain!.answer.prompt}」。'
+                      '这一题本组末尾再来一次。',
+                      style: const TextStyle(fontSize: 20),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
                 FilledButton(
-                  key: const ValueKey('continue'),
-                  onPressed: _continue,
+                  key: const ValueKey('explain-continue'),
+                  onPressed: () => setState(() {
+                    _explain = null;
+                    _wrongNow = false;
+                    _feedback = _hintIdle;
+                  }),
                   child: const Text('继续'),
                 ),
-              ],
-              const SizedBox(height: 24),
-              if (q != null) ...[
+              ] else if (q != null) ...[
                 Text(
                   q.radical,
                   key: const ValueKey('radical'),
@@ -127,7 +139,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
                         child: InkWell(
                           key: ValueKey('option-${q.options[i].id}'),
                           borderRadius: BorderRadius.circular(12),
-                          onTap: _wrongNow ? null : () => _pick(i),
+                          onTap: () => _pick(i),
                           child: SizedBox(
                             width: 88,
                             height: 88,
