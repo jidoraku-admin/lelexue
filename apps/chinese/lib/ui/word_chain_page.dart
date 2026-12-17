@@ -42,6 +42,9 @@ class _WordChainPageState extends State<WordChainPage> {
   String _feedback = _prompt;
   bool _wrongNow = false;
 
+  /// 本次已接完的接龙字（CH-66-b：通关小结「本次学会了」）。
+  final Set<String> _learned = {};
+
   WordChainSession _open() =>
       WordChainSession(widget.rounds[_roundIndex], widget.onAnswer);
 
@@ -64,6 +67,9 @@ class _WordChainPageState extends State<WordChainPage> {
       _feedback = ok ? '接上了！' : '再看看接龙字';
       _wrongNow = !ok;
     });
+    if (_session.finished) {
+      _learned.add(widget.rounds[_roundIndex].start.key);
+    }
     if (_session.finished && _last) widget.onComplete?.call();
     if (_session.finished && !_last) {
       final next = _roundIndex + 1;
@@ -143,11 +149,19 @@ class _WordChainPageState extends State<WordChainPage> {
               Column(
                 children: [
                   const Text('这一题接完了！', key: ValueKey('chain-done')),
+                  if (_last)
+                    Text(
+                      '本次学会了：${_learned.map((k) => '「$k」').join()}的词语接龙',
+                      key: const ValueKey('chain-learned'),
+                    ),
                   const SizedBox(height: 8),
                   _last
                       ? ElevatedButton(
                           key: const ValueKey('chain-restart'),
-                          onPressed: () => _goto(0),
+                          onPressed: () {
+                            _learned.clear();
+                            _goto(0);
+                          },
                           child: const Text('全部完成，再玩一次'),
                         )
                       : ElevatedButton(
