@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "subject": "physics",
+  "edition": "pep",
+  "volume": "g8a",
+  "knowledgePoints": [
+    {
+      "id": "physics.g8.v1.u01.k001",
+      "unit": "ch01",
+      "name": "刻度尺读数",
+      "bossPoint": "p1"
+    },
+    {
+      "id": "physics.g8.v1.u01.k002",
+      "unit": "ch01",
+      "name": "平均速度",
+      "bossPoint": "p2"
+    },
+    {
+      "id": "physics.g8.v1.u01.k003",
+      "unit": "ch01",
+      "name": "匀速与变速",
+      "bossPoint": "p3"
+    },
+    {
+      "id": "physics.g8.v1.u01.k004",
+      "unit": "ch01",
+      "name": "参照物",
+      "bossPoint": "p4"
+    },
+    {
+      "id": "physics.g8.v1.u02.k001",
+      "unit": "ch02",
+      "name": "声音的产生",
+      "bossPoint": "s1"
+    },
+    {
+      "id": "physics.g8.v1.u02.k002",
+      "unit": "ch02",
+      "name": "声音的传播",
+      "bossPoint": "s1"
+    },
+    {
+      "id": "physics.g8.v1.u02.k003",
+      "unit": "ch02",
+      "name": "音调与频率",
+      "bossPoint": "s2"
+    },
+    {
+      "id": "physics.g8.v1.u02.k004",
+      "unit": "ch02",
+      "name": "超声与次声的应用",
+      "bossPoint": "s3"
+    },
+    {
+      "id": "physics.g8.v1.u02.k005",
+      "unit": "ch02",
+      "name": "回声定位",
+      "bossPoint": "s3"
+    },
+    {
+      "id": "physics.g8.v1.u02.k006",
+      "unit": "ch02",
+      "name": "分贝与噪声控制",
+      "bossPoint": "s4"
+    },
+    {
+      "id": "physics.g8.v1.u03.k001",
+      "unit": "ch03",
+      "name": "温度计原理与摄氏温度",
+      "bossPoint": "s1"
+    },
+    {
+      "id": "physics.g8.v1.u03.k002",
+      "unit": "ch03",
+      "name": "晶体与非晶体、熔点",
+      "bossPoint": "s2"
+    },
+    {
+      "id": "physics.g8.v1.u03.k003",
+      "unit": "ch03",
+      "name": "沸腾吸热且温度不变",
+      "bossPoint": "s3"
+    },
+    {
+      "id": "physics.g8.v1.u03.k004",
+      "unit": "ch03",
+      "name": "升华、凝华与三态循环",
+      "bossPoint": "s4"
+    },
+    {
+      "id": "physics.g8.v1.u04.k001",
+      "unit": "ch04",
+      "name": "光沿直线传播的条件",
+      "bossPoint": "s1"
+    },
+    {
+      "id": "physics.g8.v1.u04.k002",
+      "unit": "ch04",
+      "name": "反射定律",
+      "bossPoint": "s2"
+    },
+    {
+      "id": "physics.g8.v1.u04.k003",
+      "unit": "ch04",
+      "name": "平面镜成像特点",
+      "bossPoint": "s3"
+    },
+    {
+      "id": "physics.g8.v1.u04.k004",
+      "unit": "ch04",
+      "name": "折射时光线偏折方向",
+      "bossPoint": "s4"
+    },
+    {
+      "id": "physics.g8.v1.u04.k005",
+      "unit": "ch04",
+      "name": "白光色散与三原色",
+      "bossPoint": "s5"
+    },
+    {
+      "id": "physics.g8.v1.u05.k001",
+      "unit": "ch05",
+      "name": "凸透镜会聚",
+      "bossPoint": "s1"
+    },
+    {
+      "id": "physics.g8.v1.u05.k002",
+      "unit": "ch05",
+      "name": "凹透镜发散",
+      "bossPoint": "s2"
+    },
+    {
+      "id": "physics.g8.v1.u05.k003",
+      "unit": "ch05",
+      "name": "照相机、投影仪、放大镜",
+      "bossPoint": "s3"
+    },
+    {
+      "id": "physics.g8.v1.u05.k004",
+      "unit": "ch05",
+      "name": "物距与成像性质",
+      "bossPoint": "s4"
+    },
+    {
+      "id": "physics.g8.v1.u05.k005",
+      "unit": "ch05",
+      "name": "近视的矫正"
+    },
+    {
+      "id": "physics.g8.v1.u05.k006",
+      "unit": "ch05",
+      "name": "远视的矫正"
+    },
+    {
+      "id": "physics.g8.v1.u06.k001",
+      "unit": "ch06",
+      "name": "天平的使用与读数",
+      "bossPoint": "s1"
+    },
+    {
+      "id": "physics.g8.v1.u06.k002",
+      "unit": "ch06",
+      "name": "质量单位换算",
+      "bossPoint": "s2"
+    },
+    {
+      "id": "physics.g8.v1.u06.k003",
+      "unit": "ch06",
+      "name": "密度定义与同种物质密度一定",
+      "bossPoint": "s3"
+    },
+    {
+      "id": "physics.g8.v1.u06.k004",
+      "unit": "ch06",
+      "name": "密度公式的变形应用",
+      "bossPoint": "s4"
+    },
+    {
+      "id": "physics.g8.v1.u06.k005",
+      "unit": "ch06",
+      "name": "量筒测不规则固体体积"
+    },
+    {
+      "id": "physics.g8.v1.u06.k006",
+      "unit": "ch06",
+      "name": "用密度间接求质量或体积"
+    }
+  ]
+}
