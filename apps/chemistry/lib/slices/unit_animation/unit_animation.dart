@@ -1,3 +1,4 @@
+import 'package:lelexue_chemistry/content/chemistry_edition.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -6,7 +7,7 @@ import 'package:shared/animation/animation_impl.dart';
 
 /// CX-02：第 2–7 单元新动画的分镜数据与通用播放组件（占位，决定 0052）。
 /// 分镜依据 docs/product/chemistry-units2-7-animation-scripts.md；
-/// 动画键约定 `u<单元号>_01`，资源键 `chemistry.<animKey>`（0023 第 5 条，经 S-12 封装）。
+/// 动画键约定 `u<单元号>_01`，资源键 `chemistry.<版本>.<册>.<animKey>`（0023 第 5 条，经 S-12 封装）。
 class UnitScene {
   const UnitScene(this.state, this.seconds, this.caption);
   final String state;
@@ -30,7 +31,7 @@ class UnitAnimationSpec {
   final Set<String> safetyStates;
   final String safetyText;
 
-  AnimationKey get key => AnimationKey('chemistry.$animKey');
+  AnimationKey get key => AnimationKey(chemistryAnimationKeyValue(animKey));
   int get totalSeconds => scenes.fold(0, (a, s) => a + s.seconds);
 }
 
