@@ -8,7 +8,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// CH-11-a2（语文-16）：第 1 单元偏旁逐字核对。
-/// 参照表为人工逐字核对结果（字 -> 偏旁）。
+/// 参照表放在 test/verify_refs/<册>/radical_unit1.json，为人工逐字核对结果（字 -> 偏旁）。
 
 void main() {
   final verified = (jsonDecode(

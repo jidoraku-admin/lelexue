@@ -8,7 +8,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// CH-11-a1（语文-15）：第 1 单元字与拼音配对的拼音逐字核对。
-/// 参照表为人工逐字核对结果（人教版三年级上册第 1 单元生字，带调拼音）。
+/// 参照表放在 test/verify_refs/<册>/pinyin_unit1.json，为人工逐字核对结果（人教版三年级上册第 1 单元生字，带调拼音）。
 
 void main() {
   final verified = (jsonDecode(
