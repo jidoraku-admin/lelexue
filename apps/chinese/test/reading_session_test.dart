@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/domain/reading_session.dart';
 
 ReadingData loadReading() => ReadingData.fromJson(
-  (jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+  (jsonDecode(File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync())
           as Map<String, dynamic>)['stepD_reading']
       as Map<String, dynamic>,
 );
