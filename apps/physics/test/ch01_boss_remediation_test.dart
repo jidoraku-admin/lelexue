@@ -61,6 +61,7 @@ void main() {
           home: Ch01BossPage(
             questions: ch01BossQuestions,
             reserve: ch01BossReserve,
+            texts: ch01BossTexts,
           ),
         ),
       );
