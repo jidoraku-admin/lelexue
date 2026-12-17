@@ -357,11 +357,25 @@ class _Unit01PageState extends State<Unit01Page> {
               const SizedBox(height: 8),
             ],
             if (_feedback != null) ...[
-              Text(
-                _feedback!,
-                key: const Key('feedback'),
-                style: const TextStyle(fontSize: 16),
-              ),
+              // 答错直接翻出讲解卡（不出失败画面，0043）；答对仍是一句话。
+              if (_solved)
+                Text(
+                  _feedback!,
+                  key: const Key('feedback'),
+                  style: const TextStyle(fontSize: 16),
+                )
+              else
+                Card(
+                  key: const Key('explain-card'),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Text(
+                      _feedback!,
+                      key: const Key('feedback'),
+                      style: const TextStyle(fontSize: 16),
+                    ),
+                  ),
+                ),
               const SizedBox(height: 8),
               if (!_solved &&
                   widget.learnLesson != null &&
