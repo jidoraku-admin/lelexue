@@ -139,4 +139,22 @@ void main() {
     expect(find.textContaining('第 2/6 题'), findsOneWidget);
     expect(answers.length, r.linkCount + 1);
   });
+
+  testWidgets('A3：接完一题稍停后自动进下一题，不必点按钮', (tester) async {
+    final rounds = load();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: WordChainPage(rounds: rounds, onAnswer: (_) {}),
+      ),
+    );
+    final r = rounds.first;
+    for (final c in r.hand.where((c) => c.key == r.start.key)) {
+      await tester.tap(card(c.id));
+      await tester.pump();
+    }
+    expect(find.byKey(const ValueKey('chain-done')), findsOneWidget);
+    await tester.pump(autoNextDelayForTest + const Duration(milliseconds: 50));
+    expect(find.textContaining('第 2/6 题'), findsOneWidget);
+    expect(find.byKey(const ValueKey('chain-done')), findsNothing);
+  });
 }

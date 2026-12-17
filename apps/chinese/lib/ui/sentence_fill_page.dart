@@ -5,6 +5,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/streak.dart';
 import '../domain/sentence_fill_session.dart';
 import 'learn_page.dart';
 
@@ -36,6 +37,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
   static const _hintIdle = '读一读，选出能填进空缺处的词';
 
   late SentenceFillSession _session = _newSession();
+  final _streak = Streak();
   String _feedback = _hintIdle;
   bool _wrongNow = false;
 
@@ -45,10 +47,12 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
     setState(() {
       switch (_session.pick(index)) {
         case SentenceFillOutcome.correct:
+          _streak.hit();
           _wrongNow = false;
-          _feedback = _session.isComplete ? '全部答完！' : '对了！';
+          _feedback = _session.isComplete ? '全部答完！' : _streak.decorate('对了！');
           if (_session.isComplete) widget.onComplete?.call();
         case SentenceFillOutcome.wrong:
+          _streak.miss();
           _wrongNow = true;
           _feedback = '再读一读，这个词放进去意思不通';
       }
@@ -58,6 +62,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
   void _restart() {
     setState(() {
       _session = _newSession();
+      _streak.reset();
       _feedback = _hintIdle;
       _wrongNow = false;
     });
