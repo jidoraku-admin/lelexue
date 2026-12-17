@@ -1,0 +1,130 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "Unit 4",
+ "title": "Plants around us",
+ "source": "人教版（PEP，吴欣主编）三年级上册 Unit 4 Plants around us 单元主题与词汇；句型与知识点名称自写，不含课本原文",
+ "authored_by": "ai",
+ "validation": "not_checked",
+ "knowledgePoints": [
+  {
+   "id": "english.g3.pep.u04.k001",
+   "name": "看植物",
+   "pattern": "Look at the ___."
+  },
+  {
+   "id": "english.g3.pep.u04.k002",
+   "name": "说喜欢的植物",
+   "pattern": "I like the ___."
+  },
+  {
+   "id": "english.g3.pep.u04.k003",
+   "name": "说植物高矮",
+   "pattern": "It's tall. / It's short."
+  },
+  {
+   "id": "english.g3.pep.u04.k004",
+   "name": "说植物颜色",
+   "pattern": "It's green. / It's red. / It's yellow."
+  }
+ ],
+ "words": [
+  {
+   "en": "seed",
+   "zh": "种子"
+  },
+  {
+   "en": "leaf",
+   "zh": "叶子"
+  },
+  {
+   "en": "flower",
+   "zh": "花"
+  },
+  {
+   "en": "tree",
+   "zh": "树"
+  },
+  {
+   "en": "grass",
+   "zh": "草"
+  },
+  {
+   "en": "tall",
+   "zh": "高的"
+  },
+  {
+   "en": "short",
+   "zh": "矮的"
+  },
+  {
+   "en": "green",
+   "zh": "绿色"
+  },
+  {
+   "en": "red",
+   "zh": "红色"
+  },
+  {
+   "en": "yellow",
+   "zh": "黄色"
+  }
+ ],
+ "sentences": [
+  "Look at the ___.",
+  "I like the ___.",
+  "It's tall.",
+  "It's short.",
+  "It's green.",
+  "It's red.",
+  "It's yellow."
+ ],
+ "lessons": [
+  {
+   "lessonId": "u4-a",
+   "title": "Look at the flower",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001",
+    "english.g3.pep.u04.k002"
+   ],
+   "words": [
+    "seed",
+    "leaf",
+    "flower",
+    "tree",
+    "grass"
+   ]
+  },
+  {
+   "lessonId": "u4-b",
+   "title": "It's tall",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003",
+    "english.g3.pep.u04.k004"
+   ],
+   "words": [
+    "tall",
+    "short",
+    "green",
+    "red",
+    "yellow"
+   ]
+  },
+  {
+   "lessonId": "u4-c",
+   "title": "Plants around us（复习）",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001",
+    "english.g3.pep.u04.k002",
+    "english.g3.pep.u04.k003"
+   ],
+   "words": [
+    "seed",
+    "leaf",
+    "flower",
+    "tree",
+    "grass"
+   ]
+  }
+ ]
+}
