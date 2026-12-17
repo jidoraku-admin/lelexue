@@ -1,7 +1,7 @@
 // 第三章「雾凇工坊」动画故事串联与跳过（PH-306，0043 第 4 条：单段可跳过）。
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/story/frost_story.dart';
+import 'support/frost_story_fixture.dart';
 import 'package:lelexue_physics/story/story_chain.dart';
 
 void main() {
