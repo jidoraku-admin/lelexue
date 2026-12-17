@@ -1,0 +1,48 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+/// EN-T-261：PEP 三上目录、词表、句型汇总数据校验（决定 0082）。
+void main() {
+  Map<String, dynamic> load(String p) =>
+      jsonDecode(File(p).readAsStringSync()) as Map<String, dynamic>;
+  final vocab = load('../../docs/data/english-pep-g3a-vocab.json');
+  final sents = load('../../docs/data/english-pep-g3a-sentences.json');
+
+  test('汇总与单元数据一致，六个单元齐全', () {
+    final vu = vocab['units'] as Map<String, dynamic>;
+    final su = sents['units'] as Map<String, dynamic>;
+    expect(vocab['edition'], 'pep');
+    expect(vocab['volume'], 'g3a');
+    expect(vu.length, 6);
+    expect(su.keys.toList(), vu.keys.toList());
+    for (var i = 1; i <= 6; i++) {
+      final u = load('assets/data/pep/unit$i.json');
+      final key = u['unit'] as String;
+      final words =
+          (u['words'] as List).map((e) => (e as Map)['en']).toList();
+      expect((vu[key] as List).map((e) => (e as Map)['en']).toList(), words);
+      expect(su[key], u['sentences']);
+      expect(words, isNotEmpty);
+    }
+  });
+
+  test('词条有释义，状态未核对时明示', () {
+    (vocab['units'] as Map<String, dynamic>).forEach((_, list) {
+      for (final w in list as List) {
+        expect(((w as Map)['zh'] as String).trim(), isNotEmpty);
+      }
+    });
+    expect(vocab['status'], contains('not_checked'));
+  });
+
+  test('来源记录与目录核对文件存在且声明偏移未核实', () {
+    expect(File('../../docs/data/english-pep-g3a-catalog-check.md')
+        .existsSync(), isTrue);
+    final rec =
+        File('../../docs/source-texts/english-pep-g3a-source-record.md')
+            .readAsStringSync();
+    expect(rec, contains('未核实'));
+  });
+}

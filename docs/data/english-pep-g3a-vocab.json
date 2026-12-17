@@ -1,0 +1,308 @@
+{
+  "edition": "pep",
+  "volume": "g3a",
+  "source": "人教版（PEP，主编吴欣）三年级上册（2022 年课标修订版） 各单元目录与词汇，汇总自 apps/english/assets/data/pep/unitN.json；仅记词与释义，不含课文原文",
+  "status": "not_checked：本轮无 PDF，未逐页核对；页码待 PDF 核对后补",
+  "units": {
+    "Unit 1": [
+      {
+        "en": "hello",
+        "zh": "你好"
+      },
+      {
+        "en": "hi",
+        "zh": "嗨；你好"
+      },
+      {
+        "en": "goodbye",
+        "zh": "再见"
+      },
+      {
+        "en": "bye",
+        "zh": "再见"
+      },
+      {
+        "en": "smile",
+        "zh": "微笑"
+      },
+      {
+        "en": "listen",
+        "zh": "听"
+      },
+      {
+        "en": "help",
+        "zh": "帮助"
+      },
+      {
+        "en": "share",
+        "zh": "分享"
+      }
+    ],
+    "Unit 2": [
+      {
+        "en": "grandmother",
+        "zh": "祖母；外祖母"
+      },
+      {
+        "en": "grandma",
+        "zh": "奶奶；外婆"
+      },
+      {
+        "en": "mother",
+        "zh": "母亲"
+      },
+      {
+        "en": "mum",
+        "zh": "妈妈"
+      },
+      {
+        "en": "father",
+        "zh": "父亲"
+      },
+      {
+        "en": "dad",
+        "zh": "爸爸"
+      },
+      {
+        "en": "me",
+        "zh": "我"
+      },
+      {
+        "en": "grandfather",
+        "zh": "祖父；外祖父"
+      },
+      {
+        "en": "grandpa",
+        "zh": "爷爷；外公"
+      },
+      {
+        "en": "sister",
+        "zh": "姐姐；妹妹"
+      },
+      {
+        "en": "uncle",
+        "zh": "叔叔；舅舅；姨父"
+      },
+      {
+        "en": "aunt",
+        "zh": "阿姨；姑姑；舅妈"
+      },
+      {
+        "en": "cousin",
+        "zh": "堂（表）兄弟姐妹"
+      },
+      {
+        "en": "baby",
+        "zh": "婴儿；宝宝"
+      },
+      {
+        "en": "brother",
+        "zh": "哥哥；弟弟"
+      },
+      {
+        "en": "friend",
+        "zh": "朋友"
+      },
+      {
+        "en": "this",
+        "zh": "这；这个"
+      },
+      {
+        "en": "my",
+        "zh": "我的"
+      },
+      {
+        "en": "your",
+        "zh": "你的；你们的"
+      },
+      {
+        "en": "that",
+        "zh": "那；那个"
+      },
+      {
+        "en": "big",
+        "zh": "大的"
+      },
+      {
+        "en": "family",
+        "zh": "家庭；家人"
+      }
+    ],
+    "Unit 3": [
+      {
+        "en": "dog",
+        "zh": "狗"
+      },
+      {
+        "en": "cat",
+        "zh": "猫"
+      },
+      {
+        "en": "bird",
+        "zh": "鸟"
+      },
+      {
+        "en": "rabbit",
+        "zh": "兔子"
+      },
+      {
+        "en": "fish",
+        "zh": "鱼"
+      },
+      {
+        "en": "pet",
+        "zh": "宠物"
+      },
+      {
+        "en": "fox",
+        "zh": "狐狸"
+      },
+      {
+        "en": "panda",
+        "zh": "熊猫"
+      },
+      {
+        "en": "elephant",
+        "zh": "大象"
+      },
+      {
+        "en": "monkey",
+        "zh": "猴子"
+      },
+      {
+        "en": "tiger",
+        "zh": "老虎"
+      },
+      {
+        "en": "lion",
+        "zh": "狮子"
+      }
+    ],
+    "Unit 4": [
+      {
+        "en": "seed",
+        "zh": "种子"
+      },
+      {
+        "en": "leaf",
+        "zh": "叶子"
+      },
+      {
+        "en": "flower",
+        "zh": "花"
+      },
+      {
+        "en": "tree",
+        "zh": "树"
+      },
+      {
+        "en": "grass",
+        "zh": "草"
+      },
+      {
+        "en": "tall",
+        "zh": "高的"
+      },
+      {
+        "en": "short",
+        "zh": "矮的"
+      },
+      {
+        "en": "green",
+        "zh": "绿色"
+      },
+      {
+        "en": "red",
+        "zh": "红色"
+      },
+      {
+        "en": "yellow",
+        "zh": "黄色"
+      }
+    ],
+    "Unit 5": [
+      {
+        "en": "blue",
+        "zh": "蓝色"
+      },
+      {
+        "en": "black",
+        "zh": "黑色"
+      },
+      {
+        "en": "white",
+        "zh": "白色"
+      },
+      {
+        "en": "orange",
+        "zh": "橙色"
+      },
+      {
+        "en": "pink",
+        "zh": "粉色"
+      },
+      {
+        "en": "purple",
+        "zh": "紫色"
+      },
+      {
+        "en": "brown",
+        "zh": "棕色"
+      },
+      {
+        "en": "look",
+        "zh": "看"
+      },
+      {
+        "en": "like",
+        "zh": "喜欢"
+      },
+      {
+        "en": "what",
+        "zh": "什么"
+      }
+    ],
+    "Unit 6": [
+      {
+        "en": "one",
+        "zh": "一"
+      },
+      {
+        "en": "two",
+        "zh": "二"
+      },
+      {
+        "en": "three",
+        "zh": "三"
+      },
+      {
+        "en": "four",
+        "zh": "四"
+      },
+      {
+        "en": "five",
+        "zh": "五"
+      },
+      {
+        "en": "six",
+        "zh": "六"
+      },
+      {
+        "en": "seven",
+        "zh": "七"
+      },
+      {
+        "en": "eight",
+        "zh": "八"
+      },
+      {
+        "en": "nine",
+        "zh": "九"
+      },
+      {
+        "en": "ten",
+        "zh": "十"
+      }
+    ]
+  }
+}
