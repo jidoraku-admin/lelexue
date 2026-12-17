@@ -81,7 +81,7 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
 
   Widget _question(BuildContext context) {
     final head = Text(
-      '第 ${_index + 1} / $_total 题',
+      _level.text('progress', {'n': _index + 1, 'total': _total}),
       style: Theme.of(context).textTheme.labelLarge,
     );
     if (_isSort) {
@@ -107,7 +107,7 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
             FilledButton(
               key: const Key('ch3s5-next'),
               onPressed: _next,
-              child: const Text('下一题'),
+              child: Text(_level.text('next')),
             ),
         ],
       );
@@ -136,7 +136,7 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
           FilledButton(
             key: const Key('ch3s5-next'),
             onPressed: _next,
-            child: const Text('完成'),
+            child: Text(_level.text('finish')),
           ),
       ],
     );
@@ -147,7 +147,7 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('本关结束：答对 $correct / $_total'),
+        Text(_level.text('summary', {'correct': correct, 'total': _total})),
         const SizedBox(height: 8),
         Text(
           settlementText(kind: MasteryKind.application, results: _results),
