@@ -96,7 +96,7 @@ class _Ch02WorkshopSoundproofPageState
     switch (_phase) {
       case _Phase.intro:
         c.addAll([
-          const Text('情境：房间外有吵闹的音乐，请为房间选材料，让它安静下来。'),
+          Text('情境：${d.scenario}'),
           for (final a in d.analysis) Text('· $a'),
           ElevatedButton(
             key: const Key('w2-start'),
@@ -111,7 +111,7 @@ class _Ch02WorkshopSoundproofPageState
         ]);
       case _Phase.build:
         c.addAll([
-          const Text('设计：把材料放进外墙、门、窗、地面、内壁，点「检查」。可撤回、清空，不扣经验，无时间限制。'),
+          Text('设计：${d.buildHint}'),
           DragBuildView(
             key: const Key('w2-build'),
             engine: _build!,
@@ -204,7 +204,7 @@ class _Ch02WorkshopSoundproofPageState
             '本关 $stars★（设计第 $_attempt 次通过，预测${predOk ? '正确' : '有偏差'}）。',
             key: const Key('w2-stars'),
           ),
-          const Text('本关收获：噪声可在声源处、传播途中、人耳处减弱；厚实、松软多孔的材料隔声吸声更好。'),
+          Text('本关收获：${d.takeaway}'),
         ]);
     }
     return Scaffold(
