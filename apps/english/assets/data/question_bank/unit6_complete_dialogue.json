@@ -295,7 +295,7 @@
           "text": "Goodbye!"
         },
         {
-          "text": "Good idea!"
+          "text": "OK, let's buy some."
         }
       ],
       "answer": {
@@ -303,7 +303,7 @@
         "index": 2
       },
       "explanation": {
-        "text": "对建议表示赞同可以说 Good idea!"
+        "text": "对建议表示赞同，可以接着说要买一些。"
       },
       "source": {
         "origin": "original",
