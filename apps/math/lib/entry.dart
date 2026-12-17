@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
+import 'package:shared/progress/progress_pull.dart';
 
 import 'learn/practice_position.dart';
 import 'learn/wrong_book.dart';
@@ -30,6 +31,7 @@ import 'learn/practice_shell.dart';
 import 'mastery/mastery_publisher.dart';
 import 'mastery/mastery_tracker.dart';
 import 'progress/math_progress.dart';
+import 'sync/progress_pull.dart';
 import 'sync/server_sync.dart';
 import 'unlock/island1_intro.dart';
 import 'unlock/island2_unlock.dart';
@@ -186,6 +188,7 @@ class _MathEntryState extends State<MathEntry> {
   Map<String, Set<String>> _wrongBook = {};
   MasteryPublisher? _publisher;
   ProgressUploader? _uploader;
+  ProgressPullClient? _puller;
   bool _introPlayed = false;
 
   @override
@@ -201,6 +204,11 @@ class _MathEntryState extends State<MathEntry> {
       );
       _uploader = ProgressUploader(userId: widget.userId.value, client: client);
       sender ??= client.sendMastery;
+      _puller = buildMathPullClient(
+        baseUrl: widget.dataPlatformBaseUrl,
+        tokenOf: tokenFn,
+        client: widget.httpClient,
+      );
     }
     if (sender != null) {
       _publisher = MasteryPublisher(userId: widget.userId, sender: sender);
@@ -228,8 +236,26 @@ class _MathEntryState extends State<MathEntry> {
       // 读取期间若已有新经验，以内存为准，避免覆盖。
       if (!mounted || _ledger.xp > 0) return;
       setState(() => _ledger = p.toLedger());
-      _uploader?.submit(_progressJson(p));
-    });
+      // 有取回客户端时，先取回合并再上传，避免空本地覆盖服务端进度。
+      if (_puller == null) _uploader?.submit(_progressJson(p));
+    }).whenComplete(_pullFromServer);
+  }
+
+  // MA-47：进入学科后取回服务端进度并合并；失败或未登录保留本地，不阻塞。
+  Future<void> _pullFromServer() async {
+    final puller = _puller;
+    final repo = _repo;
+    if (puller == null || repo == null || !mounted) return;
+    final out = await pullAndMergeMath(
+      puller,
+      MathProgress.fromLedger(_ledger),
+    );
+    if (!mounted || (!out.changed && !out.needUpload)) return;
+    if (out.changed) {
+      setState(() => _ledger = out.merged.toLedger());
+      await repo.save(_ledger);
+    }
+    if (out.needUpload) _uploader?.submit(_progressJson(out.merged));
   }
 
   Map<String, Object?> _progressJson(MathProgress p) =>
