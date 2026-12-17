@@ -69,6 +69,11 @@ void main() {
           body: ObservationSimView(
             trial: _trial,
             service: buildPhysicsAnimationService(),
+            ui: const {
+              'simPlay': '播放模拟',
+              'simReadoutTemplate':
+                  '已用时 {elapsed} s / {time} s，已走 {position} m / {distance} m',
+            },
           ),
         ),
       ),

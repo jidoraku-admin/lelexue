@@ -59,16 +59,17 @@ class TelescopeData {
     return t;
   }
 
-  /// 成像结果的文字描述（文案来自数据）。
+  /// 成像性质的文字描述（文案来自数据，PH-IN-24）。
   String describe(LensResult r) {
     if (!r.imaged) return text('noImageDetail');
+    final size = switch (r.size!) {
+      LensSize.smaller => 'smaller',
+      LensSize.same => 'same',
+      LensSize.larger => 'larger',
+    };
     return [
       text(r.upright ? 'upright' : 'inverted'),
-      text(switch (r.size!) {
-        LensSize.smaller => 'smaller',
-        LensSize.same => 'same',
-        LensSize.larger => 'larger',
-      }),
+      text(size),
       text(r.virtual ? 'virtualImage' : 'realImage'),
     ].join(text('resultSep'));
   }
@@ -97,20 +98,20 @@ class TelescopeData {
 }
 
 const telescopeTextKeys = [
+  'noImageDetail',
+  'upright',
+  'inverted',
+  'smaller',
+  'same',
+  'larger',
+  'realImage',
+  'virtualImage',
+  'resultSep',
   'intro',
   'builtNote',
   'buildHint',
   'predictPrompt',
   'predictRight',
-  'smaller',
-  'same',
-  'larger',
-  'upright',
-  'inverted',
-  'realImage',
-  'virtualImage',
-  'noImageDetail',
-  'resultSep',
   'predictWrong',
   'testPrompt',
   'gapBest',

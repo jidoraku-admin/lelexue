@@ -82,37 +82,12 @@ class LensQuestion {
 
 /// 页面文案键（PH-IN-24：文案在数据文件 texts 中，缺键解析即报错）。
 const lensTextKeys = [
-  'title',
-  'intro',
-  'sizeLabel',
-  'uprightLabel',
-  'virtualLabel',
-  'smaller',
-  'same',
-  'larger',
-  'upright',
-  'inverted',
-  'realImage',
-  'virtualImage',
-  'submit',
-  'moveLamp',
-  'stageChip',
-  'compare',
-  'noImage',
-  'noImageDetail',
-  'whereVirtual',
-  'whereReal',
-  'reading',
-  'correctItems',
-  'itemSize',
-  'itemUpright',
-  'itemVirtual',
-  'itemSep',
-  'resultSep',
-  'fact',
-  'virtualExtra',
-  'conclusionRight',
-  'conclusionWrong',
+  'title', 'intro', 'sizeLabel', 'uprightLabel', 'virtualLabel',
+  'smaller', 'same', 'larger', 'upright', 'inverted', 'realImage',
+  'virtualImage', 'submit', 'moveLamp', 'stageChip', 'compare', 'noImage',
+  'noImageDetail', 'whereVirtual', 'whereReal', 'reading', 'correctItems',
+  'itemSize', 'itemUpright', 'itemVirtual', 'itemSep', 'resultSep', 'fact',
+  'virtualExtra', 'conclusionRight', 'conclusionWrong',
 ];
 
 class LensData {
@@ -153,10 +128,7 @@ class LensData {
       'fact': text('fact', {'result': describe(r)}),
       'extra': r.virtual ? text('virtualExtra') : '',
     };
-    return text(
-      predictionCorrect ? 'conclusionRight' : 'conclusionWrong',
-      args,
-    );
+    return text(predictionCorrect ? 'conclusionRight' : 'conclusionWrong', args);
   }
 
   LensStage stageFor(String label) =>

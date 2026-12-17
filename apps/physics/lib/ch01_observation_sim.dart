@@ -56,9 +56,13 @@ class ObservationSimView extends StatefulWidget {
     super.key,
     required this.trial,
     required this.service,
+    required this.ui,
   });
 
   final ObservationTrial trial;
+
+  /// 固定文案，来自 ch01_observation.json 的 ui 块（PH-IN-24）。
+  final Map<String, dynamic> ui;
   final AnimationService service;
 
   @override
@@ -160,13 +164,16 @@ class _ObservationSimViewState extends State<ObservationSimView>
         ),
         Text(
           key: const Key('obs-sim-readout'),
-          '已用时 ${_model.elapsedS.toStringAsFixed(1)} s / ${t.timeS} s，'
-          '已走 ${_model.positionM.toStringAsFixed(1)} m / ${t.distanceM} m',
+          (widget.ui['simReadoutTemplate'] as String)
+              .replaceAll('{elapsed}', _model.elapsedS.toStringAsFixed(1))
+              .replaceAll('{time}', '${t.timeS}')
+              .replaceAll('{position}', _model.positionM.toStringAsFixed(1))
+              .replaceAll('{distance}', '${t.distanceM}'),
         ),
         TextButton(
           key: const Key('obs-sim-play'),
           onPressed: _play,
-          child: const Text('播放模拟'),
+          child: Text(widget.ui['simPlay'] as String),
         ),
       ],
     );
