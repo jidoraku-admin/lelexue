@@ -282,6 +282,7 @@ void main() {
       'grade',
       'volume',
       'unit',
+      'lesson',
       'knowledgePoints',
       'itemType',
       'difficulty',
