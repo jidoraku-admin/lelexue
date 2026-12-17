@@ -12,5 +12,15 @@
     {"q": "像能用光屏接到吗？", "options": ["能，是实像", "不能，是虚像", "能，但很暗", "只有近处能"], "answer": 1},
     {"q": "蜡烛远离镜面时，像到镜面的距离怎样变化？", "options": ["变大", "变小", "不变", "先大后小"], "answer": 0},
     {"q": "像和物体的连线与镜面是什么关系？", "options": ["互相平行", "互相垂直", "夹角 45°", "没有关系"], "answer": 1}
-  ]
+  ],
+  "texts": {
+    "startQuiz": "开始小题",
+    "settle": "{title} · 结算",
+    "quizTitle": "{title} · 小题 {n}/{total}",
+    "result": "小题答对 {correct} / {total}，获得 {stars}★",
+    "correct": "答对了。",
+    "wrong": "再想想：正确答案是 {answer}。",
+    "next": "下一题",
+    "toSettle": "结算"
+  }
 }
