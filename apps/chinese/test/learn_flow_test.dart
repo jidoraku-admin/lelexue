@@ -135,6 +135,13 @@ void main() {
     await t.tap(find.byKey(const ValueKey('step-match')));
     await t.pumpAndSettle();
     expect(find.byType(MatchPage), findsOneWidget);
+    // 练习页顶部保留「先去学」：点后进学习关，返回仍在练习页。
+    await t.tap(find.byKey(const ValueKey('practice-go-learn')));
+    await t.pumpAndSettle();
+    expect(find.byType(LearnPage), findsOneWidget);
+    await t.pageBack();
+    await t.pumpAndSettle();
+    expect(find.byType(MatchPage), findsOneWidget);
   });
 
   testWidgets('没有学习数据的单元不拦练习、不显示「学」', (t) async {
