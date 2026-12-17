@@ -12,7 +12,7 @@ void main() {
     final text = File('assets/pep/g8a/data/ch03-boss.json').readAsStringSync();
     final data = Ch03BossQuestions.fromBank(const QuestionBankLoader().parse(text), knowledgeTable);
     await tester.pumpWidget(MaterialApp(
-      home: Ch03BossPage(questions: data.formal, reserve: data.reserve),
+      home: Ch03BossPage(questions: data.formal, reserve: data.reserve, texts: data.texts),
     ));
     await tester.tap(find.byKey(const Key('frost-story-open')));
     await tester.pump();
@@ -26,7 +26,7 @@ void main() {
     final text = File('assets/pep/g8a/data/ch03-boss.json').readAsStringSync();
     final data = Ch03BossQuestions.fromBank(const QuestionBankLoader().parse(text), knowledgeTable);
     await tester.pumpWidget(MaterialApp(
-      home: Ch03BossPage(questions: data.formal, reserve: data.reserve),
+      home: Ch03BossPage(questions: data.formal, reserve: data.reserve, texts: data.texts),
     ));
     expect(find.byKey(const Key('rest-reminder')), findsNothing);
     for (var i = 0; i < 20; i++) {
