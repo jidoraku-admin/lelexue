@@ -40,6 +40,7 @@ flutter:
     - assets/art/pep/words/
     - assets/art/story/u1/
     - assets/art/story/opening/
+    - assets/art/story/pep/
     - assets/voice/u1/
     - assets/art/boss/
     # 知识点动画 001～006（EN-T-036～041）素材目录预先登记（S-44-02）：各行只往自己的目录放文件，不再改本文件
