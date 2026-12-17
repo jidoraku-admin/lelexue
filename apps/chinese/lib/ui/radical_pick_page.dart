@@ -37,9 +37,13 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
   String _feedback = _hintIdle;
   bool _wrongNow = false;
 
-  RadicalPickSession _newSession() => RadicalPickSession(widget.config);
+  /// CH-66-b A2：刚答错的题，翻出讲解卡；点「继续」后本组队尾再出一次。
+  RadicalQuestion? _explain;
+
+  RadicalPickSession _newSession() => RadicalPickSession(widget.config, requeueOnWrong: true);
 
   void _pick(int index) {
+    final asked = _session.current;
     setState(() {
       switch (_session.pick(index)) {
         case RadicalOutcome.correct:
@@ -50,6 +54,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
         case RadicalOutcome.wrong:
           _streak.miss();
           _wrongNow = true;
+          _explain = asked;
           _feedback = '再看看，这个字的偏旁不一样';
       }
     });
@@ -61,6 +66,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
       _streak.reset();
       _feedback = _hintIdle;
       _wrongNow = false;
+      _explain = null;
     });
   }
 
@@ -92,7 +98,29 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
               Text(_feedback, key: const ValueKey('feedback')),
               if (_wrongNow) const BackToLearnButton(kind: 'char'),
               const SizedBox(height: 24),
-              if (q != null) ...[
+              if (_explain != null) ...[
+                Card(
+                  key: const ValueKey('explain-card'),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      '偏旁「${_explain!.radical}」的字是「${_explain!.answer.prompt}」。'
+                      '这一题本组末尾再来一次。',
+                      style: const TextStyle(fontSize: 20),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  key: const ValueKey('explain-continue'),
+                  onPressed: () => setState(() {
+                    _explain = null;
+                    _wrongNow = false;
+                    _feedback = _hintIdle;
+                  }),
+                  child: const Text('继续'),
+                ),
+              ] else if (q != null) ...[
                 Text(
                   q.radical,
                   key: const ValueKey('radical'),

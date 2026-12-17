@@ -31,7 +31,7 @@ class _Ch04ReflectionObservationPageState
     final firstAngle = d.angles.first;
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(4).title} · 光的反射（观测）'),
+        title: Text('${PhysicsCatalog.current.unit(4).title} · ${PhysicsCatalog.current.unit(4).lessons[1].title}（观测）'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
