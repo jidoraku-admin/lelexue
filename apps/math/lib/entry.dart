@@ -17,6 +17,7 @@ import 'unit01/unit01_page.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'build/angle_page.dart';
+import 'catalog/math_catalog.dart';
 import 'build/build_page.dart';
 import 'build/fraction_page.dart';
 import 'build/length_page.dart';
@@ -53,15 +54,50 @@ Widget buildSubjectEntry({
   Stage? stage,
   String? Function()? sessionToken,
 }) {
-  return MathEntry(
-    sessionToken: sessionToken,
-    userId: userId,
-    // S-47-a：经共通持有者取存储；hub 启动时注入持久化实现，重启不清空，未注入时回退内存。
-    storage: ProgressStorageHolder.current,
-    onExit: onExit,
-    // hub 引用数学包时必须用包路径，否则第 1 单元读取失败（#191）。
-    loadUnit01Source: () => rootBundle.loadString(unit01PackageAssetPath),
+  return MathCatalogGate(
+    child: MathEntry(
+      sessionToken: sessionToken,
+      userId: userId,
+      // S-47-a：经共通持有者取存储；hub 启动时注入持久化实现，重启不清空，未注入时回退内存。
+      storage: ProgressStorageHolder.current,
+      onExit: onExit,
+      // hub 引用数学包时必须用包路径，否则第 1 单元读取失败（#191）。
+      loadUnit01Source: () => rootBundle.loadString(unit01PackageAssetPath),
+    ),
   );
+}
+
+/// 目录数据加载门（MA-49-a）：目录装好前显示加载圈，失败时给出提示；已装好则直接进入。
+class MathCatalogGate extends StatefulWidget {
+  const MathCatalogGate({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<MathCatalogGate> createState() => _MathCatalogGateState();
+}
+
+class _MathCatalogGateState extends State<MathCatalogGate> {
+  late final Future<void> _ready = MathCatalogRegistry.isInstalled
+      ? Future.value()
+      : loadMathCatalog(loadMathAsset).then((_) {});
+
+  @override
+  Widget build(BuildContext context) {
+    if (MathCatalogRegistry.isInstalled) return widget.child;
+    return FutureBuilder<void>(
+      future: _ready,
+      builder: (context, snap) {
+        if (snap.hasError) {
+          return const Center(child: Text('课程目录加载失败，请稍后重试'));
+        }
+        if (snap.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        return widget.child;
+      },
+    );
+  }
 }
 
 class MathEntry extends StatefulWidget {

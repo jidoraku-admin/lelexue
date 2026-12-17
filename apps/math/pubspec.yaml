@@ -23,6 +23,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/editions.json
+    - assets/pep/g3a/
     - assets/data/
     - assets/learn/
     - assets/images/shishi/
