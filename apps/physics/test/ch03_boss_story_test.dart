@@ -1,3 +1,4 @@
+import 'support/knowledge_fixture.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -9,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   testWidgets('Boss 页可看雾凇故事，并可跳过', (tester) async {
     final text = File('assets/data/ch03-boss.json').readAsStringSync();
-    final data = Ch03BossQuestions.fromBank(const QuestionBankLoader().parse(text));
+    final data = Ch03BossQuestions.fromBank(const QuestionBankLoader().parse(text), knowledgeTable);
     await tester.pumpWidget(MaterialApp(
       home: Ch03BossPage(questions: data.formal, reserve: data.reserve),
     ));
@@ -23,7 +24,7 @@ void main() {
 
   testWidgets('Boss 页停留约 20 分钟弹出休息提示，可关闭（0043）', (tester) async {
     final text = File('assets/data/ch03-boss.json').readAsStringSync();
-    final data = Ch03BossQuestions.fromBank(const QuestionBankLoader().parse(text));
+    final data = Ch03BossQuestions.fromBank(const QuestionBankLoader().parse(text), knowledgeTable);
     await tester.pumpWidget(MaterialApp(
       home: Ch03BossPage(questions: data.formal, reserve: data.reserve),
     ));
