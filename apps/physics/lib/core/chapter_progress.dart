@@ -9,8 +9,6 @@ import 'package:shared/progress/progress_store.dart';
 import 'lessons.dart';
 import 'slice_progress.dart';
 
-const int physicsChapterCount = 6;
-
 class ChapterProgress {
   const ChapterProgress({
     this.slices = const {},
@@ -39,7 +37,9 @@ class ChapterProgress {
   /// 已通过的课内步骤键（`chNN-lM:步骤`）。旧进度的 P1–P4 自动映射到第一章各课。
   Set<String> get lessonSteps => {
     ..._lessonSteps,
-    for (final s in slices) lessonStepKey(1, sliceLesson[s.name]!, s.name),
+    for (final s in slices)
+      if (activeCatalog?.sliceLesson(s.name) case (final ch, final l))
+        lessonStepKey(ch, l, s.name),
   };
 
   /// 某课已通过的步骤数。
@@ -52,10 +52,7 @@ class ChapterProgress {
       ChapterProgress(
         slices: slices,
         bosses: bosses,
-        lessonSteps: {
-          ..._lessonSteps,
-          lessonStepKey(chapter, lesson, stepId),
-        },
+        lessonSteps: {..._lessonSteps, lessonStepKey(chapter, lesson, stepId)},
         partial: {
           for (final e in partial.entries)
             if (e.key != lessonStepKey(chapter, lesson, stepId)) e.key: e.value,
@@ -69,32 +66,31 @@ class ChapterProgress {
 
   SliceProgress get slice => SliceProgress(slices);
 
-  bool isChapterUnlocked(int chapter) =>
-      chapter <= 1 || bosses.contains(chapter - 1);
+  /// 该章是否开放，按目录的 unlockAfter（缺省上一章 Boss）。
+  bool isChapterUnlocked(int chapter, PhysicsCatalog catalog) =>
+      catalog.unitUnlocked(chapter, bosses);
 
-  ChapterProgress withSlice(SliceLevel l) =>
-      ChapterProgress(
-        slices: {...slices, l},
-        bosses: bosses,
-        lessonSteps: _lessonSteps,
-        partial: partial,
-      );
+  ChapterProgress withSlice(SliceLevel l) => ChapterProgress(
+    slices: {...slices, l},
+    bosses: bosses,
+    lessonSteps: _lessonSteps,
+    partial: partial,
+  );
 
-  ChapterProgress withBoss(int chapter) =>
-      ChapterProgress(
-        slices: slices,
-        bosses: {...bosses, chapter},
-        lessonSteps: _lessonSteps,
-        partial: partial,
-      );
+  ChapterProgress withBoss(int chapter) => ChapterProgress(
+    slices: slices,
+    bosses: {...bosses, chapter},
+    lessonSteps: _lessonSteps,
+    partial: partial,
+  );
 
   String toJson() => jsonEncode({
-        'version': 1,
-        'slices': [for (final s in slices) s.name]..sort(),
-        'bosses': bosses.toList()..sort(),
-        'lessonSteps': _lessonSteps.toList()..sort(),
-        if (partial.isNotEmpty) 'partial': partial,
-      });
+    'version': 1,
+    'slices': [for (final s in slices) s.name]..sort(),
+    'bosses': bosses.toList()..sort(),
+    'lessonSteps': _lessonSteps.toList()..sort(),
+    if (partial.isNotEmpty) 'partial': partial,
+  });
 
   static ChapterProgress? tryParse(String raw) {
     try {
@@ -127,10 +123,10 @@ class ChapterProgressRepository {
   final UserId userId;
 
   ProgressKey get _key => ProgressKey(
-        subject: SubjectCode.physics,
-        userId: userId,
-        scope: 'chapters',
-      );
+    subject: SubjectCode.physics,
+    userId: userId,
+    scope: 'chapters',
+  );
 
   Future<ChapterProgress> load() async {
     try {

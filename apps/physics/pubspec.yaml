@@ -66,6 +66,8 @@ flutter:
 
   # 关卡数据（决定 0024）：新增关卡只加数据文件并在 levels.json 登记。
   assets:
+    - assets/editions.json
+    - assets/pep/g8a/
     - assets/data/
     - assets/learn/
     - assets/audio/

@@ -98,11 +98,12 @@ LearnScreen _parseScreen(Map<String, dynamic> s) {
 }
 
 /// 读取全部章的学习数据：键为课键（`chNN-lM`）。章文件缺失或损坏时该章为空，不拦练习。
-Future<Map<String, LearnLesson>> loadLearnData({
+Future<Map<String, LearnLesson>> loadLearnData(
+  PhysicsCatalog catalog, {
   Future<String> Function(String asset) read = loadPhysicsString,
 }) async {
   final out = <String, LearnLesson>{};
-  for (var ch = 1; ch <= physicsLessons.length; ch++) {
+  for (var ch = 1; ch <= catalog.unitCount; ch++) {
     final name = 'ch${ch.toString().padLeft(2, '0')}';
     try {
       final raw = await read('assets/learn/$name.json');
