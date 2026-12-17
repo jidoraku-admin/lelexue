@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -11,7 +13,7 @@ import 'package:shared/game_kit/game_kit.dart';
 // 指标是代理指标：首次答对所需点击数、答错后可重试、通关率、再玩一局可行。
 // 只能说明流程可玩，不能替代真人对「成就感」的判断（0069 第 4 条）。
 ChineseUnitData loadData() => ChineseUnitData.fromJson(
-  jsonDecode(File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync())
+  jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
       as Map<String, dynamic>,
 );
 
