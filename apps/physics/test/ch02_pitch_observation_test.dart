@@ -1,17 +1,20 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/unlocked_storage.dart';
+
 import 'package:lelexue_physics/ch02_pitch_observation.dart';
 import 'package:lelexue_physics/ch02_pitch_observation_page.dart';
 import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
-List<PitchScenario> _loadData() => parsePitchScenarios(
-  File('assets/pep/g8a/data/ch02-pitch-observation.json').readAsStringSync(),
-);
+String _source() =>
+    File('assets/pep/g8a/data/ch02-pitch-observation.json').readAsStringSync();
+
+List<PitchScenario> _loadData() => parsePitchScenarios(_source());
 
 void main() {
   group('观测数据与纯逻辑', () {
@@ -127,14 +130,57 @@ void main() {
 
     testWidgets('未预测前不能调节', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(home: Ch02PitchObservationPage(scenarios: _loadData())),
+        MaterialApp(home: Ch02PitchObservationPage(source: _source())),
       );
       expect(find.byKey(const Key('pitch-slider')), findsNothing);
     });
 
+    testWidgets('页面固定文案来自数据 ui 块', (tester) async {
+      final ui =
+          (jsonDecode(_source()) as Map<String, dynamic>)['ui']
+              as Map<String, dynamic>;
+      await tester.pumpWidget(
+        MaterialApp(home: Ch02PitchObservationPage(source: _source())),
+      );
+      expect(find.text(ui['storyButton'] as String), findsOneWidget);
+      expect(find.text('第 1 / 5 题'), findsOneWidget);
+      final custom = _source().replaceAll('看回声故事', '换一句文案');
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Ch02PitchObservationPage(
+            key: const ValueKey('custom'),
+            source: custom,
+          ),
+        ),
+      );
+      expect(find.text('换一句文案'), findsOneWidget);
+    });
+
+    testWidgets('数据读取失败或缺少 ui 块时显示兜底提示', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Ch02PitchObservationPage(
+            loader: () => Future.error(Exception('boom')),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('关卡数据读取失败，请稍后再试。'), findsOneWidget);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Ch02PitchObservationPage(
+            key: const ValueKey('no-ui'),
+            loader: () => Future.value('{"scenarios":[]}'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('关卡数据读取失败，请稍后再试。'), findsOneWidget);
+    });
+
     testWidgets('预测错误给出追问，只能预测一次', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(home: Ch02PitchObservationPage(scenarios: _loadData())),
+        MaterialApp(home: Ch02PitchObservationPage(source: _source())),
       );
       await tester.tap(find.byKey(const Key('pitch-predict-lower')));
       await tester.pump();
@@ -153,7 +199,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
-        MaterialApp(home: Ch02PitchObservationPage(scenarios: all)),
+        MaterialApp(home: Ch02PitchObservationPage(source: _source())),
       );
       for (var i = 0; i < all.length; i++) {
         final s = all[i];
