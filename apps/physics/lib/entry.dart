@@ -86,6 +86,8 @@ Widget buildSubjectEntry({
   http.Client? httpClient,
   String dataPlatformBaseUrl = dataPlatformBaseUrlFromEnv,
   Future<Map<String, LearnLesson>>? learnData,
+  String? edition,
+  String? volume,
 }) {
   // hub 以包依赖引用物理时，资源在 packages/lelexue_physics/ 下（见 core/physics_assets.dart）。
   return withPhysicsAssets(
@@ -109,6 +111,8 @@ Widget buildSubjectEntry({
       ),
       unlockAll: unlockAll,
       learnData: learnData,
+      edition: edition,
+      volume: volume,
     ),
   );
 }
@@ -123,7 +127,13 @@ class _PhysicsEntry extends StatefulWidget {
     this.progressSync,
     this.unlockAll = physicsUnlockAll,
     this.learnData,
+    this.edition,
+    this.volume,
   });
+
+  /// 版本与册（editions.json）；缺省或未发布时用默认册。
+  final String? edition;
+  final String? volume;
 
   /// 学习关数据（测试注入）；为空时读 assets/learn。
   final Future<Map<String, LearnLesson>>? learnData;
@@ -197,7 +207,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   @override
   void initState() {
     super.initState();
-    PhysicsCatalog.ensureLoaded()
+    PhysicsCatalog.ensureLoaded(edition: widget.edition, volume: widget.volume)
         .then((_) {
           if (mounted) setState(() => _catalogReady = true);
           return widget.learnData ?? loadLearnData();
