@@ -5,7 +5,7 @@ import 'unit1_question_loader.dart';
 /// 单元与星级开放规则（全面自评 2026-12-13）。
 ///
 /// - 单元按顺序开放（docs/product/chemistry.md「单元按教材顺序解锁」）：
-///   第一单元始终开放；第 N 单元的 1★ 题组里出现的知识点全部达到 1★，才开放第 N+1 单元。
+///   数据里的首个单元始终开放（不假设编号从 1 开始）；第 N 单元的 1★ 题组里出现的知识点全部达到 1★，才开放第 N+1 单元。
 /// - 单元内 1★ → 2★ → 3★ 依序开放（docs/product/chemistry-unit1-acceptance.md 第 1 条）：
 ///   L★ 题组里的知识点，如果本单元有它的 (L−1)★ 题，就要先达到 (L−1)★。
 ///   本单元没有它的低一级题时不设门槛，避免永远打不开。
@@ -49,8 +49,9 @@ class ChemistryUnitGate {
 
   bool unitUnlocked(int unit) {
     if (unlockAll) return true;
-    for (var u = 1; u < unit; u++) {
-      if (!unitCleared(u)) return false;
+    // 首单元由数据决定（H-12）：数据里编号比它小的单元都通关才开放；没有更小的单元即始终开放。
+    for (final u in units.keys) {
+      if (u < unit && !unitCleared(u)) return false;
     }
     return true;
   }
