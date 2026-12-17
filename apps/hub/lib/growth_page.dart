@@ -25,6 +25,13 @@ class GrowthCatalog {
   final Map<SubjectCode, int> totalOnline;
 }
 
+/// 各科今日待复习数的来源（S-51-b 待复习接入点）。
+/// 调度记录存在各科自己的进度存储里（spaced-review.md §3），hub 不直接读；
+/// 各科接入后实现本接口注入即可。未注入或读取失败时，页面不显示待复习提示。
+abstract class ReviewDueSource {
+  Future<Map<SubjectCode, int>> dueCounts(String userId);
+}
+
 /// 经 HTTP 读取汇总；带会话令牌，403 由服务端按令牌判定。
 class HttpMasterySummarySource implements MasterySummarySource {
   HttpMasterySummarySource({
@@ -58,6 +65,7 @@ class GrowthPage extends StatefulWidget {
     required this.auth,
     required this.source,
     this.catalog = const GrowthCatalog(),
+    this.reviewDue,
     this.parentEnabled = parentViewEnabled,
     this.now,
   });
@@ -65,6 +73,7 @@ class GrowthPage extends StatefulWidget {
   final AuthController auth;
   final MasterySummarySource source;
   final GrowthCatalog catalog;
+  final ReviewDueSource? reviewDue;
   final bool parentEnabled;
 
   /// 测试注入当前时间（UTC）。
@@ -81,10 +90,17 @@ class _GrowthPageState extends State<GrowthPage> {
     final userId = widget.auth.userId;
     if (userId == null) throw const GrowthAccessException(401);
     final records = await widget.source.fetch(userId.value);
+    var due = const <SubjectCode, int>{};
+    try {
+      due = await widget.reviewDue?.dueCounts(userId.value) ?? due;
+    } catch (_) {
+      // 待复习只是提示，读不到不影响成长页。
+    }
     return GrowthSummary.build(
       records: records,
       names: widget.catalog.names,
       totalOnline: widget.catalog.totalOnline,
+      reviewDue: due,
       now: widget.now ?? DateTime.now().toUtc(),
     );
   }
