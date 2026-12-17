@@ -15,8 +15,12 @@ void main() {
     File('assets/pep/g8a/data/ch01_observation.json').readAsStringSync(),
   );
 
+  final ui = parseObservationUi(
+    File('assets/pep/g8a/data/ch01_observation.json').readAsStringSync(),
+  );
+
   Widget host(ObservationScenario s, AnimationService service) => MaterialApp(
-    home: Ch01ObservationPage(scenario: s, animationService: service),
+    home: Ch01ObservationPage(scenario: s, ui: ui, animationService: service),
   );
 
   Future<void> run(
