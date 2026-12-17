@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/story/race_story.dart';
+import 'support/race_story_fixture.dart';
 
 void main() {
   test('5 段，每段 56–62 秒，总计 298 秒', () {
