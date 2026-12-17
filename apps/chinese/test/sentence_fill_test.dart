@@ -114,6 +114,24 @@ void main() {
       expect(answers.map((a) => a.itemId).toSet(), {q.id});
     });
 
+    test('A2：答错点继续后该题移到队尾，答对才算过', () {
+      final config = buildSentenceFillConfig(loadData(), (_) {});
+      final session = SentenceFillSession(config);
+      final q = session.current!;
+      session.pick(q.options.indexWhere((o) => o.id != q.answer.id));
+      expect(session.wrongPending, isTrue);
+      session.continueAfterWrong();
+      expect(session.wrongPending, isFalse);
+      expect(session.current, isNot(same(q)));
+      var guard = 0;
+      while (!session.isComplete && guard++ < 500) {
+        final c = session.current!;
+        session.pick(c.options.indexWhere((o) => o.id == c.answer.id));
+      }
+      expect(session.isComplete, isTrue);
+      expect(session.solvedCount, session.total);
+    });
+
     test('全部答对后 isComplete，继续点选抛出 StateError', () {
       final config = buildSentenceFillConfig(loadData(), (_) {});
       final session = SentenceFillSession(config);
@@ -144,10 +162,14 @@ void main() {
     final wrong = q.options.firstWhere((o) => o.id != q.answer.id);
     await tester.tap(find.byKey(ValueKey('sf-option-${wrong.id}')));
     await tester.pump();
-    expect(find.text('再读一读，这个词放进去意思不通'), findsOneWidget);
+    expect(find.text('这个词放进去意思不通，先看讲解，点「继续」稍后再来一次'), findsOneWidget);
     expect(answers.single.correct, isFalse);
 
-    await tester.tap(find.byKey(ValueKey('sf-option-${q.answer.id}')));
+    await tester.tap(find.byKey(const ValueKey('sf-continue')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('sf-continue')), findsNothing);
+    final q2 = config.questions[1];
+    await tester.tap(find.byKey(ValueKey('sf-option-${q2.answer.id}')));
     await tester.pump();
     expect(find.text('对了！'), findsOneWidget);
     expect(answers.last.correct, isTrue);
