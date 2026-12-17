@@ -58,11 +58,7 @@ void main() {
   });
 
   testWidgets('选错给出追问，且只能作答一次', (tester) async {
-    await tester.pumpWidget(MaterialApp(home: Ch03TemperaturePage(
-      questions: ch03TemperatureQuestions,
-      correctFeedback: ch03TemperatureLevel.correctFeedback,
-      wrongFeedback: ch03TemperatureLevel.wrongFeedback,
-    )));
+    await tester.pumpWidget(MaterialApp(home: Ch03TemperaturePage(level: ch03TemperatureLevel)));
     expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
 
     final q = ch03TemperatureQuestions.first;
