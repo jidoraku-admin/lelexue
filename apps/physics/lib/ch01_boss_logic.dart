@@ -10,21 +10,21 @@ enum BossPoint { p1, p2, p3, p4 }
 
 extension BossPointTitle on BossPoint {
   String get title => switch (this) {
-    BossPoint.p1 => 'P1 刻度尺读数',
-    BossPoint.p2 => 'P2 平均速度计算',
-    BossPoint.p3 => 'P3 匀速与变速',
-    BossPoint.p4 => 'P4 选择参照物',
-  };
+        BossPoint.p1 => 'P1 刻度尺读数',
+        BossPoint.p2 => 'P2 平均速度计算',
+        BossPoint.p3 => 'P3 匀速与变速',
+        BossPoint.p4 => 'P4 选择参照物',
+      };
 }
 
 /// 每个知识点对应的一句「道理」，游戏结束时告诉学生刚才用到了什么（PH-IN-18）。
 extension BossPointPrinciple on BossPoint {
   String get principle => switch (this) {
-    BossPoint.p1 => '读刻度尺要估读到分度值的下一位，并带上单位。',
-    BossPoint.p2 => '平均速度等于总路程除以总时间，不是速度的简单平均。',
-    BossPoint.p3 => '相等时间内通过的路程都相等，才是匀速直线运动。',
-    BossPoint.p4 => '运动与静止是相对的，取决于选哪个物体作参照物。',
-  };
+        BossPoint.p1 => '读刻度尺要估读到分度值的下一位，并带上单位。',
+        BossPoint.p2 => '平均速度等于总路程除以总时间，不是速度的简单平均。',
+        BossPoint.p3 => '相等时间内通过的路程都相等，才是匀速直线运动。',
+        BossPoint.p4 => '运动与静止是相对的，取决于选哪个物体作参照物。',
+      };
 }
 
 /// Boss 生命值：每答对一题造成 1 点伤害。
@@ -113,4 +113,5 @@ class BossAttempt {
 List<BossQuestion> remediationFor(
   List<BossPoint> weak,
   Map<BossPoint, BossQuestion> reserve,
-) => [for (final point in weak) reserve[point]!];
+) =>
+    [for (final point in weak) reserve[point]!];

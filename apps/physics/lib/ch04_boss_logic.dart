@@ -76,10 +76,11 @@ class Ch04BossAttempt {
         wrong[point] = (wrong[point] ?? 0) + 1;
       }
     }
-    return wrong.keys.toList()..sort((a, b) {
-      final byCount = wrong[b]!.compareTo(wrong[a]!);
-      return byCount != 0 ? byCount : a.index.compareTo(b.index);
-    });
+    return wrong.keys.toList()
+      ..sort((a, b) {
+        final byCount = wrong[b]!.compareTo(wrong[a]!);
+        return byCount != 0 ? byCount : a.index.compareTo(b.index);
+      });
   }
 }
 
@@ -87,4 +88,5 @@ class Ch04BossAttempt {
 List<Ch04BossQuestion> ch04RemediationFor(
   List<Ch04BossPoint> weak,
   Map<Ch04BossPoint, Ch04BossQuestion> reserve,
-) => [for (final point in weak) reserve[point]!];
+) =>
+    [for (final point in weak) reserve[point]!];
