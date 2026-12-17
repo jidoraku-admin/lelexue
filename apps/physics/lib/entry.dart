@@ -105,6 +105,11 @@ Widget buildSubjectEntry({
             baseUrl: dataPlatformBaseUrl,
             client: httpClient,
           ),
+      progressPull: PhysicsProgressPull(
+        sessionToken: sessionToken,
+        baseUrl: dataPlatformBaseUrl,
+        client: httpClient,
+      ),
       progressSync: PhysicsProgressSync(
         userId: userId.value,
         sessionToken: sessionToken,
@@ -127,6 +132,7 @@ class _PhysicsEntry extends StatefulWidget {
     this.stage,
     this.masterySender,
     this.progressSync,
+    this.progressPull,
     this.unlockAll = physicsUnlockAll,
     this.learnData,
     this.edition,
@@ -142,6 +148,9 @@ class _PhysicsEntry extends StatefulWidget {
 
   /// 进度上传（S-49-a）；无令牌或未配置地址时不发请求，只存本地。
   final PhysicsProgressSync? progressSync;
+
+  /// 进度取回（S-53-a）：进入后取一次服务端进度并合并，不清空本地。
+  final PhysicsProgressPull? progressPull;
 
   /// 全部章与关卡直接开放（测试环境）。
   final bool unlockAll;
@@ -226,7 +235,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         ),
       );
     });
-    _repo.load().then((p) {
+    _repo.load().then((p) async {
       if (!mounted) return;
       setState(
         () => _progress = ChapterProgress(
@@ -236,6 +245,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           partial: {...p.partial, ..._progress.partial},
         ),
       );
+      // 先取回合并，再上传，避免空本地覆盖服务端。
+      final pulled = await widget.progressPull?.pullAndMerge(_progress);
+      if (pulled != null && mounted) {
+        setState(() => _progress = pulled);
+        _repo.save(pulled);
+      }
       widget.progressSync?.sync(_progress.toJson());
     });
   }
@@ -774,8 +789,7 @@ ChoiceLevel _parseChoiceLevel(String s) =>
     const ChoiceLevelLoader().parseLevel(s);
 Widget _buildTemperature(ChoiceLevel l) =>
     Ch03TemperaturePage(questions: l.questions);
-Widget _buildLensConcept(ChoiceLevel l) =>
-    Ch05LensConceptPage(questions: l.questions);
+Widget _buildLensConcept(ChoiceLevel l) => Ch05LensConceptPage(level: l);
 Widget _buildSublimation(SublimationLevel l) => Ch03SublimationPage(level: l);
 Widget _buildLens(LensData d) => Ch05LensImageObservationPage(data: d);
 

@@ -282,7 +282,7 @@ void main() {
       'grade',
       'volume',
       'unit',
-      'lesson',
+      'lesson', // 教材版本契约：课次编码（textbook-edition-contract.md）
       'knowledgePoints',
       'itemType',
       'difficulty',

@@ -168,3 +168,37 @@ Cloudflare Pages 项目 `lelexue` 应按此设置（后台现值未核对，由�
 ### 9.6 检查
 
 `scripts/web/check_hub_entry_contract.sh` 检查五科 `lib/entry.dart` 的 `buildSubjectEntry` 是否声明 `sessionToken`，由 `scripts/web/check_web_contract.sh` 调用。S-49-b 合并前允许未声明的学科存在（只提示不失败）；五科行与 S-49-b 全部完成后，改用 `STRICT=1`，未声明即失败。
+
+## 10. 进度取回（S-53-a，共通，2026-12-17）
+
+依据：测试环境联调发现 PR #3492 部署后五科进度已能上传，但前端不会取回，换设备登录看不到之前进度；总监 2026-12-17 决定（中事）。接口由数据平台 D-29 提供（PR #3534）。本节是五科取回行（EN-T-257、MA-47、CH-67、PH-IN-19、C-IN-16）的共同依据；共通实现见 `packages/shared/lib/progress/progress_pull.dart`。
+
+### 10.1 何时取、取什么
+
+- 学科入口（`buildSubjectEntry`）拿到 `sessionToken()` 非 `null` 且有 `userId` 时，进入学科后调一次 `GET /api/data-platform/progress/snapshots`，请求头 `Authorization: Bearer <令牌>`（9.2）。不带 userId，服务端只按令牌返回本人全部快照 `[{unit, progress, updatedAt}]`。
+- 按 9.3 的 unit 口径挑出本科快照：英语为不含冒号的 unit；其余四科按前缀 `math:`、`chinese:`、`physics:`、`chemistry:`，去掉前缀后得到本科单元码。其他科的快照一律丢弃，不落本地。
+- 服务地址沿用 `LELEXUE_DATA_PLATFORM_BASE_URL`，未配置不发请求。
+
+### 10.2 合并规则（不清空本地）
+
+对同一单元，本地快照与服务端快照逐字段合并：
+
+| 字段类别 | 规则 |
+|---|---|
+| 已完成、已解锁、已收集（列表或键集合） | 并集；映射中同键冲突，布尔取「或」，数值取较大值 |
+| 星数、最高分、经验、连续天数（数值） | 取较大值 |
+| 其余字段 | 取服务端 `updatedAt` 与本地更新时间中较新的一份；本地没有更新时间时视为最旧 |
+
+- 只在服务端有而本地无的单元：整体写入本地。只在本地有的单元：保持不变。
+- 合并结果写回本地；合并结果与服务端不同时，才按 9.3 上传一次（避免无谓写入）。
+- 各学科只写「本科结构的合并映射」（字段名到上表类别），通用合并由 `mergeProgress` 完成。
+
+### 10.3 失败处理
+
+- 未登录（`sessionToken()` 为 `null`）、断网、超时、非 2xx、响应解析失败：不阻塞进入学科，保留本地进度，下次进入再取。
+- 401：不重试，直到 `sessionToken()` 返回的值变化（客户端记住「已失败的令牌」，只比较，不落盘）。
+- 取回客户端不记录令牌与进度内容（0077 数据最小化）。
+
+### 10.4 检查
+
+学科取回行须从 `main.dart/entry.dart` 可达；测试用模拟服务端覆盖：新设备空本地取回、本地与服务端各有部分进度、无令牌不发请求、401 不重试直到令牌变化。
