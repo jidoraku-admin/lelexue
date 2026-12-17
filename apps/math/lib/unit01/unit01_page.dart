@@ -3,6 +3,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 
+import '../learn/learn_data.dart';
 import '../mastery/mastery_rules.dart';
 import '../mastery/mastery_tracker.dart';
 import '../layout/math_layout.dart';
@@ -25,7 +26,15 @@ class Unit01Page extends StatefulWidget {
     this.spec,
     this.startInApply = false,
     this.guideOpening,
+    this.learnLesson,
+    this.onBackToLearn,
   });
+
+  /// 本课学习数据（MA-46-b）：答错时可「回到学习」，结算页显示「本次学会了」。
+  final LearnLesson? learnLesson;
+
+  /// 答错后点「回到学习」：参数为要跳回的学习屏序号。
+  final void Function(int screen)? onBackToLearn;
 
   /// 本课向导开场白（MA-44-a）；为空时用单元开场白。
   final String? guideOpening;
@@ -172,6 +181,12 @@ class _Unit01PageState extends State<Unit01Page> {
     });
   }
 
+  /// 答错回链的目标屏：优先「方法小结」屏，没有则回第一屏。
+  int _backScreen(LearnLesson l) {
+    final i = l.screens.indexWhere((s) => s.type == 'method');
+    return i < 0 ? 0 : i;
+  }
+
   void _next() {
     setState(() {
       _index++;
@@ -307,6 +322,17 @@ class _Unit01PageState extends State<Unit01Page> {
                 style: const TextStyle(fontSize: 16),
               ),
               const SizedBox(height: 8),
+              if (!_solved &&
+                  widget.learnLesson != null &&
+                  widget.onBackToLearn != null) ...[
+                OutlinedButton(
+                  key: const Key('learn-back'),
+                  onPressed: () =>
+                      widget.onBackToLearn!(_backScreen(widget.learnLesson!)),
+                  child: const Text('回到学习'),
+                ),
+                const SizedBox(height: 8),
+              ],
               ElevatedButton(
                 style: mathAnswerButtonStyle,
                 onPressed: _next,
