@@ -105,10 +105,10 @@ void main() {
   test('单元与剧情叫法', () {
     expect(chineseUnitLabel(1), '第一单元');
     expect(chineseUnitLabel(8), '第八单元');
-    expect(_toc.storyLabel(1), '第 1 课 大青树下的小学 · 剧情');
-    expect(_toc.storyLabel(3), '第 3 课 不懂就要问 · 剧情');
-    expect(_toc.storyLabel(4), '第二单元 · 剧情');
-    expect(_toc.storyLabel(10), '第八单元 · 剧情');
+    expect(_toc.storyLabel(1), '${_toc.lessonLabel(1, 1)} · 剧情');
+    expect(_toc.storyLabel(3), '${_toc.lessonLabel(1, 3)} · 剧情');
+    expect(_toc.storyLabel(4), '${chineseUnitLabel(2)} · 剧情');
+    expect(_toc.storyLabel(10), '${chineseUnitLabel(_toc.unitNumbers.last)} · 剧情');
   });
 
   testWidgets('只换数据：第二册假目录（2 个单元、册名不同）不改代码即可进入学习', (t) async {
@@ -153,17 +153,17 @@ void main() {
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(_app());
     await t.pumpAndSettle();
-    expect(find.text('第一单元'), findsOneWidget);
-    expect(find.text('第二单元 🔒'), findsOneWidget);
-    expect(find.text('三年级上册 · 第一单元'), findsOneWidget);
-    expect(find.text('第 1 课 大青树下的小学'), findsOneWidget);
-    expect(find.text('第 2 课 花的学校'), findsOneWidget);
-    expect(find.text('第 3 课 不懂就要问'), findsOneWidget);
+    expect(find.text(chineseUnitLabel(1)), findsOneWidget);
+    expect(find.text('${chineseUnitLabel(2)} 🔒'), findsOneWidget);
+    expect(find.text('${_toc.volumeName} · ${chineseUnitLabel(1)}'), findsOneWidget);
+    expect(find.text(_toc.lessonLabel(1, 1)), findsOneWidget);
+    expect(find.text(_toc.lessonLabel(1, 2)), findsOneWidget);
+    expect(find.text(_toc.lessonLabel(1, 3)), findsOneWidget);
     // 剧情入口放进对应课内，单元页不再重复排列（CH-64-b）。
-    expect(find.text('第 1 课 大青树下的小学 · 剧情'), findsNothing);
+    expect(find.text(_toc.storyLabel(1)), findsNothing);
     await t.tap(find.byKey(const ValueKey('lesson-1')));
     await t.pumpAndSettle();
-    expect(find.text('第 1 课 大青树下的小学 · 剧情'), findsOneWidget);
+    expect(find.text(_toc.storyLabel(1)), findsOneWidget);
     // 宽屏内容区最大宽 840 居中。
     expect(t.getSize(find.byKey(const ValueKey('content-width'))).width, 840);
   });
@@ -173,14 +173,14 @@ void main() {
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(_app(unlockAll: true));
     await t.pumpAndSettle();
-    expect(find.text('第二单元 🔒'), findsNothing);
+    expect(find.text('${chineseUnitLabel(2)} 🔒'), findsNothing);
     await t.tap(find.byKey(const ValueKey('unit-2')));
     await t.pumpAndSettle();
-    expect(find.text('三年级上册 · 第二单元'), findsOneWidget);
-    expect(find.text('第 4 课 古诗三首'), findsOneWidget);
-    expect(find.text('第二单元 · 剧情'), findsNothing);
+    expect(find.text('${_toc.volumeName} · ${chineseUnitLabel(2)}'), findsOneWidget);
+    expect(find.text(_toc.lessonLabel(2, 4)), findsOneWidget);
+    expect(find.text(_toc.storyLabel(4)), findsNothing);
     await t.tap(find.byKey(const ValueKey('lesson-4')));
     await t.pumpAndSettle();
-    expect(find.text('第二单元 · 剧情'), findsOneWidget);
+    expect(find.text(_toc.storyLabel(4)), findsOneWidget);
   });
 }
