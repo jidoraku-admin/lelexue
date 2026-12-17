@@ -1,0 +1,174 @@
+{
+  "id": "story-echo",
+  "source": "回声山谷（PH-206）分镜与台词，依据 docs/product/physics-ch2-story-design.md（定稿）；美术与配音按 0050 用占位。",
+  "segments": [
+    {
+      "id": "E1",
+      "title": "山谷无声",
+      "level": "PH-201",
+      "shots": [
+        {
+          "state": "E1-S0",
+          "seconds": 8,
+          "scene": "灯灯带探索员走到谷口，谷里静得出奇",
+          "subtitle": "山谷里的声音出了问题，我们去看看。",
+          "lamp": "idle"
+        },
+        {
+          "state": "E1-S1",
+          "seconds": 14,
+          "scene": "琴弦振动慢放，大字：发声的物体在振动",
+          "subtitle": "声音由物体振动产生。弦停了，声音也停了。",
+          "lamp": "hint"
+        },
+        {
+          "state": "E1-S2",
+          "seconds": 16,
+          "scene": "玻璃罩里的铃，抽走空气后越来越静",
+          "subtitle": "声音传播需要介质。没有空气，铃在动，却听不到。",
+          "lamp": "idle"
+        },
+        {
+          "state": "E1-S3",
+          "seconds": 12,
+          "scene": "空气、水、固体三条路径的同心圆",
+          "subtitle": "空气、水、固体都能传声。",
+          "lamp": "idle"
+        },
+        {
+          "state": "E1-END",
+          "seconds": 4,
+          "scene": "按钮：去观察",
+          "subtitle": "先看看声音是怎么传的。",
+          "lamp": "cheer"
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "高低不齐",
+      "level": "PH-202",
+      "shots": [
+        {
+          "state": "E2-S0",
+          "seconds": 6,
+          "scene": "山谷里的音全走调",
+          "subtitle": "这里的声音高低不对。",
+          "lamp": "hint"
+        },
+        {
+          "state": "E2-S1",
+          "seconds": 16,
+          "scene": "粗细不同的弦；大字：频率，每秒振动的次数，单位 Hz",
+          "subtitle": "振动越快，频率越高。",
+          "lamp": "idle"
+        },
+        {
+          "state": "E2-S2",
+          "seconds": 18,
+          "scene": "弦拉紧，频率升高；慢放波形曲线",
+          "subtitle": "频率越高，音调越高。",
+          "lamp": "hint"
+        },
+        {
+          "state": "E2-S3",
+          "seconds": 10,
+          "scene": "小结画面",
+          "subtitle": "音调由频率决定。",
+          "lamp": "idle"
+        },
+        {
+          "state": "E2-END",
+          "seconds": 4,
+          "scene": "按钮：去调音",
+          "subtitle": "去把音调准。",
+          "lamp": "cheer"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "回声迷路",
+      "level": "PH-203",
+      "shots": [
+        {
+          "state": "E3-S0",
+          "seconds": 6,
+          "scene": "探索员喊一声，没听到回声",
+          "subtitle": "喊一声，回声去哪了？",
+          "lamp": "idle"
+        },
+        {
+          "state": "E3-S1",
+          "seconds": 16,
+          "scene": "声波碰山壁折回；大字：回声，声音遇到障碍物反射回来",
+          "subtitle": "声音遇到山壁会反射，传回来就是回声。",
+          "lamp": "idle"
+        },
+        {
+          "state": "E3-S2",
+          "seconds": 16,
+          "scene": "间隔太短时回声与原声混在一起",
+          "subtitle": "间隔太短，回声和原声会混在一起。",
+          "lamp": "hint"
+        },
+        {
+          "state": "E3-S3",
+          "seconds": 14,
+          "scene": "蝙蝠与测距仪回声定位；超声与次声的应用",
+          "subtitle": "蝙蝠和测距仪都靠回声定位。",
+          "lamp": "idle"
+        },
+        {
+          "state": "E3-END",
+          "seconds": 4,
+          "scene": "按钮：去找回声",
+          "subtitle": "去把回声找回来。",
+          "lamp": "cheer"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "安静下来",
+      "level": "PH-204",
+      "shots": [
+        {
+          "state": "E4-S0",
+          "seconds": 6,
+          "scene": "回声乱成一团，山谷很吵",
+          "subtitle": "太吵了，怎么让它安静？",
+          "lamp": "idle"
+        },
+        {
+          "state": "E4-S1",
+          "seconds": 14,
+          "scene": "分贝计指针匀速摆动；大字：分贝（dB）描述声音强弱",
+          "subtitle": "分贝用来描述声音的强弱。",
+          "lamp": "idle"
+        },
+        {
+          "state": "E4-S2",
+          "seconds": 18,
+          "scene": "声源处、传播中、人耳处三个降噪小场景依次出现",
+          "subtitle": "可以在声源处、传播中、人耳处减弱噪声。",
+          "lamp": "hint"
+        },
+        {
+          "state": "E4-S3",
+          "seconds": 12,
+          "scene": "回声回到正确时间，山谷恢复安静",
+          "subtitle": "回声回来了，山谷安静了。",
+          "lamp": "cheer"
+        },
+        {
+          "state": "E4-END",
+          "seconds": 4,
+          "scene": "按钮：去挑战 Boss",
+          "subtitle": "去挑战最后一关。",
+          "lamp": "cheer"
+        }
+      ]
+    }
+  ]
+}
