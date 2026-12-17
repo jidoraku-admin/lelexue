@@ -1,0 +1,174 @@
+{
+  "id": "ch06-story-gem",
+  "note": "第六章动画故事「宝石称重」占位数据（PH-605）；分镜依据 docs/product/physics-ch6-new-gameplay-design.md 第 3.3 节；美术与配音待 S-41，现按 0050 用占位。视觉健康（0043）：无闪烁；水面与宝石光泽缓入缓出 0.5 秒以上，单段高亮至多 3 次。",
+  "segments": [
+    {
+      "id": "M1",
+      "title": "失准的天平",
+      "level": "PH-601",
+      "shots": [
+        {
+          "state": "M1-S0",
+          "seconds": 8,
+          "scene": "集市上宝石商人的天平指针歪斜",
+          "subtitle": "商人的天平歪了，先调平。",
+          "lamp": "hint"
+        },
+        {
+          "state": "M1-S1",
+          "seconds": 16,
+          "scene": "游码归零，调节平衡螺母，指针停在中央",
+          "subtitle": "称量前先把天平调平。",
+          "lamp": "idle"
+        },
+        {
+          "state": "M1-S2",
+          "seconds": 18,
+          "scene": "宝石从集市搬到山顶，示数不变",
+          "subtitle": "宝石搬到别处，质量不变。",
+          "lamp": "idle"
+        },
+        {
+          "state": "M1-S3",
+          "seconds": 10,
+          "scene": "指针稳稳停住，称出宝石质量",
+          "subtitle": "调平之后，才能称准。",
+          "lamp": "cheer"
+        },
+        {
+          "state": "M1-END",
+          "seconds": 4,
+          "scene": "按钮：去称一称",
+          "subtitle": "去练习称量。",
+          "lamp": "cheer"
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "一样大的两块",
+      "level": "PH-602",
+      "shots": [
+        {
+          "state": "M2-S0",
+          "seconds": 6,
+          "scene": "摊位上两块一样大的宝石",
+          "subtitle": "两块宝石一样大。",
+          "lamp": "idle"
+        },
+        {
+          "state": "M2-S1",
+          "seconds": 16,
+          "scene": "一块放上天平很沉，另一块很轻",
+          "subtitle": "一样大，称出来却不一样重。",
+          "lamp": "hint"
+        },
+        {
+          "state": "M2-S2",
+          "seconds": 18,
+          "scene": "单位体积的质量不同，大字：密度",
+          "subtitle": "单位体积的质量，叫密度。",
+          "lamp": "idle"
+        },
+        {
+          "state": "M2-S3",
+          "seconds": 12,
+          "scene": "同种宝石，大小不同，比值相同",
+          "subtitle": "同种物质，密度一定。",
+          "lamp": "cheer"
+        },
+        {
+          "state": "M2-END",
+          "seconds": 4,
+          "scene": "按钮：去认识密度",
+          "subtitle": "去认识密度。",
+          "lamp": "cheer"
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "水里的秘密",
+      "level": "PH-603",
+      "shots": [
+        {
+          "state": "M3-S0",
+          "seconds": 6,
+          "scene": "不规则的宝石，没法直接量体积",
+          "subtitle": "形状不规则，怎么量体积？",
+          "lamp": "hint"
+        },
+        {
+          "state": "M3-S1",
+          "seconds": 18,
+          "scene": "量筒先读出水的体积，记下水面位置",
+          "subtitle": "先读出水的体积。",
+          "lamp": "idle"
+        },
+        {
+          "state": "M3-S2",
+          "seconds": 18,
+          "scene": "宝石缓缓放入，水面缓缓升高",
+          "subtitle": "放入宝石，水面升高了。",
+          "lamp": "hint"
+        },
+        {
+          "state": "M3-S3",
+          "seconds": 12,
+          "scene": "两次读数相减，得到宝石体积",
+          "subtitle": "两次读数相减，就是体积。",
+          "lamp": "cheer"
+        },
+        {
+          "state": "M3-END",
+          "seconds": 4,
+          "scene": "按钮：去测密度",
+          "subtitle": "去测一测密度。",
+          "lamp": "cheer"
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "真假揭晓",
+      "level": "PH-605",
+      "shots": [
+        {
+          "state": "M4-S0",
+          "seconds": 6,
+          "scene": "灯灯拿出称好的质量和量好的体积",
+          "subtitle": "质量有了，体积也有了。",
+          "lamp": "idle"
+        },
+        {
+          "state": "M4-S1",
+          "seconds": 16,
+          "scene": "用质量除以体积，算出密度",
+          "subtitle": "质量除以体积，得到密度。",
+          "lamp": "idle"
+        },
+        {
+          "state": "M4-S2",
+          "seconds": 16,
+          "scene": "与商人手册上的密度对照",
+          "subtitle": "对照手册，看哪块对得上。",
+          "lamp": "hint"
+        },
+        {
+          "state": "M4-S3",
+          "seconds": 12,
+          "scene": "真宝石被找出，集市重回安宁；全书收尾",
+          "subtitle": "找到真宝石了！我们学完啦。",
+          "lamp": "cheer"
+        },
+        {
+          "state": "M4-END",
+          "seconds": 4,
+          "scene": "按钮：去挑战 Boss",
+          "subtitle": "去挑战最后一关。",
+          "lamp": "cheer"
+        }
+      ]
+    }
+  ]
+}
