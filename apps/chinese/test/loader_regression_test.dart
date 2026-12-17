@@ -20,8 +20,9 @@ void main() {
   setUpAll(() async {
     loaded = await loadUnitData(1);
     direct = ChineseUnitData.fromJson(
-      jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-          as Map<String, dynamic>,
+      jsonDecode(
+        File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync(),
+      ) as Map<String, dynamic>,
     );
   });
 
