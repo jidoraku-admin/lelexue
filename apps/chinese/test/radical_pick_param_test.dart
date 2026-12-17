@@ -16,10 +16,10 @@ class _Unit2Bundle extends CachingAssetBundle {
 
   @override
   Future<String> loadString(String key, {bool cache = true}) async {
-    if (key != 'assets/data/chinese-unit2.json') {
+    if (key != 'assets/tongbian/g3a/chinese-unit2.json') {
       throw FlutterError('Unable to load asset: $key');
     }
-    return File('assets/data/chinese-unit1.json').readAsStringSync();
+    return File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync();
   }
 }
 

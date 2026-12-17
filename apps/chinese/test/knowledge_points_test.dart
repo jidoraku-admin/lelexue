@@ -18,12 +18,12 @@ ChineseMastery _mastery() => ChineseMastery.fromJson(
 
 void main() {
   final map = ChineseKnowledgeMap.fromJson(
-    _json('assets/data/chinese-knowledge-points.json'),
+    _json('assets/tongbian/g3a/chinese-knowledge-points.json'),
   );
 
   test('每个单元的字词题都映射到合法知识点编号', () {
     for (var u = 1; u <= 8; u++) {
-      final d = _json('assets/data/chinese-unit$u.json');
+      final d = _json('assets/tongbian/g3a/chinese-unit$u.json');
       final ids = <String, List<String>>{
         'match': [for (final p in d['stepA_match']['pairs']) p['id'] as String],
         'radical': [

@@ -1,4 +1,4 @@
-/// 逐题知识点映射（CH-60-c）：由 `assets/data/chinese-knowledge-points.json`
+/// 逐题知识点映射（CH-60-c）：由 `assets/<版本>/<册>/chinese-knowledge-points.json`
 /// （tool/gen_kp_map.py 生成）给出「单元·步骤·题目 id → 知识点编号」。
 /// 键 `*` 表示该步骤整体归一个知识点。查不到时退回「单元·步骤」兜底编号（k900 起），
 /// 保证作答不丢，且编号仍符合 chinese.g<年级>.v<册>.u<单元>.k<序号>。

@@ -46,7 +46,7 @@ const _readingDistractorKeys = <String, List<String>>{
 
 void main() {
   final data = jsonDecode(
-    File('assets/data/chinese-unit1.json').readAsStringSync(),
+    File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   List<Map> qs(String k) => ((data[k] as Map)['questions'] as List).cast<Map>();
   final blanks = [...qs('stepSentenceFill'), ...qs('stepTransfer')];

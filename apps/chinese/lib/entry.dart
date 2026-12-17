@@ -9,6 +9,7 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import 'data/asset_paths.dart';
 import 'data/concept_animations.dart';
 import 'data/mastery_sender.dart';
 import 'data/progress_sync.dart';
@@ -40,11 +41,15 @@ import 'ui/story_page.dart';
 import 'ui/word_chain_page.dart';
 
 /// 读取逐题知识点映射（CH-60-c）；读不到时退回空映射（作答走兜底编号）。
-Future<ChineseKnowledgeMap> loadChineseKnowledgeMap() async {
-  for (final k in [
-    'packages/lelexue_chinese/assets/data/chinese-knowledge-points.json',
-    'assets/data/chinese-knowledge-points.json',
-  ]) {
+Future<ChineseKnowledgeMap> loadChineseKnowledgeMap({
+  String edition = defaultChineseEdition,
+  String volume = defaultChineseVolume,
+}) async {
+  for (final k in chineseAssetKeys(
+    'chinese-knowledge-points.json',
+    edition: edition,
+    volume: volume,
+  )) {
     try {
       return ChineseKnowledgeMap.fromJson(
         jsonDecode(await rootBundle.loadString(k)) as Map<String, dynamic>,
@@ -78,12 +83,6 @@ Future<ChineseMastery> loadChineseMastery() async {
   );
 }
 
-/// 默认起始单元（0025：第一单元做精；第 2–8 单元数据已导入，按单元顺序开放）。
-const currentChineseUnit = 1;
-
-/// 已导入数据的单元数（CH-22、CH-33～CH-38）。
-const chineseUnitCount = 8;
-
 /// 测试环境全部解锁（S-45-z 真人反馈 2026-12-14：测试阶段先不上锁）。
 /// 构建时传 `--dart-define=LELEXUE_UNLOCK_ALL=true` 打开；正式版不传，仍按单元顺序开放。
 const chineseUnlockAll = bool.fromEnvironment('LELEXUE_UNLOCK_ALL');
@@ -100,20 +99,21 @@ const List<String> chineseSteps = [
   'reading',
 ];
 
-/// 单元对应的剧情章：第 1 单元为第 1–3 章，第 N 单元（N≥2）为第 N+2 章（CH-50）。
-List<int> storyChaptersOf(int unit) => unit == 1 ? const [1, 2, 3] : [unit + 2];
-
 /// hub 调用的语文入口（契约 #141 第 2 节）。
 ///
 /// 只接收 [userId] 与 [subject]，返回时调用 [onExit]，由 hub 回到入口页。
 /// [userId] 由入口保存，供学习进度与计分按 UserId 存取（CH-17-b）。
 /// [loader]、[wordChainLoader] 只用于第 1 单元，供测试注入；其他单元按单元号读取。
+/// 可选 [edition]、[volume] 为版本与册（S-54-a 第 2.2 节）；null 或读不到时用缺省册。单元数、课、剧情章都读目录（toc.json）。
 /// 可选 [stage] 为学生资料中的学段（0029 第 3 条）；null 表示用学科自身起步学段。当前不改变内容（S-19-c）。
 Widget buildSubjectEntry({
   required UserId userId,
   required SubjectCode subject,
   required VoidCallback onExit,
   Stage? stage,
+  String? edition,
+  String? volume,
+  Future<TextbookToc> Function()? tocLoader,
   Future<ChineseUnitData> Function()? loader,
   AnswerReporter? onAnswer,
   Future<StoryChapter> Function(int chapter)? storyLoader,
@@ -126,21 +126,32 @@ Widget buildSubjectEntry({
   DateTime Function()? clock,
   String? Function()? sessionToken,
   ChineseProgressSync? progressSync,
+  Future<List<ConceptAnimation>> Function()? animationLoader,
 }) {
+  final ed = edition ?? defaultChineseEdition;
+  final vol = volume ?? defaultChineseVolume;
   return ChineseEntry(
+    animationLoader: animationLoader,
+    edition: ed,
+    volume: vol,
     userId: userId,
     onExit: onExit,
-    loader: loader ?? () => loadUnitData(currentChineseUnit),
+    tocLoader:
+        tocLoader ?? () => loadTextbookToc(edition: edition, volume: volume),
+    loader: loader,
+    unitLoader: (unit) => loadUnitData(unit, null, ed, vol),
+    unitWordChainLoader: (unit) => loadWordChainRounds(unit, null, ed, vol),
     onAnswer: onAnswer ?? (_) {},
-    storyLoader: storyLoader ?? loadStoryChapter,
-    wordChainLoader:
-        wordChainLoader ?? () => loadWordChainRounds(currentChineseUnit),
+    storyLoader: storyLoader ?? (c) => loadStoryChapter(c, null, ed, vol),
+    wordChainLoader: wordChainLoader,
     masteryLoader: masteryLoader ?? loadChineseMastery,
     // CH-60-e：默认取 hub 注入的持久化存储（S-47-a），重启不清空；未注入时回退进程内存储。
     storage: storage ?? ProgressStorageHolder.current,
     masterySender:
         masterySender ?? createMasterySender(sessionToken: sessionToken),
-    knowledgeMapLoader: knowledgeMapLoader ?? loadChineseKnowledgeMap,
+    knowledgeMapLoader:
+        knowledgeMapLoader ??
+        () => loadChineseKnowledgeMap(edition: ed, volume: vol),
     minorStateTransport:
         minorStateTransport ??
         createMinorStateTransport(sessionToken: sessionToken),
@@ -156,10 +167,11 @@ class ChineseEntry extends StatefulWidget {
     super.key,
     required this.userId,
     required this.onExit,
-    required this.loader,
+    this.loader,
     required this.onAnswer,
     required this.storyLoader,
-    required this.wordChainLoader,
+    this.wordChainLoader,
+    this.tocLoader = loadTextbookToc,
     this.masteryLoader = loadChineseMastery,
     this.unitLoader = loadUnitData,
     this.unitWordChainLoader = loadWordChainRounds,
@@ -170,7 +182,17 @@ class ChineseEntry extends StatefulWidget {
     this.clock = DateTime.now,
     this.progressSync,
     this.unlockAll = chineseUnlockAll,
+    this.edition = defaultChineseEdition,
+    this.volume = defaultChineseVolume,
+    this.animationLoader,
   });
+
+  /// 概念动画脚本读取（缺省读本册目录数据；测试可注入）。
+  final Future<List<ConceptAnimation>> Function()? animationLoader;
+
+  /// 版本、册编码（缺省当前册）；数据在 `assets/<版本>/<册>/`（CH-69-c）。
+  final String edition;
+  final String volume;
 
   final UserId userId;
 
@@ -178,13 +200,16 @@ class ChineseEntry extends StatefulWidget {
   final bool unlockAll;
   final VoidCallback onExit;
 
-  /// 第 1 单元数据读取（测试可注入）。
-  final Future<ChineseUnitData> Function() loader;
+  /// 课本目录读取（CH-69-b：单元数、课、剧情章都取自目录数据）。
+  final Future<TextbookToc> Function() tocLoader;
+
+  /// 首个单元数据读取（测试可注入）；为空时按 [unitLoader] 读取。
+  final Future<ChineseUnitData> Function()? loader;
   final AnswerReporter onAnswer;
   final Future<StoryChapter> Function(int chapter) storyLoader;
 
-  /// 第 1 单元词语接龙读取（测试可注入）。
-  final Future<List<WordChainRound>> Function() wordChainLoader;
+  /// 首个单元词语接龙读取（测试可注入）；为空时按 [unitWordChainLoader] 读取。
+  final Future<List<WordChainRound>> Function()? wordChainLoader;
   final Future<ChineseMastery> Function() masteryLoader;
 
   /// 第 2–8 单元数据读取。
@@ -215,8 +240,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
   /// 未成年人模式提示是否已被关闭（一次性提示，CH-64-b）。
   bool _noticeDismissed = false;
 
-  int _unit = currentChineseUnit;
-  late Future<ChineseUnitData> _data = _loadUnit(_unit);
+  /// 课本目录（异步读入，读入前页面显示加载中）。
+  TextbookToc? _toc;
+  Object? _tocError;
+  int _unit = 0;
+  Future<ChineseUnitData>? _data;
 
   /// 当前打开的课（null 表示在单元的课列表页；CH-63-c：单元 → 课 → 该课掌握步骤）。
   int? _lesson;
@@ -226,6 +254,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
   late final Future<ChineseMastery> _mastery = widget.masteryLoader();
   ChineseMastery? _m;
   ChineseKnowledgeMap _kp = const ChineseKnowledgeMap.empty();
+  List<ConceptAnimation> _anims = const [];
   late final ChineseMasteryPublisher _publisher = ChineseMasteryPublisher(
     userId: widget.userId,
     sender: widget.masterySender ?? (_) async => throw StateError('no sender'),
@@ -239,13 +268,19 @@ class _ChineseEntryState extends State<ChineseEntry> {
   final ChineseReviewBook _book = ChineseReviewBook();
   ChineseReviewBookRepository? _bookRepo;
 
-  Future<ChineseUnitData> _loadUnit(int unit) =>
-      unit == currentChineseUnit ? widget.loader() : widget.unitLoader(unit);
+  Future<ChineseUnitData> _loadUnit(int unit) {
+    final first = widget.loader;
+    return first != null && unit == _toc!.firstUnit
+        ? first()
+        : widget.unitLoader(unit);
+  }
 
-  Future<List<WordChainRound>> _loadWordChain(int unit) =>
-      unit == currentChineseUnit
-      ? widget.wordChainLoader()
-      : widget.unitWordChainLoader(unit);
+  Future<List<WordChainRound>> _loadWordChain(int unit) {
+    final first = widget.wordChainLoader;
+    return first != null && unit == _toc!.firstUnit
+        ? first()
+        : widget.unitWordChainLoader(unit);
+  }
 
   void _loadRounds(int unit) {
     _loadWordChain(unit).then((r) {
@@ -256,13 +291,36 @@ class _ChineseEntryState extends State<ChineseEntry> {
   @override
   void initState() {
     super.initState();
-    _loadRounds(_unit);
+    widget.tocLoader().then(
+      _onToc,
+      onError: (Object e) {
+        if (mounted) setState(() => _tocError = e);
+      },
+    );
     _mastery.then((m) {
       if (mounted) setState(() => _m = m);
     }, onError: (_) {});
+    (widget.animationLoader ??
+            () => loadConceptAnimations(null, widget.edition, widget.volume))()
+        .then((a) {
+          if (mounted) setState(() => _anims = a);
+        }, onError: (_) {});
     widget.knowledgeMapLoader().then((k) {
       if (mounted) setState(() => _kp = k);
     }, onError: (_) {});
+  }
+
+  /// 目录读入后：定起始单元、加载首个单元，再读本地进度。
+  void _onToc(TextbookToc toc) {
+    if (!mounted) return;
+    setState(() {
+      _toc = toc;
+      _unit = toc.firstUnit;
+      _data = _loadUnit(_unit);
+    });
+    // 失败由 FutureBuilder 显示；先挂空处理，避免首帧前出现未处理异常。
+    _data!.then((_) {}, onError: (_) {});
+    _loadRounds(_unit);
     final storage = widget.storage;
     if (storage == null) return;
     final pr = ChineseProgressRepository(storage, userId: widget.userId);
@@ -275,7 +333,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       final disk = await br.load();
       if (mounted) setState(() => _book.absorb(disk));
       final done = <int, Set<String>>{};
-      for (var u = 1; u <= chineseUnitCount; u++) {
+      for (final u in toc.unitNumbers) {
         done[u] = (await pr.load(u)).completedSteps;
       }
       final g = await gr.load();
@@ -296,15 +354,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
   bool _unitComplete(int unit) {
     final done = _done[unit] ?? const <String>{};
     if (chineseSteps.every(done.contains)) return true;
-    final lessons = [
-      for (final l in chineseTextbookLessons[unit] ?? const <TextbookLesson>[])
-        l.no,
-    ];
+    final lessons = [for (final l in _toc!.lessonsOf(unit)) l.no];
     return lessons.isNotEmpty && unitCompleteByLessons(done, lessons);
   }
 
   bool _unlocked(int unit) =>
-      widget.unlockAll || unit == 1 || _unitComplete(unit - 1);
+      widget.unlockAll || unit == _toc!.firstUnit || _unitComplete(unit - 1);
 
   void _selectUnit(int unit) {
     if (unit == _unit || !_unlocked(unit)) return;
@@ -362,7 +417,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
     widget.progressSync?.sync(unit, steps);
     if (!mounted) return;
     setState(() {});
-    if (_unitComplete(unit) && unit < chineseUnitCount) {
+    if (_unitComplete(unit) && unit < _toc!.units.last.no) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
           key: const ValueKey('unit-unlocked-toast'),
@@ -378,13 +433,20 @@ class _ChineseEntryState extends State<ChineseEntry> {
   Widget _storyButton(BuildContext context, int chapter) {
     return _entryCard(
       key: ValueKey('story-ch$chapter'),
-      title: chineseStoryLabel(chapter),
+      title: _toc!.storyLabel(chapter),
       onTap: () => _push(
         FutureBuilder<StoryChapter>(
           future: widget.storyLoader(chapter),
           builder: (context, snap) {
             final c = snap.data;
-            if (c != null) return StoryPage(chapter: c);
+            if (c != null) {
+              return StoryPage(
+                chapter: c,
+                title: _toc!.storyLabel(chapter),
+                edition: widget.edition,
+                volume: widget.volume,
+              );
+            }
             return Scaffold(
               appBar: AppBar(),
               body: Center(
@@ -425,21 +487,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
     );
   }
 
-  /// 剧情章放进对应课：第 1 单元每课一章；其他单元的单元剧情放在该单元第一课。
+  /// 剧情章放进对应课：章与课的对应取自目录数据（toc.json 每课的 stories）。
   List<int> _storiesOfLesson(int unit, int lesson) {
-    if (unit == 1) return lesson <= 3 ? [lesson] : const [];
-    final lessons = chineseTextbookLessons[unit];
-    return lessons != null && lessons.isNotEmpty && lessons.first.no == lesson
-        ? storyChaptersOf(unit)
-        : const [];
+    for (final l in _toc!.lessonsOf(unit)) {
+      if (l.no == lesson) return l.stories;
+    }
+    return const [];
   }
 
-  String _lessonLabel(int unit, int lesson) {
-    for (final l in chineseTextbookLessons[unit] ?? const <TextbookLesson>[]) {
-      if (l.no == lesson) return l.label;
-    }
-    return '第 $lesson 课';
-  }
+  String _lessonLabel(int unit, int lesson) => _toc!.lessonLabel(unit, lesson);
 
   String _progressText(int unit) {
     if (_lesson != null) return '点开下面的步骤，练习这一课';
@@ -496,7 +552,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
     final done = lesson == null
         ? (_done[_unit]?.contains(step) ?? false)
         : lessonStepDone(_done[_unit] ?? const {}, lesson, step);
-    final anim = conceptAnimationFor(step);
+    final anim = conceptAnimationFor(_anims, step);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
@@ -542,8 +598,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       key: const ValueKey('unit-lessons'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final l
-            in chineseTextbookLessons[data.unit] ?? const <TextbookLesson>[])
+        for (final l in _toc!.lessonsOf(data.unit))
           _entryCard(
             key: ValueKey('lesson-${l.no}'),
             title: l.label,
@@ -670,7 +725,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       spacing: 8,
       runSpacing: 8,
       children: [
-        for (var u = 1; u <= chineseUnitCount; u++)
+        for (final u in _toc!.unitNumbers)
           ChoiceChip(
             key: ValueKey('unit-$u'),
             label: Text(
@@ -690,6 +745,23 @@ class _ChineseEntryState extends State<ChineseEntry> {
   @override
   Widget build(BuildContext context) {
     final unit = _unit;
+    if (_toc == null) {
+      return Scaffold(
+        appBar: AppBar(
+          title: const Text('乐乐学·语文'),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            tooltip: '返回',
+            onPressed: widget.onExit,
+          ),
+        ),
+        body: Center(
+          child: _tocError != null
+              ? const Text('课本目录加载失败，请稍后再试', key: ValueKey('toc-error'))
+              : const CircularProgressIndicator(),
+        ),
+      );
+    }
     return MinorModeScope(
       userId: widget.userId.value,
       transport: widget.minorStateTransport,
@@ -759,7 +831,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                           ),
                         ),
                       Text(
-                        '三年级上册 · ${chineseUnitLabel(data.unit)}',
+                        '${_toc!.volumeName} · ${chineseUnitLabel(data.unit)}',
                         key: const ValueKey('unit-title'),
                       ),
                       Text(

@@ -16,13 +16,9 @@
 | 3-2 | tuantuan | en_US-kristin-medium | 7.59 | 45992 |
 | 3-3 | xiaoli | en_US-amy-medium | 5.54 | 33767 |
 | 3-4 | ayuan | en_US-ryan-medium | 5.17 | 31416 |
-| 4-1 | xiaoli | en_US-amy-medium | 4.43 | 27027 |
-| 4-2 | ayuan | en_US-ryan-medium | 2.80 | 17310 |
-| 4-3 | tuantuan | en_US-kristin-medium | 3.61 | 22169 |
-| 4-4 | xiaoli | en_US-amy-medium | 4.24 | 25930 |
-| 4-5 | ayuan | en_US-ryan-medium | 4.76 | 29065 |
 | 5-2 | all | chorus(3) | 5.91 | 35961 |
-| 5-3 | tuantuan | en_US-kristin-medium | 3.45 | 21228 |
 | 5-4 | all | chorus(3) | 6.29 | 38156 |
 
 声线说明：xiaoli=en_US-amy-medium（明亮亲切（女声，近似童声））；ayuan=en_US-ryan-medium（中性均匀（Piper 无机械声线，机械质感由审核泳道判定））；tuantuan=en_US-kristin-medium（温和稍慢（语速再慢约 10%））
+
+> 2026-12-17（EN-T-271）：第 4 段与 5-3 台词改为 PEP「Making friends」主题，旧精通版配音 4-1～4-5、5-3 已删除；新台词配音待后续音频生成步骤补齐，补齐前这些镜只显示字幕。

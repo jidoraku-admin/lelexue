@@ -2,6 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+
+import 'toc_fixture.dart';
+
 import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/entry.dart';
 import 'package:lelexue_chinese/ui/match_page.dart';
@@ -11,7 +14,7 @@ import 'package:shared/core/user_id.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 ChineseUnitData loadData() => ChineseUnitData.fromJson(
-  jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+  jsonDecode(File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync())
       as Map<String, dynamic>,
 );
 
@@ -93,6 +96,7 @@ void main() {
         MaterialApp(
           home: Builder(
             builder: (context) => buildSubjectEntry(
+              tocLoader: testTocLoader,
               userId: UserId('u-test'),
               subject: SubjectCode.chinese,
               onExit: () => exits.add(1),

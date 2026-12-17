@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 ChineseUnitData loadData() => ChineseUnitData.fromJson(
-  jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
+  jsonDecode(File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync())
       as Map<String, dynamic>,
 );
 

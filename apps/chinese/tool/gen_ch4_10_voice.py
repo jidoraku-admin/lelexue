@@ -4,7 +4,7 @@
 依据：决定 0068（方案参照）、0026（AI 配音，上线前总监验收）。CH-60-b（语文-163）。
 逻辑同 gen_ch3_voice.py，按章循环；校验（时长、大小、文件名与 manifest 一致）不通过则退出码 1。
 用法：gen_ch4_10_voice.py --voices-dir <Piper 模型目录> [--chapters 4 5 ...]
-输出：apps/chinese/assets/voice/ch<N>/ch<N>-NN.mp3 与 SOURCES.md。
+输出：apps/chinese/assets/tongbian/g3a/voice/ch<N>/ch<N>-NN.mp3 与 SOURCES.md。
 依赖：piper-tts、ffmpeg、ffprobe。只处理脚本化剧情文本，不含学生数据。
 """
 import argparse
@@ -37,7 +37,7 @@ def duration(p):
 def gen(voices_dir, ch):
     with open(f"docs/data/chinese-story-ch{ch}-voice-manifest.json", encoding="utf-8") as f:
         m = json.load(f)
-    out_dir = f"apps/chinese/assets/voice/ch{ch}"
+    out_dir = f"apps/chinese/assets/tongbian/g3a/voice/ch{ch}"
     os.makedirs(out_dir, exist_ok=True)
     model = os.path.join(voices_dir, MODEL + ".onnx")
     expected, errors, rows, total = set(), [], [], 0
