@@ -182,6 +182,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     userId: widget.userId,
   );
   LearnLibrary _learnLib = const {};
+  RecipeLibrary _recipes = const {};
   // 「闯」进度（C-IN-15）：实验配方通关与待回收错步。
   late final ChallengeProgress _challenge = ChallengeProgress(
     storage: widget.storage ?? ProgressStorageHolder.current,
@@ -208,6 +209,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       _learnLib = lib;
       if (mounted) setState(() {});
     });
+    // 配方数据（C-IN-22，H-9）：读取失败时没有「闯」入口，不影响学与练。
+    loadRecipes(chemistryBundle)
+        .then((lib) {
+          _recipes = lib;
+          if (mounted) setState(() {});
+        })
+        .catchError((_) {});
     return r;
   });
 
@@ -841,7 +849,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     );
 
     // 闯（C-IN-15）：实验配方；集齐本单元知识卡才开放单元挑战，UNLOCK_ALL 不拦。
-    final recipe = isStray ? null : recipeOfLesson(lesson.id);
+    final recipe = isStray ? null : _recipes[lesson.id];
     if (recipe != null) {
       final cardsDone = lessonsOfUnit(n)
           .every((l) => _learnLib[l.id] == null || _learn.isLearned(l.id));
@@ -912,7 +920,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           learned: learned,
           practiced: stars >= 1,
           challenged: _challenge.isCleared(lesson.id),
-          challengeOpen: recipeOfLesson(lesson.id) != null,
+          challengeOpen: _recipes[lesson.id] != null,
         ),
       if (learnLesson != null)
         learnButton(learned ? '学 · 重看本课（已学完）' : '学 · 先看本课'),
@@ -1001,7 +1009,6 @@ Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
 }
 
 /// 第一单元可用于 3★ 复习的题库（复习题只从第一单元题库取，0035 第 7 条）。
-
 
 /// 第二单元 3★ 入口由单元清单（chemistry_units.json）生成，不在此处硬编码（C2-08）。
 

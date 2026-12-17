@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/lessons.dart';
 import 'package:lelexue_chemistry/content/recipe_data.dart';
@@ -11,7 +13,26 @@ import 'package:shared/progress/progress_store.dart';
 import 'support/unlocked_storage.dart';
 
 // C-IN-15：三盏灯、实验配方样板、三档、错题回收（设计第 4 节）。
+final RecipeLibrary _lib = parseRecipes(
+  File(recipesAssetPath).readAsStringSync(),
+);
+Recipe? recipeOfLesson(String id) => _lib[id];
+final recipes = _lib.values.toList();
+
 void main() {
+  test('契约：假版本配方数据只换数据即可解析，坏数据抛格式错误', () {
+    const fake =
+        '{"recipes":[{"lessonShortId":"x9.l7","title":"T","intro":"I","steps":[{"id":"s1","prompt":"p","correct":"c","wrongs":["a","b"],"distractor":"d","hint":"h","nudge":"n","why":"w"}],"takeaway":["t"]}]}';
+    final lib = parseRecipes(fake);
+    expect(lib.keys, ['x9.l7']);
+    expect(lib['x9.l7']!.steps.single.wrongs, ['a', 'b']);
+    expect(
+      () => parseRecipes('{"recipes":[{"lessonShortId":"a"}]}'),
+      throwsFormatException,
+    );
+    expect(() => parseRecipes('{}'), throwsFormatException);
+  });
+
   test('配方数据：每课有步骤；每步选项互异、有提示、有原因；有道理总结', () {
     expect(recipes.map((r) => r.lessonShortId), ['u01.l1', 'u01.l2']);
     for (final r in recipes) {
