@@ -174,6 +174,36 @@ class _LearnPageState extends State<LearnPage> {
   }
 }
 
+/// 练习页顶部「先去学」入口：把练习页包在下面，随时回学习关看一看。
+class LearnShortcut extends StatelessWidget {
+  const LearnShortcut({super.key, required this.onTap, required this.child});
+
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Material(
+          child: SafeArea(
+            bottom: false,
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                key: const ValueKey('practice-go-learn'),
+                onPressed: onTap,
+                child: const Text('先去学'),
+              ),
+            ),
+          ),
+        ),
+        Expanded(child: child),
+      ],
+    );
+  }
+}
+
 /// 知识卡册：每个已学完的课一张要点卡。
 class KnowledgeCardBookPage extends StatelessWidget {
   const KnowledgeCardBookPage({

@@ -137,6 +137,21 @@ void main() {
     expect(find.byType(MatchPage), findsOneWidget);
   });
 
+  testWidgets('练习页顶部保留「先去学」，点开学习关', (t) async {
+    await t.pumpWidget(_app(unlockAll: true));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('lesson-1')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const ValueKey('step-match')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('step-match')));
+    await t.pumpAndSettle();
+    expect(find.byType(MatchPage), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('practice-go-learn')));
+    await t.pumpAndSettle();
+    expect(find.byType(LearnPage), findsOneWidget);
+  });
+
   testWidgets('没有学习数据的单元不拦练习、不显示「学」', (t) async {
     await t.pumpWidget(
       MaterialApp(

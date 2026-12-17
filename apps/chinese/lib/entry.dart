@@ -548,6 +548,16 @@ class _ChineseEntryState extends State<ChineseEntry> {
     }
   }
 
+  /// 练习页：顶部保留「先去学」入口（有本课学习数据时），点开学习关，不丢练习进度。
+  void _pushPractice(Widget page, int lesson) {
+    final l = _learn[_unit]?.forLesson(lesson);
+    _push(
+      l == null
+          ? page
+          : LearnShortcut(onTap: () => _openLearn(lesson, l), child: page),
+    );
+  }
+
   void _push(Widget page) =>
       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
 
@@ -751,11 +761,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
         '第一步 字义与词义：字音配对',
         d.matchPairs.isEmpty
             ? null
-            : () => _push(
+            : () => _pushPractice(
                 MatchPage(
                   config: buildMatchConfig(d, _reporter(unit, 'match')),
                   onComplete: () => done('match'),
                 ),
+                lesson,
               ),
         lesson: lesson,
         stars: stars('match'),
@@ -765,7 +776,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
         '第一步 字义与词义：偏旁选字',
         data.cardsOfLesson(lesson).isEmpty
             ? null
-            : () => _push(
+            : () => _pushPractice(
                 RadicalPickPage(
                   config: buildRadicalPickConfig(
                     data,
@@ -774,6 +785,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   ),
                   onComplete: () => done('radical'),
                 ),
+                lesson,
               ),
         lesson: lesson,
         stars: stars('radical'),
@@ -783,12 +795,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
         '第一步 字义与词义：词语接龙',
         lessonRounds.isEmpty
             ? null
-            : () => _push(
+            : () => _pushPractice(
                 WordChainPage(
                   rounds: lessonRounds,
                   onAnswer: _reporter(unit, 'wordchain'),
                   onComplete: () => done('wordchain'),
                 ),
+                lesson,
               ),
         lesson: lesson,
         stars: stars('wordchain'),
@@ -798,7 +811,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
         '第二步 句中运用：选词填空',
         d.sentenceFills.isEmpty
             ? null
-            : () => _push(
+            : () => _pushPractice(
                 SentenceFillPage(
                   config: buildSentenceFillConfig(
                     d,
@@ -806,6 +819,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   ),
                   onComplete: () => done('sentence'),
                 ),
+                lesson,
               ),
         lesson: lesson,
         stars: stars('sentence'),
@@ -815,12 +829,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
         '第三步 举一反三：找字（点出偏旁一致的字）',
         d.fallingTargets.isEmpty
             ? null
-            : () => _push(
+            : () => _pushPractice(
                 RadicalGridPage(
                   config: buildFallingConfig(d, _reporter(unit, 'falling')),
                   question: d.fallingQuestion,
                   onComplete: () => done('falling'),
                 ),
+                lesson,
               ),
         lesson: lesson,
         stars: stars('falling'),
@@ -830,12 +845,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
         '第三步 举一反三：选词迁移',
         d.transferFills.isEmpty
             ? null
-            : () => _push(
+            : () => _pushPractice(
                 SentenceFillPage(
                   title: '举一反三 · 选词',
                   config: buildTransferConfig(d, _reporter(unit, 'transfer')),
                   onComplete: () => done('transfer'),
                 ),
+                lesson,
               ),
         lesson: lesson,
         stars: stars('transfer'),
