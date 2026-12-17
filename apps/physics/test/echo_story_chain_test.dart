@@ -1,7 +1,7 @@
 // 第二章「回声山谷」动画故事串联与跳过（PH-206，0043 第 4 条：单段可跳过）。
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/story/echo_story.dart';
+import 'support/echo_story_fixture.dart';
 import 'package:lelexue_physics/story/story_chain.dart';
 
 void main() {
