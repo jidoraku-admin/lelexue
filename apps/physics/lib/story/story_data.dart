@@ -109,14 +109,14 @@ Future<List<StorySegment>> loadMirrorMazeStory() async =>
     parseStorySegments(await loadPhysicsString(mirrorMazeStoryAsset));
 
 /// 赛道测速故事文件（第一章，PH-114）。
-const raceStoryAsset = 'assets/data/story-ch01-race.json';
+String get raceStoryAsset => physicsData('story-ch01-race.json');
 
 /// 读取赛道测速故事的全部段（读取或格式失败时抛异常）。
 Future<List<StorySegment>> loadRaceStory() async =>
     parseStorySegments(await loadPhysicsString(raceStoryAsset));
 
 /// 第一章概念动画 K1～K6 镜头表文件（PH-IN-24 E3）。
-const conceptChapter1Asset = 'assets/data/concept-ch01-k.json';
+String get conceptChapter1Asset => physicsData('concept-ch01-k.json');
 
 /// 读取第一章某个概念动画段（id 为 K1～K6）；读取、格式失败或找不到时抛异常。
 Future<StorySegment> loadConceptSegment(String id) async {
