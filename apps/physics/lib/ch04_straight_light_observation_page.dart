@@ -1,6 +1,8 @@
 // 第四章「光的直线传播」观测关页面：先预测（提交不可改），再调中间挡板孔位，至少 2 档后对照。
 import 'package:material_ui/material_ui.dart';
 
+import 'core/catalog.dart';
+
 import 'ch04_straight_light_observation.dart';
 
 class Ch04StraightLightObservationPage extends StatefulWidget {
@@ -32,7 +34,9 @@ class _Ch04StraightLightObservationPageState
     final s = widget.scenario;
     final level = _level;
     return Scaffold(
-      appBar: AppBar(title: const Text('第四章 光现象 · 光的直线传播（观测）')),
+      appBar: AppBar(
+        title: Text('${PhysicsCatalog.current.unit(4).title} · 光的直线传播（观测）'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

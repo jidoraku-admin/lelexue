@@ -1,6 +1,8 @@
 // 第一章 P3「判断匀速与变速」页面：展示路程-时间数据，学生选择匀速或变速，用 uniform_motion.dart 判题。
 import 'package:material_ui/material_ui.dart';
 
+import 'core/catalog.dart';
+
 import 'concept/concept_player.dart';
 import 'story/story_data.dart';
 import 'core/slice_progress.dart';
@@ -65,7 +67,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('第一章 机械运动 · 匀速与变速（P3）'),
+        title: Text('${PhysicsCatalog.current.unit(1).title} · 匀速与变速（P3）'),
         actions: [
           TextButton(
             key: const Key('concept-k5-open'),
