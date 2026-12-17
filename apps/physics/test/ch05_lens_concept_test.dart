@@ -10,11 +10,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 void main() {
+  late ChoiceLevel ch05LensConceptLevel;
   late List<ChoiceQuestion> ch05LensConceptQuestions;
   setUpAll(() {
-    ch05LensConceptQuestions = const ChoiceLevelLoader()
-        .parseLevel(File('assets/data/ch05-lens-concept.json').readAsStringSync())
-        .questions;
+    ch05LensConceptLevel = const ChoiceLevelLoader()
+        .parseLevel(File('assets/data/ch05-lens-concept.json').readAsStringSync());
+    ch05LensConceptQuestions = ch05LensConceptLevel.questions;
   });
 
   test('第五章概念关共 5 题，每题只有一个正确选项且在范围内', () {
@@ -68,7 +69,7 @@ void main() {
   });
 
   testWidgets('选错给出追问，且只能作答一次', (tester) async {
-    await tester.pumpWidget(MaterialApp(home: Ch05LensConceptPage(questions: ch05LensConceptQuestions)));
+    await tester.pumpWidget(MaterialApp(home: Ch05LensConceptPage(level: ch05LensConceptLevel)));
     expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
 
     final q = ch05LensConceptQuestions.first;
@@ -78,14 +79,14 @@ void main() {
     ].first;
     await tester.tap(find.byKey(Key('ch5s1-option-$wrong')));
     await tester.pump();
-    expect(find.textContaining('你觉得是哪里不一样'), findsOneWidget);
+    expect(find.text(ch05LensConceptLevel.wrongFeedback), findsOneWidget);
 
     await tester.tap(
       find.byKey(Key('ch5s1-option-${q.correctIndex}')),
       warnIfMissed: false,
     );
     await tester.pump();
-    expect(find.textContaining('回答正确'), findsNothing);
+    expect(find.text(ch05LensConceptLevel.correctFeedback), findsNothing);
     expect(find.text('下一题'), findsOneWidget);
   });
 }
