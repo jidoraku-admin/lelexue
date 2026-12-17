@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'toc_fixture.dart';
 
 import 'package:lelexue_chinese/data/unit_loader.dart';
+import 'package:lelexue_chinese/domain/textbook_toc.dart';
 import 'package:lelexue_chinese/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
@@ -48,7 +49,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('乐乐学·语文'), findsOneWidget);
     expect(tester.widget<ChineseEntry>(find.byType(ChineseEntry)).userId, uid);
-    expect(find.text('三年级上册 · 第一单元'), findsOneWidget);
+    expect(find.text('${testToc().volumeName} · ${chineseUnitLabel(1)}'), findsOneWidget);
 
     // 进入字音配对玩法，再回到入口，UserId 保持不变。
     await tester.tap(find.byKey(const ValueKey('lesson-1')));

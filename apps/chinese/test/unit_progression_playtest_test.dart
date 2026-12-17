@@ -190,17 +190,17 @@ void main() {
     await t.pumpAndSettle();
     final s = _Student(t);
 
-    expect(find.text('第二单元 🔒'), findsOneWidget);
+    expect(find.text('${chineseUnitLabel(2)} 🔒'), findsOneWidget);
     expect(find.text('距下一级还差 100 经验'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('unit-2')));
     await t.pumpAndSettle();
-    expect(find.text('三年级上册 · 第一单元'), findsOneWidget, reason: '未开放的单元点不进去');
+    expect(find.text('${_toc.volumeName} · ${chineseUnitLabel(1)}'), findsOneWidget, reason: '未开放的单元点不进去');
 
     await s.clearUnit(1);
     debugPrint('[playtest] 第 1 单元作答 ${s.answers} 次');
     expect(find.textContaining('单元阅读已完成'), findsOneWidget);
-    expect(find.text('第一单元 ✓'), findsOneWidget);
-    expect(find.text('第二单元'), findsOneWidget);
+    expect(find.text('${chineseUnitLabel(1)} ✓'), findsOneWidget);
+    expect(find.text(chineseUnitLabel(2)), findsOneWidget);
     final xpText = find.textContaining('距下一级还差');
     final xpLine = t.widget<Text>(xpText).data!;
     debugPrint('[playtest] 第 1 单元后：$xpLine');
@@ -209,7 +209,7 @@ void main() {
     // 进入第 2 单元：题目与剧情随单元变化
     await t.tap(find.byKey(const ValueKey('unit-2')));
     await t.pumpAndSettle();
-    expect(find.text('三年级上册 · 第二单元'), findsOneWidget);
+    expect(find.text('${_toc.volumeName} · ${chineseUnitLabel(2)}'), findsOneWidget);
     expect(find.byKey(const ValueKey('story-ch4')), findsNothing);
     expect(find.byKey(const ValueKey('story-ch1')), findsNothing);
     final before = s.answers;
@@ -225,7 +225,7 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await t.pumpWidget(_app(storage));
     await t.pumpAndSettle();
-    expect(find.text('第一单元 ✓'), findsOneWidget);
+    expect(find.text('${chineseUnitLabel(1)} ✓'), findsOneWidget);
     expect(t.widget<Text>(find.textContaining('距下一级还差')).data, xpNow);
   });
 
