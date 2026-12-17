@@ -15,7 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'lesson_nav.dart';
 
 // 与 hub 打包的资源同一文件，确保 k004–k006 能经入口进入。
-final _source = File('assets/data/math-g3-unit01-items.json')
+final _source = File('assets/pep/g3a/data/math-g3-unit01-items.json')
     .readAsStringSync();
 
 Widget _host({required VoidCallback onExit}) => MaterialApp(

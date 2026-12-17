@@ -25,8 +25,8 @@ flutter:
   assets:
     - assets/editions.json
     - assets/pep/g3a/
-    - assets/data/
-    - assets/learn/
+    - assets/pep/g3a/data/
+    - assets/pep/g3a/learn/
     - assets/images/shishi/
     - assets/images/shishi/2.0x/
     - assets/images/shishi/3.0x/

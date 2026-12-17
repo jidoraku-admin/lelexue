@@ -29,7 +29,7 @@ Widget _app({
     playIsland1Intro: false,
     unlockAllLessons: unlockAll,
     storage: storage,
-    extraAssets: {'assets/learn/unit01.json': _learnJson},
+    extraAssets: {'assets/pep/g3a/learn/unit01.json': _learnJson},
   ),
 );
 

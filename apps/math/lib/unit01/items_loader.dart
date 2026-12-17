@@ -1,4 +1,4 @@
-// 从 assets/data/math-g3-unit01-items.json 读取第 1 单元题目（#3，S-13-c）。
+// 从 assets/pep/g3a/data/math-g3-unit01-items.json 读取第 1 单元题目（#3，S-13-c）。
 // 数据为共通题目契约 v1 结构（字段映射见 apps/math/docs/ch01-question-mapping.md）。
 // 只做结构与格式校验，不改写题干和答案；数据内容的正确性由数学复核负责。
 // 对外仍是 Unit01Item：id 取 knowledgePoints[0]（k00N），game 取 itemType 去掉 `math.` 前缀。

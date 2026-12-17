@@ -56,7 +56,7 @@ void main() {
   });
 
   test('题干、选项、答案、hint 与现有 k001 一致', () {
-    final source = File('assets/data/math-g3-unit01-items.json')
+    final source = File('assets/pep/g3a/data/math-g3-unit01-items.json')
         .readAsStringSync();
     final kp = (example['knowledgePoints'] as List).first as String;
     final k001 = parseUnit01Items(source).firstWhere((i) => i.id == kp);

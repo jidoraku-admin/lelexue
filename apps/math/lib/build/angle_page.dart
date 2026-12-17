@@ -10,7 +10,7 @@ import '../mastery/mastery_tracker.dart';
 import 'angle_judge.dart';
 
 const String angleItemsAssetPath =
-    'assets/data/math-g3-unit05-build-items.json';
+    'assets/pep/g3a/data/math-g3-unit05-build-items.json';
 
 const String angleRightKind = 'right-card';
 const String angleHalfKind = 'half-card';

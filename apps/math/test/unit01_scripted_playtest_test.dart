@@ -19,7 +19,7 @@ import 'package:shared/progress/progress_store.dart';
 // 时长为虚拟时钟：每题思考 8 秒、读答错提示 5 秒，动画按实际时长播完或立即跳过。
 // 记录见 apps/math/docs/unit01-playtest-record.md 第二节与 #191。
 
-final _source = File('assets/data/math-g3-unit01-items.json')
+final _source = File('assets/pep/g3a/data/math-g3-unit01-items.json')
     .readAsStringSync();
 final _items = parseUnit01Items(_source);
 

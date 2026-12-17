@@ -308,12 +308,11 @@ class _MathEntryState extends State<MathEntry> {
     );
   }
 
-  // MA-46-b：学习数据 assets/learn/unitNN.json；读不到返回 null，课页不显示「学」。
+  // MA-46-b：学习数据 assets/pep/g3a/learn/unitNN.json；读不到返回 null，课页不显示「学」。
   Future<String?> _readLearnSource(int unitNo) async {
     try {
       final read = widget.loadAsset ?? loadMathAsset;
-      final no = unitNo.toString().padLeft(2, '0');
-      return await read('assets/learn/unit$no.json');
+      return await read(MathCatalogRegistry.current.learnAssetPath(unitNo));
     } catch (_) {
       return null;
     }

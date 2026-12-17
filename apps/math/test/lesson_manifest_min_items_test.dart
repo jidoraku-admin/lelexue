@@ -65,7 +65,7 @@ void main() {
     test('${e.key}：每课合计 ≥5 题，每个知识点 ≥3 题（全 7 单元）', () {
       for (var u = 1; u <= 7; u++) {
         final counts = _count(
-          'assets/data/math-g3-unit${_p(u)}-${e.value}.json',
+          'assets/pep/g3a/data/math-g3-unit${_p(u)}-${e.value}.json',
         );
         for (final l in lessonsOfUnit(u)) {
           var total = 0;
@@ -91,7 +91,7 @@ void main() {
   test('搭建类：该课有搭建题时合计 ≥3 题（全单元）', () {
     for (var u = 1; u <= 7; u++) {
       final counts = _count(
-        'assets/data/math-g3-unit${_p(u)}-build-items.json',
+        'assets/pep/g3a/data/math-g3-unit${_p(u)}-build-items.json',
       );
       if (counts.isEmpty) continue;
       for (final l in lessonsOfUnit(u)) {

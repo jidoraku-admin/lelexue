@@ -10,7 +10,7 @@ import '../mastery/mastery_tracker.dart';
 import 'length_judge.dart';
 
 const String lengthItemsAssetPath =
-    'assets/data/math-g3-unit03-build-items.json';
+    'assets/pep/g3a/data/math-g3-unit03-build-items.json';
 
 // —— 适配共通 DragBuild：数据与判定规则在 length_judge.dart（#2758），此处只做拖拽配置与反馈文案 ——
 const String lengthKind = 'bar';

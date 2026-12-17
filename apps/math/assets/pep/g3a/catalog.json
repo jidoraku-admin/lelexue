@@ -8,8 +8,8 @@
     {
       "no": 1,
       "title": "观察物体",
-      "dataFile": "assets/data/math-g3-unit01-items.json",
-      "applyDataFile": "assets/data/math-g3-unit01-apply-items.json",
+      "dataFile": "assets/pep/g3a/data/math-g3-unit01-items.json",
+      "applyDataFile": "assets/pep/g3a/data/math-g3-unit01-apply-items.json",
       "allowedGames": [
         "apply_choice",
         "match_viewpoint",
@@ -53,8 +53,8 @@
     {
       "no": 2,
       "title": "混合运算",
-      "dataFile": "assets/data/math-g3-unit02-items.json",
-      "applyDataFile": "assets/data/math-g3-unit02-apply-items.json",
+      "dataFile": "assets/pep/g3a/data/math-g3-unit02-items.json",
+      "applyDataFile": "assets/pep/g3a/data/math-g3-unit02-apply-items.json",
       "allowedGames": [
         "apply_choice",
         "observe_choice"
@@ -137,8 +137,8 @@
     {
       "no": 3,
       "title": "毫米、分米和千米",
-      "dataFile": "assets/data/math-g3-unit03-items.json",
-      "applyDataFile": "assets/data/math-g3-unit03-apply-items.json",
+      "dataFile": "assets/pep/g3a/data/math-g3-unit03-items.json",
+      "applyDataFile": "assets/pep/g3a/data/math-g3-unit03-apply-items.json",
       "allowedGames": [
         "apply_choice",
         "observe_choice"
@@ -215,8 +215,8 @@
     {
       "no": 4,
       "title": "多位数乘一位数",
-      "dataFile": "assets/data/math-g3-unit04-items.json",
-      "applyDataFile": "assets/data/math-g3-unit04-apply-items.json",
+      "dataFile": "assets/pep/g3a/data/math-g3-unit04-items.json",
+      "applyDataFile": "assets/pep/g3a/data/math-g3-unit04-apply-items.json",
       "allowedGames": [
         "apply_choice",
         "observe_choice"
@@ -308,8 +308,8 @@
     {
       "no": 5,
       "title": "线和角",
-      "dataFile": "assets/data/math-g3-unit05-items.json",
-      "applyDataFile": "assets/data/math-g3-unit05-apply-items.json",
+      "dataFile": "assets/pep/g3a/data/math-g3-unit05-items.json",
+      "applyDataFile": "assets/pep/g3a/data/math-g3-unit05-apply-items.json",
       "allowedGames": [
         "apply_choice",
         "observe_choice"
@@ -376,8 +376,8 @@
     {
       "no": 6,
       "title": "分数的初步认识",
-      "dataFile": "assets/data/math-g3-unit06-items.json",
-      "applyDataFile": "assets/data/math-g3-unit06-apply-items.json",
+      "dataFile": "assets/pep/g3a/data/math-g3-unit06-items.json",
+      "applyDataFile": "assets/pep/g3a/data/math-g3-unit06-apply-items.json",
       "allowedGames": [
         "apply_choice",
         "observe_choice"
@@ -452,8 +452,8 @@
     {
       "no": 7,
       "title": "复习与关联",
-      "dataFile": "assets/data/math-g3-unit07-items.json",
-      "applyDataFile": "assets/data/math-g3-unit07-apply-items.json",
+      "dataFile": "assets/pep/g3a/data/math-g3-unit07-items.json",
+      "applyDataFile": "assets/pep/g3a/data/math-g3-unit07-apply-items.json",
       "allowedGames": [
         "apply_choice",
         "observe_choice"

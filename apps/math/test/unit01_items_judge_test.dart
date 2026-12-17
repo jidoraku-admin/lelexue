@@ -7,7 +7,7 @@ import 'package:lelexue_math/unit01/judge.dart';
 // MA-04-d：k001–k006 经 items_loader 与 judge 的接入校验（#3）。
 // 直接读取应用实际打包的资源文件（测试运行目录为 apps/math），
 // 并确认它与 docs/data 中的源数据一致，防止两份数据漂移。
-const _assetPath = 'assets/data/math-g3-unit01-items.json';
+const _assetPath = 'assets/pep/g3a/data/math-g3-unit01-items.json';
 const _sourcePath = '../../docs/data/math-g3-unit01-items.json';
 
 void main() {

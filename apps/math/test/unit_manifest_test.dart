@@ -72,7 +72,7 @@ void main() {
   });
 
   test('MA-17：第 2 岛数据与 docs/data 同源，66 题、11 个知识点各 6 题', () {
-    final asset = File('assets/data/math-g3-unit02-items.json')
+    final asset = File('assets/pep/g3a/data/math-g3-unit02-items.json')
         .readAsStringSync();
     expect(
       asset,
@@ -94,7 +94,7 @@ void main() {
   });
 
   test('MA-19-3b：第 3 岛数据与 docs/data 同源，66 题、11 个知识点各 6 题', () {
-    final asset = File('assets/data/math-g3-unit03-items.json')
+    final asset = File('assets/pep/g3a/data/math-g3-unit03-items.json')
         .readAsStringSync();
     expect(
       asset,
@@ -116,7 +116,7 @@ void main() {
   });
 
   testWidgets('第 3 岛按清单加载题目', (tester) async {
-    final source = File('assets/data/math-g3-unit03-items.json')
+    final source = File('assets/pep/g3a/data/math-g3-unit03-items.json')
         .readAsStringSync();
     await tester.pumpWidget(
       MaterialApp(
@@ -131,7 +131,7 @@ void main() {
   });
 
   test('MA-19-4b：第 4 岛数据与 docs/data 同源，72 题、12 个知识点各 6 题', () {
-    final asset = File('assets/data/math-g3-unit04-items.json')
+    final asset = File('assets/pep/g3a/data/math-g3-unit04-items.json')
         .readAsStringSync();
     expect(
       jsonDecode(asset),
@@ -155,7 +155,7 @@ void main() {
   });
 
   test('MA-19-5b：第 5 岛数据与 docs/data 同源，54 题、9 个知识点各 6 题', () {
-    final asset = File('assets/data/math-g3-unit05-items.json')
+    final asset = File('assets/pep/g3a/data/math-g3-unit05-items.json')
         .readAsStringSync();
     expect(
       jsonDecode(asset),
@@ -179,7 +179,7 @@ void main() {
   });
 
   test('MA-19-6b：第 6 岛数据与 docs/data 同源，60 题、10 个知识点各 6 题', () {
-    final asset = File('assets/data/math-g3-unit06-items.json')
+    final asset = File('assets/pep/g3a/data/math-g3-unit06-items.json')
         .readAsStringSync();
     expect(
       jsonDecode(asset),
@@ -203,7 +203,7 @@ void main() {
   });
 
   test('MA-19-7b：第 7 岛数据与 docs/data 同源，78 题、13 个知识点各 6 题', () {
-    final asset = File('assets/data/math-g3-unit07-items.json')
+    final asset = File('assets/pep/g3a/data/math-g3-unit07-items.json')
         .readAsStringSync();
     expect(
       jsonDecode(asset),
@@ -227,7 +227,7 @@ void main() {
   });
 
   testWidgets('第 2 岛按清单加载题目', (tester) async {
-    final source = File('assets/data/math-g3-unit02-items.json')
+    final source = File('assets/pep/g3a/data/math-g3-unit02-items.json')
         .readAsStringSync();
     await tester.pumpWidget(
       MaterialApp(

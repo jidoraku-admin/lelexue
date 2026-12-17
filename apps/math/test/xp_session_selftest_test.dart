@@ -12,7 +12,7 @@ import 'package:shared/core/core.dart';
 import 'lesson_nav.dart';
 
 // MA-07-d 自测：升级特效在会话内的触发与收尾；视觉健康验收（0043）。
-final _source = File('assets/data/math-g3-unit01-items.json')
+final _source = File('assets/pep/g3a/data/math-g3-unit01-items.json')
     .readAsStringSync();
 
 Future<void> _pumpEntry(WidgetTester tester) async {
@@ -23,7 +23,7 @@ Future<void> _pumpEntry(WidgetTester tester) async {
         onExit: () {},
         loadUnit01Source: () async => _source,
         // 旧练习测试不走「先学后练」：学习数据置空。
-        loadAsset: (f) async => f.startsWith('assets/learn/')
+        loadAsset: (f) async => f.startsWith('assets/pep/g3a/learn/')
             ? '{"lessons":[]}'
             : File(f).readAsStringSync(),
         playIsland1Intro: false,

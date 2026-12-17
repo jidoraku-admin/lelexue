@@ -9,7 +9,7 @@ import 'package:lelexue_math/unit01/unit01_page.dart';
 // MA-03-f：观察选择（observe_choice）与 k002、k003、k005、k006 数据联调（#3，数学-10）。
 // 读取应用实际打包的题库资源，经 items_loader → Unit01Page → judge 走完整作答流程。
 // S-09-d 审计结论：第一单元无框架迁移项，故本测试不依赖 packages/shared 的玩法框架。
-const _assetPath = 'assets/data/math-g3-unit01-items.json';
+const _assetPath = 'assets/pep/g3a/data/math-g3-unit01-items.json';
 const _correct = '对啦！你已经会从不同的地方看啦。';
 
 void main() {

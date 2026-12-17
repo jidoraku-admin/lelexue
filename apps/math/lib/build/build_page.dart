@@ -14,7 +14,7 @@ import 'build_judge.dart';
 
 /// 搭建题资源路径（不含包前缀）。
 const String buildItemsAssetPath =
-    'assets/data/math-g3-unit01-build-items.json';
+    'assets/pep/g3a/data/math-g3-unit01-build-items.json';
 
 /// 读取资源后进入搭建练习；加载失败只提示，不影响选择题关卡。
 class BuildPracticeLoader extends StatelessWidget {

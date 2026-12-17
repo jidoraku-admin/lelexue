@@ -17,7 +17,7 @@ double _luminance(Color c) =>
 
 final _items =
     parseUnit01Items(
-          File('assets/data/math-g3-unit01-items.json').readAsStringSync(),
+          File('assets/pep/g3a/data/math-g3-unit01-items.json').readAsStringSync(),
         )
         .where((i) => i.game == 'match_viewpoint')
         .fold<List<Unit01Item>>([], (acc, i) {
