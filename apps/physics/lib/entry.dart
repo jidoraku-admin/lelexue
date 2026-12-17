@@ -39,7 +39,6 @@ import 'ch05_workshop_telescope.dart';
 import 'ch05_workshop_telescope_page.dart';
 import 'ch02_workshop_soundproof_page.dart';
 import 'story/race_story.dart' show StorySegment;
-import 'story/mirror_maze_story.dart';
 import 'story/story_data.dart';
 import 'choice_level_page.dart';
 import 'core/catalog.dart';
@@ -324,13 +323,15 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       }
       if (!mounted) return;
     }
-    // 第五、六章故事同样读自 assets/pep/g8a/data/story-*.json（PH-IN-24）；读取失败则不挂故事。
+    // 镜子迷宫、第五、六章故事读自 assets/pep/g8a/data/story-*.json（PH-IN-24）；读取失败则不挂故事。
     List<StorySegment>? chapterStory;
-    if (entry.id.startsWith('ch05-') || entry.id.startsWith('ch06-')) {
+    if (entry.id.startsWith('ch04-') || entry.id.startsWith('ch05-') || entry.id.startsWith('ch06-')) {
       try {
-        chapterStory = await (entry.id.startsWith('ch05-')
-            ? loadGardenStory()
-            : loadGemStory());
+        chapterStory = await (entry.id.startsWith('ch04-')
+            ? loadMirrorMazeStory()
+            : entry.id.startsWith('ch05-')
+                ? loadGardenStory()
+                : loadGemStory());
       } catch (_) {
         chapterStory = null;
       }
@@ -380,7 +381,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             'ch06-mass-density' => chapterStory?[1],
             'ch06-density-calculation' => chapterStory?[2],
             // 第四章「镜子迷宫」、第五章「显微花园」动画故事（PH-406、PH-504）。
-            'ch04-application' => mirrorMazeStory[0],
+            'ch04-application' => chapterStory?[0],
             'ch05-lens-concept' => chapterStory?[0],
             'ch05-lens-application' => chapterStory?[3],
             _ => null,
