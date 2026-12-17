@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
 
+import '../domain/lesson_learn.dart';
 import '../domain/unit_data.dart';
 import '../domain/word_chain_session.dart';
 import 'asset_paths.dart';
@@ -72,4 +73,33 @@ Future<List<WordChainRound>> loadWordChainRounds(
     }
   }
   throw lastError!;
+}
+
+/// 第 [unit] 单元学习数据的资源键（CH-66-b/c）。
+List<String> learnAssetKeys(
+  int unit, {
+  String edition = defaultChineseEdition,
+  String volume = defaultChineseVolume,
+}) => chineseAssetKeys(
+  'chinese-learn-unit$unit.json',
+  edition: edition,
+  volume: volume,
+);
+
+/// 读取第 [unit] 单元学习数据；没有该单元数据时返回 null（不拦练习）。
+Future<UnitLearn?> loadUnitLearn(
+  int unit, [
+  AssetBundle? bundle,
+  String edition = defaultChineseEdition,
+  String volume = defaultChineseVolume,
+]) async {
+  final b = bundle ?? rootBundle;
+  for (final key in learnAssetKeys(unit, edition: edition, volume: volume)) {
+    try {
+      return UnitLearn.fromJson(
+        jsonDecode(await b.loadString(key)) as Map<String, dynamic>,
+      );
+    } catch (_) {}
+  }
+  return null;
 }

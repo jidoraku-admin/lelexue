@@ -1,0 +1,221 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../domain/lesson_learn.dart';
+
+/// CH-66-b：每课「学习关」。一屏只做一件事，可上一屏、下一屏、跳过；
+/// 小检查答错重放对应屏，第二次答错也放行（不卡人）；末屏为本课要点，点「完成」才算学完。
+class LearnPage extends StatefulWidget {
+  const LearnPage({super.key, required this.lesson, required this.onComplete});
+
+  final LessonLearn lesson;
+
+  /// 学完（到本课要点点「完成」）时回调一次，由入口写 `lesson<N>.learn`。
+  final VoidCallback onComplete;
+
+  @override
+  State<LearnPage> createState() => _LearnPageState();
+}
+
+class _LearnPageState extends State<LearnPage> {
+  int _i = 0;
+  int? _chosen;
+  int _wrong = 0;
+  bool _done = false;
+
+  int get _count => widget.lesson.screens.length + 1; // 末屏为本课要点
+  bool get _isSummary => _i == _count - 1;
+
+  void _go(int i) => setState(() {
+    _i = i.clamp(0, _count - 1);
+    _chosen = null;
+    _wrong = 0;
+  });
+
+  void _finish() {
+    if (!_done) {
+      _done = true;
+      widget.onComplete();
+    }
+    Navigator.of(context).maybePop();
+  }
+
+  void _answer(LearnScreen s, int idx) {
+    final back = checkReplayTarget(s, idx, _i);
+    setState(() {
+      _chosen = idx;
+      if (back != null) _wrong++;
+    });
+  }
+
+  Widget _body() {
+    if (_isSummary) {
+      return Column(
+        key: const ValueKey('learn-summary'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('本课要点', style: TextStyle(fontSize: 20)),
+          const SizedBox(height: 12),
+          for (final p in widget.lesson.keyPoints)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text('• $p', style: const TextStyle(fontSize: 16)),
+            ),
+        ],
+      );
+    }
+    final s = widget.lesson.screens[_i];
+    return Column(
+      key: ValueKey('learn-screen-$_i'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(s.text, style: const TextStyle(fontSize: 18)),
+        if (s.chars.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            children: [
+              for (final c in s.chars)
+                Text(c, style: const TextStyle(fontSize: 36)),
+            ],
+          ),
+        ],
+        if (s.hint != null) ...[
+          const SizedBox(height: 12),
+          Text(s.hint!, style: const TextStyle(fontSize: 15)),
+        ],
+        if (s.isCheck) ..._checkBody(s),
+      ],
+    );
+  }
+
+  List<Widget> _checkBody(LearnScreen s) {
+    final back = _chosen == null ? null : checkReplayTarget(s, _chosen!, _i);
+    return [
+      const SizedBox(height: 12),
+      for (var k = 0; k < s.options.length; k++)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: OutlinedButton(
+            key: ValueKey('learn-option-$k'),
+            onPressed: _chosen == s.answerIndex ? null : () => _answer(s, k),
+            child: Text(s.options[k]),
+          ),
+        ),
+      if (_chosen != null && back == null)
+        const Text('答对了！', key: ValueKey('learn-check-right')),
+      if (back != null) ...[
+        Text(
+          _wrong >= 2 ? '没关系，我们继续往下学。' : '再看一看前面的内容，再试一次。',
+          key: const ValueKey('learn-check-wrong'),
+        ),
+        if (_wrong < 2)
+          TextButton(
+            key: const ValueKey('learn-replay'),
+            onPressed: () => _go(back),
+            child: const Text('回去再看一看'),
+          ),
+      ],
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('学 · ${widget.lesson.title}')),
+      body: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 840),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  '${_i + 1} / $_count',
+                  key: const ValueKey('learn-progress'),
+                ),
+                const SizedBox(height: 12),
+                Expanded(child: SingleChildScrollView(child: _body())),
+                Row(
+                  children: [
+                    TextButton(
+                      key: const ValueKey('learn-prev'),
+                      onPressed: _i == 0 ? null : () => _go(_i - 1),
+                      child: const Text('上一屏'),
+                    ),
+                    TextButton(
+                      key: const ValueKey('learn-skip'),
+                      onPressed: () => _go(_count - 1),
+                      child: const Text('跳到要点'),
+                    ),
+                    const Spacer(),
+                    if (_isSummary)
+                      ElevatedButton(
+                        key: const ValueKey('learn-finish'),
+                        onPressed: _finish,
+                        child: const Text('完成'),
+                      )
+                    else
+                      ElevatedButton(
+                        key: const ValueKey('learn-next'),
+                        onPressed: () => _go(_i + 1),
+                        child: const Text('下一屏'),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 知识卡册：每个已学完的课一张要点卡。
+class KnowledgeCardBookPage extends StatelessWidget {
+  const KnowledgeCardBookPage({
+    super.key,
+    required this.lessons,
+    required this.learned,
+  });
+
+  final List<LessonLearn> lessons;
+  final bool Function(int lesson) learned;
+
+  @override
+  Widget build(BuildContext context) {
+    final cards = [
+      for (final l in lessons)
+        if (learned(l.lesson)) l,
+    ];
+    return Scaffold(
+      appBar: AppBar(title: const Text('知识卡册')),
+      body: cards.isEmpty
+          ? const Center(
+              child: Text('学完一课就能收到一张要点卡', key: ValueKey('cards-empty')),
+            )
+          : ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                for (final l in cards)
+                  Card(
+                    key: ValueKey('card-${l.lesson}'),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(l.title, style: const TextStyle(fontSize: 18)),
+                          for (final p in l.keyPoints) Text('• $p'),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+    );
+  }
+}
