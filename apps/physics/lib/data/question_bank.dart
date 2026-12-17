@@ -78,9 +78,12 @@ class BankItem {
 
 /// 一个题库文件。
 class QuestionBank {
-  const QuestionBank(this.id, this.items);
+  const QuestionBank(this.id, this.items, {this.texts = const {}});
 
   final String id;
+
+  /// 本关文案（灯灯鼓励、反馈等），来自题库文件的 `texts`，可为空。
+  final Map<String, String> texts;
   final List<BankItem> items;
 }
 
@@ -152,7 +155,14 @@ class QuestionBankLoader {
       }
       items.add(item);
     }
-    return QuestionBank(id, items);
+    final rawTexts = root['texts'];
+    final texts = <String, String>{};
+    if (rawTexts != null) {
+      for (final e in _obj(rawTexts, 'texts').entries) {
+        texts[e.key] = _str(e.value, 'texts.${e.key}');
+      }
+    }
+    return QuestionBank(id, items, texts: texts);
   }
 
   String _firstKnowledgePoint(Object? v) =>

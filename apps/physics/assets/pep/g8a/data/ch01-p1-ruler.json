@@ -1,5 +1,13 @@
 {
   "bank": "physics.g8.v1.u01.p1",
+  "texts": {
+    "lampFirstCorrect": "第一次读对了！赛道的计时器亮起来了，继续！",
+    "lampCorrect": "读对了，继续！",
+    "lampWrongHint": "刻度尺要先看分度值，再从零刻线（或某一整刻线）数到物体另一端。",
+    "feedbackFirstCorrect": "第一次读对了！灯灯：「赛道的计时器亮起来了，继续！」",
+    "feedbackCorrect": "读数正确。灯灯：「你找到了正确的刻度！」",
+    "feedbackWrong": "灯灯：「这把尺子的分度值是多少？」"
+  },
   "items": [
     {
       "id": "physics.g8.v1.u01.i101", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",

@@ -26,7 +26,7 @@ class PhysicsFirstSliceApp extends StatelessWidget {
       title: '乐乐学 · 物理',
       theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
       builder: (_, child) => PhysicsContentWidth(child: child!),
-      home: Ch01Loader(builder: (_, q) => FirstSlicePage(questions: q.p1, knowledgePointId: q.p1KnowledgePointId)),
+      home: Ch01Loader(builder: (_, q) => FirstSlicePage(questions: q.p1, knowledgePointId: q.p1KnowledgePointId, texts: q.p1Texts)),
     );
   }
 }
@@ -36,12 +36,16 @@ class FirstSlicePage extends StatefulWidget {
     super.key,
     required this.questions,
     this.knowledgePointId = '',
+    this.texts = const {},
   });
 
   final List<SliceQuestion> questions;
 
   /// 本关知识点 id，来自题库数据。
   final String knowledgePointId;
+
+  /// 本关文案，来自题库数据 `texts`。
+  final Map<String, String> texts;
 
   @override
   State<FirstSlicePage> createState() => _FirstSlicePageState();
@@ -71,6 +75,8 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
   SliceQuestion get _q => widget.questions[_index];
   bool get _finished => _index >= widget.questions.length;
 
+  String _t(String key) => widget.texts[key] ?? '';
+
   void _submit({double? answerCm}) {
     final correct = judgeQuestion(_q, answerCm: answerCm);
     final correctCount =
@@ -80,10 +86,10 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
     _lamp.fire(
       correct ? LampEvent.onCorrect : LampEvent.onWrong,
       text: cue == SfxCue.firstCorrect
-          ? kLampFirstCorrectText
+          ? _t('lampFirstCorrect')
           : correct
-          ? '读对了，继续！'
-          : lampWrongText('刻度尺要先看分度值，再从零刻线（或某一整刻线）数到物体另一端。'),
+          ? _t('lampCorrect')
+          : lampWrongText(_t('lampWrongHint')),
     );
     setState(() {
       _rulerResults.add(correct);
@@ -91,10 +97,10 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
       // 设计稿 §7.1 第 3 步：第一次正确读数给出即时反馈（音效见 lib/audio/sfx_cues.dart）。
       final firstCorrect = correct && _rulerResults.where((r) => r).length == 1;
       _feedback = firstCorrect
-          ? '第一次读对了！灯灯：「赛道的计时器亮起来了，继续！」'
+          ? _t('feedbackFirstCorrect')
           : correct
-          ? '读数正确。灯灯：「你找到了正确的刻度！」'
-          : '灯灯：「这把尺子的分度值是多少？」';
+          ? _t('feedbackCorrect')
+          : _t('feedbackWrong');
     });
   }
 
