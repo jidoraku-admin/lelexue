@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:lelexue_physics/core/catalog.dart';
 import 'package:lelexue_physics/data/server_sync.dart';
 import 'package:lelexue_physics/entry.dart';
 import 'package:lelexue_physics/core/chapter_progress.dart';
@@ -251,9 +252,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(gets.single.headers['Authorization'], 'Bearer tok-p');
       expect(gets.single.url.path, '/api/data-platform/progress/snapshots');
+      // PH-IN-25：进度存在带版本与册的 scope 下。
       final saved = await ChapterProgressRepository(
         storage,
         userId: user,
+        scopeSuffix: PhysicsCatalog.current.scopeSuffix,
       ).load();
       expect(saved.bosses, {1, 2});
       await tester.pumpWidget(const SizedBox());
