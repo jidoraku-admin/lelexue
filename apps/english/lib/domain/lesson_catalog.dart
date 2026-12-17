@@ -312,3 +312,30 @@ bool lessonNeedsLearnFirst(
   if (unlockAll || !hasLearnContent) return false;
   return !lessonLearned(p, lesson, unit: unit);
 }
+
+/// 课站点三盏灯：学、练、闯（EN-T-247，设计 §4）。灯只显示状态，不阻挡进入。
+class LessonLights {
+  const LessonLights({
+    required this.learn,
+    required this.practice,
+    required this.challenge,
+  });
+
+  /// 学：学习关已完成（或老用户该课已有星级）。
+  final bool learn;
+
+  /// 练：本课各练习步骤均 ≥1★。
+  final bool practice;
+
+  /// 闯：本课对话闯关已通关。
+  final bool challenge;
+
+  int get litCount => [learn, practice, challenge].where((e) => e).length;
+}
+
+LessonLights lessonLights(Progress p, Lesson lesson, {Unit? unit}) =>
+    LessonLights(
+      learn: lessonLearned(p, lesson, unit: unit),
+      practice: lessonStars(p, lesson, unit: unit) > 0,
+      challenge: p.hasChallenged(lesson.number),
+    );
