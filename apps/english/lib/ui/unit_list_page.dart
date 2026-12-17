@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/analytics_recorder.dart';
 import '../data/first_launch_store.dart';
+import '../data/progress_pull_scope.dart';
 import '../data/progress_store.dart';
 import '../data/unit_index.dart';
 import '../data/unit_repository.dart';
@@ -257,8 +258,16 @@ class _UnitListPageState extends State<UnitListPage> {
     });
   }
 
+  // 服务端进度取回合并后（EN-T-257）清掉锁定缓存，让单元列表重新读取本地进度。
+  int _pullGeneration = 0;
+
   @override
   Widget build(BuildContext context) {
+    final generation = ProgressRefresh.generationOf(context);
+    if (generation != _pullGeneration) {
+      _pullGeneration = generation;
+      _locks.clear();
+    }
     return Scaffold(
       appBar: AppBar(
         title: const Text('乐乐学 · 英语（人教版三年级上）'),

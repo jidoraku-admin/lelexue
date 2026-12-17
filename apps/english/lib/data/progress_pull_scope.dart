@@ -1,0 +1,106 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/progress/progress_pull.dart';
+
+import 'progress_pull.dart';
+import 'unit_index.dart';
+
+/// 进入学科后从服务端取回进度并合并到本地（EN-T-257，hub-contract.md 第 10 节）。
+///
+/// - [client] 为 null 或 [userId] 返回 null 时什么都不做；无令牌、断网、401 等由取回客户端处理，
+///   一律保留本地进度，不阻塞进入学科；
+/// - 合并有变化时递增 [ProgressRefresh]，单元地图据此重新读取进度；
+/// - 对子树暴露取回完成的 Future，进度上传（[ProgressSyncScope]）等它完成后再补传，
+///   避免本地旧数据先覆盖服务端的新进度。
+class ProgressPullScope extends StatefulWidget {
+  const ProgressPullScope({
+    super.key,
+    required this.client,
+    required this.userId,
+    required this.child,
+    this.unitCodes,
+  });
+
+  final ProgressPullClient? client;
+  final String? Function() userId;
+  final Widget child;
+
+  /// 测试用：指定本科单元代码；默认读单元索引。
+  final Future<List<String>> Function()? unitCodes;
+
+  /// 取回（含合并）完成的 Future；没有该作用域或未取回时为已完成。
+  static Future<void> doneOf(BuildContext context) {
+    final w = context.getInheritedWidgetOfExactType<_PullGate>();
+    return w?.done ?? Future<void>.value();
+  }
+
+  @override
+  State<ProgressPullScope> createState() => _ProgressPullScopeState();
+}
+
+class _ProgressPullScopeState extends State<ProgressPullScope> {
+  final ValueNotifier<int> _generation = ValueNotifier<int>(0);
+  late final Future<void> _done = _pull();
+
+  @override
+  void initState() {
+    super.initState();
+    _done.ignore(); // late final 首次读取时触发一次取回。
+  }
+
+  @override
+  void dispose() {
+    _generation.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pull() async {
+    final client = widget.client;
+    if (client == null || widget.userId() == null) return;
+    try {
+      final codes = await (widget.unitCodes ?? _indexCodes)();
+      final changed = await pullAndMergeProgress(
+        client: client,
+        unitCodes: codes,
+      );
+      if (changed.isNotEmpty && mounted) _generation.value++;
+    } catch (_) {
+      // 取回失败不影响学习，下次进入再取。
+    }
+  }
+
+  static Future<List<String>> _indexCodes() async => [
+    for (final u in await const UnitIndex().load()) u.code,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return _PullGate(
+      done: _done,
+      child: ProgressRefresh(notifier: _generation, child: widget.child),
+    );
+  }
+}
+
+class _PullGate extends InheritedWidget {
+  const _PullGate({required this.done, required super.child});
+
+  final Future<void> done;
+
+  @override
+  bool updateShouldNotify(_PullGate old) => false;
+}
+
+/// 取回合并后的刷新信号：值变化表示本地进度已被服务端进度更新。
+class ProgressRefresh extends InheritedNotifier<ValueNotifier<int>> {
+  const ProgressRefresh({
+    super.key,
+    required ValueNotifier<int> super.notifier,
+    required super.child,
+  });
+
+  /// 读取当前代数并订阅变化；没有取回作用域时返回 0。
+  static int generationOf(BuildContext context) {
+    final w = context.dependOnInheritedWidgetOfExactType<ProgressRefresh>();
+    return w?.notifier?.value ?? 0;
+  }
+}
