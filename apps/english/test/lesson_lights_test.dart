@@ -40,6 +40,7 @@ void main() {
     await tester.pumpAndSettle();
     for (var n = 1; n <= 3; n++) {
       final lights = find.byKey(ValueKey<String>('lights-$n'));
+      await tester.scrollUntilVisible(lights, 200);
       expect(lights, findsOneWidget);
       for (final t in ['学', '练', '闯']) {
         expect(
