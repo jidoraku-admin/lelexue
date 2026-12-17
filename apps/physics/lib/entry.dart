@@ -284,9 +284,13 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       level = await _repository.loadLevel(entry);
     } on Object {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('「${entry.entryLabel}」数据读取失败。')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            '「${PhysicsCatalog.current.levelDisplayLabel(entry.id, entry.entryLabel)}」数据读取失败。',
+          ),
+        ),
+      );
       return;
     }
     if (!mounted) return;
@@ -440,9 +444,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   // 合并题库在多节出现时，入口名后加节名，避免同名重复（PH-IN-11）。
   String _levelLabel(LevelIndexEntry e, int lesson) {
-    if (!lessonExtra.containsKey(e.id)) return e.entryLabel;
+    final label = PhysicsCatalog.current.levelDisplayLabel(e.id, e.entryLabel);
+    if (!lessonExtra.containsKey(e.id)) return label;
     final ch = PhysicsCatalog.current.chapterOfLevel(e.id) ?? 1;
-    return '${e.entryLabel}（${physicsLessons[ch]![lesson - 1]}）';
+    return '$label（${physicsLessons[ch]![lesson - 1]}）';
   }
 
   // 各单元的入口步骤按目录 steps 顺序生成（PH-IN-21）；复习与 Boss 的 lesson 为 0，放章尾。
