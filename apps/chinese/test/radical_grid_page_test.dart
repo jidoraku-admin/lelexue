@@ -8,6 +8,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/ui/radical_grid_page.dart';
+import 'package:lelexue_chinese/ui/learn_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
@@ -60,7 +61,7 @@ void main() {
       expect(cardPos(tester, i.id), before[i.id]);
     }
     // 不限时：等多久都不扣生命、不上报。
-    expect(find.textContaining('生命 3'), findsOneWidget);
+    expect(find.textContaining('还可以试 3 次'), findsOneWidget);
     expect(answers, isEmpty);
   });
 
@@ -84,7 +85,7 @@ void main() {
     await tester.tap(card(d.id));
     await tester.pump();
     expect(answers.where((a) => !a.correct).length, 1);
-    expect(find.textContaining('生命 2'), findsOneWidget);
+    expect(find.textContaining('还可以试 2 次'), findsOneWidget);
     await tester.tap(card(d.id));
     await tester.pump();
     expect(answers.length, 1);
@@ -96,12 +97,15 @@ void main() {
     await tester.ensureVisible(card(d.id));
     await tester.tap(card(d.id));
     await tester.pump();
-    expect(find.text('这一轮结束了，再来一次吧'), findsOneWidget);
+    expect(find.text('没关系，先看一看讲解，再来一次'), findsOneWidget);
+    expect(find.textContaining('失败'), findsNothing);
+    expect(find.textContaining('生命'), findsNothing);
+    expect(find.byType(BackToLearnButton), findsOneWidget);
     await tester.ensureVisible(find.byKey(const ValueKey('pick-restart')));
     await tester.tap(find.byKey(const ValueKey('pick-restart')));
     await tester.pump();
     expect(find.byKey(const ValueKey('pick-restart')), findsNothing);
-    expect(find.textContaining('生命 1'), findsOneWidget);
+    expect(find.textContaining('还可以试 1 次'), findsOneWidget);
     expect(find.textContaining('已找到 0/'), findsOneWidget);
   });
 }

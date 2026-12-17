@@ -190,36 +190,47 @@ class _HubHomePageState extends State<HubHomePage> {
           HubAccountActions(auth: widget.auth),
         ],
       ),
-      body: Column(
-        children: [
-          DailyTaskCard(
-            controller: _tasks,
-            onLogin: () => Navigator.of(context).push(MaterialPageRoute<void>(
-              builder: (_) =>
-                  SubjectLoginPage(auth: widget.auth, subjectName: '乐乐学'),
-            )),
-            onStart: _startTask,
-          ),
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final columns = UiTokens.gridColumns(constraints.maxWidth);
-                return UiContentFrame(
-                  child: GridView.count(
+      // 整页纵向滚动：今日小任务卡在上，五科入口在下（ui-layout-visual.md §3）。
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final columns = UiTokens.gridColumns(constraints.maxWidth);
+          return UiContentFrame(
+            child: ListenableBuilder(
+              listenable: _tasks,
+              builder: (context, _) => ListView(
+                children: [
+                  DailyTaskCard(
+                    controller: _tasks,
+                    onLogin: () =>
+                        Navigator.of(context).push(MaterialPageRoute<void>(
+                      builder: (_) => SubjectLoginPage(
+                          auth: widget.auth, subjectName: '乐乐学'),
+                    )),
+                    onStart: _startTask,
+                  ),
+                  GridView.count(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
                     padding: const EdgeInsets.all(UiTokens.pagePadding),
                     crossAxisCount: columns,
                     crossAxisSpacing: 16,
                     mainAxisSpacing: 16,
                     childAspectRatio: 1.3,
                     children: [
-                      for (final m in subjectRegistry) _subjectCard(context, m),
+                      for (final m in subjectRegistry)
+                        _subjectCard(
+                          context,
+                          m,
+                          showDot: _tasks.view == DailyTaskView.hasTask &&
+                              _tasks.offer?.subject == m.code,
+                        ),
                     ],
                   ),
-                );
-              },
+                ],
+              ),
             ),
-          ),
-        ],
+          );
+        },
       ),
     );
   }
@@ -234,9 +245,11 @@ const Map<String, (IconData, Color)> _subjectStyle = {
   'chemistry': (Icons.science, Colors.green),
 };
 
-Widget _subjectCard(BuildContext context, SubjectModule module) {
+Widget _subjectCard(BuildContext context, SubjectModule module,
+    {bool showDot = false}) {
   final style = _subjectStyle[module.code.wireName];
   return SubjectCard(
+    showDot: showDot,
     name: module.displayName,
     icon: style?.$1 ?? Icons.school,
     color: style?.$2 ?? Theme.of(context).colorScheme.primary,
