@@ -1,0 +1,129 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "Unit 6",
+ "title": "Useful numbers",
+ "source": "人教版（PEP，吴欣主编）三年级上册 Unit 6 Useful numbers 单元主题与词汇；句型与知识点名称自写，不含课本原文",
+ "authored_by": "ai",
+ "validation": "not_checked",
+ "knowledgePoints": [
+  {
+   "id": "english.g3.pep.u06.k001",
+   "name": "问数量",
+   "pattern": "How many ___?"
+  },
+  {
+   "id": "english.g3.pep.u06.k002",
+   "name": "说数量",
+   "pattern": "I see ___."
+  },
+  {
+   "id": "english.g3.pep.u06.k003",
+   "name": "按顺序数数",
+   "pattern": "One, two, three."
+  },
+  {
+   "id": "english.g3.pep.u06.k004",
+   "name": "认读数字单词",
+   "pattern": "one–ten"
+  }
+ ],
+ "words": [
+  {
+   "en": "one",
+   "zh": "一"
+  },
+  {
+   "en": "two",
+   "zh": "二"
+  },
+  {
+   "en": "three",
+   "zh": "三"
+  },
+  {
+   "en": "four",
+   "zh": "四"
+  },
+  {
+   "en": "five",
+   "zh": "五"
+  },
+  {
+   "en": "six",
+   "zh": "六"
+  },
+  {
+   "en": "seven",
+   "zh": "七"
+  },
+  {
+   "en": "eight",
+   "zh": "八"
+  },
+  {
+   "en": "nine",
+   "zh": "九"
+  },
+  {
+   "en": "ten",
+   "zh": "十"
+  }
+ ],
+ "sentences": [
+  "How many?",
+  "I see three.",
+  "I see five.",
+  "I see seven.",
+  "I see ten.",
+  "One, two, three."
+ ],
+ "lessons": [
+  {
+   "lessonId": "u6-a",
+   "title": "One, two, three",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k003",
+    "english.g3.pep.u06.k004"
+   ],
+   "words": [
+    "one",
+    "two",
+    "three",
+    "four",
+    "five"
+   ]
+  },
+  {
+   "lessonId": "u6-b",
+   "title": "How many?",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001",
+    "english.g3.pep.u06.k002"
+   ],
+   "words": [
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten"
+   ]
+  },
+  {
+   "lessonId": "u6-c",
+   "title": "Useful numbers（复习）",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001",
+    "english.g3.pep.u06.k002",
+    "english.g3.pep.u06.k003"
+   ],
+   "words": [
+    "two",
+    "four",
+    "six",
+    "eight",
+    "ten"
+   ]
+  }
+ ]
+}
