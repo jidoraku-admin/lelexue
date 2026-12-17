@@ -6,6 +6,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'ch03_boss_logic.dart';
+import 'core/catalog.dart';
 import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
 import 'story/rest_reminder_banner.dart';
@@ -35,6 +36,9 @@ class _Ch03BossPageState extends State<Ch03BossPage> {
   _Phase _phase = _Phase.challenge;
   late Ch03BossAttempt _attempt = Ch03BossAttempt(widget.questions);
   int _index = 0;
+
+  /// 本章目录项（第三章）：章名与章号标签读目录，不写死。
+  CatalogUnit get _unit => PhysicsCatalog.current.unit(3);
   int? _chosen;
 
   List<Ch03BossPoint> _weak = const [];
@@ -126,7 +130,7 @@ class _Ch03BossPageState extends State<Ch03BossPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('第三章 物态变化 · 章 Boss'),
+        title: Text('${_unit.title} · 章 Boss'),
         actions: [
           TextButton(
             key: const Key('frost-story-open'),
@@ -289,7 +293,7 @@ class _Ch03BossPageState extends State<Ch03BossPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '击败 Boss！造成 ${_attempt.damage} 点伤害，通过第三章章 Boss。',
+          '击败 Boss！造成 ${_attempt.damage} 点伤害，通过${_unit.chapterLabel}章 Boss。',
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 16),

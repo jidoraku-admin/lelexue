@@ -72,6 +72,17 @@ class MathCatalog {
             for (final k in (u['conceptKeys'] as List? ?? const []))
               k as String,
           ],
+          stepFiles: {
+            for (final e
+                in (u['stepFiles'] as Map<String, dynamic>? ?? const {})
+                    .entries)
+              e.key: e.value as String,
+          },
+          learnFile: u['learnFile'] as String?,
+          intro: u['intro'] as String?,
+          hasChallenge: u['challenge'] == true,
+          finishText: u['finishText'] as String?,
+          viewpointConcepts: u['viewpointConcepts'] == true,
           tool: tool is Map<String, dynamic>
               ? ToolSpec(id: _str(tool, 'id'), name: _str(tool, 'name'))
               : null,
