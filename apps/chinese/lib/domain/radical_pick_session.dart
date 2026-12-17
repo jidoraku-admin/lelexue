@@ -52,10 +52,19 @@ class RadicalPickConfig {
 enum RadicalOutcome { correct, wrong }
 
 class RadicalPickSession {
-  RadicalPickSession(this.config, {DateTime Function()? clock})
-    : _clock = clock ?? DateTime.now {
+  /// [requeueOnWrong] 为 true 时（CH-66-b A2）：答错的题放到本组队尾再出一次，
+  /// 答对才算过；为 false 时答错留在本题，立即重试。
+  RadicalPickSession(
+    this.config, {
+    DateTime Function()? clock,
+    this.requeueOnWrong = false,
+  }) : _clock = clock ?? DateTime.now,
+       _queue = List.of(config.questions) {
     _since = _clock();
   }
+
+  final bool requeueOnWrong;
+  final List<RadicalQuestion> _queue;
 
   final RadicalPickConfig config;
   final DateTime Function() _clock;
@@ -67,10 +76,10 @@ class RadicalPickSession {
 
   int get total => config.questions.length;
 
-  bool get isComplete => _index >= config.questions.length;
+  bool get isComplete => _index >= _queue.length;
 
   /// 当前题；全部答完后为 null。
-  RadicalQuestion? get current => isComplete ? null : config.questions[_index];
+  RadicalQuestion? get current => isComplete ? null : _queue[_index];
 
   /// 点选当前题的第 [optionIndex] 个候选字。
   /// 答对则进入下一题；答错留在本题，允许立即重试。
@@ -96,6 +105,11 @@ class RadicalPickSession {
     if (correct) {
       _index++;
       return RadicalOutcome.correct;
+    }
+    if (requeueOnWrong && _index < _queue.length - 1) {
+      _queue
+        ..removeAt(_index)
+        ..add(q);
     }
     return RadicalOutcome.wrong;
   }
