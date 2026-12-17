@@ -1,0 +1,53 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_math/unit01/judge.dart';
+import 'package:lelexue_math/unit01/unit01_page.dart';
+
+// MA-46-b：连击与「本次学会了」小结。
+Unit01Item _item(String id) => Unit01Item(
+  id: id,
+  game: 'match_viewpoint',
+  prompt: '题 $id',
+  answer: '对',
+  distractors: const ['错'],
+);
+
+void main() {
+  testWidgets('连续答对 2 题显示连击，答错归零；小结给出本次学会了', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Unit01Page(
+            items: [
+              _item('math.g3.v1.u01.k001'),
+              _item('math.g3.v1.u01.k002'),
+              _item('math.g3.v1.u01.k003'),
+            ],
+            showConcepts: false,
+          ),
+        ),
+      ),
+    );
+    Future<void> answer(String o) async {
+      await tester.tap(find.byKey(Key('option-$o')));
+      await tester.pump();
+    }
+
+    Future<void> next() async {
+      await tester.tap(find.text('下一题'));
+      await tester.pump();
+    }
+
+    await answer('对');
+    expect(find.byKey(const Key('streak')), findsNothing);
+    await next();
+    await answer('对');
+    expect(find.text('连击 2'), findsOneWidget);
+    await next();
+    await answer('错');
+    expect(find.byKey(const Key('streak')), findsNothing);
+    await answer('对');
+    await next();
+    expect(find.text('本次学会了 3 个知识点'), findsOneWidget);
+  });
+}

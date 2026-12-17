@@ -67,6 +67,12 @@ class _Unit01PageState extends State<Unit01Page> {
   /// 当前题是否已答对；答对后选项锁定，答错后允许立即重试（设计草案 §2「失败反馈」）。
   bool _solved = false;
 
+  /// 连击：连续一次答对的题数（答错归零；不闪烁、无倒计时，0043）。
+  int _streak = 0;
+
+  /// 本组已答对的题号（「本次学会了」小结用）。
+  final Set<String> _learned = {};
+
   /// 当前题是否已记入掌握度。只记第一次作答，重试不重复计数，避免靠重试刷次数。
   bool _recorded = false;
 
@@ -149,12 +155,14 @@ class _Unit01PageState extends State<Unit01Page> {
   void _answer(Unit01Item item, String choice) {
     final correct = judgeChoice(item, choice);
     if (!_recorded) {
+      _streak = correct ? _streak + 1 : 0;
       _recorded = true;
       final tracker = _applyPhase ? _applyTracker : _tracker;
       tracker.record(item.id, correct);
       final drafts = tracker.takeNewDrafts();
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
+    if (correct) _learned.add(item.id);
     setState(() {
       _solved = correct;
       _guide = correct ? ShishiState.cheer : ShishiState.wrong;
@@ -207,6 +215,11 @@ class _Unit01PageState extends State<Unit01Page> {
             Text(
               '本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
               key: const Key('summary'),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '本次学会了 ${_learned.length} 个知识点',
+              key: const Key('learned-summary'),
             ),
             if (widget.applyItems.isNotEmpty) ...[
               const SizedBox(height: 16),
@@ -283,6 +296,10 @@ class _Unit01PageState extends State<Unit01Page> {
               ],
             ),
             const SizedBox(height: 16),
+            if (_streak >= 2) ...[
+              Text('连击 $_streak', key: const Key('streak')),
+              const SizedBox(height: 8),
+            ],
             if (_feedback != null) ...[
               Text(
                 _feedback!,
