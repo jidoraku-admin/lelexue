@@ -119,42 +119,42 @@
     {
      "shot": "3-6",
      "en": "",
-     "zh": "还要问对时间的问候。",
+     "zh": "还差一句：认识新朋友。",
      "seconds": 4
     }
    ]
   },
   {
-   "title": "一天的问候",
+   "title": "交个朋友",
    "cues": [
     {
      "shot": "4-1",
-     "en": "Good morning!",
-     "zh": "早上好！",
+     "en": "Nice to meet you!",
+     "zh": "很高兴认识你！",
      "seconds": 10
     },
     {
      "shot": "4-2",
-     "en": "Good afternoon!",
-     "zh": "下午好！",
+     "en": "Nice to meet you, too!",
+     "zh": "我也很高兴认识你！",
      "seconds": 10
     },
     {
      "shot": "4-3",
-     "en": "Good evening!",
-     "zh": "晚上好！",
+     "en": "We are friends!",
+     "zh": "我们是朋友！",
      "seconds": 10
     },
     {
      "shot": "4-4",
-     "en": "Good night!",
-     "zh": "晚安！",
+     "en": "Let's play together!",
+     "zh": "一起玩吧！",
      "seconds": 10
     },
     {
      "shot": "4-5",
-     "en": "Good morning, good afternoon, good evening, good night.",
-     "zh": "早上好，下午好，晚上好，晚安。",
+     "en": "Hello, hi, nice to meet you.",
+     "zh": "你好，嗨，很高兴认识你。",
      "seconds": 14
     },
     {
@@ -182,8 +182,8 @@
     },
     {
      "shot": "5-3",
-     "en": "Good evening!",
-     "zh": "晚上好！",
+     "en": "Nice to meet you!",
+     "zh": "很高兴认识你！",
      "seconds": 8
     },
     {
