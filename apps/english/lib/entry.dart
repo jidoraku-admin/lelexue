@@ -8,6 +8,8 @@ import 'package:shared/playtime/playtime_config_source.dart';
 import 'data/analytics_startup.dart';
 import 'data/english_assets.dart';
 import 'data/mastery_sender.dart';
+import 'data/progress_pull.dart';
+import 'data/progress_pull_scope.dart';
 import 'data/progress_sync_scope.dart';
 import 'domain/identity_service_config.dart';
 import 'domain/screen_time_limit.dart';
@@ -44,18 +46,23 @@ Widget buildSubjectEntry({
           userId: userId.value,
           transport: createMinorStateTransport(sessionToken: sessionToken),
           // 从 hub 进入时也上传进度（契约 9.3）；无令牌只存本地。
-          child: ProgressSyncScope(
-            uploader: createProgressUploader(
-              userId: () => userId.value,
-              sessionToken: sessionToken,
-            ),
+          // 进入学科后先从服务端取回进度并合并（EN-T-257，契约 10）；未登录、断网照常进入。
+          child: ProgressPullScope(
+            client: createProgressPullClient(sessionToken: sessionToken),
             userId: () => userId.value,
-            child: _HubEntry(
-              onExit: onExit,
-              userId: userId,
-              source:
-                  playtimeConfigSource ??
-                  createPlaytimeConfigSource(sessionToken: sessionToken),
+            child: ProgressSyncScope(
+              uploader: createProgressUploader(
+                userId: () => userId.value,
+                sessionToken: sessionToken,
+              ),
+              userId: () => userId.value,
+              child: _HubEntry(
+                onExit: onExit,
+                userId: userId,
+                source:
+                    playtimeConfigSource ??
+                    createPlaytimeConfigSource(sessionToken: sessionToken),
+              ),
             ),
           ),
         ),

@@ -180,10 +180,11 @@ void main() {
     final withTok = _Rec();
     await pumpEntry(tester, token: () => 'tok-e', rec: withTok);
     expect(withTok.reqs, isNotEmpty);
-    expect(withTok.reqs.first.url.path, progressSyncPath);
-    expect(withTok.reqs.first.headers['authorization'], 'Bearer tok-e');
+    final up = withTok.reqs.firstWhere((r) => r.method == 'POST');
+    expect(up.url.path, progressSyncPath);
+    expect(up.headers['authorization'], 'Bearer tok-e');
     expect(
-      (jsonDecode(withTok.reqs.first.body) as Map)['unit'],
+      (jsonDecode(up.body) as Map)['unit'],
       'chemistry:u02',
     );
 
