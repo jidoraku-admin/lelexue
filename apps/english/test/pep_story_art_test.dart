@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// EN-T-269：PEP 三上故事开场镜头图（原创 2D 卡通矢量 SVG）。
 /// 已画单元随批次扩充；其余单元的镜头图待后续批次。
-const _drawnUnits = [2, 3, 4, 5];
+const _drawnUnits = [2, 3, 4, 5, 6];
 
 void main() {
   final dir = Directory('assets/art/story/pep');
