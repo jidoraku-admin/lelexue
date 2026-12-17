@@ -88,17 +88,35 @@ class LessonChallenge {
 }
 
 /// 一次闯关的进度。答错只计次数用于提示，永不失败。
+///
+/// 错题回收小关：主关结束后，把答错过的句子再问一遍（只回收一轮，答对即过，
+/// 回收中答错仍只给提示、不扣任何东西）。一句都没错则直接通关。
 class ChallengeRun {
-  ChallengeRun(this.challenge, {this.tier = ChallengeTier.basic});
+  ChallengeRun(this.challenge, {this.tier = ChallengeTier.basic})
+    : _queue = [...challenge.turns];
 
   final LessonChallenge challenge;
   ChallengeTier tier;
+  List<ChallengeTurn> _queue;
   int _index = 0;
   int _wrongInTurn = 0;
+  bool _recycling = false;
+  final List<ChallengeTurn> _missed = [];
 
+  /// 当前这一关（主关或回收小关）里的第几句，从 0 开始。
   int get index => _index;
-  bool get finished => _index >= challenge.turns.length;
-  ChallengeTurn? get current => finished ? null : challenge.turns[_index];
+
+  /// 当前这一关一共几句。
+  int get total => _queue.length;
+
+  /// 是否正在回收小关。
+  bool get recycling => _recycling;
+
+  /// 本次闯关中答错过的句子数（主关里统计，回收开始后不变）。
+  int get missedCount => _missed.length;
+
+  bool get finished => _index >= _queue.length;
+  ChallengeTurn? get current => finished ? null : _queue[_index];
 
   /// 本句答错的次数；到 2 次后提示里直接给出答案，不让孩子卡住。
   int get wrongInTurn => _wrongInTurn;
@@ -109,8 +127,16 @@ class ChallengeRun {
     final t = current;
     if (t == null) return false;
     if (t.matches(input)) {
+      if (_wrongInTurn > 0 && !_recycling && !_missed.contains(t)) {
+        _missed.add(t);
+      }
       _index++;
       _wrongInTurn = 0;
+      if (_index >= _queue.length && !_recycling && _missed.isNotEmpty) {
+        _recycling = true;
+        _queue = [..._missed];
+        _index = 0;
+      }
       return true;
     }
     _wrongInTurn++;

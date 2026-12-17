@@ -95,7 +95,9 @@ class _LessonChallengePageState extends State<LessonChallengePage> {
       padding: const EdgeInsets.all(16),
       children: [
         Text(
-          '第 ${_run.index + 1} / ${widget.challenge.turns.length} 句',
+          _run.recycling
+              ? '错题回收小关：第 ${_run.index + 1} / ${_run.total} 句（再试一次刚才没说准的句子）'
+              : '第 ${_run.index + 1} / ${_run.total} 句',
           key: const Key('challenge-progress'),
         ),
         const SizedBox(height: 8),
