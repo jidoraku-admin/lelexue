@@ -9,5 +9,6 @@ export 'level_badge.dart';
 export 'notification_list.dart';
 export 'reward_toast.dart';
 export 'sort_order_view.dart';
+export 'ui_feedback.dart';
 export 'ui_kit.dart';
 export 'xp_bar.dart';
