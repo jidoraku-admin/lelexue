@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -6,8 +8,6 @@ import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/domain/word_chain_rule.dart';
 import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:shared/question/question_validator.dart';
-
-import 'volume_paths.dart';
 
 /// CH-69-e：单元数据导入核对（原 unit2～unit8_import_test 合并，T4）。
 /// 册目录与单元清单取自目录数据：换册只改 [volumeDir]，新增单元自动纳入。

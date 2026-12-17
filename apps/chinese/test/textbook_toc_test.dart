@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -11,9 +13,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
 
-import 'volume_paths.dart';
-
 // S-45-z 真人反馈（2026-12-14）：界面上的单元与课的叫法与课本目录一致；测试环境可全部解锁。
+
+/// 册目录只在此处声明：换册只改这一行（T2、T7）。
 
 Map<String, dynamic> _json(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
@@ -84,8 +86,20 @@ void main() {
         }
       }
     }
-    // 版本与册名须与册目录一致（目录路径 = assets/<版本>/<册>）。
+    // 册元数据与册目录一致，而不是写死具体册。
     expect(testVolumeDir, endsWith('/${_toc.edition}/${_toc.volume}'));
+  });
+
+  test('目录与单元数据一致：每个单元有数据文件，课次覆盖生字数据的课次', () {
+    for (final u in _toc.units) {
+      final data = _unit(u.no);
+      final lessonNos = {for (final l in u.lessons) l.no};
+      expect(
+        data.lessonNos.toSet().difference(lessonNos),
+        isEmpty,
+        reason: '第 ${u.no} 单元课次不在目录内',
+      );
+    }
   });
 
   test('单元与剧情叫法', () {

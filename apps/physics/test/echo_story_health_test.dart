@@ -1,6 +1,6 @@
 // PH-206 视觉健康（0043）脚本化核对：回声山谷 4 段逐项（Refs #5 #2552）。
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/story/echo_story.dart';
+import 'support/echo_story_fixture.dart';
 import 'package:lelexue_physics/story/rest_reminder.dart';
 
 void main() {

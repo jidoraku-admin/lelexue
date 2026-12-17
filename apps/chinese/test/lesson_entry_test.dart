@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -19,13 +21,13 @@ import 'package:shared/progress/progress_store.dart';
 Map<String, dynamic> _json(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 
-final _toc = TextbookToc.fromJson(_json('assets/tongbian/g3a/toc.json'));
+final _toc = TextbookToc.fromJson(_json('$testVolumeDir/toc.json'));
 
 ChineseUnitData _unit(int n) =>
-    ChineseUnitData.fromJson(_json('assets/tongbian/g3a/chinese-unit$n.json'));
+    ChineseUnitData.fromJson(_json('$testVolumeDir/chinese-unit$n.json'));
 
 List<WordChainRound> _chain(int n) => parseWordChainRounds(
-  _json('assets/tongbian/g3a/chinese-unit$n-wordchain-items.json'),
+  _json('$testVolumeDir/chinese-unit$n-wordchain-items.json'),
 );
 
 ChineseMastery _mastery() => ChineseMastery.fromJson(
