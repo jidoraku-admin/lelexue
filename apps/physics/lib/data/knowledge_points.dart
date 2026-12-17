@@ -86,14 +86,13 @@ class KnowledgePointTable {
     required String knowledgePointId,
     required String unit,
     required List<T> values,
-    required String unitLabel,
   }) {
     final code = points
         .where((p) => p.id == knowledgePointId && p.unit == unit)
         .map((p) => p.bossPoint)
         .firstOrNull;
     if (code == null) {
-      throw LevelFormatException('$itemId 的知识点不属于$unitLabel：$knowledgePointId');
+      throw LevelFormatException('$itemId 的知识点不属于单元 $unit：$knowledgePointId');
     }
     for (final v in values) {
       if (v.name == code) return v;

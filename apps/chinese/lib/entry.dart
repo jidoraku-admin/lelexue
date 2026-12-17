@@ -20,6 +20,7 @@ import 'domain/chinese_progress.dart';
 import 'domain/unit_data.dart';
 import 'domain/http_minor_state_transport.dart';
 import 'domain/knowledge_map.dart';
+import 'domain/lesson_learn.dart';
 import 'domain/lesson_progress.dart';
 import 'domain/mastery.dart';
 import 'domain/mastery_publisher.dart';
@@ -31,6 +32,7 @@ import 'domain/sentence_fill_adapter.dart';
 import 'domain/word_chain_session.dart';
 import 'ui/concept_animation_page.dart';
 import 'ui/growth_panel.dart';
+import 'ui/learn_page.dart';
 import 'ui/match_page.dart';
 import 'ui/minor_mode_scope.dart';
 import 'ui/radical_grid_page.dart';
@@ -127,10 +129,12 @@ Widget buildSubjectEntry({
   String? Function()? sessionToken,
   ChineseProgressSync? progressSync,
   Future<List<ConceptAnimation>> Function()? animationLoader,
+  Future<UnitLearn?> Function(int unit)? unitLearnLoader,
 }) {
   final ed = edition ?? defaultChineseEdition;
   final vol = volume ?? defaultChineseVolume;
   return ChineseEntry(
+    unitLearnLoader: unitLearnLoader,
     animationLoader: animationLoader,
     edition: ed,
     volume: vol,
@@ -190,7 +194,11 @@ class ChineseEntry extends StatefulWidget {
     this.edition = defaultChineseEdition,
     this.volume = defaultChineseVolume,
     this.animationLoader,
+    this.unitLearnLoader,
   });
+
+  /// 单元学习数据读取（CH-66-b；缺省读本册目录数据，读不到时不拦练习，测试可注入）。
+  final Future<UnitLearn?> Function(int unit)? unitLearnLoader;
 
   /// 概念动画脚本读取（缺省读本册目录数据；测试可注入）。
   final Future<List<ConceptAnimation>> Function()? animationLoader;
@@ -287,7 +295,89 @@ class _ChineseEntryState extends State<ChineseEntry> {
         : widget.unitWordChainLoader(unit);
   }
 
+  /// 各单元学习数据（读不到为 null，不拦练习）。
+  final Map<int, UnitLearn?> _learn = {};
+
+  void _loadLearn(int unit) {
+    if (_learn.containsKey(unit)) return;
+    (widget.unitLearnLoader ??
+            (u) => loadUnitLearn(u, null, widget.edition, widget.volume))(unit)
+        .then((l) {
+          if (mounted) setState(() => _learn[unit] = l);
+        }, onError: (_) {});
+  }
+
+  /// 本课练习入口：未学过且有学习数据时先进学习关，学完再点练习（全部解锁时不拦）。
+  VoidCallback? _gated(int lesson, VoidCallback? go) {
+    if (go == null) return null;
+    final l = _learn[_unit]?.forLesson(lesson);
+    if (!practiceNeedsLearn(
+      hasLearnData: l != null,
+      done: _done[_unit] ?? const {},
+      lesson: lesson,
+      unlockAll: widget.unlockAll,
+    )) {
+      return go;
+    }
+    return () => _openLearn(lesson, l!);
+  }
+
+  void _openLearn(int lesson, LessonLearn l) => _push(
+    LearnPage(
+      lesson: l,
+      onComplete: () => _complete(_unit, chineseLearnStep, lesson: lesson),
+    ),
+  );
+
+  /// 课页第一项「学」，及知识卡册入口。
+  List<Widget> _learnEntries(int lesson) {
+    final u = _learn[_unit];
+    final l = u?.forLesson(lesson);
+    if (u == null || l == null) return const [];
+    final done = _done[_unit] ?? const <String>{};
+    final learned = lessonLearned(done, lesson);
+    return [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: ElevatedButton.icon(
+                key: const ValueKey('step-learn'),
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(56),
+                  alignment: Alignment.centerLeft,
+                  textStyle: const TextStyle(fontSize: 16),
+                ),
+                onPressed: () => _openLearn(lesson, l),
+                icon: Icon(
+                  learned ? Icons.check_circle : Icons.radio_button_unchecked,
+                  key: ValueKey('step-learn-${learned ? 'done' : 'todo'}'),
+                ),
+                label: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(learned ? '学（已学，可重看）' : '第一步 学：先看一看这课'),
+                ),
+              ),
+            ),
+            TextButton(
+              key: const ValueKey('card-book'),
+              onPressed: () => _push(
+                KnowledgeCardBookPage(
+                  lessons: u.lessons,
+                  learned: (n) => lessonStepDone(done, n, chineseLearnStep),
+                ),
+              ),
+              child: const Text('知识卡册'),
+            ),
+          ],
+        ),
+      ),
+    ];
+  }
+
   void _loadRounds(int unit) {
+    _loadLearn(unit);
     _loadWordChain(unit).then((r) {
       if (mounted && unit == _unit) setState(() => _rounds = r);
     }, onError: (_) {});
@@ -596,7 +686,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 alignment: Alignment.centerLeft,
                 textStyle: const TextStyle(fontSize: 16),
               ),
-              onPressed: onPressed,
+              onPressed: lesson == null || onPressed == null
+                  ? onPressed
+                  : _gated(lesson, onPressed),
               icon: Icon(
                 done ? Icons.check_circle : Icons.radio_button_unchecked,
                 key: ValueKey('step-$step-${done ? 'done' : 'todo'}'),
@@ -907,6 +999,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         const SizedBox(height: 12),
                         for (final c in _storiesOfLesson(unit, _lesson!))
                           _storyButton(context, c),
+                        ..._learnEntries(_lesson!),
                         ..._lessonSteps(data, _lesson!),
                       ],
                     ],
