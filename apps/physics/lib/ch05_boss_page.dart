@@ -6,6 +6,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'ch05_boss_logic.dart';
+import 'core/catalog.dart';
 
 class Ch05BossPage extends StatefulWidget {
   const Ch05BossPage({
@@ -28,6 +29,9 @@ class Ch05BossPage extends StatefulWidget {
 enum _Phase { challenge, failed, remediation, cleared }
 
 class _Ch05BossPageState extends State<Ch05BossPage> {
+  /// 本章目录项（第 5 章）：章名与章号标签读目录，不写死。
+  CatalogUnit get _unit => PhysicsCatalog.current.unit(5);
+
   _Phase _phase = _Phase.challenge;
   late Ch05BossAttempt _attempt = Ch05BossAttempt(widget.questions);
   int _index = 0;
@@ -97,7 +101,7 @@ class _Ch05BossPageState extends State<Ch05BossPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('第五章 透镜及其应用 · 章 Boss')),
+      appBar: AppBar(title: Text('${_unit.title} · 章 Boss')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -250,7 +254,7 @@ class _Ch05BossPageState extends State<Ch05BossPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '击败 Boss！造成 ${_attempt.damage} 点伤害，通过第五章章 Boss。',
+          '击败 Boss！造成 ${_attempt.damage} 点伤害，通过${_unit.chapterLabel}章 Boss。',
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 16),

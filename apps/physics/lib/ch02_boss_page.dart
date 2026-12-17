@@ -10,6 +10,7 @@ import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
 import 'story/rest_reminder_banner.dart';
 import 'story/story_chain.dart';
+import 'core/catalog.dart';
 
 class Ch02BossPage extends StatefulWidget {
   const Ch02BossPage({
@@ -32,6 +33,9 @@ class Ch02BossPage extends StatefulWidget {
 enum _Phase { challenge, failed, remediation, cleared }
 
 class _Ch02BossPageState extends State<Ch02BossPage> {
+  /// 本章目录项（第 2 章）：章名与章号标签读目录，不写死。
+  CatalogUnit get _unit => PhysicsCatalog.current.unit(2);
+
   _Phase _phase = _Phase.challenge;
   late Ch02BossAttempt _attempt = Ch02BossAttempt(widget.questions);
   int _index = 0;
@@ -126,7 +130,7 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('第二章 声现象 · 章 Boss'),
+        title: Text('${_unit.title} · 章 Boss'),
         actions: [
           TextButton(
             key: const Key('echo-story-open'),
@@ -288,7 +292,7 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '击败 Boss！造成 ${_attempt.damage} 点伤害，通过第二章章 Boss。',
+          '击败 Boss！造成 ${_attempt.damage} 点伤害，通过${_unit.chapterLabel}章 Boss。',
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 16),
