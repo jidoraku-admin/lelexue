@@ -150,6 +150,23 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     );
   }
 
+  // 进度取回（S-53-a）：无令牌或未配置地址时不发请求。
+  late final ChemistryProgressPull? _pull = _createPull();
+
+  ChemistryProgressPull? _createPull() {
+    final token = widget.sessionToken;
+    if (token == null) return null;
+    final base = parseDataPlatformBaseUrl(
+      widget.dataPlatformBaseUrl ?? dataPlatformBaseUrlFromEnv,
+    );
+    if (base == null) return null;
+    return ChemistryProgressPull(
+      sessionToken: token,
+      baseUrl: base,
+      client: widget.httpClient,
+    );
+  }
+
   late final ChemistryScoring _scoring = ChemistryScoring(
     userId: widget.userId,
     reviewInterval: chemistryReviewInterval,
@@ -173,6 +190,16 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   late final Future<bool> _progressLoaded = _repo.load(_scoring).then((
     r,
   ) async {
+    // 先取回合并，再上传，避免空本地覆盖服务端（S-53-a）。
+    final pulled = await _pull?.pullAndMerge(_scoring.toJson());
+    if (pulled != null) {
+      try {
+        _scoring.restore(pulled);
+        await _repo.save(_scoring);
+      } on FormatException {
+        // 合并结果不合法：保留本地进度。
+      }
+    }
     _sync?.enqueueFullProgress(_scoring);
     await _learn.load();
     await _challenge.load();

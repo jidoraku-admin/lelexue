@@ -58,10 +58,7 @@ import 'p3_uniform_page.dart';
 import 'p4_frame_page.dart';
 import 'review/review_loader.dart';
 import 'growth/growth.dart';
-import 'data/progress_pull.dart';
 import 'data/server_sync.dart';
-import 'package:shared/progress/progress_pull.dart'
-    show ProgressPullClient, ProgressPullStatus;
 import 'learn/knowledge_album_page.dart';
 import 'learn/learn_data.dart';
 import 'learn/learn_page.dart';
@@ -108,13 +105,13 @@ Widget buildSubjectEntry({
             baseUrl: dataPlatformBaseUrl,
             client: httpClient,
           ),
-      progressSync: PhysicsProgressSync(
-        userId: userId.value,
+      progressPull: PhysicsProgressPull(
         sessionToken: sessionToken,
         baseUrl: dataPlatformBaseUrl,
         client: httpClient,
       ),
-      progressPull: createPhysicsProgressPull(
+      progressSync: PhysicsProgressSync(
+        userId: userId.value,
         sessionToken: sessionToken,
         baseUrl: dataPlatformBaseUrl,
         client: httpClient,
@@ -152,8 +149,8 @@ class _PhysicsEntry extends StatefulWidget {
   /// 进度上传（S-49-a）；无令牌或未配置地址时不发请求，只存本地。
   final PhysicsProgressSync? progressSync;
 
-  /// 进度取回（S-53-a、PH-IN-19）；为空不取回。
-  final ProgressPullClient? progressPull;
+  /// 进度取回（S-53-a）：进入后取一次服务端进度并合并，不清空本地。
+  final PhysicsProgressPull? progressPull;
 
   /// 全部章与关卡直接开放（测试环境）。
   final bool unlockAll;
@@ -238,7 +235,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         ),
       );
     });
-    _repo.load().then((p) {
+    _repo.load().then((p) async {
       if (!mounted) return;
       setState(
         () => _progress = ChapterProgress(
@@ -248,22 +245,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           partial: {...p.partial, ..._progress.partial},
         ),
       );
+      // 先取回合并，再上传，避免空本地覆盖服务端。
+      final pulled = await widget.progressPull?.pullAndMerge(_progress);
+      if (pulled != null && mounted) {
+        setState(() => _progress = pulled);
+        _repo.save(pulled);
+      }
       widget.progressSync?.sync(_progress.toJson());
-      _pullRemote();
     });
-  }
-
-  // 进入学科后取回服务端进度并合并（不清空本地）；失败不阻塞，下次进入再取。
-  Future<void> _pullRemote() async {
-    final pull = widget.progressPull;
-    if (pull == null) return;
-    final res = await pull.pull();
-    if (!mounted || res.status != ProgressPullStatus.ok) return;
-    final merged = mergeRemoteChapterProgress(_progress, res.snapshots);
-    if (merged.toJson() == _progress.toJson()) return;
-    setState(() => _progress = merged);
-    _repo.save(merged);
-    widget.progressSync?.sync(merged.toJson());
   }
 
   bool _chapterOpen(int ch) =>
