@@ -52,7 +52,7 @@ void main() {
     expect(data.sorts[0].reading.density, closeTo(2.7, 1e-9));
     expect(data.sorts[1].reading.density, closeTo(1.2, 1e-9));
     expect(data.sorts[2].reading.mass, 36);
-    expect(densityConclusion(data.sorts[0]), contains('2.70 g/cm³'));
+    expect(densityConclusion(data.sorts[0], data), contains('2.70 g/cm³'));
   });
 
   test('预测小题 5 道，答案下标在范围内，选项互不相同', () {

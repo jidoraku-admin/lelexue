@@ -146,7 +146,7 @@ class _Ch06DensityObservationPageState
         if (_sortDone) ...[
           const SizedBox(height: 8),
           Text(
-            d.text('conclusion', {'text': densityConclusion(s)}),
+            d.text('conclusion', {'text': densityConclusion(s, d)}),
             key: const Key('dens-conclusion'),
           ),
           ElevatedButton(

@@ -93,6 +93,7 @@ const densityTextKeys = [
   'sortPrompt',
   'sortHint',
   'conclusion',
+  'readingText',
   'continue',
   'doneTitle',
   'doneScore',
@@ -154,9 +155,11 @@ DensityData parseDensityData(String source) {
 }
 
 /// 对照文案：由读数算出质量、体积与密度。
-String densityConclusion(DensitySort s) {
+String densityConclusion(DensitySort s, DensityData d) {
   final r = s.reading;
-  return '质量 ${r.mass.toStringAsFixed(0)} g，'
-      '体积 ${r.volume.toStringAsFixed(0)} cm³，'
-      'ρ = m / V = ${r.density.toStringAsFixed(2)} g/cm³。';
+  return d.text('readingText', {
+    'mass': r.mass.toStringAsFixed(0),
+    'volume': r.volume.toStringAsFixed(0),
+    'density': r.density.toStringAsFixed(2),
+  });
 }
