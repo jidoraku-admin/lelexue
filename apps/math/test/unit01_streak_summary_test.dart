@@ -51,6 +51,32 @@ void main() {
     expect(find.text('本次学会了 3 个知识点'), findsOneWidget);
   });
 
+  // MA-46-b：随时可停不丢进度。
+  testWidgets('先到这里直接小结，已答的题保留', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Unit01Page(
+            items: [
+              _item('math.g3.v1.u01.k001'),
+              _item('math.g3.v1.u01.k002'),
+              _item('math.g3.v1.u01.k003'),
+            ],
+            showConcepts: false,
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('option-对')));
+    await tester.pump();
+    await tester.tap(find.text('下一题'));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('practice-pause')));
+    await tester.pump();
+    expect(find.text('本轮答对 1 / 1 题'), findsOneWidget);
+    expect(find.text('本次学会了 1 个知识点'), findsOneWidget);
+  });
+
   // MA-46-b：答对自动进下一题。
   testWidgets('答对自动进下一题，答错不自动跳', (tester) async {
     await tester.pumpWidget(
