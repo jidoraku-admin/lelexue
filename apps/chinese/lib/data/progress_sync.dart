@@ -21,9 +21,9 @@ class ChineseProgressSync {
     required this.sessionToken,
     String baseUrl = dataPlatformBaseUrlFromEnv,
     http.Client? client,
-  }) : _base = parseDataPlatformBaseUrl(
-         baseUrl,
-       )?.toString().replaceAll(RegExp(r'/+$'), ''),
+  }) : _base = parseDataPlatformBaseUrl(baseUrl)
+           ?.toString()
+           .replaceAll(RegExp(r'/+$'), ''),
        _client = client ?? http.Client();
 
   final String userId;
