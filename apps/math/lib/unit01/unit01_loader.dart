@@ -3,6 +3,7 @@
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
+import '../learn/learn_data.dart';
 import 'items_loader.dart';
 import 'judge.dart';
 import '../mastery/mastery_tracker.dart';
@@ -19,20 +20,22 @@ final String unit01PackageAssetPath = packageAssetPath(unit01AssetPath);
 class Unit01Loader extends StatefulWidget {
   const Unit01Loader({
     super.key,
-    this.onReviewLearn,
     this.unitNo = 1,
     this.loadSource,
     this.loadAsset,
     this.onMasteryDrafts,
     this.applyOnly = false,
     this.guideOpening,
+    this.learnLesson,
+    this.onBackToLearn,
   });
+
+  /// 本课学习数据与答错回链（MA-46-b）。
+  final LearnLesson? learnLesson;
+  final void Function(int screen)? onBackToLearn;
 
   /// 本课向导开场白（MA-44-a）。
   final String? guideOpening;
-
-  /// MA-46-b：答错回到学习。
-  final VoidCallback? onReviewLearn;
 
   /// 按课的应用挑战步骤（MA-43-c）：只读应用题文件，直接进入 2★ 作答。
   final bool applyOnly;
@@ -129,9 +132,10 @@ class _Unit01LoaderState extends State<Unit01Loader> {
             applyItems: _apply,
             startInApply: widget.applyOnly,
             guideOpening: widget.guideOpening,
+            learnLesson: widget.learnLesson,
+            onBackToLearn: widget.onBackToLearn,
             spec: unitSpecFor(widget.unitNo),
             onMasteryDrafts: widget.onMasteryDrafts,
-            onReviewLearn: widget.onReviewLearn,
           ),
         );
       },

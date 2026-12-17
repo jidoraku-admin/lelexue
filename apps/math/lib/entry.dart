@@ -279,14 +279,13 @@ class _MathEntryState extends State<MathEntry> {
     LessonStepKind kind,
     String source,
   ) async {
-    Future<String> src() => Future.value(source);
-    // MA-46-b：基础练习与应用挑战答错可「回到学习」，做完列「本次学会了」。
     LearnLesson? learn;
     if (kind == LessonStepKind.observe || kind == LessonStepKind.apply) {
       final raw = await _readLearnSource(lesson.unitNo);
       if (raw != null) learn = parseLearnUnit(raw)[learnLessonId(lesson)];
-      if (!mounted) return;
     }
+    if (!mounted) return;
+    Future<String> src() => Future.value(source);
     final Widget body;
     switch (kind) {
       case LessonStepKind.observe:
@@ -301,13 +300,15 @@ class _MathEntryState extends State<MathEntry> {
           loadAsset: (f) async =>
               filterItemsByKnowledgePoints(await read(f), lesson.kpIds),
           onMasteryDrafts: _onMasteryDrafts,
-          onReviewLearn: learn == null
+          learnLesson: learn,
+          onBackToLearn: learn == null
               ? null
-              : () => Navigator.of(context).push(
+              : (screen) => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) => LearnPage(
                       title: '学：${lesson.name}',
                       lesson: learn!,
+                      jumpTo: screen,
                       onLearned: () => _markLearned(learnLessonId(lesson)),
                     ),
                   ),
