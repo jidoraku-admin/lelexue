@@ -1,16 +1,22 @@
 // 第三章「熔化和凝固」观测关整关流程（PH-303）：3 次预测对照 + 2 道选择小题，共 5 题。
+import 'dart:convert';
+
 import 'core/catalog.dart';
 import 'core/physics_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'ch03_melting_observation.dart';
 import 'ch03_melting_observation_page.dart';
 
 class Ch03MeltingSeriesPage extends StatefulWidget {
-  const Ch03MeltingSeriesPage({super.key, this.source});
+  const Ch03MeltingSeriesPage({super.key, this.source, this.loader});
 
   /// 测试可直接注入 JSON 文本；为空则读取资源文件。
   final String? source;
+
+  /// 测试可注入读取函数（用于模拟读取失败）；为空则读取资源文件。
+  final Future<String> Function()? loader;
 
   @override
   State<Ch03MeltingSeriesPage> createState() => _Ch03MeltingSeriesPageState();
@@ -20,6 +26,7 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
   static String get _ttlName => PhysicsCatalog.current.unit(3).lessons[1].title;
   List<MeltCurve>? _curves;
   List<MeltQuestion> _questions = const [];
+  Map<String, dynamic> _ui = const {};
   Object? _error;
   int _round = 0; // 先 3 轮预测对照，再 2 道选择题，最后结算
   int _correct = 0;
@@ -32,9 +39,15 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
     if (widget.source != null) {
       _load(widget.source!);
     } else {
-      loadPhysicsString(physicsData('ch03-melting-observation.json'))
+      (widget.loader?.call() ??
+              loadPhysicsString(physicsData('ch03-melting-observation.json')))
           .then((s) {
-            if (mounted) setState(() => _load(s));
+            if (!mounted) return;
+            try {
+              setState(() => _load(s));
+            } catch (e) {
+              setState(() => _error = e);
+            }
           })
           .catchError((Object e) {
             if (mounted) setState(() => _error = e);
@@ -43,9 +56,20 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
   }
 
   void _load(String s) {
+    final ui = (jsonDecode(s) as Map<String, dynamic>)['ui'];
+    if (ui is! Map<String, dynamic>) {
+      throw const FormatException('ch03-melting-observation：缺少 ui 块');
+    }
     _curves = parseMeltCurves(s);
     _questions = parseMeltQuestions(s);
+    _ui = ui;
   }
+
+  /// 数据读不到时无法取 ui 文案，使用这条兜底提示。
+  static const _loadFailedFallback = '关卡数据读取失败，请稍后再试。';
+
+  /// 页面固定文案来自关卡数据（PH-IN-24）。
+  String _t(String key) => _ui[key] as String;
 
   int get _total => _curves!.length + _questions.length;
 
@@ -60,7 +84,9 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
     if (_error != null) {
       return Scaffold(
         appBar: AppBar(title: Text(_ttlName)),
-        body: const Center(child: Text('关卡数据读取失败，请稍后再试。')),
+        body: Center(
+          child: Text(_ui['loadFailed'] as String? ?? _loadFailedFallback),
+        ),
       );
     }
     final curves = _curves;
@@ -88,7 +114,7 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
               child: ElevatedButton(
                 key: const Key('melt-series-next'),
                 onPressed: _advance,
-                child: const Text('下一题'),
+                child: Text(_t('next')),
               ),
             ),
         ],
@@ -98,10 +124,13 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
     if (qi < _questions.length) return _question(_questions[qi], qi);
     final stars = meltStars(_correct, _total);
     return Scaffold(
-      appBar: AppBar(title: Text('$_ttlName · 结算')),
+      appBar: AppBar(title: Text('$_ttlName · ${_t('settleTitle')}')),
       body: Center(
         child: Text(
-          '答对 $_correct / $_total 题，获得 $stars★',
+          _t('resultTemplate')
+              .replaceAll('{correct}', '$_correct')
+              .replaceAll('{total}', '$_total')
+              .replaceAll('{stars}', '$stars'),
           key: const Key('melt-series-result'),
         ),
       ),
@@ -111,7 +140,11 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
   Widget _question(MeltQuestion q, int qi) {
     final picked = _picked;
     return Scaffold(
-      appBar: AppBar(title: Text('$_ttlName · 小题 ${qi + 1}')),
+      appBar: AppBar(
+        title: Text(
+          "$_ttlName · ${_t('questionTitle').replaceAll('{n}', '${qi + 1}')}",
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -130,13 +163,16 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
           if (picked != null) ...[
             Text(
               q.judge(picked)
-                  ? '回答正确。'
-                  : '回答不对，正确答案：${q.options[q.correctIndex]}。',
+                  ? _t('correct')
+                  : _t('wrongTemplate')
+                        .replaceAll('{answer}', q.options[q.correctIndex]),
             ),
             ElevatedButton(
               key: const Key('melt-series-next'),
               onPressed: _advance,
-              child: Text(qi == _questions.length - 1 ? '结算' : '下一题'),
+              child: Text(
+                qi == _questions.length - 1 ? _t('finish') : _t('next'),
+              ),
             ),
           ],
         ],
