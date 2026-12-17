@@ -112,6 +112,8 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
                 ),
               ],
               const SizedBox(height: 24),
+              if (!_wrongNow && q != null && _streak.needsHint)
+                const Text('没关系，这一题给你个提示：看带框的词。', key: ValueKey('hint-note')),
               if (q != null) ...[
                 Text(
                   q.sentence,
@@ -128,7 +130,15 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
                     for (var i = 0; i < q.options.length; i++)
                       Material(
                         color: scheme.surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side:
+                              !_wrongNow &&
+                                  _streak.needsHint &&
+                                  q.options[i].id == q.answer.id
+                              ? BorderSide(color: scheme.primary, width: 3)
+                              : BorderSide.none,
+                        ),
                         child: InkWell(
                           key: ValueKey('sf-option-${q.options[i].id}'),
                           borderRadius: BorderRadius.circular(12),
