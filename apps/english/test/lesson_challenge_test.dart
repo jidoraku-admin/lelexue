@@ -49,6 +49,35 @@ void main() {
     expect(run.wrongInTurn, 0);
   });
 
+  test('错题回收小关：只回收答错过的句子，一轮，答对即通关', () {
+    final c = lessonChallengeFor('Unit 1', 1)!;
+    final run = ChallengeRun(c);
+    expect(run.submit('x'), isFalse);
+    expect(run.submit(c.turns[0].answer), isTrue);
+    expect(run.recycling, isFalse);
+    expect(run.submit(c.turns[1].answer), isTrue);
+    expect(run.submit('y'), isFalse);
+    expect(run.submit(c.turns[2].answer), isTrue);
+    expect(run.recycling, isTrue);
+    expect(run.total, 2);
+    expect(run.missedCount, 2);
+    expect(run.current, same(c.turns[0]));
+    expect(run.submit('still wrong'), isFalse);
+    expect(run.submit(c.turns[0].answer), isTrue);
+    expect(run.submit(c.turns[2].answer), isTrue);
+    expect(run.finished, isTrue);
+  });
+
+  test('全部一次答对：不进入回收小关', () {
+    final c = lessonChallengeFor('Unit 1', 1)!;
+    final run = ChallengeRun(c);
+    for (final t in c.turns) {
+      expect(run.submit(t.answer), isTrue);
+    }
+    expect(run.finished, isTrue);
+    expect(run.recycling, isFalse);
+  });
+
   testWidgets('页面：基础档答错提示、答对通关并回调、结束给道理', (tester) async {
     final c = lessonChallengeFor('Unit 1', 2)!;
     var done = 0;
@@ -66,6 +95,13 @@ void main() {
       await tester.tap(find.byKey(ValueKey<String>('option-${t.answer}')));
       await tester.pump();
     }
+    // 第 1 句答错过，主关结束后进入错题回收小关，通关灯此时还没亮。
+    expect(done, 0);
+    expect(find.textContaining('错题回收小关：第 1 / 1 句'), findsOneWidget);
+    await tester.tap(
+      find.byKey(ValueKey<String>('option-${c.turns[0].answer}')),
+    );
+    await tester.pump();
     expect(done, 1);
     expect(find.byKey(const Key('challenge-done')), findsOneWidget);
     expect(find.text(c.takeaway), findsOneWidget);
