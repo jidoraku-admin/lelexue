@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><title>小栗在小屋里挂家人的照片</title>
+<rect width="1280" height="720" fill="#fdf2d8"/><rect y="560" width="1280" height="160" fill="#d9a870"/>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="180" y="120" width="200" height="160" rx="10" fill="#b5703a"/><rect x="196" y="136" width="168" height="128" rx="4" fill="#cfe8f7"/>
+<rect x="520" y="90" width="220" height="170" rx="10" fill="#b5703a"/><rect x="536" y="106" width="188" height="138" rx="4" fill="#f7e3cf"/>
+<rect x="880" y="130" width="200" height="150" rx="10" fill="#b5703a"/><rect x="896" y="146" width="168" height="118" rx="4" fill="#e0f0cf"/>
+<path d="M630 90 l-20 -40 M630 90 l20 -40" fill="none"/>
+<rect x="800" y="380" width="150" height="120" rx="10" fill="#b5703a"/><rect x="816" y="396" width="118" height="88" rx="4" fill="#ffe6a8"/>
+<g transform="translate(540 300) scale(1.7)">
+<path d="M150 170 C205 165 215 110 190 80 C180 95 170 110 165 130 C160 85 150 60 120 58 C150 75 150 120 140 150 Z" fill="#d9864a"/>
+<ellipse cx="105" cy="158" rx="46" ry="38" fill="#e8995a"/><ellipse cx="105" cy="164" rx="24" ry="22" fill="#fbe3c0"/>
+<circle cx="66" cy="50" r="22" fill="#e8995a"/><circle cx="66" cy="52" r="11" fill="#f7b98c"/>
+<circle cx="142" cy="50" r="22" fill="#e8995a"/><circle cx="142" cy="52" r="11" fill="#f7b98c"/>
+<circle cx="104" cy="92" r="46" fill="#e8995a"/>
+<ellipse cx="86" cy="88" rx="13" ry="16" fill="#fff"/><ellipse cx="122" cy="88" rx="13" ry="16" fill="#fff"/>
+<circle cx="89" cy="92" r="7" fill="#2b2118"/><circle cx="125" cy="92" r="7" fill="#2b2118"/>
+<ellipse cx="104" cy="108" rx="6" ry="4.5" fill="#2b2118"/>
+<rect x="101" y="118" width="6" height="10" rx="2" fill="#fff" stroke-width="3"/>
+<circle cx="66" cy="150" r="10" fill="#fbe3c0"/><circle cx="146" cy="150" r="10" fill="#fbe3c0"/></g>
+</g>
+</svg>
