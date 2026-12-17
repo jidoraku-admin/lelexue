@@ -10,8 +10,9 @@ import 'package:shared/question/question_validator.dart';
 /// CH-22：第 2 单元数据导入核对（不改代码，0025 第 2 条）。
 void main() {
   const pairs = {
-    'assets/data/chinese-unit2.json': '../../docs/data/chinese-unit2.json',
-    'assets/data/chinese-unit2-wordchain-items.json':
+    'assets/tongbian/g3a/chinese-unit2.json':
+        '../../docs/data/chinese-unit2.json',
+    'assets/tongbian/g3a/chinese-unit2-wordchain-items.json':
         '../../docs/data/chinese-g3a-unit2-wordchain-items.json',
   };
 
@@ -42,7 +43,7 @@ void main() {
   Set<String> all() => lessonChars.values.expand((s) => s).toSet();
 
   final raw = jsonDecode(
-    File('assets/data/chinese-unit2.json').readAsStringSync(),
+    File('assets/tongbian/g3a/chinese-unit2.json').readAsStringSync(),
   ) as Map<String, dynamic>;
 
   test('第 2 单元数据可被第一单元的解析器读取，单元编号为 2', () {
@@ -98,7 +99,8 @@ void main() {
 
   test('接龙题通过契约 v1 校验，答案与 canLink 一致，接龙字为所标课次生字', () {
     final data = jsonDecode(
-      File('assets/data/chinese-unit2-wordchain-items.json').readAsStringSync(),
+      File('assets/tongbian/g3a/chinese-unit2-wordchain-items.json')
+          .readAsStringSync(),
     ) as Map<String, dynamic>;
     final items = (data['items'] as List).cast<Map<String, dynamic>>();
     expect(items, isNotEmpty);

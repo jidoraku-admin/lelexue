@@ -1,5 +1,4 @@
 import 'content/chemistry_assets.dart';
-import 'content/chemistry_edition.dart';
 
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
@@ -14,6 +13,7 @@ import 'content/chemistry_guide.dart';
 import 'content/display_name.dart';
 import 'content/experiment_models.dart';
 import 'content/lesson_question_loader.dart';
+import 'content/chemistry_catalog.dart';
 import 'content/lessons.dart';
 import 'content/recipe_data.dart';
 import 'learn/challenge_progress.dart';
@@ -23,11 +23,6 @@ import 'slices/learn/learn_page.dart';
 import 'slices/lesson_lights.dart';
 import 'slices/recipe/recipe_page.dart';
 import 'content/sort_loader.dart';
-import 'content/unit2_experiment_loader.dart';
-import 'content/unit3_experiment_loader.dart';
-import 'content/unit4_experiment_loader.dart';
-import 'content/unit6_experiment_loader.dart';
-import 'content/unit7_experiment_loader.dart';
 import 'content/question.dart';
 import 'content/unit1_question_loader.dart';
 import 'content/unit_gate.dart';
@@ -190,8 +185,16 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   });
 
   // 单元清单与各单元题目从数据文件加载（0024，C2-00）。
-  late final Future<_UnitsData> _units = _loadUnits(chemistryBundle);
-  late final Future<Map<int, _PlayEntries>> _play = _loadPlay(chemistryBundle);
+  // 课表等目录数据先装入，再加载依赖它的内容（C-IN-19）。
+  late final Future<ChemistryCatalog> _catalog = loadChemistryCatalog(
+    chemistryBundle,
+  );
+  late final Future<_UnitsData> _units = _catalog.then(
+    (_) => _loadUnits(chemistryBundle),
+  );
+  late final Future<Map<int, _PlayEntries>> _play = _catalog.then(
+    (_) => _loadPlay(chemistryBundle),
+  );
 
   /// 按课补题（C-IN-6 数据）：读取失败时为空，只少这些入口。
   late final Future<Map<String, List<Question>>> _lessonQs =
@@ -477,7 +480,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final strayPoints = {
       for (final q in questions.sets.values.expand((l) => l))
         if (!owned.any((p) => q.knowledgePointId.endsWith('.$p')))
-          chemistryShortId(q.knowledgePointId),
+          chemistryCatalog.shortId(q.knowledgePointId),
     }.toList();
     final stray = ChemistryLesson(
       'u${n.toString().padLeft(2, '0')}.other',
@@ -695,12 +698,14 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           buttons.add(_lockedButton(label, 1, level: 2));
         }
       }
-      if (level == 2 && n == 2) {
-        for (final item in _unit2Level2Entries) {
-          if (!lesson.ownsPoint(item.knowledgePointId)) continue;
+      if (level == 2) {
+        for (final item in chemistryCatalog.level2Entries) {
+          if (item.unit != n) continue;
+          final pointId = chemistryCatalog.fullId(item.point);
+          if (!lesson.ownsPoint(pointId)) continue;
           final qs = questions
               .of(unit2SetL2)
-              .where((q) => q.knowledgePointId == item.knowledgePointId)
+              .where((q) => q.knowledgePointId == pointId)
               .toList();
           if (gate.blockers(n, qs).isNotEmpty) {
             buttons.add(_lockedButton(stepLabel(2, item.title), 1, level: 2));
@@ -909,8 +914,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   }
 }
 
-/// 第一单元下落选择的知识点（unit1_drop.json、unit1_drop_level2.json）。
-const String _u1DropPoint = 'chemistry.g9.v1.u01.k001';
+/// 第一单元下落选择的知识点（unit1_drop.json、unit1_drop_level2.json），取自目录数据。
+String get _u1DropPoint => chemistryCatalog.fullId(chemistryCatalog.dropPoint);
 
 /// 实验与玩法页的题目集合（C-IN-1）。
 class _PlayEntries {
@@ -931,30 +936,37 @@ Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
     }
   }
 
-  const noBuilds = <BuildQuestion>[];
-  const noSorts = <SortQuestion>[];
-  Future<List<PredictionExperiment>> preds(
-    Future<ExperimentSet> Function(AssetBundle) load,
-  ) => safe(
-    () async => (await load(bundle)).predictions,
-    const <PredictionExperiment>[],
-  );
-
-  return {
-    2: _PlayEntries(
-      await preds(loadUnit2Experiments),
-      await safe(() => loadUnit2Builds(bundle), noBuilds),
-      await safe(() => loadUnit2Sorts(bundle), noSorts),
-    ),
-    3: _PlayEntries(await preds(loadUnit3Experiments), noBuilds, noSorts),
-    4: _PlayEntries(
-      await preds(loadUnit4Experiments),
-      await safe(() => loadUnit4Builds(bundle), noBuilds),
-      noSorts,
-    ),
-    6: _PlayEntries(await preds(loadUnit6Experiments), noBuilds, noSorts),
-    7: _PlayEntries(await preds(loadUnit7Experiments), noBuilds, noSorts),
-  };
+  // 各单元的数据文件由目录数据（chemistry_catalog.json 的 playFiles）列出，
+  // 不再按单元号手写加载函数（C-IN-19，H-5）。
+  final result = <int, _PlayEntries>{};
+  for (final e in chemistryCatalog.playFiles.entries) {
+    final f = e.value;
+    final exp = f.experiments;
+    final builds = f.builds;
+    final sorts = f.sorts;
+    result[e.key] = _PlayEntries(
+      exp == null
+          ? const <PredictionExperiment>[]
+          : await safe(
+              () async =>
+                  parseExperimentSet(await bundle.loadString(exp)).predictions,
+              const <PredictionExperiment>[],
+            ),
+      builds == null
+          ? const <BuildQuestion>[]
+          : await safe(
+              () async => parseBuildQuestions(await bundle.loadString(builds)),
+              const <BuildQuestion>[],
+            ),
+      sorts == null
+          ? const <SortQuestion>[]
+          : await safe(
+              () async => parseSortQuestions(await bundle.loadString(sorts)),
+              const <SortQuestion>[],
+            ),
+    );
+  }
+  return result;
 }
 
 /// 第一单元可用于 3★ 复习的题库（复习题只从第一单元题库取，0035 第 7 条）。
@@ -968,43 +980,7 @@ const List<UnitAnimationSpec> _unitAnimationSpecs = [
   u7CombustionSpec,
 ];
 
-/// 第二单元 2★ 入口（每个知识点一页，安全提示按实验设置）。
-class _Unit2Entry {
-  const _Unit2Entry({
-    required this.title,
-    required this.knowledgePointId,
-    required this.safetyNotice,
-  });
-
-  final String title;
-  final String knowledgePointId;
-  final String safetyNotice;
-}
-
 /// 第二单元 3★ 入口由单元清单（chemistry_units.json）生成，不在此处硬编码（C2-08）。
-
-const List<_Unit2Entry> _unit2Level2Entries = [
-  _Unit2Entry(
-    title: 'U2 应用 氧气的收集（2★）',
-    knowledgePointId: 'chemistry.g9.v1.u02.k001',
-    safetyNotice: '收集结束后，先移出导管再熄灭热源，防止水倒吸。',
-  ),
-  _Unit2Entry(
-    title: 'U2 应用 过氧化氢制氧（2★）',
-    knowledgePointId: 'chemistry.g9.v1.u02.k002',
-    safetyNotice: '注意滴加速度，防止冲出。',
-  ),
-  _Unit2Entry(
-    title: 'U2 应用 氧气的检验（2★）',
-    knowledgePointId: 'chemistry.g9.v1.u02.k003',
-    safetyNotice: '木条用后熄灭，不用明火。',
-  ),
-  _Unit2Entry(
-    title: 'U2 应用 木炭、铁丝在氧气中燃烧（2★）',
-    knowledgePointId: 'chemistry.g9.v1.u02.k004',
-    safetyNotice: '铁丝燃烧时瓶底放少量水或细沙，不直视强光。',
-  ),
-];
 
 /// 单元清单与各单元已加载题组。
 class _UnitsData {
