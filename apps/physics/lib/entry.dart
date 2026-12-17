@@ -14,6 +14,7 @@ import 'ch03_boiling_observation_page.dart';
 import 'ch03_boss_page.dart';
 import 'ch03_melting_series_page.dart';
 import 'ch03_sublimation_page.dart';
+import 'ch03_sublimation_questions.dart';
 import 'ch03_workshop_kitchen_page.dart';
 import 'ch04_mirror_image_series_page.dart';
 import 'ch04_reflection_observation.dart';
@@ -37,7 +38,8 @@ import 'ch02_pitch_observation_page.dart';
 import 'ch05_workshop_telescope.dart';
 import 'ch05_workshop_telescope_page.dart';
 import 'ch02_workshop_soundproof_page.dart';
-import 'story/echo_story.dart';
+import 'story/race_story.dart' show StorySegment;
+import 'story/story_data.dart';
 import 'story/garden_story.dart';
 import 'story/gem_story.dart';
 import 'story/mirror_maze_story.dart';
@@ -86,6 +88,8 @@ Widget buildSubjectEntry({
   http.Client? httpClient,
   String dataPlatformBaseUrl = dataPlatformBaseUrlFromEnv,
   Future<Map<String, LearnLesson>>? learnData,
+  String? edition,
+  String? volume,
 }) {
   // hub 以包依赖引用物理时，资源在 packages/lelexue_physics/ 下（见 core/physics_assets.dart）。
   return withPhysicsAssets(
@@ -109,6 +113,8 @@ Widget buildSubjectEntry({
       ),
       unlockAll: unlockAll,
       learnData: learnData,
+      edition: edition,
+      volume: volume,
     ),
   );
 }
@@ -123,7 +129,13 @@ class _PhysicsEntry extends StatefulWidget {
     this.progressSync,
     this.unlockAll = physicsUnlockAll,
     this.learnData,
+    this.edition,
+    this.volume,
   });
+
+  /// 版本与册（editions.json）；缺省或未发布时用默认册。
+  final String? edition;
+  final String? volume;
 
   /// 学习关数据（测试注入）；为空时读 assets/learn。
   final Future<Map<String, LearnLesson>>? learnData;
@@ -197,7 +209,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   @override
   void initState() {
     super.initState();
-    PhysicsCatalog.ensureLoaded()
+    PhysicsCatalog.ensureLoaded(edition: widget.edition, volume: widget.volume)
         .then((_) {
           if (mounted) setState(() => _catalogReady = true);
           return widget.learnData ?? loadLearnData();
@@ -252,7 +264,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   Widget _pageFor(SliceLevel level) {
     switch (level) {
       case SliceLevel.p1:
-        return Ch01Loader(builder: (_, q) => FirstSlicePage(questions: q.p1));
+        return Ch01Loader(
+          builder: (_, q) => FirstSlicePage(
+            questions: q.p1,
+            knowledgePointId: q.p1KnowledgePointId,
+          ),
+        );
       case SliceLevel.p2:
         return Ch01Loader(builder: (_, q) => P2SpeedPage(questions: q.p2));
       case SliceLevel.p3:
@@ -274,12 +291,26 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       level = await _repository.loadLevel(entry);
     } on Object {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('「${entry.entryLabel}」数据读取失败。')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            '「${PhysicsCatalog.current.levelDisplayLabel(entry.id, entry.entryLabel)}」数据读取失败。',
+          ),
+        ),
+      );
       return;
     }
     if (!mounted) return;
+    // 回声山谷故事读自 assets/data/story-ch02-echo.json（PH-IN-24）；读取失败则不挂故事。
+    List<StorySegment>? echo;
+    if (entry.id.startsWith('ch02-')) {
+      try {
+        echo = await loadEchoStory();
+      } catch (_) {
+        echo = null;
+      }
+      if (!mounted) return;
+    }
     // 合并题库按课筛选题目（PH-IN-10）；章号取自关卡 id（chNN-…）。
     final chapter = PhysicsCatalog.current.chapterOfLevel(entry.id) ?? 1;
     await Navigator.of(context).push(
@@ -318,8 +349,8 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                   }
                 },
           story: switch (level.id) {
-            'ch02-sound-concept' => echoStory[0],
-            'ch02-sound-application' => echoStory[2],
+            'ch02-sound-concept' => echo?[0],
+            'ch02-sound-application' => echo?[2],
             'ch06-balance-reading' => gemStory[0],
             'ch06-mass-density' => gemStory[1],
             'ch06-density-calculation' => gemStory[2],
@@ -430,9 +461,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   // 合并题库在多节出现时，入口名后加节名，避免同名重复（PH-IN-11）。
   String _levelLabel(LevelIndexEntry e, int lesson) {
-    if (!lessonExtra.containsKey(e.id)) return e.entryLabel;
+    final label = PhysicsCatalog.current.levelDisplayLabel(e.id, e.entryLabel);
+    if (!lessonExtra.containsKey(e.id)) return label;
     final ch = PhysicsCatalog.current.chapterOfLevel(e.id) ?? 1;
-    return '${e.entryLabel}（${physicsLessons[ch]![lesson - 1]}）';
+    return '$label（${physicsLessons[ch]![lesson - 1]}）';
   }
 
   // 各单元的入口步骤按目录 steps 顺序生成（PH-IN-21）；复习与 Boss 的 lesson 为 0，放章尾。
@@ -738,6 +770,13 @@ class _TelescopeLoader extends StatelessWidget {
 
 Widget _buildReflection(ReflectionData d) =>
     Ch04ReflectionObservationPage(data: d);
+ChoiceLevel _parseChoiceLevel(String s) =>
+    const ChoiceLevelLoader().parseLevel(s);
+Widget _buildTemperature(ChoiceLevel l) =>
+    Ch03TemperaturePage(questions: l.questions);
+Widget _buildLensConcept(ChoiceLevel l) =>
+    Ch05LensConceptPage(questions: l.questions);
+Widget _buildSublimation(SublimationLevel l) => Ch03SublimationPage(level: l);
 Widget _buildLens(LensData d) => Ch05LensImageObservationPage(data: d);
 
 /// 读取观测关 JSON 后进入页面；读取中显示进度，失败时提示。
@@ -805,10 +844,18 @@ final Map<String, Widget Function()> _pageRegistry = {
   'ch01_observation': () => const _Ch01ObservationLoader(),
   'ch02_pitch_observation': () => const Ch02PitchObservationPage(),
   'ch02_workshop_soundproof': () => const Ch02WorkshopSoundproofPage(),
-  'ch03_temperature': () => const Ch03TemperaturePage(),
+  'ch03_temperature': () => const _AssetLoader<ChoiceLevel>(
+    asset: 'assets/data/ch03-temperature-concept.json',
+    parse: _parseChoiceLevel,
+    pageOf: _buildTemperature,
+  ),
   'ch03_melting_series': () => const Ch03MeltingSeriesPage(),
   'ch03_boiling_observation': () => const Ch03BoilingObservationPage(),
-  'ch03_sublimation': () => const Ch03SublimationPage(),
+  'ch03_sublimation': () => const _AssetLoader<SublimationLevel>(
+    asset: 'assets/data/ch03-sublimation-concept.json',
+    parse: parseSublimationLevel,
+    pageOf: _buildSublimation,
+  ),
   'ch03_workshop_kitchen': () => const Ch03WorkshopKitchenPage(),
   'ch04_straight_light_series': () => const Ch04StraightLightSeriesPage(),
   'ch04_reflection_observation': () => const _AssetLoader<ReflectionData>(
@@ -818,7 +865,11 @@ final Map<String, Widget Function()> _pageRegistry = {
   ),
   'ch04_mirror_image_series': () => const Ch04MirrorImageSeriesPage(),
   'ch04_refraction_series': () => const Ch04RefractionSeriesPage(),
-  'ch05_lens_concept': () => const Ch05LensConceptPage(),
+  'ch05_lens_concept': () => const _AssetLoader<ChoiceLevel>(
+    asset: 'assets/data/ch05-lens-concept.json',
+    parse: _parseChoiceLevel,
+    pageOf: _buildLensConcept,
+  ),
   'ch05_lens_image_observation': () => const _AssetLoader<LensData>(
     asset: 'assets/data/ch05-observation-lens-image.json',
     parse: parseLensData,

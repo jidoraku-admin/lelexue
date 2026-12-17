@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -13,61 +15,137 @@ import 'package:shared/progress/progress_store.dart';
 
 // S-45-z 真人反馈（2026-12-14）：界面上的单元与课的叫法与课本目录一致；测试环境可全部解锁。
 
+/// 册目录只在此处声明：换册只改这一行（T2、T7）。
+
 Map<String, dynamic> _json(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 
 ChineseUnitData _unit(int n) =>
-    ChineseUnitData.fromJson(_json('assets/tongbian/g3a/chinese-unit$n.json'));
+    ChineseUnitData.fromJson(_json('$testVolumeDir/chinese-unit$n.json'));
 
 List<WordChainRound> _chain(int n) => parseWordChainRounds(
-  _json('assets/tongbian/g3a/chinese-unit$n-wordchain-items.json'),
+  _json('$testVolumeDir/chinese-unit$n-wordchain-items.json'),
 );
 
-Widget _app({bool unlockAll = false}) => MaterialApp(
-  home: ChineseEntry(
-    userId: UserId('toc-test'),
-    onExit: () {},
-    loader: () async => _unit(1),
-    onAnswer: (_) {},
-    storyLoader: (_) async => throw UnimplementedError(),
-    wordChainLoader: () async => _chain(1),
-    masteryLoader: () async => ChineseMastery.fromJson(
-      _json('mastery-rules/chinese.json'),
-      _json('mastery-rules/chinese-xp.json'),
-    ),
-    unitLoader: (n) async => _unit(n),
-    unitWordChainLoader: (n) async => _chain(n),
-    storage: InMemoryProgressStorage(),
-    unlockAll: unlockAll,
-  ),
-);
+Widget _app({bool unlockAll = false, TextbookToc? toc, bool tocFail = false}) =>
+    MaterialApp(
+      home: ChineseEntry(
+        userId: UserId('toc-test'),
+        tocLoader: () async =>
+            tocFail ? throw StateError('no toc') : (toc ?? _toc),
+        onExit: () {},
+        loader: () async => _unit(1),
+        onAnswer: (_) {},
+        storyLoader: (_) async => throw UnimplementedError(),
+        wordChainLoader: () async => _chain(1),
+        masteryLoader: () async => ChineseMastery.fromJson(
+          _json('mastery-rules/chinese.json'),
+          _json('mastery-rules/chinese-xp.json'),
+        ),
+        unitLoader: (n) async => _unit(n),
+        unitWordChainLoader: (n) async => _chain(n),
+        storage: InMemoryProgressStorage(),
+        unlockAll: unlockAll,
+      ),
+    );
+
+final _toc = TextbookToc.fromJson(_json('$testVolumeDir/toc.json'));
 
 void main() {
-  test('课次与课题和课本目录数据（chinese-g3a-unit-chars.json）一致', () {
+  test('目录数据：课次与课题和课本目录数据（chinese-g3a-unit-chars.json）一致', () {
     final units =
         (_json('../../docs/data/chinese-g3a-unit-chars.json')['units'] as List)
             .cast<Map<String, dynamic>>();
-    expect(chineseTextbookLessons.keys.toList(), [1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(_toc.unitNumbers, [for (final u in units) u['unit']]);
     for (final u in units) {
       final expected = [
         for (final l in (u['lessons'] as List).cast<Map<String, dynamic>>())
           '${l['lesson']} ${l['title']}',
       ];
       final actual = [
-        for (final l in chineseTextbookLessons[u['unit']]!)
-          '${l.no} ${l.title}',
+        for (final l in _toc.lessonsOf(u['unit'] as int)) '${l.no} ${l.title}',
       ];
       expect(actual, expected, reason: '第 ${u['unit']} 单元');
+    }
+  });
+
+  test('目录结构：课次全册连续、每课有题、剧情章不重复且资源存在', () {
+    var next = 1;
+    final seen = <int>{};
+    for (final u in _toc.units) {
+      expect(u.lessons, isNotEmpty);
+      for (final l in u.lessons) {
+        expect(l.no, next++);
+        expect(l.title, isNotEmpty);
+        for (final c in l.stories) {
+          expect(seen.add(c), isTrue, reason: '章 $c 重复');
+          expect(
+            File('$testVolumeDir/chinese-story-ch$c.json').existsSync(),
+            isTrue,
+          );
+        }
+      }
+    }
+    // 册元数据与册目录一致，而不是写死具体册。
+    expect(testVolumeDir, endsWith('/${_toc.edition}/${_toc.volume}'));
+  });
+
+  test('目录与单元数据一致：每个单元有数据文件，课次覆盖生字数据的课次', () {
+    for (final u in _toc.units) {
+      final data = _unit(u.no);
+      final lessonNos = {for (final l in u.lessons) l.no};
+      expect(
+        data.lessonNos.toSet().difference(lessonNos),
+        isEmpty,
+        reason: '第 ${u.no} 单元课次不在目录内',
+      );
     }
   });
 
   test('单元与剧情叫法', () {
     expect(chineseUnitLabel(1), '第一单元');
     expect(chineseUnitLabel(8), '第八单元');
-    expect(chineseStoryLabel(1), '第 1 课 大青树下的小学 · 剧情');
-    expect(chineseStoryLabel(3), '第 3 课 不懂就要问 · 剧情');
-    expect(chineseStoryLabel(4), '第二单元 · 剧情');
-    expect(chineseStoryLabel(10), '第八单元 · 剧情');
+    expect(_toc.storyLabel(1), '第 1 课 大青树下的小学 · 剧情');
+    expect(_toc.storyLabel(3), '第 3 课 不懂就要问 · 剧情');
+    expect(_toc.storyLabel(4), '第二单元 · 剧情');
+    expect(_toc.storyLabel(10), '第八单元 · 剧情');
+  });
+
+  testWidgets('只换数据：第二册假目录（2 个单元、册名不同）不改代码即可进入学习', (t) async {
+    await t.binding.setSurfaceSize(const Size(900, 2400));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    final fake = TextbookToc.fromJson(<String, dynamic>{
+      'edition': 'fake',
+      'volume': 'g3b',
+      'editionName': '测试版',
+      'volumeName': '三年级下册',
+      'units': [
+        {
+          'unit': 1,
+          'lessons': [
+            {'no': 1, 'title': '假课一', 'stories': []},
+          ],
+        },
+        {
+          'unit': 2,
+          'lessons': [
+            {'no': 2, 'title': '假课二', 'stories': []},
+          ],
+        },
+      ],
+    });
+    await t.pumpWidget(_app(toc: fake));
+    await t.pumpAndSettle();
+    expect(find.text('三年级下册 · 第一单元'), findsOneWidget);
+    expect(find.text('第 1 课 假课一'), findsOneWidget);
+    expect(find.byKey(const ValueKey('unit-2')), findsOneWidget);
+    expect(find.byKey(const ValueKey('unit-3')), findsNothing);
+  });
+
+  testWidgets('目录读取失败：显示提示，不白屏', (t) async {
+    await t.pumpWidget(_app(tocFail: true));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('toc-error')), findsOneWidget);
   });
 
   testWidgets('入口：单元用课本叫法，单元下列出课次与课题；默认按顺序上锁', (t) async {

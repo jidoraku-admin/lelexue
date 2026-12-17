@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+
+import 'toc_fixture.dart';
+
 import 'package:lelexue_chinese/domain/chinese_progress.dart';
 import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/entry.dart';
@@ -32,6 +35,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: buildSubjectEntry(
+          tocLoader: testTocLoader,
           userId: uid,
           subject: SubjectCode.chinese,
           onExit: () {},
@@ -54,6 +58,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: buildSubjectEntry(
+          tocLoader: testTocLoader,
           userId: UserId('u-persist-2'),
           subject: SubjectCode.chinese,
           onExit: () {},

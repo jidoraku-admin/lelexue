@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show AssetBundle;
 
+import '../slices/unit_animation/unit_animation.dart';
 import 'lessons.dart';
 import 'unit_manifest.dart';
 
@@ -52,6 +53,7 @@ class ChemistryCatalog {
     this.level2Entries = const [],
     this.playFiles = const {},
     this.unitTitles = const {},
+    this.animations = const {},
   });
 
   /// 知识点 id 前缀（含结尾的点），如 chemistry.g9.v1.。
@@ -66,6 +68,17 @@ class ChemistryCatalog {
 
   /// 单元号 → 单元标题，来自单元清单（chemistry_units.json）。
   final Map<int, String> unitTitles;
+
+  /// 单元号 → 单元动画脚本（C-IN-21，来自 animations 清单列出的数据文件）。
+  final Map<int, UnitAnimationSpec> animations;
+
+  /// 按动画键（如 u2_01）取脚本；没有时返回 null。
+  UnitAnimationSpec? animationByKey(String? key) {
+    for (final a in animations.values) {
+      if (a.animKey == key) return a;
+    }
+    return null;
+  }
 
   /// 短 id → 完整 id。
   String fullId(String shortId) => '$idPrefix$shortId';
@@ -90,6 +103,7 @@ void installChemistryCatalog(ChemistryCatalog catalog) {
 ChemistryCatalog parseChemistryCatalog(
   String raw, {
   Map<int, String> unitTitles = const {},
+  Map<String, String> animationSources = const {},
 }) {
   final root = jsonDecode(raw);
   if (root is! Map<String, dynamic>) {
@@ -101,12 +115,14 @@ ChemistryCatalog parseChemistryCatalog(
   final kpsRaw = root['knowledgePoints'] ?? const [];
   final l2Raw = root['level2Entries'] ?? const [];
   final playRaw = root['playFiles'] ?? const {};
+  final animRaw = root['animations'] ?? const {};
   if (prefix is! String ||
       drop is! String ||
       lessonsRaw is! List ||
       kpsRaw is! List ||
       l2Raw is! List ||
-      playRaw is! Map) {
+      playRaw is! Map ||
+      animRaw is! Map) {
     throw const FormatException('目录字段类型不正确');
   }
   final lessonIds = <String>{};
@@ -133,6 +149,25 @@ ChemistryCatalog parseChemistryCatalog(
     if (!lessonIds.add(id)) throw FormatException('课 id 重复：$id');
     final k = LessonKind.values.where((e) => e.name == kind);
     if (k.isEmpty) throw FormatException('课类型未知：$kind');
+    final entriesRaw = l['entries'] ?? const [];
+    if (entriesRaw is! List) throw const FormatException('entries 必须是数组');
+    final entries = <LessonEntryDef>[];
+    for (final e in entriesRaw) {
+      if (e is! Map<String, dynamic> ||
+          e['kind'] is! String ||
+          e['label'] is! String) {
+        throw FormatException('课 $id 的 entries 元素不合法');
+      }
+      entries.add(
+        LessonEntryDef(
+          kind: e['kind'] as String,
+          label: e['label'] as String,
+          introTitle: (e['introTitle'] as String?) ?? '',
+          title: (e['title'] as String?) ?? '',
+          page: (e['page'] as String?) ?? '',
+        ),
+      );
+    }
     lessons.add(
       ChemistryLesson(
         id,
@@ -140,6 +175,7 @@ ChemistryCatalog parseChemistryCatalog(
         k.first,
         points: points.cast<String>(),
         plays: plays.cast<String>(),
+        entries: entries,
       ),
     );
   }
@@ -185,6 +221,17 @@ ChemistryCatalog parseChemistryCatalog(
       sorts: v['sorts'] as String?,
     );
   }
+  final anims = <int, UnitAnimationSpec>{};
+  for (final e in animRaw.entries) {
+    final unit = int.tryParse('${e.key}');
+    final path = e.value;
+    if (unit == null || path is! String) {
+      throw FormatException('animations 的键必须是单元号、值必须是路径：${e.key}');
+    }
+    final raw = animationSources[path];
+    if (raw == null) throw FormatException('动画脚本未提供：$path');
+    anims[unit] = parseUnitAnimationSpec(raw);
+  }
   return ChemistryCatalog(
     idPrefix: prefix,
     dropPoint: drop,
@@ -193,15 +240,25 @@ ChemistryCatalog parseChemistryCatalog(
     level2Entries: l2,
     playFiles: play,
     unitTitles: unitTitles,
+    animations: anims,
   );
 }
 
 /// 从资源包加载目录与单元清单，并装入 [chemistryCatalog]。
 Future<ChemistryCatalog> loadChemistryCatalog(AssetBundle bundle) async {
   final manifest = await loadUnitManifest(bundle);
+  final raw = await bundle.loadString(chemistryCatalogAssetPath);
+  final sources = <String, String>{};
+  final listed = jsonDecode(raw);
+  if (listed is Map<String, dynamic> && listed['animations'] is Map) {
+    for (final p in (listed['animations'] as Map).values) {
+      if (p is String) sources[p] = await bundle.loadString(p);
+    }
+  }
   final catalog = parseChemistryCatalog(
-    await bundle.loadString(chemistryCatalogAssetPath),
+    raw,
     unitTitles: {for (final u in manifest) u.unit: u.title},
+    animationSources: sources,
   );
   installChemistryCatalog(catalog);
   return catalog;

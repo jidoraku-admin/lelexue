@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../ch03_boss_logic.dart';
 import 'choice_level.dart' show LevelFormatException;
+import 'knowledge_points.dart';
 import 'question_bank.dart';
 
 const ch03BossAsset = 'assets/data/ch03-boss.json';
@@ -16,11 +17,11 @@ class Ch03BossQuestions {
   final List<Ch03BossQuestion> formal;
   final Map<Ch03BossPoint, Ch03BossQuestion> reserve;
 
-  factory Ch03BossQuestions.fromBank(QuestionBank bank) {
+  factory Ch03BossQuestions.fromBank(QuestionBank bank, KnowledgePointTable table) {
     final formal = <Ch03BossQuestion>[];
     final reserve = <Ch03BossPoint, Ch03BossQuestion>{};
     for (final it in bank.items) {
-      final q = _question(it);
+      final q = _question(it, table);
       if (it.params['role'] == 'reserve') {
         if (reserve.containsKey(q.point)) {
           throw LevelFormatException('${it.id} 的备用题知识点重复');
@@ -33,15 +34,15 @@ class Ch03BossQuestions {
     return Ch03BossQuestions(formal: formal, reserve: reserve);
   }
 
-  static Ch03BossQuestion _question(BankItem it) {
+  static Ch03BossQuestion _question(BankItem it, KnowledgePointTable table) {
     // 知识点 k001–k004 对应教材第 1–4 节。
-    final point = switch (it.knowledgePoint) {
-      'physics.g8.v1.u03.k001' => Ch03BossPoint.s1,
-      'physics.g8.v1.u03.k002' => Ch03BossPoint.s2,
-      'physics.g8.v1.u03.k003' => Ch03BossPoint.s3,
-      'physics.g8.v1.u03.k004' => Ch03BossPoint.s4,
-      final kp => throw LevelFormatException('${it.id} 的知识点不属于第三章：$kp'),
-    };
+    final point = table.bossPoint(
+      itemId: it.id,
+      knowledgePointId: it.knowledgePoint,
+      unit: 'ch03',
+      values: Ch03BossPoint.values,
+      unitLabel: '第三章',
+    );
     final index = it.correctIndex;
     if (index == null) throw LevelFormatException('${it.id} 不是选择题');
     return Ch03BossQuestion(
@@ -71,9 +72,12 @@ class _Ch03BossLoaderState extends State<Ch03BossLoader> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _future ??= QuestionBankRepository(DefaultAssetBundle.of(context))
-        .load(ch03BossAsset)
-        .then(Ch03BossQuestions.fromBank);
+    final bundle = DefaultAssetBundle.of(context);
+    _future ??= Future.wait([
+      QuestionBankRepository(bundle).load(ch03BossAsset),
+      KnowledgePointRepository(bundle).load(),
+    ]).then((r) => Ch03BossQuestions.fromBank(
+        r[0] as QuestionBank, r[1] as KnowledgePointTable));
   }
 
   @override

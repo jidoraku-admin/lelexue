@@ -2,13 +2,31 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import 'asset_paths.dart';
 import 'mastery_sender.dart';
 
 /// 进度上传路径（hub-contract.md 9.3，S-49-a）。
 const String progressSyncPath = '/api/data-platform/progress/sync';
 
-/// 语文单元码：`chinese:u<N>`（加学科前缀，避免五科互相覆盖；不超过 32 个字符）。
-String chineseProgressUnitCode(int unit) => 'chinese:u$unit';
+/// 语文单元码（CH-69-d）：`chinese:<版本>:<册>:u<N>`，如 `chinese:tongbian:g3a:u2`。
+///
+/// 不超过 32 个字符；版本与册过长时改用二者的稳定哈希 `chinese:h<8位十六进制>:u<N>`，不截断。
+String chineseProgressUnitCode(
+  int unit, {
+  String edition = defaultChineseEdition,
+  String volume = defaultChineseVolume,
+}) {
+  final full = 'chinese:$edition:$volume:u$unit';
+  if (full.length <= 32) return full;
+  var h = 0x811c9dc5; // FNV-1a 32 位
+  for (final c in '$edition:$volume'.codeUnits) {
+    h = ((h ^ c) * 0x01000193) & 0xffffffff;
+  }
+  return 'chinese:h${h.toRadixString(16).padLeft(8, '0')}:u$unit';
+}
+
+/// 旧单元码 `chinese:u<N>`（CH-65～CH-69-c 上传的数据），只属于缺省册。
+String legacyChineseProgressUnitCode(int unit) => 'chinese:u$unit';
 
 /// 进度上传（CH-65）。本地存储始终为准，服务端只是备份。
 ///
@@ -21,12 +39,16 @@ class ChineseProgressSync {
     required this.sessionToken,
     String baseUrl = dataPlatformBaseUrlFromEnv,
     http.Client? client,
-  }) : _base = parseDataPlatformBaseUrl(
-         baseUrl,
-       )?.toString().replaceAll(RegExp(r'/+$'), ''),
+    this.edition = defaultChineseEdition,
+    this.volume = defaultChineseVolume,
+  }) : _base = parseDataPlatformBaseUrl(baseUrl)
+           ?.toString()
+           .replaceAll(RegExp(r'/+$'), ''),
        _client = client ?? http.Client();
 
   final String userId;
+  final String edition;
+  final String volume;
   final String? Function()? sessionToken;
   final String? _base;
   final http.Client _client;
@@ -59,7 +81,11 @@ class ChineseProgressSync {
         final steps = _pending[unit]!;
         final body = jsonEncode({
           'userId': userId,
-          'unit': chineseProgressUnitCode(unit),
+          'unit': chineseProgressUnitCode(
+            unit,
+            edition: edition,
+            volume: volume,
+          ),
           'progress': {'version': 1, 'completedSteps': steps.toList()..sort()},
         });
         try {

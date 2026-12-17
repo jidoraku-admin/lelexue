@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -17,10 +19,8 @@ void main() {
               as List)
           .cast<Map<String, dynamic>>();
   final source =
-      ((jsonDecode(
-                File('assets/tongbian/g3a/chinese-unit1.json')
-                    .readAsStringSync(),
-              ) as Map<String, dynamic>)['stepA_match']
+      ((jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
+                  as Map<String, dynamic>)['stepA_match']
               as Map<String, dynamic>)['pairs']
           as List;
 

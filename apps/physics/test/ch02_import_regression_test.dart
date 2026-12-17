@@ -18,7 +18,7 @@ void main() {
         ['ch02-sound-concept', 'ch02-sound-application']);
     for (final e in ch02) {
       expect(e.asset, 'assets/data/${e.id}.json');
-      expect(e.entryLabel, startsWith('第二章'));
+      expect(e.entryLabel, isNot(startsWith('第')));
     }
   });
 
