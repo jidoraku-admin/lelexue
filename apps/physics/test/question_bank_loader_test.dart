@@ -11,7 +11,7 @@ void main() {
   final files = Directory('${PhysicsCatalog.current.root}data')
       .listSync()
       .whereType<File>()
-      .where((f) => RegExp(r'ch01-.*\.json$').hasMatch(f.path))
+      .where((f) => RegExp(r'[/\\]ch01-[^/\\]*\.json$').hasMatch(f.path))
       .toList();
 
   test('第一章数据文件都能加载，题目 id 全局不重复', () {
