@@ -34,6 +34,7 @@ class Ch01Questions {
     required this.bossReserve,
     this.p1KnowledgePointId = '',
     this.p1Texts = const {},
+    this.bossTexts = const {},
   });
 
   final List<SliceQuestion> p1;
@@ -48,6 +49,9 @@ class Ch01Questions {
 
   /// 第一关文案（灯灯鼓励与反馈），来自题库数据。
   final Map<String, String> p1Texts;
+
+  /// 章 Boss 页面文案，来自 ch01-boss.json 的 texts。
+  final Map<String, String> bossTexts;
 
   /// 从五个题库文件的内容构造（测试与资源读取共用）。
   factory Ch01Questions.fromBanks({
@@ -81,6 +85,7 @@ class Ch01Questions {
       p1KnowledgePointId:
           p1.items.isEmpty ? '' : p1.items.first.knowledgePoint,
       p1Texts: p1.texts,
+      bossTexts: boss.texts,
     );
   }
 
