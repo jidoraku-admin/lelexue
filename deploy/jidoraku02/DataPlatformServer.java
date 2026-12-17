@@ -10,6 +10,7 @@ import jidoraku.lelexue.dataplatform.JdbcOutboxStore;
 import jidoraku.lelexue.dataplatform.JdbcReferralRewardIngest;
 import jidoraku.lelexue.dataplatform.JdbcSessionVerifier;
 import jidoraku.lelexue.dataplatform.MasteryEventReceiver;
+import jidoraku.lelexue.dataplatform.ProgressSnapshotsQuery;
 import jidoraku.lelexue.dataplatform.ProgressSyncReceiver;
 import jidoraku.lelexue.dataplatform.ReferralRewardReceiver;
 import org.flywaydb.core.Flyway;
@@ -52,6 +53,8 @@ public final class DataPlatformServer {
                     new MasteryEventReceiver(sessions, new JdbcOutboxStore(ds), clock).httpHandler());
             server.createContext(ProgressSyncReceiver.PATH,
                     new ProgressSyncReceiver(sessions, ds, clock).httpHandler());
+            server.createContext(ProgressSnapshotsQuery.PATH,
+                    new ProgressSnapshotsQuery(sessions, ds).httpHandler());
         }
         server.createContext("/healthz", ex -> {
             try (ex) {
