@@ -4,7 +4,8 @@ import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
 
 /// C1-08-j：加热试管安全动画的资源键。学科只用键，经 S-12 封装播放（0023 第 5 条）。
-AnimationKey get heatTubeKey => AnimationKey(chemistryAnimationKeyValue('c1.heat_tube'));
+AnimationKey get heatTubeKey =>
+    AnimationKey(chemistryAnimationKeyValue('c1.heat_tube'));
 
 /// 登记该动画；引擎缺失或加载失败时回退 widget（本期占位，0052）。
 AnimationService buildHeatTubeAnimationService() {

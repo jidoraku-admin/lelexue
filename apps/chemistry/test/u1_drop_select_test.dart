@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+
+import 'guides_fixture.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'unit1_fixture.dart';
@@ -12,6 +15,7 @@ final _unit1 = loadUnit1Fixture();
 final u1DropQuestions = loadU1DropFixture();
 
 void main() {
+  setUpAll(useRealGuides);
   test('下落选择题目结构合法：两个固定选项，知识点 k001，1★', () {
     expect(
       u1DropQuestions.length,

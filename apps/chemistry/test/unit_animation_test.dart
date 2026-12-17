@@ -8,7 +8,14 @@ void main() {
   UnitAnimationSpec spec(int unit) => chemistryCatalog.animations[unit]!;
 
   test('目录列出第 2–7 单元的动画，分镜 7 个，字幕不超 30 字', () {
-    expect(chemistryCatalog.animations.keys.toList()..sort(), [2, 3, 4, 5, 6, 7]);
+    expect(chemistryCatalog.animations.keys.toList()..sort(), [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+    ]);
     for (final n in [2, 3, 4, 5, 6, 7]) {
       final s = spec(n);
       expect(s.scenes.length, 7, reason: 'u$n');
@@ -22,14 +29,12 @@ void main() {
   });
 
   test('各单元总秒数与安全提示条设置与原脚本一致', () {
-    expect({for (final n in [2, 3, 4, 5, 6, 7]) n: spec(n).totalSeconds}, {
-      2: 52,
-      3: 52,
-      4: 54,
-      5: 52,
-      6: 54,
-      7: 54,
-    });
+    expect(
+      {
+        for (final n in [2, 3, 4, 5, 6, 7]) n: spec(n).totalSeconds,
+      },
+      {2: 52, 3: 52, 4: 54, 5: 52, 6: 54, 7: 54},
+    );
     expect(spec(3).safetyStates, {'S3'});
     expect(spec(4).safetyStates, {'S4'});
     expect(spec(5).safetyStates, {'S2'});
@@ -59,7 +64,10 @@ void main() {
       ),
       throwsFormatException,
     );
-    expect(() => parseUnitAnimationSpec('{"animKey":"a"}'), throwsFormatException);
+    expect(
+      () => parseUnitAnimationSpec('{"animKey":"a"}'),
+      throwsFormatException,
+    );
   });
 
   testWidgets('逐步播放、安全条常驻、可跳过与重看', (tester) async {
@@ -67,10 +75,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: UnitAnimation(
-            spec: spec(2),
-            onFinished: () => finished = true,
-          ),
+          body: UnitAnimation(spec: spec(2), onFinished: () => finished = true),
         ),
       ),
     );

@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'guides_fixture.dart';
+
 import 'package:lelexue_chemistry/content/chemistry_guide.dart';
 import 'package:lelexue_chemistry/content/question.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
@@ -28,6 +31,7 @@ const _questions = [
 ];
 
 void main() {
+  setUpAll(useRealGuides);
   testWidgets('开场台词只在第一题显示，答错后显示出错台词，通关后显示通关台词', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
@@ -65,12 +69,12 @@ void main() {
           title: '测试',
           questions: _questions,
           scoring: scoring,
-          guideOpening: unit2OpeningLine,
-          guideCleared: unit2ClearedLine,
+          guideOpening: unitGuideOpening(2),
+          guideCleared: unitGuideCleared(2),
         ),
       ),
     );
-    expect(find.text('向导：$unit2OpeningLine'), findsOneWidget);
+    expect(find.text('向导：${unitGuideOpening(2)}'), findsOneWidget);
     await tester.tap(find.text('甲'));
     await tester.pump();
     await tester.tap(find.text('下一题'));
@@ -79,6 +83,6 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('查看结果'));
     await tester.pump();
-    expect(find.text('向导：$unit2ClearedLine'), findsOneWidget);
+    expect(find.text('向导：${unitGuideCleared(2)}'), findsOneWidget);
   });
 }

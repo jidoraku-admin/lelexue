@@ -4,7 +4,8 @@ import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
 
 /// C1-08-m：向导烧杯状态机动画的资源键，学科只用键，经 S-12 封装播放（0023 第 5 条）。
-AnimationKey get guideBeakerKey => AnimationKey(chemistryAnimationKeyValue('c1.guide_beaker'));
+AnimationKey get guideBeakerKey =>
+    AnimationKey(chemistryAnimationKeyValue('c1.guide_beaker'));
 
 /// 登记向导烧杯状态机；Rive 缺失或加载失败时回退 widget（本期占位，0052）。
 AnimationService buildGuideBeakerAnimationService() {

@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'guides_fixture.dart';
+
 import 'package:lelexue_chemistry/content/question.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/review/review_page.dart';
@@ -36,6 +39,7 @@ ChemistryScoring _dueScoring() {
 }
 
 void main() {
+  setUpAll(useRealGuides);
   testWidgets('答错：显示正确答案与原理解释，不通过、不扣分', (tester) async {
     final scoring = _dueScoring();
     scoring.drainPendingMastery(); // 清除 2★ 的掌握草稿，只看复习产生的记录

@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+
+import 'guides_fixture.dart';
+
 import 'package:lelexue_chemistry/content/chemistry_guide.dart';
 import 'package:lelexue_chemistry/entry.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +14,7 @@ import 'support/unlocked_storage.dart';
 final Map<String, ProgressStorage> _storage = {};
 
 void main() {
+  setUpAll(useRealGuides);
   setUp(() async {
     _storage['u-safety-1'] = await unlockedStorage(UserId('u-safety-1'));
   });

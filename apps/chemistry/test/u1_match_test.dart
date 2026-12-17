@@ -2,6 +2,9 @@ import 'dart:io';
 
 import 'package:flutter/services.dart' as svc;
 import 'package:flutter_test/flutter_test.dart';
+
+import 'guides_fixture.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_chemistry/content/chemistry_guide.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_match_content.dart';
@@ -13,6 +16,7 @@ U1MatchUnit _loadUnit() =>
     parseU1MatchUnit(File(u1MatchAssetPath).readAsStringSync());
 
 void main() {
+  setUpAll(useRealGuides);
   final unit = _loadUnit();
 
   test('仪器配对数据文件结构合法：每轮 3 件仪器、3 个用途、配对唯一', () {

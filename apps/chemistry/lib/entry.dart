@@ -205,6 +205,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     _sync?.enqueueFullProgress(_scoring);
     await _learn.load();
     await _challenge.load();
+    loadGuides(widget.learnBundle ?? chemistryBundle).then((_) {
+      if (mounted) setState(() {});
+    });
     // 学习数据后台加载，到位后刷新；不挡住练习入口。
     loadRecipes(widget.learnBundle ?? chemistryBundle).then((rs) {
       _recipes = rs;
@@ -757,8 +760,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 questions: qs,
                 scoring: _scoring,
                 safetyNotice: item.safetyNotice,
-                guideOpening: unit2OpeningLine,
-                guideCleared: unit2ClearedLine,
+                guideOpening: unitGuideOpening(n),
+                guideCleared: unitGuideCleared(n),
               ),
             ),
           );
