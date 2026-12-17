@@ -1,6 +1,7 @@
 // 第二章 Boss 题目读取（PH-204，决定 0024、0034）。
 //
 // 题库文件为 S-13 契约 v1（assets/data/ch02-boss.json）；备用题以 params.role = reserve 标记。
+import '../core/catalog.dart';
 import '../core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,7 +44,7 @@ class Ch02BossQuestions {
       knowledgePointId: it.knowledgePoint,
       unit: 'ch02',
       values: Ch02BossPoint.values,
-      unitLabel: '第二章',
+      unitLabel: PhysicsCatalog.current.unit(2).chapterLabel,
     );
     final index = it.correctIndex;
     if (index == null) throw LevelFormatException('${it.id} 不是选择题');

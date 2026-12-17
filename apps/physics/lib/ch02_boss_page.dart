@@ -6,6 +6,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'ch02_boss_logic.dart';
+import 'core/catalog.dart';
 import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
 import 'story/rest_reminder_banner.dart';
@@ -122,11 +123,14 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
     );
   }
 
+  /// 本章目录项（第二章）：章名与章号标签读目录，不写死。
+  CatalogUnit get _unit => PhysicsCatalog.current.unit(2);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('第二章 声现象 · 章 Boss'),
+        title: Text('${_unit.title} · 章 Boss'),
         actions: [
           TextButton(
             key: const Key('echo-story-open'),
@@ -288,7 +292,7 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '击败 Boss！造成 ${_attempt.damage} 点伤害，通过第二章章 Boss。',
+          '击败 Boss！造成 ${_attempt.damage} 点伤害，通过${_unit.chapterLabel} Boss。',
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 16),
