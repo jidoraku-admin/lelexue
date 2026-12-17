@@ -9,10 +9,14 @@ class Ch03MeltingObservationPage extends StatefulWidget {
   const Ch03MeltingObservationPage({
     super.key,
     required this.curve,
+    required this.ui,
     this.onCompared,
   });
 
   final MeltCurve curve;
+
+  /// 页面固定文案，来自关卡数据的 ui 块（PH-IN-24）。
+  final Map<String, dynamic> ui;
 
   /// 对照后回调预测是否正确（一次对照记 1 题）。
   final ValueChanged<bool>? onCompared;
@@ -28,6 +32,8 @@ class _Ch03MeltingObservationPageState
   int _minute = 0;
   bool _compared = false;
 
+  String _t(String key) => widget.ui[key] as String;
+
   bool get _seenAll => _minute >= widget.curve.points.last[0];
 
   @override
@@ -35,12 +41,12 @@ class _Ch03MeltingObservationPageState
     final c = widget.curve;
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(3).title} · ${PhysicsCatalog.current.unit(3).lessons[1].title}（观测）'),
+        title: Text('${PhysicsCatalog.current.unit(3).title} · ${PhysicsCatalog.current.unit(3).lessons[1].title}${_t('observeSuffix')}'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('灯灯：匀速加热${c.substance}，熔化过程中温度会怎样变化？（情境为界面模拟）'),
+          Text(_t('promptTemplate').replaceAll('{substance}', c.substance)),
           Wrap(
             spacing: 8,
             children: [
@@ -56,16 +62,21 @@ class _Ch03MeltingObservationPageState
           ),
           if (_prediction != null) ...[
             const SizedBox(height: 12),
-            Text('你的预测：${_prediction!.label}。'),
+            Text(
+              _t('predictionTemplate').replaceAll('{label}', _prediction!.label),
+            ),
             ElevatedButton(
               key: const Key('melt-step'),
               onPressed: _seenAll || _compared
                   ? null
                   : () => setState(() => _minute++),
-              child: const Text('前进 1 分钟'),
+              child: Text(_t('step')),
             ),
             Text(
-              '第 $_minute 分钟：${c.temps[_minute]} ℃，状态：${stateLabel(c, _minute)}',
+              _t('minuteTemplate')
+                  .replaceAll('{minute}', '$_minute')
+                  .replaceAll('{temp}', '${c.temps[_minute]}')
+                  .replaceAll('{state}', stateLabel(c, _minute)),
             ),
             SizedBox(
               height: 140,
@@ -89,10 +100,10 @@ class _Ch03MeltingObservationPageState
                       );
                     }
                   : null,
-              child: const Text('对照预测'),
+              child: Text(_t('compare')),
             ),
             if (_compared) ...[
-              if (c.plateau != null) const Text('平台段：温度不变'),
+              if (c.plateau != null) Text(_t('plateau')),
               Text(meltConclusion(_prediction!, c)),
             ],
           ],
