@@ -29,6 +29,7 @@ class MathEntryCard extends StatelessWidget {
     this.trailing,
     this.leading,
     this.trailingKey,
+    this.bottom,
     this.onTap,
   });
 
@@ -37,6 +38,9 @@ class MathEntryCard extends StatelessWidget {
   final String? trailing;
   final IconData? leading;
   final Key? trailingKey;
+
+  /// 标题与副标题下方的附加内容（如课站点的三盏灯）。
+  final Widget? bottom;
   final VoidCallback? onTap;
 
   @override
@@ -69,6 +73,7 @@ class MathEntryCard extends StatelessWidget {
                       ),
                       if (subtitle != null)
                         Text(subtitle!, style: const TextStyle(fontSize: 13)),
+                      ?bottom,
                     ],
                   ),
                 ),
