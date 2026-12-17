@@ -1,9 +1,10 @@
+import 'package:lelexue_chemistry/content/chemistry_edition.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
 
 /// C1-08-g：烧杯固定与垫石棉网动画的资源键。学科只用键，经 S-12 封装播放（0023 第 5 条）。
-final AnimationKey beakerFixKey = AnimationKey('chemistry.c1.beaker_fix');
+AnimationKey get beakerFixKey => AnimationKey(chemistryAnimationKeyValue('c1.beaker_fix'));
 
 /// 登记该动画；引擎缺失或加载失败时回退 widget（本期占位，0052）。
 AnimationService buildBeakerFixAnimationService() {

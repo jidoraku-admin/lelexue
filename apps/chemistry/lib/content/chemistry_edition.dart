@@ -46,6 +46,12 @@ String chemistryShortId(String fullId) {
   return fullId.startsWith(p) ? fullId.substring(p.length) : fullId;
 }
 
+/// 动画/插画资源键：`chemistry.<版本>.<册>.<本地键>`，换版本、换册时素材不冲突（H-14）。
+String chemistryAnimationKeyValue(String local) {
+  final e = ChemistryEdition.current;
+  return 'chemistry.${e.edition}.${e.volume}.$local';
+}
+
 /// 短 id（`u02.k001`）加上本册前缀。
 String chemistryFullId(String shortId) =>
     '${ChemistryEdition.current.idPrefix}$shortId';
