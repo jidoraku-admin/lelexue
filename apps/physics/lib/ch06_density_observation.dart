@@ -68,11 +68,36 @@ class DensitySort {
 }
 
 class DensityData {
-  const DensityData(this.predictions, this.sorts);
+  const DensityData(this.predictions, this.sorts, this.texts);
 
   final List<DensityPrediction> predictions;
   final List<DensitySort> sorts;
+
+  /// 页面文案（PH-IN-24：移出 Dart，键见 [densityTextKeys]；占位符写成花括号包名字）。
+  final Map<String, String> texts;
+
+  /// 取文案并代入占位符。
+  String text(String key, [Map<String, Object> args = const {}]) {
+    var t = texts[key]!;
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
 }
+
+const densityTextKeys = [
+  'pageTitle',
+  'predPrompt',
+  'predRight',
+  'predWrong',
+  'next',
+  'sortPrompt',
+  'sortHint',
+  'conclusion',
+  'continue',
+  'doneTitle',
+  'doneScore',
+  'takeaway',
+];
 
 DensityData parseDensityData(String source) {
   final j = jsonDecode(source) as Map<String, dynamic>;
@@ -85,6 +110,13 @@ DensityData parseDensityData(String source) {
     v2: n(r, 'v2'),
     v: n(r, 'v'),
   );
+  final texts = {
+    for (final e in (j['texts'] as Map<String, dynamic>).entries)
+      e.key: e.value as String,
+  };
+  for (final k in densityTextKeys) {
+    if (!texts.containsKey(k)) throw FormatException('texts 缺少 $k');
+  }
   return DensityData(
     [
       for (final p in j['predictions'] as List)
@@ -117,6 +149,7 @@ DensityData parseDensityData(String source) {
           reading: reading(s['reading'] as Map),
         ),
     ],
+    texts,
   );
 }
 

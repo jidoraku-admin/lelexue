@@ -2,9 +2,11 @@
 // 先做预测小题（提交后不可更改），再逐题排序测量步骤，全对后对照读数，最后结算。
 // 答错不扣经验，无计时。
 import 'core/physics_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'core/catalog.dart';
+
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -27,7 +29,8 @@ class Ch06DensityObservationPage extends StatefulWidget {
 
 class _Ch06DensityObservationPageState
     extends State<Ch06DensityObservationPage> {
-  static String get _title => '${PhysicsCatalog.current.unit(6).title} · 测量密度（观测）';
+  String get _title =>
+      '${PhysicsCatalog.current.unit(6).title}${_data == null ? '' : ' · ${_data!.text('pageTitle')}'}';
   DensityData? _data;
   Object? _error;
   int _step = 0; // 0..predictions-1 预测；其后每题一个排序步骤；最后结算
@@ -95,7 +98,7 @@ class _Ch06DensityObservationPageState
     if (_step < np) {
       final p = d.predictions[_step];
       children.addAll([
-        Text('预测 ${_step + 1}/$np：${p.q}'),
+        Text(d.text('predPrompt', {'n': _step + 1, 'total': np, 'q': p.q})),
         for (var i = 0; i < p.options.length; i++)
           OutlinedButton(
             key: Key('dens-opt-$i'),
@@ -107,8 +110,8 @@ class _Ch06DensityObservationPageState
         if (_picked != null) ...[
           Text(
             p.isCorrect(_picked!)
-                ? '预测正确。'
-                : '与答案不一致，再想想，不扣经验。正确答案：${p.options[p.answer]}。',
+                ? d.text('predRight')
+                : d.text('predWrong', {'answer': p.options[p.answer]}),
           ),
           ElevatedButton(
             key: const Key('dens-pred-next'),
@@ -116,7 +119,7 @@ class _Ch06DensityObservationPageState
               if (p.isCorrect(_picked!)) _predOk++;
               _next(d);
             },
-            child: const Text('下一步'),
+            child: Text(d.text('next')),
           ),
         ],
       ]);
@@ -125,9 +128,14 @@ class _Ch06DensityObservationPageState
       if (_engine == null) _startSort(s);
       children.addAll([
         Text(
-          '排序 ${_step - np + 1}/${d.sorts.length}（${'★' * s.stars}）：${s.story}',
+          d.text('sortPrompt', {
+            'n': _step - np + 1,
+            'total': d.sorts.length,
+            'stars': '★' * s.stars,
+            'story': s.story,
+          }),
         ),
-        const Text('点选两项互换，或拖动调整顺序，排好后点「检查」。无时间限制。'),
+        Text(d.text('sortHint')),
         SortOrderView(
           key: ValueKey('dens-sort-${s.id}'),
           engine: _engine!,
@@ -138,21 +146,27 @@ class _Ch06DensityObservationPageState
         if (_sortDone) ...[
           const SizedBox(height: 8),
           Text(
-            '对照读数：${densityConclusion(s)}',
+            d.text('conclusion', {'text': densityConclusion(s)}),
             key: const Key('dens-conclusion'),
           ),
           ElevatedButton(
             key: const Key('dens-sort-next'),
             onPressed: () => _next(d),
-            child: const Text('继续'),
+            child: Text(d.text('continue')),
           ),
         ],
       ]);
     } else {
       children.addAll([
-        const Text('观测关完成！'),
-        Text('预测答对 $_predOk/$np 题；排序 ${d.sorts.length} 题全部排对。'),
-        const Text('密度由质量和体积算出，测量步骤的先后会影响结果的准确。'),
+        Text(d.text('doneTitle')),
+        Text(
+          d.text('doneScore', {
+            'ok': _predOk,
+            'total': np,
+            'sorts': d.sorts.length,
+          }),
+        ),
+        Text(d.text('takeaway')),
       ]);
     }
     return Scaffold(
