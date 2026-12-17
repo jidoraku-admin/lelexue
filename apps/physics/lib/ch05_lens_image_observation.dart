@@ -81,7 +81,17 @@ class LensQuestion {
 }
 
 class LensData {
-  const LensData(this.focal, this.stages, this.questions);
+  const LensData(this.focal, this.stages, this.questions, this.ui);
+
+  /// 页面固定文案（来自关卡数据 ui 块，PH-IN-24）。
+  final Map<String, String> ui;
+
+  /// 取文案并替换 {占位}。
+  String text(String key, [Map<String, Object> args = const {}]) {
+    var t = ui[key]!;
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
 
   final int focal;
   final List<LensStage> stages;
@@ -95,6 +105,10 @@ class LensData {
 
 LensData parseLensData(String source) {
   final j = jsonDecode(source) as Map<String, dynamic>;
+  final ui = j['ui'];
+  if (ui is! Map) {
+    throw const FormatException('ch05-observation-lens-image：缺少 ui 块');
+  }
   return LensData(
     (j['focal'] as num).toInt(),
     [
@@ -114,6 +128,7 @@ LensData parseLensData(String source) {
           (q['star'] as num).toInt(),
         ),
     ],
+    {for (final e in ui.entries) e.key as String: e.value as String},
   );
 }
 
@@ -157,10 +172,23 @@ String describeResult(LensResult r) {
   return '${r.upright ? '正立' : '倒立'}、$size、${r.virtual ? '虚像' : '实像'}';
 }
 
-String lensConclusion(bool predictionCorrect, LensResult r) {
-  final fact = '该档成像：${describeResult(r)}。';
-  final extra = r.virtual ? '虚像在光屏上接不到，要透过透镜向物体一侧观察。' : '';
-  return predictionCorrect
-      ? '预测正确。$fact$extra'
-      : '预测与模拟不一致。$fact$extra想一想：物距与焦距的大小关系决定了什么？';
+/// 与 [describeResult] 相同，文案取自关卡数据。
+String describeResultFrom(LensData d, LensResult r) {
+  if (!r.imaged) return d.text('noImageLong');
+  final size = d.text(switch (r.size!) {
+    LensSize.smaller => 'smaller',
+    LensSize.same => 'same',
+    LensSize.larger => 'larger',
+  });
+  return '${d.text(r.upright ? 'upright' : 'inverted')}、$size、'
+      '${d.text(r.virtual ? 'virtualImage' : 'real')}';
+}
+
+String lensConclusionFrom(LensData d, bool predictionCorrect, LensResult r) {
+  final fact = d.text('fact', {'result': describeResultFrom(d, r)});
+  final extra = r.virtual ? d.text('virtualNote') : '';
+  return d.text(predictionCorrect ? 'right' : 'wrong', {
+    'fact': fact,
+    'extra': extra,
+  });
 }
