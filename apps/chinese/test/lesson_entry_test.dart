@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/domain/chinese_progress.dart';
-import 'package:lelexue_chinese/domain/chinese_unit1_adapter.dart';
+import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/domain/lesson_progress.dart';
 import 'package:lelexue_chinese/domain/mastery.dart';
 import 'package:lelexue_chinese/domain/radical_pick_adapter.dart';

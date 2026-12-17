@@ -6,7 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lelexue_chinese/data/progress_sync.dart';
 import 'package:lelexue_chinese/domain/chinese_progress.dart';
-import 'package:lelexue_chinese/domain/chinese_unit1_adapter.dart';
+import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/domain/http_minor_state_transport.dart';
 import 'package:lelexue_chinese/entry.dart';
 import 'package:material_ui/material_ui.dart';
