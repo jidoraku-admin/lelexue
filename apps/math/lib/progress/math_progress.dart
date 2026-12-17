@@ -3,9 +3,10 @@
 // 只保存经验与已发放集合；等级与岛屿解锁由经验推出，不单独存，避免不一致。
 import 'dart:convert';
 
-import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
+
+import 'progress_scope.dart';
 
 import '../xp/xp_ledger.dart';
 
@@ -47,19 +48,23 @@ class MathProgress {
 
 /// 按 UserId 读写数学进度，键为 `math.<userId>.progress`。
 class MathProgressRepository {
-  MathProgressRepository(this._storage, {required this.userId});
+  MathProgressRepository(
+    this._storage, {
+    required this.userId,
+    this.scope = const MathProgressScope.legacy(),
+  });
+  final MathProgressScope scope;
 
   final ProgressStorage _storage;
   final UserId userId;
   bool _corrupt = false;
 
-  ProgressKey get _key =>
-      ProgressKey(subject: SubjectCode.math, userId: userId, scope: 'progress');
+  ProgressKey get _key => scope.key(userId, 'progress');
 
   /// 不存在、损坏或存储出错都返回空进度；读取不写入，不覆盖原值。
   Future<MathProgress> load() async {
     try {
-      final raw = await _storage.read(_key);
+      final raw = await scope.read(_storage, userId, 'progress');
       if (raw == null) {
         _corrupt = false;
         return const MathProgress();

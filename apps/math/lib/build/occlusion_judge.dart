@@ -4,6 +4,7 @@
 import 'dart:convert';
 
 import 'build_judge.dart';
+import '../catalog/kp_id.dart';
 
 /// 块位 id：行、列、层（层从 1 起）。
 String occlusionCellId(int row, int col, int level) => 'r${row}c${col}l$level';
@@ -71,8 +72,6 @@ OcclusionResult judgeOcclusion(OcclusionItem item, Set<String> marks) {
   );
 }
 
-final RegExp _kpPattern = RegExp(r'^math\.g\d{1,2}\.v[12]\.u\d{2}\.k\d{3}$');
-
 /// 解析 math-g3-unit01-occlusion-items.json。格式不合法抛 [FormatException]。
 List<OcclusionItem> parseOcclusionItems(String source) {
   final decoded = jsonDecode(source);
@@ -95,7 +94,7 @@ List<OcclusionItem> parseOcclusionItems(String source) {
       throw FormatException('$id：itemType 须为 math.build，variant 须为 B3');
     }
     if (!seen.add(id)) throw FormatException('$id：id 重复');
-    if (!_kpPattern.hasMatch(kp)) {
+    if (!isValidKnowledgePointId(kp)) {
       throw FormatException('$id：knowledgePoint 格式不合法');
     }
     final raw = e['heights'];
