@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
+import 'package:shared/progress/progress_pull.dart' show ProgressPullClient;
 
 import 'learn/practice_position.dart';
 import 'learn/wrong_book.dart';
@@ -30,6 +31,7 @@ import 'learn/practice_shell.dart';
 import 'mastery/mastery_publisher.dart';
 import 'mastery/mastery_tracker.dart';
 import 'progress/math_progress.dart';
+import 'sync/progress_pull.dart';
 import 'sync/server_sync.dart';
 import 'unlock/island1_intro.dart';
 import 'unlock/island2_unlock.dart';
@@ -186,6 +188,7 @@ class _MathEntryState extends State<MathEntry> {
   Map<String, Set<String>> _wrongBook = {};
   MasteryPublisher? _publisher;
   ProgressUploader? _uploader;
+  ProgressPullClient? _puller;
   bool _introPlayed = false;
 
   @override
@@ -200,6 +203,11 @@ class _MathEntryState extends State<MathEntry> {
         client: widget.httpClient,
       );
       _uploader = ProgressUploader(userId: widget.userId.value, client: client);
+      _puller = buildMathPullClient(
+        baseUrl: widget.dataPlatformBaseUrl,
+        sessionToken: tokenFn,
+        client: widget.httpClient,
+      );
       sender ??= client.sendMastery;
     }
     if (sender != null) {
@@ -224,12 +232,34 @@ class _MathEntryState extends State<MathEntry> {
     learnRepo.load().then((s) {
       if (mounted) setState(() => _learned = {..._learned, ...s});
     });
-    repo.load().then((p) {
+    repo.load().then((p) async {
       // 读取期间若已有新经验，以内存为准，避免覆盖。
-      if (!mounted || _ledger.xp > 0) return;
-      setState(() => _ledger = p.toLedger());
-      _uploader?.submit(_progressJson(p));
+      if (mounted && _ledger.xp <= 0) {
+        setState(() => _ledger = p.toLedger());
+        _uploader?.submit(_progressJson(p));
+      }
+      await _pullFromServer();
     });
+  }
+
+  // MA-47：登录后取回服务端进度并合并（并集、取较大值）；失败或未登录保持本地不变。
+  Future<void> _pullFromServer() async {
+    final puller = _puller;
+    final repo = _repo;
+    if (puller == null || repo == null || !mounted) return;
+    try {
+      final r = await pullMathProgress(puller, MathProgress.fromLedger(_ledger));
+      if (r == null || !mounted) return;
+      // 取回期间可能又得了经验：再与当前内存取并集/较大值，避免覆盖。
+      final cur = MathProgress.fromLedger(_ledger);
+      final merged = MathProgress(
+        xp: r.merged.xp >= cur.xp ? r.merged.xp : cur.xp,
+        awarded: {...r.merged.awarded, ...cur.awarded},
+      );
+      setState(() => _ledger = merged.toLedger());
+      await repo.save(_ledger);
+      if (r.serverChanged) _uploader?.submit(_progressJson(merged));
+    } catch (_) {}
   }
 
   Map<String, Object?> _progressJson(MathProgress p) =>
