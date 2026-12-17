@@ -11,7 +11,7 @@ import 'package:shared/spaced_review/spaced_review.dart';
 
 // PH-113-b：复习题数据、选题与复习卡界面。
 QuestionBank _bank() => const QuestionBankLoader()
-    .parse(File('assets/data/ch01-review.json').readAsStringSync());
+    .parse(File('assets/pep/g8a/data/ch01-review.json').readAsStringSync());
 
 final _k1 = kpNames('ch01').keys.elementAt(1 - 1);
 final _k2 = kpNames('ch01').keys.elementAt(2 - 1);

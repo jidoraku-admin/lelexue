@@ -6,7 +6,7 @@ import 'package:lelexue_physics/ch03_workshop_kitchen_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  final src = File('assets/data/ch03-workshop-kitchen.json').readAsStringSync();
+  final src = File('assets/pep/g8a/data/ch03-workshop-kitchen.json').readAsStringSync();
   final data = parseKitchenData(src);
   const good = {
     'heat': 'low-after-boil',

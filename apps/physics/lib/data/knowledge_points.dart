@@ -7,10 +7,11 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../core/physics_assets.dart';
 import 'choice_level.dart' show LevelFormatException;
 
 /// 知识点表文件。
-const knowledgePointsAsset = 'assets/data/knowledge-points.json';
+String get knowledgePointsAsset => physicsData('knowledge-points.json');
 
 class KnowledgePoint {
   const KnowledgePoint({

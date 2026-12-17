@@ -10,14 +10,14 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   const loader = ChoiceLevelLoader();
   final index =
-      loader.parseIndex(File('assets/data/levels.json').readAsStringSync());
+      loader.parseIndex(File('assets/pep/g8a/data/levels.json').readAsStringSync());
   final ch02 = index.where((e) => e.id.startsWith('ch02-')).toList();
 
   test('第二章概念关与应用关均已登记，文件名与 id 一致', () {
     expect(ch02.map((e) => e.id),
         ['ch02-sound-concept', 'ch02-sound-application']);
     for (final e in ch02) {
-      expect(e.asset, 'assets/data/${e.id}.json');
+      expect(e.asset, 'assets/pep/g8a/data/${e.id}.json');
       expect(e.entryLabel, isNot(startsWith('第')));
     }
   });

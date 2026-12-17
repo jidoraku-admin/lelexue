@@ -1,3 +1,5 @@
+import 'package:lelexue_chinese/data/asset_paths.dart';
+
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -7,43 +9,16 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// CH-11-a3（语文-17）：第 1 单元词语逐条核对。
 /// 参照表为人工逐条核对结果：题目 id -> 正确答案词语。
-/// 句中选词填空（第 2 课）：
-const _fillAnswers = <String, String>{
-  'sf1': '湿润',
-  'sf2': '笛子',
-  'sf3': '荒凉',
-  'sf4': '假期',
-  'sf5': '轰隆',
-  'sf6': '手臂',
-  'sf7': '罚站',
-  // CH-63-b 按课补题
-  'sf8': '山坡',
-  'sf9': '地球',
-  'sf10': '朗诵',
-  'sf11': '例如',
-};
-
-/// 举一反三（第 1、3 课）：
-const _transferAnswers = <String, String>{
-  'tr1': '热闹',
-  'tr2': '粗壮',
-  'tr3': '飘扬',
-  'tr4': '清洁',
-  'tr5': '详细',
-  'tr6': '招呼',
-  // CH-63-b 按课补题
-  'tr7': '互相',
-  'tr8': '碰撞',
-  'tr9': '挨着',
-};
-
-/// 干扰项词语（人工核对：均为规范词语，且放入对应句子不通顺）。
-const _distractors = <String>{
-  '荒凉', '轰隆', '湿润', '假期', '罚站', '笛子', //
-  '糊涂', '诵读', '厉害', '例如', '热闹', '粗壮', '详细', '手臂',
-};
+/// 参照表放在 test/verify_refs/<册>/words_unit1.json，随册编码取用，不写进 Dart。
 
 void main() {
+  final ref = jsonDecode(
+    File('test/verify_refs/$defaultChineseVolume/words_unit1.json')
+        .readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final fillAnswers = (ref['fill'] as Map).cast<String, String>();
+  final transferAnswers = (ref['transfer'] as Map).cast<String, String>();
+  final distractors = (ref['distractors'] as List).cast<String>();
   final data = jsonDecode(
     File('$testVolumeDir/chinese-unit1.json').readAsStringSync(),
   ) as Map<String, dynamic>;
@@ -85,7 +60,7 @@ void main() {
         expect(opts.toSet().length, opts.length, reason: '${q['id']} 选项重复');
         for (final o in opts) {
           expect(
-            {...expected.values, ..._distractors},
+            {...expected.values, ...distractors},
             contains(o),
             reason: '${q['id']} 选项「$o」未经核对',
           );
@@ -110,6 +85,6 @@ void main() {
     });
   }
 
-  checkGroup('句中选词填空', fill, _fillAnswers);
-  checkGroup('举一反三', transfer, _transferAnswers);
+  checkGroup('句中选词填空', fill, fillAnswers);
+  checkGroup('举一反三', transfer, transferAnswers);
 }

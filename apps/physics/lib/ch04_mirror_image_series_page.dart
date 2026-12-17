@@ -32,7 +32,7 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
     if (widget.source != null) {
       _data = parseMirrorData(widget.source!);
     } else {
-      loadPhysicsString('assets/data/ch04-observation-mirror-image.json')
+      loadPhysicsString(physicsData('ch04-observation-mirror-image.json'))
           .then((s) {
             if (mounted) setState(() => _data = parseMirrorData(s));
           })

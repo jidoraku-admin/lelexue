@@ -5,7 +5,7 @@ import 'package:lelexue_physics/ch01_observation.dart';
 
 // PH-111-c：第一章观测关预测数据（决定 0024：题目走数据文件）。
 void main() {
-  final source = File('assets/data/ch01_observation.json').readAsStringSync();
+  final source = File('assets/pep/g8a/data/ch01_observation.json').readAsStringSync();
 
   test('数据文件可解析：3 个观测场景，id 唯一', () {
     final list = parseObservationScenarios(source);

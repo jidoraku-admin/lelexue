@@ -43,6 +43,8 @@ void main() {
         'schema': 1,
         'edition': 'x',
         'volume': 'g9a',
+        'root': 'assets/x/g9a/',
+        'levelsIndex': 'assets/x/g9a/data/levels.json',
         'units': [
           {
             'code': 'u01',
