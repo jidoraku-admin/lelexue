@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared/widgets/ui_feedback.dart';
 import 'package:shared/widgets/ui_kit.dart';
 
 import 'package:shared/daily_task/daily_task.dart';
@@ -171,7 +172,10 @@ class _HubHomePageState extends State<HubHomePage> {
           ) ??
           Scaffold(
             appBar: AppBar(title: Text(module.displayName)),
-            body: Center(child: Text('${module.displayName}：入口待接入')),
+            body: EmptyStateView(
+              message: '${module.displayName}还在准备中，先去别处玩玩吧',
+              onHome: () => Navigator.of(ctx).popUntil((r) => r.isFirst),
+            ),
           ),
     ));
   }
@@ -295,7 +299,10 @@ class _SubjectEntryPageState extends State<SubjectEntryPage> {
 
   Widget _placeholder() => Scaffold(
         appBar: AppBar(title: Text(widget.module.displayName)),
-        body: Center(child: Text('${widget.module.displayName}：入口待接入')),
+        body: EmptyStateView(
+          message: '${widget.module.displayName}还在准备中，先去别处玩玩吧',
+          onHome: () => Navigator.of(context).maybePop(),
+        ),
       );
 
   @override
