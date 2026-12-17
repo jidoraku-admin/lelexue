@@ -1,0 +1,92 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/ui_kit.dart';
+
+Widget _wrap(Widget child) =>
+    MaterialApp(theme: UiTokens.theme(), home: Scaffold(body: child));
+
+void main() {
+  test('列数：窄屏 2 列，宽屏 3 列', () {
+    expect(UiTokens.gridColumns(400), 2);
+    expect(UiTokens.gridColumns(719), 2);
+    expect(UiTokens.gridColumns(720), 3);
+    expect(UiTokens.gridColumns(1200), 3);
+  });
+
+  for (final size in [const Size(400, 800), const Size(1000, 800)]) {
+    testWidgets('学科卡在 ${size.width} 宽下不溢出、整卡可点、无「进入学习」',
+        (tester) async {
+      await tester.binding.setSurfaceSize(size);
+      var tapped = 0;
+      await tester.pumpWidget(_wrap(GridView.count(
+        crossAxisCount: UiTokens.gridColumns(size.width),
+        childAspectRatio: 1.3,
+        children: [
+          for (final n in ['英语', '数学', '语文', '物理', '化学'])
+            SubjectCard(
+                name: n,
+                icon: Icons.school,
+                color: Colors.indigo,
+                showDot: n == '英语',
+                onTap: () => tapped++),
+        ],
+      )));
+      expect(tester.takeException(), isNull);
+      expect(find.text('进入学习'), findsNothing);
+      expect(find.byKey(const ValueKey('subject-dot')), findsOneWidget);
+      await tester.tap(find.text('数学'));
+      expect(tapped, 1);
+    });
+  }
+
+  testWidgets('任务卡三种状态，各只有一个主按钮', (tester) async {
+    for (final (state, button, heading) in [
+      (TaskCardState.available, '开始', '约 5 分钟'),
+      (TaskCardState.done, '再来一组', '今天完成了'),
+      (TaskCardState.signedOut, '登录', '登录后开始今天的小任务'),
+    ]) {
+      await tester.pumpWidget(_wrap(
+          TaskCard(state: state, title: '今天的小任务', onPressed: () {})));
+      expect(find.byType(FilledButton), findsOneWidget);
+      expect(find.text(button), findsOneWidget);
+      expect(find.text(heading), findsOneWidget);
+      expect(tester.getSize(find.byType(FilledButton)).height,
+          UiTokens.primaryButtonHeight);
+    }
+  });
+
+  testWidgets('结算页框架：肯定话、最多 3 个知识点、两个按钮、无失败字样',
+      (tester) async {
+    var primary = 0, growth = 0;
+    await tester.pumpWidget(_wrap(SingleChildScrollView(
+      child: SettlementFrame(
+        learnedNames: const ['a', 'b', 'c', 'd', 'e'],
+        principle: '先看单位',
+        rewardLine: '经验 +10',
+        onPrimary: () => primary++,
+        onGrowth: () => growth++,
+      ),
+    )));
+    expect(find.text('这组你学会了 5 个'), findsOneWidget);
+    expect(find.byType(Chip), findsNWidgets(4)); // 3 个 + 「还有 2 个」
+    expect(find.text('还有 2 个'), findsOneWidget);
+    expect(find.textContaining('失败'), findsNothing);
+    expect(find.textContaining('连续'), findsNothing);
+    await tester.tap(find.text('再来一组'));
+    await tester.tap(find.text('看看成长'));
+    expect(primary, 1);
+    expect(growth, 1);
+  });
+
+  testWidgets('结算页无新增：你又练了一遍', (tester) async {
+    await tester.pumpWidget(_wrap(SettlementFrame(
+        learnedNames: const [], onPrimary: () {}, onGrowth: () {})));
+    expect(find.text('你又练了一遍'), findsOneWidget);
+    expect(find.byType(Chip), findsNothing);
+  });
+
+  testWidgets('进度条显示第 N / M 步，越界取边', (tester) async {
+    await tester.pumpWidget(_wrap(const StepProgressBar(step: 9, total: 5)));
+    expect(find.text('第 5 / 5 步'), findsOneWidget);
+  });
+}

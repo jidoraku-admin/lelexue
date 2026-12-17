@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/http_analytics_transport.dart';
+import 'progress_pull_scope.dart';
 import 'progress_store.dart';
 import 'progress_sync.dart';
 import 'unit_index.dart';
@@ -82,7 +83,8 @@ class _ProgressSyncScopeState extends State<ProgressSyncScope>
     WidgetsBinding.instance.addObserver(this);
     final up = widget.uploader;
     if (up != null) _sync = ProgressSync(uploader: up);
-    _flush();
+    // 启动时先等服务端进度取回合并完（EN-T-257），再补传，避免本地旧数据覆盖服务端。
+    _flush(before: ProgressPullScope.doneOf(context));
   }
 
   @override
@@ -96,7 +98,8 @@ class _ProgressSyncScopeState extends State<ProgressSyncScope>
     if (state == AppLifecycleState.resumed) _flush();
   }
 
-  Future<void> _flush() async {
+  Future<void> _flush({Future<void>? before}) async {
+    if (before != null) await before;
     final sync = _sync;
     if (sync == null || widget.userId() == null) return;
     try {

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_pull.dart' as pull_;
 
 import '../scoring/chemistry_scoring.dart';
 
@@ -198,3 +199,109 @@ class ChemistryPlatformSync {
 }
 
 enum _Result { ok, dropped, retry, noToken }
+
+/// 进度取回（S-53-a，hub-contract.md 第 10 节）：进入学科后取一次服务端快照，
+/// 与本地逐字段合并，不清空本地。
+/// 未登录、未配置地址、断网、非 2xx、401 都返回 null，由调用方保留本地进度。
+class ChemistryProgressPull {
+  ChemistryProgressPull({
+    required SessionTokenGetter? sessionToken,
+    required Uri? baseUrl,
+    http.Client? client,
+  }) : _client = pull_.ProgressPullClient(
+         subject: SubjectCode.chemistry,
+         baseUrl: baseUrl,
+         tokenOf: sessionToken ?? (() => null),
+         httpGet: (uri, headers) async {
+           final res = await (client ?? http.Client())
+               .get(uri, headers: headers)
+               .timeout(const Duration(seconds: 10));
+           return (status: res.statusCode, body: res.body);
+         },
+       );
+
+  final pull_.ProgressPullClient _client;
+
+  /// 取回并合并；返回合并后的整份进度快照，无可合并内容返回 null。
+  Future<Map<String, Object?>?> pullAndMerge(Map<String, Object?> local) async {
+    final res = await _client.pull();
+    if (res.status != pull_.ProgressPullStatus.ok || res.snapshots.isEmpty) {
+      return null;
+    }
+    return mergeChemistryProgress(local, [
+      for (final s in res.snapshots) s.progress,
+    ]);
+  }
+}
+
+/// 把服务端各单元快照并入本地整份快照：
+/// 作答计数取较大值，已掌握与复习通过并集，二星时间取较早，第 2 关题号并集。
+/// 任一份格式不对则整体放弃合并，原样返回本地。
+Map<String, Object?> mergeChemistryProgress(
+  Map<String, Object?> local,
+  List<Map<String, Object?>> remotes,
+) {
+  try {
+    final tallies = <String, Map<String, Object?>>{};
+    final mastered = <String, Map<String, Object?>>{};
+    final twoStar = <String, String>{};
+    final reviewPassed = <String>{};
+    final ids = <String, Set<String>>{};
+    String k(Map m) => '${m['kp']}#${m['level']}';
+    void add(Map<String, Object?> j) {
+      for (final t in (j['tallies'] as List? ?? const [])) {
+        final m = Map<String, Object?>.from(t as Map);
+        final old = tallies[k(m)];
+        if (old == null) {
+          tallies[k(m)] = m;
+        } else {
+          old['attempts'] = _maxInt(old['attempts'], m['attempts']);
+          old['correct'] = _maxInt(old['correct'], m['correct']);
+        }
+      }
+      for (final t in (j['mastered'] as List? ?? const [])) {
+        final m = Map<String, Object?>.from(t as Map);
+        mastered[k(m)] = m;
+      }
+      for (final e in ((j['twoStarAt'] as Map?) ?? const {}).entries) {
+        final key = e.key as String;
+        final v = e.value as String;
+        final old = twoStar[key];
+        if (old == null || DateTime.parse(v).isBefore(DateTime.parse(old))) {
+          twoStar[key] = v;
+        }
+      }
+      reviewPassed.addAll([
+        for (final kp in (j['reviewPassed'] as List? ?? const [])) kp as String,
+      ]);
+      for (final e in ((j['level2QuestionIds'] as Map?) ?? const {}).entries) {
+        ids.putIfAbsent(e.key as String, () => {}).addAll([
+          for (final id in e.value as List) id as String,
+        ]);
+      }
+    }
+
+    add(local);
+    for (final r in remotes) {
+      add(r);
+    }
+    return {
+      'version': 1,
+      'tallies': tallies.values.toList(),
+      'mastered': mastered.values.toList(),
+      'twoStarAt': twoStar,
+      'reviewPassed': reviewPassed.toList(),
+      'level2QuestionIds': {
+        for (final e in ids.entries) e.key: e.value.toList(),
+      },
+    };
+  } catch (_) {
+    return local;
+  }
+}
+
+int _maxInt(Object? a, Object? b) {
+  final x = a as int;
+  final y = b as int;
+  return x >= y ? x : y;
+}
