@@ -1,3 +1,5 @@
+import 'package:lelexue_math/unit01/unit01_loader.dart';
+
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -238,6 +240,7 @@ final _guesser = Profile(
 );
 
 void main() {
+  mathAutoAdvanceDelay = null; // 测试手动点「下一题」（MA-46-b）
   testWidgets('A 认真型：30 题走完，第 1 分钟有反馈，15 题升 2 级并解锁第 2 岛，30 题升 3 级', (
     tester,
   ) async {

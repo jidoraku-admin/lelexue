@@ -50,4 +50,37 @@ void main() {
     await next();
     expect(find.text('本次学会了 3 个知识点'), findsOneWidget);
   });
+
+  // MA-46-b：答对自动进下一题。
+  testWidgets('答对自动进下一题，答错不自动跳', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Unit01Page(
+            items: [_item('math.g3.v1.u01.k001'), _item('math.g3.v1.u01.k002')],
+            showConcepts: false,
+            autoAdvanceDelay: const Duration(milliseconds: 500),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('option-对')));
+    await tester.pump();
+    expect(find.text('题 math.g3.v1.u01.k001'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('题 math.g3.v1.u01.k002'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('option-错')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(
+      find.text('题 math.g3.v1.u01.k002'),
+      findsOneWidget,
+      reason: '答错不自动跳',
+    );
+    await tester.tap(find.byKey(const Key('option-对')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byKey(const Key('summary')), findsOneWidget);
+    expect(find.text('本次学会了 2 个知识点'), findsOneWidget);
+  });
 }
