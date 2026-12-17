@@ -5,6 +5,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'ch01_boss_logic.dart';
+import 'core/catalog.dart';
 
 class Ch01BossPage extends StatefulWidget {
   const Ch01BossPage({
@@ -30,6 +31,9 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
   _Phase _phase = _Phase.challenge;
   late BossAttempt _attempt = BossAttempt(widget.questions);
   int _index = 0;
+
+  /// 本章目录项（第一章）：章名与章号标签读目录，不写死。
+  CatalogUnit get _unit => PhysicsCatalog.current.unit(1);
   int? _chosen;
 
   List<BossPoint> _weak = const [];
@@ -100,7 +104,7 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('第一章 机械运动 · 章 Boss')),
+      appBar: AppBar(title: Text('${_unit.title} · 章 Boss')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -253,7 +257,7 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '击败 Boss！造成 ${_attempt.damage} 点伤害，通过第一章章 Boss。',
+          '击败 Boss！造成 ${_attempt.damage} 点伤害，通过${_unit.chapterLabel}章 Boss。',
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 12),

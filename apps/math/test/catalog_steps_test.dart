@@ -1,0 +1,48 @@
+// MA-49-b：步骤、开岛动画、挑战入口、学习数据路径都来自目录数据，代码不按单元号判断。
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_math/catalog/math_catalog.dart';
+
+void main() {
+  final catalog = MathCatalog.parse(
+    File('assets/pep/g3a/catalog.json').readAsStringSync(),
+  );
+
+  test('每个单元都有学习数据路径，且文件存在', () {
+    for (final u in catalog.units) {
+      expect(u.learnFile, isNotNull, reason: '单元 ${u.unitNo}');
+      expect(File(u.learnFile!).existsSync(), isTrue, reason: u.learnFile);
+    }
+  });
+
+  test('步骤数据文件都存在，步骤键只允许已知类型', () {
+    const known = {'build', 'occlusion', 'length', 'angle', 'fraction'};
+    for (final u in catalog.units) {
+      for (final e in u.stepFiles.entries) {
+        expect(known, contains(e.key));
+        expect(File(e.value).existsSync(), isTrue, reason: e.value);
+      }
+    }
+  });
+
+  test('目录里没有声明的步骤、挑战与开岛动画，单元就没有', () {
+    final u2 = catalog.units.firstWhere((u) => u.unitNo == 2);
+    expect(u2.stepFiles, isEmpty);
+    expect(u2.hasChallenge, isFalse);
+    expect(u2.intro, isNull);
+    expect(u2.viewpointConcepts, isFalse);
+  });
+
+  test('三上快照：搭建与遮挡在第 1 单元，长度第 3，角度第 5，分数第 6', () {
+    Set<int> having(String k) => {
+      for (final u in catalog.units)
+        if (u.stepFiles.containsKey(k)) u.unitNo,
+    };
+    expect(having('build'), {1});
+    expect(having('occlusion'), {1});
+    expect(having('length'), {3});
+    expect(having('angle'), {5});
+    expect(having('fraction'), {6});
+  });
+}
