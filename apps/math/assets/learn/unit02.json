@@ -1,0 +1,77 @@
+{
+  "source": "人教版三年级上册第 2 单元「混合运算」（课本内容提要自写，不含课本原文；依据 docs/data/math-g3-unit02-knowledge-points.json 的知识点清单；0003/0012）",
+  "authored_by": "ai",
+  "unit": 2,
+  "lessons": [
+    {
+      "lessonId": "math.g3.v1.u02.l01",
+      "screens": [
+        {"type": "scene", "text": "视视买了 3 支笔和 2 本本子，一路心算。他想：只有加减或只有乘除的算式，应该按什么顺序走？"},
+        {"type": "demo", "demoKind": "steps", "text": "点「动一动」，看算式从左往右一步一步被算掉，每步只留下一个结果。"},
+        {"type": "method", "text": "只有加减、或只有乘除的算式，从左往右依次算。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "算 36 − 12 + 8，第一步先算什么？", "options": ["36 − 12", "12 + 8", "36 + 8"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["同级运算从左往右依次算", "加和减是同一级，乘和除是同一级", "每算一步，把结果写回算式里", "算完再检查一遍顺序"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u02.l02",
+      "screens": [
+        {"type": "scene", "text": "视视的糖果盒里有 5 袋，每袋 4 颗，外加 3 颗散糖。算式里既有乘又有加，先算哪个？"},
+        {"type": "demo", "demoKind": "steps", "text": "点「动一动」，看乘法部分被圈起来先算，再把结果和加数合并。"},
+        {"type": "method", "text": "有乘除也有加减时，先算乘除，再算加减。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "算 3 + 4 × 5，先算哪一步？", "options": ["3 + 4", "4 × 5", "都可以"], "answer": 1, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["两级运算：先乘除，后加减", "乘除比加减先算", "先算的部分可以用线圈起来", "按顺序算，结果才对"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u02.l03",
+      "screens": [
+        {"type": "scene", "text": "视视想把「先加再乘」写成一个算式，可是按老规则会先算乘。怎么才能让加法先算？"},
+        {"type": "demo", "demoKind": "brackets", "text": "点「动一动」，给加法套上小括号，看计算顺序怎样改变。"},
+        {"type": "method", "text": "有小括号，先算括号里面的，再按原来的顺序算。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "算 (7 + 5) × 2，第一步先算什么？", "options": ["7 + 5", "5 × 2", "2 × 7"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["有小括号先算括号里面的", "小括号能改变运算顺序", "括号里有两级，也是先乘除后加减", "括号去掉前后，结果可能不同"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u02.l04",
+      "screens": [
+        {"type": "scene", "text": "视视班里有 4 排座位，每排 6 人，又来了 5 个同学站在后面。一共多少人？这类问题要一步一步想。"},
+        {"type": "demo", "demoKind": "steps", "text": "点「动一动」，看题目里的数量一步一步连起来。"},
+        {"type": "method", "text": "先找出已知条件和问题，想一想每一步求的是什么，再列式从左往右算。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "一件上衣 45 元，裤子比上衣贵 18 元，求裤子价钱，列哪个算式？", "options": ["45 + 18", "45 − 18", "45 × 18"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["先读题，圈出已知数和问题", "一步一步想：先求什么，再求什么", "同级运算按从左往右算", "算完把结果代回题里检验"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u02.l05",
+      "screens": [
+        {"type": "scene", "text": "视视去商店买 3 盒彩笔，每盒 12 支，又买 5 支铅笔。要算总数，得同时用到乘和加。"},
+        {"type": "demo", "demoKind": "steps", "text": "点「动一动」，看先算 3 盒一共多少支，再加上铅笔的支数。"},
+        {"type": "method", "text": "遇到分步的问题，先求中间量，再用它算最后的答案。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "每本 8 元，买 4 本再付 5 元运费，列式？", "options": ["8 × 4 + 5", "8 + 4 × 5", "(8 + 4) × 5"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["两步问题要先求中间量", "乘除与加减混合，先算乘除", "可以画线段图帮助理解", "列综合算式也要遵守运算顺序"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u02.l06",
+      "screens": [
+        {"type": "scene", "text": "视视遇到同一个问题，小蓝先算一部分，小绿先算另一部分，结果却一样。原来有两种思路。"},
+        {"type": "demo", "demoKind": "steps", "text": "点「动一动」，对比两种解法的算式，看它们各自先求了什么。"},
+        {"type": "method", "text": "同一道题可以有不同的思路，只要每一步都说得清，就都可以。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "每人 3 个，6 人，另有 8 个，总数怎么列？", "options": ["3 × 6 + 8", "3 + 6 × 8", "(3 + 6) × 8"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["同一个问题可以有不同解法", "每一步要说清求的是什么", "结果相同才算两种思路都对", "选自己最清楚的思路"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u02.l07",
+      "screens": [
+        {"type": "scene", "text": "视视要给本单元做个小结：同级从左往右，两级先乘除，有括号先括号。他想把它们画成一张图。"},
+        {"type": "demo", "demoKind": "brackets", "text": "点「动一动」，在三种算式里分别标出先算的位置。"},
+        {"type": "method", "text": "复习时先说规则，再用几道题自己检验。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "算 24 ÷ 6 × 2，应先算？", "options": ["24 ÷ 6", "6 × 2", "都行"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["同级运算从左往右算", "先乘除后加减", "有括号先算括号里", "列综合算式解决两步问题"]}
+      ]
+    }
+  ]
+}
