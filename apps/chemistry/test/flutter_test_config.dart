@@ -3,13 +3,19 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:lelexue_chemistry/content/chemistry_catalog.dart';
+import 'package:lelexue_chemistry/slices/unit_animation/unit_animation.dart';
 
 /// 每个测试文件启动前，把目录数据（C-IN-19）从磁盘装入，
 /// 让直接使用课表、知识点表的测试读到数据文件的内容，而不是手抄一份。
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
+  final raw = File(chemistryCatalogAssetPath).readAsStringSync();
   final catalog = parseChemistryCatalog(
-    File(chemistryCatalogAssetPath).readAsStringSync(),
+    raw,
     unitTitles: _unitTitles(),
+    animations: {
+      for (final e in catalogAnimationFiles(raw).entries)
+        e.key: parseUnitAnimationSpec(File(e.value).readAsStringSync()),
+    },
   );
   installChemistryCatalog(catalog);
   await testMain();

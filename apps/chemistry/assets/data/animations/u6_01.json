@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "animKey": "u6_01",
+ "title": "二氧化碳的性质与制取",
+ "safetyStates": [
+  "S0",
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5",
+  "END"
+ ],
+ "safetyText": "安全提示：不直接闻气体，不用火焰做示范",
+ "scenes": [
+  {
+   "state": "S0",
+   "seconds": 6,
+   "caption": "二氧化碳看不见，我们用实验认识它。"
+  },
+  {
+   "state": "S1",
+   "seconds": 8,
+   "caption": "大理石遇到稀盐酸，会不断放出二氧化碳。"
+  },
+  {
+   "state": "S2",
+   "seconds": 8,
+   "caption": "二氧化碳比空气重，所以用向上排空气法收集。"
+  },
+  {
+   "state": "S3",
+   "seconds": 8,
+   "caption": "石灰水变浑浊，就证明是二氧化碳。"
+  },
+  {
+   "state": "S4",
+   "seconds": 8,
+   "caption": "二氧化碳不支持燃烧，也不自己燃烧，还比空气重。"
+  },
+  {
+   "state": "S5",
+   "seconds": 10,
+   "caption": "性质决定用途：可以灭火，也可以做汽水。"
+  },
+  {
+   "state": "END",
+   "seconds": 6,
+   "caption": "根据气体的性质，你已经能选对装置了。"
+  }
+ ]
+}

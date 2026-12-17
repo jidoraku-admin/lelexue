@@ -1,26 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../content/chemistry_catalog.dart';
 import '../../learn/learn_data.dart';
 import '../../learn/learn_progress.dart';
 import '../u1_safety/heat_tube_animation.dart';
 import '../u1_safety/u1_safety_page.dart';
 import '../unit_animation/unit_animation.dart';
-
-const List<UnitAnimationSpec> _specs = [
-  u2OxygenSpec,
-  u3MoleculeSpec,
-  u4WaterSpec,
-  u5MassSpec,
-  u6CarbonDioxideSpec,
-  u7CombustionSpec,
-];
-
-UnitAnimationSpec? _specOf(String? key) {
-  for (final s in _specs) {
-    if (s.animKey == key) return s;
-  }
-  return null;
-}
 
 /// 学习关播放页（C-IN-12）：一屏一件事，可上一屏、可重看、可随时退出（位置自动保存）。
 /// 小检查不计分；答错只回看对应屏，不出失败画面。看完「本课题要点」后收入知识卡册。
@@ -113,7 +98,7 @@ class _LearnPageState extends State<LearnPage> {
 
   List<Widget> _body() {
     final s = _screen;
-    final spec = _specOf(s.animKey);
+    final spec = chemistryCatalog.animationOf(s.animKey);
     return [
       if (spec != null && s.type == LearnScreenType.phenomenon)
         SizedBox(

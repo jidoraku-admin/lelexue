@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show AssetBundle;
 
 import 'lessons.dart';
+import '../slices/unit_animation/unit_animation.dart';
 import 'unit_manifest.dart';
 
 /// 课表与进度页目录数据（C-IN-19，S-54-a 契约）。
@@ -52,6 +53,7 @@ class ChemistryCatalog {
     this.level2Entries = const [],
     this.playFiles = const {},
     this.unitTitles = const {},
+    this.animations = const {},
   });
 
   /// 知识点 id 前缀（含结尾的点），如 chemistry.g9.v1.。
@@ -66,6 +68,17 @@ class ChemistryCatalog {
 
   /// 单元号 → 单元标题，来自单元清单（chemistry_units.json）。
   final Map<int, String> unitTitles;
+
+  /// 单元号 → 单元动画脚本，来自目录 animations 列出的数据文件（C-IN-21）。
+  final Map<int, UnitAnimationSpec> animations;
+
+  /// 按动画键（如 u2_01）取脚本；没有返回 null。
+  UnitAnimationSpec? animationOf(String? animKey) {
+    for (final s in animations.values) {
+      if (s.animKey == animKey) return s;
+    }
+    return null;
+  }
 
   /// 短 id → 完整 id。
   String fullId(String shortId) => '$idPrefix$shortId';
@@ -90,6 +103,7 @@ void installChemistryCatalog(ChemistryCatalog catalog) {
 ChemistryCatalog parseChemistryCatalog(
   String raw, {
   Map<int, String> unitTitles = const {},
+  Map<int, UnitAnimationSpec> animations = const {},
 }) {
   final root = jsonDecode(raw);
   if (root is! Map<String, dynamic>) {
@@ -193,15 +207,39 @@ ChemistryCatalog parseChemistryCatalog(
     level2Entries: l2,
     playFiles: play,
     unitTitles: unitTitles,
+    animations: animations,
   );
+}
+
+/// 目录里列出的单元动画数据文件（单元号 → 资源路径），没有则为空。
+Map<int, String> catalogAnimationFiles(String raw) {
+  final root = jsonDecode(raw);
+  final a = root is Map<String, dynamic> ? root['animations'] : null;
+  if (a == null) return const {};
+  if (a is! Map) throw const FormatException('animations 必须是对象');
+  final out = <int, String>{};
+  for (final e in a.entries) {
+    final unit = int.tryParse('${e.key}');
+    if (unit == null || e.value is! String) {
+      throw FormatException('animations 的键必须是单元号、值必须是路径：${e.key}');
+    }
+    out[unit] = e.value as String;
+  }
+  return out;
 }
 
 /// 从资源包加载目录与单元清单，并装入 [chemistryCatalog]。
 Future<ChemistryCatalog> loadChemistryCatalog(AssetBundle bundle) async {
   final manifest = await loadUnitManifest(bundle);
+  final raw = await bundle.loadString(chemistryCatalogAssetPath);
+  final animations = <int, UnitAnimationSpec>{
+    for (final e in catalogAnimationFiles(raw).entries)
+      e.key: parseUnitAnimationSpec(await bundle.loadString(e.value)),
+  };
   final catalog = parseChemistryCatalog(
-    await bundle.loadString(chemistryCatalogAssetPath),
+    raw,
     unitTitles: {for (final u in manifest) u.unit: u.title},
+    animations: animations,
   );
   installChemistryCatalog(catalog);
   return catalog;

@@ -1,95 +1,72 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:lelexue_chemistry/content/chemistry_catalog.dart';
 import 'package:lelexue_chemistry/slices/unit_animation/unit_animation.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  test('u2_01：7 个分镜，总 52 秒，落在 30–60 秒，字幕不超 30 字', () {
-    expect(u2OxygenSpec.scenes.length, 7);
-    expect(u2OxygenSpec.totalSeconds, 52);
-    expect(u2OxygenSpec.key.value, 'chemistry.u2_01');
-    for (final s in u2OxygenSpec.scenes) {
-      expect(s.caption.length <= 30, isTrue, reason: s.caption);
-      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
+  // C-IN-21（H-8）：动画脚本来自数据文件，期望值从数据读，不手抄。
+  test('目录列出的每段单元动画：键与单元一致，总时长 30–60 秒，字幕不超 30 字', () {
+    final anims = chemistryCatalog.animations;
+    expect(anims.keys.toList()..sort(), [2, 3, 4, 5, 6, 7]);
+    for (final e in anims.entries) {
+      final spec = e.value;
+      expect(spec.animKey, 'u${e.key}_01');
+      expect(spec.key.value, 'chemistry.${spec.animKey}');
+      expect(spec.scenes.first.state, 'S0');
+      expect(spec.scenes.last.state, 'END');
+      expect(spec.totalSeconds >= 30 && spec.totalSeconds <= 60, isTrue);
+      expect(spec.safetyStates, isNotEmpty);
+      expect(spec.safetyText, isNotEmpty);
+      for (final s in spec.scenes) {
+        expect(s.caption.length <= 30, isTrue, reason: s.caption);
+        expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
+      }
     }
   });
 
-  test('u3_01：7 个分镜，总 52 秒，字幕不超 30 字，仅 S3 带安全条', () {
-    expect(u3MoleculeSpec.scenes.length, 7);
-    expect(u3MoleculeSpec.totalSeconds, 52);
-    expect(u3MoleculeSpec.key.value, 'chemistry.u3_01');
-    expect(u3MoleculeSpec.safetyStates, {'S3'});
-    for (final s in u3MoleculeSpec.scenes) {
-      expect(s.caption.length <= 30, isTrue, reason: s.caption);
-      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
-    }
+  test('animationOf 按动画键取脚本，没有的键返回 null', () {
+    expect(chemistryCatalog.animationOf('u3_01')?.animKey, 'u3_01');
+    expect(chemistryCatalog.animationOf('nope'), isNull);
+    expect(chemistryCatalog.animationOf(null), isNull);
   });
 
-  test('u4_01：7 个分镜，总 54 秒，字幕不超 30 字，仅 S4 带安全条', () {
-    expect(u4WaterSpec.scenes.length, 7);
-    expect(u4WaterSpec.totalSeconds, 54);
-    expect(u4WaterSpec.key.value, 'chemistry.u4_01');
-    expect(u4WaterSpec.safetyStates, {'S4'});
-    for (final s in u4WaterSpec.scenes) {
-      expect(s.caption.length <= 30, isTrue, reason: s.caption);
-      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
-    }
-  });
-
-  test('u5_01：7 个分镜，总 52 秒，字幕不超 30 字，仅 S2 带安全条', () {
-    expect(u5MassSpec.scenes.length, 7);
-    expect(u5MassSpec.totalSeconds, 52);
-    expect(u5MassSpec.key.value, 'chemistry.u5_01');
-    expect(u5MassSpec.safetyStates, {'S2'});
-    for (final s in u5MassSpec.scenes) {
-      expect(s.caption.length <= 30, isTrue, reason: s.caption);
-      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
-    }
-  });
-
-  test('u6_01：7 个分镜，总 54 秒，字幕不超 30 字，提示条常驻', () {
-    expect(u6CarbonDioxideSpec.scenes.length, 7);
-    expect(u6CarbonDioxideSpec.totalSeconds, 54);
-    expect(u6CarbonDioxideSpec.key.value, 'chemistry.u6_01');
-    expect(u6CarbonDioxideSpec.safetyStates.length, 7);
-    for (final s in u6CarbonDioxideSpec.scenes) {
-      expect(s.caption.length <= 30, isTrue, reason: s.caption);
-      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
-    }
-  });
-
-  test('u7_01：7 个分镜，总 54 秒，字幕不超 30 字，提示条常驻', () {
-    expect(u7CombustionSpec.scenes.length, 7);
-    expect(u7CombustionSpec.totalSeconds, 54);
-    expect(u7CombustionSpec.key.value, 'chemistry.u7_01');
-    expect(u7CombustionSpec.safetyStates.length, 7);
-    for (final s in u7CombustionSpec.scenes) {
-      expect(s.caption.length <= 30, isTrue, reason: s.caption);
-      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
-    }
+  test('假脚本：只换数据即可得到另一段动画，坏数据抛 FormatException', () {
+    final spec = parseUnitAnimationSpec(
+      '{"animKey":"x1_01","title":"假","safetyStates":["S0"],'
+      '"safetyText":"安","scenes":[{"state":"S0","seconds":6,"caption":"字幕"}]}',
+    );
+    expect(spec.key.value, 'chemistry.x1_01');
+    expect(spec.totalSeconds, 6);
+    expect(spec.safetyStates, {'S0'});
+    expect(() => parseUnitAnimationSpec('[]'), throwsFormatException);
+    expect(
+      () => parseUnitAnimationSpec(
+        '{"animKey":"a","title":"t","safetyStates":[],"safetyText":"","scenes":[]}',
+      ),
+      throwsFormatException,
+    );
   });
 
   testWidgets('逐步播放、安全条常驻、可跳过与重看', (tester) async {
+    final spec = chemistryCatalog.animations[2]!;
     var finished = false;
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: UnitAnimation(
-            spec: u2OxygenSpec,
-            onFinished: () => finished = true,
-          ),
+          body: UnitAnimation(spec: spec, onFinished: () => finished = true),
         ),
       ),
     );
     expect(find.byKey(const Key('unit-anim-safety')), findsOneWidget);
     await tester.tap(find.byKey(const Key('unit-anim-next')));
     await tester.pump();
-    expect(find.textContaining('带火星的木条'), findsOneWidget);
+    expect(find.text(spec.scenes[1].caption), findsOneWidget);
     await tester.tap(find.byKey(const Key('unit-anim-skip')));
     await tester.pump();
     expect(finished, isTrue);
-    expect(find.textContaining('再验证一遍'), findsOneWidget);
+    expect(find.text(spec.scenes.last.caption), findsOneWidget);
     await tester.tap(find.byKey(const Key('unit-anim-replay')));
     await tester.pump();
-    expect(find.textContaining('密度和溶解性'), findsOneWidget);
+    expect(find.text(spec.scenes.first.caption), findsOneWidget);
   });
 }
