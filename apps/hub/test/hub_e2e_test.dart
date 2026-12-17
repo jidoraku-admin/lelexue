@@ -21,7 +21,7 @@ void main() {
     await tester.enterText(find.byKey(const Key('login-password')), 'pw');
     await tester.tap(find.byKey(const Key('login-submit')));
     await tester.pumpAndSettle();
-    expect(find.text('学生已登录'), findsOneWidget);
+    expect(find.byKey(const Key('me-menu')), findsOneWidget);
   }
 
   Future<void> openAndBack(
@@ -36,7 +36,7 @@ void main() {
     check();
     Navigator.of(tester.element(entry)).pop();
     await tester.pumpAndSettle();
-    expect(find.text('学生已登录'), findsOneWidget);
+    expect(find.byKey(const Key('me-menu')), findsOneWidget);
   }
 
   testWidgets('登录后依次进入五科入口，均收到同一 UserId 并能返回首页', (tester) async {
@@ -74,9 +74,11 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(HubApp(auth: AuthController(_E2eAuthClient())));
     await loginStudent(tester);
+    await tester.tap(find.byKey(const Key('me-menu')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('logout')));
     await tester.pumpAndSettle();
-    expect(find.text('未登录'), findsOneWidget);
+    expect(find.byKey(const Key('login-student')), findsOneWidget);
   });
 }
 

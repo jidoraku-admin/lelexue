@@ -93,7 +93,7 @@ String? _arg(RouteSettings settings, String key) {
   return null;
 }
 
-/// 入口页：登录状态条 + 今日任务卡 + 五张学科卡片（契约第 1 节、daily-task.md）。
+/// 入口页：顶栏账号区 + 今日任务卡 + 五张学科卡片（契约第 1 节、daily-task.md）。
 class HubHomePage extends StatefulWidget {
   const HubHomePage({super.key, required this.auth, this.taskController});
 
@@ -154,10 +154,12 @@ class _HubHomePageState extends State<HubHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('乐乐学')),
+      appBar: AppBar(
+        title: const Text('乐乐学'),
+        actions: [HubAccountActions(auth: widget.auth)],
+      ),
       body: Column(
         children: [
-          LoginStatusBar(auth: widget.auth),
           DailyTaskCard(
             controller: _tasks,
             onLogin: () => Navigator.of(context).push(MaterialPageRoute<void>(
