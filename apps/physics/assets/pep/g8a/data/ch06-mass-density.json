@@ -3,6 +3,11 @@
   "type": "choice",
   "source": "人教版八年级上册第六章第 1 节（质量、天平、单位换算）与第 2 节（密度、ρ = m/V）。情境与选项为原创，不入库教材原文。设计依据：docs/product/physics.md 第 6.4 节。",
   "title": "第六章 质量与密度（概念关）",
+  "texts": {
+    "progress": "第 {n} / {total} 题",
+    "next": "下一题",
+    "summary": "本关结束：答对 {correct} / {total}"
+  },
   "feedback": {
     "correct": "回答正确。灯灯：「质量看有多少物质，密度看同种物质的质量与体积之比。」",
     "wrong": "灯灯：「先看清单位，再想想质量与体积之间的关系。」"

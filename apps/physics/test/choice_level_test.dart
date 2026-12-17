@@ -17,6 +17,11 @@ String _level({Object? answer = 1, List<String>? options, String type = 'choice'
       'id': 't',
       'type': type,
       'title': '测试关',
+      'texts': {
+        'progress': '第 {n} / {total} 题',
+        'next': '下一题',
+        'summary': '本关结束：答对 {correct} / {total}',
+      },
       'feedback': {'correct': '对', 'wrong': '再想想'},
       'questions': [
         {

@@ -8,6 +8,8 @@ void main() {
   testWidgets('答完全部题目后触发 onFinished 一次', (t) async {
     final level = const ChoiceLevelLoader().parseLevel(
       '{"id":"t","type":"choice","title":"测试关",'
+      '"texts":{"progress":"第 {n} / {total} 题","next":"下一题",'
+      '"summary":"本关结束：答对 {correct} / {total}"},'
       '"feedback":{"correct":"对","wrong":"再想想"},'
       '"questions":[{"prompt":"题","options":["甲","乙"],"answer":1}]}',
     );

@@ -3,6 +3,11 @@
   "type": "choice",
   "source": "人教版八年级上册第三章第 1 节（温度：液体温度计原理、摄氏温度规定，概括，不入库原文）。情境与选项为原创，自 lib/ch03_temperature_questions.dart 迁入。设计依据：docs/product/physics.md 第 6.4 节（PH-301）。上线前须教研抽查。",
   "title": "第三章 物态变化 · 温度（概念关）",
+  "texts": {
+    "progress": "第 {n} / {total} 题",
+    "next": "下一题",
+    "summary": "本关结束：答对 {correct} / {total}"
+  },
   "feedback": {
     "correct": "回答正确。灯灯：「温度计靠液体热胀冷缩来显示冷热，标尺要先定好标准点。」",
     "wrong": "灯灯：「你觉得是哪里不一样？想想温度计是靠什么变化来显示温度的。」"

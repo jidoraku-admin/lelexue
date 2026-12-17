@@ -41,6 +41,7 @@ class ChoiceLevel {
     required this.correctFeedback,
     required this.wrongFeedback,
     required this.questions,
+    required this.texts,
   });
 
   final String id;
@@ -48,6 +49,16 @@ class ChoiceLevel {
   final String correctFeedback;
   final String wrongFeedback;
   final List<ChoiceQuestion> questions;
+
+  /// 页面固定文案（PH-IN-24：移出 Dart，键见 [choiceTextKeys]；占位符写成花括号包名字）。
+  final Map<String, String> texts;
+
+  /// 取文案并代入占位符。
+  String text(String key, [Map<String, Object> args = const {}]) {
+    var t = texts[key]!;
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
 
   /// 只保留属于 [lessonKey] 的题目（合并题库按课展示）；
   /// 题库尚未按课标注（没有任何题带该课键）时返回原关卡，不让入口变空。
@@ -63,9 +74,12 @@ class ChoiceLevel {
       correctFeedback: correctFeedback,
       wrongFeedback: wrongFeedback,
       questions: picked,
+      texts: texts,
     );
   }
 }
+
+const choiceTextKeys = ['progress', 'next', 'summary'];
 
 /// levels.json 中的一条登记：入口按钮文字与关卡文件路径。
 class LevelIndexEntry {
@@ -154,6 +168,13 @@ class ChoiceLevelLoader {
       correctFeedback: _string(feedback['correct'], '$id.feedback.correct'),
       wrongFeedback: _string(feedback['wrong'], '$id.feedback.wrong'),
       questions: questions,
+      texts: {
+        for (final k in choiceTextKeys)
+          k: _string(
+            _object(root['texts'], '$id.texts')[k],
+            '$id.texts.$k',
+          ),
+      },
     );
   }
 
