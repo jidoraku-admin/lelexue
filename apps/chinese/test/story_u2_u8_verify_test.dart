@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,7 +11,7 @@ void main() {
     File('../../docs/data/chinese-story-u2-u8.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final lists = jsonDecode(
-    File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync(),
+    File(testCharListsPath).readAsStringSync(),
   ) as Map<String, dynamic>;
   final allowed =
       (lists['shiziBiao_p109_p111'] as String) +
