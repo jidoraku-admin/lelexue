@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/data/asset_paths.dart';
+import 'package:lelexue_chinese/data/concept_animations.dart';
 import 'package:lelexue_chinese/data/story_loader.dart';
 import 'package:lelexue_chinese/data/unit_loader.dart';
 
@@ -56,7 +57,13 @@ void main() {
       File('${chineseVolumeDir()}/chinese-story-ch1.json').readAsStringSync(),
     );
 
+    File('${dir.path}/chinese-concept-animations.json').writeAsStringSync(
+      File('${chineseVolumeDir()}/chinese-concept-animations.json')
+          .readAsStringSync(),
+    );
+
     final bundle = _DirBundle(tmp);
+    expect(await loadConceptAnimations(bundle, 'fakeed', 'g4b'), isNotEmpty);
     final data = await loadUnitData(1, bundle, 'fakeed', 'g4b');
     expect(data.matchPairs, isNotEmpty);
     expect(await loadWordChainRounds(1, bundle, 'fakeed', 'g4b'), isNotEmpty);
