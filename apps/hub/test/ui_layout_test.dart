@@ -150,4 +150,27 @@ void main() {
     expect(find.byType(OutlinedButton), findsOneWidget);
     expect(UiTokens.buttonFont, greaterThanOrEqualTo(18));
   });
+
+  testWidgets('学科顶栏：左返回右回首页，触控 ≥ 48，无确认弹窗', (tester) async {
+    var back = 0, home = 0;
+    await tester.pumpWidget(MaterialApp(
+      theme: UiTokens.theme(),
+      home: Scaffold(
+        appBar: SubjectTopBar(
+            title: '数学', onBack: () => back++, onHome: () => home++),
+      ),
+    ));
+    final b = tester.getRect(find.byKey(const Key('top-bar-back')));
+    final h = tester.getRect(find.byKey(const Key('top-bar-home')));
+    expect(b.left, lessThan(h.left));
+    expect(b.width, greaterThanOrEqualTo(48));
+    expect(b.height, greaterThanOrEqualTo(48));
+    expect(h.width, greaterThanOrEqualTo(48));
+    await tester.tap(find.byKey(const Key('top-bar-back')));
+    await tester.tap(find.byKey(const Key('top-bar-home')));
+    await tester.pump();
+    expect(back, 1);
+    expect(home, 1);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
 }
