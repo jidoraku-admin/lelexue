@@ -24,7 +24,7 @@ class LearnSimView extends StatefulWidget {
 }
 
 class _LearnSimViewState extends State<LearnSimView> {
-  Future<ObservationScenario>? _future;
+  Future<(ObservationScenario, Map<String, dynamic>)>? _future;
   int _index = 0;
 
   @override
@@ -34,7 +34,7 @@ class _LearnSimViewState extends State<LearnSimView> {
     if (path != null && _future == null) {
       _future = DefaultAssetBundle.of(context)
           .loadString(path)
-          .then((s) => parseObservationScenarios(s).first);
+          .then((s) => (parseObservationScenarios(s).first, parseObservationUi(s)));
     }
   }
 
@@ -42,14 +42,15 @@ class _LearnSimViewState extends State<LearnSimView> {
   Widget build(BuildContext context) {
     final f = _future;
     if (f == null) return const SizedBox.shrink();
-    return FutureBuilder<ObservationScenario>(
+    return FutureBuilder<(ObservationScenario, Map<String, dynamic>)>(
       future: f,
       builder: (context, snap) {
         if (snap.hasError) {
           return const Text('演示读取失败，可直接看下一屏。', key: Key('learn-sim-error'));
         }
-        final s = snap.data;
-        if (s == null) return const LinearProgressIndicator();
+        final data = snap.data;
+        if (data == null) return const LinearProgressIndicator();
+        final s = data.$1;
         final trial = s.trialAt(_index);
         return Column(
           key: const Key('learn-sim'),
@@ -70,7 +71,11 @@ class _LearnSimViewState extends State<LearnSimView> {
               '第 ${trial.level} 档：路程 ${trial.distanceM} m，'
               '用时 ${trial.timeS} s，平均速度 ${trial.speedMps.toStringAsFixed(2)} m/s',
             ),
-            ObservationSimView(trial: trial, service: widget.service),
+            ObservationSimView(
+              trial: trial,
+              service: widget.service,
+              ui: data.$2,
+            ),
           ],
         );
       },
