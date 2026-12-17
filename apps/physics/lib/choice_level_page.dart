@@ -182,7 +182,10 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '第 ${_index + 1} / ${_questions.length} 题',
+          widget.level.text('progress', {
+            'n': _index + 1,
+            'total': _questions.length,
+          }),
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: 8),
@@ -230,7 +233,7 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
         const Spacer(),
         LampGuide(controller: _lamp, hintText: '先想：题目问的是什么量？'),
         const SizedBox(height: 8),
-        if (_answered) FilledButton(onPressed: _next, child: const Text('下一题')),
+        if (_answered) FilledButton(onPressed: _next, child: Text(widget.level.text('next'))),
       ],
     );
   }
@@ -240,7 +243,12 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('本关结束：答对 $correct / ${_results.length}'),
+        Text(
+          widget.level.text('summary', {
+            'correct': correct,
+            'total': _results.length,
+          }),
+        ),
         if (_learnFirst) ...[
           const SizedBox(height: 8),
           Text(
