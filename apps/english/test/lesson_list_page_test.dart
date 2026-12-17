@@ -13,8 +13,14 @@ void main() {
     );
     await tester.pumpAndSettle();
     for (var n = 1; n <= 3; n++) {
-      expect(find.byKey(ValueKey<String>('lesson-$n')), findsOneWidget);
+      final card = find.byKey(ValueKey<String>('lesson-$n'));
+      await tester.scrollUntilVisible(card, 200);
+      expect(card, findsOneWidget);
     }
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey<String>('lesson-1')),
+      -200,
+    );
     expect(find.text('Lesson 1'), findsOneWidget);
     final locked = tester.widget<ButtonStyleButton>(
       find.byKey(const ValueKey<String>('step-2-word')),
