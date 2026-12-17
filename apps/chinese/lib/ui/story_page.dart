@@ -3,7 +3,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/story_loader.dart';
-import '../domain/textbook_toc.dart';
 
 /// 剧情配音播放（CH-03-f）：播放失败（无插件、静音、文件缺失）一律静默。
 class StoryVoice {
@@ -40,11 +39,15 @@ class StoryPage extends StatefulWidget {
   const StoryPage({
     super.key,
     required this.chapter,
+    this.title,
     this.playerName = '小朋友',
     this.onFinished,
   });
 
   final StoryChapter chapter;
+
+  /// 页头标题（由入口按目录数据给出）；为空时显示章号。
+  final String? title;
   final String playerName;
 
   /// 资源包名：hub 引用时为 lelexue_chinese；测试中可设为 null 读本包资源。
@@ -90,7 +93,9 @@ class _StoryPageState extends State<StoryPage> {
     final lines = widget.chapter.lines;
     final text = lines[_index].replaceAll('{玩家}', widget.playerName);
     return Scaffold(
-      appBar: AppBar(title: Text(chineseStoryLabel(widget.chapter.chapter))),
+      appBar: AppBar(
+        title: Text(widget.title ?? '第 ${widget.chapter.chapter} 章 · 剧情'),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
