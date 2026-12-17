@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
+import 'package:shared/widgets/ui_kit.dart';
 
 import 'auth.dart';
 import 'identity.dart';
@@ -28,7 +29,7 @@ class HubApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: '乐乐学',
-      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
+      theme: UiTokens.theme(),
       initialRoute: '/',
       onGenerateRoute: (settings) {
         final name = settings.name ?? '/';
@@ -74,16 +75,18 @@ class HubHomePage extends StatelessWidget {
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
-                final columns = constraints.maxWidth >= 720 ? 3 : 2;
-                return GridView.count(
-                  padding: const EdgeInsets.all(16),
-                  crossAxisCount: columns,
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                  childAspectRatio: 1.3,
-                  children: [
-                    for (final m in subjectRegistry) _SubjectCard(module: m),
-                  ],
+                final columns = UiTokens.gridColumns(constraints.maxWidth);
+                return UiContentFrame(
+                  child: GridView.count(
+                    padding: const EdgeInsets.all(UiTokens.pagePadding),
+                    crossAxisCount: columns,
+                    crossAxisSpacing: 16,
+                    mainAxisSpacing: 16,
+                    childAspectRatio: 1.3,
+                    children: [
+                      for (final m in subjectRegistry) _subjectCard(context, m),
+                    ],
+                  ),
                 );
               },
             ),
@@ -103,47 +106,15 @@ const Map<String, (IconData, Color)> _subjectStyle = {
   'chemistry': (Icons.science, Colors.green),
 };
 
-class _SubjectCard extends StatelessWidget {
-  const _SubjectCard({required this.module});
-
-  final SubjectModule module;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final style = _subjectStyle[module.code.wireName];
-    final color = style?.$2 ?? theme.colorScheme.primary;
-    final icon = style?.$1 ?? Icons.school;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => Navigator.of(context)
-            .pushNamed('/subjects/${module.code.wireName}'),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              CircleAvatar(
-                radius: 26,
-                backgroundColor: color.withValues(alpha: 0.15),
-                child: Icon(icon, color: color, size: 28),
-              ),
-              const SizedBox(height: 10),
-              Text(module.displayName, style: theme.textTheme.titleLarge),
-              const SizedBox(height: 4),
-              Text(
-                '进入学习',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+Widget _subjectCard(BuildContext context, SubjectModule module) {
+  final style = _subjectStyle[module.code.wireName];
+  return SubjectCard(
+    name: module.displayName,
+    icon: style?.$1 ?? Icons.school,
+    color: style?.$2 ?? Theme.of(context).colorScheme.primary,
+    onTap: () =>
+        Navigator.of(context).pushNamed('/subjects/${module.code.wireName}'),
+  );
 }
 
 /// 学科入口页。未接入的学科显示占位；返回按钮回到入口页（契约第 1 节）。
