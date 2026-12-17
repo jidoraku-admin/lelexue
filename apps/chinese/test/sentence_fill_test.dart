@@ -175,4 +175,25 @@ void main() {
     expect(answers.last.correct, isTrue);
     expect(find.text('已完成 1 / ${config.questions.length}'), findsOneWidget);
   });
+
+  testWidgets('连错 2 题后下一题给提示（CH-66-b 降档），答对后恢复', (tester) async {
+    final config = buildSentenceFillConfig(loadData(), (_) {});
+    await tester.pumpWidget(
+      MaterialApp(home: SentenceFillPage(config: config)),
+    );
+    expect(find.byKey(const ValueKey('hint-note')), findsNothing);
+    for (var n = 0; n < 2; n++) {
+      final q = config.questions[n];
+      final wrong = q.options.firstWhere((o) => o.id != q.answer.id);
+      await tester.tap(find.byKey(ValueKey('sf-option-${wrong.id}')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('sf-continue')));
+      await tester.pump();
+    }
+    expect(find.byKey(const ValueKey('hint-note')), findsOneWidget);
+    final q3 = config.questions[2];
+    await tester.tap(find.byKey(ValueKey('sf-option-${q3.answer.id}')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('hint-note')), findsNothing);
+  });
 }
