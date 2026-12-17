@@ -59,6 +59,21 @@ class TelescopeData {
     return t;
   }
 
+  /// 成像性质的文字描述（文案来自数据，PH-IN-24）。
+  String describe(LensResult r) {
+    if (!r.imaged) return text('noImageDetail');
+    final size = switch (r.size!) {
+      LensSize.smaller => 'smaller',
+      LensSize.same => 'same',
+      LensSize.larger => 'larger',
+    };
+    return [
+      text(r.upright ? 'upright' : 'inverted'),
+      text(size),
+      text(r.virtual ? 'virtualImage' : 'realImage'),
+    ].join(text('resultSep'));
+  }
+
   TelescopePart part(String id) => parts.firstWhere((p) => p.id == id);
 
   List<DragPart> get dragParts => [
@@ -83,6 +98,15 @@ class TelescopeData {
 }
 
 const telescopeTextKeys = [
+  'noImageDetail',
+  'upright',
+  'inverted',
+  'smaller',
+  'same',
+  'larger',
+  'realImage',
+  'virtualImage',
+  'resultSep',
   'intro',
   'builtNote',
   'buildHint',

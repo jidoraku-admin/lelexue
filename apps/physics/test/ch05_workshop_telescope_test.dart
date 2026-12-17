@@ -22,6 +22,11 @@ void main() {
     expect(judge({'objective': 'convex30'}), isFalse);
   });
 
+  test('成像描述由数据文案拼出（PH-IN-24）', () {
+    expect(d.describe(objectiveImage(d, 30)), '倒立、缩小、实像');
+    expect(d.describe(computeLens(5, 10)), '正立、放大、虚像');
+  });
+
   test('凹透镜与平面镜放入凸透镜槽位时弹回，不进入放置', () {
     final e = DragBuildEngine()..start(d.toConfig(onAnswer: (_) {}));
     expect(e.place('objective', 'concave'), isFalse);
