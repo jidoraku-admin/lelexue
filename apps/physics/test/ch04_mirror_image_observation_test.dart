@@ -9,7 +9,8 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   final data = parseMirrorData(
-    File('assets/pep/g8a/data/ch04-observation-mirror-image.json').readAsStringSync(),
+    File('assets/pep/g8a/data/ch04-observation-mirror-image.json')
+        .readAsStringSync(),
   );
 
   test('像距等于物距由读数推出', () {
