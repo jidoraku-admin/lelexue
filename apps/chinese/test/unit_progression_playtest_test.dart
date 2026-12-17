@@ -178,6 +178,7 @@ Widget _app(ProgressStorage storage) => MaterialApp(
     unitLoader: (n) async => _unit(n),
     unitWordChainLoader: (n) async => _chain(n),
     storage: storage,
+    unitLearnLoader: (_) async => null,
   ),
 );
 
