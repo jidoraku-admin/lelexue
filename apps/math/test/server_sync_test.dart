@@ -17,8 +17,8 @@ const _base = 'https://dp.example.com';
 
 MockClient _mock(List<http.Request> log, {int status = 200}) =>
     MockClient((req) async {
-      log.add(req);
-      return http.Response('{}', status);
+      if (req.method != 'GET') log.add(req);
+      return http.Response('[]', req.method == 'GET' ? 200 : status);
     });
 
 void main() {

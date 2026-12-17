@@ -30,6 +30,10 @@ import 'learn/practice_shell.dart';
 import 'mastery/mastery_publisher.dart';
 import 'mastery/mastery_tracker.dart';
 import 'progress/math_progress.dart';
+
+import 'package:shared/progress/progress_pull.dart';
+
+import 'sync/progress_pull_math.dart';
 import 'sync/server_sync.dart';
 import 'unlock/island1_intro.dart';
 import 'unlock/island2_unlock.dart';
@@ -186,6 +190,7 @@ class _MathEntryState extends State<MathEntry> {
   Map<String, Set<String>> _wrongBook = {};
   MasteryPublisher? _publisher;
   ProgressUploader? _uploader;
+  ProgressPullClient? _puller;
   bool _introPlayed = false;
 
   @override
@@ -201,12 +206,20 @@ class _MathEntryState extends State<MathEntry> {
       );
       _uploader = ProgressUploader(userId: widget.userId.value, client: client);
       sender ??= client.sendMastery;
+      _puller = buildMathPullClient(
+        baseUrl: widget.dataPlatformBaseUrl,
+        sessionToken: tokenFn,
+        client: widget.httpClient,
+      );
     }
     if (sender != null) {
       _publisher = MasteryPublisher(userId: widget.userId, sender: sender);
     }
     final storage = widget.storage;
-    if (storage == null) return;
+    if (storage == null) {
+      _pullRemote();
+      return;
+    }
     final repo = MathProgressRepository(storage, userId: widget.userId);
     _repo = repo;
     final learnRepo = LearnStateRepository(storage, userId: widget.userId);
@@ -224,12 +237,40 @@ class _MathEntryState extends State<MathEntry> {
     learnRepo.load().then((s) {
       if (mounted) setState(() => _learned = {..._learned, ...s});
     });
-    repo.load().then((p) {
-      // 读取期间若已有新经验，以内存为准，避免覆盖。
-      if (!mounted || _ledger.xp > 0) return;
-      setState(() => _ledger = p.toLedger());
-      _uploader?.submit(_progressJson(p));
-    });
+    repo
+        .load()
+        .then((p) {
+          // 读取期间若已有新经验，以内存为准，避免覆盖。
+          if (!mounted || _ledger.xp > 0) return;
+          setState(() => _ledger = p.toLedger());
+          _uploader?.submit(_progressJson(p));
+        })
+        .whenComplete(_pullRemote);
+  }
+
+  // MA-47：进入学科后取回服务端进度并合并；失败或未登录不影响进入。
+  Future<void> _pullRemote() async {
+    final puller = _puller;
+    if (puller == null) return;
+    try {
+      final res = await puller.pull();
+      if (!mounted || res.status != ProgressPullStatus.ok) return;
+      final local = MathProgress.fromLedger(_ledger);
+      final m = mergeMathSnapshots(local, res.snapshots);
+      if (m == null) return;
+      final changedLocal =
+          m.merged.xp != local.xp ||
+          m.merged.awarded.length != local.awarded.length;
+      if (changedLocal) {
+        setState(() => _ledger = m.merged.toLedger());
+        _repo?.save(_ledger);
+      }
+      if (m.differsFromRemote) {
+        _uploader?.submit(_progressJson(m.merged));
+      }
+    } catch (_) {
+      // 取回失败保留本地进度，下次进入再取。
+    }
   }
 
   Map<String, Object?> _progressJson(MathProgress p) =>
