@@ -11,43 +11,37 @@ import 'story_player.dart';
 const Duration concept001MinDuration = Duration(seconds: 30);
 const Duration concept001MaxDuration = Duration(seconds: 60);
 
-/// 第 5 镜（Good night!）的补充提示，由播放器显示。
-const String concept001NightHint = 'Good night 用于睡前道别。';
+/// 第 3 镜（Nice to meet you, too!）的补充提示，由播放器显示。
+const String concept001TooHint = '回答时多说一个 too，意思是“也”。';
 
-/// 分镜：总长 50 秒；第 1 镜无台词（只有中文提示）。
+/// 分镜：总长 45 秒；第 1 镜无台词（只有中文提示）。按 PEP 三上 Making friends 改写（决定 0082）。
 const StorySegment concept001Segment = StorySegment(
-  title: '问候时段',
+  title: '很高兴认识你',
   cues: [
-    SubtitleCue(shot: 'c1-1', duration: Duration(seconds: 5), zh: '一天有四个时段。'),
+    SubtitleCue(shot: 'c1-1', duration: Duration(seconds: 5), zh: '第一次见面，该说什么？'),
     SubtitleCue(
       shot: 'c1-2',
       duration: Duration(seconds: 9),
-      en: 'Good morning!',
-      zh: '早上好！',
+      en: 'Nice to meet you!',
+      zh: '很高兴认识你！',
     ),
     SubtitleCue(
       shot: 'c1-3',
       duration: Duration(seconds: 9),
-      en: 'Good afternoon!',
-      zh: '下午好！',
+      en: 'Nice to meet you, too!',
+      zh: '我也很高兴认识你！',
     ),
     SubtitleCue(
       shot: 'c1-4',
-      duration: Duration(seconds: 9),
-      en: 'Good evening!',
-      zh: '晚上好！',
+      duration: Duration(seconds: 12),
+      en: 'Nice to meet you! Nice to meet you, too!',
+      zh: '很高兴认识你！/ 我也很高兴认识你！',
     ),
     SubtitleCue(
       shot: 'c1-5',
-      duration: Duration(seconds: 9),
-      en: 'Good night!',
-      zh: '晚安！',
-    ),
-    SubtitleCue(
-      shot: 'c1-6',
-      duration: Duration(seconds: 9),
-      en: 'Good morning, good afternoon, good evening, good night.',
-      zh: '早上好，下午好，晚上好，晚安。',
+      duration: Duration(seconds: 10),
+      en: 'Nice to meet you!',
+      zh: '很高兴认识你！',
     ),
   ],
 );
