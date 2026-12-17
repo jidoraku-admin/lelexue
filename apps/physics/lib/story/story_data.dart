@@ -77,7 +77,7 @@ Future<List<StorySegment>> loadEchoStory() async =>
     parseStorySegments(await loadPhysicsString(echoStoryAsset));
 
 /// 雾凇工坊故事文件（第三章，PH-306）。
-const frostStoryAsset = 'assets/data/story-ch03-frost.json';
+String get frostStoryAsset => physicsData('story-ch03-frost.json');
 
 /// 读取雾凇工坊故事的全部段（读取或格式失败时抛异常）。
 Future<List<StorySegment>> loadFrostStory() async =>
