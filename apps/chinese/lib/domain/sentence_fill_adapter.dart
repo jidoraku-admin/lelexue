@@ -6,7 +6,7 @@
 
 import 'package:shared/game_kit/game_kit.dart';
 
-import 'chinese_unit1_adapter.dart';
+import 'unit_data.dart';
 import 'sentence_fill_session.dart';
 
 /// 句中选词填空的完整配置。

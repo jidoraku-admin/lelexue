@@ -1,0 +1,47 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+/// EN-T-269：PEP 三上词图（原创 2D 卡通矢量 SVG）。
+/// 词来自 docs/source-texts 中已入库的 PEP 页（身体部位、宠物、野生动物）。
+/// 其余单元的词待 EN-T-261 词表定稿后补图并扩充本清单。
+const _words = [
+  'arm', 'ear', 'eye', 'hand', 'mouth', //
+  'dog', 'cat', 'bird', 'rabbit', 'fish', //
+  'fox', 'panda', 'elephant', 'monkey', 'tiger', 'lion', //
+  'father', 'mother', 'brother', 'sister', 'grandfather', 'grandmother', //
+  'uncle', 'aunt', 'cousin', //
+  'smile', 'listen', 'say', 'share', 'help',
+];
+
+void main() {
+  final dir = Directory('assets/art/pep/words');
+
+  test('每个词都有一张 SVG，且是合法、非空、不含课本文字的矢量图', () {
+    for (final w in _words) {
+      final f = File('${dir.path}/$w.svg');
+      expect(f.existsSync(), isTrue, reason: '缺图：$w');
+      final s = f.readAsStringSync();
+      expect(s.startsWith('<svg'), isTrue, reason: w);
+      expect(s.trimRight().endsWith('</svg>'), isTrue, reason: w);
+      expect(s.contains('viewBox="0 0 256 256"'), isTrue, reason: w);
+      expect(s.contains('<text'), isFalse, reason: '$w 不得含文字');
+      expect(s.contains('<image'), isFalse, reason: '$w 不得嵌位图');
+      expect(f.lengthSync() < 8 * 1024, isTrue, reason: '$w 过大');
+    }
+  });
+
+  test('目录中没有清单之外的图，也没有重复', () {
+    final names = dir
+        .listSync()
+        .map((e) => e.uri.pathSegments.last.replaceAll('.svg', ''))
+        .toSet();
+    expect(names, _words.toSet());
+    expect(_words.toSet().length, _words.length);
+  });
+
+  test('pubspec 已登记词图目录', () {
+    expect(File('pubspec.yaml').readAsStringSync(),
+        contains('assets/art/pep/words/'));
+  });
+}
