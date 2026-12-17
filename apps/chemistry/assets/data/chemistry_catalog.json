@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "idPrefix": "chemistry.g9.v1.",
+  "dropPoint": "u01.k001",
+  "knowledgePoints": [
+    {"id": "u01.k001", "title": "物质的变化和性质（物理变化与化学变化）"},
+    {"id": "u01.k002", "title": "化学实验与科学探究（仪器与基本操作）"},
+    {"id": "u02.k001", "title": "氧气的收集"},
+    {"id": "u02.k002", "title": "过氧化氢制氧"},
+    {"id": "u02.k003", "title": "氧气的检验"},
+    {"id": "u02.k004", "title": "木炭、铁丝在氧气中燃烧"}
+  ],
+  "level2Entries": [
+    {"unit": 2, "title": "U2 应用 氧气的收集（2★）", "point": "u02.k001", "safetyNotice": "收集结束后，先移出导管再熄灭热源，防止水倒吸。"},
+    {"unit": 2, "title": "U2 应用 过氧化氢制氧（2★）", "point": "u02.k002", "safetyNotice": "注意滴加速度，防止冲出。"},
+    {"unit": 2, "title": "U2 应用 氧气的检验（2★）", "point": "u02.k003", "safetyNotice": "木条用后熄灭，不用明火。"},
+    {"unit": 2, "title": "U2 应用 木炭、铁丝在氧气中燃烧（2★）", "point": "u02.k004", "safetyNotice": "铁丝燃烧时瓶底放少量水或细沙，不直视强光。"}
+  ],
+  "playFiles": {
+    "2": {
+      "experiments": "assets/data/chemistry_unit2_experiments.json",
+      "builds": "assets/data/chemistry_unit2_build.json",
+      "sorts": "assets/data/chemistry_unit2_sort.json"
+    },
+    "3": {
+      "experiments": "assets/data/chemistry_unit3_experiments.json"
+    },
+    "4": {
+      "experiments": "assets/data/chemistry_unit4_experiments.json",
+      "builds": "assets/data/chemistry_unit4_build.json"
+    },
+    "6": {
+      "experiments": "assets/data/chemistry_unit6_experiments.json"
+    },
+    "7": {
+      "experiments": "assets/data/chemistry_unit7_experiments.json"
+    }
+  },
+  "lessons": [
+    {"id": "u01.l1", "title": "课题1 物质的变化和性质", "kind": "lesson", "points": ["u01.k001"]},
+    {"id": "u01.l2", "title": "课题2 化学实验与科学探究", "kind": "lesson", "points": ["u01.k002"], "plays": ["S1-1"]},
+    {"id": "u02.l1", "title": "课题1 我们周围的空气", "kind": "lesson"},
+    {"id": "u02.l2", "title": "课题2 氧气", "kind": "lesson", "points": ["u02.k001", "u02.k004"]},
+    {"id": "u02.l3", "title": "课题3 制取氧气", "kind": "lesson", "points": ["u02.k002", "u02.k003"], "plays": ["U2-X2-2-a", "U2-X2-2-b", "B2-1", "B2-2", "S2-1", "S2-2"]},
+    {"id": "u02.a1", "title": "实验活动1 氧气的实验室制取与性质", "kind": "activity"},
+    {"id": "u02.x1", "title": "跨学科实践活动1 微型空气质量检测站", "kind": "practice"},
+    {"id": "u03.l1", "title": "课题1 分子和原子", "kind": "lesson", "points": ["u03.k001", "u03.k002", "u03.k003"], "plays": ["U3-X3-1-a", "U3-X3-1-b"]},
+    {"id": "u03.l2", "title": "课题2 原子结构", "kind": "lesson", "points": ["u03.k004", "u03.k005", "u03.k006"]},
+    {"id": "u03.l3", "title": "课题3 元素", "kind": "lesson", "points": ["u03.k007", "u03.k008", "u03.k009"]},
+    {"id": "u03.x2", "title": "跨学科实践活动2 模型与科学家历程", "kind": "practice"},
+    {"id": "u04.l1", "title": "课题1 水资源及其利用", "kind": "lesson", "points": ["u04.k001", "u04.k002", "u04.k003", "u04.k004"], "plays": ["X4-1", "S4-1"]},
+    {"id": "u04.l2", "title": "课题2 水的组成", "kind": "lesson", "points": ["u04.k005"], "plays": ["S4-3"]},
+    {"id": "u04.l3", "title": "课题3 物质组成的表示", "kind": "lesson", "points": ["u04.k006", "u04.k007", "u04.k008"], "plays": ["U4-X4-3-a", "U4-X4-3-b"]},
+    {"id": "u04.a2", "title": "实验活动2 水的组成及变化的探究", "kind": "activity", "plays": ["S4-2"]},
+    {"id": "u04.x3", "title": "跨学科实践活动3 水质检测及自制净水器", "kind": "practice", "plays": ["X4-4", "B4-4"]},
+    {"id": "u05.l1", "title": "课题1 质量守恒定律", "kind": "lesson", "points": ["u05.k001", "u05.k002", "u05.k003"]},
+    {"id": "u05.l2", "title": "课题2 化学方程式", "kind": "lesson", "points": ["u05.k004", "u05.k005", "u05.k006", "u05.k007", "u05.k008", "u05.k009"]},
+    {"id": "u05.x4", "title": "跨学科实践活动4 简易供氧器", "kind": "practice", "plays": ["X5-1"]},
+    {"id": "u06.l1", "title": "课题1 碳单质的多样性", "kind": "lesson", "points": ["u06.k001", "u06.k002", "u06.k003"], "plays": ["U6-X6-1-a", "U6-X6-1-b"]},
+    {"id": "u06.l2", "title": "课题2 碳的氧化物", "kind": "lesson", "points": ["u06.k004", "u06.k005", "u06.k007"], "plays": ["U6-X6-2-a"]},
+    {"id": "u06.l3", "title": "课题3 二氧化碳的实验室制取", "kind": "lesson", "points": ["u06.k008"], "plays": ["B6-1", "S6-1"]},
+    {"id": "u06.a3", "title": "实验活动3 二氧化碳的实验室制取与性质", "kind": "activity"},
+    {"id": "u06.x5", "title": "跨学科实践活动5 低碳行动方案", "kind": "practice", "points": ["u06.k006"]},
+    {"id": "u07.l1", "title": "课题1 燃料的燃烧", "kind": "lesson", "points": ["u07.k001", "u07.k002", "u07.k003", "u07.k004", "u07.k005"]},
+    {"id": "u07.l2", "title": "课题2 化石能源的合理利用", "kind": "lesson", "points": ["u07.k006", "u07.k007", "u07.k008"], "plays": ["U7-X7-3-a", "S7-1"]},
+    {"id": "u07.a4", "title": "实验活动4 燃烧条件的探究", "kind": "activity"},
+    {"id": "u07.x6", "title": "跨学科实践活动6 家用燃料的变迁", "kind": "practice"}
+  ]
+}
