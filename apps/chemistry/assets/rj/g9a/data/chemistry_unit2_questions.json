@@ -6,6 +6,7 @@
   "sets": [
     {
       "set": "U2-E2",
+      "safetyNotice": "注意滴加速度，防止冲出",
       "questions": [
         {
           "id": "e2-q1",

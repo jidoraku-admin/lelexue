@@ -5,6 +5,7 @@ import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
 import 'package:lelexue_chemistry/content/e1_question_loader.dart';
 import 'package:lelexue_chemistry/content/e3_question_loader.dart';
 import 'package:lelexue_chemistry/content/question.dart';
+import 'package:lelexue_chemistry/slices/e4_charcoal_iron/e4_page.dart';
 import 'package:lelexue_chemistry/content/unit1_question_loader.dart';
 
 export 'package:lelexue_chemistry/content/e1_question_loader.dart';
@@ -23,6 +24,19 @@ List<Question> loadE2Fixture() {
       .readAsStringSync();
   return parseUnitQuestions(raw).of('U2-E2');
 }
+
+/// 测试用：E4 题组（H-10，数据文件）。
+List<Question> loadE4Fixture() =>
+    parseUnitQuestions(File(e4QuestionsAssetPath).readAsStringSync())
+        .of('U2-E4');
+
+final List<Question> e4Questions = loadE4Fixture();
+
+/// 测试用：E2、E4 每步安全提示（H-10，数据文件）。
+String get e2SafetyNotice => loadUnitFixture(2).notices['U2-E2']!;
+String get e4SafetyNotice =>
+    parseUnitQuestions(File(e4QuestionsAssetPath).readAsStringSync())
+        .notices['U2-E4']!;
 
 /// 测试用：从数据文件读取下落选择 1★ 题目。
 List<Question> loadU1DropFixture() {

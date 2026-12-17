@@ -31,13 +31,20 @@ const List<String> unit2Level3Sets = [
 
 /// 解析后的单元题组（C2-00：各单元共用同一格式，第一单元沿用旧名 [Unit1QuestionSet]）。
 class UnitQuestionSet {
-  const UnitQuestionSet({required this.safetyTip, required this.sets});
+  const UnitQuestionSet({
+    required this.safetyTip,
+    required this.sets,
+    this.notices = const {},
+  });
 
   /// 加热类安全提示（U1B 解释中已包含，界面可单独展示）。
   final String safetyTip;
 
   /// 题组标识 → 题目列表。
   final Map<String, List<Question>> sets;
+
+  /// 题组标识 → 该题组每题显示的安全提示（可选，H-10）。
+  final Map<String, String> notices;
 
   /// 取题组；标识不存在时抛出 StateError（数据与代码不一致）。
   List<Question> of(String set) {
@@ -68,6 +75,7 @@ UnitQuestionSet parseUnitQuestions(String raw) {
   }
 
   final sets = <String, List<Question>>{};
+  final notices = <String, String>{};
   final seenIds = <String>{};
   for (final s in setsJson) {
     if (s is! Map<String, dynamic>) {
@@ -125,8 +133,12 @@ UnitQuestionSet parseUnitQuestions(String raw) {
       );
     }
     sets[name] = list;
+    final notice = s['safetyNotice'];
+    if (notice is String && notice.isNotEmpty) {
+      notices[name] = notice;
+    }
   }
-  return UnitQuestionSet(safetyTip: tip, sets: sets);
+  return UnitQuestionSet(safetyTip: tip, sets: sets, notices: notices);
 }
 
 /// 兼容旧名：解析第一单元题目。
