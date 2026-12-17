@@ -236,8 +236,8 @@ void main() {
       }
       await t.pumpWidget(_app(storage));
       await t.pumpAndSettle();
-      expect(find.text('第一单元 ✓'), findsOneWidget);
-      expect(find.text('第二单元'), findsOneWidget);
+      expect(find.text('${chineseUnitLabel(1)} ✓'), findsOneWidget);
+      expect(find.text(chineseUnitLabel(2)), findsOneWidget);
     });
   });
 }
