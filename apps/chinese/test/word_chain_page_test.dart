@@ -126,9 +126,21 @@ void main() {
     final bad = r.hand.firstWhere((c) => c.key != r.start.key);
     await tester.tap(card(bad.id));
     await tester.pump();
-    expect(find.text('再看看接龙字'), findsOneWidget);
+    expect(find.textContaining('先看讲解'), findsOneWidget);
     expect(find.text('接错 1 次'), findsOneWidget);
-    for (final c in r.hand.where((c) => c.key == r.start.key)) {
+    expect(find.byKey(const ValueKey('chain-continue')), findsOneWidget);
+    // A2：等待「继续」时手牌禁用。
+    final good = r.hand.firstWhere((c) => c.key == r.start.key);
+    await tester.tap(card(good.id), warnIfMissed: false);
+    await tester.pump();
+    expect(answers.length, 1);
+    // 点继续：该题移到队尾，下一题上来。
+    await tester.tap(find.byKey(const ValueKey('chain-continue')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('chain-continue')), findsNothing);
+    final r2 = rounds[1];
+    expect(find.textContaining('接龙字「${r2.start.key}」'), findsOneWidget);
+    for (final c in r2.hand.where((c) => c.key == r2.start.key)) {
       await tester.tap(card(c.id));
       await tester.pump();
     }
@@ -137,7 +149,6 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('chain-next')));
     await tester.pump();
     expect(find.textContaining('第 2/6 题'), findsOneWidget);
-    expect(answers.length, r.linkCount + 1);
   });
 
   testWidgets('A3：接完一题稍停后自动进下一题，不必点按钮', (tester) async {
