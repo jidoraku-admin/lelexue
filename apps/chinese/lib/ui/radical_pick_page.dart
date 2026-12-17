@@ -129,6 +129,11 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
               ],
               const Spacer(),
               if (_session.isComplete)
+                Text(
+                  _streak.summary(_session.total),
+                  key: const ValueKey('session-summary'),
+                ),
+              if (_session.isComplete)
                 FilledButton(
                   key: const ValueKey('restart'),
                   onPressed: _restart,
