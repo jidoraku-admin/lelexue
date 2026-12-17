@@ -193,12 +193,26 @@ class TaskCard extends StatelessWidget {
     required this.title,
     required this.onPressed,
     this.color,
+    this.minutes = 5,
+    this.headingKey,
+    this.buttonKey,
+    this.extra,
   });
 
   final TaskCardState state;
   final String title;
   final VoidCallback? onPressed;
   final Color? color;
+
+  /// 「约 N 分钟」（仅有任务时显示）。
+  final int minutes;
+
+  /// 标题与主按钮的 key（供调用方测试定位）。
+  final Key? headingKey;
+  final Key? buttonKey;
+
+  /// 标题下方的补充内容（如「学会了」「换一科」次要操作），不是第二个主按钮。
+  final Widget? extra;
 
   @override
   Widget build(BuildContext context) {
@@ -236,11 +250,14 @@ class TaskCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(heading,
+                          key: headingKey,
                           style: theme.textTheme.titleLarge
                               ?.copyWith(fontSize: 22)),
                       if (state == TaskCardState.available)
-                        const Text('约 5 分钟',
-                            style: TextStyle(fontSize: UiTokens.bodyFont)),
+                        Text('约 $minutes 分钟',
+                            style:
+                                const TextStyle(fontSize: UiTokens.bodyFont)),
+                      if (extra != null) extra!,
                     ],
                   ),
                 ),
@@ -248,7 +265,10 @@ class TaskCard extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             PrimaryActionButton(
-                label: button, onPressed: onPressed, color: color),
+                key: buttonKey,
+                label: button,
+                onPressed: onPressed,
+                color: color),
           ],
         ),
       ),
