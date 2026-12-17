@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/rest_hint.dart';
 import 'package:shared/widgets/ui_feedback.dart';
 import 'package:shared/widgets/ui_kit.dart';
 
@@ -44,5 +45,18 @@ void main() {
     await tester.pumpWidget(_wrap(EmptyStateView(onHome: () => home++)));
     await tester.tap(find.text('回首页'));
     expect(home, 1);
+  });
+
+  testWidgets('休息提示条：页内显示、无弹窗，点知道了收起并回调', (tester) async {
+    var dismissed = 0;
+    await tester.pumpWidget(_wrap(RestHintBar(onDismiss: () => dismissed++)));
+    expect(find.byType(Dialog), findsNothing);
+    expect(find.byType(RestHintBar), findsOneWidget);
+    expect(tester.getSize(find.byType(TextButton)).height >= UiTokens.minTouch,
+        isTrue);
+    await tester.tap(find.text('知道了'));
+    await tester.pump();
+    expect(find.text('知道了'), findsNothing);
+    expect(dismissed, 1);
   });
 }

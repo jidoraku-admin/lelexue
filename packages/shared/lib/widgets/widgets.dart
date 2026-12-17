@@ -8,6 +8,7 @@ export 'drag_build_view.dart';
 export 'level_badge.dart';
 export 'notification_list.dart';
 export 'reward_toast.dart';
+export 'rest_hint.dart';
 export 'sort_order_view.dart';
 export 'ui_feedback.dart';
 export 'ui_kit.dart';
