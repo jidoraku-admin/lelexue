@@ -38,10 +38,15 @@ class _MatchPageState extends State<MatchPage> {
   String _feedback = '先点一个字，再点它的拼音';
   bool _wrongNow = false;
 
+  /// CH-66-b A2：刚配错的字，翻出讲解卡（字与正确拼音），点「继续」收起。
+  (GameItem, GameItem)? _explain;
+
   MatchSession _newSession() =>
       MatchSession(widget.config, rightOrder: widget.rightOrder);
 
   void _tap(MatchSide side, int index) {
+    final leftIdx = side == MatchSide.left ? index : _session.selectedLeft;
+    final leftItem = leftIdx == null ? null : _session.leftItems[leftIdx];
     setState(() {
       switch (_session.tap(side, index)) {
         case MatchOutcome.correct:
@@ -51,6 +56,11 @@ class _MatchPageState extends State<MatchPage> {
         case MatchOutcome.wrong:
           _wrongNow = true;
           _feedback = '再想想，读一读这个字';
+          if (leftItem != null) {
+            _explain = widget.config.pairs.firstWhere(
+              (p) => p.$1.id == leftItem.id,
+            );
+          }
         case MatchOutcome.selected:
           break;
       }
@@ -62,6 +72,7 @@ class _MatchPageState extends State<MatchPage> {
       _session = _newSession();
       _feedback = '先点一个字，再点它的拼音';
       _wrongNow = false;
+      _explain = null;
     });
   }
 
@@ -127,6 +138,28 @@ class _MatchPageState extends State<MatchPage> {
               const SizedBox(height: 4),
               Text(_feedback, key: const ValueKey('feedback')),
               if (_wrongNow) const BackToLearnButton(kind: 'char'),
+              if (_explain != null) ...[
+                Card(
+                  key: const ValueKey('explain-card'),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Text(
+                      '「${_explain!.$1.prompt}」读「${_explain!.$2.prompt}」。'
+                      '再试一次，把它配对好。',
+                      style: const TextStyle(fontSize: 18),
+                    ),
+                  ),
+                ),
+                TextButton(
+                  key: const ValueKey('explain-continue'),
+                  onPressed: () => setState(() {
+                    _explain = null;
+                    _wrongNow = false;
+                    _feedback = '先点一个字，再点它的拼音';
+                  }),
+                  child: const Text('继续'),
+                ),
+              ],
               const SizedBox(height: 12),
               Expanded(
                 child: SingleChildScrollView(
