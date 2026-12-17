@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:shared/core/core.dart';
+import 'package:shared/progress/progress_pull.dart';
 
 import '../scoring/chemistry_scoring.dart';
 
@@ -75,6 +76,59 @@ Map<int, Map<String, Object?>> splitProgressByUnit(Map<String, Object?> json) {
   return out;
 }
 
+/// 进度取回合并（C-IN-16，hub-contract.md §10.2）：把服务端各单元快照并入本地整份快照。
+///
+/// 规则：tallies 按 (kp, level) 取尝试次数较大的一条；mastered、reviewPassed 取并集；
+/// twoStarAt 同键取较早（首次达成）；level2QuestionIds 同键取并集。只在本地有的内容原样保留。
+Map<String, Object?> mergeChemistryRemote(
+  Map<String, Object?> local,
+  Iterable<Map<String, Object?>> remotes,
+) {
+  final tallies = <String, Map<Object?, Object?>>{};
+  final mastered = <String, Map<Object?, Object?>>{};
+  final twoStar = <String, String>{};
+  final reviewed = <String>{};
+  final ids = <String, Set<String>>{};
+  String k(Map m) => '${m['kp']}#${m['level']}';
+  void add(Map<String, Object?> j) {
+    for (final t in (j['tallies'] as List? ?? const [])) {
+      final m = t as Map;
+      final old = tallies[k(m)];
+      if (old == null || (m['attempts'] as int) > (old['attempts'] as int)) {
+        tallies[k(m)] = m;
+      }
+    }
+    for (final t in (j['mastered'] as List? ?? const [])) {
+      mastered.putIfAbsent(k(t as Map), () => t);
+    }
+    for (final e in ((j['twoStarAt'] as Map?) ?? const {}).entries) {
+      final key = e.key as String;
+      final v = e.value as String;
+      final old = twoStar[key];
+      if (old == null || DateTime.parse(v).isBefore(DateTime.parse(old))) {
+        twoStar[key] = v;
+      }
+    }
+    reviewed.addAll(((j['reviewPassed'] as List?) ?? const []).cast<String>());
+    for (final e in ((j['level2QuestionIds'] as Map?) ?? const {}).entries) {
+      (ids[e.key as String] ??= {}).addAll((e.value as List).cast<String>());
+    }
+  }
+
+  add(local);
+  for (final r in remotes) {
+    add(r);
+  }
+  return {
+    'version': 1,
+    'tallies': tallies.values.toList(),
+    'mastered': mastered.values.toList(),
+    'twoStarAt': twoStar,
+    'reviewPassed': reviewed.toList(),
+    'level2QuestionIds': {for (final e in ids.entries) e.key: e.value.toList()},
+  };
+}
+
 /// 化学向数据平台上传掌握事件与进度（C-IN-10，契约见 hub-contract.md §9）。
 ///
 /// - 无令牌或未配置地址：不发任何请求，只存本地；
@@ -120,6 +174,24 @@ class ChemistryPlatformSync {
       _progressQueue[e.key] = e.value;
     }
     return flush();
+  }
+
+  /// 进度取回（C-IN-16，§10）：返回服务端的本科各单元快照；无令牌、断网、非 2xx、401 等一律返回空表，不抛出。
+  Future<List<Map<String, Object?>>> pull() async {
+    final client = ProgressPullClient(
+      subject: SubjectCode.chemistry,
+      baseUrl: baseUrl,
+      tokenOf: sessionToken,
+      httpGet: (uri, headers) async {
+        final r = await _client
+            .get(uri, headers: headers)
+            .timeout(const Duration(seconds: 10));
+        return (status: r.statusCode, body: r.body);
+      },
+    );
+    final res = await client.pull();
+    if (res.status != ProgressPullStatus.ok) return const [];
+    return [for (final s in res.snapshots) s.progress];
   }
 
   /// 依次发出队列。无令牌或令牌已被拒绝（且未变化）时什么都不发。不抛错。

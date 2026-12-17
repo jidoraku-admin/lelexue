@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'content/chemistry_assets.dart';
 
 import 'package:http/http.dart' as http;
@@ -174,6 +176,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     r,
   ) async {
     _sync?.enqueueFullProgress(_scoring);
+    _pullRemote();
     await _learn.load();
     await _challenge.load();
     // 学习数据后台加载，到位后刷新；不挡住练习入口。
@@ -183,6 +186,23 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     });
     return r;
   });
+
+  // C-IN-16：登录后从服务端取回本科进度，与本地合并（不丢本地）后写回并刷新；失败不影响进入。
+  Future<void> _pullRemote() async {
+    final sync = _sync;
+    if (sync == null) return;
+    try {
+      final remotes = await sync.pull();
+      if (remotes.isEmpty || !mounted) return;
+      final local = _scoring.toJson();
+      final merged = mergeChemistryRemote(local, remotes);
+      if (jsonEncode(merged) == jsonEncode(local)) return;
+      _scoring.restore(merged);
+      await _repo.save(_scoring);
+      await sync.enqueueFullProgress(_scoring);
+      if (mounted) setState(() {});
+    } catch (_) {}
+  }
 
   // 单元清单与各单元题目从数据文件加载（0024，C2-00）。
   // 课表等目录数据先装入，再加载依赖它的内容（C-IN-19）。
@@ -974,7 +994,6 @@ Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
 }
 
 /// 第一单元可用于 3★ 复习的题库（复习题只从第一单元题库取，0035 第 7 条）。
-
 
 /// 第二单元 3★ 入口由单元清单（chemistry_units.json）生成，不在此处硬编码（C2-08）。
 
