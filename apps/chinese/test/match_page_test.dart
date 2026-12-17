@@ -69,6 +69,11 @@ void main() {
       expect(find.text('再想想，读一读这个字'), findsOneWidget);
       expect(find.text('已配对 0 / ${data.matchPairs.length}'), findsOneWidget);
       expect(answers.single.correct, isFalse);
+      // CH-66-b A2：答错翻讲解卡，点继续收起。
+      expect(find.byKey(const ValueKey('explain-card')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('explain-continue')));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('explain-card')), findsNothing);
     });
 
     testWidgets('全部配对后可以重玩', (tester) async {
