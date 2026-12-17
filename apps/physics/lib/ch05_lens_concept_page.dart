@@ -4,12 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import 'data/choice_level.dart';
 
 class Ch05LensConceptPage extends StatefulWidget {
-  const Ch05LensConceptPage({
-    super.key,
-    required this.questions,
-  });
+  const Ch05LensConceptPage({super.key, required this.level});
 
-  final List<ChoiceQuestion> questions;
+  /// 标题、题目与对错反馈都来自数据文件（assets/data/ch05-lens-concept.json）。
+  final ChoiceLevel level;
 
   @override
   State<Ch05LensConceptPage> createState() => _Ch05LensConceptPageState();
@@ -20,14 +18,14 @@ class _Ch05LensConceptPageState extends State<Ch05LensConceptPage> {
   int _index = 0;
   int? _chosen;
 
-  bool get _finished => _index >= widget.questions.length;
+  bool get _finished => _index >= widget.level.questions.length;
   bool get _answered => _chosen != null;
 
   void _choose(int i) {
     if (_answered) return;
     setState(() {
       _chosen = i;
-      _results.add(widget.questions[_index].judge(i));
+      _results.add(widget.level.questions[_index].judge(i));
     });
   }
 
@@ -38,14 +36,10 @@ class _Ch05LensConceptPageState extends State<Ch05LensConceptPage> {
     });
   }
 
-  static String feedbackFor({required bool correct}) => correct
-      ? '回答正确。灯灯：「凸透镜让光线汇聚，凹透镜让光线散开。」'
-      : '灯灯：「你觉得是哪里不一样？想想光线经过透镜后，是变得更集中还是更分散。」';
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('第五章 透镜 · 透镜的会聚与发散（概念关）')),
+      appBar: AppBar(title: Text(widget.level.title)),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildQuestion(context),
@@ -54,14 +48,14 @@ class _Ch05LensConceptPageState extends State<Ch05LensConceptPage> {
   }
 
   Widget _buildQuestion(BuildContext context) {
-    final q = widget.questions[_index];
+    final q = widget.level.questions[_index];
     final chosen = _chosen;
     final correct = chosen != null && q.judge(chosen);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '第 ${_index + 1} / ${widget.questions.length} 题',
+          '第 ${_index + 1} / ${widget.level.questions.length} 题',
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: 8),
@@ -79,7 +73,9 @@ class _Ch05LensConceptPageState extends State<Ch05LensConceptPage> {
         const SizedBox(height: 4),
         if (chosen != null)
           Text(
-            feedbackFor(correct: correct),
+            correct
+                ? widget.level.correctFeedback
+                : widget.level.wrongFeedback,
             style: TextStyle(
               color: correct ? Colors.green[800] : Colors.red[800],
             ),

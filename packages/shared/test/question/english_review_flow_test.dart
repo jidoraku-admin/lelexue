@@ -282,6 +282,7 @@ void main() {
       'grade',
       'volume',
       'unit',
+      'lesson', // 教材版本契约：课次编码（textbook-edition-contract.md）
       'knowledgePoints',
       'itemType',
       'difficulty',
@@ -294,7 +295,7 @@ void main() {
       'review',
       'options',
       'level',
-      'lesson', // 英语按课补题（EN-T-232）的课次标记，整数，共通不解释
+      'lesson',
       'validation',
     };
     for (final q in all) {
