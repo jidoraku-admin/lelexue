@@ -23,7 +23,8 @@ const _words = [
   'cola', 'ice_cream', 'candy', 'rice', //
   'purple', 'white', 'black', 'pink', 'brown', //
   'head', 'foot', 'duck', 'bear', 'mouse', 'squirrel', //
-  'six', 'seven', 'eight', 'nine', 'ten',
+  'six', 'seven', 'eight', 'nine', 'ten', //
+  'pet', 'animal', 'nest', 'sing', 'play', 'dig',
 ];
 
 void main() {
