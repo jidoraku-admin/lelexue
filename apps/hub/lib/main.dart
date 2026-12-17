@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared/widgets/ui_kit.dart';
 
 import 'package:shared/daily_task/daily_task.dart';
@@ -7,6 +9,9 @@ import 'package:shared/growth/growth_summary.dart';
 
 import 'auth.dart';
 import 'daily_task_card.dart';
+import 'edition_nav.dart';
+import 'edition_pages.dart';
+import 'edition_store.dart';
 import 'growth_page.dart';
 import 'identity.dart';
 import 'login_widgets.dart';
@@ -22,18 +27,27 @@ Future<void> main() async {
   await installPersistentProgressStorage();
   runApp(HubApp(
     auth: AuthController(HttpAuthClient(baseUrl: _identityBaseUrl)),
+    editionMemory: PrefsEditionMemory(await SharedPreferences.getInstance()),
   ));
 }
 
 class HubApp extends StatelessWidget {
-  const HubApp({
+  HubApp({
     super.key,
     required this.auth,
+    EditionMemory? editionMemory,
+    this.catalogLoader = loadEditionCatalogFromAssets,
     this.growthSource,
     this.growthCatalog = const GrowthCatalog(),
-  });
+  }) : editionMemory = editionMemory ?? InMemoryEditionMemory();
 
   final AuthController auth;
+
+  /// 版本、年级、册的选择记忆（本地）；默认进程内。
+  final EditionMemory editionMemory;
+
+  /// 读各科 editions.json 的方式；测试可替换。
+  final EditionCatalogLoader catalogLoader;
 
   /// 成长一页的数据源；null 时用数据平台 HTTP 源（S-51-b）。
   final MasterySummarySource? growthSource;
@@ -74,7 +88,15 @@ class HubApp extends StatelessWidget {
             return MaterialPageRoute(
               settings: settings,
               builder: (_) =>
-                  SubjectEntryPage(module: module, auth: auth),
+                  SubjectEntryPage(
+                module: module,
+                auth: auth,
+                memory: editionMemory,
+                catalogLoader: catalogLoader,
+                // 「今日小任务」直达：arguments 带 edition、volume，不走逐层选择。
+                taskEdition: _arg(settings, 'edition'),
+                taskVolume: _arg(settings, 'volume'),
+              ),
             );
           }
         }
@@ -85,6 +107,12 @@ class HubApp extends StatelessWidget {
       },
     );
   }
+}
+
+String? _arg(RouteSettings settings, String key) {
+  final a = settings.arguments;
+  if (a is Map && a[key] is String) return a[key] as String;
+  return null;
 }
 
 /// 入口页：登录状态条 + 今日任务卡 + 五张学科卡片（契约第 1 节、daily-task.md）。
@@ -216,20 +244,47 @@ Widget _subjectCard(BuildContext context, SubjectModule module) {
 
 /// 学科入口页。未接入的学科显示占位；返回按钮回到入口页（契约第 1 节）。
 /// 未登录时直接显示登录页，登录成功后原地进入该学科（不再停在「请先登录」）。
-class SubjectEntryPage extends StatelessWidget {
-  const SubjectEntryPage({super.key, required this.module, required this.auth});
+///
+/// S-52-c：学科有 editions.json 时，按记忆直达该册（无记忆用默认册，不显示选择页），
+/// 目录里有多个册时页头显示当前册与「改选」；只有一个册的科目与原来完全一样。
+class SubjectEntryPage extends StatefulWidget {
+  SubjectEntryPage({
+    super.key,
+    required this.module,
+    required this.auth,
+    EditionMemory? memory,
+    this.catalogLoader = loadEditionCatalogFromAssets,
+    this.taskEdition,
+    this.taskVolume,
+  }) : memory = memory ?? InMemoryEditionMemory();
 
   final SubjectModule module;
   final AuthController auth;
+  final EditionMemory memory;
+  final EditionCatalogLoader catalogLoader;
+  final String? taskEdition;
+  final String? taskVolume;
+
+  @override
+  State<SubjectEntryPage> createState() => _SubjectEntryPageState();
+}
+
+class _SubjectEntryPageState extends State<SubjectEntryPage> {
+  late final Future<EditionCatalog?> _catalog =
+      widget.module.hasEntry ? widget.catalogLoader(widget.module) : Future.value(null);
+  VolumeChoice? _picked;
+  bool _choosing = false;
+
+  Widget _placeholder() => Scaffold(
+        appBar: AppBar(title: Text(widget.module.displayName)),
+        body: Center(child: Text('${widget.module.displayName}：入口待接入')),
+      );
 
   @override
   Widget build(BuildContext context) {
-    if (!module.hasEntry) {
-      return Scaffold(
-        appBar: AppBar(title: Text(module.displayName)),
-        body: Center(child: Text('${module.displayName}：入口待接入')),
-      );
-    }
+    final module = widget.module;
+    final auth = widget.auth;
+    if (!module.hasEntry) return _placeholder();
     return ListenableBuilder(
       listenable: auth,
       builder: (context, _) {
@@ -237,21 +292,77 @@ class SubjectEntryPage extends StatelessWidget {
         if (userId == null) {
           return SubjectLoginPage(auth: auth, subjectName: module.displayName);
         }
-        // stage 取登录会话中的学生学段；无则 null（学科用起步学段，S-19-c）。
-        final page = module.build(
-          userId: userId,
-          stage: auth.stage,
-          // 每次请求时取当前令牌：刷新后取新值，登出后为 null；
-          // HUB_DEV_USER_ID 开发模式没有会话，同样返回 null（S-49-b）。
-          sessionToken: () => auth.session?.sessionToken,
-          onExit: () => Navigator.of(context).popUntil((r) => r.isFirst),
-        );
-        if (page != null) return page;
-        return Scaffold(
-          appBar: AppBar(title: Text(module.displayName)),
-          body: Center(child: Text('${module.displayName}：入口待接入')),
+        return FutureBuilder<EditionCatalog?>(
+          future: _catalog,
+          builder: (context, snap) {
+            if (snap.connectionState != ConnectionState.done) {
+              return const Scaffold(
+                  body: Center(child: CircularProgressIndicator()));
+            }
+            return _withCatalog(context, userId, snap.data);
+          },
         );
       },
+    );
+  }
+
+  Widget _entry(UserId userId, [VolumeChoice? choice]) {
+    final auth = widget.auth;
+    final module = widget.module;
+    // stage 取登录会话中的学生学段；无则 null（学科用起步学段，S-19-c）。
+    final page = module.build(
+      userId: userId,
+      stage: auth.stage,
+      // 每次请求时取当前令牌：刷新后取新值，登出后为 null；
+      // HUB_DEV_USER_ID 开发模式没有会话，同样返回 null（S-49-b）。
+      sessionToken: () => auth.session?.sessionToken,
+      edition: choice?.edition,
+      volume: choice?.volume,
+      onExit: () => Navigator.of(context).popUntil((r) => r.isFirst),
+    );
+    return page ?? _placeholder();
+  }
+
+  Widget _withCatalog(BuildContext context, UserId userId, EditionCatalog? catalog) {
+    // 学科未迁移（没有 editions.json）：沿用旧入口，不传版本与册。
+    if (catalog == null) return _entry(userId);
+    final subject = widget.module.code.wireName;
+    final uid = userId.value;
+    if (_choosing) {
+      return EditionChoosePage(
+        subjectName: widget.module.displayName,
+        catalog: catalog,
+        onCancel: () => setState(() => _choosing = false),
+        onChosen: (c) {
+          rememberChoice(
+              memory: widget.memory, userId: uid, subject: subject, choice: c);
+          setState(() {
+            _picked = c;
+            _choosing = false;
+          });
+        },
+      );
+    }
+    final choice = _picked ??
+        taskChoice(
+          catalog: catalog,
+          memory: widget.memory,
+          userId: uid,
+          subject: subject,
+          taskEdition: widget.taskEdition,
+          taskVolume: widget.taskVolume,
+        );
+    if (choice == null) return _entry(userId);
+    final entry = _entry(userId, choice);
+    if (volumeCount(catalog) < 2) return entry;
+    return Column(
+      children: [
+        EditionHeader(
+          label: choiceLabel(catalog, choice),
+          onChange: () => setState(() => _choosing = true),
+        ),
+        Expanded(child: entry),
+      ],
     );
   }
 }
