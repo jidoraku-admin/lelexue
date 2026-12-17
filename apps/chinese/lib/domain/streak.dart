@@ -4,21 +4,33 @@
 class Streak {
   int _count = 0;
   int _best = 0;
+  int _wrongRun = 0;
 
   int get count => _count;
 
   /// 本组最长连对（reset 清零）。
   int get best => _best;
 
+  /// 连续答错次数（答对清零）。
+  int get wrongRun => _wrongRun;
+
+  /// 连错 2 题起，下一题降档给提示（CH-RV-92 第 6 节第 5 条）。
+  bool get needsHint => _wrongRun >= 2;
+
   void hit() {
+    _wrongRun = 0;
     _count++;
     if (_count > _best) _best = _count;
   }
 
-  void miss() => _count = 0;
+  void miss() {
+    _count = 0;
+    _wrongRun++;
+  }
 
   void reset() {
     _count = 0;
+    _wrongRun = 0;
     _best = 0;
   }
 
