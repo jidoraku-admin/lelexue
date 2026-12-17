@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -6,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// CH-50（语文-157）：第 10 章（第 8 单元）剧情、配图与配音稿核对。
 void main() {
   final docs = File('../../docs/data/chinese-story-ch10.json');
-  final asset = File('assets/tongbian/g3a/chinese-story-ch10.json');
+  final asset = File('$testVolumeDir/chinese-story-ch10.json');
   final story = jsonDecode(docs.readAsStringSync()) as Map<String, dynamic>;
   final lists = jsonDecode(
     File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync(),
@@ -47,7 +49,7 @@ void main() {
     for (var i = 0; i < lines.length; i++) {
       expect(v[i]['text'], lines[i].replaceAll('{玩家}', '小朋友'));
       expect(
-        File('assets/tongbian/g3a/art/story/ch10/10-${i + 1}.svg').existsSync(),
+        File('$testVolumeDir/art/story/ch10/10-${i + 1}.svg').existsSync(),
         isTrue,
       );
     }

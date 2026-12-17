@@ -1,19 +1,22 @@
+import 'volume_paths.dart';
+
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
 /// 册数据目录；换版本、换册只改这一处（CH-69-e T1、T7）。
-const editionDir = 'assets/tongbian/g3a';
+const editionDir = testVolumeDir;
 const docDataDir = '../../docs/data';
 
 void main() {
   // 遍历册目录全部 json：凡 docs/data 有同名拷贝的，必须逐字节一致。
-  final assets = Directory(editionDir)
-      .listSync()
-      .whereType<File>()
-      .where((f) => f.path.endsWith('.json'))
-      .toList()
-    ..sort((a, b) => a.path.compareTo(b.path));
+  final assets =
+      Directory(editionDir)
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.json'))
+          .toList()
+        ..sort((a, b) => a.path.compareTo(b.path));
 
   test('册目录里有数据文件', () {
     expect(assets, isNotEmpty);
