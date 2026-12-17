@@ -62,15 +62,30 @@ class RadicalPickSession {
   late DateTime _since;
   int _index = 0;
 
+  /// 本组出题队列；答错后该题经 [continueAfterWrong] 移到队尾再出一次（CH-RV-92 A2）。
+  late final List<RadicalQuestion> _queue = List.of(config.questions);
+  bool _wrongPending = false;
+
   /// 已答对的题数。
   int get solvedCount => _index;
 
   int get total => config.questions.length;
 
-  bool get isComplete => _index >= config.questions.length;
+  /// 当前题刚答错、等待「继续」。
+  bool get wrongPending => _wrongPending;
+
+  /// 答错讲解点「继续」：当前题移到队尾，下一题上来；该题答对才算过。
+  void continueAfterWrong() {
+    if (!_wrongPending) return;
+    _wrongPending = false;
+    final q = _queue.removeAt(_index);
+    _queue.add(q);
+  }
+
+  bool get isComplete => _index >= _queue.length;
 
   /// 当前题；全部答完后为 null。
-  RadicalQuestion? get current => isComplete ? null : config.questions[_index];
+  RadicalQuestion? get current => isComplete ? null : _queue[_index];
 
   /// 点选当前题的第 [optionIndex] 个候选字。
   /// 答对则进入下一题；答错留在本题，允许立即重试。
@@ -94,9 +109,11 @@ class RadicalPickSession {
     );
     _since = now;
     if (correct) {
+      _wrongPending = false;
       _index++;
       return RadicalOutcome.correct;
     }
+    _wrongPending = true;
     return RadicalOutcome.wrong;
   }
 }

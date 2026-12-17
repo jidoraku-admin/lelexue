@@ -50,8 +50,17 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
         case RadicalOutcome.wrong:
           _streak.miss();
           _wrongNow = true;
-          _feedback = '再看看，这个字的偏旁不一样';
+          _feedback = '这个字的偏旁不一样，先看讲解，点「继续」稍后再来一次';
       }
+    });
+  }
+
+  /// 答错讲解点「继续」：该题放到本组队尾再出一次（CH-RV-92 A2）。
+  void _continue() {
+    setState(() {
+      _session.continueAfterWrong();
+      _wrongNow = false;
+      _feedback = _hintIdle;
     });
   }
 
@@ -90,7 +99,14 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
               ),
               const SizedBox(height: 4),
               Text(_feedback, key: const ValueKey('feedback')),
-              if (_wrongNow) const BackToLearnButton(kind: 'char'),
+              if (_wrongNow) ...[
+                const BackToLearnButton(kind: 'char'),
+                FilledButton(
+                  key: const ValueKey('continue'),
+                  onPressed: _continue,
+                  child: const Text('继续'),
+                ),
+              ],
               const SizedBox(height: 24),
               if (q != null) ...[
                 Text(
@@ -111,7 +127,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
                         child: InkWell(
                           key: ValueKey('option-${q.options[i].id}'),
                           borderRadius: BorderRadius.circular(12),
-                          onTap: () => _pick(i),
+                          onTap: _wrongNow ? null : () => _pick(i),
                           child: SizedBox(
                             width: 88,
                             height: 88,

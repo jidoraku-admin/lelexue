@@ -88,6 +88,21 @@ void main() {
       expect(answers.last.correct, isTrue);
     });
 
+    test('A2：答错点继续后该题移到队尾，答对才算过', () {
+      final q = session.current!;
+      session.pick(indexOfWrong());
+      expect(session.wrongPending, isTrue);
+      session.continueAfterWrong();
+      expect(session.wrongPending, isFalse);
+      expect(session.current, isNot(same(q)));
+      var guard = 0;
+      while (!session.isComplete && guard++ < 500) {
+        session.pick(indexOfAnswer());
+      }
+      expect(session.isComplete, isTrue);
+      expect(session.solvedCount, session.total);
+    });
+
     test('答完全部题后 isComplete 为真，再答抛出 StateError', () {
       while (!session.isComplete) {
         session.pick(indexOfAnswer());

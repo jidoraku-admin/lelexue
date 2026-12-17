@@ -30,10 +30,15 @@ void main() {
     final wrong = q.options.firstWhere((o) => o.id != q.answer.id);
     await tester.tap(find.byKey(ValueKey('option-${wrong.id}')));
     await tester.pump();
-    expect(find.text('再看看，这个字的偏旁不一样'), findsOneWidget);
+    expect(find.text('这个字的偏旁不一样，先看讲解，点「继续」稍后再来一次'), findsOneWidget);
     expect(answers.single.correct, isFalse);
 
-    await tester.tap(find.byKey(ValueKey('option-${q.answer.id}')));
+    // A2：答错后选项暂停，点「继续」题目移到队尾，下一题上来。
+    await tester.tap(find.byKey(const ValueKey('continue')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('continue')), findsNothing);
+    final q2 = config.questions[1];
+    await tester.tap(find.byKey(ValueKey('option-${q2.answer.id}')));
     await tester.pump();
     expect(find.text('对了！'), findsOneWidget);
     expect(answers.last.correct, isTrue);
