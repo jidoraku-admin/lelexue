@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_chemistry/content/chemistry_content.dart';
 
 import 'unit1_fixture.dart';
 
 final e2Questions = loadE2Fixture();
+final e4Questions = loadE4Fixture();
 
 final _kpPattern = RegExp(r'^chemistry\.g\d+\.v\d+\.u\d+\.k\d{3}$');
 

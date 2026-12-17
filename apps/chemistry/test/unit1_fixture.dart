@@ -4,11 +4,13 @@ import 'package:lelexue_chemistry/content/chemistry_guide.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
 import 'package:lelexue_chemistry/content/e1_question_loader.dart';
 import 'package:lelexue_chemistry/content/e3_question_loader.dart';
+import 'package:lelexue_chemistry/content/e4_question_loader.dart';
 import 'package:lelexue_chemistry/content/question.dart';
 import 'package:lelexue_chemistry/content/unit1_question_loader.dart';
 
 export 'package:lelexue_chemistry/content/e1_question_loader.dart';
 export 'package:lelexue_chemistry/content/e3_question_loader.dart';
+export 'package:lelexue_chemistry/content/e4_question_loader.dart';
 export 'package:lelexue_chemistry/content/unit1_question_loader.dart';
 
 /// 测试用：从数据文件读取第一单元题组（0024：题目不在 Dart 中）。
@@ -23,6 +25,15 @@ List<Question> loadE2Fixture() {
       .readAsStringSync();
   return parseUnitQuestions(raw).of('U2-E2');
 }
+
+/// 测试用：从数据文件读取 E4 题组（H-10，题目不在 Dart 中）。
+E4Content loadE4ContentFixture() =>
+    parseE4Content(File(e4QuestionsAssetPath).readAsStringSync());
+List<Question> loadE4Fixture() => loadE4ContentFixture().questions;
+
+/// 测试用：E2、E4 每一步显示的安全提示（数据文件）。
+String e2SafetyNotice() => loadUnitFixture(2).safetyNoticeOf(unit2SetE2);
+String e4SafetyNotice() => loadE4ContentFixture().safetyNotice;
 
 /// 测试用：从数据文件读取下落选择 1★ 题目。
 List<Question> loadU1DropFixture() {

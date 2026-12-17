@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_chemistry/content/chemistry_content.dart';
 
 import 'unit1_fixture.dart';
 
@@ -16,6 +15,7 @@ const _unit2Kps = [
 
 final _unit1 = loadUnit1Fixture();
 final e2Questions = loadE2Fixture();
+final e4Questions = loadE4Fixture();
 final u2Level2Questions = loadUnitFixture(2).of(unit2SetL2);
 
 void main() {

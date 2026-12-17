@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/chemistry.dart';
-import 'package:lelexue_chemistry/content/chemistry_content.dart';
 import 'package:shared/core/core.dart';
 
 import 'unit1_fixture.dart';
@@ -67,11 +66,11 @@ void main() {
 
     for (final q in e2Questions) {
       expect(find.text(q.prompt), findsOneWidget);
-      expect(find.text('安全提示：$e2SafetyNotice'), findsOneWidget);
+      expect(find.text('安全提示：${e2SafetyNotice()}'), findsOneWidget);
       await tester.tap(find.text(q.options[q.answerIndex]));
       await tester.pump();
       expect(find.text('答对了。'), findsOneWidget);
-      expect(find.text('安全提示：$e2SafetyNotice'), findsOneWidget);
+      expect(find.text('安全提示：${e2SafetyNotice()}'), findsOneWidget);
       await tester.tap(find.text(q == e2Questions.last ? '查看结果' : '下一题'));
       await tester.pump();
     }

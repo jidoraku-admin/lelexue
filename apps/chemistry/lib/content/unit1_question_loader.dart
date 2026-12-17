@@ -22,6 +22,9 @@ const String unit1SetU1bL3 = 'U1B-L3';
 
 /// 第二单元 2★ 题组标识（C2-05）。
 const String unit2SetL2 = 'U2-L2';
+
+/// 第二单元 E2 实验题组标识。
+const String unit2SetE2 = 'U2-E2';
 const List<String> unit2Level3Sets = [
   'U2-K1-L3',
   'U2-K2-L3',
@@ -31,13 +34,29 @@ const List<String> unit2Level3Sets = [
 
 /// 解析后的单元题组（C2-00：各单元共用同一格式，第一单元沿用旧名 [Unit1QuestionSet]）。
 class UnitQuestionSet {
-  const UnitQuestionSet({required this.safetyTip, required this.sets});
+  const UnitQuestionSet({
+    required this.safetyTip,
+    required this.sets,
+    this.safetyNotices = const {},
+  });
 
   /// 加热类安全提示（U1B 解释中已包含，界面可单独展示）。
   final String safetyTip;
 
   /// 题组标识 → 题目列表。
   final Map<String, List<Question>> sets;
+
+  /// 题组标识 → 该题组每一步显示的安全提示（数据中的 `safetyNotice`，可缺省）。
+  final Map<String, String> safetyNotices;
+
+  /// 取题组的安全提示；数据未给出时抛出 StateError。
+  String safetyNoticeOf(String set) {
+    final n = safetyNotices[set];
+    if (n == null) {
+      throw StateError('题组 $set 缺少 safetyNotice');
+    }
+    return n;
+  }
 
   /// 取题组；标识不存在时抛出 StateError（数据与代码不一致）。
   List<Question> of(String set) {
@@ -68,6 +87,7 @@ UnitQuestionSet parseUnitQuestions(String raw) {
   }
 
   final sets = <String, List<Question>>{};
+  final notices = <String, String>{};
   final seenIds = <String>{};
   for (final s in setsJson) {
     if (s is! Map<String, dynamic>) {
@@ -76,6 +96,13 @@ UnitQuestionSet parseUnitQuestions(String raw) {
     final name = s['set'];
     if (name is! String || name.isEmpty || sets.containsKey(name)) {
       throw const FormatException('题组标识缺失或重复');
+    }
+    final notice = s['safetyNotice'];
+    if (notice != null) {
+      if (notice is! String || notice.isEmpty) {
+        throw FormatException('题组 $name 的 safetyNotice 必须是非空字符串');
+      }
+      notices[name] = notice;
     }
     final qsJson = s['questions'];
     if (qsJson is! List || qsJson.isEmpty) {
@@ -126,7 +153,7 @@ UnitQuestionSet parseUnitQuestions(String raw) {
     }
     sets[name] = list;
   }
-  return UnitQuestionSet(safetyTip: tip, sets: sets);
+  return UnitQuestionSet(safetyTip: tip, sets: sets, safetyNotices: notices);
 }
 
 /// 兼容旧名：解析第一单元题目。
