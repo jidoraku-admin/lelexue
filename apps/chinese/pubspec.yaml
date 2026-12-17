@@ -26,26 +26,26 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/data/
     - mastery-rules/
     - assets/art/
-    - assets/art/story/ch1/
-    - assets/art/story/ch2/
-    - assets/art/story/ch3/
-    - assets/art/story/ch4/
-    - assets/art/story/ch5/
-    - assets/art/story/ch6/
-    - assets/art/story/ch7/
-    - assets/art/story/ch8/
-    - assets/art/story/ch9/
-    - assets/art/story/ch10/
-    - assets/voice/ch1/
-    - assets/voice/ch2/
-    - assets/voice/ch3/
-    - assets/voice/ch10/
-    - assets/voice/ch9/
-    - assets/voice/ch8/
-    - assets/voice/ch7/
-    - assets/voice/ch6/
-    - assets/voice/ch5/
-    - assets/voice/ch4/
+    - assets/tongbian/g3a/
+    - assets/tongbian/g3a/art/story/ch1/
+    - assets/tongbian/g3a/art/story/ch2/
+    - assets/tongbian/g3a/art/story/ch3/
+    - assets/tongbian/g3a/art/story/ch4/
+    - assets/tongbian/g3a/art/story/ch5/
+    - assets/tongbian/g3a/art/story/ch6/
+    - assets/tongbian/g3a/art/story/ch7/
+    - assets/tongbian/g3a/art/story/ch8/
+    - assets/tongbian/g3a/art/story/ch9/
+    - assets/tongbian/g3a/art/story/ch10/
+    - assets/tongbian/g3a/voice/ch1/
+    - assets/tongbian/g3a/voice/ch2/
+    - assets/tongbian/g3a/voice/ch3/
+    - assets/tongbian/g3a/voice/ch4/
+    - assets/tongbian/g3a/voice/ch5/
+    - assets/tongbian/g3a/voice/ch6/
+    - assets/tongbian/g3a/voice/ch7/
+    - assets/tongbian/g3a/voice/ch8/
+    - assets/tongbian/g3a/voice/ch9/
+    - assets/tongbian/g3a/voice/ch10/
