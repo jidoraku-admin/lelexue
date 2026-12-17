@@ -102,7 +102,11 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
               .replaceAll('{speed}', trial.speedMps.toStringAsFixed(2)),
         ),
         const SizedBox(height: 8),
-        ObservationSimView(trial: trial, service: widget.animationService),
+        ObservationSimView(
+          trial: trial,
+          service: widget.animationService,
+          ui: widget.ui,
+        ),
         const SizedBox(height: 8),
         ElevatedButton(
           key: const Key('obs-compare'),
