@@ -169,15 +169,29 @@ typedef _Item = ({Key? key, String label, VoidCallback? onTap, int lesson});
 
 class _PhysicsEntryState extends State<_PhysicsEntry> {
   ChapterProgress _progress = const ChapterProgress();
-  late final ChapterProgressRepository _repo = ChapterProgressRepository(
-    widget.storage,
-    userId: widget.userId,
-  );
+  // 存储键带版本与册（PH-IN-25），目录加载后才能确定。
+  late ChapterProgressRepository _repo;
+  late PhysicsGrowthRepository _growthRepo;
+  bool _reposReady = false;
 
-  late final PhysicsGrowthRepository _growthRepo = PhysicsGrowthRepository(
-    widget.storage,
-    userId: widget.userId,
-  );
+  void _initRepos() {
+    if (_reposReady) return;
+    final c = PhysicsCatalog.current;
+    _repo = ChapterProgressRepository(
+      widget.storage,
+      userId: widget.userId,
+      scopeSuffix: c.scopeSuffix,
+      legacy: c.legacyProgress,
+    );
+    _growthRepo = PhysicsGrowthRepository(
+      widget.storage,
+      userId: widget.userId,
+      scopeSuffix: c.scopeSuffix,
+      legacy: c.legacyProgress,
+    );
+    _reposReady = true;
+  }
+
   PhysicsGrowth _growth = const PhysicsGrowth();
   Map<String, LearnLesson> _learn = const {};
   bool _catalogReady = PhysicsCatalog.isLoaded;
@@ -218,11 +232,16 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     PhysicsCatalog.ensureLoaded(edition: widget.edition, volume: widget.volume)
         .then((_) {
           if (mounted) setState(() => _catalogReady = true);
+          _initRepos();
+          _loadStored();
           return widget.learnData ?? loadLearnData();
         })
         .then((d) {
           if (mounted) setState(() => _learn = d);
         });
+  }
+
+  void _loadStored() {
     _growthRepo.load().then((g) {
       if (!mounted) return;
       setState(
@@ -318,13 +337,15 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     }
     // 镜子迷宫、第五、六章故事读自 assets/pep/g8a/data/story-*.json（PH-IN-24）；读取失败则不挂故事。
     List<StorySegment>? chapterStory;
-    if (entry.id.startsWith('ch04-') || entry.id.startsWith('ch05-') || entry.id.startsWith('ch06-')) {
+    if (entry.id.startsWith('ch04-') ||
+        entry.id.startsWith('ch05-') ||
+        entry.id.startsWith('ch06-')) {
       try {
         chapterStory = await (entry.id.startsWith('ch04-')
             ? loadMirrorMazeStory()
             : entry.id.startsWith('ch05-')
-                ? loadGardenStory()
-                : loadGemStory());
+            ? loadGardenStory()
+            : loadGemStory());
       } catch (_) {
         chapterStory = null;
       }
