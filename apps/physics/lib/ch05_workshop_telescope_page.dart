@@ -1,5 +1,6 @@
 // 第五章工坊「制作望远镜」页面：搭建（DragBuildView）→ 预测物镜成像 → 调间距检验 → 归纳。
 // 无计时、答错不扣经验；情境为界面模拟，不做真实器件操作指导。
+import 'core/catalog.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/catalog.dart';

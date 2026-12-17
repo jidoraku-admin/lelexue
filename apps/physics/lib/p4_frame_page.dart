@@ -1,4 +1,5 @@
 // 第一章 P4「选择参照物」页面：学生选择选项，用 FrameQuestion.judge 判题。
+import 'core/catalog.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/catalog.dart';

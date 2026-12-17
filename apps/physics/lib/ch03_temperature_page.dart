@@ -1,4 +1,5 @@
 // 第三章 物态变化 · 概念关「温度」页面：学生选择选项，用 ChoiceQuestion.judge 判题。
+import 'core/catalog.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/catalog.dart';
