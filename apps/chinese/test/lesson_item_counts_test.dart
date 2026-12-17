@@ -1,4 +1,5 @@
 import 'package:lelexue_chinese/data/asset_paths.dart';
+
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -24,7 +25,9 @@ List<Map<String, dynamic>> _list(Object? o) =>
 
 void main() {
   // 课次 -> 生字集合；单元 -> 课次列表
-  final chars = _json('$testDocsDataDir/chinese-$defaultChineseVolume-unit-chars.json');
+  final chars = _json(
+    '$testDocsDataDir/chinese-$defaultChineseVolume-unit-chars.json',
+  );
   final lessonChars = <int, Set<String>>{};
   final unitLessons = <int, List<int>>{};
   for (final u in _list(chars['units'])) {

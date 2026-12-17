@@ -25,10 +25,10 @@ void main() {
   ) as Map<String, dynamic>;
   final allowedExempt = (names['allowedExempt'] as List).cast<String>();
   final otherLessonCount = (jsonDecode(
-    File('test/verify_refs/$defaultChineseVolume/story_other_lesson_count_unit1.json')
-        .readAsStringSync(),
-  ) as Map<String, dynamic>)
-      .map((k, v) => MapEntry(int.parse(k), v as int));
+    File(
+      'test/verify_refs/$defaultChineseVolume/story_other_lesson_count_unit1.json',
+    ).readAsStringSync(),
+  ) as Map<String, dynamic>).map((k, v) => MapEntry(int.parse(k), v as int));
   final lists = jsonDecode(
     File(testCharListsPath).readAsStringSync(),
   ) as Map<String, dynamic>;
@@ -89,7 +89,9 @@ void main() {
       });
 
       test('本章生字与 chinese.md 第 4 节本章一致', () {
-        final row = md.split('\n').firstWhere((l) => l.startsWith('| 第 $n 章 |'));
+        final row = md
+            .split('\n')
+            .firstWhere((l) => l.startsWith('| 第 $n 章 |'));
         final cell = row.split('|')[3].replaceAll(RegExp(r'[\s;；]|字格'), '');
         expect(cell.split('').toSet(), newChars.split('').toSet());
       });
