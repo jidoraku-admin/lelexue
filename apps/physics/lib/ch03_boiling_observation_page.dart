@@ -1,7 +1,10 @@
 // 第三章第 3 节「汽化和液化」观测关页面（PH-304）：先预测，再逐分钟对照沸腾曲线。
 // 仅界面模拟；视觉健康（0043）：曲线逐点平滑绘制，无闪烁，平台段用文字与虚线标注。
 import 'core/physics_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
+
+import 'core/catalog.dart';
 
 import 'ch03_boiling_observation.dart';
 
@@ -56,7 +59,9 @@ class _Ch03BoilingObservationPageState
   Widget build(BuildContext context) {
     final obs = _obs;
     return Scaffold(
-      appBar: AppBar(title: const Text('第三章 物态变化 · 沸腾（观测）')),
+      appBar: AppBar(
+        title: Text('${PhysicsCatalog.current.unit(3).title} · 沸腾（观测）'),
+      ),
       body: _error != null
           ? const Center(child: Text('关卡数据读取失败，请稍后再试。'))
           : obs == null

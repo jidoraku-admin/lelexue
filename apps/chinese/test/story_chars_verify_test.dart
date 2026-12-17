@@ -19,6 +19,11 @@ import 'package:flutter_test/flutter_test.dart';
 const _placeholder = '{玩家}';
 
 void main() {
+  final names = jsonDecode(
+    File('test/verify_refs/$defaultChineseVolume/story_names.json')
+        .readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final allowedExempt = (names['allowedExempt'] as List).cast<String>();
   final otherLessonCount = (jsonDecode(
     File('test/verify_refs/$defaultChineseVolume/story_other_lesson_count_unit1.json')
         .readAsStringSync(),
@@ -67,7 +72,7 @@ void main() {
       test('豁免名单含占位符，且每个名字类项确有字在字表外', () {
         expect(exempt, contains(_placeholder));
         for (final e in exempt) {
-          if (e == _placeholder || e == '字之森') continue;
+          if (e == _placeholder || allowedExempt.contains(e)) continue;
           final outside = e.split('').where((c) => !allowed.contains(c));
           expect(outside, isNotEmpty, reason: '$e 全部字都在字表内，无需豁免');
         }

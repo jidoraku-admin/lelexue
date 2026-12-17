@@ -19,6 +19,8 @@ void main() {
   final cues = (ref['cues'] as Map).cast<String, String>();
   final readingAnswerEvidence =
       (ref['readingAnswerEvidence'] as Map).cast<String, String>();
+  final readingAnswerContains =
+      (ref['readingAnswerContains'] as Map).cast<String, String>();
   final readingDistractorKeys = {
     for (final e in (ref['readingDistractorKeys'] as Map).entries)
       e.key as String: (e.value as List).cast<String>(),
@@ -105,9 +107,9 @@ void main() {
     });
     test('答案选项与依据对应', () {
       final byId = {for (final q in reading) q['id'] as String: q};
-      expect(answerOf(byId['r1']!), contains('树'));
-      expect(answerOf(byId['r2']!), contains('读书'));
-      expect(answerOf(byId['r3']!), contains('沙沙'));
+      for (final e in readingAnswerContains.entries) {
+        expect(answerOf(byId[e.key]!), contains(e.value), reason: e.key);
+      }
     });
   });
 }
