@@ -4,6 +4,8 @@
   "volume": "g3a",
   "subject": "math",
   "kpPrefix": "math.g3.v1",
+  "conceptsFile": "concepts.json",
+  "buildPuzzlesFile": "build_puzzles.json",
   "units": [
     {
       "no": 1,

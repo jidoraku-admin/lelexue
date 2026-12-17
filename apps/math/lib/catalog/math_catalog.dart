@@ -3,7 +3,10 @@
 // 换版本或换册只换数据；本文件只依赖 dart:convert，测试可直接用字符串解析。
 import 'dart:convert';
 
+import '../dragbuild/drag_build_math.dart';
+import '../dragbuild/drag_build_puzzles.dart';
 import '../units/lesson_manifest.dart';
+import '../units/unit_concepts.dart';
 import '../units/unit_manifest.dart';
 
 /// 一册的目录：单元清单 + 课表。
@@ -15,6 +18,10 @@ class MathCatalog {
     required this.units,
     required this.lessons,
     required this.lessonOpenings,
+    this.concepts = const [],
+    this.buildPuzzles = const [],
+    this.conceptsFile,
+    this.buildPuzzlesFile,
   });
 
   /// 版本码、册码，与目录所在路径一致（契约 1.1）。
@@ -31,6 +38,33 @@ class MathCatalog {
 
   /// `'<单元号>-<课号>'` → 本课向导开场白。
   final Map<String, String> lessonOpenings;
+
+  /// 概念动画清单（concepts.json，MA-49-c）；目录未声明时为空。
+  final List<UnitConcept> concepts;
+
+  /// 方块搭建题（build_puzzles.json，MA-49-c）；目录未声明时为空。
+  final List<BuildPuzzle> buildPuzzles;
+
+  /// 目录里声明的附属数据文件名（相对 catalog.json 所在目录），没有则 null。
+  final String? conceptsFile;
+  final String? buildPuzzlesFile;
+
+  /// 换上概念动画与搭建题（加载器读完附属文件后调用）。
+  MathCatalog withData({
+    List<UnitConcept>? concepts,
+    List<BuildPuzzle>? buildPuzzles,
+  }) => MathCatalog(
+    edition: edition,
+    volume: volume,
+    kpPrefix: kpPrefix,
+    units: units,
+    lessons: lessons,
+    lessonOpenings: lessonOpenings,
+    concepts: concepts ?? this.concepts,
+    buildPuzzles: buildPuzzles ?? this.buildPuzzles,
+    conceptsFile: conceptsFile,
+    buildPuzzlesFile: buildPuzzlesFile,
+  );
 
   /// 解析 catalog.json 文本；格式不对时抛 [FormatException]。
   factory MathCatalog.parse(String json) {
@@ -105,6 +139,8 @@ class MathCatalog {
       units: List.unmodifiable(units),
       lessons: List.unmodifiable(lessons),
       lessonOpenings: Map.unmodifiable(openings),
+      conceptsFile: root['conceptsFile'] as String?,
+      buildPuzzlesFile: root['buildPuzzlesFile'] as String?,
     );
   }
 
@@ -199,7 +235,19 @@ Future<MathCatalog> loadMathCatalog(
     edition: edition,
     volume: volume,
   );
-  final catalog = MathCatalog.parse(await read('assets/$rel'));
+  var catalog = MathCatalog.parse(await read('assets/$rel'));
+  // 附属数据文件与 catalog.json 同目录（MA-49-c）。
+  final dir = rel.substring(0, rel.lastIndexOf('/') + 1);
+  final cf = catalog.conceptsFile;
+  final pf = catalog.buildPuzzlesFile;
+  catalog = catalog.withData(
+    concepts: cf == null
+        ? null
+        : parseUnitConcepts(await read('assets/$dir$cf')),
+    buildPuzzles: pf == null
+        ? null
+        : parseBuildPuzzles(await read('assets/$dir$pf'), catalog.kpPrefix),
+  );
   MathCatalogRegistry.install(catalog);
   return catalog;
 }
