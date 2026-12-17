@@ -2,8 +2,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'volume_paths.dart';
+
 /// 册数据目录；换版本、换册只改这一处（CH-69-e T1、T7）。
-const editionDir = 'assets/tongbian/g3a';
+const editionDir = testVolumeDir;
 const docDataDir = '../../docs/data';
 
 void main() {
