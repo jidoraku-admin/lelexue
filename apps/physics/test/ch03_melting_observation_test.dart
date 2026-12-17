@@ -13,6 +13,11 @@ void main() {
         .readAsStringSync(),
   );
 
+  final ui = (jsonDecode(
+    File('assets/pep/g8a/data/ch03-melting-observation.json')
+        .readAsStringSync(),
+  ) as Map<String, dynamic>)['ui'] as Map<String, dynamic>;
+
   test('趋势与熔点由数据推出', () {
     expect(curves[0].trend, MeltTrend.plateau);
     expect(curves[0].plateau, [3, 6]);
@@ -111,7 +116,7 @@ void main() {
 
   testWidgets('先预测、看完曲线才能对照', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(home: Ch03MeltingObservationPage(curve: curves[0])),
+      MaterialApp(home: Ch03MeltingObservationPage(curve: curves[0], ui: ui)),
     );
     expect(find.byKey(const Key('melt-step')), findsNothing);
     await tester.tap(find.byKey(const Key('melt-predict-plateau')));
