@@ -1,6 +1,8 @@
 // CH-12-b：加载层参数化后的回归（0025 第 2 条）。
 // 经 loadUnitData(1) 加载的第 1 单元数据，生成 CH-04 至 CH-10 各玩法配置，行为与直接解析数据文件一致。
 
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -20,9 +22,8 @@ void main() {
   setUpAll(() async {
     loaded = await loadUnitData(1);
     direct = ChineseUnitData.fromJson(
-      jsonDecode(
-        File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync(),
-      ) as Map<String, dynamic>,
+      jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
+          as Map<String, dynamic>,
     );
   });
 
