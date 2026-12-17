@@ -31,7 +31,13 @@ class Unit01Loader extends StatefulWidget {
     this.guideOpening,
     this.learnLesson,
     this.onBackToLearn,
+    this.initialIndex = 0,
+    this.onPositionChanged,
   });
+
+  /// 续做位置与保存回调（MA-46-b，A3）。
+  final int initialIndex;
+  final void Function(int index)? onPositionChanged;
 
   /// 本课学习数据与答错回链（MA-46-b）。
   final LearnLesson? learnLesson;
@@ -137,6 +143,8 @@ class _Unit01LoaderState extends State<Unit01Loader> {
             guideOpening: widget.guideOpening,
             learnLesson: widget.learnLesson,
             autoAdvanceDelay: mathAutoAdvanceDelay,
+            initialIndex: widget.initialIndex,
+            onPositionChanged: widget.onPositionChanged,
             onBackToLearn: widget.onBackToLearn,
             spec: unitSpecFor(widget.unitNo),
             onMasteryDrafts: widget.onMasteryDrafts,

@@ -31,7 +31,15 @@ class Unit01Page extends StatefulWidget {
     this.learnLesson,
     this.onBackToLearn,
     this.autoAdvanceDelay,
+    this.initialIndex = 0,
+    this.onPositionChanged,
   });
+
+  /// 续做位置（MA-46-b，A3）：从第几题继续；越界时夹到合法范围。
+  final int initialIndex;
+
+  /// 题号变化时回调（做完一组回 0），上层据此保存，随时退出不丢进度。
+  final void Function(int index)? onPositionChanged;
 
   /// 答对后自动进下一题的等待时长（MA-46-b）；为空则不自动进（仍可点「下一题」）。
   final Duration? autoAdvanceDelay;
@@ -105,6 +113,8 @@ class _Unit01PageState extends State<Unit01Page> {
   void initState() {
     super.initState();
     _applyPhase = widget.startInApply;
+    final n = (widget.startInApply ? widget.applyItems : widget.items).length;
+    _index = n == 0 ? 0 : widget.initialIndex.clamp(0, n - 1);
     _maybeConcept();
   }
 
@@ -237,6 +247,10 @@ class _Unit01PageState extends State<Unit01Page> {
       _recorded = false;
       _maybeConcept();
     });
+    if (_applyPhase == widget.startInApply) {
+      final base = (_applyPhase ? widget.applyItems : widget.items).length;
+      widget.onPositionChanged?.call(_index >= base ? 0 : _index);
+    }
   }
 
   @override
