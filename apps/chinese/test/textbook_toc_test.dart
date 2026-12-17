@@ -1,3 +1,4 @@
+import 'package:lelexue_chinese/data/asset_paths.dart';
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -54,7 +55,7 @@ final _toc = TextbookToc.fromJson(_json('$testVolumeDir/toc.json'));
 void main() {
   test('目录数据：课次与课题和课本目录数据（chinese-g3a-unit-chars.json）一致', () {
     final units =
-        (_json('../../docs/data/chinese-g3a-unit-chars.json')['units'] as List)
+        (_json('$testDocsDataDir/chinese-$defaultChineseVolume-unit-chars.json')['units'] as List)
             .cast<Map<String, dynamic>>();
     expect(_toc.unitNumbers, [for (final u in units) u['unit']]);
     for (final u in units) {
