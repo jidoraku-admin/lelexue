@@ -1,0 +1,12 @@
+{
+  "levels": {
+    "ch02-sound-concept": {"story": "story-ch02-echo.json", "segment": 0},
+    "ch02-sound-application": {"story": "story-ch02-echo.json", "segment": 2},
+    "ch04-application": {"story": "story-ch04-mirror-maze.json", "segment": 0},
+    "ch05-lens-concept": {"story": "story-ch05-garden.json", "segment": 0},
+    "ch05-lens-application": {"story": "story-ch05-garden.json", "segment": 3},
+    "ch06-balance-reading": {"story": "story-ch06-gem.json", "segment": 0},
+    "ch06-mass-density": {"story": "story-ch06-gem.json", "segment": 1},
+    "ch06-density-calculation": {"story": "story-ch06-gem.json", "segment": 2}
+  }
+}

@@ -136,3 +136,40 @@ Future<StorySegment?> loadConceptOrNull(String id) async {
     return null;
   }
 }
+
+/// 关卡 id→故事段索引文件（PH-IN-24 E2，故事段挂接不写在 Dart 里）。
+String get storyIndexAsset => physicsData('story-index.json');
+
+/// 解析索引，返回 关卡 id → (故事文件名, 段序号)；格式不符抛 [LevelFormatException]。
+Map<String, ({String file, int segment})> parseStoryIndex(String source) {
+  final root = jsonDecode(source);
+  final levels = root is Map<String, dynamic> ? root['levels'] : null;
+  if (levels is! Map<String, dynamic>) {
+    throw LevelFormatException('story-index 须含 levels 对象');
+  }
+  final out = <String, ({String file, int segment})>{};
+  levels.forEach((id, v) {
+    if (v is! Map<String, dynamic>) throw LevelFormatException('$id 须为对象');
+    final seg = v['segment'];
+    if (seg is! int || seg < 0) {
+      throw LevelFormatException('$id.segment 须为非负整数');
+    }
+    out[id] = (file: _str(v['story'], '$id.story'), segment: seg);
+  });
+  return out;
+}
+
+/// 取某关卡对应的故事段；索引无此关卡、读取失败或段序号越界时返回 null（故事只是可选观看）。
+Future<StorySegment?> loadLevelStory(String levelId) async {
+  try {
+    final index = parseStoryIndex(await loadPhysicsString(storyIndexAsset));
+    final entry = index[levelId];
+    if (entry == null) return null;
+    final segs = parseStorySegments(
+      await loadPhysicsString(physicsData(entry.file)),
+    );
+    return entry.segment < segs.length ? segs[entry.segment] : null;
+  } catch (_) {
+    return null;
+  }
+}
