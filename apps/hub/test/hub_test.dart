@@ -340,7 +340,7 @@ void main() {
   testWidgets('未登录显示"登录"与"家长入口"', (tester) async {
     await tester.binding.setSurfaceSize(const Size(800, 1200));
     await tester.pumpWidget(HubApp(auth: AuthController(_FakeAuthClient())));
-    expect(find.text('未登录'), findsOneWidget);
+    expect(find.byKey(const Key('login-student')), findsOneWidget);
     expect(find.byKey(const Key('login-student')), findsOneWidget);
     expect(find.byKey(const Key('login-parent')), findsOneWidget);
   });
@@ -357,11 +357,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(client.lastType, 'parent');
     expect(client.lastLoginName, 'Mama01');
+    await tester.tap(find.byKey(const Key('me-menu')));
+    await tester.pumpAndSettle();
     expect(find.text('家长已登录'), findsOneWidget);
     await tester.tap(find.byKey(const Key('logout')));
     await tester.pumpAndSettle();
     expect(client.loggedOutToken, 'tok-parent');
-    expect(find.text('未登录'), findsOneWidget);
+    expect(find.byKey(const Key('login-student')), findsOneWidget);
   });
 
   testWidgets('登录失败显示错误且保持未登录', (tester) async {
@@ -376,7 +378,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('login-error')), findsOneWidget);
     expect(find.textContaining('15 分钟'), findsOneWidget);
-    expect(find.text('未登录'), findsOneWidget);
+    expect(find.byKey(const Key('login-student')), findsOneWidget);
   });
 }
 

@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'auth.dart';
 
-/// 登录状态条：未登录显示"登录"与"家长入口"；已登录显示角色与"退出"。
+/// 登录状态条（旧样式，保留给需要整行状态的页面）：未登录显示"登录"与"家长入口"；已登录显示角色与"退出"。
 /// 身份服务只返回 UserId，不返回昵称，故不显示昵称（identity.md §9.7）。
 class LoginStatusBar extends StatelessWidget {
   const LoginStatusBar({super.key, required this.auth});
@@ -243,6 +243,60 @@ class _SubjectLoginPageState extends State<SubjectLoginPage> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// 顶栏右侧的账号区（ui-layout-visual.md §3.1）：登录状态并入「我」，不再单独占一整行。
+/// 未登录：「登录」与「家长入口」；已登录：「我」菜单（显示角色与「退出」）。
+class HubAccountActions extends StatelessWidget {
+  const HubAccountActions({super.key, required this.auth});
+
+  final AuthController auth;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: auth,
+      builder: (context, _) {
+        final s = auth.session;
+        if (s == null) {
+          return Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextButton(
+                key: const Key('login-student'),
+                onPressed: () => showLoginDialog(context, auth, 'student'),
+                child: const Text('登录'),
+              ),
+              TextButton(
+                key: const Key('login-parent'),
+                onPressed: () => showLoginDialog(context, auth, 'parent'),
+                child: const Text('家长入口'),
+              ),
+            ],
+          );
+        }
+        return PopupMenuButton<String>(
+          key: const Key('me-menu'),
+          tooltip: '我',
+          icon: const Icon(Icons.account_circle_outlined),
+          onSelected: (v) {
+            if (v == 'logout') auth.logout();
+          },
+          itemBuilder: (_) => [
+            PopupMenuItem<String>(
+              enabled: false,
+              child: Text(s.kind == AuthKind.parent ? '家长已登录' : '学生已登录'),
+            ),
+            const PopupMenuItem<String>(
+              key: Key('logout'),
+              value: 'logout',
+              child: Text('退出'),
+            ),
+          ],
+        );
+      },
     );
   }
 }
