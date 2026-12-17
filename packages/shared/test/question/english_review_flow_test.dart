@@ -294,6 +294,7 @@ void main() {
       'review',
       'options',
       'level',
+      'lesson', // 英语按课补题（EN-T-232）的课次标记，整数，共通不解释
       'validation',
     };
     for (final q in all) {
