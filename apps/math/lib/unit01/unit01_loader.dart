@@ -3,6 +3,7 @@
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
+import '../learn/learn_data.dart';
 import 'items_loader.dart';
 import 'judge.dart';
 import '../mastery/mastery_tracker.dart';
@@ -25,7 +26,13 @@ class Unit01Loader extends StatefulWidget {
     this.onMasteryDrafts,
     this.applyOnly = false,
     this.guideOpening,
+    this.learnLesson,
+    this.onBackToLearn,
   });
+
+  /// 本课学习数据与答错回链（MA-46-b）。
+  final LearnLesson? learnLesson;
+  final void Function(int screen)? onBackToLearn;
 
   /// 本课向导开场白（MA-44-a）。
   final String? guideOpening;
@@ -125,6 +132,8 @@ class _Unit01LoaderState extends State<Unit01Loader> {
             applyItems: _apply,
             startInApply: widget.applyOnly,
             guideOpening: widget.guideOpening,
+            learnLesson: widget.learnLesson,
+            onBackToLearn: widget.onBackToLearn,
             spec: unitSpecFor(widget.unitNo),
             onMasteryDrafts: widget.onMasteryDrafts,
           ),

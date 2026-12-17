@@ -162,4 +162,27 @@ void main() {
     await _openLesson1(tester);
     expect(find.text('已学完，随时可以重看'), findsOneWidget);
   });
+
+  testWidgets('练习答错出「回到学习」，跳回学习屏；答对不出现', (tester) async {
+    await tester.pumpWidget(_app(unlockAll: true));
+    await tester.pumpAndSettle();
+    await _openLesson1(tester);
+    await _tap(tester, 'lesson-step-observe');
+    expect(find.byKey(const Key('learn-back')), findsNothing);
+    // 每题点第一个选项；答对则进下一题，直到某题答错出现「回到学习」。
+    for (var q = 0; q < 6; q++) {
+      final first = find.byWidgetPredicate(
+        (w) => w is ElevatedButton && w.key.toString().contains('option-'),
+      );
+      if (first.evaluate().isEmpty) break;
+      await tester.tap(first.first);
+      await tester.pumpAndSettle();
+      if (find.byKey(const Key('learn-back')).evaluate().isNotEmpty) break;
+      await tester.tap(find.text('下一题'));
+      await tester.pumpAndSettle();
+    }
+    expect(find.byKey(const Key('learn-back')), findsOneWidget);
+    await _tap(tester, 'learn-back');
+    expect(find.byKey(const Key('learn-screen')), findsOneWidget);
+  });
 }
