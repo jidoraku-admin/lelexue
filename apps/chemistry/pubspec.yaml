@@ -22,6 +22,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/data/
-    - assets/data/animations/
-    - assets/learn/
+    - assets/rj/g9a/data/
+    - assets/rj/g9a/data/animations/
+    - assets/rj/g9a/learn/

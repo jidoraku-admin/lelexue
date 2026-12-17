@@ -3,9 +3,13 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show AssetBundle;
 import 'package:shared/game_kit/game_kit.dart';
 
+import 'chemistry_edition.dart';
+
 /// F-02 实验步骤排序题的数据加载与适配（0024 数据化；设计 chemistry-f02-sort-design.md）。
-const String moreSortAssetPath = 'assets/data/chemistry_more_sort.json';
-const String unit2SortAssetPath = 'assets/data/chemistry_unit2_sort.json';
+String get moreSortAssetPath =>
+    chemistryAssetPath('data/chemistry_more_sort.json');
+String get unit2SortAssetPath =>
+    chemistryAssetPath('data/chemistry_unit2_sort.json');
 
 /// 一道排序题（已校验）。
 class SortQuestion {

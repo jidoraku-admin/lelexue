@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// S-14-f：化学 drop/match 数据文件元信息跨单元核对（第一、三至七单元）。
-/// 只读 docs/data 与 apps/chemistry/assets/data，不改化学目录。
+/// 只读 docs/data 与 apps/chemistry/assets/rj/g9a/data，不改化学目录。
 Map<String, String> buildFiles() {
   final m = <String, String>{};
   for (var u = 3; u <= 7; u++) {
@@ -12,9 +12,9 @@ Map<String, String> buildFiles() {
       m['../../docs/data/chemistry-u$u-$g.json'] = g;
     }
   }
-  m['../../apps/chemistry/assets/data/unit1_drop.json'] = 'drop';
-  m['../../apps/chemistry/assets/data/unit1_drop_level2.json'] = 'drop';
-  m['../../apps/chemistry/assets/data/unit1_match.json'] = 'match';
+  m['../../apps/chemistry/assets/rj/g9a/data/unit1_drop.json'] = 'drop';
+  m['../../apps/chemistry/assets/rj/g9a/data/unit1_drop_level2.json'] = 'drop';
+  m['../../apps/chemistry/assets/rj/g9a/data/unit1_match.json'] = 'match';
   return m;
 }
 

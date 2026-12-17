@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// S-29-e：化学第二单元导入核对（C2-01 至 C2-07、C2-08）。只读 apps/chemistry/assets/data，
+/// S-29-e：化学第二单元导入核对（C2-01 至 C2-07、C2-08）。只读 apps/chemistry/assets/rj/g9a/data，
 /// 验证「只导数据即可运行」：第二单元题组仅靠 chemistry_units.json 登记 + 数据文件，
 /// 与第一单元同一数据结构，无需新增代码；不修改化学目录。
-const dir = '../../apps/chemistry/assets/data';
+const dir = '../../apps/chemistry/assets/rj/g9a/data';
 
 Map<String, dynamic> load(String name) =>
     jsonDecode(File('$dir/$name').readAsStringSync()) as Map<String, dynamic>;

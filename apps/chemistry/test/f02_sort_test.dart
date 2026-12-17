@@ -10,7 +10,7 @@ import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 List<SortQuestion> _load() => parseSortQuestions(
-  File('assets/data/chemistry_unit2_sort.json').readAsStringSync(),
+  File('assets/rj/g9a/data/chemistry_unit2_sort.json').readAsStringSync(),
 );
 
 /// 把引擎当前顺序整理成目标顺序（selection 式换位，不依赖锁定）。
@@ -24,7 +24,7 @@ void _arrange(SortEngine e, List<String> target) {
 void main() {
   test('其余单元排序题数据通过校验且引擎可启动', () {
     final qs = parseSortQuestions(
-      File('assets/data/chemistry_more_sort.json').readAsStringSync(),
+      File('assets/rj/g9a/data/chemistry_more_sort.json').readAsStringSync(),
     );
     expect(qs.length, 6);
     for (final q in qs) {

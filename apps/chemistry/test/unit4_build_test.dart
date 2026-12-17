@@ -6,7 +6,7 @@ import 'package:shared/game_kit/engines.dart';
 
 void main() {
   final qs = parseBuildQuestions(
-    File('assets/data/chemistry_unit4_build.json').readAsStringSync(),
+    File('assets/rj/g9a/data/chemistry_unit4_build.json').readAsStringSync(),
   );
 
   test('X4-1 数据通过校验且含安全提示（X4-4 在 unit4_5 数据中，不重复）', () {

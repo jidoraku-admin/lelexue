@@ -3,13 +3,14 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show AssetBundle;
 
 import 'question.dart';
+import 'chemistry_edition.dart';
 
 /// 第一单元 1★、2★、3★ 题目的数据加载（0024：题目与内容一律数据化，不写成 Dart 常量）。
 ///
 /// 数据位于 [unit1QuestionsAssetPath]。原创题干与解释，不复制教材文字。
 /// 草稿：题目上线前需真人审核（#23 审核第 5 条），上线前需法务复核。
-const String unit1QuestionsAssetPath =
-    'assets/data/chemistry_unit1_questions.json';
+String get unit1QuestionsAssetPath =>
+    chemistryAssetPath('data/chemistry_unit1_questions.json');
 
 /// 第一单元各题组的标识（与数据文件中的 `sets[].set` 对应）。
 const String unit1SetU1aL1 = 'U1A';
@@ -133,7 +134,7 @@ Unit1QuestionSet parseUnit1Questions(String raw) => parseUnitQuestions(raw);
 
 /// 第 [unit] 单元题目数据的资源路径（按单元号，C2-00）。
 String unitQuestionsAssetPath(int unit) =>
-    'assets/data/chemistry_unit${unit}_questions.json';
+    chemistryAssetPath('data/chemistry_unit${unit}_questions.json');
 
 /// 从资源包按单元号加载题组。
 Future<UnitQuestionSet> loadUnitQuestions(AssetBundle bundle, int unit) async {
