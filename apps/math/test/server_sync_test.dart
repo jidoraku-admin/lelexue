@@ -198,7 +198,10 @@ void main() {
       onExit: () {},
       sessionToken: () => null,
     );
-    expect(w, isA<MathEntry>());
-    expect((w as MathEntry).sessionToken, isNotNull);
+    // MA-49-a：入口外包一层目录加载门。
+    expect(w, isA<MathCatalogGate>());
+    final entry = (w as MathCatalogGate).child;
+    expect(entry, isA<MathEntry>());
+    expect((entry as MathEntry).sessionToken, isNotNull);
   });
 }
