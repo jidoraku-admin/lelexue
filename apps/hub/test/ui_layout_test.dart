@@ -131,4 +131,23 @@ void main() {
     expect(reduced, Duration.zero);
     expect(UiTokens.tapFeedback.inMilliseconds, lessThanOrEqualTo(150));
   });
+
+  testWidgets('主/次按钮：整行宽、高 56、字号 ≥ 18，次按钮为描边', (tester) async {
+    await tester.pumpWidget(_wrap(Column(children: [
+      PrimaryActionButton(label: '开始', onPressed: () {}),
+      SecondaryActionButton(label: '看看成长', onPressed: () {}),
+    ])));
+    final fullWidth = tester.getSize(find.byType(Column).first).width;
+    for (final f in [
+      find.byType(PrimaryActionButton),
+      find.byType(SecondaryActionButton)
+    ]) {
+      final size = tester.getSize(f);
+      expect(size.height, 56);
+      expect(size.width, fullWidth);
+    }
+    expect(find.byType(FilledButton), findsOneWidget);
+    expect(find.byType(OutlinedButton), findsOneWidget);
+    expect(UiTokens.buttonFont, greaterThanOrEqualTo(18));
+  });
 }
