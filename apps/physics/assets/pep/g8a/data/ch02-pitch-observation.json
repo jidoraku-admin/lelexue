@@ -2,6 +2,24 @@
   "id": "ch02-pitch-observation",
   "type": "observation",
   "source": "人教版八年级上册第二章第 2 节（频率决定音调，概括，不入库原文）。情境与参数为原创，正确答案不写在数据里，由各档位振动次数推出。设计依据：docs/product/physics-ch2-new-gameplay-design.md（PH-2D/PH-202）。上线前须教研抽查。",
+  "ui": {
+    "loadFailed": "关卡数据读取失败，请稍后再试。",
+    "titleSuffix": "音调（观测）",
+    "storyButton": "看回声故事",
+    "correctFeedback": "回答正确。灯灯：「先想一想，再看结果，这样记得更牢。」",
+    "wrongFeedback": "灯灯：「别急，调一调档位，看看波形有什么变化。」{followUp}",
+    "summaryTemplate": "观测完成：{correct} / {total} 题预测正确。{tail}",
+    "summaryGood": "灯灯：「预测很准，继续保持。」",
+    "summaryRetry": "灯灯：「再来一次，对照波形多想想为什么。」",
+    "progressTemplate": "第 {n} / {total} 题",
+    "yourPrediction": "你的预测：{label}。",
+    "adjustHint": "现在调节档位（至少看两个不同档位），观察波形的疏密。",
+    "levelLabel": "第 {level} 档",
+    "levelDetail": "{condition}：第 {level} 档（同一时间内振动 {cycles} 次，示意）",
+    "compare": "对照预测",
+    "next": "下一题",
+    "finish": "完成"
+  },
   "scenarios": [
     {
       "id": "ch02-pitch-ruler-fast",
