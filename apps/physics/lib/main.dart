@@ -120,14 +120,8 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
 
   // K1 长度测量概念动画（PH-101-e）：弹层可选观看，跳过或播完都不影响进度。
   Future<void> _openConcept() async {
-    // 镜头表读自 assets/data/concept-*.json（PH-IN-24）；读取失败则不弹层。
-    StorySegment segment;
-    try {
-      segment = await loadConceptSegment(conceptK1Asset);
-    } catch (_) {
-      return;
-    }
-    if (!mounted) return;
+    final segment = await loadConceptOrNull('K1');
+    if (segment == null || !mounted) return;
     showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(

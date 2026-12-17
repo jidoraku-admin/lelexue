@@ -2,7 +2,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'concept/concept_player.dart';
-import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
 import 'core/slice_progress.dart';
 import 'mastery/mastery_settlement.dart';
@@ -46,14 +45,8 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
 
   // K2 时间测量概念动画（PH-102-d）：弹层可选观看，跳过或播完都不影响进度。
   Future<void> _openConcept() async {
-    // 镜头表读自 assets/data/concept-*.json（PH-IN-24）；读取失败则不弹层。
-    StorySegment segment;
-    try {
-      segment = await loadConceptSegment(conceptK2Asset);
-    } catch (_) {
-      return;
-    }
-    if (!mounted) return;
+    final segment = await loadConceptOrNull('K2');
+    if (segment == null || !mounted) return;
     showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
@@ -69,14 +62,8 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
 
   // K4 速度概念动画（PH-102-g）：弹层可选观看，跳过或播完都不影响作答与进度。
   Future<void> _openSpeedConcept() async {
-    // 镜头表读自 assets/data/concept-*.json（PH-IN-24）；读取失败则不弹层。
-    StorySegment segment;
-    try {
-      segment = await loadConceptSegment(conceptK4Asset);
-    } catch (_) {
-      return;
-    }
-    if (!mounted) return;
+    final segment = await loadConceptOrNull('K4');
+    if (segment == null || !mounted) return;
     showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
@@ -92,14 +79,8 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
 
   // K6 斜面测速概念动画（PH-102-j）：弹层可选观看，跳过或播完都不影响进度。
   Future<void> _openInclineConcept() async {
-    // 镜头表读自 assets/data/concept-*.json（PH-IN-24）；读取失败则不弹层。
-    StorySegment segment;
-    try {
-      segment = await loadConceptSegment(conceptK6Asset);
-    } catch (_) {
-      return;
-    }
-    if (!mounted) return;
+    final segment = await loadConceptOrNull('K6');
+    if (segment == null || !mounted) return;
     showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(

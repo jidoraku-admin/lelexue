@@ -115,14 +115,23 @@ const raceStoryAsset = 'assets/data/story-ch01-race.json';
 Future<List<StorySegment>> loadRaceStory() async =>
     parseStorySegments(await loadPhysicsString(raceStoryAsset));
 
-/// 概念动画 K1～K6 镜头表文件（PH-IN-24：脚本在 assets/data/concept-*.json，不在 Dart 里）。
-const conceptK1Asset = 'assets/data/concept-k1-ruler.json';
-const conceptK2Asset = 'assets/data/concept-k2-time.json';
-const conceptK3Asset = 'assets/data/concept-k3-reference.json';
-const conceptK4Asset = 'assets/data/concept-k4-speed.json';
-const conceptK5Asset = 'assets/data/concept-k5-uniform.json';
-const conceptK6Asset = 'assets/data/concept-k6-incline.json';
+/// 第一章概念动画 K1～K6 镜头表文件（PH-IN-24 E3）。
+const conceptChapter1Asset = 'assets/data/concept-ch01-k.json';
 
-/// 读取一个概念动画的镜头表（文件只含一段；读取或格式失败时抛异常）。
-Future<StorySegment> loadConceptSegment(String asset) async =>
-    parseStorySegments(await loadPhysicsString(asset)).first;
+/// 读取第一章某个概念动画段（id 为 K1～K6）；读取、格式失败或找不到时抛异常。
+Future<StorySegment> loadConceptSegment(String id) async {
+  final all = parseStorySegments(await loadPhysicsString(conceptChapter1Asset));
+  return all.firstWhere(
+    (s) => s.id == id,
+    orElse: () => throw LevelFormatException('概念段不存在：$id'),
+  );
+}
+
+/// 同 [loadConceptSegment]，失败返回 null（概念动画只是可选观看，失败不影响作答）。
+Future<StorySegment?> loadConceptOrNull(String id) async {
+  try {
+    return await loadConceptSegment(id);
+  } catch (_) {
+    return null;
+  }
+}
