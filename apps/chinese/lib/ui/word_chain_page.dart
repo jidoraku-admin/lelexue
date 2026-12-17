@@ -143,6 +143,11 @@ class _WordChainPageState extends State<WordChainPage> {
               Column(
                 children: [
                   const Text('这一题接完了！', key: ValueKey('chain-done')),
+                  if (_last)
+                    Text(
+                      '本次学会了：${widget.rounds.length} 组词语接龙',
+                      key: const ValueKey('chain-learned'),
+                    ),
                   const SizedBox(height: 8),
                   _last
                       ? ElevatedButton(
