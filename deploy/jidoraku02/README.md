@@ -13,7 +13,7 @@
 ai-gateway 只监听 127.0.0.1，不对外（ai-gateway.md 第 9 节）。
 ```
 
-- 对外只放行浏览器需要的接口：登录、会话刷新与登出、`accounts/{id}/` 下的 minor-state、playtime-config、entitlement、password，以及埋点、推荐奖励、掌握事件与进度同步接收。建账号、管理类接口不对外，由本机 `seed-test-accounts.ps1` 调用。
+- 对外只放行浏览器需要的接口：登录、会话刷新与登出、`accounts/{id}/` 下的 minor-state、playtime-config、entitlement、password，以及埋点、推荐奖励、掌握事件、进度同步接收与进度快照取回（GET /api/data-platform/progress/snapshots，Bearer 令牌，只返回本人）。建账号、管理类接口不对外，由本机 `seed-test-accounts.ps1` 调用。
 - 身份服务的服务密钥由代理以调用方 `web-gateway` 注入，不进前端。
 - 所有值都在 `<Runtime>\lelexue.env`（模板 `env.example`），代码与脚本里不写地址和密钥。迁移时换配置重新部署即可（0077 第 4 条）。
 
