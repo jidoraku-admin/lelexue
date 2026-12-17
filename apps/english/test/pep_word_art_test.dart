@@ -8,7 +8,10 @@ import 'package:flutter_test/flutter_test.dart';
 const _words = [
   'arm', 'ear', 'eye', 'hand', 'mouth', //
   'dog', 'cat', 'bird', 'rabbit', 'fish', //
-  'fox', 'panda', 'elephant', 'monkey', 'tiger', 'lion',
+  'fox', 'panda', 'elephant', 'monkey', 'tiger', 'lion', //
+  'father', 'mother', 'brother', 'sister', 'grandfather', 'grandmother', //
+  'uncle', 'aunt', 'cousin', //
+  'smile', 'listen', 'say', 'share', 'help',
 ];
 
 void main() {
