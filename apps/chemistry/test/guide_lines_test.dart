@@ -6,6 +6,8 @@ import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/quiz_page.dart';
 import 'package:shared/core/core.dart';
 
+import 'unit1_fixture.dart';
+
 const _questions = [
   Question(
     id: 'guide-q1',
@@ -28,6 +30,7 @@ const _questions = [
 ];
 
 void main() {
+  setUpAll(installGuideFixture);
   testWidgets('开场台词只在第一题显示，答错后显示出错台词，通关后显示通关台词', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(

@@ -12,8 +12,8 @@ class QuizPage extends StatefulWidget {
     required this.questions,
     required this.scoring,
     this.safetyNotice,
-    this.guideOpening = guideOpeningLine,
-    this.guideCleared = guideClearedLine,
+    this.guideOpening,
+    this.guideCleared,
     this.onBackToLearn,
   });
 
@@ -29,10 +29,10 @@ class QuizPage extends StatefulWidget {
   final String? safetyNotice;
 
   /// 向导（烧杯或氧博士）的开场台词，显示在第一题之前。
-  final String guideOpening;
+  final String? guideOpening;
 
   /// 向导的通关台词，全部答完后在结果页显示。
-  final String guideCleared;
+  final String? guideCleared;
 
   @override
   State<QuizPage> createState() => _QuizPageState();
@@ -124,7 +124,7 @@ class _QuizPageState extends State<QuizPage> {
           const SizedBox(height: 12),
         ],
         if (_index == 0) ...[
-          Text('向导：${widget.guideOpening}', key: const Key('guide-opening')),
+          Text('向导：${widget.guideOpening ?? guideOpeningLine}', key: const Key('guide-opening')),
           const SizedBox(height: 12),
         ],
         Text(
@@ -217,7 +217,7 @@ class _QuizPageState extends State<QuizPage> {
           ),
         Text('本轮新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）'),
         const SizedBox(height: 12),
-        Text('向导：${widget.guideCleared}', key: const Key('guide-cleared')),
+        Text('向导：${widget.guideCleared ?? guideClearedLine}', key: const Key('guide-cleared')),
         const Spacer(),
         ElevatedButton(
           onPressed: () => Navigator.of(context).maybePop(),
