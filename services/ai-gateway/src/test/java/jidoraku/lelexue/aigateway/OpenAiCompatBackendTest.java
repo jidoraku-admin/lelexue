@@ -100,6 +100,70 @@ class OpenAiCompatBackendTest {
         assertThrows(ModelBackend.BackendUnavailableException.class, () -> backend("k", null).complete(req(List.of("x"))));
     }
 
+    private OpenAiCompatBackend streaming(int timeoutMs) {
+        return new OpenAiCompatBackend(new OpenAiCompatConfig(
+            "http://127.0.0.1:" + server.getAddress().getPort() + "/v1", "secret-key", "m-text", null, timeoutMs, true));
+    }
+
+    @Test
+    void streamJoinsPiecesAndSkipsHeartbeat() throws Exception {
+        reply = """
+            data: {"choices":[{"delta":{"role":"assistant","content":""}}]}
+
+            : keep-alive
+
+            data: {"choices":[{"delta":{"content":"你"}}]}
+
+            data: {"choices":[{"delta":{"content":"好"}}]}
+
+            data: {"choices":[{"delta":{},"finish_reason":"stop"}]}
+
+            data: [DONE]
+
+            """;
+        assertEquals("你好", streaming(2000).complete(req(List.of("x"))));
+        assertTrue(body.get().contains("\"stream\":true"));
+    }
+
+    @Test
+    void streamErrorOrTruncationIsUnavailable() {
+        reply = "data: {\"choices\":[{\"delta\":{\"content\":\"半\"}}]}\n\n";
+        assertThrows(ModelBackend.BackendUnavailableException.class, () -> streaming(2000).complete(req(List.of("x"))));
+        reply = "data: {\"error\":{\"code\":502}}\n\ndata: [DONE]\n\n";
+        assertThrows(ModelBackend.BackendUnavailableException.class, () -> streaming(2000).complete(req(List.of("x"))));
+    }
+
+    @Test
+    void timeoutCoversStreamedBody() {
+        server.createContext("/v1/chat/completions", ex -> {
+            ex.getRequestBody().readAllBytes();
+            ex.sendResponseHeaders(200, 0);
+            ex.getResponseBody().write(": keep-alive\n\n".getBytes(StandardCharsets.UTF_8));
+            ex.getResponseBody().flush();
+            try {
+                Thread.sleep(1500);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            ex.close();
+        });
+        var e = assertThrows(ModelBackend.BackendUnavailableException.class,
+            () -> streaming(300).complete(req(List.of("x"))));
+        assertEquals("compat timeout", e.getMessage());
+    }
+
+    @Test
+    void configReadsStreamAndOwnTimeout() {
+        var c = OpenAiCompatConfig.fromEnv(Map.of("AI_COMPAT_BASE_URL", "http://h/v1", "AI_COMPAT_TEXT_MODEL", "q",
+            "AI_GATEWAY_TIMEOUT_MS", "1000", "AI_COMPAT_TIMEOUT_MS", "300000", "AI_COMPAT_STREAM", "true"));
+        assertEquals(300000, c.timeoutMs());
+        assertTrue(c.stream());
+        var d = OpenAiCompatConfig.fromEnv(Map.of("AI_COMPAT_BASE_URL", "http://h/v1", "AI_COMPAT_TEXT_MODEL", "q",
+            "AI_GATEWAY_TIMEOUT_MS", "1000"));
+        assertEquals(1000, d.timeoutMs());
+        assertFalse(d.stream());
+    }
+
     @Test
     void configValidationAndToStringHidesKey() {
         assertThrows(IllegalArgumentException.class, () -> new OpenAiCompatConfig("", "k", "m", null, 0));

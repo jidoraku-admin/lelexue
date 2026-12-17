@@ -107,8 +107,20 @@ class _LevelPageState extends State<LevelPage> {
         );
   }
 
+  /// 中途退出不丢进度（设计 §5：随时可停）：已作答的首次结果与错题先存下，
+  /// 不记星级、不发掌握事件，星级与判定仍只在整关做完时结算。
+  void _savePartial() {
+    if (run.finished || saved || run.firstAnswers.isEmpty) return;
+    saved = true;
+    final progress = widget.progress;
+    progress.recordAttempts(widget.level.id, run.firstAnswers, DateTime.now());
+    progress.addMissed(run.missed.map((q) => q.id));
+    unawaited(widget.store.save(progress));
+  }
+
   @override
   void dispose() {
+    _savePartial();
     _wrongTimer?.cancel();
     _advanceTimer?.cancel();
     _speech.dispose();
@@ -417,7 +429,16 @@ class _LevelPageState extends State<LevelPage> {
               icon: const Icon(Icons.lightbulb_outline),
               label: const Text('看提示（本题最多 1★）'),
             ),
-          if (run.hintUsedOnCurrent)
+          if (run.assistedHint && !run.hintUsedOnCurrent)
+            const Padding(
+              padding: EdgeInsets.only(top: 8),
+              child: Text(
+                '没关系，慢慢来，这一题给你一个小提示。',
+                key: ValueKey('assist-encourage'),
+                style: TextStyle(fontSize: 14, color: Colors.teal),
+              ),
+            ),
+          if (run.hintUsedOnCurrent || run.assistedHint)
             Container(
               key: const ValueKey('hint-text'),
               margin: const EdgeInsets.only(top: 8),

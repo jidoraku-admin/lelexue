@@ -1,0 +1,67 @@
+{
+  "source": "人教版三年级上册第 3 单元「毫米、分米和千米 / 质量单位」（课本内容提要自写，不含课本原文；依据 docs/data/math-g3-unit03-knowledge-points.json 的知识点清单；0003/0012）",
+  "authored_by": "ai",
+  "unit": 3,
+  "lessons": [
+    {
+      "lessonId": "math.g3.v1.u03.l01",
+      "screens": [
+        {"type": "scene", "text": "视视想量一枚硬币的厚度，用厘米尺刻度太大，量不出来。他发现尺上有更小的格子。"},
+        {"type": "demo", "demoKind": "ruler", "text": "点「动一动」，把尺子放大，看相邻两条小刻度之间的距离。"},
+        {"type": "method", "text": "1 毫米就是尺上最小的一格，约和一枚 1 元硬币的厚度差不多。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "10 毫米等于几厘米？", "options": ["1 厘米", "10 厘米", "100 厘米"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["毫米是比厘米小的长度单位", "1 厘米里有 10 个 1 毫米", "量很短的物体常用毫米", "用尺子量要把零刻度对准一端"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u03.l02",
+      "screens": [
+        {"type": "scene", "text": "视视用尺子量课桌，得到 8 分米，又想知道合多少厘米。单位之间怎样互相换？"},
+        {"type": "demo", "demoKind": "ruler", "text": "点「动一动」，看 1 分米被分成 10 小段，每段是 1 厘米。"},
+        {"type": "method", "text": "大单位换小单位乘进率，小单位换大单位除以进率。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "3 分米等于多少厘米？", "options": ["30 厘米", "3 厘米", "300 厘米"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["1 分米 = 10 厘米", "1 米 = 10 分米", "换算用进率：大换小乘，小换大除", "选单位要看物体大小"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u03.l03",
+      "screens": [
+        {"type": "scene", "text": "视视的家离学校有一段路，用米来表示数字太大了。要表示很远的路，需要更大的单位。"},
+        {"type": "demo", "demoKind": "ruler", "text": "点「动一动」，看 1000 个 1 米首尾相接是多长。"},
+        {"type": "method", "text": "千米是测量长路程的单位，1 千米就是 1000 米。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "2 千米等于多少米？", "options": ["2000 米", "200 米", "20 米"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["千米用来量比较远的路程", "1 千米 = 1000 米", "千米也叫公里", "高铁、公路的长度用千米"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u03.l04",
+      "screens": [
+        {"type": "scene", "text": "视视想估一估从家走到学校有多远。他知道自己每步约半米，走了 600 步。"},
+        {"type": "demo", "demoKind": "ruler", "text": "点「动一动」，看步数和每步长度怎样算出大概的路程。"},
+        {"type": "method", "text": "估测先找一个熟悉的标准，再用它去推算，结果只要大概。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "每步约 1 米，走 300 步，大约多远？", "options": ["300 米", "30 米", "3000 米"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["估测要先选一个标准", "用标准量推算出大概距离", "估的结果可以不完全精确", "估完可以实际量一量对比"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u03.l05",
+      "screens": [
+        {"type": "scene", "text": "视视拎起一袋米，又拎起一颗鸡蛋，感觉差别很大。怎样用数字表示它们的轻重？"},
+        {"type": "demo", "demoKind": "scale", "text": "点「动一动」，往天平里放物品，看克、千克用在哪些物体上。"},
+        {"type": "method", "text": "轻的东西用克，较重的用千克，很重的才用吨。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "1 千克等于多少克？", "options": ["1000 克", "100 克", "10 克"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["克、千克、吨是质量单位", "1 千克 = 1000 克", "1 吨 = 1000 千克", "按物体的轻重选合适的单位"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u03.l06",
+      "screens": [
+        {"type": "scene", "text": "视视听说古时候有个孩子叫曹冲，没有大秤，也能称出大象的重量。他想知道用的是什么办法。"},
+        {"type": "demo", "demoKind": "scale", "text": "点「动一动」，看大象上船的水位线，再换成石头装到同一位置。"},
+        {"type": "method", "text": "把无法直接称的东西，变成可以称的东西，这种方法叫「替代」。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "两次船沉到同一位置，说明什么？", "options": ["象和石头一样重", "石头更重", "象更重"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["遇到难称的东西，想办法替代", "水位相同，说明重量相同", "把大象的重量变成石头的总重", "数学可以帮我们解决实际问题"]}
+      ]
+    }
+  ]
+}

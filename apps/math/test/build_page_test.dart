@@ -59,6 +59,8 @@ void main() {
     await t.tap(find.byKey(const Key('build-next')));
     await t.pump();
     expect(find.byKey(const Key('build-summary')), findsOneWidget);
+    expect(find.byKey(const Key('build-rule')), findsOneWidget);
+    expect(find.textContaining('你刚才用到的道理'), findsOneWidget);
   });
 
   testWidgets('放积木后立体图跟着变', (t) async {

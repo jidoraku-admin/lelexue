@@ -8,9 +8,10 @@
 /// 学段，决定英语段时长。
 enum SchoolStage { primary, junior, senior }
 
-/// 英语段时长（分钟）。features §5：小学 15、初中 20、高中 25。
+/// 英语段时长（分钟）。小学改为一组约 5 分钟（0081、english-learn-first-design §5），
+/// 完成一组即算当天完成，继续再做算加练；初中 20、高中 25 口径不动（features §5）。
 int englishSegmentMinutes(SchoolStage stage) => switch (stage) {
-  SchoolStage.primary => 15,
+  SchoolStage.primary => 5,
   SchoolStage.junior => 20,
   SchoolStage.senior => 25,
 };

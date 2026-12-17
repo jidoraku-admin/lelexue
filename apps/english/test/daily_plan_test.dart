@@ -11,17 +11,17 @@ const review1 = DailyTask(id: 'kp-b:review', kind: DailyTaskKind.review);
 
 void main() {
   group('英语段时长与时间分配（features §5）', () {
-    test('学段时长：小学 15、初中 20、高中 25 分钟', () {
-      expect(englishSegmentMinutes(SchoolStage.primary), 15);
+    test('学段时长：小学一组约 5、初中 20、高中 25 分钟', () {
+      expect(englishSegmentMinutes(SchoolStage.primary), 5);
       expect(englishSegmentMinutes(SchoolStage.junior), 20);
       expect(englishSegmentMinutes(SchoolStage.senior), 25);
     });
 
     test('集结 1 分钟，余下给据点与复习段', () {
       final t = EnglishSegmentTime.forStage(SchoolStage.primary);
-      expect(t.totalMinutes, 15);
+      expect(t.totalMinutes, 5);
       expect(t.gatherMinutes, 1);
-      expect(t.outpostAndReviewMinutes, 14);
+      expect(t.outpostAndReviewMinutes, 4);
     });
   });
 

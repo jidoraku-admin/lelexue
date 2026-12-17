@@ -1,0 +1,87 @@
+{
+  "source": "人教版三年级上册第 4 单元「多位数乘一位数」（课本内容提要自写，不含课本原文；依据 docs/data/math-g3-unit04-knowledge-points.json 的知识点清单；0003/0012）",
+  "authored_by": "ai",
+  "unit": 4,
+  "lessons": [
+    {
+      "lessonId": "math.g3.v1.u04.l01",
+      "screens": [
+        {"type": "scene", "text": "视视的班有 3 组，每组 20 人，全班多少人？他想：整十数乘一位数，能不能先把 0 放一边。"},
+        {"type": "demo", "demoKind": "blocks", "text": "点「动一动」，把 2 个十摆 3 份，看一共有几个十。"},
+        {"type": "method", "text": "整十、整百数乘一位数，先算前面的数，再补上后面的 0。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "30 × 3 = ？", "options": ["90", "60", "900"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["整十数乘一位数，先算非 0 数字", "再在积的末尾添上相应个数的 0", "两位数乘一位数可以拆成几十和几", "口算时先估一估大概结果"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u04.l02",
+      "screens": [
+        {"type": "scene", "text": "视视要算 23 × 3。他把 23 分成 20 和 3，各乘 3 再合起来。竖式怎样写才清楚？"},
+        {"type": "demo", "demoKind": "vertical", "text": "点「动一动」，看竖式里每一位依次和 3 相乘。"},
+        {"type": "method", "text": "笔算乘法数位对齐，从个位乘起，再乘十位。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "23 × 3 先算什么？", "options": ["3 × 3", "2 × 3", "23 + 3"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["笔算乘法要数位对齐", "从个位开始乘", "个位乘得的数写在个位下面", "十位乘得的数写在十位下面"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u04.l03",
+      "screens": [
+        {"type": "scene", "text": "视视算 36 × 2，个位 6 × 2 = 12，写不下了。多出来的 1 个十怎么办？"},
+        {"type": "demo", "demoKind": "vertical", "text": "点「动一动」，看个位满十向十位进 1。"},
+        {"type": "method", "text": "哪一位乘得满十，就向前一位进几；记得加上进来的数。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "15 × 4，个位 5 × 4 = 20，应向十位进几？", "options": ["2", "5", "0"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["个位乘得满几十，向十位进几", "十位乘完要加上进来的数", "进位的数可以先小写在旁边", "算完用估算检查是否合理"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u04.l04",
+      "screens": [
+        {"type": "scene", "text": "视视算 48 × 6，个位和十位都要进位。他担心漏掉哪一步。"},
+        {"type": "demo", "demoKind": "vertical", "text": "点「动一动」，看进位怎样一步步传到百位。"},
+        {"type": "method", "text": "每一位都按「乘、加进位、写数、再进」的顺序走。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "48 × 6，个位 8 × 6 = 48，个位写几？", "options": ["8", "4", "48"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["连续进位要一位一位地算", "每位都是先乘再加上进来的数", "满十就向前一位进位", "积的位数可能比乘数多一位"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u04.l05",
+      "screens": [
+        {"type": "scene", "text": "视视算 305 × 3，中间是 0。0 乘任何数是多少？积里的 0 怎样处理？"},
+        {"type": "demo", "demoKind": "vertical", "text": "点「动一动」，看十位的 0 乘 3，再加上进位的情况。"},
+        {"type": "method", "text": "0 乘任何数都得 0；但别忘了加上前一位进来的数。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "200 × 4 = ？", "options": ["800", "80", "8000"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["0 乘任何数都得 0", "因数中间有 0，那一位只算进位", "末尾有 0 的乘法可以先去掉 0 再补上", "结果要检查位数是否合理"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u04.l06",
+      "screens": [
+        {"type": "scene", "text": "视视买了 4 盒饼干，每盒 29 块，他想快点知道大约有多少块。不用精确，怎么算最快？"},
+        {"type": "demo", "demoKind": "estimate", "text": "点「动一动」，把 29 看作 30，再乘 4。"},
+        {"type": "method", "text": "估算时把数看成接近的整十、整百数，再口算。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "49 × 3 大约是多少？", "options": ["150", "1500", "15"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["估算先把数看成整十整百数", "用估算检查笔算有没有出错", "估算结果是大概值，不要求精确", "生活中常用估算判断够不够"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u04.l07",
+      "screens": [
+        {"type": "scene", "text": "视视想把本单元的乘法方法整理成一张流程图，方便自己复习。"},
+        {"type": "demo", "demoKind": "vertical", "text": "点「动一动」，沿着流程图走一遍：对齐、从个位乘、进位、写积。"},
+        {"type": "method", "text": "遇到新题，先估一估，再笔算，最后验算。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "笔算 14 × 6，个位 4 × 6 = 24，向十位进几？", "options": ["2", "4", "6"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["数位对齐，从个位乘起", "满十向前一位进位", "因数中间或末尾有 0 要特别留意", "先估算，笔算后再检查"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u04.l08",
+      "screens": [
+        {"type": "scene", "text": "视视想给储物柜编一个号码，既要好记，又不能重复。数字编码里有什么学问？"},
+        {"type": "demo", "demoKind": "code", "text": "点「动一动」，看每一位数字代表什么信息，再换一组自己的编码。"},
+        {"type": "method", "text": "编码时给每位数字规定意义，别人才看得懂。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "给每位同学编一个号码，主要为了什么？", "options": ["方便识别", "随便写", "让数字更长"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["数字编码用数字表示信息", "每一位都有各自的含义", "编码要不重复、好识别", "身份证、邮编、车牌都是编码"]}
+      ]
+    }
+  ]
+}
