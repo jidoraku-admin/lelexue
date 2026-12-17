@@ -100,6 +100,8 @@ void main() {
       }
     }
     expect(find.byKey(const ValueKey('chain-next')), findsNothing);
+    expect(find.byKey(const ValueKey('chain-learned')), findsOneWidget);
+    expect(find.textContaining('本次学会了：'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('chain-restart')));
     await tester.pump();
     expect(find.textContaining('第 1/${rounds.length} 题'), findsOneWidget);
