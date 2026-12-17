@@ -81,6 +81,82 @@ void main() {
     expect(done, 1);
   });
 
+  test('错题回收只留答错过的题，无错题为空', () {
+    final base = buildRadicalPickQuestions(_data(), lesson: 1);
+    final id = base[1].answer.id;
+    final r = workshopRecycleQuestions(base, {id});
+    expect(r.map((q) => q.answer.id), [id]);
+    expect(workshopRecycleQuestions(base, {}), isEmpty);
+  });
+
+  testWidgets('答错后通关出现错题回收小关，只重做错题且不再回调通关', (t) async {
+    var done = 0;
+    final answers = <bool>[];
+    await t.pumpWidget(
+      MaterialApp(
+        home: WorkshopPage(
+          lessonTitle: '第 1 课',
+          config: buildRadicalPickConfig(
+            _data(),
+            (a) => answers.add(a.correct),
+            lesson: 1,
+          ),
+          onComplete: () => done++,
+        ),
+      ),
+    );
+    await t.tap(find.byKey(const ValueKey('tier-standard')));
+    await t.pumpAndSettle();
+    final radical = t
+        .widget<Text>(find.byKey(const ValueKey('workshop-radical')))
+        .data;
+    final right = _data()
+        .cardsOfLesson(1)
+        .where((c) => c.radical == radical)
+        .map((c) => 'workshop-option-${c.id}')
+        .toSet();
+    final wrongFinder = find.byWidgetPredicate(
+      (w) =>
+          w.key is ValueKey<String> &&
+          (w.key! as ValueKey<String>).value.startsWith('workshop-option-') &&
+          !right.contains((w.key! as ValueKey<String>).value),
+    );
+    await t.tap(wrongFinder.first);
+    await t.pumpAndSettle();
+    expect(answers, [false]);
+    Future<void> answerRight() async {
+      final w = t.widget<Text>(find.byKey(const ValueKey('workshop-radical')));
+      final k = _data()
+          .cardsOfLesson(1)
+          .where((c) => c.radical == w.data)
+          .map((c) => ValueKey('workshop-option-${c.id}'))
+          .firstWhere((k) => find.byKey(k).evaluate().isNotEmpty);
+      await t.tap(find.byKey(k));
+      await t.pumpAndSettle();
+    }
+
+    var guard = 0;
+    while (find
+            .byKey(const ValueKey('workshop-principle'))
+            .evaluate()
+            .isEmpty &&
+        guard++ < 50) {
+      await answerRight();
+    }
+    expect(done, 1);
+    expect(find.byKey(const ValueKey('workshop-recycle')), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('workshop-recycle')));
+    await t.pumpAndSettle();
+    expect(
+      t.widget<Text>(find.byKey(const ValueKey('workshop-progress'))).data,
+      '已完成 0 / 1',
+    );
+    await answerRight();
+    expect(find.byKey(const ValueKey('workshop-principle')), findsOneWidget);
+    expect(find.byKey(const ValueKey('workshop-recycle')), findsNothing);
+    expect(done, 1);
+  });
+
   testWidgets('入口：集齐知识卡后工坊开放，通关后「闯」灯亮', (t) async {
     final storage = InMemoryProgressStorage();
     final uid = UserId('u-workshop');

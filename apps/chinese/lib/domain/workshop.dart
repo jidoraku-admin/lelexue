@@ -43,3 +43,12 @@ String workshopPrinciple(Iterable<String> radicals) {
   final names = rs.map((r) => '「$r」').join();
   return '看偏旁，就能猜出字和什么有关：这一关你用到了$names。';
 }
+
+/// 错题回收小关：只留本关答错过的题（按答案 id），保持原顺序；没有错题返回空表。
+List<RadicalQuestion> workshopRecycleQuestions(
+  List<RadicalQuestion> questions,
+  Set<String> wrongAnswerIds,
+) => [
+  for (final q in questions)
+    if (wrongAnswerIds.contains(q.answer.id)) q,
+];
