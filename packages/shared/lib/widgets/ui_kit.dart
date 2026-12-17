@@ -24,7 +24,7 @@ class UiTokens {
     'math': Colors.teal,
     'chinese': Colors.deepOrange,
     'physics': Colors.blue,
-    'chemistry': Colors.green,
+    'chemistry': Color(0xFF2E7D32),
   };
 
   /// 宽屏（≥720）3 列，窄屏 2 列（§3）。
