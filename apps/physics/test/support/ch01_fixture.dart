@@ -35,3 +35,4 @@ List<UniformQuestion> get p3UniformQuestions => ch01.p3;
 List<FrameQuestion> get p4FrameQuestions => ch01.p4;
 List<BossQuestion> get ch01BossQuestions => ch01.boss;
 Map<BossPoint, BossQuestion> get ch01BossReserve => ch01.bossReserve;
+Map<String, String> get ch01BossTexts => ch01.bossTexts;
