@@ -24,7 +24,7 @@ class Streak {
 
   /// 组末小结文字（先说学会了什么，CH-RV-92 第 4 节）。
   String summary(int total) =>
-      '这组你学会了 $total 道题' + (_best >= 2 ? '，最长连对 $_best 题' : '');
+      '这组你学会了 $total 道题${_best >= 2 ? '，最长连对 $_best 题' : ''}';
 
   /// 给「对了！」之类的反馈追加连对文字；连对不足 2 题时原样返回。
   String decorate(String base) => _count >= 2 ? '$base 已连对 $_count 题' : base;
