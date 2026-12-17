@@ -107,8 +107,20 @@ class _LevelPageState extends State<LevelPage> {
         );
   }
 
+  /// 中途退出不丢进度（设计 §5：随时可停）：已作答的首次结果与错题先存下，
+  /// 不记星级、不发掌握事件，星级与判定仍只在整关做完时结算。
+  void _savePartial() {
+    if (run.finished || saved || run.firstAnswers.isEmpty) return;
+    saved = true;
+    final progress = widget.progress;
+    progress.recordAttempts(widget.level.id, run.firstAnswers, DateTime.now());
+    progress.addMissed(run.missed.map((q) => q.id));
+    unawaited(widget.store.save(progress));
+  }
+
   @override
   void dispose() {
+    _savePartial();
     _wrongTimer?.cancel();
     _advanceTimer?.cancel();
     _speech.dispose();
