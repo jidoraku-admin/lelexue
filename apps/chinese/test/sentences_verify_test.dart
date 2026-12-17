@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// CH-11-a4（语文-18）：第 1 单元句子与题目核对。
 /// 人工逐题核对：每题的「语境线索」必须出现在句子里，
 /// 且线索足以唯一确定答案词语；其余选项放入句中不通顺。
+/// 核对表放在 test/verify_refs/<册>/sentences_unit1.json，随册编码取用。
 void main() {
   final ref = jsonDecode(
     File('test/verify_refs/$defaultChineseVolume/sentences_unit1.json')
