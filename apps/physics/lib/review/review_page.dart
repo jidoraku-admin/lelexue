@@ -20,7 +20,7 @@ class ReviewPage extends StatefulWidget {
     super.key,
     required this.session,
     required this.onFinished,
-    this.title = '第一章 复习',
+    this.title = '复习',
   });
 
   final String title;

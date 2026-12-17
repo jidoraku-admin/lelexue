@@ -125,7 +125,6 @@ class Ch01Questions {
       knowledgePointId: it.knowledgePoint,
       unit: 'ch01',
       values: BossPoint.values,
-      unitLabel: '第一章',
     );
     return BossQuestion(
       it.stem,

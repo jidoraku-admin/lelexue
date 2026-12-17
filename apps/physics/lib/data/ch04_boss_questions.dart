@@ -41,7 +41,6 @@ class Ch04BossQuestions {
       knowledgePointId: it.knowledgePoint,
       unit: 'ch04',
       values: Ch04BossPoint.values,
-      unitLabel: '第四章',
     );
     final index = it.correctIndex;
     if (index == null) throw LevelFormatException('${it.id} 不是选择题');
