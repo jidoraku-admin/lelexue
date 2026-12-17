@@ -154,7 +154,14 @@ class _Unit01PageState extends State<Unit01Page> {
 
   Timer? _autoTimer;
 
-  List<Unit01Item> get _items => _applyPhase ? widget.applyItems : widget.items;
+  /// 本组末尾再来一次（A2）：首次答错的题各追加一次到队尾；重做不计入掌握度。
+  final List<Unit01Item> _retry = [];
+  final Set<String> _requeued = {};
+
+  List<Unit01Item> get _items => [
+    ..._applyPhase ? widget.applyItems : widget.items,
+    ..._retry.where((i) => _applyPhase == widget.applyItems.contains(i)),
+  ];
 
   @override
   void dispose() {
@@ -177,7 +184,16 @@ class _Unit01PageState extends State<Unit01Page> {
 
   void _answer(Unit01Item item, String choice) {
     final correct = judgeChoice(item, choice);
-    if (!_recorded) {
+    final isRetry =
+        _index >= (_applyPhase ? widget.applyItems : widget.items).length;
+    if (!correct &&
+        !isRetry &&
+        widget.learnLesson != null &&
+        widget.onBackToLearn != null &&
+        _requeued.add(item.id)) {
+      _retry.add(item);
+    }
+    if (!_recorded && !isRetry) {
       _streak = correct ? _streak + 1 : 0;
       _recorded = true;
       final tracker = _applyPhase ? _applyTracker : _tracker;

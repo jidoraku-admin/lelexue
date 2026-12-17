@@ -187,4 +187,33 @@ void main() {
     await _tap(tester, 'learn-back');
     expect(find.byKey(const Key('learn-screen')), findsOneWidget);
   });
+
+  testWidgets('答错的题放到本组末尾再来一次，重做不重复计分（A2）', (tester) async {
+    await tester.pumpWidget(_app(unlockAll: true));
+    await tester.pumpAndSettle();
+    await _openLesson1(tester);
+    await _tap(tester, 'lesson-step-observe');
+    final prompts = <String>[];
+    var guard = 0;
+    while (find.byKey(const Key('summary')).evaluate().isEmpty &&
+        guard++ < 40) {
+      prompts.add(tester.widget<Text>(find.byKey(const Key('prompt'))).data!);
+      final first = find.byWidgetPredicate(
+        (w) => w is ElevatedButton && w.key.toString().contains('option-'),
+      );
+      await tester.tap(first.first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('下一题'));
+      await tester.pumpAndSettle();
+    }
+    expect(find.byKey(const Key('summary')), findsOneWidget);
+    // 总题数 = 本课题数 + 首次答错的题数；有重复出现的题干即重做。
+    expect(prompts.toSet().length, lessThan(prompts.length));
+    // 计分只按首次作答：分母 = 本课题数。
+    final total = prompts.toSet().length;
+    expect(
+      tester.widget<Text>(find.byKey(const Key('summary'))).data,
+      endsWith('/ $total 题'),
+    );
+  });
 }

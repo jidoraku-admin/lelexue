@@ -60,7 +60,10 @@ void main() {
     // 第 1 单元 3 课：10、15、5 题；做完一课回课列表再进下一课。
     for (final (lesson, count) in [(1, 10), (2, 15), (3, 5)]) {
       await enterLessonStep(tester, 1, lesson);
-      for (var i = 0; i < count; i++) {
+      // 答错的题会放到本组末尾再来一次（MA-46-b），所以按「是否出现小结」循环。
+      var guard = 0;
+      while (find.byKey(const Key('summary')).evaluate().isEmpty &&
+          guard++ < count * 2) {
         final prompt = tester.widget<Text>(find.byKey(const Key('prompt')));
         prompts.add(prompt.data!);
         final option = find.byWidgetPredicate(
@@ -86,7 +89,7 @@ void main() {
     for (final item in p2) {
       expect(prompts, contains(item.prompt));
     }
-    expect(prompts.length, 30);
+    expect(prompts.toSet().length, 30);
   });
 
   testWidgets('hub 入口按包路径读取第 1 单元资源（#191 修正）', (tester) async {
