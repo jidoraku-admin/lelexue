@@ -31,12 +31,15 @@ class _Ch04ReflectionObservationPageState
     final firstAngle = d.angles.first;
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(4).title} · ${PhysicsCatalog.current.unit(4).lessons[1].title}（观测）'),
+        title: Text(
+          '${PhysicsCatalog.current.unit(4).title} · '
+          '${d.text('obsTitle', {'title': PhysicsCatalog.current.unit(4).lessons[1].title})}',
+        ),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text('灯灯：激光笔射向平面镜，图中灰线是法线。先预测，提交后不可更改。（情境为界面模拟）'),
+          Text(d.text('obsIntro')),
           Wrap(
             spacing: 8,
             children: [
@@ -46,12 +49,17 @@ class _Ch04ReflectionObservationPageState
                   onPressed: _relation != null
                       ? null
                       : () => setState(() => _relation = r),
-                  child: Text(r.label),
+                  child: Text(d.relationLabel(r)),
                 ),
             ],
           ),
           if (_relation != null) ...[
-            Text('你的预测：${_relation!.label}。入射角为 $firstAngle° 时，反射角是多少？'),
+            Text(
+              d.text('predictedAsk', {
+                'relation': d.relationLabel(_relation!),
+                'angle': firstAngle,
+              }),
+            ),
             Wrap(
               spacing: 8,
               children: [
@@ -61,21 +69,21 @@ class _Ch04ReflectionObservationPageState
                     onPressed: _degree != null
                         ? null
                         : () => setState(() => _degree = a),
-                    child: Text('$a°'),
+                    child: Text(d.text('degLabel', {'deg': a})),
                   ),
               ],
             ),
           ],
           if (_degree != null) ...[
             const SizedBox(height: 12),
-            const Text('调节入射角（至少试 2 档）：'),
+            Text(d.text('adjustHint')),
             Wrap(
               spacing: 8,
               children: [
                 for (final a in d.angles)
                   ChoiceChip(
                     key: Key('refl-set-$a'),
-                    label: Text('$a°'),
+                    label: Text(d.text('degLabel', {'deg': a})),
                     selected: _angle == a,
                     onSelected: _compared
                         ? null
@@ -100,8 +108,10 @@ class _Ch04ReflectionObservationPageState
                 ),
               ),
               Text(
-                '量角器：入射角 ${d.readingFor(_angle!).incident}°，'
-                '反射角 ${d.readingFor(_angle!).reflected}°',
+                d.text('protractor', {
+                  'incident': d.readingFor(_angle!).incident,
+                  'reflected': d.readingFor(_angle!).reflected,
+                }),
               ),
             ],
             ElevatedButton(
@@ -109,15 +119,15 @@ class _Ch04ReflectionObservationPageState
               onPressed: canCompare(_tried) && !_compared
                   ? () => setState(() => _compared = true)
                   : null,
-              child: const Text('对照预测'),
+              child: Text(d.text('compare')),
             ),
           ],
           if (_compared) ...[
             Text(reflectionConclusion(_relation!, d)),
             Text(
               isDegreeCorrect(_degree!, d.readingFor(firstAngle))
-                  ? '度数预测正确。'
-                  : '度数预测与读数不一致，可再挑战，不扣经验。',
+                  ? d.text('degCorrect')
+                  : d.text('degWrong'),
             ),
           ],
         ],

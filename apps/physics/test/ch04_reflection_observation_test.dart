@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -19,6 +20,18 @@ void main() {
     expect(isRelationCorrect(AngleRelation.less, data), isFalse);
     expect(isDegreeCorrect(20, data.readingFor(20)), isTrue);
     expect(isDegreeCorrect(30, data.readingFor(20)), isFalse);
+  });
+
+  test('观测页文案来自数据，缺键解析即报错', () {
+    expect(data.text('adjustHint'), '调节入射角（至少试 2 档）：');
+    expect(data.relationLabel(AngleRelation.equal), '反射角等于入射角');
+    expect(reflectionConclusion(AngleRelation.equal, data), startsWith('预测正确。'));
+    expect(reflectionConclusion(AngleRelation.less, data), contains('想一想'));
+    final j = jsonDecode(
+      File('assets/pep/g8a/data/ch04-observation-reflection.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    (j['texts'] as Map<String, dynamic>).remove('compare');
+    expect(() => parseReflectionData(jsonEncode(j)), throwsFormatException);
   });
 
   test('至少调 2 档才可对照', () {
