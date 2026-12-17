@@ -1,0 +1,54 @@
+{
+  "source": "人教版（PEP，吴欣主编）三年级上册 Unit 6 Useful numbers，按单元主题与已定稿的迁移设计自写，不含课本原文；课本页码与逐词核对待 EN-T-261 词表定稿后补，当前无 PDF 可对照",
+  "authored_by": "ai",
+  "edition": "pep",
+  "volume": "g3a",
+  "unit": "Unit 6",
+  "lessons": [
+    {
+      "lessonId": "u6-a",
+      "screens": [
+        {"type": "scene", "text": "灯灯和阿圆在树下数小鸟，一只、两只、三只……"},
+        {"type": "vocab", "text": "先认三个数：one 是一，two 是二，three 是三。", "words": ["one", "two", "three"]},
+        {"type": "vocab", "text": "再认 four 是四，five 是五。", "words": ["four", "five"]},
+        {"type": "pattern", "text": "数数要按顺序：One, two, three, four, five.", "words": ["one", "five"]},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "one、two 的后面是哪个数？", "options": ["three", "five", "ten"], "answer": 0, "replayScreen": 3}}
+      ],
+      "keyPoints": [
+        "one 一，two 二，three 三。",
+        "four 是四，five 是五。",
+        "数数按顺序：One, two, three."
+      ]
+    },
+    {
+      "lessonId": "u6-b",
+      "screens": [
+        {"type": "scene", "text": "阿圆指着草地上的小花，问灯灯：有几朵？"},
+        {"type": "vocab", "text": "先认三个数：six 是六，seven 是七，eight 是八。", "words": ["six", "seven", "eight"]},
+        {"type": "vocab", "text": "再认 nine 是九，ten 是十。", "words": ["nine", "ten"]},
+        {"type": "pattern", "text": "想问数量，用 How many? 回答用 I see ___. 比如 I see seven.", "words": ["seven", "ten"]},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "有人问 How many?，你看到十朵花，应该说？", "options": ["I see ten.", "I like ten.", "Look at me."], "answer": 0, "replayScreen": 3}}
+      ],
+      "keyPoints": [
+        "six 六，seven 七，eight 八。",
+        "nine 是九，ten 是十。",
+        "How many? 有多少？",
+        "回答用 I see ___."
+      ]
+    },
+    {
+      "lessonId": "u6-c",
+      "screens": [
+        {"type": "scene", "text": "灯灯和阿圆玩数数游戏：一人问，一人数。"},
+        {"type": "vocab", "text": "回忆一下：two、four、six、eight、ten。", "words": ["two", "four", "six", "eight", "ten"]},
+        {"type": "pattern", "text": "先问 How many? 再数 One, two, three. 最后说 I see three.", "words": ["one", "three"]},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "下面哪一个是数字单词？", "options": ["eight", "bus", "pink"], "answer": 0, "replayScreen": 1}}
+      ],
+      "keyPoints": [
+        "先问 How many?",
+        "再按顺序数数。",
+        "最后说 I see ___."
+      ]
+    }
+  ]
+}

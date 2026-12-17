@@ -12,7 +12,7 @@ void main() {
     for (final n in [2, 3, 4, 5, 6, 7]) {
       final s = spec(n);
       expect(s.scenes.length, 7, reason: 'u$n');
-      expect(s.key.value, 'chemistry.u${n}_01');
+      expect(s.key.value, 'chemistry.rj.g9a.u${n}_01');
       expect(chemistryCatalog.animationByKey('u${n}_01'), same(s));
       for (final c in s.scenes) {
         expect(c.caption.length <= 30, isTrue, reason: c.caption);
