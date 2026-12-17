@@ -1,3 +1,4 @@
+import 'package:lelexue_chinese/data/asset_paths.dart';
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -28,7 +29,7 @@ void _checkUnit(String volumeDir, int n) {
   final pairs = {
     '$volumeDir/chinese-unit$n.json': '../../docs/data/chinese-unit$n.json',
     '$volumeDir/chinese-unit$n-wordchain-items.json':
-        '../../docs/data/chinese-g3a-unit$n-wordchain-items.json',
+        '$testDocsDataDir/chinese-$defaultChineseVolume-unit$n-wordchain-items.json',
   };
 
   test('资源与 docs/data 同源（逐字节一致）', () {
@@ -43,7 +44,7 @@ void _checkUnit(String volumeDir, int n) {
 
   // 本单元生字，按课次归属。
   final chars = jsonDecode(
-    File('../../docs/data/chinese-g3a-unit-chars.json').readAsStringSync(),
+    File('$testDocsDataDir/chinese-$defaultChineseVolume-unit-chars.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final lessonChars = <int, Set<String>>{};
   for (final u in (chars['units'] as List).cast<Map<String, dynamic>>()) {
