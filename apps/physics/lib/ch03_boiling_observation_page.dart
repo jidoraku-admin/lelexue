@@ -60,7 +60,10 @@ class _Ch03BoilingObservationPageState
     final obs = _obs;
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(3).title} · 沸腾（观测）'),
+        title: Text(
+          obs?.text('title', {'unit': PhysicsCatalog.current.unit(3).title}) ??
+              PhysicsCatalog.current.unit(3).title,
+        ),
       ),
       body: _error != null
           ? const Center(child: Text('关卡数据读取失败，请稍后再试。'))
@@ -79,7 +82,7 @@ class _Ch03BoilingObservationPageState
     final quiz = <BoilingQuestion>[
       BoilingQuestion(
         id: 'boil-q2',
-        prompt: '从曲线读出，水的沸点是？',
+        prompt: obs.text('boilPointPrompt'),
         options: bp.options,
         correctIndex: bp.correctIndex,
       ),
@@ -97,23 +100,32 @@ class _Ch03BoilingObservationPageState
               OutlinedButton(
                 key: Key('boil-predict-${p.name}'),
                 onPressed: _predicted ? null : () => _predict(p),
-                child: Text(p.label),
+                child: Text(obs.predictionLabel(p)),
               ),
           ],
         ),
         if (_predicted) ...[
           const SizedBox(height: 12),
-          Text('你的预测：${_prediction!.label}。'),
+          Text(
+            obs.text('yourPrediction', {
+              'label': obs.predictionLabel(_prediction!),
+            }),
+          ),
           const SizedBox(height: 4),
           Text(
             obs.isPredictionCorrect(_prediction!)
-                ? '回答正确。灯灯：「先想一想，再看结果，这样记得更牢。」'
-                : '灯灯：「别急，往下看曲线，水烧开以后温度在做什么？」',
+                ? obs.text('feedbackRight')
+                : obs.text('feedbackWrong'),
           ),
           const SizedBox(height: 24),
-          Text('第 $_minute 分钟：${obs.points[_minute].temp.round()} ℃'),
+          Text(
+            obs.text('minuteLine', {
+              'minute': _minute,
+              'temp': obs.points[_minute].temp.round(),
+            }),
+          ),
           Text(boiling ? obs.bubbleBoiling : obs.bubbleBefore),
-          if (boiling) const Text('温度不变（沸点平台，虚线标注）'),
+          if (boiling) Text(obs.text('plateauNote')),
           const SizedBox(height: 8),
           SizedBox(
             height: 160,
@@ -136,7 +148,7 @@ class _Ch03BoilingObservationPageState
             onPressed: (_minute < obs.points.length - 1 && !_compared)
                 ? () => _next(obs)
                 : null,
-            child: const Text('前进 1 分钟'),
+            child: Text(obs.text('forward')),
           ),
           const SizedBox(height: 8),
           ElevatedButton(
@@ -144,7 +156,7 @@ class _Ch03BoilingObservationPageState
             onPressed: canCompare
                 ? () => setState(() => _compared = true)
                 : null,
-            child: const Text('对照预测'),
+            child: Text(obs.text('compare')),
           ),
         ],
         if (_compared) ...[
@@ -152,14 +164,14 @@ class _Ch03BoilingObservationPageState
           Text(obs.conclusion(_prediction!)),
           Text(obs.pressureHint),
           const SizedBox(height: 16),
-          const Text('再来几道小题：'),
-          for (var qi = 0; qi < quiz.length; qi++) _quiz(qi, quiz[qi]),
+          Text(obs.text('quizIntro')),
+          for (var qi = 0; qi < quiz.length; qi++) _quiz(obs, qi, quiz[qi]),
         ],
       ],
     );
   }
 
-  Widget _quiz(int qi, BoilingQuestion q) {
+  Widget _quiz(BoilingObservation obs, int qi, BoilingQuestion q) {
     final chosen = _answers[qi];
     return Padding(
       padding: const EdgeInsets.only(top: 12),
@@ -176,7 +188,11 @@ class _Ch03BoilingObservationPageState
               child: Text(q.options[oi]),
             ),
           if (chosen != null)
-            Text(q.judge(chosen) ? '答对了。' : '再想想：沸腾需要持续吸热，曲线上温度不再变化。可以再选一次。'),
+            Text(
+              q.judge(chosen)
+                  ? obs.text('answerRight')
+                  : obs.text('answerWrong'),
+            ),
         ],
       ),
     );
