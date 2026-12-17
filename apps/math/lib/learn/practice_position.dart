@@ -2,25 +2,27 @@
 // 只含题号，不含个人信息，不改掌握判定、星级、经验。
 import 'dart:convert';
 
-import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import '../progress/progress_scope.dart';
+
 class PracticePositionRepository {
-  PracticePositionRepository(this._storage, {required this.userId});
+  PracticePositionRepository(
+    this._storage, {
+    required this.userId,
+    this.scope = const MathProgressScope.legacy(),
+  });
+  final MathProgressScope scope;
   final ProgressStorage _storage;
   final UserId userId;
 
-  ProgressKey get _key => ProgressKey(
-    subject: SubjectCode.math,
-    userId: userId,
-    scope: 'practice-pos',
-  );
+  ProgressKey get _key => scope.key(userId, 'practice-pos');
 
   /// 不存在、损坏或出错都返回空表。
   Future<Map<String, int>> load() async {
     try {
-      final raw = await _storage.read(_key);
+      final raw = await scope.read(_storage, userId, 'practice-pos');
       if (raw == null) return {};
       final m = jsonDecode(raw);
       if (m is! Map || m['version'] != 1 || m['pos'] is! Map) return {};

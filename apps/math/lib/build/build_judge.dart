@@ -5,6 +5,8 @@ import 'dart:convert';
 
 import 'package:shared/game_kit/game_kit.dart';
 
+import '../catalog/kp_id.dart';
+
 const int buildSize = 3;
 const int buildMaxHeight = 3;
 const String buildKind = 'stack';
@@ -133,8 +135,6 @@ DragBuildConfig buildConfigFor(
   );
 }
 
-final RegExp _kpPattern = RegExp(r'^math\.g\d{1,2}\.v[12]\.u\d{2}\.k\d{3}$');
-
 /// 解析 math-g3-unit01-build-items.json。格式不合法抛 [FormatException]。
 List<BuildItem> parseBuildItems(String source) {
   final decoded = jsonDecode(source);
@@ -161,7 +161,7 @@ List<BuildItem> parseBuildItems(String source) {
       throw FormatException('$id：itemType 必须是 math.build');
     }
     if (!seen.add(id)) throw FormatException('$id：id 重复');
-    if (!_kpPattern.hasMatch(kp)) {
+    if (!isValidKnowledgePointId(kp)) {
       throw FormatException('$id：knowledgePoint 格式不合法');
     }
     if (variant != 'B1' && variant != 'B2') {
