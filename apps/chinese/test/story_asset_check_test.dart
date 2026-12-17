@@ -166,11 +166,7 @@ void main() {
   test('pubspec 已登记册目录下 voice/ 各章目录', () {
     final p = File('pubspec.yaml').readAsStringSync();
     for (final ch in voiceChapters.keys) {
-      expect(
-        p.contains('- $testVolumeDir/voice/$ch/'),
-        isTrue,
-        reason: ch,
-      );
+      expect(p.contains('- $testVolumeDir/voice/$ch/'), isTrue, reason: ch);
     }
   });
 }

@@ -1,4 +1,5 @@
 import 'package:lelexue_chinese/data/asset_paths.dart';
+
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -14,8 +15,9 @@ const _registry = <String, String>{'chinese.match_char_pinyin': 'pairs'};
 void main() {
   final items =
       ((jsonDecode(
-                File('$testDocsDataDir/chinese-$defaultChineseVolume-unit1-match-items.json')
-                    .readAsStringSync(),
+                File(
+                  '$testDocsDataDir/chinese-$defaultChineseVolume-unit1-match-items.json',
+                ).readAsStringSync(),
               ) as Map<String, dynamic>)['items']
               as List)
           .cast<Map<String, dynamic>>();

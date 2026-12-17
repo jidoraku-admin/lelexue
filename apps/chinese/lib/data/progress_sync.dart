@@ -96,9 +96,15 @@ class ChineseProgressSync {
         edition == defaultChineseEdition && volume == defaultChineseVolume;
     final byCode = <String, int>{};
     for (final u in units) {
-      byCode[chineseProgressUnitCode(u, edition: edition, volume: volume)
-          .substring('chinese:'.length)] = u;
-      if (isDefault) byCode[legacyChineseProgressUnitCode(u).substring('chinese:'.length)] = u;
+      byCode[chineseProgressUnitCode(
+            u,
+            edition: edition,
+            volume: volume,
+          ).substring('chinese:'.length)] =
+          u;
+      if (isDefault)
+        byCode[legacyChineseProgressUnitCode(u).substring('chinese:'.length)] =
+            u;
     }
     final out = <int, Set<String>>{};
     for (final s in res.snapshots) {

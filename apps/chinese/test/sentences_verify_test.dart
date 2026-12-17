@@ -17,10 +17,10 @@ void main() {
         .readAsStringSync(),
   ) as Map<String, dynamic>;
   final cues = (ref['cues'] as Map).cast<String, String>();
-  final readingAnswerEvidence =
-      (ref['readingAnswerEvidence'] as Map).cast<String, String>();
-  final readingAnswerContains =
-      (ref['readingAnswerContains'] as Map).cast<String, String>();
+  final readingAnswerEvidence = (ref['readingAnswerEvidence'] as Map)
+      .cast<String, String>();
+  final readingAnswerContains = (ref['readingAnswerContains'] as Map)
+      .cast<String, String>();
   final readingDistractorKeys = {
     for (final e in (ref['readingDistractorKeys'] as Map).entries)
       e.key as String: (e.value as List).cast<String>(),

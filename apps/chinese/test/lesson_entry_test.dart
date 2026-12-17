@@ -236,7 +236,10 @@ void main() {
       }
       await t.pumpWidget(_app(storage));
       await t.pumpAndSettle();
-      expect(find.text('${chineseUnitLabel(_toc.unitNumbers[0])} ✓'), findsOneWidget);
+      expect(
+        find.text('${chineseUnitLabel(_toc.unitNumbers[0])} ✓'),
+        findsOneWidget,
+      );
       expect(find.text(chineseUnitLabel(_toc.unitNumbers[1])), findsOneWidget);
     });
   });

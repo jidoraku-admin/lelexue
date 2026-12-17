@@ -322,9 +322,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
     return () => _openLearn(lesson, l!);
   }
 
-  void _openLearn(int lesson, LessonLearn l) => _push(
+  void _openLearn(int lesson, LessonLearn l, {int startScreen = 0}) => _push(
     LearnPage(
       lesson: l,
+      startScreen: startScreen,
       onComplete: () => _complete(_unit, chineseLearnStep, lesson: lesson),
     ),
   );
@@ -559,6 +560,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
           ? page
           : PracticeLearnShell(
               onLearn: () => _openLearn(lesson, l),
+              onLearnKind: (k) =>
+                  _openLearn(lesson, l, startScreen: learnScreenIndexFor(l, k)),
               child: page,
             ),
     );

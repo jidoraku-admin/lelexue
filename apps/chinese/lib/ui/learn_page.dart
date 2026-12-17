@@ -5,9 +5,17 @@ import '../domain/lesson_learn.dart';
 /// CH-66-b：每课「学习关」。一屏只做一件事，可上一屏、下一屏、跳过；
 /// 小检查答错重放对应屏，第二次答错也放行（不卡人）；末屏为本课要点，点「完成」才算学完。
 class LearnPage extends StatefulWidget {
-  const LearnPage({super.key, required this.lesson, required this.onComplete});
+  const LearnPage({
+    super.key,
+    required this.lesson,
+    required this.onComplete,
+    this.startScreen = 0,
+  });
 
   final LessonLearn lesson;
+
+  /// 起始屏序（0 起）；练习答错「回到学习」时跳到对应屏。
+  final int startScreen;
 
   /// 学完（到本课要点点「完成」）时回调一次，由入口写 `lesson<N>.learn`。
   final VoidCallback onComplete;
@@ -17,7 +25,7 @@ class LearnPage extends StatefulWidget {
 }
 
 class _LearnPageState extends State<LearnPage> {
-  int _i = 0;
+  late int _i = widget.startScreen.clamp(0, widget.lesson.screens.length);
   int? _chosen;
   int _wrong = 0;
   bool _done = false;
@@ -226,16 +234,20 @@ class PracticeLearnShell extends StatelessWidget {
     super.key,
     required this.child,
     required this.onLearn,
+    this.onLearnKind,
   });
 
   final Widget child;
   final VoidCallback onLearn;
 
+  /// 答错「回到学习」：按题型（char/word/skill）跳到学习关对应屏。
+  final void Function(String kind)? onLearnKind;
+
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        child,
+        PracticeLearnScope(onLearnKind: onLearnKind, child: child),
         Positioned(
           top: MediaQuery.of(context).padding.top,
           right: 4,
@@ -251,4 +263,48 @@ class PracticeLearnShell extends StatelessWidget {
       ],
     );
   }
+}
+
+/// 练习页答错时「回到学习」的入口作用域（设计第 3 节：字音题、部首题回字屏，词语题回词屏，句子题回本领屏）。
+class PracticeLearnScope extends InheritedWidget {
+  const PracticeLearnScope({
+    super.key,
+    required this.onLearnKind,
+    required super.child,
+  });
+
+  final void Function(String kind)? onLearnKind;
+
+  static void Function(String kind)? maybeOf(BuildContext context) => context
+      .dependOnInheritedWidgetOfExactType<PracticeLearnScope>()
+      ?.onLearnKind;
+
+  @override
+  bool updateShouldNotify(PracticeLearnScope old) =>
+      old.onLearnKind != onLearnKind;
+}
+
+/// 答错讲解里的「回到学习」；没有学习数据（作用域为空）时不显示。
+class BackToLearnButton extends StatelessWidget {
+  const BackToLearnButton({super.key, required this.kind});
+
+  /// char | word | skill，对应学习屏类型。
+  final String kind;
+
+  @override
+  Widget build(BuildContext context) {
+    final go = PracticeLearnScope.maybeOf(context);
+    if (go == null) return const SizedBox.shrink();
+    return TextButton(
+      key: const ValueKey('back-to-learn'),
+      onPressed: () => go(kind),
+      child: const Text('回到学习'),
+    );
+  }
+}
+
+/// 学习关中第一块指定类型的屏序；找不到回 0。
+int learnScreenIndexFor(LessonLearn l, String kind) {
+  final i = l.screens.indexWhere((s) => s.type == kind);
+  return i < 0 ? 0 : i;
 }

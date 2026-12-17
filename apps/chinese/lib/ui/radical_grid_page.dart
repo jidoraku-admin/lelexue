@@ -11,6 +11,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
+import 'learn_page.dart';
+
 class RadicalGridPage extends StatefulWidget {
   const RadicalGridPage({
     super.key,
@@ -44,6 +46,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
   final Set<String> _picked = {};
   final Set<String> _wrong = {};
   String _feedback = '';
+  bool _wrongNow = false;
 
   static const _hint = '看清题目，把偏旁一样的字都点出来';
 
@@ -59,6 +62,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
       ..shuffle(widget.random);
     _picked.clear();
     _wrong.clear();
+    _wrongNow = false;
     _feedback = _hint;
   }
 
@@ -69,9 +73,11 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
     setState(() {
       if (ok) {
         _picked.add(item.id);
+        _wrongNow = false;
         _feedback = '找对了：${item.prompt}';
       } else {
         _wrong.add(item.id);
+        _wrongNow = true;
         _feedback = '「${item.prompt}」不是，再看看偏旁';
       }
     });
@@ -106,6 +112,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
               key: const ValueKey('pick-status'),
             ),
             Text(_feedback, key: const ValueKey('pick-feedback')),
+            if (_wrongNow) const BackToLearnButton(kind: 'char'),
             const SizedBox(height: 12),
             Expanded(
               child: SingleChildScrollView(
