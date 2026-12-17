@@ -26,14 +26,10 @@ class Unit01Page extends StatefulWidget {
     this.startInApply = false,
     this.guideOpening,
     this.onReviewLearn,
-    this.keyPoints = const [],
   });
 
   /// 答错时「回到学习」的回调（MA-46-b）；为空不显示按钮。
   final VoidCallback? onReviewLearn;
-
-  /// 本课要点；做完一组后在「本次学会了」小结里列出（MA-46-b）。
-  final List<String> keyPoints;
 
   /// 本课向导开场白（MA-44-a）；为空时用单元开场白。
   final String? guideOpening;
@@ -74,6 +70,12 @@ class _Unit01PageState extends State<Unit01Page> {
 
   /// 当前题是否已答对；答对后选项锁定，答错后允许立即重试（设计草案 §2「失败反馈」）。
   bool _solved = false;
+
+  /// 连击：连续一次答对的题数（答错归零；不闪烁、无倒计时，0043）。
+  int _streak = 0;
+
+  /// 本组已答对的题号（「本次学会了」小结用）。
+  final Set<String> _learned = {};
 
   /// 当前题是否已记入掌握度。只记第一次作答，重试不重复计数，避免靠重试刷次数。
   bool _recorded = false;
@@ -157,12 +159,14 @@ class _Unit01PageState extends State<Unit01Page> {
   void _answer(Unit01Item item, String choice) {
     final correct = judgeChoice(item, choice);
     if (!_recorded) {
+      _streak = correct ? _streak + 1 : 0;
       _recorded = true;
       final tracker = _applyPhase ? _applyTracker : _tracker;
       tracker.record(item.id, correct);
       final drafts = tracker.takeNewDrafts();
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
+    if (correct) _learned.add(item.id);
     setState(() {
       _solved = correct;
       _guide = correct ? ShishiState.cheer : ShishiState.wrong;
@@ -183,20 +187,6 @@ class _Unit01PageState extends State<Unit01Page> {
     });
   }
 
-  Widget _learnedCard() {
-    if (widget.keyPoints.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(top: 12),
-      child: Column(
-        key: const Key('learned-summary'),
-        children: [
-          const Text('本次学会了', style: TextStyle(fontWeight: FontWeight.bold)),
-          for (final k in widget.keyPoints) Text('· $k'),
-        ],
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     if (_index >= _items.length) {
@@ -212,7 +202,6 @@ class _Unit01PageState extends State<Unit01Page> {
                 '应用题答对 ${_applyTracker.totalCorrect} / ${_applyTracker.totalAttempts} 题',
                 key: const Key('apply-summary'),
               ),
-              _learnedCard(),
             ],
           ),
         );
@@ -231,7 +220,11 @@ class _Unit01PageState extends State<Unit01Page> {
               '本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
               key: const Key('summary'),
             ),
-            _learnedCard(),
+            const SizedBox(height: 8),
+            Text(
+              '本次学会了 ${_learned.length} 个知识点',
+              key: const Key('learned-summary'),
+            ),
             if (widget.applyItems.isNotEmpty) ...[
               const SizedBox(height: 16),
               ElevatedButton(
@@ -307,6 +300,10 @@ class _Unit01PageState extends State<Unit01Page> {
               ],
             ),
             const SizedBox(height: 16),
+            if (_streak >= 2) ...[
+              Text('连击 $_streak', key: const Key('streak')),
+              const SizedBox(height: 8),
+            ],
             if (_feedback != null) ...[
               Text(
                 _feedback!,

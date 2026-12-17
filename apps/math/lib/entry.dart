@@ -301,7 +301,6 @@ class _MathEntryState extends State<MathEntry> {
           loadAsset: (f) async =>
               filterItemsByKnowledgePoints(await read(f), lesson.kpIds),
           onMasteryDrafts: _onMasteryDrafts,
-          keyPoints: learn?.keyPoints ?? const [],
           onReviewLearn: learn == null
               ? null
               : () => Navigator.of(context).push(

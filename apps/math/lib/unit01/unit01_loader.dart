@@ -20,7 +20,6 @@ class Unit01Loader extends StatefulWidget {
   const Unit01Loader({
     super.key,
     this.onReviewLearn,
-    this.keyPoints = const [],
     this.unitNo = 1,
     this.loadSource,
     this.loadAsset,
@@ -32,9 +31,8 @@ class Unit01Loader extends StatefulWidget {
   /// 本课向导开场白（MA-44-a）。
   final String? guideOpening;
 
-  /// MA-46-b：答错回到学习与小结要点。
+  /// MA-46-b：答错回到学习。
   final VoidCallback? onReviewLearn;
-  final List<String> keyPoints;
 
   /// 按课的应用挑战步骤（MA-43-c）：只读应用题文件，直接进入 2★ 作答。
   final bool applyOnly;
@@ -134,7 +132,6 @@ class _Unit01LoaderState extends State<Unit01Loader> {
             spec: unitSpecFor(widget.unitNo),
             onMasteryDrafts: widget.onMasteryDrafts,
             onReviewLearn: widget.onReviewLearn,
-            keyPoints: widget.keyPoints,
           ),
         );
       },
