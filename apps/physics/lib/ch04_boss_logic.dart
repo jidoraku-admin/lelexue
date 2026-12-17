@@ -5,17 +5,14 @@
 // 不设时限与连击加成。题目为原创，见 assets/data/ch04-boss.json。
 import 'dart:math' as math;
 
+import 'core/lessons.dart';
+
 /// 知识点（对应第四章第 1–5 节）。
 enum Ch04BossPoint { s1, s2, s3, s4, s5 }
 
 extension Ch04BossPointTitle on Ch04BossPoint {
-  String get title => switch (this) {
-        Ch04BossPoint.s1 => '第 1 节 光的直线传播',
-        Ch04BossPoint.s2 => '第 2 节 光的反射',
-        Ch04BossPoint.s3 => '第 3 节 平面镜成像',
-        Ch04BossPoint.s4 => '第 4 节 光的折射',
-        Ch04BossPoint.s5 => '第 5 节 光的色散',
-      };
+  /// 课名来自目录（core/catalog.dart），代码不写死课名。
+  String get title => lessonTitle(4, index + 1);
 }
 
 /// Boss 生命值：每答对一题造成 1 点伤害。

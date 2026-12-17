@@ -20,7 +20,7 @@ bool _solvable(BuildPuzzle p) {
 
 void main() {
   BuildPuzzle byId(String s) =>
-      unit01BuildPuzzles.firstWhere((p) => p.id.endsWith(s));
+      buildPuzzles.firstWhere((p) => p.id.endsWith(s));
 
   test('视图计算', () {
     final h = [2, 0, 0, 0, 1, 0, 0, 0, 3];
@@ -66,9 +66,9 @@ void main() {
   });
 
   test('15 题均有解且 id 唯一', () {
-    expect(unit01BuildPuzzles.length, 15);
-    expect({for (final p in unit01BuildPuzzles) p.id}.length, 15);
-    for (final p in unit01BuildPuzzles) {
+    expect(buildPuzzles.length, 15);
+    expect({for (final p in buildPuzzles) p.id}.length, 15);
+    for (final p in buildPuzzles) {
       expect(_solvable(p), isTrue, reason: p.id);
     }
   });

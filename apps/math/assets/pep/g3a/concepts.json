@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "concepts": [
+    {
+      "key": "u02_order_a",
+      "unitNo": 2,
+      "knowledgePoints": [
+        "k002"
+      ],
+      "captions": [
+        "这道算式有两种运算",
+        "乘除跑得快，先算它",
+        "先把它算出来",
+        "再算加减"
+      ]
+    },
+    {
+      "key": "u02_paren_b",
+      "unitNo": 2,
+      "knowledgePoints": [
+        "k003",
+        "k004"
+      ],
+      "captions": [
+        "括号来了",
+        "先算括号里面的",
+        "顺序不同，结果可能不同",
+        "先看括号，再动手"
+      ]
+    },
+    {
+      "key": "u03_unit10_a",
+      "unitNo": 3,
+      "knowledgePoints": [
+        "k001",
+        "k002"
+      ],
+      "captions": [
+        "这是 1 厘米",
+        "把它平均分成 10 份",
+        "10 厘米是 1 分米",
+        "每上一级，大 10 倍"
+      ]
+    },
+    {
+      "key": "u03_kg_b",
+      "unitNo": 3,
+      "knowledgePoints": [
+        "k008"
+      ],
+      "captions": [
+        "这袋大米重 1 千克",
+        "用克来称",
+        "正好平衡",
+        "1 千克 = 1000 克"
+      ]
+    },
+    {
+      "key": "u04_split_a",
+      "unitNo": 4,
+      "knowledgePoints": [
+        "k002"
+      ],
+      "captions": [
+        "几排，每排一样多",
+        "先拆开",
+        "分别乘",
+        "再合起来"
+      ]
+    },
+    {
+      "key": "u04_carry_b",
+      "unitNo": 4,
+      "knowledgePoints": [
+        "k004"
+      ],
+      "captions": [
+        "从个位乘起",
+        "满十了",
+        "向前一位进 1",
+        "别忘了加上它"
+      ]
+    },
+    {
+      "key": "u05_line_a",
+      "unitNo": 5,
+      "knowledgePoints": [
+        "k001"
+      ],
+      "captions": [
+        "两头都有端点：线段",
+        "一头有端点：射线",
+        "没有端点：直线",
+        "只有线段能量长度"
+      ]
+    },
+    {
+      "key": "u05_angle_b",
+      "unitNo": 5,
+      "knowledgePoints": [
+        "k006",
+        "k007"
+      ],
+      "captions": [
+        "两条边，一个顶点",
+        "用直角比一比",
+        "小一些是锐角，大一些是钝角",
+        "先和直角比"
+      ]
+    },
+    {
+      "key": "u06_unit_fraction_a",
+      "unitNo": 6,
+      "knowledgePoints": [
+        "k001"
+      ],
+      "captions": [
+        "这是一个整体",
+        "平均分成 4 份",
+        "取其中 1 份",
+        "这是四分之一"
+      ]
+    },
+    {
+      "key": "u06_same_denominator_b",
+      "unitNo": 6,
+      "knowledgePoints": [
+        "k006"
+      ],
+      "captions": [
+        "先涂了 2 份",
+        "又涂了 1 份",
+        "一共 3 份",
+        "每份大小没变，只数份数"
+      ]
+    },
+    {
+      "key": "u07_pairing_a",
+      "unitNo": 7,
+      "knowledgePoints": [
+        "k011"
+      ],
+      "captions": [
+        "2 件上衣，3 条裤子",
+        "一件上衣配 3 种",
+        "另一件也配 3 种",
+        "每一步的选择数相乘"
+      ]
+    }
+  ]
+}

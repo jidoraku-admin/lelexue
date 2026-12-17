@@ -316,7 +316,7 @@ class _MathEntryState extends State<MathEntry> {
         ),
       ),
     );
-    if (spec.unitNo != 1 || !widget.playIsland1Intro || _introPlayed) {
+    if (spec.intro != 'island1' || !widget.playIsland1Intro || _introPlayed) {
       openUnit();
       return;
     }
@@ -338,8 +338,9 @@ class _MathEntryState extends State<MathEntry> {
   Future<String?> _readLearnSource(int unitNo) async {
     try {
       final read = widget.loadAsset ?? loadMathAsset;
-      final no = unitNo.toString().padLeft(2, '0');
-      return await read('assets/learn/unit$no.json');
+      final f = unitSpecFor(unitNo)?.learnFile;
+      if (f == null) return null;
+      return await read(f);
     } catch (_) {
       return null;
     }
@@ -405,10 +406,18 @@ class _MathEntryState extends State<MathEntry> {
     final read = widget.loadAsset ?? loadMathAsset;
     Future<String> pkg(String path) =>
         rootBundle.loadString(packageAssetPath(path));
+    // 步骤数据由目录的 stepFiles 决定；该单元没有这一步时返回 null。
+    Future<String>? step(String key, Future<String> Function()? override) {
+      final f = spec?.stepFiles[key];
+      if (f == null) return null;
+      return (override ?? () => pkg(f))();
+    }
+
     switch (kind) {
       case LessonStepKind.observe:
         if (spec?.dataFile == null) return null;
-        if (unitNo == 1 && widget.loadUnit01Source != null) {
+        if (unitNo == mathUnitManifest.first.unitNo &&
+            widget.loadUnit01Source != null) {
           return widget.loadUnit01Source!();
         }
         return read(spec!.dataFile!);
@@ -416,22 +425,15 @@ class _MathEntryState extends State<MathEntry> {
         final f = spec?.applyDataFile;
         return f == null ? null : read(f);
       case LessonStepKind.build:
-        if (unitNo != 1) return null;
-        return (widget.loadBuildSource ?? () => pkg(buildItemsAssetPath))();
+        return step('build', widget.loadBuildSource);
       case LessonStepKind.occlusion:
-        if (unitNo != 1) return null;
-        return (widget.loadOcclusionSource ??
-            () => pkg(occlusionItemsAssetPath))();
+        return step('occlusion', widget.loadOcclusionSource);
       case LessonStepKind.length:
-        if (unitNo != 3) return null;
-        return (widget.loadLengthSource ?? () => pkg(lengthItemsAssetPath))();
+        return step('length', widget.loadLengthSource);
       case LessonStepKind.angle:
-        if (unitNo != 5) return null;
-        return (widget.loadAngleSource ?? () => pkg(angleItemsAssetPath))();
+        return step('angle', widget.loadAngleSource);
       case LessonStepKind.fraction:
-        if (unitNo != 6) return null;
-        return (widget.loadFractionSource ??
-            () => pkg(fractionItemsAssetPath))();
+        return step('fraction', widget.loadFractionSource);
     }
   }
 

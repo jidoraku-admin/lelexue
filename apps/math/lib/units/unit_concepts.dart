@@ -1,11 +1,15 @@
+// MA-49-c：字幕、所属单元、触发知识点改读目录数据；画面绘制仍在代码里。
 // MA-32-b：第 2–7 单元概念动画（分镜见 docs/ma-32-a-units2-7-concept-storyboards.md）。
 // 11 段，每段 4 镜、约 12 秒、右上角常驻「跳过」；本期占位用 CustomPainter（0050），
 // 经 S-12 封装（AnimationService）按资源键播放；不改判题。
 // 视觉健康（0043）：无闪烁；标记依次出现间隔 ≥ 0.6s；系统「减少动态效果」时改为 4 张静态图逐镜切换。
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
 
+import '../catalog/math_catalog.dart';
 import '../unlock/island1_intro.dart';
 
 /// 一段概念动画：键、所属单元、触发知识点（题 id 末段）与 4 镜字幕。
@@ -31,74 +35,45 @@ class UnitConcept {
 
 const Duration unitConceptDuration = Duration(seconds: 12);
 
-const List<UnitConcept> unitConcepts = [
-  UnitConcept(
-    key: 'u02_order_a',
-    unitNo: 2,
-    knowledgePoints: {'k002'},
-    captions: ['这道算式有两种运算', '乘除跑得快，先算它', '先把它算出来', '再算加减'],
-  ),
-  UnitConcept(
-    key: 'u02_paren_b',
-    unitNo: 2,
-    knowledgePoints: {'k003', 'k004'},
-    captions: ['括号来了', '先算括号里面的', '顺序不同，结果可能不同', '先看括号，再动手'],
-  ),
-  UnitConcept(
-    key: 'u03_unit10_a',
-    unitNo: 3,
-    knowledgePoints: {'k001', 'k002'},
-    captions: ['这是 1 厘米', '把它平均分成 10 份', '10 厘米是 1 分米', '每上一级，大 10 倍'],
-  ),
-  UnitConcept(
-    key: 'u03_kg_b',
-    unitNo: 3,
-    knowledgePoints: {'k008'},
-    captions: ['这袋大米重 1 千克', '用克来称', '正好平衡', '1 千克 = 1000 克'],
-  ),
-  UnitConcept(
-    key: 'u04_split_a',
-    unitNo: 4,
-    knowledgePoints: {'k002'},
-    captions: ['几排，每排一样多', '先拆开', '分别乘', '再合起来'],
-  ),
-  UnitConcept(
-    key: 'u04_carry_b',
-    unitNo: 4,
-    knowledgePoints: {'k004'},
-    captions: ['从个位乘起', '满十了', '向前一位进 1', '别忘了加上它'],
-  ),
-  UnitConcept(
-    key: 'u05_line_a',
-    unitNo: 5,
-    knowledgePoints: {'k001'},
-    captions: ['两头都有端点：线段', '一头有端点：射线', '没有端点：直线', '只有线段能量长度'],
-  ),
-  UnitConcept(
-    key: 'u05_angle_b',
-    unitNo: 5,
-    knowledgePoints: {'k006', 'k007'},
-    captions: ['两条边，一个顶点', '用直角比一比', '小一些是锐角，大一些是钝角', '先和直角比'],
-  ),
-  UnitConcept(
-    key: 'u06_unit_fraction_a',
-    unitNo: 6,
-    knowledgePoints: {'k001'},
-    captions: ['这是一个整体', '平均分成 4 份', '取其中 1 份', '这是四分之一'],
-  ),
-  UnitConcept(
-    key: 'u06_same_denominator_b',
-    unitNo: 6,
-    knowledgePoints: {'k006'},
-    captions: ['先涂了 2 份', '又涂了 1 份', '一共 3 份', '每份大小没变，只数份数'],
-  ),
-  UnitConcept(
-    key: 'u07_pairing_a',
-    unitNo: 7,
-    knowledgePoints: {'k011'},
-    captions: ['2 件上衣，3 条裤子', '一件上衣配 3 种', '另一件也配 3 种', '每一步的选择数相乘'],
-  ),
-];
+/// 当前目录的概念动画清单（数据在 <版本>/<册>/concepts.json，MA-49-c）。
+List<UnitConcept> get unitConcepts => MathCatalogRegistry.current.concepts;
+
+/// 解析 concepts.json；格式不对时抛 [FormatException]。
+List<UnitConcept> parseUnitConcepts(String json) {
+  final root = jsonDecode(json);
+  final raw = root is Map<String, dynamic> ? root['concepts'] : null;
+  if (raw is! List) throw const FormatException('concepts 缺少 concepts 列表');
+  final seen = <String>{};
+  final out = <UnitConcept>[];
+  for (final c in raw) {
+    if (c is! Map<String, dynamic>) {
+      throw const FormatException('concept 必须是对象');
+    }
+    final key = c['key'];
+    final unitNo = c['unitNo'];
+    final kps = c['knowledgePoints'];
+    final caps = c['captions'];
+    if (key is! String || key.isEmpty || unitNo is! int) {
+      throw const FormatException('concept 缺少 key 或 unitNo');
+    }
+    if (!seen.add(key)) throw FormatException('概念键重复：$key');
+    if (kps is! List || kps.isEmpty) {
+      throw FormatException('概念 $key 缺少 knowledgePoints');
+    }
+    if (caps is! List || caps.length != 4) {
+      throw FormatException('概念 $key 的字幕必须是 4 镜');
+    }
+    out.add(
+      UnitConcept(
+        key: key,
+        unitNo: unitNo,
+        knowledgePoints: {for (final k in kps) k as String},
+        captions: [for (final t in caps) t as String],
+      ),
+    );
+  }
+  return List.unmodifiable(out);
+}
 
 /// 按清单键取概念动画；不存在返回 null。
 UnitConcept? unitConceptByKey(String key) {
@@ -108,11 +83,14 @@ UnitConcept? unitConceptByKey(String key) {
   return null;
 }
 
-final RegExp _itemIdRe = RegExp(r'\.u(\d+)\.(k\d+)$');
+final RegExp _itemSuffixRe = RegExp(r'^u(\d+)\.(k\d+)$');
 
 /// 题 id（如 math.g3.v1.u02.k002）对应的概念动画；没有则 null。
+/// 前缀取目录的 kpPrefix，不写死版本与册。
 UnitConcept? unitConceptForItem(String itemId) {
-  final m = _itemIdRe.firstMatch(itemId);
+  final prefix = '${MathCatalogRegistry.current.kpPrefix}.';
+  if (!itemId.startsWith(prefix)) return null;
+  final m = _itemSuffixRe.firstMatch(itemId.substring(prefix.length));
   if (m == null) return null;
   final unitNo = int.parse(m.group(1)!);
   for (final c in unitConcepts) {
