@@ -64,6 +64,9 @@ const refractionTextKeys = [
   'slotSep',
   'next',
   'toSettle',
+  'bendToward',
+  'bendAway',
+  'bendStraight',
 ];
 
 class RefractionData {
@@ -97,9 +100,9 @@ class RefractionData {
   }
 
   String bendOption(String bend) => switch (bend) {
-    'toward' => '向法线偏折',
-    'away' => '远离法线偏折',
-    _ => '不偏折',
+    'toward' => text('bendToward'),
+    'away' => text('bendAway'),
+    _ => text('bendStraight'),
   };
 
   bool isPredictionCorrect(RefractionPrediction p, int choice) =>

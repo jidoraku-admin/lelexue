@@ -57,6 +57,9 @@
     "slots": "槽位：{slots}",
     "slotSep": "、",
     "next": "下一题",
-    "toSettle": "结算"
+    "toSettle": "结算",
+    "bendToward": "向法线偏折",
+    "bendAway": "远离法线偏折",
+    "bendStraight": "不偏折"
   }
 }
