@@ -2,7 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/widgets/ui_kit.dart';
 
+import 'package:shared/daily_task/daily_task.dart';
+
 import 'auth.dart';
+import 'daily_task_card.dart';
 import 'identity.dart';
 import 'login_widgets.dart';
 import 'registry.dart';
@@ -59,11 +62,63 @@ class HubApp extends StatelessWidget {
   }
 }
 
-/// 入口页：登录状态条 + 五张学科卡片（契约第 1 节）。
-class HubHomePage extends StatelessWidget {
-  const HubHomePage({super.key, required this.auth});
+/// 入口页：登录状态条 + 今日任务卡 + 五张学科卡片（契约第 1 节、daily-task.md）。
+class HubHomePage extends StatefulWidget {
+  const HubHomePage({super.key, required this.auth, this.taskController});
 
   final AuthController auth;
+
+  /// 测试可注入；默认用注册表与本机进度存储。
+  final DailyTaskController? taskController;
+
+  @override
+  State<HubHomePage> createState() => _HubHomePageState();
+}
+
+class _HubHomePageState extends State<HubHomePage> {
+  late final DailyTaskController _tasks = widget.taskController ??
+      DailyTaskController(
+        modules: subjectRegistry,
+        storage: ProgressStorageHolder.current,
+      );
+
+  @override
+  void initState() {
+    super.initState();
+    widget.auth.addListener(_refreshTasks);
+    _refreshTasks();
+  }
+
+  @override
+  void dispose() {
+    widget.auth.removeListener(_refreshTasks);
+    if (widget.taskController == null) _tasks.dispose();
+    super.dispose();
+  }
+
+  void _refreshTasks() {
+    _tasks.refresh(widget.auth.userId ?? currentDevUserId(), widget.auth.stage);
+  }
+
+  void _startTask(DailyTaskOffer offer) {
+    final module = findSubject(offer.subject.wireName);
+    final userId = widget.auth.userId ?? currentDevUserId();
+    if (module == null || userId == null) return;
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (ctx) =>
+          module.build(
+            userId: userId,
+            stage: widget.auth.stage,
+            onExit: () => Navigator.of(ctx).popUntil((r) => r.isFirst),
+            initialTaskKey: offer.taskKey,
+            onTaskGroupDone: _tasks.onGroupDone,
+          ) ??
+          Scaffold(
+            appBar: AppBar(title: Text(module.displayName)),
+            body: Center(child: Text('${module.displayName}：入口待接入')),
+          ),
+    ));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +126,15 @@ class HubHomePage extends StatelessWidget {
       appBar: AppBar(title: const Text('乐乐学')),
       body: Column(
         children: [
-          LoginStatusBar(auth: auth),
+          LoginStatusBar(auth: widget.auth),
+          DailyTaskCard(
+            controller: _tasks,
+            onLogin: () => Navigator.of(context).push(MaterialPageRoute<void>(
+              builder: (_) =>
+                  SubjectLoginPage(auth: widget.auth, subjectName: '乐乐学'),
+            )),
+            onStart: _startTask,
+          ),
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
