@@ -64,6 +64,10 @@ void main() {
     await choose(t, 1); // 首次答错
     await choose(t, 0);
     await next(t);
+    // 组末再来一次：答错的题再出现一次。
+    expect(find.textContaining('再来一次'), findsOneWidget);
+    await choose(t, 0);
+    await next(t);
     expect(find.text('本次学会了：打招呼'), findsOneWidget);
     await t.pump(const Duration(seconds: 1));
   });
