@@ -38,7 +38,8 @@ const _words = [
   'hi', 'bye', 'she', 'he', 'they', 'you', 'find', 'use', 'my', 'have', //
   'i', 'your', 'his', 'her', 'this', 'can', 'need', 'some', 'too', 'what', //
   'am', 'is', 'it', 'a', 'and', 'sure', 'ok', 'or', 'are', 'but', //
-  'grandma', 'grandpa', 'me', 'that', 'family',
+  'grandma', 'grandpa', 'me', 'that', 'family', //
+  'for', 'has', 'so', 'often', 'play_with',
 ];
 
 void main() {
