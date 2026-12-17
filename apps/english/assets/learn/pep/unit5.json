@@ -1,0 +1,54 @@
+{
+  "source": "人教版（PEP，吴欣主编）三年级上册 Unit 5 The colourful world，按单元主题与已定稿的迁移设计自写，不含课本原文；课本页码与逐词核对待 EN-T-261 词表定稿后补，当前无 PDF 可对照",
+  "authored_by": "ai",
+  "edition": "pep",
+  "volume": "g3a",
+  "unit": "Unit 5",
+  "lessons": [
+    {
+      "lessonId": "u5-a",
+      "screens": [
+        {"type": "scene", "text": "下雨后天边出现了彩虹，灯灯和阿圆想知道每种颜色叫什么。"},
+        {"type": "vocab", "text": "先认三种颜色：blue 是蓝色，black 是黑色，white 是白色。", "words": ["blue", "black", "white"]},
+        {"type": "vocab", "text": "再认 orange 是橙色，what 是什么。", "words": ["orange", "what"]},
+        {"type": "pattern", "text": "想问颜色，用 What colour is it? 回答用 It's ___. 比如 It's blue.", "words": ["what", "blue"]},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "有人问 What colour is it?，天空是蓝色，应该说？", "options": ["It's blue.", "I like pink.", "Look at the tree."], "answer": 0, "replayScreen": 3}}
+      ],
+      "keyPoints": [
+        "blue 蓝，black 黑，white 白。",
+        "orange 是橙色。",
+        "What colour is it? 它是什么颜色？",
+        "回答用 It's ___."
+      ]
+    },
+    {
+      "lessonId": "u5-b",
+      "screens": [
+        {"type": "scene", "text": "阿圆打开一盒蜡笔，灯灯说：快看，还有好多颜色！"},
+        {"type": "vocab", "text": "先认三种颜色：pink 是粉色，purple 是紫色，brown 是棕色。", "words": ["pink", "purple", "brown"]},
+        {"type": "vocab", "text": "再认两个常用词：look 是看，like 是喜欢。", "words": ["look", "like"]},
+        {"type": "pattern", "text": "想说喜欢的颜色，用 I like ___. 想让别人看，用 Look at the ___.", "words": ["like", "look"]},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "你喜欢紫色，应该说？", "options": ["I like purple.", "It's black.", "What colour is it?"], "answer": 0, "replayScreen": 3}}
+      ],
+      "keyPoints": [
+        "pink 粉，purple 紫，brown 棕。",
+        "I like ___. 我喜欢___。",
+        "Look at the ___. 看那个___。"
+      ]
+    },
+    {
+      "lessonId": "u5-c",
+      "screens": [
+        {"type": "scene", "text": "灯灯和阿圆要把彩虹画下来，一边画一边把颜色说给大家听。"},
+        {"type": "vocab", "text": "回忆一下：blue、black、white、orange、pink。", "words": ["blue", "black", "white", "orange", "pink"]},
+        {"type": "pattern", "text": "先问 What colour is it? 再答 It's ___. 最后说 I like ___.", "words": ["what", "like"]},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "下面哪一个是颜色的名字？", "options": ["orange", "bus", "ball"], "answer": 0, "replayScreen": 1}}
+      ],
+      "keyPoints": [
+        "先问 What colour is it?",
+        "再答 It's ___.",
+        "最后说喜欢 I like ___."
+      ]
+    }
+  ]
+}
