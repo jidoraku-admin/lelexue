@@ -81,6 +81,49 @@ void main() {
     expect(done, 1);
   });
 
+  testWidgets('答错的题可进错题回收小关，回收通关不重复回调', (t) async {
+    var done = 0;
+    final cfg = buildRadicalPickConfig(_data(), (_) {}, lesson: 1);
+    await t.pumpWidget(
+      MaterialApp(
+        home: WorkshopPage(
+          lessonTitle: '第 1 课',
+          config: cfg,
+          onComplete: () => done++,
+        ),
+      ),
+    );
+    await t.tap(find.byKey(const ValueKey('tier-standard')));
+    await t.pumpAndSettle();
+    // 第一题故意选错一个干扰项。
+    final q = cfg.questions.first;
+    final wrong = q.options.firstWhere((o) => o.id != q.answer.id);
+    await t.tap(find.byKey(ValueKey('workshop-option-${wrong.id}')));
+    await t.pumpAndSettle();
+    var guard = 0;
+    while (find.byKey(const ValueKey('workshop-principle')).evaluate().isEmpty &&
+        guard++ < 50) {
+      final w = t.widget<Text>(find.byKey(const ValueKey('workshop-radical')));
+      final k = _data()
+          .cardsOfLesson(1)
+          .where((c) => c.radical == w.data)
+          .map((c) => ValueKey('workshop-option-${c.id}'))
+          .firstWhere((k) => find.byKey(k).evaluate().isNotEmpty);
+      await t.tap(find.byKey(k));
+      await t.pumpAndSettle();
+    }
+    expect(done, 1);
+    expect(find.byKey(const ValueKey('workshop-recycle')), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('workshop-recycle')));
+    await t.pumpAndSettle();
+    expect(find.text('已完成 0 / 1'), findsOneWidget);
+    await t.tap(find.byKey(ValueKey('workshop-option-${q.answer.id}')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('workshop-principle')), findsOneWidget);
+    expect(find.byKey(const ValueKey('workshop-recycle')), findsNothing);
+    expect(done, 1);
+  });
+
   testWidgets('入口：集齐知识卡后工坊开放，通关后「闯」灯亮', (t) async {
     final storage = InMemoryProgressStorage();
     final uid = UserId('u-workshop');

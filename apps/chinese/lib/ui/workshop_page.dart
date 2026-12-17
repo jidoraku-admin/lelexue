@@ -31,6 +31,9 @@ class _WorkshopPageState extends State<WorkshopPage> {
   WorkshopTier? _tier;
   RadicalPickSession? _session;
   final _used = <String>[];
+  // 本轮答错过的题（按答案去重，保序），通关后可进「错题回收小关」。
+  final _missed = <RadicalQuestion>[];
+  bool _recycling = false;
   String _feedback = '看偏旁，点选带这个偏旁的字';
 
   void _start(WorkshopTier t) {
@@ -42,6 +45,22 @@ class _WorkshopPageState extends State<WorkshopPage> {
       _tier = t;
       _session = RadicalPickSession(cfg, requeueOnWrong: true);
       _used.clear();
+      _missed.clear();
+      _recycling = false;
+    });
+  }
+
+  /// 错题回收小关：只把刚才答错过的题再来一小轮；不再触发通关回调。
+  void _startRecycle() {
+    final qs = List<RadicalQuestion>.of(_missed);
+    setState(() {
+      _session = RadicalPickSession(
+        RadicalPickConfig(questions: qs, onAnswer: widget.config.onAnswer),
+        requeueOnWrong: true,
+      );
+      _missed.clear();
+      _recycling = true;
+      _feedback = '把刚才没拿稳的再试一遍';
     });
   }
 
@@ -55,9 +74,12 @@ class _WorkshopPageState extends State<WorkshopPage> {
           _feedback = s.isComplete ? '工坊的活干完啦！' : '造好了，下一件！';
         case RadicalOutcome.wrong:
           _feedback = '再想想，这件还会再来一次';
+          if (!_missed.any((m) => m.answer.id == asked.answer.id)) {
+            _missed.add(asked);
+          }
       }
     });
-    if (s.isComplete) widget.onComplete?.call();
+    if (s.isComplete && !_recycling) widget.onComplete?.call();
   }
 
   @override
@@ -151,7 +173,7 @@ class _WorkshopPageState extends State<WorkshopPage> {
                             ),
                         ],
                       ),
-                    ] else
+                    ] else ...[
                       Card(
                         key: const ValueKey('workshop-principle'),
                         child: Padding(
@@ -162,6 +184,15 @@ class _WorkshopPageState extends State<WorkshopPage> {
                           ),
                         ),
                       ),
+                      if (_missed.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        OutlinedButton(
+                          key: const ValueKey('workshop-recycle'),
+                          onPressed: _startRecycle,
+                          child: Text('错题回收小关（${_missed.length} 题）'),
+                        ),
+                      ],
+                    ],
                   ],
                 ),
         ),
