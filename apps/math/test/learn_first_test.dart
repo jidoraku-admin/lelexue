@@ -185,6 +185,7 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(find.byKey(const Key('learn-back')), findsOneWidget);
+    expect(find.byKey(const Key('explain-card')), findsOneWidget);
     await _tap(tester, 'learn-back');
     expect(find.byKey(const Key('learn-screen')), findsOneWidget);
   });
