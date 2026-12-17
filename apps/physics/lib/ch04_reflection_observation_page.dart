@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'core/catalog.dart';
+
 import 'ch04_reflection_observation.dart';
 
 class Ch04ReflectionObservationPage extends StatefulWidget {
@@ -28,7 +30,9 @@ class _Ch04ReflectionObservationPageState
     final d = widget.data;
     final firstAngle = d.angles.first;
     return Scaffold(
-      appBar: AppBar(title: const Text('第四章 光现象 · 光的反射（观测）')),
+      appBar: AppBar(
+        title: Text('${PhysicsCatalog.current.unit(4).title} · 光的反射（观测）'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
