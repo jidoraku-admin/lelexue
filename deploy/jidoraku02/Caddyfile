@@ -18,7 +18,7 @@ http://:{$PROXY_PORT} {
 	handle @preflight {
 		header Access-Control-Allow-Origin {$WEB_ORIGIN}
 		header Access-Control-Allow-Methods "GET, POST, OPTIONS"
-		header Access-Control-Allow-Headers "Content-Type, Authorization"
+		header Access-Control-Allow-Headers "Content-Type, Authorization, X-Lelexue-Session-Token"
 		header Access-Control-Max-Age 600
 		header Vary Origin
 		respond 204
@@ -36,7 +36,7 @@ http://:{$PROXY_PORT} {
 		}
 	}
 
-	@dataplatform path /api/data-platform/analytics/events /api/data-platform/referral/rewards
+	@dataplatform path /api/data-platform/analytics/events /api/data-platform/referral/rewards /api/data-platform/mastery/events /api/data-platform/progress/sync
 	handle @dataplatform {
 		reverse_proxy 127.0.0.1:{$DATA_PLATFORM_PORT}
 	}

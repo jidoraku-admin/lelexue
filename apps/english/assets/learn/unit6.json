@@ -1,0 +1,53 @@
+{
+  "source": "Unit 6 Food 食物（学习目标、句型、小结）；依内容提要自写，不含课本原文",
+  "authored_by": "ai",
+  "unit": "Unit 6",
+  "lessons": [
+    {
+      "lessonId": "u6-l1",
+      "screens": [
+        {"type": "scene", "text": "晚饭时间到了，小老鼠把好吃的摆上桌，请家人吃。"},
+        {"type": "vocab", "text": "先认几样食物：蛋糕 cake、面包 bread、米饭 rice、面条 noodle、汤 soup。", "words": ["cake", "bread", "rice", "noodle", "soup"]},
+        {"type": "vocab", "text": "再认几样：鸡蛋 egg、鸡肉 chicken、鱼肉 fish、番茄 tomato、土豆 potato。", "words": ["egg", "chicken", "fish", "tomato", "potato"]},
+        {"type": "pattern", "text": "把词块拖进句子：Have some ___. 对方回答 Thank you.", "words": ["have", "food"]},
+        {"type": "check", "text": "小检查：请别人吃面包。", "check": {"prompt": "想请别人吃些面包，应该说？", "options": ["Have some bread.", "I like bread.", "Thank you."], "answer": 0, "replayScreen": 3}}
+      ],
+      "keyPoints": [
+        "请别人吃东西，说 Have some 加食物。",
+        "对方道谢，说 Thank you.",
+        "food 是食物，cake、bread 都是食物。",
+        "egg 是鸡蛋，fish 是鱼肉。"
+      ]
+    },
+    {
+      "lessonId": "u6-l2",
+      "screens": [
+        {"type": "scene", "text": "小牛说了自己喜欢的食物，也问了小老鼠想吃什么。"},
+        {"type": "vocab", "text": "hungry 是饿，dinner 是正餐，need 是需要，but 是但是。", "words": ["hungry", "dinner", "need", "but", "have"]},
+        {"type": "pattern", "text": "把词块拖进句子：I like ___. What do you want for dinner? 回答 I want ___.", "words": ["dinner", "need"]},
+        {"type": "check", "text": "小检查：说自己喜欢鱼。", "check": {"prompt": "想说“我喜欢鱼”，应该说？", "options": ["I like fish.", "I want soup.", "Thank you."], "answer": 0, "replayScreen": 1}}
+      ],
+      "keyPoints": [
+        "说喜欢吃什么，用 I like 加食物。",
+        "问晚饭想吃什么，说 What do you want?",
+        "回答用 I want 加食物。",
+        "hungry 是饿，肚子饿就想吃饭。"
+      ]
+    },
+    {
+      "lessonId": "u6-l3",
+      "screens": [
+        {"type": "scene", "text": "小牛不喜欢鱼，但是不能不礼貌。灯灯教他怎么说。"},
+        {"type": "vocab", "text": "vegetable 是蔬菜，What about ...? 是建议，tomatoes with eggs 是西红柿炒鸡蛋。", "words": ["vegetable", "What about ...?", "tomatoes with eggs", "need", "but"]},
+        {"type": "pattern", "text": "把词块拖进句子：Thank you. But I don't like fish. What about ___?", "words": ["but", "What about ...?"]},
+        {"type": "check", "text": "小检查：礼貌地拒绝。", "check": {"prompt": "不喜欢鱼，应该礼貌地说？", "options": ["Thank you. But I don't like fish.", "No!", "Sorry."], "answer": 0, "replayScreen": 1}}
+      ],
+      "keyPoints": [
+        "先谢谢，再说 But I don't like.",
+        "What about ___? 用来提出新建议。",
+        "need 是需要，You need vegetables.",
+        "but 表示转折，是但是。"
+      ]
+    }
+  ]
+}

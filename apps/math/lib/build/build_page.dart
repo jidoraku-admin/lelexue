@@ -50,14 +50,28 @@ class BuildPracticeLoader extends StatelessWidget {
   }
 }
 
+/// 搭建结束时给一句「你刚才用到的道理」（MA-46-e，B1）：对应本轮题型，不排名。
+String buildRuleSentence(List<BuildItem> items) {
+  final hasFill = items.any((e) => e.variant == 'B2');
+  final hasView = items.any((e) => e.variant != 'B2');
+  if (hasFill && hasView) {
+    return '先看上面和正面两个视图各说了什么，再数一数已有的块，补够就对了。';
+  }
+  if (hasFill) return '先数已经有几块，再用总数减去它，就知道还要补几块。';
+  return '从上面看告诉你哪一格有块，从正面看告诉你每列有几块，两个合起来就能搭对。';
+}
+
 class BuildPracticePage extends StatefulWidget {
   const BuildPracticePage({
     super.key,
     required this.items,
     this.tracker,
     this.onMasteryDrafts,
+    this.closingText,
   });
 
+  /// 全部做完后在小结下多显示的一句话（单元挑战用，MA-46-e）。
+  final String? closingText;
   final List<BuildItem> items;
   final MasteryTracker? tracker;
 
@@ -115,9 +129,28 @@ class _BuildPracticePageState extends State<BuildPracticePage> {
   Widget build(BuildContext context) {
     if (_index >= widget.items.length) {
       return Center(
-        child: Text(
-          '搭建练习完成！本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-          key: const Key('build-summary'),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '搭建练习完成！本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
+              key: const Key('build-summary'),
+            ),
+            const SizedBox(height: 12),
+            if (widget.closingText != null)
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  widget.closingText!,
+                  key: const Key('build-closing'),
+                ),
+              )
+            else
+              Text(
+                '你刚才用到的道理：${buildRuleSentence(widget.items)}',
+                key: const Key('build-rule'),
+              ),
+          ],
         ),
       );
     }

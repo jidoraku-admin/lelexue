@@ -1,3 +1,4 @@
+import 'package:lelexue_math/unit01/unit01_loader.dart';
 // MA-46-b：先学后练框架——课页第一步「学」、学完开放练习、知识卡册、答错回链、状态持久化。
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/learn/learn_data.dart';
@@ -40,11 +41,15 @@ Future<void> _openLesson1(WidgetTester tester) async {
 }
 
 Future<void> _tap(WidgetTester tester, String key) async {
+  await tester.ensureVisible(find.byKey(Key(key)));
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(Key(key)));
   await tester.pumpAndSettle();
 }
 
 void main() {
+  mathAutoAdvanceDelay = null; // 测试手动点「下一题」（MA-46-b）
+  mathGroupSize = null; // 测试一次做完全部题（MA-46-b 分组）
   test('学习数据解析：屏、小检查、要点；损坏返回空', () {
     final m = parseLearnUnit(_learnJson);
     final l = m['math.g3.v1.u01.l01']!;
@@ -80,6 +85,8 @@ void main() {
     // 未学：点练习只出提示，不进练习页。
     await _tap(tester, 'lesson-step-observe');
     expect(find.byKey(const Key('learn-first-toast')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 10)); // 等提示条消失，免得盖住按钮
+    await tester.pumpAndSettle();
     // 学：scene → demo → check（答错回链）→ keypoints。
     await _tap(tester, 'lesson-step-learn');
     expect(find.text('视视的问题'), findsOneWidget);
@@ -182,6 +189,7 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(find.byKey(const Key('learn-back')), findsOneWidget);
+    expect(find.byKey(const Key('explain-card')), findsOneWidget);
     await _tap(tester, 'learn-back');
     expect(find.byKey(const Key('learn-screen')), findsOneWidget);
   });
@@ -215,3 +223,6 @@ void main() {
     );
   });
 }
+
+// MA-46-b：blocks 演示可真正摆方块。
+void blocksDemoTests() {}

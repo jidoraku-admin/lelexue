@@ -13,7 +13,7 @@
 ai-gateway 只监听 127.0.0.1，不对外（ai-gateway.md 第 9 节）。
 ```
 
-- 对外只放行浏览器需要的接口：登录、会话刷新与登出、`accounts/{id}/` 下的 minor-state、playtime-config、entitlement、password，以及埋点与推荐奖励接收。建账号、管理类接口不对外，由本机 `seed-test-accounts.ps1` 调用。
+- 对外只放行浏览器需要的接口：登录、会话刷新与登出、`accounts/{id}/` 下的 minor-state、playtime-config、entitlement、password，以及埋点、推荐奖励、掌握事件与进度同步接收。建账号、管理类接口不对外，由本机 `seed-test-accounts.ps1` 调用。
 - 身份服务的服务密钥由代理以调用方 `web-gateway` 注入，不进前端。
 - 所有值都在 `<Runtime>\lelexue.env`（模板 `env.example`），代码与脚本里不写地址和密钥。迁移时换配置重新部署即可（0077 第 4 条）。
 
@@ -25,7 +25,7 @@ ai-gateway 只监听 127.0.0.1，不对外（ai-gateway.md 第 9 节）。
 ## 步骤
 
 1. 构建后端：各服务 `mvn -DskipTests package`；data-platform 与 ai-gateway 再 `mvn dependency:copy-dependencies -DincludeScope=runtime` 到 `<Runtime>\app\<服务>\lib`。
-2. 独立 MySQL：`mysqld --initialize-insecure --datadir=<Runtime>\mysql-data\data`，写 my.ini（端口 MYSQL_PORT、bind 127.0.0.1），建库 identity、data_platform 与同名用户。
+2. 独立 MySQL：`mysqld --initialize-insecure --datadir=<Runtime>\mysql-data\data`，写 my.ini（端口 MYSQL_PORT、bind 127.0.0.1），建库 identity、data_platform 与同名用户。身份库迁移完成后（第 3 步首次启动之后），给 data_platform 会话表的只读权限，供核对会话令牌：`GRANT SELECT (user_id, token_hash, expires_at, revoked_at) ON identity.identity_session TO 'data_platform'@'<主机>';`。
 3. 启动：`powershell -ExecutionPolicy Bypass -File start-services.ps1 -Runtime <Runtime> -Tools <Tools>`。
 4. 测试账号：`seed-test-accounts.ps1 -Runtime <Runtime> [-Org org01] [-Count 3]`，结果在 `<Runtime>\test-accounts.txt`。
 5. 前端：`build-web.ps1 -Out <Runtime>\web -ApiOrigin https://<API 域名> -Flutter <Tools>\flutter\bin\flutter.bat`（与 scripts/web/build_web.sh 同一契约；Windows 的 Git Bash 下跑 build_web.sh 会让 dart2js 崩溃），再 `wrangler pages deploy <Runtime>\web --project-name <Pages 项目> --branch main`。Pages 项目须是直接上传型（已有的 Git 自动构建项目不能直传）。
@@ -33,5 +33,4 @@ ai-gateway 只监听 127.0.0.1，不对外（ai-gateway.md 第 9 节）。
 
 ## 已知缺口（交各泳道）
 
-- data-platform 没有自带启动入口，这里的 `DataPlatformServer.java` 只做装配；`/api/data-platform/mastery/events`、`/progress/sync` 在服务端还没有接收端，前端发送失败会留在本地队列重试，不影响学习流程。
-- `accounts/{id}/...` 读接口目前不校验会话令牌，内部测试只用匿名编号，正式上线前需补会话校验（S-31）。
+- data-platform 没有自带启动入口，这里的 `DataPlatformServer.java` 只做装配。

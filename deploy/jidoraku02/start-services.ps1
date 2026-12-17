@@ -4,7 +4,7 @@
   - 运行配置读 <Runtime>\lelexue.env（变量见 env.example，不入仓库）。
   - 程序包在 <Runtime>\app\（identity.jar、data-platform.jar + lib、ai-gateway.jar + lib），由 build-services.ps1 生成。
   - 日志写 <Runtime>\logs\。已在运行的组件跳过（按端口判断）。
-  - ai-gateway 只在 CF_ACCOUNT_ID 与 CF_API_TOKEN 都配置时启动（0076：只处理合成数据）。
+  - ai-gateway 在配置了 Cloudflare（CF_ACCOUNT_ID 与 CF_API_TOKEN）或私有 AI 库（AI_COMPAT_BASE_URL）时启动（0076：不处理学生数据）。
   - cloudflared 只在 TUNNEL_TOKEN 配置时启动。
 #>
 param(
@@ -62,11 +62,11 @@ $dpCp = "$(Join-Path $app 'data-platform\data-platform.jar');$(Join-Path $app 'd
 Start-Component 'data-platform' ([int]$env:DATA_PLATFORM_PORT) $java @(
   '-cp', "`"$dpCp`"", "`"$(Join-Path $here 'DataPlatformServer.java')`"")
 
-# 4. ai-gateway（只在配置了 Cloudflare 账号与令牌时启动）
-if ($env:CF_ACCOUNT_ID -and $env:CF_API_TOKEN) {
+# 4. ai-gateway（配置了 Cloudflare 或私有 AI 库时启动）
+if (($env:CF_ACCOUNT_ID -and $env:CF_API_TOKEN) -or $env:AI_COMPAT_BASE_URL) {
   $gwCp = "$(Join-Path $app 'ai-gateway\ai-gateway.jar');$(Join-Path $app 'ai-gateway\lib')\*"
   Start-Component 'ai-gateway' ([int]$env:AI_GATEWAY_PORT) $java @('-cp', "`"$gwCp`"", 'jidoraku.lelexue.aigateway.GatewayMain')
-} else { Write-Host 'ai-gateway 跳过：未配置 CF_ACCOUNT_ID / CF_API_TOKEN' }
+} else { Write-Host 'ai-gateway 跳过：未配置 CF_ACCOUNT_ID / CF_API_TOKEN 或 AI_COMPAT_BASE_URL' }
 
 # 5. 反向代理
 Start-Component 'proxy' ([int]$env:PROXY_PORT) (Join-Path $Tools 'caddy\caddy.exe') @(

@@ -17,6 +17,12 @@ final String unit01AssetPath = unitSpecFor(1)!.dataFile!;
 final String unit01PackageAssetPath = packageAssetPath(unit01AssetPath);
 
 /// 按单元号加载并作答（MA-30）；单元配置来自 [mathUnitManifest]。
+/// 答对后自动进下一题的等待时长（MA-46-b）；测试可置空以手动点「下一题」。
+Duration? mathAutoAdvanceDelay = const Duration(milliseconds: 1200);
+
+/// 一组题数（MA-46-b：一组约 5 分钟，按每题约 30 秒取 10 题）；测试可置空。
+int? mathGroupSize = 10;
+
 class Unit01Loader extends StatefulWidget {
   const Unit01Loader({
     super.key,
@@ -28,7 +34,17 @@ class Unit01Loader extends StatefulWidget {
     this.guideOpening,
     this.learnLesson,
     this.onBackToLearn,
+    this.initialIndex = 0,
+    this.onPositionChanged,
+    this.onItemResult,
   });
+
+  /// 每题首次作答回调（题号，是否答对），用于错题本（MA-46-e）。
+  final void Function(String itemId, bool correct)? onItemResult;
+
+  /// 续做位置与保存回调（MA-46-b，A3）。
+  final int initialIndex;
+  final void Function(int index)? onPositionChanged;
 
   /// 本课学习数据与答错回链（MA-46-b）。
   final LearnLesson? learnLesson;
@@ -133,9 +149,14 @@ class _Unit01LoaderState extends State<Unit01Loader> {
             startInApply: widget.applyOnly,
             guideOpening: widget.guideOpening,
             learnLesson: widget.learnLesson,
+            autoAdvanceDelay: mathAutoAdvanceDelay,
+            initialIndex: widget.initialIndex,
+            onPositionChanged: widget.onPositionChanged,
+            groupSize: mathGroupSize,
             onBackToLearn: widget.onBackToLearn,
             spec: unitSpecFor(widget.unitNo),
             onMasteryDrafts: widget.onMasteryDrafts,
+            onItemResult: widget.onItemResult,
           ),
         );
       },

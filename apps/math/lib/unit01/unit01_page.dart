@@ -1,5 +1,7 @@
 // 第 1 单元「观察物体」的作答界面（学科内实现，#3）。
 // 两种玩法共用一个界面：显示题干与选项，作答后给出对错反馈。
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 
@@ -28,7 +30,28 @@ class Unit01Page extends StatefulWidget {
     this.guideOpening,
     this.learnLesson,
     this.onBackToLearn,
+    this.autoAdvanceDelay,
+    this.groupSize,
+    this.initialIndex = 0,
+    this.onPositionChanged,
+    this.onItemResult,
   });
+
+  /// 一组题数（MA-46-b：一组约 5 分钟）；为空则一次做完全部。
+  /// 每题作答即记入掌握度，中途离开不丢进度；一组做完可「再来一组」。
+  final int? groupSize;
+
+  /// 续做位置（MA-46-b，A3）：从第几题继续；越界时夹到合法范围。
+  final int initialIndex;
+
+  /// 题号变化时回调（做完一组回 0），上层据此保存，随时退出不丢进度。
+  final void Function(int index)? onPositionChanged;
+
+  /// 每道题首次作答后回调（题号，是否答对），上层据此维护错题本（MA-46-e）。
+  final void Function(String itemId, bool correct)? onItemResult;
+
+  /// 答对后自动进下一题的等待时长（MA-46-b）；为空则不自动进（仍可点「下一题」）。
+  final Duration? autoAdvanceDelay;
 
   /// 本课学习数据（MA-46-b）：答错时可「回到学习」，结算页显示「本次学会了」。
   final LearnLesson? learnLesson;
@@ -79,6 +102,9 @@ class _Unit01PageState extends State<Unit01Page> {
   /// 连击：连续一次答对的题数（答错归零；不闪烁、无倒计时，0043）。
   int _streak = 0;
 
+  /// 连续答错题数（只数首次作答；答对归零）。达 2 提示「先看一遍学习」。
+  int _wrongRun = 0;
+
   /// 本组已答对的题号（「本次学会了」小结用）。
   final Set<String> _learned = {};
 
@@ -99,6 +125,16 @@ class _Unit01PageState extends State<Unit01Page> {
   void initState() {
     super.initState();
     _applyPhase = widget.startInApply;
+    final n = (widget.startInApply ? widget.applyItems : widget.items).length;
+    final start = n == 0 ? 0 : widget.initialIndex.clamp(0, n - 1);
+    final size = widget.groupSize;
+    if (!widget.startInApply && size != null && size > 0) {
+      // 续做位置是全部题里的序号；分组时折算为「组起点＋组内序号」。
+      _groupStart = start ~/ size * size;
+      _index = start - _groupStart;
+    } else {
+      _index = start;
+    }
     _maybeConcept();
   }
 
@@ -107,8 +143,8 @@ class _Unit01PageState extends State<Unit01Page> {
     _concept = null;
     _unitConcept = null;
     if (_applyPhase) return;
-    if (!widget.showConcepts || _index >= widget.items.length) return;
-    final item = widget.items[_index];
+    if (!widget.showConcepts || _index >= _base.length) return;
+    final item = _base[_index];
     if (item.game == 'observe_choice') {
       // MA-04-i：k002 并排计数、k005 遮挡、k006 六个面，各自答题前播一次。
       final uc = unitConceptForItem(item.id);
@@ -146,14 +182,50 @@ class _Unit01PageState extends State<Unit01Page> {
   /// false：1★ 题；true：应用挑战（2★）。
   bool _applyPhase = false;
 
+  Timer? _autoTimer;
+
   /// 本组末尾再来一次（A2）：首次答错的题各追加一次到队尾；重做不计入掌握度。
   final List<Unit01Item> _retry = [];
   final Set<String> _requeued = {};
 
+  /// 当前组在 [Unit01Page.items] 中的起点。
+  int _groupStart = 0;
+
+  List<Unit01Item> get _base {
+    if (_applyPhase) return widget.applyItems;
+    final size = widget.groupSize;
+    if (size == null || size <= 0) return widget.items;
+    final end = (_groupStart + size).clamp(0, widget.items.length);
+    return widget.items.sublist(_groupStart, end);
+  }
+
+  int get _remaining => _applyPhase || widget.groupSize == null
+      ? 0
+      : widget.items.length - (_groupStart + _base.length);
+
+  void _nextGroup() {
+    setState(() {
+      _groupStart += _base.length;
+      _retry.clear();
+      _index = 0;
+      _feedback = null;
+      _guide = ShishiState.idle;
+      _solved = false;
+      _recorded = false;
+      _maybeConcept();
+    });
+  }
+
   List<Unit01Item> get _items => [
-    ..._applyPhase ? widget.applyItems : widget.items,
+    ..._base,
     ..._retry.where((i) => _applyPhase == widget.applyItems.contains(i)),
   ];
+
+  @override
+  void dispose() {
+    _autoTimer?.cancel();
+    super.dispose();
+  }
 
   void _startApply() {
     setState(() {
@@ -170,8 +242,7 @@ class _Unit01PageState extends State<Unit01Page> {
 
   void _answer(Unit01Item item, String choice) {
     final correct = judgeChoice(item, choice);
-    final isRetry =
-        _index >= (_applyPhase ? widget.applyItems : widget.items).length;
+    final isRetry = _index >= _base.length;
     if (!correct &&
         !isRetry &&
         widget.learnLesson != null &&
@@ -181,13 +252,25 @@ class _Unit01PageState extends State<Unit01Page> {
     }
     if (!_recorded && !isRetry) {
       _streak = correct ? _streak + 1 : 0;
+      _wrongRun = correct ? 0 : _wrongRun + 1;
       _recorded = true;
       final tracker = _applyPhase ? _applyTracker : _tracker;
       tracker.record(item.id, correct);
+      widget.onItemResult?.call(item.id, correct);
       final drafts = tracker.takeNewDrafts();
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
-    if (correct) _learned.add(item.id);
+    if (correct) {
+      _learned.add(item.id);
+      final delay = widget.autoAdvanceDelay;
+      if (delay != null) {
+        final at = _index;
+        _autoTimer?.cancel();
+        _autoTimer = Timer(delay, () {
+          if (mounted && _index == at && _solved) _next();
+        });
+      }
+    }
     setState(() {
       _solved = correct;
       _guide = correct ? ShishiState.cheer : ShishiState.wrong;
@@ -203,7 +286,21 @@ class _Unit01PageState extends State<Unit01Page> {
     return i < 0 ? 0 : i;
   }
 
+  /// 随时停：跳到本阶段小结；已作答的题早已记入掌握度。
+  void _pause() {
+    _autoTimer?.cancel();
+    setState(() {
+      _index = _items.length;
+      _feedback = null;
+      _guide = ShishiState.idle;
+      _solved = false;
+      _concept = null;
+      _unitConcept = null;
+    });
+  }
+
   void _next() {
+    _autoTimer?.cancel();
     setState(() {
       _index++;
       _feedback = null;
@@ -212,6 +309,11 @@ class _Unit01PageState extends State<Unit01Page> {
       _recorded = false;
       _maybeConcept();
     });
+    if (_applyPhase == widget.startInApply) {
+      final total = (_applyPhase ? widget.applyItems : widget.items).length;
+      final global = _applyPhase ? _index : _groupStart + _index;
+      widget.onPositionChanged?.call(global >= total ? 0 : global);
+    }
   }
 
   @override
@@ -252,6 +354,14 @@ class _Unit01PageState extends State<Unit01Page> {
               '本次学会了 ${_learned.length} 个知识点',
               key: const Key('learned-summary'),
             ),
+            if (_remaining > 0) ...[
+              const SizedBox(height: 16),
+              ElevatedButton(
+                key: const Key('math-next-group'),
+                onPressed: _nextGroup,
+                child: Text('再来一组（还剩 $_remaining 题，随时可停）'),
+              ),
+            ],
             if (widget.applyItems.isNotEmpty) ...[
               const SizedBox(height: 16),
               ElevatedButton(
@@ -327,17 +437,47 @@ class _Unit01PageState extends State<Unit01Page> {
               ],
             ),
             const SizedBox(height: 16),
+            // 随时可停（A3）：作答已逐题记入掌握度，先到这里直接看小结，不丢进度。
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                key: const Key('practice-pause'),
+                onPressed: _pause,
+                child: const Text('先到这里'),
+              ),
+            ),
             if (_streak >= 2) ...[
               Text('连击 $_streak', key: const Key('streak')),
               const SizedBox(height: 8),
             ],
             if (_feedback != null) ...[
-              Text(
-                _feedback!,
-                key: const Key('feedback'),
-                style: const TextStyle(fontSize: 16),
-              ),
+              // 答错直接翻出讲解卡（不出失败画面，0043）；答对仍是一句话。
+              if (_solved)
+                Text(
+                  _feedback!,
+                  key: const Key('feedback'),
+                  style: const TextStyle(fontSize: 16),
+                )
+              else
+                Card(
+                  key: const Key('explain-card'),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Text(
+                      _feedback!,
+                      key: const Key('feedback'),
+                      style: const TextStyle(fontSize: 16),
+                    ),
+                  ),
+                ),
               const SizedBox(height: 8),
+              if (!_solved &&
+                  _wrongRun >= 2 &&
+                  widget.learnLesson != null &&
+                  widget.onBackToLearn != null) ...[
+                const Text('连着两题没答对，先看一遍学习再来，不着急。', key: Key('wrong-run-hint')),
+                const SizedBox(height: 8),
+              ],
               if (!_solved &&
                   widget.learnLesson != null &&
                   widget.onBackToLearn != null) ...[
