@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/question.dart';
-import 'package:lelexue_chemistry/content/chemistry_content.dart';
 
 import 'unit1_fixture.dart';
 
