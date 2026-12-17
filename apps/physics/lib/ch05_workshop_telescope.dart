@@ -93,6 +93,16 @@ const telescopeTextKeys = [
   'gapBest',
   'summaryRight',
   'summaryWrong',
+  'workshopTitle',
+  'submitPredict',
+  'gapChip',
+  'gapResult',
+  'gapClear',
+  'gapSlightlyBlurred',
+  'gapBlurred',
+  'doneStars',
+  'predictOk',
+  'predictOff',
 ];
 
 TelescopeData parseTelescopeData(String source) {
@@ -183,10 +193,10 @@ GapQuality gapQuality(int offset) {
   return GapQuality.blurred;
 }
 
-String gapText(GapQuality q) => switch (q) {
-  GapQuality.clear => '清晰',
-  GapQuality.slightlyBlurred => '稍模糊',
-  GapQuality.blurred => '模糊',
+String gapText(TelescopeData d, GapQuality q) => switch (q) {
+  GapQuality.clear => d.text('gapClear'),
+  GapQuality.slightlyBlurred => d.text('gapSlightlyBlurred'),
+  GapQuality.blurred => d.text('gapBlurred'),
 };
 
 /// 档位显示的间距（厘米，取整）。
