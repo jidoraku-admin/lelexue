@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+
+import 'toc_fixture.dart';
+
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lelexue_chinese/data/progress_sync.dart';
@@ -155,6 +158,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: buildSubjectEntry(
+          tocLoader: testTocLoader,
           userId: uid,
           subject: SubjectCode.chinese,
           onExit: () {},

@@ -2,6 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+
+import 'toc_fixture.dart';
+
 import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/entry.dart';
 import 'package:lelexue_chinese/ui/match_page.dart';
@@ -93,6 +96,7 @@ void main() {
         MaterialApp(
           home: Builder(
             builder: (context) => buildSubjectEntry(
+              tocLoader: testTocLoader,
               userId: UserId('u-test'),
               subject: SubjectCode.chinese,
               onExit: () => exits.add(1),
