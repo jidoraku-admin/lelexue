@@ -25,9 +25,22 @@ class FirstAnswer {
 }
 
 class LevelRun {
-  LevelRun(this.level);
+  LevelRun(this.level) : _questions = List.of(level.questions);
 
   final Level level;
+
+  /// 本组题目：原题之后，首次答错的题在组末追加一次「再来一次」（A2，不计分）。
+  final List<Question> _questions;
+  bool _retryAppended = false;
+
+  /// 原题数；之后的题为「再来一次」。
+  int get baseCount => level.questions.length;
+
+  /// 本组总题数（含组末再来一次的题）。
+  int get totalCount => _questions.length;
+
+  /// 当前是否在组末「再来一次」。
+  bool get inRetry => index >= baseCount && !finished;
   int index = 0;
   int firstTryCorrect = 0;
   final List<Question> missed = [];
@@ -55,8 +68,8 @@ class LevelRun {
   /// 首次即答对、但用过卡的题数：通过线照算，星级判定里扣除。
   int _cardFirstTryCorrect = 0;
 
-  Question get current => level.questions[index];
-  bool get finished => index >= level.questions.length;
+  Question get current => _questions[index];
+  bool get finished => index >= _questions.length;
 
   /// 对当前题使用技能卡。已答对或已用过则无效，返回是否生效。
   bool useSkillCard() {
@@ -79,6 +92,13 @@ class LevelRun {
     final ok = choice == q.answer;
     lastChoice = choice;
     lastCorrect = ok;
+    final retry = index >= baseCount;
+    if (retry) {
+      // 组末再来一次：只给讲解与反馈，不计分、不入掌握记录。
+      _wrongOnCurrent = _wrongOnCurrent || !ok;
+      feedback = ok ? '正确！' : q.explanation;
+      return ok;
+    }
     if (!_wrongOnCurrent) {
       firstAnswers.add(
         FirstAnswer(
@@ -122,6 +142,10 @@ class LevelRun {
   void next() {
     if (!lastCorrect) return;
     index++;
+    if (index == baseCount && !_retryAppended) {
+      _retryAppended = true;
+      _questions.addAll(missed);
+    }
     lastCorrect = false;
     lastChoice = null;
     feedback = null;

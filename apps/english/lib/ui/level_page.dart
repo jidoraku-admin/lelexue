@@ -286,7 +286,7 @@ class _LevelPageState extends State<LevelPage> {
 
   Widget _question(BuildContext context) {
     final q = run.current;
-    final total = run.level.questions.length;
+    final total = run.totalCount;
     final theme = Theme.of(context);
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
@@ -295,7 +295,13 @@ class _LevelPageState extends State<LevelPage> {
         children: [
           LinearProgressIndicator(value: run.index / total),
           const SizedBox(height: 8),
-          Text('第 ${run.index + 1} / $total 题', textAlign: TextAlign.right),
+          Text(
+            run.inRetry
+                ? '再来一次 ${run.index - run.baseCount + 1} / ${total - run.baseCount}'
+                : '第 ${run.index + 1} / $total 题',
+            key: const ValueKey('question-counter'),
+            textAlign: TextAlign.right,
+          ),
           const SizedBox(height: 16),
           if (_isDialogue && _speaker != null)
             _Dialogue(
