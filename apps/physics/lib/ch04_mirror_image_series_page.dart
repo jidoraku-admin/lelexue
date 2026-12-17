@@ -1,6 +1,7 @@
 // 第四章「平面镜成像」观测关整关流程（PH-404）：预测并对照，再答 5 道小题，结算 2★。
 import 'core/catalog.dart';
 import 'core/physics_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'ch04_mirror_image_observation.dart';
@@ -77,7 +78,7 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
               child: ElevatedButton(
                 key: const Key('mirror-series-start'),
                 onPressed: () => setState(() => _inQuiz = true),
-                child: const Text('开始小题'),
+                child: Text(d.text('startQuiz')),
               ),
             ),
         ],
@@ -86,10 +87,14 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
     if (_q >= d.questions.length) {
       final stars = mirrorStars(_predictionOk, _correct, d.questions.length);
       return Scaffold(
-        appBar: AppBar(title: Text('$_ttlName · 结算')),
+        appBar: AppBar(title: Text(d.text('settle', {'title': _ttlName}))),
         body: Center(
           child: Text(
-            '小题答对 $_correct / ${d.questions.length}，获得 $stars★',
+            d.text('result', {
+              'correct': _correct,
+              'total': d.questions.length,
+              'stars': stars,
+            }),
             key: const Key('mirror-series-result'),
           ),
         ),
@@ -97,7 +102,15 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
     }
     final q = d.questions[_q];
     return Scaffold(
-      appBar: AppBar(title: Text('$_ttlName · 小题 ${_q + 1}/${d.questions.length}')),
+      appBar: AppBar(
+        title: Text(
+          d.text('quizTitle', {
+            'title': _ttlName,
+            'n': _q + 1,
+            'total': d.questions.length,
+          }),
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -116,8 +129,8 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
           if (_picked != null) ...[
             Text(
               q.isCorrect(_picked!)
-                  ? '答对了。'
-                  : '再想想：正确答案是 ${q.options[q.answer]}。',
+                  ? d.text('correct')
+                  : d.text('wrong', {'answer': q.options[q.answer]}),
             ),
             ElevatedButton(
               key: const Key('mirror-series-next'),
@@ -125,7 +138,11 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
                 _q++;
                 _picked = null;
               }),
-              child: Text(_q == d.questions.length - 1 ? '结算' : '下一题'),
+              child: Text(
+                _q == d.questions.length - 1
+                    ? d.text('toSettle')
+                    : d.text('next'),
+              ),
             ),
           ],
         ],
