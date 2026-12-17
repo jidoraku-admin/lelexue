@@ -30,7 +30,9 @@ const _words = [
   'tomato', 'potato', 'soup', 'drink', 'fruit', //
   'vegetable', 'food', 'dinner', 'friend', 'dad', //
   'stand_up', 'sit_down', 'mum', 'miss', 'mr', 'hungry', 'buy', 'make', //
-  'cute', 'tomatoes_with_eggs',
+  'cute', 'tomatoes_with_eggs', //
+  'hello', 'goodbye', 'good_morning', 'good_night', 'happy_birthday', //
+  'thank_you', 'sorry', 'look', 'yes', 'no',
 ];
 
 void main() {
