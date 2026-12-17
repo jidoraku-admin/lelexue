@@ -28,12 +28,12 @@ class Ch01BossPage extends StatefulWidget {
 enum _Phase { challenge, failed, remediation, cleared }
 
 class _Ch01BossPageState extends State<Ch01BossPage> {
-  /// 本章目录项（第 1 章）：章名与章号标签读目录，不写死。
-  CatalogUnit get _unit => PhysicsCatalog.current.unit(1);
-
   _Phase _phase = _Phase.challenge;
   late BossAttempt _attempt = BossAttempt(widget.questions);
   int _index = 0;
+
+  /// 本章目录项（第一章）：章名与章号标签读目录，不写死。
+  CatalogUnit get _unit => PhysicsCatalog.current.unit(1);
   int? _chosen;
 
   List<BossPoint> _weak = const [];

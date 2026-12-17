@@ -6,11 +6,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'ch03_boss_logic.dart';
+import 'core/catalog.dart';
 import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
 import 'story/rest_reminder_banner.dart';
 import 'story/story_chain.dart';
-import 'core/catalog.dart';
 
 class Ch03BossPage extends StatefulWidget {
   const Ch03BossPage({
@@ -33,12 +33,12 @@ class Ch03BossPage extends StatefulWidget {
 enum _Phase { challenge, failed, remediation, cleared }
 
 class _Ch03BossPageState extends State<Ch03BossPage> {
-  /// 本章目录项（第 3 章）：章名与章号标签读目录，不写死。
-  CatalogUnit get _unit => PhysicsCatalog.current.unit(3);
-
   _Phase _phase = _Phase.challenge;
   late Ch03BossAttempt _attempt = Ch03BossAttempt(widget.questions);
   int _index = 0;
+
+  /// 本章目录项（第三章）：章名与章号标签读目录，不写死。
+  CatalogUnit get _unit => PhysicsCatalog.current.unit(3);
   int? _chosen;
 
   List<Ch03BossPoint> _weak = const [];
