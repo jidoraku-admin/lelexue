@@ -1,0 +1,55 @@
+name: 英语听选题缺失音频补齐（Piper，决定 0068，EN-T-276）
+
+# 手动触发：扫描英语题库 listen_choose 题，用开源离线 Piper 为 audio_index.json 缺的句子生成音频并更新索引，推分支开 PR。
+# 不使用付费 TTS、不需要 API Key。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.LOOP_GH_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装 Piper
+        run: pip install piper-tts
+
+      - name: 下载声线模型（Piper 公开仓库）
+        run: |
+          mkdir -p voices
+          python -m piper.download_voices --download-dir voices en_US-amy-medium
+          ls -l voices
+
+      - name: 生成缺失音频
+        run: |
+          cd scripts/english
+          python3 gen_missing_audio.py --model "$GITHUB_WORKSPACE/voices/en_US-amy-medium.onnx"
+
+      - name: 推送分支并开 PR
+        run: |
+          if git diff --quiet -- apps/english/assets/audio && [ -z "$(git ls-files --others --exclude-standard apps/english/assets/audio)" ]; then
+            echo "没有缺失音频，不开 PR。"; exit 0
+          fi
+          branch="feat/english-listen-audio-${GITHUB_RUN_ID}"
+          git config user.name "claude[bot]"
+          git config user.email "noreply@anthropic.com"
+          git checkout -b "$branch"
+          git add apps/english/assets/audio
+          git commit -m "feat(english): 补齐听选题缺失音频（Piper，EN-T-276，Refs #3435）"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "feat(english): 补齐听选题缺失音频（EN-T-276，Refs #3435）" \
+            --body "由 english-listen-audio 工作流用 Piper（en_US-amy-medium）为题库 listen_choose 题缺的句子生成音频并更新 audio_index.json。依据决定 0068；EN-T-276 ①。"
