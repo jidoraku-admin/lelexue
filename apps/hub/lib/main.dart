@@ -25,7 +25,10 @@ Future<void> main() async {
   await installPersistentProgressStorage();
   runApp(HubApp(
     auth: AuthController(HttpAuthClient(baseUrl: _identityBaseUrl)),
-    editionMemory: PrefsEditionMemory(await SharedPreferences.getInstance()),
+    editionMemory: SyncedEditionMemory(
+      PrefsEditionMemory(await SharedPreferences.getInstance()),
+      ProgressStorageHolder.current,
+    ),
   ));
 }
 
@@ -93,7 +96,7 @@ String? _arg(RouteSettings settings, String key) {
   return null;
 }
 
-/// 入口页：登录状态条 + 今日任务卡 + 五张学科卡片（契约第 1 节、daily-task.md）。
+/// 入口页：顶栏账号区 + 今日任务卡 + 五张学科卡片（契约第 1 节、daily-task.md）。
 class HubHomePage extends StatefulWidget {
   const HubHomePage({super.key, required this.auth, this.taskController});
 
@@ -154,10 +157,12 @@ class _HubHomePageState extends State<HubHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('乐乐学')),
+      appBar: AppBar(
+        title: const Text('乐乐学'),
+        actions: [HubAccountActions(auth: widget.auth)],
+      ),
       body: Column(
         children: [
-          LoginStatusBar(auth: widget.auth),
           DailyTaskCard(
             controller: _tasks,
             onLogin: () => Navigator.of(context).push(MaterialPageRoute<void>(
@@ -243,6 +248,21 @@ class _SubjectEntryPageState extends State<SubjectEntryPage> {
       widget.module.hasEntry ? widget.catalogLoader(widget.module) : Future.value(null);
   VolumeChoice? _picked;
   bool _choosing = false;
+  Future<EditionCatalog?>? _restored;
+  String? _restoredFor;
+
+  /// 目录读好后，再按登录用户取回已同步的选择（本地没有时才取）。
+  Future<EditionCatalog?> _catalogWithMemory(UserId userId) {
+    if (_restored != null && _restoredFor == userId.value) return _restored!;
+    _restoredFor = userId.value;
+    return _restored = _catalog.then((c) async {
+      if (c != null) {
+        await widget.memory
+            .restore(userId.value, widget.module.code.wireName);
+      }
+      return c;
+    });
+  }
 
   Widget _placeholder() => Scaffold(
         appBar: AppBar(title: Text(widget.module.displayName)),
@@ -262,7 +282,7 @@ class _SubjectEntryPageState extends State<SubjectEntryPage> {
           return SubjectLoginPage(auth: auth, subjectName: module.displayName);
         }
         return FutureBuilder<EditionCatalog?>(
-          future: _catalog,
+          future: _catalogWithMemory(userId),
           builder: (context, snap) {
             if (snap.connectionState != ConnectionState.done) {
               return const Scaffold(

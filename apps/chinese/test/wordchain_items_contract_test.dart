@@ -1,3 +1,5 @@
+import 'package:lelexue_chinese/data/asset_paths.dart';
+import 'volume_paths.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -12,13 +14,13 @@ const _registry = <String, String>{'chinese.word_chain': 'multi'};
 void main() {
   final items =
       ((jsonDecode(
-                File('../../docs/data/chinese-g3a-unit1-wordchain-items.json')
+                File('$testDocsDataDir/chinese-$defaultChineseVolume-unit1-wordchain-items.json')
                     .readAsStringSync(),
               ) as Map<String, dynamic>)['items']
               as List)
           .cast<Map<String, dynamic>>();
   final chars = jsonDecode(
-    File('../../docs/data/chinese-g3a-unit1-chars.json').readAsStringSync(),
+    File('$testDocsDataDir/chinese-$defaultChineseVolume-unit1-chars.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final lessonChars = <int, Set<String>>{
     for (final l in (chars['lessons'] as List).cast<Map>())

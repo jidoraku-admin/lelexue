@@ -45,7 +45,7 @@ void main() {
         reason: '登录后应原地进入数学');
     Navigator.of(tester.element(find.byType(math.MathEntry))).pop();
     await tester.pumpAndSettle();
-    expect(find.text('学生已登录'), findsOneWidget);
+    expect(find.byKey(const Key('me-menu')), findsOneWidget);
   });
 
   testWidgets('学科登录页登录失败显示错误并留在登录页', (tester) async {
@@ -79,6 +79,8 @@ void main() {
     await tester.enterText(find.byKey(const Key('login-name')), 'kid1');
     await tester.enterText(find.byKey(const Key('login-password')), 'pw');
     await tester.tap(find.byKey(const Key('login-submit')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('me-menu')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('logout')));
     await tester.pumpAndSettle();

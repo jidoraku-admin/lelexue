@@ -1,3 +1,4 @@
+import 'package:lelexue_chinese/data/asset_paths.dart';
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -5,7 +6,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// CH-69-e（T3）：第 4～10 章剧情、配图与配音稿核对，原 story_ch4～ch10 七个测试
+/// CH-69-e（T3）：第 1～10 章剧情、配图与配音稿核对，原 story_ch1～ch10 十个测试
 /// 合并为按章清单遍历的参数化测试。章清单取自数据目录里的 chinese-story-chN.json，
 /// 新增章只放数据，不再新增测试文件。
 void main() {
@@ -15,18 +16,17 @@ void main() {
       .map((e) => RegExp(r'chinese-story-ch(\d+)\.json$').firstMatch(e.path))
       .whereType<RegExpMatch>()
       .map((m) => int.parse(m.group(1)!))
-      .where((n) => n >= 4)
       .toList()
     ..sort();
   final lists = jsonDecode(
-    File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync(),
+    File('$testDocsDataDir/chinese-$defaultChineseVolume-char-lists.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final tableChars =
       (lists['shiziBiao_p109_p111'] as String) +
       (lists['xiezibiao_p112_p113'] as String);
 
-  test('章清单覆盖第 4～10 章', () {
-    expect(chapters, [4, 5, 6, 7, 8, 9, 10]);
+  test('章清单覆盖第 1～10 章', () {
+    expect(chapters, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 
   for (final n in chapters) {
@@ -36,10 +36,21 @@ void main() {
       final story = jsonDecode(docs.readAsStringSync()) as Map<String, dynamic>;
       final lines = (story['lines'] as List).cast<String>();
 
-      test('docs 与 assets 正文逐字节一致，章号 $n，6 行', () {
+      test('docs 与 assets 正文逐字节一致，章号 $n，行数合规', () {
         expect(asset.readAsStringSync(), docs.readAsStringSync());
         expect(story['chapter'], n);
-        expect(lines.length, 6);
+        // 第 1～3 章为 8～9 行长章，第 4 章起每章 6 行。
+        if (n >= 4) expect(lines.length, 6);
+        expect(lines.length, greaterThanOrEqualTo(6));
+      });
+
+      test('本章生字（若有）全部在正文出现', () {
+        final newChars = story['newChars'] as String?;
+        if (newChars == null) return;
+        final text = lines.join();
+        final missing =
+            newChars.split('').where((c) => !text.contains(c)).toList();
+        expect(missing, isEmpty);
       });
 
       test('正文用字属字表或豁免名单', () {
@@ -57,7 +68,9 @@ void main() {
         expect(bad, isEmpty);
       });
 
+      // 第 1 章配音稿为旧版结构（含朗读行），不与正文逐行对应，沿用原测试不核对。
       test('配音稿与正文逐行一致，且每镜有一张静图', () {
+        if (n == 1) return;
         final m = jsonDecode(
           File('../../docs/data/chinese-story-ch$n-voice-manifest.json')
               .readAsStringSync(),

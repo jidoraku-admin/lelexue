@@ -100,3 +100,17 @@ const gardenStoryAsset = 'assets/data/story-ch05-garden.json';
 /// 读取显微花园故事的全部段（读取或格式失败时抛异常）。
 Future<List<StorySegment>> loadGardenStory() async =>
     parseStorySegments(await loadPhysicsString(gardenStoryAsset));
+
+/// 镜子迷宫故事文件（第四章，PH-406）。
+const mirrorMazeStoryAsset = 'assets/data/story-ch04-mirror-maze.json';
+
+/// 读取镜子迷宫故事的全部段（读取或格式失败时抛异常）。
+Future<List<StorySegment>> loadMirrorMazeStory() async =>
+    parseStorySegments(await loadPhysicsString(mirrorMazeStoryAsset));
+
+/// 赛道测速故事文件（第一章，PH-114）。
+const raceStoryAsset = 'assets/data/story-ch01-race.json';
+
+/// 读取赛道测速故事的全部段（读取或格式失败时抛异常）。
+Future<List<StorySegment>> loadRaceStory() async =>
+    parseStorySegments(await loadPhysicsString(raceStoryAsset));

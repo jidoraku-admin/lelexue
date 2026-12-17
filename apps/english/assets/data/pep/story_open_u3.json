@@ -1,0 +1,30 @@
+{
+  "unit": 3,
+  "title": "Our animal friends",
+  "note": "EN-T-271：PEP 三上第 3 单元故事开场，情节自写，不用课文（0003/0012）；英文句以 EN-T-261 词表定稿为准，定稿后核对微调。",
+  "segments": [
+    {
+      "title": "动物朋友来敲门",
+      "cues": [
+        {
+          "shot": "o3-1",
+          "en": "",
+          "zh": "团团的院子里来了几位毛茸茸的客人。",
+          "seconds": 8
+        },
+        {
+          "shot": "o3-2",
+          "en": "Look at the rabbit!",
+          "zh": "看，小兔子！",
+          "seconds": 10
+        },
+        {
+          "shot": "o3-3",
+          "en": "",
+          "zh": "它们都想认识新朋友。",
+          "seconds": 8
+        }
+      ]
+    }
+  ]
+}

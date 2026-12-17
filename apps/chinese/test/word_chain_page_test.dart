@@ -1,3 +1,4 @@
+import 'package:lelexue_chinese/data/asset_paths.dart';
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -31,7 +32,7 @@ void main() {
     expect(
       File('$testVolumeDir/chinese-unit1-wordchain-items.json')
           .readAsStringSync(),
-      File('../../docs/data/chinese-g3a-unit1-wordchain-items.json')
+      File('$testDocsDataDir/chinese-$defaultChineseVolume-unit1-wordchain-items.json')
           .readAsStringSync(),
     );
   });
