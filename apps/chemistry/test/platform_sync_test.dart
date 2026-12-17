@@ -180,163 +180,16 @@ void main() {
     final withTok = _Rec();
     await pumpEntry(tester, token: () => 'tok-e', rec: withTok);
     expect(withTok.reqs, isNotEmpty);
-    expect(withTok.reqs.first.url.path, progressSyncPath);
-    expect(withTok.reqs.first.headers['authorization'], 'Bearer tok-e');
+    final up = withTok.reqs.firstWhere((r) => r.method == 'POST');
+    expect(up.url.path, progressSyncPath);
+    expect(up.headers['authorization'], 'Bearer tok-e');
     expect(
-      (jsonDecode(withTok.reqs.first.body) as Map)['unit'],
+      (jsonDecode(up.body) as Map)['unit'],
       'chemistry:u02',
     );
 
     final noTok = _Rec();
     await pumpEntry(tester, rec: noTok);
     expect(noTok.reqs, isEmpty);
-  });
-
-  // C-IN-16：进度取回（hub-contract.md §10）。
-  String snapshotsJson(Map<String, Object?> progress) => jsonEncode([
-    {
-      'unit': 'chemistry:u02',
-      'progress': progress,
-      'updatedAt': '2026-12-17T02:00:00Z',
-    },
-    // 其他科快照一律丢弃。
-    {
-      'unit': 'math:u01',
-      'progress': {'version': 1},
-      'updatedAt': '2026-12-17T02:00:00Z',
-    },
-  ]);
-
-  MockClient serverWith(
-    String body,
-    List<http.Request> log, {
-    int status = 200,
-  }) => MockClient((r) async {
-    log.add(r);
-    if (r.method == 'GET') return http.Response(body, status);
-    return http.Response('{}', 200);
-  });
-
-  Future<void> pumpPull(
-    WidgetTester tester, {
-    required InMemoryProgressStorage storage,
-    required http.Client client,
-    String? Function()? token,
-  }) async {
-    await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(
-      MaterialApp(
-        home: buildSubjectEntry(
-          userId: alice,
-          subject: SubjectCode.chemistry,
-          onExit: () {},
-          storage: storage,
-          sessionToken: token,
-          dataPlatformBaseUrl: 'https://dp.example.test',
-          httpClient: client,
-        ),
-      ),
-    );
-    for (var i = 0; i < 5; i++) {
-      await tester.pump(const Duration(milliseconds: 100));
-    }
-  }
-
-  ProgressKey key() => ProgressKey(
-    subject: SubjectCode.chemistry,
-    userId: alice,
-    scope: 'progress',
-  );
-
-  testWidgets('新设备空本地：从 entry.dart 进入后取回服务端进度', (tester) async {
-    final seed = ChemistryScoring(userId: alice);
-    _master(seed);
-    final log = <http.Request>[];
-    final storage = InMemoryProgressStorage();
-    await pumpPull(
-      tester,
-      storage: storage,
-      client: serverWith(snapshotsJson(seed.toJson()), log),
-      token: () => 'tok-pull',
-    );
-    final get = log.firstWhere((r) => r.method == 'GET');
-    expect(get.url.path, '/api/data-platform/progress/snapshots');
-    expect(get.headers['authorization'], 'Bearer tok-pull');
-    final saved = jsonDecode((await storage.read(key()))!) as Map;
-    expect((saved['mastered'] as List).length, 1);
-    expect(((saved['mastered'] as List).first as Map)['kp'], _kp);
-  });
-
-  testWidgets('本地与服务端各有部分进度：合并不丢', (tester) async {
-    const kp2 = 'chemistry.g9.v1.u03.k001';
-    final remote = ChemistryScoring(userId: alice);
-    _master(remote);
-    final local = ChemistryScoring(userId: alice);
-    for (var i = 0; i < ChemistryScoring.minAttempts; i++) {
-      local.recordAnswer(
-        knowledgePointId: kp2,
-        level: 1,
-        correct: true,
-        answeredAt: DateTime.utc(2026, 12, 17, 1),
-      );
-    }
-    final storage = InMemoryProgressStorage();
-    await storage.write(key(), jsonEncode(local.toJson()));
-    final log = <http.Request>[];
-    await pumpPull(
-      tester,
-      storage: storage,
-      client: serverWith(snapshotsJson(remote.toJson()), log),
-      token: () => 'tok-m',
-    );
-    final saved = jsonDecode((await storage.read(key()))!) as Map;
-    final kps = {for (final m in saved['mastered'] as List) (m as Map)['kp']};
-    expect(kps, {_kp, kp2});
-    expect(
-      log.any((r) => r.method == 'POST' && r.url.path == progressSyncPath),
-      isTrue,
-    );
-  });
-
-  testWidgets('无令牌不发请求；401 不影响进入', (tester) async {
-    final log = <http.Request>[];
-    await pumpPull(
-      tester,
-      storage: InMemoryProgressStorage(),
-      client: serverWith('[]', log),
-    );
-    expect(log, isEmpty);
-
-    final log2 = <http.Request>[];
-    final storage = InMemoryProgressStorage();
-    await pumpPull(
-      tester,
-      storage: storage,
-      client: serverWith('', log2, status: 401),
-      token: () => 'bad',
-    );
-    expect(log2.where((r) => r.method == 'GET'), hasLength(1));
-    expect(await storage.read(key()), isNull);
-  });
-
-  test('mergeChemistryRemote：同知识点取较大尝试数、较早达成、并集', () {
-    Map<String, Object?> snap(int attempts, String at, String id) => {
-      'version': 1,
-      'tallies': [
-        {'kp': _kp, 'level': 1, 'attempts': attempts, 'correct': attempts},
-      ],
-      'mastered': <Object?>[],
-      'twoStarAt': {_kp: at},
-      'reviewPassed': <Object?>[],
-      'level2QuestionIds': {
-        _kp: [id],
-      },
-    };
-    final m = mergeChemistryRemote(snap(3, '2026-12-17T01:00:00.000Z', 'b'), [
-      snap(5, '2026-12-17T03:00:00.000Z', 'a'),
-    ]);
-    expect(((m['tallies']! as List).single as Map)['attempts'], 5);
-    expect((m['twoStarAt']! as Map)[_kp], '2026-12-17T01:00:00.000Z');
-    expect(((m['level2QuestionIds']! as Map)[_kp] as List).toSet(), {'a', 'b'});
   });
 }

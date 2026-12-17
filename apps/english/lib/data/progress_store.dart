@@ -37,14 +37,21 @@ class ProgressStore {
     }
   }
 
-  Future<void> save(Progress progress) async {
+  Future<void> save(Progress progress) => saveMerged(progress);
+
+  /// 保存；[pendingSync] 为 false 时清除待同步标记（服务端取回合并后与服务端一致，EN-T-257）。
+  Future<void> saveMerged(Progress progress, {bool pendingSync = true}) async {
     final prefs = await SharedPreferences.getInstance();
     final current = prefs.getString(key);
     if (current != null && _parse(current) != null) {
       await prefs.setString(backupKey, current);
     }
     await prefs.setString(key, jsonEncode(progress.toJson()));
-    await prefs.setBool(dirtyKey, true);
+    if (pendingSync) {
+      await prefs.setBool(dirtyKey, true);
+    } else {
+      await prefs.remove(dirtyKey);
+    }
   }
 
   /// 是否有尚未同步的本地改动。
