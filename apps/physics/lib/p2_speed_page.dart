@@ -1,6 +1,5 @@
 // 第一章 P2「测量小车的平均速度」页面：输入「数值 + 单位」，用 speed_answer.dart 判题。
 import 'core/catalog.dart';
-
 import 'package:material_ui/material_ui.dart';
 
 import 'concept/concept_player.dart';

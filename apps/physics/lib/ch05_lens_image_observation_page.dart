@@ -1,7 +1,6 @@
 // 第五章「凸透镜成像的规律」观测关页面：先预测档位 A 的成像性质，调节至少 3 档后对照。
 // 模拟当前用 widget 回退绘制（设计 2.2：S-12-d 未登记时回退 widget）。
 import 'core/catalog.dart';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
