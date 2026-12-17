@@ -23,12 +23,39 @@ class MirrorQuestion {
   bool isCorrect(int choice) => choice == answer;
 }
 
+/// 整关流程页文案键（PH-IN-24：文案在数据文件 texts 中，缺键解析即报错）。
+const mirrorTextKeys = [
+  'startQuiz',
+  'settle',
+  'quizTitle',
+  'result',
+  'correct',
+  'wrong',
+  'next',
+  'toSettle',
+];
+
 class MirrorData {
-  const MirrorData(this.distances, this.readings, this.questions);
+  const MirrorData(
+    this.distances,
+    this.readings,
+    this.questions, [
+    this.texts = const {},
+  ]);
 
   final List<int> distances;
   final List<MirrorReading> readings;
   final List<MirrorQuestion> questions;
+
+  /// 整关流程页文案（键见 [mirrorTextKeys]；占位符写成花括号包名字）。
+  final Map<String, String> texts;
+
+  /// 取文案并代入占位符。
+  String text(String key, [Map<String, Object> args = const {}]) {
+    var t = texts[key]!;
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
 
   MirrorReading readingFor(int object) =>
       readings.firstWhere((r) => r.object == object);
@@ -40,6 +67,13 @@ class MirrorData {
 
 MirrorData parseMirrorData(String source) {
   final j = jsonDecode(source) as Map<String, dynamic>;
+  final texts = {
+    for (final e in (j['texts'] as Map<String, dynamic>).entries)
+      e.key: e.value as String,
+  };
+  for (final k in mirrorTextKeys) {
+    if (!texts.containsKey(k)) throw FormatException('texts 缺少 $k');
+  }
   return MirrorData(
     [for (final a in j['distances'] as List) (a as num).toInt()],
     [
@@ -57,6 +91,7 @@ MirrorData parseMirrorData(String source) {
           for (final o in q['options'] as List) o as String,
         ], (q['answer'] as num).toInt()),
     ],
+    texts,
   );
 }
 
