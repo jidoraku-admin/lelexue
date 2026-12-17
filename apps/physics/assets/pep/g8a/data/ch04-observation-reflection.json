@@ -7,6 +7,23 @@
     {"incident": 45, "reflected": 45},
     {"incident": 60, "reflected": 60}
   ],
+  "texts": {
+    "obsTitle": "{title}（观测）",
+    "obsIntro": "灯灯：激光笔射向平面镜，图中灰线是法线。先预测，提交后不可更改。（情境为界面模拟）",
+    "relLess": "反射角小于入射角",
+    "relEqual": "反射角等于入射角",
+    "relGreater": "反射角大于入射角",
+    "predictedAsk": "你的预测：{relation}。入射角为 {angle}° 时，反射角是多少？",
+    "degLabel": "{deg}°",
+    "adjustHint": "调节入射角（至少试 2 档）：",
+    "protractor": "量角器：入射角 {incident}°，反射角 {reflected}°",
+    "compare": "对照预测",
+    "degCorrect": "度数预测正确。",
+    "degWrong": "度数预测与读数不一致，可再挑战，不扣经验。",
+    "fact": "反射角等于入射角，入射光线、反射光线和法线在同一平面内。",
+    "concCorrect": "预测正确。{fact}",
+    "concWrong": "预测与读数不一致。{fact} 想一想：法线是哪条线？"
+  },
   "questions": [
     {"q": "入射角为 30° 时，反射角是多少？", "options": ["15°", "30°", "60°", "90°"], "answer": 1},
     {"q": "反射角与入射角的大小关系是？", "options": ["反射角小于入射角", "反射角大于入射角", "反射角等于入射角", "没有关系"], "answer": 2},
