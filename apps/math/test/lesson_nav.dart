@@ -3,11 +3,6 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_math/build/angle_page.dart';
-import 'package:lelexue_math/build/build_page.dart';
-import 'package:lelexue_math/build/fraction_page.dart';
-import 'package:lelexue_math/build/length_page.dart';
-import 'package:lelexue_math/build/occlusion_page.dart';
 import 'package:lelexue_math/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
@@ -37,8 +32,6 @@ MathEntry mathEntryForTest({
   bool unlockAllLessons = true,
   Map<String, String> extraAssets = const {},
 }) {
-  Future<String> Function() file(String path) =>
-      () async => File(path).readAsStringSync();
   return MathEntry(
     userId: userId,
     onExit: onExit ?? () {},
@@ -50,11 +43,6 @@ MathEntry mathEntryForTest({
         (f.startsWith('assets/pep/g3a/learn/')
             ? '{"lessons":[]}'
             : File(f).readAsStringSync()),
-    loadBuildSource: file(buildItemsAssetPath),
-    loadOcclusionSource: file(occlusionItemsAssetPath),
-    loadLengthSource: file(lengthItemsAssetPath),
-    loadFractionSource: file(fractionItemsAssetPath),
-    loadAngleSource: file(angleItemsAssetPath),
     playIsland1Intro: playIsland1Intro,
     playIsland2Unlock: playIsland2Unlock,
     unlockAllLessons: unlockAllLessons,

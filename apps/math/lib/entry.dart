@@ -110,11 +110,6 @@ class MathEntry extends StatefulWidget {
     required this.onExit,
     this.loadUnit01Source,
     this.loadAsset,
-    this.loadBuildSource,
-    this.loadOcclusionSource,
-    this.loadLengthSource,
-    this.loadFractionSource,
-    this.loadAngleSource,
     this.storage,
     this.masterySender,
     this.sessionToken,
@@ -149,20 +144,10 @@ class MathEntry extends StatefulWidget {
   /// 各单元题目与 2★ 应用题的读取方式（按资源路径）；为空时用包内资源。测试可替换。
   final Future<String> Function(String dataFile)? loadAsset;
 
-  /// 方块搭建题数据读取方式（MA-13）；为空则用包内资源。
-  final Future<String> Function()? loadBuildSource;
 
-  /// B3 找被挡住方块题数据读取方式（MA-13）；为空则用包内资源。
-  final Future<String> Function()? loadOcclusionSource;
 
-  /// B4 条块搭长度题数据读取方式（MA-13）；为空则用包内资源。
-  final Future<String> Function()? loadLengthSource;
 
-  /// B5 分块拼分数题数据读取方式（MA-13）；为空则用包内资源。
-  final Future<String> Function()? loadFractionSource;
 
-  /// B6 角卡拼搭题数据读取方式（MA-13）；为空则用包内资源。
-  final Future<String> Function()? loadAngleSource;
 
   /// 首次进入第 1 岛时播放入岛过场（MA-02-c，可跳过）；测试可关闭。
   final bool playIsland1Intro;
@@ -407,10 +392,12 @@ class _MathEntryState extends State<MathEntry> {
     Future<String> pkg(String path) =>
         rootBundle.loadString(packageAssetPath(path));
     // 步骤数据由目录的 stepFiles 决定；该单元没有这一步时返回 null。
-    Future<String>? step(String key, Future<String> Function()? override) {
+    // 测试可经 loadAsset 按路径注入；否则读包内资源。
+    Future<String>? step(String key) {
       final f = spec?.stepFiles[key];
       if (f == null) return null;
-      return (override ?? () => pkg(f))();
+      final inject = widget.loadAsset;
+      return inject != null ? inject(f) : pkg(f);
     }
 
     switch (kind) {
@@ -425,15 +412,15 @@ class _MathEntryState extends State<MathEntry> {
         final f = spec?.applyDataFile;
         return f == null ? null : read(f);
       case LessonStepKind.build:
-        return step('build', widget.loadBuildSource);
+        return step('build');
       case LessonStepKind.occlusion:
-        return step('occlusion', widget.loadOcclusionSource);
+        return step('occlusion');
       case LessonStepKind.length:
-        return step('length', widget.loadLengthSource);
+        return step('length');
       case LessonStepKind.angle:
-        return step('angle', widget.loadAngleSource);
+        return step('angle');
       case LessonStepKind.fraction:
-        return step('fraction', widget.loadFractionSource);
+        return step('fraction');
     }
   }
 
