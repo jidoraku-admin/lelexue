@@ -76,8 +76,9 @@ class PhysicsCatalog {
     this.volume,
     this.root,
     this.levelsIndex,
-    this.units,
-  );
+    this.units, {
+    this.legacyProgress = true,
+  });
 
   final String edition;
   final String volume;
@@ -86,6 +87,12 @@ class PhysicsCatalog {
   final String root;
   final String levelsIndex;
   final List<CatalogUnit> units;
+
+  /// 本册是否继承旧版（无版本、册）进度键：只有默认册继承，其他册从空进度开始（PH-IN-25）。
+  final bool legacyProgress;
+
+  /// 进度与掌握记录的版本册后缀，如 `pep.g8a`（用于存储 scope，见 [progressScope]）。
+  String get scopeSuffix => '$edition.$volume';
 
   static PhysicsCatalog? _current;
 
@@ -111,12 +118,17 @@ class PhysicsCatalog {
     final editions = PhysicsEditions.parse(
       await read(PhysicsEditions.editionsAsset),
     );
+    final source = await read(editions.catalogAsset(edition, volume));
+    final probe = parse(source);
     return _current ??= parse(
-      await read(editions.catalogAsset(edition, volume)),
+      source,
+      legacyProgress:
+          probe.edition == editions.defaultEdition &&
+          probe.volume == editions.defaultVolume,
     );
   }
 
-  static PhysicsCatalog parse(String source) {
+  static PhysicsCatalog parse(String source, {bool legacyProgress = true}) {
     final m = jsonDecode(source) as Map<String, dynamic>;
     final units = <CatalogUnit>[
       for (final u in (m['units'] as List).cast<Map<String, dynamic>>())
@@ -164,6 +176,7 @@ class PhysicsCatalog {
       m['root'] as String,
       m['levelsIndex'] as String,
       units,
+      legacyProgress: legacyProgress,
     );
   }
 

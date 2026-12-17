@@ -118,23 +118,45 @@ class ChapterProgress {
   }
 }
 
+/// 进度存储：scope 带版本与册（`chapters.<版本>.<册>`），旧键 `chapters` 保留不删（PH-IN-25）。
+/// 未指定版本册时只读写旧键（旧调用兼容）；指定后新键无数据且 [legacy] 为真时，
+/// 从旧键迁移一份到新键（旧键本身不改，回退旧版本不丢进度）。
 class ChapterProgressRepository {
-  ChapterProgressRepository(this._storage, {required this.userId});
+  ChapterProgressRepository(
+    this._storage, {
+    required this.userId,
+    this.scopeSuffix,
+    this.legacy = true,
+  });
 
   final ProgressStorage _storage;
   final UserId userId;
 
-  ProgressKey get _key => ProgressKey(
-    subject: SubjectCode.physics,
-    userId: userId,
-    scope: 'chapters',
-  );
+  /// 版本册后缀（如 `pep.g8a`）；空表示沿用旧键。
+  final String? scopeSuffix;
+
+  /// 是否允许从旧键迁移（仅默认册）。
+  final bool legacy;
+
+  static const legacyScope = 'chapters';
+
+  ProgressKey _keyOf(String scope) =>
+      ProgressKey(subject: SubjectCode.physics, userId: userId, scope: scope);
+
+  ProgressKey get _key =>
+      _keyOf(scopeSuffix == null ? legacyScope : '$legacyScope.$scopeSuffix');
 
   Future<ChapterProgress> load() async {
     try {
-      final raw = await _storage.read(_key);
-      return (raw == null ? null : ChapterProgress.tryParse(raw)) ??
-          const ChapterProgress();
+      var raw = await _storage.read(_key);
+      var migrated = false;
+      if (raw == null && scopeSuffix != null && legacy) {
+        raw = await _storage.read(_keyOf(legacyScope));
+        migrated = raw != null;
+      }
+      final p = raw == null ? null : ChapterProgress.tryParse(raw);
+      if (p != null && migrated) await _storage.write(_key, p.toJson());
+      return p ?? const ChapterProgress();
     } catch (_) {
       return const ChapterProgress();
     }
