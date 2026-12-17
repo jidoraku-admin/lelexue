@@ -22,6 +22,15 @@ void main() {
     }
   });
 
+  test('偏折选项文案来自数据：改 texts 即改文案', () {
+    expect(data.bendOption('toward'), '向法线偏折');
+    final changed = parseRefractionData(
+      src.replaceAll('"bendToward": "向法线偏折"', '"bendToward": "靠近法线偏折"'),
+    );
+    expect(changed.bendOption('toward'), '靠近法线偏折');
+    expect(changed.bendOption('away'), data.bendOption('away'));
+  });
+
   test('每题 4 槽位、6 部件（2 个干扰项），引擎可启动', () {
     expect(data.builds.length, 2);
     for (final b in data.builds) {
