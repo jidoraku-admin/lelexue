@@ -46,6 +46,15 @@ UnitQuestionSet loadUnitFixture(int unit) {
   );
 }
 
+/// 测试用：E4 题组与 E2、E4 安全提示（H-10，数据文件）。
+final UnitQuestionSet _e4Fixture = parseUnitQuestions(
+  File('assets/rj/g9a/data/chemistry_unit2_e4_questions.json')
+      .readAsStringSync(),
+);
+final List<Question> e4Questions = _e4Fixture.of('U2-E4');
+final String e2SafetyNotice = loadUnitFixture(2).notice('E2');
+final String e4SafetyNotice = _e4Fixture.notice('E4');
+
 /// 测试用：从数据文件装入向导台词（H-11，台词不在 Dart 中）。
 void installGuideFixture() {
   ChemistryGuides.current = ChemistryGuides.parse(
