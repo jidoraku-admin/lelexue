@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><title>阿圆指着红色的一道彩虹</title>
+<rect width="1280" height="720" fill="#e3f4fb"/><rect y="560" width="1280" height="160" fill="#7ccf6a"/>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M310 560 A330 330 0 0 1 970 560" fill="none" stroke="#e84a4a" stroke-width="30"/><path d="M344 560 A296 296 0 0 1 936 560" fill="none" stroke="#ff9f3a" stroke-width="30"/><path d="M378 560 A262 262 0 0 1 902 560" fill="none" stroke="#ffd84a" stroke-width="30"/><path d="M412 560 A228 228 0 0 1 868 560" fill="none" stroke="#5cc45c" stroke-width="30"/><path d="M446 560 A194 194 0 0 1 834 560" fill="none" stroke="#4a9ae8" stroke-width="30"/><path d="M480 560 A160 160 0 0 1 800 560" fill="none" stroke="#9a6ae0" stroke-width="30"/>
+<ellipse cx="260" cy="560" rx="80" ry="36" fill="#fff"/><ellipse cx="1020" cy="560" rx="80" ry="36" fill="#fff"/>
+<circle cx="640" cy="230" r="14" fill="#e84a4a"/><g transform="translate(300 330) scale(1.6)">
+<path d="M150 170 C205 165 215 110 190 80 C180 95 170 110 165 130 C160 85 150 60 120 58 C150 75 150 120 140 150 Z" fill="#d9864a"/>
+<ellipse cx="105" cy="158" rx="46" ry="38" fill="#e8995a"/><ellipse cx="105" cy="164" rx="24" ry="22" fill="#fbe3c0"/>
+<circle cx="66" cy="50" r="22" fill="#e8995a"/><circle cx="66" cy="52" r="11" fill="#f7b98c"/>
+<circle cx="142" cy="50" r="22" fill="#e8995a"/><circle cx="142" cy="52" r="11" fill="#f7b98c"/>
+<circle cx="104" cy="92" r="46" fill="#e8995a"/>
+<ellipse cx="86" cy="88" rx="13" ry="16" fill="#fff"/><ellipse cx="122" cy="88" rx="13" ry="16" fill="#fff"/>
+<circle cx="89" cy="92" r="7" fill="#2b2118"/><circle cx="125" cy="92" r="7" fill="#2b2118"/>
+<ellipse cx="104" cy="108" rx="6" ry="4.5" fill="#2b2118"/>
+<rect x="101" y="118" width="6" height="10" rx="2" fill="#fff" stroke-width="3"/>
+<circle cx="66" cy="150" r="10" fill="#fbe3c0"/><circle cx="146" cy="150" r="10" fill="#fbe3c0"/></g>
+</g>
+</svg>
