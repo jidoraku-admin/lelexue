@@ -133,8 +133,10 @@ Widget buildSubjectEntry({
   ChineseProgressSync? progressSync,
   String edition = defaultChineseEdition,
   String volume = defaultChineseVolume,
+  Future<List<ConceptAnimation>> Function()? animationLoader,
 }) {
   return ChineseEntry(
+    animationLoader: animationLoader,
     edition: edition,
     volume: volume,
     userId: userId,
@@ -189,7 +191,11 @@ class ChineseEntry extends StatefulWidget {
     this.unlockAll = chineseUnlockAll,
     this.edition = defaultChineseEdition,
     this.volume = defaultChineseVolume,
+    this.animationLoader,
   });
+
+  /// 概念动画脚本读取（缺省读本册目录数据；测试可注入）。
+  final Future<List<ConceptAnimation>> Function()? animationLoader;
 
   /// 版本、册编码（缺省当前册）；数据在 `assets/<版本>/<册>/`（CH-69-c）。
   final String edition;
@@ -249,6 +255,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
   late final Future<ChineseMastery> _mastery = widget.masteryLoader();
   ChineseMastery? _m;
   ChineseKnowledgeMap _kp = const ChineseKnowledgeMap.empty();
+  List<ConceptAnimation> _anims = const [];
   late final ChineseMasteryPublisher _publisher = ChineseMasteryPublisher(
     userId: widget.userId,
     sender: widget.masterySender ?? (_) async => throw StateError('no sender'),
@@ -283,6 +290,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
     _mastery.then((m) {
       if (mounted) setState(() => _m = m);
     }, onError: (_) {});
+    (widget.animationLoader ??
+            () => loadConceptAnimations(null, widget.edition, widget.volume))()
+        .then((a) {
+          if (mounted) setState(() => _anims = a);
+        }, onError: (_) {});
     widget.knowledgeMapLoader().then((k) {
       if (mounted) setState(() => _kp = k);
     }, onError: (_) {});
@@ -525,7 +537,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
     final done = lesson == null
         ? (_done[_unit]?.contains(step) ?? false)
         : lessonStepDone(_done[_unit] ?? const {}, lesson, step);
-    final anim = conceptAnimationFor(step);
+    final anim = conceptAnimationFor(_anims, step);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
