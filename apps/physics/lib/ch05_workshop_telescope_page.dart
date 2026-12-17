@@ -54,7 +54,11 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('${PhysicsCatalog.current.unit(5).chapterLabel} 工坊 · ${_d.title}（3★）')),
+      appBar: AppBar(
+        title: Text(
+          '${PhysicsCatalog.current.unit(5).chapterLabel} ${_d.text('workshopTitle', {'title': _d.title})}',
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -102,7 +106,7 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
           onPressed: _predict == null
               ? null
               : () => setState(() => _predictSubmitted = true),
-          child: const Text('提交预测'),
+          child: Text(_d.text('submitPredict')),
         )
       else
         Text(
@@ -122,7 +126,9 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
         children: [
           for (final o in _d.gapOffsets)
             ChoiceChip(
-              label: Text('${gapCm(_objFocal, _eyeFocal, o)} 厘米'),
+              label: Text(
+                _d.text('gapChip', {'gap': gapCm(_objFocal, _eyeFocal, o)}),
+              ),
               selected: _gap == o,
               onSelected: (_) => setState(() => _gap = o),
             ),
@@ -130,8 +136,7 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
       ),
       if (_gap != null)
         Text(
-          '间距 ${gapCm(_objFocal, _eyeFocal, _gap!)} 厘米：'
-          '${gapText(gapQuality(_gap!))}。'
+          '${_d.text('gapResult', {'gap': gapCm(_objFocal, _eyeFocal, _gap!), 'quality': gapText(_d, gapQuality(_gap!))})}'
           '${_gap == 0 ? _d.text('gapBest') : ''}',
         ),
     ];
@@ -166,7 +171,11 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
     final ok = _predict != null && predictionMatches(_predict!, r);
     final stars = telescopeStars(attempt: _attempt, predictionOk: ok);
     return Text(
-      '工坊完成！本关 $stars★（搭建第 $_attempt 次通过，预测${ok ? '正确' : '有偏差'}）。',
+      _d.text('doneStars', {
+        'stars': stars,
+        'attempt': _attempt,
+        'predict': _d.text(ok ? 'predictOk' : 'predictOff'),
+      }),
       key: const Key('w5-stars'),
     );
   }
