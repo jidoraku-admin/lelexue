@@ -31,17 +31,39 @@ class _WorkshopPageState extends State<WorkshopPage> {
   WorkshopTier? _tier;
   RadicalPickSession? _session;
   final _used = <String>[];
+  final _wrong = <String>{};
+  List<RadicalQuestion> _pool = const [];
+  bool _recycle = false;
   String _feedback = '看偏旁，点选带这个偏旁的字';
 
   void _start(WorkshopTier t) {
+    _pool = workshopQuestionsFor(t, widget.config.questions);
+    _begin(_pool, tier: t, recycle: false);
+  }
+
+  /// 错题回收小关：只重做本关答错过的题，不再回调通关。
+  void _startRecycle() {
+    final qs = workshopRecycleQuestions(_pool, _wrong);
+    if (qs.isEmpty) return;
+    _begin(qs, tier: _tier, recycle: true);
+  }
+
+  void _begin(
+    List<RadicalQuestion> qs, {
+    required WorkshopTier? tier,
+    required bool recycle,
+  }) {
     final cfg = RadicalPickConfig(
-      questions: workshopQuestionsFor(t, widget.config.questions),
+      questions: qs,
       onAnswer: widget.config.onAnswer,
     );
     setState(() {
-      _tier = t;
+      _tier = tier;
+      _recycle = recycle;
       _session = RadicalPickSession(cfg, requeueOnWrong: true);
       _used.clear();
+      _wrong.clear();
+      _feedback = '看偏旁，点选带这个偏旁的字';
     });
   }
 
@@ -54,10 +76,11 @@ class _WorkshopPageState extends State<WorkshopPage> {
           _used.add(asked.radical);
           _feedback = s.isComplete ? '工坊的活干完啦！' : '造好了，下一件！';
         case RadicalOutcome.wrong:
+          _wrong.add(asked.answer.id);
           _feedback = '再想想，这件还会再来一次';
       }
     });
-    if (s.isComplete) widget.onComplete?.call();
+    if (s.isComplete && !_recycle) widget.onComplete?.call();
   }
 
   @override
@@ -151,7 +174,7 @@ class _WorkshopPageState extends State<WorkshopPage> {
                             ),
                         ],
                       ),
-                    ] else
+                    ] else ...[
                       Card(
                         key: const ValueKey('workshop-principle'),
                         child: Padding(
@@ -162,6 +185,15 @@ class _WorkshopPageState extends State<WorkshopPage> {
                           ),
                         ),
                       ),
+                      if (_wrong.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        FilledButton(
+                          key: const ValueKey('workshop-recycle'),
+                          onPressed: _startRecycle,
+                          child: Text('错题回收小关（${_wrong.length} 道）'),
+                        ),
+                      ],
+                    ],
                   ],
                 ),
         ),
