@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -7,7 +9,7 @@ import 'package:lelexue_chinese/domain/match_session.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 ChineseUnitData loadData() => ChineseUnitData.fromJson(
-  jsonDecode(File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync())
+  jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
       as Map<String, dynamic>,
 );
 

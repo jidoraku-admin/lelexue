@@ -20,7 +20,11 @@ const _words = [
   'flower', 'grass', 'leaf', 'seed', 'red', 'yellow', 'blue', 'green', //
   'one', 'two', 'three', 'four', 'five', //
   'boy', 'girl', 'toy', 'gift', 'big', 'small', 'tall', 'long', 'short', //
-  'cola', 'ice_cream', 'candy', 'rice',
+  'cola', 'ice_cream', 'candy', 'rice', //
+  'purple', 'white', 'black', 'pink', 'brown', //
+  'head', 'foot', 'duck', 'bear', 'mouse', 'squirrel', //
+  'six', 'seven', 'eight', 'nine', 'ten', //
+  'pet', 'animal', 'nest', 'sing', 'play', 'dig',
 ];
 
 void main() {
