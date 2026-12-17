@@ -12,6 +12,7 @@ final _unit1 = loadUnit1Fixture();
 final u1DropQuestions = loadU1DropFixture();
 
 void main() {
+  setUpAll(installGuideFixture);
   test('下落选择题目结构合法：两个固定选项，知识点 k001，1★', () {
     expect(
       u1DropQuestions.length,
