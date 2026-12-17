@@ -1,11 +1,12 @@
 import 'dart:async';
+import 'dart:io';
 
-import 'package:lelexue_physics/core/lessons.dart';
+import 'package:lelexue_physics/core/catalog.dart';
 
-import 'catalog_helper.dart';
-
-/// 所有测试共用：先预置默认册目录，入口与进度映射读目录时不必再等异步读取。
+/// 全部测试共用：先从磁盘读目录（PH-IN-21），代码不再写死课表。
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
-  primePhysicsCatalog(await loadTestCatalog());
+  PhysicsCatalog.current = PhysicsCatalog.parse(
+    File('assets/data/catalog.json').readAsStringSync(),
+  );
   await testMain();
 }

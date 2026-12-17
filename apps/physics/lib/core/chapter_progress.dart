@@ -6,8 +6,12 @@ import 'dart:convert';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import 'catalog.dart';
 import 'lessons.dart';
 import 'slice_progress.dart';
+
+/// 单元（章）数，来自目录。
+int get physicsChapterCount => PhysicsCatalog.current.unitCount;
 
 class ChapterProgress {
   const ChapterProgress({
@@ -37,9 +41,7 @@ class ChapterProgress {
   /// 已通过的课内步骤键（`chNN-lM:步骤`）。旧进度的 P1–P4 自动映射到第一章各课。
   Set<String> get lessonSteps => {
     ..._lessonSteps,
-    for (final s in slices)
-      if (activeCatalog?.sliceLesson(s.name) case (final ch, final l))
-        lessonStepKey(ch, l, s.name),
+    for (final s in slices) lessonStepKey(1, sliceLesson[s.name]!, s.name),
   };
 
   /// 某课已通过的步骤数。
@@ -66,9 +68,9 @@ class ChapterProgress {
 
   SliceProgress get slice => SliceProgress(slices);
 
-  /// 该章是否开放，按目录的 unlockAfter（缺省上一章 Boss）。
-  bool isChapterUnlocked(int chapter, PhysicsCatalog catalog) =>
-      catalog.unitUnlocked(chapter, bosses);
+  /// 单元解锁条件来自目录 `unlockAfter`（先通过所列单元的 Boss）。
+  bool isChapterUnlocked(int chapter) =>
+      PhysicsCatalog.current.unlockChapters(chapter).every(bosses.contains);
 
   ChapterProgress withSlice(SliceLevel l) => ChapterProgress(
     slices: {...slices, l},

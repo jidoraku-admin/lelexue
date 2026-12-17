@@ -10,9 +10,6 @@ const _types = {'phenomenon', 'sim', 'card', 'check', 'keypoints'};
 String _id(Map<String, dynamic> l) => l['lessonId'] as String;
 
 void main() {
-  final cat = PhysicsCatalog.parse(
-    File('assets/pep/g8a/catalog.json').readAsStringSync(),
-  );
   for (var ch = 2; ch <= 6; ch++) {
     final name = 'ch${ch.toString().padLeft(2, '0')}';
     group('第 $ch 章学习数据', () {
@@ -29,7 +26,7 @@ void main() {
 
       test('每节都有学习数据', () {
         expect(lessons.map(_id).toList(), [
-          for (var i = 1; i <= cat.lessonCount(ch); i++)
+          for (var i = 1; i <= physicsLessons[ch]!.length; i++)
             lessonKey(ch, i),
         ]);
       });

@@ -11,9 +11,6 @@ ChoiceLevel _load(String asset) => const ChoiceLevelLoader().parseLevel(
 );
 
 void main() {
-  final cat = PhysicsCatalog.parse(
-    File('assets/pep/g8a/catalog.json').readAsStringSync(),
-  );
   test('第二章应用关：二/3、二/4 各取 5 题，互不相交', () {
     final level = _load('ch02-sound-application.json');
     final l3 = level.forLesson(lessonKey(2, 3));
@@ -30,8 +27,8 @@ void main() {
     for (final l in [2, 3, 4]) {
       expect(level.forLesson(lessonKey(1, l)).questions.length, 5);
     }
-    expect(cat.levelLesson('ch01-application'), 2);
-    expect(cat.levelExtraLessons('ch01-application'), [3, 4]);
+    expect(dataLevelLesson['ch01-application'], 2);
+    expect(lessonExtra['ch01-application'], [3, 4]);
   });
 
   test('尚未按课标注的题库：筛选返回全部题目，入口不会变空', () {

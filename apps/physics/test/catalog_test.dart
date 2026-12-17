@@ -1,54 +1,82 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/core/lessons.dart';
+import 'package:lelexue_physics/core/catalog.dart';
 
-import 'catalog_helper.dart';
-
-// PH-IN-21：目录数据化。结构断言遍历目录，不写死课本内容。
+// PH-IN-21：目录数据化。结构断言遍历目录，不写死章名与课数。
 void main() {
-  test('默认册目录：单元、课、关卡登记结构完整', () async {
-    final cat = await loadTestCatalog();
-    expect(cat.unitCount, greaterThan(0));
-    final ids = <String>{};
-    for (var ch = 1; ch <= cat.unitCount; ch++) {
-      expect(cat.chapterName(ch), isNotEmpty);
-      expect(cat.unit(ch).bossLabel, isNotEmpty);
-      expect(cat.lessonCount(ch), greaterThan(0));
-      for (final l in cat.unit(ch).levels) {
-        expect(ids.add(l.id), isTrue, reason: '关卡 id 唯一：${l.id}');
+  final cat = PhysicsCatalog.current;
+
+  test('目录结构自洽：关卡、页面、Boss 都有登记，课号在范围内', () {
+    final levelsIndex = jsonDecode(
+      File(cat.levelsIndex).readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final ids = {
+      for (final l in (levelsIndex['levels'] as List)) (l as Map)['id'],
+    };
+    final seen = <String>{};
+    for (final u in cat.units) {
+      expect(u.lessons, isNotEmpty, reason: u.code);
+      for (final l in u.levels) {
+        expect(ids, contains(l.id));
+        expect(seen.add(l.id), isTrue, reason: '关卡只属于一个单元：${l.id}');
         for (final n in [l.lesson, ...l.extraLessons]) {
-          expect(n, inInclusiveRange(1, cat.lessonCount(ch)));
+          expect(n >= 1 && n <= u.lessons.length, isTrue, reason: l.id);
         }
       }
+      for (final s in u.steps) {
+        if (s.type != 'levels') {
+          expect(s.lesson >= 1 && s.lesson <= u.lessons.length, isTrue);
+        }
+      }
+      for (final dep in u.unlockAfter) {
+        expect(cat.units.any((x) => x.code == dep), isTrue);
+      }
     }
+    expect(seen, ids, reason: 'levels.json 的每个关卡都归属某个单元');
   });
 
-  test('章开放：缺省按上一章 Boss，可由 unlockAfter 改写', () {
-    const cat = PhysicsCatalog([
-      CatalogUnit(code: 'u01', title: 'A', bossLabel: 'a', lessons: ['x']),
-      CatalogUnit(code: 'u02', title: 'B', bossLabel: 'b', lessons: ['x']),
-      CatalogUnit(
-        code: 'u03',
-        title: 'C',
-        bossLabel: 'c',
-        lessons: ['x'],
-        unlockAfter: 1,
-      ),
-    ]);
-    expect(cat.unitUnlocked(1, {}), isTrue);
-    expect(cat.unitUnlocked(2, {}), isFalse);
-    expect(cat.unitUnlocked(2, {1}), isTrue);
-    expect(cat.unitUnlocked(3, {1}), isTrue);
-  });
-
-  test('未知版本与册回落到默认册', () async {
-    final def = await loadTestCatalog();
-    final other = await loadPhysicsCatalog(
-      read: (a) async => File(a).readAsStringSync(),
-      edition: 'nope',
-      volume: 'g0z',
+  test('换册只换数据：最小假目录可解析并给出课表与解锁', () {
+    final fake = PhysicsCatalog.parse(
+      jsonEncode({
+        'schema': 1,
+        'edition': 'x',
+        'volume': 'g9a',
+        'units': [
+          {
+            'code': 'u01',
+            'title': 'A',
+            'lessons': [
+              {'title': 'a1'},
+              {'title': 'a2'},
+            ],
+            'review': {'title': 'A 复习'},
+            'boss': {'page': 'p', 'title': 'A Boss'},
+          },
+          {
+            'code': 'u02',
+            'title': 'B',
+            'unlockAfter': ['u01'],
+            'lessons': [
+              {'title': 'b1'},
+            ],
+            'levels': [
+              {
+                'id': 'u02-x',
+                'lesson': 1,
+                'extraLessons': [1],
+              },
+            ],
+            'review': {'title': 'B 复习'},
+            'boss': {'page': 'q', 'title': 'B Boss'},
+          },
+        ],
+      }),
     );
-    expect(other.volume, def.volume);
+    expect(fake.unitCount, 2);
+    expect(fake.unlockChapters(2), [1]);
+    expect(fake.chapterOfLevel('u02-x'), 2);
+    expect(fake.unit(1).lessons[1].title, 'a2');
   });
 }

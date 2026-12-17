@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'catalog_helper.dart';
+import 'package:lelexue_physics/core/lessons.dart';
 import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
@@ -17,11 +17,11 @@ Widget _app() => MaterialApp(
 );
 
 void main() {
-  test('课表与设计一致：各章课数', () async {
-    final cat = await loadTestCatalog();
-    final counts = <int, int>{
-      for (var ch = 1; ch <= cat.unitCount; ch++) ch: cat.lessonCount(ch),
-    };
+  test('课表与设计一致：各章课数', () {
+    final counts = <int, int>{};
+    for (final e in physicsLessons.entries) {
+      counts[e.key] = e.value.length;
+    }
     expect(counts, {1: 4, 2: 5, 3: 5, 4: 5, 5: 5, 6: 4});
   });
 
@@ -39,12 +39,11 @@ void main() {
     final yp = t.getTopLeft(p1).dy;
     final y2 = t.getTopLeft(l2).dy;
     expect(yp > y1 && yp < y2, isTrue);
-    final cat = await loadTestCatalog();
-    for (var ch = 1; ch <= cat.unitCount; ch++) {
-      for (var l = 1; l <= cat.lessonCount(ch); l++) {
-        final k = find.byKey(Key('lesson-$ch-$l'));
+    for (final e in physicsLessons.entries) {
+      for (var l = 1; l <= e.value.length; l++) {
+        final k = find.byKey(Key('lesson-${e.key}-$l'));
         expect(k, findsOneWidget);
-        expect(find.text(cat.lessonTitle(ch, l)), findsOneWidget);
+        expect(find.text(lessonTitle(e.key, l)), findsOneWidget);
       }
     }
   });

@@ -42,6 +42,7 @@ import 'story/garden_story.dart';
 import 'story/gem_story.dart';
 import 'story/mirror_maze_story.dart';
 import 'choice_level_page.dart';
+import 'core/catalog.dart';
 import 'core/chapter_progress.dart';
 import 'core/lessons.dart';
 import 'core/physics_assets.dart';
@@ -87,90 +88,37 @@ Widget buildSubjectEntry({
   Future<Map<String, LearnLesson>>? learnData,
   String? edition,
   String? volume,
-  PhysicsCatalog? catalog,
 }) {
   // hub 以包依赖引用物理时，资源在 packages/lelexue_physics/ 下（见 core/physics_assets.dart）。
   return withPhysicsAssets(
-    _CatalogGate(
-      catalog: catalog,
+    _PhysicsEntry(
+      userId: userId,
+      onExit: onExit,
+      stage: stage,
+      storage: storage ?? ProgressStorageHolder.current,
+      masterySender:
+          masterySender ??
+          createPhysicsMasterySender(
+            sessionToken: sessionToken,
+            baseUrl: dataPlatformBaseUrl,
+            client: httpClient,
+          ),
+      progressSync: PhysicsProgressSync(
+        userId: userId.value,
+        sessionToken: sessionToken,
+        baseUrl: dataPlatformBaseUrl,
+        client: httpClient,
+      ),
+      unlockAll: unlockAll,
+      learnData: learnData,
       edition: edition,
       volume: volume,
-      builder: (cat) => _PhysicsEntry(
-        catalog: cat,
-        userId: userId,
-        onExit: onExit,
-        stage: stage,
-        storage: storage ?? ProgressStorageHolder.current,
-        masterySender:
-            masterySender ??
-            createPhysicsMasterySender(
-              sessionToken: sessionToken,
-              baseUrl: dataPlatformBaseUrl,
-              client: httpClient,
-            ),
-        progressSync: PhysicsProgressSync(
-          userId: userId.value,
-          sessionToken: sessionToken,
-          baseUrl: dataPlatformBaseUrl,
-          client: httpClient,
-        ),
-        unlockAll: unlockAll,
-        learnData: learnData,
-      ),
     ),
-  );
-}
-
-/// 先读目录（`editions.json` 默认册或 hub 传入的版本与册），再进入入口。
-class _CatalogGate extends StatefulWidget {
-  const _CatalogGate({
-    required this.builder,
-    this.catalog,
-    this.edition,
-    this.volume,
-  });
-
-  final PhysicsCatalog? catalog;
-  final String? edition;
-  final String? volume;
-  final Widget Function(PhysicsCatalog) builder;
-
-  @override
-  State<_CatalogGate> createState() => _CatalogGateState();
-}
-
-class _CatalogGateState extends State<_CatalogGate> {
-  late final PhysicsCatalog? _ready =
-      widget.catalog ?? cachedPhysicsCatalog(widget.edition, widget.volume);
-  late final Future<PhysicsCatalog> _future = _ready != null
-      ? Future.value(_ready)
-      : loadPhysicsCatalog(edition: widget.edition, volume: widget.volume);
-
-  @override
-  Widget build(BuildContext context) => FutureBuilder<PhysicsCatalog>(
-    future: _future,
-    initialData: _ready,
-    builder: (context, snapshot) {
-      final cat = snapshot.data;
-      if (cat != null) {
-        activeCatalog = cat;
-        return widget.builder(cat);
-      }
-      return Scaffold(
-        appBar: AppBar(title: const Text('乐乐学·物理')),
-        body: Center(
-          child: snapshot.hasError
-              ? const Text('目录数据读取失败，请稍后再试。')
-              : const CircularProgressIndicator(),
-        ),
-      );
-    },
   );
 }
 
 class _PhysicsEntry extends StatefulWidget {
   const _PhysicsEntry({
-    required this.catalog,
     required this.userId,
     required this.onExit,
     required this.storage,
@@ -179,9 +127,13 @@ class _PhysicsEntry extends StatefulWidget {
     this.progressSync,
     this.unlockAll = physicsUnlockAll,
     this.learnData,
+    this.edition,
+    this.volume,
   });
 
-  final PhysicsCatalog catalog;
+  /// 版本与册（editions.json）；缺省或未发布时用默认册。
+  final String? edition;
+  final String? volume;
 
   /// 学习关数据（测试注入）；为空时读 assets/learn。
   final Future<Map<String, LearnLesson>>? learnData;
@@ -220,6 +172,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   );
   PhysicsGrowth _growth = const PhysicsGrowth();
   Map<String, LearnLesson> _learn = const {};
+  bool _catalogReady = PhysicsCatalog.isLoaded;
   late final PhysicsMasteryPublisher _publisher = PhysicsMasteryPublisher(
     userId: widget.userId,
     sender:
@@ -254,9 +207,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   @override
   void initState() {
     super.initState();
-    (widget.learnData ?? loadLearnData(widget.catalog)).then((d) {
-      if (mounted) setState(() => _learn = d);
-    });
+    PhysicsCatalog.ensureLoaded(edition: widget.edition, volume: widget.volume)
+        .then((_) {
+          if (mounted) setState(() => _catalogReady = true);
+          return widget.learnData ?? loadLearnData();
+        })
+        .then((d) {
+          if (mounted) setState(() => _learn = d);
+        });
     _growthRepo.load().then((g) {
       if (!mounted) return;
       setState(
@@ -281,7 +239,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   }
 
   bool _chapterOpen(int ch) =>
-      widget.unlockAll || _progress.isChapterUnlocked(ch, widget.catalog);
+      widget.unlockAll || _progress.isChapterUnlocked(ch);
 
   bool _sliceOpen(SliceProgress slice, SliceLevel level) =>
       widget.unlockAll || slice.isUnlocked(level);
@@ -299,7 +257,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     SliceLevel.p4: '选择参照物',
   };
 
-  PhysicsCatalog get _cat => widget.catalog;
+  String _chapterName(int ch) => PhysicsCatalog.current.unit(ch).title;
 
   Widget _pageFor(SliceLevel level) {
     switch (level) {
@@ -333,7 +291,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     }
     if (!mounted) return;
     // 合并题库按课筛选题目（PH-IN-10）；章号取自关卡 id（chNN-…）。
-    final chapter = _cat.levelChapter(entry.id) ?? 1;
+    final chapter = PhysicsCatalog.current.chapterOfLevel(entry.id) ?? 1;
     await Navigator.of(context).push(
       physicsRoute(
         ChoiceLevelPage(
@@ -402,13 +360,13 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     if (!mounted || _progress.bosses.contains(chapter)) return;
     _update(_progress.withBoss(chapter));
     _grant(grantsForBoss(chapter));
-    if (chapter < _cat.unitCount) {
+    if (chapter < physicsChapterCount) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
           key: const Key('chapter-unlocked-toast'),
           content: Text(
-            '${_cat.chapterName(chapter)} Boss 通过，'
-            '${_cat.chapterName(chapter + 1)}已开放！',
+            '${_chapterName(chapter)} Boss 通过，'
+            '${_chapterName(chapter + 1)}已开放！',
           ),
         ),
       );
@@ -432,7 +390,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     return Navigator.of(context).push(
       physicsRoute(
         LearnLessonPage(
-          title: _cat.lessonTitle(ch, lesson),
+          title: lessonTitle(ch, lesson),
           lesson: data,
           initialScreen: screen,
           simBuilder: (id) => id == 'ch01_observation'
@@ -459,56 +417,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   }
 
   void _openAlbum() =>
-      _push(KnowledgeAlbumPage(catalog: _cat, data: _learn, learned: _learned));
+      _push(KnowledgeAlbumPage(data: _learn, learned: _learned));
 
   // 各章 Boss（放在本章最后）。
   _Item _boss(int ch) {
-    final label = _cat.unit(ch).bossLabel;
+    final unit = PhysicsCatalog.current.unit(ch);
+    final label = unit.bossTitle;
     void onPassed() => _bossPassed(ch);
-    final Widget page = switch (ch) {
-      1 => Ch01Loader(
-        builder: (_, q) => Ch01BossPage(
-          questions: q.boss,
-          reserve: q.bossReserve,
-          onPassed: onPassed,
-        ),
-      ),
-      2 => Ch02BossLoader(
-        builder: (_, q) => Ch02BossPage(
-          questions: q.formal,
-          reserve: q.reserve,
-          onPassed: onPassed,
-        ),
-      ),
-      3 => Ch03BossLoader(
-        builder: (_, q) => Ch03BossPage(
-          questions: q.formal,
-          reserve: q.reserve,
-          onPassed: onPassed,
-        ),
-      ),
-      4 => Ch04BossLoader(
-        builder: (_, q) => Ch04BossPage(
-          questions: q.formal,
-          reserve: q.reserve,
-          onPassed: onPassed,
-        ),
-      ),
-      5 => Ch05BossLoader(
-        builder: (_, q) => Ch05BossPage(
-          questions: q.formal,
-          reserve: q.reserve,
-          onPassed: onPassed,
-        ),
-      ),
-      _ => Ch06BossLoader(
-        builder: (_, q) => Ch06BossPage(
-          questions: q.formal,
-          reserve: q.reserve,
-          onPassed: onPassed,
-        ),
-      ),
-    };
+    final Widget page = _bossPage(unit.bossPage, onPassed);
     final done = _progress.bosses.contains(ch);
     return (
       key: Key('entry-boss-$ch'),
@@ -520,34 +436,35 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   // 集齐本章知识卡才开放章 Boss（只加这一条，章解锁不变）。
   bool _bossOpen(int ch) =>
-      widget.unlockAll || chapterCardsComplete(_cat, ch, _learn, _learned);
+      widget.unlockAll || chapterCardsComplete(ch, _learn, _learned);
 
   // 合并题库在多节出现时，入口名后加节名，避免同名重复（PH-IN-11）。
   String _levelLabel(LevelIndexEntry e, int lesson) {
-    if (_cat.levelExtraLessons(e.id).isEmpty) return e.entryLabel;
-    final ch = _cat.levelChapter(e.id) ?? 1;
-    return '${e.entryLabel}（${_cat.lessonName(ch, lesson)}）';
+    if (!lessonExtra.containsKey(e.id)) return e.entryLabel;
+    final ch = PhysicsCatalog.current.chapterOfLevel(e.id) ?? 1;
+    return '${e.entryLabel}（${physicsLessons[ch]![lesson - 1]}）';
   }
 
-  // 各章的关卡，每项标注所在课（PH-IN-8 第 2 节）；复习与 Boss 的 lesson 为 0，放章尾。
+  // 各单元的入口步骤按目录 steps 顺序生成（PH-IN-21）；复习与 Boss 的 lesson 为 0，放章尾。
   List<_Item> _itemsOf(int ch, List<LevelIndexEntry> data) {
-    _Item go(int lesson, String label, Widget page, [Key? key]) =>
-        (key: key, label: label, onTap: () => _push(page), lesson: lesson);
+    final unit = PhysicsCatalog.current.unit(ch);
+    final byId = {for (final e in data) e.id: e};
     final chapterData = [
-      for (final e in data)
-        if (_cat.levelChapter(e.id) == ch) e,
+      for (final l in unit.levels)
+        if (byId[l.id] != null) byId[l.id]!,
     ];
+    int lessonOf(String id) => dataLevelLesson[id] ?? 1;
     final levels = <_Item>[
       for (final e in chapterData)
         (
           key: Key('entry-level-${e.id}'),
-          label: _levelLabel(e, (_cat.levelLesson(e.id) ?? 1)),
-          onTap: () => _openDataLevel(e, lesson: (_cat.levelLesson(e.id) ?? 1)),
-          lesson: (_cat.levelLesson(e.id) ?? 1),
+          label: _levelLabel(e, lessonOf(e.id)),
+          onTap: () => _openDataLevel(e, lesson: lessonOf(e.id)),
+          lesson: lessonOf(e.id),
         ),
       // 合并题库在其余各课的入口（同一关卡数据，按课筛选题目）。
       for (final e in chapterData)
-        for (final l in _cat.levelExtraLessons(e.id))
+        for (final l in lessonExtra[e.id] ?? const <int>[])
           (
             key: Key('entry-level-${e.id}-l$l'),
             label: _levelLabel(e, l),
@@ -557,7 +474,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     ];
     final review = (
       key: Key('entry-review-$ch'),
-      label: '${reviewChapters[ch - 1].title}：间隔复习',
+      label: '${unit.reviewTitle}：间隔复习',
       onTap: () => _push(
         ReviewLoader(
           chapter: reviewChapters[ch - 1],
@@ -567,87 +484,29 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       ),
       lesson: 0,
     );
-    final List<_Item> steps;
-    switch (ch) {
-      case 1:
-        steps = [
-          for (final level in SliceLevel.values) _sliceItem(level),
-          go(
-            3,
-            '闯：实验室解谜（斜面小车）',
-            const Ch01LabPuzzlePage(),
-            const Key('entry-ch01-lab-puzzle'),
-          ),
-          go(
-            4,
-            '第一章 观测：速度变化（先预测再对照）',
-            const _Ch01ObservationLoader(),
-            const Key('entry-ch01-observation'),
-          ),
-          ...levels,
-        ];
-      case 2:
-        steps = [
-          ...levels,
-          go(2, '第二章 观测：声音的音调（先预测再对照）', const Ch02PitchObservationPage()),
-          go(5, '第二章 工坊：隔音房间模型', const Ch02WorkshopSoundproofPage()),
-        ];
-      case 3:
-        steps = [
-          go(
-            1,
-            '第三章 概念：温度与温度计',
-            const Ch03TemperaturePage(),
-            const Key('entry-ch03-temperature'),
-          ),
-          ...levels,
-          go(2, '第三章 观测：熔化和凝固（先预测再对照）', const Ch03MeltingSeriesPage()),
-          go(3, '第三章 观测：水的沸腾（先预测再对照）', const Ch03BoilingObservationPage()),
-          go(4, '第三章 概念关：升华和凝华', const Ch03SublimationPage()),
-          go(5, '第三章 工坊：厨房中的物态变化', const Ch03WorkshopKitchenPage()),
-        ];
-      case 4:
-        steps = [
-          go(1, '第四章 观测：光的直线传播（先预测再对照）', const Ch04StraightLightSeriesPage()),
-          go(
-            2,
-            '第四章 观测：光的反射（先预测再对照）',
-            const _AssetLoader<ReflectionData>(
-              asset: 'assets/data/ch04-observation-reflection.json',
-              parse: parseReflectionData,
-              pageOf: _buildReflection,
-            ),
-          ),
-          go(3, '第四章 观测：平面镜成像（先预测再对照）', const Ch04MirrorImageSeriesPage()),
-          go(4, '第四章 观测：光的折射（先预测再拖拽光路）', const Ch04RefractionSeriesPage()),
-          ...levels,
-        ];
-      case 5:
-        steps = [
-          ...levels,
-          go(1, '第五章 概念关：透镜的会聚与发散', const Ch05LensConceptPage()),
-          go(
-            3,
-            '第五章 观测：凸透镜成像（先预测再对照）',
-            const _AssetLoader<LensData>(
-              asset: 'assets/data/ch05-observation-lens-image.json',
-              parse: parseLensData,
-              pageOf: _buildLens,
-            ),
-          ),
-          go(5, '第五章 工坊：制作望远镜', const _TelescopeLoader()),
-        ];
-      default:
-        steps = [
-          ...levels,
-          go(3, '第六章 观测：测量液体和固体的密度', const Ch06DensityObservationPage()),
-        ];
+    final steps = <_Item>[];
+    for (final s in unit.steps) {
+      switch (s.type) {
+        case 'slice':
+          steps.add(_sliceItem(SliceLevel.values.byName(s.level!), s.lesson));
+        case 'levels':
+          steps.addAll(levels);
+        default:
+          final builder = _pageRegistry[s.page];
+          if (builder == null) continue;
+          steps.add((
+            key: s.key == null ? null : Key(s.key!),
+            label: s.label ?? '',
+            onTap: () => _push(builder()),
+            lesson: s.lesson,
+          ));
+      }
     }
     return [...steps, review, _boss(ch)];
   }
 
-  // 第一章 P1–P4 闯关项：挂到对应课（P1→1，P4→2，P2/P3→3），顺序解锁。
-  _Item _sliceItem(SliceLevel level) {
+  // 第一章 P1–P4 闯关项：所在课由目录给出，顺序解锁。
+  _Item _sliceItem(SliceLevel level, int lesson) {
     final slice = _progress.slice;
     final open = _sliceOpen(slice, level);
     final label = slice.isPassed(level)
@@ -659,13 +518,13 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       key: Key('entry-slice-${level.name}'),
       label: label,
       onTap: open ? () => _open(level) : null,
-      lesson: _cat.sliceLesson(level.name)?.$2 ?? 1,
+      lesson: lesson,
     );
   }
 
   // 单元 → 课 → 该课掌握步骤：每课一个小标题，下列步骤按钮；章尾放复习与 Boss。
   List<Widget> _lessonSections(int ch, List<_Item> items) => [
-    for (var l = 1; l <= _cat.lessonCount(ch); l++) ...[
+    for (var l = 1; l <= physicsLessons[ch]!.length; l++) ...[
       Padding(
         padding: const EdgeInsets.only(top: 16),
         child: Text(
@@ -731,9 +590,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   // 课标题；已记录通过步骤的课在标题后注明步数。
   String _lessonHeading(int ch, int l) {
     final n = _progress.lessonStepCount(ch, l);
-    return n == 0
-        ? _cat.lessonTitle(ch, l)
-        : '${_cat.lessonTitle(ch, l)}（已通过 $n 步）';
+    return n == 0 ? lessonTitle(ch, l) : '${lessonTitle(ch, l)}（已通过 $n 步）';
   }
 
   Widget _button(_Item i) => Padding(
@@ -771,6 +628,18 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   @override
   Widget build(BuildContext context) {
+    if (!_catalogReady) {
+      return Scaffold(
+        appBar: AppBar(
+          title: const Text('乐乐学·物理'),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: widget.onExit,
+          ),
+        ),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
     final slice = _progress.slice;
     return Scaffold(
       appBar: AppBar(
@@ -811,7 +680,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                       ),
                     ),
                   Text(
-                    '已通过 ${_progress.bosses.length} / ${_cat.unitCount} 章 Boss；'
+                    '已通过 ${_progress.bosses.length} / $physicsChapterCount 章 Boss；'
                     '每章 Boss 通过后开放下一章',
                     key: const Key('physics-progress'),
                   ),
@@ -820,13 +689,13 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                       padding: EdgeInsets.only(top: 12),
                       child: Text('关卡数据读取失败，请稍后再试。'),
                     ),
-                  for (var ch = 1; ch <= _cat.unitCount; ch++) ...[
+                  for (var ch = 1; ch <= physicsChapterCount; ch++) ...[
                     Padding(
                       padding: const EdgeInsets.only(top: 20),
                       child: Text(
                         _chapterOpen(ch)
-                            ? _cat.chapterName(ch)
-                            : '${_cat.chapterName(ch)}（通过上一章 Boss 后开放）',
+                            ? _chapterName(ch)
+                            : '${_chapterName(ch)}（通过上一章 Boss 后开放）',
                         key: Key('chapter-$ch'),
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
@@ -938,3 +807,80 @@ class _Ch01ObservationLoader extends StatelessWidget {
     );
   }
 }
+
+/// 页面注册表（PH-IN-21）：目录 steps 里的 `page` 编码 → 页面构造器。
+/// 目录只写编码与标题，页面类型在这里登记；新增册不改此处，只有新增页面类型才登记。
+final Map<String, Widget Function()> _pageRegistry = {
+  'ch01_lab_puzzle': () => const Ch01LabPuzzlePage(),
+  'ch01_observation': () => const _Ch01ObservationLoader(),
+  'ch02_pitch_observation': () => const Ch02PitchObservationPage(),
+  'ch02_workshop_soundproof': () => const Ch02WorkshopSoundproofPage(),
+  'ch03_temperature': () => const Ch03TemperaturePage(),
+  'ch03_melting_series': () => const Ch03MeltingSeriesPage(),
+  'ch03_boiling_observation': () => const Ch03BoilingObservationPage(),
+  'ch03_sublimation': () => const Ch03SublimationPage(),
+  'ch03_workshop_kitchen': () => const Ch03WorkshopKitchenPage(),
+  'ch04_straight_light_series': () => const Ch04StraightLightSeriesPage(),
+  'ch04_reflection_observation': () => const _AssetLoader<ReflectionData>(
+    asset: 'assets/data/ch04-observation-reflection.json',
+    parse: parseReflectionData,
+    pageOf: _buildReflection,
+  ),
+  'ch04_mirror_image_series': () => const Ch04MirrorImageSeriesPage(),
+  'ch04_refraction_series': () => const Ch04RefractionSeriesPage(),
+  'ch05_lens_concept': () => const Ch05LensConceptPage(),
+  'ch05_lens_image_observation': () => const _AssetLoader<LensData>(
+    asset: 'assets/data/ch05-observation-lens-image.json',
+    parse: parseLensData,
+    pageOf: _buildLens,
+  ),
+  'ch05_workshop_telescope': () => const _TelescopeLoader(),
+  'ch06_density_observation': () => const Ch06DensityObservationPage(),
+};
+
+/// 章 Boss 页面注册表：目录 `boss.page` 编码 → 页面。
+Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
+  'ch01_boss' => Ch01Loader(
+    builder: (_, q) => Ch01BossPage(
+      questions: q.boss,
+      reserve: q.bossReserve,
+      onPassed: onPassed,
+    ),
+  ),
+  'ch02_boss' => Ch02BossLoader(
+    builder: (_, q) => Ch02BossPage(
+      questions: q.formal,
+      reserve: q.reserve,
+      onPassed: onPassed,
+    ),
+  ),
+  'ch03_boss' => Ch03BossLoader(
+    builder: (_, q) => Ch03BossPage(
+      questions: q.formal,
+      reserve: q.reserve,
+      onPassed: onPassed,
+    ),
+  ),
+  'ch04_boss' => Ch04BossLoader(
+    builder: (_, q) => Ch04BossPage(
+      questions: q.formal,
+      reserve: q.reserve,
+      onPassed: onPassed,
+    ),
+  ),
+  'ch05_boss' => Ch05BossLoader(
+    builder: (_, q) => Ch05BossPage(
+      questions: q.formal,
+      reserve: q.reserve,
+      onPassed: onPassed,
+    ),
+  ),
+  'ch06_boss' => Ch06BossLoader(
+    builder: (_, q) => Ch06BossPage(
+      questions: q.formal,
+      reserve: q.reserve,
+      onPassed: onPassed,
+    ),
+  ),
+  _ => const Scaffold(body: Center(child: Text('该章 Boss 暂未开放。'))),
+};

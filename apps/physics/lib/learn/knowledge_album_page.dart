@@ -6,12 +6,11 @@ import 'learn_data.dart';
 
 /// 某章是否集齐：该章有学习数据的节全部学完（无学习数据的章不设此条件）。
 bool chapterCardsComplete(
-  PhysicsCatalog catalog,
   int chapter,
   Map<String, LearnLesson> data,
   bool Function(String lessonKey) learned,
 ) {
-  for (var l = 1; l <= catalog.lessonCount(chapter); l++) {
+  for (var l = 1; l <= physicsLessons[chapter]!.length; l++) {
     final k = lessonKey(chapter, l);
     if (data.containsKey(k) && !learned(k)) return false;
   }
@@ -21,21 +20,19 @@ bool chapterCardsComplete(
 class KnowledgeAlbumPage extends StatelessWidget {
   const KnowledgeAlbumPage({
     super.key,
-    required this.catalog,
     required this.data,
     required this.learned,
   });
 
-  final PhysicsCatalog catalog;
   final Map<String, LearnLesson> data;
   final bool Function(String lessonKey) learned;
 
   @override
   Widget build(BuildContext context) {
     final cards = <Widget>[];
-    for (var ch = 1; ch <= catalog.unitCount; ch++) {
-      for (var l = 1; l <= catalog.lessonCount(ch); l++) {
-        final k = lessonKey(ch, l);
+    for (final e in physicsLessons.entries) {
+      for (var l = 1; l <= e.value.length; l++) {
+        final k = lessonKey(e.key, l);
         final lesson = data[k];
         if (lesson == null) continue;
         cards.add(
@@ -47,7 +44,7 @@ class KnowledgeAlbumPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    catalog.lessonTitle(ch, l),
+                    lessonTitle(e.key, l),
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   if (learned(k))
