@@ -1,0 +1,54 @@
+{
+  "source": "Unit 3 Toys 玩具（学习目标、句型、小结）；依内容提要自写，不含课本原文",
+  "authored_by": "ai",
+  "unit": "Unit 3",
+  "lessons": [
+    {
+      "lessonId": "u3-l1",
+      "screens": [
+        {"type": "scene", "text": "小老鼠在玩具角看到许多新鲜玩意，指着问：这是什么？"},
+        {"type": "vocab", "text": "先认五样玩具：球 ball、玩偶 doll、风筝 kite、拼图 jigsaw、玩具 toy。", "words": ["ball", "doll", "kite", "jigsaw", "toy"]},
+        {"type": "vocab", "text": "再认几样：猫 cat、狗 dog、自行车 bike、公共汽车 bus。this 是这个。", "words": ["cat", "dog", "bike", "bus", "this"]},
+        {"type": "pattern", "text": "把词块拖进句子：What's this? 再回答 It's a ___.", "words": ["this", "ball", "kite"]},
+        {"type": "check", "text": "小检查：别人问你手里是什么。", "check": {"prompt": "朋友问 What's this?，你手里是风筝，应该说？", "options": ["It's a kite.", "Thank you!", "Happy birthday!"], "answer": 0, "replayScreen": 3}}
+      ],
+      "keyPoints": [
+        "问东西是什么，说 What's this?",
+        "回答用 It's a 加物品，比如 It's a kite.",
+        "this 指离自己近的东西。",
+        "ball、doll、kite 都是玩具 toy。"
+      ]
+    },
+    {
+      "lessonId": "u3-l2",
+      "screens": [
+        {"type": "scene", "text": "小牛有一个漂亮的风筝，小老鼠也想玩。她该怎么说呢？"},
+        {"type": "vocab", "text": "想一起玩，说 play with。friend 是朋友，good 是好的，share 是分享。", "words": ["play with", "good", "friend", "share"]},
+        {"type": "pattern", "text": "把词块拖进句子：Can I play with your ___? 对方同意就说 Sure, here you are.", "words": ["play with", "friend"]},
+        {"type": "check", "text": "小检查：想和朋友一起玩玩具。", "check": {"prompt": "想玩小牛的风筝，应该问？", "options": ["Can I play with your kite?", "What's this?", "Happy birthday!"], "answer": 0, "replayScreen": 2}}
+      ],
+      "keyPoints": [
+        "想一起玩，问 Can I play with 加物品？",
+        "play with 是和……一起玩。",
+        "朋友是 friend，好朋友是 good friend。",
+        "好东西可以 share，也就是分享。"
+      ]
+    },
+    {
+      "lessonId": "u3-l3",
+      "screens": [
+        {"type": "scene", "text": "今天是小牛的生日，小老鼠带来了礼物。她笑着说了一句祝福。"},
+        {"type": "vocab", "text": "送礼物是 gift，for 是给。祝福说 Happy birthday!。cute 是可爱，so 是很。", "words": ["gift", "for", "Happy birthday!", "cute", "so"]},
+        {"type": "vocab", "text": "she 是她，has 是有，often 是经常，mum 是妈妈。", "words": ["she", "has", "often", "mum"]},
+        {"type": "pattern", "text": "把词块拖进句子：It's a gift for you. 夸物品说 It's so cute!", "words": ["gift", "for", "cute"]},
+        {"type": "check", "text": "小检查：朋友过生日。", "check": {"prompt": "朋友过生日，应该说？", "options": ["Happy birthday!", "Goodbye!", "Sorry."], "answer": 0, "replayScreen": 1}}
+      ],
+      "keyPoints": [
+        "朋友过生日，说 Happy birthday!。",
+        "for 是给，a gift for you 是给你的礼物。",
+        "夸东西可爱，说 It's so cute!。",
+        "she 是她，用来说女孩，她有用 she has。"
+      ]
+    }
+  ]
+}

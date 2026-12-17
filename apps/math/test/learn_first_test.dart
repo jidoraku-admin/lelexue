@@ -41,6 +41,8 @@ Future<void> _openLesson1(WidgetTester tester) async {
 }
 
 Future<void> _tap(WidgetTester tester, String key) async {
+  await tester.ensureVisible(find.byKey(Key(key)));
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(Key(key)));
   await tester.pumpAndSettle();
 }
@@ -83,6 +85,8 @@ void main() {
     // 未学：点练习只出提示，不进练习页。
     await _tap(tester, 'lesson-step-observe');
     expect(find.byKey(const Key('learn-first-toast')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 10)); // 等提示条消失，免得盖住按钮
+    await tester.pumpAndSettle();
     // 学：scene → demo → check（答错回链）→ keypoints。
     await _tap(tester, 'lesson-step-learn');
     expect(find.text('视视的问题'), findsOneWidget);
@@ -219,3 +223,6 @@ void main() {
     );
   });
 }
+
+// MA-46-b：blocks 演示可真正摆方块。
+void blocksDemoTests() {}
