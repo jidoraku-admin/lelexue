@@ -9,31 +9,32 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import javax.sql.DataSource;
 
 /**
  * D-29 进度快照取回：GET {@link #PATH}，返回调用者本人全部快照 [{unit, progress, updatedAt}]。
- * 身份只取自 Authorization: Bearer 会话令牌（SessionVerifier），不接受请求里的 userId。
- * 无令牌或令牌失效 401；会话核对暂时失败 503；查询只按令牌所属账号过滤。
+ * 身份只取自 Authorization: Bearer 令牌（SessionVerifier），不接受请求里的 userId；无令牌或令牌失效 401，
+ * 会话库暂时不可用 503；查询按令牌所属 user_id 过滤，不会返回他人数据。
  */
-public final class ProgressSnapshotsReader {
+public final class ProgressSnapshotsQuery {
 
     public static final String PATH = "/api/data-platform/progress/snapshots";
 
-    /** 状态码与响应体（JSON）。 */
+    /** 取回结果：status 为 HTTP 状态，body 为 JSON 文本。 */
     public record Response(int status, String body) {
     }
 
     private final SessionVerifier sessions;
     private final DataSource dataSource;
 
-    public ProgressSnapshotsReader(SessionVerifier sessions, DataSource dataSource) {
+    public ProgressSnapshotsQuery(SessionVerifier sessions, DataSource dataSource) {
         this.sessions = sessions;
         this.dataSource = dataSource;
     }
 
-    public Response read(String token) {
+    public Response fetch(String token) {
         String owner;
         try {
             owner = token == null || token.isBlank() ? null : sessions.userIdOf(token).orElse(null);
@@ -52,11 +53,11 @@ public final class ProgressSnapshotsReader {
                     o.put("unit", rs.getString(1));
                     JsonNode p = AuthedJsonReceiver.MAPPER.readTree(rs.getString(2));
                     o.set("progress", p);
-                    o.put("updatedAt", rs.getObject(3, java.time.LocalDateTime.class).toInstant(ZoneOffset.UTC).toString());
+                    o.put("updatedAt", rs.getObject(3, LocalDateTime.class).toInstant(ZoneOffset.UTC).toString());
                 }
             }
-            return new Response(200, AuthedJsonReceiver.MAPPER.writeValueAsString(arr));
-        } catch (SQLException | java.io.IOException | RuntimeException ex) {
+            return new Response(200, arr.toString());
+        } catch (SQLException | java.io.IOException ex) {
             return outcome(ReceiveResult.RETRY);
         }
     }
@@ -65,6 +66,7 @@ public final class ProgressSnapshotsReader {
         return new Response(r.status, "{\"outcome\":\"" + r.label + "\"}");
     }
 
+    /** JDK HttpServer 处理器：只接受 GET；令牌取自 Authorization: Bearer。 */
     public HttpHandler httpHandler() {
         return ex -> {
             try (ex) {
@@ -75,7 +77,7 @@ public final class ProgressSnapshotsReader {
                 String auth = ex.getRequestHeaders().getFirst("Authorization");
                 String token = auth != null && auth.regionMatches(true, 0, "Bearer ", 0, 7)
                         ? auth.substring(7).trim() : null;
-                Response r = read(token);
+                Response r = fetch(token);
                 byte[] out = r.body().getBytes(StandardCharsets.UTF_8);
                 ex.getResponseHeaders().add("Content-Type", "application/json");
                 ex.getResponseHeaders().add("Cache-Control", "no-store");

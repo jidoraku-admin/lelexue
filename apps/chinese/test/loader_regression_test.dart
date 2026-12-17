@@ -7,7 +7,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/data/unit_loader.dart';
-import 'package:lelexue_chinese/domain/chinese_unit1_adapter.dart';
+import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/domain/radical_pick_adapter.dart';
 import 'package:lelexue_chinese/domain/sentence_fill_adapter.dart';
 

@@ -13,7 +13,7 @@
 ai-gateway 只监听 127.0.0.1，不对外（ai-gateway.md 第 9 节）。
 ```
 
-- 对外只放行浏览器需要的接口：登录、会话刷新与登出、`accounts/{id}/` 下的 minor-state、playtime-config、entitlement、password，以及埋点、推荐奖励、掌握事件、进度同步接收与进度快照取回（GET /api/data-platform/progress/snapshots，Bearer 令牌，只返回本人）。建账号、管理类接口不对外，由本机 `seed-test-accounts.ps1` 调用。
+- 对外只放行浏览器需要的接口：登录、会话刷新与登出、`accounts/{id}/` 下的 minor-state、playtime-config、entitlement、password，以及埋点、推荐奖励、掌握事件与进度同步接收。建账号、管理类接口不对外，由本机 `seed-test-accounts.ps1` 调用。
 - 身份服务的服务密钥由代理以调用方 `web-gateway` 注入，不进前端。
 - 所有值都在 `<Runtime>\lelexue.env`（模板 `env.example`），代码与脚本里不写地址和密钥。迁移时换配置重新部署即可（0077 第 4 条）。
 
@@ -34,3 +34,9 @@ ai-gateway 只监听 127.0.0.1，不对外（ai-gateway.md 第 9 节）。
 ## 已知缺口（交各泳道）
 
 - data-platform 没有自带启动入口，这里的 `DataPlatformServer.java` 只做装配。
+
+## 进度取回（D-29）实测
+
+- `GET /api/data-platform/progress/snapshots`（Authorization: Bearer）已在 DataPlatformServer 注册，Caddyfile 白名单只加这一条具体路径。
+- 实测结果（services/data-platform 全量 `mvn test`，真实 MySQL 8，182 项通过）：本人取回、无令牌/失效令牌 401、只返回本人、空结果 `[]`、会话库故障 503。
+- jidoraku02 实机重启后的联调结果由部署处理后补记。
