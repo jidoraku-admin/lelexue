@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -16,7 +18,7 @@ const _verified = <String, String>{
 
 void main() {
   final data = jsonDecode(
-    File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync(),
+    File('$testVolumeDir/chinese-unit1.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final pairs = ((data['stepA_match'] as Map)['pairs'] as List).cast<Map>();
   final chars = jsonDecode(

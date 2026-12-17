@@ -1,5 +1,7 @@
 // CH-05-b：偏旁选字只依赖传入的单元数据，不依赖第 1 单元的具体内容（0025 第 2 条、0039 裁-5a）。
 
+import 'volume_paths.dart';
+
 import 'dart:io';
 import 'dart:math';
 
@@ -16,10 +18,10 @@ class _Unit2Bundle extends CachingAssetBundle {
 
   @override
   Future<String> loadString(String key, {bool cache = true}) async {
-    if (key != 'assets/tongbian/g3a/chinese-unit2.json') {
+    if (key != '$testVolumeDir/chinese-unit2.json') {
       throw FlutterError('Unable to load asset: $key');
     }
-    return File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync();
+    return File('$testVolumeDir/chinese-unit1.json').readAsStringSync();
   }
 }
 
