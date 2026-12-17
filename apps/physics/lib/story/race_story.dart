@@ -8,12 +8,15 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../lamp/lamp_mascot.dart';
 
 class StoryShot {
-  const StoryShot(this.state, this.seconds, this.scene, this.subtitle, this.lamp);
+  const StoryShot(this.state, this.seconds, this.scene, this.subtitle, this.lamp, {this.art});
   final String state; // 如 A1-S0、A1-END
   final int seconds;
   final String scene; // 画面占位文字
   final String subtitle;
   final LampState lamp;
+
+  /// 分镜静帧：`<目录>/<文件名>`（assets/art/story 下的 SVG，不含扩展名）；无则显示占位画面（数据文件 `art` 字段）。
+  final String? art;
 
   /// 字幕最短停留（0043）：字数 ÷ 4 秒且不少于 2 秒。
   double get minSubtitleSeconds {
@@ -31,29 +34,7 @@ class StorySegment {
   int get totalSeconds => shots.fold(0, (a, s) => a + s.seconds);
 }
 
-/// 单镜头占位画面：暖白底、深灰字，标注「占位」。
-/// 第二章分镜静帧（PH-206）：分镜号 → 插画文件；无对应项的镜头仍用占位。
-const echoShotArt = <String, String>{
-  'E1-S1': 'e1-s1-string', 'E1-S2': 'e1-s2-vacuum-bell', 'E1-S3': 'e1-s3-media',
-  'E2-S1': 'e2-s1-strings', 'E2-S2': 'e2-s2-tension', 'E2-S3': 'e2-s3-summary',
-  'E3-S1': 'e3-s1-reflect', 'E3-S2': 'e3-s2-overlap', 'E3-S3': 'e3-s3-sonar',
-  'E4-S1': 'e4-s1-decibel', 'E4-S2': 'e4-s2-three-places', 'E4-S3': 'e4-s3-quiet-valley',
-  // 开场（S0）与收束（END）镜头共用场景底图（PH-U2-A-009）。
-  'E1-S0': 'valley-bg', 'E1-END': 'valley-bg', 'E2-S0': 'valley-bg', 'E2-END': 'valley-bg',
-  'E3-S0': 'valley-bg', 'E3-END': 'valley-bg', 'E4-S0': 'valley-bg', 'E4-END': 'valley-bg',
-};
-
-/// 第三章分镜静帧（PH-306）：分镜号 → 插画文件（F{段}-S1/S2/S3 → f{段}-s{n}）。
-const frostShotArt = <String, String>{
-  'F1-S1': 'f1-s1', 'F1-S2': 'f1-s2', 'F1-S3': 'f1-s3',
-  'F2-S1': 'f2-s1', 'F2-S2': 'f2-s2', 'F2-S3': 'f2-s3',
-  'F3-S1': 'f3-s1', 'F3-S2': 'f3-s2', 'F3-S3': 'f3-s3',
-  'F4-S1': 'f4-s1', 'F4-S2': 'f4-s2', 'F4-S3': 'f4-s3',
-  // 开场（S0）与收束（END）镜头共用场景底图（PH-U3-A-009）。
-  'F1-S0': 'frost-bg', 'F1-END': 'frost-bg', 'F2-S0': 'frost-bg', 'F2-END': 'frost-bg',
-  'F3-S0': 'frost-bg', 'F3-END': 'frost-bg', 'F4-S0': 'frost-bg', 'F4-END': 'frost-bg',
-};
-
+/// 单镜头画面：数据带 `art` 时显示插画，否则显示占位（暖白底、深灰字，标注「占位」）。
 class StoryShotView extends StatelessWidget {
   const StoryShotView({super.key, required this.shot});
   final StoryShot shot;
@@ -61,11 +42,8 @@ class StoryShotView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const ink = Color(0xFF333333);
-    final echo = echoShotArt[shot.state];
-    final frost = frostShotArt[shot.state];
-    final art = echo ?? frost;
+    final art = shot.art;
     if (art != null) {
-      final dir = echo != null ? 'ch2' : 'ch3';
       // 0043 视觉健康：镜头切换用 0.6 秒渐变（≥0.5 秒），系统减少动画时直接切换。
       final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
       return Semantics(
@@ -73,12 +51,12 @@ class StoryShotView extends StatelessWidget {
         child: AnimatedSwitcher(
           duration: reduce ? Duration.zero : const Duration(milliseconds: 600),
           child: Container(
-            key: ValueKey('$dir/$art'),
+            key: ValueKey(art),
             color: const Color(0xFFFFF8EE),
             padding: const EdgeInsets.all(8),
             child: Column(
               children: [
-                Expanded(child: SvgPicture.asset('assets/art/story/$dir/$art.svg', fit: BoxFit.contain)),
+                Expanded(child: SvgPicture.asset('assets/art/story/$art.svg', fit: BoxFit.contain)),
                 const SizedBox(height: 4),
                 Text(shot.subtitle,
                     textAlign: TextAlign.center,
