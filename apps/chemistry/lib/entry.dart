@@ -250,6 +250,79 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     );
   }
 
+  /// 按 kind 派发课内专用玩法入口（H-4）；未知 kind 返回 null。
+  Widget? _entryButton(LessonEntryDef def) {
+    switch (def.kind) {
+      case 'drop':
+        return _dropButton(
+          stepLabel(1, def.label),
+          def.introTitle,
+          const ChangeAnimation(),
+          loadU1Drop,
+          null,
+        );
+      case 'drop2':
+        return _dropButton(
+          stepLabel(2, def.label),
+          def.introTitle,
+          const PropertyAnimation(),
+          loadU1DropLevel2,
+          def.title,
+        );
+      case 'match':
+        return _button(
+          stepLabel(1, def.label),
+          () => IntroGate(
+            title: def.introTitle,
+            intro: const InstrumentUseAnimation(),
+            next: U1MatchLoader(scoring: _scoring),
+          ),
+        );
+      case 'safety':
+        return _button(experimentLabel(def.label), () => const U1SafetyPage());
+      case 'experiment':
+        final page = <String, Widget Function()>{
+          'e1': () => E1Page(scoring: _scoring),
+          'e2': () => E2Page(scoring: _scoring),
+          'e3': () => E3Page(scoring: _scoring),
+          'e4': () => E4Page(scoring: _scoring),
+        }[def.page];
+        return page == null ? null : _button(experimentLabel(def.label), page);
+    }
+    return null;
+  }
+
+  Widget _dropButton(
+    String label,
+    String introTitle,
+    Widget intro,
+    Future<dynamic> Function(AssetBundle) load,
+    String? pageTitle,
+  ) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: ElevatedButton(
+      style: _entryCardStyle,
+      onPressed: () async {
+        final q = await load(chemistryBundle);
+        if (!mounted) return;
+        await _open(
+          () => IntroGate(
+            title: introTitle,
+            intro: intro,
+            next: pageTitle == null
+                ? U1DropSelectPage(scoring: _scoring, questions: q)
+                : U1DropSelectPage(
+                    scoring: _scoring,
+                    questions: q,
+                    title: pageTitle,
+                  ),
+          ),
+        );
+      },
+      child: Align(alignment: Alignment.centerLeft, child: Text(label)),
+    ),
+  );
+
   Widget _button(
     String label,
     Widget Function() page, {
@@ -359,7 +432,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Center(
                   child: snap.hasError
-                      ? const Text('第一单元题目加载失败，请稍后重试')
+                      ? const Text('题目加载失败，请稍后重试')
                       : const CircularProgressIndicator(),
                 ),
               );
@@ -455,8 +528,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final children = <Widget>[header];
 
     // 单元动画（C-IN-3）：第 2–7 单元各一段，可跳过，放在本单元开头。
-    if (n >= 2 && n - 2 < _unitAnimationSpecs.length) {
-      final spec = _unitAnimationSpecs[n - 2];
+    final spec = chemistryCatalog.animations[n];
+    if (spec != null) {
       children.add(
         _button(
           '看动画 · ${spec.title}',
@@ -583,57 +656,12 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
 
     List<Question> mine(List<Question> qs) =>
         qs.where((q) => lesson.ownsPoint(q.knowledgePointId)).toList();
-    bool has(String point) => lesson.points.contains(point);
 
-    // 第一单元、第二单元的专用玩法入口，按所属课挂载。
-    if (n == 1 && lesson.id == 'u01.l1') {
-      buttons.add(
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: ElevatedButton(
-            style: _entryCardStyle,
-            onPressed: () async {
-              final q = await loadU1Drop(chemistryBundle);
-              if (!mounted) return;
-              await _open(
-                () => IntroGate(
-                  title: 'U1 物质变化 讲解',
-                  intro: const ChangeAnimation(),
-                  next: U1DropSelectPage(scoring: _scoring, questions: q),
-                ),
-              );
-            },
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Text(stepLabel(1, 'U1 下落选择 物理变化与化学变化')),
-            ),
-          ),
-        ),
-      );
-    }
-    if (n == 1 && lesson.id == 'u01.l2') {
-      buttons.addAll([
-        _button(
-          stepLabel(1, 'U1 仪器配对 仪器与用途'),
-          () => IntroGate(
-            title: 'U1 仪器用途 讲解',
-            intro: const InstrumentUseAnimation(),
-            next: U1MatchLoader(scoring: _scoring),
-          ),
-        ),
-        _button(experimentLabel('U1 安全讲解'), () => const U1SafetyPage()),
-      ]);
-    }
-    if (n == 2 && lesson.id == 'u02.l3') {
-      buttons.addAll([
-        _button(experimentLabel('E1 氧气的收集'), () => E1Page(scoring: _scoring)),
-        _button(experimentLabel('E2 过氧化氢制氧'), () => E2Page(scoring: _scoring)),
-        _button(experimentLabel('E3 氧气的检验'), () => E3Page(scoring: _scoring)),
-        _button(
-          experimentLabel('E4 木炭、铁丝在氧气中燃烧'),
-          () => E4Page(scoring: _scoring),
-        ),
-      ]);
+    // 专用玩法入口（H-4）：由课表数据 entries 声明，按 kind 派发。
+    for (final def in lesson.entries) {
+      if (def.kind == 'drop2') continue; // 2★ 入口在题组循环里按星级插入
+      final w = _entryButton(def);
+      if (w != null) buttons.add(w);
     }
 
     // 清单驱动的选择题题组（0024）：只取本课知识点的题，按 1★ → 2★ → 3★ 排列并依序开放。
@@ -664,38 +692,14 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           ),
         );
       }
-      if (level == 2 && n == 1 && has('u01.k001')) {
-        final label = stepLabel(2, 'U1 下落选择 应用 物理变化与化学变化（2★）');
-        if (chemistryUnlockAll || _scoring.isMastered(_u1DropPoint, 1)) {
-          buttons.add(
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: ElevatedButton(
-                style: _entryCardStyle,
-                onPressed: () async {
-                  final q = await loadU1DropLevel2(chemistryBundle);
-                  if (!mounted) return;
-                  await _open(
-                    () => IntroGate(
-                      title: 'U1 性质与变化 讲解',
-                      intro: const PropertyAnimation(),
-                      next: U1DropSelectPage(
-                        scoring: _scoring,
-                        questions: q,
-                        title: 'U1 下落选择 应用 物理变化与化学变化',
-                      ),
-                    ),
-                  );
-                },
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(label),
-                ),
-              ),
-            ),
-          );
-        } else {
-          buttons.add(_lockedButton(label, 1, level: 2));
+      if (level == 2) {
+        for (final def in lesson.entries.where((e) => e.kind == 'drop2')) {
+          final label = stepLabel(2, def.label);
+          if (chemistryUnlockAll || _scoring.isMastered(_u1DropPoint, 1)) {
+            buttons.add(_entryButton(def)!);
+          } else {
+            buttons.add(_lockedButton(label, 1, level: 2));
+          }
         }
       }
       if (level == 2) {
@@ -971,14 +975,6 @@ Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
 
 /// 第一单元可用于 3★ 复习的题库（复习题只从第一单元题库取，0035 第 7 条）。
 
-const List<UnitAnimationSpec> _unitAnimationSpecs = [
-  u2OxygenSpec,
-  u3MoleculeSpec,
-  u4WaterSpec,
-  u5MassSpec,
-  u6CarbonDioxideSpec,
-  u7CombustionSpec,
-];
 
 /// 第二单元 3★ 入口由单元清单（chemistry_units.json）生成，不在此处硬编码（C2-08）。
 

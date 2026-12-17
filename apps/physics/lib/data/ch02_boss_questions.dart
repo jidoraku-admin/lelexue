@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../ch02_boss_logic.dart';
 import 'choice_level.dart' show LevelFormatException;
+import 'knowledge_points.dart';
 import 'question_bank.dart';
 
 const ch02BossAsset = 'assets/data/ch02-boss.json';
@@ -16,11 +17,11 @@ class Ch02BossQuestions {
   final List<Ch02BossQuestion> formal;
   final Map<Ch02BossPoint, Ch02BossQuestion> reserve;
 
-  factory Ch02BossQuestions.fromBank(QuestionBank bank) {
+  factory Ch02BossQuestions.fromBank(QuestionBank bank, KnowledgePointTable table) {
     final formal = <Ch02BossQuestion>[];
     final reserve = <Ch02BossPoint, Ch02BossQuestion>{};
     for (final it in bank.items) {
-      final q = _question(it);
+      final q = _question(it, table);
       if (it.params['role'] == 'reserve') {
         if (reserve.containsKey(q.point)) {
           throw LevelFormatException('${it.id} 的备用题知识点重复');
@@ -33,20 +34,16 @@ class Ch02BossQuestions {
     return Ch02BossQuestions(formal: formal, reserve: reserve);
   }
 
-  static Ch02BossQuestion _question(BankItem it) {
+  static Ch02BossQuestion _question(BankItem it, KnowledgePointTable table) {
     // 知识点 k001–k006 对应教材第 1–4 节：
     // k001、k002 产生与传播；k003 特性；k004、k005 声的利用；k006 噪声。
-    final point = switch (it.knowledgePoint) {
-      'physics.g8.v1.u02.k001' ||
-      'physics.g8.v1.u02.k002' =>
-        Ch02BossPoint.s1,
-      'physics.g8.v1.u02.k003' => Ch02BossPoint.s2,
-      'physics.g8.v1.u02.k004' ||
-      'physics.g8.v1.u02.k005' =>
-        Ch02BossPoint.s3,
-      'physics.g8.v1.u02.k006' => Ch02BossPoint.s4,
-      final kp => throw LevelFormatException('${it.id} 的知识点不属于第二章：$kp'),
-    };
+    final point = table.bossPoint(
+      itemId: it.id,
+      knowledgePointId: it.knowledgePoint,
+      unit: 'ch02',
+      values: Ch02BossPoint.values,
+      unitLabel: '第二章',
+    );
     final index = it.correctIndex;
     if (index == null) throw LevelFormatException('${it.id} 不是选择题');
     return Ch02BossQuestion(
@@ -76,9 +73,12 @@ class _Ch02BossLoaderState extends State<Ch02BossLoader> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _future ??= QuestionBankRepository(DefaultAssetBundle.of(context))
-        .load(ch02BossAsset)
-        .then(Ch02BossQuestions.fromBank);
+    final bundle = DefaultAssetBundle.of(context);
+    _future ??= Future.wait([
+      QuestionBankRepository(bundle).load(ch02BossAsset),
+      KnowledgePointRepository(bundle).load(),
+    ]).then((r) => Ch02BossQuestions.fromBank(
+        r[0] as QuestionBank, r[1] as KnowledgePointTable));
   }
 
   @override

@@ -14,7 +14,13 @@ const _words = [
   'smile', 'listen', 'say', 'share', 'help', //
   'leg', 'pig', 'baby', 'tree', 'egg', 'hat', 'kite', //
   'pencil', 'sharpener', 'pencil_box', 'schoolbag', 'eraser', 'crayon', //
-  'pen', 'ruler', 'ball', 'doll', 'jigsaw', 'bike', 'bus',
+  'pen', 'ruler', 'ball', 'doll', 'jigsaw', 'bike', 'bus', //
+  'face', 'hair', 'nose', 'apple', 'banana', 'orange', 'grape', 'lemon', //
+  'milk', 'water', 'tea', 'juice', 'cake', 'bread', //
+  'flower', 'grass', 'leaf', 'seed', 'red', 'yellow', 'blue', 'green', //
+  'one', 'two', 'three', 'four', 'five', //
+  'boy', 'girl', 'toy', 'gift', 'big', 'small', 'tall', 'long', 'short', //
+  'cola', 'ice_cream', 'candy', 'rice',
 ];
 
 void main() {

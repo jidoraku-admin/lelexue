@@ -1,0 +1,45 @@
+{
+  "animKey": "u5_01",
+  "title": "质量守恒与供氧器",
+  "safetyStates": [
+    "S2"
+  ],
+  "safetyText": "安全提示：不直接闻气体，不用火焰做示范",
+  "scenes": [
+    {
+      "state": "S0",
+      "seconds": 6,
+      "caption": "反应前后，东西的总质量会变吗？我们称一称。"
+    },
+    {
+      "state": "S1",
+      "seconds": 8,
+      "caption": "在密闭容器里反应，天平始终是平的。"
+    },
+    {
+      "state": "S2",
+      "seconds": 8,
+      "caption": "敞口的时候，气体跑掉了，天平才会偏。"
+    },
+    {
+      "state": "S3",
+      "seconds": 10,
+      "caption": "反应时分子拆成原子，原子重新组合，种类和个数都没变。"
+    },
+    {
+      "state": "S4",
+      "seconds": 6,
+      "caption": "所以方程式两边，每种原子数要相等。"
+    },
+    {
+      "state": "S5",
+      "seconds": 8,
+      "caption": "原子的种类、数目、质量不变，总质量就不变。"
+    },
+    {
+      "state": "END",
+      "seconds": 6,
+      "caption": "想想看：简易供氧器里，质量跑去哪了？"
+    }
+  ]
+}
