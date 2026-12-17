@@ -9,7 +9,6 @@ import 'package:shared/progress/progress_store.dart';
 import 'lessons.dart';
 import 'slice_progress.dart';
 
-const int physicsChapterCount = 6;
 
 class ChapterProgress {
   const ChapterProgress({

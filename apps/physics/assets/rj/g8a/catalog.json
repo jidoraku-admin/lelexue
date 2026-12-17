@@ -1,0 +1,426 @@
+{
+  "schema": 1,
+  "edition": "rj",
+  "volume": "g8a",
+  "units": [
+    {
+      "code": "u01",
+      "title": "第一章 机械运动",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "长度和时间的测量"
+        },
+        {
+          "code": "l02",
+          "title": "运动的描述"
+        },
+        {
+          "code": "l03",
+          "title": "运动的快慢"
+        },
+        {
+          "code": "l04",
+          "title": "速度的测量"
+        }
+      ],
+      "learn": "assets/learn/ch01.json",
+      "levels": [
+        {
+          "id": "ch01-application",
+          "lesson": 2,
+          "extraLessons": [
+            3,
+            4
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "type": "slice",
+          "slice": "p1",
+          "lesson": 1,
+          "title": "赛道测速：刻度尺读数"
+        },
+        {
+          "type": "slice",
+          "slice": "p2",
+          "lesson": 3,
+          "title": "测量小车的平均速度"
+        },
+        {
+          "type": "slice",
+          "slice": "p3",
+          "lesson": 3,
+          "title": "判断匀速与变速"
+        },
+        {
+          "type": "slice",
+          "slice": "p4",
+          "lesson": 2,
+          "title": "选择参照物"
+        },
+        {
+          "type": "page",
+          "page": "ch01-lab-puzzle",
+          "lesson": 3,
+          "title": "闯：实验室解谜（斜面小车）",
+          "key": "entry-ch01-lab-puzzle"
+        },
+        {
+          "type": "page",
+          "page": "ch01-observation",
+          "lesson": 4,
+          "title": "第一章 观测：速度变化（先预测再对照）",
+          "key": "entry-ch01-observation",
+          "asset": "assets/data/ch01_observation.json"
+        },
+        {
+          "type": "levels"
+        }
+      ],
+      "boss": {
+        "title": "第一章 章 Boss：机械运动综合挑战",
+        "page": "ch01-boss"
+      }
+    },
+    {
+      "code": "u02",
+      "title": "第二章 声现象",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "声音的产生与传播"
+        },
+        {
+          "code": "l02",
+          "title": "声音的特性"
+        },
+        {
+          "code": "l03",
+          "title": "声的利用"
+        },
+        {
+          "code": "l04",
+          "title": "噪声的危害和控制"
+        },
+        {
+          "code": "l05",
+          "title": "跨学科实践：制作隔音房间模型"
+        }
+      ],
+      "learn": "assets/learn/ch02.json",
+      "levels": [
+        {
+          "id": "ch02-sound-concept",
+          "lesson": 1
+        },
+        {
+          "id": "ch02-sound-application",
+          "lesson": 3,
+          "extraLessons": [
+            4
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "type": "levels"
+        },
+        {
+          "type": "page",
+          "page": "ch02-pitch",
+          "lesson": 2,
+          "title": "第二章 观测：声音的音调（先预测再对照）"
+        },
+        {
+          "type": "page",
+          "page": "ch02-workshop-soundproof",
+          "lesson": 5,
+          "title": "第二章 工坊：隔音房间模型"
+        }
+      ],
+      "boss": {
+        "title": "第二章 章 Boss：声现象综合挑战",
+        "page": "ch02-boss"
+      }
+    },
+    {
+      "code": "u03",
+      "title": "第三章 物态变化",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "温度"
+        },
+        {
+          "code": "l02",
+          "title": "熔化和凝固"
+        },
+        {
+          "code": "l03",
+          "title": "汽化和液化"
+        },
+        {
+          "code": "l04",
+          "title": "升华和凝华"
+        },
+        {
+          "code": "l05",
+          "title": "跨学科实践：探索厨房中的物态变化问题"
+        }
+      ],
+      "learn": "assets/learn/ch03.json",
+      "levels": [
+        {
+          "id": "ch03-temperature-concept",
+          "lesson": 1
+        },
+        {
+          "id": "ch03-thermometer-reading",
+          "lesson": 1
+        }
+      ],
+      "steps": [
+        {
+          "type": "page",
+          "page": "ch03-temperature",
+          "lesson": 1,
+          "title": "第三章 概念：温度与温度计",
+          "key": "entry-ch03-temperature"
+        },
+        {
+          "type": "levels"
+        },
+        {
+          "type": "page",
+          "page": "ch03-melting",
+          "lesson": 2,
+          "title": "第三章 观测：熔化和凝固（先预测再对照）"
+        },
+        {
+          "type": "page",
+          "page": "ch03-boiling",
+          "lesson": 3,
+          "title": "第三章 观测：水的沸腾（先预测再对照）"
+        },
+        {
+          "type": "page",
+          "page": "ch03-sublimation",
+          "lesson": 4,
+          "title": "第三章 概念关：升华和凝华"
+        },
+        {
+          "type": "page",
+          "page": "ch03-workshop-kitchen",
+          "lesson": 5,
+          "title": "第三章 工坊：厨房中的物态变化"
+        }
+      ],
+      "boss": {
+        "title": "第三章 章 Boss：物态变化综合挑战",
+        "page": "ch03-boss"
+      }
+    },
+    {
+      "code": "u04",
+      "title": "第四章 光现象",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "光的直线传播"
+        },
+        {
+          "code": "l02",
+          "title": "光的反射"
+        },
+        {
+          "code": "l03",
+          "title": "平面镜成像"
+        },
+        {
+          "code": "l04",
+          "title": "光的折射"
+        },
+        {
+          "code": "l05",
+          "title": "光的色散"
+        }
+      ],
+      "learn": "assets/learn/ch04.json",
+      "levels": [
+        {
+          "id": "ch04-dispersion-concept",
+          "lesson": 5
+        },
+        {
+          "id": "ch04-application",
+          "lesson": 2,
+          "extraLessons": [
+            3
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "type": "page",
+          "page": "ch04-straight-light",
+          "lesson": 1,
+          "title": "第四章 观测：光的直线传播（先预测再对照）"
+        },
+        {
+          "type": "page",
+          "page": "ch04-reflection",
+          "lesson": 2,
+          "title": "第四章 观测：光的反射（先预测再对照）",
+          "asset": "assets/data/ch04-observation-reflection.json"
+        },
+        {
+          "type": "page",
+          "page": "ch04-mirror-image",
+          "lesson": 3,
+          "title": "第四章 观测：平面镜成像（先预测再对照）"
+        },
+        {
+          "type": "page",
+          "page": "ch04-refraction",
+          "lesson": 4,
+          "title": "第四章 观测：光的折射（先预测再拖拽光路）"
+        },
+        {
+          "type": "levels"
+        }
+      ],
+      "boss": {
+        "title": "第四章 章 Boss：光现象综合挑战",
+        "page": "ch04-boss"
+      }
+    },
+    {
+      "code": "u05",
+      "title": "第五章 透镜及其应用",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "透镜"
+        },
+        {
+          "code": "l02",
+          "title": "生活中的透镜"
+        },
+        {
+          "code": "l03",
+          "title": "凸透镜成像的规律"
+        },
+        {
+          "code": "l04",
+          "title": "眼睛和眼镜"
+        },
+        {
+          "code": "l05",
+          "title": "跨学科实践：制作望远镜"
+        }
+      ],
+      "learn": "assets/learn/ch05.json",
+      "levels": [
+        {
+          "id": "ch05-lens-concept",
+          "lesson": 1
+        },
+        {
+          "id": "ch05-lens-application",
+          "lesson": 2,
+          "extraLessons": [
+            4
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "type": "levels"
+        },
+        {
+          "type": "page",
+          "page": "ch05-lens-concept",
+          "lesson": 1,
+          "title": "第五章 概念关：透镜的会聚与发散"
+        },
+        {
+          "type": "page",
+          "page": "ch05-lens-image",
+          "lesson": 3,
+          "title": "第五章 观测：凸透镜成像（先预测再对照）",
+          "asset": "assets/data/ch05-observation-lens-image.json"
+        },
+        {
+          "type": "page",
+          "page": "ch05-telescope",
+          "lesson": 5,
+          "title": "第五章 工坊：制作望远镜",
+          "asset": "assets/data/ch05-workshop-telescope.json"
+        }
+      ],
+      "boss": {
+        "title": "第五章 章 Boss：透镜综合挑战",
+        "page": "ch05-boss"
+      }
+    },
+    {
+      "code": "u06",
+      "title": "第六章 质量与密度",
+      "lessons": [
+        {
+          "code": "l01",
+          "title": "质量"
+        },
+        {
+          "code": "l02",
+          "title": "密度"
+        },
+        {
+          "code": "l03",
+          "title": "测量液体和固体的密度"
+        },
+        {
+          "code": "l04",
+          "title": "密度的应用"
+        }
+      ],
+      "learn": "assets/learn/ch06.json",
+      "levels": [
+        {
+          "id": "ch06-mass-density",
+          "lesson": 1
+        },
+        {
+          "id": "ch06-balance-reading",
+          "lesson": 1
+        },
+        {
+          "id": "ch06-density-calculation",
+          "lesson": 2
+        },
+        {
+          "id": "ch06-density-application",
+          "lesson": 4
+        }
+      ],
+      "steps": [
+        {
+          "type": "levels"
+        },
+        {
+          "type": "page",
+          "page": "ch06-density-observation",
+          "lesson": 3,
+          "title": "第六章 观测：测量液体和固体的密度"
+        }
+      ],
+      "boss": {
+        "title": "第六章 章 Boss：宝石称重综合挑战",
+        "page": "ch06-boss"
+      }
+    }
+  ],
+  "files": {}
+}

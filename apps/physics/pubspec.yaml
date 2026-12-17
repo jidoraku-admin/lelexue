@@ -68,6 +68,8 @@ flutter:
   assets:
     - assets/data/
     - assets/learn/
+    - assets/editions.json
+    - assets/rj/g8a/
     - assets/audio/
     - assets/art/story/ch2/
     - assets/art/story/ch3/

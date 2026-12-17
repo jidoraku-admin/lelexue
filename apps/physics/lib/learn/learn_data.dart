@@ -2,7 +2,7 @@
 // assets/learn/chNN.json，一章一个文件、一节一条；数据由 PH-IN-16/17 提供。
 import 'dart:convert';
 
-import '../core/lessons.dart';
+import '../core/catalog.dart';
 import '../core/physics_assets.dart';
 
 enum LearnScreenType { phenomenon, sim, card, check, keypoints }
@@ -100,12 +100,15 @@ LearnScreen _parseScreen(Map<String, dynamic> s) {
 /// 读取全部章的学习数据：键为课键（`chNN-lM`）。章文件缺失或损坏时该章为空，不拦练习。
 Future<Map<String, LearnLesson>> loadLearnData({
   Future<String> Function(String asset) read = loadPhysicsString,
+  PhysicsCatalog? catalog,
 }) async {
+  final cat = catalog ?? PhysicsCatalog.current;
   final out = <String, LearnLesson>{};
-  for (var ch = 1; ch <= physicsLessons.length; ch++) {
-    final name = 'ch${ch.toString().padLeft(2, '0')}';
+  for (final unit in cat.units) {
+    final asset = unit.learnAsset;
+    if (asset == null) continue;
     try {
-      final raw = await read('assets/learn/$name.json');
+      final raw = await read(asset);
       for (final l in parseLearnChapter(raw)) {
         out[l.lessonId] = l;
       }
