@@ -206,6 +206,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     await _learn.load();
     await _challenge.load();
     // 学习数据后台加载，到位后刷新；不挡住练习入口。
+    loadGuides(widget.learnBundle ?? chemistryBundle).then((_) {
+      if (mounted) setState(() {});
+    });
     loadRecipes(widget.learnBundle ?? chemistryBundle).then((rs) {
       _recipes = rs;
       if (mounted) setState(() {});
