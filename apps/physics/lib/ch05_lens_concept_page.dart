@@ -1,15 +1,15 @@
-// 第五章 透镜及其应用 · 概念关「透镜」页面：学生选择选项，用 LensConceptQuestion.judge 判题。
+// 第五章 透镜及其应用 · 概念关「透镜」页面：学生选择选项，用 ChoiceQuestion.judge 判题。
 import 'package:material_ui/material_ui.dart';
 
-import 'ch05_lens_concept_questions.dart';
+import 'data/choice_level.dart';
 
 class Ch05LensConceptPage extends StatefulWidget {
   const Ch05LensConceptPage({
     super.key,
-    this.questions = ch05LensConceptQuestions,
+    required this.questions,
   });
 
-  final List<LensConceptQuestion> questions;
+  final List<ChoiceQuestion> questions;
 
   @override
   State<Ch05LensConceptPage> createState() => _Ch05LensConceptPageState();

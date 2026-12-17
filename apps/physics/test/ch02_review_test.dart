@@ -1,3 +1,4 @@
+import 'support/knowledge_fixture.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -15,7 +16,7 @@ QuestionBank _bank() =>
 void main() {
   test('数据：6 个知识点各 3 题（2 正式 + 1 备选），均为选择题且有解释', () {
     final bank = _bank();
-    for (final kp in ch02KnowledgePointNames.keys) {
+    for (final kp in kpNames('ch02').keys) {
       expect(bank.items.where((i) => i.knowledgePoint == kp).length, 3, reason: kp);
     }
     for (final it in bank.items) {
@@ -41,17 +42,17 @@ void main() {
 
   test('间隔复习联调：到期知识点生成复习卡，3 点 × 2 题', () {
     final book = PhysicsReviewBook();
-    for (final kp in ch02KnowledgePointNames.keys.take(4)) {
+    for (final kp in kpNames('ch02').keys.take(4)) {
       book.registerMastered(kp, DateTime(2026, 12, 10));
     }
-    final s = ReviewSelector.ch02(_bank()).build(book.planToday(DateTime(2026, 12, 11)));
+    final s = ReviewSelector(_bank(), names: kpNames('ch02')).build(book.planToday(DateTime(2026, 12, 11)));
     expect(s.cards.length, 3);
     expect(s.cards.every((c) => c.items.length == 2), isTrue);
     expect(s.cards.first.title, isNot(startsWith('physics.')));
   });
 
   test('第一章选题器默认名称不变', () {
-    expect(Ch01ReviewSelector(_bank()).names, ch01KnowledgePointNames);
+    expect(ReviewSelector(_bank(), names: kpNames('ch01')).names, kpNames('ch01'));
   });
 
   testWidgets('界面：可注入标题', (tester) async {

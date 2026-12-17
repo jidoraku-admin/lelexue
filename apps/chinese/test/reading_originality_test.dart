@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -31,7 +33,7 @@ void main() {
     expect(source, isNotEmpty);
     final reading =
         (jsonDecode(
-              File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync(),
+              File('$testVolumeDir/chinese-unit1.json').readAsStringSync(),
             ) as Map<String, dynamic>)['stepD_reading']
             as Map<String, dynamic>;
     expect(

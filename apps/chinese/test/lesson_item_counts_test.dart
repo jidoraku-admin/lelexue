@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -36,12 +38,11 @@ void main() {
   }
 
   final data = {
-    for (var u = 1; u <= 8; u++)
-      u: _json('assets/tongbian/g3a/chinese-unit$u.json'),
+    for (var u = 1; u <= 8; u++) u: _json('$testVolumeDir/chinese-unit$u.json'),
   };
   final chains = {
     for (var u = 1; u <= 8; u++)
-      u: _json('assets/tongbian/g3a/chinese-unit$u-wordchain-items.json'),
+      u: _json('$testVolumeDir/chinese-unit$u-wordchain-items.json'),
   };
 
   Map<int, int> count(

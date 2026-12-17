@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -5,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/domain/reading_session.dart';
 
 ReadingData loadReading() => ReadingData.fromJson(
-  (jsonDecode(File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync())
+  (jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
           as Map<String, dynamic>)['stepD_reading']
       as Map<String, dynamic>,
 );
