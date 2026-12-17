@@ -6,6 +6,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'ch06_boss_logic.dart';
+import 'core/catalog.dart';
 import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
 import 'story/story_chain.dart';
@@ -35,6 +36,9 @@ class _Ch06BossPageState extends State<Ch06BossPage> {
   late Ch06BossAttempt _attempt = Ch06BossAttempt(widget.questions);
   int _index = 0;
   int? _chosen;
+
+  /// 本章目录项（第六章）：章名与章号标签读目录，不写死。
+  CatalogUnit get _unit => PhysicsCatalog.current.unit(6);
 
   List<Ch06BossPoint> _weak = const [];
   List<Ch06BossQuestion> _remediation = const [];
@@ -125,7 +129,7 @@ class _Ch06BossPageState extends State<Ch06BossPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('第六章 质量与密度 · 章 Boss'),
+        title: Text('${_unit.title} · 章 Boss'),
         actions: [
           TextButton(
             key: const Key('gem-story-open'),
@@ -286,7 +290,7 @@ class _Ch06BossPageState extends State<Ch06BossPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '击败 Boss！造成 ${_attempt.damage} 点伤害，通过第六章 Boss。',
+          '击败 Boss！造成 ${_attempt.damage} 点伤害，通过${_unit.chapterLabel} Boss。',
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 16),
