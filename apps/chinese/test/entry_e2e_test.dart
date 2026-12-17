@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+
+import 'toc_fixture.dart';
+
 import 'package:lelexue_chinese/data/unit_loader.dart';
 import 'package:lelexue_chinese/entry.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,13 +26,14 @@ void main() {
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => buildSubjectEntry(
+                    tocLoader: testTocLoader,
                     userId: uid,
                     subject: SubjectCode.chinese,
                     onExit: () {
                       exited++;
                       Navigator.of(context).pop();
                     },
-                    loader: () => loadUnitData(currentChineseUnit),
+                    loader: () => loadUnitData(1),
                   ),
                 ),
               ),

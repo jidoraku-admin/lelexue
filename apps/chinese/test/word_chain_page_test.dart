@@ -2,6 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+
+import 'toc_fixture.dart';
+
 import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/entry.dart';
@@ -88,6 +91,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: buildSubjectEntry(
+          tocLoader: testTocLoader,
           userId: UserId('u-chain-1'),
           subject: SubjectCode.chinese,
           onExit: () {},
