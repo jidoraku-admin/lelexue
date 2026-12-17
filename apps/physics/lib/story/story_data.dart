@@ -47,6 +47,7 @@ List<StorySegment> parseStorySegments(String source) {
           _str(s['scene'], '$sw.scene'),
           _str(s['subtitle'], '$sw.subtitle'),
           lamp.first,
+          art: s['art'] is String ? s['art'] as String : null,
         ),
       );
     }

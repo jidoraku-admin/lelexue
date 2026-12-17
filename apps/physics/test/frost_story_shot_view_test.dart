@@ -18,12 +18,12 @@ void main() {
     await t.pumpWidget(MaterialApp(home: Scaffold(body: StoryShotView(shot: frostStory[0].shots[0]))));
     expect(find.byType(SvgPicture), findsOneWidget);
   });
-  test('20 个镜头均对应分镜且文件存在', () {
-    final states = frostStory.expand((s) => s.shots).map((s) => s.state).toSet();
-    expect(frostShotArt.length, 20);
-    for (final e in frostShotArt.entries) {
-      expect(states.contains(e.key), isTrue);
-      expect(File('assets/art/story/ch3/${e.value}.svg').existsSync(), isTrue);
+  test('20 个镜头均带插画字段且文件存在', () {
+    final withArt = frostStory.expand((s) => s.shots).where((s) => s.art != null).toList();
+    expect(withArt.length, 20);
+    for (final s in withArt) {
+      expect(s.art!.startsWith('ch3/'), isTrue);
+      expect(File('assets/art/story/${s.art}.svg').existsSync(), isTrue);
     }
   });
 }
