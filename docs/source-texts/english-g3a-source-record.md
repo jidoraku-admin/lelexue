@@ -178,3 +178,12 @@
 | 79 | 84 | （练习/插图页） |
 | 80 | 85 | 听力活动 |
 | 81 | 86 | 阅读（Let’s read） |
+
+## 四、PEP 三上来源记录（EN-T-261，决定 0082，2026-12-17 起为现行依据）
+
+- 签名：【开发｜英语｜#3435】
+- 现行依据版本：`小学_英语_人教版（主编：吴欣）_…_英语_三年级上册.pdf`（98 页，人教版 PEP）。上文第一至三节所记精通版页码仅对旧数据（`english-g3a-*`）有效，不再作为新数据的核对依据。
+- 目录（取自决定 0082）：Unit 1 Making friends、Unit 2 Different families、Unit 3 Animals、Unit 4 Plants around us、Unit 5 The colourful world、Unit 6 Useful numbers。
+- 对应现行数据：`docs/data/english-pep-g3a-*.json` 与 `english-pep-g3a-catalog-check.md`。
+- 页码：**待核对**。本轮环境没有该 PDF，未写任何页码，避免凭推测记录；页码偏移与每单元起止页待有 PDF 的泳道补入，补入后同步把 `english-pep-g3a-catalog-check.md` 状态改为已核对。
+- 本节只记来源与版本，不含教材正文。
