@@ -84,7 +84,7 @@ Future<List<StorySegment>> loadFrostStory() async =>
     parseStorySegments(await loadPhysicsString(frostStoryAsset));
 
 /// 宝石称重故事文件（第六章，PH-605）。
-const gemStoryAsset = 'assets/data/story-ch06-gem.json';
+String get gemStoryAsset => physicsData('story-ch06-gem.json');
 
 /// 读取宝石称重故事的全部段（读取或格式失败时抛异常）。
 Future<List<StorySegment>> loadGemStory() async =>
@@ -95,7 +95,7 @@ String frostVoiceAsset(String shotState) =>
     'assets/voice/ch3/${shotState.toLowerCase()}.mp3';
 
 /// 显微花园故事文件（第五章，PH-504）。
-const gardenStoryAsset = 'assets/data/story-ch05-garden.json';
+String get gardenStoryAsset => physicsData('story-ch05-garden.json');
 
 /// 读取显微花园故事的全部段（读取或格式失败时抛异常）。
 Future<List<StorySegment>> loadGardenStory() async =>

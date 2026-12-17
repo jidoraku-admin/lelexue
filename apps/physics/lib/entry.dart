@@ -324,7 +324,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       }
       if (!mounted) return;
     }
-    // 第五、六章故事同样读自 assets/data/story-*.json（PH-IN-24）；读取失败则不挂故事。
+    // 第五、六章故事同样读自 assets/pep/g8a/data/story-*.json（PH-IN-24）；读取失败则不挂故事。
     List<StorySegment>? chapterStory;
     if (entry.id.startsWith('ch05-') || entry.id.startsWith('ch06-')) {
       try {
