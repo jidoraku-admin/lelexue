@@ -27,6 +27,7 @@
 | `knowledgePoints` | string[] | 是 | 知识点编码列表，至少 1 个。格式见第 5 节 |
 | `itemType` | string | 是 | 题型编码。由学科注册，共通只校验它是已注册的编码 |
 | `level` | int | 否 | 认知层级。含义由学科定义（英语 1★–3★ 写入此字段）。共通只存取，不解释 |
+| `lesson` | string | 否 | 课次编码，学科按课组织题目时使用（英语用，如 `lc011`）。共通只存取，不解释 |
 | `difficulty` | int | 是 | 1–5，学科自定义的相对难度 |
 | `stem` | Content | 是 | 题干，见第 3.1 节 |
 | `options` | Content[] | 视题型 | 选择类题型必填，见第 3.2 节 |
@@ -79,6 +80,7 @@ Content {
 - 答错后的一句引导提示（不揭示答案）不是 `explanation`（答完后的讲解），契约暂不设独立 `hint` 字段；各学科统一放在 `params.hint`（string）。若日后多科都用，再升格为正式字段，届时由共通统一迁移。
 - `itemType` 编码格式为 `<subject>.<snake_case>`，如 `math.match_viewpoint`；学科在自己目录登记并写明对应 `answer.kind`（V6、V9 据此校验）。数学登记的 `math.match_viewpoint`、`math.observe_choice` 均为 `choice`，共通认可。
 - `level` 不使用的学科省略即可。
+- `lesson`（2026-12-17 登记，S-55-a）为顶层可选字符串，不使用的学科省略；校验规则不变，其他未知顶层字段仍不放行。
 
 ### 3.4 Source（来源）
 
