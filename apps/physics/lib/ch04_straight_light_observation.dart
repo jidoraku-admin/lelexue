@@ -7,9 +7,10 @@ const int holeLevels = 5;
 enum SpotPrediction { appears, none }
 
 extension SpotPredictionLabel on SpotPrediction {
-  String get label => switch (this) {
-    SpotPrediction.appears => '光斑会出现',
-    SpotPrediction.none => '光斑不会出现',
+  /// 选项文案来自关卡数据 ui 块（PH-IN-24）。
+  String label(Map<String, dynamic> ui) => switch (this) {
+    SpotPrediction.appears => ui['predictAppears'] as String,
+    SpotPrediction.none => ui['predictNone'] as String,
   };
 }
 
@@ -50,13 +51,18 @@ bool isSpotPredictionCorrect(SpotPrediction p, LightScenario s) =>
 /// 至少调节过 2 个不同档位后才可对照。
 bool canCompare(Set<int> triedLevels) => triedLevels.length >= 2;
 
-String lightConclusion(SpotPrediction p, LightScenario s) {
-  final fact = s.spotAppears
-      ? '三个孔在一条直线上，光沿直线穿过，屏上出现光斑。'
-      : '三个孔不在一条直线上，光被挡板挡住，屏上没有光斑。';
-  return isSpotPredictionCorrect(p, s)
-      ? '预测正确。$fact'
-      : '预测与现象不一致。$fact 想一想：光在同种均匀介质中沿什么路线传播？';
+String lightConclusion(
+  SpotPrediction p,
+  LightScenario s,
+  Map<String, dynamic> ui,
+) {
+  final fact = (s.spotAppears ? ui['factAppears'] : ui['factNone']) as String;
+  final head =
+      (isSpotPredictionCorrect(p, s)
+              ? ui['conclusionRight']
+              : ui['conclusionWrong'])
+          as String;
+  return head.replaceAll('{fact}', fact);
 }
 
 /// 5 题正确率 ≥80% 得本关 1★（设计：观测关 1★）。

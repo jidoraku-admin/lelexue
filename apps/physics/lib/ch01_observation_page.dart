@@ -13,11 +13,15 @@ class Ch01ObservationPage extends StatefulWidget {
   Ch01ObservationPage({
     super.key,
     required this.scenario,
+    required this.ui,
     AnimationService? animationService,
     this.embedded = false,
   }) : animationService = animationService ?? buildPhysicsAnimationService();
 
   final ObservationScenario scenario;
+
+  /// 页面固定文案，来自 ch01_observation.json 的 ui 块（PH-IN-24）。
+  final Map<String, dynamic> ui;
 
   /// 只读嵌入模式（PH-IN-15）：用作学习屏，不带 Scaffold，不产生掌握事件。
   final bool embedded;
@@ -36,6 +40,7 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
   bool _compared = false;
 
   ObservationScenario get _s => widget.scenario;
+  String _t(String key) => widget.ui[key] as String;
   bool get _predicted => _prediction != null;
 
   void _predict(SpeedTrend p) {
@@ -74,24 +79,27 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
       ),
       if (_prediction != null) ...[
         const SizedBox(height: 12),
-        Text('你的预测：${_prediction!.label}。先不揭晓，调一调再对照。'),
+        Text(_t('predictionTemplate').replaceAll('{label}', _prediction!.label)),
       ],
       if (_predicted) ...[
         const SizedBox(height: 24),
-        Text('调节${_s.conditionLabel}，看小车用时的变化。'),
+        Text(_t('adjustTemplate').replaceAll('{condition}', _s.conditionLabel)),
         Slider(
           key: const Key('obs-slider'),
           min: 0,
           max: (_s.trials.length - 1).toDouble(),
           divisions: _s.trials.length - 1,
           value: _index.toDouble(),
-          label: '第 ${trial.level} 档',
+          label: _t('levelTemplate').replaceAll('{n}', '${trial.level}'),
           onChanged: _compared ? null : _setIndex,
         ),
         Text(
           key: const Key('obs-readout'),
-          '第 ${trial.level} 档：路程 ${trial.distanceM} m，'
-          '用时 ${trial.timeS} s，平均速度 ${trial.speedMps.toStringAsFixed(2)} m/s',
+          _t('readoutTemplate')
+              .replaceAll('{n}', '${trial.level}')
+              .replaceAll('{distance}', '${trial.distanceM}')
+              .replaceAll('{time}', '${trial.timeS}')
+              .replaceAll('{speed}', trial.speedMps.toStringAsFixed(2)),
         ),
         const SizedBox(height: 8),
         ObservationSimView(trial: trial, service: widget.animationService),
@@ -99,9 +107,9 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
         ElevatedButton(
           key: const Key('obs-compare'),
           onPressed: (_seen.length >= 2 && !_compared) ? _compare : null,
-          child: const Text('对照预测'),
+          child: Text(_t('compare')),
         ),
-        if (_seen.length < 2) const Text('至少看过两个档位后才能对照。'),
+        if (_seen.length < 2) Text(_t('needTwoLevels')),
         if (_compared) ...[
           const SizedBox(height: 12),
           Text(key: const Key('obs-conclusion'), _s.conclusion(_prediction!)),
@@ -116,7 +124,7 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
     }
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(1).chapterLabel} 平均速度 · 观测'),
+        title: Text('${PhysicsCatalog.current.unit(1).chapterLabel}${_t('titleSuffix')}'),
       ),
       body: ListView(padding: const EdgeInsets.all(16), children: children),
     );

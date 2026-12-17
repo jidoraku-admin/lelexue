@@ -13,10 +13,12 @@ void main() {
         .readAsStringSync(),
   );
 
-  final ui = (jsonDecode(
-    File('assets/pep/g8a/data/ch04-straight-light-observation.json')
-        .readAsStringSync(),
-  ) as Map<String, dynamic>)['ui'] as Map<String, dynamic>;
+  final ui =
+      (jsonDecode(
+            File('assets/pep/g8a/data/ch04-straight-light-observation.json')
+                .readAsStringSync(),
+          ) as Map<String, dynamic>)['ui']
+          as Map<String, dynamic>;
 
   test('5 道小题，孔位合法，出现与不出现都有', () {
     expect(scenarios.length, 5);
@@ -48,7 +50,7 @@ void main() {
     expect(canCompare({1}), isFalse);
     expect(canCompare({1, 2}), isTrue);
     expect(
-      lightConclusion(SpotPrediction.appears, scenarios[1]),
+      lightConclusion(SpotPrediction.appears, scenarios[1], ui),
       contains('想一想'),
     );
   });
