@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'support/chapter_story_fixture.dart';
+import 'support/gem_story_fixture.dart';
 
 void main() {
   test('4 段，每段 50–60 秒（0043 第 4 条）', () {
