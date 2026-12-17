@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/audio/sfx_cues.dart';
 
+import 'support/ch01_fixture.dart';
+
 void main() {
   test('首次读对 → firstCorrect；之后读对 → correct；读错 → wrong', () {
     expect(
@@ -25,7 +27,7 @@ void main() {
   });
 
   test('灯灯首次鼓励文案', () {
-    expect(kLampFirstCorrectText, contains('第一次读对'));
+    expect(ch01.p1Texts['lampFirstCorrect'], contains('第一次读对'));
   });
 
   test('SilentSfxPlayer 不抛异常', () {

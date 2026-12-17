@@ -54,8 +54,17 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
         case SentenceFillOutcome.wrong:
           _streak.miss();
           _wrongNow = true;
-          _feedback = '再读一读，这个词放进去意思不通';
+          _feedback = '这个词放进去意思不通，先看讲解，点「继续」稍后再来一次';
       }
+    });
+  }
+
+  /// 答错讲解点「继续」：该题放到本组队尾再出一次（CH-RV-92 A2）。
+  void _continue() {
+    setState(() {
+      _session.continueAfterWrong();
+      _wrongNow = false;
+      _feedback = _hintIdle;
     });
   }
 
@@ -94,7 +103,14 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
               ),
               const SizedBox(height: 4),
               Text(_feedback, key: const ValueKey('sf-feedback')),
-              if (_wrongNow) const BackToLearnButton(kind: 'skill'),
+              if (_wrongNow) ...[
+                const BackToLearnButton(kind: 'skill'),
+                FilledButton(
+                  key: const ValueKey('sf-continue'),
+                  onPressed: _continue,
+                  child: const Text('继续'),
+                ),
+              ],
               const SizedBox(height: 24),
               if (q != null) ...[
                 Text(
@@ -116,7 +132,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
                         child: InkWell(
                           key: ValueKey('sf-option-${q.options[i].id}'),
                           borderRadius: BorderRadius.circular(12),
-                          onTap: () => _pick(i),
+                          onTap: _wrongNow ? null : () => _pick(i),
                           child: SizedBox(
                             height: 64,
                             width: 120,
