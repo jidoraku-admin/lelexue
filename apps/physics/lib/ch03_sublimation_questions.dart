@@ -77,6 +77,7 @@ class SublimationLevel {
     required this.sortNote,
     required this.sorts,
     required this.choice,
+    required this.texts,
   });
 
   final String id;
@@ -88,7 +89,19 @@ class SublimationLevel {
   final SublimationChoiceQuestion choice;
 
   int get total => sorts.length + 1;
+
+  /// 页面文案（PH-IN-24：移出 Dart，键见 [sublimationTextKeys]；占位符写成花括号包名字）。
+  final Map<String, String> texts;
+
+  /// 取文案并代入占位符。
+  String text(String key, [Map<String, Object> args = const {}]) {
+    var t = texts[key]!;
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
 }
+
+const sublimationTextKeys = ['progress', 'next', 'finish', 'summary'];
 
 /// 解析 ch03-sublimation-concept.json；格式不符合时抛 [LevelFormatException]。
 SublimationLevel parseSublimationLevel(String source) {
@@ -139,8 +152,16 @@ SublimationLevel parseSublimationLevel(String source) {
       answer >= options.length) {
     throw LevelFormatException('$id.choice 选项至少 2 项且 answer 须为合法下标');
   }
+  final texts = {
+    for (final e in _obj(root['texts'], '$id.texts').entries)
+      e.key: _str(e.value, '$id.texts.${e.key}'),
+  };
+  for (final k in sublimationTextKeys) {
+    if (!texts.containsKey(k)) throw LevelFormatException('$id.texts 缺少 $k');
+  }
   return SublimationLevel(
     id: id,
+    texts: texts,
     title: _str(root['title'], '$id.title'),
     sortNote: _str(root['sortNote'], '$id.sortNote'),
     sorts: sorts,

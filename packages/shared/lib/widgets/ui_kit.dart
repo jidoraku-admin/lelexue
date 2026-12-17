@@ -35,6 +35,18 @@ class UiTokens {
   /// 过渡时长上限 300ms（§2）。
   static const Duration maxTransition = Duration(milliseconds: 300);
 
+  /// 点按缩放反馈时长上限 150ms（§5）。
+  static const Duration tapFeedback = Duration(milliseconds: 150);
+
+  /// 读取系统「减少动效」：开启则无过渡，否则取 [normal]（上限 300ms，§2）。
+  static Duration transition(BuildContext context,
+      [Duration normal = maxTransition]) {
+    if (MediaQuery.maybeOf(context)?.disableAnimations ?? false) {
+      return Duration.zero;
+    }
+    return normal > maxTransition ? maxTransition : normal;
+  }
+
   static ThemeData theme() => ThemeData(
         colorSchemeSeed: Colors.indigo,
         useMaterial3: true,
