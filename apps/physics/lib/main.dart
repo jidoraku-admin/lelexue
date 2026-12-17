@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
 import 'concept/concept_player.dart';
+import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 import 'effects/first_clear_effect.dart';
 import 'data/ch01_questions.dart';
@@ -22,7 +23,7 @@ class PhysicsFirstSliceApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '乐乐学 · 物理 第一章',
+      title: '乐乐学 · 物理',
       theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
       builder: (_, child) => PhysicsContentWidth(child: child!),
       home: Ch01Loader(builder: (_, q) => FirstSlicePage(questions: q.p1, knowledgePointId: q.p1KnowledgePointId)),
@@ -107,10 +108,17 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
     });
   }
 
+  /// 标题从目录取（A4）：首单元名与首课名；目录未加载时只显示学科名。
+  String _pageTitle() {
+    if (!PhysicsCatalog.isLoaded) return '物理';
+    final u = PhysicsCatalog.current.units.first;
+    return '${u.title} · ${u.lessons.first.title}（P1）';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('第一章 机械运动 · 赛道测速（P1）')),
+      appBar: AppBar(title: Text(_pageTitle())),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildQuestion(),

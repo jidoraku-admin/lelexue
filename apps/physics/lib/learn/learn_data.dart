@@ -1,5 +1,5 @@
 // 学习关数据（PH-IN-15，设计 physics-learn-first-design 第 2 节）：
-// assets/learn/chNN.json，一章一个文件、一节一条；数据由 PH-IN-16/17 提供。
+// <册根>/learn/chNN.json（路径经 physicsLearn 由目录给出），一章一个文件、一节一条；数据由 PH-IN-16/17 提供。
 import 'dart:convert';
 
 import '../core/catalog.dart';
