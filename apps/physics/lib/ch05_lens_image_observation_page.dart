@@ -71,26 +71,19 @@ class _Ch05LensImageObservationPageState
     final first = d.stages.first;
     final firstResult = d.resultFor(first);
     return Scaffold(
-      appBar: AppBar(title: Text('${PhysicsCatalog.current.unit(5).title} · ${PhysicsCatalog.current.unit(5).lessons[2].title}（观测）')),
+      appBar: AppBar(title: Text(d.text('title', {'unit': PhysicsCatalog.current.unit(5).title, 'lesson': PhysicsCatalog.current.unit(5).lessons[2].title}))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(
-            '灯灯：小灯放在凸透镜前 ${first.object} 厘米处（焦距 ${d.focal} 厘米，'
-            '示意值）。先预测像的性质，提交后不可更改。（情境为界面模拟）',
-          ),
-          const Text('像的大小：'),
+          Text(d.text('intro', {'object': first.object, 'focal': d.focal})),
+          Text(d.text('sizeLabel')),
           Wrap(
             spacing: 8,
             children: [
-              for (final (s, t) in [
-                (LensSize.smaller, '缩小'),
-                (LensSize.same, '等大'),
-                (LensSize.larger, '放大'),
-              ])
+              for (final s in LensSize.values)
                 ChoiceChip(
                   key: Key('lens-size-${s.name}'),
-                  label: Text(t),
+                  label: Text(d.sizeLabel(s)),
                   selected: _size == s,
                   onSelected: _submitted
                       ? null
@@ -98,11 +91,11 @@ class _Ch05LensImageObservationPageState
                 ),
             ],
           ),
-          const Text('正倒：'),
+          Text(d.text('uprightLabel')),
           Wrap(
             spacing: 8,
             children: [
-              for (final (v, t) in [(true, '正立'), (false, '倒立')])
+              for (final (v, t) in [(true, d.text('upright')), (false, d.text('inverted'))])
                 ChoiceChip(
                   key: Key('lens-upright-$v'),
                   label: Text(t),
@@ -113,11 +106,11 @@ class _Ch05LensImageObservationPageState
                 ),
             ],
           ),
-          const Text('虚实：'),
+          Text(d.text('virtualLabel')),
           Wrap(
             spacing: 8,
             children: [
-              for (final (v, t) in [(false, '实像'), (true, '虚像')])
+              for (final (v, t) in [(false, d.text('realImage')), (true, d.text('virtualImage'))])
                 ChoiceChip(
                   key: Key('lens-virtual-$v'),
                   label: Text(t),
@@ -133,18 +126,18 @@ class _Ch05LensImageObservationPageState
             onPressed: _canSubmit
                 ? () => setState(() => _submitted = true)
                 : null,
-            child: const Text('提交预测'),
+            child: Text(d.text('submit')),
           ),
           if (_submitted) ...[
             const SizedBox(height: 12),
-            const Text('移动小灯（至少试 3 档）：'),
+            Text(d.text('moveLamp')),
             Wrap(
               spacing: 8,
               children: [
                 for (final s in d.stages)
                   ChoiceChip(
                     key: Key('lens-set-${s.label}'),
-                    label: Text('${s.label}：${s.object} 厘米'),
+                    label: Text(d.text('stageChip', {'label': s.label, 'object': s.object})),
                     selected: _stage == s.label,
                     onSelected: _compared
                         ? null
@@ -162,10 +155,10 @@ class _Ch05LensImageObservationPageState
               onPressed: canCompare(_tried) && !_compared
                   ? () => setState(() => _compared = true)
                   : null,
-              child: const Text('对照预测'),
+              child: Text(d.text('compare')),
             ),
           ],
-          if (_compared) _comparison(firstResult),
+          if (_compared) _comparison(d, firstResult),
         ],
       ),
     );
@@ -174,10 +167,10 @@ class _Ch05LensImageObservationPageState
   Widget _reading(LensData d, LensStage s) {
     final r = d.resultFor(s);
     final where = !r.imaged
-        ? '不成像'
+        ? d.text('noImage')
         : r.virtual
-        ? '像在物体同侧，距透镜 ${r.image} 厘米（光屏上接不到）'
-        : '像在另一侧，距透镜 ${r.image} 厘米';
+        ? d.text('whereVirtual', {'image': r.image!})
+        : d.text('whereReal', {'image': r.image!});
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -194,22 +187,26 @@ class _Ch05LensImageObservationPageState
             ),
           ),
         ),
-        Text('读数：物距 ${s.object} 厘米，${describeResult(r)}；$where'),
+        Text(d.text('reading', {'object': s.object, 'result': d.describe(r), 'where': where})),
       ],
     );
   }
 
-  Widget _comparison(LensResult r) {
+  Widget _comparison(LensData d, LensResult r) {
     final j = judgePrediction(LensPrediction(_size!, _upright!, _virtual!), r);
     final all = j.size && j.upright && j.virtual;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (!all)
-          Text(
-            '已对的项：${[if (j.size) '大小', if (j.upright) '正倒', if (j.virtual) '虚实'].join('、')}',
-          ),
-        Text(lensConclusion(all, r)),
+          Text(d.text('correctItems', {
+            'items': [
+              if (j.size) d.text('itemSize'),
+              if (j.upright) d.text('itemUpright'),
+              if (j.virtual) d.text('itemVirtual'),
+            ].join(d.text('itemSep')),
+          })),
+        Text(d.conclusion(all, r)),
       ],
     );
   }
