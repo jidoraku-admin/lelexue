@@ -1,3 +1,5 @@
+import 'package:lelexue_chinese/data/asset_paths.dart';
+
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -7,20 +9,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// CH-11-a2（语文-16）：第 1 单元偏旁逐字核对。
 /// 参照表为人工逐字核对结果（字 -> 偏旁）。
-const _verified = <String, String>{
-  '招': '扌',
-  '扬': '扌',
-  '挨': '扌',
-  '读': '讠',
-  '诵': '讠',
-  '球': '王',
-  '呼': '口',
-  '热': '灬',
-  '湿': '氵',
-  '假': '亻',
-};
 
 void main() {
+  final verified = (jsonDecode(
+    File('test/verify_refs/$defaultChineseVolume/radical_unit1.json')
+        .readAsStringSync(),
+  ) as Map).cast<String, String>();
   final data = jsonDecode(
     File('$testVolumeDir/chinese-unit1.json').readAsStringSync(),
   ) as Map<String, dynamic>;
@@ -45,8 +39,8 @@ void main() {
 
   test('每个条目的偏旁与核对表一致', () {
     for (final e in entries) {
-      expect(_verified[e['char']], isNotNull, reason: '${e['char']} 不在核对表');
-      expect(e['radical'], _verified[e['char']], reason: '${e['char']} 偏旁不符');
+      expect(verified[e['char']], isNotNull, reason: '${e['char']} 不在核对表');
+      expect(e['radical'], verified[e['char']], reason: '${e['char']} 偏旁不符');
     }
   });
 
