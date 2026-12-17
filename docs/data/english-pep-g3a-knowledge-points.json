@@ -1,0 +1,108 @@
+{
+  "edition": "pep",
+  "volume": "g3a",
+  "subject": "english",
+  "grade": 3,
+  "semester": 1,
+  "source": "docs/data/english-pep-g3a-sentences.json；知识点自写，只记句型结构，不含课文原文",
+  "status": "not_checked：未对照 PDF；编码格式同旧精通版，以 edition 字段区分",
+  "units": {
+    "Unit 1": [
+      {
+        "id": "english.g3.v1.u01.k001",
+        "name": "问候与告别",
+        "pattern": "Hello! / Hi!；Goodbye! / Bye!"
+      },
+      {
+        "id": "english.g3.v1.u01.k002",
+        "name": "询问与说出名字",
+        "pattern": "What's your name? / I'm ___."
+      },
+      {
+        "id": "english.g3.v1.u01.k003",
+        "name": "初次见面",
+        "pattern": "Nice to meet you. / Nice to meet you, too."
+      }
+    ],
+    "Unit 2": [
+      {
+        "id": "english.g3.v1.u02.k001",
+        "name": "介绍家人",
+        "pattern": "This is my ___."
+      },
+      {
+        "id": "english.g3.v1.u02.k002",
+        "name": "询问是否是你的物品",
+        "pattern": "Is this / that your ___? Yes, it is. / No, it's my ___."
+      },
+      {
+        "id": "english.g3.v1.u02.k003",
+        "name": "表达拥有",
+        "pattern": "I have a ___."
+      }
+    ],
+    "Unit 3": [
+      {
+        "id": "english.g3.v1.u03.k001",
+        "name": "询问是什么",
+        "pattern": "What's this? It's a / an ___."
+      },
+      {
+        "id": "english.g3.v1.u03.k002",
+        "name": "询问是否养宠物",
+        "pattern": "Do you have a pet? Yes, I do. / No, I don't."
+      },
+      {
+        "id": "english.g3.v1.u03.k003",
+        "name": "表达喜好",
+        "pattern": "I like ___."
+      }
+    ],
+    "Unit 4": [
+      {
+        "id": "english.g3.v1.u04.k001",
+        "name": "看与喜欢",
+        "pattern": "Look at the ___. I like the ___."
+      },
+      {
+        "id": "english.g3.v1.u04.k002",
+        "name": "描述高矮",
+        "pattern": "It's tall. / It's short."
+      },
+      {
+        "id": "english.g3.v1.u04.k003",
+        "name": "描述颜色",
+        "pattern": "It's green / red / yellow."
+      }
+    ],
+    "Unit 5": [
+      {
+        "id": "english.g3.v1.u05.k001",
+        "name": "询问颜色",
+        "pattern": "What colour is it? It's blue / black / white / orange."
+      },
+      {
+        "id": "english.g3.v1.u05.k002",
+        "name": "说出喜欢的颜色",
+        "pattern": "I like pink / purple / brown."
+      }
+    ],
+    "Unit 6": [
+      {
+        "id": "english.g3.v1.u06.k001",
+        "name": "询问数量",
+        "pattern": "How many?"
+      },
+      {
+        "id": "english.g3.v1.u06.k002",
+        "name": "说出看到的数量",
+        "pattern": "I see three / five / seven / ten."
+      },
+      {
+        "id": "english.g3.v1.u06.k003",
+        "name": "数数",
+        "pattern": "One, two, three."
+      }
+    ]
+  }
+}
