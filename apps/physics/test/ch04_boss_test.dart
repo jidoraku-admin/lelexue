@@ -1,3 +1,4 @@
+import 'support/knowledge_fixture.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -7,7 +8,7 @@ import 'package:lelexue_physics/data/question_bank.dart';
 
 Ch04BossQuestions _load() {
   final text = File('assets/data/ch04-boss.json').readAsStringSync();
-  return Ch04BossQuestions.fromBank(const QuestionBankLoader().parse(text));
+  return Ch04BossQuestions.fromBank(const QuestionBankLoader().parse(text), knowledgeTable);
 }
 
 int _wrongOf(Ch04BossQuestion q) => (q.correctIndex + 1) % q.options.length;
