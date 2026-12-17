@@ -19,6 +19,7 @@ import 'domain/chinese_growth.dart';
 import 'domain/chinese_progress.dart';
 import 'domain/unit_data.dart';
 import 'ui/lesson_lights.dart';
+import 'ui/workshop_page.dart';
 import 'domain/http_minor_state_transport.dart';
 import 'domain/knowledge_map.dart';
 import 'domain/lesson_learn.dart';
@@ -766,6 +767,56 @@ class _ChineseEntryState extends State<ChineseEntry> {
     );
   }
 
+  /// CH-66-e：汉字工坊（第一单元样板）。集齐本单元知识卡后开放。
+  List<Widget> _workshopEntry(ChineseUnitData data, int lesson) {
+    final u = _learn[_unit];
+    if (_unit != 1 || u == null || data.cardsOfLesson(lesson).isEmpty) {
+      return const [];
+    }
+    final done = _done[_unit] ?? const <String>{};
+    final open = u.lessons.every(
+      (l) => lessonStepDone(done, l.lesson, chineseLearnStep),
+    );
+    final cleared = lessonStepDone(done, lesson, chineseWorkshopStep);
+    final unit = _unit;
+    final title = _toc!.lessonsOf(unit).firstWhere((l) => l.no == lesson).label;
+    return [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: ElevatedButton.icon(
+          key: const ValueKey('step-workshop'),
+          style: ElevatedButton.styleFrom(
+            minimumSize: const Size.fromHeight(56),
+            alignment: Alignment.centerLeft,
+            textStyle: const TextStyle(fontSize: 16),
+          ),
+          onPressed: !open
+              ? null
+              : () => _push(
+                  WorkshopPage(
+                    lessonTitle: title,
+                    config: buildRadicalPickConfig(
+                      data,
+                      _reporter(unit, 'radical'),
+                      lesson: lesson,
+                    ),
+                    onComplete: () =>
+                        _complete(unit, chineseWorkshopStep, lesson: lesson),
+                  ),
+                ),
+          icon: Icon(
+            cleared ? Icons.check_circle : Icons.radio_button_unchecked,
+            key: ValueKey('step-workshop-${cleared ? 'done' : 'todo'}'),
+          ),
+          label: Align(
+            alignment: Alignment.centerLeft,
+            child: Text(open ? '闯：汉字工坊' : '闯：汉字工坊（集齐本单元知识卡后开放）'),
+          ),
+        ),
+      ),
+    ];
+  }
+
   /// 某课的六个掌握步骤；该课没有题的步骤置灰并提示「题目补充中」。
   List<Widget> _lessonSteps(ChineseUnitData data, int lesson) {
     final unit = _unit;
@@ -1038,6 +1089,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                           _storyButton(context, c),
                         ..._learnEntries(_lesson!),
                         ..._lessonSteps(data, _lesson!),
+                        ..._workshopEntry(data, _lesson!),
                       ],
                     ],
                   ),
