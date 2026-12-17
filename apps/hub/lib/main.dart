@@ -41,6 +41,7 @@ class HubApp extends StatelessWidget {
     EditionMemory? editionMemory,
     this.catalogLoader = loadEditionCatalogFromAssets,
     this.growthSource,
+    this.growthStudents,
     this.growthCatalog = const GrowthCatalog(),
   }) : editionMemory = editionMemory ?? InMemoryEditionMemory();
 
@@ -54,6 +55,7 @@ class HubApp extends StatelessWidget {
 
   /// 成长一页的数据源；null 时用数据平台 HTTP 源（S-51-b）。
   final MasterySummarySource? growthSource;
+  final LinkedStudentsSource? growthStudents;
   final GrowthCatalog growthCatalog;
 
   @override
@@ -76,6 +78,7 @@ class HubApp extends StatelessWidget {
             builder: (_) => GrowthPage(
               auth: auth,
               catalog: growthCatalog,
+              students: growthStudents,
               source: growthSource ??
                   HttpMasterySummarySource(
                     baseUrl: dataPlatformBaseUrl,

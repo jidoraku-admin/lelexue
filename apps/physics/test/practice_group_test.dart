@@ -10,6 +10,11 @@ const _level = ChoiceLevel(
   title: '测试关',
   correctFeedback: '对',
   wrongFeedback: '再想想',
+  texts: {
+    'progress': '第 {n} / {total} 题',
+    'next': '下一题',
+    'summary': '本关结束：答对 {correct} / {total}',
+  },
   questions: [
     ChoiceQuestion('甲', options: ['a', 'b'], correctIndex: 0),
     ChoiceQuestion('乙', options: ['a', 'b'], correctIndex: 0),

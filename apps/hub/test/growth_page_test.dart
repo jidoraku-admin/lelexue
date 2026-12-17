@@ -66,20 +66,68 @@ class _Due implements ReviewDueSource {
   }
 }
 
+class _Students implements LinkedStudentsSource {
+  _Students(this.items);
+  final List<LinkedStudent> items;
+  @override
+  Future<List<LinkedStudent>> list(String parentUserId) async => items;
+}
+
+const _kid = LinkedStudent(userId: 'kid-1', nickname: '小明');
+final _oneKid = _Students([_kid]);
+
+class _RecSource implements MasterySummarySource {
+  final asked = <String>[];
+  @override
+  Future<Map<SubjectCode, List<MasteryRecord>>> fetch(String userId) async {
+    asked.add(userId);
+    return {};
+  }
+}
+
 Widget _app(AuthController auth, MasterySummarySource src,
-        {bool parentEnabled = false, ReviewDueSource? due}) =>
+        {bool parentEnabled = false,
+        ReviewDueSource? due,
+        LinkedStudentsSource? students}) =>
     MaterialApp(
       home: GrowthPage(
         auth: auth,
         source: src,
         catalog: _catalog,
         reviewDue: due,
+        students: students,
         parentEnabled: parentEnabled,
         now: _now,
       ),
     );
 
 void main() {
+  testWidgets('家长视图读名下学生，多名时可切换，不读家长自己', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(800, 1600));
+    final auth = await _login(AuthKind.parent);
+    final src = _RecSource();
+    await tester.pumpWidget(_app(auth, src,
+        parentEnabled: true,
+        students: _Students([
+          _kid,
+          const LinkedStudent(userId: 'kid-2', nickname: '小红'),
+        ])));
+    await tester.pumpAndSettle();
+    expect(src.asked, ['kid-1']);
+    await tester.tap(find.text('小红'));
+    await tester.pumpAndSettle();
+    expect(src.asked, ['kid-1', 'kid-2']);
+  });
+
+  testWidgets('家长未接入名单：不回落到家长自己的数据', (tester) async {
+    final auth = await _login(AuthKind.parent);
+    final src = _RecSource();
+    await tester.pumpWidget(_app(auth, src, parentEnabled: true));
+    await tester.pumpAndSettle();
+    expect(find.text('暂时看不到，稍后再试'), findsOneWidget);
+    expect(src.asked, isEmpty);
+  });
+
   testWidgets('孩子视图：累计、本周新学会、星数；无名称的不显示；无排名', (tester) async {
     await tester.binding.setSurfaceSize(const Size(800, 2000));
     final auth = await _login(AuthKind.student);
@@ -113,7 +161,7 @@ void main() {
   testWidgets('家长视图开启：五科各一行，进度与已学会数与孩子视图一致', (tester) async {
     await tester.binding.setSurfaceSize(const Size(800, 1600));
     final auth = await _login(AuthKind.parent);
-    await tester.pumpWidget(_app(auth, _Source(_records), parentEnabled: true));
+    await tester.pumpWidget(_app(auth, _Source(_records), parentEnabled: true, students: _oneKid));
     await tester.pumpAndSettle();
     for (final n in ['英语', '数学', '语文', '物理', '化学']) {
       expect(find.text(n), findsOneWidget);
@@ -126,13 +174,13 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(800, 1600));
     final auth = await _login(AuthKind.parent);
     await tester.pumpWidget(_app(auth, _Source(_records),
-        parentEnabled: true, due: _Due({SubjectCode.english: 3})));
+        parentEnabled: true, students: _oneKid, due: _Due({SubjectCode.english: 3})));
     await tester.pumpAndSettle();
     expect(find.text('有 3 个要温习'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(_app(auth, _Source(_records),
-        parentEnabled: true, due: _Due({}, fail: true)));
+        parentEnabled: true, students: _oneKid, due: _Due({}, fail: true)));
     await tester.pumpAndSettle();
     expect(find.textContaining('要温习'), findsNothing);
     expect(find.text('已学会 2 个 · 本周新学会 1 个'), findsOneWidget);

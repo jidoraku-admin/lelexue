@@ -32,6 +32,19 @@ abstract class ReviewDueSource {
   Future<Map<SubjectCode, int>> dueCounts(String userId);
 }
 
+/// 家长名下的一名学生（只含 id 与昵称，不带姓名、生日、学校）。
+class LinkedStudent {
+  const LinkedStudent({required this.userId, required this.nickname});
+  final String userId;
+  final String nickname;
+}
+
+/// 家长名下已关联学生的来源（identity.md Link）。
+/// 身份服务提供列表接口后实现本接口注入；未注入时家长视图提示暂时看不到。
+abstract class LinkedStudentsSource {
+  Future<List<LinkedStudent>> list(String parentUserId);
+}
+
 /// 经 HTTP 读取汇总；带会话令牌，403 由服务端按令牌判定。
 class HttpMasterySummarySource implements MasterySummarySource {
   HttpMasterySummarySource({
@@ -66,6 +79,7 @@ class GrowthPage extends StatefulWidget {
     required this.source,
     this.catalog = const GrowthCatalog(),
     this.reviewDue,
+    this.students,
     this.parentEnabled = parentViewEnabled,
     this.now,
   });
@@ -74,6 +88,7 @@ class GrowthPage extends StatefulWidget {
   final MasterySummarySource source;
   final GrowthCatalog catalog;
   final ReviewDueSource? reviewDue;
+  final LinkedStudentsSource? students;
   final bool parentEnabled;
 
   /// 测试注入当前时间（UTC）。
@@ -85,14 +100,28 @@ class GrowthPage extends StatefulWidget {
 
 class _GrowthPageState extends State<GrowthPage> {
   late Future<GrowthSummary> _future = _load();
+  List<LinkedStudent> _linked = const [];
+  LinkedStudent? _selected;
+
+  bool get _isParent => widget.auth.session?.kind == AuthKind.parent;
 
   Future<GrowthSummary> _load() async {
     final userId = widget.auth.userId;
     if (userId == null) throw const GrowthAccessException(401);
-    final records = await widget.source.fetch(userId.value);
+    var targetId = userId.value;
+    if (_isParent) {
+      // 家长只能看名下已关联学生（growth-page.md §4）；没有来源或名单为空不回落到家长自己。
+      final src = widget.students;
+      if (src == null) throw const GrowthAccessException(403);
+      _linked = await src.list(userId.value);
+      if (_linked.isEmpty) throw const GrowthAccessException(403);
+      _selected ??= _linked.first;
+      targetId = _selected!.userId;
+    }
+    final records = await widget.source.fetch(targetId);
     var due = const <SubjectCode, int>{};
     try {
-      due = await widget.reviewDue?.dueCounts(userId.value) ?? due;
+      due = await widget.reviewDue?.dueCounts(targetId) ?? due;
     } catch (_) {
       // 待复习只是提示，读不到不影响成长页。
     }
@@ -136,9 +165,30 @@ class _GrowthPageState extends State<GrowthPage> {
                       );
                     }
                     final summary = snap.data!;
-                    return isParent
-                        ? ParentGrowthView(summary: summary)
-                        : ChildGrowthView(summary: summary);
+                    if (!isParent) return ChildGrowthView(summary: summary);
+                    return Column(
+                      children: [
+                        if (_linked.length > 1)
+                          Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Wrap(
+                              spacing: 8,
+                              children: [
+                                for (final st in _linked)
+                                  ChoiceChip(
+                                    label: Text(st.nickname),
+                                    selected: st == _selected,
+                                    onSelected: (_) => setState(() {
+                                      _selected = st;
+                                      _future = _load();
+                                    }),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        Expanded(child: ParentGrowthView(summary: summary)),
+                      ],
+                    );
                   },
                 ),
     );

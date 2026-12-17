@@ -55,7 +55,10 @@ class _Ch05LensConceptPageState extends State<Ch05LensConceptPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '第 ${_index + 1} / ${widget.level.questions.length} 题',
+          widget.level.text('progress', {
+            'n': _index + 1,
+            'total': widget.level.questions.length,
+          }),
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: 8),
@@ -81,7 +84,7 @@ class _Ch05LensConceptPageState extends State<Ch05LensConceptPage> {
             ),
           ),
         const Spacer(),
-        if (_answered) FilledButton(onPressed: _next, child: const Text('下一题')),
+        if (_answered) FilledButton(onPressed: _next, child: Text(widget.level.text('next'))),
       ],
     );
   }
@@ -90,7 +93,14 @@ class _Ch05LensConceptPageState extends State<Ch05LensConceptPage> {
     final correct = _results.where((r) => r).length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [Text('本关结束：答对 $correct / ${_results.length}')],
+      children: [
+        Text(
+          widget.level.text('summary', {
+            'correct': correct,
+            'total': _results.length,
+          }),
+        ),
+      ],
     );
   }
 }
