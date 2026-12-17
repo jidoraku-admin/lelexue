@@ -18,6 +18,7 @@ import 'data/unit_loader.dart';
 import 'domain/chinese_growth.dart';
 import 'domain/chinese_progress.dart';
 import 'domain/unit_data.dart';
+import 'ui/lesson_lights.dart';
 import 'domain/http_minor_state_transport.dart';
 import 'domain/knowledge_map.dart';
 import 'domain/lesson_learn.dart';
@@ -605,6 +606,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
     required VoidCallback? onTap,
     String? subtitle,
     String? trailing,
+    Widget? lights,
   }) {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -614,9 +616,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
         enabled: onTap != null,
         onTap: onTap,
         title: Text(title, style: const TextStyle(fontSize: 16)),
-        subtitle: subtitle == null
-            ? null
-            : Text(subtitle, style: const TextStyle(fontSize: 13)),
+        subtitle:
+            lights ??
+            (subtitle == null
+                ? null
+                : Text(subtitle, style: const TextStyle(fontSize: 13))),
         trailing: trailing == null
             ? const Icon(Icons.chevron_right)
             : Text(trailing, style: const TextStyle(fontSize: 14)),
@@ -742,6 +746,17 @@ class _ChineseEntryState extends State<ChineseEntry> {
             key: ValueKey('lesson-${l.no}'),
             title: l.label,
             onTap: () => setState(() => _lesson = l.no),
+            lights: LessonLights(
+              learned: lessonLearned(_done[_unit] ?? const {}, l.no),
+              practiced: chineseLessonSteps.any(
+                (s) => _lessonStepStars(data, l.no, s) >= 1,
+              ),
+              challenged: lessonStepDone(
+                _done[_unit] ?? const {},
+                l.no,
+                chineseWorkshopStep,
+              ),
+            ),
             trailing: () {
               final stars = _lessonStarsOf(data, l.no);
               return stars > 0 ? '★' * stars : null;
