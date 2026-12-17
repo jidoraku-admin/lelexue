@@ -37,6 +37,9 @@ class SoundproofData {
   const SoundproofData({
     required this.id,
     required this.title,
+    required this.scenario,
+    required this.buildHint,
+    required this.takeaway,
     required this.analysis,
     required this.slots,
     required this.slotLabels,
@@ -48,6 +51,9 @@ class SoundproofData {
 
   final String id;
   final String title;
+  final String scenario; // 开场情境（数据 scenario）
+  final String buildHint; // 设计阶段提示（数据 buildHint）
+  final String takeaway; // 本关收获（数据 takeaway）
   final List<String> analysis;
   final List<DragSlot> slots;
   final Map<String, String> slotLabels;
@@ -136,6 +142,9 @@ SoundproofData parseSoundproofData(String source) {
   return SoundproofData(
     id: j['id'] as String,
     title: j['title'] as String,
+    scenario: j['scenario'] as String,
+    buildHint: j['buildHint'] as String,
+    takeaway: j['takeaway'] as String,
     analysis: [for (final a in j['analysis'] as List) a as String],
     slots: [
       for (final s in slotList)
