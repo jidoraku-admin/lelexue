@@ -1,3 +1,4 @@
+import 'support/knowledge_fixture.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,8 +10,8 @@ import 'package:lelexue_physics/review/review_session.dart';
 // PH-113-c（物理-148）：间隔复习调度与 3★ spaced_review_pass 判定联调。
 // 判定在数据平台（0031 第 2 条）；这里按 gamification §9.1 的口径，
 // 用学科复习流程产生的作答记录，核对 mastery-rules/physics.json 的 3★ 规则可达。
-const _k1 = 'physics.g8.v1.u01.k001';
-const _k2 = 'physics.g8.v1.u01.k002';
+final _k1 = kpNames('ch01').keys.elementAt(1 - 1);
+final _k2 = kpNames('ch01').keys.elementAt(2 - 1);
 
 class _Answer {
   _Answer(this.kp, this.day, this.correct);
@@ -42,7 +43,7 @@ void main() {
   /// 在 [today] 做一次复习：全部答对（或全错），回写调度并追加作答记录。
   void review(PhysicsReviewBook book, List<_Answer> log, DateTime today,
       {bool right = true}) {
-    final s = Ch01ReviewSelector(bank).build(book.planToday(today));
+    final s = ReviewSelector(bank, names: kpNames('ch01')).build(book.planToday(today));
     for (final c in s.cards) {
       for (final _ in c.items) {
         log.add(_Answer(c.knowledgePointId, today, right));

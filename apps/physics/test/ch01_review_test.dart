@@ -1,3 +1,4 @@
+import 'support/knowledge_fixture.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -12,10 +13,10 @@ import 'package:shared/spaced_review/spaced_review.dart';
 QuestionBank _bank() => const QuestionBankLoader()
     .parse(File('assets/data/ch01-review.json').readAsStringSync());
 
-const _k1 = 'physics.g8.v1.u01.k001';
-const _k2 = 'physics.g8.v1.u01.k002';
-const _k3 = 'physics.g8.v1.u01.k003';
-const _k4 = 'physics.g8.v1.u01.k004';
+final _k1 = kpNames('ch01').keys.elementAt(1 - 1);
+final _k2 = kpNames('ch01').keys.elementAt(2 - 1);
+final _k3 = kpNames('ch01').keys.elementAt(3 - 1);
+final _k4 = kpNames('ch01').keys.elementAt(4 - 1);
 
 DailyReviewPlan _plan(List<String> ids) =>
     DailyReviewPlan(knowledgePointIds: ids, overflow: 0);
@@ -24,7 +25,7 @@ void main() {
   test('数据：4 个知识点各 2 道选择题，均有解释', () {
     final bank = _bank();
     expect(bank.items.length, 8);
-    for (final kp in ch01KnowledgePointNames.keys) {
+    for (final kp in kpNames('ch01').keys) {
       expect(bank.items.where((i) => i.knowledgePoint == kp).length, 2, reason: kp);
     }
     for (final it in bank.items) {
@@ -35,20 +36,20 @@ void main() {
   });
 
   test('每次 3 个知识点 × 2 题；任务排在前面的优先', () {
-    final s = Ch01ReviewSelector(_bank()).build(_plan([_k4, _k2, _k1, _k3]));
+    final s = ReviewSelector(_bank(), names: kpNames('ch01')).build(_plan([_k4, _k2, _k1, _k3]));
     expect(s.cards.map((c) => c.knowledgePointId), [_k4, _k2, _k1]);
     expect(s.cards.every((c) => c.items.length == 2), isTrue);
     expect(s.cards.first.title, '参照物');
   });
 
   test('没有题的知识点被跳过；空任务得到空复习', () {
-    final s = Ch01ReviewSelector(_bank()).build(_plan(['physics.g8.v1.u99.k001', _k3]));
+    final s = ReviewSelector(_bank(), names: kpNames('ch01')).build(_plan(['physics.g8.v1.u99.k001', _k3]));
     expect(s.cards.map((c) => c.knowledgePointId), [_k3]);
-    expect(Ch01ReviewSelector(_bank()).build(_plan([])).isEmpty, isTrue);
+    expect(ReviewSelector(_bank(), names: kpNames('ch01')).build(_plan([])).isEmpty, isTrue);
   });
 
   test('做错过的题优先；复习题接口按题号返回', () {
-    final sel = Ch01ReviewSelector(_bank(), questionsPerPoint: 1);
+    final sel = ReviewSelector(_bank(), names: kpNames('ch01'), questionsPerPoint: 1);
     final second = _bank().items.where((i) => i.knowledgePoint == _k2).last;
     final ids = sel.provider(
         knowledgePointId: _k2, wrongQuestionIds: {second.id}, count: 1);
@@ -62,12 +63,12 @@ void main() {
       ..registerMastered(_k1, DateTime(2026, 12, 10))
       ..registerMastered(_k3, DateTime(2026, 12, 10));
     final plan = book.planToday(DateTime(2026, 12, 11));
-    final s = Ch01ReviewSelector(_bank()).build(plan);
+    final s = ReviewSelector(_bank(), names: kpNames('ch01')).build(plan);
     expect(s.cards.map((c) => c.knowledgePointId).toSet(), {_k1, _k3});
   });
 
   testWidgets('界面：逐题作答、答后显示解释，结束回传每点答对数', (tester) async {
-    final session = Ch01ReviewSelector(_bank()).build(_plan([_k2, _k4]));
+    final session = ReviewSelector(_bank(), names: kpNames('ch01')).build(_plan([_k2, _k4]));
     List<ReviewCardResult>? got;
     await tester.pumpWidget(MaterialApp(
         home: ReviewPage(session: session, onFinished: (r) => got = r)));
@@ -108,7 +109,7 @@ void main() {
   });
 
   testWidgets('界面：全答对时不出现错题回收入口', (tester) async {
-    final session = Ch01ReviewSelector(_bank()).build(_plan([_k2]));
+    final session = ReviewSelector(_bank(), names: kpNames('ch01')).build(_plan([_k2]));
     await tester.pumpWidget(MaterialApp(
         home: ReviewPage(session: session, onFinished: (_) {})));
     for (final it in session.cards.first.items) {
