@@ -1,3 +1,5 @@
+import 'package:shared/animation/animation.dart';
+
 // 教材版本上下文（C-IN-18，依据 S-54-a 契约 docs/architecture/shared/textbook-edition-contract.md）。
 // 资源路径 = assets/<版本>/<册>/…；代码里的数据路径与知识点 id 前缀都由这里拼出，
 // 换版本、换册只改这里的上下文（由入口传入）与数据目录，不改各加载器。
@@ -49,3 +51,10 @@ String chemistryShortId(String fullId) {
 /// 短 id（`u02.k001`）加上本册前缀。
 String chemistryFullId(String shortId) =>
     '${ChemistryEdition.current.idPrefix}$shortId';
+
+/// 动画/插画资源键 `chemistry.<版本>.<册>.<后缀>`（H-14）；换版本、换册时键随上下文变化，素材不冲突。
+/// 例：`chemistryAnimationKey('c1.beaker_fix')` -> `chemistry.rj.g9a.c1.beaker_fix`。
+AnimationKey chemistryAnimationKey(String suffix) {
+  final e = ChemistryEdition.current;
+  return AnimationKey('chemistry.${e.edition}.${e.volume}.$suffix');
+}
