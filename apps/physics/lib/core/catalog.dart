@@ -42,6 +42,7 @@ class CatalogUnit {
     required this.code,
     required this.title,
     this.chapterLabel = '',
+    this.badge = '',
     required this.unlockAfter,
     required this.lessons,
     required this.levels,
@@ -55,6 +56,9 @@ class CatalogUnit {
 
   /// 入口名前缀（如「第一章」），关卡登记表的入口名只写关卡名（G3）。
   final String chapterLabel;
+
+  /// 本单元闯关通关徽章名；空表示无徽章。
+  final String badge;
 
   /// 需先通过 Boss 的单元编码；空表示始终开放。
   final List<String> unlockAfter;
@@ -120,6 +124,7 @@ class PhysicsCatalog {
           code: u['code'] as String,
           title: u['title'] as String,
           chapterLabel: (u['chapterLabel'] as String?) ?? '',
+          badge: (u['badge'] as String?) ?? '',
           unlockAfter: ((u['unlockAfter'] as List?) ?? const []).cast<String>(),
           lessons: [
             for (final l in (u['lessons'] as List).cast<Map<String, dynamic>>())
