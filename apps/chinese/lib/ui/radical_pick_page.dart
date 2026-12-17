@@ -5,6 +5,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/streak.dart';
 import '../domain/radical_pick_session.dart';
 
 class RadicalPickPage extends StatefulWidget {
@@ -31,6 +32,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
   static const _hintIdle = '看偏旁，点选带这个偏旁的字';
 
   late RadicalPickSession _session = _newSession();
+  final _streak = Streak();
   String _feedback = _hintIdle;
 
   RadicalPickSession _newSession() => RadicalPickSession(widget.config);
@@ -39,9 +41,11 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
     setState(() {
       switch (_session.pick(index)) {
         case RadicalOutcome.correct:
-          _feedback = _session.isComplete ? '全部答完！' : '对了！';
+          _streak.hit();
+          _feedback = _session.isComplete ? '全部答完！' : _streak.decorate('对了！');
           if (_session.isComplete) widget.onComplete?.call();
         case RadicalOutcome.wrong:
+          _streak.miss();
           _feedback = '再看看，这个字的偏旁不一样';
       }
     });
@@ -50,6 +54,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
   void _restart() {
     setState(() {
       _session = _newSession();
+      _streak.reset();
       _feedback = _hintIdle;
     });
   }
