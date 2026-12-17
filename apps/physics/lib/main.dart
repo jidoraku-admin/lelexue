@@ -11,7 +11,9 @@ import 'first_slice_questions.dart';
 import 'lamp/lamp_coach.dart';
 import 'lamp/lamp_state_machine.dart';
 import 'mastery/mastery_settlement.dart';
+import 'story/race_story.dart' show StorySegment;
 import 'story/story_chain.dart';
+import 'story/story_data.dart';
 
 void main() => runApp(const PhysicsFirstSliceApp());
 
@@ -133,12 +135,21 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
   }
 
   // 赛道测速动画故事（PH-114-c）：弹层可选观看，跳过或播完都不影响进度。
-  void _openStory() {
+  Future<void> _openStory() async {
+    // 故事脚本读自 assets/data/story-ch01-race.json；读取失败则不弹故事。
+    final List<StorySegment> segments;
+    try {
+      segments = await loadRaceStory();
+    } catch (_) {
+      return;
+    }
+    if (!mounted) return;
     showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
         child: SingleChildScrollView(
           child: StoryChain(
+            segments: segments,
             service: storyServiceFor(),
             onFinished: (_) => Navigator.of(ctx).pop(),
           ),

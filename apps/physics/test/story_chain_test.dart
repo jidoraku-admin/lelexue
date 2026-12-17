@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'support/race_story_fixture.dart';
 import 'package:lelexue_physics/concept/concept_player.dart';
 import 'support/echo_story_fixture.dart';
-import 'package:lelexue_physics/story/race_story.dart';
 import 'package:lelexue_physics/story/story_chain.dart';
 
 void main() {
   Future<void> pump(WidgetTester t, void Function(bool) done) => t.pumpWidget(
-      MaterialApp(home: Scaffold(body: StoryChain(service: storyServiceFor(), onFinished: done))));
+      MaterialApp(home: Scaffold(body: StoryChain(segments: raceStory, service: storyServiceFor(), onFinished: done))));
 
   testWidgets('段间自动串联，播完回调 skipped=false', (t) async {
     bool? skipped;
