@@ -10,10 +10,13 @@ import 'ch04_straight_light_observation.dart';
 import 'ch04_straight_light_observation_page.dart';
 
 class Ch04StraightLightSeriesPage extends StatefulWidget {
-  const Ch04StraightLightSeriesPage({super.key, this.source});
+  const Ch04StraightLightSeriesPage({super.key, this.source, this.loader});
 
   /// 测试可直接注入 JSON 文本；为空则读取资源文件。
   final String? source;
+
+  /// 测试可注入读取函数（用于模拟读取失败）；为空则读取资源文件。
+  final Future<String> Function()? loader;
 
   @override
   State<Ch04StraightLightSeriesPage> createState() =>
@@ -36,9 +39,17 @@ class _Ch04StraightLightSeriesPageState
     if (widget.source != null) {
       _apply(widget.source!);
     } else {
-      loadPhysicsString(physicsData('ch04-straight-light-observation.json'))
+      (widget.loader?.call() ??
+              loadPhysicsString(
+                physicsData('ch04-straight-light-observation.json'),
+              ))
           .then((s) {
-            if (mounted) setState(() => _apply(s));
+            if (!mounted) return;
+            try {
+              setState(() => _apply(s));
+            } catch (e) {
+              setState(() => _error = e);
+            }
           })
           .catchError((Object e) {
             if (mounted) setState(() => _error = e);
@@ -47,11 +58,16 @@ class _Ch04StraightLightSeriesPageState
   }
 
   void _apply(String source) {
+    final ui = (jsonDecode(source) as Map<String, dynamic>)['ui'];
+    if (ui is! Map<String, dynamic>) {
+      throw const FormatException('ch04-straight-light-observation：缺少 ui 块');
+    }
     _scenarios = parseLightScenarios(source);
-    _ui =
-        (jsonDecode(source) as Map<String, dynamic>)['ui']
-            as Map<String, dynamic>;
+    _ui = ui;
   }
+
+  /// 数据读不到时无法取 ui 文案，使用这条兜底提示。
+  static const _loadFailedFallback = '关卡数据读取失败，请稍后再试。';
 
   /// 页面固定文案来自关卡数据（PH-IN-24）。
   String _t(String key) => _ui[key] as String;
@@ -61,7 +77,9 @@ class _Ch04StraightLightSeriesPageState
     if (_error != null) {
       return Scaffold(
         appBar: AppBar(title: Text(_ttlName)),
-        body: Center(child: Text(_ui['loadFailed'] as String? ?? '')),
+        body: Center(
+          child: Text(_ui['loadFailed'] as String? ?? _loadFailedFallback),
+        ),
       );
     }
     final list = _scenarios;

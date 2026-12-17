@@ -16,6 +16,18 @@ int _wrongOf(Ch04BossQuestion q) => (q.correctIndex + 1) % q.options.length;
 void main() {
   final data = _load();
 
+  // PH-IN-24：页面固定文案来自 ch04-boss-page.json。
+  test('Boss 页面文案齐全并代入占位符', () {
+    final t = Ch04BossTexts.parse(
+        File('assets/pep/g8a/data/ch04-boss-page.json').readAsStringSync());
+    expect(t.text('progress', {'i': 2, 'n': 9}), '第 2 / 9 题');
+    expect(t.text('miss', {'explanation': 'X'}), '未命中。X');
+  });
+
+  test('缺少文案键时报错', () {
+    expect(() => Ch04BossTexts.parse('{"texts":{}}'), throwsFormatException);
+  });
+
   test('正式题 9 题：第 1–4 节各 2 题，第 5 节 1 题；备用题每节 1 题', () {
     expect(data.formal.length, ch04BossMaxHp);
     for (final p in Ch04BossPoint.values) {
