@@ -1,3 +1,4 @@
+import 'package:lelexue_chinese/data/asset_paths.dart';
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -8,45 +9,20 @@ import 'package:flutter_test/flutter_test.dart';
 /// CH-11-a4（语文-18）：第 1 单元句子与题目核对。
 /// 人工逐题核对：每题的「语境线索」必须出现在句子里，
 /// 且线索足以唯一确定答案词语；其余选项放入句中不通顺。
-const _cues = <String, String>{
-  // 句中选词填空
-  'sf1': '春雨过后',
-  'sf2': '吹起了',
-  'sf3': '没有人住',
-  'sf4': '暑假里',
-  'sf5': '雷声',
-  'sf6': '高高举起',
-  'sf7': '被老师',
-  // CH-63-b 按课补题
-  'sf8': '往上走',
-  'sf9': '生活在',
-  'sf10': '大声',
-  'sf11': '水果有很多种',
-  // 举一反三
-  'tr1': '朗读',
-  'tr2': '枝干',
-  'tr3': '红旗',
-  'tr4': '干干净净',
-  'tr5': '清清楚楚',
-  'tr6': '见面',
-  'tr7': '同学之间',
-  'tr8': '骑车',
-  'tr9': '冷得发抖',
-};
-
-/// 阅读题：答案的依据必须在短文中；干扰项关键词不得出现在短文中。
-const _readingAnswerEvidence = <String, String>{
-  'r1': '大树',
-  'r2': '先在树下读书',
-  'r3': '沙沙作响',
-};
-const _readingDistractorKeys = <String, List<String>>{
-  'r1': ['远足', '大雨'],
-  'r2': ['操场', '午睡'],
-  'r3': ['掉到', '黄色'],
-};
+/// 参照表放在 test/verify_refs/<册>/sentences_unit1.json，随册编码取用。
 
 void main() {
+  final ref = jsonDecode(
+    File('test/verify_refs/$defaultChineseVolume/sentences_unit1.json')
+        .readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final cues = (ref['cues'] as Map).cast<String, String>();
+  final readingAnswerEvidence =
+      (ref['readingAnswerEvidence'] as Map).cast<String, String>();
+  final readingDistractorKeys = {
+    for (final e in (ref['readingDistractorKeys'] as Map).entries)
+      e.key as String: (e.value as List).cast<String>(),
+  };
   final data = jsonDecode(
     File('$testVolumeDir/chinese-unit1.json').readAsStringSync(),
   ) as Map<String, dynamic>;
@@ -62,7 +38,7 @@ void main() {
     test('题目集合与核对表一致（20 题），id 不重复', () {
       final ids = blanks.map((q) => q['id']).toList();
       expect(ids.toSet().length, ids.length);
-      expect(ids.toSet(), _cues.keys.toSet());
+      expect(ids.toSet(), cues.keys.toSet());
     });
     test('每句以句号结尾、只有一个空且空不在句首', () {
       for (final q in blanks) {
@@ -74,7 +50,7 @@ void main() {
     });
     test('语境线索出现在句中，且线索不含答案词语', () {
       for (final q in blanks) {
-        final cue = _cues[q['id']]!;
+        final cue = cues[q['id']]!;
         expect(
           (q['sentence'] as String).contains(cue),
           isTrue,
@@ -103,7 +79,7 @@ void main() {
     test('题目集合与核对表一致（3 题），id 不重复', () {
       final ids = reading.map((q) => q['id']).toList();
       expect(ids.toSet().length, ids.length);
-      expect(ids.toSet(), _readingAnswerEvidence.keys.toSet());
+      expect(ids.toSet(), readingAnswerEvidence.keys.toSet());
     });
     test('每题 3 个选项、互不相同、answerIndex 在范围内，问句以？结尾', () {
       for (final q in reading) {
@@ -118,11 +94,11 @@ void main() {
       for (final q in reading) {
         final id = q['id'] as String;
         expect(
-          passage.contains(_readingAnswerEvidence[id]!),
+          passage.contains(readingAnswerEvidence[id]!),
           isTrue,
           reason: '$id 短文缺依据',
         );
-        for (final k in _readingDistractorKeys[id]!) {
+        for (final k in readingDistractorKeys[id]!) {
           expect(passage.contains(k), isFalse, reason: '$id 干扰项「$k」在短文中');
         }
       }
