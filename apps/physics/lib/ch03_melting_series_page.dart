@@ -1,4 +1,5 @@
 // 第三章「熔化和凝固」观测关整关流程（PH-303）：3 次预测对照 + 2 道选择小题，共 5 题。
+import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,6 +17,7 @@ class Ch03MeltingSeriesPage extends StatefulWidget {
 }
 
 class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
+  static String get _ttlName => PhysicsCatalog.current.unit(3).lessons[1].title;
   List<MeltCurve>? _curves;
   List<MeltQuestion> _questions = const [];
   Object? _error;
@@ -57,14 +59,14 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
   Widget build(BuildContext context) {
     if (_error != null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('熔化和凝固')),
+        appBar: AppBar(title: Text(_ttlName)),
         body: const Center(child: Text('关卡数据读取失败，请稍后再试。')),
       );
     }
     final curves = _curves;
     if (curves == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('熔化和凝固')),
+        appBar: AppBar(title: Text(_ttlName)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -96,7 +98,7 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
     if (qi < _questions.length) return _question(_questions[qi], qi);
     final stars = meltStars(_correct, _total);
     return Scaffold(
-      appBar: AppBar(title: const Text('熔化和凝固 · 结算')),
+      appBar: AppBar(title: Text('$_ttlName · 结算')),
       body: Center(
         child: Text(
           '答对 $_correct / $_total 题，获得 $stars★',
@@ -109,7 +111,7 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
   Widget _question(MeltQuestion q, int qi) {
     final picked = _picked;
     return Scaffold(
-      appBar: AppBar(title: Text('熔化和凝固 · 小题 ${qi + 1}')),
+      appBar: AppBar(title: Text('$_ttlName · 小题 ${qi + 1}')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
