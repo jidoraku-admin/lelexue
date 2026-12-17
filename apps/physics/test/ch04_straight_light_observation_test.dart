@@ -8,7 +8,8 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   final scenarios = parseLightScenarios(
-    File('assets/pep/g8a/data/ch04-straight-light-observation.json').readAsStringSync(),
+    File('assets/pep/g8a/data/ch04-straight-light-observation.json')
+        .readAsStringSync(),
   );
 
   test('5 道小题，孔位合法，出现与不出现都有', () {
@@ -97,5 +98,29 @@ void main() {
       await tester.pump();
     }
     expect(find.text('答对 5 / 5 题，获得 1★'), findsOneWidget);
+  });
+
+  testWidgets('读取失败时显示非空失败提示', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Ch04StraightLightSeriesPage(
+          loader: () async => throw Exception('读取失败'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('关卡数据读取失败，请稍后再试。'), findsOneWidget);
+  });
+
+  testWidgets('数据缺少 ui 块时显示失败提示而不是抛异常', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Ch04StraightLightSeriesPage(
+          loader: () async => '{"scenarios": []}',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('关卡数据读取失败，请稍后再试。'), findsOneWidget);
   });
 }
