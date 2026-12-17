@@ -227,6 +227,19 @@ class _Unit01PageState extends State<Unit01Page> {
     return i < 0 ? 0 : i;
   }
 
+  /// 随时停：跳到本阶段小结；已作答的题早已记入掌握度。
+  void _pause() {
+    _autoTimer?.cancel();
+    setState(() {
+      _index = _items.length;
+      _feedback = null;
+      _guide = ShishiState.idle;
+      _solved = false;
+      _concept = null;
+      _unitConcept = null;
+    });
+  }
+
   void _next() {
     _autoTimer?.cancel();
     setState(() {
@@ -352,6 +365,15 @@ class _Unit01PageState extends State<Unit01Page> {
               ],
             ),
             const SizedBox(height: 16),
+            // 随时可停（A3）：作答已逐题记入掌握度，先到这里直接看小结，不丢进度。
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                key: const Key('practice-pause'),
+                onPressed: _pause,
+                child: const Text('先到这里'),
+              ),
+            ),
             if (_streak >= 2) ...[
               Text('连击 $_streak', key: const Key('streak')),
               const SizedBox(height: 8),
