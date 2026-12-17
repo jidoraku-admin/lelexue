@@ -1,0 +1,51 @@
+{
+  "animKey": "u2_01",
+  "title": "氧气的助燃性与制取",
+  "safetyStates": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "END"
+  ],
+  "safetyText": "安全提示：滴加试剂要慢，不用火焰做实验示范",
+  "scenes": [
+    {
+      "state": "S0",
+      "seconds": 6,
+      "caption": "氧博士：收集氧气前，先想想它的密度和溶解性。"
+    },
+    {
+      "state": "S1",
+      "seconds": 8,
+      "caption": "氧气能支持燃烧，所以带火星的木条会复燃。"
+    },
+    {
+      "state": "S2",
+      "seconds": 8,
+      "caption": "过氧化氢遇到二氧化锰，会放出氧气。"
+    },
+    {
+      "state": "S3",
+      "seconds": 8,
+      "caption": "气体把水挤出去，瓶里就收集到氧气了。"
+    },
+    {
+      "state": "S4",
+      "seconds": 8,
+      "caption": "二氧化锰加快了反应，自己的质量没有变，它是催化剂。"
+    },
+    {
+      "state": "S5",
+      "seconds": 8,
+      "caption": "记住三件事：助燃、制氧的办法、催化剂。"
+    },
+    {
+      "state": "END",
+      "seconds": 6,
+      "caption": "氧博士：下次可以换一种装置，再验证一遍。"
+    }
+  ]
+}

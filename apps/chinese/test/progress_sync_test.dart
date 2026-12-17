@@ -42,7 +42,7 @@ void main() {
     expect(got.single.headers.containsKey('X-Lelexue-Session-Token'), isFalse);
     final b = jsonDecode(got.single.body) as Map<String, dynamic>;
     expect(b['userId'], 'u1');
-    expect(b['unit'], 'chinese:u2');
+    expect(b['unit'], 'chinese:tongbian:g3a:u2');
     expect((b['unit'] as String).length, lessThanOrEqualTo(32));
     expect((b['progress'] as Map)['completedSteps'], ['match', 'radical']);
     expect(s.pendingCount, 0);
@@ -173,6 +173,6 @@ void main() {
     await tester.pump();
     expect(got, isNotEmpty);
     expect(got.first.headers['Authorization'], 'Bearer tok-e');
-    expect(jsonDecode(got.first.body)['unit'], 'chinese:u1');
+    expect(jsonDecode(got.first.body)['unit'], 'chinese:tongbian:g3a:u1');
   });
 }

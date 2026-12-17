@@ -126,10 +126,12 @@ Widget buildSubjectEntry({
   DateTime Function()? clock,
   String? Function()? sessionToken,
   ChineseProgressSync? progressSync,
+  Future<List<ConceptAnimation>> Function()? animationLoader,
 }) {
   final ed = edition ?? defaultChineseEdition;
   final vol = volume ?? defaultChineseVolume;
   return ChineseEntry(
+    animationLoader: animationLoader,
     edition: ed,
     volume: vol,
     userId: userId,
@@ -155,7 +157,12 @@ Widget buildSubjectEntry({
         createMinorStateTransport(sessionToken: sessionToken),
     progressSync:
         progressSync ??
-        ChineseProgressSync(userId: userId.value, sessionToken: sessionToken),
+        ChineseProgressSync(
+          userId: userId.value,
+          sessionToken: sessionToken,
+          edition: ed,
+          volume: vol,
+        ),
     clock: clock ?? DateTime.now,
   );
 }
@@ -182,7 +189,11 @@ class ChineseEntry extends StatefulWidget {
     this.unlockAll = chineseUnlockAll,
     this.edition = defaultChineseEdition,
     this.volume = defaultChineseVolume,
+    this.animationLoader,
   });
+
+  /// 概念动画脚本读取（缺省读本册目录数据；测试可注入）。
+  final Future<List<ConceptAnimation>> Function()? animationLoader;
 
   /// 版本、册编码（缺省当前册）；数据在 `assets/<版本>/<册>/`（CH-69-c）。
   final String edition;
@@ -248,6 +259,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
   late final Future<ChineseMastery> _mastery = widget.masteryLoader();
   ChineseMastery? _m;
   ChineseKnowledgeMap _kp = const ChineseKnowledgeMap.empty();
+  List<ConceptAnimation> _anims = const [];
   late final ChineseMasteryPublisher _publisher = ChineseMasteryPublisher(
     userId: widget.userId,
     sender: widget.masterySender ?? (_) async => throw StateError('no sender'),
@@ -293,6 +305,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
     _mastery.then((m) {
       if (mounted) setState(() => _m = m);
     }, onError: (_) {});
+    (widget.animationLoader ??
+            () => loadConceptAnimations(null, widget.edition, widget.volume))()
+        .then((a) {
+          if (mounted) setState(() => _anims = a);
+        }, onError: (_) {});
     widget.knowledgeMapLoader().then((k) {
       if (mounted) setState(() => _kp = k);
     }, onError: (_) {});
@@ -311,7 +328,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
     _loadRounds(_unit);
     final storage = widget.storage;
     if (storage == null) return;
-    final pr = ChineseProgressRepository(storage, userId: widget.userId);
+    final pr = ChineseProgressRepository(
+      storage,
+      userId: widget.userId,
+      edition: widget.edition,
+      volume: widget.volume,
+    );
     final gr = ChineseGrowthRepository(storage, userId: widget.userId);
     _progressRepo = pr;
     _growthRepo = gr;
@@ -540,7 +562,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
     final done = lesson == null
         ? (_done[_unit]?.contains(step) ?? false)
         : lessonStepDone(_done[_unit] ?? const {}, lesson, step);
-    final anim = conceptAnimationFor(step);
+    final anim = conceptAnimationFor(_anims, step);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
