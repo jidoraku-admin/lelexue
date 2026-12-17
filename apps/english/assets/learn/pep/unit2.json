@@ -1,0 +1,56 @@
+{
+  "source": "人教版（PEP，吴欣主编）三年级上册 Unit 2 Different families 课本内容提要（学习目标、词汇、句型、Self-check），课本页码 15–24；依内容提要自写，不含课本原文",
+  "authored_by": "ai",
+  "edition": "pep",
+  "volume": "g3a",
+  "unit": "Unit 2",
+  "lessons": [
+    {
+      "lessonId": "u2-a",
+      "screens": [
+        {"type": "scene", "text": "灯灯到朋友家做客，门一开，一家人都在笑。先认认谁住在这个家里吧。"},
+        {"type": "vocab", "text": "先认长辈：爸爸 father，也叫 dad；妈妈 mother，也叫 mum。", "words": ["father", "dad", "mother", "mum"]},
+        {"type": "vocab", "text": "再认爷爷奶奶（外公外婆也一样）：grandfather 叫 grandpa，grandmother 叫 grandma。还有 sister，就是姐姐或妹妹。", "words": ["grandfather", "grandmother", "sister"]},
+        {"type": "pattern", "text": "介绍家人用 This is my ___. 把家人的词放进空里，比如 This is my mum. 再向新朋友问好说 Nice to meet you.", "words": ["mum", "dad"]},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "指着奶奶向朋友介绍，应该说？", "options": ["This is my grandma.", "This is my uncle.", "Is this your brother?"], "answer": 0, "replayScreen": 2}}
+      ],
+      "keyPoints": [
+        "dad 是爸爸，mum 是妈妈。",
+        "grandpa 是爷爷，grandma 是奶奶。",
+        "介绍家人说 This is my ___.",
+        "第一次见面说 Nice to meet you."
+      ]
+    },
+    {
+      "lessonId": "u2-b",
+      "screens": [
+        {"type": "scene", "text": "朋友的家人更多：有叔叔阿姨，还有小宝宝。每个家都不一样，灯灯想一个个问清楚。"},
+        {"type": "vocab", "text": "uncle 是叔叔或舅舅，aunt 是阿姨或姑姑，cousin 是堂兄弟姐妹或表兄弟姐妹。", "words": ["uncle", "aunt", "cousin"]},
+        {"type": "vocab", "text": "brother 是哥哥或弟弟。baby sister 是还在襁褓里的小妹妹。", "words": ["brother", "baby", "sister"]},
+        {"type": "pattern", "text": "想确认是谁，就问 Is this your ___? 答对说 Yes, it is. 答错说 No, it's my ___. 换词多问几遍。", "words": ["brother", "cousin"]},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "别人问 Is this your brother? 他其实是你的表哥，应该答？", "options": ["No, it's my cousin.", "Yes, it is.", "Nice to meet you."], "answer": 0, "replayScreen": 3}}
+      ],
+      "keyPoints": [
+        "uncle 叔叔，aunt 阿姨，cousin 表亲。",
+        "确认家人用 Is this your ___?",
+        "不是就说 No, it's my ___.",
+        "是就说 Yes, it is."
+      ]
+    },
+    {
+      "lessonId": "u2-c",
+      "screens": [
+        {"type": "scene", "text": "灯灯要画一张家庭树，把每位家人放到小树枝上，再讲给大家听。"},
+        {"type": "vocab", "text": "把家人的词连起来看：father、mother、brother、sister、uncle。", "words": ["father", "mother", "brother", "sister", "uncle"]},
+        {"type": "vocab", "text": "再看另外几位：grandfather、grandmother、aunt、cousin。", "words": ["grandfather", "grandmother", "aunt", "cousin"]},
+        {"type": "pattern", "text": "讲家庭树时说 This is my family tree. This is my ___. 一位接一位介绍，家人多少都可以。", "words": ["mum", "dad"]},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "开始讲自己的家庭树，第一句可以说？", "options": ["This is my family tree.", "No, it's my cousin.", "Nice to meet you."], "answer": 0, "replayScreen": 3}}
+      ],
+      "keyPoints": [
+        "家有大有小，家人互相关爱就是一家人。",
+        "介绍家人时一位一位说 This is my ___.",
+        "能说出这些家人的词，就能画家庭树。"
+      ]
+    }
+  ]
+}
