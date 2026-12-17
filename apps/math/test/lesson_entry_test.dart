@@ -32,6 +32,7 @@ Future<void> _openUnit(WidgetTester tester, int unit) async {
 
 void main() {
   mathAutoAdvanceDelay = null; // 测试手动点「下一题」（MA-46-b）
+  mathGroupSize = null; // 测试一次做完全部题（MA-46-b 分组）
   testWidgets('单元页列出该单元每一课，第 1 课开放、其后锁定', (tester) async {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();

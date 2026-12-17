@@ -31,7 +31,12 @@ class Unit01Page extends StatefulWidget {
     this.learnLesson,
     this.onBackToLearn,
     this.autoAdvanceDelay,
+    this.groupSize,
   });
+
+  /// 一组题数（MA-46-b：一组约 5 分钟）；为空则一次做完全部。
+  /// 每题作答即记入掌握度，中途离开不丢进度；一组做完可「再来一组」。
+  final int? groupSize;
 
   /// 答对后自动进下一题的等待时长（MA-46-b）；为空则不自动进（仍可点「下一题」）。
   final Duration? autoAdvanceDelay;
@@ -113,8 +118,8 @@ class _Unit01PageState extends State<Unit01Page> {
     _concept = null;
     _unitConcept = null;
     if (_applyPhase) return;
-    if (!widget.showConcepts || _index >= widget.items.length) return;
-    final item = widget.items[_index];
+    if (!widget.showConcepts || _index >= _base.length) return;
+    final item = _base[_index];
     if (item.game == 'observe_choice') {
       // MA-04-i：k002 并排计数、k005 遮挡、k006 六个面，各自答题前播一次。
       final uc = unitConceptForItem(item.id);
@@ -158,8 +163,36 @@ class _Unit01PageState extends State<Unit01Page> {
   final List<Unit01Item> _retry = [];
   final Set<String> _requeued = {};
 
+  /// 当前组在 [Unit01Page.items] 中的起点。
+  int _groupStart = 0;
+
+  List<Unit01Item> get _base {
+    if (_applyPhase) return widget.applyItems;
+    final size = widget.groupSize;
+    if (size == null || size <= 0) return widget.items;
+    final end = (_groupStart + size).clamp(0, widget.items.length);
+    return widget.items.sublist(_groupStart, end);
+  }
+
+  int get _remaining => _applyPhase || widget.groupSize == null
+      ? 0
+      : widget.items.length - (_groupStart + _base.length);
+
+  void _nextGroup() {
+    setState(() {
+      _groupStart += _base.length;
+      _retry.clear();
+      _index = 0;
+      _feedback = null;
+      _guide = ShishiState.idle;
+      _solved = false;
+      _recorded = false;
+      _maybeConcept();
+    });
+  }
+
   List<Unit01Item> get _items => [
-    ..._applyPhase ? widget.applyItems : widget.items,
+    ..._base,
     ..._retry.where((i) => _applyPhase == widget.applyItems.contains(i)),
   ];
 
@@ -184,8 +217,7 @@ class _Unit01PageState extends State<Unit01Page> {
 
   void _answer(Unit01Item item, String choice) {
     final correct = judgeChoice(item, choice);
-    final isRetry =
-        _index >= (_applyPhase ? widget.applyItems : widget.items).length;
+    final isRetry = _index >= _base.length;
     if (!correct &&
         !isRetry &&
         widget.learnLesson != null &&
@@ -277,6 +309,14 @@ class _Unit01PageState extends State<Unit01Page> {
               '本次学会了 ${_learned.length} 个知识点',
               key: const Key('learned-summary'),
             ),
+            if (_remaining > 0) ...[
+              const SizedBox(height: 16),
+              ElevatedButton(
+                key: const Key('math-next-group'),
+                onPressed: _nextGroup,
+                child: Text('再来一组（还剩 $_remaining 题，随时可停）'),
+              ),
+            ],
             if (widget.applyItems.isNotEmpty) ...[
               const SizedBox(height: 16),
               ElevatedButton(
