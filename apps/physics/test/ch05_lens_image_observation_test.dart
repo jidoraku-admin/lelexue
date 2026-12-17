@@ -11,6 +11,24 @@ void main() {
     File('assets/pep/g8a/data/ch05-observation-lens-image.json').readAsStringSync(),
   );
 
+  // PH-IN-24：页面固定文案来自数据文件 texts。
+  test('文案来自数据并代入占位符', () {
+    expect(data.describe(data.resultFor(data.stageFor('A'))), '倒立、缩小、实像');
+    expect(data.describe(data.resultFor(data.stageFor('D'))), '不成像（光线平行射出）');
+    expect(data.text('stageChip', {'label': 'A', 'object': 30}), 'A：30 厘米');
+    expect(
+      data.conclusion(true, data.resultFor(data.stageFor('E'))),
+      contains('虚像在光屏上接不到'),
+    );
+  });
+
+  test('缺少文案键时报错', () {
+    expect(
+      () => parseLensData('{"focal":10,"stages":[],"questions":[],"texts":{}}'),
+      throwsFormatException,
+    );
+  });
+
   test('各档成像性质由透镜公式推出', () {
     final a = data.resultFor(data.stageFor('A'));
     expect(a.size, LensSize.smaller);

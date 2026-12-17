@@ -71,25 +71,19 @@ class _Ch05LensImageObservationPageState
     final first = d.stages.first;
     final firstResult = d.resultFor(first);
     return Scaffold(
-      appBar: AppBar(title: Text('${PhysicsCatalog.current.unit(5).title} · ${PhysicsCatalog.current.unit(5).lessons[2].title}${d.text('titleSuffix')}')),
+      appBar: AppBar(title: Text(d.text('title', {'unit': PhysicsCatalog.current.unit(5).title, 'lesson': PhysicsCatalog.current.unit(5).lessons[2].title}))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(
-            d.text('intro', {'object': first.object, 'focal': d.focal}),
-          ),
+          Text(d.text('intro', {'object': first.object, 'focal': d.focal})),
           Text(d.text('sizeLabel')),
           Wrap(
             spacing: 8,
             children: [
-              for (final (s, t) in [
-                (LensSize.smaller, d.text('smaller')),
-                (LensSize.same, d.text('same')),
-                (LensSize.larger, d.text('larger')),
-              ])
+              for (final s in LensSize.values)
                 ChoiceChip(
                   key: Key('lens-size-${s.name}'),
-                  label: Text(t),
+                  label: Text(d.sizeLabel(s)),
                   selected: _size == s,
                   onSelected: _submitted
                       ? null
@@ -116,7 +110,7 @@ class _Ch05LensImageObservationPageState
           Wrap(
             spacing: 8,
             children: [
-              for (final (v, t) in [(false, d.text('real')), (true, d.text('virtualImage'))])
+              for (final (v, t) in [(false, d.text('realImage')), (true, d.text('virtualImage'))])
                 ChoiceChip(
                   key: Key('lens-virtual-$v'),
                   label: Text(t),
@@ -136,7 +130,7 @@ class _Ch05LensImageObservationPageState
           ),
           if (_submitted) ...[
             const SizedBox(height: 12),
-            Text(d.text('moveHint')),
+            Text(d.text('moveLamp')),
             Wrap(
               spacing: 8,
               children: [
@@ -173,8 +167,10 @@ class _Ch05LensImageObservationPageState
   Widget _reading(LensData d, LensStage s) {
     final r = d.resultFor(s);
     final where = !r.imaged
-        ? d.text('noImageShort')
-        : d.text(r.virtual ? 'whereVirtual' : 'whereReal', {'image': r.image!});
+        ? d.text('noImage')
+        : r.virtual
+        ? d.text('whereVirtual', {'image': r.image!})
+        : d.text('whereReal', {'image': r.image!});
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -191,7 +187,7 @@ class _Ch05LensImageObservationPageState
             ),
           ),
         ),
-        Text(d.text('reading', {'object': s.object, 'result': describeResultFrom(d, r), 'where': where})),
+        Text(d.text('reading', {'object': s.object, 'result': d.describe(r), 'where': where})),
       ],
     );
   }
@@ -203,16 +199,14 @@ class _Ch05LensImageObservationPageState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (!all)
-          Text(
-            d.text('correctItems', {
-              'items': [
-                if (j.size) d.text('itemSize'),
-                if (j.upright) d.text('itemUpright'),
-                if (j.virtual) d.text('itemVirtual'),
-              ].join(d.text('itemSeparator')),
-            }),
-          ),
-        Text(lensConclusionFrom(d, all, r)),
+          Text(d.text('correctItems', {
+            'items': [
+              if (j.size) d.text('itemSize'),
+              if (j.upright) d.text('itemUpright'),
+              if (j.virtual) d.text('itemVirtual'),
+            ].join(d.text('itemSep')),
+          })),
+        Text(d.conclusion(all, r)),
       ],
     );
   }
