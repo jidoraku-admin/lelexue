@@ -1,3 +1,5 @@
+import 'package:lelexue_math/unit01/unit01_loader.dart';
+
 // MA-43-c：入口 单元 → 课 → 该课掌握步骤；题目按课筛选；星级按课显示并兼容旧进度。
 import 'dart:io';
 
@@ -29,6 +31,7 @@ Future<void> _openUnit(WidgetTester tester, int unit) async {
 }
 
 void main() {
+  mathAutoAdvanceDelay = null; // 测试手动点「下一题」（MA-46-b）
   testWidgets('单元页列出该单元每一课，第 1 课开放、其后锁定', (tester) async {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();

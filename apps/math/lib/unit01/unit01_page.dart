@@ -1,5 +1,7 @@
 // 第 1 单元「观察物体」的作答界面（学科内实现，#3）。
 // 两种玩法共用一个界面：显示题干与选项，作答后给出对错反馈。
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 
@@ -28,7 +30,11 @@ class Unit01Page extends StatefulWidget {
     this.guideOpening,
     this.learnLesson,
     this.onBackToLearn,
+    this.autoAdvanceDelay,
   });
+
+  /// 答对后自动进下一题的等待时长（MA-46-b）；为空则不自动进（仍可点「下一题」）。
+  final Duration? autoAdvanceDelay;
 
   /// 本课学习数据（MA-46-b）：答错时可「回到学习」，结算页显示「本次学会了」。
   final LearnLesson? learnLesson;
@@ -146,6 +152,8 @@ class _Unit01PageState extends State<Unit01Page> {
   /// false：1★ 题；true：应用挑战（2★）。
   bool _applyPhase = false;
 
+  Timer? _autoTimer;
+
   /// 本组末尾再来一次（A2）：首次答错的题各追加一次到队尾；重做不计入掌握度。
   final List<Unit01Item> _retry = [];
   final Set<String> _requeued = {};
@@ -154,6 +162,12 @@ class _Unit01PageState extends State<Unit01Page> {
     ..._applyPhase ? widget.applyItems : widget.items,
     ..._retry.where((i) => _applyPhase == widget.applyItems.contains(i)),
   ];
+
+  @override
+  void dispose() {
+    _autoTimer?.cancel();
+    super.dispose();
+  }
 
   void _startApply() {
     setState(() {
@@ -187,7 +201,17 @@ class _Unit01PageState extends State<Unit01Page> {
       final drafts = tracker.takeNewDrafts();
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
-    if (correct) _learned.add(item.id);
+    if (correct) {
+      _learned.add(item.id);
+      final delay = widget.autoAdvanceDelay;
+      if (delay != null) {
+        final at = _index;
+        _autoTimer?.cancel();
+        _autoTimer = Timer(delay, () {
+          if (mounted && _index == at && _solved) _next();
+        });
+      }
+    }
     setState(() {
       _solved = correct;
       _guide = correct ? ShishiState.cheer : ShishiState.wrong;
@@ -204,6 +228,7 @@ class _Unit01PageState extends State<Unit01Page> {
   }
 
   void _next() {
+    _autoTimer?.cancel();
     setState(() {
       _index++;
       _feedback = null;
