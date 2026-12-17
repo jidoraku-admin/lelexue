@@ -59,6 +59,16 @@ void main() {
     expect(chemistryFullId('u02.k001'), 'chemistry.g9.v1.u02.k001');
   });
 
+  test('动画资源键带版本与册，换册后键随之变化（H-14）', () {
+    expect(chemistryAnimationKeyValue('u2_01'), 'chemistry.rj.g9a.u2_01');
+    ChemistryEdition.current = const ChemistryEdition(
+      edition: 'fk',
+      volume: 'g1a',
+      idPrefix: 'chemistry.fk.g1.',
+    );
+    expect(chemistryAnimationKeyValue('u2_01'), 'chemistry.fk.g1a.u2_01');
+  });
+
   test('换成假版本、假册：只换上下文与数据即可读出单元与题目', () async {
     ChemistryEdition.current = const ChemistryEdition(
       edition: 'fk',

@@ -35,7 +35,7 @@ void main() {
   testWidgets('经封装按资源键播放，退出时释放', (tester) async {
     final service = buildHeatTubeAnimationService();
     expect(service.isAvailable(heatTubeKey), isTrue);
-    expect(heatTubeKey.value, 'chemistry.c1.heat_tube');
+    expect(heatTubeKey.value, 'chemistry.rj.g9a.c1.heat_tube');
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(body: HeatTubeAnimation(service: service)),

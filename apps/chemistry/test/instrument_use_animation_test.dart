@@ -36,7 +36,7 @@ void main() {
   testWidgets('经封装按资源键播放，退出时释放', (tester) async {
     final service = buildChemistryAnimationService();
     expect(service.isAvailable(instrumentUseKey), isTrue);
-    expect(instrumentUseKey.value, 'chemistry.c1.instrument_use');
+    expect(instrumentUseKey.value, 'chemistry.rj.g9a.c1.instrument_use');
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(body: InstrumentUseAnimation(service: service)),

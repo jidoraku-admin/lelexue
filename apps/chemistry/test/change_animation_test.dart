@@ -36,7 +36,7 @@ void main() {
   testWidgets('经封装按资源键播放，退出时释放', (tester) async {
     final service = buildChangeAnimationService();
     expect(service.isAvailable(changeKey), isTrue);
-    expect(changeKey.value, 'chemistry.c1.change');
+    expect(changeKey.value, 'chemistry.rj.g9a.c1.change');
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(body: ChangeAnimation(service: service)),
