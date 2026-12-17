@@ -1,6 +1,8 @@
 // 第四章「平面镜成像」观测关页面：先预测像的位置，调节物距至少 2 档后对照。
 import 'package:material_ui/material_ui.dart';
 
+import 'core/catalog.dart';
+
 import 'ch04_mirror_image_observation.dart';
 
 class Ch04MirrorImageObservationPage extends StatefulWidget {
@@ -32,7 +34,9 @@ class _Ch04MirrorImageObservationPageState
     final d = widget.data;
     final first = d.readingFor(d.distances.first);
     return Scaffold(
-      appBar: AppBar(title: const Text('第四章 光现象 · 平面镜成像（观测）')),
+      appBar: AppBar(
+        title: Text('${PhysicsCatalog.current.unit(4).title} · 平面镜成像（观测）'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
