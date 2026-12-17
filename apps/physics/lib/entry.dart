@@ -264,13 +264,6 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     widget.progressSync?.sync(next.toJson());
   }
 
-  static const _titles = {
-    SliceLevel.p1: '赛道测速：刻度尺读数',
-    SliceLevel.p2: '测量小车的平均速度',
-    SliceLevel.p3: '判断匀速与变速',
-    SliceLevel.p4: '选择参照物',
-  };
-
   String _chapterName(int ch) => PhysicsCatalog.current.unit(ch).title;
 
   Widget _pageFor(SliceLevel level) {
@@ -536,7 +529,13 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     for (final s in unit.steps) {
       switch (s.type) {
         case 'slice':
-          steps.add(_sliceItem(SliceLevel.values.byName(s.level!), s.lesson));
+          steps.add(
+            _sliceItem(
+              SliceLevel.values.byName(s.level!),
+              s.lesson,
+              s.label ?? s.level!,
+            ),
+          );
         case 'levels':
           steps.addAll(levels);
         default:
@@ -554,14 +553,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   }
 
   // 第一章 P1–P4 闯关项：所在课由目录给出，顺序解锁。
-  _Item _sliceItem(SliceLevel level, int lesson) {
+  _Item _sliceItem(SliceLevel level, int lesson, String title) {
     final slice = _progress.slice;
     final open = _sliceOpen(slice, level);
     final label = slice.isPassed(level)
-        ? '${_titles[level]}（已通关）'
+        ? '$title（已通关）'
         : open
-        ? _titles[level]!
-        : '${_titles[level]}（先通过上一关）';
+        ? title
+        : '$title（先通过上一关）';
     return (
       key: Key('entry-slice-${level.name}'),
       label: label,
@@ -749,10 +748,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                       ),
                     ),
                     if (_chapterOpen(ch)) ...[
-                      if (ch == 1 && slice.badgeEarned)
-                        const Padding(
-                          padding: EdgeInsets.only(top: 12),
-                          child: Text('已获得「机械运动观测区」徽章（本地预览，尚未上报）。'),
+                      if (ch == 1 &&
+                          slice.badgeEarned &&
+                          PhysicsCatalog.current.unit(ch).badge.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: Text(
+                            '已获得「${PhysicsCatalog.current.unit(ch).badge}」徽章（本地预览，尚未上报）。',
+                          ),
                         ),
                       ..._lessonSections(ch, _itemsOf(ch, data)),
                     ],
