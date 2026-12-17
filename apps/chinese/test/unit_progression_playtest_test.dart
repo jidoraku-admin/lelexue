@@ -23,11 +23,13 @@ import 'package:shared/progress/progress_store.dart';
 Map<String, dynamic> _json(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 
+final _toc = TextbookToc.fromJson(_json('assets/tongbian/g3a/toc.json'));
+
 ChineseUnitData _unit(int n) =>
-    ChineseUnitData.fromJson(_json('assets/data/chinese-unit$n.json'));
+    ChineseUnitData.fromJson(_json('assets/tongbian/g3a/chinese-unit$n.json'));
 
 List<WordChainRound> _chain(int n) => parseWordChainRounds(
-  _json('assets/data/chinese-unit$n-wordchain-items.json'),
+  _json('assets/tongbian/g3a/chinese-unit$n-wordchain-items.json'),
 );
 
 ChineseMastery _mastery() => ChineseMastery.fromJson(
@@ -154,7 +156,7 @@ class _Student {
   Future<void> clearUnit(int n) async {
     final d = _unit(n);
     final chain = _chain(n);
-    for (final l in chineseTextbookLessons[n]!) {
+    for (final l in _toc.lessonsOf(n)) {
       await clearLesson(d, chain, l.no);
     }
     await reading(d);
@@ -163,6 +165,7 @@ class _Student {
 
 Widget _app(ProgressStorage storage) => MaterialApp(
   home: ChineseEntry(
+    tocLoader: () async => _toc,
     userId: UserId('playtest-chinese'),
     onExit: () {},
     loader: () async => _unit(1),
@@ -233,7 +236,7 @@ void main() {
     });
     for (final c in [1, 4]) {
       final ch = StoryChapter.fromJson(
-        _json('assets/data/chinese-story-ch$c.json'),
+        _json('assets/tongbian/g3a/chinese-story-ch$c.json'),
       );
       await t.pumpWidget(
         MaterialApp(
@@ -243,7 +246,10 @@ void main() {
       await t.pumpAndSettle();
       for (var i = 1; i <= ch.lines.length; i++) {
         expect(find.byKey(ValueKey('story-art-$c-$i')), findsOneWidget);
-        expect(File('assets/art/story/ch$c/$c-$i.svg').existsSync(), isTrue);
+        expect(
+          File('assets/tongbian/g3a/art/story/ch$c/$c-$i.svg').existsSync(),
+          isTrue,
+        );
         await t.tap(find.byKey(const ValueKey('story-next')));
         await t.pumpAndSettle();
       }
@@ -251,13 +257,13 @@ void main() {
   });
 
   testWidgets('8 个单元的数据与接龙题都能被入口读取', (t) async {
-    for (var n = 1; n <= chineseUnitCount; n++) {
+    for (var n = 1; n <= _toc.unitCount; n++) {
       expect(_unit(n).unit, n);
       expect(_chain(n), isNotEmpty);
-      expect(storyChaptersOf(n), isNotEmpty);
-      for (final c in storyChaptersOf(n)) {
+      expect(_toc.unit(n)!.stories, isNotEmpty);
+      for (final c in _toc.unit(n)!.stories) {
         expect(
-          File('assets/data/chinese-story-ch$c.json').existsSync(),
+          File('assets/tongbian/g3a/chinese-story-ch$c.json').existsSync(),
           isTrue,
         );
       }

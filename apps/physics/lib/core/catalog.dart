@@ -1,0 +1,173 @@
+// 物理教材目录（PH-IN-21，S-54-a 契约）：单元、课、关卡归属、入口步骤、章 Boss 与解锁条件都来自 catalog.json，
+// 代码不写死版本、册别、单元名与课名。换册只换数据与目录文件。
+import 'dart:convert';
+
+import 'editions.dart';
+import 'physics_assets.dart';
+
+/// 一课。
+class CatalogLesson {
+  const CatalogLesson(this.title);
+  final String title;
+}
+
+/// 单元内的一个数据关卡登记（关卡数据文件由 levels.json 给出）。
+class CatalogLevel {
+  const CatalogLevel(this.id, this.lesson, this.extraLessons);
+  final String id;
+  final int lesson;
+  final List<int> extraLessons;
+}
+
+/// 单元内的入口步骤。[type]：slice（P1–P4 闯关）、page（页面注册表里的页面）、levels（本单元的数据关卡）。
+class CatalogStep {
+  const CatalogStep({
+    required this.type,
+    this.lesson = 0,
+    this.page,
+    this.label,
+    this.key,
+    this.level,
+  });
+  final String type;
+  final int lesson;
+  final String? page;
+  final String? label;
+  final String? key;
+  final String? level;
+}
+
+class CatalogUnit {
+  const CatalogUnit({
+    required this.code,
+    required this.title,
+    required this.unlockAfter,
+    required this.lessons,
+    required this.levels,
+    required this.steps,
+    required this.reviewTitle,
+    required this.bossPage,
+    required this.bossTitle,
+  });
+  final String code;
+  final String title;
+
+  /// 需先通过 Boss 的单元编码；空表示始终开放。
+  final List<String> unlockAfter;
+  final List<CatalogLesson> lessons;
+  final List<CatalogLevel> levels;
+  final List<CatalogStep> steps;
+  final String reviewTitle;
+  final String bossPage;
+  final String bossTitle;
+}
+
+class PhysicsCatalog {
+  PhysicsCatalog._(this.edition, this.volume, this.levelsIndex, this.units);
+
+  final String edition;
+  final String volume;
+  final String levelsIndex;
+  final List<CatalogUnit> units;
+
+  static const catalogAsset = 'assets/data/catalog.json';
+
+  static PhysicsCatalog? _current;
+
+  /// 已加载的目录；未加载时抛错（入口先 [ensureLoaded]）。
+  static PhysicsCatalog get current =>
+      _current ?? (throw StateError('PhysicsCatalog 尚未加载'));
+
+  static bool get isLoaded => _current != null;
+
+  /// 测试或入口注入。
+  static set current(PhysicsCatalog c) => _current = c;
+
+  /// 仅供测试：清空已加载目录。
+  static void resetForTest() => _current = null;
+
+  /// 加载目录；[edition]/[volume] 经 editions.json 解析目录文件，缺省或不可用时回落默认册。
+  static Future<PhysicsCatalog> ensureLoaded({
+    String? edition,
+    String? volume,
+    Future<String> Function(String asset) read = loadPhysicsString,
+  }) async {
+    if (_current != null) return _current!;
+    final editions = PhysicsEditions.parse(
+      await read(PhysicsEditions.editionsAsset),
+    );
+    return _current ??= parse(
+      await read(editions.catalogAsset(edition, volume)),
+    );
+  }
+
+  static PhysicsCatalog parse(String source) {
+    final m = jsonDecode(source) as Map<String, dynamic>;
+    final units = <CatalogUnit>[
+      for (final u in (m['units'] as List).cast<Map<String, dynamic>>())
+        CatalogUnit(
+          code: u['code'] as String,
+          title: u['title'] as String,
+          unlockAfter: ((u['unlockAfter'] as List?) ?? const []).cast<String>(),
+          lessons: [
+            for (final l in (u['lessons'] as List).cast<Map<String, dynamic>>())
+              CatalogLesson(l['title'] as String),
+          ],
+          levels: [
+            for (final l
+                in ((u['levels'] as List?) ?? const [])
+                    .cast<Map<String, dynamic>>())
+              CatalogLevel(
+                l['id'] as String,
+                (l['lesson'] as int?) ?? 1,
+                ((l['extraLessons'] as List?) ?? const []).cast<int>(),
+              ),
+          ],
+          steps: [
+            for (final s
+                in ((u['steps'] as List?) ?? const [])
+                    .cast<Map<String, dynamic>>())
+              CatalogStep(
+                type: s['type'] as String,
+                lesson: (s['lesson'] as int?) ?? 0,
+                page: s['page'] as String?,
+                label: s['label'] as String?,
+                key: s['key'] as String?,
+                level: s['level'] as String?,
+              ),
+          ],
+          reviewTitle: (u['review'] as Map)['title'] as String,
+          bossPage: (u['boss'] as Map)['page'] as String,
+          bossTitle: (u['boss'] as Map)['title'] as String,
+        ),
+    ];
+    return PhysicsCatalog._(
+      m['edition'] as String,
+      m['volume'] as String,
+      (m['levelsIndex'] as String?) ?? 'assets/data/levels.json',
+      units,
+    );
+  }
+
+  int get unitCount => units.length;
+
+  /// 单元，[chapter] 从 1 起。
+  CatalogUnit unit(int chapter) => units[chapter - 1];
+
+  /// 课键前缀，如 `ch01`（沿用旧进度键，换册时由 PH-IN-22 带版本迁移）。
+  String unitKey(int chapter) => unit(chapter).code;
+
+  /// 关卡 id 所在单元号（从 1 起）；未登记返回 null。
+  int? chapterOfLevel(String levelId) {
+    for (var i = 0; i < units.length; i++) {
+      if (units[i].levels.any((l) => l.id == levelId)) return i + 1;
+    }
+    return null;
+  }
+
+  /// 单元是否需要先通过 [chapter] 之前的 Boss：返回需通过的单元号。
+  List<int> unlockChapters(int chapter) => [
+    for (final code in unit(chapter).unlockAfter)
+      units.indexWhere((u) => u.code == code) + 1,
+  ];
+}

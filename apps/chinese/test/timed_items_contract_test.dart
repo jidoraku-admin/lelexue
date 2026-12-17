@@ -17,7 +17,7 @@ void main() {
               as List)
           .cast<Map<String, dynamic>>();
   final src = jsonDecode(
-    File('assets/data/chinese-unit1.json').readAsStringSync(),
+    File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final falling = src['stepC_falling'] as Map<String, dynamic>;
   final all = [

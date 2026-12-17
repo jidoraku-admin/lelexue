@@ -135,8 +135,11 @@ void main() {
         userId: UserId('s-math-1'),
         onExit: () {},
       );
-      expect(page, isA<math.MathEntry>());
-      expect((page! as math.MathEntry).userId, UserId('s-math-1'));
+      // MA-49-a：数学入口外包一层目录加载门，userId 在门内的 MathEntry 上。
+      expect(page, isA<math.MathCatalogGate>());
+      final child = (page! as math.MathCatalogGate).child;
+      expect(child, isA<math.MathEntry>());
+      expect((child as math.MathEntry).userId, UserId('s-math-1'));
     });
 
     testWidgets('学生登录后进入数学入口页，入口收到登录会话的 UserId', (tester) async {
@@ -148,6 +151,7 @@ void main() {
           home: SubjectEntryPage(module: findSubject('math')!, auth: auth),
         ),
       );
+      await tester.pumpAndSettle();
       final entry = tester.widget<math.MathEntry>(find.byType(math.MathEntry));
       expect(entry.userId, UserId('s-1'));
     });

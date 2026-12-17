@@ -20,7 +20,7 @@ const _verified = <String, String>{
 
 void main() {
   final data = jsonDecode(
-    File('assets/data/chinese-unit1.json').readAsStringSync(),
+    File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final card = data['stepB_cardplay'] as Map;
   final falling = data['stepC_falling'] as Map;

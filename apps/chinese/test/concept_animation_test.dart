@@ -1,5 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
+
+import 'toc_fixture.dart';
+
 import 'package:lelexue_chinese/data/concept_animations.dart';
+import 'package:lelexue_chinese/data/concept_animations.dart' as ca;
 import 'package:lelexue_chinese/data/unit_loader.dart';
 import 'package:lelexue_chinese/entry.dart';
 import 'package:lelexue_chinese/ui/concept_animation_page.dart';
@@ -11,6 +15,13 @@ Widget _app(Widget w) => MaterialApp(home: w);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  late List<ConceptAnimation> conceptAnimations;
+  setUpAll(() async {
+    conceptAnimations = await loadConceptAnimations();
+  });
+  ConceptAnimation? conceptAnimationFor(String step) =>
+      ca.conceptAnimationFor(conceptAnimations, step);
 
   test('七段脚本齐全，时长 30–60 秒，字幕停留不少于 字数÷4', () {
     expect(conceptAnimations.map((a) => a.step), [
@@ -110,10 +121,12 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: buildSubjectEntry(
+          tocLoader: testTocLoader,
           userId: UserId('s-anim'),
           subject: SubjectCode.chinese,
           onExit: () {},
-          loader: () => loadUnitData(currentChineseUnit),
+          loader: () => loadUnitData(1),
+          animationLoader: () async => conceptAnimations,
         ),
       ),
     );
