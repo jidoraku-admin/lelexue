@@ -1,0 +1,195 @@
+{
+  "key": "math-sh-x2",
+  "subject": "math",
+  "volume": "选择性必修第二册",
+  "stage": "高中",
+  "source": {
+    "file": "高中_数学_人教A版_全学段_普通高中教科书·数学（A版）选择性必修_第二册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "普通高中现行版（A 版）",
+    "pdf_pages": 114,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第四章 数列",
+      "book_pages": "1-57",
+      "knowledge": [
+        {
+          "code": "math.sh-x2.v1.u1.k1",
+          "point": "数列的概念、通项公式与数列是特殊函数",
+          "pages": "2-6"
+        },
+        {
+          "code": "math.sh-x2.v1.u1.k2",
+          "point": "数列的递推公式及前n项和与通项的关系",
+          "pages": "6-9"
+        },
+        {
+          "code": "math.sh-x2.v1.u1.k3",
+          "point": "等差数列的定义、通项公式与等差中项",
+          "pages": "12-17"
+        },
+        {
+          "code": "math.sh-x2.v1.u1.k4",
+          "point": "等差数列前n项和公式（倒序相加）及其最值",
+          "pages": "18-26"
+        },
+        {
+          "code": "math.sh-x2.v1.u1.k5",
+          "point": "等比数列的定义、通项公式与等比中项",
+          "pages": "27-33"
+        },
+        {
+          "code": "math.sh-x2.v1.u1.k6",
+          "point": "等比数列前n项和公式（错位相减）及应用",
+          "pages": "34-41"
+        },
+        {
+          "code": "math.sh-x2.v1.u1.k7",
+          "point": "数学归纳法的原理与证明步骤",
+          "pages": "44-52"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.sh-x2.v1.u1.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由前几项选出通项公式"
+        },
+        {
+          "knowledge": "math.sh-x2.v1.u1.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：递推接龙：按递推规则逐项生成数列并画点"
+        },
+        {
+          "knowledge": "math.sh-x2.v1.u1.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由已知两项选出公差与通项"
+        },
+        {
+          "knowledge": "math.sh-x2.v1.u1.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：倒序拼梯形：两排方块倒序拼合直观推出求和公式"
+        },
+        {
+          "knowledge": "math.sh-x2.v1.u1.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由已知项选出公比与通项"
+        },
+        {
+          "knowledge": "math.sh-x2.v1.u1.k6",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：增长、贷款等情境选出正确的求和式"
+        },
+        {
+          "knowledge": "math.sh-x2.v1.u1.k7",
+          "type": "新玩法",
+          "suggestion": "新玩法：多米诺推演：先验证首项，再连通递推步骤推倒全部骨牌"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第五章 一元函数的导数及其应用",
+      "book_pages": "58-104",
+      "knowledge": [
+        {
+          "code": "math.sh-x2.v1.u2.k1",
+          "point": "平均变化率与瞬时变化率（速度、切线斜率）",
+          "pages": "59-63"
+        },
+        {
+          "code": "math.sh-x2.v1.u2.k2",
+          "point": "导数的概念、几何意义与导函数",
+          "pages": "64-71"
+        },
+        {
+          "code": "math.sh-x2.v1.u2.k3",
+          "point": "基本初等函数的导数公式",
+          "pages": "72-75"
+        },
+        {
+          "code": "math.sh-x2.v1.u2.k4",
+          "point": "导数的四则运算法则",
+          "pages": "76-77"
+        },
+        {
+          "code": "math.sh-x2.v1.u2.k5",
+          "point": "简单复合函数 y=f(ax+b) 的求导",
+          "pages": "78-81"
+        },
+        {
+          "code": "math.sh-x2.v1.u2.k6",
+          "point": "用导数判断函数的单调性",
+          "pages": "84-88"
+        },
+        {
+          "code": "math.sh-x2.v1.u2.k7",
+          "point": "函数的极值与最大（小）值",
+          "pages": "89-96"
+        },
+        {
+          "code": "math.sh-x2.v1.u2.k8",
+          "point": "导数在优化等实际问题中的应用",
+          "pages": "96-99"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.sh-x2.v1.u2.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：割线逼近：拖动点让割线趋近切线，观察斜率极限"
+        },
+        {
+          "knowledge": "math.sh-x2.v1.u2.k2",
+          "type": "复用",
+          "suggestion": "复用 match_viewpoint（视角配对）：把函数图象与其导函数图象配对"
+        },
+        {
+          "knowledge": "math.sh-x2.v1.u2.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出常见函数的导数"
+        },
+        {
+          "knowledge": "math.sh-x2.v1.u2.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：按法则选出和、积、商的导数"
+        },
+        {
+          "knowledge": "math.sh-x2.v1.u2.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：拆出内外层函数后选出导数"
+        },
+        {
+          "knowledge": "math.sh-x2.v1.u2.k6",
+          "type": "复用",
+          "suggestion": "复用 match_viewpoint（视角配对）：把导数正负区间与函数增减图配对"
+        },
+        {
+          "knowledge": "math.sh-x2.v1.u2.k7",
+          "type": "新玩法",
+          "suggestion": "新玩法：在函数曲线上拖动切点，找出切线水平处并判断极大极小"
+        },
+        {
+          "knowledge": "math.sh-x2.v1.u2.k8",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：面积、利润最大等情境选出建模函数与最值"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "导数概念需割线逼近切线的动态过程，现有玩法无连续变化的极限演示。",
+    "函数与导函数图象联动（单调性、极值）需同屏双图象和可拖动切点，现有配对玩法只能静态比较。",
+    "数学归纳法与数列求和推导是证明与推理过程，选择题只能检验结论，难以承载推理步骤。"
+  ],
+  "notes": [
+    "页码核对：目录所列章、节首页与正文逐一核对，偏移均为 5，与统计值一致。",
+    "单元序号按章号编（u 序号 = 章号），与 A 版选择性必修三册章号连续一致。",
+    "知识点页码在节内按小节粗略划分；综合性知识点（如直线与圆锥曲线、排列组合综合）页码跨小节。",
+    "README 清点表原记「缺（仅有 B 版）」，现 A 版 PDF 与文字已有，需主会话更新清点表。",
+    "4.4 数学归纳法为目录标 * 的选学内容，仍列入知识点。"
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "key": "math-sh-x1",
+  "subject": "math",
+  "volume": "选择性必修第一册",
+  "stage": "高中",
+  "source": {
+    "file": "高中_数学_人教A版_全学段_普通高中教科书·数学（A版）选择性必修_第一册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "普通高中现行版（A 版）",
+    "pdf_pages": 154,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第一章 空间向量与立体几何",
+      "book_pages": "1-49",
+      "knowledge": [
+        {
+          "code": "math.sh-x1.v1.u1.k1",
+          "point": "空间向量的概念、加减与数乘等线性运算",
+          "pages": "2-6"
+        },
+        {
+          "code": "math.sh-x1.v1.u1.k2",
+          "point": "空间向量的数量积及其求夹角、模长",
+          "pages": "6-10"
+        },
+        {
+          "code": "math.sh-x1.v1.u1.k3",
+          "point": "空间向量基本定理与基底表示",
+          "pages": "11-15"
+        },
+        {
+          "code": "math.sh-x1.v1.u1.k4",
+          "point": "空间直角坐标系与点的坐标",
+          "pages": "16-19"
+        },
+        {
+          "code": "math.sh-x1.v1.u1.k5",
+          "point": "空间向量运算的坐标表示：加减、数量积、模与夹角",
+          "pages": "19-22"
+        },
+        {
+          "code": "math.sh-x1.v1.u1.k6",
+          "point": "用方向向量和法向量判断线面平行与垂直",
+          "pages": "26-33"
+        },
+        {
+          "code": "math.sh-x1.v1.u1.k7",
+          "point": "用向量求空间距离：点到直线、点到平面",
+          "pages": "33-37"
+        },
+        {
+          "code": "math.sh-x1.v1.u1.k8",
+          "point": "用向量求线线角、线面角、二面角",
+          "pages": "37-44"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.sh-x1.v1.u1.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断向量共线、共面，选出线性运算结果"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u1.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由数量积选出夹角或判断垂直"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u1.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：三维向量拼合：在立体框中调节基底系数合成目标向量"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u1.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：3D 坐标盒：旋转长方体，读出或放置点的空间坐标"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u1.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：按坐标算出数量积、模长后选答案"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u1.k6",
+          "type": "复用",
+          "suggestion": "复用 match_viewpoint（视角配对）：把直线、平面与对应的方向向量、法向量配对"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u1.k7",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：立体图形中选出求点面距离的正确向量式"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u1.k8",
+          "type": "新玩法",
+          "suggestion": "新玩法：可旋转立体模型：转动平面观察二面角并与向量夹角对照"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第二章 直线和圆的方程",
+      "book_pages": "50-103",
+      "knowledge": [
+        {
+          "code": "math.sh-x1.v1.u2.k1",
+          "point": "直线的倾斜角与斜率及两者关系",
+          "pages": "51-55"
+        },
+        {
+          "code": "math.sh-x1.v1.u2.k2",
+          "point": "用斜率判断两条直线平行或垂直",
+          "pages": "55-58"
+        },
+        {
+          "code": "math.sh-x1.v1.u2.k3",
+          "point": "直线方程的点斜式、斜截式、两点式、截距式",
+          "pages": "59-64"
+        },
+        {
+          "code": "math.sh-x1.v1.u2.k4",
+          "point": "直线的一般式方程及各形式互化",
+          "pages": "64-67"
+        },
+        {
+          "code": "math.sh-x1.v1.u2.k5",
+          "point": "两直线交点坐标与方程组的解",
+          "pages": "70-72"
+        },
+        {
+          "code": "math.sh-x1.v1.u2.k6",
+          "point": "两点间距离、点到直线距离与平行线间距离公式",
+          "pages": "72-79"
+        },
+        {
+          "code": "math.sh-x1.v1.u2.k7",
+          "point": "圆的标准方程与一般方程，由方程求圆心半径",
+          "pages": "82-88"
+        },
+        {
+          "code": "math.sh-x1.v1.u2.k8",
+          "point": "直线与圆、圆与圆的位置关系及其判断",
+          "pages": "91-99"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.sh-x1.v1.u2.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：坐标平面上旋转直线，实时显示倾斜角与斜率"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u2.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由斜率选出两直线的位置关系"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u2.k3",
+          "type": "复用",
+          "suggestion": "复用 match_viewpoint（视角配对）：把直线图象与对应形式的方程配对"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u2.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出一般式对应的斜率与截距"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u2.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：联立两直线方程选出交点"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u2.k6",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：代入距离公式选出正确结果"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u2.k7",
+          "type": "复用",
+          "suggestion": "复用 match_viewpoint（视角配对）：把圆的图象与方程配对"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u2.k8",
+          "type": "新玩法",
+          "suggestion": "新玩法：拖动直线或圆，按圆心距与半径实时判断位置关系"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第三章 圆锥曲线的方程",
+      "book_pages": "104-146",
+      "knowledge": [
+        {
+          "code": "math.sh-x1.v1.u3.k1",
+          "point": "椭圆的定义（到两焦点距离之和为定值）与标准方程",
+          "pages": "105-109"
+        },
+        {
+          "code": "math.sh-x1.v1.u3.k2",
+          "point": "椭圆的范围、对称性、顶点与离心率",
+          "pages": "109-115"
+        },
+        {
+          "code": "math.sh-x1.v1.u3.k3",
+          "point": "双曲线的定义（距离之差的绝对值为定值）与标准方程",
+          "pages": "118-121"
+        },
+        {
+          "code": "math.sh-x1.v1.u3.k4",
+          "point": "双曲线的几何性质与渐近线",
+          "pages": "121-127"
+        },
+        {
+          "code": "math.sh-x1.v1.u3.k5",
+          "point": "抛物线的定义（到焦点与准线距离相等）与标准方程",
+          "pages": "130-134"
+        },
+        {
+          "code": "math.sh-x1.v1.u3.k6",
+          "point": "抛物线的几何性质及焦点弦",
+          "pages": "134-139"
+        },
+        {
+          "code": "math.sh-x1.v1.u3.k7",
+          "point": "直线与圆锥曲线的位置关系与弦长问题",
+          "pages": "109-139"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.sh-x1.v1.u3.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：拉绳画椭圆：拖动定长细绳描出轨迹，观察焦点与方程"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u3.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：离心率滑杆：改变 e 看椭圆由圆变扁"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u3.k3",
+          "type": "复用",
+          "suggestion": "复用 match_viewpoint（视角配对）：把双曲线图象与标准方程配对"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u3.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由方程选出渐近线方程与离心率"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u3.k5",
+          "type": "复用",
+          "suggestion": "复用 match_viewpoint（视角配对）：把开口方向不同的抛物线与方程、焦点、准线配对"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u3.k6",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由抛物线方程选出焦点坐标与准线"
+        },
+        {
+          "knowledge": "math.sh-x1.v1.u3.k7",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：联立方程后选出交点个数或弦长"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "空间向量与立体几何需可旋转的三维立体模型与坐标盒，现有玩法均为平面卡片，无法表现空间位置关系与角。",
+    "直线、圆、圆锥曲线需要坐标平面上拖动点线、参数滑杆实时画图，现有选择与配对玩法只能静态呈现。",
+    "椭圆、双曲线、抛物线的轨迹定义需动态描点（拉绳、等距）演示，现有无轨迹生成玩法。"
+  ],
+  "notes": [
+    "页码核对：目录所列章、节首页与正文逐一核对，偏移均为 5，与统计值一致。",
+    "单元序号按章号编（u 序号 = 章号），与 A 版选择性必修三册章号连续一致。",
+    "知识点页码在节内按小节粗略划分；综合性知识点（如直线与圆锥曲线、排列组合综合）页码跨小节。",
+    "README 清点表原记「缺（仅有 B 版）」，现 A 版 PDF 与文字已有，需主会话更新清点表。"
+  ]
+}
