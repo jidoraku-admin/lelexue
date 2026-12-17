@@ -5,16 +5,29 @@
 
 import 'dart:convert';
 
+/// 页面文案键（PH-IN-24：文案在数据文件 texts 中，缺键解析即报错）。
+const boilingTextKeys = [
+  'title',
+  'predictRising',
+  'predictConstant',
+  'predictFalling',
+  'yourPrediction',
+  'feedbackRight',
+  'feedbackWrong',
+  'minuteLine',
+  'plateauNote',
+  'forward',
+  'compare',
+  'quizIntro',
+  'boilPointPrompt',
+  'answerRight',
+  'answerWrong',
+  'conclusionRight',
+  'conclusionWrong',
+];
+
 /// 对「沸腾时温度」的预测。
 enum BoilingPrediction { rising, constant, falling }
-
-extension BoilingPredictionLabel on BoilingPrediction {
-  String get label => switch (this) {
-    BoilingPrediction.rising => '继续升高',
-    BoilingPrediction.constant => '保持不变',
-    BoilingPrediction.falling => '开始下降',
-  };
-}
 
 /// 一道选择小题（来自数据文件）。
 class BoilingQuestion {
@@ -44,6 +57,7 @@ class BoilingObservation {
     required this.bubbleBoiling,
     required this.pressureHint,
     required this.questions,
+    required this.texts,
   }) {
     if (points.length < 3) {
       throw const FormatException('曲线至少需要 3 个点');
@@ -53,7 +67,15 @@ class BoilingObservation {
   factory BoilingObservation.parse(String source) {
     final m = jsonDecode(source) as Map<String, dynamic>;
     final bubble = m['bubbleStage'] as Map<String, dynamic>;
+    final texts = {
+      for (final e in (m['texts'] as Map<String, dynamic>).entries)
+        e.key: e.value as String,
+    };
+    for (final k in boilingTextKeys) {
+      if (!texts.containsKey(k)) throw FormatException('texts 缺少 $k');
+    }
     return BoilingObservation(
+      texts: texts,
       prompt: m['prompt'] as String,
       points: [
         for (final p in m['points'] as List<dynamic>)
@@ -83,6 +105,23 @@ class BoilingObservation {
   final String bubbleBoiling;
   final String pressureHint;
   final List<BoilingQuestion> questions;
+
+  /// 页面文案（键见 [boilingTextKeys]；占位符写成花括号包名字）。
+  final Map<String, String> texts;
+
+  /// 取文案并代入占位符。
+  String text(String key, [Map<String, Object> args = const {}]) {
+    var t = texts[key]!;
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
+
+  /// 预测选项的文案。
+  String predictionLabel(BoilingPrediction p) => switch (p) {
+    BoilingPrediction.rising => text('predictRising'),
+    BoilingPrediction.constant => text('predictConstant'),
+    BoilingPrediction.falling => text('predictFalling'),
+  };
 
   /// 末段平台起点下标（温度与最后一点相等的连续段）；无平台返回 null。
   int? get plateauStart {
@@ -132,6 +171,6 @@ class BoilingObservation {
   }
 
   String conclusion(BoilingPrediction p) => isPredictionCorrect(p)
-      ? '预测正确。水沸腾时需要持续吸热，温度保持不变。'
-      : '预测与观测不一致。看曲线：沸腾后温度不再变化，温度不变。';
+      ? text('conclusionRight')
+      : text('conclusionWrong');
 }
