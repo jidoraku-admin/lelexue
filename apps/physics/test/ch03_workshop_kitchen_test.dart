@@ -62,4 +62,24 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('w3-sort')), findsOneWidget);
   });
+
+  test('页面文案来自数据：占位符全部代入，缺键即报错', () {
+    for (final k in kitchenTextKeys) {
+      final t = data.text(k, {
+        'q': 'Q',
+        'minutes': 1,
+        'base': 2,
+        'why': 'W',
+        'stars': 3,
+        'attempt': 1,
+        'result': 'R',
+      });
+      expect(t, isNotEmpty);
+      expect(t.contains('{'), isFalse, reason: k);
+    }
+    expect(
+      () => parseKitchenData(src.replaceAll('"takeaway"', '"takeawayX"')),
+      throwsFormatException,
+    );
+  });
 }
