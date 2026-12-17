@@ -134,6 +134,11 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
               ],
               const Spacer(),
               if (_session.isComplete)
+                Text(
+                  _streak.summary(_session.total),
+                  key: const ValueKey('session-summary'),
+                ),
+              if (_session.isComplete)
                 FilledButton(
                   key: const ValueKey('sf-restart'),
                   onPressed: _restart,
