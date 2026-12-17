@@ -1,15 +1,15 @@
-// 第三章 物态变化 · 概念关「温度」页面：学生选择选项，用 TemperatureConceptQuestion.judge 判题。
+// 第三章 物态变化 · 概念关「温度」页面：学生选择选项，用 ChoiceQuestion.judge 判题。
 import 'package:material_ui/material_ui.dart';
 
-import 'ch03_temperature_questions.dart';
+import 'data/choice_level.dart';
 
 class Ch03TemperaturePage extends StatefulWidget {
   const Ch03TemperaturePage({
     super.key,
-    this.questions = ch03TemperatureQuestions,
+    required this.questions,
   });
 
-  final List<TemperatureConceptQuestion> questions;
+  final List<ChoiceQuestion> questions;
 
   @override
   State<Ch03TemperaturePage> createState() => _Ch03TemperaturePageState();

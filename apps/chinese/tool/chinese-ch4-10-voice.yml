@@ -36,7 +36,7 @@ jobs:
           python -m piper.download_voices --download-dir voices zh_CN-huayan-medium
 
       - name: 生成并校验
-        run: python3 apps/chinese/tool/gen_ch4_10_voice.py --voices-dir voices
+        run: python3 apps/chinese/tool/gen_story_voice.py --voices-dir voices --chapters 4 5 6 7 8 9 10
 
       - name: 在 pubspec 登记音频目录
         run: |

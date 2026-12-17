@@ -1,13 +1,22 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/unlocked_storage.dart';
 import 'package:lelexue_physics/ch05_lens_concept_page.dart';
-import 'package:lelexue_physics/ch05_lens_concept_questions.dart';
+import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 void main() {
+  late List<ChoiceQuestion> ch05LensConceptQuestions;
+  setUpAll(() {
+    ch05LensConceptQuestions = const ChoiceLevelLoader()
+        .parseLevel(File('assets/data/ch05-lens-concept.json').readAsStringSync())
+        .questions;
+  });
+
   test('第五章概念关共 5 题，每题只有一个正确选项且在范围内', () {
     expect(ch05LensConceptQuestions.length, 5);
     for (final q in ch05LensConceptQuestions) {
@@ -59,7 +68,7 @@ void main() {
   });
 
   testWidgets('选错给出追问，且只能作答一次', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: Ch05LensConceptPage()));
+    await tester.pumpWidget(MaterialApp(home: Ch05LensConceptPage(questions: ch05LensConceptQuestions)));
     expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
 
     final q = ch05LensConceptQuestions.first;
