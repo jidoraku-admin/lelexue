@@ -2,6 +2,7 @@
 // 一屏一件事；无倒计时、无失败画面；答错只回到对应屏重看（0043）。
 import 'package:material_ui/material_ui.dart';
 
+import '../build/block_scene.dart';
 import '../layout/math_layout.dart';
 import 'learn_data.dart';
 
@@ -37,6 +38,11 @@ class _LearnPageState extends State<LearnPage> {
   late int _i = widget.jumpTo.clamp(0, widget.lesson.screens.length - 1);
   int? _picked; // 小检查当前选择
   bool _demoDone = false;
+  final List<List<int>> _heights = [
+    [1, 0, 0],
+    [1, 2, 0],
+    [0, 0, 1],
+  ];
 
   LearnScreen get _s => widget.lesson.screens[_i];
   bool get _last => _i == widget.lesson.screens.length - 1;
@@ -124,11 +130,36 @@ class _LearnPageState extends State<LearnPage> {
           style: const TextStyle(fontSize: 18),
         ),
         const SizedBox(height: 8),
-        OutlinedButton(
-          key: const Key('learn-demo-act'),
-          onPressed: () => setState(() => _demoDone = true),
-          child: const Text('动一动'),
-        ),
+        if (_s.demoKind == 'blocks') ...[
+          Center(child: BlockScene(heights: _heights, side: 36)),
+          const SizedBox(height: 8),
+          const Text('点下面的格子，给那一格加一块（满 3 块后清空）。'),
+          for (var r = 0; r < 3; r++)
+            Row(
+              children: [
+                for (var c = 0; c < 3; c++)
+                  Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: OutlinedButton(
+                      key: Key('learn-cell-$r-$c'),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(48, 48),
+                      ),
+                      onPressed: () => setState(() {
+                        _heights[r][c] = (_heights[r][c] + 1) % 4;
+                        _demoDone = true;
+                      }),
+                      child: Text('${_heights[r][c]}'),
+                    ),
+                  ),
+              ],
+            ),
+        ] else
+          OutlinedButton(
+            key: const Key('learn-demo-act'),
+            onPressed: () => setState(() => _demoDone = true),
+            child: const Text('动一动'),
+          ),
       ],
     );
   }
