@@ -357,6 +357,27 @@ class _ChineseEntryState extends State<ChineseEntry> {
         }
         if (_growth.totalXp == 0 && _growth.states.isEmpty) _growth = g;
       });
+      // CH-67：从服务端取回进度，与本地取并集后写回并刷新单元地图；失败不影响进入。
+      final sync = widget.progressSync;
+      if (sync == null) return;
+      Map<int, Set<String>> remote;
+      try {
+        remote = await sync.pull(toc.unitNumbers);
+      } catch (_) {
+        return;
+      }
+      for (final e in remote.entries) {
+        final known = _done[e.key] ?? const <String>{};
+        for (final step in e.value.difference(known)) {
+          await pr.completeStep(e.key, step);
+        }
+      }
+      if (!mounted) return;
+      setState(() {
+        for (final e in remote.entries) {
+          (_done[e.key] ??= {}).addAll(e.value);
+        }
+      });
     }();
   }
 
