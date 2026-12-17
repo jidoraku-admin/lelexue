@@ -30,10 +30,41 @@ class UiTokens {
   /// 宽屏（≥720）3 列，窄屏 2 列（§3）。
   static int gridColumns(double width) => width >= wideBreakpoint ? 3 : 2;
 
+  static const double titleFont = 22;
+
+  /// 过渡时长上限 300ms（§2）。
+  static const Duration maxTransition = Duration(milliseconds: 300);
+
   static ThemeData theme() => ThemeData(
         colorSchemeSeed: Colors.indigo,
         useMaterial3: true,
         scaffoldBackgroundColor: background,
+        // 正文 ≥16、题干与按钮 ≥18、标题 ≥22（§2）。
+        textTheme: const TextTheme(
+          bodyLarge: TextStyle(fontSize: 18),
+          bodyMedium: TextStyle(fontSize: bodyFont),
+          bodySmall: TextStyle(fontSize: 14),
+          labelLarge: TextStyle(fontSize: buttonFont),
+          titleLarge: TextStyle(fontSize: titleFont),
+        ),
+        // 可点区域 ≥48×48（§2）。
+        materialTapTargetSize: MaterialTapTargetSize.padded,
+        iconButtonTheme: IconButtonThemeData(
+          style: IconButton.styleFrom(
+              minimumSize: const Size(minTouch, minTouch)),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(minTouch, primaryButtonHeight),
+            textStyle: const TextStyle(fontSize: buttonFont),
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(minTouch, minTouch),
+            textStyle: const TextStyle(fontSize: buttonFont),
+          ),
+        ),
       );
 }
 

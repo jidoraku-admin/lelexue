@@ -17,6 +17,17 @@ void main() {
     expect(home, 1);
   });
 
+  test('主题令牌：正文 ≥16、按钮 ≥18、标题 ≥22、触控 ≥48', () {
+    final t = UiTokens.theme();
+    expect(t.textTheme.bodyMedium!.fontSize, greaterThanOrEqualTo(16));
+    expect(t.textTheme.labelLarge!.fontSize, greaterThanOrEqualTo(18));
+    expect(t.textTheme.titleLarge!.fontSize, greaterThanOrEqualTo(22));
+    final size = t.filledButtonTheme.style!.minimumSize!.resolve({})!;
+    expect(size.height, 56);
+    expect(t.iconButtonTheme.style!.minimumSize!.resolve({})!.width, 48);
+    expect(UiTokens.maxTransition.inMilliseconds, lessThanOrEqualTo(300));
+  });
+
   test('列数：窄屏 2 列，宽屏 3 列', () {
     expect(UiTokens.gridColumns(400), 2);
     expect(UiTokens.gridColumns(719), 2);
