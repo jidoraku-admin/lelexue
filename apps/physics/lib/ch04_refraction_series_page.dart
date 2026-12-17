@@ -1,4 +1,5 @@
 // 第四章「光的折射」观测关整关流程（PH-405）：先预测偏折方向，再拖拽拼光路，结算 2★。
+import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
@@ -18,7 +19,8 @@ class Ch04RefractionSeriesPage extends StatefulWidget {
 }
 
 class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
-  static const _title = '光的折射';
+  static String get _title =>
+      PhysicsCatalog.current.unit(4).lessons[3].title;
   RefractionData? _data;
   Object? _error;
   int _step = 0; // 0..predictions-1 预测；其后为拖拽；最后结算
@@ -55,14 +57,14 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
   Widget build(BuildContext context) {
     if (_error != null) {
       return Scaffold(
-        appBar: AppBar(title: const Text(_title)),
+        appBar: AppBar(title: Text(_title)),
         body: const Center(child: Text('关卡数据读取失败，请稍后再试。')),
       );
     }
     final d = _data;
     if (d == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text(_title)),
+        appBar: AppBar(title: Text(_title)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -76,7 +78,7 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
     }
     final stars = refractionStars(_predOk, np, _built, nb);
     return Scaffold(
-      appBar: AppBar(title: const Text('光的折射 · 结算')),
+      appBar: AppBar(title: Text('$_title · 结算')),
       body: Center(
         child: Text(
           '预测答对 $_predOk / $np，光路完成 $_built / $nb，获得 $stars★',
@@ -88,7 +90,7 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
 
   Widget _predictionView(RefractionData d, RefractionPrediction p) {
     return Scaffold(
-      appBar: AppBar(title: Text('光的折射 · 先预测 ${_step + 1}/${d.predictions.length}')),
+      appBar: AppBar(title: Text('$_title · 先预测 ${_step + 1}/${d.predictions.length}')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -127,7 +129,7 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
   Widget _buildView(RefractionData d, RefractionBuild b) {
     final idx = _step - d.predictions.length;
     return Scaffold(
-      appBar: AppBar(title: Text('光的折射 · 拖拽光路 ${idx + 1}/${d.builds.length}')),
+      appBar: AppBar(title: Text('$_title · 拖拽光路 ${idx + 1}/${d.builds.length}')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

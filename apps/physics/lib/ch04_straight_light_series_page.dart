@@ -1,4 +1,5 @@
 // 第四章「光的直线传播」观测关整关流程（PH-402）：5 道情境依次预测、调节、对照。
+import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,6 +16,8 @@ class Ch04StraightLightSeriesPage extends StatefulWidget {
   State<Ch04StraightLightSeriesPage> createState() =>
       _Ch04StraightLightSeriesPageState();
 }
+
+String _straightLightTitle() => PhysicsCatalog.current.unit(4).lessons[0].title;
 
 class _Ch04StraightLightSeriesPageState
     extends State<Ch04StraightLightSeriesPage> {
@@ -44,21 +47,21 @@ class _Ch04StraightLightSeriesPageState
   Widget build(BuildContext context) {
     if (_error != null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('光的直线传播')),
+        appBar: AppBar(title: Text(_straightLightTitle())),
         body: const Center(child: Text('关卡数据读取失败，请稍后再试。')),
       );
     }
     final list = _scenarios;
     if (list == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('光的直线传播')),
+        appBar: AppBar(title: Text(_straightLightTitle())),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
     if (_round >= list.length) {
       final stars = lightStars(_correct, list.length);
       return Scaffold(
-        appBar: AppBar(title: const Text('光的直线传播 · 结算')),
+        appBar: AppBar(title: Text('${_straightLightTitle()} · 结算')),
         body: Center(
           child: Text(
             '答对 $_correct / ${list.length} 题，获得 $stars★',
