@@ -8,6 +8,7 @@ import '../learn/learn_data.dart';
 import '../learn/learn_page.dart';
 import 'lesson_manifest.dart';
 import 'lesson_progress.dart';
+import 'unit_manifest.dart';
 import '../build/build_judge.dart';
 import 'unit_challenge.dart';
 
@@ -244,7 +245,8 @@ class _LessonListPageState extends State<LessonListPage> {
                   subtitle: '每学完一课收一张本课要点卡',
                   onTap: _openAlbum,
                 ),
-              if (_learn.isNotEmpty && widget.unitNo == challengeUnitNo)
+              if (_learn.isNotEmpty &&
+                  (unitSpecFor(widget.unitNo)?.hasChallenge ?? false))
                 MathEntryCard(
                   key: const Key('unit-challenge'),
                   leading:
