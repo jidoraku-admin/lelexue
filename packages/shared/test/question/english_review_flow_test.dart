@@ -294,6 +294,7 @@ void main() {
       'review',
       'options',
       'level',
+      'lesson',
       'validation',
     };
     for (final q in all) {
