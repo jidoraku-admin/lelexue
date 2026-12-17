@@ -1,6 +1,6 @@
 // 语文第 1 单元首切片：学科适配层。
 //
-// 把 docs/data/chinese-unit1.json 的内容映射为共通玩法框架（game kit）的配置。
+// 把 docs/data/chinese-unit<n>.json 的内容映射为共通玩法框架（game kit）的配置。
 // 框架不认识学科：这里只负责题目来源、字与题的映射、以及学科规则。
 // 计分与记录由调用方通过 onAnswer 回调处理。
 
