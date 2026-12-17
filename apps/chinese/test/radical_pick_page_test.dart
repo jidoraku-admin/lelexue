@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/domain/radical_pick_adapter.dart';
+import 'package:lelexue_chinese/domain/radical_pick_session.dart';
 import 'package:lelexue_chinese/ui/radical_pick_page.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
@@ -33,10 +34,33 @@ void main() {
     expect(find.text('再看看，这个字的偏旁不一样'), findsOneWidget);
     expect(answers.single.correct, isFalse);
 
-    await tester.tap(find.byKey(ValueKey('option-${q.answer.id}')));
+    // A2：答错翻讲解卡，不再直接重选；点「继续」后进下一题。
+    expect(find.byKey(const ValueKey('explain-card')), findsOneWidget);
+    expect(find.byKey(ValueKey('option-${q.answer.id}')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('explain-continue')));
     await tester.pump();
-    expect(find.text('对了！'), findsOneWidget);
-    expect(answers.last.correct, isTrue);
-    expect(find.text('已完成 1 / ${config.questions.length}'), findsOneWidget);
+    expect(find.byKey(const ValueKey('explain-card')), findsNothing);
+    expect(find.text('已完成 0 / ${config.questions.length}'), findsOneWidget);
+  });
+
+  test('偏旁选字：答错的题排到队尾，答对才算过', () {
+    final config = buildRadicalPickConfig(
+      loadData(),
+      (_) {},
+      random: Random(3),
+    );
+    final session = RadicalPickSession(config, requeueOnWrong: true);
+    final first = session.current!;
+    final wrong = first.options.indexWhere((o) => o.id != first.answer.id);
+    expect(session.pick(wrong), RadicalOutcome.wrong);
+    expect(session.current, isNot(same(first)));
+    expect(session.solvedCount, 0);
+    for (var i = 0; i < config.questions.length - 1; i++) {
+      final q = session.current!;
+      session.pick(q.options.indexWhere((o) => o.id == q.answer.id));
+    }
+    expect(session.current, same(first));
+    session.pick(first.options.indexWhere((o) => o.id == first.answer.id));
+    expect(session.isComplete, isTrue);
   });
 }
