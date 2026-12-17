@@ -1,6 +1,7 @@
 package jidoraku.lelexue.aigateway;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -47,6 +48,21 @@ class GatewayMainTest {
         var b = env();
         b.remove("AI_GATEWAY_TOKENS");
         assertThrows(IllegalArgumentException.class, () -> GatewayMain.build(b, Clock.systemUTC()));
+    }
+
+    @Test
+    void backendFollowsConfig() {
+        var e = env();
+        assertInstanceOf(CloudflareBackend.class, GatewayMain.contentBackend(e));
+        e.put("AI_COMPAT_BASE_URL", "http://h/v1");
+        e.put("AI_COMPAT_TEXT_MODEL", "q");
+        assertInstanceOf(FallbackBackend.class, GatewayMain.contentBackend(e));
+        e.put("AI_GATEWAY_PRIMARY", "compat");
+        assertInstanceOf(FallbackBackend.class, GatewayMain.contentBackend(e));
+        e.put("AI_GATEWAY_PRIMARY", "other");
+        assertThrows(IllegalArgumentException.class, () -> GatewayMain.contentBackend(e));
+        e.remove("CF_API_TOKEN");
+        assertInstanceOf(OpenAiCompatBackend.class, GatewayMain.contentBackend(e));
     }
 
     @Test
