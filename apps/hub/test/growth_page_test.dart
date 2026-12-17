@@ -55,13 +55,25 @@ Future<AuthController> _login(AuthKind kind) async {
   return a;
 }
 
+class _Due implements ReviewDueSource {
+  _Due(this.counts, {this.fail = false});
+  final Map<SubjectCode, int> counts;
+  final bool fail;
+  @override
+  Future<Map<SubjectCode, int>> dueCounts(String userId) async {
+    if (fail) throw StateError('boom');
+    return counts;
+  }
+}
+
 Widget _app(AuthController auth, MasterySummarySource src,
-        {bool parentEnabled = false}) =>
+        {bool parentEnabled = false, ReviewDueSource? due}) =>
     MaterialApp(
       home: GrowthPage(
         auth: auth,
         source: src,
         catalog: _catalog,
+        reviewDue: due,
         parentEnabled: parentEnabled,
         now: _now,
       ),
@@ -108,6 +120,22 @@ void main() {
     }
     expect(find.text('已学会 2 个 · 本周新学会 1 个'), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
+  });
+
+  testWidgets('待复习：注入后家长视图显示「有 N 个要温习」，读取失败不影响整页', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(800, 1600));
+    final auth = await _login(AuthKind.parent);
+    await tester.pumpWidget(_app(auth, _Source(_records),
+        parentEnabled: true, due: _Due({SubjectCode.english: 3})));
+    await tester.pumpAndSettle();
+    expect(find.text('有 3 个要温习'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(_app(auth, _Source(_records),
+        parentEnabled: true, due: _Due({}, fail: true)));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('要温习'), findsNothing);
+    expect(find.text('已学会 2 个 · 本周新学会 1 个'), findsOneWidget);
   });
 
   testWidgets('读取被拒（403）时显示友好提示和重试，不崩溃', (tester) async {
