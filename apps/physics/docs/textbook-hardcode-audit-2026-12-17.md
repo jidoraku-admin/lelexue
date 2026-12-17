@@ -39,3 +39,15 @@
 
 ## 换版本验收口径（建议）
 准备一份最小第二版本 catalog（两单元各两课）放进 fixture，仅替换数据文件：能显示单元与课、能进入课、Boss 解锁顺序正确、旧进度不丢；代码中不再出现章名、课名字符串与 `chNN` 路径。
+
+## 补充（并入 PR #3512 的增量条目，2026-12-17）
+以下为另一份核查中本报告未覆盖的条目；其余条目与上表重复，不再列出。
+
+| # | 位置 | 写死内容 | 应抽成的数据 | 改动量 |
+|---|---|---|---|---|
+| 17 | 各章 `chNN_boss_logic.dart`（6 个） | Boss 通过线、星级、出题数按章写 | 放 catalog 或 Boss 题库元数据，逻辑只留通用算法（可与第 6 项合并） | M |
+| 18 | `lib/core/readings.dart`、`speed_answer.dart`、`uniform_motion.dart` | 头注释写「人教版八年级上册第一章第 N 节」；逻辑为通用物理计算 | 逻辑不改，注释去出版社字样（并入第 16 项） | S |
+| 19 | 掌握条目 id（`physics.ch01.p2`、`physics.ch01.k1_ruler` 等约 14 处） | 无版本、册 | id 由 catalog 生成；须与 `docs/architecture/data-platform-mastery.md` 的掌握度 id 约定对齐（含跨目录事项，并入第 13 项时一起协调） | M |
+| 20 | `lib/data/level_repository.dart` `indexAsset` | 固定读 `assets/data/levels.json` | 路径由版本与册拼出，入口缺省值保持人教版当前册，不破坏 hub 入口签名 | S |
+
+估算补充：核心 Dart 文件约 17 个，章页面约 80 个文件需逐个去章号；`assets/data` 43 个文件、`assets/learn` 6 个需搬迁；测试约 57 个文件直接读 `assets/data|learn`。
