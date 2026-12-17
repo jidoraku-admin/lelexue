@@ -1,6 +1,27 @@
 {
   "id": "ph-w3-kitchen",
   "title": "厨房中的物态变化",
+  "texts": {
+    "workshopTitle": "工坊：厨房中的物态变化",
+    "intro": "情境：一锅冰块煮成热汤，盖上锅盖。这里只做界面模拟，请先理清物态变化，再为这锅汤选方案。",
+    "start": "开始",
+    "sortPrompt": "观察：把这锅汤里发生的变化按先后排好顺序，点「检查」。",
+    "buildPrompt": "设计：为火力、锅盖、食材处理各选一个做法，点「检查」。可撤回、清空，不扣经验，无时间限制。",
+    "predictPrompt": "预测：{q}（提交后不可更改）",
+    "toTest": "开始检验",
+    "testTime": "检验：示意煮开时间约 {minutes} 分钟（常规做法 {base} 分钟，示意值）",
+    "predRight": "预测与检验一致。",
+    "predWrong": "预测与检验不一致。{why}",
+    "toSummary": "下一步：总结",
+    "summaryPrompt": "总结：{q}",
+    "summaryRetry": "再想想，不扣经验。",
+    "finish": "完成",
+    "doneTitle": "工坊完成！",
+    "doneStars": "本关 {stars}★（设计第 {attempt} 次通过，预测{result}）。",
+    "doneOk": "正确",
+    "doneOff": "有偏差",
+    "takeaway": "本关收获：熔化、汽化吸热，液化、凝固放热；水沸腾后温度不再升高，盖上锅盖能减少热量散失。"
+  },
   "analysis": [
     "一锅冰块煮成热汤，会经历哪些物态变化？",
     "水沸腾以后，继续加大火力，水温还会升高吗？",

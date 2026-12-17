@@ -35,7 +35,7 @@ class _Ch03MeltingObservationPageState
     final c = widget.curve;
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(3).title} · 熔化和凝固（观测）'),
+        title: Text('${PhysicsCatalog.current.unit(3).title} · ${PhysicsCatalog.current.unit(3).lessons[1].title}（观测）'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
