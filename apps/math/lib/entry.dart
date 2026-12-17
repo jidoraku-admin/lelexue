@@ -31,6 +31,7 @@ import 'learn/practice_shell.dart';
 import 'mastery/mastery_publisher.dart';
 import 'mastery/mastery_tracker.dart';
 import 'progress/math_progress.dart';
+import 'progress/progress_scope.dart';
 import 'sync/progress_pull.dart';
 import 'sync/server_sync.dart';
 import 'unlock/island1_intro.dart';
@@ -215,13 +216,35 @@ class _MathEntryState extends State<MathEntry> {
     }
     final storage = widget.storage;
     if (storage == null) return;
-    final repo = MathProgressRepository(storage, userId: widget.userId);
+    final scope = MathCatalogRegistry.isInstalled
+        ? MathProgressScope(
+            edition: MathCatalogRegistry.current.edition,
+            volume: MathCatalogRegistry.current.volume,
+          )
+        : const MathProgressScope.legacy();
+    final repo = MathProgressRepository(
+      storage,
+      userId: widget.userId,
+      scope: scope,
+    );
     _repo = repo;
-    final learnRepo = LearnStateRepository(storage, userId: widget.userId);
+    final learnRepo = LearnStateRepository(
+      storage,
+      userId: widget.userId,
+      scope: scope,
+    );
     _learnRepo = learnRepo;
-    final posRepo = PracticePositionRepository(storage, userId: widget.userId);
+    final posRepo = PracticePositionRepository(
+      storage,
+      userId: widget.userId,
+      scope: scope,
+    );
     _posRepo = posRepo;
-    final wrongRepo = WrongBookRepository(storage, userId: widget.userId);
+    final wrongRepo = WrongBookRepository(
+      storage,
+      userId: widget.userId,
+      scope: scope,
+    );
     _wrongRepo = wrongRepo;
     wrongRepo.load().then((m) {
       if (mounted) setState(() => _wrongBook = {...m, ..._wrongBook});
@@ -248,7 +271,10 @@ class _MathEntryState extends State<MathEntry> {
     final repo = _repo;
     if (puller == null || repo == null || !mounted) return;
     try {
-      final r = await pullMathProgress(puller, MathProgress.fromLedger(_ledger));
+      final r = await pullMathProgress(
+        puller,
+        MathProgress.fromLedger(_ledger),
+      );
       if (r == null || !mounted) return;
       // 取回期间可能又得了经验：再与当前内存取并集/较大值，避免覆盖。
       final cur = MathProgress.fromLedger(_ledger);

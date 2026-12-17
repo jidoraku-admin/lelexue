@@ -2,6 +2,8 @@
 // 部件：同一整体平均分成 N 份后的「份块」（同分母，N 取 2–8）；按所摆份数判定。
 import 'dart:convert';
 
+import '../catalog/kp_id.dart';
+
 const int fractionMinParts = 2;
 const int fractionMaxParts = 8;
 
@@ -50,8 +52,6 @@ FractionResult judgeFraction(FractionItem item, int placed) {
   return FractionResult(correct: legal && ok, placed: placed);
 }
 
-final RegExp _kpPattern = RegExp(r'^math\.g\d{1,2}\.v[12]\.u\d{2}\.k\d{3}$');
-
 /// 解析 math-g3-unit06-build-items.json。格式不合法抛 [FormatException]。
 List<FractionItem> parseFractionItems(String source) {
   final decoded = jsonDecode(source);
@@ -74,7 +74,7 @@ List<FractionItem> parseFractionItems(String source) {
       throw FormatException('$id：itemType 须为 math.build，variant 须为 B5');
     }
     if (!seen.add(id)) throw FormatException('$id：id 重复');
-    if (!_kpPattern.hasMatch(kp)) {
+    if (!isValidKnowledgePointId(kp)) {
       throw FormatException('$id：knowledgePoint 格式不合法');
     }
     final parts = e['parts'];
