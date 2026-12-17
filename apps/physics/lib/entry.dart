@@ -936,6 +936,7 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
     builder: (_, q) => Ch06BossPage(
       questions: q.formal,
       reserve: q.reserve,
+      texts: q.texts!,
       onPassed: onPassed,
     ),
   ),
