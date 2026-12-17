@@ -470,10 +470,7 @@ class _Unit01PageState extends State<Unit01Page> {
                   _wrongRun >= 2 &&
                   widget.learnLesson != null &&
                   widget.onBackToLearn != null) ...[
-                const Text(
-                  '连着两题没答对，先看一遍学习再来，不着急。',
-                  key: Key('wrong-run-hint'),
-                ),
+                const Text('连着两题没答对，先看一遍学习再来，不着急。', key: Key('wrong-run-hint')),
                 const SizedBox(height: 8),
               ],
               if (!_solved &&
