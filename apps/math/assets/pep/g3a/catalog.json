@@ -1,0 +1,524 @@
+{
+  "schema": 1,
+  "edition": "pep",
+  "volume": "g3a",
+  "subject": "math",
+  "kpPrefix": "math.g3.v1",
+  "units": [
+    {
+      "no": 1,
+      "title": "观察物体",
+      "dataFile": "assets/data/math-g3-unit01-items.json",
+      "applyDataFile": "assets/data/math-g3-unit01-apply-items.json",
+      "allowedGames": [
+        "apply_choice",
+        "match_viewpoint",
+        "observe_choice"
+      ],
+      "guideOpening": "视视：我是视视！同一个东西，换个地方看，样子可能不一样哦。",
+      "entryText": "第一单元 观察物体（6 个知识点，30 题）",
+      "unlockLevel": 1,
+      "correctText": "对啦！你已经会从不同的地方看啦。",
+      "conceptKey": "viewpoint",
+      "lessons": [
+        {
+          "no": 1,
+          "title": "观察简单的立体图形",
+          "kps": [
+            "k001",
+            "k002"
+          ],
+          "opening": "视视：先从一个方块开始，换个位置看看它的样子吧！"
+        },
+        {
+          "no": 2,
+          "title": "根据观测猜测积木形状",
+          "kps": [
+            "k003",
+            "k004",
+            "k005"
+          ],
+          "opening": "视视：看到的样子告诉你方块怎么摆，一起来猜猜！"
+        },
+        {
+          "no": 3,
+          "title": "长方体纸盒的展开",
+          "kps": [
+            "k006"
+          ],
+          "opening": "视视：想一想，长方体纸盒剪开后会是什么样？"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "title": "混合运算",
+      "dataFile": "assets/data/math-g3-unit02-items.json",
+      "applyDataFile": "assets/data/math-g3-unit02-apply-items.json",
+      "allowedGames": [
+        "apply_choice",
+        "observe_choice"
+      ],
+      "guideOpening": "视视：先算哪一步？顺序对了，答案就对啦！",
+      "entryText": "第二单元 混合运算（11 个知识点，66 题）",
+      "unlockLevel": 2,
+      "correctText": "对啦！顺序排对了。",
+      "conceptKeys": [
+        "u02_order_a",
+        "u02_paren_b"
+      ],
+      "tool": {
+        "id": "tool-u02-order",
+        "name": "算序笔"
+      },
+      "lessons": [
+        {
+          "no": 1,
+          "title": "同级运算",
+          "kps": [
+            "k001"
+          ],
+          "opening": "视视：只有加减或只有乘除时，从左往右依次算。"
+        },
+        {
+          "no": 2,
+          "title": "两级运算",
+          "kps": [
+            "k002"
+          ],
+          "opening": "视视：有乘除也有加减，先算乘除！"
+        },
+        {
+          "no": 3,
+          "title": "含小括号的两级运算",
+          "kps": [
+            "k003",
+            "k004"
+          ],
+          "opening": "视视：看到小括号，先算括号里面的！"
+        },
+        {
+          "no": 4,
+          "title": "解决问题（同级运算）",
+          "kps": [
+            "k007"
+          ],
+          "opening": "视视：读题找出数量，同级运算一步一步来。"
+        },
+        {
+          "no": 5,
+          "title": "解决问题（两级计算）",
+          "kps": [
+            "k008"
+          ],
+          "opening": "视视：先想先算什么，再列算式。"
+        },
+        {
+          "no": 6,
+          "title": "解决问题（两种思路）",
+          "kps": [
+            "k009",
+            "k011"
+          ],
+          "opening": "视视：同一道题，换个思路也能算对哦！"
+        },
+        {
+          "no": 7,
+          "title": "整理和复习",
+          "kps": [
+            "k005",
+            "k006",
+            "k010"
+          ],
+          "opening": "视视：把学过的运算顺序再理一理吧！"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "title": "毫米、分米和千米",
+      "dataFile": "assets/data/math-g3-unit03-items.json",
+      "applyDataFile": "assets/data/math-g3-unit03-apply-items.json",
+      "allowedGames": [
+        "apply_choice",
+        "observe_choice"
+      ],
+      "guideOpening": "视视：先从最小的毫米开始吧，1 厘米里藏着 10 个 1 毫米哦！",
+      "entryText": "第三单元 毫米、分米和千米（10 个知识点，60 题）",
+      "unlockLevel": 9,
+      "correctText": "对啦！选对单位啦。",
+      "conceptKeys": [
+        "u03_unit10_a",
+        "u03_kg_b"
+      ],
+      "tool": {
+        "id": "tool-u03-ruler",
+        "name": "刻度尺"
+      },
+      "lessons": [
+        {
+          "no": 1,
+          "title": "毫米的认识",
+          "kps": [
+            "k001"
+          ],
+          "opening": "视视：先从最小的毫米开始吧，1 厘米里藏着 10 个 1 毫米哦！"
+        },
+        {
+          "no": 2,
+          "title": "分米的认识与单位换算",
+          "kps": [
+            "k002",
+            "k003",
+            "k004",
+            "k005"
+          ],
+          "opening": "视视：10 个 1 分米是多少？想想相邻单位的进率。"
+        },
+        {
+          "no": 3,
+          "title": "千米的认识与单位换算",
+          "kps": [
+            "k006"
+          ],
+          "opening": "视视：千米是量很长的路用的，1 千米 = 1000 米。"
+        },
+        {
+          "no": 4,
+          "title": "问题解决（估测距离）",
+          "kps": [
+            "k007"
+          ],
+          "opening": "视视：估一估路有多远，用熟悉的路程来比一比！"
+        },
+        {
+          "no": 5,
+          "title": "质量单位（克、千克、吨）",
+          "kps": [
+            "k008",
+            "k009",
+            "k010"
+          ],
+          "opening": "视视：克、千克、吨，想想哪些东西用哪个单位称。"
+        },
+        {
+          "no": 6,
+          "title": "综合与实践 曹冲称象的故事",
+          "kps": [
+            "k011"
+          ],
+          "extension": true,
+          "opening": "视视：曹冲是怎么称出大象的？一起想办法！"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "title": "多位数乘一位数",
+      "dataFile": "assets/data/math-g3-unit04-items.json",
+      "applyDataFile": "assets/data/math-g3-unit04-apply-items.json",
+      "allowedGames": [
+        "apply_choice",
+        "observe_choice"
+      ],
+      "guideOpening": "视视：先从最简单的开始吧，20 元的过山车，3 个人要多少钱呢？",
+      "entryText": "第四单元 多位数乘一位数（12 个知识点，72 题）",
+      "unlockLevel": 22,
+      "correctText": "对啦！乘得对！",
+      "conceptKeys": [
+        "u04_split_a",
+        "u04_carry_b"
+      ],
+      "tool": {
+        "id": "tool-u04-grid",
+        "name": "竖式格"
+      },
+      "lessons": [
+        {
+          "no": 1,
+          "title": "口算乘法",
+          "kps": [
+            "k001",
+            "k002"
+          ],
+          "opening": "视视：先想整十整百数乘一位数，口算也能很快。"
+        },
+        {
+          "no": 2,
+          "title": "笔算乘法（不进位）",
+          "kps": [
+            "k003"
+          ],
+          "opening": "视视：从个位乘起，每一位分别乘。"
+        },
+        {
+          "no": 3,
+          "title": "笔算乘法（进位）",
+          "kps": [
+            "k004"
+          ],
+          "opening": "视视：满十要向前一位进 1，别忘了加上它。"
+        },
+        {
+          "no": 4,
+          "title": "笔算乘法（连续进位）",
+          "kps": [
+            "k005"
+          ],
+          "opening": "视视：进位不止一次，每一位都要记得加进位数。"
+        },
+        {
+          "no": 5,
+          "title": "笔算乘法（0 的乘法）",
+          "kps": [
+            "k006",
+            "k007"
+          ],
+          "opening": "视视：遇到 0 别慌，0 乘任何数都得 0。"
+        },
+        {
+          "no": 6,
+          "title": "乘法估算",
+          "kps": [
+            "k008"
+          ],
+          "opening": "视视：不用算得很准，估一估大概是多少。"
+        },
+        {
+          "no": 7,
+          "title": "整理和复习",
+          "kps": [
+            "k009",
+            "k010"
+          ],
+          "opening": "视视：把乘法的算法和估算再复习一遍吧！"
+        },
+        {
+          "no": 8,
+          "title": "综合与实践 数字编码",
+          "kps": [
+            "k011",
+            "k012"
+          ],
+          "extension": true,
+          "opening": "视视：数字也能当编码，一起来找找规律！"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "title": "线和角",
+      "dataFile": "assets/data/math-g3-unit05-items.json",
+      "applyDataFile": "assets/data/math-g3-unit05-apply-items.json",
+      "allowedGames": [
+        "apply_choice",
+        "observe_choice"
+      ],
+      "guideOpening": "视视：先来数一数，拉紧的线有几个端点吧！",
+      "entryText": "第五单元 线和角（9 个知识点，54 题）",
+      "unlockLevel": 34,
+      "correctText": "对啦！答对啦！",
+      "conceptKeys": [
+        "u05_line_a",
+        "u05_angle_b"
+      ],
+      "tool": {
+        "id": "tool-u05-corner",
+        "name": "角卡"
+      },
+      "lessons": [
+        {
+          "no": 1,
+          "title": "线段、射线、直线",
+          "kps": [
+            "k001",
+            "k002",
+            "k003"
+          ],
+          "opening": "视视：先来数一数，拉紧的线有几个端点吧！"
+        },
+        {
+          "no": 2,
+          "title": "用圆规比较线段长短",
+          "kps": [
+            "k004"
+          ],
+          "opening": "视视：用圆规量一量，比比哪条线段更长。"
+        },
+        {
+          "no": 3,
+          "title": "角的认识",
+          "kps": [
+            "k005"
+          ],
+          "opening": "视视：角有一个顶点和两条边，一起来认一认！"
+        },
+        {
+          "no": 4,
+          "title": "直角、锐角、钝角",
+          "kps": [
+            "k006",
+            "k007"
+          ],
+          "opening": "视视：先和直角比一比，再判断是锐角还是钝角。"
+        },
+        {
+          "no": 5,
+          "title": "整理和复习",
+          "kps": [
+            "k008",
+            "k009"
+          ],
+          "opening": "视视：线和角的知识，一起整理一下吧！"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "title": "分数的初步认识",
+      "dataFile": "assets/data/math-g3-unit06-items.json",
+      "applyDataFile": "assets/data/math-g3-unit06-apply-items.json",
+      "allowedGames": [
+        "apply_choice",
+        "observe_choice"
+      ],
+      "guideOpening": "视视：把一个月饼平均分成 2 份，每份是它的几分之几呢？",
+      "entryText": "第六单元 分数的初步认识（10 个知识点，60 题）",
+      "unlockLevel": 48,
+      "correctText": "对啦！分得对！",
+      "conceptKeys": [
+        "u06_unit_fraction_a",
+        "u06_same_denominator_b"
+      ],
+      "tool": {
+        "id": "tool-u06-fraction",
+        "name": "分块条"
+      },
+      "lessons": [
+        {
+          "no": 1,
+          "title": "认识几分之一",
+          "kps": [
+            "k001"
+          ],
+          "opening": "视视：把一个月饼平均分成 2 份，每份是它的几分之几呢？"
+        },
+        {
+          "no": 2,
+          "title": "认识几分之几",
+          "kps": [
+            "k002",
+            "k003"
+          ],
+          "opening": "视视：平均分成几份，取了几份，就是几分之几。"
+        },
+        {
+          "no": 3,
+          "title": "简单的分数大小比较",
+          "kps": [
+            "k004",
+            "k005"
+          ],
+          "opening": "视视：分子相同，分母越大每份越小，比一比！"
+        },
+        {
+          "no": 4,
+          "title": "同分母分数的加减法",
+          "kps": [
+            "k006",
+            "k007"
+          ],
+          "opening": "视视：分母相同时，只要把分子加减一下。"
+        },
+        {
+          "no": 5,
+          "title": "问题解决",
+          "kps": [
+            "k008"
+          ],
+          "opening": "视视：读懂题目，用分数来解决问题。"
+        },
+        {
+          "no": 6,
+          "title": "进一步认识分数",
+          "kps": [
+            "k009",
+            "k010"
+          ],
+          "opening": "视视：分数还能表示一部分，再深入认识它！"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "title": "复习与关联",
+      "dataFile": "assets/data/math-g3-unit07-items.json",
+      "applyDataFile": "assets/data/math-g3-unit07-apply-items.json",
+      "allowedGames": [
+        "apply_choice",
+        "observe_choice"
+      ],
+      "guideOpening": "视视：先热热身吧，12 × 3 等于多少呢？",
+      "entryText": "第七单元 复习与关联（13 个知识点，78 题）",
+      "unlockLevel": 58,
+      "correctText": "对啦！复习得真棒！",
+      "conceptKeys": [
+        "u07_pairing_a"
+      ],
+      "tool": {
+        "id": "tool-u07-review",
+        "name": "回看册"
+      },
+      "lessons": [
+        {
+          "no": 1,
+          "title": "数与运算",
+          "kps": [
+            "k001",
+            "k002",
+            "k003",
+            "k004",
+            "k005",
+            "k013"
+          ],
+          "opening": "视视：数和运算的本领，一起回顾一下吧！"
+        },
+        {
+          "no": 2,
+          "title": "分数",
+          "kps": [
+            "k006",
+            "k007"
+          ],
+          "opening": "视视：几分之几的分数，再回顾一次。"
+        },
+        {
+          "no": 3,
+          "title": "量与计量",
+          "kps": [
+            "k008",
+            "k009"
+          ],
+          "opening": "视视：长度和质量的单位，别混淆哦！"
+        },
+        {
+          "no": 4,
+          "title": "图形与几何",
+          "kps": [
+            "k010"
+          ],
+          "opening": "视视：图形和角的知识，再来想一想。"
+        },
+        {
+          "no": 5,
+          "title": "数学广角（搭配、比赛场次）",
+          "kps": [
+            "k011",
+            "k012"
+          ],
+          "opening": "视视：搭配和比赛场次，有序地数就不会漏！"
+        }
+      ]
+    }
+  ]
+}

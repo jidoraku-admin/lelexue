@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "subject": "math",
+  "defaultEdition": "pep",
+  "defaultVolume": "g3a",
+  "editions": [
+    {
+      "code": "pep",
+      "name": "人教版",
+      "grades": [
+        {
+          "grade": 3,
+          "name": "三年级",
+          "stage": "primary",
+          "volumes": [
+            {
+              "code": "g3a",
+              "name": "上册",
+              "catalog": "pep/g3a/catalog.json",
+              "status": "published"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
