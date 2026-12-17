@@ -12,7 +12,9 @@ const _words = [
   'father', 'mother', 'brother', 'sister', 'grandfather', 'grandmother', //
   'uncle', 'aunt', 'cousin', //
   'smile', 'listen', 'say', 'share', 'help', //
-  'leg', 'pig', 'baby', 'tree', 'egg', 'hat', 'kite',
+  'leg', 'pig', 'baby', 'tree', 'egg', 'hat', 'kite', //
+  'pencil', 'eraser', 'crayon', 'pen', 'ruler', 'schoolbag', 'pencil_box', //
+  'sharpener', 'ball', 'bus', 'bike',
 ];
 
 void main() {
