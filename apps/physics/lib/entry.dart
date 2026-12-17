@@ -292,6 +292,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           builder: (_, q) => FirstSlicePage(
             questions: q.p1,
             knowledgePointId: q.p1KnowledgePointId,
+            texts: q.p1Texts,
           ),
         );
       case SliceLevel.p2:
