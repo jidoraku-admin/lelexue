@@ -30,6 +30,20 @@ void main() {
     expect(recipeOfLesson('u01.l3'), isNull);
   });
 
+  test('契约：配方只来自数据文件；假版本数据可解析，坏数据抛 FormatException', () {
+    const fake =
+        '{"recipes":[{"lesson":"u01.l1","title":"T","intro":"I","takeaway":["x"],'
+        '"steps":[{"id":"s1","prompt":"p","correct":"c","wrongs":["a","b"],'
+        '"distractor":"d","hint":"h","nudge":"n","why":"w"}]}]}';
+    final parsed = parseRecipes(fake);
+    expect(parsed.single.steps.single.correct, 'c');
+    expect(
+      () => parseRecipes('{"recipes":[{"lesson":"u01.l1"}]}'),
+      throwsFormatException,
+    );
+    expect(() => parseRecipes('{}'), throwsFormatException);
+  });
+
   test('进度：通关、档位、错步落盘，换实例可恢复', () async {
     final storage = InMemoryProgressStorage();
     final u = UserId('u-chal-1');

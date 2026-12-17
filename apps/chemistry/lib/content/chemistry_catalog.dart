@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show AssetBundle;
 import '../slices/unit_animation/unit_animation.dart';
 import 'chemistry_edition.dart';
 import 'lessons.dart';
+import 'recipe_data.dart';
 import 'unit_manifest.dart';
 
 /// 课表与进度页目录数据（C-IN-19，S-54-a 契约）。
@@ -56,6 +57,7 @@ class ChemistryCatalog {
     this.playFiles = const {},
     this.unitTitles = const {},
     this.animations = const {},
+    this.recipes = const [],
   });
 
   /// 知识点 id 前缀（含结尾的点），如 chemistry.g9.v1.。
@@ -73,6 +75,9 @@ class ChemistryCatalog {
 
   /// 单元号 → 单元动画脚本（C-IN-21，来自 animations 清单列出的数据文件）。
   final Map<int, UnitAnimationSpec> animations;
+
+  /// 本册实验配方（H-9，来自目录 recipes 字段登记的数据文件）。
+  final List<Recipe> recipes;
 
   /// 按动画键（如 u2_01）取脚本；没有时返回 null。
   UnitAnimationSpec? animationByKey(String? key) {
@@ -106,6 +111,7 @@ ChemistryCatalog parseChemistryCatalog(
   String raw, {
   Map<int, String> unitTitles = const {},
   Map<String, String> animationSources = const {},
+  String? recipeSource,
 }) {
   final root = jsonDecode(raw);
   if (root is! Map<String, dynamic>) {
@@ -243,6 +249,7 @@ ChemistryCatalog parseChemistryCatalog(
     playFiles: play,
     unitTitles: unitTitles,
     animations: anims,
+    recipes: recipeSource == null ? const [] : parseRecipes(recipeSource),
   );
 }
 
@@ -257,10 +264,15 @@ Future<ChemistryCatalog> loadChemistryCatalog(AssetBundle bundle) async {
       if (p is String) sources[p] = await bundle.loadString(p);
     }
   }
+  String? recipeSource;
+  if (listed is Map<String, dynamic> && listed['recipes'] is String) {
+    recipeSource = await bundle.loadString(listed['recipes'] as String);
+  }
   final catalog = parseChemistryCatalog(
     raw,
     unitTitles: {for (final u in manifest) u.unit: u.title},
     animationSources: sources,
+    recipeSource: recipeSource,
   );
   installChemistryCatalog(catalog);
   return catalog;

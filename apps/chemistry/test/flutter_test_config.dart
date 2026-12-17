@@ -18,6 +18,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
     raw,
     unitTitles: _unitTitles(),
     animationSources: sources,
+    recipeSource: listed['recipes'] is String
+        ? File(listed['recipes'] as String).readAsStringSync()
+        : null,
   );
   installChemistryCatalog(catalog);
   await testMain();
