@@ -1,4 +1,5 @@
 import 'package:lelexue_chinese/data/asset_paths.dart';
+
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -55,7 +56,10 @@ final _toc = TextbookToc.fromJson(_json('$testVolumeDir/toc.json'));
 void main() {
   test('目录数据：课次与课题和课本目录数据（chinese-g3a-unit-chars.json）一致', () {
     final units =
-        (_json('$testDocsDataDir/chinese-$defaultChineseVolume-unit-chars.json')['units'] as List)
+        (_json(
+                  '$testDocsDataDir/chinese-$defaultChineseVolume-unit-chars.json',
+                )['units']
+                as List)
             .cast<Map<String, dynamic>>();
     expect(_toc.unitNumbers, [for (final u in units) u['unit']]);
     for (final u in units) {
@@ -109,7 +113,10 @@ void main() {
     expect(_toc.storyLabel(1), '${_toc.lessonLabel(1, 1)} · 剧情');
     expect(_toc.storyLabel(3), '${_toc.lessonLabel(1, 3)} · 剧情');
     expect(_toc.storyLabel(4), '${chineseUnitLabel(2)} · 剧情');
-    expect(_toc.storyLabel(10), '${chineseUnitLabel(_toc.unitNumbers.last)} · 剧情');
+    expect(
+      _toc.storyLabel(10),
+      '${chineseUnitLabel(_toc.unitNumbers.last)} · 剧情',
+    );
   });
 
   testWidgets('只换数据：第二册假目录（2 个单元、册名不同）不改代码即可进入学习', (t) async {
@@ -156,7 +163,10 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text(chineseUnitLabel(1)), findsOneWidget);
     expect(find.text('${chineseUnitLabel(2)} 🔒'), findsOneWidget);
-    expect(find.text('${_toc.volumeName} · ${chineseUnitLabel(1)}'), findsOneWidget);
+    expect(
+      find.text('${_toc.volumeName} · ${chineseUnitLabel(1)}'),
+      findsOneWidget,
+    );
     expect(find.text(_toc.lessonLabel(1, 1)), findsOneWidget);
     expect(find.text(_toc.lessonLabel(1, 2)), findsOneWidget);
     expect(find.text(_toc.lessonLabel(1, 3)), findsOneWidget);
@@ -177,7 +187,10 @@ void main() {
     expect(find.text('${chineseUnitLabel(2)} 🔒'), findsNothing);
     await t.tap(find.byKey(const ValueKey('unit-2')));
     await t.pumpAndSettle();
-    expect(find.text('${_toc.volumeName} · ${chineseUnitLabel(2)}'), findsOneWidget);
+    expect(
+      find.text('${_toc.volumeName} · ${chineseUnitLabel(2)}'),
+      findsOneWidget,
+    );
     expect(find.text(_toc.lessonLabel(2, 4)), findsOneWidget);
     expect(find.text(_toc.storyLabel(4)), findsNothing);
     await t.tap(find.byKey(const ValueKey('lesson-4')));

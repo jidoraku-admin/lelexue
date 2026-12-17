@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/streak.dart';
 import '../domain/radical_pick_session.dart';
+import 'learn_page.dart';
 
 class RadicalPickPage extends StatefulWidget {
   const RadicalPickPage({
@@ -34,6 +35,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
   late RadicalPickSession _session = _newSession();
   final _streak = Streak();
   String _feedback = _hintIdle;
+  bool _wrongNow = false;
 
   RadicalPickSession _newSession() => RadicalPickSession(widget.config);
 
@@ -42,10 +44,12 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
       switch (_session.pick(index)) {
         case RadicalOutcome.correct:
           _streak.hit();
+          _wrongNow = false;
           _feedback = _session.isComplete ? '全部答完！' : _streak.decorate('对了！');
           if (_session.isComplete) widget.onComplete?.call();
         case RadicalOutcome.wrong:
           _streak.miss();
+          _wrongNow = true;
           _feedback = '再看看，这个字的偏旁不一样';
       }
     });
@@ -56,6 +60,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
       _session = _newSession();
       _streak.reset();
       _feedback = _hintIdle;
+      _wrongNow = false;
     });
   }
 
@@ -85,6 +90,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
               ),
               const SizedBox(height: 4),
               Text(_feedback, key: const ValueKey('feedback')),
+              if (_wrongNow) const BackToLearnButton(kind: 'char'),
               const SizedBox(height: 24),
               if (q != null) ...[
                 Text(

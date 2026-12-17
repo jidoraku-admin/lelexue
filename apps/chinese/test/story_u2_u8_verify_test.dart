@@ -9,11 +9,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// CH-50-d（语文-155）：第 2–8 单元剧情正文用字与配音稿核对。
 void main() {
-  final nameChars = ((jsonDecode(
-    File('test/verify_refs/$defaultChineseVolume/story_names.json')
-        .readAsStringSync(),
-  ) as Map<String, dynamic>)['nameChars'] as List)
-      .cast<String>();
+  final nameChars =
+      ((jsonDecode(
+                File('test/verify_refs/$defaultChineseVolume/story_names.json')
+                    .readAsStringSync(),
+              ) as Map<String, dynamic>)['nameChars']
+              as List)
+          .cast<String>();
   final story = jsonDecode(
     File(testStoryU2U8Path).readAsStringSync(),
   ) as Map<String, dynamic>;

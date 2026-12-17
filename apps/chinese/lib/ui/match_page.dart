@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 import '../domain/match_session.dart';
+import 'learn_page.dart';
 
 class MatchPage extends StatefulWidget {
   const MatchPage({
@@ -35,6 +36,7 @@ class MatchPage extends StatefulWidget {
 class _MatchPageState extends State<MatchPage> {
   late MatchSession _session = _newSession();
   String _feedback = '先点一个字，再点它的拼音';
+  bool _wrongNow = false;
 
   MatchSession _newSession() =>
       MatchSession(widget.config, rightOrder: widget.rightOrder);
@@ -43,9 +45,11 @@ class _MatchPageState extends State<MatchPage> {
     setState(() {
       switch (_session.tap(side, index)) {
         case MatchOutcome.correct:
+          _wrongNow = false;
           _feedback = _session.isComplete ? '全部配对完成！' : '对了！';
           if (_session.isComplete) widget.onComplete?.call();
         case MatchOutcome.wrong:
+          _wrongNow = true;
           _feedback = '再想想，读一读这个字';
         case MatchOutcome.selected:
           break;
@@ -57,6 +61,7 @@ class _MatchPageState extends State<MatchPage> {
     setState(() {
       _session = _newSession();
       _feedback = '先点一个字，再点它的拼音';
+      _wrongNow = false;
     });
   }
 
@@ -121,6 +126,7 @@ class _MatchPageState extends State<MatchPage> {
               ),
               const SizedBox(height: 4),
               Text(_feedback, key: const ValueKey('feedback')),
+              if (_wrongNow) const BackToLearnButton(kind: 'char'),
               const SizedBox(height: 12),
               Expanded(
                 child: SingleChildScrollView(

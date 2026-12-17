@@ -1,4 +1,5 @@
 import 'package:lelexue_chinese/data/asset_paths.dart';
+
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -11,15 +12,19 @@ import 'package:flutter_test/flutter_test.dart';
 /// 新增章只放数据，不再新增测试文件。
 void main() {
   final dataDir = Directory('../../docs/data');
-  final chapters = dataDir
-      .listSync()
-      .map((e) => RegExp(r'chinese-story-ch(\d+)\.json$').firstMatch(e.path))
-      .whereType<RegExpMatch>()
-      .map((m) => int.parse(m.group(1)!))
-      .toList()
-    ..sort();
+  final chapters =
+      dataDir
+          .listSync()
+          .map(
+            (e) => RegExp(r'chinese-story-ch(\d+)\.json$').firstMatch(e.path),
+          )
+          .whereType<RegExpMatch>()
+          .map((m) => int.parse(m.group(1)!))
+          .toList()
+        ..sort();
   final lists = jsonDecode(
-    File('$testDocsDataDir/chinese-$defaultChineseVolume-char-lists.json').readAsStringSync(),
+    File('$testDocsDataDir/chinese-$defaultChineseVolume-char-lists.json')
+        .readAsStringSync(),
   ) as Map<String, dynamic>;
   final tableChars =
       (lists['shiziBiao_p109_p111'] as String) +
@@ -48,8 +53,10 @@ void main() {
         final newChars = story['newChars'] as String?;
         if (newChars == null) return;
         final text = lines.join();
-        final missing =
-            newChars.split('').where((c) => !text.contains(c)).toList();
+        final missing = newChars
+            .split('')
+            .where((c) => !text.contains(c))
+            .toList();
         expect(missing, isEmpty);
       });
 
