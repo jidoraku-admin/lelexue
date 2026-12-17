@@ -167,9 +167,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(log, hasLength(1));
-    expect(log.single.headers['Authorization'], 'Bearer tok-9');
-    final body = jsonDecode(log.single.body) as Map;
+    // MA-47：进入后另有一次 GET 取回，这里只看上传。
+    final posts = log.where((r) => r.method == 'POST').toList();
+    expect(posts, hasLength(1));
+    expect(posts.single.headers['Authorization'], 'Bearer tok-9');
+    final body = jsonDecode(posts.single.body) as Map;
     expect(body['userId'], 'stu-9');
     expect((body['progress'] as Map)['xp'], 40);
 
