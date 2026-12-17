@@ -429,7 +429,16 @@ class _LevelPageState extends State<LevelPage> {
               icon: const Icon(Icons.lightbulb_outline),
               label: const Text('看提示（本题最多 1★）'),
             ),
-          if (run.hintUsedOnCurrent)
+          if (run.assistedHint && !run.hintUsedOnCurrent)
+            const Padding(
+              padding: EdgeInsets.only(top: 8),
+              child: Text(
+                '没关系，慢慢来，这一题给你一个小提示。',
+                key: ValueKey('assist-encourage'),
+                style: TextStyle(fontSize: 14, color: Colors.teal),
+              ),
+            ),
+          if (run.hintUsedOnCurrent || run.assistedHint)
             Container(
               key: const ValueKey('hint-text'),
               margin: const EdgeInsets.only(top: 8),
