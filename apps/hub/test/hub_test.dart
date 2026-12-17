@@ -123,6 +123,7 @@ void main() {
           home: SubjectEntryPage(module: findSubject('english')!, auth: auth),
         ),
       );
+      await tester.pumpAndSettle();
       final session =
           tester.widget<EnglishSession>(find.byType(EnglishSession));
       expect(session.identity.userId, 's-1');
@@ -178,6 +179,7 @@ void main() {
           home: SubjectEntryPage(module: findSubject('chemistry')!, auth: auth),
         ),
       );
+      await tester.pumpAndSettle();
       final finder = find.byWidgetPredicate(
         (w) => w.runtimeType.toString() == '_ChemistryEntry',
       );
@@ -210,9 +212,17 @@ void main() {
       await auth.login(type: 'student', loginName: 'kid1', password: 'pw');
       await tester.pumpWidget(
         MaterialApp(
-          home: SubjectEntryPage(module: findSubject('physics')!, auth: auth),
+          home: SubjectEntryPage(
+            module: findSubject('physics')!,
+            auth: auth,
+            // 物理入口自带持续动画且 asset 读取依赖真实 IO；这里只验证 UserId 传递，
+            // 版本导航另见 edition_pages_test.dart。
+            catalogLoader: (_) async => null,
+          ),
         ),
       );
+      await tester.pump();
+      await tester.pump();
       final finder = find.byWidgetPredicate(
         (w) => w.runtimeType.toString() == '_PhysicsEntry',
       );
@@ -269,6 +279,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(home: SubjectEntryPage(module: module, auth: auth)),
       );
+      await tester.pumpAndSettle();
       expect(got, Stage.senior);
       expect(find.text('staged'), findsOneWidget);
     });
@@ -295,6 +306,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(home: SubjectEntryPage(module: module, auth: auth)),
       );
+      await tester.pumpAndSettle();
       expect(got, isNotNull);
       expect(got!(), 'tok-student');
       await auth.logout();
@@ -332,6 +344,7 @@ void main() {
           home: SubjectEntryPage(module: findSubject('chinese')!, auth: auth),
         ),
       );
+      await tester.pumpAndSettle();
       expect(find.byType(chinese.ChineseEntry), findsOneWidget);
       // ChineseEntry 尚未保存 userId（语文 CH-17 待补），补上后在此断言字段值。
     });

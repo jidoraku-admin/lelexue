@@ -30,6 +30,7 @@ flutter:
     - assets/data/
     - assets/data/question_bank/
     - assets/learn/
+    - assets/learn/pep/
     - assets/audio/
     - assets/audio/audio_index.json
     - assets/art/
