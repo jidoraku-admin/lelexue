@@ -102,9 +102,10 @@ class ChineseProgressSync {
             volume: volume,
           ).substring('chinese:'.length)] =
           u;
-      if (isDefault)
+      if (isDefault) {
         byCode[legacyChineseProgressUnitCode(u).substring('chinese:'.length)] =
             u;
+      }
     }
     final out = <int, Set<String>>{};
     for (final s in res.snapshots) {
