@@ -1,3 +1,5 @@
+import 'package:lelexue_math/unit01/unit01_loader.dart';
+
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -98,6 +100,8 @@ class _Run {
 }
 
 void main() {
+  mathAutoAdvanceDelay = null; // 测试手动点「下一题」（MA-46-b）
+  mathGroupSize = null; // 测试一次做完全部题（MA-46-b 分组）
   testWidgets('全对学生：第 1 单元 → 应用挑战 2★ → 第 2 岛可进入并作答到结算', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

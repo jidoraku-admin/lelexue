@@ -42,6 +42,43 @@ void main() {
     expect(run.difficulty['kp1']!.difficulty, 2);
   });
 
+  test('LevelRun：连错 2 题后下一题自动带提示，且不算用提示', () {
+    final qs = [
+      for (var i = 1; i <= 4; i++)
+        Question(
+          id: 'h$i',
+          prompt: '题 $i',
+          options: const ['对', '错'],
+          answer: 0,
+          explanation: '第一项',
+          hint: '选第一个',
+          knowledgePointId: 'kp1',
+        ),
+    ];
+    final run = LevelRun(
+      Level(
+        id: 'h',
+        stage: Stage.sentence,
+        title: 'h',
+        passRate: 0.5,
+        questions: qs,
+      ),
+    );
+    run.answer(1);
+    run.answer(0);
+    run.next();
+    expect(run.assistedHint, isFalse);
+    run.answer(1);
+    expect(run.extraExplain, isTrue);
+    run.answer(0);
+    run.next();
+    expect(run.assistedHint, isTrue);
+    expect(run.hintUsedOnCurrent, isFalse);
+    run.answer(0);
+    run.next();
+    expect(run.assistedHint, isFalse);
+  });
+
   test('LevelRun：连对 3 题难度升一级', () {
     final run = LevelRun(level());
     for (var i = 0; i < 3; i++) {

@@ -17,3 +17,10 @@
 6. **通用 OpenAI 兼容后端。** services/ai-gateway 新增 OpenAiCompatBackend（实现 ModelBackend，支持 complete 与 embed），地址、型号、密钥全部走配置。同一个适配器可用于 Cloudflare Workers AI 的 OpenAI 兼容端点、私有 AI 库（jidoraku-admin/private-ai-library，hinogenDev01 上）底层的 Ollama（Qwen2.5、bge-m3），以及其他 AI 服务；换提供方只改配置。不接私有 AI 库的应用层，因为它会另存对话原文，令牌也不过期。WBS S-25-f、审核 S-43-53。
 7. **现阶段先用 Cloudflare 测试。** 私有库暂时接不上，开发与测试先用 Cloudflare Workers AI，测试只用虚构或合成数据，不得发送真实学生数据。第 3 条的学生数据路由规则不变：private 通道在私有后端就绪前仍返回 NOT_AVAILABLE；只有测试配置可以指向 Cloudflare，而且只限合成数据。
 8. **后续切换。** hinogenDev01 上线后实测私有后端速度，按显存定 7b 或 14b，通过后把 private 通道配置切到 Ollama（WBS S-25-g、审核 S-43-54；登记为外部门槛，上线前不认领）。
+
+## 修订（2026-12-17，真人：「私有AI库的接口已开通，需要时可以调用（OpenAI 兼容）」「你暂时继续用Cloudflare可能可以加速开发，本地私有库可能比较慢。主要是不要产生费用就行」）
+
+9. **私有 AI 库接入内容通道，与 Cloudflare 互为主备。** 私有库部署在 jidoraku03（取代第 6、8 条的 hinogenDev01），经 HTTPS 提供带密钥的 OpenAI 兼容接口，型号 qwen3:14b、qwen3-coder:30b、bge-m3。网关用 `AI_GATEWAY_PRIMARY` 选主后端，暂定 Cloudflare 为主（较快），失败时（如免费额度用完）文本自动改用私有库；向量不自动切换，以免两家向量混用。第 6 条「不接私有库应用层」仍成立：用的是独立的 `/v1` 接口，不经过会保存对话的网页应用。
+10. **不产生费用。** 只用 Cloudflare 的免费额度，超出后改用私有库。前提是 Cloudflare 账号为 Workers 免费版：免费版超额会报错并触发切换；付费版超额会直接计费，不得用作主后端。
+11. **学生数据仍不放行。** 私有库的对外接口经过 Cloudflare Tunnel，是否满足第 3 条的私有边界须另行决定并经法务复核。在此之前 private 通道保持 NOT_AVAILABLE，两家后端都只处理不含学生数据的请求。
+12. **密钥**只填在部署机的 `lelexue.env`，不进仓库、聊天与日志。

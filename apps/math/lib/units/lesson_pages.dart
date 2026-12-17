@@ -8,6 +8,8 @@ import '../learn/learn_data.dart';
 import '../learn/learn_page.dart';
 import 'lesson_manifest.dart';
 import 'lesson_progress.dart';
+import '../build/build_judge.dart';
+import 'unit_challenge.dart';
 
 /// 一课里可能出现的掌握步骤（只显示有题的步骤）。
 enum LessonStepKind {
@@ -102,7 +104,12 @@ class LessonListPage extends StatefulWidget {
     this.readLearn,
     this.learned,
     this.onLearned,
+    this.wrongIds,
+    this.onRecycle,
   });
+
+  final Set<String> Function(LessonSpec lesson)? wrongIds;
+  final void Function(LessonSpec lesson, String observeSource)? onRecycle;
 
   final int unitNo;
   final LessonSourceReader read;
@@ -162,6 +169,29 @@ class _LessonListPageState extends State<LessonListPage> {
     ).push(MaterialPageRoute(builder: (_) => KnowledgeAlbumPage(cards: cards)));
   }
 
+  Future<void> _openChallenge() async {
+    final done = widget.learned?.call() ?? const <String>{};
+    if (!unitCardsComplete(done, _learn.keys)) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        const SnackBar(
+          key: Key('challenge-locked-toast'),
+          content: Text('集齐本单元的知识卡，单元挑战就开放啦。'),
+        ),
+      );
+      return;
+    }
+    try {
+      final raw = await widget.read(widget.unitNo, LessonStepKind.build);
+      if (raw == null || !mounted) return;
+      final items = parseBuildItems(raw);
+      await Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => UnitChallengePage(items: items)),
+      );
+    } catch (_) {
+      // 搭建题读不到只不进挑战，练习不受影响。
+    }
+  }
+
   void _openLesson(LessonCatalog catalog, LessonSpec lesson) {
     Navigator.of(context)
         .push(
@@ -174,6 +204,10 @@ class _LessonListPageState extends State<LessonListPage> {
               learned: widget.learned,
               onLearned: widget.onLearned,
               unlockAll: widget.unlockAll,
+              wrongIds: widget.wrongIds == null
+                  ? null
+                  : () => widget.wrongIds!(lesson),
+              onRecycle: widget.onRecycle,
             ),
           ),
         )
@@ -210,6 +244,20 @@ class _LessonListPageState extends State<LessonListPage> {
                   subtitle: '每学完一课收一张本课要点卡',
                   onTap: _openAlbum,
                 ),
+              if (_learn.isNotEmpty && widget.unitNo == challengeUnitNo)
+                MathEntryCard(
+                  key: const Key('unit-challenge'),
+                  leading:
+                      unitCardsComplete(
+                        widget.learned?.call() ?? const <String>{},
+                        _learn.keys,
+                      )
+                      ? Icons.extension
+                      : Icons.lock,
+                  title: '单元挑战：搭建解谜',
+                  subtitle: '集齐本单元知识卡开放，三档自选',
+                  onTap: _openChallenge,
+                ),
               for (final lesson in lessonsOfUnit(widget.unitNo))
                 if (catalog.stepsOf(lesson).isNotEmpty)
                   _tile(catalog, lesson, starsOf, awarded),
@@ -235,6 +283,13 @@ class _LessonListPageState extends State<LessonListPage> {
       subtitle: open ? '点开选择练习步骤' : '先拿到上一课的 1★ 再来',
       trailing: open ? starText(stars) : null,
       trailingKey: Key('lesson-stars-${lesson.unitNo}-${lesson.lessonNo}'),
+      bottom: LessonLamps(
+        key: Key('lesson-lamps-${lesson.unitNo}-${lesson.lessonNo}'),
+        learned:
+            widget.learned?.call().contains(learnLessonId(lesson)) ?? false,
+        practiced: stars >= 1,
+        challenged: stars >= 2,
+      ),
       onTap: () {
         if (!open) {
           ScaffoldMessenger.maybeOf(context)?.showSnackBar(
@@ -269,7 +324,13 @@ class LessonStepsPage extends StatefulWidget {
     this.learned,
     this.onLearned,
     this.unlockAll = false,
+    this.wrongIds,
+    this.onRecycle,
   });
+
+  /// 本课仍答错的题号与打开「错题回收」小关（MA-46-e）；无错题时不显示入口。
+  final Set<String> Function()? wrongIds;
+  final void Function(LessonSpec lesson, String observeSource)? onRecycle;
 
   final LessonSpec lesson;
   final LessonCatalog catalog;
@@ -330,6 +391,20 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                 trailing: _isLearned ? '✓' : null,
                 onTap: _openLearn,
               ),
+            if (practiceOpen &&
+                widget.onRecycle != null &&
+                (widget.wrongIds?.call().isNotEmpty ?? false) &&
+                steps.contains(LessonStepKind.observe))
+              MathEntryCard(
+                key: const Key('lesson-step-recycle'),
+                leading: Icons.replay,
+                title: '错题回收小关',
+                subtitle: '把之前没答对的题再试一试，不扣分',
+                onTap: () => widget.onRecycle!(
+                  lesson,
+                  widget.catalog.filtered(lesson, LessonStepKind.observe),
+                ),
+              ),
             for (final kind in steps)
               MathEntryCard(
                 key: Key('lesson-step-${kind.name}'),
@@ -359,6 +434,52 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// 课站点的「学、练、闯」三盏灯（MA-46-e）：亮＝已完成。
+/// 学＝学完本课；练＝练习达 1★；闯＝练习达 2★（挑战关样板上线前以 2★ 点亮）。
+/// 灯用图标加文字区分，不只靠颜色，不闪烁（0043）。
+class LessonLamps extends StatelessWidget {
+  const LessonLamps({
+    super.key,
+    required this.learned,
+    required this.practiced,
+    required this.challenged,
+  });
+
+  final bool learned;
+  final bool practiced;
+  final bool challenged;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget lamp(String name, bool on) => Padding(
+      padding: const EdgeInsets.only(right: 12),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            on ? Icons.lightbulb : Icons.lightbulb_outline,
+            size: 16,
+            key: Key('lamp-$name-${on ? 'on' : 'off'}'),
+          ),
+          const SizedBox(width: 2),
+          Text(name, style: const TextStyle(fontSize: 13)),
+        ],
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          lamp('学', learned),
+          lamp('练', practiced),
+          lamp('闯', challenged),
+        ],
       ),
     );
   }

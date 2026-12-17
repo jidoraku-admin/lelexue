@@ -1,0 +1,57 @@
+{
+  "source": "人教版三年级上册第 7 单元「复习与关联」（课本内容提要自写，不含课本原文；依据 docs/data/math-g3-unit07-knowledge-points.json 的知识点清单；0003/0012）",
+  "authored_by": "ai",
+  "unit": 7,
+  "lessons": [
+    {
+      "lessonId": "math.g3.v1.u07.l01",
+      "screens": [
+        {"type": "scene", "text": "视视想把整本书里的数与运算串起来：数的组成、加减乘除、混合运算，它们是怎样联系的？"},
+        {"type": "demo", "demoKind": "steps", "text": "点「动一动」，从数的组成走到加减，再到乘法，看它们的联系。"},
+        {"type": "method", "text": "复习时把知识按「数、算、用」三步理一理，找出它们的联系。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "先乘除后加减，对哪类题成立？", "options": ["有加减乘除的混合运算", "只有加减的题", "只有乘除的题"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["数的组成是计算的基础", "加减乘除之间互相联系", "混合运算要遵守顺序", "会用运算解决实际问题"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u07.l02",
+      "screens": [
+        {"type": "scene", "text": "视视回头看了看分数，发现它和除法也有联系：把整体平均分，其实就是除。"},
+        {"type": "demo", "demoKind": "fraction", "text": "点「动一动」，把几个物体平均分，看分数怎样表示一份。"},
+        {"type": "method", "text": "分数表示平均分后的份数，比较和加减都和分母分子有关。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "同分母分数加减，分母怎么办？", "options": ["不变", "相加", "相乘"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["分数表示把整体平均分", "分母决定份数，分子决定取几份", "同分母分数可以直接比大小、加减", "分数和除法有联系"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u07.l03",
+      "screens": [
+        {"type": "scene", "text": "视视想把长度、质量单位整理成一张进率表，方便比较。"},
+        {"type": "demo", "demoKind": "ruler", "text": "点「动一动」，把毫米、厘米、分米、米、千米依次排好，标出进率。"},
+        {"type": "method", "text": "整理单位时，先记住几个关键进率，再推出其他的。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "1 米等于多少厘米？", "options": ["100 厘米", "10 厘米", "1000 厘米"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["长度单位：毫米、厘米、分米、米、千米", "质量单位：克、千克、吨", "大单位换小单位乘进率", "选单位看物体大小"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u07.l04",
+      "screens": [
+        {"type": "scene", "text": "视视把本册里学过的图形和角收集到一起：线段、角、立体图形的不同视角。"},
+        {"type": "demo", "demoKind": "angle", "text": "点「动一动」，转一转图形，看从不同位置看到的样子。"},
+        {"type": "method", "text": "整理几何知识，抓住「是什么、有什么特点、怎么比」三件事。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "直角比锐角大还是小？", "options": ["大", "小", "一样"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["线段、射线、直线各有特点", "角分直角、锐角、钝角", "从不同方向看，立体图形的样子不同", "展开图帮助认识长方体"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u07.l05",
+      "screens": [
+        {"type": "scene", "text": "视视要在 3 件上衣和 2 条裤子中选一套穿，一共有多少种穿法？这类题有一套专门的办法。"},
+        {"type": "demo", "demoKind": "code", "text": "点「动一动」，把上衣和裤子依次连线，数一数连了几条。"},
+        {"type": "method", "text": "搭配问题可以一个一个列出来，也可以用乘法算：种数 = 每类个数相乘。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "3 件上衣配 2 条裤子，共几种搭配？", "options": ["6 种", "5 种", "3 种"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["搭配要有顺序地列举，不重复不遗漏", "可以用连线或列表", "搭配种数可用乘法算", "比赛场次也能用列举的办法数"]}
+      ]
+    }
+  ]
+}

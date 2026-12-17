@@ -1,0 +1,53 @@
+{
+  "source": "Unit 4 Friends 朋友（学习目标、句型、小结）；依内容提要自写，不含课本原文",
+  "authored_by": "ai",
+  "unit": "Unit 4",
+  "lessons": [
+    {
+      "lessonId": "u4-l1",
+      "screens": [
+        {"type": "scene", "text": "小老鼠要介绍自己的好朋友，先要说清楚是谁。"},
+        {"type": "vocab", "text": "先认五个词：脸 face、头发 hair、眼睛 eye、耳朵 ear、鼻子 nose。", "words": ["face", "hair", "eye", "ear", "nose"]},
+        {"type": "vocab", "text": "再认嘴 mouth。男孩用 he、his，女孩用 her。are 跟在 we、you、they 后面。", "words": ["mouth", "he", "his", "her", "are"]},
+        {"type": "pattern", "text": "把词块拖进句子：This is my friend. He is ___. Her ___ is ___.", "words": ["he", "her"]},
+        {"type": "check", "text": "小检查：介绍一个男生。", "check": {"prompt": "介绍男生，应该用？", "options": ["He", "Her", "Thank you"], "answer": 0, "replayScreen": 2}}
+      ],
+      "keyPoints": [
+        "介绍朋友说 This is my friend.",
+        "男生用 he，女生用 she。",
+        "his 是他的，her 是她的。",
+        "eye、ear、nose 是五官，都是身体的一部分。"
+      ]
+    },
+    {
+      "lessonId": "u4-l2",
+      "screens": [
+        {"type": "scene", "text": "小牛的朋友个子很高，小老鼠的朋友比较矮。他们要比一比。"},
+        {"type": "vocab", "text": "描述高矮大小：长 long、短 short、大 big、小 small、高 tall。", "words": ["long", "short", "big", "small", "tall"]},
+        {"type": "pattern", "text": "把词块拖进句子：He is tall. She is short. 再说 big、small。", "words": ["tall", "short", "big"]},
+        {"type": "check", "text": "小检查：说一个人个子高。", "check": {"prompt": "说他个子高，应该说？", "options": ["He is tall.", "He is small.", "He has ear."], "answer": 0, "replayScreen": 1}}
+      ],
+      "keyPoints": [
+        "描述个子高矮，用 He is tall. 或 short.",
+        "tall 是高，short 是矮，也是短。",
+        "big 是大，small 是小，说五官大小用它们。",
+        "long 是长，hair 可以是 long。"
+      ]
+    },
+    {
+      "lessonId": "u4-l3",
+      "screens": [
+        {"type": "scene", "text": "小牛想知道小老鼠的好朋友长什么样，他该怎么问呢？"},
+        {"type": "vocab", "text": "提议说 let's，同意说 OK。or 用来问二选一。", "words": ["let's", "OK", "or", "his", "her"]},
+        {"type": "pattern", "text": "把词块拖进句子：She has long hair. He has big eyes. 再练问句。", "words": ["long", "big", "her"]},
+        {"type": "check", "text": "小检查：问朋友长什么样。", "check": {"prompt": "想知道最好的朋友长什么样，应该问？", "options": ["What does he or she look like?", "What's this?", "Thank you!"], "answer": 0, "replayScreen": 1}}
+      ],
+      "keyPoints": [
+        "问长相说 What does he look like?",
+        "说五官用 She has 加五官，比如 big eyes.",
+        "long hair 是长头发，big nose 是大鼻子。",
+        "二选一的问句里，用 or 连接。"
+      ]
+    }
+  ]
+}

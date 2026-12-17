@@ -1,5 +1,6 @@
 import 'difficulty_adjuster.dart';
 import 'hint_rule.dart';
+import 'practice_group_order.dart';
 import 'unit.dart';
 
 /// 一次关卡挑战（v0.16 §2.3）。
@@ -25,7 +26,24 @@ class FirstAnswer {
 }
 
 class LevelRun {
-  LevelRun(this.level) : _questions = List.of(level.questions);
+  LevelRun(this.level) : _questions = _arranged(level.questions);
+
+  /// 一组出题排序（设计 §5 A5）：同一题型（看图／文字）连续不超过 [maxRun] 题。
+  static List<Question> _arranged(List<Question> qs) {
+    final byId = {for (final q in qs) q.id: q};
+    if (byId.length != qs.length) return List.of(qs);
+    return [
+      for (final g in arrangeGroup([
+        for (final q in qs)
+          GroupItem(
+            id: q.id,
+            form: q.picture != null ? 'picture' : 'text',
+            point: q.knowledgePointId ?? q.id,
+          ),
+      ]))
+        byId[g.id]!,
+    ];
+  }
 
   final Level level;
 
@@ -54,6 +72,10 @@ class LevelRun {
 
   /// 当前题所在知识点连续答错 2 题、难度已下调，须附加讲解。
   bool extraExplain = false;
+
+  /// 连错 2 题后的下一题：自动带出提示并给一句鼓励（设计 §6 第 5 条）。
+  /// 自动带出的提示不算「用提示」，不影响星级判定。
+  bool assistedHint = false;
   int? lastChoice;
   String? feedback;
   bool _wrongOnCurrent = false;
@@ -146,6 +168,7 @@ class LevelRun {
       _retryAppended = true;
       _questions.addAll(missed);
     }
+    assistedHint = extraExplain && !finished && current.hint != null;
     lastCorrect = false;
     lastChoice = null;
     feedback = null;
