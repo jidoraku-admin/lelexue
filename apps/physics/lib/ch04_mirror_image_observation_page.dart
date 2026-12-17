@@ -35,7 +35,7 @@ class _Ch04MirrorImageObservationPageState
     final first = d.readingFor(d.distances.first);
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(4).title} · 平面镜成像（观测）'),
+        title: Text('${PhysicsCatalog.current.unit(4).title} · ${PhysicsCatalog.current.unit(4).lessons[2].title}（观测）'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),

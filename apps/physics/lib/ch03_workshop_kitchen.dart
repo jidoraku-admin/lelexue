@@ -47,6 +47,7 @@ class KitchenData {
     required this.prediction,
     required this.sort,
     required this.summary,
+    required this.texts,
   });
 
   final String id;
@@ -58,6 +59,16 @@ class KitchenData {
   final KitchenPrediction prediction;
   final SortConfig Function(AnswerReporter, SortResultReporter?) sort;
   final KitchenSummary summary;
+
+  /// 页面文案（PH-IN-24：移出 Dart，键见 [kitchenTextKeys]；占位符写成花括号包名字）。
+  final Map<String, String> texts;
+
+  /// 取文案并代入占位符。
+  String text(String key, [Map<String, Object> args = const {}]) {
+    var t = texts[key]!;
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
 
   Map<String, int> get _tierById => {for (final p in parts) p.part.id: p.tier};
 
@@ -127,13 +138,35 @@ class KitchenData {
   }
 }
 
+const kitchenTextKeys = [
+  'workshopTitle',
+  'intro',
+  'start',
+  'sortPrompt',
+  'buildPrompt',
+  'predictPrompt',
+  'toTest',
+  'testTime',
+  'predRight',
+  'predWrong',
+  'toSummary',
+  'summaryPrompt',
+  'summaryRetry',
+  'finish',
+  'doneTitle',
+  'doneStars',
+  'doneOk',
+  'doneOff',
+  'takeaway',
+];
+
 KitchenData parseKitchenData(String source) {
   final j = jsonDecode(source) as Map<String, dynamic>;
   final slotList = j['slots'] as List;
   final pred = j['prediction'] as Map<String, dynamic>;
   final sortJ = j['sort'] as Map<String, dynamic>;
   final sm = j['summary'] as Map<String, dynamic>;
-  return KitchenData(
+  final d = KitchenData(
     id: j['id'] as String,
     title: j['title'] as String,
     analysis: [for (final a in j['analysis'] as List) a as String],
@@ -191,5 +224,13 @@ KitchenData parseKitchenData(String source) {
       (sm['answer'] as num).toInt(),
       sm['why'] as String,
     ),
+    texts: {
+      for (final e in (j['texts'] as Map<String, dynamic>).entries)
+        e.key: e.value as String,
+    },
   );
+  for (final k in kitchenTextKeys) {
+    if (!d.texts.containsKey(k)) throw FormatException('texts 缺少 $k');
+  }
+  return d;
 }
