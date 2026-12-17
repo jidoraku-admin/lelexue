@@ -12,7 +12,7 @@ void main() {
   ) as Map<String, dynamic>;
   final units = (chars['units'] as List).cast<Map<String, dynamic>>();
 
-  for (final u in [2, 3]) {
+  for (final u in [2, 3, 4, 5]) {
     final learn = jsonDecode(
       File('$testVolumeDir/chinese-learn-unit$u.json').readAsStringSync(),
     ) as Map<String, dynamic>;
