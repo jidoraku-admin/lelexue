@@ -26,7 +26,8 @@ enum _Phase { intro, build, predict, test, sort, summary, done }
 
 class _Ch02WorkshopSoundproofPageState
     extends State<Ch02WorkshopSoundproofPage> {
-  static String get _title => '${PhysicsCatalog.current.unit(2).title} · 工坊：隔音房间模型';
+  String get _title =>
+      '${PhysicsCatalog.current.unit(2).title}${_data == null ? '' : ' · ${_data!.text('pageTitle')}'}';
   SoundproofData? _data;
   Object? _error;
   _Phase _phase = _Phase.intro;
@@ -96,22 +97,22 @@ class _Ch02WorkshopSoundproofPageState
     switch (_phase) {
       case _Phase.intro:
         c.addAll([
-          Text('情境：${d.scenario}'),
+          Text(d.text('scenario', {'s': d.scenario})),
           for (final a in d.analysis) Text('· $a'),
           ElevatedButton(
             key: const Key('w2-start'),
             onPressed: () => _toBuild(d),
-            child: const Text('开始设计'),
+            child: Text(d.text('startBuild')),
           ),
           TextButton(
             key: const Key('w2-skip'),
             onPressed: () => _toBuild(d),
-            child: const Text('跳过分析'),
+            child: Text(d.text('skipAnalysis')),
           ),
         ]);
       case _Phase.build:
         c.addAll([
-          Text('设计：${d.buildHint}'),
+          Text(d.text('buildHint', {'s': d.buildHint})),
           DragBuildView(
             key: const Key('w2-build'),
             engine: _build!,
@@ -121,7 +122,7 @@ class _Ch02WorkshopSoundproofPageState
       case _Phase.predict:
         final p = d.prediction;
         c.addAll([
-          Text('预测：${p.q}（提交后不可更改）'),
+          Text(d.text('predict', {'q': p.q})),
           for (final (id, label) in p.options)
             OutlinedButton(
               key: Key('w2-pred-$id'),
@@ -134,7 +135,7 @@ class _Ch02WorkshopSoundproofPageState
             ElevatedButton(
               key: const Key('w2-to-test'),
               onPressed: () => setState(() => _phase = _Phase.test),
-              child: const Text('开始检验'),
+              child: Text(d.text('startTest')),
             ),
         ]);
       case _Phase.test:
@@ -142,23 +143,25 @@ class _Ch02WorkshopSoundproofPageState
         final ok = _predicted == d.weakest(pl);
         c.addAll([
           Text(
-            '检验：房间噪声档位——${noiseLabels[d.noiseLevel(pl)]}',
+            d.text('noise', {'level': d.text('noise${d.noiseLevel(pl)}')}),
             key: const Key('w2-noise'),
           ),
           for (final line in d.explain(pl)) Text(line),
           Text(
-            ok ? '预测与检验一致。' : '预测与检验不一致。${d.prediction.why}',
+            ok
+                ? d.text('predMatch')
+                : d.text('predMismatch', {'why': d.prediction.why}),
             key: const Key('w2-pred-result'),
           ),
           ElevatedButton(
             key: const Key('w2-to-sort'),
             onPressed: () => _toSort(d),
-            child: const Text('下一步：总结'),
+            child: Text(d.text('toSort')),
           ),
         ]);
       case _Phase.sort:
         c.addAll([
-          const Text('总结 1：把声音传播路径排好顺序，点「检查」。'),
+          Text(d.text('sortTitle')),
           SortOrderView(
             key: const Key('w2-sort'),
             engine: _sort!,
@@ -170,7 +173,7 @@ class _Ch02WorkshopSoundproofPageState
       case _Phase.summary:
         final s = d.summary;
         c.addAll([
-          Text('总结 2：${s.q}'),
+          Text(d.text('summaryTitle', {'q': s.q})),
           for (var i = 0; i < s.options.length; i++)
             OutlinedButton(
               key: Key('w2-sum-$i'),
@@ -182,13 +185,13 @@ class _Ch02WorkshopSoundproofPageState
                     }),
               child: Text(s.options[i]),
             ),
-          if (_summaryPick != null && !_summaryOk) const Text('再想想，不扣经验。'),
+          if (_summaryPick != null && !_summaryOk) Text(d.text('retry')),
           if (_summaryOk) ...[
             Text(s.why),
             ElevatedButton(
               key: const Key('w2-finish'),
               onPressed: () => setState(() => _phase = _Phase.done),
-              child: const Text('完成'),
+              child: Text(d.text('finish')),
             ),
           ],
         ]);
@@ -199,12 +202,16 @@ class _Ch02WorkshopSoundproofPageState
           predictionOk: predOk,
         );
         c.addAll([
-          const Text('工坊完成！'),
+          Text(d.text('doneTitle')),
           Text(
-            '本关 $stars★（设计第 $_attempt 次通过，预测${predOk ? '正确' : '有偏差'}）。',
+            d.text('stars', {
+              'stars': stars,
+              'attempt': _attempt,
+              'pred': d.text(predOk ? 'predOk' : 'predOff'),
+            }),
             key: const Key('w2-stars'),
           ),
-          Text('本关收获：${d.takeaway}'),
+          Text(d.text('takeaway', {'s': d.takeaway})),
         ]);
     }
     return Scaffold(
