@@ -18,7 +18,7 @@ Future<void> _pump(WidgetTester tester, Ch03BossQuestions d) async {
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
-      home: Ch03BossPage(questions: d.formal, reserve: d.reserve),
+      home: Ch03BossPage(questions: d.formal, reserve: d.reserve, texts: d.texts),
     ),
   );
 }

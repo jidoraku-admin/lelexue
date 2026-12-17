@@ -1,5 +1,27 @@
 {
   "bank": "physics.g8.v1.u03.boss",
+  "texts": {
+      "title": "{unit} · 章 Boss",
+      "story": "看雾凇故事",
+      "hp": "Boss 生命值 {hp} / {max}（通过需造成 {pass} 点伤害）",
+      "progress": "第 {n} / {total} 题",
+      "hit": "命中！Boss 生命值减 1。",
+      "miss": "未命中。{explanation}",
+      "result": "查看结果",
+      "next": "下一题",
+      "failed": "Boss 未被击败：造成 {damage} / {pass} 点伤害，未达通过门槛。",
+      "weak": "薄弱知识点：{names}",
+      "failedHint": "先完成补救关，每个薄弱知识点各答对一题，即可再次挑战。",
+      "startRemedy": "开始补救",
+      "remedyDone": "补救完成，可以再次挑战 Boss。",
+      "retryBoss": "再次挑战 Boss",
+      "remProgress": "补救 {n} / {total}：{point}",
+      "correct": "回答正确。",
+      "wrong": "未答对。{explanation}",
+      "retryOne": "再试一次",
+      "cleared": "击败 Boss！造成 {damage} 点伤害，通过{chapter}章 Boss。",
+      "back": "返回"
+  },
   "items": [
     {"id": "physics.g8.v1.u03.i701", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u03", "knowledgePoints": ["physics.g8.v1.u03.k001"], "itemType": "physics.choice", "level": 1, "difficulty": 2, "stem": {"text": "常用液体温度计是根据什么原理制成的？"}, "options": [{"text": "液体的热胀冷缩"}, {"text": "液体的蒸发"}, {"text": "液体的凝固"}, {"text": "液体的沸腾"}], "answer": {"kind": "choice", "index": 0}, "explanation": {"text": "液体受热体积膨胀、受冷体积收缩，液柱高度随之变化，据此读出温度。"}, "source": {"origin": "original", "reference": "人教版八年级上册第三章第 1–4 节（概括，不入库原文）。上线前题目须真人审核", "generator": "manual"}, "version": 1, "status": "draft"},
     {"id": "physics.g8.v1.u03.i702", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u03", "knowledgePoints": ["physics.g8.v1.u03.k001"], "itemType": "physics.choice", "level": 1, "difficulty": 2, "stem": {"text": "室内温度是 18 ℃，室外温度是 −7 ℃，室内外的温差是多少？"}, "options": [{"text": "11 ℃"}, {"text": "18 ℃"}, {"text": "25 ℃"}, {"text": "7 ℃"}], "answer": {"kind": "choice", "index": 2}, "explanation": {"text": "温差 = 18 ℃ − (−7 ℃) = 25 ℃。"}, "source": {"origin": "original", "reference": "人教版八年级上册第三章第 1–4 节（概括，不入库原文）。上线前题目须真人审核", "generator": "manual"}, "version": 1, "status": "draft"},
