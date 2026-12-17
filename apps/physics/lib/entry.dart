@@ -39,9 +39,8 @@ import 'ch05_workshop_telescope.dart';
 import 'ch05_workshop_telescope_page.dart';
 import 'ch02_workshop_soundproof_page.dart';
 import 'story/race_story.dart' show StorySegment;
-import 'story/story_data.dart';
-import 'story/garden_story.dart';
 import 'story/mirror_maze_story.dart';
+import 'story/story_data.dart';
 import 'choice_level_page.dart';
 import 'core/catalog.dart';
 import 'core/chapter_progress.dart';
@@ -325,13 +324,15 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       }
       if (!mounted) return;
     }
-    // 宝石称重故事读自 assets/data/story-ch06-gem.json（PH-IN-24）；读取失败则不挂故事。
-    List<StorySegment>? gem;
-    if (entry.id.startsWith('ch06-')) {
+    // 第五、六章故事同样读自 assets/data/story-*.json（PH-IN-24）；读取失败则不挂故事。
+    List<StorySegment>? chapterStory;
+    if (entry.id.startsWith('ch05-') || entry.id.startsWith('ch06-')) {
       try {
-        gem = await loadGemStory();
+        chapterStory = await (entry.id.startsWith('ch05-')
+            ? loadGardenStory()
+            : loadGemStory());
       } catch (_) {
-        gem = null;
+        chapterStory = null;
       }
       if (!mounted) return;
     }
@@ -375,13 +376,13 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           story: switch (level.id) {
             'ch02-sound-concept' => echo?[0],
             'ch02-sound-application' => echo?[2],
-            'ch06-balance-reading' => gem?[0],
-            'ch06-mass-density' => gem?[1],
-            'ch06-density-calculation' => gem?[2],
+            'ch06-balance-reading' => chapterStory?[0],
+            'ch06-mass-density' => chapterStory?[1],
+            'ch06-density-calculation' => chapterStory?[2],
             // 第四章「镜子迷宫」、第五章「显微花园」动画故事（PH-406、PH-504）。
             'ch04-application' => mirrorMazeStory[0],
-            'ch05-lens-concept' => gardenStory[0],
-            'ch05-lens-application' => gardenStory[3],
+            'ch05-lens-concept' => chapterStory?[0],
+            'ch05-lens-application' => chapterStory?[3],
             _ => null,
           },
         ),
