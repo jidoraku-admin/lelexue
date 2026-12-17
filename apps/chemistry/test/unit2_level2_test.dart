@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_chemistry/content/chemistry_content.dart';
 
 import 'unit1_fixture.dart';
 

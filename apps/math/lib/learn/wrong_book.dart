@@ -2,9 +2,10 @@
 // 只含题号，不含个人信息，不改掌握判定、星级、经验；不排名、不扣分。
 import 'dart:convert';
 
-import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
+
+import '../progress/progress_scope.dart';
 
 /// 纯逻辑：记一次作答结果。答错加入，答对移出；返回新表（不改入参）。
 Map<String, Set<String>> recordWrongBook(
@@ -31,20 +32,21 @@ List<T> recycleItems<T>(
 }) => lessonItems.where((i) => wrongIds.contains(idOf(i))).take(max).toList();
 
 class WrongBookRepository {
-  WrongBookRepository(this._storage, {required this.userId});
+  WrongBookRepository(
+    this._storage, {
+    required this.userId,
+    this.scope = const MathProgressScope.legacy(),
+  });
+  final MathProgressScope scope;
   final ProgressStorage _storage;
   final UserId userId;
 
-  ProgressKey get _key => ProgressKey(
-    subject: SubjectCode.math,
-    userId: userId,
-    scope: 'wrong-book',
-  );
+  ProgressKey get _key => scope.key(userId, 'wrong-book');
 
   /// 不存在、损坏或出错都返回空表。
   Future<Map<String, Set<String>>> load() async {
     try {
-      final raw = await _storage.read(_key);
+      final raw = await scope.read(_storage, userId, 'wrong-book');
       if (raw == null) return {};
       final m = jsonDecode(raw);
       if (m is! Map || m['version'] != 1 || m['book'] is! Map) return {};

@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/chemistry.dart';
-import 'package:lelexue_chemistry/content/chemistry_content.dart';
+
+import 'unit1_fixture.dart';
+
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 

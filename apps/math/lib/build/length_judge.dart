@@ -2,6 +2,8 @@
 // 部件：1 毫米条、1 厘米条、1 分米条（可重复）；单行最多 10 个槽位；按总长度（毫米）相等判定，不给换算结果。
 import 'dart:convert';
 
+import '../catalog/kp_id.dart';
+
 /// 条块种类对应的毫米数。
 const Map<String, int> lengthUnitMm = {'mm': 1, 'cm': 10, 'dm': 100};
 
@@ -54,8 +56,6 @@ LengthResult judgeLength(LengthItem item, List<String> parts) {
   );
 }
 
-final RegExp _kpPattern = RegExp(r'^math\.g\d{1,2}\.v[12]\.u\d{2}\.k\d{3}$');
-
 /// 解析 math-g3-unit03-build-items.json。格式不合法抛 [FormatException]。
 List<LengthItem> parseLengthItems(String source) {
   final decoded = jsonDecode(source);
@@ -78,7 +78,7 @@ List<LengthItem> parseLengthItems(String source) {
       throw FormatException('$id：itemType 须为 math.build，variant 须为 B4');
     }
     if (!seen.add(id)) throw FormatException('$id：id 重复');
-    if (!_kpPattern.hasMatch(kp)) {
+    if (!isValidKnowledgePointId(kp)) {
       throw FormatException('$id：knowledgePoint 格式不合法');
     }
     final target = e['targetMm'];
