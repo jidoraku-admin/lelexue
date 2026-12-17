@@ -12,7 +12,7 @@ const registry = <String, String>{
 };
 
 List<Map<String, dynamic>> load(String name) {
-  final f = File('../../apps/math/assets/data/$name');
+  final f = File('../../apps/math/assets/pep/g3a/data/$name');
   final j = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
   return [for (final x in j['items'] as List) x as Map<String, dynamic>];
 }

@@ -6,9 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import '../build/build_judge.dart';
 import '../build/build_page.dart';
 
-/// 挑战关已做样板的单元（目前只有第 1 单元，有搭建题）。
-const int challengeUnitNo = 1;
-
 /// 三档（自选）：每档取搭建题数据里连续 4 题。
 const List<String> challengeTierNames = ['轻松档', '普通档', '挑战档'];
 
