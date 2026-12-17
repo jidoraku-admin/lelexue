@@ -1,4 +1,6 @@
 // PH-206 分镜静帧接入核对（Refs #2859）：E*-S1/S2/S3 显示插画，其余镜头仍为占位。
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,11 +25,12 @@ void main() {
     expect(find.byType(SvgPicture), findsNothing);
     expect(find.text('占位 A1-S0'), findsOneWidget);
   });
-  test('20 个镜头均对应分镜', () {
-    final states = echoStory.expand((s) => s.shots).map((s) => s.state).toSet();
-    expect(echoShotArt.length, 20);
-    for (final k in echoShotArt.keys) {
-      expect(states.contains(k), isTrue);
+  test('20 个镜头均带插画字段且文件存在', () {
+    final withArt = echoStory.expand((s) => s.shots).where((s) => s.art != null).toList();
+    expect(withArt.length, 20);
+    for (final s in withArt) {
+      expect(s.art!.startsWith('ch2/'), isTrue);
+      expect(File('assets/art/story/${s.art}.svg').existsSync(), isTrue);
     }
   });
 }
