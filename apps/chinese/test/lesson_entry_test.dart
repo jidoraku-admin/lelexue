@@ -149,6 +149,11 @@ void main() {
       for (final l in _toc.lessonsOf(1)) {
         expect(find.byKey(ValueKey('lesson-${l.no}')), findsOneWidget);
       }
+      // CH-66-e：每课站点三盏灯，新用户全灭。
+      expect(
+        find.byKey(const ValueKey('light-学-off')),
+        findsNWidgets(_toc.lessonsOf(1).length),
+      );
       // 单元页不再直接列六步，只有单元阅读。
       expect(find.byKey(const ValueKey('step-match')), findsNothing);
       expect(find.byKey(const ValueKey('step-reading')), findsOneWidget);
