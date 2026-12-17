@@ -16,6 +16,14 @@ int _wrongOf(Ch04BossQuestion q) => (q.correctIndex + 1) % q.options.length;
 void main() {
   final data = _load();
 
+  // PH-IN-24：页面固定文案来自 ch04-boss.json 的 texts。
+  test('Boss 页面文案齐全', () {
+    for (final k in ch04BossTextKeys) {
+      expect(data.texts[k], isNotEmpty, reason: k);
+    }
+    expect(data.texts['miss'], contains('{explanation}'));
+  });
+
   test('正式题 9 题：第 1–4 节各 2 题，第 5 节 1 题；备用题每节 1 题', () {
     expect(data.formal.length, ch04BossMaxHp);
     for (final p in Ch04BossPoint.values) {

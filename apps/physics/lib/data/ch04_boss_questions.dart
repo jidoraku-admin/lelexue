@@ -11,12 +11,41 @@ import 'question_bank.dart';
 
 String get ch04BossAsset => physicsData('ch04-boss.json');
 
+const ch04BossTextKeys = [
+  'title',
+  'hp',
+  'progress',
+  'hit',
+  'miss',
+  'result',
+  'next',
+  'failed',
+  'weak',
+  'failedHint',
+  'startRemedy',
+  'remedyDone',
+  'retryBoss',
+  'remProgress',
+  'correct',
+  'wrong',
+  'retryOne',
+  'cleared',
+  'back',
+];
+
 /// 第四章 Boss 的正式题与备用题。
 class Ch04BossQuestions {
-  const Ch04BossQuestions({required this.formal, required this.reserve});
+  const Ch04BossQuestions({
+    required this.formal,
+    required this.reserve,
+    required this.texts,
+  });
 
   final List<Ch04BossQuestion> formal;
   final Map<Ch04BossPoint, Ch04BossQuestion> reserve;
+
+  /// 页面固定文案（PH-IN-24：来自题库文件 texts，键见 ch04BossTextKeys）。
+  final Map<String, String> texts;
 
   factory Ch04BossQuestions.fromBank(QuestionBank bank, KnowledgePointTable table) {
     final formal = <Ch04BossQuestion>[];
@@ -32,7 +61,16 @@ class Ch04BossQuestions {
         formal.add(q);
       }
     }
-    return Ch04BossQuestions(formal: formal, reserve: reserve);
+    for (final k in ch04BossTextKeys) {
+      if (!(bank.texts[k]?.trim().isNotEmpty ?? false)) {
+        throw LevelFormatException('${bank.id} 的 texts 缺少 $k');
+      }
+    }
+    return Ch04BossQuestions(
+      formal: formal,
+      reserve: reserve,
+      texts: bank.texts,
+    );
   }
 
   static Ch04BossQuestion _question(BankItem it, KnowledgePointTable table) {

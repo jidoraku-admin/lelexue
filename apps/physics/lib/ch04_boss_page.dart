@@ -13,11 +13,15 @@ class Ch04BossPage extends StatefulWidget {
     super.key,
     required this.questions,
     required this.reserve,
+    required this.texts,
     this.onPassed,
   });
 
   final List<Ch04BossQuestion> questions;
   final Map<Ch04BossPoint, Ch04BossQuestion> reserve;
+
+  /// 固定文案（来自题库 JSON 的 texts）。
+  final Map<String, String> texts;
 
   /// 章 Boss 通过时回调一次（入口据此开放下一章，physics.md 第 3 节）。
   final VoidCallback? onPassed;
@@ -32,6 +36,13 @@ class _Ch04BossPageState extends State<Ch04BossPage> {
   _Phase _phase = _Phase.challenge;
   late Ch04BossAttempt _attempt = Ch04BossAttempt(widget.questions);
   int _index = 0;
+
+  /// 取文案并代入花括号占位符。
+  String _t(String key, [Map<String, Object> args = const {}]) {
+    var t = widget.texts[key]!;
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
 
   /// 本章目录项（第四章）：章名与章号标签读目录，不写死。
   CatalogUnit get _unit => PhysicsCatalog.current.unit(4);
@@ -101,7 +112,7 @@ class _Ch04BossPageState extends State<Ch04BossPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('${_unit.title} · 章 Boss')),
+      appBar: AppBar(title: Text(_t('title', {'unit': _unit.title}))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -121,7 +132,9 @@ class _Ch04BossPageState extends State<Ch04BossPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Boss 生命值 $hp / $ch04BossMaxHp（通过需造成 $ch04BossPassDamage 点伤害）'),
+        Text(
+          _t('hp', {'hp': hp, 'max': ch04BossMaxHp, 'pass': ch04BossPassDamage}),
+        ),
         const SizedBox(height: 6),
         LinearProgressIndicator(
           key: const Key('boss-hp'),
@@ -141,7 +154,7 @@ class _Ch04BossPageState extends State<Ch04BossPage> {
         _buildHpBar(context),
         const SizedBox(height: 16),
         Text(
-          '第 ${_index + 1} / ${widget.questions.length} 题',
+          _t('progress', {'n': _index + 1, 'total': widget.questions.length}),
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: 8),
@@ -156,7 +169,9 @@ class _Ch04BossPageState extends State<Ch04BossPage> {
         const SizedBox(height: 12),
         if (chosen != null) ...[
           Text(
-            q.judge(chosen) ? '命中！Boss 生命值减 1。' : '未命中。${q.explanation}',
+            q.judge(chosen)
+                ? _t('hit')
+                : _t('miss', {'explanation': q.explanation}),
             style: TextStyle(
               color: q.judge(chosen) ? Colors.green[800] : Colors.red[800],
             ),
@@ -164,7 +179,7 @@ class _Ch04BossPageState extends State<Ch04BossPage> {
           const SizedBox(height: 12),
           FilledButton(
             onPressed: _nextChallenge,
-            child: Text(isLast ? '查看结果' : '下一题'),
+            child: Text(_t(isLast ? 'result' : 'next')),
           ),
         ],
       ],
@@ -177,18 +192,18 @@ class _Ch04BossPageState extends State<Ch04BossPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Boss 未被击败：造成 ${_attempt.damage} / $ch04BossPassDamage 点伤害，未达通过门槛。',
+          _t('failed', {'damage': _attempt.damage, 'pass': ch04BossPassDamage}),
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 12),
-        Text('薄弱知识点：$names'),
+        Text(_t('weak', {'names': names})),
         const SizedBox(height: 8),
-        const Text('先完成补救关，每个薄弱知识点各答对一题，即可再次挑战。'),
+        Text(_t('failedHint')),
         const SizedBox(height: 16),
         FilledButton(
           key: const Key('boss-remediate'),
           onPressed: _startRemediation,
-          child: const Text('开始补救'),
+          child: Text(_t('startRemedy')),
         ),
       ],
     );
@@ -199,12 +214,12 @@ class _Ch04BossPageState extends State<Ch04BossPage> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text('补救完成，可以再次挑战 Boss。'),
+          Text(_t('remedyDone')),
           const SizedBox(height: 16),
           FilledButton(
             key: const Key('boss-retry'),
             onPressed: _restartBoss,
-            child: const Text('再次挑战 Boss'),
+            child: Text(_t('retryBoss')),
           ),
         ],
       );
@@ -216,7 +231,11 @@ class _Ch04BossPageState extends State<Ch04BossPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '补救 ${_remIndex + 1} / ${_remediation.length}：${q.point.title}',
+          _t('remProgress', {
+            'n': _remIndex + 1,
+            'total': _remediation.length,
+            'point': q.point.title,
+          }),
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: 8),
@@ -230,19 +249,19 @@ class _Ch04BossPageState extends State<Ch04BossPage> {
         ),
         const SizedBox(height: 12),
         if (chosen != null && correct) ...[
-          const Text('回答正确。', style: TextStyle(color: Colors.green)),
+          Text(_t('correct'), style: const TextStyle(color: Colors.green)),
           const SizedBox(height: 12),
-          FilledButton(onPressed: _nextRemediation, child: const Text('下一题')),
+          FilledButton(onPressed: _nextRemediation, child: Text(_t('next'))),
         ],
         if (chosen != null && !correct) ...[
           Text(
-            '未答对。${q.explanation}',
+            _t('wrong', {'explanation': q.explanation}),
             style: const TextStyle(color: Colors.red),
           ),
           const SizedBox(height: 12),
           FilledButton.tonal(
             onPressed: _retryRemediation,
-            child: const Text('再试一次'),
+            child: Text(_t('retryOne')),
           ),
         ],
       ],
@@ -254,13 +273,16 @@ class _Ch04BossPageState extends State<Ch04BossPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '击败 Boss！造成 ${_attempt.damage} 点伤害，通过${_unit.chapterLabel}章 Boss。',
+          _t('cleared', {
+            'damage': _attempt.damage,
+            'chapter': _unit.chapterLabel,
+          }),
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 16),
         FilledButton(
           onPressed: () => Navigator.of(context).maybePop(),
-          child: const Text('返回'),
+          child: Text(_t('back')),
         ),
       ],
     );
