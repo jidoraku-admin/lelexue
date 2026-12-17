@@ -1,0 +1,62 @@
+{
+  "edition": "pep",
+  "volume": "g3a",
+  "source": "人教版（PEP，主编吴欣）三年级上册（2022 年课标修订版） 各单元目标句型，仅记句型结构（___ 代替词汇），自写，不含对话与歌谣原文",
+  "status": "not_checked：未对照 PDF",
+  "units": {
+    "Unit 1": [
+      "Hello! / Hi!",
+      "Goodbye! / Bye!",
+      "What's your name?",
+      "I'm ___.",
+      "Nice to meet you.",
+      "Nice to meet you, too."
+    ],
+    "Unit 2": [
+      "This is my ___.",
+      "Nice to meet you.",
+      "Is this your ___?",
+      "Is that your ___?",
+      "Yes, it is.",
+      "No, it's my ___.",
+      "I have a ___."
+    ],
+    "Unit 3": [
+      "What's this?",
+      "It's a ___.",
+      "It's an ___.",
+      "Do you have a pet?",
+      "Yes, I do.",
+      "No, I don't.",
+      "I like ___.",
+      "I have a ___."
+    ],
+    "Unit 4": [
+      "Look at the ___.",
+      "I like the ___.",
+      "It's tall.",
+      "It's short.",
+      "It's green.",
+      "It's red.",
+      "It's yellow."
+    ],
+    "Unit 5": [
+      "What colour is it?",
+      "It's blue.",
+      "It's black.",
+      "It's white.",
+      "It's orange.",
+      "I like pink.",
+      "I like purple.",
+      "I like brown."
+    ],
+    "Unit 6": [
+      "How many?",
+      "I see three.",
+      "I see five.",
+      "I see seven.",
+      "I see ten.",
+      "One, two, three."
+    ]
+  }
+}
