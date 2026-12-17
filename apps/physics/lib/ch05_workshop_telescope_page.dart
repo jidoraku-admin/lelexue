@@ -1,6 +1,8 @@
 // 第五章工坊「制作望远镜」页面：搭建（DragBuildView）→ 预测物镜成像 → 调间距检验 → 归纳。
 // 无计时、答错不扣经验；情境为界面模拟，不做真实器件操作指导。
 import 'package:material_ui/material_ui.dart';
+
+import 'core/catalog.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/drag_build_view.dart';
@@ -52,7 +54,7 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('第五章 工坊 · ${_d.title}（3★）')),
+      appBar: AppBar(title: Text('${PhysicsCatalog.current.unit(5).chapterLabel} 工坊 · ${_d.title}（3★）')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

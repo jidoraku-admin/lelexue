@@ -2,6 +2,8 @@
 // 失败可撤回、清空、再挑战，不扣经验；无计时；预测提交后不可更改。
 import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'core/catalog.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -24,7 +26,7 @@ enum _Phase { intro, build, predict, test, sort, summary, done }
 
 class _Ch02WorkshopSoundproofPageState
     extends State<Ch02WorkshopSoundproofPage> {
-  static const _title = '第二章 声现象 · 工坊：隔音房间模型';
+  static String get _title => '${PhysicsCatalog.current.unit(2).title} · 工坊：隔音房间模型';
   SoundproofData? _data;
   Object? _error;
   _Phase _phase = _Phase.intro;
@@ -79,14 +81,14 @@ class _Ch02WorkshopSoundproofPageState
   Widget build(BuildContext context) {
     if (_error != null) {
       return Scaffold(
-        appBar: AppBar(title: const Text(_title)),
+        appBar: AppBar(title: Text(_title)),
         body: const Center(child: Text('关卡数据读取失败，请稍后再试。')),
       );
     }
     final d = _data;
     if (d == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text(_title)),
+        appBar: AppBar(title: Text(_title)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -206,7 +208,7 @@ class _Ch02WorkshopSoundproofPageState
         ]);
     }
     return Scaffold(
-      appBar: AppBar(title: const Text(_title)),
+      appBar: AppBar(title: Text(_title)),
       body: ListView(padding: const EdgeInsets.all(16), children: c),
     );
   }

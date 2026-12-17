@@ -4,6 +4,8 @@
 import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/catalog.dart';
+
 import 'ch02_pitch_observation.dart';
 import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
@@ -122,7 +124,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
     final all = _scenarios;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('第二章 声现象 · 音调（观测）'),
+        title: Text('${PhysicsCatalog.current.unit(2).title} · 音调（观测）'),
         actions: [
           TextButton(
             key: const Key('echo-story-open'),
