@@ -14,7 +14,7 @@ void main() {
     final name = 'ch${ch.toString().padLeft(2, '0')}';
     group('第 $ch 章学习数据', () {
       final data =
-          jsonDecode(File('assets/learn/$name.json').readAsStringSync())
+          jsonDecode(File('assets/pep/g8a/learn/$name.json').readAsStringSync())
               as Map<String, dynamic>;
       final lessons = (data['lessons'] as List).cast<Map<String, dynamic>>();
 

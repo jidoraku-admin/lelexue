@@ -12,7 +12,7 @@ import 'package:shared/animation/animation_impl.dart';
 // 含 PoC 不通过（无引擎后端、键未登记）时的 widget 回退路径（决定 0023 第 4 条）。
 void main() {
   final scenarios = parseObservationScenarios(
-    File('assets/data/ch01_observation.json').readAsStringSync(),
+    File('assets/pep/g8a/data/ch01_observation.json').readAsStringSync(),
   );
 
   Widget host(ObservationScenario s, AnimationService service) => MaterialApp(

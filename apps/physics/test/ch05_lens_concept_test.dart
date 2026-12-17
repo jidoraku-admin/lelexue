@@ -14,7 +14,7 @@ void main() {
   late List<ChoiceQuestion> ch05LensConceptQuestions;
   setUpAll(() {
     ch05LensConceptLevel = const ChoiceLevelLoader()
-        .parseLevel(File('assets/data/ch05-lens-concept.json').readAsStringSync());
+        .parseLevel(File('assets/pep/g8a/data/ch05-lens-concept.json').readAsStringSync());
     ch05LensConceptQuestions = ch05LensConceptLevel.questions;
   });
 

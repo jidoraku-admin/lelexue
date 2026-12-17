@@ -1,5 +1,6 @@
 // 学习关「sim」屏（PH-IN-15）：把第一章观测关的斜面小车模拟前移为只读学习屏。
 // 只读：不判星、不产生掌握事件，不调用任何进度回调；原观测关页面与判星逻辑不变。
+import '../core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 
@@ -7,8 +8,8 @@ import '../ch01_observation.dart';
 import '../ch01_observation_sim.dart';
 
 /// 学习屏可嵌入的模拟 id 对应的观测数据文件；未登记的 id 只显示文字。
-const Map<String, String> kLearnSimAssets = {
-  'ch01_observation_slope': 'assets/data/ch01_observation.json',
+Map<String, String> get kLearnSimAssets => {
+  'ch01_observation_slope': physicsData('ch01_observation.json'),
 };
 
 class LearnSimView extends StatefulWidget {

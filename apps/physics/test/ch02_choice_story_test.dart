@@ -9,8 +9,8 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   const cases = [
-    ('assets/data/ch02-sound-concept.json', 0, '山谷无声'),
-    ('assets/data/ch02-sound-application.json', 2, '回声迷路'),
+    ('assets/pep/g8a/data/ch02-sound-concept.json', 0, '山谷无声'),
+    ('assets/pep/g8a/data/ch02-sound-application.json', 2, '回声迷路'),
   ];
   for (final c in cases) {
     final path = c.$1;
@@ -31,7 +31,7 @@ void main() {
 
   testWidgets('未传故事段时不显示入口', (tester) async {
     final level = ChoiceLevelLoader().parseLevel(
-      File('assets/data/ch02-sound-concept.json').readAsStringSync(),
+      File('assets/pep/g8a/data/ch02-sound-concept.json').readAsStringSync(),
     );
     await tester.pumpWidget(MaterialApp(home: ChoiceLevelPage(level: level)));
     expect(find.byKey(const Key('echo-story-open')), findsNothing);
@@ -39,7 +39,7 @@ void main() {
 
   testWidgets('挂接故事的关卡约 20 分钟后出现休息提示', (tester) async {
     final level = ChoiceLevelLoader().parseLevel(
-      File('assets/data/ch02-sound-concept.json').readAsStringSync(),
+      File('assets/pep/g8a/data/ch02-sound-concept.json').readAsStringSync(),
     );
     await tester.pumpWidget(MaterialApp(
       home: ChoiceLevelPage(level: level, story: echoStory[0]),

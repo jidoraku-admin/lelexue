@@ -21,7 +21,7 @@ class ReviewChapter {
   final String unit;
 }
 
-const reviewChapters = <ReviewChapter>[
+List<ReviewChapter> get reviewChapters => <ReviewChapter>[
   ReviewChapter('第一章 复习', ch01ReviewAsset, 'ch01'),
   ReviewChapter('第二章 复习', ch02ReviewAsset, 'ch02'),
   ReviewChapter('第三章 复习', ch03ReviewAsset, 'ch03'),

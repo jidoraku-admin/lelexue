@@ -9,7 +9,7 @@ import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 final level = parseSublimationLevel(
-  File('assets/data/ch03-sublimation-concept.json').readAsStringSync(),
+  File('assets/pep/g8a/data/ch03-sublimation-concept.json').readAsStringSync(),
 );
 final ch03SublimationSortQuestions = level.sorts;
 final ch03SublimationChoice = level.choice;
@@ -53,7 +53,7 @@ void main() {
     );
     expect(
       () => parseSublimationLevel(
-        File('assets/data/ch03-sublimation-concept.json')
+        File('assets/pep/g8a/data/ch03-sublimation-concept.json')
             .readAsStringSync()
             .replaceFirst('"answer": 3', '"answer": 9'),
       ),

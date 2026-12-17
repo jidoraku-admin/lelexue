@@ -2,12 +2,13 @@
 //
 // 依据：docs/product/physics.md §2.1 第 5 条；题量定为每次 3 个知识点 × 每点 2 题。
 // 只做选题，不做调度：哪些知识点到期由 [PhysicsReviewBook.planToday] 决定（PH-113-a）。
+import '../core/physics_assets.dart';
 import 'package:shared/spaced_review/spaced_review.dart';
 
 import '../data/question_bank.dart';
 
 /// 第一章复习题库文件。
-const ch01ReviewAsset = 'assets/data/ch01-review.json';
+String get ch01ReviewAsset => physicsData('ch01-review.json');
 
 /// 一张复习卡：一个知识点及其题目。
 class ReviewCard {
@@ -32,19 +33,19 @@ class ReviewSession {
 }
 
 /// 第二章复习题库文件（PH-205，物理-31）。
-const ch02ReviewAsset = 'assets/data/ch02-review.json';
+String get ch02ReviewAsset => physicsData('ch02-review.json');
 
 /// 第三章复习题库文件（PH-306，物理-65）。
-const ch03ReviewAsset = 'assets/data/ch03-review.json';
+String get ch03ReviewAsset => physicsData('ch03-review.json');
 
 /// 第四章复习题库文件（PH-406，物理-68）。
-const ch04ReviewAsset = 'assets/data/ch04-review.json';
+String get ch04ReviewAsset => physicsData('ch04-review.json');
 
 /// 第五章复习题库文件（PH-504，物理-41）。
-const ch05ReviewAsset = 'assets/data/ch05-review.json';
+String get ch05ReviewAsset => physicsData('ch05-review.json');
 
 /// 第六章复习题库文件（PH-605）。
-const ch06ReviewAsset = 'assets/data/ch06-review.json';
+String get ch06ReviewAsset => physicsData('ch06-review.json');
 
 /// 复习题选取，按章注入知识点名称（名称来自知识点表数据，PH-IN-23）。
 class ReviewSelector {

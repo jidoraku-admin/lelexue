@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'support/ch01_fixture.dart';
 
 // PH-101-c：P1 数据化后的首关流程（widget 测试）。
-// 题目来自 assets/data/ch01-p1-ruler.json；测试视口 800×600，刻度尺宽 768，1 cm = 76.8 px。
+// 题目来自 assets/pep/g8a/data/ch01-p1-ruler.json；测试视口 800×600，刻度尺宽 768，1 cm = 76.8 px。
 const double _pxPerCm = 76.8;
 
 Finder _ruler() => find

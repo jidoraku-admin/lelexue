@@ -313,7 +313,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       return;
     }
     if (!mounted) return;
-    // 回声山谷故事读自 assets/data/story-ch02-echo.json（PH-IN-24）；读取失败则不挂故事。
+    // 回声山谷故事读自 assets/pep/g8a/data/story-ch02-echo.json（PH-IN-24）；读取失败则不挂故事。
     List<StorySegment>? echo;
     if (entry.id.startsWith('ch02-')) {
       try {
@@ -323,7 +323,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       }
       if (!mounted) return;
     }
-    // 镜子迷宫、第五、六章故事读自 assets/data/story-*.json（PH-IN-24）；读取失败则不挂故事。
+    // 镜子迷宫、第五、六章故事读自 assets/pep/g8a/data/story-*.json（PH-IN-24）；读取失败则不挂故事。
     List<StorySegment>? chapterStory;
     if (entry.id.startsWith('ch04-') || entry.id.startsWith('ch05-') || entry.id.startsWith('ch06-')) {
       try {
@@ -775,7 +775,7 @@ class _TelescopeLoader extends StatelessWidget {
   Widget build(BuildContext context) {
     return FutureBuilder<TelescopeData>(
       future: DefaultAssetBundle.of(context)
-          .loadString('assets/data/ch05-workshop-telescope.json')
+          .loadString(physicsData('ch05-workshop-telescope.json'))
           .then(parseTelescopeData),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
@@ -843,7 +843,7 @@ class _Ch01ObservationLoader extends StatelessWidget {
   Widget build(BuildContext context) {
     return FutureBuilder<List<ObservationScenario>>(
       future: DefaultAssetBundle.of(context)
-          .loadString('assets/data/ch01_observation.json')
+          .loadString(physicsData('ch01_observation.json'))
           .then(parseObservationScenarios),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
@@ -869,34 +869,34 @@ final Map<String, Widget Function()> _pageRegistry = {
   'ch01_observation': () => const _Ch01ObservationLoader(),
   'ch02_pitch_observation': () => const Ch02PitchObservationPage(),
   'ch02_workshop_soundproof': () => const Ch02WorkshopSoundproofPage(),
-  'ch03_temperature': () => const _AssetLoader<ChoiceLevel>(
-    asset: 'assets/data/ch03-temperature-concept.json',
+  'ch03_temperature': () => _AssetLoader<ChoiceLevel>(
+    asset: physicsData('ch03-temperature-concept.json'),
     parse: _parseChoiceLevel,
     pageOf: _buildTemperature,
   ),
   'ch03_melting_series': () => const Ch03MeltingSeriesPage(),
   'ch03_boiling_observation': () => const Ch03BoilingObservationPage(),
-  'ch03_sublimation': () => const _AssetLoader<SublimationLevel>(
-    asset: 'assets/data/ch03-sublimation-concept.json',
+  'ch03_sublimation': () => _AssetLoader<SublimationLevel>(
+    asset: physicsData('ch03-sublimation-concept.json'),
     parse: parseSublimationLevel,
     pageOf: _buildSublimation,
   ),
   'ch03_workshop_kitchen': () => const Ch03WorkshopKitchenPage(),
   'ch04_straight_light_series': () => const Ch04StraightLightSeriesPage(),
-  'ch04_reflection_observation': () => const _AssetLoader<ReflectionData>(
-    asset: 'assets/data/ch04-observation-reflection.json',
+  'ch04_reflection_observation': () => _AssetLoader<ReflectionData>(
+    asset: physicsData('ch04-observation-reflection.json'),
     parse: parseReflectionData,
     pageOf: _buildReflection,
   ),
   'ch04_mirror_image_series': () => const Ch04MirrorImageSeriesPage(),
   'ch04_refraction_series': () => const Ch04RefractionSeriesPage(),
-  'ch05_lens_concept': () => const _AssetLoader<ChoiceLevel>(
-    asset: 'assets/data/ch05-lens-concept.json',
+  'ch05_lens_concept': () => _AssetLoader<ChoiceLevel>(
+    asset: physicsData('ch05-lens-concept.json'),
     parse: _parseChoiceLevel,
     pageOf: _buildLensConcept,
   ),
-  'ch05_lens_image_observation': () => const _AssetLoader<LensData>(
-    asset: 'assets/data/ch05-observation-lens-image.json',
+  'ch05_lens_image_observation': () => _AssetLoader<LensData>(
+    asset: physicsData('ch05-observation-lens-image.json'),
     parse: parseLensData,
     pageOf: _buildLens,
   ),

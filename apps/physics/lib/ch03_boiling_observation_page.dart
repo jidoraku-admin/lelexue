@@ -30,7 +30,7 @@ class _Ch03BoilingObservationPageState
     super.initState();
     _obs = widget.observation;
     if (_obs == null) {
-      loadPhysicsString('assets/data/ch03-boiling-observation.json')
+      loadPhysicsString(physicsData('ch03-boiling-observation.json'))
           .then((s) {
             if (mounted) setState(() => _obs = BoilingObservation.parse(s));
           })

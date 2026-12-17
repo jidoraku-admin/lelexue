@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   final scenarios = parseLightScenarios(
-    File('assets/data/ch04-straight-light-observation.json').readAsStringSync(),
+    File('assets/pep/g8a/data/ch04-straight-light-observation.json').readAsStringSync(),
   );
 
   test('5 道小题，孔位合法，出现与不出现都有', () {
@@ -77,7 +77,7 @@ void main() {
   });
 
   testWidgets('整关 5 题全对得 1★', (tester) async {
-    final src = File('assets/data/ch04-straight-light-observation.json')
+    final src = File('assets/pep/g8a/data/ch04-straight-light-observation.json')
         .readAsStringSync();
     await tester.pumpWidget(
       MaterialApp(home: Ch04StraightLightSeriesPage(source: src)),

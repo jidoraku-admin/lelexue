@@ -6,7 +6,7 @@ import 'package:lelexue_physics/core/editions.dart';
 
 void main() {
   final ed = PhysicsEditions.parse(
-    File('assets/data/editions.json').readAsStringSync(),
+    File('assets/editions.json').readAsStringSync(),
   );
 
   test('默认册与缺省参数指向已发布目录，且文件存在', () {
@@ -42,7 +42,7 @@ void main() {
         return File(a).readAsStringSync();
       },
     );
-    expect(reads, ['assets/data/editions.json', 'assets/data/catalog.json']);
+    expect(reads, ['assets/editions.json', 'assets/pep/g8a/data/catalog.json']);
     expect(c.unitCount, greaterThan(0));
     if (saved != null) PhysicsCatalog.current = saved;
   });

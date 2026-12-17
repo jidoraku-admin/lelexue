@@ -40,7 +40,7 @@ class _Ch06DensityObservationPageState
     if (widget.source != null) {
       _data = parseDensityData(widget.source!);
     } else {
-      loadPhysicsString('assets/data/ch06-observation-density.json')
+      loadPhysicsString(physicsData('ch06-observation-density.json'))
           .then((s) {
             if (mounted) setState(() => _data = parseDensityData(s));
           })

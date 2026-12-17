@@ -13,7 +13,7 @@ class EditionVolume {
 class PhysicsEditions {
   PhysicsEditions._(this.defaultEdition, this.defaultVolume, this.volumes);
 
-  static const editionsAsset = 'assets/data/editions.json';
+  static const editionsAsset = 'assets/editions.json';
 
   final String defaultEdition;
   final String defaultVolume;

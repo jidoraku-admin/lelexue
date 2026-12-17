@@ -67,14 +67,21 @@ class CatalogUnit {
 }
 
 class PhysicsCatalog {
-  PhysicsCatalog._(this.edition, this.volume, this.levelsIndex, this.units);
+  PhysicsCatalog._(
+    this.edition,
+    this.volume,
+    this.root,
+    this.levelsIndex,
+    this.units,
+  );
 
   final String edition;
   final String volume;
+
+  /// 本册资源根目录（以 / 结尾），如 `assets/<版本>/<册>/`；题库、学习数据路径由它拼出。
+  final String root;
   final String levelsIndex;
   final List<CatalogUnit> units;
-
-  static const catalogAsset = 'assets/data/catalog.json';
 
   static PhysicsCatalog? _current;
 
@@ -149,7 +156,8 @@ class PhysicsCatalog {
     return PhysicsCatalog._(
       m['edition'] as String,
       m['volume'] as String,
-      (m['levelsIndex'] as String?) ?? 'assets/data/levels.json',
+      m['root'] as String,
+      m['levelsIndex'] as String,
       units,
     );
   }
