@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// CH-50-d（语文-155）：第 2–8 单元剧情正文用字与配音稿核对。
 void main() {
   final story = jsonDecode(
-    File('$testDocsDataDir/chinese-story-u2-u8.json').readAsStringSync(),
+    File(testStoryU2U8Path).readAsStringSync(),
   ) as Map<String, dynamic>;
   final lists = jsonDecode(
     File(testCharListsPath).readAsStringSync(),
