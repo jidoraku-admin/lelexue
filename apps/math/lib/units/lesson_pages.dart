@@ -306,11 +306,11 @@ class _LessonListPageState extends State<LessonListPage> {
   }
 }
 
-/// 学习数据里的课编号，对齐 [LessonSpec]：`math.g3.v1.uNN.lNN`。
+/// 学习数据里的课编号，对齐 [LessonSpec]：`<目录 kpPrefix>.uNN.lNN`。
 String learnLessonId(LessonSpec l) {
   final u = l.unitNo.toString().padLeft(2, '0');
   final n = l.lessonNo.toString().padLeft(2, '0');
-  return 'math.g3.v1.u$u.l$n';
+  return '${l.kpPrefix}.u$u.l$n';
 }
 
 /// 课页：第一步是「学」，学完后开放该课的掌握步骤按钮（有题才显示）。
