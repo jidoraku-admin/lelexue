@@ -122,11 +122,7 @@ void main() {
     await tester.tap(card(r.hand.firstWhere((c) => c.key != r.start.key).id));
     await tester.pump();
     expect(find.text('接错 1 次'), findsOneWidget);
-    for (final c in r.hand.where((c) => c.key == r.start.key)) {
-      await tester.tap(card(c.id));
-      await tester.pump();
-    }
-    await tester.tap(find.byKey(const ValueKey('chain-next')));
+    await tester.tap(find.byKey(const ValueKey('chain-continue')));
     await tester.pump();
     expect(find.text('接错 0 次'), findsOneWidget);
     expect(find.text('点一点含有接龙字的词语'), findsOneWidget);

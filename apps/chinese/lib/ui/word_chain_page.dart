@@ -38,6 +38,10 @@ class _WordChainPageState extends State<WordChainPage> {
   static const _prompt = '点一点含有接龙字的词语';
 
   int _roundIndex = 0;
+
+  /// 本组出题队列；答错讲解点「继续」后，该题移到队尾再出一次（CH-RV-92 A2，每题只移一次）。
+  late final List<WordChainRound> _queue = List.of(widget.rounds);
+  final Set<String> _requeued = {};
   late WordChainSession _session = _open();
   String _feedback = _prompt;
   bool _wrongNow = false;
@@ -46,9 +50,9 @@ class _WordChainPageState extends State<WordChainPage> {
   final Set<String> _learned = {};
 
   WordChainSession _open() =>
-      WordChainSession(widget.rounds[_roundIndex], widget.onAnswer);
+      WordChainSession(_queue[_roundIndex], widget.onAnswer);
 
-  bool get _last => _roundIndex + 1 >= widget.rounds.length;
+  bool get _last => _roundIndex + 1 >= _queue.length;
 
   Timer? _autoNext;
 
@@ -64,11 +68,11 @@ class _WordChainPageState extends State<WordChainPage> {
   void _tap(int index) {
     setState(() {
       final ok = _session.play(index);
-      _feedback = ok ? '接上了！' : '再看看接龙字';
+      _feedback = ok ? '接上了！' : '这个词不含接龙字，先看讲解，点「继续」稍后再来一次';
       _wrongNow = !ok;
     });
     if (_session.finished) {
-      _learned.add(widget.rounds[_roundIndex].start.key);
+      _learned.add(_queue[_roundIndex].start.key);
     }
     if (_session.finished && _last) widget.onComplete?.call();
     if (_session.finished && !_last) {
@@ -78,6 +82,16 @@ class _WordChainPageState extends State<WordChainPage> {
         if (mounted && _roundIndex + 1 == next) _goto(next);
       });
     }
+  }
+
+  /// 答错讲解点「继续」：该题移到队尾再出（已在队尾或已移过则原题重开）。
+  void _continueAfterWrong() {
+    final round = _queue[_roundIndex];
+    if (!_last && _requeued.add(round.id)) {
+      _queue.removeAt(_roundIndex);
+      _queue.add(round);
+    }
+    _goto(_roundIndex);
   }
 
   void _goto(int roundIndex) {
@@ -92,7 +106,7 @@ class _WordChainPageState extends State<WordChainPage> {
 
   @override
   Widget build(BuildContext context) {
-    final round = widget.rounds[_roundIndex];
+    final round = _queue[_roundIndex];
     final done = _session.finished;
     return Scaffold(
       appBar: AppBar(
@@ -111,7 +125,7 @@ class _WordChainPageState extends State<WordChainPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              '第 ${_roundIndex + 1}/${widget.rounds.length} 题 · 接龙字「${round.start.key}」',
+              '第 ${_roundIndex + 1}/${_queue.length} 题 · 接龙字「${round.start.key}」',
               key: const ValueKey('chain-title'),
               style: Theme.of(context).textTheme.titleLarge,
             ),
@@ -123,7 +137,14 @@ class _WordChainPageState extends State<WordChainPage> {
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             Text(_feedback, key: const ValueKey('chain-feedback')),
-            if (_wrongNow) const BackToLearnButton(kind: 'word'),
+            if (_wrongNow) ...[
+              const BackToLearnButton(kind: 'word'),
+              FilledButton(
+                key: const ValueKey('chain-continue'),
+                onPressed: _continueAfterWrong,
+                child: const Text('继续'),
+              ),
+            ],
             Text(
               '接错 ${_session.mistakes} 次',
               key: const ValueKey('chain-mistakes'),
@@ -136,7 +157,7 @@ class _WordChainPageState extends State<WordChainPage> {
                 for (var i = 0; i < _session.hand.length; i++)
                   ElevatedButton(
                     key: ValueKey('chain-card-${_session.hand[i].item.id}'),
-                    onPressed: done ? null : () => _tap(i),
+                    onPressed: (done || _wrongNow) ? null : () => _tap(i),
                     child: Text(
                       _session.hand[i].item.prompt,
                       style: const TextStyle(fontSize: 24),

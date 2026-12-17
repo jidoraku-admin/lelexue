@@ -1,5 +1,19 @@
 {
   "id": "ch06-observation-density",
+  "texts": {
+    "pageTitle": "测量密度（观测）",
+    "predPrompt": "预测 {n}/{total}：{q}",
+    "predRight": "预测正确。",
+    "predWrong": "与答案不一致，再想想，不扣经验。正确答案：{answer}。",
+    "next": "下一步",
+    "sortPrompt": "排序 {n}/{total}（{stars}）：{story}",
+    "sortHint": "点选两项互换，或拖动调整顺序，排好后点「检查」。无时间限制。",
+    "conclusion": "对照读数：{text}",
+    "continue": "继续",
+    "doneTitle": "观测关完成！",
+    "doneScore": "预测答对 {ok}/{total} 题；排序 {sorts} 题全部排对。",
+    "takeaway": "密度由质量和体积算出，测量步骤的先后会影响结果的准确。"
+  },
   "predictions": [
     {"q": "要测出一块石头的密度，需要测哪两个量？", "options": ["质量和体积", "只测质量", "只测体积"], "answer": 0},
     {"q": "量筒读数时，视线应与哪里相平？", "options": ["凹液面的最低处", "量筒口", "量筒外壁刻度的上沿"], "answer": 0},
