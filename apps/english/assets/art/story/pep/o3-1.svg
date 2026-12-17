@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><title>院子里来了毛茸茸的小动物客人</title>
+<rect width="1280" height="720" fill="#e3f4fb"/><rect y="520" width="1280" height="200" fill="#9fd77e"/>
+<g stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="40" y="400" width="40" height="150" fill="#c98f55"/><rect x="140" y="400" width="40" height="150" fill="#c98f55"/><rect x="240" y="400" width="40" height="150" fill="#c98f55"/><rect x="340" y="400" width="40" height="150" fill="#c98f55"/>
+<path d="M20 430 H400" fill="none"/>
+<g transform="translate(560 520) scale(1.3)"><ellipse cx="-14" cy="-90" rx="12" ry="40" fill="#f3e6d6"/><ellipse cx="22" cy="-90" rx="12" ry="40" fill="#f3e6d6"/><ellipse cx="0" cy="20" rx="50" ry="42" fill="#f3e6d6"/><circle cx="0" cy="-30" r="38" fill="#f3e6d6"/><circle cx="-14" cy="-34" r="6" fill="#2b2118"/><circle cx="16" cy="-34" r="6" fill="#2b2118"/><ellipse cx="1" cy="-20" rx="6" ry="4" fill="#f28fa5"/><circle cx="52" cy="30" r="14" fill="#fff"/></g>
+<g transform="translate(780 600) scale(1.2)"><circle cx="0" cy="0" r="40" fill="#ffd84a"/><circle cx="-14" cy="-8" r="5" fill="#2b2118"/><circle cx="14" cy="-8" r="5" fill="#2b2118"/><path d="M-8 6 L8 6 L0 18 Z" fill="#f28a30"/></g>
+<g transform="translate(1000 540) scale(1.1)"><circle cx="-30" cy="0" r="34" fill="#fff"/><circle cx="10" cy="-10" r="38" fill="#fff"/><circle cx="40" cy="10" r="32" fill="#fff"/><ellipse cx="60" cy="-10" rx="26" ry="30" fill="#5a4636"/><circle cx="58" cy="-16" r="4" fill="#fff"/><circle cx="72" cy="-16" r="4" fill="#fff"/></g>
+<g transform="translate(80 330) scale(1.6)">
+<path d="M150 170 C205 165 215 110 190 80 C180 95 170 110 165 130 C160 85 150 60 120 58 C150 75 150 120 140 150 Z" fill="#d9864a"/>
+<ellipse cx="105" cy="158" rx="46" ry="38" fill="#e8995a"/><ellipse cx="105" cy="164" rx="24" ry="22" fill="#fbe3c0"/>
+<circle cx="66" cy="50" r="22" fill="#e8995a"/><circle cx="66" cy="52" r="11" fill="#f7b98c"/>
+<circle cx="142" cy="50" r="22" fill="#e8995a"/><circle cx="142" cy="52" r="11" fill="#f7b98c"/>
+<circle cx="104" cy="92" r="46" fill="#e8995a"/>
+<ellipse cx="86" cy="88" rx="13" ry="16" fill="#fff"/><ellipse cx="122" cy="88" rx="13" ry="16" fill="#fff"/>
+<circle cx="89" cy="92" r="7" fill="#2b2118"/><circle cx="125" cy="92" r="7" fill="#2b2118"/>
+<ellipse cx="104" cy="108" rx="6" ry="4.5" fill="#2b2118"/>
+<rect x="101" y="118" width="6" height="10" rx="2" fill="#fff" stroke-width="3"/>
+<circle cx="66" cy="150" r="10" fill="#fbe3c0"/><circle cx="146" cy="150" r="10" fill="#fbe3c0"/></g>
+</g>
+</svg>

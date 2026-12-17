@@ -163,11 +163,11 @@ void main() {
     });
   });
 
-  test('pubspec 已登记 assets/tongbian/g3a/voice/ 各章目录', () {
+  test('pubspec 已登记册目录下 voice/ 各章目录', () {
     final p = File('pubspec.yaml').readAsStringSync();
     for (final ch in voiceChapters.keys) {
       expect(
-        p.contains('- assets/tongbian/g3a/voice/$ch/'),
+        p.contains('- $testVolumeDir/voice/$ch/'),
         isTrue,
         reason: ch,
       );
