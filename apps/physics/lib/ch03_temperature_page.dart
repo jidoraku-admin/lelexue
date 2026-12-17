@@ -9,9 +9,15 @@ class Ch03TemperaturePage extends StatefulWidget {
   const Ch03TemperaturePage({
     super.key,
     required this.questions,
+    required this.correctFeedback,
+    required this.wrongFeedback,
   });
 
   final List<ChoiceQuestion> questions;
+
+  /// 答对 / 答错的反馈文案，来自关卡数据 feedback 字段。
+  final String correctFeedback;
+  final String wrongFeedback;
 
   @override
   State<Ch03TemperaturePage> createState() => _Ch03TemperaturePageState();
@@ -39,10 +45,6 @@ class _Ch03TemperaturePageState extends State<Ch03TemperaturePage> {
       _chosen = null;
     });
   }
-
-  static String feedbackFor({required bool correct}) => correct
-      ? '回答正确。灯灯：「温度计靠液体热胀冷缩来显示冷热，标尺要先定好标准点。」'
-      : '灯灯：「你觉得是哪里不一样？想想温度计是靠什么变化来显示温度的。」';
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +83,7 @@ class _Ch03TemperaturePageState extends State<Ch03TemperaturePage> {
         const SizedBox(height: 4),
         if (chosen != null)
           Text(
-            feedbackFor(correct: correct),
+            correct ? widget.correctFeedback : widget.wrongFeedback,
             style: TextStyle(
               color: correct ? Colors.green[800] : Colors.red[800],
             ),
