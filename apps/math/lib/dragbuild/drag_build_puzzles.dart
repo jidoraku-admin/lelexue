@@ -1,159 +1,73 @@
-// 第 1 单元方块搭建首批题目（设计稿 §三：A、B、D 各 5 题，C 后续）。
+// 方块搭建题目（设计稿 §三：A、B、D 各 5 题，C 后续）。
+// MA-49-c：题目改为数据，放在 <版本>/<册>/build_puzzles.json，由目录加载；
+// 代码不再写死版本、册别、单元与题目内容。每题至少存在一种合法摆法（测试中穷举验证）。
+import 'dart:convert';
+
+import '../catalog/math_catalog.dart';
 import 'drag_build_math.dart';
 
-const _k = 'math.g3.v1.u01';
-const _front = '先想想从正面看，每一列最高是几块。';
+/// 当前目录的搭建题（目录未装好会抛 [StateError]）。
+List<BuildPuzzle> get buildPuzzles => MathCatalogRegistry.current.buildPuzzles;
 
-List<bool> _top(List<int> h) => topView(h);
+/// 解析 build_puzzles.json；题目 id、知识点编号按 [kpPrefix] 与 unitNo 补全为
+/// `<前缀>.uNN.<id>`、`<前缀>.uNN.<kp>`。格式不对时抛 [FormatException]。
+List<BuildPuzzle> parseBuildPuzzles(String json, String kpPrefix) {
+  final root = jsonDecode(json);
+  if (root is! Map<String, dynamic>) {
+    throw const FormatException('build_puzzles 根节点必须是对象');
+  }
+  final unitNo = root['unitNo'];
+  final raw = root['puzzles'];
+  if (unitNo is! int || raw is! List) {
+    throw const FormatException('build_puzzles 缺少 unitNo 或 puzzles');
+  }
+  final base = '$kpPrefix.u${unitNo.toString().padLeft(2, '0')}';
+  List<int> ints(Object? v, String what) {
+    if (v is! List || v.any((e) => e is! int)) {
+      throw FormatException('$what 必须是整数列表');
+    }
+    return [for (final e in v) e as int];
+  }
 
-/// 每题至少存在一种合法摆法（测试中穷举验证）。
-final List<BuildPuzzle> unit01BuildPuzzles = [
-  // A 照图搭（正面）
-  const BuildPuzzle(
-    id: '$_k.build.a1',
-    kind: BuildKind.a,
-    level: 1,
-    knowledgePointId: '$_k.k001',
-    prompt: '从正面看是这样，搭出一种摆法。',
-    front: [1, 0, 0],
-    hint: _front,
-  ),
-  const BuildPuzzle(
-    id: '$_k.build.a2',
-    kind: BuildKind.a,
-    level: 1,
-    knowledgePointId: '$_k.k001',
-    prompt: '从正面看是这样，搭出一种摆法。',
-    front: [1, 2, 0],
-    hint: _front,
-  ),
-  const BuildPuzzle(
-    id: '$_k.build.a3',
-    kind: BuildKind.a,
-    level: 2,
-    knowledgePointId: '$_k.k002',
-    prompt: '从正面看是这样，搭出一种摆法。',
-    front: [2, 1, 2],
-    hint: _front,
-  ),
-  const BuildPuzzle(
-    id: '$_k.build.a4',
-    kind: BuildKind.a,
-    level: 2,
-    knowledgePointId: '$_k.k002',
-    prompt: '从正面看是这样，搭出一种摆法。',
-    front: [3, 2, 1],
-    hint: _front,
-  ),
-  const BuildPuzzle(
-    id: '$_k.build.a5',
-    kind: BuildKind.a,
-    level: 3,
-    knowledgePointId: '$_k.k002',
-    prompt: '从正面看是这样，搭出一种摆法。',
-    front: [3, 1, 3],
-    hint: _front,
-  ),
-  // B 三视图配搭（正面 + 上面 / 左面）
-  BuildPuzzle(
-    id: '$_k.build.b1',
-    kind: BuildKind.b,
-    level: 1,
-    knowledgePointId: '$_k.k003',
-    prompt: '从正面和上面看都是这样，搭出一种摆法。',
-    front: const [1, 1, 0],
-    top: _top(const [1, 1, 0, 0, 0, 0, 0, 0, 0]),
-    hint: '先想想从上面看是几行。',
-  ),
-  BuildPuzzle(
-    id: '$_k.build.b2',
-    kind: BuildKind.b,
-    level: 2,
-    knowledgePointId: '$_k.k003',
-    prompt: '从正面和上面看都是这样，搭出一种摆法。',
-    front: const [2, 1, 0],
-    top: _top(const [2, 1, 0, 1, 0, 0, 0, 0, 0]),
-    hint: '先想想从上面看是几行。',
-  ),
-  BuildPuzzle(
-    id: '$_k.build.b3',
-    kind: BuildKind.b,
-    level: 2,
-    knowledgePointId: '$_k.k004',
-    prompt: '从正面和上面看都是这样，搭出一种摆法。',
-    front: const [1, 2, 1],
-    top: _top(const [1, 2, 1, 0, 1, 0, 0, 0, 0]),
-    hint: '先想想从上面看是几行。',
-  ),
-  BuildPuzzle(
-    id: '$_k.build.b4',
-    kind: BuildKind.b,
-    level: 3,
-    knowledgePointId: '$_k.k004',
-    prompt: '从正面和上面看都是这样，搭出一种摆法。',
-    front: const [3, 1, 2],
-    top: _top(const [3, 1, 2, 1, 0, 1, 0, 0, 0]),
-    hint: '先想想从上面看是几行。',
-  ),
-  BuildPuzzle(
-    id: '$_k.build.b5',
-    kind: BuildKind.b,
-    level: 3,
-    knowledgePointId: '$_k.k005',
-    prompt: '从正面和左面看都是这样，搭出一种摆法。',
-    front: const [2, 2, 1],
-    left: const [2, 2, 0],
-    hint: '先想想从左面看，每一行最高是几块。',
-  ),
-  // D 改一块（只改一格，使正面看到的图变成目标）
-  const BuildPuzzle(
-    id: '$_k.build.d1',
-    kind: BuildKind.d,
-    level: 1,
-    knowledgePointId: '$_k.k004',
-    prompt: '只改一摞，让从正面看变成这样。',
-    front: [1, 1, 0],
-    initial: [1, 0, 0, 0, 0, 0, 0, 0, 0],
-    hint: '先想想哪一列要变。',
-  ),
-  const BuildPuzzle(
-    id: '$_k.build.d2',
-    kind: BuildKind.d,
-    level: 1,
-    knowledgePointId: '$_k.k004',
-    prompt: '只改一摞，让从正面看变成这样。',
-    front: [2, 0, 0],
-    initial: [1, 0, 0, 0, 0, 0, 0, 0, 0],
-    hint: '先想想哪一列要变。',
-  ),
-  const BuildPuzzle(
-    id: '$_k.build.d3',
-    kind: BuildKind.d,
-    level: 2,
-    knowledgePointId: '$_k.k005',
-    prompt: '只改一摞，让从正面看变成这样。',
-    front: [2, 1, 1],
-    initial: [2, 1, 0, 0, 0, 0, 0, 0, 0],
-    hint: '先想想哪一列要变。',
-  ),
-  const BuildPuzzle(
-    id: '$_k.build.d4',
-    kind: BuildKind.d,
-    level: 2,
-    knowledgePointId: '$_k.k005',
-    prompt: '只改一摞，让从正面看变成这样。',
-    front: [1, 2, 2],
-    initial: [1, 2, 0, 0, 0, 0, 0, 0, 0],
-    hint: '先想想哪一列要变。',
-  ),
-  const BuildPuzzle(
-    id: '$_k.build.d5',
-    kind: BuildKind.d,
-    level: 3,
-    knowledgePointId: '$_k.k005',
-    prompt: '只改一摞，让从正面看变成这样。',
-    front: [3, 2, 1],
-    initial: [3, 2, 0, 0, 0, 0, 0, 0, 0],
-    hint: '先想想哪一列要变。',
-  ),
-];
+  final seen = <String>{};
+  final out = <BuildPuzzle>[];
+  for (final p in raw) {
+    if (p is! Map<String, dynamic>) {
+      throw const FormatException('puzzle 必须是对象');
+    }
+    final id = p['id'];
+    final kind = p['kind'];
+    final level = p['level'];
+    final kp = p['kp'];
+    final prompt = p['prompt'];
+    if (id is! String ||
+        kind is! String ||
+        level is! int ||
+        kp is! String ||
+        prompt is! String) {
+      throw const FormatException('puzzle 缺少 id/kind/level/kp/prompt');
+    }
+    if (!seen.add(id)) throw FormatException('搭建题 id 重复：$id');
+    if (level < 1 || level > 3) throw FormatException('$id 的 level 须为 1–3');
+    final k = BuildKind.values.where((e) => e.name == kind);
+    if (k.isEmpty) throw FormatException('$id 的 kind 未知：$kind');
+    final top = p['topHeights'];
+    final left = p['left'];
+    final initial = p['initial'];
+    out.add(
+      BuildPuzzle(
+        id: '$base.$id',
+        kind: k.first,
+        level: level,
+        knowledgePointId: '$base.$kp',
+        prompt: prompt,
+        front: ints(p['front'], '$id.front'),
+        top: top == null ? null : topView(ints(top, '$id.topHeights')),
+        left: left == null ? null : ints(left, '$id.left'),
+        initial: initial == null ? null : ints(initial, '$id.initial'),
+        hint: p['hint'] as String?,
+      ),
+    );
+  }
+  return List.unmodifiable(out);
+}
