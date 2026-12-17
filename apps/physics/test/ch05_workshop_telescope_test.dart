@@ -69,4 +69,21 @@ void main() {
     expect(find.textContaining('不要用望远镜直接看太阳'), findsOneWidget);
     await tester.binding.setSurfaceSize(null);
   });
+
+  test('页面文案来自数据：占位符全部代入，缺键即报错', () {
+    for (final k in telescopeTextKeys) {
+      final t = d.text(k, {
+        'object': 'X',
+        'distance': 1,
+        'focal': 2,
+        'result': 'Y',
+      });
+      expect(t, isNotEmpty);
+      expect(t.contains('{'), isFalse, reason: k);
+    }
+    final src = File(
+      'assets/pep/g8a/data/ch05-workshop-telescope.json',
+    ).readAsStringSync().replaceAll('"gapBest"', '"gapBestX"');
+    expect(() => parseTelescopeData(src), throwsFormatException);
+  });
 }

@@ -32,6 +32,7 @@ class TelescopeData {
     required this.summaryQuestion,
     required this.summaryOptions,
     required this.summaryAnswer,
+    required this.texts,
   });
 
   final String id;
@@ -47,6 +48,16 @@ class TelescopeData {
   final String summaryQuestion;
   final List<String> summaryOptions;
   final int summaryAnswer;
+
+  /// 页面文案（PH-IN-24：移出 Dart，键见 [telescopeTextKeys]；占位符写成花括号包名字）。
+  final Map<String, String> texts;
+
+  /// 取文案并代入占位符。
+  String text(String key, [Map<String, Object> args = const {}]) {
+    var t = texts[key]!;
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
 
   TelescopePart part(String id) => parts.firstWhere((p) => p.id == id);
 
@@ -70,6 +81,19 @@ class TelescopeData {
     shuffleSeed: 5,
   );
 }
+
+const telescopeTextKeys = [
+  'intro',
+  'builtNote',
+  'buildHint',
+  'predictPrompt',
+  'predictRight',
+  'predictWrong',
+  'testPrompt',
+  'gapBest',
+  'summaryRight',
+  'summaryWrong',
+];
 
 TelescopeData parseTelescopeData(String source) {
   final j = jsonDecode(source) as Map<String, dynamic>;
@@ -107,7 +131,14 @@ TelescopeData parseTelescopeData(String source) {
     summaryQuestion: summary['q'] as String,
     summaryOptions: [for (final o in summary['options'] as List) o as String],
     summaryAnswer: (summary['answer'] as num).toInt(),
+    texts: {
+      for (final e in (j['texts'] as Map<String, dynamic>).entries)
+        e.key: e.value as String,
+    },
   );
+  for (final k in telescopeTextKeys) {
+    if (!d.texts.containsKey(k)) throw FormatException('texts 缺少 $k');
+  }
   if (!d.slots.any((s) => s.id == 'objective') ||
       !d.slots.any((s) => s.id == 'eyepiece')) {
     throw const FormatException('需要 objective 与 eyepiece 两个槽位');
