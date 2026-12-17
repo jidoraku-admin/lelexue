@@ -8,9 +8,16 @@ import 'package:lelexue_chemistry/content/chemistry_edition.dart';
 /// 每个测试文件启动前，把目录数据（C-IN-19）从磁盘装入，
 /// 让直接使用课表、知识点表的测试读到数据文件的内容，而不是手抄一份。
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
+  final raw = File(chemistryCatalogAssetPath).readAsStringSync();
+  final listed = jsonDecode(raw) as Map<String, dynamic>;
+  final sources = <String, String>{
+    for (final p in ((listed['animations'] ?? const {}) as Map).values)
+      p as String: File(p).readAsStringSync(),
+  };
   final catalog = parseChemistryCatalog(
-    File(chemistryCatalogAssetPath).readAsStringSync(),
+    raw,
     unitTitles: _unitTitles(),
+    animationSources: sources,
   );
   installChemistryCatalog(catalog);
   await testMain();

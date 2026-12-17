@@ -23,4 +23,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/rj/g9a/data/
+    - assets/rj/g9a/data/animations/
     - assets/rj/g9a/learn/

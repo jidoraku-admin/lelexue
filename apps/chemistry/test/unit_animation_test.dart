@@ -1,71 +1,65 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:lelexue_chemistry/content/chemistry_catalog.dart';
 import 'package:lelexue_chemistry/slices/unit_animation/unit_animation.dart';
+import 'package:material_ui/material_ui.dart';
 
+// C-IN-21：动画脚本来自数据文件（assets/rj/g9a/data/animations），代码不写死台词。
 void main() {
-  test('u2_01：7 个分镜，总 52 秒，落在 30–60 秒，字幕不超 30 字', () {
-    expect(u2OxygenSpec.scenes.length, 7);
-    expect(u2OxygenSpec.totalSeconds, 52);
-    expect(u2OxygenSpec.key.value, 'chemistry.u2_01');
-    for (final s in u2OxygenSpec.scenes) {
-      expect(s.caption.length <= 30, isTrue, reason: s.caption);
-      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
+  UnitAnimationSpec spec(int unit) => chemistryCatalog.animations[unit]!;
+
+  test('目录列出第 2–7 单元的动画，分镜 7 个，字幕不超 30 字', () {
+    expect(chemistryCatalog.animations.keys.toList()..sort(), [2, 3, 4, 5, 6, 7]);
+    for (final n in [2, 3, 4, 5, 6, 7]) {
+      final s = spec(n);
+      expect(s.scenes.length, 7, reason: 'u$n');
+      expect(s.key.value, 'chemistry.u${n}_01');
+      expect(chemistryCatalog.animationByKey('u${n}_01'), same(s));
+      for (final c in s.scenes) {
+        expect(c.caption.length <= 30, isTrue, reason: c.caption);
+        expect(c.seconds >= 2 && c.seconds >= c.caption.length / 4, isTrue);
+      }
     }
   });
 
-  test('u3_01：7 个分镜，总 52 秒，字幕不超 30 字，仅 S3 带安全条', () {
-    expect(u3MoleculeSpec.scenes.length, 7);
-    expect(u3MoleculeSpec.totalSeconds, 52);
-    expect(u3MoleculeSpec.key.value, 'chemistry.u3_01');
-    expect(u3MoleculeSpec.safetyStates, {'S3'});
-    for (final s in u3MoleculeSpec.scenes) {
-      expect(s.caption.length <= 30, isTrue, reason: s.caption);
-      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
+  test('各单元总秒数与安全提示条设置与原脚本一致', () {
+    expect({for (final n in [2, 3, 4, 5, 6, 7]) n: spec(n).totalSeconds}, {
+      2: 52,
+      3: 52,
+      4: 54,
+      5: 52,
+      6: 54,
+      7: 54,
+    });
+    expect(spec(3).safetyStates, {'S3'});
+    expect(spec(4).safetyStates, {'S4'});
+    expect(spec(5).safetyStates, {'S2'});
+    for (final n in [2, 6, 7]) {
+      expect(spec(n).safetyStates.length, 7, reason: 'u$n 提示条常驻');
     }
   });
 
-  test('u4_01：7 个分镜，总 54 秒，字幕不超 30 字，仅 S4 带安全条', () {
-    expect(u4WaterSpec.scenes.length, 7);
-    expect(u4WaterSpec.totalSeconds, 54);
-    expect(u4WaterSpec.key.value, 'chemistry.u4_01');
-    expect(u4WaterSpec.safetyStates, {'S4'});
-    for (final s in u4WaterSpec.scenes) {
-      expect(s.caption.length <= 30, isTrue, reason: s.caption);
-      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
-    }
+  test('假版本数据：只换数据就能换动画，不改代码', () {
+    const fakeAnim =
+        '{"animKey":"u9_01","title":"假动画","safetyStates":["S0"],'
+        '"safetyText":"假提示","scenes":[{"state":"S0","seconds":5,"caption":"假台词"}]}';
+    final c = parseChemistryCatalog(
+      '{"idPrefix":"x.","dropPoint":"u01.k001","lessons":[],'
+      '"animations":{"9":"fake/u9_01.json"}}',
+      animationSources: {'fake/u9_01.json': fakeAnim},
+    );
+    expect(c.animations[9]!.title, '假动画');
+    expect(c.animationByKey('u9_01')!.scenes.single.caption, '假台词');
+    expect(c.animationByKey('u2_01'), isNull);
   });
 
-  test('u5_01：7 个分镜，总 52 秒，字幕不超 30 字，仅 S2 带安全条', () {
-    expect(u5MassSpec.scenes.length, 7);
-    expect(u5MassSpec.totalSeconds, 52);
-    expect(u5MassSpec.key.value, 'chemistry.u5_01');
-    expect(u5MassSpec.safetyStates, {'S2'});
-    for (final s in u5MassSpec.scenes) {
-      expect(s.caption.length <= 30, isTrue, reason: s.caption);
-      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
-    }
-  });
-
-  test('u6_01：7 个分镜，总 54 秒，字幕不超 30 字，提示条常驻', () {
-    expect(u6CarbonDioxideSpec.scenes.length, 7);
-    expect(u6CarbonDioxideSpec.totalSeconds, 54);
-    expect(u6CarbonDioxideSpec.key.value, 'chemistry.u6_01');
-    expect(u6CarbonDioxideSpec.safetyStates.length, 7);
-    for (final s in u6CarbonDioxideSpec.scenes) {
-      expect(s.caption.length <= 30, isTrue, reason: s.caption);
-      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
-    }
-  });
-
-  test('u7_01：7 个分镜，总 54 秒，字幕不超 30 字，提示条常驻', () {
-    expect(u7CombustionSpec.scenes.length, 7);
-    expect(u7CombustionSpec.totalSeconds, 54);
-    expect(u7CombustionSpec.key.value, 'chemistry.u7_01');
-    expect(u7CombustionSpec.safetyStates.length, 7);
-    for (final s in u7CombustionSpec.scenes) {
-      expect(s.caption.length <= 30, isTrue, reason: s.caption);
-      expect(s.seconds >= 2 && s.seconds >= s.caption.length / 4, isTrue);
-    }
+  test('脚本缺失或格式不对时抛出 FormatException', () {
+    expect(
+      () => parseChemistryCatalog(
+        '{"idPrefix":"x.","dropPoint":"d","lessons":[],"animations":{"9":"a.json"}}',
+      ),
+      throwsFormatException,
+    );
+    expect(() => parseUnitAnimationSpec('{"animKey":"a"}'), throwsFormatException);
   });
 
   testWidgets('逐步播放、安全条常驻、可跳过与重看', (tester) async {
@@ -74,7 +68,7 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: UnitAnimation(
-            spec: u2OxygenSpec,
+            spec: spec(2),
             onFinished: () => finished = true,
           ),
         ),

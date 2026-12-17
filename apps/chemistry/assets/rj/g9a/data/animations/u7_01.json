@@ -1,0 +1,51 @@
+{
+  "animKey": "u7_01",
+  "title": "燃烧条件与灭火",
+  "safetyStates": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "END"
+  ],
+  "safetyText": "安全提示：遇到火情要远离并报警",
+  "scenes": [
+    {
+      "state": "S0",
+      "seconds": 6,
+      "caption": "燃烧是怎么发生的？今天只看原理，不动手点火。"
+    },
+    {
+      "state": "S1",
+      "seconds": 10,
+      "caption": "三个条件同时满足，才会燃烧，缺一不可。"
+    },
+    {
+      "state": "S2",
+      "seconds": 8,
+      "caption": "盖上锅盖，隔绝氧气，火就灭了。"
+    },
+    {
+      "state": "S3",
+      "seconds": 8,
+      "caption": "浇水降温，温度低于着火点，燃烧停止。"
+    },
+    {
+      "state": "S4",
+      "seconds": 8,
+      "caption": "把可燃物移走，也能灭火。"
+    },
+    {
+      "state": "S5",
+      "seconds": 8,
+      "caption": "破坏任意一个条件，就能灭火。"
+    },
+    {
+      "state": "END",
+      "seconds": 6,
+      "caption": "遇到火情先远离、再报警，别逞强。"
+    }
+  ]
+}
