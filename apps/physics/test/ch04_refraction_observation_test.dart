@@ -7,9 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 
 void main() {
-  final src = File(
-    'assets/pep/g8a/data/ch04-observation-refraction.json',
-  ).readAsStringSync();
+  final src = File('assets/pep/g8a/data/ch04-observation-refraction.json')
+      .readAsStringSync();
   final data = parseRefractionData(src);
 
   test('偏折方向由折射率推出', () {
@@ -88,5 +87,30 @@ void main() {
       await tester.pump();
     }
     expect(find.textContaining('获得 2★'), findsOneWidget);
+  });
+
+  testWidgets('读取失败时显示非空失败提示', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Ch04RefractionSeriesPage(
+          loader: () async => throw Exception('读取失败'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('关卡数据读取失败，请稍后再试。'), findsOneWidget);
+  });
+
+  testWidgets('数据缺少 texts 键时显示失败提示而不是抛异常', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Ch04RefractionSeriesPage(
+          loader: () async =>
+              '{"indices": {}, "predictions": [], "builds": [], "texts": {}}',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('关卡数据读取失败，请稍后再试。'), findsOneWidget);
   });
 }

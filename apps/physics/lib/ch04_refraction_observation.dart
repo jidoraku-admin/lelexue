@@ -50,12 +50,43 @@ class RefractionBuild {
   final List<RefractionPart> parts;
 }
 
+/// 整关流程页文案键（PH-IN-24：文案在数据文件 texts 中，缺键解析即报错）。
+const refractionTextKeys = [
+  'loadFailed',
+  'settle',
+  'result',
+  'predictTitle',
+  'predictRight',
+  'predictWrong',
+  'nextStep',
+  'buildTitle',
+  'slots',
+  'slotSep',
+  'next',
+  'toSettle',
+];
+
 class RefractionData {
-  const RefractionData(this.indices, this.predictions, this.builds);
+  const RefractionData(
+    this.indices,
+    this.predictions,
+    this.builds, [
+    this.texts = const {},
+  ]);
 
   final Map<String, double> indices;
   final List<RefractionPrediction> predictions;
   final List<RefractionBuild> builds;
+
+  /// 整关流程页文案（键见 [refractionTextKeys]；占位符写成花括号包名字）。
+  final Map<String, String> texts;
+
+  /// 取文案并代入占位符。
+  String text(String key, [Map<String, Object> args = const {}]) {
+    var t = texts[key]!;
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
 
   /// 偏折方向由折射率推出：进入折射率更大的介质向法线偏折，反之远离。
   String bendFor(String from, String to) {
@@ -77,6 +108,13 @@ class RefractionData {
 
 RefractionData parseRefractionData(String source) {
   final j = jsonDecode(source) as Map<String, dynamic>;
+  final texts = {
+    for (final e in (j['texts'] as Map<String, dynamic>).entries)
+      e.key: e.value as String,
+  };
+  for (final k in refractionTextKeys) {
+    if (!texts.containsKey(k)) throw FormatException('texts 缺少 $k');
+  }
   return RefractionData(
     {
       for (final e in (j['indices'] as Map).entries)
@@ -119,6 +157,7 @@ RefractionData parseRefractionData(String source) {
           ],
         ),
     ],
+    texts,
   );
 }
 
@@ -164,6 +203,11 @@ DragBuildConfig buildRefractionConfig(
 }
 
 /// 2★：预测全对得 1★，所有拖拽题都完成再得 1★。
-int refractionStars(int predictionsCorrect, int predictionsTotal, int built, int buildTotal) =>
+int refractionStars(
+  int predictionsCorrect,
+  int predictionsTotal,
+  int built,
+  int buildTotal,
+) =>
     (predictionsCorrect == predictionsTotal ? 1 : 0) +
     (built == buildTotal ? 1 : 0);
