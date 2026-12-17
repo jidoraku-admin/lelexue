@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch01_observation.dart';
 import 'package:lelexue_physics/ch01_observation_page.dart';
@@ -103,6 +105,9 @@ void main() {
       MaterialApp(
         home: Ch01ObservationPage(
           scenario: ObservationScenario.parse(_fixture),
+          ui: parseObservationUi(
+            File('assets/pep/g8a/data/ch01_observation.json').readAsStringSync(),
+          ),
         ),
       ),
     );
