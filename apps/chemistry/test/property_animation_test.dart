@@ -36,7 +36,7 @@ void main() {
   testWidgets('经封装按资源键播放，退出时释放', (tester) async {
     final service = buildPropertyAnimationService();
     expect(service.isAvailable(propertyKey), isTrue);
-    expect(propertyKey.value, 'chemistry.c1.property');
+    expect(propertyKey.value, 'chemistry.rj.g9a.c1.property');
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(body: PropertyAnimation(service: service)),

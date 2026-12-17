@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:lelexue_chemistry/content/chemistry_edition.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
 
@@ -30,7 +31,7 @@ class UnitAnimationSpec {
   final Set<String> safetyStates;
   final String safetyText;
 
-  AnimationKey get key => AnimationKey('chemistry.$animKey');
+  AnimationKey get key => AnimationKey(chemistryAnimationKeyValue(animKey));
   int get totalSeconds => scenes.fold(0, (a, s) => a + s.seconds);
 }
 
