@@ -16,7 +16,7 @@ import 'data/story_loader.dart';
 import 'data/unit_loader.dart';
 import 'domain/chinese_growth.dart';
 import 'domain/chinese_progress.dart';
-import 'domain/chinese_unit1_adapter.dart';
+import 'domain/unit_data.dart';
 import 'domain/http_minor_state_transport.dart';
 import 'domain/knowledge_map.dart';
 import 'domain/lesson_progress.dart';

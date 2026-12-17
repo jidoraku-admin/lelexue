@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
 
-import '../domain/chinese_unit1_adapter.dart';
+import '../domain/unit_data.dart';
 import '../domain/word_chain_session.dart';
 
 /// 单元数据的资源键，按单元编号生成（0009、0024：应用按单元加载，不写死单元）。
