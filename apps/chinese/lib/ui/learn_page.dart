@@ -219,3 +219,36 @@ class KnowledgeCardBookPage extends StatelessWidget {
     );
   }
 }
+
+/// CH-66-b：练习页外壳，顶部右侧保留「先去学」入口（已学、未学、全部解锁都显示）。
+class PracticeLearnShell extends StatelessWidget {
+  const PracticeLearnShell({
+    super.key,
+    required this.child,
+    required this.onLearn,
+  });
+
+  final Widget child;
+  final VoidCallback onLearn;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        child,
+        Positioned(
+          top: MediaQuery.of(context).padding.top,
+          right: 4,
+          height: kToolbarHeight,
+          child: Center(
+            child: TextButton(
+              key: const ValueKey('practice-go-learn'),
+              onPressed: onLearn,
+              child: const Text('先去学'),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
