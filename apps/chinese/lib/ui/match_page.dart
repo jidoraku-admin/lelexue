@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 import '../domain/match_session.dart';
+import '../domain/streak.dart';
 import 'learn_page.dart';
 
 class MatchPage extends StatefulWidget {
@@ -37,6 +38,7 @@ class _MatchPageState extends State<MatchPage> {
   late MatchSession _session = _newSession();
   String _feedback = '先点一个字，再点它的拼音';
   bool _wrongNow = false;
+  final _streak = Streak();
 
   /// CH-66-b A2：刚配错的字，翻出讲解卡（字与正确拼音），点「继续」收起。
   (GameItem, GameItem)? _explain;
@@ -51,10 +53,12 @@ class _MatchPageState extends State<MatchPage> {
       switch (_session.tap(side, index)) {
         case MatchOutcome.correct:
           _wrongNow = false;
-          _feedback = _session.isComplete ? '全部配对完成！' : '对了！';
+          _streak.hit();
+          _feedback = _session.isComplete ? '全部配对完成！' : _streak.decorate('对了！');
           if (_session.isComplete) widget.onComplete?.call();
         case MatchOutcome.wrong:
           _wrongNow = true;
+          _streak.miss();
           _feedback = '再想想，读一读这个字';
           if (leftItem != null) {
             _explain = widget.config.pairs.firstWhere(
@@ -73,6 +77,7 @@ class _MatchPageState extends State<MatchPage> {
       _feedback = '先点一个字，再点它的拼音';
       _wrongNow = false;
       _explain = null;
+      _streak.reset();
     });
   }
 
@@ -197,6 +202,11 @@ class _MatchPageState extends State<MatchPage> {
                   ),
                 ),
               ),
+              if (_session.isComplete)
+                Text(
+                  _streak.summary(left.length),
+                  key: const ValueKey('session-summary'),
+                ),
               if (_session.isComplete)
                 FilledButton(
                   key: const ValueKey('restart'),

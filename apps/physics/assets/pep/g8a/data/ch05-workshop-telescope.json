@@ -14,7 +14,17 @@
     "testPrompt": "检验：调节两镜间距，观察{object}。",
     "gapBest": "间距等于两个焦距之和时像最清晰。",
     "summaryRight": "✓ 物镜先成一个缩小的实像，目镜再把它放大看。",
-    "summaryWrong": "再想想：像是物镜成的，目镜像放大镜一样放大它。"
+    "summaryWrong": "再想想：像是物镜成的，目镜像放大镜一样放大它。",
+    "workshopTitle": "工坊 · {title}（3★）",
+    "submitPredict": "提交预测",
+    "gapChip": "{gap} 厘米",
+    "gapResult": "间距 {gap} 厘米：{quality}。",
+    "gapClear": "清晰",
+    "gapSlightlyBlurred": "稍模糊",
+    "gapBlurred": "模糊",
+    "doneStars": "工坊完成！本关 {stars}★（搭建第 {attempt} 次通过，预测{predict}）。",
+    "predictOk": "正确",
+    "predictOff": "有偏差"
   },
   "slots": [
     {"id": "objective", "label": "物镜（靠近被观测物体）", "acceptsKind": ["convex"], "x": 0.15, "y": 0.5, "w": 0.3, "h": 0.4},
