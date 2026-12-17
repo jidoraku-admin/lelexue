@@ -41,6 +41,7 @@ class CatalogUnit {
   const CatalogUnit({
     required this.code,
     required this.title,
+    this.chapterLabel = '',
     required this.unlockAfter,
     required this.lessons,
     required this.levels,
@@ -51,6 +52,9 @@ class CatalogUnit {
   });
   final String code;
   final String title;
+
+  /// 入口名前缀（如「第一章」），关卡登记表的入口名只写关卡名（G3）。
+  final String chapterLabel;
 
   /// 需先通过 Boss 的单元编码；空表示始终开放。
   final List<String> unlockAfter;
@@ -108,6 +112,7 @@ class PhysicsCatalog {
         CatalogUnit(
           code: u['code'] as String,
           title: u['title'] as String,
+          chapterLabel: (u['chapterLabel'] as String?) ?? '',
           unlockAfter: ((u['unlockAfter'] as List?) ?? const []).cast<String>(),
           lessons: [
             for (final l in (u['lessons'] as List).cast<Map<String, dynamic>>())
@@ -163,6 +168,13 @@ class PhysicsCatalog {
       if (units[i].levels.any((l) => l.id == levelId)) return i + 1;
     }
     return null;
+  }
+
+  /// 关卡入口显示名：单元前缀 + 关卡名；未登记的关卡原样返回。
+  String levelDisplayLabel(String levelId, String entryLabel) {
+    final ch = chapterOfLevel(levelId);
+    final prefix = ch == null ? '' : unit(ch).chapterLabel;
+    return prefix.isEmpty ? entryLabel : '$prefix $entryLabel';
   }
 
   /// 单元是否需要先通过 [chapter] 之前的 Boss：返回需通过的单元号。
