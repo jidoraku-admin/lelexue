@@ -37,6 +37,7 @@ class LevelPage extends StatefulWidget {
     this.unitAssetPath,
     this.onBackToLearn,
     this.onGoLearn,
+    this.autoAdvanceDelay = const Duration(milliseconds: 800),
   });
 
   final Level level;
@@ -58,6 +59,9 @@ class LevelPage extends StatefulWidget {
   /// 练习页顶部「先去学」入口（设计 §3）：不给则不显示。
   final VoidCallback? onGoLearn;
 
+  /// 答对后自动进下一题的停留时间（设计 §5 A3）；null 表示不自动，只能点「下一题」。
+  final Duration? autoAdvanceDelay;
+
   @override
   State<LevelPage> createState() => _LevelPageState();
 }
@@ -76,6 +80,7 @@ class _LevelPageState extends State<LevelPage> {
   static const _wrongFlashDuration = Duration(milliseconds: 1500);
   bool _wrongFlash = false;
   Timer? _wrongTimer;
+  Timer? _advanceTimer;
 
   /// 已拥有的技能卡（知识点 id），进入关卡时按进度推导。
   late final Set<String> _ownedCards = ownedSkillCards(widget.progress);
@@ -105,6 +110,7 @@ class _LevelPageState extends State<LevelPage> {
   @override
   void dispose() {
     _wrongTimer?.cancel();
+    _advanceTimer?.cancel();
     _speech.dispose();
     super.dispose();
   }
@@ -128,12 +134,20 @@ class _LevelPageState extends State<LevelPage> {
       });
     }
     setState(() {});
+    final delay = widget.autoAdvanceDelay;
+    if (ok && delay != null) {
+      _advanceTimer?.cancel();
+      _advanceTimer = Timer(delay, () {
+        if (mounted && run.lastCorrect && !run.finished) _next();
+      });
+    }
     if (ok && isEnglish(run.current.options[i])) {
       _speech.speak(run.current.options[i]);
     }
   }
 
   void _next() {
+    _advanceTimer?.cancel();
     setState(() => run.next());
     if (run.finished) _settle();
   }
