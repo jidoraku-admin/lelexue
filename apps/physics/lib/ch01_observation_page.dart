@@ -1,6 +1,9 @@
 // 第一章第 4 节观测关页面（PH-111-a）：先预测，再调节档位，对照时间与平均速度。
 // 模拟部分（PH-111-b）经 S-12 封装接入，见 ch01_observation_sim.dart；点击才播放，无闪烁（决定 0043）。
 import 'package:material_ui/material_ui.dart';
+
+import 'core/catalog.dart';
+
 import 'package:shared/animation/animation.dart';
 
 import 'ch01_observation.dart';
@@ -112,7 +115,9 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
       );
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('第一章 平均速度 · 观测')),
+      appBar: AppBar(
+        title: Text('${PhysicsCatalog.current.unit(1).chapterLabel} 平均速度 · 观测'),
+      ),
       body: ListView(padding: const EdgeInsets.all(16), children: children),
     );
   }

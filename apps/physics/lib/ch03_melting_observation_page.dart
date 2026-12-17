@@ -1,6 +1,8 @@
 // 第三章「熔化和凝固」观测关页面：先预测，再逐分钟画曲线，看完后对照。
 import 'package:material_ui/material_ui.dart';
 
+import 'core/catalog.dart';
+
 import 'ch03_melting_observation.dart';
 
 class Ch03MeltingObservationPage extends StatefulWidget {
@@ -32,7 +34,9 @@ class _Ch03MeltingObservationPageState
   Widget build(BuildContext context) {
     final c = widget.curve;
     return Scaffold(
-      appBar: AppBar(title: const Text('第三章 物态变化 · 熔化和凝固（观测）')),
+      appBar: AppBar(
+        title: Text('${PhysicsCatalog.current.unit(3).title} · 熔化和凝固（观测）'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
