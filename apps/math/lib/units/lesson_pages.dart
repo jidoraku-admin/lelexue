@@ -235,6 +235,13 @@ class _LessonListPageState extends State<LessonListPage> {
       subtitle: open ? '点开选择练习步骤' : '先拿到上一课的 1★ 再来',
       trailing: open ? starText(stars) : null,
       trailingKey: Key('lesson-stars-${lesson.unitNo}-${lesson.lessonNo}'),
+      bottom: LessonLamps(
+        key: Key('lesson-lamps-${lesson.unitNo}-${lesson.lessonNo}'),
+        learned:
+            widget.learned?.call().contains(learnLessonId(lesson)) ?? false,
+        practiced: stars >= 1,
+        challenged: stars >= 2,
+      ),
       onTap: () {
         if (!open) {
           ScaffoldMessenger.maybeOf(context)?.showSnackBar(
@@ -359,6 +366,52 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// 课站点的「学、练、闯」三盏灯（MA-46-e）：亮＝已完成。
+/// 学＝学完本课；练＝练习达 1★；闯＝练习达 2★（挑战关样板上线前以 2★ 点亮）。
+/// 灯用图标加文字区分，不只靠颜色，不闪烁（0043）。
+class LessonLamps extends StatelessWidget {
+  const LessonLamps({
+    super.key,
+    required this.learned,
+    required this.practiced,
+    required this.challenged,
+  });
+
+  final bool learned;
+  final bool practiced;
+  final bool challenged;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget lamp(String name, bool on) => Padding(
+      padding: const EdgeInsets.only(right: 12),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            on ? Icons.lightbulb : Icons.lightbulb_outline,
+            size: 16,
+            key: Key('lamp-$name-${on ? 'on' : 'off'}'),
+          ),
+          const SizedBox(width: 2),
+          Text(name, style: const TextStyle(fontSize: 13)),
+        ],
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          lamp('学', learned),
+          lamp('练', practiced),
+          lamp('闯', challenged),
+        ],
       ),
     );
   }
