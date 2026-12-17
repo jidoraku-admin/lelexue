@@ -1,0 +1,114 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "Unit 1",
+ "title": "Making friends",
+ "source": "人教版（PEP，吴欣主编）三年级上册 Unit 1 Making friends 目录、词汇与句型（课本页码约 2–13）；句型与知识点名称自写，不含课本原文",
+ "authored_by": "ai",
+ "validation": "not_checked",
+ "knowledgePoints": [
+  {
+   "id": "english.g3.pep.u01.k001",
+   "name": "打招呼与道别",
+   "pattern": "Hello! / Hi! / Goodbye! / Bye!"
+  },
+  {
+   "id": "english.g3.pep.u01.k002",
+   "name": "问名字与说名字",
+   "pattern": "What's your name? / I'm ___."
+  },
+  {
+   "id": "english.g3.pep.u01.k003",
+   "name": "初次见面问候",
+   "pattern": "Nice to meet you. / Nice to meet you, too."
+  },
+  {
+   "id": "english.g3.pep.u01.k004",
+   "name": "做好朋友的四件小事",
+   "pattern": "I smile. / I listen. / I help. / I share."
+  }
+ ],
+ "words": [
+  {
+   "en": "hello",
+   "zh": "你好"
+  },
+  {
+   "en": "hi",
+   "zh": "嗨；你好"
+  },
+  {
+   "en": "goodbye",
+   "zh": "再见"
+  },
+  {
+   "en": "bye",
+   "zh": "再见"
+  },
+  {
+   "en": "smile",
+   "zh": "微笑"
+  },
+  {
+   "en": "listen",
+   "zh": "听"
+  },
+  {
+   "en": "help",
+   "zh": "帮助"
+  },
+  {
+   "en": "share",
+   "zh": "分享"
+  }
+ ],
+ "sentences": [
+  "Hello! / Hi!",
+  "Goodbye! / Bye!",
+  "What's your name?",
+  "I'm ___.",
+  "Nice to meet you.",
+  "Nice to meet you, too."
+ ],
+ "lessons": [
+  {
+   "lessonId": "u1-a",
+   "title": "Say hello",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001",
+    "english.g3.pep.u01.k002"
+   ],
+   "words": [
+    "hello",
+    "hi",
+    "goodbye",
+    "bye"
+   ]
+  },
+  {
+   "lessonId": "u1-b",
+   "title": "Nice to meet you",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k002",
+    "english.g3.pep.u01.k003"
+   ],
+   "words": [
+    "hello",
+    "hi"
+   ]
+  },
+  {
+   "lessonId": "u1-c",
+   "title": "Good friends",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "words": [
+    "smile",
+    "listen",
+    "help",
+    "share"
+   ]
+  }
+ ]
+}
