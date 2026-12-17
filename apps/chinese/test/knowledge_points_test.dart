@@ -1,3 +1,4 @@
+import 'toc_fixture.dart';
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -24,7 +25,7 @@ void main() {
   );
 
   test('每个单元的字词题都映射到合法知识点编号', () {
-    for (var u = 1; u <= 8; u++) {
+    for (final u in testToc().unitNumbers) {
       final d = _json('$testVolumeDir/chinese-unit$u.json');
       final ids = <String, List<String>>{
         'match': [for (final p in d['stepA_match']['pairs']) p['id'] as String],
@@ -51,6 +52,33 @@ void main() {
           expect(kp.contains('.u${u.toString().padLeft(2, '0')}.'), isTrue);
           expect(kp.contains('.k9'), isFalse, reason: '$u ${e.key} $id 走了兜底');
         }
+      }
+    }
+  });
+
+  test('知识点前缀、单元与册目录元数据一致（CH-69-e T5）', () {
+    final toc = testToc();
+    final raw = _json('$testVolumeDir/chinese-knowledge-points.json');
+    final units = raw['units'] as Map<String, dynamic>;
+    expect(
+      units.keys.map(int.parse).toList()..sort(),
+      toc.unitNumbers,
+      reason: '知识点映射的单元集合应与目录一致',
+    );
+    // 册编码 g<年级><a|b> → chinese.g<年级>.v<1|2>；换册只换数据，不改此处。
+    final m = RegExp(r'^g(\d+)([ab])$').firstMatch(toc.volume)!;
+    final vol = m[2] == 'a' ? 1 : 2;
+    final prefix = 'chinese.g${m[1]}.v$vol.';
+    final idRe = RegExp(r'"(chinese\.[^"]+)"');
+    for (final e in units.entries) {
+      final seg = int.parse(e.key).toString().padLeft(2, '0');
+      final unitSeg = '.u$seg.';
+      final ids = idRe.allMatches(jsonEncode(e.value)).map((x) => x[1]!);
+      expect(ids, isNotEmpty, reason: '单元 ${e.key}');
+      for (final id in ids) {
+        expect(isValidChineseKnowledgePointId(id), isTrue, reason: id);
+        expect(id.startsWith(prefix), isTrue, reason: '$id 前缀应为 $prefix');
+        expect(id.contains(unitSeg), isTrue, reason: '$id 应属单元 ${e.key}');
       }
     }
   });
