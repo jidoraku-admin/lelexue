@@ -34,6 +34,7 @@ flutter:
     - assets/audio/audio_index.json
     - assets/art/
     - assets/art/words/
+    - assets/art/pep/words/
     - assets/art/story/u1/
     - assets/art/story/opening/
     - assets/voice/u1/
