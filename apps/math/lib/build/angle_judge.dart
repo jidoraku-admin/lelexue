@@ -3,6 +3,8 @@
 // 内部以「半直角」为单位：半直角卡 = 1，直角卡 = 2；0 < 锐角 < 2，直角 = 2，2 < 钝角 < 4。
 import 'dart:convert';
 
+import '../catalog/kp_id.dart';
+
 /// 每种卡最多可摆张数（上限避免出现平角、周角等本册不学的角）。
 const int angleMaxCards = 3;
 
@@ -50,8 +52,6 @@ AngleResult judgeAngle(AngleItem item, int rightCards, int halfCards) {
   return AngleResult(correct: kind != null && kind == item.target, kind: kind);
 }
 
-final RegExp _kpPattern = RegExp(r'^math\.g\d{1,2}\.v[12]\.u\d{2}\.k\d{3}$');
-
 /// 解析 math-g3-unit05-build-items.json。格式不合法抛 [FormatException]。
 List<AngleItem> parseAngleItems(String source) {
   final decoded = jsonDecode(source);
@@ -74,7 +74,7 @@ List<AngleItem> parseAngleItems(String source) {
       throw FormatException('$id：itemType 须为 math.build，variant 须为 B6');
     }
     if (!seen.add(id)) throw FormatException('$id：id 重复');
-    if (!_kpPattern.hasMatch(kp)) {
+    if (!isValidKnowledgePointId(kp)) {
       throw FormatException('$id：knowledgePoint 格式不合法');
     }
     final target = switch (e['target']) {

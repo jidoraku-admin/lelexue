@@ -11,16 +11,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
-
 const _base = 'https://dp.example.com';
 
 String _snaps(Map<String, Object?> progress, {String unit = 'math:all'}) =>
     jsonEncode([
-      {
-        'unit': unit,
-        'progress': progress,
-        'updatedAt': '2026-12-17T10:00:00Z',
-      },
+      {'unit': unit, 'progress': progress, 'updatedAt': '2026-12-17T10:00:00Z'},
       {
         'unit': 'physics:all',
         'progress': {'xp': 999},
@@ -65,7 +60,14 @@ void main() {
     final client = buildMathPullClient(
       baseUrl: _base,
       sessionToken: () => 'tok',
-      client: _server(log, _snaps({'version': 1, 'xp': 50, 'awarded': ['a', 'b']})),
+      client: _server(
+        log,
+        _snaps({
+          'version': 1,
+          'xp': 50,
+          'awarded': ['a', 'b'],
+        }),
+      ),
     );
     final r = await pullMathProgress(
       client,
@@ -82,7 +84,14 @@ void main() {
     final client = buildMathPullClient(
       baseUrl: _base,
       sessionToken: () => 'tok',
-      client: _server([], _snaps({'version': 1, 'xp': 50, 'awarded': ['a']})),
+      client: _server(
+        [],
+        _snaps({
+          'version': 1,
+          'xp': 50,
+          'awarded': ['a'],
+        }),
+      ),
     );
     final r = await pullMathProgress(client, const MathProgress());
     expect(r!.merged.xp, 50);
@@ -130,14 +139,20 @@ void main() {
     final st = _MemStorage();
     final c = _server(
       log,
-      _snaps({'version': 1, 'xp': 40, 'awarded': ['k1']}),
+      _snaps({
+        'version': 1,
+        'xp': 40,
+        'awarded': ['k1'],
+      }),
     );
     await tester.pumpWidget(_host(c, st));
     await tester.pumpAndSettle();
     expect(log.where((r) => r.method == 'GET'), hasLength(1));
     final text = tester.widget<Text>(find.byKey(const Key('math-level'))).data!;
     expect(text, contains('经验 40'));
-    final saved = MathProgress.tryParse(st.data.values.first)!;
+    final saved = MathProgress.tryParse(
+      st.data.entries.firstWhere((e) => e.key.contains('.progress.pep.')).value,
+    )!;
     expect(saved.xp, 40);
     expect(saved.awarded, {'k1'});
   });
@@ -155,11 +170,17 @@ void main() {
     );
     final c = _server(
       [],
-      _snaps({'version': 1, 'xp': 40, 'awarded': ['remote']}),
+      _snaps({
+        'version': 1,
+        'xp': 40,
+        'awarded': ['remote'],
+      }),
     );
     await tester.pumpWidget(_host(c, st));
     await tester.pumpAndSettle();
-    final saved = MathProgress.tryParse(st.data.values.first)!;
+    final saved = MathProgress.tryParse(
+      st.data.entries.firstWhere((e) => e.key.contains('.progress.pep.')).value,
+    )!;
     expect(saved.xp, 90);
     expect(saved.awarded, {'local', 'remote'});
   });
