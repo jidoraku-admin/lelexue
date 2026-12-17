@@ -732,7 +732,7 @@ class _TelescopeLoader extends StatelessWidget {
   Widget build(BuildContext context) {
     return FutureBuilder<TelescopeData>(
       future: DefaultAssetBundle.of(context)
-          .loadString('assets/data/ch05-workshop-telescope.json')
+          .loadString(physicsData('ch05-workshop-telescope.json'))
           .then(parseTelescopeData),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
@@ -794,7 +794,7 @@ class _Ch01ObservationLoader extends StatelessWidget {
   Widget build(BuildContext context) {
     return FutureBuilder<List<ObservationScenario>>(
       future: DefaultAssetBundle.of(context)
-          .loadString('assets/data/ch01_observation.json')
+          .loadString(physicsData('ch01_observation.json'))
           .then(parseObservationScenarios),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
@@ -826,16 +826,16 @@ final Map<String, Widget Function()> _pageRegistry = {
   'ch03_sublimation': () => const Ch03SublimationPage(),
   'ch03_workshop_kitchen': () => const Ch03WorkshopKitchenPage(),
   'ch04_straight_light_series': () => const Ch04StraightLightSeriesPage(),
-  'ch04_reflection_observation': () => const _AssetLoader<ReflectionData>(
-    asset: 'assets/data/ch04-observation-reflection.json',
+  'ch04_reflection_observation': () => _AssetLoader<ReflectionData>(
+    asset: physicsData('ch04-observation-reflection.json'),
     parse: parseReflectionData,
     pageOf: _buildReflection,
   ),
   'ch04_mirror_image_series': () => const Ch04MirrorImageSeriesPage(),
   'ch04_refraction_series': () => const Ch04RefractionSeriesPage(),
   'ch05_lens_concept': () => const Ch05LensConceptPage(),
-  'ch05_lens_image_observation': () => const _AssetLoader<LensData>(
-    asset: 'assets/data/ch05-observation-lens-image.json',
+  'ch05_lens_image_observation': () => _AssetLoader<LensData>(
+    asset: physicsData('ch05-observation-lens-image.json'),
     parse: parseLensData,
     pageOf: _buildLens,
   ),

@@ -8,7 +8,7 @@ import 'package:shared/game_kit/engines.dart';
 
 void main() {
   final src = File(
-    'assets/data/ch04-observation-refraction.json',
+    'assets/pep/g8a/data/ch04-observation-refraction.json',
   ).readAsStringSync();
   final data = parseRefractionData(src);
 

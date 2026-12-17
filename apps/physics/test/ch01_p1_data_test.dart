@@ -9,7 +9,7 @@ import 'support/ch01_fixture.dart';
 // PH-110-b：P1 题目数据文件与现有 Dart 常量逐题一致（常量在 PH-110-e 删除）。
 void main() {
   final bank = jsonDecode(
-    File('assets/data/ch01-p1-ruler.json').readAsStringSync(),
+    File('assets/pep/g8a/data/ch01-p1-ruler.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final items = (bank['items'] as List).cast<Map<String, dynamic>>();
 

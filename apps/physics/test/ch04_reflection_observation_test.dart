@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   final data = parseReflectionData(
-    File('assets/data/ch04-observation-reflection.json').readAsStringSync(),
+    File('assets/pep/g8a/data/ch04-observation-reflection.json').readAsStringSync(),
   );
 
   test('关系由读数推出', () {

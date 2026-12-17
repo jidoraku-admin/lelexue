@@ -1,13 +1,14 @@
 // 第二章 Boss 题目读取（PH-204，决定 0024、0034）。
 //
 // 题库文件为 S-13 契约 v1（assets/data/ch02-boss.json）；备用题以 params.role = reserve 标记。
+import '../core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../ch02_boss_logic.dart';
 import 'choice_level.dart' show LevelFormatException;
 import 'question_bank.dart';
 
-const ch02BossAsset = 'assets/data/ch02-boss.json';
+String get ch02BossAsset => physicsData('ch02-boss.json');
 
 /// 第二章 Boss 的正式题与备用题。
 class Ch02BossQuestions {

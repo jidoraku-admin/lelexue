@@ -20,7 +20,7 @@ class ReviewChapter {
   final Map<String, String> names;
 }
 
-const reviewChapters = <ReviewChapter>[
+List<ReviewChapter> get reviewChapters => <ReviewChapter>[
   ReviewChapter('第一章 复习', ch01ReviewAsset, ch01KnowledgePointNames),
   ReviewChapter('第二章 复习', ch02ReviewAsset, ch02KnowledgePointNames),
   ReviewChapter('第三章 复习', ch03ReviewAsset, ch03KnowledgePointNames),

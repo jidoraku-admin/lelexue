@@ -3,7 +3,8 @@
   "subject": "physics",
   "edition": "pep",
   "volume": "g8a",
-  "levelsIndex": "assets/data/levels.json",
+  "root": "assets/pep/g8a/",
+  "levelsIndex": "assets/pep/g8a/data/levels.json",
   "units": [
     {
       "code": "ch01",

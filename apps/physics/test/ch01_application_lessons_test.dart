@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 // 每课应用步骤不少于 5 题，题目带 lesson 字段，且同一关内题干不重复。
 void main() {
   final root = jsonDecode(
-          File('assets/data/ch01_application.json').readAsStringSync())
+          File('assets/pep/g8a/data/ch01_application.json').readAsStringSync())
       as Map<String, dynamic>;
   final questions = (root['questions'] as List).cast<Map<String, dynamic>>();
 

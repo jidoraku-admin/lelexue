@@ -6,7 +6,7 @@ import 'package:lelexue_physics/data/choice_level.dart';
 // PH-601 仪器关「天平读数」数据（决定 0024：题目走数据文件）。已于 PH-6L 登记 levels.json。
 void main() {
   const loader = ChoiceLevelLoader();
-  final raw = File('assets/data/ch06-balance-reading.json').readAsStringSync();
+  final raw = File('assets/pep/g8a/data/ch06-balance-reading.json').readAsStringSync();
 
   test('天平读数数据：7 题，4 个互不相同选项，判题只认正确项', () {
     final level = loader.parseLevel(raw);
@@ -32,7 +32,7 @@ void main() {
 
   test('天平读数已登记 levels.json（PH-6L）', () {
     final index = loader.parseIndex(
-      File('assets/data/levels.json').readAsStringSync(),
+      File('assets/pep/g8a/data/levels.json').readAsStringSync(),
     );
     expect(index.any((e) => e.id == 'ch06-balance-reading'), isTrue);
   });

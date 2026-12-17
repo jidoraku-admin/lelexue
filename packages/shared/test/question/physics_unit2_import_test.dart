@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// S-29-d：物理第二单元（第二章）导入核对（PH-117）。只读 apps/physics/assets/data，
+/// S-29-d：物理第二单元（第二章）导入核对（PH-117）。只读 apps/physics/assets/pep/g8a/data，
 /// 验证「只导数据即可运行」：第二章关卡仅靠 levels.json 登记 + 数据文件，
 /// 与第一章同一数据结构，无需新增代码；不修改物理目录。
-const dir = '../../apps/physics/assets/data';
+const dir = '../../apps/physics/assets/pep/g8a/data';
 
 Map<String, dynamic> load(String name) =>
     jsonDecode(File('$dir/$name').readAsStringSync()) as Map<String, dynamic>;

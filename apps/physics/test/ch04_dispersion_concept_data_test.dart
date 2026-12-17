@@ -10,7 +10,7 @@ void main() {
 
   setUpAll(() {
     level = loader.parseLevel(
-      File('assets/data/ch04-dispersion-concept.json').readAsStringSync(),
+      File('assets/pep/g8a/data/ch04-dispersion-concept.json').readAsStringSync(),
     );
   });
 
@@ -28,7 +28,7 @@ void main() {
 
   test('已登记 levels.json（PH-4L）', () {
     final index = loader.parseIndex(
-      File('assets/data/levels.json').readAsStringSync(),
+      File('assets/pep/g8a/data/levels.json').readAsStringSync(),
     );
     expect(index.any((e) => e.id == 'ch04-dispersion-concept'), isTrue);
   });

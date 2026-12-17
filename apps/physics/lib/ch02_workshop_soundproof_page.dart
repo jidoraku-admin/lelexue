@@ -41,7 +41,7 @@ class _Ch02WorkshopSoundproofPageState
     if (widget.source != null) {
       _data = parseSoundproofData(widget.source!);
     } else {
-      loadPhysicsString('assets/data/ch02-workshop-soundproof.json')
+      loadPhysicsString(physicsData('ch02-workshop-soundproof.json'))
           .then((s) {
             if (mounted) setState(() => _data = parseSoundproofData(s));
           })

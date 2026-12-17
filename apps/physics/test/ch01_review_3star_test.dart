@@ -35,7 +35,7 @@ void main() {
           as Map<String, dynamic>)['rules'] as List<dynamic>;
   final rule3 = rules.cast<Map<String, dynamic>>().firstWhere((r) => r['level'] == 3);
   final bank = const QuestionBankLoader()
-      .parse(File('assets/data/ch01-review.json').readAsStringSync());
+      .parse(File('assets/pep/g8a/data/ch01-review.json').readAsStringSync());
   final gap = rule3['reviewGapDays'] as int;
   final need = rule3['minCount'] as int;
 

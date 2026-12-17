@@ -7,7 +7,7 @@ import 'package:lelexue_physics/ch03_sublimation_questions.dart';
 // PH-IN-9：核对设计稿（physics-by-lesson-design.md 第 5 节）中「待核」课的最少题量。
 // 观测关每课不少于 3 轮；概念关不少于 5 题。
 List _list(String file, String key) =>
-    (jsonDecode(File('assets/data/$file').readAsStringSync())
+    (jsonDecode(File('assets/pep/g8a/data/$file').readAsStringSync())
         as Map<String, dynamic>)[key] as List;
 
 void main() {

@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   final data = parseLensData(
-    File('assets/data/ch05-observation-lens-image.json').readAsStringSync(),
+    File('assets/pep/g8a/data/ch05-observation-lens-image.json').readAsStringSync(),
   );
 
   test('各档成像性质由透镜公式推出', () {

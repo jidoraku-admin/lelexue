@@ -1,13 +1,14 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/core/catalog.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:lelexue_physics/data/question_bank.dart';
 
-// PH-110-d：题库文件加载与判题单测。逐个读取 assets/data/ch01-*.json（存在多少测多少）。
+// PH-110-d：题库文件加载与判题单测。逐个读取 assets/pep/g8a/data/ch01-*.json（存在多少测多少）。
 void main() {
   const loader = QuestionBankLoader();
-  final files = Directory('assets/data')
+  final files = Directory('${PhysicsCatalog.current.root}data')
       .listSync()
       .whereType<File>()
       .where((f) => RegExp(r'ch01-.*\.json$').hasMatch(f.path))

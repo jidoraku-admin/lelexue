@@ -35,7 +35,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
     super.initState();
     _scenarios = widget.scenarios;
     if (_scenarios == null) {
-      loadPhysicsString('assets/data/ch02-pitch-observation.json')
+      loadPhysicsString(physicsData('ch02-pitch-observation.json'))
           .then((s) {
             if (mounted) {
               setState(() {

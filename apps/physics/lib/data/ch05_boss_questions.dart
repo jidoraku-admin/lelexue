@@ -1,13 +1,14 @@
 // 第五章 Boss 题目读取（PH-504，决定 0024、0034）。
 //
 // 题库文件为 S-13 契约 v1（assets/data/ch05-boss.json）；备用题以 params.role = reserve 标记。
+import '../core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../ch05_boss_logic.dart';
 import 'choice_level.dart' show LevelFormatException;
 import 'question_bank.dart';
 
-const ch05BossAsset = 'assets/data/ch05-boss.json';
+String get ch05BossAsset => physicsData('ch05-boss.json');
 
 /// 第五章 Boss 的正式题与备用题。
 class Ch05BossQuestions {

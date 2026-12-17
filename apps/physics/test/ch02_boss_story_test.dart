@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('Boss 页可看回声故事第 4 段，并可跳过', (tester) async {
-    final text = File('assets/data/ch02-boss.json').readAsStringSync();
+    final text = File('assets/pep/g8a/data/ch02-boss.json').readAsStringSync();
     final data = Ch02BossQuestions.fromBank(const QuestionBankLoader().parse(text));
     await tester.pumpWidget(MaterialApp(
       home: Ch02BossPage(questions: data.formal, reserve: data.reserve),
@@ -22,7 +22,7 @@ void main() {
   });
 
   testWidgets('Boss 页停留约 20 分钟弹出休息提示，可关闭', (tester) async {
-    final text = File('assets/data/ch02-boss.json').readAsStringSync();
+    final text = File('assets/pep/g8a/data/ch02-boss.json').readAsStringSync();
     final data = Ch02BossQuestions.fromBank(const QuestionBankLoader().parse(text));
     await tester.pumpWidget(MaterialApp(
       home: Ch02BossPage(questions: data.formal, reserve: data.reserve),

@@ -7,7 +7,7 @@ import 'package:lelexue_physics/data/choice_level.dart';
 
 // PH-IN-10：题目按课筛选。
 ChoiceLevel _load(String asset) => const ChoiceLevelLoader().parseLevel(
-  File('assets/data/$asset').readAsStringSync(),
+  File('assets/pep/g8a/data/$asset').readAsStringSync(),
 );
 
 void main() {

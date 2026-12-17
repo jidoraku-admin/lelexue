@@ -7,7 +7,7 @@ import 'package:lelexue_physics/data/choice_level.dart';
 void main() {
   const loader = ChoiceLevelLoader();
   final raw =
-      File('assets/data/ch03-thermometer-reading.json').readAsStringSync();
+      File('assets/pep/g8a/data/ch03-thermometer-reading.json').readAsStringSync();
 
   test('温度计读数数据：7 题，4 个互不相同选项，判题只认正确项', () {
     final level = loader.parseLevel(raw);
@@ -34,7 +34,7 @@ void main() {
 
   test('温度计读数已登记 levels.json（PH-3L）', () {
     final index = loader.parseIndex(
-      File('assets/data/levels.json').readAsStringSync(),
+      File('assets/pep/g8a/data/levels.json').readAsStringSync(),
     );
     expect(index.any((e) => e.id == 'ch03-thermometer-reading'), isTrue);
   });

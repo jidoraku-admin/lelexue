@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 // PH-IN-16：第一章学习数据校验（测试运行目录为 apps/physics）。
-const _path = 'assets/learn/ch01.json';
+const _path = 'assets/pep/g8a/learn/ch01.json';
 const _types = {'phenomenon', 'sim', 'card', 'check', 'keypoints'};
 
 void main() {

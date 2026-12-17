@@ -6,7 +6,7 @@ import 'package:lelexue_physics/data/ch03_boss_questions.dart';
 import 'package:lelexue_physics/data/question_bank.dart';
 
 Ch03BossQuestions _load() {
-  final text = File('assets/data/ch03-boss.json').readAsStringSync();
+  final text = File('assets/pep/g8a/data/ch03-boss.json').readAsStringSync();
   return Ch03BossQuestions.fromBank(const QuestionBankLoader().parse(text));
 }
 

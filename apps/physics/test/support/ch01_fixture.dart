@@ -16,7 +16,7 @@ export 'package:lelexue_physics/p3_uniform_questions.dart';
 export 'package:lelexue_physics/p4_frame_questions.dart';
 
 QuestionBank loadBank(String file) => const QuestionBankLoader().parse(
-  File('assets/data/$file').readAsStringSync(),
+  File('assets/pep/g8a/data/$file').readAsStringSync(),
 );
 
 final Ch01Questions ch01 = Ch01Questions.fromBanks(

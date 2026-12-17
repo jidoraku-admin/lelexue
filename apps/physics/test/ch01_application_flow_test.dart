@@ -6,10 +6,10 @@ import 'package:lelexue_physics/data/choice_level.dart';
 import 'package:material_ui/material_ui.dart';
 
 // PH-112-c：应用关接入测试，覆盖数据加载、判题与页面流程。
-// 题目来自 assets/data/ch01_application.json（决定 0024）。
+// 题目来自 assets/pep/g8a/data/ch01_application.json（决定 0024）。
 
 ChoiceLevel _load() => const ChoiceLevelLoader().parseLevel(
-      File('assets/data/ch01_application.json').readAsStringSync(),
+      File('assets/pep/g8a/data/ch01_application.json').readAsStringSync(),
     );
 
 int _wrongIndex(ChoiceQuestion q) => List.generate(q.options.length, (i) => i)
@@ -37,7 +37,7 @@ void main() {
 
   test('登记表里的应用关文件存在', () {
     final index = const ChoiceLevelLoader()
-        .parseIndex(File('assets/data/levels.json').readAsStringSync());
+        .parseIndex(File('assets/pep/g8a/data/levels.json').readAsStringSync());
     final entry = index.firstWhere((e) => e.id == 'ch01-application');
     expect(File(entry.asset).existsSync(), isTrue, reason: entry.asset);
   });

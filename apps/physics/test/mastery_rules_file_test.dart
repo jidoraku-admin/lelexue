@@ -37,7 +37,7 @@ void main() {
 
   test('第一章 P1 数据题数足够达到 1★ 门槛，且题目 level 为 1', () {
     final bank =
-        jsonDecode(File('assets/data/ch01-p1-ruler.json').readAsStringSync())
+        jsonDecode(File('assets/pep/g8a/data/ch01-p1-ruler.json').readAsStringSync())
             as Map<String, dynamic>;
     final items = (bank['items'] as List).cast<Map<String, dynamic>>();
     expect(items.length, greaterThanOrEqualTo(rule1['minCount'] as int));

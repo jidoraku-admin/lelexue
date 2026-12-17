@@ -28,7 +28,7 @@ void main() {
   test('PH-202/203 解冻后核对：题目编号唯一，且不与应用关题干重复，音调与噪声点均覆盖', () {
     final bank = _bank();
     expect(bank.items.map((i) => i.id).toSet().length, bank.items.length);
-    final app = jsonDecode(File('assets/data/ch02-sound-application.json').readAsStringSync())
+    final app = jsonDecode(File('assets/pep/g8a/data/ch02-sound-application.json').readAsStringSync())
         as Map<String, dynamic>;
     final prompts = [for (final q in app['questions'] as List) (q as Map)['prompt'] as String];
     for (final it in bank.items) {

@@ -10,7 +10,7 @@ void main() {
 
   setUpAll(() {
     obs = BoilingObservation.parse(
-      File('assets/data/ch03-boiling-observation.json').readAsStringSync(),
+      File('assets/pep/g8a/data/ch03-boiling-observation.json').readAsStringSync(),
     );
   });
 

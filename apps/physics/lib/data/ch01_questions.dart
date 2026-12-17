@@ -2,6 +2,7 @@
 //
 // 题库文件为 S-13 契约 v1；本文件把 [BankItem] 转换成各关界面使用的题目对象。
 // Dart 常量题库已删除，题目只在 JSON 中维护。
+import '../core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../ch01_boss_logic.dart';
@@ -14,11 +15,11 @@ import 'question_bank.dart';
 
 /// 第一章题库文件路径。
 class Ch01Assets {
-  static const p1 = 'assets/data/ch01-p1-ruler.json';
-  static const p2 = 'assets/data/ch01-p2-speed.json';
-  static const p3 = 'assets/data/ch01-p3-uniform.json';
-  static const p4 = 'assets/data/ch01-p4-frame.json';
-  static const boss = 'assets/data/ch01-boss.json';
+  static String get p1 => physicsData('ch01-p1-ruler.json');
+  static String get p2 => physicsData('ch01-p2-speed.json');
+  static String get p3 => physicsData('ch01-p3-uniform.json');
+  static String get p4 => physicsData('ch01-p4-frame.json');
+  static String get boss => physicsData('ch01-boss.json');
 }
 
 /// 第一章全部题目（已从题库文件转换）。

@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'support/ch01_fixture.dart';
 
 // PH-104-b：P4 场景选择数据化后的回归。
-// 题目来自 assets/data/ch01-p4-frame.json。
+// 题目来自 assets/pep/g8a/data/ch01-p4-frame.json。
 
 Future<void> _open(WidgetTester tester) async {
   await tester.pumpWidget(

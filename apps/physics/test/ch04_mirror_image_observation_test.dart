@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   final data = parseMirrorData(
-    File('assets/data/ch04-observation-mirror-image.json').readAsStringSync(),
+    File('assets/pep/g8a/data/ch04-observation-mirror-image.json').readAsStringSync(),
   );
 
   test('像距等于物距由读数推出', () {
@@ -71,7 +71,7 @@ void main() {
   });
 
   testWidgets('整关：预测对照后答 5 题全对得 2★', (tester) async {
-    final src = File('assets/data/ch04-observation-mirror-image.json')
+    final src = File('assets/pep/g8a/data/ch04-observation-mirror-image.json')
         .readAsStringSync();
     await tester.pumpWidget(
       MaterialApp(home: Ch04MirrorImageSeriesPage(source: src)),

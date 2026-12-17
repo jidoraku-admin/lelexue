@@ -1,13 +1,14 @@
 // 第六章 Boss 题目读取（PH-605，决定 0024、0034）。
 //
 // 题库文件为 S-13 契约 v1（assets/data/ch06-boss.json）；备用题以 params.role = reserve 标记。
+import '../core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../ch06_boss_logic.dart';
 import 'choice_level.dart' show LevelFormatException;
 import 'question_bank.dart';
 
-const ch06BossAsset = 'assets/data/ch06-boss.json';
+String get ch06BossAsset => physicsData('ch06-boss.json');
 
 /// 第六章 Boss 的正式题与备用题。
 class Ch06BossQuestions {

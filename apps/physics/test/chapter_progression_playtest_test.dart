@@ -77,7 +77,7 @@ void main() {
 
   test('hub 中按包路径读取物理资源', () async {
     final b = PhysicsAssetBundle(_HubBundle());
-    expect(await b.loadString('assets/data/levels.json', cache: false),
-        'ok:packages/lelexue_physics/assets/data/levels.json');
+    expect(await b.loadString('assets/pep/g8a/data/levels.json', cache: false),
+        'ok:packages/lelexue_physics/assets/pep/g8a/data/levels.json');
   });
 }

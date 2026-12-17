@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'support/ch01_fixture.dart';
 
 // PH-102-b：P2 数据化后的单位与误差判定回归。
-// 题目来自 assets/data/ch01-p2-speed.json（params 的 distanceM / timeS）。
+// 题目来自 assets/pep/g8a/data/ch01-p2-speed.json（params 的 distanceM / timeS）。
 
 String _fmt(double v) => v.toStringAsPrecision(6);
 

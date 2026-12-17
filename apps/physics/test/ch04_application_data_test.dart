@@ -11,7 +11,7 @@ void main() {
 
   setUpAll(() {
     level = loader.parseLevel(
-      File('assets/data/ch04-application.json').readAsStringSync(),
+      File('assets/pep/g8a/data/ch04-application.json').readAsStringSync(),
     );
   });
 
@@ -29,7 +29,7 @@ void main() {
 
   test('已登记 levels.json（PH-406）', () {
     final index = loader.parseIndex(
-      File('assets/data/levels.json').readAsStringSync(),
+      File('assets/pep/g8a/data/levels.json').readAsStringSync(),
     );
     expect(index.any((e) => e.id == 'ch04-application'), isTrue);
   });
@@ -37,7 +37,7 @@ void main() {
   // PH-IN-9：按课补题，四/2、四/3 各不少于 5 题，题干不重复。
   test('第四章应用关按课拆分：ch04-l2、ch04-l3 各不少于 5 题', () {
     final root = jsonDecode(
-            File('assets/data/ch04-application.json').readAsStringSync())
+            File('assets/pep/g8a/data/ch04-application.json').readAsStringSync())
         as Map<String, dynamic>;
     final qs = (root['questions'] as List).cast<Map<String, dynamic>>();
     for (final l in ['ch04-l2', 'ch04-l3']) {

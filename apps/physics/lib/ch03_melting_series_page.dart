@@ -30,7 +30,7 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
     if (widget.source != null) {
       _load(widget.source!);
     } else {
-      loadPhysicsString('assets/data/ch03-melting-observation.json')
+      loadPhysicsString(physicsData('ch03-melting-observation.json'))
           .then((s) {
             if (mounted) setState(() => _load(s));
           })

@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 
 void main() {
-  final src = File('assets/data/ch02-workshop-soundproof.json')
+  final src = File('assets/pep/g8a/data/ch02-workshop-soundproof.json')
       .readAsStringSync();
   final data = parseSoundproofData(src);
   const good = {
