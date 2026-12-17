@@ -1,5 +1,7 @@
 // 单元清单（MA-30，#2053）：每个单元一条记录，入口菜单、岛屿表、加载器都从这里读取。
-// 第 2 单元起只需新增一条清单与一个数据文件，不改代码（0030 第 5 项）。
+// 清单内容在目录数据里（MA-49-a），本文件只保留类型与查询函数。
+
+import '../catalog/math_catalog.dart';
 
 /// 单元附带的学习辅助工具（MA-24 定稿；只辅助，不给答案）。
 /// 开放等级不单独存放：取所属单元的 unlockLevel。
@@ -69,100 +71,9 @@ class UnitSpec {
   bool get hasData => dataFile != null;
 }
 
-/// 三年级上册单元清单。第 1 单元行为与此前一致；第 2 单元数据由 MA-17 导入。
-/// MA-40-b：第 3～7 岛开放等级高于「前 N-2 个单元经验上限（每点 1★10+2★15+3★10）」对应等级，
-/// 且不超过前 N-1 个单元上限，故第 1 单元封顶也只开第 2 岛（xpPerLevel=30）。
-const List<UnitSpec> mathUnitManifest = [
-  UnitSpec(
-    unitNo: 1,
-    title: '观察物体',
-    dataFile: 'assets/data/math-g3-unit01-items.json',
-    applyDataFile: 'assets/data/math-g3-unit01-apply-items.json',
-    allowedGames: {'match_viewpoint', 'observe_choice', 'apply_choice'},
-    guideOpening: '视视：我是视视！同一个东西，换个地方看，样子可能不一样哦。',
-    entryText: '第一单元 观察物体（6 个知识点，30 题）',
-    unlockLevel: 1,
-    conceptKey: 'viewpoint',
-  ),
-  UnitSpec(
-    unitNo: 2,
-    title: '混合运算',
-    dataFile: 'assets/data/math-g3-unit02-items.json',
-    applyDataFile: 'assets/data/math-g3-unit02-apply-items.json',
-    allowedGames: {'observe_choice', 'apply_choice'},
-    guideOpening: '视视：先算哪一步？顺序对了，答案就对啦！',
-    entryText: '第二单元 混合运算（11 个知识点，66 题）',
-    unlockLevel: 2,
-    conceptKeys: ['u02_order_a', 'u02_paren_b'],
-    tool: ToolSpec(id: 'tool-u02-order', name: '算序笔'),
-    correctText: '对啦！顺序排对了。',
-  ),
-  UnitSpec(
-    unitNo: 3,
-    title: '毫米、分米和千米',
-    dataFile: 'assets/data/math-g3-unit03-items.json',
-    applyDataFile: 'assets/data/math-g3-unit03-apply-items.json',
-    allowedGames: {'observe_choice', 'apply_choice'},
-    guideOpening: '视视：先从最小的毫米开始吧，1 厘米里藏着 10 个 1 毫米哦！',
-    entryText: '第三单元 毫米、分米和千米（10 个知识点，60 题）',
-    unlockLevel: 9,
-    conceptKeys: ['u03_unit10_a', 'u03_kg_b'],
-    tool: ToolSpec(id: 'tool-u03-ruler', name: '刻度尺'),
-    correctText: '对啦！选对单位啦。',
-  ),
-  UnitSpec(
-    unitNo: 4,
-    title: '多位数乘一位数',
-    dataFile: 'assets/data/math-g3-unit04-items.json',
-    applyDataFile: 'assets/data/math-g3-unit04-apply-items.json',
-    allowedGames: {'observe_choice', 'apply_choice'},
-    guideOpening: '视视：先从最简单的开始吧，20 元的过山车，3 个人要多少钱呢？',
-    entryText: '第四单元 多位数乘一位数（12 个知识点，72 题）',
-    unlockLevel: 22,
-    conceptKeys: ['u04_split_a', 'u04_carry_b'],
-    tool: ToolSpec(id: 'tool-u04-grid', name: '竖式格'),
-    correctText: '对啦！乘得对！',
-  ),
-  UnitSpec(
-    unitNo: 5,
-    title: '线和角',
-    dataFile: 'assets/data/math-g3-unit05-items.json',
-    applyDataFile: 'assets/data/math-g3-unit05-apply-items.json',
-    allowedGames: {'observe_choice', 'apply_choice'},
-    guideOpening: '视视：先来数一数，拉紧的线有几个端点吧！',
-    entryText: '第五单元 线和角（9 个知识点，54 题）',
-    unlockLevel: 34,
-    conceptKeys: ['u05_line_a', 'u05_angle_b'],
-    tool: ToolSpec(id: 'tool-u05-corner', name: '角卡'),
-    correctText: '对啦！答对啦！',
-  ),
-  UnitSpec(
-    unitNo: 6,
-    title: '分数的初步认识',
-    dataFile: 'assets/data/math-g3-unit06-items.json',
-    applyDataFile: 'assets/data/math-g3-unit06-apply-items.json',
-    allowedGames: {'observe_choice', 'apply_choice'},
-    guideOpening: '视视：把一个月饼平均分成 2 份，每份是它的几分之几呢？',
-    entryText: '第六单元 分数的初步认识（10 个知识点，60 题）',
-    unlockLevel: 48,
-    conceptKeys: ['u06_unit_fraction_a', 'u06_same_denominator_b'],
-    tool: ToolSpec(id: 'tool-u06-fraction', name: '分块条'),
-    correctText: '对啦！分得对！',
-  ),
-  UnitSpec(
-    unitNo: 7,
-    title: '复习与关联',
-    dataFile: 'assets/data/math-g3-unit07-items.json',
-    applyDataFile: 'assets/data/math-g3-unit07-apply-items.json',
-    allowedGames: {'observe_choice', 'apply_choice'},
-    guideOpening: '视视：先热热身吧，12 × 3 等于多少呢？',
-    entryText: '第七单元 复习与关联（13 个知识点，78 题）',
-    unlockLevel: 58,
-    conceptKeys: ['u07_pairing_a'],
-    tool: ToolSpec(id: 'tool-u07-review', name: '回看册'),
-    correctText: '对啦！复习得真棒！',
-  ),
-];
+/// 当前册的单元清单，来自目录数据（MA-49-a，assets/<版本>/<册>/catalog.json）。
+/// 入口须先 loadMathCatalog；新增单元只改数据，不改代码。
+List<UnitSpec> get mathUnitManifest => MathCatalogRegistry.current.units;
 
 /// 单元叫法与课本目录一致，如「第一单元」（S-45-z 真人反馈 2026-12-14）。
 String mathUnitLabel(int unitNo) => unitNo >= 1 && unitNo <= 9
