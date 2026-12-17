@@ -1,0 +1,200 @@
+{
+ "schema": 1,
+ "edition": "tongbian",
+ "editionName": "统编版",
+ "volume": "g3a",
+ "volumeName": "三年级上册",
+ "subjectName": "语文",
+ "units": [
+  {
+   "unit": 1,
+   "lessons": [
+    {
+     "no": 1,
+     "title": "大青树下的小学",
+     "stories": [
+      1
+     ]
+    },
+    {
+     "no": 2,
+     "title": "花的学校",
+     "stories": [
+      2
+     ]
+    },
+    {
+     "no": 3,
+     "title": "不懂就要问",
+     "stories": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "unit": 2,
+   "lessons": [
+    {
+     "no": 4,
+     "title": "古诗三首",
+     "stories": [
+      4
+     ]
+    },
+    {
+     "no": 5,
+     "title": "铺满金色巴掌的水泥道",
+     "stories": []
+    },
+    {
+     "no": 6,
+     "title": "秋天的雨",
+     "stories": []
+    },
+    {
+     "no": 7,
+     "title": "听听，秋的声音",
+     "stories": []
+    }
+   ]
+  },
+  {
+   "unit": 3,
+   "lessons": [
+    {
+     "no": 8,
+     "title": "总也倒不了的老屋",
+     "stories": [
+      5
+     ]
+    },
+    {
+     "no": 9,
+     "title": "犟龟",
+     "stories": []
+    },
+    {
+     "no": 10,
+     "title": "小狗学叫",
+     "stories": []
+    }
+   ]
+  },
+  {
+   "unit": 4,
+   "lessons": [
+    {
+     "no": 11,
+     "title": "宝葫芦的秘密",
+     "stories": [
+      6
+     ]
+    },
+    {
+     "no": 12,
+     "title": "在牛肚子里旅行",
+     "stories": []
+    },
+    {
+     "no": 13,
+     "title": "一块奶酪",
+     "stories": []
+    }
+   ]
+  },
+  {
+   "unit": 5,
+   "lessons": [
+    {
+     "no": 14,
+     "title": "搭船的鸟",
+     "stories": [
+      7
+     ]
+    },
+    {
+     "no": 15,
+     "title": "金色的草地",
+     "stories": []
+    }
+   ]
+  },
+  {
+   "unit": 6,
+   "lessons": [
+    {
+     "no": 16,
+     "title": "富饶的西沙群岛",
+     "stories": [
+      8
+     ]
+    },
+    {
+     "no": 17,
+     "title": "海滨小城",
+     "stories": []
+    },
+    {
+     "no": 18,
+     "title": "美丽的小兴安岭",
+     "stories": []
+    },
+    {
+     "no": 19,
+     "title": "香港，璀璨的明珠",
+     "stories": []
+    }
+   ]
+  },
+  {
+   "unit": 7,
+   "lessons": [
+    {
+     "no": 20,
+     "title": "古诗三首",
+     "stories": [
+      9
+     ]
+    },
+    {
+     "no": 21,
+     "title": "大自然的声音",
+     "stories": []
+    },
+    {
+     "no": 22,
+     "title": "读不完的大书",
+     "stories": []
+    }
+   ]
+  },
+  {
+   "unit": 8,
+   "lessons": [
+    {
+     "no": 23,
+     "title": "司马光",
+     "stories": [
+      10
+     ]
+    },
+    {
+     "no": 24,
+     "title": "一定要争气",
+     "stories": []
+    },
+    {
+     "no": 25,
+     "title": "手术台就是阵地",
+     "stories": []
+    },
+    {
+     "no": 26,
+     "title": "一个粗瓷大碗",
+     "stories": []
+    }
+   ]
+  }
+ ]
+}
