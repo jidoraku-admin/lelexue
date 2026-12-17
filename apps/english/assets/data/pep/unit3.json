@@ -1,0 +1,148 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "Unit 3",
+ "title": "Animals",
+ "source": "人教版（PEP，吴欣主编）三年级上册 Unit 3 Animals 目录、词汇与句型（课本页码 26–32）；句型与知识点名称自写，不含课本原文",
+ "authored_by": "ai",
+ "validation": "not_checked",
+ "knowledgePoints": [
+  {
+   "id": "english.g3.pep.u03.k001",
+   "name": "问是什么动物",
+   "pattern": "What's this? / It's a ___."
+  },
+  {
+   "id": "english.g3.pep.u03.k002",
+   "name": "元音开头的词前用 an",
+   "pattern": "It's an elephant."
+  },
+  {
+   "id": "english.g3.pep.u03.k003",
+   "name": "问有没有宠物",
+   "pattern": "Do you have a pet?"
+  },
+  {
+   "id": "english.g3.pep.u03.k004",
+   "name": "回答有或没有",
+   "pattern": "Yes, I do. / No, I don't."
+  },
+  {
+   "id": "english.g3.pep.u03.k005",
+   "name": "说喜欢或拥有的动物",
+   "pattern": "I like ___. / I have a ___."
+  }
+ ],
+ "words": [
+  {
+   "en": "dog",
+   "zh": "狗"
+  },
+  {
+   "en": "cat",
+   "zh": "猫"
+  },
+  {
+   "en": "bird",
+   "zh": "鸟"
+  },
+  {
+   "en": "rabbit",
+   "zh": "兔子"
+  },
+  {
+   "en": "fish",
+   "zh": "鱼"
+  },
+  {
+   "en": "pet",
+   "zh": "宠物"
+  },
+  {
+   "en": "fox",
+   "zh": "狐狸"
+  },
+  {
+   "en": "panda",
+   "zh": "熊猫"
+  },
+  {
+   "en": "elephant",
+   "zh": "大象"
+  },
+  {
+   "en": "monkey",
+   "zh": "猴子"
+  },
+  {
+   "en": "tiger",
+   "zh": "老虎"
+  },
+  {
+   "en": "lion",
+   "zh": "狮子"
+  }
+ ],
+ "sentences": [
+  "What's this?",
+  "It's a ___.",
+  "It's an ___.",
+  "Do you have a pet?",
+  "Yes, I do.",
+  "No, I don't.",
+  "I like ___.",
+  "I have a ___."
+ ],
+ "lessons": [
+  {
+   "lessonId": "u3-a",
+   "title": "Do you have a pet?",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k003",
+    "english.g3.pep.u03.k004",
+    "english.g3.pep.u03.k005"
+   ],
+   "words": [
+    "dog",
+    "cat",
+    "bird",
+    "rabbit",
+    "fish",
+    "pet"
+   ]
+  },
+  {
+   "lessonId": "u3-b",
+   "title": "What's this?",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001",
+    "english.g3.pep.u03.k002"
+   ],
+   "words": [
+    "fox",
+    "panda",
+    "elephant",
+    "monkey",
+    "tiger",
+    "lion"
+   ]
+  },
+  {
+   "lessonId": "u3-c",
+   "title": "Animals around us（复习）",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001",
+    "english.g3.pep.u03.k003",
+    "english.g3.pep.u03.k005"
+   ],
+   "words": [
+    "dog",
+    "cat",
+    "fish",
+    "tiger",
+    "panda",
+    "elephant"
+   ]
+  }
+ ]
+}
