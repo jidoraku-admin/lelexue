@@ -59,6 +59,20 @@ class TelescopeData {
     return t;
   }
 
+  /// 成像结果的文字描述（文案来自数据）。
+  String describe(LensResult r) {
+    if (!r.imaged) return text('noImageDetail');
+    return [
+      text(r.upright ? 'upright' : 'inverted'),
+      text(switch (r.size!) {
+        LensSize.smaller => 'smaller',
+        LensSize.same => 'same',
+        LensSize.larger => 'larger',
+      }),
+      text(r.virtual ? 'virtualImage' : 'realImage'),
+    ].join(text('resultSep'));
+  }
+
   TelescopePart part(String id) => parts.firstWhere((p) => p.id == id);
 
   List<DragPart> get dragParts => [
@@ -88,6 +102,15 @@ const telescopeTextKeys = [
   'buildHint',
   'predictPrompt',
   'predictRight',
+  'smaller',
+  'same',
+  'larger',
+  'upright',
+  'inverted',
+  'realImage',
+  'virtualImage',
+  'noImageDetail',
+  'resultSep',
   'predictWrong',
   'testPrompt',
   'gapBest',
