@@ -80,12 +80,56 @@ class LensQuestion {
   bool isCorrect(int choice) => choice == answer;
 }
 
+/// 页面文案键（PH-IN-24：文案在数据文件 texts 中，缺键解析即报错）。
+const lensTextKeys = [
+  'title', 'intro', 'sizeLabel', 'uprightLabel', 'virtualLabel',
+  'smaller', 'same', 'larger', 'upright', 'inverted', 'realImage',
+  'virtualImage', 'submit', 'moveLamp', 'stageChip', 'compare', 'noImage',
+  'noImageDetail', 'whereVirtual', 'whereReal', 'reading', 'correctItems',
+  'itemSize', 'itemUpright', 'itemVirtual', 'itemSep', 'resultSep', 'fact',
+  'virtualExtra', 'conclusionRight', 'conclusionWrong',
+];
+
 class LensData {
-  const LensData(this.focal, this.stages, this.questions);
+  const LensData(this.focal, this.stages, this.questions, this.texts);
 
   final int focal;
   final List<LensStage> stages;
   final List<LensQuestion> questions;
+
+  /// 页面文案（键见 [lensTextKeys]；占位符写成花括号包名字）。
+  final Map<String, String> texts;
+
+  /// 取文案并代入占位符。
+  String text(String key, [Map<String, Object> args = const {}]) {
+    var t = texts[key]!;
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
+
+  String sizeLabel(LensSize s) => text(switch (s) {
+    LensSize.smaller => 'smaller',
+    LensSize.same => 'same',
+    LensSize.larger => 'larger',
+  });
+
+  /// 成像结果的文字描述（文案来自数据）。
+  String describe(LensResult r) {
+    if (!r.imaged) return text('noImageDetail');
+    return [
+      text(r.upright ? 'upright' : 'inverted'),
+      sizeLabel(r.size!),
+      text(r.virtual ? 'virtualImage' : 'realImage'),
+    ].join(text('resultSep'));
+  }
+
+  String conclusion(bool predictionCorrect, LensResult r) {
+    final args = {
+      'fact': text('fact', {'result': describe(r)}),
+      'extra': r.virtual ? text('virtualExtra') : '',
+    };
+    return text(predictionCorrect ? 'conclusionRight' : 'conclusionWrong', args);
+  }
 
   LensStage stageFor(String label) =>
       stages.firstWhere((s) => s.label == label);
@@ -95,6 +139,13 @@ class LensData {
 
 LensData parseLensData(String source) {
   final j = jsonDecode(source) as Map<String, dynamic>;
+  final texts = {
+    for (final e in (j['texts'] as Map<String, dynamic>).entries)
+      e.key: e.value as String,
+  };
+  for (final k in lensTextKeys) {
+    if (!texts.containsKey(k)) throw FormatException('texts 缺少 $k');
+  }
   return LensData(
     (j['focal'] as num).toInt(),
     [
@@ -114,6 +165,7 @@ LensData parseLensData(String source) {
           (q['star'] as num).toInt(),
         ),
     ],
+    texts,
   );
 }
 
@@ -147,6 +199,7 @@ bool predictionAllCorrect(LensPrediction p, LensResult r) {
 /// 调节至少 3 个不同档位后才可对照。
 bool canCompare(Set<String> triedStages) => triedStages.length >= 3;
 
+/// 供尚未迁移文案的页面（望远镜工坊）使用；本章观测页改用 [LensData.describe]。
 String describeResult(LensResult r) {
   if (!r.imaged) return '不成像（光线平行射出）';
   final size = switch (r.size!) {
