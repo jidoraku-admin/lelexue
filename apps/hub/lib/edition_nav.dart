@@ -204,6 +204,9 @@ class EditionCatalog {
 abstract class EditionMemory {
   VolumeChoice? read(String userId, String subject);
   void write(String userId, String subject, VolumeChoice choice);
+
+  /// 登录后从进度存储取回已记住的选择（本地没有时才取）；默认什么也不做。
+  Future<void> restore(String userId, String subject) async {}
 }
 
 class InMemoryEditionMemory implements EditionMemory {
@@ -217,6 +220,9 @@ class InMemoryEditionMemory implements EditionMemory {
   void write(String userId, String subject, VolumeChoice choice) {
     _data['$userId|$subject'] = choice;
   }
+
+  @override
+  Future<void> restore(String userId, String subject) async {}
 }
 
 /// 导航层级。
