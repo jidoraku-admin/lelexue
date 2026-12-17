@@ -21,6 +21,17 @@
     "correct": "答对了。",
     "wrong": "再想想：正确答案是 {answer}。",
     "next": "下一题",
-    "toSettle": "结算"
+    "toSettle": "结算",
+    "obsTitle": "{title}（观测）",
+    "obsIntro": "灯灯：蜡烛立在镜前 {object} 厘米处。先预测像在镜后多远，提交后不可更改。（情境为界面模拟）",
+    "optionLabel": "{letter}：{cm} 厘米",
+    "cmLabel": "{cm} 厘米",
+    "moveHint": "移动蜡烛（至少试 2 档）：",
+    "readingTemplate": "读数：物到镜面 {object} 厘米，像到镜面 {image} 厘米",
+    "compare": "对照预测",
+    "fact": "像到镜面的距离等于物到镜面的距离，像与物大小相同，是虚像（光屏上接不到）。",
+    "concInconsistent": "读数不一致，请重新观测。",
+    "concCorrect": "预测正确。{fact}",
+    "concWrong": "预测与读数不一致。{fact} 想一想：像能否用光屏接到？"
   }
 }
