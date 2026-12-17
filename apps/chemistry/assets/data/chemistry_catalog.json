@@ -16,6 +16,14 @@
     {"unit": 2, "title": "U2 应用 氧气的检验（2★）", "point": "u02.k003", "safetyNotice": "木条用后熄灭，不用明火。"},
     {"unit": 2, "title": "U2 应用 木炭、铁丝在氧气中燃烧（2★）", "point": "u02.k004", "safetyNotice": "铁丝燃烧时瓶底放少量水或细沙，不直视强光。"}
   ],
+  "animations": {
+    "2": "assets/data/animations/u2_01.json",
+    "3": "assets/data/animations/u3_01.json",
+    "4": "assets/data/animations/u4_01.json",
+    "5": "assets/data/animations/u5_01.json",
+    "6": "assets/data/animations/u6_01.json",
+    "7": "assets/data/animations/u7_01.json"
+  },
   "playFiles": {
     "2": {
       "experiments": "assets/data/chemistry_unit2_experiments.json",

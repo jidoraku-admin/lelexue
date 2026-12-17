@@ -528,8 +528,8 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final children = <Widget>[header];
 
     // 单元动画（C-IN-3）：第 2–7 单元各一段，可跳过，放在本单元开头。
-    if (n >= 2 && n - 2 < _unitAnimationSpecs.length) {
-      final spec = _unitAnimationSpecs[n - 2];
+    final spec = chemistryCatalog.animations[n];
+    if (spec != null) {
       children.add(
         _button(
           '看动画 · ${spec.title}',
@@ -975,14 +975,6 @@ Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
 
 /// 第一单元可用于 3★ 复习的题库（复习题只从第一单元题库取，0035 第 7 条）。
 
-const List<UnitAnimationSpec> _unitAnimationSpecs = [
-  u2OxygenSpec,
-  u3MoleculeSpec,
-  u4WaterSpec,
-  u5MassSpec,
-  u6CarbonDioxideSpec,
-  u7CombustionSpec,
-];
 
 /// 第二单元 3★ 入口由单元清单（chemistry_units.json）生成，不在此处硬编码（C2-08）。
 
