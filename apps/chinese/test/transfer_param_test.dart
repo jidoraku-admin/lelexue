@@ -1,5 +1,7 @@
 // CH-08-b：举一反三变体题只来自传入的单元数据，不依赖第 1 单元具体内容，不依赖 AI 网关（0017、0025 第 2 条）。
 
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -19,7 +21,7 @@ class _Bundle extends CachingAssetBundle {
   @override
   Future<String> loadString(String key, {bool cache = true}) async {
     final json = jsonDecode(
-      File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync(),
+      File('$testVolumeDir/chinese-unit1.json').readAsStringSync(),
     ) as Map<String, dynamic>;
     mutate(json);
     return jsonEncode(json);
