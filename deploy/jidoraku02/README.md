@@ -34,3 +34,9 @@ ai-gateway 只监听 127.0.0.1，不对外（ai-gateway.md 第 9 节）。
 ## 已知缺口（交各泳道）
 
 - data-platform 没有自带启动入口，这里的 `DataPlatformServer.java` 只做装配。
+
+## 进度取回（D-29）实测
+
+- `GET /api/data-platform/progress/snapshots`（Authorization: Bearer）已在 DataPlatformServer 注册，Caddyfile 白名单只加这一条具体路径。
+- 实测结果（services/data-platform 全量 `mvn test`，真实 MySQL 8，182 项通过）：本人取回、无令牌/失效令牌 401、只返回本人、空结果 `[]`、会话库故障 503。
+- jidoraku02 实机重启后的联调结果由部署处理后补记。
