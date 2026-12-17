@@ -24,23 +24,28 @@ class PhysicsFirstSliceApp extends StatelessWidget {
       title: '乐乐学 · 物理 第一章',
       theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
       builder: (_, child) => PhysicsContentWidth(child: child!),
-      home: Ch01Loader(builder: (_, q) => FirstSlicePage(questions: q.p1)),
+      home: Ch01Loader(builder: (_, q) => FirstSlicePage(questions: q.p1, knowledgePointId: q.p1KnowledgePointId)),
     );
   }
 }
 
 class FirstSlicePage extends StatefulWidget {
-  const FirstSlicePage({super.key, required this.questions});
+  const FirstSlicePage({
+    super.key,
+    required this.questions,
+    this.knowledgePointId = '',
+  });
 
   final List<SliceQuestion> questions;
+
+  /// 本关知识点 id，来自题库数据。
+  final String knowledgePointId;
 
   @override
   State<FirstSlicePage> createState() => _FirstSlicePageState();
 }
 
 class _FirstSlicePageState extends State<FirstSlicePage> {
-  static const _knowledgePointIdRuler = 'physics.g8.v1.u01.k001';
-
   int _index = 0;
   final List<bool> _rulerResults = [];
   String _feedback = '';
@@ -280,7 +285,7 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
         ),
         const SizedBox(height: 8),
         Text(
-          '掌握度（本地判定，不含 eventId）：$_knowledgePointIdRuler · ${ok ? 1 : 0}★ · ${allResults.where((r) => r).length}/${allResults.length}',
+          '掌握度（本地判定，不含 eventId）：${widget.knowledgePointId} · ${ok ? 1 : 0}★ · ${allResults.where((r) => r).length}/${allResults.length}',
         ),
         const SizedBox(height: 16),
         if (Navigator.canPop(context))
