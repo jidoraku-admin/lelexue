@@ -36,7 +36,7 @@ http://:{$PROXY_PORT} {
 		}
 	}
 
-	@dataplatform path /api/data-platform/analytics/events /api/data-platform/referral/rewards /api/data-platform/mastery/events /api/data-platform/progress/sync
+	@dataplatform path /api/data-platform/analytics/events /api/data-platform/referral/rewards /api/data-platform/mastery/events /api/data-platform/progress/sync /api/data-platform/progress/snapshots
 	handle @dataplatform {
 		reverse_proxy 127.0.0.1:{$DATA_PLATFORM_PORT}
 	}

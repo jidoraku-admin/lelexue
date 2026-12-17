@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/data/unit_loader.dart';
-import 'package:lelexue_chinese/domain/chinese_unit1_adapter.dart';
+import 'package:lelexue_chinese/domain/unit_data.dart';
 
 /// 只按键返回文件内容的假资源包；键不存在时抛出 FlutterError，与真实资源包一致。
 class _FileBundle extends CachingAssetBundle {
