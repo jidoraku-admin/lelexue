@@ -1,7 +1,7 @@
 // PH-206 / PH-306 视觉健康（0043）：分镜静帧切换渐变 ≥ 0.5 秒（Refs #2859）。
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/story/echo_story.dart';
+import 'support/echo_story_fixture.dart';
 import 'package:lelexue_physics/story/frost_story.dart';
 import 'package:lelexue_physics/story/race_story.dart';
 
