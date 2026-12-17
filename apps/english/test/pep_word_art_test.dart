@@ -16,7 +16,9 @@ const _words = [
   'pencil', 'sharpener', 'pencil_box', 'schoolbag', 'eraser', 'crayon', //
   'pen', 'ruler', 'ball', 'doll', 'jigsaw', 'bike', 'bus', //
   'face', 'hair', 'nose', 'apple', 'banana', 'orange', 'grape', 'lemon', //
-  'milk', 'water', 'tea', 'juice', 'cake', 'bread',
+  'milk', 'water', 'tea', 'juice', 'cake', 'bread', //
+  'flower', 'grass', 'leaf', 'seed', 'red', 'yellow', 'blue', 'green', //
+  'one', 'two', 'three', 'four', 'five',
 ];
 
 void main() {
