@@ -1,5 +1,6 @@
 import 'difficulty_adjuster.dart';
 import 'hint_rule.dart';
+import 'practice_group_order.dart';
 import 'unit.dart';
 
 /// 一次关卡挑战（v0.16 §2.3）。
@@ -25,7 +26,24 @@ class FirstAnswer {
 }
 
 class LevelRun {
-  LevelRun(this.level) : _questions = List.of(level.questions);
+  LevelRun(this.level) : _questions = _arranged(level.questions);
+
+  /// 一组出题排序（设计 §5 A5）：同一题型（看图／文字）连续不超过 [maxRun] 题。
+  static List<Question> _arranged(List<Question> qs) {
+    final byId = {for (final q in qs) q.id: q};
+    if (byId.length != qs.length) return List.of(qs);
+    return [
+      for (final g in arrangeGroup([
+        for (final q in qs)
+          GroupItem(
+            id: q.id,
+            form: q.picture != null ? 'picture' : 'text',
+            point: q.knowledgePointId ?? q.id,
+          ),
+      ]))
+        byId[g.id]!,
+    ];
+  }
 
   final Level level;
 
