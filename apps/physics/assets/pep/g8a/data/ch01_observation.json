@@ -9,6 +9,8 @@
     "readoutTemplate": "第 {n} 档：路程 {distance} m，用时 {time} s，平均速度 {speed} m/s",
     "compare": "对照预测",
     "needTwoLevels": "至少看过两个档位后才能对照。",
+    "simPlay": "播放模拟",
+    "simReadoutTemplate": "已用时 {elapsed} s / {time} s，已走 {position} m / {distance} m",
     "titleSuffix": " 平均速度 · 观测"
   },
   "scenarios": [
