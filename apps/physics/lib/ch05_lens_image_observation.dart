@@ -198,22 +198,3 @@ bool predictionAllCorrect(LensPrediction p, LensResult r) {
 
 /// 调节至少 3 个不同档位后才可对照。
 bool canCompare(Set<String> triedStages) => triedStages.length >= 3;
-
-/// 供尚未迁移文案的页面（望远镜工坊）使用；本章观测页改用 [LensData.describe]。
-String describeResult(LensResult r) {
-  if (!r.imaged) return '不成像（光线平行射出）';
-  final size = switch (r.size!) {
-    LensSize.smaller => '缩小',
-    LensSize.same => '等大',
-    LensSize.larger => '放大',
-  };
-  return '${r.upright ? '正立' : '倒立'}、$size、${r.virtual ? '虚像' : '实像'}';
-}
-
-String lensConclusion(bool predictionCorrect, LensResult r) {
-  final fact = '该档成像：${describeResult(r)}。';
-  final extra = r.virtual ? '虚像在光屏上接不到，要透过透镜向物体一侧观察。' : '';
-  return predictionCorrect
-      ? '预测正确。$fact$extra'
-      : '预测与模拟不一致。$fact$extra想一想：物距与焦距的大小关系决定了什么？';
-}
