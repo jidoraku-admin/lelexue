@@ -1,9 +1,14 @@
-// 第三章 物态变化 · 概念关「升华和凝华」题目（原创，共 5 题）。
+// 第三章 物态变化 · 概念关「升华和凝华」题目模型与解析（PH-IN-24：题目文案在
+// assets/data/ch03-sublimation-concept.json，本文件不含题目内容）。
 //
 // 设计依据：docs/product/physics-ch3-new-gameplay-design.md 第 4 节（PH-305）。
 // 4 道三态循环排序（Q1、Q2 各 2 个变体，用 S-21 SortOrder，mode = cyclic）加 1 道选择题。
 // 学科适配层：把题目数据映射成 SortConfig，不改框架字段。
+import 'dart:convert';
+
 import 'package:shared/game_kit/game_kit.dart';
+
+import 'data/choice_level.dart' show LevelFormatException;
 
 /// 一道循环排序题的数据（物理侧，与框架解耦）。
 class SublimationSortQuestion {
@@ -32,94 +37,138 @@ class SublimationSortQuestion {
   SortConfig toConfig({
     required AnswerReporter onAnswer,
     SortResultReporter? onResult,
-  }) =>
-      SortConfig(
-        onAnswer: onAnswer,
-        id: id,
-        items: [
-          for (final l in declared ?? ring)
-            SortItem(id: l, label: l, hint: hints[l]),
-        ],
-        expectedOrder: ring,
-        shuffleSeed: shuffleSeed,
-        mode: SortMode.cyclic,
-        onResult: onResult,
-      );
+  }) => SortConfig(
+    onAnswer: onAnswer,
+    id: id,
+    items: [
+      for (final l in declared ?? ring)
+        SortItem(id: l, label: l, hint: hints[l]),
+    ],
+    expectedOrder: ring,
+    shuffleSeed: shuffleSeed,
+    mode: SortMode.cyclic,
+    onResult: onResult,
+  );
 }
-
-const _waterHints = {
-  '固态': '冰是固态，它受热会变成液态。',
-  '熔化': '固态变成液态，叫熔化。',
-  '液态': '水是液态，受热会变成气态。',
-  '汽化': '液态变成气态，叫汽化。',
-  '气态': '水蒸气是气态，遇冷可以直接变回固态。',
-  '凝华': '气态直接变成固态，叫凝华。',
-};
-
-const _iodineHints = {
-  '固态碘': '碘晶体是固态。',
-  '升华': '固态直接变成气态，叫升华。',
-  '碘蒸气': '碘蒸气是气态，遇冷会直接变回固态。',
-  '凝华': '气态直接变成固态，叫凝华。',
-};
-
-const _camphorHints = {
-  '固态樟脑': '樟脑丸是固态，放久了会越变越小。',
-  '升华': '固态直接变成气态，叫升华。',
-  '樟脑气体': '樟脑气体遇冷会直接变回固态。',
-  '凝华': '气态直接变成固态，叫凝华。',
-};
-
-const List<SublimationSortQuestion> ch03SublimationSortQuestions = [
-  SublimationSortQuestion(
-    id: 'ph305-q1a',
-    prompt: '灯灯：把水的三态循环排成一个环，从固态开始，沿着变化的方向排好。',
-    ring: ['固态', '熔化', '液态', '汽化', '气态', '凝华'],
-    hints: _waterHints,
-    shuffleSeed: 3051,
-  ),
-  SublimationSortQuestion(
-    id: 'ph305-q1b',
-    prompt: '灯灯：这次从气态出发，把水的三态循环排成一个环。',
-    ring: ['气态', '凝华', '固态', '熔化', '液态', '汽化'],
-    declared: ['固态', '熔化', '液态', '汽化', '气态', '凝华'],
-    hints: _waterHints,
-    shuffleSeed: 3052,
-  ),
-  SublimationSortQuestion(
-    id: 'ph305-q2a',
-    prompt: '灯灯：加热碘晶体会产生紫色蒸气，蒸气遇冷又会变回碘晶体。把这个循环排成环。',
-    ring: ['固态碘', '升华', '碘蒸气', '凝华'],
-    hints: _iodineHints,
-    shuffleSeed: 3053,
-  ),
-  SublimationSortQuestion(
-    id: 'ph305-q2b',
-    prompt: '灯灯：衣柜里的樟脑丸越放越小，气体遇冷又会在别处变回固体。把这个循环排成环。',
-    ring: ['樟脑气体', '凝华', '固态樟脑', '升华'],
-    declared: ['固态樟脑', '升华', '樟脑气体', '凝华'],
-    hints: _camphorHints,
-    shuffleSeed: 3054,
-  ),
-];
 
 class SublimationChoiceQuestion {
   const SublimationChoiceQuestion(
     this.prompt, {
     required this.options,
     required this.correctIndex,
+    required this.correctFeedback,
+    required this.wrongFeedback,
   });
 
   final String prompt;
   final List<String> options;
   final int correctIndex;
+  final String correctFeedback;
+  final String wrongFeedback;
 
   bool judge(int chosenIndex) => chosenIndex == correctIndex;
 }
 
-const SublimationChoiceQuestion ch03SublimationChoice =
-    SublimationChoiceQuestion(
-  '灯灯：下列物态变化中，需要放出热量的是哪一个？',
-  options: ['熔化', '汽化', '升华', '凝华'],
-  correctIndex: 3,
-);
+/// 「升华和凝华」概念关：若干道循环排序题加一道选择题。
+class SublimationLevel {
+  const SublimationLevel({
+    required this.id,
+    required this.title,
+    required this.sortNote,
+    required this.sorts,
+    required this.choice,
+  });
+
+  final String id;
+  final String title;
+
+  /// 排序题下方的操作说明。
+  final String sortNote;
+  final List<SublimationSortQuestion> sorts;
+  final SublimationChoiceQuestion choice;
+
+  int get total => sorts.length + 1;
+}
+
+/// 解析 ch03-sublimation-concept.json；格式不符合时抛 [LevelFormatException]。
+SublimationLevel parseSublimationLevel(String source) {
+  final root = _obj(jsonDecode(source), '关卡文件');
+  final id = _str(root['id'], 'id');
+  final sorts = <SublimationSortQuestion>[];
+  final rawSorts = _list(root['sorts'], '$id.sorts');
+  for (var i = 0; i < rawSorts.length; i++) {
+    final w = '$id.sorts[$i]';
+    final m = _obj(rawSorts[i], w);
+    final ring = _strings(m['ring'], '$w.ring');
+    if (ring.length < 2 || ring.toSet().length != ring.length) {
+      throw LevelFormatException('$w.ring 至少 2 项且不重复');
+    }
+    final declared = m['declared'] == null
+        ? null
+        : _strings(m['declared'], '$w.declared');
+    if (declared != null &&
+        !(declared.toSet().containsAll(ring) &&
+            declared.length == ring.length)) {
+      throw LevelFormatException('$w.declared 须与 ring 含相同条目');
+    }
+    final hintsRaw = _obj(m['hints'], '$w.hints');
+    final hints = {
+      for (final e in hintsRaw.entries)
+        e.key: _str(e.value, '$w.hints.${e.key}'),
+    };
+    final seed = m['shuffleSeed'];
+    if (seed is! int) throw LevelFormatException('$w.shuffleSeed 须为整数');
+    sorts.add(
+      SublimationSortQuestion(
+        id: _str(m['id'], '$w.id'),
+        prompt: _str(m['prompt'], '$w.prompt'),
+        ring: ring,
+        declared: declared,
+        hints: hints,
+        shuffleSeed: seed,
+      ),
+    );
+  }
+  if (sorts.isEmpty) throw LevelFormatException('$id.sorts 不能为空');
+  final c = _obj(root['choice'], '$id.choice');
+  final options = _strings(c['options'], '$id.choice.options');
+  final answer = c['answer'];
+  if (options.length < 2 ||
+      answer is! int ||
+      answer < 0 ||
+      answer >= options.length) {
+    throw LevelFormatException('$id.choice 选项至少 2 项且 answer 须为合法下标');
+  }
+  return SublimationLevel(
+    id: id,
+    title: _str(root['title'], '$id.title'),
+    sortNote: _str(root['sortNote'], '$id.sortNote'),
+    sorts: sorts,
+    choice: SublimationChoiceQuestion(
+      _str(c['prompt'], '$id.choice.prompt'),
+      options: options,
+      correctIndex: answer,
+      correctFeedback: _str(c['correctFeedback'], '$id.choice.correctFeedback'),
+      wrongFeedback: _str(c['wrongFeedback'], '$id.choice.wrongFeedback'),
+    ),
+  );
+}
+
+Map<String, dynamic> _obj(Object? v, String where) {
+  if (v is Map<String, dynamic>) return v;
+  throw LevelFormatException('$where 须为对象');
+}
+
+List<dynamic> _list(Object? v, String where) {
+  if (v is List) return v;
+  throw LevelFormatException('$where 须为数组');
+}
+
+String _str(Object? v, String where) {
+  if (v is String && v.isNotEmpty) return v;
+  throw LevelFormatException('$where 须为非空字符串');
+}
+
+List<String> _strings(Object? v, String where) => [
+  for (final (i, e) in _list(v, where).indexed) _str(e, '$where[$i]'),
+];
