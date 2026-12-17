@@ -49,7 +49,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('乐乐学·语文'), findsOneWidget);
     expect(tester.widget<ChineseEntry>(find.byType(ChineseEntry)).userId, uid);
-    expect(find.text('${testToc().volumeName} · ${chineseUnitLabel(1)}'), findsOneWidget);
+    expect(find.text('${testToc().volumeName} · ${chineseUnitLabel(testToc().unitNumbers.first)}'), findsOneWidget);
 
     // 进入字音配对玩法，再回到入口，UserId 保持不变。
     await tester.tap(find.byKey(const ValueKey('lesson-1')));

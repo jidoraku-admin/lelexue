@@ -41,7 +41,6 @@ import 'ch02_workshop_soundproof_page.dart';
 import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
 import 'story/garden_story.dart';
-import 'story/gem_story.dart';
 import 'story/mirror_maze_story.dart';
 import 'choice_level_page.dart';
 import 'core/catalog.dart';
@@ -326,6 +325,16 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       }
       if (!mounted) return;
     }
+    // 宝石称重故事读自 assets/data/story-ch06-gem.json（PH-IN-24）；读取失败则不挂故事。
+    List<StorySegment>? gem;
+    if (entry.id.startsWith('ch06-')) {
+      try {
+        gem = await loadGemStory();
+      } catch (_) {
+        gem = null;
+      }
+      if (!mounted) return;
+    }
     // 合并题库按课筛选题目（PH-IN-10）；章号取自关卡 id（chNN-…）。
     final chapter = PhysicsCatalog.current.chapterOfLevel(entry.id) ?? 1;
     await Navigator.of(context).push(
@@ -366,9 +375,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           story: switch (level.id) {
             'ch02-sound-concept' => echo?[0],
             'ch02-sound-application' => echo?[2],
-            'ch06-balance-reading' => gemStory[0],
-            'ch06-mass-density' => gemStory[1],
-            'ch06-density-calculation' => gemStory[2],
+            'ch06-balance-reading' => gem?[0],
+            'ch06-mass-density' => gem?[1],
+            'ch06-density-calculation' => gem?[2],
             // 第四章「镜子迷宫」、第五章「显微花园」动画故事（PH-406、PH-504）。
             'ch04-application' => mirrorMazeStory[0],
             'ch05-lens-concept' => gardenStory[0],
