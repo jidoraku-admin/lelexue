@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -27,15 +29,14 @@ void main() {
   test('资源键按单元编号生成，先带包前缀再不带', () {
     expect(unitAssetKeys(1), [
       'packages/lelexue_chinese/assets/tongbian/g3a/chinese-unit1.json',
-      'assets/tongbian/g3a/chinese-unit1.json',
+      '$testVolumeDir/chinese-unit1.json',
     ]);
-    expect(unitAssetKeys(2).last, 'assets/tongbian/g3a/chinese-unit2.json');
+    expect(unitAssetKeys(2).last, '$testVolumeDir/chinese-unit2.json');
   });
 
   test('loadUnitData 按编号读取对应文件', () async {
     final bundle = _FileBundle({
-      'assets/tongbian/g3a/chinese-unit1.json':
-          'assets/tongbian/g3a/chinese-unit1.json',
+      '$testVolumeDir/chinese-unit1.json': '$testVolumeDir/chinese-unit1.json',
     });
     final data = await loadUnitData(1, bundle);
     expect(data.matchPairs, isNotEmpty);
@@ -43,7 +44,7 @@ void main() {
 
   test('单元编号取自数据的 unit 字段，缺失时按 1，非法值报错', () {
     final base = jsonDecode(
-      File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync(),
+      File('$testVolumeDir/chinese-unit1.json').readAsStringSync(),
     ) as Map<String, dynamic>;
     expect(ChineseUnitData.fromJson(base).unit, 1);
     expect(ChineseUnitData.fromJson({...base, 'unit': 2}).unit, 2);
@@ -56,8 +57,7 @@ void main() {
 
   test('loadUnitData 找不到该单元的文件时抛出错误，不回退到其他单元', () async {
     final bundle = _FileBundle({
-      'assets/tongbian/g3a/chinese-unit1.json':
-          'assets/tongbian/g3a/chinese-unit1.json',
+      '$testVolumeDir/chinese-unit1.json': '$testVolumeDir/chinese-unit1.json',
     });
     await expectLater(loadUnitData(2, bundle), throwsA(isA<FlutterError>()));
   });

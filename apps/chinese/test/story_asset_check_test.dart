@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,7 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   // 通用角色图在 assets/art/；分镜图随册放在 assets/tongbian/g3a/art/story/（CH-69-c），
   // SOURCES.md 仍以 story/chN/… 记录，按相对路径对齐。
-  const storyRoot = 'assets/tongbian/g3a/art/';
+  const storyRoot = '$testVolumeDir/art/';
   final svgs = [
     ...Directory('assets/art').listSync(recursive: true),
     ...Directory(storyRoot).listSync(recursive: true),
@@ -104,16 +106,16 @@ void main() {
     final p = File('pubspec.yaml').readAsStringSync();
     for (final d in [
       'assets/art/',
-      'assets/tongbian/g3a/art/story/ch1/',
-      'assets/tongbian/g3a/art/story/ch2/',
-      'assets/tongbian/g3a/art/story/ch3/',
-      'assets/tongbian/g3a/art/story/ch4/',
-      'assets/tongbian/g3a/art/story/ch5/',
-      'assets/tongbian/g3a/art/story/ch6/',
-      'assets/tongbian/g3a/art/story/ch7/',
-      'assets/tongbian/g3a/art/story/ch8/',
-      'assets/tongbian/g3a/art/story/ch9/',
-      'assets/tongbian/g3a/art/story/ch10/',
+      '$testVolumeDir/art/story/ch1/',
+      '$testVolumeDir/art/story/ch2/',
+      '$testVolumeDir/art/story/ch3/',
+      '$testVolumeDir/art/story/ch4/',
+      '$testVolumeDir/art/story/ch5/',
+      '$testVolumeDir/art/story/ch6/',
+      '$testVolumeDir/art/story/ch7/',
+      '$testVolumeDir/art/story/ch8/',
+      '$testVolumeDir/art/story/ch9/',
+      '$testVolumeDir/art/story/ch10/',
     ]) {
       expect(p.contains('- $d'), isTrue, reason: d);
     }
@@ -129,14 +131,14 @@ void main() {
 
   test('已入库配音：每章 mp3 数量、命名、大小与 SOURCES.md 登记一致', () {
     voiceChapters.forEach((ch, n) {
-      final dir = Directory('assets/tongbian/g3a/voice/$ch');
+      final dir = Directory('$testVolumeDir/voice/$ch');
       final mp3 = dir
           .listSync()
           .whereType<File>()
           .where((f) => f.path.endsWith('.mp3'))
           .toList();
       expect(mp3.length, n, reason: ch);
-      final src = File('assets/tongbian/g3a/voice/$ch/SOURCES.md')
+      final src = File('$testVolumeDir/voice/$ch/SOURCES.md')
           .readAsStringSync();
       final rows = RegExp(
         '^\\| ($ch-\\d{2}) \\| (\\S+) \\| ([\\d.]+) \\| (\\d+) \\|',
@@ -144,7 +146,7 @@ void main() {
       ).allMatches(src).toList();
       expect(rows.length, n, reason: '$ch 登记行数');
       for (final m in rows) {
-        final f = File('assets/tongbian/g3a/voice/$ch/${m.group(1)}.mp3');
+        final f = File('$testVolumeDir/voice/$ch/${m.group(1)}.mp3');
         expect(f.existsSync(), isTrue, reason: f.path);
         expect(f.lengthSync(), int.parse(m.group(4)!), reason: f.path);
         expect(f.lengthSync(), lessThanOrEqualTo(300 * 1024), reason: f.path);
@@ -154,7 +156,7 @@ void main() {
 
   test('配音数量与剧情 JSON 行数一致', () {
     voiceChapters.forEach((ch, n) {
-      final j = File('assets/tongbian/g3a/chinese-story-$ch.json')
+      final j = File('$testVolumeDir/chinese-story-$ch.json')
           .readAsStringSync();
       final lines = (jsonDecode(j) as Map)['lines'] as List;
       expect(lines.length, n, reason: ch);

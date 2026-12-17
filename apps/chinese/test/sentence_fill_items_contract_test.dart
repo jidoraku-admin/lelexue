@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -18,7 +20,7 @@ void main() {
               as List)
           .cast<Map<String, dynamic>>();
   final src = jsonDecode(
-    File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync(),
+    File('$testVolumeDir/chinese-unit1.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final qs = ((src['stepSentenceFill'] as Map)['questions'] as List)
       .cast<Map<String, dynamic>>();
