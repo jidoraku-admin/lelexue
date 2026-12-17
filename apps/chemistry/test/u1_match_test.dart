@@ -9,10 +9,13 @@ import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/u1_match/u1_match_page.dart';
 import 'package:shared/core/core.dart';
 
+import 'unit1_fixture.dart';
+
 U1MatchUnit _loadUnit() =>
     parseU1MatchUnit(File(u1MatchAssetPath).readAsStringSync());
 
 void main() {
+  setUpAll(installGuideFixture);
   final unit = _loadUnit();
 
   test('仪器配对数据文件结构合法：每轮 3 件仪器、3 个用途、配对唯一', () {

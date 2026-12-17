@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:lelexue_chemistry/content/chemistry_guide.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
 import 'package:lelexue_chemistry/content/e1_question_loader.dart';
 import 'package:lelexue_chemistry/content/e3_question_loader.dart';
@@ -42,5 +43,12 @@ final List<Question> e3Questions = parseE3Questions(
 UnitQuestionSet loadUnitFixture(int unit) {
   return parseUnitQuestions(
     File(unitQuestionsAssetPath(unit)).readAsStringSync(),
+  );
+}
+
+/// 测试用：从数据文件装入向导台词（H-11，台词不在 Dart 中）。
+void installGuideFixture() {
+  ChemistryGuides.current = ChemistryGuides.parse(
+    File(guidesAssetPath).readAsStringSync(),
   );
 }

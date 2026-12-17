@@ -3,14 +3,16 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+
+import 'unit1_fixture.dart';
 import 'package:lelexue_chemistry/content/chemistry_guide.dart';
 import 'package:lelexue_chemistry/slices/u1_drop_select/u1_drop_select_page.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_drop_content.dart';
 import 'package:lelexue_chemistry/content/chemistry_unit1_drop_level2_content.dart';
-import 'package:lelexue_chemistry/content/unit1_question_loader.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 
 void main() {
+  setUpAll(installGuideFixture);
   final u1DropQuestions = parseU1DropQuestions(
     File(u1DropAssetPath).readAsStringSync(),
   );
