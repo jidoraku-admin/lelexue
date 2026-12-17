@@ -29,14 +29,19 @@ void main() {
     final wrong = (q.answerIndex + 1) % q.options.length;
     await tester.tap(find.byKey(ValueKey('reading-option-$wrong')));
     await tester.pump();
-    expect(find.text('再读一读短文，再选一次'), findsOneWidget);
+    expect(find.textContaining('点「继续」'), findsOneWidget);
     expect(answers.single.correct, isFalse);
     expect(answers.single.itemId, q.id);
 
-    await tester.tap(find.byKey(ValueKey('reading-option-${q.answerIndex}')));
+    await tester.tap(find.byKey(const ValueKey('reading-continue')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('reading-continue')), findsNothing);
+    final q2 = data.questions[1];
+    await tester.tap(find.byKey(ValueKey('reading-option-${q2.answerIndex}')));
     await tester.pump();
     expect(find.text('对了！'), findsOneWidget);
     expect(answers.last.correct, isTrue);
+    expect(answers.last.itemId, q2.id);
     expect(find.text('已完成 1 / ${data.questions.length}'), findsOneWidget);
   });
 }

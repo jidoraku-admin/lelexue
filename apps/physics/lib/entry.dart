@@ -789,7 +789,11 @@ Widget _buildReflection(ReflectionData d) =>
 ChoiceLevel _parseChoiceLevel(String s) =>
     const ChoiceLevelLoader().parseLevel(s);
 Widget _buildTemperature(ChoiceLevel l) =>
-    Ch03TemperaturePage(questions: l.questions);
+    Ch03TemperaturePage(
+      questions: l.questions,
+      correctFeedback: l.correctFeedback,
+      wrongFeedback: l.wrongFeedback,
+    );
 Widget _buildLensConcept(ChoiceLevel l) => Ch05LensConceptPage(level: l);
 Widget _buildSublimation(SublimationLevel l) => Ch03SublimationPage(level: l);
 Widget _buildLens(LensData d) => Ch05LensImageObservationPage(data: d);

@@ -1,11 +1,12 @@
 // §6B 第 4 步「分析内容主要意思」：阅读选择题界面。
 //
-// 上方是短文，下方是当前题目的选项。选错可立即重选；全部答完后显示完成与重玩。
+// 上方是短文，下方是当前题目的选项。选错先翻讲解，点「继续」后本题队尾再出；全部答完后显示完成与重玩。
 
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/streak.dart';
+import 'learn_page.dart';
 import '../domain/reading_session.dart';
 
 class ReadingPage extends StatefulWidget {
@@ -63,8 +64,16 @@ class _ReadingPageState extends State<ReadingPage> {
             ..start();
         case ReadingOutcome.wrong:
           _streak.miss();
-          _feedback = '再读一读短文，再选一次';
+          _feedback = '再读一读短文，点「继续」，这题稍后再来一次';
       }
+    });
+  }
+
+  /// 答错讲解点「继续」：该题放到本组队尾再出一次（CH-RV-92 A2）。
+  void _continue() {
+    setState(() {
+      _session.continueAfterWrong();
+      _feedback = _hintIdle;
     });
   }
 
@@ -105,6 +114,14 @@ class _ReadingPageState extends State<ReadingPage> {
             ),
             const SizedBox(height: 4),
             Text(_feedback, key: const ValueKey('feedback')),
+            if (_session.wrongPending) ...[
+              const BackToLearnButton(kind: 'skill'),
+              FilledButton(
+                key: const ValueKey('reading-continue'),
+                onPressed: _continue,
+                child: const Text('继续'),
+              ),
+            ],
             const SizedBox(height: 16),
             if (q != null) ...[
               Text(
@@ -116,7 +133,7 @@ class _ReadingPageState extends State<ReadingPage> {
               for (var i = 0; i < q.options.length; i++) ...[
                 OutlinedButton(
                   key: ValueKey('reading-option-$i'),
-                  onPressed: () => _pick(i),
+                  onPressed: _session.wrongPending ? null : () => _pick(i),
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(q.options[i]),
