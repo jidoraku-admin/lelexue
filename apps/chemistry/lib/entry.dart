@@ -743,9 +743,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           if (item.unit != n) continue;
           final pointId = chemistryCatalog.fullId(item.point);
           if (!lesson.ownsPoint(pointId)) continue;
-          final qs = questions
-              .of(unit2SetL2)
-              .where((q) => q.knowledgePointId == pointId)
+          // 题组号不写在代码里：取本单元数据中该知识点的 2★ 题（0082 第 9～12 条）。
+          final qs = questions.sets.values
+              .expand((l) => l)
+              .where((q) => q.level == 2 && q.knowledgePointId == pointId)
               .toList();
           if (gate.blockers(n, qs).isNotEmpty) {
             buttons.add(_lockedButton(stepLabel(2, item.title), 1, level: 2));
