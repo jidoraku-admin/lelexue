@@ -282,6 +282,7 @@ void main() {
       'grade',
       'volume',
       'unit',
+      'lesson', // 教材版本契约：课次编码（textbook-edition-contract.md）
       'knowledgePoints',
       'itemType',
       'difficulty',
@@ -294,6 +295,7 @@ void main() {
       'review',
       'options',
       'level',
+      'lesson',
       'validation',
     };
     for (final q in all) {
