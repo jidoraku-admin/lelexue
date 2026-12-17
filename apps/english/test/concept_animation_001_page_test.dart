@@ -8,7 +8,7 @@ import 'package:lelexue_english/ui/concept_animation_001_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  test('问候时段 6 镜都有镜头图，且通过验收', () {
+  test('问候时段 5 镜都有镜头图，且通过验收', () {
     for (final c in concept001Segment.cues) {
       expect(
         File(ConceptAnimation001Page.artPath(c.shot)).existsSync(),
@@ -39,7 +39,7 @@ void main() {
     SpeechPlayer.enabled = false;
     await tester.pumpWidget(const MaterialApp(home: ConceptAnimation001Page()));
     await tester.pump();
-    expect(find.text('一天有四个时段。'), findsOneWidget);
+    expect(find.text('第一次见面，该说什么？'), findsOneWidget);
     await tester.tap(find.byKey(const Key('story-skip-all')));
     await tester.pump();
     expect(find.text('故事看完啦！'), findsOneWidget);
