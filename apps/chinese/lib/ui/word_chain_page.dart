@@ -3,10 +3,15 @@
 // 挂载框架出牌（CardPlayConfig，0039 裁-3）：点手牌里含有接龙字的词语，接在上一个词后面。
 // 判定由 WordChainSession（CardPlayEngine）完成，界面只渲染。
 
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 import '../domain/word_chain_session.dart';
+
+/// 自动进下一题的停留时长（测试用）。
+const autoNextDelayForTest = Duration(milliseconds: 1500);
 
 class WordChainPage extends StatefulWidget {
   const WordChainPage({
@@ -40,15 +45,34 @@ class _WordChainPageState extends State<WordChainPage> {
 
   bool get _last => _roundIndex + 1 >= widget.rounds.length;
 
+  Timer? _autoNext;
+
+  /// CH-66-b A3：接完一题后稍停即自动进下一题（「下一题」按钮保留作即时跳过）。
+  static const autoNextDelay = autoNextDelayForTest;
+
+  @override
+  void dispose() {
+    _autoNext?.cancel();
+    super.dispose();
+  }
+
   void _tap(int index) {
     setState(() {
       final ok = _session.play(index);
       _feedback = ok ? '接上了！' : '再看看接龙字';
     });
     if (_session.finished && _last) widget.onComplete?.call();
+    if (_session.finished && !_last) {
+      final next = _roundIndex + 1;
+      _autoNext?.cancel();
+      _autoNext = Timer(autoNextDelay, () {
+        if (mounted && _roundIndex + 1 == next) _goto(next);
+      });
+    }
   }
 
   void _goto(int roundIndex) {
+    _autoNext?.cancel();
     setState(() {
       _roundIndex = roundIndex;
       _session = _open();
