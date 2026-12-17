@@ -77,6 +77,12 @@ void main() {
         'distance': 1,
         'focal': 2,
         'result': 'Y',
+        'title': 'T',
+        'gap': 3,
+        'quality': 'Q',
+        'stars': 3,
+        'attempt': 1,
+        'predict': 'P',
       });
       expect(t, isNotEmpty);
       expect(t.contains('{'), isFalse, reason: k);
