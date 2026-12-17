@@ -3,13 +3,24 @@ import 'dart:convert';
 
 enum AngleRelation { less, equal, greater }
 
-extension AngleRelationLabel on AngleRelation {
-  String get label => switch (this) {
-    AngleRelation.less => '反射角小于入射角',
-    AngleRelation.equal => '反射角等于入射角',
-    AngleRelation.greater => '反射角大于入射角',
-  };
-}
+/// 观测页文案键（PH-IN-24：文案在数据文件 texts 中，缺键解析即报错）。
+const reflectionTextKeys = [
+  'obsTitle',
+  'obsIntro',
+  'relLess',
+  'relEqual',
+  'relGreater',
+  'predictedAsk',
+  'degLabel',
+  'adjustHint',
+  'protractor',
+  'compare',
+  'degCorrect',
+  'degWrong',
+  'fact',
+  'concCorrect',
+  'concWrong',
+];
 
 class ReflectionReading {
   const ReflectionReading(this.incident, this.reflected);
@@ -36,11 +47,33 @@ class ReflectionQuestion {
 }
 
 class ReflectionData {
-  const ReflectionData(this.angles, this.readings, this.questions);
+  const ReflectionData(
+    this.angles,
+    this.readings,
+    this.questions, [
+    this.texts = const {},
+  ]);
 
   final List<int> angles;
   final List<ReflectionReading> readings;
   final List<ReflectionQuestion> questions;
+
+  /// 观测页文案（键见 [reflectionTextKeys]；占位符写成花括号包名字）。
+  final Map<String, String> texts;
+
+  /// 取文案并代入占位符。
+  String text(String key, [Map<String, Object> args = const {}]) {
+    var t = texts[key]!;
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
+
+  /// 预测选项的文字。
+  String relationLabel(AngleRelation r) => text(switch (r) {
+    AngleRelation.less => 'relLess',
+    AngleRelation.equal => 'relEqual',
+    AngleRelation.greater => 'relGreater',
+  });
 
   ReflectionReading readingFor(int incident) =>
       readings.firstWhere((r) => r.incident == incident);
@@ -54,6 +87,13 @@ class ReflectionData {
 
 ReflectionData parseReflectionData(String source) {
   final j = jsonDecode(source) as Map<String, dynamic>;
+  final texts = {
+    for (final e in (j['texts'] as Map<String, dynamic>).entries)
+      e.key: e.value as String,
+  };
+  for (final k in reflectionTextKeys) {
+    if (!texts.containsKey(k)) throw FormatException('texts 缺少 $k');
+  }
   return ReflectionData(
     [for (final a in j['angles'] as List) (a as num).toInt()],
     [
@@ -71,6 +111,7 @@ ReflectionData parseReflectionData(String source) {
           (q['answer'] as num).toInt(),
         ),
     ],
+    texts,
   );
 }
 
@@ -83,9 +124,7 @@ bool isDegreeCorrect(int guess, ReflectionReading r) => guess == r.reflected;
 /// 调节不同入射角达到 2 档才可对照。
 bool canCompare(Set<int> triedAngles) => triedAngles.length >= 2;
 
-String reflectionConclusion(AngleRelation p, ReflectionData d) {
-  const fact = '反射角等于入射角，入射光线、反射光线和法线在同一平面内。';
-  return isRelationCorrect(p, d)
-      ? '预测正确。$fact'
-      : '预测与读数不一致。$fact 想一想：法线是哪条线？';
-}
+String reflectionConclusion(AngleRelation p, ReflectionData d) =>
+    d.text(isRelationCorrect(p, d) ? 'concCorrect' : 'concWrong', {
+      'fact': d.text('fact'),
+    });
