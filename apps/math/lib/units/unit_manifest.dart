@@ -76,21 +76,16 @@ class UnitSpec {
 List<UnitSpec> get mathUnitManifest => MathCatalogRegistry.current.units;
 
 /// 单元叫法与课本目录一致，如「第一单元」（S-45-z 真人反馈 2026-12-14）。
-/// MA-49-a A2：不再限 9 个单元，支持到 99。
 String mathUnitLabel(int unitNo) {
-  if (unitNo < 1 || unitNo > 99) return '第 $unitNo 单元';
   const d = '零一二三四五六七八九';
+  if (unitNo < 1 || unitNo > 99) return '第 $unitNo 单元';
+  if (unitNo < 10) return '第${d[unitNo]}单元';
+  // 通用中文数字（A2）：不再限制单元数。
   final tens = unitNo ~/ 10;
   final ones = unitNo % 10;
-  final String n;
-  if (tens == 0) {
-    n = d[ones];
-  } else {
-    final t = tens == 1 ? '' : d[tens];
-    final o = ones == 0 ? '' : d[ones];
-    n = '$t十$o';
-  }
-  return '第$n单元';
+  final head = tens == 1 ? '' : d[tens];
+  final tail = ones == 0 ? '' : d[ones];
+  return '第$head十$tail单元';
 }
 
 /// 按单元号取清单；不存在时返回 null。
