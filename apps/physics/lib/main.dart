@@ -4,7 +4,6 @@ import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
 import 'concept/concept_player.dart';
 import 'core/physics_assets.dart';
-import 'concept/k1_ruler_shots.dart';
 import 'effects/first_clear_effect.dart';
 import 'data/ch01_questions.dart';
 import 'first_slice_questions.dart';
@@ -120,12 +119,14 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
   }
 
   // K1 长度测量概念动画（PH-101-e）：弹层可选观看，跳过或播完都不影响进度。
-  void _openConcept() {
+  Future<void> _openConcept() async {
+    final segment = await loadConceptOrNull('K1');
+    if (segment == null || !mounted) return;
     showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
         child: ConceptPlayer(
-          segment: k1RulerSegment,
+          segment: segment,
           animationKey: k1AnimationKey,
           service: k1ServiceFor(),
           onFinished: (_) => Navigator.of(ctx).pop(),

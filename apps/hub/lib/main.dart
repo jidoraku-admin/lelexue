@@ -5,12 +5,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared/widgets/ui_kit.dart';
 
 import 'package:shared/daily_task/daily_task.dart';
+import 'package:shared/growth/growth_summary.dart';
 
 import 'auth.dart';
 import 'daily_task_card.dart';
 import 'edition_nav.dart';
 import 'edition_pages.dart';
 import 'edition_store.dart';
+import 'growth_page.dart';
 import 'identity.dart';
 import 'login_widgets.dart';
 import 'registry.dart';
@@ -38,6 +40,8 @@ class HubApp extends StatelessWidget {
     required this.auth,
     EditionMemory? editionMemory,
     this.catalogLoader = loadEditionCatalogFromAssets,
+    this.growthSource,
+    this.growthCatalog = const GrowthCatalog(),
   }) : editionMemory = editionMemory ?? InMemoryEditionMemory();
 
   final AuthController auth;
@@ -47,6 +51,10 @@ class HubApp extends StatelessWidget {
 
   /// 读各科 editions.json 的方式；测试可替换。
   final EditionCatalogLoader catalogLoader;
+
+  /// 成长一页的数据源；null 时用数据平台 HTTP 源（S-51-b）。
+  final MasterySummarySource? growthSource;
+  final GrowthCatalog growthCatalog;
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +68,20 @@ class HubApp extends StatelessWidget {
           return MaterialPageRoute(
             settings: settings,
             builder: (_) => HubHomePage(auth: auth),
+          );
+        }
+        if (name == '/growth') {
+          return MaterialPageRoute(
+            settings: settings,
+            builder: (_) => GrowthPage(
+              auth: auth,
+              catalog: growthCatalog,
+              source: growthSource ??
+                  HttpMasterySummarySource(
+                    baseUrl: dataPlatformBaseUrl,
+                    tokenProvider: () => auth.session?.sessionToken,
+                  ),
+            ),
           );
         }
         final match = RegExp(r'^/subjects/([a-z]+)$').firstMatch(name);
@@ -159,7 +181,14 @@ class _HubHomePageState extends State<HubHomePage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('乐乐学'),
-        actions: [HubAccountActions(auth: widget.auth)],
+        actions: [
+          IconButton(
+            tooltip: '我的成长',
+            icon: const Icon(Icons.emoji_events_outlined),
+            onPressed: () => Navigator.of(context).pushNamed('/growth'),
+          ),
+          HubAccountActions(auth: widget.auth),
+        ],
       ),
       body: Column(
         children: [
