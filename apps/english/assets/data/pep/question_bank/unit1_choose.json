@@ -1,0 +1,477 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u01",
+ "itemType": "choose",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u01.ch001",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "朋友走了，你要跟他说再见，应该说："
+   },
+   "options": [
+    {
+     "text": "Hello!"
+    },
+    {
+     "text": "Bye!"
+    },
+    {
+     "text": "Nice to meet you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "Bye 和 Goodbye 都是再见。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u01.ch002",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "早上在校门口碰到同学，轻松地打招呼可以说："
+   },
+   "options": [
+    {
+     "text": "Hi!"
+    },
+    {
+     "text": "Goodbye!"
+    },
+    {
+     "text": "I'm Tom."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Hi 和 Hello 都是打招呼，Hi 更轻松。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u01.ch003",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想知道新同学叫什么，应该问："
+   },
+   "options": [
+    {
+     "text": "I'm Amy."
+    },
+    {
+     "text": "What's your name?"
+    },
+    {
+     "text": "Nice to meet you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "问名字用 What's your name?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u01.ch004",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "别人问 What's your name? 你叫灯灯，应该答："
+   },
+   "options": [
+    {
+     "text": "I'm Dengdeng."
+    },
+    {
+     "text": "Goodbye!"
+    },
+    {
+     "text": "Hi!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答名字说 I'm ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u01.ch005",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "新朋友对你说 Nice to meet you. 你应该答："
+   },
+   "options": [
+    {
+     "text": "What's your name?"
+    },
+    {
+     "text": "Nice to meet you, too."
+    },
+    {
+     "text": "Bye!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "回应说 Nice to meet you, too.，意思是我也很高兴认识你。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u01.ch006",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "介绍自己叫 Amy，下面哪句正确？"
+   },
+   "options": [
+    {
+     "text": "Hi, I'm Amy."
+    },
+    {
+     "text": "Hi, What's Amy?"
+    },
+    {
+     "text": "Hi, you're Amy."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "介绍自己用 I'm ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u01.ch007",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "第一次见到新朋友，表示很高兴认识，应该说："
+   },
+   "options": [
+    {
+     "text": "Goodbye!"
+    },
+    {
+     "text": "I'm happy."
+    },
+    {
+     "text": "Nice to meet you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "初次见面说 Nice to meet you."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u01.ch008",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪个词不是“你好”的意思？"
+   },
+   "options": [
+    {
+     "text": "Hello"
+    },
+    {
+     "text": "Hi"
+    },
+    {
+     "text": "Bye"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "Hello 和 Hi 是你好，Bye 是再见。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u01.ch009",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "同学没带橡皮，你把自己的借给他用，是哪个词？"
+   },
+   "options": [
+    {
+     "text": "share"
+    },
+    {
+     "text": "listen"
+    },
+    {
+     "text": "smile"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "share 是分享。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch010",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "同学说话时你认真听，是哪个词？"
+   },
+   "options": [
+    {
+     "text": "help"
+    },
+    {
+     "text": "listen"
+    },
+    {
+     "text": "share"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "listen 是听。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch011",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "对新朋友笑一笑，是哪个词？"
+   },
+   "options": [
+    {
+     "text": "smile"
+    },
+    {
+     "text": "help"
+    },
+    {
+     "text": "bye"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "smile 是微笑。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch012",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "同学搬书很吃力，你上前帮忙，是哪个词？"
+   },
+   "options": [
+    {
+     "text": "listen"
+    },
+    {
+     "text": "share"
+    },
+    {
+     "text": "help"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "help 是帮助。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  }
+ ]
+}
