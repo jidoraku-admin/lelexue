@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch03_sublimation_page.dart';
 import 'package:lelexue_physics/ch03_sublimation_questions.dart';
@@ -5,6 +7,12 @@ import 'package:lelexue_physics/mastery/mastery_settlement.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
+
+final level = parseSublimationLevel(
+  File('assets/pep/g8a/data/ch03-sublimation-concept.json').readAsStringSync(),
+);
+final ch03SublimationSortQuestions = level.sorts;
+final ch03SublimationChoice = level.choice;
 
 void main() {
   test('4 道排序题映射为 cyclic SortConfig，数据自洽', () {
@@ -38,6 +46,21 @@ void main() {
     expect(e2.submit().completed, isFalse);
   });
 
+  test('数据格式：缺字段或下标越界时抛出异常', () {
+    expect(
+      () => parseSublimationLevel('{"id":"x"}'),
+      throwsA(isA<Exception>()),
+    );
+    expect(
+      () => parseSublimationLevel(
+        File('assets/pep/g8a/data/ch03-sublimation-concept.json')
+            .readAsStringSync()
+            .replaceFirst('"answer": 3', '"answer": 9'),
+      ),
+      throwsA(isA<Exception>()),
+    );
+  });
+
   test('选择题只有凝华判对', () {
     final q = ch03SublimationChoice;
     expect(q.options[q.correctIndex], '凝华');
@@ -48,7 +71,9 @@ void main() {
     tester.view.physicalSize = const Size(900, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(const MaterialApp(home: Ch03SublimationPage()));
+    await tester.pumpWidget(
+      MaterialApp(home: Ch03SublimationPage(level: level)),
+    );
     expect(find.text('第 1 / 5 题'), findsOneWidget);
     expect(find.byKey(const Key('ch3s5-next')), findsNothing);
     final q = ch03SublimationSortQuestions[0];
@@ -90,7 +115,9 @@ void main() {
     tester.view.physicalSize = const Size(900, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(const MaterialApp(home: Ch03SublimationPage()));
+    await tester.pumpWidget(
+      MaterialApp(home: Ch03SublimationPage(level: level)),
+    );
 
     Future<void> solve(dynamic q) async {
       for (var pos = 0; pos < q.ring.length; pos++) {

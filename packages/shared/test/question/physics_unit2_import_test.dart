@@ -22,7 +22,7 @@ void main() {
     expect(ch02, isNotEmpty);
     for (final e in ch02) {
       final id = e['id'] as String;
-      expect(e['asset'], 'assets/data/$id.json');
+      expect(e['asset'], 'assets/pep/g8a/data/$id.json');
       expect(File('$dir/$id.json').existsSync(), isTrue, reason: id);
       expect(load('$id.json')['id'], id);
     }

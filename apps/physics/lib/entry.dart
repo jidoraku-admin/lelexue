@@ -14,6 +14,7 @@ import 'ch03_boiling_observation_page.dart';
 import 'ch03_boss_page.dart';
 import 'ch03_melting_series_page.dart';
 import 'ch03_sublimation_page.dart';
+import 'ch03_sublimation_questions.dart';
 import 'ch03_workshop_kitchen_page.dart';
 import 'ch04_mirror_image_series_page.dart';
 import 'ch04_reflection_observation.dart';
@@ -262,7 +263,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   Widget _pageFor(SliceLevel level) {
     switch (level) {
       case SliceLevel.p1:
-        return Ch01Loader(builder: (_, q) => FirstSlicePage(questions: q.p1, knowledgePointId: q.p1KnowledgePointId));
+        return Ch01Loader(
+          builder: (_, q) => FirstSlicePage(
+            questions: q.p1,
+            knowledgePointId: q.p1KnowledgePointId,
+          ),
+        );
       case SliceLevel.p2:
         return Ch01Loader(builder: (_, q) => P2SpeedPage(questions: q.p2));
       case SliceLevel.p3:
@@ -759,6 +765,7 @@ Widget _buildTemperature(ChoiceLevel l) =>
     Ch03TemperaturePage(questions: l.questions);
 Widget _buildLensConcept(ChoiceLevel l) =>
     Ch05LensConceptPage(questions: l.questions);
+Widget _buildSublimation(SublimationLevel l) => Ch03SublimationPage(level: l);
 Widget _buildLens(LensData d) => Ch05LensImageObservationPage(data: d);
 
 /// 读取观测关 JSON 后进入页面；读取中显示进度，失败时提示。
@@ -833,7 +840,11 @@ final Map<String, Widget Function()> _pageRegistry = {
   ),
   'ch03_melting_series': () => const Ch03MeltingSeriesPage(),
   'ch03_boiling_observation': () => const Ch03BoilingObservationPage(),
-  'ch03_sublimation': () => const Ch03SublimationPage(),
+  'ch03_sublimation': () => _AssetLoader<SublimationLevel>(
+    asset: physicsData('ch03-sublimation-concept.json'),
+    parse: parseSublimationLevel,
+    pageOf: _buildSublimation,
+  ),
   'ch03_workshop_kitchen': () => const Ch03WorkshopKitchenPage(),
   'ch04_straight_light_series': () => const Ch04StraightLightSeriesPage(),
   'ch04_reflection_observation': () => _AssetLoader<ReflectionData>(

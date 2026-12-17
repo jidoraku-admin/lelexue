@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/ch03_sublimation_questions.dart';
 
 // PH-IN-9：核对设计稿（physics-by-lesson-design.md 第 5 节）中「待核」课的最少题量。
 // 观测关每课不少于 3 轮；概念关不少于 5 题。
@@ -24,7 +23,8 @@ void main() {
   });
 
   test('三/4 升华凝华：排序题加选择题不少于 5', () {
-    expect(ch03SublimationSortQuestions.length + 1, greaterThanOrEqualTo(5));
+    expect(_list('ch03-sublimation-concept.json', 'sorts').length + 1,
+        greaterThanOrEqualTo(5));
   });
 
   test('四/1-4 各观测关不少于 3 轮', () {
