@@ -11,3 +11,7 @@ const String testCharListsPath =
     '$testDocsDataDir/chinese-$defaultChineseVolume-char-lists.json';
 const String testUnit1CharsPath =
     '$testDocsDataDir/chinese-$defaultChineseVolume-unit1-chars.json';
+
+/// 后续单元剧情正文采集数据路径（CH-69-e）。
+const String testStoryLaterUnitsPath =
+    '$testDocsDataDir/chinese-story-u2-u8.json';
