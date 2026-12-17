@@ -40,7 +40,7 @@ AnimationService storyServiceFor() {
 class StoryChain extends StatefulWidget {
   const StoryChain({
     super.key,
-    this.segments = raceStory,
+    required this.segments,
     required this.service,
     this.animationKey,
     this.onFinished,
