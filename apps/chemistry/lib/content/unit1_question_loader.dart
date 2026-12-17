@@ -31,7 +31,23 @@ const List<String> unit2Level3Sets = [
 
 /// 解析后的单元题组（C2-00：各单元共用同一格式，第一单元沿用旧名 [Unit1QuestionSet]）。
 class UnitQuestionSet {
-  const UnitQuestionSet({required this.safetyTip, required this.sets});
+  const UnitQuestionSet({
+    required this.safetyTip,
+    required this.sets,
+    this.safetyNotices = const {},
+  });
+
+  /// 各玩法的安全提示（键如 E2、E4、k001；数据文件可选字段 safetyNotices）。
+  final Map<String, String> safetyNotices;
+
+  /// 取安全提示；缺少时抛出 StateError。
+  String notice(String key) {
+    final n = safetyNotices[key];
+    if (n == null) {
+      throw StateError('缺少安全提示 $key');
+    }
+    return n;
+  }
 
   /// 加热类安全提示（U1B 解释中已包含，界面可单独展示）。
   final String safetyTip;
@@ -126,7 +142,16 @@ UnitQuestionSet parseUnitQuestions(String raw) {
     }
     sets[name] = list;
   }
-  return UnitQuestionSet(safetyTip: tip, sets: sets);
+  final rawNotices = root['safetyNotices'];
+  final notices = <String, String>{};
+  if (rawNotices != null) {
+    if (rawNotices is! Map<String, dynamic> ||
+        rawNotices.values.any((v) => v is! String || v.isEmpty)) {
+      throw const FormatException('safetyNotices 必须是字符串对象');
+    }
+    rawNotices.forEach((k, v) => notices[k] = v as String);
+  }
+  return UnitQuestionSet(safetyTip: tip, sets: sets, safetyNotices: notices);
 }
 
 /// 兼容旧名：解析第一单元题目。
