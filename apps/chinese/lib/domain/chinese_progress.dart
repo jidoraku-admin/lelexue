@@ -4,6 +4,8 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import '../data/asset_paths.dart';
+
 /// 语文学习进度（CH-16-a，决定 0031 第 1 条）。
 ///
 /// 进度内容由语文自己定义并序列化；共通只提供 UserId 键与存取接口。
@@ -38,26 +40,52 @@ class ChineseProgress {
   }
 }
 
-/// 按 UserId 读写语文进度。
+/// 按 UserId 读写语文进度（CH-69-d：键带版本与册）。
+///
+/// 新键 `unit<N>.progress` 前加 `<版本>.<册>.`，换册后单元号相同也不串。
+/// 缺省册（统编版三年级上册）首次读取时，若新键没有而旧键 `unit<N>.progress` 有，
+/// 把旧值迁入新键并保留旧键；其他册不读旧键。
 class ChineseProgressRepository {
-  ChineseProgressRepository(this._storage, {required this.userId});
+  ChineseProgressRepository(
+    this._storage, {
+    required this.userId,
+    this.edition = defaultChineseEdition,
+    this.volume = defaultChineseVolume,
+  });
 
   final ProgressStorage _storage;
   final UserId userId;
+  final String edition;
+  final String volume;
 
   /// 最近一次读取到损坏值时置位。
   bool _corrupt = false;
 
-  ProgressKey _key(int unit) => ProgressKey(
-    subject: SubjectCode.chinese,
-    userId: userId,
-    scope: 'unit$unit.progress',
-  );
+  bool get _isDefaultVolume =>
+      edition == defaultChineseEdition && volume == defaultChineseVolume;
 
-  /// 读取；不存在、损坏或存储出错都返回空进度，不阻塞学习。读取本身不写入，不会覆盖原值。
+  ProgressKey _scopeKey(String scope) =>
+      ProgressKey(subject: SubjectCode.chinese, userId: userId, scope: scope);
+
+  ProgressKey _key(int unit) =>
+      _scopeKey('$edition.$volume.unit$unit.progress');
+
+  ProgressKey _legacyKey(int unit) => _scopeKey('unit$unit.progress');
+
+  /// 读取；不存在、损坏或存储出错都返回空进度，不阻塞学习。
+  /// 读取只在迁移旧键时写入，不会覆盖已有新值。
   Future<ChineseProgress> load(int unit) async {
     try {
-      final raw = await _storage.read(_key(unit));
+      var raw = await _storage.read(_key(unit));
+      if (raw == null && _isDefaultVolume) {
+        final old = await _storage.read(_legacyKey(unit));
+        if (old != null && ChineseProgress.tryParse(old) != null) {
+          raw = old;
+          try {
+            await _storage.write(_key(unit), old);
+          } catch (_) {}
+        }
+      }
       if (raw == null) {
         _corrupt = false;
         return const ChineseProgress();
