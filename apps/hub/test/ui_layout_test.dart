@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:lelexue_hub/auth.dart';
+import 'package:lelexue_hub/main.dart';
 import 'package:shared/widgets/ui_kit.dart';
 
 Widget _wrap(Widget child) =>
@@ -58,6 +60,24 @@ void main() {
       expect(find.byKey(const ValueKey('subject-dot')), findsOneWidget);
       await tester.tap(find.text('数学'));
       expect(tapped, 1);
+    });
+  }
+
+  for (final entry in {400.0: 2, 1000.0: 3}.entries) {
+    testWidgets('真实首页在 ${entry.key} 宽：五科 ${entry.value} 列、不溢出、无第二个主按钮',
+        (tester) async {
+      await tester.binding.setSurfaceSize(Size(entry.key, 1200));
+      await tester.pumpWidget(HubApp(auth: AuthController(_NoopAuthClient())));
+      expect(tester.takeException(), isNull);
+      final grid = tester.widget<GridView>(find.byType(GridView));
+      final delegate =
+          grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
+      expect(delegate.crossAxisCount, entry.value);
+      for (final n in ['英语', '数学', '语文', '物理', '化学']) {
+        expect(find.text(n), findsOneWidget);
+      }
+      expect(find.text('进入学习'), findsNothing);
+      expect(find.byType(FilledButton).evaluate().length, lessThanOrEqualTo(1));
     });
   }
 
@@ -173,4 +193,17 @@ void main() {
     expect(home, 1);
     expect(find.byType(AlertDialog), findsNothing);
   });
+}
+
+class _NoopAuthClient implements AuthClient {
+  @override
+  Future<AuthSession> login({
+    required String type,
+    required String loginName,
+    required String password,
+  }) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> logout(String sessionToken) async {}
 }
