@@ -34,6 +34,7 @@ class Unit01Page extends StatefulWidget {
     this.groupSize,
     this.initialIndex = 0,
     this.onPositionChanged,
+    this.onItemResult,
   });
 
   /// 一组题数（MA-46-b：一组约 5 分钟）；为空则一次做完全部。
@@ -45,6 +46,9 @@ class Unit01Page extends StatefulWidget {
 
   /// 题号变化时回调（做完一组回 0），上层据此保存，随时退出不丢进度。
   final void Function(int index)? onPositionChanged;
+
+  /// 每道题首次作答后回调（题号，是否答对），上层据此维护错题本（MA-46-e）。
+  final void Function(String itemId, bool correct)? onItemResult;
 
   /// 答对后自动进下一题的等待时长（MA-46-b）；为空则不自动进（仍可点「下一题」）。
   final Duration? autoAdvanceDelay;
@@ -252,6 +256,7 @@ class _Unit01PageState extends State<Unit01Page> {
       _recorded = true;
       final tracker = _applyPhase ? _applyTracker : _tracker;
       tracker.record(item.id, correct);
+      widget.onItemResult?.call(item.id, correct);
       final drafts = tracker.takeNewDrafts();
       if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
     }
