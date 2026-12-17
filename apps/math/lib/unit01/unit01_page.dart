@@ -32,11 +32,19 @@ class Unit01Page extends StatefulWidget {
     this.onBackToLearn,
     this.autoAdvanceDelay,
     this.groupSize,
+    this.initialIndex = 0,
+    this.onPositionChanged,
   });
 
   /// 一组题数（MA-46-b：一组约 5 分钟）；为空则一次做完全部。
   /// 每题作答即记入掌握度，中途离开不丢进度；一组做完可「再来一组」。
   final int? groupSize;
+
+  /// 续做位置（MA-46-b，A3）：从第几题继续；越界时夹到合法范围。
+  final int initialIndex;
+
+  /// 题号变化时回调（做完一组回 0），上层据此保存，随时退出不丢进度。
+  final void Function(int index)? onPositionChanged;
 
   /// 答对后自动进下一题的等待时长（MA-46-b）；为空则不自动进（仍可点「下一题」）。
   final Duration? autoAdvanceDelay;
@@ -110,6 +118,16 @@ class _Unit01PageState extends State<Unit01Page> {
   void initState() {
     super.initState();
     _applyPhase = widget.startInApply;
+    final n = (widget.startInApply ? widget.applyItems : widget.items).length;
+    final start = n == 0 ? 0 : widget.initialIndex.clamp(0, n - 1);
+    final size = widget.groupSize;
+    if (!widget.startInApply && size != null && size > 0) {
+      // 续做位置是全部题里的序号；分组时折算为「组起点＋组内序号」。
+      _groupStart = start ~/ size * size;
+      _index = start - _groupStart;
+    } else {
+      _index = start;
+    }
     _maybeConcept();
   }
 
@@ -282,6 +300,11 @@ class _Unit01PageState extends State<Unit01Page> {
       _recorded = false;
       _maybeConcept();
     });
+    if (_applyPhase == widget.startInApply) {
+      final total = (_applyPhase ? widget.applyItems : widget.items).length;
+      final global = _applyPhase ? _index : _groupStart + _index;
+      widget.onPositionChanged?.call(global >= total ? 0 : global);
+    }
   }
 
   @override

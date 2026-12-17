@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
+import 'learn/practice_position.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'build/angle_page.dart';
@@ -138,6 +139,8 @@ class _MathEntryState extends State<MathEntry> {
   MathProgressRepository? _repo;
   LearnStateRepository? _learnRepo;
   Set<String> _learned = {};
+  PracticePositionRepository? _posRepo;
+  Map<String, int> _positions = {};
   MasteryPublisher? _publisher;
   ProgressUploader? _uploader;
   bool _introPlayed = false;
@@ -165,6 +168,11 @@ class _MathEntryState extends State<MathEntry> {
     _repo = repo;
     final learnRepo = LearnStateRepository(storage, userId: widget.userId);
     _learnRepo = learnRepo;
+    final posRepo = PracticePositionRepository(storage, userId: widget.userId);
+    _posRepo = posRepo;
+    posRepo.load().then((m) {
+      if (mounted) setState(() => _positions = {...m, ..._positions});
+    });
     learnRepo.load().then((s) {
       if (mounted) setState(() => _learned = {..._learned, ...s});
     });
@@ -229,6 +237,19 @@ class _MathEntryState extends State<MathEntry> {
     } catch (_) {
       return null;
     }
+  }
+
+  String _posKey(LessonSpec lesson, LessonStepKind kind) =>
+      '${learnLessonId(lesson)}|${kind.name}';
+
+  // 练习位置：随时退出下次接着做（A3）；做完一组回 0。
+  void _savePosition(String key, int index) {
+    if (index <= 0) {
+      _positions.remove(key);
+    } else {
+      _positions[key] = index;
+    }
+    _posRepo?.save(_positions);
   }
 
   void _markLearned(String lessonId) {
@@ -300,6 +321,8 @@ class _MathEntryState extends State<MathEntry> {
           loadAsset: (f) async =>
               filterItemsByKnowledgePoints(await read(f), lesson.kpIds),
           onMasteryDrafts: _onMasteryDrafts,
+          initialIndex: _positions[_posKey(lesson, kind)] ?? 0,
+          onPositionChanged: (i) => _savePosition(_posKey(lesson, kind), i),
           learnLesson: learn,
           onBackToLearn: learn == null
               ? null
