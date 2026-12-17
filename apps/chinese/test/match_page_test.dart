@@ -71,6 +71,23 @@ void main() {
       expect(answers.single.correct, isFalse);
     });
 
+    testWidgets('A2：点错翻讲解卡，继续后该字仍可再配', (tester) async {
+      await pump(tester);
+      final a = data.matchPairs[0];
+      final b = data.matchPairs[1];
+      await tester.tap(find.byKey(ValueKey('left-${a.id}')));
+      await tester.tap(find.byKey(ValueKey('right-${b.id}')));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('explain-card')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('explain-continue')));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('explain-card')), findsNothing);
+      await tester.tap(find.byKey(ValueKey('left-${a.id}')));
+      await tester.tap(find.byKey(ValueKey('right-${a.id}')));
+      await tester.pump();
+      expect(find.text('已配对 1 / ${data.matchPairs.length}'), findsOneWidget);
+    });
+
     testWidgets('全部配对后可以重玩', (tester) async {
       await pump(tester);
       for (final p in data.matchPairs) {

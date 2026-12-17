@@ -34,6 +34,14 @@ class MatchSession {
   int? _selectedLeft;
   int? _selectedRight;
   final Set<String> _matched = {};
+  GameItem? _lastWrongLeft;
+
+  /// 最近一次配错时被点的字（CH-66-b A2：翻讲解卡用）。
+  GameItem? get lastWrongLeft => _lastWrongLeft;
+
+  /// 字 [id] 的正确拼音。
+  String pinyinOf(String id) =>
+      config.pairs.firstWhere((p) => p.$1.id == id).$2.prompt;
 
   List<GameItem> get leftItems => [for (final p in config.pairs) p.$1];
   List<GameItem> get rightItems => [
@@ -81,6 +89,7 @@ class MatchSession {
       _matched.add(left.id);
       return MatchOutcome.correct;
     }
+    _lastWrongLeft = left;
     return MatchOutcome.wrong;
   }
 }
