@@ -7,6 +7,7 @@ import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/daily_task/daily_task.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/widgets/ui_kit.dart';
 
 import 'registry.dart';
 
@@ -250,83 +251,56 @@ class DailyTaskCard extends StatelessWidget {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
-        final theme = Theme.of(context);
         switch (controller.view) {
           case DailyTaskView.loading:
           case DailyTaskView.hidden:
             return const SizedBox.shrink();
           case DailyTaskView.loggedOut:
-            return _wrap(
-              theme,
-              const Text('登录后看到今天的小任务', key: Key('daily-task-logged-out')),
-              FilledButton(
-                key: const Key('daily-task-login'),
-                onPressed: onLogin,
-                child: const Text('登录'),
-              ),
-            );
+            return _wrap(TaskCard(
+              state: TaskCardState.signedOut,
+              title: '',
+              headingKey: const Key('daily-task-logged-out'),
+              buttonKey: const Key('daily-task-login'),
+              onPressed: onLogin,
+            ));
           case DailyTaskView.hasTask:
             final o = controller.offer!;
-            return _wrap(
-              theme,
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(o.title,
-                      key: const Key('daily-task-title'),
-                      style: theme.textTheme.titleMedium),
-                  Text('约 ${o.estimatedMinutes} 分钟',
-                      style: theme.textTheme.bodySmall),
-                  TextButton(
-                    key: const Key('daily-task-switch'),
-                    onPressed: controller.switchSubject,
-                    child: const Text('换一科'),
-                  ),
-                ],
+            return _wrap(TaskCard(
+              state: TaskCardState.available,
+              title: o.title,
+              minutes: o.estimatedMinutes,
+              headingKey: const Key('daily-task-title'),
+              buttonKey: const Key('daily-task-start'),
+              onPressed: () => onStart(o),
+              extra: Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  key: const Key('daily-task-switch'),
+                  onPressed: controller.switchSubject,
+                  child: const Text('换一科'),
+                ),
               ),
-              FilledButton(
-                key: const Key('daily-task-start'),
-                onPressed: () => onStart(o),
-                child: const Text('开始'),
-              ),
-            );
+            ));
           case DailyTaskView.done:
             final names = controller.lastDone?.learnedNames ?? const [];
-            return _wrap(
-              theme,
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('今天完成了',
-                      key: const Key('daily-task-done'),
-                      style: theme.textTheme.titleMedium),
-                  if (names.isNotEmpty)
-                    Text('学会了：${names.join('、')}',
-                        key: const Key('daily-task-learned')),
-                ],
-              ),
-              OutlinedButton(
-                key: const Key('daily-task-another'),
-                onPressed: controller.another,
-                child: const Text('再来一组'),
-              ),
-            );
+            return _wrap(TaskCard(
+              state: TaskCardState.done,
+              title: '',
+              headingKey: const Key('daily-task-done'),
+              buttonKey: const Key('daily-task-another'),
+              onPressed: controller.another,
+              extra: names.isEmpty
+                  ? null
+                  : Text('学会了：${names.join('、')}',
+                      key: const Key('daily-task-learned')),
+            ));
         }
       },
     );
   }
 
-  Widget _wrap(ThemeData theme, Widget body, Widget action) => Card(
-        margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Expanded(child: body),
-              const SizedBox(width: 12),
-              action,
-            ],
-          ),
-        ),
+  Widget _wrap(Widget card) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+        child: card,
       );
 }
