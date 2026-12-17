@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 
+import '../core/catalog.dart';
 import '../mastery/mastery_settlement.dart';
 
 /// 一次掌握：知识点与星级。
@@ -55,11 +56,8 @@ class PhysicsGrowth {
     return (PhysicsGrowth(xp: xp + gain, granted: {...granted, g.key}), true);
   }
 
-  String toJson() => jsonEncode({
-        'version': 1,
-        'xp': xp,
-        'granted': granted.toList()..sort(),
-      });
+  String toJson() =>
+      jsonEncode({'version': 1, 'xp': xp, 'granted': granted.toList()..sort()});
 
   static PhysicsGrowth? tryParse(String raw) {
     try {
@@ -78,22 +76,37 @@ class PhysicsGrowth {
 }
 
 class PhysicsGrowthRepository {
-  PhysicsGrowthRepository(this._storage, {required this.userId});
+  PhysicsGrowthRepository(
+    this._storage, {
+    required this.userId,
+    this.scopeSuffix,
+    this.legacy = true,
+  });
 
   final ProgressStorage _storage;
   final UserId userId;
 
-  ProgressKey get _key => ProgressKey(
-        subject: SubjectCode.physics,
-        userId: userId,
-        scope: 'growth',
-      );
+  /// 版本册后缀（如 `pep.g8a`）；空表示沿用旧键 `growth`（PH-IN-25，规则同章节进度）。
+  final String? scopeSuffix;
+  final bool legacy;
+
+  ProgressKey _keyOf(String scope) =>
+      ProgressKey(subject: SubjectCode.physics, userId: userId, scope: scope);
+
+  ProgressKey get _key =>
+      _keyOf(scopeSuffix == null ? 'growth' : 'growth.$scopeSuffix');
 
   Future<PhysicsGrowth> load() async {
     try {
-      final raw = await _storage.read(_key);
-      return (raw == null ? null : PhysicsGrowth.tryParse(raw)) ??
-          const PhysicsGrowth();
+      var raw = await _storage.read(_key);
+      var migrated = false;
+      if (raw == null && scopeSuffix != null && legacy) {
+        raw = await _storage.read(_keyOf('growth'));
+        migrated = raw != null;
+      }
+      final g = raw == null ? null : PhysicsGrowth.tryParse(raw);
+      if (g != null && migrated) await _storage.write(_key, g.toJson());
+      return g ?? const PhysicsGrowth();
     } catch (_) {
       return const PhysicsGrowth();
     }
@@ -114,14 +127,13 @@ Map<String, Object?> physicsMasteryPayload(
   MasteryGrant g, {
   required UserId userId,
   required DateTime achievedAt,
-}) =>
-    <String, Object?>{
-      'userId': userId.value,
-      'subject': SubjectCode.physics.wireName,
-      'knowledgePointId': g.knowledgePointId,
-      'level': g.level,
-      'achievedAt': achievedAt.toUtc().toIso8601String(),
-    };
+}) => <String, Object?>{
+  'userId': userId.value,
+  'subject': SubjectCode.physics.wireName,
+  'knowledgePointId': g.knowledgePointId,
+  'level': g.level,
+  'achievedAt': achievedAt.toUtc().toIso8601String(),
+};
 
 /// 掌握事件发布队列：先进先出，失败即停并保留重试；同一知识点同一星级只入队一次。
 class PhysicsMasteryPublisher {
@@ -152,7 +164,9 @@ class PhysicsMasteryPublisher {
       while (_queue.isNotEmpty) {
         final (g, at) = _queue.first;
         try {
-          await sender(physicsMasteryPayload(g, userId: userId, achievedAt: at));
+          await sender(
+            physicsMasteryPayload(g, userId: userId, achievedAt: at),
+          );
         } catch (_) {
           break;
         }
@@ -166,11 +180,17 @@ class PhysicsMasteryPublisher {
   }
 }
 
-/// 第一章闯关对应的掌握：P1/P3/P4 为识别（1★），P2 为应用（2★）。
-List<MasteryGrant> grantsForSlice(String sliceName) => sliceName == 'p2'
-    ? const [MasteryGrant('physics.ch01.p2', 2)]
-    : [MasteryGrant('physics.ch01.$sliceName', 1)];
+/// 闯关对应的掌握：P2 为应用（2★），其余为识别（1★）；知识点 id 的单元码来自目录中该闯关所在单元。
+List<MasteryGrant> grantsForSlice(String sliceName) {
+  final unit = PhysicsCatalog.current.units.firstWhere(
+    (u) => u.steps.any((s) => s.type == 'slice' && s.level == sliceName),
+  );
+  return sliceName == 'p2'
+      ? [MasteryGrant('physics.${unit.code}.p2', 2)]
+      : [MasteryGrant('physics.${unit.code}.$sliceName', 1)];
+}
 
 /// 章 Boss 通过记应用级（2★）。
-List<MasteryGrant> grantsForBoss(int chapter) =>
-    [MasteryGrant('physics.ch0$chapter.boss', 2)];
+List<MasteryGrant> grantsForBoss(int chapter) => [
+  MasteryGrant('physics.${PhysicsCatalog.current.unitKey(chapter)}.boss', 2),
+];
