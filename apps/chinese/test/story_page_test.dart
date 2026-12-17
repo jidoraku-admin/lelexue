@@ -77,7 +77,7 @@ void main() {
 
   test('资源键按章号生成', () {
     expect(storyAssetKeys(2), [
-      'packages/lelexue_chinese/assets/tongbian/g3a/chinese-story-ch2.json',
+      'packages/lelexue_chinese/$testVolumeDir/chinese-story-ch2.json',
       '$testVolumeDir/chinese-story-ch2.json',
     ]);
   });

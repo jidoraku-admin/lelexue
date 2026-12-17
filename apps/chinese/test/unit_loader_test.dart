@@ -28,7 +28,7 @@ class _FileBundle extends CachingAssetBundle {
 void main() {
   test('资源键按单元编号生成，先带包前缀再不带', () {
     expect(unitAssetKeys(1), [
-      'packages/lelexue_chinese/assets/tongbian/g3a/chinese-unit1.json',
+      'packages/lelexue_chinese/$testVolumeDir/chinese-unit1.json',
       '$testVolumeDir/chinese-unit1.json',
     ]);
     expect(unitAssetKeys(2).last, '$testVolumeDir/chinese-unit2.json');
