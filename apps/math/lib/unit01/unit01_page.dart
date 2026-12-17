@@ -149,7 +149,7 @@ class _Unit01PageState extends State<Unit01Page> {
       // MA-04-i：k002 并排计数、k005 遮挡、k006 六个面，各自答题前播一次。
       final uc = unitConceptForItem(item.id);
       // 这三段是第 1 单元「观察物体」的动画，其他单元的同号知识点不播（MA-44-a）。
-      final isUnit1 = (widget.spec?.unitNo ?? 1) == 1;
+      final isUnit1 = widget.spec?.viewpointConcepts ?? true;
       final kind = (uc != null || !isUnit1)
           ? null
           : switch (item.id.split('.').last) {
@@ -339,11 +339,7 @@ class _Unit01PageState extends State<Unit01Page> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              spec.unitNo == 1
-                  ? '这一单元你学会了从不同位置观察，下一站再见！'
-                  : '「${spec.title}」这一轮完成啦，下一站再见！',
-            ),
+            Text(spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！'),
             const SizedBox(height: 8),
             Text(
               '本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',

@@ -48,7 +48,16 @@
           ],
           "opening": "视视：想一想，长方体纸盒剪开后会是什么样？"
         }
-      ]
+      ],
+      "stepFiles": {
+        "build": "assets/data/math-g3-unit01-build-items.json",
+        "occlusion": "assets/data/math-g3-unit01-occlusion-items.json"
+      },
+      "learnFile": "assets/learn/unit01.json",
+      "intro": "island1",
+      "challenge": true,
+      "finishText": "这一单元你学会了从不同位置观察，下一站再见！",
+      "viewpointConcepts": true
     },
     {
       "no": 2,
@@ -132,7 +141,8 @@
           ],
           "opening": "视视：把学过的运算顺序再理一理吧！"
         }
-      ]
+      ],
+      "learnFile": "assets/learn/unit02.json"
     },
     {
       "no": 3,
@@ -210,7 +220,11 @@
           "extension": true,
           "opening": "视视：曹冲是怎么称出大象的？一起想办法！"
         }
-      ]
+      ],
+      "stepFiles": {
+        "length": "assets/data/math-g3-unit03-build-items.json"
+      },
+      "learnFile": "assets/learn/unit03.json"
     },
     {
       "no": 4,
@@ -303,7 +317,8 @@
           "extension": true,
           "opening": "视视：数字也能当编码，一起来找找规律！"
         }
-      ]
+      ],
+      "learnFile": "assets/learn/unit04.json"
     },
     {
       "no": 5,
@@ -371,7 +386,11 @@
           ],
           "opening": "视视：线和角的知识，一起整理一下吧！"
         }
-      ]
+      ],
+      "stepFiles": {
+        "angle": "assets/data/math-g3-unit05-build-items.json"
+      },
+      "learnFile": "assets/learn/unit05.json"
     },
     {
       "no": 6,
@@ -447,7 +466,11 @@
           ],
           "opening": "视视：分数还能表示一部分，再深入认识它！"
         }
-      ]
+      ],
+      "stepFiles": {
+        "fraction": "assets/data/math-g3-unit06-build-items.json"
+      },
+      "learnFile": "assets/learn/unit06.json"
     },
     {
       "no": 7,
@@ -518,7 +541,8 @@
           ],
           "opening": "视视：搭配和比赛场次，有序地数就不会漏！"
         }
-      ]
+      ],
+      "learnFile": "assets/learn/unit07.json"
     }
   ]
 }
