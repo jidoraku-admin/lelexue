@@ -56,8 +56,11 @@ class BuildPracticePage extends StatefulWidget {
     required this.items,
     this.tracker,
     this.onMasteryDrafts,
+    this.closingText,
   });
 
+  /// 全部做完后在小结下多显示的一句话（单元挑战用，MA-46-e）。
+  final String? closingText;
   final List<BuildItem> items;
   final MasteryTracker? tracker;
 
@@ -115,9 +118,22 @@ class _BuildPracticePageState extends State<BuildPracticePage> {
   Widget build(BuildContext context) {
     if (_index >= widget.items.length) {
       return Center(
-        child: Text(
-          '搭建练习完成！本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-          key: const Key('build-summary'),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '搭建练习完成！本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
+              key: const Key('build-summary'),
+            ),
+            if (widget.closingText != null)
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  widget.closingText!,
+                  key: const Key('build-closing'),
+                ),
+              ),
+          ],
         ),
       );
     }

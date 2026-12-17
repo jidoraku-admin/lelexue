@@ -8,6 +8,8 @@ import '../learn/learn_data.dart';
 import '../learn/learn_page.dart';
 import 'lesson_manifest.dart';
 import 'lesson_progress.dart';
+import '../build/build_judge.dart';
+import 'unit_challenge.dart';
 
 /// 一课里可能出现的掌握步骤（只显示有题的步骤）。
 enum LessonStepKind {
@@ -162,6 +164,29 @@ class _LessonListPageState extends State<LessonListPage> {
     ).push(MaterialPageRoute(builder: (_) => KnowledgeAlbumPage(cards: cards)));
   }
 
+  Future<void> _openChallenge() async {
+    final done = widget.learned?.call() ?? const <String>{};
+    if (!unitCardsComplete(done, _learn.keys)) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        const SnackBar(
+          key: Key('challenge-locked-toast'),
+          content: Text('集齐本单元的知识卡，单元挑战就开放啦。'),
+        ),
+      );
+      return;
+    }
+    try {
+      final raw = await widget.read(widget.unitNo, LessonStepKind.build);
+      if (raw == null || !mounted) return;
+      final items = parseBuildItems(raw);
+      await Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => UnitChallengePage(items: items)),
+      );
+    } catch (_) {
+      // 搭建题读不到只不进挑战，练习不受影响。
+    }
+  }
+
   void _openLesson(LessonCatalog catalog, LessonSpec lesson) {
     Navigator.of(context)
         .push(
@@ -209,6 +234,20 @@ class _LessonListPageState extends State<LessonListPage> {
                   title: '知识卡册',
                   subtitle: '每学完一课收一张本课要点卡',
                   onTap: _openAlbum,
+                ),
+              if (_learn.isNotEmpty && widget.unitNo == challengeUnitNo)
+                MathEntryCard(
+                  key: const Key('unit-challenge'),
+                  leading:
+                      unitCardsComplete(
+                        widget.learned?.call() ?? const <String>{},
+                        _learn.keys,
+                      )
+                      ? Icons.extension
+                      : Icons.lock,
+                  title: '单元挑战：搭建解谜',
+                  subtitle: '集齐本单元知识卡开放，三档自选',
+                  onTap: _openChallenge,
                 ),
               for (final lesson in lessonsOfUnit(widget.unitNo))
                 if (catalog.stepsOf(lesson).isNotEmpty)
