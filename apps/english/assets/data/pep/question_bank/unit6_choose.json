@@ -1,0 +1,555 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u06",
+ "itemType": "choose",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u06.ch001",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "单词 three 的意思是："
+   },
+   "options": [
+    {
+     "text": "二"
+    },
+    {
+     "text": "三"
+    },
+    {
+     "text": "五"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "three 是 3，中文是三。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u06.ch002",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "数字 4 的英文是："
+   },
+   "options": [
+    {
+     "text": "four"
+    },
+    {
+     "text": "five"
+    },
+    {
+     "text": "one"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "4 读作 four。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u06.ch003",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "按顺序数数，One, two, ___, four 里空格应填："
+   },
+   "options": [
+    {
+     "text": "five"
+    },
+    {
+     "text": "three"
+    },
+    {
+     "text": "ten"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "一、二、三、四，空格是 three。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u06.ch004",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "单词 five 的意思是："
+   },
+   "options": [
+    {
+     "text": "四"
+    },
+    {
+     "text": "五"
+    },
+    {
+     "text": "一"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "five 是 5。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u06.ch005",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "数一数：one, two, three, four, ___，下一个是："
+   },
+   "options": [
+    {
+     "text": "six"
+    },
+    {
+     "text": "five"
+    },
+    {
+     "text": "two"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "四后面是五，英文 five。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u06.ch006",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你想问有多少个，应该说："
+   },
+   "options": [
+    {
+     "text": "How many?"
+    },
+    {
+     "text": "I like pink."
+    },
+    {
+     "text": "It's blue."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问数量用 How many?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u06.ch007",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "盘子里有 7 个苹果，你应该说："
+   },
+   "options": [
+    {
+     "text": "I see seven."
+    },
+    {
+     "text": "I see six."
+    },
+    {
+     "text": "I see ten."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "7 是 seven，说 I see seven."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u06.ch008",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "单词 nine 的意思是："
+   },
+   "options": [
+    {
+     "text": "八"
+    },
+    {
+     "text": "九"
+    },
+    {
+     "text": "十"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "nine 是 9。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u06.ch009",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "树上有 10 只小鸟，你应该说："
+   },
+   "options": [
+    {
+     "text": "I see eight."
+    },
+    {
+     "text": "I see ten."
+    },
+    {
+     "text": "I see nine."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "10 是 ten。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u06.ch010",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "数字 6 的英文是："
+   },
+   "options": [
+    {
+     "text": "six"
+    },
+    {
+     "text": "seven"
+    },
+    {
+     "text": "eight"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "6 读作 six。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u06.ch011",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "一到六的英文顺序是："
+   },
+   "options": [
+    {
+     "text": "one, two, three, four, five, six"
+    },
+    {
+     "text": "one, three, two, four, six, five"
+    },
+    {
+     "text": "two, one, three, four, five, six"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "按从小到大的顺序数数。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u06.ch012",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "有人问 How many? 你数到 4，应该答："
+   },
+   "options": [
+    {
+     "text": "I see four."
+    },
+    {
+     "text": "I see five."
+    },
+    {
+     "text": "I see two."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "4 是 four。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u06.ch013",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "单词 eight 的意思是："
+   },
+   "options": [
+    {
+     "text": "七"
+    },
+    {
+     "text": "八"
+    },
+    {
+     "text": "九"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "eight 是 8。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u06.ch014",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "桌上有 2 本书，你应该说："
+   },
+   "options": [
+    {
+     "text": "I see two."
+    },
+    {
+     "text": "I see ten."
+    },
+    {
+     "text": "I see six."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "2 是 two。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  }
+ ]
+}
