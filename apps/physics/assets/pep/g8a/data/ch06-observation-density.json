@@ -9,6 +9,7 @@
     "sortPrompt": "排序 {n}/{total}（{stars}）：{story}",
     "sortHint": "点选两项互换，或拖动调整顺序，排好后点「检查」。无时间限制。",
     "conclusion": "对照读数：{text}",
+    "readingText": "质量 {mass} g，体积 {volume} cm³，ρ = m / V = {density} g/cm³。",
     "continue": "继续",
     "doneTitle": "观测关完成！",
     "doneScore": "预测答对 {ok}/{total} 题；排序 {sorts} 题全部排对。",
