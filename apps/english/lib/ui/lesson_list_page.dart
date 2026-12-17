@@ -290,6 +290,8 @@ class _LessonListPageState extends State<LessonListPage> {
                   style: Theme.of(context).textTheme.titleMedium
                       ?.copyWith(fontSize: 18),
                 ),
+                const SizedBox(width: 12),
+                _lights(lesson, lessonLights(d.progress, lesson, unit: d.unit)),
                 const Spacer(),
                 for (var s = 1; s <= 3; s++)
                   Icon(
@@ -331,6 +333,33 @@ class _LessonListPageState extends State<LessonListPage> {
           ],
         ),
       ),
+    );
+  }
+
+  /// 三盏灯（学、练、闯）：亮灯用图标与文字区分，不只靠颜色，静态不闪烁（0043）。
+  Widget _lights(Lesson lesson, LessonLights l) {
+    Widget lamp(String name, bool on) => Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            on ? Icons.lightbulb : Icons.lightbulb_outline,
+            size: 18,
+            color: on ? Colors.amber.shade700 : Colors.grey,
+          ),
+          const SizedBox(width: 2),
+          Text(name, style: const TextStyle(fontSize: 13)),
+        ],
+      ),
+    );
+    return Row(
+      key: ValueKey<String>('lights-${lesson.number}'),
+      children: [
+        lamp('学', l.learn),
+        lamp('练', l.practice),
+        lamp('闯', l.challenge),
+      ],
     );
   }
 
