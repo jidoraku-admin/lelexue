@@ -2,7 +2,7 @@
 """按 docs/data/chinese-story-ch1-voice-manifest.json 用 Piper（离线开源 TTS）生成第 1 章配音。
 
 依据：决定 0068（方案参照）、0026（AI 配音，上线前总监验收）。CH-03-f（语文-23）。
-用法：gen_ch1_voice.py --voices-dir <Piper 模型目录> --out apps/chinese/assets/voice/ch1
+用法：gen_ch1_voice.py --voices-dir <Piper 模型目录> --out apps/chinese/assets/tongbian/g3a/voice/ch1
 依赖：piper-tts、ffmpeg、ffprobe。只处理脚本化剧情文本，不含学生数据。
 玩家占位符处不读名字，留 GAP_SEC 停顿（名字由界面显示）。
 """
@@ -71,7 +71,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", default="docs/data/chinese-story-ch1-voice-manifest.json")
     ap.add_argument("--voices-dir", required=True)
-    ap.add_argument("--out", default="apps/chinese/assets/voice/ch1")
+    ap.add_argument("--out", default="apps/chinese/assets/tongbian/g3a/voice/ch1")
     a = ap.parse_args()
     with open(a.manifest, encoding="utf-8") as f:
         m = json.load(f)

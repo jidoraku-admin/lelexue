@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+
+import 'toc_fixture.dart';
+
 import 'package:lelexue_chinese/data/unit_loader.dart';
 import 'package:lelexue_chinese/entry.dart';
 import 'package:lelexue_chinese/ui/growth_panel.dart';
@@ -17,10 +20,11 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: buildSubjectEntry(
+          tocLoader: testTocLoader,
           userId: UserId('s-gp'),
           subject: SubjectCode.chinese,
           onExit: () {},
-          loader: () => loadUnitData(currentChineseUnit),
+          loader: () => loadUnitData(1),
         ),
       ),
     );

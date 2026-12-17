@@ -11,7 +11,10 @@ const _words = [
   'fox', 'panda', 'elephant', 'monkey', 'tiger', 'lion', //
   'father', 'mother', 'brother', 'sister', 'grandfather', 'grandmother', //
   'uncle', 'aunt', 'cousin', //
-  'smile', 'listen', 'say', 'share', 'help',
+  'smile', 'listen', 'say', 'share', 'help', //
+  'leg', 'pig', 'baby', 'tree', 'egg', 'hat', 'kite', //
+  'pencil', 'eraser', 'crayon', 'pen', 'ruler', 'schoolbag', 'pencil_box', //
+  'sharpener', 'ball', 'bus', 'bike',
 ];
 
 void main() {
