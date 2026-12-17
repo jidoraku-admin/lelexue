@@ -32,20 +32,28 @@ void main() {
         expect(f.lengthSync(), greaterThan(0), reason: c.shot);
       }
     }
-    // 18 条配音（见 assets/voice/u1/SOURCES.md）。
+    // 12 条配音（见 assets/voice/u1/SOURCES.md）；第 4 段与 5-3 待新配音（EN-T-271）。
     final voiced = shots
         .where(
           (c) =>
               File('assets/${StoryRepository.voiceName(c.shot)}').existsSync(),
         )
         .length;
-    expect(voiced, 18);
+    expect(voiced, 12);
   });
 
   test('玩家名替换：2-5 的 ___ 换成玩家名', () {
     final c = shots.firstWhere((c) => c.shot == '2-5').withPlayerName('Amy');
     expect(c.en, "I'm Amy.");
     expect(c.zh, '我是Amy。');
+  });
+
+  test('PEP 主题：故事不再含精通版的一天问候，含 Nice to meet you', () {
+    final all = shots.map((c) => c.en).join(' ');
+    expect(all, isNot(contains('Good morning')));
+    expect(all, isNot(contains('Good night')));
+    expect(all, contains('Nice to meet you'));
+    expect(segs[3].title, '交个朋友');
   });
 
   testWidgets('播放器：显示字幕，可跳过本段、跳过全部并重看', (tester) async {
