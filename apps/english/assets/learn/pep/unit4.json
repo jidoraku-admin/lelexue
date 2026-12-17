@@ -1,0 +1,54 @@
+{
+  "source": "人教版（PEP，吴欣主编）三年级上册 Unit 4 Plants around us，按单元主题与已定稿的迁移设计自写，不含课本原文；课本页码与逐词核对待 EN-T-261 词表定稿后补，当前无 PDF 可对照",
+  "authored_by": "ai",
+  "edition": "pep",
+  "volume": "g3a",
+  "unit": "Unit 4",
+  "lessons": [
+    {
+      "lessonId": "u4-a",
+      "screens": [
+        {"type": "scene", "text": "阿圆在窗台上种下一粒小种子，灯灯凑过来看：它会长成什么呢？"},
+        {"type": "vocab", "text": "先认识植物的几个部分：seed 是种子，leaf 是叶子，flower 是花。", "words": ["seed", "leaf", "flower"]},
+        {"type": "vocab", "text": "再认两位：tree 是树，grass 是草。", "words": ["tree", "grass"]},
+        {"type": "pattern", "text": "想说看到了什么，用 Look at the ___. 想说喜欢，用 I like the ___.", "words": ["flower", "tree"]},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "你喜欢那朵花，应该说？", "options": ["I like the flower.", "I have a cat.", "It's a tiger."], "answer": 0, "replayScreen": 3}}
+      ],
+      "keyPoints": [
+        "seed 种子，leaf 叶子，flower 花。",
+        "tree 是树，grass 是草。",
+        "Look at the ___. 看那个___。",
+        "I like the ___. 我喜欢___。"
+      ]
+    },
+    {
+      "lessonId": "u4-b",
+      "screens": [
+        {"type": "scene", "text": "小花园里的植物长得不一样：有的高，有的矮，颜色也各不同。"},
+        {"type": "vocab", "text": "先认两个说高矮的词：tall 是高的，short 是矮的。", "words": ["tall", "short"]},
+        {"type": "vocab", "text": "再认三种颜色：green 是绿色，red 是红色，yellow 是黄色。", "words": ["green", "red", "yellow"]},
+        {"type": "pattern", "text": "说植物的样子，用 It's ___. 比如 It's tall. It's green.", "words": ["tree", "grass"]},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "那棵树很高，应该说？", "options": ["It's tall.", "It's short.", "It's a seed."], "answer": 0, "replayScreen": 3}}
+      ],
+      "keyPoints": [
+        "tall 高的，short 矮的。",
+        "green 绿，red 红，yellow 黄。",
+        "说样子用 It's ___."
+      ]
+    },
+    {
+      "lessonId": "u4-c",
+      "screens": [
+        {"type": "scene", "text": "种子发芽了！灯灯和阿圆想把花园里的植物一样样说给大家听。"},
+        {"type": "vocab", "text": "回忆一下：seed、leaf、flower、tree、grass。", "words": ["seed", "leaf", "flower", "tree", "grass"]},
+        {"type": "pattern", "text": "介绍时先说 Look at the ___. 再说 It's ___. 最后说 I like the ___.", "words": ["flower", "leaf"]},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "下面哪一个是植物的名字？", "options": ["grass", "bus", "ball"], "answer": 0, "replayScreen": 1}}
+      ],
+      "keyPoints": [
+        "先看 Look at the ___.",
+        "再说样子 It's ___.",
+        "最后说喜欢 I like the ___."
+      ]
+    }
+  ]
+}
