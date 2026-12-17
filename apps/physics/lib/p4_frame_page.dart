@@ -1,4 +1,6 @@
 // 第一章 P4「选择参照物」页面：学生选择选项，用 FrameQuestion.judge 判题。
+import 'core/catalog.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'concept/concept_player.dart';
@@ -65,7 +67,7 @@ class _P4FramePageState extends State<P4FramePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('第一章 机械运动 · 参照物（P4）'),
+        title: Text('${PhysicsCatalog.current.unit(1).title} · 参照物（P4）'),
         actions: [
           TextButton(
             key: const Key('concept-k3-open'),

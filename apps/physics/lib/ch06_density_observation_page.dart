@@ -1,7 +1,9 @@
 // 第六章「测量液体和固体的密度」观测关整关流程（PH-603）：
 // 先做预测小题（提交后不可更改），再逐题排序测量步骤，全对后对照读数，最后结算。
 // 答错不扣经验，无计时。
+import 'core/catalog.dart';
 import 'core/physics_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -25,7 +27,7 @@ class Ch06DensityObservationPage extends StatefulWidget {
 
 class _Ch06DensityObservationPageState
     extends State<Ch06DensityObservationPage> {
-  static const _title = '第六章 质量与密度 · 测量密度（观测）';
+  String get _title => '${PhysicsCatalog.current.unit(6).title} · 测量密度（观测）';
   DensityData? _data;
   Object? _error;
   int _step = 0; // 0..predictions-1 预测；其后每题一个排序步骤；最后结算
@@ -77,14 +79,14 @@ class _Ch06DensityObservationPageState
   Widget build(BuildContext context) {
     if (_error != null) {
       return Scaffold(
-        appBar: AppBar(title: const Text(_title)),
+        appBar: AppBar(title: Text(_title)),
         body: const Center(child: Text('关卡数据读取失败，请稍后再试。')),
       );
     }
     final d = _data;
     if (d == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text(_title)),
+        appBar: AppBar(title: Text(_title)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -154,7 +156,7 @@ class _Ch06DensityObservationPageState
       ]);
     }
     return Scaffold(
-      appBar: AppBar(title: const Text(_title)),
+      appBar: AppBar(title: Text(_title)),
       body: ListView(padding: const EdgeInsets.all(16), children: children),
     );
   }

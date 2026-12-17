@@ -1,6 +1,8 @@
 // 第三章工坊「厨房中的物态变化」页面（PH-W3，只做界面模拟）：情境 → 排序 → 设计 → 预测 → 检验 → 总结。
 // 失败可撤回、清空、再挑战，不扣经验；无计时；预测提交后不可更改；不出现可模仿的真实操作步骤。
+import 'core/catalog.dart';
 import 'core/physics_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
@@ -23,7 +25,7 @@ class Ch03WorkshopKitchenPage extends StatefulWidget {
 enum _Phase { intro, sort, build, predict, test, summary, done }
 
 class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
-  static const _title = '第三章 物态变化 · 工坊：厨房中的物态变化';
+  String get _title => '${PhysicsCatalog.current.unit(3).title} · 工坊：厨房中的物态变化';
   KitchenData? _data;
   Object? _error;
   _Phase _phase = _Phase.intro;
@@ -78,14 +80,14 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
   Widget build(BuildContext context) {
     if (_error != null) {
       return Scaffold(
-        appBar: AppBar(title: const Text(_title)),
+        appBar: AppBar(title: Text(_title)),
         body: const Center(child: Text('关卡数据读取失败，请稍后再试。')),
       );
     }
     final d = _data;
     if (d == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text(_title)),
+        appBar: AppBar(title: Text(_title)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -201,7 +203,7 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
         ]);
     }
     return Scaffold(
-      appBar: AppBar(title: const Text(_title)),
+      appBar: AppBar(title: Text(_title)),
       body: ListView(padding: const EdgeInsets.all(16), children: c),
     );
   }

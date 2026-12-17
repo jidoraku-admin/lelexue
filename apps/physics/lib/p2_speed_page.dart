@@ -1,4 +1,6 @@
 // 第一章 P2「测量小车的平均速度」页面：输入「数值 + 单位」，用 speed_answer.dart 判题。
+import 'core/catalog.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'concept/concept_player.dart';
@@ -123,7 +125,7 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('第一章 机械运动 · 平均速度（P2）'),
+        title: Text('${PhysicsCatalog.current.unit(1).title} · 平均速度（P2）'),
         actions: [
           TextButton(
             key: const Key('concept-k2-open'),
