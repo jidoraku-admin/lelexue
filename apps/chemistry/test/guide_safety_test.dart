@@ -33,6 +33,7 @@ const _questions = [
 ];
 
 void main() {
+  setUpAll(installGuideFixture);
   testWidgets('烧杯固定安全提示在练习页每一题都显示（答题前后）', (tester) async {
     final scoring = ChemistryScoring(userId: UserId('test-user'));
     await tester.pumpWidget(
