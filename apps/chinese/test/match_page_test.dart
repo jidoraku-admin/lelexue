@@ -103,6 +103,7 @@ void main() {
               subject: SubjectCode.chinese,
               onExit: () => exits.add(1),
               loader: loader ?? () async => loadData(),
+              unitLearnLoader: (_) async => null,
             ),
           ),
         ),
