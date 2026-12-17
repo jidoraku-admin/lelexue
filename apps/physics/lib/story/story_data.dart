@@ -75,3 +75,13 @@ const echoStoryAsset = 'assets/data/story-ch02-echo.json';
 /// 读取回声山谷故事的全部段（读取或格式失败时抛异常）。
 Future<List<StorySegment>> loadEchoStory() async =>
     parseStorySegments(await loadPhysicsString(echoStoryAsset));
+
+/// 雾凇工坊故事文件（第三章，PH-306）。
+const frostStoryAsset = 'assets/data/story-ch03-frost.json';
+
+/// 读取雾凇工坊故事的全部段（读取或格式失败时抛异常）。
+Future<List<StorySegment>> loadFrostStory() async =>
+    parseStorySegments(await loadPhysicsString(frostStoryAsset));
+
+/// 第三章配音资源路径（PH-306，Piper 生成，决定 0068）：分镜号 F1-S1 → assets/voice/ch3/f1-s1.mp3。
+String frostVoiceAsset(String shotState) => 'assets/voice/ch3/${shotState.toLowerCase()}.mp3';

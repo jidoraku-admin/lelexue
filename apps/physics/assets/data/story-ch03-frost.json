@@ -1,0 +1,174 @@
+{
+  "id": "ch03-story-frost",
+  "note": "第三章动画故事「雾凇工坊」占位数据（PH-306）；分镜依据 docs/product/physics-ch3-new-gameplay-design.md 第 5.3 节；美术与配音待 S-41。视觉健康（0043）：无闪烁；第 3 段只做动画，不给真实烹饪操作。",
+  "segments": [
+    {
+      "id": "F1",
+      "title": "温度计失灵",
+      "level": "PH-301",
+      "shots": [
+        {
+          "state": "F1-S0",
+          "seconds": 8,
+          "scene": "工坊里温度计读数乱跳",
+          "subtitle": "工坊的温度计失灵了。",
+          "lamp": "hint"
+        },
+        {
+          "state": "F1-S1",
+          "seconds": 16,
+          "scene": "液柱受热上升，受冷下降",
+          "subtitle": "液体受热膨胀，受冷收缩。",
+          "lamp": "idle"
+        },
+        {
+          "state": "F1-S2",
+          "seconds": 18,
+          "scene": "冰水混合物与沸水旁各标一条刻线",
+          "subtitle": "标准气压下，冰水混合物是 0 ℃，沸水是 100 ℃。",
+          "lamp": "idle"
+        },
+        {
+          "state": "F1-S3",
+          "seconds": 8,
+          "scene": "温度计读数恢复稳定",
+          "subtitle": "校准之后，读数就稳了。",
+          "lamp": "cheer"
+        },
+        {
+          "state": "F1-END",
+          "seconds": 4,
+          "scene": "按钮：去认识温度",
+          "subtitle": "去认识温度。",
+          "lamp": "cheer"
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "海波与石蜡",
+      "level": "PH-303",
+      "shots": [
+        {
+          "state": "F2-S0",
+          "seconds": 8,
+          "scene": "两块料放进模拟炉",
+          "subtitle": "海波和石蜡，一起进炉。",
+          "lamp": "idle"
+        },
+        {
+          "state": "F2-S1",
+          "seconds": 16,
+          "scene": "海波熔化时，温度停在一个数",
+          "subtitle": "海波熔化时，温度停在熔点。",
+          "lamp": "hint"
+        },
+        {
+          "state": "F2-S2",
+          "seconds": 18,
+          "scene": "石蜡边软边升温，没有固定温度",
+          "subtitle": "晶体有固定熔点，非晶体没有。",
+          "lamp": "idle"
+        },
+        {
+          "state": "F2-S3",
+          "seconds": 10,
+          "scene": "灯灯把海波放进熔炉",
+          "subtitle": "要稳定的熔点，就选海波。",
+          "lamp": "cheer"
+        },
+        {
+          "state": "F2-END",
+          "seconds": 4,
+          "scene": "按钮：去画曲线",
+          "subtitle": "去画熔化曲线。",
+          "lamp": "cheer"
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "title": "水开了",
+      "level": "PH-304",
+      "shots": [
+        {
+          "state": "F3-S0",
+          "seconds": 8,
+          "scene": "一锅水加热，冒出小气泡",
+          "subtitle": "水加热，开始冒泡。",
+          "lamp": "idle"
+        },
+        {
+          "state": "F3-S1",
+          "seconds": 16,
+          "scene": "沸腾之后，温度计读数不再升",
+          "subtitle": "水沸腾后，温度不再升高。",
+          "lamp": "hint"
+        },
+        {
+          "state": "F3-S2",
+          "seconds": 18,
+          "scene": "撤去热源，气泡消失，沸腾停止",
+          "subtitle": "撤去热源，沸腾就停了。",
+          "lamp": "idle"
+        },
+        {
+          "state": "F3-S3",
+          "seconds": 10,
+          "scene": "炉温稳定在一条水平线上",
+          "subtitle": "沸腾要持续吸热，温度保持不变。",
+          "lamp": "cheer"
+        },
+        {
+          "state": "F3-END",
+          "seconds": 4,
+          "scene": "按钮：去看沸腾",
+          "subtitle": "去看沸腾曲线。",
+          "lamp": "cheer"
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "title": "雾凇出现",
+      "level": "PH-305",
+      "shots": [
+        {
+          "state": "F4-S0",
+          "seconds": 8,
+          "scene": "夜里寒气逼人，空中有水蒸气",
+          "subtitle": "夜里很冷，空中有水蒸气。",
+          "lamp": "idle"
+        },
+        {
+          "state": "F4-S1",
+          "seconds": 16,
+          "scene": "水蒸气直接变成冰晶",
+          "subtitle": "气态直接变成固态，叫凝华。",
+          "lamp": "hint"
+        },
+        {
+          "state": "F4-S2",
+          "seconds": 18,
+          "scene": "冰晶附在枝头，对照冰晶变回水蒸气",
+          "subtitle": "固态直接变成气态，叫升华。",
+          "lamp": "idle"
+        },
+        {
+          "state": "F4-S3",
+          "seconds": 12,
+          "scene": "三态循环示意图",
+          "subtitle": "固、液、气三态，可以循环变化。",
+          "lamp": "idle"
+        },
+        {
+          "state": "F4-END",
+          "seconds": 4,
+          "scene": "按钮：去排一排",
+          "subtitle": "去排三态循环。",
+          "lamp": "cheer"
+        }
+      ]
+    }
+  ]
+}
