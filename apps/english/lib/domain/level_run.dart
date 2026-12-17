@@ -54,6 +54,10 @@ class LevelRun {
 
   /// 当前题所在知识点连续答错 2 题、难度已下调，须附加讲解。
   bool extraExplain = false;
+
+  /// 连错 2 题后的下一题：自动带出提示并给一句鼓励（设计 §6 第 5 条）。
+  /// 自动带出的提示不算「用提示」，不影响星级判定。
+  bool assistedHint = false;
   int? lastChoice;
   String? feedback;
   bool _wrongOnCurrent = false;
@@ -146,6 +150,7 @@ class LevelRun {
       _retryAppended = true;
       _questions.addAll(missed);
     }
+    assistedHint = extraExplain && !finished && current.hint != null;
     lastCorrect = false;
     lastChoice = null;
     feedback = null;
