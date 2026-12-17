@@ -59,26 +59,42 @@ class SentenceFillConfig {
 enum SentenceFillOutcome { correct, wrong }
 
 class SentenceFillSession {
-  SentenceFillSession(this.config, {DateTime Function()? clock})
-    : _clock = clock ?? DateTime.now {
+  /// [requeueOnWrong]：CH-66-b A2，答错后由 [continueAfterWrong] 把该题放入队尾再出一次，
+  /// 答对才算过；默认 false 保持原「留在本题立即重试」。
+  SentenceFillSession(
+    this.config, {
+    DateTime Function()? clock,
+    this.requeueOnWrong = false,
+  }) : _queue = List.of(config.questions),
+       _clock = clock ?? DateTime.now {
     _since = _clock();
   }
 
   final SentenceFillConfig config;
   final DateTime Function() _clock;
   late DateTime _since;
+  final bool requeueOnWrong;
+  final List<SentenceFillQuestion> _queue;
   int _index = 0;
+  int _solved = 0;
 
   /// 已答对的题数。
-  int get solvedCount => _index;
+  int get solvedCount => _solved;
 
   int get total => config.questions.length;
 
-  bool get isComplete => _index >= config.questions.length;
+  bool get isComplete => _index >= _queue.length;
 
   /// 当前题；全部答完后为 null。
-  SentenceFillQuestion? get current =>
-      isComplete ? null : config.questions[_index];
+  SentenceFillQuestion? get current => isComplete ? null : _queue[_index];
+
+  /// 答错讲解后点「继续」：把当前题放入队尾，进入下一题（仅 [requeueOnWrong] 时有效）。
+  void continueAfterWrong() {
+    final q = current;
+    if (q == null || !requeueOnWrong) return;
+    _queue.add(q);
+    _index++;
+  }
 
   /// 点选当前题的第 [optionIndex] 个候选词。
   /// 答对则进入下一题；答错留在本题，允许立即重试。
@@ -103,6 +119,7 @@ class SentenceFillSession {
     _since = now;
     if (correct) {
       _index++;
+      _solved++;
       return SentenceFillOutcome.correct;
     }
     return SentenceFillOutcome.wrong;

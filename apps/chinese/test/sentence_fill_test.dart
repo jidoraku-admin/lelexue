@@ -133,7 +133,26 @@ void main() {
     });
   });
 
-  testWidgets('句中选词填空界面：先点错、再点对，提示与进度正确', (tester) async {
+  test('A2：答错点继续后该题放入队尾，答对才算过', () {
+    final config = buildSentenceFillConfig(loadData(), (_) {});
+    final session = SentenceFillSession(config, requeueOnWrong: true);
+    final first = session.current!;
+    final wrongIndex = first.options.indexWhere((o) => o.id != first.answer.id);
+    expect(session.pick(wrongIndex), SentenceFillOutcome.wrong);
+    expect(session.current, same(first));
+    session.continueAfterWrong();
+    expect(session.current, isNot(same(first)));
+    expect(session.solvedCount, 0);
+    var guard = 0;
+    while (!session.isComplete && guard++ < 200) {
+      final q = session.current!;
+      session.pick(q.options.indexWhere((o) => o.id == q.answer.id));
+    }
+    expect(session.isComplete, isTrue);
+    expect(session.solvedCount, session.total);
+  });
+
+  testWidgets('句中选词填空界面：答错翻讲解、点继续，本题回到队尾', (tester) async {
     final answers = <GameAnswer>[];
     final config = buildSentenceFillConfig(loadData(), answers.add);
     await tester.pumpWidget(
@@ -144,13 +163,16 @@ void main() {
     final wrong = q.options.firstWhere((o) => o.id != q.answer.id);
     await tester.tap(find.byKey(ValueKey('sf-option-${wrong.id}')));
     await tester.pump();
-    expect(find.text('再读一读，这个词放进去意思不通'), findsOneWidget);
+    expect(find.textContaining('先看讲解'), findsOneWidget);
     expect(answers.single.correct, isFalse);
-
+    // 讲解期间点选项无效
     await tester.tap(find.byKey(ValueKey('sf-option-${q.answer.id}')));
     await tester.pump();
-    expect(find.text('对了！'), findsOneWidget);
-    expect(answers.last.correct, isTrue);
-    expect(find.text('已完成 1 / ${config.questions.length}'), findsOneWidget);
+    expect(answers, hasLength(1));
+
+    await tester.tap(find.byKey(const ValueKey('sf-continue')));
+    await tester.pump();
+    expect(find.text('已完成 0 / ${config.questions.length}'), findsOneWidget);
+    expect(find.byKey(const ValueKey('sf-continue')), findsNothing);
   });
 }

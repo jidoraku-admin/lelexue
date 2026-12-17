@@ -41,9 +41,10 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
   String _feedback = _hintIdle;
   bool _wrongNow = false;
 
-  SentenceFillSession _newSession() => SentenceFillSession(widget.config);
+  SentenceFillSession _newSession() => SentenceFillSession(widget.config, requeueOnWrong: true);
 
   void _pick(int index) {
+    if (_wrongNow) return; // 答错后须先看讲解并点「继续」
     setState(() {
       switch (_session.pick(index)) {
         case SentenceFillOutcome.correct:
@@ -54,8 +55,16 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
         case SentenceFillOutcome.wrong:
           _streak.miss();
           _wrongNow = true;
-          _feedback = '再读一读，这个词放进去意思不通';
+          _feedback = '没关系，先看讲解：这个词放进去意思不通，本组末尾再来一次';
       }
+    });
+  }
+
+  void _continueAfterWrong() {
+    setState(() {
+      _session.continueAfterWrong();
+      _wrongNow = false;
+      _feedback = _hintIdle;
     });
   }
 
@@ -95,6 +104,12 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
               const SizedBox(height: 4),
               Text(_feedback, key: const ValueKey('sf-feedback')),
               if (_wrongNow) const BackToLearnButton(kind: 'skill'),
+              if (_wrongNow)
+                FilledButton(
+                  key: const ValueKey('sf-continue'),
+                  onPressed: _continueAfterWrong,
+                  child: const Text('继续'),
+                ),
               const SizedBox(height: 24),
               if (q != null) ...[
                 Text(
