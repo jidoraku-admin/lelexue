@@ -1,0 +1,52 @@
+{
+  "source": "人教版（PEP，吴欣主编）三年级上册 Unit 1 Making friends 课本内容提要（学习目标、问候与自我介绍句型、Let's learn 的 smile/listen/help/share）；依内容提要自写，不含课本原文",
+  "authored_by": "ai",
+  "edition": "pep",
+  "volume": "g3a",
+  "unit": "Unit 1",
+  "lessons": [
+    {
+      "lessonId": "u1-a",
+      "screens": [
+        {"type": "scene", "text": "灯灯第一天到新学校，迎面走来一位同学。怎么跟新朋友打招呼呢？"},
+        {"type": "pattern", "text": "见面先说 Hello! 或者 Hi! 都是“你好”，Hi 更轻松。要分开时说 Goodbye! 或者 Bye!"},
+        {"type": "pattern", "text": "想知道对方的名字，就问 What's your name? 回答时说 I'm ___. 把自己的名字放进空里。"},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "别人问 What's your name? 你叫灯灯，应该答？", "options": ["I'm Dengdeng.", "Goodbye!", "Nice to meet you."], "answer": 0, "replayScreen": 2}}
+      ],
+      "keyPoints": [
+        "Hello 和 Hi 都是打招呼。",
+        "Goodbye 和 Bye 是再见。",
+        "问名字用 What's your name?",
+        "回答名字说 I'm ___."
+      ]
+    },
+    {
+      "lessonId": "u1-b",
+      "screens": [
+        {"type": "scene", "text": "灯灯和新同学互相说了名字，现在想正式认识一下对方。"},
+        {"type": "pattern", "text": "介绍自己时可以连着说：Hi, I'm ___. 对方也这样回应，两个人就认识了。"},
+        {"type": "pattern", "text": "认识新朋友很高兴，就说 Nice to meet you. 对方回答 Nice to meet you, too. 意思是“我也很高兴认识你”。"},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "新朋友对你说 Nice to meet you. 你应该答？", "options": ["Nice to meet you, too.", "What's your name?", "Bye!"], "answer": 0, "replayScreen": 2}}
+      ],
+      "keyPoints": [
+        "介绍自己：Hi, I'm ___.",
+        "认识新朋友说 Nice to meet you.",
+        "回答说 Nice to meet you, too."
+      ]
+    },
+    {
+      "lessonId": "u1-c",
+      "screens": [
+        {"type": "scene", "text": "朋友之间不只打招呼，还要做好朋友该做的小事。灯灯学了四个好习惯。"},
+        {"type": "vocab", "text": "I smile 是我微笑，I listen 是我认真听。好朋友笑脸迎人，也愿意听别人说话。", "words": ["smile", "listen"]},
+        {"type": "vocab", "text": "I help 是我帮忙，I share 是我分享。有人需要就帮一把，有好东西就一起用。", "words": ["help", "share"]},
+        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "同学没带橡皮，你把自己的借给他用，这是哪个词？", "options": ["share", "listen", "smile"], "answer": 0, "replayScreen": 2}}
+      ],
+      "keyPoints": [
+        "smile 微笑，listen 听。",
+        "help 帮忙，share 分享。",
+        "好朋友会微笑、听、帮忙、分享。"
+      ]
+    }
+  ]
+}
