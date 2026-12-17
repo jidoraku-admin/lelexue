@@ -1,0 +1,57 @@
+{
+  "source": "人教版三年级上册第 5 单元「线段、射线、直线与角」（课本内容提要自写，不含课本原文；依据 docs/data/math-g3-unit05-knowledge-points.json 的知识点清单；0003/0012）",
+  "authored_by": "ai",
+  "unit": 5,
+  "lessons": [
+    {
+      "lessonId": "math.g3.v1.u05.l01",
+      "screens": [
+        {"type": "scene", "text": "视视在纸上点两个点，用尺子连成一条线，又试着往两边无限延伸。三种线有什么不同？"},
+        {"type": "demo", "demoKind": "line", "text": "点「动一动」，看线段有两个端点，射线只有一个，直线没有端点。"},
+        {"type": "method", "text": "线段可量出长度，射线和直线可以无限延伸，不能量。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "哪种线有两个端点？", "options": ["线段", "射线", "直线"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["线段有 2 个端点，能量出长度", "射线只有 1 个端点，一端无限延伸", "直线没有端点，两端都能延伸", "两点之间，线段最短"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u05.l02",
+      "screens": [
+        {"type": "scene", "text": "视视想比较两条线段谁长，手边没有尺子，只有一把圆规。"},
+        {"type": "demo", "demoKind": "compass", "text": "点「动一动」，用圆规量出一条线段的长度，再放到另一条上比较。"},
+        {"type": "method", "text": "圆规可以把线段的长度「搬」下来，直接比较，不必读数。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "用圆规比较时，先做什么？", "options": ["量出一条线段的长", "随便画圆", "读刻度"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["圆规能比较线段的长短", "先量出一条线段的长度", "再放到另一条线段上比较", "比较时端点要对齐"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u05.l03",
+      "screens": [
+        {"type": "scene", "text": "视视把两根小棒的一端钉在一起，转一转，张开的样子就是角。角有哪些部分？"},
+        {"type": "demo", "demoKind": "angle", "text": "点「动一动」，转动其中一根小棒，看角的大小怎样变化。"},
+        {"type": "method", "text": "角由一个顶点和两条边组成；角的大小看两条边张开的大小，不看边的长短。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "角有几条边？", "options": ["2 条", "1 条", "3 条"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["角有一个顶点和两条边", "角的大小看张口大小", "边画长了，角并不会变大", "用符号 ∠ 可以表示角"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u05.l04",
+      "screens": [
+        {"type": "scene", "text": "视视拿三角尺比一比，发现有的角正好吻合，有的比它小，有的比它大。"},
+        {"type": "demo", "demoKind": "angle", "text": "点「动一动」，把角和直角比，看它比直角小、相等还是更大。"},
+        {"type": "method", "text": "等于直角是直角，比直角小是锐角，比直角大（小于平角）是钝角。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "比直角小的角叫什么？", "options": ["锐角", "钝角", "平角"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["直角是 90 度，可用三角尺比", "比直角小的是锐角", "比直角大的是钝角", "三角尺上有直角和锐角"]}
+      ]
+    },
+    {
+      "lessonId": "math.g3.v1.u05.l05",
+      "screens": [
+        {"type": "scene", "text": "视视想给本单元画一张知识小地图，把线和角的关系标出来。"},
+        {"type": "demo", "demoKind": "line", "text": "点「动一动」，把线段、射线、直线和角分别归入各自的位置。"},
+        {"type": "method", "text": "整理时先列概念，再各举一个生活中的例子。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "钟表 3 点整，时针与分针成什么角？", "options": ["直角", "锐角", "钝角"], "answer": 0, "replayScreen": 1}},
+        {"type": "keypoints", "text": "本课要点", "keyPoints": ["线段、射线、直线各有特点", "角由一点两条边组成", "直角、锐角、钝角靠和直角比", "生活中到处有角"]}
+      ]
+    }
+  ]
+}
