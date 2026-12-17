@@ -6,6 +6,17 @@ Widget _wrap(Widget child) =>
     MaterialApp(theme: UiTokens.theme(), home: Scaffold(body: child));
 
 void main() {
+  testWidgets('待接入页：一句话＋回首页，无技术字样', (tester) async {
+    var home = 0;
+    await tester.pumpWidget(MaterialApp(
+      theme: UiTokens.theme(),
+      home: ComingSoonView(title: '物理', onHome: () => home++),
+    ));
+    expect(find.textContaining('待接入'), findsNothing);
+    await tester.tap(find.byKey(const Key('coming-soon-home')));
+    expect(home, 1);
+  });
+
   test('列数：窄屏 2 列，宽屏 3 列', () {
     expect(UiTokens.gridColumns(400), 2);
     expect(UiTokens.gridColumns(719), 2);

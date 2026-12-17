@@ -169,9 +169,9 @@ class _HubHomePageState extends State<HubHomePage> {
             initialTaskKey: offer.taskKey,
             onTaskGroupDone: _tasks.onGroupDone,
           ) ??
-          Scaffold(
-            appBar: AppBar(title: Text(module.displayName)),
-            body: Center(child: Text('${module.displayName}：入口待接入')),
+          ComingSoonView(
+            title: module.displayName,
+            onHome: () => Navigator.of(ctx).popUntil((r) => r.isFirst),
           ),
     ));
   }
@@ -306,9 +306,9 @@ class _SubjectEntryPageState extends State<SubjectEntryPage> {
     });
   }
 
-  Widget _placeholder() => Scaffold(
-        appBar: AppBar(title: Text(widget.module.displayName)),
-        body: Center(child: Text('${widget.module.displayName}：入口待接入')),
+  Widget _placeholder() => ComingSoonView(
+        title: widget.module.displayName,
+        onHome: () => Navigator.of(context).popUntil((r) => r.isFirst),
       );
 
   @override
