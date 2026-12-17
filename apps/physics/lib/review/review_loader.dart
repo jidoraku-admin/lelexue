@@ -6,6 +6,7 @@ import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/spaced_review/spaced_review.dart';
 
+import '../core/catalog.dart';
 import '../data/knowledge_points.dart';
 import '../data/question_bank.dart';
 import 'review_page.dart';
@@ -21,14 +22,22 @@ class ReviewChapter {
   final String unit;
 }
 
-List<ReviewChapter> get reviewChapters => <ReviewChapter>[
-  ReviewChapter('第一章 复习', ch01ReviewAsset, 'ch01'),
-  ReviewChapter('第二章 复习', ch02ReviewAsset, 'ch02'),
-  ReviewChapter('第三章 复习', ch03ReviewAsset, 'ch03'),
-  ReviewChapter('第四章 复习', ch04ReviewAsset, 'ch04'),
-  ReviewChapter('第五章 复习', ch05ReviewAsset, 'ch05'),
-  ReviewChapter('第六章 复习', ch06ReviewAsset, 'ch06'),
-];
+/// 各章复习入口：标题读目录（reviewTitle），题库文件按章号取。
+List<ReviewChapter> get reviewChapters {
+  final catalog = PhysicsCatalog.current;
+  final assets = <String>[
+    ch01ReviewAsset,
+    ch02ReviewAsset,
+    ch03ReviewAsset,
+    ch04ReviewAsset,
+    ch05ReviewAsset,
+    ch06ReviewAsset,
+  ];
+  return <ReviewChapter>[
+    for (var i = 0; i < assets.length; i++)
+      ReviewChapter(catalog.unit(i + 1).reviewTitle, assets[i], catalog.unit(i + 1).code),
+  ];
+}
 
 /// 复习调度簿的持久化（scope 固定 review-book；读写失败时退回空簿，不影响复习）。
 class ReviewBookRepository {
