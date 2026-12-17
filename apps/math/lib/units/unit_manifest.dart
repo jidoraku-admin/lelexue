@@ -30,6 +30,12 @@ class UnitSpec {
     this.conceptKeys = const [],
     this.tool,
     this.applyDataFile,
+    this.stepFiles = const {},
+    this.learnFile,
+    this.intro,
+    this.hasChallenge = false,
+    this.finishText,
+    this.viewpointConcepts = false,
   });
 
   /// 教材单元号（也是岛屿编号）。
@@ -67,6 +73,25 @@ class UnitSpec {
 
   /// 本单元的工具；第 1 单元为 null（总监裁定不含工具）。
   final ToolSpec? tool;
+
+  /// 步骤类型（搭建 build、遮挡 occlusion、长度 length、角度 angle、分数 fraction）
+  /// → 数据文件路径；没有该步骤的单元不写（MA-49-b，代替按单元号判断）。
+  final Map<String, String> stepFiles;
+
+  /// 学习数据路径（assets/<版本>/<册>/learn/unitNN.json）；没有则课页不显示「学」。
+  final String? learnFile;
+
+  /// 开岛动画键（目前只有 island1）；为空则不播。
+  final String? intro;
+
+  /// 本单元是否有「单元挑战」入口。
+  final bool hasChallenge;
+
+  /// 一轮做完后的结束语；为空用通用句。
+  final String? finishText;
+
+  /// 是否播放「观察物体」类概念动画（正面计数、遮挡、六个面）。
+  final bool viewpointConcepts;
 
   bool get hasData => dataFile != null;
 }
