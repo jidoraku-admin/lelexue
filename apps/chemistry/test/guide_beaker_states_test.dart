@@ -47,7 +47,7 @@ void main() {
   testWidgets('状态变化经封装同步，退出时释放', (tester) async {
     final service = buildGuideBeakerAnimationService();
     expect(service.isAvailable(guideBeakerKey), isTrue);
-    expect(guideBeakerKey.value, 'chemistry.c1.guide_beaker');
+    expect(guideBeakerKey.value, 'chemistry.rj.g9a.c1.guide_beaker');
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
