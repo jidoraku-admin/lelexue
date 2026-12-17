@@ -1,0 +1,477 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u05",
+ "itemType": "choose",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u05.ch001",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你想问这个东西是什么颜色，应该说："
+   },
+   "options": [
+    {
+     "text": "I like pink."
+    },
+    {
+     "text": "What colour is it?"
+    },
+    {
+     "text": "Look at the tree."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "问颜色用 What colour is it?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.ch002",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "有人问 What colour is it? 天上的云是白色的，你应该答："
+   },
+   "options": [
+    {
+     "text": "It's black."
+    },
+    {
+     "text": "I like white."
+    },
+    {
+     "text": "It's white."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "回答颜色用 It's ___. 云是白色，所以说 It's white."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.ch003",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "黑板是黑色的，下面哪句话正确？"
+   },
+   "options": [
+    {
+     "text": "It's black."
+    },
+    {
+     "text": "It's blue."
+    },
+    {
+     "text": "It's orange."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "黑色是 black。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.ch004",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "哪个词表示「蓝色」？"
+   },
+   "options": [
+    {
+     "text": "brown"
+    },
+    {
+     "text": "blue"
+    },
+    {
+     "text": "black"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "blue 是蓝色；brown 是棕色；black 是黑色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.ch005",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你想知道橙子的颜色，应该问："
+   },
+   "options": [
+    {
+     "text": "Look at the orange."
+    },
+    {
+     "text": "I like orange."
+    },
+    {
+     "text": "What colour is it?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "想知道颜色就问 What colour is it?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.ch006",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你喜欢粉色，应该说："
+   },
+   "options": [
+    {
+     "text": "I like pink."
+    },
+    {
+     "text": "It's pink?"
+    },
+    {
+     "text": "What colour is it?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "说喜欢某种颜色，用 I like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.ch007",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你想让朋友看那朵紫色的花，应该说："
+   },
+   "options": [
+    {
+     "text": "I like the purple."
+    },
+    {
+     "text": "Look at the flower."
+    },
+    {
+     "text": "What colour is it?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "让别人看东西，用 Look at the ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.ch008",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "哪个词表示「棕色」？"
+   },
+   "options": [
+    {
+     "text": "blue"
+    },
+    {
+     "text": "black"
+    },
+    {
+     "text": "brown"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "brown 是棕色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.ch009",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "朋友说 I like purple. 他喜欢什么颜色？"
+   },
+   "options": [
+    {
+     "text": "紫色"
+    },
+    {
+     "text": "粉色"
+    },
+    {
+     "text": "白色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "purple 是紫色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.ch010",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "有人问 What colour is it? 你看到的是一只橙色的球，应该答："
+   },
+   "options": [
+    {
+     "text": "I like orange."
+    },
+    {
+     "text": "It's orange."
+    },
+    {
+     "text": "Look at the ball."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "被问颜色时，用 It's ___. 回答。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u05.ch011",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想说「我喜欢蓝色」，应该说："
+   },
+   "options": [
+    {
+     "text": "It's like blue."
+    },
+    {
+     "text": "What colour is blue?"
+    },
+    {
+     "text": "I like blue."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "表达喜欢用 I like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u05.ch012",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪个是问颜色的问句？"
+   },
+   "options": [
+    {
+     "text": "What colour is it?"
+    },
+    {
+     "text": "It's white."
+    },
+    {
+     "text": "I like black."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "What colour ...? 用来问颜色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  }
+ ]
+}
