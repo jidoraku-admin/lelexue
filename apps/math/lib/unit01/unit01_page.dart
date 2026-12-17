@@ -119,7 +119,15 @@ class _Unit01PageState extends State<Unit01Page> {
     super.initState();
     _applyPhase = widget.startInApply;
     final n = (widget.startInApply ? widget.applyItems : widget.items).length;
-    _index = n == 0 ? 0 : widget.initialIndex.clamp(0, n - 1);
+    final start = n == 0 ? 0 : widget.initialIndex.clamp(0, n - 1);
+    final size = widget.groupSize;
+    if (!widget.startInApply && size != null && size > 0) {
+      // 续做位置是全部题里的序号；分组时折算为「组起点＋组内序号」。
+      _groupStart = start ~/ size * size;
+      _index = start - _groupStart;
+    } else {
+      _index = start;
+    }
     _maybeConcept();
   }
 
@@ -293,8 +301,9 @@ class _Unit01PageState extends State<Unit01Page> {
       _maybeConcept();
     });
     if (_applyPhase == widget.startInApply) {
-      final base = (_applyPhase ? widget.applyItems : widget.items).length;
-      widget.onPositionChanged?.call(_index >= base ? 0 : _index);
+      final total = (_applyPhase ? widget.applyItems : widget.items).length;
+      final global = _applyPhase ? _index : _groupStart + _index;
+      widget.onPositionChanged?.call(global >= total ? 0 : global);
     }
   }
 
