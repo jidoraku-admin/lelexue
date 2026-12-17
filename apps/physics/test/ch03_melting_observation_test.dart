@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -8,7 +9,8 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   final curves = parseMeltCurves(
-    File('assets/pep/g8a/data/ch03-melting-observation.json').readAsStringSync(),
+    File('assets/pep/g8a/data/ch03-melting-observation.json')
+        .readAsStringSync(),
   );
 
   test('趋势与熔点由数据推出', () {
@@ -37,7 +39,10 @@ void main() {
     // PH-IN-9：三/2 观按课补题，题数不少于 3。
     expect(qs.length, 3);
     final fp = qs[2];
-    expect(fp.options[fp.correctIndex], '${curves[fp.curveIndex].meltingPoint} ℃');
+    expect(
+      fp.options[fp.correctIndex],
+      '${curves[fp.curveIndex].meltingPoint} ℃',
+    );
     final mp = qs[0];
     expect(
       mp.options[mp.correctIndex],
@@ -80,6 +85,28 @@ void main() {
       await tester.pump();
     }
     expect(find.text('答对 6 / 6 题，获得 2★'), findsOneWidget);
+  });
+
+  testWidgets('读取失败或缺少 ui 块时显示兜底提示', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Ch03MeltingSeriesPage(loader: () async => throw Exception('x')),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('关卡数据读取失败，请稍后再试。'), findsOneWidget);
+    final noUi = jsonDecode(src) as Map<String, dynamic>..remove('ui');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Ch03MeltingSeriesPage(
+          key: const Key('no-ui'),
+          loader: () async => jsonEncode(noUi),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('关卡数据读取失败，请稍后再试。'), findsOneWidget);
   });
 
   testWidgets('先预测、看完曲线才能对照', (tester) async {

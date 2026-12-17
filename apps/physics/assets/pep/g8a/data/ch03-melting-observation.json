@@ -1,5 +1,15 @@
 {
   "id": "ch03-melting-observation",
+  "ui": {
+    "loadFailed": "关卡数据读取失败，请稍后再试。",
+    "settleTitle": "结算",
+    "resultTemplate": "答对 {correct} / {total} 题，获得 {stars}★",
+    "next": "下一题",
+    "finish": "结算",
+    "questionTitle": "小题 {n}",
+    "correct": "回答正确。",
+    "wrongTemplate": "回答不对，正确答案：{answer}。"
+  },
   "curves": [
     {
       "substance": "海波（升温熔化）",
