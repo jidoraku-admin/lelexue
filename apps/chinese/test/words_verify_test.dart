@@ -52,7 +52,7 @@ void main() {
   final transfer = ((data['stepTransfer'] as Map)['questions'] as List)
       .cast<Map>();
   final chars = jsonDecode(
-    File('../../docs/data/chinese-g3a-unit1-chars.json').readAsStringSync(),
+    File(testUnit1CharsPath).readAsStringSync(),
   ) as Map<String, dynamic>;
   final lessonChars = <int, Set<String>>{
     for (final l in (chars['lessons'] as List).cast<Map>())
