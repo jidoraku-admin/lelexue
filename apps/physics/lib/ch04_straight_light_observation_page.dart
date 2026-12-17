@@ -41,7 +41,9 @@ class _Ch04StraightLightObservationPageState
     final level = _level;
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(4).title} · ${PhysicsCatalog.current.unit(4).lessons[0].title}${_t('observeSuffix')}'),
+        title: Text(
+          '${PhysicsCatalog.current.unit(4).title} · ${PhysicsCatalog.current.unit(4).lessons[0].title}${_t('observeSuffix')}',
+        ),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -56,14 +58,15 @@ class _Ch04StraightLightObservationPageState
                   onPressed: _prediction != null
                       ? null
                       : () => setState(() => _prediction = p),
-                  child: Text(p.label),
+                  child: Text(p.label(widget.ui)),
                 ),
             ],
           ),
           if (_prediction != null) ...[
             const SizedBox(height: 12),
             Text(
-              _t('predictionTemplate').replaceAll('{label}', _prediction!.label),
+              _t('predictionTemplate')
+                  .replaceAll('{label}', _prediction!.label(widget.ui)),
             ),
             Text(_t('moveHint')),
             Wrap(
@@ -72,7 +75,9 @@ class _Ch04StraightLightObservationPageState
                 for (var i = 0; i < holeLevels; i++)
                   ChoiceChip(
                     key: Key('light-level-$i'),
-                    label: Text(_t('levelTemplate').replaceAll('{n}', '${i + 1}')),
+                    label: Text(
+                      _t('levelTemplate').replaceAll('{n}', '${i + 1}'),
+                    ),
                     selected: _level == i,
                     onSelected: _compared
                         ? null
@@ -101,7 +106,7 @@ class _Ch04StraightLightObservationPageState
                   : null,
               child: Text(_t('compare')),
             ),
-            if (_compared) Text(lightConclusion(_prediction!, s)),
+            if (_compared) Text(lightConclusion(_prediction!, s, widget.ui)),
           ],
         ],
       ),
