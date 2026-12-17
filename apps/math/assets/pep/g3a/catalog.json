@@ -10,8 +10,8 @@
     {
       "no": 1,
       "title": "观察物体",
-      "dataFile": "assets/data/math-g3-unit01-items.json",
-      "applyDataFile": "assets/data/math-g3-unit01-apply-items.json",
+      "dataFile": "assets/pep/g3a/data/math-g3-unit01-items.json",
+      "applyDataFile": "assets/pep/g3a/data/math-g3-unit01-apply-items.json",
       "allowedGames": [
         "apply_choice",
         "match_viewpoint",
@@ -52,10 +52,10 @@
         }
       ],
       "stepFiles": {
-        "build": "assets/data/math-g3-unit01-build-items.json",
-        "occlusion": "assets/data/math-g3-unit01-occlusion-items.json"
+        "build": "assets/pep/g3a/data/math-g3-unit01-build-items.json",
+        "occlusion": "assets/pep/g3a/data/math-g3-unit01-occlusion-items.json"
       },
-      "learnFile": "assets/learn/unit01.json",
+      "learnFile": "assets/pep/g3a/learn/unit01.json",
       "intro": "island1",
       "challenge": true,
       "finishText": "这一单元你学会了从不同位置观察，下一站再见！",
@@ -64,8 +64,8 @@
     {
       "no": 2,
       "title": "混合运算",
-      "dataFile": "assets/data/math-g3-unit02-items.json",
-      "applyDataFile": "assets/data/math-g3-unit02-apply-items.json",
+      "dataFile": "assets/pep/g3a/data/math-g3-unit02-items.json",
+      "applyDataFile": "assets/pep/g3a/data/math-g3-unit02-apply-items.json",
       "allowedGames": [
         "apply_choice",
         "observe_choice"
@@ -144,13 +144,13 @@
           "opening": "视视：把学过的运算顺序再理一理吧！"
         }
       ],
-      "learnFile": "assets/learn/unit02.json"
+      "learnFile": "assets/pep/g3a/learn/unit02.json"
     },
     {
       "no": 3,
       "title": "毫米、分米和千米",
-      "dataFile": "assets/data/math-g3-unit03-items.json",
-      "applyDataFile": "assets/data/math-g3-unit03-apply-items.json",
+      "dataFile": "assets/pep/g3a/data/math-g3-unit03-items.json",
+      "applyDataFile": "assets/pep/g3a/data/math-g3-unit03-apply-items.json",
       "allowedGames": [
         "apply_choice",
         "observe_choice"
@@ -224,15 +224,15 @@
         }
       ],
       "stepFiles": {
-        "length": "assets/data/math-g3-unit03-build-items.json"
+        "length": "assets/pep/g3a/data/math-g3-unit03-build-items.json"
       },
-      "learnFile": "assets/learn/unit03.json"
+      "learnFile": "assets/pep/g3a/learn/unit03.json"
     },
     {
       "no": 4,
       "title": "多位数乘一位数",
-      "dataFile": "assets/data/math-g3-unit04-items.json",
-      "applyDataFile": "assets/data/math-g3-unit04-apply-items.json",
+      "dataFile": "assets/pep/g3a/data/math-g3-unit04-items.json",
+      "applyDataFile": "assets/pep/g3a/data/math-g3-unit04-apply-items.json",
       "allowedGames": [
         "apply_choice",
         "observe_choice"
@@ -320,13 +320,13 @@
           "opening": "视视：数字也能当编码，一起来找找规律！"
         }
       ],
-      "learnFile": "assets/learn/unit04.json"
+      "learnFile": "assets/pep/g3a/learn/unit04.json"
     },
     {
       "no": 5,
       "title": "线和角",
-      "dataFile": "assets/data/math-g3-unit05-items.json",
-      "applyDataFile": "assets/data/math-g3-unit05-apply-items.json",
+      "dataFile": "assets/pep/g3a/data/math-g3-unit05-items.json",
+      "applyDataFile": "assets/pep/g3a/data/math-g3-unit05-apply-items.json",
       "allowedGames": [
         "apply_choice",
         "observe_choice"
@@ -390,15 +390,15 @@
         }
       ],
       "stepFiles": {
-        "angle": "assets/data/math-g3-unit05-build-items.json"
+        "angle": "assets/pep/g3a/data/math-g3-unit05-build-items.json"
       },
-      "learnFile": "assets/learn/unit05.json"
+      "learnFile": "assets/pep/g3a/learn/unit05.json"
     },
     {
       "no": 6,
       "title": "分数的初步认识",
-      "dataFile": "assets/data/math-g3-unit06-items.json",
-      "applyDataFile": "assets/data/math-g3-unit06-apply-items.json",
+      "dataFile": "assets/pep/g3a/data/math-g3-unit06-items.json",
+      "applyDataFile": "assets/pep/g3a/data/math-g3-unit06-apply-items.json",
       "allowedGames": [
         "apply_choice",
         "observe_choice"
@@ -470,15 +470,15 @@
         }
       ],
       "stepFiles": {
-        "fraction": "assets/data/math-g3-unit06-build-items.json"
+        "fraction": "assets/pep/g3a/data/math-g3-unit06-build-items.json"
       },
-      "learnFile": "assets/learn/unit06.json"
+      "learnFile": "assets/pep/g3a/learn/unit06.json"
     },
     {
       "no": 7,
       "title": "复习与关联",
-      "dataFile": "assets/data/math-g3-unit07-items.json",
-      "applyDataFile": "assets/data/math-g3-unit07-apply-items.json",
+      "dataFile": "assets/pep/g3a/data/math-g3-unit07-items.json",
+      "applyDataFile": "assets/pep/g3a/data/math-g3-unit07-apply-items.json",
       "allowedGames": [
         "apply_choice",
         "observe_choice"
@@ -544,7 +544,7 @@
           "opening": "视视：搭配和比赛场次，有序地数就不会漏！"
         }
       ],
-      "learnFile": "assets/learn/unit07.json"
+      "learnFile": "assets/pep/g3a/learn/unit07.json"
     }
   ]
 }

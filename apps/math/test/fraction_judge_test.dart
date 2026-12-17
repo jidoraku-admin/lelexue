@@ -8,7 +8,7 @@ void main() {
   late List<FractionItem> items;
   setUpAll(() {
     items = parseFractionItems(
-      File('assets/data/math-g3-unit06-build-items.json').readAsStringSync(),
+      File('assets/pep/g3a/data/math-g3-unit06-build-items.json').readAsStringSync(),
     );
   });
 

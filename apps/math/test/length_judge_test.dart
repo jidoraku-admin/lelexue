@@ -8,7 +8,7 @@ void main() {
   late List<LengthItem> items;
   setUpAll(() {
     items = parseLengthItems(
-      File('assets/data/math-g3-unit03-build-items.json').readAsStringSync(),
+      File('assets/pep/g3a/data/math-g3-unit03-build-items.json').readAsStringSync(),
     );
   });
 

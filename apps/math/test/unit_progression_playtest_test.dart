@@ -110,7 +110,7 @@ void main() {
           onExit: () {},
           loadUnit01Source: () async => _read(unitSpecFor(1)!.dataFile!),
           loadAsset: (f) async =>
-              f.startsWith('assets/learn/') ? '{"lessons":[]}' : _read(f),
+              f.startsWith('assets/pep/g3a/learn/') ? '{"lessons":[]}' : _read(f),
         ),
       ),
     );
@@ -162,7 +162,7 @@ void main() {
           userId: UserId('playtest-locked'),
           onExit: () {},
           loadAsset: (f) async =>
-              f.startsWith('assets/learn/') ? '{"lessons":[]}' : _read(f),
+              f.startsWith('assets/pep/g3a/learn/') ? '{"lessons":[]}' : _read(f),
         ),
       ),
     );

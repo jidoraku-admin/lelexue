@@ -10,7 +10,7 @@ import 'build_judge.dart';
 import 'occlusion_judge.dart';
 
 const String occlusionItemsAssetPath =
-    'assets/data/math-g3-unit01-occlusion-items.json';
+    'assets/pep/g3a/data/math-g3-unit01-occlusion-items.json';
 
 class OcclusionPracticeLoader extends StatelessWidget {
   const OcclusionPracticeLoader({

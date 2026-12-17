@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/units/lesson_manifest.dart';
 
 // MA-46-c：第一单元学习数据校验（测试运行目录为 apps/math）。
-const _path = 'assets/learn/unit01.json';
+const _path = 'assets/pep/g3a/learn/unit01.json';
 const _types = {'scene', 'demo', 'method', 'check', 'keypoints'};
 
 void main() {

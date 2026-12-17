@@ -17,7 +17,7 @@ void main() {
   late List<BuildItem> items;
   setUpAll(() {
     items = parseBuildItems(
-      File('assets/data/math-g3-unit01-build-items.json').readAsStringSync(),
+      File('assets/pep/g3a/data/math-g3-unit01-build-items.json').readAsStringSync(),
     );
   });
 

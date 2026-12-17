@@ -10,7 +10,7 @@ import '../mastery/mastery_tracker.dart';
 import 'fraction_judge.dart';
 
 const String fractionItemsAssetPath =
-    'assets/data/math-g3-unit06-build-items.json';
+    'assets/pep/g3a/data/math-g3-unit06-build-items.json';
 
 // —— 适配共通 DragBuild：数据与判定规则在 fraction_judge.dart，此处只做拖拽配置与反馈文案 ——
 const String fractionKind = 'slice';

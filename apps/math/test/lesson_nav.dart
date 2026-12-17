@@ -47,7 +47,7 @@ MathEntry mathEntryForTest({
     loadAsset: (f) async =>
         extraAssets[f] ??
         // 旧练习测试不走「先学后练」：学习数据默认置空，需要时用 extraAssets 注入。
-        (f.startsWith('assets/learn/')
+        (f.startsWith('assets/pep/g3a/learn/')
             ? '{"lessons":[]}'
             : File(f).readAsStringSync()),
     loadBuildSource: file(buildItemsAssetPath),

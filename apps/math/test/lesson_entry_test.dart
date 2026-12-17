@@ -152,7 +152,7 @@ void main() {
   testWidgets('做完一课回到课列表，星级刷新且下一课开放', (tester) async {
     final answers = {
       for (final i in parseUnit01Items(
-        File('assets/data/math-g3-unit01-items.json').readAsStringSync(),
+        File('assets/pep/g3a/data/math-g3-unit01-items.json').readAsStringSync(),
       ))
         i.prompt: i.answer,
     };

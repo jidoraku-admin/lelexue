@@ -33,6 +33,13 @@ class MathCatalog {
 
   final List<UnitSpec> units;
 
+  /// 本册资源根目录（相对包根，MA-49-d）：`assets/<版本>/<册>`。
+  String get assetBase => 'assets/$edition/$volume';
+
+  /// 本册第 [unitNo] 单元的学习数据路径：`<assetBase>/learn/unitNN.json`。
+  String learnAssetPath(int unitNo) =>
+      '$assetBase/learn/unit${unitNo.toString().padLeft(2, '0')}.json';
+
   /// 全部课，按单元、课序排列。
   final List<LessonSpec> lessons;
 

@@ -14,7 +14,7 @@ void main() {
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
     final items = parseOcclusionItems(
-      File('assets/data/math-g3-unit01-occlusion-items.json')
+      File('assets/pep/g3a/data/math-g3-unit01-occlusion-items.json')
           .readAsStringSync(),
     );
     final tracker = MasteryTracker();
@@ -61,7 +61,7 @@ void main() {
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
     final items = parseOcclusionItems(
-      File('assets/data/math-g3-unit01-occlusion-items.json')
+      File('assets/pep/g3a/data/math-g3-unit01-occlusion-items.json')
           .readAsStringSync(),
     );
     for (final item in items) {

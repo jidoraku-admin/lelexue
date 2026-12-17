@@ -10,7 +10,7 @@ const _types = {'scene', 'demo', 'method', 'check', 'keypoints'};
 
 void main() {
   for (var u = 2; u <= 7; u++) {
-    final path = 'assets/learn/unit${u.toString().padLeft(2, '0')}.json';
+    final path = 'assets/pep/g3a/learn/unit${u.toString().padLeft(2, '0')}.json';
     final raw = File(path).readAsStringSync();
     final data = jsonDecode(raw) as Map<String, dynamic>;
     final lessons = (data['lessons'] as List).cast<Map<String, dynamic>>();

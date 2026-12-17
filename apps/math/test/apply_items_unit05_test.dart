@@ -9,7 +9,7 @@ import 'package:lelexue_math/units/unit_manifest.dart';
 
 void main() {
   test('第 5 单元应用题与 docs/data 同源，54 题、9 个知识点各 6 题', () {
-    final asset = File('assets/data/math-g3-unit05-apply-items.json')
+    final asset = File('assets/pep/g3a/data/math-g3-unit05-apply-items.json')
         .readAsStringSync();
     expect(
       asset,
@@ -17,7 +17,7 @@ void main() {
           .readAsStringSync(),
     );
     final spec = unitSpecFor(5)!;
-    expect(spec.applyDataFile, 'assets/data/math-g3-unit05-apply-items.json');
+    expect(spec.applyDataFile, 'assets/pep/g3a/data/math-g3-unit05-apply-items.json');
     expect(spec.allowedGames, contains('apply_choice'));
     final parsed = parseUnit01Items(asset, allowedGames: spec.allowedGames);
     expect(parsed, hasLength(54));
