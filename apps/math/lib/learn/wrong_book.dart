@@ -76,19 +76,3 @@ class WrongBookRepository {
     }
   }
 }
-
-/// 把题目数据文本筛成只含 [wrongIds] 的题（题号取 knowledgePoints 首项），最多 [max] 道；
-/// 没有命中时返回 null。数据结构不合法也返回 null。
-String? recycleSource(String source, Set<String> wrongIds, {int max = 3}) {
-  try {
-    final d = jsonDecode(source);
-    if (d is! Map<String, dynamic> || d['items'] is! List) return null;
-    final kept = recycleItems<dynamic>(d['items'] as List, wrongIds, (e) {
-      final kps = e is Map ? e['knowledgePoints'] : null;
-      return kps is List && kps.isNotEmpty ? '${kps.first}' : '';
-    }, max: max);
-    return kept.isEmpty ? null : jsonEncode({...d, 'items': kept});
-  } catch (_) {
-    return null;
-  }
-}

@@ -39,7 +39,7 @@ class Unit01Loader extends StatefulWidget {
     this.onItemResult,
   });
 
-  /// 每题首次作答结果（错题本用，MA-46-e）。
+  /// 每题首次作答回调（题号，是否答对），用于错题本（MA-46-e）。
   final void Function(String itemId, bool correct)? onItemResult;
 
   /// 续做位置与保存回调（MA-46-b，A3）。

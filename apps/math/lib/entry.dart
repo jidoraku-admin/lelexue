@@ -10,6 +10,9 @@ import 'package:shared/core/core.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 
 import 'learn/practice_position.dart';
+import 'learn/wrong_book.dart';
+import 'unit01/items_loader.dart';
+import 'unit01/unit01_page.dart';
 
 import 'package:shared/progress/progress_store.dart';
 
@@ -23,7 +26,6 @@ import 'learn/learn_data.dart';
 import 'learn/learn_page.dart';
 import 'learn/learn_state.dart';
 import 'learn/practice_shell.dart';
-import 'learn/wrong_book.dart';
 import 'mastery/mastery_publisher.dart';
 import 'mastery/mastery_tracker.dart';
 import 'progress/math_progress.dart';
@@ -177,8 +179,8 @@ class _MathEntryState extends State<MathEntry> {
     _posRepo = posRepo;
     final wrongRepo = WrongBookRepository(storage, userId: widget.userId);
     _wrongRepo = wrongRepo;
-    wrongRepo.load().then((b) {
-      if (mounted) setState(() => _wrongBook = {...b, ..._wrongBook});
+    wrongRepo.load().then((m) {
+      if (mounted) setState(() => _wrongBook = {...m, ..._wrongBook});
     });
     posRepo.load().then((m) {
       if (mounted) setState(() => _positions = {...m, ..._positions});
@@ -216,8 +218,8 @@ class _MathEntryState extends State<MathEntry> {
             readLearn: _readLearnSource,
             learned: () => _learned,
             onLearned: _markLearned,
-            wrongIds: () => _wrongBook,
-            openRecycle: _openRecycle,
+            wrongIds: (l) => _wrongBook[learnLessonId(l)] ?? const {},
+            onRecycle: _openRecycle,
           ),
         ),
       ),
@@ -251,41 +253,6 @@ class _MathEntryState extends State<MathEntry> {
     }
   }
 
-  // MA-46-e：每题首次作答结果记入错题本（答错加入、答对移出），不影响掌握与经验。
-  void _recordWrong(LessonSpec lesson, String itemId, bool correct) {
-    final next = recordWrongBook(
-      _wrongBook,
-      learnLessonId(lesson),
-      itemId,
-      correct,
-    );
-    setState(() => _wrongBook = next);
-    _wrongRepo?.save(next);
-  }
-
-  // 错题回收小关：只含本课仍答错的基础练习题（最多 3 道），不记练习位置。
-  void _openRecycle(LessonSpec lesson, String source) {
-    final read = widget.loadAsset ?? loadMathAsset;
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => PracticeShell(
-          title: '错题回收小关',
-          body: Unit01Loader(
-            unitNo: lesson.unitNo,
-            guideOpening: lessonGuideOpening(lesson.unitNo, lesson.lessonNo),
-            loadSource: () => Future.value(source),
-            loadAsset: (f) async =>
-                filterItemsByKnowledgePoints(await read(f), lesson.kpIds),
-            onMasteryDrafts: _onMasteryDrafts,
-            onItemResult: (id, ok) => _recordWrong(lesson, id, ok),
-          ),
-          learn: _readLearnLesson(lesson),
-          onLearned: () => _markLearned(learnLessonId(lesson)),
-        ),
-      ),
-    );
-  }
-
   String _posKey(LessonSpec lesson, LessonStepKind kind) =>
       '${learnLessonId(lesson)}|${kind.name}';
 
@@ -297,6 +264,41 @@ class _MathEntryState extends State<MathEntry> {
       _positions[key] = index;
     }
     _posRepo?.save(_positions);
+  }
+
+  // 错题本：每题首次作答后记录，答对移出（MA-46-e）。
+  void _onItemResult(LessonSpec lesson, String itemId, bool correct) {
+    _wrongBook = recordWrongBook(
+      _wrongBook,
+      learnLessonId(lesson),
+      itemId,
+      correct,
+    );
+    _wrongRepo?.save(_wrongBook);
+  }
+
+  // 错题回收小关：本课仍答错的基础练习题，最多 3 道。
+  void _openRecycle(LessonSpec lesson, String observeSource) {
+    final wrong = _wrongBook[learnLessonId(lesson)] ?? const <String>{};
+    final spec = unitSpecFor(lesson.unitNo);
+    final items = recycleItems(
+      parseUnit01Items(observeSource, allowedGames: spec?.allowedGames),
+      wrong,
+      (i) => i.id,
+    );
+    if (items.isEmpty) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: const Text('错题回收小关')),
+          body: Unit01Page(
+            items: items,
+            spec: spec,
+            onItemResult: (id, ok) => _onItemResult(lesson, id, ok),
+          ),
+        ),
+      ),
+    );
   }
 
   void _markLearned(String lessonId) {
@@ -368,9 +370,7 @@ class _MathEntryState extends State<MathEntry> {
           loadAsset: (f) async =>
               filterItemsByKnowledgePoints(await read(f), lesson.kpIds),
           onMasteryDrafts: _onMasteryDrafts,
-          onItemResult: kind == LessonStepKind.observe
-              ? (id, ok) => _recordWrong(lesson, id, ok)
-              : null,
+          onItemResult: (id, ok) => _onItemResult(lesson, id, ok),
           initialIndex: _positions[_posKey(lesson, kind)] ?? 0,
           onPositionChanged: (i) => _savePosition(_posKey(lesson, kind), i),
           learnLesson: learn,
