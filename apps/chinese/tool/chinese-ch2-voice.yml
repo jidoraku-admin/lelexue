@@ -36,12 +36,12 @@ jobs:
           ls -l voices
 
       - name: 生成并校验
-        run: python3 apps/chinese/tool/gen_ch2_voice.py --voices-dir voices --out apps/chinese/assets/voice/ch2
+        run: python3 apps/chinese/tool/gen_ch2_voice.py --voices-dir voices --out apps/chinese/assets/tongbian/g3a/voice/ch2
 
       - uses: actions/upload-artifact@v4
         with:
           name: chinese-ch2-voice
-          path: apps/chinese/assets/voice/ch2
+          path: apps/chinese/assets/tongbian/g3a/voice/ch2
 
       - name: 推送分支并开 PR
         run: |
@@ -49,7 +49,7 @@ jobs:
           git config user.name "claude[bot]"
           git config user.email "noreply@anthropic.com"
           git checkout -b "$branch"
-          git add apps/chinese/assets/voice/ch2
+          git add apps/chinese/assets/tongbian/g3a/voice/ch2
           git commit -m "feat(chinese): 第 2 章配音音频入库（Piper，CH-03-e2，Refs #4 #1743）"
           git push origin "$branch"
           gh pr create --base main --head "$branch" \

@@ -7,13 +7,16 @@ import 'package:flutter_test/flutter_test.dart';
 // 配音音频尚未入库（CH-03-e2/e3 标注「配音音频待补」），本测试只核对已有静图，
 // 并在 audio 目录出现后要求每个音频有同名文本稿。
 void main() {
-  final artDir = Directory('assets/art');
-  final svgs = artDir
-      .listSync(recursive: true)
-      .whereType<File>()
-      .where((f) => f.path.endsWith('.svg'))
-      .toList();
-  String rel(File f) => f.path.substring('assets/art/'.length);
+  // 通用角色图在 assets/art/；分镜图随册放在 assets/tongbian/g3a/art/story/（CH-69-c），
+  // SOURCES.md 仍以 story/chN/… 记录，按相对路径对齐。
+  const storyRoot = 'assets/tongbian/g3a/art/';
+  final svgs = [
+    ...Directory('assets/art').listSync(recursive: true),
+    ...Directory(storyRoot).listSync(recursive: true),
+  ].whereType<File>().where((f) => f.path.endsWith('.svg')).toList();
+  String rel(File f) => f.path.startsWith(storyRoot)
+      ? f.path.substring(storyRoot.length)
+      : f.path.substring('assets/art/'.length);
 
   test('静图共 72 张，命名为小写英文、数字、连字符', () {
     expect(svgs.length, 72);
@@ -101,22 +104,22 @@ void main() {
     final p = File('pubspec.yaml').readAsStringSync();
     for (final d in [
       'assets/art/',
-      'assets/art/story/ch1/',
-      'assets/art/story/ch2/',
-      'assets/art/story/ch3/',
-      'assets/art/story/ch4/',
-      'assets/art/story/ch5/',
-      'assets/art/story/ch6/',
-      'assets/art/story/ch7/',
-      'assets/art/story/ch8/',
-      'assets/art/story/ch9/',
-      'assets/art/story/ch10/',
+      'assets/tongbian/g3a/art/story/ch1/',
+      'assets/tongbian/g3a/art/story/ch2/',
+      'assets/tongbian/g3a/art/story/ch3/',
+      'assets/tongbian/g3a/art/story/ch4/',
+      'assets/tongbian/g3a/art/story/ch5/',
+      'assets/tongbian/g3a/art/story/ch6/',
+      'assets/tongbian/g3a/art/story/ch7/',
+      'assets/tongbian/g3a/art/story/ch8/',
+      'assets/tongbian/g3a/art/story/ch9/',
+      'assets/tongbian/g3a/art/story/ch10/',
     ]) {
       expect(p.contains('- $d'), isTrue, reason: d);
     }
   });
 
-  // 配音入库在 assets/voice/chN/（CH-03-e2/e3 实际路径），每章 SOURCES.md 登记。
+  // 配音入库在 assets/tongbian/g3a/voice/chN/（CH-03-e2/e3 实际路径），每章 SOURCES.md 登记。
   // 第 1 章配音（CN-U1-V-001…009）已入库（CH-03-f）。
   final voiceChapters = {
     'ch1': 9, 'ch2': 8, 'ch3': 8,
@@ -126,21 +129,22 @@ void main() {
 
   test('已入库配音：每章 mp3 数量、命名、大小与 SOURCES.md 登记一致', () {
     voiceChapters.forEach((ch, n) {
-      final dir = Directory('assets/voice/$ch');
+      final dir = Directory('assets/tongbian/g3a/voice/$ch');
       final mp3 = dir
           .listSync()
           .whereType<File>()
           .where((f) => f.path.endsWith('.mp3'))
           .toList();
       expect(mp3.length, n, reason: ch);
-      final src = File('assets/voice/$ch/SOURCES.md').readAsStringSync();
+      final src = File('assets/tongbian/g3a/voice/$ch/SOURCES.md')
+          .readAsStringSync();
       final rows = RegExp(
         '^\\| ($ch-\\d{2}) \\| (\\S+) \\| ([\\d.]+) \\| (\\d+) \\|',
         multiLine: true,
       ).allMatches(src).toList();
       expect(rows.length, n, reason: '$ch 登记行数');
       for (final m in rows) {
-        final f = File('assets/voice/$ch/${m.group(1)}.mp3');
+        final f = File('assets/tongbian/g3a/voice/$ch/${m.group(1)}.mp3');
         expect(f.existsSync(), isTrue, reason: f.path);
         expect(f.lengthSync(), int.parse(m.group(4)!), reason: f.path);
         expect(f.lengthSync(), lessThanOrEqualTo(300 * 1024), reason: f.path);
@@ -150,16 +154,21 @@ void main() {
 
   test('配音数量与剧情 JSON 行数一致', () {
     voiceChapters.forEach((ch, n) {
-      final j = File('assets/data/chinese-story-$ch.json').readAsStringSync();
+      final j = File('assets/tongbian/g3a/chinese-story-$ch.json')
+          .readAsStringSync();
       final lines = (jsonDecode(j) as Map)['lines'] as List;
       expect(lines.length, n, reason: ch);
     });
   });
 
-  test('pubspec 已登记 assets/voice/ 各章目录', () {
+  test('pubspec 已登记 assets/tongbian/g3a/voice/ 各章目录', () {
     final p = File('pubspec.yaml').readAsStringSync();
     for (final ch in voiceChapters.keys) {
-      expect(p.contains('- assets/voice/$ch/'), isTrue, reason: ch);
+      expect(
+        p.contains('- assets/tongbian/g3a/voice/$ch/'),
+        isTrue,
+        reason: ch,
+      );
     }
   });
 }
