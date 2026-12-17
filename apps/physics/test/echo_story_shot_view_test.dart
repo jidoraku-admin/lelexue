@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'support/echo_story_fixture.dart';
 import 'package:lelexue_physics/story/race_story.dart';
+import 'support/race_story_fixture.dart';
 
 void main() {
   testWidgets('有插画的镜头显示 SVG 与字幕', (t) async {
