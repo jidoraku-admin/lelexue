@@ -6,6 +6,7 @@ import '../unlock/island_unlock.dart' show mathUnlockAll;
 import '../layout/math_layout.dart';
 import '../learn/learn_data.dart';
 import '../learn/learn_page.dart';
+import '../learn/wrong_book.dart' show recycleSource;
 import 'lesson_manifest.dart';
 import 'lesson_progress.dart';
 import '../build/build_judge.dart';
@@ -32,6 +33,12 @@ typedef LessonSourceReader = Future<String?> Function(
 );
 
 /// 打开一个步骤：[filteredSource] 已按本课知识点筛选。
+/// 打开本课错题回收小关：[filteredSource] 只含本课仍答错的基础练习题。
+typedef LessonRecycleOpener = void Function(
+  LessonSpec lesson,
+  String filteredSource,
+);
+
 typedef LessonStepOpener = void Function(
   LessonSpec lesson,
   LessonStepKind kind,
@@ -104,7 +111,13 @@ class LessonListPage extends StatefulWidget {
     this.readLearn,
     this.learned,
     this.onLearned,
+    this.wrongIds,
+    this.openRecycle,
   });
+
+  /// 错题本（MA-46-e）：lessonId → 仍答错的题号；与 [openRecycle] 同时给才显示回收入口。
+  final Map<String, Set<String>> Function()? wrongIds;
+  final LessonRecycleOpener? openRecycle;
 
   final int unitNo;
   final LessonSourceReader read;
@@ -198,6 +211,8 @@ class _LessonListPageState extends State<LessonListPage> {
               learn: _learn[learnLessonId(lesson)],
               learned: widget.learned,
               onLearned: widget.onLearned,
+              wrongIds: widget.wrongIds,
+              openRecycle: widget.openRecycle,
               unlockAll: widget.unlockAll,
             ),
           ),
@@ -314,8 +329,13 @@ class LessonStepsPage extends StatefulWidget {
     this.learn,
     this.learned,
     this.onLearned,
+    this.wrongIds,
+    this.openRecycle,
     this.unlockAll = false,
   });
+
+  final Map<String, Set<String>> Function()? wrongIds;
+  final LessonRecycleOpener? openRecycle;
 
   final LessonSpec lesson;
   final LessonCatalog catalog;
@@ -355,6 +375,24 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
         });
   }
 
+  /// 本课错题回收小关的题目数据；没有错题或没有基础练习时返回 null。
+  String? _recycleSource() {
+    if (widget.openRecycle == null || widget.wrongIds == null) return null;
+    if (!widget.catalog
+        .stepsOf(widget.lesson)
+        .contains(LessonStepKind.observe)) {
+      return null;
+    }
+    final ids = widget.wrongIds!()[learnLessonId(widget.lesson)];
+    if (ids == null || ids.isEmpty) return null;
+    final filtered = widget.catalog.filtered(
+      widget.lesson,
+      LessonStepKind.observe,
+    );
+    final kept = recycleSource(filtered, ids);
+    return kept;
+  }
+
   @override
   Widget build(BuildContext context) {
     final lesson = widget.lesson;
@@ -375,6 +413,17 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                 subtitle: _isLearned ? '已学完，随时可以重看' : '先看视视的问题，再动手试一试',
                 trailing: _isLearned ? '✓' : null,
                 onTap: _openLearn,
+              ),
+            if (_recycleSource() case final src?)
+              MathEntryCard(
+                key: const Key('lesson-step-recycle'),
+                leading: Icons.replay,
+                title: '错题回收小关',
+                subtitle: '把之前没答对的题再试一遍，答对就移出，不扣分',
+                onTap: () {
+                  if (!practiceOpen) return;
+                  widget.openRecycle!(widget.lesson, src);
+                },
               ),
             for (final kind in steps)
               MathEntryCard(
