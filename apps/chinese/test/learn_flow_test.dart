@@ -144,6 +144,40 @@ void main() {
     expect(find.byType(MatchPage), findsOneWidget);
   });
 
+  testWidgets('答错带「回到学习」：跳到对应屏，返回仍在练习页', (t) async {
+    final data = ChineseUnitData.fromJson(
+      jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+    final a = data.matchPairs[0];
+    final b = data.matchPairs[1];
+    await t.pumpWidget(_app(unlockAll: true));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('lesson-1')));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const ValueKey('step-match')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('step-match')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('back-to-learn')), findsNothing);
+
+    await t.tap(find.byKey(ValueKey('left-${a.id}')));
+    await t.tap(find.byKey(ValueKey('right-${b.id}')));
+    await t.pump();
+    expect(find.byKey(const ValueKey('back-to-learn')), findsOneWidget);
+
+    await t.tap(find.byKey(const ValueKey('back-to-learn')));
+    await t.pumpAndSettle();
+    final want = learnScreenIndexFor(_learn().forLesson(1)!, 'char');
+    final count = _learn().forLesson(1)!.screens.length + 1;
+    expect(find.byType(LearnPage), findsOneWidget);
+    expect(find.text('${want + 1} / $count'), findsOneWidget);
+
+    await t.pageBack();
+    await t.pumpAndSettle();
+    expect(find.byType(MatchPage), findsOneWidget);
+  });
+
   testWidgets('没有学习数据的单元不拦练习、不显示「学」', (t) async {
     await t.pumpWidget(
       MaterialApp(

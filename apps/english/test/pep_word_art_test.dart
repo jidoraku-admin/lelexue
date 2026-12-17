@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -66,6 +67,30 @@ void main() {
         .toSet();
     expect(names, _words.toSet());
     expect(_words.toSet().length, _words.length);
+  });
+
+  test('六个单元数据里出现的每个词都有图', () {
+    for (var u = 1; u <= 6; u++) {
+      final raw = File('assets/data/pep/unit$u.json').readAsStringSync();
+      final words = <String>{};
+      void walk(dynamic x) {
+        if (x is Map) {
+          final en = x['en'];
+          if (en is String && RegExp(r'^[A-Za-z ]+$').hasMatch(en)) {
+            words.add(en.toLowerCase().replaceAll(' ', '_'));
+          }
+          x.values.forEach(walk);
+        } else if (x is List) {
+          x.forEach(walk);
+        }
+      }
+
+      walk(jsonDecode(raw));
+      for (final w in words) {
+        expect(File('${dir.path}/$w.svg').existsSync(), isTrue,
+            reason: 'Unit $u 缺词图：$w');
+      }
+    }
   });
 
   test('pubspec 已登记词图目录', () {

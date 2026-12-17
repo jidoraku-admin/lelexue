@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/streak.dart';
 import '../domain/sentence_fill_session.dart';
+import 'learn_page.dart';
 
 class SentenceFillPage extends StatefulWidget {
   const SentenceFillPage({
@@ -38,6 +39,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
   late SentenceFillSession _session = _newSession();
   final _streak = Streak();
   String _feedback = _hintIdle;
+  bool _wrongNow = false;
 
   SentenceFillSession _newSession() => SentenceFillSession(widget.config);
 
@@ -46,10 +48,12 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
       switch (_session.pick(index)) {
         case SentenceFillOutcome.correct:
           _streak.hit();
+          _wrongNow = false;
           _feedback = _session.isComplete ? '全部答完！' : _streak.decorate('对了！');
           if (_session.isComplete) widget.onComplete?.call();
         case SentenceFillOutcome.wrong:
           _streak.miss();
+          _wrongNow = true;
           _feedback = '再读一读，这个词放进去意思不通';
       }
     });
@@ -60,6 +64,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
       _session = _newSession();
       _streak.reset();
       _feedback = _hintIdle;
+      _wrongNow = false;
     });
   }
 
@@ -89,6 +94,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
               ),
               const SizedBox(height: 4),
               Text(_feedback, key: const ValueKey('sf-feedback')),
+              if (_wrongNow) const BackToLearnButton(kind: 'skill'),
               const SizedBox(height: 24),
               if (q != null) ...[
                 Text(

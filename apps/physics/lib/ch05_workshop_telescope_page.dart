@@ -2,6 +2,7 @@
 // 无计时、答错不扣经验；情境为界面模拟，不做真实器件操作指导。
 import 'core/catalog.dart';
 import 'package:material_ui/material_ui.dart';
+
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/drag_build_view.dart';
@@ -53,7 +54,7 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('${PhysicsCatalog.current.unit(5).title.split(" ").first} 工坊 · ${_d.title}（3★）')),
+      appBar: AppBar(title: Text('${PhysicsCatalog.current.unit(5).chapterLabel} 工坊 · ${_d.title}（3★）')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

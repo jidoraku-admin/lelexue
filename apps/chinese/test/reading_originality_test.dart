@@ -1,4 +1,5 @@
 import 'package:lelexue_chinese/data/asset_paths.dart';
+
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -28,7 +29,11 @@ void main() {
     final source = dir
         .listSync()
         .whereType<File>()
-        .where((f) => f.uri.pathSegments.last.startsWith('chinese-$defaultChineseVolume-u01-'))
+        .where(
+          (f) => f.uri.pathSegments.last.startsWith(
+            'chinese-$defaultChineseVolume-u01-',
+          ),
+        )
         .map((f) => f.readAsStringSync().replaceAll(RegExp(r'\s'), ''))
         .join();
     expect(source, isNotEmpty);

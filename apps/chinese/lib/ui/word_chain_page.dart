@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
 import '../domain/word_chain_session.dart';
+import 'learn_page.dart';
 
 /// 自动进下一题的停留时长（测试用）。
 const autoNextDelayForTest = Duration(milliseconds: 1500);
@@ -39,6 +40,7 @@ class _WordChainPageState extends State<WordChainPage> {
   int _roundIndex = 0;
   late WordChainSession _session = _open();
   String _feedback = _prompt;
+  bool _wrongNow = false;
 
   WordChainSession _open() =>
       WordChainSession(widget.rounds[_roundIndex], widget.onAnswer);
@@ -60,6 +62,7 @@ class _WordChainPageState extends State<WordChainPage> {
     setState(() {
       final ok = _session.play(index);
       _feedback = ok ? '接上了！' : '再看看接龙字';
+      _wrongNow = !ok;
     });
     if (_session.finished && _last) widget.onComplete?.call();
     if (_session.finished && !_last) {
@@ -77,6 +80,7 @@ class _WordChainPageState extends State<WordChainPage> {
       _roundIndex = roundIndex;
       _session = _open();
       _feedback = _prompt;
+      _wrongNow = false;
     });
   }
 
@@ -113,6 +117,7 @@ class _WordChainPageState extends State<WordChainPage> {
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             Text(_feedback, key: const ValueKey('chain-feedback')),
+            if (_wrongNow) const BackToLearnButton(kind: 'word'),
             Text(
               '接错 ${_session.mistakes} 次',
               key: const ValueKey('chain-mistakes'),
