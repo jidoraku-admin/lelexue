@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show AssetBundle;
 
+import '../content/chemistry_catalog.dart';
+
 /// 学习关数据（C-IN-12，设计 docs/product/chemistry-learn-first-design.md 第 2 节）。
 /// 文件：assets/learn/unit01.json … unit07.json；文件头写 source 与 authored_by（0048）。
 enum LearnScreenType { phenomenon, labdemo, card, check, keypoints }
@@ -47,7 +49,7 @@ class LearnLesson {
   final String lessonId;
   final List<LearnScreen> screens;
 
-  String get shortId => lessonId.replaceFirst('chemistry.g9.v1.', '');
+  String get shortId => chemistryCatalog.shortId(lessonId);
 
   List<String> get keyPoints => [
     for (final s in screens)

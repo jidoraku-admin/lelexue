@@ -30,8 +30,9 @@ void main() {
         .join();
     expect(source, isNotEmpty);
     final reading =
-        (jsonDecode(File('assets/data/chinese-unit1.json').readAsStringSync())
-                as Map<String, dynamic>)['stepD_reading']
+        (jsonDecode(
+              File('assets/tongbian/g3a/chinese-unit1.json').readAsStringSync(),
+            ) as Map<String, dynamic>)['stepD_reading']
             as Map<String, dynamic>;
     expect(
       longestOverlap(reading['passage'] as String, source),
