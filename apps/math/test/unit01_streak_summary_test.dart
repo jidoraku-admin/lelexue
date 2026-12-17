@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_math/learn/learn_data.dart';
 import 'package:lelexue_math/unit01/judge.dart';
 import 'package:lelexue_math/unit01/unit01_page.dart';
 
@@ -108,5 +109,50 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
     expect(find.byKey(const Key('summary')), findsOneWidget);
     expect(find.text('本次学会了 2 个知识点'), findsOneWidget);
+  });
+
+  // MA-46-b：连续答错 2 题提示先看一遍学习。
+  testWidgets('连续答错 2 题提示先看一遍学习，答对后归零', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Unit01Page(
+            items: [
+              _item('math.g3.v1.u01.k001'),
+              _item('math.g3.v1.u01.k002'),
+              _item('math.g3.v1.u01.k003'),
+              _item('math.g3.v1.u01.k004'),
+            ],
+            showConcepts: false,
+            learnLesson: const LearnLesson('l', [
+              LearnScreen(type: 'scene', text: 'x'),
+            ]),
+            onBackToLearn: (_) {},
+          ),
+        ),
+      ),
+    );
+    Future<void> tap(String label) async {
+      await tester.tap(find.byKey(Key('option-$label')));
+      await tester.pump();
+    }
+
+    Future<void> next() async {
+      await tester.tap(find.text('下一题'));
+      await tester.pump();
+    }
+
+    await tap('错');
+    expect(find.byKey(const Key('wrong-run-hint')), findsNothing);
+    await tap('对');
+    await next();
+    await tap('错');
+    expect(find.byKey(const Key('wrong-run-hint')), findsOneWidget);
+    await tap('对');
+    await next();
+    await tap('对');
+    await next();
+    await tap('错');
+    expect(find.byKey(const Key('wrong-run-hint')), findsNothing);
   });
 }
