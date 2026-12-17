@@ -114,3 +114,24 @@ const raceStoryAsset = 'assets/data/story-ch01-race.json';
 /// 读取赛道测速故事的全部段（读取或格式失败时抛异常）。
 Future<List<StorySegment>> loadRaceStory() async =>
     parseStorySegments(await loadPhysicsString(raceStoryAsset));
+
+/// 第一章概念动画 K1～K6 镜头表文件（PH-IN-24 E3）。
+const conceptChapter1Asset = 'assets/data/concept-ch01-k.json';
+
+/// 读取第一章某个概念动画段（id 为 K1～K6）；读取、格式失败或找不到时抛异常。
+Future<StorySegment> loadConceptSegment(String id) async {
+  final all = parseStorySegments(await loadPhysicsString(conceptChapter1Asset));
+  return all.firstWhere(
+    (s) => s.id == id,
+    orElse: () => throw LevelFormatException('概念段不存在：$id'),
+  );
+}
+
+/// 同 [loadConceptSegment]，失败返回 null（概念动画只是可选观看，失败不影响作答）。
+Future<StorySegment?> loadConceptOrNull(String id) async {
+  try {
+    return await loadConceptSegment(id);
+  } catch (_) {
+    return null;
+  }
+}
