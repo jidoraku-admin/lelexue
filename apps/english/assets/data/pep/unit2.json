@@ -1,0 +1,214 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "Unit 2",
+ "title": "Different families",
+ "source": "人教版（PEP，吴欣主编）三年级上册 Unit 2 Different families 目录、词汇与句型（课本页码 16–20，页码为课本页码）；句型与知识点名称自写，不含课本原文",
+ "authored_by": "ai",
+ "validation": "not_checked",
+ "knowledgePoints": [
+  {
+   "id": "english.g3.pep.u02.k001",
+   "name": "介绍家人",
+   "pattern": "This is my ___."
+  },
+  {
+   "id": "english.g3.pep.u02.k002",
+   "name": "初次见面问候",
+   "pattern": "Nice to meet you."
+  },
+  {
+   "id": "english.g3.pep.u02.k003",
+   "name": "询问是不是某位家人",
+   "pattern": "Is this your ___? / Is that your ___?"
+  },
+  {
+   "id": "english.g3.pep.u02.k004",
+   "name": "回答是或不是",
+   "pattern": "Yes, it is. / No, it's my ___."
+  },
+  {
+   "id": "english.g3.pep.u02.k005",
+   "name": "说自己有哪些亲人",
+   "pattern": "I have a ___."
+  }
+ ],
+ "words": [
+  {
+   "en": "grandmother",
+   "zh": "祖母；外祖母",
+   "page": 17
+  },
+  {
+   "en": "grandma",
+   "zh": "奶奶；外婆",
+   "page": 17
+  },
+  {
+   "en": "mother",
+   "zh": "母亲",
+   "page": 17
+  },
+  {
+   "en": "mum",
+   "zh": "妈妈",
+   "page": 17
+  },
+  {
+   "en": "father",
+   "zh": "父亲",
+   "page": 17
+  },
+  {
+   "en": "dad",
+   "zh": "爸爸",
+   "page": 17
+  },
+  {
+   "en": "me",
+   "zh": "我",
+   "page": 17
+  },
+  {
+   "en": "grandfather",
+   "zh": "祖父；外祖父",
+   "page": 17
+  },
+  {
+   "en": "grandpa",
+   "zh": "爷爷；外公",
+   "page": 17
+  },
+  {
+   "en": "sister",
+   "zh": "姐姐；妹妹",
+   "page": 17
+  },
+  {
+   "en": "uncle",
+   "zh": "叔叔；舅舅；姨父",
+   "page": 20
+  },
+  {
+   "en": "aunt",
+   "zh": "阿姨；姑姑；舅妈",
+   "page": 20
+  },
+  {
+   "en": "cousin",
+   "zh": "堂（表）兄弟姐妹",
+   "page": 20
+  },
+  {
+   "en": "baby",
+   "zh": "婴儿；宝宝",
+   "page": 20
+  },
+  {
+   "en": "brother",
+   "zh": "哥哥；弟弟",
+   "page": 20
+  },
+  {
+   "en": "friend",
+   "zh": "朋友",
+   "page": 16
+  },
+  {
+   "en": "this",
+   "zh": "这；这个",
+   "page": 16
+  },
+  {
+   "en": "my",
+   "zh": "我的",
+   "page": 16
+  },
+  {
+   "en": "your",
+   "zh": "你的；你们的",
+   "page": 19
+  },
+  {
+   "en": "that",
+   "zh": "那；那个",
+   "page": 19
+  },
+  {
+   "en": "big",
+   "zh": "大的",
+   "page": 19
+  },
+  {
+   "en": "family",
+   "zh": "家庭；家人",
+   "page": 17
+  }
+ ],
+ "sentences": [
+  "This is my ___.",
+  "Nice to meet you.",
+  "Is this your ___?",
+  "Is that your ___?",
+  "Yes, it is.",
+  "No, it's my ___.",
+  "I have a ___."
+ ],
+ "lessons": [
+  {
+   "lessonId": "u2-a",
+   "title": "Who lives with you?",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001",
+    "english.g3.pep.u02.k002"
+   ],
+   "words": [
+    "grandmother",
+    "grandma",
+    "mother",
+    "mum",
+    "father",
+    "dad",
+    "me",
+    "grandfather",
+    "grandpa",
+    "sister"
+   ]
+  },
+  {
+   "lessonId": "u2-b",
+   "title": "How are families different?",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k003",
+    "english.g3.pep.u02.k004",
+    "english.g3.pep.u02.k005"
+   ],
+   "words": [
+    "uncle",
+    "aunt",
+    "cousin",
+    "baby",
+    "brother",
+    "sister"
+   ]
+  },
+  {
+   "lessonId": "u2-c",
+   "title": "My family tree（复习）",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001",
+    "english.g3.pep.u02.k003",
+    "english.g3.pep.u02.k004"
+   ],
+   "words": [
+    "father",
+    "mother",
+    "brother",
+    "sister",
+    "uncle",
+    "aunt",
+    "cousin"
+   ]
+  }
+ ]
+}
