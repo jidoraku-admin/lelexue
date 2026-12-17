@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -17,10 +19,10 @@ Map<String, dynamic> _json(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 
 ChineseUnitData _unit(int n) =>
-    ChineseUnitData.fromJson(_json('assets/tongbian/g3a/chinese-unit$n.json'));
+    ChineseUnitData.fromJson(_json('$testVolumeDir/chinese-unit$n.json'));
 
 List<WordChainRound> _chain(int n) => parseWordChainRounds(
-  _json('assets/tongbian/g3a/chinese-unit$n-wordchain-items.json'),
+  _json('$testVolumeDir/chinese-unit$n-wordchain-items.json'),
 );
 
 Widget _app({bool unlockAll = false, TextbookToc? toc, bool tocFail = false}) =>
@@ -45,7 +47,7 @@ Widget _app({bool unlockAll = false, TextbookToc? toc, bool tocFail = false}) =>
       ),
     );
 
-final _toc = TextbookToc.fromJson(_json('assets/tongbian/g3a/toc.json'));
+final _toc = TextbookToc.fromJson(_json('$testVolumeDir/toc.json'));
 
 void main() {
   test('目录数据：课次与课题和课本目录数据（chinese-g3a-unit-chars.json）一致', () {
@@ -76,7 +78,7 @@ void main() {
         for (final c in l.stories) {
           expect(seen.add(c), isTrue, reason: '章 $c 重复');
           expect(
-            File('assets/tongbian/g3a/chinese-story-ch$c.json').existsSync(),
+            File('$testVolumeDir/chinese-story-ch$c.json').existsSync(),
             isTrue,
           );
         }

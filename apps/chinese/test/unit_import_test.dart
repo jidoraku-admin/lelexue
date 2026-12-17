@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -10,7 +12,7 @@ import 'package:shared/question/question_validator.dart';
 /// CH-69-e：单元数据导入核对（原 unit2～unit8_import_test 合并，T4）。
 /// 册目录与单元清单取自目录数据：换册只改 [volumeDir]，新增单元自动纳入。
 void main() {
-  const volumeDir = 'assets/tongbian/g3a';
+  const volumeDir = testVolumeDir;
   final units = [
     for (final f in Directory(volumeDir).listSync().whereType<File>())
       if (RegExp(r'chinese-unit(\d+)\.json$').firstMatch(f.path) case final m?)
