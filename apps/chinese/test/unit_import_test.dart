@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -7,13 +9,26 @@ import 'package:lelexue_chinese/domain/word_chain_rule.dart';
 import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:shared/question/question_validator.dart';
 
-/// CH-33：第 3 单元数据导入核对（不改代码，0025 第 2 条）。
+/// CH-69-e：单元数据导入核对（原 unit2～unit8_import_test 合并，T4）。
+/// 册目录与单元清单取自目录数据：换册只改 [volumeDir]，新增单元自动纳入。
 void main() {
-  const pairs = {
-    'assets/tongbian/g3a/chinese-unit3.json':
-        '../../docs/data/chinese-unit3.json',
-    'assets/tongbian/g3a/chinese-unit3-wordchain-items.json':
-        '../../docs/data/chinese-g3a-unit3-wordchain-items.json',
+  const volumeDir = testVolumeDir;
+  final units = [
+    for (final f in Directory(volumeDir).listSync().whereType<File>())
+      if (RegExp(r'chinese-unit(\d+)\.json$').firstMatch(f.path) case final m?)
+        int.parse(m.group(1)!),
+  ]..sort();
+  // 第 1 单元由 asset_sync_test 与既有专项测试覆盖，这里核对其后的单元。
+  for (final n in units.where((u) => u >= 2)) {
+    group('第 $n 单元', () => _checkUnit(volumeDir, n));
+  }
+}
+
+void _checkUnit(String volumeDir, int n) {
+  final pairs = {
+    '$volumeDir/chinese-unit$n.json': '../../docs/data/chinese-unit$n.json',
+    '$volumeDir/chinese-unit$n-wordchain-items.json':
+        '../../docs/data/chinese-g3a-unit$n-wordchain-items.json',
   };
 
   test('资源与 docs/data 同源（逐字节一致）', () {
@@ -26,16 +41,16 @@ void main() {
     });
   });
 
-  // 第 3 单元生字（依原书页面核对），按课次归属。
+  // 本单元生字，按课次归属。
   final chars = jsonDecode(
     File('../../docs/data/chinese-g3a-unit-chars.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final lessonChars = <int, Set<String>>{};
   for (final u in (chars['units'] as List).cast<Map<String, dynamic>>()) {
-    if (u['unit'] != 3) continue;
+    if (u['unit'] != n) continue;
     for (final l in (u['lessons'] as List).cast<Map<String, dynamic>>()) {
       lessonChars[l['lesson'] as int] = {
-        ...(l['headerChars'] as List).cast<String>(),
+        ...((l['headerChars'] as List?) ?? const []).cast<String>(),
         ...((l['writeGrid'] as List?) ?? const []).cast<String>(),
       };
     }
@@ -43,13 +58,13 @@ void main() {
   Set<String> all() => lessonChars.values.expand((s) => s).toSet();
 
   final raw = jsonDecode(
-    File('assets/tongbian/g3a/chinese-unit3.json').readAsStringSync(),
+    File('$volumeDir/chinese-unit$n.json').readAsStringSync(),
   ) as Map<String, dynamic>;
 
-  test('第 3 单元数据可被第一单元的解析器读取，单元编号为 3', () {
+  test('单元数据可被第一单元的解析器读取，单元编号一致', () {
     final d = ChineseUnitData.fromJson(raw);
-    expect(d.unit, 3);
-    expect(lessonChars.keys, containsAll([8, 9, 10]));
+    expect(d.unit, n);
+    expect(lessonChars, isNotEmpty);
     expect(d.matchPairs.length, greaterThanOrEqualTo(6));
     expect(d.sentenceFills.length, greaterThanOrEqualTo(6));
     expect(d.transferFills.length, greaterThanOrEqualTo(6));
@@ -92,6 +107,7 @@ void main() {
           isTrue,
           reason: q['id'] as String,
         );
+        // 干扰项不得同样合理：每题恰好一个含本题课次生字的选项不强求，只要求答案唯一。
         expect(opts.where((o) => o == ans).length, 1);
       }
     }
@@ -99,8 +115,7 @@ void main() {
 
   test('接龙题通过契约 v1 校验，答案与 canLink 一致，接龙字为所标课次生字', () {
     final data = jsonDecode(
-      File('assets/tongbian/g3a/chinese-unit3-wordchain-items.json')
-          .readAsStringSync(),
+      File('$volumeDir/chinese-unit$n-wordchain-items.json').readAsStringSync(),
     ) as Map<String, dynamic>;
     final items = (data['items'] as List).cast<Map<String, dynamic>>();
     expect(items, isNotEmpty);
