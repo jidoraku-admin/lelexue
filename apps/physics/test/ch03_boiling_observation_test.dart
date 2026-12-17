@@ -10,7 +10,8 @@ void main() {
 
   setUpAll(() {
     obs = BoilingObservation.parse(
-      File('assets/pep/g8a/data/ch03-boiling-observation.json').readAsStringSync(),
+      File('assets/pep/g8a/data/ch03-boiling-observation.json')
+          .readAsStringSync(),
     );
   });
 
@@ -51,6 +52,7 @@ void main() {
         bubbleBoiling: 'b',
         pressureHint: 'c',
         questions: const [],
+        texts: obs.texts,
       );
       expect(rising.plateauStart, isNull);
       expect(rising.trend, BoilingPrediction.rising);

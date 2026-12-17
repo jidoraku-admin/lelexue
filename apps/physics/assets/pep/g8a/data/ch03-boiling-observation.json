@@ -15,6 +15,25 @@
     "boiling": "沸腾时：大量气泡上升，越升越大，在水面破裂。"
   },
   "pressureHint": "沸点会随气压变化，这里只在标准大气压下观察。",
+  "texts": {
+    "title": "{unit} · 沸腾（观测）",
+    "predictRising": "继续升高",
+    "predictConstant": "保持不变",
+    "predictFalling": "开始下降",
+    "yourPrediction": "你的预测：{label}。",
+    "feedbackRight": "回答正确。灯灯：「先想一想，再看结果，这样记得更牢。」",
+    "feedbackWrong": "灯灯：「别急，往下看曲线，水烧开以后温度在做什么？」",
+    "minuteLine": "第 {minute} 分钟：{temp} ℃",
+    "plateauNote": "温度不变（沸点平台，虚线标注）",
+    "forward": "前进 1 分钟",
+    "compare": "对照预测",
+    "quizIntro": "再来几道小题：",
+    "boilPointPrompt": "从曲线读出，水的沸点是？",
+    "answerRight": "答对了。",
+    "answerWrong": "再想想：沸腾需要持续吸热，曲线上温度不再变化。可以再选一次。",
+    "conclusionRight": "预测正确。水沸腾时需要持续吸热，温度保持不变。",
+    "conclusionWrong": "预测与观测不一致。看曲线：沸腾后温度不再变化，温度不变。"
+  },
   "questions": [
     {
       "id": "boil-q3",
