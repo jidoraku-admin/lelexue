@@ -434,6 +434,61 @@ class SettlementFrame extends StatelessWidget {
   }
 }
 
+/// 学科内顶栏（§4）：左上固定「返回」，右上固定「回首页」，五科位置一致。
+/// 点击区 ≥ 48×48；退出不弹确认窗，进度由调用方静默保存。
+class SubjectTopBar extends StatelessWidget implements PreferredSizeWidget {
+  const SubjectTopBar({
+    super.key,
+    required this.title,
+    required this.onBack,
+    required this.onHome,
+  });
+
+  final String title;
+  final VoidCallback onBack;
+  final VoidCallback onHome;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(UiTokens.minTouch + 8);
+
+  @override
+  Widget build(BuildContext context) {
+    const touch = BoxConstraints(
+        minWidth: UiTokens.minTouch, minHeight: UiTokens.minTouch);
+    return SafeArea(
+      bottom: false,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        child: Row(
+          children: [
+            IconButton(
+              key: const Key('top-bar-back'),
+              tooltip: '返回',
+              constraints: touch,
+              icon: const Icon(Icons.arrow_back),
+              onPressed: onBack,
+            ),
+            Expanded(
+              child: Text(title,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      fontSize: 22, fontWeight: FontWeight.w600)),
+            ),
+            IconButton(
+              key: const Key('top-bar-home'),
+              tooltip: '回首页',
+              constraints: touch,
+              icon: const Icon(Icons.home_outlined),
+              onPressed: onHome,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// 404 与「待接入」页：图标＋一句话＋「回首页」按钮，不显示技术字样（§4）。
 class ComingSoonView extends StatelessWidget {
   const ComingSoonView({
