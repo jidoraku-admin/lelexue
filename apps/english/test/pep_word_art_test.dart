@@ -28,7 +28,9 @@ const _words = [
   'sun', 'moon', 'star', 'cow', 'horse', 'sheep', //
   'pet', 'animal', 'nest', 'sing', 'play', 'dig', //
   'tomato', 'potato', 'soup', 'drink', 'fruit', //
-  'vegetable', 'food', 'dinner', 'friend', 'dad',
+  'vegetable', 'food', 'dinner', 'friend', 'dad', //
+  'stand_up', 'sit_down', 'mum', 'miss', 'mr', 'hungry', 'buy', 'make', //
+  'cute', 'tomatoes_with_eggs',
 ];
 
 void main() {
