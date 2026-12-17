@@ -1,6 +1,9 @@
 // 第四章「光的直线传播」观测关整关流程（PH-402）：5 道情境依次预测、调节、对照。
+import 'dart:convert';
+
 import 'core/catalog.dart';
 import 'core/physics_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'ch04_straight_light_observation.dart';
@@ -21,6 +24,7 @@ class _Ch04StraightLightSeriesPageState
     extends State<Ch04StraightLightSeriesPage> {
   static String get _ttlName => PhysicsCatalog.current.unit(4).lessons[0].title;
   List<LightScenario>? _scenarios;
+  Map<String, dynamic> _ui = const {};
   Object? _error;
   int _round = 0;
   int _correct = 0;
@@ -30,11 +34,11 @@ class _Ch04StraightLightSeriesPageState
   void initState() {
     super.initState();
     if (widget.source != null) {
-      _scenarios = parseLightScenarios(widget.source!);
+      _apply(widget.source!);
     } else {
       loadPhysicsString(physicsData('ch04-straight-light-observation.json'))
           .then((s) {
-            if (mounted) setState(() => _scenarios = parseLightScenarios(s));
+            if (mounted) setState(() => _apply(s));
           })
           .catchError((Object e) {
             if (mounted) setState(() => _error = e);
@@ -42,12 +46,22 @@ class _Ch04StraightLightSeriesPageState
     }
   }
 
+  void _apply(String source) {
+    _scenarios = parseLightScenarios(source);
+    _ui =
+        (jsonDecode(source) as Map<String, dynamic>)['ui']
+            as Map<String, dynamic>;
+  }
+
+  /// 页面固定文案来自关卡数据（PH-IN-24）。
+  String _t(String key) => _ui[key] as String;
+
   @override
   Widget build(BuildContext context) {
     if (_error != null) {
       return Scaffold(
         appBar: AppBar(title: Text(_ttlName)),
-        body: const Center(child: Text('关卡数据读取失败，请稍后再试。')),
+        body: Center(child: Text(_ui['loadFailed'] as String? ?? '')),
       );
     }
     final list = _scenarios;
@@ -60,10 +74,13 @@ class _Ch04StraightLightSeriesPageState
     if (_round >= list.length) {
       final stars = lightStars(_correct, list.length);
       return Scaffold(
-        appBar: AppBar(title: Text('$_ttlName · 结算')),
+        appBar: AppBar(title: Text('$_ttlName · ${_t('settleTitle')}')),
         body: Center(
           child: Text(
-            '答对 $_correct / ${list.length} 题，获得 $stars★',
+            _t('resultTemplate')
+                .replaceAll('{correct}', '$_correct')
+                .replaceAll('{total}', '${list.length}')
+                .replaceAll('{stars}', '$stars'),
             key: const Key('light-series-result'),
           ),
         ),
@@ -89,7 +106,9 @@ class _Ch04StraightLightSeriesPageState
                 _round++;
                 _roundDone = false;
               }),
-              child: Text(_round == list.length - 1 ? '结算' : '下一题'),
+              child: Text(
+                _round == list.length - 1 ? _t('finish') : _t('next'),
+              ),
             ),
           ),
       ],

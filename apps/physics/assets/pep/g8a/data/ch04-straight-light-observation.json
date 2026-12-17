@@ -1,5 +1,12 @@
 {
   "id": "ch04-straight-light-observation",
+  "ui": {
+    "loadFailed": "关卡数据读取失败，请稍后再试。",
+    "settleTitle": "结算",
+    "resultTemplate": "答对 {correct} / {total} 题，获得 {stars}★",
+    "next": "下一题",
+    "finish": "结算"
+  },
   "scenarios": [
     { "name": "三块挡板的孔排成一行", "holes": [2, 2, 2] },
     { "name": "中间挡板的孔偏高一格", "holes": [2, 3, 2] },
