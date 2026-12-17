@@ -25,7 +25,8 @@ class Ch03WorkshopKitchenPage extends StatefulWidget {
 enum _Phase { intro, sort, build, predict, test, summary, done }
 
 class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
-  static String get _title => '${PhysicsCatalog.current.unit(3).title} · 工坊：厨房中的物态变化';
+  String get _title =>
+      '${PhysicsCatalog.current.unit(3).title}${_data == null ? '' : ' · ${_data!.text('workshopTitle')}'}';
   KitchenData? _data;
   Object? _error;
   _Phase _phase = _Phase.intro;
@@ -95,17 +96,17 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
     switch (_phase) {
       case _Phase.intro:
         c.addAll([
-          const Text('情境：一锅冰块煮成热汤，盖上锅盖。这里只做界面模拟，请先理清物态变化，再为这锅汤选方案。'),
+          Text(d.text('intro')),
           for (final a in d.analysis) Text('· $a'),
           ElevatedButton(
             key: const Key('w3-start'),
             onPressed: () => _toSort(d),
-            child: const Text('开始'),
+            child: Text(d.text('start')),
           ),
         ]);
       case _Phase.sort:
         c.addAll([
-          const Text('观察：把这锅汤里发生的变化按先后排好顺序，点「检查」。'),
+          Text(d.text('sortPrompt')),
           SortOrderView(
             key: const Key('w3-sort'),
             engine: _sort!,
@@ -116,7 +117,7 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
         ]);
       case _Phase.build:
         c.addAll([
-          const Text('设计：为火力、锅盖、食材处理各选一个做法，点「检查」。可撤回、清空，不扣经验，无时间限制。'),
+          Text(d.text('buildPrompt')),
           DragBuildView(
             key: const Key('w3-build'),
             engine: _build!,
@@ -126,7 +127,7 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
       case _Phase.predict:
         final p = d.prediction;
         c.addAll([
-          Text('预测：${p.q}（提交后不可更改）'),
+          Text(d.text('predictPrompt', {'q': p.q})),
           for (final (id, label) in p.options)
             OutlinedButton(
               key: Key('w3-pred-$id'),
@@ -139,7 +140,7 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
             ElevatedButton(
               key: const Key('w3-to-test'),
               onPressed: () => setState(() => _phase = _Phase.test),
-              child: const Text('开始检验'),
+              child: Text(d.text('toTest')),
             ),
         ]);
       case _Phase.test:
@@ -147,25 +148,29 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
         final ok = _predicted == d.timeChange(pl);
         c.addAll([
           Text(
-            '检验：示意煮开时间约 ${d.boilMinutes(pl)} 分钟'
-            '（常规做法 $kitchenBaseMinutes 分钟，示意值）',
+            d.text('testTime', {
+              'minutes': d.boilMinutes(pl),
+              'base': kitchenBaseMinutes,
+            }),
             key: const Key('w3-time'),
           ),
           for (final line in d.explain(pl)) Text(line),
           Text(
-            ok ? '预测与检验一致。' : '预测与检验不一致。${d.prediction.why}',
+            ok
+                ? d.text('predRight')
+                : d.text('predWrong', {'why': d.prediction.why}),
             key: const Key('w3-pred-result'),
           ),
           ElevatedButton(
             key: const Key('w3-to-summary'),
             onPressed: () => setState(() => _phase = _Phase.summary),
-            child: const Text('下一步：总结'),
+            child: Text(d.text('toSummary')),
           ),
         ]);
       case _Phase.summary:
         final s = d.summary;
         c.addAll([
-          Text('总结：${s.q}'),
+          Text(d.text('summaryPrompt', {'q': s.q})),
           for (var i = 0; i < s.options.length; i++)
             OutlinedButton(
               key: Key('w3-sum-$i'),
@@ -177,13 +182,13 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
                     }),
               child: Text(s.options[i]),
             ),
-          if (_summaryPick != null && !_summaryOk) const Text('再想想，不扣经验。'),
+          if (_summaryPick != null && !_summaryOk) Text(d.text('summaryRetry')),
           if (_summaryOk) ...[
             Text(s.why),
             ElevatedButton(
               key: const Key('w3-finish'),
               onPressed: () => setState(() => _phase = _Phase.done),
-              child: const Text('完成'),
+              child: Text(d.text('finish')),
             ),
           ],
         ]);
@@ -194,12 +199,16 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
           predictionOk: predOk,
         );
         c.addAll([
-          const Text('工坊完成！'),
+          Text(d.text('doneTitle')),
           Text(
-            '本关 $stars★（设计第 $_attempt 次通过，预测${predOk ? '正确' : '有偏差'}）。',
+            d.text('doneStars', {
+              'stars': stars,
+              'attempt': _attempt,
+              'result': d.text(predOk ? 'doneOk' : 'doneOff'),
+            }),
             key: const Key('w3-stars'),
           ),
-          const Text('本关收获：熔化、汽化吸热，液化、凝固放热；水沸腾后温度不再升高，盖上锅盖能减少热量散失。'),
+          Text(d.text('takeaway')),
         ]);
     }
     return Scaffold(
