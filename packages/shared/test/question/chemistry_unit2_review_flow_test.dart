@@ -5,11 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/question/question_validator.dart';
 
 /// S-14-f：化学审核执行（review-chemistry.md）第二单元回归。
-/// 只读 apps/chemistry/assets/data 的第二单元旧格式选择题，在测试内转为契约 v1 items，
+/// 只读 apps/chemistry/assets/rj/g9a/data 的第二单元旧格式选择题，在测试内转为契约 v1 items，
 /// 跑单题校验与唯一性校验；不改化学目录。数据迁移本身仍由化学对话完成。
 const registry = <String, String>{'chemistry.choice': 'choice'};
 
-const dataDir = '../../apps/chemistry/assets/data';
+const dataDir = '../../apps/chemistry/assets/rj/g9a/data';
 
 const files = <String>[
   'chemistry_unit2_questions.json',

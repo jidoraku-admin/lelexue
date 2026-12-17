@@ -3,15 +3,17 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show AssetBundle;
 
 import '../slices/unit_animation/unit_animation.dart';
+import 'chemistry_edition.dart';
 import 'lessons.dart';
 import 'unit_manifest.dart';
 
 /// 课表与进度页目录数据（C-IN-19，S-54-a 契约）。
 ///
 /// 课表、知识点名、id 前缀、2★ 入口、各单元玩法文件全部来自
-/// `assets/data/chemistry_catalog.json`，代码不写死版本、册别、单元与课本内容。
+/// `assets/<版本>/<册>/data/chemistry_catalog.json`，代码不写死版本、册别、单元与课本内容。
 /// 换版本或换册时只换数据文件。
-const String chemistryCatalogAssetPath = 'assets/data/chemistry_catalog.json';
+String get chemistryCatalogAssetPath =>
+    chemistryAssetPath('data/chemistry_catalog.json');
 
 /// 进度页展示的一个知识点（短 id，如 u01.k001）。
 class CatalogKnowledgePoint {

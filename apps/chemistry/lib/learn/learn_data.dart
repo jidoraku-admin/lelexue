@@ -2,10 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show AssetBundle;
 
+import '../content/chemistry_edition.dart';
 import '../content/chemistry_catalog.dart';
 
 /// 学习关数据（C-IN-12，设计 docs/product/chemistry-learn-first-design.md 第 2 节）。
-/// 文件：assets/learn/unit01.json … unit07.json；文件头写 source 与 authored_by（0048）。
+/// 文件：assets/<版本>/<册>/learn/unit01.json … unit07.json；文件头写 source 与 authored_by（0048）。
 enum LearnScreenType { phenomenon, labdemo, card, check, keypoints }
 
 class LearnCheck {
@@ -122,7 +123,7 @@ LearnLibrary parseLearnUnit(String raw) {
 const learnUnitCount = 7;
 
 String learnAssetPath(int unit) =>
-    'assets/learn/unit${unit.toString().padLeft(2, '0')}.json';
+    chemistryAssetPath('learn/unit${unit.toString().padLeft(2, '0')}.json');
 
 /// 读取全部单元的学习数据；某单元文件缺失或损坏时只少该单元（不影响练习入口）。
 Future<LearnLibrary> loadLearnLibrary(AssetBundle bundle) async {

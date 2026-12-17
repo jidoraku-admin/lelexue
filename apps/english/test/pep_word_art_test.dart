@@ -36,7 +36,8 @@ const _words = [
   'good', 'bad', 'new', 'nice', 'like', 'want', 'name', //
   'good_afternoon', 'good_evening', 'tomorrow', //
   'hi', 'bye', 'she', 'he', 'they', 'you', 'find', 'use', 'my', 'have', //
-  'i', 'your', 'his', 'her', 'this', 'can', 'need', 'some', 'too', 'what',
+  'i', 'your', 'his', 'her', 'this', 'can', 'need', 'some', 'too', 'what', //
+  'am', 'is', 'it', 'a', 'and', 'sure', 'ok', 'or', 'are', 'but',
 ];
 
 void main() {

@@ -18,7 +18,7 @@ void main() {
     expect(unitQuestionsAssetPath(1), unit1QuestionsAssetPath);
     expect(
       unitQuestionsAssetPath(2),
-      'assets/data/chemistry_unit2_questions.json',
+      'assets/rj/g9a/data/chemistry_unit2_questions.json',
     );
   });
 

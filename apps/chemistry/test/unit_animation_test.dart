@@ -3,7 +3,7 @@ import 'package:lelexue_chemistry/content/chemistry_catalog.dart';
 import 'package:lelexue_chemistry/slices/unit_animation/unit_animation.dart';
 import 'package:material_ui/material_ui.dart';
 
-// C-IN-21：动画脚本来自数据文件（assets/data/animations），代码不写死台词。
+// C-IN-21：动画脚本来自数据文件（assets/rj/g9a/data/animations），代码不写死台词。
 void main() {
   UnitAnimationSpec spec(int unit) => chemistryCatalog.animations[unit]!;
 

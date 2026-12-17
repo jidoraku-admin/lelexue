@@ -9,7 +9,7 @@ void main() {
   late List<Map<String, dynamic>> questions;
 
   setUpAll(() {
-    final raw = File('assets/data/chemistry_lesson_questions.json')
+    final raw = File('assets/rj/g9a/data/chemistry_lesson_questions.json')
         .readAsStringSync();
     final doc = jsonDecode(raw) as Map<String, dynamic>;
     questions = (doc['questions'] as List).cast<Map<String, dynamic>>();
