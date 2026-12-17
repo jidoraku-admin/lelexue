@@ -137,7 +137,7 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
 
   // 赛道测速动画故事（PH-114-c）：弹层可选观看，跳过或播完都不影响进度。
   Future<void> _openStory() async {
-    // 脚本读自 assets/data/story-ch01-race.json（PH-IN-24）；读取失败则不弹层。
+    // 脚本读自 assets/pep/g8a/data/story-ch01-race.json（PH-IN-24）；读取失败则不弹层。
     List<StorySegment> segments;
     try {
       segments = await loadRaceStory();

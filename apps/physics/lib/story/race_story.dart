@@ -1,4 +1,4 @@
-// 赛道测速动画故事占位素材（PH-114-b，Refs #5 #1416）；脚本已移到 assets/data/story-ch01-race.json（PH-IN-24）。
+// 赛道测速动画故事占位素材（PH-114-b，Refs #5 #1416）；脚本已移到 assets/pep/g8a/data/story-ch01-race.json（PH-IN-24）。
 // 占位（决定 0052）：矩形、圆形加文字标注，不含插画、Lottie、Rive。
 // 分镜与台词依据 docs/product/physics-ch1-story-race-timing.md（PH-114-a）。
 // 视觉健康（0043）：仅静态画面；缓入缓出由 PH-114-c 接入时处理。
