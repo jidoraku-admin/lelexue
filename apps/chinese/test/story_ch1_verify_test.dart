@@ -1,3 +1,5 @@
+import 'volume_paths.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -17,10 +19,10 @@ void main() {
     File('../../docs/data/chinese-story-ch1.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final lists = jsonDecode(
-    File('../../docs/data/chinese-g3a-char-lists.json').readAsStringSync(),
+    File(testCharListsPath).readAsStringSync(),
   ) as Map<String, dynamic>;
   final unit = jsonDecode(
-    File('../../docs/data/chinese-g3a-unit1-chars.json').readAsStringSync(),
+    File(testUnit1CharsPath).readAsStringSync(),
   ) as Map<String, dynamic>;
   final tableChars =
       (lists['shiziBiao_p109_p111'] as String) +
