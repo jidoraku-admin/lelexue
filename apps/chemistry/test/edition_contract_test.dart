@@ -60,19 +60,13 @@ void main() {
   });
 
   test('动画资源键带版本与册，换册后键随之变化（H-14）', () {
-    expect(
-      chemistryAnimationKey('c1.beaker_fix').value,
-      'chemistry.rj.g9a.c1.beaker_fix',
-    );
+    expect(chemistryAnimationKeyValue('u2_01'), 'chemistry.rj.g9a.u2_01');
     ChemistryEdition.current = const ChemistryEdition(
       edition: 'fk',
       volume: 'g1a',
-      idPrefix: 'chemistry.fake.v1.',
+      idPrefix: 'chemistry.fk.g1.',
     );
-    expect(
-      chemistryAnimationKey('c1.beaker_fix').value,
-      'chemistry.fk.g1a.c1.beaker_fix',
-    );
+    expect(chemistryAnimationKeyValue('u2_01'), 'chemistry.fk.g1a.u2_01');
   });
 
   test('换成假版本、假册：只换上下文与数据即可读出单元与题目', () async {

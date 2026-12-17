@@ -1,8 +1,8 @@
+import 'package:lelexue_chemistry/content/chemistry_edition.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
-import 'package:lelexue_chemistry/content/chemistry_edition.dart';
 import 'package:shared/animation/animation_impl.dart';
 
 /// CX-02：第 2–7 单元新动画的分镜数据与通用播放组件（占位，决定 0052）。
@@ -31,7 +31,7 @@ class UnitAnimationSpec {
   final Set<String> safetyStates;
   final String safetyText;
 
-  AnimationKey get key => chemistryAnimationKey(animKey);
+  AnimationKey get key => AnimationKey(chemistryAnimationKeyValue(animKey));
   int get totalSeconds => scenes.fold(0, (a, s) => a + s.seconds);
 }
 

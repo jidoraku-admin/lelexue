@@ -1,10 +1,10 @@
+import 'package:lelexue_chemistry/content/chemistry_edition.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
-import 'package:lelexue_chemistry/content/chemistry_edition.dart';
 import 'package:shared/animation/animation_impl.dart';
 
 /// C1-04-j：物理变化与化学变化动画的资源键。学科只用键，经 S-12 封装播放（0023 第 5 条）。
-final AnimationKey changeKey = chemistryAnimationKey('c1.change');
+AnimationKey get changeKey => AnimationKey(chemistryAnimationKeyValue('c1.change'));
 
 /// 登记该动画；引擎缺失或加载失败时回退 widget（本期占位，0052）。
 AnimationService buildChangeAnimationService() {
