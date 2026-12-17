@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/acceptance_bank.dart';
 import 'package:lelexue_english/data/speech_player.dart';
+import 'package:lelexue_english/domain/unit.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 import 'package:lelexue_english/main.dart';
 import 'package:lelexue_english/ui/first_outpost_page.dart';
@@ -92,6 +93,9 @@ void main() {
     await waitFor(tester, find.text('Unit 1 Greetings'));
   }
 
+  /// 当前关卡首次答错的题（按答错顺序），组末「再来一次」时按此顺序出现。
+  final missedInOrder = <Question>[];
+
   Future<void> openUnit1(WidgetTester tester) async {
     await openApp(tester);
     await tester.tap(find.text('Unit 1 Greetings'));
@@ -105,11 +109,20 @@ void main() {
   Future<void> answer(WidgetTester tester, Profile p, Report r) async {
     final page = tester.widget<LevelPage>(find.byType(LevelPage));
     final counter = tester
-        .widgetList<Text>(find.byType(Text))
-        .map((t) => t.data ?? '')
-        .firstWhere((s) => RegExp(r'^第 \d+ / \d+ 题$').hasMatch(s));
-    final idx = int.parse(RegExp(r'\d+').firstMatch(counter)!.group(0)!) - 1;
-    final q = page.level.questions[idx];
+        .widget<Text>(find.byKey(const ValueKey('question-counter')))
+        .data!;
+    final Question q;
+    if (counter.startsWith('再来一次')) {
+      // 组末再来一次（EN-T-244）：按首次答错的顺序找回原题。
+      q =
+          missedInOrder[int.parse(
+                RegExp(r'\d+').firstMatch(counter)!.group(0)!,
+              ) -
+              1];
+    } else {
+      final idx = int.parse(RegExp(r'\d+').firstMatch(counter)!.group(0)!) - 1;
+      q = page.level.questions[idx];
+    }
     r.seconds += _think;
     final n = r.questions++;
     final order = p.tapInOrder
@@ -124,6 +137,7 @@ void main() {
       r.firstFeedbackAt ??= r.seconds;
       final ok = find.byKey(const ValueKey('next')).evaluate().isNotEmpty;
       if (first && ok) r.firstTryCorrect++;
+      if (first && !ok && !counter.startsWith('再来一次')) missedInOrder.add(q);
       first = false;
       if (ok) break;
       r.seconds += _readHint;
@@ -144,6 +158,7 @@ void main() {
   ) async {
     final tile = find.text(title);
     if (tile.evaluate().isEmpty) return '不在地图上';
+    missedInOrder.clear();
     await tester.ensureVisible(tile.first);
     await tester.pumpAndSettle();
     await tester.tap(tile.first);
