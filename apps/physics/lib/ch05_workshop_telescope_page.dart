@@ -3,7 +3,6 @@
 import 'core/catalog.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'core/catalog.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/drag_build_view.dart';

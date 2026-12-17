@@ -5,7 +5,6 @@ import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'core/catalog.dart';
 
 import 'ch02_pitch_observation.dart';
 import 'story/race_story.dart' show StorySegment;

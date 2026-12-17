@@ -2,7 +2,6 @@
 import 'core/catalog.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'core/catalog.dart';
 
 import 'data/choice_level.dart';
 

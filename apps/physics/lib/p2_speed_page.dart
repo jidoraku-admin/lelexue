@@ -2,7 +2,6 @@
 import 'core/catalog.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'core/catalog.dart';
 
 import 'concept/concept_player.dart';
 import 'story/story_data.dart';
