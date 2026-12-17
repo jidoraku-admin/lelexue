@@ -7,6 +7,7 @@
   "units": [
     {
       "code": "ch01",
+      "chapterLabel": "第一章",
       "title": "第一章 机械运动",
       "unlockAfter": [],
       "lessons": [
@@ -82,6 +83,7 @@
     },
     {
       "code": "ch02",
+      "chapterLabel": "第二章",
       "title": "第二章 声现象",
       "unlockAfter": [
         "ch01"
@@ -143,6 +145,7 @@
     },
     {
       "code": "ch03",
+      "chapterLabel": "第三章",
       "title": "第三章 物态变化",
       "unlockAfter": [
         "ch02"
@@ -220,6 +223,7 @@
     },
     {
       "code": "ch04",
+      "chapterLabel": "第四章",
       "title": "第四章 光现象",
       "unlockAfter": [
         "ch03"
@@ -293,6 +297,7 @@
     },
     {
       "code": "ch05",
+      "chapterLabel": "第五章",
       "title": "第五章 透镜及其应用",
       "unlockAfter": [
         "ch04"
@@ -360,6 +365,7 @@
     },
     {
       "code": "ch06",
+      "chapterLabel": "第六章",
       "title": "第六章 质量与密度",
       "unlockAfter": [
         "ch05"

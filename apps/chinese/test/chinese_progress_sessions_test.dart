@@ -74,7 +74,7 @@ void main() {
     final key = ProgressKey(
       subject: SubjectCode.chinese,
       userId: u,
-      scope: 'unit1.progress',
+      scope: 'tongbian.g3a.unit1.progress',
     );
     expect(key.value.startsWith('chinese.'), isTrue);
     expect(await s.read(key), isNotNull);
@@ -110,7 +110,7 @@ void main() {
     final key = ProgressKey(
       subject: SubjectCode.chinese,
       userId: a,
-      scope: 'unit1.progress',
+      scope: 'tongbian.g3a.unit1.progress',
     );
     await s.write(key, 'bad-json');
     await _open(s, a).completeStep(1, 'match');

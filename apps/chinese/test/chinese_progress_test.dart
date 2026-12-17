@@ -10,7 +10,7 @@ void main() {
   ProgressKey keyOf(UserId u) => ProgressKey(
     subject: SubjectCode.chinese,
     userId: u,
-    scope: 'unit1.progress',
+    scope: 'tongbian.g3a.unit1.progress',
   );
 
   test('空存储返回空进度', () async {
@@ -27,7 +27,7 @@ void main() {
     await repo.completeStep(1, 'match');
     await repo.completeStep(1, 'radical');
     expect((await repo.load(1)).completedSteps, {'match', 'radical'});
-    expect(keyOf(a).value, 'chinese.stu-a.unit1.progress');
+    expect(keyOf(a).value, 'chinese.stu-a.tongbian.g3a.unit1.progress');
     expect(await s.read(keyOf(a)), isNotNull);
   });
 
