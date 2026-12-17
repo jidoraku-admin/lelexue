@@ -163,7 +163,7 @@ void main() {
     });
   });
 
-  test('pubspec 已登记本册 voice/ 各章目录', () {
+  test('pubspec 已登记册目录下 voice/ 各章目录', () {
     final p = File('pubspec.yaml').readAsStringSync();
     for (final ch in voiceChapters.keys) {
       expect(
