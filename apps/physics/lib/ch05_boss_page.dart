@@ -253,7 +253,7 @@ class _Ch05BossPageState extends State<Ch05BossPage> {
         ),
         const SizedBox(height: 12),
         if (chosen != null && correct) ...[
-          Text(_t('correct'), style: TextStyle(color: Colors.green)),
+          Text(_t('correct'), style: const TextStyle(color: Colors.green)),
           const SizedBox(height: 12),
           FilledButton(onPressed: _nextRemediation, child: Text(_t('next'))),
         ],
