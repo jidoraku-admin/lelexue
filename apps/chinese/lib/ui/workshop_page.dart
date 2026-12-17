@@ -31,6 +31,9 @@ class _WorkshopPageState extends State<WorkshopPage> {
   WorkshopTier? _tier;
   RadicalPickSession? _session;
   final _used = <String>[];
+  // 本轮答错的题（按偏旁去重，保序），通关后可进「错题回收小关」。
+  final _missed = <RadicalQuestion>[];
+  bool _recovering = false;
   String _feedback = '看偏旁，点选带这个偏旁的字';
 
   void _start(WorkshopTier t) {
@@ -42,6 +45,23 @@ class _WorkshopPageState extends State<WorkshopPage> {
       _tier = t;
       _session = RadicalPickSession(cfg, requeueOnWrong: true);
       _used.clear();
+      _missed.clear();
+      _recovering = false;
+    });
+  }
+
+  /// 错题回收小关：只重练本轮答错的题，不再上报通关，不计星、不排名。
+  void _recover() {
+    final qs = List<RadicalQuestion>.of(_missed);
+    setState(() {
+      _recovering = true;
+      _missed.clear();
+      _used.clear();
+      _session = RadicalPickSession(
+        RadicalPickConfig(questions: qs, onAnswer: widget.config.onAnswer),
+        requeueOnWrong: true,
+      );
+      _feedback = '错题回收：把刚才卡住的再造一遍';
     });
   }
 
@@ -54,10 +74,13 @@ class _WorkshopPageState extends State<WorkshopPage> {
           _used.add(asked.radical);
           _feedback = s.isComplete ? '工坊的活干完啦！' : '造好了，下一件！';
         case RadicalOutcome.wrong:
+          if (!_missed.any((m) => m.radical == asked.radical)) {
+            _missed.add(asked);
+          }
           _feedback = '再想想，这件还会再来一次';
       }
     });
-    if (s.isComplete) widget.onComplete?.call();
+    if (s.isComplete && !_recovering) widget.onComplete?.call();
   }
 
   @override
@@ -151,7 +174,7 @@ class _WorkshopPageState extends State<WorkshopPage> {
                             ),
                         ],
                       ),
-                    ] else
+                    ] else ...[
                       Card(
                         key: const ValueKey('workshop-principle'),
                         child: Padding(
@@ -162,6 +185,15 @@ class _WorkshopPageState extends State<WorkshopPage> {
                           ),
                         ),
                       ),
+                      if (_missed.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        FilledButton(
+                          key: const ValueKey('workshop-recover'),
+                          onPressed: _recover,
+                          child: Text('错题回收小关（${_missed.length} 题）'),
+                        ),
+                      ],
+                    ],
                   ],
                 ),
         ),

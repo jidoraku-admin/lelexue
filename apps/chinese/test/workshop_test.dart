@@ -81,6 +81,70 @@ void main() {
     expect(done, 1);
   });
 
+  testWidgets('答错的题通关后进错题回收小关，回收不重复回调通关', (t) async {
+    var done = 0;
+    await t.pumpWidget(
+      MaterialApp(
+        home: WorkshopPage(
+          lessonTitle: '第 1 课',
+          config: buildRadicalPickConfig(_data(), (_) {}, lesson: 1),
+          onComplete: () => done++,
+        ),
+      ),
+    );
+    await t.tap(find.byKey(const ValueKey('tier-standard')));
+    await t.pumpAndSettle();
+    final cards = _data().cardsOfLesson(1);
+    final radical = t
+        .widget<Text>(find.byKey(const ValueKey('workshop-radical')))
+        .data;
+    // 故意点一个不带该偏旁的字（候选里的错项）。
+    final right = cards.firstWhere((c) => c.radical == radical).id;
+    final wrong = find
+        .byWidgetPredicate(
+          (w) =>
+              w.key is ValueKey &&
+              (w.key! as ValueKey).value.toString().startsWith(
+                'workshop-option-',
+              ) &&
+              (w.key! as ValueKey).value != 'workshop-option-$right',
+        )
+        .first;
+    await t.tap(wrong);
+    await t.pumpAndSettle();
+    var guard = 0;
+    while (find
+            .byKey(const ValueKey('workshop-principle'))
+            .evaluate()
+            .isEmpty &&
+        guard++ < 50) {
+      final w = t.widget<Text>(find.byKey(const ValueKey('workshop-radical')));
+      final k = cards
+          .where((c) => c.radical == w.data)
+          .map((c) => ValueKey('workshop-option-${c.id}'))
+          .firstWhere((k) => find.byKey(k).evaluate().isNotEmpty);
+      await t.tap(find.byKey(k));
+      await t.pumpAndSettle();
+    }
+    expect(done, 1);
+    expect(find.byKey(const ValueKey('workshop-recover')), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('workshop-recover')));
+    await t.pumpAndSettle();
+    expect(find.text('已完成 0 / 1'), findsOneWidget);
+    final r = t.widget<Text>(find.byKey(const ValueKey('workshop-radical')));
+    await t.tap(
+      find.byKey(
+        ValueKey(
+          'workshop-option-${cards.firstWhere((c) => c.radical == r.data).id}',
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('workshop-principle')), findsOneWidget);
+    expect(find.byKey(const ValueKey('workshop-recover')), findsNothing);
+    expect(done, 1);
+  });
+
   testWidgets('入口：集齐知识卡后工坊开放，通关后「闯」灯亮', (t) async {
     final storage = InMemoryProgressStorage();
     final uid = UserId('u-workshop');
