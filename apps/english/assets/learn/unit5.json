@@ -1,0 +1,53 @@
+{
+  "source": "Unit 5 Drinks and fruits 饮料和水果（学习目标、句型、小结）；依内容提要自写，不含课本原文",
+  "authored_by": "ai",
+  "unit": "Unit 5",
+  "lessons": [
+    {
+      "lessonId": "u5-l1",
+      "screens": [
+        {"type": "scene", "text": "小老鼠和小牛要去买东西，先看看有哪些饮料。"},
+        {"type": "vocab", "text": "先认五样饮料：奶 milk、水 water、茶 tea、果汁 juice、可乐 cola。", "words": ["milk", "water", "tea", "juice", "cola"]},
+        {"type": "vocab", "text": "再认三样水果：苹果 apple、香蕉 banana、橙子 orange。drink 是饮料，fruit 是水果。", "words": ["apple", "banana", "orange", "drink", "fruit"]},
+        {"type": "pattern", "text": "把词块拖进句子：Let's buy some ___. 先练饮料，再练水果。", "words": ["buy", "some", "juice"]},
+        {"type": "check", "text": "小检查：提议买牛奶。", "check": {"prompt": "想说“我们买些牛奶吧”，应该说？", "options": ["Let's buy some milk.", "I like milk.", "Yes, I do."], "answer": 0, "replayScreen": 3}}
+      ],
+      "keyPoints": [
+        "提议买东西，说 Let's buy some 加物品。",
+        "some 是一些，放在要买的东西前面。",
+        "milk、tea、juice 都是饮料 drink。",
+        "apple、banana 是水果 fruit。"
+      ]
+    },
+    {
+      "lessonId": "u5-l2",
+      "screens": [
+        {"type": "scene", "text": "买完饮料，小牛又想买水果。她用一句话补充。"},
+        {"type": "vocab", "text": "再认两样：葡萄 grape、柠檬 lemon。too 是也，tomorrow 是明天。", "words": ["grape", "lemon", "too", "tomorrow"]},
+        {"type": "pattern", "text": "把词块拖进句子：Let's buy some grapes too. OK.", "words": ["buy", "some", "too"]},
+        {"type": "check", "text": "小检查：同意朋友的提议。", "check": {"prompt": "朋友说 Let's buy some apples.，你同意，应该说？", "options": ["OK.", "No, I don't.", "Sorry."], "answer": 0, "replayScreen": 1}}
+      ],
+      "keyPoints": [
+        "同意别人的提议，说 OK.",
+        "想再补充，就在句末加 too，是也的意思。",
+        "grape 是葡萄，lemon 是柠檬。",
+        "说话要清楚：Let's buy some ___ too."
+      ]
+    },
+    {
+      "lessonId": "u5-l3",
+      "screens": [
+        {"type": "scene", "text": "小老鼠想知道小牛喜欢吃什么，她该怎么问呢？"},
+        {"type": "vocab", "text": "问喜欢说 Do you like ___?。like 是喜欢，yes 是是的，no 是不。", "words": ["like", "yes", "no", "want", "make"]},
+        {"type": "pattern", "text": "把词块拖进句子：Do you like ___? 回答 Yes, I do. 或 No, I don't.", "words": ["like", "yes", "no"]},
+        {"type": "check", "text": "小检查：别人问你喜不喜欢苹果。", "check": {"prompt": "你喜欢苹果，应该回答？", "options": ["Yes, I do.", "No, I don't.", "OK."], "answer": 0, "replayScreen": 1}}
+      ],
+      "keyPoints": [
+        "问喜不喜欢，说 Do you like ___?",
+        "喜欢回答 Yes, I do.",
+        "不喜欢回答 No, I don't.",
+        "like 是喜欢，放在 Do you 后面。"
+      ]
+    }
+  ]
+}
