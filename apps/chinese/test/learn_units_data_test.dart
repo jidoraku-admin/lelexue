@@ -5,14 +5,14 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'volume_paths.dart';
 
-/// CH-66-d：第 2、3 单元学习数据校验（口径同 CH-66-c，CH-RV-92 定稿）。
+/// CH-66-d：第 2～5 单元学习数据校验（口径同 CH-66-c，CH-RV-92 定稿）。
 void main() {
   final chars = jsonDecode(
     File('$testDocsDataDir/chinese-g3a-unit-chars.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final units = (chars['units'] as List).cast<Map<String, dynamic>>();
 
-  for (final u in [2, 3]) {
+  for (final u in [2, 3, 4, 5]) {
     final learn = jsonDecode(
       File('$testVolumeDir/chinese-learn-unit$u.json').readAsStringSync(),
     ) as Map<String, dynamic>;
