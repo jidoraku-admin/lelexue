@@ -17,7 +17,8 @@ import 'support/unlocked_storage.dart';
 
 Map<String, int> _answers(String set) {
   final root = jsonDecode(
-    File('assets/data/chemistry_unit1_questions.json').readAsStringSync(),
+    File('assets/rj/g9a/data/chemistry_unit1_questions.json')
+        .readAsStringSync(),
   ) as Map<String, dynamic>;
   final s = (root['sets'] as List).cast<Map<String, dynamic>>().firstWhere(
     (x) => x['set'] == set,
@@ -124,11 +125,13 @@ void main() {
   test('hub 中按包路径读取化学资源', () async {
     final asked = <String>[];
     final bundle = ChemistryAssetBundle(_FakeBundle(asked));
-    final raw = await bundle.loadString('assets/data/chemistry_units.json');
+    final raw = await bundle.loadString(
+      'assets/rj/g9a/data/chemistry_units.json',
+    );
     expect(raw, 'ok');
     expect(asked, [
-      'assets/data/chemistry_units.json',
-      'packages/lelexue_chemistry/assets/data/chemistry_units.json',
+      'assets/rj/g9a/data/chemistry_units.json',
+      'packages/lelexue_chemistry/assets/rj/g9a/data/chemistry_units.json',
     ]);
   });
 }

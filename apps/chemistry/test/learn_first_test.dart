@@ -50,7 +50,7 @@ const _unit1 = {
 class _Bundle extends CachingAssetBundle {
   @override
   Future<ByteData> load(String key) async {
-    if (key != 'assets/learn/unit01.json') {
+    if (key != 'assets/rj/g9a/learn/unit01.json') {
       throw FlutterError('missing $key');
     }
     final b = utf8.encode(jsonEncode(_unit1));

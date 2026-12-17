@@ -2,9 +2,12 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show AssetBundle;
 
+import 'chemistry_edition.dart';
+
 /// 单元清单（C2-00）：入口按清单生成，题目按单元号加载。
 /// 新增单元只需在清单加一项并提供 chemistry_unit{N}_questions.json，不改代码。
-const String unitManifestAssetPath = 'assets/data/chemistry_units.json';
+String get unitManifestAssetPath =>
+    chemistryAssetPath('data/chemistry_units.json');
 
 /// 清单中的一个选择题题组入口。
 class UnitQuestionSetEntry {

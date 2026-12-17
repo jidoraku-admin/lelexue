@@ -3,11 +3,15 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show AssetBundle;
 import 'package:shared/game_kit/game_kit.dart';
 
+import 'chemistry_edition.dart';
+
 /// F-01 拖拽搭建题目的数据加载与适配（0024 数据化；设计 chemistry-f01-dragbuild-design.md）。
-const String unit2BuildAssetPath = 'assets/data/chemistry_unit2_build.json';
+String get unit2BuildAssetPath =>
+    chemistryAssetPath('data/chemistry_unit2_build.json');
 
 /// CX-01 第 4、5 单元搭建题（X4-4 净水器、X5-1 供氧器）。
-const String unit45BuildAssetPath = 'assets/data/chemistry_unit4_5_build.json';
+String get unit45BuildAssetPath =>
+    chemistryAssetPath('data/chemistry_unit4_5_build.json');
 
 /// 一道搭建题（已校验）。
 class BuildQuestion {
@@ -160,7 +164,8 @@ Future<List<BuildQuestion>> loadUnit2Builds(AssetBundle bundle) async =>
     parseBuildQuestions(await bundle.loadString(unit2BuildAssetPath));
 
 /// CX-01：第 4 单元拖拽搭建（X4-1 过滤装置、X4-4 自制净水器）。
-const String unit4BuildAssetPath = 'assets/data/chemistry_unit4_build.json';
+String get unit4BuildAssetPath =>
+    chemistryAssetPath('data/chemistry_unit4_build.json');
 
 Future<List<BuildQuestion>> loadUnit4Builds(AssetBundle bundle) async =>
     parseBuildQuestions(await bundle.loadString(unit4BuildAssetPath));
@@ -168,7 +173,8 @@ Future<List<BuildQuestion>> loadUnit4Builds(AssetBundle bundle) async =>
 Future<List<BuildQuestion>> loadUnit45Builds(AssetBundle bundle) async =>
     parseBuildQuestions(await bundle.loadString(unit45BuildAssetPath));
 
-const String moreBuildAssetPath = 'assets/data/chemistry_more_build.json';
+String get moreBuildAssetPath =>
+    chemistryAssetPath('data/chemistry_more_build.json');
 
 /// 其余单元（B4-4、B6-1）搭建题（CX-01）。
 Future<List<BuildQuestion>> loadMoreBuilds(AssetBundle bundle) async =>

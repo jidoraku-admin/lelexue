@@ -3,13 +3,14 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show AssetBundle;
 
 import 'question.dart';
+import 'chemistry_edition.dart';
 
 /// 第一单元「仪器配对」题目数据加载（学科内玩法，1★ 识别，对应 k002 仪器与基本操作）。
 ///
-/// 题目数据位于 assets/data/unit1_match.json（0024：题目与内容一律数据化，不写成 Dart 常量）。
+/// 题目数据位于 assets/<版本>/<册>/data/unit1_match.json（0024：题目与内容一律数据化，不写成 Dart 常量）。
 /// 玩法代码（页面与计分）留在 lib/slices/u1_match/。原创题干与解释，不复制教材文字。
 /// 草稿：题目上线前需真人审核（#23 审核第 5 条）。
-const String u1MatchAssetPath = 'assets/data/unit1_match.json';
+String get u1MatchAssetPath => chemistryAssetPath('data/unit1_match.json');
 
 /// 一轮配对：仪器与用途各 n 项。
 class U1MatchRoundData {

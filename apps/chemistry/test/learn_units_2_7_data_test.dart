@@ -10,7 +10,7 @@ const _types = {'phenomenon', 'labdemo', 'card', 'check', 'keypoints'};
 
 void main() {
   for (var u = 2; u <= 7; u++) {
-    final raw = File('assets/learn/unit0$u.json').readAsStringSync();
+    final raw = File('assets/rj/g9a/learn/unit0$u.json').readAsStringSync();
     final data = jsonDecode(raw) as Map<String, dynamic>;
     final lessons = (data['lessons'] as List).cast<Map<String, dynamic>>();
 
@@ -32,10 +32,17 @@ void main() {
       test('每课 3–6 屏、类型合法、最后一屏是本课题要点', () {
         for (final l in lessons) {
           final screens = (l['screens'] as List).cast<Map<String, dynamic>>();
-          expect(screens.length, inInclusiveRange(3, 6), reason: '${l['lessonId']}');
+          expect(
+            screens.length,
+            inInclusiveRange(3, 6),
+            reason: '${l['lessonId']}',
+          );
           expect(screens.every((s) => _types.contains(s['type'])), isTrue);
           expect(screens.last['type'], 'keypoints');
-          expect(screens.every((s) => (s['text'] as String).isNotEmpty), isTrue);
+          expect(
+            screens.every((s) => (s['text'] as String).isNotEmpty),
+            isTrue,
+          );
         }
       });
 
@@ -44,7 +51,11 @@ void main() {
           final kp = (l['screens'] as List).last['keyPoints'] as List;
           expect(kp.length, inInclusiveRange(3, 5), reason: '${l['lessonId']}');
           for (final k in kp) {
-            expect((k as String).runes.length, lessThanOrEqualTo(40), reason: k);
+            expect(
+              (k as String).runes.length,
+              lessThanOrEqualTo(40),
+              reason: k,
+            );
           }
         }
       });

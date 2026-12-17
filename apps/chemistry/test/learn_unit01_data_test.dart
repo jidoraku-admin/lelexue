@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/lessons.dart';
 
 // C-IN-13：第一单元学习数据校验（测试运行目录为 apps/chemistry）。
-const _path = 'assets/learn/unit01.json';
+const _path = 'assets/rj/g9a/learn/unit01.json';
 const _types = {'phenomenon', 'labdemo', 'card', 'check', 'keypoints'};
 
 void main() {

@@ -3,10 +3,11 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show AssetBundle;
 
 import 'question.dart';
+import 'chemistry_edition.dart';
 
 /// 按课补题（C-IN-6 数据，C-IN-8 接入入口）：课 id → 该课补充的选择题。
-const String lessonQuestionsAssetPath =
-    'assets/data/chemistry_lesson_questions.json';
+String get lessonQuestionsAssetPath =>
+    chemistryAssetPath('data/chemistry_lesson_questions.json');
 
 Map<String, List<Question>> parseLessonQuestions(String raw) {
   final root = jsonDecode(raw);

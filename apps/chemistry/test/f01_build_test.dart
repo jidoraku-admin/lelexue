@@ -9,13 +9,14 @@ import 'package:shared/core/core.dart';
 import 'package:shared/game_kit/engines.dart';
 
 List<BuildQuestion> _load() => parseBuildQuestions(
-  File('assets/data/chemistry_unit2_build.json').readAsStringSync(),
+  File('assets/rj/g9a/data/chemistry_unit2_build.json').readAsStringSync(),
 );
 
 void main() {
   test('X4-4、X5-1 搭建题通过校验且引擎可完成', () {
     final qs = parseBuildQuestions(
-      File('assets/data/chemistry_unit4_5_build.json').readAsStringSync(),
+      File('assets/rj/g9a/data/chemistry_unit4_5_build.json')
+          .readAsStringSync(),
     );
     expect(qs.length, 2);
     for (final q in qs) {

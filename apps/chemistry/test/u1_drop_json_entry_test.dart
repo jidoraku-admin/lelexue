@@ -18,9 +18,9 @@ class _NoLearnBundle extends CachingAssetBundle {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('pubspec 已登记 assets/data/，数据文件可由资源包加载并解析', () async {
+  test('pubspec 已登记 assets/rj/g9a/data/，数据文件可由资源包加载并解析', () async {
     final pubspec = File('pubspec.yaml').readAsStringSync();
-    expect(pubspec, contains('assets/data/'));
+    expect(pubspec, contains('assets/rj/g9a/data/'));
     final fromBundle = await loadU1Drop(rootBundle);
     final fromFile = parseU1DropQuestions(
       File(u1DropAssetPath).readAsStringSync(),

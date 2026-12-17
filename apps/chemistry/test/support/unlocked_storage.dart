@@ -19,7 +19,7 @@ Future<ProgressStorage> unlockedStorage(UserId userId) async {
   final scoring = ChemistryScoring(userId: userId);
   final points = <String>{};
   for (var n = 1; n <= 7; n++) {
-    final f = File('assets/data/chemistry_unit${n}_questions.json');
+    final f = File('assets/rj/g9a/data/chemistry_unit${n}_questions.json');
     if (!f.existsSync()) continue;
     final root = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
     for (final set in root['sets'] as List) {

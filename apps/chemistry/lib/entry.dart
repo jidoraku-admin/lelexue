@@ -1,4 +1,5 @@
 import 'content/chemistry_assets.dart';
+import 'content/chemistry_edition.dart';
 
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
@@ -476,7 +477,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     final strayPoints = {
       for (final q in questions.sets.values.expand((l) => l))
         if (!owned.any((p) => q.knowledgePointId.endsWith('.$p')))
-          q.knowledgePointId.replaceFirst('chemistry.g9.v1.', ''),
+          chemistryShortId(q.knowledgePointId),
     }.toList();
     final stray = ChemistryLesson(
       'u${n.toString().padLeft(2, '0')}.other',
