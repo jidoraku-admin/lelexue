@@ -61,4 +61,24 @@ void main() {
       }
     });
   });
+
+  test('附录词头与词表一致，五方面汇总覆盖六个单元', () {
+    final ap = load('../../docs/data/english-pep-g3a-appendix-vocab.json');
+    final heads = (ap['headwords'] as List).cast<String>();
+    final all = <String>{};
+    (vocab['units'] as Map<String, dynamic>).forEach((_, list) {
+      for (final w in list as List) {
+        all.add(((w as Map)['en'] as String).trim().toLowerCase());
+      }
+    });
+    expect(heads.toSet(), all);
+    expect(heads.length, all.length);
+    expect(ap['status'], contains('not_checked'));
+    final fa = load('../../docs/data/english-pep-g3a-five-aspects.json');
+    final a = fa['aspects'] as Map<String, dynamic>;
+    for (final key in ['1_单词', '3_句型', '4_知识点']) {
+      expect((a[key] as Map).length, 6);
+    }
+    expect(fa['status'], contains('not_checked'));
+  });
 }
