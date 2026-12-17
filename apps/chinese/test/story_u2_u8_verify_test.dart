@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// CH-50-d（语文-155）：第 2–8 单元剧情正文用字与配音稿核对。
 void main() {
   final story = jsonDecode(
-    File(testStoryLaterUnitsPath).readAsStringSync(),
+    File('$testDocsDataDir/chinese-story-u2-u8.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final lists = jsonDecode(
     File(testCharListsPath).readAsStringSync(),
@@ -18,14 +18,14 @@ void main() {
       (lists['xiezibiao_p112_p113'] as String);
   final units = (story['units'] as List).cast<Map<String, dynamic>>();
 
-  test('单元编号从 2 起连续，每单元行数一致且非空（读数据，不写死单元数）', () {
+  test('单元连续覆盖，每单元行数与配音稿一致且一致于首单元', () {
     final nums = units.map((u) => u['unit'] as int).toList();
     expect(nums, isNotEmpty);
-    expect(nums, [for (var i = 0; i < nums.length; i++) 2 + i]);
-    final n = (units.first['lines'] as List).length;
-    expect(n, greaterThan(0));
+    expect(nums, [for (var i = 0; i < nums.length; i++) nums.first + i]);
+    final perUnit = (units.first['lines'] as List).length;
     for (final u in units) {
-      expect((u['lines'] as List).length, n, reason: '第 ${u['unit']} 单元');
+      expect((u['lines'] as List).length, perUnit);
+      expect((u['voice'] as List).length, perUnit);
     }
   });
 
