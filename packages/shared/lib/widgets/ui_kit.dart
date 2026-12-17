@@ -390,3 +390,43 @@ class SettlementFrame extends StatelessWidget {
     );
   }
 }
+
+/// 404 与「待接入」页：图标＋一句话＋「回首页」按钮，不显示技术字样（§4）。
+class ComingSoonView extends StatelessWidget {
+  const ComingSoonView({
+    super.key,
+    required this.title,
+    required this.onHome,
+    this.message = '这里还在准备中，先去别处玩玩吧',
+  });
+
+  final String title;
+  final String message;
+  final VoidCallback onHome;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text(title)),
+        body: UiContentFrame(
+          child: Padding(
+            padding: const EdgeInsets.all(UiTokens.pagePadding),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.construction_rounded, size: 72),
+                const SizedBox(height: 16),
+                Text(message,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 18)),
+                const SizedBox(height: 24),
+                PrimaryActionButton(
+                  key: const Key('coming-soon-home'),
+                  label: '回首页',
+                  onPressed: onHome,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+}
