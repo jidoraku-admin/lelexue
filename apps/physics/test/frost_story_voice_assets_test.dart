@@ -2,7 +2,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/story/frost_story.dart';
+import 'support/frost_story_fixture.dart';
+import 'package:lelexue_physics/story/story_data.dart';
 
 void main() {
   test('pubspec 登记第三章配音目录', () {
