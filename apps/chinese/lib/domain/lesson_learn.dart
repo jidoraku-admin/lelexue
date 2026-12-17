@@ -109,3 +109,25 @@ int? checkReplayTarget(LearnScreen s, int chosen, int currentIndex) {
   if (chosen == s.answerIndex) return null;
   return s.replayScreen ?? (currentIndex > 0 ? currentIndex - 1 : 0);
 }
+
+/// CH-66-e：课站点「学、练、闯」三盏灯是否点亮（单元地图展示用）。
+/// 学：已学（口径同 [lessonLearned]）；练：至少完成一个掌握步骤；闯：六个掌握步骤全部完成。
+class LessonLights {
+  const LessonLights({
+    required this.learn,
+    required this.practice,
+    required this.challenge,
+  });
+
+  final bool learn;
+  final bool practice;
+  final bool challenge;
+
+  int get lit => (learn ? 1 : 0) + (practice ? 1 : 0) + (challenge ? 1 : 0);
+}
+
+LessonLights lessonLightsOf(Set<String> done, int lesson) => LessonLights(
+  learn: lessonLearned(done, lesson),
+  practice: chineseLessonSteps.any((s) => lessonStepDone(done, lesson, s)),
+  challenge: chineseLessonSteps.every((s) => lessonStepDone(done, lesson, s)),
+);

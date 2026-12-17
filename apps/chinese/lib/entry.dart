@@ -744,7 +744,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
             onTap: () => setState(() => _lesson = l.no),
             trailing: () {
               final stars = _lessonStarsOf(data, l.no);
-              return stars > 0 ? '★' * stars : null;
+              final lights = lessonLightsOf(_done[_unit] ?? const {}, l.no);
+              final mark =
+                  '学${lights.learn ? '●' : '○'} '
+                  '练${lights.practice ? '●' : '○'} '
+                  '闯${lights.challenge ? '●' : '○'}';
+              return stars > 0 ? '$mark  ${'★' * stars}' : mark;
             }(),
           ),
       ],
