@@ -157,7 +157,12 @@ Widget buildSubjectEntry({
         createMinorStateTransport(sessionToken: sessionToken),
     progressSync:
         progressSync ??
-        ChineseProgressSync(userId: userId.value, sessionToken: sessionToken),
+        ChineseProgressSync(
+          userId: userId.value,
+          sessionToken: sessionToken,
+          edition: ed,
+          volume: vol,
+        ),
     clock: clock ?? DateTime.now,
   );
 }
@@ -323,7 +328,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
     _loadRounds(_unit);
     final storage = widget.storage;
     if (storage == null) return;
-    final pr = ChineseProgressRepository(storage, userId: widget.userId);
+    final pr = ChineseProgressRepository(
+      storage,
+      userId: widget.userId,
+      edition: widget.edition,
+      volume: widget.volume,
+    );
     final gr = ChineseGrowthRepository(storage, userId: widget.userId);
     _progressRepo = pr;
     _growthRepo = gr;
