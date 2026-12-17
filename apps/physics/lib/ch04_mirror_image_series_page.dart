@@ -1,4 +1,5 @@
 // 第四章「平面镜成像」观测关整关流程（PH-404）：预测并对照，再答 5 道小题，结算 2★。
+import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,6 +18,7 @@ class Ch04MirrorImageSeriesPage extends StatefulWidget {
 }
 
 class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
+  static String get _ttlName => PhysicsCatalog.current.unit(4).lessons[2].title;
   MirrorData? _data;
   Object? _error;
   bool _observed = false;
@@ -44,17 +46,17 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
 
   @override
   Widget build(BuildContext context) {
-    const title = '平面镜成像';
+    final title = PhysicsCatalog.current.unit(4).lessons[2].title;
     if (_error != null) {
       return Scaffold(
-        appBar: AppBar(title: const Text(title)),
+        appBar: AppBar(title: Text(title)),
         body: const Center(child: Text('关卡数据读取失败，请稍后再试。')),
       );
     }
     final d = _data;
     if (d == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text(title)),
+        appBar: AppBar(title: Text(title)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -84,7 +86,7 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
     if (_q >= d.questions.length) {
       final stars = mirrorStars(_predictionOk, _correct, d.questions.length);
       return Scaffold(
-        appBar: AppBar(title: const Text('平面镜成像 · 结算')),
+        appBar: AppBar(title: Text('$_ttlName · 结算')),
         body: Center(
           child: Text(
             '小题答对 $_correct / ${d.questions.length}，获得 $stars★',
@@ -95,7 +97,7 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
     }
     final q = d.questions[_q];
     return Scaffold(
-      appBar: AppBar(title: Text('平面镜成像 · 小题 ${_q + 1}/${d.questions.length}')),
+      appBar: AppBar(title: Text('$_ttlName · 小题 ${_q + 1}/${d.questions.length}')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
