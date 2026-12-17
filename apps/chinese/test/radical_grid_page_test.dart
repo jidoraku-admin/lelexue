@@ -73,6 +73,11 @@ void main() {
       await tester.pump();
     }
     expect(find.text('全部找到，太棒了！'), findsOneWidget);
+    expect(find.byKey(const ValueKey('session-summary')), findsOneWidget);
+    expect(
+      find.textContaining('这组你学会了 ${cfg.targets.length} 道题'),
+      findsOneWidget,
+    );
     expect(answers.where((a) => a.correct).length, cfg.targets.length);
     expect(answers.where((a) => !a.correct), isEmpty);
     expect(completed, 1);

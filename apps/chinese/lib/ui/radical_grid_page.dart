@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 
+import '../domain/streak.dart';
 import 'learn_page.dart';
 
 class RadicalGridPage extends StatefulWidget {
@@ -46,6 +47,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
   late List<GameItem> _cards;
   final Set<String> _picked = {};
   final Set<String> _wrong = {};
+  final _streak = Streak();
   String _feedback = '';
   bool _wrongNow = false;
 
@@ -64,6 +66,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
     _picked.clear();
     _wrong.clear();
     _wrongNow = false;
+    _streak.reset();
     _feedback = _hint;
   }
 
@@ -75,9 +78,11 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
       if (ok) {
         _picked.add(item.id);
         _wrongNow = false;
-        _feedback = '找对了：${item.prompt}';
+        _streak.hit();
+        _feedback = _streak.decorate('找对了：${item.prompt}');
       } else {
         _wrong.add(item.id);
+        _streak.miss();
         _wrongNow = true;
         _feedback = '「${item.prompt}」不是，再看看偏旁';
       }
@@ -196,6 +201,11 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(_engine.won ? '全部找到，太棒了！' : '没关系，先看一看讲解，再来一次'),
+        if (_engine.won)
+          Text(
+            _streak.summary(widget.config.targets.length),
+            key: const ValueKey('session-summary'),
+          ),
         const SizedBox(height: 12),
         if (!_engine.won) ...[
           const BackToLearnButton(kind: 'char'),
