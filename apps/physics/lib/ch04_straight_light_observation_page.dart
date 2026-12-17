@@ -35,7 +35,7 @@ class _Ch04StraightLightObservationPageState
     final level = _level;
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(4).title} · 光的直线传播（观测）'),
+        title: Text('${PhysicsCatalog.current.unit(4).title} · ${PhysicsCatalog.current.unit(4).lessons[0].title}（观测）'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
