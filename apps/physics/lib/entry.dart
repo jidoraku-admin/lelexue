@@ -262,7 +262,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   Widget _pageFor(SliceLevel level) {
     switch (level) {
       case SliceLevel.p1:
-        return Ch01Loader(builder: (_, q) => FirstSlicePage(questions: q.p1));
+        return Ch01Loader(builder: (_, q) => FirstSlicePage(questions: q.p1, knowledgePointId: q.p1KnowledgePointId));
       case SliceLevel.p2:
         return Ch01Loader(builder: (_, q) => P2SpeedPage(questions: q.p2));
       case SliceLevel.p3:
@@ -753,6 +753,12 @@ class _TelescopeLoader extends StatelessWidget {
 
 Widget _buildReflection(ReflectionData d) =>
     Ch04ReflectionObservationPage(data: d);
+ChoiceLevel _parseChoiceLevel(String s) =>
+    const ChoiceLevelLoader().parseLevel(s);
+Widget _buildTemperature(ChoiceLevel l) =>
+    Ch03TemperaturePage(questions: l.questions);
+Widget _buildLensConcept(ChoiceLevel l) =>
+    Ch05LensConceptPage(questions: l.questions);
 Widget _buildLens(LensData d) => Ch05LensImageObservationPage(data: d);
 
 /// 读取观测关 JSON 后进入页面；读取中显示进度，失败时提示。
@@ -820,7 +826,11 @@ final Map<String, Widget Function()> _pageRegistry = {
   'ch01_observation': () => const _Ch01ObservationLoader(),
   'ch02_pitch_observation': () => const Ch02PitchObservationPage(),
   'ch02_workshop_soundproof': () => const Ch02WorkshopSoundproofPage(),
-  'ch03_temperature': () => const Ch03TemperaturePage(),
+  'ch03_temperature': () => _AssetLoader<ChoiceLevel>(
+    asset: physicsData('ch03-temperature-concept.json'),
+    parse: _parseChoiceLevel,
+    pageOf: _buildTemperature,
+  ),
   'ch03_melting_series': () => const Ch03MeltingSeriesPage(),
   'ch03_boiling_observation': () => const Ch03BoilingObservationPage(),
   'ch03_sublimation': () => const Ch03SublimationPage(),
@@ -833,7 +843,11 @@ final Map<String, Widget Function()> _pageRegistry = {
   ),
   'ch04_mirror_image_series': () => const Ch04MirrorImageSeriesPage(),
   'ch04_refraction_series': () => const Ch04RefractionSeriesPage(),
-  'ch05_lens_concept': () => const Ch05LensConceptPage(),
+  'ch05_lens_concept': () => _AssetLoader<ChoiceLevel>(
+    asset: physicsData('ch05-lens-concept.json'),
+    parse: _parseChoiceLevel,
+    pageOf: _buildLensConcept,
+  ),
   'ch05_lens_image_observation': () => _AssetLoader<LensData>(
     asset: physicsData('ch05-observation-lens-image.json'),
     parse: parseLensData,

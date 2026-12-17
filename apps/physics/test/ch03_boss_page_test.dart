@@ -1,3 +1,4 @@
+import 'support/knowledge_fixture.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -8,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 Ch03BossQuestions _load() {
   final text = File('assets/pep/g8a/data/ch03-boss.json').readAsStringSync();
-  return Ch03BossQuestions.fromBank(const QuestionBankLoader().parse(text));
+  return Ch03BossQuestions.fromBank(const QuestionBankLoader().parse(text), knowledgeTable);
 }
 
 Future<void> _pump(WidgetTester tester, Ch03BossQuestions d) async {

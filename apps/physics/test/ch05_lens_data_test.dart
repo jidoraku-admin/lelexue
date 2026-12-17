@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/ch05_lens_concept_questions.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
 
 // 第五章概念关「透镜」数据（PH-501，决定 0024：题目走数据文件）。已于 PH-5L 登记 levels.json。
@@ -24,17 +23,6 @@ void main() {
       for (var i = 0; i < q.options.length; i++) {
         expect(q.judge(i), i == q.correctIndex, reason: q.prompt);
       }
-    }
-  });
-
-  test('数据文件与原 Dart 题目逐题一致（迁移无损）', () {
-    expect(level.questions.length, ch05LensConceptQuestions.length);
-    for (var i = 0; i < level.questions.length; i++) {
-      final a = level.questions[i];
-      final b = ch05LensConceptQuestions[i];
-      expect(a.prompt, b.prompt);
-      expect(a.options, b.options);
-      expect(a.correctIndex, b.correctIndex);
     }
   });
 

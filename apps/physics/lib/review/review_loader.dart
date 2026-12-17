@@ -6,27 +6,28 @@ import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/spaced_review/spaced_review.dart';
 
+import '../data/knowledge_points.dart';
 import '../data/question_bank.dart';
 import 'review_page.dart';
 import 'review_schedule_book.dart';
 import 'review_session.dart';
 
-/// 各章复习入口：标题、题库文件、知识点名称。
+/// 各章复习入口：标题、题库文件、单元码（知识点名称从知识点表按单元读取）。
 class ReviewChapter {
-  const ReviewChapter(this.title, this.asset, this.names);
+  const ReviewChapter(this.title, this.asset, this.unit);
 
   final String title;
   final String asset;
-  final Map<String, String> names;
+  final String unit;
 }
 
 List<ReviewChapter> get reviewChapters => <ReviewChapter>[
-  ReviewChapter('第一章 复习', ch01ReviewAsset, ch01KnowledgePointNames),
-  ReviewChapter('第二章 复习', ch02ReviewAsset, ch02KnowledgePointNames),
-  ReviewChapter('第三章 复习', ch03ReviewAsset, ch03KnowledgePointNames),
-  ReviewChapter('第四章 复习', ch04ReviewAsset, ch04KnowledgePointNames),
-  ReviewChapter('第五章 复习', ch05ReviewAsset, ch05KnowledgePointNames),
-  ReviewChapter('第六章 复习', ch06ReviewAsset, ch06KnowledgePointNames),
+  ReviewChapter('第一章 复习', ch01ReviewAsset, 'ch01'),
+  ReviewChapter('第二章 复习', ch02ReviewAsset, 'ch02'),
+  ReviewChapter('第三章 复习', ch03ReviewAsset, 'ch03'),
+  ReviewChapter('第四章 复习', ch04ReviewAsset, 'ch04'),
+  ReviewChapter('第五章 复习', ch05ReviewAsset, 'ch05'),
+  ReviewChapter('第六章 复习', ch06ReviewAsset, 'ch06'),
 ];
 
 /// 复习调度簿的持久化（scope 固定 review-book；读写失败时退回空簿，不影响复习）。
@@ -90,20 +91,23 @@ class ReviewLoader extends StatelessWidget {
       : ReviewBookRepository(storage!, userId: userId!);
 
   Future<ReviewSession> _load(BuildContext context) async {
-    final text = await DefaultAssetBundle.of(context).loadString(chapter.asset);
+    final bundle = DefaultAssetBundle.of(context);
+    final text = await bundle.loadString(chapter.asset);
     final bank = const QuestionBankLoader().parse(text);
-    var ids = chapter.names.keys.toList();
+    final table = await KnowledgePointRepository(bundle).load();
+    final names = table.namesOf(chapter.unit);
+    var ids = names.keys.toList();
     final repo = _repo;
     if (repo != null) {
       final book = await repo.load();
       final due = book
           .planToday(clock())
           .knowledgePointIds
-          .where(chapter.names.containsKey)
+          .where(names.containsKey)
           .toList();
       if (due.isNotEmpty) ids = due;
     }
-    return ReviewSelector(bank, names: chapter.names)
+    return ReviewSelector(bank, names: names)
         .build(DailyReviewPlan(knowledgePointIds: ids, overflow: 0));
   }
 

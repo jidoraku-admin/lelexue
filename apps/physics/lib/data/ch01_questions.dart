@@ -11,6 +11,7 @@ import '../p2_speed_questions.dart';
 import '../p3_uniform_questions.dart';
 import '../p4_frame_questions.dart';
 import 'choice_level.dart' show LevelFormatException;
+import 'knowledge_points.dart';
 import 'question_bank.dart';
 
 /// 第一章题库文件路径。
@@ -31,6 +32,7 @@ class Ch01Questions {
     required this.p4,
     required this.boss,
     required this.bossReserve,
+    this.p1KnowledgePointId = '',
   });
 
   final List<SliceQuestion> p1;
@@ -40,6 +42,9 @@ class Ch01Questions {
   final List<BossQuestion> boss;
   final Map<BossPoint, BossQuestion> bossReserve;
 
+  /// 第一关（P1）题目的知识点 id，来自题库数据。
+  final String p1KnowledgePointId;
+
   /// 从五个题库文件的内容构造（测试与资源读取共用）。
   factory Ch01Questions.fromBanks({
     required QuestionBank p1,
@@ -47,11 +52,12 @@ class Ch01Questions {
     required QuestionBank p3,
     required QuestionBank p4,
     required QuestionBank boss,
+    required KnowledgePointTable table,
   }) {
     final formal = <BossQuestion>[];
     final reserve = <BossPoint, BossQuestion>{};
     for (final it in boss.items) {
-      final q = _bossQuestion(it);
+      final q = _bossQuestion(it, table);
       if (it.params['role'] == 'reserve') {
         if (reserve.containsKey(q.point)) {
           throw LevelFormatException('${it.id} 的备用题知识点重复');
@@ -68,6 +74,8 @@ class Ch01Questions {
       p4: [for (final it in p4.items) _frame(it)],
       boss: formal,
       bossReserve: reserve,
+      p1KnowledgePointId:
+          p1.items.isEmpty ? '' : p1.items.first.knowledgePoint,
     );
   }
 
@@ -111,15 +119,14 @@ class Ch01Questions {
     return i;
   }
 
-  static BossQuestion _bossQuestion(BankItem it) {
-    final kp = it.knowledgePoint;
-    final point = switch (kp) {
-      'physics.g8.v1.u01.k001' => BossPoint.p1,
-      'physics.g8.v1.u01.k002' => BossPoint.p2,
-      'physics.g8.v1.u01.k003' => BossPoint.p3,
-      'physics.g8.v1.u01.k004' => BossPoint.p4,
-      _ => throw LevelFormatException('${it.id} 的知识点不属于第一章：$kp'),
-    };
+  static BossQuestion _bossQuestion(BankItem it, KnowledgePointTable table) {
+    final point = table.bossPoint(
+      itemId: it.id,
+      knowledgePointId: it.knowledgePoint,
+      unit: 'ch01',
+      values: BossPoint.values,
+      unitLabel: '第一章',
+    );
     return BossQuestion(
       it.stem,
       point: point,
@@ -138,6 +145,7 @@ class Ch01QuestionRepository {
 
   Future<Ch01Questions> load() async {
     final repo = QuestionBankRepository(bundle);
+    final table = await KnowledgePointRepository(bundle).load();
     final banks = await Future.wait([
       repo.load(Ch01Assets.p1),
       repo.load(Ch01Assets.p2),
@@ -151,6 +159,7 @@ class Ch01QuestionRepository {
       p3: banks[2],
       p4: banks[3],
       boss: banks[4],
+      table: table,
     );
   }
 }
