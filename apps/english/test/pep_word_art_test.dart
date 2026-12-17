@@ -26,7 +26,9 @@ const _words = [
   'six', 'seven', 'eight', 'nine', 'ten', //
   'book', 'bag', 'hamburger', 'hot_dog', 'chicken', 'noodles', //
   'sun', 'moon', 'star', 'cow', 'horse', 'sheep', //
-  'pet', 'animal', 'nest', 'sing', 'play', 'dig',
+  'pet', 'animal', 'nest', 'sing', 'play', 'dig', //
+  'tomato', 'potato', 'soup', 'drink', 'fruit', //
+  'vegetable', 'food', 'dinner', 'friend', 'dad',
 ];
 
 void main() {

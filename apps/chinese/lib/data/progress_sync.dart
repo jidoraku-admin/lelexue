@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:shared/core/subject_code.dart';
+import 'package:shared/progress/progress_pull.dart';
 
 import 'asset_paths.dart';
 import 'mastery_sender.dart';
@@ -68,6 +70,44 @@ class ChineseProgressSync {
     if (!enabled) return Future.value();
     _pending[unit] = {...steps};
     return flush();
+  }
+
+  /// 进度取回（CH-67，S-53-a）：返回服务端各单元已完成步骤（只含 [units] 中的单元）。
+  ///
+  /// 无令牌、地址未配置、断网、401 等一律返回空表，不抛出；兼容旧码 `chinese:u<N>`（仅缺省册）。
+  /// 同一单元新旧码并存时步骤取并集。
+  Future<Map<int, Set<String>>> pull(Iterable<int> units) async {
+    final base = _base;
+    if (base == null || sessionToken == null) return const {};
+    final client = ProgressPullClient(
+      subject: SubjectCode.chinese,
+      baseUrl: Uri.parse(base),
+      tokenOf: sessionToken!,
+      httpGet: (uri, headers) async {
+        final r = await _client
+            .get(uri, headers: headers)
+            .timeout(const Duration(seconds: 10));
+        return (status: r.statusCode, body: r.body);
+      },
+    );
+    final res = await client.pull();
+    if (res.status != ProgressPullStatus.ok) return const {};
+    final isDefault =
+        edition == defaultChineseEdition && volume == defaultChineseVolume;
+    final byCode = <String, int>{};
+    for (final u in units) {
+      byCode[chineseProgressUnitCode(u, edition: edition, volume: volume)
+          .substring('chinese:'.length)] = u;
+      if (isDefault) byCode[legacyChineseProgressUnitCode(u).substring('chinese:'.length)] = u;
+    }
+    final out = <int, Set<String>>{};
+    for (final s in res.snapshots) {
+      final unit = byCode[s.unit];
+      final steps = s.progress['completedSteps'];
+      if (unit == null || steps is! List) continue;
+      (out[unit] ??= {}).addAll(steps.whereType<String>());
+    }
+    return out;
   }
 
   Future<void> flush() async {
