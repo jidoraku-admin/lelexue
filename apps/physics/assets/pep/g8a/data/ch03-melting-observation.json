@@ -8,7 +8,14 @@
     "finish": "结算",
     "questionTitle": "小题 {n}",
     "correct": "回答正确。",
-    "wrongTemplate": "回答不对，正确答案：{answer}。"
+    "wrongTemplate": "回答不对，正确答案：{answer}。",
+    "observeSuffix": "（观测）",
+    "promptTemplate": "灯灯：匀速加热{substance}，熔化过程中温度会怎样变化？（情境为界面模拟）",
+    "predictionTemplate": "你的预测：{label}。",
+    "step": "前进 1 分钟",
+    "minuteTemplate": "第 {minute} 分钟：{temp} ℃，状态：{state}",
+    "compare": "对照预测",
+    "plateau": "平台段：温度不变"
   },
   "curves": [
     {

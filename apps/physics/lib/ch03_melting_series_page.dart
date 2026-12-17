@@ -103,6 +103,7 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
             child: Ch03MeltingObservationPage(
               key: ValueKey('melt-round-$_round'),
               curve: curves[_round],
+              ui: _ui,
               onCompared: (ok) {
                 if (ok) _correct++;
                 setState(() => _roundDone = true);
