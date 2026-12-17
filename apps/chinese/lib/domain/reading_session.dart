@@ -67,12 +67,14 @@ class ReadingData {
 /// 单次作答的结果。
 enum ReadingOutcome { correct, wrong }
 
-/// 阅读选择题的答题状态：答错可立即重选，答对进入下一题。
+/// 阅读选择题的答题状态：答对进入下一题；答错先翻讲解，点「继续」后该题移到队尾再出一次（CH-RV-92 A2）。
 class ReadingSession {
   ReadingSession(this.data);
 
   final ReadingData data;
+  late final List<ReadingQuestion> _queue = List.of(data.questions);
   int _index = 0;
+  bool _wrongPending = false;
 
   int get total => data.questions.length;
 
@@ -81,17 +83,28 @@ class ReadingSession {
 
   bool get isComplete => _index >= total;
 
-  /// 当前题；全部答完后为 null。
-  ReadingQuestion? get current => isComplete ? null : data.questions[_index];
+  /// 当前题刚答错、等待「继续」。
+  bool get wrongPending => _wrongPending;
 
-  /// 选择第 [optionIndex] 个选项。全部答完后调用无效并返回 wrong。
+  /// 当前题；全部答完后为 null。
+  ReadingQuestion? get current => isComplete ? null : _queue[_index];
+
+  /// 答错讲解点「继续」：当前题移到队尾，下一题上来；该题答对才算过。
+  void continueAfterWrong() {
+    if (!_wrongPending) return;
+    _wrongPending = false;
+    _queue.add(_queue.removeAt(_index));
+  }
+
+  /// 选择第 [optionIndex] 个选项。全部答完或等待「继续」时调用无效并返回 wrong。
   ReadingOutcome pick(int optionIndex) {
     final q = current;
-    if (q == null) return ReadingOutcome.wrong;
+    if (q == null || _wrongPending) return ReadingOutcome.wrong;
     if (optionIndex == q.answerIndex) {
       _index++;
       return ReadingOutcome.correct;
     }
+    _wrongPending = true;
     return ReadingOutcome.wrong;
   }
 }

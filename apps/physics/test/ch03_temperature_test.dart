@@ -10,11 +10,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 void main() {
+  late ChoiceLevel ch03TemperatureLevel;
   late List<ChoiceQuestion> ch03TemperatureQuestions;
   setUpAll(() {
-    ch03TemperatureQuestions = const ChoiceLevelLoader()
-        .parseLevel(File('assets/pep/g8a/data/ch03-temperature-concept.json').readAsStringSync())
-        .questions;
+    ch03TemperatureLevel = const ChoiceLevelLoader()
+        .parseLevel(File('assets/pep/g8a/data/ch03-temperature-concept.json').readAsStringSync());
+    ch03TemperatureQuestions = ch03TemperatureLevel.questions;
   });
 
   test('第三章概念关「温度」共 5 题，每题选项不重复且答案在范围内', () {
@@ -57,7 +58,11 @@ void main() {
   });
 
   testWidgets('选错给出追问，且只能作答一次', (tester) async {
-    await tester.pumpWidget(MaterialApp(home: Ch03TemperaturePage(questions: ch03TemperatureQuestions)));
+    await tester.pumpWidget(MaterialApp(home: Ch03TemperaturePage(
+      questions: ch03TemperatureQuestions,
+      correctFeedback: ch03TemperatureLevel.correctFeedback,
+      wrongFeedback: ch03TemperatureLevel.wrongFeedback,
+    )));
     expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
 
     final q = ch03TemperatureQuestions.first;
