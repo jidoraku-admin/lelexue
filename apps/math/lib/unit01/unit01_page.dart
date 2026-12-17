@@ -98,6 +98,9 @@ class _Unit01PageState extends State<Unit01Page> {
   /// 连击：连续一次答对的题数（答错归零；不闪烁、无倒计时，0043）。
   int _streak = 0;
 
+  /// 连续答错题数（只数首次作答；答对归零）。达 2 提示「先看一遍学习」。
+  int _wrongRun = 0;
+
   /// 本组已答对的题号（「本次学会了」小结用）。
   final Set<String> _learned = {};
 
@@ -245,6 +248,7 @@ class _Unit01PageState extends State<Unit01Page> {
     }
     if (!_recorded && !isRetry) {
       _streak = correct ? _streak + 1 : 0;
+      _wrongRun = correct ? 0 : _wrongRun + 1;
       _recorded = true;
       final tracker = _applyPhase ? _applyTracker : _tracker;
       tracker.record(item.id, correct);
@@ -462,6 +466,16 @@ class _Unit01PageState extends State<Unit01Page> {
                   ),
                 ),
               const SizedBox(height: 8),
+              if (!_solved &&
+                  _wrongRun >= 2 &&
+                  widget.learnLesson != null &&
+                  widget.onBackToLearn != null) ...[
+                const Text(
+                  '连着两题没答对，先看一遍学习再来，不着急。',
+                  key: Key('wrong-run-hint'),
+                ),
+                const SizedBox(height: 8),
+              ],
               if (!_solved &&
                   widget.learnLesson != null &&
                   widget.onBackToLearn != null) ...[
