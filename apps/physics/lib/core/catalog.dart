@@ -2,6 +2,7 @@
 // 代码不写死版本、册别、单元名与课名。换册只换数据与目录文件。
 import 'dart:convert';
 
+import 'editions.dart';
 import 'physics_assets.dart';
 
 /// 一课。
@@ -82,9 +83,23 @@ class PhysicsCatalog {
   /// 测试或入口注入。
   static set current(PhysicsCatalog c) => _current = c;
 
+  /// 仅供测试：清空已加载目录。
+  static void resetForTest() => _current = null;
+
+  /// 加载目录；[edition]/[volume] 经 editions.json 解析目录文件，缺省或不可用时回落默认册。
   static Future<PhysicsCatalog> ensureLoaded({
+    String? edition,
+    String? volume,
     Future<String> Function(String asset) read = loadPhysicsString,
-  }) async => _current ??= parse(await read(catalogAsset));
+  }) async {
+    if (_current != null) return _current!;
+    final editions = PhysicsEditions.parse(
+      await read(PhysicsEditions.editionsAsset),
+    );
+    return _current ??= parse(
+      await read(editions.catalogAsset(edition, volume)),
+    );
+  }
 
   static PhysicsCatalog parse(String source) {
     final m = jsonDecode(source) as Map<String, dynamic>;
