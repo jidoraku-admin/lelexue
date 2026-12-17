@@ -3,11 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/stage.dart';
 import 'package:shared/core/user_id.dart';
+import 'package:shared/progress/progress_pull.dart';
 import 'package:shared/playtime/playtime_config_source.dart';
 
 import 'data/analytics_startup.dart';
 import 'data/english_assets.dart';
 import 'data/mastery_sender.dart';
+import 'data/progress_pull_scope.dart';
 import 'data/progress_sync_scope.dart';
 import 'domain/identity_service_config.dart';
 import 'domain/screen_time_limit.dart';
@@ -30,7 +32,12 @@ Widget buildSubjectEntry({
   Stage? stage,
   PlaytimeConfigSource? playtimeConfigSource,
   String? Function()? sessionToken,
+  ProgressPullClient? progressPullClient,
 }) {
+  final progressUploader = createProgressUploader(
+    userId: () => userId.value,
+    sessionToken: sessionToken,
+  );
   // hub 以包依赖引用英语时，资源在 packages/lelexue_english/ 下（见 data/english_assets.dart）。
   return withEnglishAssets(
     EnglishSession(
@@ -45,17 +52,21 @@ Widget buildSubjectEntry({
           transport: createMinorStateTransport(sessionToken: sessionToken),
           // 从 hub 进入时也上传进度（契约 9.3）；无令牌只存本地。
           child: ProgressSyncScope(
-            uploader: createProgressUploader(
-              userId: () => userId.value,
-              sessionToken: sessionToken,
-            ),
+            uploader: progressUploader,
             userId: () => userId.value,
-            child: _HubEntry(
-              onExit: onExit,
-              userId: userId,
-              source:
-                  playtimeConfigSource ??
-                  createPlaytimeConfigSource(sessionToken: sessionToken),
+            // 进入学科后取回服务端进度并合并（EN-T-257，契约第 10 节）；无令牌不发请求。
+            child: ProgressPullScope(
+              client:
+                  progressPullClient ??
+                  createProgressPullClient(sessionToken: sessionToken),
+              uploader: progressUploader,
+              child: _HubEntry(
+                onExit: onExit,
+                userId: userId,
+                source:
+                    playtimeConfigSource ??
+                    createPlaytimeConfigSource(sessionToken: sessionToken),
+              ),
             ),
           ),
         ),

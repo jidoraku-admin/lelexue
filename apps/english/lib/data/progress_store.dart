@@ -47,6 +47,21 @@ class ProgressStore {
     await prefs.setBool(dirtyKey, true);
   }
 
+  /// 写入取回合并后的进度（EN-T-257）。
+  /// [pendingUpload] 为 true 时置「待同步」标记，否则保持原标记。
+  Future<void> saveMerged(
+    Progress progress, {
+    required bool pendingUpload,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    final current = prefs.getString(key);
+    if (current != null && _parse(current) != null) {
+      await prefs.setString(backupKey, current);
+    }
+    await prefs.setString(key, jsonEncode(progress.toJson()));
+    if (pendingUpload) await prefs.setBool(dirtyKey, true);
+  }
+
   /// 是否有尚未同步的本地改动。
   Future<bool> hasPendingSync() async {
     final prefs = await SharedPreferences.getInstance();
