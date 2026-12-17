@@ -10,7 +10,7 @@ void main() {
 
   setUpAll(() {
     level = loader.parseLevel(
-      File('assets/data/ch02-sound-concept.json').readAsStringSync(),
+      File('assets/pep/g8a/data/ch02-sound-concept.json').readAsStringSync(),
     );
   });
 
@@ -40,7 +40,7 @@ void main() {
 
   test('已登记在 levels.json', () {
     final index = loader.parseIndex(
-      File('assets/data/levels.json').readAsStringSync(),
+      File('assets/pep/g8a/data/levels.json').readAsStringSync(),
     );
     expect(index.any((e) => e.id == 'ch02-sound-concept'), isTrue);
   });

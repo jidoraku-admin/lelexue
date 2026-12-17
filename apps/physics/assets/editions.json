@@ -11,7 +11,7 @@
         {
           "code": "g8a",
           "name": "八年级上册",
-          "catalog": "assets/data/catalog.json",
+          "catalog": "assets/pep/g8a/data/catalog.json",
           "status": "published"
         }
       ]

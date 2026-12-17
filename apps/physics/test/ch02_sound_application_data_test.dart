@@ -10,7 +10,7 @@ void main() {
 
   test('第二章应用关数据：10 题，判题只认正确选项', () {
     final level = loader.parseLevel(
-      File('assets/data/ch02-sound-application.json').readAsStringSync(),
+      File('assets/pep/g8a/data/ch02-sound-application.json').readAsStringSync(),
     );
     expect(level.id, 'ch02-sound-application');
     expect(level.questions.length, 10);
@@ -23,7 +23,7 @@ void main() {
 
   test('第二章应用关已登记 levels.json（PH-2L）', () {
     final index = loader.parseIndex(
-      File('assets/data/levels.json').readAsStringSync(),
+      File('assets/pep/g8a/data/levels.json').readAsStringSync(),
     );
     expect(index.any((e) => e.id == 'ch02-sound-application'), isTrue);
   });
@@ -31,7 +31,7 @@ void main() {
   // PH-IN-9：按课补题，二/3、二/4 各不少于 5 题。
   test('第二章应用关按课拆分：ch02-l3、ch02-l4 各不少于 5 题', () {
     final root = jsonDecode(
-            File('assets/data/ch02-sound-application.json').readAsStringSync())
+            File('assets/pep/g8a/data/ch02-sound-application.json').readAsStringSync())
         as Map<String, dynamic>;
     final qs = (root['questions'] as List).cast<Map<String, dynamic>>();
     for (final l in ['ch02-l3', 'ch02-l4']) {

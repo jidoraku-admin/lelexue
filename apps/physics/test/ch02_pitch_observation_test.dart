@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
 List<PitchScenario> _loadData() => parsePitchScenarios(
-  File('assets/data/ch02-pitch-observation.json').readAsStringSync(),
+  File('assets/pep/g8a/data/ch02-pitch-observation.json').readAsStringSync(),
 );
 
 void main() {

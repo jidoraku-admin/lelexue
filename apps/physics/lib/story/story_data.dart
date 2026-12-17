@@ -1,4 +1,4 @@
-// 动画故事数据解析（PH-IN-24 E2：故事脚本在 assets/data/story-*.json，不在 Dart 里）。
+// 动画故事数据解析（PH-IN-24 E2：故事脚本在 assets/pep/g8a/data/story-*.json，不在 Dart 里）。
 // 镜头渲染保留在 race_story.dart / concept_player.dart。
 import 'dart:convert';
 
@@ -70,21 +70,21 @@ String _str(Object? v, String where) {
 }
 
 /// 回声山谷故事文件（第二章，PH-206）。
-const echoStoryAsset = 'assets/data/story-ch02-echo.json';
+String get echoStoryAsset => physicsData('story-ch02-echo.json');
 
 /// 读取回声山谷故事的全部段（读取或格式失败时抛异常）。
 Future<List<StorySegment>> loadEchoStory() async =>
     parseStorySegments(await loadPhysicsString(echoStoryAsset));
 
 /// 雾凇工坊故事文件（第三章，PH-306）。
-const frostStoryAsset = 'assets/data/story-ch03-frost.json';
+String get frostStoryAsset => physicsData('story-ch03-frost.json');
 
 /// 读取雾凇工坊故事的全部段（读取或格式失败时抛异常）。
 Future<List<StorySegment>> loadFrostStory() async =>
     parseStorySegments(await loadPhysicsString(frostStoryAsset));
 
 /// 宝石称重故事文件（第六章，PH-605）。
-const gemStoryAsset = 'assets/data/story-ch06-gem.json';
+String get gemStoryAsset => physicsData('story-ch06-gem.json');
 
 /// 读取宝石称重故事的全部段（读取或格式失败时抛异常）。
 Future<List<StorySegment>> loadGemStory() async =>
@@ -95,14 +95,14 @@ String frostVoiceAsset(String shotState) =>
     'assets/voice/ch3/${shotState.toLowerCase()}.mp3';
 
 /// 显微花园故事文件（第五章，PH-504）。
-const gardenStoryAsset = 'assets/data/story-ch05-garden.json';
+String get gardenStoryAsset => physicsData('story-ch05-garden.json');
 
 /// 读取显微花园故事的全部段（读取或格式失败时抛异常）。
 Future<List<StorySegment>> loadGardenStory() async =>
     parseStorySegments(await loadPhysicsString(gardenStoryAsset));
 
 /// 镜子迷宫故事文件（第四章，PH-406）。
-const mirrorMazeStoryAsset = 'assets/data/story-ch04-mirror-maze.json';
+String get mirrorMazeStoryAsset => physicsData('story-ch04-mirror-maze.json');
 
 /// 读取镜子迷宫故事的全部段（读取或格式失败时抛异常）。
 Future<List<StorySegment>> loadMirrorMazeStory() async =>

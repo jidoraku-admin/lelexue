@@ -1,4 +1,5 @@
 // 学习关播放（PH-IN-15）：一屏一件事，可暂停重看；小检查答错只重放对应屏，不出失败画面。
+import '../core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../ch01_observation.dart';
@@ -220,7 +221,7 @@ class _Ch01SimEmbed extends StatelessWidget {
   Widget build(BuildContext context) {
     return FutureBuilder<List<ObservationScenario>>(
       future: DefaultAssetBundle.of(context)
-          .loadString('assets/data/ch01_observation.json')
+          .loadString(physicsData('ch01_observation.json'))
           .then(parseObservationScenarios),
       builder: (context, snap) {
         if (snap.hasData && snap.data!.isNotEmpty) {

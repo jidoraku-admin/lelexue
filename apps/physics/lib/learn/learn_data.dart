@@ -105,7 +105,7 @@ Future<Map<String, LearnLesson>> loadLearnData({
   for (var ch = 1; ch <= PhysicsCatalog.current.unitCount; ch++) {
     final name = PhysicsCatalog.current.unitKey(ch);
     try {
-      final raw = await read('assets/learn/$name.json');
+      final raw = await read(physicsLearn('$name.json'));
       for (final l in parseLearnChapter(raw)) {
         out[l.lessonId] = l;
       }
