@@ -23,7 +23,7 @@ void main() {
     }
   });
 
-  test('答错可重选，答对进入下一题，全部答完后不再变化', () {
+  test('答错翻讲解、继续后队尾再出，答对进入下一题，全部答完后不再变化', () {
     final data = loadReading();
     final session = ReadingSession(data);
     expect(session.solvedCount, 0);
@@ -31,14 +31,21 @@ void main() {
     final first = session.current!;
     final wrong = (first.answerIndex + 1) % first.options.length;
     expect(session.pick(wrong), ReadingOutcome.wrong);
+    expect(session.wrongPending, isTrue);
     expect(session.current!.id, first.id);
+    // 等待「继续」时选项无效。
+    expect(session.pick(first.answerIndex), ReadingOutcome.wrong);
+    expect(session.solvedCount, 0);
 
-    expect(session.pick(first.answerIndex), ReadingOutcome.correct);
-    expect(session.solvedCount, 1);
-
-    for (var i = session.solvedCount; i < session.total; i++) {
+    // A2：继续后该题移到队尾，其余题答完后该题再出，答对才算过。
+    session.continueAfterWrong();
+    expect(session.wrongPending, isFalse);
+    expect(session.current!.id, isNot(first.id));
+    while (session.current!.id != first.id) {
       session.pick(session.current!.answerIndex);
     }
+    expect(session.solvedCount, session.total - 1);
+    expect(session.pick(first.answerIndex), ReadingOutcome.correct);
     expect(session.isComplete, isTrue);
     expect(session.current, isNull);
     expect(session.pick(0), ReadingOutcome.wrong);
