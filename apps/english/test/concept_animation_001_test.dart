@@ -6,8 +6,8 @@ import 'package:lelexue_english/domain/concept_animation_001.dart';
 import 'package:lelexue_english/domain/story_player.dart';
 
 void main() {
-  test('问候时段动画 50 秒且通过验收', () {
-    expect(concept001Segment.total, const Duration(seconds: 50));
+  test('问候时段动画 45 秒且通过验收', () {
+    expect(concept001Segment.total, const Duration(seconds: 45));
     expect(validateConcept001(concept001Segment), isEmpty);
   });
 
