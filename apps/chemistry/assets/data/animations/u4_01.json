@@ -1,0 +1,45 @@
+{
+  "animKey": "u4_01",
+  "title": "自来水怎样变干净",
+  "safetyStates": [
+    "S4"
+  ],
+  "safetyText": "安全提示：蒸馏加热时要注意安全，不用火焰示范",
+  "scenes": [
+    {
+      "state": "S0",
+      "seconds": 6,
+      "caption": "河水怎样变成能喝的水？我们一步步来。"
+    },
+    {
+      "state": "S1",
+      "seconds": 8,
+      "caption": "先静置，大颗粒会沉到底部。"
+    },
+    {
+      "state": "S2",
+      "seconds": 10,
+      "caption": "过滤要一贴二低三靠，滤纸上留下不溶的杂质。"
+    },
+    {
+      "state": "S3",
+      "seconds": 8,
+      "caption": "活性炭能吸附色素和异味。"
+    },
+    {
+      "state": "S4",
+      "seconds": 8,
+      "caption": "蒸馏得到的水最纯，加热时要注意安全。"
+    },
+    {
+      "state": "S5",
+      "seconds": 8,
+      "caption": "沉降、过滤、吸附、蒸馏，净化程度一步比一步高。"
+    },
+    {
+      "state": "END",
+      "seconds": 6,
+      "caption": "现在你可以自己搭一个小净水器了。"
+    }
+  ]
+}
