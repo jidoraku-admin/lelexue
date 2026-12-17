@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -61,6 +62,18 @@ void main() {
     await tester.pump();
     expect(find.textContaining('预测正确'), findsOneWidget);
     expect(find.textContaining('虚像'), findsOneWidget);
+  });
+
+  test('观测页文案来自数据，缺键解析即报错', () {
+    expect(data.text('moveHint'), '移动蜡烛（至少试 2 档）：');
+    expect(data.text('optionLabel', {'letter': 'A', 'cm': 10}), 'A：10 厘米');
+    expect(mirrorConclusion(true, data), startsWith('预测正确。'));
+    expect(mirrorConclusion(false, data), contains('想一想'));
+    final src = File('assets/pep/g8a/data/ch04-observation-mirror-image.json')
+        .readAsStringSync();
+    final j = jsonDecode(src) as Map<String, dynamic>;
+    (j['texts'] as Map<String, dynamic>).remove('concWrong');
+    expect(() => parseMirrorData(jsonEncode(j)), throwsFormatException);
   });
 
   test('星级：预测与小题各 1★', () {

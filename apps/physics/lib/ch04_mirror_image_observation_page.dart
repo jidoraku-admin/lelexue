@@ -35,12 +35,15 @@ class _Ch04MirrorImageObservationPageState
     final first = d.readingFor(d.distances.first);
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(4).title} · ${PhysicsCatalog.current.unit(4).lessons[2].title}（观测）'),
+        title: Text(
+          '${PhysicsCatalog.current.unit(4).title} · '
+          '${d.text('obsTitle', {'title': PhysicsCatalog.current.unit(4).lessons[2].title})}',
+        ),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('灯灯：蜡烛立在镜前 ${first.object} 厘米处。先预测像在镜后多远，提交后不可更改。（情境为界面模拟）'),
+          Text(d.text('obsIntro', {'object': first.object})),
           Wrap(
             spacing: 8,
             children: [
@@ -50,20 +53,25 @@ class _Ch04MirrorImageObservationPageState
                   onPressed: _guess != null
                       ? null
                       : () => setState(() => _guess = a),
-                  child: Text('${String.fromCharCode(65 + i)}：$a 厘米'),
+                  child: Text(
+                    d.text('optionLabel', {
+                      'letter': String.fromCharCode(65 + i),
+                      'cm': a,
+                    }),
+                  ),
                 ),
             ],
           ),
           if (_guess != null) ...[
             const SizedBox(height: 12),
-            const Text('移动蜡烛（至少试 2 档）：'),
+            Text(d.text('moveHint')),
             Wrap(
               spacing: 8,
               children: [
                 for (final a in d.distances)
                   ChoiceChip(
                     key: Key('mirror-set-$a'),
-                    label: Text('$a 厘米'),
+                    label: Text(d.text('cmLabel', {'cm': a})),
                     selected: _distance == a,
                     onSelected: _compared
                         ? null
@@ -89,8 +97,10 @@ class _Ch04MirrorImageObservationPageState
                 ),
               ),
               Text(
-                '读数：物到镜面 ${d.readingFor(_distance!).object} 厘米，'
-                '像到镜面 ${d.readingFor(_distance!).image} 厘米',
+                d.text('readingTemplate', {
+                  'object': d.readingFor(_distance!).object,
+                  'image': d.readingFor(_distance!).image,
+                }),
               ),
             ],
             ElevatedButton(
@@ -103,7 +113,7 @@ class _Ch04MirrorImageObservationPageState
                       );
                     }
                   : null,
-              child: const Text('对照预测'),
+              child: Text(d.text('compare')),
             ),
           ],
           if (_compared)

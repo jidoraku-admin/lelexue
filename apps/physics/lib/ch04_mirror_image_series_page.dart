@@ -20,6 +20,8 @@ class Ch04MirrorImageSeriesPage extends StatefulWidget {
 
 class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
   static String get _ttlName => PhysicsCatalog.current.unit(4).lessons[2].title;
+  /// 数据读不到时无法取文案，使用这条兜底提示。
+  static const _loadFailedFallback = '关卡数据读取失败，请稍后再试。';
   MirrorData? _data;
   Object? _error;
   bool _observed = false;
@@ -51,7 +53,7 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
     if (_error != null) {
       return Scaffold(
         appBar: AppBar(title: Text(title)),
-        body: const Center(child: Text('关卡数据读取失败，请稍后再试。')),
+        body: const Center(child: Text(_loadFailedFallback)),
       );
     }
     final d = _data;
