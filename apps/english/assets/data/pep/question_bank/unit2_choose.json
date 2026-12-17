@@ -1,0 +1,477 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u02",
+ "itemType": "choose",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u02.ch001",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你要向新朋友介绍自己的妈妈，应该说："
+   },
+   "options": [
+    {
+     "text": "This is my mum."
+    },
+    {
+     "text": "Is this your mum?"
+    },
+    {
+     "text": "I have a mum."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "介绍家人用 This is my ___.，这里是 This is my mum."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u02.ch002",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "指着爷爷向朋友介绍，应该说："
+   },
+   "options": [
+    {
+     "text": "This is my grandma."
+    },
+    {
+     "text": "This is my grandpa."
+    },
+    {
+     "text": "This is my dad."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "grandpa 是爷爷，所以说 This is my grandpa."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u02.ch003",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "第一次见到朋友的妈妈，礼貌的问候是："
+   },
+   "options": [
+    {
+     "text": "Nice to meet you."
+    },
+    {
+     "text": "Me too."
+    },
+    {
+     "text": "No, it's my cousin."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "初次见面说 Nice to meet you."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u02.ch004",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "dad 的中文意思是："
+   },
+   "options": [
+    {
+     "text": "妈妈"
+    },
+    {
+     "text": "爸爸"
+    },
+    {
+     "text": "姐姐"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "dad 是 father 的口语说法，意思是爸爸。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u02.ch005",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想确认旁边的男孩是不是你的哥哥，应该问："
+   },
+   "options": [
+    {
+     "text": "Is this your brother?"
+    },
+    {
+     "text": "This is my brother."
+    },
+    {
+     "text": "Nice to meet you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "确认是不是某人用 Is this your ___?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.ch006",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "别人问 Is this your sister?，其实她是你的表姐，应该答："
+   },
+   "options": [
+    {
+     "text": "Yes, it is."
+    },
+    {
+     "text": "No, it's my cousin."
+    },
+    {
+     "text": "Nice to meet you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "不是就说 No, it's my ___.，这里是 cousin。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.ch007",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "别人问 Is that your brother?，他确实是你的弟弟，应该答："
+   },
+   "options": [
+    {
+     "text": "No, it's my aunt."
+    },
+    {
+     "text": "Yes, it is."
+    },
+    {
+     "text": "This is my uncle."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "是的就说 Yes, it is."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.ch008",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你想说「我有一个叔叔」，应该说："
+   },
+   "options": [
+    {
+     "text": "I have an uncle."
+    },
+    {
+     "text": "Is this your uncle?"
+    },
+    {
+     "text": "No, it's my uncle."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "说自己有什么亲人用 I have a/an ___.，uncle 前用 an。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.ch009",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "aunt 的中文意思是："
+   },
+   "options": [
+    {
+     "text": "阿姨；姑姑"
+    },
+    {
+     "text": "叔叔"
+    },
+    {
+     "text": "宝宝"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "aunt 指阿姨、姑姑等女性长辈。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.ch010",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "画家庭树时，先向大家介绍自己的爸爸，应该说："
+   },
+   "options": [
+    {
+     "text": "This is my dad."
+    },
+    {
+     "text": "Is this your dad?"
+    },
+    {
+     "text": "Yes, it is."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "介绍用 This is my ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u02.ch011",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "同学指着照片，你想确认是不是他的姐姐，应该说："
+   },
+   "options": [
+    {
+     "text": "This is my sister."
+    },
+    {
+     "text": "Is this your sister?"
+    },
+    {
+     "text": "I have a sister."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "提问确认用 Is this your ___?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u02.ch012",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "问句 Is this your cousin? 的回答，哪一句是「不是，是我的叔叔」？"
+   },
+   "options": [
+    {
+     "text": "Yes, it is."
+    },
+    {
+     "text": "No, it's my uncle."
+    },
+    {
+     "text": "Nice to meet you."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "否定回答用 No, it's my ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  }
+ ]
+}
