@@ -196,7 +196,7 @@ void main() {
             controller: c, onLogin: () => loginTapped = true, onStart: (_) {}),
       ),
     ));
-    expect(find.text('登录后看到今天的小任务'), findsOneWidget);
+    expect(find.text('登录后开始今天的小任务'), findsOneWidget);
     await tester.tap(find.byKey(const Key('daily-task-login')));
     expect(loginTapped, isTrue);
 
