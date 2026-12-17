@@ -1,3 +1,4 @@
+import 'package:lelexue_chinese/data/asset_paths.dart';
 import 'volume_paths.dart';
 
 import 'dart:convert';
@@ -14,7 +15,7 @@ void main() {
   final items =
       ((jsonDecode(
                 File(
-                  '../../docs/data/chinese-g3a-unit1-transfer-reading-items.json',
+                  '$testDocsDataDir/chinese-$defaultChineseVolume-unit1-transfer-reading-items.json',
                 ).readAsStringSync(),
               ) as Map<String, dynamic>)['items']
               as List)
