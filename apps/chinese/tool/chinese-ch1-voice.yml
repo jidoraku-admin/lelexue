@@ -36,7 +36,7 @@ jobs:
           ls -l voices
 
       - name: 生成并校验
-        run: python3 apps/chinese/tool/gen_ch1_voice.py --voices-dir voices --out apps/chinese/assets/tongbian/g3a/voice/ch1
+        run: python3 apps/chinese/tool/gen_story_voice.py --voices-dir voices --chapters 1
 
       - uses: actions/upload-artifact@v4
         with:
