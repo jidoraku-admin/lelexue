@@ -1,0 +1,45 @@
+{
+  "animKey": "u3_01",
+  "title": "分子在不停运动",
+  "safetyStates": [
+    "S3"
+  ],
+  "safetyText": "安全提示：热水小心烫",
+  "scenes": [
+    {
+      "state": "S0",
+      "seconds": 6,
+      "caption": "我们用放大镜，看看看不见的小粒子。"
+    },
+    {
+      "state": "S1",
+      "seconds": 8,
+      "caption": "花香飘到鼻子里，是因为分子在不停地运动。"
+    },
+    {
+      "state": "S2",
+      "seconds": 8,
+      "caption": "红墨水慢慢散开，说明分子会从一处跑到另一处。"
+    },
+    {
+      "state": "S3",
+      "seconds": 8,
+      "caption": "温度越高，分子运动越快。"
+    },
+    {
+      "state": "S4",
+      "seconds": 8,
+      "caption": "分子之间有间隔，所以混合后体积会变小一点。"
+    },
+    {
+      "state": "S5",
+      "seconds": 8,
+      "caption": "小粒子在动，粒子之间有空隙。"
+    },
+    {
+      "state": "END",
+      "seconds": 6,
+      "caption": "下次闻到香味，想想是谁在运动。"
+    }
+  ]
+}
