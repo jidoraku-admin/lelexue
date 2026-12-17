@@ -47,7 +47,7 @@ class _Ch03TemperaturePageState extends State<Ch03TemperaturePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('${PhysicsCatalog.current.unit(3).title} · 温度（概念关）')),
+      appBar: AppBar(title: Text('${PhysicsCatalog.current.unit(3).title} · ${PhysicsCatalog.current.unit(3).lessons[0].title}（概念关）')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildQuestion(context),
