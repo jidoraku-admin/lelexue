@@ -3,7 +3,8 @@
 // S-45-z 真人测试反馈：字从上往下移动，眼睛要一直追着看，很累。
 // 改为全部字静止排成格子，学生按题干逐个点出偏旁一致的字，不限时、不移动。
 // 练的知识点与题量不变：仍用 stepC_falling 的目标字与干扰字，仍由共通 FallingChoiceEngine
-// 判定命中与误选（catchItem），生命数沿用配置；全部目标字选出即通关。
+// 判定命中与误选（catchItem），生命数沿用配置，
+// 界面改为提示性的「还可以试 N 次」，用完不出失败画面，改为讲解加「继续，再来一次」（CH-66-b，A2）；全部目标字选出即通关。
 
 import 'dart:math';
 
@@ -108,11 +109,11 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
             ),
             const SizedBox(height: 8),
             Text(
-              '生命 ${_engine.lives}，已找到 ${_engine.caughtCount}/${widget.config.targets.length}',
+              '还可以试 ${_engine.lives} 次，已找到 ${_engine.caughtCount}/${widget.config.targets.length}',
               key: const ValueKey('pick-status'),
             ),
             Text(_feedback, key: const ValueKey('pick-feedback')),
-            if (_wrongNow) const BackToLearnButton(kind: 'char'),
+            if (_wrongNow && !_engine.finished) const BackToLearnButton(kind: 'char'),
             const SizedBox(height: 12),
             Expanded(
               child: SingleChildScrollView(
@@ -194,12 +195,16 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(_engine.won ? '全部找到，太棒了！' : '这一轮结束了，再来一次吧'),
+        Text(_engine.won ? '全部找到，太棒了！' : '没关系，先看一看讲解，再来一次'),
         const SizedBox(height: 12),
+        if (!_engine.won) ...[
+          const BackToLearnButton(kind: 'char'),
+          const SizedBox(height: 8),
+        ],
         ElevatedButton(
           key: const ValueKey('pick-restart'),
           onPressed: () => setState(_begin),
-          child: const Text('再玩一次'),
+          child: Text(_engine.won ? '再玩一次' : '继续，再来一次'),
         ),
       ],
     );
