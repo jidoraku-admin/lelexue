@@ -29,6 +29,8 @@ flutter:
   assets:
     - assets/data/
     - assets/data/question_bank/
+    - assets/data/pep/
+    - assets/data/pep/question_bank/
     - assets/learn/
     - assets/learn/pep/
     - assets/audio/
