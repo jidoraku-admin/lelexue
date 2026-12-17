@@ -11,14 +11,12 @@ void main() {
   final lines = (j['lines'] as List).cast<Map<String, dynamic>>();
   final subs = (j['subtitles'] as List).cast<Map<String, dynamic>>();
 
-  test('配音行：4 句核心句 + 1 条串读，文件名唯一', () {
-    expect(lines.length, 5);
-    expect(lines.map((l) => l['file']).toSet().length, 5);
-    expect(lines.take(4).map((l) => l['text']), [
-      'Good morning!',
-      'Good afternoon!',
-      'Good evening!',
-      'Good night!',
+  test('配音行：2 句核心句 + 1 条串读（PEP Nice to meet you），文件名唯一', () {
+    expect(lines.length, 3);
+    expect(lines.map((l) => l['file']).toSet().length, 3);
+    expect(lines.take(2).map((l) => l['text']), [
+      'Nice to meet you!',
+      'Nice to meet you, too!',
     ]);
   });
 
@@ -37,7 +35,7 @@ void main() {
     }
   });
 
-  test('第 5 镜带 Good night 用法提示', () {
-    expect(subs.firstWhere((s) => s['shot'] == 'c1-5')['hint_zh'], isNotNull);
+  test('第 3 镜带 too 用法提示', () {
+    expect(subs.firstWhere((s) => s['shot'] == 'c1-3')['hint_zh'], isNotNull);
   });
 }
