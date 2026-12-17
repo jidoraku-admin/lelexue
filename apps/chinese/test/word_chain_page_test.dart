@@ -99,6 +99,7 @@ void main() {
           onExit: () {},
           loader: () async => data,
           wordChainLoader: () async => load(),
+          unitLearnLoader: (_) async => null,
         ),
       ),
     );
