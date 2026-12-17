@@ -30,6 +30,7 @@ Widget _host({required VoidCallback onExit}) => MaterialApp(
 
 void main() {
   mathAutoAdvanceDelay = null; // 测试手动点「下一题」（MA-46-b）
+  mathGroupSize = null; // 测试一次做完全部题（MA-46-b 分组）
   testWidgets('buildSubjectEntry 返回数学入口', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

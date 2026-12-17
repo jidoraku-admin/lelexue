@@ -47,6 +47,7 @@ Future<void> _tap(WidgetTester tester, String key) async {
 
 void main() {
   mathAutoAdvanceDelay = null; // 测试手动点「下一题」（MA-46-b）
+  mathGroupSize = null; // 测试一次做完全部题（MA-46-b 分组）
   test('学习数据解析：屏、小检查、要点；损坏返回空', () {
     final m = parseLearnUnit(_learnJson);
     final l = m['math.g3.v1.u01.l01']!;
