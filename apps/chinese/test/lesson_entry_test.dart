@@ -19,6 +19,8 @@ import 'package:shared/progress/progress_store.dart';
 Map<String, dynamic> _json(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 
+final _toc = TextbookToc.fromJson(_json('assets/tongbian/g3a/toc.json'));
+
 ChineseUnitData _unit(int n) =>
     ChineseUnitData.fromJson(_json('assets/tongbian/g3a/chinese-unit$n.json'));
 
@@ -34,6 +36,7 @@ ChineseMastery _mastery() => ChineseMastery.fromJson(
 Widget _app(ProgressStorage storage, {String user = 'lesson-u'}) => MaterialApp(
   home: ChineseEntry(
     userId: UserId(user),
+    tocLoader: () async => _toc,
     onExit: () {},
     loader: () async => _unit(1),
     onAnswer: (_) {},
@@ -141,7 +144,7 @@ void main() {
       addTearDown(() => t.binding.setSurfaceSize(null));
       await t.pumpWidget(_app(InMemoryProgressStorage()));
       await t.pumpAndSettle();
-      for (final l in chineseTextbookLessons[1]!) {
+      for (final l in _toc.lessonsOf(1)) {
         expect(find.byKey(ValueKey('lesson-${l.no}')), findsOneWidget);
       }
       // 单元页不再直接列六步，只有单元阅读。

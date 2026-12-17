@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+
+import 'toc_fixture.dart';
+
 import 'package:lelexue_chinese/data/unit_loader.dart';
 import 'package:lelexue_chinese/domain/minor_mode.dart';
 import 'package:lelexue_chinese/entry.dart';
@@ -14,10 +17,11 @@ Future<void> pumpEntry(WidgetTester tester, MinorStateTransport? t) async {
   await tester.pumpWidget(
     MaterialApp(
       home: buildSubjectEntry(
+        tocLoader: testTocLoader,
         userId: UserId('s-minor'),
         subject: SubjectCode.chinese,
         onExit: () {},
-        loader: () => loadUnitData(currentChineseUnit),
+        loader: () => loadUnitData(1),
         minorStateTransport: t,
         storage: InMemoryProgressStorage(),
       ),
