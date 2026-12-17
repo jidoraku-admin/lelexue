@@ -5,6 +5,7 @@
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/streak.dart';
 import '../domain/reading_session.dart';
 
 class ReadingPage extends StatefulWidget {
@@ -35,6 +36,7 @@ class _ReadingPageState extends State<ReadingPage> {
   static const _hintIdle = '读短文，选出正确的答案';
 
   late ReadingSession _session = ReadingSession(widget.data);
+  final _streak = Streak();
   String _feedback = _hintIdle;
   final Stopwatch _watch = Stopwatch()..start();
 
@@ -53,12 +55,14 @@ class _ReadingPageState extends State<ReadingPage> {
     setState(() {
       switch (outcome) {
         case ReadingOutcome.correct:
-          _feedback = _session.isComplete ? '全部答完！' : '对了！';
+          _streak.hit();
+          _feedback = _session.isComplete ? '全部答完！' : _streak.decorate('对了！');
           if (_session.isComplete) widget.onComplete?.call();
           _watch
             ..reset()
             ..start();
         case ReadingOutcome.wrong:
+          _streak.miss();
           _feedback = '再读一读短文，再选一次';
       }
     });
@@ -67,6 +71,7 @@ class _ReadingPageState extends State<ReadingPage> {
   void _restart() {
     setState(() {
       _session = ReadingSession(widget.data);
+      _streak.reset();
       _feedback = _hintIdle;
       _watch
         ..reset()
