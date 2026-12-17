@@ -1,0 +1,477 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u03",
+ "itemType": "choose",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u03.ch001",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你想问朋友有没有宠物，应该说："
+   },
+   "options": [
+    {
+     "text": "Do you have a pet?"
+    },
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "I like cats."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问有没有宠物用 Do you have a pet?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.ch002",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "朋友问 Do you have a pet?，你没有宠物，应该答："
+   },
+   "options": [
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "No, I don't."
+    },
+    {
+     "text": "It's a dog."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "没有就说 No, I don't."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.ch003",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你养了一只猫，想告诉朋友，应该说："
+   },
+   "options": [
+    {
+     "text": "I have a cat."
+    },
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "说拥有用 I have a ___.，这里是 I have a cat."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.ch004",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你喜欢兔子，应该说："
+   },
+   "options": [
+    {
+     "text": "I like rabbits."
+    },
+    {
+     "text": "Do you have a rabbit?"
+    },
+    {
+     "text": "It's an elephant."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "说喜欢用 I like ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.ch005",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "指着一只老虎，别人问 What's this?，应该答："
+   },
+   "options": [
+    {
+     "text": "It's a tiger."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "I have a pet."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答是什么动物用 It's a ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch006",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k002"
+   ],
+   "level": 2,
+   "difficulty": 3,
+   "stem": {
+    "text": "指着一头大象，应该说："
+   },
+   "options": [
+    {
+     "text": "It's a elephant."
+    },
+    {
+     "text": "It's an elephant."
+    },
+    {
+     "text": "It's the elephant."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "elephant 以元音开头，前面用 an。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch007",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你想问眼前是什么动物，应该说："
+   },
+   "options": [
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "Do you have a pet?"
+    },
+    {
+     "text": "I like pandas."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问是什么用 What's this?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch008",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 1,
+   "stem": {
+    "text": "哪个词是「猴子」？"
+   },
+   "options": [
+    {
+     "text": "monkey"
+    },
+    {
+     "text": "fox"
+    },
+    {
+     "text": "lion"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "monkey 是猴子，fox 是狐狸，lion 是狮子。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.ch009",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪一句是在问宠物？"
+   },
+   "options": [
+    {
+     "text": "Do you have a pet?"
+    },
+    {
+     "text": "What's this?"
+    },
+    {
+     "text": "It's a panda."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问宠物用 Do you have a pet?"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u03.ch010",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 1,
+   "stem": {
+    "text": "下面哪一个更可能是宠物？"
+   },
+   "options": [
+    {
+     "text": "cat"
+    },
+    {
+     "text": "tiger"
+    },
+    {
+     "text": "lion"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "cat 常作宠物；tiger、lion 是野生动物。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u03.ch011",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "你有一条鱼，应该说："
+   },
+   "options": [
+    {
+     "text": "I have a fish."
+    },
+    {
+     "text": "It's an fish."
+    },
+    {
+     "text": "No, I don't."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "说拥有用 I have a ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u03.ch012",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "别人指着熊猫问 What's this?，应该答："
+   },
+   "options": [
+    {
+     "text": "It's a panda."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "I have a pet."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答是什么动物用 It's a ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  }
+ ]
+}
