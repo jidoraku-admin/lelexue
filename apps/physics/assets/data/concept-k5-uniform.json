@@ -1,0 +1,53 @@
+{
+  "segments": [
+    {
+      "id": "K5",
+      "title": "匀速与变速",
+      "level": "P3",
+      "shots": [
+        {
+          "state": "K5-S0",
+          "seconds": 6,
+          "scene": "赛道、记录表，绿车与橙车停在起点线",
+          "subtitle": "绿车和橙车，哪辆在匀速跑？",
+          "lamp": "idle"
+        },
+        {
+          "state": "K5-S1",
+          "seconds": 14,
+          "scene": "绿车每秒记一行：累计 0、3、6、9、12 m；每秒路程 3、3、3、3 m",
+          "subtitle": "每过 1 秒，绿车都走 3 米，相同时间走的路程相等。",
+          "lamp": "hint"
+        },
+        {
+          "state": "K5-S2",
+          "seconds": 14,
+          "scene": "橙车每秒记一行：累计 0、1、4、9、16 m；每秒路程 1、3、5、7 m",
+          "subtitle": "橙车每秒走的路程一次比一次多，相同时间走的路程不相等。",
+          "lamp": "hint"
+        },
+        {
+          "state": "K5-S3",
+          "seconds": 12,
+          "scene": "两表并排；结论卡：相等 → 匀速直线运动，不等 → 变速直线运动",
+          "subtitle": "判断的方法：先分成相同的时间，再比每段的路程。相等是匀速，不相等是变速。",
+          "lamp": "hint"
+        },
+        {
+          "state": "K5-S4",
+          "seconds": 6,
+          "scene": "表中一行被框出，旁注时间间隔",
+          "subtitle": "比的时候，每一段的时间要一样长。",
+          "lamp": "hint"
+        },
+        {
+          "state": "K5-END",
+          "seconds": 4,
+          "scene": "按钮：去判断",
+          "subtitle": "先看时间间隔，再比每段路程。",
+          "lamp": "cheer"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/concept/concept_player.dart';
-import 'package:lelexue_physics/concept/k1_ruler_shots.dart';
+import 'support/concept_fixture.dart';
 import 'package:lelexue_physics/main.dart';
 
 Widget _player(void Function(bool) onFinished) => MaterialApp(

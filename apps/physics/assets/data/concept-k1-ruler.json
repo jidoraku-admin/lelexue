@@ -1,0 +1,53 @@
+{
+  "segments": [
+    {
+      "id": "K1",
+      "title": "长度测量",
+      "level": "P1",
+      "shots": [
+        {
+          "state": "K1-S0",
+          "seconds": 6,
+          "scene": "桌面上一把刻度尺，赛车停在尺旁",
+          "subtitle": "想知道赛车有多长？先认识手里的尺子。",
+          "lamp": "idle"
+        },
+        {
+          "state": "K1-S1",
+          "seconds": 10,
+          "scene": "放大 1 cm：10 小格，一小格 = 1 mm = 0.1 cm",
+          "subtitle": "相邻两条刻线之间的距离，叫分度值。这把尺的分度值是 1 mm。",
+          "lamp": "hint"
+        },
+        {
+          "state": "K1-S2",
+          "seconds": 10,
+          "scene": "左端对准 1.00 cm，右端在 3.4 与 3.5 之间，视线正对刻线",
+          "subtitle": "眼睛正对刻线。右端过了 3.4 cm，还没到 3.5 cm。",
+          "lamp": "hint"
+        },
+        {
+          "state": "K1-S3",
+          "seconds": 12,
+          "scene": "放大一小格：准确值 3.4 cm + 估读值 0.05 cm = 3.45 cm",
+          "subtitle": "读到分度值，还要再估一位。右端在小格中间，估读为 3.45 cm。",
+          "lamp": "cheer"
+        },
+        {
+          "state": "K1-S4",
+          "seconds": 8,
+          "scene": "3.45 cm − 1.00 cm = 2.45 cm",
+          "subtitle": "长度 = 右端读数 − 左端读数，别忘了单位：2.45 cm。",
+          "lamp": "hint"
+        },
+        {
+          "state": "K1-END",
+          "seconds": 4,
+          "scene": "按钮：去量一量",
+          "subtitle": "认分度值、读准确值、估读一位。",
+          "lamp": "cheer"
+        }
+      ]
+    }
+  ]
+}

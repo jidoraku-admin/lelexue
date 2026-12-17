@@ -2,7 +2,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'concept/concept_player.dart';
-import 'concept/k3_reference_shots.dart';
+import 'story/race_story.dart' show StorySegment;
+import 'story/story_data.dart';
 import 'core/slice_progress.dart';
 
 import 'mastery/mastery_settlement.dart';
@@ -34,12 +35,20 @@ class _P4FramePageState extends State<P4FramePage> {
   }
 
   // K3 参照物概念动画（PH-104-d）：弹层可选观看，跳过或播完都不影响进度。
-  void _openConcept() {
+  Future<void> _openConcept() async {
+    // 镜头表读自 assets/data/concept-*.json（PH-IN-24）；读取失败则不弹层。
+    StorySegment segment;
+    try {
+      segment = await loadConceptSegment(conceptK3Asset);
+    } catch (_) {
+      return;
+    }
+    if (!mounted) return;
     showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
         child: ConceptPlayer(
-          segment: k3ReferenceSegment,
+          segment: segment,
           animationKey: k3AnimationKey,
           service: k3ServiceFor(),
           onFinished: (_) => Navigator.of(ctx).pop(),

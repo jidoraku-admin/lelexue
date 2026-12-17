@@ -114,3 +114,15 @@ const raceStoryAsset = 'assets/data/story-ch01-race.json';
 /// 读取赛道测速故事的全部段（读取或格式失败时抛异常）。
 Future<List<StorySegment>> loadRaceStory() async =>
     parseStorySegments(await loadPhysicsString(raceStoryAsset));
+
+/// 概念动画 K1～K6 镜头表文件（PH-IN-24：脚本在 assets/data/concept-*.json，不在 Dart 里）。
+const conceptK1Asset = 'assets/data/concept-k1-ruler.json';
+const conceptK2Asset = 'assets/data/concept-k2-time.json';
+const conceptK3Asset = 'assets/data/concept-k3-reference.json';
+const conceptK4Asset = 'assets/data/concept-k4-speed.json';
+const conceptK5Asset = 'assets/data/concept-k5-uniform.json';
+const conceptK6Asset = 'assets/data/concept-k6-incline.json';
+
+/// 读取一个概念动画的镜头表（文件只含一段；读取或格式失败时抛异常）。
+Future<StorySegment> loadConceptSegment(String asset) async =>
+    parseStorySegments(await loadPhysicsString(asset)).first;

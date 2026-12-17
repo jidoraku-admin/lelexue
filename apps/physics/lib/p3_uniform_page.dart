@@ -2,7 +2,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'concept/concept_player.dart';
-import 'concept/k5_uniform_shots.dart';
+import 'story/race_story.dart' show StorySegment;
+import 'story/story_data.dart';
 import 'core/slice_progress.dart';
 import 'core/uniform_motion.dart';
 import 'mastery/mastery_settlement.dart';
@@ -34,12 +35,20 @@ class _P3UniformPageState extends State<P3UniformPage> {
   }
 
   // K5 匀速与变速概念动画（PH-103-d）：弹层可选观看，跳过或播完都不影响进度。
-  void _openConcept() {
+  Future<void> _openConcept() async {
+    // 镜头表读自 assets/data/concept-*.json（PH-IN-24）；读取失败则不弹层。
+    StorySegment segment;
+    try {
+      segment = await loadConceptSegment(conceptK5Asset);
+    } catch (_) {
+      return;
+    }
+    if (!mounted) return;
     showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
         child: ConceptPlayer(
-          segment: k5UniformSegment,
+          segment: segment,
           animationKey: k5AnimationKey,
           service: k5ServiceFor(),
           onFinished: (_) => Navigator.of(ctx).pop(),

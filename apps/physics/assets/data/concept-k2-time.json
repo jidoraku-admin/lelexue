@@ -1,0 +1,53 @@
+{
+  "segments": [
+    {
+      "id": "K2",
+      "title": "时间测量",
+      "level": "P2",
+      "shots": [
+        {
+          "state": "K2-S0",
+          "seconds": 6,
+          "scene": "斜面顶端小车，停表显示 0.0",
+          "subtitle": "想知道小车滑下来用了多久？先认识计时的工具。",
+          "lamp": "idle"
+        },
+        {
+          "state": "K2-S1",
+          "seconds": 10,
+          "scene": "标注：秒（s）；1 min = 60 s",
+          "subtitle": "时间的单位是秒，符号是 s。1 分钟等于 60 秒。",
+          "lamp": "hint"
+        },
+        {
+          "state": "K2-S2",
+          "seconds": 8,
+          "scene": "停表归零，小车在起点",
+          "subtitle": "第一步：先归零，把小车放在起点。",
+          "lamp": "hint"
+        },
+        {
+          "state": "K2-S3",
+          "seconds": 14,
+          "scene": "松手同时开始，到底端同时停止，显示 3.0 s",
+          "subtitle": "第二步：松手的同时开始。第三步：到底端的同时停止。用时 3.0 秒。",
+          "lamp": "idle"
+        },
+        {
+          "state": "K2-S4",
+          "seconds": 6,
+          "scene": "记录板：t = 3.0 s",
+          "subtitle": "记下时间别忘了单位：t = 3.0 s。",
+          "lamp": "hint"
+        },
+        {
+          "state": "K2-END",
+          "seconds": 4,
+          "scene": "按钮：去测速",
+          "subtitle": "归零、同时开始、同时停止。",
+          "lamp": "cheer"
+        }
+      ]
+    }
+  ]
+}

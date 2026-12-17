@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_physics/concept/k4_speed_shots.dart';
+import 'support/concept_fixture.dart';
 import 'package:lelexue_physics/lamp/lamp_mascot.dart';
 import 'package:lelexue_physics/story/race_story.dart';
 
