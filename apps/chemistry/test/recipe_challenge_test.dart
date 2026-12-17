@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/content/lessons.dart';
 import 'package:lelexue_chemistry/content/recipe_data.dart';
@@ -11,11 +13,38 @@ import 'package:shared/progress/progress_store.dart';
 import 'support/unlocked_storage.dart';
 
 // C-IN-15：三盏灯、实验配方样板、三档、错题回收（设计第 4 节）。
+late List<Recipe> recipes;
+
 void main() {
+  setUpAll(() {
+    // 期望值从数据文件读（C-IN-22）：直接解析资源文件。
+    recipes = parseRecipes(
+      File('assets/rj/g9a/data/recipes.json').readAsStringSync(),
+    );
+  });
+
+  test('契约：假版本数据（1 课 1 步）只靠数据就能解析并查到', () {
+    const fake =
+        '{"recipes":[{"lessonShortId":"u99.l1","title":"T","intro":"I",'
+        '"steps":[{"id":"x-s1","prompt":"P","correct":"C","wrongs":["a","b"],'
+        '"distractor":"d","hint":"h","nudge":"n","why":"w"}],"takeaway":["t"]}]}';
+    final rs = parseRecipes(fake);
+    expect(recipeIn(rs, 'u99.l1')!.steps.single.id, 'x-s1');
+    expect(recipeIn(rs, 'u01.l1'), isNull);
+    expect(
+      () => parseRecipes('{"recipes":[{"lessonShortId":"a"}]}'),
+      throwsFormatException,
+    );
+  });
+
   test('配方数据：每课有步骤；每步选项互异、有提示、有原因；有道理总结', () {
-    expect(recipes.map((r) => r.lessonShortId), ['u01.l1', 'u01.l2']);
+    expect(recipes, isNotEmpty);
     for (final r in recipes) {
-      expect(lessonsOfUnit(1).any((l) => l.id == r.lessonShortId), isTrue);
+      expect(
+        lessonsOfUnit(int.parse(r.lessonShortId.substring(1, 3)))
+            .any((l) => l.id == r.lessonShortId),
+        isTrue,
+      );
       expect(r.steps.length, greaterThanOrEqualTo(3));
       expect(r.takeaway, isNotEmpty);
       for (final s in r.steps) {
@@ -27,7 +56,7 @@ void main() {
         expect(s.why, isNotEmpty);
       }
     }
-    expect(recipeOfLesson('u01.l3'), isNull);
+    expect(recipeIn(recipes, 'u01.l3'), isNull);
   });
 
   test('进度：通关、档位、错步落盘，换实例可恢复', () async {
@@ -57,7 +86,7 @@ void main() {
       storage: InMemoryProgressStorage(),
       userId: UserId('u-chal-2'),
     );
-    final r = recipeOfLesson('u01.l2')!;
+    final r = recipeIn(recipes, 'u01.l2')!;
     await tester.pumpWidget(
       MaterialApp(
         home: RecipePage(recipe: r, progress: p),
@@ -88,7 +117,7 @@ void main() {
       storage: InMemoryProgressStorage(),
       userId: UserId('u-chal-3'),
     );
-    final r = recipeOfLesson('u01.l1')!;
+    final r = recipeIn(recipes, 'u01.l1')!;
     await tester.pumpWidget(
       MaterialApp(
         home: RecipePage(recipe: r, progress: p),
@@ -128,7 +157,7 @@ void main() {
       userId: UserId('u-chal-4'),
     );
     await p.addWrong('u01.l2', 'r2-s2');
-    final r = recipeOfLesson('u01.l2')!;
+    final r = recipeIn(recipes, 'u01.l2')!;
     await tester.pumpWidget(
       MaterialApp(
         home: RecipePage(
@@ -178,7 +207,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('recipe-tier-basic')));
     await tester.pumpAndSettle();
-    for (final s in recipeOfLesson('u01.l2')!.steps) {
+    for (final s in recipeIn(recipes, 'u01.l2')!.steps) {
       await pickCorrect(tester, s);
     }
     expect(find.byKey(const Key('recipe-done')), findsOneWidget);
