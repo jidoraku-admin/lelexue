@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,11 @@ void main() {
     File('assets/pep/g8a/data/ch04-straight-light-observation.json')
         .readAsStringSync(),
   );
+
+  final ui = (jsonDecode(
+    File('assets/pep/g8a/data/ch04-straight-light-observation.json')
+        .readAsStringSync(),
+  ) as Map<String, dynamic>)['ui'] as Map<String, dynamic>;
 
   test('5 道小题，孔位合法，出现与不出现都有', () {
     expect(scenarios.length, 5);
@@ -50,7 +56,7 @@ void main() {
   testWidgets('先预测、调节 2 档后才能对照', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: Ch04StraightLightObservationPage(scenario: scenarios[1]),
+        home: Ch04StraightLightObservationPage(scenario: scenarios[1], ui: ui),
       ),
     );
     expect(find.byKey(const Key('light-level-0')), findsNothing);

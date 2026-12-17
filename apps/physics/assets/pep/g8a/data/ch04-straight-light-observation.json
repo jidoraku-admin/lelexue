@@ -5,7 +5,15 @@
     "settleTitle": "结算",
     "resultTemplate": "答对 {correct} / {total} 题，获得 {stars}★",
     "next": "下一题",
-    "finish": "结算"
+    "finish": "结算",
+    "observeSuffix": "（观测）",
+    "promptTemplate": "灯灯：{name}。光穿过三块挡板，屏上会出现光斑吗？（情境为界面模拟）",
+    "predictionTemplate": "你的预测：{label}。",
+    "moveHint": "移动中间挡板的孔位（至少试 2 档）：",
+    "levelTemplate": "第 {n} 档",
+    "spotTemplate": "孔在第 {n} 档：光斑出现",
+    "blockedTemplate": "孔在第 {n} 档：光被挡住，没有光斑",
+    "compare": "对照预测"
   },
   "scenarios": [
     { "name": "三块挡板的孔排成一行", "holes": [2, 2, 2] },

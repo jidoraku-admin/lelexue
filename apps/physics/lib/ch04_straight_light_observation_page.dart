@@ -9,10 +9,14 @@ class Ch04StraightLightObservationPage extends StatefulWidget {
   const Ch04StraightLightObservationPage({
     super.key,
     required this.scenario,
+    required this.ui,
     this.onCompared,
   });
 
   final LightScenario scenario;
+
+  /// 页面固定文案，来自关卡数据的 ui 块（PH-IN-24）。
+  final Map<String, dynamic> ui;
 
   /// 对照后回调预测是否正确（一次对照记 1 题）。
   final ValueChanged<bool>? onCompared;
@@ -29,18 +33,20 @@ class _Ch04StraightLightObservationPageState
   int? _level;
   bool _compared = false;
 
+  String _t(String key) => widget.ui[key] as String;
+
   @override
   Widget build(BuildContext context) {
     final s = widget.scenario;
     final level = _level;
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(4).title} · ${PhysicsCatalog.current.unit(4).lessons[0].title}（观测）'),
+        title: Text('${PhysicsCatalog.current.unit(4).title} · ${PhysicsCatalog.current.unit(4).lessons[0].title}${_t('observeSuffix')}'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('灯灯：${s.name}。光穿过三块挡板，屏上会出现光斑吗？（情境为界面模拟）'),
+          Text(_t('promptTemplate').replaceAll('{name}', s.name)),
           Wrap(
             spacing: 8,
             children: [
@@ -56,15 +62,17 @@ class _Ch04StraightLightObservationPageState
           ),
           if (_prediction != null) ...[
             const SizedBox(height: 12),
-            Text('你的预测：${_prediction!.label}。'),
-            const Text('移动中间挡板的孔位（至少试 2 档）：'),
+            Text(
+              _t('predictionTemplate').replaceAll('{label}', _prediction!.label),
+            ),
+            Text(_t('moveHint')),
             Wrap(
               spacing: 8,
               children: [
                 for (var i = 0; i < holeLevels; i++)
                   ChoiceChip(
                     key: Key('light-level-$i'),
-                    label: Text('第 ${i + 1} 档'),
+                    label: Text(_t('levelTemplate').replaceAll('{n}', '${i + 1}')),
                     selected: _level == i,
                     onSelected: _compared
                         ? null
@@ -78,8 +86,8 @@ class _Ch04StraightLightObservationPageState
             if (level != null)
               Text(
                 s.spotAppearsWithMiddleAt(level)
-                    ? '孔在第 ${level + 1} 档：光斑出现'
-                    : '孔在第 ${level + 1} 档：光被挡住，没有光斑',
+                    ? _t('spotTemplate').replaceAll('{n}', '${level + 1}')
+                    : _t('blockedTemplate').replaceAll('{n}', '${level + 1}'),
               ),
             ElevatedButton(
               key: const Key('light-compare'),
@@ -91,7 +99,7 @@ class _Ch04StraightLightObservationPageState
                       );
                     }
                   : null,
-              child: const Text('对照预测'),
+              child: Text(_t('compare')),
             ),
             if (_compared) Text(lightConclusion(_prediction!, s)),
           ],
