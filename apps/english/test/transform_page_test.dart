@@ -6,14 +6,13 @@ import 'package:lelexue_english/ui/transform_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 List<TransformQuestion> _bank() => parseTransformBank(
-  File('assets/data/question_bank/unit1_transform.json').readAsStringSync(),
+  File('assets/data/pep/question_bank/unit1_transform.json').readAsStringSync(),
 );
 
 void main() {
-  test('题库可解析，文本型与排序型结构完整', () {
+  test('题库可解析，结构完整', () {
     final qs = _bank();
     expect(qs, isNotEmpty);
-    expect(qs.any((q) => q.isSequence), isTrue);
     expect(qs.any((q) => !q.isSequence), isTrue);
     for (final q in qs) {
       if (q.isSequence) {
@@ -35,7 +34,12 @@ void main() {
   testWidgets('文本型与排序型：答对、答错、完成得分', (tester) async {
     final all = _bank();
     final text = all.firstWhere((q) => !q.isSequence);
-    final seq = all.firstWhere((q) => q.isSequence);
+    // PEP 题库暂无排序型，页面行为用内联排序题覆盖。
+    final seq = parseTransformBank(
+      '{"questions":[{"id":"seq1","itemType":"transform","level":2,'
+      '"stem":{"text":"排序"},"answer":{"kind":"sequence","order":["a","b"]},'
+      '"options":[{"id":"a","text":"I"},{"id":"b","text":"am"}]}]}',
+    ).single;
     int? finished;
     await tester.pumpWidget(
       MaterialApp(
