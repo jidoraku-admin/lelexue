@@ -125,7 +125,7 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
   String _pageTitle() {
     if (!PhysicsCatalog.isLoaded) return HubTexts.cached?['title'] ?? '';
     final u = PhysicsCatalog.current.units.first;
-    return '${u.title} · ${u.lessons.first.title}${HubTexts.cached?['firstPageTitleSuffix'] ?? ''}';
+    return '${u.title}$hubTitleJoiner${u.lessons.first.title}${HubTexts.cached?['firstPageTitleSuffix'] ?? ''}';
   }
 
   @override

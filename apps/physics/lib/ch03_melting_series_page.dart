@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'ch03_melting_observation.dart';
 import 'ch03_melting_observation_page.dart';
+import 'hub_texts.dart';
 
 class Ch03MeltingSeriesPage extends StatefulWidget {
   const Ch03MeltingSeriesPage({super.key, this.source, this.loader});
@@ -127,7 +128,7 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
     if (qi < _questions.length) return _question(_questions[qi], qi);
     final stars = meltStars(_correct, _total);
     return Scaffold(
-      appBar: AppBar(title: Text('$_ttlName · ${_t('settleTitle')}')),
+      appBar: AppBar(title: Text('$_ttlName$hubTitleJoiner${_t('settleTitle')}')),
       body: Center(
         child: Text(
           _t('resultTemplate')
@@ -145,7 +146,7 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "$_ttlName · ${_t('questionTitle').replaceAll('{n}', '${qi + 1}')}",
+          "$_ttlName$hubTitleJoiner${_t('questionTitle').replaceAll('{n}', '${qi + 1}')}",
         ),
       ),
       body: ListView(

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/catalog.dart';
 
 import 'ch03_melting_observation.dart';
+import 'hub_texts.dart';
 
 class Ch03MeltingObservationPage extends StatefulWidget {
   const Ch03MeltingObservationPage({
@@ -41,7 +42,7 @@ class _Ch03MeltingObservationPageState
     final c = widget.curve;
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(3).title} · ${PhysicsCatalog.current.unit(3).lessons[1].title}${_t('observeSuffix')}'),
+        title: Text('${PhysicsCatalog.current.unit(3).title}$hubTitleJoiner${PhysicsCatalog.current.unit(3).lessons[1].title}${_t('observeSuffix')}'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),

@@ -10,6 +10,7 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'ch02_workshop_soundproof.dart';
+import 'hub_texts.dart';
 
 class Ch02WorkshopSoundproofPage extends StatefulWidget {
   const Ch02WorkshopSoundproofPage({super.key, this.source, this.onAnswer});
@@ -28,7 +29,7 @@ enum _Phase { intro, build, predict, test, sort, summary, done }
 class _Ch02WorkshopSoundproofPageState
     extends State<Ch02WorkshopSoundproofPage> {
   String get _title =>
-      '${PhysicsCatalog.current.unit(2).title}${_data == null ? '' : ' · ${_data!.text('pageTitle')}'}';
+      '${PhysicsCatalog.current.unit(2).title}${_data == null ? '' : '$hubTitleJoiner${_data!.text('pageTitle')}'}';
   SoundproofData? _data;
   Object? _error;
   _Phase _phase = _Phase.intro;
@@ -99,7 +100,7 @@ class _Ch02WorkshopSoundproofPageState
       case _Phase.intro:
         c.addAll([
           Text(d.text('scenario', {'s': d.scenario})),
-          for (final a in d.analysis) Text('· $a'),
+          for (final a in d.analysis) Text('$hubBullet$a'),
           ElevatedButton(
             key: const Key('w2-start'),
             onPressed: () => _toBuild(d),

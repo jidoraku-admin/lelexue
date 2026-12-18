@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'ch04_straight_light_observation.dart';
 import 'ch04_straight_light_observation_page.dart';
+import 'hub_texts.dart';
 
 class Ch04StraightLightSeriesPage extends StatefulWidget {
   const Ch04StraightLightSeriesPage({super.key, this.source, this.loader});
@@ -94,7 +95,7 @@ class _Ch04StraightLightSeriesPageState
     if (_round >= list.length) {
       final stars = lightStars(_correct, list.length);
       return Scaffold(
-        appBar: AppBar(title: Text('$_ttlName · ${_t('settleTitle')}')),
+        appBar: AppBar(title: Text('$_ttlName$hubTitleJoiner${_t('settleTitle')}')),
         body: Center(
           child: Text(
             _t('resultTemplate')

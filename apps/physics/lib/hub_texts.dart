@@ -37,6 +37,8 @@ const hubTextKeys = [
   'speedUnitAliasesKmh',
   'listSeparator',
   'firstPageTitleSuffix',
+  'titleJoiner',
+  'bulletPrefix',
   'lessonNumberedTitle',
 ];
 
@@ -57,6 +59,12 @@ class HubTexts {
     return s;
   }
 }
+
+/// 标题各段之间的连接符（数据 titleJoiner；未加载时退回空格）。
+String get hubTitleJoiner => HubTexts.cached?['titleJoiner'] ?? ' ';
+
+/// 列表项前缀（数据 bulletPrefix；未加载时为空）。
+String get hubBullet => HubTexts.cached?['bulletPrefix'] ?? '';
 
 /// 解析入口页文案；缺键抛 [FormatException]。
 HubTexts parseHubTexts(String raw) {

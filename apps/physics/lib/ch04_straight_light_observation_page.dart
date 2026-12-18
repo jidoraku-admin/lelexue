@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/catalog.dart';
 
 import 'ch04_straight_light_observation.dart';
+import 'hub_texts.dart';
 
 class Ch04StraightLightObservationPage extends StatefulWidget {
   const Ch04StraightLightObservationPage({
@@ -42,7 +43,7 @@ class _Ch04StraightLightObservationPageState
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          '${PhysicsCatalog.current.unit(4).title} · ${PhysicsCatalog.current.unit(4).lessons[0].title}${_t('observeSuffix')}',
+          '${PhysicsCatalog.current.unit(4).title}$hubTitleJoiner${PhysicsCatalog.current.unit(4).lessons[0].title}${_t('observeSuffix')}',
         ),
       ),
       body: ListView(
