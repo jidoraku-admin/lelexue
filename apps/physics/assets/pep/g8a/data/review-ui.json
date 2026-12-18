@@ -1,0 +1,17 @@
+{
+  "texts": {
+    "title": "复习",
+    "empty": "今天没有需要复习的知识点。",
+    "cardTitle": "复习卡 {n} / {total}：{title}",
+    "right": "回答正确。",
+    "wrong": "再想想。",
+    "next": "下一题",
+    "done": "复习完成",
+    "cardResult": "{title}：答对 {correct} / {total}",
+    "recycleEntry": "错题回收小关（{n} 题）",
+    "recycleTitle": "错题回收小关",
+    "recycleDone": "回收完成：{total} 题里答对 {right} 题。",
+    "recycleHint": "答错的题，解释里的道理再看一遍，下次就稳了。",
+    "recycleProgress": "第 {n} / {total} 题"
+  }
+}

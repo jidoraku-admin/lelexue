@@ -3,6 +3,7 @@
 // 依据：docs/product/physics.md §2.1 第 5 条；题量定为每次 3 个知识点 × 每点 2 题。
 // 只做选题，不做调度：哪些知识点到期由 [PhysicsReviewBook.planToday] 决定（PH-113-a）。
 import '../core/physics_assets.dart';
+
 import 'package:shared/spaced_review/spaced_review.dart';
 
 import '../data/question_bank.dart';
@@ -62,12 +63,15 @@ class ReviewSelector {
   final Map<String, String> names;
 
   /// 按共通约定的复习题接口返回题号：做错过的题优先，其余按题库顺序。
-  ReviewQuestionProvider get provider => ({
+  ReviewQuestionProvider get provider =>
+      ({
         required String knowledgePointId,
         required Set<String> wrongQuestionIds,
         required int count,
-      }) =>
-          [for (final it in _pick(knowledgePointId, wrongQuestionIds, count)) it.id];
+      }) => [
+        for (final it in _pick(knowledgePointId, wrongQuestionIds, count))
+          it.id,
+      ];
 
   /// 由今日任务生成复习：取任务中前 [pointsPerSession] 个有题的知识点，
   /// 任务里排在前面的（强化队列、到期早的）优先。
@@ -80,11 +84,9 @@ class ReviewSelector {
       if (cards.length >= pointsPerSession) break;
       final items = _pick(kp, wrongQuestionIds, questionsPerPoint);
       if (items.isEmpty) continue;
-      cards.add(ReviewCard(
-        knowledgePointId: kp,
-        title: names[kp] ?? kp,
-        items: items,
-      ));
+      cards.add(
+        ReviewCard(knowledgePointId: kp, title: names[kp] ?? kp, items: items),
+      );
     }
     return ReviewSession(cards);
   }

@@ -1,3 +1,4 @@
+import 'support/review_texts_fixture.dart';
 import 'support/knowledge_fixture.dart';
 import 'dart:io';
 
@@ -38,7 +39,7 @@ void main() {
 
   testWidgets('界面：可注入标题', (tester) async {
     await tester.pumpWidget(MaterialApp(
-        home: ReviewPage(
+        home: ReviewPage(texts: testReviewTexts, 
             title: '第四章 复习', session: const ReviewSession([]), onFinished: (_) {})));
     expect(find.text('第四章 复习'), findsOneWidget);
   });
