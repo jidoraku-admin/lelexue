@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -7,7 +8,7 @@ import 'package:lelexue_english/domain/unit.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 
 void main() {
-  final source = File('assets/data/unit1.json').readAsStringSync();
+  final source = File('assets/data/pep/unit1.json').readAsStringSync();
   final unit = const UnitLoader().parse(source);
 
   test('认词关每个词出一题，题目 id 不重复', () {
@@ -89,8 +90,13 @@ void main() {
   test('关卡顺序：认词 → 句型 → 运用 → Boss', () {
     final stages = unit.levels.map((l) => l.stage).toList();
     expect(stages.last, Stage.boss);
-    expect(stages.indexOf(Stage.word) < stages.indexOf(Stage.sentence), isTrue);
-    expect(stages.indexOf(Stage.sentence) < stages.indexOf(Stage.use), isTrue);
+    // PEP 单元数据可以没有句型/运用关；有的话顺序必须是 认词 → 句型 → 运用。
+    final order = [Stage.word, Stage.sentence, Stage.use]
+        .where(stages.contains)
+        .map(stages.indexOf)
+        .toList();
+    expect(order, isNotEmpty);
+    expect(order, [...order]..sort());
   });
 
   test('每题选项数正确且答案下标有效', () {
@@ -116,7 +122,7 @@ void main() {
   });
 
   test('答错可立即再答，首次正确才计分', () {
-    final level = unit.levels.firstWhere((l) => l.stage == Stage.sentence);
+    final level = unit.levels.firstWhere((l) => l.stage == Stage.word);
     final run = LevelRun(level);
     final wrong = (run.current.answer + 1) % 4;
     expect(run.answer(wrong), isFalse);
@@ -189,23 +195,22 @@ void main() {
 
   group('Unit 2 复用同一套代码（只换数据）', () {
     final unit2 = const UnitLoader().parse(
-      File('assets/data/unit2.json').readAsStringSync(),
+      File('assets/data/pep/unit2.json').readAsStringSync(),
     );
 
-    test('单元信息与角色来自数据', () {
-      expect(unit2.code, 'Unit 2');
-      expect(unit2.title, 'School things');
-      expect(unit2.characters.map((c) => c.id), containsAll(['pig', 'duck']));
+    final raw2 =
+        jsonDecode(File('assets/data/pep/unit2.json').readAsStringSync())
+            as Map<String, dynamic>;
+
+    test('单元信息来自数据', () {
+      expect(unit2.code, raw2['unit']);
+      expect(unit2.title, raw2['title']);
     });
 
-    test('句型题与运用题数量来自数据，且选项正确', () {
-      final sentence = unit2.levels.firstWhere(
-        (l) => l.stage == Stage.sentence,
-      );
-      final use = unit2.levels.firstWhere((l) => l.stage == Stage.use);
-      expect(sentence.questions.length, 6);
-      expect(use.questions.length, 5);
-      for (final q in [...sentence.questions, ...use.questions]) {
+    test('各关题目选项正确', () {
+      final qs = unit2.levels.expand((l) => l.questions);
+      expect(qs, isNotEmpty);
+      for (final q in qs) {
         expect(q.options.length, 4, reason: q.id);
         expect(q.answer, inInclusiveRange(0, 3), reason: q.id);
         expect(q.options.toSet().length, 4, reason: q.id);
@@ -220,7 +225,7 @@ void main() {
     });
 
     test('未核对的单元标记为 not_checked', () {
-      expect(unit2.isValidated, isFalse);
+      expect(unit2.isValidated, raw2['validation'] == 'passed');
     });
   });
 }

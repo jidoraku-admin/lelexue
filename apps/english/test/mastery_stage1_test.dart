@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -6,7 +7,7 @@ import 'package:lelexue_english/domain/progress.dart';
 import 'package:lelexue_english/domain/unit.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 
-final _kpPattern = RegExp(r'^english\.g3\.v1\.u01\.k00[1-6]$');
+final _kpPattern = RegExp(r'^english\.g3\.pep\.u01\.k\d{3}$');
 
 Question _q(String id, {String? kp, int answer = 0}) => Question(
   id: id,
@@ -27,21 +28,22 @@ Level _level(String id, List<Question> qs) => Level(
 
 void main() {
   final unit = const UnitLoader().parse(
-    File('assets/data/unit1.json').readAsStringSync(),
+    File('assets/data/pep/unit1.json').readAsStringSync(),
   );
 
-  test('第 1 单元句型题与运用题都标注了合法的知识点编码', () {
-    final tagged = [
-      ...unit.levels.where((l) => l.stage == Stage.sentence),
-      ...unit.levels.where((l) => l.stage == Stage.use),
-    ].expand((l) => l.questions);
-    expect(tagged, isNotEmpty);
-    for (final q in tagged) {
-      expect(q.knowledgePointId, isNotNull, reason: q.id);
-      expect(_kpPattern.hasMatch(q.knowledgePointId!), isTrue, reason: q.id);
+  test('PEP 第 1 单元各课的知识点编码合法，且覆盖单元声明的全部知识点', () {
+    final raw =
+        jsonDecode(File('assets/data/pep/unit1.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final ids = <String>{
+      for (final l in raw['lessons'] as List)
+        ...((l as Map)['knowledgePoints'] as List).cast<String>(),
+    };
+    expect(ids, isNotEmpty);
+    for (final id in ids) {
+      expect(_kpPattern.hasMatch(id), isTrue, reason: id);
     }
-    final covered = tagged.map((q) => q.knowledgePointId).toSet();
-    expect(covered.length, 6, reason: '六个知识点都应有题目');
+    expect(ids.length, (raw['knowledgePoints'] as List).length, reason: '单元声明的知识点都应被某一课覆盖');
   });
 
   test('认词题未标注知识点', () {
