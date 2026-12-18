@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'ch03_boss_logic.dart';
 import 'core/catalog.dart';
+import 'hub_texts.dart';
 import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
 import 'story/rest_reminder_banner.dart';
@@ -230,7 +231,9 @@ class _Ch03BossPageState extends State<Ch03BossPage> {
   }
 
   Widget _buildFailed(BuildContext context) {
-    final names = _weak.map((p) => p.title).join('、');
+    final names = _weak
+        .map((p) => p.title)
+        .join(HubTexts.cached?['listSeparator'] ?? ' ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
