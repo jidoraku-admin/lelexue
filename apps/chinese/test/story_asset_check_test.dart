@@ -12,10 +12,20 @@ void main() {
   // 通用角色图在 assets/art/；分镜图随册放在 assets/tongbian/g3a/art/story/（CH-69-c），
   // SOURCES.md 仍以 story/chN/… 记录，按相对路径对齐。
   const storyRoot = '$testVolumeDir/art/';
-  final svgs = [
-    ...Directory('assets/art').listSync(recursive: true),
-    ...Directory(storyRoot).listSync(recursive: true),
-  ].whereType<File>().where((f) => f.path.endsWith('.svg')).toList();
+  final svgs =
+      [
+            ...Directory('assets/art').listSync(recursive: true),
+            ...Directory(storyRoot).listSync(recursive: true),
+          ]
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.svg'))
+          // 视觉 v2 单元缩略图与学科兜底图（CH-71）另由 unit_thumb_test 核对，不属于剧情静图。
+          .where(
+            (f) =>
+                !f.path.contains('/art/unit/') &&
+                !f.path.endsWith('/subject-chinese.svg'),
+          )
+          .toList();
   String rel(File f) => f.path.startsWith(storyRoot)
       ? f.path.substring(storyRoot.length)
       : f.path.substring('assets/art/'.length);

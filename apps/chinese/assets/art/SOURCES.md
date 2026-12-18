@@ -161,3 +161,19 @@
 | story/ch10/10-6.svg | CN-U8-A-006 | 朝阳升起，小芽与司马光并肩站在桥上 |
 
 说明：SVG 1280×720，图内无文字、无闪烁（静图）；沿用第 1 章画风；只表现勇气与互助，不画落水、受伤、危险场面（0043）。图中人物依定稿正文取司马光（脚本表中「小石」为旧稿，以 CH-RV-76 定稿正文为准）。配音音频待 CI 以 Piper 生成（清单 docs/data/chinese-story-ch10-voice-manifest.json），音频入库前不登记 voice/ch10。
+
+## 视觉 v2 单元缩略图（CH-71，S-43-73 定稿 §4）
+
+通用字段：工具 = Claude Sonnet 5.5（claude-sonnet-5-5），直接手写 SVG，不用图像模型；种子或参数 = 无；生成日期 = 2026-12-18；`authored_by` = `ai`；人工修改 = 否。扁平圆角、无描边、语文橙红系；原创，不搬课本插图（0003/0012），图内无字。
+
+| 文件 | 画面 |
+| --- | --- |
+| tongbian/g3a/art/unit/u1.svg | 大树与校园小路（第一单元） |
+| tongbian/g3a/art/unit/u2.svg | 金色落叶与雨滴（第二单元，秋天） |
+| tongbian/g3a/art/unit/u3.svg | 小乌龟（第三单元，童话） |
+| tongbian/g3a/art/unit/u4.svg | 葫芦与星光（第四单元，想象） |
+| tongbian/g3a/art/unit/u5.svg | 水鸟与金色草地（第五单元，观察） |
+| tongbian/g3a/art/unit/u6.svg | 海岛、山与浪（第六单元，祖国风光） |
+| tongbian/g3a/art/unit/u7.svg | 耳朵与声波（第七单元，自然的声音） |
+| tongbian/g3a/art/unit/u8.svg | 大碗与热气（第八单元，品格） |
+| subject-chinese.svg | 翻开的书（学科主插画兜底） |

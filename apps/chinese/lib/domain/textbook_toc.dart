@@ -36,16 +36,19 @@ class TextbookLesson {
 
 /// 一个单元：序号与课。
 class TextbookUnit {
-  const TextbookUnit(this.no, this.lessons);
+  const TextbookUnit(this.no, this.lessons, [this.thumb]);
 
   factory TextbookUnit.fromJson(Map<String, dynamic> json) =>
       TextbookUnit(json['unit'] as int, [
         for (final l in (json['lessons'] as List).cast<Map<String, dynamic>>())
           TextbookLesson.fromJson(l),
-      ]);
+      ], json['thumb'] as String?);
 
   final int no;
   final List<TextbookLesson> lessons;
+
+  /// 单元缩略图（视觉 v2，CH-71），相对册目录，如 `art/unit/u1.svg`；缺省为 null。
+  final String? thumb;
 
   /// 本单元全部剧情章号。
   List<int> get stories => [for (final l in lessons) ...l.stories];
@@ -102,6 +105,14 @@ class TextbookToc {
     return null;
   }
 
+  /// 单元缩略图的资源键（先带包前缀再不带）；目录未给图时回退学科主插画（视觉 v2 §4）。
+  List<String> unitThumbKeys(int unit) {
+    final t = this.unit(unit)?.thumb;
+    if (t == null || t.isEmpty) return chineseFallbackArtKeys;
+    final path = 'assets/$edition/$volume/$t';
+    return ['packages/lelexue_chinese/$path', path];
+  }
+
   /// 单元的课；未知单元返回空列表。
   List<TextbookLesson> lessonsOf(int unit) =>
       this.unit(unit)?.lessons ?? const [];
@@ -140,6 +151,12 @@ class TextbookToc {
     'assets/$edition/$volume/toc.json',
   ];
 }
+
+/// 学科主插画（缺图回退用）。
+const chineseFallbackArtKeys = [
+  'packages/lelexue_chinese/assets/art/subject-chinese.svg',
+  'assets/art/subject-chinese.svg',
+];
 
 const _cnNumerals = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 
