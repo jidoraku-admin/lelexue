@@ -61,7 +61,7 @@ void main() {
 
   test('没有 knowledgePoints 字段的单元，清单为空，地图不显示验收入口', () {
     final json = jsonDecode(
-      File('assets/data/unit2.json').readAsStringSync(),
+      File('assets/data/pep/unit2.json').readAsStringSync(),
     ) as Map<String, dynamic>;
     json.remove('knowledgePoints');
     final unit = const UnitLoader().parse(jsonEncode(json));

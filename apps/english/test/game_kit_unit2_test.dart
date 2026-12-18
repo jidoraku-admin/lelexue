@@ -12,7 +12,7 @@ import 'package:shared/game_kit/engines.dart';
 /// 第二单元只导入数据，经同一套桥接层与共通引擎即可运行配对、下落、出牌，不改任何代码。
 void main() {
   final j = jsonDecode(
-    File('assets/data/unit2.json').readAsStringSync(),
+    File('assets/data/pep/unit2.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final words = [
     for (final w in j['words'] as List)

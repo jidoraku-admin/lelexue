@@ -7,7 +7,7 @@ void main() {
   test('EN-T-236③ 每个单元每关不少于 5 题', () {
     for (var n = 1; n <= 6; n++) {
       final unit = const UnitLoader().parse(
-        File('assets/data/unit$n.json').readAsStringSync(),
+        File('assets/data/pep/unit$n.json').readAsStringSync(),
       );
       for (final l in unit.levels) {
         expect(

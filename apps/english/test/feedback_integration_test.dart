@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   testWidgets('答题出现反馈后可见「题目有问题？」，点开可选原因', (tester) async {
     final qs = parseChooseBank(
-      File('assets/data/question_bank/unit1_choose.json').readAsStringSync(),
+      File('assets/data/pep/question_bank/unit1_choose.json').readAsStringSync(),
     ).take(1).toList();
     await tester.pumpWidget(
       MaterialApp(

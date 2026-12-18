@@ -14,7 +14,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   Widget host(Widget w) => MaterialApp(home: Scaffold(body: w));
   String bank(String f) =>
-      File('assets/data/question_bank/$f').readAsStringSync();
+      File('assets/data/pep/question_bank/$f').readAsStringSync();
 
   testWidgets('阅读题答题后出现反馈按钮', (tester) async {
     final qs = parsePassageBank(bank('unit1_judge_passage.json'))
