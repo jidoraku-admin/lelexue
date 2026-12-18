@@ -11,7 +11,13 @@
     "needTwoLevels": "至少看过两个档位后才能对照。",
     "simPlay": "播放模拟",
     "simReadoutTemplate": "已用时 {elapsed} s / {time} s，已走 {position} m / {distance} m",
-    "titleSuffix": " 平均速度 · 观测"
+    "titleSuffix": " 平均速度 · 观测",
+    "trendFaster": "变大",
+    "trendSlower": "变小",
+    "trendSame": "不变",
+    "conclusionFacts": "{condition}从第 {loLevel} 档升到第 {hiLevel} 档，平均速度由 {loSpeed} m/s 变为 {hiSpeed} m/s（{trend}）。",
+    "conclusionRight": "预测正确。{facts}",
+    "conclusionWrong": "预测与观测不一致。{facts}再对照 v = s ÷ t 想一想。"
   },
   "scenarios": [
     {

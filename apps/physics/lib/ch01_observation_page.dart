@@ -73,13 +73,13 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
             OutlinedButton(
               key: Key('obs-predict-${p.name}'),
               onPressed: _predicted ? null : () => _predict(p),
-              child: Text(p.label),
+              child: Text(p.label(widget.ui)),
             ),
         ],
       ),
       if (_prediction != null) ...[
         const SizedBox(height: 12),
-        Text(_t('predictionTemplate').replaceAll('{label}', _prediction!.label)),
+        Text(_t('predictionTemplate').replaceAll('{label}', _prediction!.label(widget.ui))),
       ],
       if (_predicted) ...[
         const SizedBox(height: 24),
@@ -116,7 +116,7 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
         if (_seen.length < 2) Text(_t('needTwoLevels')),
         if (_compared) ...[
           const SizedBox(height: 12),
-          Text(key: const Key('obs-conclusion'), _s.conclusion(_prediction!)),
+          Text(key: const Key('obs-conclusion'), _s.conclusion(_prediction!, widget.ui)),
         ],
       ],
     ];

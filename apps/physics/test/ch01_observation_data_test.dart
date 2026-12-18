@@ -24,7 +24,7 @@ void main() {
     for (final s in parseObservationScenarios(source)) {
       final ok = SpeedTrend.values.where(s.isPredictionCorrect).toList();
       expect(ok.length, 1, reason: s.id);
-      expect(s.conclusion(ok.single), startsWith('预测正确'), reason: s.id);
+      expect(s.conclusion(ok.single, parseObservationUi(source)), startsWith('预测正确'), reason: s.id);
     }
   });
 

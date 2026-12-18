@@ -13,10 +13,11 @@ import 'dart:convert';
 enum SpeedTrend { faster, slower, same }
 
 extension SpeedTrendLabel on SpeedTrend {
-  String get label => switch (this) {
-    SpeedTrend.faster => '变大',
-    SpeedTrend.slower => '变小',
-    SpeedTrend.same => '不变',
+  /// 趋势名称，文案取自 ui 块（PH-IN-24）。
+  String label(Map<String, dynamic> ui) => switch (this) {
+    SpeedTrend.faster => ui['trendFaster'] as String,
+    SpeedTrend.slower => ui['trendSlower'] as String,
+    SpeedTrend.same => ui['trendSame'] as String,
   };
 }
 
@@ -96,16 +97,23 @@ class ObservationScenario {
 
   ObservationTrial trialAt(int index) => trials[index];
 
-  /// 对照结论文字，数值取自数据。
-  String conclusion(SpeedTrend prediction) {
+  /// 对照结论文字，数值取自数据，句式取自 ui 块（PH-IN-24）。
+  String conclusion(SpeedTrend prediction, Map<String, dynamic> ui) {
     final lo = trials.first;
     final hi = trials.last;
-    final facts =
-        '$conditionLabel从第 ${lo.level} 档升到第 ${hi.level} 档，'
-        '平均速度由 ${_fmt(lo.speedMps)} m/s 变为 ${_fmt(hi.speedMps)} m/s（${correctTrend.label}）。';
-    return isPredictionCorrect(prediction)
-        ? '预测正确。$facts'
-        : '预测与观测不一致。$facts再对照 v = s ÷ t 想一想。';
+    final facts = _fill(ui['conclusionFacts'] as String, {
+      'condition': conditionLabel,
+      'loLevel': lo.level,
+      'hiLevel': hi.level,
+      'loSpeed': _fmt(lo.speedMps),
+      'hiSpeed': _fmt(hi.speedMps),
+      'trend': correctTrend.label(ui),
+    });
+    return _fill(
+      ui[isPredictionCorrect(prediction) ? 'conclusionRight' : 'conclusionWrong']
+          as String,
+      {'facts': facts},
+    );
   }
 
   factory ObservationScenario.fromJson(Map<String, dynamic> json) {
@@ -178,6 +186,11 @@ SpeedTrend _trendBetween(ObservationTrial a, ObservationTrial b) {
   final d = b.speedMps - a.speedMps;
   if (d.abs() <= kSpeedEpsilon) return SpeedTrend.same;
   return d > 0 ? SpeedTrend.faster : SpeedTrend.slower;
+}
+
+String _fill(String t, Map<String, Object> args) {
+  args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+  return t;
 }
 
 String _fmt(double v) => v.toStringAsFixed(2);
