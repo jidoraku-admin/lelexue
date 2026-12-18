@@ -8,8 +8,8 @@ import 'support/unit_files.dart';
 void main() {
   test('题库路径按单元号推出', () {
     expect(
-      AcceptanceBankRepository.bankPathFor('assets/data/unit2.json'),
-      'assets/data/question_bank/unit2_choose.json',
+      AcceptanceBankRepository.bankPathFor('assets/data/pep/unit2.json'),
+      'assets/data/pep/question_bank/unit2_choose.json',
     );
   });
 
