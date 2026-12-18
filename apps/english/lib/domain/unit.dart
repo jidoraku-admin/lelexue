@@ -108,6 +108,21 @@ class Character {
   );
 }
 
+/// 单元数据里的一课挂接（PEP 数据的 `lessons`）：本课的知识点 id 与词。
+class LessonDef {
+  const LessonDef({required this.knowledgePoints, required this.words});
+  final Set<String> knowledgePoints;
+  final Set<String> words;
+
+  factory LessonDef.fromJson(Map<String, dynamic> json) => LessonDef(
+    knowledgePoints: {
+      for (final k in (json['knowledgePoints'] as List? ?? const []))
+        k as String,
+    },
+    words: {for (final w in (json['words'] as List? ?? const [])) w as String},
+  );
+}
+
 class Unit {
   const Unit({
     required this.code,
@@ -118,6 +133,7 @@ class Unit {
     required this.levels,
     required this.validation,
     required this.knowledgePoints,
+    this.lessons = const [],
   });
 
   final String code;
@@ -134,6 +150,9 @@ class Unit {
 
   /// 本单元的知识点清单（来自单元数据文件）。为空的单元不显示单元验收入口。
   final List<KnowledgePoint> knowledgePoints;
+
+  /// 单元数据自带的课挂接；为空时回退到 lesson_catalog 的旧表（精通版）。
+  final List<LessonDef> lessons;
 
   bool get isValidated => validation == 'passed';
 

@@ -11,6 +11,18 @@ Unit load(int n) => const UnitLoader().parse(
 );
 
 void main() {
+  test('PEP 单元按数据里的 lessons 挂接成三课', () {
+    for (var n = 1; n <= 6; n++) {
+      final u = const UnitLoader().parse(
+        File('assets/data/pep/unit$n.json').readAsStringSync(),
+      );
+      expect(u.lessons.length, 3, reason: u.code);
+      final ls = lessonsOf(u);
+      expect(ls.length, 3, reason: u.code);
+      expect(ls.any((l) => l.steps.isNotEmpty), isTrue, reason: u.code);
+    }
+  });
+
   test('六个单元都按三课挂接，且至少两课有步骤', () {
     for (var n = 1; n <= 6; n++) {
       final u = load(n);
