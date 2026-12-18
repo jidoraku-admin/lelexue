@@ -13,19 +13,16 @@ class PhysicsReviewBook {
   PhysicsReviewBook({
     SpacedReviewScheduler? scheduler,
     Iterable<ReviewSchedule> schedules = const [],
-  }) : _scheduler = scheduler ?? DefaultSpacedReviewScheduler(),
-       _schedules = {for (final s in schedules) s.knowledgePointId: s};
+  })  : _scheduler = scheduler ?? DefaultSpacedReviewScheduler(),
+        _schedules = {for (final s in schedules) s.knowledgePointId: s};
 
-  factory PhysicsReviewBook.fromJson(
-    String source, {
-    SpacedReviewScheduler? scheduler,
-  }) {
+  factory PhysicsReviewBook.fromJson(String source,
+      {SpacedReviewScheduler? scheduler}) {
     final list = jsonDecode(source) as List<dynamic>;
     return PhysicsReviewBook(
       scheduler: scheduler,
       schedules: [
-        for (final e in list)
-          ReviewSchedule.fromJson(e as Map<String, dynamic>),
+        for (final e in list) ReviewSchedule.fromJson(e as Map<String, dynamic>),
       ],
     );
   }
@@ -35,14 +32,10 @@ class PhysicsReviewBook {
 
   List<ReviewSchedule> get schedules => List.unmodifiable(_schedules.values);
 
-  ReviewSchedule? scheduleOf(String knowledgePointId) =>
-      _schedules[knowledgePointId];
+  ReviewSchedule? scheduleOf(String knowledgePointId) => _schedules[knowledgePointId];
 
   /// 知识点首次达到 2★ 时登记；已登记则不重置。
-  ReviewSchedule registerMastered(
-    String knowledgePointId,
-    DateTime masteredOn,
-  ) {
+  ReviewSchedule registerMastered(String knowledgePointId, DateTime masteredOn) {
     final s = _scheduler.register(
       knowledgePointId: knowledgePointId,
       masteredOn: masteredOn,
@@ -77,6 +70,5 @@ class PhysicsReviewBook {
   DailyReviewPlan planToday(DateTime today) =>
       _scheduler.planDaily(schedules: _schedules.values.toList(), today: today);
 
-  String toJson() =>
-      jsonEncode([for (final s in _schedules.values) s.toJson()]);
+  String toJson() => jsonEncode([for (final s in _schedules.values) s.toJson()]);
 }

@@ -35,11 +35,7 @@ List<ReviewChapter> get reviewChapters {
   ];
   return <ReviewChapter>[
     for (var i = 0; i < assets.length; i++)
-      ReviewChapter(
-        catalog.unit(i + 1).reviewTitle,
-        assets[i],
-        catalog.unit(i + 1).code,
-      ),
+      ReviewChapter(catalog.unit(i + 1).reviewTitle, assets[i], catalog.unit(i + 1).code),
   ];
 }
 
@@ -50,11 +46,8 @@ class ReviewBookRepository {
   final ProgressStorage _storage;
   final UserId userId;
 
-  ProgressKey get _key => ProgressKey(
-    subject: SubjectCode.physics,
-    userId: userId,
-    scope: 'review-book',
-  );
+  ProgressKey get _key =>
+      ProgressKey(subject: SubjectCode.physics, userId: userId, scope: 'review-book');
 
   Future<PhysicsReviewBook> load() async {
     try {
@@ -73,10 +66,7 @@ class ReviewBookRepository {
 
 /// 把一次复习的结果写回调度簿：已登记的记一次复习，未登记的从今天起登记。
 void applyReviewResults(
-  PhysicsReviewBook book,
-  List<ReviewCardResult> results,
-  DateTime today,
-) {
+    PhysicsReviewBook book, List<ReviewCardResult> results, DateTime today) {
   for (final r in results) {
     if (book.scheduleOf(r.knowledgePointId) == null) {
       book.registerMastered(r.knowledgePointId, today);
@@ -126,10 +116,8 @@ class ReviewLoader extends StatelessWidget {
           .toList();
       if (due.isNotEmpty) ids = due;
     }
-    return ReviewSelector(
-      bank,
-      names: names,
-    ).build(DailyReviewPlan(knowledgePointIds: ids, overflow: 0));
+    return ReviewSelector(bank, names: names)
+        .build(DailyReviewPlan(knowledgePointIds: ids, overflow: 0));
   }
 
   Future<void> _finish(List<ReviewCardResult> results) async {
