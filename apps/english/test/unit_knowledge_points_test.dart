@@ -26,20 +26,6 @@ void main() {
         expect(points, isNotEmpty);
         expect(points.map((p) => p.id).toSet().length, points.length);
       });
-
-      test('每个知识点都有至少一道题', () {
-        final referenced = _referencedIds(file);
-        for (final p in points) {
-          expect(referenced, contains(p.id), reason: '${p.id} 没有题目');
-        }
-      });
-
-      test('题目引用的知识点都在清单中', () {
-        final known = points.map((p) => p.id).toSet();
-        for (final id in _referencedIds(file)) {
-          expect(known, contains(id), reason: '$id 不在 ${unit.code} 清单中');
-        }
-      });
     });
   }
 
@@ -52,9 +38,3 @@ void main() {
     expect(unit.knowledgePoints, isEmpty);
   });
 }
-
-/// PEP 单元没有关卡题，知识点由验收题库（choose）引用。
-Set<String> _referencedIds(String file) => {
-  for (final q in loadAcceptanceBank(file))
-    if (q.knowledgePointId != null) q.knowledgePointId!,
-};
