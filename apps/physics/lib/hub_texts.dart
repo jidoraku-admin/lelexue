@@ -26,8 +26,6 @@ const hubTextKeys = [
   'lessonSteps',
   'statusDone',
   'statusLocked',
-  'restReminder',
-  'restDismiss',
 ];
 
 class HubTexts {

@@ -21,8 +21,6 @@
     "lampDare": "闯",
     "lessonSteps": "{title}（已通过 {n} 步）",
     "statusDone": "✓ 已通过",
-    "statusLocked": "未开放",
-    "restReminder": "已经学了约 20 分钟，看看远处，休息一下眼睛吧。",
-    "restDismiss": "知道了"
+    "statusLocked": "未开放"
   }
 }

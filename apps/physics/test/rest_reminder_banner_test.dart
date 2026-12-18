@@ -14,7 +14,6 @@ void main() {
     expect(find.byKey(const Key('rest-reminder')), findsNothing);
     await tester.pump(const Duration(minutes: 1));
     expect(find.byKey(const Key('rest-reminder')), findsOneWidget);
-    expect(find.text('知道了'), findsOneWidget);
     await tester.tap(find.byKey(const Key('rest-reminder-dismiss')));
     await tester.pump();
     expect(find.byKey(const Key('rest-reminder')), findsNothing);

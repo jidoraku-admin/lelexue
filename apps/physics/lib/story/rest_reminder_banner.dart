@@ -3,7 +3,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../hub_texts.dart';
+import '../core/common_texts.dart';
 import 'rest_reminder.dart';
 
 class RestReminderBanner extends StatefulWidget {
@@ -37,16 +37,15 @@ class _RestReminderBannerState extends State<RestReminderBanner> {
 
   @override
   Widget build(BuildContext context) {
-    final hub = HubTexts.cached;
-    if (!_rest.shouldShow || hub == null) return const SizedBox.shrink();
+    if (!_rest.shouldShow) return const SizedBox.shrink();
     return Card(
       key: const Key('rest-reminder'),
       child: ListTile(
-        title: Text(hub['restReminder']),
+        title: const CommonText('restReminder'),
         trailing: TextButton(
           key: const Key('rest-reminder-dismiss'),
           onPressed: () => setState(_rest.dismiss),
-          child: Text(hub['restDismiss']),
+          child: const CommonText('restReminderDismiss'),
         ),
       ),
     );

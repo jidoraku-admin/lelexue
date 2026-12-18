@@ -20,18 +20,48 @@ String parseCommonText(String raw, String key) {
   return t[key] as String;
 }
 
+/// 解析通用文案全部键值（供启动时缓存）。
+Map<String, String> parseCommonTexts(String raw) {
+  final root = jsonDecode(raw);
+  final t = root is Map ? root['texts'] : null;
+  if (t is! Map) throw const FormatException('通用界面文案缺少 texts');
+  return {
+    for (final e in t.entries)
+      if (e.value is String) e.key as String: e.value as String,
+  };
+}
+
 Future<String> loadCommonText(
   String key, {
   Future<String> Function(String asset) read = loadPhysicsString,
-}) async => parseCommonText(await read(physicsData('common-ui.json')), key);
+}) async {
+  final raw = await read(physicsData('common-ui.json'));
+  final text = parseCommonText(raw, key);
+  CommonText.cached ??= parseCommonTexts(raw);
+  return text;
+}
 
-/// 「关卡数据读取失败」提示：文案读自数据，读不到时留空。
-class LevelLoadFailedText extends StatelessWidget {
-  const LevelLoadFailedText({super.key});
+/// 通用文案控件：按键读自数据，读到前或读不到时留空。
+class CommonText extends StatelessWidget {
+  const CommonText(this.textKey, {super.key});
+
+  final String textKey;
+
+  /// 已加载的通用文案（整份 texts）；加载后同步取值，测试在启动时注入。
+  static Map<String, String>? cached;
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<String>(
-    future: loadCommonText('levelLoadFailed'),
-    builder: (context, s) => Text(s.data ?? ''),
-  );
+  Widget build(BuildContext context) {
+    final hit = cached?[textKey];
+    if (hit != null) return Text(hit);
+    return FutureBuilder<String>(
+      future: loadCommonText(textKey),
+      builder: (context, s) => Text(s.data ?? ''),
+    );
+  }
+}
+
+/// 「关卡数据读取失败」提示：文案读自数据，读不到时留空。
+class LevelLoadFailedText extends CommonText {
+  const LevelLoadFailedText({super.key}) : super('levelLoadFailed');
 }
