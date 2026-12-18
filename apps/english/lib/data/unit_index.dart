@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'english_assets.dart';
 import 'english_edition.dart';
 
+/// 缺图时回退的学科主插画（视觉 v2 §4：不显示占位字）。
+const String fallbackThumbAsset = 'assets/art/pep/units/subject.svg';
+
 /// 单元索引（assets/data/index.json，由导出脚本生成）。
 class UnitIndexEntry {
   const UnitIndexEntry({
@@ -18,8 +21,10 @@ class UnitIndexEntry {
   final String title;
   final String validation;
 
-  /// 单元缩略图（SVG 资源路径，由目录数据声明；缺省时界面回退英语主插画）。
+  /// 单元缩略图资源路径（目录数据 index.json 的 thumb，视觉 v2 §4）；缺省时用 [fallbackThumbAsset]。
   final String? thumbAsset;
+
+  String get thumb => thumbAsset ?? fallbackThumbAsset;
 
   bool get isValidated => validation == 'passed';
 }

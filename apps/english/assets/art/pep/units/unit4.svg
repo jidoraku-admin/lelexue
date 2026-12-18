@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#EEF0FD"/><rect x="60" y="56" width="8" height="52" rx="4" fill="#23A055"/><path d="M64 98c-24 0-30-18-28-24 22-2 30 8 28 24z" fill="#128A5E"/><path d="M68 100c20 0 26-14 24-20-18-2-26 6-24 20z" fill="#23A055"/><ellipse cx="64" cy="20" rx="10" ry="13" fill="#FF6F91"/><ellipse cx="64" cy="56" rx="10" ry="13" fill="#FF6F91"/><ellipse cx="44" cy="38" rx="13" ry="10" fill="#FF6F91"/><ellipse cx="84" cy="38" rx="13" ry="10" fill="#FF6F91"/><circle cx="64" cy="38" r="11" fill="#FFC83D"/><circle cx="60" cy="34" r="3" fill="#fff" opacity=".6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#E3F6E8"/>
+  <rect x="58" y="62" width="12" height="44" rx="5" fill="#8A5A2B"/>
+  <circle cx="64" cy="44" r="26" fill="#23A055"/><circle cx="44" cy="62" r="16" fill="#2DBA67"/><circle cx="84" cy="62" r="16" fill="#128A5E"/>
+  <circle cx="56" cy="40" r="6" fill="#E85D5D"/><circle cx="76" cy="50" r="6" fill="#E85D5D"/><circle cx="48" cy="62" r="5" fill="#E85D5D"/>
+  <circle cx="100" cy="24" r="10" fill="#FFC83D"/>
+</svg>

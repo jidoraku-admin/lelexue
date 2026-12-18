@@ -418,8 +418,8 @@ class _UnitTile extends StatelessWidget {
     String subtitle,
   ) {
     return ListTile(
-      minTileHeight: 72,
-      leading: UnitThumb(asset: entry.thumbAsset),
+      minTileHeight: 56,
+      leading: UnitThumb(asset: entry.thumb),
       title: Text(
         '${entry.code} ${entry.title}',
         style: const TextStyle(fontSize: 16),
