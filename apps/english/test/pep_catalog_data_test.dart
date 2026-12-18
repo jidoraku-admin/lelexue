@@ -37,13 +37,14 @@ void main() {
     expect(vocab['status'], contains('not_checked'));
   });
 
-  test('来源记录与目录核对文件存在且声明偏移未核实', () {
+  test('来源记录与目录核对文件存在且声明页码偏移已核实（EN-T-278）', () {
     expect(File('../../docs/data/english-pep-g3a-catalog-check.md')
         .existsSync(), isTrue);
     final rec =
         File('../../docs/source-texts/english-pep-g3a-source-record.md')
             .readAsStringSync();
-    expect(rec, contains('未核实'));
+    expect(rec, contains('已核实（EN-T-278）'));
+    expect(rec, contains('课本页 = PDF 页 − 5'));
   });
 
   test('知识点每单元非空，编码唯一且单元号一致', () {

@@ -4,11 +4,11 @@ import 'dart:io';
 /// 包体大小检查（WBS 16.3）。
 ///
 /// 预算依据 docs/architecture/overview.md：首次进入资源约 20MB。
-/// 英语学科资源（assets/）总量上限取 18MB（EN-T-253 加入慢速音后由 12MB 上调至 14MB，EN-T-276 补齐听选题音频后上调至 18MB），单个文件上限 256KB，
+/// 英语学科资源（assets/）总量上限取 42MB（EN-T-253 加入慢速音后由 12MB 上调至 14MB，EN-T-276 补齐听选题音频后上调至 18MB，EN-T-267 加入 PEP 三上正常与慢速音后上调至 42MB；后续应改为按需下载以回到约 20MB 首包），单个文件上限 256KB，
 /// 为共通与其他资源留出余量；数值属小事，可随内容增长在此调整。
 class AssetBudget {
   const AssetBudget({
-    this.totalBytes = 18 * 1024 * 1024,
+    this.totalBytes = 42 * 1024 * 1024,
     this.perFileBytes = 256 * 1024,
   });
 
