@@ -73,6 +73,10 @@ void main() {
         'stars': 3,
         'attempt': 1,
         'result': 'R',
+        'slot': 'S',
+        'part': 'P',
+        'tier': 'T',
+        'hint': 'H',
       });
       expect(t, isNotEmpty);
       expect(t.contains('{'), isFalse, reason: k);

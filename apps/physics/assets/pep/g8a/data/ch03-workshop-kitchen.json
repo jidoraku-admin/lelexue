@@ -20,7 +20,11 @@
     "doneStars": "本关 {stars}★（设计第 {attempt} 次通过，预测{result}）。",
     "doneOk": "正确",
     "doneOff": "有偏差",
-    "takeaway": "本关收获：熔化、汽化吸热，液化、凝固放热；水沸腾后温度不再升高，盖上锅盖能减少热量散失。"
+    "takeaway": "本关收获：熔化、汽化吸热，液化、凝固放热；水沸腾后温度不再升高，盖上锅盖能减少热量散失。",
+    "unplaced": "未放置",
+    "tierGood": "合理",
+    "tierBad": "不合理",
+    "explainLine": "{slot}：{part}——{tier}（{hint}）"
   },
   "analysis": [
     "一锅冰块煮成热汤，会经历哪些物态变化？",
