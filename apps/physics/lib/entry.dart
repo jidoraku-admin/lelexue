@@ -42,6 +42,7 @@ import 'story/story_data.dart';
 import 'choice_level_page.dart';
 import 'core/catalog.dart';
 import 'core/chapter_progress.dart';
+import 'core/common_texts.dart';
 import 'core/lessons.dart';
 import 'core/physics_assets.dart';
 import 'core/slice_progress.dart';
@@ -738,7 +739,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                   if (snapshot.hasError)
                     const Padding(
                       padding: EdgeInsets.only(top: 12),
-                      child: Text('关卡数据读取失败，请稍后再试。'),
+                      child: LevelLoadFailedText(),
                     ),
                   for (var ch = 1; ch <= physicsChapterCount; ch++) ...[
                     Padding(

@@ -1,5 +1,6 @@
 // 第三章第 3 节「汽化和液化」观测关页面（PH-304）：先预测，再逐分钟对照沸腾曲线。
 // 仅界面模拟；视觉健康（0043）：曲线逐点平滑绘制，无闪烁，平台段用文字与虚线标注。
+import 'core/common_texts.dart';
 import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -66,7 +67,7 @@ class _Ch03BoilingObservationPageState
         ),
       ),
       body: _error != null
-          ? const Center(child: Text('关卡数据读取失败，请稍后再试。'))
+          ? const Center(child: LevelLoadFailedText())
           : obs == null
           ? const Center(child: CircularProgressIndicator())
           : _body(context, obs),
