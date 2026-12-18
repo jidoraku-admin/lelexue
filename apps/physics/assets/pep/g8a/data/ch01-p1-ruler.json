@@ -3,6 +3,7 @@
   "texts": {
     "lampFirstCorrect": "第一次读对了！赛道的计时器亮起来了，继续！",
     "lampCorrect": "读对了，继续！",
+    "lampAsk": "你觉得是哪里不一样？",
     "lampWrongHint": "刻度尺要先看分度值，再从零刻线（或某一整刻线）数到物体另一端。",
     "feedbackFirstCorrect": "第一次读对了！灯灯：「赛道的计时器亮起来了，继续！」",
     "feedbackCorrect": "读数正确。灯灯：「你找到了正确的刻度！」",
