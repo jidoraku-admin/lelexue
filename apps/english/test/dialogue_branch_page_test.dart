@@ -25,7 +25,7 @@ String _bank() => jsonEncode({
 
 Widget _page(String src) => MaterialApp(
   home: DialogueBranchPage(
-    assetPath: 'assets/data/unit1.json',
+    assetPath: 'assets/data/pep/unit1.json',
     bankSource: src,
   ),
 );
@@ -33,7 +33,7 @@ Widget _page(String src) => MaterialApp(
 void main() {
   testWidgets('游戏大厅可进入对话分支，真实题库出对话', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: GameHubPage(assetPath: 'assets/data/unit1.json')),
+      const MaterialApp(home: GameHubPage(assetPath: 'assets/data/pep/unit1.json')),
     );
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
