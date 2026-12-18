@@ -1,6 +1,7 @@
 // 第四章「光的直线传播」观测关整关流程（PH-402）：5 道情境依次预测、调节、对照。
 import 'dart:convert';
 
+import 'core/common_texts.dart';
 import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 
@@ -67,7 +68,6 @@ class _Ch04StraightLightSeriesPageState
   }
 
   /// 数据读不到时无法取 ui 文案，使用这条兜底提示。
-  static const _loadFailedFallback = '关卡数据读取失败，请稍后再试。';
 
   /// 页面固定文案来自关卡数据（PH-IN-24）。
   String _t(String key) => _ui[key] as String;
@@ -78,7 +78,9 @@ class _Ch04StraightLightSeriesPageState
       return Scaffold(
         appBar: AppBar(title: Text(_ttlName)),
         body: Center(
-          child: Text(_ui['loadFailed'] as String? ?? _loadFailedFallback),
+          child: (_ui['loadFailed'] as String?) != null
+              ? Text(_ui['loadFailed'] as String)
+              : const LevelLoadFailedText(),
         ),
       );
     }
