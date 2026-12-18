@@ -4,10 +4,11 @@ import 'dart:convert';
 enum MeltTrend { rising, plateau, fallThenRise }
 
 extension MeltTrendLabel on MeltTrend {
-  String get label => switch (this) {
-    MeltTrend.rising => '一直升高',
-    MeltTrend.plateau => '中间有一段不变',
-    MeltTrend.fallThenRise => '先升后降',
+  /// 文案键（文字在 ch03-melting-observation.json 的 ui 中，PH-IN-24）。
+  String get textKey => switch (this) {
+    MeltTrend.rising => 'trendRising',
+    MeltTrend.plateau => 'trendPlateau',
+    MeltTrend.fallThenRise => 'trendFallThenRise',
   };
 }
 
@@ -70,24 +71,35 @@ List<MeltCurve> parseMeltCurves(String source) => [
 bool isMeltPredictionCorrect(MeltTrend prediction, MeltCurve curve) =>
     prediction == curve.trend;
 
-/// 当前时间轴（分钟）对应的状态标签；无平台的非晶体不分固液共存。
-String stateLabel(MeltCurve curve, int minute) {
+/// 当前时间轴（分钟）对应的状态标签；无平台的非晶体不分固液共存。文字来自 ui 块。
+String stateLabel(MeltCurve curve, int minute, Map<String, dynamic> ui) {
+  String t(String k) => ui[k] as String;
   final p = curve.plateau;
-  if (p == null) return '逐渐变软';
+  if (p == null) return t('stateSoftening');
   final cooling = curve.temps.first > curve.temps.last; // 凝固：先液后固
-  if (minute < p[0]) return cooling ? '液' : '固';
-  if (minute <= p[1]) return '固液共存';
-  return cooling ? '固' : '液';
+  if (minute < p[0]) return t(cooling ? 'stateLiquid' : 'stateSolid');
+  if (minute <= p[1]) return t('stateCoexist');
+  return t(cooling ? 'stateSolid' : 'stateLiquid');
 }
 
-String meltConclusion(MeltTrend prediction, MeltCurve curve) {
+String meltConclusion(
+  MeltTrend prediction,
+  MeltCurve curve,
+  Map<String, dynamic> ui,
+) {
+  String t(String k) => ui[k] as String;
   final p = curve.plateau;
   final fact = p == null
-      ? '温度一直变化，没有固定熔点（非晶体）。'
-      : '第 ${p[0]}–${p[1]} 分钟温度不变，为 ${curve.meltingPoint} ℃（固定熔点，晶体）。';
-  return isMeltPredictionCorrect(prediction, curve)
-      ? '预测正确。$fact'
-      : '预测与曲线不一致。$fact 想一想：吸收的热量用在了哪里？';
+      ? t('factAmorphous')
+      : t('factCrystal')
+            .replaceAll('{from}', '${p[0]}')
+            .replaceAll('{to}', '${p[1]}')
+            .replaceAll('{point}', '${curve.meltingPoint}');
+  return t(
+    isMeltPredictionCorrect(prediction, curve)
+        ? 'conclusionRight'
+        : 'conclusionWrong',
+  ).replaceAll('{fact}', fact);
 }
 
 /// 熔点判读、晶体与非晶体判别两道选择小题（数据文件 questions）。

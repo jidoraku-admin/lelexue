@@ -28,12 +28,12 @@ void main() {
   });
 
   test('状态标签与判定', () {
-    expect(stateLabel(curves[0], 1), '固');
-    expect(stateLabel(curves[0], 4), '固液共存');
-    expect(stateLabel(curves[0], 9), '液');
+    expect(stateLabel(curves[0], 1, ui), '固');
+    expect(stateLabel(curves[0], 4, ui), '固液共存');
+    expect(stateLabel(curves[0], 9, ui), '液');
     expect(isMeltPredictionCorrect(MeltTrend.plateau, curves[0]), isTrue);
     expect(isMeltPredictionCorrect(MeltTrend.rising, curves[0]), isFalse);
-    expect(meltConclusion(MeltTrend.rising, curves[0]), contains('48'));
+    expect(meltConclusion(MeltTrend.rising, curves[0], ui), contains('48'));
   });
 
   final src = File('assets/pep/g8a/data/ch03-melting-observation.json')
@@ -59,9 +59,9 @@ void main() {
   });
 
   test('凝固曲线状态标签先液后固；星级', () {
-    expect(stateLabel(curves[2], 1), '液');
-    expect(stateLabel(curves[2], 5), '固液共存');
-    expect(stateLabel(curves[2], 9), '固');
+    expect(stateLabel(curves[2], 1, ui), '液');
+    expect(stateLabel(curves[2], 5, ui), '固液共存');
+    expect(stateLabel(curves[2], 9, ui), '固');
     expect(meltStars(4, 5), 2);
     expect(meltStars(3, 5), 1);
     expect(meltStars(0, 5), 0);

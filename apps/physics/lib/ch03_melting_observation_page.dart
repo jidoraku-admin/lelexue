@@ -56,14 +56,15 @@ class _Ch03MeltingObservationPageState
                   onPressed: _prediction != null
                       ? null
                       : () => setState(() => _prediction = t),
-                  child: Text(t.label),
+                  child: Text(_t(t.textKey)),
                 ),
             ],
           ),
           if (_prediction != null) ...[
             const SizedBox(height: 12),
             Text(
-              _t('predictionTemplate').replaceAll('{label}', _prediction!.label),
+              _t('predictionTemplate')
+                  .replaceAll('{label}', _t(_prediction!.textKey)),
             ),
             ElevatedButton(
               key: const Key('melt-step'),
@@ -76,7 +77,7 @@ class _Ch03MeltingObservationPageState
               _t('minuteTemplate')
                   .replaceAll('{minute}', '$_minute')
                   .replaceAll('{temp}', '${c.temps[_minute]}')
-                  .replaceAll('{state}', stateLabel(c, _minute)),
+                  .replaceAll('{state}', stateLabel(c, _minute, widget.ui)),
             ),
             SizedBox(
               height: 140,
@@ -104,7 +105,7 @@ class _Ch03MeltingObservationPageState
             ),
             if (_compared) ...[
               if (c.plateau != null) Text(_t('plateau')),
-              Text(meltConclusion(_prediction!, c)),
+              Text(meltConclusion(_prediction!, c, widget.ui)),
             ],
           ],
         ],
