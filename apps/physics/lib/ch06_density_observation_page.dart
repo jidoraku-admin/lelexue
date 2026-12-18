@@ -13,6 +13,7 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'ch06_density_observation.dart';
+import 'hub_texts.dart';
 
 class Ch06DensityObservationPage extends StatefulWidget {
   const Ch06DensityObservationPage({super.key, this.source, this.onAnswer});
@@ -31,7 +32,7 @@ class Ch06DensityObservationPage extends StatefulWidget {
 class _Ch06DensityObservationPageState
     extends State<Ch06DensityObservationPage> {
   String get _title =>
-      '${PhysicsCatalog.current.unit(6).title}${_data == null ? '' : ' · ${_data!.text('pageTitle')}'}';
+      '${PhysicsCatalog.current.unit(6).title}${_data == null ? '' : '$hubTitleJoiner${_data!.text('pageTitle')}'}';
   DensityData? _data;
   Object? _error;
   int _step = 0; // 0..predictions-1 预测；其后每题一个排序步骤；最后结算
