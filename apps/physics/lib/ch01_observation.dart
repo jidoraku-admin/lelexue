@@ -13,10 +13,11 @@ import 'dart:convert';
 enum SpeedTrend { faster, slower, same }
 
 extension SpeedTrendLabel on SpeedTrend {
-  String get label => switch (this) {
-    SpeedTrend.faster => '变大',
-    SpeedTrend.slower => '变小',
-    SpeedTrend.same => '不变',
+  /// 文案来自数据 ui 块（trendFaster / trendSlower / trendSame，PH-IN-24）。
+  String label(Map<String, dynamic> ui) => switch (this) {
+    SpeedTrend.faster => ui['trendFaster'] as String,
+    SpeedTrend.slower => ui['trendSlower'] as String,
+    SpeedTrend.same => ui['trendSame'] as String,
   };
 }
 
@@ -97,15 +98,22 @@ class ObservationScenario {
   ObservationTrial trialAt(int index) => trials[index];
 
   /// 对照结论文字，数值取自数据。
-  String conclusion(SpeedTrend prediction) {
+  /// 模板来自数据 ui 块（conclusionFacts / conclusionRight / conclusionWrong）。
+  String conclusion(SpeedTrend prediction, Map<String, dynamic> ui) {
     final lo = trials.first;
     final hi = trials.last;
-    final facts =
-        '$conditionLabel从第 ${lo.level} 档升到第 ${hi.level} 档，'
-        '平均速度由 ${_fmt(lo.speedMps)} m/s 变为 ${_fmt(hi.speedMps)} m/s（${correctTrend.label}）。';
-    return isPredictionCorrect(prediction)
-        ? '预测正确。$facts'
-        : '预测与观测不一致。$facts再对照 v = s ÷ t 想一想。';
+    String t(String k) => ui[k] as String;
+    final facts = t('conclusionFacts')
+        .replaceAll('{condition}', conditionLabel)
+        .replaceAll('{lo}', '${lo.level}')
+        .replaceAll('{hi}', '${hi.level}')
+        .replaceAll('{loSpeed}', _fmt(lo.speedMps))
+        .replaceAll('{hiSpeed}', _fmt(hi.speedMps))
+        .replaceAll('{trend}', correctTrend.label(ui));
+    return (isPredictionCorrect(prediction)
+            ? t('conclusionRight')
+            : t('conclusionWrong'))
+        .replaceAll('{facts}', facts);
   }
 
   factory ObservationScenario.fromJson(Map<String, dynamic> json) {

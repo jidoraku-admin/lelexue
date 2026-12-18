@@ -50,9 +50,12 @@ void main() {
 
     test('结论文字取自数据，对错分别提示', () {
       final s = ObservationScenario.parse(_fixture);
-      expect(s.conclusion(SpeedTrend.faster), startsWith('预测正确'));
-      expect(s.conclusion(SpeedTrend.faster), contains('1.00 m/s'));
-      expect(s.conclusion(SpeedTrend.slower), startsWith('预测与观测不一致'));
+      final ui = parseObservationUi(
+        File('assets/pep/g8a/data/ch01_observation.json').readAsStringSync(),
+      );
+      expect(s.conclusion(SpeedTrend.faster, ui), startsWith('预测正确'));
+      expect(s.conclusion(SpeedTrend.faster, ui), contains('1.00 m/s'));
+      expect(s.conclusion(SpeedTrend.slower, ui), startsWith('预测与观测不一致'));
     });
 
     test('非法数据被拒绝', () {
