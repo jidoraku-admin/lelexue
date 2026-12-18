@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'ch05_boss_logic.dart';
 import 'core/catalog.dart';
+import 'hub_texts.dart';
 
 class Ch05BossPage extends StatefulWidget {
   const Ch05BossPage({
@@ -191,7 +192,9 @@ class _Ch05BossPageState extends State<Ch05BossPage> {
   }
 
   Widget _buildFailed(BuildContext context) {
-    final names = _weak.map((p) => p.title).join('、');
+    final names = _weak
+        .map((p) => p.title)
+        .join(HubTexts.cached?['listSeparator'] ?? ' ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
