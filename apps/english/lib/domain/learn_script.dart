@@ -3,6 +3,7 @@
 /// 数据在 `assets/learn/<unit>.json`（EN-T-245）。这里只做解析，不含界面。
 library;
 
+import '../data/english_edition.dart';
 import 'dart:convert';
 
 enum LearnScreenType { scene, vocab, pattern, check }
@@ -55,7 +56,7 @@ String? learnScriptAsset(String unitCode) {
     r'^unit\s*(\d+)$',
     caseSensitive: false,
   ).firstMatch(unitCode.trim());
-  return m == null ? null : 'assets/learn/unit${m.group(1)}.json';
+  return m == null ? null : '${englishEditionBase('assets/learn')}/unit${m.group(1)}.json';
 }
 
 /// 解析学习数据，返回「课号 → 脚本」。课号取自 lessonId 末尾的 `-l<N>`。
@@ -65,8 +66,12 @@ Map<int, LessonScript> parseLearnScripts(String source) {
   for (final raw in (root['lessons'] as List? ?? const [])) {
     final l = raw as Map<String, dynamic>;
     final id = l['lessonId'] as String;
-    final m = RegExp(r'-l(\d+)$').firstMatch(id);
+    final m = RegExp(r'-(?:l(\d+)|([a-z]))$').firstMatch(id);
     if (m == null) continue;
+    // 课号：旧数据 `-l<N>`；PEP 数据 `-a`、`-b`… 依次对应 1、2…
+    final lessonNo = m.group(1) != null
+        ? int.parse(m.group(1)!)
+        : m.group(2)!.codeUnitAt(0) - 0x60;
     final screens = <LearnScreen>[];
     for (final rs in (l['screens'] as List)) {
       final s = rs as Map<String, dynamic>;
@@ -91,7 +96,7 @@ Map<int, LessonScript> parseLearnScripts(String source) {
         ),
       );
     }
-    out[int.parse(m.group(1)!)] = LessonScript(
+    out[lessonNo] = LessonScript(
       lessonId: id,
       screens: screens,
       keyPoints: (l['keyPoints'] as List).cast<String>(),

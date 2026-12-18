@@ -1,3 +1,4 @@
+import 'package:lelexue_english/data/english_edition.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -19,6 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 // 讲解卡接入测试（EN-T-208）：main.dart → 单元地图 → 讲解卡页；关卡答错出现错因卡。
 void main() {
+  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   TestWidgetsFlutterBinding.ensureInitialized();
   SpeechPlayer.enabled = false;
 

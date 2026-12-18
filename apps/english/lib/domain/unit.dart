@@ -6,7 +6,7 @@ import 'knowledge_points.dart';
 enum Stage { word, sentence, use, boss, remediation, review }
 
 class Word {
-  const Word({required this.en, required this.zh, required this.page});
+  const Word({required this.en, required this.zh, this.page = 0});
 
   final String en;
   final String zh;
@@ -15,7 +15,7 @@ class Word {
   factory Word.fromJson(Map<String, dynamic> json) => Word(
     en: json['en'] as String,
     zh: json['zh'] as String,
-    page: json['page'] as int,
+    page: (json['page'] as int?) ?? 0,
   );
 }
 
