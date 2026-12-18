@@ -51,6 +51,7 @@ class _LearnSimViewState extends State<LearnSimView> {
         final data = snap.data;
         if (data == null) return const LinearProgressIndicator();
         final s = data.$1;
+        final ui = data.$2;
         final trial = s.trialAt(_index);
         return Column(
           key: const Key('learn-sim'),
@@ -63,7 +64,7 @@ class _LearnSimViewState extends State<LearnSimView> {
               max: (s.trials.length - 1).toDouble(),
               divisions: s.trials.length - 1,
               value: _index.toDouble(),
-              label: '第 ${trial.level} 档',
+              label: ui['levelTemplate'].toString().replaceAll('{n}', '${trial.level}'),
               onChanged: (v) => setState(() => _index = v.round()),
             ),
             Text(
