@@ -11,6 +11,10 @@ void main() {
     expect(s, isNotEmpty);
   });
 
+  test('数据文件含题目读取失败文案', () async {
+    expect(await loadCommonText('questionLoadFailed'), isNotEmpty);
+  });
+
   test('休息提示与跳过文案可从数据读取', () async {
     for (final k in ['restReminder', 'restReminderDismiss', 'conceptSkip']) {
       expect(await loadCommonText(k), isNotEmpty);

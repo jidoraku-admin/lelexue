@@ -73,3 +73,8 @@ class CommonText extends StatelessWidget {
 class LevelLoadFailedText extends CommonText {
   const LevelLoadFailedText({super.key}) : super('levelLoadFailed');
 }
+
+/// 「题目数据读取失败」提示：文案读自数据，读不到时留空。
+class QuestionLoadFailedText extends CommonText {
+  const QuestionLoadFailedText({super.key}) : super('questionLoadFailed');
+}
