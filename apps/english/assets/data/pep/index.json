@@ -4,37 +4,43 @@
       "file": "unit1.json",
       "code": "Unit 1",
       "title": "Making friends",
-      "validation": "not_checked"
+      "validation": "not_checked",
+      "thumb": "assets/art/pep/units/unit1.svg"
     },
     {
       "file": "unit2.json",
       "code": "Unit 2",
       "title": "Different families",
-      "validation": "not_checked"
+      "validation": "not_checked",
+      "thumb": "assets/art/pep/units/unit2.svg"
     },
     {
       "file": "unit3.json",
       "code": "Unit 3",
       "title": "Animals",
-      "validation": "not_checked"
+      "validation": "not_checked",
+      "thumb": "assets/art/pep/units/unit3.svg"
     },
     {
       "file": "unit4.json",
       "code": "Unit 4",
       "title": "Plants around us",
-      "validation": "not_checked"
+      "validation": "not_checked",
+      "thumb": "assets/art/pep/units/unit4.svg"
     },
     {
       "file": "unit5.json",
       "code": "Unit 5",
       "title": "The colourful world",
-      "validation": "not_checked"
+      "validation": "not_checked",
+      "thumb": "assets/art/pep/units/unit5.svg"
     },
     {
       "file": "unit6.json",
       "code": "Unit 6",
       "title": "Useful numbers",
-      "validation": "not_checked"
+      "validation": "not_checked",
+      "thumb": "assets/art/pep/units/unit6.svg"
     }
   ]
 }
