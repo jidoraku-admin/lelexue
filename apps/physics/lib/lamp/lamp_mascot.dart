@@ -3,6 +3,8 @@
 // 本组件只画静态姿态；颜色缓变由调用方用动画控制。不使用红色，不只靠颜色传达状态。
 import 'package:flutter/material.dart';
 
+import '../hub_texts.dart';
+
 enum LampState { idle, hint, cheer, wrong }
 
 /// 各状态指示灯颜色：待机暖白、提示淡黄、鼓励淡绿、答错淡蓝（不用红色）。
@@ -41,7 +43,7 @@ class LampMascot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: '灯灯',
+      label: HubTexts.cached?['lampMascotLabel'],
       child: SizedBox(
         width: size,
         height: size,

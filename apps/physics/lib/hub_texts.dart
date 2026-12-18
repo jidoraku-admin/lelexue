@@ -32,6 +32,7 @@ const hubTextKeys = [
   'settleAppFail',
   'firstClearLabel',
   'badgePreviewLabel',
+  'lampMascotLabel',
 ];
 
 class HubTexts {
