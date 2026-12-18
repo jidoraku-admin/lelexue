@@ -6,10 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 /// Unit 1 每课学习数据校验（EN-T-245，依据 docs/product/english-learn-first-design.md 第 2 节）。
 void main() {
   final learn = jsonDecode(
-    File('assets/learn/unit1.json').readAsStringSync(),
+    File('assets/learn/pep/unit1.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final unit = jsonDecode(
-    File('assets/data/unit1.json').readAsStringSync(),
+    File('assets/data/pep/unit1.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   final vocab = {
     for (final w in unit['words'] as List) (w as Map)['en'] as String,
@@ -23,7 +23,7 @@ void main() {
   });
 
   test('三课各有学习数据，课号与目录一致', () {
-    expect(lessons.map((l) => l['lessonId']), ['u1-l1', 'u1-l2', 'u1-l3']);
+    expect(lessons.map((l) => l['lessonId']), ['u1-a', 'u1-b', 'u1-c']);
     for (final l in lessons) {
       expect((l['screens'] as List).length, inInclusiveRange(3, 6));
     }
@@ -71,7 +71,7 @@ void main() {
 
   test('不引用课本原文目录', () {
     expect(
-      File('assets/learn/unit1.json').readAsStringSync(),
+      File('assets/learn/pep/unit1.json').readAsStringSync(),
       isNot(contains('source-texts')),
     );
   });
