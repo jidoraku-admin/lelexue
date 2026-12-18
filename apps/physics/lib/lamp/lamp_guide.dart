@@ -8,17 +8,22 @@ import 'package:material_ui/material_ui.dart';
 
 import 'lamp_mascot.dart';
 import 'lamp_state_machine.dart';
+import 'lamp_texts.dart';
 
 const lampIdleTimeout = Duration(seconds: 20);
-const lampAskWrong = '你觉得是哪里不一样？';
 
 /// 灯灯控制器：持有状态机、气泡文案与计时器；关卡页只调用语义化事件。
 class LampController extends ChangeNotifier {
-  LampController({this.conceptOnly = false, this.idleTimeout = lampIdleTimeout}) {
+  LampController({
+    required this.texts,
+    this.conceptOnly = false,
+    this.idleTimeout = lampIdleTimeout,
+  }) {
     _machine = LampStateMachine(conceptOnly: conceptOnly);
     _restartIdleTimer();
   }
 
+  final LampTexts texts;
   final bool conceptOnly;
   final Duration idleTimeout;
   late final LampStateMachine _machine;
@@ -34,17 +39,18 @@ class LampController extends ChangeNotifier {
   void tap(String hint) => _fire(LampEvent.onTap, hint);
 
   /// 判定正确（分镜 CHEER）。
-  void correct([String text = '读对了，继续！']) => _fire(LampEvent.onCorrect, text);
+  void correct([String? text]) =>
+      _fire(LampEvent.onCorrect, text ?? texts['correct']);
 
   /// 关卡通过（分镜 CHEER）。
-  void levelPass([String text = '这一关通过啦。']) =>
-      _fire(LampEvent.onLevelPass, text);
+  void levelPass([String? text]) =>
+      _fire(LampEvent.onLevelPass, text ?? texts['levelPass']);
 
   /// 判定错误：先提问，再给一条原理解释；不显示正确答案。
   void wrong(String? explanation) {
     final text = explanation == null || explanation.isEmpty
-        ? lampAskWrong
-        : '$lampAskWrong\n$explanation';
+        ? texts['askWrong']
+        : '${texts['askWrong']}\n$explanation';
     _fire(LampEvent.onWrong, text);
   }
 
@@ -87,7 +93,7 @@ class LampController extends ChangeNotifier {
     _idleTimer?.cancel();
     _idleTimer = Timer(idleTimeout, () {
       if (_disposed) return;
-      _fire(LampEvent.onIdleTimeout20s, '先想：你是以谁为标准在看？');
+      _fire(LampEvent.onIdleTimeout20s, texts['idleHint']);
     });
   }
 
@@ -139,7 +145,7 @@ class LampGuide extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
-                      '$bubble（点此关闭）',
+                      controller.texts.fill('bubbleClose', {'bubble': bubble}),
                       style: const TextStyle(color: Color(0xFF2D3748)),
                     ),
                   ),

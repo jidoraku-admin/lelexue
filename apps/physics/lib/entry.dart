@@ -57,6 +57,7 @@ import 'growth/growth.dart';
 import 'data/server_sync.dart';
 import 'learn/knowledge_album_page.dart';
 import 'learn/learn_data.dart';
+import 'lamp/lamp_texts.dart';
 import 'learn/learn_page.dart';
 import 'learn/learn_texts.dart';
 
@@ -327,8 +328,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   Future<void> _openDataLevel(LevelIndexEntry entry, {int? lesson}) async {
     final ChoiceLevel level;
+    final LampTexts lampTexts;
     try {
       level = await _repository.loadLevel(entry);
+      lampTexts = await loadLampTexts();
     } on Object {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -349,6 +352,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     await Navigator.of(context).push(
       physicsRoute(
         ChoiceLevelPage(
+          lampTexts: lampTexts,
           level: lesson == null
               ? level
               : level.forLesson(lessonKey(chapter, lesson)),
