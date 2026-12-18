@@ -1,6 +1,7 @@
 // 物理按课组织（PH-IN-8 设计、PH-IN-10 接入）：单元（章）→ 课（节）→ 该课掌握步骤。
 // 课名与教材目录一致，只含目录标题，不含课文原文（0003/0012）。
 // PH-IN-21：全部来自 catalog.json（core/catalog.dart），代码不再写死课名与映射。
+import '../hub_texts.dart';
 import 'catalog.dart';
 
 /// 各章的课（节）标题，下标 0 为第 1 节。键为章号（从 1 起）。
@@ -10,8 +11,12 @@ Map<int, List<String>> get physicsLessons => {
 };
 
 /// 课标题，如「第 3 节 运动的快慢」。[lesson] 从 1 起。
-String lessonTitle(int chapter, int lesson) =>
-    '第 $lesson 节 ${PhysicsCatalog.current.unit(chapter).lessons[lesson - 1].title}';
+String lessonTitle(int chapter, int lesson) {
+  final title = PhysicsCatalog.current.unit(chapter).lessons[lesson - 1].title;
+  // 模板来自 hub-ui.json（lessonTitle）；尚未加载时只给「序号 标题」。
+  return HubTexts.cached?.fill('lessonTitle', {'n': lesson, 'title': title}) ??
+      '$lesson $title';
+}
 
 /// 关卡 id（levels.json）→ 所在课；合并题库的关卡挂在其首课，另一课由 [lessonExtra] 补入口。
 Map<String, int> get dataLevelLesson => {
