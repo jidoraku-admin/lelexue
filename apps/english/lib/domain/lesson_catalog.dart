@@ -161,6 +161,8 @@ List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
   final useQs = byStage(Stage.use);
 
   final lessons = <Lesson>[];
+  // 数据挂接：每个词只归第一次出现的那一课，认词题不跨课重复。
+  final claimed = <String>{};
   String wordOf(Question q) => q.id.substring(q.id.indexOf('-') + 1);
   for (var i = 0; i < count; i++) {
     final n = i + 1;
@@ -168,9 +170,10 @@ List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
     if (defs.isNotEmpty) {
       final d = defs[i];
       bool inKp(Question q) => d.knowledgePoints.contains(q.knowledgePointId);
+      final mine = {for (final w in d.words) if (claimed.add(w)) w};
       words = [
         for (final q in wordQs)
-          if (d.words.contains(wordOf(q))) q,
+          if (mine.contains(wordOf(q))) q,
       ];
       sentences = [
         for (final q in sentenceQs)
