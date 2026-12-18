@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/hub_texts.dart';
 import 'package:lelexue_physics/mastery/mastery_settlement.dart';
 
 void main() {
@@ -69,6 +70,19 @@ void main() {
         results: [true, false],
       );
       expect(text, contains('未达到 1★'));
+    });
+    test('识别类达标与应用类未达标文案读自数据', () {
+      expect(
+        settlementText(
+          kind: MasteryKind.recognition,
+          results: List.filled(5, true),
+        ),
+        HubTexts.cached!['settleRecogPass'],
+      );
+      expect(
+        settlementText(kind: MasteryKind.application, results: [true, false]),
+        HubTexts.cached!['settleAppFail'],
+      );
     });
   });
 }
