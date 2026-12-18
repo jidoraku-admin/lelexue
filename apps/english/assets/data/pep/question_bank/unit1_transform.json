@@ -1,0 +1,132 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u01",
+ "itemType": "transform",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u01.tr001",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "放学了，把 Hello! 改成告别的话（用 Bye!）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "Bye!",
+     "Bye"
+    ]
+   },
+   "explanation": {
+    "text": "告别时用 Bye! 或 Goodbye!，Hello 只用来打招呼。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u01.tr002",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "对方叫 Ben，请你用 I'm 开头介绍自己，名字也叫 Ben。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "I'm Ben.",
+     "I'm Ben"
+    ]
+   },
+   "explanation": {
+    "text": "自我介绍用 I'm + 名字。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u01.tr003",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 Nice to meet you. 改成回应的话（加上 too）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "Nice to meet you, too."
+    ]
+   },
+   "explanation": {
+    "text": "回应用 Nice to meet you, too.，too 放在最后，前面加逗号。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u01.tr004",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 I smile. 改成：我分享。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "I share.",
+     "I share"
+    ]
+   },
+   "explanation": {
+    "text": "分享用 share，句型保持 I + 动词。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  }
+ ]
+}

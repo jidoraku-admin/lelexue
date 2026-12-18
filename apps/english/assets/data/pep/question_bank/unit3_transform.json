@@ -1,0 +1,159 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u03",
+ "itemType": "transform",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u03.tr001",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 It's a dog. 改成：这是一只猫（用 cat）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "It's a cat."
+    ]
+   },
+   "explanation": {
+    "text": "换上 cat 即可。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.tr002",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k002"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "把 It's a elephant. 改成正确的句子。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "It's an elephant."
+    ]
+   },
+   "explanation": {
+    "text": "elephant 以元音开头，用 an。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.tr003",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k003"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "把 You have a pet. 改成问句（用 Do 开头）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "Do you have a pet?"
+    ]
+   },
+   "explanation": {
+    "text": "变问句时用 Do 开头，have 不变。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.tr004",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k004"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "用肯定回答 Do you have a cat?。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "Yes, I do."
+    ]
+   },
+   "explanation": {
+    "text": "肯定回答是 Yes, I do.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.tr005",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 I like dogs. 改成：我喜欢猫（用 cats）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "I like cats."
+    ]
+   },
+   "explanation": {
+    "text": "换上 cats，句型不变。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  }
+ ]
+}

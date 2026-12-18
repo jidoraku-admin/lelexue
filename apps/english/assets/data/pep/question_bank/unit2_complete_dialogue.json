@@ -1,0 +1,204 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u02",
+ "itemType": "complete_dialogue",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u02.cd001",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Who is he?\nB: This is my ____."
+   },
+   "options": [
+    {
+     "text": "father"
+    },
+    {
+     "text": "sister"
+    },
+    {
+     "text": "mother"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "he 是男性，father 是爸爸。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u02.cd002",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: This is my grandma.\nB: ____"
+   },
+   "options": [
+    {
+     "text": "Nice to meet you."
+    },
+    {
+     "text": "Goodbye, grandma."
+    },
+    {
+     "text": "This is my dad."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "第一次见到别人的家人，说 Nice to meet you.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u02.cd003",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Is this your brother?\nB: ____"
+   },
+   "options": [
+    {
+     "text": "Yes, it is."
+    },
+    {
+     "text": "Yes, I am."
+    },
+    {
+     "text": "Hello, brother."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Is this ...? 的肯定回答是 Yes, it is.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.cd004",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Is that your sister?\nB: No, ____ my cousin."
+   },
+   "options": [
+    {
+     "text": "it's"
+    },
+    {
+     "text": "this"
+    },
+    {
+     "text": "I am"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "否定回答用 No, it's my ___.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.cd005",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Do you have a brother?\nB: Yes, I ____ a big brother."
+   },
+   "options": [
+    {
+     "text": "have"
+    },
+    {
+     "text": "am"
+    },
+    {
+     "text": "is"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "我有用 I have。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  }
+ ]
+}

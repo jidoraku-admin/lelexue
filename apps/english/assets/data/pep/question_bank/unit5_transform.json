@@ -1,0 +1,129 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u05",
+ "itemType": "transform",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u05.tr001",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 What is it? 改成问颜色的句子（用 What colour）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "What colour is it?"
+    ]
+   },
+   "explanation": {
+    "text": "问颜色用 What colour is it?。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.tr002",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "回答：它是黑色的（用 It's）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "It's black."
+    ]
+   },
+   "explanation": {
+    "text": "颜色回答用 It's + 颜色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.tr003",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 I like pink. 改成：我喜欢紫色（用 purple）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "I like purple."
+    ]
+   },
+   "explanation": {
+    "text": "换上 purple。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.tr004",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 Look at the red flower. 改成看蓝色的花（用 blue）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "Look at the blue flower."
+    ]
+   },
+   "explanation": {
+    "text": "把 red 换成 blue。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  }
+ ]
+}

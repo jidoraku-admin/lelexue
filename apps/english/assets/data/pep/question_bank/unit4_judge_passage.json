@@ -1,0 +1,177 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u04",
+ "itemType": "judge_passage",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u04.jp001",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Amy: Look at the flower!\nBen: Wow!\nAmy 让 Ben 看什么？"
+   },
+   "options": [
+    {
+     "text": "花"
+    },
+    {
+     "text": "树"
+    },
+    {
+     "text": "草"
+    },
+    {
+     "text": "叶子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Look at the flower! 是让他看花。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.jp002",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k002"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Tom: I like the green leaf.\nAmy: I like the red flower.\n谁喜欢花？"
+   },
+   "options": [
+    {
+     "text": "Amy"
+    },
+    {
+     "text": "Tom"
+    },
+    {
+     "text": "两人都是"
+    },
+    {
+     "text": "都不是"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Amy 说 I like the red flower.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.jp003",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Amy: Look at the tree. It's tall.\nBen: Look at the grass. It's short.\n谁更高？"
+   },
+   "options": [
+    {
+     "text": "树"
+    },
+    {
+     "text": "草"
+    },
+    {
+     "text": "一样高"
+    },
+    {
+     "text": "不知道"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "树 tall，草 short。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.jp004",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k004"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Amy: Look at the flower. It's red.\nBen: Look at the leaf. It's green.\n花是什么颜色？"
+   },
+   "options": [
+    {
+     "text": "红色"
+    },
+    {
+     "text": "绿色"
+    },
+    {
+     "text": "黄色"
+    },
+    {
+     "text": "蓝色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Amy 说花是 red。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  }
+ ]
+}
