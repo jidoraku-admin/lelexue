@@ -1,11 +1,12 @@
-import 'package:lelexue_english/data/english_edition.dart';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/acceptance_bank.dart';
+import 'package:lelexue_english/data/progress_store.dart';
 import 'package:lelexue_english/data/speech_player.dart';
+import 'package:lelexue_english/domain/progress.dart';
 import 'package:lelexue_english/domain/unit.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 import 'package:lelexue_english/main.dart';
@@ -19,6 +20,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 // 首次启动（开场动画 → 首个据点）→ 单元列表 → Unit 1 地图 → 按顺序挑战全部关卡 → 单元验收入口。
 // 时长为虚拟估算：每题思考 6 秒，答错后读讲解 4 秒，动画按「立即跳过」计。
 // 记录见 docs/product/english-unit1-selfassessment.md。
+
+/// PEP 三上第 1 单元全部关卡题目（用于按显示内容找回题目）。
+final _unitQuestions = [
+  for (final l
+      in const UnitLoader()
+          .parse(File('assets/data/pep/unit1.json').readAsStringSync())
+          .levels)
+    ...l.questions,
+];
 
 const _think = 6;
 const _readHint = 4;
@@ -54,7 +64,6 @@ class Report {
 }
 
 void main() {
-  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   TestWidgetsFlutterBinding.ensureInitialized();
   SpeechPlayer.enabled = false;
 
@@ -92,7 +101,7 @@ void main() {
 
   Future<void> openApp(WidgetTester tester) async {
     await tester.pumpWidget(const LelexueEnglishApp());
-    await waitFor(tester, find.text('Unit 1 Greetings'));
+    await waitFor(tester, find.text('Unit 1 Making friends'));
   }
 
   /// 当前关卡首次答错的题（按答错顺序），组末「再来一次」时按此顺序出现。
@@ -100,7 +109,7 @@ void main() {
 
   Future<void> openUnit1(WidgetTester tester) async {
     await openApp(tester);
-    await tester.tap(find.text('Unit 1 Greetings'));
+    await tester.tap(find.text('Unit 1 Making friends'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await waitFor(tester, find.text('认词关 1'));
@@ -123,13 +132,39 @@ void main() {
               1];
     } else {
       final idx = int.parse(RegExp(r'\d+').firstMatch(counter)!.group(0)!) - 1;
-      q = page.level.questions[idx];
+      // Boss、复习关的抽题由应用决定，按屏幕上实际显示的题面在本单元全部题目中找到对应题。
+      // 题面可能是图片或不是纯文字，所以以选项全部在屏幕上为准，题面在屏幕上的优先。
+      final shown = _unitQuestions
+          .where(
+            (c) => c.options.every((o) => find.text(o).evaluate().isNotEmpty),
+          )
+          .toList();
+      q = shown.firstWhere(
+        (c) => find.text(c.prompt).evaluate().isNotEmpty,
+        orElse: () => shown.isEmpty ? page.level.questions[idx] : shown.first,
+      );
     }
     r.seconds += _think;
     final n = r.questions++;
+    // 屏幕上的选项顺序可能与数据里不同：按正确选项的文字找到它所在的位置。
+    var answerIdx = q.answer;
+    for (var i = 0; i < q.options.length; i++) {
+      if (find
+          .descendant(
+            of: find.byKey(ValueKey('option-$i')),
+            matching: find.text(q.options[q.answer]),
+          )
+          .evaluate()
+          .isNotEmpty) {
+        answerIdx = i;
+      }
+    }
     final order = p.tapInOrder
         ? [for (var i = 0; i < q.options.length; i++) i]
-        : [if (p.firstTryWrong(n)) (q.answer + 1) % q.options.length, q.answer];
+        : [
+            if (p.firstTryWrong(n)) (answerIdx + 1) % q.options.length,
+            answerIdx,
+          ];
     var first = true;
     for (final i in order) {
       final opt = find.byKey(ValueKey('option-$i'));
@@ -192,7 +227,16 @@ void main() {
     return texts.join();
   }
 
-  const levels = ['认词关 1', '认词关 2', '认词关 3', '句型关', '运用关', '单元 Boss', '复习关'];
+  // 关卡标题取自 PEP 单元数据（认词关数量随词数而定）；数据里没有的关卡在地图上不存在，playLevel 会跳过。
+  final levels = [
+    for (final l
+        in const UnitLoader()
+            .parse(File('assets/data/pep/unit1.json').readAsStringSync())
+            .levels)
+      if (l.stage != Stage.boss) l.title,
+    '单元 Boss',
+    '复习关',
+  ];
 
   final retry = Profile('再挑战', firstTryWrong: (n) => n % 5 == 4);
   final perfect = Profile('全对', firstTryWrong: (_) => false);
@@ -250,14 +294,20 @@ void main() {
       'english.firstExperience.done.v1': true,
     });
     final unit = const UnitLoader().parse(
-      File('assets/data/unit1.json').readAsStringSync(),
+      File('assets/data/pep/unit1.json').readAsStringSync(),
     );
     final all = [
       for (final l in unit.levels) ...l.questions,
       ...parseAcceptanceBank(
-        File('assets/data/question_bank/unit1_choose.json').readAsStringSync(),
+        File('assets/data/pep/question_bank/unit1_choose.json')
+            .readAsStringSync(),
       ),
     ];
+    // PEP 三上的关卡目前只有认词题与复习题，不带知识点编码，2★ 知识点无法靠闯关获得；
+    // 句型、运用题随 EN-T-282 题库接入地图后再改为闯关获得。这里先按「知识点已达 2★」预置进度。
+    await const ProgressStore(unitCode: 'Unit 1').save(
+      Progress(mastered: [for (final k in unit.knowledgePoints) '${k.id}#2']),
+    );
     await openUnit1(tester);
     final p = Profile('全对', firstTryWrong: (_) => false);
     final r = Report();
@@ -431,6 +481,10 @@ void main() {
     expect(find.byKey(const Key('report-where')), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle(const Duration(seconds: 1));
-    expect(find.text('Unit 1 Greetings'), findsOneWidget, reason: '完成后回到单元列表');
+    expect(
+      find.text('Unit 1 Making friends'),
+      findsOneWidget,
+      reason: '完成后回到单元列表',
+    );
   });
 }

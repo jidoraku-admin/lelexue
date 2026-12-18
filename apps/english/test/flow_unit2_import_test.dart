@@ -1,4 +1,3 @@
-import 'package:lelexue_english/data/english_edition.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -14,10 +13,9 @@ import 'package:lelexue_english/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// EN-T-105（WBS 22.2）：验证 0025 第 2 条。
-/// Unit 2 只靠 assets/data/unit2.json 数据导入，不改任何代码，
+/// Unit 2 只靠 assets/data/pep/unit2.json 数据导入，不改任何代码，
 /// 用与 Unit 1 完全相同的应用代码走完地图 → 全部关卡。
 void main() {
-  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() {
@@ -38,13 +36,13 @@ void main() {
     await const ProgressStore(unitCode: 'Unit 1')
         .save(Progress()..markAcceptancePassed());
     final unit = const UnitLoader().parse(
-      File('assets/data/unit2.json').readAsStringSync(),
+      File('assets/data/pep/unit2.json').readAsStringSync(),
     );
     expect(unit.levels, isNotEmpty);
 
     await tester.pumpWidget(const LelexueEnglishApp());
     await tester.pumpAndSettle(const Duration(seconds: 1));
-    await tester.tap(find.text('Unit 2 School things'));
+    await tester.tap(find.text('Unit 2 Different families'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await tester.pumpAndSettle(const Duration(seconds: 1));
@@ -59,7 +57,16 @@ void main() {
       await tester.tap(find.text(level.title).first);
       await tester.pumpAndSettle();
 
-      for (final q in level.questions) {
+      for (var i = 0; i < level.questions.length; i++) {
+        // Boss 抽题由应用决定，按屏幕上实际显示的题面在本单元全部题目中找到对应题。
+        final q = unit.levels
+            .expand((l) => l.questions)
+            .firstWhere(
+              (c) =>
+                  find.text(c.prompt).evaluate().isNotEmpty &&
+                  c.options.every((o) => find.text(o).evaluate().isNotEmpty),
+              orElse: () => level.questions[i],
+            );
         final correct = q.options[q.answer];
         await tester.ensureVisible(find.text(correct).first);
         await tester.tap(find.text(correct).first);
