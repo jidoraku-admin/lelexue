@@ -23,7 +23,7 @@ Future<void> settleUntil(WidgetTester tester, Finder finder) async {
   }
 }
 
-const _assetPath = 'assets/data/unit1.json';
+const _assetPath = 'assets/data/pep/unit1.json';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
