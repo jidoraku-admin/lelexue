@@ -76,14 +76,14 @@ void main() {
     final conclusion = tester
         .widget<Text>(find.byKey(const Key('obs-conclusion')))
         .data!;
-    expect(conclusion, s.conclusion(prediction));
+    expect(conclusion, s.conclusion(prediction, ui));
     expect(conclusion.startsWith('预测正确'), s.isPredictionCorrect(prediction));
   }
 
   group('端到端（默认封装：键已登记、无引擎）', () {
     for (final s in scenarios) {
       for (final p in SpeedTrend.values) {
-        testWidgets('${s.id} 预测${p.label}', (tester) async {
+        testWidgets('${s.id} 预测${p.label(ui)}', (tester) async {
           await run(tester, s, p, buildPhysicsAnimationService());
         });
       }
