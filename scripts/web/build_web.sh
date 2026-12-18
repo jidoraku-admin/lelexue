@@ -31,12 +31,13 @@ if ! command -v "$FLUTTER" >/dev/null 2>&1; then
   exit 1
 fi
 
+# --no-web-resources-cdn：CanvasKit 等资源随站点发布，不依赖 Google CDN（S-56-a）。
 # 构建一个 Flutter 应用，把产物复制到 $OUT 下的指定子目录。
 # $1 应用目录名（apps/ 下）  $2 base href  $3 输出子目录（空表示根）
 build_app() {
   local app="$1" base="$2" sub="$3"
   echo "==> 构建 apps/$app，base href: $base"
-  (cd "$ROOT/apps/$app" && "$FLUTTER" build web "$BUILD_MODE" --base-href "$base" ${DEFINE_ARGS[@]+"${DEFINE_ARGS[@]}"})
+  (cd "$ROOT/apps/$app" && "$FLUTTER" build web "$BUILD_MODE" --no-web-resources-cdn --base-href "$base" ${DEFINE_ARGS[@]+"${DEFINE_ARGS[@]}"})
   local dest="$OUT${sub:+/$sub}"
   mkdir -p "$dest"
   cp -R "$ROOT/apps/$app/build/web/." "$dest/"
