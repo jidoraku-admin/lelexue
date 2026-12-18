@@ -59,7 +59,8 @@
       "intro": "island1",
       "challenge": true,
       "finishText": "这一单元你学会了从不同位置观察，下一站再见！",
-      "viewpointConcepts": true
+      "viewpointConcepts": true,
+      "thumb": "assets/pep/g3a/images/unit01.svg"
     },
     {
       "no": 2,
@@ -144,7 +145,8 @@
           "opening": "视视：把学过的运算顺序再理一理吧！"
         }
       ],
-      "learnFile": "assets/pep/g3a/learn/unit02.json"
+      "learnFile": "assets/pep/g3a/learn/unit02.json",
+      "thumb": "assets/pep/g3a/images/unit02.svg"
     },
     {
       "no": 3,
@@ -226,7 +228,8 @@
       "stepFiles": {
         "length": "assets/pep/g3a/data/math-g3-unit03-build-items.json"
       },
-      "learnFile": "assets/pep/g3a/learn/unit03.json"
+      "learnFile": "assets/pep/g3a/learn/unit03.json",
+      "thumb": "assets/pep/g3a/images/unit03.svg"
     },
     {
       "no": 4,
@@ -320,7 +323,8 @@
           "opening": "视视：数字也能当编码，一起来找找规律！"
         }
       ],
-      "learnFile": "assets/pep/g3a/learn/unit04.json"
+      "learnFile": "assets/pep/g3a/learn/unit04.json",
+      "thumb": "assets/pep/g3a/images/unit04.svg"
     },
     {
       "no": 5,
@@ -392,7 +396,8 @@
       "stepFiles": {
         "angle": "assets/pep/g3a/data/math-g3-unit05-build-items.json"
       },
-      "learnFile": "assets/pep/g3a/learn/unit05.json"
+      "learnFile": "assets/pep/g3a/learn/unit05.json",
+      "thumb": "assets/pep/g3a/images/unit05.svg"
     },
     {
       "no": 6,
@@ -472,7 +477,8 @@
       "stepFiles": {
         "fraction": "assets/pep/g3a/data/math-g3-unit06-build-items.json"
       },
-      "learnFile": "assets/pep/g3a/learn/unit06.json"
+      "learnFile": "assets/pep/g3a/learn/unit06.json",
+      "thumb": "assets/pep/g3a/images/unit06.svg"
     },
     {
       "no": 7,
@@ -544,7 +550,8 @@
           "opening": "视视：搭配和比赛场次，有序地数就不会漏！"
         }
       ],
-      "learnFile": "assets/pep/g3a/learn/unit07.json"
+      "learnFile": "assets/pep/g3a/learn/unit07.json",
+      "thumb": "assets/pep/g3a/images/unit07.svg"
     }
   ]
 }

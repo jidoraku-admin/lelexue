@@ -124,6 +124,7 @@ class MathCatalog {
           hasChallenge: u['challenge'] == true,
           finishText: u['finishText'] as String?,
           viewpointConcepts: u['viewpointConcepts'] == true,
+          thumbFile: u['thumb'] as String?,
           tool: tool is Map<String, dynamic>
               ? ToolSpec(id: _str(tool, 'id'), name: _str(tool, 'name'))
               : null,

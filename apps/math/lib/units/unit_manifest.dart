@@ -36,6 +36,7 @@ class UnitSpec {
     this.hasChallenge = false,
     this.finishText,
     this.viewpointConcepts = false,
+    this.thumbFile,
   });
 
   /// 教材单元号（也是岛屿编号）。
@@ -80,6 +81,10 @@ class UnitSpec {
 
   /// 学习数据路径（assets/<版本>/<册>/learn/unitNN.json）；没有则课页不显示「学」。
   final String? learnFile;
+
+  /// 单元缩略图 SVG 资源路径（MA-50-a，assets/<版本>/<册>/images/unitNN.svg）；
+  /// 为 null 时界面回退学科主插画。
+  final String? thumbFile;
 
   /// 开岛动画键（目前只有 island1）；为空则不播。
   final String? intro;
