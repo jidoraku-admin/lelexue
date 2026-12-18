@@ -41,3 +41,8 @@ Map<String, String> get ch01BossTexts => ch01.bossTexts;
 /// P4 页面文案（assets 中的 JSON 原文，供页面测试注入）。
 final String p4PageSource = File('assets/pep/g8a/data/ch01_p4_frame_page.json')
     .readAsStringSync();
+
+/// P3 页面文案（assets 中的 JSON 原文，供页面测试注入）。
+final String p3PageSource = File(
+  'assets/pep/g8a/data/ch01_p3_uniform_page.json',
+).readAsStringSync();

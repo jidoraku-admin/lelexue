@@ -1,7 +1,11 @@
 // 第一章 P3「判断匀速与变速」页面：展示路程-时间数据，学生选择匀速或变速，用 uniform_motion.dart 判题。
+// 页面文案（PH-IN-24）在 assets/pep/g8a/data/ch01_p3_uniform_page.json，本文件不含中文文案。
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'core/catalog.dart';
+import 'core/physics_assets.dart';
 
 import 'concept/concept_player.dart';
 import 'story/story_data.dart';
@@ -10,10 +14,59 @@ import 'core/uniform_motion.dart';
 import 'mastery/mastery_settlement.dart';
 import 'p3_uniform_questions.dart';
 
+/// P3 页面文案键。
+const p3PageTextKeys = [
+  'pageTitle',
+  'conceptOpen',
+  'progress',
+  'uniform',
+  'variable',
+  'feedbackCorrect',
+  'feedbackWrong',
+  'next',
+  'summary',
+  'passed',
+  'failed',
+  'back',
+  'tableTime',
+  'tableDistance',
+];
+
+class P3PageData {
+  const P3PageData(this.texts);
+  final Map<String, String> texts;
+
+  /// 取文案并代入占位符（花括号包名字）。
+  String text(String key, [Map<String, Object> args = const {}]) {
+    var t = texts[key]!;
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
+}
+
+P3PageData parseP3PageData(String source) {
+  final root = jsonDecode(source);
+  final raw = root is Map ? root['texts'] : null;
+  if (raw is! Map) throw const FormatException('ch01_p3_uniform_page：缺少 texts');
+  final texts = {
+    for (final e in raw.entries)
+      if (e.value is String) e.key as String: e.value as String,
+  };
+  for (final k in p3PageTextKeys) {
+    if ((texts[k] ?? '').isEmpty) {
+      throw FormatException('ch01_p3_uniform_page：texts 缺少 $k');
+    }
+  }
+  return P3PageData(texts);
+}
+
 class P3UniformPage extends StatefulWidget {
-  const P3UniformPage({super.key, required this.questions});
+  const P3UniformPage({super.key, required this.questions, this.source});
 
   final List<UniformQuestion> questions;
+
+  /// 测试可直接注入文案 JSON；为空则读取资源文件。
+  final String? source;
 
   @override
   State<P3UniformPage> createState() => _P3UniformPageState();
@@ -23,6 +76,24 @@ class _P3UniformPageState extends State<P3UniformPage> {
   final List<bool> _results = [];
   int _index = 0;
   MotionKind? _chosen;
+  P3PageData? _data;
+  Object? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.source != null) {
+      _data = parseP3PageData(widget.source!);
+    } else {
+      loadPhysicsString(physicsData('ch01_p3_uniform_page.json'))
+          .then((s) {
+            if (mounted) setState(() => _data = parseP3PageData(s));
+          })
+          .catchError((Object e) {
+            if (mounted) setState(() => _error = e);
+          });
+    }
+  }
 
   bool get _finished => _index >= widget.questions.length;
   bool get _answered => _chosen != null;
@@ -59,31 +130,40 @@ class _P3UniformPageState extends State<P3UniformPage> {
     });
   }
 
-  static String feedbackFor({required bool correct}) => correct
-      ? '回答正确。灯灯：「相同时间内路程相等，就是匀速。」'
-      : '灯灯：「你觉得是哪里不一样？比较相同时间内走的路程，每段是否一样。」';
-
   @override
   Widget build(BuildContext context) {
+    final d = _data;
+    if (d == null) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(
+          child: _error != null
+              ? Text('$_error', key: const Key('p3-error'))
+              : const CircularProgressIndicator(),
+        ),
+      );
+    }
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(1).title} · 匀速与变速（P3）'),
+        title: Text(
+          d.text('pageTitle', {'unit': PhysicsCatalog.current.unit(1).title}),
+        ),
         actions: [
           TextButton(
             key: const Key('concept-k5-open'),
             onPressed: _openConcept,
-            child: const Text('看讲解动画'),
+            child: Text(d.text('conceptOpen')),
           ),
         ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
-        child: _finished ? _buildSummary() : _buildQuestion(context),
+        child: _finished ? _buildSummary(d) : _buildQuestion(context, d),
       ),
     );
   }
 
-  Widget _buildQuestion(BuildContext context) {
+  Widget _buildQuestion(BuildContext context, P3PageData d) {
     final q = widget.questions[_index];
     final chosen = _chosen;
     final correct = chosen != null && q.judge(chosen);
@@ -91,13 +171,16 @@ class _P3UniformPageState extends State<P3UniformPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '第 ${_index + 1} / ${widget.questions.length} 题',
+          d.text('progress', {
+            'n': _index + 1,
+            'total': widget.questions.length,
+          }),
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: 8),
         Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 16),
-        _DataTable(question: q),
+        _DataTable(question: q, data: d),
         const SizedBox(height: 16),
         Row(
           children: [
@@ -105,7 +188,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
               child: FilledButton.tonal(
                 key: const Key('p3-uniform'),
                 onPressed: _answered ? null : () => _choose(MotionKind.uniform),
-                child: const Text('匀速'),
+                child: Text(d.text('uniform')),
               ),
             ),
             const SizedBox(width: 12),
@@ -115,7 +198,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
                 onPressed: _answered
                     ? null
                     : () => _choose(MotionKind.variable),
-                child: const Text('变速'),
+                child: Text(d.text('variable')),
               ),
             ),
           ],
@@ -123,33 +206,34 @@ class _P3UniformPageState extends State<P3UniformPage> {
         const SizedBox(height: 12),
         if (chosen != null)
           Text(
-            feedbackFor(correct: correct),
+            d.text(correct ? 'feedbackCorrect' : 'feedbackWrong'),
             style: TextStyle(
               color: correct ? Colors.green[800] : Colors.red[800],
             ),
           ),
         const Spacer(),
-        if (_answered) FilledButton(onPressed: _next, child: const Text('下一题')),
+        if (_answered)
+          FilledButton(onPressed: _next, child: Text(d.text('next'))),
       ],
     );
   }
 
-  Widget _buildSummary() {
+  Widget _buildSummary(P3PageData d) {
     final correct = _results.where((r) => r).length;
     final passed = passesSliceLevel(correct: correct, total: _results.length);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('本关结束：答对 $correct / ${_results.length}'),
+        Text(d.text('summary', {'correct': correct, 'total': _results.length})),
         const SizedBox(height: 8),
-        Text(passed ? '已通关。' : '未通关：需正确率 ≥80% 且不少于 5 题。'),
+        Text(d.text(passed ? 'passed' : 'failed')),
         const SizedBox(height: 8),
         Text(settlementText(kind: MasteryKind.recognition, results: _results)),
         const SizedBox(height: 16),
         if (Navigator.canPop(context))
           FilledButton(
             onPressed: () => Navigator.of(context).pop(passed),
-            child: const Text('返回观测区'),
+            child: Text(d.text('back')),
           ),
       ],
     );
@@ -158,9 +242,10 @@ class _P3UniformPageState extends State<P3UniformPage> {
 
 /// 路程-时间数据表：第一行时间，第二行累计路程。
 class _DataTable extends StatelessWidget {
-  const _DataTable({required this.question});
+  const _DataTable({required this.question, required this.data});
 
   final UniformQuestion question;
+  final P3PageData data;
 
   @override
   Widget build(BuildContext context) {
@@ -174,7 +259,10 @@ class _DataTable extends StatelessWidget {
       children: [
         TableRow(
           children: [
-            const Padding(padding: EdgeInsets.all(6), child: Text('时间 t / s')),
+            Padding(
+              padding: const EdgeInsets.all(6),
+              child: Text(data.text('tableTime')),
+            ),
             for (var i = 0; i < n; i++)
               Padding(
                 padding: const EdgeInsets.all(6),
@@ -184,7 +272,10 @@ class _DataTable extends StatelessWidget {
         ),
         TableRow(
           children: [
-            const Padding(padding: EdgeInsets.all(6), child: Text('路程 s / m')),
+            Padding(
+              padding: const EdgeInsets.all(6),
+              child: Text(data.text('tableDistance')),
+            ),
             for (var i = 0; i < n; i++)
               Padding(
                 padding: const EdgeInsets.all(6),
