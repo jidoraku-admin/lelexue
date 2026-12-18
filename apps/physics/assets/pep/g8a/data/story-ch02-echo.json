@@ -1,6 +1,11 @@
 {
   "id": "ch02-story-echo",
   "note": "第二章动画故事「回声山谷」占位数据（PH-206）；分镜与台词依据 docs/product/physics-ch2-story-design.md；美术与配音待 S-41-a。视觉健康（0043）：不含闪烁。",
+  "shotTexts": {
+    "artLabel": "{state} 画面：{scene}",
+    "placeholderLabel": "{state} 占位画面：{scene}",
+    "placeholderTag": "占位 {state}"
+  },
   "segments": [
     {
       "id": "E1",

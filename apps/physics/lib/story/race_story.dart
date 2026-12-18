@@ -8,7 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../lamp/lamp_mascot.dart';
 
 class StoryShot {
-  const StoryShot(this.state, this.seconds, this.scene, this.subtitle, this.lamp, {this.art});
+  const StoryShot(this.state, this.seconds, this.scene, this.subtitle, this.lamp, {this.art, this.texts});
   final String state; // 如 A1-S0、A1-END
   final int seconds;
   final String scene; // 画面占位文字
@@ -17,6 +17,17 @@ class StoryShot {
 
   /// 分镜静帧：`<目录>/<文件名>`（assets/art/story 下的 SVG，不含扩展名）；无则显示占位画面（数据文件 `art` 字段）。
   final String? art;
+
+  /// 画面标注模板（数据文件 `shotTexts`：artLabel、placeholderLabel、placeholderTag；占位符 {state}、{scene}）；缺省时只用 id 与画面描述。
+  final Map<String, String>? texts;
+
+  String _fill(String key, String fallback) => (texts?[key] ?? fallback)
+      .replaceAll('{state}', state)
+      .replaceAll('{scene}', scene);
+
+  String get artLabel => _fill('artLabel', '{state} {scene}');
+  String get placeholderLabel => _fill('placeholderLabel', '{state} {scene}');
+  String get placeholderTag => _fill('placeholderTag', '{state}');
 
   /// 字幕最短停留（0043）：字数 ÷ 4 秒且不少于 2 秒。
   double get minSubtitleSeconds {
@@ -47,7 +58,7 @@ class StoryShotView extends StatelessWidget {
       // 0043 视觉健康：镜头切换用 0.6 秒渐变（≥0.5 秒），系统减少动画时直接切换。
       final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
       return Semantics(
-        label: '${shot.state} 画面：${shot.scene}',
+        label: shot.artLabel,
         child: AnimatedSwitcher(
           duration: reduce ? Duration.zero : const Duration(milliseconds: 600),
           child: Container(
@@ -68,14 +79,14 @@ class StoryShotView extends StatelessWidget {
       );
     }
     return Semantics(
-      label: '${shot.state} 占位画面：${shot.scene}',
+      label: shot.placeholderLabel,
       child: Container(
         color: const Color(0xFFFFF8EE),
         padding: const EdgeInsets.all(16),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('占位 ${shot.state}', style: const TextStyle(color: ink, fontSize: 12)),
+            Text(shot.placeholderTag, style: const TextStyle(color: ink, fontSize: 12)),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

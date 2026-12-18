@@ -17,6 +17,17 @@ List<StorySegment> parseStorySegments(String source) {
   if (raw is! List || raw.isEmpty) {
     throw LevelFormatException('segments 须为非空数组');
   }
+  final textsRaw = root['shotTexts'];
+  Map<String, String>? shotTexts;
+  if (textsRaw != null) {
+    if (textsRaw is! Map<String, dynamic>) {
+      throw LevelFormatException('shotTexts 须为对象');
+    }
+    shotTexts = {
+      for (final k in const ['artLabel', 'placeholderLabel', 'placeholderTag'])
+        k: _str(textsRaw[k], 'shotTexts.$k'),
+    };
+  }
   final out = <StorySegment>[];
   for (var i = 0; i < raw.length; i++) {
     final w = 'segments[$i]';
@@ -48,6 +59,7 @@ List<StorySegment> parseStorySegments(String source) {
           _str(s['subtitle'], '$sw.subtitle'),
           lamp.first,
           art: s['art'] is String ? s['art'] as String : null,
+          texts: shotTexts,
         ),
       );
     }
