@@ -17,6 +17,7 @@ const reviewTextKeys = [
   'recycleDone',
   'recycleHint',
   'recycleProgress',
+  'loadFailed',
 ];
 
 class ReviewTexts {

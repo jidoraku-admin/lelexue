@@ -12,6 +12,7 @@
     "recycleTitle": "错题回收小关",
     "recycleDone": "回收完成：{total} 题里答对 {right} 题。",
     "recycleHint": "答错的题，解释里的道理再看一遍，下次就稳了。",
-    "recycleProgress": "第 {n} / {total} 题"
+    "recycleProgress": "第 {n} / {total} 题",
+    "loadFailed": "复习题读取失败，请稍后再试。"
   }
 }

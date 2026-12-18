@@ -12,6 +12,7 @@ import '../data/question_bank.dart';
 import 'review_page.dart';
 import 'review_schedule_book.dart';
 import 'review_session.dart';
+import 'review_texts.dart';
 
 /// 各章复习入口：标题、题库文件、单元码（知识点名称从知识点表按单元读取）。
 class ReviewChapter {
@@ -144,7 +145,11 @@ class ReviewLoader extends StatelessWidget {
           appBar: AppBar(title: Text(chapter.title)),
           body: Center(
             child: snapshot.hasError
-                ? const Text('复习题读取失败，请稍后再试。')
+                ? FutureBuilder<ReviewTexts>(
+                    future: loadReviewTexts(),
+                    builder: (context, t) =>
+                        Text(t.hasData ? t.data!['loadFailed'] : ''),
+                  )
                 : const CircularProgressIndicator(),
           ),
         );
