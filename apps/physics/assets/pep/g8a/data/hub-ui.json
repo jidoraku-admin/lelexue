@@ -28,7 +28,6 @@
     "settleAppFail": "未达到 2★（应用）：需正确率 ≥80% 且不少于 5 题。",
     "firstClearLabel": "首关成功特效（占位）",
     "badgePreviewLabel": "{badge} 徽章预览（占位）",
-    "lampMascotLabel": "灯灯",
-    "lampWrongPrompt": "你觉得是哪里不一样？"
+    "lampMascotLabel": "灯灯"
   }
 }
