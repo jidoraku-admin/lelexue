@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "subjectArt": "assets/pep/g3a/art/subject.svg",
   "edition": "pep",
   "volume": "g3a",
   "subject": "math",
@@ -9,6 +10,7 @@
   "units": [
     {
       "no": 1,
+      "thumb": "assets/pep/g3a/art/unit01.svg",
       "title": "观察物体",
       "dataFile": "assets/pep/g3a/data/math-g3-unit01-items.json",
       "applyDataFile": "assets/pep/g3a/data/math-g3-unit01-apply-items.json",
@@ -63,6 +65,7 @@
     },
     {
       "no": 2,
+      "thumb": "assets/pep/g3a/art/unit02.svg",
       "title": "混合运算",
       "dataFile": "assets/pep/g3a/data/math-g3-unit02-items.json",
       "applyDataFile": "assets/pep/g3a/data/math-g3-unit02-apply-items.json",
@@ -148,6 +151,7 @@
     },
     {
       "no": 3,
+      "thumb": "assets/pep/g3a/art/unit03.svg",
       "title": "毫米、分米和千米",
       "dataFile": "assets/pep/g3a/data/math-g3-unit03-items.json",
       "applyDataFile": "assets/pep/g3a/data/math-g3-unit03-apply-items.json",
@@ -230,6 +234,7 @@
     },
     {
       "no": 4,
+      "thumb": "assets/pep/g3a/art/unit04.svg",
       "title": "多位数乘一位数",
       "dataFile": "assets/pep/g3a/data/math-g3-unit04-items.json",
       "applyDataFile": "assets/pep/g3a/data/math-g3-unit04-apply-items.json",
@@ -324,6 +329,7 @@
     },
     {
       "no": 5,
+      "thumb": "assets/pep/g3a/art/unit05.svg",
       "title": "线和角",
       "dataFile": "assets/pep/g3a/data/math-g3-unit05-items.json",
       "applyDataFile": "assets/pep/g3a/data/math-g3-unit05-apply-items.json",
@@ -396,6 +402,7 @@
     },
     {
       "no": 6,
+      "thumb": "assets/pep/g3a/art/unit06.svg",
       "title": "分数的初步认识",
       "dataFile": "assets/pep/g3a/data/math-g3-unit06-items.json",
       "applyDataFile": "assets/pep/g3a/data/math-g3-unit06-apply-items.json",
@@ -476,6 +483,7 @@
     },
     {
       "no": 7,
+      "thumb": "assets/pep/g3a/art/unit07.svg",
       "title": "复习与关联",
       "dataFile": "assets/pep/g3a/data/math-g3-unit07-items.json",
       "applyDataFile": "assets/pep/g3a/data/math-g3-unit07-apply-items.json",
