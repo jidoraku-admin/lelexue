@@ -131,9 +131,19 @@ class KitchenData {
     final hints = {for (final p in parts) p.part.id: p.part.hint ?? ''};
     return [
       for (final s in slots)
-        '${slotLabels[s.id]}：${labels[placements[s.id]] ?? '未放置'}'
-            '——${tiers[placements[s.id]] == 2 ? '合理' : '不合理'}'
-            '（${hints[placements[s.id]] ?? ''}）',
+        texts['explainLine']!
+            .replaceAll('{slot}', '${slotLabels[s.id]}')
+            .replaceAll(
+              '{part}',
+              labels[placements[s.id]] ?? texts['unplaced']!,
+            )
+            .replaceAll(
+              '{verdict}',
+              texts[tiers[placements[s.id]] == 2
+                  ? 'reasonable'
+                  : 'unreasonable']!,
+            )
+            .replaceAll('{hint}', hints[placements[s.id]] ?? ''),
     ];
   }
 }
@@ -158,6 +168,10 @@ const kitchenTextKeys = [
   'doneOk',
   'doneOff',
   'takeaway',
+  'unplaced',
+  'explainLine',
+  'reasonable',
+  'unreasonable',
 ];
 
 KitchenData parseKitchenData(String source) {
