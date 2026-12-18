@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -7,8 +8,29 @@ import 'package:lelexue_english/domain/unit.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 
 void main() {
-  final source = File('assets/data/unit1.json').readAsStringSync();
-  final unit = const UnitLoader().parse(source);
+  // 单元数据读 PEP；PEP 单元数据不含句型题与运用题（题目在题库），
+  // 这里内联补几道，只用来测加载器的关卡结构，不依赖具体课本内容。
+  String withQuestions(String path) {
+    final json = jsonDecode(File(path).readAsStringSync()) as Map;
+    List<Map<String, Object>> make(String prefix, int n) => [
+      for (var i = 0; i < n; i++)
+        {
+          'id': '$prefix-$i',
+          'prompt': '$prefix 题 $i',
+          'options': ['甲$i', '乙$i', '丙$i', '丁$i'],
+          'answer': i % 4,
+          'explanation': '$prefix 解析 $i',
+        },
+    ];
+    json['sentenceQuestions'] = make('s', 6);
+    json['useQuestions'] = make('u', 5);
+    return jsonEncode(json);
+  }
+
+  final unit = const UnitLoader().parse(
+    withQuestions('assets/data/pep/unit1.json'),
+  );
+  final firstWord = unit.words.first.en;
 
   test('认词关每个词出一题，题目 id 不重复', () {
     final questions = unit.levels
@@ -40,12 +62,16 @@ void main() {
         .where((l) => l.stage == Stage.word)
         .expand((l) => l.questions)
         .toList();
-    final hello = wordQs.firstWhere((q) => q.id == 'w-hello');
-    final correct = hello.options[hello.answer];
-    expect(
-      hello.options.where((o) => o.contains('你好') && o != correct),
-      isEmpty,
-    );
+    final target = wordQs.firstWhere((q) => q.id == 'w-$firstWord');
+    final correct = target.options[target.answer];
+    final tokens = correct
+        .split(RegExp(r'[；;，,（）()\s]+'))
+        .where((t) => t.isNotEmpty);
+    for (final o in target.options.where((o) => o != correct)) {
+      for (final t in tokens) {
+        expect(o.contains(t), isFalse, reason: '$o 与正确释义共享「$t」');
+      }
+    }
   });
 
   test('复习关在 Boss 之后，错题优先，无错题时抽取词汇', () {
@@ -172,10 +198,10 @@ void main() {
   test('进度 JSON 往返一致', () {
     final progress = Progress()
       ..record('word-1', 2)
-      ..remediation.add('w-hello');
+      ..remediation.add('w-$firstWord');
     final restored = Progress.fromJson(progress.toJson());
     expect(restored.stars, {'word-1': 2});
-    expect(restored.remediation, ['w-hello']);
+    expect(restored.remediation, ['w-$firstWord']);
   });
 
   test('关卡需前一关通过才能解锁', () {
@@ -187,32 +213,17 @@ void main() {
     expect(progress.isUnlocked(path, 1), isTrue);
   });
 
-  group('Unit 2 复用同一套代码（只换数据）', () {
+  group('换单元只换数据（PEP Unit 2）', () {
     final unit2 = const UnitLoader().parse(
-      File('assets/data/unit2.json').readAsStringSync(),
+      withQuestions('assets/data/pep/unit2.json'),
     );
 
-    test('单元信息与角色来自数据', () {
+    test('单元信息来自数据', () {
       expect(unit2.code, 'Unit 2');
-      expect(unit2.title, 'School things');
-      expect(unit2.characters.map((c) => c.id), containsAll(['pig', 'duck']));
+      expect(unit2.title, isNotEmpty);
     });
 
-    test('句型题与运用题数量来自数据，且选项正确', () {
-      final sentence = unit2.levels.firstWhere(
-        (l) => l.stage == Stage.sentence,
-      );
-      final use = unit2.levels.firstWhere((l) => l.stage == Stage.use);
-      expect(sentence.questions.length, 6);
-      expect(use.questions.length, 5);
-      for (final q in [...sentence.questions, ...use.questions]) {
-        expect(q.options.length, 4, reason: q.id);
-        expect(q.answer, inInclusiveRange(0, 3), reason: q.id);
-        expect(q.options.toSet().length, 4, reason: q.id);
-      }
-    });
-
-    test('Unit 2 的认词关覆盖全部词汇', () {
+    test('认词关覆盖全部词汇', () {
       final words = unit2.levels
           .where((l) => l.stage == Stage.word)
           .expand((l) => l.questions);
