@@ -198,7 +198,7 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
   }
 
   Widget _buildFailed(BuildContext context) {
-    final names = _weak.map((p) => p.title).join(_t('weakJoin'));
+    final names = _weak.map((p) => _t('point.${p.name}.title')).join(_t('weakJoin'));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -245,7 +245,7 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
           _t('remProgress', {
             'n': _remIndex + 1,
             'total': _remediation.length,
-            'point': q.point.title,
+            'point': _t('point.${q.point.name}.title'),
           }),
           style: Theme.of(context).textTheme.labelLarge,
         ),
@@ -293,7 +293,7 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
         const SizedBox(height: 12),
         Text(_t('principles'), style: Theme.of(context).textTheme.labelLarge),
         for (final p in _attempt.usedPoints)
-          Text(_t('principleLine', {'principle': p.principle}), key: Key('boss-principle-${p.name}')),
+          Text(_t('principleLine', {'principle': _t('point.${p.name}.principle')}), key: Key('boss-principle-${p.name}')),
         const SizedBox(height: 16),
         FilledButton(
           onPressed: () => Navigator.of(context).maybePop(),

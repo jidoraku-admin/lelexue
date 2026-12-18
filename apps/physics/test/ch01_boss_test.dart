@@ -44,7 +44,14 @@ void main() {
       }
       expect(a.usedPoints, isNotEmpty);
       for (final p in a.usedPoints) {
-        expect(p.principle, isNotEmpty);
+        expect(ch01BossTexts['point.${p.name}.principle'], isNotEmpty);
+      }
+    });
+
+    test('知识点名称与道理文案在数据里齐全（PH-IN-24）', () {
+      for (final p in BossPoint.values) {
+        expect(ch01BossTexts['point.${p.name}.title'], isNotEmpty);
+        expect(ch01BossTexts['point.${p.name}.principle'], isNotEmpty);
       }
     });
 

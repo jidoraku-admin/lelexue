@@ -148,6 +148,14 @@
     "cleared": "击败 Boss！造成 {damage} 点伤害，通过{chapter}章 Boss。",
     "principles": "你刚才用到的道理：",
     "principleLine": "· {principle}",
-    "back": "返回"
+    "back": "返回",
+    "point.p1.title": "P1 刻度尺读数",
+    "point.p2.title": "P2 平均速度计算",
+    "point.p3.title": "P3 匀速与变速",
+    "point.p4.title": "P4 选择参照物",
+    "point.p1.principle": "读刻度尺要估读到分度值的下一位，并带上单位。",
+    "point.p2.principle": "平均速度等于总路程除以总时间，不是速度的简单平均。",
+    "point.p3.principle": "相等时间内通过的路程都相等，才是匀速直线运动。",
+    "point.p4.principle": "运动与静止是相对的，取决于选哪个物体作参照物。"
   }
 }
