@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
 
+import '../core/common_texts.dart';
 import '../story/race_story.dart';
 
 class ConceptPlayer extends StatefulWidget {
@@ -88,7 +89,7 @@ class _ConceptPlayerState extends State<ConceptPlayer> {
             child: TextButton(
               key: const Key('concept-skip'),
               onPressed: () => _finish(true),
-              child: const Text('跳过'),
+              child: const CommonText('conceptSkip'),
             ),
           ),
         ],

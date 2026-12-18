@@ -1,5 +1,8 @@
 {
   "texts": {
-    "levelLoadFailed": "关卡数据读取失败，请稍后再试。"
+    "levelLoadFailed": "关卡数据读取失败，请稍后再试。",
+    "restReminder": "已经学了约 20 分钟，看看远处，休息一下眼睛吧。",
+    "restReminderDismiss": "知道了",
+    "conceptSkip": "跳过"
   }
 }
