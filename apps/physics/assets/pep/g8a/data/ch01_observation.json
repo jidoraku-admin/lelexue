@@ -15,7 +15,7 @@
     "trendFaster": "变大",
     "trendSlower": "变小",
     "trendSame": "不变",
-    "conclusionFacts": "{condition}从第 {loLevel} 档升到第 {hiLevel} 档，平均速度由 {loSpeed} m/s 变为 {hiSpeed} m/s（{trend}）。",
+    "conclusionFacts": "{condition}从第 {lo} 档升到第 {hi} 档，平均速度由 {loSpeed} m/s 变为 {hiSpeed} m/s（{trend}）。",
     "conclusionRight": "预测正确。{facts}",
     "conclusionWrong": "预测与观测不一致。{facts}再对照 v = s ÷ t 想一想。"
   },

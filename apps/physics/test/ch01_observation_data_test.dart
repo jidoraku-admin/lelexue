@@ -21,10 +21,11 @@ void main() {
   });
 
   test('三种预测恰有一种被判对', () {
+    final ui = parseObservationUi(source);
     for (final s in parseObservationScenarios(source)) {
       final ok = SpeedTrend.values.where(s.isPredictionCorrect).toList();
       expect(ok.length, 1, reason: s.id);
-      expect(s.conclusion(ok.single, parseObservationUi(source)), startsWith('预测正确'), reason: s.id);
+      expect(s.conclusion(ok.single, ui), startsWith('预测正确'), reason: s.id);
     }
   });
 

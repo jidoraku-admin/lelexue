@@ -13,7 +13,7 @@ import 'dart:convert';
 enum SpeedTrend { faster, slower, same }
 
 extension SpeedTrendLabel on SpeedTrend {
-  /// 趋势名称，文案取自 ui 块（PH-IN-24）。
+  /// 文案来自数据 ui 块（trendFaster / trendSlower / trendSame，PH-IN-24）。
   String label(Map<String, dynamic> ui) => switch (this) {
     SpeedTrend.faster => ui['trendFaster'] as String,
     SpeedTrend.slower => ui['trendSlower'] as String,
@@ -97,23 +97,23 @@ class ObservationScenario {
 
   ObservationTrial trialAt(int index) => trials[index];
 
-  /// 对照结论文字，数值取自数据，句式取自 ui 块（PH-IN-24）。
+  /// 对照结论文字，数值取自数据。
+  /// 模板来自数据 ui 块（conclusionFacts / conclusionRight / conclusionWrong）。
   String conclusion(SpeedTrend prediction, Map<String, dynamic> ui) {
     final lo = trials.first;
     final hi = trials.last;
-    final facts = _fill(ui['conclusionFacts'] as String, {
-      'condition': conditionLabel,
-      'loLevel': lo.level,
-      'hiLevel': hi.level,
-      'loSpeed': _fmt(lo.speedMps),
-      'hiSpeed': _fmt(hi.speedMps),
-      'trend': correctTrend.label(ui),
-    });
-    return _fill(
-      ui[isPredictionCorrect(prediction) ? 'conclusionRight' : 'conclusionWrong']
-          as String,
-      {'facts': facts},
-    );
+    String t(String k) => ui[k] as String;
+    final facts = t('conclusionFacts')
+        .replaceAll('{condition}', conditionLabel)
+        .replaceAll('{lo}', '${lo.level}')
+        .replaceAll('{hi}', '${hi.level}')
+        .replaceAll('{loSpeed}', _fmt(lo.speedMps))
+        .replaceAll('{hiSpeed}', _fmt(hi.speedMps))
+        .replaceAll('{trend}', correctTrend.label(ui));
+    return (isPredictionCorrect(prediction)
+            ? t('conclusionRight')
+            : t('conclusionWrong'))
+        .replaceAll('{facts}', facts);
   }
 
   factory ObservationScenario.fromJson(Map<String, dynamic> json) {
@@ -186,11 +186,6 @@ SpeedTrend _trendBetween(ObservationTrial a, ObservationTrial b) {
   final d = b.speedMps - a.speedMps;
   if (d.abs() <= kSpeedEpsilon) return SpeedTrend.same;
   return d > 0 ? SpeedTrend.faster : SpeedTrend.slower;
-}
-
-String _fill(String t, Map<String, Object> args) {
-  args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
-  return t;
 }
 
 String _fmt(double v) => v.toStringAsFixed(2);
