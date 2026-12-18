@@ -48,7 +48,8 @@
           "kind": "sort",
           "label": "排序"
         }
-      ]
+      ],
+      "thumb": "art/unit01.svg"
     },
     {
       "unit": 2,
@@ -114,7 +115,8 @@
           "kind": "sort",
           "label": "排序"
         }
-      ]
+      ],
+      "thumb": "art/unit02.svg"
     },
     {
       "unit": 3,
@@ -151,7 +153,8 @@
           "kind": "prediction",
           "label": "X3-1 现象预测"
         }
-      ]
+      ],
+      "thumb": "art/unit03.svg"
     },
     {
       "unit": 4,
@@ -223,7 +226,8 @@
           "kind": "sort",
           "label": "排序"
         }
-      ]
+      ],
+      "thumb": "art/unit04.svg"
     },
     {
       "unit": 5,
@@ -255,7 +259,8 @@
           "kind": "build",
           "label": "搭建"
         }
-      ]
+      ],
+      "thumb": "art/unit05.svg"
     },
     {
       "unit": 6,
@@ -307,7 +312,8 @@
           "kind": "sort",
           "label": "排序"
         }
-      ]
+      ],
+      "thumb": "art/unit06.svg"
     },
     {
       "unit": 7,
@@ -360,7 +366,9 @@
           "kind": "sort",
           "label": "排序"
         }
-      ]
+      ],
+      "thumb": "art/unit07.svg"
     }
-  ]
+  ],
+  "fallbackThumb": "art/fallback.svg"
 }

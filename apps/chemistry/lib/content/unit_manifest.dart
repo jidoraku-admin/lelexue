@@ -64,6 +64,7 @@ class UnitManifestEntry {
     required this.title,
     required this.questionSets,
     this.experiments = const [],
+    this.thumb,
   });
 
   final int unit;
@@ -72,6 +73,21 @@ class UnitManifestEntry {
 
   /// 本单元的新实验交互入口；没有则为空。
   final List<UnitExperimentEntry> experiments;
+
+  /// 单元缩略图（相对本册资源根目录，如 art/unit01.svg）；没有则为 null（C-IN-24）。
+  final String? thumb;
+}
+
+/// 单元缩略图的完整资源路径：优先单元自己的图，缺图时用清单的 [fallback]（学科兜底插画）。
+String unitThumbAssetPath(UnitManifestEntry? entry, String fallback) =>
+    chemistryAssetPath(entry?.thumb ?? fallback);
+
+/// 读取清单里的兜底缩略图路径（相对本册资源根目录）；清单没写时返回 null。
+String? parseUnitFallbackThumb(String raw) {
+  final root = jsonDecode(raw);
+  if (root is! Map<String, dynamic>) return null;
+  final f = root['fallbackThumb'];
+  return f is String ? f : null;
 }
 
 /// 解析单元清单；格式不合法时抛出 FormatException。
@@ -150,8 +166,13 @@ List<UnitManifestEntry> parseUnitManifest(String raw) {
       }
       experiments.add(UnitExperimentEntry(id: id, kind: kind, label: label));
     }
+    final thumb = u['thumb'];
+    if (thumb != null && thumb is! String) {
+      throw FormatException('单元 $unit 的 thumb 必须是字符串');
+    }
     result.add(
       UnitManifestEntry(
+        thumb: thumb as String?,
         unit: unit,
         title: title,
         questionSets: entries,
