@@ -24,7 +24,7 @@ String _bank() => jsonEncode({
 
 Widget _page(String src) => MaterialApp(
   home: RuinPage(
-    assetPath: 'assets/data/unit1.json',
+    assetPath: 'assets/data/pep/unit1.json',
     bankSource: src,
     today: DateTime(2026, 12, 13),
   ),
@@ -42,7 +42,7 @@ Future<void> _answerAll(WidgetTester tester, int option) async {
 void main() {
   testWidgets('游戏大厅可进入遗迹修复，真实题库出遗迹', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: GameHubPage(assetPath: 'assets/data/unit1.json')),
+      const MaterialApp(home: GameHubPage(assetPath: 'assets/data/pep/unit1.json')),
     );
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
