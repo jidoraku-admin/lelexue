@@ -10,8 +10,10 @@
 - 单元：Making friends、Different families、Our animal friends（数据中名 Animals，待核对）、Plants around us、The colourful world、Useful numbers。
 
 ## 页码换算
-- **未核实。** 本轮没有 PDF，不得假设偏移为 5（精通版的偏移）。
-- 待办：抽查封面、目录、各单元首页页脚，写入此处后再生成页记录 `english-pep-g3a-uNN-pNN.md`。
+- **已核实（EN-T-278）：课本页 = PDF 页 − 5，全书成立。** 总监在 Lisa 只读核对页脚，见 #3435（2026-12-18T02:18Z）。
+- 目录：Unit 1 起 2，Unit 2 起 14，Unit 3 起 26，Unit 4 起 38，Unit 5 起 50，Unit 6 起 62（每单元 12 页）；Revision 74–77；附录 1–6 为 78–91。详见 english-pep-g3a-frontback-pages.md。
+- 页记录：`english-pep-g3a-uNN-pNN.md`，共 72 页（六单元 × 12 页），只记来源、页码、板块。
+- 单元 3 的 PDF 名为 Our animal friends（数据中暂作 Animals，名称对齐留给数据泳道）。
 
 ## 状态
 - `docs/data/english-pep-g3a-vocab.json`、`-sentences.json`、`-catalog-check.md` 汇总自 `apps/english/assets/data/pep/unitN.json`，状态 not_checked。
