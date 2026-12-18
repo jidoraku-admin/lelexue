@@ -10,6 +10,7 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import 'ch03_workshop_kitchen.dart';
+import 'hub_texts.dart';
 
 class Ch03WorkshopKitchenPage extends StatefulWidget {
   const Ch03WorkshopKitchenPage({super.key, this.source, this.onAnswer});
@@ -27,7 +28,7 @@ enum _Phase { intro, sort, build, predict, test, summary, done }
 
 class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
   String get _title =>
-      '${PhysicsCatalog.current.unit(3).title}${_data == null ? '' : ' · ${_data!.text('workshopTitle')}'}';
+      '${PhysicsCatalog.current.unit(3).title}${_data == null ? '' : '$hubTitleJoiner${_data!.text('workshopTitle')}'}';
   KitchenData? _data;
   Object? _error;
   _Phase _phase = _Phase.intro;
@@ -98,7 +99,7 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
       case _Phase.intro:
         c.addAll([
           Text(d.text('intro')),
-          for (final a in d.analysis) Text('· $a'),
+          for (final a in d.analysis) Text('$hubBullet$a'),
           ElevatedButton(
             key: const Key('w3-start'),
             onPressed: () => _toSort(d),

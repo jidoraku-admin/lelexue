@@ -31,6 +31,8 @@
     "lampMascotLabel": "灯灯",
     "listSeparator": "、",
     "firstPageTitleSuffix": "（P1）",
+    "titleJoiner": " · ",
+    "bulletPrefix": "· ",
     "lessonNumberedTitle": "第 {n} 节 {title}"
   }
 }

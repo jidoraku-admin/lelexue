@@ -14,6 +14,7 @@ import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
 import 'story/rest_reminder_banner.dart';
 import 'story/story_chain.dart';
+import 'hub_texts.dart';
 
 class Ch02PitchObservationPage extends StatefulWidget {
   const Ch02PitchObservationPage({super.key, this.source, this.loader});
@@ -151,7 +152,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          '${PhysicsCatalog.current.unit(2).title} · ${_ui['titleSuffix'] ?? ''}',
+          '${PhysicsCatalog.current.unit(2).title}$hubTitleJoiner${_ui['titleSuffix'] ?? ''}',
         ),
         actions: [
           TextButton(

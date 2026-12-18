@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/catalog.dart';
 
 import 'ch04_reflection_observation.dart';
+import 'hub_texts.dart';
 
 class Ch04ReflectionObservationPage extends StatefulWidget {
   const Ch04ReflectionObservationPage({super.key, required this.data});
@@ -32,7 +33,7 @@ class _Ch04ReflectionObservationPageState
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          '${PhysicsCatalog.current.unit(4).title} · '
+          '${PhysicsCatalog.current.unit(4).title}$hubTitleJoiner'
           '${d.text('obsTitle', {'title': PhysicsCatalog.current.unit(4).lessons[1].title})}',
         ),
       ),
