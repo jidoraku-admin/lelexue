@@ -17,7 +17,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: AcceptancePage(
-          unit: loadUnitFile('unit1.json'),
+          unit: loadUnitFile('pep/unit1.json'),
+          bank: loadAcceptanceBank('pep/unit1.json'),
           progress: progress,
           store: const ProgressStore(unitCode: 'Unit 1'),
           clock: () => now,
