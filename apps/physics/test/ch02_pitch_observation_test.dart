@@ -63,9 +63,18 @@ void main() {
 
     test('对照结论区分预测正确与错误，并含数据数值', () {
       final s = _loadData().first;
-      expect(s.conclusion(PitchPrediction.higher), contains('预测正确'));
-      expect(s.conclusion(PitchPrediction.lower), contains('不一致'));
-      expect(s.conclusion(PitchPrediction.lower), contains('1 次变为 5 次'));
+      final ui =
+          (jsonDecode(
+                File(
+                  'assets/pep/g8a/data/ch02-pitch-observation.json',
+                ).readAsStringSync(),
+              )
+              as Map<String, dynamic>)['ui']
+          as Map<String, dynamic>;
+      expect(s.conclusion(PitchPrediction.higher, ui), contains('预测正确'));
+      expect(s.conclusion(PitchPrediction.lower, ui), contains('不一致'));
+      expect(s.conclusion(PitchPrediction.lower, ui), contains('1 次变为 5 次'));
+      expect(s.conclusion(PitchPrediction.lower, ui), contains('音调变高'));
     });
 
     test('格式错误会被拒绝', () {

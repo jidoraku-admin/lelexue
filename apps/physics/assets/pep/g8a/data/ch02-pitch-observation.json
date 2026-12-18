@@ -18,7 +18,13 @@
     "levelDetail": "{condition}：第 {level} 档（同一时间内振动 {cycles} 次，示意）",
     "compare": "对照预测",
     "next": "下一题",
-    "finish": "完成"
+    "finish": "完成",
+    "predHigher": "变高",
+    "predLower": "变低",
+    "predSame": "不变",
+    "conclusionRight": "预测正确。{facts}",
+    "conclusionWrong": "预测与观测不一致。{facts}",
+    "conclusionFacts": "{condition}从第 {lo} 档到第 {hi} 档，同一时间内振动由 {loCycles} 次变为 {hiCycles} 次，音调{trend}。"
   },
   "scenarios": [
     {
