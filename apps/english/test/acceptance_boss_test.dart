@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/progress_store.dart';
 import 'package:lelexue_english/domain/progress.dart';
 import 'package:lelexue_english/domain/unit.dart';
-import 'package:lelexue_english/domain/unit_acceptance.dart';
+import 'package:lelexue_english/domain/acceptance_blueprint.dart';
 import 'package:lelexue_english/ui/acceptance_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -16,6 +16,7 @@ void main() {
       MaterialApp(
         home: AcceptancePage(
           unit: unit,
+          bank: loadAcceptanceBank('pep/unit1.json'),
           progress: Progress(),
           store: const ProgressStore(unitCode: 'Unit 1'),
         ),
@@ -33,7 +34,7 @@ void main() {
       .value!;
 
   testWidgets('验收页显示 Boss 阶段与满生命值；答错不回血、不扣生命外的任何东西', (tester) async {
-    final unit = loadUnitFile('unit1.json');
+    final unit = loadUnitFile('pep/unit1.json');
     await open(tester, unit);
     expect(find.byKey(const ValueKey<String>('boss-phase')), findsOneWidget);
     expect(find.text('Boss 第 1 阶段'), findsOneWidget);
@@ -41,14 +42,15 @@ void main() {
   });
 
   testWidgets('答对题目后 Boss 生命值下降，全部答对时生命值归零', (tester) async {
-    final unit = loadUnitFile('unit1.json');
+    final unit = loadUnitFile('pep/unit1.json');
     await open(tester, unit);
     final state = tester.state(find.byType(AcceptancePage));
     expect(state, isNotNull);
     // 逐题答对：从页面文字找到题目，选对应答案。
-    final paper = const UnitAcceptance().generate(
+    final paper = generateAcceptancePaper(
       unit: unit,
       practicedQuestionIds: const {},
+      bank: loadAcceptanceBank('pep/unit1.json'),
     );
     var index = 0;
     var previous = health(tester);
