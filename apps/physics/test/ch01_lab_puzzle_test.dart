@@ -1,9 +1,22 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch01_lab_puzzle.dart';
 import 'package:material_ui/material_ui.dart';
 
 // PH-IN-18：第一章「实验室解谜」样板。
 void main() {
+  final src = File('assets/pep/g8a/data/ch01_lab_puzzle.json')
+      .readAsStringSync();
+
+  test('文案数据：键齐全，缺键报错', () {
+    final d = parsePuzzleData(src);
+    for (final k in puzzleTextKeys) {
+      expect(d.text(k), isNotEmpty);
+    }
+    expect(() => parsePuzzleData('{"texts":{}}'), throwsFormatException);
+  });
+
   test('速度公式与命中判定', () {
     expect(puzzleSpeed(1, 1), closeTo(2 / puzzleTime(1, 1), 1e-9));
     expect(puzzleHit(PuzzleTier.basic, 1, 1), isTrue);
@@ -19,7 +32,9 @@ void main() {
   testWidgets('没命中给提示，命中后显示「你刚才用到的道理」', (t) async {
     var solved = 0;
     await t.pumpWidget(
-      MaterialApp(home: Ch01LabPuzzlePage(onSolved: () => solved++)),
+      MaterialApp(
+        home: Ch01LabPuzzlePage(source: src, onSolved: () => solved++),
+      ),
     );
     expect(find.byKey(const Key('puzzle-hint')), findsOneWidget);
     await t.tap(find.byKey(const Key('puzzle-run')));

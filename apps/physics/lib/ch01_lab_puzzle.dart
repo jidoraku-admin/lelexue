@@ -1,18 +1,22 @@
 // 第一章「实验室解谜」样板（PH-IN-18，依 PH-RV-106 定稿）：斜面小车。
 // 玩的动作就是知识：调坡度与起点，看路程 s 与时间 t，让平均速度 v = s / t 命中目标区间。
 // 无倒计时、无扣血、无排名；没命中只给温和提示与原因。原创内容。
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+
+import 'core/physics_assets.dart';
 
 /// 难度档（自选，不排名）。
 enum PuzzleTier { basic, standard, advanced }
 
 extension PuzzleTierInfo on PuzzleTier {
-  String get label => switch (this) {
-    PuzzleTier.basic => '基础',
-    PuzzleTier.standard => '标准',
-    PuzzleTier.advanced => '提高',
+  /// 文案键（档名文字在 ch01_lab_puzzle.json 的 texts 中）。
+  String get textKey => switch (this) {
+    PuzzleTier.basic => 'tierBasic',
+    PuzzleTier.standard => 'tierStandard',
+    PuzzleTier.advanced => 'tierAdvanced',
   };
 
   /// 目标平均速度区间（m/s）：提高档更窄。
@@ -49,11 +53,61 @@ PuzzleTier tierAfterMisses(PuzzleTier tier, int consecutiveMisses) =>
     ? PuzzleTier.standard
     : tier;
 
-const String kPuzzleLesson = '你刚才用到的道理：平均速度 v = s ÷ t。路程相同，用时越短，平均速度越大。';
+/// 解谜页文案键（PH-IN-24：文案移出 Dart，数据在 ch01_lab_puzzle.json）。
+const puzzleTextKeys = [
+  'pageTitle',
+  'tierBasic',
+  'tierStandard',
+  'tierAdvanced',
+  'goal',
+  'hintShow',
+  'hintHide',
+  'hintLine',
+  'slopeLabel',
+  'startLabel',
+  'readout',
+  'run',
+  'tipLow',
+  'tipHigh',
+  'tipLowered',
+  'solved',
+  'lesson',
+];
+
+class PuzzleData {
+  const PuzzleData(this.texts);
+  final Map<String, String> texts;
+
+  /// 取文案并代入占位符（花括号包名字）。
+  String text(String key, [Map<String, Object> args = const {}]) {
+    var t = texts[key]!;
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
+}
+
+PuzzleData parsePuzzleData(String source) {
+  final root = jsonDecode(source);
+  final raw = root is Map ? root['texts'] : null;
+  if (raw is! Map) throw const FormatException('ch01_lab_puzzle：缺少 texts');
+  final texts = {
+    for (final e in raw.entries)
+      if (e.value is String) e.key as String: e.value as String,
+  };
+  for (final k in puzzleTextKeys) {
+    if ((texts[k] ?? '').isEmpty) {
+      throw FormatException('ch01_lab_puzzle：texts 缺少 $k');
+    }
+  }
+  return PuzzleData(texts);
+}
 
 class Ch01LabPuzzlePage extends StatefulWidget {
-  const Ch01LabPuzzlePage({super.key, this.onSolved});
+  const Ch01LabPuzzlePage({super.key, this.onSolved, this.source});
   final VoidCallback? onSolved;
+
+  /// 测试可直接注入 JSON 文本；为空则读取资源文件。
+  final String? source;
 
   @override
   State<Ch01LabPuzzlePage> createState() => _Ch01LabPuzzlePageState();
@@ -67,8 +121,27 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
   bool _solved = false;
   bool _showHint = false;
   String? _tip;
+  PuzzleData? _data;
+  Object? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.source != null) {
+      _data = parsePuzzleData(widget.source!);
+    } else {
+      loadPhysicsString(physicsData('ch01_lab_puzzle.json'))
+          .then((s) {
+            if (mounted) setState(() => _data = parsePuzzleData(s));
+          })
+          .catchError((Object e) {
+            if (mounted) setState(() => _error = e);
+          });
+    }
+  }
 
   void _run() {
+    final d = _data!;
     if (puzzleHit(_tier, _slope, _start)) {
       setState(() {
         _solved = true;
@@ -87,25 +160,35 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
       final lowered = next != _tier;
       _tier = next;
       _tip =
-          '${low ? '小车平均速度偏小' : '小车平均速度偏大'}：v = s ÷ t，'
-          '${low ? '坡再陡一点或换个起点试试' : '坡缓一点或起点近一点试试'}。'
-          '${lowered ? '已为你换成「标准」档，提示可以看。' : ''}';
+          d.text(low ? 'tipLow' : 'tipHigh') +
+          (lowered ? d.text('tipLowered') : '');
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    final d = _data;
+    if (d == null) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(
+          child: _error != null
+              ? Text('$_error', key: const Key('puzzle-error'))
+              : const CircularProgressIndicator(),
+        ),
+      );
+    }
     final (lo, hi) = _tier.target;
     final s = kStartDistance[_start];
     final t = puzzleTime(_slope, _start);
     final v = s / t;
     final range = '${lo.toStringAsFixed(1)}～${hi.toStringAsFixed(1)}';
     return Scaffold(
-      appBar: AppBar(title: const Text('实验室解谜：斜面小车')),
+      appBar: AppBar(title: Text(d.text('pageTitle'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('让小车的平均速度落在 $range m/s。'),
+          Text(d.text('goal', {'range': range})),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -113,7 +196,7 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
               for (final p in PuzzleTier.values)
                 ChoiceChip(
                   key: Key('puzzle-tier-${p.name}'),
-                  label: Text(p.label),
+                  label: Text(d.text(p.textKey)),
                   selected: _tier == p,
                   onSelected: (_) => setState(() {
                     _tier = p;
@@ -127,13 +210,16 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
             TextButton(
               key: const Key('puzzle-hint-toggle'),
               onPressed: () => setState(() => _showHint = !_showHint),
-              child: Text(_showHint ? '收起提示' : '看提示'),
+              child: Text(d.text(_showHint ? 'hintHide' : 'hintShow')),
             ),
           if (_tier == PuzzleTier.basic ||
               (_tier == PuzzleTier.standard && _showHint))
-            Text('提示线：v 在 $range m/s 之间就对了。', key: const Key('puzzle-hint')),
+            Text(
+              d.text('hintLine', {'range': range}),
+              key: const Key('puzzle-hint'),
+            ),
           const SizedBox(height: 12),
-          const Text('坡度（缓 → 陡）'),
+          Text(d.text('slopeLabel')),
           Slider(
             key: const Key('puzzle-slope'),
             value: _slope.toDouble(),
@@ -142,7 +228,7 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
             divisions: 2,
             onChanged: (x) => setState(() => _slope = x.round()),
           ),
-          const Text('起点离终点（近 → 远）'),
+          Text(d.text('startLabel')),
           Slider(
             key: const Key('puzzle-start'),
             value: _start.toDouble(),
@@ -152,22 +238,24 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
             onChanged: (x) => setState(() => _start = x.round()),
           ),
           Text(
-            '路程 s = ${s.toStringAsFixed(1)} m，'
-            '用时 t = ${t.toStringAsFixed(2)} s，'
-            '平均速度 v = s ÷ t = ${v.toStringAsFixed(2)} m/s',
+            d.text('readout', {
+              's': s.toStringAsFixed(1),
+              't': t.toStringAsFixed(2),
+              'v': v.toStringAsFixed(2),
+            }),
             key: const Key('puzzle-readout'),
           ),
           const SizedBox(height: 12),
           ElevatedButton(
             key: const Key('puzzle-run'),
             onPressed: _solved ? null : _run,
-            child: const Text('放小车'),
+            child: Text(d.text('run')),
           ),
           if (_tip != null) Text(_tip!, key: const Key('puzzle-tip')),
           if (_solved) ...[
             const SizedBox(height: 12),
-            const Text('命中目标！', key: Key('puzzle-solved')),
-            const Text(kPuzzleLesson, key: Key('puzzle-lesson')),
+            Text(d.text('solved'), key: const Key('puzzle-solved')),
+            Text(d.text('lesson'), key: const Key('puzzle-lesson')),
           ],
         ],
       ),

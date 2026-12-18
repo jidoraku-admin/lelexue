@@ -1,0 +1,22 @@
+{
+  "id": "ch01_lab_puzzle",
+  "texts": {
+    "pageTitle": "实验室解谜：斜面小车",
+    "tierBasic": "基础",
+    "tierStandard": "标准",
+    "tierAdvanced": "提高",
+    "goal": "让小车的平均速度落在 {range} m/s。",
+    "hintShow": "看提示",
+    "hintHide": "收起提示",
+    "hintLine": "提示线：v 在 {range} m/s 之间就对了。",
+    "slopeLabel": "坡度（缓 → 陡）",
+    "startLabel": "起点离终点（近 → 远）",
+    "readout": "路程 s = {s} m，用时 t = {t} s，平均速度 v = s ÷ t = {v} m/s",
+    "run": "放小车",
+    "tipLow": "小车平均速度偏小：v = s ÷ t，坡再陡一点或换个起点试试。",
+    "tipHigh": "小车平均速度偏大：v = s ÷ t，坡缓一点或起点近一点试试。",
+    "tipLowered": "已为你换成「标准」档，提示可以看。",
+    "solved": "命中目标！",
+    "lesson": "你刚才用到的道理：平均速度 v = s ÷ t。路程相同，用时越短，平均速度越大。"
+  }
+}
