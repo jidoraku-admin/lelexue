@@ -1,3 +1,4 @@
+import 'package:lelexue_english/data/unit_index.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -19,6 +20,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 // 讲解卡接入测试（EN-T-208）：main.dart → 单元地图 → 讲解卡页；关卡答错出现错因卡。
 void main() {
+  // 旧流程测试沿用精通版数据，EN-T-273 清理时一并迁移。
+  UnitIndex.defaultIndexPath = UnitIndex.legacyIndexPath;
   TestWidgetsFlutterBinding.ensureInitialized();
   SpeechPlayer.enabled = false;
 

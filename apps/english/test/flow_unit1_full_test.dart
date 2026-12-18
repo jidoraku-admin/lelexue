@@ -1,3 +1,4 @@
+import 'package:lelexue_english/data/unit_index.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -11,6 +12,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// 第 1 单元完整流程：地图 → 认词 → 句型 → 运用 → 单元 Boss（逐关首次全对通关）。
 void main() {
+  // 旧流程测试沿用精通版数据，EN-T-273 清理时一并迁移。
+  UnitIndex.defaultIndexPath = UnitIndex.legacyIndexPath;
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() {

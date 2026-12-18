@@ -1,3 +1,4 @@
+import 'package:lelexue_english/data/unit_index.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -16,6 +17,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Unit 2 只靠 assets/data/unit2.json 数据导入，不改任何代码，
 /// 用与 Unit 1 完全相同的应用代码走完地图 → 全部关卡。
 void main() {
+  // 旧流程测试沿用精通版数据，EN-T-273 清理时一并迁移。
+  UnitIndex.defaultIndexPath = UnitIndex.legacyIndexPath;
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() {

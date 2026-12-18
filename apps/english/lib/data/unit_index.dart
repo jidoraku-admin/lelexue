@@ -20,15 +20,25 @@ class UnitIndexEntry {
 }
 
 class UnitIndex {
-  const UnitIndex();
+  UnitIndex({String? indexPath}) : indexPath = indexPath ?? defaultIndexPath;
+
+  /// 默认读 PEP 三上索引（决定 0082）；精通版旧索引在 EN-T-273 清理前可显式传 [legacyIndexPath]。
+  static const pepIndexPath = 'assets/data/pep/index.json';
+
+  /// 当前默认索引；仅测试可改（精通版旧流程测试在 EN-T-273 清理前仍读旧索引）。
+  static String defaultIndexPath = pepIndexPath;
+  static const legacyIndexPath = 'assets/data/index.json';
+
+  final String indexPath;
 
   Future<List<UnitIndexEntry>> load() async {
-    final raw = await englishBundle.loadString('assets/data/index.json');
+    final raw = await englishBundle.loadString(indexPath);
+    final dir = indexPath.substring(0, indexPath.lastIndexOf('/') + 1);
     final units = (jsonDecode(raw) as Map<String, dynamic>)['units'] as List;
     return [
       for (final u in units)
         UnitIndexEntry(
-          assetPath: 'assets/data/${(u as Map)['file']}',
+          assetPath: '$dir${(u as Map)['file']}',
           code: u['code'] as String,
           title: u['title'] as String,
           validation: u['validation'] as String,

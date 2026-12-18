@@ -1,0 +1,12 @@
+{
+  "edition": "pep",
+  "volume": "g3a",
+  "units": [
+    { "file": "unit1.json", "code": "Unit 1", "title": "Making friends", "validation": "not_checked" },
+    { "file": "unit2.json", "code": "Unit 2", "title": "Different families", "validation": "not_checked" },
+    { "file": "unit3.json", "code": "Unit 3", "title": "Animals", "validation": "not_checked" },
+    { "file": "unit4.json", "code": "Unit 4", "title": "Plants around us", "validation": "not_checked" },
+    { "file": "unit5.json", "code": "Unit 5", "title": "The colourful world", "validation": "not_checked" },
+    { "file": "unit6.json", "code": "Unit 6", "title": "Useful numbers", "validation": "not_checked" }
+  ]
+}

@@ -1,3 +1,4 @@
+import 'package:lelexue_english/data/unit_index.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -23,6 +24,8 @@ final _qs = [
 ];
 
 void main() {
+  // 旧流程测试沿用精通版数据，EN-T-273 清理时一并迁移。
+  UnitIndex.defaultIndexPath = UnitIndex.legacyIndexPath;
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() {

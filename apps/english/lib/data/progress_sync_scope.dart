@@ -103,7 +103,7 @@ class _ProgressSyncScopeState extends State<ProgressSyncScope>
     final sync = _sync;
     if (sync == null || widget.userId() == null) return;
     try {
-      final units = await const UnitIndex().load();
+      final units = await UnitIndex().load();
       final pending = await sync.flush([
         for (final u in units) ProgressStore(unitCode: u.code),
       ]);

@@ -1,3 +1,4 @@
+import 'package:lelexue_english/data/unit_index.dart';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +9,8 @@ import 'package:lelexue_english/domain/story_hook.dart';
 import 'package:lelexue_english/ui/story_player_page.dart';
 
 void main() {
+  // 旧流程测试沿用精通版数据，EN-T-273 清理时一并迁移。
+  UnitIndex.defaultIndexPath = UnitIndex.legacyIndexPath;
   final segs = StoryRepository.parse(
     File('assets/data/story_u1.json').readAsStringSync(),
   );

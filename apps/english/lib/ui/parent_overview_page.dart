@@ -7,7 +7,7 @@ import '../domain/parent_overview.dart';
 
 /// 读取所有单元的家长概览（WBS 18.1，EN-T-095）。
 Future<List<ParentOverview>> loadParentOverviews() async {
-  final entries = await const UnitIndex().load();
+  final entries = await UnitIndex().load();
   final out = <ParentOverview>[];
   for (final e in entries) {
     final unit = await UnitRepository().load(e.assetPath);

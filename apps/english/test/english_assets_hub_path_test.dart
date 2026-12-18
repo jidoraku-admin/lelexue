@@ -42,6 +42,6 @@ void main() {
   });
 
   test('独立运行（无前缀）仍可读 unit 索引', () async {
-    expect(await const UnitIndex().load(), isNotEmpty);
+    expect(await UnitIndex().load(), isNotEmpty);
   });
 }

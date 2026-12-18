@@ -69,7 +69,7 @@ class _ProgressPullScopeState extends State<ProgressPullScope> {
   }
 
   static Future<List<String>> _indexCodes() async => [
-    for (final u in await const UnitIndex().load()) u.code,
+    for (final u in await UnitIndex().load()) u.code,
   ];
 
   @override

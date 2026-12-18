@@ -15,7 +15,7 @@ class Word {
   factory Word.fromJson(Map<String, dynamic> json) => Word(
     en: json['en'] as String,
     zh: json['zh'] as String,
-    page: json['page'] as int,
+    page: (json['page'] as int?) ?? 0,
   );
 }
 
