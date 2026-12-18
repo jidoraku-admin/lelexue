@@ -26,6 +26,10 @@ const hubTextKeys = [
   'lessonSteps',
   'statusDone',
   'statusLocked',
+  'settleRecogPass',
+  'settleRecogFail',
+  'settleAppPass',
+  'settleAppFail',
 ];
 
 class HubTexts {
