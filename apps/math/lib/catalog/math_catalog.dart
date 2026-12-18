@@ -22,6 +22,7 @@ class MathCatalog {
     this.buildPuzzles = const [],
     this.conceptsFile,
     this.buildPuzzlesFile,
+    this.subjectArt,
   });
 
   /// 版本码、册码，与目录所在路径一致（契约 1.1）。
@@ -56,6 +57,9 @@ class MathCatalog {
   final String? conceptsFile;
   final String? buildPuzzlesFile;
 
+  /// 本册学科主插画（缺单元图时的兜底，MA-50-a）；目录未声明时为 null。
+  final String? subjectArt;
+
   /// 换上概念动画与搭建题（加载器读完附属文件后调用）。
   MathCatalog withData({
     List<UnitConcept>? concepts,
@@ -71,6 +75,7 @@ class MathCatalog {
     buildPuzzles: buildPuzzles ?? this.buildPuzzles,
     conceptsFile: conceptsFile,
     buildPuzzlesFile: buildPuzzlesFile,
+    subjectArt: subjectArt,
   );
 
   /// 解析 catalog.json 文本；格式不对时抛 [FormatException]。
@@ -124,6 +129,7 @@ class MathCatalog {
           hasChallenge: u['challenge'] == true,
           finishText: u['finishText'] as String?,
           viewpointConcepts: u['viewpointConcepts'] == true,
+          thumbFile: u['thumb'] as String?,
           tool: tool is Map<String, dynamic>
               ? ToolSpec(id: _str(tool, 'id'), name: _str(tool, 'name'))
               : null,
@@ -159,6 +165,7 @@ class MathCatalog {
       lessonOpenings: Map.unmodifiable(openings),
       conceptsFile: root['conceptsFile'] as String?,
       buildPuzzlesFile: root['buildPuzzlesFile'] as String?,
+      subjectArt: root['subjectArt'] as String?,
     );
   }
 

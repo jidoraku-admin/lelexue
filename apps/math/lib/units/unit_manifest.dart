@@ -36,6 +36,7 @@ class UnitSpec {
     this.hasChallenge = false,
     this.finishText,
     this.viewpointConcepts = false,
+    this.thumbFile,
   });
 
   /// 教材单元号（也是岛屿编号）。
@@ -92,6 +93,12 @@ class UnitSpec {
 
   /// 是否播放「观察物体」类概念动画（正面计数、遮挡、六个面）。
   final bool viewpointConcepts;
+
+  /// 单元缩略图资源路径（SVG，MA-50-a，来自目录数据）；没有则用 [thumbOr] 兜底。
+  final String? thumbFile;
+
+  /// 缩略图路径；缺图时返回 [fallback]（学科主插画），不显示占位字。
+  String thumbOr(String fallback) => thumbFile ?? fallback;
 
   bool get hasData => dataFile != null;
 }
