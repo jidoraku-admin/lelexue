@@ -1,0 +1,15 @@
+{
+  "id": "ch01_p4_frame_page",
+  "texts": {
+    "pageTitle": "{unit} · 参照物（P4）",
+    "conceptOpen": "看讲解动画",
+    "progress": "第 {n} / {total} 题",
+    "feedbackCorrect": "回答正确。灯灯：「运动还是静止，要看选的参照物。」",
+    "feedbackWrong": "灯灯：「你觉得是哪里不一样？想想所选的物体与被研究的物体之间，位置有没有变化。」",
+    "next": "下一题",
+    "summary": "本关结束：答对 {correct} / {total}",
+    "passed": "已通关。",
+    "failed": "未通关：需正确率 ≥80% 且不少于 5 题。",
+    "back": "返回观测区"
+  }
+}

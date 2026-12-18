@@ -42,7 +42,9 @@ void main() {
     );
     expect(find.byType(P3UniformPage), findsOneWidget);
     await tester.pumpWidget(
-      MaterialApp(home: P4FramePage(questions: p4FrameQuestions)),
+      MaterialApp(
+        home: P4FramePage(questions: p4FrameQuestions, source: p4PageSource),
+      ),
     );
     expect(find.byType(P4FramePage), findsOneWidget);
   });
@@ -80,7 +82,9 @@ void main() {
 
   testWidgets('P4 选对参照物给出正确反馈', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(home: P4FramePage(questions: p4FrameQuestions)),
+      MaterialApp(
+        home: P4FramePage(questions: p4FrameQuestions, source: p4PageSource),
+      ),
     );
     expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
 
@@ -93,7 +97,9 @@ void main() {
 
   testWidgets('P4 选错给出提示', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(home: P4FramePage(questions: p4FrameQuestions)),
+      MaterialApp(
+        home: P4FramePage(questions: p4FrameQuestions, source: p4PageSource),
+      ),
     );
     final wrong = [
       for (var i = 0; i < p4FrameQuestions.first.options.length; i++)
