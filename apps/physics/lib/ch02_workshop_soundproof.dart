@@ -135,16 +135,11 @@ class SoundproofData {
     final labels = {for (final p in parts) p.part.id: p.part.label};
     return [
       for (final s in slots)
-        texts['explainLine']!
-            .replaceAll('{slot}', '${slotLabels[s.id]}')
-            .replaceAll(
-              '{part}',
-              labels[placements[s.id]] ?? texts['unplaced']!,
-            )
-            .replaceAll(
-              '{tier}',
-              texts['tier${tiers[placements[s.id]] ?? 0}']!,
-            ),
+        text('explainLine', {
+          'slot': slotLabels[s.id]!,
+          'part': labels[placements[s.id]] ?? text('unplaced'),
+          'tier': text('tier${tiers[placements[s.id]] ?? 0}'),
+        }),
     ];
   }
 }
@@ -173,11 +168,11 @@ const soundproofTextKeys = [
   'predOk',
   'predOff',
   'takeaway',
-  'unplaced',
-  'explainLine',
   'tier0',
   'tier1',
   'tier2',
+  'unplaced',
+  'explainLine',
 ];
 
 SoundproofData parseSoundproofData(String source) {
