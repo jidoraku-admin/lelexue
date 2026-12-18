@@ -8,10 +8,10 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   for (var n = 2; n <= 6; n++) {
     group('Unit $n 学习数据', () {
-      final raw = File('assets/learn/unit$n.json').readAsStringSync();
+      final raw = File('assets/learn/pep/unit$n.json').readAsStringSync();
       final learn = jsonDecode(raw) as Map<String, dynamic>;
       final unit = jsonDecode(
-        File('assets/data/unit$n.json').readAsStringSync(),
+        File('assets/data/pep/unit$n.json').readAsStringSync(),
       ) as Map<String, dynamic>;
       final vocab = {
         for (final w in unit['words'] as List) (w as Map)['en'] as String,
@@ -26,9 +26,9 @@ void main() {
 
       test('三课各有学习数据，课号一致', () {
         expect(lessons.map((l) => l['lessonId']), [
-          'u$n-l1',
-          'u$n-l2',
-          'u$n-l3',
+          'u$n-a',
+          'u$n-b',
+          'u$n-c',
         ]);
         for (final l in lessons) {
           expect((l['screens'] as List).length, inInclusiveRange(3, 6));
