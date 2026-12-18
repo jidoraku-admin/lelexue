@@ -20,6 +20,7 @@ import '../domain/spaced_review.dart';
 import '../domain/xp.dart';
 import '../domain/unit.dart';
 import '../domain/unit_summary.dart';
+import '../data/story_repository.dart';
 import '../data/unit_repository.dart';
 import '../data/progress_store.dart';
 import 'acceptance_page.dart';
@@ -112,9 +113,12 @@ class _UnitMapPageState extends State<UnitMapPage> {
         builder: (_) => DailySessionPage(
           unitCode: unit.code,
           gather: gather,
-          // 故事素材目前只有 Unit 1（assets/data/story_u1.json）。
+          // 故事数据路径由单元数据路径推出（PEP 第 2–6 单元为 story_open_uN.json）。
+          storyPath:
+              StoryRepository.storyPathFor(widget.assetPath) ??
+              StoryRepository.u1Path,
           plan: SessionPlan(
-            hasStory: widget.assetPath.endsWith('unit1.json'),
+            hasStory: StoryRepository.storyPathFor(widget.assetPath) != null,
             hasLearn: gather.learnPoints.isNotEmpty,
             hasReview: gather.reviewPointNames.isNotEmpty,
           ),

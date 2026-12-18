@@ -23,6 +23,7 @@ class StoryPlayerPage extends StatefulWidget {
     this.artPathOf = StoryRepository.artPath,
     this.voiceOf,
     this.hookState,
+    this.storyPath = StoryRepository.u1Path,
   });
 
   final String playerName;
@@ -37,7 +38,10 @@ class StoryPlayerPage extends StatefulWidget {
   /// 断点与悬念；为空则不设断点。练习完成（已解锁）后才继续后续段。
   final StoryHookState? hookState;
 
-  /// 测试可直接传入；为空则读取 Unit 1 故事数据。
+  /// 没有传入 [segments] 时读取的故事数据路径，默认 Unit 1。
+  final String storyPath;
+
+  /// 测试可直接传入；为空则读取 [storyPath]。
   final List<StorySegment>? segments;
 
   @override
@@ -56,7 +60,7 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
       _player = StoryPlayer(widget.segments!, playerName: widget.playerName);
       WidgetsBinding.instance.addPostFrameCallback((_) => _enterCue());
     } else {
-      const StoryRepository().load().then((s) {
+      const StoryRepository().load(widget.storyPath).then((s) {
         if (!mounted) return;
         setState(() {
           _player = StoryPlayer(s, playerName: widget.playerName);
