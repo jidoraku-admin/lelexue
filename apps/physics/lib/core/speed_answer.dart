@@ -4,6 +4,8 @@
 // 速度单位 m/s、km/h）与第 4 节 p.32（测量小车运动的速度）。
 // 题目模型由物理在 apps/physics 内自定（#5 项目总监决定，2026-11-26）。
 
+import '../hub_texts.dart';
+
 /// 速度单位。
 enum SpeedUnit {
   metersPerSecond(1.0),
@@ -39,6 +41,9 @@ const double speedRelativeTolerance = 0.02;
 
 final RegExp _answerPattern = RegExp(r'^\s*([+-]?\d+(?:\.\d+)?)\s*(.*?)\s*$');
 
+Set<String> _aliases(String raw) =>
+    raw.split(',').map((e) => e.trim().toLowerCase()).toSet();
+
 /// 把单位文本规范化后识别为速度单位；不是速度单位时返回 null。
 SpeedUnit? _parseSpeedUnit(String raw) {
   final u = raw
@@ -46,17 +51,14 @@ SpeedUnit? _parseSpeedUnit(String raw) {
       .replaceAll('／', '/')
       .replaceAll('·', '')
       .toLowerCase();
-  switch (u) {
-    case 'm/s':
-    case '米/秒':
-    case '米每秒':
-      return SpeedUnit.metersPerSecond;
-    case 'km/h':
-    case '千米/时':
-    case '千米/小时':
-    case '千米每时':
-    case '千米每小时':
-      return SpeedUnit.kilometersPerHour;
+  final t = HubTexts.cached;
+  if (t == null) return null;
+  // 单位别名在入口数据 hub-ui.json（逗号分隔），代码不写死单位写法。
+  if (_aliases(t['speedUnitAliasesMps']).contains(u)) {
+    return SpeedUnit.metersPerSecond;
+  }
+  if (_aliases(t['speedUnitAliasesKmh']).contains(u)) {
+    return SpeedUnit.kilometersPerHour;
   }
   return null;
 }
