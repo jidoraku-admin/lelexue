@@ -33,7 +33,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(
       const MaterialApp(
-        home: LessonListPage(assetPath: 'assets/data/unit1.json'),
+        home: LessonListPage(assetPath: 'assets/data/pep/unit1.json'),
       ),
     );
     await tester.pumpAndSettle();

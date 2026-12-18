@@ -22,47 +22,6 @@ String lessonStepLabel(LessonStepKind k) => switch (k) {
   LessonStepKind.quiz => '本课小测',
 };
 
-/// 课的挂接定义：课本页码与知识点序号（k00N 的 N）。
-class LessonSpec {
-  const LessonSpec({required this.pages, required this.kps});
-  final Set<int> pages;
-  final Set<int> kps;
-}
-
-/// 单元代码 → 三课的挂接（草案）。
-const Map<String, List<LessonSpec>> lessonSpecs = {
-  'Unit 1': [
-    LessonSpec(pages: {4}, kps: {3, 4, 5}),
-    LessonSpec(pages: {6}, kps: {1, 6}),
-    LessonSpec(pages: {8}, kps: {2}),
-  ],
-  'Unit 2': [
-    LessonSpec(pages: {16}, kps: {1, 7}),
-    LessonSpec(pages: {18}, kps: {3, 4, 5, 6}),
-    LessonSpec(pages: {}, kps: {2}),
-  ],
-  'Unit 3': [
-    LessonSpec(pages: {28}, kps: {1, 2, 7}),
-    LessonSpec(pages: {30}, kps: {3, 4, 5}),
-    LessonSpec(pages: {32}, kps: {6}),
-  ],
-  'Unit 4': [
-    LessonSpec(pages: {44}, kps: {1, 2}),
-    LessonSpec(pages: {46}, kps: {3, 4}),
-    LessonSpec(pages: {48}, kps: {5}),
-  ],
-  'Unit 5': [
-    LessonSpec(pages: {54, 56}, kps: {1, 2}),
-    LessonSpec(pages: {58}, kps: {3, 4, 5}),
-    LessonSpec(pages: {60}, kps: {}),
-  ],
-  'Unit 6': [
-    LessonSpec(pages: {66, 68}, kps: {1, 2}),
-    LessonSpec(pages: {70}, kps: {3}),
-    LessonSpec(pages: {}, kps: {4, 5}),
-  ],
-};
-
 /// 一课里的一个掌握步骤。[level] 的 id 形如 `lesson-1-word`，进度仍存在单元进度的 stars 中。
 class LessonStep {
   const LessonStep({
@@ -140,18 +99,10 @@ bool _oldLevelFeeds(String oldId, LessonStepKind k) => switch (k) {
 /// 按课挂接从单元生成课列表；单元没有挂接定义时返回空。
 /// [banks] 为 itemType → 题库原文（听选、补全对话）；不传则这两步不出现。
 List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
-  // 单元数据自带 lessons（PEP）时按数据挂接；否则回退旧表（精通版，EN-T-273 删除）。
+  // 课的挂接只来自单元数据的 lessons；数据没有挂接时返回空（不在代码里写死课本内容）。
   final defs = unit.lessons;
-  final specs = lessonSpecs[unit.code];
-  if (defs.isEmpty && specs == null) return const [];
-  final count = defs.isNotEmpty ? defs.length : specs!.length;
-  final pageOf = {for (final w in unit.words) w.en: w.page};
-  int? kpNo(Question q) {
-    final id = q.knowledgePointId;
-    if (id == null) return null;
-    return int.tryParse(id.split('.').last.replaceAll('k', ''));
-  }
-
+  if (defs.isEmpty) return const [];
+  final count = defs.length;
   List<Question> byStage(Stage s) => [
     for (final l in unit.levels)
       if (l.stage == s) ...l.questions,
@@ -166,38 +117,24 @@ List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
   String wordOf(Question q) => q.id.substring(q.id.indexOf('-') + 1);
   for (var i = 0; i < count; i++) {
     final n = i + 1;
-    final List<Question> words, sentences, uses;
-    if (defs.isNotEmpty) {
-      final d = defs[i];
-      bool inKp(Question q) => d.knowledgePoints.contains(q.knowledgePointId);
-      final mine = {for (final w in d.words) if (claimed.add(w)) w};
-      words = [
-        for (final q in wordQs)
-          if (mine.contains(wordOf(q))) q,
-      ];
-      sentences = [
-        for (final q in sentenceQs)
-          if (inKp(q)) q,
-      ];
-      uses = [
-        for (final q in useQs)
-          if (inKp(q)) q,
-      ];
-    } else {
-      final spec = specs![i];
-      words = [
-        for (final q in wordQs)
-          if (spec.pages.contains(pageOf[wordOf(q)])) q,
-      ];
-      sentences = [
-        for (final q in sentenceQs)
-          if (spec.kps.contains(kpNo(q))) q,
-      ];
-      uses = [
-        for (final q in useQs)
-          if (spec.kps.contains(kpNo(q))) q,
-      ];
-    }
+    final d = defs[i];
+    bool inKp(Question q) => d.knowledgePoints.contains(q.knowledgePointId);
+    final mine = {
+      for (final w in d.words)
+        if (claimed.add(w)) w,
+    };
+    final words = [
+      for (final q in wordQs)
+        if (mine.contains(wordOf(q))) q,
+    ];
+    final sentences = [
+      for (final q in sentenceQs)
+        if (inKp(q)) q,
+    ];
+    final uses = [
+      for (final q in useQs)
+        if (inKp(q)) q,
+    ];
     LessonStep? step(LessonStepKind k, List<Question> qs, double rate) =>
         qs.isEmpty
         ? null
