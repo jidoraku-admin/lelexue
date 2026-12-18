@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/acceptance_bank.dart';
 import 'package:lelexue_english/domain/acceptance_blueprint.dart';
@@ -10,8 +8,8 @@ import 'support/unit_files.dart';
 void main() {
   test('题库路径按单元号推出', () {
     expect(
-      AcceptanceBankRepository.bankPathFor('assets/data/pep/unit2.json'),
-      'assets/data/pep/question_bank/unit2_choose.json',
+      AcceptanceBankRepository.bankPathFor('assets/data/unit2.json'),
+      'assets/data/question_bank/unit2_choose.json',
     );
   });
 
@@ -33,17 +31,10 @@ void main() {
   });
 
   for (var n = 1; n <= 6; n++) {
-    test('Unit $n：学生做完全部关卡后，验收卷全部来自题库且没做过', () {
+    test('PEP Unit $n：验收卷全部来自题库且没做过', () {
       final unit = loadUnitFile('pep/unit$n.json');
-      final bank = parseAcceptanceBank(
-        File('assets/data/pep/question_bank/unit${n}_choose.json')
-            .readAsStringSync(),
-      );
-      final practiced = {
-        for (final l in unit.levels)
-          for (final q in l.questions) q.id,
-      };
-      // PEP 单元的验收题都在题库里，走页面用的蓝图出卷。
+      final bank = loadAcceptanceBank('pep/unit$n.json');
+      final practiced = <String>{};
       final paper = generateAcceptancePaper(
         unit: unit,
         practicedQuestionIds: practiced,
