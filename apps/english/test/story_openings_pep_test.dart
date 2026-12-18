@@ -20,6 +20,8 @@ void main() {
       for (final c in shots) {
         expect(c.zh, isNotEmpty, reason: c.shot);
         expect(c.shot, startsWith('o$n-'));
+        expect(File(StoryRepository.artPath(c.shot)).existsSync(), isTrue,
+            reason: c.shot);
       }
       expect(segs.single.total.inSeconds, inInclusiveRange(20, 40));
       final en = shots.map((c) => c.en).join(' ');
