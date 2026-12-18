@@ -8,7 +8,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
 
-const String kFirstClearBadgeName = '机械运动观测区';
+import '../core/catalog.dart';
+import '../hub_texts.dart';
+
+/// 首关徽章名：取目录首个单元的徽章（PH-IN-24，不写死）；目录未加载为空。
+String firstClearBadgeName() =>
+    PhysicsCatalog.isLoaded ? PhysicsCatalog.current.units.first.badge : '';
 
 /// 特效进度 t∈[0,1] 时，光点扩散半径比例（缓出）。
 double burstRadiusFactor(double t) {
@@ -64,7 +69,7 @@ class _FirstClearEffectState extends State<FirstClearEffect>
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: '首关成功特效（占位）',
+      label: HubTexts.cached?['firstClearLabel'],
       child: SizedBox(
         width: widget.size,
         height: widget.size,
@@ -92,7 +97,8 @@ class BadgePreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: '$kFirstClearBadgeName 徽章预览（占位）',
+      label: HubTexts.cached
+          ?.fill('badgePreviewLabel', {'badge': firstClearBadgeName()}),
       child: Container(
         width: size,
         height: size,
@@ -102,7 +108,7 @@ class BadgePreview extends StatelessWidget {
           color: const Color(0xFFFFF3C4),
           border: Border.all(color: const Color(0xFF4A5568), width: 3),
         ),
-        child: Text(kFirstClearBadgeName,
+        child: Text(firstClearBadgeName(),
             textAlign: TextAlign.center,
             style: TextStyle(
                 fontSize: size * 0.14,

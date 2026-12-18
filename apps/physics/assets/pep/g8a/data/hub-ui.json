@@ -25,6 +25,8 @@
     "settleRecogPass": "本关达到 1★（识别）。",
     "settleRecogFail": "未达到 1★（识别）：需正确率 ≥80% 且不少于 5 题。",
     "settleAppPass": "本关达到 2★（应用），获得经验 {exp}（同一知识点仅首次发放）。",
-    "settleAppFail": "未达到 2★（应用）：需正确率 ≥80% 且不少于 5 题。"
+    "settleAppFail": "未达到 2★（应用）：需正确率 ≥80% 且不少于 5 题。",
+    "firstClearLabel": "首关成功特效（占位）",
+    "badgePreviewLabel": "{badge} 徽章预览（占位）"
   }
 }
