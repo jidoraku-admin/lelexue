@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/story_repository.dart';
 import '../domain/av_safety.dart';
 import '../domain/daily_complete.dart';
 import '../domain/daily_gather.dart';
@@ -23,6 +24,7 @@ class DailySessionPage extends StatefulWidget {
     required this.gather,
     this.playerName = '',
     this.storySegments,
+    this.storyPath = StoryRepository.u1Path,
     this.onOpenLearn,
     this.onOpenReview,
     this.reviewCard,
@@ -37,6 +39,9 @@ class DailySessionPage extends StatefulWidget {
   final SessionPlan plan;
   final DailyGather gather;
   final String playerName;
+
+  /// 故事数据路径（未传 [storySegments] 时读取）。
+  final String storyPath;
 
   /// 测试可直接传入故事；为空则故事页读取 Unit 1 故事数据。
   final List<StorySegment>? storySegments;
@@ -137,6 +142,7 @@ class _DailySessionPageState extends State<DailySessionPage> {
       builder: (_) => StoryPlayerPage(
         playerName: widget.playerName,
         segments: widget.storySegments,
+        storyPath: widget.storyPath,
       ),
     ),
   );
