@@ -10,12 +10,16 @@ class UnitIndexEntry {
     required this.code,
     required this.title,
     required this.validation,
+    this.thumbAsset,
   });
 
   final String assetPath;
   final String code;
   final String title;
   final String validation;
+
+  /// 单元缩略图（SVG 资源路径，由目录数据声明；缺省时界面回退英语主插画）。
+  final String? thumbAsset;
 
   bool get isValidated => validation == 'passed';
 }
@@ -33,6 +37,7 @@ class UnitIndex {
           code: u['code'] as String,
           title: u['title'] as String,
           validation: u['validation'] as String,
+          thumbAsset: u['thumb'] as String?,
         ),
     ];
   }
