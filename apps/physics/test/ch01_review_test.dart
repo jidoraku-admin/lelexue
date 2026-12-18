@@ -8,6 +8,7 @@ import 'package:lelexue_physics/review/review_schedule_book.dart';
 import 'package:lelexue_physics/review/review_session.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/spaced_review/spaced_review.dart';
+import 'support/review_texts_fixture.dart';
 
 // PH-113-b：复习题数据、选题与复习卡界面。
 QuestionBank _bank() => const QuestionBankLoader()
@@ -71,7 +72,7 @@ void main() {
     final session = ReviewSelector(_bank(), names: kpNames('ch01')).build(_plan([_k2, _k4]));
     List<ReviewCardResult>? got;
     await tester.pumpWidget(MaterialApp(
-        home: ReviewPage(session: session, onFinished: (r) => got = r)));
+        home: ReviewPage(texts: reviewTextsFixture(), session: session, onFinished: (r) => got = r)));
     expect(find.byKey(const Key('review-card-title')), findsOneWidget);
     for (final card in session.cards) {
       for (final it in card.items) {
@@ -111,7 +112,7 @@ void main() {
   testWidgets('界面：全答对时不出现错题回收入口', (tester) async {
     final session = ReviewSelector(_bank(), names: kpNames('ch01')).build(_plan([_k2]));
     await tester.pumpWidget(MaterialApp(
-        home: ReviewPage(session: session, onFinished: (_) {})));
+        home: ReviewPage(texts: reviewTextsFixture(), session: session, onFinished: (_) {})));
     for (final it in session.cards.first.items) {
       await tester.tap(find.byKey(Key('review-option-${it.correctIndex!}')));
       await tester.pump();
@@ -123,7 +124,7 @@ void main() {
 
   testWidgets('界面：无到期知识点时给出提示', (tester) async {
     await tester.pumpWidget(MaterialApp(
-        home: ReviewPage(session: const ReviewSession([]), onFinished: (_) {})));
+        home: ReviewPage(texts: reviewTextsFixture(), session: const ReviewSession([]), onFinished: (_) {})));
     expect(find.text('今天没有需要复习的知识点。'), findsOneWidget);
   });
 }

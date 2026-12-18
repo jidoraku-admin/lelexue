@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/question_bank.dart';
 import '../story/rest_reminder_banner.dart';
 import 'review_session.dart';
+import 'review_texts.dart';
 
 /// 一张复习卡的结果。
 class ReviewCardResult {
@@ -20,10 +21,13 @@ class ReviewPage extends StatefulWidget {
     super.key,
     required this.session,
     required this.onFinished,
-    this.title = '复习',
+    required this.texts,
+    this.title,
   });
 
-  final String title;
+  /// 页面标题；缺省用文案里的通用标题。
+  final String? title;
+  final ReviewTexts texts;
 
   final ReviewSession session;
   final void Function(List<ReviewCardResult> results) onFinished;
@@ -83,7 +87,7 @@ class _ReviewPageState extends State<ReviewPage> {
       WidgetsBinding.instance.addPostFrameCallback((_) => widget.onFinished(results));
     }
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+      appBar: AppBar(title: Text(widget.title ?? widget.texts['title'])),
       body: Column(
         children: [
           const RestReminderBanner(),
@@ -91,7 +95,7 @@ class _ReviewPageState extends State<ReviewPage> {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: widget.session.isEmpty
-                  ? const Text('今天没有需要复习的知识点。')
+                  ? Text(widget.texts['empty'])
                   : _finished
                       ? _summary()
                       : _question_(context),
@@ -111,7 +115,11 @@ class _ReviewPageState extends State<ReviewPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '复习卡 ${_card + 1} / ${widget.session.cards.length}：${card.title}',
+          widget.texts.fill('cardTitle', {
+            'n': _card + 1,
+            'total': widget.session.cards.length,
+            'title': card.title,
+          }),
           key: const Key('review-card-title'),
           style: Theme.of(context).textTheme.labelLarge,
         ),
@@ -129,7 +137,7 @@ class _ReviewPageState extends State<ReviewPage> {
           ),
         if (chosen != null)
           Text(
-            '${ok ? '回答正确。' : '再想想。'}${item.explanation}',
+            '${widget.texts[ok ? 'right' : 'retry']}${item.explanation}',
             key: const Key('review-explanation'),
             style: TextStyle(color: ok ? Colors.green[800] : Colors.red[800]),
           ),
@@ -138,7 +146,7 @@ class _ReviewPageState extends State<ReviewPage> {
           FilledButton(
             key: const Key('review-next'),
             onPressed: _next,
-            child: const Text('下一题'),
+            child: Text(widget.texts['next']),
           ),
       ],
     );
@@ -149,16 +157,20 @@ class _ReviewPageState extends State<ReviewPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('复习完成'),
+        Text(widget.texts['finished']),
         for (var i = 0; i < cards.length; i++)
-          Text('${cards[i].title}：答对 ${_correct[i]} / ${cards[i].items.length}'),
+          Text(widget.texts.fill('cardResult', {
+            'title': cards[i].title,
+            'correct': _correct[i],
+            'total': cards[i].items.length,
+          })),
         if (_wrong.isNotEmpty)
           FilledButton(
             key: const Key('review-recycle'),
             onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-              builder: (_) => ReviewRecyclePage(items: List.of(_wrong)),
+              builder: (_) => ReviewRecyclePage(items: List.of(_wrong), texts: widget.texts),
             )),
-            child: Text('错题回收小关（${_wrong.length} 题）'),
+            child: Text(widget.texts.fill('recycleButton', {'count': _wrong.length})),
           ),
       ],
     );
@@ -168,9 +180,10 @@ class _ReviewPageState extends State<ReviewPage> {
 /// 错题回收小关（PH-IN-18，依 PH-RV-106）：把本次答错的题集中重闯一遍。
 /// 不计分、不扣血、无倒计时；答错只给原理解释，可继续下一题。
 class ReviewRecyclePage extends StatefulWidget {
-  const ReviewRecyclePage({super.key, required this.items});
+  const ReviewRecyclePage({super.key, required this.items, required this.texts});
 
   final List<BankItem> items;
+  final ReviewTexts texts;
 
   @override
   State<ReviewRecyclePage> createState() => _ReviewRecyclePageState();
@@ -185,7 +198,7 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
   Widget build(BuildContext context) {
     final done = _index >= widget.items.length;
     return Scaffold(
-      appBar: AppBar(title: const Text('错题回收小关')),
+      appBar: AppBar(title: Text(widget.texts['recycleTitle'])),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: done ? _done() : _question(context),
@@ -196,9 +209,11 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
   Widget _done() => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('回收完成：${widget.items.length} 题里答对 $_right 题。',
+          Text(
+              widget.texts.fill('recycleDone',
+                  {'total': widget.items.length, 'right': _right}),
               key: const Key('recycle-done')),
-          const Text('答错的题，解释里的道理再看一遍，下次就稳了。'),
+          Text(widget.texts['recycleHint']),
         ],
       );
 
@@ -209,7 +224,9 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('第 ${_index + 1} / ${widget.items.length} 题',
+        Text(
+            widget.texts.fill('recycleProgress',
+                {'n': _index + 1, 'total': widget.items.length}),
             key: const Key('recycle-progress')),
         const SizedBox(height: 8),
         Text(item.stem, style: Theme.of(context).textTheme.titleMedium),
@@ -229,7 +246,7 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
             ),
           ),
         if (chosen != null)
-          Text('${ok ? '回答正确。' : '再想想。'}${item.explanation}',
+          Text('${widget.texts[ok ? 'right' : 'retry']}${item.explanation}',
               key: const Key('recycle-explanation')),
         const Spacer(),
         if (chosen != null)
@@ -239,7 +256,7 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
               _chosen = null;
               _index++;
             }),
-            child: const Text('下一题'),
+            child: Text(widget.texts['next']),
           ),
       ],
     );
