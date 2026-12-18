@@ -1,4 +1,3 @@
-import 'package:lelexue_english/data/english_edition.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -16,7 +15,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 // 25.3 题型页面接入：从 main.dart 进入单元地图，经「题型挑战」打开四类题型页面。
 void main() {
-  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   TestWidgetsFlutterBinding.ensureInitialized();
   SpeechPlayer.enabled = false;
 
@@ -65,8 +63,8 @@ void main() {
 
   testWidgets('Unit 1 地图 → 题型挑战 → 四类题型页面都能打开', (tester) async {
     await tester.pumpWidget(const LelexueEnglishApp());
-    await waitFor(tester, find.text('Unit 1 Greetings'));
-    await tester.tap(find.text('Unit 1 Greetings'));
+    await waitFor(tester, find.text('Unit 1 Making friends'));
+    await tester.tap(find.text('Unit 1 Making friends'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await waitFor(tester, find.text('认词关 1'));
