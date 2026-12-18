@@ -1,6 +1,11 @@
 {
   "id": "ch01-story-race",
   "note": "第一章动画故事「赛道测速」占位数据（PH-114-b，Refs #5 #1416）；分镜与台词依据 docs/product/physics-ch1-story-race-timing.md（PH-114-a）。占位（决定 0052）：无插画。视觉健康（0043）：仅静态画面；播放经 StoryChain（可跳过、可重看）。PH-IN-24 自 race_story.dart 移出。",
+  "shotTexts": {
+    "artLabel": "{state} 画面：{scene}",
+    "placeholderLabel": "{state} 占位画面：{scene}",
+    "placeholderTag": "占位 {state}"
+  },
   "segments": [
     {
       "id": "A1",
