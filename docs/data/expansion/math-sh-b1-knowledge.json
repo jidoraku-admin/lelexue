@@ -1,0 +1,452 @@
+{
+  "key": "math-sh-b1",
+  "subject": "math",
+  "volume": "必修第一册",
+  "stage": "高中",
+  "source": {
+    "file": "高中_数学_人教A版_全学段_普通高中教科书·数学（A版）必修_第一册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "普通高中现行版（A 版）",
+    "pdf_pages": 270,
+    "page_offset": 7
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第一章 集合与常用逻辑用语",
+      "book_pages": "1-35",
+      "knowledge": [
+        {
+          "code": "math.sh-b1.v1.u1.k1",
+          "point": "集合的含义、元素特性与列举法、描述法",
+          "pages": "2-6"
+        },
+        {
+          "code": "math.sh-b1.v1.u1.k2",
+          "point": "子集、真子集、集合相等与空集",
+          "pages": "7-9"
+        },
+        {
+          "code": "math.sh-b1.v1.u1.k3",
+          "point": "集合的并集、交集与补集运算",
+          "pages": "10-14"
+        },
+        {
+          "code": "math.sh-b1.v1.u1.k4",
+          "point": "充分条件、必要条件与充要条件",
+          "pages": "17-23"
+        },
+        {
+          "code": "math.sh-b1.v1.u1.k5",
+          "point": "全称量词与存在量词及其命题真假",
+          "pages": "26-28"
+        },
+        {
+          "code": "math.sh-b1.v1.u1.k6",
+          "point": "含有一个量词的命题的否定",
+          "pages": "28-31"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.sh-b1.v1.u1.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断一组对象能否构成集合，选出正确的表示法"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u1.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出两个集合之间的包含关系"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u1.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：韦恩图拖放：把元素拖进对应区域，求交、并、补"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u1.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断条件是充分、必要、充要还是都不是"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u1.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断含量词命题的真假"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u1.k6",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出全称或存在量词命题的正确否定"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第二章 一元二次函数、方程和不等式",
+      "book_pages": "36-58",
+      "knowledge": [
+        {
+          "code": "math.sh-b1.v1.u2.k1",
+          "point": "等式的性质与不等式的基本性质",
+          "pages": "37-43"
+        },
+        {
+          "code": "math.sh-b1.v1.u2.k2",
+          "point": "基本不等式及其取等条件",
+          "pages": "44-46"
+        },
+        {
+          "code": "math.sh-b1.v1.u2.k3",
+          "point": "用基本不等式求最值解决实际问题",
+          "pages": "46-49"
+        },
+        {
+          "code": "math.sh-b1.v1.u2.k4",
+          "point": "二次函数与一元二次方程、不等式的联系",
+          "pages": "50-52"
+        },
+        {
+          "code": "math.sh-b1.v1.u2.k5",
+          "point": "一元二次不等式的解法",
+          "pages": "52-54"
+        },
+        {
+          "code": "math.sh-b1.v1.u2.k6",
+          "point": "一元二次不等式的实际应用",
+          "pages": "54-55"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.sh-b1.v1.u2.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出由不等式性质能推出的结论"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u2.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断能否直接用基本不等式求最值"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u2.k3",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：围栏、造价等情境选出最优取值"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u2.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：看图写解集：拖动抛物线，读出图象在x轴上方或下方的区间"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u2.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出一元二次不等式的解集"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u2.k6",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：利润、车速等情境选出取值范围"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第三章 函数的概念与性质",
+      "book_pages": "59-102",
+      "knowledge": [
+        {
+          "code": "math.sh-b1.v1.u3.k1",
+          "point": "函数的概念（对应关系、定义域、值域）",
+          "pages": "60-66"
+        },
+        {
+          "code": "math.sh-b1.v1.u3.k2",
+          "point": "函数的解析法、列表法、图象法与分段函数",
+          "pages": "67-74"
+        },
+        {
+          "code": "math.sh-b1.v1.u3.k3",
+          "point": "函数的单调性与单调区间",
+          "pages": "76-79"
+        },
+        {
+          "code": "math.sh-b1.v1.u3.k4",
+          "point": "函数的最大值与最小值",
+          "pages": "79-81"
+        },
+        {
+          "code": "math.sh-b1.v1.u3.k5",
+          "point": "函数的奇偶性及图象的对称性",
+          "pages": "82-86"
+        },
+        {
+          "code": "math.sh-b1.v1.u3.k6",
+          "point": "幂函数的概念、图象与性质",
+          "pages": "89-91"
+        },
+        {
+          "code": "math.sh-b1.v1.u3.k7",
+          "point": "函数模型的简单应用（分段计费等）",
+          "pages": "93-96"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.sh-b1.v1.u3.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断对应关系是否为函数，求定义域"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u3.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：描点连线：按解析式在坐标系中描点画图，分段函数分段完成"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u3.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：函数图象探针：沿图象拖动点，判断上升、下降区间"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u3.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由图象或单调性选出最值"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u3.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断函数奇偶性，选出对称的图象"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u3.k6",
+          "type": "新玩法",
+          "suggestion": "新玩法：参数滑杆：拖动指数，观察幂函数图象如何变化"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u3.k7",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：阶梯计费、利润等情境选出函数关系"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "第四章 指数函数与对数函数",
+      "book_pages": "103-166",
+      "knowledge": [
+        {
+          "code": "math.sh-b1.v1.u4.k1",
+          "point": "根式、分数指数幂与无理数指数幂的运算",
+          "pages": "104-110"
+        },
+        {
+          "code": "math.sh-b1.v1.u4.k2",
+          "point": "指数函数的概念、图象与性质",
+          "pages": "111-119"
+        },
+        {
+          "code": "math.sh-b1.v1.u4.k3",
+          "point": "对数的概念与指数、对数互化",
+          "pages": "122-124"
+        },
+        {
+          "code": "math.sh-b1.v1.u4.k4",
+          "point": "对数的运算性质与换底公式",
+          "pages": "124-127"
+        },
+        {
+          "code": "math.sh-b1.v1.u4.k5",
+          "point": "对数函数的概念、图象与性质及反函数",
+          "pages": "130-135"
+        },
+        {
+          "code": "math.sh-b1.v1.u4.k6",
+          "point": "不同函数增长的差异（指数爆炸、对数增长）",
+          "pages": "136-141"
+        },
+        {
+          "code": "math.sh-b1.v1.u4.k7",
+          "point": "函数的零点与方程的解（零点存在定理）",
+          "pages": "142-144"
+        },
+        {
+          "code": "math.sh-b1.v1.u4.k8",
+          "point": "用二分法求方程的近似解",
+          "pages": "144-147"
+        },
+        {
+          "code": "math.sh-b1.v1.u4.k9",
+          "point": "函数模型的选择与应用、数学建模",
+          "pages": "148-166"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.sh-b1.v1.u4.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：化简根式与分数指数幂"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u4.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：参数滑杆：拖动底数，观察指数函数图象如何变化"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u4.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：指数式与对数式互化"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u4.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出对数式的化简结果"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u4.k5",
+          "type": "新玩法",
+          "suggestion": "新玩法：参数滑杆：拖动底数，并与指数函数图象对比对称性"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u4.k6",
+          "type": "新玩法",
+          "suggestion": "新玩法：增长赛跑：同一坐标系里比较一次、指数、对数函数的增长"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u4.k7",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由函数值符号判断零点所在区间"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u4.k8",
+          "type": "新玩法",
+          "suggestion": "新玩法：二分逼近：逐次取中点缩小区间，直到满足精度"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u4.k9",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：人口增长、衰减等情境选出合适的函数模型"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "第五章 三角函数",
+      "book_pages": "167-257",
+      "knowledge": [
+        {
+          "code": "math.sh-b1.v1.u5.k1",
+          "point": "任意角、象限角与终边相同的角",
+          "pages": "168-171"
+        },
+        {
+          "code": "math.sh-b1.v1.u5.k2",
+          "point": "弧度制及弧长、扇形面积公式",
+          "pages": "172-176"
+        },
+        {
+          "code": "math.sh-b1.v1.u5.k3",
+          "point": "用单位圆定义任意角的三角函数",
+          "pages": "177-181"
+        },
+        {
+          "code": "math.sh-b1.v1.u5.k4",
+          "point": "同角三角函数的基本关系",
+          "pages": "182-185"
+        },
+        {
+          "code": "math.sh-b1.v1.u5.k5",
+          "point": "诱导公式及其应用",
+          "pages": "188-195"
+        },
+        {
+          "code": "math.sh-b1.v1.u5.k6",
+          "point": "正弦、余弦函数的图象与性质",
+          "pages": "196-208"
+        },
+        {
+          "code": "math.sh-b1.v1.u5.k7",
+          "point": "正切函数的性质与图象",
+          "pages": "209-213"
+        },
+        {
+          "code": "math.sh-b1.v1.u5.k8",
+          "point": "两角和与差、二倍角公式及简单恒等变换",
+          "pages": "215-230"
+        },
+        {
+          "code": "math.sh-b1.v1.u5.k9",
+          "point": "函数y=Asin(ωx+φ)的图象与参数意义",
+          "pages": "231-241"
+        },
+        {
+          "code": "math.sh-b1.v1.u5.k10",
+          "point": "三角函数模型解决周期现象问题",
+          "pages": "242-249"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.sh-b1.v1.u5.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：旋转终边：拖动射线旋转，看角的大小、正负与象限"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u5.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：角度与弧度互化，求弧长或扇形面积"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u5.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：单位圆探针：拖动单位圆上的点，实时读出正弦、余弦、正切"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u5.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：已知一个三角函数值，选出另一个"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u5.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出诱导公式化简的结果"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u5.k6",
+          "type": "新玩法",
+          "suggestion": "新玩法：五点作图：在坐标系中放置五个关键点画出图象"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u5.k7",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出正切函数的周期、定义域或单调区间"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u5.k8",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出化简或求值的正确结果"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u5.k9",
+          "type": "新玩法",
+          "suggestion": "新玩法：参数滑杆：分别拖动A、ω、φ，看图象伸缩与平移"
+        },
+        {
+          "knowledge": "math.sh-b1.v1.u5.k10",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：潮汐、摩天轮等情境选出函数模型"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "指数、对数、幂函数与y=Asin(ωx+φ)图象随参数变化：需坐标系作图与参数滑杆，现有选择题玩法只能看静态结果。",
+    "单位圆定义三角函数与任意角：需拖动终边或单位圆上点、实时显示坐标的动态几何玩法，现有无。",
+    "集合交并补与韦恩图、二分法逐步逼近：需拖放分区和逐步迭代的操作玩法，现有选择题覆盖不了过程。",
+    "充分必要条件、量词命题否定以逻辑推理为主，只能先用选择题承载，缺少推理链拼接类玩法。"
+  ],
+  "notes": [
+    "页码核对：目录所列各章、节首页及节内小节编号所在页与正文逐一核对，偏移均为 7（PDF 第 8 页为书页 P1），与统计值一致。",
+    "知识点页码在节内为粗略细分，以节、小节的起止页为准。",
+    "txt 中小节（如 1.4.1、3.2.2）的标题为字体编码乱码，仅能核到小节编号与页码；toc 中小节标题按人教 A 版（2019）通行目录补全，需对照 PDF 再看一眼。",
+    "书末“部分中英文词汇索引”（P258 起）未列入单元；PDF 第 270 页为封底。"
+  ]
+}

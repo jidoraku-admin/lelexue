@@ -1,0 +1,385 @@
+{
+  "key": "chinese-sh-x2",
+  "subject": "chinese",
+  "volume": "选择性必修中册",
+  "stage": "高中",
+  "source": {
+    "file": "高中_语文_统编版_(默认首项)_全学段_普通高中教科书·语文选择性必修_中册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "普通高中现行版",
+    "pdf_pages": 138,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第一单元",
+      "book_pages": "1-36",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x2.v1.u1.k1",
+          "point": "学习任务群：思辨性阅读与表达（经典理论著作）",
+          "pages": "1-36"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u1.k2",
+          "point": "抓住主要概念，把握理论文章的核心观点",
+          "pages": "2-34"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u1.k3",
+          "point": "理清论述思路：提出问题、分析问题、得出结论",
+          "pages": "2-34"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u1.k4",
+          "point": "理论文章语言的准确性与严密性",
+          "pages": "2-34"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u1.k5",
+          "point": "对话体论证（问答推进）的特点",
+          "pages": "29-34"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u1.k6",
+          "point": "参考背景资料理解经典文本的历史语境",
+          "pages": "2-34"
+        }
+      ],
+      "texts": [
+        {
+          "title": "社会历史的决定性基础",
+          "author": "恩格斯",
+          "type": "理论文章（书信）",
+          "page": 2
+        },
+        {
+          "title": "改造我们的学习",
+          "author": "毛泽东",
+          "type": "理论文章（报告）",
+          "page": 7
+        },
+        {
+          "title": "人的正确思想是从哪里来的？",
+          "author": "毛泽东",
+          "type": "理论文章",
+          "page": 13
+        },
+        {
+          "title": "实践是检验真理的唯一标准",
+          "author": "《光明日报》特约评论员",
+          "type": "理论文章（评论）",
+          "page": 15
+        },
+        {
+          "title": "深刻理解“两个结合”的重大意义",
+          "author": "习近平",
+          "type": "理论文章（讲话）",
+          "page": 23
+        },
+        {
+          "title": "修辞立其诚",
+          "author": "张岱年",
+          "type": "学术随笔（自读）",
+          "page": 27
+        },
+        {
+          "title": "人应当坚持正义",
+          "author": "柏拉图",
+          "type": "对话体哲学文章（自读）",
+          "page": 29
+        },
+        {
+          "title": "单元研习任务",
+          "author": "",
+          "type": "单元研习任务",
+          "page": 35
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第二单元",
+      "book_pages": "37-80",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x2.v1.u2.k1",
+          "point": "学习任务群：中国革命传统作品研习",
+          "pages": "37-80"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u2.k2",
+          "point": "纪念性散文中叙事、抒情与议论的交织",
+          "pages": "38-51"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u2.k3",
+          "point": "报告文学的真实性与文学性",
+          "pages": "52-60"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u2.k4",
+          "point": "“荷花淀派”诗化小说的语言风格",
+          "pages": "61-65"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u2.k5",
+          "point": "小说中的人物群像与时代精神",
+          "pages": "61-79"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u2.k6",
+          "point": "理解作品的历史背景与革命精神",
+          "pages": "38-80"
+        }
+      ],
+      "texts": [
+        {
+          "title": "记念刘和珍君",
+          "author": "鲁迅",
+          "type": "纪念性散文",
+          "page": 38
+        },
+        {
+          "title": "为了忘却的记念",
+          "author": "鲁迅",
+          "type": "纪念性散文（自读）",
+          "page": 43
+        },
+        {
+          "title": "包身工",
+          "author": "夏衍",
+          "type": "报告文学",
+          "page": 52
+        },
+        {
+          "title": "荷花淀",
+          "author": "孙犁",
+          "type": "小说",
+          "page": 61
+        },
+        {
+          "title": "小二黑结婚（节选）",
+          "author": "赵树理",
+          "type": "小说（自读）",
+          "page": 66
+        },
+        {
+          "title": "党费",
+          "author": "王愿坚",
+          "type": "小说（自读）",
+          "page": 71
+        },
+        {
+          "title": "单元研习任务",
+          "author": "",
+          "type": "单元研习任务",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第三单元",
+      "book_pages": "81-100",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x2.v1.u3.k1",
+          "point": "学习任务群：中华传统文化经典研习（史传与史论）",
+          "pages": "81-100"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u3.k2",
+          "point": "史传文“寓论断于叙事”的写法",
+          "pages": "82-92"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u3.k3",
+          "point": "史论的论证结构与对比论证",
+          "pages": "93-98"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u3.k4",
+          "point": "文言知识：词类活用（名词作状语、使动、意动）",
+          "pages": "82-98"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u3.k5",
+          "point": "文言知识：特殊句式（被动句、宾语前置）",
+          "pages": "82-98"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u3.k6",
+          "point": "文言知识：古代文化常识（官职、礼制等）",
+          "pages": "82-98"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u3.k7",
+          "point": "以史为鉴，评价历史人物的气节与得失",
+          "pages": "82-100"
+        }
+      ],
+      "texts": [
+        {
+          "title": "屈原列传",
+          "author": "司马迁",
+          "type": "文言文（史传）",
+          "page": 82
+        },
+        {
+          "title": "苏武传",
+          "author": "班固",
+          "type": "文言文（史传）（自读）",
+          "page": 87
+        },
+        {
+          "title": "过秦论",
+          "author": "贾谊",
+          "type": "文言文（史论）",
+          "page": 93
+        },
+        {
+          "title": "五代史伶官传序",
+          "author": "欧阳修",
+          "type": "文言文（史论）（自读）",
+          "page": 96
+        },
+        {
+          "title": "单元研习任务",
+          "author": "",
+          "type": "单元研习任务",
+          "page": 99
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "第四单元",
+      "book_pages": "101-125",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x2.v1.u4.k1",
+          "point": "学习任务群：外国作家作品研习（戏剧、诗歌）",
+          "pages": "101-125"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u4.k2",
+          "point": "社会问题剧的戏剧冲突与人物觉醒",
+          "pages": "102-116"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u4.k3",
+          "point": "外国诗歌的意象与抒情方式",
+          "pages": "117-123"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u4.k4",
+          "point": "浪漫主义诗歌与现代诗歌风格比较",
+          "pages": "117-123"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u4.k5",
+          "point": "翻译作品阅读：关注文化差异与译文语言",
+          "pages": "102-123"
+        }
+      ],
+      "texts": [
+        {
+          "title": "玩偶之家（节选）",
+          "author": "易卜生",
+          "type": "外国戏剧",
+          "page": 102
+        },
+        {
+          "title": "迷娘（之一）",
+          "author": "歌德",
+          "type": "外国诗",
+          "page": 117
+        },
+        {
+          "title": "致大海",
+          "author": "普希金",
+          "type": "外国诗",
+          "page": 118
+        },
+        {
+          "title": "自己之歌（节选）",
+          "author": "惠特曼",
+          "type": "外国诗（自读）",
+          "page": 122
+        },
+        {
+          "title": "树和天空",
+          "author": "特朗斯特罗姆",
+          "type": "外国诗（自读）",
+          "page": 123
+        },
+        {
+          "title": "单元研习任务",
+          "author": "",
+          "type": "单元研习任务",
+          "page": 124
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "古诗词诵读",
+      "book_pages": "126-133",
+      "knowledge": [
+        {
+          "code": "chinese.sh-x2.v1.u5.k1",
+          "point": "诵读中体会古典诗歌的音韵与节奏",
+          "pages": "126-130"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u5.k2",
+          "point": "以声写声、通感等描写音乐的手法",
+          "pages": "128"
+        },
+        {
+          "code": "chinese.sh-x2.v1.u5.k3",
+          "point": "边塞诗与爱国诗中的情怀",
+          "pages": "126-130"
+        }
+      ],
+      "texts": [
+        {
+          "title": "燕歌行并序",
+          "author": "高适",
+          "type": "古诗词诵读",
+          "page": 126
+        },
+        {
+          "title": "李凭箜篌引",
+          "author": "李贺",
+          "type": "古诗词诵读",
+          "page": 128
+        },
+        {
+          "title": "锦瑟",
+          "author": "李商隐",
+          "type": "古诗词诵读",
+          "page": 129
+        },
+        {
+          "title": "书愤",
+          "author": "陆游",
+          "type": "古诗词诵读",
+          "page": 130
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "理论文章研习（核心概念、论证思路）需“论证结构图”拆解玩法，现有字词类玩法无法承载。",
+    "史传文言（词类活用、文化常识）可做“文化常识卡片”配对，部分复用 match_page，用法判断需新玩法。",
+    "外国戏剧与诗歌的鉴赏属开放性内容，需角色朗读或意象分析题型，现有玩法缺。"
+  ],
+  "notes": [
+    "偏移核对：第一单元首页 PDF 第 6 页对应 P1，偏移 5 与 README 一致。",
+    "本册目录无整本书阅读单元。",
+    "高中无字词表，不列 lessons；“学习任务群”名称写入每单元第一条知识点，为整理时据课程标准归纳。古诗词诵读作为最后一个单元记录。"
+  ]
+}

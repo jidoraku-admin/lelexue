@@ -1,0 +1,507 @@
+{
+  "key": "math-g4a",
+  "subject": "math",
+  "volume": "四年级上册",
+  "stage": "小学",
+  "source": {
+    "file": "小学_数学_人教版_四年级_（根据2022年版课程标准修订）义务教育教科书_·_数学四年级上册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订",
+    "pdf_pages": 127,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "一 万以上数的认识",
+      "book_pages": "1-23",
+      "knowledge": [
+        {
+          "code": "math.g4a.v1.u1.k1",
+          "point": "亿以内的计数单位、数位与十进制计数法",
+          "pages": "2-3"
+        },
+        {
+          "code": "math.g4a.v1.u1.k2",
+          "point": "亿以内数的读法和写法",
+          "pages": "4-9"
+        },
+        {
+          "code": "math.g4a.v1.u1.k3",
+          "point": "多位数的大小比较",
+          "pages": "7-9"
+        },
+        {
+          "code": "math.g4a.v1.u1.k4",
+          "point": "亿以上数的认识与读写",
+          "pages": "10-13"
+        },
+        {
+          "code": "math.g4a.v1.u1.k5",
+          "point": "把整万、整亿数改写成以万或亿为单位",
+          "pages": "14-16"
+        },
+        {
+          "code": "math.g4a.v1.u1.k6",
+          "point": "用四舍五入法求近似数",
+          "pages": "16-19"
+        },
+        {
+          "code": "math.g4a.v1.u1.k7",
+          "point": "认识计算工具的发展",
+          "pages": "20"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g4a.v1.u1.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：计数器拨珠：在多位计数器上拨出指定数，理解数位"
+        },
+        {
+          "knowledge": "math.g4a.v1.u1.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出正确的读法或写法"
+        },
+        {
+          "knowledge": "math.g4a.v1.u1.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：两数比大小"
+        },
+        {
+          "knowledge": "math.g4a.v1.u1.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：计数器拨珠：在多位计数器上拨出指定数，理解数位"
+        },
+        {
+          "knowledge": "math.g4a.v1.u1.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出正确的改写结果"
+        },
+        {
+          "knowledge": "math.g4a.v1.u1.k6",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出省略尾数后的近似数"
+        },
+        {
+          "knowledge": "math.g4a.v1.u1.k7",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：按年代排列计算工具"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "1亿有多大",
+      "book_pages": "24-27",
+      "knowledge": [
+        {
+          "code": "math.g4a.v1.u2.k1",
+          "point": "用可感知的小数量推算1亿的大小",
+          "pages": "24-26"
+        },
+        {
+          "code": "math.g4a.v1.u2.k2",
+          "point": "经历提出问题、测量、推算的过程",
+          "pages": "25-26"
+        },
+        {
+          "code": "math.g4a.v1.u2.k3",
+          "point": "体会大数在生活中的意义",
+          "pages": "26-27"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g4a.v1.u2.k1",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：由100张纸厚度推算1亿张的高度"
+        },
+        {
+          "knowledge": "math.g4a.v1.u2.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：推算实验：先测小样本，再滑动倍数推算大数"
+        },
+        {
+          "knowledge": "math.g4a.v1.u2.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出与1亿相当的生活实例"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "二 角的度量",
+      "book_pages": "28-38",
+      "knowledge": [
+        {
+          "code": "math.g4a.v1.u3.k1",
+          "point": "线段、射线和直线的区别",
+          "pages": "28"
+        },
+        {
+          "code": "math.g4a.v1.u3.k2",
+          "point": "角的度量单位与用量角器量角",
+          "pages": "29-31"
+        },
+        {
+          "code": "math.g4a.v1.u3.k3",
+          "point": "锐角、直角、钝角、平角、周角的分类",
+          "pages": "31-32"
+        },
+        {
+          "code": "math.g4a.v1.u3.k4",
+          "point": "画指定度数的角",
+          "pages": "32-34"
+        },
+        {
+          "code": "math.g4a.v1.u3.k5",
+          "point": "用三角尺拼出特定度数的角",
+          "pages": "34-36"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g4a.v1.u3.k1",
+          "type": "复用",
+          "suggestion": "复用 条块搭长度（length）：用条块区分有端点和可延伸的线"
+        },
+        {
+          "knowledge": "math.g4a.v1.u3.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：量角器：拖动量角器对准顶点和边，读出或画出角的度数"
+        },
+        {
+          "knowledge": "math.g4a.v1.u3.k3",
+          "type": "复用",
+          "suggestion": "复用 角卡拼搭（angle）：用角卡拼出指定类型的角"
+        },
+        {
+          "knowledge": "math.g4a.v1.u3.k4",
+          "type": "新玩法",
+          "suggestion": "新玩法：量角器：拖动量角器对准顶点和边，读出或画出角的度数"
+        },
+        {
+          "knowledge": "math.g4a.v1.u3.k5",
+          "type": "复用",
+          "suggestion": "复用 角卡拼搭（angle）：用角卡组合出指定度数"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "三 多位数乘两位数",
+      "book_pages": "39-57",
+      "knowledge": [
+        {
+          "code": "math.g4a.v1.u4.k1",
+          "point": "整十数乘法的口算",
+          "pages": "39-42"
+        },
+        {
+          "code": "math.g4a.v1.u4.k2",
+          "point": "两位数乘两位数的笔算",
+          "pages": "43-47"
+        },
+        {
+          "code": "math.g4a.v1.u4.k3",
+          "point": "三位数乘两位数的笔算",
+          "pages": "47-49"
+        },
+        {
+          "code": "math.g4a.v1.u4.k4",
+          "point": "积的变化规律",
+          "pages": "50-52"
+        },
+        {
+          "code": "math.g4a.v1.u4.k5",
+          "point": "乘法估算与解决问题",
+          "pages": "53-56"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g4a.v1.u4.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：口算选答案"
+        },
+        {
+          "knowledge": "math.g4a.v1.u4.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 竖式格：分两次乘再相加，逐格判定"
+        },
+        {
+          "knowledge": "math.g4a.v1.u4.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 竖式格：竖式格按位填写"
+        },
+        {
+          "knowledge": "math.g4a.v1.u4.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：由一个乘数的变化选出积的变化"
+        },
+        {
+          "knowledge": "math.g4a.v1.u4.k5",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出合理的估算方式"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "四 加法模型和乘法模型",
+      "book_pages": "58-69",
+      "knowledge": [
+        {
+          "code": "math.g4a.v1.u5.k1",
+          "point": "部分与整体的加法模型",
+          "pages": "58-61"
+        },
+        {
+          "code": "math.g4a.v1.u5.k2",
+          "point": "单价、数量与总价的关系",
+          "pages": "62-65"
+        },
+        {
+          "code": "math.g4a.v1.u5.k3",
+          "point": "速度、时间与路程的关系",
+          "pages": "66-68"
+        },
+        {
+          "code": "math.g4a.v1.u5.k4",
+          "point": "用数量关系模型解决两步问题",
+          "pages": "63-69"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g4a.v1.u5.k1",
+          "type": "复用",
+          "suggestion": "复用 条块搭长度（length）：用条块表示部分量与总量"
+        },
+        {
+          "knowledge": "math.g4a.v1.u5.k2",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出求总价或单价的算式"
+        },
+        {
+          "knowledge": "math.g4a.v1.u5.k3",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：选出求路程或速度的算式"
+        },
+        {
+          "knowledge": "math.g4a.v1.u5.k4",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题） + 算序笔：先找关系再定计算顺序"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "五 平行四边形和梯形",
+      "book_pages": "70-87",
+      "knowledge": [
+        {
+          "code": "math.g4a.v1.u6.k1",
+          "point": "同一平面内两条直线的平行与垂直",
+          "pages": "71-73"
+        },
+        {
+          "code": "math.g4a.v1.u6.k2",
+          "point": "画垂线与点到直线的距离",
+          "pages": "73-75"
+        },
+        {
+          "code": "math.g4a.v1.u6.k3",
+          "point": "画平行线",
+          "pages": "75-77"
+        },
+        {
+          "code": "math.g4a.v1.u6.k4",
+          "point": "平行四边形的特征与高",
+          "pages": "78-79"
+        },
+        {
+          "code": "math.g4a.v1.u6.k5",
+          "point": "梯形的特征与分类",
+          "pages": "80-83"
+        },
+        {
+          "code": "math.g4a.v1.u6.k6",
+          "point": "神奇的默比乌斯带",
+          "pages": "84"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g4a.v1.u6.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断两直线的位置关系"
+        },
+        {
+          "knowledge": "math.g4a.v1.u6.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：三角尺作图：拖动直尺和三角尺画垂线或平行线"
+        },
+        {
+          "knowledge": "math.g4a.v1.u6.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：三角尺作图：沿直尺平推三角尺画平行线"
+        },
+        {
+          "knowledge": "math.g4a.v1.u6.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：在图中选出平行四边形的高"
+        },
+        {
+          "knowledge": "math.g4a.v1.u6.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：把四边形卡片分类"
+        },
+        {
+          "knowledge": "math.g4a.v1.u6.k6",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断剪开后的结果"
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "六 条形统计图",
+      "book_pages": "88-101",
+      "knowledge": [
+        {
+          "code": "math.g4a.v1.u7.k1",
+          "point": "读懂和绘制单式条形统计图",
+          "pages": "88-91"
+        },
+        {
+          "code": "math.g4a.v1.u7.k2",
+          "point": "一格表示多个单位的条形统计图",
+          "pages": "92-95"
+        },
+        {
+          "code": "math.g4a.v1.u7.k3",
+          "point": "复式条形统计图的读与画",
+          "pages": "96-101"
+        },
+        {
+          "code": "math.g4a.v1.u7.k4",
+          "point": "根据统计图分析数据作出判断",
+          "pages": "96-101"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g4a.v1.u7.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：条形图搭建：按数据拖动柱子高度，生成统计图"
+        },
+        {
+          "knowledge": "math.g4a.v1.u7.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：条形图搭建：按数据拖动柱子高度，生成统计图"
+        },
+        {
+          "knowledge": "math.g4a.v1.u7.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：条形图搭建：按数据拖动柱子高度，生成统计图"
+        },
+        {
+          "knowledge": "math.g4a.v1.u7.k4",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：看统计图选出合理结论"
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "title": "寻找宝藏",
+      "book_pages": "102-107",
+      "knowledge": [
+        {
+          "code": "math.g4a.v1.u8.k1",
+          "point": "用方向和距离描述物体位置",
+          "pages": "102-104"
+        },
+        {
+          "code": "math.g4a.v1.u8.k2",
+          "point": "读懂并绘制藏宝路线图",
+          "pages": "104-106"
+        },
+        {
+          "code": "math.g4a.v1.u8.k3",
+          "point": "在活动中检验和改进路线描述",
+          "pages": "106-107"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g4a.v1.u8.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：寻宝地图：按方向和步数移动小人，找到宝藏"
+        },
+        {
+          "knowledge": "math.g4a.v1.u8.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：画路线：按描述在地图上连出路线"
+        },
+        {
+          "knowledge": "math.g4a.v1.u8.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断哪条描述能找到宝藏"
+        }
+      ]
+    },
+    {
+      "unit": 9,
+      "title": "七 复习与关联",
+      "book_pages": "108-120",
+      "knowledge": [
+        {
+          "code": "math.g4a.v1.u9.k1",
+          "point": "整理大数与计数单位",
+          "pages": "108-112"
+        },
+        {
+          "code": "math.g4a.v1.u9.k2",
+          "point": "整理运算与数量关系模型",
+          "pages": "113-117"
+        },
+        {
+          "code": "math.g4a.v1.u9.k3",
+          "point": "数学广角：鸡兔同笼（列表、假设）",
+          "pages": "118-120"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g4a.v1.u9.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关） + 回看册：回看大数读写错题"
+        },
+        {
+          "knowledge": "math.g4a.v1.u9.k2",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：综合应用题"
+        },
+        {
+          "knowledge": "math.g4a.v1.u9.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：鸡兔笼：拖动替换鸡和兔，看头数脚数变化，找出答案"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "量角器量角、画角：现有角卡只能拼直角和半直角，不能读任意度数，需新做量角器玩法。",
+    "画垂线和平行线：需拖动直尺、三角尺的作图玩法。",
+    "条形统计图：现有无图表交互，需新做条形图搭建。",
+    "方向与距离寻宝、鸡兔同笼：需地图移动和替换推理的新玩法。"
+  ],
+  "notes": [
+    "页码核对：目录所列各单元首页与正文页码逐一核对，偏移均为 5。（P1 在 PDF 第 6 页。）",
+    "知识点页码按正文小节估计，单元内细分为粗略值。",
+    "2022 修订版新增「加法模型和乘法模型」单元，鸡兔同笼并入「复习与关联」（旧版在四下第 9 单元）。"
+  ]
+}

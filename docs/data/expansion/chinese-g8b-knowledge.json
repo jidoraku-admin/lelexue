@@ -1,0 +1,594 @@
+{
+  "key": "chinese-g8b",
+  "subject": "chinese",
+  "volume": "八年级下册",
+  "stage": "初中",
+  "source": {
+    "file": "初中_语文_统编版_(默认首项)_八年级_（根据2022年版课程标准修订）义务教育教科书·语文八年级下册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订",
+    "pdf_pages": 167,
+    "page_offset": 7
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第一单元",
+      "book_pages": "1-28",
+      "knowledge": [
+        {
+          "code": "chinese.g8b.v1.u1.k1",
+          "point": "感受民间文化与风土人情，体会作者寄寓的情思",
+          "pages": "2-24"
+        },
+        {
+          "code": "chinese.g8b.v1.u1.k2",
+          "point": "综合运用记叙、描写、抒情等多种表达方式",
+          "pages": "2-24"
+        },
+        {
+          "code": "chinese.g8b.v1.u1.k3",
+          "point": "信天游的比兴手法与民歌语言特点",
+          "pages": "10-16"
+        },
+        {
+          "code": "chinese.g8b.v1.u1.k4",
+          "point": "排比、反复等修辞营造气势与节奏",
+          "pages": "17-20"
+        },
+        {
+          "code": "chinese.g8b.v1.u1.k5",
+          "point": "以物件为线索串联回忆与情思",
+          "pages": "21-24"
+        },
+        {
+          "code": "chinese.g8b.v1.u1.k6",
+          "point": "写作前明确写作目的与读者对象",
+          "pages": "26-28"
+        }
+      ],
+      "texts": [
+        {
+          "title": "社戏",
+          "author": "鲁迅",
+          "type": "小说（教读）",
+          "page": 2
+        },
+        {
+          "title": "回延安",
+          "author": "贺敬之",
+          "type": "现代诗（信天游体）（教读）",
+          "page": 10
+        },
+        {
+          "title": "安塞腰鼓",
+          "author": "刘成章",
+          "type": "抒情散文（自读）",
+          "page": 17
+        },
+        {
+          "title": "灯笼",
+          "author": "吴伯箫",
+          "type": "叙事散文（自读）",
+          "page": 21
+        },
+        {
+          "title": "阅读综合实践",
+          "author": "",
+          "type": "阅读综合实践",
+          "page": 25
+        },
+        {
+          "title": "考虑目的和对象",
+          "author": "",
+          "type": "写作",
+          "page": 26
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第二单元",
+      "book_pages": "29-60",
+      "knowledge": [
+        {
+          "code": "chinese.g8b.v1.u2.k1",
+          "point": "事理说明文阐释事物的道理与成因",
+          "pages": "30-49"
+        },
+        {
+          "code": "chinese.g8b.v1.u2.k2",
+          "point": "筛选主要信息，理清逻辑说明顺序",
+          "pages": "30-49"
+        },
+        {
+          "code": "chinese.g8b.v1.u2.k3",
+          "point": "学习分析、推理的方法，体会科学思维",
+          "pages": "34-49"
+        },
+        {
+          "code": "chinese.g8b.v1.u2.k4",
+          "point": "作诠释、打比方等说明方法在事理说明中的运用",
+          "pages": "30-49"
+        },
+        {
+          "code": "chinese.g8b.v1.u2.k5",
+          "point": "写作中按时间、空间、逻辑顺序说明",
+          "pages": "52-54"
+        },
+        {
+          "code": "chinese.g8b.v1.u2.k6",
+          "point": "调查低碳生活并提出环保倡议（专题活动）",
+          "pages": "55-60"
+        }
+      ],
+      "texts": [
+        {
+          "title": "大自然的语言",
+          "author": "竺可桢 宛敏渭",
+          "type": "事理说明文（教读）",
+          "page": 30
+        },
+        {
+          "title": "恐龙无处不有",
+          "author": "阿西莫夫",
+          "type": "科学小品（教读）",
+          "page": 34
+        },
+        {
+          "title": "被压扁的沙子",
+          "author": "阿西莫夫",
+          "type": "科学小品（教读）",
+          "page": 34
+        },
+        {
+          "title": "月亮是从哪里来的",
+          "author": "卞毓麟",
+          "type": "事理说明文（自读）",
+          "page": 40
+        },
+        {
+          "title": "时间的脚印",
+          "author": "陶世龙",
+          "type": "科学小品（自读）",
+          "page": 45
+        },
+        {
+          "title": "阅读综合实践",
+          "author": "",
+          "type": "阅读综合实践",
+          "page": 50
+        },
+        {
+          "title": "说明的顺序",
+          "author": "",
+          "type": "写作",
+          "page": 52
+        },
+        {
+          "title": "绿水青山，低碳生活",
+          "author": "",
+          "type": "专题学习活动",
+          "page": 55
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第三单元",
+      "book_pages": "61-82",
+      "knowledge": [
+        {
+          "code": "chinese.g8b.v1.u3.k1",
+          "point": "借助注释和工具书读懂古代诗文大意",
+          "pages": "62-73"
+        },
+        {
+          "code": "chinese.g8b.v1.u3.k2",
+          "point": "文言知识：一词多义现象的梳理",
+          "pages": "62-70"
+        },
+        {
+          "code": "chinese.g8b.v1.u3.k3",
+          "point": "文言知识：古今异义与成语出处积累",
+          "pages": "62-70"
+        },
+        {
+          "code": "chinese.g8b.v1.u3.k4",
+          "point": "理想社会与山水之美中寄托的作者情怀",
+          "pages": "62-67"
+        },
+        {
+          "code": "chinese.g8b.v1.u3.k5",
+          "point": "《诗经》重章叠句与赋比兴手法",
+          "pages": "71-73"
+        },
+        {
+          "code": "chinese.g8b.v1.u3.k6",
+          "point": "读后感要“读”“感”结合，以感为主",
+          "pages": "75-76"
+        },
+        {
+          "code": "chinese.g8b.v1.u3.k7",
+          "point": "知识性作品阅读：抓要点、理脉络",
+          "pages": "77-80"
+        }
+      ],
+      "texts": [
+        {
+          "title": "桃花源记",
+          "author": "陶渊明",
+          "type": "文言文（记）（教读）",
+          "page": 62
+        },
+        {
+          "title": "小石潭记",
+          "author": "柳宗元",
+          "type": "文言文（游记）（教读）",
+          "page": 66
+        },
+        {
+          "title": "核舟记",
+          "author": "魏学洢",
+          "type": "文言文（说明性）（自读）",
+          "page": 68
+        },
+        {
+          "title": "关雎",
+          "author": "《诗经·周南》",
+          "type": "诗经（四言）",
+          "page": 71
+        },
+        {
+          "title": "蒹葭",
+          "author": "《诗经·秦风》",
+          "type": "诗经（四言）",
+          "page": 71
+        },
+        {
+          "title": "阅读综合实践",
+          "author": "",
+          "type": "阅读综合实践",
+          "page": 74
+        },
+        {
+          "title": "学写读后感",
+          "author": "",
+          "type": "写作",
+          "page": 75
+        },
+        {
+          "title": "《经典常谈》 怎样读知识性作品",
+          "author": "",
+          "type": "整本书阅读",
+          "page": 77
+        },
+        {
+          "title": "式微",
+          "author": "《诗经·邶风》",
+          "type": "课外古诗词诵读",
+          "page": 81
+        },
+        {
+          "title": "子衿",
+          "author": "《诗经·郑风》",
+          "type": "课外古诗词诵读",
+          "page": 81
+        },
+        {
+          "title": "送杜少府之任蜀州",
+          "author": "王勃",
+          "type": "课外古诗词诵读",
+          "page": 81
+        },
+        {
+          "title": "望洞庭湖上张丞相",
+          "author": "孟浩然",
+          "type": "课外古诗词诵读",
+          "page": 81
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "第四单元 活动·探究",
+      "book_pages": "83-108",
+      "knowledge": [
+        {
+          "code": "chinese.g8b.v1.u4.k1",
+          "point": "演讲词的特点：观点鲜明、针对性强、有感染力",
+          "pages": "85-103"
+        },
+        {
+          "code": "chinese.g8b.v1.u4.k2",
+          "point": "演讲词的开头与结尾设计",
+          "pages": "85-103"
+        },
+        {
+          "code": "chinese.g8b.v1.u4.k3",
+          "point": "演讲中的口语化表达与互动",
+          "pages": "85-103"
+        },
+        {
+          "code": "chinese.g8b.v1.u4.k4",
+          "point": "撰写演讲稿：明确观点，考虑听众与场合",
+          "pages": "104-105"
+        },
+        {
+          "code": "chinese.g8b.v1.u4.k5",
+          "point": "演讲技巧：语气、语速、手势与眼神",
+          "pages": "106-108"
+        }
+      ],
+      "texts": [
+        {
+          "title": "学习演讲词",
+          "author": "",
+          "type": "任务一",
+          "page": 84
+        },
+        {
+          "title": "最后一次讲演",
+          "author": "闻一多",
+          "type": "演讲词",
+          "page": 85
+        },
+        {
+          "title": "敬业与乐业",
+          "author": "梁启超",
+          "type": "演讲词",
+          "page": 89
+        },
+        {
+          "title": "应有格物致知精神",
+          "author": "丁肇中",
+          "type": "演讲词",
+          "page": 95
+        },
+        {
+          "title": "我一生中的重要抉择",
+          "author": "王选",
+          "type": "演讲词",
+          "page": 99
+        },
+        {
+          "title": "撰写演讲稿",
+          "author": "",
+          "type": "任务二",
+          "page": 104
+        },
+        {
+          "title": "举办演讲比赛",
+          "author": "",
+          "type": "任务三",
+          "page": 106
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "第五单元",
+      "book_pages": "109-132",
+      "knowledge": [
+        {
+          "code": "chinese.g8b.v1.u5.k1",
+          "point": "游记的基本要素：游踪、景物、感受",
+          "pages": "110-126"
+        },
+        {
+          "code": "chinese.g8b.v1.u5.k2",
+          "point": "循着游踪梳理文章内容",
+          "pages": "110-126"
+        },
+        {
+          "code": "chinese.g8b.v1.u5.k3",
+          "point": "把握写景的角度和方法",
+          "pages": "110-126"
+        },
+        {
+          "code": "chinese.g8b.v1.u5.k4",
+          "point": "特殊视角（拟人化叙述者）写游记",
+          "pages": "123-126"
+        },
+        {
+          "code": "chinese.g8b.v1.u5.k5",
+          "point": "写游记交代游踪，突出所见所感",
+          "pages": "129-131"
+        },
+        {
+          "code": "chinese.g8b.v1.u5.k6",
+          "point": "整本书阅读：科普作品中的观察与人文情怀",
+          "pages": "132"
+        }
+      ],
+      "texts": [
+        {
+          "title": "壶口瀑布",
+          "author": "梁衡",
+          "type": "游记（教读）",
+          "page": 110
+        },
+        {
+          "title": "在长江源头各拉丹冬",
+          "author": "马丽华",
+          "type": "游记（教读）",
+          "page": 114
+        },
+        {
+          "title": "登勃朗峰",
+          "author": "马克·吐温",
+          "type": "游记（自读）",
+          "page": 119
+        },
+        {
+          "title": "一滴水经过丽江",
+          "author": "阿来",
+          "type": "游记（自读）",
+          "page": 123
+        },
+        {
+          "title": "阅读综合实践",
+          "author": "",
+          "type": "阅读综合实践",
+          "page": 127
+        },
+        {
+          "title": "学写游记",
+          "author": "",
+          "type": "写作",
+          "page": 129
+        },
+        {
+          "title": "《昆虫记》",
+          "author": "",
+          "type": "整本书阅读",
+          "page": 132
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "第六单元",
+      "book_pages": "133-160",
+      "knowledge": [
+        {
+          "code": "chinese.g8b.v1.u6.k1",
+          "point": "反复诵读，培养文言语感",
+          "pages": "134-141"
+        },
+        {
+          "code": "chinese.g8b.v1.u6.k2",
+          "point": "文言知识：词类活用（名词作动词、形容词作动词等）",
+          "pages": "134-141"
+        },
+        {
+          "code": "chinese.g8b.v1.u6.k3",
+          "point": "文言知识：常用实词积累与名言警句",
+          "pages": "134-141"
+        },
+        {
+          "code": "chinese.g8b.v1.u6.k4",
+          "point": "学习古人论事说理的技巧（类比、托物寓意）",
+          "pages": "134-141"
+        },
+        {
+          "code": "chinese.g8b.v1.u6.k5",
+          "point": "唐代叙事诗中的社会现实与诗人情怀",
+          "pages": "142-145"
+        },
+        {
+          "code": "chinese.g8b.v1.u6.k6",
+          "point": "负责任地表达：言之有据、尊重事实",
+          "pages": "148-150"
+        },
+        {
+          "code": "chinese.g8b.v1.u6.k7",
+          "point": "“和”文化的内涵与当代意义（专题活动）",
+          "pages": "151-155"
+        }
+      ],
+      "texts": [
+        {
+          "title": "北冥有鱼",
+          "author": "《庄子》",
+          "type": "文言文（寓言/论说）",
+          "page": 134
+        },
+        {
+          "title": "庄子与惠子游于濠梁之上",
+          "author": "《庄子》",
+          "type": "文言文（论辩）",
+          "page": 134
+        },
+        {
+          "title": "虽有嘉肴",
+          "author": "《礼记》",
+          "type": "文言文（论说）",
+          "page": 137
+        },
+        {
+          "title": "大道之行也",
+          "author": "《礼记》",
+          "type": "文言文（论说）",
+          "page": 137
+        },
+        {
+          "title": "马说",
+          "author": "韩愈",
+          "type": "文言文（说）（自读）",
+          "page": 140
+        },
+        {
+          "title": "石壕吏",
+          "author": "杜甫",
+          "type": "古诗（叙事诗）",
+          "page": 142
+        },
+        {
+          "title": "茅屋为秋风所破歌",
+          "author": "杜甫",
+          "type": "古诗（歌行）",
+          "page": 142
+        },
+        {
+          "title": "卖炭翁",
+          "author": "白居易",
+          "type": "古诗（新乐府）",
+          "page": 142
+        },
+        {
+          "title": "阅读综合实践",
+          "author": "",
+          "type": "阅读综合实践",
+          "page": 146
+        },
+        {
+          "title": "负责任地表达",
+          "author": "",
+          "type": "写作",
+          "page": 148
+        },
+        {
+          "title": "以和为贵",
+          "author": "",
+          "type": "专题学习活动",
+          "page": 151
+        },
+        {
+          "title": "题破山寺后禅院",
+          "author": "常建",
+          "type": "课外古诗词诵读",
+          "page": 156
+        },
+        {
+          "title": "送友人",
+          "author": "李白",
+          "type": "课外古诗词诵读",
+          "page": 156
+        },
+        {
+          "title": "卜算子·黄州定慧院寓居作",
+          "author": "苏轼",
+          "type": "课外古诗词诵读",
+          "page": 156
+        },
+        {
+          "title": "卜算子·咏梅",
+          "author": "陆游",
+          "type": "课外古诗词诵读",
+          "page": 156
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "演讲单元（撰写演讲稿、举办演讲比赛）需要语音朗读与表达评价，现有玩法无语音录制，需新增“朗读打卡/演讲评分”能力（可能涉及共享能力，需在 #23 提需求）。",
+    "事理说明文中的逻辑顺序与推理需“步骤排序”类玩法，现有 word_chain 只针对词语接龙，覆盖不了。",
+    "文言词类活用、一词多义需“例句判断用法”玩法，现有配对只能做单一词义对应。",
+    "游记“游踪—景物”梳理可做地图式路线游戏，现有 story_page 为线性故事，需扩展。"
+  ],
+  "notes": [
+    "偏移核对：目录 P2《社戏》对应 PDF 第 9 页，偏移 7 与 README 一致。",
+    "课文后“读读写写”词语未能从 PDF 文字层提取，本册不列 lessons。文体为整理时自行归纳。"
+  ]
+}

@@ -1,0 +1,645 @@
+{
+  "key": "chinese-sh-b1",
+  "subject": "chinese",
+  "volume": "必修上册",
+  "stage": "高中",
+  "source": {
+    "file": "高中_语文_统编版_(默认首项)_全学段_普通高中教科书·语文必修_上册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "普通高中现行版",
+    "pdf_pages": 154,
+    "page_offset": 7
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "第一单元",
+      "book_pages": "1-30",
+      "knowledge": [
+        {
+          "code": "chinese.sh-b1.v1.u1.k1",
+          "point": "学习任务群：文学阅读与写作（青春主题）",
+          "pages": "1-30"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u1.k2",
+          "point": "诗歌借意象抒发感情，体会意象的象征意义",
+          "pages": "2-11"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u1.k3",
+          "point": "新诗的自由体式与浪漫主义抒情风格",
+          "pages": "4-11"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u1.k4",
+          "point": "小说叙事与抒情结合、以小见大的特点",
+          "pages": "12-28"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u1.k5",
+          "point": "细节描写与象征物（百合花被、铅笔盒）的作用",
+          "pages": "12-28"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u1.k6",
+          "point": "从语言、形象、情感多角度欣赏作品",
+          "pages": "2-28"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u1.k7",
+          "point": "尝试写作诗歌，表达青春感悟",
+          "pages": "29-30"
+        }
+      ],
+      "texts": [
+        {
+          "title": "沁园春·长沙",
+          "author": "毛泽东",
+          "type": "词",
+          "page": 2
+        },
+        {
+          "title": "立在地球边上放号",
+          "author": "郭沫若",
+          "type": "现代诗",
+          "page": 4
+        },
+        {
+          "title": "红烛",
+          "author": "闻一多",
+          "type": "现代诗",
+          "page": 4
+        },
+        {
+          "title": "峨日朵雪峰之侧",
+          "author": "昌耀",
+          "type": "现代诗（自读）",
+          "page": 6
+        },
+        {
+          "title": "致云雀",
+          "author": "雪莱",
+          "type": "外国诗（自读）",
+          "page": 7
+        },
+        {
+          "title": "百合花",
+          "author": "茹志鹃",
+          "type": "小说",
+          "page": 12
+        },
+        {
+          "title": "哦，香雪",
+          "author": "铁凝",
+          "type": "小说（自读）",
+          "page": 19
+        },
+        {
+          "title": "单元学习任务",
+          "author": "",
+          "type": "单元学习任务",
+          "page": 29
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "第二单元",
+      "book_pages": "31-56",
+      "knowledge": [
+        {
+          "code": "chinese.sh-b1.v1.u2.k1",
+          "point": "学习任务群：实用性阅读与交流（劳动光荣）",
+          "pages": "31-56"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u2.k2",
+          "point": "人物通讯的特点：真实、典型、以事写人",
+          "pages": "32-50"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u2.k3",
+          "point": "新闻评论的观点与论证",
+          "pages": "51-52"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u2.k4",
+          "point": "新闻作品中叙述、描写与议论的结合",
+          "pages": "32-52"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u2.k5",
+          "point": "劳动诗歌中重章叠句与劳动场景描写",
+          "pages": "53-54"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u2.k6",
+          "point": "撰写人物通讯或劳动体验报告",
+          "pages": "55-56"
+        }
+      ],
+      "texts": [
+        {
+          "title": "喜看稻菽千重浪——记首届国家最高科技奖获得者袁隆平",
+          "author": "沈英甲",
+          "type": "人物通讯",
+          "page": 32
+        },
+        {
+          "title": "心有一团火，温暖众人心",
+          "author": "林为民",
+          "type": "人物通讯（自读）",
+          "page": 38
+        },
+        {
+          "title": "“探界者”钟扬",
+          "author": "叶雨婷",
+          "type": "人物通讯（自读）",
+          "page": 43
+        },
+        {
+          "title": "以工匠精神雕琢时代品质",
+          "author": "李斌",
+          "type": "新闻评论",
+          "page": 51
+        },
+        {
+          "title": "芣苢",
+          "author": "《诗经·周南》",
+          "type": "诗经",
+          "page": 53
+        },
+        {
+          "title": "插秧歌",
+          "author": "杨万里",
+          "type": "古诗",
+          "page": 53
+        },
+        {
+          "title": "单元学习任务",
+          "author": "",
+          "type": "单元学习任务",
+          "page": 55
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "第三单元",
+      "book_pages": "57-70",
+      "knowledge": [
+        {
+          "code": "chinese.sh-b1.v1.u3.k1",
+          "point": "学习任务群：文学阅读与写作（古诗词）",
+          "pages": "57-70"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u3.k2",
+          "point": "知人论世，结合诗人经历理解作品情感",
+          "pages": "58-68"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u3.k3",
+          "point": "古体诗、近体诗与词的体式区别",
+          "pages": "58-68"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u3.k4",
+          "point": "用典的手法及其表达效果",
+          "pages": "58-68"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u3.k5",
+          "point": "诗歌中的情景交融与虚实结合",
+          "pages": "58-68"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u3.k6",
+          "point": "豪放与婉约词风比较",
+          "pages": "65-68"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u3.k7",
+          "point": "诗歌鉴赏短文写作",
+          "pages": "69-70"
+        }
+      ],
+      "texts": [
+        {
+          "title": "短歌行",
+          "author": "曹操",
+          "type": "古诗（乐府）",
+          "page": 58
+        },
+        {
+          "title": "归园田居（其一）",
+          "author": "陶渊明",
+          "type": "古诗（五言）（自读）",
+          "page": 59
+        },
+        {
+          "title": "梦游天姥吟留别",
+          "author": "李白",
+          "type": "古诗（歌行）",
+          "page": 60
+        },
+        {
+          "title": "登高",
+          "author": "杜甫",
+          "type": "古诗（七律）",
+          "page": 61
+        },
+        {
+          "title": "琵琶行并序",
+          "author": "白居易",
+          "type": "古诗（歌行）（自读）",
+          "page": 62
+        },
+        {
+          "title": "念奴娇·赤壁怀古",
+          "author": "苏轼",
+          "type": "宋词",
+          "page": 65
+        },
+        {
+          "title": "永遇乐·京口北固亭怀古",
+          "author": "辛弃疾",
+          "type": "宋词（自读）",
+          "page": 66
+        },
+        {
+          "title": "声声慢（寻寻觅觅）",
+          "author": "李清照",
+          "type": "宋词（自读）",
+          "page": 67
+        },
+        {
+          "title": "单元学习任务",
+          "author": "",
+          "type": "单元学习任务",
+          "page": 69
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "第四单元 家乡文化生活",
+      "book_pages": "71-78",
+      "knowledge": [
+        {
+          "code": "chinese.sh-b1.v1.u4.k1",
+          "point": "学习任务群：当代文化参与",
+          "pages": "71-78"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u4.k2",
+          "point": "采访与记录家乡的人和物",
+          "pages": "72"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u4.k3",
+          "point": "设计调查问卷，开展家乡文化现状调查",
+          "pages": "73"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u4.k4",
+          "point": "撰写调查报告并提出建议",
+          "pages": "73-74"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u4.k5",
+          "point": "参与家乡文化建设，撰写倡议书或方案",
+          "pages": "74-78"
+        }
+      ],
+      "texts": [
+        {
+          "title": "一 记录家乡的人和物",
+          "author": "",
+          "type": "学习活动",
+          "page": 72
+        },
+        {
+          "title": "二 家乡文化生活现状调查",
+          "author": "",
+          "type": "学习活动",
+          "page": 73
+        },
+        {
+          "title": "三 参与家乡文化建设",
+          "author": "",
+          "type": "学习活动",
+          "page": 74
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "第五单元 整本书阅读",
+      "book_pages": "79-82",
+      "knowledge": [
+        {
+          "code": "chinese.sh-b1.v1.u5.k1",
+          "point": "学习任务群：整本书阅读与研讨（学术著作）",
+          "pages": "79-82"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u5.k2",
+          "point": "把握学术著作的核心概念（差序格局、礼治秩序等）",
+          "pages": "80-82"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u5.k3",
+          "point": "梳理全书的论证框架与章节关系",
+          "pages": "80-82"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u5.k4",
+          "point": "联系生活实际理解乡土社会特点",
+          "pages": "80-82"
+        }
+      ],
+      "texts": [
+        {
+          "title": "《乡土中国》",
+          "author": "",
+          "type": "整本书阅读",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "第六单元",
+      "book_pages": "83-104",
+      "knowledge": [
+        {
+          "code": "chinese.sh-b1.v1.u6.k1",
+          "point": "学习任务群：思辨性阅读与表达（学习之道）",
+          "pages": "83-104"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u6.k2",
+          "point": "比喻论证与对比论证的运用",
+          "pages": "84-87"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u6.k3",
+          "point": "文言知识：实词“假”“绝”等一词多义类别",
+          "pages": "84-87"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u6.k4",
+          "point": "文言知识：判断句、宾语前置等特殊句式",
+          "pages": "84-87"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u6.k5",
+          "point": "驳论的思路与杂文的讽刺语言",
+          "pages": "88-96"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u6.k6",
+          "point": "观点与材料的统一，论证的针对性",
+          "pages": "84-102"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u6.k7",
+          "point": "写议论文要有针对性，讲究论证方法",
+          "pages": "103-104"
+        }
+      ],
+      "texts": [
+        {
+          "title": "劝学",
+          "author": "《荀子》",
+          "type": "文言文（论说）",
+          "page": 84
+        },
+        {
+          "title": "师说",
+          "author": "韩愈",
+          "type": "文言文（说）（自读）",
+          "page": 85
+        },
+        {
+          "title": "反对党八股（节选）",
+          "author": "毛泽东",
+          "type": "演讲/论说",
+          "page": 88
+        },
+        {
+          "title": "拿来主义",
+          "author": "鲁迅",
+          "type": "杂文",
+          "page": 94
+        },
+        {
+          "title": "读书：目的和前提",
+          "author": "黑塞",
+          "type": "随笔（自读）",
+          "page": 97
+        },
+        {
+          "title": "上图书馆",
+          "author": "王佐良",
+          "type": "散文（自读）",
+          "page": 100
+        },
+        {
+          "title": "单元学习任务",
+          "author": "",
+          "type": "单元学习任务",
+          "page": 103
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "第七单元",
+      "book_pages": "105-124",
+      "knowledge": [
+        {
+          "code": "chinese.sh-b1.v1.u7.k1",
+          "point": "学习任务群：文学阅读与写作（自然情怀）",
+          "pages": "105-124"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u7.k2",
+          "point": "情景交融：景物描写中蕴含的情感与心境",
+          "pages": "106-117"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u7.k3",
+          "point": "散文中的人生思考与哲理",
+          "pages": "112-117"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u7.k4",
+          "point": "赋的主客问答结构与骈散结合",
+          "pages": "118-119"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u7.k5",
+          "point": "文言知识：词类活用（名词作状语、使动用法）",
+          "pages": "118-122"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u7.k6",
+          "point": "写景抒情散文写作",
+          "pages": "123-124"
+        }
+      ],
+      "texts": [
+        {
+          "title": "故都的秋",
+          "author": "郁达夫",
+          "type": "写景散文",
+          "page": 106
+        },
+        {
+          "title": "荷塘月色",
+          "author": "朱自清",
+          "type": "写景散文（自读）",
+          "page": 109
+        },
+        {
+          "title": "我与地坛（节选）",
+          "author": "史铁生",
+          "type": "哲理散文",
+          "page": 112
+        },
+        {
+          "title": "赤壁赋",
+          "author": "苏轼",
+          "type": "文言文（赋）",
+          "page": 118
+        },
+        {
+          "title": "登泰山记",
+          "author": "姚鼐",
+          "type": "文言文（游记）（自读）",
+          "page": 120
+        },
+        {
+          "title": "单元学习任务",
+          "author": "",
+          "type": "单元学习任务",
+          "page": 123
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "title": "第八单元 词语积累与词语解释",
+      "book_pages": "125-139",
+      "knowledge": [
+        {
+          "code": "chinese.sh-b1.v1.u8.k1",
+          "point": "学习任务群：语言积累、梳理与探究",
+          "pages": "125-139"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u8.k2",
+          "point": "积累成语、俗语与新词，丰富词汇",
+          "pages": "126"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u8.k3",
+          "point": "古今词义的扩大、缩小、转移与感情色彩变化",
+          "pages": "127"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u8.k4",
+          "point": "近义词辨析：词义轻重、范围、搭配",
+          "pages": "128"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u8.k5",
+          "point": "根据语境准确使用词语",
+          "pages": "128-139"
+        }
+      ],
+      "texts": [
+        {
+          "title": "一 丰富词语积累",
+          "author": "",
+          "type": "学习活动",
+          "page": 126
+        },
+        {
+          "title": "二 把握古今词义的联系与区别",
+          "author": "",
+          "type": "学习活动",
+          "page": 127
+        },
+        {
+          "title": "三 词义的辨析和词语的使用",
+          "author": "",
+          "type": "学习活动",
+          "page": 128
+        }
+      ]
+    },
+    {
+      "unit": 9,
+      "title": "古诗词诵读",
+      "book_pages": "140-147",
+      "knowledge": [
+        {
+          "code": "chinese.sh-b1.v1.u9.k1",
+          "point": "诵读中体会古典诗词的音韵节奏",
+          "pages": "140-143"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u9.k2",
+          "point": "爱情、思乡、亡国之思等古诗词主题",
+          "pages": "140-143"
+        },
+        {
+          "code": "chinese.sh-b1.v1.u9.k3",
+          "point": "词的上下阕结构与情感推进",
+          "pages": "142-143"
+        }
+      ],
+      "texts": [
+        {
+          "title": "静女",
+          "author": "《诗经·邶风》",
+          "type": "古诗词诵读",
+          "page": 140
+        },
+        {
+          "title": "涉江采芙蓉",
+          "author": "《古诗十九首》",
+          "type": "古诗词诵读",
+          "page": 141
+        },
+        {
+          "title": "虞美人（春花秋月何时了）",
+          "author": "李煜",
+          "type": "古诗词诵读",
+          "page": 142
+        },
+        {
+          "title": "鹊桥仙（纤云弄巧）",
+          "author": "秦观",
+          "type": "古诗词诵读",
+          "page": 143
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "当代文化参与（家乡文化调查）与整本书阅读（《乡土中国》）为长周期研讨任务，现有单局玩法无法承载，需任务打卡与研讨记录。",
+    "古今词义演变（扩大、缩小、转移）与近义词辨析适合做“词义演变”分类玩法，现有配对（match_page）可部分复用，但演变类型判断需新玩法。",
+    "诗歌鉴赏（用典、知人论世、风格比较）需开放性理解题，现有句子填空只能覆盖名句默写。",
+    "高中文言知识（词类活用、特殊句式）需例句判断玩法，现有玩法均面向小学字词。"
+  ],
+  "notes": [
+    "偏移核对：目录 P2《沁园春·长沙》对应 PDF 第 9 页，偏移 7 与 README 一致。",
+    "高中无字词表，不列 lessons；“学习任务群”名称写入每单元第一条知识点，为整理时据课程标准归纳。",
+    "古诗词诵读在目录中单列，本索引作为最后一个单元（序号 9）记录；篇名前 * 为自读课文。"
+  ]
+}

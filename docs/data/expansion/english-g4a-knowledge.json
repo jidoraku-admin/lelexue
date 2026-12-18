@@ -1,0 +1,791 @@
+{
+  "key": "english-g4a",
+  "subject": "english",
+  "volume": "四年级上册",
+  "stage": "小学",
+  "source": {
+    "file": "小学_英语_人教版（主编：吴欣）_四年级_（根据2022年版课程标准修订）义务教育教科书•英语_四年级上册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订（PEP，主编吴欣）",
+    "pdf_pages": 94,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1 Helping at home",
+      "book_pages": "2-13",
+      "knowledge": [
+        {
+          "code": "english.g4a.v1.u1.k1",
+          "point": "用 What's your ...'s job? 询问家人职业",
+          "pages": "4-5"
+        },
+        {
+          "code": "english.g4a.v1.u1.k2",
+          "point": "认读职业名称（doctor、farmer、nurse 等）",
+          "pages": "4-5"
+        },
+        {
+          "code": "english.g4a.v1.u1.k3",
+          "point": "说出和家人一起做的事情",
+          "pages": "6"
+        },
+        {
+          "code": "english.g4a.v1.u1.k4",
+          "point": "谈论如何帮父母做家务（cook、sweep 等）",
+          "pages": "7-9"
+        },
+        {
+          "code": "english.g4a.v1.u1.k5",
+          "point": "拼读：字母组合 ch 的读音与拼写",
+          "pages": "6"
+        },
+        {
+          "code": "english.g4a.v1.u1.k6",
+          "point": "制作并介绍家庭海报",
+          "pages": "10"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "PE",
+          "zh": "体育（课）"
+        },
+        {
+          "word": "job",
+          "zh": "工作；职业"
+        },
+        {
+          "word": "doctor",
+          "zh": "医生"
+        },
+        {
+          "word": "farmer",
+          "zh": "农场主；农民"
+        },
+        {
+          "word": "nurse",
+          "zh": "护士"
+        },
+        {
+          "word": "office worker",
+          "zh": "公司职员"
+        },
+        {
+          "word": "factory worker",
+          "zh": "工厂工人"
+        },
+        {
+          "word": "busy",
+          "zh": "忙碌的"
+        },
+        {
+          "word": "tired",
+          "zh": "疲倦的"
+        },
+        {
+          "word": "chore",
+          "zh": "家庭杂务"
+        },
+        {
+          "word": "cook",
+          "zh": "烹饪；煮"
+        },
+        {
+          "word": "clean",
+          "zh": "打扫；干净的"
+        },
+        {
+          "word": "room",
+          "zh": "房间"
+        },
+        {
+          "word": "look after",
+          "zh": "照顾"
+        },
+        {
+          "word": "sweep",
+          "zh": "扫"
+        },
+        {
+          "word": "floor",
+          "zh": "地板；地面"
+        },
+        {
+          "word": "together",
+          "zh": "在一起；共同"
+        },
+        {
+          "word": "people",
+          "zh": "人；人们"
+        },
+        {
+          "word": "child",
+          "zh": "（复数children ）儿童；小孩"
+        }
+      ],
+      "patterns": [
+        "What's your mother's/father's job? — She's/He's a/an ...",
+        "Mum and Dad are busy. What can we do for them? — We can ...",
+        "I can look after ..."
+      ],
+      "topics": [
+        "家庭与职业",
+        "家务劳动",
+        "帮助家人"
+      ],
+      "grammar": [
+        "名词所有格 's（mother's job）",
+        "情态动词 can 表示能做的事",
+        "一般现在时第三人称：She's a doctor."
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2 My friends",
+      "book_pages": "14-25",
+      "knowledge": [
+        {
+          "code": "english.g4a.v1.u2.k1",
+          "point": "用 What's your friend's name? 询问朋友姓名",
+          "pages": "16"
+        },
+        {
+          "code": "english.g4a.v1.u2.k2",
+          "point": "用 tall、strong、kind、quiet 等描述朋友",
+          "pages": "16-18"
+        },
+        {
+          "code": "english.g4a.v1.u2.k3",
+          "point": "用 Who's your best friend? 谈论最好的朋友",
+          "pages": "19"
+        },
+        {
+          "code": "english.g4a.v1.u2.k4",
+          "point": "说出和朋友一起做的活动（read、play games 等）",
+          "pages": "20-21"
+        },
+        {
+          "code": "english.g4a.v1.u2.k5",
+          "point": "说明某人为什么是自己的朋友",
+          "pages": "19-21"
+        },
+        {
+          "code": "english.g4a.v1.u2.k6",
+          "point": "拼读：字母组合 sh 的读音与拼写",
+          "pages": "18"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "his",
+          "zh": "他的"
+        },
+        {
+          "word": "strong",
+          "zh": "强壮的"
+        },
+        {
+          "word": "hair",
+          "zh": "头发"
+        },
+        {
+          "word": "kind",
+          "zh": "友好的"
+        },
+        {
+          "word": "quiet",
+          "zh": "文静的"
+        },
+        {
+          "word": "best",
+          "zh": "最好的"
+        },
+        {
+          "word": "read",
+          "zh": "阅读"
+        },
+        {
+          "word": "Chinese",
+          "zh": "中文；中国人；中国的"
+        },
+        {
+          "word": "play",
+          "zh": "玩耍"
+        },
+        {
+          "word": "game",
+          "zh": "游戏"
+        },
+        {
+          "word": "football",
+          "zh": "足球运动"
+        },
+        {
+          "word": "basketball",
+          "zh": "篮球运动"
+        },
+        {
+          "word": "always",
+          "zh": "总是"
+        }
+      ],
+      "patterns": [
+        "What's your friend's name? — His/Her name is ...",
+        "He's/She's tall and strong.",
+        "Who's your best friend? — ... He/She often ..."
+      ],
+      "topics": [
+        "朋友",
+        "外貌与性格",
+        "友谊"
+      ],
+      "grammar": [
+        "形容词性物主代词 his / her",
+        "be 动词 + 形容词描述人",
+        "频度副词 often / always 初步"
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3 Places we live in",
+      "book_pages": "26-37",
+      "knowledge": [
+        {
+          "code": "english.g4a.v1.u3.k1",
+          "point": "认读社区场所（park、hospital、library 等）",
+          "pages": "28-29"
+        },
+        {
+          "code": "english.g4a.v1.u3.k2",
+          "point": "用 There is/are ... 介绍社区设施",
+          "pages": "28-31"
+        },
+        {
+          "code": "english.g4a.v1.u3.k3",
+          "point": "说出人们在社区各场所做什么",
+          "pages": "31-32"
+        },
+        {
+          "code": "english.g4a.v1.u3.k4",
+          "point": "说明自己最喜欢的地方及原因",
+          "pages": "33"
+        },
+        {
+          "code": "english.g4a.v1.u3.k5",
+          "point": "拼读：字母组合 ck 的读音与拼写",
+          "pages": "30"
+        },
+        {
+          "code": "english.g4a.v1.u3.k6",
+          "point": "制作理想社区模型并展示",
+          "pages": "34"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "afternoon",
+          "zh": "下午"
+        },
+        {
+          "word": "there",
+          "zh": "（表示存在或发生）；在那里"
+        },
+        {
+          "word": "playground",
+          "zh": "游乐场；操场"
+        },
+        {
+          "word": "park",
+          "zh": "公园"
+        },
+        {
+          "word": "over",
+          "zh": "在……的远端（或对面）"
+        },
+        {
+          "word": "hospital",
+          "zh": "医院"
+        },
+        {
+          "word": "shop",
+          "zh": "商店"
+        },
+        {
+          "word": "toilet",
+          "zh": "厕所；卫生间"
+        },
+        {
+          "word": "bus stop",
+          "zh": "公共汽车站"
+        },
+        {
+          "word": "library",
+          "zh": "图书馆"
+        },
+        {
+          "word": "sport",
+          "zh": "体育运动"
+        },
+        {
+          "word": "walk",
+          "zh": "散步；行走"
+        },
+        {
+          "word": "community",
+          "zh": "社区"
+        },
+        {
+          "word": "favourite",
+          "zh": "最喜欢的"
+        },
+        {
+          "word": "place",
+          "zh": "地方；场所"
+        },
+        {
+          "word": "photo",
+          "zh": "照片"
+        },
+        {
+          "word": "story",
+          "zh": "故事"
+        },
+        {
+          "word": "buy",
+          "zh": "购买"
+        }
+      ],
+      "patterns": [
+        "There is a/an ... There are many ...",
+        "We often ... there.",
+        "My favourite place is ... because ..."
+      ],
+      "topics": [
+        "社区场所",
+        "居住环境",
+        "最喜欢的地方"
+      ],
+      "grammar": [
+        "There be 句型：单数用 is、复数用 are",
+        "地点副词 there、over there",
+        "favourite 表达喜好"
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4 Helping in the community",
+      "book_pages": "38-49",
+      "knowledge": [
+        {
+          "code": "english.g4a.v1.u4.k1",
+          "point": "认读社区工作者（firefighter、driver、cleaner 等）",
+          "pages": "40-41"
+        },
+        {
+          "code": "english.g4a.v1.u4.k2",
+          "point": "谈论社区工作者如何帮助大家",
+          "pages": "40-43"
+        },
+        {
+          "code": "english.g4a.v1.u4.k3",
+          "point": "用 Why ...? — Because ... 说明工作的重要性",
+          "pages": "40"
+        },
+        {
+          "code": "english.g4a.v1.u4.k4",
+          "point": "用现在进行时描述正在做的事（is making the bed）",
+          "pages": "43-45"
+        },
+        {
+          "code": "english.g4a.v1.u4.k5",
+          "point": "分享少年儿童能为社区做的事",
+          "pages": "43-45"
+        },
+        {
+          "code": "english.g4a.v1.u4.k6",
+          "point": "拼读：字母组合 ph 的读音与拼写",
+          "pages": "42"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "firefighter",
+          "zh": "消防队员"
+        },
+        {
+          "word": "why",
+          "zh": "为什么"
+        },
+        {
+          "word": "driver",
+          "zh": "司机"
+        },
+        {
+          "word": "important",
+          "zh": "重要的"
+        },
+        {
+          "word": "cleaner",
+          "zh": "清洁工"
+        },
+        {
+          "word": "cook",
+          "zh": "厨师"
+        },
+        {
+          "word": "delivery worker",
+          "zh": "快递员"
+        },
+        {
+          "word": "police officer",
+          "zh": "警察；警员"
+        },
+        {
+          "word": "a lot of",
+          "zh": "大量；许多"
+        },
+        {
+          "word": "now",
+          "zh": "现在"
+        },
+        {
+          "word": "make the bed",
+          "zh": "铺床"
+        },
+        {
+          "word": "old",
+          "zh": "过去的；年纪大的；老的"
+        },
+        {
+          "word": "tell",
+          "zh": "讲述；告诉"
+        },
+        {
+          "word": "everyone",
+          "zh": "每人"
+        },
+        {
+          "word": "Ms",
+          "zh": "（用于女子的姓氏或姓名前，不指明婚否）女士"
+        }
+      ],
+      "patterns": [
+        "Our neighbour is a/an ... He/She often helps people.",
+        "Why is ... important? — Because ...",
+        "... is/are ...ing (now)."
+      ],
+      "topics": [
+        "社区工作者",
+        "志愿服务",
+        "职业的意义"
+      ],
+      "grammar": [
+        "现在进行时初步：be + 动词-ing",
+        "一般现在时第三人称单数动词加 -s（helps、takes）",
+        "why 引导的问句与 because 回答"
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit 5 The weather and us",
+      "book_pages": "50-61",
+      "knowledge": [
+        {
+          "code": "english.g4a.v1.u5.k1",
+          "point": "认读天气词（sunny、windy、cloudy、rainy 等）",
+          "pages": "52-53"
+        },
+        {
+          "code": "english.g4a.v1.u5.k2",
+          "point": "用 What's the weather like in ...? 询问天气",
+          "pages": "52"
+        },
+        {
+          "code": "english.g4a.v1.u5.k3",
+          "point": "用 It's ... 描述天气与冷热",
+          "pages": "52-53"
+        },
+        {
+          "code": "english.g4a.v1.u5.k4",
+          "point": "说出不同天气里能做与不能做的事",
+          "pages": "55-57"
+        },
+        {
+          "code": "english.g4a.v1.u5.k5",
+          "point": "学会打电话的基本用语（This is ... / ... speaking）",
+          "pages": "52"
+        },
+        {
+          "code": "english.g4a.v1.u5.k6",
+          "point": "拼读：字母组合 th 的读音与拼写",
+          "pages": "54"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "speak",
+          "zh": "说话；发言"
+        },
+        {
+          "word": "weather",
+          "zh": "天气"
+        },
+        {
+          "word": "sunny",
+          "zh": "阳光充足的"
+        },
+        {
+          "word": "hot",
+          "zh": "热的"
+        },
+        {
+          "word": "bad",
+          "zh": "令人不快的；坏的"
+        },
+        {
+          "word": "cold",
+          "zh": "冷的"
+        },
+        {
+          "word": "windy",
+          "zh": "多风的"
+        },
+        {
+          "word": "cloudy",
+          "zh": "多云的"
+        },
+        {
+          "word": "rainy",
+          "zh": "阴雨的"
+        },
+        {
+          "word": "snowy",
+          "zh": "多雪的"
+        },
+        {
+          "word": "cool",
+          "zh": "凉爽的"
+        },
+        {
+          "word": "warm",
+          "zh": "温暖的"
+        },
+        {
+          "word": "tomorrow",
+          "zh": "在明天"
+        },
+        {
+          "word": "rain",
+          "zh": "下雨；雨"
+        },
+        {
+          "word": "closed",
+          "zh": "关闭的"
+        },
+        {
+          "word": "film",
+          "zh": "电影"
+        },
+        {
+          "word": "idea",
+          "zh": "想法；主意"
+        },
+        {
+          "word": "fly",
+          "zh": "操纵（飞行器等）；飞"
+        },
+        {
+          "word": "kite",
+          "zh": "风筝"
+        },
+        {
+          "word": "snowman",
+          "zh": "雪人"
+        },
+        {
+          "word": "fun",
+          "zh": "享乐；乐趣"
+        },
+        {
+          "word": "their",
+          "zh": "他们的；她们的；它们的"
+        },
+        {
+          "word": "swim",
+          "zh": "游泳"
+        },
+        {
+          "word": "Sydney",
+          "zh": "悉尼"
+        }
+      ],
+      "patterns": [
+        "What's the weather like in ...? — It's ...",
+        "It's raining now. We can't ... We can ...",
+        "Hello! ... speaking. / This is ..."
+      ],
+      "topics": [
+        "天气",
+        "户外活动",
+        "电话交流"
+      ],
+      "grammar": [
+        "天气形容词由名词加 -y 构成（sun→sunny）",
+        "can / can't 表达能否做某事",
+        "It 作主语表示天气"
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Unit 6 Changing for the seasons",
+      "book_pages": "62-73",
+      "knowledge": [
+        {
+          "code": "english.g4a.v1.u6.k1",
+          "point": "用 Whose ... is this? 询问衣物归属",
+          "pages": "64-65"
+        },
+        {
+          "code": "english.g4a.v1.u6.k2",
+          "point": "用名词所有格与 mine 回答归属",
+          "pages": "64"
+        },
+        {
+          "code": "english.g4a.v1.u6.k3",
+          "point": "认读四季名称并说出各季天气",
+          "pages": "67-69"
+        },
+        {
+          "code": "english.g4a.v1.u6.k4",
+          "point": "用 Which season do you like? 谈论喜欢的季节",
+          "pages": "67"
+        },
+        {
+          "code": "english.g4a.v1.u6.k5",
+          "point": "说出不同季节的穿着与活动",
+          "pages": "68-69"
+        },
+        {
+          "code": "english.g4a.v1.u6.k6",
+          "point": "拼读：字母组合 wh 的读音与拼写",
+          "pages": "66"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "whose",
+          "zh": "谁的"
+        },
+        {
+          "word": "sweater",
+          "zh": "毛衣"
+        },
+        {
+          "word": "sock",
+          "zh": "短袜"
+        },
+        {
+          "word": "mine",
+          "zh": "我的"
+        },
+        {
+          "word": "wear",
+          "zh": "穿；戴"
+        },
+        {
+          "word": "shirt",
+          "zh": "衬衫"
+        },
+        {
+          "word": "coat",
+          "zh": "大衣；外套"
+        },
+        {
+          "word": "dress",
+          "zh": "连衣裙"
+        },
+        {
+          "word": "which",
+          "zh": "哪一个；哪一些"
+        },
+        {
+          "word": "season",
+          "zh": "季节"
+        },
+        {
+          "word": "winter",
+          "zh": "冬天"
+        },
+        {
+          "word": "snow",
+          "zh": "下雪；雪"
+        },
+        {
+          "word": "get together",
+          "zh": "聚会"
+        },
+        {
+          "word": "spring",
+          "zh": "春天"
+        },
+        {
+          "word": "summer",
+          "zh": "夏天"
+        },
+        {
+          "word": "autumn",
+          "zh": "秋天"
+        },
+        {
+          "word": "T-shirt",
+          "zh": "T恤衫"
+        },
+        {
+          "word": "fall",
+          "zh": "落下"
+        },
+        {
+          "word": "leaf",
+          "zh": "（复数leaves ）叶"
+        },
+        {
+          "word": "glove",
+          "zh": "手套"
+        },
+        {
+          "word": "then",
+          "zh": "然后；那时"
+        }
+      ],
+      "patterns": [
+        "Whose ... is this? — It's ...'s. / It's mine.",
+        "Which season do you like? — I like ... because ...",
+        "In ..., I can wear ... and ..."
+      ],
+      "topics": [
+        "季节",
+        "服装",
+        "季节与生活"
+      ],
+      "grammar": [
+        "疑问代词 whose 与名词所有格",
+        "名词性物主代词 mine 初步",
+        "季节名词前一般不加冠词（in winter）"
+      ]
+    }
+  ],
+  "gaps": [
+    "每单元的字母组合拼读（ch、sh、ck、ph、th、wh）需要拼读/拼写玩法，现有玩法只有整词识别与选择。",
+    "Part C 项目活动（家庭海报、社区模型、坏天气提醒卡等）需要创作与展示，现有题型无法承载。",
+    "打电话、天气播报等情境需要开放式口语表达，read_along 只做跟读不评分，dialogue 只能选句。"
+  ],
+  "notes": [
+    "PEP 吴欣版，现用三上为精通版，版本待定（0055）；精通版四上缺，先按 PEP 整理。",
+    "偏移 5 已用目录页与正文页脚页码核对，一致。",
+    "vocabulary 取自书后 Appendix 2「Words in each unit」；文字层把多数行都带上 *，无法区分课标二级词与黑体，未标 core。",
+    "patterns 依据 Appendix 4「Useful expressions」概括为句型结构。",
+    "Part A/B/C 与 Self-check 页码按各单元固定版式推算并抽查核对。"
+  ]
+}

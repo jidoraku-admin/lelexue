@@ -1,0 +1,914 @@
+{
+  "key": "english-g3b",
+  "subject": "english",
+  "volume": "三年级下册",
+  "stage": "小学",
+  "source": {
+    "file": "10义务教育教科书 英语（精通） 三年级 下册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "精通版（主编苗兴伟），后记载明依据 2022 年版课标编写；文件名未标修订",
+    "pdf_pages": 102,
+    "page_offset": "未核对（文字层无 PDF 分页标记，按正文印刷页码记录）"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1 My classroom",
+      "book_pages": "2-13",
+      "knowledge": [
+        {
+          "code": "english.g3b.v1.u1.k1",
+          "point": "用 in / on / under 说出物品的位置",
+          "pages": "4-5"
+        },
+        {
+          "code": "english.g3b.v1.u1.k2",
+          "point": "认读教室物品与设施名称（desk、door、window 等）",
+          "pages": "4-6"
+        },
+        {
+          "code": "english.g3b.v1.u1.k3",
+          "point": "用 What's in/on/under ...? 询问物品所在",
+          "pages": "4-6"
+        },
+        {
+          "code": "english.g3b.v1.u1.k4",
+          "point": "用 Let me ... 主动提出打扫教室",
+          "pages": "6"
+        },
+        {
+          "code": "english.g3b.v1.u1.k5",
+          "point": "读写短文：介绍自己如何打扫教室",
+          "pages": "8"
+        },
+        {
+          "code": "english.g3b.v1.u1.k6",
+          "point": "拼读：字母 a 在闭音节中读 /æ/（如 bat、hand）",
+          "pages": "8"
+        },
+        {
+          "code": "english.g3b.v1.u1.k7",
+          "point": "故事阅读：一起打扫教室并表演故事",
+          "pages": "12-13"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "in",
+          "zh": "在……内；在……中",
+          "core": true
+        },
+        {
+          "word": "on",
+          "zh": "（覆盖、附着）在……上",
+          "core": true
+        },
+        {
+          "word": "under",
+          "zh": "在（或到、通过）……下面",
+          "core": true
+        },
+        {
+          "word": "box",
+          "zh": "盒；箱",
+          "core": true
+        },
+        {
+          "word": "chair",
+          "zh": "椅子",
+          "core": true
+        },
+        {
+          "word": "computer",
+          "zh": "计算机；电脑",
+          "core": true
+        },
+        {
+          "word": "desk",
+          "zh": "书桌",
+          "core": true
+        },
+        {
+          "word": "blackboard",
+          "zh": "黑板",
+          "core": true
+        },
+        {
+          "word": "classroom",
+          "zh": "教室；课堂",
+          "core": true
+        },
+        {
+          "word": "door",
+          "zh": "门",
+          "core": true
+        },
+        {
+          "word": "floor",
+          "zh": "地板；地面",
+          "core": true
+        },
+        {
+          "word": "wall",
+          "zh": "墙；壁；墙壁",
+          "core": true
+        },
+        {
+          "word": "window",
+          "zh": "窗；窗户",
+          "core": true
+        },
+        {
+          "word": "guess",
+          "zh": "猜测"
+        },
+        {
+          "word": "many",
+          "zh": "许多",
+          "core": true
+        },
+        {
+          "word": "book",
+          "zh": "书；书籍",
+          "core": true
+        },
+        {
+          "word": "love",
+          "zh": "爱；热爱",
+          "core": true
+        },
+        {
+          "word": "dirty",
+          "zh": "脏的",
+          "core": true
+        },
+        {
+          "word": "clean",
+          "zh": "打扫",
+          "core": true
+        },
+        {
+          "word": "help",
+          "zh": "帮助",
+          "core": true
+        },
+        {
+          "word": "great",
+          "zh": "优秀的；杰出的",
+          "core": true
+        },
+        {
+          "word": "today",
+          "zh": "今天",
+          "core": true
+        },
+        {
+          "word": "turn",
+          "zh": "（依次轮到的）机会",
+          "core": true
+        }
+      ],
+      "patterns": [
+        "What's in/on/under the ...? — A/An ...",
+        "Let me clean the ...",
+        "Is it in/on/under the ...? — Yes./No."
+      ],
+      "topics": [
+        "教室物品",
+        "整洁的教室",
+        "物品位置"
+      ],
+      "grammar": [
+        "方位介词 in、on、under 表示位置",
+        "Let me + 动词原形：主动提议做某事",
+        "名词单复数初步：a book / many books"
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2 My class",
+      "book_pages": "14-25",
+      "knowledge": [
+        {
+          "code": "english.g3b.v1.u2.k1",
+          "point": "数字 1–12 的认读与计数",
+          "pages": "16-18"
+        },
+        {
+          "code": "english.g3b.v1.u2.k2",
+          "point": "用 Which class are you in? 询问班级",
+          "pages": "16"
+        },
+        {
+          "code": "english.g3b.v1.u2.k3",
+          "point": "用 I'm in Class ..., Grade ... 回答班级年级",
+          "pages": "16"
+        },
+        {
+          "code": "english.g3b.v1.u2.k4",
+          "point": "用 How old are you? 询问并回答年龄",
+          "pages": "18"
+        },
+        {
+          "code": "english.g3b.v1.u2.k5",
+          "point": "读写短文：介绍自己并说明在校如何帮忙",
+          "pages": "20"
+        },
+        {
+          "code": "english.g3b.v1.u2.k6",
+          "point": "拼读：字母 e 在闭音节中读 /e/（如 hen、desk）",
+          "pages": "20"
+        },
+        {
+          "code": "english.g3b.v1.u2.k7",
+          "point": "故事阅读：朋友见面互相问候并介绍班级",
+          "pages": "24-25"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "one",
+          "zh": "一"
+        },
+        {
+          "word": "two",
+          "zh": "二"
+        },
+        {
+          "word": "three",
+          "zh": "三"
+        },
+        {
+          "word": "four",
+          "zh": "四"
+        },
+        {
+          "word": "five",
+          "zh": "五"
+        },
+        {
+          "word": "six",
+          "zh": "六"
+        },
+        {
+          "word": "seven",
+          "zh": "七"
+        },
+        {
+          "word": "eight",
+          "zh": "八"
+        },
+        {
+          "word": "nine",
+          "zh": "九"
+        },
+        {
+          "word": "ten",
+          "zh": "十"
+        },
+        {
+          "word": "eleven",
+          "zh": "十一"
+        },
+        {
+          "word": "twelve",
+          "zh": "十二"
+        },
+        {
+          "word": "class",
+          "zh": "班；班级",
+          "core": true
+        },
+        {
+          "word": "which",
+          "zh": "哪一个",
+          "core": true
+        },
+        {
+          "word": "grade",
+          "zh": "年级"
+        },
+        {
+          "word": "student",
+          "zh": "学生",
+          "core": true
+        },
+        {
+          "word": "school",
+          "zh": "（中、小）学校",
+          "core": true
+        },
+        {
+          "word": "Well done!",
+          "zh": "做得好！"
+        }
+      ],
+      "patterns": [
+        "Which class are you in? — I'm in Class ..., Grade ...",
+        "How old are you? — I'm ... years old.",
+        "Nice to see you again. / Nice to meet you."
+      ],
+      "topics": [
+        "班级与年级",
+        "数字",
+        "自我介绍"
+      ],
+      "grammar": [
+        "基数词 one–twelve",
+        "Class One, Grade Three：班级年级首字母大写、班在前级在后",
+        "特殊疑问词 which / how old"
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3 My family",
+      "book_pages": "26-37",
+      "knowledge": [
+        {
+          "code": "english.g3b.v1.u3.k1",
+          "point": "认读家庭成员称谓（father、aunt、grandpa 等）",
+          "pages": "28-30"
+        },
+        {
+          "code": "english.g3b.v1.u3.k2",
+          "point": "用 This is my ... / That's my ... 介绍家人",
+          "pages": "28"
+        },
+        {
+          "code": "english.g3b.v1.u3.k3",
+          "point": "用 Who's this/that? 询问人物身份",
+          "pages": "30"
+        },
+        {
+          "code": "english.g3b.v1.u3.k4",
+          "point": "区分 this（近处）与 that（远处）",
+          "pages": "28-30"
+        },
+        {
+          "code": "english.g3b.v1.u3.k5",
+          "point": "读写短文：介绍自己的家庭成员",
+          "pages": "32"
+        },
+        {
+          "code": "english.g3b.v1.u3.k6",
+          "point": "拼读：字母 i 在闭音节中读 /ɪ/（如 big、pink）",
+          "pages": "32"
+        },
+        {
+          "code": "english.g3b.v1.u3.k7",
+          "point": "故事阅读：向朋友介绍家人并表演",
+          "pages": "36-37"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "father (dad)",
+          "zh": "父亲；爸爸",
+          "core": true
+        },
+        {
+          "word": "mother (mum)",
+          "zh": "母亲；妈妈",
+          "core": true
+        },
+        {
+          "word": "baby",
+          "zh": "婴儿",
+          "core": true
+        },
+        {
+          "word": "brother",
+          "zh": "哥哥；弟弟",
+          "core": true
+        },
+        {
+          "word": "baby brother",
+          "zh": "弟弟"
+        },
+        {
+          "word": "sister",
+          "zh": "姐姐；妹妹",
+          "core": true
+        },
+        {
+          "word": "me",
+          "zh": "我",
+          "core": true
+        },
+        {
+          "word": "aunt",
+          "zh": "姑母；姨母；伯母；婶母；舅母",
+          "core": true
+        },
+        {
+          "word": "uncle",
+          "zh": "舅父；叔父；伯父；姑父；姨父",
+          "core": true
+        },
+        {
+          "word": "grandfather (grandpa)",
+          "zh": "（外）祖父；爷爷；姥爷；外公",
+          "core": true
+        },
+        {
+          "word": "grandmother (grandma)",
+          "zh": "（外）祖母；奶奶；姥姥；外婆",
+          "core": true
+        },
+        {
+          "word": "family",
+          "zh": "家，家庭",
+          "core": true
+        },
+        {
+          "word": "son",
+          "zh": "儿子"
+        },
+        {
+          "word": "meet",
+          "zh": "相遇；遇见",
+          "core": true
+        },
+        {
+          "word": "that",
+          "zh": "（指较远的人或事物）那，那个",
+          "core": true
+        },
+        {
+          "word": "daughter",
+          "zh": "女儿"
+        },
+        {
+          "word": "who",
+          "zh": "谁",
+          "core": true
+        },
+        {
+          "word": "beautiful",
+          "zh": "美丽的",
+          "core": true
+        },
+        {
+          "word": "very much",
+          "zh": "非常"
+        }
+      ],
+      "patterns": [
+        "This is my ... / That's my ...",
+        "Who's this/that? — It's my ...",
+        "Nice to meet you (too)."
+      ],
+      "topics": [
+        "家庭成员",
+        "亲属称谓",
+        "介绍家人"
+      ],
+      "grammar": [
+        "指示代词 this / that 的远近区别",
+        "特殊疑问词 who",
+        "形容词性物主代词 my 的用法"
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4 Clothes",
+      "book_pages": "42-53",
+      "knowledge": [
+        {
+          "code": "english.g3b.v1.u4.k1",
+          "point": "认读常见衣物名称（coat、dress、shorts 等）",
+          "pages": "44-46"
+        },
+        {
+          "code": "english.g3b.v1.u4.k2",
+          "point": "用 Is this/that your ...? 确认物品归属",
+          "pages": "44"
+        },
+        {
+          "code": "english.g3b.v1.u4.k3",
+          "point": "用 Yes, it is. / No, it isn't. 作答",
+          "pages": "44"
+        },
+        {
+          "code": "english.g3b.v1.u4.k4",
+          "point": "用 I can wash my ... by myself. 说自理能力",
+          "pages": "46-48"
+        },
+        {
+          "code": "english.g3b.v1.u4.k5",
+          "point": "读写短文：介绍自己如何保持衣服干净",
+          "pages": "48"
+        },
+        {
+          "code": "english.g3b.v1.u4.k6",
+          "point": "拼读：字母 o 在闭音节中读 /ɒ/（如 hot、sock）",
+          "pages": "48"
+        },
+        {
+          "code": "english.g3b.v1.u4.k7",
+          "point": "故事阅读：自己洗衣服的小故事",
+          "pages": "52-53"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "cap",
+          "zh": "（尤指男用有帽舌的）便帽，制服帽",
+          "core": true
+        },
+        {
+          "word": "coat",
+          "zh": "外套；外衣；大衣",
+          "core": true
+        },
+        {
+          "word": "shirt",
+          "zh": "（尤指男式的）衬衫",
+          "core": true
+        },
+        {
+          "word": "sweater",
+          "zh": "套头衫；套头毛衣",
+          "core": true
+        },
+        {
+          "word": "T-shirt",
+          "zh": "T恤衫"
+        },
+        {
+          "word": "dress",
+          "zh": "连衣裙",
+          "core": true
+        },
+        {
+          "word": "shorts",
+          "zh": "短裤",
+          "core": true
+        },
+        {
+          "word": "skirt",
+          "zh": "女裙",
+          "core": true
+        },
+        {
+          "word": "sock",
+          "zh": "短袜",
+          "core": true
+        },
+        {
+          "word": "trousers",
+          "zh": "裤子",
+          "core": true
+        },
+        {
+          "word": "clothes",
+          "zh": "衣服；服装",
+          "core": true
+        },
+        {
+          "word": "take",
+          "zh": "携带；拿走；取走",
+          "core": true
+        },
+        {
+          "word": "wash",
+          "zh": "洗",
+          "core": true
+        },
+        {
+          "word": "by myself",
+          "zh": "（我）独立地"
+        },
+        {
+          "word": "shoe",
+          "zh": "鞋",
+          "core": true
+        },
+        {
+          "word": "by hand",
+          "zh": "用手"
+        },
+        {
+          "word": "helpful",
+          "zh": "有用的；有帮助的",
+          "core": true
+        },
+        {
+          "word": "home",
+          "zh": "家；住所",
+          "core": true
+        }
+      ],
+      "patterns": [
+        "Is this/that your ...? — Yes, it is. / No, it isn't.",
+        "I can wash my ... by myself.",
+        "Take your ..., please."
+      ],
+      "topics": [
+        "衣物",
+        "自理与劳动",
+        "物品归属"
+      ],
+      "grammar": [
+        "一般疑问句 Is this/that ...? 及其肯定否定回答",
+        "情态动词 can + 动词原形表示能力",
+        "成对衣物常用复数：shorts、trousers、socks"
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit 5 Animals",
+      "book_pages": "54-65",
+      "knowledge": [
+        {
+          "code": "english.g3b.v1.u5.k1",
+          "point": "认读农场动物名称（cow、duck、sheep 等）",
+          "pages": "56"
+        },
+        {
+          "code": "english.g3b.v1.u5.k2",
+          "point": "认读身边小动物名称（bee、bird、rabbit 等）",
+          "pages": "58"
+        },
+        {
+          "code": "english.g3b.v1.u5.k3",
+          "point": "用 What's this/that? — It's a/an ... 问答动物",
+          "pages": "56-58"
+        },
+        {
+          "code": "english.g3b.v1.u5.k4",
+          "point": "用 Where is/are ...? 询问动物在哪里",
+          "pages": "58"
+        },
+        {
+          "code": "english.g3b.v1.u5.k5",
+          "point": "读写短文：描述几种动物的特点",
+          "pages": "60"
+        },
+        {
+          "code": "english.g3b.v1.u5.k6",
+          "point": "拼读：字母 u 在闭音节中读 /ʌ/（如 cut、duck）",
+          "pages": "60"
+        },
+        {
+          "code": "english.g3b.v1.u5.k7",
+          "point": "故事阅读：参观祖父母农场认识动物",
+          "pages": "64-65"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "chicken",
+          "zh": "鸡",
+          "core": true
+        },
+        {
+          "word": "cow",
+          "zh": "母牛；奶牛",
+          "core": true
+        },
+        {
+          "word": "duck",
+          "zh": "鸭",
+          "core": true
+        },
+        {
+          "word": "horse",
+          "zh": "马",
+          "core": true
+        },
+        {
+          "word": "sheep",
+          "zh": "绵羊",
+          "core": true
+        },
+        {
+          "word": "bee",
+          "zh": "蜜蜂",
+          "core": true
+        },
+        {
+          "word": "bird",
+          "zh": "鸟",
+          "core": true
+        },
+        {
+          "word": "fish",
+          "zh": "鱼",
+          "core": true
+        },
+        {
+          "word": "mouse",
+          "zh": "老鼠",
+          "core": true
+        },
+        {
+          "word": "pig",
+          "zh": "猪",
+          "core": true
+        },
+        {
+          "word": "rabbit",
+          "zh": "兔子",
+          "core": true
+        },
+        {
+          "word": "animal",
+          "zh": "动物",
+          "core": true
+        },
+        {
+          "word": "kid",
+          "zh": "小孩",
+          "core": true
+        },
+        {
+          "word": "here",
+          "zh": "在这里；向这里",
+          "core": true
+        },
+        {
+          "word": "right",
+          "zh": "正确的",
+          "core": true
+        },
+        {
+          "word": "where",
+          "zh": "哪里",
+          "core": true
+        },
+        {
+          "word": "tree",
+          "zh": "树；树木",
+          "core": true
+        },
+        {
+          "word": "heavy",
+          "zh": "重的；沉的",
+          "core": true
+        },
+        {
+          "word": "grass",
+          "zh": "草",
+          "core": true
+        },
+        {
+          "word": "give",
+          "zh": "给；交给",
+          "core": true
+        },
+        {
+          "word": "us",
+          "zh": "我们",
+          "core": true
+        }
+      ],
+      "patterns": [
+        "What's this/that? — It's a/an ...",
+        "Where is the ...? — It's in/on/under the ...",
+        "Give us some ..., please."
+      ],
+      "topics": [
+        "农场动物",
+        "动物特征",
+        "爱护动物"
+      ],
+      "grammar": [
+        "不定冠词 a / an 的选择",
+        "特殊疑问词 what / where",
+        "名词复数：sheep、fish 单复同形，mouse 不规则"
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Unit 6 Colours",
+      "book_pages": "66-77",
+      "knowledge": [
+        {
+          "code": "english.g3b.v1.u6.k1",
+          "point": "认读常见颜色词（red、blue、yellow 等）",
+          "pages": "68-70"
+        },
+        {
+          "code": "english.g3b.v1.u6.k2",
+          "point": "用 What colour is it? — It's ... 问答颜色",
+          "pages": "68"
+        },
+        {
+          "code": "english.g3b.v1.u6.k3",
+          "point": "用 Let's draw ... / Colour it ... 发出绘画指令",
+          "pages": "70"
+        },
+        {
+          "code": "english.g3b.v1.u6.k4",
+          "point": "读写短文：画出梦想花园并描述颜色",
+          "pages": "72"
+        },
+        {
+          "code": "english.g3b.v1.u6.k5",
+          "point": "拼读：辅音连缀 bl、br 的读音（如 black、bread）",
+          "pages": "72"
+        },
+        {
+          "code": "english.g3b.v1.u6.k6",
+          "point": "故事阅读：洗干净脏衣服的故事",
+          "pages": "76-77"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "blue",
+          "zh": "蓝色的",
+          "core": true
+        },
+        {
+          "word": "brown",
+          "zh": "棕色的；褐色的",
+          "core": true
+        },
+        {
+          "word": "green",
+          "zh": "绿色的",
+          "core": true
+        },
+        {
+          "word": "pink",
+          "zh": "粉色的",
+          "core": true
+        },
+        {
+          "word": "red",
+          "zh": "红色的",
+          "core": true
+        },
+        {
+          "word": "black",
+          "zh": "黑色的",
+          "core": true
+        },
+        {
+          "word": "orange",
+          "zh": "橙色的",
+          "core": true
+        },
+        {
+          "word": "white",
+          "zh": "白色的",
+          "core": true
+        },
+        {
+          "word": "yellow",
+          "zh": "黄色的",
+          "core": true
+        },
+        {
+          "word": "colour",
+          "zh": "（1）颜色 （2）（用颜料、 彩色笔等）为……着色",
+          "core": true
+        },
+        {
+          "word": "draw",
+          "zh": "（用铅笔、钢笔或粉笔）画",
+          "core": true
+        },
+        {
+          "word": "dream",
+          "zh": "梦想；理想"
+        },
+        {
+          "word": "garden",
+          "zh": "花园；果园；菜园",
+          "core": true
+        }
+      ],
+      "patterns": [
+        "What colour is it? — It's ...",
+        "Let's draw a ... — Colour it ...",
+        "My dream garden is ..."
+      ],
+      "topics": [
+        "颜色",
+        "绘画",
+        "梦想花园"
+      ],
+      "grammar": [
+        "颜色词既可作名词也可作形容词",
+        "祈使句 Colour it ... / Let's ...",
+        "colour 作名词（颜色）与动词（涂色）两种用法"
+      ]
+    }
+  ],
+  "gaps": [
+    "拼读规则（a/e/i/o/u 闭音节短音、bl/br 连缀）需要「看字母组合拼读/拼写」玩法，现有玩法只有整词识别与选择，没有按字母拼写或拼读练习。",
+    "Fun time 的手工与动作活动（Let's do）以及给图画涂色（Colour it ...）需要涂色/拖拽式操作，现有选择、配对类玩法覆盖不了。",
+    "Lesson 3「Read and write」要求写几句话介绍自己/家人/花园，现有 transform 只支持短答与排序，没有引导式短文写作。",
+    "Story time 要求分角色表演故事，现有 read_along 只做逐词跟读，缺分角色朗读/配音。"
+  ],
+  "notes": [
+    "与现用三年级上册同为精通版（主编苗兴伟），按精通版整理；同目录的吴欣 PEP 三下未使用。",
+    "版次：README 记为「未标修订（旧版）」，但本册后记写明依据《义务教育英语课程标准（2022 年版）》编写、词表按 2022 课标二级词标注，实为新版，建议在 README 更正。",
+    "页码：提取文字未带 PDF 分页标记，无法用 PDF 页码核对偏移 5；书页码按正文页脚印刷页码与目录（CONTENTS）互相核对，一致。",
+    "vocabulary 取自书后 Appendix 2「Vocabulary in each unit」；core=true 表示词表中加 * 的课标二级词（文字层无法区分黑体/白体）。",
+    "Unit 6 词条 colour 有两个义项（颜色；为……着色），合并为一条。"
+  ]
+}

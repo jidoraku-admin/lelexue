@@ -1,0 +1,458 @@
+{
+  "key": "math-g3b",
+  "subject": "math",
+  "volume": "三年级下册",
+  "stage": "小学",
+  "source": {
+    "file": "小学_数学_人教版_三年级_（根据2022年版课程标准修订）义务教育教科书·数学三年级下册.pdf",
+    "publisher": "人民教育出版社",
+    "edition": "2022 修订",
+    "pdf_pages": 114,
+    "page_offset": 5
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "一 生活中的运动现象",
+      "book_pages": "1-9",
+      "knowledge": [
+        {
+          "code": "math.g3b.v1.u1.k1",
+          "point": "认识轴对称图形和对称轴",
+          "pages": "2-3"
+        },
+        {
+          "code": "math.g3b.v1.u1.k2",
+          "point": "认识平移，数出平移的格数",
+          "pages": "4-5"
+        },
+        {
+          "code": "math.g3b.v1.u1.k3",
+          "point": "认识旋转现象",
+          "pages": "6-7"
+        },
+        {
+          "code": "math.g3b.v1.u1.k4",
+          "point": "在图案中找出并描述运动现象",
+          "pages": "7-9"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g3b.v1.u1.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：折纸对称：沿对称轴翻折图形，或在网格中补全另一半"
+        },
+        {
+          "knowledge": "math.g3b.v1.u1.k2",
+          "type": "新玩法",
+          "suggestion": "新玩法：网格平移：拖动图形按方向和格数平移，对应点自动连线"
+        },
+        {
+          "knowledge": "math.g3b.v1.u1.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：看图判断是平移还是旋转"
+        },
+        {
+          "knowledge": "math.g3b.v1.u1.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：在图案中选出用到的运动方式"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "二 除数是一位数的除法",
+      "book_pages": "10-38",
+      "knowledge": [
+        {
+          "code": "math.g3b.v1.u2.k1",
+          "point": "整十、整百数除以一位数的口算",
+          "pages": "10-11"
+        },
+        {
+          "code": "math.g3b.v1.u2.k2",
+          "point": "除法的估算",
+          "pages": "12-13"
+        },
+        {
+          "code": "math.g3b.v1.u2.k3",
+          "point": "笔算除法：逐位求商、写余数",
+          "pages": "15-21"
+        },
+        {
+          "code": "math.g3b.v1.u2.k4",
+          "point": "用乘法验算除法",
+          "pages": "18-19"
+        },
+        {
+          "code": "math.g3b.v1.u2.k5",
+          "point": "0除以非零数及商中间、末尾有0",
+          "pages": "22-26"
+        },
+        {
+          "code": "math.g3b.v1.u2.k6",
+          "point": "连乘、连除两步解决问题",
+          "pages": "27-33"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g3b.v1.u2.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：口算选答案"
+        },
+        {
+          "knowledge": "math.g3b.v1.u2.k2",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：估一估选出合理范围"
+        },
+        {
+          "knowledge": "math.g3b.v1.u2.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 竖式格：竖式格扩展为除法竖式，逐位填商和余数"
+        },
+        {
+          "knowledge": "math.g3b.v1.u2.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出正确的验算算式"
+        },
+        {
+          "knowledge": "math.g3b.v1.u2.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 竖式格：填商时判断哪一位要补0"
+        },
+        {
+          "knowledge": "math.g3b.v1.u2.k6",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题） + 算序笔：选出先算什么再算什么"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "三 长方形和正方形",
+      "book_pages": "39-51",
+      "knowledge": [
+        {
+          "code": "math.g3b.v1.u3.k1",
+          "point": "认识多边形与四边形",
+          "pages": "39-40"
+        },
+        {
+          "code": "math.g3b.v1.u3.k2",
+          "point": "长方形、正方形的边和角的特征",
+          "pages": "40-42"
+        },
+        {
+          "code": "math.g3b.v1.u3.k3",
+          "point": "周长的含义",
+          "pages": "43"
+        },
+        {
+          "code": "math.g3b.v1.u3.k4",
+          "point": "长方形、正方形周长的计算",
+          "pages": "44-47"
+        },
+        {
+          "code": "math.g3b.v1.u3.k5",
+          "point": "拼组图形使周长最短或最长",
+          "pages": "45-49"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g3b.v1.u3.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出四边形或多边形"
+        },
+        {
+          "knowledge": "math.g3b.v1.u3.k2",
+          "type": "复用",
+          "suggestion": "复用 角卡拼搭（angle）：用直角卡检验四个角"
+        },
+        {
+          "knowledge": "math.g3b.v1.u3.k3",
+          "type": "复用",
+          "suggestion": "复用 条块搭长度（length）：用条块绕图形一周量出周长"
+        },
+        {
+          "knowledge": "math.g3b.v1.u3.k4",
+          "type": "复用",
+          "suggestion": "复用 条块搭长度（length）：用条块拼出长和宽，求周长"
+        },
+        {
+          "knowledge": "math.g3b.v1.u3.k5",
+          "type": "新玩法",
+          "suggestion": "新玩法：拼图周长：拖动小正方形拼图，实时显示周长"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "四 图形的面积",
+      "book_pages": "52-64",
+      "knowledge": [
+        {
+          "code": "math.g3b.v1.u4.k1",
+          "point": "面积的含义与比较面积大小",
+          "pages": "52-53"
+        },
+        {
+          "code": "math.g3b.v1.u4.k2",
+          "point": "平方厘米、平方分米、平方米",
+          "pages": "54-55"
+        },
+        {
+          "code": "math.g3b.v1.u4.k3",
+          "point": "长方形、正方形的面积计算",
+          "pages": "56-57"
+        },
+        {
+          "code": "math.g3b.v1.u4.k4",
+          "point": "相邻面积单位的进率与换算",
+          "pages": "58-60"
+        },
+        {
+          "code": "math.g3b.v1.u4.k5",
+          "point": "区分周长和面积",
+          "pages": "61-64"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g3b.v1.u4.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：铺方格：拖面积单位方块铺满图形，数出面积"
+        },
+        {
+          "knowledge": "math.g3b.v1.u4.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：为物体选择合适的面积单位"
+        },
+        {
+          "knowledge": "math.g3b.v1.u4.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：铺方格：拖面积单位方块铺满图形，数出面积"
+        },
+        {
+          "knowledge": "math.g3b.v1.u4.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：选出正确的换算结果"
+        },
+        {
+          "knowledge": "math.g3b.v1.u4.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断问题求周长还是面积"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "五 数据的收集与整理",
+      "book_pages": "65-76",
+      "knowledge": [
+        {
+          "code": "math.g3b.v1.u5.k1",
+          "point": "用画正字等方法收集记录数据",
+          "pages": "65-66"
+        },
+        {
+          "code": "math.g3b.v1.u5.k2",
+          "point": "用统计表整理数据",
+          "pages": "66-68"
+        },
+        {
+          "code": "math.g3b.v1.u5.k3",
+          "point": "按数据大小分段整理",
+          "pages": "69-72"
+        },
+        {
+          "code": "math.g3b.v1.u5.k4",
+          "point": "根据统计结果作简单分析",
+          "pages": "70-76"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g3b.v1.u5.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：计票器：逐个出现的事件用画正字计数"
+        },
+        {
+          "knowledge": "math.g3b.v1.u5.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：根据统计表回答问题"
+        },
+        {
+          "knowledge": "math.g3b.v1.u5.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：分组装箱：把数据卡拖入各分段箱子，整理成统计表"
+        },
+        {
+          "knowledge": "math.g3b.v1.u5.k4",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：根据数据选出合理建议"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "六 年、月、日的秘密",
+      "book_pages": "77-85",
+      "knowledge": [
+        {
+          "code": "math.g3b.v1.u6.k1",
+          "point": "年、月、日的关系与大月小月",
+          "pages": "77-79"
+        },
+        {
+          "code": "math.g3b.v1.u6.k2",
+          "point": "平年和闰年",
+          "pages": "78-79"
+        },
+        {
+          "code": "math.g3b.v1.u6.k3",
+          "point": "24时计时法与普通计时法互换",
+          "pages": "80-82"
+        },
+        {
+          "code": "math.g3b.v1.u6.k4",
+          "point": "计算简单的经过时间",
+          "pages": "80-82"
+        },
+        {
+          "code": "math.g3b.v1.u6.k5",
+          "point": "制作年历，认识二十四节气",
+          "pages": "82-85"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g3b.v1.u6.k1",
+          "type": "新玩法",
+          "suggestion": "新玩法：拳头记月：点指关节判断大月小月"
+        },
+        {
+          "knowledge": "math.g3b.v1.u6.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：判断年份是平年还是闰年"
+        },
+        {
+          "knowledge": "math.g3b.v1.u6.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：拨钟：拖动时针分针，两种计时法对照显示"
+        },
+        {
+          "knowledge": "math.g3b.v1.u6.k4",
+          "type": "复用",
+          "suggestion": "复用 apply_choice（2★应用题）：根据作息表算经过时间"
+        },
+        {
+          "knowledge": "math.g3b.v1.u6.k5",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：按年历回答问题"
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "七 小数的初步认识",
+      "book_pages": "86-94",
+      "knowledge": [
+        {
+          "code": "math.g3b.v1.u7.k1",
+          "point": "认识一位小数，与十分之几对应",
+          "pages": "86-88"
+        },
+        {
+          "code": "math.g3b.v1.u7.k2",
+          "point": "用元角分和长度单位理解小数",
+          "pages": "87-89"
+        },
+        {
+          "code": "math.g3b.v1.u7.k3",
+          "point": "小数的大小比较",
+          "pages": "89-90"
+        },
+        {
+          "code": "math.g3b.v1.u7.k4",
+          "point": "简单的小数加法和减法",
+          "pages": "90-92"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g3b.v1.u7.k1",
+          "type": "复用",
+          "suggestion": "复用 分块拼分数（fraction）：用十等分条表示十分之几和一位小数"
+        },
+        {
+          "knowledge": "math.g3b.v1.u7.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 刻度尺：在刻度尺上读出几点几米"
+        },
+        {
+          "knowledge": "math.g3b.v1.u7.k3",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：两个小数比大小"
+        },
+        {
+          "knowledge": "math.g3b.v1.u7.k4",
+          "type": "复用",
+          "suggestion": "复用 observe_choice + 竖式格：小数点对齐后列竖式计算"
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "title": "复习与关联",
+      "book_pages": "95-105",
+      "knowledge": [
+        {
+          "code": "math.g3b.v1.u8.k1",
+          "point": "整理本学期的数与运算、常见的量",
+          "pages": "95-99"
+        },
+        {
+          "code": "math.g3b.v1.u8.k2",
+          "point": "整理图形与运动、周长和面积",
+          "pages": "99-101"
+        },
+        {
+          "code": "math.g3b.v1.u8.k3",
+          "point": "数学广角：用集合图解决重叠问题",
+          "pages": "102-104"
+        }
+      ],
+      "play_types": [
+        {
+          "knowledge": "math.g3b.v1.u8.k1",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关） + 回看册：回看各单元错题"
+        },
+        {
+          "knowledge": "math.g3b.v1.u8.k2",
+          "type": "复用",
+          "suggestion": "复用 observe_choice（选择题闯关）：综合选择题"
+        },
+        {
+          "knowledge": "math.g3b.v1.u8.k3",
+          "type": "新玩法",
+          "suggestion": "新玩法：韦恩圈：把名单卡拖进两个重叠圈，找出重复部分"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "面积概念与长方形面积：现有条块搭长度只处理一维长度，需新做「铺方格」二维面积玩法。",
+    "轴对称、平移：现有玩法没有网格内翻折和平移操作，需新做折纸对称与网格平移。",
+    "时间与计时法：需可拨动的钟面玩法，现有工具没有钟面。",
+    "重叠问题的集合图：需拖入两个重叠圈的韦恩图玩法。"
+  ],
+  "notes": [
+    "页码核对：目录所列各单元首页与正文页码逐一核对，偏移均为 5。（P1 在 PDF 第 6 页。）",
+    "知识点页码按正文小节估计，单元内细分为粗略值。",
+    "2022 修订版本册单元编排与旧版不同：含「年、月、日的秘密」「复习与关联」，重叠问题并入复习与关联。"
+  ]
+}
