@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../core/common_texts.dart';
 import 'rest_reminder.dart';
 
 class RestReminderBanner extends StatefulWidget {
@@ -40,11 +41,11 @@ class _RestReminderBannerState extends State<RestReminderBanner> {
     return Card(
       key: const Key('rest-reminder'),
       child: ListTile(
-        title: const Text('已经学了约 20 分钟，看看远处，休息一下眼睛吧。'),
+        title: const CommonText('restReminder'),
         trailing: TextButton(
           key: const Key('rest-reminder-dismiss'),
           onPressed: () => setState(_rest.dismiss),
-          child: const Text('知道了'),
+          child: const CommonText('restReminderDismiss'),
         ),
       ),
     );

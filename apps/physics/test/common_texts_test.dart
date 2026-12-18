@@ -9,6 +9,12 @@ void main() {
     expect(s, isNotEmpty);
   });
 
+  test('休息提示与跳过文案可从数据读取', () async {
+    for (final k in ['restReminder', 'restReminderDismiss', 'conceptSkip']) {
+      expect(await loadCommonText(k), isNotEmpty);
+    }
+  });
+
   test('缺键与坏格式抛 FormatException', () {
     expect(
       () => parseCommonText('{"texts":{}}', 'levelLoadFailed'),
