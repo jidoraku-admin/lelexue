@@ -33,6 +33,7 @@ const hubTextKeys = [
   'firstClearLabel',
   'badgePreviewLabel',
   'lampMascotLabel',
+  'lessonNumberedTitle',
 ];
 
 class HubTexts {
