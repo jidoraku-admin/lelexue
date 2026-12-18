@@ -154,8 +154,8 @@ void main() {
       for (final w in json['words'] as List) (w as Map)['en'] as String,
     ];
     expect(audit.wordsWithoutModelAudio(words, audioKeys), [
-      'face', 'hair', 'eye', 'ear', 'nose', 'mouth', 'long', 'short', 'big', //
-      'small', 'tall', "let's", 'OK', 'his', 'he', 'or', 'her', 'are',
+      'face', 'hair', 'eye', 'ear', 'nose', 'mouth', 'long', 'small', //
+      "let's", 'OK', 'his', 'he', 'or', 'her', 'are',
     ]);
   });
 
@@ -167,10 +167,9 @@ void main() {
       for (final w in json['words'] as List) (w as Map)['en'] as String,
     ];
     expect(audit.wordsWithoutModelAudio(words, audioKeys), [
-      'milk', 'water', 'tea', 'juice', 'cola', 'apple', 'banana', 'orange', //
+      'milk', 'water', 'tea', 'juice', 'cola', 'apple', 'banana', //
       'grape', 'lemon', 'drink', 'fruit', 'buy', 'some', 'too', 'tomorrow',
-      'like', 'yes', 'no', 'want', 'make', 'say', 'ice cream', 'candy',
-      'they', 'bad',
+      'yes', 'no', 'want', 'make', 'say', 'ice cream', 'candy', 'they', 'bad',
     ]);
   });
 
@@ -182,7 +181,7 @@ void main() {
       for (final w in json['words'] as List) (w as Map)['en'] as String,
     ];
     expect(audit.wordsWithoutModelAudio(words, audioKeys), [
-      'cake', 'bread', 'rice', 'noodle', 'soup', 'egg', 'chicken', 'fish', //
+      'cake', 'bread', 'rice', 'noodle', 'soup', 'egg', 'chicken', //
       'tomato', 'potato', 'food', 'but', 'hungry', 'dinner', 'need',
       'vegetable', 'tomatoes with eggs', 'What about ...?',
     ]);
