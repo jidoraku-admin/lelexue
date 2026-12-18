@@ -1,0 +1,219 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u03",
+ "itemType": "judge_passage",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u03.jp001",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Tom: What's this?\nAmy: It's a rabbit.\nAmy 说这是什么？"
+   },
+   "options": [
+    {
+     "text": "兔子"
+    },
+    {
+     "text": "老虎"
+    },
+    {
+     "text": "熊猫"
+    },
+    {
+     "text": "小鸟"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "rabbit 是兔子。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.jp002",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k002"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Amy: Look! It's an elephant.\nBen: It's big!\n他们看到了什么？"
+   },
+   "options": [
+    {
+     "text": "一头大象"
+    },
+    {
+     "text": "一只兔子"
+    },
+    {
+     "text": "一条鱼"
+    },
+    {
+     "text": "一只猫"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Amy 说 It's an elephant.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.jp003",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k003"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Amy: Do you have a pet?\nBen: Yes, I do. I have a fish.\nBen 有什么宠物？"
+   },
+   "options": [
+    {
+     "text": "一条鱼"
+    },
+    {
+     "text": "一只猫"
+    },
+    {
+     "text": "一只狗"
+    },
+    {
+     "text": "没有宠物"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Ben 说 I have a fish.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.jp004",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k004"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Tom: Do you have a dog?\nSam: No, I don't. I have a cat.\nSam 有狗吗？"
+   },
+   "options": [
+    {
+     "text": "没有"
+    },
+    {
+     "text": "有"
+    },
+    {
+     "text": "不知道"
+    },
+    {
+     "text": "有两只"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Sam 说 No, I don't.，没有狗。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.jp005",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Amy: I like tigers.\nBen: I like lions.\nTom: I have a fox.\n谁养了狐狸？"
+   },
+   "options": [
+    {
+     "text": "Tom"
+    },
+    {
+     "text": "Amy"
+    },
+    {
+     "text": "Ben"
+    },
+    {
+     "text": "都没有"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Tom 说 I have a fox.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  }
+ ]
+}

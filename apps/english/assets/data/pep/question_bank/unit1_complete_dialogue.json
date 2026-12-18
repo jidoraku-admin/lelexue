@@ -1,0 +1,165 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u01",
+ "itemType": "complete_dialogue",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u01.cd001",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Hello!\nB: ____"
+   },
+   "options": [
+    {
+     "text": "Hi!"
+    },
+    {
+     "text": "Bye!"
+    },
+    {
+     "text": "Goodbye!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "别人对你打招呼，你也用 Hi 或 Hello 回应；Bye 和 Goodbye 是再见。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u01.cd002",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: What's your name?\nB: ____"
+   },
+   "options": [
+    {
+     "text": "I'm Lily."
+    },
+    {
+     "text": "Hi!"
+    },
+    {
+     "text": "Goodbye!"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答名字用 I'm + 名字。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u01.cd003",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Nice to meet you.\nB: ____"
+   },
+   "options": [
+    {
+     "text": "Nice to meet you, too."
+    },
+    {
+     "text": "Goodbye, too."
+    },
+    {
+     "text": "I'm Amy, too."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "别人说 Nice to meet you.，你说 Nice to meet you, too. 回应。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u01.cd004",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: My friend has no pencil.\nB: I ____."
+   },
+   "options": [
+    {
+     "text": "share"
+    },
+    {
+     "text": "smile"
+    },
+    {
+     "text": "bye"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "朋友没有铅笔，可以 share 分享给他。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  }
+ ]
+}
