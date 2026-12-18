@@ -2,6 +2,7 @@
 //
 // 题库文件为 S-13 契约 v1；本文件把 [BankItem] 转换成各关界面使用的题目对象。
 // Dart 常量题库已删除，题目只在 JSON 中维护。
+import '../core/common_texts.dart';
 import '../core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -207,7 +208,7 @@ class _Ch01LoaderState extends State<Ch01Loader> {
           appBar: AppBar(),
           body: Center(
             child: snapshot.hasError
-                ? const Text('题目数据读取失败，请稍后再试。')
+                ? const QuestionLoadFailedText()
                 : const CircularProgressIndicator(),
           ),
         );
