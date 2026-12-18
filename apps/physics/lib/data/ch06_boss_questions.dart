@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show AssetBundle;
 
+import '../core/common_texts.dart';
 import '../core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -142,7 +143,7 @@ class _Ch06BossLoaderState extends State<Ch06BossLoader> {
           appBar: AppBar(),
           body: Center(
             child: snapshot.hasError
-                ? const Text('题目数据读取失败，请稍后再试。')
+                ? const QuestionLoadFailedText()
                 : const CircularProgressIndicator(),
           ),
         );

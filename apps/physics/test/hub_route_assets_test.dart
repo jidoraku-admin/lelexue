@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/core/common_texts.dart';
 import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
@@ -45,7 +46,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('赛道测速：刻度尺读数'));
     await tester.pumpAndSettle();
-    expect(find.text('题目数据读取失败，请稍后再试。'), findsNothing);
+    expect(find.byType(QuestionLoadFailedText), findsNothing);
     expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
   });
 

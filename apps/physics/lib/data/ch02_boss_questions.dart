@@ -1,6 +1,7 @@
 // 第二章 Boss 题目读取（PH-204，决定 0024、0034）。
 //
 // 题库文件为 S-13 契约 v1（assets/data/ch02-boss.json）；备用题以 params.role = reserve 标记。
+import '../core/common_texts.dart';
 import '../core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -130,7 +131,7 @@ class _Ch02BossLoaderState extends State<Ch02BossLoader> {
           appBar: AppBar(),
           body: Center(
             child: snapshot.hasError
-                ? const Text('题目数据读取失败，请稍后再试。')
+                ? const QuestionLoadFailedText()
                 : const CircularProgressIndicator(),
           ),
         );
