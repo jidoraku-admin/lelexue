@@ -36,15 +36,18 @@ class TextbookLesson {
 
 /// 一个单元：序号与课。
 class TextbookUnit {
-  const TextbookUnit(this.no, this.lessons);
+  const TextbookUnit(this.no, this.lessons, [this.thumb]);
 
   factory TextbookUnit.fromJson(Map<String, dynamic> json) =>
       TextbookUnit(json['unit'] as int, [
         for (final l in (json['lessons'] as List).cast<Map<String, dynamic>>())
           TextbookLesson.fromJson(l),
-      ]);
+      ], json['thumb'] as String?);
 
   final int no;
+
+  /// 单元缩略图相对路径（相对册目录，toc.json 的 thumb；缺省为 null，CH-71）。
+  final String? thumb;
   final List<TextbookLesson> lessons;
 
   /// 本单元全部剧情章号。
@@ -134,12 +137,25 @@ class TextbookToc {
     return '第 $chapter 章 · 剧情';
   }
 
+  /// 单元缩略图资源键（先带包前缀再不带）；目录没写 thumb 时为空列表，调用方回退 [fallbackThumbAsset]。
+  List<String> thumbAssetKeys(int unit) {
+    final t = this.unit(unit)?.thumb;
+    if (t == null || t.isEmpty) return const [];
+    return [
+      'packages/lelexue_chinese/assets/$edition/$volume/$t',
+      'assets/$edition/$volume/$t',
+    ];
+  }
+
   /// 资源键：先带包前缀（hub 依赖引用），再不带。
   static List<String> assetKeys(String edition, String volume) => [
     'packages/lelexue_chinese/assets/$edition/$volume/toc.json',
     'assets/$edition/$volume/toc.json',
   ];
 }
+
+/// 缺图回退的学科插画（翻开的书）。
+const fallbackThumbAsset = 'assets/art/book.svg';
 
 const _cnNumerals = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 

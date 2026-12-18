@@ -161,3 +161,8 @@
 | story/ch10/10-6.svg | CN-U8-A-006 | 朝阳升起，小芽与司马光并肩站在桥上 |
 
 说明：SVG 1280×720，图内无文字、无闪烁（静图）；沿用第 1 章画风；只表现勇气与互助，不画落水、受伤、危险场面（0043）。图中人物依定稿正文取司马光（脚本表中「小石」为旧稿，以 CH-RV-76 定稿正文为准）。配音音频待 CI 以 Piper 生成（清单 docs/data/chinese-story-ch10-voice-manifest.json），音频入库前不登记 voice/ch10。
+
+## CH-71 视觉 v2 单元缩略图（#4，S-43-73 定稿）
+
+依据：docs/architecture/shared/ui-visual-v2.md §4。工具 = Claude Sonnet 5.5，直接手写 SVG；原创，不搬课本插图（0003/0012）；生成日期 2026-12-18；`authored_by` = `ai`；人工修改 = 否；图内无文字。
+单元缩略图在 assets/tongbian/g3a/art/unit/u1～u8.svg（64×64，由 toc.json 的 `thumb` 引用）：u1 校园屋舍、u2 秋叶、u3 童话小屋精灵、u4 魔法瓶、u5 小鸟与草地、u6 海与帆船、u7 小草与自然、u8 红心与星。book.svg 为缺图回退用的翻开的书。

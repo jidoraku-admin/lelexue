@@ -30,7 +30,8 @@
       3
      ]
     }
-   ]
+   ],
+   "thumb": "art/unit/u1.svg"
   },
   {
    "unit": 2,
@@ -57,7 +58,8 @@
      "title": "听听，秋的声音",
      "stories": []
     }
-   ]
+   ],
+   "thumb": "art/unit/u2.svg"
   },
   {
    "unit": 3,
@@ -79,7 +81,8 @@
      "title": "小狗学叫",
      "stories": []
     }
-   ]
+   ],
+   "thumb": "art/unit/u3.svg"
   },
   {
    "unit": 4,
@@ -101,7 +104,8 @@
      "title": "一块奶酪",
      "stories": []
     }
-   ]
+   ],
+   "thumb": "art/unit/u4.svg"
   },
   {
    "unit": 5,
@@ -118,7 +122,8 @@
      "title": "金色的草地",
      "stories": []
     }
-   ]
+   ],
+   "thumb": "art/unit/u5.svg"
   },
   {
    "unit": 6,
@@ -145,7 +150,8 @@
      "title": "香港，璀璨的明珠",
      "stories": []
     }
-   ]
+   ],
+   "thumb": "art/unit/u6.svg"
   },
   {
    "unit": 7,
@@ -167,7 +173,8 @@
      "title": "读不完的大书",
      "stories": []
     }
-   ]
+   ],
+   "thumb": "art/unit/u7.svg"
   },
   {
    "unit": 8,
@@ -194,7 +201,8 @@
      "title": "一个粗瓷大碗",
      "stories": []
     }
-   ]
+   ],
+   "thumb": "art/unit/u8.svg"
   }
  ]
 }
