@@ -1,0 +1,165 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u06",
+ "itemType": "complete_dialogue",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u06.cd001",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: How many cats?\nB: ____"
+   },
+   "options": [
+    {
+     "text": "I see three."
+    },
+    {
+     "text": "It's blue."
+    },
+    {
+     "text": "Hello."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问数量要回答数字。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u06.cd002",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: How many flowers?\nB: I ____ six."
+   },
+   "options": [
+    {
+     "text": "see"
+    },
+    {
+     "text": "am"
+    },
+    {
+     "text": "is"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "我看见用 I see。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u06.cd003",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: One, two, ____.\nB: Four!"
+   },
+   "options": [
+    {
+     "text": "three"
+    },
+    {
+     "text": "five"
+    },
+    {
+     "text": "ten"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "two 后面是 three。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u06.cd004",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Seven, eight, ____.\nB: Ten!"
+   },
+   "options": [
+    {
+     "text": "nine"
+    },
+    {
+     "text": "one"
+    },
+    {
+     "text": "four"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "8 后面是 9。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  }
+ ]
+}

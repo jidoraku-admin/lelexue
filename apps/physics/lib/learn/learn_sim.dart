@@ -1,5 +1,6 @@
 // 学习关「sim」屏（PH-IN-15）：把第一章观测关的斜面小车模拟前移为只读学习屏。
 // 只读：不判星、不产生掌握事件，不调用任何进度回调；原观测关页面与判星逻辑不变。
+import '../core/common_texts.dart';
 import '../core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
@@ -46,7 +47,10 @@ class _LearnSimViewState extends State<LearnSimView> {
       future: f,
       builder: (context, snap) {
         if (snap.hasError) {
-          return const Text('演示读取失败，可直接看下一屏。', key: Key('learn-sim-error'));
+          return const KeyedSubtree(
+            key: Key('learn-sim-error'),
+            child: CommonText('learnSimError'),
+          );
         }
         final data = snap.data;
         if (data == null) return const LinearProgressIndicator();
@@ -57,7 +61,7 @@ class _LearnSimViewState extends State<LearnSimView> {
           key: const Key('learn-sim'),
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('调一调${s.conditionLabel}，再点「播放模拟」，看用时怎么变。'),
+            CommonText('learnSimHint', args: {'condition': s.conditionLabel}),
             Slider(
               key: const Key('learn-sim-slider'),
               min: 0,
@@ -67,10 +71,17 @@ class _LearnSimViewState extends State<LearnSimView> {
               label: ui['levelTemplate'].toString().replaceAll('{n}', '${trial.level}'),
               onChanged: (v) => setState(() => _index = v.round()),
             ),
-            Text(
+            KeyedSubtree(
               key: const Key('learn-sim-readout'),
-              '第 ${trial.level} 档：路程 ${trial.distanceM} m，'
-              '用时 ${trial.timeS} s，平均速度 ${trial.speedMps.toStringAsFixed(2)} m/s',
+              child: CommonText(
+                'learnSimReadout',
+                args: {
+                  'level': '${trial.level}',
+                  'distance': '${trial.distanceM}',
+                  'time': '${trial.timeS}',
+                  'speed': trial.speedMps.toStringAsFixed(2),
+                },
+              ),
             ),
             ObservationSimView(
               trial: trial,

@@ -1,4 +1,5 @@
 // 第四章「光的折射」观测关整关流程（PH-405）：先预测偏折方向，再拖拽拼光路，结算 2★。
+import 'core/common_texts.dart';
 import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 
@@ -26,7 +27,6 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
   static String get _ttlName => PhysicsCatalog.current.unit(4).lessons[3].title;
 
   /// 数据读不到时取不到 texts，使用这条兜底提示。
-  static const _loadFailedFallback = '关卡数据读取失败，请稍后再试。';
   static String get _title => PhysicsCatalog.current.unit(4).lessons[3].title;
   RefractionData? _data;
   Object? _error;
@@ -73,7 +73,7 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
     if (_error != null) {
       return Scaffold(
         appBar: AppBar(title: Text(_title)),
-        body: const Center(child: Text(_loadFailedFallback)),
+        body: const Center(child: LevelLoadFailedText()),
       );
     }
     final d = _data;

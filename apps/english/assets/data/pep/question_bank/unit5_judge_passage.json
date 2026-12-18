@@ -1,0 +1,177 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u05",
+ "itemType": "judge_passage",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u05.jp001",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Tom: What colour is it?\nAmy: It's white.\nAmy 说它是什么颜色？"
+   },
+   "options": [
+    {
+     "text": "白色"
+    },
+    {
+     "text": "黑色"
+    },
+    {
+     "text": "蓝色"
+    },
+    {
+     "text": "橙色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "white 是白色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.jp002",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k002"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Amy: What colour is it?\nBen: It's orange.\nAmy: I like orange.\nAmy 喜欢什么颜色？"
+   },
+   "options": [
+    {
+     "text": "橙色"
+    },
+    {
+     "text": "蓝色"
+    },
+    {
+     "text": "黑色"
+    },
+    {
+     "text": "白色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Amy 说 I like orange.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.jp003",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Amy: I like pink.\nBen: I like brown.\nTom: I like purple.\n谁喜欢紫色？"
+   },
+   "options": [
+    {
+     "text": "Tom"
+    },
+    {
+     "text": "Amy"
+    },
+    {
+     "text": "Ben"
+    },
+    {
+     "text": "都不是"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Tom 说 I like purple.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.jp004",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k004"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Amy: Look at the rainbow.\nAmy: I see red, orange and yellow.\nAmy 在看什么？"
+   },
+   "options": [
+    {
+     "text": "彩虹"
+    },
+    {
+     "text": "一只猫"
+    },
+    {
+     "text": "一棵树"
+    },
+    {
+     "text": "一本书"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Amy 在看 rainbow（彩虹）并说出颜色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  }
+ ]
+}
