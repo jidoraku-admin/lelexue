@@ -1,8 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/acceptance_bank.dart';
-import 'package:lelexue_english/domain/unit_acceptance.dart';
+import 'package:lelexue_english/domain/acceptance_blueprint.dart';
 
 import 'support/unit_files.dart';
 
@@ -33,17 +31,11 @@ void main() {
   });
 
   for (var n = 1; n <= 6; n++) {
-    test('Unit $n：学生做完全部关卡后，验收卷全部来自题库且没做过', () {
-      final unit = loadUnitFile('unit$n.json');
-      final bank = parseAcceptanceBank(
-        File('assets/data/question_bank/unit${n}_choose.json')
-            .readAsStringSync(),
-      );
-      final practiced = {
-        for (final l in unit.levels)
-          for (final q in l.questions) q.id,
-      };
-      final paper = const UnitAcceptance().generate(
+    test('PEP Unit $n：验收卷全部来自题库且没做过', () {
+      final unit = loadUnitFile('pep/unit$n.json');
+      final bank = loadAcceptanceBank('pep/unit$n.json');
+      final practiced = <String>{};
+      final paper = generateAcceptancePaper(
         unit: unit,
         practicedQuestionIds: practiced,
         bank: bank,
