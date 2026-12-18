@@ -1,0 +1,177 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u01",
+ "itemType": "judge_passage",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u01.jp001",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k001"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Tom: Hi, Amy!\nAmy: Hello, Tom!\n他们在做什么？"
+   },
+   "options": [
+    {
+     "text": "打招呼"
+    },
+    {
+     "text": "说再见"
+    },
+    {
+     "text": "问名字"
+    },
+    {
+     "text": "分享东西"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "两人互相说 Hi 和 Hello，是在打招呼。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u01.jp002",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k002"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Mike: What's your name?\nSam: I'm Sam.\nSam 做了什么？"
+   },
+   "options": [
+    {
+     "text": "说出自己的名字"
+    },
+    {
+     "text": "和朋友告别"
+    },
+    {
+     "text": "问别人的名字"
+    },
+    {
+     "text": "夸别人"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Sam 回答 I'm Sam.，说出了自己的名字。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u01.jp003",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k003"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Amy: Hi, I'm Amy.\nBen: Hi, I'm Ben. Nice to meet you.\nAmy: Nice to meet you, too.\n他们是第一次见面吗？"
+   },
+   "options": [
+    {
+     "text": "是，他们刚认识"
+    },
+    {
+     "text": "不是，他们是老朋友"
+    },
+    {
+     "text": "不知道"
+    },
+    {
+     "text": "他们在告别"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "两人互相介绍并说 Nice to meet you，说明刚认识。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u01.jp004",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Amy: I smile.\nBen: I listen.\nSam: I help.\n谁在认真听别人说话？"
+   },
+   "options": [
+    {
+     "text": "Ben"
+    },
+    {
+     "text": "Amy"
+    },
+    {
+     "text": "Sam"
+    },
+    {
+     "text": "都不是"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "listen 是听，Ben 说 I listen.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  }
+ ]
+}

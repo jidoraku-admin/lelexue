@@ -1,0 +1,129 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u06",
+ "itemType": "transform",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u06.tr001",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 What colour? 改成问数量（用 How many）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "How many?"
+    ]
+   },
+   "explanation": {
+    "text": "问数量用 How many?。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u06.tr002",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 I see three. 改成：我看见五个（用 five）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "I see five."
+    ]
+   },
+   "explanation": {
+    "text": "换上 five。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u06.tr003",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "写出 four 后面的数字单词。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "five"
+    ]
+   },
+   "explanation": {
+    "text": "four 是 4，后面是 five（5）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u06.tr004",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "写出 nine 后面的数字单词。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "ten"
+    ]
+   },
+   "explanation": {
+    "text": "nine 是 9，后面是 ten（10）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  }
+ ]
+}

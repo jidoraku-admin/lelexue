@@ -1,0 +1,129 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u04",
+ "itemType": "transform",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u04.tr001",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 Look at the tree. 改成看花（用 flower）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "Look at the flower."
+    ]
+   },
+   "explanation": {
+    "text": "换上 flower。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.tr002",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 I like the tree. 改成：我喜欢草（用 grass）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "I like the grass."
+    ]
+   },
+   "explanation": {
+    "text": "换上 grass，句型不变。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u04.tr003",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 It's tall. 改成：它是矮的（用 short）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "It's short."
+    ]
+   },
+   "explanation": {
+    "text": "tall 的反义词是 short。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.tr004",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 It's green. 改成：它是红色的（用 red）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "It's red."
+    ]
+   },
+   "explanation": {
+    "text": "换上 red。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  }
+ ]
+}

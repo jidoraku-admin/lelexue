@@ -1,0 +1,177 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u06",
+ "itemType": "judge_passage",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u06.jp001",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k001"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Amy: How many birds?\nBen: I see five.\nBen 看到几只鸟？"
+   },
+   "options": [
+    {
+     "text": "5"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "7"
+    },
+    {
+     "text": "10"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "five 是 5。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u06.jp002",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k002"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Tom: How many?\nAmy: I see eight.\nTom: Wow!\nAmy 看到几个？"
+   },
+   "options": [
+    {
+     "text": "8"
+    },
+    {
+     "text": "6"
+    },
+    {
+     "text": "9"
+    },
+    {
+     "text": "10"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "eight 是 8。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u06.jp003",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k003"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Amy: One, two, three.\nBen: Four, five, six.\nBen 数到了几？"
+   },
+   "options": [
+    {
+     "text": "6"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "5"
+    },
+    {
+     "text": "10"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Ben 数到 six（6）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u06.jp004",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u06.k004"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Ben: Seven, eight, nine, ten.\nAmy: Ten is big!\n这些数字中最大的是？"
+   },
+   "options": [
+    {
+     "text": "ten"
+    },
+    {
+     "text": "seven"
+    },
+    {
+     "text": "eight"
+    },
+    {
+     "text": "nine"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "ten（10）最大。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit6.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  }
+ ]
+}

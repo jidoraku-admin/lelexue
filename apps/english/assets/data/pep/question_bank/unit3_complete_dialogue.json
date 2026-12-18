@@ -1,0 +1,204 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u03",
+ "itemType": "complete_dialogue",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u03.cd001",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: What's this?\nB: It's a ____."
+   },
+   "options": [
+    {
+     "text": "dog"
+    },
+    {
+     "text": "Hi"
+    },
+    {
+     "text": "yes"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答 It's a + 动物名。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.cd002",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: What's this?\nB: It's ____ elephant."
+   },
+   "options": [
+    {
+     "text": "an"
+    },
+    {
+     "text": "a"
+    },
+    {
+     "text": "the"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "elephant 以元音开头，前面用 an。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.cd003",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Do you have a pet?\nB: ____"
+   },
+   "options": [
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Yes, it is."
+    },
+    {
+     "text": "It's a cat."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Do you have ...? 用 Yes, I do. 回答。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.cd004",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Do you have a rabbit?\nB: No, I ____."
+   },
+   "options": [
+    {
+     "text": "don't"
+    },
+    {
+     "text": "do"
+    },
+    {
+     "text": "isn't"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "否定回答用 No, I don't.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.cd005",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: I like pandas.\nB: ____"
+   },
+   "options": [
+    {
+     "text": "I like pandas, too."
+    },
+    {
+     "text": "Goodbye, panda."
+    },
+    {
+     "text": "It's a panda."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "表示我也喜欢，可以说 I like ... too。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  }
+ ]
+}

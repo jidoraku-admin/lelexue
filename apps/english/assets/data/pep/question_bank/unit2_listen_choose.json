@@ -1,0 +1,406 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u02",
+ "itemType": "listen_choose",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u02.lc001",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "mother",
+    "text": "听一听，这是家里的谁？"
+   },
+   "options": [
+    {
+     "text": "妈妈"
+    },
+    {
+     "text": "爸爸"
+    },
+    {
+     "text": "姐姐"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "mother 是妈妈。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u02.lc002",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "grandfather",
+    "text": "听一听，这是家里的谁？"
+   },
+   "options": [
+    {
+     "text": "爷爷或外公"
+    },
+    {
+     "text": "奶奶或外婆"
+    },
+    {
+     "text": "叔叔"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "grandfather 是爷爷或外公，grandpa 是它的口语说法。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u02.lc003",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Nice to meet you.",
+    "text": "听一听，见到新朋友的家人时可以说这句吗？"
+   },
+   "options": [
+    {
+     "text": "可以"
+    },
+    {
+     "text": "不可以"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "初次见面都可以说 Nice to meet you.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u02.lc004",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "family",
+    "text": "听一听，这个词是什么意思？"
+   },
+   "options": [
+    {
+     "text": "家庭；家人"
+    },
+    {
+     "text": "朋友"
+    },
+    {
+     "text": "老师"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "family 是家庭或家人。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u02.lc005",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "this",
+    "text": "听一听，这个词表示什么？"
+   },
+   "options": [
+    {
+     "text": "这个"
+    },
+    {
+     "text": "那个"
+    },
+    {
+     "text": "你的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "this 是这个，指离自己近的东西。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.lc006",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "that",
+    "text": "听一听，指远处的东西时用哪个词？"
+   },
+   "options": [
+    {
+     "text": "that"
+    },
+    {
+     "text": "this"
+    },
+    {
+     "text": "my"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "that 是那个，指远处的东西。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.lc007",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Yes, it is.",
+    "text": "听一听，这句话表示什么？"
+   },
+   "options": [
+    {
+     "text": "是的"
+    },
+    {
+     "text": "不是"
+    },
+    {
+     "text": "再见"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Yes, it is. 是肯定回答。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.lc008",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "brother",
+    "text": "听一听，这个词是什么意思？"
+   },
+   "options": [
+    {
+     "text": "兄弟"
+    },
+    {
+     "text": "姐妹"
+    },
+    {
+     "text": "朋友"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "brother 是兄弟。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.lc009",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "big",
+    "text": "听一听，这个词是什么意思？"
+   },
+   "options": [
+    {
+     "text": "大的"
+    },
+    {
+     "text": "小的"
+    },
+    {
+     "text": "新的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "big 是大的。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.lc010",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "baby",
+    "text": "听一听，这个词是什么意思？"
+   },
+   "options": [
+    {
+     "text": "婴儿"
+    },
+    {
+     "text": "朋友"
+    },
+    {
+     "text": "老师"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "baby 是婴儿，I have a baby sister. 是我有一个婴儿妹妹。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  }
+ ]
+}
