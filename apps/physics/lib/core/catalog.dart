@@ -50,6 +50,7 @@ class CatalogUnit {
     required this.reviewTitle,
     required this.bossPage,
     required this.bossTitle,
+    this.thumb = '',
   });
   final String code;
   final String title;
@@ -68,6 +69,9 @@ class CatalogUnit {
   final String reviewTitle;
   final String bossPage;
   final String bossTitle;
+
+  /// 单元缩略图（相对本册资源根目录，如 `art/ch01.svg`）；空表示未登记，显示学科主插画。
+  final String thumb;
 }
 
 class PhysicsCatalog {
@@ -168,6 +172,7 @@ class PhysicsCatalog {
           reviewTitle: (u['review'] as Map)['title'] as String,
           bossPage: (u['boss'] as Map)['page'] as String,
           bossTitle: (u['boss'] as Map)['title'] as String,
+          thumb: (u['thumb'] as String?) ?? '',
         ),
     ];
     return PhysicsCatalog._(
@@ -178,6 +183,18 @@ class PhysicsCatalog {
       units,
       legacyProgress: legacyProgress,
     );
+  }
+
+  /// 学科主插画（缺图回退，S-58-d 出正式版前的兜底）。
+  static const subjectArt = 'assets/art/subject.svg';
+
+  /// 单元缩略图的完整资源路径；目录未登记缩略图时回退学科主插画。
+  /// [exists] 供调用方按资源清单判断文件是否存在，缺文件同样回退。
+  String thumbAsset(int chapter, {bool Function(String path)? exists}) {
+    final t = unit(chapter).thumb;
+    if (t.isEmpty) return subjectArt;
+    final path = '$root$t';
+    return (exists == null || exists(path)) ? path : subjectArt;
   }
 
   int get unitCount => units.length;
