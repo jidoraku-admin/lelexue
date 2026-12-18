@@ -1,4 +1,3 @@
-import 'package:lelexue_english/data/english_edition.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -15,7 +14,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'support/unit_files.dart';
 
 void main() {
-  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() {
@@ -59,7 +57,7 @@ void main() {
     });
     await tester.pumpWidget(const LelexueEnglishApp());
     await tester.pumpAndSettle(const Duration(seconds: 1));
-    await tester.tap(find.text('Unit 1 Greetings'));
+    await tester.tap(find.text('Unit 1 Making friends'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await tester.pumpAndSettle(const Duration(seconds: 1));
@@ -74,7 +72,7 @@ void main() {
       find.byKey(const ValueKey<String>('collection-album')),
       findsOneWidget,
     );
-    final total = loadUnitFile('unit1.json').knowledgePoints.length;
+    final total = loadUnitFile('pep/unit1.json').knowledgePoints.length;
     expect(find.text('已点亮 0/$total（彩色 0）'), findsOneWidget);
 
     await tester.tap(find.text('徽章'));
@@ -97,7 +95,7 @@ void main() {
 
   testWidgets('Boss 通过后可开一次宝箱，开启后不能再开，装饰进入已拥有', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    final unit = loadUnitFile('unit1.json');
+    final unit = loadUnitFile('pep/unit1.json');
     final boss = unit.levels.firstWhere((l) => l.isBoss);
     final progress = Progress(stars: {boss.id: 2});
 

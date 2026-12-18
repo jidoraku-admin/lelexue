@@ -1,4 +1,3 @@
-import 'package:lelexue_english/data/english_edition.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -12,7 +11,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// 第 1 单元完整流程：地图 → 认词 → 句型 → 运用 → 单元 Boss（逐关首次全对通关）。
 void main() {
-  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() {
@@ -30,12 +28,12 @@ void main() {
       'english.firstExperience.done.v1': true,
     });
     final unit = const UnitLoader().parse(
-      File('assets/data/unit1.json').readAsStringSync(),
+      File('assets/data/pep/unit1.json').readAsStringSync(),
     );
 
     await tester.pumpWidget(const LelexueEnglishApp());
     await tester.pumpAndSettle(const Duration(seconds: 1));
-    await tester.tap(find.text('Unit 1 Greetings'));
+    await tester.tap(find.text('Unit 1 Making friends'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await tester.pumpAndSettle(const Duration(seconds: 1));

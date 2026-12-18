@@ -1,4 +1,3 @@
-import 'package:lelexue_english/data/english_edition.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -10,7 +9,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// EN-T-214：宝箱得到的装饰出现在首页（单元地图）。
 void main() {
-  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() {
@@ -30,7 +28,7 @@ void main() {
     });
     await tester.pumpWidget(const LelexueEnglishApp());
     await tester.pumpAndSettle(const Duration(seconds: 1));
-    await tester.tap(find.text('Unit 1 Greetings'));
+    await tester.tap(find.text('Unit 1 Making friends'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await tester.pumpAndSettle(const Duration(seconds: 1));

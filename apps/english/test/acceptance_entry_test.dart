@@ -1,4 +1,3 @@
-import 'package:lelexue_english/data/english_edition.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -12,7 +11,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'support/unit_files.dart';
 
 void main() {
-  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() {
@@ -31,7 +29,7 @@ void main() {
     });
     await tester.pumpWidget(const LelexueEnglishApp());
     await tester.pumpAndSettle(const Duration(seconds: 1));
-    await tester.tap(find.text('Unit 1 Greetings'));
+    await tester.tap(find.text('Unit 1 Making friends'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await tester.pumpAndSettle(const Duration(seconds: 1));
@@ -50,7 +48,7 @@ void main() {
 
     expect(
       find.text(
-        '单元验收（还差 ${loadUnitFile('unit1.json').knowledgePoints.length} 个知识点达到 2★）',
+        '单元验收（还差 ${loadUnitFile('pep/unit1.json').knowledgePoints.length} 个知识点达到 2★）',
       ),
       findsOneWidget,
     );

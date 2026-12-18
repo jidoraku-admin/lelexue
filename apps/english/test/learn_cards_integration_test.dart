@@ -1,4 +1,3 @@
-import 'package:lelexue_english/data/english_edition.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -20,7 +19,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 // 讲解卡接入测试（EN-T-208）：main.dart → 单元地图 → 讲解卡页；关卡答错出现错因卡。
 void main() {
-  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   TestWidgetsFlutterBinding.ensureInitialized();
   SpeechPlayer.enabled = false;
 
@@ -60,8 +58,8 @@ void main() {
 
   testWidgets('从 main.dart 进入 Unit 1 地图可打开讲解卡页', (t) async {
     await t.pumpWidget(const LelexueEnglishApp());
-    await pumpUntil(t, find.text('Unit 1 Greetings'));
-    await t.tap(find.text('Unit 1 Greetings'));
+    await pumpUntil(t, find.text('Unit 1 Making friends'));
+    await t.tap(find.text('Unit 1 Making friends'));
     await t.pumpAndSettle(const Duration(seconds: 1));
     await t.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await pumpUntil(t, find.byKey(const ValueKey<String>('unit-menu')));
@@ -144,8 +142,8 @@ void main() {
 
   testWidgets('讲解卡页进入跟读：无麦克风权限时提示且不影响学习', (t) async {
     await t.pumpWidget(const LelexueEnglishApp());
-    await pumpUntil(t, find.text('Unit 1 Greetings'));
-    await t.tap(find.text('Unit 1 Greetings'));
+    await pumpUntil(t, find.text('Unit 1 Making friends'));
+    await t.tap(find.text('Unit 1 Making friends'));
     await t.pumpAndSettle(const Duration(seconds: 1));
     await t.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await pumpUntil(t, find.byKey(const ValueKey<String>('unit-menu')));

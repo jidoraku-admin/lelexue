@@ -1,4 +1,3 @@
-import 'package:lelexue_english/data/english_edition.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -10,7 +9,6 @@ import 'package:lelexue_english/domain/unit_loader.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() {
@@ -29,14 +27,14 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'english.firstExperience.done.v1': true,
     });
-    final source = File('assets/data/unit1.json').readAsStringSync();
+    final source = File('assets/data/pep/unit1.json').readAsStringSync();
     final unit = const UnitLoader().parse(source);
     final level = unit.levels.first;
 
     await tester.pumpWidget(const LelexueEnglishApp());
     await tester.pumpAndSettle(const Duration(seconds: 1));
-    expect(find.text('Unit 1 Greetings'), findsOneWidget);
-    await tester.tap(find.text('Unit 1 Greetings'));
+    expect(find.text('Unit 1 Making friends'), findsOneWidget);
+    await tester.tap(find.text('Unit 1 Making friends'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.byKey(const ValueKey<String>('open-unit-overview')));
     await tester.pumpAndSettle(const Duration(seconds: 1));
