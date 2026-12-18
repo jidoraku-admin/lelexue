@@ -1,3 +1,4 @@
+import 'support/lamp_texts_fixture.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -16,7 +17,7 @@ int _wrongIndex(ChoiceQuestion q) => List.generate(q.options.length, (i) => i)
     .firstWhere((i) => i != q.correctIndex);
 
 Future<void> _open(WidgetTester tester, ChoiceLevel level) =>
-    tester.pumpWidget(MaterialApp(home: ChoiceLevelPage(level: level)));
+    tester.pumpWidget(MaterialApp(home: ChoiceLevelPage(lampTexts: testLampTexts, level: level)));
 
 Future<void> _pick(WidgetTester tester, int i) async {
   await tester.tap(find.byKey(Key('choice-option-$i')));

@@ -1,3 +1,4 @@
+import 'support/lamp_texts_fixture.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/choice_level_page.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
@@ -18,7 +19,7 @@ void main() {
     var n = 0;
     await t.pumpWidget(
       MaterialApp(
-        home: ChoiceLevelPage(level: level, onFinished: () => n++),
+        home: ChoiceLevelPage(lampTexts: testLampTexts, level: level, onFinished: () => n++),
       ),
     );
     await t.tap(find.text('乙'));
