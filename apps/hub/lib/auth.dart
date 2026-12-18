@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -44,11 +45,11 @@ class AuthException implements Exception {
   final String code;
 
   String get message => switch (code) {
-        'invalid_credentials' => '登录名或口令不对',
-        'locked' => '失败次数太多，请 15 分钟后再试',
-        'bad_request' => '请填写登录名和口令',
-        _ => '网络不通，请稍后再试',
-      };
+    'invalid_credentials' => '登录名或口令不对',
+    'locked' => '失败次数太多，请 15 分钟后再试',
+    'bad_request' => '请填写登录名和口令',
+    _ => '网络不通，请稍后再试',
+  };
 
   @override
   String toString() => 'AuthException($code)';
@@ -66,8 +67,14 @@ abstract class AuthClient {
 }
 
 class HttpAuthClient implements AuthClient {
-  HttpAuthClient({required this.baseUrl, http.Client? client})
-      : _client = client ?? http.Client();
+  HttpAuthClient({
+    required this.baseUrl,
+    http.Client? client,
+    this.timeout = const Duration(seconds: 15),
+  }) : _client = client ?? http.Client();
+
+  /// 登录请求超时（S-57-a）；超时按网络错误处理。
+  final Duration timeout;
 
   /// 例如 `/api/identity`。
   final String baseUrl;
@@ -81,12 +88,17 @@ class HttpAuthClient implements AuthClient {
   }) async {
     final http.Response res;
     try {
-      res = await _client.post(
-        Uri.parse('$baseUrl/login'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(
-            {'type': type, 'loginName': loginName, 'password': password}),
-      );
+      res = await _client
+          .post(
+            Uri.parse('$baseUrl/login'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'type': type,
+              'loginName': loginName,
+              'password': password,
+            }),
+          )
+          .timeout(timeout);
     } catch (_) {
       throw const AuthException('network');
     }
@@ -97,14 +109,18 @@ class HttpAuthClient implements AuthClient {
       } catch (_) {}
       throw AuthException(code);
     }
-    final m = jsonDecode(res.body) as Map<String, dynamic>;
-    return AuthSession(
-      userId: UserId(m['userId'] as String),
-      kind: m['kind'] == 'PARENT' ? AuthKind.parent : AuthKind.student,
-      sessionToken: m['sessionToken'] as String,
-      expiresAt: m['expiresAt'] as String?,
-      stage: _parseStage(m['stage']),
-    );
+    try {
+      final m = jsonDecode(res.body) as Map<String, dynamic>;
+      return AuthSession(
+        userId: UserId(m['userId'] as String),
+        kind: m['kind'] == 'PARENT' ? AuthKind.parent : AuthKind.student,
+        sessionToken: m['sessionToken'] as String,
+        expiresAt: m['expiresAt'] as String?,
+        stage: _parseStage(m['stage']),
+      );
+    } catch (_) {
+      throw const AuthException('network');
+    }
   }
 
   @override

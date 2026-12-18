@@ -21,8 +21,10 @@ class LoginStatusBar extends StatelessWidget {
           color: Theme.of(context).colorScheme.surfaceContainerHighest,
           child: Row(
             children: [
-              Icon(s == null ? Icons.person_outline : Icons.verified_user,
-                  size: 18),
+              Icon(
+                s == null ? Icons.person_outline : Icons.verified_user,
+                size: 18,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -57,19 +59,21 @@ class LoginStatusBar extends StatelessWidget {
 }
 
 Future<void> showLoginDialog(
-        BuildContext context, AuthController auth, String type) =>
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(type == 'parent' ? '家长登录' : '学生登录'),
-        content: LoginForm(
-          auth: auth,
-          type: type,
-          onSuccess: () => Navigator.of(dialogContext).pop(),
-          onCancel: () => Navigator.of(dialogContext).pop(),
-        ),
-      ),
-    );
+  BuildContext context,
+  AuthController auth,
+  String type,
+) => showDialog<void>(
+  context: context,
+  builder: (dialogContext) => AlertDialog(
+    title: Text(type == 'parent' ? '家长登录' : '学生登录'),
+    content: LoginForm(
+      auth: auth,
+      type: type,
+      onSuccess: () => Navigator.of(dialogContext).pop(),
+      onCancel: () => Navigator.of(dialogContext).pop(),
+    ),
+  ),
+);
 
 /// 登录表单（登录名、口令、错误提示、登录按钮）。
 /// 弹窗与学科入口的登录页共用；登录成功后调用 [onSuccess]。
@@ -120,11 +124,14 @@ class _LoginFormState extends State<LoginForm> {
       if (!mounted) return;
       setState(() => _busy = false);
       widget.onSuccess?.call();
-    } on AuthException catch (e) {
+    } catch (e) {
+      // 任何异常都恢复按钮并给提示（S-57-a）。
       if (mounted) {
         setState(() {
           _busy = false;
-          _error = e.message;
+          _error = e is AuthException
+              ? e.message
+              : const AuthException('network').message;
         });
       }
     }
@@ -151,9 +158,11 @@ class _LoginFormState extends State<LoginForm> {
         if (_error != null)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: Text(_error!,
-                key: const Key('login-error'),
-                style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            child: Text(
+              _error!,
+              key: const Key('login-error'),
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
           ),
         const SizedBox(height: 16),
         Row(
@@ -168,7 +177,7 @@ class _LoginFormState extends State<LoginForm> {
             FilledButton(
               key: const Key('login-submit'),
               onPressed: _busy ? null : _submit,
-              child: const Text('登录'),
+              child: Text(_busy ? '登录中' : '登录'),
             ),
           ],
         ),
@@ -226,11 +235,7 @@ class _SubjectLoginPageState extends State<SubjectLoginPage> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
-                LoginForm(
-                  key: ValueKey(_type),
-                  auth: widget.auth,
-                  type: _type,
-                ),
+                LoginForm(key: ValueKey(_type), auth: widget.auth, type: _type),
                 const SizedBox(height: 8),
                 TextButton(
                   key: const Key('subject-login-switch'),
