@@ -28,6 +28,7 @@ import 'legal_page.dart';
 import 'parent_login_page.dart';
 import 'parent_overview_page.dart';
 import 'student_admin_page.dart';
+import 'unit_thumb.dart';
 import 'student_login_page.dart';
 import 'lesson_list_page.dart';
 import '../domain/unlock_all.dart';
@@ -418,7 +419,7 @@ class _UnitTile extends StatelessWidget {
   ) {
     return ListTile(
       minTileHeight: 56,
-      leading: const CircleAvatar(child: Icon(Icons.menu_book)),
+      leading: UnitThumb(asset: entry.thumb),
       title: Text(
         '${entry.code} ${entry.title}',
         style: const TextStyle(fontSize: 16),
