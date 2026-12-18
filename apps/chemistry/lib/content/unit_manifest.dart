@@ -64,6 +64,7 @@ class UnitManifestEntry {
     required this.title,
     required this.questionSets,
     this.experiments = const [],
+    this.thumbnail,
   });
 
   final int unit;
@@ -72,7 +73,17 @@ class UnitManifestEntry {
 
   /// 本单元的新实验交互入口；没有则为空。
   final List<UnitExperimentEntry> experiments;
+
+  /// 单元缩略图相对路径（相对本册 assets 根，如 images/units/unit01.svg）；缺省用学科主插画。
+  final String? thumbnail;
+
+  /// 缩略图完整资源路径；清单没给时回退学科主插画（视觉 v2 §4）。
+  String get thumbnailAssetPath =>
+      chemistryAssetPath(thumbnail ?? chemistryMainIllustration);
 }
+
+/// 学科主插画（相对本册 assets 根），单元缺图时的回退图。
+const String chemistryMainIllustration = 'images/chemistry_main.svg';
 
 /// 解析单元清单；格式不合法时抛出 FormatException。
 List<UnitManifestEntry> parseUnitManifest(String raw) {
@@ -150,12 +161,17 @@ List<UnitManifestEntry> parseUnitManifest(String raw) {
       }
       experiments.add(UnitExperimentEntry(id: id, kind: kind, label: label));
     }
+    final thumb = u['thumbnail'];
+    if (thumb != null && thumb is! String) {
+      throw FormatException('单元 $unit 的 thumbnail 必须是字符串');
+    }
     result.add(
       UnitManifestEntry(
         unit: unit,
         title: title,
         questionSets: entries,
         experiments: experiments,
+        thumbnail: thumb as String?,
       ),
     );
   }
