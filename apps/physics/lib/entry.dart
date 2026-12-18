@@ -295,7 +295,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           ),
         );
       case SliceLevel.p2:
-        return Ch01Loader(builder: (_, q) => P2SpeedPage(questions: q.p2));
+        return Ch01Loader(
+          builder: (_, q) => P2SpeedPage(questions: q.p2, texts: q.p2Texts),
+        );
       case SliceLevel.p3:
         return Ch01Loader(builder: (_, q) => P3UniformPage(questions: q.p3));
       case SliceLevel.p4:

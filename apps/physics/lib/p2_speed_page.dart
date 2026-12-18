@@ -1,7 +1,7 @@
 // 第一章 P2「测量小车的平均速度」页面：输入「数值 + 单位」，用 speed_answer.dart 判题。
 import 'core/catalog.dart';
-import 'package:material_ui/material_ui.dart';
 
+import 'package:material_ui/material_ui.dart';
 
 import 'concept/concept_player.dart';
 import 'story/story_data.dart';
@@ -12,9 +12,12 @@ import 'core/speed_answer.dart';
 import 'p2_speed_questions.dart';
 
 class P2SpeedPage extends StatefulWidget {
-  const P2SpeedPage({super.key, required this.questions});
+  const P2SpeedPage({super.key, required this.questions, required this.texts});
 
   final List<SpeedQuestion> questions;
+
+  /// 页面文案，来自 ch01-p2-speed.json 的 texts（PH-IN-24）；{name} 占位符按 [_t] 的 args 替换。
+  final Map<String, String> texts;
 
   @override
   State<P2SpeedPage> createState() => _P2SpeedPageState();
@@ -25,6 +28,13 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
   final List<bool> _results = [];
   int _index = 0;
   SpeedJudgement? _last;
+
+  /// 取文案并代入占位符。
+  String _t(String key, [Map<String, Object> args = const {}]) {
+    var t = widget.texts[key] ?? '';
+    args.forEach((k, v) => t = t.replaceAll('{$k}', '$v'));
+    return t;
+  }
 
   bool get _finished => _index >= widget.questions.length;
 
@@ -104,20 +114,13 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     });
   }
 
-  static String feedbackFor(SpeedJudgement j) {
-    switch (j) {
-      case SpeedJudgement.correct:
-        return '回答正确。灯灯：「v = s / t，单位也写对了！」';
-      case SpeedJudgement.wrongValue:
-        return '灯灯：「单位对了，再算一下：路程 ÷ 时间。」';
-      case SpeedJudgement.wrongUnit:
-        return '灯灯：「这不是速度的单位哦，试试 m/s 或 km/h。」';
-      case SpeedJudgement.missingUnit:
-        return '灯灯：「别忘了写单位，例如 m/s。」';
-      case SpeedJudgement.unparsable:
-        return '请按「数值 单位」的格式输入，例如 0.30 m/s。';
-    }
-  }
+  String feedbackFor(SpeedJudgement j) => _t(switch (j) {
+    SpeedJudgement.correct => 'feedbackCorrect',
+    SpeedJudgement.wrongValue => 'feedbackWrongValue',
+    SpeedJudgement.wrongUnit => 'feedbackWrongUnit',
+    SpeedJudgement.missingUnit => 'feedbackMissingUnit',
+    SpeedJudgement.unparsable => 'feedbackUnparsable',
+  });
 
   bool get _answered => _last != null && _last != SpeedJudgement.unparsable;
 
@@ -125,22 +128,24 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(1).title} · 平均速度（P2）'),
+        title: Text(
+          _t('title', {'unit': PhysicsCatalog.current.unit(1).title}),
+        ),
         actions: [
           TextButton(
             key: const Key('concept-k2-open'),
             onPressed: _openConcept,
-            child: const Text('看讲解动画'),
+            child: Text(_t('conceptK2')),
           ),
           TextButton(
             key: const Key('concept-k4-open'),
             onPressed: _openSpeedConcept,
-            child: const Text('看速度'),
+            child: Text(_t('conceptK4')),
           ),
           TextButton(
             key: const Key('concept-k6-open'),
             onPressed: _openInclineConcept,
-            child: const Text('看斜面测速'),
+            child: Text(_t('conceptK6')),
           ),
         ],
       ),
@@ -158,7 +163,7 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '第 ${_index + 1} / ${widget.questions.length} 题',
+          _t('progress', {'n': _index + 1, 'total': widget.questions.length}),
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: 8),
@@ -168,9 +173,9 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
           key: const Key('p2-answer'),
           controller: _controller,
           enabled: !_answered,
-          decoration: const InputDecoration(
-            labelText: '答案（数值 + 单位）',
-            hintText: '例如 0.30 m/s',
+          decoration: InputDecoration(
+            labelText: _t('answerLabel'),
+            hintText: _t('answerHint'),
           ),
         ),
         const SizedBox(height: 12),
@@ -185,9 +190,9 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
           ),
         const Spacer(),
         if (_answered)
-          FilledButton(onPressed: _next, child: const Text('下一题'))
+          FilledButton(onPressed: _next, child: Text(_t('next')))
         else
-          FilledButton(onPressed: _submit, child: const Text('确认')),
+          FilledButton(onPressed: _submit, child: Text(_t('confirm'))),
       ],
     );
   }
@@ -198,16 +203,16 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('本关结束：答对 $correct / ${_results.length}'),
+        Text(_t('summary', {'correct': correct, 'total': _results.length})),
         const SizedBox(height: 8),
-        Text(passed ? '已通关。' : '未通关：需正确率 ≥80% 且不少于 5 题。'),
+        Text(_t(passed ? 'passed' : 'failed')),
         const SizedBox(height: 8),
         Text(settlementText(kind: MasteryKind.application, results: _results)),
         const SizedBox(height: 16),
         if (Navigator.canPop(context))
           FilledButton(
             onPressed: () => Navigator.of(context).pop(passed),
-            child: const Text('返回观测区'),
+            child: Text(_t('back')),
           ),
       ],
     );

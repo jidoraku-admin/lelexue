@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/unlocked_storage.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_physics/p2_speed_page.dart';
 
@@ -25,7 +26,9 @@ void main() {
   testWidgets('从入口进入 P2 并答对第一题', (tester) async {
     // 闯关顺序：P2 需先通过 P1，这里直接测试 P2 页面本身。
     await tester.pumpWidget(
-      MaterialApp(home: P2SpeedPage(questions: p2SpeedQuestions)),
+      MaterialApp(
+        home: P2SpeedPage(questions: p2SpeedQuestions, texts: ch01.p2Texts),
+      ),
     );
     expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
 
@@ -42,7 +45,9 @@ void main() {
 
   testWidgets('P2 漏写单位时提示，不进入下一题', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(home: P2SpeedPage(questions: p2SpeedQuestions)),
+      MaterialApp(
+        home: P2SpeedPage(questions: p2SpeedQuestions, texts: ch01.p2Texts),
+      ),
     );
 
     await tester.enterText(find.byKey(const Key('p2-answer')), '0.5');
@@ -95,8 +100,10 @@ void main() {
       await tester.scrollUntilVisible(f, 300);
       await tester.tap(f);
       await tester.pumpAndSettle();
-      expect(find.byWidgetPredicate((w) => w.runtimeType.toString() == c.$2),
-          findsOneWidget);
+      expect(
+        find.byWidgetPredicate((w) => w.runtimeType.toString() == c.$2),
+        findsOneWidget,
+      );
     });
   }
 
@@ -104,8 +111,11 @@ void main() {
     for (final title in ['第一章 复习', '第六章 复习']) {
       await tester.pumpWidget(_app(onExit: () {}));
       final btn = find.text('$title：间隔复习');
-      await tester.scrollUntilVisible(btn, 200,
-          scrollable: find.byType(Scrollable).first);
+      await tester.scrollUntilVisible(
+        btn,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.ensureVisible(btn);
       await tester.pumpAndSettle();
       await tester.tap(btn);
