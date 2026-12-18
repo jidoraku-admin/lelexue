@@ -5,6 +5,7 @@
 // 只做本地判定与展示，不发布掌握度事件；eventId 与去重由数据平台发布时处理。
 // 3★ 需要间隔复习通过，待 F10（复习卡与复习关）接入后再判定。
 
+import '../hub_texts.dart';
 import 'mastery_rules.dart';
 
 /// 本关题型对应的星级：识别类最高判 1★，应用类判 2★。
@@ -42,12 +43,15 @@ String settlementText({
   required List<bool> results,
 }) {
   final stars = starsEarned(kind: kind, results: results);
+  // 文案读自 hub-ui.json（PH-IN-24）；入口加载前为空串。
+  final t = HubTexts.cached;
+  if (t == null) return '';
   switch (kind) {
     case MasteryKind.recognition:
-      return stars >= 1 ? '本关达到 1★（识别）。' : '未达到 1★（识别）：需正确率 ≥80% 且不少于 5 题。';
+      return t[stars >= 1 ? 'settleRecogPass' : 'settleRecogFail'];
     case MasteryKind.application:
       return stars == 2
-          ? '本关达到 2★（应用），获得经验 $physicsLevel2Experience（同一知识点仅首次发放）。'
-          : '未达到 2★（应用）：需正确率 ≥80% 且不少于 5 题。';
+          ? t.fill('settleAppPass', {'exp': physicsLevel2Experience})
+          : t['settleAppFail'];
   }
 }
