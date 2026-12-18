@@ -1,6 +1,11 @@
 {
   "id": "ch01-concept-k",
   "note": "第一章概念动画 K1～K6 占位镜头表（PH-101-d、PH-102-c 等，决定 0052：矩形加文字标注）；依据 docs/product/physics-ch1-storyboard-k*.md。PH-IN-24 E3 自 lib/concept/k*_shots.dart 移出。",
+  "shotTexts": {
+    "artLabel": "{state} 画面：{scene}",
+    "placeholderLabel": "{state} 占位画面：{scene}",
+    "placeholderTag": "占位 {state}"
+  },
   "segments": [
     {
       "id": "K1",

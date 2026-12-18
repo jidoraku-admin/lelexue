@@ -1,0 +1,1 @@
+[{"id": "PH-RV-119", "title": "换版本只换数据验收（0053、0082）：复制一份 assets/<版本>/<册>/ 只改目录与内容，不改任何 .dart，测试全绿且入口列出新册单元与课；核对 apps/physics/docs/hardcoded-textbook-audit-2026-12-17.md 与 textbook-hardcode-audit-2026-12-17.md 所列项均已处理或注明保留理由", "lane": "物理-278", "status": "未开始"}]

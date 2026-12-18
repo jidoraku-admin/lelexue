@@ -1,6 +1,11 @@
 {
   "id": "ch06-story-gem",
   "note": "第六章动画故事「宝石称重」占位数据（PH-605）；分镜依据 docs/product/physics-ch6-new-gameplay-design.md 第 3.3 节；美术与配音待 S-41，现按 0050 用占位。视觉健康（0043）：无闪烁；水面与宝石光泽缓入缓出 0.5 秒以上，单段高亮至多 3 次。",
+  "shotTexts": {
+    "artLabel": "{state} 画面：{scene}",
+    "placeholderLabel": "{state} 占位画面：{scene}",
+    "placeholderTag": "占位 {state}"
+  },
   "segments": [
     {
       "id": "M1",
