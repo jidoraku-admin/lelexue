@@ -6,6 +6,7 @@ import '../ch01_observation.dart';
 import '../ch01_observation_page.dart';
 import 'learn_data.dart';
 import 'learn_sim.dart';
+import 'learn_texts.dart';
 
 class LearnLessonPage extends StatefulWidget {
   const LearnLessonPage({
@@ -15,6 +16,7 @@ class LearnLessonPage extends StatefulWidget {
     this.initialScreen = 0,
     this.onLearned,
     this.simBuilder,
+    this.texts,
   });
 
   final String title;
@@ -29,6 +31,9 @@ class LearnLessonPage extends StatefulWidget {
   /// 按 simId 给出只读模拟页（观测页前移为学习屏；不判星、不产生掌握事件）。
   final Widget Function(String simId)? simBuilder;
 
+  /// 界面文案；为空则读取 learn/ui.json。
+  final LearnTexts? texts;
+
   @override
   State<LearnLessonPage> createState() => _LearnLessonPageState();
 }
@@ -38,6 +43,8 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
   int? _picked;
   bool _notified = false;
   bool _replayHint = false;
+  LearnTexts? _tx;
+  Object? _txError;
 
   LearnScreen get _s => widget.lesson.screens[_i];
 
@@ -60,18 +67,37 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
   @override
   void initState() {
     super.initState();
+    _tx = widget.texts;
+    if (_tx == null) {
+      loadLearnTexts().then((t) {
+        if (mounted) setState(() => _tx = t);
+      }).catchError((Object e) {
+        if (mounted) setState(() => _txError = e);
+      });
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeFinish());
   }
 
   @override
   Widget build(BuildContext context) {
+    final tx = _tx;
+    if (tx == null) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(
+          child: _txError == null
+              ? const CircularProgressIndicator()
+              : const Icon(Icons.error_outline),
+        ),
+      );
+    }
     final total = widget.lesson.screens.length;
     final s = _s;
     final isLast = _i == total - 1;
     final checkOpen =
         s.type == LearnScreenType.check && _picked != s.check!.answer;
     return Scaffold(
-      appBar: AppBar(title: Text('学：${widget.title}')),
+      appBar: AppBar(title: Text(tx.fill('lessonTitle', {'title': widget.title}))),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 840),
@@ -81,32 +107,32 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  '第 ${_i + 1} / $total 屏',
+                  tx.fill('progress', {'n': _i + 1, 'total': total}),
                   key: const Key('learn-progress'),
                 ),
                 const SizedBox(height: 12),
                 if (_replayHint)
-                  const Text('再看一遍这一屏，再来试试。', key: Key('learn-replay-hint')),
-                Expanded(child: SingleChildScrollView(child: _body(s))),
+                  Text(tx['replayHint'], key: const Key('learn-replay-hint')),
+                Expanded(child: SingleChildScrollView(child: _body(s, tx))),
                 Row(
                   children: [
                     TextButton(
                       key: const Key('learn-prev'),
                       onPressed: _i > 0 ? () => _go(_i - 1) : null,
-                      child: const Text('上一屏'),
+                      child: Text(tx['prev']),
                     ),
                     const Spacer(),
                     if (isLast)
                       FilledButton(
                         key: const Key('learn-done'),
                         onPressed: () => Navigator.of(context).maybePop(),
-                        child: const Text('学完了'),
+                        child: Text(tx['done']),
                       )
                     else if (!checkOpen)
                       FilledButton(
                         key: const Key('learn-next'),
                         onPressed: () => _go(_i + 1),
-                        child: const Text('下一屏'),
+                        child: Text(tx['next']),
                       ),
                   ],
                 ),
@@ -118,7 +144,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
     );
   }
 
-  Widget _body(LearnScreen s) {
+  Widget _body(LearnScreen s, LearnTexts tx) {
     const big = TextStyle(fontSize: 20, height: 1.5);
     switch (s.type) {
       case LearnScreenType.check:
@@ -147,21 +173,21 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                 ),
               ),
             if (_picked == c.answer)
-              const Text('答对了！', key: Key('learn-check-ok')),
+              Text(tx['checkOk'], key: const Key('learn-check-ok')),
           ],
         );
       case LearnScreenType.keypoints:
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('本节要点', style: big),
+            Text(tx['keypointsTitle'], style: big),
             for (final p in s.keyPoints)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text('• $p', style: big),
               ),
             const SizedBox(height: 12),
-            const Text('已收入知识卡册。', key: Key('learn-card-earned')),
+            Text(tx['cardEarned'], key: const Key('learn-card-earned')),
           ],
         );
       case LearnScreenType.card:
@@ -199,7 +225,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(builder: (_) => b(id)),
                 ),
-                child: const Text('动手试一试'),
+                child: Text(tx['trySim']),
               ),
             ] else if (id != null) ...[
               const SizedBox(height: 12),
