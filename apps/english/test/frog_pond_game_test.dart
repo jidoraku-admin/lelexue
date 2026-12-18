@@ -28,13 +28,20 @@ Future<void> settleUntil(WidgetTester tester, Finder finder) async {
   }
 }
 
-const _assetPath = 'assets/data/unit1.json';
+const _assetPath = 'assets/data/pep/unit1.json';
 
 /// 读出页面顶部"找：xxx"里的中文，再从单元词表里找到对应的英文。
-String currentTargetEn(Unit unit) {
+String currentTargetEn(Unit unit) => currentTargetCandidates(unit).first;
+
+/// 同一中文释义可能对应多个英文词（如 bye / goodbye），返回荷叶上全部候选。
+List<String> currentTargetCandidates(Unit unit) {
   final header = find.textContaining('找：').evaluate().first.widget as Text;
   final zh = header.data!.replaceFirst('找：', '');
-  return unit.words.firstWhere((w) => shortMeaning(w.zh) == zh).en;
+  final onPad = padWords(unit);
+  return [
+    for (final w in unit.words)
+      if (shortMeaning(w.zh) == zh && onPad.contains(w.en)) w.en,
+  ];
 }
 
 /// 荷叶上当前显示的全部英文单词。
@@ -87,7 +94,10 @@ void main() {
     final target = currentTargetEn(unit!);
     final words = padWords(unit);
     expect(words, contains(target));
-    expect(words.length, 6);
+    expect(words.length, lessThanOrEqualTo(6));
+    expect(words.length, greaterThan(1));
+    // 一局目标数 = min(10, 词数-1)，不写死词数。
+    final goal = unit.words.length - 1 < 10 ? unit.words.length - 1 : 10;
     final before = {for (final w in words) w: tester.getTopLeft(find.text(w))};
     await tester.pump(const Duration(seconds: 20));
     for (final w in words) {
@@ -103,16 +113,25 @@ void main() {
     expect(lives(), 2);
     expect(currentTargetEn(unit), target);
 
-    // 3. 点对：得分、进度前进。
-    await tapWord(tester, target);
+    // 3. 点对：得分、进度前进（释义重复时 target 取到的未必是本局目标，故逐个候选试）。
+    for (final c in currentTargetCandidates(unit)) {
+      await tapWord(tester, c);
+      if (find.textContaining('进度 1/').evaluate().isNotEmpty) break;
+    }
     expect(find.textContaining('分数 10'), findsOneWidget);
-    expect(find.textContaining('进度 1/10'), findsOneWidget);
+    expect(find.textContaining('进度 1/$goal'), findsOneWidget);
 
-    // 4. 一直点对，直到通关：应出现结束卡片，题量仍为 10。
-    for (var k = 0; k < 12 && find.text('再玩一局').evaluate().isEmpty; k++) {
-      await tapWord(tester, currentTargetEn(unit));
+    // 4. 一直点对，直到通关：应出现结束卡片，题量不写死。
+    for (var k = 0; k < 14 && find.text('再玩一局').evaluate().isEmpty; k++) {
+      // 释义重复时，候选逐个试，直到进度前进。
+      final before = find.textContaining('进度 ').evaluate().first.widget as Text;
+      for (final c in currentTargetCandidates(unit)) {
+        await tapWord(tester, c);
+        final now = find.textContaining('进度 ').evaluate().firstOrNull;
+        if (now == null || (now.widget as Text).data != before.data) break;
+      }
     }
     expect(find.text('再玩一局'), findsOneWidget, reason: '通关后应出现结束卡片');
-    expect(find.textContaining('进度 10/10'), findsOneWidget);
+    expect(find.textContaining('进度 $goal/$goal'), findsOneWidget);
   });
 }
