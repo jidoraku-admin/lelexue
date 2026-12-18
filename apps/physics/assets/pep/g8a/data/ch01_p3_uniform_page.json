@@ -1,0 +1,19 @@
+{
+  "id": "ch01_p3_uniform_page",
+  "texts": {
+    "pageTitle": "{unit} · 匀速与变速（P3）",
+    "conceptOpen": "看讲解动画",
+    "progress": "第 {n} / {total} 题",
+    "uniform": "匀速",
+    "variable": "变速",
+    "feedbackCorrect": "回答正确。灯灯：「相同时间内路程相等，就是匀速。」",
+    "feedbackWrong": "灯灯：「你觉得是哪里不一样？比较相同时间内走的路程，每段是否一样。」",
+    "next": "下一题",
+    "summary": "本关结束：答对 {correct} / {total}",
+    "passed": "已通关。",
+    "failed": "未通关：需正确率 ≥80% 且不少于 5 题。",
+    "back": "返回观测区",
+    "tableTime": "时间 t / s",
+    "tableDistance": "路程 s / m"
+  }
+}

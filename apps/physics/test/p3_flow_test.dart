@@ -10,7 +10,9 @@ import 'support/ch01_fixture.dart';
 
 Future<void> _open(WidgetTester tester) async {
   await tester.pumpWidget(
-    MaterialApp(home: P3UniformPage(questions: p3UniformQuestions)),
+    MaterialApp(
+      home: P3UniformPage(questions: p3UniformQuestions, source: p3PageSource),
+    ),
   );
 }
 
@@ -26,6 +28,14 @@ Future<void> _pick(WidgetTester tester, MotionKind k) async {
 }
 
 void main() {
+  test('P3 页面文案数据：键齐全，缺键报错', () {
+    final d = parseP3PageData(p3PageSource);
+    for (final k in p3PageTextKeys) {
+      expect(d.text(k), isNotEmpty);
+    }
+    expect(() => parseP3PageData('{"texts":{}}'), throwsFormatException);
+  });
+
   test('数据化后 P3 题量满足 1★ 规则最低题数，数据点与间隔合法', () {
     expect(p3UniformQuestions.length, greaterThanOrEqualTo(5));
     for (final q in p3UniformQuestions) {
@@ -62,8 +72,10 @@ void main() {
     expect(find.text('时间 t / s'), findsOneWidget);
     expect(find.text('路程 s / m'), findsOneWidget);
     expect(find.text('${q.cumulativeM.last.round()}'), findsWidgets);
-    expect(find.textContaining('第 1 / ${p3UniformQuestions.length} 题'),
-        findsOneWidget);
+    expect(
+      find.textContaining('第 1 / ${p3UniformQuestions.length} 题'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('全部答对：逐题推进，结算满足通关', (tester) async {

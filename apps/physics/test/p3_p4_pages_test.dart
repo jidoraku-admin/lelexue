@@ -38,7 +38,12 @@ void main() {
 
   testWidgets('P3、P4 页面可单独渲染', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(home: P3UniformPage(questions: p3UniformQuestions)),
+      MaterialApp(
+        home: P3UniformPage(
+          questions: p3UniformQuestions,
+          source: p3PageSource,
+        ),
+      ),
     );
     expect(find.byType(P3UniformPage), findsOneWidget);
     await tester.pumpWidget(
@@ -51,7 +56,12 @@ void main() {
 
   testWidgets('P3 第 1 题选对为匀速，给出正确反馈并进入下一题', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(home: P3UniformPage(questions: p3UniformQuestions)),
+      MaterialApp(
+        home: P3UniformPage(
+          questions: p3UniformQuestions,
+          source: p3PageSource,
+        ),
+      ),
     );
     expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
 
@@ -68,7 +78,12 @@ void main() {
 
   testWidgets('P3 选错给出提示，且只能作答一次', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(home: P3UniformPage(questions: p3UniformQuestions)),
+      MaterialApp(
+        home: P3UniformPage(
+          questions: p3UniformQuestions,
+          source: p3PageSource,
+        ),
+      ),
     );
     await tester.tap(find.byKey(const Key('p3-variable')));
     await tester.pump();
