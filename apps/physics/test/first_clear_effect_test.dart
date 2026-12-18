@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/hub_texts.dart';
 import 'package:lelexue_physics/effects/first_clear_effect.dart';
 import 'package:shared/animation/animation_impl.dart';
 
@@ -25,7 +26,7 @@ void main() {
     var done = 0;
     await tester.pumpWidget(MaterialApp(
         home: Scaffold(body: FirstClearEffect(onDone: () => done++))));
-    expect(find.text(kFirstClearBadgeName), findsOneWidget);
+    expect(find.text(HubTexts.cached!['firstClearBadgeName']), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 2100));
     expect(done, 1);
   });
@@ -51,7 +52,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(
         home: Scaffold(
             body: FirstClearEffectPlayer(service: DefaultAnimationService()))));
-    expect(find.text(kFirstClearBadgeName), findsOneWidget);
+    expect(find.text(HubTexts.cached!['firstClearBadgeName']), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 2100));
   });
 }
