@@ -8,7 +8,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
 
-const String kFirstClearBadgeName = '机械运动观测区';
+import '../hub_texts.dart';
+
+/// 徽章名与无障碍标注读自 hub-ui.json（PH-IN-24）；入口加载前为空串。
+String firstClearBadgeName() => HubTexts.cached?['firstClearBadgeName'] ?? '';
 
 /// 特效进度 t∈[0,1] 时，光点扩散半径比例（缓出）。
 double burstRadiusFactor(double t) {
@@ -36,11 +39,13 @@ class FirstClearEffect extends StatefulWidget {
 
 class _FirstClearEffectState extends State<FirstClearEffect>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 2000))
-    ..addStatusListener((s) {
-      if (s == AnimationStatus.completed) widget.onDone?.call();
-    });
+  late final AnimationController _c =
+      AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 2000),
+      )..addStatusListener((s) {
+        if (s == AnimationStatus.completed) widget.onDone?.call();
+      });
   bool _started = false;
 
   @override
@@ -64,20 +69,23 @@ class _FirstClearEffectState extends State<FirstClearEffect>
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: '首关成功特效（占位）',
+      label: HubTexts.cached?['firstClearEffectLabel'],
       child: SizedBox(
         width: widget.size,
         height: widget.size,
-        child: Stack(alignment: Alignment.center, children: [
-          AnimatedBuilder(
-            animation: _c,
-            builder: (context, child) => CustomPaint(
-              size: Size.square(widget.size),
-              painter: _BurstPainter(_c.value),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            AnimatedBuilder(
+              animation: _c,
+              builder: (context, child) => CustomPaint(
+                size: Size.square(widget.size),
+                painter: _BurstPainter(_c.value),
+              ),
             ),
-          ),
-          BadgePreview(size: widget.size * 0.45),
-        ]),
+            BadgePreview(size: widget.size * 0.45),
+          ],
+        ),
       ),
     );
   }
@@ -92,7 +100,9 @@ class BadgePreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: '$kFirstClearBadgeName 徽章预览（占位）',
+      label: HubTexts.cached?.fill('badgePreviewLabel', {
+        'badge': firstClearBadgeName(),
+      }),
       child: Container(
         width: size,
         height: size,
@@ -102,12 +112,15 @@ class BadgePreview extends StatelessWidget {
           color: const Color(0xFFFFF3C4),
           border: Border.all(color: const Color(0xFF4A5568), width: 3),
         ),
-        child: Text(kFirstClearBadgeName,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-                fontSize: size * 0.14,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xFF2D3748))),
+        child: Text(
+          firstClearBadgeName(),
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: size * 0.14,
+            fontWeight: FontWeight.bold,
+            color: const Color(0xFF2D3748),
+          ),
+        ),
       ),
     );
   }
@@ -125,8 +138,11 @@ class _BurstPainter extends CustomPainter {
       ..color = const Color(0xFFFFD166).withValues(alpha: burstOpacity(t));
     for (var i = 0; i < 12; i++) {
       final a = i * math.pi / 6;
-      canvas.drawCircle(center + Offset(math.cos(a), math.sin(a)) * r,
-          size.width * 0.025, paint);
+      canvas.drawCircle(
+        center + Offset(math.cos(a), math.sin(a)) * r,
+        size.width * 0.025,
+        paint,
+      );
     }
   }
 

@@ -30,6 +30,9 @@ const hubTextKeys = [
   'settleRecogFail',
   'settleAppPass',
   'settleAppFail',
+  'firstClearBadgeName',
+  'firstClearEffectLabel',
+  'badgePreviewLabel',
 ];
 
 class HubTexts {
