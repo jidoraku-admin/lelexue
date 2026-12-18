@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/lesson_learn.dart';
+import 'lesson_art.dart';
 
 /// CH-66-b：每课「学习关」。一屏只做一件事，可上一屏、下一屏、跳过；
 /// 小检查答错重放对应屏，第二次答错也放行（不卡人）；末屏为本课要点，点「完成」才算学完。
@@ -76,6 +77,15 @@ class _LearnPageState extends State<LearnPage> {
       key: ValueKey('learn-screen-$_i'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (_i == 0) ...[
+          Center(
+            child: LessonArt(
+              key: const ValueKey('learn-art'),
+              lesson: widget.lesson.lesson,
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
         Text(s.text, style: const TextStyle(fontSize: 18)),
         if (s.chars.isNotEmpty) ...[
           const SizedBox(height: 16),
