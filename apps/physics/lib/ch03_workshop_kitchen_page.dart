@@ -1,5 +1,6 @@
 // 第三章工坊「厨房中的物态变化」页面（PH-W3，只做界面模拟）：情境 → 排序 → 设计 → 预测 → 检验 → 总结。
 // 失败可撤回、清空、再挑战，不扣经验；无计时；预测提交后不可更改；不出现可模仿的真实操作步骤。
+import 'core/common_texts.dart';
 import 'core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -82,7 +83,7 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
     if (_error != null) {
       return Scaffold(
         appBar: AppBar(title: Text(_title)),
-        body: const Center(child: Text('关卡数据读取失败，请稍后再试。')),
+        body: const Center(child: LevelLoadFailedText()),
       );
     }
     final d = _data;
