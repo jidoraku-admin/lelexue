@@ -1,0 +1,7 @@
+{
+  "texts": {
+    "levelsLoadFailed": "关卡数据读取失败，请稍后再试。",
+    "questionsLoadFailed": "题目数据读取失败，请稍后再试。",
+    "bossClosed": "该章 Boss 暂未开放。"
+  }
+}
