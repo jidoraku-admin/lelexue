@@ -41,6 +41,7 @@ import 'ch02_workshop_soundproof_page.dart';
 import 'story/story_data.dart';
 import 'choice_level_page.dart';
 import 'core/catalog.dart';
+import 'entry_texts.dart';
 import 'core/chapter_progress.dart';
 import 'core/lessons.dart';
 import 'core/physics_assets.dart';
@@ -742,7 +743,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                   if (snapshot.hasError)
                     const Padding(
                       padding: EdgeInsets.only(top: 12),
-                      child: Text('关卡数据读取失败，请稍后再试。'),
+                      child: EntryText('levelsLoadFailed'),
                     ),
                   for (var ch = 1; ch <= physicsChapterCount; ch++) ...[
                     Padding(
@@ -796,7 +797,7 @@ class _TelescopeLoader extends StatelessWidget {
           appBar: AppBar(),
           body: Center(
             child: snapshot.hasError
-                ? const Text('题目数据读取失败，请稍后再试。')
+                ? const EntryText('questionsLoadFailed')
                 : const CircularProgressIndicator(),
           ),
         );
@@ -836,7 +837,7 @@ class _AssetLoader<T> extends StatelessWidget {
           appBar: AppBar(),
           body: Center(
             child: snapshot.hasError
-                ? const Text('题目数据读取失败，请稍后再试。')
+                ? const EntryText('questionsLoadFailed')
                 : const CircularProgressIndicator(),
           ),
         );
@@ -866,7 +867,7 @@ class _Ch01ObservationLoader extends StatelessWidget {
           appBar: AppBar(),
           body: Center(
             child: snapshot.hasError
-                ? const Text('题目数据读取失败，请稍后再试。')
+                ? const EntryText('questionsLoadFailed')
                 : const CircularProgressIndicator(),
           ),
         );
@@ -967,5 +968,5 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
       onPassed: onPassed,
     ),
   ),
-  _ => const Scaffold(body: Center(child: Text('该章 Boss 暂未开放。'))),
+  _ => const Scaffold(body: Center(child: EntryText('bossClosed'))),
 };
