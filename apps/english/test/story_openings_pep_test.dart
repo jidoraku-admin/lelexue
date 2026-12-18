@@ -16,7 +16,7 @@ void main() {
       expect(p, 'assets/data/pep/story_open_u$n.json');
       expect(File(p).existsSync(), isTrue);
     }
-    expect(StoryRepository.storyPathFor('assets/data/index.json'), isNull);
+    expect(StoryRepository.storyPathFor('assets/data/pep/index.json'), isNull);
   });
 
   for (var n = 2; n <= 6; n++) {

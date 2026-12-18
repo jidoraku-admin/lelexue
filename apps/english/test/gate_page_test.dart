@@ -25,7 +25,7 @@ String _bank() => jsonEncode({
 void main() {
   testWidgets('游戏大厅可进入机关门，真实题库出守卫', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: GameHubPage(assetPath: 'assets/data/unit1.json')),
+      const MaterialApp(home: GameHubPage(assetPath: 'assets/data/pep/unit1.json')),
     );
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
@@ -46,7 +46,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: GatePage(
-          assetPath: 'assets/data/unit1.json',
+          assetPath: 'assets/data/pep/unit1.json',
           bankSource: _bank(),
         ),
       ),
@@ -74,7 +74,7 @@ void main() {
   testWidgets('没有句型题库的单元显示暂无', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
-        home: GatePage(assetPath: 'assets/data/unit1.json', bankSource: '{}'),
+        home: GatePage(assetPath: 'assets/data/pep/unit1.json', bankSource: '{}'),
       ),
     );
     await tester.pumpAndSettle();

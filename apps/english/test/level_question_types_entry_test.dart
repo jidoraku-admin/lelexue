@@ -53,7 +53,7 @@ void main() {
   }
 
   testWidgets('过关且有题库路径：出现题型加练并可进入', (t) async {
-    await play(t, 'assets/data/unit1.json', 0);
+    await play(t, 'assets/data/pep/unit1.json', 0);
     final b = find.byKey(const Key('level-question-types'));
     expect(b, findsOneWidget);
     await t.ensureVisible(b);
@@ -69,7 +69,7 @@ void main() {
   });
 
   testWidgets('未过关：不出现入口', (t) async {
-    await play(t, 'assets/data/unit1.json', 1);
+    await play(t, 'assets/data/pep/unit1.json', 1);
     expect(find.text('过关！'), findsNothing);
     expect(find.byKey(const Key('level-question-types')), findsNothing);
   });

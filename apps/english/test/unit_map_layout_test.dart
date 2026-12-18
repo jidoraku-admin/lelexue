@@ -16,7 +16,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(
         const MaterialApp(
-          home: UnitMapPage(assetPath: 'assets/data/unit1.json'),
+          home: UnitMapPage(assetPath: 'assets/data/pep/unit1.json'),
         ),
       );
       for (var i = 0; i < 10; i++) {

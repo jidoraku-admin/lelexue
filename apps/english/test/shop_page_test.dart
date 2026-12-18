@@ -23,13 +23,13 @@ String _bank() => jsonEncode({
 });
 
 Widget _page(String src) => MaterialApp(
-  home: ShopPage(assetPath: 'assets/data/unit1.json', bankSource: src),
+  home: ShopPage(assetPath: 'assets/data/pep/unit1.json', bankSource: src),
 );
 
 void main() {
   testWidgets('游戏大厅可进入商店交易，真实题库出交易', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: GameHubPage(assetPath: 'assets/data/unit1.json')),
+      const MaterialApp(home: GameHubPage(assetPath: 'assets/data/pep/unit1.json')),
     );
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
