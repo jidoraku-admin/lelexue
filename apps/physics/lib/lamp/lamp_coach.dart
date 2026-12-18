@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../hub_texts.dart';
 import 'lamp_mascot.dart';
 import 'lamp_state_machine.dart';
 
@@ -23,7 +24,8 @@ class LampCoachController extends ChangeNotifier {
 }
 
 /// 答错台词：先问一句，再给一条原理解释，不显示正确答案。
-String lampWrongText(String principle) => '你觉得是哪里不一样？\n$principle';
+String lampWrongText(String principle) =>
+    '${HubTexts.cached?['lampWrongPrompt'] ?? ''}\n$principle';
 
 class LampCoach extends StatefulWidget {
   const LampCoach({
