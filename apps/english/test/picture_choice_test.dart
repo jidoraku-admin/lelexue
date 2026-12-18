@@ -8,7 +8,7 @@ import 'package:lelexue_english/domain/vocab_card.dart';
 import 'package:lelexue_english/ui/word_icon.dart';
 
 void main() {
-  final source = File('assets/data/unit1.json').readAsStringSync();
+  final source = File('assets/data/pep/unit1.json').readAsStringSync();
   final unit = const UnitLoader().parse(source);
   final wordQs = unit.levels
       .where((l) => l.stage == Stage.word)

@@ -6,7 +6,7 @@ import 'package:lelexue_english/ui/choose_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 List<ChooseQuestion> _bank() => parseChooseBank(
-  File('assets/data/question_bank/unit1_choose.json').readAsStringSync(),
+  File('assets/data/pep/question_bank/unit1_choose.json').readAsStringSync(),
 );
 
 void main() {

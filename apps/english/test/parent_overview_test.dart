@@ -8,7 +8,7 @@ import 'package:lelexue_english/domain/unit_loader.dart';
 
 void main() {
   final Unit unit = const UnitLoader().parse(
-    File('assets/data/unit1.json').readAsStringSync(),
+    File('assets/data/pep/unit1.json').readAsStringSync(),
   );
 
   test('新单元：未验收，无补救，已掌握为 0', () {
