@@ -61,6 +61,7 @@ import 'learn/learn_data.dart';
 import 'lamp/lamp_texts.dart';
 import 'learn/learn_page.dart';
 import 'learn/learn_texts.dart';
+import 'hub_texts.dart';
 
 import 'package:shared/widgets/widgets.dart' show XpBar;
 
@@ -88,6 +89,7 @@ Widget buildSubjectEntry({
   String dataPlatformBaseUrl = dataPlatformBaseUrlFromEnv,
   Future<Map<String, LearnLesson>>? learnData,
   Future<LearnTexts>? learnTexts,
+  Future<HubTexts>? hubTexts,
   String? edition,
   String? volume,
 }) {
@@ -119,6 +121,7 @@ Widget buildSubjectEntry({
       unlockAll: unlockAll,
       learnData: learnData,
       learnTexts: learnTexts,
+      hubTexts: hubTexts,
       edition: edition,
       volume: volume,
     ),
@@ -137,6 +140,7 @@ class _PhysicsEntry extends StatefulWidget {
     this.unlockAll = physicsUnlockAll,
     this.learnData,
     this.learnTexts,
+    this.hubTexts,
     this.edition,
     this.volume,
   });
@@ -150,6 +154,7 @@ class _PhysicsEntry extends StatefulWidget {
 
   /// 学习界面文案（测试注入）；为空时读 learn/ui.json。
   final Future<LearnTexts>? learnTexts;
+  final Future<HubTexts>? hubTexts;
 
   /// 进度上传（S-49-a）；无令牌或未配置地址时不发请求，只存本地。
   final PhysicsProgressSync? progressSync;
@@ -203,6 +208,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   PhysicsGrowth _growth = const PhysicsGrowth();
   Map<String, LearnLesson> _learn = const {};
   LearnTexts? _learnTexts;
+  HubTexts? _hub = HubTexts.cached;
   bool _catalogReady = PhysicsCatalog.isLoaded;
   late final PhysicsMasteryPublisher _publisher = PhysicsMasteryPublisher(
     userId: widget.userId,
@@ -229,7 +235,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
           key: const Key('level-up-toast'),
-          content: Text('升级了！探索员等级 ${next.level}'),
+          content: Text(_hub!.fill('levelUp', {'level': next.level})),
         ),
       );
     }
@@ -240,20 +246,26 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     super.initState();
     PhysicsCatalog.ensureLoaded(edition: widget.edition, volume: widget.volume)
         .then((_) {
-          if (mounted) setState(() => _catalogReady = true);
           _initRepos();
           _loadStored();
+          (widget.hubTexts ?? loadHubTexts()).then((h) {
+            if (mounted) setState(() => _hub = h);
+          }, onError: (Object _) {});
+          if (mounted) setState(() => _catalogReady = true);
           return widget.learnData ?? loadLearnData();
         })
         .then((d) {
           if (mounted) setState(() => _learn = d);
           return widget.learnTexts ?? loadLearnTexts();
         })
-        .then((t) {
-          if (mounted) setState(() => _learnTexts = t);
-        }, onError: (Object _) {
-          // 界面文案缺失时，学习页自行读取并给出出错图标，不拦练习。
-        });
+        .then(
+          (t) {
+            if (mounted) setState(() => _learnTexts = t);
+          },
+          onError: (Object _) {
+            // 界面文案缺失时，学习页自行读取并给出出错图标，不拦练习。
+          },
+        );
   }
 
   void _loadStored() {
@@ -413,8 +425,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         SnackBar(
           key: const Key('chapter-unlocked-toast'),
           content: Text(
-            '${_chapterName(chapter)} Boss 通过，'
-            '${_chapterName(chapter + 1)}已开放！',
+            _hub!.fill('bossPassed', {
+              'name': _chapterName(chapter),
+              'next': _chapterName(chapter + 1),
+            }),
           ),
         ),
       );
@@ -465,8 +479,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     );
   }
 
-  void _openAlbum() =>
-      _push(KnowledgeAlbumPage(data: _learn, learned: _learned, texts: _learnTexts));
+  void _openAlbum() => _push(
+    KnowledgeAlbumPage(data: _learn, learned: _learned, texts: _learnTexts),
+  );
 
   // 各章 Boss（放在本章最后）。
   _Item _boss(int ch) {
@@ -684,10 +699,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_catalogReady) {
+    if (!_catalogReady || _hub == null) {
       return Scaffold(
         appBar: AppBar(
-          title: const Text('乐乐学·物理'),
+          title: Text(_hub?['title'] ?? ''),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: widget.onExit,
@@ -696,10 +711,11 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         body: const Center(child: CircularProgressIndicator()),
       );
     }
+    final hub = _hub!;
     final slice = _progress.slice;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('乐乐学·物理'),
+        title: Text(_hub?['title'] ?? ''),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: widget.onExit,
@@ -716,7 +732,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                 padding: const EdgeInsets.all(16),
                 children: [
                   Text(
-                    '探索员等级 ${_growth.level}',
+                    hub.fill('level', {'level': _growth.level}),
                     key: const Key('physics-level'),
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
@@ -732,12 +748,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                       child: OutlinedButton(
                         key: const Key('entry-album'),
                         onPressed: _openAlbum,
-                        child: const Text('知识卡册'),
+                        child: Text(hub['album']),
                       ),
                     ),
                   Text(
-                    '已通过 ${_progress.bosses.length} / $physicsChapterCount 章 Boss；'
-                    '每章 Boss 通过后开放下一章',
+                    hub.fill('progress', {
+                      'passed': _progress.bosses.length,
+                      'total': physicsChapterCount,
+                    }),
                     key: const Key('physics-progress'),
                   ),
                   if (snapshot.hasError)
@@ -751,7 +769,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                       child: Text(
                         _chapterOpen(ch)
                             ? _chapterName(ch)
-                            : '${_chapterName(ch)}（通过上一章 Boss 后开放）',
+                            : hub.fill('chapterLocked', {
+                                'name': _chapterName(ch),
+                              }),
                         key: Key('chapter-$ch'),
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
@@ -763,7 +783,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                         Padding(
                           padding: const EdgeInsets.only(top: 12),
                           child: Text(
-                            '已获得「${PhysicsCatalog.current.unit(ch).badge}」徽章（本地预览，尚未上报）。',
+                            hub.fill('badge', {
+                              'badge': PhysicsCatalog.current.unit(ch).badge,
+                            }),
                           ),
                         ),
                       ..._lessonSections(ch, _itemsOf(ch, data)),
