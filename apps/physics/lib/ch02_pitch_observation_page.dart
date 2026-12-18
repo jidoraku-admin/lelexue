@@ -3,6 +3,7 @@
 // 视觉健康（0043）：波形静态绘制，无闪烁；结论以文字给出，不依赖单一颜色。
 import 'dart:convert';
 
+import 'core/common_texts.dart';
 import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 
@@ -72,7 +73,6 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
   }
 
   /// 数据读不到时无法取 ui 文案，使用这条兜底提示。
-  static const _loadFailedFallback = '关卡数据读取失败，请稍后再试。';
 
   /// 页面固定文案来自关卡数据（PH-IN-24）；{name} 占位符按 [args] 替换。
   String _t(String key, [Map<String, Object> args = const {}]) {
@@ -163,7 +163,9 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
       ),
       body: _error != null
           ? Center(
-              child: Text(_ui['loadFailed'] as String? ?? _loadFailedFallback),
+              child: (_ui['loadFailed'] as String?) != null
+              ? Text(_ui['loadFailed'] as String)
+              : const LevelLoadFailedText(),
             )
           : all == null
           ? const Center(child: CircularProgressIndicator())

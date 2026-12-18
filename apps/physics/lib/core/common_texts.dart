@@ -43,9 +43,17 @@ Future<String> loadCommonText(
 
 /// 通用文案控件：按键读自数据，读到前或读不到时留空。
 class CommonText extends StatelessWidget {
-  const CommonText(this.textKey, {super.key});
+  const CommonText(this.textKey, {super.key, this.args = const {}});
 
   final String textKey;
+
+  /// 占位符代入：把文案中的 {名} 换成对应值。
+  final Map<String, String> args;
+
+  String _fill(String t) => args.entries.fold(
+    t,
+    (a, e) => a.replaceAll('{${e.key}}', e.value),
+  );
 
   /// 已加载的通用文案（整份 texts）；加载后同步取值，测试在启动时注入。
   static Map<String, String>? cached;
@@ -53,10 +61,10 @@ class CommonText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hit = cached?[textKey];
-    if (hit != null) return Text(hit);
+    if (hit != null) return Text(_fill(hit));
     return FutureBuilder<String>(
       future: loadCommonText(textKey),
-      builder: (context, s) => Text(s.data ?? ''),
+      builder: (context, s) => Text(_fill(s.data ?? '')),
     );
   }
 }

@@ -11,7 +11,13 @@ const _raw = '''
 ''';
 
 String _readout(WidgetTester t) =>
-    (t.widget(find.byKey(const Key('learn-sim-readout'))) as Text).data!;
+    (t.widget(
+      find.descendant(
+        of: find.byKey(const Key('learn-sim-readout')),
+        matching: find.byType(Text),
+      ),
+    ) as Text)
+        .data!;
 
 void main() {
   testWidgets('sim 屏嵌入只读斜面模拟，调档读数变化，播放可用', (t) async {
