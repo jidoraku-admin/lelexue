@@ -1,20 +1,22 @@
 // 复习界面文案（PH-IN-24）：<册根>/data/review-ui.json，代码不写死文案。
 import 'dart:convert';
 
+import '../core/physics_assets.dart';
+
 const reviewTextKeys = [
   'title',
   'empty',
   'cardTitle',
   'right',
-  'retry',
+  'wrong',
   'next',
-  'finished',
+  'done',
   'cardResult',
-  'recycleButton',
+  'recycleEntry',
   'recycleTitle',
-  'recycleProgress',
   'recycleDone',
   'recycleHint',
+  'recycleProgress',
   'loadFailed',
 ];
 
@@ -48,3 +50,7 @@ ReviewTexts parseReviewTexts(String raw) {
   }
   return ReviewTexts({for (final k in reviewTextKeys) k: t[k] as String});
 }
+
+Future<ReviewTexts> loadReviewTexts({
+  Future<String> Function(String asset) read = loadPhysicsString,
+}) async => parseReviewTexts(await read(physicsData('review-ui.json')));

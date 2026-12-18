@@ -7,7 +7,6 @@ import 'package:shared/progress/progress_store.dart';
 import 'package:shared/spaced_review/spaced_review.dart';
 
 import '../core/catalog.dart';
-import '../core/physics_assets.dart';
 import '../data/knowledge_points.dart';
 import '../data/question_bank.dart';
 import 'review_page.dart';
@@ -101,10 +100,8 @@ class ReviewLoader extends StatelessWidget {
       ? null
       : ReviewBookRepository(storage!, userId: userId!);
 
-  Future<(ReviewSession, ReviewTexts)> _load(BuildContext context) async {
+  Future<ReviewSession> _load(BuildContext context) async {
     final bundle = DefaultAssetBundle.of(context);
-    final texts =
-        parseReviewTexts(await bundle.loadString(physicsData('review-ui.json')));
     final text = await bundle.loadString(chapter.asset);
     final bank = const QuestionBankLoader().parse(text);
     final table = await KnowledgePointRepository(bundle).load();
@@ -120,9 +117,8 @@ class ReviewLoader extends StatelessWidget {
           .toList();
       if (due.isNotEmpty) ids = due;
     }
-    final session = ReviewSelector(bank, names: names)
+    return ReviewSelector(bank, names: names)
         .build(DailyReviewPlan(knowledgePointIds: ids, overflow: 0));
-    return (session, texts);
   }
 
   Future<void> _finish(List<ReviewCardResult> results) async {
@@ -135,14 +131,13 @@ class ReviewLoader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<(ReviewSession, ReviewTexts)>(
+    return FutureBuilder<ReviewSession>(
       future: _load(context),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
           return ReviewPage(
             title: chapter.title,
-            session: snapshot.data!.$1,
-            texts: snapshot.data!.$2,
+            session: snapshot.data!,
             onFinished: _finish,
           );
         }
@@ -150,7 +145,11 @@ class ReviewLoader extends StatelessWidget {
           appBar: AppBar(title: Text(chapter.title)),
           body: Center(
             child: snapshot.hasError
-                ? const Icon(Icons.error_outline)
+                ? FutureBuilder<ReviewTexts>(
+                    future: loadReviewTexts(),
+                    builder: (context, t) =>
+                        Text(t.hasData ? t.data!['loadFailed'] : ''),
+                  )
                 : const CircularProgressIndicator(),
           ),
         );

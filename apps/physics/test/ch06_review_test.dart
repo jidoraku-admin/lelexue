@@ -1,3 +1,4 @@
+import 'support/review_texts_fixture.dart';
 import 'support/knowledge_fixture.dart';
 import 'dart:io';
 
@@ -7,7 +8,6 @@ import 'package:lelexue_physics/review/review_page.dart';
 import 'package:lelexue_physics/review/review_schedule_book.dart';
 import 'package:lelexue_physics/review/review_session.dart';
 import 'package:material_ui/material_ui.dart';
-import 'support/review_texts_fixture.dart';
 
 // PH-605：第六章复习关数据、选题、与调度簿联调、界面标题。
 QuestionBank _bank() =>
@@ -39,8 +39,7 @@ void main() {
 
   testWidgets('界面：可注入标题', (tester) async {
     await tester.pumpWidget(MaterialApp(
-        home: ReviewPage(
-            texts: reviewTextsFixture(),
+        home: ReviewPage(texts: testReviewTexts, 
             title: '第六章 复习', session: const ReviewSession([]), onFinished: (_) {})));
     expect(find.text('第六章 复习'), findsOneWidget);
   });

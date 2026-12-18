@@ -21,13 +21,15 @@ class ReviewPage extends StatefulWidget {
     super.key,
     required this.session,
     required this.onFinished,
-    required this.texts,
     this.title,
+    this.texts,
   });
 
-  /// 页面标题；缺省用文案里的通用标题。
+  /// 标题；为空时用文案里的默认标题。
   final String? title;
-  final ReviewTexts texts;
+
+  /// 界面文案（测试注入）；为空时读 data/review-ui.json。
+  final ReviewTexts? texts;
 
   final ReviewSession session;
   final void Function(List<ReviewCardResult> results) onFinished;
@@ -44,6 +46,18 @@ class _ReviewPageState extends State<ReviewPage> {
   int _right = 0;
   int? _chosen;
   bool _reported = false;
+  ReviewTexts? _texts;
+
+  @override
+  void initState() {
+    super.initState();
+    _texts = widget.texts;
+    if (_texts == null) {
+      loadReviewTexts().then((t) {
+        if (mounted) setState(() => _texts = t);
+      }, onError: (Object _) {});
+    }
+  }
 
   bool get _finished => _card >= widget.session.cards.length;
 
@@ -82,12 +96,25 @@ class _ReviewPageState extends State<ReviewPage> {
       final cards = widget.session.cards;
       final results = [
         for (var i = 0; i < cards.length; i++)
-          ReviewCardResult(cards[i].knowledgePointId, _correct[i], cards[i].items.length),
+          ReviewCardResult(
+            cards[i].knowledgePointId,
+            _correct[i],
+            cards[i].items.length,
+          ),
       ];
-      WidgetsBinding.instance.addPostFrameCallback((_) => widget.onFinished(results));
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => widget.onFinished(results),
+      );
+    }
+    final tx = _texts;
+    if (tx == null) {
+      return Scaffold(
+        appBar: AppBar(title: Text(widget.title ?? '')),
+        body: const SizedBox.shrink(),
+      );
     }
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title ?? widget.texts['title'])),
+      appBar: AppBar(title: Text(widget.title ?? tx['title'])),
       body: Column(
         children: [
           const RestReminderBanner(),
@@ -95,10 +122,10 @@ class _ReviewPageState extends State<ReviewPage> {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: widget.session.isEmpty
-                  ? Text(widget.texts['empty'])
+                  ? Text(tx['empty'])
                   : _finished
-                      ? _summary()
-                      : _question_(context),
+                  ? _summary(tx)
+                  : _question_(context, tx),
             ),
           ),
         ],
@@ -106,7 +133,7 @@ class _ReviewPageState extends State<ReviewPage> {
     );
   }
 
-  Widget _question_(BuildContext context) {
+  Widget _question_(BuildContext context, ReviewTexts tx) {
     final card = widget.session.cards[_card];
     final item = card.items[_question];
     final chosen = _chosen;
@@ -115,7 +142,7 @@ class _ReviewPageState extends State<ReviewPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          widget.texts.fill('cardTitle', {
+          tx.fill('cardTitle', {
             'n': _card + 1,
             'total': widget.session.cards.length,
             'title': card.title,
@@ -137,7 +164,7 @@ class _ReviewPageState extends State<ReviewPage> {
           ),
         if (chosen != null)
           Text(
-            '${widget.texts[ok ? 'right' : 'retry']}${item.explanation}',
+            '${ok ? tx['right'] : tx['wrong']}${item.explanation}',
             key: const Key('review-explanation'),
             style: TextStyle(color: ok ? Colors.green[800] : Colors.red[800]),
           ),
@@ -146,31 +173,36 @@ class _ReviewPageState extends State<ReviewPage> {
           FilledButton(
             key: const Key('review-next'),
             onPressed: _next,
-            child: Text(widget.texts['next']),
+            child: Text(tx['next']),
           ),
       ],
     );
   }
 
-  Widget _summary() {
+  Widget _summary(ReviewTexts tx) {
     final cards = widget.session.cards;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(widget.texts['finished']),
+        Text(tx['done']),
         for (var i = 0; i < cards.length; i++)
-          Text(widget.texts.fill('cardResult', {
-            'title': cards[i].title,
-            'correct': _correct[i],
-            'total': cards[i].items.length,
-          })),
+          Text(
+            tx.fill('cardResult', {
+              'title': cards[i].title,
+              'correct': _correct[i],
+              'total': cards[i].items.length,
+            }),
+          ),
         if (_wrong.isNotEmpty)
           FilledButton(
             key: const Key('review-recycle'),
-            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-              builder: (_) => ReviewRecyclePage(items: List.of(_wrong), texts: widget.texts),
-            )),
-            child: Text(widget.texts.fill('recycleButton', {'count': _wrong.length})),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    ReviewRecyclePage(items: List.of(_wrong), texts: tx),
+              ),
+            ),
+            child: Text(tx.fill('recycleEntry', {'n': _wrong.length})),
           ),
       ],
     );
@@ -180,7 +212,11 @@ class _ReviewPageState extends State<ReviewPage> {
 /// 错题回收小关（PH-IN-18，依 PH-RV-106）：把本次答错的题集中重闯一遍。
 /// 不计分、不扣血、无倒计时；答错只给原理解释，可继续下一题。
 class ReviewRecyclePage extends StatefulWidget {
-  const ReviewRecyclePage({super.key, required this.items, required this.texts});
+  const ReviewRecyclePage({
+    super.key,
+    required this.items,
+    required this.texts,
+  });
 
   final List<BankItem> items;
   final ReviewTexts texts;
@@ -207,15 +243,18 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
   }
 
   Widget _done() => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-              widget.texts.fill('recycleDone',
-                  {'total': widget.items.length, 'right': _right}),
-              key: const Key('recycle-done')),
-          Text(widget.texts['recycleHint']),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text(
+        widget.texts.fill('recycleDone', {
+          'total': widget.items.length,
+          'right': _right,
+        }),
+        key: const Key('recycle-done'),
+      ),
+      Text(widget.texts['recycleHint']),
+    ],
+  );
 
   Widget _question(BuildContext context) {
     final item = widget.items[_index];
@@ -225,9 +264,12 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-            widget.texts.fill('recycleProgress',
-                {'n': _index + 1, 'total': widget.items.length}),
-            key: const Key('recycle-progress')),
+          widget.texts.fill('recycleProgress', {
+            'n': _index + 1,
+            'total': widget.items.length,
+          }),
+          key: const Key('recycle-progress'),
+        ),
         const SizedBox(height: 8),
         Text(item.stem, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 16),
@@ -239,15 +281,17 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
               onPressed: chosen != null
                   ? null
                   : () => setState(() {
-                        _chosen = i;
-                        if (item.judgeChoice(i)) _right++;
-                      }),
+                      _chosen = i;
+                      if (item.judgeChoice(i)) _right++;
+                    }),
               child: Text(item.options[i]),
             ),
           ),
         if (chosen != null)
-          Text('${widget.texts[ok ? 'right' : 'retry']}${item.explanation}',
-              key: const Key('recycle-explanation')),
+          Text(
+            '${ok ? widget.texts['right'] : widget.texts['wrong']}${item.explanation}',
+            key: const Key('recycle-explanation'),
+          ),
         const Spacer(),
         if (chosen != null)
           FilledButton(

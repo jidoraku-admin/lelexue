@@ -12,13 +12,25 @@ void main() {
     for (final k in reviewTextKeys) {
       expect(t[k], isNotEmpty, reason: k);
     }
-    final c = t.fill('cardTitle', {'n': 1, 'total': 3, 'title': 'X'});
-    expect(c.contains('{'), isFalse);
-    final r = t.fill('cardResult', {'title': 'X', 'correct': 1, 'total': 2});
-    expect(r.contains('{'), isFalse);
-    expect(t.fill('recycleButton', {'count': 2}).contains('{'), isFalse);
-    expect(t.fill('recycleProgress', {'n': 1, 'total': 2}).contains('{'), isFalse);
-    expect(t.fill('recycleDone', {'total': 2, 'right': 1}).contains('{'), isFalse);
+    expect(
+      t.fill('cardTitle', {'n': 1, 'total': 3, 'title': 'X'}).contains('{'),
+      isFalse,
+    );
+    expect(
+      t
+          .fill('cardResult', {'title': 'X', 'correct': 1, 'total': 2})
+          .contains('{'),
+      isFalse,
+    );
+    expect(t.fill('recycleEntry', {'n': 2}).contains('{'), isFalse);
+    expect(
+      t.fill('recycleDone', {'total': 2, 'right': 1}).contains('{'),
+      isFalse,
+    );
+    expect(
+      t.fill('recycleProgress', {'n': 1, 'total': 2}).contains('{'),
+      isFalse,
+    );
   });
 
   test('缺键或格式错误抛 FormatException', () {
