@@ -20,6 +20,13 @@ void main() {
       final ls = lessonsOf(u);
       expect(ls.length, 3, reason: u.code);
       expect(ls.any((l) => l.steps.isNotEmpty), isTrue, reason: u.code);
+      final ids = [
+        for (final l in ls)
+          for (final s in l.steps)
+            if (s.kind == LessonStepKind.word)
+              for (final q in s.level.questions) q.id,
+      ];
+      expect(ids.length, ids.toSet().length, reason: u.code);
     }
   });
 
