@@ -7,7 +7,9 @@ import 'support/ch01_fixture.dart';
 void main() {
   testWidgets('P4 可打开 K3 讲解动画，跳过后仍可作答', (t) async {
     await t.pumpWidget(
-      MaterialApp(home: P4FramePage(questions: p4FrameQuestions)),
+      MaterialApp(
+        home: P4FramePage(questions: p4FrameQuestions, source: p4PageSource),
+      ),
     );
     await t.tap(find.byKey(const Key('concept-k3-open')));
     await t.pump();

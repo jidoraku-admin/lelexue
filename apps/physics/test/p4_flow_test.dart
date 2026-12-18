@@ -9,7 +9,9 @@ import 'support/ch01_fixture.dart';
 
 Future<void> _open(WidgetTester tester) async {
   await tester.pumpWidget(
-    MaterialApp(home: P4FramePage(questions: p4FrameQuestions)),
+    MaterialApp(
+      home: P4FramePage(questions: p4FrameQuestions, source: p4PageSource),
+    ),
   );
 }
 
@@ -24,6 +26,14 @@ Future<void> _pick(WidgetTester tester, int i) async {
 }
 
 void main() {
+  test('P4 页面文案数据：键齐全，缺键报错', () {
+    final d = parseP4PageData(p4PageSource);
+    for (final k in p4PageTextKeys) {
+      expect(d.text(k), isNotEmpty);
+    }
+    expect(() => parseP4PageData('{"texts":{}}'), throwsFormatException);
+  });
+
   test('数据化后 P4 题量满足 1★ 规则最低题数，选项与答案索引合法', () {
     expect(p4FrameQuestions.length, greaterThanOrEqualTo(5));
     for (final q in p4FrameQuestions) {
