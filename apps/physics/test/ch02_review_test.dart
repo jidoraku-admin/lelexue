@@ -1,3 +1,4 @@
+import 'support/review_texts_fixture.dart';
 import 'support/knowledge_fixture.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -57,14 +58,14 @@ void main() {
 
   testWidgets('界面：可注入标题', (tester) async {
     await tester.pumpWidget(MaterialApp(
-        home: ReviewPage(
+        home: ReviewPage(texts: testReviewTexts, 
             title: '第二章 复习', session: const ReviewSession([]), onFinished: (_) {})));
     expect(find.text('第二章 复习'), findsOneWidget);
   });
 
   testWidgets('复习页：满 20 分钟弹出休息提示，可关闭（0043 第 5 条）', (tester) async {
     await tester.pumpWidget(MaterialApp(
-        home: ReviewPage(session: const ReviewSession([]), onFinished: (_) {})));
+        home: ReviewPage(texts: testReviewTexts, session: const ReviewSession([]), onFinished: (_) {})));
     expect(find.byKey(const Key('rest-reminder')), findsNothing);
     for (var i = 0; i < 20; i++) {
       await tester.pump(const Duration(minutes: 1));
