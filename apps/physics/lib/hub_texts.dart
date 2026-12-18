@@ -13,6 +13,8 @@ const hubTextKeys = [
   'chapterLocked',
   'badge',
   'bossPassed',
+  'restReminder',
+  'restDismiss',
 ];
 
 class HubTexts {

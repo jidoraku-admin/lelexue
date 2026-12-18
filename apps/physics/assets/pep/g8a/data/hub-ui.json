@@ -8,6 +8,8 @@
     "loadFailed": "关卡数据读取失败，请稍后再试。",
     "chapterLocked": "{name}（通过上一章 Boss 后开放）",
     "badge": "已获得「{badge}」徽章（本地预览，尚未上报）。",
-    "bossPassed": "{name} Boss 通过，{next}已开放！"
+    "bossPassed": "{name} Boss 通过，{next}已开放！",
+    "restReminder": "已经学了约 20 分钟，看看远处，休息一下眼睛吧。",
+    "restDismiss": "知道了"
   }
 }
