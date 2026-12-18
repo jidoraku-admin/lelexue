@@ -33,6 +33,13 @@ void main() {
     }
   });
 
+  test('逐部位说明：文案取自数据，未放置用数据文案', () {
+    final lines = data.explain({'wall': 'brick'});
+    expect(lines.length, data.slots.length);
+    expect(lines.first, contains(data.text('tier2')));
+    expect(lines.last, contains(data.text('unplaced')));
+  });
+
   test('判定：5 槽均高档才全对；干扰部件放不上去', () {
     expect(data.judge(good).correct, isTrue);
     final bad = {...good, 'door': 'gap-door'};

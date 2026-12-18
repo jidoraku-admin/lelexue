@@ -136,7 +136,7 @@ class SoundproofData {
     return [
       for (final s in slots)
         text('explainLine', {
-          'slot': slotLabels[s.id] ?? '',
+          'slot': slotLabels[s.id]!,
           'part': labels[placements[s.id]] ?? text('unplaced'),
           'tier': text('tier${tiers[placements[s.id]] ?? 0}'),
         }),
