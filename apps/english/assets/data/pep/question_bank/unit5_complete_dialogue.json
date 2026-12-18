@@ -1,0 +1,165 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u05",
+ "itemType": "complete_dialogue",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u05.cd001",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: What colour is it?\nB: ____"
+   },
+   "options": [
+    {
+     "text": "It's blue."
+    },
+    {
+     "text": "Yes, it is."
+    },
+    {
+     "text": "I'm Amy."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问颜色要回答 It's + 颜色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.cd002",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: What colour is the cat?\nB: ____ black."
+   },
+   "options": [
+    {
+     "text": "It's"
+    },
+    {
+     "text": "I'm"
+    },
+    {
+     "text": "Is"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答用 It's + 颜色。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u05.cd003",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: I like brown.\nB: ____"
+   },
+   "options": [
+    {
+     "text": "I like brown, too."
+    },
+    {
+     "text": "It's brown, too."
+    },
+    {
+     "text": "Goodbye."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "我也喜欢可以说 I like ..., too.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.cd004",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Look at the ____ bird!\nB: Wow! It is pink."
+   },
+   "options": [
+    {
+     "text": "cute"
+    },
+    {
+     "text": "Bye"
+    },
+    {
+     "text": "is"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "cute 是可爱的，Look at the cute bird! 说得通。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  }
+ ]
+}

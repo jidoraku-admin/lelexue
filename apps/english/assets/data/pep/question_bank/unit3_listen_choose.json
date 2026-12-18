@@ -1,0 +1,409 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u03",
+ "itemType": "listen_choose",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u03.lc001",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "cat",
+    "text": "听一听，这是什么动物？"
+   },
+   "options": [
+    {
+     "text": "猫"
+    },
+    {
+     "text": "狗"
+    },
+    {
+     "text": "鸟"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "cat 是猫。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.lc002",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "What's this?",
+    "text": "听一听，对方在问什么？"
+   },
+   "options": [
+    {
+     "text": "这是什么"
+    },
+    {
+     "text": "你是谁"
+    },
+    {
+     "text": "你好吗"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "What's this? 是问这是什么。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.lc003",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k002"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "elephant",
+    "text": "听一听，这是什么动物？"
+   },
+   "options": [
+    {
+     "text": "大象"
+    },
+    {
+     "text": "狮子"
+    },
+    {
+     "text": "猴子"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "elephant 是大象。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.lc004",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "monkey",
+    "text": "听一听，这是什么动物？"
+   },
+   "options": [
+    {
+     "text": "猴子"
+    },
+    {
+     "text": "大象"
+    },
+    {
+     "text": "老虎"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "monkey 是猴子。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u03.lc005",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k003"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "pet",
+    "text": "听一听，这个词是什么意思？"
+   },
+   "options": [
+    {
+     "text": "宠物"
+    },
+    {
+     "text": "朋友"
+    },
+    {
+     "text": "玩具"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "pet 是宠物。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.lc006",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k003"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Do you have a pet?",
+    "text": "听一听，对方在问什么？"
+   },
+   "options": [
+    {
+     "text": "你有宠物吗"
+    },
+    {
+     "text": "你喜欢猫吗"
+    },
+    {
+     "text": "这是什么"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Do you have a pet? 是问你有宠物吗。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.lc007",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Yes, I do.",
+    "text": "听一听，这句话表示什么？"
+   },
+   "options": [
+    {
+     "text": "是的，我有"
+    },
+    {
+     "text": "不，我没有"
+    },
+    {
+     "text": "我喜欢"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Yes, I do. 表示有。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.lc008",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "No, I don't.",
+    "text": "听一听，这句话表示什么？"
+   },
+   "options": [
+    {
+     "text": "不，我没有"
+    },
+    {
+     "text": "是的，我有"
+    },
+    {
+     "text": "再见"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "No, I don't. 表示没有。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.lc009",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "like",
+    "text": "听一听，这个词是什么意思？"
+   },
+   "options": [
+    {
+     "text": "喜欢"
+    },
+    {
+     "text": "有"
+    },
+    {
+     "text": "看"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "like 是喜欢。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.lc010",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "panda",
+    "text": "听一听，这是什么动物？"
+   },
+   "options": [
+    {
+     "text": "熊猫"
+    },
+    {
+     "text": "狐狸"
+    },
+    {
+     "text": "老虎"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "panda 是熊猫。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  }
+ ]
+}

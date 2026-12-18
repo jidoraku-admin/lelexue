@@ -1,0 +1,160 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "unit": "u02",
+ "itemType": "transform",
+ "validation": "not_checked",
+ "questions": [
+  {
+   "id": "english.g3.pep.u02.tr001",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 This is my mother. 改成介绍爸爸（用 dad）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "This is my dad."
+    ]
+   },
+   "explanation": {
+    "text": "介绍家人用 This is my ___.，换成 dad。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u02.tr002",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k002"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 Nice to meet you. 改成回应：Nice to meet you, ____.（填一个词）"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "too",
+     "Nice to meet you, too."
+    ]
+   },
+   "explanation": {
+    "text": "回应时加 too。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u02.tr003",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k003"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "把 This is your sister. 改成问句（用 Is this 开头）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "Is this your sister?"
+    ]
+   },
+   "explanation": {
+    "text": "一般疑问句把 is 提到前面。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.tr004",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k004"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "用 No 回答 Is this your uncle?，说这是你的 dad。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "No, it's my dad."
+    ]
+   },
+   "explanation": {
+    "text": "否定回答 No, it's my ___.。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u02.tr005",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u02.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "把 I have a sister. 改成：我有一个弟弟或哥哥（用 brother）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "I have a brother."
+    ]
+   },
+   "explanation": {
+    "text": "换上 brother，句型不变。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit2.json 句型"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  }
+ ]
+}
