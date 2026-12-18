@@ -69,6 +69,8 @@ flutter:
     - assets/editions.json
     - assets/pep/g8a/data/
     - assets/pep/g8a/learn/
+    - assets/pep/g8a/art/
+    - assets/art/subject.svg
     - assets/audio/
     - assets/art/story/ch2/
     - assets/art/story/ch3/
