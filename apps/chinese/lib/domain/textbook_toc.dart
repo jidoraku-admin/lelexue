@@ -36,15 +36,18 @@ class TextbookLesson {
 
 /// 一个单元：序号与课。
 class TextbookUnit {
-  const TextbookUnit(this.no, this.lessons);
+  const TextbookUnit(this.no, this.lessons, [this.thumb]);
 
   factory TextbookUnit.fromJson(Map<String, dynamic> json) =>
       TextbookUnit(json['unit'] as int, [
         for (final l in (json['lessons'] as List).cast<Map<String, dynamic>>())
           TextbookLesson.fromJson(l),
-      ]);
+      ], json['thumb'] as String?);
 
   final int no;
+
+  /// 单元缩略图，相对册目录（如 thumb/unit1.svg，CH-71）；没有时回退学科主插画。
+  final String? thumb;
   final List<TextbookLesson> lessons;
 
   /// 本单元全部剧情章号。
