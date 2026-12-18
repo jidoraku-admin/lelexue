@@ -1,3 +1,4 @@
+import 'support/lamp_texts_fixture.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -135,7 +136,7 @@ void main() {
 
     testWidgets('选错给出追问，且只能作答一次', (tester) async {
       final level = _loader.parseLevel(_level());
-      await tester.pumpWidget(MaterialApp(home: ChoiceLevelPage(level: level)));
+      await tester.pumpWidget(MaterialApp(home: ChoiceLevelPage(lampTexts: testLampTexts, level: level)));
       await tester.tap(find.byKey(const Key('choice-option-0')));
       await tester.pump();
       expect(find.text('再想想'), findsOneWidget);

@@ -1,3 +1,4 @@
+import 'support/lamp_texts_fixture.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -36,7 +37,7 @@ void main() {
   for (final e in ch02) {
     testWidgets('${e.id}：不改代码，用通用页面按标准答案全部通关', (tester) async {
       final level = loader.parseLevel(File(e.asset).readAsStringSync());
-      await tester.pumpWidget(MaterialApp(home: ChoiceLevelPage(level: level)));
+      await tester.pumpWidget(MaterialApp(home: ChoiceLevelPage(lampTexts: testLampTexts, level: level)));
       final n = level.questions.length;
       for (var i = 0; i < n; i++) {
         expect(find.textContaining('第 ${i + 1} / $n 题'), findsOneWidget);

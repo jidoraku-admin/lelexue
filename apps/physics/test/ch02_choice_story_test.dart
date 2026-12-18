@@ -1,3 +1,4 @@
+import 'support/lamp_texts_fixture.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -18,7 +19,7 @@ void main() {
       final level =
           ChoiceLevelLoader().parseLevel(File(c.$1).readAsStringSync());
       await tester.pumpWidget(MaterialApp(
-        home: ChoiceLevelPage(level: level, story: echoStory[c.$2]),
+        home: ChoiceLevelPage(lampTexts: testLampTexts, level: level, story: echoStory[c.$2]),
       ));
       await tester.tap(find.byKey(const Key('echo-story-open')));
       await tester.pump();
@@ -33,7 +34,7 @@ void main() {
     final level = ChoiceLevelLoader().parseLevel(
       File('assets/pep/g8a/data/ch02-sound-concept.json').readAsStringSync(),
     );
-    await tester.pumpWidget(MaterialApp(home: ChoiceLevelPage(level: level)));
+    await tester.pumpWidget(MaterialApp(home: ChoiceLevelPage(lampTexts: testLampTexts, level: level)));
     expect(find.byKey(const Key('echo-story-open')), findsNothing);
   });
 
@@ -42,7 +43,7 @@ void main() {
       File('assets/pep/g8a/data/ch02-sound-concept.json').readAsStringSync(),
     );
     await tester.pumpWidget(MaterialApp(
-      home: ChoiceLevelPage(level: level, story: echoStory[0]),
+      home: ChoiceLevelPage(lampTexts: testLampTexts, level: level, story: echoStory[0]),
     ));
     expect(find.byType(RestReminderBanner), findsOneWidget);
     await tester.pump(const Duration(minutes: 21));

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'data/choice_level.dart';
 import 'lamp/lamp_guide.dart';
+import 'lamp/lamp_texts.dart';
 import 'story/race_story.dart';
 import 'story/rest_reminder_banner.dart';
 import 'story/story_chain.dart';
@@ -14,6 +15,7 @@ class ChoiceLevelPage extends StatefulWidget {
   const ChoiceLevelPage({
     super.key,
     required this.level,
+    required this.lampTexts,
     this.story,
     this.onFinished,
     this.onGoLearn,
@@ -32,6 +34,9 @@ class ChoiceLevelPage extends StatefulWidget {
   final VoidCallback? onFinished;
 
   final ChoiceLevel level;
+
+  /// 灯灯气泡文案（lamp-ui.json）。
+  final LampTexts lampTexts;
 
   /// 可选的前置动画故事段（PH-206）；为空则不显示入口。
   final StorySegment? story;
@@ -54,7 +59,7 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
       ? widget.initialIndex
       : 0;
   int? _chosen;
-  final LampController _lamp = LampController();
+  late final LampController _lamp = LampController(texts: widget.lampTexts);
 
   @override
   void dispose() {
