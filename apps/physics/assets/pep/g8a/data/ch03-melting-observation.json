@@ -15,7 +15,18 @@
     "step": "前进 1 分钟",
     "minuteTemplate": "第 {minute} 分钟：{temp} ℃，状态：{state}",
     "compare": "对照预测",
-    "plateau": "平台段：温度不变"
+    "plateau": "平台段：温度不变",
+    "trendRising": "一直升高",
+    "trendPlateau": "中间有一段不变",
+    "trendFallThenRise": "先升后降",
+    "stateSoftening": "逐渐变软",
+    "stateLiquid": "液",
+    "stateSolid": "固",
+    "stateMixed": "固液共存",
+    "factAmorphous": "温度一直变化，没有固定熔点（非晶体）。",
+    "factCrystal": "第 {from}–{to} 分钟温度不变，为 {point} ℃（固定熔点，晶体）。",
+    "conclusionRight": "预测正确。{fact}",
+    "conclusionWrong": "预测与曲线不一致。{fact} 想一想：吸收的热量用在了哪里？"
   },
   "curves": [
     {
