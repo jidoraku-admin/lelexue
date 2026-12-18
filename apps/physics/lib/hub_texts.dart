@@ -33,6 +33,8 @@ const hubTextKeys = [
   'firstClearLabel',
   'badgePreviewLabel',
   'lampMascotLabel',
+  'speedUnitAliasesMps',
+  'speedUnitAliasesKmh',
   'listSeparator',
   'firstPageTitleSuffix',
   'titleJoiner',
