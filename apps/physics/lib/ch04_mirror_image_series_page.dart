@@ -1,4 +1,5 @@
 // 第四章「平面镜成像」观测关整关流程（PH-404）：预测并对照，再答 5 道小题，结算 2★。
+import 'core/common_texts.dart';
 import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 
@@ -25,7 +26,6 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
   static String get _ttlName => PhysicsCatalog.current.unit(4).lessons[2].title;
 
   /// 数据读不到时取不到 texts，使用这条兜底提示。
-  static const _loadFailedFallback = '关卡数据读取失败，请稍后再试。';
   MirrorData? _data;
   Object? _error;
   bool _observed = false;
@@ -65,7 +65,7 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
     if (_error != null) {
       return Scaffold(
         appBar: AppBar(title: Text(title)),
-        body: const Center(child: Text(_loadFailedFallback)),
+        body: const Center(child: LevelLoadFailedText()),
       );
     }
     final d = _data;
