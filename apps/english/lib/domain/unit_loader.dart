@@ -110,6 +110,10 @@ class UnitLoader {
         for (final k in (json['knowledgePoints'] as List? ?? const []))
           KnowledgePoint.fromJson(k as Map<String, dynamic>),
       ],
+      lessonDefs: [
+        for (final l in (json['lessons'] as List? ?? const []))
+          LessonDef.fromJson(l as Map<String, dynamic>),
+      ],
     );
   }
 

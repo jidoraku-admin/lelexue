@@ -140,8 +140,16 @@ bool _oldLevelFeeds(String oldId, LessonStepKind k) => switch (k) {
 /// 按课挂接从单元生成课列表；单元没有挂接定义时返回空。
 /// [banks] 为 itemType → 题库原文（听选、补全对话）；不传则这两步不出现。
 List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
+  final defs = unit.lessonDefs;
   final specs = lessonSpecs[unit.code];
-  if (specs == null) return const [];
+  if (defs.isEmpty && specs == null) return const [];
+  final count = defs.isNotEmpty ? defs.length : specs!.length;
+  // 数据挂接：每个词只归第一次出现的那一课，题目不跨课重复。
+  final claimedWords = <String>{};
+  final defWords = <Set<String>>[
+    for (final d in defs)
+      {for (final w in d.words) if (claimedWords.add(w)) w},
+  ];
   final pageOf = {for (final w in unit.words) w.en: w.page};
   int? kpNo(Question q) {
     final id = q.knowledgePointId;
@@ -158,21 +166,26 @@ List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
   final useQs = byStage(Stage.use);
 
   final lessons = <Lesson>[];
-  for (var i = 0; i < specs.length; i++) {
-    final spec = specs[i];
+  for (var i = 0; i < count; i++) {
     final n = i + 1;
+    String wordOf(Question q) => q.id.substring(q.id.indexOf('-') + 1);
+    bool inWords(Question q) => defs.isNotEmpty
+        ? defWords[i].contains(wordOf(q))
+        : specs![i].pages.contains(pageOf[wordOf(q)]);
+    bool inKps(Question q) => defs.isNotEmpty
+        ? defs[i].knowledgePoints.contains(q.knowledgePointId)
+        : specs![i].kps.contains(kpNo(q));
     final words = [
       for (final q in wordQs)
-        if (spec.pages.contains(pageOf[q.id.substring(q.id.indexOf('-') + 1)]))
-          q,
+        if (inWords(q)) q,
     ];
     final sentences = [
       for (final q in sentenceQs)
-        if (spec.kps.contains(kpNo(q))) q,
+        if (inKps(q)) q,
     ];
     final uses = [
       for (final q in useQs)
-        if (spec.kps.contains(kpNo(q))) q,
+        if (inKps(q)) q,
     ];
     LessonStep? step(LessonStepKind k, List<Question> qs, double rate) =>
         qs.isEmpty

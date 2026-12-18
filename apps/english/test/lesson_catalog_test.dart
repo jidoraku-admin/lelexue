@@ -11,6 +11,25 @@ Unit load(int n) => const UnitLoader().parse(
 );
 
 void main() {
+  test('PEP 数据：课按 lessons 挂接，认词题不跨课重复', () {
+    for (var n = 1; n <= 6; n++) {
+      final u = const UnitLoader().parse(
+        File('assets/data/pep/unit$n.json').readAsStringSync(),
+      );
+      expect(u.lessonDefs, isNotEmpty, reason: u.code);
+      final ls = lessonsOf(u);
+      expect(ls.length, u.lessonDefs.length, reason: u.code);
+      expect(ls.any((l) => l.steps.isNotEmpty), isTrue, reason: u.code);
+      final ids = [
+        for (final l in ls)
+          for (final s in l.steps)
+            if (s.kind == LessonStepKind.word)
+              for (final q in s.level.questions) q.id,
+      ];
+      expect(ids.length, ids.toSet().length, reason: u.code);
+    }
+  });
+
   test('六个单元都按三课挂接，且至少两课有步骤', () {
     for (var n = 1; n <= 6; n++) {
       final u = load(n);
