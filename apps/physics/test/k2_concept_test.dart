@@ -7,7 +7,9 @@ import 'support/ch01_fixture.dart';
 void main() {
   testWidgets('P2 可打开 K2 讲解动画，跳过后仍可作答', (t) async {
     await t.pumpWidget(
-      MaterialApp(home: P2SpeedPage(questions: p2SpeedQuestions)),
+      MaterialApp(
+        home: P2SpeedPage(questions: p2SpeedQuestions, texts: ch01.p2Texts),
+      ),
     );
     await t.tap(find.byKey(const Key('concept-k2-open')));
     await t.pump();

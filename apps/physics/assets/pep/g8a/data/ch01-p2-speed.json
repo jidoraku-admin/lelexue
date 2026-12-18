@@ -1,5 +1,25 @@
 {
   "bank": "physics.g8.v1.u01.p2",
+  "texts": {
+    "title": "{unit} · 平均速度（P2）",
+    "conceptK2": "看讲解动画",
+    "conceptK4": "看速度",
+    "conceptK6": "看斜面测速",
+    "progress": "第 {n} / {total} 题",
+    "answerLabel": "答案（数值 + 单位）",
+    "answerHint": "例如 0.30 m/s",
+    "feedbackCorrect": "回答正确。灯灯：「v = s / t，单位也写对了！」",
+    "feedbackWrongValue": "灯灯：「单位对了，再算一下：路程 ÷ 时间。」",
+    "feedbackWrongUnit": "灯灯：「这不是速度的单位哦，试试 m/s 或 km/h。」",
+    "feedbackMissingUnit": "灯灯：「别忘了写单位，例如 m/s。」",
+    "feedbackUnparsable": "请按「数值 单位」的格式输入，例如 0.30 m/s。",
+    "next": "下一题",
+    "confirm": "确认",
+    "summary": "本关结束：答对 {correct} / {total}",
+    "passed": "已通关。",
+    "failed": "未通关：需正确率 ≥80% 且不少于 5 题。",
+    "back": "返回观测区"
+  },
   "items": [
     {
       "id": "physics.g8.v1.u01.i201", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",

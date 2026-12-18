@@ -12,7 +12,9 @@ String _fmt(double v) => v.toStringAsPrecision(6);
 
 Future<void> _open(WidgetTester tester) async {
   await tester.pumpWidget(
-    MaterialApp(home: P2SpeedPage(questions: p2SpeedQuestions)),
+    MaterialApp(
+      home: P2SpeedPage(questions: p2SpeedQuestions, texts: ch01.p2Texts),
+    ),
   );
 }
 
@@ -23,6 +25,32 @@ Future<void> _submit(WidgetTester tester, String text) async {
 }
 
 void main() {
+  test('PH-IN-24：P2 页面文案全部来自题库数据，键齐全且无多余空值', () {
+    const keys = [
+      'title',
+      'conceptK2',
+      'conceptK4',
+      'conceptK6',
+      'progress',
+      'answerLabel',
+      'answerHint',
+      'feedbackCorrect',
+      'feedbackWrongValue',
+      'feedbackWrongUnit',
+      'feedbackMissingUnit',
+      'feedbackUnparsable',
+      'next',
+      'confirm',
+      'summary',
+      'passed',
+      'failed',
+      'back',
+    ];
+    for (final k in keys) {
+      expect(ch01.p2Texts[k] ?? '', isNotEmpty, reason: k);
+    }
+  });
+
   test('数据化后 P2 题量满足 1★ 规则最低题数，且每题有正的路程与时间', () {
     expect(p2SpeedQuestions.length, greaterThanOrEqualTo(5));
     for (final q in p2SpeedQuestions) {
