@@ -140,8 +140,11 @@ bool _oldLevelFeeds(String oldId, LessonStepKind k) => switch (k) {
 /// 按课挂接从单元生成课列表；单元没有挂接定义时返回空。
 /// [banks] 为 itemType → 题库原文（听选、补全对话）；不传则这两步不出现。
 List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
+  // 单元数据自带 lessons（PEP）时按数据挂接；否则回退旧表（精通版，EN-T-273 删除）。
+  final defs = unit.lessons;
   final specs = lessonSpecs[unit.code];
-  if (specs == null) return const [];
+  if (defs.isEmpty && specs == null) return const [];
+  final count = defs.isNotEmpty ? defs.length : specs!.length;
   final pageOf = {for (final w in unit.words) w.en: w.page};
   int? kpNo(Question q) {
     final id = q.knowledgePointId;
@@ -158,22 +161,40 @@ List<Lesson> lessonsOf(Unit unit, {Map<String, String> banks = const {}}) {
   final useQs = byStage(Stage.use);
 
   final lessons = <Lesson>[];
-  for (var i = 0; i < specs.length; i++) {
-    final spec = specs[i];
+  String wordOf(Question q) => q.id.substring(q.id.indexOf('-') + 1);
+  for (var i = 0; i < count; i++) {
     final n = i + 1;
-    final words = [
-      for (final q in wordQs)
-        if (spec.pages.contains(pageOf[q.id.substring(q.id.indexOf('-') + 1)]))
-          q,
-    ];
-    final sentences = [
-      for (final q in sentenceQs)
-        if (spec.kps.contains(kpNo(q))) q,
-    ];
-    final uses = [
-      for (final q in useQs)
-        if (spec.kps.contains(kpNo(q))) q,
-    ];
+    final List<Question> words, sentences, uses;
+    if (defs.isNotEmpty) {
+      final d = defs[i];
+      bool inKp(Question q) => d.knowledgePoints.contains(q.knowledgePointId);
+      words = [
+        for (final q in wordQs)
+          if (d.words.contains(wordOf(q))) q,
+      ];
+      sentences = [
+        for (final q in sentenceQs)
+          if (inKp(q)) q,
+      ];
+      uses = [
+        for (final q in useQs)
+          if (inKp(q)) q,
+      ];
+    } else {
+      final spec = specs![i];
+      words = [
+        for (final q in wordQs)
+          if (spec.pages.contains(pageOf[wordOf(q)])) q,
+      ];
+      sentences = [
+        for (final q in sentenceQs)
+          if (spec.kps.contains(kpNo(q))) q,
+      ];
+      uses = [
+        for (final q in useQs)
+          if (spec.kps.contains(kpNo(q))) q,
+      ];
+    }
     LessonStep? step(LessonStepKind k, List<Question> qs, double rate) =>
         qs.isEmpty
         ? null
