@@ -4,6 +4,7 @@ import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
 import 'concept/concept_player.dart';
 import 'core/catalog.dart';
+import 'core/catalog_gate.dart';
 import 'core/physics_assets.dart';
 import 'effects/first_clear_effect.dart';
 import 'data/ch01_questions.dart';
@@ -27,11 +28,14 @@ class PhysicsFirstSliceApp extends StatelessWidget {
       onGenerateTitle: (_) => HubTexts.cached?['title'] ?? '',
       theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
       builder: (_, child) => PhysicsContentWidth(child: child!),
-      home: Ch01Loader(
-        builder: (_, q) => FirstSlicePage(
-          questions: q.p1,
-          knowledgePointId: q.p1KnowledgePointId,
-          texts: q.p1Texts,
+      // 直达 /physics/ 时目录尚未加载，先加载再进首关（PH-IN-26）。
+      home: CatalogGate(
+        child: Ch01Loader(
+          builder: (_, q) => FirstSlicePage(
+            questions: q.p1,
+            knowledgePointId: q.p1KnowledgePointId,
+            texts: q.p1Texts,
+          ),
         ),
       ),
     );
