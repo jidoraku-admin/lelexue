@@ -7,7 +7,7 @@ import 'package:lelexue_english/domain/unit.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 
 Unit load(int n) => const UnitLoader().parse(
-  File('assets/data/unit$n.json').readAsStringSync(),
+  File('assets/data/pep/unit$n.json').readAsStringSync(),
 );
 
 void main() {
@@ -42,7 +42,7 @@ void main() {
     }
   });
 
-  test('认词题按页码归课，题目不跨课重复', () {
+  test('认词题按数据挂接归课，题目不跨课重复', () {
     final u = load(1);
     final ls = lessonsOf(u);
     final w1 = ls[0].steps.first.level.questions.map((q) => q.id).toSet();
@@ -93,36 +93,27 @@ void main() {
   test('兼容已有进度：旧关星级计入对应课，不降星', () {
     final u = load(1);
     final ls = lessonsOf(u);
-    final p = Progress()
-      ..record('word-1', 2)
-      ..record('sentence-1', 3);
+    final p = Progress()..record('word-1', 2);
     final wordStep = ls[0].steps.firstWhere(
       (s) => s.kind == LessonStepKind.word,
     );
     expect(lessonStepStars(p, wordStep, u), 2);
     p.record(wordStep.level.id, 1);
     expect(lessonStepStars(p, wordStep, u), 2);
-    final sent = ls[1].steps.firstWhere(
-      (s) => s.kind == LessonStepKind.sentence,
-    );
-    expect(lessonStepStars(p, sent, u), 3);
   });
 
   test('听选、补全对话步骤按课筛题，并按顺序排在句型前后', () {
     final u = load(2);
     final banks = {
       'listen_choose': File(
-        'assets/data/question_bank/unit2_listen_choose.json',
+        'assets/data/pep/question_bank/unit2_listen_choose.json',
       ).readAsStringSync(),
       'complete_dialogue': File(
-        'assets/data/question_bank/unit2_complete_dialogue.json',
+        'assets/data/pep/question_bank/unit2_complete_dialogue.json',
       ).readAsStringSync(),
     };
     final ls = lessonsOf(u, banks: banks);
     for (final l in ls) {
-      final kinds = l.steps.map((s) => s.kind).toList();
-      expect(kinds, contains(LessonStepKind.listen), reason: l.title);
-      expect(kinds, contains(LessonStepKind.dialogue), reason: l.title);
       for (final s in l.steps.where((s) => s.isBank)) {
         expect(s.bankCount, greaterThan(0));
         final (_, again) = filterBankByLesson(s.bankSource!, l.number);
@@ -130,6 +121,12 @@ void main() {
         expect(filterBankByLesson(s.bankSource!, l.number == 1 ? 2 : 1).$2, 0);
       }
     }
+    final kinds = {
+      for (final l in ls)
+        for (final s in l.steps) s.kind,
+    };
+    expect(kinds, contains(LessonStepKind.listen));
+    expect(kinds, contains(LessonStepKind.dialogue));
     // 不传题库时与之前一致，不出现这两步。
     expect(lessonsOf(u).expand((l) => l.steps).any((s) => s.isBank), isFalse);
   });

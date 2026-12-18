@@ -8,7 +8,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(
       const MaterialApp(
-        home: LessonListPage(assetPath: 'assets/data/unit1.json'),
+        home: LessonListPage(assetPath: 'assets/data/pep/unit1.json'),
       ),
     );
     await tester.pumpAndSettle();
@@ -23,7 +23,7 @@ void main() {
     );
     expect(find.text('Lesson 1'), findsOneWidget);
     final locked = tester.widget<ButtonStyleButton>(
-      find.byKey(const ValueKey<String>('step-2-word')),
+      find.byKey(const ValueKey<String>('step-2-listen')),
     );
     expect(locked.onPressed, isNull);
     final open = tester.widget<ButtonStyleButton>(
