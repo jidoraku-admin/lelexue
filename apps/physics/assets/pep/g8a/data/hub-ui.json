@@ -29,6 +29,8 @@
     "firstClearLabel": "首关成功特效（占位）",
     "badgePreviewLabel": "{badge} 徽章预览（占位）",
     "lampMascotLabel": "灯灯",
+    "speedUnitAliasesMps": "m/s,米/秒,米每秒",
+    "speedUnitAliasesKmh": "km/h,千米/时,千米/小时,千米每时,千米每小时",
     "listSeparator": "、",
     "firstPageTitleSuffix": "（P1）",
     "lessonNumberedTitle": "第 {n} 节 {title}"
