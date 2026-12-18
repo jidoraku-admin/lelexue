@@ -3,6 +3,7 @@
 // 题库文件为 S-13 契约 v1；本文件把 [BankItem] 转换成各关界面使用的题目对象。
 // Dart 常量题库已删除，题目只在 JSON 中维护。
 import '../core/physics_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../ch01_boss_logic.dart';
@@ -34,6 +35,7 @@ class Ch01Questions {
     required this.bossReserve,
     this.p1KnowledgePointId = '',
     this.p1Texts = const {},
+    this.p2Texts = const {},
     this.bossTexts = const {},
   });
 
@@ -49,6 +51,9 @@ class Ch01Questions {
 
   /// 第一关文案（灯灯鼓励与反馈），来自题库数据。
   final Map<String, String> p1Texts;
+
+  /// P2 页面文案，来自 ch01-p2-speed.json 的 texts。
+  final Map<String, String> p2Texts;
 
   /// 章 Boss 页面文案，来自 ch01-boss.json 的 texts。
   final Map<String, String> bossTexts;
@@ -82,9 +87,9 @@ class Ch01Questions {
       p4: [for (final it in p4.items) _frame(it)],
       boss: formal,
       bossReserve: reserve,
-      p1KnowledgePointId:
-          p1.items.isEmpty ? '' : p1.items.first.knowledgePoint,
+      p1KnowledgePointId: p1.items.isEmpty ? '' : p1.items.first.knowledgePoint,
       p1Texts: p1.texts,
+      p2Texts: p2.texts,
       bossTexts: boss.texts,
     );
   }
