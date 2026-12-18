@@ -11,10 +11,11 @@ import 'dart:math' as math;
 enum PitchPrediction { higher, lower, same }
 
 extension PitchPredictionLabel on PitchPrediction {
-  String get label => switch (this) {
-    PitchPrediction.higher => '变高',
-    PitchPrediction.lower => '变低',
-    PitchPrediction.same => '不变',
+  /// 文案键（文字在 ch02-pitch-observation.json 的 ui 中，PH-IN-24）。
+  String get textKey => switch (this) {
+    PitchPrediction.higher => 'predHigher',
+    PitchPrediction.lower => 'predLower',
+    PitchPrediction.same => 'predSame',
   };
 }
 
@@ -93,13 +94,22 @@ class PitchScenario {
     throw RangeError.range(level, minLevel, maxLevel, 'level');
   }
 
-  String conclusion(PitchPrediction p) {
+  /// 结论文案模板来自数据 ui 块（键 conclusionRight / conclusionWrong / conclusionFacts 与 pred*）。
+  String conclusion(PitchPrediction p, Map<String, dynamic> ui) {
     final lo = trials.first;
     final hi = trials.last;
-    final facts =
-        '$conditionLabel从第 ${lo.level} 档到第 ${hi.level} 档，'
-        '同一时间内振动由 ${lo.cycles} 次变为 ${hi.cycles} 次，音调${correctPrediction.label}。';
-    return isPredictionCorrect(p) ? '预测正确。$facts' : '预测与观测不一致。$facts';
+    String t(String k) => ui[k] as String;
+    final facts = t('conclusionFacts')
+        .replaceAll('{condition}', conditionLabel)
+        .replaceAll('{lo}', '${lo.level}')
+        .replaceAll('{hi}', '${hi.level}')
+        .replaceAll('{loCycles}', '${lo.cycles}')
+        .replaceAll('{hiCycles}', '${hi.cycles}')
+        .replaceAll('{trend}', t(correctPrediction.textKey));
+    return (isPredictionCorrect(p)
+            ? t('conclusionRight')
+            : t('conclusionWrong'))
+        .replaceAll('{facts}', facts);
   }
 
   factory PitchScenario.fromJson(Map<String, dynamic> json) {

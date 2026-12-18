@@ -208,13 +208,13 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
               OutlinedButton(
                 key: Key('pitch-predict-${p.name}'),
                 onPressed: _predicted ? null : () => _predict(p),
-                child: Text(p.label),
+                child: Text(_t(p.textKey)),
               ),
           ],
         ),
         if (_prediction != null) ...[
           const SizedBox(height: 12),
-          Text(_t('yourPrediction', {'label': _prediction!.label})),
+          Text(_t('yourPrediction', {'label': _t(_prediction!.textKey)})),
           const SizedBox(height: 4),
           Text(_feedback(s, _prediction!)),
         ],
@@ -257,7 +257,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
           ),
           if (_compared) ...[
             const SizedBox(height: 12),
-            Text(s.conclusion(_prediction!)),
+            Text(s.conclusion(_prediction!, _ui)),
             const SizedBox(height: 12),
             ElevatedButton(
               key: const Key('pitch-next'),
