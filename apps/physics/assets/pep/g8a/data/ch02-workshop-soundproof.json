@@ -24,7 +24,12 @@
     "stars": "本关 {stars}★（设计第 {attempt} 次通过，预测{pred}）。",
     "predOk": "正确",
     "predOff": "有偏差",
-    "takeaway": "本关收获：{s}"
+    "takeaway": "本关收获：{s}",
+    "unplaced": "未放置",
+    "explainLine": "{slot}：{part}——{tier}",
+    "tier0": "声音大部分透过",
+    "tier1": "声音部分透过",
+    "tier2": "声音多被吸收或挡住"
   },
   "scenario": "房间外有吵闹的音乐，请为房间选材料，让它安静下来。",
   "buildHint": "把材料放进外墙、门、窗、地面、内壁，点「检查」。可撤回、清空，不扣经验，无时间限制。",

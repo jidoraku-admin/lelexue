@@ -30,9 +30,6 @@ class SoundSummary {
   final String why;
 }
 
-const noiseLabels = ['安静', '较吵', '很吵'];
-const _tierText = ['声音大部分透过', '声音部分透过', '声音多被吸收或挡住'];
-
 class SoundproofData {
   const SoundproofData({
     required this.id,
@@ -138,8 +135,16 @@ class SoundproofData {
     final labels = {for (final p in parts) p.part.id: p.part.label};
     return [
       for (final s in slots)
-        '${slotLabels[s.id]}：${labels[placements[s.id]] ?? '未放置'}'
-            '——${_tierText[tiers[placements[s.id]] ?? 0]}',
+        texts['explainLine']!
+            .replaceAll('{slot}', '${slotLabels[s.id]}')
+            .replaceAll(
+              '{part}',
+              labels[placements[s.id]] ?? texts['unplaced']!,
+            )
+            .replaceAll(
+              '{tier}',
+              texts['tier${tiers[placements[s.id]] ?? 0}']!,
+            ),
     ];
   }
 }
@@ -168,6 +173,11 @@ const soundproofTextKeys = [
   'predOk',
   'predOff',
   'takeaway',
+  'unplaced',
+  'explainLine',
+  'tier0',
+  'tier1',
+  'tier2',
 ];
 
 SoundproofData parseSoundproofData(String source) {
