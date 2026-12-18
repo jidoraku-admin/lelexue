@@ -11,6 +11,16 @@ class StoryRepository {
 
   static const u1Path = 'assets/data/story_u1.json';
 
+  /// 单元数据路径对应的故事数据路径：PEP 第 2–6 单元读同目录 story_open_uN.json，
+  /// 第 1 单元读 [u1Path]；没有故事的单元返回 null（决定 0082：按单元数据路径推出，不写死版本）。
+  static String? storyPathFor(String unitAssetPath) {
+    final m = RegExp(r'^(.*/)unit(\d+)\.json$').firstMatch(unitAssetPath);
+    if (m == null) return null;
+    final n = int.parse(m.group(2)!);
+    if (n == 1) return u1Path;
+    return '${m.group(1)}story_open_u$n.json';
+  }
+
   Future<List<StorySegment>> load([String path = u1Path]) async =>
       parse(await englishBundle.loadString(path));
 
@@ -43,5 +53,6 @@ class StoryRepository {
         ? 'assets/art/story/opening/$shot.svg'
         : 'assets/art/story/u1/$shot.svg';
   }
+
   static String voiceName(String shot) => 'voice/u1/$shot.mp3';
 }
