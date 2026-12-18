@@ -73,7 +73,11 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('step-learn-todo')), findsOneWidget);
 
-    await t.ensureVisible(find.byKey(const ValueKey('step-match')));
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('step-match')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('step-match')));
     await t.pumpAndSettle();
