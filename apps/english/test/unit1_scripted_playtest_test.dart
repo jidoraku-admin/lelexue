@@ -1,3 +1,4 @@
+import 'package:lelexue_english/data/english_edition.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -53,6 +54,7 @@ class Report {
 }
 
 void main() {
+  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   TestWidgetsFlutterBinding.ensureInitialized();
   SpeechPlayer.enabled = false;
 

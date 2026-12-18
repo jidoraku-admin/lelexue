@@ -1,3 +1,4 @@
+import 'package:lelexue_english/data/english_edition.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -15,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 // 25.3 题型页面接入：从 main.dart 进入单元地图，经「题型挑战」打开四类题型页面。
 void main() {
+  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   TestWidgetsFlutterBinding.ensureInitialized();
   SpeechPlayer.enabled = false;
 

@@ -8,6 +8,7 @@ import '../data/analytics_recorder.dart';
 import '../data/first_launch_store.dart';
 import '../data/progress_pull_scope.dart';
 import '../data/progress_store.dart';
+import '../data/acceptance_bank.dart';
 import '../data/unit_index.dart';
 import '../data/unit_repository.dart';
 import '../domain/unit_summary.dart';
@@ -242,9 +243,8 @@ class _UnitListPageState extends State<UnitListPage> {
   Future<List<ChooseQuestion>> _loadFirstBank() async {
     final units = await _units;
     if (units.isEmpty) return const [];
-    final code = units.first.assetPath.split('/').last.replaceAll('.json', '');
     final src = await englishBundle.loadString(
-      'assets/data/question_bank/${code}_choose.json',
+      AcceptanceBankRepository.bankPathFor(units.first.assetPath),
     );
     return parseChooseBank(src);
   }

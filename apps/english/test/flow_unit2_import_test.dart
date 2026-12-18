@@ -1,3 +1,4 @@
+import 'package:lelexue_english/data/english_edition.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -16,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Unit 2 只靠 assets/data/unit2.json 数据导入，不改任何代码，
 /// 用与 Unit 1 完全相同的应用代码走完地图 → 全部关卡。
 void main() {
+  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() {

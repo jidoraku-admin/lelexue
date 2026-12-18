@@ -1,3 +1,4 @@
+import 'package:lelexue_english/data/english_edition.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:material_ui/material_ui.dart' show Icons;
 
@@ -31,6 +32,7 @@ Future<void> openUnit1(WidgetTester tester) async {
 }
 
 void main() {
+  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   TestWidgetsFlutterBinding.ensureInitialized();
   SpeechPlayer.enabled = false;
 

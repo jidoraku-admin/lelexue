@@ -29,10 +29,10 @@ class UnitLoader {
         .map((e) => Word.fromJson(e as Map<String, dynamic>))
         .toList(growable: false);
 
-    final sentenceQuestions = (json['sentenceQuestions'] as List)
+    final sentenceQuestions = ((json['sentenceQuestions'] as List?) ?? const [])
         .map((e) => Question.fromJson(e as Map<String, dynamic>))
         .toList(growable: false);
-    final useQuestions = (json['useQuestions'] as List)
+    final useQuestions = ((json['useQuestions'] as List?) ?? const [])
         .map((e) => Question.fromJson(e as Map<String, dynamic>))
         .toList(growable: false);
 
@@ -58,24 +58,29 @@ class UnitLoader {
       );
     }
 
-    levels.add(
-      Level(
-        id: 'sentence-1',
-        stage: Stage.sentence,
-        title: '句型关',
-        questions: sentenceQuestions,
-        passRate: 0.6,
-      ),
-    );
-    levels.add(
-      Level(
-        id: 'use-1',
-        stage: Stage.use,
-        title: '运用关',
-        questions: _padTo(useQuestions, sentenceQuestions),
-        passRate: 0.6,
-      ),
-    );
+    // PEP 单元数据没有句型题、运用题时（题目由题库提供），不出对应关卡。
+    if (sentenceQuestions.isNotEmpty) {
+      levels.add(
+        Level(
+          id: 'sentence-1',
+          stage: Stage.sentence,
+          title: '句型关',
+          questions: sentenceQuestions,
+          passRate: 0.6,
+        ),
+      );
+    }
+    if (useQuestions.isNotEmpty) {
+      levels.add(
+        Level(
+          id: 'use-1',
+          stage: Stage.use,
+          title: '运用关',
+          questions: _padTo(useQuestions, sentenceQuestions),
+          passRate: 0.6,
+        ),
+      );
+    }
 
     final all = [...wordQuestions, ...sentenceQuestions, ...useQuestions];
     final step = all.length / bossSize;
@@ -93,7 +98,7 @@ class UnitLoader {
     return Unit(
       code: json['unit'] as String,
       title: json['title'] as String,
-      scenario: json['scenario'] as String,
+      scenario: (json['scenario'] as String?) ?? '',
       characters: [
         for (final c in (json['characters'] as List? ?? const []))
           Character.fromJson(c as Map<String, dynamic>),
@@ -152,7 +157,9 @@ class UnitLoader {
       options: options,
       answer: answerIndex,
       picture: forward ? null : target.en,
-      explanation: '${target.en} 的意思是「${target.zh}」（课本第 ${target.page} 页）。',
+      explanation: target.page > 0
+          ? '${target.en} 的意思是「${target.zh}」（课本第 ${target.page} 页）。'
+          : '${target.en} 的意思是「${target.zh}」。',
     );
   }
 

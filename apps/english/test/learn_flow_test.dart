@@ -1,3 +1,4 @@
+import 'package:lelexue_english/data/english_edition.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -7,6 +8,7 @@ import 'package:lelexue_english/ui/learn_flow_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  englishEditionDir = ''; // 本测试覆盖旧版（精通版）单元结构，EN-T-273 清理时一并改为 PEP 数据
   final scripts = parseLearnScripts(
     File('assets/learn/unit1.json').readAsStringSync(),
   );
