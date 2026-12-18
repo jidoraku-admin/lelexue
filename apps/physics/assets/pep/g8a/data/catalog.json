@@ -85,7 +85,8 @@
       "boss": {
         "page": "ch01_boss",
         "title": "第一章 章 Boss：机械运动综合挑战"
-      }
+      },
+      "thumb": "art/ch01.svg"
     },
     {
       "code": "ch02",
@@ -147,7 +148,8 @@
       "boss": {
         "page": "ch02_boss",
         "title": "第二章 章 Boss：声现象综合挑战"
-      }
+      },
+      "thumb": "art/ch02.svg"
     },
     {
       "code": "ch03",
@@ -225,7 +227,8 @@
       "boss": {
         "page": "ch03_boss",
         "title": "第三章 章 Boss：物态变化综合挑战"
-      }
+      },
+      "thumb": "art/ch03.svg"
     },
     {
       "code": "ch04",
@@ -299,7 +302,8 @@
       "boss": {
         "page": "ch04_boss",
         "title": "第四章 章 Boss：光现象综合挑战"
-      }
+      },
+      "thumb": "art/ch04.svg"
     },
     {
       "code": "ch05",
@@ -367,7 +371,8 @@
       "boss": {
         "page": "ch05_boss",
         "title": "第五章 章 Boss：透镜综合挑战"
-      }
+      },
+      "thumb": "art/ch05.svg"
     },
     {
       "code": "ch06",
@@ -425,7 +430,8 @@
       "boss": {
         "page": "ch06_boss",
         "title": "第六章 章 Boss：宝石称重综合挑战"
-      }
+      },
+      "thumb": "art/ch06.svg"
     }
   ]
 }
