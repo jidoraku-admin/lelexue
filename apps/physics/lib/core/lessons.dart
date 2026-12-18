@@ -11,11 +11,13 @@ Map<int, List<String>> get physicsLessons => {
 };
 
 /// 课标题，如「第 3 节 运动的快慢」。[lesson] 从 1 起。
-String lessonTitle(int chapter, int lesson) =>
-    HubTexts.cached!.fill('lessonTitle', {
-      'n': lesson,
-      'title': PhysicsCatalog.current.unit(chapter).lessons[lesson - 1].title,
-    });
+String lessonTitle(int chapter, int lesson) => HubTexts.cached!.fill(
+  'lessonNumberedTitle',
+  {
+    'n': lesson,
+    'title': PhysicsCatalog.current.unit(chapter).lessons[lesson - 1].title,
+  },
+);
 
 /// 关卡 id（levels.json）→ 所在课；合并题库的关卡挂在其首课，另一课由 [lessonExtra] 补入口。
 Map<String, int> get dataLevelLesson => {

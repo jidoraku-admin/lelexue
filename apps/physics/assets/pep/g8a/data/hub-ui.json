@@ -29,6 +29,6 @@
     "firstClearLabel": "首关成功特效（占位）",
     "badgePreviewLabel": "{badge} 徽章预览（占位）",
     "lampMascotLabel": "灯灯",
-    "lessonTitle": "第 {n} 节 {title}"
+    "lessonNumberedTitle": "第 {n} 节 {title}"
   }
 }
