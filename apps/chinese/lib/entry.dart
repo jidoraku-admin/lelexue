@@ -19,6 +19,7 @@ import 'domain/chinese_growth.dart';
 import 'domain/chinese_progress.dart';
 import 'domain/unit_data.dart';
 import 'ui/lesson_lights.dart';
+import 'ui/unit_thumb.dart';
 import 'ui/workshop_page.dart';
 import 'domain/http_minor_state_transport.dart';
 import 'domain/knowledge_map.dart';
@@ -1041,9 +1042,22 @@ class _ChineseEntryState extends State<ChineseEntry> {
                             key: const ValueKey('review-due'),
                           ),
                         ),
-                      Text(
-                        '${_toc!.volumeName} · ${chineseUnitLabel(data.unit)}',
-                        key: const ValueKey('unit-title'),
+                      Row(
+                        children: [
+                          UnitThumb(
+                            key: const ValueKey('unit-thumb'),
+                            unit: _toc!.unit(data.unit),
+                            edition: widget.edition,
+                            volume: widget.volume,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              '${_toc!.volumeName} · ${chineseUnitLabel(data.unit)}',
+                              key: const ValueKey('unit-title'),
+                            ),
+                          ),
+                        ],
                       ),
                       Text(
                         _progressText(unit),
