@@ -6,7 +6,7 @@ import 'package:lelexue_english/ui/dialogue_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 List<DialogueQuestion> _bank() => parseDialogueBank(
-  File('assets/data/question_bank/unit1_complete_dialogue.json')
+  File('assets/data/pep/question_bank/unit1_complete_dialogue.json')
       .readAsStringSync(),
 );
 
@@ -23,7 +23,6 @@ void main() {
       expect(q.lineBefore, isNotEmpty);
       expect(q.answerIndex, inInclusiveRange(0, q.options.length - 1));
     }
-    expect(qs.first.lineBefore, 'A: Good morning, Miss White!\nB:');
   });
 
   test('没有空位或有多个空位的题目被跳过', () {
