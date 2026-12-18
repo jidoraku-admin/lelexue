@@ -25,7 +25,7 @@ void main() {
     var done = 0;
     await tester.pumpWidget(MaterialApp(
         home: Scaffold(body: FirstClearEffect(onDone: () => done++))));
-    expect(find.text(kFirstClearBadgeName), findsOneWidget);
+    expect(find.text(firstClearBadgeName()), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 2100));
     expect(done, 1);
   });
@@ -51,7 +51,8 @@ void main() {
     await tester.pumpWidget(MaterialApp(
         home: Scaffold(
             body: FirstClearEffectPlayer(service: DefaultAnimationService()))));
-    expect(find.text(kFirstClearBadgeName), findsOneWidget);
+    expect(find.text(firstClearBadgeName()), findsOneWidget);
+    expect(firstClearBadgeName(), isNotEmpty);
     await tester.pump(const Duration(milliseconds: 2100));
   });
 }
