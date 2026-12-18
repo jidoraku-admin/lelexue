@@ -6,7 +6,24 @@
     "lampWrongHint": "刻度尺要先看分度值，再从零刻线（或某一整刻线）数到物体另一端。",
     "feedbackFirstCorrect": "第一次读对了！灯灯：「赛道的计时器亮起来了，继续！」",
     "feedbackCorrect": "读数正确。灯灯：「你找到了正确的刻度！」",
-    "feedbackWrong": "灯灯：「这把尺子的分度值是多少？」"
+    "feedbackWrong": "灯灯：「这把尺子的分度值是多少？」",
+    "introLine1": "赛道计时器故障了。",
+    "introLine2": "灯灯：「帮我读出这根刻度尺上的长度。」",
+    "openConcept": "看讲解动画",
+    "openStory": "看赛道故事",
+    "dismissIntro": "知道了",
+    "lampHint": "先想：这把尺子的分度值是多少？",
+    "progress": "第 {n} / {total} 题",
+    "next": "下一题",
+    "tapHint": "点两下：先点左端，再点右端（精确到 0.01 cm）。",
+    "tapped": "已点：{v} cm",
+    "tappedLength": "长度：{v} cm",
+    "confirm": "确认",
+    "settleScore": "本关结束：答对 {ok} / {total}",
+    "starPass": "1★ 规则已满足（草稿，待数据平台发布）。",
+    "starFail": "未满足 1★ 规则（需正确率 ≥80% 且不少于 5 题）。",
+    "masteryLine": "掌握度（本地判定，不含 eventId）：{kp} · {star}★ · {ok}/{total}",
+    "backToObserve": "返回观测区"
   },
   "items": [
     {

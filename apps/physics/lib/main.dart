@@ -26,7 +26,13 @@ class PhysicsFirstSliceApp extends StatelessWidget {
       title: '乐乐学 · 物理',
       theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
       builder: (_, child) => PhysicsContentWidth(child: child!),
-      home: Ch01Loader(builder: (_, q) => FirstSlicePage(questions: q.p1, knowledgePointId: q.p1KnowledgePointId, texts: q.p1Texts)),
+      home: Ch01Loader(
+        builder: (_, q) => FirstSlicePage(
+          questions: q.p1,
+          knowledgePointId: q.p1KnowledgePointId,
+          texts: q.p1Texts,
+        ),
+      ),
     );
   }
 }
@@ -180,25 +186,25 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('赛道计时器故障了。'),
+            Text(_t('introLine1')),
             const SizedBox(height: 4),
-            const Text('灯灯：「帮我读出这根刻度尺上的长度。」'),
+            Text(_t('introLine2')),
             Wrap(
               alignment: WrapAlignment.end,
               children: [
                 TextButton(
                   key: const Key('concept-k1-open'),
                   onPressed: _openConcept,
-                  child: const Text('看讲解动画'),
+                  child: Text(_t('openConcept')),
                 ),
                 TextButton(
                   key: const Key('story-open'),
                   onPressed: _openStory,
-                  child: const Text('看赛道故事'),
+                  child: Text(_t('openStory')),
                 ),
                 TextButton(
                   onPressed: () => setState(() => _introDismissed = true),
-                  child: const Text('知道了'),
+                  child: Text(_t('dismissIntro')),
                 ),
               ],
             ),
@@ -215,10 +221,12 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (showIntro) ...[_buildIntro(), const SizedBox(height: 12)],
-        LampCoach(controller: _lamp, hintText: '先想：这把尺子的分度值是多少？'),
+        LampCoach(controller: _lamp, hintText: _t('lampHint')),
         const SizedBox(height: 8),
         Text(
-          '第 ${_index + 1} / ${widget.questions.length} 题',
+          _t('progress')
+              .replaceAll('{n}', '${_index + 1}')
+              .replaceAll('{total}', '${widget.questions.length}'),
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: 8),
@@ -237,7 +245,7 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
         if (_lastCorrect == null)
           const SizedBox.shrink()
         else
-          FilledButton(onPressed: _next, child: const Text('下一题')),
+          FilledButton(onPressed: _next, child: Text(_t('next'))),
       ],
     );
   }
@@ -246,7 +254,7 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
     final answered = _lastCorrect != null;
     return Column(
       children: [
-        const Text('点两下：先点左端，再点右端（精确到 0.01 cm）。'),
+        Text(_t('tapHint')),
         const SizedBox(height: 8),
         LayoutBuilder(
           builder: (context, c) {
@@ -275,15 +283,19 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
         const SizedBox(height: 8),
         Text(
           _tapEndCm == null
-              ? '已点：${_tapStartCm?.toStringAsFixed(2) ?? '-'} cm'
-              : '长度：${(_tapEndCm! - _tapStartCm!).abs().toStringAsFixed(2)} cm',
+              ? _t('tapped')
+                    .replaceAll('{v}', _tapStartCm?.toStringAsFixed(2) ?? '-')
+              : _t('tappedLength').replaceAll(
+                  '{v}',
+                  (_tapEndCm! - _tapStartCm!).abs().toStringAsFixed(2),
+                ),
         ),
         const SizedBox(height: 8),
         if (!answered && _tapEndCm != null)
           FilledButton(
             onPressed: () =>
                 _submit(answerCm: (_tapEndCm! - _tapStartCm!).abs()),
-            child: const Text('确认'),
+            child: Text(_t('confirm')),
           ),
       ],
     );
@@ -297,27 +309,33 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '本关结束：答对 ${allResults.where((r) => r).length} / ${allResults.length}',
+          _t('settleScore')
+              .replaceAll('{ok}', '${allResults.where((r) => r).length}')
+              .replaceAll('{total}', '${allResults.length}'),
         ),
         if (ok)
           Center(
             child: FirstClearEffectPlayer(service: firstClearServiceFor()),
           ),
         const SizedBox(height: 8),
-        Text(ok ? '1★ 规则已满足（草稿，待数据平台发布）。' : '未满足 1★ 规则（需正确率 ≥80% 且不少于 5 题）。'),
+        Text(ok ? _t('starPass') : _t('starFail')),
         const SizedBox(height: 8),
         Text(
           settlementText(kind: MasteryKind.recognition, results: _rulerResults),
         ),
         const SizedBox(height: 8),
         Text(
-          '掌握度（本地判定，不含 eventId）：${widget.knowledgePointId} · ${ok ? 1 : 0}★ · ${allResults.where((r) => r).length}/${allResults.length}',
+          _t('masteryLine')
+              .replaceAll('{kp}', widget.knowledgePointId)
+              .replaceAll('{star}', '${ok ? 1 : 0}')
+              .replaceAll('{ok}', '${allResults.where((r) => r).length}')
+              .replaceAll('{total}', '${allResults.length}'),
         ),
         const SizedBox(height: 16),
         if (Navigator.canPop(context))
           FilledButton(
             onPressed: () => Navigator.of(context).pop(ok),
-            child: const Text('返回观测区'),
+            child: Text(_t('backToObserve')),
           ),
       ],
     );
