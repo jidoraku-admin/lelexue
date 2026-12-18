@@ -268,6 +268,8 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         );
   }
 
+  String _h(String key) => _hub![key];
+
   void _loadStored() {
     _growthRepo.load().then((g) {
       if (!mounted) return;
@@ -350,7 +352,13 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            '「${PhysicsCatalog.current.levelDisplayLabel(entry.id, entry.entryLabel)}」数据读取失败。',
+            _h('levelReadFailed').replaceAll(
+              '{name}',
+              PhysicsCatalog.current.levelDisplayLabel(
+                entry.id,
+                entry.entryLabel,
+              ),
+            ),
           ),
         ),
       );
@@ -473,7 +481,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     final done = _learned(lessonKey(ch, lesson));
     return (
       key: Key('entry-learn-$ch-$lesson'),
-      label: done ? '学：本课学习（已通过）' : '学：本课学习',
+      label: done ? _h('learnStep') + _h('doneSuffix') : _h('learnStep'),
       onTap: () => _openLearn(ch, lesson),
       lesson: lesson,
     );
@@ -492,7 +500,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     final done = _progress.bosses.contains(ch);
     return (
       key: Key('entry-boss-$ch'),
-      label: done ? '$label（已通过）' : label,
+      label: done ? label + _h('doneSuffix') : label,
       onTap: _bossOpen(ch) ? () => _push(page) : null,
       lesson: 0,
     );
@@ -539,7 +547,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     ];
     final review = (
       key: Key('entry-review-$ch'),
-      label: '${unit.reviewTitle}：间隔复习',
+      label: _hub!.fill('reviewLabel', {'title': unit.reviewTitle}),
       onTap: () => _push(
         ReviewLoader(
           chapter: reviewChapters[ch - 1],
@@ -581,10 +589,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     final slice = _progress.slice;
     final open = _sliceOpen(slice, level);
     final label = slice.isPassed(level)
-        ? '$title（已通关）'
+        ? title + _h('clearedSuffix')
         : open
         ? title
-        : '$title（先通过上一关）';
+        : title + _h('lockedPrevSuffix');
     return (
       key: Key('entry-slice-${level.name}'),
       label: label,
@@ -611,7 +619,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           _practiceLocked(ch, l)
               ? (
                   key: i.key,
-                  label: '${i.label}（先学）',
+                  label: i.label + _h('learnFirstSuffix'),
                   onTap: null,
                   lesson: i.lesson,
                 )
@@ -650,9 +658,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       padding: const EdgeInsets.only(top: 4),
       child: Row(
         children: [
-          lamp('learn', '学', learned),
-          lamp('practice', '练', practiced),
-          lamp('dare', '闯', dares),
+          lamp('learn', _h('lampLearn'), learned),
+          lamp('practice', _h('lampPractice'), practiced),
+          lamp('dare', _h('lampDare'), dares),
         ],
       ),
     );
@@ -661,7 +669,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   // 课标题；已记录通过步骤的课在标题后注明步数。
   String _lessonHeading(int ch, int l) {
     final n = _progress.lessonStepCount(ch, l);
-    return n == 0 ? lessonTitle(ch, l) : '${lessonTitle(ch, l)}（已通过 $n 步）';
+    return n == 0
+        ? lessonTitle(ch, l)
+        : _hub!.fill('lessonSteps', {'title': lessonTitle(ch, l), 'n': n});
   }
 
   Widget _button(_Item i) => Padding(
@@ -690,10 +700,11 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   // 入口右侧的进度提示（PH-IN-12）：已通过 / 未开放；其余不显示。
   String? _statusOf(_Item i) {
-    if (i.label.endsWith('（已通关）') || i.label.endsWith('（已通过）')) {
-      return '✓ 已通过';
+    if (i.label.endsWith(_h('clearedSuffix')) ||
+        i.label.endsWith(_h('doneSuffix'))) {
+      return _h('statusDone');
     }
-    if (i.onTap == null) return '未开放';
+    if (i.onTap == null) return _h('statusLocked');
     return null;
   }
 
