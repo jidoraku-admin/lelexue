@@ -14,7 +14,7 @@ void main() {
   testWidgets('答错先问再讲，气泡可关闭', (t) async {
     final c = LampCoachController();
     await t.pumpWidget(_host(c));
-    c.fire(LampEvent.onWrong, text: lampWrongText('原理'));
+    c.fire(LampEvent.onWrong, text: lampWrongText('你觉得是哪里不一样？', '原理'));
     await t.pump();
     expect(find.textContaining('你觉得是哪里不一样？'), findsOneWidget);
     await t.tap(find.byKey(const Key('lamp-bubble-close')));

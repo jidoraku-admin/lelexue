@@ -23,7 +23,8 @@ class LampCoachController extends ChangeNotifier {
 }
 
 /// 答错台词：先问一句，再给一条原理解释，不显示正确答案。
-String lampWrongText(String principle) => '你觉得是哪里不一样？\n$principle';
+/// [ask] 为数据里的追问句（PH-IN-24，代码不写死文案）。
+String lampWrongText(String ask, String principle) => '$ask\n$principle';
 
 class LampCoach extends StatefulWidget {
   const LampCoach({

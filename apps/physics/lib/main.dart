@@ -95,7 +95,7 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
           ? _t('lampFirstCorrect')
           : correct
           ? _t('lampCorrect')
-          : lampWrongText(_t('lampWrongHint')),
+          : lampWrongText(_t('lampAsk'), _t('lampWrongHint')),
     );
     setState(() {
       _rulerResults.add(correct);
