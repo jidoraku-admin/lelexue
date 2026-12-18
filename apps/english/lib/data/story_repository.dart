@@ -35,8 +35,13 @@ class StoryRepository {
 
   /// 镜头图与配音的资源路径（图内无文字；部分镜头无配音）。
   /// 开场镜头（open-N，EN-T-018）放在 story/opening/，其余为 Unit 1 镜头。
-  static String artPath(String shot) => shot.startsWith('open-')
-      ? 'assets/art/story/opening/$shot.svg'
-      : 'assets/art/story/u1/$shot.svg';
+  /// PEP 三上第 2–6 单元开场镜头（o<单元>-<序号>，EN-T-271）放在 story/pep/。
+  static final _pepShot = RegExp(r'^o\d+-\d+$');
+  static String artPath(String shot) {
+    if (_pepShot.hasMatch(shot)) return 'assets/art/story/pep/$shot.svg';
+    return shot.startsWith('open-')
+        ? 'assets/art/story/opening/$shot.svg'
+        : 'assets/art/story/u1/$shot.svg';
+  }
   static String voiceName(String shot) => 'voice/u1/$shot.mp3';
 }
