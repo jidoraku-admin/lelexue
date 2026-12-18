@@ -4,7 +4,7 @@ import 'package:lelexue_english/domain/acceptance_gate.dart';
 import 'support/unit_files.dart';
 
 void main() {
-  final points = loadUnitFile('unit1.json').knowledgePoints;
+  final points = loadUnitFile('pep/unit1.json').knowledgePoints;
 
   test('单元内所有知识点都达到 2★ 才解锁', () {
     final all = {for (final p in points) '${p.id}#2'};
@@ -34,9 +34,7 @@ void main() {
     final below = pointsBelowTwoStars(unitPoints: points, mastered: mastered);
     expect(below.map((p) => p.id).toList(), [
       points[1].id,
-      points[3].id,
-      points[4].id,
-      points[5].id,
+      for (var i = 3; i < points.length; i++) points[i].id,
     ]);
     expect(
       pointsBelowTwoStars(
