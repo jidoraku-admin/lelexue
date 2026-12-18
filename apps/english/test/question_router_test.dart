@@ -9,7 +9,7 @@ import 'package:lelexue_english/ui/question_router.dart';
 import 'package:lelexue_english/ui/transform_page.dart';
 
 String _bank(String type) =>
-    File('assets/data/question_bank/unit1_$type.json').readAsStringSync();
+    File('assets/data/pep/question_bank/unit1_$type.json').readAsStringSync();
 
 void main() {
   test('五类题型都已注册，并路由到对应页面', () {

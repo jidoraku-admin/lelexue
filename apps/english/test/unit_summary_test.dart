@@ -8,7 +8,7 @@ import 'package:lelexue_english/domain/unit_summary.dart';
 
 void main() {
   final Unit unit = const UnitLoader().parse(
-    File('assets/data/unit1.json').readAsStringSync(),
+    File('assets/data/pep/unit1.json').readAsStringSync(),
   );
 
   test('新单元：没有星星，没有学会的词，未通关', () {

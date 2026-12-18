@@ -5,7 +5,7 @@ import 'package:lelexue_english/domain/progress.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 
 void main() {
-  final source = File('assets/data/unit1.json').readAsStringSync();
+  final source = File('assets/data/pep/unit1.json').readAsStringSync();
   final unit = const UnitLoader().parse(source);
 
   test('验收通过标记默认未通过，旧存档缺字段时视为未通过', () {
