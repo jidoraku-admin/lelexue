@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/entry.dart';
 import 'package:lelexue_physics/learn/learn_data.dart';
 import 'package:lelexue_physics/learn/learn_page.dart';
+import 'package:lelexue_physics/learn/learn_texts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
@@ -15,6 +18,9 @@ const _raw = '''
  {"type":"keypoints","keyPoints":["要点甲","要点乙","要点丙"]}]}]}
 ''';
 
+LearnTexts _texts() =>
+    parseLearnTexts(File('assets/pep/g8a/learn/ui.json').readAsStringSync());
+
 Widget _app({required bool unlockAll}) => MaterialApp(
   home: buildSubjectEntry(
     userId: UserId('learn-first'),
@@ -22,6 +28,7 @@ Widget _app({required bool unlockAll}) => MaterialApp(
     onExit: () {},
     storage: InMemoryProgressStorage(),
     unlockAll: unlockAll,
+    learnTexts: Future.value(_texts()),
     learnData: Future.value({
       for (final l in parseLearnChapter(_raw)) l.lessonId: l,
     }),
@@ -65,6 +72,7 @@ void main() {
           title: '课',
           lesson: parseLearnChapter(raw).single,
           simBuilder: (id) => Scaffold(body: Text('模拟$id')),
+          texts: _texts(),
         ),
       ),
     );

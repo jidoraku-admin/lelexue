@@ -58,6 +58,7 @@ import 'data/server_sync.dart';
 import 'learn/knowledge_album_page.dart';
 import 'learn/learn_data.dart';
 import 'learn/learn_page.dart';
+import 'learn/learn_texts.dart';
 
 import 'package:shared/widgets/widgets.dart' show XpBar;
 
@@ -84,6 +85,7 @@ Widget buildSubjectEntry({
   http.Client? httpClient,
   String dataPlatformBaseUrl = dataPlatformBaseUrlFromEnv,
   Future<Map<String, LearnLesson>>? learnData,
+  Future<LearnTexts>? learnTexts,
   String? edition,
   String? volume,
 }) {
@@ -114,6 +116,7 @@ Widget buildSubjectEntry({
       ),
       unlockAll: unlockAll,
       learnData: learnData,
+      learnTexts: learnTexts,
       edition: edition,
       volume: volume,
     ),
@@ -131,6 +134,7 @@ class _PhysicsEntry extends StatefulWidget {
     this.progressPull,
     this.unlockAll = physicsUnlockAll,
     this.learnData,
+    this.learnTexts,
     this.edition,
     this.volume,
   });
@@ -141,6 +145,9 @@ class _PhysicsEntry extends StatefulWidget {
 
   /// 学习关数据（测试注入）；为空时读 assets/learn。
   final Future<Map<String, LearnLesson>>? learnData;
+
+  /// 学习界面文案（测试注入）；为空时读 learn/ui.json。
+  final Future<LearnTexts>? learnTexts;
 
   /// 进度上传（S-49-a）；无令牌或未配置地址时不发请求，只存本地。
   final PhysicsProgressSync? progressSync;
@@ -193,6 +200,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   PhysicsGrowth _growth = const PhysicsGrowth();
   Map<String, LearnLesson> _learn = const {};
+  LearnTexts? _learnTexts;
   bool _catalogReady = PhysicsCatalog.isLoaded;
   late final PhysicsMasteryPublisher _publisher = PhysicsMasteryPublisher(
     userId: widget.userId,
@@ -237,6 +245,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         })
         .then((d) {
           if (mounted) setState(() => _learn = d);
+          return widget.learnTexts ?? loadLearnTexts();
+        })
+        .then((t) {
+          if (mounted) setState(() => _learnTexts = t);
+        }, onError: (Object _) {
+          // 界面文案缺失时，学习页自行读取并给出出错图标，不拦练习。
         });
   }
 
@@ -422,6 +436,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           title: lessonTitle(ch, lesson),
           lesson: data,
           initialScreen: screen,
+          texts: _learnTexts,
           simBuilder: (id) => id == 'ch01_observation'
               ? const _Ch01ObservationLoader()
               : const SizedBox.shrink(),
@@ -446,7 +461,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   }
 
   void _openAlbum() =>
-      _push(KnowledgeAlbumPage(data: _learn, learned: _learned));
+      _push(KnowledgeAlbumPage(data: _learn, learned: _learned, texts: _learnTexts));
 
   // 各章 Boss（放在本章最后）。
   _Item _boss(int ch) {

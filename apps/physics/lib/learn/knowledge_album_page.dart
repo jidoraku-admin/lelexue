@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/lessons.dart';
 import 'learn_data.dart';
+import 'learn_texts.dart';
 
 /// 某章是否集齐：该章有学习数据的节全部学完（无学习数据的章不设此条件）。
 bool chapterCardsComplete(
@@ -22,13 +23,35 @@ class KnowledgeAlbumPage extends StatelessWidget {
     super.key,
     required this.data,
     required this.learned,
+    this.texts,
   });
+
+  /// 界面文案；为空则读取 learn/ui.json。
+  final LearnTexts? texts;
 
   final Map<String, LearnLesson> data;
   final bool Function(String lessonKey) learned;
 
   @override
   Widget build(BuildContext context) {
+    final t = texts;
+    if (t != null) return _page(context, t);
+    return FutureBuilder<LearnTexts>(
+      future: loadLearnTexts(),
+      builder: (context, snap) => snap.hasData
+          ? _page(context, snap.data!)
+          : Scaffold(
+              appBar: AppBar(),
+              body: Center(
+                child: snap.hasError
+                    ? const Icon(Icons.error_outline)
+                    : const CircularProgressIndicator(),
+              ),
+            ),
+    );
+  }
+
+  Widget _page(BuildContext context, LearnTexts tx) {
     final cards = <Widget>[];
     for (final e in physicsLessons.entries) {
       for (var l = 1; l <= e.value.length; l++) {
@@ -50,7 +73,7 @@ class KnowledgeAlbumPage extends StatelessWidget {
                   if (learned(k))
                     for (final p in lesson.keyPoints) Text('• $p')
                   else
-                    const Text('学完这一节，得到要点卡。'),
+                    Text(tx['albumLocked']),
                 ],
               ),
             ),
@@ -59,10 +82,10 @@ class KnowledgeAlbumPage extends StatelessWidget {
       }
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('知识卡册')),
+      appBar: AppBar(title: Text(tx['albumTitle'])),
       body: ListView(
         padding: const EdgeInsets.all(16),
-        children: cards.isEmpty ? const [Text('学习内容准备中。')] : cards,
+        children: cards.isEmpty ? [Text(tx['albumEmpty'])] : cards,
       ),
     );
   }

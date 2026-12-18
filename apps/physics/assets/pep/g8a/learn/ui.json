@@ -1,0 +1,17 @@
+{
+  "texts": {
+    "lessonTitle": "学：{title}",
+    "progress": "第 {n} / {total} 屏",
+    "replayHint": "再看一遍这一屏，再来试试。",
+    "prev": "上一屏",
+    "next": "下一屏",
+    "done": "学完了",
+    "checkOk": "答对了！",
+    "keypointsTitle": "本节要点",
+    "cardEarned": "已收入知识卡册。",
+    "trySim": "动手试一试",
+    "albumTitle": "知识卡册",
+    "albumLocked": "学完这一节，得到要点卡。",
+    "albumEmpty": "学习内容准备中。"
+  }
+}
