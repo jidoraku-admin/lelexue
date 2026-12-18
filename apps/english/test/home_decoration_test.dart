@@ -26,7 +26,7 @@ void main() {
   });
 
   test('已拥有装饰 = Boss 固定奖励 + 宝箱装饰，按配置顺序', () {
-    final unit = loadUnitFile('unit1.json');
+    final unit = loadUnitFile('pep/unit1.json');
     final boss = unit.levels.firstWhere((l) => l.isBoss);
     expect(
       ownedDecorationIds(

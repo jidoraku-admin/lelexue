@@ -42,7 +42,7 @@ void main() {
   // 同一个用例里依次打开各单元的各个游戏页面（资源异步加载，分开写会互相干扰）。
   testWidgets('单元 2、3 复用同一套游戏页面，数据正确加载', (tester) async {
     for (final unit in ['unit2', 'unit3']) {
-      final path = 'assets/data/$unit.json';
+      final path = 'assets/data/pep/$unit.json';
 
       await tester.pumpWidget(const SizedBox());
       await settle(tester, rounds: 2);

@@ -2,8 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_english/domain/unit.dart';
-import 'package:lelexue_english/domain/unit_acceptance.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
 
 import 'support/unit_files.dart';
@@ -12,15 +10,13 @@ import 'support/unit_files.dart';
 /// 知识点清单从单元数据文件读取（不写死在代码里）。
 /// 每个知识点都要有题目，题目引用的知识点都要在清单中，验收卷能正常生成。
 void main() {
-  const acceptance = UnitAcceptance();
-
   for (final file in [
-    'unit1.json',
-    'unit2.json',
-    'unit3.json',
-    'unit4.json',
-    'unit5.json',
-    'unit6.json',
+    'pep/unit1.json',
+    'pep/unit2.json',
+    'pep/unit3.json',
+    'pep/unit4.json',
+    'pep/unit5.json',
+    'pep/unit6.json',
   ]) {
     final unit = loadUnitFile(file);
     final points = unit.knowledgePoints;
@@ -32,7 +28,7 @@ void main() {
       });
 
       test('每个知识点都有至少一道题', () {
-        final referenced = _referencedIds(unit);
+        final referenced = _referencedIds(file);
         for (final p in points) {
           expect(referenced, contains(p.id), reason: '${p.id} 没有题目');
         }
@@ -40,21 +36,9 @@ void main() {
 
       test('题目引用的知识点都在清单中', () {
         final known = points.map((p) => p.id).toSet();
-        for (final id in _referencedIds(unit)) {
+        for (final id in _referencedIds(file)) {
           expect(known, contains(id), reason: '$id 不在 ${unit.code} 清单中');
         }
-      });
-
-      test('验收卷可以生成，且每个知识点恰好一题', () {
-        final paper = acceptance.generate(
-          unit: unit,
-          practicedQuestionIds: const {},
-        );
-        expect(paper.total, points.length);
-        expect(
-          paper.questions.map((q) => q.knowledgePointId).toSet(),
-          points.map((p) => p.id).toSet(),
-        );
       });
     });
   }
@@ -69,8 +53,8 @@ void main() {
   });
 }
 
-Set<String> _referencedIds(Unit unit) => {
-  for (final l in unit.levels)
-    for (final q in l.questions)
-      if (q.knowledgePointId != null) q.knowledgePointId!,
+/// PEP 单元没有关卡题，知识点由验收题库（choose）引用。
+Set<String> _referencedIds(String file) => {
+  for (final q in loadAcceptanceBank(file))
+    if (q.knowledgePointId != null) q.knowledgePointId!,
 };

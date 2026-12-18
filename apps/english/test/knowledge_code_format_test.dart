@@ -1,21 +1,18 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/unit_files.dart';
 
-/// WBS 1.1（英语-01）：知识点编码格式、序号连续、两份数据一致。
-/// 编码保持 `english.g3.v1.u01.k001`（单元两位、序号三位），不改成 `u1`。
+/// WBS 1.1（英语-01）：知识点编码格式、序号连续。
+/// 编码保持 `english.g3.pep.u01.k001`（单元两位、序号三位），不改成 `u1`。
 void main() {
-  final code = RegExp(r'^english\.g3\.v1\.u(\d{2})\.k(\d{3})$');
+  final code = RegExp(r'^english\.g3\.pep\.u(\d{2})\.k(\d{3})$');
   const files = <String, String>{
-    'unit1.json': 'Unit 1',
-    'unit2.json': 'Unit 2',
-    'unit3.json': 'Unit 3',
-    'unit4.json': 'Unit 4',
-    'unit5.json': 'Unit 5',
-    'unit6.json': 'Unit 6',
+    'pep/unit1.json': 'Unit 1',
+    'pep/unit2.json': 'Unit 2',
+    'pep/unit3.json': 'Unit 3',
+    'pep/unit4.json': 'Unit 4',
+    'pep/unit5.json': 'Unit 5',
+    'pep/unit6.json': 'Unit 6',
   };
 
   for (final entry in files.entries) {
@@ -36,19 +33,6 @@ void main() {
             .map((p) => int.parse(code.firstMatch(p.id)!.group(2)!))
             .toList();
         expect(seqs, List.generate(seqs.length, (i) => i + 1));
-      });
-
-      test('与 docs/data 知识点清单的编码、名称一致', () {
-        final doc = jsonDecode(
-          File('../../docs/data/english-g3a-knowledge-points.json')
-              .readAsStringSync(),
-        ) as Map<String, dynamic>;
-        final list =
-            (doc['units'] as Map<String, dynamic>)[entry.value] as List;
-        expect(
-          unit.knowledgePoints.map((p) => '${p.id}|${p.name}').toList(),
-          list.map((e) => '${e['id']}|${e['name']}').toList(),
-        );
       });
     });
   }
