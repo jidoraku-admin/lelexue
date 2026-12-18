@@ -1,5 +1,5 @@
-// 乐乐学语文：独立运行入口（Web 构建与本地调试用，CH-70）。
-// 正式入口由 hub 调用 entry.dart 的 buildSubjectEntry。
+// 乐乐学语文：独立运行入口（#4，CH-70）。
+// 测试网站构建（scripts/web/build_web.sh）以此为 Web 入口；hub 内的入口见 entry.dart。
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
@@ -20,7 +20,7 @@ class LelexueChineseApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.red, useMaterial3: true),
       home: buildSubjectEntry(
-        userId: UserId('dev-standalone'),
+        userId: UserId('standalone-preview'),
         subject: SubjectCode.chinese,
         onExit: () {},
       ),
