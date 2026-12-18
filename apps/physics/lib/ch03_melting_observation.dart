@@ -71,15 +71,15 @@ List<MeltCurve> parseMeltCurves(String source) => [
 bool isMeltPredictionCorrect(MeltTrend prediction, MeltCurve curve) =>
     prediction == curve.trend;
 
-/// 当前时间轴（分钟）对应的状态标签；无平台的非晶体不分固液共存。文字来自 ui 块。
+/// 当前时间轴（分钟）对应的状态标签；无平台的非晶体不分固液共存。文字取自数据 ui 块。
 String stateLabel(MeltCurve curve, int minute, Map<String, dynamic> ui) {
   String t(String k) => ui[k] as String;
   final p = curve.plateau;
   if (p == null) return t('stateSoftening');
   final cooling = curve.temps.first > curve.temps.last; // 凝固：先液后固
-  if (minute < p[0]) return t(cooling ? 'stateLiquid' : 'stateSolid');
-  if (minute <= p[1]) return t('stateCoexist');
-  return t(cooling ? 'stateSolid' : 'stateLiquid');
+  if (minute < p[0]) return cooling ? t('stateLiquid') : t('stateSolid');
+  if (minute <= p[1]) return t('stateMixed');
+  return cooling ? t('stateSolid') : t('stateLiquid');
 }
 
 String meltConclusion(
@@ -95,11 +95,10 @@ String meltConclusion(
             .replaceAll('{from}', '${p[0]}')
             .replaceAll('{to}', '${p[1]}')
             .replaceAll('{point}', '${curve.meltingPoint}');
-  return t(
-    isMeltPredictionCorrect(prediction, curve)
-        ? 'conclusionRight'
-        : 'conclusionWrong',
-  ).replaceAll('{fact}', fact);
+  return (isMeltPredictionCorrect(prediction, curve)
+          ? t('conclusionRight')
+          : t('conclusionWrong'))
+      .replaceAll('{fact}', fact);
 }
 
 /// 熔点判读、晶体与非晶体判别两道选择小题（数据文件 questions）。

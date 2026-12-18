@@ -63,8 +63,7 @@ class _Ch03MeltingObservationPageState
           if (_prediction != null) ...[
             const SizedBox(height: 12),
             Text(
-              _t('predictionTemplate')
-                  .replaceAll('{label}', _t(_prediction!.textKey)),
+              _t('predictionTemplate').replaceAll('{label}', _t(_prediction!.textKey)),
             ),
             ElevatedButton(
               key: const Key('melt-step'),
