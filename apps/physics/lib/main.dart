@@ -8,6 +8,7 @@ import 'core/physics_assets.dart';
 import 'effects/first_clear_effect.dart';
 import 'data/ch01_questions.dart';
 import 'first_slice_questions.dart';
+import 'hub_texts.dart';
 import 'lamp/lamp_coach.dart';
 import 'lamp/lamp_state_machine.dart';
 import 'mastery/mastery_settlement.dart';
@@ -23,7 +24,7 @@ class PhysicsFirstSliceApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '乐乐学 · 物理',
+      onGenerateTitle: (_) => HubTexts.cached?['title'] ?? '',
       theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
       builder: (_, child) => PhysicsContentWidth(child: child!),
       home: Ch01Loader(
@@ -122,7 +123,7 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
 
   /// 标题从目录取（A4）：首单元名与首课名；目录未加载时只显示学科名。
   String _pageTitle() {
-    if (!PhysicsCatalog.isLoaded) return '物理';
+    if (!PhysicsCatalog.isLoaded) return HubTexts.cached?['title'] ?? '';
     final u = PhysicsCatalog.current.units.first;
     return '${u.title} · ${u.lessons.first.title}（P1）';
   }
