@@ -1,0 +1,9 @@
+{
+  "texts": {
+    "askWrong": "你觉得是哪里不一样？",
+    "correct": "读对了，继续！",
+    "levelPass": "这一关通过啦。",
+    "idleHint": "先想：你是以谁为标准在看？",
+    "bubbleClose": "{bubble}（点此关闭）"
+  }
+}

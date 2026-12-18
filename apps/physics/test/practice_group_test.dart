@@ -1,3 +1,4 @@
+import 'support/lamp_texts_fixture.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/core/chapter_progress.dart';
 import 'package:lelexue_physics/choice_level_page.dart';
@@ -32,7 +33,7 @@ void main() {
   testWidgets('先学后练：答对自动进下一题，答错末尾再来一次，小结有「本次学会了」', (t) async {
     await t.pumpWidget(
       MaterialApp(
-        home: ChoiceLevelPage(level: _level, onGoLearn: (_) {}),
+        home: ChoiceLevelPage(lampTexts: testLampTexts, level: _level, onGoLearn: (_) {}),
       ),
     );
     await t.tap(find.byKey(const Key('choice-option-1'))); // 甲答错
@@ -50,7 +51,7 @@ void main() {
   });
 
   testWidgets('无学习入口时行为不变：答对不自动前进', (t) async {
-    await t.pumpWidget(const MaterialApp(home: ChoiceLevelPage(level: _level)));
+    await t.pumpWidget(MaterialApp(home: ChoiceLevelPage(lampTexts: testLampTexts, level: _level)));
     await t.tap(find.byKey(const Key('choice-option-0')));
     await t.pump(const Duration(seconds: 2));
     expect(find.text('第 1 / 2 题'), findsOneWidget);
@@ -60,7 +61,7 @@ void main() {
     final seen = <int>[];
     await t.pumpWidget(
       MaterialApp(
-        home: ChoiceLevelPage(level: _level, onProgress: seen.add),
+        home: ChoiceLevelPage(lampTexts: testLampTexts, level: _level, onProgress: seen.add),
       ),
     );
     await t.tap(find.byKey(const Key('choice-option-0')));
@@ -70,7 +71,7 @@ void main() {
     expect(seen, [1]);
     await t.pumpWidget(
       MaterialApp(
-        home: ChoiceLevelPage(level: _level, initialIndex: 1),
+        home: ChoiceLevelPage(lampTexts: testLampTexts, level: _level, initialIndex: 1),
       ),
     );
     expect(find.text('第 2 / 2 题'), findsOneWidget);

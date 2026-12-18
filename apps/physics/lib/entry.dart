@@ -41,6 +41,7 @@ import 'ch02_workshop_soundproof_page.dart';
 import 'story/story_data.dart';
 import 'choice_level_page.dart';
 import 'core/catalog.dart';
+import 'entry_texts.dart';
 import 'core/chapter_progress.dart';
 import 'core/lessons.dart';
 import 'core/physics_assets.dart';
@@ -57,6 +58,7 @@ import 'growth/growth.dart';
 import 'data/server_sync.dart';
 import 'learn/knowledge_album_page.dart';
 import 'learn/learn_data.dart';
+import 'lamp/lamp_texts.dart';
 import 'learn/learn_page.dart';
 import 'learn/learn_texts.dart';
 import 'hub_texts.dart';
@@ -339,8 +341,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
 
   Future<void> _openDataLevel(LevelIndexEntry entry, {int? lesson}) async {
     final ChoiceLevel level;
+    final LampTexts lampTexts;
     try {
       level = await _repository.loadLevel(entry);
+      lampTexts = await loadLampTexts();
     } on Object {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -361,6 +365,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     await Navigator.of(context).push(
       physicsRoute(
         ChoiceLevelPage(
+          lampTexts: lampTexts,
           level: lesson == null
               ? level
               : level.forLesson(lessonKey(chapter, lesson)),
@@ -754,9 +759,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                     key: const Key('physics-progress'),
                   ),
                   if (snapshot.hasError)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 12),
-                      child: Text(hub['loadFailed']),
+                    const Padding(
+                      padding: EdgeInsets.only(top: 12),
+                      child: EntryText('levelsLoadFailed'),
                     ),
                   for (var ch = 1; ch <= physicsChapterCount; ch++) ...[
                     Padding(
@@ -814,7 +819,7 @@ class _TelescopeLoader extends StatelessWidget {
           appBar: AppBar(),
           body: Center(
             child: snapshot.hasError
-                ? const Text('题目数据读取失败，请稍后再试。')
+                ? const EntryText('questionsLoadFailed')
                 : const CircularProgressIndicator(),
           ),
         );
@@ -854,7 +859,7 @@ class _AssetLoader<T> extends StatelessWidget {
           appBar: AppBar(),
           body: Center(
             child: snapshot.hasError
-                ? const Text('题目数据读取失败，请稍后再试。')
+                ? const EntryText('questionsLoadFailed')
                 : const CircularProgressIndicator(),
           ),
         );
@@ -884,7 +889,7 @@ class _Ch01ObservationLoader extends StatelessWidget {
           appBar: AppBar(),
           body: Center(
             child: snapshot.hasError
-                ? const Text('题目数据读取失败，请稍后再试。')
+                ? const EntryText('questionsLoadFailed')
                 : const CircularProgressIndicator(),
           ),
         );
@@ -985,5 +990,5 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
       onPassed: onPassed,
     ),
   ),
-  _ => const Scaffold(body: Center(child: Text('该章 Boss 暂未开放。'))),
+  _ => const Scaffold(body: Center(child: EntryText('bossClosed'))),
 };
