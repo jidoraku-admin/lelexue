@@ -61,3 +61,17 @@
 | story/ch3/seg2-melting.svg | PH-U3-A-003 静态插图 | 段2海波与石蜡两杯及温度计；静态，图内无字 |
 | story/ch3/seg3-boiling.svg | PH-U3-A-005 静态插图 | 段3烧杯沸腾冒泡与水蒸气；静态，图内无字，无真实烹饪操作 |
 | story/ch3/seg4-hoarfrost.svg | PH-U3-A-007 静态插图 | 段4挂霜枝头与冰晶；静态，图内无字 |
+
+## 视觉 v2 单元缩略图与学科主插画（PH-IN-27，#2859）
+
+依据：docs/architecture/shared/ui-visual-v2.md §4；工具 = Claude Sonnet 5.5 手写 SVG；生成日期 = 2026-12-18；`authored_by` = `ai`；人工修改 = 否；原创，不搬课本插图（0003/0012）；静态、图内无字。
+
+| 文件 | 画面 |
+| --- | --- |
+| assets/art/subject.svg | 学科主插画：灯泡与闪电（S-58-d 出正式版前的兜底） |
+| assets/pep/g8a/art/ch01.svg | 机械运动：小车与前进箭头 |
+| assets/pep/g8a/art/ch02.svg | 声现象：喇叭与声波 |
+| assets/pep/g8a/art/ch03.svg | 物态变化：温度计 |
+| assets/pep/g8a/art/ch04.svg | 光现象：光线经镜面反射 |
+| assets/pep/g8a/art/ch05.svg | 透镜：凸透镜与折射光线 |
+| assets/pep/g8a/art/ch06.svg | 质量与密度：量杯 |
