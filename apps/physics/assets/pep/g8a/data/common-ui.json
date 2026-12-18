@@ -3,6 +3,9 @@
     "levelLoadFailed": "关卡数据读取失败，请稍后再试。",
     "restReminder": "已经学了约 20 分钟，看看远处，休息一下眼睛吧。",
     "restReminderDismiss": "知道了",
-    "conceptSkip": "跳过"
+    "conceptSkip": "跳过",
+    "learnSimError": "演示读取失败，可直接看下一屏。",
+    "learnSimHint": "调一调{condition}，再点「播放模拟」，看用时怎么变。",
+    "learnSimReadout": "第 {level} 档：路程 {distance} m，用时 {time} s，平均速度 {speed} m/s"
   }
 }
