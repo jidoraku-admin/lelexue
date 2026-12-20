@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 /// 单元地图课站点的「学、练、闯」三盏灯（C-IN-15）。
 /// 亮灯用图标加文字区分，不只靠颜色；[challengeOpen] 为 false 表示该课暂无「闯」。
@@ -29,10 +30,10 @@ class LessonLights extends StatelessWidget {
           Icon(
             on ? Icons.lightbulb : Icons.lightbulb_outline,
             size: 18,
-            color: on ? Colors.amber.shade800 : null,
+            color: on ? const Color(0xFFB07A00) : LxColors.textSecondary,
           ),
           const SizedBox(width: 2),
-          Text(text, style: const TextStyle(fontSize: 12)),
+          Text(text, style: const TextStyle(fontSize: 13, color: LxColors.textSecondary)),
         ],
       ),
     );

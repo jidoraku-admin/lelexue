@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'scoring/chemistry_scoring.dart';
 import 'slices/e1_collect_method/e1_page.dart';
@@ -28,7 +29,7 @@ class _ChemistryAppState extends State<ChemistryApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: '乐乐学·化学',
-      theme: ThemeData(useMaterial3: true),
+      theme: UiTokens.theme(),
       home: Scaffold(
         appBar: AppBar(title: const Text('乐乐学·化学')),
         body: ListView(
