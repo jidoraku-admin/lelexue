@@ -151,7 +151,7 @@ class Unit {
   /// 本单元的知识点清单（来自单元数据文件）。为空的单元不显示单元验收入口。
   final List<KnowledgePoint> knowledgePoints;
 
-  /// 单元数据自带的课挂接；为空时回退到 lesson_catalog 的旧表（精通版）。
+  /// 单元数据自带的课挂接；为空时回退到 lesson_catalog 的旧表。
   final List<LessonDef> lessons;
 
   bool get isValidated => validation == 'passed';
