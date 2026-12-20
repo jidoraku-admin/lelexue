@@ -429,8 +429,19 @@ class _SubjectEntryPageState extends State<SubjectEntryPage> {
           future: _catalogWithMemory(userId),
           builder: (context, snap) {
             if (snap.connectionState != ConnectionState.done) {
+              // 静态骨架卡，超过 1 秒才显示（ui-visual-v2 §5.6）。
               return const Scaffold(
-                  body: Center(child: CircularProgressIndicator()));
+                body: Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      LxSkeleton(height: 72),
+                      SizedBox(height: 12),
+                      LxSkeleton(height: 120),
+                    ],
+                  ),
+                ),
+              );
             }
             if (snap.hasError) return _offline();
             return _withCatalog(context, userId, snap.data);
