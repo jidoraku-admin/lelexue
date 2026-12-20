@@ -260,9 +260,11 @@ class KnowledgeAlbumPage extends StatelessWidget {
       for (final l in lessons)
         if (progress.isLearned(l.shortId)) l,
     ];
-    return Scaffold(
-      backgroundColor: LxColors.background,
-      appBar: AppBar(title: const Text('知识卡册')),
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: '知识卡册',
+      phase: 0,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
