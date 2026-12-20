@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
-import 'package:shared/widgets/sort_order_view.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../../content/sort_loader.dart';
 import '../../scoring/chemistry_scoring.dart';
@@ -23,6 +23,7 @@ class _SortPageState extends State<SortPage> {
   late bool _ready;
   String? _tip;
   String? _result;
+  bool _passed = false;
 
   @override
   void initState() {
@@ -43,9 +44,10 @@ class _SortPageState extends State<SortPage> {
       );
     }
     _tip = r.misplacedCritical.isNotEmpty ? widget.question.criticalTip : null;
+    _passed = r.completed;
     _result = r.completed
-        ? '✓ 顺序正确（第 ${r.attempt} 次）。${widget.question.explain}'
-        : '✗ 还有步骤不在位，再试试（不扣分）。';
+        ? '顺序正确（第 ${r.attempt} 次）。${widget.question.explain}'
+        : '还有步骤不在位，再试试（不扣分）。';
   }
 
   @override
@@ -67,9 +69,9 @@ class _SortPageState extends State<SortPage> {
             children: [
               Text('安全提示：${q.safety}'),
               const SizedBox(height: 16),
-              FilledButton(
+              LxButton.primary(
                 onPressed: () => setState(() => _ready = true),
-                child: const Text('我读完了'),
+                label: '我读完了',
               ),
             ],
           ),
@@ -85,7 +87,13 @@ class _SortPageState extends State<SortPage> {
           children: [
             SortOrderView(engine: _engine, onSubmitted: (_) => setState(() {})),
             if (_tip != null) Text('安全提示：$_tip'),
-            if (_result != null) Text(_result!),
+            if (_result != null)
+              _passed
+                  ? FeedbackSheet.correct(message: _result!)
+                  : FeedbackSheet.explain(
+                      message: _result!,
+                      onContinue: () => setState(() => _result = null),
+                    ),
             const SizedBox(height: 8),
             const Text('仅作教材实验示意，不在家操作'),
           ],
