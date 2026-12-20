@@ -4,6 +4,7 @@
 只用标准库；拼片调用 ffmpeg。子命令：
   draft / image / speech / music / video  --manifest 清单.json --out-dir 目录
   compose  --storyboard 分镜.json --out 成片.mp4
+  film     --subject 科目 --pdf 教材.pdf --pages 页码表.json --out-dir 目录 [--film 编号] [--source 教材文本...]
   check    --candidate 待查文本 --source 原稿... [--allow 术语表] [--max-run 8]
 
 清单：{"items":[{"id":"u1-s1","prompt":"...","out":"u1-s1.mp3", ...可选参数}]}
@@ -290,6 +291,127 @@ def cmd_check(args):
     return 1 if hits else 0
 
 
+# ---------- film（S-59-e） ----------
+# /v1/films 的字段名在私有库文档公开前按下面的约定；字段名集中在 build_film_body 与 film_result，
+# 实测后只改这两处。教材 PDF 只从本机路径读，不进仓库、不写日志。
+
+DONE = ("succeeded", "completed", "done")
+FAIL = ("failed", "error", "cancelled")
+
+
+def load_directions(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def select_films(directions, subject, film_ids=None):
+    sub = directions["subjects"][subject]
+    films = sub["films"]
+    if film_ids:
+        films = [f for f in films if f["id"] in film_ids]
+    return sub, films
+
+
+def build_film_body(directions, sub, film, pdf_path, pages):
+    """pages 形如 "12-20"。PDF 以 base64 随请求提交；模式沿用 defaults（AI 审核模式）。"""
+    d = directions.get("defaults", {})
+    return {
+        "preset": sub["preset"], "writing": d.get("writing", "story"), "mode": d.get("mode", "ai"),
+        "duration": d.get("duration", 60), "aspect_ratio": d.get("aspect_ratio", "16:9"),
+        "language": d.get("language", "chinese"), "music": d.get("music", True),
+        "story": sub["story"], "story_hint": film["hint"], "title": film["title"],
+        "source": {"filename": Path(pdf_path).name, "pages": pages,
+                   "data": base64.b64encode(Path(pdf_path).read_bytes()).decode()},
+    }
+
+
+def film_result(st):
+    """从进度响应取 (成片地址, 字幕文本或字幕地址)。"""
+    res = st.get("result") or st
+    return res.get("video_url") or res.get("url"), res.get("subtitles") or res.get("subtitle_url")
+
+
+def run_films(cfg, directions, subject, pdf, pages_map, out_dir, film_ids=None,
+              wait=True, sleep=time.sleep, **kw):
+    """逐部提交、查进度、收片。已有成片跳过；提交编号记在 <id>.job，续跑时直接查进度。
+    返回 (完成, 跳过, 留待下次, 失败)。"""
+    sub, films = select_films(directions, subject, film_ids)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    done, skipped, pending, failed = [], [], [], []
+    for idx, f in enumerate(films):
+        fid = f["id"]
+        mp4, srt, job = out_dir / f"{fid}.mp4", out_dir / f"{fid}.srt", out_dir / f"{fid}.job"
+        if mp4.is_file() and mp4.stat().st_size > 0:
+            skipped.append(fid)
+            continue
+        try:
+            if job.is_file():
+                tid = job.read_text(encoding="utf-8").strip()
+            else:
+                pages = pages_map.get(fid)
+                if not pages:
+                    raise RuntimeError("页码表里没有这一部")
+                body = build_film_body(directions, sub, f, pdf, pages)
+                resp = request_json(cfg, "POST", "/v1/films", body, sleep=sleep, **kw)
+                tid = resp.get("id") or resp.get("film_id")
+                job.write_text(str(tid), encoding="utf-8")
+            for _ in range(POLL_LIMIT if wait else 1):
+                st = request_json(cfg, "GET", f"/v1/films/{tid}", sleep=sleep, **kw)
+                status = st.get("status")
+                if status in DONE:
+                    break
+                if status in FAIL:
+                    job.unlink(missing_ok=True)
+                    raise RuntimeError(f"成片任务失败：{status}")
+                if wait:
+                    sleep(POLL_SECONDS)
+            else:
+                pending.append(fid)
+                continue
+            url, sub_ref = film_result(st)
+            if not url:
+                raise RuntimeError("任务完成但没有成片地址")
+            data = fetch_url(cfg, url, sleep=sleep, **kw)
+            if sub_ref:
+                if sub_ref.startswith(("http", "/")) and "\n" not in sub_ref:
+                    sub_ref = fetch_url(cfg, sub_ref, sleep=sleep, **kw).decode("utf-8")
+                srt.write_text(sub_ref, encoding="utf-8")
+            tmp = mp4.with_name(mp4.name + ".part")
+            tmp.write_bytes(data)
+            tmp.replace(mp4)
+            job.unlink(missing_ok=True)
+            done.append(fid)
+        except Busy:
+            pending += [x["id"] for x in films[idx:] if not (out_dir / f"{x['id']}.mp4").is_file()]
+            break
+        except Exception as e:  # 单部失败不拖垮整批
+            failed.append((fid, str(e)))
+    return done, skipped, pending, failed
+
+
+def cmd_film(args):
+    cfg = Config()
+    cfg.validate()
+    pages_map = json.loads(Path(args.pages).read_text(encoding="utf-8"))
+    done, skipped, pending, failed = run_films(
+        cfg, load_directions(args.directions), args.subject, args.pdf, pages_map, args.out_dir,
+        film_ids=args.film or None, wait=not args.no_wait)
+    print(f"完成 {len(done)}，跳过 {len(skipped)}，留待下次 {len(pending)}，失败 {len(failed)}")
+    for i, msg in failed:
+        print(f"失败 {i}: {msg}")
+    rc = 1 if failed else 0
+    if args.source:  # 字幕文本与教材原稿比对，只报行号与长度
+        source = "\n".join(Path(x).read_text(encoding="utf-8") for x in args.source)
+        for fid in done + skipped:
+            srt = Path(args.out_dir) / f"{fid}.srt"
+            if srt.is_file():
+                for line, length in check_overlap(srt.read_text(encoding="utf-8"), source,
+                                                  max_run=args.max_run):
+                    print(f"{fid}: 字幕第 {line} 行起连续 {length} 字与教材相同（上限 {args.max_run}）")
+                    rc = 1
+    return rc
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -305,7 +427,19 @@ def main(argv=None):
     s.add_argument("--source", required=True, nargs="+")
     s.add_argument("--allow")
     s.add_argument("--max-run", type=int, default=8)
+    s = sub.add_parser("film")
+    s.add_argument("--directions", default=str(Path(__file__).with_name("film_directions.json")))
+    s.add_argument("--subject", required=True)
+    s.add_argument("--pdf", required=True, help="本机教材 PDF 路径")
+    s.add_argument("--pages", required=True, help="页码表 JSON：片子编号 到 页码范围")
+    s.add_argument("--out-dir", required=True)
+    s.add_argument("--film", action="append", help="只做指定片子编号，可重复")
+    s.add_argument("--no-wait", action="store_true", help="只查一次进度，未好则留到下次")
+    s.add_argument("--source", nargs="*", help="教材文本，用于比对字幕是否照抄")
+    s.add_argument("--max-run", type=int, default=8)
     args = p.parse_args(argv)
+    if args.cmd == "film":
+        return cmd_film(args)
     if args.cmd == "check":
         return cmd_check(args)
     if args.cmd == "compose":
