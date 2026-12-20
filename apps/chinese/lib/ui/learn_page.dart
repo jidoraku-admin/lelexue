@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/lesson_learn.dart';
+import 'char_card_view.dart';
 import 'lesson_art.dart';
 
 /// CH-66-b：每课「学习关」。一屏只做一件事，可上一屏、下一屏、跳过；
@@ -11,7 +12,11 @@ class LearnPage extends StatefulWidget {
     required this.lesson,
     required this.onComplete,
     this.startScreen = 0,
+    this.onSpeak,
   });
+
+  /// CH-73：生字卡喇叭；没有读音资源时为空，喇叭置灰。
+  final void Function(String char)? onSpeak;
 
   final LessonLearn lesson;
 
@@ -95,7 +100,14 @@ class _LearnPageState extends State<LearnPage> {
           ],
         ],
         Text(s.text, style: const TextStyle(fontSize: 18)),
-        if (s.chars.isNotEmpty) ...[
+        if (widget.lesson.cardsFor(s).isNotEmpty) ...[
+          const SizedBox(height: 12),
+          CharCardPager(
+            key: ValueKey('learn-cards-$_i'),
+            cards: widget.lesson.cardsFor(s),
+            onSpeak: widget.onSpeak,
+          ),
+        ] else if (s.chars.isNotEmpty) ...[
           const SizedBox(height: 16),
           Wrap(
             spacing: 12,

@@ -1,0 +1,115 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/domain/lesson_learn.dart';
+import 'package:lelexue_chinese/ui/learn_page.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'volume_paths.dart';
+
+/// CH-73：一字一页生字卡。
+UnitLearn _learn() => UnitLearn.fromJson(
+  jsonDecode(File('$testVolumeDir/chinese-learn-unit1.json').readAsStringSync())
+      as Map<String, dynamic>,
+);
+
+Widget _page(LessonLearn l, {void Function(String)? onSpeak}) => MaterialApp(
+  home: LearnPage(lesson: l, onComplete: () {}, onSpeak: onSpeak),
+);
+
+void main() {
+  test('第一单元每个学习关生字都有卡，字段齐全', () {
+    final unit = _learn();
+    for (final l in unit.lessons) {
+      for (final s in l.screens.where((s) => s.type == 'char')) {
+        final cards = l.cardsFor(s);
+        expect(cards.length, s.chars.length, reason: '第 ${l.lesson} 课缺卡');
+        for (final c in cards) {
+          expect(c.pinyin, isNotEmpty);
+          expect(c.radical, isNotEmpty);
+          expect(c.strokeCount, greaterThan(0));
+          expect(c.structure, isNotEmpty);
+          expect(c.meaning, isNotEmpty);
+          expect(c.words, isNotEmpty, reason: c.char);
+        }
+      }
+    }
+  });
+
+  testWidgets('字屏一字一页，可翻字；缺笔顺数据回退静态大字', (t) async {
+    final l = _learn().forLesson(1)!;
+    await t.pumpWidget(_page(l));
+    await t.tap(find.byKey(const ValueKey('learn-next')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('char-card-pager')), findsOneWidget);
+    expect(find.byKey(const ValueKey('char-card-static')), findsOneWidget);
+    expect(find.byKey(const ValueKey('char-card-play')), findsNothing);
+    expect(find.text('róng'), findsOneWidget);
+    expect(find.text('第 1 / 5 个字'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('char-card-next')));
+    await t.pumpAndSettle();
+    expect(find.text('áng'), findsOneWidget);
+    // 没有读音资源：喇叭置灰
+    final speak = t.widget<IconButton>(
+      find.byKey(const ValueKey('char-card-speak')),
+    );
+    expect(speak.onPressed, isNull);
+  });
+
+  testWidgets('有读音回调时喇叭可点；有笔顺数据时显示逐笔动画', (t) async {
+    final spoken = <String>[];
+    final base = _learn().forLesson(1)!;
+    final c = base.charCards['扬']!;
+    final withStrokes = CharCard(
+      char: c.char,
+      pinyin: c.pinyin,
+      radical: c.radical,
+      radicalName: c.radicalName,
+      strokeCount: c.strokeCount,
+      structure: c.structure,
+      meaning: c.meaning,
+      words: c.words,
+      strokes: const [
+        [
+          [100.0, 700.0],
+          [500.0, 700.0],
+        ],
+        [
+          [300.0, 800.0],
+          [300.0, 100.0],
+        ],
+      ],
+    );
+    final l = LessonLearn(
+      lesson: 1,
+      title: base.title,
+      screens: [
+        const LearnScreen(type: 'char', text: '认字', chars: ['扬']),
+      ],
+      keyPoints: const ['x'],
+      charCards: {'扬': withStrokes},
+    );
+    await t.pumpWidget(_page(l, onSpeak: spoken.add));
+    expect(find.byKey(const ValueKey('char-card-strokes')), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('char-card-play')));
+    await t.pump(const Duration(milliseconds: 500));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('char-card-speak')));
+    expect(spoken, ['扬']);
+  });
+
+  testWidgets('没有卡数据的课仍显示原字列表，不报错', (t) async {
+    final l = LessonLearn(
+      lesson: 9,
+      title: 't',
+      screens: const [
+        LearnScreen(type: 'char', text: '认字', chars: ['山']),
+      ],
+      keyPoints: const ['x'],
+    );
+    await t.pumpWidget(_page(l));
+    expect(find.byKey(const ValueKey('char-card-pager')), findsNothing);
+    expect(find.text('山'), findsOneWidget);
+  });
+}

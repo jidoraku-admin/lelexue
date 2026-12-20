@@ -17,7 +17,7 @@ LessonLearn _lesson({String? goal}) => LessonLearn.fromJson({
     {'type': 'intro', 'text': '第二屏'},
   ],
   'keyPoints': ['甲'],
-  if (goal != null) 'goal': goal,
+  'goal': ?goal,
 });
 
 Widget _page(LessonLearn l, {int start = 0}) => MaterialApp(

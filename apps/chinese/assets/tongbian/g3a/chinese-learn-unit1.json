@@ -1,211 +1,541 @@
 {
- "source": "人教版语文三年级上册第一单元（第 1～3 课）；字来自 docs/data/chinese-g3a-unit-chars.json，要点由语文对话依设计第 2 节口径自写，不含课本原文（0003、0012）；各课页码与语文要素待对照原书核对（见设计第 7 节缺口）",
- "authored_by": "ai",
- "unit": 1,
- "lessons": [
-  {
-   "lessonId": "u1-l1",
-   "lesson": 1,
-   "goal": "学完你能认出带提手旁的生字，并说说偏旁在提示什么。",
-   "title": "大青树下的小学",
-   "screens": [
+  "source": "人教版语文三年级上册第一单元（第 1～3 课）；字来自 docs/data/chinese-g3a-unit-chars.json，要点由语文对话依设计第 2 节口径自写，不含课本原文（0003、0012）；各课页码与语文要素待对照原书核对（见设计第 7 节缺口）",
+  "authored_by": "ai",
+  "unit": 1,
+  "lessons": [
     {
-     "type": "intro",
-     "text": "小芽今天要去一所有大树的小学，门口的旗子正在风里飘。咦，树上掉下好多字种子，一起去捡吧！"
+      "lessonId": "u1-l1",
+      "lesson": 1,
+      "goal": "学完你能认出带提手旁的生字，并说说偏旁在提示什么。",
+      "title": "大青树下的小学",
+      "screens": [
+        {
+          "type": "intro",
+          "text": "小芽今天要去一所有大树的小学，门口的旗子正在风里飘。咦，树上掉下好多字种子，一起去捡吧！"
+        },
+        {
+          "type": "char",
+          "text": "先认这几个字，注意看它们的偏旁。",
+          "chars": [
+            "绒",
+            "昂",
+            "扬",
+            "凤",
+            "墙"
+          ],
+          "hint": "扬是提手旁，和手的动作有关；墙是土字旁，和泥土、建筑有关。"
+        },
+        {
+          "type": "char",
+          "text": "再认这几个字，读一读，想一想哪里能用上。",
+          "chars": [
+            "晃",
+            "坡",
+            "球",
+            "招",
+            "呼"
+          ],
+          "hint": "球是王字旁，招和呼的动作要靠手和嘴。"
+        },
+        {
+          "type": "word",
+          "text": "把字放进词语里更好记：飘扬、热闹、粗壮、招呼。每个词都能说一句自己的话。",
+          "chars": [
+            "飘",
+            "扬",
+            "热",
+            "闹",
+            "粗",
+            "壮",
+            "招",
+            "呼"
+          ]
+        },
+        {
+          "type": "skill",
+          "text": "读句子时，先想一想：这句话让你看到了什么样子的画面？闭上眼睛试一试。"
+        },
+        {
+          "type": "check",
+          "text": "小检查：「飘扬」的「扬」是什么偏旁？",
+          "options": [
+            "提手旁",
+            "木字旁",
+            "土字旁"
+          ],
+          "answerIndex": 0,
+          "replayScreen": 1
+        }
+      ],
+      "keyPoints": [
+        "「扬」是提手旁，和手的动作有关。",
+        "认字要看偏旁，偏旁常提示字的意思。",
+        "把生字放进词语里记，比单独记更牢。",
+        "读句子时先想画面，再说说自己的感受。"
+      ],
+      "charCards": {
+        "绒": {
+          "pinyin": "róng",
+          "radical": "纟",
+          "radicalName": "绞丝旁",
+          "strokeCount": 9,
+          "structure": "左右",
+          "meaning": "柔软细小的毛",
+          "words": [
+            "绒毛",
+            "绒线"
+          ]
+        },
+        "昂": {
+          "pinyin": "áng",
+          "radical": "日",
+          "radicalName": "日字旁",
+          "strokeCount": 8,
+          "structure": "上下",
+          "meaning": "把头抬起来",
+          "words": [
+            "昂首",
+            "昂扬"
+          ]
+        },
+        "扬": {
+          "pinyin": "yáng",
+          "radical": "扌",
+          "radicalName": "提手旁",
+          "strokeCount": 6,
+          "structure": "左右",
+          "meaning": "向上举起、升起",
+          "words": [
+            "飘扬",
+            "扬起"
+          ]
+        },
+        "凤": {
+          "pinyin": "fèng",
+          "radical": "几",
+          "radicalName": "几字框",
+          "strokeCount": 4,
+          "structure": "半包围",
+          "meaning": "传说中的神鸟",
+          "words": [
+            "凤凰"
+          ]
+        },
+        "墙": {
+          "pinyin": "qiáng",
+          "radical": "土",
+          "radicalName": "土字旁",
+          "strokeCount": 14,
+          "structure": "左右",
+          "meaning": "围住房子或院子的竖壁",
+          "words": [
+            "围墙",
+            "墙角"
+          ]
+        },
+        "晃": {
+          "pinyin": "huǎng",
+          "radical": "日",
+          "radicalName": "日字旁",
+          "strokeCount": 10,
+          "structure": "上下",
+          "meaning": "光亮一闪",
+          "words": [
+            "晃眼",
+            "明晃晃"
+          ]
+        },
+        "坡": {
+          "pinyin": "pō",
+          "radical": "土",
+          "radicalName": "土字旁",
+          "strokeCount": 8,
+          "structure": "左右",
+          "meaning": "倾斜的地面",
+          "words": [
+            "山坡",
+            "坡度"
+          ]
+        },
+        "球": {
+          "pinyin": "qiú",
+          "radical": "王",
+          "radicalName": "王字旁",
+          "strokeCount": 11,
+          "structure": "左右",
+          "meaning": "圆圆的东西",
+          "words": [
+            "足球",
+            "地球"
+          ]
+        },
+        "招": {
+          "pinyin": "zhāo",
+          "radical": "扌",
+          "radicalName": "提手旁",
+          "strokeCount": 8,
+          "structure": "左右",
+          "meaning": "举起手来打招呼",
+          "words": [
+            "招手",
+            "招呼"
+          ]
+        },
+        "呼": {
+          "pinyin": "hū",
+          "radical": "口",
+          "radicalName": "口字旁",
+          "strokeCount": 8,
+          "structure": "左右",
+          "meaning": "出声叫喊",
+          "words": [
+            "呼喊",
+            "招呼"
+          ]
+        }
+      }
     },
     {
-     "type": "char",
-     "text": "先认这几个字，注意看它们的偏旁。",
-     "chars": [
-      "绒",
-      "昂",
-      "扬",
-      "凤",
-      "墙"
-     ],
-     "hint": "扬是提手旁，和手的动作有关；墙是土字旁，和泥土、建筑有关。"
+      "lessonId": "u1-l2",
+      "lesson": 2,
+      "goal": "学完你能分清三点水和竹字头的字，说出它们各自和什么有关。",
+      "title": "花的学校",
+      "screens": [
+        {
+          "type": "intro",
+          "text": "雨天里，小芽听说花朵也要上学。是谁在敲打天空？我们去花的学校看一看。"
+        },
+        {
+          "type": "char",
+          "text": "先认这几个字，雨天的字常和水有关。",
+          "chars": [
+            "轰",
+            "湿",
+            "荒",
+            "笛",
+            "罚"
+          ],
+          "hint": "湿是三点水，和水有关；笛是竹字头，常和竹子做的东西有关。"
+        },
+        {
+          "type": "char",
+          "text": "再认这几个字，说说哪些字的样子很像。",
+          "chars": [
+            "假",
+            "臂",
+            "润",
+            "碰",
+            "急"
+          ],
+          "hint": "润也是三点水；碰里有石字旁，常和硬东西有关。"
+        },
+        {
+          "type": "word",
+          "text": "词语卡：湿润、荒地、吹笛、互相。选一个词，说一说你见过的情景。",
+          "chars": [
+            "湿",
+            "润",
+            "荒",
+            "笛",
+            "互"
+          ]
+        },
+        {
+          "type": "skill",
+          "text": "读到有趣的地方，可以想象：如果我是花，我会做什么？用自己的话说一说。"
+        },
+        {
+          "type": "check",
+          "text": "小检查：下面哪个字有三点水？",
+          "options": [
+            "湿",
+            "笛",
+            "罚"
+          ],
+          "answerIndex": 0,
+          "replayScreen": 1
+        }
+      ],
+      "keyPoints": [
+        "三点水的字，多和水有关，比如「湿」。",
+        "竹字头的字，常和竹子做成的东西有关。",
+        "遇到相近的字，比一比偏旁，找不同。",
+        "读课文可以展开想象，说出自己的想法。"
+      ],
+      "charCards": {
+        "轰": {
+          "pinyin": "hōng",
+          "radical": "车",
+          "radicalName": "车字旁",
+          "strokeCount": 8,
+          "structure": "上下",
+          "meaning": "很大的响声",
+          "words": [
+            "轰隆",
+            "轰响"
+          ]
+        },
+        "湿": {
+          "pinyin": "shī",
+          "radical": "氵",
+          "radicalName": "三点水",
+          "strokeCount": 12,
+          "structure": "左右",
+          "meaning": "含水多、不干",
+          "words": [
+            "潮湿",
+            "湿润"
+          ]
+        },
+        "荒": {
+          "pinyin": "huāng",
+          "radical": "艹",
+          "radicalName": "草字头",
+          "strokeCount": 9,
+          "structure": "上下",
+          "meaning": "没有人住、没有开垦",
+          "words": [
+            "荒地",
+            "荒野"
+          ]
+        },
+        "笛": {
+          "pinyin": "dí",
+          "radical": "竹",
+          "radicalName": "竹字头",
+          "strokeCount": 11,
+          "structure": "上下",
+          "meaning": "用竹子做的吹奏乐器",
+          "words": [
+            "笛子",
+            "吹笛"
+          ]
+        },
+        "罚": {
+          "pinyin": "fá",
+          "radical": "罒",
+          "radicalName": "四字头",
+          "strokeCount": 9,
+          "structure": "上下",
+          "meaning": "对做错事的人加以处理",
+          "words": [
+            "惩罚",
+            "罚站"
+          ]
+        },
+        "假": {
+          "pinyin": "jiǎ",
+          "radical": "亻",
+          "radicalName": "单人旁",
+          "strokeCount": 11,
+          "structure": "左右",
+          "meaning": "不是真的",
+          "words": [
+            "假装",
+            "假山"
+          ]
+        },
+        "臂": {
+          "pinyin": "bì",
+          "radical": "辟",
+          "radicalName": "辟字旁",
+          "strokeCount": 17,
+          "structure": "上下",
+          "meaning": "从肩膀到手腕的部分",
+          "words": [
+            "手臂",
+            "臂膀"
+          ]
+        },
+        "润": {
+          "pinyin": "rùn",
+          "radical": "氵",
+          "radicalName": "三点水",
+          "strokeCount": 10,
+          "structure": "左右",
+          "meaning": "不干燥、有水分",
+          "words": [
+            "湿润",
+            "滋润"
+          ]
+        },
+        "碰": {
+          "pinyin": "pèng",
+          "radical": "石",
+          "radicalName": "石字旁",
+          "strokeCount": 13,
+          "structure": "左右",
+          "meaning": "轻轻撞上",
+          "words": [
+            "碰见",
+            "碰撞"
+          ]
+        },
+        "急": {
+          "pinyin": "jí",
+          "radical": "心",
+          "radicalName": "心字底",
+          "strokeCount": 9,
+          "structure": "上下",
+          "meaning": "心里着急",
+          "words": [
+            "着急",
+            "急忙"
+          ]
+        }
+      }
     },
     {
-     "type": "char",
-     "text": "再认这几个字，读一读，想一想哪里能用上。",
-     "chars": [
-      "晃",
-      "坡",
-      "球",
-      "招",
-      "呼"
-     ],
-     "hint": "球是王字旁，招和呼的动作要靠手和嘴。"
-    },
-    {
-     "type": "word",
-     "text": "把字放进词语里更好记：飘扬、热闹、粗壮、招呼。每个词都能说一句自己的话。",
-     "chars": [
-      "飘",
-      "扬",
-      "热",
-      "闹",
-      "粗",
-      "壮",
-      "招",
-      "呼"
-     ]
-    },
-    {
-     "type": "skill",
-     "text": "读句子时，先想一想：这句话让你看到了什么样子的画面？闭上眼睛试一试。"
-    },
-    {
-     "type": "check",
-     "text": "小检查：「飘扬」的「扬」是什么偏旁？",
-     "options": [
-      "提手旁",
-      "木字旁",
-      "土字旁"
-     ],
-     "answerIndex": 0,
-     "replayScreen": 1
+      "lessonId": "u1-l3",
+      "lesson": 3,
+      "goal": "学完你能认读言字旁的生字，并学着把不懂的地方问清楚。",
+      "title": "不懂就要问",
+      "screens": [
+        {
+          "type": "intro",
+          "text": "小芽读书时，遇到一个不认识的字。别着急，我们学着怎样请教，把字弄明白。"
+        },
+        {
+          "type": "char",
+          "text": "先认这几个字，读准字音再看字形。",
+          "chars": [
+            "诵",
+            "例",
+            "糊",
+            "戒",
+            "厉"
+          ],
+          "hint": "诵是言字旁，和说话、朗读有关；厉的样子要看清楚外框。"
+        },
+        {
+          "type": "char",
+          "text": "再认这两个字，想一想怎么用它们说话。",
+          "chars": [
+            "详",
+            "挨"
+          ],
+          "hint": "详是言字旁，常和说、讲有关；挨是提手旁。"
+        },
+        {
+          "type": "word",
+          "text": "词语卡：朗诵、例子、糊涂、详细、挨着。选一个词，造一个自己的句子。",
+          "chars": [
+            "诵",
+            "例",
+            "糊",
+            "详",
+            "挨"
+          ]
+        },
+        {
+          "type": "skill",
+          "text": "遇到不懂的地方，先圈出来，再想想：问谁最合适？怎样问才清楚？"
+        },
+        {
+          "type": "check",
+          "text": "小检查：遇到不认识的字，下面哪种做法好？",
+          "options": [
+            "先圈出来，再请教",
+            "直接跳过",
+            "随便猜一个"
+          ],
+          "answerIndex": 0,
+          "replayScreen": 3
+        }
+      ],
+      "keyPoints": [
+        "言字旁的字，多和说话、讲述有关。",
+        "遇到不懂的字词，勇敢请教是好办法。",
+        "提问前先想清楚自己哪里不懂。",
+        "学到的新词要试着用在自己的句子里。"
+      ],
+      "charCards": {
+        "诵": {
+          "pinyin": "sòng",
+          "radical": "讠",
+          "radicalName": "言字旁",
+          "strokeCount": 9,
+          "structure": "左右",
+          "meaning": "有感情地大声读",
+          "words": [
+            "朗诵",
+            "背诵"
+          ]
+        },
+        "例": {
+          "pinyin": "lì",
+          "radical": "亻",
+          "radicalName": "单人旁",
+          "strokeCount": 8,
+          "structure": "左右",
+          "meaning": "举出来说明问题的事物",
+          "words": [
+            "例子",
+            "例如"
+          ]
+        },
+        "糊": {
+          "pinyin": "hú",
+          "radical": "米",
+          "radicalName": "米字旁",
+          "strokeCount": 15,
+          "structure": "左右",
+          "meaning": "用黏的东西把东西粘上",
+          "words": [
+            "糊涂",
+            "浆糊"
+          ]
+        },
+        "戒": {
+          "pinyin": "jiè",
+          "radical": "戈",
+          "radicalName": "戈字旁",
+          "strokeCount": 7,
+          "structure": "独体",
+          "meaning": "小心防备",
+          "words": [
+            "戒备",
+            "戒尺"
+          ]
+        },
+        "厉": {
+          "pinyin": "lì",
+          "radical": "厂",
+          "radicalName": "厂字头",
+          "strokeCount": 5,
+          "structure": "半包围",
+          "meaning": "严格、不留情面",
+          "words": [
+            "厉害",
+            "严厉"
+          ]
+        },
+        "详": {
+          "pinyin": "xiáng",
+          "radical": "讠",
+          "radicalName": "言字旁",
+          "strokeCount": 8,
+          "structure": "左右",
+          "meaning": "周全、仔细",
+          "words": [
+            "详细",
+            "详情"
+          ]
+        },
+        "挨": {
+          "pinyin": "āi",
+          "radical": "扌",
+          "radicalName": "提手旁",
+          "strokeCount": 10,
+          "structure": "左右",
+          "meaning": "靠近",
+          "words": [
+            "挨近",
+            "挨着"
+          ]
+        }
+      }
     }
-   ],
-   "keyPoints": [
-    "「扬」是提手旁，和手的动作有关。",
-    "认字要看偏旁，偏旁常提示字的意思。",
-    "把生字放进词语里记，比单独记更牢。",
-    "读句子时先想画面，再说说自己的感受。"
-   ]
-  },
-  {
-   "lessonId": "u1-l2",
-   "lesson": 2,
-   "goal": "学完你能分清三点水和竹字头的字，说出它们各自和什么有关。",
-   "title": "花的学校",
-   "screens": [
-    {
-     "type": "intro",
-     "text": "雨天里，小芽听说花朵也要上学。是谁在敲打天空？我们去花的学校看一看。"
-    },
-    {
-     "type": "char",
-     "text": "先认这几个字，雨天的字常和水有关。",
-     "chars": [
-      "轰",
-      "湿",
-      "荒",
-      "笛",
-      "罚"
-     ],
-     "hint": "湿是三点水，和水有关；笛是竹字头，常和竹子做的东西有关。"
-    },
-    {
-     "type": "char",
-     "text": "再认这几个字，说说哪些字的样子很像。",
-     "chars": [
-      "假",
-      "臂",
-      "润",
-      "碰",
-      "急"
-     ],
-     "hint": "润也是三点水；碰里有石字旁，常和硬东西有关。"
-    },
-    {
-     "type": "word",
-     "text": "词语卡：湿润、荒地、吹笛、互相。选一个词，说一说你见过的情景。",
-     "chars": [
-      "湿",
-      "润",
-      "荒",
-      "笛",
-      "互"
-     ]
-    },
-    {
-     "type": "skill",
-     "text": "读到有趣的地方，可以想象：如果我是花，我会做什么？用自己的话说一说。"
-    },
-    {
-     "type": "check",
-     "text": "小检查：下面哪个字有三点水？",
-     "options": [
-      "湿",
-      "笛",
-      "罚"
-     ],
-     "answerIndex": 0,
-     "replayScreen": 1
-    }
-   ],
-   "keyPoints": [
-    "三点水的字，多和水有关，比如「湿」。",
-    "竹字头的字，常和竹子做成的东西有关。",
-    "遇到相近的字，比一比偏旁，找不同。",
-    "读课文可以展开想象，说出自己的想法。"
-   ]
-  },
-  {
-   "lessonId": "u1-l3",
-   "lesson": 3,
-   "goal": "学完你能认读言字旁的生字，并学着把不懂的地方问清楚。",
-   "title": "不懂就要问",
-   "screens": [
-    {
-     "type": "intro",
-     "text": "小芽读书时，遇到一个不认识的字。别着急，我们学着怎样请教，把字弄明白。"
-    },
-    {
-     "type": "char",
-     "text": "先认这几个字，读准字音再看字形。",
-     "chars": [
-      "诵",
-      "例",
-      "糊",
-      "戒",
-      "厉"
-     ],
-     "hint": "诵是言字旁，和说话、朗读有关；厉的样子要看清楚外框。"
-    },
-    {
-     "type": "char",
-     "text": "再认这两个字，想一想怎么用它们说话。",
-     "chars": [
-      "详",
-      "挨"
-     ],
-     "hint": "详是言字旁，常和说、讲有关；挨是提手旁。"
-    },
-    {
-     "type": "word",
-     "text": "词语卡：朗诵、例子、糊涂、详细、挨着。选一个词，造一个自己的句子。",
-     "chars": [
-      "诵",
-      "例",
-      "糊",
-      "详",
-      "挨"
-     ]
-    },
-    {
-     "type": "skill",
-     "text": "遇到不懂的地方，先圈出来，再想想：问谁最合适？怎样问才清楚？"
-    },
-    {
-     "type": "check",
-     "text": "小检查：遇到不认识的字，下面哪种做法好？",
-     "options": [
-      "先圈出来，再请教",
-      "直接跳过",
-      "随便猜一个"
-     ],
-     "answerIndex": 0,
-     "replayScreen": 3
-    }
-   ],
-   "keyPoints": [
-    "言字旁的字，多和说话、讲述有关。",
-    "遇到不懂的字词，勇敢请教是好办法。",
-    "提问前先想清楚自己哪里不懂。",
-    "学到的新词要试着用在自己的句子里。"
-   ]
-  }
- ]
+  ],
+  "cardsNote": "生字卡字段（拼音、部首、笔画数、结构、释义、组词）由语文对话自写，释义不引用课本与字典原文；拼音、笔画数待逐字核对（同 docs/data 采集口径）；strokes（笔顺折线）缺省时回退静态大字，笔顺数据只用开源许可数据（Make Me a Hanzi 系，许可随附，见 CH-73 缺口）。"
 }

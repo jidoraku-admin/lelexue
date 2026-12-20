@@ -42,6 +42,52 @@ class LearnScreen {
   );
 }
 
+/// CH-73：一字一页生字卡数据。strokes 为笔顺折线（每笔一组 [x,y] 点，1024 方格坐标，
+/// 开源许可数据，如 Make Me a Hanzi 的 medians）；缺省时页面回退静态大字。
+class CharCard {
+  const CharCard({
+    required this.char,
+    required this.pinyin,
+    required this.radical,
+    required this.radicalName,
+    required this.strokeCount,
+    required this.structure,
+    required this.meaning,
+    this.words = const [],
+    this.strokes = const [],
+  });
+
+  final String char;
+  final String pinyin;
+  final String radical;
+  final String radicalName;
+  final int strokeCount;
+  final String structure;
+  final String meaning;
+  final List<String> words;
+  final List<List<List<double>>> strokes;
+
+  bool get hasStrokes => strokes.isNotEmpty;
+
+  factory CharCard.fromJson(String char, Map<String, dynamic> j) => CharCard(
+    char: char,
+    pinyin: j['pinyin'] as String,
+    radical: j['radical'] as String,
+    radicalName: (j['radicalName'] as String?) ?? '',
+    strokeCount: j['strokeCount'] as int,
+    structure: j['structure'] as String,
+    meaning: j['meaning'] as String,
+    words: ((j['words'] as List?) ?? const []).cast<String>(),
+    strokes: [
+      for (final st in (j['strokes'] as List?) ?? const [])
+        [
+          for (final pt in st as List)
+            [for (final v in pt as List) (v as num).toDouble()],
+        ],
+    ],
+  );
+}
+
 /// 一课的学习数据。
 class LessonLearn {
   const LessonLearn({
@@ -50,6 +96,7 @@ class LessonLearn {
     required this.screens,
     required this.keyPoints,
     this.goal,
+    this.charCards = const {},
   });
 
   final int lesson;
@@ -59,6 +106,15 @@ class LessonLearn {
 
   /// CH-76：本课学习目标「学完你能……」（原创短句，数据驱动；缺省不显示）。
   final String? goal;
+  /// 本课生字卡（字 → 卡）；没有数据的课为空，学习关回退为原来的字列表。
+  final Map<String, CharCard> charCards;
+
+  /// 某一屏的生字卡：该屏每个字都有卡才返回，否则返回空（回退旧样式）。
+  List<CharCard> cardsFor(LearnScreen s) {
+    if (s.type != 'char' || s.chars.isEmpty) return const [];
+    final out = [for (final c in s.chars) charCards[c]];
+    return out.contains(null) ? const [] : out.cast<CharCard>();
+  }
 
   factory LessonLearn.fromJson(Map<String, dynamic> j) => LessonLearn(
     lesson: j['lesson'] as int,
@@ -69,6 +125,13 @@ class LessonLearn {
     ],
     keyPoints: ((j['keyPoints'] as List?) ?? const []).cast<String>(),
     goal: _cleanGoal(j['goal']),
+    charCards: {
+      for (final e in ((j['charCards'] as Map?) ?? const {}).entries)
+        e.key as String: CharCard.fromJson(
+          e.key as String,
+          (e.value as Map).cast<String, dynamic>(),
+        ),
+    },
   );
 }
 
