@@ -108,7 +108,7 @@ class _BeakerFixAnimationState extends State<BeakerFixAnimation> {
             color: const Color(0xFF5BA4D9),
             child: Text(
               scene.visual,
-              style: const TextStyle(color: Color(0xFF1A1A1A)),
+              style: const TextStyle(color: LxColors.text),
             ),
           ),
           Container(
