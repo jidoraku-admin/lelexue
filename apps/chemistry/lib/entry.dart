@@ -285,7 +285,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: LxColors.text),
+          icon: const Icon(Icons.arrow_back_rounded, color: LxColors.text),
           onPressed: widget.onExit,
         ),
       ),

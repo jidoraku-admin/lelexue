@@ -19,7 +19,7 @@ void main() {
     await tester.pump();
     expect(find.text('乐乐学·化学'), findsOneWidget);
     expect(find.text('学习进度'), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
     expect(exited, 1);
   });
 }
