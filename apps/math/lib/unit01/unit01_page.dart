@@ -353,18 +353,18 @@ class _Unit01PageState extends State<Unit01Page> {
             ),
             if (_remaining > 0) ...[
               const SizedBox(height: 16),
-              ElevatedButton(
+              LxButton.primary(
                 key: const Key('math-next-group'),
                 onPressed: _nextGroup,
-                child: Text('再来一组（还剩 $_remaining 题，随时可停）'),
+                label: '再来一组（还剩 $_remaining 题，随时可停）',
               ),
             ],
             if (widget.applyItems.isNotEmpty) ...[
               const SizedBox(height: 16),
-              ElevatedButton(
+              LxButton.secondary(
                 key: const Key('math-apply-start'),
                 onPressed: _startApply,
-                child: Text('应用挑战（2★，${widget.applyItems.length} 题）'),
+                label: '应用挑战（2★，${widget.applyItems.length} 题）',
               ),
             ],
           ],
@@ -468,18 +468,18 @@ class _Unit01PageState extends State<Unit01Page> {
               if (!_solved &&
                   widget.learnLesson != null &&
                   widget.onBackToLearn != null) ...[
-                OutlinedButton(
+                LxButton.secondary(
                   key: const Key('learn-back'),
                   onPressed: () =>
                       widget.onBackToLearn!(_backScreen(widget.learnLesson!)),
-                  child: const Text('回到学习'),
+                  label: '回到学习',
                 ),
                 const SizedBox(height: 8),
               ],
-              ElevatedButton(
-                style: mathAnswerButtonStyle,
+              LxButton.primary(
+                key: const Key('math-next-item'),
                 onPressed: _next,
-                child: const Text('下一题'),
+                label: '下一题',
               ),
             ],
           ],
