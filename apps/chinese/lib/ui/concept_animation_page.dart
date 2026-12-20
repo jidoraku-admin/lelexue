@@ -2,7 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:shared/widgets/widgets.dart'
-    show ChoiceState, ChoiceTile, LessonScaffold, LxButton;
+    show ChoiceState, ChoiceTile, LessonScaffold, LxButton, LxColors;
 
 import '../data/concept_animations.dart';
 
@@ -284,10 +284,10 @@ class _AnimScene extends StatelessWidget {
                       height: 28,
                       decoration: BoxDecoration(
                         color: cardsLit
-                            ? const Color(0xFFFFF59D)
-                            : const Color(0xFFEEEEEE),
+                            ? LxColors.sun
+                            : LxColors.starOff,
                         borderRadius: BorderRadius.circular(6),
-                        border: Border.all(color: Colors.black26),
+                        border: Border.all(color: LxColors.outline),
                       ),
                     ),
                   ],
