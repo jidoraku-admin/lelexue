@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../layout/math_layout.dart' show mathAppBar;
 import '../units/unit_manifest.dart';
 
 /// 工具页：按工具编号分派到对应界面。
@@ -31,7 +32,7 @@ class ToolPage extends StatelessWidget {
       _ => const Center(child: Text('这件工具还在路上')),
     };
     return Scaffold(
-      appBar: AppBar(title: Text(tool.name)),
+      appBar: mathAppBar(tool.name),
       body: Padding(padding: const EdgeInsets.all(16), child: body),
     );
   }
