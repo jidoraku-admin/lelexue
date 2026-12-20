@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/lesson_learn.dart';
+import 'workshop_bridge_page.dart';
 
 /// CH-73：一字一页生字卡。拼音、喇叭、部首、笔画数、结构、分步笔顺、释义、组词。
 /// 没有笔顺数据时回退静态大字（不报错、不显示笔顺按钮）。
@@ -181,6 +182,19 @@ class _CharCardViewState extends State<CharCardView>
                 '组词：${c.words.join('、')}',
                 key: const ValueKey('char-card-words'),
                 style: const TextStyle(fontSize: 16),
+              ),
+            if (c.workshop != null)
+              Center(
+                child: OutlinedButton.icon(
+                  key: const ValueKey('char-card-bridge'),
+                  icon: const Icon(Icons.extension),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => WorkshopBridgePage(card: c),
+                    ),
+                  ),
+                  label: const Text('用部件拼一拼'),
+                ),
               ),
           ],
         ),

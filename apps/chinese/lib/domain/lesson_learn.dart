@@ -42,6 +42,31 @@ class LearnScreen {
   );
 }
 
+/// CH-75：生字卡 → 汉字工坊「单字」衔接题（可选字段 workshopQuestion；缺省不显示按钮）。
+/// 题干给出偏旁，候选字含本字；reason 为字理一句（原创，数据驱动）。
+class WorkshopBridge {
+  const WorkshopBridge({
+    required this.radical,
+    required this.options,
+    this.reason = '',
+    this.image,
+  });
+
+  final String radical;
+  final List<String> options;
+  final String reason;
+
+  /// 字理小图资源路径（缺失时只显示拼好的字加字理）。
+  final String? image;
+
+  factory WorkshopBridge.fromJson(Map<String, dynamic> j) => WorkshopBridge(
+    radical: j['radical'] as String,
+    options: ((j['options'] as List?) ?? const []).cast<String>(),
+    reason: (j['reason'] as String?) ?? '',
+    image: j['image'] as String?,
+  );
+}
+
 /// CH-73：一字一页生字卡数据。strokes 为笔顺折线（每笔一组 [x,y] 点，1024 方格坐标，
 /// 开源许可数据，如 Make Me a Hanzi 的 medians）；缺省时页面回退静态大字。
 class CharCard {
@@ -55,6 +80,7 @@ class CharCard {
     required this.meaning,
     this.words = const [],
     this.strokes = const [],
+    this.workshop,
   });
 
   final String char;
@@ -67,6 +93,9 @@ class CharCard {
   final List<String> words;
   final List<List<List<double>>> strokes;
 
+  /// CH-75：有工坊数据时卡上出现「用部件拼一拼」。
+  final WorkshopBridge? workshop;
+
   bool get hasStrokes => strokes.isNotEmpty;
 
   factory CharCard.fromJson(String char, Map<String, dynamic> j) => CharCard(
@@ -78,6 +107,11 @@ class CharCard {
     structure: j['structure'] as String,
     meaning: j['meaning'] as String,
     words: ((j['words'] as List?) ?? const []).cast<String>(),
+    workshop: j['workshopQuestion'] is Map
+        ? WorkshopBridge.fromJson(
+            (j['workshopQuestion'] as Map).cast<String, dynamic>(),
+          )
+        : null,
     strokes: [
       for (final st in (j['strokes'] as List?) ?? const [])
         [
