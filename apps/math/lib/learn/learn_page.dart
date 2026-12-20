@@ -255,8 +255,9 @@ class KnowledgeAlbumPage extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 children: [
                   for (final c in cards)
-                    Card(
-                      child: Padding(
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      child: LxCard(
                         padding: const EdgeInsets.all(12),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
