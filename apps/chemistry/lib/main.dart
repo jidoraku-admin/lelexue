@@ -31,7 +31,17 @@ class _ChemistryAppState extends State<ChemistryApp> {
       title: '乐乐学·化学',
       theme: UiTokens.theme(),
       home: Scaffold(
-        appBar: AppBar(title: const Text('乐乐学·化学')),
+        backgroundColor: LxColors.background,
+        appBar: AppBar(
+          title: const Text(
+            '乐乐学·化学',
+            style: TextStyle(fontWeight: FontWeight.w800, color: LxColors.text),
+          ),
+          backgroundColor: LxColors.background,
+          surfaceTintColor: LxColors.background,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+        ),
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: [
