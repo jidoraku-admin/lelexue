@@ -1,5 +1,6 @@
 import 'package:lelexue_chemistry/content/chemistry_edition.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
 
@@ -88,13 +89,14 @@ class _BeakerFixAnimationState extends State<BeakerFixAnimation> {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              TextButton(
+              LxButton.secondary(
                 key: const Key('beaker-fix-skip'),
+                expand: false,
                 onPressed: () {
                   _goto(beakerFixScenes.length - 1);
                   widget.onFinished?.call();
                 },
-                child: const Text('跳过'),
+                label: '跳过',
               ),
             ],
           ),
@@ -129,20 +131,23 @@ class _BeakerFixAnimationState extends State<BeakerFixAnimation> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              TextButton(
+              LxButton.secondary(
                 key: const Key('beaker-fix-prev'),
+                expand: false,
                 onPressed: _index > 0 ? () => _goto(_index - 1) : null,
-                child: const Text('上一步'),
+                label: '上一步',
               ),
-              TextButton(
+              LxButton.secondary(
                 key: const Key('beaker-fix-replay'),
+                expand: false,
                 onPressed: () => _goto(0),
-                child: const Text('重看'),
+                label: '重看',
               ),
-              TextButton(
+              LxButton.secondary(
                 key: const Key('beaker-fix-next'),
+                expand: false,
                 onPressed: last ? null : () => _goto(_index + 1),
-                child: const Text('下一步'),
+                label: '下一步',
               ),
             ],
           ),
