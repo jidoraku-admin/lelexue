@@ -8,6 +8,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:lelexue_chinese/domain/reading_session.dart';
 import 'package:lelexue_chinese/ui/reading_page.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart'
+    show ChoiceTile, FeedbackSheet, LessonScaffold;
 
 ReadingData loadReading() => ReadingData.fromJson(
   (jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
@@ -33,9 +35,9 @@ void main() {
     expect(answers.single.correct, isFalse);
     expect(answers.single.itemId, q.id);
 
-    await tester.tap(find.byKey(const ValueKey('reading-continue')));
+    await tester.tap(find.byKey(const Key('feedback-continue')));
     await tester.pump();
-    expect(find.byKey(const ValueKey('reading-continue')), findsNothing);
+    expect(find.byKey(const Key('feedback-continue')), findsNothing);
     final q2 = data.questions[1];
     await tester.tap(find.byKey(ValueKey('reading-option-${q2.answerIndex}')));
     await tester.pump();
@@ -43,5 +45,8 @@ void main() {
     expect(answers.last.correct, isTrue);
     expect(answers.last.itemId, q2.id);
     expect(find.text('已完成 1 / ${data.questions.length}'), findsOneWidget);
+    expect(find.byType(LessonScaffold), findsOneWidget);
+    expect(find.byType(ChoiceTile), findsWidgets);
+    expect(find.byType(FeedbackSheet), findsOneWidget);
   });
 }

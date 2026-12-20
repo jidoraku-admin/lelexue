@@ -1,9 +1,12 @@
 // §6B 第 4 步「分析内容主要意思」：阅读选择题界面。
 //
 // 上方是短文，下方是当前题目的选项。选错先翻讲解，点「继续」后本题队尾再出；全部答完后显示完成与重玩。
+// CH-72：外框改共通 v2 的 LessonScaffold，选项改 ChoiceTile，答对答错改 FeedbackSheet。
 
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart'
+    show ChoiceTile, FeedbackSheet, LessonScaffold, LxButton, LxCard, LxColors;
 
 import '../domain/streak.dart';
 import 'learn_page.dart';
@@ -23,7 +26,7 @@ class ReadingPage extends StatefulWidget {
   /// 每次作答上报一次（itemId 为题目 id）。
   final AnswerReporter onAnswer;
 
-  /// 由入口注入的返回动作；为空时不显示返回按钮。
+  /// 由入口注入的返回动作；为空时点 ✕ 退出当前路由。
   final VoidCallback? onExit;
 
   /// 本步全部完成（通关）时回调一次，供入口记录单元进度。
@@ -91,70 +94,78 @@ class _ReadingPageState extends State<ReadingPage> {
   @override
   Widget build(BuildContext context) {
     final q = _session.current;
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('分析内容主要意思 · 阅读选择'),
-        leading: widget.onExit == null
-            ? null
-            : IconButton(
-                icon: const Icon(Icons.arrow_back),
-                tooltip: '返回',
-                onPressed: widget.onExit,
-              ),
-      ),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Text(widget.data.passage, key: const ValueKey('passage')),
-            const SizedBox(height: 16),
-            Text(
-              '已完成 ${_session.solvedCount} / ${_session.total}',
-              key: const ValueKey('progress'),
-            ),
+    final pending = _session.wrongPending;
+    final Widget? sheet;
+    if (pending) {
+      sheet = FeedbackSheet.explain(
+        key: const ValueKey('reading-feedback-sheet'),
+        message: _feedback,
+        onContinue: _continue,
+      );
+    } else if (_feedback != _hintIdle) {
+      sheet = FeedbackSheet.correct(
+        key: const ValueKey('reading-feedback-sheet'),
+        message: _feedback,
+      );
+    } else {
+      sheet = null;
+    }
+    return LessonScaffold(
+      subject: 'chinese',
+      title: '阅读选择',
+      phase: 1,
+      step: _session.solvedCount,
+      total: _session.total,
+      onClose:
+          widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
+      feedback: sheet,
+      body: ListView(
+        children: [
+          LxCard(
+            child: Text(widget.data.passage, key: const ValueKey('passage')),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            '已完成 ${_session.solvedCount} / ${_session.total}',
+            key: const ValueKey('progress'),
+            style: const TextStyle(color: LxColors.textSecondary),
+          ),
+          if (sheet == null) ...[
             const SizedBox(height: 4),
-            Text(_feedback, key: const ValueKey('feedback')),
-            if (_session.wrongPending) ...[
-              const BackToLearnButton(kind: 'skill'),
-              FilledButton(
-                key: const ValueKey('reading-continue'),
-                onPressed: _continue,
-                child: const Text('继续'),
-              ),
-            ],
-            const SizedBox(height: 16),
-            if (q != null) ...[
-              Text(
-                q.question,
-                key: const ValueKey('question'),
-                style: const TextStyle(fontSize: 18),
-              ),
-              const SizedBox(height: 12),
-              for (var i = 0; i < q.options.length; i++) ...[
-                OutlinedButton(
-                  key: ValueKey('reading-option-$i'),
-                  onPressed: _session.wrongPending ? null : () => _pick(i),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(q.options[i]),
-                  ),
-                ),
-                const SizedBox(height: 8),
-              ],
-            ],
-            if (_session.isComplete)
-              Text(
-                _streak.summary(_session.total),
-                key: const ValueKey('session-summary'),
-              ),
-            if (_session.isComplete)
-              FilledButton(
-                key: const ValueKey('restart'),
-                onPressed: _restart,
-                child: const Text('再玩一次'),
-              ),
+            Text(_hintIdle, key: const ValueKey('feedback')),
           ],
-        ),
+          if (pending) const BackToLearnButton(kind: 'skill'),
+          const SizedBox(height: 16),
+          if (q != null) ...[
+            Text(
+              q.question,
+              key: const ValueKey('question'),
+              style: const TextStyle(fontSize: 18),
+            ),
+            const SizedBox(height: 12),
+            for (var i = 0; i < q.options.length; i++) ...[
+              ChoiceTile(
+                key: ValueKey('reading-option-$i'),
+                subject: 'chinese',
+                label: q.options[i],
+                onTap: pending ? null : () => _pick(i),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ],
+          if (_session.isComplete) ...[
+            Text(
+              _streak.summary(_session.total),
+              key: const ValueKey('session-summary'),
+            ),
+            const SizedBox(height: 12),
+            LxButton.primary(
+              key: const ValueKey('restart'),
+              label: '再玩一次',
+              onPressed: _restart,
+            ),
+          ],
+        ],
       ),
     );
   }
