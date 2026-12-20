@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch03_boiling_observation.dart';
 import 'package:lelexue_physics/ch03_boiling_observation_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 void main() {
   late BoilingObservation obs;
@@ -100,10 +101,10 @@ void main() {
       expect(find.text('你的预测：继续升高。'), findsOneWidget);
 
       final compare = find.byKey(const Key('boil-compare'));
-      expect(tester.widget<ElevatedButton>(compare).onPressed, isNull);
+      expect(tester.widget<LxButton>(compare).onPressed, isNull);
       await reachBoiling(tester);
       expect(find.textContaining('温度不变'), findsOneWidget);
-      expect(tester.widget<ElevatedButton>(compare).onPressed, isNotNull);
+      expect(tester.widget<LxButton>(compare).onPressed, isNotNull);
 
       await tester.ensureVisible(compare);
       await tester.tap(compare);
