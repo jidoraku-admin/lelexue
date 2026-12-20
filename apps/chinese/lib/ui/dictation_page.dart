@@ -1,9 +1,11 @@
 // CH-75：听写页（设计见 docs/product/chinese-dictation-and-workshop-bridge-design.md 第 1 节）。
 // 每个字三步、一屏一件事：听（含该字的词，可重播）→ 写（写在自己的纸上）→ 对（翻卡自评）。
 // 无计时、无分数、无正确率；不拍照、不上传；不改课星级。
+// CH-72：外框改共通 v2 LessonScaffold，按钮改 LxButton。
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton;
 
 import '../domain/dictation_session.dart';
 import '../domain/lesson_learn.dart';
@@ -61,21 +63,14 @@ class _DictationPageState extends State<DictationPage> {
   @override
   Widget build(BuildContext context) {
     final cur = _s.current;
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('听写'),
-        leading: widget.onExit == null
-            ? null
-            : IconButton(
-                icon: const Icon(Icons.arrow_back),
-                tooltip: '返回',
-                onPressed: widget.onExit,
-              ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: cur == null ? _finished() : _step(cur),
-      ),
+    return LessonScaffold(
+      subject: 'chinese',
+      title: '听写',
+      phase: 1,
+      step: cur == null ? _s.total : _s.index,
+      total: _s.total,
+      onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
+      body: cur == null ? _finished() : _step(cur),
     );
   }
 
@@ -88,10 +83,10 @@ class _DictationPageState extends State<DictationPage> {
         style: TextStyle(fontSize: 20),
       ),
       const SizedBox(height: 16),
-      FilledButton(
+      LxButton.primary(
         key: const ValueKey('dictation-back'),
+        label: '回到练习',
         onPressed: widget.onExit,
-        child: const Text('回到练习'),
       ),
     ],
   );
@@ -129,10 +124,10 @@ class _DictationPageState extends State<DictationPage> {
             ? null
             : () => widget.onSpeak!(_clue(ch)),
       ),
-      FilledButton(
+      LxButton.primary(
         key: const ValueKey('dictation-to-write'),
+        label: '听好了',
         onPressed: () => setState(() => _phase = _Phase.write),
-        child: const Text('听好了'),
       ),
     ],
   );
@@ -145,10 +140,10 @@ class _DictationPageState extends State<DictationPage> {
         style: TextStyle(fontSize: 22),
       ),
       const SizedBox(height: 16),
-      FilledButton(
+      LxButton.primary(
         key: const ValueKey('dictation-written'),
+        label: '写好了',
         onPressed: () => setState(() => _phase = _Phase.check),
-        child: const Text('写好了'),
       ),
     ],
   );
@@ -162,15 +157,20 @@ class _DictationPageState extends State<DictationPage> {
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          FilledButton(
-            key: const ValueKey('dictation-right'),
-            onPressed: () => _answer(true),
-            child: const Text('写对了'),
+          Expanded(
+            child: LxButton.primary(
+              key: const ValueKey('dictation-right'),
+              label: '写对了',
+              onPressed: () => _answer(true),
+            ),
           ),
-          OutlinedButton(
-            key: const ValueKey('dictation-again'),
-            onPressed: () => _answer(false),
-            child: const Text('再看看'),
+          const SizedBox(width: 12),
+          Expanded(
+            child: LxButton.secondary(
+              key: const ValueKey('dictation-again'),
+              label: '再看看',
+              onPressed: () => _answer(false),
+            ),
           ),
         ],
       ),
