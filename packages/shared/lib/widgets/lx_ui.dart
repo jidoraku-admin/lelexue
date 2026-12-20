@@ -1,4 +1,7 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'mascot.dart' show brandAssetPath;
 
 /// 视觉 v2 令牌与组件（S-58-b，依据 docs/architecture/shared/ui-visual-v2.md §3、§6，S-43-73 已定稿）。
 /// 只负责外观；不计算经验、星级、解锁，不调用接口。无循环动画、无闪烁（0043）。
@@ -916,23 +919,8 @@ class LessonScaffold extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(5),
-                        child: Stack(
-                          children: [
-                            Container(height: 10, color: LxColors.tileEdge),
-                            FractionallySizedBox(
-                              widthFactor: ratio,
-                              child: Container(
-                                height: 10,
-                                decoration: BoxDecoration(
-                                    gradient:
-                                        LxColors.subjectGradient(subject)),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                      child: LessonProgressBar(
+                          subject: subject, ratio: ratio, showCursor: true),
                     ),
                     const SizedBox(width: 10),
                     Text('第 ${step.clamp(0, total)} / $total 题',
@@ -1395,5 +1383,86 @@ class LxTextField extends StatelessWidget {
                       fontSize: 14, color: LxColors.error)),
             ),
         ],
+      );
+}
+
+/// 课内进度条：吉祥物头像游标（S-58-e）。
+/// 静态定位、无动画、无闪烁（0043），因此天然跟随「减少动效」；头像缺图时回退为圆点。
+class LessonProgressBar extends StatelessWidget {
+  const LessonProgressBar({
+    super.key,
+    required this.subject,
+    required this.ratio,
+    this.showCursor = true,
+  });
+
+  final String subject;
+  final double ratio;
+  final bool showCursor;
+
+  static const double cursorSize = 28;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = ratio.clamp(0.0, 1.0);
+    return SizedBox(
+      height: cursorSize,
+      child: LayoutBuilder(builder: (context, c) {
+        final w = c.maxWidth;
+        final left = (w * r - cursorSize / 2).clamp(0.0, w - cursorSize);
+        return Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.centerLeft,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(5),
+              child: Stack(
+                children: [
+                  Container(height: 10, color: LxColors.tileEdge),
+                  FractionallySizedBox(
+                    widthFactor: r,
+                    child: Container(
+                      height: 10,
+                      decoration: BoxDecoration(
+                          gradient: LxColors.subjectGradient(subject)),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (showCursor)
+              Positioned(
+                key: const Key('lesson-cursor'),
+                left: left,
+                top: 0,
+                width: cursorSize,
+                height: cursorSize,
+                child: SvgPicture.asset(
+                  brandAssetPath('logo_avatar'),
+                  package: 'shared',
+                  width: cursorSize,
+                  height: cursorSize,
+                  excludeFromSemantics: true,
+                  placeholderBuilder: (_) => const SizedBox.shrink(),
+                  errorBuilder: (_, __, ___) => _cursorDot(subject),
+                ),
+              ),
+          ],
+        );
+      }),
+    );
+  }
+
+  Widget _cursorDot(String subject) => Center(
+        child: Container(
+          key: const Key('lesson-cursor-dot'),
+          width: 16,
+          height: 16,
+          decoration: BoxDecoration(
+            color: LxColors.subjectColor(subject),
+            shape: BoxShape.circle,
+            border: Border.all(color: Colors.white, width: 2),
+          ),
+        ),
       );
 }
