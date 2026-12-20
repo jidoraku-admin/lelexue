@@ -1,5 +1,6 @@
 // 第五章 透镜及其应用 · 概念关「透镜」页面：学生选择选项，用 ChoiceQuestion.judge 判题。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'data/choice_level.dart';
 
@@ -67,10 +68,12 @@ class _Ch05LensConceptPageState extends State<Ch05LensConceptPage> {
         for (var i = 0; i < q.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: FilledButton.tonal(
+            child: ChoiceTile(
               key: Key('ch5s1-option-$i'),
-              onPressed: _answered ? null : () => _choose(i),
-              child: Text(q.options[i]),
+              subject: 'physics',
+              label: q.options[i],
+              state: i == chosen ? ChoiceState.selected : ChoiceState.normal,
+              onTap: _answered ? null : () => _choose(i),
             ),
           ),
         const SizedBox(height: 4),
@@ -80,11 +83,11 @@ class _Ch05LensConceptPageState extends State<Ch05LensConceptPage> {
                 ? widget.level.correctFeedback
                 : widget.level.wrongFeedback,
             style: TextStyle(
-              color: correct ? Colors.green[800] : Colors.red[800],
+              color: correct ? LxColors.correct : LxColors.error,
             ),
           ),
         const Spacer(),
-        if (_answered) FilledButton(onPressed: _next, child: Text(widget.level.text('next'))),
+        if (_answered) LxButton.primary(onPressed: _next, label: widget.level.text('next')),
       ],
     );
   }
