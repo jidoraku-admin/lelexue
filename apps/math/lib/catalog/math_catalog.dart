@@ -18,6 +18,7 @@ class MathCatalog {
     required this.units,
     required this.lessons,
     required this.lessonOpenings,
+    this.lessonGoals = const {},
     this.concepts = const [],
     this.buildPuzzles = const [],
     this.conceptsFile,
@@ -47,6 +48,9 @@ class MathCatalog {
   /// `'<单元号>-<课号>'` → 本课向导开场白。
   final Map<String, String> lessonOpenings;
 
+  /// `'<单元号>-<课号>'` → 本课学习目标「学完你能……」（MA-51）；缺省的课不显示。
+  final Map<String, String> lessonGoals;
+
   /// 概念动画清单（concepts.json，MA-49-c）；目录未声明时为空。
   final List<UnitConcept> concepts;
 
@@ -71,6 +75,7 @@ class MathCatalog {
     units: units,
     lessons: lessons,
     lessonOpenings: lessonOpenings,
+    lessonGoals: lessonGoals,
     concepts: concepts ?? this.concepts,
     buildPuzzles: buildPuzzles ?? this.buildPuzzles,
     conceptsFile: conceptsFile,
@@ -94,6 +99,7 @@ class MathCatalog {
     final units = <UnitSpec>[];
     final lessons = <LessonSpec>[];
     final openings = <String, String>{};
+    final goals = <String, String>{};
     final seenUnits = <int>{};
     for (final u in rawUnits) {
       if (u is! Map<String, dynamic>) {
@@ -154,6 +160,8 @@ class MathCatalog {
         );
         final opening = lm['opening'];
         if (opening is String) openings['$no-$lessonNo'] = opening;
+        final goal = lm['goal'];
+        if (goal is String && goal.isNotEmpty) goals['$no-$lessonNo'] = goal;
       }
     }
     return MathCatalog(
@@ -163,6 +171,7 @@ class MathCatalog {
       units: List.unmodifiable(units),
       lessons: List.unmodifiable(lessons),
       lessonOpenings: Map.unmodifiable(openings),
+      lessonGoals: Map.unmodifiable(goals),
       conceptsFile: root['conceptsFile'] as String?,
       buildPuzzlesFile: root['buildPuzzlesFile'] as String?,
       subjectArt: root['subjectArt'] as String?,
