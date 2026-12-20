@@ -384,6 +384,15 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            if (lessonGoal(lesson.unitNo, lesson.lessonNo) case final goal?)
+              Padding(
+                key: const Key('lesson-goal'),
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  goal,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
             if (hasLearn)
               MathEntryCard(
                 key: const Key('lesson-step-learn'),
