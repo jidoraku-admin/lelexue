@@ -2,6 +2,7 @@
 // 模拟当前用 widget 回退绘制（设计 2.2：S-12-d 未登记时回退 widget）。
 import 'core/catalog.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
@@ -121,12 +122,12 @@ class _Ch05LensImageObservationPageState
                 ),
             ],
           ),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('lens-submit'),
             onPressed: _canSubmit
                 ? () => setState(() => _submitted = true)
                 : null,
-            child: Text(d.text('submit')),
+            label: d.text('submit'),
           ),
           if (_submitted) ...[
             const SizedBox(height: 12),
@@ -150,12 +151,12 @@ class _Ch05LensImageObservationPageState
               ],
             ),
             if (_stage != null) _reading(d, d.stageFor(_stage!)),
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('lens-compare'),
               onPressed: canCompare(_tried) && !_compared
                   ? () => setState(() => _compared = true)
                   : null,
-              child: Text(d.text('compare')),
+              label: d.text('compare'),
             ),
           ],
           if (_compared) _comparison(d, firstResult),
