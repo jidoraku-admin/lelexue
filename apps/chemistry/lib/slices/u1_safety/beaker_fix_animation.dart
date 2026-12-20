@@ -119,14 +119,14 @@ class _BeakerFixAnimationState extends State<BeakerFixAnimation> {
             color: const Color(0xFFFFE0B2),
             child: const Text(
               '安全提示：仅作示意，请在老师指导下实验；不要无人看护加热',
-              style: TextStyle(color: Color(0xFF333333)),
+              style: TextStyle(color: LxColors.text),
             ),
           ),
           const SizedBox(height: 12),
           Text(
             scene.caption,
             key: const Key('beaker-fix-caption'),
-            style: const TextStyle(color: Color(0xFF333333), fontSize: 16),
+            style: const TextStyle(color: LxColors.text, fontSize: 16),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,

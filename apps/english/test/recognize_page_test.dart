@@ -3,6 +3,7 @@ import 'package:lelexue_english/domain/choose_question.dart';
 import 'package:lelexue_english/domain/recognize_round.dart';
 import 'package:lelexue_english/ui/recognize_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 ChooseQuestion _q(String id, {int answer = 0}) => ChooseQuestion(
   id: id,
@@ -26,9 +27,7 @@ void main() {
     await tester.pump();
     // 作答后不能再点。
     expect(
-      tester
-          .widget<OutlinedButton>(find.byKey(const Key('rec-option-1')))
-          .onPressed,
+      tester.widget<ChoiceTile>(find.byKey(const Key('rec-option-1'))).onTap,
       isNull,
     );
     await tester.pump(
@@ -48,10 +47,10 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('rec-option-0')));
     await tester.pump();
-    final reveal = tester.widget<OutlinedButton>(
+    final reveal = tester.widget<ChoiceTile>(
       find.byKey(const Key('rec-option-2')),
     );
-    expect(reveal.style, isNotNull);
+    expect(reveal.state, ChoiceState.correct);
     // 提示未结束时仍停留在本题。
     await tester.pump(const Duration(milliseconds: 1000));
     expect(find.byKey(const Key('rec-done')), findsNothing);
