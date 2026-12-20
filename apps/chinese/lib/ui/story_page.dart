@@ -1,6 +1,9 @@
+// CH-72：外框改共通 v2 LessonScaffold，继续按钮改 LxButton。
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton;
 
 import '../data/asset_paths.dart';
 import '../data/story_loader.dart';
@@ -114,10 +117,13 @@ class _StoryPageState extends State<StoryPage> {
   Widget build(BuildContext context) {
     final lines = widget.chapter.lines;
     final text = lines[_index].replaceAll('{玩家}', widget.playerName);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title ?? '第 ${widget.chapter.chapter} 章 · 剧情'),
-      ),
+    return LessonScaffold(
+      subject: 'chinese',
+      title: widget.title ?? '第 ${widget.chapter.chapter} 章 · 剧情',
+      phase: 1,
+      step: _index + 1,
+      total: lines.length,
+      onClose: () => Navigator.of(context).maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -152,10 +158,10 @@ class _StoryPageState extends State<StoryPage> {
                 style: const TextStyle(fontSize: 24, height: 1.6),
               ),
             ),
-            ElevatedButton(
+            LxButton.primary(
               key: const ValueKey('story-next'),
+              label: _last ? '完成' : '继续',
               onPressed: _next,
-              child: Text(_last ? '完成' : '继续'),
             ),
           ],
         ),
