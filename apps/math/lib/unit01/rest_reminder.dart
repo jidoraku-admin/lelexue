@@ -4,6 +4,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LxButton;
 
 const Duration restReminderAfter = Duration(minutes: 20);
 
@@ -70,10 +71,11 @@ class _RestReminderBannerState extends State<RestReminderBanner> {
                       style: TextStyle(color: Color(0xFF3A2E00), fontSize: 16),
                     ),
                   ),
-                  TextButton(
+                  LxButton.secondary(
                     key: const Key('rest-dismiss'),
+                    label: '知道了',
+                    expand: false,
                     onPressed: _dismiss,
-                    child: const Text('知道了'),
                   ),
                 ],
               ),
