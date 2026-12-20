@@ -628,7 +628,20 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           '看动画 · ${spec.title}',
           () => Builder(
             builder: (ctx) => Scaffold(
-              appBar: AppBar(title: Text(spec.title)),
+              backgroundColor: LxColors.background,
+              appBar: AppBar(
+                title: Text(
+                  spec.title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
+                ),
+                backgroundColor: LxColors.background,
+                surfaceTintColor: LxColors.background,
+                elevation: 0,
+                scrolledUnderElevation: 0,
+              ),
               body: UnitAnimation(
                 spec: spec,
                 onFinished: () => Navigator.of(ctx).maybePop(),
