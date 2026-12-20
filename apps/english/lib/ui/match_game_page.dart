@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart' as kit;
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/speech_player.dart';
 import 'word_icon.dart';
@@ -148,9 +149,9 @@ class _MatchGamePageState extends State<MatchGamePage> {
               ),
               Padding(
                 padding: const EdgeInsets.all(16),
-                child: FilledButton.tonal(
+                child: LxButton.secondary(
+                  label: complete ? '再来一局' : '重新发牌',
                   onPressed: () => _restart(unit),
-                  child: Text(complete ? '再来一局' : '重新发牌'),
                 ),
               ),
             ],
