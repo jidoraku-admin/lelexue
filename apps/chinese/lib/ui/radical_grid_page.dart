@@ -12,7 +12,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
-import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton;
+import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton, LxColors;
 
 import '../domain/streak.dart';
 import 'learn_page.dart';
@@ -138,7 +138,6 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
   }
 
   Widget _grid(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Wrap(
       alignment: WrapAlignment.center,
       spacing: 12,
@@ -148,10 +147,10 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
           _card(
             item,
             color: _picked.contains(item.id)
-                ? Colors.green.shade200
+                ? LxColors.correctBg
                 : _wrong.contains(item.id)
-                ? Colors.grey.shade300
-                : scheme.primaryContainer,
+                ? LxColors.starOff
+                : LxColors.subjectTint('chinese'),
           ),
       ],
     );
@@ -177,7 +176,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
                   item.prompt,
                   style: TextStyle(
                     fontSize: 36,
-                    color: wrong ? Colors.black38 : null,
+                    color: wrong ? LxColors.textSecondary : LxColors.text,
                   ),
                 ),
               ),
