@@ -1,7 +1,7 @@
 // CH-72：生字卡翻页与操作按钮改共通 v2 LxButton。
 import 'package:material_ui/material_ui.dart';
 
-import 'package:shared/widgets/widgets.dart' show LxButton, LxCard;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxCard, LxColors;
 
 import '../domain/lesson_learn.dart';
 import 'workshop_bridge_page.dart';
@@ -100,7 +100,7 @@ class _CharCardViewState extends State<CharCardView>
   @override
   Widget build(BuildContext context) {
     final c = widget.card;
-    final color = Theme.of(context).colorScheme.primary;
+    const color = LxColors.text;
     return LxCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
