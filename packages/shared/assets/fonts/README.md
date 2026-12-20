@@ -1,0 +1,8 @@
+# 中文字体子集（Noto Sans SC）
+
+- 来源：Google Fonts 的 Noto Sans SC v41（Regular 400、Bold 700），SIL Open Font License 1.1（见 OFL.txt）。
+- 子集：GB2312 全部 7445 字符，加上截至 2026-12-20 仓库 apps/、packages/ 中 .dart/.json/.arb/.yaml 用到的全部字符，加上 ASCII、Latin-1、常用标点（U+2000–206F）、CJK 标点（U+3000–303F）、全角字符（U+FF00–FFEF）。保留全部 OpenType 特性。
+- 生成命令：`pyftsubset <原字体>.ttf --text-file=chars.txt --unicodes="U+0020-007E,U+00A0-00FF,U+2000-206F,U+3000-303F,U+FF00-FFEF" --layout-features='*'`
+- 用途：S-56-a。网页版不再从 Google CDN 取回退字体（中国大陆访问不到，汉字显示为方框）。
+- 待共通接入：在 pubspec.yaml 的 flutter.fonts 中登记，并在共通主题里设为默认字体。
+- 以后新增的生僻字如果不在子集里，需要重新生成子集。
