@@ -15,6 +15,7 @@ import 'package:lelexue_chinese/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/widgets/widgets.dart' show UnitStatus, UnitTile;
 
 // CH-63-c：入口 单元 → 课 → 该课掌握步骤；题目按 lesson 筛选；进度按课记录并兼容旧进度。
 
@@ -149,11 +150,14 @@ void main() {
       for (final l in _toc.lessonsOf(1)) {
         expect(find.byKey(ValueKey('lesson-${l.no}')), findsOneWidget);
       }
-      // CH-66-e：每课站点三盏灯，新用户全灭。
-      expect(
-        find.byKey(const ValueKey('light-学-off')),
-        findsNWidgets(_toc.lessonsOf(1).length),
-      );
+      // CH-72：每课是共通 UnitTile，学、练、闯三盏灯新用户全灭；学科页有教材横幅。
+      expect(find.byKey(const ValueKey('unit-banner')), findsOneWidget);
+      final tiles = t.widgetList<UnitTile>(find.byType(UnitTile)).toList();
+      expect(tiles.length, _toc.lessonsOf(1).length);
+      for (final tile in tiles) {
+        expect(tile.lights, [false, false, false]);
+        expect(tile.status, UnitStatus.notStarted);
+      }
       // 单元页不再直接列六步，只有单元阅读。
       expect(find.byKey(const ValueKey('step-match')), findsNothing);
       expect(find.byKey(const ValueKey('step-reading')), findsOneWidget);
