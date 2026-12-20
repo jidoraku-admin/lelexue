@@ -4,6 +4,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:shared/widgets/widgets.dart' show LxColors, LxTheme;
+
 import '../layout/math_layout.dart' show mathAppBar;
 import '../units/unit_manifest.dart';
 
@@ -61,6 +63,10 @@ class _OrderPenState extends State<OrderPen> {
             for (var i = 0; i < ops.length; i++)
               ChoiceChip(
                 key: Key('order-op-$i'),
+                backgroundColor: const Color(0xFFFFFFFF),
+                selectedColor: LxColors.explainBg,
+                side: const BorderSide(color: LxColors.outline, width: 1.5),
+                showCheckmark: false,
                 label: Text(
                   _marked.contains(i)
                       ? '${ops[i]} 第${_marked.indexOf(i) + 1}步'
@@ -109,6 +115,22 @@ class _RulerToolState extends State<RulerTool> {
   }
 }
 
+/// 视觉 v2 输入框：白底圆角描边（v2 令牌），聚焦时品牌色，不用默认下划线。
+InputDecoration _mathCellDecoration(String label) {
+  OutlineInputBorder border(Color c, double w) => OutlineInputBorder(
+    borderRadius: BorderRadius.circular(LxTheme.cardRadius / 2),
+    borderSide: BorderSide(color: c, width: w),
+  );
+  return InputDecoration(
+    labelText: label,
+    counterText: '',
+    filled: true,
+    fillColor: const Color(0xFFFFFFFF),
+    enabledBorder: border(LxColors.outline, 1.5),
+    focusedBorder: border(LxColors.brandAccent, 2),
+  );
+}
+
 /// 竖式格：按数位对齐的空格，学生自己填；不自动计算。
 class PlaceValueGrid extends StatelessWidget {
   const PlaceValueGrid({super.key});
@@ -130,10 +152,7 @@ class PlaceValueGrid extends StatelessWidget {
                     keyboardType: TextInputType.number,
                     maxLength: 1,
                     textAlign: TextAlign.center,
-                    decoration: InputDecoration(
-                      labelText: heads[i],
-                      counterText: '',
-                    ),
+                    decoration: _mathCellDecoration(heads[i]),
                   ),
                 ),
               ),
