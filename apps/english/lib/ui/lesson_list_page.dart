@@ -56,6 +56,7 @@ class _LessonListPageState extends State<LessonListPage> {
   Future<_Loaded> _load() async {
     final unit = await const UnitRepository().load(widget.assetPath);
     final store = ProgressStore(unitCode: unit.code);
+    await loadLearnContent(unit.code);
     final banks = await const QuestionTypeBankRepository().load(
       widget.assetPath,
     );

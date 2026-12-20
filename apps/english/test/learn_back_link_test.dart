@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/progress_store.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/domain/error_explanation.dart';
+import 'package:lelexue_english/domain/learn_content.dart';
 import 'package:lelexue_english/domain/learn_script.dart';
 import 'package:lelexue_english/domain/progress.dart';
 import 'package:lelexue_english/domain/unit.dart';
@@ -44,6 +45,7 @@ void main() {
 
   testWidgets('关卡页答错：显示「回到学习」并带回本关阶段', (t) async {
     SharedPreferences.setMockInitialValues({});
+    await t.runAsync(() => loadLearnContent('Unit 1'));
     Stage? got;
     await t.pumpWidget(
       MaterialApp(
