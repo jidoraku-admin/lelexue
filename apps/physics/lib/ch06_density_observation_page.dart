@@ -102,12 +102,15 @@ class _Ch06DensityObservationPageState
       children.addAll([
         Text(d.text('predPrompt', {'n': _step + 1, 'total': np, 'q': p.q})),
         for (var i = 0; i < p.options.length; i++)
-          OutlinedButton(
-            key: Key('dens-opt-$i'),
-            onPressed: _picked != null
-                ? null
-                : () => setState(() => _picked = i),
-            child: Text(p.options[i]),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: ChoiceTile(
+              key: Key('dens-opt-$i'),
+              subject: 'physics',
+              label: p.options[i],
+              state: i == _picked ? ChoiceState.selected : ChoiceState.normal,
+              onTap: _picked != null ? null : () => setState(() => _picked = i),
+            ),
           ),
         if (_picked != null) ...[
           Text(
@@ -115,13 +118,13 @@ class _Ch06DensityObservationPageState
                 ? d.text('predRight')
                 : d.text('predWrong', {'answer': p.options[p.answer]}),
           ),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('dens-pred-next'),
             onPressed: () {
               if (p.isCorrect(_picked!)) _predOk++;
               _next(d);
             },
-            child: Text(d.text('next')),
+            label: d.text('next'),
           ),
         ],
       ]);
@@ -151,10 +154,10 @@ class _Ch06DensityObservationPageState
             d.text('conclusion', {'text': densityConclusion(s, d)}),
             key: const Key('dens-conclusion'),
           ),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('dens-sort-next'),
             onPressed: () => _next(d),
-            child: Text(d.text('continue')),
+            label: d.text('continue'),
           ),
         ],
       ]);
