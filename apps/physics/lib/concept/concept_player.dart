@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../core/common_texts.dart';
 import '../story/race_story.dart';
@@ -79,7 +80,8 @@ class _ConceptPlayerState extends State<ConceptPlayer> {
   Widget build(BuildContext context) {
     if (_done) return const SizedBox.shrink();
     final shot = widget.segment.shots[_index];
-    return Card(
+    return LxCard(
+      padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
