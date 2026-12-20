@@ -10,19 +10,16 @@ class StoryVoice {
   /// 测试环境没有音频插件时可关闭。
   static bool enabled = true;
 
-  /// 剧情文字已重写、配音待 CI 重新生成的章（决定 0080）：这些章暂不播放旧配音，
-  /// 重新生成并入库后从此处移除。
-  static const Set<int> staleChapters = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-
   AudioPlayer? _player;
 
   Future<void> play(
     int chapter,
     int line, {
+    bool stale = false,
     String edition = defaultChineseEdition,
     String volume = defaultChineseVolume,
   }) async {
-    if (!enabled || staleChapters.contains(chapter)) return;
+    if (!enabled || stale) return;
     final dir = chineseVolumeDir(edition: edition, volume: volume);
     final file =
         '$dir/voice/ch$chapter/ch$chapter-${(line + 1).toString().padLeft(2, '0')}.mp3';
@@ -83,6 +80,7 @@ class _StoryPageState extends State<StoryPage> {
     _voice.play(
       widget.chapter.chapter,
       0,
+      stale: widget.chapter.voiceStale,
       edition: widget.edition,
       volume: widget.volume,
     );
@@ -105,6 +103,7 @@ class _StoryPageState extends State<StoryPage> {
       _voice.play(
         widget.chapter.chapter,
         _index,
+        stale: widget.chapter.voiceStale,
         edition: widget.edition,
         volume: widget.volume,
       );
