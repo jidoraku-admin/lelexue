@@ -135,7 +135,7 @@ class _UnitAnimationState extends State<UnitAnimation> {
     final spec = widget.spec;
     final scene = spec.scenes[_index];
     final last = _index == spec.scenes.length - 1;
-    const ink = Color(0xFF333333);
+    const ink = LxColors.text;
     return Container(
       color: const Color(0xFFFFF8EE),
       padding: const EdgeInsets.all(12),
