@@ -7,6 +7,7 @@ import 'package:lelexue_chinese/domain/workshop_bridge_session.dart';
 import 'package:lelexue_chinese/ui/char_card_view.dart';
 import 'package:lelexue_chinese/ui/workshop_bridge_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show ChoiceState, ChoiceTile;
 
 import 'volume_paths.dart';
 
@@ -72,10 +73,10 @@ void main() {
     expect(find.text('再想想它和什么有关'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('bridge-option-绒')));
     await t.pump();
-    final hi = t.widget<OutlinedButton>(
+    final hi = t.widget<ChoiceTile>(
       find.byKey(const ValueKey('bridge-option-扬')),
     );
-    expect(hi.style, isNotNull);
+    expect(hi.state, ChoiceState.selected);
     await t.tap(find.byKey(const ValueKey('bridge-option-扬')));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('bridge-reason')), findsOneWidget);

@@ -1,9 +1,9 @@
 // CH-75：生字卡「用部件拼一拼」——只含当前这个字的迷你造字。
-// CH-72：外框改共通 v2 LessonScaffold，返回按钮改 LxButton。
+// CH-72：外框改共通 v2 LessonScaffold，选项改 ChoiceTile，返回按钮改 LxButton。
 // 无计时、无分数；拼错提示「再想想它和什么有关」，错两次高亮正确项。
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton;
+import 'package:shared/widgets/widgets.dart' show ChoiceState, ChoiceTile, LessonScaffold, LxButton;
 
 import '../domain/lesson_learn.dart';
 import '../domain/workshop_bridge_session.dart';
@@ -38,7 +38,6 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
   @override
   Widget build(BuildContext context) {
     final b = widget.card.workshop!;
-    final scheme = Theme.of(context).colorScheme;
     return LessonScaffold(
       subject: 'chinese',
       title: '用部件拼一拼',
@@ -71,15 +70,17 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
                 runSpacing: 12,
                 children: [
                   for (final o in b.options)
-                    OutlinedButton(
-                      key: ValueKey('bridge-option-$o'),
-                      style: _s.highlightAnswer && o == _s.char
-                          ? OutlinedButton.styleFrom(
-                              side: BorderSide(color: scheme.primary, width: 3),
-                            )
-                          : null,
-                      onPressed: () => _pick(o),
-                      child: Text(o, style: const TextStyle(fontSize: 36)),
+                    SizedBox(
+                      width: 96,
+                      child: ChoiceTile(
+                        key: ValueKey('bridge-option-$o'),
+                        subject: 'chinese',
+                        label: o,
+                        state: _s.highlightAnswer && o == _s.char
+                            ? ChoiceState.selected
+                            : ChoiceState.normal,
+                        onTap: () => _pick(o),
+                      ),
                     ),
                 ],
               )
