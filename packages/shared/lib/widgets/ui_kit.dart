@@ -1,12 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'lx_ui.dart';
+
 /// 整体 UI 视觉令牌与通用组件（S-52-b，依据 docs/architecture/shared/ui-layout-visual.md）。
 /// 只负责外观；不计算经验、星级、解锁，不调用接口。
 class UiTokens {
   const UiTokens._();
 
   /// 背景：浅暖白，非纯白（§2）。
-  static const Color background = Color(0xFFFFFBF5);
+  static const Color background = LxColors.background;
   static const double cardRadius = 16;
   static const double buttonRadius = 28;
   static const double pagePadding = 16;
@@ -19,12 +21,8 @@ class UiTokens {
   static const double progressHeight = 8;
 
   /// 学科色（§2）：只用于图标底、卡片边条、进度条。
-  static const Map<String, Color> subjectColors = {
-    'english': Colors.indigo,
-    'math': Colors.teal,
-    'chinese': Colors.deepOrange,
-    'physics': Colors.blue,
-    'chemistry': Color(0xFF2E7D32),
+  static final Map<String, Color> subjectColors = {
+    for (final k in LxColors.subjectGradients.keys) k: LxColors.subjectColor(k),
   };
 
   /// 宽屏（≥720）3 列，窄屏 2 列（§3）。
@@ -47,37 +45,8 @@ class UiTokens {
     return normal > maxTransition ? maxTransition : normal;
   }
 
-  static ThemeData theme() => ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        useMaterial3: true,
-        scaffoldBackgroundColor: background,
-        // 正文 ≥16、题干与按钮 ≥18、标题 ≥22（§2）。
-        textTheme: const TextTheme(
-          bodyLarge: TextStyle(fontSize: 18),
-          bodyMedium: TextStyle(fontSize: bodyFont),
-          bodySmall: TextStyle(fontSize: 14),
-          labelLarge: TextStyle(fontSize: buttonFont),
-          titleLarge: TextStyle(fontSize: titleFont),
-        ),
-        // 可点区域 ≥48×48（§2）。
-        materialTapTargetSize: MaterialTapTargetSize.padded,
-        iconButtonTheme: IconButtonThemeData(
-          style: IconButton.styleFrom(
-              minimumSize: const Size(minTouch, minTouch)),
-        ),
-        filledButtonTheme: FilledButtonThemeData(
-          style: FilledButton.styleFrom(
-            minimumSize: const Size(minTouch, primaryButtonHeight),
-            textStyle: const TextStyle(fontSize: buttonFont),
-          ),
-        ),
-        outlinedButtonTheme: OutlinedButtonThemeData(
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size(minTouch, minTouch),
-            textStyle: const TextStyle(fontSize: buttonFont),
-          ),
-        ),
-      );
+  /// 视觉 v2 主题（S-58-b）：旧调用不改即生效。
+  static ThemeData theme() => LxTheme.theme();
 }
 
 /// 页面内容居中限宽 960（§2）。
