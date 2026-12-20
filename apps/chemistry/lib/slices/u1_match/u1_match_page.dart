@@ -310,7 +310,10 @@ class U1MatchLoader extends StatelessWidget {
         }
         if (!snapshot.hasData) {
           return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+            body: Padding(
+              padding: EdgeInsets.all(16),
+              child: LxSkeleton(height: 160, delay: Duration.zero),
+            ),
           );
         }
         return U1MatchPage(scoring: scoring, unit: snapshot.data!);
