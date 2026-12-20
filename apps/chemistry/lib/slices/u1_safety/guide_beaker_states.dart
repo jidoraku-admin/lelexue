@@ -202,7 +202,7 @@ class _GuideBeakerState extends State<GuideBeaker> {
               width: double.infinity,
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(6),
-              color: const Color(0xFFFFE0B2),
+              color: LxColors.explainBg,
               child: const Text(
                 '安全提示：仅作示意，请在老师指导下实验',
                 style: TextStyle(color: LxColors.text),
