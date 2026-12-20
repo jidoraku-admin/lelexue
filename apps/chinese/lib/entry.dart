@@ -1113,11 +1113,19 @@ class _ChineseEntryState extends State<ChineseEntry> {
             onPressed: widget.onExit,
           ),
         ),
-        body: Center(
-          child: _tocError != null
-              ? const Text('课本目录加载失败，请稍后再试', key: ValueKey('toc-error'))
-              : const CircularProgressIndicator(),
-        ),
+        body: _tocError != null
+            ? const LxEmptyState(
+                key: ValueKey('toc-error'),
+                message: '课本目录加载失败，请稍后再试',
+                illustration: Mascot(MascotPose.think),
+              )
+            : const Center(
+                child: LxSkeleton(
+                  height: 120,
+                  width: 240,
+                  delay: Duration.zero,
+                ),
+              ),
       );
     }
     return MinorModeScope(
