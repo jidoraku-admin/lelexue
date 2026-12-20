@@ -93,10 +93,16 @@ class _MathCatalogGateState extends State<MathCatalogGate> {
       future: _ready,
       builder: (context, snap) {
         if (snap.hasError) {
-          return const Center(child: Text('课程目录加载失败，请稍后重试'));
+          return mathLoadFrame(
+            context,
+            const Center(child: Text('课程目录加载失败，请稍后重试')),
+          );
         }
         if (snap.connectionState != ConnectionState.done) {
-          return const Center(child: CircularProgressIndicator());
+          return mathLoadFrame(
+            context,
+            const Center(child: CircularProgressIndicator()),
+          );
         }
         return widget.child;
       },
