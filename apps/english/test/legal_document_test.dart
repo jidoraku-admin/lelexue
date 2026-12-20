@@ -45,4 +45,17 @@ void main() {
     await t.pumpWidget(const MaterialApp(home: LegalPage(document: d)));
     expect(find.text('该文档的法务已审版本待提供'), findsOneWidget);
   });
+
+  testWidgets('草稿显示标注、版本与正文', (t) async {
+    const d = LegalDocument(
+      title: '隐私政策',
+      version: 'draft-0.1',
+      reviewed: false,
+      draft: true,
+      body: '草稿正文',
+    );
+    await t.pumpWidget(const MaterialApp(home: LegalPage(document: d)));
+    expect(find.text('草稿，待法务复核'), findsOneWidget);
+    expect(find.text('草稿正文'), findsOneWidget);
+  });
 }

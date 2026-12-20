@@ -7,6 +7,8 @@ import '../domain/legal_document.dart';
 const legalPrivacyAsset = 'assets/legal/privacy_policy.json';
 const legalAgreementAsset = 'assets/legal/user_agreement.json';
 
+const legalDraftNotice = '草稿，待法务复核';
+
 /// 展示法务已审版本的隐私政策或用户协议（WBS 19.1）。
 /// 法务正文未入库时只显示“待提供”，不自拟条款。
 class LegalPage extends StatelessWidget {
@@ -19,7 +21,7 @@ class LegalPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ok = document.publishable;
+    final ok = document.displayable;
     return Scaffold(
       appBar: AppBar(title: Text(document.title)),
       body: Padding(
@@ -29,6 +31,7 @@ class LegalPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (!document.publishable) const Text(legalDraftNotice),
                     Text('版本：${document.version}'),
                     const SizedBox(height: 12),
                     Text(document.body),

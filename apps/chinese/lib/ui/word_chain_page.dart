@@ -2,10 +2,13 @@
 //
 // 挂载框架出牌（CardPlayConfig，0039 裁-3）：点手牌里含有接龙字的词语，接在上一个词后面。
 // 判定由 WordChainSession（CardPlayEngine）完成，界面只渲染。
+// CH-72：外框改共通 v2 LessonScaffold，手牌改 ChoiceTile，答错讲解改 FeedbackSheet，按钮改 LxButton。
 
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart'
+    show ChoiceTile, FeedbackSheet, LessonScaffold, LxButton, LxCard, LxColors;
 import 'package:shared/game_kit/game_kit.dart';
 
 import '../domain/word_chain_session.dart';
@@ -108,19 +111,30 @@ class _WordChainPageState extends State<WordChainPage> {
   Widget build(BuildContext context) {
     final round = _queue[_roundIndex];
     final done = _session.finished;
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('词语接龙'),
-        leading: widget.onExit == null
-            ? null
-            : IconButton(
-                icon: const Icon(Icons.arrow_back),
-                tooltip: '返回',
-                onPressed: widget.onExit,
-              ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
+    final Widget? sheet;
+    if (_wrongNow) {
+      sheet = FeedbackSheet.explain(
+        key: const ValueKey('chain-continue'),
+        message: _feedback,
+        onContinue: _continueAfterWrong,
+      );
+    } else if (done) {
+      sheet = FeedbackSheet.correct(
+        key: const ValueKey('chain-feedback-sheet'),
+        message: _feedback,
+      );
+    } else {
+      sheet = null;
+    }
+    return LessonScaffold(
+      subject: 'chinese',
+      title: '词语接龙',
+      phase: 1,
+      step: _roundIndex,
+      total: _queue.length,
+      onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
+      feedback: sheet,
+      body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -129,69 +143,62 @@ class _WordChainPageState extends State<WordChainPage> {
               key: const ValueKey('chain-title'),
               style: Theme.of(context).textTheme.titleLarge,
             ),
-            if (round.hint.isNotEmpty) Text(round.hint),
-            const SizedBox(height: 12),
-            Text(
-              '当前词语：${_session.top.item.prompt}',
-              key: const ValueKey('chain-top'),
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            Text(_feedback, key: const ValueKey('chain-feedback')),
-            if (_wrongNow) ...[
-              const BackToLearnButton(kind: 'word'),
-              FilledButton(
-                key: const ValueKey('chain-continue'),
-                onPressed: _continueAfterWrong,
-                child: const Text('继续'),
+            if (round.hint.isNotEmpty)
+              Text(
+                round.hint,
+                style: const TextStyle(color: LxColors.textSecondary),
               ),
-            ],
+            const SizedBox(height: 12),
+            LxCard(
+              child: Text(
+                '当前词语：${_session.top.item.prompt}',
+                key: const ValueKey('chain-top'),
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
+            ),
+            const SizedBox(height: 8),
+            if (sheet == null)
+              Text(_feedback, key: const ValueKey('chain-feedback')),
+            if (_wrongNow) const BackToLearnButton(kind: 'word'),
             Text(
               '接错 ${_session.mistakes} 次',
               key: const ValueKey('chain-mistakes'),
             ),
             const SizedBox(height: 12),
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                for (var i = 0; i < _session.hand.length; i++)
-                  ElevatedButton(
-                    key: ValueKey('chain-card-${_session.hand[i].item.id}'),
-                    onPressed: (done || _wrongNow) ? null : () => _tap(i),
-                    child: Text(
-                      _session.hand[i].item.prompt,
-                      style: const TextStyle(fontSize: 24),
-                    ),
-                  ),
-              ],
-            ),
-            const Spacer(),
-            if (done)
-              Column(
-                children: [
-                  const Text('这一题接完了！', key: ValueKey('chain-done')),
-                  if (_last)
-                    Text(
-                      '本次学会了：${_learned.map((k) => '「$k」').join()}的词语接龙',
-                      key: const ValueKey('chain-learned'),
-                    ),
-                  const SizedBox(height: 8),
-                  _last
-                      ? ElevatedButton(
-                          key: const ValueKey('chain-restart'),
-                          onPressed: () {
-                            _learned.clear();
-                            _goto(0);
-                          },
-                          child: const Text('全部完成，再玩一次'),
-                        )
-                      : ElevatedButton(
-                          key: const ValueKey('chain-next'),
-                          onPressed: () => _goto(_roundIndex + 1),
-                          child: const Text('下一题'),
-                        ),
-                ],
+            for (var i = 0; i < _session.hand.length; i++) ...[
+              ChoiceTile(
+                key: ValueKey('chain-card-${_session.hand[i].item.id}'),
+                subject: 'chinese',
+                label: _session.hand[i].item.prompt,
+                onTap: (done || _wrongNow) ? null : () => _tap(i),
               ),
+              const SizedBox(height: 8),
+            ],
+            if (done) ...[
+              const SizedBox(height: 8),
+              const Text('这一题接完了！', key: ValueKey('chain-done')),
+              if (_last)
+                Text(
+                  '本次学会了：${_learned.map((k) => '「$k」').join()}的词语接龙',
+                  key: const ValueKey('chain-learned'),
+                ),
+              const SizedBox(height: 8),
+              if (_last)
+                LxButton.primary(
+                  key: const ValueKey('chain-restart'),
+                  label: '全部完成，再玩一次',
+                  onPressed: () {
+                    _learned.clear();
+                    _goto(0);
+                  },
+                )
+              else
+                LxButton.primary(
+                  key: const ValueKey('chain-next'),
+                  label: '下一题',
+                  onPressed: () => _goto(_roundIndex + 1),
+                ),
+            ],
           ],
         ),
       ),
