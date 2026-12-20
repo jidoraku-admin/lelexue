@@ -107,7 +107,7 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
                   width: 240,
                   child: LxCard(
                     padding: const EdgeInsets.all(12),
-                    outlineColor: const Color(0xFF5BA4D9),
+                    outlineColor: LxColors.subjectColor('chemistry'),
                     child: Text(
                       q.prompt,
                       textAlign: TextAlign.center,
