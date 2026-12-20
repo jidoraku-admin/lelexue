@@ -70,6 +70,15 @@ public class IdentityController {
         return Map.of("userId", body.studentId());
     }
 
+    /** 家长名下学生列表（S-51-b）：只有该母账号本人会话可读，他人 403，无令牌 401。 */
+    @GetMapping("/parents/{parentId}/students")
+    public java.util.List<IdentityService.LinkedStudent> listStudents(
+            @PathVariable String parentId,
+            @RequestHeader(value = SESSION_HEADER, required = false) String token) {
+        requireOwnSession(token, parentId);
+        return service.listLinkedStudents(parentId);
+    }
+
     /** 母账号设置或重置所属学生的口令（只能由母账号会话调用，会话校验见 S-31）。 */
     @PostMapping("/parents/{parentId}/students/{studentId}/password")
     public Map<String, String> resetStudentPassword(@PathVariable String parentId, @PathVariable String studentId,
