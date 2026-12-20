@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/speech_player.dart';
 import '../domain/learn_script.dart';
@@ -98,17 +99,19 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
             Expanded(child: SingleChildScrollView(child: _body(context))),
             Row(
               children: [
-                OutlinedButton(
+                LxButton.secondary(
                   key: const Key('learn-prev'),
+                  label: '上一屏',
+                  expand: false,
                   onPressed: _index == 0 ? null : () => _go(_index - 1),
-                  child: const Text('上一屏'),
                 ),
                 const Spacer(),
                 if (!_onPoints)
-                  FilledButton(
+                  LxButton.primary(
                     key: const Key('learn-next'),
+                    label: '下一屏',
+                    expand: false,
                     onPressed: _canNext ? () => _go(_index + 1) : null,
-                    child: const Text('下一屏'),
                   ),
               ],
             ),
@@ -130,10 +133,10 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
           for (final p in widget.script.keyPoints)
             Card(child: ListTile(title: Text(p))),
           const SizedBox(height: 16),
-          FilledButton(
+          LxButton.primary(
             key: const Key('learn-complete'),
+            label: '学完了，去练习',
             onPressed: _finish,
-            child: const Text('学完了，去练习'),
           ),
         ],
       );
