@@ -8,6 +8,7 @@ import '../domain/unit.dart';
 import '../domain/unit_acceptance.dart';
 import '../domain/weakness_round.dart';
 import '../domain/wrong_retest.dart';
+import 'dictation_page.dart';
 
 /// 复习入口页（WBS 11.2、11.3、13.2，EN-T-212）：复习卡、错题强化补测、弱点关新题。
 ///
@@ -110,6 +111,17 @@ class ReviewHubPage extends StatelessWidget {
             onPressed: weak.isEmpty
                 ? null
                 : () => _practice(context, '弱点关', weak, clearOnRight: false),
+          ),
+          const SizedBox(height: 8),
+          FilledButton.tonalIcon(
+            key: const Key('open-dictation'),
+            icon: const Icon(Icons.edit),
+            label: const Text('听写'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => DictationPage(unitCode: unit.code),
+              ),
+            ),
           ),
         ],
       ),
