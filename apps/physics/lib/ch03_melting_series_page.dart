@@ -6,6 +6,7 @@ import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'ch03_melting_observation.dart';
 import 'ch03_melting_observation_page.dart';
@@ -115,10 +116,10 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
           ),
           if (_roundDone)
             Material(
-              child: ElevatedButton(
+              child: LxButton.primary(
                 key: const Key('melt-series-next'),
                 onPressed: _advance,
-                child: Text(_t('next')),
+                label: _t('next'),
               ),
             ),
         ],
@@ -154,7 +155,7 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
         children: [
           Text(q.prompt),
           for (var i = 0; i < q.options.length; i++)
-            OutlinedButton(
+            LxButton.secondary(
               key: Key('melt-q-option-$i'),
               onPressed: picked != null
                   ? null
@@ -162,7 +163,7 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
                       _picked = i;
                       if (q.judge(i)) _correct++;
                     }),
-              child: Text(q.options[i]),
+              label: q.options[i],
             ),
           if (picked != null) ...[
             Text(
@@ -171,12 +172,10 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
                   : _t('wrongTemplate')
                         .replaceAll('{answer}', q.options[q.correctIndex]),
             ),
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('melt-series-next'),
               onPressed: _advance,
-              child: Text(
-                qi == _questions.length - 1 ? _t('finish') : _t('next'),
-              ),
+              label: qi == _questions.length - 1 ? _t('finish') : _t('next'),
             ),
           ],
         ],
