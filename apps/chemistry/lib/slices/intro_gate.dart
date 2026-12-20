@@ -27,8 +27,11 @@ class _IntroGateState extends State<IntroGate> {
   @override
   Widget build(BuildContext context) {
     if (_started) return widget.next;
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: widget.title,
+      phase: 0,
+      onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
