@@ -7,6 +7,7 @@ import 'package:lelexue_physics/learn/learn_page.dart';
 import 'package:lelexue_physics/learn/learn_texts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/widgets/widgets.dart' show LxButton;
 import 'package:shared/progress/progress_store.dart';
 
 // PH-IN-15：先学后练框架（学习关播放、门槛、知识卡册、答错重放）。
@@ -95,8 +96,8 @@ void main() {
     await t.pumpWidget(_app(unlockAll: false));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('entry-learn-1-1')), findsOneWidget);
-    ElevatedButton p1() =>
-        t.widget<ElevatedButton>(find.byKey(const Key('entry-slice-p1')));
+    LxButton p1() =>
+        t.widget<LxButton>(find.byKey(const Key('entry-slice-p1')));
     expect(p1().onPressed, isNull);
     expect(find.textContaining('（先学）'), findsWidgets);
 
@@ -136,7 +137,7 @@ void main() {
     final learn = find.byKey(const Key('entry-learn-1-1'));
     final p1 = find.byKey(const Key('entry-slice-p1'));
     expect(learn, findsOneWidget);
-    expect(t.widget<ElevatedButton>(p1).onPressed, isNotNull);
+    expect(t.widget<LxButton>(p1).onPressed, isNotNull);
     expect(t.getTopLeft(learn).dy < t.getTopLeft(p1).dy, isTrue);
   });
 }
