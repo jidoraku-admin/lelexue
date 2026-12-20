@@ -15,7 +15,8 @@ import 'package:lelexue_chinese/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
-import 'package:shared/widgets/widgets.dart' show UnitStatus, UnitTile;
+import 'package:shared/widgets/widgets.dart'
+    show LxButton, UnitStatus, UnitTile;
 
 // CH-63-c：入口 单元 → 课 → 该课掌握步骤；题目按 lesson 筛选；进度按课记录并兼容旧进度。
 
@@ -171,7 +172,7 @@ void main() {
       // 第 2 课偏旁选字尚无题（缺口由 CH-63-b 补）：置灰并提示。
       final d = _unit(1);
       final hasRadical = d.cardsOfLesson(2).isNotEmpty;
-      final btn = t.widget<ElevatedButton>(
+      final btn = t.widget<LxButton>(
         find.byKey(const ValueKey('step-radical')),
       );
       expect(btn.onPressed == null, !hasRadical);
