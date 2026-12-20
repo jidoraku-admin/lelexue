@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
 import '../domain/judge_passage.dart';
@@ -80,10 +81,10 @@ class _PassagePageState extends State<PassagePage> {
             key: const Key('psp-feedback'),
           ),
           FeedbackButton(questionId: q.id),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('psp-next'),
+            label: '下一题',
             onPressed: _next,
-            child: const Text('下一题'),
           ),
         ],
       ],
