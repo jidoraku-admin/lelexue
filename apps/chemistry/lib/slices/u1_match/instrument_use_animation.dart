@@ -1,10 +1,12 @@
 import 'package:lelexue_chemistry/content/chemistry_edition.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
 
 /// C1-03-h：仪器用途动画的资源键。学科只用键，经 S-12 封装播放（0023 第 5 条）。
-AnimationKey get instrumentUseKey => AnimationKey(chemistryAnimationKeyValue('c1.instrument_use'));
+AnimationKey get instrumentUseKey =>
+    AnimationKey(chemistryAnimationKeyValue('c1.instrument_use'));
 
 /// 化学动画服务：登记仪器用途动画；引擎缺失或加载失败时回退 widget（本期占位，0052）。
 AnimationService buildChemistryAnimationService() {
@@ -90,13 +92,14 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              TextButton(
+              LxButton.secondary(
                 key: const Key('instrument-use-skip'),
+                expand: false,
                 onPressed: () {
                   _goto(instrumentUseScenes.length - 1);
                   widget.onFinished?.call();
                 },
-                child: const Text('跳过'),
+                label: '跳过',
               ),
             ],
           ),
@@ -144,20 +147,23 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              TextButton(
+              LxButton.secondary(
                 key: const Key('instrument-use-prev'),
+                expand: false,
                 onPressed: _index > 0 ? () => _goto(_index - 1) : null,
-                child: const Text('上一步'),
+                label: '上一步',
               ),
-              TextButton(
+              LxButton.secondary(
                 key: const Key('instrument-use-replay'),
+                expand: false,
                 onPressed: () => _goto(0),
-                child: const Text('重看'),
+                label: '重看',
               ),
-              TextButton(
+              LxButton.secondary(
                 key: const Key('instrument-use-next'),
+                expand: false,
                 onPressed: last ? null : () => _goto(_index + 1),
-                child: const Text('下一步'),
+                label: '下一步',
               ),
             ],
           ),

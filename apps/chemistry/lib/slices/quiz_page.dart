@@ -135,8 +135,7 @@ class _QuizPageState extends State<QuizPage> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (!right)
-            Text('向导：$guideWrongLine', key: const Key('guide-wrong')),
+          if (!right) Text('向导：$guideWrongLine', key: const Key('guide-wrong')),
           if (_linked && !right && _wrongRun >= 2)
             const Text(
               '连续两题没答对，先回到学习看一遍再练，不扣分。',
@@ -144,10 +143,11 @@ class _QuizPageState extends State<QuizPage> {
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
           if (_linked && !right)
-            TextButton(
+            LxButton.secondary(
               key: const Key('quiz-back-to-learn'),
+              expand: false,
               onPressed: () => widget.onBackToLearn!(q),
-              child: const Text('回到学习'),
+              label: '回到学习',
             ),
           LxButton.primary(
             key: const Key('quiz-next'),
@@ -261,10 +261,10 @@ class _QuizPageState extends State<QuizPage> {
                       state: !answered
                           ? ChoiceState.normal
                           : i == q.answerIndex
-                              ? ChoiceState.correct
-                              : i == _selected
-                                  ? ChoiceState.selected
-                                  : ChoiceState.normal,
+                          ? ChoiceState.correct
+                          : i == _selected
+                          ? ChoiceState.selected
+                          : ChoiceState.normal,
                       onTap: answered ? null : () => _choose(i),
                     ),
                   ),
