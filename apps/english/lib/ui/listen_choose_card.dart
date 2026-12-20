@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/listening_player.dart';
 
@@ -47,11 +48,10 @@ class _ListenChooseCardState extends State<ListenChooseCard> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        ElevatedButton.icon(
+        LxButton.primary(
           key: const Key('lc-play'),
           onPressed: p.canPlay ? _play : null,
-          icon: const Icon(Icons.volume_up),
-          label: Text('播放（还可听 ${p.remaining} 次）'),
+          label: '播放（还可听 ${p.remaining} 次）',
         ),
         Wrap(
           spacing: 8,
@@ -68,15 +68,17 @@ class _ListenChooseCardState extends State<ListenChooseCard> {
         for (var i = 0; i < widget.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: OutlinedButton(
+            child: ChoiceTile(
               key: Key('lc-option-$i'),
-              onPressed: _chosen != null
+              subject: 'english',
+              label: widget.options[i],
+              state: _chosen == i ? ChoiceState.selected : ChoiceState.normal,
+              onTap: _chosen != null
                   ? null
                   : () {
                       setState(() => _chosen = i);
                       widget.onChoose(i);
                     },
-              child: Text(widget.options[i]),
             ),
           ),
       ],
