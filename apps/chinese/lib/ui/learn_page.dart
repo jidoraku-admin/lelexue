@@ -136,10 +136,10 @@ class _LearnPageState extends State<LearnPage> {
       for (var k = 0; k < s.options.length; k++)
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
-          child: OutlinedButton(
+          child: LxButton.secondary(
             key: ValueKey('learn-option-$k'),
+            label: s.options[k],
             onPressed: _chosen == s.answerIndex ? null : () => _answer(s, k),
-            child: Text(s.options[k]),
           ),
         ),
       if (_chosen != null && back == null)
@@ -150,10 +150,11 @@ class _LearnPageState extends State<LearnPage> {
           key: const ValueKey('learn-check-wrong'),
         ),
         if (_wrong < 2)
-          TextButton(
+          LxButton.secondary(
             key: const ValueKey('learn-replay'),
+            label: '回去再看一看',
+            expand: false,
             onPressed: () => _go(back),
-            child: const Text('回去再看一看'),
           ),
       ],
     ];
@@ -299,10 +300,11 @@ class PracticeLearnShell extends StatelessWidget {
           right: 4,
           height: kToolbarHeight,
           child: Center(
-            child: TextButton(
+            child: LxButton.secondary(
               key: const ValueKey('practice-go-learn'),
+              label: '先去学',
+              expand: false,
               onPressed: onLearn,
-              child: const Text('先去学'),
             ),
           ),
         ),
@@ -341,10 +343,11 @@ class BackToLearnButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final go = PracticeLearnScope.maybeOf(context);
     if (go == null) return const SizedBox.shrink();
-    return TextButton(
+    return LxButton.secondary(
       key: const ValueKey('back-to-learn'),
+      label: '回到学习',
+      expand: false,
       onPressed: () => go(kind),
-      child: const Text('回到学习'),
     );
   }
 }
