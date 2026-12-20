@@ -4,20 +4,19 @@ import 'english_assets.dart';
 
 import '../domain/story_player.dart';
 
-/// 从 assets/data/story_u1.json 读取 Unit 1 故事段（分镜 6.1 的 5 段 29 镜）。
+/// 从 assets/data/pep/story_open_u1.json 读取 Unit 1 故事段（分镜 6.1 的 5 段 29 镜）。
 /// 字幕与时长与 docs/product/english-u1-storyboard.md 一致。
 class StoryRepository {
   const StoryRepository();
 
-  static const u1Path = 'assets/data/story_u1.json';
+  static const u1Path = 'assets/data/pep/story_open_u1.json';
 
-  /// 单元数据路径对应的故事数据路径：PEP 第 2–6 单元读同目录 story_open_uN.json，
-  /// 第 1 单元读 [u1Path]；没有故事的单元返回 null（决定 0082：按单元数据路径推出，不写死版本）。
+  /// 单元数据路径对应的故事数据路径：各单元读同目录 story_open_uN.json
+  /// （第 1 单元即 [u1Path]）；没有故事的单元返回 null（决定 0082：按单元数据路径推出，不写死版本）。
   static String? storyPathFor(String unitAssetPath) {
     final m = RegExp(r'^(.*/)unit(\d+)\.json$').firstMatch(unitAssetPath);
     if (m == null) return null;
     final n = int.parse(m.group(2)!);
-    if (n == 1) return u1Path;
     return '${m.group(1)}story_open_u$n.json';
   }
 

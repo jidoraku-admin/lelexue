@@ -2,7 +2,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart'
     show Color, Icon, IconData, Icons, Widget;
 
-import '../domain/vocab_card.dart';
+import '../domain/learn_content.dart';
 
 /// 单词的装饰图标。Unit 1 的词有自制插画（见 [wordIllustration]），其余词暂用图标。
 const Map<String, IconData> _byWord = {
@@ -135,12 +135,11 @@ IconData wordIcon(String en) {
 String _norm(String en) =>
     en.toLowerCase().replaceAll(RegExp(r"[!?.,']"), '').trim();
 
-final Map<String, String> _illustrations = {
-  for (final c in unit1VocabCards) _norm(c.en): c.imageAsset,
-};
-
-/// 该单词的自制插画资源路径（EN-T-253，Unit 1 每词一张）；没有则返回 null。
-String? wordIllustration(String en) => _illustrations[_norm(en)];
+/// 该单词的自制插画资源路径（EN-T-253；EN-T-288 起取自已读入的 PEP 讲解卡数据）；没有则返回 null。
+String? wordIllustration(String en) {
+  final key = _norm(en);
+  return learnIllustrationWhere((w) => _norm(w) == key);
+}
 
 /// 单词配图：有插画用插画，没有则退回通用图标。
 Widget wordPicture(String en, {required double size, Color? color}) {
