@@ -24,8 +24,10 @@ class _PredictionPageState extends State<PredictionPage> {
   @override
   Widget build(BuildContext context) {
     final e = widget.experiment;
-    return Scaffold(
-      appBar: AppBar(title: Text('现象预测 ${e.id}')),
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: '现象预测 ${e.id}',
+      onClose: () => Navigator.of(context).maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: !_safetyRead
