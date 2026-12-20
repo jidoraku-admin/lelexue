@@ -1,4 +1,7 @@
+// CH-72：生字卡翻页与操作按钮改共通 v2 LxButton。
 import 'package:material_ui/material_ui.dart';
+
+import 'package:shared/widgets/widgets.dart' show LxButton;
 
 import '../domain/lesson_learn.dart';
 import 'workshop_bridge_page.dart';
@@ -39,18 +42,22 @@ class _CharCardPagerState extends State<CharCardPager> {
         ),
         Row(
           children: [
-            TextButton(
-              key: const ValueKey('char-card-prev'),
-              onPressed: _i == 0 ? null : () => setState(() => _i--),
-              child: const Text('上一字'),
+            Expanded(
+              child: LxButton.secondary(
+                key: const ValueKey('char-card-prev'),
+                label: '上一字',
+                onPressed: _i == 0 ? null : () => setState(() => _i--),
+              ),
             ),
-            const Spacer(),
-            TextButton(
-              key: const ValueKey('char-card-next'),
-              onPressed: _i >= widget.cards.length - 1
-                  ? null
-                  : () => setState(() => _i++),
-              child: const Text('下一字'),
+            const SizedBox(width: 12),
+            Expanded(
+              child: LxButton.primary(
+                key: const ValueKey('char-card-next'),
+                label: '下一字',
+                onPressed: _i >= widget.cards.length - 1
+                    ? null
+                    : () => setState(() => _i++),
+              ),
             ),
           ],
         ),
@@ -149,10 +156,11 @@ class _CharCardViewState extends State<CharCardView>
             ),
             if (c.hasStrokes)
               Center(
-                child: TextButton(
+                child: LxButton.secondary(
                   key: const ValueKey('char-card-play'),
+                  label: '看笔顺',
+                  expand: false,
                   onPressed: () => _ctl.forward(from: 0),
-                  child: const Text('看笔顺'),
                 ),
               ),
             Wrap(
@@ -185,15 +193,15 @@ class _CharCardViewState extends State<CharCardView>
               ),
             if (c.workshop != null)
               Center(
-                child: OutlinedButton.icon(
+                child: LxButton.primary(
                   key: const ValueKey('char-card-bridge'),
-                  icon: const Icon(Icons.extension),
+                  label: '用部件拼一拼',
+                  expand: false,
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
                       builder: (_) => WorkshopBridgePage(card: c),
                     ),
                   ),
-                  label: const Text('用部件拼一拼'),
                 ),
               ),
           ],

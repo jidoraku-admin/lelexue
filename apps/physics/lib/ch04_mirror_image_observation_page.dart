@@ -1,5 +1,6 @@
 // 第四章「平面镜成像」观测关页面：先预测像的位置，调节物距至少 2 档后对照。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'core/catalog.dart';
 
@@ -49,17 +50,16 @@ class _Ch04MirrorImageObservationPageState
             spacing: 8,
             children: [
               for (final (i, a) in d.distances.indexed)
-                OutlinedButton(
+                LxButton.secondary(
                   key: Key('mirror-guess-$a'),
                   onPressed: _guess != null
                       ? null
                       : () => setState(() => _guess = a),
-                  child: Text(
-                    d.text('optionLabel', {
-                      'letter': String.fromCharCode(65 + i),
-                      'cm': a,
-                    }),
-                  ),
+                  label: d.text('optionLabel', {
+                    'letter': String.fromCharCode(65 + i),
+                    'cm': a,
+                  }),
+                  expand: false,
                 ),
             ],
           ),
@@ -104,7 +104,7 @@ class _Ch04MirrorImageObservationPageState
                 }),
               ),
             ],
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('mirror-compare'),
               onPressed: canCompare(_tried) && !_compared
                   ? () {
@@ -114,7 +114,7 @@ class _Ch04MirrorImageObservationPageState
                       );
                     }
                   : null,
-              child: Text(d.text('compare')),
+              label: d.text('compare'),
             ),
           ],
           if (_compared)

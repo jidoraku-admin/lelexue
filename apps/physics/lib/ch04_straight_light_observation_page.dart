@@ -1,5 +1,6 @@
 // 第四章「光的直线传播」观测关页面：先预测（提交不可改），再调中间挡板孔位，至少 2 档后对照。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'core/catalog.dart';
 
@@ -54,12 +55,13 @@ class _Ch04StraightLightObservationPageState
             spacing: 8,
             children: [
               for (final p in SpotPrediction.values)
-                OutlinedButton(
+                LxButton.secondary(
                   key: Key('light-predict-${p.name}'),
                   onPressed: _prediction != null
                       ? null
                       : () => setState(() => _prediction = p),
-                  child: Text(p.label(widget.ui)),
+                  label: p.label(widget.ui),
+                  expand: false,
                 ),
             ],
           ),
@@ -95,7 +97,7 @@ class _Ch04StraightLightObservationPageState
                     ? _t('spotTemplate').replaceAll('{n}', '${level + 1}')
                     : _t('blockedTemplate').replaceAll('{n}', '${level + 1}'),
               ),
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('light-compare'),
               onPressed: canCompare(_tried) && !_compared
                   ? () {
@@ -105,7 +107,7 @@ class _Ch04StraightLightObservationPageState
                       );
                     }
                   : null,
-              child: Text(_t('compare')),
+              label: _t('compare'),
             ),
             if (_compared) Text(lightConclusion(_prediction!, s, widget.ui)),
           ],
