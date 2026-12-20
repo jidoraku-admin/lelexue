@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
+import 'package:shared/widgets/widgets.dart' show LxButton;
 
 import '../unlock/island1_intro.dart';
 
@@ -187,13 +188,11 @@ class _ConceptAnimationState extends State<ConceptAnimation>
           Positioned(
             top: 0,
             right: 0,
-            child: TextButton(
+            child: LxButton.secondary(
               key: const Key('concept-skip'),
+              label: '跳过',
+              expand: false,
               onPressed: _finish,
-              child: const Text(
-                '跳过',
-                style: TextStyle(color: Color(0xFFFFFFFF), fontSize: 18),
-              ),
             ),
           ),
         ],
