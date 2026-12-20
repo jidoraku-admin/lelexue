@@ -63,6 +63,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
   Future<_Loaded> _load() async {
     final unit = await const UnitRepository().load(widget.assetPath);
     store = ProgressStore(unitCode: unit.code);
+    await loadLearnContent(unit.code);
     final progress = await store.load();
     final decos = await const CollectionStore().chestDecorations();
     return _Loaded(unit, progress, decos);

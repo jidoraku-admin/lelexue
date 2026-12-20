@@ -4,10 +4,11 @@ import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/unit.dart';
 import 'package:lelexue_english/domain/unit_loader.dart';
-import 'package:lelexue_english/domain/vocab_card.dart';
+import 'package:lelexue_english/domain/learn_content.dart';
 import 'package:lelexue_english/ui/word_icon.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   final source = File('assets/data/pep/unit1.json').readAsStringSync();
   final unit = const UnitLoader().parse(source);
   final wordQs = unit.levels
@@ -53,11 +54,13 @@ void main() {
     expect(wordIcon('cat'), Icons.pets);
   });
 
-  test('Unit 1 每个词汇卡的词都有自制插画，文件存在（EN-T-253）', () {
-    for (final c in unit1VocabCards) {
+  test('Unit 1 每个词汇卡的词都有自制插画，文件存在（EN-T-253，读 PEP 数据）', () async {
+    final content = await loadLearnContent('Unit 1');
+    expect(content, isNotNull);
+    for (final c in content!.vocab) {
       expect(wordIllustration(c.en), c.imageAsset, reason: c.en);
       expect(File(c.imageAsset).existsSync(), isTrue, reason: c.en);
     }
-    expect(wordIllustration('cat'), isNull);
+    expect(wordIllustration('zzz-unknown'), isNull);
   });
 }

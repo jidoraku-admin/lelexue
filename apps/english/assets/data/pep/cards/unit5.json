@@ -1,0 +1,181 @@
+{
+  "edition": "pep",
+  "volume": "g3a",
+  "unit": "Unit 5",
+  "authored_by": "ai",
+  "validation": "not_checked",
+  "vocab": [
+    {
+      "en": "blue",
+      "zh": "蓝色",
+      "example": "It's blue.",
+      "imageAsset": "assets/art/pep/words/blue.svg",
+      "audioAsset": "assets/audio/blue.wav",
+      "slowAudioAsset": "assets/audio/slow/blue.wav"
+    },
+    {
+      "en": "black",
+      "zh": "黑色",
+      "example": "It's black.",
+      "imageAsset": "assets/art/pep/words/black.svg",
+      "audioAsset": "assets/audio/black.wav",
+      "slowAudioAsset": "assets/audio/slow/black.wav"
+    },
+    {
+      "en": "white",
+      "zh": "白色",
+      "example": "It's white.",
+      "imageAsset": "assets/art/pep/words/white.svg",
+      "audioAsset": "assets/audio/white.wav",
+      "slowAudioAsset": "assets/audio/slow/white.wav"
+    },
+    {
+      "en": "orange",
+      "zh": "橙色",
+      "example": "It's orange.",
+      "imageAsset": "assets/art/pep/words/orange.svg",
+      "audioAsset": "assets/audio/orange.wav",
+      "slowAudioAsset": "assets/audio/slow/orange.wav"
+    },
+    {
+      "en": "pink",
+      "zh": "粉色",
+      "example": "I like pink.",
+      "imageAsset": "assets/art/pep/words/pink.svg",
+      "audioAsset": "assets/audio/pink.wav",
+      "slowAudioAsset": "assets/audio/slow/pink.wav"
+    },
+    {
+      "en": "purple",
+      "zh": "紫色",
+      "example": "I like purple.",
+      "imageAsset": "assets/art/pep/words/purple.svg",
+      "audioAsset": "assets/audio/purple.wav",
+      "slowAudioAsset": "assets/audio/slow/purple.wav"
+    },
+    {
+      "en": "brown",
+      "zh": "棕色",
+      "example": "It's brown.",
+      "imageAsset": "assets/art/pep/words/brown.svg",
+      "audioAsset": "assets/audio/brown.wav",
+      "slowAudioAsset": "assets/audio/slow/brown.wav"
+    },
+    {
+      "en": "look",
+      "zh": "看",
+      "example": "Look at the bird.",
+      "imageAsset": "assets/art/pep/words/look.svg",
+      "audioAsset": "assets/audio/look.wav",
+      "slowAudioAsset": "assets/audio/slow/look.wav"
+    },
+    {
+      "en": "like",
+      "zh": "喜欢",
+      "example": "I like blue.",
+      "imageAsset": "assets/art/pep/words/like.svg",
+      "audioAsset": "assets/audio/like.wav",
+      "slowAudioAsset": "assets/audio/slow/like.wav"
+    },
+    {
+      "en": "what",
+      "zh": "什么",
+      "example": "What colour is it?",
+      "imageAsset": "assets/art/pep/words/what.svg",
+      "audioAsset": "assets/audio/what.wav",
+      "slowAudioAsset": "assets/audio/slow/what.wav"
+    }
+  ],
+  "sentences": [
+    {
+      "pattern": "What colour is it?",
+      "usage": "问颜色用 What colour is it?。",
+      "examples": [
+        "What colour is it?",
+        "What colour is the bird?"
+      ]
+    },
+    {
+      "pattern": "It's ___.",
+      "usage": "回答把颜色词放在 It's 后面。",
+      "examples": [
+        "It's blue.",
+        "It's white."
+      ]
+    },
+    {
+      "pattern": "I like ___.",
+      "usage": "I like 后面接喜欢的颜色。",
+      "examples": [
+        "I like pink.",
+        "I like brown."
+      ]
+    },
+    {
+      "pattern": "Look at the ___.",
+      "usage": "Look at the 后面接要看的东西。",
+      "examples": [
+        "Look at the flower.",
+        "Look at the bird."
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g-colour",
+      "point": "What colour … ?",
+      "explanation": "问颜色用 What colour。",
+      "patterns": [
+        "What colour is it?"
+      ]
+    },
+    {
+      "id": "g-itis",
+      "point": "颜色回答",
+      "explanation": "答颜色把词放在 It's 后面。",
+      "patterns": [
+        "It's ___."
+      ]
+    },
+    {
+      "id": "g-likec",
+      "point": "I like + 颜色",
+      "explanation": "like 后面直接接颜色词。",
+      "patterns": [
+        "I like ___."
+      ]
+    }
+  ],
+  "errors": {
+    "spelling": {
+      "rule": "colour 里有 ou，别写成 color。",
+      "correctUsage": "What colour is it?",
+      "whyWrong": "你拼的单词少了或错了字母，对照一遍字母顺序。"
+    },
+    "wordChoice": {
+      "rule": "颜色词要对：blue 蓝，black 黑，white 白。",
+      "correctUsage": "It's blue.",
+      "whyWrong": "你选的词和题目要求对不上，先看清题目。"
+    },
+    "grammar": {
+      "rule": "问颜色用 What colour；回答用 It's 加颜色，喜欢用 I like 加颜色。",
+      "correctUsage": "It's white.",
+      "whyWrong": "句子里词的顺序或形式不对，对照句型重新排一遍。"
+    },
+    "meaning": {
+      "rule": "颜色词要对：blue 蓝，black 黑，white 白。",
+      "correctUsage": "It's blue.",
+      "whyWrong": "你选的意思与这个词不一致，再想想它的意思。"
+    },
+    "listening": {
+      "rule": "colour 里有 ou，别写成 color。",
+      "correctUsage": "What colour is it?",
+      "whyWrong": "你听到的词和选的不是同一个，可以重听。"
+    },
+    "other": {
+      "rule": "颜色词要对：blue 蓝，black 黑，white 白。",
+      "correctUsage": "It's blue.",
+      "whyWrong": "答案与题目要求不一致，回到题目找关键词。"
+    }
+  }
+}

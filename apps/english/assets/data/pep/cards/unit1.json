@@ -1,0 +1,173 @@
+{
+  "edition": "pep",
+  "volume": "g3a",
+  "unit": "Unit 1",
+  "authored_by": "ai",
+  "validation": "not_checked",
+  "vocab": [
+    {
+      "en": "hello",
+      "zh": "你好",
+      "example": "Hello, Amy!",
+      "imageAsset": "assets/art/pep/words/hello.svg",
+      "audioAsset": "assets/audio/hello.wav",
+      "slowAudioAsset": "assets/audio/slow/hello.wav"
+    },
+    {
+      "en": "hi",
+      "zh": "嗨；你好",
+      "example": "Hi, Tom!",
+      "imageAsset": "assets/art/pep/words/hi.svg",
+      "audioAsset": "assets/audio/hi.wav",
+      "slowAudioAsset": "assets/audio/slow/hi.wav"
+    },
+    {
+      "en": "goodbye",
+      "zh": "再见",
+      "example": "Goodbye, Miss Li.",
+      "imageAsset": "assets/art/pep/words/goodbye.svg",
+      "audioAsset": "assets/audio/goodbye.wav",
+      "slowAudioAsset": "assets/audio/slow/goodbye.wav"
+    },
+    {
+      "en": "bye",
+      "zh": "再见",
+      "example": "Bye, Mike!",
+      "imageAsset": "assets/art/pep/words/bye.svg",
+      "audioAsset": "assets/audio/bye.wav",
+      "slowAudioAsset": "assets/audio/slow/bye.wav"
+    },
+    {
+      "en": "smile",
+      "zh": "微笑",
+      "example": "I smile at you.",
+      "imageAsset": "assets/art/pep/words/smile.svg",
+      "audioAsset": "assets/audio/smile.wav",
+      "slowAudioAsset": "assets/audio/slow/smile.wav"
+    },
+    {
+      "en": "listen",
+      "zh": "听",
+      "example": "I listen to my friend.",
+      "imageAsset": "assets/art/pep/words/listen.svg",
+      "audioAsset": "assets/audio/listen.wav",
+      "slowAudioAsset": "assets/audio/slow/listen.wav"
+    },
+    {
+      "en": "help",
+      "zh": "帮助",
+      "example": "I help my friend.",
+      "imageAsset": "assets/art/pep/words/help.svg",
+      "audioAsset": "assets/audio/help.wav",
+      "slowAudioAsset": "assets/audio/slow/help.wav"
+    },
+    {
+      "en": "share",
+      "zh": "分享",
+      "example": "I share my book.",
+      "imageAsset": "assets/art/pep/words/share.svg",
+      "audioAsset": "assets/audio/share.wav",
+      "slowAudioAsset": "assets/audio/slow/share.wav"
+    }
+  ],
+  "sentences": [
+    {
+      "pattern": "Hello! / Hi! / Goodbye! / Bye!",
+      "usage": "见面说 Hello 或 Hi，分别说 Goodbye 或 Bye；Hi 和 Bye 更口语。",
+      "examples": [
+        "Hello, Amy!",
+        "Bye, Tom!"
+      ]
+    },
+    {
+      "pattern": "What's your name? / I'm ___.",
+      "usage": "问名字用 What's your name?，回答把名字放在 I'm 后面。",
+      "examples": [
+        "What's your name? — I'm Amy.",
+        "I'm Tom."
+      ]
+    },
+    {
+      "pattern": "Nice to meet you. / Nice to meet you, too.",
+      "usage": "第一次见面说 Nice to meet you，对方回答时加上 too。",
+      "examples": [
+        "Nice to meet you, Amy.",
+        "Nice to meet you, too."
+      ]
+    },
+    {
+      "pattern": "I smile. / I listen. / I help. / I share.",
+      "usage": "I 后面直接接动作词，说自己做的好事。",
+      "examples": [
+        "I smile at Tom.",
+        "I share my pen."
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g-greet",
+      "point": "打招呼与道别",
+      "explanation": "Hello、Hi 用来见面，Goodbye、Bye 用来分别。",
+      "patterns": [
+        "Hello! / Hi! / Goodbye! / Bye!"
+      ]
+    },
+    {
+      "id": "g-name",
+      "point": "问名字与答名字",
+      "explanation": "What 开头是在问「什么」，答名字放在 I'm 后面。",
+      "patterns": [
+        "What's your name? / I'm ___."
+      ]
+    },
+    {
+      "id": "g-meet",
+      "point": "初次见面问候",
+      "explanation": "Nice to meet you 回答时加 too。",
+      "patterns": [
+        "Nice to meet you. / Nice to meet you, too."
+      ]
+    },
+    {
+      "id": "g-verb",
+      "point": "I + 动词",
+      "explanation": "I 后面直接接动作词，不加别的词。",
+      "patterns": [
+        "I smile. / I listen. / I help. / I share."
+      ]
+    }
+  ],
+  "errors": {
+    "spelling": {
+      "rule": "Hello 是 H-e-l-l-o，中间两个 l。",
+      "correctUsage": "Hello, I'm Amy.",
+      "whyWrong": "你拼的单词少了或错了字母，对照一遍字母顺序。"
+    },
+    "wordChoice": {
+      "rule": "问候要看场合：见面用 Hello 或 Hi，分别用 Goodbye 或 Bye。",
+      "correctUsage": "Hi, Amy! … Bye, Amy!",
+      "whyWrong": "你选的词和题目要求对不上，先看清题目。"
+    },
+    "grammar": {
+      "rule": "问名字用 What's your name?，回答把名字放在 I'm 后面。",
+      "correctUsage": "What's your name? — I'm Amy.",
+      "whyWrong": "句子里词的顺序或形式不对，对照句型重新排一遍。"
+    },
+    "meaning": {
+      "rule": "问候要看场合：见面用 Hello 或 Hi，分别用 Goodbye 或 Bye。",
+      "correctUsage": "Hi, Amy! … Bye, Amy!",
+      "whyWrong": "你选的意思与这个词不一致，再想想它的意思。"
+    },
+    "listening": {
+      "rule": "Hello 是 H-e-l-l-o，中间两个 l。",
+      "correctUsage": "Hello, I'm Amy.",
+      "whyWrong": "你听到的词和选的不是同一个，可以重听。"
+    },
+    "other": {
+      "rule": "问候要看场合：见面用 Hello 或 Hi，分别用 Goodbye 或 Bye。",
+      "correctUsage": "Hi, Amy! … Bye, Amy!",
+      "whyWrong": "答案与题目要求不一致，回到题目找关键词。"
+    }
+  }
+}

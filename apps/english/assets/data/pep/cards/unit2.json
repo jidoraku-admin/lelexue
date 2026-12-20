@@ -1,0 +1,293 @@
+{
+  "edition": "pep",
+  "volume": "g3a",
+  "unit": "Unit 2",
+  "authored_by": "ai",
+  "validation": "not_checked",
+  "vocab": [
+    {
+      "en": "grandmother",
+      "zh": "祖母；外祖母",
+      "example": "This is my grandmother.",
+      "imageAsset": "assets/art/pep/words/grandmother.svg",
+      "audioAsset": "assets/audio/grandmother.wav",
+      "slowAudioAsset": "assets/audio/slow/grandmother.wav"
+    },
+    {
+      "en": "grandma",
+      "zh": "奶奶；外婆",
+      "example": "Hi, Grandma!",
+      "imageAsset": "assets/art/pep/words/grandma.svg",
+      "audioAsset": "assets/audio/grandma.wav",
+      "slowAudioAsset": "assets/audio/slow/grandma.wav"
+    },
+    {
+      "en": "mother",
+      "zh": "母亲",
+      "example": "My mother is nice.",
+      "imageAsset": "assets/art/pep/words/mother.svg",
+      "audioAsset": "assets/audio/mother.wav",
+      "slowAudioAsset": "assets/audio/slow/mother.wav"
+    },
+    {
+      "en": "mum",
+      "zh": "妈妈",
+      "example": "I love my mum.",
+      "imageAsset": "assets/art/pep/words/mum.svg",
+      "audioAsset": "assets/audio/mum.wav",
+      "slowAudioAsset": "assets/audio/slow/mum.wav"
+    },
+    {
+      "en": "father",
+      "zh": "父亲",
+      "example": "This is my father.",
+      "imageAsset": "assets/art/pep/words/father.svg",
+      "audioAsset": "assets/audio/father.wav",
+      "slowAudioAsset": "assets/audio/slow/father.wav"
+    },
+    {
+      "en": "dad",
+      "zh": "爸爸",
+      "example": "Dad, this is Amy.",
+      "imageAsset": "assets/art/pep/words/dad.svg",
+      "audioAsset": "assets/audio/dad.wav",
+      "slowAudioAsset": "assets/audio/slow/dad.wav"
+    },
+    {
+      "en": "me",
+      "zh": "我",
+      "example": "Look at me!",
+      "imageAsset": "assets/art/pep/words/me.svg",
+      "audioAsset": "assets/audio/me.wav",
+      "slowAudioAsset": "assets/audio/slow/me.wav"
+    },
+    {
+      "en": "grandfather",
+      "zh": "祖父；外祖父",
+      "example": "My grandfather is tall.",
+      "imageAsset": "assets/art/pep/words/grandfather.svg",
+      "audioAsset": "assets/audio/grandfather.wav",
+      "slowAudioAsset": "assets/audio/slow/grandfather.wav"
+    },
+    {
+      "en": "grandpa",
+      "zh": "爷爷；外公",
+      "example": "Hello, Grandpa!",
+      "imageAsset": "assets/art/pep/words/grandpa.svg",
+      "audioAsset": "assets/audio/grandpa.wav",
+      "slowAudioAsset": "assets/audio/slow/grandpa.wav"
+    },
+    {
+      "en": "sister",
+      "zh": "姐姐；妹妹",
+      "example": "This is my sister.",
+      "imageAsset": "assets/art/pep/words/sister.svg",
+      "audioAsset": "assets/audio/sister.wav",
+      "slowAudioAsset": "assets/audio/slow/sister.wav"
+    },
+    {
+      "en": "uncle",
+      "zh": "叔叔；舅舅；姨父",
+      "example": "This is my uncle.",
+      "imageAsset": "assets/art/pep/words/uncle.svg",
+      "audioAsset": "assets/audio/uncle.wav",
+      "slowAudioAsset": "assets/audio/slow/uncle.wav"
+    },
+    {
+      "en": "aunt",
+      "zh": "阿姨；姑姑；舅妈",
+      "example": "My aunt is kind.",
+      "imageAsset": "assets/art/pep/words/aunt.svg",
+      "audioAsset": "assets/audio/aunt.wav",
+      "slowAudioAsset": "assets/audio/slow/aunt.wav"
+    },
+    {
+      "en": "cousin",
+      "zh": "堂（表）兄弟姐妹",
+      "example": "This is my cousin.",
+      "imageAsset": "assets/art/pep/words/cousin.svg",
+      "audioAsset": "assets/audio/cousin.wav",
+      "slowAudioAsset": "assets/audio/slow/cousin.wav"
+    },
+    {
+      "en": "baby",
+      "zh": "婴儿；宝宝",
+      "example": "The baby is small.",
+      "imageAsset": "assets/art/pep/words/baby.svg",
+      "audioAsset": "assets/audio/baby.wav",
+      "slowAudioAsset": "assets/audio/slow/baby.wav"
+    },
+    {
+      "en": "brother",
+      "zh": "哥哥；弟弟",
+      "example": "This is my brother.",
+      "imageAsset": "assets/art/pep/words/brother.svg",
+      "audioAsset": "assets/audio/brother.wav",
+      "slowAudioAsset": "assets/audio/slow/brother.wav"
+    },
+    {
+      "en": "friend",
+      "zh": "朋友",
+      "example": "You are my friend.",
+      "imageAsset": "assets/art/pep/words/friend.svg",
+      "audioAsset": "assets/audio/friend.wav",
+      "slowAudioAsset": "assets/audio/slow/friend.wav"
+    },
+    {
+      "en": "this",
+      "zh": "这；这个",
+      "example": "This is my mum.",
+      "imageAsset": "assets/art/pep/words/this.svg",
+      "audioAsset": "assets/audio/this.wav",
+      "slowAudioAsset": "assets/audio/slow/this.wav"
+    },
+    {
+      "en": "my",
+      "zh": "我的",
+      "example": "This is my dad.",
+      "imageAsset": "assets/art/pep/words/my.svg",
+      "audioAsset": "assets/audio/my.wav",
+      "slowAudioAsset": "assets/audio/slow/my.wav"
+    },
+    {
+      "en": "your",
+      "zh": "你的；你们的",
+      "example": "Is this your uncle?",
+      "imageAsset": "assets/art/pep/words/your.svg",
+      "audioAsset": "assets/audio/your.wav",
+      "slowAudioAsset": "assets/audio/slow/your.wav"
+    },
+    {
+      "en": "that",
+      "zh": "那；那个",
+      "example": "Is that your aunt?",
+      "imageAsset": "assets/art/pep/words/that.svg",
+      "audioAsset": "assets/audio/that.wav",
+      "slowAudioAsset": "assets/audio/slow/that.wav"
+    },
+    {
+      "en": "big",
+      "zh": "大的",
+      "example": "We are a big family.",
+      "imageAsset": "assets/art/pep/words/big.svg",
+      "audioAsset": "assets/audio/big.wav",
+      "slowAudioAsset": "assets/audio/slow/big.wav"
+    },
+    {
+      "en": "family",
+      "zh": "家庭；家人",
+      "example": "I love my family.",
+      "imageAsset": "assets/art/pep/words/family.svg",
+      "audioAsset": "assets/audio/family.wav",
+      "slowAudioAsset": "assets/audio/slow/family.wav"
+    }
+  ],
+  "sentences": [
+    {
+      "pattern": "This is my ___.",
+      "usage": "介绍身边的人：This is my 加家人的称呼。",
+      "examples": [
+        "This is my mum.",
+        "This is my brother."
+      ]
+    },
+    {
+      "pattern": "Nice to meet you.",
+      "usage": "第一次见面的问候，回答也可以说 Nice to meet you, too.",
+      "examples": [
+        "Nice to meet you, Uncle.",
+        "Nice to meet you, too."
+      ]
+    },
+    {
+      "pattern": "Is this your ___? / Is that your ___?",
+      "usage": "近处的人用 this，远处的用 that；Is 放在句首就是问句。",
+      "examples": [
+        "Is this your sister?",
+        "Is that your aunt?"
+      ]
+    },
+    {
+      "pattern": "Yes, it is. / No, it's my ___.",
+      "usage": "回答是用 Yes, it is.；不是时纠正说 No, it's my 加词。",
+      "examples": [
+        "Yes, it is.",
+        "No, it's my cousin."
+      ]
+    },
+    {
+      "pattern": "I have a ___.",
+      "usage": "I have a 后面接自己有的人或物，a 后面是单数。",
+      "examples": [
+        "I have a brother.",
+        "I have a baby cousin."
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g-intro",
+      "point": "介绍家人",
+      "explanation": "This is my 后面接一位家人。",
+      "patterns": [
+        "This is my ___."
+      ]
+    },
+    {
+      "id": "g-this",
+      "point": "this 与 that",
+      "explanation": "近处用 this，远处用 that。",
+      "patterns": [
+        "Is this your ___? / Is that your ___?"
+      ]
+    },
+    {
+      "id": "g-yesno",
+      "point": "Is 开头的问句回答",
+      "explanation": "用 Yes, it is. 或 No, it's my … 回答。",
+      "patterns": [
+        "Yes, it is. / No, it's my ___."
+      ]
+    },
+    {
+      "id": "g-have",
+      "point": "I have a ___",
+      "explanation": "have 表示拥有，a 后面接单数。",
+      "patterns": [
+        "I have a ___."
+      ]
+    }
+  ],
+  "errors": {
+    "spelling": {
+      "rule": "family 的字母顺序是 f-a-m-i-l-y，别漏了 i。",
+      "correctUsage": "This is my family.",
+      "whyWrong": "你拼的单词少了或错了字母，对照一遍字母顺序。"
+    },
+    "wordChoice": {
+      "rule": "称呼要对：妈妈 mum，爸爸 dad，近处用 this，远处用 that。",
+      "correctUsage": "Is that your aunt?",
+      "whyWrong": "你选的词和题目要求对不上，先看清题目。"
+    },
+    "grammar": {
+      "rule": "介绍家人用 This is my + 称呼；回答不是时说 No, it's my …。",
+      "correctUsage": "This is my mum.",
+      "whyWrong": "句子里词的顺序或形式不对，对照句型重新排一遍。"
+    },
+    "meaning": {
+      "rule": "称呼要对：妈妈 mum，爸爸 dad，近处用 this，远处用 that。",
+      "correctUsage": "Is that your aunt?",
+      "whyWrong": "你选的意思与这个词不一致，再想想它的意思。"
+    },
+    "listening": {
+      "rule": "family 的字母顺序是 f-a-m-i-l-y，别漏了 i。",
+      "correctUsage": "This is my family.",
+      "whyWrong": "你听到的词和选的不是同一个，可以重听。"
+    },
+    "other": {
+      "rule": "称呼要对：妈妈 mum，爸爸 dad，近处用 this，远处用 that。",
+      "correctUsage": "Is that your aunt?",
+      "whyWrong": "答案与题目要求不一致，回到题目找关键词。"
+    }
+  }
+}
