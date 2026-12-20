@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../../content/chemistry_catalog.dart';
 import '../../learn/learn_data.dart';
@@ -64,43 +65,41 @@ class _LearnPageState extends State<LearnPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('${widget.title} · 学')),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 840),
-          child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              Text(
-                '第 ${_index + 1} / ${_screens.length} 屏',
-                key: const Key('learn-progress'),
-              ),
-              const SizedBox(height: 12),
-              if (_index == 0 && widget.lesson.goal != null) ...[
-                Container(
-                  key: const Key('learn-goal'),
-                  padding: const EdgeInsets.all(8),
-                  color: Colors.green.shade50,
-                  child: Text(widget.lesson.goal!),
-                ),
-                const SizedBox(height: 12),
-              ],
-              if (_screen.safety != null) ...[
-                Container(
-                  key: const Key('learn-safety'),
-                  padding: const EdgeInsets.all(8),
-                  color: Colors.orange.shade50,
-                  child: Text('安全提示：${_screen.safety}'),
-                ),
-                const SizedBox(height: 12),
-              ],
-              ..._body(),
-              const SizedBox(height: 16),
-              _nav(),
-            ],
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: widget.title,
+      phase: 0,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: ListView(
+        children: [
+          Text(
+            '第 ${_index + 1} / ${_screens.length} 屏',
+            key: const Key('learn-progress'),
+            style: const TextStyle(color: LxColors.textSecondary),
           ),
-        ),
+          const SizedBox(height: 12),
+          if (_index == 0 && widget.lesson.goal != null) ...[
+            LxCard(
+              key: const Key('learn-goal'),
+              color: LxColors.correctBg,
+              padding: const EdgeInsets.all(12),
+              child: Text(widget.lesson.goal!),
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (_screen.safety != null) ...[
+            LxCard(
+              key: const Key('learn-safety'),
+              color: LxColors.explainBg,
+              padding: const EdgeInsets.all(12),
+              child: Text('安全提示：${_screen.safety}'),
+            ),
+            const SizedBox(height: 12),
+          ],
+          ..._body(),
+          const SizedBox(height: 16),
+          _nav(),
+        ],
       ),
     );
   }
@@ -128,12 +127,12 @@ class _LearnPageState extends State<LearnPage> {
         ),
       if (s.type == LearnScreenType.labdemo && s.labId == 'u1_safety') ...[
         const SizedBox(height: 12),
-        OutlinedButton(
+        LxButton.secondary(
           key: const Key('learn-open-labdemo'),
+          label: '打开可操作演示',
           onPressed: () => Navigator.of(
             context,
           ).push(MaterialPageRoute<void>(builder: (_) => const U1SafetyPage())),
-          child: const Text('打开可操作演示'),
         ),
       ],
       if (s.type == LearnScreenType.check) ..._check(s.check!),
@@ -168,15 +167,18 @@ class _LearnPageState extends State<LearnPage> {
       for (var i = 0; i < c.options.length; i++)
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
-          child: OutlinedButton(
+          child: ChoiceTile(
             key: Key('learn-option-$i'),
-            style: OutlinedButton.styleFrom(
-              alignment: Alignment.centerLeft,
-              minimumSize: const Size.fromHeight(48),
-              textStyle: const TextStyle(fontSize: 18),
-            ),
-            onPressed: _picked == i ? null : () => _pick(c, i),
-            child: Text(c.options[i]),
+            subject: 'chemistry',
+            label: c.options[i],
+            state: _picked == null
+                ? ChoiceState.normal
+                : i == c.answer
+                    ? ChoiceState.correct
+                    : _picked == i
+                        ? ChoiceState.selected
+                        : ChoiceState.normal,
+            onTap: _picked == i ? null : () => _pick(c, i),
           ),
         ),
       if (_picked != null && _picked != c.answer)
@@ -184,10 +186,11 @@ class _LearnPageState extends State<LearnPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text('再想想，我们回去再看一眼。', key: Key('learn-check-wrong')),
-            TextButton(
+            LxButton.secondary(
               key: const Key('learn-replay'),
+              label: '回看对应的一屏',
+              expand: false,
               onPressed: () => _go(c.replayScreen),
-              child: const Text('回看对应的一屏'),
             ),
           ],
         ),
@@ -212,23 +215,26 @@ class _LearnPageState extends State<LearnPage> {
     return Row(
       children: [
         if (_index > 0)
-          OutlinedButton(
+          LxButton.secondary(
             key: const Key('learn-prev'),
+            label: '上一屏',
+            expand: false,
             onPressed: () => _go(_index - 1),
-            child: const Text('上一屏'),
           ),
         const Spacer(),
         if (last)
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('learn-finish'),
+            label: '收入知识卡册',
+            expand: false,
             onPressed: _finish,
-            child: const Text('收入知识卡册'),
           )
         else
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('learn-next'),
+            label: '下一屏',
+            expand: false,
             onPressed: needAnswer ? null : () => _go(_index + 1),
-            child: const Text('下一屏'),
           ),
       ],
     );
@@ -255,6 +261,7 @@ class KnowledgeAlbumPage extends StatelessWidget {
         if (progress.isLearned(l.shortId)) l,
     ];
     return Scaffold(
+      backgroundColor: LxColors.background,
       appBar: AppBar(title: const Text('知识卡册')),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -264,10 +271,10 @@ class KnowledgeAlbumPage extends StatelessWidget {
             key: const Key('album-count'),
           ),
           for (final l in got)
-            Card(
-              key: Key('album-card-${l.shortId}'),
-              child: Padding(
-                padding: const EdgeInsets.all(12),
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: LxCard(
+                key: Key('album-card-${l.shortId}'),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

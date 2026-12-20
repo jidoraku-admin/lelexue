@@ -1,3 +1,4 @@
+import 'package:shared/widgets/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/entry.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,7 +21,7 @@ void main() {
         ),
       );
       await tester.pump();
-      final size = tester.getSize(find.widgetWithText(ElevatedButton, '学习进度'));
+      final size = tester.getSize(find.ancestor(of: find.text('学习进度'), matching: find.byType(LxCard)));
       expect(size.width, lessThanOrEqualTo(840));
       expect(size.height, greaterThanOrEqualTo(56));
       if (w > 840) {
