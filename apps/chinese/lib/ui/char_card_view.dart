@@ -1,7 +1,7 @@
 // CH-72：生字卡翻页与操作按钮改共通 v2 LxButton。
 import 'package:material_ui/material_ui.dart';
 
-import 'package:shared/widgets/widgets.dart' show LxButton;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxCard;
 
 import '../domain/lesson_learn.dart';
 import 'workshop_bridge_page.dart';
@@ -101,111 +101,105 @@ class _CharCardViewState extends State<CharCardView>
   Widget build(BuildContext context) {
     final c = widget.card;
     final color = Theme.of(context).colorScheme.primary;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Text(
-                  c.pinyin,
-                  key: const ValueKey('char-card-pinyin'),
-                  style: const TextStyle(fontSize: 22),
-                ),
-                IconButton(
-                  key: const ValueKey('char-card-speak'),
-                  tooltip: widget.onSpeak == null ? '读音录音还没准备好' : '听读音',
-                  icon: const Icon(Icons.volume_up),
-                  onPressed: widget.onSpeak == null
-                      ? null
-                      : () => widget.onSpeak!(c.char),
-                ),
-              ],
-            ),
-            Center(
-              child: SizedBox(
-                width: 160,
-                height: 160,
-                child: c.hasStrokes
-                    ? AnimatedBuilder(
-                        key: const ValueKey('char-card-strokes'),
-                        animation: _ctl,
-                        builder: (_, _) => CustomPaint(
-                          painter: _StrokePainter(c, _ctl.value, color),
-                          child: Center(
-                            child: Opacity(
-                              opacity: 0.12,
-                              child: Text(
-                                c.char,
-                                style: const TextStyle(fontSize: 120),
-                              ),
+    return LxCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(
+                c.pinyin,
+                key: const ValueKey('char-card-pinyin'),
+                style: const TextStyle(fontSize: 22),
+              ),
+              IconButton(
+                key: const ValueKey('char-card-speak'),
+                tooltip: widget.onSpeak == null ? '读音录音还没准备好' : '听读音',
+                icon: const Icon(Icons.volume_up),
+                onPressed: widget.onSpeak == null
+                    ? null
+                    : () => widget.onSpeak!(c.char),
+              ),
+            ],
+          ),
+          Center(
+            child: SizedBox(
+              width: 160,
+              height: 160,
+              child: c.hasStrokes
+                  ? AnimatedBuilder(
+                      key: const ValueKey('char-card-strokes'),
+                      animation: _ctl,
+                      builder: (_, _) => CustomPaint(
+                        painter: _StrokePainter(c, _ctl.value, color),
+                        child: Center(
+                          child: Opacity(
+                            opacity: 0.12,
+                            child: Text(
+                              c.char,
+                              style: const TextStyle(fontSize: 120),
                             ),
                           ),
                         ),
-                      )
-                    : Center(
-                        child: Text(
-                          c.char,
-                          key: const ValueKey('char-card-static'),
-                          style: const TextStyle(fontSize: 120),
-                        ),
                       ),
+                    )
+                  : Center(
+                      child: Text(
+                        c.char,
+                        key: const ValueKey('char-card-static'),
+                        style: const TextStyle(fontSize: 120),
+                      ),
+                    ),
+            ),
+          ),
+          if (c.hasStrokes)
+            Center(
+              child: LxButton.secondary(
+                key: const ValueKey('char-card-play'),
+                label: '看笔顺',
+                expand: false,
+                onPressed: () => _ctl.forward(from: 0),
               ),
             ),
-            if (c.hasStrokes)
-              Center(
-                child: LxButton.secondary(
-                  key: const ValueKey('char-card-play'),
-                  label: '看笔顺',
-                  expand: false,
-                  onPressed: () => _ctl.forward(from: 0),
-                ),
+          Wrap(
+            children: [
+              _chip(
+                '部首：${c.radical} ${c.radicalName}'.trim(),
+                const ValueKey('char-card-radical'),
               ),
-            Wrap(
-              children: [
-                _chip(
-                  '部首：${c.radical} ${c.radicalName}'.trim(),
-                  const ValueKey('char-card-radical'),
-                ),
-                _chip(
-                  '笔画：${c.strokeCount} 画',
-                  const ValueKey('char-card-strokecount'),
-                ),
-                _chip(
-                  '结构：${c.structure}',
-                  const ValueKey('char-card-structure'),
-                ),
-              ],
-            ),
-            const SizedBox(height: 4),
+              _chip(
+                '笔画：${c.strokeCount} 画',
+                const ValueKey('char-card-strokecount'),
+              ),
+              _chip('结构：${c.structure}', const ValueKey('char-card-structure')),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '意思：${c.meaning}',
+            key: const ValueKey('char-card-meaning'),
+            style: const TextStyle(fontSize: 16),
+          ),
+          if (c.words.isNotEmpty)
             Text(
-              '意思：${c.meaning}',
-              key: const ValueKey('char-card-meaning'),
+              '组词：${c.words.join('、')}',
+              key: const ValueKey('char-card-words'),
               style: const TextStyle(fontSize: 16),
             ),
-            if (c.words.isNotEmpty)
-              Text(
-                '组词：${c.words.join('、')}',
-                key: const ValueKey('char-card-words'),
-                style: const TextStyle(fontSize: 16),
-              ),
-            if (c.workshop != null)
-              Center(
-                child: LxButton.primary(
-                  key: const ValueKey('char-card-bridge'),
-                  label: '用部件拼一拼',
-                  expand: false,
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => WorkshopBridgePage(card: c),
-                    ),
+          if (c.workshop != null)
+            Center(
+              child: LxButton.primary(
+                key: const ValueKey('char-card-bridge'),
+                label: '用部件拼一拼',
+                expand: false,
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => WorkshopBridgePage(card: c),
                   ),
                 ),
               ),
-          ],
-        ),
+            ),
+        ],
       ),
     );
   }

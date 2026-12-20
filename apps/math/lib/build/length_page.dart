@@ -6,6 +6,7 @@ import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'length_judge.dart';
 
@@ -85,13 +86,16 @@ class LengthPracticeLoader extends StatelessWidget {
       future: loadSource(),
       builder: (context, snap) {
         if (snap.hasError) {
-          return const Center(
-            key: Key('length-load-error'),
-            child: Text('这组题暂时打不开，先去做别的题吧。'),
+          return mathLoadFrame(
+            context,
+            Center(key: Key('length-load-error'), child: Text('这组题暂时打不开，先去做别的题吧。')),
           );
         }
         if (!snap.hasData) {
-          return const Center(child: CircularProgressIndicator());
+          return mathLoadFrame(
+            context,
+            const Center(child: CircularProgressIndicator()),
+          );
         }
         return LengthPracticePage(
           items: parseLengthItems(snap.data!),
