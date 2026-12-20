@@ -708,6 +708,28 @@ public final class IdentityService {
         }
     }
 
+    /** 名下学生（成长一页家长视图用，S-51-b）；只含 userId 与登录名，不含其他个人信息。 */
+    public record LinkedStudent(String userId, String loginName) {}
+
+    /** 列出母账号名下已关联的学生，按 userId 排序。 */
+    public java.util.List<LinkedStudent> listLinkedStudents(String parentId) {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "SELECT user_id, login_name FROM identity_account WHERE parent_id = ? AND kind = 'STUDENT' ORDER BY user_id")) {
+            ps.setString(1, parentId);
+            try (ResultSet rs = ps.executeQuery()) {
+                java.util.List<LinkedStudent> out = new java.util.ArrayList<>();
+                while (rs.next()) {
+                    String login = rs.getString(2);
+                    out.add(new LinkedStudent(rs.getString(1), login == null ? "" : login));
+                }
+                return out;
+            }
+        } catch (SQLException e) {
+            throw new IdentityException("list students failed: " + e.getMessage());
+        }
+    }
+
     /** 已占用的席位数。 */
     public int seatsUsed(String parentId) {
         try (Connection c = dataSource.getConnection()) {
