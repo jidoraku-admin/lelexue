@@ -1,3 +1,5 @@
+import 'back_helper.dart';
+
 import 'package:lelexue_math/unit01/unit01_loader.dart';
 
 // MA-43-c：入口 单元 → 课 → 该课掌握步骤；题目按课筛选；星级按课显示并兼容旧进度。
@@ -85,7 +87,7 @@ void main() {
             .first,
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('下一题'));
+      await tapNext(tester);
       await tester.pumpAndSettle();
     }
     expect(prompts.length, 10);
@@ -115,7 +117,7 @@ void main() {
             .first,
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('下一题'));
+      await tapNext(tester);
       await tester.pumpAndSettle();
       n++;
     }
@@ -152,7 +154,8 @@ void main() {
   testWidgets('做完一课回到课列表，星级刷新且下一课开放', (tester) async {
     final answers = {
       for (final i in parseUnit01Items(
-        File('assets/pep/g3a/data/math-g3-unit01-items.json').readAsStringSync(),
+        File('assets/pep/g3a/data/math-g3-unit01-items.json')
+            .readAsStringSync(),
       ))
         i.prompt: i.answer,
     };
@@ -164,12 +167,12 @@ void main() {
       final prompt = tester.widget<Text>(find.byKey(const Key('prompt'))).data!;
       await tester.tap(find.byKey(Key('option-${answers[prompt]}')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('下一题'));
+      await tapNext(tester);
       await tester.pumpAndSettle();
     }
-    await tester.pageBack();
+    await goBack(tester);
     await tester.pumpAndSettle();
-    await tester.pageBack();
+    await goBack(tester);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('lesson-list-1')), findsOneWidget);
     expect(

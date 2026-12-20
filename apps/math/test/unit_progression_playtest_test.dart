@@ -1,3 +1,5 @@
+import 'back_helper.dart';
+
 import 'package:lelexue_math/unit01/unit01_loader.dart';
 
 import 'dart:io';
@@ -68,7 +70,7 @@ class _Run {
             await tester.pumpAndSettle();
           }
         }
-        await tester.tap(find.text('下一题'));
+        await tapNext(tester);
         answered++;
         continue;
       }
@@ -83,15 +85,15 @@ class _Run {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('lesson-step-observe')));
     await playUntil('summary');
-    await tester.pageBack(); // 步骤页
+    await goBack(tester); // 步骤页
     await tester.pumpAndSettle();
     if (apply) {
       await tester.tap(find.byKey(const Key('lesson-step-apply')));
       await playUntil('apply-summary');
-      await tester.pageBack();
+      await goBack(tester);
       await tester.pumpAndSettle();
     }
-    await tester.pageBack(); // 课列表
+    await goBack(tester); // 课列表
     await tester.pumpAndSettle();
   }
 
@@ -109,8 +111,9 @@ void main() {
           userId: UserId('playtest-progression'),
           onExit: () {},
           loadUnit01Source: () async => _read(unitSpecFor(1)!.dataFile!),
-          loadAsset: (f) async =>
-              f.startsWith('assets/pep/g3a/learn/') ? '{"lessons":[]}' : _read(f),
+          loadAsset: (f) async => f.startsWith('assets/pep/g3a/learn/')
+              ? '{"lessons":[]}'
+              : _read(f),
         ),
       ),
     );
@@ -125,7 +128,7 @@ void main() {
       await run.playLesson(1, lesson, apply: true);
     }
     expect(run.answered, 30 + 36);
-    await tester.pageBack();
+    await goBack(tester);
     await tester.pumpAndSettle();
     final afterUnit1 = run.level();
     debugPrint('[playtest] 第 1 单元 1★+2★ 后：$afterUnit1');
@@ -148,7 +151,7 @@ void main() {
     final unit2 = run.answered - before;
     debugPrint('[playtest] 第 2 单元作答 $unit2 题');
     expect(unit2, greaterThan(0));
-    await tester.pageBack();
+    await goBack(tester);
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.byKey(const Key('math-level')), -100);
     debugPrint('[playtest] 第 2 单元后：${run.level()}');
@@ -161,8 +164,9 @@ void main() {
         home: MathEntry(
           userId: UserId('playtest-locked'),
           onExit: () {},
-          loadAsset: (f) async =>
-              f.startsWith('assets/pep/g3a/learn/') ? '{"lessons":[]}' : _read(f),
+          loadAsset: (f) async => f.startsWith('assets/pep/g3a/learn/')
+              ? '{"lessons":[]}'
+              : _read(f),
         ),
       ),
     );
