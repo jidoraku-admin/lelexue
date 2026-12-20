@@ -190,20 +190,20 @@ class _P3UniformPageState extends State<P3UniformPage> {
         Row(
           children: [
             Expanded(
-              child: FilledButton.tonal(
+              child: LxButton.secondary(
                 key: const Key('p3-uniform'),
                 onPressed: _answered ? null : () => _choose(MotionKind.uniform),
-                child: Text(d.text('uniform')),
+                label: d.text('uniform'),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: FilledButton.tonal(
+              child: LxButton.secondary(
                 key: const Key('p3-variable'),
                 onPressed: _answered
                     ? null
                     : () => _choose(MotionKind.variable),
-                child: Text(d.text('variable')),
+                label: d.text('variable'),
               ),
             ),
           ],

@@ -184,10 +184,10 @@ class _P4FramePageState extends State<P4FramePage> {
         for (var i = 0; i < q.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: FilledButton.tonal(
+            child: LxButton.secondary(
               key: Key('p4-option-$i'),
               onPressed: _answered ? null : () => _choose(i),
-              child: Text(q.options[i]),
+              label: q.options[i],
             ),
           ),
         const SizedBox(height: 4),
