@@ -77,6 +77,15 @@ class _LearnPageState extends State<LearnPage> {
                 key: const Key('learn-progress'),
               ),
               const SizedBox(height: 12),
+              if (_index == 0 && widget.lesson.goal != null) ...[
+                Container(
+                  key: const Key('learn-goal'),
+                  padding: const EdgeInsets.all(8),
+                  color: Colors.lightBlue.shade50,
+                  child: Text('学习目标：${widget.lesson.goal}'),
+                ),
+                const SizedBox(height: 12),
+              ],
               if (_screen.safety != null) ...[
                 Container(
                   key: const Key('learn-safety'),

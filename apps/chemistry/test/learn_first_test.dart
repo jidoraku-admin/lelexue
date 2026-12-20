@@ -321,4 +321,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('U1 实验安全讲解'), findsOneWidget);
   });
+
+  // C-IN-26：本课学习目标只来自数据；第一屏显示，其余屏与缺数据时不显示、不报错。
+  testWidgets('学习目标：第一屏显示，缺数据不显示', (tester) async {
+    final withGoal = jsonDecode(jsonEncode(_unit1)) as Map<String, dynamic>;
+    (withGoal['lessons'] as List)[0]['goal'] = '学完你能分清物理变化和化学变化。';
+    final lessonG = parseLearnUnit(jsonEncode(withGoal))['u01.l1']!;
+    final lessonN = parseLearnUnit(jsonEncode(_unit1))['u01.l1']!;
+    expect(lessonG.goal, '学完你能分清物理变化和化学变化。');
+    expect(lessonN.goal, isNull);
+    final p = LearnProgress(
+      storage: InMemoryProgressStorage(),
+      userId: UserId('u-learn-goal'),
+    );
+    Widget page(LearnLesson l, Key k) => MaterialApp(
+      home: LearnPage(key: k, lesson: l, title: 't', progress: p),
+    );
+    await tester.pumpWidget(page(lessonG, const Key('g')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('learn-goal')), findsOneWidget);
+    expect(find.textContaining('学完你能分清'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('learn-next')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('learn-goal')), findsNothing);
+    await tester.pumpWidget(page(lessonN, const Key('n')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('learn-goal')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 }

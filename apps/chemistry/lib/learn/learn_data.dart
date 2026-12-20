@@ -48,7 +48,11 @@ class LearnLesson {
     required this.lessonId,
     required this.screens,
     this.illustration,
+    this.goal,
   });
+
+  /// 本课学习目标短句（「学完你能……」，原创，C-IN-26）；缺省为 null，不显示。
+  final String? goal;
 
   /// 本课配图相对路径（相对本册 assets 根）；缺省用学科主插画（视觉 v2 §4）。
   final String? illustration;
@@ -129,8 +133,12 @@ LearnLibrary parseLearnUnit(String raw) {
     }
     final ill = l['illustration'];
     if (ill != null && ill is! String) _bad('illustration 必须是字符串（$id）');
+    final goalRaw = l['goal'];
+    if (goalRaw != null && goalRaw is! String) _bad('goal 必须是字符串（$id）');
+    final goal = (goalRaw as String?)?.trim();
     final lesson = LearnLesson(
       lessonId: id,
+      goal: (goal == null || goal.isEmpty) ? null : goal,
       screens: screens,
       illustration: ill as String?,
     );

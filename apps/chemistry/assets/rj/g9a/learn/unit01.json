@@ -5,6 +5,7 @@
   "lessons": [
     {
       "lessonId": "chemistry.g9.v1.u01.l1",
+      "goal": "学完你能说出物理变化和化学变化的区别，并判断身边的变化属于哪一种。",
    "illustration": "images/lessons/u01_l1.svg",
       "screens": [
         {"type": "phenomenon", "text": "小化学家看到：蜡烛受热变软流下来，凑近火焰又会越烧越短。同样是蜡烛的变化，两种有什么不一样？"},
@@ -16,6 +17,7 @@
     },
     {
       "lessonId": "chemistry.g9.v1.u01.l2",
+      "goal": "学完你能说出做实验时取药、加热的基本安全做法，并知道探究要分哪几步。",
    "illustration": "images/lessons/u01_l2.svg",
       "screens": [
         {"type": "phenomenon", "text": "小化学家第一次走进实验室，桌上有各种瓶子和仪器。动手之前，他先问自己：怎样做才既准确又安全？"},
