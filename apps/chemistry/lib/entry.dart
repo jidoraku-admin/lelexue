@@ -993,7 +993,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             if (lesson.points.isNotEmpty)
               Text(
                 '${'★' * stars}${'☆' * (3 - stars)}',
-                style: const TextStyle(fontSize: 16, color: Color(0xFFB07A00)),
+                style: TextStyle(fontSize: 16, color: LxColors.sun),
                 key: Key('chem-lesson-${lesson.id}-stars'),
               ),
           ],

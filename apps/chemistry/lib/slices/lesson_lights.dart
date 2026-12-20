@@ -30,7 +30,7 @@ class LessonLights extends StatelessWidget {
           Icon(
             on ? Icons.lightbulb_rounded : Icons.lightbulb_outline_rounded,
             size: 18,
-            color: on ? const Color(0xFFB07A00) : LxColors.textSecondary,
+            color: on ? LxColors.sun : LxColors.textSecondary,
           ),
           const SizedBox(width: 2),
           Text(text, style: const TextStyle(fontSize: 13, color: LxColors.textSecondary)),
