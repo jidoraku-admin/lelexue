@@ -1,6 +1,8 @@
 // CH-75：听写页（设计见 docs/product/chinese-dictation-and-workshop-bridge-design.md 第 1 节）。
 // 每个字三步、一屏一件事：听（含该字的词，可重播）→ 写（写在自己的纸上）→ 对（翻卡自评）。
 // 无计时、无分数、无正确率；不拍照、不上传；不改课星级。
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/dictation_session.dart';
@@ -16,6 +18,7 @@ class DictationPage extends StatefulWidget {
     this.onSpeak,
     this.onExit,
     this.onFinished,
+    this.rng,
   }) : cards = {for (final c in cards) c.char: c};
 
   /// 候选字卡（已按会写字筛好）；按 [pickDictationChars] 取至多 5 个。
@@ -28,13 +31,16 @@ class DictationPage extends StatefulWidget {
   /// 本组结束时回调「再看看」过的字，供错字复习存布尔标记。
   final void Function(Set<String> lookAgain)? onFinished;
 
+  /// 单元复习传入则随机抽 5 个；课内为空，取前 5 个。
+  final Random? rng;
+
   @override
   State<DictationPage> createState() => _DictationPageState();
 }
 
 class _DictationPageState extends State<DictationPage> {
   late final DictationSession _s = DictationSession(
-    pickDictationChars(widget.cards.keys.toList()),
+    pickDictationChars(widget.cards.keys.toList(), rng: widget.rng),
   );
   _Phase _phase = _Phase.listen;
   bool _reported = false;
