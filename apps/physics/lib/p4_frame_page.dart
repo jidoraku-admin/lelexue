@@ -146,10 +146,14 @@ class _P4FramePageState extends State<P4FramePage> {
           d.text('pageTitle', {'unit': PhysicsCatalog.current.unit(1).title}),
         ),
         actions: [
-          TextButton(
-            key: const Key('concept-k3-open'),
-            onPressed: _openConcept,
-            child: Text(d.text('conceptOpen')),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            child: LxButton.secondary(
+              key: const Key('concept-k3-open'),
+              onPressed: _openConcept,
+              label: d.text('conceptOpen'),
+              expand: false,
+            ),
           ),
         ],
       ),
