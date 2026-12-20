@@ -243,7 +243,7 @@ class KnowledgeAlbumPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('知识卡册')),
+      appBar: mathAppBar('知识卡册'),
       body: MathContentWidth(
         child: cards.isEmpty
             ? const LxEmptyState(

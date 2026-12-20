@@ -23,11 +23,8 @@ void _checkUnitCards(int unit, {required int expectChars}) {
   test('第 $unit 单元每个生字都有卡与开源笔顺', () {
     final u = UnitLearn.fromJson(
       jsonDecode(
-            File(
-              '$testVolumeDir/chinese-learn-unit$unit.json',
-            ).readAsStringSync(),
-          )
-          as Map<String, dynamic>,
+        File('$testVolumeDir/chinese-learn-unit$unit.json').readAsStringSync(),
+      ) as Map<String, dynamic>,
     );
     var n = 0;
     for (final l in u.lessons) {

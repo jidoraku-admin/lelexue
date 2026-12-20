@@ -16,10 +16,9 @@ UnitLearn _learn() => UnitLearn.fromJson(
       as Map<String, dynamic>,
 );
 
-CharCard _card(String ch) =>
-    _learn().lessons.expand((l) => l.charCards.values).firstWhere(
-      (c) => c.char == ch,
-    );
+CharCard _card(String ch) => _learn().lessons
+    .expand((l) => l.charCards.values)
+    .firstWhere((c) => c.char == ch);
 
 void main() {
   test('数据：有 workshopQuestion 的字候选含本字，无则为空', () {
@@ -49,11 +48,15 @@ void main() {
 
   testWidgets('有工坊数据的字显示按钮，无数据不显示', (t) async {
     await t.pumpWidget(
-      MaterialApp(home: Scaffold(body: CharCardView(card: _card('扬')))),
+      MaterialApp(
+        home: Scaffold(body: CharCardView(card: _card('扬'))),
+      ),
     );
     expect(find.byKey(const ValueKey('char-card-bridge')), findsOneWidget);
     await t.pumpWidget(
-      MaterialApp(home: Scaffold(body: CharCardView(card: _card('绒')))),
+      MaterialApp(
+        home: Scaffold(body: CharCardView(card: _card('绒'))),
+      ),
     );
     expect(find.byKey(const ValueKey('char-card-bridge')), findsNothing);
   });

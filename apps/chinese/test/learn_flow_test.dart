@@ -67,6 +67,8 @@ void main() {
   });
 
   testWidgets('课页第一项为「学」；未学时点练习先进学习关；学完后要点入卡册', (t) async {
+    await t.binding.setSurfaceSize(const Size(800, 900));
+    addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(_app());
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lesson-1')));

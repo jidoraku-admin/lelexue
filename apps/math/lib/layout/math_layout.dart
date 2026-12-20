@@ -3,6 +3,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxCard, LxColors;
 
+/// 视觉 v2 顶栏：v2 底色、无阴影与滚动着色、标题加粗用 v2 文字色。
+AppBar mathAppBar(String title) => AppBar(
+  title: Text(
+    title,
+    style: const TextStyle(fontWeight: FontWeight.w800, color: LxColors.text),
+  ),
+  backgroundColor: LxColors.background,
+  surfaceTintColor: LxColors.background,
+  elevation: 0,
+  scrolledUnderElevation: 0,
+);
+
 const double mathMaxContentWidth = 840;
 const double mathTwoColumnBreakpoint = 600;
 
