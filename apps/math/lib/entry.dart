@@ -463,6 +463,7 @@ class _MathEntryState extends State<MathEntry> {
                       title: '学：${lesson.name}',
                       lesson: learn!,
                       jumpTo: screen,
+                      goal: lessonGoal(lesson.unitNo, lesson.lessonNo),
                       onLearned: () => _markLearned(learnLessonId(lesson)),
                     ),
                   ),
