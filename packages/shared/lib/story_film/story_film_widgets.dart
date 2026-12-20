@@ -1,0 +1,232 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../widgets/lx_ui.dart';
+import '../widgets/ui_kit.dart';
+import 'story_film.dart';
+
+String _fmt(Duration d) {
+  final s = d.inSeconds;
+  return '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
+}
+
+const Widget _coverFallback = ColoredBox(
+    color: LxColors.outline,
+    child: Icon(Icons.play_circle_fill, color: LxColors.text, size: 32));
+
+/// 单元页最上方的「看故事」卡片：封面、片名、时长。点开才播放（0043：不自动播放）。
+/// [film] 为 null 时不占位、不显示。
+class StoryFilmCard extends StatelessWidget {
+  const StoryFilmCard({super.key, required this.film, required this.onOpen});
+
+  final StoryFilm? film;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = film;
+    if (f == null) return const SizedBox.shrink();
+    final cover =
+        f.coverUrl == null ? null : StoryFilmConfig.resolve(f.coverUrl!);
+    return Semantics(
+      button: true,
+      label: '看故事：${f.title}',
+      child: InkWell(
+        onTap: onOpen,
+        borderRadius: BorderRadius.circular(UiTokens.cardRadius),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: UiTokens.minTouch),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: LxColors.explainBg,
+            borderRadius: BorderRadius.circular(UiTokens.cardRadius),
+          ),
+          child: Row(children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: SizedBox(
+                width: 96,
+                height: 60,
+                child: cover == null
+                    ? _coverFallback
+                    : Image.network(cover.toString(),
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => _coverFallback),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child:
+                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Text('看故事',
+                    style: TextStyle(
+                        fontSize: UiTokens.bodyFont,
+                        color: LxColors.textSecondary)),
+                Text(f.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: LxColors.text)),
+                Text(_fmt(f.duration),
+                    style: const TextStyle(
+                        fontSize: UiTokens.bodyFont,
+                        color: LxColors.textSecondary)),
+              ]),
+            ),
+            const Icon(Icons.play_circle_fill,
+                color: LxColors.brandStart, size: 40),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// 故事片播放组件：不自动播放，可暂停、跳过、重看；有字幕；看完引导进第一课；
+/// 地址无法解析、打开失败或播放中出错时调用 [onFallback]（退回原故事或直接进入学习）。
+/// 画面本身由接入方放在本组件上方（后端的视频视图），本组件负责字幕与控制。
+class StoryFilmPlayer extends StatefulWidget {
+  const StoryFilmPlayer({
+    super.key,
+    required this.film,
+    required this.backendFactory,
+    required this.onFinishedGoLesson,
+    required this.onFallback,
+    this.onSkip,
+    this.goLessonLabel = '去学第一课',
+  });
+
+  final StoryFilm film;
+  final StoryFilmBackendFactory backendFactory;
+
+  /// 看完后点「去学第一课」。
+  final VoidCallback onFinishedGoLesson;
+
+  /// 加载失败：由接入方退回替代内容。
+  final VoidCallback onFallback;
+
+  /// 点「跳过」；为空时跳过等同进入第一课。
+  final VoidCallback? onSkip;
+  final String goLessonLabel;
+
+  @override
+  State<StoryFilmPlayer> createState() => _StoryFilmPlayerState();
+}
+
+class _StoryFilmPlayerState extends State<StoryFilmPlayer> {
+  StoryFilmBackend? _backend;
+  bool _ready = false;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _open();
+  }
+
+  Future<void> _open() async {
+    final uri = StoryFilmConfig.resolve(widget.film.url);
+    if (uri == null) return _fail();
+    try {
+      final b = widget.backendFactory();
+      _backend = b;
+      await b.open(uri); // 只打开，不播放
+      if (!mounted) return;
+      b.addListener(_onTick);
+      setState(() => _ready = true);
+    } catch (_) {
+      _fail();
+    }
+  }
+
+  void _fail() {
+    if (_failed) return;
+    _failed = true;
+    if (mounted) setState(() {});
+    widget.onFallback();
+  }
+
+  void _onTick() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    final b = _backend;
+    if (b != null) {
+      b.removeListener(_onTick);
+      b.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _guard(Future<void> Function() action) async {
+    try {
+      await action();
+    } catch (_) {
+      _fail();
+    }
+  }
+
+  Future<void> _replay(StoryFilmBackend b) => _guard(() async {
+        await b.seekTo(Duration.zero);
+        await b.play();
+      });
+
+  @override
+  Widget build(BuildContext context) {
+    final b = _backend;
+    if (_failed || !_ready || b == null) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    final pos = b.position;
+    final total =
+        b.duration > Duration.zero ? b.duration : widget.film.duration;
+    final sub = widget.film.subtitleAt(pos);
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      Container(
+        constraints: const BoxConstraints(minHeight: 48),
+        padding: const EdgeInsets.all(12),
+        alignment: Alignment.center,
+        child: Text(sub ?? '',
+            key: const Key('storyFilmSubtitle'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 20, color: LxColors.text)),
+      ),
+      Slider(
+        key: const Key('storyFilmSeek'),
+        value: pos.inMilliseconds.clamp(0, total.inMilliseconds).toDouble(),
+        max: total.inMilliseconds <= 0 ? 1 : total.inMilliseconds.toDouble(),
+        onChanged: (v) =>
+            _guard(() => b.seekTo(Duration(milliseconds: v.round()))),
+      ),
+      Text('${_fmt(pos)} / ${_fmt(total)}',
+          style: const TextStyle(color: LxColors.textSecondary)),
+      const SizedBox(height: 8),
+      if (b.isFinished) ...[
+        LxButton.primary(
+            label: widget.goLessonLabel, onPressed: widget.onFinishedGoLesson),
+        const SizedBox(height: 8),
+        LxButton.secondary(label: '重看', onPressed: () => _replay(b)),
+      ] else
+        Row(children: [
+          Expanded(
+            child: LxButton.primary(
+                label: b.isPlaying ? '暂停' : (pos > Duration.zero ? '继续' : '播放'),
+                onPressed: () => _guard(b.isPlaying ? b.pause : b.play)),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: LxButton.secondary(label: '重看', onPressed: () => _replay(b)),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: LxButton.secondary(
+                label: '跳过',
+                onPressed: widget.onSkip ?? widget.onFinishedGoLesson),
+          ),
+        ]),
+    ]);
+  }
+}
