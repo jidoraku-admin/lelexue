@@ -363,22 +363,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
         child: Row(
           children: [
             Expanded(
-              child: ElevatedButton.icon(
+              child: _stepRow(
                 key: const ValueKey('step-learn'),
-                style: ElevatedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                  alignment: Alignment.centerLeft,
-                  textStyle: const TextStyle(fontSize: 16),
-                ),
+                iconKey: ValueKey('step-learn-${learned ? 'done' : 'todo'}'),
+                done: learned,
+                label: learned ? '学（已学，可重看）' : '第一步 学：先看一看这课',
                 onPressed: () => _openLearn(lesson, l),
-                icon: Icon(
-                  learned ? Icons.check_circle : Icons.radio_button_unchecked,
-                  key: ValueKey('step-learn-${learned ? 'done' : 'todo'}'),
-                ),
-                label: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(learned ? '学（已学，可重看）' : '第一步 学：先看一看这课'),
-                ),
               ),
             ),
             TextButton(
@@ -754,28 +744,16 @@ class _ChineseEntryState extends State<ChineseEntry> {
       child: Row(
         children: [
           Expanded(
-            child: ElevatedButton.icon(
+            child: _stepRow(
               key: ValueKey('step-$step'),
-              style: ElevatedButton.styleFrom(
-                minimumSize: const Size.fromHeight(56),
-                alignment: Alignment.centerLeft,
-                textStyle: const TextStyle(fontSize: 16),
-              ),
+              iconKey: ValueKey('step-$step-${done ? 'done' : 'todo'}'),
+              done: done,
+              label: onPressed == null
+                  ? '$label（题目补充中）'
+                  : (stars > 0 ? '$label  ${'★' * stars}' : label),
               onPressed: lesson == null || onPressed == null
                   ? onPressed
                   : _gated(lesson, onPressed),
-              icon: Icon(
-                done ? Icons.check_circle : Icons.radio_button_unchecked,
-                key: ValueKey('step-$step-${done ? 'done' : 'todo'}'),
-              ),
-              label: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  onPressed == null
-                      ? '$label（题目补充中）'
-                      : (stars > 0 ? '$label  ${'★' * stars}' : label),
-                ),
-              ),
             ),
           ),
           if (anim != null)
@@ -934,13 +912,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
     return [
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: ElevatedButton.icon(
+        child: _stepRow(
           key: const ValueKey('step-workshop'),
-          style: ElevatedButton.styleFrom(
-            minimumSize: const Size.fromHeight(56),
-            alignment: Alignment.centerLeft,
-            textStyle: const TextStyle(fontSize: 16),
-          ),
+          iconKey: ValueKey('step-workshop-${cleared ? 'done' : 'todo'}'),
+          done: cleared,
+          label: open ? '闯：汉字工坊' : '闯：汉字工坊（集齐本单元知识卡后开放）',
           onPressed: !open
               ? null
               : () => _push(
@@ -955,17 +931,35 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         _complete(unit, chineseWorkshopStep, lesson: lesson),
                   ),
                 ),
-          icon: Icon(
-            cleared ? Icons.check_circle : Icons.radio_button_unchecked,
-            key: ValueKey('step-workshop-${cleared ? 'done' : 'todo'}'),
-          ),
-          label: Align(
-            alignment: Alignment.centerLeft,
-            child: Text(open ? '闯：汉字工坊' : '闯：汉字工坊（集齐本单元知识卡后开放）'),
-          ),
         ),
       ),
     ];
+  }
+
+  /// 步骤按钮（视觉 v2）：左侧完成状态图标＋共通 LxButton。
+  Widget _stepRow({
+    required Key key,
+    required Key iconKey,
+    required bool done,
+    required String label,
+    required VoidCallback? onPressed,
+  }) {
+    return Row(
+      children: [
+        Icon(
+          done ? Icons.check_circle : Icons.radio_button_unchecked,
+          key: iconKey,
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: LxButton.secondary(
+            key: key,
+            label: label,
+            onPressed: onPressed,
+          ),
+        ),
+      ],
+    );
   }
 
   /// 某课的六个掌握步骤；该课没有题的步骤置灰并提示「题目补充中」。
