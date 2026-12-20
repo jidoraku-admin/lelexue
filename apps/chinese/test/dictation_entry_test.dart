@@ -84,4 +84,22 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byType(DictationPage), findsOneWidget);
   });
+
+  testWidgets('单元页：未学不出现；全部解锁时出现并进听写页', (t) async {
+    await t.pumpWidget(_app());
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('unit-dictation')), findsNothing);
+
+    await t.pumpWidget(_app(unlockAll: true));
+    await t.pumpAndSettle();
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('unit-dictation')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('unit-dictation')));
+    await t.pumpAndSettle();
+    expect(find.byType(DictationPage), findsOneWidget);
+  });
 }
