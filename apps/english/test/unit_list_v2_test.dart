@@ -32,5 +32,16 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(UnitTile), findsWidgets);
     expect(find.byType(ListTile), findsNothing);
+    // 学科页顶部是 v2 横幅与继续学习入口（进度读取走真实异步，轮询等待）。
+    for (var i = 0;
+        i < 100 && find.byType(SubjectBanner).evaluate().isEmpty;
+        i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(SubjectBanner), findsOneWidget);
+    expect(find.text('继续学习'), findsWidgets);
   });
 }
