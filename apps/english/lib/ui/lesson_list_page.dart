@@ -89,7 +89,7 @@ class _LessonListPageState extends State<LessonListPage> {
     Lesson lesson, {
     LearnScreenType? startAt,
   }) async {
-    final content = learnContentForUnit(d.unit.code);
+    final content = learnContentForUnit(d.unit);
     if (content == null) return;
     Future<void> done() async {
       d.progress.markLearned(lesson.number);
@@ -172,7 +172,7 @@ class _LessonListPageState extends State<LessonListPage> {
       d.progress,
       lesson,
       unit: d.unit,
-      hasLearnContent: learnContentForUnit(d.unit.code) != null,
+      hasLearnContent: learnContentForUnit(d.unit) != null,
     )) {
       // 首次进课先学（设计 §3）：先开学习关，学完再点练习。
       await _openLearn(d, lesson);
@@ -202,7 +202,7 @@ class _LessonListPageState extends State<LessonListPage> {
           characters: d.unit.characters,
           knowledgePoints: d.unit.knowledgePoints,
           unitAssetPath: widget.assetPath,
-          onGoLearn: learnContentForUnit(d.unit.code) == null
+          onGoLearn: learnContentForUnit(d.unit) == null
               ? null
               : () => _openLearn(d, lesson),
           // 词题回单词屏，句型与运用题回句型屏（设计 §3）。
@@ -320,7 +320,7 @@ class _LessonListPageState extends State<LessonListPage> {
               ],
             ),
             const SizedBox(height: 8),
-            if (learnContentForUnit(d.unit.code) != null) ...[
+            if (learnContentForUnit(d.unit) != null) ...[
               FilledButton.icon(
                 key: ValueKey<String>('learn-${lesson.number}'),
                 icon: Icon(

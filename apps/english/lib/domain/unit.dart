@@ -134,6 +134,7 @@ class Unit {
     required this.validation,
     required this.knowledgePoints,
     this.lessons = const [],
+    this.sentences = const [],
   });
 
   final String code;
@@ -153,6 +154,9 @@ class Unit {
 
   /// 单元数据自带的课挂接；为空时回退到 lesson_catalog 的旧表（精通版）。
   final List<LessonDef> lessons;
+
+  /// 单元数据里的目标句型（PEP 数据的 `sentences`），讲解卡读它。
+  final List<String> sentences;
 
   bool get isValidated => validation == 'passed';
 

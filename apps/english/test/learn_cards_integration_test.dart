@@ -94,7 +94,9 @@ void main() {
           level: level,
           progress: Progress(),
           store: const ProgressStore(unitCode: 'Unit 1'),
-          knowledgePoints: const <KnowledgePoint>[],
+          knowledgePoints: const <KnowledgePoint>[
+            KnowledgePoint(id: 'k001', name: '打招呼', pattern: 'Hello! / Hi!'),
+          ],
         ),
       ),
     );

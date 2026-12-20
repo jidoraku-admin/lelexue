@@ -114,6 +114,10 @@ class UnitLoader {
         for (final l in (json['lessons'] as List? ?? const []))
           LessonDef.fromJson(l as Map<String, dynamic>),
       ],
+      sentences: [
+        for (final s in (json['sentences'] as List? ?? const []))
+          if (s is String) s,
+      ],
     );
   }
 

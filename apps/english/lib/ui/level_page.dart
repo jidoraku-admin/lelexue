@@ -503,8 +503,10 @@ class _LevelPageState extends State<LevelPage> {
 
   /// 答错时的讲解卡（WBS 7.3～7.5）：预写错因卡 + 本题知识点对应的语法小讲解。
   Widget _wrongCards(Question q) {
-    final content = learnContentForUnit(widget.store.unitCode);
-    if (content == null) return const SizedBox.shrink();
+    if (widget.knowledgePoints.isEmpty) return const SizedBox.shrink();
+    final content = learnContentFromData(
+      knowledgePoints: widget.knowledgePoints,
+    );
     final ee = content.errorBank.lookup(errorKindForStage(widget.level.stage));
     final pattern = widget.knowledgePoints
         .where((k) => k.id == q.knowledgePointId)

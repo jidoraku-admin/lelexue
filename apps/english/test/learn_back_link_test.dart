@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/data/progress_store.dart';
 import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/domain/error_explanation.dart';
+import 'package:lelexue_english/domain/knowledge_points.dart';
 import 'package:lelexue_english/domain/learn_script.dart';
 import 'package:lelexue_english/domain/progress.dart';
 import 'package:lelexue_english/domain/unit.dart';
@@ -65,6 +66,9 @@ void main() {
           ),
           progress: Progress(),
           store: const ProgressStore(unitCode: 'Unit 1'),
+          knowledgePoints: const [
+            KnowledgePoint(id: 'k001', name: '打招呼', pattern: 'Hello! / Hi!'),
+          ],
           onBackToLearn: (s) => got = s,
         ),
       ),

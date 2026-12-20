@@ -297,7 +297,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
   Widget _unitMenu(BuildContext context, _Loaded? loaded) {
     final learnContent = loaded == null
         ? null
-        : learnContentForUnit(loaded.unit.code);
+        : learnContentForUnit(loaded.unit);
     PopupMenuItem<String> item(
       String value,
       IconData icon,
@@ -352,7 +352,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
       case 'gather':
         _openGather(context, unit, progress);
       case 'learn-cards':
-        final content = learnContentForUnit(unit.code);
+        final content = learnContentForUnit(unit);
         if (content == null) return;
         await Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => LearnCardsPage(content: content)),
