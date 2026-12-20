@@ -437,10 +437,11 @@ class _Unit01PageState extends State<Unit01Page> {
             // 随时可停（A3）：作答已逐题记入掌握度，先到这里直接看小结，不丢进度。
             Align(
               alignment: Alignment.centerRight,
-              child: TextButton(
+              child: LxButton.secondary(
                 key: const Key('practice-pause'),
+                label: '先到这里',
+                expand: false,
                 onPressed: _pause,
-                child: const Text('先到这里'),
               ),
             ),
             if (_streak >= 2) ...[
