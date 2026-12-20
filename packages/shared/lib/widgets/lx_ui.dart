@@ -75,6 +75,9 @@ class LxTheme {
   static const double iconButtonSize = 44;
   static const Duration pressDuration = Duration(milliseconds: 100);
 
+  /// 共通中文字体（S-56-a）：随 shared 包打包，网页版不再依赖 Google CDN 回退字体。
+  static const String fontFamily = 'packages/shared/NotoSansSC';
+
   static ThemeData theme() {
     final scheme = ColorScheme.fromSeed(
       seedColor: LxColors.brandStart,
@@ -87,6 +90,7 @@ class LxTheme {
       error: LxColors.error,
     );
     return ThemeData(
+      fontFamily: fontFamily,
       colorScheme: scheme,
       useMaterial3: true,
       scaffoldBackgroundColor: LxColors.background,
