@@ -246,8 +246,9 @@ class KnowledgeAlbumPage extends StatelessWidget {
       appBar: AppBar(title: const Text('知识卡册')),
       body: MathContentWidth(
         child: cards.isEmpty
-            ? const Center(
-                child: Text('学完一课，就能收到一张知识卡。', key: Key('album-empty')),
+            ? const LxEmptyState(
+                key: Key('album-empty'),
+                message: '学完一课，就能收到一张知识卡。',
               )
             : ListView(
                 key: const Key('album-list'),
