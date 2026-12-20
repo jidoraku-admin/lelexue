@@ -5,6 +5,7 @@ import '../core/physics_assets.dart';
 
 const learnTextKeys = [
   'lessonTitle',
+  'goalLine',
   'progress',
   'replayHint',
   'prev',

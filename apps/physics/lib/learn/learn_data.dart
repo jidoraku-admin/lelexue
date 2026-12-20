@@ -44,10 +44,17 @@ class LearnScreen {
 }
 
 class LearnLesson {
-  const LearnLesson({required this.lessonId, required this.screens});
+  const LearnLesson({
+    required this.lessonId,
+    required this.screens,
+    this.goal,
+  });
 
   final String lessonId;
   final List<LearnScreen> screens;
+
+  /// 本课学习目标短句（原创，由数据给出；缺省则第一屏不显示）。
+  final String? goal;
 
   /// 本节要点（最后一屏 keypoints）；没有则为空。
   List<String> get keyPoints {
@@ -66,6 +73,7 @@ List<LearnLesson> parseLearnChapter(String raw) {
       for (final l in m['lessons'] as List)
         LearnLesson(
           lessonId: (l as Map<String, dynamic>)['lessonId'] as String,
+          goal: (l['goal'] as String?)?.trim(),
           screens: [
             for (final s in l['screens'] as List)
               _parseScreen(s as Map<String, dynamic>),

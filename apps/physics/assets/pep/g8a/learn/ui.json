@@ -1,6 +1,7 @@
 {
   "texts": {
     "lessonTitle": "学：{title}",
+    "goalLine": "学完你能{goal}",
     "progress": "第 {n} / {total} 屏",
     "replayHint": "再看一遍这一屏，再来试试。",
     "prev": "上一屏",
