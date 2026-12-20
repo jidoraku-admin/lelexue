@@ -2,6 +2,7 @@
 // main.dart 与 hub 入口（entry.dart）共用。
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LessonScaffold;
 
 import '../learn/learn_data.dart';
 import 'items_loader.dart';
@@ -131,16 +132,29 @@ class _Unit01LoaderState extends State<Unit01Loader> {
     }
   }
 
+  Widget _loadingFrame(BuildContext context, Widget body) => LessonScaffold(
+        subject: 'math',
+        title: '加载题目',
+        onClose: () => Navigator.of(context).maybePop(),
+        body: body,
+      );
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<List<Unit01Item>>(
       future: _items,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return Center(child: Text('题目数据读取失败：${snapshot.error}'));
+          return _loadingFrame(
+            context,
+            Center(child: Text('题目数据读取失败：${snapshot.error}')),
+          );
         }
         if (!snapshot.hasData) {
-          return const Center(child: CircularProgressIndicator());
+          return _loadingFrame(
+            context,
+            const Center(child: CircularProgressIndicator()),
+          );
         }
         return RestReminderBanner(
           child: Unit01Page(
