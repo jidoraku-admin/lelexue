@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:shared/widgets/widgets.dart' show LxButton, LxCard;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxCard, LxEmptyState;
 
 import '../domain/lesson_learn.dart';
 import 'char_card_view.dart';
@@ -241,8 +241,9 @@ class KnowledgeCardBookPage extends StatelessWidget {
     return Scaffold(
       appBar: lxAppBar(title: '知识卡册'),
       body: cards.isEmpty
-          ? const Center(
-              child: Text('学完一课就能收到一张要点卡', key: ValueKey('cards-empty')),
+          ? const LxEmptyState(
+              key: ValueKey('cards-empty'),
+              message: '学完一课就能收到一张要点卡',
             )
           : ListView(
               padding: const EdgeInsets.all(16),
