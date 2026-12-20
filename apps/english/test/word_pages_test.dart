@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/guess_game_page.dart';
 import 'package:lelexue_english/ui/word_uno_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 /// 真实异步加载资源，用真实时间推进，再交替泵帧。
 Future<void> settle(WidgetTester tester, {int rounds = 20}) async {
@@ -40,6 +41,9 @@ void main() {
 
   // 两个页面放在同一个用例里顺序验证：资源异步加载，分开写会互相干扰（与其他用例的做法一致）。
   testWidgets('20 个问题与单词 UNO 页面可以玩', (tester) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     // —— 20 个问题 ——
     await tester.pumpWidget(
       const MaterialApp(home: GuessGamePage(assetPath: _assetPath)),
@@ -51,7 +55,7 @@ void main() {
       if (find.text('再来一局').evaluate().isNotEmpty) break;
       // 先确认待问的问题；候选词不多时直接猜（列表里的第一个），否则选第一个问题。
       final confirm = find.text('确定提问');
-      final guesses = find.byType(OutlinedButton);
+      final guesses = find.byType(LxButton);
       if (confirm.evaluate().isNotEmpty) {
         await tester.tap(confirm);
       } else if (guesses.evaluate().isNotEmpty) {

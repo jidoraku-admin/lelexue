@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/unit_repository.dart';
 import '../domain/kit_guess_round.dart';
@@ -130,9 +131,9 @@ class _GuessGamePageState extends State<GuessGamePage> {
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 8),
-                        FilledButton(
+                        LxButton.primary(
+                          label: '再来一局',
                           onPressed: () => _restart(unit),
-                          child: const Text('再来一局'),
                         ),
                       ],
                     ),
@@ -154,15 +155,17 @@ class _GuessGamePageState extends State<GuessGamePage> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              TextButton(
+                              LxButton.secondary(
+                                label: '取消',
+                                expand: false,
                                 onPressed: () =>
                                     setState(() => _pending = null),
-                                child: const Text('取消'),
                               ),
                               const SizedBox(width: 12),
-                              FilledButton(
+                              LxButton.primary(
+                                label: '确定提问',
+                                expand: false,
                                 onPressed: _confirmAsk,
-                                child: const Text('确定提问'),
                               ),
                             ],
                           ),
@@ -193,9 +196,10 @@ class _GuessGamePageState extends State<GuessGamePage> {
                     runSpacing: 8,
                     children: [
                       for (final w in possible)
-                        OutlinedButton(
+                        LxButton.secondary(
+                          label: w.text,
+                          expand: false,
                           onPressed: () => _guess(w),
-                          child: Text(w.text),
                         ),
                     ],
                   ),
