@@ -374,7 +374,7 @@ class SubjectEntryPage extends StatefulWidget {
 }
 
 class _SubjectEntryPageState extends State<SubjectEntryPage> {
-  late final Future<EditionCatalog?> _catalog =
+  late Future<EditionCatalog?> _catalog =
       widget.module.hasEntry ? widget.catalogLoader(widget.module) : Future.value(null);
   VolumeChoice? _picked;
   bool _choosing = false;
@@ -393,6 +393,19 @@ class _SubjectEntryPageState extends State<SubjectEntryPage> {
       return c;
     });
   }
+
+  /// 断网页（视觉 v2 §5.6）：「找不到」吉祥物 + 一句话 + 一个主按钮「再试一次」。
+  Widget _offline() => Scaffold(
+        body: LxEmptyState(
+          message: '网络开小差了，检查一下网络再试试',
+          illustration: const Mascot(MascotPose.lost, size: 160),
+          actionLabel: '再试一次',
+          onAction: () => setState(() {
+            _restored = null;
+            _catalog = widget.catalogLoader(widget.module);
+          }),
+        ),
+      );
 
   Widget _placeholder() => ComingSoonView(
         title: widget.module.displayName,
@@ -418,6 +431,7 @@ class _SubjectEntryPageState extends State<SubjectEntryPage> {
               return const Scaffold(
                   body: Center(child: CircularProgressIndicator()));
             }
+            if (snap.hasError) return _offline();
             return _withCatalog(context, userId, snap.data);
           },
         );
