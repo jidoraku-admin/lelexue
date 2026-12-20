@@ -4,6 +4,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
+import 'package:shared/widgets/widgets.dart' show LxButton;
 
 import '../units/unit_concepts.dart';
 
@@ -117,13 +118,11 @@ class _Island1IntroPageState extends State<Island1IntroPage>
             top: 0,
             right: 0,
             child: SafeArea(
-              child: TextButton(
+              child: LxButton.secondary(
                 key: const Key('island1-intro-skip'),
+                label: '跳过',
+                expand: false,
                 onPressed: _finish,
-                child: const Text(
-                  '跳过',
-                  style: TextStyle(color: Color(0xFFFFFFFF), fontSize: 18),
-                ),
               ),
             ),
           ),
