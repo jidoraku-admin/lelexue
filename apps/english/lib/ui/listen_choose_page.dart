@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/judge_listen_choose.dart';
 import '../domain/listen_choose_question.dart';
@@ -93,10 +94,10 @@ class _ListenChoosePageState extends State<ListenChoosePage> {
             key: const Key('lcp-feedback'),
           ),
           FeedbackButton(questionId: q.id),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('lcp-next'),
             onPressed: _next,
-            child: const Text('下一题'),
+            label: '下一题',
           ),
         ],
       ],
