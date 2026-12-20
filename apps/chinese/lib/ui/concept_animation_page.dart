@@ -1,7 +1,8 @@
-// CH-72：外框改共通 v2 LessonScaffold，「去试试」改 LxButton。
+// CH-72：外框改共通 v2 LessonScaffold，「去试试」改 LxButton，分镜跳转条改 ChoiceTile。
 import 'package:material_ui/material_ui.dart';
 
-import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton;
+import 'package:shared/widgets/widgets.dart'
+    show ChoiceState, ChoiceTile, LessonScaffold, LxButton;
 
 import '../data/concept_animations.dart';
 
@@ -168,11 +169,17 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
               spacing: 8,
               children: [
                 for (var i = 0; i < _shots.length; i++)
-                  ChoiceChip(
-                    key: ValueKey('anim-jump-${_shots[i].name}'),
-                    label: Text(i == _shots.length - 1 ? '完' : '${i + 1}'),
-                    selected: i == _shot,
-                    onSelected: (_) => _jump(i),
+                  SizedBox(
+                    width: 72,
+                    child: ChoiceTile(
+                      key: ValueKey('anim-jump-${_shots[i].name}'),
+                      subject: 'chinese',
+                      label: i == _shots.length - 1 ? '完' : '${i + 1}',
+                      state: i == _shot
+                          ? ChoiceState.selected
+                          : ChoiceState.normal,
+                      onTap: () => _jump(i),
+                    ),
                   ),
               ],
             ),
