@@ -196,5 +196,73 @@ class ConfigTests(unittest.TestCase):
             p.Config({}).validate()
 
 
+class FilmTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.pdf = self.tmp / "book.pdf"
+        self.pdf.write_bytes(b"%PDF-fake")
+        self.cfg = p.Config({"AI_COMPAT_BASE_URL": "http://ai.test", "AI_COMPAT_API_KEY": "SECRET"})
+        self.dirs = {"defaults": {"duration": 60}, "subjects": {"english": {
+            "preset": "P", "story": {"tone": "t"},
+            "films": [{"id": "en-u1", "title": "T", "hint": "H"}]}}}
+        self.srv = self.make_server()
+
+    def make_server(self, status="done"):
+        calls = []
+
+        def srv(req, timeout=0):
+            path = req.full_url.replace("http://ai.test", "")
+            calls.append((req.get_method(), path, req.data))
+            if path == "/v1/films":
+                return FakeResp(b'{"id":"f1"}')
+            if path == "/v1/films/f1":
+                return FakeResp(json.dumps({"status": status, "video_url": "http://ai.test/f/v.mp4",
+                                            "subtitles": "1\n00:00:00,000 --> 00:00:02,000\n你好\n"}).encode())
+            if path == "/f/v.mp4":
+                return FakeResp(b"MP4", "video/mp4")
+            raise http_err(404)
+        srv.calls = calls
+        return srv
+
+    def run_it(self, srv, **kw):
+        return p.run_films(self.cfg, self.dirs, "english", self.pdf, {"en-u1": "3-9"}, self.tmp / "out",
+                           sleep=lambda s: None, opener=srv, **kw)
+
+    def test_submit_and_download(self):
+        done, skipped, pending, failed = self.run_it(self.srv)
+        self.assertEqual((done, failed), (["en-u1"], []))
+        self.assertEqual((self.tmp / "out/en-u1.mp4").read_bytes(), b"MP4")
+        self.assertIn("你好", (self.tmp / "out/en-u1.srt").read_text(encoding="utf-8"))
+        body = json.loads(self.srv.calls[0][2])
+        self.assertEqual(body["source"]["pages"], "3-9")
+        self.assertEqual(body["story_hint"], "H")
+        self.assertFalse((self.tmp / "out/en-u1.job").exists())
+
+    def test_skip_existing(self):
+        self.run_it(self.srv)
+        srv2 = self.make_server()
+        self.assertEqual(self.run_it(srv2)[1], ["en-u1"])
+        self.assertEqual(srv2.calls, [])
+
+    def test_resume_uses_job_file_and_no_wait(self):
+        srv = self.make_server(status="running")
+        self.assertEqual(self.run_it(srv, wait=False)[2], ["en-u1"])
+        self.assertTrue((self.tmp / "out/en-u1.job").is_file())
+        srv2 = self.make_server()
+        self.assertEqual(self.run_it(srv2)[0], ["en-u1"])
+        self.assertNotIn(("POST", "/v1/films"), [(c[0], c[1]) for c in srv2.calls])
+
+    def test_missing_pages_fails_without_leaking_key(self):
+        r = p.run_films(self.cfg, self.dirs, "english", self.pdf, {}, self.tmp / "o2",
+                        sleep=lambda s: None, opener=self.srv)
+        self.assertEqual(len(r[3]), 1)
+        self.assertNotIn("SECRET", r[3][0][1])
+
+    def test_busy_leaves_pending(self):
+        r = p.run_films(self.cfg, self.dirs, "english", self.pdf, {"en-u1": "3-9"}, self.tmp / "o3",
+                        sleep=lambda s: None, opener=FakeServer(always_busy=True))
+        self.assertEqual(r[2], ["en-u1"])
+
+
 if __name__ == "__main__":
     unittest.main()
