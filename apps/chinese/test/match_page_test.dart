@@ -51,7 +51,9 @@ void main() {
     testWidgets('点对一组：进度加一，上报正确', (tester) async {
       await pump(tester);
       final p = data.matchPairs.first;
+      await tester.ensureVisible(find.byKey(ValueKey('left-${p.id}')));
       await tester.tap(find.byKey(ValueKey('left-${p.id}')));
+      await tester.ensureVisible(find.byKey(ValueKey('right-${p.id}')));
       await tester.tap(find.byKey(ValueKey('right-${p.id}')));
       await tester.pump();
       expect(find.text('已配对 1 / ${data.matchPairs.length}'), findsOneWidget);
@@ -63,7 +65,9 @@ void main() {
       await pump(tester);
       final a = data.matchPairs[0];
       final b = data.matchPairs[1];
+      await tester.ensureVisible(find.byKey(ValueKey('left-${a.id}')));
       await tester.tap(find.byKey(ValueKey('left-${a.id}')));
+      await tester.ensureVisible(find.byKey(ValueKey('right-${b.id}')));
       await tester.tap(find.byKey(ValueKey('right-${b.id}')));
       await tester.pump();
       expect(find.text('再想想，读一读这个字'), findsOneWidget);
@@ -71,7 +75,7 @@ void main() {
       expect(answers.single.correct, isFalse);
       // CH-66-b A2：答错翻讲解卡，点继续收起。
       expect(find.byKey(const ValueKey('explain-card')), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('explain-continue')));
+      await tester.tap(find.byKey(const ValueKey('feedback-continue')));
       await tester.pump();
       expect(find.byKey(const ValueKey('explain-card')), findsNothing);
     });
@@ -127,7 +131,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('step-match')));
       await tester.pumpAndSettle();
       expect(find.byType(MatchPage), findsOneWidget);
-      await tester.pageBack();
+      await tester.tap(find.byKey(const Key('lesson-close')));
       await tester.pumpAndSettle();
       expect(find.byType(MatchPage), findsNothing);
       expect(exits, isEmpty);
