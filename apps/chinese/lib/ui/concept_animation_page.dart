@@ -1,4 +1,7 @@
+// CH-72：外框改共通 v2 LessonScaffold，「去试试」改 LxButton。
 import 'package:material_ui/material_ui.dart';
+
+import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton;
 
 import '../data/concept_animations.dart';
 
@@ -102,16 +105,17 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
     final s = _shots[_shot];
     final last = _shot == _shots.length - 1;
     final finished = _c.isCompleted;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('看动画：${widget.animation.title}'),
-        actions: [
-          TextButton(
-            key: const ValueKey('anim-skip'),
-            onPressed: last ? null : () => _jump(_shots.length - 1),
-            child: const Text('跳过'),
-          ),
-        ],
+    return LessonScaffold(
+      subject: 'chinese',
+      title: '看动画：${widget.animation.title}',
+      phase: 0,
+      step: _shot + 1,
+      total: _shots.length,
+      onClose: () => Navigator.of(context).maybePop(),
+      trailing: TextButton(
+        key: const ValueKey('anim-skip'),
+        onPressed: last ? null : () => _jump(_shots.length - 1),
+        child: const Text('跳过'),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -190,13 +194,16 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
                   child: const Text('重看'),
                 ),
                 if (last)
-                  ElevatedButton(
-                    key: const ValueKey('anim-try'),
-                    onPressed: () {
-                      Navigator.of(context).maybePop();
-                      widget.onTryIt?.call();
-                    },
-                    child: const Text('去试试'),
+                  SizedBox(
+                    width: 160,
+                    child: LxButton.primary(
+                      key: const ValueKey('anim-try'),
+                      label: '去试试',
+                      onPressed: () {
+                        Navigator.of(context).maybePop();
+                        widget.onTryIt?.call();
+                      },
+                    ),
                   ),
               ],
             ),
