@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:shared/core/core.dart';
 
 import 'unit1_fixture.dart';
@@ -107,7 +108,7 @@ void main() {
         ),
       );
       await tester.pump();
-      await tester.tap(find.byType(ElevatedButton));
+      await tester.tap(find.byType(LxButton).last);
       await tester.pump();
     }
     expect(scoring.isMastered('chemistry.g9.v1.u01.k001', 2), isTrue);

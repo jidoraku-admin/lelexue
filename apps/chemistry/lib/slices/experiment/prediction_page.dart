@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../../content/experiment_models.dart';
 
@@ -33,9 +34,9 @@ class _PredictionPageState extends State<PredictionPage> {
                 children: [
                   Text('安全提示：${e.safety}', key: const Key('safety-gate')),
                   const Spacer(),
-                  ElevatedButton(
+                  LxButton.primary(
                     onPressed: () => setState(() => _safetyRead = true),
-                    child: const Text('我读完了'),
+                    label: '我读完了',
                   ),
                 ],
               )
@@ -56,14 +57,22 @@ class _PredictionPageState extends State<PredictionPage> {
         for (var i = 0; i < e.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: OutlinedButton(
-              onPressed: answered
+            child: ChoiceTile(
+              subject: 'chemistry',
+              label: e.options[i],
+              state: !answered
+                  ? ChoiceState.normal
+                  : e.isCorrect(i)
+                  ? ChoiceState.correct
+                  : i == _selected
+                  ? ChoiceState.selected
+                  : ChoiceState.normal,
+              onTap: answered
                   ? null
                   : () {
                       setState(() => _selected = i);
                       widget.onAnswered?.call(e.isCorrect(i));
                     },
-              child: Text(e.options[i]),
             ),
           ),
         if (answered) ...[

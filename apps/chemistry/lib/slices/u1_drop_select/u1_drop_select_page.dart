@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../../content/chemistry_guide.dart';
 import '../../content/chemistry_unit1_drop_content.dart';
@@ -129,18 +130,18 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
         Row(
           children: [
             Expanded(
-              child: OutlinedButton(
+              child: LxButton.secondary(
                 key: const Key('bin-chemical'),
                 onPressed: answered ? null : () => _drop(u1DropChemicalIndex),
-                child: Text(u1DropOptions[u1DropChemicalIndex]),
+                label: u1DropOptions[u1DropChemicalIndex],
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: OutlinedButton(
+              child: LxButton.secondary(
                 key: const Key('bin-physical'),
                 onPressed: answered ? null : () => _drop(u1DropPhysicalIndex),
-                child: Text(u1DropOptions[u1DropPhysicalIndex]),
+                label: u1DropOptions[u1DropPhysicalIndex],
               ),
             ),
           ],
@@ -163,9 +164,9 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
             ),
           ],
           const SizedBox(height: 12),
-          ElevatedButton(
+          LxButton.primary(
             onPressed: _next,
-            child: Text(_index + 1 >= widget.questions.length ? '查看结果' : '下一题'),
+            label: _index + 1 >= widget.questions.length ? '查看结果' : '下一题',
           ),
         ],
       ],
@@ -185,9 +186,9 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
         const SizedBox(height: 12),
         Text('向导：$guideClearedLine', key: const Key('guide-cleared')),
         const Spacer(),
-        ElevatedButton(
+        LxButton.primary(
           onPressed: () => Navigator.of(context).maybePop(),
-          child: const Text('返回'),
+          label: '返回',
         ),
       ],
     );
