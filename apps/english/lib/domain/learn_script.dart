@@ -43,9 +43,13 @@ class LessonScript {
     required this.lessonId,
     required this.screens,
     required this.keyPoints,
+    this.goal,
   });
 
   final String lessonId;
+
+  /// 本课学习目标（「学完你能……」），课数据里的可选字段；缺省不显示。
+  final String? goal;
   final List<LearnScreen> screens;
   final List<String> keyPoints;
 }
@@ -100,6 +104,10 @@ Map<int, LessonScript> parseLearnScripts(String source) {
       lessonId: id,
       screens: screens,
       keyPoints: (l['keyPoints'] as List).cast<String>(),
+      goal: switch (l['goal']) {
+        final String g when g.trim().isNotEmpty => g.trim(),
+        _ => null,
+      },
     );
   }
   return out;
