@@ -371,15 +371,16 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 onPressed: () => _openLearn(lesson, l),
               ),
             ),
-            TextButton(
+            LxButton.secondary(
               key: const ValueKey('card-book'),
+              label: '知识卡册',
+              expand: false,
               onPressed: () => _push(
                 KnowledgeCardBookPage(
                   lessons: u.lessons,
                   learned: (n) => lessonStepDone(done, n, chineseLearnStep),
                 ),
               ),
-              child: const Text('知识卡册'),
             ),
           ],
         ),
@@ -757,11 +758,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
             ),
           ),
           if (anim != null)
-            TextButton(
+            LxButton.secondary(
               key: ValueKey('anim-$step'),
+              label: '看动画',
+              expand: false,
               // 首次进入不强制播放，学生主动点「看动画」（脚本：交互与接入约束）。
               onPressed: () => _push(ConceptAnimationPage(animation: anim)),
-              child: const Text('看动画'),
             ),
         ],
       ),
@@ -1176,11 +1178,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
                             key: const ValueKey('minor-notice'),
                           ),
                           actions: [
-                            TextButton(
+                            LxButton.secondary(
                               key: const ValueKey('minor-notice-dismiss'),
+                              label: '知道了',
+                              expand: false,
                               onPressed: () =>
                                   setState(() => _noticeDismissed = true),
-                              child: const Text('知道了'),
                             ),
                           ],
                         ),
@@ -1227,11 +1230,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
                           ),
                         ),
                       ] else ...[
-                        TextButton.icon(
+                        LxButton.secondary(
                           key: const ValueKey('lesson-back'),
+                          label: '‹ 回到课列表',
+                          expand: false,
                           onPressed: () => setState(() => _lesson = null),
-                          icon: const Icon(Icons.chevron_left),
-                          label: const Text('回到课列表'),
                         ),
                         Text(
                           _lessonLabel(unit, _lesson!),
