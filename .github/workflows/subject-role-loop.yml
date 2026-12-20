@@ -377,7 +377,11 @@ jobs:
           OUT=$(python3 scripts/wbs/claimable.py "$SUBJECT")
           COUNT=$(printf '%s' "$OUT" | head -1 | grep -oE '可认领 [0-9]+' | grep -oE '[0-9]+')
           echo "$OUT"
-          { echo "count=$COUNT"; echo "list<<CLAIM_EOF"; echo "$OUT"; echo "CLAIM_EOF"; } >> "$GITHUB_OUTPUT"
+          # 按槽分配（脚本定，不交给对话判断）：第 k 槽只认领可认领表第 k 行；排不到的槽不唤起对话，省额度、防多槽重复做同一行（12-20 MA-51 四槽各开一个 PR）
+          SLOT="${{ matrix.slot }}"
+          MINE=$(printf '%s\n' "$OUT" | sed -n '2,$p' | sed '/^阻塞/,$d' | grep -E '^  [A-Z]' | sed -n "${SLOT}p" | awk -F'|' '{gsub(/^ +| +$/,"",$1); print $1}' || true)
+          if [ -n "$MINE" ]; then SLOT_HAS=1; echo "本槽（第 $SLOT 槽）认领：$MINE"; else SLOT_HAS=0; echo "本槽（第 $SLOT 槽）无可认领行。"; fi
+          { echo "count=$COUNT"; echo "mine=$MINE"; echo "slot_has=$SLOT_HAS"; echo "list<<CLAIM_EOF"; echo "$OUT"; echo "CLAIM_EOF"; } >> "$GITHUB_OUTPUT"
 
       - name: 快速通道：检测与 main 冲突（dirty）的本科 PR
         id: dirty
@@ -457,20 +461,23 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/wbs/pr_review_queue.py "$SUBJECT" --json > "$RUNNER_TEMP/prq.json"
-          COUNT=$(jq 'length' "$RUNNER_TEMP/prq.json")
-          LIST=$(jq -r '[.[] | "#\(.pr)（head \(.head_sha[0:7])）"] | join("、")' "$RUNNER_TEMP/prq.json")
+          # 按槽分配：第 i 个待审 PR 交给第 ((i-1) mod 槽数)+1 槽，避免每个槽都审同一批 PR（重复留言、浪费额度）
+          SLOT="${{ matrix.slot }}"; NS="${{ needs.resolve.outputs.slot_count || 2 }}"
+          jq --argjson s "$SLOT" --argjson n "$NS" '[to_entries[] | select((.key % $n) + 1 == $s) | .value]' "$RUNNER_TEMP/prq.json" > "$RUNNER_TEMP/prq_mine.json"
+          COUNT=$(jq 'length' "$RUNNER_TEMP/prq_mine.json")
+          LIST=$(jq -r '[.[] | "#\(.pr)（head \(.head_sha[0:7])）"] | join("、")' "$RUNNER_TEMP/prq_mine.json")
           echo "待审 PR：${LIST:-无}"
           { echo "count=$COUNT"; echo "list=$LIST"; } >> "$GITHUB_OUTPUT"
 
       - name: 预装 Flutter（工作运行的测试环境，由工作流安装，不交给对话安装）
-        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.slot_has == '1' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: ${{ runner.environment == 'github-hosted' }}
 
       - name: 安装 JDK 21（后端 mvn test）
-        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.slot_has == '1' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -478,7 +485,7 @@ jobs:
           cache: ${{ runner.environment == 'github-hosted' && 'maven' || '' }}
 
       - name: 准备测试数据库（identity_test、dp_test）
-        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.slot_has == '1' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
         run: |
           mysql -h 127.0.0.1 -P "$MYSQL_PORT" -uroot -pci-root-only-ephemeral -e "
             CREATE DATABASE IF NOT EXISTS identity_test;
@@ -495,7 +502,7 @@ jobs:
 
       - name: 工作模式：唤起科目对话推进一步
         id: work
-        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.count != '0' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
+        if: steps.guard.outputs.stop == 'false' && needs.resolve.outputs.mode == 'work' && (steps.claim.outputs.slot_has == '1' || steps.dirty.outputs.count != '0' || steps.prq.outputs.count != '0')
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -513,7 +520,7 @@ jobs:
             并行槽：你是本科目的第 ${{ matrix.slot }} 槽（同科目共 ${{ needs.resolve.outputs.slot_count || 2 }} 槽并行，各槽互不交叉）。
             已核实可认领泳道（由脚本依据 WBS 状态、PR 实际合并情况与依赖计算，这是认领的唯一依据，不要再凭 prose 判断阻塞）：
             ${{ steps.claim.outputs.list }}
-            你只能从上表「可认领」中认领，按行号顺序排列。上表已由脚本排除被认领、有在途 PR 的行：表中某行若已有 open 的泳道 issue（如标题以行号开头的「S-10-a …」），那是该行的工作 issue，就在它下面继续做，不得以「已有 issue」为由跳过；已合并 PR 不代表该行完成（进行中行仍可认领）；你只认领排在第 ${{ matrix.slot }} 位的那一条。上表阻塞行一律不认领。若该槽位没有可认领的泳道，按第 2 条的规则留言说明后退出。
+            你只能从上表「可认领」中认领，按行号顺序排列。上表已由脚本排除被认领、有在途 PR 的行：表中某行若已有 open 的泳道 issue（如标题以行号开头的「S-10-a …」），那是该行的工作 issue，就在它下面继续做，不得以「已有 issue」为由跳过；已合并 PR 不代表该行完成（进行中行仍可认领）；本槽只认领脚本分给你的这一行：${{ steps.claim.outputs.mine || '（无，本槽不认领开发行，只做上面的待审/待修 PR）' }}，不得改领其他行。上表阻塞行一律不认领。若该槽位没有可认领的泳道，按第 2 条的规则留言说明后退出。
 
             1. 读取 CLAUDE.md、docs/ownership.md、docs/planning/ 中本科目的 WBS，以及 docs/decisions/ 中最新的决定（尤其 0040：日期仅作参考，依赖完成即开工）。读取 #${{ needs.resolve.outputs.issue }} 的最新内容与评论。
             2. 找出可推进的一步：依据依赖关系与阶段标签，只做一步。只有进入开发的依据需要总监定稿；收集数据、设计故事情节等非开发任务不需要定稿，直接执行。WBS 中标注「已定」且依赖已满足的行可以开工。
