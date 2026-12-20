@@ -5,6 +5,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart' show LxButton, LxCard;
 
+import 'lx_app_bar.dart';
+
 import '../domain/radical_pick_session.dart';
 import '../domain/workshop.dart';
 
@@ -90,8 +92,8 @@ class _WorkshopPageState extends State<WorkshopPage> {
     final s = _session;
     final q = s?.current;
     return Scaffold(
-      appBar: AppBar(
-        title: Text('汉字工坊 · ${widget.lessonTitle}'),
+      appBar: lxAppBar(
+        title: '汉字工坊 · ${widget.lessonTitle}',
         leading: widget.onExit == null
             ? null
             : IconButton(
