@@ -1,9 +1,19 @@
 // §6B「句中运用」第 2 步：句中选词填空界面。
 //
+// CH-72：外框改共通 v2 LessonScaffold，选项改 ChoiceTile，答对答错改 FeedbackSheet。
 // 上方显示带空缺的句子，下方列出候选词，点选能填进空缺的词。
 // 选对则进入下一题；选错提示后可立即重选。全部答完后显示完成与重玩。
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart'
+    show
+        ChoiceState,
+        ChoiceTile,
+        FeedbackSheet,
+        LessonScaffold,
+        LxButton,
+        LxCard,
+        LxColors;
 
 import '../domain/streak.dart';
 import '../domain/sentence_fill_session.dart';
@@ -80,99 +90,80 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
   @override
   Widget build(BuildContext context) {
     final q = _session.current;
-    final scheme = Theme.of(context).colorScheme;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-        leading: widget.onExit == null
-            ? null
-            : IconButton(
-                icon: const Icon(Icons.arrow_back),
-                tooltip: '返回',
-                onPressed: widget.onExit,
-              ),
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              Text(
-                '已完成 ${_session.solvedCount} / ${_session.total}',
-                key: const ValueKey('sf-progress'),
-              ),
-              const SizedBox(height: 4),
-              Text(_feedback, key: const ValueKey('sf-feedback')),
-              if (_wrongNow) ...[
-                const BackToLearnButton(kind: 'skill'),
-                FilledButton(
-                  key: const ValueKey('sf-continue'),
-                  onPressed: _continue,
-                  child: const Text('继续'),
-                ),
-              ],
-              const SizedBox(height: 24),
-              if (!_wrongNow && q != null && _streak.needsHint)
-                const Text('没关系，这一题给你个提示：看带框的词。', key: ValueKey('hint-note')),
-              if (q != null) ...[
-                Text(
-                  q.sentence,
-                  key: const ValueKey('sf-sentence'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 24),
-                ),
-                const SizedBox(height: 24),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  alignment: WrapAlignment.center,
-                  children: [
-                    for (var i = 0; i < q.options.length; i++)
-                      Material(
-                        color: scheme.surfaceContainerHighest,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          side:
-                              !_wrongNow &&
-                                  _streak.needsHint &&
-                                  q.options[i].id == q.answer.id
-                              ? BorderSide(color: scheme.primary, width: 3)
-                              : BorderSide.none,
-                        ),
-                        child: InkWell(
-                          key: ValueKey('sf-option-${q.options[i].id}'),
-                          borderRadius: BorderRadius.circular(12),
-                          onTap: _wrongNow ? null : () => _pick(i),
-                          child: SizedBox(
-                            height: 64,
-                            width: 120,
-                            child: Center(
-                              child: Text(
-                                q.options[i].prompt,
-                                style: const TextStyle(fontSize: 24),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ],
-              const Spacer(),
-              if (_session.isComplete)
-                Text(
-                  _streak.summary(_session.total),
-                  key: const ValueKey('session-summary'),
-                ),
-              if (_session.isComplete)
-                FilledButton(
-                  key: const ValueKey('sf-restart'),
-                  onPressed: _restart,
-                  child: const Text('再玩一次'),
-                ),
-            ],
+    final Widget? sheet;
+    if (_wrongNow) {
+      sheet = FeedbackSheet.explain(
+        key: const ValueKey('sf-feedback-sheet'),
+        message: _feedback,
+        onContinue: _continue,
+      );
+    } else if (_feedback != _hintIdle) {
+      sheet = FeedbackSheet.correct(
+        key: const ValueKey('sf-feedback-sheet'),
+        message: _feedback,
+      );
+    } else {
+      sheet = null;
+    }
+    return LessonScaffold(
+      subject: 'chinese',
+      title: widget.title,
+      phase: 1,
+      step: _session.solvedCount,
+      total: _session.total,
+      onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
+      feedback: sheet,
+      body: ListView(
+        children: [
+          Text(
+            '已完成 ${_session.solvedCount} / ${_session.total}',
+            key: const ValueKey('sf-progress'),
+            style: const TextStyle(color: LxColors.textSecondary),
           ),
-        ),
+          if (sheet == null) ...[
+            const SizedBox(height: 4),
+            Text(_hintIdle, key: const ValueKey('sf-feedback')),
+          ],
+          if (_wrongNow) const BackToLearnButton(kind: 'skill'),
+          const SizedBox(height: 16),
+          if (!_wrongNow && q != null && _streak.needsHint)
+            const Text('没关系，这一题给你个提示：看带框的词。', key: ValueKey('hint-note')),
+          if (q != null) ...[
+            LxCard(
+              child: Text(
+                q.sentence,
+                key: const ValueKey('sf-sentence'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 24),
+              ),
+            ),
+            const SizedBox(height: 16),
+            for (final o in q.options) ...[
+              ChoiceTile(
+                key: ValueKey('sf-option-${o.id}'),
+                subject: 'chinese',
+                label: o.prompt,
+                state: !_wrongNow && _streak.needsHint && o.id == q.answer.id
+                    ? ChoiceState.selected
+                    : ChoiceState.normal,
+                onTap: _wrongNow ? null : () => _pick(q.options.indexOf(o)),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ],
+          if (_session.isComplete) ...[
+            Text(
+              _streak.summary(_session.total),
+              key: const ValueKey('session-summary'),
+            ),
+            const SizedBox(height: 12),
+            LxButton.primary(
+              key: const ValueKey('sf-restart'),
+              label: '再玩一次',
+              onPressed: _restart,
+            ),
+          ],
+        ],
       ),
     );
   }
