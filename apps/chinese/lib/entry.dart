@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
@@ -805,6 +806,45 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ];
   }
 
+  /// CH-75：单元复习页的「听写」（设计第 1.1 节）：取本单元已学课的会写字，每次随机抽 5 个。
+  List<Widget> _unitDictationEntry() {
+    final u = _learn[_unit];
+    if (u == null) return const [];
+    final done = _done[_unit] ?? const <String>{};
+    final cards = <CharCard>[
+      for (final l in u.lessons)
+        if (widget.unlockAll || lessonLearned(done, l.lesson))
+          for (final c in l.writeChars)
+            if (l.charCards[c] != null) l.charCards[c]!,
+    ];
+    if (cards.isEmpty) return const [];
+    return [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: ElevatedButton.icon(
+          key: const ValueKey('unit-dictation'),
+          style: ElevatedButton.styleFrom(
+            minimumSize: const Size.fromHeight(56),
+            alignment: Alignment.centerLeft,
+            textStyle: const TextStyle(fontSize: 16),
+          ),
+          onPressed: () => _push(
+            DictationPage(
+              cards: cards,
+              rng: Random(),
+              onExit: () => Navigator.of(context).maybePop(),
+            ),
+          ),
+          icon: const Icon(Icons.edit_note),
+          label: const Align(
+            alignment: Alignment.centerLeft,
+            child: Text('单元听写：随机 5 个字'),
+          ),
+        ),
+      ),
+    ];
+  }
+
   /// CH-66-e：汉字工坊（第一单元样板）。集齐本单元知识卡后开放。
   List<Widget> _workshopEntry(ChineseUnitData data, int lesson) {
     final u = _learn[_unit];
@@ -1113,6 +1153,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         ),
                       if (_lesson == null) ...[
                         _lessonList(data),
+                        ..._unitDictationEntry(),
                         _stepButton(
                           'reading',
                           '单元阅读：分析内容主要意思',
