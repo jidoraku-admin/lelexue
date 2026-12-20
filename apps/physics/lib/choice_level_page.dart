@@ -269,27 +269,48 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          widget.level.text('summary', {
-            'correct': correct,
-            'total': _results.length,
-          }),
-          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-        ),
-        if (_learnFirst) ...[
-          const SizedBox(height: 8),
-          Text(
-            key: const Key('practice-learned'),
-            _requeued.isEmpty
-                ? widget.level.text('learnedAll')
-                : widget.level.text('learnedRequeued', {'n': _requeued.length}),
-          ),
-          if (_bestStreak >= 3)
-            Text(
-              key: const Key('practice-streak'),
-              widget.level.text('streak', {'n': _bestStreak}),
+        if (_learnFirst)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Column(
+              children: [
+                Text(
+                  key: const Key('practice-learned'),
+                  _requeued.isEmpty
+                      ? widget.level.text('learnedAll')
+                      : widget.level.text('learnedRequeued', {
+                          'n': _requeued.length,
+                        }),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 16, color: LxColors.text),
+                ),
+                if (_bestStreak >= 3)
+                  Text(
+                    key: const Key('practice-streak'),
+                    widget.level.text('streak', {'n': _bestStreak}),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      color: LxColors.textSecondary,
+                    ),
+                  ),
+              ],
             ),
-        ],
+          ),
+        // 结算页改共通 v2 ResultScaffold（PH-IN-28）。
+        Expanded(
+          child: ResultScaffold(
+            key: const Key('practice-result'),
+            learnedNames: const [],
+            rewardLine: widget.level.text('summary', {
+              'correct': correct,
+              'total': _results.length,
+            }),
+            primaryLabel: '回到课列表',
+            onPrimary: () => Navigator.of(context).maybePop(),
+            onGrowth: () => Navigator.of(context).maybePop(),
+          ),
+        ),
       ],
     );
   }
