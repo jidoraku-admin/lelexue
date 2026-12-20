@@ -4,7 +4,7 @@
     {
       "key": "shared",
       "label": "共通",
-      "issue": 3293,
+      "issue": 4255,
       "branch_prefix": "feat/shared-",
       "enabled": true,
       "parallel": true,
@@ -53,7 +53,7 @@
     {
       "key": "physics",
       "label": "物理",
-      "issue": 2859,
+      "issue": 4256,
       "branch_prefix": "feat/physics-",
       "enabled": true,
       "parallel": true,
