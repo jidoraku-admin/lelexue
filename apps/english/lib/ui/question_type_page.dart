@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/question_type_bank.dart';
 import '../data/speech_player.dart';
@@ -45,7 +46,16 @@ class _QuestionTypePageState extends State<QuestionTypePage> {
         future: _future,
         builder: (context, snap) {
           if (!snap.hasData) {
-            return const Center(child: CircularProgressIndicator());
+            return ListView(
+              padding: const EdgeInsets.all(16),
+              children: const [
+                Padding(
+                  padding: EdgeInsets.only(bottom: 12),
+                  child: LxSkeleton(height: 72),
+                ),
+                LxSkeleton(height: 72),
+              ],
+            );
           }
           final banks = snap.data!;
           final entries = [
@@ -53,21 +63,36 @@ class _QuestionTypePageState extends State<QuestionTypePage> {
               if (banks.containsKey(e.itemType)) e,
           ];
           if (entries.isEmpty) {
-            return const Center(
+            return const LxEmptyState(
               key: Key('qtype-empty'),
-              child: Text('这个单元的题型挑战还在准备中'),
+              message: '这个单元的题型挑战还在准备中',
             );
           }
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
               for (final e in entries)
-                Card(
-                  child: ListTile(
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: LxCard(
                     key: Key('qtype-${e.itemType}'),
-                    title: Text(e.title),
-                    trailing: const Icon(Icons.chevron_right),
                     onTap: () => _open(e.itemType, e.title, banks[e.itemType]!),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            e.title,
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                              color: LxColors.text,
+                            ),
+                          ),
+                        ),
+                        const Icon(Icons.chevron_right,
+                            color: LxColors.textSecondary),
+                      ],
+                    ),
                   ),
                 ),
             ],
@@ -119,7 +144,7 @@ class _QuestionTypeRunPageState extends State<QuestionTypeRunPage> {
     }
     return Scaffold(
       appBar: AppBar(title: Text(widget.title)),
-      body: SafeArea(child: page ?? const Center(child: Text('这类题暂时打不开'))),
+      body: SafeArea(child: page ?? const LxEmptyState(message: '这类题暂时打不开')),
     );
   }
 }
