@@ -204,6 +204,43 @@ class _UnitListPageState extends State<UnitListPage> {
   // 每个单元首关的锁定状态，按索引位置缓存。
   final Map<int, Future<bool>> _locks = {};
 
+  // 「继续学习」目标单元缓存；进度变化时与锁定缓存一起清掉。
+  Future<int?>? _continueIndex;
+
+  /// 第一个未锁定且未完成的单元下标；全部完成则回到第一个单元。
+  Future<int?> _findContinue(List<UnitIndexEntry> units) async {
+    for (var i = 0; i < units.length; i++) {
+      // 只读进度，不共用单元卡的锁定缓存：上一单元未通过验收即视为锁定。
+      if (i > 0 && !englishUnlockAll) {
+        final prev = await ProgressStore(unitCode: units[i - 1].code).load();
+        if (!prev.acceptancePassed) continue;
+      }
+      final s = await _UnitTile._summary(units[i]);
+      if (s == null || !s.complete) return i;
+    }
+    return units.isEmpty ? null : 0;
+  }
+
+  void _openUnit(UnitIndexEntry entry, bool locked) {
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (_) => LessonListPage(
+              assetPath: entry.assetPath,
+              firstLevelLocked: locked,
+            ),
+          ),
+        )
+        .then((_) {
+          if (mounted) {
+            setState(() {
+              _locks.clear();
+              _continueIndex = null;
+            });
+          }
+        });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -270,6 +307,7 @@ class _UnitListPageState extends State<UnitListPage> {
     if (generation != _pullGeneration) {
       _pullGeneration = generation;
       _locks.clear();
+      _continueIndex = null;
     }
     return Scaffold(
       appBar: AppBar(
@@ -351,6 +389,29 @@ class _UnitListPageState extends State<UnitListPage> {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  if (units.isNotEmpty)
+                    FutureBuilder<int?>(
+                      future: _continueIndex ??= _findContinue(units),
+                      builder: (context, snap) {
+                        final i = snap.data;
+                        if (i == null) return const SizedBox.shrink();
+                        final e = units[i];
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 16),
+                          child: FutureBuilder<String>(
+                            future: _edition,
+                            builder: (context, ed) => SubjectBanner(
+                              subject: 'english',
+                              unitTitle: e.title,
+                              textbookLabel: (ed.data ?? '').isEmpty
+                                  ? null
+                                  : ed.data,
+                              onContinue: () => _openUnit(e, false),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
                   for (var i = 0; i < units.length; i++)
                     _UnitTile(
                       entry: units[i],

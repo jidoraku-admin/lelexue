@@ -290,6 +290,10 @@ void main() {
   }
 
   testWidgets('全对学生：单元验收入口解锁 → 通过验收 → 第 2 单元可进入', (tester) async {
+    // 学科页顶部多了 v2 横幅，窗口加高才能一次建出 6 张单元卡来数锁。
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({
       'english.firstExperience.done.v1': true,
     });
