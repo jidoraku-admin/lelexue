@@ -1,5 +1,6 @@
 // 第三章 物态变化 · 概念关「温度」页面：学生选择选项，用 ChoiceQuestion.judge 判题。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 
 import 'data/choice_level.dart';
@@ -67,10 +68,10 @@ class _Ch03TemperaturePageState extends State<Ch03TemperaturePage> {
         for (var i = 0; i < q.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: FilledButton.tonal(
+            child: LxButton.secondary(
               key: Key('ch3s1-option-$i'),
               onPressed: _answered ? null : () => _choose(i),
-              child: Text(q.options[i]),
+              label: q.options[i],
             ),
           ),
         const SizedBox(height: 4),
@@ -82,7 +83,7 @@ class _Ch03TemperaturePageState extends State<Ch03TemperaturePage> {
             ),
           ),
         const Spacer(),
-        if (_answered) FilledButton(onPressed: _next, child: Text(widget.level.text('next'))),
+        if (_answered) LxButton.primary(onPressed: _next, label: widget.level.text('next')),
       ],
     );
   }
