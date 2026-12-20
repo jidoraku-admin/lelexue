@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/judge_choose.dart' show ChooseJudgement;
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
@@ -92,10 +93,10 @@ class _TransformPageState extends State<TransformPage> {
             key: const Key('tfp-feedback'),
           ),
           FeedbackButton(questionId: q.id),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('tfp-next'),
+            label: '下一题',
             onPressed: _next,
-            child: const Text('下一题'),
           ),
         ],
       ],
