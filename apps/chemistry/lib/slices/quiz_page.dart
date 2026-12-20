@@ -335,7 +335,7 @@ class _SafetyBanner extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       child: Row(
         children: [
-          const Icon(Icons.warning_amber_rounded, color: Color(0xFF8A5A00)),
+          const Icon(Icons.warning_amber_rounded, color: LxColors.brandEdge),
           const SizedBox(width: 8),
           Expanded(child: Text('安全提示：$text')),
         ],

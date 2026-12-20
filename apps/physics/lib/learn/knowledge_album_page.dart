@@ -1,5 +1,6 @@
 // 知识卡册（PH-IN-15）：每节学完得一张要点卡；集齐本章卡开放章 Boss。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../core/lessons.dart';
 import 'learn_data.dart';
@@ -59,23 +60,21 @@ class KnowledgeAlbumPage extends StatelessWidget {
         final lesson = data[k];
         if (lesson == null) continue;
         cards.add(
-          Card(
+          LxCard(
             key: Key('album-card-$k'),
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    lessonTitle(e.key, l),
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                  if (learned(k))
-                    for (final p in lesson.keyPoints) Text('• $p')
-                  else
-                    Text(tx['albumLocked']),
-                ],
-              ),
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  lessonTitle(e.key, l),
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                if (learned(k))
+                  for (final p in lesson.keyPoints) Text('• $p')
+                else
+                  Text(tx['albumLocked']),
+              ],
             ),
           ),
         );

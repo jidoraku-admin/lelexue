@@ -4,6 +4,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'lamp_mascot.dart';
 import 'lamp_state_machine.dart';
@@ -47,8 +48,9 @@ class LampCoach extends StatefulWidget {
 }
 
 class _LampCoachState extends State<LampCoach> {
-  late final LampStateMachine _m =
-      LampStateMachine(conceptOnly: widget.conceptOnly);
+  late final LampStateMachine _m = LampStateMachine(
+    conceptOnly: widget.conceptOnly,
+  );
   Timer? _motion;
   Timer? _idle;
   String? _bubble;
@@ -81,8 +83,10 @@ class _LampCoachState extends State<LampCoach> {
 
   void _restartIdle() {
     _idle?.cancel();
-    _idle = Timer(widget.idleTimeout,
-        () => _fire(LampEvent.onIdleTimeout20s, widget.hintText));
+    _idle = Timer(
+      widget.idleTimeout,
+      () => _fire(LampEvent.onIdleTimeout20s, widget.hintText),
+    );
   }
 
   void _onEvent() {
@@ -141,30 +145,28 @@ class _LampCoachState extends State<LampCoach> {
         const SizedBox(width: 8),
         if (_bubble != null)
           Expanded(
-            child: Card(
+            child: LxCard(
               color: const Color(0xFFFFF8EE),
-              child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        _bubble!,
-                        key: const Key('lamp-bubble'),
-                        style: const TextStyle(color: Color(0xFF333333)),
-                      ),
+              padding: const EdgeInsets.all(8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      _bubble!,
+                      key: const Key('lamp-bubble'),
+                      style: const TextStyle(color: Color(0xFF333333)),
                     ),
-                    InkWell(
-                      key: const Key('lamp-bubble-close'),
-                      onTap: () => _fire(LampEvent.onBubbleClose, null),
-                      child: const Padding(
-                        padding: EdgeInsets.all(4),
-                        child: Icon(Icons.close, size: 18),
-                      ),
+                  ),
+                  InkWell(
+                    key: const Key('lamp-bubble-close'),
+                    onTap: () => _fire(LampEvent.onBubbleClose, null),
+                    child: const Padding(
+                      padding: EdgeInsets.all(4),
+                      child: Icon(Icons.close, size: 18),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
