@@ -13,6 +13,7 @@ import 'package:lelexue_chinese/ui/workshop_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/widgets/widgets.dart' show LxButton;
 
 import 'toc_fixture.dart';
 import 'volume_paths.dart';
@@ -186,9 +187,7 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(
-      t
-          .widget<ElevatedButton>(find.byKey(const ValueKey('step-workshop')))
-          .onPressed,
+      t.widget<LxButton>(find.byKey(const ValueKey('step-workshop'))).onPressed,
       isNull,
     );
 
