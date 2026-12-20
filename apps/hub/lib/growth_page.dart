@@ -4,6 +4,8 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/growth/growth_summary.dart';
+import 'package:shared/widgets/lx_ui.dart';
+import 'package:shared/widgets/mascot.dart';
 
 import 'auth.dart';
 import 'registry.dart';
@@ -182,21 +184,24 @@ class _GrowthPageState extends State<GrowthPage> {
                   future: _future,
                   builder: (context, snap) {
                     if (snap.connectionState != ConnectionState.done) {
-                      return const Center(child: CircularProgressIndicator());
+                      // 静态骨架卡，超过 1 秒才显示（ui-visual-v2 §5.6）。
+                      return ListView(
+                        padding: const EdgeInsets.all(16),
+                        children: const [
+                          LxSkeleton(height: 72),
+                          SizedBox(height: 12),
+                          LxSkeleton(height: 120),
+                          SizedBox(height: 12),
+                          LxSkeleton(height: 120),
+                        ],
+                      );
                     }
                     if (snap.hasError) {
-                      return Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Text('暂时看不到，稍后再试'),
-                            TextButton(
-                              onPressed: () =>
-                                  setState(() => _future = _load()),
-                              child: const Text('再试一次'),
-                            ),
-                          ],
-                        ),
+                      return LxEmptyState(
+                        message: '暂时看不到，稍后再试',
+                        illustration: const Mascot(MascotPose.lost, size: 160),
+                        actionLabel: '再试一次',
+                        onAction: () => setState(() => _future = _load()),
                       );
                     }
                     final summary = snap.data!;
@@ -248,14 +253,38 @@ class ChildGrowthView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text('你已经学会了 ${summary.learnedTotal} 个知识点',
-            style: theme.textTheme.headlineSmall),
-        if (summary.weekNewTotal > 0)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text('这周新学会 ${summary.weekNewTotal} 个',
-                style: theme.textTheme.titleMedium),
+        // 顶部浅橙渐变横幅 + 吉祥物（§5.6）。
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+                colors: [Color(0xFFFFF1E0), Color(0xFFFFE2C2)]),
+            borderRadius: BorderRadius.circular(LxTheme.cardRadius),
           ),
+          child: Row(
+            children: [
+              const Mascot(MascotPose.cheer, size: 72),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('你已经学会了 ${summary.learnedTotal} 个知识点',
+                        style: theme.textTheme.titleLarge
+                            ?.copyWith(color: LxColors.text)),
+                    if (summary.weekNewTotal > 0)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text('这周新学会 ${summary.weekNewTotal} 个',
+                            style: theme.textTheme.titleMedium
+                                ?.copyWith(color: LxColors.textSecondary)),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
         const SizedBox(height: 12),
         for (final s in summary.subjects) _ChildSubjectBlock(growth: s),
       ],
@@ -280,14 +309,29 @@ class _ChildSubjectBlockState extends State<_ChildSubjectBlock> {
     final g = widget.growth;
     final theme = Theme.of(context);
     final shown = _expanded ? g.learned : g.learned.take(_collapsed).toList();
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: Padding(
+    final code = g.subject.wireName;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: LxCard(
         padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(_subjectName(g.subject), style: theme.textTheme.titleLarge),
+            Row(
+              children: [
+                Container(
+                  width: 6,
+                  height: 22,
+                  decoration: BoxDecoration(
+                    color: LxColors.subjectColor(code),
+                    borderRadius: BorderRadius.circular(3),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(_subjectName(g.subject),
+                    style: theme.textTheme.titleLarge),
+              ],
+            ),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -307,10 +351,14 @@ class _ChildSubjectBlockState extends State<_ChildSubjectBlock> {
               ),
             Align(
               alignment: Alignment.centerRight,
-              child: FilledButton(
-                onPressed: () => Navigator.of(context)
-                    .pushNamed('/subjects/${g.subject.wireName}'),
-                child: const Text('继续学'),
+              child: SizedBox(
+                width: 140,
+                child: LxButton.subject(
+                  code,
+                  label: '继续学',
+                  onPressed: () =>
+                      Navigator.of(context).pushNamed('/subjects/$code'),
+                ),
               ),
             ),
           ],

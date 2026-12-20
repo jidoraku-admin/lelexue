@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/progress_store.dart';
 import '../data/question_type_bank.dart';
@@ -242,8 +245,16 @@ class _LessonListPageState extends State<LessonListPage> {
   }
 
   Widget _body(AsyncSnapshot<_Loaded> snap, _Loaded? d) {
-    if (snap.hasError) return Center(child: Text('加载失败：${snap.error}'));
-    if (d == null) return const Center(child: CircularProgressIndicator());
+    if (snap.hasError) {
+      return LxEmptyState(
+        message: '这一单元暂时打不开，请稍后再试',
+        actionLabel: '重试',
+        onAction: _reload,
+      );
+    }
+    if (d == null) {
+      return const _DelayedSkeletons();
+    }
     final lessons = lessonsOf(d.unit, banks: d.banks);
     if (lessons.isEmpty) {
       // 该单元没有按课挂接：直接用单元总览。
@@ -277,10 +288,11 @@ class _LessonListPageState extends State<LessonListPage> {
   Widget _lessonCard(_Loaded d, List<Lesson> lessons, int i) {
     final lesson = lessons[i];
     final stars = lessonStars(d.progress, lesson, unit: d.unit);
-    return Card(
-      key: ValueKey<String>('lesson-${lesson.number}'),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: LxCard(
+        key: ValueKey<String>('lesson-${lesson.number}'),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -304,18 +316,13 @@ class _LessonListPageState extends State<LessonListPage> {
             ),
             const SizedBox(height: 8),
             if (learnContentForUnit(d.unit.code) != null) ...[
-              FilledButton.icon(
+              LxButton.subject(
+                'english',
                 key: ValueKey<String>('learn-${lesson.number}'),
-                icon: Icon(
-                  lessonLearned(d.progress, lesson, unit: d.unit)
-                      ? Icons.check_circle
-                      : Icons.menu_book,
-                ),
-                label: const Text('学'),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(120, 48),
-                  textStyle: const TextStyle(fontSize: 16),
-                ),
+                label: lessonLearned(d.progress, lesson, unit: d.unit)
+                    ? '✓ 学'
+                    : '学',
+                expand: false,
                 onPressed: () => _openLearn(d, lesson),
               ),
               const SizedBox(height: 8),
@@ -356,10 +363,7 @@ class _LessonListPageState extends State<LessonListPage> {
     );
     return Row(
       key: ValueKey<String>('lights-${lesson.number}'),
-      children: [
-        lamp('学', l.learn),
-        lamp('练', l.practice),
-      ],
+      children: [lamp('学', l.learn), lamp('练', l.practice)],
     );
   }
 
@@ -374,16 +378,11 @@ class _LessonListPageState extends State<LessonListPage> {
       firstLessonLocked: widget.firstLevelLocked,
     );
     final done = lessonStepStars(d.progress, step, d.unit) > 0;
-    return FilledButton.tonalIcon(
+    final label = lessonStepLabel(step.kind);
+    return LxButton.secondary(
       key: ValueKey<String>('step-${lessons[i].number}-${step.kind.name}'),
-      icon: Icon(
-        !unlocked ? Icons.lock : (done ? Icons.check_circle : Icons.play_arrow),
-      ),
-      label: Text(lessonStepLabel(step.kind)),
-      style: FilledButton.styleFrom(
-        minimumSize: const Size(120, 48),
-        textStyle: const TextStyle(fontSize: 16),
-      ),
+      label: !unlocked ? '🔒 $label' : (done ? '✓ $label' : label),
+      expand: false,
       onPressed: unlocked ? () => _openStep(d, lessons[i], step) : null,
     );
   }
@@ -425,6 +424,51 @@ class _BankStepPageState extends State<_BankStepPage> {
     return Scaffold(
       appBar: AppBar(title: Text(widget.step.level.title)),
       body: SafeArea(child: page ?? const Center(child: Text('这类题暂时打不开'))),
+    );
+  }
+}
+
+/// 加载超过 1 秒才显示静态骨架（v2 §5.6），之前留空；销毁时取消计时。
+class _DelayedSkeletons extends StatefulWidget {
+  const _DelayedSkeletons();
+
+  @override
+  State<_DelayedSkeletons> createState() => _DelayedSkeletonsState();
+}
+
+class _DelayedSkeletonsState extends State<_DelayedSkeletons> {
+  Timer? _timer;
+  bool _show = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(const Duration(seconds: 1), () {
+      if (mounted) setState(() => _show = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_show) return const SizedBox.expand();
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: const [
+        Padding(
+          padding: EdgeInsets.only(bottom: 12),
+          child: LxSkeleton(height: 120, delay: Duration.zero),
+        ),
+        Padding(
+          padding: EdgeInsets.only(bottom: 12),
+          child: LxSkeleton(height: 120, delay: Duration.zero),
+        ),
+      ],
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/lesson_list_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -22,11 +23,11 @@ void main() {
       -200,
     );
     expect(find.text('Lesson 1'), findsOneWidget);
-    final locked = tester.widget<ButtonStyleButton>(
+    final locked = tester.widget<LxButton>(
       find.byKey(const ValueKey<String>('step-2-listen')),
     );
     expect(locked.onPressed, isNull);
-    final open = tester.widget<ButtonStyleButton>(
+    final open = tester.widget<LxButton>(
       find.byKey(const ValueKey<String>('step-1-word')),
     );
     expect(open.onPressed, isNotNull);
