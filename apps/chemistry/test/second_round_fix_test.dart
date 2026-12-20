@@ -49,7 +49,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.lock_open), findsNothing);
-    expect(find.byIcon(Icons.lock), findsNothing);
+    expect(find.byIcon(Icons.lock_rounded), findsNothing);
     // 第二单元课题1、第三单元课题1 原先没有（或只有一关），现在有 1★、2★ 两步。
     for (final id in ['u02.l1', 'u03.l1', 'u05.l2', 'u07.l2']) {
       await findInEntry(tester, find.byKey(Key('chem-lesson-$id')));
