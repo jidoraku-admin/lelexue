@@ -125,7 +125,7 @@ class _HeatTubeAnimationState extends State<HeatTubeAnimation> {
             width: double.infinity,
             padding: const EdgeInsets.all(16),
             alignment: Alignment.center,
-            color: const Color(0xFF5BA4D9),
+            color: LxColors.subjectColor('chemistry'),
             child: Text(
               scene.visual,
               style: const TextStyle(color: LxColors.text),

@@ -182,7 +182,7 @@ class _GuideBeakerState extends State<GuideBeaker> {
             width: 96,
             height: 96,
             alignment: Alignment.center,
-            color: const Color(0xFF5BA4D9),
+            color: LxColors.subjectColor('chemistry'),
             child: Text(
               '烧杯·${guideExpression[state]}',
               style: const TextStyle(color: LxColors.text),
