@@ -8,7 +8,7 @@ import 'package:lelexue_math/learn/learn_state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton;
+import 'package:shared/widgets/widgets.dart' show ChoiceTile, LxButton;
 
 import 'lesson_nav.dart';
 
@@ -96,9 +96,7 @@ void main() {
     await _tap(tester, 'learn-next');
     await _tap(tester, 'learn-next');
     expect(
-      tester
-          .widget<LxButton>(find.byKey(const Key('learn-next')))
-          .onPressed,
+      tester.widget<LxButton>(find.byKey(const Key('learn-next'))).onPressed,
       isNull,
     );
     await _tap(tester, 'learn-option-1');
@@ -182,7 +180,7 @@ void main() {
     // 每题点第一个选项；答对则进下一题，直到某题答错出现「回到学习」。
     for (var q = 0; q < 6; q++) {
       final first = find.byWidgetPredicate(
-        (w) => w is ElevatedButton && w.key.toString().contains('option-'),
+        (w) => w is ChoiceTile && w.key.toString().contains('option-'),
       );
       if (first.evaluate().isEmpty) break;
       await tester.tap(first.first);
@@ -208,7 +206,7 @@ void main() {
         guard++ < 40) {
       prompts.add(tester.widget<Text>(find.byKey(const Key('prompt'))).data!);
       final first = find.byWidgetPredicate(
-        (w) => w is ElevatedButton && w.key.toString().contains('option-'),
+        (w) => w is ChoiceTile && w.key.toString().contains('option-'),
       );
       await tester.ensureVisible(first.first);
       await tester.tap(first.first);

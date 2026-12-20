@@ -425,11 +425,11 @@ class _Unit01PageState extends State<Unit01Page> {
             MathOptionGrid(
               children: [
                 for (final option in displayOptions(item))
-                  ElevatedButton(
+                  ChoiceTile(
                     key: Key('option-$option'),
-                    style: mathAnswerButtonStyle,
-                    onPressed: _solved ? null : () => _answer(item, option),
-                    child: Text(option),
+                    subject: 'math',
+                    label: option,
+                    onTap: _solved ? null : () => _answer(item, option),
                   ),
               ],
             ),
@@ -452,12 +452,15 @@ class _Unit01PageState extends State<Unit01Page> {
               // 答错直接翻出讲解卡（不出失败画面，0043）；答对仍是一句话。v2 反馈面板（MA-50-b）。
               if (_solved)
                 FeedbackSheet.correct(
-                    key: const Key('feedback'), message: _feedback!)
+                  key: const Key('feedback'),
+                  message: _feedback!,
+                )
               else
                 FeedbackSheet.explain(
-                    key: const Key('feedback'),
-                    message: _feedback!,
-                    onContinue: _next),
+                  key: const Key('feedback'),
+                  message: _feedback!,
+                  onContinue: _next,
+                ),
               const SizedBox(height: 8),
               if (!_solved &&
                   _wrongRun >= 2 &&
