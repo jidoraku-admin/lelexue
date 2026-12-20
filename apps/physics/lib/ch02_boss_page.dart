@@ -4,6 +4,7 @@
 // 挑战 → 未达门槛则标出薄弱知识点 → 补救关全部答对 → 可再次挑战 → 通过后结束。
 // 不设时限与连击加成（docs/product/physics-ch2-new-gameplay-design.md 第 4 节）。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'ch02_boss_logic.dart';
 import 'core/catalog.dart';
@@ -216,13 +217,13 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
                 ? _t('hit')
                 : _t('miss', {'explanation': q.explanation}),
             style: TextStyle(
-              color: q.judge(chosen) ? Colors.green[800] : Colors.red[800],
+              color: q.judge(chosen) ? LxColors.correct : LxColors.error,
             ),
           ),
           const SizedBox(height: 12),
-          FilledButton(
+          LxButton.primary(
             onPressed: _nextChallenge,
-            child: Text(_t(isLast ? 'result' : 'next')),
+            label: _t(isLast ? 'result' : 'next'),
           ),
         ],
       ],
@@ -245,10 +246,10 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
         const SizedBox(height: 8),
         Text(_t('failedHint')),
         const SizedBox(height: 16),
-        FilledButton(
+        LxButton.primary(
           key: const Key('boss-remediate'),
           onPressed: _startRemediation,
-          child: Text(_t('startRemedy')),
+          label: _t('startRemedy'),
         ),
       ],
     );
@@ -261,10 +262,10 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
         children: [
           Text(_t('remedyDone')),
           const SizedBox(height: 16),
-          FilledButton(
+          LxButton.primary(
             key: const Key('boss-retry'),
             onPressed: _restartBoss,
-            child: Text(_t('retryBoss')),
+            label: _t('retryBoss'),
           ),
         ],
       );
@@ -294,19 +295,19 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
         ),
         const SizedBox(height: 12),
         if (chosen != null && correct) ...[
-          Text(_t('correct'), style: TextStyle(color: Colors.green)),
+          Text(_t('correct'), style: const TextStyle(color: LxColors.correct)),
           const SizedBox(height: 12),
-          FilledButton(onPressed: _nextRemediation, child: Text(_t('next'))),
+          LxButton.primary(onPressed: _nextRemediation, label: _t('next')),
         ],
         if (chosen != null && !correct) ...[
           Text(
             _t('wrong', {'explanation': q.explanation}),
-            style: const TextStyle(color: Colors.red),
+            style: const TextStyle(color: LxColors.error),
           ),
           const SizedBox(height: 12),
-          FilledButton.tonal(
+          LxButton.secondary(
             onPressed: _retryRemediation,
-            child: Text(_t('retryOne')),
+            label: _t('retryOne'),
           ),
         ],
       ],
@@ -325,9 +326,9 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: 16),
-        FilledButton(
+        LxButton.primary(
           onPressed: () => Navigator.of(context).maybePop(),
-          child: Text(_t('back')),
+          label: _t('back'),
         ),
       ],
     );
@@ -355,12 +356,14 @@ class _OptionList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (var i = 0; i < options.length; i++) ...[
-          FilledButton.tonal(
+          ChoiceTile(
             key: Key('$keyPrefix-$i'),
-            onPressed: answered ? null : () => onPick(i),
-            child: Text(options[i]),
+            subject: 'physics',
+            label: options[i],
+            state: i == chosen ? ChoiceState.selected : ChoiceState.normal,
+            onTap: answered ? null : () => onPick(i),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
         ],
       ],
     );
