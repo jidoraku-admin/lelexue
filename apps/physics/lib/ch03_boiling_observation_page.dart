@@ -4,6 +4,7 @@ import 'core/common_texts.dart';
 import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'core/catalog.dart';
 
@@ -98,10 +99,11 @@ class _Ch03BoilingObservationPageState
           spacing: 8,
           children: [
             for (final p in BoilingPrediction.values)
-              OutlinedButton(
+              LxButton.secondary(
                 key: Key('boil-predict-${p.name}'),
                 onPressed: _predicted ? null : () => _predict(p),
-                child: Text(obs.predictionLabel(p)),
+                label: obs.predictionLabel(p),
+                expand: false,
               ),
           ],
         ),
@@ -144,20 +146,20 @@ class _Ch03BoilingObservationPageState
             ),
           ),
           const SizedBox(height: 8),
-          OutlinedButton(
+          LxButton.secondary(
             key: const Key('boil-next'),
             onPressed: (_minute < obs.points.length - 1 && !_compared)
                 ? () => _next(obs)
                 : null,
-            child: Text(obs.text('forward')),
+            label: obs.text('forward'),
           ),
           const SizedBox(height: 8),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('boil-compare'),
             onPressed: canCompare
                 ? () => setState(() => _compared = true)
                 : null,
-            child: Text(obs.text('compare')),
+            label: obs.text('compare'),
           ),
         ],
         if (_compared) ...[
@@ -181,12 +183,17 @@ class _Ch03BoilingObservationPageState
         children: [
           Text('${qi + 1}. ${q.prompt}'),
           for (var oi = 0; oi < q.options.length; oi++)
-            TextButton(
-              key: Key('boil-q$qi-o$oi'),
-              onPressed: chosen != null && q.judge(chosen)
-                  ? null
-                  : () => setState(() => _answers[qi] = oi),
-              child: Text(q.options[oi]),
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: ChoiceTile(
+                key: Key('boil-q$qi-o$oi'),
+                subject: 'physics',
+                label: q.options[oi],
+                state: oi == chosen ? ChoiceState.selected : ChoiceState.normal,
+                onTap: chosen != null && q.judge(chosen)
+                    ? null
+                    : () => setState(() => _answers[qi] = oi),
+              ),
             ),
           if (chosen != null)
             Text(
