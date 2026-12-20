@@ -175,9 +175,9 @@ class _LessonListPageState extends State<LessonListPage> {
     final done = widget.learned?.call() ?? const <String>{};
     if (!unitCardsComplete(done, _learn.keys)) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        const SnackBar(
-          key: Key('challenge-locked-toast'),
-          content: Text('集齐本单元的知识卡，单元挑战就开放啦。'),
+        mathToast(
+          '集齐本单元的知识卡，单元挑战就开放啦。',
+          key: const Key('challenge-locked-toast'),
         ),
       );
       return;
@@ -309,9 +309,9 @@ class _LessonListPageState extends State<LessonListPage> {
       onTap: () {
         if (!open) {
           ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-            const SnackBar(
-              key: Key('lesson-locked-toast'),
-              content: Text('先拿到上一课的 1★，这一课就开放啦。'),
+            mathToast(
+              '先拿到上一课的 1★，这一课就开放啦。',
+              key: const Key('lesson-locked-toast'),
             ),
           );
           return;
@@ -451,9 +451,9 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
                 onTap: () {
                   if (!practiceOpen) {
                     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-                      const SnackBar(
-                        key: Key('learn-first-toast'),
-                        content: Text('先学一学这一课，练习就开放啦。'),
+                      mathToast(
+                        '先学一学这一课，练习就开放啦。',
+                        key: const Key('learn-first-toast'),
                       ),
                     );
                     return;
@@ -503,10 +503,7 @@ class LessonLamps extends StatelessWidget {
           const SizedBox(width: 2),
           Text(
             name,
-            style: const TextStyle(
-              fontSize: 14,
-              color: LxColors.textSecondary,
-            ),
+            style: const TextStyle(fontSize: 14, color: LxColors.textSecondary),
           ),
         ],
       ),

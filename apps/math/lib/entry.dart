@@ -153,11 +153,6 @@ class MathEntry extends StatefulWidget {
   /// 各单元题目与 2★ 应用题的读取方式（按资源路径）；为空时用包内资源。测试可替换。
   final Future<String> Function(String dataFile)? loadAsset;
 
-
-
-
-
-
   /// 首次进入第 1 岛时播放入岛过场（MA-02-c，可跳过）；测试可关闭。
   final bool playIsland1Intro;
 
@@ -537,9 +532,9 @@ class _MathEntryState extends State<MathEntry> {
         final cur = table.statusFor(spec.unitNo, _ledger.level);
         if (cur != null && !cur.unlocked) {
           ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-            SnackBar(
+            mathToast(
+              '${tool.name}：${cur.lockedHint}',
               key: const Key('tool-locked-toast'),
-              content: Text('${tool.name}：${cur.lockedHint}'),
             ),
           );
           return;
@@ -642,10 +637,7 @@ class _MathEntryState extends State<MathEntry> {
           .map((i) => '${mathUnitLabel(i.number)} ${i.name}')
           .join('、');
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(
-          key: const Key('island-opened-toast'),
-          content: Text('新单元已开放：$names'),
-        ),
+        mathToast('新单元已开放：$names', key: const Key('island-opened-toast')),
       );
     }
   }
