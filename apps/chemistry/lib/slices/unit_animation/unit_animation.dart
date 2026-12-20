@@ -137,7 +137,7 @@ class _UnitAnimationState extends State<UnitAnimation> {
     final last = _index == spec.scenes.length - 1;
     const ink = LxColors.text;
     return Container(
-      color: const Color(0xFFFFF8EE),
+      color: LxColors.explainBg,
       padding: const EdgeInsets.all(12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
