@@ -3,6 +3,7 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'core/catalog.dart';
 import 'core/physics_assets.dart';
@@ -213,7 +214,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
           ),
         const Spacer(),
         if (_answered)
-          FilledButton(onPressed: _next, child: Text(d.text('next'))),
+          LxButton.primary(onPressed: _next, label: d.text('next')),
       ],
     );
   }
@@ -231,9 +232,9 @@ class _P3UniformPageState extends State<P3UniformPage> {
         Text(settlementText(kind: MasteryKind.recognition, results: _results)),
         const SizedBox(height: 16),
         if (Navigator.canPop(context))
-          FilledButton(
+          LxButton.primary(
             onPressed: () => Navigator.of(context).pop(passed),
-            child: Text(d.text('back')),
+            label: d.text('back'),
           ),
       ],
     );
