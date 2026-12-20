@@ -7,6 +7,7 @@ import '../domain/dialogue_question.dart';
 import '../domain/listen_choose_question.dart';
 import '../domain/transform_question.dart';
 
+import 'cover_word_page.dart';
 import 'dialogue_branch_page.dart';
 import 'frog_pond_game_page.dart';
 import 'gate_page.dart';
@@ -114,6 +115,12 @@ class _GameHubPageState extends State<GameHubPage> {
         page: RecognizeGamePage(assetPath: assetPath),
       ),
       _Game(
+        title: '遮词自测',
+        desc: '遮住中文或英文，点一下翻开对照，自己心里记对错。',
+        icon: Icons.visibility_off,
+        page: CoverWordPage(assetPath: assetPath),
+      ),
+      _Game(
         title: '机关门',
         desc: '用句型转换题闯过守卫，打开机关门。',
         icon: Icons.door_front_door,
@@ -168,8 +175,9 @@ class _GameHubPageState extends State<GameHubPage> {
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: LxCard(
-                onTap: () => Navigator.of(context)
-                    .push(MaterialPageRoute(builder: (_) => g.page)),
+                onTap: () =>
+                    Navigator.of(context)
+                        .push(MaterialPageRoute(builder: (_) => g.page)),
                 child: Row(
                   children: [
                     CircleAvatar(child: Icon(g.icon)),
@@ -178,8 +186,10 @@ class _GameHubPageState extends State<GameHubPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(g.title,
-                              style: Theme.of(context).textTheme.titleMedium),
+                          Text(
+                            g.title,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
                           const SizedBox(height: 2),
                           Text(g.desc),
                         ],
