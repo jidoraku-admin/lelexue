@@ -137,6 +137,7 @@ Identity.resetStudentPassword(parentSession, studentUserId, newPassword) -> void
 Identity.createStudent(parentSession, {studentUserId, loginName, password?}) -> UserId
 Identity.resetStudentPassword(parentSession, studentUserId, newPassword) -> void
 POST /parents/{parentId}/students                         body {studentId, loginName, password?}  -> 201 {userId}
+GET  /parents/{parentId}/students                         header 会话令牌（须为该母账号本人）  -> 200 [{userId, loginName}]（S-51-b，成长一页家长视图；他人 403，无令牌 401）
 POST /parents/{parentId}/students/{studentId}/password    body {password}                         -> 200 {studentId}
 ```
 
