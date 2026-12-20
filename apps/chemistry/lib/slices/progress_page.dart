@@ -35,39 +35,44 @@ class ProgressPage extends StatelessWidget {
     }
     return Scaffold(
       appBar: AppBar(title: const Text('学习进度')),
-      body: ListView(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
-        children: [
-          for (final entry in units.entries) ...[
-            Text(
-              entry.key,
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-                color: LxColors.text,
-              ),
-            ),
-            const SizedBox(height: 8),
-            for (final kp in entry.value)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: _KnowledgePointRow(
-                  kp: kp,
-                  scoring: scoring,
-                  events: masteryEvents,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final entry in units.entries) ...[
+              Text(
+                entry.key,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: LxColors.text,
                 ),
               ),
+              const SizedBox(height: 8),
+              for (final kp in entry.value)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: LxCard(
+                    child: _KnowledgePointRow(
+                      kp: kp,
+                      scoring: scoring,
+                      events: masteryEvents,
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 8),
+            ],
+            Text(
+              persistent
+                  ? '进度依据掌握事件（答题达到掌握标准），不依据学习时长。进度保存在本机，下次打开仍在。'
+                  : '进度依据掌握事件（答题达到掌握标准），不依据学习时长。',
+              style: const TextStyle(fontSize: 14),
+            ),
             const SizedBox(height: 8),
+            const Text('这是虚拟实验，不替代课堂与实验室操作。', style: TextStyle(fontSize: 14)),
           ],
-          Text(
-            persistent
-                ? '进度依据掌握事件（答题达到掌握标准），不依据学习时长。进度保存在本机，下次打开仍在。'
-                : '进度依据掌握事件（答题达到掌握标准），不依据学习时长。',
-            style: const TextStyle(fontSize: 14),
-          ),
-          const SizedBox(height: 8),
-          const Text('这是虚拟实验，不替代课堂与实验室操作。', style: TextStyle(fontSize: 14)),
-        ],
+        ),
       ),
     );
   }
