@@ -391,7 +391,7 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     await waitFor(tester, find.textContaining('Unit 2'));
-    final lockText = find.text('上一单元验收通过后解锁');
+    final lockText = find.byIcon(Icons.lock_rounded); // v2 单元卡用小锁表示未解锁
     for (var i = 0; i < 30 && lockText.evaluate().length > 4; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 50)),
