@@ -184,7 +184,7 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
                 const Positioned(
                   right: 4,
                   top: 4,
-                  child: Icon(Icons.check_circle, size: 18),
+                  child: Icon(Icons.check_circle, size: 18, color: LxColors.correct),
                 ),
             ],
           ),

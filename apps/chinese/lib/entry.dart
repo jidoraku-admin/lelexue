@@ -672,8 +672,14 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 ),
               ),
               trailing == null
-                  ? const Icon(Icons.chevron_right)
-                  : Text(trailing, style: const TextStyle(fontSize: 14)),
+                  ? const Icon(Icons.chevron_right, color: LxColors.textSecondary)
+                  : Text(
+                      trailing,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: LxColors.textSecondary,
+                      ),
+                    ),
             ],
           ),
         ),
@@ -957,6 +963,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       children: [
         Icon(
           done ? Icons.check_circle : Icons.radio_button_unchecked,
+          color: done ? LxColors.correct : LxColors.textSecondary,
           key: iconKey,
         ),
         const SizedBox(width: 8),
