@@ -160,6 +160,48 @@ void main() {
     expect(closed, 1);
   });
 
+  testWidgets('LessonScaffold：吉祥物游标静态且随进度定位', (tester) async {
+    Future<double> cursorLeft(int step) async {
+      await tester.pumpWidget(MaterialApp(
+        theme: UiTokens.theme(),
+        home: MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: LessonScaffold(
+            subject: 'math',
+            title: '加法',
+            step: step,
+            total: 4,
+            onClose: () {},
+            body: const Text('题干'),
+          ),
+        ),
+      ));
+      await tester.pump();
+      return tester.getTopLeft(find.byKey(const Key('lesson-cursor'))).dx;
+    }
+
+    final a = await cursorLeft(1);
+    final b = await cursorLeft(3);
+    expect(b, greaterThan(a));
+    // 静态：再推进时间位置不变，无动画帧待处理。
+    await tester.pump(const Duration(seconds: 2));
+    expect(tester.getTopLeft(find.byKey(const Key('lesson-cursor'))).dx, b);
+    expect(tester.hasRunningAnimations, isFalse);
+  });
+
+  testWidgets('LessonProgressBar：缺图回退圆点', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      theme: UiTokens.theme(),
+      home: const Scaffold(
+          body: Center(
+              child: SizedBox(
+                  width: 300,
+                  child: LessonProgressBar(subject: 'math', ratio: 0.5)))),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('lesson-cursor')), findsOneWidget);
+  });
+
   testWidgets('ChoiceTile 与 FeedbackSheet.explain：不出红叉', (tester) async {
     var n = 0;
     var k = 0;
