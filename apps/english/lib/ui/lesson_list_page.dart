@@ -8,13 +8,11 @@ import '../data/english_assets.dart';
 import '../domain/learn_content.dart';
 import '../domain/learn_script.dart';
 import '../domain/lesson_catalog.dart';
-import '../domain/lesson_challenge.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
 import 'learn_cards_page.dart';
 import 'learn_flow_page.dart';
 import 'knowledge_album_page.dart';
-import 'lesson_challenge_page.dart';
 import 'level_page.dart';
 import 'question_router.dart';
 import 'unit_map_page.dart';
@@ -119,22 +117,6 @@ class _LessonListPageState extends State<LessonListPage> {
                 initialScreen: _screenIndexOf(script, startAt),
               )
             : LearnCardsPage(content: content, onComplete: done),
-      ),
-    );
-    if (mounted) _reload();
-  }
-
-  /// 打开本课对话闯关；通关记录课号并刷新（点亮「闯」灯）。
-  Future<void> _openChallenge(_Loaded d, LessonChallenge c) async {
-    await Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (_) => LessonChallengePage(
-          challenge: c,
-          onComplete: () async {
-            d.progress.markChallenged(c.lessonNumber);
-            await d.store.save(d.progress);
-          },
-        ),
       ),
     );
     if (mounted) _reload();
@@ -338,24 +320,6 @@ class _LessonListPageState extends State<LessonListPage> {
               ),
               const SizedBox(height: 8),
             ],
-            if (lessonChallengeFor(d.unit.code, lesson.number)
-                case final c?) ...[
-              FilledButton.icon(
-                key: ValueKey<String>('challenge-${lesson.number}'),
-                icon: Icon(
-                  d.progress.hasChallenged(lesson.number)
-                      ? Icons.check_circle
-                      : Icons.forum,
-                ),
-                label: const Text('闯'),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(120, 48),
-                  textStyle: const TextStyle(fontSize: 16),
-                ),
-                onPressed: () => _openChallenge(d, c),
-              ),
-              const SizedBox(height: 8),
-            ],
             if (lesson.steps.isEmpty)
               const Text('本课题目待补充')
             else
@@ -395,7 +359,6 @@ class _LessonListPageState extends State<LessonListPage> {
       children: [
         lamp('学', l.learn),
         lamp('练', l.practice),
-        lamp('闯', l.challenge),
       ],
     );
   }
