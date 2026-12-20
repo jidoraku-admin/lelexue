@@ -122,7 +122,7 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
                   ),
                   child: Text(
                     _names[i],
-                    style: const TextStyle(color: Color(0xFF333333)),
+                    style: const TextStyle(color: LxColors.text),
                   ),
                 ),
             ],
@@ -135,14 +135,14 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
               color: const Color(0xFFFFE0B2),
               child: const Text(
                 '安全提示：用外焰加热，不用一只灯引燃另一只',
-                style: TextStyle(color: Color(0xFF333333)),
+                style: TextStyle(color: LxColors.text),
               ),
             ),
           const SizedBox(height: 12),
           Text(
             scene.caption,
             key: const Key('instrument-use-caption'),
-            style: const TextStyle(color: Color(0xFF333333), fontSize: 16),
+            style: const TextStyle(color: LxColors.text, fontSize: 16),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,

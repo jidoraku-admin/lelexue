@@ -119,7 +119,7 @@ class _PropertyAnimationState extends State<PropertyAnimation> {
             ),
             child: Text(
               scene.label,
-              style: const TextStyle(color: Color(0xFF333333), fontSize: 16),
+              style: const TextStyle(color: LxColors.text, fontSize: 16),
             ),
           ),
           if (scene.state == 'S5')
@@ -130,14 +130,14 @@ class _PropertyAnimationState extends State<PropertyAnimation> {
               color: const Color(0xFFFFE0B2),
               child: const Text(
                 '安全提示：点火的实验，要在老师的指导下做',
-                style: TextStyle(color: Color(0xFF333333)),
+                style: TextStyle(color: LxColors.text),
               ),
             ),
           const SizedBox(height: 12),
           Text(
             scene.caption,
             key: const Key('property-caption'),
-            style: const TextStyle(color: Color(0xFF333333), fontSize: 16),
+            style: const TextStyle(color: LxColors.text, fontSize: 16),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
