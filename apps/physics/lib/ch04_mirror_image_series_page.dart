@@ -4,6 +4,7 @@ import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'ch04_mirror_image_observation.dart';
 import 'ch04_mirror_image_observation_page.dart';
@@ -89,10 +90,10 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
           ),
           if (_observed)
             Material(
-              child: ElevatedButton(
+              child: LxButton.primary(
                 key: const Key('mirror-series-start'),
                 onPressed: () => setState(() => _inQuiz = true),
-                child: Text(d.text('startQuiz')),
+                label: d.text('startQuiz'),
               ),
             ),
         ],
@@ -130,7 +131,7 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
         children: [
           Text(q.q),
           for (final (i, o) in q.options.indexed)
-            OutlinedButton(
+            LxButton.secondary(
               key: Key('mirror-opt-$i'),
               onPressed: _picked != null
                   ? null
@@ -138,7 +139,7 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
                       _picked = i;
                       if (q.isCorrect(i)) _correct++;
                     }),
-              child: Text('${String.fromCharCode(65 + i)}：$o'),
+              label: '${String.fromCharCode(65 + i)}：$o',
             ),
           if (_picked != null) ...[
             Text(
@@ -146,17 +147,15 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
                   ? d.text('correct')
                   : d.text('wrong', {'answer': q.options[q.answer]}),
             ),
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('mirror-series-next'),
               onPressed: () => setState(() {
                 _q++;
                 _picked = null;
               }),
-              child: Text(
-                _q == d.questions.length - 1
-                    ? d.text('toSettle')
-                    : d.text('next'),
-              ),
+              label: _q == d.questions.length - 1
+                  ? d.text('toSettle')
+                  : d.text('next'),
             ),
           ],
         ],

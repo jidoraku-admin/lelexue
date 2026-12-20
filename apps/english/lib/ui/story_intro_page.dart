@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/unit_repository.dart';
 import '../domain/unit.dart';
@@ -146,14 +147,14 @@ class _StoryIntroPageState extends State<StoryIntroPage> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    FilledButton(
+                    LxButton.primary(
                       key: const ValueKey('story-next'),
+                      label: isEnd ? '开始学习' : '下一句',
                       onPressed: _shown < chars.length && _line == 0
                           ? null
                           : () => isEnd
                                 ? Navigator.of(context).pop()
                                 : _next(unit),
-                      child: Text(isEnd ? '开始学习' : '下一句'),
                     ),
                   ],
                 ),

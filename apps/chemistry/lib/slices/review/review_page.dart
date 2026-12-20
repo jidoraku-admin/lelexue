@@ -42,9 +42,12 @@ class _ReviewPageState extends State<ReviewPage> {
     final q = widget.question;
     final selected = _selected;
     final answered = selected != null;
-    return Scaffold(
-      appBar: AppBar(title: const Text('复查（3★）')),
-      body: Padding(
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: '复查（3★）',
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -99,7 +102,7 @@ class _ReviewPageState extends State<ReviewPage> {
                   key: const Key('review-guide-wrong'),
                 ),
               ],
-              const Spacer(),
+              const SizedBox(height: 16),
               LxButton.primary(
                 label: '返回',
                 onPressed: () => Navigator.of(context).maybePop(),
