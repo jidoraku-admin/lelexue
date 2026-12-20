@@ -60,6 +60,12 @@ class AutoMergeTest(unittest.TestCase):
         for st in ("dirty", "blocked", "behind", "unknown"):
             self.assertFalse(decide(pr(mergeable_state=st), ["a.md"], b)[0], st)
 
+    def test_conclusion_line_wins_over_quoted_old_verdict(self):
+        body = "检查 head sha：abcdef1。\n- 此前「暂不通过」的唯一原因已消除。\n结论：审核通过（abcdef1）。"
+        self.assertEqual(classify([body], "abcdef1xyz"), "pass")
+        body2 = "检查 head sha：abcdef1。\n- 测试通过。\n结论：不通过，需修改两处。"
+        self.assertEqual(classify([body2], "abcdef1xyz"), "fail")
+
     def test_action_required(self):
         runs = [{"name": "PR Flutter 检查", "status": "completed", "conclusion": "action_required"}]
         self.assertFalse(checks_ok([], runs, ["apps/english/lib/a.dart"])[0])

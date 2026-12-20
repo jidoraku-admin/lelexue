@@ -1,3 +1,5 @@
+import 'back_helper.dart';
+
 import 'package:lelexue_math/unit01/unit01_loader.dart';
 // MA-46-b：先学后练框架——课页第一步「学」、学完开放练习、知识卡册、答错回链、状态持久化。
 import 'package:flutter_test/flutter_test.dart';
@@ -135,7 +137,7 @@ void main() {
     await _tap(tester, 'practice-back-to-learn');
     expect(find.byKey(const Key('learn-screen')), findsOneWidget);
     expect(find.text('视视的问题'), findsOneWidget);
-    await tester.pageBack();
+    await goBack(tester);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('learn-screen')), findsNothing);
     expect(find.byKey(const Key('practice-back-to-learn')), findsOneWidget);
@@ -156,7 +158,7 @@ void main() {
     await _tap(tester, 'learn-next');
     await _tap(tester, 'learn-next');
     // 回到单元页看知识卡册。
-    await tester.pageBack();
+    await goBack(tester);
     await tester.pumpAndSettle();
     await _tap(tester, 'knowledge-album');
     expect(find.text('• 要点甲'), findsOneWidget);
@@ -207,7 +209,10 @@ void main() {
       final first = find.byWidgetPredicate(
         (w) => w is ElevatedButton && w.key.toString().contains('option-'),
       );
+      await tester.ensureVisible(first.first);
       await tester.tap(first.first);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('下一题'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('下一题'));
       await tester.pumpAndSettle();
