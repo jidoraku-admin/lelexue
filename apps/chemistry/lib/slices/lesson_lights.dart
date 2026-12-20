@@ -28,7 +28,7 @@ class LessonLights extends StatelessWidget {
         key: Key('chem-lesson-$lessonId-light-$key'),
         children: [
           Icon(
-            on ? Icons.lightbulb : Icons.lightbulb_outline,
+            on ? Icons.lightbulb_rounded : Icons.lightbulb_outline_rounded,
             size: 18,
             color: on ? const Color(0xFFB07A00) : LxColors.textSecondary,
           ),
