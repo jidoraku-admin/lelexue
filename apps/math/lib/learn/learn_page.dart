@@ -174,16 +174,14 @@ class _LearnPageState extends State<LearnPage> {
                 for (var c = 0; c < 3; c++)
                   Padding(
                     padding: const EdgeInsets.all(4),
-                    child: OutlinedButton(
+                    child: LxButton.secondary(
                       key: Key('learn-cell-$r-$c'),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(48, 48),
-                      ),
+                      label: '${_heights[r][c]}',
+                      expand: false,
                       onPressed: () => setState(() {
                         _heights[r][c] = (_heights[r][c] + 1) % 4;
                         _demoDone = true;
                       }),
-                      child: Text('${_heights[r][c]}'),
                     ),
                   ),
               ],
