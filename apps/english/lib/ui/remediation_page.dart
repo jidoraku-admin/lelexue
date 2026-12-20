@@ -111,15 +111,12 @@ class _RemediationPageState extends State<RemediationPage> {
           for (var i = 0; i < q.options.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: OutlinedButton(
+              child: ChoiceTile(
                 key: ValueKey<String>('remediation-option-$i'),
-                style: OutlinedButton.styleFrom(
-                  backgroundColor: picked == i
-                      ? Theme.of(context).colorScheme.primaryContainer
-                      : null,
-                ),
-                onPressed: () => setState(() => _answers[q.id] = i),
-                child: Text(q.options[i]),
+                subject: 'english',
+                label: q.options[i],
+                state: picked == i ? ChoiceState.selected : ChoiceState.normal,
+                onTap: () => setState(() => _answers[q.id] = i),
               ),
             ),
           const SizedBox(height: 16),
