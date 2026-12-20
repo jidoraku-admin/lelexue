@@ -5,6 +5,7 @@
  "lessons": [
   {
    "lessonId": "chemistry.g9.v1.u03.l1",
+   "illustration": "images/lessons/u03_l1.svg",
    "screens": [
     {
      "type": "phenomenon",
@@ -49,6 +50,7 @@
   },
   {
    "lessonId": "chemistry.g9.v1.u03.l2",
+   "illustration": "images/lessons/u03_l2.svg",
    "screens": [
     {
      "type": "phenomenon",
@@ -93,6 +95,7 @@
   },
   {
    "lessonId": "chemistry.g9.v1.u03.l3",
+   "illustration": "images/lessons/u03_l3.svg",
    "screens": [
     {
      "type": "phenomenon",
@@ -137,6 +140,7 @@
   },
   {
    "lessonId": "chemistry.g9.v1.u03.x2",
+   "illustration": "images/lessons/u03_x2.svg",
    "screens": [
     {
      "type": "phenomenon",

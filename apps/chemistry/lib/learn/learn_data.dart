@@ -44,7 +44,17 @@ class LearnScreen {
 }
 
 class LearnLesson {
-  const LearnLesson({required this.lessonId, required this.screens});
+  const LearnLesson({
+    required this.lessonId,
+    required this.screens,
+    this.illustration,
+  });
+
+  /// 本课配图相对路径（相对本册 assets 根）；缺省用学科主插画（视觉 v2 §4）。
+  final String? illustration;
+
+  String get illustrationAssetPath =>
+      chemistryAssetPath(illustration ?? chemistryLessonFallbackIllustration);
 
   /// 对齐课表 id，如 chemistry.g9.v1.u02.l2；[shortId] 为 u02.l2。
   final String lessonId;
@@ -57,6 +67,9 @@ class LearnLesson {
       if (s.type == LearnScreenType.keypoints) ...s.keyPoints,
   ];
 }
+
+/// 缺图回退：学科主插画（相对本册 assets 根）。
+const String chemistryLessonFallbackIllustration = 'images/chemistry_main.svg';
 
 /// 课 shortId → 学习数据。
 typedef LearnLibrary = Map<String, LearnLesson>;
@@ -114,7 +127,13 @@ LearnLibrary parseLearnUnit(String raw) {
         _bad('replayScreen 越界（$id）');
       }
     }
-    final lesson = LearnLesson(lessonId: id, screens: screens);
+    final ill = l['illustration'];
+    if (ill != null && ill is! String) _bad('illustration 必须是字符串（$id）');
+    final lesson = LearnLesson(
+      lessonId: id,
+      screens: screens,
+      illustration: ill as String?,
+    );
     out[lesson.shortId] = lesson;
   }
   return out;
