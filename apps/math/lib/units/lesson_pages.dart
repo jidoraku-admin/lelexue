@@ -1,6 +1,7 @@
 // 按课入口页面（MA-43-c）：单元 → 课列表（星级、锁）→ 课页（该课掌握步骤按钮）。
 // 数据读取与玩法打开由 entry.dart 注入，本文件只负责目录与筛选展示。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../unlock/island_unlock.dart' show mathUnlockAll;
 import '../layout/math_layout.dart';
@@ -223,11 +224,23 @@ class _LessonListPageState extends State<LessonListPage> {
       future: _catalog,
       builder: (context, snap) {
         if (snap.hasError) {
-          return const Center(child: Text('题目数据读取失败'));
+          return const LxEmptyState(
+            message: '题目数据读取失败，退出再进来试试',
+            illustration: Mascot(MascotPose.lost, size: 160),
+          );
         }
         final catalog = snap.data;
         if (catalog == null) {
-          return const Center(child: CircularProgressIndicator());
+          return const Padding(
+            padding: EdgeInsets.all(16),
+            child: Column(
+              children: [
+                _SkeletonBlock(),
+                SizedBox(height: 10),
+                _SkeletonBlock(),
+              ],
+            ),
+          );
         }
         final awarded = widget.awardedKeys();
         int starsOf(LessonSpec l) =>
@@ -255,7 +268,7 @@ class _LessonListPageState extends State<LessonListPage> {
                         _learn.keys,
                       )
                       ? Icons.extension
-                      : Icons.lock,
+                      : Icons.lock_outline,
                   title: '单元挑战：搭建解谜',
                   subtitle: '集齐本单元知识卡开放，三档自选',
                   onTap: _openChallenge,
@@ -280,6 +293,7 @@ class _LessonListPageState extends State<LessonListPage> {
     final stars = starsOf(lesson);
     return MathEntryCard(
       key: Key('math-lesson-${lesson.unitNo}-${lesson.lessonNo}'),
+      locked: !open,
       leading: open ? Icons.menu_book : Icons.lock,
       title: '第 ${lesson.lessonNo} 课 ${lesson.name}',
       subtitle: open ? '点开选择练习步骤' : '先拿到上一课的 1★ 再来',
@@ -306,6 +320,21 @@ class _LessonListPageState extends State<LessonListPage> {
       },
     );
   }
+}
+
+/// 加载中的静态骨架灰块（不闪烁、无计时器）。
+class _SkeletonBlock extends StatelessWidget {
+  const _SkeletonBlock();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    key: const Key('lesson-skeleton'),
+    height: 80,
+    decoration: BoxDecoration(
+      color: const Color(0xFFE8ECF6),
+      borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+    ),
+  );
 }
 
 /// 学习数据里的课编号，对齐 [LessonSpec]：`<目录 kpPrefix>.uNN.lNN`。
@@ -380,7 +409,12 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
     final hasLearn = widget.learn != null;
     final practiceOpen = !hasLearn || _isLearned || widget.unlockAll;
     return Scaffold(
-      appBar: AppBar(title: Text('第 ${lesson.lessonNo} 课 ${lesson.name}')),
+      appBar: AppBar(
+        title: Text(
+          '第 ${lesson.lessonNo} 课 ${lesson.name}',
+          style: const TextStyle(fontWeight: FontWeight.w800),
+        ),
+      ),
       body: MathContentWidth(
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -411,6 +445,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
             for (final kind in steps)
               MathEntryCard(
                 key: Key('lesson-step-${kind.name}'),
+                locked: !practiceOpen,
                 leading: practiceOpen
                     ? Icons.play_circle_outline
                     : Icons.lock_outline,
@@ -466,11 +501,18 @@ class LessonLamps extends StatelessWidget {
         children: [
           Icon(
             on ? Icons.lightbulb : Icons.lightbulb_outline,
-            size: 16,
+            size: 18,
+            color: on ? LxColors.sun : LxColors.starOff,
             key: Key('lamp-$name-${on ? 'on' : 'off'}'),
           ),
           const SizedBox(width: 2),
-          Text(name, style: const TextStyle(fontSize: 13)),
+          Text(
+            name,
+            style: const TextStyle(
+              fontSize: 14,
+              color: LxColors.textSecondary,
+            ),
+          ),
         ],
       ),
     );
