@@ -7,6 +7,7 @@
   "lessons": [
     {
       "lessonId": "u1-a",
+      "goal": "学完你能用 Hello、Hi 打招呼，并说出自己的名字。",
       "screens": [
         {"type": "scene", "text": "灯灯第一天到新学校，迎面走来一位同学。怎么跟新朋友打招呼呢？"},
         {"type": "pattern", "text": "见面先说 Hello! 或者 Hi! 都是“你好”，Hi 更轻松。要分开时说 Goodbye! 或者 Bye!"},
@@ -22,6 +23,7 @@
     },
     {
       "lessonId": "u1-b",
+      "goal": "学完你能向新朋友介绍自己，并礼貌地回答。",
       "screens": [
         {"type": "scene", "text": "灯灯和新同学互相说了名字，现在想正式认识一下对方。"},
         {"type": "pattern", "text": "介绍自己时可以连着说：Hi, I'm ___. 对方也这样回应，两个人就认识了。"},
@@ -36,6 +38,7 @@
     },
     {
       "lessonId": "u1-c",
+      "goal": "学完你能说出 smile、listen、help、share 这四个词。",
       "screens": [
         {"type": "scene", "text": "朋友之间不只打招呼，还要做好朋友该做的小事。灯灯学了四个好习惯。"},
         {"type": "vocab", "text": "I smile 是我微笑，I listen 是我认真听。好朋友笑脸迎人，也愿意听别人说话。", "words": ["smile", "listen"]},

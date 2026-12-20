@@ -143,6 +143,15 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       key: Key('learn-screen-$_index'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // 每课学习目标：只在第一屏显示；课数据没写就不显示。
+        if (_index == 0 && widget.script.goal != null)
+          Card(
+            key: const Key('learn-goal'),
+            child: ListTile(
+              leading: const Icon(Icons.flag),
+              title: Text(widget.script.goal!),
+            ),
+          ),
         Text(s.text, style: t.titleMedium),
         if (s.words.isNotEmpty) ...[
           const SizedBox(height: 12),
