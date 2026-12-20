@@ -3,6 +3,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
+import 'package:shared/widgets/lx_ui.dart';
 
 import 'entry.dart';
 
@@ -18,7 +19,7 @@ class LelexueChineseApp extends StatelessWidget {
     return MaterialApp(
       title: '乐乐学 语文',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.red, useMaterial3: true),
+      theme: LxTheme.theme(),
       home: buildSubjectEntry(
         userId: UserId('standalone-preview'),
         subject: SubjectCode.chinese,
