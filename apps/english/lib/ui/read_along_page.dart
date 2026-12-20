@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/device_recorder.dart';
 import '../data/speech_player.dart';
@@ -110,45 +111,45 @@ class _ReadAlongPageState extends State<ReadAlongPage> {
     switch (_s.stage) {
       case ReadAlongStage.listenModel:
         return [
-          OutlinedButton(
+          LxButton.secondary(
             key: const Key('read-along-model'),
+            label: '听示范',
             onPressed: () => _speech.speak(_s.currentWord!),
-            child: const Text('听示范'),
           ),
-          FilledButton(
+          LxButton.primary(
             key: const Key('read-along-record'),
+            label: '开始录音',
             onPressed: _record,
-            child: const Text('开始录音'),
           ),
         ];
       case ReadAlongStage.recording:
         return [
-          FilledButton(
+          LxButton.primary(
             key: const Key('read-along-stop'),
+            label: '停止录音',
             onPressed: () => _run(_s.stopRecording),
-            child: const Text('停止录音'),
           ),
         ];
       case ReadAlongStage.playback:
         return [
-          FilledButton(
+          LxButton.primary(
             key: const Key('read-along-playback'),
+            label: '听自己的录音',
             onPressed: () => _run(_s.playBack),
-            child: const Text('听自己的录音'),
           ),
         ];
       case ReadAlongStage.selfCheck:
         return [
           const Text('听起来像示范音吗？', textAlign: TextAlign.center),
-          FilledButton(
+          LxButton.primary(
             key: const Key('read-along-ok'),
+            label: '听起来可以',
             onPressed: () => _run(() => _s.submitSelfCheck(SelfCheck.soundsOk)),
-            child: const Text('听起来可以'),
           ),
-          OutlinedButton(
+          LxButton.secondary(
             key: const Key('read-along-retry'),
+            label: '再试一次',
             onPressed: () => _run(() => _s.submitSelfCheck(SelfCheck.tryAgain)),
-            child: const Text('再试一次'),
           ),
         ];
       case ReadAlongStage.done:
