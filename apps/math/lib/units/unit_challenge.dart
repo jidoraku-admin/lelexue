@@ -2,6 +2,7 @@
 // 集齐本单元知识卡（每个有学习数据的课都学完）才开放；三档自选、不排名、
 // 不用倒计时与扣血；结束给一句「你刚才用到的道理」。不改掌握判定、星级、经验。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../build/build_judge.dart';
 import '../build/build_page.dart';
@@ -45,19 +46,35 @@ class _UnitChallengePageState extends State<UnitChallengePage> {
     final tier = _tier;
     if (tier == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('单元挑战：搭建解谜')),
+        appBar: AppBar(
+          title: const Text(
+            '单元挑战：搭建解谜',
+            style: TextStyle(fontWeight: FontWeight.w800),
+          ),
+        ),
         body: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            const Text('选一档玩吧，按自己的节奏来。'),
-            const SizedBox(height: 12),
+            const Center(child: Mascot(MascotPose.cheer, size: 120)),
+            const SizedBox(height: 8),
+            const Text(
+              '选一档玩吧，按自己的节奏来。',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: LxColors.text,
+              ),
+            ),
+            const SizedBox(height: 16),
             for (var i = 0; i < challengeTierNames.length; i++)
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: FilledButton(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: LxButton.subject(
+                  'math',
                   key: Key('challenge-tier-$i'),
+                  label: challengeTierNames[i],
                   onPressed: () => setState(() => _tier = i),
-                  child: Text(challengeTierNames[i]),
                 ),
               ),
           ],
