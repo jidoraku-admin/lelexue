@@ -1,3 +1,5 @@
+import 'back_helper.dart';
+
 import 'package:lelexue_math/unit01/unit01_loader.dart';
 
 import 'dart:io';
@@ -81,21 +83,21 @@ void main() {
         await tester.tap(find.byKey(const Key('levelup-skip')));
         await tester.pumpAndSettle();
       }
-      await tester.tap(find.text('下一题'));
+      await tapNext(tester);
       // MA-04-i：下一题前可能先播概念动画，等其播完再继续。
       await tester.pumpAndSettle();
       // MA-43-c：第 1 单元分 3 课（10、15、5 题）；每课做完回到课列表，再进下一课。
       final lessonDone = {10: 2, 25: 3, 30: 0}[i + 1];
       if (lessonDone != null) {
-        await tester.pageBack();
+        await goBack(tester);
         await tester.pumpAndSettle();
-        await tester.pageBack();
+        await goBack(tester);
         await tester.pumpAndSettle();
         if (lessonDone > 0) await enterLessonStep(tester, 1, lessonDone);
       }
     }
     expect(levelUps, 2);
-    await tester.pageBack();
+    await goBack(tester);
     await tester.pumpAndSettle();
     expect(find.text('等级 3｜经验 60'), findsOneWidget);
   });

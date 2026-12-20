@@ -1,3 +1,5 @@
+import 'back_helper.dart';
+
 import 'package:lelexue_math/unit01/unit01_loader.dart';
 
 import 'dart:io';
@@ -191,9 +193,9 @@ class Player {
       if (has('summary')) {
         r.summary = tester.widget<Text>(find.byKey(const Key('summary'))).data!;
         lesson++;
-        await tester.pageBack(); // 步骤页
+        await goBack(tester); // 步骤页
         await tester.pumpAndSettle();
-        await tester.pageBack(); // 课列表
+        await goBack(tester); // 课列表
         await tester.pumpAndSettle();
         if (lesson == 3) break;
       }
@@ -213,7 +215,7 @@ class Player {
         await wait(const Duration(milliseconds: 500));
       }
     }
-    await tester.pageBack();
+    await goBack(tester);
     await tester.pumpAndSettle();
     r.level = tester.widget<Text>(find.byKey(const Key('math-level'))).data!;
     r.log(profile.name);
