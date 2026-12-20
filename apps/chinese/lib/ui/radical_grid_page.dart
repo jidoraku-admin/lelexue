@@ -1,3 +1,4 @@
+// CH-72：外框改共通 v2 LessonScaffold，重来按钮改 LxButton。
 // CH-61-a：找字（选出偏旁一致的字），替代原「限时选择（下落）」。
 //
 // S-45-z 真人测试反馈：字从上往下移动，眼睛要一直追着看，很累。
@@ -11,6 +12,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton;
 
 import '../domain/streak.dart';
 import 'learn_page.dart';
@@ -92,17 +94,13 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('找字'),
-        leading: widget.onExit == null
-            ? null
-            : IconButton(
-                icon: const Icon(Icons.arrow_back),
-                tooltip: '返回',
-                onPressed: widget.onExit,
-              ),
-      ),
+    return LessonScaffold(
+      subject: 'chinese',
+      title: '找字',
+      phase: 1,
+      step: _engine.caughtCount,
+      total: widget.config.targets.length,
+      onClose: widget.onExit ?? () => Navigator.of(context).maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -211,10 +209,10 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
           const BackToLearnButton(kind: 'char'),
           const SizedBox(height: 8),
         ],
-        ElevatedButton(
+        LxButton.primary(
           key: const ValueKey('pick-restart'),
+          label: _engine.won ? '再玩一次' : '继续，再来一次',
           onPressed: () => setState(_begin),
-          child: Text(_engine.won ? '再玩一次' : '继续，再来一次'),
         ),
       ],
     );
