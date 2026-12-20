@@ -2,6 +2,7 @@
 import 'core/catalog.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'concept/concept_player.dart';
 import 'story/story_data.dart';
@@ -190,9 +191,9 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
           ),
         const Spacer(),
         if (_answered)
-          FilledButton(onPressed: _next, child: Text(_t('next')))
+          LxButton.primary(onPressed: _next, label: _t('next'))
         else
-          FilledButton(onPressed: _submit, child: Text(_t('confirm'))),
+          LxButton.primary(onPressed: _submit, label: _t('confirm')),
       ],
     );
   }
@@ -210,9 +211,9 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
         Text(settlementText(kind: MasteryKind.application, results: _results)),
         const SizedBox(height: 16),
         if (Navigator.canPop(context))
-          FilledButton(
+          LxButton.primary(
             onPressed: () => Navigator.of(context).pop(passed),
-            child: Text(_t('back')),
+            label: _t('back'),
           ),
       ],
     );

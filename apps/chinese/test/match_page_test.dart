@@ -124,6 +124,8 @@ void main() {
     }
 
     testWidgets('进入配对并返回', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(800, 900));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
       final exits = await pumpEntry(tester);
       expect(find.text('乐乐学·语文'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('lesson-1')));
