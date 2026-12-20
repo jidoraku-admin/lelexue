@@ -362,6 +362,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
             builder: (_) => LearnPage(
               title: '学：${widget.lesson.name}',
               lesson: learn,
+              goal: lessonGoal(widget.lesson.unitNo, widget.lesson.lessonNo),
               onLearned: () =>
                   widget.onLearned?.call(learnLessonId(widget.lesson)),
             ),

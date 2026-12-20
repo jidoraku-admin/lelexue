@@ -52,3 +52,7 @@ LessonSpec? lessonOfKnowledgePoint(String kpId) {
 /// 本课向导开场白（MA-44-a：按课给提示）；课表外返回 null（调用方回退到单元开场白）。
 String? lessonGuideOpening(int unitNo, int lessonNo) =>
     MathCatalogRegistry.current.lessonOpenings['$unitNo-$lessonNo'];
+
+/// 本课学习目标（MA-51，「学完你能……」）；目录没写则返回 null，学习页不显示。
+String? lessonGoal(int unitNo, int lessonNo) =>
+    MathCatalogRegistry.current.lessonGoals['$unitNo-$lessonNo'];
