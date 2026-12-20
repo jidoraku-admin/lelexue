@@ -101,7 +101,7 @@ class _HeatTubeAnimationState extends State<HeatTubeAnimation> {
     final scene = heatTubeScenes[_index];
     final last = _index == heatTubeScenes.length - 1;
     return Container(
-      color: const Color(0xFFFFF8EE),
+      color: LxColors.explainBg,
       padding: const EdgeInsets.all(12),
       child: Column(
         mainAxisSize: MainAxisSize.min,

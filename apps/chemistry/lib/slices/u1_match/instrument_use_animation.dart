@@ -84,7 +84,7 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
     final scene = instrumentUseScenes[_index];
     final last = _index == instrumentUseScenes.length - 1;
     return Container(
-      color: const Color(0xFFFFF8EE),
+      color: LxColors.explainBg,
       padding: const EdgeInsets.all(12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
