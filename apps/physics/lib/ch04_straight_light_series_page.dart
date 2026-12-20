@@ -6,6 +6,7 @@ import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'ch04_straight_light_observation.dart';
 import 'ch04_straight_light_observation_page.dart';
@@ -122,15 +123,13 @@ class _Ch04StraightLightSeriesPageState
         ),
         if (_roundDone)
           Material(
-            child: ElevatedButton(
+            child: LxButton.primary(
               key: const Key('light-series-next'),
               onPressed: () => setState(() {
                 _round++;
                 _roundDone = false;
               }),
-              child: Text(
-                _round == list.length - 1 ? _t('finish') : _t('next'),
-              ),
+              label: _round == list.length - 1 ? _t('finish') : _t('next'),
             ),
           ),
       ],
