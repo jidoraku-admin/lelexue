@@ -1,0 +1,231 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../domain/lesson_learn.dart';
+
+/// CH-73：一字一页生字卡。拼音、喇叭、部首、笔画数、结构、分步笔顺、释义、组词。
+/// 没有笔顺数据时回退静态大字（不报错、不显示笔顺按钮）。
+class CharCardPager extends StatefulWidget {
+  const CharCardPager({super.key, required this.cards, this.onSpeak});
+
+  final List<CharCard> cards;
+
+  /// 点喇叭时回调；没有读音资源（为空）时喇叭置灰。
+  final void Function(String char)? onSpeak;
+
+  @override
+  State<CharCardPager> createState() => _CharCardPagerState();
+}
+
+class _CharCardPagerState extends State<CharCardPager> {
+  int _i = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.cards[_i];
+    return Column(
+      key: const ValueKey('char-card-pager'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          '第 ${_i + 1} / ${widget.cards.length} 个字',
+          key: const ValueKey('char-card-index'),
+        ),
+        const SizedBox(height: 8),
+        CharCardView(
+          key: ValueKey('char-card-${c.char}'),
+          card: c,
+          onSpeak: widget.onSpeak,
+        ),
+        Row(
+          children: [
+            TextButton(
+              key: const ValueKey('char-card-prev'),
+              onPressed: _i == 0 ? null : () => setState(() => _i--),
+              child: const Text('上一字'),
+            ),
+            const Spacer(),
+            TextButton(
+              key: const ValueKey('char-card-next'),
+              onPressed: _i >= widget.cards.length - 1
+                  ? null
+                  : () => setState(() => _i++),
+              child: const Text('下一字'),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class CharCardView extends StatefulWidget {
+  const CharCardView({super.key, required this.card, this.onSpeak});
+
+  final CharCard card;
+  final void Function(String char)? onSpeak;
+
+  @override
+  State<CharCardView> createState() => _CharCardViewState();
+}
+
+class _CharCardViewState extends State<CharCardView>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ctl = AnimationController(
+    vsync: this,
+    duration: Duration(
+      milliseconds:
+          700 * (widget.card.strokes.isEmpty ? 1 : widget.card.strokes.length),
+    ),
+  );
+
+  @override
+  void dispose() {
+    _ctl.dispose();
+    super.dispose();
+  }
+
+  Widget _chip(String text, Key k) => Padding(
+    padding: const EdgeInsets.only(right: 12, bottom: 4),
+    child: Text(text, key: k, style: const TextStyle(fontSize: 15)),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.card;
+    final color = Theme.of(context).colorScheme.primary;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(
+                  c.pinyin,
+                  key: const ValueKey('char-card-pinyin'),
+                  style: const TextStyle(fontSize: 22),
+                ),
+                IconButton(
+                  key: const ValueKey('char-card-speak'),
+                  tooltip: widget.onSpeak == null ? '读音录音还没准备好' : '听读音',
+                  icon: const Icon(Icons.volume_up),
+                  onPressed: widget.onSpeak == null
+                      ? null
+                      : () => widget.onSpeak!(c.char),
+                ),
+              ],
+            ),
+            Center(
+              child: SizedBox(
+                width: 160,
+                height: 160,
+                child: c.hasStrokes
+                    ? AnimatedBuilder(
+                        key: const ValueKey('char-card-strokes'),
+                        animation: _ctl,
+                        builder: (_, _) => CustomPaint(
+                          painter: _StrokePainter(c, _ctl.value, color),
+                          child: Center(
+                            child: Opacity(
+                              opacity: 0.12,
+                              child: Text(
+                                c.char,
+                                style: const TextStyle(fontSize: 120),
+                              ),
+                            ),
+                          ),
+                        ),
+                      )
+                    : Center(
+                        child: Text(
+                          c.char,
+                          key: const ValueKey('char-card-static'),
+                          style: const TextStyle(fontSize: 120),
+                        ),
+                      ),
+              ),
+            ),
+            if (c.hasStrokes)
+              Center(
+                child: TextButton(
+                  key: const ValueKey('char-card-play'),
+                  onPressed: () => _ctl.forward(from: 0),
+                  child: const Text('看笔顺'),
+                ),
+              ),
+            Wrap(
+              children: [
+                _chip(
+                  '部首：${c.radical} ${c.radicalName}'.trim(),
+                  const ValueKey('char-card-radical'),
+                ),
+                _chip(
+                  '笔画：${c.strokeCount} 画',
+                  const ValueKey('char-card-strokecount'),
+                ),
+                _chip(
+                  '结构：${c.structure}',
+                  const ValueKey('char-card-structure'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '意思：${c.meaning}',
+              key: const ValueKey('char-card-meaning'),
+              style: const TextStyle(fontSize: 16),
+            ),
+            if (c.words.isNotEmpty)
+              Text(
+                '组词：${c.words.join('、')}',
+                key: const ValueKey('char-card-words'),
+                style: const TextStyle(fontSize: 16),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 按进度逐笔描出笔顺折线（1024 方格坐标，y 轴向上，这里翻转）。
+class _StrokePainter extends CustomPainter {
+  _StrokePainter(this.card, this.t, this.color);
+
+  final CharCard card;
+  final double t;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final n = card.strokes.length;
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    Offset map(List<double> p) =>
+        Offset(p[0] / 1024 * size.width, (900 - p[1]) / 1024 * size.height);
+    final shown = t * n;
+    for (var k = 0; k < n && k < shown.ceil(); k++) {
+      final pts = card.strokes[k];
+      if (pts.length < 2) continue;
+      final frac = (shown - k).clamp(0.0, 1.0);
+      final path = Path()..moveTo(map(pts[0]).dx, map(pts[0]).dy);
+      final segs = pts.length - 1;
+      for (var s = 0; s < segs; s++) {
+        final lo = s / segs, hi = (s + 1) / segs;
+        if (frac <= lo) break;
+        final f = ((frac - lo) / (hi - lo)).clamp(0.0, 1.0);
+        final e = Offset.lerp(map(pts[s]), map(pts[s + 1]), f)!;
+        path.lineTo(e.dx, e.dy);
+      }
+      canvas.drawPath(path, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_StrokePainter old) => old.t != t || old.card != card;
+}

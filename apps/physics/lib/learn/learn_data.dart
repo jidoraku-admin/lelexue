@@ -44,10 +44,17 @@ class LearnScreen {
 }
 
 class LearnLesson {
-  const LearnLesson({required this.lessonId, required this.screens});
+  const LearnLesson({
+    required this.lessonId,
+    required this.screens,
+    this.goal,
+  });
 
   final String lessonId;
   final List<LearnScreen> screens;
+
+  /// 本课学习目标（「学完你能……」，原创短句）；缺省为 null，不显示。
+  final String? goal;
 
   /// 本节要点（最后一屏 keypoints）；没有则为空。
   List<String> get keyPoints {
@@ -58,6 +65,11 @@ class LearnLesson {
   }
 }
 
+String? _goal(Object? v) {
+  final t = v is String ? v.trim() : '';
+  return t.isEmpty ? null : t;
+}
+
 /// 解析一章学习数据；格式不对抛 [FormatException]。
 List<LearnLesson> parseLearnChapter(String raw) {
   try {
@@ -66,6 +78,7 @@ List<LearnLesson> parseLearnChapter(String raw) {
       for (final l in m['lessons'] as List)
         LearnLesson(
           lessonId: (l as Map<String, dynamic>)['lessonId'] as String,
+          goal: _goal(l['goal']),
           screens: [
             for (final s in l['screens'] as List)
               _parseScreen(s as Map<String, dynamic>),
