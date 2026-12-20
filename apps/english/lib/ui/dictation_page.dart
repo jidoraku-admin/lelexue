@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/dictation_store.dart';
 import '../data/english_assets.dart';
@@ -117,10 +118,10 @@ class _DictationPageState extends State<DictationPage> {
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: 16),
-            FilledButton(
+            LxButton.primary(
               key: const Key('dictation-back'),
+              label: '返回',
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('返回'),
             ),
           ],
         ),
@@ -138,26 +139,26 @@ class _DictationPageState extends State<DictationPage> {
               alignment: WrapAlignment.center,
               spacing: 12,
               children: [
-                OutlinedButton.icon(
+                LxButton.secondary(
                   key: const Key('dictation-replay'),
-                  icon: const Icon(Icons.volume_up),
-                  label: const Text('再听一遍'),
+                  expand: false,
+                  label: '再听一遍',
                   onPressed: () => _speech.speak(c.text),
                 ),
-                OutlinedButton.icon(
+                LxButton.secondary(
                   key: const Key('dictation-slow'),
-                  icon: const Icon(Icons.slow_motion_video),
-                  label: const Text('慢速听'),
+                  expand: false,
+                  label: '慢速听',
                   onPressed: () => _speech.speakSlow(c.text),
                 ),
               ],
             ),
             const SizedBox(height: 24),
             if (!_flipped)
-              FilledButton(
+              LxButton.primary(
                 key: const Key('dictation-flip'),
+                label: '翻卡',
                 onPressed: () => setState(() => _flipped = true),
-                child: const Text('翻卡'),
               )
             else ...[
               Card(
@@ -180,15 +181,17 @@ class _DictationPageState extends State<DictationPage> {
                 alignment: WrapAlignment.center,
                 spacing: 12,
                 children: [
-                  FilledButton.tonal(
+                  LxButton.primary(
                     key: const Key('dictation-right'),
+                    expand: false,
+                    label: '我写对了',
                     onPressed: () => _answer(false),
-                    child: const Text('我写对了'),
                   ),
-                  FilledButton.tonal(
+                  LxButton.secondary(
                     key: const Key('dictation-retry'),
+                    expand: false,
+                    label: '再练一次',
                     onPressed: () => _answer(true),
-                    child: const Text('再练一次'),
                   ),
                 ],
               ),
