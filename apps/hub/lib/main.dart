@@ -3,6 +3,8 @@ import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared/widgets/ui_kit.dart';
+import 'package:shared/widgets/lx_ui.dart';
+import 'package:shared/widgets/mascot.dart';
 
 import 'package:shared/daily_task/daily_task.dart';
 import 'package:shared/growth/growth_summary.dart';
@@ -112,7 +114,14 @@ class HubApp extends StatelessWidget {
         }
         return MaterialPageRoute(
           settings: settings,
-          builder: (_) => const Scaffold(body: Center(child: Text('页面不存在'))),
+          builder: (ctx) => Scaffold(
+            body: LxEmptyState(
+              message: '页面不存在',
+              illustration: const Mascot(MascotPose.lost, size: 160),
+              actionLabel: '回首页',
+              onAction: () => Navigator.of(ctx).popUntil((r) => r.isFirst),
+            ),
+          ),
         );
       },
     );
@@ -183,85 +192,157 @@ class _HubHomePageState extends State<HubHomePage> {
     ));
   }
 
+  String _greeting() {
+    final h = DateTime.now().hour;
+    if (h < 11) return '早上好，今天也来学一点吧';
+    if (h < 18) return '下午好，来学一点吧';
+    return '晚上好，学一点就休息吧';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('乐乐学'),
-        actions: [
-          IconButton(
+      backgroundColor: LxColors.background,
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final columns = UiTokens.gridColumns(constraints.maxWidth);
+            return UiContentFrame(
+              child: ListenableBuilder(
+                listenable: _tasks,
+                builder: (context, _) => ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  children: [
+                    _topBar(context),
+                    const SizedBox(height: 12),
+                    _greetingBanner(context),
+                    const SizedBox(height: 20),
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 10),
+                      child: Text('我的科目',
+                          style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              color: LxColors.text)),
+                    ),
+                    _subjectGrid(context, columns),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  /// §5.1-1 顶栏：左标志（吉祥物头像 + 字标），右「成长」「我」图标钮。
+  Widget _topBar(BuildContext context) => Row(
+        children: [
+          const Expanded(
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: LelexueLogo(height: 40),
+            ),
+          ),
+          LxIconButton(
+            icon: Icons.emoji_events_outlined,
             tooltip: '我的成长',
-            icon: const Icon(Icons.emoji_events_outlined),
             onPressed: () => Navigator.of(context).pushNamed('/growth'),
           ),
           HubAccountActions(auth: widget.auth),
         ],
+      );
+
+  /// §5.1-2 问候横幅：浅橙渐变大卡，吉祥物 + 问候，内嵌今日小任务。
+  Widget _greetingBanner(BuildContext context) {
+    final loggedOut = _tasks.view == DailyTaskView.loggedOut;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFFFE9D6), Color(0xFFFFF4E8)],
+        ),
+        borderRadius: BorderRadius.circular(24),
       ),
-      // 整页纵向滚动：今日小任务卡在上，五科入口在下（ui-layout-visual.md §3）。
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final columns = UiTokens.gridColumns(constraints.maxWidth);
-          return UiContentFrame(
-            child: ListenableBuilder(
-              listenable: _tasks,
-              builder: (context, _) => ListView(
-                children: [
-                  DailyTaskCard(
-                    controller: _tasks,
-                    onLogin: () =>
-                        Navigator.of(context).push(MaterialPageRoute<void>(
-                      builder: (_) => SubjectLoginPage(
-                          auth: widget.auth, subjectName: '乐乐学'),
-                    )),
-                    onStart: _startTask,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Mascot(loggedOut ? MascotPose.hello : MascotPose.cheer,
+                  size: 72),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 14, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
                   ),
-                  GridView.count(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    padding: const EdgeInsets.all(UiTokens.pagePadding),
-                    crossAxisCount: columns,
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
-                    childAspectRatio: 1.3,
-                    children: [
-                      for (final m in subjectRegistry)
-                        _subjectCard(
-                          context,
-                          m,
-                          showDot: _tasks.view == DailyTaskView.hasTask &&
-                              _tasks.offer?.subject == m.code,
-                        ),
-                    ],
-                  ),
-                ],
+                  child: Text(_greeting(),
+                      key: const Key('hub-greeting'),
+                      style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          color: LxColors.text)),
+                ),
               ),
-            ),
-          );
-        },
+            ],
+          ),
+          if (_tasks.view != DailyTaskView.loading &&
+              _tasks.view != DailyTaskView.hidden)
+            const SizedBox(height: 12),
+          DailyTaskCard(
+            controller: _tasks,
+            onLogin: () => Navigator.of(context).push(MaterialPageRoute<void>(
+              builder: (_) =>
+                  SubjectLoginPage(auth: widget.auth, subjectName: '乐乐学'),
+            )),
+            onStart: _startTask,
+          ),
+        ],
       ),
+    );
+  }
+
+  /// §5.1-4 学科卡：窄屏 2 列（第五张整行宽），宽屏 3 列。
+  Widget _subjectGrid(BuildContext context, int columns) {
+    final cards = [
+      for (final m in subjectRegistry)
+        _subjectCard(
+          context,
+          m,
+          showDot: _tasks.view == DailyTaskView.hasTask &&
+              _tasks.offer?.subject == m.code,
+        ),
+    ];
+    return GridView.count(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      crossAxisCount: columns,
+      crossAxisSpacing: 12,
+      mainAxisSpacing: 12,
+      childAspectRatio: 1.3,
+      children: cards,
     );
   }
 }
 
-/// 每个学科的图标与颜色（仅用于入口卡片的视觉区分）。
-const Map<String, (IconData, Color)> _subjectStyle = {
-  'english': (Icons.translate, Colors.indigo),
-  'math': (Icons.calculate, Colors.teal),
-  'chinese': (Icons.menu_book, Colors.deepOrange),
-  'physics': (Icons.bolt, Colors.blue),
-  'chemistry': (Icons.science, Colors.green),
-};
-
 Widget _subjectCard(BuildContext context, SubjectModule module,
     {bool showDot = false}) {
-  final style = _subjectStyle[module.code.wireName];
-  return SubjectCard(
-    showDot: showDot,
+  final code = module.code.wireName;
+  return SubjectGradientCard(
+    subject: code,
     name: module.displayName,
-    icon: style?.$1 ?? Icons.school,
-    color: style?.$2 ?? Theme.of(context).colorScheme.primary,
-    onTap: () =>
-        Navigator.of(context).pushNamed('/subjects/${module.code.wireName}'),
+    subtitle: showDot ? '今日小任务' : null,
+    illustration: kSubjectIllustrationCodes.contains(code)
+        ? SubjectIllustration(code, size: 64)
+        : null,
+    onTap: () => Navigator.of(context).pushNamed('/subjects/$code'),
   );
 }
 
