@@ -5,6 +5,7 @@ import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/domain/learn_script.dart';
 import 'package:lelexue_english/ui/learn_flow_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 void main() {
   final scripts = parseLearnScripts(
@@ -47,7 +48,7 @@ void main() {
     await pump(t, onDone: () => done++);
     expect(find.byKey(const Key('learn-screen-0')), findsOneWidget);
     expect(
-      t.widget<OutlinedButton>(find.byKey(const Key('learn-prev'))).onPressed,
+      t.widget<LxButton>(find.byKey(const Key('learn-prev'))).onPressed,
       isNull,
     );
     await t.tap(find.byKey(const Key('learn-next')));
@@ -59,7 +60,7 @@ void main() {
     await toCheck(t);
     // 小检查未答前不能进下一屏
     expect(
-      t.widget<FilledButton>(find.byKey(const Key('learn-next'))).onPressed,
+      t.widget<LxButton>(find.byKey(const Key('learn-next'))).onPressed,
       isNull,
     );
     final c = scripts[1]!.screens.last.check!;
@@ -85,7 +86,7 @@ void main() {
     await t.tap(find.byKey(Key('learn-option-$wrong')));
     await t.pump();
     expect(
-      t.widget<FilledButton>(find.byKey(const Key('learn-next'))).onPressed,
+      t.widget<LxButton>(find.byKey(const Key('learn-next'))).onPressed,
       isNotNull,
     );
   });
