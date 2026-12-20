@@ -216,13 +216,16 @@ class _LessonListPageState extends State<LessonListPage> {
             title: Text(d == null ? '' : '${d.unit.code} ${d.unit.title}'),
             actions: [
               if (d != null && d.scripts.isNotEmpty)
-                TextButton(
+                LxButton.secondary(
                   key: const ValueKey<String>('open-knowledge-album'),
+                  label: _albumLabel(d),
+                  expand: false,
                   onPressed: () => _openAlbum(d),
-                  child: Text(_albumLabel(d)),
                 ),
-              TextButton(
+              LxButton.secondary(
                 key: const ValueKey<String>('open-unit-overview'),
+                label: '单元总览',
+                expand: false,
                 onPressed: () async {
                   await Navigator.of(context).push<void>(
                     MaterialPageRoute(
@@ -234,7 +237,6 @@ class _LessonListPageState extends State<LessonListPage> {
                   );
                   if (mounted) _reload();
                 },
-                child: const Text('单元总览'),
               ),
             ],
           ),
