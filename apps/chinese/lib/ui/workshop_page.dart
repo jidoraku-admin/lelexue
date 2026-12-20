@@ -3,6 +3,7 @@
 // 收尾给一句「你刚才用到的道理」。不用倒计时、扣血、公开排行（0043 视觉健康）。
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LxButton;
 
 import '../domain/radical_pick_session.dart';
 import '../domain/workshop.dart';
@@ -111,10 +112,10 @@ class _WorkshopPageState extends State<WorkshopPage> {
                     for (final t in WorkshopTier.values)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 12),
-                        child: FilledButton(
+                        child: LxButton.primary(
                           key: ValueKey('tier-${t.name}'),
+                          label: workshopTierLabel(t),
                           onPressed: () => _start(t),
-                          child: Text(workshopTierLabel(t)),
                         ),
                       ),
                   ],
@@ -187,10 +188,10 @@ class _WorkshopPageState extends State<WorkshopPage> {
                       ),
                       if (_wrong.isNotEmpty) ...[
                         const SizedBox(height: 16),
-                        FilledButton(
+                        LxButton.secondary(
                           key: const ValueKey('workshop-recycle'),
+                          label: '错题回收小关（${_wrong.length} 道）',
                           onPressed: _startRecycle,
-                          child: Text('错题回收小关（${_wrong.length} 道）'),
                         ),
                       ],
                     ],
