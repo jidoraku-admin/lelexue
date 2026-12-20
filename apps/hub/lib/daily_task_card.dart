@@ -8,6 +8,7 @@ import 'package:shared/core/user_id.dart';
 import 'package:shared/daily_task/daily_task.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/ui_kit.dart';
+import 'package:shared/widgets/lx_ui.dart';
 
 import 'registry.dart';
 
@@ -256,7 +257,7 @@ class DailyTaskCard extends StatelessWidget {
           case DailyTaskView.hidden:
             return const SizedBox.shrink();
           case DailyTaskView.loggedOut:
-            return _wrap(TaskCard(
+            return _wrap(HubTaskCard(
               state: TaskCardState.signedOut,
               title: '',
               headingKey: const Key('daily-task-logged-out'),
@@ -265,7 +266,7 @@ class DailyTaskCard extends StatelessWidget {
             ));
           case DailyTaskView.hasTask:
             final o = controller.offer!;
-            return _wrap(TaskCard(
+            return _wrap(HubTaskCard(
               state: TaskCardState.available,
               title: o.title,
               minutes: o.estimatedMinutes,
@@ -283,7 +284,7 @@ class DailyTaskCard extends StatelessWidget {
             ));
           case DailyTaskView.done:
             final names = controller.lastDone?.learnedNames ?? const [];
-            return _wrap(TaskCard(
+            return _wrap(HubTaskCard(
               state: TaskCardState.done,
               title: '',
               headingKey: const Key('daily-task-done'),
@@ -299,8 +300,123 @@ class DailyTaskCard extends StatelessWidget {
     );
   }
 
-  Widget _wrap(Widget card) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-        child: card,
-      );
+  Widget _wrap(Widget card) => card;
+}
+
+/// 视觉 v2（§5.1）：白卡内「进度环 + 任务说明 + 一个主按钮」，放在问候横幅里。
+/// 进度环显示今日已完成/总数（一组即一个任务：0/1 或 1/1）。
+class HubTaskCard extends StatelessWidget {
+  const HubTaskCard({
+    super.key,
+    required this.state,
+    required this.title,
+    required this.onPressed,
+    this.minutes = 5,
+    this.headingKey,
+    this.buttonKey,
+    this.extra,
+  });
+
+  final TaskCardState state;
+  final String title;
+  final VoidCallback? onPressed;
+  final int minutes;
+  final Key? headingKey;
+  final Key? buttonKey;
+  final Widget? extra;
+
+  @override
+  Widget build(BuildContext context) {
+    final (heading, button) = switch (state) {
+      TaskCardState.available => (title, '开始'),
+      TaskCardState.done => ('今天完成了', '再来一组'),
+      TaskCardState.signedOut => ('登录后开始今天的小任务', '登录'),
+    };
+    final done = state == TaskCardState.done;
+    final secondary = done;
+    return LxCard(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              if (state != TaskCardState.signedOut) ...[
+                TaskProgressRing(done: done ? 1 : 0, total: 1),
+                const SizedBox(width: 16),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(heading,
+                        key: headingKey,
+                        style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                            color: LxColors.text)),
+                    if (state == TaskCardState.available)
+                      Text('约 $minutes 分钟',
+                          style: const TextStyle(
+                              fontSize: 14, color: LxColors.textSecondary)),
+                    ?extra,
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          if (secondary)
+            LxButton.secondary(
+                key: buttonKey, label: button, onPressed: onPressed)
+          else
+            LxButton.primary(
+                key: buttonKey, label: button, onPressed: onPressed),
+        ],
+      ),
+    );
+  }
+}
+
+/// 今日任务进度环（橙色，静态，不做动画）。
+class TaskProgressRing extends StatelessWidget {
+  const TaskProgressRing({super.key, required this.done, required this.total, this.size = 56});
+
+  final int done;
+  final int total;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final ratio = total <= 0 ? 0.0 : (done / total).clamp(0.0, 1.0);
+    return Semantics(
+      label: '今日任务 $done / $total',
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            SizedBox(
+              width: size,
+              height: size,
+              child: CircularProgressIndicator(
+                value: ratio,
+                strokeWidth: 6,
+                backgroundColor: const Color(0xFFFFE3CC),
+                valueColor: const AlwaysStoppedAnimation(Color(0xFFE8650F)),
+              ),
+            ),
+            ExcludeSemantics(
+              child: Text('$done/$total',
+                  style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                      color: LxColors.text)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

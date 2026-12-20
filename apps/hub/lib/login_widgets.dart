@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/lx_ui.dart';
+import 'package:shared/widgets/mascot.dart';
 
 import 'auth.dart';
 
@@ -143,44 +145,45 @@ class _LoginFormState extends State<LoginForm> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextField(
+        // §5.2：圆角填充输入框，左侧图标；错误在框下方一行，不弹窗。
+        KeyedSubtree(
           key: const Key('login-name'),
-          controller: _name,
-          decoration: const InputDecoration(labelText: '登录名'),
+          child: LxTextField(
+            controller: _name,
+            hint: '登录名',
+            icon: Icons.person_outline,
+          ),
         ),
-        TextField(
+        const SizedBox(height: 12),
+        KeyedSubtree(
           key: const Key('login-password'),
-          controller: _password,
-          obscureText: true,
-          decoration: const InputDecoration(labelText: '口令'),
-          onSubmitted: (_) => _busy ? null : _submit(),
+          child: LxTextField(
+            controller: _password,
+            hint: '口令',
+            icon: Icons.lock_outline,
+            obscureText: true,
+          ),
         ),
         if (_error != null)
           Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Text(
-              _error!,
-              key: const Key('login-error'),
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
+            padding: const EdgeInsets.only(top: 6, left: 4),
+            child: Text(_error!,
+                key: const Key('login-error'),
+                style: const TextStyle(fontSize: 14, color: LxColors.error)),
           ),
         const SizedBox(height: 16),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            if (widget.onCancel != null)
-              TextButton(
-                onPressed: _busy ? null : widget.onCancel,
-                child: const Text('取消'),
-              ),
-            const SizedBox(width: 8),
-            FilledButton(
-              key: const Key('login-submit'),
-              onPressed: _busy ? null : _submit,
-              child: Text(_busy ? '登录中' : '登录'),
-            ),
-          ],
+        LxButton.primary(
+          key: const Key('login-submit'),
+          label: _busy ? '登录中' : '登录',
+          onPressed: _busy ? null : _submit,
         ),
+        if (widget.onCancel != null) ...[
+          const SizedBox(height: 8),
+          LxButton.secondary(
+            label: '取消',
+            onPressed: _busy ? null : widget.onCancel,
+          ),
+        ],
       ],
     );
   }
@@ -208,42 +211,56 @@ class _SubjectLoginPageState extends State<SubjectLoginPage> {
   @override
   Widget build(BuildContext context) {
     final parent = _type == 'parent';
-    final theme = Theme.of(context);
     return Scaffold(
+      backgroundColor: LxColors.background,
       appBar: AppBar(title: Text(widget.subjectName)),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 360),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  parent ? '家长登录' : '学生登录',
-                  key: const Key('subject-login-title'),
-                  style: theme.textTheme.headlineSmall,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '登录后进入${widget.subjectName}',
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+            constraints: const BoxConstraints(maxWidth: 400),
+            child: LxCard(
+              large: true,
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Center(child: Mascot(MascotPose.hello, size: 120)),
+                  const SizedBox(height: 8),
+                  const Text('欢迎来到乐乐学',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w800,
+                          color: LxColors.text)),
+                  const SizedBox(height: 4),
+                  Text(
+                    parent ? '家长登录' : '学生登录',
+                    key: const Key('subject-login-title'),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        fontSize: 16, color: LxColors.textSecondary),
                   ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 16),
-                LoginForm(key: ValueKey(_type), auth: widget.auth, type: _type),
-                const SizedBox(height: 8),
-                TextButton(
-                  key: const Key('subject-login-switch'),
-                  onPressed: () =>
-                      setState(() => _type = parent ? 'student' : 'parent'),
-                  child: Text(parent ? '改用学生登录' : '家长入口'),
-                ),
-              ],
+                  const SizedBox(height: 2),
+                  Text(
+                    '登录后进入${widget.subjectName}',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        fontSize: 14, color: LxColors.textSecondary),
+                  ),
+                  const SizedBox(height: 16),
+                  LoginForm(
+                      key: ValueKey(_type), auth: widget.auth, type: _type),
+                  const SizedBox(height: 8),
+                  TextButton(
+                    key: const Key('subject-login-switch'),
+                    onPressed: () =>
+                        setState(() => _type = parent ? 'student' : 'parent'),
+                    child: Text(parent ? '改用学生登录' : '家长入口'),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -266,6 +283,7 @@ class HubAccountActions extends StatelessWidget {
       builder: (context, _) {
         final s = auth.session;
         if (s == null) {
+          // 未登录：「登录」小按钮 + 「我」图标钮；家长入口移入「我」（§5.1-5）。
           return Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -274,10 +292,32 @@ class HubAccountActions extends StatelessWidget {
                 onPressed: () => showLoginDialog(context, auth, 'student'),
                 child: const Text('登录'),
               ),
-              TextButton(
-                key: const Key('login-parent'),
-                onPressed: () => showLoginDialog(context, auth, 'parent'),
-                child: const Text('家长入口'),
+              LxIconButton(
+                key: const Key('me-entry'),
+                icon: Icons.person_outline,
+                tooltip: '我',
+                onPressed: () => showModalBottomSheet<void>(
+                  context: context,
+                  builder: (sheetContext) => SafeArea(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          LxButton.secondary(
+                            key: const Key('login-parent'),
+                            label: '家长入口',
+                            onPressed: () {
+                              Navigator.of(sheetContext).pop();
+                              showLoginDialog(context, auth, 'parent');
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ],
           );
@@ -285,7 +325,7 @@ class HubAccountActions extends StatelessWidget {
         return PopupMenuButton<String>(
           key: const Key('me-menu'),
           tooltip: '我',
-          icon: const Icon(Icons.account_circle_outlined),
+          icon: const Icon(Icons.person_outline, color: LxColors.text),
           onSelected: (v) {
             if (v == 'logout') auth.logout();
           },
