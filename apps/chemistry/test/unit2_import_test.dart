@@ -1,3 +1,4 @@
+import 'package:shared/widgets/widgets.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/chemistry.dart';
@@ -16,7 +17,7 @@ Future<void> _waitLoaded(WidgetTester tester) async {
       () => Future<void>.delayed(const Duration(milliseconds: 50)),
     );
     await tester.pump(const Duration(milliseconds: 100));
-    if (find.byType(CircularProgressIndicator).evaluate().isEmpty) break;
+    if (find.byType(LxSkeleton).evaluate().isEmpty) break;
   }
   await tester.pumpAndSettle();
 }
@@ -64,7 +65,7 @@ void main() {
     await findInEntry(tester, find.text('迁移 3★ · 氧气的收集'));
     await tester.tap(find.text('迁移 3★ · 氧气的收集'));
     await tester.pumpAndSettle();
-    expect(find.text('U2 迁移 氧气的收集'), findsOneWidget);
+    expect(find.text('U2 迁移 氧气的收集 · 练'), findsOneWidget);
     expect(find.byKey(const Key('guide-opening')), findsOneWidget);
   });
 }
