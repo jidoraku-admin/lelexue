@@ -81,7 +81,7 @@ class _BeakerFixAnimationState extends State<BeakerFixAnimation> {
     final scene = beakerFixScenes[_index];
     final last = _index == beakerFixScenes.length - 1;
     return Container(
-      color: const Color(0xFFFFF8EE),
+      color: LxColors.explainBg,
       padding: const EdgeInsets.all(12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
