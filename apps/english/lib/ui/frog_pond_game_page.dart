@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
@@ -208,9 +209,9 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
                       if (round.bestStreak >= 2)
                         Text('最高连击 ${round.bestStreak} 次'),
                       const SizedBox(height: 12),
-                      FilledButton(
+                      LxButton.primary(
+                        label: '再玩一局',
                         onPressed: () => _start(unit),
-                        child: const Text('再玩一局'),
                       ),
                     ],
                   ),
@@ -246,7 +247,7 @@ class _IntroPanel extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
-            FilledButton(onPressed: onStart, child: const Text('开始')),
+            LxButton.primary(label: '开始', onPressed: onStart),
           ],
         ),
       ),
