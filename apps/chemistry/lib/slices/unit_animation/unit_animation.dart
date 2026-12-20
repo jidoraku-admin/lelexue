@@ -170,7 +170,7 @@ class _UnitAnimationState extends State<UnitAnimation> {
                     shape: BoxShape.circle,
                     color: i <= _index
                         ? const Color(0xFF5BA4D9)
-                        : const Color(0xFFE0E0E0),
+                        : LxColors.starOff,
                   ),
                 ),
             ],

@@ -117,7 +117,7 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
                   decoration: BoxDecoration(
                     color: (last || i < _index)
                         ? const Color(0xFF5BA4D9)
-                        : const Color(0xFFE0E0E0),
+                        : LxColors.starOff,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
