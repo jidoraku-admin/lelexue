@@ -53,7 +53,13 @@ class _Student {
   }
 
   Future<void> back() async {
-    await t.pageBack();
+    // 课内外框（CH-72）顶栏是 ✕（lesson-close），其余页面仍是返回箭头。
+    final close = find.byKey(const Key('lesson-close'));
+    if (close.evaluate().isNotEmpty) {
+      await t.tap(close);
+    } else {
+      await t.pageBack();
+    }
     await t.pumpAndSettle();
   }
 
