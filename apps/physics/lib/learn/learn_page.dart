@@ -111,6 +111,18 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                   key: const Key('learn-progress'),
                 ),
                 const SizedBox(height: 12),
+                if (_i == 0 && widget.lesson.goal != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Text(
+                      widget.lesson.goal!,
+                      key: const Key('learn-goal'),
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
                 if (_replayHint)
                   Text(tx['replayHint'], key: const Key('learn-replay-hint')),
                 Expanded(child: SingleChildScrollView(child: _body(s, tx))),
