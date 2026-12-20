@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/error_explanation.dart';
-import 'package:lelexue_english/domain/error_explanation_content.dart';
 import 'package:lelexue_english/domain/immediate_feedback.dart';
 import 'package:lelexue_english/domain/knowledge_points.dart';
 
@@ -12,7 +11,14 @@ void main() {
       correct: false,
       explanation: '早上用 Good morning。',
       knowledgePoint: kp,
-      bank: unit1ErrorExplanationBank,
+      bank: ErrorExplanationBank({
+        ErrorKind.wordChoice: ErrorExplanation(
+          kind: ErrorKind.wordChoice,
+          rule: '看时间选问候。',
+          correctUsage: 'Good morning.',
+          whyWrong: '词和时间对不上。',
+        ),
+      }),
       errorKind: ErrorKind.wordChoice,
     );
     expect(f.correct, false);

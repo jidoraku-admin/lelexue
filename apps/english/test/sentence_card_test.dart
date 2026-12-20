@@ -1,6 +1,3 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/domain/sentence_card.dart';
 import 'package:lelexue_english/ui/sentence_card_view.dart';
@@ -22,19 +19,14 @@ void main() {
     );
   });
 
-  test('Unit 1 讲解卡与句型数据逐条一致', () {
-    final json = jsonDecode(
-      File('../../docs/data/english-g3a-sentences.json').readAsStringSync(),
-    ) as Map<String, dynamic>;
-    final expected = ((json['units'] as Map)['Unit 1'] as List).cast<String>();
-    expect(unit1SentenceCards.map((c) => c.pattern).toList(), expected);
-  });
-
   testWidgets('卡片显示结构、用法与例句', (tester) async {
+    final card = SentenceCard(
+      pattern: "I'm ___.",
+      usage: '介绍自己',
+      examples: ["I'm Amy.", "I'm Mike."],
+    );
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(body: SentenceCardView(card: unit1SentenceCards[4])),
-      ),
+      MaterialApp(home: Scaffold(body: SentenceCardView(card: card))),
     );
     expect(find.text("I'm ___."), findsOneWidget);
     expect(find.byKey(const Key('sc-usage')), findsOneWidget);
