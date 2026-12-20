@@ -1,5 +1,6 @@
 // 第三章「熔化和凝固」观测关页面：先预测，再逐分钟画曲线，看完后对照。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'core/catalog.dart';
 
@@ -52,12 +53,12 @@ class _Ch03MeltingObservationPageState
             spacing: 8,
             children: [
               for (final t in MeltTrend.values)
-                OutlinedButton(
+                LxButton.secondary(
                   key: Key('melt-predict-${t.name}'),
                   onPressed: _prediction != null
                       ? null
                       : () => setState(() => _prediction = t),
-                  child: Text(_t(t.textKey)),
+                  label: _t(t.textKey),
                 ),
             ],
           ),
@@ -66,12 +67,12 @@ class _Ch03MeltingObservationPageState
             Text(
               _t('predictionTemplate').replaceAll('{label}', _t(_prediction!.textKey)),
             ),
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('melt-step'),
               onPressed: _seenAll || _compared
                   ? null
                   : () => setState(() => _minute++),
-              child: Text(_t('step')),
+              label: _t('step'),
             ),
             Text(
               _t('minuteTemplate')
@@ -91,7 +92,7 @@ class _Ch03MeltingObservationPageState
                 ),
               ),
             ),
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('melt-compare'),
               onPressed: _seenAll && !_compared
                   ? () {
@@ -101,7 +102,7 @@ class _Ch03MeltingObservationPageState
                       );
                     }
                   : null,
-              child: Text(_t('compare')),
+              label: _t('compare'),
             ),
             if (_compared) ...[
               if (c.plateau != null) Text(_t('plateau')),
