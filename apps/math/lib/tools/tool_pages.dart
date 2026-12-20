@@ -4,7 +4,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-import 'package:shared/widgets/widgets.dart' show LxColors, LxTheme;
+import 'package:shared/widgets/widgets.dart'
+    show LxCard, LxColors, LxEmptyState, LxTheme;
 
 import '../layout/math_layout.dart' show mathAppBar;
 import '../units/unit_manifest.dart';
@@ -282,10 +283,26 @@ class ReviewBook extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (names.isEmpty) {
-      return const Center(child: Text('还没有已掌握的知识点，继续闯关吧！'));
+      return const LxEmptyState(message: '还没有已掌握的知识点，继续闯关吧！');
     }
     return ListView(
-      children: [for (final n in names) ListTile(title: Text(n))],
+      padding: const EdgeInsets.all(16),
+      children: [
+        for (final n in names)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 5),
+            child: LxCard(
+              padding: const EdgeInsets.all(12),
+              child: Text(
+                n,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
