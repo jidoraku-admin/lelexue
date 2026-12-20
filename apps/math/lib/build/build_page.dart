@@ -8,6 +8,7 @@ import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'block_scene.dart';
 import 'build_judge.dart';
@@ -29,13 +30,16 @@ class BuildPracticeLoader extends StatelessWidget {
       future: loadSource(),
       builder: (context, snap) {
         if (snap.hasError) {
-          return const Center(
-            key: Key('build-load-error'),
-            child: Text('搭建题暂时打不开，先去做选择题吧。'),
+          return mathLoadFrame(
+            context,
+            Center(key: Key('build-load-error'), child: Text('搭建题暂时打不开，先去做选择题吧。')),
           );
         }
         if (!snap.hasData) {
-          return const Center(child: CircularProgressIndicator());
+          return mathLoadFrame(
+            context,
+            const Center(child: CircularProgressIndicator()),
+          );
         }
         return BuildPracticePage(
           items: parseBuildItems(snap.data!),
