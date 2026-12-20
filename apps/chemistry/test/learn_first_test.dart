@@ -1,3 +1,4 @@
+import 'package:shared/widgets/widgets.dart';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -123,7 +124,7 @@ void main() {
     expect(find.byKey(const Key('learn-check-wrong')), findsOneWidget);
     expect(
       tester
-          .widget<ElevatedButton>(find.byKey(const Key('learn-next')))
+          .widget<LxButton>(find.byKey(const Key('learn-next')))
           .onPressed,
       isNull,
     );
@@ -316,6 +317,8 @@ void main() {
         home: LearnPage(lesson: lesson, title: 't', progress: progress),
       ),
     );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('learn-open-labdemo')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('learn-open-labdemo')));
     await tester.pumpAndSettle();

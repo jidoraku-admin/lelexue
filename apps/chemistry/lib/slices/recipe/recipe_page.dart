@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../../content/recipe_data.dart';
 import '../../learn/challenge_progress.dart';
@@ -90,39 +91,37 @@ class _RecipePageState extends State<RecipePage> {
   @override
   Widget build(BuildContext context) {
     final r = widget.recipe;
-    return Scaffold(
-      appBar: AppBar(title: Text(_recycle ? '错题回收 · ${r.title}' : r.title)),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: _tier == null
-            ? _buildTierChoice(r)
-            : _done
-            ? _buildDone(r)
-            : _buildStep(),
-      ),
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: _recycle ? '错题回收 · ${r.title}' : r.title,
+      phase: 2,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: _tier == null
+          ? _buildTierChoice(r)
+          : _done
+          ? _buildDone(r)
+          : _buildStep(),
     );
   }
 
   Widget _buildTierChoice(Recipe r) {
     return ListView(
       children: [
-        Text(r.intro, key: const Key('recipe-intro')),
+        LxCard(child: Text(r.intro, key: const Key('recipe-intro'))),
         const SizedBox(height: 12),
         const Text('选一档（自选，不排名）：'),
         const SizedBox(height: 8),
         for (final t in RecipeTier.values)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: ElevatedButton(
+            child: LxButton.subject(
+              'chemistry',
               key: Key('recipe-tier-${t.name}'),
+              label: t.label,
               onPressed: () => setState(() {
                 _tier = t;
                 _hintShown = t == RecipeTier.basic;
               }),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(t.label),
-              ),
             ),
           ),
       ],
@@ -143,18 +142,22 @@ class _RecipePageState extends State<RecipePage> {
           Text('上一步：$_lastWhy', key: const Key('recipe-last-why')),
         ],
         const SizedBox(height: 12),
-        Text(
-          s.prompt,
-          key: const Key('recipe-prompt'),
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        LxCard(
+          large: true,
+          child: Text(
+            s.prompt,
+            key: const Key('recipe-prompt'),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
         ),
         const SizedBox(height: 12),
         for (final o in _options(s, _index))
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: OutlinedButton(
-              onPressed: () => _pick(s, o),
-              child: Align(alignment: Alignment.centerLeft, child: Text(o)),
+            padding: const EdgeInsets.only(bottom: 12),
+            child: ChoiceTile(
+              subject: 'chemistry',
+              label: o,
+              onTap: () => _pick(s, o),
             ),
           ),
         if (_downgraded)
@@ -162,15 +165,20 @@ class _RecipePageState extends State<RecipePage> {
         if (_message != null)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text('提示：$_message', key: const Key('recipe-nudge')),
+            child: LxCard(
+              color: LxColors.explainBg,
+              padding: const EdgeInsets.all(12),
+              child: Text('提示：$_message', key: const Key('recipe-nudge')),
+            ),
           ),
         if (_hintShown)
           Text('想一想：${s.hint}', key: const Key('recipe-hint'))
         else if (tier == RecipeTier.standard)
-          TextButton(
+          LxButton.secondary(
             key: const Key('recipe-hint-button'),
+            label: '看提示',
+            expand: false,
             onPressed: () => setState(() => _hintShown = true),
-            child: const Text('看提示'),
           ),
       ],
     );
@@ -180,6 +188,7 @@ class _RecipePageState extends State<RecipePage> {
     final points = _recycle ? [for (final s in _steps) s.why] : r.takeaway;
     return ListView(
       children: [
+        const Center(child: Mascot(MascotPose.happy, size: 120)),
         Text(
           _recycle ? '这些步骤都回收好了' : '实验完成！',
           key: const Key('recipe-done'),
@@ -190,10 +199,10 @@ class _RecipePageState extends State<RecipePage> {
         for (final p in points)
           Padding(padding: const EdgeInsets.only(top: 6), child: Text('· $p')),
         const SizedBox(height: 16),
-        ElevatedButton(
+        LxButton.primary(
           key: const Key('recipe-back'),
+          label: '返回',
           onPressed: () => Navigator.of(context).maybePop(),
-          child: const Text('返回'),
         ),
       ],
     );

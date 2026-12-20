@@ -49,7 +49,7 @@ void main() {
       expect(find.text('安全提示：$e4SafetyNotice'), findsOneWidget);
       await tester.tap(find.text(q.options[q.answerIndex]));
       await tester.pump();
-      expect(find.text('答对了。'), findsOneWidget);
+      expect(find.text('✓ 答对了！'), findsOneWidget);
       expect(find.text('安全提示：$e4SafetyNotice'), findsOneWidget);
       await tester.tap(find.text(q == e4Questions.last ? '查看结果' : '下一题'));
       await tester.pump();

@@ -1,3 +1,4 @@
+import 'package:shared/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chemistry/chemistry.dart';
@@ -29,7 +30,7 @@ Future<void> _waitLoaded(WidgetTester tester) async {
       () => Future<void>.delayed(const Duration(milliseconds: 50)),
     );
     await tester.pump(const Duration(milliseconds: 100));
-    if (find.byType(CircularProgressIndicator).evaluate().isEmpty) break;
+    if (find.byType(LxSkeleton).evaluate().isEmpty) break;
   }
   await tester.pumpAndSettle();
 }
@@ -69,7 +70,7 @@ void main() {
       expect(find.text('安全提示：$e2SafetyNotice'), findsOneWidget);
       await tester.tap(find.text(q.options[q.answerIndex]));
       await tester.pump();
-      expect(find.text('答对了。'), findsOneWidget);
+      expect(find.text('✓ 答对了！'), findsOneWidget);
       expect(find.text('安全提示：$e2SafetyNotice'), findsOneWidget);
       await tester.tap(find.text(q == e2Questions.last ? '查看结果' : '下一题'));
       await tester.pump();

@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/data/char_voice.dart';
 
@@ -7,8 +10,40 @@ void main() {
     expect(CharVoice.fileName('扬'), '626c.mp3');
   });
 
-  test('读音未入库时 ready 为 false，play 静默返回', () async {
-    expect(CharVoice.ready, isFalse);
+  test('读音已入库：ready 为 true，关闭播放时 play 静默返回', () async {
+    expect(CharVoice.ready, isTrue);
+    CharVoice.enabled = false;
     await CharVoice().play('绒');
+    CharVoice.enabled = true;
+  });
+
+  test('每个生字卡的字都有读音文件', () {
+    final missing = <String>[];
+    void walk(Object? o) {
+      if (o is Map) {
+        final cc = o['charCards'];
+        if (cc is Map) {
+          for (final ch in cc.keys) {
+            final name = CharVoice.fileName(ch as String);
+            if (!File('assets/tongbian/g3a/voice/chars/$name').existsSync()) {
+              missing.add(ch);
+            }
+          }
+        }
+        o.values.forEach(walk);
+      } else if (o is List) {
+        o.forEach(walk);
+      }
+    }
+
+    for (var u = 1; u <= 8; u++) {
+      walk(
+        jsonDecode(
+          File('assets/tongbian/g3a/chinese-learn-unit$u.json')
+              .readAsStringSync(),
+        ),
+      );
+    }
+    expect(missing, isEmpty);
   });
 }

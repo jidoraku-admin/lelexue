@@ -354,7 +354,10 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(800, 1200));
     await tester.pumpWidget(HubApp(auth: AuthController(_FakeAuthClient())));
     expect(find.byKey(const Key('login-student')), findsOneWidget);
-    expect(find.byKey(const Key('login-student')), findsOneWidget);
+    // 家长入口移入「我」（视觉 v2 §5.1-5）：首页不直接出现，点「我」后出现。
+    expect(find.byKey(const Key('login-parent')), findsNothing);
+    await tester.tap(find.byKey(const Key('me-entry')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('login-parent')), findsOneWidget);
   });
 
@@ -362,6 +365,8 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(800, 1200));
     final client = _FakeAuthClient();
     await tester.pumpWidget(HubApp(auth: AuthController(client)));
+    await tester.tap(find.byKey(const Key('me-entry')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('login-parent')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('login-name')), ' Mama01 ');

@@ -1,5 +1,6 @@
 // 脚本化试玩（非真人，决定 0069）：从入口开始，第一单元 1★ → 第二单元开放；
 // 单元内 2★ 在 1★ 达到前不可点。全面自评 2026-12-13。
+import 'package:shared/widgets/widgets.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -49,7 +50,7 @@ Future<int> _playAllCorrect(WidgetTester tester, String set) async {
     );
     if (prompt.isEmpty) break;
     final options = find.descendant(
-      of: find.byType(OutlinedButton),
+      of: find.byType(ChoiceTile),
       matching: find.byType(Text),
     );
     await tester.tap(options.at(answers[prompt]!));
