@@ -34,6 +34,7 @@ import 'domain/textbook_toc.dart';
 import 'domain/sentence_fill_adapter.dart';
 import 'domain/word_chain_session.dart';
 import 'ui/concept_animation_page.dart';
+import 'ui/dictation_page.dart';
 import 'ui/growth_panel.dart';
 import 'ui/learn_page.dart';
 import 'ui/match_page.dart';
@@ -768,6 +769,42 @@ class _ChineseEntryState extends State<ChineseEntry> {
     );
   }
 
+  /// CH-75：课内「练」里的「听写」（设计第 1.1 节）。本课「学」完成后出现（全部解锁时一律出现）；
+  /// 只用本课会写字；不计星、不进课步骤，不改 completedSteps。
+  List<Widget> _dictationEntry(int lesson) {
+    final l = _learn[_unit]?.forLesson(lesson);
+    if (l == null || l.writeChars.isEmpty) return const [];
+    final learned = lessonLearned(_done[_unit] ?? const <String>{}, lesson);
+    if (!learned && !widget.unlockAll) return const [];
+    return [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: ElevatedButton.icon(
+          key: const ValueKey('step-dictation'),
+          style: ElevatedButton.styleFrom(
+            minimumSize: const Size.fromHeight(56),
+            alignment: Alignment.centerLeft,
+            textStyle: const TextStyle(fontSize: 16),
+          ),
+          onPressed: () => _push(
+            DictationPage(
+              cards: [
+                for (final c in l.writeChars)
+                  if (l.charCards[c] != null) l.charCards[c]!,
+              ],
+              onExit: () => Navigator.of(context).maybePop(),
+            ),
+          ),
+          icon: const Icon(Icons.edit_note),
+          label: const Align(
+            alignment: Alignment.centerLeft,
+            child: Text('听写：听一听，写在你的纸上'),
+          ),
+        ),
+      ),
+    ];
+  }
+
   /// CH-66-e：汉字工坊（第一单元样板）。集齐本单元知识卡后开放。
   List<Widget> _workshopEntry(ChineseUnitData data, int lesson) {
     final u = _learn[_unit];
@@ -1103,6 +1140,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                           _storyButton(context, c),
                         ..._learnEntries(_lesson!),
                         ..._lessonSteps(data, _lesson!),
+                        ..._dictationEntry(_lesson!),
                         ..._workshopEntry(data, _lesson!),
                       ],
                     ],
