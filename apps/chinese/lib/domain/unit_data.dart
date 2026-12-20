@@ -28,7 +28,7 @@ class ChineseUnitData {
     required this.reading,
     this.sentenceFills = const [],
     this.transferFills = const [],
-    this.unit = 1,
+    required this.unit,
     this.lessons = const {},
     this.fallingGroups = const {},
   });
@@ -140,7 +140,8 @@ class ChineseUnitData {
         (id: str(m, 'id'), char: str(m, 'char'), radical: str(m, 'radical'));
 
     final unitNo = json['unit'];
-    if (unitNo != null && (unitNo is! int || unitNo < 1)) {
+    if (unitNo is! int || unitNo < 1) {
+      // 单元号由数据声明，缺省不再按第 1 单元（CH-69-c）。
       throw const FormatException('unit 必须是正整数');
     }
 
@@ -175,7 +176,7 @@ class ChineseUnitData {
 
     return ChineseUnitData(
       lessons: lessons,
-      unit: (unitNo as int?) ?? 1,
+      unit: unitNo,
       matchPairs: list(match['pairs'], 'pairs')
           .map(
             (m) => (

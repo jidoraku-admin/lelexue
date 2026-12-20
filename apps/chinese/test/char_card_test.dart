@@ -18,7 +18,40 @@ Widget _page(LessonLearn l, {void Function(String)? onSpeak}) => MaterialApp(
   home: LearnPage(lesson: l, onComplete: () {}, onSpeak: onSpeak),
 );
 
+/// CH-73：各单元逐步补卡；已有卡的单元须字段齐全、笔画数与笔顺条数一致。
+void _checkUnitCards(int unit, {required int expectChars}) {
+  test('第 $unit 单元每个生字都有卡与开源笔顺', () {
+    final u = UnitLearn.fromJson(
+      jsonDecode(
+            File(
+              '$testVolumeDir/chinese-learn-unit$unit.json',
+            ).readAsStringSync(),
+          )
+          as Map<String, dynamic>,
+    );
+    var n = 0;
+    for (final l in u.lessons) {
+      for (final s in l.screens.where((s) => s.type == 'char')) {
+        final cards = l.cardsFor(s);
+        expect(cards.length, s.chars.length, reason: '第 ${l.lesson} 课缺卡');
+        for (final c in cards) {
+          n++;
+          expect(c.pinyin, isNotEmpty, reason: c.char);
+          expect(c.radical, isNotEmpty, reason: c.char);
+          expect(c.structure, isNotEmpty, reason: c.char);
+          expect(c.meaning, isNotEmpty, reason: c.char);
+          expect(c.words, isNotEmpty, reason: c.char);
+          expect(c.hasStrokes, isTrue, reason: c.char);
+          expect(c.strokes.length, c.strokeCount, reason: c.char);
+        }
+      }
+    }
+    expect(n, expectChars);
+  });
+}
+
 void main() {
+  _checkUnitCards(2, expectChars: 37);
   test('第一单元每个学习关生字都有卡，字段齐全', () {
     final unit = _learn();
     for (final l in unit.lessons) {
