@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/game_hub_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 /// EN-T-236②：题库为空/缺失的小游戏不在大厅列表中出现。
 void main() {
@@ -18,5 +19,8 @@ void main() {
       expect(find.text(t), findsNothing, reason: t);
     }
     expect(find.text('翻卡配对'), findsOneWidget);
+    // EN-T-286：大厅卡片改用共通 LxCard，不再使用 ListTile。
+    expect(find.byType(LxCard), findsWidgets);
+    expect(find.byType(ListTile), findsNothing);
   });
 }
