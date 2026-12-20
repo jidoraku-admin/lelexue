@@ -3,6 +3,7 @@
 // 流程（docs/product/physics.md 第 2.2、2.3 节）：
 // 挑战 → 未达门槛则标出薄弱知识点 → 补救关全部答对 → 可再次挑战 → 通过后结束。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'ch01_boss_logic.dart';
 import 'core/catalog.dart';
@@ -136,13 +137,7 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          _t('hp', {
-            'hp': hp,
-            'max': bossMaxHp,
-            'pass': bossPassDamage,
-          }),
-        ),
+        Text(_t('hp', {'hp': hp, 'max': bossMaxHp, 'pass': bossPassDamage})),
         const SizedBox(height: 6),
         LinearProgressIndicator(
           key: const Key('boss-hp'),
@@ -162,10 +157,7 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
         _buildHpBar(context),
         const SizedBox(height: 16),
         Text(
-          _t('questionNo', {
-            'n': _index + 1,
-            'total': widget.questions.length,
-          }),
+          _t('questionNo', {'n': _index + 1, 'total': widget.questions.length}),
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: 8),
@@ -184,13 +176,13 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
                 ? _t('hit')
                 : _t('miss', {'explanation': q.explanation}),
             style: TextStyle(
-              color: q.judge(chosen) ? Colors.green[800] : Colors.red[800],
+              color: q.judge(chosen) ? LxColors.correct : LxColors.error,
             ),
           ),
           const SizedBox(height: 12),
-          FilledButton(
+          LxButton.primary(
             onPressed: _nextChallenge,
-            child: Text(isLast ? _t('seeResult') : _t('next')),
+            label: isLast ? _t('seeResult') : _t('next'),
           ),
         ],
       ],
@@ -198,7 +190,9 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
   }
 
   Widget _buildFailed(BuildContext context) {
-    final names = _weak.map((p) => _t('point.${p.name}.title')).join(_t('weakJoin'));
+    final names = _weak
+        .map((p) => _t('point.${p.name}.title'))
+        .join(_t('weakJoin'));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -211,10 +205,10 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
         const SizedBox(height: 8),
         Text(_t('remediateHint')),
         const SizedBox(height: 16),
-        FilledButton(
+        LxButton.primary(
           key: const Key('boss-remediate'),
           onPressed: _startRemediation,
-          child: Text(_t('remediate')),
+          label: _t('remediate'),
         ),
       ],
     );
@@ -227,10 +221,10 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
         children: [
           Text(_t('remediated')),
           const SizedBox(height: 16),
-          FilledButton(
+          LxButton.primary(
             key: const Key('boss-retry'),
             onPressed: _restartBoss,
-            child: Text(_t('retry')),
+            label: _t('retry'),
           ),
         ],
       );
@@ -260,19 +254,19 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
         ),
         const SizedBox(height: 12),
         if (chosen != null && correct) ...[
-          Text(_t('remRight'), style: TextStyle(color: Colors.green)),
+          Text(_t('remRight'), style: const TextStyle(color: LxColors.correct)),
           const SizedBox(height: 12),
-          FilledButton(onPressed: _nextRemediation, child: Text(_t('next'))),
+          LxButton.primary(onPressed: _nextRemediation, label: _t('next')),
         ],
         if (chosen != null && !correct) ...[
           Text(
             _t('remWrong', {'explanation': q.explanation}),
-            style: const TextStyle(color: Colors.red),
+            style: const TextStyle(color: LxColors.error),
           ),
           const SizedBox(height: 12),
-          FilledButton.tonal(
+          LxButton.secondary(
             onPressed: _retryRemediation,
-            child: Text(_t('remTryAgain')),
+            label: _t('remTryAgain'),
           ),
         ],
       ],
@@ -293,11 +287,14 @@ class _Ch01BossPageState extends State<Ch01BossPage> {
         const SizedBox(height: 12),
         Text(_t('principles'), style: Theme.of(context).textTheme.labelLarge),
         for (final p in _attempt.usedPoints)
-          Text(_t('principleLine', {'principle': _t('point.${p.name}.principle')}), key: Key('boss-principle-${p.name}')),
+          Text(
+            _t('principleLine', {'principle': _t('point.${p.name}.principle')}),
+            key: Key('boss-principle-${p.name}'),
+          ),
         const SizedBox(height: 16),
-        FilledButton(
+        LxButton.primary(
           onPressed: () => Navigator.of(context).maybePop(),
-          child: Text(_t('back')),
+          label: _t('back'),
         ),
       ],
     );
@@ -325,12 +322,14 @@ class _OptionList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (var i = 0; i < options.length; i++) ...[
-          FilledButton.tonal(
+          ChoiceTile(
             key: Key('$keyPrefix-$i'),
-            onPressed: answered ? null : () => onPick(i),
-            child: Text(options[i]),
+            subject: 'physics',
+            label: options[i],
+            state: i == chosen ? ChoiceState.selected : ChoiceState.normal,
+            onTap: answered ? null : () => onPick(i),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
         ],
       ],
     );
