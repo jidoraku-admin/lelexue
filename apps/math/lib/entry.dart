@@ -101,7 +101,9 @@ class _MathCatalogGateState extends State<MathCatalogGate> {
         if (snap.connectionState != ConnectionState.done) {
           return mathLoadFrame(
             context,
-            const Center(child: CircularProgressIndicator()),
+            const Center(
+              child: LxSkeleton(delay: Duration.zero, height: 120, width: 240),
+            ),
           );
         }
         return widget.child;
