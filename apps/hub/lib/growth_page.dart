@@ -64,7 +64,7 @@ class HttpLinkedStudentsSource implements LinkedStudentsSource {
     final res = await _client.get(
       Uri.parse(
           '$baseUrl/parents/${Uri.encodeComponent(parentUserId)}/students'),
-      headers: {if (token != null) 'X-Lelexue-Session-Token': token},
+      headers: {'X-Lelexue-Session-Token': ?token},
     );
     if (res.statusCode != 200) throw GrowthAccessException(res.statusCode);
     final body = jsonDecode(utf8.decode(res.bodyBytes));
