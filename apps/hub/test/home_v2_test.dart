@@ -46,4 +46,18 @@ void main() {
     expect(find.text('页面不存在'), findsOneWidget);
     expect(find.text('回首页'), findsOneWidget);
   });
+
+  testWidgets('点「回首页」回到首页，且路由栈只剩首页', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(HubApp(auth: AuthController(_NoAuth())));
+    await tester.pump();
+    Navigator.of(tester.element(find.byType(Scaffold).first))
+        .pushNamed('/no-such-page');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('回首页'));
+    await tester.pumpAndSettle();
+    expect(find.text('页面不存在'), findsNothing);
+    expect(find.byKey(const Key('hub-greeting')), findsOneWidget);
+  });
 }

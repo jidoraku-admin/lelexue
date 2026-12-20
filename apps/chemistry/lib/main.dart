@@ -35,22 +35,22 @@ class _ChemistryAppState extends State<ChemistryApp> {
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            ElevatedButton(
+            LxButton.primary(
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => E1Page(scoring: widget._scoring),
                 ),
               ),
-              child: const Text('E1 氧气的收集'),
+              label: 'E1 氧气的收集',
             ),
             const SizedBox(height: 12),
-            ElevatedButton(
+            LxButton.primary(
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => E3Page(scoring: widget._scoring),
                 ),
               ),
-              child: const Text('E3 氧气的检验'),
+              label: 'E3 氧气的检验',
             ),
           ],
         ),

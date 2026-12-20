@@ -119,7 +119,8 @@ class HubApp extends StatelessWidget {
               message: '页面不存在',
               illustration: const Mascot(MascotPose.lost, size: 160),
               actionLabel: '回首页',
-              onAction: () => Navigator.of(ctx).popUntil((r) => r.isFirst),
+              onAction: () => Navigator.of(ctx)
+                  .pushNamedAndRemoveUntil('/', (r) => false),
             ),
           ),
         );
