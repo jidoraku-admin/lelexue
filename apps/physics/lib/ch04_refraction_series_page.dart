@@ -125,7 +125,7 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
         children: [
           Text(p.q),
           for (final (i, o) in p.options.indexed)
-            OutlinedButton(
+            LxButton.secondary(
               key: Key('refr-opt-$i'),
               onPressed: _picked != null
                   ? null
@@ -133,7 +133,7 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
                       _picked = i;
                       if (d.isPredictionCorrect(p, i)) _predOk++;
                     }),
-              child: Text(o),
+              label: o,
             ),
           if (_picked != null) ...[
             Text(
@@ -141,13 +141,13 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
                   ? d.text('predictRight')
                   : d.text('predictWrong', {'from': p.from, 'to': p.to}),
             ),
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('refr-next'),
               onPressed: () => setState(() {
                 _step++;
                 _picked = null;
               }),
-              child: Text(d.text('nextStep')),
+              label: d.text('nextStep'),
             ),
           ],
         ],
@@ -190,17 +190,15 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
             },
           ),
           if (_buildDone)
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('refr-build-next'),
               onPressed: () => setState(() {
                 _step++;
                 _engine = null;
               }),
-              child: Text(
-                idx == d.builds.length - 1
-                    ? d.text('toSettle')
-                    : d.text('next'),
-              ),
+              label: idx == d.builds.length - 1
+                  ? d.text('toSettle')
+                  : d.text('next'),
             ),
         ],
       ),
