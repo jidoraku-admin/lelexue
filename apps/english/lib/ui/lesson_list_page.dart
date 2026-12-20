@@ -13,6 +13,7 @@ import '../domain/unit.dart';
 import 'learn_cards_page.dart';
 import 'learn_flow_page.dart';
 import 'knowledge_album_page.dart';
+import 'dictation_page.dart';
 import 'level_page.dart';
 import 'question_router.dart';
 import 'unit_map_page.dart';
@@ -320,6 +321,27 @@ class _LessonListPageState extends State<LessonListPage> {
               ),
               const SizedBox(height: 8),
             ],
+            if (widget.assetPath.endsWith('pep/unit1.json') &&
+                lessonLearned(d.progress, lesson, unit: d.unit)) ...[
+              OutlinedButton.icon(
+                key: ValueKey<String>('dictation-${lesson.number}'),
+                icon: const Icon(Icons.edit_note),
+                label: const Text('听写'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(120, 48),
+                  textStyle: const TextStyle(fontSize: 16),
+                ),
+                onPressed: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) => DictationPage(
+                      assetPath: widget.assetPath,
+                      unitCode: d.unit.code,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
             if (lesson.steps.isEmpty)
               const Text('本课题目待补充')
             else
@@ -356,10 +378,7 @@ class _LessonListPageState extends State<LessonListPage> {
     );
     return Row(
       key: ValueKey<String>('lights-${lesson.number}'),
-      children: [
-        lamp('学', l.learn),
-        lamp('练', l.practice),
-      ],
+      children: [lamp('学', l.learn), lamp('练', l.practice)],
     );
   }
 

@@ -22,6 +22,9 @@ class SpeechPlayer {
     return _index!;
   }
 
+  /// 该文本是否有预生成语音（不受 [enabled] 影响，听写据此决定哪些词入组）。
+  Future<bool> hasAudio(String text) async => (await _load()).containsKey(text);
+
   /// 文本没有对应语音时静默跳过。
   Future<void> speak(String text) => _play(text);
 
