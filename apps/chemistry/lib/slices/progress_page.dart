@@ -34,7 +34,17 @@ class ProgressPage extends StatelessWidget {
       units.putIfAbsent(kp.unitTitle, () => []).add(kp);
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('学习进度')),
+      backgroundColor: LxColors.background,
+      appBar: AppBar(
+        title: const Text(
+          '学习进度',
+          style: TextStyle(fontWeight: FontWeight.w800, color: LxColors.text),
+        ),
+        backgroundColor: LxColors.background,
+        surfaceTintColor: LxColors.background,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
