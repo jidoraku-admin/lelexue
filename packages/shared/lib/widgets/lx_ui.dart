@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -1299,6 +1301,7 @@ class LxSkeleton extends StatefulWidget {
 
 class _LxSkeletonState extends State<LxSkeleton> {
   bool _show = false;
+  Timer? _timer;
 
   @override
   void initState() {
@@ -1306,10 +1309,16 @@ class _LxSkeletonState extends State<LxSkeleton> {
     if (widget.delay == Duration.zero) {
       _show = true;
     } else {
-      Future<void>.delayed(widget.delay, () {
+      _timer = Timer(widget.delay, () {
         if (mounted) setState(() => _show = true);
       });
     }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   @override
