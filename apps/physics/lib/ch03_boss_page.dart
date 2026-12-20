@@ -145,10 +145,14 @@ class _Ch03BossPageState extends State<Ch03BossPage> {
       appBar: AppBar(
         title: Text(_t('title', {'unit': _unit.title})),
         actions: [
-          TextButton(
-            key: const Key('frost-story-open'),
-            onPressed: _openStory,
-            child: Text(_t('story')),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            child: LxButton.secondary(
+              key: const Key('frost-story-open'),
+              onPressed: _openStory,
+              label: _t('story'),
+              expand: false,
+            ),
           ),
         ],
       ),
