@@ -159,6 +159,8 @@ void main() {
   });
 
   testWidgets('入口：集齐知识卡后工坊开放，通关后「闯」灯亮', (t) async {
+    await t.binding.setSurfaceSize(const Size(800, 900));
+    addTearDown(() => t.binding.setSurfaceSize(null));
     final storage = InMemoryProgressStorage();
     final uid = UserId('u-workshop');
     final repo = ChineseProgressRepository(storage, userId: uid);

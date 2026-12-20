@@ -11,6 +11,8 @@ import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/widgets.dart'
     show
+        ChoiceState,
+        ChoiceTile,
         LxButton,
         LxCard,
         LxEmptyState,
@@ -1085,17 +1087,19 @@ class _ChineseEntryState extends State<ChineseEntry> {
       runSpacing: 8,
       children: [
         for (final u in _toc!.unitNumbers)
-          ChoiceChip(
-            key: ValueKey('unit-$u'),
-            label: Text(
-              _unlocked(u)
+          SizedBox(
+            width: 132,
+            child: ChoiceTile(
+              key: ValueKey('unit-$u'),
+              subject: 'chinese',
+              label: _unlocked(u)
                   ? (_unitComplete(u)
                         ? '${chineseUnitLabel(u)} ✓'
                         : chineseUnitLabel(u))
                   : '${chineseUnitLabel(u)} 🔒',
+              state: u == _unit ? ChoiceState.selected : ChoiceState.normal,
+              onTap: _unlocked(u) ? () => _selectUnit(u) : null,
             ),
-            selected: u == _unit,
-            onSelected: _unlocked(u) ? (_) => _selectUnit(u) : null,
           ),
       ],
     );
