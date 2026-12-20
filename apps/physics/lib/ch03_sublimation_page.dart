@@ -3,6 +3,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/widgets/sort_order_view.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'ch03_sublimation_questions.dart';
 import 'mastery/mastery_settlement.dart';
@@ -104,10 +105,10 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
           ),
           const SizedBox(height: 12),
           if (_sortDone)
-            FilledButton(
+            LxButton.primary(
               key: const Key('ch3s5-next'),
               onPressed: _next,
-              child: Text(_level.text('next')),
+              label: _level.text('next'),
             ),
         ],
       );
@@ -124,19 +125,19 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
         for (var i = 0; i < q.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: FilledButton.tonal(
+            child: LxButton.secondary(
               key: Key('ch3s5-option-$i'),
               onPressed: chosen != null ? null : () => _choose(i),
-              child: Text(q.options[i]),
+              label: q.options[i],
             ),
           ),
         if (chosen != null)
           Text(q.judge(chosen) ? q.correctFeedback : q.wrongFeedback),
         if (chosen != null)
-          FilledButton(
+          LxButton.primary(
             key: const Key('ch3s5-next'),
             onPressed: _next,
-            child: Text(_level.text('finish')),
+            label: _level.text('finish'),
           ),
       ],
     );
