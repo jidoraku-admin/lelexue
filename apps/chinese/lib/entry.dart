@@ -11,6 +11,7 @@ import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/widgets.dart'
     show
+        LxButton,
         LxCard,
         LxEmptyState,
         LxSkeleton,
@@ -870,13 +871,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
     return [
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: ElevatedButton.icon(
+        child: LxButton.secondary(
           key: const ValueKey('step-dictation'),
-          style: ElevatedButton.styleFrom(
-            minimumSize: const Size.fromHeight(56),
-            alignment: Alignment.centerLeft,
-            textStyle: const TextStyle(fontSize: 16),
-          ),
+          label: '听写：听一听，写在你的纸上',
           onPressed: () => _push(
             DictationPage(
               cards: [
@@ -885,11 +882,6 @@ class _ChineseEntryState extends State<ChineseEntry> {
               ],
               onExit: () => Navigator.of(context).maybePop(),
             ),
-          ),
-          icon: const Icon(Icons.edit_note),
-          label: const Align(
-            alignment: Alignment.centerLeft,
-            child: Text('听写：听一听，写在你的纸上'),
           ),
         ),
       ),
@@ -911,24 +903,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
     return [
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: ElevatedButton.icon(
+        child: LxButton.secondary(
           key: const ValueKey('unit-dictation'),
-          style: ElevatedButton.styleFrom(
-            minimumSize: const Size.fromHeight(56),
-            alignment: Alignment.centerLeft,
-            textStyle: const TextStyle(fontSize: 16),
-          ),
+          label: '单元听写：随机 5 个字',
           onPressed: () => _push(
             DictationPage(
               cards: cards,
               rng: Random(),
               onExit: () => Navigator.of(context).maybePop(),
             ),
-          ),
-          icon: const Icon(Icons.edit_note),
-          label: const Align(
-            alignment: Alignment.centerLeft,
-            child: Text('单元听写：随机 5 个字'),
           ),
         ),
       ),
