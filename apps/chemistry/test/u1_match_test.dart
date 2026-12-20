@@ -8,6 +8,7 @@ import 'package:lelexue_chemistry/content/chemistry_unit1_match_content.dart';
 import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
 import 'package:lelexue_chemistry/slices/u1_match/u1_match_page.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'unit1_fixture.dart';
 
@@ -107,10 +108,10 @@ void main() {
     expect(find.text('答对了。'), findsOneWidget);
     expect(find.text(round.explanations[0]), findsOneWidget);
     expect(find.byKey(const Key('guide-wrong')), findsNothing);
-    final btn = tester.widget<OutlinedButton>(
+    final btn = tester.widget<ChoiceTile>(
       find.byKey(const Key('instrument-0')),
     );
-    expect(btn.onPressed, isNull);
+    expect(btn.onTap, isNull);
   });
 
   testWidgets('仪器配对：配对错误后显示正确用途与向导提示', (tester) async {
@@ -156,8 +157,8 @@ void main() {
         home: U1MatchPage(scoring: scoring, unit: unit),
       ),
     );
-    final btn = tester.widget<OutlinedButton>(find.byKey(const Key('use-0')));
-    expect(btn.onPressed, isNull);
+    final btn = tester.widget<ChoiceTile>(find.byKey(const Key('use-0')));
+    expect(btn.onTap, isNull);
   });
 
   testWidgets('仪器配对：全部答对后显示结果并记录 1★ 掌握草稿', (tester) async {
