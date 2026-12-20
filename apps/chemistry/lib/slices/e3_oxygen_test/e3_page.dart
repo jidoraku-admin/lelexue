@@ -35,8 +35,10 @@ class _E3PageState extends State<E3Page> {
       builder: (context, snap) {
         final qs = snap.data;
         if (qs == null) {
-          return Scaffold(
-            appBar: AppBar(title: const Text('E3 氧气的检验')),
+          return LessonScaffold(
+            subject: 'chemistry',
+            title: 'E3 氧气的检验',
+            onClose: () => Navigator.of(context).maybePop(),
             body: Center(
               child: snap.hasError
                   ? const Text('题目加载失败，请稍后重试')
