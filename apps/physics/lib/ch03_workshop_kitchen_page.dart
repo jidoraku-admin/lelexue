@@ -100,10 +100,10 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
         c.addAll([
           Text(d.text('intro')),
           for (final a in d.analysis) Text('$hubBullet$a'),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('w3-start'),
             onPressed: () => _toSort(d),
-            child: Text(d.text('start')),
+            label: d.text('start'),
           ),
         ]);
       case _Phase.sort:
@@ -131,18 +131,18 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
         c.addAll([
           Text(d.text('predictPrompt', {'q': p.q})),
           for (final (id, label) in p.options)
-            OutlinedButton(
+            LxButton.secondary(
               key: Key('w3-pred-$id'),
               onPressed: _predicted != null
                   ? null
                   : () => setState(() => _predicted = id),
-              child: Text(label),
+              label: label,
             ),
           if (_predicted != null)
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('w3-to-test'),
               onPressed: () => setState(() => _phase = _Phase.test),
-              child: Text(d.text('toTest')),
+              label: d.text('toTest'),
             ),
         ]);
       case _Phase.test:
@@ -163,10 +163,10 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
                 : d.text('predWrong', {'why': d.prediction.why}),
             key: const Key('w3-pred-result'),
           ),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('w3-to-summary'),
             onPressed: () => setState(() => _phase = _Phase.summary),
-            child: Text(d.text('toSummary')),
+            label: d.text('toSummary'),
           ),
         ]);
       case _Phase.summary:
@@ -174,7 +174,7 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
         c.addAll([
           Text(d.text('summaryPrompt', {'q': s.q})),
           for (var i = 0; i < s.options.length; i++)
-            OutlinedButton(
+            LxButton.secondary(
               key: Key('w3-sum-$i'),
               onPressed: _summaryOk
                   ? null
@@ -182,15 +182,15 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
                       _summaryPick = i;
                       _summaryOk = i == s.answer;
                     }),
-              child: Text(s.options[i]),
+              label: s.options[i],
             ),
           if (_summaryPick != null && !_summaryOk) Text(d.text('summaryRetry')),
           if (_summaryOk) ...[
             Text(s.why),
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('w3-finish'),
               onPressed: () => setState(() => _phase = _Phase.done),
-              child: Text(d.text('finish')),
+              label: d.text('finish'),
             ),
           ],
         ]);
