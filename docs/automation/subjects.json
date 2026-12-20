@@ -23,7 +23,7 @@
     {
       "key": "english",
       "label": "英语",
-      "issue": 3435,
+      "issue": 4171,
       "branch_prefix": "feat/english-",
       "enabled": true,
       "parallel": true,
@@ -43,7 +43,7 @@
     {
       "key": "chinese",
       "label": "语文",
-      "issue": 4,
+      "issue": 4172,
       "branch_prefix": "feat/chinese-",
       "enabled": true,
       "parallel": true,
