@@ -5,7 +5,7 @@
   "grade": 3,
   "semester": 1,
   "source": "docs/data/english-pep-g3a-sentences.json；知识点自写，只记句型结构，不含课文原文",
-  "status": "not_checked：未对照 PDF；编码格式同旧精通版，以 edition 字段区分",
+  "status": "not_checked：未对照 PDF；以 edition 字段区分版本",
   "units": {
     "Unit 1": [
       {
