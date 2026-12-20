@@ -185,7 +185,7 @@ class _GuideBeakerState extends State<GuideBeaker> {
             color: const Color(0xFF5BA4D9),
             child: Text(
               '烧杯·${guideExpression[state]}',
-              style: const TextStyle(color: Color(0xFF1A1A1A)),
+              style: const TextStyle(color: LxColors.text),
             ),
           ),
           if (state == GuideState.cheer)
