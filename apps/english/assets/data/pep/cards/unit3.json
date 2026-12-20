@@ -1,0 +1,213 @@
+{
+  "edition": "pep",
+  "volume": "g3a",
+  "unit": "Unit 3",
+  "authored_by": "ai",
+  "validation": "not_checked",
+  "vocab": [
+    {
+      "en": "dog",
+      "zh": "狗",
+      "example": "I have a dog.",
+      "imageAsset": "assets/art/pep/words/dog.svg",
+      "audioAsset": "assets/audio/dog.wav",
+      "slowAudioAsset": "assets/audio/slow/dog.wav"
+    },
+    {
+      "en": "cat",
+      "zh": "猫",
+      "example": "The cat is small.",
+      "imageAsset": "assets/art/pep/words/cat.svg",
+      "audioAsset": "assets/audio/cat.wav",
+      "slowAudioAsset": "assets/audio/slow/cat.wav"
+    },
+    {
+      "en": "bird",
+      "zh": "鸟",
+      "example": "The bird can sing.",
+      "imageAsset": "assets/art/pep/words/bird.svg",
+      "audioAsset": "assets/audio/bird.wav",
+      "slowAudioAsset": "assets/audio/slow/bird.wav"
+    },
+    {
+      "en": "rabbit",
+      "zh": "兔子",
+      "example": "I like the rabbit.",
+      "imageAsset": "assets/art/pep/words/rabbit.svg",
+      "audioAsset": "assets/audio/rabbit.wav",
+      "slowAudioAsset": "assets/audio/slow/rabbit.wav"
+    },
+    {
+      "en": "fish",
+      "zh": "鱼",
+      "example": "I have a fish.",
+      "imageAsset": "assets/art/pep/words/fish.svg",
+      "audioAsset": "assets/audio/fish.wav",
+      "slowAudioAsset": "assets/audio/slow/fish.wav"
+    },
+    {
+      "en": "pet",
+      "zh": "宠物",
+      "example": "Do you have a pet?",
+      "imageAsset": "assets/art/pep/words/pet.svg",
+      "audioAsset": "assets/audio/pet.wav",
+      "slowAudioAsset": "assets/audio/slow/pet.wav"
+    },
+    {
+      "en": "fox",
+      "zh": "狐狸",
+      "example": "It's a fox.",
+      "imageAsset": "assets/art/pep/words/fox.svg",
+      "audioAsset": "assets/audio/fox.wav",
+      "slowAudioAsset": "assets/audio/slow/fox.wav"
+    },
+    {
+      "en": "panda",
+      "zh": "熊猫",
+      "example": "I like the panda.",
+      "imageAsset": "assets/art/pep/words/panda.svg",
+      "audioAsset": "assets/audio/panda.wav",
+      "slowAudioAsset": "assets/audio/slow/panda.wav"
+    },
+    {
+      "en": "elephant",
+      "zh": "大象",
+      "example": "It's an elephant.",
+      "imageAsset": "assets/art/pep/words/elephant.svg",
+      "audioAsset": "assets/audio/elephant.wav",
+      "slowAudioAsset": "assets/audio/slow/elephant.wav"
+    },
+    {
+      "en": "monkey",
+      "zh": "猴子",
+      "example": "The monkey is funny.",
+      "imageAsset": "assets/art/pep/words/monkey.svg",
+      "audioAsset": "assets/audio/monkey.wav",
+      "slowAudioAsset": "assets/audio/slow/monkey.wav"
+    },
+    {
+      "en": "tiger",
+      "zh": "老虎",
+      "example": "It's a tiger.",
+      "imageAsset": "assets/art/pep/words/tiger.svg",
+      "audioAsset": "assets/audio/tiger.wav",
+      "slowAudioAsset": "assets/audio/slow/tiger.wav"
+    },
+    {
+      "en": "lion",
+      "zh": "狮子",
+      "example": "It's a lion.",
+      "imageAsset": "assets/art/pep/words/lion.svg",
+      "audioAsset": "assets/audio/lion.wav",
+      "slowAudioAsset": "assets/audio/slow/lion.wav"
+    }
+  ],
+  "sentences": [
+    {
+      "pattern": "What's this? / It's a ___.",
+      "usage": "问是什么动物用 What's this?，回答用 It's a 加动物。",
+      "examples": [
+        "What's this? — It's a dog.",
+        "It's a cat."
+      ]
+    },
+    {
+      "pattern": "It's an elephant.",
+      "usage": "动物名以元音音素开头时，前面用 an 而不是 a。",
+      "examples": [
+        "It's an elephant.",
+        "It's a lion."
+      ]
+    },
+    {
+      "pattern": "Do you have a pet?",
+      "usage": "Do you have 开头问对方有没有，a 后面接单数名词。",
+      "examples": [
+        "Do you have a pet?",
+        "Do you have a rabbit?"
+      ]
+    },
+    {
+      "pattern": "Yes, I do. / No, I don't.",
+      "usage": "回答有用 Yes, I do.，没有用 No, I don't.，要和 Do 对应。",
+      "examples": [
+        "Yes, I do.",
+        "No, I don't."
+      ]
+    },
+    {
+      "pattern": "I like ___. / I have a ___.",
+      "usage": "I like 说喜欢什么，I have a 说有什么。",
+      "examples": [
+        "I like pandas.",
+        "I have a fish."
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g-whatsthis",
+      "point": "What's this?",
+      "explanation": "问是什么，答案要给出具体动物。",
+      "patterns": [
+        "What's this? / It's a ___."
+      ]
+    },
+    {
+      "id": "g-an",
+      "point": "a 与 an",
+      "explanation": "元音音素开头的词前用 an。",
+      "patterns": [
+        "It's an elephant."
+      ]
+    },
+    {
+      "id": "g-do",
+      "point": "Do you … ? 的回答",
+      "explanation": "回答 Yes, I do. 或 No, I don't.，与 Do 对应。",
+      "patterns": [
+        "Yes, I do. / No, I don't."
+      ]
+    },
+    {
+      "id": "g-like",
+      "point": "I like / I have",
+      "explanation": "like 说喜欢，have 说拥有。",
+      "patterns": [
+        "I like ___. / I have a ___."
+      ]
+    }
+  ],
+  "errors": {
+    "spelling": {
+      "rule": "elephant 里 ph 读 f，写成 p-h。",
+      "correctUsage": "It's an elephant.",
+      "whyWrong": "你拼的单词少了或错了字母，对照一遍字母顺序。"
+    },
+    "wordChoice": {
+      "rule": "dog 是狗，cat 是猫，先看清图再选词。",
+      "correctUsage": "It's a dog.",
+      "whyWrong": "你选的词和题目要求对不上，先看清题目。"
+    },
+    "grammar": {
+      "rule": "元音开头用 an；回答 Do 开头的问句用 Yes, I do. 或 No, I don't.。",
+      "correctUsage": "Do you have a pet? — Yes, I do.",
+      "whyWrong": "句子里词的顺序或形式不对，对照句型重新排一遍。"
+    },
+    "meaning": {
+      "rule": "dog 是狗，cat 是猫，先看清图再选词。",
+      "correctUsage": "It's a dog.",
+      "whyWrong": "你选的意思与这个词不一致，再想想它的意思。"
+    },
+    "listening": {
+      "rule": "elephant 里 ph 读 f，写成 p-h。",
+      "correctUsage": "It's an elephant.",
+      "whyWrong": "你听到的词和选的不是同一个，可以重听。"
+    },
+    "other": {
+      "rule": "dog 是狗，cat 是猫，先看清图再选词。",
+      "correctUsage": "It's a dog.",
+      "whyWrong": "答案与题目要求不一致，回到题目找关键词。"
+    }
+  }
+}

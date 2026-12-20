@@ -30,6 +30,7 @@ flutter:
     - assets/data/
     - assets/data/pep/
     - assets/data/pep/question_bank/
+    - assets/data/pep/cards/
     - assets/learn/
     - assets/learn/pep/
     - assets/audio/

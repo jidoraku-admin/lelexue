@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""生成 assets/data/pep/cards/unitN.json（EN-T-288）：讲解卡与答错讲解，内容自写，不搬课本原文。
+词与句型取自 assets/data/pep/unitN.json；图、音路径由词名推出并核对文件存在。"""
+import json, os, re
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+A = os.path.join(ROOT, 'assets')
+
+
+def slug(s):
+    return re.sub(r"[!?.,']", '', s.lower()).strip().replace(' ', '-')
+
+
+EX = {
+    1: {'hello': 'Hello, Amy!', 'hi': 'Hi, Tom!', 'goodbye': 'Goodbye, Miss Li.', 'bye': 'Bye, Mike!',
+        'smile': 'I smile at you.', 'listen': 'I listen to my friend.', 'help': 'I help my friend.', 'share': 'I share my book.'},
+    2: {'grandmother': 'This is my grandmother.', 'grandma': 'Hi, Grandma!', 'mother': 'My mother is nice.',
+        'mum': 'I love my mum.', 'father': 'This is my father.', 'dad': 'Dad, this is Amy.', 'me': 'Look at me!',
+        'grandfather': 'My grandfather is tall.', 'grandpa': 'Hello, Grandpa!', 'sister': 'This is my sister.',
+        'uncle': 'This is my uncle.', 'aunt': 'My aunt is kind.', 'cousin': 'This is my cousin.',
+        'baby': 'The baby is small.', 'brother': 'This is my brother.', 'friend': 'You are my friend.',
+        'this': 'This is my mum.', 'my': 'This is my dad.', 'your': 'Is this your uncle?',
+        'that': 'Is that your aunt?', 'big': 'We are a big family.', 'family': 'I love my family.'},
+    3: {'dog': 'I have a dog.', 'cat': 'The cat is small.', 'bird': 'The bird can sing.', 'rabbit': 'I like the rabbit.',
+        'fish': 'I have a fish.', 'pet': 'Do you have a pet?', 'fox': "It's a fox.", 'panda': 'I like the panda.',
+        'elephant': "It's an elephant.", 'monkey': 'The monkey is funny.', 'tiger': "It's a tiger.", 'lion': "It's a lion."},
+    4: {'seed': 'Look at the seed.', 'leaf': 'I like the leaf.', 'flower': 'Look at the flower.', 'tree': 'The tree is tall.',
+        'grass': 'The grass is green.', 'tall': "It's tall.", 'short': "It's short.", 'green': "It's green.",
+        'red': 'The flower is red.', 'yellow': 'The flower is yellow.'},
+    5: {'blue': "It's blue.", 'black': "It's black.", 'white': "It's white.", 'orange': "It's orange.",
+        'pink': 'I like pink.', 'purple': 'I like purple.', 'brown': "It's brown.", 'look': 'Look at the bird.',
+        'like': 'I like blue.', 'what': 'What colour is it?'},
+    6: {'one': 'I see one cat.', 'two': 'I see two dogs.', 'three': 'I see three birds.', 'four': 'I see four fish.',
+        'five': 'I see five flowers.', 'six': 'I see six trees.', 'seven': 'I see seven seeds.',
+        'eight': 'I see eight leaves.', 'nine': 'I see nine rabbits.', 'ten': 'I see ten pandas.'},
+}
+
+# 句型卡：pattern 与单元数据 knowledgePoints[].pattern 逐条一致。
+SENT = {
+    1: [('Hello! / Hi! / Goodbye! / Bye!', '见面说 Hello 或 Hi，分别说 Goodbye 或 Bye；Hi 和 Bye 更口语。', ['Hello, Amy!', 'Bye, Tom!']),
+        ("What's your name? / I'm ___.", "问名字用 What's your name?，回答把名字放在 I'm 后面。", ["What's your name? — I'm Amy.", "I'm Tom."]),
+        ('Nice to meet you. / Nice to meet you, too.', '第一次见面说 Nice to meet you，对方回答时加上 too。', ['Nice to meet you, Amy.', 'Nice to meet you, too.']),
+        ('I smile. / I listen. / I help. / I share.', 'I 后面直接接动作词，说自己做的好事。', ['I smile at Tom.', 'I share my pen.'])],
+    2: [('This is my ___.', '介绍身边的人：This is my 加家人的称呼。', ['This is my mum.', 'This is my brother.']),
+        ('Nice to meet you.', '第一次见面的问候，回答也可以说 Nice to meet you, too.', ['Nice to meet you, Uncle.', 'Nice to meet you, too.']),
+        ('Is this your ___? / Is that your ___?', '近处的人用 this，远处的用 that；Is 放在句首就是问句。', ['Is this your sister?', 'Is that your aunt?']),
+        ("Yes, it is. / No, it's my ___.", "回答是用 Yes, it is.；不是时纠正说 No, it's my 加词。", ['Yes, it is.', "No, it's my cousin."]),
+        ('I have a ___.', 'I have a 后面接自己有的人或物，a 后面是单数。', ['I have a brother.', 'I have a baby cousin.'])],
+    3: [("What's this? / It's a ___.", "问是什么动物用 What's this?，回答用 It's a 加动物。", ["What's this? — It's a dog.", "It's a cat."]),
+        ("It's an elephant.", '动物名以元音音素开头时，前面用 an 而不是 a。', ["It's an elephant.", "It's a lion."]),
+        ('Do you have a pet?', 'Do you have 开头问对方有没有，a 后面接单数名词。', ['Do you have a pet?', 'Do you have a rabbit?']),
+        ("Yes, I do. / No, I don't.", "回答有用 Yes, I do.，没有用 No, I don't.，要和 Do 对应。", ['Yes, I do.', "No, I don't."]),
+        ('I like ___. / I have a ___.', 'I like 说喜欢什么，I have a 说有什么。', ['I like pandas.', 'I have a fish.'])],
+    4: [('Look at the ___.', '让别人看某样东西：Look at the 加名词。', ['Look at the tree.', 'Look at the flower.']),
+        ('I like the ___.', '说喜欢某样植物：I like the 加名词。', ['I like the leaf.', 'I like the grass.']),
+        ("It's tall. / It's short.", "说高矮用 It's 加 tall 或 short。", ["It's tall.", "It's short."]),
+        ("It's green. / It's red. / It's yellow.", "说颜色用 It's 加颜色词。", ["It's green.", "It's red."])],
+    5: [('What colour is it?', '问颜色用 What colour is it?。', ['What colour is it?', 'What colour is the bird?']),
+        ("It's ___.", "回答把颜色词放在 It's 后面。", ["It's blue.", "It's white."]),
+        ('I like ___.', 'I like 后面接喜欢的颜色。', ['I like pink.', 'I like brown.']),
+        ('Look at the ___.', 'Look at the 后面接要看的东西。', ['Look at the flower.', 'Look at the bird.'])],
+    6: [('How many ___?', '问数量用 How many。', ['How many birds?', 'How many fish?']),
+        ('I see ___.', 'I see 后面接看到的数量。', ['I see three.', 'I see ten.']),
+        ('One, two, three.', '按顺序数数，一个数字词对应一个。', ['One, two, three.', 'Four, five, six.']),
+        ('one–ten', '认读 one 到 ten，先听音再看词。', ['One, two.', 'Nine, ten.'])],
+}
+
+# 语法小讲解：(编号, 语法点, 讲解, 映射的句型序号)
+GRAM = {
+    1: [('g-greet', '打招呼与道别', 'Hello、Hi 用来见面，Goodbye、Bye 用来分别。', 0),
+        ('g-name', '问名字与答名字', "What 开头是在问「什么」，答名字放在 I'm 后面。", 1),
+        ('g-meet', '初次见面问候', 'Nice to meet you 回答时加 too。', 2),
+        ('g-verb', 'I + 动词', 'I 后面直接接动作词，不加别的词。', 3)],
+    2: [('g-intro', '介绍家人', 'This is my 后面接一位家人。', 0),
+        ('g-this', 'this 与 that', '近处用 this，远处用 that。', 2),
+        ('g-yesno', 'Is 开头的问句回答', "用 Yes, it is. 或 No, it's my … 回答。", 3),
+        ('g-have', 'I have a ___', 'have 表示拥有，a 后面接单数。', 4)],
+    3: [('g-whatsthis', "What's this?", '问是什么，答案要给出具体动物。', 0),
+        ('g-an', 'a 与 an', '元音音素开头的词前用 an。', 1),
+        ('g-do', 'Do you … ? 的回答', "回答 Yes, I do. 或 No, I don't.，与 Do 对应。", 3),
+        ('g-like', 'I like / I have', 'like 说喜欢，have 说拥有。', 4)],
+    4: [('g-look', 'Look at the ___', '看东西用 Look at the。', 0),
+        ('g-the', 'I like the ___', 'the 用在说得很具体的东西前。', 1),
+        ('g-adj', "形容词放在 It's 后面", "tall、short、green 等词放在 It's 后。", 2)],
+    5: [('g-colour', 'What colour … ?', '问颜色用 What colour。', 0),
+        ('g-itis', '颜色回答', "答颜色把词放在 It's 后面。", 1),
+        ('g-likec', 'I like + 颜色', 'like 后面直接接颜色词。', 2)],
+    6: [('g-howmany', 'How many … ?', '问数量用 How many。', 0),
+        ('g-see', 'I see + 数字', 'see 表示看见，后面接数量。', 1),
+        ('g-count', '数数', '按顺序数，一个数字词对应一个。', 2)],
+}
+
+# 错因：每单元三组 (规则, 正确用法)：拼写、选词、句子结构。
+ERR = {
+    1: (('Hello 是 H-e-l-l-o，中间两个 l。', "Hello, I'm Amy."),
+        ('问候要看场合：见面用 Hello 或 Hi，分别用 Goodbye 或 Bye。', 'Hi, Amy! … Bye, Amy!'),
+        ("问名字用 What's your name?，回答把名字放在 I'm 后面。", "What's your name? — I'm Amy.")),
+    2: (('family 的字母顺序是 f-a-m-i-l-y，别漏了 i。', 'This is my family.'),
+        ('称呼要对：妈妈 mum，爸爸 dad，近处用 this，远处用 that。', 'Is that your aunt?'),
+        ("介绍家人用 This is my + 称呼；回答不是时说 No, it's my …。", 'This is my mum.')),
+    3: (('elephant 里 ph 读 f，写成 p-h。', "It's an elephant."),
+        ('dog 是狗，cat 是猫，先看清图再选词。', "It's a dog."),
+        ("元音开头用 an；回答 Do 开头的问句用 Yes, I do. 或 No, I don't.。", 'Do you have a pet? — Yes, I do.')),
+    4: (('flower 的 ow 与 er 别漏。', 'Look at the flower.'),
+        ('tall 是高，short 是矮；red 红、green 绿，要和图对应。', "It's tall."),
+        ("说特点用 It's 加词；看东西用 Look at the 加名词。", "It's green.")),
+    5: (('colour 里有 ou，别写成 color。', 'What colour is it?'),
+        ('颜色词要对：blue 蓝，black 黑，white 白。', "It's blue."),
+        ("问颜色用 What colour；回答用 It's 加颜色，喜欢用 I like 加颜色。", "It's white.")),
+    6: (('seven 的字母顺序是 s-e-v-e-n。', 'I see seven.'),
+        ('数字词要和个数对应：one 到 ten 按顺序。', 'I see three.'),
+        ('问数量用 How many；回答用 I see 加数量。', 'One, two, three.')),
+}
+
+WHY = {
+    'spelling': '你拼的单词少了或错了字母，对照一遍字母顺序。',
+    'wordChoice': '你选的词和题目要求对不上，先看清题目。',
+    'grammar': '句子里词的顺序或形式不对，对照句型重新排一遍。',
+    'meaning': '你选的意思与这个词不一致，再想想它的意思。',
+    'listening': '你听到的词和选的不是同一个，可以重听。',
+    'other': '答案与题目要求不一致，回到题目找关键词。',
+}
+
+
+def main():
+    out = os.path.join(A, 'data/pep/cards')
+    os.makedirs(out, exist_ok=True)
+    for u in range(1, 7):
+        d = json.load(open(os.path.join(A, f'data/pep/unit{u}.json')))
+        vocab = []
+        for w in d['words']:
+            en = w['en']
+            img = f'assets/art/pep/words/{slug(en)}.svg'
+            au = f'assets/audio/{en}.wav'
+            sl = f'assets/audio/slow/{en}.wav'
+            for p in (img, au, sl):
+                assert os.path.exists(os.path.join(ROOT, p)), p
+            vocab.append({'en': en, 'zh': w['zh'], 'example': EX[u][en],
+                          'imageAsset': img, 'audioAsset': au, 'slowAudioAsset': sl})
+        pats = [k['pattern'] for k in d['knowledgePoints']]
+        assert [s[0] for s in SENT[u]] == pats, (u, pats)
+        sentences = [{'pattern': p, 'usage': us, 'examples': ex} for p, us, ex in SENT[u]]
+        grammar = [{'id': i, 'point': pt, 'explanation': ex, 'patterns': [pats[k]]} for i, pt, ex, k in GRAM[u]]
+        (sp, sc), (wd, wc), (gr, gc) = ERR[u]
+        pairs = {'spelling': (sp, sc), 'wordChoice': (wd, wc), 'grammar': (gr, gc),
+                 'meaning': (wd, wc), 'listening': (sp, sc), 'other': (wd, wc)}
+        err = {k: {'rule': r, 'correctUsage': c, 'whyWrong': WHY[k]} for k, (r, c) in pairs.items()}
+        doc = {'edition': d['edition'], 'volume': d['volume'], 'unit': d['unit'],
+               'authored_by': 'ai', 'validation': 'not_checked',
+               'vocab': vocab, 'sentences': sentences, 'grammar': grammar, 'errors': err}
+        with open(os.path.join(out, f'unit{u}.json'), 'w') as f:
+            json.dump(doc, f, ensure_ascii=False, indent=2)
+        print('unit', u, len(vocab))
+
+
+if __name__ == '__main__':
+    main()

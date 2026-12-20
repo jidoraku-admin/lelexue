@@ -1,0 +1,181 @@
+{
+  "edition": "pep",
+  "volume": "g3a",
+  "unit": "Unit 4",
+  "authored_by": "ai",
+  "validation": "not_checked",
+  "vocab": [
+    {
+      "en": "seed",
+      "zh": "种子",
+      "example": "Look at the seed.",
+      "imageAsset": "assets/art/pep/words/seed.svg",
+      "audioAsset": "assets/audio/seed.wav",
+      "slowAudioAsset": "assets/audio/slow/seed.wav"
+    },
+    {
+      "en": "leaf",
+      "zh": "叶子",
+      "example": "I like the leaf.",
+      "imageAsset": "assets/art/pep/words/leaf.svg",
+      "audioAsset": "assets/audio/leaf.wav",
+      "slowAudioAsset": "assets/audio/slow/leaf.wav"
+    },
+    {
+      "en": "flower",
+      "zh": "花",
+      "example": "Look at the flower.",
+      "imageAsset": "assets/art/pep/words/flower.svg",
+      "audioAsset": "assets/audio/flower.wav",
+      "slowAudioAsset": "assets/audio/slow/flower.wav"
+    },
+    {
+      "en": "tree",
+      "zh": "树",
+      "example": "The tree is tall.",
+      "imageAsset": "assets/art/pep/words/tree.svg",
+      "audioAsset": "assets/audio/tree.wav",
+      "slowAudioAsset": "assets/audio/slow/tree.wav"
+    },
+    {
+      "en": "grass",
+      "zh": "草",
+      "example": "The grass is green.",
+      "imageAsset": "assets/art/pep/words/grass.svg",
+      "audioAsset": "assets/audio/grass.wav",
+      "slowAudioAsset": "assets/audio/slow/grass.wav"
+    },
+    {
+      "en": "tall",
+      "zh": "高的",
+      "example": "It's tall.",
+      "imageAsset": "assets/art/pep/words/tall.svg",
+      "audioAsset": "assets/audio/tall.wav",
+      "slowAudioAsset": "assets/audio/slow/tall.wav"
+    },
+    {
+      "en": "short",
+      "zh": "矮的",
+      "example": "It's short.",
+      "imageAsset": "assets/art/pep/words/short.svg",
+      "audioAsset": "assets/audio/short.wav",
+      "slowAudioAsset": "assets/audio/slow/short.wav"
+    },
+    {
+      "en": "green",
+      "zh": "绿色",
+      "example": "It's green.",
+      "imageAsset": "assets/art/pep/words/green.svg",
+      "audioAsset": "assets/audio/green.wav",
+      "slowAudioAsset": "assets/audio/slow/green.wav"
+    },
+    {
+      "en": "red",
+      "zh": "红色",
+      "example": "The flower is red.",
+      "imageAsset": "assets/art/pep/words/red.svg",
+      "audioAsset": "assets/audio/red.wav",
+      "slowAudioAsset": "assets/audio/slow/red.wav"
+    },
+    {
+      "en": "yellow",
+      "zh": "黄色",
+      "example": "The flower is yellow.",
+      "imageAsset": "assets/art/pep/words/yellow.svg",
+      "audioAsset": "assets/audio/yellow.wav",
+      "slowAudioAsset": "assets/audio/slow/yellow.wav"
+    }
+  ],
+  "sentences": [
+    {
+      "pattern": "Look at the ___.",
+      "usage": "让别人看某样东西：Look at the 加名词。",
+      "examples": [
+        "Look at the tree.",
+        "Look at the flower."
+      ]
+    },
+    {
+      "pattern": "I like the ___.",
+      "usage": "说喜欢某样植物：I like the 加名词。",
+      "examples": [
+        "I like the leaf.",
+        "I like the grass."
+      ]
+    },
+    {
+      "pattern": "It's tall. / It's short.",
+      "usage": "说高矮用 It's 加 tall 或 short。",
+      "examples": [
+        "It's tall.",
+        "It's short."
+      ]
+    },
+    {
+      "pattern": "It's green. / It's red. / It's yellow.",
+      "usage": "说颜色用 It's 加颜色词。",
+      "examples": [
+        "It's green.",
+        "It's red."
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g-look",
+      "point": "Look at the ___",
+      "explanation": "看东西用 Look at the。",
+      "patterns": [
+        "Look at the ___."
+      ]
+    },
+    {
+      "id": "g-the",
+      "point": "I like the ___",
+      "explanation": "the 用在说得很具体的东西前。",
+      "patterns": [
+        "I like the ___."
+      ]
+    },
+    {
+      "id": "g-adj",
+      "point": "形容词放在 It's 后面",
+      "explanation": "tall、short、green 等词放在 It's 后。",
+      "patterns": [
+        "It's tall. / It's short."
+      ]
+    }
+  ],
+  "errors": {
+    "spelling": {
+      "rule": "flower 的 ow 与 er 别漏。",
+      "correctUsage": "Look at the flower.",
+      "whyWrong": "你拼的单词少了或错了字母，对照一遍字母顺序。"
+    },
+    "wordChoice": {
+      "rule": "tall 是高，short 是矮；red 红、green 绿，要和图对应。",
+      "correctUsage": "It's tall.",
+      "whyWrong": "你选的词和题目要求对不上，先看清题目。"
+    },
+    "grammar": {
+      "rule": "说特点用 It's 加词；看东西用 Look at the 加名词。",
+      "correctUsage": "It's green.",
+      "whyWrong": "句子里词的顺序或形式不对，对照句型重新排一遍。"
+    },
+    "meaning": {
+      "rule": "tall 是高，short 是矮；red 红、green 绿，要和图对应。",
+      "correctUsage": "It's tall.",
+      "whyWrong": "你选的意思与这个词不一致，再想想它的意思。"
+    },
+    "listening": {
+      "rule": "flower 的 ow 与 er 别漏。",
+      "correctUsage": "Look at the flower.",
+      "whyWrong": "你听到的词和选的不是同一个，可以重听。"
+    },
+    "other": {
+      "rule": "tall 是高，short 是矮；red 红、green 绿，要和图对应。",
+      "correctUsage": "It's tall.",
+      "whyWrong": "答案与题目要求不一致，回到题目找关键词。"
+    }
+  }
+}
