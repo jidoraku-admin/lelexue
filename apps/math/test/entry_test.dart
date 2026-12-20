@@ -12,6 +12,7 @@ import 'package:lelexue_math/progress/math_progress.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/widgets/widgets.dart' show ChoiceTile;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'lesson_nav.dart';
@@ -70,7 +71,7 @@ void main() {
         final prompt = tester.widget<Text>(find.byKey(const Key('prompt')));
         prompts.add(prompt.data!);
         final option = find.byWidgetPredicate(
-          (w) => w is ElevatedButton && w.key.toString().contains('option-'),
+          (w) => w is ChoiceTile && w.key.toString().contains('option-'),
         );
         await tester.tap(option.first);
         await tester.pump();

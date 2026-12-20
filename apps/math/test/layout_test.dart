@@ -44,7 +44,7 @@ void main() {
       }
     });
 
-    testWidgets('作答页：宽 $w，按钮高≥48、字号≥18、窄屏单列宽屏两列', (tester) async {
+    testWidgets('作答页：宽 $w，选项高≥48、无默认按钮、窄屏单列宽屏两列', (tester) async {
       await _size(tester, w);
       await tester.pumpWidget(
         MaterialApp(
@@ -55,11 +55,7 @@ void main() {
       );
       final a = find.byKey(const Key('option-3'));
       expect(tester.getSize(a).height, greaterThanOrEqualTo(48));
-      final btn = tester.widget<ElevatedButton>(a);
-      expect(
-        btn.style?.textStyle?.resolve({})?.fontSize,
-        greaterThanOrEqualTo(18),
-      );
+      expect(find.byType(ElevatedButton), findsNothing);
       expect(tester.getSize(a).width, greaterThan(100));
       final rows = {
         for (final o in ['3', '2', '4'])
