@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'unit1_fixture.dart';
 
@@ -90,7 +91,7 @@ void main() {
     expect(find.text(first.explanation), findsOneWidget);
     expect(find.byKey(const Key('guide-wrong')), findsNothing);
 
-    final btn = tester.widget<OutlinedButton>(
+    final btn = tester.widget<LxButton>(
       find.byKey(const Key('bin-physical')),
     );
     expect(btn.onPressed, isNull);
