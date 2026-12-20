@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'core/physics_assets.dart';
 
@@ -207,10 +208,10 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
             ],
           ),
           if (_tier == PuzzleTier.standard)
-            TextButton(
+            LxButton.secondary(
               key: const Key('puzzle-hint-toggle'),
               onPressed: () => setState(() => _showHint = !_showHint),
-              child: Text(d.text(_showHint ? 'hintHide' : 'hintShow')),
+              label: d.text(_showHint ? 'hintHide' : 'hintShow'),
             ),
           if (_tier == PuzzleTier.basic ||
               (_tier == PuzzleTier.standard && _showHint))
@@ -246,10 +247,10 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
             key: const Key('puzzle-readout'),
           ),
           const SizedBox(height: 12),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('puzzle-run'),
             onPressed: _solved ? null : _run,
-            child: Text(d.text('run')),
+            label: d.text('run'),
           ),
           if (_tip != null) Text(_tip!, key: const Key('puzzle-tip')),
           if (_solved) ...[
