@@ -13,12 +13,16 @@ class LessonSpec {
     required this.kps,
     required this.kpPrefix,
     this.extension = false,
+    this.goal,
   });
 
   final int unitNo;
   final int lessonNo;
   final String name;
   final List<String> kps;
+
+  /// 本课学习目标「学完你能……」（MA-51，来自目录数据；缺省不显示）。
+  final String? goal;
 
   /// 综合与实践课：只作拓展入口，不卡其后一课的解锁（设计第 7 节）。
   final bool extension;

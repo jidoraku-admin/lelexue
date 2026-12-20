@@ -149,6 +149,9 @@ class MathCatalog {
             name: _str(lm, 'title'),
             kps: [for (final k in _list(lm, 'kps')) k as String],
             extension: lm['extension'] == true,
+            goal: lm['goal'] is String && (lm['goal'] as String).isNotEmpty
+                ? lm['goal'] as String
+                : null,
             kpPrefix: kpPrefix,
           ),
         );
