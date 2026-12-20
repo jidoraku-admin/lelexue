@@ -7,6 +7,7 @@ export 'coin_counter.dart';
 export 'drag_build_view.dart';
 export 'level_badge.dart';
 export 'lx_ui.dart';
+export 'mascot.dart';
 export 'notification_list.dart';
 export 'reward_toast.dart';
 export 'rest_hint.dart';
