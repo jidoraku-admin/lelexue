@@ -162,12 +162,16 @@ class Player {
       }
       first = false;
       r.hintsShown++;
-      final fb = tester.widget<Text>(find.byKey(const Key('feedback'))).data!;
+      final fb = tester
+          .widget<Text>(find.descendant(
+              of: find.byKey(const Key('feedback')),
+              matching: find.text(item.hint ?? '别着急，换个角度再看一次。')))
+          .data!;
       expect(fb, item.hint ?? '别着急，换个角度再看一次。');
       await wait(_readHint);
     }
     await overlays();
-    await tester.tap(find.text('下一题'));
+    await tapNext(tester);
     await wait(const Duration(milliseconds: 500));
     r.questions++;
   }
