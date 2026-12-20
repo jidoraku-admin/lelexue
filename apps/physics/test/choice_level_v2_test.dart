@@ -45,5 +45,24 @@ void main() {
       expect(find.byType(FeedbackSheet), findsOneWidget);
       expect(find.text('我知道了'), findsOneWidget);
     });
+
+    testWidgets('结算页用 ResultScaffold（${size.width.toInt()} 宽）', (t) async {
+      t.view.physicalSize = size;
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(
+        MaterialApp(
+          home: ChoiceLevelPage(lampTexts: testLampTexts, level: _level),
+        ),
+      );
+      await t.tap(find.byKey(const Key('choice-option-0')));
+      await t.pump();
+      await t.tap(find.text('下一题'));
+      await t.pump();
+      expect(find.byType(ResultScaffold), findsOneWidget);
+      expect(find.text('答对 1 / 1'), findsOneWidget);
+      expect(find.text('回到课列表'), findsOneWidget);
+      expect(find.text('看看成长'), findsOneWidget);
+    });
   }
 }
