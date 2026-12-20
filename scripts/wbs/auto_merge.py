@@ -23,6 +23,7 @@ import time
 
 FAIL_WORDS = ("不通过", "需修复", "需修改")
 PASS_RE = re.compile(r"(?<![不未])通过")
+CONCLUSION_LINE = re.compile(r"^\s*[-*]?\s*\**结论\**\s*[：:](.*)$", re.M)
 NEGATED = re.compile(r"(无|不|毋)需要?再?(修复|修改)")
 SELF_CHECK_PREFIX = "科目循环"
 OK_CONCLUSIONS = ("success", "skipped", "neutral")
@@ -44,6 +45,10 @@ def classify(bodies, head_sha):
             continue
         # 「无需再修改」「无需修复」「不需要修改」是否定说法，不算不通过（#2984 因快速通道留言「无需再修改」被判 fail）
         body = NEGATED.sub("", body)
+        # 有「结论：」行时只看最后一条结论行：正文里引用旧结论（「此前「暂不通过」的原因已消除」）不算（#4143）
+        lines = CONCLUSION_LINE.findall(body)
+        if lines and (PASS_RE.search(lines[-1]) or any(w in lines[-1] for w in FAIL_WORDS)):
+            body = lines[-1]
         # 以正文中先出现的结论为准：「审核通过。…上一条「需修改」的两项已解决」是通过（#2984）
         fail_at = min((body.find(w) for w in FAIL_WORDS if w in body), default=-1)
         m = PASS_RE.search(body)
