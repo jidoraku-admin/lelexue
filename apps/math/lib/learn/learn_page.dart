@@ -1,6 +1,7 @@
 // 学习关播放页与知识卡册（MA-46-b，MA-RV-79 定稿第 1、3 节）。
 // 一屏一件事；无倒计时、无失败画面；答错只回到对应屏重看（0043）。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' hide XpBar;
 
 import '../build/block_scene.dart';
 import '../layout/math_layout.dart';
@@ -77,53 +78,72 @@ class _LearnPageState extends State<LearnPage> {
   Widget build(BuildContext context) {
     final s = _s;
     final total = widget.lesson.screens.length;
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+    return LessonScaffold(
+      subject: 'math',
+      title: widget.title,
+      phase: 0,
+      step: _i + 1,
+      total: total,
+      onClose: () => Navigator.of(context).maybePop(),
       body: MathContentWidth(
-        child: ListView(
-          key: const Key('learn-screen'),
-          padding: const EdgeInsets.all(16),
+        child: Column(
           children: [
-            Text(
-              '第 ${_i + 1} / $total 屏｜${_typeLabels[s.type] ?? ''}',
-              key: const Key('learn-progress'),
-              style: const TextStyle(fontSize: 14),
-            ),
-            const SizedBox(height: 12),
-            if (_i == 0 && (widget.goal ?? '').isNotEmpty) ...[
-              Text(
-                '🎯 ${widget.goal}',
-                key: const Key('learn-goal'),
-                style: const TextStyle(fontSize: 16, height: 1.5),
-              ),
-              const SizedBox(height: 12),
-            ],
-            Text(s.text, style: const TextStyle(fontSize: 20, height: 1.5)),
-            const SizedBox(height: 16),
-            if (s.type == 'demo') _demo(),
-            if (s.type == 'check' && s.check != null) _check(s.check!),
-            if (s.type == 'keypoints')
-              for (final k in s.keyPoints)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Text('• $k', style: const TextStyle(fontSize: 18)),
-                ),
-            const SizedBox(height: 24),
-            Row(
-              children: [
-                if (_i > 0)
-                  OutlinedButton(
-                    key: const Key('learn-prev'),
-                    onPressed: () => _go(_i - 1),
-                    child: const Text('上一屏'),
+            Expanded(
+              child: ListView(
+                key: const Key('learn-screen'),
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Text(
+                    '第 ${_i + 1} / $total 屏｜${_typeLabels[s.type] ?? ''}',
+                    key: const Key('learn-progress'),
+                    style: const TextStyle(fontSize: 14),
                   ),
-                const Spacer(),
-                FilledButton(
-                  key: const Key('learn-next'),
-                  onPressed: _canNext ? _next : null,
-                  child: Text(_last ? '学会啦，收进知识卡册' : '下一屏'),
-                ),
-              ],
+                  const SizedBox(height: 12),
+                  if (_i == 0 && (widget.goal ?? '').isNotEmpty) ...[
+                    Text(
+                      '🎯 ${widget.goal}',
+                      key: const Key('learn-goal'),
+                      style: const TextStyle(fontSize: 16, height: 1.5),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+                  Text(
+                    s.text,
+                    style: const TextStyle(fontSize: 20, height: 1.5),
+                  ),
+                  const SizedBox(height: 16),
+                  if (s.type == 'demo') _demo(),
+                  if (s.type == 'check' && s.check != null) _check(s.check!),
+                  if (s.type == 'keypoints')
+                    for (final k in s.keyPoints)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        child: Text(
+                          '• $k',
+                          style: const TextStyle(fontSize: 18),
+                        ),
+                      ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Row(
+                children: [
+                  if (_i > 0)
+                    OutlinedButton(
+                      key: const Key('learn-prev'),
+                      onPressed: () => _go(_i - 1),
+                      child: const Text('上一屏'),
+                    ),
+                  const Spacer(),
+                  FilledButton(
+                    key: const Key('learn-next'),
+                    onPressed: _canNext ? _next : null,
+                    child: Text(_last ? '学会啦，收进知识卡册' : '下一屏'),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -186,11 +206,14 @@ class _LearnPageState extends State<LearnPage> {
         for (final (i, o) in c.options.indexed)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 4),
-            child: OutlinedButton(
+            child: ChoiceTile(
               key: Key('learn-option-$i'),
-              style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
-              onPressed: () => setState(() => _picked = i),
-              child: Text(o, style: const TextStyle(fontSize: 18)),
+              subject: 'math',
+              label: o,
+              state: _picked == i
+                  ? (i == c.answer ? ChoiceState.correct : ChoiceState.selected)
+                  : ChoiceState.normal,
+              onTap: () => setState(() => _picked = i),
             ),
           ),
         if (_picked == c.answer)

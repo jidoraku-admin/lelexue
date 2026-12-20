@@ -1,3 +1,5 @@
+import 'back_helper.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -74,14 +76,14 @@ void main() {
         await tester.pump();
         // 第 15、30 题会升级，升级页播完（或被跳过）再继续。
         await tester.pumpAndSettle();
-        await tester.tap(find.text('下一题'));
+        await tapNext(tester);
         // 下一题前可能先播概念动画，等其播完再继续。
         await tester.pumpAndSettle();
       }
       expect(find.byKey(const Key('summary')), findsOneWidget);
-      await tester.pageBack();
+      await goBack(tester);
       await tester.pumpAndSettle();
-      await tester.pageBack();
+      await goBack(tester);
       await tester.pumpAndSettle();
     }
     final items = parseUnit01Items(_source);
