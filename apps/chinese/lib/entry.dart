@@ -15,6 +15,7 @@ import 'package:shared/widgets/widgets.dart'
         ChoiceTile,
         LxButton,
         LxCard,
+        LxColors,
         LxEmptyState,
         LxSkeleton,
         Mascot,
@@ -640,7 +641,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
             ? null
             : Text(
                 subtitle,
-                style: const TextStyle(fontSize: 13, color: Color(0xFF5B6478)),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: LxColors.textSecondary,
+                ),
               ));
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
