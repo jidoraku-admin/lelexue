@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'config.dart';
 import 'data/platform_sync.dart';
@@ -85,13 +86,46 @@ Widget buildSubjectEntry({
   );
 }
 
-/// 目录、课与关卡入口的统一样式（C-IN-9，五科一致）：左对齐卡片，行高≥56，标题字号≥16。
-final ButtonStyle _entryCardStyle = ElevatedButton.styleFrom(
-  alignment: Alignment.centerLeft,
-  minimumSize: const Size.fromHeight(56),
-  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-  textStyle: const TextStyle(fontSize: 16),
-);
+/// 目录、课与关卡入口的统一样式（视觉 v2，C-IN-25）：白卡柔阴影，行高≥56，标题字号≥16，右侧箭头；
+/// [onTap] 为空表示未开放（降低不透明度）。
+class _EntryCard extends StatelessWidget {
+  const _EntryCard({required this.label, required this.onTap, this.cardKey});
+
+  final String label;
+  final VoidCallback? onTap;
+  final Key? cardKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final card = LxCard(
+      key: cardKey,
+      onTap: onTap,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 28),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: LxColors.text,
+                ),
+              ),
+            ),
+            Icon(
+              onTap == null ? Icons.lock_rounded : Icons.chevron_right_rounded,
+              color: LxColors.textSecondary,
+            ),
+          ],
+        ),
+      ),
+    );
+    return onTap == null ? Opacity(opacity: 0.55, child: card) : card;
+  }
+}
 
 /// 内容区最大宽度（宽屏居中，不整屏拉伸）。
 const double _contentMaxWidth = 840;
@@ -240,8 +274,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: LxColors.background,
       appBar: AppBar(
         title: const Text('乐乐学·化学'),
+        backgroundColor: LxColors.background,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: widget.onExit,
@@ -251,7 +287,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         future: _progressLoaded,
         builder: (context, snap) {
           if (snap.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
+            return const Padding(
+              padding: EdgeInsets.all(16),
+              child: LxSkeleton(height: 160, delay: Duration.zero),
+            );
           }
           return _buildBody(context);
         },
@@ -336,9 +375,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     String? pageTitle,
   ) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
-    child: ElevatedButton(
-      style: _entryCardStyle,
-      onPressed: () async {
+    child: _EntryCard(
+      label: label,
+      onTap: () async {
         final q = await load(chemistryBundle);
         if (!mounted) return;
         await _open(
@@ -355,7 +394,6 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           ),
         );
       },
-      child: Align(alignment: Alignment.centerLeft, child: Text(label)),
     ),
   );
 
@@ -366,14 +404,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     int? level,
   }) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
-    child: ElevatedButton(
-      key: key,
-      style: _entryCardStyle,
-      onPressed: () => _open(page),
-      child: Align(
-        alignment: Alignment.centerLeft,
-        child: Text(displayName(label, level: level)),
-      ),
+    child: _EntryCard(
+      cardKey: key,
+      label: displayName(label, level: level),
+      onTap: () => _open(page),
     ),
   );
 
@@ -381,16 +415,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
   Widget _lockedButton(String label, int needLevel, {Key? key, int? level}) =>
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: ElevatedButton(
-          key: key,
-          style: _entryCardStyle,
-          onPressed: null,
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              '${displayName(label, level: level)}（先让本组知识点达到 $needLevel★）',
-            ),
-          ),
+        child: _EntryCard(
+          cardKey: key,
+          label: '${displayName(label, level: level)}（先让本组知识点达到 $needLevel★）',
+          onTap: null,
         ),
       );
 
@@ -403,13 +431,46 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     );
   }
 
+  /// 教材横幅（§5.3）：当前要学的一课与「继续学习」；学习数据未到位或全部学完时不显示。
+  Widget? _banner() {
+    ChemistryLesson? next;
+    ChemistryLesson? last;
+    for (final l in chemistryLessons) {
+      if (_learnLib[l.id] == null) continue;
+      if (_learn.isLearned(l.id)) {
+        last = l;
+      } else {
+        next ??= l;
+      }
+    }
+    final target = next;
+    if (target == null) return null;
+    return SubjectBanner(
+      key: const Key('chem-banner'),
+      subject: 'chemistry',
+      textbookLabel: '人教版 · 九年级上册',
+      unitTitle: target.title,
+      lastLearned: last?.title,
+      mascot: const Mascot(MascotPose.cheer),
+      onContinue: () => _open(
+        () => LearnPage(
+          lesson: _learnLib[target.id]!,
+          title: target.title,
+          progress: _learn,
+        ),
+      ),
+    );
+  }
+
   Widget _buildList(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        ElevatedButton(
-          style: _entryCardStyle,
-          onPressed: () async {
+        ?_banner(),
+        const SizedBox(height: 12),
+        _EntryCard(
+          label: '学习进度',
+          onTap: () async {
             var events = const <MasteryChanged>[];
             try {
               events = await widget.masteryEvents?.call() ?? events;
@@ -429,17 +490,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               ),
             );
           },
-          child: const Align(
-            alignment: Alignment.centerLeft,
-            child: Text('学习进度'),
-          ),
         ),
         if (_learnLib.isNotEmpty) ...[
           const SizedBox(height: 12),
-          ElevatedButton(
-            key: const Key('chem-album'),
-            style: _entryCardStyle,
-            onPressed: () => _open(
+          _EntryCard(
+            cardKey: const Key('chem-album'),
+            label: '知识卡册',
+            onTap: () => _open(
               () => KnowledgeAlbumPage(
                 lessons: _learnLib.values.toList(),
                 progress: _learn,
@@ -450,10 +507,6 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                     )
                     .title,
               ),
-            ),
-            child: const Align(
-              alignment: Alignment.centerLeft,
-              child: Text('知识卡册'),
             ),
           ),
         ],
@@ -469,7 +522,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 child: Center(
                   child: snap.hasError
                       ? const Text('题目加载失败，请稍后重试')
-                      : const CircularProgressIndicator(),
+                      : const LxSkeleton(height: 120, delay: Duration.zero),
                 ),
               );
             }
@@ -545,7 +598,11 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                   ? unit.title
                   : '第 $n 单元 · ${unit.title}',
               key: Key('chem-unit-$n'),
-              style: Theme.of(context).textTheme.titleMedium,
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w800,
+                color: LxColors.text,
+              ),
             ),
           ),
           if (unlocked && points.isNotEmpty)
@@ -667,7 +724,11 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 child: Text(
                   lesson.title,
                   key: Key('chem-lesson-${lesson.id}'),
-                  style: Theme.of(context).textTheme.titleSmall,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: LxColors.text,
+                  ),
                 ),
               ),
             ],
@@ -835,10 +896,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
 
     Widget learnButton(String label, {int? startAt}) => Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: ElevatedButton(
-        key: Key('chem-lesson-${lesson.id}-learn'),
-        style: _entryCardStyle,
-        onPressed: () => _open(
+      child: _EntryCard(
+        cardKey: Key('chem-lesson-${lesson.id}-learn'),
+        label: label,
+        onTap: () => _open(
           () => LearnPage(
             lesson: learnLesson!,
             title: learnTitle,
@@ -846,7 +907,6 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             startAt: startAt,
           ),
         ),
-        child: Align(alignment: Alignment.centerLeft, child: Text(label)),
       ),
     );
 
@@ -904,13 +964,17 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
               child: Text(
                 '${lesson.title}$suffix',
                 key: Key('chem-lesson-${lesson.id}'),
-                style: Theme.of(context).textTheme.titleMedium,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: LxColors.text,
+                ),
               ),
             ),
             if (lesson.points.isNotEmpty)
               Text(
                 '${'★' * stars}${'☆' * (3 - stars)}',
-                style: const TextStyle(fontSize: 16),
+                style: const TextStyle(fontSize: 16, color: Color(0xFFB07A00)),
                 key: Key('chem-lesson-${lesson.id}-stars'),
               ),
           ],

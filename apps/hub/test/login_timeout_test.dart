@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/widgets/lx_ui.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lelexue_hub/auth.dart';
@@ -62,7 +63,7 @@ void main() {
     expect(find.text('登录中'), findsNothing);
     expect(find.byKey(const Key('login-error')), findsOneWidget);
     expect(find.text('网络不通，请稍后再试'), findsOneWidget);
-    final btn = tester.widget<FilledButton>(
+    final btn = tester.widget<LxButton>(
       find.byKey(const Key('login-submit')),
     );
     expect(btn.onPressed, isNotNull);
