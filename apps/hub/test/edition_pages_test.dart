@@ -6,6 +6,7 @@ import 'package:lelexue_hub/registry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/subject_code.dart';
 import 'package:shared/core/user_id.dart';
+import 'package:shared/widgets/mascot.dart';
 
 // 测试用的最小假数据（注释说明：不是课本内容）：两个版本，A 版有两个年级，B 版只有一册。
 const _multi = {
@@ -159,6 +160,32 @@ void main() {
     await open(tester, json: _single);
     expect(find.text('学习 aaa/g3a'), findsOneWidget);
     expect(find.byKey(const Key('edition-change')), findsNothing);
+  });
+
+  testWidgets('目录加载失败：断网页，点「再试一次」后恢复', (tester) async {
+    final auth = await loggedIn();
+    var calls = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SubjectEntryPage(
+          module: module,
+          auth: auth,
+          catalogLoader: (_) async {
+            calls++;
+            if (calls == 1) throw Exception('offline');
+            return EditionCatalog.parse(_single);
+          },
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('再试一次'), findsOneWidget);
+    expect(find.byType(Mascot), findsOneWidget);
+    await tester.tap(find.text('再试一次'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('学习 aaa/g3a'), findsOneWidget);
   });
 
   testWidgets('未迁移（没有目录）：沿用旧入口，不传版本与册', (tester) async {
