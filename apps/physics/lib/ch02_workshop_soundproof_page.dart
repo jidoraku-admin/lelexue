@@ -101,15 +101,15 @@ class _Ch02WorkshopSoundproofPageState
         c.addAll([
           Text(d.text('scenario', {'s': d.scenario})),
           for (final a in d.analysis) Text('$hubBullet$a'),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('w2-start'),
             onPressed: () => _toBuild(d),
-            child: Text(d.text('startBuild')),
+            label: d.text('startBuild'),
           ),
-          TextButton(
+          LxButton.secondary(
             key: const Key('w2-skip'),
             onPressed: () => _toBuild(d),
-            child: Text(d.text('skipAnalysis')),
+            label: d.text('skipAnalysis'),
           ),
         ]);
       case _Phase.build:
@@ -126,18 +126,18 @@ class _Ch02WorkshopSoundproofPageState
         c.addAll([
           Text(d.text('predict', {'q': p.q})),
           for (final (id, label) in p.options)
-            OutlinedButton(
+            LxButton.secondary(
               key: Key('w2-pred-$id'),
               onPressed: _predicted != null
                   ? null
                   : () => setState(() => _predicted = id),
-              child: Text(label),
+              label: label,
             ),
           if (_predicted != null)
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('w2-to-test'),
               onPressed: () => setState(() => _phase = _Phase.test),
-              child: Text(d.text('startTest')),
+              label: d.text('startTest'),
             ),
         ]);
       case _Phase.test:
@@ -155,10 +155,10 @@ class _Ch02WorkshopSoundproofPageState
                 : d.text('predMismatch', {'why': d.prediction.why}),
             key: const Key('w2-pred-result'),
           ),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('w2-to-sort'),
             onPressed: () => _toSort(d),
-            child: Text(d.text('toSort')),
+            label: d.text('toSort'),
           ),
         ]);
       case _Phase.sort:
@@ -177,7 +177,7 @@ class _Ch02WorkshopSoundproofPageState
         c.addAll([
           Text(d.text('summaryTitle', {'q': s.q})),
           for (var i = 0; i < s.options.length; i++)
-            OutlinedButton(
+            LxButton.secondary(
               key: Key('w2-sum-$i'),
               onPressed: _summaryOk
                   ? null
@@ -185,15 +185,15 @@ class _Ch02WorkshopSoundproofPageState
                       _summaryPick = i;
                       _summaryOk = i == s.answer;
                     }),
-              child: Text(s.options[i]),
+              label: s.options[i],
             ),
           if (_summaryPick != null && !_summaryOk) Text(d.text('retry')),
           if (_summaryOk) ...[
             Text(s.why),
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('w2-finish'),
               onPressed: () => setState(() => _phase = _Phase.done),
-              child: Text(d.text('finish')),
+              label: d.text('finish'),
             ),
           ],
         ]);
