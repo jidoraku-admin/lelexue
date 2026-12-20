@@ -16,7 +16,7 @@ LearnLesson _lesson(String? goal) => parseLearnChapter(
     'lessons': [
       {
         'lessonId': 'ch01-l1',
-        if (goal != null) 'goal': goal,
+        'goal': ?goal,
         'screens': [
           {'type': 'phenomenon', 'text': '现象'},
           {'type': 'keypoints', 'keyPoints': ['要点']},
