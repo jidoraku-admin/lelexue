@@ -2,9 +2,19 @@
 //
 // 左列为本单元生字，右列为打乱后的拼音。先点一个字、再点一个拼音（顺序不限），
 // 配对正确则两项锁定变绿，错误则提示后清空选择。全部配对后显示完成与重玩。
+// CH-72：外框改共通 v2 LessonScaffold，配对卡改 ChoiceTile，答对答错改 FeedbackSheet。
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart'
+    show
+        ChoiceState,
+        ChoiceTile,
+        FeedbackSheet,
+        LessonScaffold,
+        LxButton,
+        LxCard,
+        LxColors;
 
 import '../domain/match_session.dart';
 import '../domain/streak.dart';
@@ -36,7 +46,7 @@ class MatchPage extends StatefulWidget {
 
 class _MatchPageState extends State<MatchPage> {
   late MatchSession _session = _newSession();
-  String _feedback = '先点一个字，再点它的拼音';
+  String _feedback = _hintIdle;
   bool _wrongNow = false;
   final _streak = Streak();
 
@@ -74,44 +84,29 @@ class _MatchPageState extends State<MatchPage> {
   void _restart() {
     setState(() {
       _session = _newSession();
-      _feedback = '先点一个字，再点它的拼音';
+      _feedback = _hintIdle;
       _wrongNow = false;
       _explain = null;
       _streak.reset();
     });
   }
 
+  static const _hintIdle = '先点一个字，再点它的拼音';
+
   Widget _tile(MatchSide side, int index, GameItem item, bool selected) {
     final matched = _session.isMatched(item.id);
-    final scheme = Theme.of(context).colorScheme;
-    final color = matched
-        ? Colors.green.shade100
-        : selected
-        ? scheme.primaryContainer
-        : scheme.surfaceContainerHighest;
-    final key = '${side.name}-${item.id}';
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Material(
-        color: color,
-        borderRadius: BorderRadius.circular(12),
-        child: InkWell(
-          key: ValueKey(key),
-          borderRadius: BorderRadius.circular(12),
-          onTap: matched ? null : () => _tap(side, index),
-          child: SizedBox(
-            height: 64,
-            child: Center(
-              child: Text(
-                item.prompt,
-                style: TextStyle(
-                  fontSize: side == MatchSide.left ? 32 : 24,
-                  color: matched ? Colors.green.shade800 : null,
-                ),
-              ),
-            ),
-          ),
-        ),
+      child: ChoiceTile(
+        key: ValueKey('${side.name}-${item.id}'),
+        subject: 'chinese',
+        label: item.prompt,
+        state: matched
+            ? ChoiceState.correct
+            : selected
+            ? ChoiceState.selected
+            : ChoiceState.normal,
+        onTap: matched ? null : () => _tap(side, index),
       ),
     );
   }
@@ -120,102 +115,104 @@ class _MatchPageState extends State<MatchPage> {
   Widget build(BuildContext context) {
     final left = _session.leftItems;
     final right = _session.rightItems;
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('字义与词义 · 字音配对'),
-        leading: widget.onExit == null
-            ? null
-            : IconButton(
-                icon: const Icon(Icons.arrow_back),
-                tooltip: '返回',
-                onPressed: widget.onExit,
+    final Widget? sheet;
+    if (_explain != null) {
+      sheet = FeedbackSheet.explain(
+        key: const ValueKey('match-feedback-sheet'),
+        message: _feedback,
+        onContinue: () => setState(() {
+          _explain = null;
+          _wrongNow = false;
+          _feedback = _hintIdle;
+        }),
+      );
+    } else if (_feedback != _hintIdle) {
+      sheet = FeedbackSheet.correct(
+        key: const ValueKey('match-feedback-sheet'),
+        message: _feedback,
+      );
+    } else {
+      sheet = null;
+    }
+    return LessonScaffold(
+      subject: 'chinese',
+      title: '字义与词义 · 字音配对',
+      phase: 1,
+      step: _session.matchedCount,
+      total: left.length,
+      onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
+      feedback: sheet,
+      body: Column(
+        children: [
+          Text(
+            '已配对 ${_session.matchedCount} / ${left.length}',
+            key: const ValueKey('progress'),
+            style: const TextStyle(color: LxColors.textSecondary),
+          ),
+          if (sheet == null) ...[
+            const SizedBox(height: 4),
+            Text(_feedback, key: const ValueKey('feedback')),
+          ],
+          if (_wrongNow) const BackToLearnButton(kind: 'char'),
+          if (_explain != null)
+            LxCard(
+              key: const ValueKey('explain-card'),
+              child: Text(
+                '「${_explain!.$1.prompt}」读「${_explain!.$2.prompt}」。'
+                '再试一次，把它配对好。',
+                style: const TextStyle(fontSize: 18),
               ),
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              Text(
-                '已配对 ${_session.matchedCount} / ${left.length}',
-                key: const ValueKey('progress'),
-              ),
-              const SizedBox(height: 4),
-              Text(_feedback, key: const ValueKey('feedback')),
-              if (_wrongNow) const BackToLearnButton(kind: 'char'),
-              if (_explain != null) ...[
-                Card(
-                  key: const ValueKey('explain-card'),
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Text(
-                      '「${_explain!.$1.prompt}」读「${_explain!.$2.prompt}」。'
-                      '再试一次，把它配对好。',
-                      style: const TextStyle(fontSize: 18),
+            ),
+          const SizedBox(height: 12),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      children: [
+                        for (var i = 0; i < left.length; i++)
+                          _tile(
+                            MatchSide.left,
+                            i,
+                            left[i],
+                            _session.selectedLeft == i,
+                          ),
+                      ],
                     ),
                   ),
-                ),
-                TextButton(
-                  key: const ValueKey('explain-continue'),
-                  onPressed: () => setState(() {
-                    _explain = null;
-                    _wrongNow = false;
-                    _feedback = '先点一个字，再点它的拼音';
-                  }),
-                  child: const Text('继续'),
-                ),
-              ],
-              const SizedBox(height: 12),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          children: [
-                            for (var i = 0; i < left.length; i++)
-                              _tile(
-                                MatchSide.left,
-                                i,
-                                left[i],
-                                _session.selectedLeft == i,
-                              ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          children: [
-                            for (var i = 0; i < right.length; i++)
-                              _tile(
-                                MatchSide.right,
-                                i,
-                                right[i],
-                                _session.selectedRight == i,
-                              ),
-                          ],
-                        ),
-                      ),
-                    ],
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        for (var i = 0; i < right.length; i++)
+                          _tile(
+                            MatchSide.right,
+                            i,
+                            right[i],
+                            _session.selectedRight == i,
+                          ),
+                      ],
+                    ),
                   ),
-                ),
+                ],
               ),
-              if (_session.isComplete)
-                Text(
-                  _streak.summary(left.length),
-                  key: const ValueKey('session-summary'),
-                ),
-              if (_session.isComplete)
-                FilledButton(
-                  key: const ValueKey('restart'),
-                  onPressed: _restart,
-                  child: const Text('再玩一次'),
-                ),
-            ],
+            ),
           ),
-        ),
+          if (_session.isComplete) ...[
+            Text(
+              _streak.summary(left.length),
+              key: const ValueKey('session-summary'),
+            ),
+            const SizedBox(height: 8),
+            LxButton.primary(
+              key: const ValueKey('restart'),
+              label: '再玩一次',
+              onPressed: _restart,
+            ),
+          ],
+        ],
       ),
     );
   }
