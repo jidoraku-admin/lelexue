@@ -4,8 +4,8 @@ import 'asset_paths.dart';
 
 /// 生字单字读音（CH-73）：文件 `voice/chars/<码位十六进制>.mp3`。播放失败一律静默。
 class CharVoice {
-  /// 读音文件入库前为 false，生字卡喇叭保持置灰；入库后改为 true。
-  static const bool ready = false;
+  /// 读音文件已入库（PR #4124），生字卡喇叭可点；缺文件时 play 静默。
+  static const bool ready = true;
 
   /// 测试环境没有音频插件时可关闭。
   static bool enabled = true;
