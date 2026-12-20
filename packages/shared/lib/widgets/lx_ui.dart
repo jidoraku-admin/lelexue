@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 /// 视觉 v2 令牌与组件（S-58-b，依据 docs/architecture/shared/ui-visual-v2.md §3、§6，S-43-73 已定稿）。
@@ -1311,6 +1313,7 @@ class LxSkeleton extends StatefulWidget {
 
 class _LxSkeletonState extends State<LxSkeleton> {
   bool _show = false;
+  Timer? _timer;
 
   @override
   void initState() {
@@ -1318,10 +1321,16 @@ class _LxSkeletonState extends State<LxSkeleton> {
     if (widget.delay == Duration.zero) {
       _show = true;
     } else {
-      Future<void>.delayed(widget.delay, () {
+      _timer = Timer(widget.delay, () {
         if (mounted) setState(() => _show = true);
       });
     }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   @override
