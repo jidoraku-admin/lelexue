@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/drag_build_view.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'ch05_workshop_telescope.dart';
 
@@ -101,11 +102,11 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
           onTap: _predictSubmitted ? null : () => setState(() => _predict = i),
         ),
       if (!_predictSubmitted)
-        FilledButton(
+        LxButton.primary(
           onPressed: _predict == null
               ? null
               : () => setState(() => _predictSubmitted = true),
-          child: Text(_d.text('submitPredict')),
+          label: _d.text('submitPredict'),
         )
       else
         Text(
