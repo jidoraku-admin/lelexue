@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/english_assets.dart';
 import '../domain/choose_question.dart';
@@ -164,15 +165,29 @@ class _GameHubPageState extends State<GameHubPage> {
         padding: const EdgeInsets.all(16),
         children: [
           for (final g in games)
-            Card(
-              child: ListTile(
-                leading: CircleAvatar(child: Icon(g.icon)),
-                title: Text(g.title),
-                subtitle: Text(g.desc),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () =>
-                    Navigator.of(context)
-                        .push(MaterialPageRoute(builder: (_) => g.page)),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: LxCard(
+                onTap: () => Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => g.page)),
+                child: Row(
+                  children: [
+                    CircleAvatar(child: Icon(g.icon)),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(g.title,
+                              style: Theme.of(context).textTheme.titleMedium),
+                          const SizedBox(height: 2),
+                          Text(g.desc),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right),
+                  ],
+                ),
               ),
             ),
         ],
