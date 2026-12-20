@@ -11,6 +11,7 @@ import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 
 import 'data/asset_paths.dart';
+import 'data/char_voice.dart';
 import 'data/concept_animations.dart';
 import 'data/mastery_sender.dart';
 import 'data/progress_sync.dart';
@@ -255,6 +256,8 @@ class ChineseEntry extends StatefulWidget {
 }
 
 class _ChineseEntryState extends State<ChineseEntry> {
+  final CharVoice _charVoice = CharVoice();
+
   /// 未成年人模式提示是否已被关闭（一次性提示，CH-64-b）。
   bool _noticeDismissed = false;
 
@@ -331,6 +334,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
     LearnPage(
       lesson: l,
       startScreen: startScreen,
+      onSpeak: CharVoice.ready ? _charVoice.play : null,
       onComplete: () => _complete(_unit, chineseLearnStep, lesson: lesson),
     ),
   );
@@ -387,6 +391,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
     _loadWordChain(unit).then((r) {
       if (mounted && unit == _unit) setState(() => _rounds = r);
     }, onError: (_) {});
+  }
+
+  @override
+  void dispose() {
+    _charVoice.dispose();
+    super.dispose();
   }
 
   @override
