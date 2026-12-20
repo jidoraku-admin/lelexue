@@ -3,7 +3,7 @@
 // 收尾给一句「你刚才用到的道理」。不用倒计时、扣血、公开排行（0043 视觉健康）。
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxCard;
 
 import '../domain/radical_pick_session.dart';
 import '../domain/workshop.dart';
@@ -176,14 +176,11 @@ class _WorkshopPageState extends State<WorkshopPage> {
                         ],
                       ),
                     ] else ...[
-                      Card(
+                      LxCard(
                         key: const ValueKey('workshop-principle'),
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Text(
-                            '你刚才用到的道理：${workshopPrinciple(_used)}',
-                            style: const TextStyle(fontSize: 20),
-                          ),
+                        child: Text(
+                          '你刚才用到的道理：${workshopPrinciple(_used)}',
+                          style: const TextStyle(fontSize: 20),
                         ),
                       ),
                       if (_wrong.isNotEmpty) ...[
