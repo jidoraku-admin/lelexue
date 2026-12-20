@@ -1,6 +1,7 @@
 // 练习页外壳（MA-46-b，MA-RV-79 定稿第 3 节）：练习中随时可点「回到学习」重看本课，
 // 回来后练习进度不丢（学习页压在练习页之上，返回即继续）。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' hide XpBar;
 
 import 'learn_data.dart';
 import 'learn_page.dart';
@@ -55,18 +56,19 @@ class _PracticeShellState extends State<PracticeShell> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-        actions: [
-          if (_lesson != null)
-            TextButton(
+    return LessonScaffold(
+      subject: 'math',
+      title: widget.title,
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      trailing: _lesson == null
+          ? null
+          : LxIconButton(
               key: const Key('practice-back-to-learn'),
+              icon: Icons.menu_book_rounded,
+              tooltip: '回到学习',
               onPressed: _back,
-              child: const Text('回到学习'),
             ),
-        ],
-      ),
       body: widget.body,
     );
   }
