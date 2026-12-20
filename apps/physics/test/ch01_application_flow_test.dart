@@ -83,7 +83,7 @@ void main() {
     expect(find.text(level.wrongFeedback), findsOneWidget);
     await _pick(tester, q.correctIndex);
     expect(find.text(level.correctFeedback), findsNothing);
-    expect(find.text('下一题'), findsOneWidget);
+    expect(find.text('我知道了'), findsOneWidget);
   });
 
   testWidgets('全部答错：结算答对 0 题', (tester) async {
@@ -92,7 +92,7 @@ void main() {
     await _open(tester, level);
     for (var i = 0; i < total; i++) {
       await _pick(tester, _wrongIndex(level.questions[i]));
-      await tester.tap(find.text('下一题'));
+      await tester.tap(find.text('我知道了'));
       await tester.pump();
     }
     expect(find.text('本关结束：答对 0 / $total'), findsOneWidget);

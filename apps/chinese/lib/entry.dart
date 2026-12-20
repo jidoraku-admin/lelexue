@@ -9,6 +9,8 @@ import 'package:shared/core/user_id.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/widgets/widgets.dart'
+    show Mascot, MascotPose, SubjectBanner, UnitStatus, UnitTile;
 
 import 'data/asset_paths.dart';
 import 'data/char_voice.dart';
@@ -749,6 +751,62 @@ class _ChineseEntryState extends State<ChineseEntry> {
     );
   }
 
+  /// 课卡（视觉 v2 §5.3 第 4 条）：共通 UnitTile，右侧状态标签，学、练、闯三盏灯，星级。
+  Widget _lessonTile(ChineseUnitData data, TextbookLesson l) {
+    final done = _done[_unit] ?? const <String>{};
+    final learned = lessonLearned(done, l.no);
+    final practiced = chineseLessonSteps.any(
+      (s) => _lessonStepStars(data, l.no, s) >= 1,
+    );
+    final challenged = lessonStepDone(done, l.no, chineseWorkshopStep);
+    final stars = _lessonStarsOf(data, l.no);
+    return UnitTile(
+      key: ValueKey('lesson-${l.no}'),
+      subject: 'chinese',
+      title: l.label,
+      thumbnail: UnitThumb(
+        unit: _toc!.unit(data.unit),
+        edition: widget.edition,
+        volume: widget.volume,
+      ),
+      status: challenged
+          ? UnitStatus.done
+          : (learned || practiced
+                ? UnitStatus.inProgress
+                : UnitStatus.notStarted),
+      stars: stars > 0 ? stars.clamp(0, 3) : null,
+      lights: [learned, practiced, challenged],
+      onTap: () => setState(() => _lesson = l.no),
+    );
+  }
+
+  /// 学科页教材横幅（视觉 v2 §5.3 第 2 条）：当前单元、上次学到、继续学习。
+  Widget _subjectBanner(ChineseUnitData data) {
+    final lessons = _toc!.lessonsOf(data.unit);
+    final done = _done[_unit] ?? const <String>{};
+    TextbookLesson? next;
+    TextbookLesson? last;
+    for (final l in lessons) {
+      if (lessonLearned(done, l.no)) {
+        last = l;
+      } else {
+        next ??= l;
+      }
+    }
+    final target = next ?? (lessons.isEmpty ? null : lessons.first);
+    return SubjectBanner(
+      key: const ValueKey('unit-banner'),
+      subject: 'chinese',
+      unitTitle: '${_toc!.volumeName} · ${chineseUnitLabel(data.unit)}',
+      lastLearned: last?.label,
+      continueLabel: next == null && last != null ? '再学一遍' : '继续学习',
+      mascot: const Mascot(MascotPose.cheer),
+      onContinue: () {
+        if (target != null) setState(() => _lesson = target.no);
+      },
+    );
+  }
+
   /// 课列表：每课一个按钮（课本目录），点进该课的掌握步骤。
   Widget _lessonList(ChineseUnitData data) {
     return Column(
@@ -756,25 +814,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final l in _toc!.lessonsOf(data.unit))
-          _entryCard(
-            key: ValueKey('lesson-${l.no}'),
-            title: l.label,
-            onTap: () => setState(() => _lesson = l.no),
-            lights: LessonLights(
-              learned: lessonLearned(_done[_unit] ?? const {}, l.no),
-              practiced: chineseLessonSteps.any(
-                (s) => _lessonStepStars(data, l.no, s) >= 1,
-              ),
-              challenged: lessonStepDone(
-                _done[_unit] ?? const {},
-                l.no,
-                chineseWorkshopStep,
-              ),
-            ),
-            trailing: () {
-              final stars = _lessonStarsOf(data, l.no);
-              return stars > 0 ? '★' * stars : null;
-            }(),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: _lessonTile(data, l),
           ),
       ],
     );
@@ -1129,23 +1171,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
                             key: const ValueKey('review-due'),
                           ),
                         ),
-                      Row(
-                        children: [
-                          UnitThumb(
-                            key: const ValueKey('unit-thumb'),
-                            unit: _toc!.unit(data.unit),
-                            edition: widget.edition,
-                            volume: widget.volume,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              '${_toc!.volumeName} · ${chineseUnitLabel(data.unit)}',
-                              key: const ValueKey('unit-title'),
-                            ),
-                          ),
-                        ],
-                      ),
+                      if (_lesson == null) _subjectBanner(data),
+                      const SizedBox(height: 8),
                       Text(
                         _progressText(unit),
                         key: const ValueKey('unit-progress'),

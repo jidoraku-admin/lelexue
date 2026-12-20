@@ -146,7 +146,7 @@ void main() {
       await tester.pump();
       expect(find.text('对'), findsNothing);
 
-      await tester.tap(find.text('下一题'));
+      await tester.tap(find.text('我知道了'));
       await tester.pump();
       expect(find.text('本关结束：答对 0 / 1'), findsOneWidget);
     });

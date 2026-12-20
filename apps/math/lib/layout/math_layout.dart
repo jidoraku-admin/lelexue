@@ -1,6 +1,7 @@
 // 数学统一布局（MA-44-b，五科口径）：宽屏内容区最大宽 840 居中；
 // 目录/课/关卡入口用左对齐卡片；作答按钮高≥48、字号≥18，手机单列、宽屏两列。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LxCard, LxColors;
 
 const double mathMaxContentWidth = 840;
 const double mathTwoColumnBreakpoint = 600;
@@ -20,7 +21,8 @@ class MathContentWidth extends StatelessWidget {
   );
 }
 
-/// 左对齐入口卡片：标题≥16、副标题≥13、行高≥56，右侧显示星级或进度。
+/// 左对齐入口卡片（视觉 v2，MA-50-b）：白卡柔阴影、左侧数学浅底图标块、
+/// 标题≥16、副标题≥13、行高≥56，右侧显示星级或进度；不再用 Material 默认描边卡片。
 class MathEntryCard extends StatelessWidget {
   const MathEntryCard({
     super.key,
@@ -31,6 +33,7 @@ class MathEntryCard extends StatelessWidget {
     this.trailingKey,
     this.bottom,
     this.onTap,
+    this.locked = false,
   });
 
   final String title;
@@ -43,56 +46,81 @@ class MathEntryCard extends StatelessWidget {
   final Widget? bottom;
   final VoidCallback? onTap;
 
+  /// 未开放：降低不透明度（仍可点，点开给提示）。
+  final bool locked;
+
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 6),
-      child: InkWell(
+    final color = LxColors.subjectColor('math');
+    final card = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: LxCard(
         onTap: onTap,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 56),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            child: Row(
-              children: [
-                if (leading != null) ...[
-                  Icon(leading),
-                  const SizedBox(width: 12),
-                ],
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
+          child: Row(
+            children: [
+              if (leading != null) ...[
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: LxColors.subjectTint('math'),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(leading, color: color),
+                ),
+                const SizedBox(width: 12),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        color: LxColors.text,
+                      ),
+                    ),
+                    if (subtitle != null)
                       Text(
-                        title,
+                        subtitle!,
                         style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: LxColors.textSecondary,
                         ),
                       ),
-                      if (subtitle != null)
-                        Text(subtitle!, style: const TextStyle(fontSize: 13)),
-                      ?bottom,
-                    ],
+                    ?bottom,
+                  ],
+                ),
+              ),
+              if (trailing != null) ...[
+                const SizedBox(width: 8),
+                Text(
+                  trailing!,
+                  key: trailingKey,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    color: color,
                   ),
                 ),
-                if (trailing != null) ...[
-                  const SizedBox(width: 8),
-                  Text(
-                    trailing!,
-                    key: trailingKey,
-                    style: const TextStyle(fontSize: 14),
-                  ),
-                ],
-                const SizedBox(width: 4),
-                const Icon(Icons.chevron_right),
               ],
-            ),
+              const SizedBox(width: 4),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: LxColors.textSecondary,
+              ),
+            ],
           ),
         ),
       ),
     );
+    return locked ? Opacity(opacity: 0.55, child: card) : card;
   }
 }
 
