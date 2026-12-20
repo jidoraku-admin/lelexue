@@ -4,6 +4,7 @@
 
 - 该文件由 Arphic PL KaitiM GB、Arphic PL UKai 字形派生，按 Arphic Public License（Copyright (C) 1999 Arphic Technology Co., Ltd.）授权，许可全文见下。
 - 修改声明（APL 第 2 条 a）：2026-12-20 由乐乐学语文对话从 graphics.txt 中仅摘取第一单元 27 个生字的 `medians`，原样写入课数据 JSON，未改坐标；笔画条数与卡片 `strokeCount` 逐字核对一致。
+- 修改声明（续）：2026-12-21 由项目总监从同一 blob 的 graphics.txt 中摘取第 1～8 单元学习关全部 243 个生字的 `medians`，原样写入 `apps/chinese/tool/data/stroke-medians-g3a.json`（只含折线，未改坐标），供各单元生字卡使用。
 - 仅使用笔顺折线，不使用字形轮廓（`strokes` 轮廓）与 dictionary.txt（LGPL）。
 - 未抓取任何商用字典。
 
