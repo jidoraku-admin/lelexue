@@ -23,12 +23,16 @@ class LearnPage extends StatefulWidget {
     required this.lesson,
     required this.onLearned,
     this.jumpTo = 0,
+    this.goal,
   });
 
   final String title;
   final LearnLesson lesson;
   final VoidCallback onLearned;
   final int jumpTo;
+
+  /// 本课学习目标（MA-51），只在第一屏显示；为空则不显示。
+  final String? goal;
 
   @override
   State<LearnPage> createState() => _LearnPageState();
@@ -86,6 +90,14 @@ class _LearnPageState extends State<LearnPage> {
               style: const TextStyle(fontSize: 14),
             ),
             const SizedBox(height: 12),
+            if (_i == 0 && (widget.goal ?? '').isNotEmpty) ...[
+              Text(
+                '🎯 ${widget.goal}',
+                key: const Key('learn-goal'),
+                style: const TextStyle(fontSize: 16, height: 1.5),
+              ),
+              const SizedBox(height: 12),
+            ],
             Text(s.text, style: const TextStyle(fontSize: 20, height: 1.5)),
             const SizedBox(height: 16),
             if (s.type == 'demo') _demo(),
