@@ -72,7 +72,7 @@ class _DiagnosticPageState extends State<DiagnosticPage> {
     final result = _session.result();
     final page = buildDiagnosticReportPage(
       result,
-      bandNames: {for (var b = 0; b < 8; b++) b: '三年级上册（第 ${b + 1} 阶）'},
+      bandNames: {for (var b = 0; b < 8; b++) b: '第 ${b + 1} 阶'},
       nextTopic: widget.nextTopic,
       studySeconds: _totalSeconds,
     );

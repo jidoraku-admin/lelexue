@@ -198,6 +198,7 @@ class UnitListPage extends StatefulWidget {
 class _UnitListPageState extends State<UnitListPage> {
   // 只加载一次：放在 State 里，避免每次重建都重新读取索引。
   late final Future<List<UnitIndexEntry>> _units = const UnitIndex().load();
+  late final Future<String> _edition = const UnitIndex().editionTitle();
 
   // 每个单元首关的锁定状态，按索引位置缓存。
   final Map<int, Future<bool>> _locks = {};
@@ -271,7 +272,13 @@ class _UnitListPageState extends State<UnitListPage> {
     }
     return Scaffold(
       appBar: AppBar(
-        title: const Text('乐乐学 · 英语（人教版三年级上）'),
+        title: FutureBuilder<String>(
+          future: _edition,
+          builder: (context, snap) {
+            final edition = snap.data ?? '';
+            return Text(edition.isEmpty ? '乐乐学 · 英语' : '乐乐学 · 英语（$edition）');
+          },
+        ),
         actions: [
           if (englishUnlockAll)
             IconButton(
