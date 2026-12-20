@@ -20,6 +20,9 @@ Widget _app() => MaterialApp(
 
 void main() {
   testWidgets('入口中 P3、P4 在前一关通过前锁定', (tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(_app());
     final p3 = tester.widget<LxButton>(
       find.ancestor(

@@ -64,7 +64,7 @@ import 'learn/learn_texts.dart';
 import 'hub_texts.dart';
 
 import 'package:shared/widgets/widgets.dart'
-    show LxButton, LxEmptyState, XpBar;
+    show LxButton, LxCard, LxColors, LxEmptyState, SubjectBanner, XpBar;
 
 /// 测试环境全部解锁（S-45-z 真人反馈 2026-12-14：测试阶段先不上锁）。
 /// 构建时传 `--dart-define=LELEXUE_UNLOCK_ALL=true` 打开；正式版不传，仍按章顺序开放。
@@ -607,13 +607,27 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     for (var l = 1; l <= physicsLessons[ch]!.length; l++) ...[
       Padding(
         padding: const EdgeInsets.only(top: 16),
-        child: Text(
-          _lessonHeading(ch, l),
-          key: Key('lesson-$ch-$l'),
-          style: Theme.of(context).textTheme.titleSmall,
+        child: LxCard(
+          padding: const EdgeInsets.all(12),
+          outlineColor: LxColors.subjectColor('physics')
+              .withValues(alpha: 0.25),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _lessonHeading(ch, l),
+                key: Key('lesson-$ch-$l'),
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  color: LxColors.text,
+                ),
+              ),
+              _lessonLights(ch, l),
+            ],
+          ),
         ),
       ),
-      _lessonLights(ch, l),
       if (_learn.containsKey(lessonKey(ch, l))) _button(_learnItem(ch, l)),
       for (final i in items.where((i) => i.lesson == l))
         _button(
@@ -648,7 +662,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             on ? Icons.circle : Icons.circle_outlined,
             key: Key('light-$id-$ch-$l-${on ? 'on' : 'off'}'),
             size: 16,
-            color: on ? Colors.amber : Colors.grey,
+            color: on ? LxColors.sun : LxColors.starOff,
           ),
           const SizedBox(width: 4),
           Text(name),
@@ -698,6 +712,33 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     );
   }
 
+  // 教材横幅（S-58-b SubjectBanner）：当前单元＋「继续学习」直达第一个未通过且可进入的步骤。
+  Widget _banner(List<LevelIndexEntry> data) {
+    int? chapter;
+    _Item? target;
+    for (var ch = 1; ch <= physicsChapterCount && target == null; ch++) {
+      if (!_chapterOpen(ch)) continue;
+      chapter ??= ch;
+      for (final i in _itemsOf(ch, data)) {
+        if (i.onTap != null && _statusOf(i) == null) {
+          chapter = ch;
+          target = i;
+          break;
+        }
+      }
+    }
+    final ch = chapter ?? 1;
+    return SubjectBanner(
+      key: const Key('physics-banner'),
+      subject: 'physics',
+      unitTitle: _chapterName(ch),
+      lastLearned: _progress.bosses.isEmpty
+          ? null
+          : _chapterName(_progress.bosses.last),
+      onContinue: target?.onTap ?? () {},
+    );
+  }
+
   // 入口右侧的进度提示（PH-IN-12）：已通过 / 未开放；其余不显示。
   String? _statusOf(_Item i) {
     if (i.label.endsWith(_h('clearedSuffix')) ||
@@ -742,6 +783,8 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  _banner(data),
+                  const SizedBox(height: 12),
                   Text(
                     hub.fill('level', {'level': _growth.level}),
                     key: const Key('physics-level'),
@@ -777,14 +820,21 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                   for (var ch = 1; ch <= physicsChapterCount; ch++) ...[
                     Padding(
                       padding: const EdgeInsets.only(top: 20),
-                      child: Text(
-                        _chapterOpen(ch)
-                            ? _chapterName(ch)
-                            : hub.fill('chapterLocked', {
-                                'name': _chapterName(ch),
-                              }),
-                        key: Key('chapter-$ch'),
-                        style: Theme.of(context).textTheme.titleMedium,
+                      child: Opacity(
+                        opacity: _chapterOpen(ch) ? 1 : 0.55,
+                        child: Text(
+                          _chapterOpen(ch)
+                              ? _chapterName(ch)
+                              : hub.fill('chapterLocked', {
+                                  'name': _chapterName(ch),
+                                }),
+                          key: Key('chapter-$ch'),
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                            color: LxColors.text,
+                          ),
+                        ),
                       ),
                     ),
                     if (_chapterOpen(ch)) ...[
