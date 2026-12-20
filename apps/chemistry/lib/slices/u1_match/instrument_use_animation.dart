@@ -116,7 +116,7 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: (last || i < _index)
-                        ? const Color(0xFF5BA4D9)
+                        ? LxColors.subjectColor('chemistry')
                         : LxColors.starOff,
                     borderRadius: BorderRadius.circular(8),
                   ),
