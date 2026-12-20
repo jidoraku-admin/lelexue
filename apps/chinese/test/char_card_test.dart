@@ -37,14 +37,34 @@ void main() {
     }
   });
 
-  testWidgets('字屏一字一页，可翻字；缺笔顺数据回退静态大字', (t) async {
+  test('第一单元每个生字都有开源笔顺，笔画条数与笔画数一致', () {
+    final unit = _learn();
+    var n = 0;
+    for (final l in unit.lessons) {
+      for (final s in l.screens.where((s) => s.type == 'char')) {
+        for (final c in l.cardsFor(s)) {
+          n++;
+          expect(c.hasStrokes, isTrue, reason: c.char);
+          expect(c.strokes.length, c.strokeCount, reason: c.char);
+          for (final st in c.strokes) {
+            expect(st.length, greaterThanOrEqualTo(2), reason: c.char);
+          }
+        }
+      }
+    }
+    expect(n, greaterThan(0));
+  });
+
+  testWidgets('字屏一字一页，可翻字；有笔顺数据显示逐笔动画', (t) async {
+    await t.binding.setSurfaceSize(const Size(800, 1400));
+    addTearDown(() => t.binding.setSurfaceSize(null));
     final l = _learn().forLesson(1)!;
     await t.pumpWidget(_page(l));
     await t.tap(find.byKey(const ValueKey('learn-next')));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('char-card-pager')), findsOneWidget);
-    expect(find.byKey(const ValueKey('char-card-static')), findsOneWidget);
-    expect(find.byKey(const ValueKey('char-card-play')), findsNothing);
+    expect(find.byKey(const ValueKey('char-card-strokes')), findsOneWidget);
+    expect(find.byKey(const ValueKey('char-card-static')), findsNothing);
     expect(find.text('róng'), findsOneWidget);
     expect(find.text('第 1 / 5 个字'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('char-card-next')));
@@ -55,6 +75,33 @@ void main() {
       find.byKey(const ValueKey('char-card-speak')),
     );
     expect(speak.onPressed, isNull);
+  });
+
+  testWidgets('缺笔顺数据回退静态大字', (t) async {
+    final base = _learn().forLesson(1)!;
+    final c = base.charCards['扬']!;
+    final noStrokes = CharCard(
+      char: c.char,
+      pinyin: c.pinyin,
+      radical: c.radical,
+      radicalName: c.radicalName,
+      strokeCount: c.strokeCount,
+      structure: c.structure,
+      meaning: c.meaning,
+      words: c.words,
+    );
+    final l = LessonLearn(
+      lesson: 1,
+      title: base.title,
+      screens: const [
+        LearnScreen(type: 'char', text: '认字', chars: ['扬']),
+      ],
+      keyPoints: const ['x'],
+      charCards: {'扬': noStrokes},
+    );
+    await t.pumpWidget(_page(l));
+    expect(find.byKey(const ValueKey('char-card-static')), findsOneWidget);
+    expect(find.byKey(const ValueKey('char-card-play')), findsNothing);
   });
 
   testWidgets('有读音回调时喇叭可点；有笔顺数据时显示逐笔动画', (t) async {
