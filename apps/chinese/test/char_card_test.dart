@@ -192,4 +192,31 @@ void main() {
     expect(find.byKey(const ValueKey('char-card-pager')), findsNothing);
     expect(find.text('山'), findsOneWidget);
   });
+
+  test('第 1～8 单元每个学习关生字都有卡和开源笔顺（CH-73 全册）', () {
+    var n = 0;
+    for (var u = 1; u <= 8; u++) {
+      final unit = UnitLearn.fromJson(
+        jsonDecode(
+          File('$testVolumeDir/chinese-learn-unit$u.json').readAsStringSync(),
+        ) as Map<String, dynamic>,
+      );
+      for (final l in unit.lessons) {
+        for (final s in l.screens.where((s) => s.type == 'char')) {
+          final cards = l.cardsFor(s);
+          expect(cards.length, s.chars.length, reason: '第 ${l.lesson} 课缺卡');
+          for (final c in cards) {
+            n++;
+            expect(c.pinyin, isNotEmpty, reason: c.char);
+            expect(c.radical, isNotEmpty, reason: c.char);
+            expect(c.meaning, isNotEmpty, reason: c.char);
+            expect(c.words, isNotEmpty, reason: c.char);
+            expect(c.hasStrokes, isTrue, reason: c.char);
+            expect(c.strokes.length, c.strokeCount, reason: c.char);
+          }
+        }
+      }
+    }
+    expect(n, greaterThan(200));
+  });
 }
