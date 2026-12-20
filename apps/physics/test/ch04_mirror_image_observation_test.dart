@@ -6,6 +6,7 @@ import 'package:lelexue_physics/ch04_mirror_image_observation.dart';
 import 'package:lelexue_physics/ch04_mirror_image_observation_page.dart';
 import 'package:lelexue_physics/ch04_mirror_image_series_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 void main() {
   final data = parseMirrorData(
@@ -45,7 +46,7 @@ void main() {
     await tester.pump();
     expect(
       tester
-          .widget<OutlinedButton>(find.byKey(const Key('mirror-guess-15')))
+          .widget<LxButton>(find.byKey(const Key('mirror-guess-15')))
           .onPressed,
       isNull,
     );
@@ -53,7 +54,7 @@ void main() {
     await tester.pump();
     expect(
       tester
-          .widget<ElevatedButton>(find.byKey(const Key('mirror-compare')))
+          .widget<LxButton>(find.byKey(const Key('mirror-compare')))
           .onPressed,
       isNull,
     );
