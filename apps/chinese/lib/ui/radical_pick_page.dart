@@ -1,9 +1,19 @@
 // §6B「字义与词义」第 1 步：偏旁选字界面。
 //
+// CH-72：外框改共通 v2 LessonScaffold，选项改 ChoiceTile，答对答错改 FeedbackSheet。
 // 上方显示偏旁，下方列出候选字，点选带该偏旁的字。
 // 选对则进入下一题；选错提示后可立即重选。全部答完后显示完成与重玩。
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart'
+    show
+        ChoiceState,
+        ChoiceTile,
+        FeedbackSheet,
+        LessonScaffold,
+        LxButton,
+        LxCard,
+        LxColors;
 
 import '../domain/streak.dart';
 import '../domain/radical_pick_session.dart';
@@ -61,6 +71,12 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
     });
   }
 
+  void _continue() => setState(() {
+    _explain = null;
+    _wrongNow = false;
+    _feedback = _hintIdle;
+  });
+
   void _restart() {
     setState(() {
       _session = _newSession();
@@ -74,112 +90,89 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
   @override
   Widget build(BuildContext context) {
     final q = _session.current;
-    final scheme = Theme.of(context).colorScheme;
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('字义与词义 · 偏旁选字'),
-        leading: widget.onExit == null
-            ? null
-            : IconButton(
-                icon: const Icon(Icons.arrow_back),
-                tooltip: '返回',
-                onPressed: widget.onExit,
-              ),
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              Text(
-                '已完成 ${_session.solvedCount} / ${_session.total}',
-                key: const ValueKey('progress'),
-              ),
-              const SizedBox(height: 4),
-              Text(_feedback, key: const ValueKey('feedback')),
-              if (_wrongNow) const BackToLearnButton(kind: 'char'),
-              const SizedBox(height: 24),
-              if (_explain == null && q != null && _streak.needsHint)
-                const Text('没关系，这一题给你个提示：看带框的字。', key: ValueKey('hint-note')),
-              if (_explain != null) ...[
-                Card(
-                  key: const ValueKey('explain-card'),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text(
-                      '偏旁「${_explain!.radical}」的字是「${_explain!.answer.prompt}」。'
-                      '这一题本组末尾再来一次。',
-                      style: const TextStyle(fontSize: 20),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                FilledButton(
-                  key: const ValueKey('explain-continue'),
-                  onPressed: () => setState(() {
-                    _explain = null;
-                    _wrongNow = false;
-                    _feedback = _hintIdle;
-                  }),
-                  child: const Text('继续'),
-                ),
-              ] else if (q != null) ...[
-                Text(
-                  q.radical,
-                  key: const ValueKey('radical'),
-                  style: const TextStyle(fontSize: 48),
-                ),
-                const SizedBox(height: 24),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  alignment: WrapAlignment.center,
-                  children: [
-                    for (var i = 0; i < q.options.length; i++)
-                      Material(
-                        color: scheme.surfaceContainerHighest,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          side:
-                              _streak.needsHint &&
-                                  q.options[i].id == q.answer.id
-                              ? BorderSide(color: scheme.primary, width: 3)
-                              : BorderSide.none,
-                        ),
-                        child: InkWell(
-                          key: ValueKey('option-${q.options[i].id}'),
-                          borderRadius: BorderRadius.circular(12),
-                          onTap: () => _pick(i),
-                          child: SizedBox(
-                            width: 88,
-                            height: 88,
-                            child: Center(
-                              child: Text(
-                                q.options[i].prompt,
-                                style: const TextStyle(fontSize: 36),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ],
-              const Spacer(),
-              if (_session.isComplete)
-                Text(
-                  _streak.summary(_session.total),
-                  key: const ValueKey('session-summary'),
-                ),
-              if (_session.isComplete)
-                FilledButton(
-                  key: const ValueKey('restart'),
-                  onPressed: _restart,
-                  child: const Text('再玩一次'),
-                ),
-            ],
+    final Widget? sheet;
+    if (_explain != null) {
+      sheet = FeedbackSheet.explain(
+        key: const ValueKey('rp-feedback-sheet'),
+        message: _feedback,
+        onContinue: _continue,
+      );
+    } else if (_feedback != _hintIdle) {
+      sheet = FeedbackSheet.correct(
+        key: const ValueKey('rp-feedback-sheet'),
+        message: _feedback,
+      );
+    } else {
+      sheet = null;
+    }
+    return LessonScaffold(
+      subject: 'chinese',
+      title: '字义与词义 · 偏旁选字',
+      phase: 1,
+      step: _session.solvedCount,
+      total: _session.total,
+      onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
+      feedback: sheet,
+      body: ListView(
+        children: [
+          Text(
+            '已完成 ${_session.solvedCount} / ${_session.total}',
+            key: const ValueKey('progress'),
+            style: const TextStyle(color: LxColors.textSecondary),
           ),
-        ),
+          if (sheet == null) ...[
+            const SizedBox(height: 4),
+            Text(_feedback, key: const ValueKey('feedback')),
+          ],
+          if (_wrongNow) const BackToLearnButton(kind: 'char'),
+          const SizedBox(height: 16),
+          if (_explain == null && q != null && _streak.needsHint)
+            const Text('没关系，这一题给你个提示：看带框的字。', key: ValueKey('hint-note')),
+          if (_explain != null)
+            LxCard(
+              key: const ValueKey('explain-card'),
+              child: Text(
+                '偏旁「${_explain!.radical}」的字是「${_explain!.answer.prompt}」。'
+                '这一题本组末尾再来一次。',
+                style: const TextStyle(fontSize: 20),
+              ),
+            )
+          else if (q != null) ...[
+            LxCard(
+              child: Text(
+                q.radical,
+                key: const ValueKey('radical'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 48),
+              ),
+            ),
+            const SizedBox(height: 16),
+            for (var i = 0; i < q.options.length; i++) ...[
+              ChoiceTile(
+                key: ValueKey('option-${q.options[i].id}'),
+                subject: 'chinese',
+                label: q.options[i].prompt,
+                state: _streak.needsHint && q.options[i].id == q.answer.id
+                    ? ChoiceState.selected
+                    : ChoiceState.normal,
+                onTap: () => _pick(i),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ],
+          if (_session.isComplete) ...[
+            Text(
+              _streak.summary(_session.total),
+              key: const ValueKey('session-summary'),
+            ),
+            const SizedBox(height: 12),
+            LxButton.primary(
+              key: const ValueKey('restart'),
+              label: '再玩一次',
+              onPressed: _restart,
+            ),
+          ],
+        ],
       ),
     );
   }
