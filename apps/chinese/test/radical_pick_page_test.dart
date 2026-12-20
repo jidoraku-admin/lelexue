@@ -37,7 +37,7 @@ void main() {
     // A2：答错翻讲解卡，不再直接重选；点「继续」后进下一题。
     expect(find.byKey(const ValueKey('explain-card')), findsOneWidget);
     expect(find.byKey(ValueKey('option-${q.answer.id}')), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('explain-continue')));
+    await tester.tap(find.byKey(const ValueKey('feedback-continue')));
     await tester.pump();
     expect(find.byKey(const ValueKey('explain-card')), findsNothing);
     expect(find.text('已完成 0 / ${config.questions.length}'), findsOneWidget);
