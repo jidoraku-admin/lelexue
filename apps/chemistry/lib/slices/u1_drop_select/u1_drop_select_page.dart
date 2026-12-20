@@ -65,8 +65,13 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: widget.title,
+      phase: 1,
+      step: _finished ? 0 : _index + 1,
+      total: _finished ? 0 : widget.questions.length,
+      onClose: () => Navigator.of(context).maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildRound(),
@@ -90,11 +95,6 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
           Text('向导：$guideOpeningLine', key: const Key('guide-opening')),
           const SizedBox(height: 12),
         ],
-        Text(
-          '第 ${_index + 1} / ${widget.questions.length} 题',
-          style: const TextStyle(fontSize: 14),
-        ),
-        const SizedBox(height: 8),
         Expanded(
           child: Stack(
             children: [
