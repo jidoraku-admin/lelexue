@@ -1,7 +1,7 @@
 /// 语法小讲解（WBS 7.3，英语-22）。
 ///
-/// 语法点来自 docs/data/english-g3a-five-aspects.json「4_语法.归纳」（作者归纳，
-/// 不含教材原文）；每个语法点映射到句型关的句型（见 sentence_card.dart），
+/// 语法点为作者归纳，
+/// 不含教材原文；每个语法点映射到句型关的句型（见 sentence_card.dart），
 /// 作为答错时的即时讲解，内容为预先写好的文字。
 library;
 
