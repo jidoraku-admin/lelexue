@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/ch04_reflection_observation.dart';
 import 'package:lelexue_physics/ch04_reflection_observation_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 void main() {
   final data = parseReflectionData(
@@ -50,6 +51,9 @@ void main() {
   });
 
   testWidgets('先预测、调 2 档后才能对照', (tester) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(home: Ch04ReflectionObservationPage(data: data)),
     );
@@ -60,7 +64,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('refl-set-30')));
     await tester.pump();
-    var btn = tester.widget<ElevatedButton>(
+    var btn = tester.widget<LxButton>(
       find.byKey(const Key('refl-compare')),
     );
     expect(btn.onPressed, isNull);
