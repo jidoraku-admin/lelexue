@@ -6,6 +6,7 @@ import 'package:lelexue_physics/p4_frame_page.dart';
 
 import 'support/ch01_fixture.dart';
 
+import 'package:shared/widgets/widgets.dart' show LxButton;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 
@@ -20,17 +21,17 @@ Widget _app() => MaterialApp(
 void main() {
   testWidgets('入口中 P3、P4 在前一关通过前锁定', (tester) async {
     await tester.pumpWidget(_app());
-    final p3 = tester.widget<ElevatedButton>(
+    final p3 = tester.widget<LxButton>(
       find.ancestor(
         of: find.textContaining('判断匀速与变速'),
-        matching: find.byType(ElevatedButton),
+        matching: find.byType(LxButton),
       ),
     );
     expect(p3.onPressed, isNull);
-    final p4 = tester.widget<ElevatedButton>(
+    final p4 = tester.widget<LxButton>(
       find.ancestor(
         of: find.textContaining('选择参照物'),
-        matching: find.byType(ElevatedButton),
+        matching: find.byType(LxButton),
       ),
     );
     expect(p4.onPressed, isNull);

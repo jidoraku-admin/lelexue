@@ -54,7 +54,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('第三章 概念关：温度'));
     await tester.pumpAndSettle();
-    expect(find.text('第三章 物态变化 · 温度（概念关）'), findsOneWidget);
+    expect(find.textContaining('第三章 物态变化 · 温度（概念关）'), findsOneWidget);
   });
 
   testWidgets('选错给出追问，且只能作答一次', (tester) async {

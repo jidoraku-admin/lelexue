@@ -39,7 +39,7 @@ void main() {
     await t.tap(find.byKey(const Key('choice-option-1'))); // 甲答错
     await t.pump();
     expect(find.byKey(const Key('practice-back-to-learn')), findsOneWidget);
-    await t.tap(find.text('下一题'));
+    await t.tap(find.text('我知道了'));
     await t.pump();
     await t.tap(find.byKey(const Key('choice-option-0'))); // 乙答对
     await t.pump(const Duration(milliseconds: 1300));
