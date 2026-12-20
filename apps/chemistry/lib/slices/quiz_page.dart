@@ -99,9 +99,11 @@ class _QuizPageState extends State<QuizPage> {
   @override
   Widget build(BuildContext context) {
     if (_finished) {
-      return Scaffold(
-        backgroundColor: LxColors.background,
-        appBar: AppBar(title: Text(widget.title)),
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: widget.title,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 840),
