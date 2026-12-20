@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/daily_gather.dart';
 
@@ -68,10 +69,10 @@ class DailyGatherPage extends StatelessWidget {
                 ),
               ),
           const SizedBox(height: 24),
-          FilledButton(
+          LxButton.primary(
             key: const ValueKey('gather-start'),
+            label: '开始今天的学习',
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('开始今天的学习'),
           ),
         ],
       ),
