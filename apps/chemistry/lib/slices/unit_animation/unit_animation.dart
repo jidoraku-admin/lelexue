@@ -169,7 +169,7 @@ class _UnitAnimationState extends State<UnitAnimation> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: i <= _index
-                        ? const Color(0xFF5BA4D9)
+                        ? LxColors.subjectColor('chemistry')
                         : LxColors.starOff,
                   ),
                 ),
