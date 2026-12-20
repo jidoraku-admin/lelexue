@@ -4,6 +4,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
+import 'package:shared/widgets/widgets.dart' show LxButton;
 
 final AnimationKey island2UnlockKey = AnimationKey('math.island2.unlock');
 
@@ -153,13 +154,11 @@ class _Island2UnlockPageState extends State<Island2UnlockPage>
             top: 0,
             right: 0,
             child: SafeArea(
-              child: TextButton(
+              child: LxButton.secondary(
                 key: const Key('island2-unlock-skip'),
+                label: '跳过',
+                expand: false,
                 onPressed: _finish,
-                child: const Text(
-                  '跳过',
-                  style: TextStyle(color: Color(0xFFFFFFFF), fontSize: 18),
-                ),
               ),
             ),
           ),
