@@ -8,6 +8,7 @@ import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/ui/word_chain_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart' show ChoiceTile;
 
 // CH-07-c：词语接龙测试（链判定、回退与界面回归）。
 List<WordChainRound> load() => parseWordChainRounds(
@@ -92,8 +93,8 @@ void main() {
       }
       expect(find.byKey(const ValueKey('chain-done')), findsOneWidget);
       final rest = r.hand.firstWhere((c) => c.key != r.start.key);
-      final button = tester.widget<ElevatedButton>(card(rest.id));
-      expect(button.onPressed, isNull);
+      final button = tester.widget<ChoiceTile>(card(rest.id));
+      expect(button.onTap, isNull);
       if (i + 1 < rounds.length) {
         await tester.tap(find.byKey(const ValueKey('chain-next')));
         await tester.pump();
@@ -122,7 +123,7 @@ void main() {
     await tester.tap(card(r.hand.firstWhere((c) => c.key != r.start.key).id));
     await tester.pump();
     expect(find.text('接错 1 次'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('chain-continue')));
+    await tester.tap(find.byKey(const Key('feedback-continue')));
     await tester.pump();
     expect(find.text('接错 0 次'), findsOneWidget);
     expect(find.text('点一点含有接龙字的词语'), findsOneWidget);

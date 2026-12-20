@@ -135,7 +135,7 @@ void main() {
     await tester.pump();
     expect(answers.length, 1);
     // 点继续：该题移到队尾，下一题上来。
-    await tester.tap(find.byKey(const ValueKey('chain-continue')));
+    await tester.tap(find.byKey(const Key('feedback-continue')));
     await tester.pump();
     expect(find.byKey(const ValueKey('chain-continue')), findsNothing);
     final r2 = rounds[1];
@@ -146,6 +146,7 @@ void main() {
     }
     expect(find.text('接上了！'), findsOneWidget);
     expect(find.byKey(const ValueKey('chain-done')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('chain-next')));
     await tester.tap(find.byKey(const ValueKey('chain-next')));
     await tester.pump();
     expect(find.textContaining('第 2/6 题'), findsOneWidget);
