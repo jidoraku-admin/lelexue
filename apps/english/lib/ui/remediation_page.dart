@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
@@ -122,8 +123,9 @@ class _RemediationPageState extends State<RemediationPage> {
               ),
             ),
           const SizedBox(height: 16),
-          FilledButton(
+          LxButton.primary(
             key: const ValueKey<String>('remediation-next'),
+            label: isLast ? '完成补救' : '下一题',
             onPressed: picked == null
                 ? null
                 : () {
@@ -133,7 +135,6 @@ class _RemediationPageState extends State<RemediationPage> {
                       setState(() => _index++);
                     }
                   },
-            child: Text(isLast ? '完成补救' : '下一题'),
           ),
         ],
       ),
@@ -155,7 +156,7 @@ class _RemediationPageState extends State<RemediationPage> {
           children: [
             Text(text, key: key, textAlign: TextAlign.center),
             const SizedBox(height: 24),
-            FilledButton(onPressed: onPressed, child: Text(label)),
+            LxButton.primary(label: label, onPressed: onPressed),
           ],
         ),
       ),

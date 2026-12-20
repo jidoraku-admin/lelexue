@@ -32,6 +32,7 @@ import 'domain/chinese_growth.dart';
 import 'domain/chinese_progress.dart';
 import 'domain/unit_data.dart';
 import 'ui/lesson_lights.dart';
+import 'ui/lx_app_bar.dart';
 import 'ui/unit_thumb.dart';
 import 'ui/workshop_page.dart';
 import 'domain/http_minor_state_transport.dart';
@@ -602,7 +603,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
               );
             }
             return Scaffold(
-              appBar: AppBar(),
+              appBar: lxAppBar(),
               body: snap.hasError
                   ? const LxEmptyState(
                       message: '剧情加载失败，请稍后再试',
@@ -1105,8 +1106,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
     final unit = _unit;
     if (_toc == null) {
       return Scaffold(
-        appBar: AppBar(
-          title: const Text('乐乐学·语文'),
+        appBar: lxAppBar(
+          title: '乐乐学·语文',
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             tooltip: '返回',
@@ -1138,8 +1139,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
           if (!didPop) widget.onExit();
         },
         child: Scaffold(
-          appBar: AppBar(
-            title: const Text('乐乐学·语文'),
+          appBar: lxAppBar(
+            title: '乐乐学·语文',
             leading: IconButton(
               icon: const Icon(Icons.arrow_back),
               tooltip: '返回',
