@@ -5,6 +5,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import '../layout/math_layout.dart';
 import '../mastery/mastery_tracker.dart';
 import 'block_scene.dart';
 import 'build_judge.dart';
@@ -26,13 +27,16 @@ class OcclusionPracticeLoader extends StatelessWidget {
       future: loadSource(),
       builder: (context, snap) {
         if (snap.hasError) {
-          return const Center(
-            key: Key('occlusion-load-error'),
-            child: Text('这组题暂时打不开，先去做别的题吧。'),
+          return mathLoadFrame(
+            context,
+            Center(key: Key('occlusion-load-error'), child: Text('这组题暂时打不开，先去做别的题吧。')),
           );
         }
         if (!snap.hasData) {
-          return const Center(child: CircularProgressIndicator());
+          return mathLoadFrame(
+            context,
+            const Center(child: CircularProgressIndicator()),
+          );
         }
         return OcclusionPracticePage(
           items: parseOcclusionItems(snap.data!),
