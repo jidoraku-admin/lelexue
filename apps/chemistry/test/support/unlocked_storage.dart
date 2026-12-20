@@ -1,3 +1,4 @@
+import 'package:shared/widgets/widgets.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -70,7 +71,7 @@ Future<void> scrollToEntry(WidgetTester tester, Finder finder) async {
 Future<void> findInEntry(WidgetTester tester, Finder finder) async {
   for (var i = 0; i < 60; i++) {
     if (find.byType(Scrollable).evaluate().isNotEmpty &&
-        find.byType(CircularProgressIndicator).evaluate().isEmpty) {
+        find.byType(LxSkeleton).evaluate().isEmpty) {
       break;
     }
     await tester.runAsync(

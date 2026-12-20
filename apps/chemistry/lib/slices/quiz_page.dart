@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../content/chemistry_guide.dart';
 import '../content/question.dart';
@@ -97,17 +98,115 @@ class _QuizPageState extends State<QuizPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 840),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: _finished ? _buildSummary() : _buildQuestion(),
+    if (_finished) {
+      return Scaffold(
+        backgroundColor: LxColors.background,
+        appBar: AppBar(title: Text(widget.title)),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 840),
+            child: _buildSummary(),
           ),
         ),
+      );
+    }
+    final q = _current;
+    final answered = _selected != null;
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: widget.title,
+      phase: 1,
+      step: _index + 1,
+      total: _queue.length,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: SingleChildScrollView(child: _buildQuestion()),
+      feedback: answered && !(_linked && _selected == q.answerIndex)
+          ? _buildFeedback(q)
+          : null,
+    );
+  }
+
+  Widget _buildFeedback(Question q) {
+    final right = _selected == q.answerIndex;
+    final last = _index + 1 >= _queue.length;
+    final extra = Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (!right)
+            Text('向导：$guideWrongLine', key: const Key('guide-wrong')),
+          if (_linked && !right && _wrongRun >= 2)
+            const Text(
+              '连续两题没答对，先回到学习看一遍再练，不扣分。',
+              key: Key('quiz-step-down-hint'),
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          if (_linked && !right)
+            TextButton(
+              key: const Key('quiz-back-to-learn'),
+              onPressed: () => widget.onBackToLearn!(q),
+              child: const Text('回到学习'),
+            ),
+          LxButton.primary(
+            key: const Key('quiz-next'),
+            label: last ? '查看结果' : '下一题',
+            onPressed: _next,
+          ),
+        ],
       ),
+    );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (right)
+          FeedbackSheet.correct(
+            message: q.explanation,
+            mascot: const Mascot(MascotPose.happy),
+          )
+        else
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            decoration: const BoxDecoration(
+              color: LxColors.explainBg,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            ),
+            child: Row(
+              children: [
+                const Mascot(MascotPose.think, size: 56),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '再想想。正确答案是：${q.options[q.answerIndex]}',
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          color: LxColors.text,
+                        ),
+                      ),
+                      Text(
+                        q.explanation,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: LxColors.text,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ColoredBox(
+          color: right ? LxColors.correctBg : LxColors.explainBg,
+          child: extra,
+        ),
+      ],
     );
   }
 
@@ -124,104 +223,97 @@ class _QuizPageState extends State<QuizPage> {
           const SizedBox(height: 12),
         ],
         if (_index == 0) ...[
-          Text('向导：${widget.guideOpening ?? guideOpeningLine}', key: const Key('guide-opening')),
+          Text(
+            '向导：${widget.guideOpening ?? guideOpeningLine}',
+            key: const Key('guide-opening'),
+          ),
           const SizedBox(height: 12),
         ],
-        Text(
-          '第 ${_index + 1} / ${_queue.length} 题',
-          style: const TextStyle(fontSize: 14),
-        ),
         if (_linked && _streak >= 2)
           Text('连击 $_streak', key: const Key('quiz-streak')),
-        const SizedBox(height: 12),
-        Text(
-          q.prompt,
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        LxCard(
+          large: true,
+          child: Text(
+            q.prompt,
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+              color: LxColors.text,
+            ),
+          ),
         ),
         const SizedBox(height: 16),
-        // 手机单列、宽屏（内容区≥600）两列；作答按钮高≥48、字号≥18。
+        // 手机单列、宽屏（内容区≥600）两列；选项大卡高≥64、字号≥18。
         LayoutBuilder(
           builder: (context, c) {
             final twoCols = c.maxWidth >= 600;
-            final w = twoCols ? (c.maxWidth - 8) / 2 : c.maxWidth;
+            final w = twoCols ? (c.maxWidth - 12) / 2 : c.maxWidth;
             return Wrap(
-              spacing: 8,
-              runSpacing: 8,
+              spacing: 12,
+              runSpacing: 12,
               children: [
                 for (var i = 0; i < q.options.length; i++)
                   SizedBox(
                     width: w,
-                    child: OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        alignment: Alignment.centerLeft,
-                        minimumSize: const Size.fromHeight(48),
-                        textStyle: const TextStyle(fontSize: 18),
-                      ),
-                      onPressed: answered ? null : () => _choose(i),
-                      child: Text(q.options[i]),
+                    child: ChoiceTile(
+                      subject: 'chemistry',
+                      label: q.options[i],
+                      state: !answered
+                          ? ChoiceState.normal
+                          : i == q.answerIndex
+                              ? ChoiceState.correct
+                              : i == _selected
+                                  ? ChoiceState.selected
+                                  : ChoiceState.normal,
+                      onTap: answered ? null : () => _choose(i),
                     ),
                   ),
               ],
             );
           },
         ),
-        if (answered) ...[
-          const SizedBox(height: 8),
-          Text(
-            _selected == q.answerIndex
-                ? '答对了。'
-                : '再想想。正确答案是：${q.options[q.answerIndex]}',
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 4),
-          Text(q.explanation),
-          if (_selected != q.answerIndex) ...[
-            const SizedBox(height: 4),
-            Text('向导：$guideWrongLine', key: const Key('guide-wrong')),
-          ],
-          const Spacer(),
-          if (_linked && _selected != q.answerIndex && _wrongRun >= 2)
-            const Text(
-              '连续两题没答对，先回到学习看一遍再练，不扣分。',
-              key: Key('quiz-step-down-hint'),
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-          if (_linked)
-            TextButton(
-              key: const Key('quiz-back-to-learn'),
-              onPressed: () => widget.onBackToLearn!(q),
-              child: const Text('回到学习'),
-            ),
-          ElevatedButton(
-            onPressed: _next,
-            child: Text(_index + 1 >= _queue.length ? '查看结果' : '下一题'),
-          ),
-        ],
       ],
     );
   }
 
   Widget _buildSummary() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return ListView(
+      padding: const EdgeInsets.all(16),
       children: [
+        const Center(child: Mascot(MascotPose.happy, size: 120)),
+        const SizedBox(height: 8),
         Text(
           '本轮答对 $_correctCount / ${_queue.length}',
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 8),
-        if (_linked)
-          Text(
-            '本次学会了：${_learnedPoints.length} 个知识点，最高连击 $_bestStreak',
-            key: const Key('quiz-learned-summary'),
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontSize: 26,
+            fontWeight: FontWeight.w800,
+            color: LxColors.text,
           ),
-        Text('本轮新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）'),
+        ),
         const SizedBox(height: 12),
-        Text('向导：${widget.guideCleared ?? guideClearedLine}', key: const Key('guide-cleared')),
-        const Spacer(),
-        ElevatedButton(
+        LxCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (_linked)
+                Text(
+                  '本次学会了：${_learnedPoints.length} 个知识点，最高连击 $_bestStreak',
+                  key: const Key('quiz-learned-summary'),
+                ),
+              Text('本轮新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）'),
+              const SizedBox(height: 12),
+              Text(
+                '向导：${widget.guideCleared ?? guideClearedLine}',
+                key: const Key('guide-cleared'),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 24),
+        LxButton.primary(
+          label: '返回',
           onPressed: () => Navigator.of(context).maybePop(),
-          child: const Text('返回'),
         ),
       ],
     );
@@ -235,17 +327,13 @@ class _SafetyBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return LxCard(
       key: const Key('safety-notice'),
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: Colors.orange.shade50,
-        border: Border.all(color: Colors.orange),
-        borderRadius: BorderRadius.circular(4),
-      ),
+      color: LxColors.explainBg,
+      padding: const EdgeInsets.all(12),
       child: Row(
         children: [
-          const Icon(Icons.warning_amber, color: Colors.orange),
+          const Icon(Icons.warning_amber_rounded, color: Color(0xFF8A5A00)),
           const SizedBox(width: 8),
           Expanded(child: Text('安全提示：$text')),
         ],

@@ -1,3 +1,4 @@
+import 'package:shared/widgets/widgets.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -96,7 +97,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('recipe-hint')), findsOneWidget);
     // 基础档两个错项 + 一个正确项。
-    expect(find.byType(OutlinedButton), findsNWidgets(3));
+    expect(find.byType(ChoiceTile), findsNWidgets(3));
     await tester.tap(find.text(r.steps[0].wrongs[0]));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('recipe-nudge')), findsOneWidget);
@@ -138,7 +139,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('recipe-tier-advanced')));
     await tester.pumpAndSettle();
-    expect(find.byType(OutlinedButton), findsNWidgets(4));
+    expect(find.byType(ChoiceTile), findsNWidgets(4));
     expect(find.byKey(const Key('recipe-hint')), findsNothing);
     expect(find.byKey(const Key('recipe-hint-button')), findsNothing);
     await tester.tap(find.text(r.steps[0].wrongs[0]));
@@ -148,7 +149,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('recipe-downgraded')), findsOneWidget);
     expect(find.byKey(const Key('recipe-hint')), findsOneWidget);
-    expect(find.byType(OutlinedButton), findsNWidgets(3));
+    expect(find.byType(ChoiceTile), findsNWidgets(3));
   });
 
   testWidgets('错题回收小关：只重做错步，做对后清空待回收，不改通关状态', (tester) async {
