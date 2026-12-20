@@ -1,0 +1,196 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/story_film/story_film_all.dart';
+
+class FakeBackend implements StoryFilmBackend {
+  FakeBackend({this.failOpen = false});
+  final bool failOpen;
+  final _ls = <void Function()>[];
+  Uri? opened;
+  bool played = false;
+  Duration _pos = Duration.zero;
+  bool _playing = false;
+  bool _fin = false;
+
+  void _n() {
+    for (final l in List.of(_ls)) {
+      l();
+    }
+  }
+
+  @override
+  Future<void> open(Uri uri) async {
+    if (failOpen) throw Exception('net');
+    opened = uri;
+  }
+
+  @override
+  Future<void> play() async {
+    played = true;
+    _playing = true;
+    _fin = false;
+    _n();
+  }
+
+  @override
+  Future<void> pause() async {
+    _playing = false;
+    _n();
+  }
+
+  @override
+  Future<void> seekTo(Duration p) async {
+    _pos = p;
+    _n();
+  }
+
+  void finish() {
+    _playing = false;
+    _fin = true;
+    _n();
+  }
+
+  @override
+  Duration get position => _pos;
+  @override
+  Duration get duration => const Duration(seconds: 60);
+  @override
+  bool get isPlaying => _playing;
+  @override
+  bool get isFinished => _fin;
+  @override
+  void addListener(void Function() l) => _ls.add(l);
+  @override
+  void removeListener(void Function() l) => _ls.remove(l);
+  @override
+  Future<void> dispose() async {}
+}
+
+const _film = StoryFilm(
+  id: 'math-g7-u1',
+  title: '小灯灯的难题',
+  url: 'math/math-g7-u1.mp4',
+  duration: Duration(seconds: 60),
+  cues: [StoryFilmCue(Duration.zero, Duration(seconds: 5), '从前有一盏灯')],
+);
+
+Widget _wrap(Widget c) => MaterialApp(home: Scaffold(body: c));
+
+void main() {
+  setUp(() => StoryFilmConfig.baseUrl = 'https://films.example.com/v1');
+  tearDown(() => StoryFilmConfig.baseUrl = '');
+
+  test('地址前缀只在一处配置', () {
+    expect(StoryFilmConfig.resolve('math/a.mp4').toString(),
+        'https://films.example.com/v1/math/a.mp4');
+    expect(StoryFilmConfig.resolve('https://x.com/a.mp4').toString(),
+        'https://x.com/a.mp4');
+    StoryFilmConfig.baseUrl = '';
+    expect(StoryFilmConfig.resolve('math/a.mp4'), isNull);
+  });
+
+  test('storyFilm 数据项解析；缺失或坏数据不显示', () {
+    expect(StoryFilm.tryFromJson(null), isNull);
+    expect(StoryFilm.tryFromJson({'id': 1}), isNull);
+    final f = StoryFilm.tryFromJson({
+      'id': 'a',
+      'title': 't',
+      'url': 'u.mp4',
+      'durationSec': 90,
+      'cover': 'c.jpg',
+      'version': 2,
+      'subtitles': [
+        {'startMs': 0, 'endMs': 1000, 'text': 'hi'}
+      ],
+    })!;
+    expect(f.duration.inSeconds, 90);
+    expect(f.subtitleAt(const Duration(milliseconds: 500)), 'hi');
+    expect(f.subtitleAt(const Duration(seconds: 2)), isNull);
+  });
+
+  testWidgets('卡片：无片不显示；有片点击才触发', (t) async {
+    var opened = 0;
+    await t
+        .pumpWidget(_wrap(StoryFilmCard(film: null, onOpen: () => opened++)));
+    expect(find.text('看故事'), findsNothing);
+    await t.pumpWidget(
+        _wrap(StoryFilmCard(film: _film, onOpen: () => opened++)));
+    expect(find.text('小灯灯的难题'), findsOneWidget);
+    expect(find.text('1:00'), findsOneWidget);
+    expect(opened, 0);
+    await t.tap(find.text('小灯灯的难题'));
+    expect(opened, 1);
+  });
+
+  testWidgets('播放器：不自动播放，可播放、暂停、拖动、重看，有字幕', (t) async {
+    final b = FakeBackend();
+    await t.pumpWidget(_wrap(StoryFilmPlayer(
+      film: _film,
+      backendFactory: () => b,
+      onFinishedGoLesson: () {},
+      onFallback: () {},
+    )));
+    await t.pump();
+    expect(b.opened.toString(),
+        'https://films.example.com/v1/math/math-g7-u1.mp4');
+    expect(b.played, isFalse);
+    expect(find.text('从前有一盏灯'), findsOneWidget);
+    await t.tap(find.text('播放'));
+    await t.pump();
+    expect(b.isPlaying, isTrue);
+    await t.tap(find.text('暂停'));
+    await t.pump();
+    expect(b.isPlaying, isFalse);
+    await b.seekTo(const Duration(seconds: 30));
+    await t.pump();
+    expect(find.text('0:30 / 1:00'), findsOneWidget);
+    await t.tap(find.text('重看'));
+    await t.pump();
+    expect(b.position, Duration.zero);
+    expect(b.isPlaying, isTrue);
+  });
+
+  testWidgets('播放器：可跳过；看完出现「去学第一课」且可重看', (t) async {
+    final b = FakeBackend();
+    var go = 0, skip = 0;
+    await t.pumpWidget(_wrap(StoryFilmPlayer(
+      film: _film,
+      backendFactory: () => b,
+      onFinishedGoLesson: () => go++,
+      onSkip: () => skip++,
+      onFallback: () {},
+    )));
+    await t.pump();
+    await t.tap(find.text('跳过'));
+    expect(skip, 1);
+    expect(find.text('去学第一课'), findsNothing);
+    b.finish();
+    await t.pump();
+    await t.tap(find.text('去学第一课'));
+    expect(go, 1);
+    expect(find.text('重看'), findsOneWidget);
+  });
+
+  testWidgets('加载失败或未配置前缀：退回替代内容', (t) async {
+    var fb = 0;
+    await t.pumpWidget(_wrap(StoryFilmPlayer(
+      film: _film,
+      backendFactory: () => FakeBackend(failOpen: true),
+      onFinishedGoLesson: () {},
+      onFallback: () => fb++,
+    )));
+    await t.pump();
+    expect(fb, 1);
+
+    StoryFilmConfig.baseUrl = '';
+    await t.pumpWidget(_wrap(StoryFilmPlayer(
+      key: const Key('b'),
+      film: _film,
+      backendFactory: () => FakeBackend(),
+      onFinishedGoLesson: () {},
+      onFallback: () => fb++,
+    )));
+    await t.pump();
+    expect(fb, 2);
+  });
+}
