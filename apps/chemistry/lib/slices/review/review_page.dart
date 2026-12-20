@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../../content/chemistry_guide.dart';
 import '../../content/question.dart';
@@ -50,17 +51,31 @@ class _ReviewPageState extends State<ReviewPage> {
           children: [
             const Text('向导：这是之前 2★ 的回访题，答对即通过一次。', key: Key('review-intro')),
             const SizedBox(height: 12),
-            Text(
-              q.prompt,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            LxCard(
+              child: Text(
+                q.prompt,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: LxColors.text,
+                ),
+              ),
             ),
             const SizedBox(height: 16),
             for (var i = 0; i < q.options.length; i++)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: OutlinedButton(
-                  onPressed: answered ? null : () => _choose(i),
-                  child: Text(q.options[i]),
+                child: ChoiceTile(
+                  subject: 'chemistry',
+                  label: q.options[i],
+                  state: !answered
+                      ? ChoiceState.normal
+                      : i == q.answerIndex
+                      ? ChoiceState.correct
+                      : i == selected
+                      ? ChoiceState.selected
+                      : ChoiceState.normal,
+                  onTap: answered ? null : () => _choose(i),
                 ),
               ),
             if (answered) ...[
@@ -85,9 +100,9 @@ class _ReviewPageState extends State<ReviewPage> {
                 ),
               ],
               const Spacer(),
-              ElevatedButton(
+              LxButton.primary(
+                label: '返回',
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('返回'),
               ),
             ],
           ],
