@@ -2,6 +2,7 @@
 // 题目与单元清单来自目录数据（assets/editions.json 指向的 catalog.json）。
 // hub 内的入口见 entry.dart。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LxTheme;
 
 import 'catalog/math_catalog.dart';
 import 'entry.dart' show MathCatalogGate;
@@ -20,7 +21,7 @@ class LelexueMathApp extends StatelessWidget {
     return MaterialApp(
       title: '乐乐学 数学',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.orange, useMaterial3: true),
+      theme: LxTheme.theme(),
       home: Scaffold(
         // 标题取自目录数据，不写死单元名。
         appBar: AppBar(title: const _CatalogTitle()),
