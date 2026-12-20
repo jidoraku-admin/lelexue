@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:lelexue_english/data/progress_store.dart';
 import 'package:lelexue_english/domain/progress.dart';
 import 'package:lelexue_english/domain/unit.dart';
@@ -69,13 +70,13 @@ void main() {
 
     expect(find.text('第 1 / 2 题'), findsOneWidget);
     final next = find.byKey(const ValueKey<String>('remediation-next'));
-    expect(tester.widget<FilledButton>(next).onPressed, isNull);
+    expect(tester.widget<LxButton>(next).onPressed, isNull);
 
     await tester.tap(
       find.byKey(const ValueKey<String>('remediation-option-0')),
     );
     await tester.pump();
-    expect(tester.widget<FilledButton>(next).onPressed, isNotNull);
+    expect(tester.widget<LxButton>(next).onPressed, isNotNull);
     await tester.tap(next);
     await tester.pumpAndSettle();
 
