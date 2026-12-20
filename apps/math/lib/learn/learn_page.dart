@@ -131,16 +131,18 @@ class _LearnPageState extends State<LearnPage> {
               child: Row(
                 children: [
                   if (_i > 0)
-                    OutlinedButton(
+                    LxButton.secondary(
                       key: const Key('learn-prev'),
+                      label: '上一屏',
+                      expand: false,
                       onPressed: () => _go(_i - 1),
-                      child: const Text('上一屏'),
                     ),
                   const Spacer(),
-                  FilledButton(
+                  LxButton.primary(
                     key: const Key('learn-next'),
+                    label: _last ? '学会啦，收进知识卡册' : '下一屏',
+                    expand: false,
                     onPressed: _canNext ? _next : null,
-                    child: Text(_last ? '学会啦，收进知识卡册' : '下一屏'),
                   ),
                 ],
               ),
@@ -187,10 +189,11 @@ class _LearnPageState extends State<LearnPage> {
               ],
             ),
         ] else
-          OutlinedButton(
+          LxButton.secondary(
             key: const Key('learn-demo-act'),
+            label: '动一动',
+            expand: false,
             onPressed: () => setState(() => _demoDone = true),
-            child: const Text('动一动'),
           ),
       ],
     );
@@ -220,10 +223,11 @@ class _LearnPageState extends State<LearnPage> {
           const Text('对啦！', key: Key('learn-check-ok'))
         else if (wrong) ...[
           const Text('再看一遍这一屏的讲解就清楚啦。', key: Key('learn-check-hint')),
-          TextButton(
+          LxButton.secondary(
             key: const Key('learn-replay'),
+            label: '回到学习',
+            expand: false,
             onPressed: () => _go(c.replayScreen),
-            child: const Text('回到学习'),
           ),
         ],
       ],

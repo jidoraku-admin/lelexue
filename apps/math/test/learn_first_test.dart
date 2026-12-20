@@ -8,6 +8,7 @@ import 'package:lelexue_math/learn/learn_state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
+import 'package:shared/widgets/widgets.dart' show LxButton;
 
 import 'lesson_nav.dart';
 
@@ -96,7 +97,7 @@ void main() {
     await _tap(tester, 'learn-next');
     expect(
       tester
-          .widget<FilledButton>(find.byKey(const Key('learn-next')))
+          .widget<LxButton>(find.byKey(const Key('learn-next')))
           .onPressed,
       isNull,
     );
