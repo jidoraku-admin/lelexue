@@ -1,6 +1,7 @@
 import '../../content/chemistry_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../../content/e1_question_loader.dart';
 import '../../content/question.dart';
@@ -38,7 +39,7 @@ class _E1PageState extends State<E1Page> {
             body: Center(
               child: snap.hasError
                   ? const Text('题目加载失败，请稍后重试')
-                  : const CircularProgressIndicator(),
+                  : const LxSkeleton(height: 120, delay: Duration.zero),
             ),
           );
         }
