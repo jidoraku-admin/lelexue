@@ -85,6 +85,15 @@ class UnitManifestEntry {
 /// 学科主插画（相对本册 assets 根），单元缺图时的回退图。
 const String chemistryMainIllustration = 'images/chemistry_main.svg';
 
+/// 某课配图的完整资源路径（shortId 如 u02.l1）；该课无专图时回退学科主插画。
+String lessonImageAssetPath(String shortId, {Set<String>? available}) {
+  final rel = 'images/lessons/$shortId.svg';
+  if (available != null && !available.contains(rel)) {
+    return chemistryAssetPath(chemistryMainIllustration);
+  }
+  return chemistryAssetPath(rel);
+}
+
 /// 解析单元清单；格式不合法时抛出 FormatException。
 List<UnitManifestEntry> parseUnitManifest(String raw) {
   final root = jsonDecode(raw);
