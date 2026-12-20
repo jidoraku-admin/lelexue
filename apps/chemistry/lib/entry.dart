@@ -620,7 +620,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       return [
         header,
         Text('（第 ${n - 1} 单元知识点全部达到 1★ 后开放）', key: Key('chem-unit-$n-hint')),
-        const Divider(),
+        const Divider(color: LxColors.tileEdge, thickness: 1),
       ];
     }
     final questions = data.questions[n]!;
@@ -695,7 +695,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         ),
       ),
     );
-    children.add(const Divider());
+    children.add(const Divider(color: LxColors.tileEdge, thickness: 1));
     return children;
   }
 
