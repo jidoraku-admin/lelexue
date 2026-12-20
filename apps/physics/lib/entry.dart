@@ -63,7 +63,8 @@ import 'learn/learn_page.dart';
 import 'learn/learn_texts.dart';
 import 'hub_texts.dart';
 
-import 'package:shared/widgets/widgets.dart' show XpBar;
+import 'package:shared/widgets/widgets.dart'
+    show LxButton, LxEmptyState, XpBar;
 
 /// 测试环境全部解锁（S-45-z 真人反馈 2026-12-14：测试阶段先不上锁）。
 /// 构建时传 `--dart-define=LELEXUE_UNLOCK_ALL=true` 打开；正式版不传，仍按章顺序开放。
@@ -674,29 +675,28 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
         : _hub!.fill('lessonSteps', {'title': lessonTitle(ch, l), 'n': n});
   }
 
-  Widget _button(_Item i) => Padding(
-    padding: const EdgeInsets.only(top: 12),
-    child: ElevatedButton(
-      key: i.key,
-      onPressed: i.onTap,
-      style: ElevatedButton.styleFrom(
-        alignment: Alignment.centerLeft,
-        minimumSize: const Size.fromHeight(56),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        textStyle: const TextStyle(fontSize: 16),
-      ),
-      child: Row(
-        children: [
-          Expanded(child: Text(i.label)),
-          if (_statusOf(i) case final s?)
-            Padding(
-              padding: const EdgeInsets.only(left: 12),
-              child: Text(s, style: const TextStyle(fontSize: 14)),
+  Widget _button(_Item i) {
+    final status = _statusOf(i);
+    final label = status == null ? i.label : '${i.label}  · $status';
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: i.onTap == null
+          ? Opacity(
+              opacity: 0.55,
+              child: LxButton.secondary(
+                key: i.key,
+                label: label,
+                onPressed: null,
+              ),
+            )
+          : LxButton.subject(
+              'physics',
+              key: i.key,
+              label: label,
+              onPressed: i.onTap,
             ),
-        ],
-      ),
-    ),
-  );
+    );
+  }
 
   // 入口右侧的进度提示（PH-IN-12）：已通过 / 未开放；其余不显示。
   String? _statusOf(_Item i) {
@@ -719,7 +719,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
             onPressed: widget.onExit,
           ),
         ),
-        body: const Center(child: CircularProgressIndicator()),
+        body: const LxEmptyState(message: '正在准备物理课程…'),
       );
     }
     final hub = _hub!;

@@ -3,6 +3,7 @@ import 'dart:async';
 import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/analytics_recorder.dart';
 import '../data/first_launch_store.dart';
@@ -337,10 +338,10 @@ class _UnitListPageState extends State<UnitListPage> {
         future: _units,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return Center(child: Text('加载失败：${snapshot.error}'));
+            return const LxEmptyState(message: '单元暂时打不开，请稍后再试');
           }
           if (!snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
+            return const _DelayedSkeletons();
           }
           final units = snapshot.data!;
           return Align(
@@ -370,6 +371,60 @@ class _UnitListPageState extends State<UnitListPage> {
   }
 }
 
+/// 加载骨架：超过 1 秒才显示（视觉 v2 §5.6）。计时器随页面销毁取消，不留悬挂定时器。
+class _DelayedSkeletons extends StatefulWidget {
+  const _DelayedSkeletons();
+
+  @override
+  State<_DelayedSkeletons> createState() => _DelayedSkeletonsState();
+}
+
+class _DelayedSkeletonsState extends State<_DelayedSkeletons> {
+  Timer? _timer;
+  bool _show = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(const Duration(seconds: 1), () {
+      if (mounted) setState(() => _show = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_show) return const SizedBox.expand();
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        for (var i = 0; i < 4; i++)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 12),
+            child: LxSkeleton(height: 88, delay: Duration.zero),
+          ),
+      ],
+    );
+  }
+}
+
+/// 单元状态（视觉 v2 §5.3）：验收通过为已完成，有星或学会单词为进行中。
+UnitStatus unitStatusOf(UnitSummary? s) {
+  if (s == null) return UnitStatus.notStarted;
+  if (s.complete) return UnitStatus.done;
+  if (s.starsEarned > 0 || s.wordsLearned > 0) return UnitStatus.inProgress;
+  return UnitStatus.notStarted;
+}
+
+/// 把本单元星数折成 0～3 颗展示星。
+int unitStarsOf(UnitSummary s) =>
+    s.starsTotal == 0 ? 0 : (s.starsEarned * 3 / s.starsTotal).round();
+
 class _UnitTile extends StatelessWidget {
   const _UnitTile({
     required this.entry,
@@ -383,66 +438,48 @@ class _UnitTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: FutureBuilder<bool>(
-        future: locked,
-        builder: (context, snapshot) {
-          final firstLevelLocked = snapshot.data ?? false;
-          final String subtitle;
-          if (firstLevelLocked) {
-            subtitle = '上一单元验收通过后解锁';
-          } else {
-            subtitle = '';
-          }
-          return FutureBuilder<String>(
-            future: firstLevelLocked ? null : _progressText(entry),
-            builder: (context, snap) => _tileBody(
-              context,
-              firstLevelLocked,
-              firstLevelLocked ? subtitle : (snap.data ?? ''),
-            ),
-          );
-        },
-      ),
+    return FutureBuilder<bool>(
+      future: locked,
+      builder: (context, snapshot) {
+        final firstLevelLocked = snapshot.data ?? false;
+        return FutureBuilder<UnitSummary?>(
+          future: firstLevelLocked ? null : _summary(entry),
+          builder: (context, snap) {
+            final s = snap.data;
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: UnitTile(
+                subject: 'english',
+                title: '${entry.code} ${entry.title}',
+                thumbnail: UnitThumb(asset: entry.thumb, size: 64),
+                status: firstLevelLocked ? UnitStatus.locked : unitStatusOf(s),
+                stars: s == null ? null : unitStarsOf(s),
+                onTap: () => Navigator.of(context)
+                    .push(
+                      MaterialPageRoute(
+                        builder: (_) => LessonListPage(
+                          assetPath: entry.assetPath,
+                          firstLevelLocked: firstLevelLocked,
+                        ),
+                      ),
+                    )
+                    .then((_) => onReturn()),
+              ),
+            );
+          },
+        );
+      },
     );
   }
 
-  /// 本单元进度副标题：星星与学会的单词（EN-T-236）。读取失败时留空，不显示内部说明。
-  static Future<String> _progressText(UnitIndexEntry entry) async {
+  /// 本单元进度（EN-T-236）。读取失败时返回 null，不显示内部说明。
+  static Future<UnitSummary?> _summary(UnitIndexEntry entry) async {
     try {
       final unit = await const UnitRepository().load(entry.assetPath);
       final progress = await ProgressStore(unitCode: unit.code).load();
-      final s = UnitSummary.of(unit, progress);
-      return '★ ${s.starsEarned}/${s.starsTotal} · 已学会 ${s.wordsLearned}/${s.wordsTotal} 个单词';
+      return UnitSummary.of(unit, progress);
     } catch (_) {
-      return '';
+      return null;
     }
-  }
-
-  Widget _tileBody(
-    BuildContext context,
-    bool firstLevelLocked,
-    String subtitle,
-  ) {
-    return ListTile(
-      minTileHeight: 56,
-      leading: UnitThumb(asset: entry.thumb),
-      title: Text(
-        '${entry.code} ${entry.title}',
-        style: const TextStyle(fontSize: 16),
-      ),
-      subtitle: Text(subtitle),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => Navigator.of(context)
-          .push(
-            MaterialPageRoute(
-              builder: (_) => LessonListPage(
-                assetPath: entry.assetPath,
-                firstLevelLocked: firstLevelLocked,
-              ),
-            ),
-          )
-          .then((_) => onReturn()),
-    );
   }
 }
