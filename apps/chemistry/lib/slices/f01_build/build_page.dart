@@ -60,8 +60,11 @@ class _BuildPageState extends State<BuildPage> {
   Widget build(BuildContext context) {
     final q = widget.question;
     if (!_ready) {
-      return Scaffold(
-        appBar: AppBar(title: Text(q.title)),
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: q.title,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
@@ -78,8 +81,11 @@ class _BuildPageState extends State<BuildPage> {
         ),
       );
     }
-    return Scaffold(
-      appBar: AppBar(title: Text(q.title)),
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: q.title,
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
