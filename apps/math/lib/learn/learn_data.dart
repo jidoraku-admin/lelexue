@@ -30,8 +30,11 @@ class LearnScreen {
 }
 
 class LearnLesson {
-  const LearnLesson(this.lessonId, this.screens);
+  const LearnLesson(this.lessonId, this.screens, {this.goal});
   final String lessonId;
+
+  /// 本课学习目标短句（「学完你能……」，MA-51）；数据缺省时为 null，不显示。
+  final String? goal;
   final List<LearnScreen> screens;
 
   List<String> get keyPoints => [
@@ -79,10 +82,17 @@ Map<String, LearnLesson> parseLearnUnit(String raw) {
       out[l['lessonId'] as String] = LearnLesson(
         l['lessonId'] as String,
         screens,
+        goal: _cleanGoal(l['goal']),
       );
     }
     return out;
   } catch (_) {
     return const {};
   }
+}
+
+String? _cleanGoal(Object? v) {
+  if (v is! String) return null;
+  final t = v.trim();
+  return t.isEmpty ? null : t;
 }

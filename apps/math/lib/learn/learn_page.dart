@@ -86,6 +86,21 @@ class _LearnPageState extends State<LearnPage> {
               style: const TextStyle(fontSize: 14),
             ),
             const SizedBox(height: 12),
+            if (_i == 0 && widget.lesson.goal != null) ...[
+              Container(
+                key: const Key('learn-goal'),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF4D6),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  '本课目标：${widget.lesson.goal}',
+                  style: const TextStyle(fontSize: 18),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
             Text(s.text, style: const TextStyle(fontSize: 20, height: 1.5)),
             const SizedBox(height: 16),
             if (s.type == 'demo') _demo(),
