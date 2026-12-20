@@ -153,8 +153,10 @@ class _U1MatchPageState extends State<U1MatchPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: widget.title,
+      onClose: () => Navigator.of(context).maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildRound(),
@@ -303,14 +305,19 @@ class U1MatchLoader extends StatelessWidget {
       future: loadU1MatchUnit(bundle ?? chemistryBundle),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return Scaffold(
-            appBar: AppBar(title: const Text('U1 仪器配对')),
+          return LessonScaffold(
+            subject: 'chemistry',
+            title: 'U1 仪器配对',
+            onClose: () => Navigator.of(context).maybePop(),
             body: const Center(child: Text('题目数据读取失败，请稍后再试。')),
           );
         }
         if (!snapshot.hasData) {
-          return const Scaffold(
-            body: Padding(
+          return LessonScaffold(
+            subject: 'chemistry',
+            title: 'U1 仪器配对',
+            onClose: () => Navigator.of(context).maybePop(),
+            body: const Padding(
               padding: EdgeInsets.all(16),
               child: LxSkeleton(height: 160, delay: Duration.zero),
             ),
