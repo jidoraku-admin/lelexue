@@ -46,8 +46,10 @@ class _E2PageState extends State<E2Page> {
       builder: (context, snap) {
         final data = snap.data;
         if (data == null) {
-          return Scaffold(
-            appBar: AppBar(title: const Text('E2 过氧化氢制氧')),
+          return LessonScaffold(
+            subject: 'chemistry',
+            title: 'E2 过氧化氢制氧',
+            onClose: () => Navigator.of(context).maybePop(),
             body: Center(
               child: snap.hasError
                   ? const Text('题目加载失败，请稍后重试')
