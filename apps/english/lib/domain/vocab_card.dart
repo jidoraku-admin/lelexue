@@ -1,6 +1,6 @@
 /// 词汇卡（WBS 7.1，EN-T-031，英语-22）：图、音、义、例句。
 ///
-/// 词与释义依据 docs/data/english-g3a-u1-entry/word.tsv（课本书后词表），
+/// 词与释义依据 docs/data/english-pep-g3a-vocab.json（课本书后词表），
 /// 图为 assets/art/pep/words 下的原创插图，音为 assets/audio 下的配音，
 /// 例句为原创短句，不取自教材原文。
 library;
