@@ -259,7 +259,7 @@ class _DataTable extends StatelessWidget {
     String fmt(double v) =>
         v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toString();
     return Table(
-      border: TableBorder.all(color: Colors.black26),
+      border: TableBorder.all(color: LxColors.outline),
       defaultColumnWidth: const IntrinsicColumnWidth(),
       children: [
         TableRow(
