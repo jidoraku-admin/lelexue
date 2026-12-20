@@ -17,6 +17,7 @@ class LearnLessonPage extends StatefulWidget {
     this.onLearned,
     this.simBuilder,
     this.texts,
+    this.goal,
   });
 
   final String title;
@@ -33,6 +34,9 @@ class LearnLessonPage extends StatefulWidget {
 
   /// 界面文案；为空则读取 learn/ui.json。
   final LearnTexts? texts;
+
+  /// 本课学习目标（PH-IN-29），只在第一屏显示；为空则不显示。
+  final String? goal;
 
   @override
   State<LearnLessonPage> createState() => _LearnLessonPageState();
@@ -113,6 +117,14 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                 const SizedBox(height: 12),
                 if (_replayHint)
                   Text(tx['replayHint'], key: const Key('learn-replay-hint')),
+                if (_i == 0 && (widget.goal ?? '').isNotEmpty) ...[
+                  Text(
+                    '🎯 ${widget.goal}',
+                    key: const Key('learn-goal'),
+                    style: const TextStyle(fontSize: 16, height: 1.5),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 Expanded(child: SingleChildScrollView(child: _body(s, tx))),
                 Row(
                   children: [

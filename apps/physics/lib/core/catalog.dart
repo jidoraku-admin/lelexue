@@ -7,8 +7,11 @@ import 'physics_assets.dart';
 
 /// 一课。
 class CatalogLesson {
-  const CatalogLesson(this.title);
+  const CatalogLesson(this.title, {this.goal = ''});
   final String title;
+
+  /// 本课学习目标「学完你能……」（PH-IN-29）；空表示未写，学习关不显示。
+  final String goal;
 }
 
 /// 单元内的一个数据关卡登记（关卡数据文件由 levels.json 给出）。
@@ -144,7 +147,10 @@ class PhysicsCatalog {
           unlockAfter: ((u['unlockAfter'] as List?) ?? const []).cast<String>(),
           lessons: [
             for (final l in (u['lessons'] as List).cast<Map<String, dynamic>>())
-              CatalogLesson(l['title'] as String),
+              CatalogLesson(
+                l['title'] as String,
+                goal: (l['goal'] as String?) ?? '',
+              ),
           ],
           levels: [
             for (final l

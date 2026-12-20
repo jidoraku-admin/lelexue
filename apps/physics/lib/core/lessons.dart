@@ -19,6 +19,14 @@ String lessonTitle(int chapter, int lesson) => HubTexts.cached!.fill(
   },
 );
 
+/// 本课学习目标（PH-IN-29）；目录没写或课号越界返回 null，学习关不显示。
+String? lessonGoal(int chapter, int lesson) {
+  final ls = PhysicsCatalog.current.unit(chapter).lessons;
+  if (lesson < 1 || lesson > ls.length) return null;
+  final g = ls[lesson - 1].goal;
+  return g.isEmpty ? null : g;
+}
+
 /// 关卡 id（levels.json）→ 所在课；合并题库的关卡挂在其首课，另一课由 [lessonExtra] 补入口。
 Map<String, int> get dataLevelLesson => {
   for (final u in PhysicsCatalog.current.units)

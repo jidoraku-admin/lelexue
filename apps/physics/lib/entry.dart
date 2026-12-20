@@ -464,6 +464,7 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           lesson: data,
           initialScreen: screen,
           texts: _learnTexts,
+          goal: lessonGoal(ch, lesson),
           simBuilder: (id) => id == 'ch01_observation'
               ? const _Ch01ObservationLoader()
               : const SizedBox.shrink(),
