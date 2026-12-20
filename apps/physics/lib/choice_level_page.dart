@@ -3,6 +3,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'data/choice_level.dart';
 import 'lamp/lamp_guide.dart';
@@ -54,7 +55,8 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
   Timer? _autoNext;
   int _streak = 0;
   int _bestStreak = 0;
-  late int _index = widget.initialIndex > 0 &&
+  late int _index =
+      widget.initialIndex > 0 &&
           widget.initialIndex < widget.level.questions.length
       ? widget.initialIndex
       : 0;
@@ -140,42 +142,56 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
   @override
   Widget build(BuildContext context) {
     final story = widget.story;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.level.title),
-        actions: [
-          if (widget.onGoLearn != null)
-            TextButton(
-              key: const Key('practice-go-learn'),
-              onPressed: () => widget.onGoLearn!(0),
-              child: Text(widget.level.text('goLearn')),
-            ),
-          if (story != null)
-            TextButton(
-              key: const Key('echo-story-open'),
-              onPressed: () => _openStory(story),
-              child: Text(widget.level.text('story')),
-            ),
-        ],
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 840),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+    final q = _finished ? null : _questions[_index];
+    final chosen = _chosen;
+    final correct = q != null && chosen != null && q.judge(chosen);
+    final total = _questions.length;
+    return LessonScaffold(
+      subject: 'physics',
+      title: widget.level.title,
+      phase: 1,
+      step: _finished ? total : (_index + 1).clamp(0, total),
+      total: total,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (widget.onGoLearn != null || story != null)
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: 8,
               children: [
-                // 休息提示（0043 第 5 条）：随故事挂接的第二章关卡显示，可关闭。
-                if (story != null) const RestReminderBanner(),
-                Expanded(
-                  child: _finished ? _buildSummary() : _buildQuestion(context),
-                ),
+                if (widget.onGoLearn != null)
+                  LxButton.secondary(
+                    key: const Key('practice-go-learn'),
+                    expand: false,
+                    onPressed: () => widget.onGoLearn!(0),
+                    label: widget.level.text('goLearn'),
+                  ),
+                if (story != null)
+                  LxButton.secondary(
+                    key: const Key('echo-story-open'),
+                    expand: false,
+                    onPressed: () => _openStory(story),
+                    label: widget.level.text('story'),
+                  ),
               ],
             ),
+          // 休息提示（0043 第 5 条）：随故事挂接的第二章关卡显示，可关闭。
+          if (story != null) const RestReminderBanner(),
+          Expanded(
+            child: _finished ? _buildSummary() : _buildQuestion(context),
           ),
-        ),
+        ],
       ),
+      feedback: chosen == null
+          ? null
+          : correct
+          ? FeedbackSheet.correct(message: widget.level.correctFeedback)
+          : FeedbackSheet.explain(
+              message: widget.level.wrongFeedback,
+              onContinue: _next,
+            ),
     );
   }
 
@@ -183,62 +199,67 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
     final q = _questions[_index];
     final chosen = _chosen;
     final correct = chosen != null && q.judge(chosen);
+    final scroll = SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          LxCard(
+            child: Text(
+              q.prompt,
+              style: const TextStyle(
+                fontSize: 20,
+                height: 1.5,
+                fontWeight: FontWeight.w700,
+                color: LxColors.text,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          LayoutBuilder(
+            builder: (context, c) {
+              // 手机单列，宽屏（≥600）两列。
+              final w = c.maxWidth >= 600 ? (c.maxWidth - 12) / 2 : c.maxWidth;
+              return Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  for (var i = 0; i < q.options.length; i++)
+                    SizedBox(
+                      width: w,
+                      child: ChoiceTile(
+                        key: Key('choice-option-$i'),
+                        subject: 'physics',
+                        label: q.options[i],
+                        state: i == chosen
+                            ? (correct
+                                  ? ChoiceState.correct
+                                  : ChoiceState.selected)
+                            : ChoiceState.normal,
+                        onTap: _answered ? null : () => _choose(i),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+          if (chosen != null && !correct && widget.onGoLearn != null)
+            TextButton(
+              key: const Key('practice-back-to-learn'),
+              onPressed: () => widget.onGoLearn!(0),
+              child: Text(widget.level.text('backToLearn')),
+            ),
+          const SizedBox(height: 16),
+          LampGuide(controller: _lamp, hintText: widget.level.text('hint')),
+        ],
+      ),
+    );
+    if (!(_answered && correct)) return scroll;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          widget.level.text('progress', {
-            'n': _index + 1,
-            'total': _questions.length,
-          }),
-          style: Theme.of(context).textTheme.labelLarge,
-        ),
+        Expanded(child: scroll),
         const SizedBox(height: 8),
-        Text(q.prompt, style: const TextStyle(fontSize: 20, height: 1.5)),
-        const SizedBox(height: 16),
-        LayoutBuilder(
-          builder: (context, c) {
-            // 手机单列，宽屏（≥600）两列。
-            final w = c.maxWidth >= 600 ? (c.maxWidth - 12) / 2 : c.maxWidth;
-            return Wrap(
-              spacing: 12,
-              runSpacing: 8,
-              children: [
-                for (var i = 0; i < q.options.length; i++)
-                  SizedBox(
-                    width: w,
-                    child: FilledButton.tonal(
-                      key: Key('choice-option-$i'),
-                      onPressed: _answered ? null : () => _choose(i),
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
-                        textStyle: const TextStyle(fontSize: 18),
-                      ),
-                      child: Text(q.options[i]),
-                    ),
-                  ),
-              ],
-            );
-          },
-        ),
-        const SizedBox(height: 4),
-        if (chosen != null)
-          Text(
-            correct ? widget.level.correctFeedback : widget.level.wrongFeedback,
-            style: TextStyle(
-              color: correct ? Colors.green[800] : Colors.red[800],
-            ),
-          ),
-        if (chosen != null && !correct && widget.onGoLearn != null)
-          TextButton(
-            key: const Key('practice-back-to-learn'),
-            onPressed: () => widget.onGoLearn!(0),
-            child: Text(widget.level.text('backToLearn')),
-          ),
-        const Spacer(),
-        LampGuide(controller: _lamp, hintText: widget.level.text('hint')),
-        const SizedBox(height: 8),
-        if (_answered) FilledButton(onPressed: _next, child: Text(widget.level.text('next'))),
+        LxButton.primary(onPressed: _next, label: widget.level.text('next')),
       ],
     );
   }
@@ -253,6 +274,7 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
             'correct': correct,
             'total': _results.length,
           }),
+          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
         ),
         if (_learnFirst) ...[
           const SizedBox(height: 8),
@@ -260,9 +282,7 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
             key: const Key('practice-learned'),
             _requeued.isEmpty
                 ? widget.level.text('learnedAll')
-                : widget.level.text('learnedRequeued', {
-                    'n': _requeued.length,
-                  }),
+                : widget.level.text('learnedRequeued', {'n': _requeued.length}),
           ),
           if (_bestStreak >= 3)
             Text(
