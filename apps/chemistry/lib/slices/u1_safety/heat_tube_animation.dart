@@ -1,5 +1,6 @@
 import 'package:lelexue_chemistry/content/chemistry_edition.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
 
@@ -108,13 +109,14 @@ class _HeatTubeAnimationState extends State<HeatTubeAnimation> {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              TextButton(
+              LxButton.secondary(
                 key: const Key('heat-tube-skip'),
+                expand: false,
                 onPressed: () {
                   _goto(heatTubeScenes.length - 1);
                   widget.onFinished?.call();
                 },
-                child: const Text('跳过'),
+                label: '跳过',
               ),
             ],
           ),
@@ -149,20 +151,23 @@ class _HeatTubeAnimationState extends State<HeatTubeAnimation> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              TextButton(
+              LxButton.secondary(
                 key: const Key('heat-tube-prev'),
+                expand: false,
                 onPressed: _index > 0 ? () => _goto(_index - 1) : null,
-                child: const Text('上一步'),
+                label: '上一步',
               ),
-              TextButton(
+              LxButton.secondary(
                 key: const Key('heat-tube-replay'),
+                expand: false,
                 onPressed: () => _goto(0),
-                child: const Text('重看'),
+                label: '重看',
               ),
-              TextButton(
+              LxButton.secondary(
                 key: const Key('heat-tube-next'),
+                expand: false,
                 onPressed: last ? null : () => _goto(_index + 1),
-                child: const Text('下一步'),
+                label: '下一步',
               ),
             ],
           ),
