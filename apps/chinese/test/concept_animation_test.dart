@@ -145,7 +145,9 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
       expect(find.text(a.shots[0].caption), findsOneWidget, reason: a.step);
-      await tester.pageBack();
+      await tester.tap(
+        find.byKey(const ValueKey('lesson-close')),
+      ); // CH-72：v2 外框顶栏为 ✕
       await tester.pumpAndSettle();
     }
   });
