@@ -15,11 +15,9 @@ StoryChapter ch1() => StoryChapter.fromJson(
 
 void main() {
   test('配音待重做标记取自章数据：缺省 false，数据写 voiceStale 才为 true', () {
-    final j =
-        jsonDecode(
-              File('$testVolumeDir/chinese-story-ch1.json').readAsStringSync(),
-            )
-            as Map<String, dynamic>;
+    final j = jsonDecode(
+      File('$testVolumeDir/chinese-story-ch1.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     expect(StoryChapter.fromJson(j).voiceStale, isTrue);
     expect(
       StoryChapter.fromJson(Map.of(j)..remove('voiceStale')).voiceStale,

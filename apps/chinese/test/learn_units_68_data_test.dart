@@ -34,10 +34,9 @@ void main() {
       });
 
       test('每课都有学习数据', () {
-        expect(
-          [for (final l in lessons) l['lesson']],
-          lessonChars.keys.toList(),
-        );
+        expect([
+          for (final l in lessons) l['lesson'],
+        ], lessonChars.keys.toList());
       });
 
       for (final l in lessons) {
@@ -70,7 +69,10 @@ void main() {
           test('小检查答案下标与回放屏有效', () {
             for (final s in screens.where((s) => s['type'] == 'check')) {
               final o = s['options'] as List;
-              expect(s['answerIndex'] as int, inInclusiveRange(0, o.length - 1));
+              expect(
+                s['answerIndex'] as int,
+                inInclusiveRange(0, o.length - 1),
+              );
               expect(
                 s['replayScreen'] as int,
                 inInclusiveRange(0, screens.length - 1),
