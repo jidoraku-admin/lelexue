@@ -3,6 +3,7 @@
 // MA-41：上方画整堆积木的立体图，下方把每排拉开画成立体块供点选（block_scene.dart）。
 // 只记第一次检查；答错只标出标错的块并提示漏标数量，不显示正确位置；无倒计时、无扣分。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../mastery/mastery_tracker.dart';
 import 'block_scene.dart';
@@ -177,20 +178,20 @@ class _OcclusionPracticePageState extends State<OcclusionPracticePage> {
           for (var r = 0; r < buildSize; r++) _row(r),
           const SizedBox(height: 12),
           if (!_done)
-            FilledButton(
+            LxButton.primary(
               key: const Key('occlusion-check'),
               onPressed: _check,
-              child: const Text('检查'),
+              label: '检查',
             ),
           if (_feedback != null)
             Text(_feedback!, key: const Key('occlusion-feedback')),
           if (hint != null)
             Text('视视提示：$hint', key: const Key('occlusion-hint')),
           if (_done)
-            FilledButton(
+            LxButton.primary(
               key: const Key('occlusion-next'),
               onPressed: _next,
-              child: Text(_index + 1 < widget.items.length ? '下一题' : '完成'),
+              label: _index + 1 < widget.items.length ? '下一题' : '完成',
             ),
         ],
       ),

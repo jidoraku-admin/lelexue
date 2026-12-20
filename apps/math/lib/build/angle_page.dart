@@ -205,10 +205,10 @@ class _AnglePracticePageState extends State<AnglePracticePage> {
           if (_engine.completed)
             Padding(
               padding: const EdgeInsets.only(top: 12),
-              child: FilledButton(
+              child: LxButton.primary(
                 key: const Key('angle-next'),
                 onPressed: _next,
-                child: Text(_index + 1 < widget.items.length ? '下一题' : '完成'),
+                label: _index + 1 < widget.items.length ? '下一题' : '完成',
               ),
             ),
         ],

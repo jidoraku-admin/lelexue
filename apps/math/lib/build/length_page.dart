@@ -203,10 +203,10 @@ class _LengthPracticePageState extends State<LengthPracticePage> {
           if (_engine.completed)
             Padding(
               padding: const EdgeInsets.only(top: 12),
-              child: FilledButton(
+              child: LxButton.primary(
                 key: const Key('length-next'),
                 onPressed: _next,
-                child: Text(_index + 1 < widget.items.length ? '下一题' : '完成'),
+                label: _index + 1 < widget.items.length ? '下一题' : '完成',
               ),
             ),
         ],
