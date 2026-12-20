@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:lelexue_physics/ch01_observation.dart';
 import 'package:lelexue_physics/ch01_observation_page.dart';
 import 'package:lelexue_physics/ch01_observation_sim.dart';
@@ -43,7 +44,7 @@ void main() {
     // 只看过一档不能对照。
     expect(
       tester
-          .widget<ElevatedButton>(find.byKey(const Key('obs-compare')))
+          .widget<LxButton>(find.byKey(const Key('obs-compare')))
           .onPressed,
       isNull,
     );
@@ -71,6 +72,7 @@ void main() {
     expect(find.textContaining('已用时 0.0 s / ${t.timeS} s'), findsOneWidget);
 
     // 看过两档后可对照，结论与判定一致。
+    await tester.ensureVisible(find.byKey(const Key('obs-compare')));
     await tester.tap(find.byKey(const Key('obs-compare')));
     await tester.pump();
     final conclusion = tester

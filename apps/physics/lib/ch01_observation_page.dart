@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/catalog.dart';
 
 import 'package:shared/animation/animation.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'ch01_observation.dart';
 import 'ch01_observation_sim.dart';
@@ -70,10 +71,10 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
         spacing: 8,
         children: [
           for (final p in SpeedTrend.values)
-            OutlinedButton(
+            LxButton.secondary(
               key: Key('obs-predict-${p.name}'),
               onPressed: _predicted ? null : () => _predict(p),
-              child: Text(p.label(widget.ui)),
+              label: p.label(widget.ui),
             ),
         ],
       ),
@@ -108,10 +109,10 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
           ui: widget.ui,
         ),
         const SizedBox(height: 8),
-        ElevatedButton(
+        LxButton.primary(
           key: const Key('obs-compare'),
           onPressed: (_seen.length >= 2 && !_compared) ? _compare : null,
-          child: Text(_t('compare')),
+          label: _t('compare'),
         ),
         if (_seen.length < 2) Text(_t('needTwoLevels')),
         if (_compared) ...[
