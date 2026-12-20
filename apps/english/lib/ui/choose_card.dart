@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 /// 选择题界面组件（WBS 9.3，英语-38）。
 ///
 /// 只负责展示与交互：题干文字（可选）与选项，选项只能选一次。
+/// 选项用共通 v2 ChoiceTile（EN-T-286）。
 /// 判题交给 judgeChoose；看图题的图片由上层通过 [stemWidget] 传入。
 class ChooseCard extends StatefulWidget {
   const ChooseCard({
@@ -40,19 +42,17 @@ class _ChooseCardState extends State<ChooseCard> {
         for (var i = 0; i < widget.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: OutlinedButton(
+            child: ChoiceTile(
               key: Key('ch-option-$i'),
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size(160, 48),
-                textStyle: const TextStyle(fontSize: 18),
-              ),
-              onPressed: _chosen != null
+              subject: 'english',
+              label: widget.options[i],
+              state: _chosen == i ? ChoiceState.selected : ChoiceState.normal,
+              onTap: _chosen != null
                   ? null
                   : () {
                       setState(() => _chosen = i);
                       widget.onChoose(i);
                     },
-              child: Text(widget.options[i]),
             ),
           ),
       ],
