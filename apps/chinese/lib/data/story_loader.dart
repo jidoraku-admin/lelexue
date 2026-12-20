@@ -11,17 +11,23 @@ class StoryChapter {
     required this.chapter,
     required this.lesson,
     required this.lines,
+    this.voiceStale = false,
   });
 
   factory StoryChapter.fromJson(Map<String, dynamic> json) => StoryChapter(
     chapter: json['chapter'] as int,
     lesson: json['lesson'] as String,
     lines: (json['lines'] as List).cast<String>(),
+    voiceStale: json['voiceStale'] == true,
   );
 
   final int chapter;
   final String lesson;
   final List<String> lines;
+
+  /// 剧情文字已重写、配音待重新生成（决定 0080）：为 true 时暂不播放旧配音。
+  /// 重新生成并入库后在章数据里去掉该字段。
+  final bool voiceStale;
 }
 
 /// 剧情资源键，按章号生成；先带包前缀（hub 依赖引用），再不带。

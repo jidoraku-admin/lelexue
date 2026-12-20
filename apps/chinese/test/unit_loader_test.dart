@@ -42,13 +42,16 @@ void main() {
     expect(data.matchPairs, isNotEmpty);
   });
 
-  test('单元编号取自数据的 unit 字段，缺失时按 1，非法值报错', () {
+  test('单元编号取自数据的 unit 字段，缺失或非法值报错，不按第 1 单元', () {
     final base = jsonDecode(
       File('$testVolumeDir/chinese-unit1.json').readAsStringSync(),
     ) as Map<String, dynamic>;
     expect(ChineseUnitData.fromJson(base).unit, 1);
     expect(ChineseUnitData.fromJson({...base, 'unit': 2}).unit, 2);
-    expect(ChineseUnitData.fromJson(Map.of(base)..remove('unit')).unit, 1);
+    expect(
+      () => ChineseUnitData.fromJson(Map.of(base)..remove('unit')),
+      throwsA(isA<FormatException>()),
+    );
     expect(
       () => ChineseUnitData.fromJson({...base, 'unit': 0}),
       throwsA(isA<FormatException>()),
