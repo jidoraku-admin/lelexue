@@ -1,7 +1,9 @@
 // CH-75：生字卡「用部件拼一拼」——只含当前这个字的迷你造字。
+// CH-72：外框改共通 v2 LessonScaffold，返回按钮改 LxButton。
 // 无计时、无分数；拼错提示「再想想它和什么有关」，错两次高亮正确项。
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton;
 
 import '../domain/lesson_learn.dart';
 import '../domain/workshop_bridge_session.dart';
@@ -37,8 +39,13 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
   Widget build(BuildContext context) {
     final b = widget.card.workshop!;
     final scheme = Theme.of(context).colorScheme;
-    return Scaffold(
-      appBar: AppBar(title: const Text('用部件拼一拼')),
+    return LessonScaffold(
+      subject: 'chinese',
+      title: '用部件拼一拼',
+      phase: 0,
+      step: _s.isDone ? 1 : 0,
+      total: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -97,10 +104,10 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
                   style: const TextStyle(fontSize: 16),
                 ),
               const SizedBox(height: 16),
-              ElevatedButton(
+              LxButton.primary(
                 key: const ValueKey('bridge-back'),
+                label: '回到生字卡',
                 onPressed: () => Navigator.of(context).pop(),
-                child: const Text('回到生字卡'),
               ),
             ],
           ],
