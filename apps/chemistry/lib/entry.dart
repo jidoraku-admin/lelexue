@@ -595,7 +595,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         children: [
           // 开放后不显示锁标；只有未开放的单元显示锁（C-IN-8）。
           if (!unlocked) ...[
-            Icon(Icons.lock, key: Key('chem-unit-$n-locked'), color: LxColors.textSecondary),
+            Icon(Icons.lock_rounded, key: Key('chem-unit-$n-locked'), color: LxColors.textSecondary),
             const SizedBox(width: 8),
           ],
           Expanded(
@@ -737,7 +737,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           padding: const EdgeInsets.only(top: 8, bottom: 4),
           child: Row(
             children: [
-              const Icon(Icons.lock, color: LxColors.textSecondary),
+              const Icon(Icons.lock_rounded, color: LxColors.textSecondary),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
