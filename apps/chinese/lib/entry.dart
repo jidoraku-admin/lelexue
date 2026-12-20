@@ -10,7 +10,15 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/widgets/widgets.dart'
-    show Mascot, MascotPose, SubjectBanner, UnitStatus, UnitTile;
+    show
+        LxCard,
+        LxEmptyState,
+        LxSkeleton,
+        Mascot,
+        MascotPose,
+        SubjectBanner,
+        UnitStatus,
+        UnitTile;
 
 import 'data/asset_paths.dart';
 import 'data/char_voice.dart';
@@ -603,11 +611,18 @@ class _ChineseEntryState extends State<ChineseEntry> {
             }
             return Scaffold(
               appBar: AppBar(),
-              body: Center(
-                child: snap.hasError
-                    ? const Text('剧情加载失败，请稍后再试')
-                    : const CircularProgressIndicator(),
-              ),
+              body: snap.hasError
+                  ? const LxEmptyState(
+                      message: '剧情加载失败，请稍后再试',
+                      illustration: Mascot(MascotPose.think),
+                    )
+                  : const Center(
+                      child: LxSkeleton(
+                        height: 120,
+                        width: 240,
+                        delay: Duration.zero,
+                      ),
+                    ),
             );
           },
         ),
@@ -624,22 +639,45 @@ class _ChineseEntryState extends State<ChineseEntry> {
     String? trailing,
     Widget? lights,
   }) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
+    final sub =
+        lights ??
+        (subtitle == null
+            ? null
+            : Text(
+                subtitle,
+                style: const TextStyle(fontSize: 13, color: Color(0xFF5B6478)),
+              ));
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: LxCard(
         key: key,
-        minTileHeight: 56,
-        enabled: onTap != null,
         onTap: onTap,
-        title: Text(title, style: const TextStyle(fontSize: 16)),
-        subtitle:
-            lights ??
-            (subtitle == null
-                ? null
-                : Text(subtitle, style: const TextStyle(fontSize: 13))),
-        trailing: trailing == null
-            ? const Icon(Icons.chevron_right)
-            : Text(trailing, style: const TextStyle(fontSize: 14)),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 32),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    ?sub,
+                  ],
+                ),
+              ),
+              trailing == null
+                  ? const Icon(Icons.chevron_right)
+                  : Text(trailing, style: const TextStyle(fontSize: 14)),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -1126,11 +1164,20 @@ class _ChineseEntryState extends State<ChineseEntry> {
             future: _data,
             builder: (context, snap) {
               if (snap.hasError) {
-                return const Center(child: Text('题目加载失败，请稍后再试'));
+                return const LxEmptyState(
+                  message: '题目加载失败，请稍后再试',
+                  illustration: Mascot(MascotPose.think),
+                );
               }
               final data = snap.data;
               if (data == null) {
-                return const Center(child: CircularProgressIndicator());
+                return const Center(
+                  child: LxSkeleton(
+                    height: 120,
+                    width: 240,
+                    delay: Duration.zero,
+                  ),
+                );
               }
               final m = _m;
               return Align(
