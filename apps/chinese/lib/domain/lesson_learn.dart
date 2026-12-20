@@ -97,6 +97,7 @@ class LessonLearn {
     required this.keyPoints,
     this.goal,
     this.charCards = const {},
+    this.writeChars = const [],
   });
 
   final int lesson;
@@ -108,6 +109,9 @@ class LessonLearn {
   final String? goal;
   /// 本课生字卡（字 → 卡）；没有数据的课为空，学习关回退为原来的字列表。
   final Map<String, CharCard> charCards;
+
+  /// 本课会写字（CH-75 听写字源；只含有生字卡的字，缺省为空即不出听写入口）。
+  final List<String> writeChars;
 
   /// 某一屏的生字卡：该屏每个字都有卡才返回，否则返回空（回退旧样式）。
   List<CharCard> cardsFor(LearnScreen s) {
@@ -125,6 +129,7 @@ class LessonLearn {
     ],
     keyPoints: ((j['keyPoints'] as List?) ?? const []).cast<String>(),
     goal: _cleanGoal(j['goal']),
+    writeChars: ((j['writeChars'] as List?) ?? const []).cast<String>(),
     charCards: {
       for (final e in ((j['charCards'] as Map?) ?? const {}).entries)
         e.key as String: CharCard.fromJson(
