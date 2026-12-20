@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:shared/core/core.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../content/chemistry_catalog.dart';
 import '../scoring/chemistry_scoring.dart';
@@ -40,7 +41,11 @@ class ProgressPage extends StatelessWidget {
           for (final entry in units.entries) ...[
             Text(
               entry.key,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: LxColors.text,
+              ),
             ),
             const SizedBox(height: 8),
             for (final kp in entry.value)
