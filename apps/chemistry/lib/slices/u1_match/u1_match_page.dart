@@ -3,6 +3,7 @@ import '../../content/chemistry_assets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../../content/chemistry_guide.dart';
 import '../../content/chemistry_unit1_match_content.dart';
@@ -210,10 +211,10 @@ class _U1MatchPageState extends State<U1MatchPage> {
             const SizedBox(height: 12),
           ],
           if (_roundDone)
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('next-round'),
               onPressed: _nextRound,
-              child: Text(_roundIndex + 1 >= _rounds.length ? '查看结果' : '下一轮'),
+              label: _roundIndex + 1 >= _rounds.length ? '查看结果' : '下一轮',
             ),
         ],
       ),
@@ -227,17 +228,16 @@ class _U1MatchPageState extends State<U1MatchPage> {
         for (var i = 0; i < round.instruments.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: OutlinedButton(
+            child: ChoiceTile(
               key: Key('instrument-$i'),
-              style: OutlinedButton.styleFrom(
-                backgroundColor: _selected == i
-                    ? const Color(0xFFD6E9F8)
-                    : null,
-              ),
-              onPressed: _paired.containsKey(i)
-                  ? null
-                  : () => _selectInstrument(i),
-              child: Text(round.instruments[i]),
+              subject: 'chemistry',
+              label: round.instruments[i],
+              state: _paired.containsKey(i)
+                  ? ChoiceState.correct
+                  : _selected == i
+                      ? ChoiceState.selected
+                      : ChoiceState.normal,
+              onTap: _paired.containsKey(i) ? null : () => _selectInstrument(i),
             ),
           ),
       ],
@@ -254,10 +254,12 @@ class _U1MatchPageState extends State<U1MatchPage> {
         for (var j = 0; j < round.uses.length; j++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: OutlinedButton(
+            child: ChoiceTile(
               key: Key('use-$j'),
-              onPressed: canPick && !_useMatched(j) ? () => _pickUse(j) : null,
-              child: Text(round.uses[j]),
+              subject: 'chemistry',
+              label: round.uses[j],
+              state: _useMatched(j) ? ChoiceState.correct : ChoiceState.normal,
+              onTap: canPick && !_useMatched(j) ? () => _pickUse(j) : null,
             ),
           ),
       ],
@@ -277,9 +279,9 @@ class _U1MatchPageState extends State<U1MatchPage> {
         const SizedBox(height: 12),
         Text('向导：$guideClearedLine', key: const Key('guide-cleared')),
         const Spacer(),
-        ElevatedButton(
+        LxButton.primary(
           onPressed: () => Navigator.of(context).maybePop(),
-          child: const Text('返回'),
+          label: '返回',
         ),
       ],
     );
