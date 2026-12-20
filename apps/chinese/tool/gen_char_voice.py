@@ -31,9 +31,12 @@ def collect(data_dir):
         with open(p, encoding="utf-8") as f:
             d = json.load(f)
         for les in d.get("lessons", []):
-            for c in les.get("charCards", []):
-                if c["char"] not in chars:
-                    chars.append(c["char"])
+            cards = les.get("charCards") or {}
+            # charCards 是以字为键的对象（课数据现行格式）；兼容旧的列表格式 [{"char": ...}]
+            keys = cards.keys() if isinstance(cards, dict) else (c["char"] for c in cards)
+            for ch in keys:
+                if ch not in chars:
+                    chars.append(ch)
     return chars
 
 
