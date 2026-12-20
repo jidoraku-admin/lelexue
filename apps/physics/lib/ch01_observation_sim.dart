@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'ch01_observation.dart';
 
@@ -170,10 +171,10 @@ class _ObservationSimViewState extends State<ObservationSimView>
               .replaceAll('{position}', _model.positionM.toStringAsFixed(1))
               .replaceAll('{distance}', '${t.distanceM}'),
         ),
-        TextButton(
+        LxButton.secondary(
           key: const Key('obs-sim-play'),
           onPressed: _play,
-          child: Text(widget.ui['simPlay'] as String),
+          label: widget.ui['simPlay'] as String,
         ),
       ],
     );

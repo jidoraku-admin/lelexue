@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:lelexue_physics/ch01_observation.dart';
 import 'package:lelexue_physics/ch01_observation_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -121,7 +122,7 @@ void main() {
       await tester.tap(find.byKey(const Key('obs-predict-faster')));
       await tester.pump();
       expect(find.byKey(const Key('obs-slider')), findsOneWidget);
-      var btn = tester.widget<ElevatedButton>(
+      var btn = tester.widget<LxButton>(
         find.byKey(const Key('obs-compare')),
       );
       expect(btn.onPressed, isNull);
@@ -130,9 +131,10 @@ void main() {
       slider.onChanged!(2);
       await tester.pump();
       expect(find.textContaining('第 3 档'), findsWidgets);
-      btn = tester.widget<ElevatedButton>(find.byKey(const Key('obs-compare')));
+      btn = tester.widget<LxButton>(find.byKey(const Key('obs-compare')));
       expect(btn.onPressed, isNotNull);
 
+      await tester.ensureVisible(find.byKey(const Key('obs-compare')));
       await tester.tap(find.byKey(const Key('obs-compare')));
       await tester.pump();
       expect(find.byKey(const Key('obs-conclusion')), findsOneWidget);
@@ -143,12 +145,13 @@ void main() {
       await pump(tester);
       await tester.tap(find.byKey(const Key('obs-predict-slower')));
       await tester.pump();
-      final other = tester.widget<OutlinedButton>(
+      final other = tester.widget<LxButton>(
         find.byKey(const Key('obs-predict-faster')),
       );
       expect(other.onPressed, isNull);
       tester.widget<Slider>(find.byKey(const Key('obs-slider'))).onChanged!(1);
       await tester.pump();
+      await tester.ensureVisible(find.byKey(const Key('obs-compare')));
       await tester.tap(find.byKey(const Key('obs-compare')));
       await tester.pump();
       expect(find.textContaining('预测与观测不一致'), findsOneWidget);
