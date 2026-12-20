@@ -25,3 +25,10 @@ dev_dependencies:
 flutter:
   assets:
     - assets/brand/
+  fonts:
+    - family: NotoSansSC
+      fonts:
+        - asset: assets/fonts/NotoSansSC-Regular-subset.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSansSC-Bold-subset.ttf
+          weight: 700
