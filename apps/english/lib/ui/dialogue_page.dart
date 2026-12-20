@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/dialogue_question.dart';
 import '../domain/judge_complete_dialogue.dart';
@@ -81,10 +82,10 @@ class _DialoguePageState extends State<DialoguePage> {
             key: const Key('dlp-feedback'),
           ),
           FeedbackButton(questionId: q.id),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('dlp-next'),
+            label: '下一题',
             onPressed: _next,
-            child: const Text('下一题'),
           ),
         ],
       ],
