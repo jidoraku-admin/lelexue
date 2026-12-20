@@ -112,10 +112,11 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
       step: _shot + 1,
       total: _shots.length,
       onClose: () => Navigator.of(context).maybePop(),
-      trailing: TextButton(
+      trailing: LxButton.secondary(
         key: const ValueKey('anim-skip'),
+        label: '跳过',
+        expand: false,
         onPressed: last ? null : () => _jump(_shots.length - 1),
-        child: const Text('跳过'),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -180,18 +181,21 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 if (!finished)
-                  TextButton(
+                  LxButton.secondary(
                     key: const ValueKey('anim-pause'),
+                    label: _paused ? '继续' : '暂停',
+                    expand: false,
                     onPressed: _toggle,
-                    child: Text(_paused ? '继续' : '暂停'),
                   ),
-                TextButton(
+                const SizedBox(width: 8),
+                LxButton.secondary(
                   key: const ValueKey('anim-replay'),
+                  label: '重看',
+                  expand: false,
                   onPressed: () {
                     _paused = false;
                     _jump(0);
                   },
-                  child: const Text('重看'),
                 ),
                 if (last)
                   SizedBox(
