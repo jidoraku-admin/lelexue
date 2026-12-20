@@ -9,7 +9,7 @@ import 'package:lelexue_english/ui/story_player_page.dart';
 
 void main() {
   final segs = StoryRepository.parse(
-    File('assets/data/story_u1.json').readAsStringSync(),
+    File(StoryRepository.u1Path).readAsStringSync(),
   );
   final shots = [for (final s in segs) ...s.cues];
 
