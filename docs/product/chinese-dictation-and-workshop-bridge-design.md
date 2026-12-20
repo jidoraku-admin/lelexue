@@ -1,6 +1,6 @@
 # 语文「听写」与「生字卡 → 汉字工坊造字」衔接设计（CH-74，Refs #4）
 
-状态：stage:design-final（四维度自审通过，交审核泳道定稿，CH-RV-110）。依据：`docs/planning/benchmark-miniapps-2026-12-20.md` §4 第 2、3 条（真人 2026-12-20）、决定 0077（数据最小化）、0081（先学后练，第 14 条入口规则）、0043（视觉健康）、`docs/product/chinese-learn-first-design.md`（生字卡 CH-66-a/CH-73）。
+状态：已定稿 stage:dev（四维度自审通过；CH-RV-110 审核泳道于 2026-12-20 定稿，审核结论见 #4 留言，PR #4043 head 97e032a；CH-75 可开工）。依据：`docs/planning/benchmark-miniapps-2026-12-20.md` §4 第 2、3 条（真人 2026-12-20）、决定 0077（数据最小化）、0081（先学后练，第 14 条入口规则）、0043（视觉健康）、`docs/product/chinese-learn-first-design.md`（生字卡 CH-66-a/CH-73）。
 范围：只写设计与口径，不改代码。开发行 CH-75 须待本设计定稿（CH-RV-110）。第一单元先行，其余单元只换数据。
 
 ## 1. 听写
