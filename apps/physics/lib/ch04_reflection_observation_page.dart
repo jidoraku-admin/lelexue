@@ -2,6 +2,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'core/catalog.dart';
 
@@ -45,12 +46,13 @@ class _Ch04ReflectionObservationPageState
             spacing: 8,
             children: [
               for (final r in AngleRelation.values)
-                OutlinedButton(
+                LxButton.secondary(
                   key: Key('refl-rel-${r.name}'),
                   onPressed: _relation != null
                       ? null
                       : () => setState(() => _relation = r),
-                  child: Text(d.relationLabel(r)),
+                  label: d.relationLabel(r),
+                  expand: false,
                 ),
             ],
           ),
@@ -65,12 +67,13 @@ class _Ch04ReflectionObservationPageState
               spacing: 8,
               children: [
                 for (final a in d.angles)
-                  OutlinedButton(
+                  LxButton.secondary(
                     key: Key('refl-deg-$a'),
                     onPressed: _degree != null
                         ? null
                         : () => setState(() => _degree = a),
-                    child: Text(d.text('degLabel', {'deg': a})),
+                    label: d.text('degLabel', {'deg': a}),
+                    expand: false,
                   ),
               ],
             ),
@@ -115,12 +118,12 @@ class _Ch04ReflectionObservationPageState
                 }),
               ),
             ],
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('refl-compare'),
               onPressed: canCompare(_tried) && !_compared
                   ? () => setState(() => _compared = true)
                   : null,
-              child: Text(d.text('compare')),
+              label: d.text('compare'),
             ),
           ],
           if (_compared) ...[
