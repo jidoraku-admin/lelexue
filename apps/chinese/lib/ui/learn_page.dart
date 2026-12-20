@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:shared/widgets/widgets.dart' show LxButton, LxCard, LxEmptyState;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxCard, LxColors, LxEmptyState;
 
 import '../domain/lesson_learn.dart';
 import 'char_card_view.dart';
@@ -252,9 +252,17 @@ class KnowledgeCardBookPage extends StatelessWidget {
                 if (cards.length == lessons.length)
                   const LxCard(
                     key: ValueKey('cards-badge'),
-                    child: ListTile(
-                      leading: Icon(Icons.military_tech),
-                      title: Text('本单元知识卡集齐啦！'),
+                    child: Row(
+                      children: [
+                        Icon(Icons.military_tech, color: LxColors.brandStart),
+                        SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            '本单元知识卡集齐啦！',
+                            style: TextStyle(fontSize: 16),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 for (final l in cards)
