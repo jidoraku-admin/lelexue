@@ -276,8 +276,14 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     return Scaffold(
       backgroundColor: LxColors.background,
       appBar: AppBar(
-        title: const Text('乐乐学·化学'),
+        title: const Text(
+          '乐乐学·化学',
+          style: TextStyle(fontWeight: FontWeight.w800, color: LxColors.text),
+        ),
         backgroundColor: LxColors.background,
+        surfaceTintColor: LxColors.background,
+        elevation: 0,
+        scrolledUnderElevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: widget.onExit,
