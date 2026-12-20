@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:shared/widgets/widgets.dart' show LxButton;
+
 import '../domain/lesson_learn.dart';
 import 'char_card_view.dart';
 import 'lesson_art.dart';
@@ -178,28 +180,33 @@ class _LearnPageState extends State<LearnPage> {
                 Expanded(child: SingleChildScrollView(child: _body())),
                 Row(
                   children: [
-                    TextButton(
+                    LxButton.secondary(
                       key: const ValueKey('learn-prev'),
+                      label: '上一屏',
+                      expand: false,
                       onPressed: _i == 0 ? null : () => _go(_i - 1),
-                      child: const Text('上一屏'),
                     ),
-                    TextButton(
+                    const SizedBox(width: 8),
+                    LxButton.secondary(
                       key: const ValueKey('learn-skip'),
+                      label: '跳到要点',
+                      expand: false,
                       onPressed: () => _go(_count - 1),
-                      child: const Text('跳到要点'),
                     ),
                     const Spacer(),
                     if (_isSummary)
-                      ElevatedButton(
+                      LxButton.primary(
                         key: const ValueKey('learn-finish'),
+                        label: '完成',
+                        expand: false,
                         onPressed: _finish,
-                        child: const Text('完成'),
                       )
                     else
-                      ElevatedButton(
+                      LxButton.primary(
                         key: const ValueKey('learn-next'),
+                        label: '下一屏',
+                        expand: false,
                         onPressed: () => _go(_i + 1),
-                        child: const Text('下一屏'),
                       ),
                   ],
                 ),
