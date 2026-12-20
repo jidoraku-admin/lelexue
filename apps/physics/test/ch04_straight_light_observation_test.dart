@@ -6,6 +6,7 @@ import 'package:lelexue_physics/ch04_straight_light_observation.dart';
 import 'package:lelexue_physics/ch04_straight_light_observation_page.dart';
 import 'package:lelexue_physics/ch04_straight_light_series_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 void main() {
   final scenarios = parseLightScenarios(
@@ -64,13 +65,13 @@ void main() {
     expect(find.byKey(const Key('light-level-0')), findsNothing);
     await tester.tap(find.byKey(const Key('light-predict-none')));
     await tester.pump();
-    var btn = tester.widget<ElevatedButton>(
+    var btn = tester.widget<LxButton>(
       find.byKey(const Key('light-compare')),
     );
     expect(btn.onPressed, isNull);
     await tester.tap(find.byKey(const Key('light-level-2')));
     await tester.pump();
-    btn = tester.widget<ElevatedButton>(find.byKey(const Key('light-compare')));
+    btn = tester.widget<LxButton>(find.byKey(const Key('light-compare')));
     expect(btn.onPressed, isNull);
     await tester.tap(find.byKey(const Key('light-level-3')));
     await tester.pump();
