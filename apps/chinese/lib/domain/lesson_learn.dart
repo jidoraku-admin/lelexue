@@ -95,6 +95,7 @@ class LessonLearn {
     required this.title,
     required this.screens,
     required this.keyPoints,
+    this.goal,
     this.charCards = const {},
   });
 
@@ -103,6 +104,8 @@ class LessonLearn {
   final List<LearnScreen> screens;
   final List<String> keyPoints;
 
+  /// CH-76：本课学习目标「学完你能……」（原创短句，数据驱动；缺省不显示）。
+  final String? goal;
   /// 本课生字卡（字 → 卡）；没有数据的课为空，学习关回退为原来的字列表。
   final Map<String, CharCard> charCards;
 
@@ -121,6 +124,7 @@ class LessonLearn {
         LearnScreen.fromJson(s),
     ],
     keyPoints: ((j['keyPoints'] as List?) ?? const []).cast<String>(),
+    goal: _cleanGoal(j['goal']),
     charCards: {
       for (final e in ((j['charCards'] as Map?) ?? const {}).entries)
         e.key as String: CharCard.fromJson(
@@ -129,6 +133,12 @@ class LessonLearn {
         ),
     },
   );
+}
+
+String? _cleanGoal(Object? v) {
+  if (v is! String) return null;
+  final t = v.trim();
+  return t.isEmpty ? null : t;
 }
 
 /// 单元的学习数据。

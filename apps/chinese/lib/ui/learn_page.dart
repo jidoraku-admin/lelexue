@@ -90,6 +90,14 @@ class _LearnPageState extends State<LearnPage> {
             ),
           ),
           const SizedBox(height: 12),
+          if (widget.lesson.goal != null) ...[
+            Text(
+              widget.lesson.goal!,
+              key: const ValueKey('learn-goal'),
+              style: const TextStyle(fontSize: 16),
+            ),
+            const SizedBox(height: 12),
+          ],
         ],
         Text(s.text, style: const TextStyle(fontSize: 18)),
         if (widget.lesson.cardsFor(s).isNotEmpty) ...[
