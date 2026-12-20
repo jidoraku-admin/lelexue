@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' hide XpBar;
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/persistent_progress_storage.dart';
 import 'package:shared/progress/progress_pull.dart' show ProgressPullClient;
@@ -641,6 +642,20 @@ class _MathEntryState extends State<MathEntry> {
     }
   }
 
+  /// 横幅上的「当前单元」：已开放的最后一个单元（至少第 1 单元）。
+  UnitSpec _currentUnit() {
+    var cur = unitSpecFor(1)!;
+    for (final u in mathUnitManifest) {
+      if (u.unitNo > 1 && _unlocks.isUnlocked(u.unitNo, _ledger.level)) cur = u;
+    }
+    return cur;
+  }
+
+  void _openContinue() {
+    final u = _currentUnit();
+    u.unitNo == 1 ? _openUnit(u) : _openIsland(u);
+  }
+
   @override
   Widget build(BuildContext context) {
     final onExit = widget.onExit;
@@ -657,10 +672,22 @@ class _MathEntryState extends State<MathEntry> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            SubjectBanner(
+              key: const Key('math-banner'),
+              subject: 'math',
+              unitTitle: _currentUnit().entryText,
+              onContinue: () => _openContinue(),
+              mascot: const Mascot(MascotPose.cheer, size: 88),
+            ),
+            const SizedBox(height: 12),
             Text(
               '等级 ${_ledger.level}｜经验 ${_ledger.xp}',
               key: const Key('math-level'),
-              style: const TextStyle(fontSize: 16),
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                color: LxColors.text,
+              ),
             ),
             const SizedBox(height: 8),
             XpBar(progress: xpProgress(_ledger.xp, _ledger.config.xpPerLevel)),
@@ -677,6 +704,7 @@ class _MathEntryState extends State<MathEntry> {
                 leading: _unlocks.isUnlocked(u.unitNo, _ledger.level)
                     ? Icons.menu_book
                     : Icons.lock,
+                locked: !_unlocks.isUnlocked(u.unitNo, _ledger.level),
                 title: _unlocks.isUnlocked(u.unitNo, _ledger.level)
                     ? '${mathUnitLabel(u.unitNo)} ${u.title}'
                     : '${mathUnitLabel(u.unitNo)} ${u.title}（升到 ${_unlocks.levelFor(u.unitNo)} 级开放）',
