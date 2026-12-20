@@ -103,23 +103,18 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
                 alignment: cardAlignment,
                 duration: const Duration(milliseconds: 400),
                 curve: Curves.easeIn,
-                child: Container(
+                child: SizedBox(
                   width: 240,
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(
-                      color: const Color(0xFF5BA4D9),
-                      width: 2,
-                    ),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    q.prompt,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.bold,
+                  child: LxCard(
+                    padding: const EdgeInsets.all(12),
+                    outlineColor: const Color(0xFF5BA4D9),
+                    child: Text(
+                      q.prompt,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ),
