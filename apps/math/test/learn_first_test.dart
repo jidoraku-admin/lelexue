@@ -187,11 +187,11 @@ void main() {
       await tester.tap(first.first);
       await tester.pumpAndSettle();
       if (find.byKey(const Key('learn-back')).evaluate().isNotEmpty) break;
-      await tester.tap(find.text('下一题'));
+      await tapNext(tester);
       await tester.pumpAndSettle();
     }
     expect(find.byKey(const Key('learn-back')), findsOneWidget);
-    expect(find.byKey(const Key('explain-card')), findsOneWidget);
+    expect(find.byKey(const Key('feedback')), findsOneWidget);
     await _tap(tester, 'learn-back');
     expect(find.byKey(const Key('learn-screen')), findsOneWidget);
   });
