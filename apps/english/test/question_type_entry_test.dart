@@ -11,6 +11,7 @@ import 'package:lelexue_english/ui/listen_choose_page.dart';
 import 'package:lelexue_english/ui/passage_page.dart';
 import 'package:lelexue_english/ui/transform_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 // 25.3 题型页面接入：从 main.dart 进入单元地图，经「题型挑战」打开四类题型页面。
@@ -76,6 +77,9 @@ void main() {
     await tester.tap(entry);
     await waitFor(tester, find.byKey(const Key('qtype-listen_choose')));
     await tester.pumpAndSettle();
+    // 视觉 v2（EN-T-286）：共通卡片，无默认 Card/ListTile。
+    expect(find.byType(LxCard), findsWidgets);
+    expect(find.byType(ListTile), findsNothing);
 
     const pages = <String, Type>{
       'listen_choose': ListenChoosePage,
