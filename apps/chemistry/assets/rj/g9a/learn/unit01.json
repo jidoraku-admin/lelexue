@@ -5,6 +5,7 @@
   "lessons": [
     {
       "lessonId": "chemistry.g9.v1.u01.l1",
+   "illustration": "images/lessons/u01_l1.svg",
       "screens": [
         {"type": "phenomenon", "text": "小化学家看到：蜡烛受热变软流下来，凑近火焰又会越烧越短。同样是蜡烛的变化，两种有什么不一样？"},
         {"type": "card", "text": "看变化有没有生成新物质：蜡熔化只是状态变了，还是蜡；蜡燃烧后有别的物质出现，是化学变化。"},
@@ -15,6 +16,7 @@
     },
     {
       "lessonId": "chemistry.g9.v1.u01.l2",
+   "illustration": "images/lessons/u01_l2.svg",
       "screens": [
         {"type": "phenomenon", "text": "小化学家第一次走进实验室，桌上有各种瓶子和仪器。动手之前，他先问自己：怎样做才既准确又安全？"},
         {"type": "labdemo", "labId": "u1_safety", "safety": "实验前先看安全提示，不用手直接接触药品，不尝药品味道。", "text": "跟着演示认识取药、加热和仪器：按需取用药品，加热试管时液体不超过试管容积的三分之一，试管口不对着人。"},
