@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
+import 'package:shared/widgets/widgets.dart' hide XpBar;
 
 import '../learn/learn_data.dart';
 import '../mastery/mastery_rules.dart';
@@ -447,25 +448,15 @@ class _Unit01PageState extends State<Unit01Page> {
               const SizedBox(height: 8),
             ],
             if (_feedback != null) ...[
-              // 答错直接翻出讲解卡（不出失败画面，0043）；答对仍是一句话。
+              // 答错直接翻出讲解卡（不出失败画面，0043）；答对仍是一句话。v2 反馈面板（MA-50-b）。
               if (_solved)
-                Text(
-                  _feedback!,
-                  key: const Key('feedback'),
-                  style: const TextStyle(fontSize: 16),
-                )
+                FeedbackSheet.correct(
+                    key: const Key('feedback'), message: _feedback!)
               else
-                Card(
-                  key: const Key('explain-card'),
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Text(
-                      _feedback!,
-                      key: const Key('feedback'),
-                      style: const TextStyle(fontSize: 16),
-                    ),
-                  ),
-                ),
+                FeedbackSheet.explain(
+                    key: const Key('feedback'),
+                    message: _feedback!,
+                    onContinue: _next),
               const SizedBox(height: 8),
               if (!_solved &&
                   _wrongRun >= 2 &&
