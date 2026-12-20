@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'beaker_fix_animation.dart';
 import 'guide_beaker_states.dart';
@@ -11,8 +12,11 @@ class U1SafetyPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('U1 实验安全讲解')),
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: 'U1 实验安全讲解',
+      phase: 0,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: const [
