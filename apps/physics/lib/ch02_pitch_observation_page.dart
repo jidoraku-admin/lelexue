@@ -8,6 +8,7 @@ import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'ch02_pitch_observation.dart';
 import 'story/race_story.dart' show StorySegment;
@@ -155,10 +156,11 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
           '${PhysicsCatalog.current.unit(2).title}$hubTitleJoiner${_ui['titleSuffix'] ?? ''}',
         ),
         actions: [
-          TextButton(
+          LxButton.secondary(
             key: const Key('echo-story-open'),
             onPressed: _openStory,
-            child: Text(_ui['storyButton'] as String? ?? ''),
+            label: _ui['storyButton'] as String? ?? '',
+            expand: false,
           ),
         ],
       ),
@@ -208,10 +210,11 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
           spacing: 8,
           children: [
             for (final p in PitchPrediction.values)
-              OutlinedButton(
+              LxButton.secondary(
                 key: Key('pitch-predict-${p.name}'),
                 onPressed: _predicted ? null : () => _predict(p),
-                child: Text(_t(p.textKey)),
+                label: _t(p.textKey),
+                expand: false,
               ),
           ],
         ),
@@ -253,19 +256,19 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
             ),
           ),
           const SizedBox(height: 16),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('pitch-compare'),
             onPressed: _canCompare ? () => _compare(s) : null,
-            child: Text(_t('compare')),
+            label: _t('compare'),
           ),
           if (_compared) ...[
             const SizedBox(height: 12),
             Text(s.conclusion(_prediction!, _ui)),
             const SizedBox(height: 12),
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('pitch-next'),
               onPressed: () => _next(all),
-              child: Text(_t(_index + 1 < all.length ? 'next' : 'finish')),
+              label: _t(_index + 1 < all.length ? 'next' : 'finish'),
             ),
           ],
         ],

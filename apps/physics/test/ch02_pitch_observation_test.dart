@@ -10,6 +10,7 @@ import 'package:lelexue_physics/ch02_pitch_observation_page.dart';
 import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/widgets/widgets.dart';
 
 String _source() =>
     File('assets/pep/g8a/data/ch02-pitch-observation.json').readAsStringSync();
@@ -218,18 +219,18 @@ void main() {
         await tester.pump();
 
         final compare = find.byKey(const Key('pitch-compare'));
-        expect(tester.widget<ElevatedButton>(compare).onPressed, isNull);
+        expect(tester.widget<LxButton>(compare).onPressed, isNull);
         final slider = tester.widget<Slider>(
           find.byKey(const Key('pitch-slider')),
         );
         slider.onChanged!(s.minLevel.toDouble());
         await tester.pump();
-        expect(tester.widget<ElevatedButton>(compare).onPressed, isNull);
+        expect(tester.widget<LxButton>(compare).onPressed, isNull);
         tester.widget<Slider>(find.byKey(const Key('pitch-slider'))).onChanged!(
           s.maxLevel.toDouble(),
         );
         await tester.pump();
-        expect(tester.widget<ElevatedButton>(compare).onPressed, isNotNull);
+        expect(tester.widget<LxButton>(compare).onPressed, isNotNull);
 
         await tester.ensureVisible(compare);
         await tester.pumpAndSettle();
