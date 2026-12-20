@@ -194,6 +194,36 @@ void main() {
     expect(find.text('再试一次'), findsOneWidget);
   });
 
+  test('HttpLinkedStudentsSource：带会话头，解析名单，403 抛 forbidden', () async {
+    late http.Request seen;
+    final ok = HttpLinkedStudentsSource(
+      baseUrl: '/api/identity',
+      tokenProvider: () => 'tok',
+      client: MockClient((req) async {
+        seen = req;
+        return http.Response(
+            '[{"userId":"s1","loginName":"小明"},{"userId":"s2","loginName":"小红"}]',
+            200,
+            headers: const {'content-type': 'application/json; charset=utf-8'});
+      }),
+    );
+    final l = await ok.list('p1');
+    expect(l.map((e) => e.userId), ['s1', 's2']);
+    expect(l.first.nickname, '小明');
+    expect(seen.url.path, '/api/identity/parents/p1/students');
+    expect(seen.headers['X-Lelexue-Session-Token'], 'tok');
+
+    final denied = HttpLinkedStudentsSource(
+      baseUrl: '/api/identity',
+      tokenProvider: () => 'tok',
+      client: MockClient((_) async => http.Response('', 403)),
+    );
+    await expectLater(
+        denied.list('other'),
+        throwsA(isA<GrowthAccessException>()
+            .having((e) => e.forbidden, 'forbidden', isTrue)));
+  });
+
   test('HttpMasterySummarySource：带令牌与 userId，200 解析，403 抛 forbidden', () async {
     late http.Request seen;
     final ok = HttpMasterySummarySource(

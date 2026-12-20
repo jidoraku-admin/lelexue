@@ -78,7 +78,11 @@ class HubApp extends StatelessWidget {
             builder: (_) => GrowthPage(
               auth: auth,
               catalog: growthCatalog,
-              students: growthStudents,
+              students: growthStudents ??
+                  HttpLinkedStudentsSource(
+                    baseUrl: _identityBaseUrl,
+                    tokenProvider: () => auth.session?.sessionToken,
+                  ),
               source: growthSource ??
                   HttpMasterySummarySource(
                     baseUrl: dataPlatformBaseUrl,

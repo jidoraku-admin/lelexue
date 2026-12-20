@@ -45,6 +45,41 @@ abstract class LinkedStudentsSource {
   Future<List<LinkedStudent>> list(String parentUserId);
 }
 
+/// 经身份服务读取名下学生（S-51-b）：GET baseUrl/parents/家长ID/students。
+/// 服务端只返回 userId 与 loginName；loginName 作昵称显示，不取其他个人信息。
+class HttpLinkedStudentsSource implements LinkedStudentsSource {
+  HttpLinkedStudentsSource({
+    required this.baseUrl,
+    required this.tokenProvider,
+    http.Client? client,
+  }) : _client = client ?? http.Client();
+
+  final String baseUrl;
+  final String? Function() tokenProvider;
+  final http.Client _client;
+
+  @override
+  Future<List<LinkedStudent>> list(String parentUserId) async {
+    final token = tokenProvider();
+    final res = await _client.get(
+      Uri.parse(
+          '$baseUrl/parents/${Uri.encodeComponent(parentUserId)}/students'),
+      headers: {if (token != null) 'X-Lelexue-Session-Token': token},
+    );
+    if (res.statusCode != 200) throw GrowthAccessException(res.statusCode);
+    final body = jsonDecode(utf8.decode(res.bodyBytes));
+    if (body is! List) throw const GrowthAccessException(502);
+    return [
+      for (final e in body)
+        if (e is Map && e['userId'] is String)
+          LinkedStudent(
+            userId: e['userId'] as String,
+            nickname: (e['loginName'] as String?) ?? '',
+          ),
+    ];
+  }
+}
+
 /// 经 HTTP 读取汇总；带会话令牌，403 由服务端按令牌判定。
 class HttpMasterySummarySource implements MasterySummarySource {
   HttpMasterySummarySource({
