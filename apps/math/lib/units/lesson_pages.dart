@@ -409,12 +409,7 @@ class _LessonStepsPageState extends State<LessonStepsPage> {
     final hasLearn = widget.learn != null;
     final practiceOpen = !hasLearn || _isLearned || widget.unlockAll;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          '第 ${lesson.lessonNo} 课 ${lesson.name}',
-          style: const TextStyle(fontWeight: FontWeight.w800),
-        ),
-      ),
+      appBar: mathAppBar('第 ${lesson.lessonNo} 课 ${lesson.name}'),
       body: MathContentWidth(
         child: ListView(
           padding: const EdgeInsets.all(16),
