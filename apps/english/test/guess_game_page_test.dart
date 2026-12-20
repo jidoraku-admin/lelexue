@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('20 个问题：有玩法说明，候选词默认收起，可以提问', (tester) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(home: GuessGamePage(assetPath: 'assets/data/pep/unit1.json')),
     );
