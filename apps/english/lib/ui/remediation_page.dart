@@ -100,7 +100,10 @@ class _RemediationPageState extends State<RemediationPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          LinearProgressIndicator(value: (_index + 1) / _questions.length),
+          LessonProgressBar(
+            subject: 'english',
+            ratio: (_index + 1) / _questions.length,
+          ),
           const SizedBox(height: 8),
           Text(
             '第 ${_index + 1} / ${_questions.length} 题',
