@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'lx_loading_view.dart';
 import '../data/progress_store.dart';
 import '../data/unit_index.dart';
 import '../data/unit_repository.dart';
@@ -42,7 +43,7 @@ class _ParentOverviewPageState extends State<ParentOverviewPage> {
             return const Center(child: Text('加载失败，请稍后再试'));
           }
           if (!snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
+            return const LxLoadingView();
           }
           return ListView(
             padding: const EdgeInsets.all(16),

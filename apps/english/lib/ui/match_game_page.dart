@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart' as kit;
 import 'package:shared/widgets/widgets.dart';
 
+import 'lx_loading_view.dart';
 import '../data/speech_player.dart';
 import 'word_icon.dart';
 import '../data/unit_repository.dart';
@@ -94,7 +95,7 @@ class _MatchGamePageState extends State<MatchGamePage> {
             return Center(child: Text('加载失败：${snapshot.error}'));
           }
           if (!snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
+            return const LxLoadingView();
           }
           final unit = snapshot.data!;
           if (_engine == null) _start(unit);

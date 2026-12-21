@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'lx_loading_view.dart';
 import '../data/unit_repository.dart';
 import '../domain/unit.dart';
 
@@ -41,7 +42,7 @@ class _CoverWordPageState extends State<CoverWordPage> {
             return Center(child: Text('加载失败：${snapshot.error}'));
           }
           if (!snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
+            return const LxLoadingView();
           }
           final words = snapshot.data!.words;
           return Column(

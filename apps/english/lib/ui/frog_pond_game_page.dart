@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'lx_loading_view.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
 import '../domain/encouragement.dart';
@@ -119,7 +120,7 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
             return Center(child: Text('加载失败：${snapshot.error}'));
           }
           if (!snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
+            return const LxLoadingView();
           }
           final unit = snapshot.data!;
           final round = _round;
