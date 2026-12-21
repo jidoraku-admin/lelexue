@@ -420,7 +420,7 @@ class _LevelPageState extends State<LevelPage> {
               child: Text(
                 '这个知识点连续错了两题，先把讲解再看一遍，后面的题会简单一些。',
                 key: ValueKey('difficulty-explain'),
-                style: TextStyle(fontSize: 14, color: Colors.deepOrange),
+                style: TextStyle(fontSize: 14, color: LxColors.brandEdge),
               ),
             ),
           if (run.feedback != null && !run.lastCorrect) _wrongCards(q),
@@ -436,7 +436,7 @@ class _LevelPageState extends State<LevelPage> {
               child: Text(
                 '没关系，慢慢来，这一题给你一个小提示。',
                 key: ValueKey('assist-encourage'),
-                style: TextStyle(fontSize: 14, color: Colors.teal),
+                style: TextStyle(fontSize: 14, color: LxColors.correct),
               ),
             ),
           if (run.hintUsedOnCurrent || run.assistedHint)
