@@ -88,10 +88,15 @@ class _ConceptPlayerState extends State<ConceptPlayer> {
           SizedBox(height: 220, child: StoryShotView(shot: shot)),
           Align(
             alignment: Alignment.centerRight,
-            child: TextButton(
-              key: const Key('concept-skip'),
-              onPressed: () => _finish(true),
-              child: const CommonText('conceptSkip'),
+            child: FutureBuilder<String>(
+              future: loadCommonText('conceptSkip'),
+              initialData: CommonText.cached?['conceptSkip'] ?? '',
+              builder: (context, s) => LxButton.secondary(
+                key: const Key('concept-skip'),
+                onPressed: () => _finish(true),
+                label: s.data ?? '',
+                expand: false,
+              ),
             ),
           ),
         ],
