@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/account_lifecycle.dart';
 import '../domain/student_accounts.dart';
@@ -119,6 +120,7 @@ class _StudentAdminPageState extends State<StudentAdminPage> {
       return;
     }
     var confirmName = '';
+    final confirmCtrl = TextEditingController();
     if (a == LifecycleAction.delete) {
       final ok = await showDialog<bool>(
         context: context,
@@ -128,8 +130,11 @@ class _StudentAdminPageState extends State<StudentAdminPage> {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text('注销后无法恢复，本机学习数据将被清除。请输入该学生的登录名确认。'),
-              TextField(
+              const SizedBox(height: 12),
+              LxTextField(
                 key: const Key('lifecycleConfirmName'),
+                controller: confirmCtrl,
+                hint: '学生登录名',
                 onChanged: (v) => confirmName = v,
               ),
             ],
@@ -185,16 +190,17 @@ class _StudentAdminPageState extends State<StudentAdminPage> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            TextField(
+            LxTextField(
               key: const Key('studentAdminName'),
               controller: _name,
-              decoration: const InputDecoration(labelText: '学生登录名'),
+              hint: '学生登录名',
             ),
-            TextField(
+            const SizedBox(height: 12),
+            LxTextField(
               key: const Key('studentAdminPassword'),
               controller: _password,
               obscureText: true,
-              decoration: const InputDecoration(labelText: '口令（6–32 位）'),
+              hint: '口令（6–32 位）',
             ),
             const SizedBox(height: 16),
             if (_message != null)
