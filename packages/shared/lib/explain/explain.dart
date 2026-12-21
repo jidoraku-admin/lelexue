@@ -1,0 +1,166 @@
+/// 通用讲解数据（S-63-c，决定 0082、0083、0003/0012）。
+/// 每课一份讲解脚本（是什么/为什么/演示三问）＋片段清单（clip manifest）＋可选互动演示。
+/// 本文件不含任何一科、任何一课的内容；课只是数据。教材内容只写提要，不放原文。
+library explain;
+
+/// 讲解脚本的三问文字，也是缺片时的文字讲解兜底。
+class ExplainScript {
+  const ExplainScript(
+      {required this.what, required this.why, required this.demo});
+  final String what;
+  final String why;
+  final String demo;
+
+  static ExplainScript? tryFromJson(Object? raw) {
+    if (raw is! Map) return null;
+    final what = raw['what'], why = raw['why'], demo = raw['demo'];
+    if (what is! String || why is! String || demo is! String) return null;
+    if (what.trim().isEmpty || why.trim().isEmpty || demo.trim().isEmpty) {
+      return null;
+    }
+    return ExplainScript(what: what, why: why, demo: demo);
+  }
+
+  List<MapEntry<String, String>> get sections =>
+      [MapEntry('是什么', what), MapEntry('为什么', why), MapEntry('演示', demo)];
+}
+
+/// 片段清单里的一条。字段与各科 explain-videos.md 一致：
+/// lessonId、scriptPath、videoPath、durationSec、reviewedBy、reviewedAt。
+class ExplainClip {
+  const ExplainClip({
+    required this.id,
+    required this.lessonId,
+    required this.scriptPath,
+    required this.videoPath,
+    required this.duration,
+    this.reviewedBy,
+    this.reviewedAt,
+    this.captions = const [],
+  });
+
+  final String id;
+  final String lessonId;
+  final String scriptPath;
+
+  /// 成片资源路径；为空表示还没出片（占位）。
+  final String videoPath;
+  final Duration duration;
+  final String? reviewedBy;
+  final DateTime? reviewedAt;
+
+  /// 配音文本（分段）。
+  final List<String> captions;
+
+  /// 「成片每条须人看」：没有人看签名与时间的片不得上线播放。
+  bool get isReviewed =>
+      (reviewedBy?.trim().isNotEmpty ?? false) && reviewedAt != null;
+
+  /// 可播放：有成片路径且已人看通过。
+  bool get isPlayable => videoPath.trim().isNotEmpty && isReviewed;
+
+  static ExplainClip? tryFromJson(Object? raw) {
+    if (raw is! Map) return null;
+    try {
+      final at = raw['reviewedAt'];
+      return ExplainClip(
+        id: (raw['id'] ?? raw['lessonId']) as String,
+        lessonId: raw['lessonId'] as String,
+        scriptPath: (raw['scriptPath'] as String?) ?? '',
+        videoPath: (raw['videoPath'] as String?) ?? '',
+        duration:
+            Duration(seconds: ((raw['durationSec'] as num?) ?? 0).toInt()),
+        reviewedBy: raw['reviewedBy'] as String?,
+        reviewedAt: at is String ? DateTime.tryParse(at) : null,
+        captions: [
+          for (final c in (raw['captions'] as List? ?? const [])) c as String
+        ],
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
+/// 互动演示的引用：模板名＋填空数据。模板名见 `ExplainTemplates`。
+class ExplainDemoSpec {
+  const ExplainDemoSpec({required this.template, required this.data});
+  final String template;
+  final Map<String, dynamic> data;
+
+  static ExplainDemoSpec? tryFromJson(Object? raw) {
+    if (raw is! Map) return null;
+    final t = raw['template'], d = raw['data'];
+    if (t is! String || d is! Map) return null;
+    return ExplainDemoSpec(template: t, data: Map<String, dynamic>.from(d));
+  }
+}
+
+/// 一课的讲解：脚本＋片段（可多条）＋互动演示（可无）。
+class ExplainLesson {
+  const ExplainLesson({
+    required this.lessonId,
+    required this.title,
+    required this.script,
+    this.clips = const [],
+    this.demo,
+  });
+  final String lessonId;
+  final String title;
+  final ExplainScript script;
+  final List<ExplainClip> clips;
+  final ExplainDemoSpec? demo;
+
+  /// 第一条可播放的片；没有则 null（播放器走文字兜底）。
+  ExplainClip? get playableClip {
+    for (final c in clips) {
+      if (c.isPlayable) return c;
+    }
+    return null;
+  }
+
+  static ExplainLesson? tryFromJson(Object? raw) {
+    if (raw is! Map) return null;
+    try {
+      final script = ExplainScript.tryFromJson(raw['script']);
+      if (script == null) return null;
+      return ExplainLesson(
+        lessonId: raw['lessonId'] as String,
+        title: raw['title'] as String,
+        script: script,
+        clips: [
+          for (final c in (raw['clips'] as List? ?? const []))
+            if (ExplainClip.tryFromJson(c) case final clip?) clip
+        ],
+        demo: ExplainDemoSpec.tryFromJson(raw['demo']),
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
+/// 一科一册的讲解清单：`{schema, subject, lessons:[...]}`。坏条目跳过，不抛错。
+class ExplainManifest {
+  const ExplainManifest({required this.subject, required this.lessons});
+  final String subject;
+  final List<ExplainLesson> lessons;
+
+  static ExplainManifest? tryFromJson(Object? raw) {
+    if (raw is! Map || raw['subject'] is! String) return null;
+    final seen = <String>{};
+    final lessons = <ExplainLesson>[];
+    for (final e in (raw['lessons'] as List? ?? const [])) {
+      final l = ExplainLesson.tryFromJson(e);
+      if (l != null && seen.add(l.lessonId)) lessons.add(l);
+    }
+    return ExplainManifest(subject: raw['subject'] as String, lessons: lessons);
+  }
+
+  ExplainLesson? lesson(String lessonId) {
+    for (final l in lessons) {
+      if (l.lessonId == lessonId) return l;
+    }
+    return null;
+  }
+}
