@@ -206,7 +206,7 @@ class _CornerPainter extends CustomPainter {
     final o = Offset(20, size.height - 10);
     final p = Paint()
       ..strokeWidth = 3
-      ..color = const Color(0xFF1565C0);
+      ..color = LxColors.brandEdge;
     canvas.drawLine(o, o + const Offset(120, 0), p);
     final r = deg * math.pi / 180;
     canvas.drawLine(o, o + Offset(120 * math.cos(r), -120 * math.sin(r)), p);
@@ -257,9 +257,9 @@ class _FractionStripState extends State<FractionStrip> {
                     height: 48,
                     decoration: BoxDecoration(
                       color: _filled.contains(i)
-                          ? const Color(0xFFFFB300)
-                          : const Color(0xFFEEEEEE),
-                      border: Border.all(),
+                          ? LxColors.sun
+                          : LxColors.starOff,
+                      border: Border.all(color: LxColors.outline, width: 1.5),
                     ),
                   ),
                 ),
