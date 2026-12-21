@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/english_assets.dart';
 
@@ -194,10 +195,10 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
           ),
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: TextButton(
+            child: LxButton.secondary(
               key: const Key('story-skip-segment'),
+              label: '跳过本段',
               onPressed: () => _advance(p.skipSegment),
-              child: const Text('跳过本段'),
             ),
           ),
         ],
@@ -218,10 +219,10 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
             style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
-          FilledButton(
+          LxButton.primary(
             key: const Key('story-break-practice'),
+            label: '去练习',
             onPressed: () => Navigator.of(context).maybePop(),
-            child: const Text('去练习'),
           ),
         ],
       ),
@@ -239,17 +240,17 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
             spacing: 8,
             children: [
               for (var i = 0; i < p.segments.length; i++)
-                OutlinedButton(
+                LxButton.secondary(
                   key: Key('story-replay-$i'),
+                  label: '重看：${p.segments[i].title}',
                   onPressed: () => _advance(() => p.replaySegment(i)),
-                  child: Text('重看：${p.segments[i].title}'),
                 ),
             ],
           ),
           const SizedBox(height: 12),
-          FilledButton(
+          LxButton.primary(
+            label: '返回',
             onPressed: () => Navigator.of(context).maybePop(),
-            child: const Text('返回'),
           ),
         ],
       ),
