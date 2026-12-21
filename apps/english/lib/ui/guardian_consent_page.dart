@@ -70,13 +70,19 @@ class _GuardianConsentPageState extends State<GuardianConsentPage> {
         child: Column(
           children: [
             const Text('同意后，孩子才会开始记录学习数据。你可以随时撤回。'),
-            CheckboxListTile(
-              key: const Key('consentCheck'),
-              value: _confirmed,
-              onChanged: _busy
-                  ? null
-                  : (v) => setState(() => _confirmed = v ?? false),
-              title: const Text('我是孩子的监护人，同意收集并使用其学习数据'),
+            LxCard(
+              padding: EdgeInsets.zero,
+              child: Material(
+                type: MaterialType.transparency,
+                child: CheckboxListTile(
+                  key: const Key('consentCheck'),
+                  value: _confirmed,
+                  onChanged: _busy
+                      ? null
+                      : (v) => setState(() => _confirmed = v ?? false),
+                  title: const Text('我是孩子的监护人，同意收集并使用其学习数据'),
+                ),
+              ),
             ),
             LxTextField(
               key: const Key('consentPassword'),
