@@ -657,27 +657,11 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         _button(
           '看动画 · ${spec.title}',
           () => Builder(
-            builder: (ctx) => Scaffold(
-              backgroundColor: LxColors.background,
-              appBar: AppBar(
-                title: Text(
-                  spec.title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    color: LxColors.text,
-                  ),
-                ),
-                backgroundColor: LxColors.background,
-                surfaceTintColor: LxColors.background,
-                elevation: 0,
-                scrolledUnderElevation: 0,
-                automaticallyImplyLeading: false,
-                leading: LxIconButton(
-                  icon: Icons.arrow_back_rounded,
-                  tooltip: '返回',
-                  onPressed: () => Navigator.of(ctx).maybePop(),
-                ),
-              ),
+            builder: (ctx) => LessonScaffold(
+              subject: 'chemistry',
+              title: spec.title,
+              phase: 0,
+              onClose: () => Navigator.of(ctx).maybePop(),
               body: UnitAnimation(
                 spec: spec,
                 onFinished: () => Navigator.of(ctx).maybePop(),
