@@ -83,7 +83,10 @@ class _LearnPageState extends State<LearnPage> {
               key: const Key('learn-goal'),
               color: LxColors.correctBg,
               padding: const EdgeInsets.all(12),
-              child: Text(widget.lesson.goal!),
+              child: Text(
+                widget.lesson.goal!,
+                style: const TextStyle(color: LxColors.text),
+              ),
             ),
             const SizedBox(height: 12),
           ],
@@ -188,7 +191,11 @@ class _LearnPageState extends State<LearnPage> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('再想想，我们回去再看一眼。', key: Key('learn-check-wrong')),
+            const Text(
+              '再想想，我们回去再看一眼。',
+              key: Key('learn-check-wrong'),
+              style: TextStyle(color: LxColors.error),
+            ),
             LxButton.secondary(
               key: const Key('learn-replay'),
               label: '回看对应的一屏',
@@ -198,7 +205,11 @@ class _LearnPageState extends State<LearnPage> {
           ],
         ),
       if (_picked == c.answer)
-        const Text('答对了。', key: Key('learn-check-right')),
+        const Text(
+          '答对了。',
+          key: Key('learn-check-right'),
+          style: TextStyle(color: LxColors.correct),
+        ),
     ];
   }
 
@@ -285,9 +296,13 @@ class KnowledgeAlbumPage extends StatelessWidget {
                   children: [
                     Text(
                       titleOf(l.shortId),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: LxColors.text,
+                      ),
                     ),
-                    for (final k in l.keyPoints) Text('· $k'),
+                    for (final k in l.keyPoints)
+                      Text('· $k', style: const TextStyle(color: LxColors.text)),
                   ],
                 ),
               ),
