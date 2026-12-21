@@ -63,15 +63,16 @@ class _TransformCardState extends State<TransformCard> {
         onChanged: (_) => setState(() {}),
       ),
     ),
-    ElevatedButton(
+    LxButton.primary(
       key: const Key('tf-submit'),
+      label: '提交',
+      expand: false,
       onPressed: _submitted || _controller.text.trim().isEmpty
           ? null
           : () {
               setState(() => _submitted = true);
               widget.onSubmitText?.call(_controller.text);
             },
-      child: const Text('提交'),
     ),
   ];
 
@@ -102,15 +103,16 @@ class _TransformCardState extends State<TransformCard> {
                 : () => setState(_chosen.removeLast),
             child: const Text('撤回'),
           ),
-          ElevatedButton(
+          LxButton.primary(
             key: const Key('tf-submit'),
+            label: '提交',
+            expand: false,
             onPressed: _submitted || _chosen.length != tokens.length
                 ? null
                 : () {
                     setState(() => _submitted = true);
                     widget.onSubmitSequence?.call(List.of(_chosen));
                   },
-            child: const Text('提交'),
           ),
         ],
       ),

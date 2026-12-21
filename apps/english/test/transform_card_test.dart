@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/transform_card.dart';
+import 'package:shared/widgets/widgets.dart';
 
 void main() {
   testWidgets('文本型：空输入不能提交，输入后只提交一次', (tester) async {
@@ -19,9 +20,7 @@ void main() {
     expect(find.text('I like apples.'), findsOneWidget);
     expect(find.text('改成否定句'), findsOneWidget);
     expect(
-      tester
-          .widget<ElevatedButton>(find.byKey(const Key('tf-submit')))
-          .onPressed,
+      tester.widget<LxButton>(find.byKey(const Key('tf-submit'))).onPressed,
       isNull,
     );
     await tester.enterText(
@@ -55,9 +54,7 @@ void main() {
     await tester.tap(find.byKey(const Key('tf-token-c')));
     await tester.pump();
     expect(
-      tester
-          .widget<ElevatedButton>(find.byKey(const Key('tf-submit')))
-          .onPressed,
+      tester.widget<LxButton>(find.byKey(const Key('tf-submit'))).onPressed,
       isNull,
     );
     await tester.tap(find.byKey(const Key('tf-undo')));
