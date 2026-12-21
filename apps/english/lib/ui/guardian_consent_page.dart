@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/guardian_consent.dart';
 
@@ -86,10 +87,10 @@ class _GuardianConsentPageState extends State<GuardianConsentPage> {
             const SizedBox(height: 16),
             if (_message != null)
               Text(_message!, key: const Key('consentError')),
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('consentSubmit'),
+              label: '确认同意',
               onPressed: _busy || !_confirmed ? null : _submit,
-              child: const Text('确认同意'),
             ),
           ],
         ),
