@@ -109,7 +109,7 @@ class _RecipePageState extends State<RecipePage> {
       children: [
         LxCard(child: Text(r.intro, key: const Key('recipe-intro'))),
         const SizedBox(height: 12),
-        const Text('选一档（自选，不排名）：'),
+        const Text('选一档（自选，不排名）：', style: TextStyle(color: LxColors.text)),
         const SizedBox(height: 8),
         for (final t in RecipeTier.values)
           Padding(
@@ -161,7 +161,11 @@ class _RecipePageState extends State<RecipePage> {
             ),
           ),
         if (_downgraded)
-          const Text('已为你换成标准档，提示已打开，慢慢来。', key: Key('recipe-downgraded')),
+          const Text(
+            '已为你换成标准档，提示已打开，慢慢来。',
+            key: Key('recipe-downgraded'),
+            style: TextStyle(color: LxColors.text),
+          ),
         if (_message != null)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
@@ -195,7 +199,11 @@ class _RecipePageState extends State<RecipePage> {
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
-        const Text('你刚才用到的道理：', key: Key('recipe-takeaway-title')),
+        const Text(
+          '你刚才用到的道理：',
+          key: Key('recipe-takeaway-title'),
+          style: TextStyle(color: LxColors.text),
+        ),
         for (final p in points)
           Padding(padding: const EdgeInsets.only(top: 6), child: Text('· $p')),
         const SizedBox(height: 16),
