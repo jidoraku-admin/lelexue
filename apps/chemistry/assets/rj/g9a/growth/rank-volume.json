@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "subject": "chemistry",
+  "edition": "rj",
+  "volume": {
+    "volumeId": "chemistry.pep.g9a",
+    "subject": "chemistry",
+    "edition": "rj",
+    "grade": 9,
+    "term": "a",
+    "titleId": "xiucai",
+    "finishSegments": 4,
+    "unitGains": {
+      "u01": 55,
+      "u02": 70,
+      "u03": 65,
+      "u04": 65,
+      "u05": 60,
+      "u06": 65,
+      "u07": 40
+    },
+    "finishBonus": 60
+  },
+  "_说明": "本册在共通 rank-ladder.json 的 volumes 中追加的一行（growth-spine §6.2）；只增不扣。预算 4×120=480，Σ unitGains+finishBonus 必须等于预算。"
+}
