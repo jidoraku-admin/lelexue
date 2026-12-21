@@ -83,15 +83,21 @@ class _Ch06DensityObservationPageState
   @override
   Widget build(BuildContext context) {
     if (_error != null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(_title)),
+      return LessonScaffold(
+        subject: 'physics',
+        title: _title,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: const Center(child: LevelLoadFailedText()),
       );
     }
     final d = _data;
     if (d == null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(_title)),
+      return LessonScaffold(
+        subject: 'physics',
+        title: _title,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -174,8 +180,11 @@ class _Ch06DensityObservationPageState
         Text(d.text('takeaway')),
       ]);
     }
-    return Scaffold(
-      appBar: AppBar(title: Text(_title)),
+    return LessonScaffold(
+      subject: 'physics',
+      title: _title,
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(padding: const EdgeInsets.all(16), children: children),
     );
   }
