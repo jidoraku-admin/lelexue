@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/phonics_split.dart';
 
@@ -9,7 +10,7 @@ class PhonicsSplitView extends StatelessWidget {
   final List<PhonicsPart> parts;
 
   static const _colors = [
-    Color(0xFFD32F2F),
+    LxColors.error,
     Color(0xFF1565C0),
     Color(0xFF2E7D32),
     Color(0xFFEF6C00),
@@ -27,7 +28,10 @@ class PhonicsSplitView extends StatelessWidget {
         children: [
           for (final p in parts)
             if (p.isSeparator)
-              Text(p.letters, style: const TextStyle(fontSize: 22))
+              Text(
+                p.letters,
+                style: const TextStyle(fontSize: 22, color: LxColors.text),
+              )
             else
               _cell(p, _colors[i++ % _colors.length]),
         ],
