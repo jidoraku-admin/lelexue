@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
+import 'package:shared/widgets/widgets.dart' show LxColors;
 
 final AnimationKey shishiGuideKey = AnimationKey('math.guide.shishi');
 
@@ -19,14 +20,11 @@ Duration shishiHoldOf(ShishiState s) => switch (s) {
   ShishiState.wrong => const Duration(milliseconds: 2500),
 };
 
-const Color _lampOn = Color(0xFFFFD23C);
 const Color _lampDim = Color(0xFF3C7882);
-const Color _lampIdle = Color(0xFF46BEBE);
-const Color _navy = Color(0xFF233246);
 
 Color shishiLampColor(ShishiState s) => switch (s) {
-  ShishiState.idle => _lampIdle,
-  ShishiState.hint || ShishiState.cheer => _lampOn,
+  ShishiState.idle => LxColors.subjectColor('math'),
+  ShishiState.hint || ShishiState.cheer => LxColors.sun,
   ShishiState.wrong => _lampDim,
 };
 
@@ -146,10 +144,10 @@ class _ShishiGuideState extends State<ShishiGuide>
             key: const Key('shishi-caption'),
             margin: const EdgeInsets.only(top: 8),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            color: _navy,
+            color: LxColors.text,
             child: Text(
               widget.caption!,
-              style: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 24),
+              style: TextStyle(color: LxColors.background, fontSize: 24),
             ),
           ),
       ],
