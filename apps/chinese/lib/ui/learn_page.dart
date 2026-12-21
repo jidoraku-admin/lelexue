@@ -5,7 +5,6 @@ import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton, LxCa
 import '../domain/lesson_learn.dart';
 import 'char_card_view.dart';
 import 'lesson_art.dart';
-import 'lx_app_bar.dart';
 
 /// CH-66-b：每课「学习关」。一屏只做一件事，可上一屏、下一屏、跳过；
 /// 小检查答错重放对应屏，第二次答错也放行（不卡人）；末屏为本课要点，点「完成」才算学完。
@@ -247,8 +246,11 @@ class KnowledgeCardBookPage extends StatelessWidget {
       for (final l in lessons)
         if (learned(l.lesson)) l,
     ];
-    return Scaffold(
-      appBar: lxAppBar(title: '知识卡册'),
+    return LessonScaffold(
+      subject: 'chinese',
+      title: '知识卡册',
+      phase: 0,
+      onClose: () => Navigator.maybeOf(context)?.maybePop(),
       body: cards.isEmpty
           ? const LxEmptyState(
               key: ValueKey('cards-empty'),
