@@ -301,6 +301,7 @@ class _MathEntryState extends State<MathEntry> {
             onLearned: _markLearned,
             wrongIds: (l) => _wrongBook[learnLessonId(l)] ?? const {},
             onRecycle: _openRecycle,
+            storyFilm: spec.storyFilm,
           ),
         ),
       ),
