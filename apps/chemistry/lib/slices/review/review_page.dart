@@ -91,10 +91,14 @@ class _ReviewPageState extends State<ReviewPage> {
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
+                  color: LxColors.text,
                 ),
               ),
               const SizedBox(height: 4),
-              Text(q.explanation),
+              Text(
+                q.explanation,
+                style: const TextStyle(color: LxColors.textSecondary),
+              ),
               if (selected != q.answerIndex) ...[
                 const SizedBox(height: 4),
                 Text(
