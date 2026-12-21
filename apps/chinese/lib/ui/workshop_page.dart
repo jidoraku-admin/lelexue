@@ -3,7 +3,7 @@
 // 收尾给一句「你刚才用到的道理」。不用倒计时、扣血、公开排行（0043 视觉健康）。
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show ChoiceState, ChoiceTile, LxButton, LxCard;
+import 'package:shared/widgets/widgets.dart' show ChoiceState, ChoiceTile, LxButton, LxCard, LxIconButton;
 
 import 'lx_app_bar.dart';
 
@@ -95,8 +95,8 @@ class _WorkshopPageState extends State<WorkshopPage> {
         title: '汉字工坊 · ${widget.lessonTitle}',
         leading: widget.onExit == null
             ? null
-            : IconButton(
-                icon: const Icon(Icons.arrow_back),
+            : LxIconButton(
+                icon: Icons.arrow_back,
                 tooltip: '返回',
                 onPressed: widget.onExit,
               ),
