@@ -160,7 +160,7 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
                     _toast ?? '',
                     key: const ValueKey('pond-toast'),
                     style: theme.textTheme.titleLarge?.copyWith(
-                      color: Colors.deepOrange,
+                      color: LxColors.brandEdge,
                     ),
                   ),
                 ),
@@ -272,7 +272,7 @@ class _LilyPad extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: wrong ? Colors.grey.shade300 : const Color(0xFF7CC36E),
+      color: wrong ? LxColors.starOff : LxColors.correct,
       shape: const StadiumBorder(
         side: BorderSide(color: LxColors.tileEdge, width: 2),
       ),
