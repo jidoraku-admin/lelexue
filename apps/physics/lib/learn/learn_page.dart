@@ -129,10 +129,11 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                 Expanded(child: SingleChildScrollView(child: _body(s, tx))),
                 Row(
                   children: [
-                    TextButton(
+                    LxButton.secondary(
                       key: const Key('learn-prev'),
                       onPressed: _i > 0 ? () => _go(_i - 1) : null,
-                      child: Text(tx['prev']),
+                      label: tx['prev'],
+                      expand: false,
                     ),
                     const Spacer(),
                     if (isLast)
