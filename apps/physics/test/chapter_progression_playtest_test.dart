@@ -37,6 +37,10 @@ class _HubBundle extends CachingAssetBundle {
 
 void main() {
   testWidgets('全对学生：第一章 Boss 通过 → 第二章开放；重进入口保留', (t) async {
+    // 外框改共通 LessonScaffold 后顶栏占高，加高测试屏避免按钮落在屏外。
+    t.view.physicalSize = const Size(800, 1200);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
     final storage = InMemoryProgressStorage();
     await t.pumpWidget(_app(storage));
     await t.pumpAndSettle();
@@ -57,7 +61,7 @@ void main() {
     }
     await t.pumpAndSettle();
     expect(find.textContaining('击败 Boss'), findsOneWidget);
-    await t.pageBack();
+    await t.tap(find.byKey(const Key('lesson-close')));
     await t.pumpAndSettle();
     debugPrint('[playtest] 第一章 Boss ${qs.length} 题全对后返回入口');
 
