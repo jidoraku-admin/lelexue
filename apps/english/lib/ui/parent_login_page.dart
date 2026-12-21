@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/parent_login.dart';
 
@@ -103,10 +104,10 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
               const SizedBox(height: 16),
               if (_message != null)
                 Text(_message!, key: const Key('parentChangeError')),
-              ElevatedButton(
+              LxButton.primary(
                 key: const Key('parentChangeSubmit'),
+                label: '修改口令',
                 onPressed: _busy ? null : _change,
-                child: const Text('修改口令'),
               ),
             ],
           ),
@@ -133,10 +134,10 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
             const SizedBox(height: 16),
             if (_message != null)
               Text(_message!, key: const Key('parentLoginError')),
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('parentLoginSubmit'),
+              label: '登录',
               onPressed: _busy ? null : _submit,
-              child: const Text('登录'),
             ),
           ],
         ),
