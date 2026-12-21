@@ -63,8 +63,9 @@ class _RemediationPageState extends State<RemediationPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text('${widget.unit.code} 补救练习'),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+        leading: LxIconButton(
+          tooltip: '返回',
+          icon: Icons.arrow_back,
           onPressed: () => Navigator.of(context).pop(_finished),
         ),
       ),
