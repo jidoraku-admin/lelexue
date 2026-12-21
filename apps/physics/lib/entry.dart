@@ -72,7 +72,6 @@ import 'package:shared/widgets/widgets.dart'
         LxCard,
         LxColors,
         LxEmptyState,
-        LxIconButton,
         SubjectBanner,
         XpBar;
 
@@ -784,15 +783,11 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     }
     final hub = _hub!;
     final slice = _progress.slice;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(_hub?['title'] ?? ''),
-        leading: LxIconButton(
-          icon: Icons.arrow_back,
-          tooltip: '返回',
-          onPressed: widget.onExit,
-        ),
-      ),
+    return LessonScaffold(
+      subject: 'physics',
+      title: _hub?['title'] ?? '',
+      phase: 1,
+      onClose: widget.onExit,
       body: FutureBuilder<List<LevelIndexEntry>>(
         future: _dataLevels,
         builder: (context, snapshot) {
