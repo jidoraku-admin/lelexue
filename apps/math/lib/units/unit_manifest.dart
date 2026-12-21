@@ -1,6 +1,8 @@
 // 单元清单（MA-30，#2053）：每个单元一条记录，入口菜单、岛屿表、加载器都从这里读取。
 // 清单内容在目录数据里（MA-49-a），本文件只保留类型与查询函数。
 
+import 'package:shared/story_film/story_film_all.dart' show StoryFilm;
+
 import '../catalog/math_catalog.dart';
 
 /// 单元附带的学习辅助工具（MA-24 定稿；只辅助，不给答案）。
@@ -37,6 +39,7 @@ class UnitSpec {
     this.finishText,
     this.viewpointConcepts = false,
     this.thumbFile,
+    this.storyFilm,
   });
 
   /// 教材单元号（也是岛屿编号）。
@@ -96,6 +99,9 @@ class UnitSpec {
 
   /// 单元缩略图资源路径（SVG，MA-50-a，来自目录数据）；没有则用 [thumbOr] 兜底。
   final String? thumbFile;
+
+  /// 单元故事片（MA-53，目录 storyFilm 数据项）；没有或字段不全为 null，单元页不显示卡片。
+  final StoryFilm? storyFilm;
 
   /// 缩略图路径；缺图时返回 [fallback]（学科主插画），不显示占位字。
   String thumbOr(String fallback) => thumbFile ?? fallback;

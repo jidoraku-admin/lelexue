@@ -3,6 +3,8 @@
 // 换版本或换册只换数据；本文件只依赖 dart:convert，测试可直接用字符串解析。
 import 'dart:convert';
 
+import 'package:shared/story_film/story_film_all.dart' show StoryFilm;
+
 import '../dragbuild/drag_build_math.dart';
 import '../dragbuild/drag_build_puzzles.dart';
 import '../units/lesson_manifest.dart';
@@ -136,6 +138,7 @@ class MathCatalog {
           finishText: u['finishText'] as String?,
           viewpointConcepts: u['viewpointConcepts'] == true,
           thumbFile: u['thumb'] as String?,
+          storyFilm: StoryFilm.tryFromJson(u['storyFilm']),
           tool: tool is Map<String, dynamic>
               ? ToolSpec(id: _str(tool, 'id'), name: _str(tool, 'name'))
               : null,

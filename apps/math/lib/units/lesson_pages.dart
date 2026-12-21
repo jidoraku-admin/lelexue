@@ -1,6 +1,7 @@
 // 按课入口页面（MA-43-c）：单元 → 课列表（星级、锁）→ 课页（该课掌握步骤按钮）。
 // 数据读取与玩法打开由 entry.dart 注入，本文件只负责目录与筛选展示。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../unlock/island_unlock.dart' show mathUnlockAll;
@@ -108,7 +109,11 @@ class LessonListPage extends StatefulWidget {
     this.onLearned,
     this.wrongIds,
     this.onRecycle,
+    this.storyBackendFactory = VideoPlayerStoryFilmBackend.new,
   });
+
+  /// 故事片播放后端工厂（MA-53）；测试注入假后端。
+  final StoryFilmBackendFactory storyBackendFactory;
 
   final Set<String> Function(LessonSpec lesson)? wrongIds;
   final void Function(LessonSpec lesson, String observeSource)? onRecycle;
@@ -154,6 +159,18 @@ class _LessonListPageState extends State<LessonListPage> {
     } catch (_) {
       // 学习数据读不到只隐藏「学」，练习不受影响。
     }
+  }
+
+  /// 打开故事片页；看完、跳过、加载失败都回到单元页直接学习（0043：不自动播放）。
+  void _openStory(StoryFilm film) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MathStoryFilmPage(
+          film: film,
+          backendFactory: widget.storyBackendFactory,
+        ),
+      ),
+    );
   }
 
   void _openAlbum() {
@@ -250,6 +267,15 @@ class _LessonListPageState extends State<LessonListPage> {
             key: Key('lesson-list-${widget.unitNo}'),
             padding: const EdgeInsets.all(16),
             children: [
+              if (unitSpecFor(widget.unitNo)?.storyFilm case final film?)
+                Padding(
+                  key: const Key('unit-story-film'),
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: StoryFilmCard(
+                    film: film,
+                    onOpen: () => _openStory(film),
+                  ),
+                ),
               if (_learn.isNotEmpty)
                 MathEntryCard(
                   key: const Key('knowledge-album'),
@@ -519,5 +545,82 @@ class LessonLamps extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// 故事片页（MA-53）：画面在上，控制与字幕在下；加载失败直接回单元页学习。
+class MathStoryFilmPage extends StatefulWidget {
+  const MathStoryFilmPage({
+    super.key,
+    required this.film,
+    required this.backendFactory,
+  });
+
+  final StoryFilm film;
+  final StoryFilmBackendFactory backendFactory;
+
+  @override
+  State<MathStoryFilmPage> createState() => _MathStoryFilmPageState();
+}
+
+class _MathStoryFilmPageState extends State<MathStoryFilmPage> {
+  final ValueNotifier<int> _opened = ValueNotifier(0);
+  _NotifyingBackend? _view;
+  bool _left = false;
+
+  StoryFilmBackend _make() {
+    final b = widget.backendFactory();
+    // 真实视频后端换成打开完成后会通知页面出画面的子类；假后端没有画面。
+    if (b is VideoPlayerStoryFilmBackend) {
+      b.dispose();
+      return _view = _NotifyingBackend(_opened);
+    }
+    return b;
+  }
+
+  void _leave() {
+    if (_left || !mounted) return;
+    _left = true;
+    Navigator.of(context).maybePop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.film.title)),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              ValueListenableBuilder<int>(
+                valueListenable: _opened,
+                builder: (_, _, _) =>
+                    _view?.buildView() ?? const SizedBox.shrink(),
+              ),
+              StoryFilmPlayer(
+                film: widget.film,
+                backendFactory: _make,
+                goLessonLabel: '去学第一课',
+                onFinishedGoLesson: _leave,
+                onSkip: _leave,
+                onFallback: _leave,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 打开完成后通知页面出画面的视频后端。
+class _NotifyingBackend extends VideoPlayerStoryFilmBackend {
+  _NotifyingBackend(this._opened);
+  final ValueNotifier<int> _opened;
+
+  @override
+  Future<void> open(Uri uri) async {
+    await super.open(uri);
+    _opened.value++;
   }
 }
