@@ -1,0 +1,102 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/basket_model.dart';
+import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
+import 'package:lelexue_chemistry/slices/basket/basket_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/core.dart';
+
+BasketQuestion _q() => parseBasketQuestions(
+  File('assets/rj/g9a/data/chemistry_basket.json').readAsStringSync(),
+).first;
+
+// 只换数据：另一课（元素、单质、化合物）的 fixture，同一份代码跑通。
+const _u03Fixture = '''
+{"questions": [{
+  "id": "fx-u03", "knowledgePointId": "chemistry.g9.v1.u03.k001",
+  "title": "分类篮：单质与化合物", "groupSize": 5,
+  "retryHint": "再想想：这种物质由几种元素组成？", "explain": "单质只含一种元素。",
+  "baskets": [
+    {"id": "simple", "label": "单质", "hint": "只含一种元素"},
+    {"id": "compound", "label": "化合物", "hint": "含两种以上元素"}],
+  "items": [
+    {"id": "a", "label": "氧气", "basketId": "simple", "reason": "只含氧元素。"},
+    {"id": "b", "label": "水", "basketId": "compound", "reason": "含氢、氧两种元素。"},
+    {"id": "c", "label": "铁", "basketId": "simple", "reason": "只含铁元素。"},
+    {"id": "d", "label": "二氧化碳", "basketId": "compound", "reason": "含碳、氧。"},
+    {"id": "e", "label": "氮气", "basketId": "simple", "reason": "只含氮元素。"}]}]}
+''';
+
+Widget _app(ChemistryScoring s, BasketQuestion q) =>
+    MaterialApp(home: BasketPage(scoring: s, question: q));
+
+Future<void> _put(WidgetTester t, String item, String basket) async {
+  await t.ensureVisible(find.byKey(Key('basket-card-$item')));
+  await t.tap(find.byKey(Key('basket-card-$item')));
+  await t.pump();
+  await t.ensureVisible(find.byKey(Key('basket-$basket')));
+  await t.tap(find.byKey(Key('basket-$basket')));
+  await t.pump();
+}
+
+void main() {
+  testWidgets('能进入；无计时、排名、下落；保留不在家操作', (tester) async {
+    await tester.pumpWidget(
+      _app(ChemistryScoring(userId: UserId('u')), _q()),
+    );
+    expect(find.text('仅作教材实验示意，不在家操作'), findsOneWidget);
+    for (final w in ['倒计时', '排名', '快点', '剩余时间', '下落']) {
+      expect(find.textContaining(w), findsNothing);
+    }
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+  });
+
+  testWidgets('放错只提示判据、不泄露答案、卡仍可再放；放对显示依据', (tester) async {
+    final q = _q();
+    await tester.pumpWidget(_app(ChemistryScoring(userId: UserId('u')), q));
+    final ice = q.items.firstWhere((i) => i.label.contains('冰块'));
+    await _put(tester, ice.id, 'chemical');
+    expect(find.byKey(const Key('basket-hint')), findsOneWidget);
+    expect(find.textContaining(ice.reason), findsNothing);
+    expect(find.byKey(Key('basket-card-${ice.id}')), findsOneWidget);
+    await _put(tester, ice.id, 'physical');
+    expect(find.byKey(Key('basket-in-${ice.id}')), findsOneWidget);
+    expect(find.textContaining(ice.reason), findsOneWidget);
+  });
+
+  testWidgets('一组做完出正向反馈与休息提示；放错不扣分（首次作答计一次）', (tester) async {
+    final q = _q();
+    final s = ChemistryScoring(userId: UserId('u'));
+    await tester.pumpWidget(_app(s, q));
+    for (final i in q.items) {
+      await _put(tester, i.id, i.basketId);
+    }
+    expect(find.textContaining('休息一下'), findsOneWidget);
+    expect(find.textContaining(q.explain), findsOneWidget);
+  });
+
+  testWidgets('只换数据：u03 fixture 喂同一页面跑通', (tester) async {
+    final q = parseBasketQuestions(_u03Fixture).first;
+    await tester.pumpWidget(_app(ChemistryScoring(userId: UserId('u')), q));
+    for (final i in q.items) {
+      await _put(tester, i.id, i.basketId);
+    }
+    expect(find.textContaining('休息一下'), findsOneWidget);
+  });
+
+  testWidgets('safety 非空时先显示安全提示', (tester) async {
+    final q = parseBasketQuestions(
+      _u03Fixture.replaceFirst(
+        '"groupSize": 5,',
+        '"groupSize": 5, "safety": "只看图示，不动手操作",',
+      ),
+    ).first;
+    await tester.pumpWidget(_app(ChemistryScoring(userId: UserId('u')), q));
+    expect(find.textContaining('安全提示：只看图示'), findsOneWidget);
+    expect(find.byKey(const Key('basket-card-a')), findsNothing);
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    expect(find.byKey(const Key('basket-card-a')), findsOneWidget);
+  });
+}

@@ -47,6 +47,7 @@
   "lessons": [
     {"id": "u01.l1", "title": "课题1 物质的变化和性质", "kind": "lesson", "points": ["u01.k001"], "entries": [
       {"kind": "drop", "label": "U1 下落选择 物理变化与化学变化", "introTitle": "U1 物质变化 讲解"},
+      {"kind": "basket", "label": "U1 分类篮 物理变化与化学变化", "page": "basket-u01-change"},
       {"kind": "drop2", "label": "U1 下落选择 应用 物理变化与化学变化（2★）", "introTitle": "U1 性质与变化 讲解", "title": "U1 下落选择 应用 物理变化与化学变化"}
     ]},
     {"id": "u01.l2", "title": "课题2 化学实验与科学探究", "kind": "lesson", "points": ["u01.k002"], "plays": ["S1-1"], "entries": [
