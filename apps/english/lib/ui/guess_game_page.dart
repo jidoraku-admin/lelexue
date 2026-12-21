@@ -101,18 +101,26 @@ class _GuessGamePageState extends State<GuessGamePage> {
               ),
               const SizedBox(height: 8),
               // 候选词默认收起：展开后会直接看到全部答案范围，失去玩的意义。
-              ExpansionTile(
-                initiallyExpanded: false,
-                title: Text('剩余候选词（$candidates）'),
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                    child: Text(
-                      possible.map((w) => w.text).join('、'),
-                      style: theme.textTheme.bodyLarge,
-                    ),
+              LxCard(
+                padding: EdgeInsets.zero,
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: ExpansionTile(
+                    shape: const Border(),
+                    collapsedShape: const Border(),
+                    initiallyExpanded: false,
+                    title: Text('剩余候选词（$candidates）'),
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                        child: Text(
+                          possible.map((w) => w.text).join('、'),
+                          style: theme.textTheme.bodyLarge,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
               const SizedBox(height: 12),
               if (game.isOver)
