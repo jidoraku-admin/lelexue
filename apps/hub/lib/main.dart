@@ -15,6 +15,7 @@ import 'edition_nav.dart';
 import 'edition_pages.dart';
 import 'edition_store.dart';
 import 'growth_page.dart';
+import 'growth_wiring.dart';
 import 'identity.dart';
 import 'login_widgets.dart';
 import 'registry.dart';
@@ -27,8 +28,12 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // S-47-a：注入持久化进度存储，学科入口经 ProgressStorageHolder.current 读取，重启不清空。
   await installPersistentProgressStorage();
+  // S-61-a：读五科名称表、已上线总数，并组成待复习数来源；某科读不到只让该科缺席。
+  final growth = await loadGrowthWiring();
   runApp(HubApp(
-    auth: AuthController(HttpAuthClient(baseUrl: _identityBaseUrl)),
+    growthCatalog: growth.catalog,
+    growthReviewDue: growth.reviewDue,
+    auth:AuthController(HttpAuthClient(baseUrl: _identityBaseUrl)),
     editionMemory: SyncedEditionMemory(
       PrefsEditionMemory(await SharedPreferences.getInstance()),
       ProgressStorageHolder.current,
@@ -45,6 +50,7 @@ class HubApp extends StatelessWidget {
     this.growthSource,
     this.growthStudents,
     this.growthCatalog = const GrowthCatalog(),
+    this.growthReviewDue,
   }) : editionMemory = editionMemory ?? InMemoryEditionMemory();
 
   final AuthController auth;
@@ -59,6 +65,7 @@ class HubApp extends StatelessWidget {
   final MasterySummarySource? growthSource;
   final LinkedStudentsSource? growthStudents;
   final GrowthCatalog growthCatalog;
+  final ReviewDueSource? growthReviewDue;
 
   @override
   Widget build(BuildContext context) {
@@ -80,6 +87,7 @@ class HubApp extends StatelessWidget {
             builder: (_) => GrowthPage(
               auth: auth,
               catalog: growthCatalog,
+              reviewDue: growthReviewDue,
               students: growthStudents ??
                   HttpLinkedStudentsSource(
                     baseUrl: _identityBaseUrl,
