@@ -261,7 +261,7 @@ class _CardView extends StatelessWidget {
               : const Center(
                   child: Icon(
                     Icons.star_border,
-                    color: Colors.white70,
+                    color: LxColors.starOff,
                     size: 28,
                   ),
                 ),
