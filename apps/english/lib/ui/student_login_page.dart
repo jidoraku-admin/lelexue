@@ -69,16 +69,17 @@ class _StudentLoginPageState extends State<StudentLoginPage> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            TextField(
+            LxTextField(
               key: const Key('studentLoginName'),
               controller: _name,
-              decoration: const InputDecoration(labelText: '登录名'),
+              hint: '登录名',
             ),
-            TextField(
+            const SizedBox(height: 12),
+            LxTextField(
               key: const Key('studentLoginPassword'),
               controller: _password,
               obscureText: true,
-              decoration: const InputDecoration(labelText: '口令'),
+              hint: '口令',
             ),
             const SizedBox(height: 16),
             if (_message != null)
