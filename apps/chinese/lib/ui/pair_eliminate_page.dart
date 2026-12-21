@@ -1,0 +1,370 @@
+// CH-86 要求页 04：配对消除。
+// 字音：把字卡拖到拼音卡上碰撞，配对成功两卡消除并读音，配错弹开；也可先后点两张卡。
+// 找字：字格静止（S-45-z），点一个目标字，同偏旁的字一起发光并连消。
+// 规则沿用 MatchSession；找字沿用 FallingChoiceConfig 的目标/干扰字（不使用生命与倒计时）。
+// 不累七条：无倒计时、不扣血；连错 2 次自动高亮一对/一个目标。
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart'
+    show ChoiceState, ChoiceTile, LessonScaffold, LxColors, ResultScaffold;
+
+import '../domain/match_session.dart';
+import '../domain/streak.dart';
+
+enum PairMode { pinyin, radical }
+
+class PairEliminatePage extends StatefulWidget {
+  const PairEliminatePage({
+    super.key,
+    required this.mode,
+    this.matchConfig,
+    this.fallingConfig,
+    this.question = '',
+    this.rightOrder,
+    this.onSpeak,
+    this.onExit,
+    this.onComplete,
+  }) : assert(
+         mode == PairMode.pinyin ? matchConfig != null : fallingConfig != null,
+         '字音模式需要 matchConfig，找字模式需要 fallingConfig',
+       );
+
+  final PairMode mode;
+  final MatchConfig? matchConfig;
+  final FallingChoiceConfig? fallingConfig;
+
+  /// 找字题干，例如「选出偏旁为扌的字」。
+  final String question;
+
+  /// 测试时固定拼音列顺序。
+  final List<int>? rightOrder;
+
+  /// 配对成功时读音（传入字）；没有录音资源时为空。
+  final void Function(String text)? onSpeak;
+  final VoidCallback? onExit;
+  final VoidCallback? onComplete;
+
+  @override
+  State<PairEliminatePage> createState() => _PairEliminatePageState();
+}
+
+class _PairEliminatePageState extends State<PairEliminatePage> {
+  late MatchSession _match;
+  final _streak = Streak();
+  String _feedback = '';
+  bool _bounce = false;
+  bool _completed = false;
+  int _since = DateTime.now().millisecondsSinceEpoch;
+
+  // 找字
+  late List<GameItem> _cards;
+  final Set<String> _gone = {};
+  Set<String> _glow = {};
+
+  bool get _isPinyin => widget.mode == PairMode.pinyin;
+
+  @override
+  void initState() {
+    super.initState();
+    _begin();
+  }
+
+  void _begin() {
+    _streak.reset();
+    _bounce = false;
+    _completed = false;
+    _gone.clear();
+    _glow = {};
+    if (_isPinyin) {
+      _match = MatchSession(widget.matchConfig!, rightOrder: widget.rightOrder);
+      _feedback = '把字卡拖到它的拼音上';
+    } else {
+      final c = widget.fallingConfig!;
+      _cards = [...c.targets, ...c.distractors];
+      _feedback = '点一个目标字，同偏旁的字会一起消除';
+    }
+  }
+
+  bool get _done => _isPinyin
+      ? _match.isComplete
+      : widget.fallingConfig!.targets.every((t) => _gone.contains(t.id));
+
+  void _finishIfDone() {
+    if (_done && !_completed) {
+      _completed = true;
+      widget.onComplete?.call();
+    }
+  }
+
+  // ---- 字音配对 ----
+  void _pair(int l, int r) {
+    if (_match.isMatched(_match.leftItems[l].id) ||
+        _match.isMatched(_match.rightItems[r].id)) {
+      return;
+    }
+    final left = _match.leftItems[l];
+    setState(() {
+      _match.tap(MatchSide.left, l);
+      switch (_match.tap(MatchSide.right, r)) {
+        case MatchOutcome.correct:
+          _streak.hit();
+          _bounce = false;
+          _feedback = _streak.decorate('配对成功：${left.prompt}');
+          widget.onSpeak?.call(left.prompt);
+        case MatchOutcome.wrong:
+          _streak.miss();
+          _bounce = true;
+          _feedback = '弹开了，再读一读「${left.prompt}」';
+        case MatchOutcome.selected:
+          break;
+      }
+    });
+    _finishIfDone();
+  }
+
+  /// 连错 2 次：自动高亮一对 / 一个目标。
+  String? get _hintId {
+    if (!_streak.needsHint || _done) return null;
+    if (_isPinyin) {
+      for (final it in _match.leftItems) {
+        if (!_match.isMatched(it.id)) return it.id;
+      }
+      return null;
+    }
+    for (final t in widget.fallingConfig!.targets) {
+      if (!_gone.contains(t.id)) return t.id;
+    }
+    return null;
+  }
+
+  // ---- 找字 ----
+  void _pickChar(GameItem item) {
+    if (_gone.contains(item.id)) return;
+    final c = widget.fallingConfig!;
+    final isTarget = c.targets.any((t) => t.id == item.id);
+    final ms = DateTime.now().millisecondsSinceEpoch;
+    c.onAnswer(
+      GameAnswer(itemId: item.id, correct: isTarget, durationMs: ms - _since),
+    );
+    _since = ms;
+    if (!isTarget) {
+      setState(() {
+        _streak.miss();
+        _bounce = true;
+        _feedback = '「${item.prompt}」偏旁不一样，再看看';
+      });
+      return;
+    }
+    final group =
+        c.targets
+            .where((t) => t.hint == item.hint && !_gone.contains(t.id))
+            .map((t) => t.id)
+            .toSet()
+          ..add(item.id);
+    setState(() {
+      _streak.hit();
+      _bounce = false;
+      _glow = group;
+      _feedback = _streak.decorate('同偏旁的字一起亮了');
+    });
+    // 发光一瞬后连消。
+    Future<void>.delayed(const Duration(milliseconds: 350), () {
+      if (!mounted) return;
+      setState(() {
+        _gone.addAll(group);
+        _glow = {};
+      });
+      widget.onSpeak?.call(item.prompt);
+      _finishIfDone();
+    });
+  }
+
+  // ---- 界面 ----
+  Widget _card(
+    String key,
+    String label, {
+    bool glow = false,
+    bool hint = false,
+  }) => SizedBox(
+    width: 96,
+    child: IgnorePointer(
+      child: ChoiceTile(
+        key: ValueKey(key),
+        subject: 'chinese',
+        label: label,
+        state: glow
+            ? ChoiceState.correct
+            : hint
+            ? ChoiceState.selected
+            : ChoiceState.normal,
+        onTap: null,
+      ),
+    ),
+  );
+
+  Widget _pinyinBoard() {
+    final left = _match.leftItems;
+    final right = _match.rightItems;
+    final hint = _hintId;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Column(
+            children: [
+              for (var i = 0; i < left.length; i++)
+                if (!_match.isMatched(left[i].id))
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Draggable<int>(
+                      key: ValueKey('pair-drag-${left[i].id}'),
+                      data: i,
+                      feedback: Material(
+                        color: Colors.transparent,
+                        child: _card(
+                          'pair-fly-${left[i].id}',
+                          left[i].prompt,
+                          hint: true,
+                        ),
+                      ),
+                      childWhenDragging: const Opacity(
+                        opacity: 0.3,
+                        child: SizedBox(width: 96, height: 56),
+                      ),
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        key: ValueKey('pair-pick-${left[i].id}'),
+                        onTap: () =>
+                            setState(() => _match.tap(MatchSide.left, i)),
+                        child: _card(
+                          'pair-char-${left[i].id}',
+                          left[i].prompt,
+                          hint: hint == left[i].id || _match.selectedLeft == i,
+                        ),
+                      ),
+                    ),
+                  ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Column(
+            children: [
+              for (var j = 0; j < right.length; j++)
+                if (!_match.isMatched(right[j].id))
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: DragTarget<int>(
+                      key: ValueKey('pair-target-${right[j].id}'),
+                      onAcceptWithDetails: (d) => _pair(d.data, j),
+                      builder: (_, _, _) => GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        key: ValueKey('pair-tap-${right[j].id}'),
+                        onTap: () {
+                          final l = _match.selectedLeft;
+                          if (l != null) _pair(l, j);
+                        },
+                        child: _card(
+                          'pair-py-${right[j].id}',
+                          right[j].prompt,
+                          hint: hint == right[j].id,
+                        ),
+                      ),
+                    ),
+                  ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _radicalBoard() {
+    final hint = _hintId;
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 12,
+      runSpacing: 12,
+      children: [
+        for (final it in _cards)
+          if (!_gone.contains(it.id))
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              key: ValueKey('find-${it.id}'),
+              onTap: () => _pickChar(it),
+              child: _card(
+                'find-card-${it.id}',
+                it.prompt,
+                glow: _glow.contains(it.id),
+                hint: hint == it.id,
+              ),
+            ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final total = _isPinyin
+        ? widget.matchConfig!.pairs.length
+        : widget.fallingConfig!.targets.length;
+    final step = _isPinyin
+        ? _match.matchedCount
+        : widget.fallingConfig!.targets
+              .where((t) => _gone.contains(t.id))
+              .length;
+    return LessonScaffold(
+      subject: 'chinese',
+      title: _isPinyin ? '配对消除 · 字音' : '配对消除 · 找字',
+      phase: 1,
+      step: step,
+      total: total,
+      onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
+      body: Column(
+        children: [
+          if (!_isPinyin && widget.question.isNotEmpty)
+            Text(
+              widget.question,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w600,
+                color: LxColors.text,
+              ),
+            ),
+          Text(
+            '已消除 $step / $total',
+            key: const ValueKey('pair-progress'),
+            style: const TextStyle(color: LxColors.textSecondary),
+          ),
+          Text(
+            _feedback,
+            key: const ValueKey('pair-feedback'),
+            style: TextStyle(
+              color: _bounce ? LxColors.textSecondary : LxColors.text,
+            ),
+          ),
+          if (_bounce) const SizedBox(key: ValueKey('pair-bounce'), height: 4),
+          const SizedBox(height: 12),
+          Expanded(
+            child: _done
+                ? ResultScaffold(
+                    key: const ValueKey('session-result'),
+                    learnedNames: const [],
+                    rewardLine: _streak.summary(total),
+                    primaryLabel: '再玩一次',
+                    onPrimary: () => setState(_begin),
+                    onGrowth:
+                        widget.onExit ??
+                        () => Navigator.maybeOf(context)?.maybePop(),
+                  )
+                : SingleChildScrollView(
+                    child: _isPinyin ? _pinyinBoard() : _radicalBoard(),
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+}
