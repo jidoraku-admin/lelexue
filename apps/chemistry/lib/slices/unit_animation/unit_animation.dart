@@ -180,7 +180,7 @@ class _UnitAnimationState extends State<UnitAnimation> {
               key: const Key('unit-anim-safety'),
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(6),
-              color: const Color(0xFFFFE0B2),
+              color: LxColors.explainBg,
               child: Text(spec.safetyText, style: const TextStyle(color: ink)),
             ),
           const SizedBox(height: 12),
