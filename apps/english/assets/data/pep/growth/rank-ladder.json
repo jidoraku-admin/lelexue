@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "note": "只含本科追加的册行；称号表由共通 rank-ladder.json 提供，合并时按 volumeId 追加（growth-spine §3、§6.2）",
+  "volumes": [
+    {
+      "volumeId": "english.pep.g3a",
+      "subject": "english",
+      "edition": "pep",
+      "grade": 3,
+      "term": "a",
+      "titleId": "tongsheng",
+      "finishSegments": 3,
+      "unitGains": {
+        "u01": 40,
+        "u02": 50,
+        "u03": 50,
+        "u04": 40,
+        "u05": 40,
+        "u06": 40
+      },
+      "finishBonus": 40
+    }
+  ]
+}
