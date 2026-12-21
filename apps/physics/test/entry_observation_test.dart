@@ -25,7 +25,7 @@ void main() {
     await tester.tap(find.byKey(const Key('entry-ch01-observation')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('obs-predict-faster')), findsOneWidget);
-    await tester.pageBack();
+    await tester.tap(find.byKey(const Key('lesson-close')));
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(
