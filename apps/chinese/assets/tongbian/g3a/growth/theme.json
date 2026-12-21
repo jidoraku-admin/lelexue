@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "subject": "chinese",
+  "edition": "tongbian",
+  "volume": "g3a",
+  "academyName": "翰墨院",
+  "academyId": "mengguan",
+  "sceneTheme": "hanmo",
+  "examinerIds": ["chinese.examiner.xiaoya"],
+  "storyIntro": "{companion}今天来到{academyName}，要学{unitTitle}。",
+  "units": {
+    "u01": "大青树下的小学", "u02": "古诗三首与秋天", "u03": "总也倒不了的老屋",
+    "u04": "宝葫芦的秘密", "u05": "搭船的鸟", "u06": "富饶的西沙群岛",
+    "u07": "古诗三首与大自然的声音", "u08": "司马光"
+  }
+}
