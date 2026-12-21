@@ -284,8 +284,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         surfaceTintColor: LxColors.background,
         elevation: 0,
         scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: LxColors.text),
+        leading: LxIconButton(
+          icon: Icons.arrow_back_rounded,
+          tooltip: '返回',
           onPressed: widget.onExit,
         ),
       ),
