@@ -686,7 +686,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 ),
               ),
               trailing == null
-                  ? const Icon(Icons.chevron_right, color: LxColors.textSecondary)
+                  ? const Icon(
+                      Icons.chevron_right,
+                      color: LxColors.textSecondary,
+                    )
                   : Text(
                       trailing,
                       style: const TextStyle(
@@ -1209,21 +1212,32 @@ class _ChineseEntryState extends State<ChineseEntry> {
                       const SizedBox(height: 12),
                       if (!_noticeDismissed &&
                           MinorModeScope.of(context).noticeText != null)
-                        MaterialBanner(
-                          key: const ValueKey('minor-notice-banner'),
-                          content: Text(
-                            MinorModeScope.of(context).noticeText!,
-                            key: const ValueKey('minor-notice'),
-                          ),
-                          actions: [
-                            LxButton.secondary(
-                              key: const ValueKey('minor-notice-dismiss'),
-                              label: '知道了',
-                              expand: false,
-                              onPressed: () =>
-                                  setState(() => _noticeDismissed = true),
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: LxCard(
+                            key: const ValueKey('minor-notice-banner'),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    MinorModeScope.of(context).noticeText!,
+                                    key: const ValueKey('minor-notice'),
+                                    style: const TextStyle(
+                                      color: LxColors.text,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                LxButton.secondary(
+                                  key: const ValueKey('minor-notice-dismiss'),
+                                  label: '知道了',
+                                  expand: false,
+                                  onPressed: () =>
+                                      setState(() => _noticeDismissed = true),
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
                       if (_book
                           .planToday(widget.clock())
@@ -1234,6 +1248,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                           child: Text(
                             '今日有 ${_book.planToday(widget.clock()).knowledgePointIds.length} 个知识点该复习了：再玩一遍对应的步骤，答满 $reviewBatch 题就算一次复习',
                             key: const ValueKey('review-due'),
+                            style: const TextStyle(color: LxColors.text),
                           ),
                         ),
                       if (_lesson == null) _subjectBanner(data),
@@ -1241,6 +1256,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                       Text(
                         _progressText(unit),
                         key: const ValueKey('unit-progress'),
+                        style: const TextStyle(color: LxColors.text),
                       ),
                       const SizedBox(height: 12),
                       // 成长面板（CH-IN-1）：经验来自本入口的作答（按单元·步骤判定星级）。

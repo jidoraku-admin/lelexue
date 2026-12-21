@@ -64,6 +64,8 @@ void main() {
   testWidgets('未学不出现', (t) async {
     await t.pumpWidget(_app());
     await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('minor-notice-dismiss')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lesson-1')));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('step-dictation')), findsNothing);
