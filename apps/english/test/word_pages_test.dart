@@ -61,7 +61,7 @@ void main() {
       } else if (guesses.evaluate().isNotEmpty) {
         await tester.tap(guesses.first);
       } else {
-        await tester.tap(find.byType(ActionChip).first);
+        await tester.tap(find.byType(LxButton).first);
       }
       await settle(tester, rounds: 2);
     }

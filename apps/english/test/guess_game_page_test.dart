@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_english/ui/guess_game_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 void main() {
   testWidgets('20 个问题：有玩法说明，候选词默认收起，可以提问', (tester) async {
@@ -23,7 +24,7 @@ void main() {
     expect(tile.initiallyExpanded, isFalse);
 
     // 提问流程：选问题 → 确定提问 → 出现系统回答。
-    await tester.tap(find.byType(ActionChip).first);
+    await tester.tap(find.byType(LxButton).first);
     await tester.pump();
     await tester.tap(find.text('确定提问'));
     await tester.pump();
