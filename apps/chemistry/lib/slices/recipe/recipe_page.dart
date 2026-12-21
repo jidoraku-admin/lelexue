@@ -107,7 +107,13 @@ class _RecipePageState extends State<RecipePage> {
   Widget _buildTierChoice(Recipe r) {
     return ListView(
       children: [
-        LxCard(child: Text(r.intro, key: const Key('recipe-intro'))),
+        LxCard(
+          child: Text(
+            r.intro,
+            key: const Key('recipe-intro'),
+            style: const TextStyle(color: LxColors.text),
+          ),
+        ),
         const SizedBox(height: 12),
         const Text('选一档（自选，不排名）：', style: TextStyle(color: LxColors.text)),
         const SizedBox(height: 8),
@@ -205,7 +211,10 @@ class _RecipePageState extends State<RecipePage> {
           style: TextStyle(color: LxColors.text),
         ),
         for (final p in points)
-          Padding(padding: const EdgeInsets.only(top: 6), child: Text('· $p')),
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text('· $p', style: const TextStyle(color: LxColors.text)),
+          ),
         const SizedBox(height: 16),
         LxButton.primary(
           key: const Key('recipe-back'),

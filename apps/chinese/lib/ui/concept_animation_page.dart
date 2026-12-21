@@ -309,18 +309,18 @@ class _ScenePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.drawRect(
       Rect.fromLTWH(0, size.height * 0.8, size.width, size.height * 0.2),
-      Paint()..color = const Color(0xFFB7D9A8),
+      Paint()..color = LxColors.correctBg,
     );
     // 小树
     final tx = size.width * 0.86;
     canvas.drawRect(
       Rect.fromLTWH(tx - 6, size.height * 0.52, 12, size.height * 0.3),
-      Paint()..color = const Color(0xFF8D6E4B),
+      Paint()..color = LxColors.textSecondary,
     );
     canvas.drawCircle(
       Offset(tx, size.height * 0.46),
       size.shortestSide * 0.14,
-      Paint()..color = const Color(0xFF6DB36D),
+      Paint()..color = LxColors.correct,
     );
     // 小芽：圆脸＋两片嫩叶，随镜头在地面上向右挪动。
     final progress = count <= 1 ? 0.0 : index / (count - 1);
@@ -330,9 +330,9 @@ class _ScenePainter extends CustomPainter {
     canvas.drawCircle(
       Offset(cx, cy),
       r,
-      Paint()..color = const Color(0xFFA5D6A7),
+      Paint()..color = LxColors.sun,
     );
-    final leaf = Paint()..color = const Color(0xFF4CAF50);
+    final leaf = Paint()..color = LxColors.correct;
     canvas.drawOval(
       Rect.fromCenter(
         center: Offset(cx - r * 0.5, cy - r * 1.2),
