@@ -67,6 +67,6 @@ void main() {
       ),
     );
     expect(ProgressStorageHolder.isPersistent, isFalse);
-    expect(find.text('乐乐学·语文'), findsOneWidget);
+    expect(find.textContaining('乐乐学·语文'), findsOneWidget);
   });
 }

@@ -1178,15 +1178,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
   Widget build(BuildContext context) {
     final unit = _unit;
     if (_toc == null) {
-      return Scaffold(
-        appBar: lxAppBar(
-          title: '乐乐学·语文',
-          leading: LxIconButton(
-            icon: Icons.arrow_back,
-            tooltip: '返回',
-            onPressed: widget.onExit,
-          ),
-        ),
+      return LessonScaffold(
+        subject: 'chinese',
+        title: '乐乐学·语文',
+        onClose: widget.onExit,
         body: _tocError != null
             ? const LxEmptyState(
                 key: ValueKey('toc-error'),
