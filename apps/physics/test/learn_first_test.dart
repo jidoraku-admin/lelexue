@@ -57,7 +57,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('learn-next')));
     await t.pumpAndSettle();
-    await t.pageBack();
+    await t.tap(find.byKey(const Key('lesson-close')));
     t.view.physicalSize = const Size(800, 6000);
     await t.pumpAndSettle();
     expect(find.byKey(const Key('light-learn-1-1-on')), findsOneWidget);
@@ -119,7 +119,7 @@ void main() {
     await t.tap(find.byKey(const Key('learn-next')));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('learn-card-earned')), findsOneWidget);
-    await t.pageBack();
+    await t.tap(find.byKey(const Key('lesson-close')));
     t.view.physicalSize = const Size(800, 6000);
     await t.pumpAndSettle();
     expect(p1().onPressed, isNotNull);
