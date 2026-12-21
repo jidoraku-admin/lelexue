@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'data/analytics_startup.dart';
 import 'data/progress_sync_scope.dart';
@@ -16,7 +17,7 @@ class LelexueEnglishApp extends StatelessWidget {
     return MaterialApp(
       title: '乐乐学 英语',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.green, useMaterial3: true),
+      theme: LxTheme.theme(),
       home: AnalyticsFlushScope(
         uploader: createAnalyticsUploader(),
         // 学生登录会话尚未接入应用壳；未登录时事件留在本地队列。
