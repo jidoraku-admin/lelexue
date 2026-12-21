@@ -5,11 +5,13 @@
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton, LxColors, LxIconButton;
+import 'package:shared/widgets/widgets.dart'
+    show LessonScaffold, LxButton, LxColors, LxIconButton;
 
 import '../domain/dictation_session.dart';
 import '../domain/lesson_learn.dart';
 import 'char_card_view.dart';
+import 'stroke_compare_view.dart';
 
 enum _Phase { listen, write, check }
 
@@ -115,7 +117,10 @@ class _DictationPageState extends State<DictationPage> {
 
   Widget _listen(String ch) => Column(
     children: [
-      const Text('听一听，是哪个字？', style: TextStyle(fontSize: 18, color: LxColors.text)),
+      const Text(
+        '听一听，是哪个字？',
+        style: TextStyle(fontSize: 18, color: LxColors.text),
+      ),
       LxIconButton(
         key: const ValueKey('dictation-speak'),
         tooltip: widget.onSpeak == null ? '读音录音还没准备好' : '再听一遍',
@@ -150,9 +155,14 @@ class _DictationPageState extends State<DictationPage> {
 
   Widget _check(String ch) => Column(
     children: [
+      StrokeCompareView(
+        key: ValueKey('dictation-stroke-$ch'),
+        card: widget.cards[ch]!,
+      ),
       CharCardView(
         key: ValueKey('dictation-card-$ch'),
         card: widget.cards[ch]!,
+        showStrokes: !widget.cards[ch]!.hasStrokes,
       ),
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,

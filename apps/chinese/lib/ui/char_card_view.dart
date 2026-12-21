@@ -1,7 +1,8 @@
 // CH-72：生字卡翻页与操作按钮改共通 v2 LxButton。
 import 'package:material_ui/material_ui.dart';
 
-import 'package:shared/widgets/widgets.dart' show LxButton, LxCard, LxColors, LxIconButton;
+import 'package:shared/widgets/widgets.dart'
+    show LxButton, LxCard, LxColors, LxIconButton;
 
 import '../domain/lesson_learn.dart';
 import 'workshop_bridge_page.dart';
@@ -68,9 +69,17 @@ class _CharCardPagerState extends State<CharCardPager> {
 }
 
 class CharCardView extends StatefulWidget {
-  const CharCardView({super.key, required this.card, this.onSpeak});
+  const CharCardView({
+    super.key,
+    required this.card,
+    this.onSpeak,
+    this.showStrokes = true,
+  });
 
   final CharCard card;
+
+  /// 为 false 时不画笔顺动画与按钮（听写页另有 StrokeCompareView）。
+  final bool showStrokes;
   final void Function(String char)? onSpeak;
 
   @override
@@ -95,7 +104,11 @@ class _CharCardViewState extends State<CharCardView>
 
   Widget _chip(String text, Key k) => Padding(
     padding: const EdgeInsets.only(right: 12, bottom: 4),
-    child: Text(text, key: k, style: const TextStyle(fontSize: 15, color: LxColors.text)),
+    child: Text(
+      text,
+      key: k,
+      style: const TextStyle(fontSize: 15, color: LxColors.text),
+    ),
   );
 
   @override
@@ -123,37 +136,44 @@ class _CharCardViewState extends State<CharCardView>
               ),
             ],
           ),
-          Center(
-            child: SizedBox(
-              width: 160,
-              height: 160,
-              child: c.hasStrokes
-                  ? AnimatedBuilder(
-                      key: const ValueKey('char-card-strokes'),
-                      animation: _ctl,
-                      builder: (_, _) => CustomPaint(
-                        painter: _StrokePainter(c, _ctl.value, color),
-                        child: Center(
-                          child: Opacity(
-                            opacity: 0.12,
-                            child: Text(
-                              c.char,
-                              style: const TextStyle(fontSize: 120, color: LxColors.text),
+          if (widget.showStrokes)
+            Center(
+              child: SizedBox(
+                width: 160,
+                height: 160,
+                child: c.hasStrokes
+                    ? AnimatedBuilder(
+                        key: const ValueKey('char-card-strokes'),
+                        animation: _ctl,
+                        builder: (_, _) => CustomPaint(
+                          painter: StrokePainter(c, _ctl.value, color),
+                          child: Center(
+                            child: Opacity(
+                              opacity: 0.12,
+                              child: Text(
+                                c.char,
+                                style: const TextStyle(
+                                  fontSize: 120,
+                                  color: LxColors.text,
+                                ),
+                              ),
                             ),
                           ),
                         ),
+                      )
+                    : Center(
+                        child: Text(
+                          c.char,
+                          key: const ValueKey('char-card-static'),
+                          style: const TextStyle(
+                            fontSize: 120,
+                            color: LxColors.text,
+                          ),
+                        ),
                       ),
-                    )
-                  : Center(
-                      child: Text(
-                        c.char,
-                        key: const ValueKey('char-card-static'),
-                        style: const TextStyle(fontSize: 120, color: LxColors.text),
-                      ),
-                    ),
+              ),
             ),
-          ),
-          if (c.hasStrokes)
+          if (widget.showStrokes && c.hasStrokes)
             Center(
               child: LxButton.secondary(
                 key: const ValueKey('char-card-play'),
@@ -207,8 +227,8 @@ class _CharCardViewState extends State<CharCardView>
 }
 
 /// 按进度逐笔描出笔顺折线（1024 方格坐标，y 轴向上，这里翻转）。
-class _StrokePainter extends CustomPainter {
-  _StrokePainter(this.card, this.t, this.color);
+class StrokePainter extends CustomPainter {
+  StrokePainter(this.card, this.t, this.color);
 
   final CharCard card;
   final double t;
@@ -244,5 +264,5 @@ class _StrokePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_StrokePainter old) => old.t != t || old.card != card;
+  bool shouldRepaint(StrokePainter old) => old.t != t || old.card != card;
 }
