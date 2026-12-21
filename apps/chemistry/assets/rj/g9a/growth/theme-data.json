@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "subject": "chemistry",
+  "edition": "rj",
+  "volume": "g9a",
+  "_说明": "本科院名与场景主题数据（原创，主题可换；不含个人信息）。称号秀才对应共通 academy=xianxue。",
+  "academyId": "xianxue",
+  "sceneId": "chemistry.lab_academy",
+  "sceneName": "丹青实验学舍",
+  "academyName": "丹青学舍",
+  "storyLine": "{companion}今天来到{academyName}，要学{unitTitle}。"
+}
