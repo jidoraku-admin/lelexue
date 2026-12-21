@@ -85,13 +85,11 @@ class _GuessGamePageState extends State<GuessGamePage> {
             padding: const EdgeInsets.all(16),
             children: [
               // 玩法说明：页面本身要能看懂在玩什么。
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Text(
-                    '系统想好了一个本单元的英文单词。选一个「是/否」问题提问，缩小范围；候选词少的时候可以直接猜。最多问 ${KitGuessRound.defaultMax} 次。',
-                    style: theme.textTheme.bodyMedium,
-                  ),
+              LxCard(
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  '系统想好了一个本单元的英文单词。选一个「是/否」问题提问，缩小范围；候选词少的时候可以直接猜。最多问 ${KitGuessRound.defaultMax} 次。',
+                  style: theme.textTheme.bodyMedium,
                 ),
               ),
               const SizedBox(height: 12),
@@ -117,10 +115,10 @@ class _GuessGamePageState extends State<GuessGamePage> {
               ),
               const SizedBox(height: 12),
               if (game.isOver)
-                Card(
+                LxCard(
                   color: theme.colorScheme.primaryContainer,
                   child: Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding: EdgeInsets.zero,
                     child: Column(
                       children: [
                         Text(
@@ -141,9 +139,10 @@ class _GuessGamePageState extends State<GuessGamePage> {
                 )
               else ...[
                 if (_pending != null)
-                  Card(
+                  LxCard(
+                    padding: const EdgeInsets.all(12),
                     child: Padding(
-                      padding: const EdgeInsets.all(12),
+                      padding: EdgeInsets.zero,
                       child: Column(
                         children: [
                           Text(
