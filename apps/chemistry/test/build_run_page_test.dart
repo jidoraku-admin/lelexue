@@ -1,0 +1,123 @@
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chemistry/content/build_loader.dart';
+import 'package:lelexue_chemistry/content/build_run_model.dart';
+import 'package:lelexue_chemistry/scoring/chemistry_scoring.dart';
+import 'package:lelexue_chemistry/slices/f01_build/build_run_page.dart';
+import 'package:shared/core/core.dart';
+
+BuildQuestion _q(String file, String key) =>
+    parseBuildQuestions(File('assets/rj/g9a/data/$file').readAsStringSync())
+        .firstWhere((b) => buildRunKey(b) == key);
+
+BuildRunSpec _run(String key) => parseBuildRunSpecs(
+  File('assets/rj/g9a/data/chemistry_build_run.json').readAsStringSync(),
+)[key]!;
+
+Widget _app(ChemistryScoring s, BuildQuestion q, BuildRunSpec r) => MaterialApp(
+  home: BuildRunPage(scoring: s, question: q, run: r),
+);
+
+/// 用点选方式装配：先点部件，再点槽位（引擎支持）。这里直接走引擎难以取到，
+/// 所以页面测试只验证：进入、安全提示、试运行按钮、不累。
+void main() {
+  testWidgets('B2-1：能进入，按钮叫「试运行」，保留不在家操作，无计时与排名', (tester) async {
+    final q = _q('chemistry_unit2_build.json', 'B2-1');
+    await tester.pumpWidget(
+      _app(ChemistryScoring(userId: UserId('u')), q, _run('B2-1')),
+    );
+    expect(find.text('试运行'), findsOneWidget);
+    expect(find.text('仅作教材实验示意，不在家操作'), findsOneWidget);
+    for (final w in ['倒计时', '排名', '快点', '剩余时间']) {
+      expect(find.textContaining(w), findsNothing);
+    }
+  });
+
+  testWidgets('B2-1：点选装配，装错出漏气现象与原因，改对后运行成功', (tester) async {
+    final q = _q('chemistry_unit2_build.json', 'B2-1');
+    await tester.pumpWidget(
+      _app(ChemistryScoring(userId: UserId('u')), q, _run('B2-1')),
+    );
+    Future<void> put(String slot, String part) async {
+      await tester.ensureVisible(find.byKey(ValueKey('part-$part')));
+      await tester.tap(find.byKey(ValueKey('part-$part')));
+      await tester.pump();
+      await tester.ensureVisible(find.byKey(ValueKey('slot-$slot')));
+      await tester.pump();
+      await tester.tap(find.byKey(ValueKey('slot-$slot')));
+      await tester.pump();
+    }
+
+    await put('sl1', 'p1');
+    await put('sl2', 'p4'); // 漏斗下端在液面以上
+    await put('sl3', 'p5');
+    await put('sl4', 'p6');
+    await tester.tap(find.text('试运行'));
+    await tester.pump();
+    expect(find.byKey(const Key('run-stage-gas_leak')), findsWidgets);
+    expect(find.byKey(const Key('run-reason-sl2')), findsOneWidget);
+    expect(find.textContaining('装置运行正常'), findsNothing);
+    // 改对：取下 sl2 再装 p3。
+    await tester.ensureVisible(find.byKey(const ValueKey('slot-sl2')));
+    await tester.tap(find.byKey(const ValueKey('slot-sl2')));
+    await tester.pump();
+    await put('sl2', 'p3');
+    await tester.tap(find.text('试运行'));
+    await tester.pump();
+    expect(find.byKey(const Key('run-stage-bubbles')), findsOneWidget);
+    expect(find.textContaining('装置运行正常'), findsOneWidget);
+  });
+
+  testWidgets('safety 非空的题先读安全提示，读完才出现装配区', (tester) async {
+    final q = _q('chemistry_unit2_build.json', 'B2-2');
+    expect(q.safety, isNotEmpty);
+    await tester.pumpWidget(
+      _app(ChemistryScoring(userId: UserId('u')), q, _run('B2-2')),
+    );
+    expect(find.textContaining('安全提示'), findsOneWidget);
+    expect(find.text('试运行'), findsNothing);
+    await tester.tap(find.text('我读完了'));
+    await tester.pump();
+    expect(find.text('试运行'), findsOneWidget);
+  });
+
+  testWidgets('空装配点试运行：只给「再试试」，不泄露答案，可重试且不扣分', (tester) async {
+    final q = _q('chemistry_unit2_build.json', 'B2-1');
+    await tester.pumpWidget(
+      _app(ChemistryScoring(userId: UserId('u')), q, _run('B2-1')),
+    );
+    await tester.tap(find.text('试运行'));
+    await tester.pump();
+    expect(find.byKey(const Key('run-stage-still')), findsOneWidget);
+    expect(find.textContaining('再试试'), findsOneWidget);
+    expect(find.textContaining('装置运行正常'), findsNothing);
+    expect(find.byKey(const Key('run-reason-sl2')), findsNothing);
+    // 再点一次仍可试运行（无限重试）。
+    await tester.tap(find.text('试运行'));
+    await tester.pump();
+    expect(find.textContaining('再试试'), findsOneWidget);
+  });
+
+  testWidgets('只换数据：另一课的 fixture 用同一页面跑通', (tester) async {
+    const buildJson =
+        '{"builds":[{"id":"fx.1","knowledgePointId":"chemistry.g9.v1.u02.k002",'
+        '"level":2,"title":"Z9-9 夹具装置","explain":"夹具讲解",'
+        '"answer":{"placements":{"s1":"p1"}},"extra":{"critical":[]},'
+        '"options":{"slots":[{"id":"s1","acceptsKind":["a"],"x":0,"y":0}],'
+        '"parts":[{"id":"p1","kind":"a","label":"甲"},{"id":"p2","kind":"a","label":"乙"}]}}]}';
+    const runJson =
+        '{"runs":[{"buildKey":"Z9-9","ok":{"sceneKey":"bubbles","caption":"好"},'
+        '"failReasons":[{"slotId":"s1","wrongPartId":"p2","sceneKey":"gas_leak","message":"漏了"}]}]}';
+    final q = parseBuildQuestions(buildJson).single;
+    final run = parseBuildRunSpecs(runJson)['Z9-9']!;
+    validateRunSpec(q, run);
+    await tester.pumpWidget(
+      _app(ChemistryScoring(userId: UserId('u')), q, run),
+    );
+    expect(find.text('试运行'), findsOneWidget);
+    expect(resolveRun(q, {'s1': 'p2'}, run).scene.sceneKey, 'gas_leak');
+    expect(resolveRun(q, {'s1': 'p1'}, run).ok, isTrue);
+  });
+}

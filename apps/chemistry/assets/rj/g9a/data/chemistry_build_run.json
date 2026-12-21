@@ -1,0 +1,181 @@
+{
+  "note": "C-R4 搭建试运行数据（按标题首词 buildKey 索引，不改原搭建数据）；sceneKey 取自通用现象库。",
+  "runs": [
+    {
+      "buildKey": "B2-1",
+      "ok": {
+        "sceneKey": "bubbles",
+        "caption": "试运行成功：液体封住了漏斗下端，气泡平稳冒出，氧气被集气瓶收集。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p2",
+          "sceneKey": "gas_leak",
+          "message": "烧杯口敞开，盖不严，产生的气体从瓶口跑掉了。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p4",
+          "sceneKey": "gas_leak",
+          "message": "漏斗下端在液面以上，气体顺着漏斗跑掉了（所以要液封）。"
+        },
+        {
+          "slotId": "sl4",
+          "wrongPartId": "p7",
+          "sceneKey": "gas_miss",
+          "message": "氧气比空气略重，向下排空气法收不满，集气瓶里气体不纯。"
+        }
+      ]
+    },
+    {
+      "buildKey": "B2-2",
+      "ok": {
+        "sceneKey": "bubbles",
+        "caption": "试运行成功：试管口略向下，受热均匀，气泡平稳冒出，氧气被收集。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p8",
+          "sceneKey": "still",
+          "message": "装置没有固定好，试管夹不稳，没法继续做实验。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p3",
+          "sceneKey": "water_backflow",
+          "message": "试管口向上，管口的冷凝水会倒流回试管底部（只作示意，真实操作会有危险）。"
+        },
+        {
+          "slotId": "sl5",
+          "wrongPartId": "p7",
+          "sceneKey": "gas_miss",
+          "message": "导管只到瓶口，瓶底的空气排不出去，收集的氧气不纯。"
+        }
+      ]
+    },
+    {
+      "buildKey": "B4-4",
+      "ok": {
+        "sceneKey": "water_clear",
+        "caption": "试运行成功：水一层层滤过，浑水变清。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p5",
+          "sceneKey": "liquid_spill",
+          "message": "细沙放在最上层，很快堵住，水渗不下去，漫出来了。"
+        },
+        {
+          "slotId": "sl4",
+          "wrongPartId": "p6",
+          "sceneKey": "water_cloudy",
+          "message": "没有托层，细小的沙和炭粉漏进水里，水还是浑浊。"
+        }
+      ]
+    },
+    {
+      "buildKey": "B6-1",
+      "ok": {
+        "sceneKey": "bubbles",
+        "caption": "试运行成功：气泡平稳冒出，二氧化碳从瓶底向上把空气排出，被收集。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p2",
+          "sceneKey": "gas_leak",
+          "message": "蒸发皿口敞开，盛不住反应，也盖不严，气体跑掉了。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p4",
+          "sceneKey": "gas_leak",
+          "message": "漏斗下端在液面以上，气体顺着漏斗跑掉了。"
+        },
+        {
+          "slotId": "sl4",
+          "wrongPartId": "p7",
+          "sceneKey": "gas_miss",
+          "message": "二氧化碳比空气重，向下排空气法收不到，气体留不住。"
+        }
+      ]
+    },
+    {
+      "buildKey": "X4-4",
+      "ok": {
+        "sceneKey": "water_clear",
+        "caption": "试运行成功：浑浊的水流过各层，变得清澈。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p3",
+          "sceneKey": "water_cloudy",
+          "message": "纯棉布层吸不走水里的颜色和异味，水还是黄的。"
+        },
+        {
+          "slotId": "sl3",
+          "wrongPartId": "p5",
+          "sceneKey": "water_cloudy",
+          "message": "大块石头缝隙太大，细小的杂质直接漏下去，水还是浑的。"
+        }
+      ]
+    },
+    {
+      "buildKey": "X4-1",
+      "ok": {
+        "sceneKey": "water_clear",
+        "caption": "试运行成功：滤液沿玻璃棒流下，经滤纸后变清。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p2",
+          "sceneKey": "liquid_bypass",
+          "message": "滤纸边缘高于漏斗口，液体从滤纸外面绕过去，没被过滤。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p4",
+          "sceneKey": "liquid_spill",
+          "message": "直接倾倒，液体冲破滤纸，还溅到外面。"
+        },
+        {
+          "slotId": "sl3",
+          "wrongPartId": "p6",
+          "sceneKey": "liquid_spill",
+          "message": "漏斗下端悬在烧杯中央，滤液会溅起来。"
+        }
+      ]
+    },
+    {
+      "buildKey": "X5-1",
+      "ok": {
+        "sceneKey": "bubbles",
+        "caption": "试运行成功：氧气经加湿过滤仓冒出气泡，湿润后输出。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p2",
+          "sceneKey": "still",
+          "message": "这里没有能产生氧气的反应物，看不到任何气泡。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p4",
+          "sceneKey": "still",
+          "message": "导管不入水，气体直接出来，看不到气泡，也起不到湿润作用。"
+        },
+        {
+          "slotId": "sl3",
+          "sceneKey": "gas_leak",
+          "message": "导管没有接好，气体从缝隙里跑掉了。"
+        }
+      ]
+    }
+  ]
+}

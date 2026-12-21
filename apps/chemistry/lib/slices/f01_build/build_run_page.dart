@@ -1,0 +1,147 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/game_kit/engines.dart';
+import 'package:shared/game_kit/game_kit.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../../content/build_loader.dart';
+import '../../content/build_run_model.dart';
+import '../../scoring/chemistry_scoring.dart';
+import 'run_stage.dart';
+
+/// C-R4 搭建加「试运行」：装好后点「试运行」，装置按装配结果出现现象。
+/// 判定仍用 [DragBuildEngine.submit]；首次提交计一次作答，重试只给反馈，不扣分、不计时。
+class BuildRunPage extends StatefulWidget {
+  const BuildRunPage({
+    super.key,
+    required this.scoring,
+    required this.question,
+    required this.run,
+  });
+
+  final ChemistryScoring scoring;
+  final BuildQuestion question;
+  final BuildRunSpec run;
+
+  @override
+  State<BuildRunPage> createState() => _BuildRunPageState();
+}
+
+class _BuildRunPageState extends State<BuildRunPage> {
+  late final DragBuildEngine _engine;
+  late bool _ready;
+  RunOutcome? _outcome;
+
+  @override
+  void initState() {
+    super.initState();
+    _ready = widget.question.safety.isEmpty;
+    _engine = DragBuildEngine()
+      ..start(widget.question.toConfig(onAnswer: (_) {}, onResult: _onResult));
+  }
+
+  void _onResult(BuildResult r) {
+    if (r.attempt == 1) {
+      widget.scoring.recordAnswer(
+        knowledgePointId: widget.question.knowledgePointId,
+        level: widget.question.level,
+        correct: r.completed,
+        answeredAt: DateTime.now().toUtc(),
+        questionId: widget.question.id,
+      );
+    }
+    _outcome = resolveRun(widget.question, _engine.placements, widget.run);
+  }
+
+  @override
+  void dispose() {
+    _engine.dispose();
+    super.dispose();
+  }
+
+  String _slotName(String slotId) {
+    final i = widget.question.slots.indexWhere((s) => s.id == slotId);
+    return '第 ${i + 1} 处';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final q = widget.question;
+    if (!_ready) {
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: q.title,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '安全提示：${q.safety}',
+                style: const TextStyle(color: LxColors.text),
+              ),
+              const SizedBox(height: 16),
+              LxButton.primary(
+                onPressed: () => setState(() => _ready = true),
+                label: '我读完了',
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    final o = _outcome;
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: q.title,
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            DragBuildView(
+              engine: _engine,
+              submitLabel: '试运行',
+              onSubmitted: (_) => setState(() {}),
+            ),
+            if (o != null) ...[
+              const SizedBox(height: 12),
+              RunStage(
+                key: ValueKey(
+                  '${o.ok}-${o.scene.sceneKey}-${o.reasons.length}',
+                ),
+                sceneKey: o.scene.sceneKey,
+                caption: o.scene.caption,
+              ),
+              if (o.ok)
+                FeedbackSheet.correct(message: '装置运行正常。${q.explain}')
+              else ...[
+                for (final r in o.reasons)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      '${_slotName(r.slotId)}：${r.message}',
+                      key: Key('run-reason-${r.slotId}'),
+                      style: const TextStyle(color: LxColors.text),
+                    ),
+                  ),
+                FeedbackSheet.explain(
+                  message: '装置还没运行成功，再试试（不扣分）。',
+                  onContinue: () => setState(() => _outcome = null),
+                ),
+              ],
+            ],
+            const SizedBox(height: 8),
+            const Text(
+              '仅作教材实验示意，不在家操作',
+              style: TextStyle(color: LxColors.text),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
