@@ -37,6 +37,7 @@ void main() {
     // 第 1 题：车身 1.00 cm → 3.45 cm，长 2.45 cm
     await _tapRulerCm(tester, 1.00);
     await _tapRulerCm(tester, 3.45);
+    await tester.ensureVisible(find.text('确认'));
     await tester.tap(find.text('确认'));
     await tester.pump();
     expect(find.textContaining('第一次读对了'), findsOneWidget);
@@ -48,6 +49,7 @@ void main() {
 
     await _tapRulerCm(tester, 0.00);
     await _tapRulerCm(tester, 5.00);
+    await tester.ensureVisible(find.text('确认'));
     await tester.tap(find.text('确认'));
     await tester.pump();
     expect(find.textContaining('这把尺子的分度值是多少'), findsOneWidget);

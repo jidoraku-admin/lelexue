@@ -196,19 +196,22 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
           Wrap(
             alignment: WrapAlignment.end,
             children: [
-              TextButton(
+              LxButton.secondary(
                 key: const Key('concept-k1-open'),
                 onPressed: _openConcept,
-                child: Text(_t('openConcept')),
+                label: _t('openConcept'),
+                expand: false,
               ),
-              TextButton(
+              LxButton.secondary(
                 key: const Key('story-open'),
                 onPressed: _openStory,
-                child: Text(_t('openStory')),
+                label: _t('openStory'),
+                expand: false,
               ),
-              TextButton(
+              LxButton.secondary(
                 onPressed: () => setState(() => _introDismissed = true),
-                child: Text(_t('dismissIntro')),
+                label: _t('dismissIntro'),
+                expand: false,
               ),
             ],
           ),
@@ -220,7 +223,7 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
   Widget _buildQuestion() {
     final q = _q;
     final showIntro = _index == 0 && _rulerResults.isEmpty && !_introDismissed;
-    return Column(
+    return SingleChildScrollView(child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (showIntro) ...[_buildIntro(), const SizedBox(height: 12)],
@@ -244,13 +247,13 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
               color: _lastCorrect == true ? Colors.green[800] : Colors.red[800],
             ),
           ),
-        const Spacer(),
+        const SizedBox(height: 16),
         if (_lastCorrect == null)
           const SizedBox.shrink()
         else
           LxButton.primary(onPressed: _next, label: _t('next')),
       ],
-    );
+    ));
   }
 
   Widget _buildRuler(RulerQuestion q) {
