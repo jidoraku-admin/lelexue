@@ -95,11 +95,11 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              TextField(
+              LxTextField(
                 key: const Key('parentNewPassword'),
                 controller: _newPassword,
                 obscureText: true,
-                decoration: const InputDecoration(labelText: '新口令'),
+                hint: '新口令',
               ),
               const SizedBox(height: 16),
               if (_message != null)
@@ -120,16 +120,17 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            TextField(
+            LxTextField(
               key: const Key('parentLoginName'),
               controller: _name,
-              decoration: const InputDecoration(labelText: '家长账号'),
+              hint: '家长账号',
             ),
-            TextField(
+            const SizedBox(height: 12),
+            LxTextField(
               key: const Key('parentLoginPassword'),
               controller: _password,
               obscureText: true,
-              decoration: const InputDecoration(labelText: '口令'),
+              hint: '口令',
             ),
             const SizedBox(height: 16),
             if (_message != null)
