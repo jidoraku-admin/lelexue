@@ -26,9 +26,9 @@ void main() {
         ),
       ),
     );
-    expect(find.text('乐乐学·语文'), findsOneWidget);
+    expect(find.textContaining('乐乐学·语文'), findsOneWidget);
     expect(tester.widget<ChineseEntry>(find.byType(ChineseEntry)).userId, uid);
-    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.tap(find.byKey(const Key('lesson-close')));
     expect(exited, 1);
   });
 }
