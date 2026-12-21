@@ -1,4 +1,4 @@
-// CH-72：外框改共通 v2 LessonScaffold，重来按钮改 LxButton。
+// CH-72：外框改共通 v2 LessonScaffold，重来按钮改 LxButton，字格改共通 ChoiceTile。
 // CH-61-a：找字（选出偏旁一致的字），替代原「限时选择（下落）」。
 //
 // S-45-z 真人测试反馈：字从上往下移动，眼睛要一直追着看，很累。
@@ -12,7 +12,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
-import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton, LxColors;
+import 'package:shared/widgets/widgets.dart' show ChoiceState, ChoiceTile, LessonScaffold, LxButton, LxColors;
 
 import '../domain/streak.dart';
 import 'learn_page.dart';
@@ -152,52 +152,22 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
       spacing: 12,
       runSpacing: 12,
       children: [
-        for (final item in _cards)
-          _card(
-            item,
-            color: _picked.contains(item.id)
-                ? LxColors.correctBg
-                : _wrong.contains(item.id)
-                ? LxColors.starOff
-                : LxColors.subjectTint('chinese'),
-          ),
+        for (final item in _cards) _card(item),
       ],
     );
   }
 
-  Widget _card(GameItem item, {required Color color}) {
+  Widget _card(GameItem item) {
     final done = _picked.contains(item.id);
     final wrong = _wrong.contains(item.id);
-    return Material(
-      color: color,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
+    return SizedBox(
+      width: 84,
+      child: ChoiceTile(
         key: ValueKey('pick-${item.id}'),
-        borderRadius: BorderRadius.circular(16),
+        subject: 'chinese',
+        label: item.prompt,
+        state: done ? ChoiceState.correct : ChoiceState.normal,
         onTap: (done || wrong || _engine.finished) ? null : () => _pick(item),
-        child: SizedBox(
-          width: 72,
-          height: 72,
-          child: Stack(
-            children: [
-              Center(
-                child: Text(
-                  item.prompt,
-                  style: TextStyle(
-                    fontSize: 36,
-                    color: wrong ? LxColors.textSecondary : LxColors.text,
-                  ),
-                ),
-              ),
-              if (done)
-                const Positioned(
-                  right: 4,
-                  top: 4,
-                  child: Icon(Icons.check_circle, size: 18, color: LxColors.correct),
-                ),
-            ],
-          ),
-        ),
       ),
     );
   }

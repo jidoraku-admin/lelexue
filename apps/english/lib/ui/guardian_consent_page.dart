@@ -78,11 +78,11 @@ class _GuardianConsentPageState extends State<GuardianConsentPage> {
                   : (v) => setState(() => _confirmed = v ?? false),
               title: const Text('我是孩子的监护人，同意收集并使用其学习数据'),
             ),
-            TextField(
+            LxTextField(
               key: const Key('consentPassword'),
               controller: _password,
               obscureText: true,
-              decoration: const InputDecoration(labelText: '家长口令（再次确认）'),
+              hint: '家长口令（再次确认）',
             ),
             const SizedBox(height: 16),
             if (_message != null)

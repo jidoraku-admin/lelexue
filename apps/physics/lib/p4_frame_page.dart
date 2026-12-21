@@ -195,7 +195,7 @@ class _P4FramePageState extends State<P4FramePage> {
           Text(
             d.text(correct ? 'feedbackCorrect' : 'feedbackWrong'),
             style: TextStyle(
-              color: correct ? Colors.green[800] : Colors.red[800],
+              color: correct ? LxColors.correct : LxColors.error,
             ),
           ),
         const Spacer(),
