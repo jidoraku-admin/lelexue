@@ -1,6 +1,7 @@
 // 复习卡界面（PH-113-b，物理-121）：逐张复习卡作答，答后立即给出原理解释。
 // 结束时把每个知识点的答对数与题数交给 [onFinished]，由调用方写回 [PhysicsReviewBook]。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/question_bank.dart';
 import '../story/rest_reminder_banner.dart';
@@ -170,10 +171,10 @@ class _ReviewPageState extends State<ReviewPage> {
           ),
         const Spacer(),
         if (chosen != null)
-          FilledButton(
+          LxButton.primary(
             key: const Key('review-next'),
             onPressed: _next,
-            child: Text(tx['next']),
+            label: tx['next'],
           ),
       ],
     );
@@ -194,7 +195,7 @@ class _ReviewPageState extends State<ReviewPage> {
             }),
           ),
         if (_wrong.isNotEmpty)
-          FilledButton(
+          LxButton.primary(
             key: const Key('review-recycle'),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
@@ -202,7 +203,7 @@ class _ReviewPageState extends State<ReviewPage> {
                     ReviewRecyclePage(items: List.of(_wrong), texts: tx),
               ),
             ),
-            child: Text(tx.fill('recycleEntry', {'n': _wrong.length})),
+            label: tx.fill('recycleEntry', {'n': _wrong.length}),
           ),
       ],
     );
@@ -294,13 +295,13 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
           ),
         const Spacer(),
         if (chosen != null)
-          FilledButton(
+          LxButton.primary(
             key: const Key('recycle-next'),
             onPressed: () => setState(() {
               _chosen = null;
               _index++;
             }),
-            child: Text(widget.texts['next']),
+            label: widget.texts['next'],
           ),
       ],
     );
