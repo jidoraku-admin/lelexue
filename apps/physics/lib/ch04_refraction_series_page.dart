@@ -71,15 +71,21 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
   @override
   Widget build(BuildContext context) {
     if (_error != null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(_title)),
+      return LessonScaffold(
+        subject: 'physics',
+        title: _title,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: const Center(child: LevelLoadFailedText()),
       );
     }
     final d = _data;
     if (d == null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(_title)),
+      return LessonScaffold(
+        subject: 'physics',
+        title: _title,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -92,8 +98,11 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
       return _buildView(d, b);
     }
     final stars = refractionStars(_predOk, np, _built, nb);
-    return Scaffold(
-      appBar: AppBar(title: Text(d.text('settle', {'title': _ttlName}))),
+    return LessonScaffold(
+      subject: 'physics',
+      title: d.text('settle', {'title': _ttlName}),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: Center(
         child: Text(
           d.text('result', {
@@ -110,16 +119,15 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
   }
 
   Widget _predictionView(RefractionData d, RefractionPrediction p) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          d.text('predictTitle', {
-            'title': _ttlName,
-            'n': _step + 1,
-            'total': d.predictions.length,
-          }),
-        ),
-      ),
+    return LessonScaffold(
+      subject: 'physics',
+      title: d.text('predictTitle', {
+        'title': _ttlName,
+        'n': _step + 1,
+        'total': d.predictions.length,
+      }),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -157,16 +165,15 @@ class _Ch04RefractionSeriesPageState extends State<Ch04RefractionSeriesPage> {
 
   Widget _buildView(RefractionData d, RefractionBuild b) {
     final idx = _step - d.predictions.length;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          d.text('buildTitle', {
-            'title': _ttlName,
-            'n': idx + 1,
-            'total': d.builds.length,
-          }),
-        ),
-      ),
+    return LessonScaffold(
+      subject: 'physics',
+      title: d.text('buildTitle', {
+        'title': _ttlName,
+        'n': idx + 1,
+        'total': d.builds.length,
+      }),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
