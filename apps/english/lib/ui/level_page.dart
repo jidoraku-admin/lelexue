@@ -367,17 +367,12 @@ class _LevelPageState extends State<LevelPage> {
               child: AnimatedScale(
                 scale: run.lastCorrect && run.lastChoice == i ? 1.04 : 1.0,
                 duration: const Duration(milliseconds: 200),
-                child: FilledButton.tonal(
+                child: ChoiceTile(
                   key: ValueKey('option-$i'),
-                  onPressed: run.lastCorrect ? null : () => _choose(i),
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    backgroundColor: _optionColor(theme, i),
-                  ),
-                  child: Text(
-                    q.options[i],
-                    style: const TextStyle(fontSize: 18),
-                  ),
+                  subject: 'english',
+                  label: q.options[i],
+                  state: _optionState(i),
+                  onTap: run.lastCorrect ? null : () => _choose(i),
                 ),
               ),
             ),
@@ -549,10 +544,10 @@ class _LevelPageState extends State<LevelPage> {
     return widget.characters[run.index % widget.characters.length];
   }
 
-  Color? _optionColor(ThemeData theme, int i) {
-    if (run.lastChoice != i) return null;
-    if (!run.lastCorrect && !_wrongFlash) return null;
-    return run.lastCorrect ? Colors.green.shade200 : Colors.orange.shade200;
+  ChoiceState _optionState(int i) {
+    if (run.lastChoice != i) return ChoiceState.normal;
+    if (run.lastCorrect) return ChoiceState.correct;
+    return _wrongFlash ? ChoiceState.selected : ChoiceState.normal;
   }
 
   Widget _result(BuildContext context) {
