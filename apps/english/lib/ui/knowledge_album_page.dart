@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 /// 知识卡册里的一张卡：一课一张，学完本课才点亮（设计 §3，EN-T-244）。
 class KnowledgeCard {
@@ -52,7 +53,7 @@ class KnowledgeAlbumPage extends StatelessWidget {
             ),
           const SizedBox(height: 8),
           for (final c in cards)
-            Card(
+            LxCard(
               key: Key('album-card-${c.lessonNumber}'),
               child: Padding(
                 padding: const EdgeInsets.all(12),
