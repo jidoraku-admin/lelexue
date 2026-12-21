@@ -1,0 +1,268 @@
+{
+ "_meta": {
+  "format": "math.build variant=expr_order（MA-61；要求页 apps/math/docs/round2/briefs/r02-expression-bench.md）",
+  "note": "原创题面，不复制教材原文；运算符按出现次序从 0 编号；order 为正确运算次序，equivalentOrders 为同级等价次序，steps 须与 order 机械算出一致（解析时校验）；status=draft，发布需真人题库审核（0016）"
+ },
+ "groupSize": 5,
+ "items": [
+  {
+   "id": "math.g3.v1.u02.e001",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k002",
+   "prompt": "小华买 2 支笔，每支 3 元，再买 1 本 8 元的本子。排一排：先算哪一步？",
+   "tokens": [
+    "8",
+    "+",
+    "2",
+    "×",
+    "3"
+   ],
+   "order": [
+    1,
+    0
+   ],
+   "steps": [
+    6,
+    14
+   ],
+   "hint": "想一想：几个几是乘法，它和加法比谁先？"
+  },
+  {
+   "id": "math.g3.v1.u02.e002",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k003",
+   "prompt": "8 元的笔袋加 2 元的本子是一套，买 3 套。要先算一套多少钱，该怎么圈？",
+   "tokens": [
+    "8",
+    "+",
+    "2",
+    "×",
+    "3"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "steps": [
+    10,
+    30
+   ],
+   "hint": "一套要先算出来，圈住它再乘。",
+   "parens": {
+    "start": 0,
+    "end": 1
+   }
+  },
+  {
+   "id": "math.g3.v1.u02.e003",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k001",
+   "prompt": "有 20 个球，先拿走 6 个，又拿走 4 个。",
+   "tokens": [
+    "20",
+    "-",
+    "6",
+    "-",
+    "4"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "steps": [
+    14,
+    10
+   ],
+   "hint": "只有加减时，从左往右一步一步来。"
+  },
+  {
+   "id": "math.g3.v1.u02.e004",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k005",
+   "prompt": "60 个苹果平均分给 5 人，每人再放回 7 个。",
+   "tokens": [
+    "60",
+    "÷",
+    "5",
+    "-",
+    "7"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "steps": [
+    12,
+    5
+   ],
+   "hint": "先分，再减。乘除和加减在一起，先看乘除。"
+  },
+  {
+   "id": "math.g3.v1.u02.e005",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k006",
+   "prompt": "小华算 18 − 6 ÷ 3，要先做哪一步？排一排看看结果。",
+   "tokens": [
+    "18",
+    "-",
+    "6",
+    "÷",
+    "3"
+   ],
+   "order": [
+    1,
+    0
+   ],
+   "steps": [
+    2,
+    16
+   ],
+   "hint": "除法比减法先算。"
+  },
+  {
+   "id": "math.g3.v1.u02.e006",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k004",
+   "prompt": "比一比：6 × 3 + 2 不加括号，顺序怎么排？",
+   "tokens": [
+    "6",
+    "×",
+    "3",
+    "+",
+    "2"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "steps": [
+    18,
+    20
+   ],
+   "hint": "不加括号时，乘法先算。"
+  },
+  {
+   "id": "math.g3.v1.u02.e007",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k004",
+   "prompt": "再比一比：把 3 + 2 圈起来的 6 × (3 + 2)，先后怎么排？",
+   "tokens": [
+    "6",
+    "×",
+    "3",
+    "+",
+    "2"
+   ],
+   "order": [
+    1,
+    0
+   ],
+   "steps": [
+    5,
+    30
+   ],
+   "hint": "括号里的先算。",
+   "parens": {
+    "start": 1,
+    "end": 2
+   }
+  },
+  {
+   "id": "math.g3.v1.u02.e008",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k007",
+   "prompt": "先有 10 个，又来 5 个，再用掉 3 个。",
+   "tokens": [
+    "10",
+    "+",
+    "5",
+    "-",
+    "3"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "steps": [
+    15,
+    12
+   ],
+   "hint": "加减同级，从左往右最稳；先算后两个也对。",
+   "equivalentOrders": [
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "math.g3.v1.u02.e009",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k008",
+   "prompt": "5 元的笔，加 3 本每本 4 元的本子，再减去优惠的 2 元。",
+   "tokens": [
+    "5",
+    "+",
+    "3",
+    "×",
+    "4",
+    "-",
+    "2"
+   ],
+   "order": [
+    1,
+    0,
+    2
+   ],
+   "steps": [
+    12,
+    17,
+    15
+   ],
+   "hint": "先算乘法，再处理加和减。",
+   "equivalentOrders": [
+    [
+     1,
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "math.g3.v1.u02.e010",
+   "itemType": "math.build",
+   "variant": "expr_order",
+   "knowledgePoint": "math.g3.v1.u02.k009",
+   "prompt": "20 元先去掉 8 元，剩下的平均分给 4 人。要用括号让减法先做。",
+   "tokens": [
+    "20",
+    "-",
+    "8",
+    "÷",
+    "4"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "steps": [
+    12,
+    3
+   ],
+   "hint": "想一想：不圈括号时，除法会先算。",
+   "parens": {
+    "start": 0,
+    "end": 1
+   }
+  }
+ ]
+}
