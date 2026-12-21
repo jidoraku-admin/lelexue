@@ -442,7 +442,7 @@ class ConceptPainter extends CustomPainter {
       default:
         // 俯视图：上层在前；下层灰色轮廓在其后（镜 3 淡入）。
         final outline = Paint()
-          ..color = const Color(0xFF9AA5B1)
+          ..color = LxColors.starOff
               .withValues(alpha: (_shot == 2 ? k * 2 : 1.0).clamp(0.0, 1.0))
           ..style = PaintingStyle.stroke
           ..strokeWidth = 3;
@@ -488,7 +488,7 @@ class ConceptPainter extends CustomPainter {
       canvas.drawPath(rightFace, _fill(hi == 2 ? _lamp : _teal, a * 0.8));
       if (_shot == 2) {
         final dash = Paint()
-          ..color = const Color(0xFF9AA5B1)
+          ..color = LxColors.starOff
               .withValues(alpha: (k * 2).clamp(0.0, 1.0))
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2;
