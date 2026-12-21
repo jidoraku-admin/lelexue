@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'lx_loading_view.dart';
 import '../data/unit_repository.dart';
@@ -52,18 +53,22 @@ class _CoverWordPageState extends State<CoverWordPage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    ChoiceChip(
+                    (_coverZh
+                        ? LxButton.primary
+                        : LxButton.secondary)(
                       key: const Key('cover-zh'),
-                      label: const Text('遮中文'),
-                      selected: _coverZh,
-                      onSelected: (_) => _switchSide(true),
+                      label: '遮中文',
+                      expand: false,
+                      onPressed: () => _switchSide(true),
                     ),
                     const SizedBox(width: 12),
-                    ChoiceChip(
+                    (!_coverZh
+                        ? LxButton.primary
+                        : LxButton.secondary)(
                       key: const Key('cover-en'),
-                      label: const Text('遮英文'),
-                      selected: !_coverZh,
-                      onSelected: (_) => _switchSide(false),
+                      label: '遮英文',
+                      expand: false,
+                      onPressed: () => _switchSide(false),
                     ),
                   ],
                 ),
