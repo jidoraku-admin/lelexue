@@ -144,11 +144,16 @@ class _LearnPageState extends State<LearnPage> {
           ),
         ),
       if (_chosen != null && back == null)
-        const Text('答对了！', key: ValueKey('learn-check-right')),
+        const Text(
+          '答对了！',
+          key: ValueKey('learn-check-right'),
+          style: TextStyle(color: LxColors.correct),
+        ),
       if (back != null) ...[
         Text(
           _wrong >= 2 ? '没关系，我们继续往下学。' : '再看一看前面的内容，再试一次。',
           key: const ValueKey('learn-check-wrong'),
+          style: const TextStyle(color: LxColors.text),
         ),
         if (_wrong < 2)
           LxButton.secondary(
@@ -260,7 +265,7 @@ class KnowledgeCardBookPage extends StatelessWidget {
                         Expanded(
                           child: Text(
                             '本单元知识卡集齐啦！',
-                            style: TextStyle(fontSize: 16),
+                            style: TextStyle(fontSize: 16, color: LxColors.text),
                           ),
                         ),
                       ],

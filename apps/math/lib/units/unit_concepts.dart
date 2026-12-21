@@ -8,7 +8,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxColors;
 
 import '../catalog/math_catalog.dart';
 import '../unlock/island1_intro.dart';
@@ -107,10 +107,11 @@ void registerUnitConcepts(DefaultAnimationService s) {
   }
 }
 
-const Color _teal = Color(0xFF46BEBE);
-const Color _lamp = Color(0xFFFFD23C);
-const Color _navy = Color(0xFF233246);
-const Color _mid = Color(0xFF3C7882);
+// 视觉 v2：动画配色取共通令牌（主色=数学学科色，灯=太阳黄，底=正文深色）。
+final Color _teal = LxColors.subjectColor('math');
+const Color _lamp = LxColors.sun;
+const Color _navy = LxColors.text;
+final Color _mid = LxColors.gradientOf('math').last;
 
 /// 概念动画播放器：播完或点「跳过」后回调 [onDone]，仅一次。
 class UnitConceptAnimation extends StatefulWidget {
@@ -195,7 +196,7 @@ class _UnitConceptAnimationState extends State<UnitConceptAnimation>
                       child: Text(
                         widget.concept.captions[shot],
                         style: const TextStyle(
-                          color: Color(0xFFFFFFFF),
+                          color: LxColors.background,
                           fontSize: 24,
                         ),
                       ),

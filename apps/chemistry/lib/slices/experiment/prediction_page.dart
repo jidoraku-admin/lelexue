@@ -34,7 +34,11 @@ class _PredictionPageState extends State<PredictionPage> {
             ? Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('安全提示：${e.safety}', key: const Key('safety-gate')),
+                  Text(
+                    '安全提示：${e.safety}',
+                    key: const Key('safety-gate'),
+                    style: const TextStyle(color: LxColors.text),
+                  ),
                   const Spacer(),
                   LxButton.primary(
                     onPressed: () => setState(() => _safetyRead = true),
@@ -52,9 +56,13 @@ class _PredictionPageState extends State<PredictionPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (e.needsSafetyGate) Text('安全提示：${e.safety}'),
+        if (e.needsSafetyGate)
+          Text(
+            '安全提示：${e.safety}',
+            style: const TextStyle(color: LxColors.text),
+          ),
         const SizedBox(height: 12),
-        Text(e.setup, style: const TextStyle(fontSize: 18)),
+        Text(e.setup, style: const TextStyle(fontSize: 18, color: LxColors.text)),
         const SizedBox(height: 16),
         for (var i = 0; i < e.options.length; i++)
           Padding(
@@ -83,10 +91,13 @@ class _PredictionPageState extends State<PredictionPage> {
                 ? '预测正确。'
                 : '再想想。结果是：${e.options[e.answerIndex]}',
             key: const Key('prediction-result'),
-            style: const TextStyle(fontWeight: FontWeight.bold),
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              color: LxColors.text,
+            ),
           ),
           const SizedBox(height: 4),
-          Text(e.explain),
+          Text(e.explain, style: const TextStyle(color: LxColors.text)),
         ],
       ],
     );
