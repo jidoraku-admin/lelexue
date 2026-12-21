@@ -1,0 +1,329 @@
+{
+ "source": "化学九年级上册「讲明白」讲解数据（C-IN-35；依据 apps/chemistry/docs/round2/assessment.md §3；内容为自写提要，不含课本原文；0003/0012/0082）",
+ "authored_by": "ai",
+ "schema": "explain-script/v1",
+ "schemaNote": "mode: clip（私有库出片，缺片时播放器用 script 三问文字兜底）| demo（通用互动演示，新课只填 templateData）| existing（保留现有动画，只补三问）；clip.status: placeholder（片名占位，待私有库出片），成片须人看后才改 ready",
+ "safety": "仅作教材实验示意，不在家操作",
+ "lessons": [
+  {
+   "lessonId": "chemistry.g9.v1.u02.l1",
+   "mode": "clip",
+   "template": "clip-player",
+   "script": {
+    "what": "空气是由氮气、氧气等多种气体组成的混合物，氧气约占五分之一",
+    "why": "红磷燃烧只耗氧不产生气体，罩内压强变小，水被压入的体积就等于耗掉的氧气体积",
+    "demo": "密闭罩内红磷燃烧，水位上升并标出约 1/5；饼图展示成分"
+   },
+   "clip": {
+    "fileName": "chemistry_u02_l1_explain.mp4",
+    "durationSec": 75,
+    "status": "placeholder",
+    "narration": [
+     "空气看不见，里面却有好几种气体。",
+     "我们用红磷来数一数氧气有多少。",
+     "红磷燃烧把罩里的氧气用掉，罩内气压变小。",
+     "水被压进来，进来的水就是氧气的体积。",
+     "水位大约停在五分之一处，所以氧气约占五分之一。"
+    ],
+    "captionFile": "chemistry_u02_l1_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u02.x1",
+   "mode": "clip",
+   "template": "clip-player",
+   "script": {
+    "what": "空气质量指数用来表示空气受污染的程度，主要污染物有颗粒物、二氧化硫、二氧化氮等",
+    "why": "指数由各种污染物浓度分别折算后取最大者，所以哪一项超标就看哪一项",
+    "demo": "监测站示意，污染物图标与指数条；数值只用示意，不编造真实数据"
+   },
+   "clip": {
+    "fileName": "chemistry_u02_x1_explain.mp4",
+    "durationSec": 75,
+    "status": "placeholder",
+    "narration": [
+     "空气干不干净，监测站来告诉我们。",
+     "站里测几种主要污染物。",
+     "每种污染物折算成一个分数，取最高的作为指数。",
+     "指数越高，说明污染越重，出门要注意防护。"
+    ],
+    "captionFile": "chemistry_u02_x1_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u03.l3",
+   "mode": "clip",
+   "template": "clip-player",
+   "script": {
+    "what": "元素是质子数相同的一类原子的总称，用元素符号表示",
+    "why": "同一种元素的原子质子数相同，所以用同一个符号；符号第一个字母大写、第二个小写",
+    "demo": "同类原子聚成一族，符号卡片翻转，大小写书写规范示意"
+   },
+   "clip": {
+    "fileName": "chemistry_u03_l3_explain.mp4",
+    "durationSec": 75,
+    "status": "placeholder",
+    "narration": [
+     "世界上物质很多，元素只有一百多种。",
+     "质子数相同的原子，属于同一种元素。",
+     "每种元素有自己的符号，第一个字母大写，第二个小写。",
+     "看清大小写，符号才不会弄混。"
+    ],
+    "captionFile": "chemistry_u03_l3_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u03.x2",
+   "mode": "clip",
+   "template": "clip-player",
+   "script": {
+    "what": "人们对原子结构的认识随实验证据不断修正",
+    "why": "每个新模型都是为了解释旧模型解释不了的实验现象",
+    "demo": "时间线：实心球、枣糕、行星式、电子云；只讲模型，人物形象须人看"
+   },
+   "clip": {
+    "fileName": "chemistry_u03_x2_explain.mp4",
+    "durationSec": 75,
+    "status": "placeholder",
+    "narration": [
+     "原子太小，人们是一步步认识它的。",
+     "最早认为原子是实心的小球。",
+     "后来发现里面有带电的粒子，模型换成了枣糕。",
+     "再后来的实验表明中心有很小的核，电子在外面绕核运动。",
+     "今天用电子云描述电子的出没，认识还在发展。"
+    ],
+    "captionFile": "chemistry_u03_x2_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u06.l2",
+   "mode": "clip",
+   "template": "clip-player",
+   "script": {
+    "what": "二氧化碳和一氧化碳都由碳、氧两种元素组成，但分子构成不同，性质也不同",
+    "why": "一个分子里多一个氧原子，就决定了化学性质不同；一氧化碳有毒，二氧化碳不支持呼吸也不燃烧",
+    "demo": "分子球棍对比；毒性只示意，不出现危险操作（0043）"
+   },
+   "clip": {
+    "fileName": "chemistry_u06_l2_explain.mp4",
+    "durationSec": 75,
+    "status": "placeholder",
+    "narration": [
+     "二氧化碳和一氧化碳，名字只差一个字。",
+     "二氧化碳分子多一个氧原子。",
+     "分子不同，性质就不同。",
+     "一氧化碳有毒，要注意通风，这里只作示意。"
+    ],
+    "captionFile": "chemistry_u06_l2_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u06.x5",
+   "mode": "clip",
+   "template": "clip-player",
+   "script": {
+    "what": "碳在自然界里循环，低碳生活就是减少二氧化碳的排放",
+    "why": "排放与吸收失去平衡，大气中的二氧化碳就会增多",
+    "demo": "循环箭头图：燃烧、呼吸排放，光合作用吸收；生活场景图标"
+   },
+   "clip": {
+    "fileName": "chemistry_u06_x5_explain.mp4",
+    "durationSec": 75,
+    "status": "placeholder",
+    "narration": [
+     "碳在自然界里不停地循环。",
+     "燃烧和呼吸把二氧化碳放进大气。",
+     "植物的光合作用又把它吸收回去。",
+     "我们少用能源、多种树，就是低碳生活。"
+    ],
+    "captionFile": "chemistry_u06_x5_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u07.l2",
+   "mode": "clip",
+   "template": "clip-player",
+   "script": {
+    "what": "煤、石油、天然气是化石能源，使用时既要用得好，也要减少污染",
+    "why": "化石能源形成需要漫长年代，用得快补不上，燃烧还会放出污染物",
+    "demo": "地层演变示意，利用与污染对比"
+   },
+   "clip": {
+    "fileName": "chemistry_u07_l2_explain.mp4",
+    "durationSec": 75,
+    "status": "placeholder",
+    "narration": [
+     "煤、石油、天然气是远古生物留下的能量。",
+     "它们在地下经过很长时间才形成。",
+     "烧得越多，剩得越少，还会产生污染物。",
+     "所以要节约使用，也要开发新能源。"
+    ],
+    "captionFile": "chemistry_u07_l2_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u07.x6",
+   "mode": "clip",
+   "template": "clip-player",
+   "script": {
+    "what": "家用燃料从柴草发展到煤、煤气、天然气，使用时要注意安全",
+    "why": "燃料越清洁、燃烧越充分，污染越少，但可燃气体泄漏有风险，要通风",
+    "demo": "燃料变迁时间线，使用安全提示，不示危险操作"
+   },
+   "clip": {
+    "fileName": "chemistry_u07_x6_explain.mp4",
+    "durationSec": 75,
+    "status": "placeholder",
+    "narration": [
+     "家里做饭用的燃料，一直在变化。",
+     "从柴草到煤，再到煤气和天然气。",
+     "燃料更清洁了，但要注意不泄漏、勤通风。",
+     "发现异味，开窗并请成人处理。"
+    ],
+    "captionFile": "chemistry_u07_x6_explain.srt"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u02.a1",
+   "mode": "demo",
+   "template": "lab-bench",
+   "script": {
+    "what": "制取并收集氧气的实验步骤与现象",
+    "why": "每一步操作对应一个装置状态，顺序错了现象就不对",
+    "demo": "在实验台上按步骤取仪器、做操作，画面出现对应状态"
+   },
+   "templateData": {
+    "steps": "[{apparatus,action,resultState,errorHint}]",
+    "source": "C-R2 实验台数据",
+    "safety": "仅作教材实验示意，不在家操作"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u04.a2",
+   "mode": "demo",
+   "template": "lab-bench",
+   "script": {
+    "what": "水的净化实验的操作步骤与现象",
+    "why": "过滤、吸附、蒸馏各去除不同杂质，步骤决定净化效果",
+    "demo": "实验台逐步执行，下一步才解锁"
+   },
+   "templateData": {
+    "steps": "[{apparatus,action,resultState,errorHint}]",
+    "source": "C-R2 实验台数据",
+    "safety": "仅作教材实验示意，不在家操作"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u03.l2",
+   "mode": "demo",
+   "template": "particle-bench",
+   "script": {
+    "what": "原子由原子核和核外电子构成，质子数决定元素种类",
+    "why": "质子数不同元素就不同；电子按层排布，各层有容量",
+    "demo": "拖粒子搭出指定原子并排电子"
+   },
+   "templateData": {
+    "particles": "[{id,label,charge}]",
+    "rules": "[count_equals]",
+    "targetState": "数据给出"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u04.l2",
+   "mode": "demo",
+   "template": "particle-bench",
+   "script": {
+    "what": "水由氢元素和氧元素组成",
+    "why": "电解水得到氢气和氧气，体积比约 2:1，说明水里含这两种元素",
+    "demo": "点「通电」看水分解，数两种气体体积"
+   },
+   "templateData": {
+    "rules": "[ratio]",
+    "note": "体积比只来自数据"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u04.l3",
+   "mode": "demo",
+   "template": "particle-bench",
+   "script": {
+    "what": "化学式表示物质的组成",
+    "why": "化学式由元素符号和右下角数字表示各原子个数",
+    "demo": "拖原子搭出分子并写出化学式"
+   },
+   "templateData": {
+    "rules": "[count_equals]"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u05.l2",
+   "mode": "demo",
+   "template": "particle-bench",
+   "script": {
+    "what": "化学方程式表示反应物、生成物和反应条件",
+    "why": "化学反应前后原子种类和数目不变，所以两边要配平",
+    "demo": "拖原子到方程式两侧直到两边原子数相等"
+   },
+   "templateData": {
+    "rules": "[balanced{equation}]",
+    "note": "方程式只来自数据，不写死"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u06.l1",
+   "mode": "demo",
+   "template": "particle-bench",
+   "script": {
+    "what": "金刚石和石墨都由碳元素组成，但物理性质差别很大",
+    "why": "碳原子排列方式不同，决定了硬度、导电性不同",
+    "demo": "对比两种排列，拖原子摆出两种结构"
+   },
+   "templateData": {
+    "rules": "[count_equals]",
+    "targetState": "两种排列各一"
+   }
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u01.l1",
+   "mode": "existing",
+   "template": "compare-switch",
+   "script": {
+    "what": "物质的变化分物理变化和化学变化，性质是物质表现出的特点",
+    "why": "是否生成新物质是判断变化类型的依据",
+    "demo": "沿用现有变化与性质动画；分类判断随 C-R1 分类篮"
+   },
+   "templateData": {
+    "existing": "change_animation, property_animation"
+   },
+   "note": "保留现有动画，只补三问；不新增专用页面"
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u01.l2",
+   "mode": "existing",
+   "template": "lab-bench",
+   "script": {
+    "what": "化学是以实验为基础的科学，要规范使用仪器",
+    "why": "操作规范是为了安全和结果可靠",
+    "demo": "沿用现有加热与仪器动画；实验台随 C-R2"
+   },
+   "templateData": {
+    "existing": "heat_tube_animation, instrument_use_animation"
+   },
+   "note": "保留现有动画；专用动画后续按评估 §4 改通用模板"
+  },
+  {
+   "lessonId": "chemistry.g9.v1.u05.x4",
+   "mode": "existing",
+   "template": "step-demo",
+   "script": {
+    "what": "简易供氧器利用化学反应持续产生氧气",
+    "why": "反应物与装置设计决定产氧速度与安全性",
+    "demo": "沿用现有动画；随 C-R4 搭建加运行反馈"
+   },
+   "templateData": {
+    "existing": "u5_01"
+   },
+   "note": "保留，随 C-R4"
+  }
+ ]
+}
