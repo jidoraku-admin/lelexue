@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/english_assets.dart';
 
@@ -38,7 +39,7 @@ class LegalPage extends StatelessWidget {
                   ],
                 ),
               )
-            : const Center(child: Text('该文档的法务已审版本待提供')),
+            : const LxEmptyState(message: '该文档的法务已审版本待提供'),
       ),
     );
   }
