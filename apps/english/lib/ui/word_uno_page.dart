@@ -233,13 +233,7 @@ class _CardTile extends StatelessWidget {
             color: base,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: Colors.white, width: 3),
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.black26,
-                blurRadius: 4,
-                offset: Offset(0, 2),
-              ),
-            ],
+            boxShadow: LxColors.cardShadow,
           ),
           child: Text(
             card.text,
