@@ -140,15 +140,17 @@ class _StudentAdminPageState extends State<StudentAdminPage> {
             ],
           ),
           actions: [
-            TextButton(
+            LxButton.secondary(
               key: const Key('lifecycleCancel'),
               onPressed: () => Navigator.of(c).pop(false),
-              child: const Text('取消'),
+              label: '取消',
+              expand: false,
             ),
-            TextButton(
+            LxButton.primary(
               key: const Key('lifecycleConfirm'),
               onPressed: () => Navigator.of(c).pop(true),
-              child: const Text('确认注销'),
+              label: '确认注销',
+              expand: false,
             ),
           ],
         ),
