@@ -56,6 +56,10 @@ void main() {
 
   group('补救后再挑战', () {
     testWidgets('补救后再挑战，重新从第 1 题开始并可击败 Boss', (tester) async {
+      // 外框改共通 LessonScaffold 后顶栏占高，加高测试屏避免按钮落在屏外。
+      tester.view.physicalSize = const Size(800, 1200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
           home: Ch01BossPage(

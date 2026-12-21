@@ -109,8 +109,7 @@ void main() {
   group('页面流程', () {
     testWidgets('入口可进入 Boss 页', (tester) async {
       await tester.pumpWidget(_app());
-      await tester.scrollUntilVisible(
-          find.text('第一章 章 Boss：机械运动综合挑战'), 600);
+      await tester.scrollUntilVisible(find.text('第一章 章 Boss：机械运动综合挑战'), 600);
       await tester.tap(find.text('第一章 章 Boss：机械运动综合挑战'));
       await tester.pumpAndSettle();
       expect(find.byType(Ch01BossPage), findsOneWidget);
@@ -118,6 +117,10 @@ void main() {
     });
 
     testWidgets('全部答对即击败 Boss', (tester) async {
+      // 外框改共通 LessonScaffold 后顶栏占高，加高测试屏避免按钮落在屏外。
+      tester.view.physicalSize = const Size(800, 1200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
           home: Ch01BossPage(
@@ -139,6 +142,10 @@ void main() {
     });
 
     testWidgets('失败后显示薄弱知识点，补救全部答对后可再次挑战', (tester) async {
+      // 外框改共通 LessonScaffold 后顶栏占高，加高测试屏避免按钮落在屏外。
+      tester.view.physicalSize = const Size(800, 1200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
           home: Ch01BossPage(
