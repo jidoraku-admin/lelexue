@@ -92,14 +92,17 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
         }),
       ),
       for (var i = 0; i < _d.predictOptions.length; i++)
-        ListTile(
-          title: Text(_d.predictOptions[i]),
-          leading: Icon(
-            _predict == i
-                ? Icons.radio_button_checked
-                : Icons.radio_button_unchecked,
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: ChoiceTile(
+            key: ValueKey('predict-$i'),
+            subject: 'physics',
+            label: _d.predictOptions[i],
+            state: _predict == i ? ChoiceState.selected : ChoiceState.normal,
+            onTap: _predictSubmitted
+                ? null
+                : () => setState(() => _predict = i),
           ),
-          onTap: _predictSubmitted ? null : () => setState(() => _predict = i),
         ),
       if (!_predictSubmitted)
         LxButton.primary(
@@ -150,14 +153,15 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
       const Divider(),
       Text(_d.summaryQuestion),
       for (var i = 0; i < _d.summaryOptions.length; i++)
-        ListTile(
-          title: Text(_d.summaryOptions[i]),
-          leading: Icon(
-            _summary == i
-                ? Icons.radio_button_checked
-                : Icons.radio_button_unchecked,
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: ChoiceTile(
+            key: ValueKey('summary-$i'),
+            subject: 'physics',
+            label: _d.summaryOptions[i],
+            state: _summary == i ? ChoiceState.selected : ChoiceState.normal,
+            onTap: () => setState(() => _summary = i),
           ),
-          onTap: () => setState(() => _summary = i),
         ),
       if (_summary != null)
         Text(
