@@ -37,9 +37,9 @@ class DailyGatherPage extends StatelessWidget {
           Text('今天要学的内容', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 4),
           if (gather.learnPoints.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text('今天没有新的据点。', key: ValueKey('gather-learn-empty')),
+            const LxEmptyState(
+              key: ValueKey('gather-learn-empty'),
+              message: '今天没有新的据点。',
             )
           else
             for (final s in gather.learnPoints)
@@ -56,9 +56,9 @@ class DailyGatherPage extends StatelessWidget {
           Text('需要复习的据点', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 4),
           if (gather.reviewPointNames.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text('今天没有需要复习的据点。', key: ValueKey('gather-review-empty')),
+            const LxEmptyState(
+              key: ValueKey('gather-review-empty'),
+              message: '今天没有需要复习的据点。',
             )
           else
             for (final name in gather.reviewPointNames)
