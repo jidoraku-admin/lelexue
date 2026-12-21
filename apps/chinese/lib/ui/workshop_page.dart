@@ -108,7 +108,10 @@ class _WorkshopPageState extends State<WorkshopPage> {
               ? Column(
                   key: const ValueKey('workshop-tiers'),
                   children: [
-                    const Text('小芽开工坊啦！选一档，自己决定难度：'),
+                    const Text(
+                      '小芽开工坊啦！选一档，自己决定难度：',
+                      style: TextStyle(color: LxColors.text),
+                    ),
                     const SizedBox(height: 16),
                     for (final t in WorkshopTier.values)
                       Padding(
