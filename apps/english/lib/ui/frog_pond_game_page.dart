@@ -273,7 +273,9 @@ class _LilyPad extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: wrong ? Colors.grey.shade300 : const Color(0xFF7CC36E),
-      shape: const StadiumBorder(side: BorderSide(color: Colors.black54)),
+      shape: const StadiumBorder(
+        side: BorderSide(color: LxColors.tileEdge, width: 2),
+      ),
       child: InkWell(
         customBorder: const StadiumBorder(),
         onTap: wrong ? null : onTap,
