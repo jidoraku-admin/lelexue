@@ -71,8 +71,11 @@ class _Ch03SublimationPageState extends State<Ch03SublimationPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(_level.title)),
+    return LessonScaffold(
+      subject: 'physics',
+      title: _level.title,
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: _finished ? _summary() : _question(context),
