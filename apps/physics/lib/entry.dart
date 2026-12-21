@@ -774,15 +774,11 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
   @override
   Widget build(BuildContext context) {
     if (!_catalogReady || _hub == null) {
-      return Scaffold(
-        appBar: AppBar(
-          title: Text(_hub?['title'] ?? ''),
-          leading: LxIconButton(
-            icon: Icons.arrow_back,
-            tooltip: '返回',
-            onPressed: widget.onExit,
-          ),
-        ),
+      return LessonScaffold(
+        subject: 'physics',
+        title: _hub?['title'] ?? '',
+        phase: 1,
+        onClose: widget.onExit,
         body: const LxEmptyState(message: '正在准备物理课程…'),
       );
     }
@@ -1095,5 +1091,13 @@ Widget _bossPage(String code, VoidCallback onPassed) => switch (code) {
       onPassed: onPassed,
     ),
   ),
-  _ => const Scaffold(body: Center(child: EntryText('bossClosed'))),
+  _ => Builder(
+    builder: (context) => LessonScaffold(
+      subject: 'physics',
+      title: '',
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: const Center(child: EntryText('bossClosed')),
+    ),
+  ),
 };
