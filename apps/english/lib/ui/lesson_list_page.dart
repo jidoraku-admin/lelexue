@@ -346,7 +346,7 @@ class _LessonListPageState extends State<LessonListPage> {
                   Icon(
                     Icons.star,
                     size: 18,
-                    color: s <= stars ? Colors.amber : Colors.grey.shade300,
+                    color: s <= stars ? LxColors.sun : LxColors.starOff,
                   ),
               ],
             ),
@@ -390,7 +390,7 @@ class _LessonListPageState extends State<LessonListPage> {
           Icon(
             on ? Icons.lightbulb : Icons.lightbulb_outline,
             size: 18,
-            color: on ? Colors.amber.shade700 : Colors.grey,
+            color: on ? LxColors.brandEdge : LxColors.textSecondary,
           ),
           const SizedBox(width: 2),
           Text(name, style: const TextStyle(fontSize: 13)),
