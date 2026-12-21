@@ -2,6 +2,7 @@ import 'package:lelexue_chinese/domain/lesson_learn.dart';
 import 'package:lelexue_chinese/ui/dictation_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LxIconButton;
 
 CharCard _c(String ch, String word) => CharCard(
   char: ch,
@@ -61,7 +62,7 @@ void main() {
     await t.pumpWidget(
       MaterialApp(home: DictationPage(cards: [_c('清', '清水')])),
     );
-    final b = t.widget<IconButton>(
+    final b = t.widget<LxIconButton>(
       find.byKey(const ValueKey('dictation-speak')),
     );
     expect(b.onPressed, isNull);
