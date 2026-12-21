@@ -271,10 +271,9 @@ class _UnitMapPageState extends State<UnitMapPage> {
       unitPoints: points,
       mastered: mastered,
     ).length;
-    return FilledButton.tonalIcon(
+    return LxButton.secondary(
       key: const ValueKey<String>('acceptance-entry'),
-      icon: const Icon(Icons.emoji_events),
-      label: Text(unlocked ? '单元验收' : '单元验收（还差 $remaining 个知识点达到 2★）'),
+      label: unlocked ? '单元验收' : '单元验收（还差 $remaining 个知识点达到 2★）',
       onPressed: unlocked ? () => _openAcceptance(unit, progress) : null,
     );
   }
@@ -508,9 +507,8 @@ class _UnitMapPageState extends State<UnitMapPage> {
                         runSpacing: 8,
                         children: [
                           entry(
-                            child: FilledButton.tonalIcon(
-                              icon: const Icon(Icons.movie),
-                              label: const Text('动画开场'),
+                            child: LxButton.secondary(
+                              label: '动画开场',
                               onPressed: () => Navigator.of(context).push(
                                 MaterialPageRoute(
                                   builder: (_) => StoryIntroPage(
@@ -522,9 +520,8 @@ class _UnitMapPageState extends State<UnitMapPage> {
                           ),
 
                           entry(
-                            child: FilledButton.tonalIcon(
-                              icon: const Icon(Icons.sports_esports),
-                              label: const Text('小游戏'),
+                            child: LxButton.secondary(
+                              label: '小游戏',
                               onPressed: () => Navigator.of(context).push(
                                 MaterialPageRoute(
                                   builder: (_) =>
@@ -536,10 +533,9 @@ class _UnitMapPageState extends State<UnitMapPage> {
                           // 知识点动画讲解目前只有 Unit 1（EN-T-209）。
                           if (widget.assetPath.endsWith('unit1.json')) ...[
                             entry(
-                              child: FilledButton.tonalIcon(
+                              child: LxButton.secondary(
                                 key: const ValueKey<String>('concept-entry'),
-                                icon: const Icon(Icons.school),
-                                label: const Text('新学讲解'),
+                                label: '新学讲解',
                                 onPressed: () => Navigator.of(context).push(
                                   MaterialPageRoute(
                                     builder: (_) => const ConceptListPage(),
@@ -550,10 +546,9 @@ class _UnitMapPageState extends State<UnitMapPage> {
                           ],
 
                           entry(
-                            child: FilledButton.tonalIcon(
+                            child: LxButton.secondary(
                               key: const Key('open-question-types'),
-                              icon: const Icon(Icons.extension),
-                              label: const Text('题型挑战'),
+                              label: '题型挑战',
                               onPressed: () => Navigator.of(context).push(
                                 MaterialPageRoute(
                                   builder: (_) => QuestionTypePage(

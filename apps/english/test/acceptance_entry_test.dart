@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show ListView, Scrollable, ValueKey;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show ButtonStyleButton;
+import 'package:shared/widgets/widgets.dart' show LxButton;
 import 'package:lelexue_english/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -52,7 +52,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    final button = tester.widget<ButtonStyleButton>(entry);
+    final button = tester.widget<LxButton>(entry);
     expect(button.onPressed, isNull);
   });
 }
