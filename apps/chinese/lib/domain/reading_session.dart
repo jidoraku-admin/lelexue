@@ -9,12 +9,16 @@ class ReadingQuestion {
     required this.question,
     required this.options,
     required this.answerIndex,
+    this.answerSentence,
   });
 
   final String id;
   final String question;
   final List<String> options;
   final int answerIndex;
+
+  /// 答案句在短文中的句序号（0 起，按 splitSentences 切分）；为空则走选择题。
+  final int? answerSentence;
 }
 
 /// 一篇短文及其题目。解析自 chinese-unit1.json 的 stepD_reading。
@@ -23,6 +27,9 @@ class ReadingData {
 
   final String passage;
   final List<ReadingQuestion> questions;
+
+  /// 每题都带 answerSentence 才能用「短文圈句」，否则回退选择题页面。
+  bool get supportsCircle => questions.every((q) => q.answerSentence != null);
 
   /// 字段缺失、类型不符或答案越界时抛出 FormatException。
   factory ReadingData.fromJson(Map<String, dynamic> json) {
@@ -53,7 +60,12 @@ class ReadingData {
           answerIndex >= options.length) {
         throw FormatException('题目 $id 的答案下标越界');
       }
+      final sentence = m['answerSentence'];
+      if (sentence != null && (sentence is! int || sentence < 0)) {
+        throw FormatException('题目 $id 的 answerSentence 不合法');
+      }
       return ReadingQuestion(
+        answerSentence: sentence as int?,
         id: id,
         question: question,
         options: options.cast<String>(),
@@ -94,6 +106,17 @@ class ReadingSession {
     if (!_wrongPending) return;
     _wrongPending = false;
     _queue.add(_queue.removeAt(_index));
+  }
+
+  /// 圈选第 [sentenceIndex] 句（短文圈句）：圈对进入下一题，圈错可无限重圈（不进队尾）。
+  ReadingOutcome circle(int sentenceIndex) {
+    final q = current;
+    if (q == null || _wrongPending) return ReadingOutcome.wrong;
+    if (sentenceIndex == q.answerSentence) {
+      _index++;
+      return ReadingOutcome.correct;
+    }
+    return ReadingOutcome.wrong;
   }
 
   /// 选择第 [optionIndex] 个选项。全部答完或等待「继续」时调用无效并返回 wrong。
