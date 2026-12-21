@@ -123,9 +123,61 @@ ls = [
       "复习演示：先点问句，再依次点物体，最后得出答案。",
       {"steps": ["问", "数", "答"], "objects": "可数物体", "sentence": "How many ___?"}),
 ]
-out = {"edition": "pep", "volume": "g3a", "unit": "all", "owner": "english", "task": "EN-T-317",
+# ---- 转成共通 S-63-c 格式（packages/shared/lib/explain）：模板只用 step_through / compare ----
+TITLES = {"u1-a": "打招呼、道别与问名字", "u1-b": "初次见面问候", "u1-c": "做好朋友的四件小事",
+          "u2-a": "介绍家人", "u2-b": "问是不是某位家人并回答", "u2-c": "说自己有哪些亲人",
+          "u3-a": "宠物问答", "u3-b": "a 与 an", "u3-c": "说喜欢或拥有的动物",
+          "u4-a": "看植物与说喜欢的植物", "u4-b": "植物高矮", "u4-c": "植物颜色",
+          "u5-a": "问颜色与说颜色", "u5-b": "说喜欢的颜色", "u5-c": "看颜色",
+          "u6-a": "按顺序数数", "u6-b": "问数量与说数量", "u6-c": "先问再数"}
+
+
+def steps_of(d):
+    show = d["script"]["show"]
+    dm = d["demo"]
+    if "sentenceSlots" in dm:
+        return [{"title": "拖一拖", "text": show}, {"title": "句子联动", "text": "  ".join(dm["sentenceSlots"])}]
+    if "options" in dm:
+        return [{"title": "点选", "text": show},
+                {"title": "句子联动", "text": dm["sentence"] + "（可选：" + " / ".join(dm["options"]) + "）"}]
+    st = dm["steps"]
+    if len(st) > 3:
+        return [{"title": "第 %d 步" % (i + 1), "text": w} for i, w in enumerate(st)]
+    return [{"title": t, "text": show if i == 0 else dm.get("sentence", t)} for i, t in enumerate(st)]
+
+
+def shared(d):
+    lid = d["lessonId"]
+    o = {"lessonId": lid, "title": TITLES[lid], "knowledgePoints": d["knowledgePoints"],
+         "script": {"what": d["script"]["what"], "why": d["script"]["why"], "demo": d["script"]["show"]}}
+    if d["mode"] == "video":
+        v = d["video"]
+        o["clips"] = [{"id": v["clipId"], "lessonId": lid, "scriptPath": "learn/%s.script.md" % v["clipId"],
+                       "videoPath": "", "durationSec": 45, "captions": [d["voiceText"]]}]
+    if d.get("reuseClip"):
+        o["reuseClipId"] = d["reuseClip"]
+    if d["mode"] == "keep":
+        o["keep"] = d["keep"]
+    if d["mode"] == "demo":
+        t, dm = d["demo"]["template"], d["demo"]
+        if t == "compare_toggle":
+            tpl, data = "compare", {"a": {"label": "tall", "text": dm["sentences"][0] + " 超过参照线"},
+                                    "b": {"label": "short", "text": dm["sentences"][1] + " 低于参照线"}}
+        elif t == "sort_baskets":
+            by = {"a": [], "an": []}
+            for it in dm["items"]:
+                by[it["basket"]].append(it["word"])
+            tpl, data = "compare", {"a": {"label": "a 篮（后面是辅音音）", "text": "a " + "、a ".join(by["a"])},
+                                    "b": {"label": "an 篮（后面是元音音）", "text": "an " + "、an ".join(by["an"])}}
+        else:
+            tpl, data = "step_through", {"steps": steps_of(d)}
+        o["demo"] = {"template": tpl, "data": data}
+        o["sourceTemplate"] = t
+    return o
+
+
+out = {"schema": 1, "subject": "english", "edition": "pep", "volume": "g3a", "task": "EN-T-317",
        "source": "依据 apps/english/docs/round2/assessment.md §3；只写提要与句型，不含课本原文（0003/0012）；无学生数据",
-       "interface": "字段名待 S-63-c 的 explain-videos.md 对齐；模板名为暂定。播放器读 lessons[].mode 与 demo/video 字段，缺片显示 script 文字兜底",
-       "authored_by": "ai", "lessons": ls}
+       "authored_by": "ai", "lessons": [shared(d) for d in ls]}
 json.dump(out, open("assets/data/pep/explain_manifest.json", "w"), ensure_ascii=False, indent=1)
 print(len(ls))
