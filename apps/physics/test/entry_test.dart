@@ -67,7 +67,7 @@ void main() {
   testWidgets('点返回调用 onExit', (tester) async {
     var exited = false;
     await tester.pumpWidget(_app(onExit: () => exited = true));
-    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.tap(find.byKey(const Key('lesson-close')));
     expect(exited, isTrue);
   });
 
