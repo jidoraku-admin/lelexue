@@ -150,19 +150,17 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
   @override
   Widget build(BuildContext context) {
     final all = _scenarios;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
+    return LessonScaffold(
+      subject: 'physics',
+      title:
           '${PhysicsCatalog.current.unit(2).title}$hubTitleJoiner${_ui['titleSuffix'] ?? ''}',
-        ),
-        actions: [
-          LxButton.secondary(
-            key: const Key('echo-story-open'),
-            onPressed: _openStory,
-            label: _ui['storyButton'] as String? ?? '',
-            expand: false,
-          ),
-        ],
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      trailing: LxButton.secondary(
+        key: const Key('echo-story-open'),
+        onPressed: _openStory,
+        label: _ui['storyButton'] as String? ?? '',
+        expand: false,
       ),
       body: _error != null
           ? Center(
