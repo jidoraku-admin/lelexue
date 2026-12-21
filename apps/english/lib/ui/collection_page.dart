@@ -117,7 +117,8 @@ class _CollectionPageState extends State<CollectionPage> {
         Text('已点亮 ${sum.lit}/${sum.total}（彩色 ${sum.color}）'),
         const SizedBox(height: 8),
         for (final c in cards)
-          Card(
+          LxCard(
+            padding: EdgeInsets.zero,
             child: ListTile(
               leading: Icon(switch (c.state) {
                 AlbumCardState.locked => Icons.lock,
