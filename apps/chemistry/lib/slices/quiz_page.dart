@@ -137,7 +137,7 @@ class _QuizPageState extends State<QuizPage> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (!right) Text('向导：$guideWrongLine', key: const Key('guide-wrong')),
+          if (!right) Text('向导：$guideWrongLine', key: const Key('guide-wrong'), style: const TextStyle(color: LxColors.text)),
           if (_linked && !right && _wrongRun >= 2)
             const Text(
               '连续两题没答对，先回到学习看一遍再练，不扣分。',
@@ -218,7 +218,7 @@ class _QuizPageState extends State<QuizPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('向导提醒：$guideSafetyLine', key: const Key('guide-safety')),
+        Text('向导提醒：$guideSafetyLine', key: const Key('guide-safety'), style: const TextStyle(color: LxColors.text)),
         const SizedBox(height: 12),
         if (widget.safetyNotice != null) ...[
           _SafetyBanner(text: widget.safetyNotice!),
@@ -232,7 +232,7 @@ class _QuizPageState extends State<QuizPage> {
           const SizedBox(height: 12),
         ],
         if (_linked && _streak >= 2)
-          Text('连击 $_streak', key: const Key('quiz-streak')),
+          Text('连击 $_streak', key: const Key('quiz-streak'), style: const TextStyle(color: LxColors.text)),
         LxCard(
           large: true,
           child: Text(

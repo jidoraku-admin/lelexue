@@ -125,12 +125,15 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
         spacing: 8,
         children: [
           for (final o in _d.gapOffsets)
-            ChoiceChip(
-              label: Text(
-                _d.text('gapChip', {'gap': gapCm(_objFocal, _eyeFocal, o)}),
+            SizedBox(
+              width: 120,
+              child: ChoiceTile(
+                key: ValueKey('gap-$o'),
+                subject: 'physics',
+                label: _d.text('gapChip', {'gap': gapCm(_objFocal, _eyeFocal, o)}),
+                state: _gap == o ? ChoiceState.selected : ChoiceState.normal,
+                onTap: () => setState(() => _gap = o),
               ),
-              selected: _gap == o,
-              onSelected: (_) => setState(() => _gap = o),
             ),
         ],
       ),
