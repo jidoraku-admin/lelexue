@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_chinese/domain/lesson_learn.dart';
 import 'package:lelexue_chinese/ui/learn_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LxIconButton;
 
 import 'volume_paths.dart';
 
@@ -101,7 +102,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('áng'), findsOneWidget);
     // 没有读音资源：喇叭置灰
-    final speak = t.widget<IconButton>(
+    final speak = t.widget<LxIconButton>(
       find.byKey(const ValueKey('char-card-speak')),
     );
     expect(speak.onPressed, isNull);
