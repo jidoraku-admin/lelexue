@@ -1,6 +1,7 @@
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/progress/persistent_progress_storage.dart'
     show ProgressStorageHolder;
@@ -910,8 +911,11 @@ class _TelescopeLoader extends StatelessWidget {
         if (snapshot.hasData) {
           return Ch05WorkshopTelescopePage(data: snapshot.data!);
         }
-        return Scaffold(
-          appBar: AppBar(),
+        return LessonScaffold(
+          subject: 'physics',
+          title: '',
+          phase: 1,
+          onClose: () => Navigator.of(context).maybePop(),
           body: Center(
             child: snapshot.hasError
                 ? const EntryText('questionsLoadFailed')
@@ -950,8 +954,11 @@ class _AssetLoader<T> extends StatelessWidget {
       future: DefaultAssetBundle.of(context).loadString(asset).then(parse),
       builder: (context, snapshot) {
         if (snapshot.hasData) return pageOf(snapshot.data as T);
-        return Scaffold(
-          appBar: AppBar(),
+        return LessonScaffold(
+          subject: 'physics',
+          title: '',
+          phase: 1,
+          onClose: () => Navigator.of(context).maybePop(),
           body: Center(
             child: snapshot.hasError
                 ? const EntryText('questionsLoadFailed')
@@ -980,8 +987,11 @@ class _Ch01ObservationLoader extends StatelessWidget {
             ui: snapshot.data!.$2,
           );
         }
-        return Scaffold(
-          appBar: AppBar(),
+        return LessonScaffold(
+          subject: 'physics',
+          title: '',
+          phase: 1,
+          onClose: () => Navigator.of(context).maybePop(),
           body: Center(
             child: snapshot.hasError
                 ? const EntryText('questionsLoadFailed')
