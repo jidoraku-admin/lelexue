@@ -53,17 +53,27 @@ class _ListenChooseCardState extends State<ListenChooseCard> {
           onPressed: p.canPlay ? _play : null,
           label: '播放（还可听 ${p.remaining} 次）',
         ),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final s in ListeningSpeed.values)
-              ChoiceChip(
-                key: Key('lc-speed-${s.name}'),
-                label: Text(_speedLabel(s)),
-                selected: p.speed == s,
-                onSelected: (_) => setState(() => p.speed = s),
-              ),
-          ],
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Row(
+            children: [
+              for (final s in ListeningSpeed.values)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: ChoiceTile(
+                      key: Key('lc-speed-${s.name}'),
+                      subject: 'english',
+                      label: _speedLabel(s),
+                      state: p.speed == s
+                          ? ChoiceState.selected
+                          : ChoiceState.normal,
+                      onTap: () => setState(() => p.speed = s),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
         for (var i = 0; i < widget.options.length; i++)
           Padding(
