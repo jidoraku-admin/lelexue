@@ -6,6 +6,7 @@ import 'package:shared/progress/progress_store.dart';
 import 'package:shared/progress/persistent_progress_storage.dart'
     show ProgressStorageHolder;
 
+import 'physics_toast.dart';
 import 'ch01_boss_page.dart';
 import 'ch01_lab_puzzle.dart';
 import 'ch01_observation.dart';
@@ -243,9 +244,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     widget.progressSync?.flush();
     if (next.level > before) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(
+        physicsToast(
+          _hub!.fill('levelUp', {'level': next.level}),
           key: const Key('level-up-toast'),
-          content: Text(_hub!.fill('levelUp', {'level': next.level})),
         ),
       );
     }
@@ -360,14 +361,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     } on Object {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            _h('levelReadFailed').replaceAll(
-              '{name}',
-              PhysicsCatalog.current.levelDisplayLabel(
-                entry.id,
-                entry.entryLabel,
-              ),
+        physicsToast(
+          _h('levelReadFailed').replaceAll(
+            '{name}',
+            PhysicsCatalog.current.levelDisplayLabel(
+              entry.id,
+              entry.entryLabel,
             ),
           ),
         ),
@@ -440,14 +439,12 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     _grant(grantsForBoss(chapter));
     if (chapter < physicsChapterCount) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(
+        physicsToast(
+          _hub!.fill('bossPassed', {
+            'name': _chapterName(chapter),
+            'next': _chapterName(chapter + 1),
+          }),
           key: const Key('chapter-unlocked-toast'),
-          content: Text(
-            _hub!.fill('bossPassed', {
-              'name': _chapterName(chapter),
-              'next': _chapterName(chapter + 1),
-            }),
-          ),
         ),
       );
     }
