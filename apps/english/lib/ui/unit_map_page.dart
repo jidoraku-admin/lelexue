@@ -660,16 +660,18 @@ class _LevelTile extends StatelessWidget {
           minTileHeight: 64,
           titleTextStyle: theme.textTheme.titleMedium?.copyWith(
             fontSize: 16,
-            color: unlocked ? null : Colors.grey,
+            color: unlocked ? null : LxColors.textSecondary,
           ),
           subtitleTextStyle: theme.textTheme.bodyMedium?.copyWith(fontSize: 13),
           leading: CircleAvatar(
             backgroundColor: unlocked
                 ? theme.colorScheme.primary
-                : Colors.grey.shade300,
+                : LxColors.starOff,
             child: Icon(
               unlocked ? Icons.play_arrow : Icons.lock,
-              color: unlocked ? theme.colorScheme.onPrimary : Colors.grey,
+              color: unlocked
+                  ? theme.colorScheme.onPrimary
+                  : LxColors.textSecondary,
             ),
           ),
           title: Text(level.title),
