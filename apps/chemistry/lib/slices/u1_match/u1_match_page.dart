@@ -185,7 +185,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
           ],
           Text(
             '第 ${_roundIndex + 1} / ${_rounds.length} 轮：先点仪器，再点它的用途',
-            style: const TextStyle(fontSize: 14),
+            style: const TextStyle(fontSize: 14, color: LxColors.text),
           ),
           const SizedBox(height: 12),
           Row(
@@ -202,7 +202,11 @@ class _U1MatchPageState extends State<U1MatchPage> {
               lastCorrect
                   ? '答对了。'
                   : '再想想。正确答案是：${round.uses[judgement!.correctUseIndex]}',
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: LxColors.text,
+              ),
             ),
             const SizedBox(height: 4),
             Text(judgement!.explanation, key: const Key('match-explanation'), style: const TextStyle(color: LxColors.text)),
@@ -274,7 +278,11 @@ class _U1MatchPageState extends State<U1MatchPage> {
       children: [
         Text(
           '本轮答对 $_correctCount / $_totalAttempts',
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: LxColors.text,
+          ),
         ),
         const SizedBox(height: 8),
         Text('本次新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）', style: const TextStyle(color: LxColors.text)),

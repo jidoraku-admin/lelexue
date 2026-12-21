@@ -171,7 +171,7 @@ class Island1IntroPainter extends CustomPainter {
       ..shader = LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [Color(0xFF1E5A78), LxColors.subjectColor('math')],
+        colors: [LxColors.gradientOf('math').last, LxColors.subjectColor('math')],
       ).createShader(Offset.zero & size);
     canvas.drawRect(Offset.zero & size, sea);
 

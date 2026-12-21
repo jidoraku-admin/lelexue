@@ -129,7 +129,7 @@ class _LearnPageState extends State<LearnPage> {
         Text(
           s.text,
           key: const Key('learn-text'),
-          style: const TextStyle(fontSize: 20),
+          style: const TextStyle(fontSize: 20, color: LxColors.text),
         ),
       if (s.type == LearnScreenType.labdemo && s.labId == 'u1_safety') ...[
         const SizedBox(height: 12),
@@ -145,7 +145,11 @@ class _LearnPageState extends State<LearnPage> {
       if (s.type == LearnScreenType.keypoints) ...[
         const Text(
           '本课题要点',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: LxColors.text,
+          ),
         ),
         const SizedBox(height: 8),
         for (var i = 0; i < s.keyPoints.length; i++)
@@ -154,13 +158,14 @@ class _LearnPageState extends State<LearnPage> {
             child: Text(
               '${i + 1}. ${s.keyPoints[i]}',
               key: Key('learn-keypoint-$i'),
-              style: const TextStyle(fontSize: 18),
+              style: const TextStyle(fontSize: 18, color: LxColors.text),
             ),
           ),
         if (_checked.isNotEmpty)
           Text(
             '本次学会了：小检查答对 $_checksRight / ${_checked.length}',
             key: const Key('learn-summary'),
+            style: const TextStyle(color: LxColors.text),
           ),
       ],
     ];
@@ -168,7 +173,10 @@ class _LearnPageState extends State<LearnPage> {
 
   List<Widget> _check(LearnCheck c) {
     return [
-      Text(c.stem, style: const TextStyle(fontSize: 20)),
+      Text(
+        c.stem,
+        style: const TextStyle(fontSize: 20, color: LxColors.text),
+      ),
       const SizedBox(height: 12),
       for (var i = 0; i < c.options.length; i++)
         Padding(
