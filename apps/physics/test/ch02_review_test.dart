@@ -60,7 +60,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(
         home: ReviewPage(texts: testReviewTexts, 
             title: '第二章 复习', session: const ReviewSession([]), onFinished: (_) {})));
-    expect(find.text('第二章 复习'), findsOneWidget);
+    expect(find.text('第二章 复习 · 练'), findsOneWidget);
   });
 
   testWidgets('复习页：满 20 分钟弹出休息提示，可关闭（0043 第 5 条）', (tester) async {
