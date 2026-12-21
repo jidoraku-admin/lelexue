@@ -1,0 +1,155 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../../content/particle_bench_model.dart';
+import '../../scoring/chemistry_scoring.dart';
+
+/// C-R8 粒子/配平台：往台面加减粒子，搭出目标或配平，点「检查」看哪条规则没满足。
+/// 首次检查计一次作答；之后重试只给提示，不扣分。
+/// 专用理由：共通暂无粒子计数台模板，本页为化学适配层，可上移。
+class ParticleBenchPage extends StatefulWidget {
+  const ParticleBenchPage({
+    super.key,
+    required this.scoring,
+    required this.task,
+  });
+
+  final ChemistryScoring scoring;
+  final ParticleTask task;
+
+  @override
+  State<ParticleBenchPage> createState() => _ParticleBenchPageState();
+}
+
+class _ParticleBenchPageState extends State<ParticleBenchPage> {
+  late bool _safetyRead = widget.task.safety.trim().isEmpty;
+  late final BenchState _state = {
+    for (final p in widget.task.particles) p.id: 0,
+  };
+  bool _scored = false;
+  bool _done = false;
+  List<ParticleRule> _failed = const [];
+
+  void _add(String id, int d) {
+    if (_done) return;
+    setState(() {
+      final v = (_state[id] ?? 0) + d;
+      _state[id] = v < 0 ? 0 : (v > 12 ? 12 : v);
+    });
+  }
+
+  void _check() {
+    final t = widget.task;
+    final r = judgeParticle(t, _state);
+    if (!_scored) {
+      _scored = true;
+      widget.scoring.recordAnswer(
+        knowledgePointId: t.knowledgePointId,
+        level: 1,
+        correct: r.ok,
+        answeredAt: DateTime.now().toUtc(),
+        questionId: t.id,
+      );
+    }
+    setState(() {
+      _failed = r.failedRules;
+      _done = r.ok;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.task;
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: t.title,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: !_safetyRead
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    '安全提示：${t.safety}',
+                    key: const Key('safety-gate'),
+                    style: const TextStyle(color: LxColors.text),
+                  ),
+                  const SizedBox(height: 16),
+                  LxButton.primary(
+                    onPressed: () => setState(() => _safetyRead = true),
+                    label: '我读完了',
+                  ),
+                ],
+              )
+            : _content(t),
+      ),
+    );
+  }
+
+  Widget _content(ParticleTask t) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Text(
+          '点＋／－往台面放粒子，数一数，搭好后点「检查」（可以反复调整，不扣分）。',
+          style: TextStyle(fontSize: 18, color: LxColors.text),
+        ),
+        const SizedBox(height: 8),
+        for (final p in t.particles)
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  p.label,
+                  style: const TextStyle(color: LxColors.text),
+                ),
+              ),
+              IconButton(
+                key: Key('particle-minus-${p.id}'),
+                tooltip: '减少',
+                icon: const Icon(Icons.remove),
+                onPressed: () => _add(p.id, -1),
+              ),
+              Text(
+                '${_state[p.id]}',
+                key: Key('particle-count-${p.id}'),
+                style: const TextStyle(fontSize: 20, color: LxColors.text),
+              ),
+              IconButton(
+                key: Key('particle-plus-${p.id}'),
+                tooltip: '增加',
+                icon: const Icon(Icons.add),
+                onPressed: () => _add(p.id, 1),
+              ),
+            ],
+          ),
+        const SizedBox(height: 8),
+        LxButton.primary(onPressed: _done ? null : _check, label: '检查'),
+        for (final r in _failed)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              r.hint,
+              key: const Key('particle-hint'),
+              style: const TextStyle(color: LxColors.text),
+            ),
+          ),
+        if (_done) ...[
+          const SizedBox(height: 8),
+          Text(
+            t.explain,
+            key: const Key('particle-done'),
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              color: LxColors.text,
+            ),
+          ),
+          const RestHintBar(message: '这一组完成了，休息一下再继续吧，进度已保存。'),
+        ],
+        const SizedBox(height: 12),
+        const Text('仅作教材实验示意，不在家操作', style: TextStyle(color: LxColors.text)),
+      ],
+    );
+  }
+}
