@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/choose_question.dart';
 import '../domain/diagnostic.dart';
@@ -106,17 +107,17 @@ class _DiagnosticPageState extends State<DiagnosticPage> {
             for (var i = 0; i < q.options.length; i++)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: FilledButton.tonal(
+                child: LxButton.secondary(
                   key: Key('diagnostic-option-$i'),
+                  label: q.options[i],
                   onPressed: () => _answer(i),
-                  child: Text(q.options[i]),
                 ),
               ),
             const Spacer(),
-            TextButton(
+            LxButton.secondary(
               key: const Key('diagnostic-stop'),
+              label: '先到这里',
               onPressed: _stop,
-              child: const Text('先到这里'),
             ),
           ],
         ),
