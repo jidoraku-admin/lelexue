@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/progress_store.dart';
 import '../domain/progress.dart';
@@ -202,10 +203,11 @@ class _PracticeSetPageState extends State<PracticeSetPage> {
             children: [
               Text('完成！答对 ${_right.length} / ${widget.questions.length}'),
               const SizedBox(height: 12),
-              FilledButton(
+              LxButton.primary(
                 key: const Key('practice-done'),
+                label: '返回',
+                expand: false,
                 onPressed: () => Navigator.of(context).pop(true),
-                child: const Text('返回'),
               ),
             ],
           ),
@@ -225,10 +227,10 @@ class _PracticeSetPageState extends State<PracticeSetPage> {
             for (var i = 0; i < q.options.length; i++)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: FilledButton.tonal(
+                child: LxButton.secondary(
                   key: Key('practice-option-$i'),
+                  label: q.options[i],
                   onPressed: () => _pick(i),
-                  child: Text(q.options[i]),
                 ),
               ),
           ],

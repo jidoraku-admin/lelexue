@@ -132,7 +132,7 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
               key: const Key('instrument-use-safety'),
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(6),
-              color: const Color(0xFFFFE0B2),
+              color: LxColors.explainBg,
               child: const Text(
                 '安全提示：用外焰加热，不用一只灯引燃另一只',
                 style: TextStyle(color: LxColors.text),

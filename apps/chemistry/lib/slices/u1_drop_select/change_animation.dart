@@ -114,7 +114,7 @@ class _ChangeAnimationState extends State<ChangeAnimation> {
             height: 96,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: const Color(0xFFBFDDF2),
+              color: LxColors.subjectTint('chemistry'),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
@@ -127,7 +127,7 @@ class _ChangeAnimationState extends State<ChangeAnimation> {
               key: const Key('change-safety'),
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(6),
-              color: const Color(0xFFFFE0B2),
+              color: LxColors.explainBg,
               child: const Text(
                 '安全提示：观察时不要靠近火源',
                 style: TextStyle(color: LxColors.text),
