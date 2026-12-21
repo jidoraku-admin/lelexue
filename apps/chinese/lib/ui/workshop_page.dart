@@ -3,7 +3,7 @@
 // 收尾给一句「你刚才用到的道理」。不用倒计时、扣血、公开排行（0043 视觉健康）。
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton, LxCard;
+import 'package:shared/widgets/widgets.dart' show ChoiceState, ChoiceTile, LxButton, LxCard;
 
 import 'lx_app_bar.dart';
 
@@ -88,7 +88,6 @@ class _WorkshopPageState extends State<WorkshopPage> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final s = _session;
     final q = s?.current;
     return Scaffold(
@@ -144,35 +143,20 @@ class _WorkshopPageState extends State<WorkshopPage> {
                         alignment: WrapAlignment.center,
                         children: [
                           for (var i = 0; i < q.options.length; i++)
-                            Material(
-                              color: scheme.surfaceContainerHighest,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                                side:
-                                    _tier == WorkshopTier.basic &&
-                                        q.options[i].id == q.answer.id
-                                    ? BorderSide(
-                                        color: scheme.primary,
-                                        width: 3,
-                                      )
-                                    : BorderSide.none,
-                              ),
-                              child: InkWell(
+                            SizedBox(
+                              width: 104,
+                              child: ChoiceTile(
                                 key: ValueKey(
                                   'workshop-option-${q.options[i].id}',
                                 ),
-                                borderRadius: BorderRadius.circular(12),
+                                subject: 'chinese',
+                                label: q.options[i].prompt,
+                                state:
+                                    _tier == WorkshopTier.basic &&
+                                        q.options[i].id == q.answer.id
+                                    ? ChoiceState.selected
+                                    : ChoiceState.normal,
                                 onTap: () => _pick(i),
-                                child: SizedBox(
-                                  width: 88,
-                                  height: 88,
-                                  child: Center(
-                                    child: Text(
-                                      q.options[i].prompt,
-                                      style: const TextStyle(fontSize: 36),
-                                    ),
-                                  ),
-                                ),
                               ),
                             ),
                         ],
