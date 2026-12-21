@@ -289,7 +289,7 @@ class _LilyPad extends StatelessWidget {
               Icon(
                 Icons.bug_report,
                 size: 20,
-                color: wrong ? Colors.black26 : Colors.black87,
+                color: wrong ? LxColors.textSecondary : LxColors.text,
               ),
               const SizedBox(width: 6),
               Flexible(
@@ -298,7 +298,7 @@ class _LilyPad extends StatelessWidget {
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 18,
-                    color: wrong ? Colors.black38 : Colors.black87,
+                    color: wrong ? LxColors.textSecondary : LxColors.text,
                   ),
                 ),
               ),
