@@ -1,6 +1,7 @@
 // PH-IN-26：直达页（独立运行的 main.dart）先加载课程目录再显示内容。
 // 加载中显示进度；失败显示可重试按钮（目录没读到时文案也读不到，故用图标，不写死文字）。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LessonScaffold;
 
 import 'catalog.dart';
 
@@ -39,7 +40,11 @@ class _PhysicsCatalogGateState extends State<PhysicsCatalogGate> {
         if (snap.connectionState == ConnectionState.done && !snap.hasError) {
           return widget.child;
         }
-        return Scaffold(
+        return LessonScaffold(
+          subject: 'physics',
+          title: '',
+          phase: 1,
+          onClose: () => Navigator.of(context).maybePop(),
           body: Center(
             child: snap.hasError
                 ? IconButton(
