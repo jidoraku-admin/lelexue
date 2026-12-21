@@ -181,10 +181,9 @@ class _CollectionPageState extends State<CollectionPage> {
       children: [
         const Text('宝箱只在单元 Boss 首次通过时送一个，只有装饰，也不能用钱或积分换。'),
         const SizedBox(height: 8),
-        FilledButton.icon(
+        LxButton.primary(
           key: const ValueKey<String>('chest-open'),
-          icon: const Icon(Icons.inventory_2),
-          label: Text(_chestReady ? '开启宝箱' : '暂无可开启的宝箱'),
+          label: _chestReady ? '开启宝箱' : '暂无可开启的宝箱',
           onPressed: _chestReady ? _openChest : null,
         ),
         if (_lastResult != null)
