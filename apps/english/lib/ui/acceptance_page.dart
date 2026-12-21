@@ -371,7 +371,7 @@ class _AcceptancePageState extends State<AcceptancePage> {
         children: [
           LxCard(
             padding: EdgeInsets.zero,
-            color: result.passed ? Colors.green.shade50 : Colors.amber.shade50,
+            color: result.passed ? LxColors.correctBg : LxColors.explainBg,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(

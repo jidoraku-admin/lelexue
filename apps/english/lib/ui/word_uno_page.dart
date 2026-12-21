@@ -217,7 +217,7 @@ class _CardTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final base = card.isWild && card.color < 0
-        ? Colors.blueGrey.shade700
+        ? LxColors.text
         : _colorFor(card.color);
     return Opacity(
       opacity: playable ? 1 : 0.5,
