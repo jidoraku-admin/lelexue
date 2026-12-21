@@ -163,12 +163,15 @@ class _CollectionPageState extends State<CollectionPage> {
         const Text('通过单元 Boss 解锁；宝箱里也可能有装饰。'),
         const SizedBox(height: 8),
         for (final e in decorationNames.entries)
-          ListTile(
-            leading: Icon(
-              owned.contains(e.key) ? Icons.home_work : Icons.lock_outline,
+          LxCard(
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              leading: Icon(
+                owned.contains(e.key) ? Icons.home_work : Icons.lock_outline,
+              ),
+              title: Text(e.value),
+              subtitle: Text(owned.contains(e.key) ? '已拥有' : '未获得'),
             ),
-            title: Text(e.value),
-            subtitle: Text(owned.contains(e.key) ? '已拥有' : '未获得'),
           ),
       ],
     );
@@ -218,12 +221,15 @@ class _CollectionPageState extends State<CollectionPage> {
         const Text('知识点达到 2★ 获得；只在练习与复习中可用，Boss 战不可用；用卡的题目不计入星级。'),
         const SizedBox(height: 8),
         for (final p in widget.unit.knowledgePoints)
-          ListTile(
-            leading: Icon(
-              owned.contains(p.id) ? Icons.bolt : Icons.lock_outline,
+          LxCard(
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              leading: Icon(
+                owned.contains(p.id) ? Icons.bolt : Icons.lock_outline,
+              ),
+              title: Text(p.name),
+              subtitle: Text(owned.contains(p.id) ? '已获得' : '2★ 后获得'),
             ),
-            title: Text(p.name),
-            subtitle: Text(owned.contains(p.id) ? '已获得' : '2★ 后获得'),
           ),
       ],
     );
