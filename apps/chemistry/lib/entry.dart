@@ -99,7 +99,17 @@ class _EntryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final card = LxCard(
+    if (onTap == null) {
+      // 未开放：共通 UnitTile 锁定态（视觉 v2 §5.4）。
+      return UnitTile(
+        key: cardKey,
+        subject: 'chemistry',
+        title: label,
+        status: UnitStatus.locked,
+        onTap: null,
+      );
+    }
+    return LxCard(
       key: cardKey,
       onTap: onTap,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -117,15 +127,14 @@ class _EntryCard extends StatelessWidget {
                 ),
               ),
             ),
-            Icon(
-              onTap == null ? Icons.lock_rounded : Icons.chevron_right_rounded,
+            const Icon(
+              Icons.chevron_right_rounded,
               color: LxColors.textSecondary,
             ),
           ],
         ),
       ),
     );
-    return onTap == null ? Opacity(opacity: 0.55, child: card) : card;
   }
 }
 
