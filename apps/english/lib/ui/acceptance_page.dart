@@ -345,10 +345,11 @@ class _AcceptancePageState extends State<AcceptancePage> {
             key: const ValueKey<String>('boss-phase'),
           ),
           const SizedBox(height: 4),
-          LinearProgressIndicator(
+          LessonProgressBar(
             key: const ValueKey<String>('boss-health'),
-            value: health.health / 100,
-            color: Colors.red,
+            subject: 'english',
+            ratio: health.health / 100,
+            showCursor: false,
           ),
           if (boss.isKeyQuestion)
             const Text('关键题：答对即可破盾', key: ValueKey<String>('boss-shield')),

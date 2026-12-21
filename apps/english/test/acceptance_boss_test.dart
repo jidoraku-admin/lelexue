@@ -5,6 +5,7 @@ import 'package:lelexue_english/domain/unit.dart';
 import 'package:lelexue_english/domain/acceptance_blueprint.dart';
 import 'package:lelexue_english/ui/acceptance_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/unit_files.dart';
@@ -28,10 +29,10 @@ void main() {
   }
 
   double health(WidgetTester tester) => tester
-      .widget<LinearProgressIndicator>(
+      .widget<LessonProgressBar>(
         find.byKey(const ValueKey<String>('boss-health')),
       )
-      .value!;
+      .ratio;
 
   testWidgets('验收页显示 Boss 阶段与满生命值；答错不回血、不扣生命外的任何东西', (tester) async {
     final unit = loadUnitFile('pep/unit1.json');
