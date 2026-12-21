@@ -355,9 +355,9 @@ class _LevelPageState extends State<LevelPage> {
                       textAlign: TextAlign.center,
                     ),
                   if (!_showPicture(q) && isEnglish(q.prompt))
-                    IconButton(
+                    LxIconButton(
                       tooltip: '播放',
-                      icon: const Icon(Icons.volume_up),
+                      icon: Icons.volume_up,
                       onPressed: () => _speech.speak(q.prompt),
                     ),
                 ],
@@ -680,9 +680,9 @@ class _Dialogue extends StatelessWidget {
                       child: Text(text, style: theme.textTheme.titleMedium),
                     ),
                     if (onPlay != null)
-                      IconButton(
+                      LxIconButton(
                         tooltip: '播放',
-                        icon: const Icon(Icons.volume_up),
+                        icon: Icons.volume_up,
                         onPressed: onPlay,
                       ),
                   ],
