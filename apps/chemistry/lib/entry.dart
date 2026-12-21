@@ -37,6 +37,7 @@ import 'package:shared/story_film/story_film_widgets.dart';
 import 'slices/lesson_lights.dart';
 import 'slices/recipe/recipe_page.dart';
 import 'content/sort_loader.dart';
+import 'content/step_flow_adapter.dart';
 import 'content/question.dart';
 import 'content/unit1_question_loader.dart';
 import 'content/unit_gate.dart';
@@ -1010,10 +1011,16 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       }
       for (final q in play.sorts.where((q) => inLesson(_playKey(q.title)))) {
         buttons.add(
-          _button(
-            experimentLabel('步骤排序：${_playTitle(q.title)}'),
-            () => SortPage(scoring: _scoring, question: q),
-          ),
+          _button(experimentLabel('步骤排序：${_playTitle(q.title)}'), () {
+            // C-R5：有步骤执行数据的排序题改走实验台，无数据回退 SortPage。
+            final spec = play.stepFlows[q.id];
+            return spec == null
+                ? SortPage(scoring: _scoring, question: q)
+                : LabBenchPage(
+                    scoring: _scoring,
+                    question: sortToLabBench(q, spec),
+                  );
+          }),
         );
       }
     }
@@ -1154,13 +1161,22 @@ String get _u1DropPoint => chemistryCatalog.fullId(chemistryCatalog.dropPoint);
 
 /// 实验与玩法页的题目集合（C-IN-1）。
 class _PlayEntries {
-  const _PlayEntries(this.predictions, this.builds, this.sorts, this.runs);
+  const _PlayEntries(
+    this.predictions,
+    this.builds,
+    this.sorts,
+    this.runs, [
+    this.stepFlows = const {},
+  ]);
   final List<PredictionExperiment> predictions;
   final List<BuildQuestion> builds;
   final List<SortQuestion> sorts;
 
   /// C-R4 试运行数据（键为标题首词）；无数据的搭建题回退到 BuildPage。
   final Map<String, BuildRunSpec> runs;
+
+  /// C-R5 步骤执行数据（键为排序题 id）；无数据的排序题回退到 SortPage。
+  final Map<String, StepFlowSpec> stepFlows;
 }
 
 /// 各单元的实验与玩法页（C-IN-1 第 2 单元；全面自评 2026-12-13 补第 3、4、6、7 单元已有数据）。
@@ -1179,6 +1195,10 @@ Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
   final runs = await safe(
     () => loadBuildRunSpecs(bundle),
     const <String, BuildRunSpec>{},
+  );
+  final flows = await safe(
+    () => loadStepFlowSpecs(bundle),
+    const <String, StepFlowSpec>{},
   );
   final result = <int, _PlayEntries>{};
   for (final e in chemistryCatalog.playFiles.entries) {
@@ -1207,6 +1227,7 @@ Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
               const <SortQuestion>[],
             ),
       runs,
+      flows,
     );
   }
   return result;
