@@ -77,8 +77,11 @@ class _Ch04StraightLightSeriesPageState
   @override
   Widget build(BuildContext context) {
     if (_error != null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(_ttlName)),
+      return LessonScaffold(
+        subject: 'physics',
+        title: _ttlName,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: (_ui['loadFailed'] as String?) != null
               ? Text(_ui['loadFailed'] as String)
@@ -88,15 +91,21 @@ class _Ch04StraightLightSeriesPageState
     }
     final list = _scenarios;
     if (list == null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(_ttlName)),
+      return LessonScaffold(
+        subject: 'physics',
+        title: _ttlName,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
     if (_round >= list.length) {
       final stars = lightStars(_correct, list.length);
-      return Scaffold(
-        appBar: AppBar(title: Text('$_ttlName$hubTitleJoiner${_t('settleTitle')}')),
+      return LessonScaffold(
+        subject: 'physics',
+        title: '$_ttlName$hubTitleJoiner${_t('settleTitle')}',
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: Text(
             _t('resultTemplate')

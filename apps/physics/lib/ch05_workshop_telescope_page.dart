@@ -53,12 +53,12 @@ class _Ch05WorkshopTelescopePageState extends State<Ch05WorkshopTelescopePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
+    return LessonScaffold(
+      subject: 'physics',
+      title:
           '${PhysicsCatalog.current.unit(5).chapterLabel} ${_d.text('workshopTitle', {'title': _d.title})}',
-        ),
-      ),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
