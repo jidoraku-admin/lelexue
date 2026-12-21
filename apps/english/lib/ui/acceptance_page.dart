@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/analytics_recorder.dart';
 import '../data/progress_store.dart';
@@ -236,10 +237,10 @@ class _AcceptancePageState extends State<AcceptancePage> {
               Text(_blocked!, textAlign: TextAlign.center),
               if (widget.progress.remediationPending) ...[
                 const SizedBox(height: 24),
-                FilledButton(
+                LxButton.primary(
                   key: const ValueKey<String>('acceptance-remediation'),
+                  label: '开始补救',
                   onPressed: _openRemediation,
-                  child: const Text('开始补救'),
                 ),
               ],
             ],
@@ -263,10 +264,10 @@ class _AcceptancePageState extends State<AcceptancePage> {
                 key: const ValueKey<String>('acceptance-remaining'),
               ),
               const SizedBox(height: 24),
-              FilledButton(
+              LxButton.primary(
                 key: const ValueKey<String>('acceptance-start'),
+                label: '开始验收',
                 onPressed: _start,
-                child: const Text('开始验收'),
               ),
             ],
           ),
@@ -312,8 +313,9 @@ class _AcceptancePageState extends State<AcceptancePage> {
               ),
             ),
           const SizedBox(height: 16),
-          FilledButton(
+          LxButton.primary(
             key: const ValueKey<String>('acceptance-next'),
+            label: isLast ? '提交验收' : '下一题',
             onPressed: picked == null
                 ? null
                 : () {
@@ -324,7 +326,6 @@ class _AcceptancePageState extends State<AcceptancePage> {
                       setState(() => _index++);
                     }
                   },
-            child: Text(isLast ? '提交验收' : '下一题'),
           ),
         ],
       ),
@@ -393,18 +394,18 @@ class _AcceptancePageState extends State<AcceptancePage> {
             for (final id in failed) Text('· ${_kpName(id)}'),
             const SizedBox(height: 16),
             if (widget.progress.remediationPending)
-              FilledButton(
+              LxButton.primary(
                 key: const ValueKey<String>('acceptance-remediation'),
+                label: '开始补救',
                 onPressed: _openRemediation,
-                child: const Text('开始补救'),
               )
             else
               const Text('补救已完成。两次验收之间需要间隔 2 小时，稍后再来挑战。'),
           ],
           const SizedBox(height: 24),
-          FilledButton(
+          LxButton.primary(
+            label: '返回地图',
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('返回地图'),
           ),
         ],
       ),
