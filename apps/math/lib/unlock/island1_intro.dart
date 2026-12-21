@@ -4,7 +4,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxColors;
 
 import '../units/unit_concepts.dart';
 
@@ -90,7 +90,7 @@ class _Island1IntroPageState extends State<Island1IntroPage>
   Widget build(BuildContext context) {
     final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     return Scaffold(
-      backgroundColor: const Color(0xFF233246),
+      backgroundColor: LxColors.text,
       body: Stack(
         children: [
           Positioned.fill(
@@ -144,10 +144,10 @@ class _Island1IntroPageState extends State<Island1IntroPage>
           key: const Key('island1-intro-caption'),
           margin: const EdgeInsets.only(bottom: 24),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-          color: const Color(0xFF233246),
+          color: LxColors.text,
           child: const Text(
             island1IntroCaption,
-            style: TextStyle(color: Color(0xFFFFFFFF), fontSize: 28),
+            style: TextStyle(color: LxColors.background, fontSize: 28),
           ),
         ),
       ),
@@ -168,10 +168,10 @@ class Island1IntroPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final sea = Paint()
-      ..shader = const LinearGradient(
+      ..shader = LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [Color(0xFF1E5A78), Color(0xFF46BEBE)],
+        colors: [Color(0xFF1E5A78), LxColors.subjectColor('math')],
       ).createShader(Offset.zero & size);
     canvas.drawRect(Offset.zero & size, sea);
 
@@ -183,7 +183,8 @@ class Island1IntroPainter extends CustomPainter {
     final island = Rect.fromCenter(center: c, width: w, height: h);
     canvas.drawOval(
       island,
-      Paint()..color = const Color(0xFF3C7882).withValues(alpha: fadeIn),
+      Paint()
+        ..color = LxColors.gradientOf('math').last.withValues(alpha: fadeIn),
     );
 
     // 镜 2：3 盏灯逐盏点亮，间隔 0.4s。
@@ -192,7 +193,7 @@ class Island1IntroPainter extends CustomPainter {
       canvas.drawCircle(
         Offset(island.left + w * (0.3 + 0.2 * i), island.top + h * 0.3),
         6 * scale,
-        Paint()..color = const Color(0xFFFFD23C).withValues(alpha: a),
+        Paint()..color = LxColors.sun.withValues(alpha: a),
       );
     }
 
@@ -205,11 +206,11 @@ class Island1IntroPainter extends CustomPainter {
       );
       canvas.drawRect(
         door,
-        Paint()..color = const Color(0xFFFFD23C).withValues(alpha: 0.9),
+        Paint()..color = LxColors.sun.withValues(alpha: 0.9),
       );
       final slide = _seg(t, 6, 7);
       final half = door.width / 2;
-      final panel = Paint()..color = const Color(0xFF233246);
+      final panel = Paint()..color = LxColors.text;
       canvas.drawRect(
         Rect.fromLTWH(door.left - half * slide, door.top, half, door.height),
         panel,
@@ -230,7 +231,7 @@ class Island1IntroPainter extends CustomPainter {
     if (out > 0) {
       canvas.drawRect(
         Offset.zero & size,
-        Paint()..color = const Color(0xFF233246).withValues(alpha: out),
+        Paint()..color = LxColors.text.withValues(alpha: out),
       );
     }
   }
