@@ -443,8 +443,8 @@ class _UnitMapPageState extends State<UnitMapPage> {
                 children: [
                   _SummaryCard(summary: UnitSummary.of(unit, progress)),
                   const SizedBox(height: 12),
-                  Card(
-                    clipBehavior: Clip.antiAlias,
+                  LxCard(
+                    padding: EdgeInsets.zero,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -638,39 +638,43 @@ class _LevelTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
-      child: ListTile(
-        enabled: unlocked,
-        onTap: onTap,
-        minTileHeight: 64,
-        titleTextStyle: theme.textTheme.titleMedium?.copyWith(
-          fontSize: 16,
-          color: unlocked ? null : Colors.grey,
-        ),
-        subtitleTextStyle: theme.textTheme.bodyMedium?.copyWith(fontSize: 13),
-        leading: CircleAvatar(
-          backgroundColor: unlocked
-              ? theme.colorScheme.primary
-              : Colors.grey.shade300,
-          child: Icon(
-            unlocked ? Icons.play_arrow : Icons.lock,
-            color: unlocked ? theme.colorScheme.onPrimary : Colors.grey,
+    return LxCard(
+      padding: EdgeInsets.zero,
+      child: Material(
+        type: MaterialType.transparency,
+        child: ListTile(
+          enabled: unlocked,
+          onTap: onTap,
+          minTileHeight: 64,
+          titleTextStyle: theme.textTheme.titleMedium?.copyWith(
+            fontSize: 16,
+            color: unlocked ? null : Colors.grey,
           ),
-        ),
-        title: Text(level.title),
-        subtitle: Text(
-          '${level.questions.length} 题 · 通过线 ${(level.passRate * 100).round()}%',
-        ),
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var s = 1; s <= 3; s++)
-              Icon(
-                Icons.star,
-                size: 18,
-                color: s <= stars ? Colors.amber : Colors.grey.shade300,
-              ),
-          ],
+          subtitleTextStyle: theme.textTheme.bodyMedium?.copyWith(fontSize: 13),
+          leading: CircleAvatar(
+            backgroundColor: unlocked
+                ? theme.colorScheme.primary
+                : Colors.grey.shade300,
+            child: Icon(
+              unlocked ? Icons.play_arrow : Icons.lock,
+              color: unlocked ? theme.colorScheme.onPrimary : Colors.grey,
+            ),
+          ),
+          title: Text(level.title),
+          subtitle: Text(
+            '${level.questions.length} 题 · 通过线 ${(level.passRate * 100).round()}%',
+          ),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var s = 1; s <= 3; s++)
+                Icon(
+                  Icons.star,
+                  size: 18,
+                  color: s <= stars ? Colors.amber : Colors.grey.shade300,
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -686,23 +690,20 @@ class _SummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
-      color: summary.complete ? Colors.green.shade50 : null,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              summary.complete ? '单元通关！' : '单元进度',
-              style: theme.textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            Text('星星 ${summary.starsEarned}/${summary.starsTotal}'),
-            Text('学会的单词 ${summary.wordsLearned}/${summary.wordsTotal}'),
-            Text('错题本 ${summary.missedLeft} 个待复习'),
-          ],
-        ),
+    return LxCard(
+      color: summary.complete ? Colors.green.shade50 : Colors.white,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            summary.complete ? '单元通关！' : '单元进度',
+            style: theme.textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          Text('星星 ${summary.starsEarned}/${summary.starsTotal}'),
+          Text('学会的单词 ${summary.wordsLearned}/${summary.wordsTotal}'),
+          Text('错题本 ${summary.missedLeft} 个待复习'),
+        ],
       ),
     );
   }
