@@ -4,7 +4,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxColors;
 
 const Duration restReminderAfter = Duration(minutes: 20);
 
@@ -60,7 +60,7 @@ class _RestReminderBannerState extends State<RestReminderBanner> {
         if (_show)
           Material(
             key: const Key('rest-reminder'),
-            color: const Color(0xFFFFF3C4),
+            color: LxColors.explainBg,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               child: Row(
@@ -68,7 +68,7 @@ class _RestReminderBannerState extends State<RestReminderBanner> {
                   const Expanded(
                     child: Text(
                       restReminderText,
-                      style: TextStyle(color: Color(0xFF3A2E00), fontSize: 16),
+                      style: TextStyle(color: LxColors.text, fontSize: 16),
                     ),
                   ),
                   LxButton.secondary(
