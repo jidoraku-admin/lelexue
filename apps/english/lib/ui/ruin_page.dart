@@ -1,6 +1,7 @@
 import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'lx_loading_view.dart';
 
 import '../domain/choose_question.dart';
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
@@ -112,7 +113,7 @@ class _RuinPageState extends State<RuinPage> {
     return Scaffold(
       appBar: AppBar(title: const Text('遗迹修复')),
       body: !_loaded
-          ? const Center(child: CircularProgressIndicator())
+          ? const LxLoadingView()
           : r!.ruins.isEmpty
           ? const Center(key: Key('ruin-empty'), child: Text('这个单元暂时没有遗迹'))
           : r.finished

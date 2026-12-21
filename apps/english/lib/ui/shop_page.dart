@@ -1,6 +1,7 @@
 import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'lx_loading_view.dart';
 
 import '../domain/choose_question.dart';
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
@@ -75,7 +76,7 @@ class _ShopPageState extends State<ShopPage> {
     return Scaffold(
       appBar: AppBar(title: const Text('商店交易')),
       body: !_loaded
-          ? const Center(child: CircularProgressIndicator())
+          ? const LxLoadingView()
           : r!.questions.isEmpty
           ? const Center(key: Key('shop-empty'), child: Text('这个单元暂时没有商店交易'))
           : r.finished

@@ -1,6 +1,7 @@
 import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'lx_loading_view.dart';
 
 import '../domain/dialogue_question.dart';
 import '../domain/dialogue_round.dart';
@@ -79,7 +80,7 @@ class _DialogueBranchPageState extends State<DialogueBranchPage> {
     return Scaffold(
       appBar: AppBar(title: const Text('对话分支')),
       body: !_loaded
-          ? const Center(child: CircularProgressIndicator())
+          ? const LxLoadingView()
           : r!.questions.isEmpty
           ? const Center(key: Key('branch-empty'), child: Text('这个单元暂时没有对话'))
           : r.finished

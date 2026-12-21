@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'lx_loading_view.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/device_recorder.dart';
@@ -206,11 +207,9 @@ class _ReadAlongGamePageState extends State<ReadAlongGamePage> {
         }
         return Scaffold(
           appBar: AppBar(title: const Text('跟读练习')),
-          body: Center(
-            child: snapshot.hasError
-                ? Text('加载失败：${snapshot.error}')
-                : const CircularProgressIndicator(),
-          ),
+          body: snapshot.hasError
+              ? Center(child: Text('加载失败：${snapshot.error}'))
+              : const LxLoadingView(),
         );
       },
     );
