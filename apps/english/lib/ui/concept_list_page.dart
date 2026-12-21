@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'concept_animation_001_page.dart';
 import 'concept_animation_002_page.dart';
@@ -30,15 +31,15 @@ class ConceptListPage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           for (final e in entries)
-            Card(
+            LxCard(
+              padding: EdgeInsets.zero,
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute(builder: (_) => e.build())),
               child: ListTile(
                 key: ValueKey<String>('concept-${e.id}'),
                 leading: const Icon(Icons.movie),
                 title: Text(e.title),
                 subtitle: const Text('动画讲解 · 不计分，可跳过'),
-                onTap: () =>
-                    Navigator.of(context)
-                        .push(MaterialPageRoute(builder: (_) => e.build())),
               ),
             ),
         ],
