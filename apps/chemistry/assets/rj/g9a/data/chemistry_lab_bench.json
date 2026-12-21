@@ -1,0 +1,23 @@
+{
+  "source": "原创；迁移自 recipes.json 的 u01.l2「给试管里的液体加热」，玩法为实验台（C-R2）；仅作教材实验示意，不示危险操作（0043）",
+  "questions": [
+    {
+      "id": "bench-u01-heat-liquid",
+      "knowledgePointId": "chemistry.g9.v1.u01.k002",
+      "level": 1,
+      "title": "实验台：给试管里的液体加热",
+      "groupSize": 5,
+      "safety": "只看台面示意，不在家操作；加热时试管口不对着人。",
+      "apparatusList": ["试管", "试管夹", "酒精灯", "灯帽"],
+      "extraActions": ["倾倒", "吹灭"],
+      "steps": [
+        {"apparatus": "试管", "action": "检查", "resultState": "试管完好，没有裂痕，放在台面上。", "errorHint": "动手前先确认仪器是完好的，该先对哪件仪器做什么？"},
+        {"apparatus": "试管夹", "action": "夹持", "resultState": "试管夹夹在靠近试管口的位置。", "errorHint": "受热的试管会很烫，需要一件夹持工具来拿住它。"},
+        {"apparatus": "酒精灯", "action": "点燃", "resultState": "酒精灯点燃，试管先在火焰上方移动，均匀预热。", "errorHint": "要有热源，才能开始加热。"},
+        {"apparatus": "试管", "action": "加热", "resultState": "试管口斜向上、朝向没有人的方向，集中加热液体。", "errorHint": "预热之后，对哪件仪器集中加热？别忘了口不对人。"},
+        {"apparatus": "灯帽", "action": "盖灭", "resultState": "用灯帽盖灭酒精灯，试管放在一旁自然冷却。", "errorHint": "灭灯有专用的工具，热试管也不要立刻遇冷。"}
+      ],
+      "explain": "加热前先检查仪器；用试管夹夹持，口朝无人处；结束用灯帽盖灭，试管自然冷却。"
+    }
+  ]
+}
