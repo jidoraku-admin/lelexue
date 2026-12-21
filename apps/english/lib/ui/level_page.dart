@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/combo_crit.dart';
 import '../domain/collection_content.dart';
@@ -607,26 +608,26 @@ class _LevelPageState extends State<LevelPage> {
               ),
             ],
             const SizedBox(height: 24),
-            FilledButton(
+            LxButton.primary(
+              label: '返回地图',
               onPressed: () => Navigator.of(context).pop(true),
-              child: const Text('返回地图'),
             ),
             const SizedBox(height: 8),
             if (passed && widget.unitAssetPath != null) ...[
-              OutlinedButton(
+              LxButton.secondary(
                 key: const Key('level-question-types'),
+                label: '题型加练',
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) =>
                         QuestionTypePage(assetPath: widget.unitAssetPath!),
                   ),
                 ),
-                child: const Text('题型加练'),
               ),
               const SizedBox(height: 8),
             ],
             if (!passed && !(isBoss && run.missed.isNotEmpty))
-              OutlinedButton(onPressed: _restart, child: const Text('立即再挑战')),
+              LxButton.secondary(label: '立即再挑战', onPressed: _restart),
           ],
         ),
       ),
