@@ -155,7 +155,7 @@ class _ObservationSimViewState extends State<ObservationSimView>
                       key: const Key('obs-sim-car'),
                       width: carW,
                       height: 16,
-                      color: Colors.amber,
+                      color: LxColors.sun,
                     ),
                   ),
                 ],

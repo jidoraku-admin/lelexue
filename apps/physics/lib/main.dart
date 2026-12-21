@@ -355,10 +355,10 @@ class _RulerPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final bg = Paint()..color = const Color(0xFFF5F5F5);
+    final bg = Paint()..color = LxColors.background;
     canvas.drawRect(Offset.zero & size, bg);
     final line = Paint()
-      ..color = Colors.black87
+      ..color = LxColors.text
       ..strokeWidth = 1;
     final pxPerCm = size.width / 10;
     for (int i = 0; i <= 100; i++) {
@@ -370,14 +370,14 @@ class _RulerPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: '$cm',
-          style: const TextStyle(color: Colors.black87, fontSize: 12),
+          style: const TextStyle(color: LxColors.text, fontSize: 12),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, Offset(cm * pxPerCm - tp.width / 2, 32));
     }
     final mark = Paint()
-      ..color = Colors.indigo
+      ..color = LxColors.subjectColor('physics')
       ..strokeWidth = 3;
     if (startCm != null) {
       final x = startCm! * pxPerCm;
