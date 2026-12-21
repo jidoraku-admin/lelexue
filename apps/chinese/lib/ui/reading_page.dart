@@ -122,7 +122,11 @@ class _ReadingPageState extends State<ReadingPage> {
       body: ListView(
         children: [
           LxCard(
-            child: Text(widget.data.passage, key: const ValueKey('passage')),
+            child: Text(
+              widget.data.passage,
+              key: const ValueKey('passage'),
+              style: const TextStyle(color: LxColors.text),
+            ),
           ),
           const SizedBox(height: 12),
           Text(
@@ -132,7 +136,11 @@ class _ReadingPageState extends State<ReadingPage> {
           ),
           if (sheet == null) ...[
             const SizedBox(height: 4),
-            Text(_hintIdle, key: const ValueKey('feedback')),
+            Text(
+              _hintIdle,
+              key: const ValueKey('feedback'),
+              style: const TextStyle(color: LxColors.text),
+            ),
           ],
           if (pending) const BackToLearnButton(kind: 'skill'),
           const SizedBox(height: 16),
@@ -157,6 +165,7 @@ class _ReadingPageState extends State<ReadingPage> {
             Text(
               _streak.summary(_session.total),
               key: const ValueKey('session-summary'),
+              style: const TextStyle(color: LxColors.text),
             ),
             const SizedBox(height: 12),
             LxButton.primary(

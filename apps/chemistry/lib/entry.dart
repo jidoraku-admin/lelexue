@@ -528,7 +528,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Center(
                   child: snap.hasError
-                      ? const Text('题目加载失败，请稍后重试')
+                      ? const Text(
+                          '题目加载失败，请稍后重试',
+                          style: TextStyle(color: LxColors.text),
+                        )
                       : const LxSkeleton(height: 120, delay: Duration.zero),
                 ),
               );
@@ -613,14 +616,17 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             ),
           ),
           if (unlocked && points.isNotEmpty)
-            Text('1★ ${gate.oneStarDone(n)} / ${points.length}'),
+            Text(
+              '1★ ${gate.oneStarDone(n)} / ${points.length}',
+              style: const TextStyle(color: LxColors.text),
+            ),
         ],
       ),
     );
     if (!unlocked) {
       return [
         header,
-        Text('（第 ${n - 1} 单元知识点全部达到 1★ 后开放）', key: Key('chem-unit-$n-hint')),
+        Text('（第 ${n - 1} 单元知识点全部达到 1★ 后开放）', key: Key('chem-unit-$n-hint'), style: const TextStyle(color: LxColors.textSecondary)),
         const Divider(color: LxColors.tileEdge, thickness: 1),
       ];
     }

@@ -151,7 +151,11 @@ class _MatchPageState extends State<MatchPage> {
           ),
           if (sheet == null) ...[
             const SizedBox(height: 4),
-            Text(_feedback, key: const ValueKey('feedback')),
+            Text(
+              _feedback,
+              key: const ValueKey('feedback'),
+              style: const TextStyle(color: LxColors.text),
+            ),
           ],
           if (_wrongNow) const BackToLearnButton(kind: 'char'),
           if (_explain != null)
@@ -204,6 +208,7 @@ class _MatchPageState extends State<MatchPage> {
             Text(
               _streak.summary(left.length),
               key: const ValueKey('session-summary'),
+              style: const TextStyle(color: LxColors.text),
             ),
             const SizedBox(height: 8),
             LxButton.primary(

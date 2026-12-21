@@ -122,12 +122,20 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
           ),
           if (sheet == null) ...[
             const SizedBox(height: 4),
-            Text(_feedback, key: const ValueKey('feedback')),
+            Text(
+              _feedback,
+              key: const ValueKey('feedback'),
+              style: const TextStyle(color: LxColors.text),
+            ),
           ],
           if (_wrongNow) const BackToLearnButton(kind: 'char'),
           const SizedBox(height: 16),
           if (_explain == null && q != null && _streak.needsHint)
-            const Text('没关系，这一题给你个提示：看带框的字。', key: ValueKey('hint-note')),
+            const Text(
+              '没关系，这一题给你个提示：看带框的字。',
+              key: ValueKey('hint-note'),
+              style: TextStyle(color: LxColors.text),
+            ),
           if (_explain != null)
             LxCard(
               key: const ValueKey('explain-card'),
@@ -164,6 +172,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
             Text(
               _streak.summary(_session.total),
               key: const ValueKey('session-summary'),
+              style: const TextStyle(color: LxColors.text),
             ),
             const SizedBox(height: 12),
             LxButton.primary(

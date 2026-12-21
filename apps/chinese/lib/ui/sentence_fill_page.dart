@@ -122,12 +122,20 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
           ),
           if (sheet == null) ...[
             const SizedBox(height: 4),
-            Text(_hintIdle, key: const ValueKey('sf-feedback')),
+            Text(
+              _hintIdle,
+              key: const ValueKey('sf-feedback'),
+              style: const TextStyle(color: LxColors.text),
+            ),
           ],
           if (_wrongNow) const BackToLearnButton(kind: 'skill'),
           const SizedBox(height: 16),
           if (!_wrongNow && q != null && _streak.needsHint)
-            const Text('没关系，这一题给你个提示：看带框的词。', key: ValueKey('hint-note')),
+            const Text(
+              '没关系，这一题给你个提示：看带框的词。',
+              key: ValueKey('hint-note'),
+              style: TextStyle(color: LxColors.text),
+            ),
           if (q != null) ...[
             LxCard(
               child: Text(
@@ -155,6 +163,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
             Text(
               _streak.summary(_session.total),
               key: const ValueKey('session-summary'),
+              style: const TextStyle(color: LxColors.text),
             ),
             const SizedBox(height: 12),
             LxButton.primary(

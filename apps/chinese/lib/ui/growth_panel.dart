@@ -44,10 +44,16 @@ class GrowthPanel extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 4),
-        Text(next == null ? '已满级' : '距下一级还差 $next 经验'),
+        Text(
+          next == null ? '已满级' : '距下一级还差 $next 经验',
+          style: const TextStyle(color: LxColors.text),
+        ),
         const SizedBox(height: 12),
         for (final e in stars.entries)
-          Text('${e.key}  ${_starText(e.value.clamp(0, 3))}'),
+          Text(
+            '${e.key}  ${_starText(e.value.clamp(0, 3))}',
+            style: const TextStyle(color: LxColors.text),
+          ),
       ],
     );
   }

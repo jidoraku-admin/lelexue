@@ -331,7 +331,7 @@ class _SkeletonBlock extends StatelessWidget {
     key: const Key('lesson-skeleton'),
     height: 80,
     decoration: BoxDecoration(
-      color: const Color(0xFFE8ECF6),
+      color: LxColors.tileEdge,
       borderRadius: BorderRadius.circular(LxTheme.cardRadius),
     ),
   );
