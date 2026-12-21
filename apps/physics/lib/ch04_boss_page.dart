@@ -108,8 +108,11 @@ class _Ch04BossPageState extends State<Ch04BossPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(t.text('title', {'unit': _unit.title}))),
+    return LessonScaffold(
+      subject: 'physics',
+      title: t.text('title', {'unit': _unit.title}),
+      phase: 2,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
