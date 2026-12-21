@@ -52,7 +52,11 @@ class _ReviewPageState extends State<ReviewPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('向导：这是之前 2★ 的回访题，答对即通过一次。', key: Key('review-intro')),
+            const Text(
+              '向导：这是之前 2★ 的回访题，答对即通过一次。',
+              key: Key('review-intro'),
+              style: TextStyle(color: LxColors.text),
+            ),
             const SizedBox(height: 12),
             LxCard(
               child: Text(
@@ -104,6 +108,7 @@ class _ReviewPageState extends State<ReviewPage> {
                 Text(
                   '向导：$guideWrongLine',
                   key: const Key('review-guide-wrong'),
+                  style: const TextStyle(color: LxColors.textSecondary),
                 ),
               ],
               const SizedBox(height: 16),
