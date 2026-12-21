@@ -121,7 +121,7 @@ void main() {
       await tester.tap(btn);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('review-card-title')), findsOneWidget);
-      await tester.pageBack();
+      await tester.tap(find.byKey(const Key('lesson-close')));
       await tester.pumpAndSettle();
     }
   });

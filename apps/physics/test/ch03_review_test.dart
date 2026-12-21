@@ -41,6 +41,6 @@ void main() {
     await tester.pumpWidget(MaterialApp(
         home: ReviewPage(texts: testReviewTexts, 
             title: '第三章 复习', session: const ReviewSession([]), onFinished: (_) {})));
-    expect(find.text('第三章 复习'), findsOneWidget);
+    expect(find.text('第三章 复习 · 练'), findsOneWidget);
   });
 }

@@ -41,8 +41,11 @@ class KnowledgeAlbumPage extends StatelessWidget {
       future: loadLearnTexts(),
       builder: (context, snap) => snap.hasData
           ? _page(context, snap.data!)
-          : Scaffold(
-              appBar: AppBar(),
+          : LessonScaffold(
+              subject: 'physics',
+              title: '',
+              phase: 1,
+              onClose: () => Navigator.of(context).maybePop(),
               body: Center(
                 child: snap.hasError
                     ? const Icon(Icons.error_outline)
@@ -80,8 +83,11 @@ class KnowledgeAlbumPage extends StatelessWidget {
         );
       }
     }
-    return Scaffold(
-      appBar: AppBar(title: Text(tx['albumTitle'])),
+    return LessonScaffold(
+      subject: 'physics',
+      title: tx['albumTitle'],
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: cards.isEmpty ? [Text(tx['albumEmpty'])] : cards,
