@@ -221,15 +221,16 @@ class _DailySessionPageState extends State<DailySessionPage> {
         return [
           const Text('先看一段故事，不计分，可以随时跳过。'),
           const SizedBox(height: 12),
-          FilledButton(
+          LxButton.primary(
             key: const ValueKey('session-watch-story'),
+            label: '看故事',
             onPressed: _watchStory,
-            child: const Text('看故事'),
           ),
-          TextButton(
+          const SizedBox(height: 8),
+          LxButton.secondary(
             key: const ValueKey('session-skip-story'),
+            label: '跳过故事',
             onPressed: () => setState(_session.skipStory),
-            child: const Text('跳过故事'),
           ),
         ];
       case SessionPhase.learn:
@@ -237,10 +238,10 @@ class _DailySessionPageState extends State<DailySessionPage> {
           const Text('新学练习：去据点学新词句，再做练习。'),
           const SizedBox(height: 12),
           if (widget.onOpenLearn != null)
-            FilledButton(
+            LxButton.primary(
               key: const ValueKey('session-open-learn'),
+              label: '去据点',
               onPressed: widget.onOpenLearn,
-              child: const Text('去据点'),
             ),
           _next('这一段完成了', SessionPhase.learn),
           if (_session.canReplayStory) _replay(),
@@ -252,10 +253,10 @@ class _DailySessionPageState extends State<DailySessionPage> {
           if (widget.reviewCard case final card? when !card.isEmpty)
             _reviewCardView(card),
           if (widget.onOpenReview != null)
-            FilledButton(
+            LxButton.primary(
               key: const ValueKey('session-open-review'),
+              label: '去复习',
               onPressed: widget.onOpenReview,
-              child: const Text('去复习'),
             ),
           _next('这一段完成了', SessionPhase.review),
         ];
@@ -273,19 +274,19 @@ class _DailySessionPageState extends State<DailySessionPage> {
           const SizedBox(height: 12),
           if (_summary != null) ..._summaryBody(_summary!),
           if (_session.canReplayStory) _replay(),
-          FilledButton(
+          LxButton.primary(
             key: const ValueKey('session-exit'),
+            label: '返回',
             onPressed: () => Navigator.of(context).maybePop(),
-            child: const Text('返回'),
           ),
         ];
     }
   }
 
-  Widget _replay() => TextButton(
+  Widget _replay() => LxButton.secondary(
     key: const ValueKey('session-replay-story'),
+    label: '重看故事',
     onPressed: _openStory,
-    child: const Text('重看故事'),
   );
 
   Widget _reviewCardView(ReviewCard card) {
