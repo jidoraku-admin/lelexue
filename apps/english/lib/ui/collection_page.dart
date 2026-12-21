@@ -202,12 +202,24 @@ class _CollectionPageState extends State<CollectionPage> {
           ),
         const SizedBox(height: 16),
         const Text('公开概率'),
-        for (final o in odds)
-          ListTile(
-            dense: true,
-            title: Text(decorationNames[o.decorationId] ?? o.decorationId),
-            trailing: Text('${(o.probability * 100).round()}%'),
+        LxCard(
+          padding: EdgeInsets.zero,
+          child: Material(
+            type: MaterialType.transparency,
+            child: Column(
+              children: [
+                for (final o in odds)
+                  ListTile(
+                    dense: true,
+                    title: Text(
+                      decorationNames[o.decorationId] ?? o.decorationId,
+                    ),
+                    trailing: Text('${(o.probability * 100).round()}%'),
+                  ),
+              ],
+            ),
           ),
+        ),
       ],
     );
   }
