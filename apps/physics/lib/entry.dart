@@ -64,7 +64,14 @@ import 'learn/learn_texts.dart';
 import 'hub_texts.dart';
 
 import 'package:shared/widgets/widgets.dart'
-    show LxButton, LxCard, LxColors, LxEmptyState, SubjectBanner, XpBar;
+    show
+        LxButton,
+        LxCard,
+        LxColors,
+        LxEmptyState,
+        LxIconButton,
+        SubjectBanner,
+        XpBar;
 
 /// 测试环境全部解锁（S-45-z 真人反馈 2026-12-14：测试阶段先不上锁）。
 /// 构建时传 `--dart-define=LELEXUE_UNLOCK_ALL=true` 打开；正式版不传，仍按章顺序开放。
@@ -755,8 +762,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
       return Scaffold(
         appBar: AppBar(
           title: Text(_hub?['title'] ?? ''),
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
+          leading: LxIconButton(
+            icon: Icons.arrow_back,
+            tooltip: '返回',
             onPressed: widget.onExit,
           ),
         ),
@@ -768,8 +776,9 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     return Scaffold(
       appBar: AppBar(
         title: Text(_hub?['title'] ?? ''),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+        leading: LxIconButton(
+          icon: Icons.arrow_back,
+          tooltip: '返回',
           onPressed: widget.onExit,
         ),
       ),
