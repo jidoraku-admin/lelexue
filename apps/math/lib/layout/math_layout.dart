@@ -1,5 +1,5 @@
 // 数学统一布局（MA-44-b，五科口径）：宽屏内容区最大宽 840 居中；
-// 目录/课/关卡入口用左对齐卡片；作答按钮高≥48、字号≥18，手机单列、宽屏两列。
+// 目录/课/关卡入口用左对齐卡片；作答选项（共通 ChoiceTile）高≥48，手机单列、宽屏两列。
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
     show LessonScaffold, LxCard, LxColors, LxTheme;
@@ -149,13 +149,6 @@ class MathEntryCard extends StatelessWidget {
     return locked ? Opacity(opacity: 0.55, child: card) : card;
   }
 }
-
-/// 作答按钮的统一样式：高≥48、字号≥18。
-final ButtonStyle mathAnswerButtonStyle = ElevatedButton.styleFrom(
-  minimumSize: const Size(0, 48),
-  textStyle: const TextStyle(fontSize: 18),
-  alignment: Alignment.centerLeft,
-);
 
 /// 选项区：窄屏单列，宽屏（≥600）两列。
 class MathOptionGrid extends StatelessWidget {
