@@ -208,6 +208,7 @@ class _MatchPageState extends State<MatchPage> {
             Text(
               _streak.summary(left.length),
               key: const ValueKey('session-summary'),
+              style: const TextStyle(color: LxColors.text),
             ),
             const SizedBox(height: 8),
             LxButton.primary(

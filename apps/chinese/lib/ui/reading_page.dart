@@ -165,6 +165,7 @@ class _ReadingPageState extends State<ReadingPage> {
             Text(
               _streak.summary(_session.total),
               key: const ValueKey('session-summary'),
+              style: const TextStyle(color: LxColors.text),
             ),
             const SizedBox(height: 12),
             LxButton.primary(
