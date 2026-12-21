@@ -4,7 +4,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxColors;
 
 final AnimationKey island2UnlockKey = AnimationKey('math.island2.unlock');
 
@@ -104,7 +104,7 @@ class _Island2UnlockPageState extends State<Island2UnlockPage>
   Widget build(BuildContext context) {
     final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     return Scaffold(
-      backgroundColor: const Color(0xFF233246),
+      backgroundColor: LxColors.text,
       body: Stack(
         children: [
           Positioned.fill(
@@ -134,11 +134,11 @@ class _Island2UnlockPageState extends State<Island2UnlockPage>
                                   horizontal: 24,
                                   vertical: 8,
                                 ),
-                                color: const Color(0xFF233246),
+                                color: LxColors.text,
                                 child: Text(
                                   text,
                                   style: const TextStyle(
-                                    color: Color(0xFFFFFFFF),
+                                    color: LxColors.background,
                                     fontSize: 26,
                                   ),
                                 ),
@@ -180,10 +180,7 @@ class Island2UnlockPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = const Color(0xFF233246),
-    );
+    canvas.drawRect(Offset.zero & size, Paint()..color = LxColors.text);
     final c = size.center(Offset.zero);
     final w = size.width * 0.5;
     final h = size.height * 0.2;
@@ -191,7 +188,7 @@ class Island2UnlockPainter extends CustomPainter {
     final fadeIn = _seg(t, 0, 1);
     final color = Color.lerp(
       const Color(0xFF8A94A0),
-      const Color(0xFF46BEBE),
+      LxColors.subjectColor('math'),
       _seg(t, 2, 4),
     )!;
     canvas.drawOval(island, Paint()..color = color.withValues(alpha: fadeIn));
@@ -200,7 +197,7 @@ class Island2UnlockPainter extends CustomPainter {
     final lock = 1 - _seg(t, 2, 4);
     if (lock > 0) {
       final fill = Paint()
-        ..color = const Color(0xFF233246).withValues(alpha: lock * fadeIn);
+        ..color = LxColors.text.withValues(alpha: lock * fadeIn);
       final body = Rect.fromCenter(
         center: c,
         width: 40 * lock,
@@ -233,7 +230,7 @@ class Island2UnlockPainter extends CustomPainter {
       canvas.drawCircle(
         Offset(island.left + w * (0.3 + 0.2 * i), island.top + h * 0.35),
         7,
-        Paint()..color = const Color(0xFFFFD23C).withValues(alpha: a),
+        Paint()..color = LxColors.sun.withValues(alpha: a),
       );
     }
 
@@ -242,7 +239,7 @@ class Island2UnlockPainter extends CustomPainter {
     if (out > 0) {
       canvas.drawRect(
         Offset.zero & size,
-        Paint()..color = const Color(0xFF233246).withValues(alpha: out),
+        Paint()..color = LxColors.text.withValues(alpha: out),
       );
     }
   }
