@@ -219,7 +219,11 @@ class _RecipePageState extends State<RecipePage> {
         Text(
           _recycle ? '这些步骤都回收好了' : '实验完成！',
           key: const Key('recipe-done'),
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: LxColors.text,
+          ),
         ),
         const SizedBox(height: 12),
         const Text(
