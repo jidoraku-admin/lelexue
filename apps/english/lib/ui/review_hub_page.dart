@@ -95,29 +95,26 @@ class ReviewHubPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          FilledButton.tonalIcon(
+          LxButton.secondary(
             key: const Key('open-retest'),
-            icon: const Icon(Icons.fact_check),
-            label: Text('错题强化补测（${retest.length} 题）'),
+            label: '错题强化补测（${retest.length} 题）',
             onPressed: retest.isEmpty
                 ? null
                 : () =>
                       _practice(context, '错题强化补测', retest, clearOnRight: true),
           ),
           const SizedBox(height: 8),
-          FilledButton.tonalIcon(
+          LxButton.secondary(
             key: const Key('open-weakness'),
-            icon: const Icon(Icons.flag),
-            label: Text('弱点关新题（${weak.length} 题）'),
+            label: '弱点关新题（${weak.length} 题）',
             onPressed: weak.isEmpty
                 ? null
                 : () => _practice(context, '弱点关', weak, clearOnRight: false),
           ),
           const SizedBox(height: 8),
-          FilledButton.tonalIcon(
+          LxButton.secondary(
             key: const Key('open-dictation'),
-            icon: const Icon(Icons.edit),
-            label: const Text('听写'),
+            label: '听写',
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => DictationPage(unitCode: unit.code),
