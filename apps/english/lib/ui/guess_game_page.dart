@@ -181,8 +181,9 @@ class _GuessGamePageState extends State<GuessGamePage> {
                   runSpacing: 8,
                   children: [
                     for (final q in questions)
-                      ActionChip(
-                        label: Text(q.text),
+                      LxButton.secondary(
+                        label: q.text,
+                        expand: false,
                         onPressed: () => setState(() => _pending = q),
                       ),
                   ],

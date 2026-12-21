@@ -9,6 +9,7 @@ import 'package:lelexue_english/ui/guess_game_page.dart';
 import 'package:lelexue_english/ui/match_game_page.dart';
 import 'package:lelexue_english/ui/word_uno_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 Future<void> settle(WidgetTester tester, {int rounds = 20}) async {
   for (var i = 0; i < rounds; i++) {
@@ -55,7 +56,7 @@ void main() {
         findsOneWidget,
         reason: '$unit 20问',
       );
-      expect(find.byType(ActionChip), findsWidgets, reason: '$unit 20问应有问题');
+      expect(find.byType(LxButton), findsWidgets, reason: '$unit 20问应有问题');
 
       await tester.pumpWidget(const SizedBox());
       await settle(tester, rounds: 2);
