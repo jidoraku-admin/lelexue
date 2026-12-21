@@ -1,0 +1,11 @@
+{
+  "schema": 1, "subject": "physics", "edition": "pep", "volume": "g8a",
+  "abilities": [
+    {"abilityId": "physics.measure.read", "name": "会读刻度",
+     "requires": [{"gearId": "physics.g8a.g.u01.k001", "minLevel": 1}], "mode": "all"},
+    {"abilityId": "physics.motion.judge", "name": "会判运动",
+     "requires": [{"gearId": "physics.g8a.g.u01.k002", "minLevel": 1}, {"gearId": "physics.g8a.g.u01.k003", "minLevel": 1}], "mode": "all"},
+    {"abilityId": "physics.speed.measure", "name": "会测速度",
+     "requires": [{"gearId": "physics.g8a.g.u01.k003", "minLevel": 1}, {"gearId": "physics.g8a.g.u01.k004", "minLevel": 1}], "mode": "all"}
+  ]
+}
