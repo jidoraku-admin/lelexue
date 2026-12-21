@@ -177,7 +177,7 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
-        Text('本轮新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）'),
+        Text('本轮新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）', style: const TextStyle(color: LxColors.text)),
         const SizedBox(height: 12),
         Text('向导：$guideClearedLine', key: const Key('guide-cleared')),
         const Spacer(),

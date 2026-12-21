@@ -303,7 +303,7 @@ class _QuizPageState extends State<QuizPage> {
                   '本次学会了：${_learnedPoints.length} 个知识点，最高连击 $_bestStreak',
                   key: const Key('quiz-learned-summary'),
                 ),
-              Text('本轮新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）'),
+              Text('本轮新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）', style: const TextStyle(color: LxColors.text)),
               const SizedBox(height: 12),
               Text(
                 '向导：${widget.guideCleared ?? guideClearedLine}',
@@ -337,7 +337,7 @@ class _SafetyBanner extends StatelessWidget {
         children: [
           const Icon(Icons.warning_amber_rounded, color: LxColors.brandEdge),
           const SizedBox(width: 8),
-          Expanded(child: Text('安全提示：$text')),
+          Expanded(child: Text('安全提示：$text', style: const TextStyle(color: LxColors.text))),
         ],
       ),
     );

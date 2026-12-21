@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
+import 'package:shared/story_film/story_film.dart' show StoryFilm;
 
 /// 缺省版本、册（人教/统编当前册）；hub 不传版本、册时使用（S-54-a 第 2 节）。
 const defaultTextbookEdition = 'tongbian';
@@ -36,13 +37,21 @@ class TextbookLesson {
 
 /// 一个单元：序号与课。
 class TextbookUnit {
-  const TextbookUnit(this.no, this.lessons, [this.thumb]);
+  const TextbookUnit(this.no, this.lessons, [this.thumb, this.storyFilm]);
 
-  factory TextbookUnit.fromJson(Map<String, dynamic> json) =>
-      TextbookUnit(json['unit'] as int, [
-        for (final l in (json['lessons'] as List).cast<Map<String, dynamic>>())
-          TextbookLesson.fromJson(l),
-      ], json['thumb'] as String?);
+  factory TextbookUnit.fromJson(Map<String, dynamic> json) => TextbookUnit(
+    json['unit'] as int,
+    [
+      for (final l in (json['lessons'] as List).cast<Map<String, dynamic>>())
+        TextbookLesson.fromJson(l),
+    ],
+    json['thumb'] as String?,
+    // 没有 storyFilm 或格式不对时为 null，单元页不显示「看故事」（CH-78）。
+    StoryFilm.tryFromJson(json['storyFilm']),
+  );
+
+  /// 单元故事片（S-59-f 数据项）；没有片子为 null。
+  final StoryFilm? storyFilm;
 
   final int no;
 
