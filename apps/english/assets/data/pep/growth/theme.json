@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "subject": "english",
+  "edition": "pep",
+  "volume": "g3a",
+  "note": "英语科院名与场景主题（外壳叫法，可换，代码只引用 id）",
+  "academies": {
+    "mengguan": {
+      "name": "蒙馆",
+      "sceneId": "english.scene.mengguan",
+      "storyIntro": "{companion}今天来到{academyName}，要学{unitTitle}。"
+    }
+  },
+  "unitTitles": {
+    "u01": "Making friends",
+    "u02": "Different families",
+    "u03": "Animals",
+    "u04": "Plants around us",
+    "u05": "The colourful world",
+    "u06": "Useful numbers"
+  }
+}

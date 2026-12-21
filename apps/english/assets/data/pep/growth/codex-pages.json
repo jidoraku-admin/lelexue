@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "subject": "english",
+  "edition": "pep",
+  "volume": "g3a",
+  "book": {
+    "bookId": "english.g3a.codex",
+    "title": "识语册"
+  },
+  "pages": [
+    {
+      "pageId": "english.g3a.codex.u01",
+      "unitId": "u01",
+      "title": "Unit 1 · Making friends",
+      "summary": [
+        "见面和分别时，可以用 Hello、Hi 打招呼，用 Goodbye、Bye 道别",
+        "问对方名字说 What's your name?，回答说 I'm 加上自己的名字",
+        "第一次见面，可以说 Nice to meet you.，对方可以回答 Nice to meet you, too.",
+        "做好朋友的四件小事：微笑、倾听、帮忙、分享"
+      ],
+      "kps": [
+        "english.g3.pep.u01.k001",
+        "english.g3.pep.u01.k002",
+        "english.g3.pep.u01.k003",
+        "english.g3.pep.u01.k004"
+      ]
+    },
+    {
+      "pageId": "english.g3a.codex.u02",
+      "unitId": "u02",
+      "title": "Unit 2 · Different families",
+      "summary": [
+        "能用简单的句子介绍家里的人",
+        "第一次见面的问候，在介绍家人时也可以用",
+        "想知道对方指的是不是某位家人，可以用提问的方式确认",
+        "回答是或不是，用 Yes 或 No 加一句简短的话",
+        "能说出自己有哪些亲人"
+      ],
+      "kps": [
+        "english.g3.pep.u02.k001",
+        "english.g3.pep.u02.k002",
+        "english.g3.pep.u02.k003",
+        "english.g3.pep.u02.k004",
+        "english.g3.pep.u02.k005"
+      ]
+    },
+    {
+      "pageId": "english.g3a.codex.u03",
+      "unitId": "u03",
+      "title": "Unit 3 · Animals",
+      "summary": [
+        "看到动物，可以问这是什么动物，并说出名称",
+        "单词以元音音素开头时，前面用 an，其余用 a",
+        "想知道对方有没有宠物，可以用提问的方式问",
+        "回答有或没有，用 Yes 或 No 加一句简短的话",
+        "能说出自己喜欢或拥有的动物"
+      ],
+      "kps": [
+        "english.g3.pep.u03.k001",
+        "english.g3.pep.u03.k002",
+        "english.g3.pep.u03.k003",
+        "english.g3.pep.u03.k004",
+        "english.g3.pep.u03.k005"
+      ]
+    },
+    {
+      "pageId": "english.g3a.codex.u04",
+      "unitId": "u04",
+      "title": "Unit 4 · Plants around us",
+      "summary": [
+        "能看着图片或实物，说出身边的植物",
+        "能说出自己喜欢的植物",
+        "能用 tall、short 一类的词说植物的高矮",
+        "能说出植物的颜色"
+      ],
+      "kps": [
+        "english.g3.pep.u04.k001",
+        "english.g3.pep.u04.k002",
+        "english.g3.pep.u04.k003",
+        "english.g3.pep.u04.k004"
+      ]
+    },
+    {
+      "pageId": "english.g3a.codex.u05",
+      "unitId": "u05",
+      "title": "Unit 5 · The colourful world",
+      "summary": [
+        "想知道颜色，可以用提问的方式问",
+        "能说出东西的颜色",
+        "能说出自己喜欢的颜色",
+        "能看着颜色说出对应的单词"
+      ],
+      "kps": [
+        "english.g3.pep.u05.k001",
+        "english.g3.pep.u05.k002",
+        "english.g3.pep.u05.k003",
+        "english.g3.pep.u05.k004"
+      ]
+    },
+    {
+      "pageId": "english.g3a.codex.u06",
+      "unitId": "u06",
+      "title": "Unit 6 · Useful numbers",
+      "summary": [
+        "想知道数量，可以用提问的方式问",
+        "能说出东西的数量",
+        "能按顺序数数",
+        "能认读并拼出数字单词"
+      ],
+      "kps": [
+        "english.g3.pep.u06.k001",
+        "english.g3.pep.u06.k002",
+        "english.g3.pep.u06.k003",
+        "english.g3.pep.u06.k004"
+      ]
+    }
+  ]
+}
