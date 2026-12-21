@@ -312,7 +312,7 @@ class _DailySessionPageState extends State<DailySessionPage> {
 
   Widget _next(String text, [SessionPhase? done]) => Padding(
     padding: const EdgeInsets.only(top: 12),
-    child: FilledButton.tonal(
+    child: LxButton.secondary(
       key: const ValueKey('session-next'),
       onPressed: () {
         if (done != null) {
@@ -324,7 +324,7 @@ class _DailySessionPageState extends State<DailySessionPage> {
         }
         setState(_session.advance);
       },
-      child: Text(text),
+      label: text,
     ),
   );
 }
