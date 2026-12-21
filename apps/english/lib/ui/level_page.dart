@@ -470,10 +470,10 @@ class _LevelPageState extends State<LevelPage> {
             ),
           const SizedBox(height: 16),
           if (run.lastCorrect)
-            FilledButton(
+            LxButton.primary(
               key: const ValueKey('next'),
+              label: run.index + 1 == total ? '完成' : '下一题',
               onPressed: _next,
-              child: Text(run.index + 1 == total ? '完成' : '下一题'),
             ),
         ],
       ),

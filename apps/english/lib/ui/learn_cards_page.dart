@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/speech_player.dart';
 import '../domain/learn_content.dart';
@@ -83,13 +84,13 @@ class _LearnCardsPageState extends State<LearnCardsPage> {
             ),
           if (widget.onComplete != null) ...[
             const SizedBox(height: 16),
-            FilledButton(
+            LxButton.primary(
               key: const Key('learn-complete'),
+              label: '学完了，去练习',
               onPressed: () async {
                 await widget.onComplete!();
                 if (context.mounted) Navigator.of(context).pop(true);
               },
-              child: const Text('学完了，去练习'),
             ),
           ],
         ],
