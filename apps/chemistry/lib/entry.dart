@@ -530,9 +530,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Center(
                   child: snap.hasError
-                      ? const Text(
-                          '题目加载失败，请稍后重试',
-                          style: TextStyle(color: LxColors.text),
+                      ? const LxEmptyState(
+                          message: '题目加载失败，请稍后重试',
+                          illustration: Mascot(MascotPose.think),
                         )
                       : const LxSkeleton(height: 120, delay: Duration.zero),
                 ),
