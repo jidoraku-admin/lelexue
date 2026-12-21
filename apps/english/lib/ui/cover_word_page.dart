@@ -85,13 +85,16 @@ class _CoverWordPageState extends State<CoverWordPage> {
                     final open = _opened.contains(w.en);
                     final shown = _coverZh ? w.en : w.zh;
                     final hidden = _coverZh ? w.zh : w.en;
-                    return ListTile(
-                      key: Key('cover-item-$i'),
-                      title: Text(shown),
-                      trailing: Text(open ? hidden : '？？？'),
+                    return LxCard(
+                      padding: EdgeInsets.zero,
                       onTap: () => setState(() {
                         if (!_opened.add(w.en)) _opened.remove(w.en);
                       }),
+                      child: ListTile(
+                        key: Key('cover-item-$i'),
+                        title: Text(shown),
+                        trailing: Text(open ? hidden : '？？？'),
+                      ),
                     );
                   },
                 ),
