@@ -10,6 +10,7 @@ import 'package:shared/widgets/widgets.dart';
 import 'config.dart';
 import 'data/platform_sync.dart';
 import 'content/build_loader.dart';
+import 'content/build_run_model.dart';
 import 'content/chemistry_guide.dart';
 import 'content/display_name.dart';
 import 'content/experiment_models.dart';
@@ -22,7 +23,9 @@ import 'learn/learn_data.dart';
 import 'learn/learn_progress.dart';
 import 'slices/learn/learn_page.dart';
 import 'slices/unit_story_page.dart';
+
 import 'package:shared/story_film/story_film_widgets.dart';
+
 import 'slices/lesson_lights.dart';
 import 'slices/recipe/recipe_page.dart';
 import 'content/sort_loader.dart';
@@ -41,6 +44,7 @@ import 'slices/e3_oxygen_test/e3_page.dart';
 import 'slices/e4_charcoal_iron/e4_page.dart';
 import 'slices/experiment/prediction_page.dart';
 import 'slices/f01_build/build_page.dart';
+import 'slices/f01_build/build_run_page.dart';
 import 'slices/f02_sort/sort_page.dart';
 import 'slices/progress_page.dart';
 import 'slices/quiz_page.dart';
@@ -610,7 +614,11 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         children: [
           // 开放后不显示锁标；只有未开放的单元显示锁（C-IN-8）。
           if (!unlocked) ...[
-            Icon(Icons.lock_rounded, key: Key('chem-unit-$n-locked'), color: LxColors.textSecondary),
+            Icon(
+              Icons.lock_rounded,
+              key: Key('chem-unit-$n-locked'),
+              color: LxColors.textSecondary,
+            ),
             const SizedBox(width: 8),
           ],
           Expanded(
@@ -926,10 +934,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         );
       }
       for (final q in play.builds.where((q) => inLesson(_playKey(q.title)))) {
+        final run = play.runs[buildRunKey(q)];
         buttons.add(
           _button(
             experimentLabel('拖拽搭建：${_playTitle(q.title)}'),
-            () => BuildPage(scoring: _scoring, question: q),
+            () => run == null
+                ? BuildPage(scoring: _scoring, question: q)
+                : BuildRunPage(scoring: _scoring, question: q, run: run),
           ),
         );
       }
@@ -1079,10 +1090,13 @@ String get _u1DropPoint => chemistryCatalog.fullId(chemistryCatalog.dropPoint);
 
 /// 实验与玩法页的题目集合（C-IN-1）。
 class _PlayEntries {
-  const _PlayEntries(this.predictions, this.builds, this.sorts);
+  const _PlayEntries(this.predictions, this.builds, this.sorts, this.runs);
   final List<PredictionExperiment> predictions;
   final List<BuildQuestion> builds;
   final List<SortQuestion> sorts;
+
+  /// C-R4 试运行数据（键为标题首词）；无数据的搭建题回退到 BuildPage。
+  final Map<String, BuildRunSpec> runs;
 }
 
 /// 各单元的实验与玩法页（C-IN-1 第 2 单元；全面自评 2026-12-13 补第 3、4、6、7 单元已有数据）。
@@ -1098,6 +1112,10 @@ Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
 
   // 各单元的数据文件由目录数据（chemistry_catalog.json 的 playFiles）列出，
   // 不再按单元号手写加载函数（C-IN-19，H-5）。
+  final runs = await safe(
+    () => loadBuildRunSpecs(bundle),
+    const <String, BuildRunSpec>{},
+  );
   final result = <int, _PlayEntries>{};
   for (final e in chemistryCatalog.playFiles.entries) {
     final f = e.value;
@@ -1124,6 +1142,7 @@ Future<Map<int, _PlayEntries>> _loadPlay(AssetBundle bundle) async {
               () async => parseSortQuestions(await bundle.loadString(sorts)),
               const <SortQuestion>[],
             ),
+      runs,
     );
   }
   return result;
