@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "subject": "math",
+  "edition": "pep",
+  "volume": "g3a",
+  "academyId": "mengguan",
+  "title": "蒙馆",
+  "sceneThemeId": "math.mengguan.desk",
+  "storyIntro": "{companion}今天来到{academyName}，要学{unitTitle}。",
+  "units": {
+    "u01": {
+      "unitTitle": "观察物体",
+      "examiner": "math.examiner.shishi"
+    },
+    "u02": {
+      "unitTitle": "混合运算",
+      "examiner": "math.examiner.shishi"
+    },
+    "u03": {
+      "unitTitle": "毫米、分米和千米",
+      "examiner": "math.examiner.shishi"
+    },
+    "u04": {
+      "unitTitle": "多位数乘一位数",
+      "examiner": "math.examiner.shishi"
+    },
+    "u05": {
+      "unitTitle": "线和角",
+      "examiner": "math.examiner.shishi"
+    },
+    "u06": {
+      "unitTitle": "分数的初步认识",
+      "examiner": "math.examiner.shishi"
+    },
+    "u07": {
+      "unitTitle": "复习与关联",
+      "examiner": "math.examiner.shishi"
+    }
+  }
+}

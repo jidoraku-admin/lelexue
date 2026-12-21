@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "subject": "math",
+  "edition": "pep",
+  "volume": "g3a",
+  "unitExam": {
+    "default": {
+      "perKp": 1,
+      "minTotal": 5,
+      "passRatio": 0.67,
+      "retake": "unlimited",
+      "reseed": true
+    },
+    "overrides": {
+      "u01": {
+        "examiner": "math.examiner.shishi"
+      },
+      "u02": {
+        "examiner": "math.examiner.shishi"
+      },
+      "u03": {
+        "examiner": "math.examiner.shishi"
+      },
+      "u04": {
+        "examiner": "math.examiner.shishi"
+      },
+      "u05": {
+        "examiner": "math.examiner.shishi"
+      },
+      "u06": {
+        "examiner": "math.examiner.shishi"
+      },
+      "u07": {
+        "examiner": "math.examiner.shishi"
+      }
+    }
+  },
+  "volumeFinal": {
+    "total": 20,
+    "coverUnits": "all",
+    "minPerKp": 1,
+    "passRatio": 0.7,
+    "retake": "unlimited",
+    "reseed": true,
+    "requiresUnitExams": "all"
+  }
+}
