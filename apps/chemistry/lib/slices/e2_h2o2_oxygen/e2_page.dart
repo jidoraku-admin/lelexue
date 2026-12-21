@@ -52,7 +52,10 @@ class _E2PageState extends State<E2Page> {
             onClose: () => Navigator.of(context).maybePop(),
             body: Center(
               child: snap.hasError
-                  ? const Text('题目加载失败，请稍后重试')
+                  ? const Text(
+                      '题目加载失败，请稍后重试',
+                      style: TextStyle(color: LxColors.text),
+                    )
                   : const LxSkeleton(height: 120, delay: Duration.zero),
             ),
           );
