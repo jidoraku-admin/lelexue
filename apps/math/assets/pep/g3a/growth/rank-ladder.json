@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "note": "只含本科的 volumes 追加项；titles 由共通提供（growth-spine §6.2）",
+  "volumes": [
+    {
+      "volumeId": "math.pep.g3a",
+      "subject": "math",
+      "edition": "pep",
+      "grade": 3,
+      "term": "a",
+      "titleId": "tongsheng",
+      "finishSegments": 3,
+      "unitGains": {
+        "u01": 40,
+        "u02": 35,
+        "u03": 35,
+        "u04": 40,
+        "u05": 35,
+        "u06": 35,
+        "u07": 35
+      },
+      "finishBonus": 45
+    }
+  ]
+}

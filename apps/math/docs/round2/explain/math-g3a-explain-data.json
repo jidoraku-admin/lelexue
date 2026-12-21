@@ -1,0 +1,1327 @@
+{
+ "version": 1,
+ "course": "math-g3a",
+ "basis": "apps/math/docs/round2/assessment.md §3、§6；briefs/explain-videos.md",
+ "notes": "只写提要，不放课本原文；数字为示意，出片前逐条核对；无学生数据。",
+ "lessons": [
+  {
+   "lessonId": "math-g3a-u01-l03",
+   "unit": 1,
+   "lesson": 3,
+   "title": "正方体的面与展开图",
+   "knowledgePoints": [
+    "1.k006"
+   ],
+   "mode": "template",
+   "template": "T10",
+   "templateName": "展开图折叠",
+   "replayTemplates": null,
+   "script": {
+    "what": "正方体有 6 个面，每个面都是同样大的正方形。",
+    "why": "展开图折回去要刚好围成正方体，所以面与面的相邻关系决定哪些排法能折成。",
+    "demo": "动手把展开图的各面一块块折起，看每个面落在哪个位置。"
+   },
+   "templateData": {
+    "target": "正方体",
+    "faceRelations": "6 面相邻表",
+    "foldOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "lessonId": "math-g3a-u02-l01",
+   "unit": 2,
+   "lesson": 1,
+   "title": "同级运算",
+   "knowledgePoints": [
+    "2.k001"
+   ],
+   "mode": "template",
+   "template": "T2",
+   "templateName": "算式拆解台",
+   "replayTemplates": null,
+   "script": {
+    "what": "只有加减、或只有乘除的算式，从左往右一步一步算。",
+    "why": "同级运算没有先后之分，约定从左往右，大家算出来结果才一致。",
+    "demo": "算式拆解台逐步高亮当前这一步，每算完一步，把结果落回算式。"
+   },
+   "templateData": {
+    "tokens": [
+     "32",
+     "-",
+     "9",
+     "+",
+     "7"
+    ],
+    "brackets": [],
+    "order": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "lessonId": "math-g3a-u02-l04",
+   "unit": 2,
+   "lesson": 4,
+   "title": "解决问题（同级运算）",
+   "knowledgePoints": [
+    "2.k007"
+   ],
+   "mode": "clip+template",
+   "template": "T2",
+   "templateName": "算式拆解台",
+   "replayTemplates": null,
+   "script": {
+    "what": "买东西、分物品的两步问题，每一步都对应一个算式。",
+    "why": "先弄清先求什么，第二步才有条件可用。",
+    "demo": "短片讲买东西两步过程，每步配算式牌；拆解台里把两步写进一个算式。"
+   },
+   "templateData": {
+    "tokens": [
+     "50",
+     "-",
+     "18",
+     "-",
+     "12"
+    ],
+    "brackets": [],
+    "order": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "lessonId": "math-g3a-u02-l05",
+   "unit": 2,
+   "lesson": 5,
+   "title": "解决问题（两级运算，含倍数关系）",
+   "knowledgePoints": [
+    "2.k008"
+   ],
+   "mode": "clip+template",
+   "template": "T2",
+   "templateName": "算式拆解台",
+   "replayTemplates": null,
+   "script": {
+    "what": "倍数关系用「几份」表示，常要先求一份或先求几份。",
+    "why": "先求一份，才能再求几份；顺序错了数量对不上。",
+    "demo": "条形图画出几份，拆解台标出先乘除、后加减的次序。"
+   },
+   "templateData": {
+    "tokens": [
+     "6",
+     "×",
+     "4",
+     "+",
+     "5"
+    ],
+    "brackets": [],
+    "order": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "lessonId": "math-g3a-u02-l06",
+   "unit": 2,
+   "lesson": 6,
+   "title": "综合算式与线段图",
+   "knowledgePoints": [
+    "2.k009",
+    "2.k011"
+   ],
+   "mode": "clip+template",
+   "template": "T2",
+   "templateName": "算式拆解台",
+   "replayTemplates": null,
+   "script": {
+    "what": "同一个问题可以有两种思路，最后能写成同一个综合算式；线段图帮助看数量关系。",
+    "why": "两种思路结果一样，说明综合算式把分步合在一起并不改变结果。",
+    "demo": "两种思路并排演示，再用线段图对照，合成一个综合算式。"
+   },
+   "templateData": {
+    "tokens": [
+     "(",
+     "20",
+     "+",
+     "16",
+     ")",
+     "÷",
+     "4"
+    ],
+    "brackets": [
+     [
+      0,
+      4
+     ]
+    ],
+    "order": [
+     2,
+     5
+    ]
+   }
+  },
+  {
+   "lessonId": "math-g3a-u02-l07",
+   "unit": 2,
+   "lesson": 7,
+   "title": "混合运算整理",
+   "knowledgePoints": [
+    "2.k005",
+    "2.k006",
+    "2.k010"
+   ],
+   "mode": "clip",
+   "template": null,
+   "templateName": null,
+   "replayTemplates": [
+    "T2"
+   ],
+   "script": {
+    "what": "把分步算式合并成综合算式，会判断过程对错并改错，会比较大小。",
+    "why": "整理时把每一步为什么这么算说清，才不会在改错与比较里出错。",
+    "demo": "2–3 分钟串讲，每条要点回看到 2-1～2-6 的拆解台。"
+   },
+   "templateData": {}
+  },
+  {
+   "lessonId": "math-g3a-u03-l01",
+   "unit": 3,
+   "lesson": 1,
+   "title": "毫米",
+   "knowledgePoints": [
+    "3.k001"
+   ],
+   "mode": "template",
+   "template": "T3",
+   "templateName": "刻度尺",
+   "replayTemplates": null,
+   "script": {
+    "what": "1 厘米等于 10 毫米，毫米用来量很短的东西。",
+    "why": "比 1 厘米还小的长度，需要更小的单位才量得准。",
+    "demo": "刻度尺放大一厘米，数出 10 小格，再量一枚硬币的厚度。"
+   },
+   "templateData": {
+    "object": "硬币厚度",
+    "unit": "mm",
+    "scale": "1cm=10mm"
+   }
+  },
+  {
+   "lessonId": "math-g3a-u03-l02",
+   "unit": 3,
+   "lesson": 2,
+   "title": "分米与长度单位换算",
+   "knowledgePoints": [
+    "3.k002",
+    "3.k003",
+    "3.k004",
+    "3.k005"
+   ],
+   "mode": "template",
+   "template": "T3",
+   "templateName": "刻度尺",
+   "replayTemplates": null,
+   "script": {
+    "what": "1 分米等于 10 厘米，1 米等于 10 分米；各单位之间相差 10 倍。",
+    "why": "相邻单位关系都是 10，换算就是乘或除 10；选单位看物体的大小。",
+    "demo": "刻度尺在毫米、厘米、分米、米之间切换，同一物体换不同单位读数。"
+   },
+   "templateData": {
+    "object": "课桌高度",
+    "unit": "dm",
+    "scale": "1m=10dm=100cm=1000mm"
+   }
+  },
+  {
+   "lessonId": "math-g3a-u03-l03",
+   "unit": 3,
+   "lesson": 3,
+   "title": "千米",
+   "knowledgePoints": [
+    "3.k006"
+   ],
+   "mode": "template",
+   "template": "T3",
+   "templateName": "刻度尺",
+   "replayTemplates": null,
+   "script": {
+    "what": "1 千米等于 1000 米，用来表示很远的路程。",
+    "why": "一段路太长时，用米读数字太大，所以需要更大的单位。",
+    "demo": "缩小比例的数轴上，把 1000 个 1 米首尾相连成 1 千米。"
+   },
+   "templateData": {
+    "object": "一段路",
+    "unit": "km",
+    "scale": "1km=1000m"
+   }
+  },
+  {
+   "lessonId": "math-g3a-u03-l04",
+   "unit": 3,
+   "lesson": 4,
+   "title": "千米与长度估测",
+   "knowledgePoints": [
+    "3.k007"
+   ],
+   "mode": "clip+template",
+   "template": "T3",
+   "templateName": "刻度尺",
+   "replayTemplates": null,
+   "script": {
+    "what": "用千米和米解决生活问题，并估测长度。",
+    "why": "估测先找参照：知道 1 千米有多长，才能估出别的路程。",
+    "demo": "短故事：走一段路、数电线杆，推出 1 千米的长度。"
+   },
+   "templateData": {
+    "object": "走路与电线杆",
+    "unit": "km",
+    "scale": "1km=1000m"
+   }
+  },
+  {
+   "lessonId": "math-g3a-u03-l05",
+   "unit": 3,
+   "lesson": 5,
+   "title": "克、千克与吨",
+   "knowledgePoints": [
+    "3.k008",
+    "3.k009",
+    "3.k010"
+   ],
+   "mode": "template",
+   "template": "T4",
+   "templateName": "天平",
+   "replayTemplates": null,
+   "script": {
+    "what": "1 千克等于 1000 克，1 吨等于 1000 千克；斤、两、公斤也是常见的说法。",
+    "why": "质量单位也是 1000 倍的关系，轻的东西用克，重的用千克，很重的用吨。",
+    "demo": "天平两端放物体与砝码，换档位看平衡。"
+   },
+   "templateData": {
+    "object": "一袋大米",
+    "weights": [
+     "1000g",
+     "1kg"
+    ],
+    "scale": "1t=1000kg"
+   }
+  },
+  {
+   "lessonId": "math-g3a-u03-l06",
+   "unit": 3,
+   "lesson": 6,
+   "title": "曹冲称象",
+   "knowledgePoints": [
+    "3.k011"
+   ],
+   "mode": "clip",
+   "template": null,
+   "templateName": null,
+   "replayTemplates": [
+    "T4"
+   ],
+   "script": {
+    "what": "用等量替换：象的质量等于装在船上同一水位的石头质量之和。",
+    "why": "等量替换成立，因为同一条船沉到同一水位，受的重力相同。",
+    "demo": "故事片：象上船记水位，换成石头装到同一水位，再称石头。"
+   },
+   "templateData": {}
+  },
+  {
+   "lessonId": "math-g3a-u04-l01",
+   "unit": 4,
+   "lesson": 1,
+   "title": "整十整百整千数乘一位数的口算",
+   "knowledgePoints": [
+    "4.k001",
+    "4.k002"
+   ],
+   "mode": "template",
+   "template": "T5",
+   "templateName": "数位竖式",
+   "replayTemplates": null,
+   "script": {
+    "what": "整十、整百、整千数乘一位数，可以先算前面的数字，再补 0；两位数乘一位数拆成整十数与一位数。",
+    "why": "先看有几个十、几个百，再乘，位值不变所以补上相应的 0。",
+    "demo": "数位块表示几个十，乘一位数后一起移位；拆分时先算整十部分再算一位数部分。"
+   },
+   "templateData": {
+    "multiplicand": 30,
+    "multiplier": 4,
+    "blocksPerPlace": [
+     0,
+     3,
+     0
+    ]
+   }
+  },
+  {
+   "lessonId": "math-g3a-u04-l02",
+   "unit": 4,
+   "lesson": 2,
+   "title": "笔算乘法（不进位）",
+   "knowledgePoints": [
+    "4.k003"
+   ],
+   "mode": "template",
+   "template": "T5",
+   "templateName": "数位竖式",
+   "replayTemplates": null,
+   "script": {
+    "what": "笔算乘法从个位乘起，每位乘一位数，写在对应数位。",
+    "why": "每位对齐，就是把相同单位的数相乘。",
+    "demo": "数位竖式逐位高亮，逐位写下积。"
+   },
+   "templateData": {
+    "multiplicand": 23,
+    "multiplier": 3,
+    "blocksPerPlace": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "lessonId": "math-g3a-u04-l03",
+   "unit": 4,
+   "lesson": 3,
+   "title": "笔算乘法（有进位）",
+   "knowledgePoints": [
+    "4.k004"
+   ],
+   "mode": "template",
+   "template": "T5",
+   "templateName": "数位竖式",
+   "replayTemplates": null,
+   "script": {
+    "what": "某一位乘出来满十，要向前一位进位。",
+    "why": "满十就换成更高一级的 1，所以要写进前一位。",
+    "demo": "数位块满十后合成一个更高位的块，进位提示出现在竖式上。"
+   },
+   "templateData": {
+    "multiplicand": 36,
+    "multiplier": 4,
+    "blocksPerPlace": [
+     3,
+     6
+    ]
+   }
+  },
+  {
+   "lessonId": "math-g3a-u04-l04",
+   "unit": 4,
+   "lesson": 4,
+   "title": "连续进位与多位数乘一位数",
+   "knowledgePoints": [
+    "4.k005"
+   ],
+   "mode": "template",
+   "template": "T5",
+   "templateName": "数位竖式",
+   "replayTemplates": null,
+   "script": {
+    "what": "多位数乘一位数，每一位乘完加上进来的数，逐位处理。",
+    "why": "每一位都可能进位，所以不能漏掉进来的数。",
+    "demo": "数位竖式从个位逐位算，每位显示加上进位后的数。"
+   },
+   "templateData": {
+    "multiplicand": 248,
+    "multiplier": 4,
+    "blocksPerPlace": [
+     2,
+     4,
+     8
+    ]
+   }
+  },
+  {
+   "lessonId": "math-g3a-u04-l05",
+   "unit": 4,
+   "lesson": 5,
+   "title": "有 0 的乘法",
+   "knowledgePoints": [
+    "4.k006",
+    "4.k007"
+   ],
+   "mode": "template",
+   "template": "T5",
+   "templateName": "数位竖式",
+   "replayTemplates": null,
+   "script": {
+    "what": "0 乘任何数得 0；因数中间或末尾有 0，要在对应位置写 0 或补 0。",
+    "why": "0 个单位乘多少都没有，所以那一位只剩进位。",
+    "demo": "数位块中该位为空，乘后仍为空，竖式中该位写 0。"
+   },
+   "templateData": {
+    "multiplicand": 206,
+    "multiplier": 3,
+    "blocksPerPlace": [
+     2,
+     0,
+     6
+    ]
+   }
+  },
+  {
+   "lessonId": "math-g3a-u04-l06",
+   "unit": 4,
+   "lesson": 6,
+   "title": "乘法估算",
+   "knowledgePoints": [
+    "4.k008"
+   ],
+   "mode": "template",
+   "template": "T6",
+   "templateName": "数轴估算",
+   "replayTemplates": null,
+   "script": {
+    "what": "估算把数看成接近的整十整百，判断够不够。",
+    "why": "估算只要快速判断范围，不必算准。",
+    "demo": "数轴上标出两个整十数，看估出的积落在哪一段。"
+   },
+   "templateData": {
+    "value": 398,
+    "round": "百",
+    "target": 1200
+   }
+  },
+  {
+   "lessonId": "math-g3a-u04-l07",
+   "unit": 4,
+   "lesson": 7,
+   "title": "多位数乘一位数整理",
+   "knowledgePoints": [
+    "4.k009",
+    "4.k010"
+   ],
+   "mode": "clip",
+   "template": null,
+   "templateName": null,
+   "replayTemplates": [
+    "T5"
+   ],
+   "script": {
+    "what": "用乘法解决实际问题，并判断乘法对错。",
+    "why": "整理时每一步为什么这样做要说清，对错才有依据。",
+    "demo": "2–3 分钟串讲，要点回看 4-1～4-5 的竖式。"
+   },
+   "templateData": {}
+  },
+  {
+   "lessonId": "math-g3a-u04-l08",
+   "unit": 4,
+   "lesson": 8,
+   "title": "数字编码",
+   "knowledgePoints": [
+    "4.k011",
+    "4.k012"
+   ],
+   "mode": "template",
+   "template": "T9",
+   "templateName": "编码对照",
+   "replayTemplates": null,
+   "script": {
+    "what": "身份证号码、邮政编码用数字表示信息；可以给自己编学号。",
+    "why": "编码每一位各管一类信息，所以位置不能乱。",
+    "demo": "编码对照表逐位亮起，对应着含义说明。"
+   },
+   "templateData": {
+    "rule": "按位分段",
+    "table": "编码位→含义（只用虚构样例）"
+   }
+  },
+  {
+   "lessonId": "math-g3a-u05-l01",
+   "unit": 5,
+   "lesson": 1,
+   "title": "线段、射线、直线",
+   "knowledgePoints": [
+    "5.k001",
+    "5.k002",
+    "5.k003"
+   ],
+   "mode": "template",
+   "template": "T7",
+   "templateName": "线与角",
+   "replayTemplates": null,
+   "script": {
+    "what": "线段有两个端点，可度量；射线一个端点；直线没有端点，无限延伸；两点间线段最短。",
+    "why": "端点个数决定能不能度量。",
+    "demo": "拖动端点，线型即时变成线段、射线、直线。"
+   },
+   "templateData": {
+    "lineType": [
+     "segment",
+     "ray",
+     "line"
+    ],
+    "endpoints": [
+     2,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "lessonId": "math-g3a-u05-l02",
+   "unit": 5,
+   "lesson": 2,
+   "title": "比较线段",
+   "knowledgePoints": [
+    "5.k004"
+   ],
+   "mode": "template",
+   "template": "T7",
+   "templateName": "线与角",
+   "replayTemplates": null,
+   "script": {
+    "what": "可用圆规或尺比较线段长短，再用 >、<、= 表示。",
+    "why": "把两条线段放到同一起点比，才有公平的结果。",
+    "demo": "圆规量一条线段，移到另一条旁边比较。"
+   },
+   "templateData": {
+    "lineType": [
+     "segment"
+    ],
+    "endpoints": [
+     2
+    ],
+    "compare": true
+   }
+  },
+  {
+   "lessonId": "math-g3a-u05-l03",
+   "unit": 5,
+   "lesson": 3,
+   "title": "角的认识",
+   "knowledgePoints": [
+    "5.k005"
+   ],
+   "mode": "template",
+   "template": "T7",
+   "templateName": "线与角",
+   "replayTemplates": null,
+   "script": {
+    "what": "角有一个顶点、两条边，用符号 ∠ 表示。",
+    "why": "角的大小看两边张开的程度，与边画多长无关。",
+    "demo": "拖动一条边，看角的大小变化而边长不影响。"
+   },
+   "templateData": {
+    "angleRange": [
+     0,
+     180
+    ],
+    "showVertex": true
+   }
+  },
+  {
+   "lessonId": "math-g3a-u05-l04",
+   "unit": 5,
+   "lesson": 4,
+   "title": "直角、锐角、钝角",
+   "knowledgePoints": [
+    "5.k006",
+    "5.k007"
+   ],
+   "mode": "template",
+   "template": "T7",
+   "templateName": "线与角",
+   "replayTemplates": null,
+   "script": {
+    "what": "直角用三角尺比；比直角小是锐角，比直角大是钝角。",
+    "why": "以直角为标准，大小关系才好判断。",
+    "demo": "把三角尺的直角放上去，看角是比直角小、等于还是大。"
+   },
+   "templateData": {
+    "angleRange": [
+     0,
+     180
+    ],
+    "benchmark": 90
+   }
+  },
+  {
+   "lessonId": "math-g3a-u05-l05",
+   "unit": 5,
+   "lesson": 5,
+   "title": "线与角整理",
+   "knowledgePoints": [
+    "5.k008",
+    "5.k009"
+   ],
+   "mode": "clip",
+   "template": null,
+   "templateName": null,
+   "replayTemplates": [
+    "T7"
+   ],
+   "script": {
+    "what": "数一数图形中的射线、线段与角，找出规律。",
+    "why": "按顺序数，才不会漏数重数。",
+    "demo": "2–3 分钟串讲，回看 5-1～5-4 的线与角演示。"
+   },
+   "templateData": {}
+  },
+  {
+   "lessonId": "math-g3a-u06-l01",
+   "unit": 6,
+   "lesson": 1,
+   "title": "几分之一",
+   "knowledgePoints": [
+    "6.k001"
+   ],
+   "mode": "template",
+   "template": "T8",
+   "templateName": "分数条",
+   "replayTemplates": null,
+   "script": {
+    "what": "把整体平均分，取其中一份，就是几分之一。",
+    "why": "必须平均分，才能说是几分之一。",
+    "demo": "一条分数条平均分成几份，取一份涂色。"
+   },
+   "templateData": {
+    "denominator": 4,
+    "taken": 1
+   }
+  },
+  {
+   "lessonId": "math-g3a-u06-l02",
+   "unit": 6,
+   "lesson": 2,
+   "title": "分数的读法与几分之几",
+   "knowledgePoints": [
+    "6.k002",
+    "6.k003"
+   ],
+   "mode": "template",
+   "template": "T8",
+   "templateName": "分数条",
+   "replayTemplates": null,
+   "script": {
+    "what": "分数有分子、分母、分数线；几分之几就是几个几分之一。",
+    "why": "分母表示平均分成几份，分子表示取几份。",
+    "demo": "逐份涂色，分子分母随之变化并读出。"
+   },
+   "templateData": {
+    "denominator": 5,
+    "taken": 3
+   }
+  },
+  {
+   "lessonId": "math-g3a-u06-l03",
+   "unit": 6,
+   "lesson": 3,
+   "title": "分数大小比较",
+   "knowledgePoints": [
+    "6.k004",
+    "6.k005"
+   ],
+   "mode": "template",
+   "template": "T8",
+   "templateName": "分数条",
+   "replayTemplates": null,
+   "script": {
+    "what": "同分母，分子大的大；分子是 1，分母大的反而小。",
+    "why": "份数相同时比取的份数；取一份时，分得越多每份越小。",
+    "demo": "两条分数条上下对齐，比较涂色部分。"
+   },
+   "templateData": {
+    "denominator": [
+     6,
+     6
+    ],
+    "taken": [
+     2,
+     5
+    ],
+    "compare": true
+   }
+  },
+  {
+   "lessonId": "math-g3a-u06-l04",
+   "unit": 6,
+   "lesson": 4,
+   "title": "同分母加减法与 1 减几分之几",
+   "knowledgePoints": [
+    "6.k006",
+    "6.k007"
+   ],
+   "mode": "template",
+   "template": "T8",
+   "templateName": "分数条",
+   "replayTemplates": null,
+   "script": {
+    "what": "同分母分数相加减，分母不变，分子相加减；1 看作 1 个整体。",
+    "why": "份的大小一样，才能直接加减份数。",
+    "demo": "分数条涂色部分合并或拿走，剩余显示结果。"
+   },
+   "templateData": {
+    "denominator": 7,
+    "taken": [
+     2,
+     3
+    ],
+    "operation": "add"
+   }
+  },
+  {
+   "lessonId": "math-g3a-u06-l05",
+   "unit": 6,
+   "lesson": 5,
+   "title": "分数的实际问题",
+   "knowledgePoints": [
+    "6.k008"
+   ],
+   "mode": "clip+template",
+   "template": "T8",
+   "templateName": "分数条",
+   "replayTemplates": null,
+   "script": {
+    "what": "用分数表示取了几份、剩几份。",
+    "why": "把剩余也看成几分之几，才能直接比较。",
+    "demo": "分蛋糕、分绳子的情境：取走几份，剩几份。"
+   },
+   "templateData": {
+    "denominator": 8,
+    "taken": 3,
+    "remainder": true
+   }
+  },
+  {
+   "lessonId": "math-g3a-u06-l06",
+   "unit": 6,
+   "lesson": 6,
+   "title": "一些物体的几分之几",
+   "knowledgePoints": [
+    "6.k009",
+    "6.k010"
+   ],
+   "mode": "template",
+   "template": "T8",
+   "templateName": "分数条",
+   "replayTemplates": null,
+   "script": {
+    "what": "一些物体平均分，也能用分数表示；求一个数的几分之几，先平均分再取。",
+    "why": "先平均分成几份，每份是多少，取几份再乘。",
+    "demo": "一组物体平均分组，涂出被取的组。"
+   },
+   "templateData": {
+    "denominator": 4,
+    "taken": 3,
+    "total": 12,
+    "items": true
+   }
+  },
+  {
+   "lessonId": "math-g3a-u07-l01",
+   "unit": 7,
+   "lesson": 1,
+   "title": "乘法与混合运算复习",
+   "knowledgePoints": [
+    "7.k001",
+    "7.k002",
+    "7.k003",
+    "7.k004",
+    "7.k005",
+    "7.k013"
+   ],
+   "mode": "clip",
+   "template": null,
+   "templateName": null,
+   "replayTemplates": [
+    "T2",
+    "T5"
+   ],
+   "script": {
+    "what": "多位数乘一位数、数位、混合运算顺序与数量关系。",
+    "why": "把前面的方法按类型放在一起，更容易看出共同规律。",
+    "demo": "串讲各要点，指向对应玩法入口。"
+   },
+   "templateData": {}
+  },
+  {
+   "lessonId": "math-g3a-u07-l02",
+   "unit": 7,
+   "lesson": 2,
+   "title": "分数复习",
+   "knowledgePoints": [
+    "7.k006",
+    "7.k007"
+   ],
+   "mode": "clip",
+   "template": null,
+   "templateName": null,
+   "replayTemplates": [
+    "T8"
+   ],
+   "script": {
+    "what": "分数的认识与同分母加减。",
+    "why": "份的大小一样，才能加减份数。",
+    "demo": "回看分数条演示。"
+   },
+   "templateData": {}
+  },
+  {
+   "lessonId": "math-g3a-u07-l03",
+   "unit": 7,
+   "lesson": 3,
+   "title": "长度与质量单位复习",
+   "knowledgePoints": [
+    "7.k008",
+    "7.k009"
+   ],
+   "mode": "clip",
+   "template": null,
+   "templateName": null,
+   "replayTemplates": [
+    "T3",
+    "T4"
+   ],
+   "script": {
+    "what": "长度、质量单位及换算。",
+    "why": "换算就是乘或除 10、1000。",
+    "demo": "回看刻度尺与天平演示。"
+   },
+   "templateData": {}
+  },
+  {
+   "lessonId": "math-g3a-u07-l04",
+   "unit": 7,
+   "lesson": 4,
+   "title": "线与角复习",
+   "knowledgePoints": [
+    "7.k010"
+   ],
+   "mode": "clip",
+   "template": null,
+   "templateName": null,
+   "replayTemplates": [
+    "T7"
+   ],
+   "script": {
+    "what": "线段、射线、直线与三类角。",
+    "why": "特征对应端点与大小。",
+    "demo": "回看线与角演示。"
+   },
+   "templateData": {}
+  },
+  {
+   "lessonId": "math-g3a-u07-l05",
+   "unit": 7,
+   "lesson": 5,
+   "title": "搭配与比赛场次复习",
+   "knowledgePoints": [
+    "7.k011",
+    "7.k012"
+   ],
+   "mode": "clip",
+   "template": null,
+   "templateName": null,
+   "replayTemplates": [
+    "T9"
+   ],
+   "script": {
+    "what": "搭配每步选择数相乘；两两比赛场次不重复。",
+    "why": "按步骤列出，才不会漏掉不重复。",
+    "demo": "列举搭配，再数场次。"
+   },
+   "templateData": {}
+  }
+ ],
+ "clips": [
+  {
+   "lessonId": "math-g3a-u02-l04",
+   "scriptPath": "apps/math/docs/round2/explain/math-g3a-explain-data.json#math-g3a-u02-l04",
+   "videoPath": null,
+   "durationSec": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "status": "待出片",
+   "kind": "situation",
+   "segments": [
+    {
+     "file": "math-g3a-u02-l04-s1.mp4",
+     "voice": "买东西、分物品的两步问题，每一步都对应一个算式。"
+    },
+    {
+     "file": "math-g3a-u02-l04-s2.mp4",
+     "voice": "先弄清先求什么，第二步才有条件可用。"
+    },
+    {
+     "file": "math-g3a-u02-l04-s3.mp4",
+     "voice": "短片讲买东西两步过程，每步配算式牌；拆解台里把两步写进一个算式。"
+    }
+   ],
+   "template": "T2",
+   "replayTemplates": null
+  },
+  {
+   "lessonId": "math-g3a-u02-l05",
+   "scriptPath": "apps/math/docs/round2/explain/math-g3a-explain-data.json#math-g3a-u02-l05",
+   "videoPath": null,
+   "durationSec": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "status": "待出片",
+   "kind": "situation",
+   "segments": [
+    {
+     "file": "math-g3a-u02-l05-s1.mp4",
+     "voice": "倍数关系用「几份」表示，常要先求一份或先求几份。"
+    },
+    {
+     "file": "math-g3a-u02-l05-s2.mp4",
+     "voice": "先求一份，才能再求几份；顺序错了数量对不上。"
+    },
+    {
+     "file": "math-g3a-u02-l05-s3.mp4",
+     "voice": "条形图画出几份，拆解台标出先乘除、后加减的次序。"
+    }
+   ],
+   "template": "T2",
+   "replayTemplates": null
+  },
+  {
+   "lessonId": "math-g3a-u02-l06",
+   "scriptPath": "apps/math/docs/round2/explain/math-g3a-explain-data.json#math-g3a-u02-l06",
+   "videoPath": null,
+   "durationSec": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "status": "待出片",
+   "kind": "situation",
+   "segments": [
+    {
+     "file": "math-g3a-u02-l06-s1.mp4",
+     "voice": "同一个问题可以有两种思路，最后能写成同一个综合算式；线段图帮助看数量关系。"
+    },
+    {
+     "file": "math-g3a-u02-l06-s2.mp4",
+     "voice": "两种思路结果一样，说明综合算式把分步合在一起并不改变结果。"
+    },
+    {
+     "file": "math-g3a-u02-l06-s3.mp4",
+     "voice": "两种思路并排演示，再用线段图对照，合成一个综合算式。"
+    }
+   ],
+   "template": "T2",
+   "replayTemplates": null
+  },
+  {
+   "lessonId": "math-g3a-u02-l07",
+   "scriptPath": "apps/math/docs/round2/explain/math-g3a-explain-data.json#math-g3a-u02-l07",
+   "videoPath": null,
+   "durationSec": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "status": "待出片",
+   "kind": "review",
+   "segments": [
+    {
+     "file": "math-g3a-u02-l07-s1.mp4",
+     "voice": "把分步算式合并成综合算式，会判断过程对错并改错，会比较大小。"
+    },
+    {
+     "file": "math-g3a-u02-l07-s2.mp4",
+     "voice": "整理时把每一步为什么这么算说清，才不会在改错与比较里出错。"
+    },
+    {
+     "file": "math-g3a-u02-l07-s3.mp4",
+     "voice": "2–3 分钟串讲，每条要点回看到 2-1～2-6 的拆解台。"
+    }
+   ],
+   "template": null,
+   "replayTemplates": [
+    "T2"
+   ]
+  },
+  {
+   "lessonId": "math-g3a-u03-l04",
+   "scriptPath": "apps/math/docs/round2/explain/math-g3a-explain-data.json#math-g3a-u03-l04",
+   "videoPath": null,
+   "durationSec": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "status": "待出片",
+   "kind": "situation",
+   "segments": [
+    {
+     "file": "math-g3a-u03-l04-s1.mp4",
+     "voice": "用千米和米解决生活问题，并估测长度。"
+    },
+    {
+     "file": "math-g3a-u03-l04-s2.mp4",
+     "voice": "估测先找参照：知道 1 千米有多长，才能估出别的路程。"
+    },
+    {
+     "file": "math-g3a-u03-l04-s3.mp4",
+     "voice": "短故事：走一段路、数电线杆，推出 1 千米的长度。"
+    }
+   ],
+   "template": "T3",
+   "replayTemplates": null
+  },
+  {
+   "lessonId": "math-g3a-u03-l06",
+   "scriptPath": "apps/math/docs/round2/explain/math-g3a-explain-data.json#math-g3a-u03-l06",
+   "videoPath": null,
+   "durationSec": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "status": "待出片",
+   "kind": "story",
+   "segments": [
+    {
+     "file": "math-g3a-u03-l06-s1.mp4",
+     "voice": "用等量替换：象的质量等于装在船上同一水位的石头质量之和。"
+    },
+    {
+     "file": "math-g3a-u03-l06-s2.mp4",
+     "voice": "等量替换成立，因为同一条船沉到同一水位，受的重力相同。"
+    },
+    {
+     "file": "math-g3a-u03-l06-s3.mp4",
+     "voice": "故事片：象上船记水位，换成石头装到同一水位，再称石头。"
+    }
+   ],
+   "template": null,
+   "replayTemplates": [
+    "T4"
+   ]
+  },
+  {
+   "lessonId": "math-g3a-u04-l07",
+   "scriptPath": "apps/math/docs/round2/explain/math-g3a-explain-data.json#math-g3a-u04-l07",
+   "videoPath": null,
+   "durationSec": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "status": "待出片",
+   "kind": "review",
+   "segments": [
+    {
+     "file": "math-g3a-u04-l07-s1.mp4",
+     "voice": "用乘法解决实际问题，并判断乘法对错。"
+    },
+    {
+     "file": "math-g3a-u04-l07-s2.mp4",
+     "voice": "整理时每一步为什么这样做要说清，对错才有依据。"
+    },
+    {
+     "file": "math-g3a-u04-l07-s3.mp4",
+     "voice": "2–3 分钟串讲，要点回看 4-1～4-5 的竖式。"
+    }
+   ],
+   "template": null,
+   "replayTemplates": [
+    "T5"
+   ]
+  },
+  {
+   "lessonId": "math-g3a-u05-l05",
+   "scriptPath": "apps/math/docs/round2/explain/math-g3a-explain-data.json#math-g3a-u05-l05",
+   "videoPath": null,
+   "durationSec": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "status": "待出片",
+   "kind": "review",
+   "segments": [
+    {
+     "file": "math-g3a-u05-l05-s1.mp4",
+     "voice": "数一数图形中的射线、线段与角，找出规律。"
+    },
+    {
+     "file": "math-g3a-u05-l05-s2.mp4",
+     "voice": "按顺序数，才不会漏数重数。"
+    },
+    {
+     "file": "math-g3a-u05-l05-s3.mp4",
+     "voice": "2–3 分钟串讲，回看 5-1～5-4 的线与角演示。"
+    }
+   ],
+   "template": null,
+   "replayTemplates": [
+    "T7"
+   ]
+  },
+  {
+   "lessonId": "math-g3a-u06-l05",
+   "scriptPath": "apps/math/docs/round2/explain/math-g3a-explain-data.json#math-g3a-u06-l05",
+   "videoPath": null,
+   "durationSec": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "status": "待出片",
+   "kind": "situation",
+   "segments": [
+    {
+     "file": "math-g3a-u06-l05-s1.mp4",
+     "voice": "用分数表示取了几份、剩几份。"
+    },
+    {
+     "file": "math-g3a-u06-l05-s2.mp4",
+     "voice": "把剩余也看成几分之几，才能直接比较。"
+    },
+    {
+     "file": "math-g3a-u06-l05-s3.mp4",
+     "voice": "分蛋糕、分绳子的情境：取走几份，剩几份。"
+    }
+   ],
+   "template": "T8",
+   "replayTemplates": null
+  },
+  {
+   "lessonId": "math-g3a-u07-l01",
+   "scriptPath": "apps/math/docs/round2/explain/math-g3a-explain-data.json#math-g3a-u07-l01",
+   "videoPath": null,
+   "durationSec": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "status": "待出片",
+   "kind": "review",
+   "segments": [
+    {
+     "file": "math-g3a-u07-l01-s1.mp4",
+     "voice": "多位数乘一位数、数位、混合运算顺序与数量关系。"
+    },
+    {
+     "file": "math-g3a-u07-l01-s2.mp4",
+     "voice": "把前面的方法按类型放在一起，更容易看出共同规律。"
+    },
+    {
+     "file": "math-g3a-u07-l01-s3.mp4",
+     "voice": "串讲各要点，指向对应玩法入口。"
+    }
+   ],
+   "template": null,
+   "replayTemplates": [
+    "T2",
+    "T5"
+   ]
+  },
+  {
+   "lessonId": "math-g3a-u07-l02",
+   "scriptPath": "apps/math/docs/round2/explain/math-g3a-explain-data.json#math-g3a-u07-l02",
+   "videoPath": null,
+   "durationSec": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "status": "待出片",
+   "kind": "review",
+   "segments": [
+    {
+     "file": "math-g3a-u07-l02-s1.mp4",
+     "voice": "分数的认识与同分母加减。"
+    },
+    {
+     "file": "math-g3a-u07-l02-s2.mp4",
+     "voice": "份的大小一样，才能加减份数。"
+    },
+    {
+     "file": "math-g3a-u07-l02-s3.mp4",
+     "voice": "回看分数条演示。"
+    }
+   ],
+   "template": null,
+   "replayTemplates": [
+    "T8"
+   ]
+  },
+  {
+   "lessonId": "math-g3a-u07-l03",
+   "scriptPath": "apps/math/docs/round2/explain/math-g3a-explain-data.json#math-g3a-u07-l03",
+   "videoPath": null,
+   "durationSec": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "status": "待出片",
+   "kind": "review",
+   "segments": [
+    {
+     "file": "math-g3a-u07-l03-s1.mp4",
+     "voice": "长度、质量单位及换算。"
+    },
+    {
+     "file": "math-g3a-u07-l03-s2.mp4",
+     "voice": "换算就是乘或除 10、1000。"
+    },
+    {
+     "file": "math-g3a-u07-l03-s3.mp4",
+     "voice": "回看刻度尺与天平演示。"
+    }
+   ],
+   "template": null,
+   "replayTemplates": [
+    "T3",
+    "T4"
+   ]
+  },
+  {
+   "lessonId": "math-g3a-u07-l04",
+   "scriptPath": "apps/math/docs/round2/explain/math-g3a-explain-data.json#math-g3a-u07-l04",
+   "videoPath": null,
+   "durationSec": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "status": "待出片",
+   "kind": "review",
+   "segments": [
+    {
+     "file": "math-g3a-u07-l04-s1.mp4",
+     "voice": "线段、射线、直线与三类角。"
+    },
+    {
+     "file": "math-g3a-u07-l04-s2.mp4",
+     "voice": "特征对应端点与大小。"
+    },
+    {
+     "file": "math-g3a-u07-l04-s3.mp4",
+     "voice": "回看线与角演示。"
+    }
+   ],
+   "template": null,
+   "replayTemplates": [
+    "T7"
+   ]
+  },
+  {
+   "lessonId": "math-g3a-u07-l05",
+   "scriptPath": "apps/math/docs/round2/explain/math-g3a-explain-data.json#math-g3a-u07-l05",
+   "videoPath": null,
+   "durationSec": null,
+   "reviewedBy": null,
+   "reviewedAt": null,
+   "status": "待出片",
+   "kind": "review",
+   "segments": [
+    {
+     "file": "math-g3a-u07-l05-s1.mp4",
+     "voice": "搭配每步选择数相乘；两两比赛场次不重复。"
+    },
+    {
+     "file": "math-g3a-u07-l05-s2.mp4",
+     "voice": "按步骤列出，才不会漏掉不重复。"
+    },
+    {
+     "file": "math-g3a-u07-l05-s3.mp4",
+     "voice": "列举搭配，再数场次。"
+    }
+   ],
+   "template": null,
+   "replayTemplates": [
+    "T9"
+   ]
+  }
+ ]
+}
