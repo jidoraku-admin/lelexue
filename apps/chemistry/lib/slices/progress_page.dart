@@ -44,6 +44,12 @@ class ProgressPage extends StatelessWidget {
         surfaceTintColor: LxColors.background,
         elevation: 0,
         scrolledUnderElevation: 0,
+        automaticallyImplyLeading: false,
+        leading: LxIconButton(
+          icon: Icons.arrow_back_rounded,
+          tooltip: '返回',
+          onPressed: () => Navigator.of(context).maybePop(),
+        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
