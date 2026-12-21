@@ -145,7 +145,7 @@ void main() {
     await t.tap(find.byKey(const ValueKey('practice-go-learn')));
     await t.pumpAndSettle();
     expect(find.byType(LearnPage), findsOneWidget);
-    await t.pageBack();
+    await t.tap(find.byKey(const Key('lesson-close')));
     await t.pumpAndSettle();
     expect(find.byType(MatchPage), findsOneWidget);
   });
@@ -179,7 +179,7 @@ void main() {
     expect(find.byType(LearnPage), findsOneWidget);
     expect(find.text('${want + 1} / $count'), findsOneWidget);
 
-    await t.pageBack();
+    await t.tap(find.byKey(const Key('lesson-close')));
     await t.pumpAndSettle();
     expect(find.byType(MatchPage), findsOneWidget);
   });
