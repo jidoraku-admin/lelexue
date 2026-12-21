@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "subject": "chinese",
+  "edition": "tongbian",
+  "volume": "g3a",
+  "book": {"bookId": "chinese.g3a.codex", "title": "墨香册", "cover": "growth/art/codex_cover.svg"},
+  "pages": [
+    {
+      "pageId": "chinese.g3a.codex.u01",
+      "unitId": "u01",
+      "title": "第一单元·大青树下的小学",
+      "summary": [
+        "带提手旁的字，大多和手的动作有关",
+        "三点水的字和水有关，竹字头的字和竹子有关",
+        "言字旁的字和说话有关",
+        "遇到不懂的地方，先圈出来，再想问谁、怎么问"
+      ],
+      "kps": ["chinese.g3.v1.u01.k101", "chinese.g3.v1.u01.k102", "chinese.g3.v1.u01.k103"]
+    }
+  ]
+}
