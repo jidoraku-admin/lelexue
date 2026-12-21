@@ -39,8 +39,11 @@ class _Ch05LensConceptPageState extends State<Ch05LensConceptPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.level.title)),
+    return LessonScaffold(
+      subject: 'physics',
+      title: widget.level.title,
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildQuestion(context),
