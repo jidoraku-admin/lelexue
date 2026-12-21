@@ -127,35 +127,46 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          _t('title', {'unit': PhysicsCatalog.current.unit(1).title}),
-        ),
-        actions: [
-          LxButton.secondary(
-            key: const Key('concept-k2-open'),
-            onPressed: _openConcept,
-            label: _t('conceptK2'),
-            expand: false,
-          ),
-          LxButton.secondary(
-            key: const Key('concept-k4-open'),
-            onPressed: _openSpeedConcept,
-            label: _t('conceptK4'),
-            expand: false,
-          ),
-          LxButton.secondary(
-            key: const Key('concept-k6-open'),
-            onPressed: _openInclineConcept,
-            label: _t('conceptK6'),
-            expand: false,
-          ),
-        ],
-      ),
+    return LessonScaffold(
+      subject: 'physics',
+      title: _t('title', {'unit': PhysicsCatalog.current.unit(1).title}),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),
-        child: _finished ? _buildSummary() : _buildQuestion(context),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                LxButton.secondary(
+                  key: const Key('concept-k2-open'),
+                  onPressed: _openConcept,
+                  label: _t('conceptK2'),
+                  expand: false,
+                ),
+                LxButton.secondary(
+                  key: const Key('concept-k4-open'),
+                  onPressed: _openSpeedConcept,
+                  label: _t('conceptK4'),
+                  expand: false,
+                ),
+                LxButton.secondary(
+                  key: const Key('concept-k6-open'),
+                  onPressed: _openInclineConcept,
+                  label: _t('conceptK6'),
+                  expand: false,
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: _finished ? _buildSummary() : _buildQuestion(context),
+            ),
+          ],
+        ),
       ),
     );
   }
