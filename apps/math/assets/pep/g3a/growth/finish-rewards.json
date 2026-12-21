@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "subject": "math",
+  "edition": "pep",
+  "volume": "g3a",
+  "finishExam": {
+    "requiresUnitExams": "all",
+    "passRatio": 0.7
+  },
+  "rewards": {
+    "segments": 3,
+    "finishBonus": 45,
+    "book": "math.g3a.codex",
+    "certificateId": "math.g3a.finish",
+    "avatarPartId": "math.avatar.outfit.guanxiang",
+    "note": "只增不扣，无个人信息；部件 id 以共通 avatar-parts 为准"
+  }
+}
