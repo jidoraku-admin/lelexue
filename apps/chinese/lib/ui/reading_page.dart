@@ -140,7 +140,7 @@ class _ReadingPageState extends State<ReadingPage> {
             Text(
               q.question,
               key: const ValueKey('question'),
-              style: const TextStyle(fontSize: 18),
+              style: const TextStyle(fontSize: 18, color: LxColors.text),
             ),
             const SizedBox(height: 12),
             for (var i = 0; i < q.options.length; i++) ...[
