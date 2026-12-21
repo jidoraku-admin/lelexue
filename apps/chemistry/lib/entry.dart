@@ -13,6 +13,12 @@ import 'content/basket_model.dart';
 import 'content/build_loader.dart';
 import 'content/build_run_model.dart';
 import 'content/lab_bench_model.dart';
+import 'content/phenomenon_model.dart';
+import 'content/unit2_experiment_loader.dart';
+import 'content/unit3_experiment_loader.dart';
+import 'content/unit4_experiment_loader.dart';
+import 'content/unit6_experiment_loader.dart';
+import 'content/unit7_experiment_loader.dart';
 import 'content/chemistry_guide.dart';
 import 'content/display_name.dart';
 import 'content/experiment_models.dart';
@@ -48,6 +54,7 @@ import 'slices/experiment/prediction_page.dart';
 import 'slices/basket/basket_page.dart';
 import 'slices/f01_build/build_page.dart';
 import 'slices/lab_bench/lab_bench_page.dart';
+import 'slices/phenomenon/phenomenon_page.dart';
 import 'slices/f01_build/build_run_page.dart';
 import 'slices/f02_sort/sort_page.dart';
 import 'slices/progress_page.dart';
@@ -369,6 +376,31 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           const PropertyAnimation(),
           loadU1DropLevel2,
           def.title,
+        );
+      case 'phenomenon':
+        // C-R3 现象播放：def.page 为预测题 id，题面与场景全在 JSON。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: stepLabel(1, def.label),
+            onTap: () async {
+              final sets = [
+                await loadUnit2Experiments(chemistryBundle),
+                await loadUnit3Experiments(chemistryBundle),
+                await loadUnit4Experiments(chemistryBundle),
+                await loadUnit6Experiments(chemistryBundle),
+                await loadUnit7Experiments(chemistryBundle),
+              ];
+              final scenes = await loadPhenomenonScenes(chemistryBundle);
+              final e = sets
+                  .expand((x) => x.predictions)
+                  .where((x) => x.id == def.page)
+                  .firstOrNull;
+              final scene = e == null ? null : scenes[e.phenomenonKey];
+              if (!mounted || e == null || scene == null) return;
+              await _open(() => PhenomenonPage(experiment: e, scene: scene));
+            },
+          ),
         );
       case 'labbench':
         // C-R2 实验台：def.page 为题目 id，题面全在 chemistry_lab_bench.json。
