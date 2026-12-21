@@ -33,24 +33,11 @@ class ProgressPage extends StatelessWidget {
     for (final kp in chemistryKnowledgePoints) {
       units.putIfAbsent(kp.unitTitle, () => []).add(kp);
     }
-    return Scaffold(
-      backgroundColor: LxColors.background,
-      appBar: AppBar(
-        title: const Text(
-          '学习进度',
-          style: TextStyle(fontWeight: FontWeight.w800, color: LxColors.text),
-        ),
-        backgroundColor: LxColors.background,
-        surfaceTintColor: LxColors.background,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        automaticallyImplyLeading: false,
-        leading: LxIconButton(
-          icon: Icons.arrow_back_rounded,
-          tooltip: '返回',
-          onPressed: () => Navigator.of(context).maybePop(),
-        ),
-      ),
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: '学习进度',
+      phase: 0,
+      onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(

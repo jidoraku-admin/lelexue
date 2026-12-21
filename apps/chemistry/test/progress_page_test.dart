@@ -48,7 +48,7 @@ void main() {
     _masterLevel1(s, _k001);
     await tester.pumpWidget(MaterialApp(home: ProgressPage(scoring: s)));
 
-    expect(find.text('学习进度'), findsOneWidget);
+    expect(find.textContaining('学习进度'), findsOneWidget);
     expect(find.text('第二单元 空气和氧气'), findsOneWidget);
     expect(find.text('1★ 识别：已掌握'), findsOneWidget);
     expect(find.text('1★ 识别：未掌握'), findsNWidgets(5));
@@ -97,7 +97,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('学习进度'));
     await tester.pumpAndSettle();
-    expect(find.text('学习进度'), findsWidgets);
+    expect(find.textContaining('学习进度'), findsWidgets);
     expect(find.text('第一单元 走进化学世界'), findsOneWidget);
     expect(find.text('1★ 识别：未掌握'), findsWidgets);
   });
@@ -123,7 +123,7 @@ void main() {
         ),
       );
       await tester.pump();
-      await tester.tap(find.text('学习进度'));
+      await tester.tap(find.textContaining('学习进度').first);
       await tester.pumpAndSettle();
     }
 
