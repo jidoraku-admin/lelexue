@@ -114,6 +114,7 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
+                        color: LxColors.text,
                       ),
                     ),
                   ),
@@ -147,7 +148,11 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
             _chosen == q.answerIndex
                 ? '答对了。'
                 : '再想想。正确答案是：${q.options[q.answerIndex]}',
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: LxColors.text,
+            ),
           ),
           const SizedBox(height: 4),
           Text(q.explanation, key: const Key('drop-explanation'), style: const TextStyle(color: LxColors.text)),
@@ -174,7 +179,11 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
       children: [
         Text(
           '本轮答对 $_correctCount / ${widget.questions.length}',
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: LxColors.text,
+          ),
         ),
         const SizedBox(height: 8),
         Text('本轮新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）', style: const TextStyle(color: LxColors.text)),
