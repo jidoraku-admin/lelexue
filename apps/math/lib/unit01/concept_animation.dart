@@ -6,7 +6,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxColors;
 
 import '../unlock/island1_intro.dart';
 
@@ -83,9 +83,9 @@ AnimationKey conceptKey(ConceptKind k) => switch (k) {
   ConceptKind.u02Paren => u02ParenConceptKey,
 };
 
-const Color _teal = Color(0xFF46BEBE);
-const Color _lamp = Color(0xFFFFD23C);
-const Color _navy = Color(0xFF233246);
+final Color _teal = LxColors.subjectColor('math');
+const Color _lamp = LxColors.sun;
+const Color _navy = LxColors.text;
 const Color _mid = Color(0xFF3C7882);
 
 /// 概念动画：播完或点「跳过」后回调 [onDone]，仅一次。播放期间题干尚未显示，不遮挡题干。
@@ -174,8 +174,8 @@ class _ConceptAnimationState extends State<ConceptAnimation>
                       color: _navy,
                       child: Text(
                         conceptCaptions[widget.kind]![shot],
-                        style: const TextStyle(
-                          color: Color(0xFFFFFFFF),
+                        style: TextStyle(
+                          color: LxColors.background,
                           fontSize: 24,
                         ),
                       ),

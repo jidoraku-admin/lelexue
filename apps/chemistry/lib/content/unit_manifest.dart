@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart' show AssetBundle;
+import 'package:shared/story_film/story_film.dart';
 
 import 'chemistry_edition.dart';
 
@@ -65,9 +66,13 @@ class UnitManifestEntry {
     required this.questionSets,
     this.experiments = const [],
     this.thumbnail,
+    this.storyFilm,
   });
 
   final int unit;
+
+  /// 单元故事片（S-59-f storyFilm 数据项）；清单没有或字段不对时为 null，不显示卡片。
+  final StoryFilm? storyFilm;
   final String title;
   final List<UnitQuestionSetEntry> questionSets;
 
@@ -172,6 +177,7 @@ List<UnitManifestEntry> parseUnitManifest(String raw) {
         questionSets: entries,
         experiments: experiments,
         thumbnail: thumb as String?,
+        storyFilm: StoryFilm.tryFromJson(u['storyFilm']),
       ),
     );
   }
