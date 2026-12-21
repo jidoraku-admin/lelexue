@@ -21,6 +21,8 @@ import 'learn/challenge_progress.dart';
 import 'learn/learn_data.dart';
 import 'learn/learn_progress.dart';
 import 'slices/learn/learn_page.dart';
+import 'slices/unit_story_page.dart';
+import 'package:shared/story_film/story_film_widgets.dart';
 import 'slices/lesson_lights.dart';
 import 'slices/recipe/recipe_page.dart';
 import 'content/sort_loader.dart';
@@ -632,6 +634,21 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     }
     final questions = data.questions[n]!;
     final children = <Widget>[header];
+
+    // 单元故事片（C-IN-28）：最上方「看故事」卡片，没有片子不显示；点开才播放。
+    final film = unit.storyFilm;
+    if (film != null) {
+      children.add(
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: StoryFilmCard(
+            key: Key('chem-unit-$n-story'),
+            film: film,
+            onOpen: () => _open(() => UnitStoryPage(film: film)),
+          ),
+        ),
+      );
+    }
 
     // 单元动画（C-IN-3）：第 2–7 单元各一段，可跳过，放在本单元开头。
     final spec = chemistryCatalog.animations[n];
