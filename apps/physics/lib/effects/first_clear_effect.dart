@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
+import 'package:shared/widgets/lx_ui.dart';
 
 import '../core/catalog.dart';
 import '../hub_texts.dart';
@@ -105,15 +106,15 @@ class BadgePreview extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: const Color(0xFFFFF3C4),
-          border: Border.all(color: const Color(0xFF4A5568), width: 3),
+          color: LxColors.explainBg,
+          border: Border.all(color: LxColors.textSecondary, width: 3),
         ),
         child: Text(firstClearBadgeName(),
             textAlign: TextAlign.center,
             style: TextStyle(
                 fontSize: size * 0.14,
                 fontWeight: FontWeight.bold,
-                color: const Color(0xFF2D3748))),
+                color: LxColors.text)),
       ),
     );
   }
@@ -128,7 +129,7 @@ class _BurstPainter extends CustomPainter {
     final center = size.center(Offset.zero);
     final r = size.width / 2 * burstRadiusFactor(t);
     final paint = Paint()
-      ..color = const Color(0xFFFFD166).withValues(alpha: burstOpacity(t));
+      ..color = LxColors.sun.withValues(alpha: burstOpacity(t));
     for (var i = 0; i < 12; i++) {
       final a = i * math.pi / 6;
       canvas.drawCircle(center + Offset(math.cos(a), math.sin(a)) * r,
