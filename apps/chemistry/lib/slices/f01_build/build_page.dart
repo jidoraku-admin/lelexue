@@ -101,7 +101,10 @@ class _BuildPageState extends State<BuildPage> {
                       onContinue: () => setState(() => _result = null),
                     ),
             const SizedBox(height: 8),
-            const Text('仅作教材实验示意，不在家操作'),
+            const Text(
+              '仅作教材实验示意，不在家操作',
+              style: TextStyle(color: LxColors.text),
+            ),
           ],
         ),
       ),
