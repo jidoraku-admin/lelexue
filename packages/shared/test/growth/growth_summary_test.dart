@@ -109,4 +109,39 @@ void main() {
     expect(const GrowthAccessException(403).forbidden, isTrue);
     expect(const GrowthAccessException(500).forbidden, isFalse);
   });
+
+  group('estimatedDays（S-60-a）', () {
+    const nm = {
+      SubjectCode.english: {'a': 'A', 'b': 'B', 'c': 'C', 'd': 'D'},
+    };
+    GrowthSummary build(List<MasteryRecord> recs, int total) =>
+        GrowthSummary.build(
+          records: {SubjectCode.english: recs},
+          names: nm,
+          totalOnline: {SubjectCode.english: total},
+          now: d(16),
+        );
+    SubjectGrowth en(GrowthSummary g) => g.subjects.first;
+
+    test('7 天内学会 2 个、还剩 8 个 → 大约 28 天', () {
+      final g = en(build([r('a', 1, d(10)), r('b', 1, d(12))], 10));
+      expect(g.dataDays, 7);
+      expect(g.estimatedDays, 28);
+    });
+    test('数据不足 3 天只显示已学会数', () {
+      final g = en(build([r('a', 1, d(15)), r('b', 1, d(16))], 10));
+      expect(g.dataDays, 2);
+      expect(g.estimatedDays, isNull);
+    });
+    test('节奏为 0、无分母、已学完都不估算', () {
+      expect(en(build([r('a', 1, d(1))], 10)).estimatedDays, isNull);
+      expect(en(build([r('a', 1, d(10)), r('b', 1, d(12))], 0)).estimatedDays,
+          isNull);
+      expect(en(build([r('a', 1, d(10)), r('b', 1, d(12))], 2)).estimatedDays,
+          isNull);
+    });
+    test('没有记录时天数为 0', () {
+      expect(en(build([], 10)).dataDays, 0);
+    });
+  });
 }

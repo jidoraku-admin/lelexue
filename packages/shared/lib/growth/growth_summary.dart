@@ -48,9 +48,13 @@ class SubjectGrowth {
     required this.weekNew,
     required this.totalOnline,
     required this.reviewDue,
+    this.dataDays = 0,
   });
 
   final SubjectCode subject;
+
+  /// 已有掌握数据的天数（从最早一次学会到 now，含当天，最多 7）；0 表示没有数据。
+  final int dataDays;
 
   /// 已学会（≥1★）且有名称的知识点，最近学会的在前。
   final List<LearnedPoint> learned;
@@ -63,6 +67,16 @@ class SubjectGrowth {
   final int? reviewDue;
 
   int get learnedCount => learned.length;
+
+  /// 照最近节奏大约还要几天学完本册（S-60-a，0081「不累」口径）。
+  /// 节奏 = 最近 7 天新学会数 ÷ 数据天数（不足 7 天按实际天数）。
+  /// 数据不足 3 天、节奏为 0、分母未知或已学完时返回 null，页面只显示已学会数。
+  int? get estimatedDays {
+    if (dataDays < 3 || weekNew <= 0 || totalOnline <= 0) return null;
+    final remaining = totalOnline - learnedCount;
+    if (remaining <= 0) return null;
+    return (remaining * dataDays / weekNew).ceil();
+  }
 
   /// 总进度 0..1；分母未知时为 null。
   double? get progress =>
@@ -124,6 +138,11 @@ class GrowthSummary {
           final c = b.achievedAt.compareTo(a.achievedAt);
           return c != 0 ? c : a.knowledgePointId.compareTo(b.knowledgePointId);
         });
+      var dataDays = 0;
+      if (first.isNotEmpty) {
+        final earliest = first.values.reduce((a, b) => a.isBefore(b) ? a : b);
+        dataDays = (now.difference(earliest).inDays + 1).clamp(1, 7);
+      }
       var weekNew = 0;
       for (final p in learned) {
         final f = first[p.knowledgePointId]!;
@@ -135,6 +154,7 @@ class GrowthSummary {
         weekNew: weekNew,
         totalOnline: totalOnline[subject] ?? 0,
         reviewDue: reviewDue[subject],
+        dataDays: dataDays,
       ));
     }
     return GrowthSummary(out);
