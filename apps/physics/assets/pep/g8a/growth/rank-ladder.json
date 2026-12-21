@@ -1,0 +1,11 @@
+{
+  "schema": 1, "subject": "physics", "edition": "pep", "volume": "g8a",
+  "volumes": [
+    {
+      "volumeId": "physics.pep.g8a", "subject": "physics", "edition": "pep", "grade": 8, "term": "a",
+      "titleId": "xiucai", "finishSegments": 4,
+      "unitGains": {"u01": 70, "u02": 70, "u03": 75, "u04": 75, "u05": 75, "u06": 70},
+      "finishBonus": 45
+    }
+  ]
+}
