@@ -146,7 +146,7 @@ class _LampCoachState extends State<LampCoach> {
         if (_bubble != null)
           Expanded(
             child: LxCard(
-              color: const Color(0xFFFFF8EE),
+              color: LxColors.explainBg,
               padding: const EdgeInsets.all(8),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,7 +155,7 @@ class _LampCoachState extends State<LampCoach> {
                     child: Text(
                       _bubble!,
                       key: const Key('lamp-bubble'),
-                      style: const TextStyle(color: Color(0xFF333333)),
+                      style: TextStyle(color: LxColors.text),
                     ),
                   ),
                   InkWell(
