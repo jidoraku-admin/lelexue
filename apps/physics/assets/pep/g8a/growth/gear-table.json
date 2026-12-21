@@ -1,13 +1,490 @@
 {
-  "schema": 1, "subject": "physics", "edition": "pep", "volume": "g8a",
-  "gear": [
-    {"gearId": "physics.g8a.g.u01.k001", "knowledgePointId": "physics.g8.v1.u01.k001", "kind": "gear", "slot": "hand",
-     "tiers": [{"level": 1, "name": "分寸尺", "art": null}], "usableInGames": ["p1"]},
-    {"gearId": "physics.g8a.g.u01.k002", "knowledgePointId": "physics.g8.v1.u01.k002", "kind": "move",
-     "tiers": [{"level": 1, "name": "换位观", "art": null}], "usableInGames": ["p4"]},
-    {"gearId": "physics.g8a.g.u01.k003", "knowledgePointId": "physics.g8.v1.u01.k003", "kind": "gear", "slot": "hand",
-     "tiers": [{"level": 1, "name": "疾徐筹", "art": null}], "usableInGames": ["p3"]},
-    {"gearId": "physics.g8a.g.u01.k004", "knowledgePointId": "physics.g8.v1.u01.k004", "kind": "gear", "slot": "back",
-     "tiers": [{"level": 1, "name": "测程匣", "art": null}], "usableInGames": ["p2"]}
-  ]
+ "schema": 1,
+ "subject": "physics",
+ "edition": "pep",
+ "volume": "g8a",
+ "gear": [
+  {
+   "gearId": "physics.g8a.g.u01.k001",
+   "knowledgePointId": "physics.g8.v1.u01.k001",
+   "kind": "gear",
+   "slot": "hand",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "分寸尺",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "p1"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u01.k002",
+   "knowledgePointId": "physics.g8.v1.u01.k002",
+   "kind": "move",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "换位观",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "p4"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u01.k003",
+   "knowledgePointId": "physics.g8.v1.u01.k003",
+   "kind": "gear",
+   "slot": "hand",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "疾徐筹",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "p3"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u01.k004",
+   "knowledgePointId": "physics.g8.v1.u01.k004",
+   "kind": "gear",
+   "slot": "back",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "测程匣",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "p2"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u02.k001",
+   "knowledgePointId": "physics.g8.v1.u02.k001",
+   "kind": "gear",
+   "slot": "hand",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "鸣振鼓",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s1"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u02.k002",
+   "knowledgePointId": "physics.g8.v1.u02.k002",
+   "kind": "gear",
+   "slot": "back",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "传声筒",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s1"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u02.k003",
+   "knowledgePointId": "physics.g8.v1.u02.k003",
+   "kind": "gear",
+   "slot": "hand",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "调弦轴",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s2"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u02.k004",
+   "knowledgePointId": "physics.g8.v1.u02.k004",
+   "kind": "gear",
+   "slot": "head",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "超声镜",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s3"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u02.k005",
+   "knowledgePointId": "physics.g8.v1.u02.k005",
+   "kind": "move",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "回声辨位",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s3"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u02.k006",
+   "knowledgePointId": "physics.g8.v1.u02.k006",
+   "kind": "gear",
+   "slot": "head",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "静音塞",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s4"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u03.k001",
+   "knowledgePointId": "physics.g8.v1.u03.k001",
+   "kind": "gear",
+   "slot": "hand",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "寒暑针",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s1"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u03.k002",
+   "knowledgePointId": "physics.g8.v1.u03.k002",
+   "kind": "gear",
+   "slot": "head",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "辨晶镜",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s2"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u03.k003",
+   "knowledgePointId": "physics.g8.v1.u03.k003",
+   "kind": "gear",
+   "slot": "back",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "沸点壶",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s3"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u03.k004",
+   "knowledgePointId": "physics.g8.v1.u03.k004",
+   "kind": "move",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "三态轮转",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s4"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u04.k001",
+   "knowledgePointId": "physics.g8.v1.u04.k001",
+   "kind": "gear",
+   "slot": "hand",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "直光管",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s1"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u04.k002",
+   "knowledgePointId": "physics.g8.v1.u04.k002",
+   "kind": "gear",
+   "slot": "hand",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "守则镜",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s2"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u04.k003",
+   "knowledgePointId": "physics.g8.v1.u04.k003",
+   "kind": "gear",
+   "slot": "head",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "对称镜",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s3"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u04.k004",
+   "knowledgePointId": "physics.g8.v1.u04.k004",
+   "kind": "gear",
+   "slot": "back",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "折光杯",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s4"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u04.k005",
+   "knowledgePointId": "physics.g8.v1.u04.k005",
+   "kind": "gear",
+   "slot": "hand",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "七彩棱",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s5"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u05.k001",
+   "knowledgePointId": "physics.g8.v1.u05.k001",
+   "kind": "gear",
+   "slot": "hand",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "聚光凸片",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s1"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u05.k002",
+   "knowledgePointId": "physics.g8.v1.u05.k002",
+   "kind": "gear",
+   "slot": "hand",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "散光凹片",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s2"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u05.k003",
+   "knowledgePointId": "physics.g8.v1.u05.k003",
+   "kind": "gear",
+   "slot": "back",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "三用镜匣",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s3"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u05.k004",
+   "knowledgePointId": "physics.g8.v1.u05.k004",
+   "kind": "move",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "物距尺",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s4"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u05.k005",
+   "knowledgePointId": "physics.g8.v1.u05.k005",
+   "kind": "gear",
+   "slot": "head",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "凹镜眼罩",
+     "art": null
+    }
+   ],
+   "usableInGames": []
+  },
+  {
+   "gearId": "physics.g8a.g.u05.k006",
+   "knowledgePointId": "physics.g8.v1.u05.k006",
+   "kind": "gear",
+   "slot": "head",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "凸镜眼罩",
+     "art": null
+    }
+   ],
+   "usableInGames": []
+  },
+  {
+   "gearId": "physics.g8a.g.u06.k001",
+   "knowledgePointId": "physics.g8.v1.u06.k001",
+   "kind": "gear",
+   "slot": "hand",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "格物天平",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s1"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u06.k002",
+   "knowledgePointId": "physics.g8.v1.u06.k002",
+   "kind": "move",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "换算筹",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s2"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u06.k003",
+   "knowledgePointId": "physics.g8.v1.u06.k003",
+   "kind": "gear",
+   "slot": "back",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "定密量",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s3"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u06.k004",
+   "knowledgePointId": "physics.g8.v1.u06.k004",
+   "kind": "gear",
+   "slot": "hand",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "变形算盘",
+     "art": null
+    }
+   ],
+   "usableInGames": [
+    "s4"
+   ]
+  },
+  {
+   "gearId": "physics.g8a.g.u06.k005",
+   "knowledgePointId": "physics.g8.v1.u06.k005",
+   "kind": "gear",
+   "slot": "back",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "量水筒",
+     "art": null
+    }
+   ],
+   "usableInGames": []
+  },
+  {
+   "gearId": "physics.g8a.g.u06.k006",
+   "knowledgePointId": "physics.g8.v1.u06.k006",
+   "kind": "move",
+   "tiers": [
+    {
+     "level": 1,
+     "name": "间接称",
+     "art": null
+    }
+   ],
+   "usableInGames": []
+  }
+ ]
 }

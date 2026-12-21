@@ -1,11 +1,244 @@
 {
-  "schema": 1, "subject": "physics", "edition": "pep", "volume": "g8a",
-  "abilities": [
-    {"abilityId": "physics.measure.read", "name": "会读刻度",
-     "requires": [{"gearId": "physics.g8a.g.u01.k001", "minLevel": 1}], "mode": "all"},
-    {"abilityId": "physics.motion.judge", "name": "会判运动",
-     "requires": [{"gearId": "physics.g8a.g.u01.k002", "minLevel": 1}, {"gearId": "physics.g8a.g.u01.k003", "minLevel": 1}], "mode": "all"},
-    {"abilityId": "physics.speed.measure", "name": "会测速度",
-     "requires": [{"gearId": "physics.g8a.g.u01.k003", "minLevel": 1}, {"gearId": "physics.g8a.g.u01.k004", "minLevel": 1}], "mode": "all"}
-  ]
+ "schema": 1,
+ "subject": "physics",
+ "edition": "pep",
+ "volume": "g8a",
+ "abilities": [
+  {
+   "abilityId": "physics.measure.read",
+   "name": "会读刻度",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u01.k001",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.motion.judge",
+   "name": "会判运动",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u01.k002",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u01.k003",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.speed.measure",
+   "name": "会测速度",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u01.k003",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u01.k004",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.sound.tell",
+   "name": "会辨声音",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u02.k001",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u02.k002",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u02.k003",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.sound.noise",
+   "name": "会控噪声",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u02.k005",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u02.k006",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.heat.read",
+   "name": "会读温度",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u03.k001",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.heat.phase",
+   "name": "会辨物态",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u03.k002",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u03.k003",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u03.k004",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.light.path",
+   "name": "会画光路",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u04.k001",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u04.k002",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u04.k004",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.light.mirror",
+   "name": "会用平面镜",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u04.k003",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.light.color",
+   "name": "会辨色光",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u04.k005",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.lens.pick",
+   "name": "会选透镜",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u05.k001",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u05.k002",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u05.k003",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.lens.image",
+   "name": "会判成像",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u05.k004",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.lens.glasses",
+   "name": "会配眼镜",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u05.k005",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u05.k006",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.mass.balance",
+   "name": "会用天平",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u06.k001",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u06.k002",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.density.measure",
+   "name": "会测密度",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u06.k003",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u06.k005",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  },
+  {
+   "abilityId": "physics.density.calc",
+   "name": "会算密度",
+   "requires": [
+    {
+     "gearId": "physics.g8a.g.u06.k004",
+     "minLevel": 1
+    },
+    {
+     "gearId": "physics.g8a.g.u06.k006",
+     "minLevel": 1
+    }
+   ],
+   "mode": "all"
+  }
+ ]
 }
