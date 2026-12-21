@@ -125,13 +125,49 @@ class VariableControlExperiment {
   }
 }
 
-/// 找错热点（X4-1）。
+/// 热点在示意图上的区域，坐标为 0–1 的相对值（C-R6）。
+class HotspotRect {
+  const HotspotRect({
+    required this.x,
+    required this.y,
+    required this.w,
+    required this.h,
+  });
+
+  factory HotspotRect.fromJson(Map<String, dynamic> m) {
+    double n(String k) {
+      final v = m[k];
+      if (v is! num) throw FormatException('rect.$k 必须是数字');
+      return v.toDouble();
+    }
+
+    final r = HotspotRect(x: n('x'), y: n('y'), w: n('w'), h: n('h'));
+    if (r.w <= 0 ||
+        r.h <= 0 ||
+        r.x < 0 ||
+        r.y < 0 ||
+        r.x + r.w > 1.0001 ||
+        r.y + r.h > 1.0001) {
+      throw const FormatException('rect 必须落在 0–1 范围内');
+    }
+    return r;
+  }
+
+  final double x;
+  final double y;
+  final double w;
+  final double h;
+}
+
+/// 找错热点（X4-1）。rect、fixSceneKey 可选：缺失时页面用列表式热点回退。
 class Hotspot {
   const Hotspot({
     required this.id,
     required this.label,
     required this.isError,
     required this.explain,
+    this.rect,
+    this.fixSceneKey,
   });
 
   factory Hotspot.fromJson(Map<String, dynamic> m) {
@@ -142,6 +178,8 @@ class Hotspot {
       label: _str(m, 'label'),
       isError: e,
       explain: _str(m, 'explain'),
+      rect: m['rect'] == null ? null : HotspotRect.fromJson(_obj(m['rect'])),
+      fixSceneKey: m['fixSceneKey'] as String?,
     );
   }
 
@@ -149,6 +187,8 @@ class Hotspot {
   final String label;
   final bool isError;
   final String explain;
+  final HotspotRect? rect;
+  final String? fixSceneKey;
 }
 
 class SpotErrorExperiment {
@@ -166,6 +206,9 @@ class SpotErrorExperiment {
     if (!spots.any((h) => h.isError)) {
       throw const FormatException('hotspots 至少有一个错误处');
     }
+    if (spots.map((h) => h.id).toSet().length != spots.length) {
+      throw const FormatException('hotspots 的 id 必须唯一');
+    }
     return SpotErrorExperiment(
       id: _str(m, 'id'),
       safety: (m['safety'] as String?) ?? '',
@@ -178,6 +221,9 @@ class SpotErrorExperiment {
   final List<Hotspot> hotspots;
 
   int get errorCount => hotspots.where((h) => h.isError).length;
+
+  /// 所有热点都带 rect 时用示意图式作答，否则回退列表式。
+  bool get hasStage => hotspots.every((h) => h.rect != null);
 }
 
 /// 选择检验方法（X6-2）：单选题，答案为 options 的下标。
