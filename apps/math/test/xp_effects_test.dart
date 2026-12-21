@@ -4,6 +4,7 @@ import 'package:lelexue_math/unlock/island1_intro.dart';
 import 'package:lelexue_math/xp/xp_effects.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
+import 'package:shared/widgets/widgets.dart' show LxColors;
 
 void main() {
   test('经验进度取当前等级内比例', () {
@@ -99,5 +100,10 @@ void main() {
       ),
     );
     expect(find.byKey(const Key('math-xp-bar')), findsOneWidget);
+    final bar = tester.widget<LinearProgressIndicator>(
+      find.byKey(const Key('math-xp-bar')),
+    );
+    expect(bar.color, LxColors.subjectColor('math'));
+    expect(bar.backgroundColor, LxColors.subjectTint('math'));
   });
 }

@@ -6,7 +6,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxColors;
 
 import '../unlock/island1_intro.dart';
 
@@ -45,8 +45,8 @@ class XpBar extends StatelessWidget {
           key: const Key('math-xp-bar'),
           value: v,
           minHeight: 12,
-          color: _teal,
-          backgroundColor: _navy,
+          color: LxColors.subjectColor('math'),
+          backgroundColor: LxColors.subjectTint('math'),
         ),
       ),
     );
