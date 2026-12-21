@@ -5,7 +5,7 @@
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton, LxIconButton;
+import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton, LxColors, LxIconButton;
 
 import '../domain/dictation_session.dart';
 import '../domain/lesson_learn.dart';
@@ -80,7 +80,7 @@ class _DictationPageState extends State<DictationPage> {
       const Text(
         '这几个字你都认真对照过了',
         key: ValueKey('dictation-done'),
-        style: TextStyle(fontSize: 20),
+        style: TextStyle(fontSize: 20, color: LxColors.text),
       ),
       const SizedBox(height: 16),
       LxButton.primary(
@@ -114,7 +114,7 @@ class _DictationPageState extends State<DictationPage> {
 
   Widget _listen(String ch) => Column(
     children: [
-      const Text('听一听，是哪个字？', style: TextStyle(fontSize: 18)),
+      const Text('听一听，是哪个字？', style: TextStyle(fontSize: 18, color: LxColors.text)),
       LxIconButton(
         key: const ValueKey('dictation-speak'),
         tooltip: widget.onSpeak == null ? '读音录音还没准备好' : '再听一遍',
@@ -136,7 +136,7 @@ class _DictationPageState extends State<DictationPage> {
       const Text(
         '写在你的纸上',
         key: ValueKey('dictation-write'),
-        style: TextStyle(fontSize: 22),
+        style: TextStyle(fontSize: 22, color: LxColors.text),
       ),
       const SizedBox(height: 16),
       LxButton.primary(

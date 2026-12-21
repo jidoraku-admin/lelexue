@@ -134,7 +134,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
               child: Text(
                 '偏旁「${_explain!.radical}」的字是「${_explain!.answer.prompt}」。'
                 '这一题本组末尾再来一次。',
-                style: const TextStyle(fontSize: 20),
+                style: const TextStyle(fontSize: 20, color: LxColors.text),
               ),
             )
           else if (q != null) ...[
@@ -143,7 +143,7 @@ class _RadicalPickPageState extends State<RadicalPickPage> {
                 q.radical,
                 key: const ValueKey('radical'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 48),
+                style: const TextStyle(fontSize: 48, color: LxColors.text),
               ),
             ),
             const SizedBox(height: 16),

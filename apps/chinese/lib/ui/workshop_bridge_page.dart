@@ -3,7 +3,7 @@
 // 无计时、无分数；拼错提示「再想想它和什么有关」，错两次高亮正确项。
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show ChoiceState, ChoiceTile, LessonScaffold, LxButton;
+import 'package:shared/widgets/widgets.dart' show ChoiceState, ChoiceTile, LessonScaffold, LxButton, LxColors;
 
 import '../domain/lesson_learn.dart';
 import '../domain/workshop_bridge_session.dart';
@@ -54,7 +54,7 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
               '偏旁：${b.radical}',
               key: const ValueKey('bridge-radical'),
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 40),
+              style: const TextStyle(fontSize: 40, color: LxColors.text),
             ),
             const SizedBox(height: 8),
             Text(
@@ -89,7 +89,7 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
                 _s.char,
                 key: const ValueKey('bridge-result'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 120),
+                style: const TextStyle(fontSize: 120, color: LxColors.text),
               ),
               if (b.image != null)
                 Image.asset(
@@ -102,7 +102,7 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
                   b.reason,
                   key: const ValueKey('bridge-reason'),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 16),
+                  style: const TextStyle(fontSize: 16, color: LxColors.text),
                 ),
               const SizedBox(height: 16),
               LxButton.primary(

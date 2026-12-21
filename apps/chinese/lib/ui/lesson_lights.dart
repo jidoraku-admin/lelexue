@@ -44,7 +44,7 @@ class LessonLights extends StatelessWidget {
           color: on ? LxColors.sun : LxColors.starOff,
         ),
         const SizedBox(width: 2),
-        Text(label, style: const TextStyle(fontSize: 13)),
+        Text(label, style: const TextStyle(fontSize: 13, color: LxColors.text)),
       ],
     ),
   );
