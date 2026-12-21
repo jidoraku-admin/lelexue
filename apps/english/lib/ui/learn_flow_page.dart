@@ -183,9 +183,9 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
               ),
           Align(
             alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              icon: const Icon(Icons.slow_motion_video),
-              label: const Text('慢速听'),
+            child: LxButton.secondary(
+              label: '慢速听',
+              expand: false,
               onPressed: () async {
                 for (final w in s.words) {
                   await _speech.speakSlow(w);
