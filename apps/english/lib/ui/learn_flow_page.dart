@@ -199,10 +199,11 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
           for (var i = 0; i < s.check!.options.length; i++)
             Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: OutlinedButton(
+              child: ChoiceTile(
                 key: Key('learn-option-$i'),
-                onPressed: _checkPassed ? null : () => _answer(s.check!, i),
-                child: Text(s.check!.options[i]),
+                subject: 'english',
+                label: s.check!.options[i],
+                onTap: _checkPassed ? null : () => _answer(s.check!, i),
               ),
             ),
           if (_checkPassed)
