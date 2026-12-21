@@ -43,11 +43,11 @@ class ErrorExplanationCard extends StatelessWidget {
             if (onBackToLearn != null)
               Align(
                 alignment: Alignment.centerRight,
-                child: TextButton.icon(
+                child: LxButton.secondary(
                   key: const Key('ee-back-to-learn'),
-                  icon: const Icon(Icons.menu_book),
-                  label: const Text('回到学习'),
                   onPressed: onBackToLearn,
+                  label: '回到学习',
+                  expand: false,
                 ),
               ),
           ],
