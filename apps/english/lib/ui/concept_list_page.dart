@@ -37,7 +37,7 @@ class ConceptListPage extends StatelessWidget {
                   .push(MaterialPageRoute(builder: (_) => e.build())),
               child: ListTile(
                 key: ValueKey<String>('concept-${e.id}'),
-                leading: const Icon(Icons.movie),
+                leading: Icon(Icons.movie, color: LxColors.subjectColor('english')),
                 title: Text(e.title),
                 subtitle: const Text('动画讲解 · 不计分，可跳过'),
               ),
