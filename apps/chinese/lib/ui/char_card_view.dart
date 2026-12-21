@@ -33,6 +33,7 @@ class _CharCardPagerState extends State<CharCardPager> {
         Text(
           '第 ${_i + 1} / ${widget.cards.length} 个字',
           key: const ValueKey('char-card-index'),
+          style: const TextStyle(color: LxColors.text),
         ),
         const SizedBox(height: 8),
         CharCardView(
