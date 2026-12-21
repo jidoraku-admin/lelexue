@@ -85,10 +85,11 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       appBar: AppBar(
         title: Text('学习 ${_index + 1}/$total'),
         actions: [
-          TextButton(
+          LxButton.secondary(
             key: const Key('learn-skip'),
             onPressed: _onPoints ? null : () => _go(_screens.length),
-            child: const Text('跳过本课学习'),
+            label: '跳过本课学习',
+            expand: false,
           ),
         ],
       ),
