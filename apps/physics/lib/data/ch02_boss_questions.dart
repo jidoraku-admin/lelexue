@@ -4,6 +4,7 @@
 import '../core/common_texts.dart';
 import '../core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LessonScaffold;
 
 import '../ch02_boss_logic.dart';
 import 'choice_level.dart' show LevelFormatException;
@@ -127,8 +128,11 @@ class _Ch02BossLoaderState extends State<Ch02BossLoader> {
       future: _future,
       builder: (context, snapshot) {
         if (snapshot.hasData) return widget.builder(context, snapshot.data!);
-        return Scaffold(
-          appBar: AppBar(),
+        return LessonScaffold(
+          subject: 'physics',
+          title: '',
+          phase: 2,
+          onClose: () => Navigator.of(context).maybePop(),
           body: Center(
             child: snapshot.hasError
                 ? const QuestionLoadFailedText()
