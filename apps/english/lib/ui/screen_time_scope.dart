@@ -144,7 +144,7 @@ class _ScreenTimeScopeState extends State<ScreenTimeScope>
     return Column(
       children: [
         Material(
-          color: const Color(0xFFFFF3CD),
+          color: LxColors.explainBg,
           child: SafeArea(
             bottom: false,
             child: Padding(
