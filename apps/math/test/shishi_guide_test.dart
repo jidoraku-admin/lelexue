@@ -4,6 +4,7 @@ import 'package:lelexue_math/unit01/shishi_guide.dart';
 import 'package:lelexue_math/unit01/unit01_page.dart';
 import 'package:lelexue_math/unlock/island1_intro.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LxColors;
 
 // MA-05-d：视视向导区经 S-12 接入，状态随答题联动（MA-05-c 状态表）。
 const _item = Unit01Item(
@@ -58,7 +59,7 @@ void main() {
     );
     expect(find.byKey(const Key('shishi-lamp-hint')), findsOneWidget);
     expect(find.text('换个角度'), findsOneWidget);
-    expect(shishiLampColor(ShishiState.hint), const Color(0xFFFFD23C));
+    expect(shishiLampColor(ShishiState.hint), LxColors.sun);
     await t.pump(const Duration(seconds: 4));
     await t.pumpWidget(const SizedBox());
   });
