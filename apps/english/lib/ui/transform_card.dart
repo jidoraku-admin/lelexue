@@ -84,24 +84,26 @@ class _TransformCardState extends State<TransformCard> {
         spacing: 8,
         children: [
           for (final t in tokens)
-            OutlinedButton(
+            LxButton.secondary(
               key: Key('tf-token-${t.$1}'),
+              label: t.$2,
+              expand: false,
               onPressed: _submitted || _chosen.contains(t.$1)
                   ? null
                   : () => setState(() => _chosen.add(t.$1)),
-              child: Text(t.$2),
             ),
         ],
       ),
       Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          TextButton(
+          LxButton.secondary(
             key: const Key('tf-undo'),
+            label: '撤回',
+            expand: false,
             onPressed: _submitted || _chosen.isEmpty
                 ? null
                 : () => setState(_chosen.removeLast),
-            child: const Text('撤回'),
           ),
           LxButton.primary(
             key: const Key('tf-submit'),
