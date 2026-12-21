@@ -191,9 +191,10 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
           ),
           if (round.isOver)
             Center(
-              child: Card(
+              child: LxCard(
+                padding: const EdgeInsets.all(24),
                 child: Padding(
-                  padding: const EdgeInsets.all(24),
+                  padding: EdgeInsets.zero,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
