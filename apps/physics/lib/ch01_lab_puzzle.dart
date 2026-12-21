@@ -170,8 +170,11 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
   Widget build(BuildContext context) {
     final d = _data;
     if (d == null) {
-      return Scaffold(
-        appBar: AppBar(),
+      return LessonScaffold(
+        subject: 'physics',
+        title: '',
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: _error != null
               ? Text('$_error', key: const Key('puzzle-error'))
@@ -184,8 +187,11 @@ class _Ch01LabPuzzlePageState extends State<Ch01LabPuzzlePage> {
     final t = puzzleTime(_slope, _start);
     final v = s / t;
     final range = '${lo.toStringAsFixed(1)}～${hi.toStringAsFixed(1)}';
-    return Scaffold(
-      appBar: AppBar(title: Text(d.text('pageTitle'))),
+    return LessonScaffold(
+      subject: 'physics',
+      title: d.text('pageTitle'),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
