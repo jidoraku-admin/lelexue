@@ -285,10 +285,13 @@ class _LevelPageState extends State<LevelPage> {
           title: Text(level.title),
           actions: [
             if (widget.onGoLearn != null && !run.finished)
-              TextButton(
-                key: const ValueKey<String>('go-learn'),
-                onPressed: widget.onGoLearn,
-                child: const Text('先去学'),
+              Center(
+                child: LxButton.secondary(
+                  key: const ValueKey<String>('go-learn'),
+                  label: '先去学',
+                  expand: false,
+                  onPressed: widget.onGoLearn,
+                ),
               ),
           ],
         ),
