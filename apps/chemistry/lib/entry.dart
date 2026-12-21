@@ -9,6 +9,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import 'config.dart';
 import 'data/platform_sync.dart';
+import 'content/basket_model.dart';
 import 'content/build_loader.dart';
 import 'content/build_run_model.dart';
 import 'content/chemistry_guide.dart';
@@ -43,6 +44,7 @@ import 'slices/e2_h2o2_oxygen/e2_page.dart';
 import 'slices/e3_oxygen_test/e3_page.dart';
 import 'slices/e4_charcoal_iron/e4_page.dart';
 import 'slices/experiment/prediction_page.dart';
+import 'slices/basket/basket_page.dart';
 import 'slices/f01_build/build_page.dart';
 import 'slices/f01_build/build_run_page.dart';
 import 'slices/f02_sort/sort_page.dart';
@@ -365,6 +367,20 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           const PropertyAnimation(),
           loadU1DropLevel2,
           def.title,
+        );
+      case 'basket':
+        // C-R1 分类篮：def.page 为题目 id，题面全在 chemistry_basket.json。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: stepLabel(1, def.label),
+            onTap: () async {
+              final qs = await loadBasketQuestions(chemistryBundle);
+              final q = qs.where((x) => x.id == def.page).firstOrNull;
+              if (!mounted || q == null) return;
+              await _open(() => BasketPage(scoring: _scoring, question: q));
+            },
+          ),
         );
       case 'match':
         return _button(

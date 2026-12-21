@@ -1,0 +1,244 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../../content/basket_model.dart';
+import '../../scoring/chemistry_scoring.dart';
+
+/// C-R1 分类篮：把物品卡放进篮子（拖过去，或先点卡再点篮子）。
+/// 放错卡片回到待分类并提示判据，不扣分、不计时；放对卡片落入篮子并显示依据。
+/// 每张卡首次放置计一次作答（questionId 为物品 id），重放不再计。
+/// 专用理由：共通暂无分类篮组件，本页为化学适配层，可上移（见 PR 描述）。
+class BasketPage extends StatefulWidget {
+  const BasketPage({super.key, required this.scoring, required this.question});
+
+  final ChemistryScoring scoring;
+  final BasketQuestion question;
+
+  @override
+  State<BasketPage> createState() => _BasketPageState();
+}
+
+class _BasketPageState extends State<BasketPage> {
+  late bool _ready;
+  final Map<String, String> _placed = {}; // 已放对：物品 → 篮子
+  final Set<String> _scored = {}; // 已计过作答的物品
+  String? _selected;
+  String? _hint;
+  String? _lastReason;
+
+  @override
+  void initState() {
+    super.initState();
+    _ready = widget.question.safety.isEmpty;
+  }
+
+  List<BasketItem> get _group =>
+      widget.question.items.take(widget.question.groupSize).toList();
+
+  bool get _done => _group.every((i) => _placed.containsKey(i.id));
+
+  void _drop(String itemId, String basketId) {
+    final q = widget.question;
+    final item = q.items.firstWhere((i) => i.id == itemId);
+    final ok = judgeBasket(q, {itemId: basketId}).allCorrect;
+    if (_scored.add(itemId)) {
+      widget.scoring.recordAnswer(
+        knowledgePointId: q.knowledgePointId,
+        level: q.level,
+        correct: ok,
+        answeredAt: DateTime.now().toUtc(),
+        questionId: itemId,
+      );
+    }
+    setState(() {
+      _selected = null;
+      if (ok) {
+        _placed[itemId] = basketId;
+        _hint = null;
+        _lastReason = '${item.label}：${item.reason}';
+      } else {
+        _hint = q.retryHint;
+        _lastReason = null;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final q = widget.question;
+    if (!_ready) {
+      return LessonScaffold(
+        subject: 'chemistry',
+        title: q.title,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '安全提示：${q.safety}',
+                style: const TextStyle(color: LxColors.text),
+              ),
+              const SizedBox(height: 16),
+              LxButton.primary(
+                onPressed: () => setState(() => _ready = true),
+                label: '我读完了',
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    final tray = [
+      for (final i in _group)
+        if (!_placed.containsKey(i.id)) i,
+    ];
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: q.title,
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text(
+              '把每张卡拖进篮子，或先点卡再点篮子。',
+              style: TextStyle(color: LxColors.text),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [for (final i in tray) _card(i)],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final b in q.baskets) Expanded(child: _basket(b)),
+              ],
+            ),
+            if (_hint != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  _hint!,
+                  key: const Key('basket-hint'),
+                  style: const TextStyle(color: LxColors.text),
+                ),
+              ),
+            if (_lastReason != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  _lastReason!,
+                  key: const Key('basket-reason'),
+                  style: const TextStyle(color: LxColors.text),
+                ),
+              ),
+            if (_done) ...[
+              const SizedBox(height: 12),
+              FeedbackSheet.correct(message: '这一组分完了。${q.explain}'),
+              const SizedBox(height: 8),
+              const RestHintBar(message: '这一组完成了，休息一下再继续吧，进度已保存。'),
+            ],
+            const SizedBox(height: 12),
+            const Text(
+              '仅作教材实验示意，不在家操作',
+              style: TextStyle(color: LxColors.text),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _card(BasketItem i) {
+    final selected = _selected == i.id;
+    final chip = Material(
+      color: selected ? LxColors.brandAccent : LxColors.background,
+      borderRadius: BorderRadius.circular(8),
+      child: InkWell(
+        key: Key('basket-card-${i.id}'),
+        borderRadius: BorderRadius.circular(8),
+        onTap: () => setState(() => _selected = selected ? null : i.id),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48, maxWidth: 220),
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Text(
+              i.label,
+              style: TextStyle(
+                color: selected ? LxColors.text : LxColors.text,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    return Draggable<String>(
+      data: i.id,
+      feedback: Material(color: Colors.transparent, child: chip),
+      childWhenDragging: Opacity(opacity: 0.4, child: chip),
+      child: chip,
+    );
+  }
+
+  Widget _basket(Basket b) {
+    final inside = [
+      for (final i in _group)
+        if (_placed[i.id] == b.id) i,
+    ];
+    return DragTarget<String>(
+      onAcceptWithDetails: (d) => _drop(d.data, b.id),
+      builder: (context, candidates, _) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: InkWell(
+          key: Key('basket-${b.id}'),
+          onTap: _selected == null ? null : () => _drop(_selected!, b.id),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 120),
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: candidates.isNotEmpty
+                    ? LxColors.brandAccent
+                    : LxColors.textSecondary,
+              ),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  b.label,
+                  style: const TextStyle(
+                    color: LxColors.text,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  b.hint,
+                  style: const TextStyle(color: LxColors.textSecondary),
+                ),
+                for (final i in inside)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      '✓ ${i.label}',
+                      key: Key('basket-in-${i.id}'),
+                      style: const TextStyle(color: LxColors.text),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "source": "原创题干与解释；迁移自 unit1_drop.json 的六个例子，玩法为分类篮（C-R1）；不引用教材原文",
+  "questions": [
+    {
+      "id": "basket-u01-change",
+      "knowledgePointId": "chemistry.g9.v1.u01.k001",
+      "level": 1,
+      "title": "分类篮：物理变化与化学变化",
+      "groupSize": 6,
+      "baskets": [
+        {"id": "physical", "label": "物理变化", "hint": "变完还是原来的物质"},
+        {"id": "chemical", "label": "化学变化", "hint": "变完有新物质生成"}
+      ],
+      "retryHint": "再想想：变完还是原来的物质吗？",
+      "explain": "判断的依据只有一条：有没有新物质生成。",
+      "items": [
+        {"id": "i1", "label": "铁锅在潮湿的空气中逐渐生锈", "basketId": "chemical", "reason": "铁与氧气、水反应生成了新物质铁锈。"},
+        {"id": "i2", "label": "冰块在室温下融化成水", "basketId": "physical", "reason": "冰和水是同一种物质，只是状态改变。"},
+        {"id": "i3", "label": "通电后，水分解生成氢气和氧气", "basketId": "chemical", "reason": "生成了氢气和氧气两种新物质。"},
+        {"id": "i4", "label": "酒精在敞口容器中逐渐挥发", "basketId": "physical", "reason": "酒精由液态变为气态，物质没有改变。"},
+        {"id": "i5", "label": "澄清石灰水久置后表面出现白膜", "basketId": "chemical", "reason": "与二氧化碳反应生成了新物质碳酸钙。"},
+        {"id": "i6", "label": "干冰放在空气中逐渐变小", "basketId": "physical", "reason": "固态二氧化碳升华为气态，没有新物质。"}
+      ]
+    }
+  ]
+}
