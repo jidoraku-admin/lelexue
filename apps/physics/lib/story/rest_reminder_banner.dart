@@ -41,14 +41,22 @@ class _RestReminderBannerState extends State<RestReminderBanner> {
     if (!_rest.shouldShow) return const SizedBox.shrink();
     return LxCard(
       key: const Key('rest-reminder'),
-      padding: EdgeInsets.zero,
-      child: ListTile(
-        title: const CommonText('restReminder'),
-        trailing: TextButton(
-          key: const Key('rest-reminder-dismiss'),
-          onPressed: () => setState(_rest.dismiss),
-          child: const CommonText('restReminderDismiss'),
-        ),
+      padding: const EdgeInsets.all(12),
+      child: Row(
+        children: [
+          const Expanded(child: CommonText('restReminder')),
+          const SizedBox(width: 8),
+          FutureBuilder<String>(
+            future: loadCommonText('restReminderDismiss'),
+            initialData: CommonText.cached?['restReminderDismiss'] ?? '',
+            builder: (context, s) => LxButton.secondary(
+              key: const Key('rest-reminder-dismiss'),
+              onPressed: () => setState(_rest.dismiss),
+              label: s.data ?? '',
+              expand: false,
+            ),
+          ),
+        ],
       ),
     );
   }
