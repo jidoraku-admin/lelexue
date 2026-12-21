@@ -131,8 +131,11 @@ class _P4FramePageState extends State<P4FramePage> {
   Widget build(BuildContext context) {
     final d = _data;
     if (d == null) {
-      return Scaffold(
-        appBar: AppBar(),
+      return LessonScaffold(
+        subject: 'physics',
+        title: '',
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: _error != null
               ? Text('$_error', key: const Key('p4-error'))
