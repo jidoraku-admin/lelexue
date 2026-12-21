@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 /// 句型转换界面组件（WBS 9.3，英语-40）。
 ///
@@ -53,11 +54,14 @@ class _TransformCardState extends State<TransformCard> {
   }
 
   List<Widget> _textPart() => [
-    TextField(
-      key: const Key('tf-input'),
-      controller: _controller,
-      enabled: !_submitted,
-      onChanged: (_) => setState(() {}),
+    IgnorePointer(
+      ignoring: _submitted,
+      child: LxTextField(
+        key: const Key('tf-input'),
+        controller: _controller,
+        hint: '输入答案',
+        onChanged: (_) => setState(() {}),
+      ),
     ),
     ElevatedButton(
       key: const Key('tf-submit'),
