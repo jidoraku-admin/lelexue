@@ -39,6 +39,7 @@ import 'ch05_workshop_telescope.dart';
 import 'ch05_workshop_telescope_page.dart';
 import 'ch02_workshop_soundproof_page.dart';
 import 'story/story_data.dart';
+import 'story/story_film_page.dart';
 import 'choice_level_page.dart';
 import 'core/catalog.dart';
 import 'entry_texts.dart';
@@ -62,6 +63,7 @@ import 'lamp/lamp_texts.dart';
 import 'learn/learn_page.dart';
 import 'learn/learn_texts.dart';
 import 'hub_texts.dart';
+import 'package:shared/story_film/story_film_all.dart' show StoryFilmCard;
 
 import 'package:shared/widgets/widgets.dart'
     show
@@ -485,6 +487,18 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     );
   }
 
+  // 章页「看故事」（PH-IN-31）：点开才播放；看完或跳过进第一课；加载失败退回章页（原故事仍在各关卡里）。
+  Future<void> _openStoryFilm(int ch) async {
+    final film = PhysicsCatalog.current.unit(ch).storyFilm;
+    if (film == null) return;
+    final goLesson = await Navigator.of(context).push<bool>(
+      physicsRoute(PhysicsStoryFilmPage(film: film)),
+    );
+    if (goLesson == true && mounted && _learn.containsKey(lessonKey(ch, 1))) {
+      await _openLearn(ch, 1);
+    }
+  }
+
   _Item _learnItem(int ch, int lesson) {
     final done = _learned(lessonKey(ch, lesson));
     return (
@@ -856,6 +870,17 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                             hub.fill('badge', {
                               'badge': PhysicsCatalog.current.unit(ch).badge,
                             }),
+                          ),
+                        ),
+                      if (PhysicsCatalog.current.unit(ch).storyFilm != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: KeyedSubtree(
+                            key: Key('story-film-$ch'),
+                            child: StoryFilmCard(
+                              film: PhysicsCatalog.current.unit(ch).storyFilm,
+                              onOpen: () => _openStoryFilm(ch),
+                            ),
                           ),
                         ),
                       ..._lessonSections(ch, _itemsOf(ch, data)),
