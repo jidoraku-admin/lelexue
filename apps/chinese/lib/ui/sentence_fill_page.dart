@@ -163,6 +163,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
             Text(
               _streak.summary(_session.total),
               key: const ValueKey('session-summary'),
+              style: const TextStyle(color: LxColors.text),
             ),
             const SizedBox(height: 12),
             LxButton.primary(

@@ -171,6 +171,7 @@ class _WordChainPageState extends State<WordChainPage> {
             Text(
               '接错 ${_session.mistakes} 次',
               key: const ValueKey('chain-mistakes'),
+              style: const TextStyle(color: LxColors.text),
             ),
             const SizedBox(height: 12),
             for (var i = 0; i < _session.hand.length; i++) ...[
@@ -184,11 +185,16 @@ class _WordChainPageState extends State<WordChainPage> {
             ],
             if (done) ...[
               const SizedBox(height: 8),
-              const Text('这一题接完了！', key: ValueKey('chain-done')),
+              const Text(
+                '这一题接完了！',
+                key: ValueKey('chain-done'),
+                style: TextStyle(color: LxColors.text),
+              ),
               if (_last)
                 Text(
                   '本次学会了：${_learned.map((k) => '「$k」').join()}的词语接龙',
                   key: const ValueKey('chain-learned'),
+                  style: const TextStyle(color: LxColors.text),
                 ),
               const SizedBox(height: 8),
               if (_last)
