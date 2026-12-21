@@ -290,7 +290,10 @@ class _AcceptancePageState extends State<AcceptancePage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (_boss != null) _bossBar(_boss!),
-          LinearProgressIndicator(value: (_index + 1) / paper.total),
+          LessonProgressBar(
+            subject: 'english',
+            ratio: (_index + 1) / paper.total,
+          ),
           const SizedBox(height: 8),
           Text(
             '第 ${_index + 1} / ${paper.total} 题',
