@@ -2,9 +2,11 @@
 // 失败可撤回、清空、再挑战，不扣经验；无计时；预测提交后不可更改；不出现可模仿的真实操作步骤。
 import 'core/common_texts.dart';
 import 'core/physics_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'core/catalog.dart';
+
 import 'package:shared/game_kit/engines.dart';
 import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
@@ -82,15 +84,21 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
   @override
   Widget build(BuildContext context) {
     if (_error != null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(_title)),
+      return LessonScaffold(
+        subject: 'physics',
+        title: _title,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: const Center(child: LevelLoadFailedText()),
       );
     }
     final d = _data;
     if (d == null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(_title)),
+      return LessonScaffold(
+        subject: 'physics',
+        title: _title,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -213,8 +221,11 @@ class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
           Text(d.text('takeaway')),
         ]);
     }
-    return Scaffold(
-      appBar: AppBar(title: Text(_title)),
+    return LessonScaffold(
+      subject: 'physics',
+      title: _title,
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(padding: const EdgeInsets.all(16), children: c),
     );
   }
