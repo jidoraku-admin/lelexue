@@ -164,9 +164,9 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
             runSpacing: 8,
             children: [
               for (final w in s.words)
-                ActionChip(
-                  avatar: const Icon(Icons.volume_up, size: 18),
-                  label: Text(w),
+                LxButton.secondary(
+                  label: w,
+                  expand: false,
                   onPressed: () => _speech.speak(w),
                 ),
             ],
