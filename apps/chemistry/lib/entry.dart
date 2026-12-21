@@ -12,6 +12,7 @@ import 'data/platform_sync.dart';
 import 'content/basket_model.dart';
 import 'content/build_loader.dart';
 import 'content/build_run_model.dart';
+import 'content/lab_bench_model.dart';
 import 'content/chemistry_guide.dart';
 import 'content/display_name.dart';
 import 'content/experiment_models.dart';
@@ -46,6 +47,7 @@ import 'slices/e4_charcoal_iron/e4_page.dart';
 import 'slices/experiment/prediction_page.dart';
 import 'slices/basket/basket_page.dart';
 import 'slices/f01_build/build_page.dart';
+import 'slices/lab_bench/lab_bench_page.dart';
 import 'slices/f01_build/build_run_page.dart';
 import 'slices/f02_sort/sort_page.dart';
 import 'slices/progress_page.dart';
@@ -367,6 +369,20 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           const PropertyAnimation(),
           loadU1DropLevel2,
           def.title,
+        );
+      case 'labbench':
+        // C-R2 实验台：def.page 为题目 id，题面全在 chemistry_lab_bench.json。
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _EntryCard(
+            label: stepLabel(1, def.label),
+            onTap: () async {
+              final qs = await loadLabBenchQuestions(chemistryBundle);
+              final q = qs.where((x) => x.id == def.page).firstOrNull;
+              if (!mounted || q == null) return;
+              await _open(() => LabBenchPage(scoring: _scoring, question: q));
+            },
+          ),
         );
       case 'basket':
         // C-R1 分类篮：def.page 为题目 id，题面全在 chemistry_basket.json。
