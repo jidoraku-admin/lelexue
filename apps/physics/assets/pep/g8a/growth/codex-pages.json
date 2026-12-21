@@ -1,0 +1,17 @@
+{
+  "schema": 1, "subject": "physics", "edition": "pep", "volume": "g8a",
+  "book": {"bookId": "physics.g8a.codex", "title": "格物札记", "cover": null},
+  "pages": [
+    {
+      "pageId": "physics.g8a.codex.u01", "unitId": "u01", "title": "第一章·机械运动",
+      "summary": [
+        "量长度要先看零刻线、量程和分度值",
+        "读数要读到分度值的下一位（估读）",
+        "判断运动先选参照物，参照物不同结论可能不同",
+        "速度 v = s / t，相同时间内路程总相等就是匀速运动",
+        "测平均速度：用刻度尺量路程、用停表测时间，再算 v = s / t"
+      ],
+      "kps": ["physics.g8.v1.u01.k001", "physics.g8.v1.u01.k002", "physics.g8.v1.u01.k003", "physics.g8.v1.u01.k004"]
+    }
+  ]
+}
