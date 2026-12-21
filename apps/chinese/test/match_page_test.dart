@@ -92,10 +92,10 @@ void main() {
       expect(find.text('全部配对完成！'), findsOneWidget);
       final n = data.matchPairs.length;
       expect(find.text('这组你学会了 $n 道题，最长连对 $n 题'), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('restart')));
+      await tester.tap(find.text('再玩一次'));
       await tester.pump();
       expect(find.text('已配对 0 / ${data.matchPairs.length}'), findsOneWidget);
-      expect(find.byKey(const ValueKey('restart')), findsNothing);
+      expect(find.byKey(const ValueKey('session-result')), findsNothing);
     });
   });
 
