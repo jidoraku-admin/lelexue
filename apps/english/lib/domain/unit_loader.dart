@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'knowledge_points.dart';
+import 'package:shared/story_film/story_film.dart';
 import 'unit.dart';
 
 /// 把单元数据文件（assets/data/unitN.json）组装为单元。所有单元共用这一份代码。
@@ -114,6 +115,7 @@ class UnitLoader {
         for (final l in (json['lessons'] as List? ?? const []))
           LessonDef.fromJson(l as Map<String, dynamic>),
       ],
+      storyFilm: StoryFilm.tryFromJson(json['storyFilm']),
     );
   }
 

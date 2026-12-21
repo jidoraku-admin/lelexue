@@ -36,6 +36,8 @@ import 'game_hub_page.dart';
 import 'review_hub_page.dart';
 import 'question_type_page.dart';
 import 'story_intro_page.dart';
+import 'story_film_page.dart';
+import 'package:shared/story_film/story_film_widgets.dart';
 import '../domain/unlock_all.dart';
 
 /// 单元地图：按路径展示关卡，已通过、可挑战、未解锁三种状态。
@@ -441,6 +443,21 @@ class _UnitMapPageState extends State<UnitMapPage> {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  // 没有 storyFilm 数据项时不占位（EN-T-298）。
+                  if (unit.storyFilm != null) ...[
+                    StoryFilmCard(
+                      film: unit.storyFilm,
+                      onOpen: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => StoryFilmPage(
+                            film: unit.storyFilm!,
+                            unitAssetPath: widget.assetPath,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
                   _SummaryCard(summary: UnitSummary.of(unit, progress)),
                   const SizedBox(height: 12),
                   Card(

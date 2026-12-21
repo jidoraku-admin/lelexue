@@ -1,6 +1,7 @@
 /// 英语单元的领域模型（v0.16 §2.2 单元结构）。
 library;
 
+import 'package:shared/story_film/story_film.dart';
 import 'knowledge_points.dart';
 
 enum Stage { word, sentence, use, boss, remediation, review }
@@ -134,6 +135,7 @@ class Unit {
     required this.validation,
     required this.knowledgePoints,
     this.lessons = const [],
+    this.storyFilm,
   });
 
   final String code;
@@ -153,6 +155,9 @@ class Unit {
 
   /// 单元数据自带的课挂接；为空时回退到 lesson_catalog 的旧表。
   final List<LessonDef> lessons;
+
+  /// 单元目录里的 storyFilm 数据项（S-59-f）；没有或格式不对为 null，单元页不显示卡片。
+  final StoryFilm? storyFilm;
 
   bool get isValidated => validation == 'passed';
 
