@@ -216,8 +216,9 @@ class _AcceptancePageState extends State<AcceptancePage> {
       child: Scaffold(
         appBar: AppBar(
           title: Text('${widget.unit.code} 单元验收'),
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
+          leading: LxIconButton(
+            tooltip: '返回',
+            icon: Icons.arrow_back,
             onPressed: () => Navigator.of(context).pop(_saved),
           ),
         ),
