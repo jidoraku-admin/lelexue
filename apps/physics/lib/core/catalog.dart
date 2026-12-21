@@ -2,6 +2,8 @@
 // 代码不写死版本、册别、单元名与课名。换册只换数据与目录文件。
 import 'dart:convert';
 
+import 'package:shared/story_film/story_film.dart';
+
 import 'editions.dart';
 import 'physics_assets.dart';
 
@@ -51,6 +53,7 @@ class CatalogUnit {
     required this.bossPage,
     required this.bossTitle,
     this.thumb = '',
+    this.storyFilm,
   });
   final String code;
   final String title;
@@ -72,6 +75,9 @@ class CatalogUnit {
 
   /// 单元缩略图（相对本册资源根目录，如 `art/ch01.svg`）；空表示未登记，显示学科主插画。
   final String thumb;
+
+  /// 单元故事片（PH-IN-31，S-59-f）；目录没有这一项或字段不全时为 null，章页不显示卡片。
+  final StoryFilm? storyFilm;
 }
 
 class PhysicsCatalog {
@@ -173,6 +179,7 @@ class PhysicsCatalog {
           bossPage: (u['boss'] as Map)['page'] as String,
           bossTitle: (u['boss'] as Map)['title'] as String,
           thumb: (u['thumb'] as String?) ?? '',
+          storyFilm: StoryFilm.tryFromJson(u['storyFilm']),
         ),
     ];
     return PhysicsCatalog._(

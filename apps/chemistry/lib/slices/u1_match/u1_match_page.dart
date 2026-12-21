@@ -277,7 +277,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
-        Text('本次新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）'),
+        Text('本次新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）', style: const TextStyle(color: LxColors.text)),
         const SizedBox(height: 12),
         Text('向导：$guideClearedLine', key: const Key('guide-cleared')),
         const Spacer(),
@@ -309,7 +309,7 @@ class U1MatchLoader extends StatelessWidget {
             subject: 'chemistry',
             title: 'U1 仪器配对',
             onClose: () => Navigator.of(context).maybePop(),
-            body: const Center(child: Text('题目数据读取失败，请稍后再试。')),
+            body: const Center(child: Text('题目数据读取失败，请稍后再试。', style: TextStyle(color: LxColors.text))),
           );
         }
         if (!snapshot.hasData) {
