@@ -237,9 +237,10 @@ class _UnitMapPageState extends State<UnitMapPage> {
           ),
         ),
         actions: [
-          TextButton(
+          LxButton.secondary(
+            label: '关闭',
+            expand: false,
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('关闭'),
           ),
         ],
       ),
