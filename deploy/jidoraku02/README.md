@@ -40,3 +40,8 @@ ai-gateway 只监听 127.0.0.1，不对外（ai-gateway.md 第 9 节）。
 - `GET /api/data-platform/progress/snapshots`（Authorization: Bearer）已在 DataPlatformServer 注册，Caddyfile 白名单只加这一条具体路径。
 - 实测结果（services/data-platform 全量 `mvn test`，真实 MySQL 8，182 项通过）：本人取回、无令牌/失效令牌 401、只返回本人、空结果 `[]`、会话库故障 503。
 - jidoraku02 实机重启后的联调结果由部署处理后补记。
+
+## 掌握度汇总（D-30）实测
+
+- `GET /api/data-platform/mastery/summary?userId=`（Authorization: Bearer）已在 DataPlatformServer 注册（家长关联读 identity_account，与会话核对同库），Caddyfile 白名单只加这一条具体路径。
+- 实测结果（services/data-platform 全量 `mvn test`，真实 MySQL 8）：本人可读、家长读名下学生、家长或他生读非名下 403、无令牌/失效令牌 401、空结果 `{"subjects":{}}`、库故障 503。
