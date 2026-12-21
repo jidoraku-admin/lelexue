@@ -626,10 +626,26 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       ),
     );
     if (!unlocked) {
+      // 未开放单元：共通 UnitTile 锁定态（视觉 v2 §5.4），下方一行说明开放条件。
       return [
-        header,
-        Text('（第 ${n - 1} 单元知识点全部达到 1★ 后开放）', key: Key('chem-unit-$n-hint'), style: const TextStyle(color: LxColors.textSecondary)),
-        const Divider(color: LxColors.tileEdge, thickness: 1),
+        Padding(
+          padding: const EdgeInsets.only(top: 12, bottom: 8),
+          child: UnitTile(
+            key: Key('chem-unit-$n'),
+            subject: 'chemistry',
+            title: unit.title.startsWith('第')
+                ? unit.title
+                : '第 $n 单元 · ${unit.title}',
+            status: UnitStatus.locked,
+            onTap: null,
+          ),
+        ),
+        Text(
+          '（第 ${n - 1} 单元知识点全部达到 1★ 后开放）',
+          key: Key('chem-unit-$n-hint'),
+          style: const TextStyle(color: LxColors.textSecondary),
+        ),
+        const SizedBox(height: 8),
       ];
     }
     final questions = data.questions[n]!;
