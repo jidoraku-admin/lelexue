@@ -1028,12 +1028,17 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           child: Text(
             '学完本课题要点后开放练习',
             key: Key('chem-lesson-${lesson.id}-practice-locked'),
+            style: const TextStyle(color: LxColors.text),
           ),
         )
       else if (buttons.isEmpty)
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: Text('本课练习准备中', key: Key('chem-lesson-${lesson.id}-empty')),
+          child: Text(
+            '本课练习准备中',
+            key: Key('chem-lesson-${lesson.id}-empty'),
+            style: const TextStyle(color: LxColors.text),
+          ),
         )
       else ...[
         if (learnLesson != null && !learned)
@@ -1042,6 +1047,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             child: Text(
               '建议先去学',
               key: Key('chem-lesson-${lesson.id}-learn-hint'),
+              style: const TextStyle(color: LxColors.text),
             ),
           ),
         ...buttons,
