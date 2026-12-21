@@ -52,17 +52,18 @@ class VocabCardView extends StatelessWidget {
                     ),
                   ),
                 ),
-                IconButton(
+                LxIconButton(
                   key: const Key('vc-audio'),
-                  icon: const Icon(Icons.volume_up),
+                  tooltip: '朗读',
+                  icon: Icons.volume_up,
                   onPressed: onPlayAudio == null
                       ? null
                       : () => onPlayAudio!(card.audioAsset),
                 ),
-                IconButton(
+                LxIconButton(
                   key: const Key('vc-audio-slow'),
                   tooltip: '慢速',
-                  icon: const Icon(Icons.slow_motion_video),
+                  icon: Icons.slow_motion_video,
                   onPressed: onPlaySlow == null
                       ? null
                       : () => onPlaySlow!(card.slowAudioAsset),
