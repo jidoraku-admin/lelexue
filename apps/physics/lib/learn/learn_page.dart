@@ -172,7 +172,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
             for (var k = 0; k < c.options.length; k++)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: FilledButton.tonal(
+                child: LxButton.secondary(
                   key: Key('learn-option-$k'),
                   onPressed: _picked == c.answer
                       ? null
@@ -184,7 +184,7 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                           // 答错只重放对应屏，不出失败画面。
                           _go(c.replayScreen, replay: true);
                         },
-                  child: Text(c.options[k]),
+                  label: c.options[k],
                 ),
               ),
             if (_picked == c.answer)

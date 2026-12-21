@@ -3,7 +3,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton;
+import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton, LxColors;
 
 import '../data/asset_paths.dart';
 import '../data/story_loader.dart';
@@ -155,7 +155,7 @@ class _StoryPageState extends State<StoryPage> {
               child: Text(
                 text,
                 key: const ValueKey('story-line'),
-                style: const TextStyle(fontSize: 24, height: 1.6),
+                style: const TextStyle(fontSize: 24, height: 1.6, color: LxColors.text),
               ),
             ),
             LxButton.primary(

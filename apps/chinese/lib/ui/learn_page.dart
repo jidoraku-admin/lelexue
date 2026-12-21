@@ -75,7 +75,7 @@ class _LearnPageState extends State<LearnPage> {
           for (final p in widget.lesson.keyPoints)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: Text('• $p', style: const TextStyle(fontSize: 16)),
+              child: Text('• $p', style: const TextStyle(fontSize: 16, color: LxColors.text)),
             ),
         ],
       );
@@ -97,12 +97,12 @@ class _LearnPageState extends State<LearnPage> {
             Text(
               widget.lesson.goal!,
               key: const ValueKey('learn-goal'),
-              style: const TextStyle(fontSize: 16),
+              style: const TextStyle(fontSize: 16, color: LxColors.text),
             ),
             const SizedBox(height: 12),
           ],
         ],
-        Text(s.text, style: const TextStyle(fontSize: 18)),
+        Text(s.text, style: const TextStyle(fontSize: 18, color: LxColors.text)),
         if (widget.lesson.cardsFor(s).isNotEmpty) ...[
           const SizedBox(height: 12),
           CharCardPager(
@@ -117,13 +117,13 @@ class _LearnPageState extends State<LearnPage> {
             runSpacing: 8,
             children: [
               for (final c in s.chars)
-                Text(c, style: const TextStyle(fontSize: 36)),
+                Text(c, style: const TextStyle(fontSize: 36, color: LxColors.text)),
             ],
           ),
         ],
         if (s.hint != null) ...[
           const SizedBox(height: 12),
-          Text(s.hint!, style: const TextStyle(fontSize: 15)),
+          Text(s.hint!, style: const TextStyle(fontSize: 15, color: LxColors.text)),
         ],
         if (s.isCheck) ..._checkBody(s),
       ],
@@ -273,7 +273,7 @@ class KnowledgeCardBookPage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(l.title, style: const TextStyle(fontSize: 18)),
+                        Text(l.title, style: const TextStyle(fontSize: 18, color: LxColors.text)),
                         for (final p in l.keyPoints) Text('• $p'),
                       ],
                     ),

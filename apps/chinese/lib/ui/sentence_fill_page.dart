@@ -134,7 +134,7 @@ class _SentenceFillPageState extends State<SentenceFillPage> {
                 q.sentence,
                 key: const ValueKey('sf-sentence'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 24),
+                style: const TextStyle(fontSize: 24, color: LxColors.text),
               ),
             ),
             const SizedBox(height: 16),
