@@ -186,12 +186,10 @@ class _DailySessionPageState extends State<DailySessionPage> {
             spacing: 8,
             children: [
               for (final p in _session.phases)
-                Chip(
+                _PhasePill(
                   key: ValueKey<String>('session-chip-${p.name}'),
-                  label: Text(_label(p)),
-                  backgroundColor: p == current
-                      ? Theme.of(context).colorScheme.primaryContainer
-                      : null,
+                  text: _label(p),
+                  active: p == current,
                 ),
             ],
           ),
@@ -327,4 +325,34 @@ class _DailySessionPageState extends State<DailySessionPage> {
       label: text,
     ),
   );
+}
+
+/// 阶段药丸（v2 令牌：当前阶段学科色填充白字，其余白底描边）。
+class _PhasePill extends StatelessWidget {
+  const _PhasePill({super.key, required this.text, required this.active});
+
+  final String text;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: active ? LxColors.subjectColor('english') : Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color:
+                active ? LxColors.subjectColor('english') : LxColors.tileEdge,
+            width: 2,
+          ),
+        ),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: active ? Colors.white : LxColors.text,
+          ),
+        ),
+      );
 }
