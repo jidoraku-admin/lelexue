@@ -12,7 +12,7 @@ import 'package:shared/widgets/widgets.dart'
         ChoiceTile,
         FeedbackSheet,
         LessonScaffold,
-        LxButton,
+        ResultScaffold,
         LxCard,
         LxColors;
 
@@ -169,54 +169,52 @@ class _MatchPageState extends State<MatchPage> {
             ),
           const SizedBox(height: 12),
           Expanded(
-            child: SingleChildScrollView(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
+            child: _session.isComplete
+                ? ResultScaffold(
+                    key: const ValueKey('session-result'),
+                    learnedNames: const [],
+                    rewardLine: _streak.summary(left.length),
+                    primaryLabel: '再玩一次',
+                    onPrimary: _restart,
+                    onGrowth:
+                        widget.onExit ??
+                        () => Navigator.maybeOf(context)?.maybePop(),
+                  )
+                : SingleChildScrollView(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        for (var i = 0; i < left.length; i++)
-                          _tile(
-                            MatchSide.left,
-                            i,
-                            left[i],
-                            _session.selectedLeft == i,
+                        Expanded(
+                          child: Column(
+                            children: [
+                              for (var i = 0; i < left.length; i++)
+                                _tile(
+                                  MatchSide.left,
+                                  i,
+                                  left[i],
+                                  _session.selectedLeft == i,
+                                ),
+                            ],
                           ),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            children: [
+                              for (var i = 0; i < right.length; i++)
+                                _tile(
+                                  MatchSide.right,
+                                  i,
+                                  right[i],
+                                  _session.selectedRight == i,
+                                ),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      children: [
-                        for (var i = 0; i < right.length; i++)
-                          _tile(
-                            MatchSide.right,
-                            i,
-                            right[i],
-                            _session.selectedRight == i,
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
           ),
-          if (_session.isComplete) ...[
-            Text(
-              _streak.summary(left.length),
-              key: const ValueKey('session-summary'),
-              style: const TextStyle(color: LxColors.text),
-            ),
-            const SizedBox(height: 8),
-            LxButton.primary(
-              key: const ValueKey('restart'),
-              label: '再玩一次',
-              onPressed: _restart,
-            ),
-          ],
         ],
       ),
     );
