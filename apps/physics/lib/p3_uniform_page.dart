@@ -144,22 +144,18 @@ class _P3UniformPageState extends State<P3UniformPage> {
         ),
       );
     }
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          d.text('pageTitle', {'unit': PhysicsCatalog.current.unit(1).title}),
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-            child: LxButton.secondary(
-              key: const Key('concept-k5-open'),
-              onPressed: _openConcept,
-              label: d.text('conceptOpen'),
-              expand: false,
-            ),
-          ),
-        ],
+    return LessonScaffold(
+      subject: 'physics',
+      title: d.text('pageTitle', {
+        'unit': PhysicsCatalog.current.unit(1).title,
+      }),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      trailing: LxButton.secondary(
+        key: const Key('concept-k5-open'),
+        onPressed: _openConcept,
+        label: d.text('conceptOpen'),
+        expand: false,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
