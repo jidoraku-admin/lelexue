@@ -1,5 +1,6 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/phonics_split.dart';
 import '../domain/vocab_card.dart';
@@ -20,7 +21,8 @@ class VocabCardView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return LxCard(
+      padding: EdgeInsets.zero,
       key: const Key('vocab-card'),
       child: Padding(
         padding: const EdgeInsets.all(12),

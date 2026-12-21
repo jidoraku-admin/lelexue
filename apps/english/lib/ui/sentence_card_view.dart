@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/sentence_card.dart';
 
@@ -10,7 +11,8 @@ class SentenceCardView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return LxCard(
+      padding: EdgeInsets.zero,
       key: const Key('sentence-card'),
       child: Padding(
         padding: const EdgeInsets.all(12),
