@@ -1,0 +1,184 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/domain/mastery.dart';
+import 'package:lelexue_chinese/domain/textbook_toc.dart';
+import 'package:lelexue_chinese/domain/unit_data.dart';
+import 'package:lelexue_chinese/domain/word_chain_session.dart';
+import 'package:lelexue_chinese/entry.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/core/user_id.dart';
+import 'package:shared/progress/progress_store.dart';
+import 'package:shared/story_film/story_film_all.dart';
+
+import 'volume_paths.dart';
+
+// CH-78：单元页最上方「看故事」卡片（S-59-f）。没有片子不显示；点开才播放；
+// 看完/跳过进第一课；加载失败直接进入学习；十章剧情不动。
+
+Map<String, dynamic> _json(String path) =>
+    jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
+
+const _film = {
+  'id': 'cn-u1',
+  'title': '大青树下的故事',
+  'url': 'https://example.test/cn-u1.mp4',
+  'durationSec': 60,
+  'subtitles': [
+    {'startMs': 0, 'endMs': 1000, 'text': '很久以前'},
+  ],
+};
+
+TextbookToc _toc({bool withFilm = true}) {
+  final j = _json('$testVolumeDir/toc.json');
+  if (withFilm) {
+    (j['units'] as List).cast<Map<String, dynamic>>().first['storyFilm'] =
+        _film;
+  }
+  return TextbookToc.fromJson(j);
+}
+
+class _Fake implements StoryFilmBackend {
+  _Fake({this.failOpen = false});
+  final bool failOpen;
+  final _ls = <void Function()>[];
+  bool played = false;
+  bool opened = false;
+  bool _playing = false;
+  bool _fin = false;
+
+  void _n() {
+    for (final l in List.of(_ls)) {
+      l();
+    }
+  }
+
+  void finish() {
+    _playing = false;
+    _fin = true;
+    _n();
+  }
+
+  @override
+  Future<void> open(Uri uri) async {
+    if (failOpen) throw Exception('net');
+    opened = true;
+  }
+
+  @override
+  Future<void> play() async {
+    played = true;
+    _playing = true;
+    _n();
+  }
+
+  @override
+  Future<void> pause() async {
+    _playing = false;
+    _n();
+  }
+
+  @override
+  Future<void> seekTo(Duration p) async => _n();
+  @override
+  Duration get position => Duration.zero;
+  @override
+  Duration get duration => const Duration(seconds: 60);
+  @override
+  bool get isPlaying => _playing;
+  @override
+  bool get isFinished => _fin;
+  @override
+  void addListener(void Function() l) => _ls.add(l);
+  @override
+  void removeListener(void Function() l) => _ls.remove(l);
+  @override
+  Future<void> dispose() async {}
+}
+
+Widget _app(TextbookToc toc, _Fake fake) => MaterialApp(
+  home: ChineseEntry(
+    userId: UserId('film-u'),
+    tocLoader: () async => toc,
+    onExit: () {},
+    loader: () async =>
+        ChineseUnitData.fromJson(_json('$testVolumeDir/chinese-unit1.json')),
+    onAnswer: (_) {},
+    storyLoader: (_) async => throw UnimplementedError(),
+    wordChainLoader: () async => parseWordChainRounds(
+      _json('$testVolumeDir/chinese-unit1-wordchain-items.json'),
+    ),
+    masteryLoader: () async => ChineseMastery.fromJson(
+      _json('mastery-rules/chinese.json'),
+      _json('mastery-rules/chinese-xp.json'),
+    ),
+    unitLoader: (n) async =>
+        ChineseUnitData.fromJson(_json('$testVolumeDir/chinese-unit$n.json')),
+    unitWordChainLoader: (n) async => parseWordChainRounds(
+      _json('$testVolumeDir/chinese-unit$n-wordchain-items.json'),
+    ),
+    storage: InMemoryProgressStorage(),
+    storyFilmBackendFactory: () => fake,
+  ),
+);
+
+void main() {
+  test('目录解析：有 storyFilm 就有，没有或格式不对为 null', () {
+    expect(_toc().units.first.storyFilm?.title, '大青树下的故事');
+    expect(_toc(withFilm: false).units.first.storyFilm, isNull);
+    final j = _json('$testVolumeDir/toc.json');
+    (j['units'] as List).cast<Map<String, dynamic>>().first['storyFilm'] = {
+      'id': 1,
+    };
+    expect(TextbookToc.fromJson(j).units.first.storyFilm, isNull);
+  });
+
+  testWidgets('没有片子：不显示卡片', (tester) async {
+    await tester.pumpWidget(_app(_toc(withFilm: false), _Fake()));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('unit-story-film')), findsNothing);
+    expect(find.text('看故事'), findsNothing);
+  });
+
+  testWidgets('有片子：点开不自动播放，看完进第一课', (tester) async {
+    final fake = _Fake();
+    await tester.pumpWidget(_app(_toc(), fake));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('unit-story-film')), findsOneWidget);
+    expect(fake.opened, isFalse);
+
+    await tester.tap(find.byKey(const ValueKey('unit-story-film')));
+    await tester.pumpAndSettle();
+    expect(fake.opened, isTrue);
+    expect(fake.played, isFalse, reason: '0043：点开也不自动播放');
+
+    await tester.tap(find.text('播放'));
+    await tester.pump();
+    expect(fake.played, isTrue);
+
+    fake.finish();
+    await tester.pump();
+    await tester.tap(find.text('去学第一课'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+  });
+
+  testWidgets('跳过：直接进第一课，不锁课', (tester) async {
+    await tester.pumpWidget(_app(_toc(), _Fake()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('unit-story-film')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('跳过'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+  });
+
+  testWidgets('加载失败：直接进入学习', (tester) async {
+    await tester.pumpWidget(_app(_toc(), _Fake(failOpen: true)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('unit-story-film')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+  });
+}

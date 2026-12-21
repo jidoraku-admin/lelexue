@@ -63,6 +63,9 @@ import 'ui/radical_pick_page.dart';
 import 'ui/reading_page.dart';
 import 'ui/sentence_fill_page.dart';
 import 'ui/story_page.dart';
+import 'ui/unit_story_film_page.dart';
+import 'package:shared/story_film/story_film_all.dart'
+    show StoryFilmBackendFactory, StoryFilmCard, VideoPlayerStoryFilmBackend;
 import 'ui/word_chain_page.dart';
 
 /// 读取逐题知识点映射（CH-60-c）；读不到时退回空映射（作答走兜底编号）。
@@ -218,7 +221,11 @@ class ChineseEntry extends StatefulWidget {
     this.volume = defaultChineseVolume,
     this.animationLoader,
     this.unitLearnLoader,
+    this.storyFilmBackendFactory,
   });
+
+  /// 单元故事片播放后端（CH-78；缺省用 video_player，测试可注入假后端）。
+  final StoryFilmBackendFactory? storyFilmBackendFactory;
 
   /// 单元学习数据读取（CH-66-b；缺省读本册目录数据，读不到时不拦练习，测试可注入）。
   final Future<UnitLearn?> Function(int unit)? unitLearnLoader;
@@ -600,6 +607,36 @@ class _ChineseEntryState extends State<ChineseEntry> {
               child: page,
             ),
     );
+  }
+
+  /// 单元页最上方的「看故事」卡片（CH-78）：读目录里的 storyFilm，没有片子就不显示；
+  /// 只在单元页（未进某一课）出现，点开才播放，看完或跳过进第一课。
+  List<Widget> _storyFilmEntry() {
+    final film = _toc?.unit(_unit)?.storyFilm;
+    if (film == null || _lesson != null) return const [];
+    return [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: StoryFilmCard(
+          key: const ValueKey('unit-story-film'),
+          film: film,
+          onOpen: () => _push(
+            UnitStoryFilmPage(
+              film: film,
+              backendFactory:
+                  widget.storyFilmBackendFactory ??
+                  VideoPlayerStoryFilmBackend.new,
+              onGoLesson: () {
+                final first = _toc?.firstLessonOf(_unit);
+                if (mounted && first != null) {
+                  setState(() => _lesson = first.no);
+                }
+              },
+            ),
+          ),
+        ),
+      ),
+    ];
   }
 
   Widget _storyButton(BuildContext context, int chapter) {
@@ -1211,6 +1248,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                     children: [
                       _unitBar(),
                       const SizedBox(height: 12),
+                      ..._storyFilmEntry(),
                       if (!_noticeDismissed &&
                           MinorModeScope.of(context).noticeText != null)
                         Padding(
