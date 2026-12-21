@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'lx_loading_view.dart';
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
 import '../domain/unit.dart';
@@ -96,7 +97,7 @@ class _WordUnoPageState extends State<WordUnoPage> {
             return Center(child: Text('加载失败：${snapshot.error}'));
           }
           if (!snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
+            return const LxLoadingView();
           }
           final unit = snapshot.data!;
           final game = _game ??= KitUnoRound.fromItems(

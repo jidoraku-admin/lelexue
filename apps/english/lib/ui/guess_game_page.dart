@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'lx_loading_view.dart';
 import '../data/unit_repository.dart';
 import '../domain/kit_guess_round.dart';
 import '../domain/twenty_questions.dart' show YesNoQuestion;
@@ -72,7 +73,7 @@ class _GuessGamePageState extends State<GuessGamePage> {
             return Center(child: Text('加载失败：${snapshot.error}'));
           }
           if (!snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
+            return const LxLoadingView();
           }
           final unit = snapshot.data!;
           final game = _game ??= _newRound(unit);

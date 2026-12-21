@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart';
 
+import 'lx_loading_view.dart';
 import '../data/collection_store.dart';
 import '../domain/acceptance_gate.dart';
 import '../domain/collection_content.dart';
@@ -428,7 +429,7 @@ class _UnitMapPageState extends State<UnitMapPage> {
             return Center(child: Text('加载失败：${snapshot.error}'));
           }
           if (!snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
+            return const LxLoadingView();
           }
           final loaded = snapshot.data!;
           final unit = loaded.unit;
