@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:video_player/video_player.dart';
 
 import 'story_film.dart';
@@ -8,6 +9,13 @@ class VideoPlayerStoryFilmBackend implements StoryFilmBackend {
   VideoPlayerController? _c;
 
   VideoPlayerController? get controller => _c;
+
+  /// 画面视图：未打开前给空盒子；打开后按片子比例显示。放在 StoryFilmPlayer 上方即可。
+  Widget buildView() {
+    final c = _c;
+    if (c == null || !c.value.isInitialized) return const SizedBox.shrink();
+    return AspectRatio(aspectRatio: c.value.aspectRatio, child: VideoPlayer(c));
+  }
 
   @override
   Future<void> open(Uri uri) async {
