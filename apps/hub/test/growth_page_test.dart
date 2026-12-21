@@ -137,6 +137,7 @@ void main() {
     expect(find.text('这周新学会 1 个'), findsOneWidget);
     expect(find.text('问候 ★★'), findsOneWidget);
     expect(find.text('颜色 ★'), findsOneWidget);
+    expect(find.text('已学会 2 个，照现在的节奏大约 14 天学完本册'), findsOneWidget);
     expect(find.textContaining('hidden'), findsNothing);
     expect(find.textContaining('排名'), findsNothing);
     expect(find.text('继续学'), findsNWidgets(5));

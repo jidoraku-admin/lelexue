@@ -239,6 +239,15 @@ String _subjectName(SubjectCode c) => subjectRegistry
     .firstWhere((m) => m.code == c, orElse: () => subjectRegistry.first)
     .displayName;
 
+/// 每科一句预期（S-60-a）：只说「大约」，不催、不倒计时、不提断签。
+/// 数据不足时只说已学会数；没有已学会时不显示。
+String? expectationLine(SubjectGrowth g) {
+  if (g.learnedCount <= 0) return null;
+  final days = g.estimatedDays;
+  if (days == null) return '已学会 ${g.learnedCount} 个';
+  return '已学会 ${g.learnedCount} 个，照现在的节奏大约 $days 天学完本册';
+}
+
 String _stars(int level) => '★' * level.clamp(1, 3);
 
 /// 孩子视图：肯定话 + 五科收集册；不列未学会的，不排名，无连续天数。
@@ -332,6 +341,13 @@ class _ChildSubjectBlockState extends State<_ChildSubjectBlock> {
                     style: theme.textTheme.titleLarge),
               ],
             ),
+            if (expectationLine(g) != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(expectationLine(g)!,
+                    style: theme.textTheme.bodyMedium
+                        ?.copyWith(color: LxColors.textSecondary)),
+              ),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -396,6 +412,8 @@ class ParentGrowthView extends StatelessWidget {
                       child: LinearProgressIndicator(value: s.progress),
                     ),
                   Text('已学会 ${s.learnedCount} 个 · 本周新学会 ${s.weekNew} 个'),
+                  if (s.estimatedDays != null)
+                    Text(expectationLine(s)!),
                   if (s.reviewDue != null && s.reviewDue! > 0)
                     Text('有 ${s.reviewDue} 个要温习'),
                 ],
