@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/feedback_queue.dart';
 import '../domain/question_feedback.dart';
@@ -53,9 +54,9 @@ class FeedbackButton extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => TextButton(
+  Widget build(BuildContext context) => LxButton.secondary(
     key: const Key('feedback-button'),
     onPressed: () => _pick(context),
-    child: const Text('题目有问题？'),
+    label: '题目有问题？',
   );
 }
