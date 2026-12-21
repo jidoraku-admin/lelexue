@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "subject": "chemistry",
+  "edition": "rj",
+  "volume": "g9a",
+  "unitExam": {
+    "default": {
+      "perKp": 1,
+      "minTotal": 5,
+      "passRatio": 0.67,
+      "retake": "unlimited",
+      "reseed": true
+    },
+    "overrides": {
+      "u01": {
+        "examiner": "chemistry.examiner.beaker"
+      },
+      "u02": {
+        "examiner": "chemistry.examiner.oxygen_doctor"
+      }
+    }
+  },
+  "volumeFinal": {
+    "total": 20,
+    "coverUnits": "all",
+    "minPerKp": 1,
+    "passRatio": 0.7,
+    "retake": "unlimited",
+    "reseed": true,
+    "requiresUnitExams": "all"
+  },
+  "finishReward": {
+    "segments": 4,
+    "codexBookId": "chemistry.g9a.codex",
+    "certificate": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1, "subject": "physics", "edition": "pep", "volume": "g8a",
+  "academyName": "格物院",
+  "examiners": [{"examinerId": "physics.examiner.gewu_xiansheng", "name": "格物院先生"}],
+  "units": [
+    {"unitId": "u01", "sceneName": "观象"},
+    {"unitId": "u02", "sceneName": "听律"},
+    {"unitId": "u03", "sceneName": "测温"},
+    {"unitId": "u04", "sceneName": "辨光"},
+    {"unitId": "u05", "sceneName": "窥镜"},
+    {"unitId": "u06", "sceneName": "衡物"}
+  ],
+  "storyIntro": "{companion}今天来到{academyName}，要学{unitTitle}。"
+}
