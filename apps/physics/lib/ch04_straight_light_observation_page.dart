@@ -41,12 +41,11 @@ class _Ch04StraightLightObservationPageState
   Widget build(BuildContext context) {
     final s = widget.scenario;
     final level = _level;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          '${PhysicsCatalog.current.unit(4).title}$hubTitleJoiner${PhysicsCatalog.current.unit(4).lessons[0].title}${_t('observeSuffix')}',
-        ),
-      ),
+    return LessonScaffold(
+      subject: 'physics',
+      title: '${PhysicsCatalog.current.unit(4).title}$hubTitleJoiner${PhysicsCatalog.current.unit(4).lessons[0].title}${_t('observeSuffix')}',
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

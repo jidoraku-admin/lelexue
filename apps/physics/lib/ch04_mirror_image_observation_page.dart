@@ -35,13 +35,12 @@ class _Ch04MirrorImageObservationPageState
   Widget build(BuildContext context) {
     final d = widget.data;
     final first = d.readingFor(d.distances.first);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          '${PhysicsCatalog.current.unit(4).title}$hubTitleJoiner'
+    return LessonScaffold(
+      subject: 'physics',
+      title: '${PhysicsCatalog.current.unit(4).title}$hubTitleJoiner'
           '${d.text('obsTitle', {'title': PhysicsCatalog.current.unit(4).lessons[2].title})}',
-        ),
-      ),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

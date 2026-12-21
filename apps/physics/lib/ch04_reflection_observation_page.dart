@@ -31,13 +31,12 @@ class _Ch04ReflectionObservationPageState
   Widget build(BuildContext context) {
     final d = widget.data;
     final firstAngle = d.angles.first;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          '${PhysicsCatalog.current.unit(4).title}$hubTitleJoiner'
+    return LessonScaffold(
+      subject: 'physics',
+      title: '${PhysicsCatalog.current.unit(4).title}$hubTitleJoiner'
           '${d.text('obsTitle', {'title': PhysicsCatalog.current.unit(4).lessons[1].title})}',
-        ),
-      ),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
