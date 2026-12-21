@@ -74,24 +74,21 @@ class ReviewHubPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Card(
+          LxCard(
             key: const Key('review-card'),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('复习卡', style: Theme.of(context).textTheme.titleMedium),
-                  const SizedBox(height: 8),
-                  if (card.isEmpty)
-                    const Text('今天没有到期的复习。')
-                  else ...[
-                    for (final id in card.knowledgePointIds)
-                      Text('· ${names[id] ?? id}'),
-                    if (card.remaining > 0) Text('还有 ${card.remaining} 个顺延到明天'),
-                  ],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('复习卡', style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 8),
+                if (card.isEmpty)
+                  const Text('今天没有到期的复习。')
+                else ...[
+                  for (final id in card.knowledgePointIds)
+                    Text('· ${names[id] ?? id}'),
+                  if (card.remaining > 0) Text('还有 ${card.remaining} 个顺延到明天'),
                 ],
-              ),
+              ],
             ),
           ),
           const SizedBox(height: 12),
