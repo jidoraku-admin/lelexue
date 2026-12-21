@@ -385,8 +385,8 @@ class _LevelPageState extends State<LevelPage> {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: run.lastCorrect
-                    ? Colors.green.shade50
-                    : Colors.orange.shade50,
+                    ? LxColors.correctBg
+                    : LxColors.explainBg,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
@@ -445,7 +445,7 @@ class _LevelPageState extends State<LevelPage> {
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.amber.shade50,
+                color: LxColors.explainBg,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text('提示：${q.hint}'),
@@ -462,7 +462,7 @@ class _LevelPageState extends State<LevelPage> {
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.blue.shade50,
+                color: LxColors.background,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text('技能卡提示：${q.explanation}'),

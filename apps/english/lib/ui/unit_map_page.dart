@@ -705,7 +705,7 @@ class _SummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return LxCard(
-      color: summary.complete ? Colors.green.shade50 : Colors.white,
+      color: summary.complete ? LxColors.correctBg : Colors.white,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
