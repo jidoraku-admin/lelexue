@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/story_repository.dart';
 import '../domain/av_safety.dart';
@@ -170,10 +171,13 @@ class _DailySessionPageState extends State<DailySessionPage> {
               child: ListTile(
                 leading: const Icon(Icons.self_improvement),
                 title: const Text('已经学了一会儿啦，歇一歇，看看远处吧。'),
-                trailing: TextButton(
-                  key: const ValueKey('session-rest-dismiss'),
-                  onPressed: () => setState(_rest.dismiss),
-                  child: const Text('知道了'),
+                trailing: SizedBox(
+                  width: 112,
+                  child: LxButton.secondary(
+                    key: const ValueKey('session-rest-dismiss'),
+                    label: '知道了',
+                    onPressed: () => setState(_rest.dismiss),
+                  ),
                 ),
               ),
             ),
