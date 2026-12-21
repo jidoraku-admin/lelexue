@@ -131,7 +131,7 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
           Text('本课要点', style: t.titleLarge),
           const SizedBox(height: 8),
           for (final p in widget.script.keyPoints)
-            Card(child: ListTile(title: Text(p))),
+            LxCard(child: ListTile(title: Text(p))),
           const SizedBox(height: 16),
           LxButton.primary(
             key: const Key('learn-complete'),
@@ -148,7 +148,7 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
       children: [
         // 每课学习目标：只在第一屏显示；课数据没写就不显示。
         if (_index == 0 && widget.script.goal != null)
-          Card(
+          LxCard(
             key: const Key('learn-goal'),
             child: ListTile(
               leading: const Icon(Icons.flag),
