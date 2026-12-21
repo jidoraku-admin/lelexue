@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/parent_login.dart';
 import '../domain/student_accounts.dart';
@@ -82,10 +83,10 @@ class _StudentLoginPageState extends State<StudentLoginPage> {
             const SizedBox(height: 16),
             if (_message != null)
               Text(_message!, key: const Key('studentLoginError')),
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('studentLoginSubmit'),
+              label: '登录',
               onPressed: _busy ? null : _submit,
-              child: const Text('登录'),
             ),
           ],
         ),
