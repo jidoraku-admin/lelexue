@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "subject": "english",
+  "edition": "pep",
+  "volume": "g3a",
+  "unitExam": {
+    "default": {
+      "perKp": 1,
+      "minTotal": 5,
+      "passRatio": 0.67,
+      "retake": "unlimited",
+      "reseed": true
+    },
+    "overrides": {}
+  },
+  "volumeFinal": {
+    "total": 20,
+    "coverUnits": "all",
+    "minPerKp": 1,
+    "passRatio": 0.7,
+    "retake": "unlimited",
+    "reseed": true,
+    "requiresUnitExams": "all"
+  },
+  "examiner": "english.examiner.default"
+}
