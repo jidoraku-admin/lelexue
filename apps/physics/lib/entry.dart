@@ -799,10 +799,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                   if (_learn.isNotEmpty)
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: OutlinedButton(
+                      child: LxButton.secondary(
                         key: const Key('entry-album'),
                         onPressed: _openAlbum,
-                        child: Text(hub['album']),
+                        label: hub['album'],
                       ),
                     ),
                   Text(

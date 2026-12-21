@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LxButton, LxCard;
 
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
@@ -184,36 +185,34 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
   }
 
   Widget _buildIntro() {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(_t('introLine1')),
-            const SizedBox(height: 4),
-            Text(_t('introLine2')),
-            Wrap(
-              alignment: WrapAlignment.end,
-              children: [
-                TextButton(
-                  key: const Key('concept-k1-open'),
-                  onPressed: _openConcept,
-                  child: Text(_t('openConcept')),
-                ),
-                TextButton(
-                  key: const Key('story-open'),
-                  onPressed: _openStory,
-                  child: Text(_t('openStory')),
-                ),
-                TextButton(
-                  onPressed: () => setState(() => _introDismissed = true),
-                  child: Text(_t('dismissIntro')),
-                ),
-              ],
-            ),
-          ],
-        ),
+    return LxCard(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(_t('introLine1')),
+          const SizedBox(height: 4),
+          Text(_t('introLine2')),
+          Wrap(
+            alignment: WrapAlignment.end,
+            children: [
+              TextButton(
+                key: const Key('concept-k1-open'),
+                onPressed: _openConcept,
+                child: Text(_t('openConcept')),
+              ),
+              TextButton(
+                key: const Key('story-open'),
+                onPressed: _openStory,
+                child: Text(_t('openStory')),
+              ),
+              TextButton(
+                onPressed: () => setState(() => _introDismissed = true),
+                child: Text(_t('dismissIntro')),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -249,7 +248,7 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
         if (_lastCorrect == null)
           const SizedBox.shrink()
         else
-          FilledButton(onPressed: _next, child: Text(_t('next'))),
+          LxButton.primary(onPressed: _next, label: _t('next')),
       ],
     );
   }
@@ -296,10 +295,10 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
         ),
         const SizedBox(height: 8),
         if (!answered && _tapEndCm != null)
-          FilledButton(
+          LxButton.primary(
             onPressed: () =>
                 _submit(answerCm: (_tapEndCm! - _tapStartCm!).abs()),
-            child: Text(_t('confirm')),
+            label: _t('confirm'),
           ),
       ],
     );
@@ -337,9 +336,9 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
         ),
         const SizedBox(height: 16),
         if (Navigator.canPop(context))
-          FilledButton(
+          LxButton.primary(
             onPressed: () => Navigator.of(context).pop(ok),
-            child: Text(_t('backToObserve')),
+            label: _t('backToObserve'),
           ),
       ],
     );
