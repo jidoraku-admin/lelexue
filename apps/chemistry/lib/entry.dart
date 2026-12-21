@@ -626,7 +626,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     if (!unlocked) {
       return [
         header,
-        Text('（第 ${n - 1} 单元知识点全部达到 1★ 后开放）', key: Key('chem-unit-$n-hint')),
+        Text('（第 ${n - 1} 单元知识点全部达到 1★ 后开放）', key: Key('chem-unit-$n-hint'), style: const TextStyle(color: LxColors.textSecondary)),
         const Divider(color: LxColors.tileEdge, thickness: 1),
       ];
     }
