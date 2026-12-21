@@ -87,7 +87,8 @@ class _RecognizePageState extends State<RecognizePage> {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: _glow ? Colors.amber.shade200 : Colors.grey.shade200,
+        color: _glow ? LxColors.explainBg : LxColors.background,
+        border: Border.all(color: LxColors.tileEdge, width: 2),
       ),
       child: wordPicture(word, size: 96),
     );
