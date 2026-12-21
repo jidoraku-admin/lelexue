@@ -603,9 +603,24 @@ Widget _decorationStrip(List<String> ids) {
       spacing: 8,
       children: [
         for (final id in ids)
-          Chip(
-            avatar: const Icon(Icons.home_work, size: 18),
-            label: Text(decorationNames[id] ?? id),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: LxColors.tileEdge, width: 2),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.home_work,
+                    size: 18, color: LxColors.textSecondary),
+                const SizedBox(width: 6),
+                Text(decorationNames[id] ?? id,
+                    style: const TextStyle(
+                        fontSize: 14, color: LxColors.text)),
+              ],
+            ),
           ),
       ],
     ),
