@@ -679,6 +679,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
+                        color: LxColors.text,
                       ),
                     ),
                     ?sub,
@@ -1293,6 +1294,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                         Text(
                           _lessonLabel(unit, _lesson!),
                           key: const ValueKey('lesson-title'),
+                          style: const TextStyle(color: LxColors.text),
                         ),
                         const SizedBox(height: 12),
                         for (final c in _storiesOfLesson(unit, _lesson!))

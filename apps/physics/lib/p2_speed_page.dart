@@ -133,20 +133,23 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
           _t('title', {'unit': PhysicsCatalog.current.unit(1).title}),
         ),
         actions: [
-          TextButton(
+          LxButton.secondary(
             key: const Key('concept-k2-open'),
             onPressed: _openConcept,
-            child: Text(_t('conceptK2')),
+            label: _t('conceptK2'),
+            expand: false,
           ),
-          TextButton(
+          LxButton.secondary(
             key: const Key('concept-k4-open'),
             onPressed: _openSpeedConcept,
-            child: Text(_t('conceptK4')),
+            label: _t('conceptK4'),
+            expand: false,
           ),
-          TextButton(
+          LxButton.secondary(
             key: const Key('concept-k6-open'),
             onPressed: _openInclineConcept,
-            child: Text(_t('conceptK6')),
+            label: _t('conceptK6'),
+            expand: false,
           ),
         ],
       ),
