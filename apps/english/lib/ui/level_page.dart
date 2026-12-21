@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/combo_crit.dart';
 import '../domain/collection_content.dart';
@@ -423,11 +424,10 @@ class _LevelPageState extends State<LevelPage> {
             ),
           if (run.feedback != null && !run.lastCorrect) _wrongCards(q),
           if (_canUseHint)
-            OutlinedButton.icon(
+            LxButton.secondary(
               key: const ValueKey('use-hint'),
+              label: '看提示（本题最多 1★）',
               onPressed: () => setState(run.useHint),
-              icon: const Icon(Icons.lightbulb_outline),
-              label: const Text('看提示（本题最多 1★）'),
             ),
           if (run.assistedHint && !run.hintUsedOnCurrent)
             const Padding(
@@ -450,11 +450,10 @@ class _LevelPageState extends State<LevelPage> {
               child: Text('提示：${q.hint}'),
             ),
           if (_canUseCard)
-            OutlinedButton.icon(
+            LxButton.secondary(
               key: const ValueKey('use-skill-card'),
+              label: '使用技能卡（本题不计星）',
               onPressed: () => setState(run.useSkillCard),
-              icon: const Icon(Icons.style),
-              label: const Text('使用技能卡（本题不计星）'),
             ),
           if (run.cardUsedOnCurrent)
             Container(
@@ -469,10 +468,10 @@ class _LevelPageState extends State<LevelPage> {
             ),
           const SizedBox(height: 16),
           if (run.lastCorrect)
-            FilledButton(
+            LxButton.primary(
               key: const ValueKey('next'),
+              label: run.index + 1 == total ? '完成' : '下一题',
               onPressed: _next,
-              child: Text(run.index + 1 == total ? '完成' : '下一题'),
             ),
         ],
       ),
@@ -607,26 +606,26 @@ class _LevelPageState extends State<LevelPage> {
               ),
             ],
             const SizedBox(height: 24),
-            FilledButton(
+            LxButton.primary(
+              label: '返回地图',
               onPressed: () => Navigator.of(context).pop(true),
-              child: const Text('返回地图'),
             ),
             const SizedBox(height: 8),
             if (passed && widget.unitAssetPath != null) ...[
-              OutlinedButton(
+              LxButton.secondary(
                 key: const Key('level-question-types'),
+                label: '题型加练',
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) =>
                         QuestionTypePage(assetPath: widget.unitAssetPath!),
                   ),
                 ),
-                child: const Text('题型加练'),
               ),
               const SizedBox(height: 8),
             ],
             if (!passed && !(isBoss && run.missed.isNotEmpty))
-              OutlinedButton(onPressed: _restart, child: const Text('立即再挑战')),
+              LxButton.secondary(label: '立即再挑战', onPressed: _restart),
           ],
         ),
       ),

@@ -89,7 +89,7 @@ class _ChangeAnimationState extends State<ChangeAnimation> {
     final scene = changeScenes[_index];
     final last = _index == changeScenes.length - 1;
     return Container(
-      color: const Color(0xFFFFF8EE),
+      color: LxColors.explainBg,
       padding: const EdgeInsets.all(12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -114,12 +114,12 @@ class _ChangeAnimationState extends State<ChangeAnimation> {
             height: 96,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: const Color(0xFFBFDDF2),
+              color: LxColors.subjectTint('chemistry'),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
               scene.label,
-              style: const TextStyle(color: Color(0xFF333333), fontSize: 16),
+              style: const TextStyle(color: LxColors.text, fontSize: 16),
             ),
           ),
           if (scene.state == 'S4')
@@ -127,17 +127,17 @@ class _ChangeAnimationState extends State<ChangeAnimation> {
               key: const Key('change-safety'),
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(6),
-              color: const Color(0xFFFFE0B2),
+              color: LxColors.explainBg,
               child: const Text(
                 '安全提示：观察时不要靠近火源',
-                style: TextStyle(color: Color(0xFF333333)),
+                style: TextStyle(color: LxColors.text),
               ),
             ),
           const SizedBox(height: 12),
           Text(
             scene.caption,
             key: const Key('change-caption'),
-            style: const TextStyle(color: Color(0xFF333333), fontSize: 16),
+            style: const TextStyle(color: LxColors.text, fontSize: 16),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,

@@ -150,10 +150,14 @@ class _P3UniformPageState extends State<P3UniformPage> {
           d.text('pageTitle', {'unit': PhysicsCatalog.current.unit(1).title}),
         ),
         actions: [
-          TextButton(
-            key: const Key('concept-k5-open'),
-            onPressed: _openConcept,
-            child: Text(d.text('conceptOpen')),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            child: LxButton.secondary(
+              key: const Key('concept-k5-open'),
+              onPressed: _openConcept,
+              label: d.text('conceptOpen'),
+              expand: false,
+            ),
           ),
         ],
       ),
@@ -186,20 +190,20 @@ class _P3UniformPageState extends State<P3UniformPage> {
         Row(
           children: [
             Expanded(
-              child: FilledButton.tonal(
+              child: LxButton.secondary(
                 key: const Key('p3-uniform'),
                 onPressed: _answered ? null : () => _choose(MotionKind.uniform),
-                child: Text(d.text('uniform')),
+                label: d.text('uniform'),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: FilledButton.tonal(
+              child: LxButton.secondary(
                 key: const Key('p3-variable'),
                 onPressed: _answered
                     ? null
                     : () => _choose(MotionKind.variable),
-                child: Text(d.text('variable')),
+                label: d.text('variable'),
               ),
             ),
           ],
@@ -255,7 +259,7 @@ class _DataTable extends StatelessWidget {
     String fmt(double v) =>
         v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toString();
     return Table(
-      border: TableBorder.all(color: Colors.black26),
+      border: TableBorder.all(color: LxColors.outline),
       defaultColumnWidth: const IntrinsicColumnWidth(),
       children: [
         TableRow(

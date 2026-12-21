@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/choose_question.dart';
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
@@ -122,15 +123,12 @@ class _RecognizePageState extends State<RecognizePage> {
         for (var i = 0; i < q.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: OutlinedButton(
+            child: ChoiceTile(
               key: Key('rec-option-$i'),
-              style: i == _reveal
-                  ? OutlinedButton.styleFrom(
-                      backgroundColor: Colors.green.shade200,
-                    )
-                  : null,
-              onPressed: _locked ? null : () => _choose(i),
-              child: Text(q.options[i]),
+              subject: 'english',
+              label: q.options[i],
+              state: i == _reveal ? ChoiceState.correct : ChoiceState.normal,
+              onTap: _locked ? null : () => _choose(i),
             ),
           ),
       ],

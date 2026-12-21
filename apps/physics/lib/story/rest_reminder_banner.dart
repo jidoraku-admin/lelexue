@@ -2,6 +2,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../core/common_texts.dart';
 import 'rest_reminder.dart';
@@ -38,8 +39,9 @@ class _RestReminderBannerState extends State<RestReminderBanner> {
   @override
   Widget build(BuildContext context) {
     if (!_rest.shouldShow) return const SizedBox.shrink();
-    return Card(
+    return LxCard(
       key: const Key('rest-reminder'),
+      padding: EdgeInsets.zero,
       child: ListTile(
         title: const CommonText('restReminder'),
         trailing: TextButton(

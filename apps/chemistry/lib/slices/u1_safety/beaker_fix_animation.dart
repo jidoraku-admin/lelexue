@@ -81,7 +81,7 @@ class _BeakerFixAnimationState extends State<BeakerFixAnimation> {
     final scene = beakerFixScenes[_index];
     final last = _index == beakerFixScenes.length - 1;
     return Container(
-      color: const Color(0xFFFFF8EE),
+      color: LxColors.explainBg,
       padding: const EdgeInsets.all(12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -105,10 +105,10 @@ class _BeakerFixAnimationState extends State<BeakerFixAnimation> {
             width: double.infinity,
             padding: const EdgeInsets.all(16),
             alignment: Alignment.center,
-            color: const Color(0xFF5BA4D9),
+            color: LxColors.subjectColor('chemistry'),
             child: Text(
               scene.visual,
-              style: const TextStyle(color: Color(0xFF1A1A1A)),
+              style: const TextStyle(color: LxColors.text),
             ),
           ),
           Container(
@@ -116,17 +116,17 @@ class _BeakerFixAnimationState extends State<BeakerFixAnimation> {
             width: double.infinity,
             margin: const EdgeInsets.only(top: 8),
             padding: const EdgeInsets.all(6),
-            color: const Color(0xFFFFE0B2),
+            color: LxColors.explainBg,
             child: const Text(
               '安全提示：仅作示意，请在老师指导下实验；不要无人看护加热',
-              style: TextStyle(color: Color(0xFF333333)),
+              style: TextStyle(color: LxColors.text),
             ),
           ),
           const SizedBox(height: 12),
           Text(
             scene.caption,
             key: const Key('beaker-fix-caption'),
-            style: const TextStyle(color: Color(0xFF333333), fontSize: 16),
+            style: const TextStyle(color: LxColors.text, fontSize: 16),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,

@@ -84,7 +84,7 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
     final scene = instrumentUseScenes[_index];
     final last = _index == instrumentUseScenes.length - 1;
     return Container(
-      color: const Color(0xFFFFF8EE),
+      color: LxColors.explainBg,
       padding: const EdgeInsets.all(12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -116,13 +116,13 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: (last || i < _index)
-                        ? const Color(0xFF5BA4D9)
-                        : const Color(0xFFE0E0E0),
+                        ? LxColors.subjectColor('chemistry')
+                        : LxColors.starOff,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     _names[i],
-                    style: const TextStyle(color: Color(0xFF333333)),
+                    style: const TextStyle(color: LxColors.text),
                   ),
                 ),
             ],
@@ -132,17 +132,17 @@ class _InstrumentUseAnimationState extends State<InstrumentUseAnimation> {
               key: const Key('instrument-use-safety'),
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(6),
-              color: const Color(0xFFFFE0B2),
+              color: LxColors.explainBg,
               child: const Text(
                 '安全提示：用外焰加热，不用一只灯引燃另一只',
-                style: TextStyle(color: Color(0xFF333333)),
+                style: TextStyle(color: LxColors.text),
               ),
             ),
           const SizedBox(height: 12),
           Text(
             scene.caption,
             key: const Key('instrument-use-caption'),
-            style: const TextStyle(color: Color(0xFF333333), fontSize: 16),
+            style: const TextStyle(color: LxColors.text, fontSize: 16),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,

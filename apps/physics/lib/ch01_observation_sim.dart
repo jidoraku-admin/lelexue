@@ -146,7 +146,7 @@ class _ObservationSimViewState extends State<ObservationSimView>
                     left: 0,
                     right: 0,
                     bottom: 6,
-                    child: Container(height: 2, color: Colors.grey),
+                    child: Container(height: 2, color: LxColors.outline),
                   ),
                   Positioned(
                     left: left,

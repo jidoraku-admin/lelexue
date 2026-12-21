@@ -135,9 +135,9 @@ class _UnitAnimationState extends State<UnitAnimation> {
     final spec = widget.spec;
     final scene = spec.scenes[_index];
     final last = _index == spec.scenes.length - 1;
-    const ink = Color(0xFF333333);
+    const ink = LxColors.text;
     return Container(
-      color: const Color(0xFFFFF8EE),
+      color: LxColors.explainBg,
       padding: const EdgeInsets.all(12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -169,8 +169,8 @@ class _UnitAnimationState extends State<UnitAnimation> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: i <= _index
-                        ? const Color(0xFF5BA4D9)
-                        : const Color(0xFFE0E0E0),
+                        ? LxColors.subjectColor('chemistry')
+                        : LxColors.starOff,
                   ),
                 ),
             ],
@@ -180,7 +180,7 @@ class _UnitAnimationState extends State<UnitAnimation> {
               key: const Key('unit-anim-safety'),
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(6),
-              color: const Color(0xFFFFE0B2),
+              color: LxColors.explainBg,
               child: Text(spec.safetyText, style: const TextStyle(color: ink)),
             ),
           const SizedBox(height: 12),

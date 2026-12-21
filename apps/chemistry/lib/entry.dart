@@ -284,8 +284,9 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
         surfaceTintColor: LxColors.background,
         elevation: 0,
         scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: LxColors.text),
+        leading: LxIconButton(
+          icon: Icons.arrow_back_rounded,
+          tooltip: '返回',
           onPressed: widget.onExit,
         ),
       ),
@@ -647,6 +648,12 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 surfaceTintColor: LxColors.background,
                 elevation: 0,
                 scrolledUnderElevation: 0,
+                automaticallyImplyLeading: false,
+                leading: LxIconButton(
+                  icon: Icons.arrow_back_rounded,
+                  tooltip: '返回',
+                  onPressed: () => Navigator.of(ctx).maybePop(),
+                ),
               ),
               body: UnitAnimation(
                 spec: spec,
@@ -993,7 +1000,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             if (lesson.points.isNotEmpty)
               Text(
                 '${'★' * stars}${'☆' * (3 - stars)}',
-                style: const TextStyle(fontSize: 16, color: Color(0xFFB07A00)),
+                style: TextStyle(fontSize: 16, color: LxColors.sun),
                 key: Key('chem-lesson-${lesson.id}-stars'),
               ),
           ],

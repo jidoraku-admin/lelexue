@@ -2,6 +2,7 @@ import 'package:lelexue_chemistry/content/chemistry_edition.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/animation/animation.dart';
 import 'package:shared/animation/animation_impl.dart';
+import 'package:shared/widgets/widgets.dart';
 
 /// C1-08-m：向导烧杯状态机动画的资源键，学科只用键，经 S-12 封装播放（0023 第 5 条）。
 AnimationKey get guideBeakerKey => AnimationKey(chemistryAnimationKeyValue('c1.guide_beaker'));
@@ -171,7 +172,7 @@ class _GuideBeakerState extends State<GuideBeaker> {
       text = lines[0];
     }
     return Container(
-      color: const Color(0xFFFFF8EE),
+      color: LxColors.explainBg,
       padding: const EdgeInsets.all(12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -181,10 +182,10 @@ class _GuideBeakerState extends State<GuideBeaker> {
             width: 96,
             height: 96,
             alignment: Alignment.center,
-            color: const Color(0xFF5BA4D9),
+            color: LxColors.subjectColor('chemistry'),
             child: Text(
               '烧杯·${guideExpression[state]}',
-              style: const TextStyle(color: Color(0xFF1A1A1A)),
+              style: const TextStyle(color: LxColors.text),
             ),
           ),
           if (state == GuideState.cheer)
@@ -193,7 +194,7 @@ class _GuideBeakerState extends State<GuideBeaker> {
             Text(
               text,
               key: const Key('guide-bubble'),
-              style: const TextStyle(color: Color(0xFF333333), fontSize: 16),
+              style: const TextStyle(color: LxColors.text, fontSize: 16),
             ),
           if (state == GuideState.hint && heat)
             Container(
@@ -201,10 +202,10 @@ class _GuideBeakerState extends State<GuideBeaker> {
               width: double.infinity,
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.all(6),
-              color: const Color(0xFFFFE0B2),
+              color: LxColors.explainBg,
               child: const Text(
                 '安全提示：仅作示意，请在老师指导下实验',
-                style: TextStyle(color: Color(0xFF333333)),
+                style: TextStyle(color: LxColors.text),
               ),
             ),
         ],

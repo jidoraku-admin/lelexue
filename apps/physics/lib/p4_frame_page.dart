@@ -146,10 +146,14 @@ class _P4FramePageState extends State<P4FramePage> {
           d.text('pageTitle', {'unit': PhysicsCatalog.current.unit(1).title}),
         ),
         actions: [
-          TextButton(
-            key: const Key('concept-k3-open'),
-            onPressed: _openConcept,
-            child: Text(d.text('conceptOpen')),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            child: LxButton.secondary(
+              key: const Key('concept-k3-open'),
+              onPressed: _openConcept,
+              label: d.text('conceptOpen'),
+              expand: false,
+            ),
           ),
         ],
       ),
@@ -180,10 +184,10 @@ class _P4FramePageState extends State<P4FramePage> {
         for (var i = 0; i < q.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: FilledButton.tonal(
+            child: LxButton.secondary(
               key: Key('p4-option-$i'),
               onPressed: _answered ? null : () => _choose(i),
-              child: Text(q.options[i]),
+              label: q.options[i],
             ),
           ),
         const SizedBox(height: 4),

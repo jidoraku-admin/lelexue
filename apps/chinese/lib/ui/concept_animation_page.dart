@@ -2,7 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:shared/widgets/widgets.dart'
-    show ChoiceState, ChoiceTile, LessonScaffold, LxButton;
+    show ChoiceState, ChoiceTile, LessonScaffold, LxButton, LxColors;
 
 import '../data/concept_animations.dart';
 
@@ -28,8 +28,8 @@ class ConceptAnimationPage extends StatefulWidget {
   /// END 的「去试试」按钮；为空则只关闭本页。
   final VoidCallback? onTryIt;
 
-  static const Color captionColor = Color(0xFF333333);
-  static const Color captionBackground = Color(0xFFFFF8EE);
+  static const Color captionColor = LxColors.text;
+  static const Color captionBackground = LxColors.explainBg;
 
   @override
   State<ConceptAnimationPage> createState() => _ConceptAnimationPageState();
@@ -128,7 +128,7 @@ class _ConceptAnimationPageState extends State<ConceptAnimationPage>
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE8F3E4),
+                  color: LxColors.correctBg,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: TweenAnimationBuilder<double>(
@@ -263,10 +263,10 @@ class _AnimScene extends StatelessWidget {
                       height: 72,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFE9A8),
+                        color: LxColors.explainBg,
                         borderRadius: BorderRadius.circular(32),
                         border: Border.all(
-                          color: const Color(0xFFB8860B),
+                          color: LxColors.sun,
                           width: 2,
                         ),
                       ),
@@ -274,7 +274,7 @@ class _AnimScene extends StatelessWidget {
                         ch,
                         style: const TextStyle(
                           fontSize: 32,
-                          color: Color(0xFF333333),
+                          color: LxColors.text,
                         ),
                       ),
                     ),
@@ -284,10 +284,10 @@ class _AnimScene extends StatelessWidget {
                       height: 28,
                       decoration: BoxDecoration(
                         color: cardsLit
-                            ? const Color(0xFFFFF59D)
-                            : const Color(0xFFEEEEEE),
+                            ? LxColors.sun
+                            : LxColors.starOff,
                         borderRadius: BorderRadius.circular(6),
-                        border: Border.all(color: Colors.black26),
+                        border: Border.all(color: LxColors.outline),
                       ),
                     ),
                   ],

@@ -2,6 +2,7 @@
 // 灯只显示状态，不阻挡进入。
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LxColors;
 
 /// 汉字工坊挑战关完成的步骤名（进度键 `lesson<N>.workshop`）。
 const String chineseWorkshopStep = 'workshop';
@@ -40,7 +41,7 @@ class LessonLights extends StatelessWidget {
         Icon(
           on ? Icons.lightbulb : Icons.lightbulb_outline,
           size: 18,
-          color: on ? Colors.amber.shade700 : Colors.grey,
+          color: on ? LxColors.sun : LxColors.starOff,
         ),
         const SizedBox(width: 2),
         Text(label, style: const TextStyle(fontSize: 13)),

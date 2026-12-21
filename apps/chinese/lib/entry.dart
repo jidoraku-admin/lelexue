@@ -15,8 +15,11 @@ import 'package:shared/widgets/widgets.dart'
         ChoiceTile,
         LxButton,
         LxCard,
+        LxColors,
         LxEmptyState,
+        LxIconButton,
         LxSkeleton,
+        LxTheme,
         Mascot,
         MascotPose,
         SubjectBanner,
@@ -563,7 +566,19 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
           key: const ValueKey('unit-unlocked-toast'),
-          content: Text('第 $unit 单元全部通关，第 ${unit + 1} 单元已开放！'),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: LxColors.correctBg,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+            side: const BorderSide(color: LxColors.correct, width: 2),
+          ),
+          content: Text(
+            '第 $unit 单元全部通关，第 ${unit + 1} 单元已开放！',
+            style: const TextStyle(
+              color: LxColors.text,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ),
       );
     }
@@ -640,7 +655,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
             ? null
             : Text(
                 subtitle,
-                style: const TextStyle(fontSize: 13, color: Color(0xFF5B6478)),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: LxColors.textSecondary,
+                ),
               ));
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -668,8 +686,14 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 ),
               ),
               trailing == null
-                  ? const Icon(Icons.chevron_right)
-                  : Text(trailing, style: const TextStyle(fontSize: 14)),
+                  ? const Icon(Icons.chevron_right, color: LxColors.textSecondary)
+                  : Text(
+                      trailing,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: LxColors.textSecondary,
+                      ),
+                    ),
             ],
           ),
         ),
@@ -953,6 +977,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
       children: [
         Icon(
           done ? Icons.check_circle : Icons.radio_button_unchecked,
+          color: done ? LxColors.correct : LxColors.textSecondary,
           key: iconKey,
         ),
         const SizedBox(width: 8),
@@ -1112,8 +1137,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
       return Scaffold(
         appBar: lxAppBar(
           title: '乐乐学·语文',
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
+          leading: LxIconButton(
+            icon: Icons.arrow_back,
             tooltip: '返回',
             onPressed: widget.onExit,
           ),
@@ -1145,8 +1170,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
         child: Scaffold(
           appBar: lxAppBar(
             title: '乐乐学·语文',
-            leading: IconButton(
-              icon: const Icon(Icons.arrow_back),
+            leading: LxIconButton(
+              icon: Icons.arrow_back,
               tooltip: '返回',
               onPressed: widget.onExit,
             ),

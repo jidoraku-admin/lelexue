@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../data/speech_player.dart';
 import '../data/unit_repository.dart';
@@ -164,21 +165,19 @@ class _WordUnoPageState extends State<WordUnoPage> {
                 ),
                 const SizedBox(height: 8),
                 if (game.isWon)
-                  FilledButton(
+                  LxButton.primary(
+                    label: '再来一局',
                     onPressed: () => _newGame(unit),
-                    child: const Text('再来一局'),
                   )
                 else
                   Row(
                     children: [
                       Expanded(
-                        child: FilledButton.tonal(
+                        child: LxButton.secondary(
+                          label: game.drawPile.isEmpty
+                              ? '摸牌（洗回弃牌）'
+                              : '摸牌（剩 ${game.drawPile.length}）',
                           onPressed: game.canDraw ? _draw : null,
-                          child: Text(
-                            game.drawPile.isEmpty
-                                ? '摸牌（洗回弃牌）'
-                                : '摸牌（剩 ${game.drawPile.length}）',
-                          ),
                         ),
                       ),
                     ],
@@ -186,9 +185,9 @@ class _WordUnoPageState extends State<WordUnoPage> {
                 if (game.isStuck)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
-                    child: OutlinedButton(
+                    child: LxButton.secondary(
+                      label: '卡住了，重新发牌',
                       onPressed: () => _newGame(unit),
-                      child: const Text('卡住了，重新发牌'),
                     ),
                   ),
               ],

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 /// 短文判断界面组件（WBS 9.3，英语-41）。
 ///
@@ -39,15 +40,18 @@ class _PassageCardState extends State<PassageCard> {
         for (var i = 0; i < widget.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: OutlinedButton(
+            child: ChoiceTile(
               key: Key('ps-option-$i'),
-              onPressed: _chosen != null
+              subject: 'english',
+              label: widget.options[i],
+              state:
+                  _chosen == i ? ChoiceState.selected : ChoiceState.normal,
+              onTap: _chosen != null
                   ? null
                   : () {
                       setState(() => _chosen = i);
                       widget.onChoose(i);
                     },
-              child: Text(widget.options[i]),
             ),
           ),
       ],
