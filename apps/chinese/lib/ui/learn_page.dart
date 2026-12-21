@@ -70,7 +70,7 @@ class _LearnPageState extends State<LearnPage> {
         key: const ValueKey('learn-summary'),
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('本课要点', style: TextStyle(fontSize: 20)),
+          const Text('本课要点', style: TextStyle(fontSize: 20, color: LxColors.text)),
           const SizedBox(height: 12),
           for (final p in widget.lesson.keyPoints)
             Padding(
