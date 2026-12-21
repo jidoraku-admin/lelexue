@@ -1,0 +1,180 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../../content/experiment_models.dart';
+import '../../content/phenomenon_model.dart';
+
+/// C-R3 现象播放：先选预测 → 点「开始」逐幕看现象 → 对照预测。
+/// 不计时：每一幕由学生点「下一幕」，无自动倒计时；答错不扣分，只高亮差异并解释。
+/// 专用理由：共通暂无现象播放模板，本页为化学适配层，可上移。
+class PhenomenonPage extends StatefulWidget {
+  const PhenomenonPage({
+    super.key,
+    required this.experiment,
+    required this.scene,
+    this.onAnswered,
+  });
+
+  final PredictionExperiment experiment;
+  final PhenomenonScene scene;
+
+  /// 进入对照时回调（预测是否答对），由外层计分。
+  final void Function(bool correct)? onAnswered;
+
+  @override
+  State<PhenomenonPage> createState() => _PhenomenonPageState();
+}
+
+enum _Phase { predict, play, compare }
+
+class _PhenomenonPageState extends State<PhenomenonPage> {
+  late bool _safetyRead = !widget.experiment.needsSafetyGate;
+  _Phase _phase = _Phase.predict;
+  int? _selected;
+  int _frame = 0;
+
+  void _next() {
+    final last = widget.scene.scenes.length - 1;
+    setState(() {
+      if (_frame < last) {
+        _frame++;
+      } else {
+        _phase = _Phase.compare;
+        widget.onAnswered?.call(widget.experiment.isCorrect(_selected!));
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final e = widget.experiment;
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: '现象播放 ${e.id}',
+      onClose: () => Navigator.of(context).maybePop(),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: !_safetyRead
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    '安全提示：${e.safety}',
+                    key: const Key('safety-gate'),
+                    style: const TextStyle(color: LxColors.text),
+                  ),
+                  const SizedBox(height: 16),
+                  LxButton.primary(
+                    onPressed: () => setState(() => _safetyRead = true),
+                    label: '我读完了',
+                  ),
+                ],
+              )
+            : _content(e),
+      ),
+    );
+  }
+
+  Widget _content(PredictionExperiment e) {
+    final frames = widget.scene.scenes;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          e.setup,
+          style: const TextStyle(fontSize: 18, color: LxColors.text),
+        ),
+        const SizedBox(height: 12),
+        for (var i = 0; i < e.options.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: ChoiceTile(
+              subject: 'chemistry',
+              label: e.options[i],
+              state: _phase == _Phase.compare && e.isCorrect(i)
+                  ? ChoiceState.correct
+                  : i == _selected
+                  ? ChoiceState.selected
+                  : ChoiceState.normal,
+              onTap: _phase == _Phase.predict
+                  ? () => setState(() => _selected = i)
+                  : null,
+            ),
+          ),
+        if (_phase == _Phase.predict)
+          LxButton.primary(
+            key: const Key('phenomenon-start'),
+            onPressed: _selected == null
+                ? null
+                : () => setState(() => _phase = _Phase.play),
+            label: '开始看现象',
+          ),
+        if (_phase != _Phase.predict) _stage(frames[_frame]),
+        if (_phase == _Phase.play) ...[
+          const SizedBox(height: 8),
+          LxButton.primary(
+            key: const Key('phenomenon-next'),
+            onPressed: _next,
+            label: _frame < frames.length - 1 ? '下一幕' : '对照预测',
+          ),
+        ],
+        if (_phase == _Phase.compare) ..._compare(e),
+        const SizedBox(height: 12),
+        const Text(
+          '仅作教材实验示意，不在家操作',
+          style: TextStyle(color: LxColors.text),
+        ),
+      ],
+    );
+  }
+
+  Widget _stage(PhenomenonFrame f) => Container(
+    key: const Key('phenomenon-stage'),
+    margin: const EdgeInsets.only(top: 8),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      border: Border.all(color: LxColors.textSecondary),
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final l in f.layers)
+              Text(
+                '［$l］',
+                style: const TextStyle(color: LxColors.textSecondary),
+              ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Text(
+          f.caption,
+          key: const Key('phenomenon-caption'),
+          style: const TextStyle(color: LxColors.text),
+        ),
+      ],
+    ),
+  );
+
+  List<Widget> _compare(PredictionExperiment e) {
+    final ok = e.isCorrect(_selected!);
+    return [
+      const SizedBox(height: 8),
+      Text(
+        ok ? '你的预测和现象一致。' : '和你的预测不太一样，再对照看看：${e.options[e.answerIndex]}',
+        key: const Key('prediction-result'),
+        style: const TextStyle(
+          fontWeight: FontWeight.bold,
+          color: LxColors.text,
+        ),
+      ),
+      const SizedBox(height: 4),
+      Text(e.explain, style: const TextStyle(color: LxColors.text)),
+      const SizedBox(height: 8),
+      const RestHintBar(message: '这一组完成了，休息一下再继续吧，进度已保存。'),
+    ];
+  }
+}
