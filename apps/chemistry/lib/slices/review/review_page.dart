@@ -104,6 +104,7 @@ class _ReviewPageState extends State<ReviewPage> {
                 Text(
                   '向导：$guideWrongLine',
                   key: const Key('review-guide-wrong'),
+                  style: const TextStyle(color: LxColors.textSecondary),
                 ),
               ],
               const SizedBox(height: 16),

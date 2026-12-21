@@ -157,10 +157,10 @@ class _ReviewPageState extends State<ReviewPage> {
         for (var i = 0; i < item.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: FilledButton.tonal(
+            child: LxButton.secondary(
               key: Key('review-option-$i'),
               onPressed: chosen != null ? null : () => _choose(i),
-              child: Text(item.options[i]),
+              label: item.options[i],
             ),
           ),
         if (chosen != null)
@@ -277,7 +277,7 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
         for (var i = 0; i < item.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: FilledButton.tonal(
+            child: LxButton.secondary(
               key: Key('recycle-option-$i'),
               onPressed: chosen != null
                   ? null
@@ -285,7 +285,7 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
                       _chosen = i;
                       if (item.judgeChoice(i)) _right++;
                     }),
-              child: Text(item.options[i]),
+              label: item.options[i],
             ),
           ),
         if (chosen != null)
