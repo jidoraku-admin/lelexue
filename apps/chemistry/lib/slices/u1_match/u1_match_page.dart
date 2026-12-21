@@ -177,10 +177,10 @@ class _U1MatchPageState extends State<U1MatchPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('向导提醒：$guideSafetyLine', key: const Key('guide-safety')),
+          Text('向导提醒：$guideSafetyLine', key: const Key('guide-safety'), style: const TextStyle(color: LxColors.text)),
           const SizedBox(height: 12),
           if (_roundIndex == 0) ...[
-            Text('向导：$guideOpeningLine', key: const Key('guide-opening')),
+            Text('向导：$guideOpeningLine', key: const Key('guide-opening'), style: const TextStyle(color: LxColors.text)),
             const SizedBox(height: 12),
           ],
           Text(
@@ -205,10 +205,10 @@ class _U1MatchPageState extends State<U1MatchPage> {
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
-            Text(judgement!.explanation, key: const Key('match-explanation')),
+            Text(judgement!.explanation, key: const Key('match-explanation'), style: const TextStyle(color: LxColors.text)),
             if (!lastCorrect) ...[
               const SizedBox(height: 4),
-              Text('向导：$guideMatchWrongLine', key: const Key('guide-wrong')),
+              Text('向导：$guideMatchWrongLine', key: const Key('guide-wrong'), style: const TextStyle(color: LxColors.text)),
             ],
             const SizedBox(height: 12),
           ],
@@ -279,7 +279,7 @@ class _U1MatchPageState extends State<U1MatchPage> {
         const SizedBox(height: 8),
         Text('本次新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）', style: const TextStyle(color: LxColors.text)),
         const SizedBox(height: 12),
-        Text('向导：$guideClearedLine', key: const Key('guide-cleared')),
+        Text('向导：$guideClearedLine', key: const Key('guide-cleared'), style: const TextStyle(color: LxColors.text)),
         const Spacer(),
         LxButton.primary(
           onPressed: () => Navigator.of(context).maybePop(),
