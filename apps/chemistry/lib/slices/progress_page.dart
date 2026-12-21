@@ -83,10 +83,16 @@ class ProgressPage extends StatelessWidget {
               persistent
                   ? '进度依据掌握事件（答题达到掌握标准），不依据学习时长。进度保存在本机，下次打开仍在。'
                   : '进度依据掌握事件（答题达到掌握标准），不依据学习时长。',
-              style: const TextStyle(fontSize: 14),
+              style: const TextStyle(
+                fontSize: 14,
+                color: LxColors.textSecondary,
+              ),
             ),
             const SizedBox(height: 8),
-            const Text('这是虚拟实验，不替代课堂与实验室操作。', style: TextStyle(fontSize: 14)),
+            const Text(
+              '这是虚拟实验，不替代课堂与实验室操作。',
+              style: TextStyle(fontSize: 14, color: LxColors.textSecondary),
+            ),
           ],
         ),
       ),
@@ -110,7 +116,10 @@ class _KnowledgePointRow extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(kp.title, style: const TextStyle(fontSize: 16)),
+        Text(
+          kp.title,
+          style: const TextStyle(fontSize: 16, color: LxColors.text),
+        ),
         const SizedBox(height: 4),
         Wrap(
           spacing: 8,
@@ -119,7 +128,10 @@ class _KnowledgePointRow extends StatelessWidget {
             for (final level in const [1, 2, 3])
               Text(
                 '${_levelLabel[level]}：${_statusOf(level)}',
-                style: const TextStyle(fontSize: 14),
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: LxColors.textSecondary,
+                ),
               ),
           ],
         ),

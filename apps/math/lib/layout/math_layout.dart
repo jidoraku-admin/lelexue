@@ -1,7 +1,8 @@
 // 数学统一布局（MA-44-b，五科口径）：宽屏内容区最大宽 840 居中；
 // 目录/课/关卡入口用左对齐卡片；作答按钮高≥48、字号≥18，手机单列、宽屏两列。
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxCard, LxColors;
+import 'package:shared/widgets/widgets.dart'
+    show LessonScaffold, LxCard, LxColors, LxTheme;
 
 /// 视觉 v2 顶栏：v2 底色、无阴影与滚动着色、标题加粗用 v2 文字色。
 AppBar mathAppBar(String title) => AppBar(
@@ -13,6 +14,19 @@ AppBar mathAppBar(String title) => AppBar(
   surfaceTintColor: LxColors.background,
   elevation: 0,
   scrolledUnderElevation: 0,
+);
+
+/// 视觉 v2 提示条：圆角、v2 文字色底，不用默认灰黑方条。
+SnackBar mathToast(String text, {Key? key}) => SnackBar(
+  key: key,
+  content: Text(
+    text,
+    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+  ),
+  backgroundColor: LxColors.text,
+  shape: RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(LxTheme.cardRadius / 2),
+  ),
 );
 
 const double mathMaxContentWidth = 840;
@@ -166,8 +180,8 @@ class MathOptionGrid extends StatelessWidget {
 
 /// 题目数据加载中/失败时的 v2 外框（MA-50-b）：共通 LessonScaffold，不再裸 Center。
 Widget mathLoadFrame(BuildContext context, Widget body) => LessonScaffold(
-      subject: 'math',
-      title: '加载题目',
-      onClose: () => Navigator.of(context).maybePop(),
-      body: body,
-    );
+  subject: 'math',
+  title: '加载题目',
+  onClose: () => Navigator.of(context).maybePop(),
+  body: body,
+);

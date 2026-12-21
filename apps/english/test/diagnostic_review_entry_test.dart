@@ -10,6 +10,7 @@ import 'package:lelexue_english/ui/diagnostic_report_page.dart';
 import 'package:lelexue_english/ui/review_hub_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared/widgets/widgets.dart';
 
 final _qs = [
   for (var i = 0; i < 4; i++)
@@ -73,7 +74,7 @@ void main() {
     expect(find.byType(ReviewHubPage), findsOneWidget);
     expect(find.byKey(const Key('review-card')), findsOneWidget);
     // 新档案没有错题、没有补救清单：补测与弱点关按钮不可点。
-    final retest = tester.widget<ButtonStyleButton>(
+    final retest = tester.widget<LxButton>(
       find.byKey(const Key('open-retest')),
     );
     expect(retest.onPressed, isNull);
