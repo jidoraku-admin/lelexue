@@ -763,24 +763,15 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     if (!isStray &&
         !lessonUnlocked(lesson, unitQs, _scoring, unlockAll: gate.unlockAll)) {
       return [
+        // 未开放的课：共通 UnitTile 锁定态（视觉 v2 §5.4）。
         Padding(
           padding: const EdgeInsets.only(top: 8, bottom: 4),
-          child: Row(
-            children: [
-              const Icon(Icons.lock_rounded, color: LxColors.textSecondary),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  lesson.title,
-                  key: Key('chem-lesson-${lesson.id}'),
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
-                    color: LxColors.text,
-                  ),
-                ),
-              ),
-            ],
+          child: UnitTile(
+            key: Key('chem-lesson-${lesson.id}'),
+            subject: 'chemistry',
+            title: lesson.title,
+            status: UnitStatus.locked,
+            onTap: null,
           ),
         ),
         Padding(
