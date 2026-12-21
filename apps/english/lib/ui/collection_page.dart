@@ -120,11 +120,16 @@ class _CollectionPageState extends State<CollectionPage> {
           LxCard(
             padding: EdgeInsets.zero,
             child: ListTile(
-              leading: Icon(switch (c.state) {
-                AlbumCardState.locked => Icons.lock,
-                AlbumCardState.lineArt => Icons.brush,
-                AlbumCardState.color => Icons.palette,
-              }),
+              leading: Icon(
+                switch (c.state) {
+                  AlbumCardState.locked => Icons.lock,
+                  AlbumCardState.lineArt => Icons.brush,
+                  AlbumCardState.color => Icons.palette,
+                },
+                color: c.state == AlbumCardState.locked
+                    ? LxColors.textSecondary
+                    : LxColors.subjectColor('english'),
+              ),
               title: Text(c.name),
               subtitle: Text(switch (c.state) {
                 AlbumCardState.locked => '未点亮',
@@ -168,6 +173,9 @@ class _CollectionPageState extends State<CollectionPage> {
             child: ListTile(
               leading: Icon(
                 owned.contains(e.key) ? Icons.home_work : Icons.lock_outline,
+                color: owned.contains(e.key)
+                    ? LxColors.subjectColor('english')
+                    : LxColors.textSecondary,
               ),
               title: Text(e.value),
               subtitle: Text(owned.contains(e.key) ? '已拥有' : '未获得'),
@@ -238,6 +246,9 @@ class _CollectionPageState extends State<CollectionPage> {
             child: ListTile(
               leading: Icon(
                 owned.contains(p.id) ? Icons.bolt : Icons.lock_outline,
+                color: owned.contains(p.id)
+                    ? LxColors.subjectColor('english')
+                    : LxColors.textSecondary,
               ),
               title: Text(p.name),
               subtitle: Text(owned.contains(p.id) ? '已获得' : '2★ 后获得'),
