@@ -1,6 +1,7 @@
 import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'lx_loading_view.dart';
 
 import '../domain/gate_round.dart';
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
@@ -75,7 +76,7 @@ class _GatePageState extends State<GatePage> {
     return Scaffold(
       appBar: AppBar(title: const Text('机关门')),
       body: !_loaded
-          ? const Center(child: CircularProgressIndicator())
+          ? const LxLoadingView()
           : r!.questions.isEmpty
           ? const Center(key: Key('gate-empty'), child: Text('这个单元暂时没有机关门'))
           : r.finished

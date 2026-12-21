@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'lx_loading_view.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/dictation_store.dart';
@@ -104,7 +105,7 @@ class _DictationPageState extends State<DictationPage> {
     final s = _session;
     Widget body;
     if (!_ready) {
-      body = const Center(child: CircularProgressIndicator());
+      body = const LxLoadingView();
     } else if (s == null) {
       body = const Center(child: Text('这个单元暂时没有可听写的内容。'));
     } else if (s.done) {

@@ -1,6 +1,7 @@
 import '../data/english_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'lx_loading_view.dart';
 
 import '../data/speech_player.dart';
 import '../domain/judge_listen_choose.dart' show JudgeVerdict;
@@ -77,7 +78,7 @@ class _TreasurePageState extends State<TreasurePage> {
     return Scaffold(
       appBar: AppBar(title: const Text('寻宝配对')),
       body: !_loaded
-          ? const Center(child: CircularProgressIndicator())
+          ? const LxLoadingView()
           : r!.questions.isEmpty
           ? const Center(key: Key('treasure-empty'), child: Text('这个单元暂时没有宝藏'))
           : r.finished
