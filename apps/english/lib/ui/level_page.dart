@@ -424,11 +424,10 @@ class _LevelPageState extends State<LevelPage> {
             ),
           if (run.feedback != null && !run.lastCorrect) _wrongCards(q),
           if (_canUseHint)
-            OutlinedButton.icon(
+            LxButton.secondary(
               key: const ValueKey('use-hint'),
+              label: '看提示（本题最多 1★）',
               onPressed: () => setState(run.useHint),
-              icon: const Icon(Icons.lightbulb_outline),
-              label: const Text('看提示（本题最多 1★）'),
             ),
           if (run.assistedHint && !run.hintUsedOnCurrent)
             const Padding(
@@ -451,11 +450,10 @@ class _LevelPageState extends State<LevelPage> {
               child: Text('提示：${q.hint}'),
             ),
           if (_canUseCard)
-            OutlinedButton.icon(
+            LxButton.secondary(
               key: const ValueKey('use-skill-card'),
+              label: '使用技能卡（本题不计星）',
               onPressed: () => setState(run.useSkillCard),
-              icon: const Icon(Icons.style),
-              label: const Text('使用技能卡（本题不计星）'),
             ),
           if (run.cardUsedOnCurrent)
             Container(
