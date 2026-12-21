@@ -221,13 +221,7 @@ class _CardView extends StatelessWidget {
           decoration: decoration.copyWith(
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: LxColors.tileEdge, width: 2),
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.black26,
-                blurRadius: 4,
-                offset: Offset(0, 2),
-              ),
-            ],
+            boxShadow: LxColors.cardShadow,
           ),
           padding: const EdgeInsets.all(6),
           child: showFace
