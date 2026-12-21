@@ -51,6 +51,7 @@
       {"kind": "drop2", "label": "U1 下落选择 应用 物理变化与化学变化（2★）", "introTitle": "U1 性质与变化 讲解", "title": "U1 下落选择 应用 物理变化与化学变化"}
     ]},
     {"id": "u01.l2", "title": "课题2 化学实验与科学探究", "kind": "lesson", "points": ["u01.k002"], "plays": ["S1-1"], "entries": [
+      {"kind": "labbench", "label": "U1 实验台 给试管里的液体加热", "page": "bench-u01-heat-liquid"},
       {"kind": "match", "label": "U1 仪器配对 仪器与用途", "introTitle": "U1 仪器用途 讲解"},
       {"kind": "safety", "label": "U1 安全讲解"}
     ]},
