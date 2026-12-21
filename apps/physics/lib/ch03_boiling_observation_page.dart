@@ -60,13 +60,12 @@ class _Ch03BoilingObservationPageState
   @override
   Widget build(BuildContext context) {
     final obs = _obs;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          obs?.text('title', {'unit': PhysicsCatalog.current.unit(3).title}) ??
+    return LessonScaffold(
+      subject: 'physics',
+      title: obs?.text('title', {'unit': PhysicsCatalog.current.unit(3).title}) ??
               PhysicsCatalog.current.unit(3).title,
-        ),
-      ),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: _error != null
           ? const Center(child: LevelLoadFailedText())
           : obs == null
