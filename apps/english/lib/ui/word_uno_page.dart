@@ -249,10 +249,10 @@ class _CardTile extends StatelessWidget {
     );
   }
 
-  static Color _colorFor(int i) => const [
-    Color(0xFFE53935),
-    Color(0xFF1E88E5),
-    Color(0xFF43A047),
-    Color(0xFFFB8C00),
+  static Color _colorFor(int i) => [
+    LxColors.error,
+    LxColors.gradientOf('english').last,
+    LxColors.correct,
+    LxColors.brandEdge,
   ][i];
 }
