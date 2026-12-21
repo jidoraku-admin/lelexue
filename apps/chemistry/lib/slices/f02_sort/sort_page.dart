@@ -70,7 +70,10 @@ class _SortPageState extends State<SortPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('安全提示：${q.safety}'),
+              Text(
+                '安全提示：${q.safety}',
+                style: const TextStyle(color: LxColors.text),
+              ),
               const SizedBox(height: 16),
               LxButton.primary(
                 onPressed: () => setState(() => _ready = true),
@@ -92,7 +95,11 @@ class _SortPageState extends State<SortPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SortOrderView(engine: _engine, onSubmitted: (_) => setState(() {})),
-            if (_tip != null) Text('安全提示：$_tip'),
+            if (_tip != null)
+              Text(
+                '安全提示：$_tip',
+                style: const TextStyle(color: LxColors.text),
+              ),
             if (_result != null)
               _passed
                   ? FeedbackSheet.correct(message: _result!)
