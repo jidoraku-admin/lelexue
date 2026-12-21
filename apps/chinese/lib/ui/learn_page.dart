@@ -274,7 +274,7 @@ class KnowledgeCardBookPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(l.title, style: const TextStyle(fontSize: 18, color: LxColors.text)),
-                        for (final p in l.keyPoints) Text('• $p'),
+                        for (final p in l.keyPoints) Text('• $p', style: const TextStyle(color: LxColors.text)),
                       ],
                     ),
                   ),
