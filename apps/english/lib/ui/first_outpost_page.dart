@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/choose_question.dart';
 import '../domain/first_outpost.dart';
@@ -79,10 +80,11 @@ class _FirstOutpostPageState extends State<FirstOutpostPage> {
         for (final i in s.visibleOptions)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: OutlinedButton(
+            child: ChoiceTile(
               key: Key('fo-option-$i'),
-              onPressed: () => _choose(i),
-              child: Text(q.options[i]),
+              subject: 'english',
+              label: q.options[i],
+              onTap: () => _choose(i),
             ),
           ),
       ],
