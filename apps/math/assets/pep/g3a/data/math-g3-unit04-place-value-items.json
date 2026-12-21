@@ -1,0 +1,17 @@
+{
+  "_meta": {
+    "format": "math.build variant=place_value（S-64-a 试点；要求页 apps/math/docs/round2/briefs/r01-digit-place-regroup.md）",
+    "note": "原创题面，不复制教材原文；数位下标个位为 0；blocksPerPlace＝被乘数各位，target＝积的各位，carryPlaces＝需要满十换一的数位；status=draft，发布需真人题库审核（0016）"
+  },
+  "groupSize": 5,
+  "items": [
+    {"id": "math.g3.v1.u04.pv001", "itemType": "math.build", "variant": "place_value", "knowledgePoint": "math.g3.v1.u04.k003", "prompt": "每盘 6 个果子，摆 3 盘，一共几个？个位够十个时，拿十块去换一块十位。", "multiplicand": 6, "multiplier": 3, "blocksPerPlace": [6], "carryPlaces": [0], "target": [8, 1], "hint": "个位满十块，就换成一根十位条。"},
+    {"id": "math.g3.v1.u04.pv002", "itemType": "math.build", "variant": "place_value", "knowledgePoint": "math.g3.v1.u04.k002", "prompt": "一排 23 个座位，摆 3 排。这次需要换吗？", "multiplicand": 23, "multiplier": 3, "blocksPerPlace": [3, 2], "carryPlaces": [], "target": [9, 6], "hint": "每一位都不满十，就不用换。"},
+    {"id": "math.g3.v1.u04.pv003", "itemType": "math.build", "variant": "place_value", "knowledgePoint": "math.g3.v1.u04.k001", "prompt": "每袋 30 颗糖，4 袋一共多少颗？", "multiplicand": 30, "multiplier": 4, "blocksPerPlace": [0, 3], "carryPlaces": [1], "target": [0, 2, 1], "hint": "个位是 0，一块也不用摆；看看十位够不够十。"},
+    {"id": "math.g3.v1.u04.pv004", "itemType": "math.build", "variant": "place_value", "knowledgePoint": "math.g3.v1.u04.k004", "prompt": "每箱 36 本书，7 箱一共多少本？换完个位，再看十位。", "multiplicand": 36, "multiplier": 7, "blocksPerPlace": [6, 3], "carryPlaces": [0, 1], "target": [2, 5, 2], "hint": "个位换出来的十位块，也要算进十位里。"},
+    {"id": "math.g3.v1.u04.pv005", "itemType": "math.build", "variant": "place_value", "knowledgePoint": "math.g3.v1.u04.k009", "prompt": "一个书包 48 元，买 5 个要付多少元？", "multiplicand": 48, "multiplier": 5, "blocksPerPlace": [8, 4], "carryPlaces": [0, 1], "target": [0, 4, 2], "hint": "个位可能要换好几次，每次拿十块。"},
+    {"id": "math.g3.v1.u04.pv006", "itemType": "math.build", "variant": "place_value", "knowledgePoint": "math.g3.v1.u04.k007", "prompt": "每卷 608 张贴纸，3 卷一共多少张？十位是 0，看看它会不会变。", "multiplicand": 608, "multiplier": 3, "blocksPerPlace": [8, 0, 6], "carryPlaces": [0, 2], "target": [4, 2, 8, 1], "hint": "十位虽然是 0，个位换来的块会放到十位。"},
+    {"id": "math.g3.v1.u04.pv007", "itemType": "math.build", "variant": "place_value", "knowledgePoint": "math.g3.v1.u04.k005", "prompt": "一盒积木 467 块，3 盒一共多少块？", "multiplicand": 467, "multiplier": 3, "blocksPerPlace": [7, 6, 4], "carryPlaces": [0, 1, 2], "target": [1, 0, 4, 1], "hint": "从个位开始，一位一位换。"},
+    {"id": "math.g3.v1.u04.pv008", "itemType": "math.build", "variant": "place_value", "knowledgePoint": "math.g3.v1.u04.k006", "prompt": "空盘子里有 0 个果子，摆 5 盘，一共几个？", "multiplicand": 0, "multiplier": 5, "blocksPerPlace": [0], "carryPlaces": [], "target": [0], "hint": "每盘一个也没有，摆几盘都是 0。"}
+  ]
+}
