@@ -49,10 +49,10 @@ class _LearnCardsPageState extends State<LearnCardsPage> {
           Text('词汇卡', style: h),
           Align(
             alignment: Alignment.centerLeft,
-            child: TextButton.icon(
+            child: LxButton.secondary(
               key: const Key('read-along-entry'),
-              icon: const Icon(Icons.mic),
-              label: const Text('跟读练习'),
+              expand: false,
+              label: '跟读练习',
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => ReadAlongPage(
