@@ -220,7 +220,7 @@ class _CardView extends StatelessWidget {
           duration: const Duration(milliseconds: 250),
           decoration: decoration.copyWith(
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: scheme.outline.withValues(alpha: 0.5)),
+            border: Border.all(color: LxColors.tileEdge, width: 2),
             boxShadow: const [
               BoxShadow(
                 color: Colors.black26,

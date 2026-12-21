@@ -672,7 +672,7 @@ class _Dialogue extends StatelessWidget {
                     topRight: Radius.circular(16),
                     bottomRight: Radius.circular(16),
                   ),
-                  border: Border.all(color: theme.colorScheme.outline),
+                  border: Border.all(color: LxColors.tileEdge, width: 2),
                 ),
                 child: Row(
                   children: [
