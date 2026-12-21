@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import 'package:lelexue_english/domain/guardian_consent.dart';
 import 'package:lelexue_english/ui/guardian_consent_page.dart';
@@ -17,7 +18,7 @@ void main() {
         ),
       ),
     );
-    final b = t.widget<ElevatedButton>(find.byKey(const Key('consentSubmit')));
+    final b = t.widget<LxButton>(find.byKey(const Key('consentSubmit')));
     expect(b.onPressed, isNull);
   });
 
