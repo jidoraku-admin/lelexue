@@ -89,10 +89,10 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('向导提醒：$guideSafetyLine', key: const Key('guide-safety')),
+        Text('向导提醒：$guideSafetyLine', key: const Key('guide-safety'), style: const TextStyle(color: LxColors.text)),
         const SizedBox(height: 12),
         if (_index == 0) ...[
-          Text('向导：$guideOpeningLine', key: const Key('guide-opening')),
+          Text('向导：$guideOpeningLine', key: const Key('guide-opening'), style: const TextStyle(color: LxColors.text)),
           const SizedBox(height: 12),
         ],
         Expanded(
@@ -150,7 +150,7 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 4),
-          Text(q.explanation, key: const Key('drop-explanation')),
+          Text(q.explanation, key: const Key('drop-explanation'), style: const TextStyle(color: LxColors.text)),
           if (_chosen != q.answerIndex) ...[
             const SizedBox(height: 4),
             Text(
@@ -179,7 +179,7 @@ class _U1DropSelectPageState extends State<U1DropSelectPage> {
         const SizedBox(height: 8),
         Text('本轮新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）', style: const TextStyle(color: LxColors.text)),
         const SizedBox(height: 12),
-        Text('向导：$guideClearedLine', key: const Key('guide-cleared')),
+        Text('向导：$guideClearedLine', key: const Key('guide-cleared'), style: const TextStyle(color: LxColors.text)),
         const Spacer(),
         LxButton.primary(
           onPressed: () => Navigator.of(context).maybePop(),
