@@ -137,10 +137,11 @@ class _StoryPlayerPageState extends State<StoryPlayerPage> {
         title: Text(widget.title ?? (p == null ? '故事' : p.segment.title)),
         actions: [
           if (p != null && !p.isFinished)
-            TextButton(
+            LxButton.secondary(
               key: const Key('story-skip-all'),
               onPressed: () => _advance(p.skipAll),
-              child: const Text('跳过'),
+              label: '跳过',
+              expand: false,
             ),
         ],
       ),
