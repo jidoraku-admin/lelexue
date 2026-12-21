@@ -349,7 +349,7 @@ class _ScenePainter extends CustomPainter {
       ),
       leaf,
     );
-    final eye = Paint()..color = const Color(0xFF333333);
+    final eye = Paint()..color = LxColors.text;
     canvas.drawCircle(Offset(cx - r * 0.35, cy - r * 0.1), r * 0.1, eye);
     canvas.drawCircle(Offset(cx + r * 0.35, cy - r * 0.1), r * 0.1, eye);
   }

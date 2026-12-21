@@ -107,15 +107,24 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
           children: [
             Text(
               widget.question,
-              style: Theme.of(context).textTheme.titleLarge,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w600,
+                color: LxColors.text,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
               '还可以试 ${_engine.lives} 次，已找到 ${_engine.caughtCount}/${widget.config.targets.length}',
               key: const ValueKey('pick-status'),
+              style: const TextStyle(color: LxColors.textSecondary),
             ),
-            Text(_feedback, key: const ValueKey('pick-feedback')),
+            Text(
+              _feedback,
+              key: const ValueKey('pick-feedback'),
+              style: const TextStyle(color: LxColors.text),
+            ),
             if (_wrongNow && !_engine.finished) const BackToLearnButton(kind: 'char'),
             const SizedBox(height: 12),
             Expanded(
@@ -197,11 +206,19 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(_engine.won ? '全部找到，太棒了！' : '没关系，先看一看讲解，再来一次'),
+        Text(
+          _engine.won ? '全部找到，太棒了！' : '没关系，先看一看讲解，再来一次',
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: _engine.won ? LxColors.correct : LxColors.text,
+          ),
+        ),
         if (_engine.won)
           Text(
             _streak.summary(widget.config.targets.length),
             key: const ValueKey('session-summary'),
+            style: const TextStyle(color: LxColors.textSecondary),
           ),
         const SizedBox(height: 12),
         if (!_engine.won) ...[
