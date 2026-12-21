@@ -30,6 +30,9 @@ void main() {
     SpeedTrend prediction,
     AnimationService service,
   ) async {
+    tester.view.physicalSize = const Size(800, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(host(s, service));
     // 预测前：看不到调节与模拟，也不能对照。
     expect(find.byKey(const Key('obs-slider')), findsNothing);
@@ -43,9 +46,7 @@ void main() {
 
     // 只看过一档不能对照。
     expect(
-      tester
-          .widget<LxButton>(find.byKey(const Key('obs-compare')))
-          .onPressed,
+      tester.widget<LxButton>(find.byKey(const Key('obs-compare'))).onPressed,
       isNull,
     );
 
@@ -102,6 +103,9 @@ void main() {
     });
 
     testWidgets('系统减少动画：点播放直接到终点', (tester) async {
+      tester.view.physicalSize = const Size(800, 4000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       final s = scenarios.first;
       await tester.pumpWidget(
         MediaQuery(

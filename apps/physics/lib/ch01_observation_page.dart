@@ -127,10 +127,11 @@ class _Ch01ObservationPageState extends State<Ch01ObservationPage> {
         children: children,
       );
     }
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(1).chapterLabel}${_t('titleSuffix')}'),
-      ),
+    return LessonScaffold(
+      subject: 'physics',
+      title: '${PhysicsCatalog.current.unit(1).chapterLabel}${_t('titleSuffix')}',
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(padding: const EdgeInsets.all(16), children: children),
     );
   }

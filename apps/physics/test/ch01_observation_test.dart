@@ -105,16 +105,22 @@ void main() {
   });
 
   group('观测关页面', () {
-    Future<void> pump(WidgetTester tester) => tester.pumpWidget(
-      MaterialApp(
-        home: Ch01ObservationPage(
-          scenario: ObservationScenario.parse(_fixture),
-          ui: parseObservationUi(
-            File('assets/pep/g8a/data/ch01_observation.json').readAsStringSync(),
+    Future<void> pump(WidgetTester tester) {
+      tester.view.physicalSize = const Size(800, 4000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      return tester.pumpWidget(
+        MaterialApp(
+          home: Ch01ObservationPage(
+            scenario: ObservationScenario.parse(_fixture),
+            ui: parseObservationUi(
+              File('assets/pep/g8a/data/ch01_observation.json')
+                  .readAsStringSync(),
+            ),
           ),
         ),
-      ),
-    );
+      );
+    }
 
     testWidgets('先预测才出现调节与对照；调过两档后才可对照', (tester) async {
       await pump(tester);
@@ -122,9 +128,7 @@ void main() {
       await tester.tap(find.byKey(const Key('obs-predict-faster')));
       await tester.pump();
       expect(find.byKey(const Key('obs-slider')), findsOneWidget);
-      var btn = tester.widget<LxButton>(
-        find.byKey(const Key('obs-compare')),
-      );
+      var btn = tester.widget<LxButton>(find.byKey(const Key('obs-compare')));
       expect(btn.onPressed, isNull);
 
       final slider = tester.widget<Slider>(find.byKey(const Key('obs-slider')));
