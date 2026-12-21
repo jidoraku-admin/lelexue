@@ -129,9 +129,14 @@ class _WorkshopPageState extends State<WorkshopPage> {
                     Text(
                       '已完成 ${s.solvedCount} / ${s.total}',
                       key: const ValueKey('workshop-progress'),
+                      style: const TextStyle(color: LxColors.text),
                     ),
                     const SizedBox(height: 4),
-                    Text(_feedback, key: const ValueKey('workshop-feedback')),
+                    Text(
+                      _feedback,
+                      key: const ValueKey('workshop-feedback'),
+                      style: const TextStyle(color: LxColors.text),
+                    ),
                     const SizedBox(height: 24),
                     if (q != null) ...[
                       Text(

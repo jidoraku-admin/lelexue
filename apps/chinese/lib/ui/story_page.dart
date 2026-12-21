@@ -132,6 +132,7 @@ class _StoryPageState extends State<StoryPage> {
             Text(
               '${_index + 1} / ${lines.length}',
               key: const ValueKey('story-progress'),
+              style: const TextStyle(color: LxColors.text),
             ),
             const SizedBox(height: 12),
             // 配图（CH-03-e、CH-50）：第 N 章第 k 句对应 art/story/chN/N-k.svg。
