@@ -274,7 +274,7 @@ class LevelUpPainter extends CustomPainter {
       size.width * 0.7,
       12,
     );
-    canvas.drawRect(bar, Paint()..color = const Color(0xFF3C7882));
+    canvas.drawRect(bar, Paint()..color = LxColors.gradientOf('math').last);
     canvas.drawRect(
       Rect.fromLTWH(bar.left, bar.top, bar.width * fill, bar.height),
       Paint()..color = LxColors.subjectColor('math'),

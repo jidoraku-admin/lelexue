@@ -20,7 +20,7 @@ Duration shishiHoldOf(ShishiState s) => switch (s) {
   ShishiState.wrong => const Duration(milliseconds: 2500),
 };
 
-const Color _lampDim = Color(0xFF3C7882);
+final Color _lampDim = LxColors.gradientOf('math').last;
 
 Color shishiLampColor(ShishiState s) => switch (s) {
   ShishiState.idle => LxColors.subjectColor('math'),

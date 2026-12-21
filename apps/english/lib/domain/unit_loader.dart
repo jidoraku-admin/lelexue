@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:shared/story_film/story_film_all.dart';
+
 import 'knowledge_points.dart';
 import 'unit.dart';
 
@@ -114,6 +116,7 @@ class UnitLoader {
         for (final l in (json['lessons'] as List? ?? const []))
           LessonDef.fromJson(l as Map<String, dynamic>),
       ],
+      storyFilm: StoryFilm.tryFromJson(json['storyFilm']),
     );
   }
 
