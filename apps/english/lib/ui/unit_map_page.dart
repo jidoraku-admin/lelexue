@@ -683,7 +683,7 @@ class _LevelTile extends StatelessWidget {
                 Icon(
                   Icons.star,
                   size: 18,
-                  color: s <= stars ? Colors.amber : Colors.grey.shade300,
+                  color: s <= stars ? LxColors.sun : LxColors.starOff,
                 ),
             ],
           ),
