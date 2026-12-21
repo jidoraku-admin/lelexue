@@ -6,6 +6,7 @@ import '../core/common_texts.dart';
 import '../core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LessonScaffold;
 
 import '../ch01_boss_logic.dart';
 import '../first_slice_questions.dart';
@@ -204,8 +205,11 @@ class _Ch01LoaderState extends State<Ch01Loader> {
       future: _future,
       builder: (context, snapshot) {
         if (snapshot.hasData) return widget.builder(context, snapshot.data!);
-        return Scaffold(
-          appBar: AppBar(),
+        return LessonScaffold(
+          subject: 'physics',
+          title: '',
+          phase: 2,
+          onClose: () => Navigator.of(context).maybePop(),
           body: Center(
             child: snapshot.hasError
                 ? const QuestionLoadFailedText()
