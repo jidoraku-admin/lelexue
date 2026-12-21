@@ -161,7 +161,7 @@ class _DictationPageState extends State<DictationPage> {
                 onPressed: () => setState(() => _flipped = true),
               )
             else ...[
-              Card(
+              LxCard(
                 key: const Key('dictation-card'),
                 child: Padding(
                   padding: const EdgeInsets.all(20),
