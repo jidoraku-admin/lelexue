@@ -109,13 +109,19 @@ class _ReviewPageState extends State<ReviewPage> {
     }
     final tx = _texts;
     if (tx == null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(widget.title ?? '')),
+      return LessonScaffold(
+        subject: 'physics',
+        title: widget.title ?? '',
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: const SizedBox.shrink(),
       );
     }
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.title ?? tx['title'])),
+    return LessonScaffold(
+      subject: 'physics',
+      title: widget.title ?? tx['title'],
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: Column(
         children: [
           const RestReminderBanner(),
@@ -234,8 +240,11 @@ class _ReviewRecyclePageState extends State<ReviewRecyclePage> {
   @override
   Widget build(BuildContext context) {
     final done = _index >= widget.items.length;
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.texts['recycleTitle'])),
+    return LessonScaffold(
+      subject: 'physics',
+      title: widget.texts['recycleTitle'],
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: done ? _done() : _question(context),
