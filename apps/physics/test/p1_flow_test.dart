@@ -5,8 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'support/ch01_fixture.dart';
 
 // PH-101-c：P1 数据化后的首关流程（widget 测试）。
-// 题目来自 assets/pep/g8a/data/ch01-p1-ruler.json；测试视口 800×600，刻度尺宽 768，1 cm = 76.8 px。
-const double _pxPerCm = 76.8;
+// 题目来自 assets/pep/g8a/data/ch01-p1-ruler.json；测试视口 800×2400，外框与页面左右各留 16，刻度尺宽 736，1 cm = 73.6 px。
+const double _pxPerCm = 73.6;
 
 Finder _ruler() => find
     .descendant(
@@ -30,6 +30,9 @@ Future<void> _answer(WidgetTester tester, double startCm, double endCm) async {
 }
 
 Future<void> _start(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
   await tester.pumpWidget(const PhysicsFirstSliceApp());
   await tester.pumpAndSettle();
 }

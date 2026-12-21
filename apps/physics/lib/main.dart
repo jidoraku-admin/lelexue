@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton, LxCard, LxColors;
+import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton, LxCard, LxColors;
 
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
@@ -134,8 +134,11 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(_pageTitle())),
+    return LessonScaffold(
+      subject: 'physics',
+      title: _pageTitle(),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: _finished ? _buildSummary() : _buildQuestion(),

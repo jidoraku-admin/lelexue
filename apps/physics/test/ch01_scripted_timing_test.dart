@@ -7,7 +7,7 @@ import 'support/ch01_fixture.dart';
 // PH-115-a（决定 0064）：首关脚本化计时（非真人）。
 // 方法：按固定的动作时间模型，对首关（P1）全程每个操作累计「脚本化秒数」，
 // 并断言落在 §5、§7.1 目标内。这不是真人计时，不代表真人玩家体验。
-const double _pxPerCm = 76.8;
+const double _pxPerCm = 73.6;
 const double _tapSec = 2; // 每次点选（含瞄准）
 const double _readQuestionSec = 20; // 每题读题与观察刻度
 const double _readFeedbackSec = 8; // 读反馈
@@ -21,6 +21,9 @@ Finder _ruler() => find
 
 void main() {
   testWidgets('脚本化计时：首关第 1 分钟反馈与全关时长（非真人）', (tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(const PhysicsFirstSliceApp());
     await tester.pumpAndSettle();
 
