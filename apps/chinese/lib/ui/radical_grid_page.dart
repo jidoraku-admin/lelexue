@@ -107,7 +107,11 @@ class _RadicalGridPageState extends State<RadicalGridPage> {
           children: [
             Text(
               widget.question,
-              style: Theme.of(context).textTheme.titleLarge,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w600,
+                color: LxColors.text,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
