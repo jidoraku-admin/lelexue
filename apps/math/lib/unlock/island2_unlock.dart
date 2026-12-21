@@ -187,7 +187,7 @@ class Island2UnlockPainter extends CustomPainter {
     final island = Rect.fromCenter(center: c, width: w, height: h);
     final fadeIn = _seg(t, 0, 1);
     final color = Color.lerp(
-      const Color(0xFF8A94A0),
+      LxColors.starOff,
       LxColors.subjectColor('math'),
       _seg(t, 2, 4),
     )!;
