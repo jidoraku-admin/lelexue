@@ -142,10 +142,15 @@ class _RecipePageState extends State<RecipePage> {
         Text(
           '第 ${_index + 1} / ${_steps.length} 步',
           key: const Key('recipe-progress'),
+          style: const TextStyle(color: LxColors.text),
         ),
         if (_lastWhy != null) ...[
           const SizedBox(height: 4),
-          Text('上一步：$_lastWhy', key: const Key('recipe-last-why')),
+          Text(
+            '上一步：$_lastWhy',
+            key: const Key('recipe-last-why'),
+            style: const TextStyle(color: LxColors.text),
+          ),
         ],
         const SizedBox(height: 12),
         LxCard(
@@ -153,7 +158,11 @@ class _RecipePageState extends State<RecipePage> {
           child: Text(
             s.prompt,
             key: const Key('recipe-prompt'),
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: LxColors.text,
+            ),
           ),
         ),
         const SizedBox(height: 12),
@@ -178,11 +187,19 @@ class _RecipePageState extends State<RecipePage> {
             child: LxCard(
               color: LxColors.explainBg,
               padding: const EdgeInsets.all(12),
-              child: Text('提示：$_message', key: const Key('recipe-nudge')),
+              child: Text(
+                '提示：$_message',
+                key: const Key('recipe-nudge'),
+                style: const TextStyle(color: LxColors.text),
+              ),
             ),
           ),
         if (_hintShown)
-          Text('想一想：${s.hint}', key: const Key('recipe-hint'))
+          Text(
+            '想一想：${s.hint}',
+            key: const Key('recipe-hint'),
+            style: const TextStyle(color: LxColors.text),
+          )
         else if (tier == RecipeTier.standard)
           LxButton.secondary(
             key: const Key('recipe-hint-button'),
