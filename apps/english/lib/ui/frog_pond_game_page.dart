@@ -136,7 +136,7 @@ class _FrogPondGamePageState extends State<FrogPondGamePage> {
   Widget _pond(BuildContext context, Unit unit, KitFallingRound round) {
     final theme = Theme.of(context);
     return ColoredBox(
-      color: const Color(0xFFBDE7A8),
+      color: LxColors.correctBg,
       child: Stack(
         children: [
           ListView(
