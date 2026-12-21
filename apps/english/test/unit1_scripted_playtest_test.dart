@@ -375,7 +375,7 @@ void main() {
       final q = all.firstWhere(
         (q) => texts.contains(q.prompt) && q.options.every(texts.contains),
       );
-      final opt = find.widgetWithText(OutlinedButton, q.options[q.answer]);
+      final opt = find.byKey(ValueKey<String>('acceptance-option-${q.answer}'));
       await tester.ensureVisible(opt.first);
       await tester.tap(opt.first);
       await tester.pump();
