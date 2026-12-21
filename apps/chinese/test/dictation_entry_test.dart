@@ -72,6 +72,8 @@ void main() {
   });
 
   testWidgets('全部解锁时出现，点开进听写页', (t) async {
+    await t.binding.setSurfaceSize(const Size(900, 1800));
+    addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(_app(unlockAll: true));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lesson-1')));

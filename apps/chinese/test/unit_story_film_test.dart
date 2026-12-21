@@ -142,6 +142,8 @@ void main() {
   });
 
   testWidgets('有片子：点开不自动播放，看完进第一课', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(900, 1800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     final fake = _Fake();
     await tester.pumpWidget(_app(_toc(), fake));
     await tester.pumpAndSettle();
@@ -165,6 +167,8 @@ void main() {
   });
 
   testWidgets('跳过：直接进第一课，不锁课', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(900, 1800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(_app(_toc(), _Fake()));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('unit-story-film')));
@@ -175,6 +179,8 @@ void main() {
   });
 
   testWidgets('加载失败：直接进入学习', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(900, 1800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(_app(_toc(), _Fake(failOpen: true)));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('unit-story-film')));
