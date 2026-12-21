@@ -243,10 +243,10 @@ class _ChoiceLevelPageState extends State<ChoiceLevelPage> {
             },
           ),
           if (chosen != null && !correct && widget.onGoLearn != null)
-            TextButton(
+            LxButton.secondary(
               key: const Key('practice-back-to-learn'),
               onPressed: () => widget.onGoLearn!(0),
-              child: Text(widget.level.text('backToLearn')),
+              label: widget.level.text('backToLearn'),
             ),
           const SizedBox(height: 16),
           LampGuide(controller: _lamp, hintText: widget.level.text('hint')),

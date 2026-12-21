@@ -1,7 +1,7 @@
 // CH-72：生字卡翻页与操作按钮改共通 v2 LxButton。
 import 'package:material_ui/material_ui.dart';
 
-import 'package:shared/widgets/widgets.dart' show LxButton, LxCard, LxColors;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxCard, LxColors, LxIconButton;
 
 import '../domain/lesson_learn.dart';
 import 'workshop_bridge_page.dart';
@@ -112,10 +112,10 @@ class _CharCardViewState extends State<CharCardView>
                 key: const ValueKey('char-card-pinyin'),
                 style: const TextStyle(fontSize: 22),
               ),
-              IconButton(
+              LxIconButton(
                 key: const ValueKey('char-card-speak'),
                 tooltip: widget.onSpeak == null ? '读音录音还没准备好' : '听读音',
-                icon: const Icon(Icons.volume_up),
+                icon: Icons.volume_up,
                 onPressed: widget.onSpeak == null
                     ? null
                     : () => widget.onSpeak!(c.char),
