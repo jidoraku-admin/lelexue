@@ -1,0 +1,65 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/story_film/story_film_all.dart';
+
+import 'story_intro_page.dart';
+
+/// 单元「看故事」播放页（EN-T-298）：点卡片才进来，进来也不自动播放（0043）。
+/// 看完点「去学第一课」或点「跳过」都返回 true，由单元页接着进第一课；
+/// 打不开或播放出错时退回原开场故事（[StoryIntroPage]）。
+class StoryFilmPage extends StatefulWidget {
+  const StoryFilmPage({
+    super.key,
+    required this.film,
+    required this.assetPath,
+    this.backendFactory = _defaultBackend,
+  });
+
+  final StoryFilm film;
+  final String assetPath;
+  final StoryFilmBackendFactory backendFactory;
+
+  static StoryFilmBackend _defaultBackend() => VideoPlayerStoryFilmBackend();
+
+  @override
+  State<StoryFilmPage> createState() => _StoryFilmPageState();
+}
+
+class _StoryFilmPageState extends State<StoryFilmPage> {
+  StoryFilmBackend? _backend;
+
+  StoryFilmBackend _create() {
+    final b = widget.backendFactory();
+    _backend = b;
+    // 打开后后端状态变化时刷新，让画面出现。
+    b.addListener(() {
+      if (mounted) setState(() {});
+    });
+    return b;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final b = _backend;
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.film.title)),
+      body: SafeArea(
+        child: ListView(
+          children: [
+            if (b is VideoPlayerStoryFilmBackend) b.buildView(),
+            StoryFilmPlayer(
+              film: widget.film,
+              backendFactory: _create,
+              onFinishedGoLesson: () => Navigator.of(context).pop(true),
+              onSkip: () => Navigator.of(context).pop(true),
+              onFallback: () => Navigator.of(context).pushReplacement(
+                MaterialPageRoute(
+                  builder: (_) => StoryIntroPage(assetPath: widget.assetPath),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

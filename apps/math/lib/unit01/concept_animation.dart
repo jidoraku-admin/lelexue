@@ -86,7 +86,7 @@ AnimationKey conceptKey(ConceptKind k) => switch (k) {
 final Color _teal = LxColors.subjectColor('math');
 const Color _lamp = LxColors.sun;
 const Color _navy = LxColors.text;
-const Color _mid = Color(0xFF3C7882);
+final Color _mid = LxColors.gradientOf('math').last;
 
 /// 概念动画：播完或点「跳过」后回调 [onDone]，仅一次。播放期间题干尚未显示，不遮挡题干。
 class ConceptAnimation extends StatefulWidget {
