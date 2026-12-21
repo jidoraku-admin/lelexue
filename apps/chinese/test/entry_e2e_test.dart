@@ -15,6 +15,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('登录用户进入语文入口，打开玩法再返回，最后退出到 hub', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(900, 1800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.binding.setSurfaceSize(const Size(900, 2400));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     var exited = 0;
@@ -47,7 +49,7 @@ void main() {
 
     await tester.tap(find.text('语文'));
     await tester.pumpAndSettle();
-    expect(find.text('乐乐学·语文'), findsOneWidget);
+    expect(find.textContaining('乐乐学·语文'), findsOneWidget);
     expect(tester.widget<ChineseEntry>(find.byType(ChineseEntry)).userId, uid);
     expect(
       find.text(
@@ -68,7 +70,7 @@ void main() {
     expect(exited, 0);
 
     // 返回键：通知 hub 并回到首页。
-    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.tap(find.byKey(const Key('lesson-close')));
     await tester.pumpAndSettle();
     expect(exited, 1);
     expect(find.byType(ChineseEntry), findsNothing);

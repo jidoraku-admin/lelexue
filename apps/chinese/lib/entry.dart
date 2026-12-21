@@ -18,7 +18,6 @@ import 'package:shared/widgets/widgets.dart'
         LxCard,
         LxColors,
         LxEmptyState,
-        LxIconButton,
         LxSkeleton,
         LxTheme,
         Mascot,
@@ -38,7 +37,6 @@ import 'domain/chinese_growth.dart';
 import 'domain/chinese_progress.dart';
 import 'domain/unit_data.dart';
 import 'ui/lesson_lights.dart';
-import 'ui/lx_app_bar.dart';
 import 'ui/unit_thumb.dart';
 import 'ui/workshop_page.dart';
 import 'domain/http_minor_state_transport.dart';
@@ -1206,15 +1204,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
         onPopInvokedWithResult: (didPop, result) {
           if (!didPop) widget.onExit();
         },
-        child: Scaffold(
-          appBar: lxAppBar(
-            title: '乐乐学·语文',
-            leading: LxIconButton(
-              icon: Icons.arrow_back,
-              tooltip: '返回',
-              onPressed: widget.onExit,
-            ),
-          ),
+        child: LessonScaffold(
+          subject: 'chinese',
+          title: '乐乐学·语文',
+          onClose: widget.onExit,
           body: FutureBuilder<ChineseUnitData>(
             key: ValueKey('unit-body-$unit'),
             future: _data,

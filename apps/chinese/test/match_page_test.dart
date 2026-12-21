@@ -124,10 +124,10 @@ void main() {
     }
 
     testWidgets('进入配对并返回', (tester) async {
-      await tester.binding.setSurfaceSize(const Size(800, 900));
+      await tester.binding.setSurfaceSize(const Size(800, 1800));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       final exits = await pumpEntry(tester);
-      expect(find.text('乐乐学·语文'), findsOneWidget);
+      expect(find.textContaining('乐乐学·语文'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('lesson-1')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('step-match')));
@@ -137,7 +137,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(MatchPage), findsNothing);
       expect(exits, isEmpty);
-      await tester.tap(find.byTooltip('返回'));
+      await tester.tap(find.byKey(const Key('lesson-close')));
       expect(exits, hasLength(1));
     });
 

@@ -113,6 +113,8 @@ void main() {
   });
 
   testWidgets('跳到要点可直接完成；要点入知识卡册', (t) async {
+    await t.binding.setSurfaceSize(const Size(900, 1800));
+    addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(_app());
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lesson-1')));
@@ -131,6 +133,8 @@ void main() {
   });
 
   testWidgets('LELEXUE_UNLOCK_ALL：练习不被拦，课页仍有「学」', (t) async {
+    await t.binding.setSurfaceSize(const Size(900, 1800));
+    addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(_app(unlockAll: true));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lesson-1')));
@@ -151,6 +155,8 @@ void main() {
   });
 
   testWidgets('答错带「回到学习」：跳到对应屏，返回仍在练习页', (t) async {
+    await t.binding.setSurfaceSize(const Size(900, 1800));
+    addTearDown(() => t.binding.setSurfaceSize(null));
     final data = ChineseUnitData.fromJson(
       jsonDecode(File('$testVolumeDir/chinese-unit1.json').readAsStringSync())
           as Map<String, dynamic>,
@@ -185,6 +191,8 @@ void main() {
   });
 
   testWidgets('没有学习数据的单元不拦练习、不显示「学」', (t) async {
+    await t.binding.setSurfaceSize(const Size(900, 1800));
+    addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(
       MaterialApp(
         home: buildSubjectEntry(
