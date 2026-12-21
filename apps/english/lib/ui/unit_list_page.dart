@@ -320,34 +320,34 @@ class _UnitListPageState extends State<UnitListPage> {
         ),
         actions: [
           if (englishUnlockAll)
-            IconButton(
+            LxIconButton(
               key: const Key('openFirstExperience'),
               tooltip: '开场',
-              icon: const Icon(Icons.movie),
+              icon: Icons.movie,
               onPressed: () => _maybeFirstExperience(force: true),
             ),
-          IconButton(
+          LxIconButton(
             key: const Key('openParentLogin'),
             tooltip: '家长登录',
-            icon: const Icon(Icons.family_restroom),
+            icon: Icons.family_restroom,
             onPressed: () => openParentLogin(context),
           ),
-          IconButton(
+          LxIconButton(
             key: const Key('openStudentLogin'),
             tooltip: '学生登录',
-            icon: const Icon(Icons.school),
+            icon: Icons.school,
             onPressed: () => openStudentLogin(context),
           ),
-          IconButton(
+          LxIconButton(
             key: const Key('openStudentAdmin'),
             tooltip: '学生账号管理（家长）',
-            icon: const Icon(Icons.manage_accounts),
+            icon: Icons.manage_accounts,
             onPressed: () => openStudentAdmin(context),
           ),
-          IconButton(
+          LxIconButton(
             key: const Key('openParentOverview'),
             tooltip: '孩子的学习情况',
-            icon: const Icon(Icons.insights),
+            icon: Icons.insights,
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => const ParentOverviewPage(),
