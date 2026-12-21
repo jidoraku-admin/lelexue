@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "subject": "chinese",
+  "edition": "tongbian",
+  "volume": "g3a",
+  "unitExam": {
+    "default": {"perKp": 1, "minTotal": 5, "passRatio": 0.6, "retake": "unlimited", "reseed": true},
+    "overrides": {"u01": {"examiner": "chinese.examiner.xiaoya"}},
+    "unitKps": {
+      "u01": ["chinese.g3.v1.u01.k101", "chinese.g3.v1.u01.k102", "chinese.g3.v1.u01.k103", "chinese.g3.v1.u01.k150", "chinese.g3.v1.u01.k200"],
+      "u02": ["chinese.g3.v1.u02.k104", "chinese.g3.v1.u02.k105", "chinese.g3.v1.u02.k106", "chinese.g3.v1.u02.k107", "chinese.g3.v1.u02.k150", "chinese.g3.v1.u02.k200"],
+      "u03": ["chinese.g3.v1.u03.k108", "chinese.g3.v1.u03.k109", "chinese.g3.v1.u03.k110", "chinese.g3.v1.u03.k150", "chinese.g3.v1.u03.k200"],
+      "u04": ["chinese.g3.v1.u04.k111", "chinese.g3.v1.u04.k112", "chinese.g3.v1.u04.k113", "chinese.g3.v1.u04.k150", "chinese.g3.v1.u04.k200"],
+      "u05": ["chinese.g3.v1.u05.k114", "chinese.g3.v1.u05.k115", "chinese.g3.v1.u05.k150", "chinese.g3.v1.u05.k200"],
+      "u06": ["chinese.g3.v1.u06.k116", "chinese.g3.v1.u06.k117", "chinese.g3.v1.u06.k118", "chinese.g3.v1.u06.k119", "chinese.g3.v1.u06.k150", "chinese.g3.v1.u06.k200"],
+      "u07": ["chinese.g3.v1.u07.k120", "chinese.g3.v1.u07.k121", "chinese.g3.v1.u07.k122", "chinese.g3.v1.u07.k150", "chinese.g3.v1.u07.k200"],
+      "u08": ["chinese.g3.v1.u08.k123", "chinese.g3.v1.u08.k124", "chinese.g3.v1.u08.k125", "chinese.g3.v1.u08.k126", "chinese.g3.v1.u08.k150", "chinese.g3.v1.u08.k200"]
+    }
+  },
+  "volumeFinal": {
+    "total": 20, "coverUnits": "all", "minPerKp": 1,
+    "passRatio": 0.7, "retake": "unlimited", "reseed": true,
+    "requiresUnitExams": "all"
+  },
+  "finishRewards": {
+    "segments": 3,
+    "codexBookId": "chinese.g3a.codex",
+    "certificate": true,
+    "avatarPartUnlock": "chinese.g3a.outfit.moxiang"
+  }
+}
