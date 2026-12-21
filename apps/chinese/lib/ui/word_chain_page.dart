@@ -141,7 +141,11 @@ class _WordChainPageState extends State<WordChainPage> {
             Text(
               '第 ${_roundIndex + 1}/${_queue.length} 题 · 接龙字「${round.start.key}」',
               key: const ValueKey('chain-title'),
-              style: Theme.of(context).textTheme.titleLarge,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w600,
+                color: LxColors.text,
+              ),
             ),
             if (round.hint.isNotEmpty)
               Text(
@@ -153,12 +157,16 @@ class _WordChainPageState extends State<WordChainPage> {
               child: Text(
                 '当前词语：${_session.top.item.prompt}',
                 key: const ValueKey('chain-top'),
-                style: Theme.of(context).textTheme.headlineSmall,
+                style: const TextStyle(fontSize: 24, color: LxColors.text),
               ),
             ),
             const SizedBox(height: 8),
             if (sheet == null)
-              Text(_feedback, key: const ValueKey('chain-feedback')),
+              Text(
+                _feedback,
+                key: const ValueKey('chain-feedback'),
+                style: const TextStyle(color: LxColors.text),
+              ),
             if (_wrongNow) const BackToLearnButton(kind: 'word'),
             Text(
               '接错 ${_session.mistakes} 次',
