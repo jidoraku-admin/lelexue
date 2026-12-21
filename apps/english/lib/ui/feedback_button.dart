@@ -31,10 +31,13 @@ class FeedbackButton extends StatelessWidget {
         title: const Text('这道题哪里不对？'),
         children: [
           for (final e in labels.entries)
-            SimpleDialogOption(
-              key: Key('feedback-${e.key.name}'),
-              onPressed: () => Navigator.pop(c, e.key),
-              child: Text(e.value),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: LxButton.secondary(
+                key: Key('feedback-${e.key.name}'),
+                onPressed: () => Navigator.pop(c, e.key),
+                label: e.value,
+              ),
             ),
         ],
       ),
