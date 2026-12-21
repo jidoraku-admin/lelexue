@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../data/progress_store.dart';
@@ -18,6 +19,7 @@ import 'learn_flow_page.dart';
 import 'knowledge_album_page.dart';
 import 'level_page.dart';
 import 'question_router.dart';
+import 'story_film_page.dart';
 import 'unit_map_page.dart';
 
 /// 单元 → 课：列出 Lesson 1～3，每课下是该课的掌握步骤按钮（EN-T-233）。
@@ -27,10 +29,14 @@ class LessonListPage extends StatefulWidget {
     super.key,
     required this.assetPath,
     this.firstLevelLocked = false,
+    this.storyFilmBackendFactory,
   });
 
   final String assetPath;
   final bool firstLevelLocked;
+
+  /// 测试用：替换故事片播放后端；为空走 video_player。
+  final StoryFilmBackendFactory? storyFilmBackendFactory;
 
   @override
   State<LessonListPage> createState() => _LessonListPageState();
@@ -123,6 +129,25 @@ class _LessonListPageState extends State<LessonListPage> {
       ),
     );
     if (mounted) _reload();
+  }
+
+  /// 看故事：看完或跳过都进第一课；中途返回或加载失败（退回开场故事）不进。
+  Future<void> _openStoryFilm(_Loaded d, StoryFilm film) async {
+    final go = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => widget.storyFilmBackendFactory == null
+            ? StoryFilmPage(film: film, assetPath: widget.assetPath)
+            : StoryFilmPage(
+                film: film,
+                assetPath: widget.assetPath,
+                backendFactory: widget.storyFilmBackendFactory!,
+              ),
+      ),
+    );
+    if (go != true || !mounted) return;
+    final lessons = lessonsOf(d.unit, banks: d.banks);
+    if (lessons.isEmpty || learnContentForUnit(d.unit.code) == null) return;
+    await _openLearn(d, lessons.first);
   }
 
   List<KnowledgeCard> _albumCards(_Loaded d) {
@@ -274,6 +299,15 @@ class _LessonListPageState extends State<LessonListPage> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            if (d.unit.storyFilm != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: StoryFilmCard(
+                  key: const ValueKey<String>('story-film-card'),
+                  film: d.unit.storyFilm,
+                  onOpen: () => _openStoryFilm(d, d.unit.storyFilm!),
+                ),
+              ),
             Text(
               '单元进度 $pct%',
               key: const ValueKey<String>('unit-progress'),
