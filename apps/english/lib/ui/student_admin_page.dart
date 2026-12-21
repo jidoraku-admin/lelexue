@@ -205,37 +205,37 @@ class _StudentAdminPageState extends State<StudentAdminPage> {
             const SizedBox(height: 16),
             if (_message != null)
               Text(_message!, key: const Key('studentAdminMessage')),
-            ElevatedButton(
+            LxButton.primary(
               key: const Key('studentAdminCreate'),
               onPressed: _busy ? null : _create,
-              child: const Text('创建学生账号'),
+              label: '创建学生账号',
             ),
-            OutlinedButton(
+            LxButton.secondary(
               key: const Key('studentAdminReset'),
               onPressed: _busy ? null : _reset,
-              child: const Text('重置口令'),
+              label: '重置口令',
             ),
             if (widget.lifecycle != null) ...[
-              OutlinedButton(
+              LxButton.secondary(
                 key: const Key('studentAdminFreeze'),
                 onPressed: _busy
                     ? null
                     : () => _lifecycle(LifecycleAction.freeze),
-                child: const Text('冻结账号'),
+                label: '冻结账号',
               ),
-              OutlinedButton(
+              LxButton.secondary(
                 key: const Key('studentAdminUnfreeze'),
                 onPressed: _busy
                     ? null
                     : () => _lifecycle(LifecycleAction.unfreeze),
-                child: const Text('恢复账号'),
+                label: '恢复账号',
               ),
-              OutlinedButton(
+              LxButton.secondary(
                 key: const Key('studentAdminDelete'),
                 onPressed: _busy
                     ? null
                     : () => _lifecycle(LifecycleAction.delete),
-                child: const Text('注销账号'),
+                label: '注销账号',
               ),
             ],
           ],
