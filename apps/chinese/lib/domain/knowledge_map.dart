@@ -50,4 +50,10 @@ class ChineseKnowledgeMap {
     if (m == null || m.isEmpty) return {_fallback(unit, step)};
     return m.values.toSet();
   }
+
+  /// 内容包清单里登记的全部知识点（不含兜底编号，成长一页用，CH-80）。
+  Set<String> get allKnowledgePoints => {
+    for (final u in _units.values)
+      for (final s in u.values) ...s.values,
+  };
 }
