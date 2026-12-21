@@ -167,7 +167,7 @@ class _ReviewPageState extends State<ReviewPage> {
           Text(
             '${ok ? tx['right'] : tx['wrong']}${item.explanation}',
             key: const Key('review-explanation'),
-            style: TextStyle(color: ok ? Colors.green[800] : Colors.red[800]),
+            style: TextStyle(color: ok ? LxColors.correct : LxColors.error),
           ),
         const Spacer(),
         if (chosen != null)
