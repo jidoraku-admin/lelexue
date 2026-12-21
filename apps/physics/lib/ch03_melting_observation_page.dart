@@ -41,10 +41,11 @@ class _Ch03MeltingObservationPageState
   @override
   Widget build(BuildContext context) {
     final c = widget.curve;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('${PhysicsCatalog.current.unit(3).title}$hubTitleJoiner${PhysicsCatalog.current.unit(3).lessons[1].title}${_t('observeSuffix')}'),
-      ),
+    return LessonScaffold(
+      subject: 'physics',
+      title: '${PhysicsCatalog.current.unit(3).title}$hubTitleJoiner${PhysicsCatalog.current.unit(3).lessons[1].title}${_t('observeSuffix')}',
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
