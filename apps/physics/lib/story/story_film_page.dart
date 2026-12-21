@@ -2,6 +2,7 @@
 // 结果：pop(true)＝看完或跳过，去第一课；pop(false)＝加载失败或返回（原故事仍在各关卡里）。
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:shared/story_film/story_film_all.dart';
 
 class PhysicsStoryFilmPage extends StatefulWidget {
@@ -39,8 +40,11 @@ class _PhysicsStoryFilmPageState extends State<PhysicsStoryFilmPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.film.title)),
+    return LessonScaffold(
+      subject: 'physics',
+      title: widget.film.title,
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(

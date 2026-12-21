@@ -2,6 +2,7 @@
 // PH-IN-5：接入 PhysicsReviewBook（PH-113-a）。有 storage 时读取调度簿，今日到期的本章知识点
 // 优先出题；本章无到期点时仍按本章全部知识点练习。完成后回写调度并保存。每次 3 点 × 每点 2 题。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/spaced_review/spaced_review.dart';
@@ -141,8 +142,11 @@ class ReviewLoader extends StatelessWidget {
             onFinished: _finish,
           );
         }
-        return Scaffold(
-          appBar: AppBar(title: Text(chapter.title)),
+        return LessonScaffold(
+          subject: 'physics',
+          title: chapter.title,
+          phase: 1,
+          onClose: () => Navigator.of(context).maybePop(),
           body: Center(
             child: snapshot.hasError
                 ? FutureBuilder<ReviewTexts>(

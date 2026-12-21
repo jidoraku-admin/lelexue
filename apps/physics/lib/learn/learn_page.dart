@@ -83,8 +83,11 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
   Widget build(BuildContext context) {
     final tx = _tx;
     if (tx == null) {
-      return Scaffold(
-        appBar: AppBar(),
+      return LessonScaffold(
+        subject: 'physics',
+        title: '',
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: _txError == null
               ? const CircularProgressIndicator()
@@ -97,8 +100,11 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
     final isLast = _i == total - 1;
     final checkOpen =
         s.type == LearnScreenType.check && _picked != s.check!.answer;
-    return Scaffold(
-      appBar: AppBar(title: Text(tx.fill('lessonTitle', {'title': widget.title}))),
+    return LessonScaffold(
+      subject: 'physics',
+      title: tx.fill('lessonTitle', {'title': widget.title}),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 840),
