@@ -39,6 +39,10 @@ void main() {
 
   testWidgets('结算页显示「本次学会了」', (t) async {
     SharedPreferences.setMockInitialValues({});
+    // 课内外框（LessonScaffold）顶部更高，用高屏保证「下一题」在视口内。
+    t.view.physicalSize = const Size(800, 1200);
+    t.view.devicePixelRatio = 1.0;
+    addTearDown(t.view.reset);
     final level = Level(
       id: 'l1',
       stage: Stage.word,
