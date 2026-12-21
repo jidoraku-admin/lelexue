@@ -32,5 +32,5 @@
 
 - 代码：`apps/math/lib/build/place_value_judge.dart`、`place_value_page.dart`，题库 `assets/pep/g3a/data/math-g3-unit04-place-value-items.json`（8 题，状态 draft，发布需题库审核），测试 `test/place_value_judge_test.dart`、`test/place_value_test.dart`。
 - 尚未接入单元页面入口，接入与真机试玩由数学泳道按 MA-61 安排。
-- 本机没有 Flutter，`flutter analyze`／`flutter test` 以 PR 上的自动检查结果为准。
+- 本机没有 Flutter，`flutter analyze`／`flutter test` 以 PR 上的自动检查结果为准：重写后又修了 2 处才全部通过（`Draggable` 默认一按下就拖、点一下不生效，改为只认上下拖；`LxButton` 默认铺满宽度，并排时要各包 `Expanded`），最终 495 个测试全部通过。这两点各科写拖拽类游戏时都会碰到。
 - 本报告写出后，按 `docs/automation/claim-gates.json` 的说明删除了 S-64-a 门槛条目。
