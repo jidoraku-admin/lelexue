@@ -333,8 +333,12 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
     onAcceptWithDetails: (d) => _merge(int.parse(d.data.substring(placeValueTenPrefix.length))),
     builder: (context, candidate, rejected) => LxCard(
       key: const Key('pv-merge-zone'),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       outlineColor: candidate.isNotEmpty ? LxColors.brandAccent : null,
-      child: const Text('合成区：把十块拖进来，换成高一位的一块'),
+      child: const SizedBox(
+        width: double.infinity,
+        child: Text('合成区：把十块往下拖进来，换成高一位的一块', textAlign: TextAlign.center),
+      ),
     ),
   );
 
@@ -360,9 +364,11 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
       child: Text(label, style: const TextStyle(fontSize: 13)),
     );
     if (!enabled) return KeyedSubtree(key: key, child: chip);
+    // 只认上下拖：默认的 Draggable 一按下就开始拖，点一下就不会触发 onTap。
     return Draggable<T>(
       key: key,
       data: data,
+      affinity: Axis.vertical,
       feedback: Material(type: MaterialType.transparency, child: chip),
       childWhenDragging: Opacity(opacity: 0.4, child: chip),
       child: GestureDetector(onTap: onTap, child: chip),

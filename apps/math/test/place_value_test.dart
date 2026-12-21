@@ -88,8 +88,8 @@ void main() {
     }
     expect(find.text('12 块'), findsOneWidget);
     final from = t.getCenter(find.byKey(const Key('pv-ten-0')));
-    final to = t.getCenter(find.byKey(const Key('pv-merge-zone')));
-    await t.dragFrom(from, to - from);
+    final zone = t.getCenter(find.byKey(const Key('pv-merge-zone')));
+    await t.dragFrom(from, Offset(0, zone.dy - from.dy));
     await t.pumpAndSettle();
     expect(find.text('2 块'), findsOneWidget);
   });
