@@ -1,0 +1,3505 @@
+{
+ "version": 1,
+ "source": "CH-85：依 apps/chinese/docs/round2/assessment.md §3 与 briefs/07-explain-shorts.md；教材内容只写提要，不放原文（0003、0012）；成片由私有库出、须人看；字段名为草案，待共通 S-63-c 的 explain-videos.md 对齐",
+ "authored_by": "ai",
+ "templates": [
+  "explain-short/read-and-imagine",
+  "explain-short/radical-to-meaning",
+  "explain-short/find-answer-sentence"
+ ],
+ "clips": [
+  {
+   "id": "ch.explain.u1-l1.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u1-l1",
+   "unit": 1,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读句子时，先想一想：这句话让你看到了什么样子的画面？闭上眼睛试一试。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u1-l1_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u1-l1_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读句子时，先想一想：这句话让你看到了什么样子的画面？闭上眼睛试一试。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u1-l2.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u1-l2",
+   "unit": 1,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读到有趣的地方，可以想象：如果我是花，我会做什么？用自己的话说一说。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u1-l2_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u1-l2_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读到有趣的地方，可以想象：如果我是花，我会做什么？用自己的话说一说。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u1-l3.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u1-l3",
+   "unit": 1,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：遇到不懂的地方，先圈出来，再想想：问谁最合适？怎样问才清楚？",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u1-l3_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u1-l3_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "遇到不懂的地方，先圈出来，再想想：问谁最合适？怎样问才清楚？",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u2-l4.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u2-l4",
+   "unit": 2,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读古诗，先读准字音，再一句一句停顿，想想每一句里有什么景物。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u2-l4_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u2-l4_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读古诗，先读准字音，再一句一句停顿，想想每一句里有什么景物。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u2-l5.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u2-l5",
+   "unit": 2,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读到有画面的句子，想一想：叶子像什么？把自己想到的比方说出来。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u2-l5_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u2-l5_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读到有画面的句子，想一想：叶子像什么？把自己想到的比方说出来。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u2-l6.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u2-l6",
+   "unit": 2,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读写景的句子，想想用了哪些颜色、哪些气味，再说说你喜欢哪一句。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u2-l6_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u2-l6_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读写景的句子，想想用了哪些颜色、哪些气味，再说说你喜欢哪一句。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u2-l7.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u2-l7",
+   "unit": 2,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读写声音的句子，试着轻声读出来，想一想：这是什么声音？像什么？",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u2-l7_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u2-l7_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读写声音的句子，试着轻声读出来，想一想：这是什么声音？像什么？",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u3-l8.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u3-l8",
+   "unit": 3,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读故事时，边读边猜：接下来会发生什么？说出你的理由。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u3-l8_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u3-l8_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读故事时，边读边猜：接下来会发生什么？说出你的理由。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u3-l9.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u3-l9",
+   "unit": 3,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读长一点的故事，可以按「开头、经过、结果」理一理，再说给别人听。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u3-l9_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u3-l9_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读长一点的故事，可以按「开头、经过、结果」理一理，再说给别人听。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u3-l10.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u3-l10",
+   "unit": 3,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读有对话的故事，可以分角色读，读出不同人物说话的语气。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u3-l10_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u3-l10_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读有对话的故事，可以分角色读，读出不同人物说话的语气。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u4-l11.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u4-l11",
+   "unit": 4,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读奇幻的故事，想一想：如果你有一件宝贝，你会怎么用它？",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u4-l11_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u4-l11_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读奇幻的故事，想一想：如果你有一件宝贝，你会怎么用它？",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u4-l12.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u4-l12",
+   "unit": 4,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读有顺序的故事，按「去了哪里、看到什么」一步一步理清楚。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u4-l12_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u4-l12_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读有顺序的故事，按「去了哪里、看到什么」一步一步理清楚。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u4-l13.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u4-l13",
+   "unit": 4,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读故事，想一想人物为什么这样做，再说说你的看法。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u4-l13_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u4-l13_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读故事，想一想人物为什么这样做，再说说你的看法。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u5-l14.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u5-l14",
+   "unit": 5,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：写观察到的事物，按「先看到什么、再看到什么」的顺序，抓住颜色和样子。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u5-l14_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u5-l14_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "写观察到的事物，按「先看到什么、再看到什么」的顺序，抓住颜色和样子。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u5-l15.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u5-l15",
+   "unit": 5,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读写景的文字，找一找带颜色的词，想想眼前的画面。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u5-l15_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u5-l15_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读写景的文字，找一找带颜色的词，想想眼前的画面。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u6-l16.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u6-l16",
+   "unit": 6,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读写景的文章，找一找作者看到了哪些景物。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u6-l16_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u6-l16_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读写景的文章，找一找作者看到了哪些景物。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u6-l17.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u6-l17",
+   "unit": 6,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：边读边想象海边的样子，说说你仿佛看到了什么。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u6-l17_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u6-l17_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "边读边想象海边的样子，说说你仿佛看到了什么。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u6-l18.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u6-l18",
+   "unit": 6,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读写景的文章，说说一年四季里各写了什么景色。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u6-l18_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u6-l18_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读写景的文章，说说一年四季里各写了什么景色。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u6-l19.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u6-l19",
+   "unit": 6,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读介绍一个地方的文章，说说它有哪些特别之处。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u6-l19_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u6-l19_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读介绍一个地方的文章，说说它有哪些特别之处。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u7-l20.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u7-l20",
+   "unit": 7,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读古诗，先读准字音，再借助注释想象画面。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u7-l20_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u7-l20_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读古诗，先读准字音，再借助注释想象画面。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u7-l21.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u7-l21",
+   "unit": 7,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读课文，边读边想象各种声音，用一个词说说你听到的感觉。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u7-l21_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u7-l21_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读课文，边读边想象各种声音，用一个词说说你听到的感觉。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u7-l22.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u7-l22",
+   "unit": 7,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读说明大自然的文章，找一找作者想告诉我们什么。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u7-l22_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u7-l22_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读说明大自然的文章，找一找作者想告诉我们什么。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u8-l23.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u8-l23",
+   "unit": 8,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读古文小故事，先借助注释懂意思，再用自己的话讲一讲。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u8-l23_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u8-l23_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读古文小故事，先借助注释懂意思，再用自己的话讲一讲。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u8-l24.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u8-l24",
+   "unit": 8,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读人物故事，找出让你感动的句子，说说为什么。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u8-l24_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u8-l24_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读人物故事，找出让你感动的句子，说说为什么。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u8-l25.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u8-l25",
+   "unit": 8,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读人物故事，抓住人物的动作和语言，体会他的品质。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u8-l25_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u8-l25_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读人物故事，抓住人物的动作和语言，体会他的品质。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.u8-l26.A",
+   "kind": "A",
+   "knowledgePoint": "阅读方法（学习关 skill 屏）",
+   "lessonId": "u8-l26",
+   "unit": 8,
+   "template": "explain-short/read-and-imagine",
+   "status": "script-ready",
+   "three": {
+    "what": "读课文要边读边想：这句话让你看到了什么、感到了什么。",
+    "why": "想出画面，才能真正读懂句子，也更容易记住。",
+    "demo": "一句话→小芽闭眼→画面一点点出现；再换一句，对比「想画面」与「只念字」。"
+   },
+   "scriptSummary": "本课阅读方法提要：读革命故事，找一找一件小物件里藏着什么故事。",
+   "exampleSentences": "由私有库按本课提要自拟原创例句，不引课本原文（0003、0012）",
+   "clip": {
+    "file": "explain/chinese/g3a/u8-l26_A.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u8-l26_A.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：读句子的时候，先别急着往下读。",
+    "闭上眼睛，想一想这句话里有什么东西、什么颜色、什么声音。",
+    "读革命故事，找一找一件小物件里藏着什么故事。",
+    "画面出来了，句子就读懂了。我们再换一句试试！"
+   ],
+   "characters": [
+    "xiaoya"
+   ]
+  },
+  {
+   "id": "ch.explain.rad.口字旁.B",
+   "kind": "B",
+   "knowledgePoint": "偏旁与字形（偏旁→字义）",
+   "lessonIds": [
+    "u2-l7",
+    "u3-l10",
+    "u3-l8",
+    "u4-l12",
+    "u5-l14",
+    "u7-l21",
+    "u8-l23"
+   ],
+   "template": "explain-short/radical-to-meaning",
+   "status": "script-ready",
+   "three": {
+    "what": "「口」是口字旁，常出现在一类字的左边或上边。",
+    "why": "偏旁常提示字义的范围，知道偏旁就能猜出字大概和什么有关。",
+    "demo": "偏旁「口」变形成字的过程：先出现原物，再简化成偏旁，再与别的部件拼成字。"
+   },
+   "radical": "口",
+   "radicalName": "口字旁",
+   "exampleChars": [
+    {
+     "char": "呼",
+     "meaning": "出声叫喊"
+    },
+    {
+     "char": "吟",
+     "meaning": "有节奏地读或唱"
+    },
+    {
+     "char": "哦",
+     "meaning": "表示明白了的叹词"
+    }
+   ],
+   "scriptSummary": "字理一句由私有库按偏旁自拟，教材内容只写提要",
+   "clip": {
+    "file": "explain/chinese/g3a/rad_口字旁_B.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/rad_口字旁_B.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：看，这是口字旁「口」。",
+    "带「口」的字，意思常常和它有关。",
+    "比如：呼、吟、哦。",
+    "下次遇到新字，先看偏旁猜一猜！"
+   ],
+   "characters": [
+    "xiaoya",
+    "gugu"
+   ]
+  },
+  {
+   "id": "ch.explain.rad.提手旁.B",
+   "kind": "B",
+   "knowledgePoint": "偏旁与字形（偏旁→字义）",
+   "lessonIds": [
+    "u1-l1",
+    "u2-l7",
+    "u4-l11",
+    "u5-l15",
+    "u7-l20",
+    "u8-l26"
+   ],
+   "template": "explain-short/radical-to-meaning",
+   "status": "script-ready",
+   "three": {
+    "what": "「扌」是提手旁，常出现在一类字的左边或上边。",
+    "why": "偏旁常提示字义的范围，知道偏旁就能猜出字大概和什么有关。",
+    "demo": "偏旁「扌」变形成字的过程：先出现原物，再简化成偏旁，再与别的部件拼成字。"
+   },
+   "radical": "扌",
+   "radicalName": "提手旁",
+   "exampleChars": [
+    {
+     "char": "扬",
+     "meaning": "向上举起、升起"
+    },
+    {
+     "char": "招",
+     "meaning": "举起手来打招呼"
+    },
+    {
+     "char": "挨",
+     "meaning": "靠近"
+    }
+   ],
+   "scriptSummary": "字理一句由私有库按偏旁自拟，教材内容只写提要",
+   "clip": {
+    "file": "explain/chinese/g3a/rad_提手旁_B.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/rad_提手旁_B.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：看，这是提手旁「扌」。",
+    "带「扌」的字，意思常常和它有关。",
+    "比如：扬、招、挨。",
+    "下次遇到新字，先看偏旁猜一猜！"
+   ],
+   "characters": [
+    "xiaoya",
+    "gugu"
+   ]
+  },
+  {
+   "id": "ch.explain.rad.单人旁.B",
+   "kind": "B",
+   "knowledgePoint": "偏旁与字形（偏旁→字义）",
+   "lessonIds": [
+    "u1-l3",
+    "u6-l16",
+    "u6-l18",
+    "u6-l19",
+    "u8-l25"
+   ],
+   "template": "explain-short/radical-to-meaning",
+   "status": "script-ready",
+   "three": {
+    "what": "「亻」是单人旁，常出现在一类字的左边或上边。",
+    "why": "偏旁常提示字义的范围，知道偏旁就能猜出字大概和什么有关。",
+    "demo": "偏旁「亻」变形成字的过程：先出现原物，再简化成偏旁，再与别的部件拼成字。"
+   },
+   "radical": "亻",
+   "radicalName": "单人旁",
+   "exampleChars": [
+    {
+     "char": "假",
+     "meaning": "不是真的"
+    },
+    {
+     "char": "例",
+     "meaning": "举出来说明问题的事物"
+    },
+    {
+     "char": "偶",
+     "meaning": "不是经常的；用木头做的人像"
+    }
+   ],
+   "scriptSummary": "字理一句由私有库按偏旁自拟，教材内容只写提要",
+   "clip": {
+    "file": "explain/chinese/g3a/rad_单人旁_B.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/rad_单人旁_B.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：看，这是单人旁「亻」。",
+    "带「亻」的字，意思常常和它有关。",
+    "比如：假、例、偶。",
+    "下次遇到新字，先看偏旁猜一猜！"
+   ],
+   "characters": [
+    "xiaoya",
+    "gugu"
+   ]
+  },
+  {
+   "id": "ch.explain.rad.言字旁.B",
+   "kind": "B",
+   "knowledgePoint": "偏旁与字形（偏旁→字义）",
+   "lessonIds": [
+    "u1-l3",
+    "u3-l10",
+    "u3-l9",
+    "u4-l13",
+    "u6-l19"
+   ],
+   "template": "explain-short/radical-to-meaning",
+   "status": "script-ready",
+   "three": {
+    "what": "「讠」是言字旁，常出现在一类字的左边或上边。",
+    "why": "偏旁常提示字义的范围，知道偏旁就能猜出字大概和什么有关。",
+    "demo": "偏旁「讠」变形成字的过程：先出现原物，再简化成偏旁，再与别的部件拼成字。"
+   },
+   "radical": "讠",
+   "radicalName": "言字旁",
+   "exampleChars": [
+    {
+     "char": "诵",
+     "meaning": "有感情地大声读"
+    },
+    {
+     "char": "详",
+     "meaning": "周全、仔细"
+    },
+    {
+     "char": "谈",
+     "meaning": "说话、交流"
+    }
+   ],
+   "scriptSummary": "字理一句由私有库按偏旁自拟，教材内容只写提要",
+   "clip": {
+    "file": "explain/chinese/g3a/rad_言字旁_B.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/rad_言字旁_B.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：看，这是言字旁「讠」。",
+    "带「讠」的字，意思常常和它有关。",
+    "比如：诵、详、谈。",
+    "下次遇到新字，先看偏旁猜一猜！"
+   ],
+   "characters": [
+    "xiaoya",
+    "gugu"
+   ]
+  },
+  {
+   "id": "ch.explain.rad.三点水.B",
+   "kind": "B",
+   "knowledgePoint": "偏旁与字形（偏旁→字义）",
+   "lessonIds": [
+    "u1-l2",
+    "u4-l13",
+    "u6-l17",
+    "u7-l21"
+   ],
+   "template": "explain-short/radical-to-meaning",
+   "status": "script-ready",
+   "three": {
+    "what": "「氵」是三点水，常出现在一类字的左边或上边。",
+    "why": "偏旁常提示字义的范围，知道偏旁就能猜出字大概和什么有关。",
+    "demo": "偏旁「氵」变形成字的过程：先出现原物，再简化成偏旁，再与别的部件拼成字。"
+   },
+   "radical": "氵",
+   "radicalName": "三点水",
+   "exampleChars": [
+    {
+     "char": "湿",
+     "meaning": "含水多、不干"
+    },
+    {
+     "char": "润",
+     "meaning": "不干燥、有水分"
+    },
+    {
+     "char": "深",
+     "meaning": "从上到底或从外到里距离大"
+    }
+   ],
+   "scriptSummary": "字理一句由私有库按偏旁自拟，教材内容只写提要",
+   "clip": {
+    "file": "explain/chinese/g3a/rad_三点水_B.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/rad_三点水_B.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：看，这是三点水「氵」。",
+    "带「氵」的字，意思常常和它有关。",
+    "比如：湿、润、深。",
+    "下次遇到新字，先看偏旁猜一猜！"
+   ],
+   "characters": [
+    "xiaoya",
+    "gugu"
+   ]
+  },
+  {
+   "id": "ch.explain.rad.木字旁.B",
+   "kind": "B",
+   "knowledgePoint": "偏旁与字形（偏旁→字义）",
+   "lessonIds": [
+    "u2-l4",
+    "u2-l6",
+    "u8-l25",
+    "u8-l26"
+   ],
+   "template": "explain-short/radical-to-meaning",
+   "status": "script-ready",
+   "three": {
+    "what": "「木」是木字旁，常出现在一类字的左边或上边。",
+    "why": "偏旁常提示字义的范围，知道偏旁就能猜出字大概和什么有关。",
+    "demo": "偏旁「木」变形成字的过程：先出现原物，再简化成偏旁，再与别的部件拼成字。"
+   },
+   "radical": "木",
+   "radicalName": "木字旁",
+   "exampleChars": [
+    {
+     "char": "未",
+     "meaning": "还没有"
+    },
+    {
+     "char": "枫",
+     "meaning": "一种秋天叶子变红的树"
+    },
+    {
+     "char": "枚",
+     "meaning": "用于小而圆的东西的量词"
+    }
+   ],
+   "scriptSummary": "字理一句由私有库按偏旁自拟，教材内容只写提要",
+   "clip": {
+    "file": "explain/chinese/g3a/rad_木字旁_B.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/rad_木字旁_B.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：看，这是木字旁「木」。",
+    "带「木」的字，意思常常和它有关。",
+    "比如：未、枫、枚。",
+    "下次遇到新字，先看偏旁猜一猜！"
+   ],
+   "characters": [
+    "xiaoya",
+    "gugu"
+   ]
+  },
+  {
+   "id": "ch.explain.rad.草字头.B",
+   "kind": "B",
+   "knowledgePoint": "偏旁与字形（偏旁→字义）",
+   "lessonIds": [
+    "u1-l2",
+    "u4-l11",
+    "u5-l15",
+    "u7-l20"
+   ],
+   "template": "explain-short/radical-to-meaning",
+   "status": "script-ready",
+   "three": {
+    "what": "「艹」是草字头，常出现在一类字的左边或上边。",
+    "why": "偏旁常提示字义的范围，知道偏旁就能猜出字大概和什么有关。",
+    "demo": "偏旁「艹」变形成字的过程：先出现原物，再简化成偏旁，再与别的部件拼成字。"
+   },
+   "radical": "艹",
+   "radicalName": "草字头",
+   "exampleChars": [
+    {
+     "char": "荒",
+     "meaning": "没有人住、没有开垦"
+    },
+    {
+     "char": "落",
+     "meaning": "从高处掉下来"
+    },
+    {
+     "char": "菊",
+     "meaning": "秋天开花的植物"
+    }
+   ],
+   "scriptSummary": "字理一句由私有库按偏旁自拟，教材内容只写提要",
+   "clip": {
+    "file": "explain/chinese/g3a/rad_草字头_B.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/rad_草字头_B.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：看，这是草字头「艹」。",
+    "带「艹」的字，意思常常和它有关。",
+    "比如：荒、落、菊。",
+    "下次遇到新字，先看偏旁猜一猜！"
+   ],
+   "characters": [
+    "xiaoya",
+    "gugu"
+   ]
+  },
+  {
+   "id": "ch.explain.rad.左耳旁.B",
+   "kind": "B",
+   "knowledgePoint": "偏旁与字形（偏旁→字义）",
+   "lessonIds": [
+    "u3-l10",
+    "u3-l9",
+    "u8-l25"
+   ],
+   "template": "explain-short/radical-to-meaning",
+   "status": "script-ready",
+   "three": {
+    "what": "「阝」是左耳旁，常出现在一类字的左边或上边。",
+    "why": "偏旁常提示字义的范围，知道偏旁就能猜出字大概和什么有关。",
+    "demo": "偏旁「阝」变形成字的过程：先出现原物，再简化成偏旁，再与别的部件拼成字。"
+   },
+   "radical": "阝",
+   "radicalName": "左耳旁",
+   "exampleChars": [
+    {
+     "char": "陶",
+     "meaning": "用泥土烧成的器物"
+    },
+    {
+     "char": "陌",
+     "meaning": "不认识、不熟悉"
+    },
+    {
+     "char": "陆",
+     "meaning": "地面上的大块地方"
+    }
+   ],
+   "scriptSummary": "字理一句由私有库按偏旁自拟，教材内容只写提要",
+   "clip": {
+    "file": "explain/chinese/g3a/rad_左耳旁_B.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/rad_左耳旁_B.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：看，这是左耳旁「阝」。",
+    "带「阝」的字，意思常常和它有关。",
+    "比如：陶、陌、陆。",
+    "下次遇到新字，先看偏旁猜一猜！"
+   ],
+   "characters": [
+    "xiaoya",
+    "gugu"
+   ]
+  },
+  {
+   "id": "ch.explain.rad.绞丝旁.B",
+   "kind": "B",
+   "knowledgePoint": "偏旁与字形（偏旁→字义）",
+   "lessonIds": [
+    "u1-l1",
+    "u2-l6",
+    "u3-l8"
+   ],
+   "template": "explain-short/radical-to-meaning",
+   "status": "script-ready",
+   "three": {
+    "what": "「纟」是绞丝旁，常出现在一类字的左边或上边。",
+    "why": "偏旁常提示字义的范围，知道偏旁就能猜出字大概和什么有关。",
+    "demo": "偏旁「纟」变形成字的过程：先出现原物，再简化成偏旁，再与别的部件拼成字。"
+   },
+   "radical": "纟",
+   "radicalName": "绞丝旁",
+   "exampleChars": [
+    {
+     "char": "绒",
+     "meaning": "柔软细小的毛"
+    },
+    {
+     "char": "缤",
+     "meaning": "繁多而且颜色丰富"
+    },
+    {
+     "char": "缝",
+     "meaning": "用针线连起来"
+    }
+   ],
+   "scriptSummary": "字理一句由私有库按偏旁自拟，教材内容只写提要",
+   "clip": {
+    "file": "explain/chinese/g3a/rad_绞丝旁_B.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/rad_绞丝旁_B.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：看，这是绞丝旁「纟」。",
+    "带「纟」的字，意思常常和它有关。",
+    "比如：绒、缤、缝。",
+    "下次遇到新字，先看偏旁猜一猜！"
+   ],
+   "characters": [
+    "xiaoya",
+    "gugu"
+   ]
+  },
+  {
+   "id": "ch.explain.rad.贝字旁.B",
+   "kind": "B",
+   "knowledgePoint": "偏旁与字形（偏旁→字义）",
+   "lessonIds": [
+    "u6-l19",
+    "u7-l22",
+    "u8-l24"
+   ],
+   "template": "explain-short/radical-to-meaning",
+   "status": "script-ready",
+   "three": {
+    "what": "「贝」是贝字旁，常出现在一类字的左边或上边。",
+    "why": "偏旁常提示字义的范围，知道偏旁就能猜出字大概和什么有关。",
+    "demo": "偏旁「贝」变形成字的过程：先出现原物，再简化成偏旁，再与别的部件拼成字。"
+   },
+   "radical": "贝",
+   "radicalName": "贝字旁",
+   "exampleChars": [
+    {
+     "char": "贸",
+     "meaning": "买卖东西"
+    },
+    {
+     "char": "赠",
+     "meaning": "把东西送给别人"
+    },
+    {
+     "char": "贝",
+     "meaning": "有硬壳的软体动物"
+    }
+   ],
+   "scriptSummary": "字理一句由私有库按偏旁自拟，教材内容只写提要",
+   "clip": {
+    "file": "explain/chinese/g3a/rad_贝字旁_B.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/rad_贝字旁_B.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：看，这是贝字旁「贝」。",
+    "带「贝」的字，意思常常和它有关。",
+    "比如：贸、赠、贝。",
+    "下次遇到新字，先看偏旁猜一猜！"
+   ],
+   "characters": [
+    "xiaoya",
+    "gugu"
+   ]
+  },
+  {
+   "id": "ch.explain.rad.金字旁.B",
+   "kind": "B",
+   "knowledgePoint": "偏旁与字形（偏旁→字义）",
+   "lessonIds": [
+    "u2-l6",
+    "u4-l11",
+    "u5-l15"
+   ],
+   "template": "explain-short/radical-to-meaning",
+   "status": "script-ready",
+   "three": {
+    "what": "「钅」是金字旁，常出现在一类字的左边或上边。",
+    "why": "偏旁常提示字义的范围，知道偏旁就能猜出字大概和什么有关。",
+    "demo": "偏旁「钅」变形成字的过程：先出现原物，再简化成偏旁，再与别的部件拼成字。"
+   },
+   "radical": "钅",
+   "radicalName": "金字旁",
+   "exampleChars": [
+    {
+     "char": "钥",
+     "meaning": "开锁的工具，常和匙连用"
+    },
+    {
+     "char": "错",
+     "meaning": "不对、不正确"
+    },
+    {
+     "char": "钓",
+     "meaning": "用饵和钩子捉鱼"
+    }
+   ],
+   "scriptSummary": "字理一句由私有库按偏旁自拟，教材内容只写提要",
+   "clip": {
+    "file": "explain/chinese/g3a/rad_金字旁_B.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/rad_金字旁_B.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：看，这是金字旁「钅」。",
+    "带「钅」的字，意思常常和它有关。",
+    "比如：钥、错、钓。",
+    "下次遇到新字，先看偏旁猜一猜！"
+   ],
+   "characters": [
+    "xiaoya",
+    "gugu"
+   ]
+  },
+  {
+   "id": "ch.explain.rad.双人旁.B",
+   "kind": "B",
+   "knowledgePoint": "偏旁与字形（偏旁→字义）",
+   "lessonIds": [
+    "u2-l4",
+    "u5-l14"
+   ],
+   "template": "explain-short/radical-to-meaning",
+   "status": "script-ready",
+   "three": {
+    "what": "「彳」是双人旁，常出现在一类字的左边或上边。",
+    "why": "偏旁常提示字义的范围，知道偏旁就能猜出字大概和什么有关。",
+    "demo": "偏旁「彳」变形成字的过程：先出现原物，再简化成偏旁，再与别的部件拼成字。"
+   },
+   "radical": "彳",
+   "radicalName": "双人旁",
+   "exampleChars": [
+    {
+     "char": "径",
+     "meaning": "小路"
+    },
+    {
+     "char": "衔",
+     "meaning": "用嘴含着"
+    }
+   ],
+   "scriptSummary": "字理一句由私有库按偏旁自拟，教材内容只写提要",
+   "clip": {
+    "file": "explain/chinese/g3a/rad_双人旁_B.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/rad_双人旁_B.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：看，这是双人旁「彳」。",
+    "带「彳」的字，意思常常和它有关。",
+    "比如：径、衔。",
+    "下次遇到新字，先看偏旁猜一猜！"
+   ],
+   "characters": [
+    "xiaoya",
+    "gugu"
+   ]
+  },
+  {
+   "id": "ch.explain.rad.女字旁.B",
+   "kind": "B",
+   "knowledgePoint": "偏旁与字形（偏旁→字义）",
+   "lessonIds": [
+    "u3-l9",
+    "u7-l21"
+   ],
+   "template": "explain-short/radical-to-meaning",
+   "status": "script-ready",
+   "three": {
+    "what": "「女」是女字旁，常出现在一类字的左边或上边。",
+    "why": "偏旁常提示字义的范围，知道偏旁就能猜出字大概和什么有关。",
+    "demo": "偏旁「女」变形成字的过程：先出现原物，再简化成偏旁，再与别的部件拼成字。"
+   },
+   "radical": "女",
+   "radicalName": "女字旁",
+   "exampleChars": [
+    {
+     "char": "婚",
+     "meaning": "男女结成夫妻"
+    },
+    {
+     "char": "威",
+     "meaning": "让人敬畏的力量"
+    },
+    {
+     "char": "妙",
+     "meaning": "好、巧"
+    }
+   ],
+   "scriptSummary": "字理一句由私有库按偏旁自拟，教材内容只写提要",
+   "clip": {
+    "file": "explain/chinese/g3a/rad_女字旁_B.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/rad_女字旁_B.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：看，这是女字旁「女」。",
+    "带「女」的字，意思常常和它有关。",
+    "比如：婚、威、妙。",
+    "下次遇到新字，先看偏旁猜一猜！"
+   ],
+   "characters": [
+    "xiaoya",
+    "gugu"
+   ]
+  },
+  {
+   "id": "ch.explain.rad.广字旁.B",
+   "kind": "B",
+   "knowledgePoint": "偏旁与字形（偏旁→字义）",
+   "lessonIds": [
+    "u2-l4",
+    "u7-l22"
+   ],
+   "template": "explain-short/radical-to-meaning",
+   "status": "script-ready",
+   "three": {
+    "what": "「广」是广字旁，常出现在一类字的左边或上边。",
+    "why": "偏旁常提示字义的范围，知道偏旁就能猜出字大概和什么有关。",
+    "demo": "偏旁「广」变形成字的过程：先出现原物，再简化成偏旁，再与别的部件拼成字。"
+   },
+   "radical": "广",
+   "radicalName": "广字旁",
+   "exampleChars": [
+    {
+     "char": "庭",
+     "meaning": "房屋前面的空地"
+    },
+    {
+     "char": "庆",
+     "meaning": "为喜事高兴、祝贺"
+    },
+    {
+     "char": "府",
+     "meaning": "办公的地方"
+    }
+   ],
+   "scriptSummary": "字理一句由私有库按偏旁自拟，教材内容只写提要",
+   "clip": {
+    "file": "explain/chinese/g3a/rad_广字旁_B.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/rad_广字旁_B.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：看，这是广字旁「广」。",
+    "带「广」的字，意思常常和它有关。",
+    "比如：庭、庆、府。",
+    "下次遇到新字，先看偏旁猜一猜！"
+   ],
+   "characters": [
+    "xiaoya",
+    "gugu"
+   ]
+  },
+  {
+   "id": "ch.explain.u1.C",
+   "kind": "C",
+   "knowledgePoint": "阅读理解（k200）",
+   "unit": 1,
+   "lessonIds": [
+    "u1-l1",
+    "u1-l2",
+    "u1-l3"
+   ],
+   "template": "explain-short/find-answer-sentence",
+   "status": "script-ready",
+   "three": {
+    "what": "读短文答题，答案要从短文里找，不凭印象猜。",
+    "why": "答案句在短文里有根据，找到根据才答得准。",
+    "demo": "题干→回到短文→圈出答案句→对照选项；再换一题重复一遍。"
+   },
+   "scriptSummary": "本单元阅读选择题（chinese-unit1.json）的答题做法；短文原文不放入脚本，运行时由题库取 passageId、题干、答案句位置",
+   "dataSlots": [
+    "passageId",
+    "stem",
+    "answerSentenceIndex"
+   ],
+   "clip": {
+    "file": "explain/chinese/g3a/u1_C.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u1_C.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：做阅读题，先看题目问什么。",
+    "再回到短文，一句一句找，找到和题目最像的那一句。",
+    "圈出来，再对着选项，答案就在这里！"
+   ],
+   "characters": [
+    "xiaoya",
+    "daqing-yeye"
+   ]
+  },
+  {
+   "id": "ch.explain.u2.C",
+   "kind": "C",
+   "knowledgePoint": "阅读理解（k200）",
+   "unit": 2,
+   "lessonIds": [
+    "u2-l4",
+    "u2-l5",
+    "u2-l6",
+    "u2-l7"
+   ],
+   "template": "explain-short/find-answer-sentence",
+   "status": "script-ready",
+   "three": {
+    "what": "读短文答题，答案要从短文里找，不凭印象猜。",
+    "why": "答案句在短文里有根据，找到根据才答得准。",
+    "demo": "题干→回到短文→圈出答案句→对照选项；再换一题重复一遍。"
+   },
+   "scriptSummary": "本单元阅读选择题（chinese-unit2.json）的答题做法；短文原文不放入脚本，运行时由题库取 passageId、题干、答案句位置",
+   "dataSlots": [
+    "passageId",
+    "stem",
+    "answerSentenceIndex"
+   ],
+   "clip": {
+    "file": "explain/chinese/g3a/u2_C.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u2_C.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：做阅读题，先看题目问什么。",
+    "再回到短文，一句一句找，找到和题目最像的那一句。",
+    "圈出来，再对着选项，答案就在这里！"
+   ],
+   "characters": [
+    "xiaoya",
+    "daqing-yeye"
+   ]
+  },
+  {
+   "id": "ch.explain.u3.C",
+   "kind": "C",
+   "knowledgePoint": "阅读理解（k200）",
+   "unit": 3,
+   "lessonIds": [
+    "u3-l8",
+    "u3-l9",
+    "u3-l10"
+   ],
+   "template": "explain-short/find-answer-sentence",
+   "status": "script-ready",
+   "three": {
+    "what": "读短文答题，答案要从短文里找，不凭印象猜。",
+    "why": "答案句在短文里有根据，找到根据才答得准。",
+    "demo": "题干→回到短文→圈出答案句→对照选项；再换一题重复一遍。"
+   },
+   "scriptSummary": "本单元阅读选择题（chinese-unit3.json）的答题做法；短文原文不放入脚本，运行时由题库取 passageId、题干、答案句位置",
+   "dataSlots": [
+    "passageId",
+    "stem",
+    "answerSentenceIndex"
+   ],
+   "clip": {
+    "file": "explain/chinese/g3a/u3_C.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u3_C.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：做阅读题，先看题目问什么。",
+    "再回到短文，一句一句找，找到和题目最像的那一句。",
+    "圈出来，再对着选项，答案就在这里！"
+   ],
+   "characters": [
+    "xiaoya",
+    "daqing-yeye"
+   ]
+  },
+  {
+   "id": "ch.explain.u4.C",
+   "kind": "C",
+   "knowledgePoint": "阅读理解（k200）",
+   "unit": 4,
+   "lessonIds": [
+    "u4-l11",
+    "u4-l12",
+    "u4-l13"
+   ],
+   "template": "explain-short/find-answer-sentence",
+   "status": "script-ready",
+   "three": {
+    "what": "读短文答题，答案要从短文里找，不凭印象猜。",
+    "why": "答案句在短文里有根据，找到根据才答得准。",
+    "demo": "题干→回到短文→圈出答案句→对照选项；再换一题重复一遍。"
+   },
+   "scriptSummary": "本单元阅读选择题（chinese-unit4.json）的答题做法；短文原文不放入脚本，运行时由题库取 passageId、题干、答案句位置",
+   "dataSlots": [
+    "passageId",
+    "stem",
+    "answerSentenceIndex"
+   ],
+   "clip": {
+    "file": "explain/chinese/g3a/u4_C.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u4_C.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：做阅读题，先看题目问什么。",
+    "再回到短文，一句一句找，找到和题目最像的那一句。",
+    "圈出来，再对着选项，答案就在这里！"
+   ],
+   "characters": [
+    "xiaoya",
+    "daqing-yeye"
+   ]
+  },
+  {
+   "id": "ch.explain.u5.C",
+   "kind": "C",
+   "knowledgePoint": "阅读理解（k200）",
+   "unit": 5,
+   "lessonIds": [
+    "u5-l14",
+    "u5-l15"
+   ],
+   "template": "explain-short/find-answer-sentence",
+   "status": "script-ready",
+   "three": {
+    "what": "读短文答题，答案要从短文里找，不凭印象猜。",
+    "why": "答案句在短文里有根据，找到根据才答得准。",
+    "demo": "题干→回到短文→圈出答案句→对照选项；再换一题重复一遍。"
+   },
+   "scriptSummary": "本单元阅读选择题（chinese-unit5.json）的答题做法；短文原文不放入脚本，运行时由题库取 passageId、题干、答案句位置",
+   "dataSlots": [
+    "passageId",
+    "stem",
+    "answerSentenceIndex"
+   ],
+   "clip": {
+    "file": "explain/chinese/g3a/u5_C.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u5_C.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：做阅读题，先看题目问什么。",
+    "再回到短文，一句一句找，找到和题目最像的那一句。",
+    "圈出来，再对着选项，答案就在这里！"
+   ],
+   "characters": [
+    "xiaoya",
+    "daqing-yeye"
+   ]
+  },
+  {
+   "id": "ch.explain.u6.C",
+   "kind": "C",
+   "knowledgePoint": "阅读理解（k200）",
+   "unit": 6,
+   "lessonIds": [
+    "u6-l16",
+    "u6-l17",
+    "u6-l18",
+    "u6-l19"
+   ],
+   "template": "explain-short/find-answer-sentence",
+   "status": "script-ready",
+   "three": {
+    "what": "读短文答题，答案要从短文里找，不凭印象猜。",
+    "why": "答案句在短文里有根据，找到根据才答得准。",
+    "demo": "题干→回到短文→圈出答案句→对照选项；再换一题重复一遍。"
+   },
+   "scriptSummary": "本单元阅读选择题（chinese-unit6.json）的答题做法；短文原文不放入脚本，运行时由题库取 passageId、题干、答案句位置",
+   "dataSlots": [
+    "passageId",
+    "stem",
+    "answerSentenceIndex"
+   ],
+   "clip": {
+    "file": "explain/chinese/g3a/u6_C.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u6_C.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：做阅读题，先看题目问什么。",
+    "再回到短文，一句一句找，找到和题目最像的那一句。",
+    "圈出来，再对着选项，答案就在这里！"
+   ],
+   "characters": [
+    "xiaoya",
+    "daqing-yeye"
+   ]
+  },
+  {
+   "id": "ch.explain.u7.C",
+   "kind": "C",
+   "knowledgePoint": "阅读理解（k200）",
+   "unit": 7,
+   "lessonIds": [
+    "u7-l20",
+    "u7-l21",
+    "u7-l22"
+   ],
+   "template": "explain-short/find-answer-sentence",
+   "status": "script-ready",
+   "three": {
+    "what": "读短文答题，答案要从短文里找，不凭印象猜。",
+    "why": "答案句在短文里有根据，找到根据才答得准。",
+    "demo": "题干→回到短文→圈出答案句→对照选项；再换一题重复一遍。"
+   },
+   "scriptSummary": "本单元阅读选择题（chinese-unit7.json）的答题做法；短文原文不放入脚本，运行时由题库取 passageId、题干、答案句位置",
+   "dataSlots": [
+    "passageId",
+    "stem",
+    "answerSentenceIndex"
+   ],
+   "clip": {
+    "file": "explain/chinese/g3a/u7_C.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u7_C.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：做阅读题，先看题目问什么。",
+    "再回到短文，一句一句找，找到和题目最像的那一句。",
+    "圈出来，再对着选项，答案就在这里！"
+   ],
+   "characters": [
+    "xiaoya",
+    "daqing-yeye"
+   ]
+  },
+  {
+   "id": "ch.explain.u8.C",
+   "kind": "C",
+   "knowledgePoint": "阅读理解（k200）",
+   "unit": 8,
+   "lessonIds": [
+    "u8-l23",
+    "u8-l24",
+    "u8-l25",
+    "u8-l26"
+   ],
+   "template": "explain-short/find-answer-sentence",
+   "status": "script-ready",
+   "three": {
+    "what": "读短文答题，答案要从短文里找，不凭印象猜。",
+    "why": "答案句在短文里有根据，找到根据才答得准。",
+    "demo": "题干→回到短文→圈出答案句→对照选项；再换一题重复一遍。"
+   },
+   "scriptSummary": "本单元阅读选择题（chinese-unit8.json）的答题做法；短文原文不放入脚本，运行时由题库取 passageId、题干、答案句位置",
+   "dataSlots": [
+    "passageId",
+    "stem",
+    "answerSentenceIndex"
+   ],
+   "clip": {
+    "file": "explain/chinese/g3a/u8_C.mp4",
+    "filePlaceholder": true,
+    "captions": "explain/chinese/g3a/u8_C.captions.json",
+    "maxSeconds": 60
+   },
+   "voiceover": [
+    "小芽说：做阅读题，先看题目问什么。",
+    "再回到短文，一句一句找，找到和题目最像的那一句。",
+    "圈出来，再对着选项，答案就在这里！"
+   ],
+   "characters": [
+    "xiaoya",
+    "daqing-yeye"
+   ]
+  }
+ ],
+ "lessons": [
+  {
+   "lessonId": "u1-l1",
+   "unit": 1,
+   "title": "大青树下的小学",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "纟",
+      "radicalName": "绞丝旁",
+      "chars": [
+       {
+        "char": "绒",
+        "meaning": "柔软细小的毛"
+       }
+      ]
+     },
+     {
+      "radical": "日",
+      "radicalName": "日字旁",
+      "chars": [
+       {
+        "char": "昂",
+        "meaning": "把头抬起来"
+       },
+       {
+        "char": "晃",
+        "meaning": "光亮一闪"
+       }
+      ]
+     },
+     {
+      "radical": "扌",
+      "radicalName": "提手旁",
+      "chars": [
+       {
+        "char": "扬",
+        "meaning": "向上举起、升起"
+       },
+       {
+        "char": "招",
+        "meaning": "举起手来打招呼"
+       }
+      ]
+     },
+     {
+      "radical": "几",
+      "radicalName": "几字框",
+      "chars": [
+       {
+        "char": "凤",
+        "meaning": "传说中的神鸟"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit1.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u1-l1.A"
+   ]
+  },
+  {
+   "lessonId": "u1-l2",
+   "unit": 1,
+   "title": "花的学校",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "车",
+      "radicalName": "车字旁",
+      "chars": [
+       {
+        "char": "轰",
+        "meaning": "很大的响声"
+       }
+      ]
+     },
+     {
+      "radical": "氵",
+      "radicalName": "三点水",
+      "chars": [
+       {
+        "char": "湿",
+        "meaning": "含水多、不干"
+       },
+       {
+        "char": "润",
+        "meaning": "不干燥、有水分"
+       }
+      ]
+     },
+     {
+      "radical": "艹",
+      "radicalName": "草字头",
+      "chars": [
+       {
+        "char": "荒",
+        "meaning": "没有人住、没有开垦"
+       }
+      ]
+     },
+     {
+      "radical": "竹",
+      "radicalName": "竹字头",
+      "chars": [
+       {
+        "char": "笛",
+        "meaning": "用竹子做的吹奏乐器"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit1.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u1-l2.A"
+   ]
+  },
+  {
+   "lessonId": "u1-l3",
+   "unit": 1,
+   "title": "不懂就要问",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "讠",
+      "radicalName": "言字旁",
+      "chars": [
+       {
+        "char": "诵",
+        "meaning": "有感情地大声读"
+       },
+       {
+        "char": "详",
+        "meaning": "周全、仔细"
+       }
+      ]
+     },
+     {
+      "radical": "亻",
+      "radicalName": "单人旁",
+      "chars": [
+       {
+        "char": "例",
+        "meaning": "举出来说明问题的事物"
+       }
+      ]
+     },
+     {
+      "radical": "米",
+      "radicalName": "米字旁",
+      "chars": [
+       {
+        "char": "糊",
+        "meaning": "用黏的东西把东西粘上"
+       }
+      ]
+     },
+     {
+      "radical": "戈",
+      "radicalName": "戈字旁",
+      "chars": [
+       {
+        "char": "戒",
+        "meaning": "小心防备"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit1.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u1-l3.A"
+   ]
+  },
+  {
+   "lessonId": "u2-l4",
+   "unit": 2,
+   "title": "古诗三首",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "广",
+      "radicalName": "广字旁",
+      "chars": [
+       {
+        "char": "庭",
+        "meaning": "房屋前面的空地"
+       }
+      ]
+     },
+     {
+      "radical": "木",
+      "radicalName": "木字旁",
+      "chars": [
+       {
+        "char": "未",
+        "meaning": "还没有"
+       },
+       {
+        "char": "枫",
+        "meaning": "一种秋天叶子变红的树"
+       }
+      ]
+     },
+     {
+      "radical": "斗",
+      "radicalName": "斗字旁",
+      "chars": [
+       {
+        "char": "斜",
+        "meaning": "不正、倾斜"
+       }
+      ]
+     },
+     {
+      "radical": "彳",
+      "radicalName": "双人旁",
+      "chars": [
+       {
+        "char": "径",
+        "meaning": "小路"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit2.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u2-l4.A"
+   ]
+  },
+  {
+   "lessonId": "u2-l5",
+   "unit": 2,
+   "title": "铺满金色巴掌的水泥道",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "米",
+      "radicalName": "米字旁",
+      "chars": [
+       {
+        "char": "粘",
+        "meaning": "黏的东西互相连在一起"
+       }
+      ]
+     },
+     {
+      "radical": "卩",
+      "radicalName": "单耳旁",
+      "chars": [
+       {
+        "char": "印",
+        "meaning": "留下的痕迹，或刻了字的图章"
+       }
+      ]
+     },
+     {
+      "radical": "刂",
+      "radicalName": "立刀旁",
+      "chars": [
+       {
+        "char": "列",
+        "meaning": "排成行"
+       }
+      ]
+     },
+     {
+      "radical": "冫",
+      "radicalName": "两点水",
+      "chars": [
+       {
+        "char": "凌",
+        "meaning": "杂乱，也指冰"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit2.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u2-l5.A"
+   ]
+  },
+  {
+   "lessonId": "u2-l6",
+   "unit": 2,
+   "title": "秋天的雨",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "钅",
+      "radicalName": "金字旁",
+      "chars": [
+       {
+        "char": "钥",
+        "meaning": "开锁的工具，常和匙连用"
+       }
+      ]
+     },
+     {
+      "radical": "匕",
+      "radicalName": "匕字旁",
+      "chars": [
+       {
+        "char": "匙",
+        "meaning": "开锁的钥匙，或舀东西的小勺"
+       }
+      ]
+     },
+     {
+      "radical": "纟",
+      "radicalName": "绞丝旁",
+      "chars": [
+       {
+        "char": "缤",
+        "meaning": "繁多而且颜色丰富"
+       }
+      ]
+     },
+     {
+      "radical": "木",
+      "radicalName": "木字旁",
+      "chars": [
+       {
+        "char": "枚",
+        "meaning": "用于小而圆的东西的量词"
+       },
+       {
+        "char": "橘",
+        "meaning": "一种黄色的水果"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit2.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u2-l6.A"
+   ]
+  },
+  {
+   "lessonId": "u2-l7",
+   "unit": 2,
+   "title": "听听，秋的声音",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "扌",
+      "radicalName": "提手旁",
+      "chars": [
+       {
+        "char": "抖",
+        "meaning": "颤动、甩动"
+       },
+       {
+        "char": "振",
+        "meaning": "摇动、挥动"
+       },
+       {
+        "char": "掠",
+        "meaning": "很快地擦过"
+       }
+      ]
+     },
+     {
+      "radical": "口",
+      "radicalName": "口字旁",
+      "chars": [
+       {
+        "char": "吟",
+        "meaning": "有节奏地读或唱"
+       }
+      ]
+     },
+     {
+      "radical": "音",
+      "radicalName": "音字旁",
+      "chars": [
+       {
+        "char": "韵",
+        "meaning": "好听的声音、声调"
+       }
+      ]
+     },
+     {
+      "radical": "辶",
+      "radicalName": "走之底",
+      "chars": [
+       {
+        "char": "辽",
+        "meaning": "遥远"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit2.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u2-l7.A"
+   ]
+  },
+  {
+   "lessonId": "u3-l8",
+   "unit": 3,
+   "title": "总也倒不了的老屋",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "目",
+      "radicalName": "目字旁",
+      "chars": [
+       {
+        "char": "眯",
+        "meaning": "眼皮合拢，眼睛变细"
+       }
+      ]
+     },
+     {
+      "radical": "口",
+      "radicalName": "口字旁",
+      "chars": [
+       {
+        "char": "哦",
+        "meaning": "表示明白了的叹词"
+       },
+       {
+        "char": "喵",
+        "meaning": "学小猫叫的声音"
+       },
+       {
+        "char": "叽",
+        "meaning": "形容细小的叫声"
+       }
+      ]
+     },
+     {
+      "radical": "纟",
+      "radicalName": "绞丝旁",
+      "chars": [
+       {
+        "char": "缝",
+        "meaning": "用针线连起来"
+       }
+      ]
+     },
+     {
+      "radical": "角",
+      "radicalName": "角字旁",
+      "chars": [
+       {
+        "char": "解",
+        "meaning": "把连着的东西分开、弄明白"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit3.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u3-l8.A"
+   ]
+  },
+  {
+   "lessonId": "u3-l9",
+   "unit": 3,
+   "title": "犟龟",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "阝",
+      "radicalName": "左耳旁",
+      "chars": [
+       {
+        "char": "陶",
+        "meaning": "用泥土烧成的器物"
+       }
+      ]
+     },
+     {
+      "radical": "辶",
+      "radicalName": "走之旁",
+      "chars": [
+       {
+        "char": "适",
+        "meaning": "合乎、正好"
+       },
+       {
+        "char": "途",
+        "meaning": "走过的路"
+       }
+      ]
+     },
+     {
+      "radical": "讠",
+      "radicalName": "言字旁",
+      "chars": [
+       {
+        "char": "谈",
+        "meaning": "说话、交流"
+       }
+      ]
+     },
+     {
+      "radical": "女",
+      "radicalName": "女字旁",
+      "chars": [
+       {
+        "char": "婚",
+        "meaning": "男女结成夫妻"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit3.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u3-l9.A"
+   ]
+  },
+  {
+   "lessonId": "u3-l10",
+   "unit": 3,
+   "title": "小狗学叫",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "阝",
+      "radicalName": "左耳旁",
+      "chars": [
+       {
+        "char": "陌",
+        "meaning": "不认识、不熟悉"
+       }
+      ]
+     },
+     {
+      "radical": "口",
+      "radicalName": "口字旁",
+      "chars": [
+       {
+        "char": "呜",
+        "meaning": "形容哭声、风声或汽笛声"
+       }
+      ]
+     },
+     {
+      "radical": "讠",
+      "radicalName": "言字旁",
+      "chars": [
+       {
+        "char": "讨",
+        "meaning": "要求、研究"
+       },
+       {
+        "char": "访",
+        "meaning": "去看望、探问"
+       }
+      ]
+     },
+     {
+      "radical": "厂",
+      "radicalName": "厂字头",
+      "chars": [
+       {
+        "char": "厌",
+        "meaning": "不喜欢、不想要"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit3.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u3-l10.A"
+   ]
+  },
+  {
+   "lessonId": "u4-l11",
+   "unit": 4,
+   "title": "宝葫芦的秘密",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "艹",
+      "radicalName": "草字头",
+      "chars": [
+       {
+        "char": "葫",
+        "meaning": "葫芦的第一个字"
+       },
+       {
+        "char": "芦",
+        "meaning": "一种能长出葫芦的植物"
+       },
+       {
+        "char": "葵",
+        "meaning": "向着太阳转的植物"
+       }
+      ]
+     },
+     {
+      "radical": "扌",
+      "radicalName": "提手旁",
+      "chars": [
+       {
+        "char": "掘",
+        "meaning": "用工具向下挖"
+       }
+      ]
+     },
+     {
+      "radical": "钅",
+      "radicalName": "金字旁",
+      "chars": [
+       {
+        "char": "错",
+        "meaning": "不对、不正确"
+       }
+      ]
+     },
+     {
+      "radical": "忄",
+      "radicalName": "竖心旁",
+      "chars": [
+       {
+        "char": "怜",
+        "meaning": "同情、爱惜"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit4.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u4-l11.A"
+   ]
+  },
+  {
+   "lessonId": "u4-l12",
+   "unit": 4,
+   "title": "在牛肚子里旅行",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "日",
+      "radicalName": "日字旁",
+      "chars": [
+       {
+        "char": "晴",
+        "meaning": "天空没有云、阳光足"
+       }
+      ]
+     },
+     {
+      "radical": "口",
+      "radicalName": "口字旁",
+      "chars": [
+       {
+        "char": "咬",
+        "meaning": "用牙齿夹住或切断"
+       },
+       {
+        "char": "咽",
+        "meaning": "嘴巴后面吞东西的通道"
+       },
+       {
+        "char": "嗝",
+        "meaning": "胃里的气从嘴里冲出的声音"
+       }
+      ]
+     },
+     {
+      "radical": "方",
+      "radicalName": "方字旁",
+      "chars": [
+       {
+        "char": "旅",
+        "meaning": "出门到远处去"
+       }
+      ]
+     },
+     {
+      "radical": "月",
+      "radicalName": "月字底",
+      "chars": [
+       {
+        "char": "胃",
+        "meaning": "装食物、消化食物的器官"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit4.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u4-l12.A"
+   ]
+  },
+  {
+   "lessonId": "u4-l13",
+   "unit": 4,
+   "title": "一块奶酪",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "宀",
+      "radicalName": "宝盖头",
+      "chars": [
+       {
+        "char": "宣",
+        "meaning": "公开告诉大家"
+       }
+      ]
+     },
+     {
+      "radical": "讠",
+      "radicalName": "言字旁",
+      "chars": [
+       {
+        "char": "诱",
+        "meaning": "引着别人去做"
+       }
+      ]
+     },
+     {
+      "radical": "氵",
+      "radicalName": "三点水",
+      "chars": [
+       {
+        "char": "渣",
+        "meaning": "东西剩下的碎末"
+       }
+      ]
+     },
+     {
+      "radical": "犭",
+      "radicalName": "反犬旁",
+      "chars": [
+       {
+        "char": "犯",
+        "meaning": "做了不该做的事"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit4.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u4-l13.A"
+   ]
+  },
+  {
+   "lessonId": "u5-l14",
+   "unit": 5,
+   "title": "搭船的鸟",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "鸟",
+      "radicalName": "鸟字旁",
+      "chars": [
+       {
+        "char": "鹦",
+        "meaning": "会学人说话的鸟，和鹉连用"
+       },
+       {
+        "char": "鹉",
+        "meaning": "鹦鹉的第二个字"
+       }
+      ]
+     },
+     {
+      "radical": "舟",
+      "radicalName": "舟字旁",
+      "chars": [
+       {
+        "char": "舱",
+        "meaning": "船里放人或东西的地方"
+       }
+      ]
+     },
+     {
+      "radical": "口",
+      "radicalName": "口字旁",
+      "chars": [
+       {
+        "char": "啦",
+        "meaning": "表示高兴或提醒的语气词"
+       }
+      ]
+     },
+     {
+      "radical": "彳",
+      "radicalName": "双人旁",
+      "chars": [
+       {
+        "char": "衔",
+        "meaning": "用嘴含着"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit5.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u5-l14.A"
+   ]
+  },
+  {
+   "lessonId": "u5-l15",
+   "unit": 5,
+   "title": "金色的草地",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "艹",
+      "radicalName": "草字头",
+      "chars": [
+       {
+        "char": "蒲",
+        "meaning": "生在水边的草"
+       },
+       {
+        "char": "英",
+        "meaning": "花；杰出的"
+       },
+       {
+        "char": "茸",
+        "meaning": "细而软的毛"
+       }
+      ]
+     },
+     {
+      "radical": "扌",
+      "radicalName": "提手旁",
+      "chars": [
+       {
+        "char": "拢",
+        "meaning": "合在一起、靠近"
+       }
+      ]
+     },
+     {
+      "radical": "月",
+      "radicalName": "月字旁",
+      "chars": [
+       {
+        "char": "脸",
+        "meaning": "头的前面部分"
+       }
+      ]
+     },
+     {
+      "radical": "钅",
+      "radicalName": "金字旁",
+      "chars": [
+       {
+        "char": "钓",
+        "meaning": "用饵和钩子捉鱼"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit5.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u5-l15.A"
+   ]
+  },
+  {
+   "lessonId": "u6-l16",
+   "unit": 6,
+   "title": "富饶的西沙群岛",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "饣",
+      "radicalName": "食字旁",
+      "chars": [
+       {
+        "char": "饶",
+        "meaning": "多、宽恕"
+       }
+      ]
+     },
+     {
+      "radical": "亻",
+      "radicalName": "单人旁",
+      "chars": [
+       {
+        "char": "优",
+        "meaning": "好、出色"
+       }
+      ]
+     },
+     {
+      "radical": "山",
+      "radicalName": "山字旁",
+      "chars": [
+       {
+        "char": "崖",
+        "meaning": "又高又陡的山边"
+       }
+      ]
+     },
+     {
+      "radical": "厶",
+      "radicalName": "私字头",
+      "chars": [
+       {
+        "char": "参",
+        "meaning": "加入、参加"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit6.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u6-l16.A"
+   ]
+  },
+  {
+   "lessonId": "u6-l17",
+   "unit": 6,
+   "title": "海滨小城",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "氵",
+      "radicalName": "三点水",
+      "chars": [
+       {
+        "char": "滨",
+        "meaning": "靠近水边的地方"
+       },
+       {
+        "char": "滩",
+        "meaning": "水边的沙地或泥地"
+       },
+       {
+        "char": "渔",
+        "meaning": "捕鱼"
+       }
+      ]
+     },
+     {
+      "radical": "月",
+      "radicalName": "月字旁",
+      "chars": [
+       {
+        "char": "胳",
+        "meaning": "胳膊的第一个字"
+       }
+      ]
+     },
+     {
+      "radical": "尸",
+      "radicalName": "尸字头",
+      "chars": [
+       {
+        "char": "臂",
+        "meaning": "从肩膀到手腕的部分"
+       }
+      ]
+     },
+     {
+      "radical": "目",
+      "radicalName": "目字旁",
+      "chars": [
+       {
+        "char": "睬",
+        "meaning": "理会、答理"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit6.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u6-l17.A"
+   ]
+  },
+  {
+   "lessonId": "u6-l18",
+   "unit": 6,
+   "title": "美丽的小兴安岭",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "八",
+      "radicalName": "八字头",
+      "chars": [
+       {
+        "char": "兴",
+        "meaning": "高兴的心情"
+       }
+      ]
+     },
+     {
+      "radical": "虫",
+      "radicalName": "虫字旁",
+      "chars": [
+       {
+        "char": "融",
+        "meaning": "变成水；合在一起"
+       }
+      ]
+     },
+     {
+      "radical": "亻",
+      "radicalName": "单人旁",
+      "chars": [
+       {
+        "char": "侧",
+        "meaning": "旁边"
+       }
+      ]
+     },
+     {
+      "radical": "欠",
+      "radicalName": "欠字旁",
+      "chars": [
+       {
+        "char": "欣",
+        "meaning": "高兴"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit6.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u6-l18.A"
+   ]
+  },
+  {
+   "lessonId": "u6-l19",
+   "unit": 6,
+   "title": "香港，璀璨的明珠",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "贝",
+      "radicalName": "贝字旁",
+      "chars": [
+       {
+        "char": "贸",
+        "meaning": "买卖东西"
+       },
+       {
+        "char": "赠",
+        "meaning": "把东西送给别人"
+       }
+      ]
+     },
+     {
+      "radical": "忄",
+      "radicalName": "竖心旁",
+      "chars": [
+       {
+        "char": "愧",
+        "meaning": "做错事后心里不安"
+       }
+      ]
+     },
+     {
+      "radical": "亻",
+      "radicalName": "单人旁",
+      "chars": [
+       {
+        "char": "仅",
+        "meaning": "只、不多"
+       }
+      ]
+     },
+     {
+      "radical": "讠",
+      "radicalName": "言字旁",
+      "chars": [
+       {
+        "char": "议",
+        "meaning": "商量、讨论"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit6.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u6-l19.A"
+   ]
+  },
+  {
+   "lessonId": "u7-l20",
+   "unit": 7,
+   "title": "古诗三首",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "辶",
+      "radicalName": "走之旁",
+      "chars": [
+       {
+        "char": "返",
+        "meaning": "回来"
+       }
+      ]
+     },
+     {
+      "radical": "艹",
+      "radicalName": "草字头",
+      "chars": [
+       {
+        "char": "苔",
+        "meaning": "潮湿处长的绿色小植物"
+       }
+      ]
+     },
+     {
+      "radical": "亠",
+      "radicalName": "京字头",
+      "chars": [
+       {
+        "char": "亦",
+        "meaning": "也"
+       }
+      ]
+     },
+     {
+      "radical": "扌",
+      "radicalName": "提手旁",
+      "chars": [
+       {
+        "char": "抹",
+        "meaning": "擦、涂"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit7.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u7-l20.A"
+   ]
+  },
+  {
+   "lessonId": "u7-l21",
+   "unit": 7,
+   "title": "大自然的声音",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "女",
+      "radicalName": "女字旁",
+      "chars": [
+       {
+        "char": "妙",
+        "meaning": "好、巧"
+       }
+      ]
+     },
+     {
+      "radical": "大",
+      "radicalName": "大字头",
+      "chars": [
+       {
+        "char": "奏",
+        "meaning": "演出音乐"
+       }
+      ]
+     },
+     {
+      "radical": "口",
+      "radicalName": "口字旁",
+      "chars": [
+       {
+        "char": "呢",
+        "meaning": "表示疑问或持续的语气词"
+       },
+       {
+        "char": "喃",
+        "meaning": "小声自言自语"
+       },
+       {
+        "char": "器",
+        "meaning": "用具"
+       }
+      ]
+     },
+     {
+      "radical": "氵",
+      "radicalName": "三点水",
+      "chars": [
+       {
+        "char": "激",
+        "meaning": "情绪起伏、用力冲击"
+       },
+       {
+        "char": "汇",
+        "meaning": "水流合在一起；聚集"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit7.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u7-l21.A"
+   ]
+  },
+  {
+   "lessonId": "u7-l22",
+   "unit": 7,
+   "title": "读不完的大书",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "麻",
+      "radicalName": "麻字旁",
+      "chars": [
+       {
+        "char": "麻",
+        "meaning": "一种植物，也指表面不平或发木"
+       }
+      ]
+     },
+     {
+      "radical": "方",
+      "radicalName": "方字旁",
+      "chars": [
+       {
+        "char": "旋",
+        "meaning": "绕着圈转"
+       }
+      ]
+     },
+     {
+      "radical": "广",
+      "radicalName": "广字旁",
+      "chars": [
+       {
+        "char": "序",
+        "meaning": "先后的次第"
+       }
+      ]
+     },
+     {
+      "radical": "贝",
+      "radicalName": "贝字旁",
+      "chars": [
+       {
+        "char": "贝",
+        "meaning": "有硬壳的软体动物"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit7.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u7-l22.A"
+   ]
+  },
+  {
+   "lessonId": "u8-l23",
+   "unit": 8,
+   "title": "司马光",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "口",
+      "radicalName": "口字旁",
+      "chars": [
+       {
+        "char": "司",
+        "meaning": "主管；办事的单位"
+       }
+      ]
+     },
+     {
+      "radical": "白",
+      "radicalName": "白字旁",
+      "chars": [
+       {
+        "char": "皆",
+        "meaning": "都、全"
+       }
+      ]
+     },
+     {
+      "radical": "廾",
+      "radicalName": "廾字头",
+      "chars": [
+       {
+        "char": "弃",
+        "meaning": "丢下不要"
+       }
+      ]
+     },
+     {
+      "radical": "癶",
+      "radicalName": "登字头",
+      "chars": [
+       {
+        "char": "登",
+        "meaning": "往上走"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit8.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u8-l23.A"
+   ]
+  },
+  {
+   "lessonId": "u8-l24",
+   "unit": 8,
+   "title": "一定要争气",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "工",
+      "radicalName": "工字旁",
+      "chars": [
+       {
+        "char": "差",
+        "meaning": "不好、缺少"
+       },
+       {
+        "char": "项",
+        "meaning": "事情分成的条目"
+       }
+      ]
+     },
+     {
+      "radical": "土",
+      "radicalName": "提土旁",
+      "chars": [
+       {
+        "char": "均",
+        "meaning": "平、一样"
+       }
+      ]
+     },
+     {
+      "radical": "贝",
+      "radicalName": "贝字旁",
+      "chars": [
+       {
+        "char": "资",
+        "meaning": "钱财；材料"
+       }
+      ]
+     },
+     {
+      "radical": "欠",
+      "radicalName": "欠字旁",
+      "chars": [
+       {
+        "char": "欧",
+        "meaning": "欧洲的简称"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit8.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u8-l24.A"
+   ]
+  },
+  {
+   "lessonId": "u8-l25",
+   "unit": 8,
+   "title": "手术台就是阵地",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "木",
+      "radicalName": "木字旁",
+      "chars": [
+       {
+        "char": "棒",
+        "meaning": "粗而长的木条；很好"
+       }
+      ]
+     },
+     {
+      "radical": "亻",
+      "radicalName": "单人旁",
+      "chars": [
+       {
+        "char": "伤",
+        "meaning": "受到损害"
+       }
+      ]
+     },
+     {
+      "radical": "阝",
+      "radicalName": "左耳旁",
+      "chars": [
+       {
+        "char": "陆",
+        "meaning": "地面上的大块地方"
+       }
+      ]
+     },
+     {
+      "radical": "血",
+      "radicalName": "血字旁",
+      "chars": [
+       {
+        "char": "血",
+        "meaning": "身体里流动的红色液体"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit8.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u8-l25.A"
+   ]
+  },
+  {
+   "lessonId": "u8-l26",
+   "unit": 8,
+   "title": "一个粗瓷大碗",
+   "radicalDemo": {
+    "template": "字卡拆字拼字",
+    "briefRef": "briefs/01-char-split-build.md",
+    "fill": [
+     {
+      "radical": "瓦",
+      "radicalName": "瓦字旁",
+      "chars": [
+       {
+        "char": "瓷",
+        "meaning": "用高温烧成的硬器具"
+       }
+      ]
+     },
+     {
+      "radical": "走",
+      "radicalName": "走字旁",
+      "chars": [
+       {
+        "char": "赵",
+        "meaning": "姓；古代国名"
+       }
+      ]
+     },
+     {
+      "radical": "扌",
+      "radicalName": "提手旁",
+      "chars": [
+       {
+        "char": "抗",
+        "meaning": "抵挡、不屈服"
+       }
+      ]
+     },
+     {
+      "radical": "木",
+      "radicalName": "木字旁",
+      "chars": [
+       {
+        "char": "束",
+        "meaning": "捆起来；一小把"
+       }
+      ]
+     }
+    ]
+   },
+   "wordTileDemo": {
+    "template": "词卡拖拼",
+    "briefRef": "briefs/02-word-tile-drag.md",
+    "dataSource": "chinese-unit8.json 句中选词（itemType chinese.sentence_fill）",
+    "extraFields": "params.hints 每个候选词放入后的句意提示"
+   },
+   "clips": [
+    "ch.explain.u8-l26.A"
+   ]
+  }
+ ]
+}
