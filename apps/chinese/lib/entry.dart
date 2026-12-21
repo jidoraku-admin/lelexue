@@ -18,6 +18,7 @@ import 'package:shared/widgets/widgets.dart'
         LxColors,
         LxEmptyState,
         LxSkeleton,
+        LxTheme,
         Mascot,
         MascotPose,
         SubjectBanner,
@@ -564,7 +565,19 @@ class _ChineseEntryState extends State<ChineseEntry> {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
           key: const ValueKey('unit-unlocked-toast'),
-          content: Text('第 $unit 单元全部通关，第 ${unit + 1} 单元已开放！'),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: LxColors.correctBg,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(LxTheme.cardRadius),
+            side: const BorderSide(color: LxColors.correct, width: 2),
+          ),
+          content: Text(
+            '第 $unit 单元全部通关，第 ${unit + 1} 单元已开放！',
+            style: const TextStyle(
+              color: LxColors.text,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ),
       );
     }
