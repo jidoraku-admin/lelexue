@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "subject": "math",
+  "edition": "pep",
+  "volume": "g3a",
+  "book": {
+    "bookId": "math.g3a.codex",
+    "title": "观象册"
+  },
+  "note": "summary 取自各课「本课要点」的前两条（自写提要，不含课本原文）",
+  "pages": [
+    {
+      "pageId": "math.g3a.codex.u01",
+      "unitId": "u01",
+      "title": "第一单元·观察物体",
+      "summary": [
+        "站的位置不同，看到的形状可能不同",
+        "从上面看圆柱，看到的是圆",
+        "长方体有 6 个面"
+      ],
+      "kps": [
+        "math.g3.v1.u01.k001",
+        "math.g3.v1.u01.k002",
+        "math.g3.v1.u01.k003",
+        "math.g3.v1.u01.k004",
+        "math.g3.v1.u01.k005",
+        "math.g3.v1.u01.k006"
+      ]
+    },
+    {
+      "pageId": "math.g3a.codex.u02",
+      "unitId": "u02",
+      "title": "第二单元·混合运算",
+      "summary": [
+        "同级运算从左往右依次算",
+        "两级运算：先乘除，后加减",
+        "有小括号先算括号里面的",
+        "先读题，圈出已知数和问题",
+        "两步问题要先求中间量",
+        "同一个问题可以有不同解法"
+      ],
+      "kps": [
+        "math.g3.v1.u02.k001",
+        "math.g3.v1.u02.k002",
+        "math.g3.v1.u02.k003",
+        "math.g3.v1.u02.k004",
+        "math.g3.v1.u02.k005",
+        "math.g3.v1.u02.k006",
+        "math.g3.v1.u02.k007",
+        "math.g3.v1.u02.k008",
+        "math.g3.v1.u02.k009",
+        "math.g3.v1.u02.k010",
+        "math.g3.v1.u02.k011"
+      ]
+    },
+    {
+      "pageId": "math.g3a.codex.u03",
+      "unitId": "u03",
+      "title": "第三单元·毫米、分米和千米",
+      "summary": [
+        "毫米是比厘米小的长度单位",
+        "1 分米 = 10 厘米",
+        "千米用来量比较远的路程",
+        "估测要先选一个标准",
+        "克、千克、吨是质量单位",
+        "遇到难称的东西，想办法替代"
+      ],
+      "kps": [
+        "math.g3.v1.u03.k001",
+        "math.g3.v1.u03.k002",
+        "math.g3.v1.u03.k003",
+        "math.g3.v1.u03.k004",
+        "math.g3.v1.u03.k005",
+        "math.g3.v1.u03.k006",
+        "math.g3.v1.u03.k007",
+        "math.g3.v1.u03.k008",
+        "math.g3.v1.u03.k009",
+        "math.g3.v1.u03.k010",
+        "math.g3.v1.u03.k011"
+      ]
+    },
+    {
+      "pageId": "math.g3a.codex.u04",
+      "unitId": "u04",
+      "title": "第四单元·多位数乘一位数",
+      "summary": [
+        "整十数乘一位数，先算非 0 数字",
+        "笔算乘法要数位对齐",
+        "个位乘得满几十，向十位进几",
+        "连续进位要一位一位地算",
+        "0 乘任何数都得 0",
+        "估算先把数看成整十整百数"
+      ],
+      "kps": [
+        "math.g3.v1.u04.k001",
+        "math.g3.v1.u04.k002",
+        "math.g3.v1.u04.k003",
+        "math.g3.v1.u04.k004",
+        "math.g3.v1.u04.k005",
+        "math.g3.v1.u04.k006",
+        "math.g3.v1.u04.k007",
+        "math.g3.v1.u04.k008",
+        "math.g3.v1.u04.k009",
+        "math.g3.v1.u04.k010",
+        "math.g3.v1.u04.k011",
+        "math.g3.v1.u04.k012"
+      ]
+    },
+    {
+      "pageId": "math.g3a.codex.u05",
+      "unitId": "u05",
+      "title": "第五单元·线和角",
+      "summary": [
+        "线段有 2 个端点，能量出长度",
+        "圆规能比较线段的长短",
+        "角有一个顶点和两条边",
+        "直角是 90 度，可用三角尺比",
+        "线段、射线、直线各有特点"
+      ],
+      "kps": [
+        "math.g3.v1.u05.k001",
+        "math.g3.v1.u05.k002",
+        "math.g3.v1.u05.k003",
+        "math.g3.v1.u05.k004",
+        "math.g3.v1.u05.k005",
+        "math.g3.v1.u05.k006",
+        "math.g3.v1.u05.k007",
+        "math.g3.v1.u05.k008",
+        "math.g3.v1.u05.k009"
+      ]
+    },
+    {
+      "pageId": "math.g3a.codex.u06",
+      "unitId": "u06",
+      "title": "第六单元·分数的初步认识",
+      "summary": [
+        "要先平均分",
+        "分母是平均分成的份数",
+        "分母相同，分子大的分数大",
+        "同分母分数相加，分母不变",
+        "把整体看作 1",
+        "整体可以是一堆物体"
+      ],
+      "kps": [
+        "math.g3.v1.u06.k001",
+        "math.g3.v1.u06.k002",
+        "math.g3.v1.u06.k003",
+        "math.g3.v1.u06.k004",
+        "math.g3.v1.u06.k005",
+        "math.g3.v1.u06.k006",
+        "math.g3.v1.u06.k007",
+        "math.g3.v1.u06.k008",
+        "math.g3.v1.u06.k009",
+        "math.g3.v1.u06.k010"
+      ]
+    },
+    {
+      "pageId": "math.g3a.codex.u07",
+      "unitId": "u07",
+      "title": "第七单元·复习与关联",
+      "summary": [
+        "数的组成是计算的基础",
+        "分数表示把整体平均分",
+        "长度单位：毫米、厘米、分米、米、千米",
+        "线段、射线、直线各有特点",
+        "搭配要有顺序地列举，不重复不遗漏"
+      ],
+      "kps": [
+        "math.g3.v1.u07.k001",
+        "math.g3.v1.u07.k002",
+        "math.g3.v1.u07.k003",
+        "math.g3.v1.u07.k004",
+        "math.g3.v1.u07.k005",
+        "math.g3.v1.u07.k006",
+        "math.g3.v1.u07.k007",
+        "math.g3.v1.u07.k008",
+        "math.g3.v1.u07.k009",
+        "math.g3.v1.u07.k010",
+        "math.g3.v1.u07.k011",
+        "math.g3.v1.u07.k012",
+        "math.g3.v1.u07.k013"
+      ]
+    }
+  ]
+}
