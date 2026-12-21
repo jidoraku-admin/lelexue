@@ -92,7 +92,10 @@ class _LearnPageState extends State<LearnPage> {
               key: const Key('learn-safety'),
               color: LxColors.explainBg,
               padding: const EdgeInsets.all(12),
-              child: Text('安全提示：${_screen.safety}'),
+              child: Text(
+                '安全提示：${_screen.safety}',
+                style: const TextStyle(color: LxColors.text),
+              ),
             ),
             const SizedBox(height: 12),
           ],
