@@ -56,6 +56,18 @@ void main() {
       }
       expect((p['summary'] as List), isNotEmpty);
     }
+    // 八个单元各有一页，且知识点与考场规则的单元知识点一致（去掉共通的 k150/k200）。
+    final pages = c['pages'] as List;
+    expect(pages, hasLength(8));
+    final unitKps = (_load('exam-rules.json')['unitExam'] as Map)['unitKps'] as Map;
+    for (final p in pages) {
+      final id = (p as Map)['unitId'] as String;
+      final expected = (unitKps[id] as List)
+          .cast<String>()
+          .where((k) => !k.endsWith('.k150') && !k.endsWith('.k200'))
+          .toSet();
+      expect((p['kps'] as List).cast<String>().toSet(), expected, reason: id);
+    }
     for (final f in [
       'rank-ladder.volumes.json',
       'exam-rules.json',

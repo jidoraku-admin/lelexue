@@ -3,7 +3,11 @@
   "subject": "chinese",
   "edition": "tongbian",
   "volume": "g3a",
-  "book": {"bookId": "chinese.g3a.codex", "title": "墨香册", "cover": "growth/art/codex_cover.svg"},
+  "book": {
+    "bookId": "chinese.g3a.codex",
+    "title": "墨香册",
+    "cover": "growth/art/codex_cover.svg"
+  },
   "pages": [
     {
       "pageId": "chinese.g3a.codex.u01",
@@ -15,7 +19,118 @@
         "言字旁的字和说话有关",
         "遇到不懂的地方，先圈出来，再想问谁、怎么问"
       ],
-      "kps": ["chinese.g3.v1.u01.k101", "chinese.g3.v1.u01.k102", "chinese.g3.v1.u01.k103"]
+      "kps": [
+        "chinese.g3.v1.u01.k101",
+        "chinese.g3.v1.u01.k102",
+        "chinese.g3.v1.u01.k103"
+      ]
+    },
+    {
+      "pageId": "chinese.g3a.codex.u02",
+      "unitId": "u02",
+      "title": "第二单元·古诗三首与秋天",
+      "summary": [
+        "木字旁的字，多和树木有关；王字旁和玉石有关，米字旁和粮食有关",
+        "读古诗先读准字音，再一句一句停顿，想想有哪些景物",
+        "读写景的文字，找一找颜色、气味和声音"
+      ],
+      "kps": [
+        "chinese.g3.v1.u02.k104",
+        "chinese.g3.v1.u02.k105",
+        "chinese.g3.v1.u02.k106",
+        "chinese.g3.v1.u02.k107"
+      ]
+    },
+    {
+      "pageId": "chinese.g3a.codex.u03",
+      "unitId": "u03",
+      "title": "第三单元·总也倒不了的老屋",
+      "summary": [
+        "口字旁的字和声音、嘴巴有关，目字旁的字和眼睛有关",
+        "言字旁的字和说话有关，走之底的字和行走有关",
+        "读故事可以理一理开头、经过、结果，想想藏着什么道理"
+      ],
+      "kps": [
+        "chinese.g3.v1.u03.k108",
+        "chinese.g3.v1.u03.k109",
+        "chinese.g3.v1.u03.k110"
+      ]
+    },
+    {
+      "pageId": "chinese.g3a.codex.u04",
+      "unitId": "u04",
+      "title": "第四单元·宝葫芦的秘密",
+      "summary": [
+        "草字头的字和植物有关，竖心旁的字和心情有关",
+        "口字旁和嘴巴、声音有关，日字旁和太阳、天气有关",
+        "读奇幻故事，想想人物为什么这样做、它想告诉我们什么"
+      ],
+      "kps": [
+        "chinese.g3.v1.u04.k111",
+        "chinese.g3.v1.u04.k112",
+        "chinese.g3.v1.u04.k113"
+      ]
+    },
+    {
+      "pageId": "chinese.g3a.codex.u05",
+      "unitId": "u05",
+      "title": "第五单元·搭船的鸟",
+      "summary": [
+        "提手旁的字和手的动作有关，鸟字旁的字和鸟有关",
+        "草字头和植物有关，金字旁和金属有关",
+        "观察要有顺序，抓住颜色词和样子，想象画面"
+      ],
+      "kps": [
+        "chinese.g3.v1.u05.k114",
+        "chinese.g3.v1.u05.k115"
+      ]
+    },
+    {
+      "pageId": "chinese.g3a.codex.u06",
+      "unitId": "u06",
+      "title": "第六单元·富饶的西沙群岛",
+      "summary": [
+        "木字旁和树木有关，三点水和水有关，月字旁和身体有关",
+        "读写景的文章，先找出写了哪些景物，再按顺序理清",
+        "写景时用上好词，画面会更清楚"
+      ],
+      "kps": [
+        "chinese.g3.v1.u06.k116",
+        "chinese.g3.v1.u06.k117",
+        "chinese.g3.v1.u06.k118",
+        "chinese.g3.v1.u06.k119"
+      ]
+    },
+    {
+      "pageId": "chinese.g3a.codex.u07",
+      "unitId": "u07",
+      "title": "第七单元·古诗三首与大自然的声音",
+      "summary": [
+        "走之底的字和行走有关，口字旁的字和声音有关",
+        "读古诗先读准字音、读出节奏，借助注释想象画面",
+        "读说明文，找出作者想告诉我们的话"
+      ],
+      "kps": [
+        "chinese.g3.v1.u07.k120",
+        "chinese.g3.v1.u07.k121",
+        "chinese.g3.v1.u07.k122"
+      ]
+    },
+    {
+      "pageId": "chinese.g3a.codex.u08",
+      "unitId": "u08",
+      "title": "第八单元·司马光",
+      "summary": [
+        "足字旁和脚、走路有关，火字旁和火有关，金字旁和金属有关",
+        "读古文借助注释理解意思，读人物故事抓住动作和语言",
+        "从细节里体会人物的品质，遇事要冷静沉着"
+      ],
+      "kps": [
+        "chinese.g3.v1.u08.k123",
+        "chinese.g3.v1.u08.k124",
+        "chinese.g3.v1.u08.k125",
+        "chinese.g3.v1.u08.k126"
+      ]
     }
   ]
 }
