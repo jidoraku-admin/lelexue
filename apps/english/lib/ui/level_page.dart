@@ -333,36 +333,34 @@ class _LevelPageState extends State<LevelPage> {
                   : null,
             )
           else
-            Card(
-              color: theme.colorScheme.primaryContainer,
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  children: [
-                    if (_showPicture(q))
-                      // 看图选词：静态图标作为题面，不做动画。
-                      Semantics(
-                        label: '看图选词',
-                        child: wordPicture(
-                          q.picture!,
-                          size: 96,
-                          color: theme.colorScheme.onPrimaryContainer,
-                        ),
-                      )
-                    else
-                      Text(
-                        q.prompt,
-                        style: theme.textTheme.headlineSmall,
-                        textAlign: TextAlign.center,
+            LxCard(
+              large: true,
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                children: [
+                  if (_showPicture(q))
+                    // 看图选词：静态图标作为题面，不做动画。
+                    Semantics(
+                      label: '看图选词',
+                      child: wordPicture(
+                        q.picture!,
+                        size: 96,
+                        color: LxColors.text,
                       ),
-                    if (!_showPicture(q) && isEnglish(q.prompt))
-                      IconButton(
-                        tooltip: '播放',
-                        icon: const Icon(Icons.volume_up),
-                        onPressed: () => _speech.speak(q.prompt),
-                      ),
-                  ],
-                ),
+                    )
+                  else
+                    Text(
+                      q.prompt,
+                      style: theme.textTheme.headlineSmall,
+                      textAlign: TextAlign.center,
+                    ),
+                  if (!_showPicture(q) && isEnglish(q.prompt))
+                    IconButton(
+                      tooltip: '播放',
+                      icon: const Icon(Icons.volume_up),
+                      onPressed: () => _speech.speak(q.prompt),
+                    ),
+                ],
               ),
             ),
           const SizedBox(height: 16),
@@ -526,11 +524,18 @@ class _LevelPageState extends State<LevelPage> {
                 : () => widget.onBackToLearn!(widget.level.stage),
           ),
         for (final n in notes)
-          Card(
-            key: ValueKey('grammar-note-${n.id}'),
-            child: ListTile(
-              title: Text(n.point),
-              subtitle: Text(n.explanation),
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: LxCard(
+              key: ValueKey('grammar-note-${n.id}'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(n.point, style: Theme.of(context).textTheme.titleMedium),
+                  const SizedBox(height: 4),
+                  Text(n.explanation),
+                ],
+              ),
             ),
           ),
       ],
