@@ -13,6 +13,7 @@ import 'package:shared/widgets/widgets.dart'
     show
         ChoiceState,
         ChoiceTile,
+        LessonScaffold,
         LxButton,
         LxCard,
         LxColors,
@@ -656,8 +657,10 @@ class _ChineseEntryState extends State<ChineseEntry> {
                 volume: widget.volume,
               );
             }
-            return Scaffold(
-              appBar: lxAppBar(),
+            return LessonScaffold(
+              subject: 'chinese',
+              title: _toc!.storyLabel(chapter),
+              onClose: () => Navigator.of(context).maybePop(),
               body: snap.hasError
                   ? const LxEmptyState(
                       message: '剧情加载失败，请稍后再试',
