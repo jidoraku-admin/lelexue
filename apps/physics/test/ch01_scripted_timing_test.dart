@@ -37,6 +37,7 @@ void main() {
       await tester.tapAt(topLeft + Offset(q.endCm * _pxPerCm, 45));
       await tester.pump();
       sec += _tapSec;
+      await tester.ensureVisible(find.text('确认'));
       await tester.tap(find.text('确认'));
       await tester.pump();
       sec += _tapSec;

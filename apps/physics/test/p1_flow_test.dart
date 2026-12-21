@@ -24,6 +24,7 @@ Future<void> _tapRulerCm(WidgetTester tester, double cm) async {
 Future<void> _answer(WidgetTester tester, double startCm, double endCm) async {
   await _tapRulerCm(tester, startCm);
   await _tapRulerCm(tester, endCm);
+  await tester.ensureVisible(find.text('确认'));
   await tester.tap(find.text('确认'));
   await tester.pump();
 }
@@ -77,6 +78,7 @@ void main() {
     expect(find.text('确认'), findsNothing);
     await _tapRulerCm(tester, q.endCm);
     expect(find.text('确认'), findsOneWidget);
+    await tester.ensureVisible(find.text('确认'));
     await tester.tap(find.text('确认'));
     await tester.pump();
     expect(find.textContaining('第一次读对了'), findsOneWidget);
