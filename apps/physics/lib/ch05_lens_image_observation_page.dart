@@ -71,8 +71,11 @@ class _Ch05LensImageObservationPageState
     final d = widget.data;
     final first = d.stages.first;
     final firstResult = d.resultFor(first);
-    return Scaffold(
-      appBar: AppBar(title: Text(d.text('title', {'unit': PhysicsCatalog.current.unit(5).title, 'lesson': PhysicsCatalog.current.unit(5).lessons[2].title}))),
+    return LessonScaffold(
+      subject: 'physics',
+      title: d.text('title', {'unit': PhysicsCatalog.current.unit(5).title, 'lesson': PhysicsCatalog.current.unit(5).lessons[2].title}),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
