@@ -10,6 +10,8 @@ import jidoraku.lelexue.dataplatform.JdbcOutboxStore;
 import jidoraku.lelexue.dataplatform.JdbcReferralRewardIngest;
 import jidoraku.lelexue.dataplatform.JdbcSessionVerifier;
 import jidoraku.lelexue.dataplatform.MasteryEventReceiver;
+import jidoraku.lelexue.dataplatform.JdbcGuardianLinks;
+import jidoraku.lelexue.dataplatform.MasterySummaryQuery;
 import jidoraku.lelexue.dataplatform.ProgressSnapshotsQuery;
 import jidoraku.lelexue.dataplatform.ProgressSyncReceiver;
 import jidoraku.lelexue.dataplatform.ReferralRewardReceiver;
@@ -48,13 +50,16 @@ public final class DataPlatformServer {
         if (identityUrl.isEmpty()) {
             System.out.println("mastery/progress receivers disabled: DATA_PLATFORM_IDENTITY_DB_URL not set");
         } else {
-            JdbcSessionVerifier sessions = new JdbcSessionVerifier(dataSource(identityUrl, user, password), clock);
+            javax.sql.DataSource identityDs = dataSource(identityUrl, user, password);
+            JdbcSessionVerifier sessions = new JdbcSessionVerifier(identityDs, clock);
             server.createContext(MasteryEventReceiver.PATH,
                     new MasteryEventReceiver(sessions, new JdbcOutboxStore(ds), clock).httpHandler());
             server.createContext(ProgressSyncReceiver.PATH,
                     new ProgressSyncReceiver(sessions, ds, clock).httpHandler());
             server.createContext(ProgressSnapshotsQuery.PATH,
                     new ProgressSnapshotsQuery(sessions, ds).httpHandler());
+            server.createContext(MasterySummaryQuery.PATH,
+                    new MasterySummaryQuery(sessions, new JdbcGuardianLinks(identityDs), ds).httpHandler());
         }
         server.createContext("/healthz", ex -> {
             try (ex) {
