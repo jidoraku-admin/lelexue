@@ -100,6 +100,7 @@ class _DictationPageState extends State<DictationPage> {
           Text(
             '第 ${n > _s.total ? _s.total : n} 个 / 共 ${_s.total} 个',
             key: const ValueKey('dictation-index'),
+            style: const TextStyle(color: LxColors.text),
           ),
           const SizedBox(height: 16),
           switch (_phase) {
