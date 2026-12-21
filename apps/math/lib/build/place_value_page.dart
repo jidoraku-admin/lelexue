@@ -265,13 +265,18 @@ class _PlaceValuePracticePageState extends State<PlaceValuePracticePage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                LxButton.secondary(
-                  key: const Key('pv-reset'),
-                  label: '重新摆',
-                  onPressed: () => setState(_reset),
+                // LxButton 默认铺满宽度，并排时各占一半。
+                Expanded(
+                  child: LxButton.secondary(
+                    key: const Key('pv-reset'),
+                    label: '重新摆',
+                    onPressed: () => setState(_reset),
+                  ),
                 ),
                 const SizedBox(width: 12),
-                LxButton.primary(key: const Key('pv-check'), label: '检查', onPressed: _check),
+                Expanded(
+                  child: LxButton.primary(key: const Key('pv-check'), label: '检查', onPressed: _check),
+                ),
               ],
             ),
         ],
