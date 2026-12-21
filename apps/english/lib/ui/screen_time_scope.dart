@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/screen_time_limit.dart';
 import '../domain/screen_time_usage_store.dart';
@@ -153,10 +154,13 @@ class _ScreenTimeScopeState extends State<ScreenTimeScope>
                   Expanded(
                     child: Text(msg, key: const Key('screenTimeBanner')),
                   ),
-                  TextButton(
-                    key: const Key('screenTimeDismiss'),
-                    onPressed: () => setState(() => _dismissed = true),
-                    child: const Text('知道了'),
+                  SizedBox(
+                    width: 112,
+                    child: LxButton.secondary(
+                      key: const Key('screenTimeDismiss'),
+                      label: '知道了',
+                      onPressed: () => setState(() => _dismissed = true),
+                    ),
                   ),
                 ],
               ),
