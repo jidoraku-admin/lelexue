@@ -141,20 +141,16 @@ class _Ch02BossPageState extends State<Ch02BossPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(_t('title', {'unit': _unit.title})),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-            child: LxButton.secondary(
-              key: const Key('echo-story-open'),
-              onPressed: _openStory,
-              label: _t('story'),
-              expand: false,
-            ),
-          ),
-        ],
+    return LessonScaffold(
+      subject: 'physics',
+      title: _t('title', {'unit': _unit.title}),
+      phase: 2,
+      onClose: () => Navigator.of(context).maybePop(),
+      trailing: LxButton.secondary(
+        key: const Key('echo-story-open'),
+        onPressed: _openStory,
+        label: _t('story'),
+        expand: false,
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
