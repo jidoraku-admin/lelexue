@@ -7,7 +7,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/story_film/story_film_all.dart';
 
-import 'lx_app_bar.dart';
+import 'package:shared/widgets/widgets.dart' show LessonScaffold;
 
 class UnitStoryFilmPage extends StatefulWidget {
   const UnitStoryFilmPage({
@@ -41,35 +41,35 @@ class _UnitStoryFilmPageState extends State<UnitStoryFilmPage> {
   @override
   Widget build(BuildContext context) {
     final b = _backend;
-    return Scaffold(
-      appBar: lxAppBar(title: widget.film.title),
-      body: SafeArea(
-        child: Column(
-          children: [
-            if (b is VideoPlayerStoryFilmBackend)
-              StreamBuilder<int>(
-                stream: Stream.periodic(
-                  const Duration(milliseconds: 250),
-                  (i) => i,
-                ),
-                builder: (_, _) => b.buildView(),
+    return LessonScaffold(
+      subject: 'chinese',
+      title: widget.film.title,
+      phase: 0,
+      onClose: _leave,
+      body: Column(
+        children: [
+          if (b is VideoPlayerStoryFilmBackend)
+            StreamBuilder<int>(
+              stream: Stream.periodic(
+                const Duration(milliseconds: 250),
+                (i) => i,
               ),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: StoryFilmPlayer(
-                  key: const ValueKey('unit-story-film-player'),
-                  film: widget.film,
-                  backendFactory: () => b,
-                  onFinishedGoLesson: _leave,
-                  onSkip: _leave,
-                  // 加载失败：直接进入学习，不卡住。
-                  onFallback: () => scheduleMicrotask(_leave),
-                ),
+              builder: (_, _) => b.buildView(),
+            ),
+          Expanded(
+            child: SingleChildScrollView(
+              child: StoryFilmPlayer(
+                key: const ValueKey('unit-story-film-player'),
+                film: widget.film,
+                backendFactory: () => b,
+                onFinishedGoLesson: _leave,
+                onSkip: _leave,
+                // 加载失败：直接进入学习，不卡住。
+                onFallback: () => scheduleMicrotask(_leave),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
