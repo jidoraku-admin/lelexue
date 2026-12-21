@@ -38,24 +38,11 @@ class _UnitStoryPageState extends State<UnitStoryPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: LxColors.background,
-      appBar: AppBar(
-        title: Text(
-          widget.film.title,
-          style: const TextStyle(
-              fontWeight: FontWeight.w800, color: LxColors.text),
-        ),
-        backgroundColor: LxColors.background,
-        surfaceTintColor: LxColors.background,
-        elevation: 0,
-        automaticallyImplyLeading: false,
-        leading: LxIconButton(
-          icon: Icons.arrow_back_rounded,
-          tooltip: '返回',
-          onPressed: _leave,
-        ),
-      ),
+    return LessonScaffold(
+      subject: 'chemistry',
+      title: widget.film.title,
+      phase: 0,
+      onClose: _leave,
       body: SingleChildScrollView(
         child: Column(children: [
           if (_video != null) _video!.buildView(),
