@@ -32,13 +32,18 @@ class BuildPracticeLoader extends StatelessWidget {
         if (snap.hasError) {
           return mathLoadFrame(
             context,
-            Center(key: Key('build-load-error'), child: Text('搭建题暂时打不开，先去做选择题吧。')),
+            Center(
+              key: Key('build-load-error'),
+              child: Text('搭建题暂时打不开，先去做选择题吧。'),
+            ),
           );
         }
         if (!snap.hasData) {
           return mathLoadFrame(
             context,
-            const Center(child: CircularProgressIndicator()),
+            const Center(
+              child: LxSkeleton(delay: Duration.zero, height: 120, width: 240),
+            ),
           );
         }
         return BuildPracticePage(

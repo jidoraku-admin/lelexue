@@ -2,7 +2,7 @@
 // main.dart 与 hub 入口（entry.dart）共用。
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LessonScaffold;
+import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxSkeleton;
 
 import '../learn/learn_data.dart';
 import 'items_loader.dart';
@@ -133,11 +133,11 @@ class _Unit01LoaderState extends State<Unit01Loader> {
   }
 
   Widget _loadingFrame(BuildContext context, Widget body) => LessonScaffold(
-        subject: 'math',
-        title: '加载题目',
-        onClose: () => Navigator.of(context).maybePop(),
-        body: body,
-      );
+    subject: 'math',
+    title: '加载题目',
+    onClose: () => Navigator.of(context).maybePop(),
+    body: body,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -153,7 +153,9 @@ class _Unit01LoaderState extends State<Unit01Loader> {
         if (!snapshot.hasData) {
           return _loadingFrame(
             context,
-            const Center(child: CircularProgressIndicator()),
+            const Center(
+              child: LxSkeleton(delay: Duration.zero, height: 120, width: 240),
+            ),
           );
         }
         return RestReminderBanner(

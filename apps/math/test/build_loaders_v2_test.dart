@@ -7,7 +7,7 @@ import 'package:lelexue_math/build/fraction_page.dart';
 import 'package:lelexue_math/build/length_page.dart';
 import 'package:lelexue_math/build/occlusion_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LessonScaffold;
+import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxSkeleton;
 
 void main() {
   final loaders = <String, Widget Function(Future<String> Function())>{
@@ -22,7 +22,7 @@ void main() {
       final c = Completer<String>();
       await t.pumpWidget(MaterialApp(home: make(() => c.future)));
       expect(find.byType(LessonScaffold), findsOneWidget);
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(LxSkeleton), findsOneWidget);
     });
     testWidgets('$name 失败态用共通 LessonScaffold 外框', (t) async {
       await t.pumpWidget(

@@ -88,13 +88,18 @@ class LengthPracticeLoader extends StatelessWidget {
         if (snap.hasError) {
           return mathLoadFrame(
             context,
-            Center(key: Key('length-load-error'), child: Text('这组题暂时打不开，先去做别的题吧。')),
+            Center(
+              key: Key('length-load-error'),
+              child: Text('这组题暂时打不开，先去做别的题吧。'),
+            ),
           );
         }
         if (!snap.hasData) {
           return mathLoadFrame(
             context,
-            const Center(child: CircularProgressIndicator()),
+            const Center(
+              child: LxSkeleton(delay: Duration.zero, height: 120, width: 240),
+            ),
           );
         }
         return LengthPracticePage(
