@@ -94,7 +94,7 @@ class _CharCardViewState extends State<CharCardView>
 
   Widget _chip(String text, Key k) => Padding(
     padding: const EdgeInsets.only(right: 12, bottom: 4),
-    child: Text(text, key: k, style: const TextStyle(fontSize: 15)),
+    child: Text(text, key: k, style: const TextStyle(fontSize: 15, color: LxColors.text)),
   );
 
   @override
@@ -110,7 +110,7 @@ class _CharCardViewState extends State<CharCardView>
               Text(
                 c.pinyin,
                 key: const ValueKey('char-card-pinyin'),
-                style: const TextStyle(fontSize: 22),
+                style: const TextStyle(fontSize: 22, color: LxColors.text),
               ),
               LxIconButton(
                 key: const ValueKey('char-card-speak'),
@@ -137,7 +137,7 @@ class _CharCardViewState extends State<CharCardView>
                             opacity: 0.12,
                             child: Text(
                               c.char,
-                              style: const TextStyle(fontSize: 120),
+                              style: const TextStyle(fontSize: 120, color: LxColors.text),
                             ),
                           ),
                         ),
@@ -147,7 +147,7 @@ class _CharCardViewState extends State<CharCardView>
                       child: Text(
                         c.char,
                         key: const ValueKey('char-card-static'),
-                        style: const TextStyle(fontSize: 120),
+                        style: const TextStyle(fontSize: 120, color: LxColors.text),
                       ),
                     ),
             ),
@@ -178,13 +178,13 @@ class _CharCardViewState extends State<CharCardView>
           Text(
             '意思：${c.meaning}',
             key: const ValueKey('char-card-meaning'),
-            style: const TextStyle(fontSize: 16),
+            style: const TextStyle(fontSize: 16, color: LxColors.text),
           ),
           if (c.words.isNotEmpty)
             Text(
               '组词：${c.words.join('、')}',
               key: const ValueKey('char-card-words'),
-              style: const TextStyle(fontSize: 16),
+              style: const TextStyle(fontSize: 16, color: LxColors.text),
             ),
           if (c.workshop != null)
             Center(

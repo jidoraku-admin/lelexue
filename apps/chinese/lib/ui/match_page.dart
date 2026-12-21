@@ -160,7 +160,7 @@ class _MatchPageState extends State<MatchPage> {
               child: Text(
                 '「${_explain!.$1.prompt}」读「${_explain!.$2.prompt}」。'
                 '再试一次，把它配对好。',
-                style: const TextStyle(fontSize: 18),
+                style: const TextStyle(fontSize: 18, color: LxColors.text),
               ),
             ),
           const SizedBox(height: 12),
