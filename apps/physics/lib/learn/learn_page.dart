@@ -1,6 +1,7 @@
 // 学习关播放（PH-IN-15）：一屏一件事，可暂停重看；小检查答错只重放对应屏，不出失败画面。
 import '../core/physics_assets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../ch01_observation.dart';
 import '../ch01_observation_page.dart';
@@ -135,16 +136,18 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
                     ),
                     const Spacer(),
                     if (isLast)
-                      FilledButton(
+                      LxButton.primary(
                         key: const Key('learn-done'),
                         onPressed: () => Navigator.of(context).maybePop(),
-                        child: Text(tx['done']),
+                        label: tx['done'],
+                        expand: false,
                       )
                     else if (!checkOpen)
-                      FilledButton(
+                      LxButton.primary(
                         key: const Key('learn-next'),
                         onPressed: () => _go(_i + 1),
-                        child: Text(tx['next']),
+                        label: tx['next'],
+                        expand: false,
                       ),
                   ],
                 ),
@@ -232,12 +235,12 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
               const _Ch01SimEmbed(),
             ] else if (id != null && b != null) ...[
               const SizedBox(height: 16),
-              FilledButton(
+              LxButton.primary(
                 key: const Key('learn-open-sim'),
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(builder: (_) => b(id)),
                 ),
-                child: Text(tx['trySim']),
+                label: tx['trySim'],
               ),
             ] else if (id != null) ...[
               const SizedBox(height: 12),
