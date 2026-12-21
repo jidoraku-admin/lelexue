@@ -177,6 +177,7 @@ class _LearnPageState extends State<LearnPage> {
                 Text(
                   '${_i + 1} / $_count',
                   key: const ValueKey('learn-progress'),
+                  style: const TextStyle(color: LxColors.textSecondary),
                 ),
                 const SizedBox(height: 12),
                 Expanded(child: SingleChildScrollView(child: _body())),
