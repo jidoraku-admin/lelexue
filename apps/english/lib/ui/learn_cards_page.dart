@@ -75,8 +75,9 @@ class _LearnCardsPageState extends State<LearnCardsPage> {
           const SizedBox(height: 12),
           Text('语法小讲解', style: h),
           for (final g in c.grammar)
-            Card(
+            LxCard(
               key: Key('grammar-${g.id}'),
+              padding: EdgeInsets.zero,
               child: ListTile(
                 title: Text(g.point),
                 subtitle: Text(g.explanation),

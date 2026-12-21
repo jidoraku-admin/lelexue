@@ -166,8 +166,9 @@ class _DailySessionPageState extends State<DailySessionPage> {
         padding: const EdgeInsets.all(16),
         children: [
           if (_rest.shouldShow)
-            Card(
+            LxCard(
               key: const ValueKey('session-rest-banner'),
+              padding: EdgeInsets.zero,
               child: ListTile(
                 leading: const Icon(Icons.self_improvement),
                 title: const Text('已经学了一会儿啦，歇一歇，看看远处吧。'),
@@ -205,7 +206,8 @@ class _DailySessionPageState extends State<DailySessionPage> {
     switch (phase) {
       case SessionPhase.gather:
         return [
-          Card(
+          LxCard(
+            padding: EdgeInsets.zero,
             child: ListTile(
               leading: const Icon(Icons.campaign),
               title: Text(
@@ -293,8 +295,9 @@ class _DailySessionPageState extends State<DailySessionPage> {
     final names = [
       for (final id in card.knowledgePointIds) widget.pointNames[id] ?? id,
     ];
-    return Card(
+    return LxCard(
       key: const ValueKey('session-review-card'),
+      padding: EdgeInsets.zero,
       child: ListTile(
         leading: const Icon(Icons.history),
         title: Text('最需要复习：${names.join("、")}'),
