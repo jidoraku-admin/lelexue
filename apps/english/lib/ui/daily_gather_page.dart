@@ -23,7 +23,7 @@ class DailyGatherPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Card(
+          LxCard(
             child: ListTile(
               leading: const Icon(Icons.campaign),
               title: Text(
@@ -43,7 +43,7 @@ class DailyGatherPage extends StatelessWidget {
             )
           else
             for (final s in gather.learnPoints)
-              Card(
+              LxCard(
                 child: ListTile(
                   key: ValueKey<String>('gather-learn-${s.point.id}'),
                   leading: const Icon(Icons.flag_outlined),
@@ -62,7 +62,7 @@ class DailyGatherPage extends StatelessWidget {
             )
           else
             for (final name in gather.reviewPointNames)
-              Card(
+              LxCard(
                 child: ListTile(
                   leading: const Icon(Icons.history),
                   title: Text(name),
