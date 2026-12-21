@@ -84,8 +84,11 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
   @override
   Widget build(BuildContext context) {
     if (_error != null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(_ttlName)),
+      return LessonScaffold(
+        subject: 'physics',
+        title: _ttlName,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: (_ui['loadFailed'] as String?) != null
               ? Text(_ui['loadFailed'] as String)
@@ -95,8 +98,11 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
     }
     final curves = _curves;
     if (curves == null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(_ttlName)),
+      return LessonScaffold(
+        subject: 'physics',
+        title: _ttlName,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -128,8 +134,11 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
     final qi = _round - curves.length;
     if (qi < _questions.length) return _question(_questions[qi], qi);
     final stars = meltStars(_correct, _total);
-    return Scaffold(
-      appBar: AppBar(title: Text('$_ttlName$hubTitleJoiner${_t('settleTitle')}')),
+    return LessonScaffold(
+      subject: 'physics',
+      title: '$_ttlName$hubTitleJoiner${_t('settleTitle')}',
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: Center(
         child: Text(
           _t('resultTemplate')
@@ -144,12 +153,12 @@ class _Ch03MeltingSeriesPageState extends State<Ch03MeltingSeriesPage> {
 
   Widget _question(MeltQuestion q, int qi) {
     final picked = _picked;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
+    return LessonScaffold(
+      subject: 'physics',
+      title:
           "$_ttlName$hubTitleJoiner${_t('questionTitle').replaceAll('{n}', '${qi + 1}')}",
-        ),
-      ),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
