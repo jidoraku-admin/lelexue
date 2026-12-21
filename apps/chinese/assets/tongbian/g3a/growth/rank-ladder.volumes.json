@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "subject": "chinese",
+  "edition": "tongbian",
+  "volume": "g3a",
+  "volumes": [
+    {
+      "volumeId": "chinese.tongbian.g3a",
+      "subject": "chinese",
+      "edition": "tongbian",
+      "grade": 3,
+      "term": "a",
+      "titleId": "tongsheng",
+      "finishSegments": 3,
+      "unitGains": {"u01": 30, "u02": 40, "u03": 30, "u04": 30, "u05": 20, "u06": 40, "u07": 25, "u08": 40},
+      "finishBonus": 45
+    }
+  ]
+}
