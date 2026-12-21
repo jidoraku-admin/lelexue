@@ -161,4 +161,42 @@ void main() {
     expect(find.text('第二单元（待补）'), findsOneWidget);
     expectNoBanned(t);
   });
+
+  testWidgets('结业文书可保存与分享，装扮卡可穿上，先生形象可用 AvatarView', (t) async {
+    final saved = <int>[];
+    var worn = false;
+    await t.runAsync(() async {
+      await pump(
+        t,
+        Column(
+          children: [
+            ShareableCertificate(
+              certificate: CertificateCard(
+                sealLabel: '太学',
+                titleName: '童生',
+                volumeName: '七上',
+                date: DateTime(2026, 12, 21),
+                avatar: const AvatarView(selection: AvatarSelection()),
+              ),
+              onSave: (b) => saved.add(b.length),
+            ),
+            ExclusiveOutfitCard(
+              outfitName: '青衿',
+              preview: const AvatarView(selection: AvatarSelection()),
+              onWear: () => worn = true,
+            ),
+          ],
+        ),
+      );
+      await t.pump();
+      expect(find.text('分享文书'), findsNothing);
+      await t.tap(find.text('保存文书'));
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      await t.tap(find.text('穿上'));
+    });
+    expect(saved.length, 1);
+    expect(saved.first, greaterThan(100));
+    expect(worn, isTrue);
+    expectNoBanned(t);
+  });
 }

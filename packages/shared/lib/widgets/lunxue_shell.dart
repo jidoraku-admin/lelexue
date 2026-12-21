@@ -3,6 +3,10 @@
 /// 硬条件：不计时、不排名、答错可重来、不扣已得；界面文案不出现被禁用的字样（见测试）。
 library lunxue_shell;
 
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'ui_kit.dart';
@@ -391,5 +395,111 @@ class CodexBookView extends StatelessWidget {
           ),
         ),
     ],
+  );
+}
+
+/// 把包在 [RepaintBoundary]（key 为 [boundaryKey]）里的文书截成 PNG 字节，供保存/分享。
+/// 只在内存里生成，不写盘、不联网；文书本身没有姓名字段（0006）。
+Future<Uint8List?> captureCertificatePng(
+  GlobalKey boundaryKey, {
+  double pixelRatio = 2,
+}) async {
+  final ro = boundaryKey.currentContext?.findRenderObject();
+  if (ro is! RenderRepaintBoundary) return null;
+  final image = await ro.toImage(pixelRatio: pixelRatio);
+  final data = await image.toByteData(format: ui.ImageByteFormat.png);
+  return data?.buffer.asUint8List();
+}
+
+/// 带「保存 / 分享」按钮的结业文书。截图交给调用方的回调落地（法务复核前仅内测，
+/// 调用方可不传回调，此时对应按钮不显示）。
+class ShareableCertificate extends StatefulWidget {
+  const ShareableCertificate({
+    super.key,
+    required this.certificate,
+    this.onSave,
+    this.onShare,
+  });
+
+  final CertificateCard certificate;
+  final ValueChanged<Uint8List>? onSave;
+  final ValueChanged<Uint8List>? onShare;
+
+  @override
+  State<ShareableCertificate> createState() => _ShareableCertificateState();
+}
+
+class _ShareableCertificateState extends State<ShareableCertificate> {
+  final GlobalKey _key = GlobalKey();
+
+  Future<void> _run(ValueChanged<Uint8List> cb) async {
+    final png = await captureCertificatePng(_key);
+    if (png != null) cb(png);
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      RepaintBoundary(key: _key, child: widget.certificate),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (widget.onSave != null)
+            TextButton(
+              onPressed: () => _run(widget.onSave!),
+              child: const Text('保存文书'),
+            ),
+          if (widget.onShare != null)
+            TextButton(
+              onPressed: () => _run(widget.onShare!),
+              child: const Text('分享文书'),
+            ),
+        ],
+      ),
+    ],
+  );
+}
+
+/// 专属装扮发放卡：结业通过后展示新得的一件装扮（预览由调用方用 AvatarView 给）。
+class ExclusiveOutfitCard extends StatelessWidget {
+  const ExclusiveOutfitCard({
+    super.key,
+    required this.outfitName,
+    required this.preview,
+    this.onWear,
+  });
+
+  final String outfitName;
+  final Widget preview;
+
+  /// 点「穿上」；不传则不显示按钮。
+  final VoidCallback? onWear;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    child: Padding(
+      padding: const EdgeInsets.all(12),
+      child: Row(
+        children: [
+          SizedBox(width: 72, height: 96, child: FittedBox(child: preview)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('获得专属装扮'),
+                Text(
+                  outfitName,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+          ),
+          if (onWear != null)
+            TextButton(onPressed: onWear, child: const Text('穿上')),
+        ],
+      ),
+    ),
   );
 }
