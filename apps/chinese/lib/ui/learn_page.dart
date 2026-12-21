@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:shared/widgets/widgets.dart' show LxButton, LxCard, LxColors, LxEmptyState;
+import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton, LxCard, LxColors, LxEmptyState;
 
 import '../domain/lesson_learn.dart';
 import 'char_card_view.dart';
@@ -168,8 +168,11 @@ class _LearnPageState extends State<LearnPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: lxAppBar(title: '学 · ${widget.lesson.title}'),
+    return LessonScaffold(
+      subject: 'chinese',
+      title: widget.lesson.title,
+      phase: 0,
+      onClose: () => Navigator.maybeOf(context)?.maybePop(),
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
