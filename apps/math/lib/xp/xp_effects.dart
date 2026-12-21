@@ -16,9 +16,6 @@ final AnimationKey levelUpKey = AnimationKey('math.xp.levelup');
 const Duration xpGainDuration = Duration(milliseconds: 1500);
 const Duration levelUpDuration = Duration(seconds: 4);
 
-const Color _teal = Color(0xFF46BEBE);
-const Color _lamp = Color(0xFFFFD23C);
-const Color _navy = Color(0xFF233246);
 
 String xpGainText(int n) => '+$n 经验';
 String levelUpTitle(int level) => '升到 $level 级';
@@ -119,11 +116,11 @@ class _XpGainEffectState extends State<XpGainEffect>
                     horizontal: 16,
                     vertical: 6,
                   ),
-                  color: _navy,
+                  color: LxColors.text,
                   child: Text(
                     xpGainText(widget.gained),
                     style: const TextStyle(
-                      color: _lamp,
+                      color: LxColors.sun,
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
                     ),
@@ -195,7 +192,7 @@ class _LevelUpPageState extends State<LevelUpPage>
   Widget build(BuildContext context) {
     final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     return Scaffold(
-      backgroundColor: _navy,
+      backgroundColor: LxColors.text,
       body: Stack(
         children: [
           Positioned.fill(
@@ -241,10 +238,10 @@ class _LevelUpPageState extends State<LevelUpPage>
         key: const Key('levelup-caption'),
         margin: const EdgeInsets.only(bottom: 24),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-        color: _navy,
+        color: LxColors.text,
         child: Text(
           text,
-          style: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 28),
+          style: TextStyle(color: LxColors.background, fontSize: 28),
         ),
       ),
     );
@@ -280,13 +277,13 @@ class LevelUpPainter extends CustomPainter {
     canvas.drawRect(bar, Paint()..color = const Color(0xFF3C7882));
     canvas.drawRect(
       Rect.fromLTWH(bar.left, bar.top, bar.width * fill, bar.height),
-      Paint()..color = _teal,
+      Paint()..color = LxColors.subjectColor('math'),
     );
     if (fill >= 1) {
       canvas.drawCircle(
         Offset(bar.right, bar.center.dy),
         8,
-        Paint()..color = _lamp,
+        Paint()..color = LxColors.sun,
       );
     }
 
@@ -294,12 +291,12 @@ class LevelUpPainter extends CustomPainter {
     final pop = _seg(t, 1, 2.5);
     if (pop > 0) {
       final k = 0.6 + 0.4 * pop;
-      canvas.drawCircle(c, 56 * k, Paint()..color = _lamp);
+      canvas.drawCircle(c, 56 * k, Paint()..color = LxColors.sun);
       final tp = TextPainter(
         text: TextSpan(
           text: '$level',
           style: TextStyle(
-            color: _navy,
+            color: LxColors.text,
             fontSize: 48 * k,
             fontWeight: FontWeight.bold,
           ),
@@ -319,7 +316,7 @@ class LevelUpPainter extends CustomPainter {
       canvas.drawCircle(
         c + Offset(math.cos(ang) * d, math.sin(ang) * d),
         4,
-        Paint()..color = _lamp.withValues(alpha: 1 - a),
+        Paint()..color = LxColors.sun.withValues(alpha: 1 - a),
       );
     }
   }

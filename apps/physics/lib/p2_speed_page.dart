@@ -173,14 +173,10 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
         const SizedBox(height: 8),
         Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 16),
-        TextField(
+        LxTextField(
           key: const Key('p2-answer'),
           controller: _controller,
-          enabled: !_answered,
-          decoration: InputDecoration(
-            labelText: _t('answerLabel'),
-            hintText: _t('answerHint'),
-          ),
+          hint: _t('answerHint'),
         ),
         const SizedBox(height: 12),
         if (last != null)
@@ -188,8 +184,8 @@ class _P2SpeedPageState extends State<P2SpeedPage> {
             feedbackFor(last),
             style: TextStyle(
               color: last == SpeedJudgement.correct
-                  ? Colors.green[800]
-                  : Colors.red[800],
+                  ? LxColors.correct
+                  : LxColors.error,
             ),
           ),
         const Spacer(),
