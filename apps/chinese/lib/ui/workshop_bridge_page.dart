@@ -61,6 +61,7 @@ class _WorkshopBridgePageState extends State<WorkshopBridgePage> {
               _feedback,
               key: const ValueKey('bridge-feedback'),
               textAlign: TextAlign.center,
+              style: const TextStyle(color: LxColors.text),
             ),
             const SizedBox(height: 16),
             if (!_s.isDone)
