@@ -3,9 +3,8 @@
 // 收尾给一句「你刚才用到的道理」。不用倒计时、扣血、公开排行（0043 视觉健康）。
 
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show ChoiceState, ChoiceTile, LxButton, LxCard, LxColors, LxIconButton;
-
-import 'lx_app_bar.dart';
+import 'package:shared/widgets/widgets.dart'
+    show ChoiceState, ChoiceTile, LessonScaffold, LxButton, LxCard, LxColors;
 
 import '../domain/radical_pick_session.dart';
 import '../domain/workshop.dart';
@@ -90,20 +89,16 @@ class _WorkshopPageState extends State<WorkshopPage> {
   Widget build(BuildContext context) {
     final s = _session;
     final q = s?.current;
-    return Scaffold(
-      appBar: lxAppBar(
-        title: '汉字工坊 · ${widget.lessonTitle}',
-        leading: widget.onExit == null
-            ? null
-            : LxIconButton(
-                icon: Icons.arrow_back,
-                tooltip: '返回',
-                onPressed: widget.onExit,
-              ),
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
+    return LessonScaffold(
+      subject: 'chinese',
+      title: '汉字工坊 · ${widget.lessonTitle}',
+      phase: 1,
+      step: s?.solvedCount ?? 0,
+      total: s?.total ?? 0,
+      onClose: widget.onExit ?? () => Navigator.maybeOf(context)?.maybePop(),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: SingleChildScrollView(
           child: s == null
               ? Column(
                   key: const ValueKey('workshop-tiers'),
@@ -142,7 +137,10 @@ class _WorkshopPageState extends State<WorkshopPage> {
                       Text(
                         q.radical,
                         key: const ValueKey('workshop-radical'),
-                        style: const TextStyle(fontSize: 48, color: LxColors.text),
+                        style: const TextStyle(
+                          fontSize: 48,
+                          color: LxColors.text,
+                        ),
                       ),
                       const SizedBox(height: 24),
                       Wrap(
@@ -174,7 +172,10 @@ class _WorkshopPageState extends State<WorkshopPage> {
                         key: const ValueKey('workshop-principle'),
                         child: Text(
                           '你刚才用到的道理：${workshopPrinciple(_used)}',
-                          style: const TextStyle(fontSize: 20, color: LxColors.text),
+                          style: const TextStyle(
+                            fontSize: 20,
+                            color: LxColors.text,
+                          ),
                         ),
                       ),
                       if (_wrong.isNotEmpty) ...[
