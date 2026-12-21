@@ -1,0 +1,53 @@
+{
+  "source": "原创；C-R8 粒子/配平台数据：配平、水的组成比例、化学式搭建；方程式只来自本文件，不引用教材原文",
+  "tasks": [
+    {
+      "id": "particle-u05-water",
+      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "title": "配平台：氢气与氧气生成水",
+      "groupSize": 1,
+      "explain": "化学反应前后原子的种类和个数不变：左右两边的氢、氧原子数都要相等。",
+      "particles": [
+        {"id": "h2", "label": "氢分子 H₂", "atoms": {"H": 2}},
+        {"id": "o2", "label": "氧分子 O₂", "atoms": {"O": 2}},
+        {"id": "h2o", "label": "水分子 H₂O", "atoms": {"H": 2, "O": 1}}
+      ],
+      "rules": [
+        {"type": "balanced", "args": {"left": ["h2", "o2"], "right": ["h2o"]},
+         "hint": "数一数：左右两边的氢原子、氧原子个数相等了吗？系数要取最简整数。"}
+      ]
+    },
+    {
+      "id": "particle-u04-water-ratio",
+      "knowledgePointId": "chemistry.g9.v1.u04.k002",
+      "title": "粒子台：水通电后两种气体的体积比",
+      "groupSize": 1,
+      "explain": "水分解得到氢气和氧气，体积比约为 2∶1。",
+      "particles": [
+        {"id": "h2", "label": "氢气（体积格）"},
+        {"id": "o2", "label": "氧气（体积格）"}
+      ],
+      "rules": [
+        {"type": "ratio", "args": {"a": "h2", "b": "o2", "ra": 2, "rb": 1},
+         "hint": "两种气体都要有，再数数两边的格数，比一比谁多、多几倍。"}
+      ]
+    },
+    {
+      "id": "particle-u04-formula",
+      "knowledgePointId": "chemistry.g9.v1.u04.k003",
+      "title": "积木搭化学式：搭出一个二氧化碳分子",
+      "groupSize": 1,
+      "explain": "一个二氧化碳分子由 1 个碳原子和 2 个氧原子构成，化学式 CO₂。",
+      "particles": [
+        {"id": "c", "label": "碳原子 C"},
+        {"id": "o", "label": "氧原子 O"}
+      ],
+      "rules": [
+        {"type": "count_equals", "args": {"particle": "c", "count": 1},
+         "hint": "碳原子的个数再想想。"},
+        {"type": "count_equals", "args": {"particle": "o", "count": 2},
+         "hint": "氧原子的个数再想想。"}
+      ]
+    }
+  ]
+}
