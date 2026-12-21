@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_english/data/speech_player.dart';
 import 'package:lelexue_english/ui/guess_game_page.dart';
 import 'package:lelexue_english/ui/word_uno_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,6 +31,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() {
+    SpeechPlayer.enabled = false;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMessageHandler('flutter/assets', (message) async {
           final key = utf8.decode(message!.buffer.asUint8List());

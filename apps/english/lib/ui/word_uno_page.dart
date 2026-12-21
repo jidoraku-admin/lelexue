@@ -125,15 +125,14 @@ class _WordUnoPageState extends State<WordUnoPage> {
                     spacing: 8,
                     children: [
                       for (var i = 0; i < _colorNames.length; i++)
-                        ActionChip(
-                          avatar: CircleAvatar(
-                            backgroundColor: _CardTile._colorFor(i),
-                          ),
-                          label: Text(_colorNames[i]),
+                        LxButton.secondary(
+                          label: _colorNames[i],
+                          expand: false,
                           onPressed: () => _pickColor(i),
                         ),
-                      ActionChip(
-                        label: const Text('取消'),
+                      LxButton.secondary(
+                        label: '取消',
+                        expand: false,
                         onPressed: () => setState(() {
                           _pickingWild = null;
                           _message = null;
