@@ -738,7 +738,7 @@ class _StarPopState extends State<_StarPop>
       child: Icon(
         Icons.star,
         size: 48,
-        color: widget.lit ? Colors.amber : Colors.grey.shade300,
+        color: widget.lit ? LxColors.sun : LxColors.starOff,
       ),
     );
   }
