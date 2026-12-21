@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/lx_ui.dart';
 
 import 'lamp_mascot.dart';
 import 'lamp_state_machine.dart';
@@ -140,13 +141,13 @@ class LampGuide extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFF8EE),
-                      border: Border.all(color: const Color(0xFF4A5568)),
+                      color: LxColors.explainBg,
+                      border: Border.all(color: LxColors.textSecondary),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
                       controller.texts.fill('bubbleClose', {'bubble': bubble}),
-                      style: const TextStyle(color: Color(0xFF2D3748)),
+                      style: TextStyle(color: LxColors.text),
                     ),
                   ),
                 ),
