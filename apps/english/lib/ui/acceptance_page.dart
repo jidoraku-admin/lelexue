@@ -364,7 +364,8 @@ class _AcceptancePageState extends State<AcceptancePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Card(
+          LxCard(
+            padding: EdgeInsets.zero,
             color: result.passed ? Colors.green.shade50 : Colors.amber.shade50,
             child: Padding(
               padding: const EdgeInsets.all(16),
