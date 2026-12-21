@@ -17,6 +17,7 @@ import 'package:shared/widgets/widgets.dart'
         LxCard,
         LxColors,
         LxEmptyState,
+        LxIconButton,
         LxSkeleton,
         LxTheme,
         Mascot,
@@ -1136,8 +1137,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
       return Scaffold(
         appBar: lxAppBar(
           title: '乐乐学·语文',
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
+          leading: LxIconButton(
+            icon: Icons.arrow_back,
             tooltip: '返回',
             onPressed: widget.onExit,
           ),
@@ -1169,8 +1170,8 @@ class _ChineseEntryState extends State<ChineseEntry> {
         child: Scaffold(
           appBar: lxAppBar(
             title: '乐乐学·语文',
-            leading: IconButton(
-              icon: const Icon(Icons.arrow_back),
+            leading: LxIconButton(
+              icon: Icons.arrow_back,
               tooltip: '返回',
               onPressed: widget.onExit,
             ),
