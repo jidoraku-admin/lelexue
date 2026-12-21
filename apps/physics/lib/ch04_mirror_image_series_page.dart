@@ -64,15 +64,21 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
   Widget build(BuildContext context) {
     final title = PhysicsCatalog.current.unit(4).lessons[2].title;
     if (_error != null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(title)),
+      return LessonScaffold(
+        subject: 'physics',
+        title: title,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: const Center(child: LevelLoadFailedText()),
       );
     }
     final d = _data;
     if (d == null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(title)),
+      return LessonScaffold(
+        subject: 'physics',
+        title: title,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -101,8 +107,11 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
     }
     if (_q >= d.questions.length) {
       final stars = mirrorStars(_predictionOk, _correct, d.questions.length);
-      return Scaffold(
-        appBar: AppBar(title: Text(d.text('settle', {'title': _ttlName}))),
+      return LessonScaffold(
+        subject: 'physics',
+        title: d.text('settle', {'title': _ttlName}),
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
         body: Center(
           child: Text(
             d.text('result', {
@@ -116,16 +125,15 @@ class _Ch04MirrorImageSeriesPageState extends State<Ch04MirrorImageSeriesPage> {
       );
     }
     final q = d.questions[_q];
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          d.text('quizTitle', {
-            'title': _ttlName,
-            'n': _q + 1,
-            'total': d.questions.length,
-          }),
-        ),
-      ),
+    return LessonScaffold(
+      subject: 'physics',
+      title: d.text('quizTitle', {
+        'title': _ttlName,
+        'n': _q + 1,
+        'total': d.questions.length,
+      }),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
