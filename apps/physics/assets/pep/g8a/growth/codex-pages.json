@@ -1,17 +1,124 @@
 {
-  "schema": 1, "subject": "physics", "edition": "pep", "volume": "g8a",
-  "book": {"bookId": "physics.g8a.codex", "title": "格物札记", "cover": null},
-  "pages": [
-    {
-      "pageId": "physics.g8a.codex.u01", "unitId": "u01", "title": "第一章·机械运动",
-      "summary": [
-        "量长度要先看零刻线、量程和分度值",
-        "读数要读到分度值的下一位（估读）",
-        "判断运动先选参照物，参照物不同结论可能不同",
-        "速度 v = s / t，相同时间内路程总相等就是匀速运动",
-        "测平均速度：用刻度尺量路程、用停表测时间，再算 v = s / t"
-      ],
-      "kps": ["physics.g8.v1.u01.k001", "physics.g8.v1.u01.k002", "physics.g8.v1.u01.k003", "physics.g8.v1.u01.k004"]
-    }
-  ]
+ "schema": 1,
+ "subject": "physics",
+ "edition": "pep",
+ "volume": "g8a",
+ "book": {
+  "bookId": "physics.g8a.codex",
+  "title": "格物札记",
+  "cover": null
+ },
+ "pages": [
+  {
+   "pageId": "physics.g8a.codex.u01",
+   "unitId": "u01",
+   "title": "第一章·机械运动",
+   "summary": [
+    "量长度要先看零刻线、量程和分度值",
+    "读数要读到分度值的下一位（估读）",
+    "判断运动先选参照物，参照物不同结论可能不同",
+    "速度 v = s / t，相同时间内路程总相等就是匀速运动",
+    "测平均速度：用刻度尺量路程、用停表测时间，再算 v = s / t"
+   ],
+   "kps": [
+    "physics.g8.v1.u01.k001",
+    "physics.g8.v1.u01.k002",
+    "physics.g8.v1.u01.k003",
+    "physics.g8.v1.u01.k004"
+   ]
+  },
+  {
+   "pageId": "physics.g8a.codex.u02",
+   "unitId": "u02",
+   "title": "第二章·声现象",
+   "summary": [
+    "声音由物体振动产生，靠介质传播，真空不能传声",
+    "频率决定音调，振幅影响响度，音色由发声体决定",
+    "超声和次声人耳听不到，蝙蝠、声呐靠回声定位",
+    "噪声强弱用分贝衡量，控制噪声有三条途径"
+   ],
+   "kps": [
+    "physics.g8.v1.u02.k001",
+    "physics.g8.v1.u02.k002",
+    "physics.g8.v1.u02.k003",
+    "physics.g8.v1.u02.k004",
+    "physics.g8.v1.u02.k005",
+    "physics.g8.v1.u02.k006"
+   ]
+  },
+  {
+   "pageId": "physics.g8a.codex.u03",
+   "unitId": "u03",
+   "title": "第三章·物态变化",
+   "summary": [
+    "温度计利用液体热胀冷缩，冰水混合物是 0 摄氏度",
+    "晶体有固定熔点，熔化吸热但温度不变",
+    "沸腾要持续吸热，温度保持不变",
+    "升华吸热、凝华放热，水的三态循环形成云雨雪"
+   ],
+   "kps": [
+    "physics.g8.v1.u03.k001",
+    "physics.g8.v1.u03.k002",
+    "physics.g8.v1.u03.k003",
+    "physics.g8.v1.u03.k004"
+   ]
+  },
+  {
+   "pageId": "physics.g8a.codex.u04",
+   "unitId": "u04",
+   "title": "第四章·光现象",
+   "summary": [
+    "光在同种均匀介质中沿直线传播",
+    "反射角等于入射角，光路可逆",
+    "平面镜成等大、等距、对称的虚像",
+    "光斜射入另一种介质时方向改变",
+    "白光能分解成七色，色光三原色是红、绿、蓝"
+   ],
+   "kps": [
+    "physics.g8.v1.u04.k001",
+    "physics.g8.v1.u04.k002",
+    "physics.g8.v1.u04.k003",
+    "physics.g8.v1.u04.k004",
+    "physics.g8.v1.u04.k005"
+   ]
+  },
+  {
+   "pageId": "physics.g8a.codex.u05",
+   "unitId": "u05",
+   "title": "第五章·透镜及其应用",
+   "summary": [
+    "凸透镜会聚光线，凹透镜发散光线",
+    "照相机、投影仪、放大镜都用到凸透镜",
+    "成像性质由物距决定",
+    "近视用凹透镜矫正，远视用凸透镜矫正"
+   ],
+   "kps": [
+    "physics.g8.v1.u05.k001",
+    "physics.g8.v1.u05.k002",
+    "physics.g8.v1.u05.k003",
+    "physics.g8.v1.u05.k004",
+    "physics.g8.v1.u05.k005",
+    "physics.g8.v1.u05.k006"
+   ]
+  },
+  {
+   "pageId": "physics.g8a.codex.u06",
+   "unitId": "u06",
+   "title": "第六章·质量与密度",
+   "summary": [
+    "质量表示物体含有物质的多少，天平使用前要先调平衡",
+    "密度 ρ = m / V，同种物质密度一定",
+    "天平测质量、量筒测体积，再算密度",
+    "m = ρV、V = m / ρ，计算时单位要统一"
+   ],
+   "kps": [
+    "physics.g8.v1.u06.k001",
+    "physics.g8.v1.u06.k002",
+    "physics.g8.v1.u06.k003",
+    "physics.g8.v1.u06.k004",
+    "physics.g8.v1.u06.k005",
+    "physics.g8.v1.u06.k006"
+   ]
+  }
+ ]
 }

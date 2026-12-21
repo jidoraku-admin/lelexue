@@ -1,0 +1,504 @@
+{
+  "source": "物理第二轮讲解脚本与片段清单（PH-IN-38）；教材内容为自写提要，不含课本原文（0003/0012）；依据 apps/physics/docs/round2/assessment.md 第三节、briefs/explain-videos.md",
+  "authored_by": "ai",
+  "interface": "docs/architecture/shared/explain-videos.md（S-63-c 合并后以其为准，字段名可能需要对齐）",
+  "pending": "通用播放器与互动模板由共通 S-63-c 提供；本文件只填数据，不含专用页面（0082）",
+  "keptTextEmbedOnly": [
+    "ch02-l5",
+    "ch03-l5",
+    "ch05-l5",
+    "ch06-l4"
+  ],
+  "keptAsIs": [
+    "ch01-l3",
+    "ch01-l4"
+  ],
+  "lessons": [
+    {
+      "lessonId": "ch01-l1",
+      "topic": "刻度尺读数",
+      "script": {
+        "what": "分度值是尺上最小一格的长度；读数读到分度值，再往下估读一位。",
+        "why": "物体端点常落在两条刻线之间，多估读一位才更接近真实长度；估读两位以上没有意义。",
+        "demo": "拖动物体让一端对准零刻线，放大看另一端落在哪两格之间，读出估读位。"
+      },
+      "mode": "template",
+      "template": "T3",
+      "templateName": "量具读数操作台",
+      "fill": {
+        "gauge": "ruler",
+        "range_cm": 10,
+        "division_cm": 0.1,
+        "object_len_cm": [
+          3.46,
+          5.23,
+          7.8
+        ],
+        "tolerance_cm": 0.05
+      }
+    },
+    {
+      "lessonId": "ch01-l2",
+      "topic": "参照物",
+      "script": {
+        "what": "判断物体是否运动要先选参照物；参照物不同，结论可以不同。",
+        "why": "运动是位置相对于参照物的变化，没有参照物就无法说动或不动，所以同一物体对不同参照物可以既动又不动。",
+        "demo": "切换参照物（路边树、同向行驶的车、车内乘客），同一辆车的运动状态随之变化。"
+      },
+      "mode": "template",
+      "template": "T1",
+      "templateName": "可调参数观察",
+      "fill": {
+        "scene": "frame_window",
+        "references": [
+          "tree",
+          "car_same_dir",
+          "passenger"
+        ],
+        "object": "bus"
+      }
+    },
+    {
+      "lessonId": "ch02-l1",
+      "topic": "声音的产生与传播",
+      "script": {
+        "what": "声音由物体振动产生；传播需要介质，真空不能传声。",
+        "why": "发声体的振动带动周围介质依次振动才把声传开；抽走罩内空气，没有介质可传，铃声就逐渐变弱直至听不到。",
+        "demo": "拨动音叉看振动；调节抽气罩内的空气量，听铃声随空气减少而变弱。"
+      },
+      "mode": "template",
+      "template": "T1",
+      "templateName": "可调参数观察",
+      "fill": {
+        "scene": "vibration_vacuum",
+        "sliders": [
+          {
+            "name": "air_pressure",
+            "min": 0,
+            "max": 100
+          }
+        ],
+        "observe": "volume"
+      }
+    },
+    {
+      "lessonId": "ch02-l2",
+      "topic": "音调、响度、音色",
+      "script": {
+        "what": "音调看频率，响度看振幅，音色看发声体本身。",
+        "why": "振动越快音调越高，振幅越大声音越响；材料与结构不同使波形不同，所以能分辨不同乐器。",
+        "demo": "调频率与振幅两个滑杆，波形动态变化，同时播放对应音高与音量。"
+      },
+      "mode": "template",
+      "template": "T1",
+      "templateName": "可调参数观察",
+      "fill": {
+        "scene": "pitch_console",
+        "sliders": [
+          "frequency",
+          "amplitude"
+        ],
+        "waveform": "dynamic",
+        "audio": "pitch_<hz>_<level>.ogg"
+      }
+    },
+    {
+      "lessonId": "ch02-l3",
+      "topic": "回声与超声次声",
+      "script": {
+        "what": "回声是声音遇障碍返回；测距用声速乘时间再除以二。",
+        "why": "声音走的是去和回两段路程，计时对应往返，所以单程距离要除以二。",
+        "demo": "声线从船底发出、触海底、返回，时间轴上往返两段高亮；示例约 1 秒对应约 750 米（水中声速取约 1500 米每秒，旁白用「大约」）。"
+      },
+      "mode": "clip",
+      "clip": {
+        "clipId": "echo-locating",
+        "durationSec": 50,
+        "voiceText": "声音遇到障碍会被反射回来，这就是回声。算距离时，计的时间包含去和回两段，所以要把声速乘时间的结果再除以二。比如水中声速大约是每秒一千五百米，听到回声用了大约一秒，海底就大约在七百五十米深处。",
+        "files": [
+          "echo-locating.mp4",
+          "echo-locating.script.txt",
+          "echo-locating.storyboard.md"
+        ],
+        "fileNamePlaceholder": "echo-locating.mp4",
+        "status": "待私有库出片"
+      }
+    },
+    {
+      "lessonId": "ch02-l4",
+      "topic": "分贝与噪声控制",
+      "script": {
+        "what": "分贝表示声音强弱；控制噪声可从声源处、传播途中、接收处三处入手。",
+        "why": "噪声影响人要经过声源、传播、接收三个环节，任一环节被削弱，到达耳朵的声音就变小。",
+        "demo": "在声源旁、传播途中、人耳处分别放一道隔挡，对比三次听到的强弱。"
+      },
+      "mode": "template",
+      "template": "T1",
+      "templateName": "可调参数观察",
+      "fill": {
+        "scene": "noise_barrier",
+        "positions": [
+          "source",
+          "path",
+          "receiver"
+        ],
+        "observe": "db_level"
+      }
+    },
+    {
+      "lessonId": "ch03-l1",
+      "topic": "温度计原理与摄氏温度",
+      "script": {
+        "what": "液体温度计靠液体热胀冷缩；摄氏温度以冰水混合物和沸水为两个定点。",
+        "why": "液体受热体积变大、液柱升高，受冷则缩短；把两个固定温度之间等分刻度，才有统一的读数标准。",
+        "demo": "升降温度，液柱随之升降，对照 0 度与 100 度两条刻线读数。"
+      },
+      "mode": "template",
+      "template": "T1",
+      "templateName": "可调参数观察",
+      "fill": {
+        "scene": "thermometer",
+        "kind": "thermometer",
+        "range_c": [
+          -20,
+          110
+        ],
+        "marks": [
+          0,
+          100
+        ],
+        "division_c": 1
+      }
+    },
+    {
+      "lessonId": "ch03-l2",
+      "topic": "晶体与非晶体、熔点",
+      "script": {
+        "what": "晶体熔化时温度不变、有熔点；非晶体边吸热边升温、没有熔点。",
+        "why": "晶体熔化时吸收的热量用来改变内部结构而不是升温，所以曲线出现平台；非晶体没有这种固定结构，温度持续上升。",
+        "demo": "同一加热过程并排画两条温度曲线，标出平台和对应状态。"
+      },
+      "mode": "template",
+      "template": "T4",
+      "templateName": "过程曲线",
+      "fill": {
+        "curves": [
+          "crystal",
+          "amorphous"
+        ],
+        "heater": "constant",
+        "mark_plateau": true
+      }
+    },
+    {
+      "lessonId": "ch03-l3",
+      "topic": "沸腾与液化",
+      "script": {
+        "what": "沸腾时温度保持沸点不变但要持续吸热；气体变成液体叫液化，会放热。",
+        "why": "到沸点后吸收的热量用来使液体变成气体，所以温度不再升高；撤掉热源沸腾立即停止，说明必须持续吸热。",
+        "demo": "控制加热开关，曲线出现平台；关火后沸腾停止，曲线不再前进。"
+      },
+      "mode": "template",
+      "template": "T4",
+      "templateName": "过程曲线",
+      "fill": {
+        "curves": [
+          "water_boil"
+        ],
+        "heater": "switchable",
+        "mark_plateau": true,
+        "mark_boiling_point": true
+      }
+    },
+    {
+      "lessonId": "ch03-l4",
+      "topic": "升华凝华与三态循环",
+      "script": {
+        "what": "固态直接变气态是升华，气态直接变固态是凝华；三态之间共六种变化。",
+        "why": "状态变化是分子间距离与运动状态的改变；熔化、汽化、升华吸热，凝固、液化、凝华放热。",
+        "demo": "三态分子点阵间距动画，六条路径逐条亮起，标吸热或放热箭头，与「三态循环」练习页衔接。"
+      },
+      "mode": "clip",
+      "clip": {
+        "clipId": "state-cycle",
+        "durationSec": 55,
+        "voiceText": "物质有固、液、气三种状态。分子靠得越紧越像固体，离得越远越像气体。熔化、汽化、升华要吸热，凝固、液化、凝华会放热，六种变化连成一个循环。",
+        "files": [
+          "state-cycle.mp4",
+          "state-cycle.script.txt",
+          "state-cycle.storyboard.md"
+        ],
+        "fileNamePlaceholder": "state-cycle.mp4",
+        "status": "待私有库出片"
+      }
+    },
+    {
+      "lessonId": "ch04-l1",
+      "topic": "光的直线传播",
+      "script": {
+        "what": "光在同种均匀介质中沿直线传播。",
+        "why": "影子和小孔成像都是光被挡住或只从小孔通过后，仍按直线前进的结果。",
+        "demo": "移动光源、挡光物和小孔，影子大小与像的倒正随之变化。"
+      },
+      "mode": "template",
+      "template": "T2",
+      "templateName": "光路搭建",
+      "fill": {
+        "elements": [
+          "point_light",
+          "opaque_block",
+          "pinhole",
+          "screen"
+        ],
+        "goal": "show_shadow_and_pinhole_image"
+      }
+    },
+    {
+      "lessonId": "ch04-l2",
+      "topic": "光的反射定律",
+      "script": {
+        "what": "反射角等于入射角，三线在同一平面内。",
+        "why": "光遇到界面按固定规律改变方向，这个规律与法线对称，所以调入射角反射角同步变化。",
+        "demo": "拖动入射光线调入射角，量角器同时显示反射角，两者始终相等。"
+      },
+      "mode": "template",
+      "template": "T2",
+      "templateName": "光路搭建",
+      "fill": {
+        "elements": [
+          "laser",
+          "plane_mirror",
+          "protractor"
+        ],
+        "goal": "angle_i_equals_angle_r",
+        "angle_range": [
+          0,
+          80
+        ]
+      }
+    },
+    {
+      "lessonId": "ch04-l3",
+      "topic": "平面镜成像",
+      "script": {
+        "what": "像与物大小相同，像距等于物距，是不能被光屏接到的虚像。",
+        "why": "像是反射光线的反向延长线相交而成，不是实际光线会聚，所以光屏接不到；对称性使像距等于物距。",
+        "demo": "移动物体，像沿镜面对称移动；放一块光屏在像的位置，什么也接不到。"
+      },
+      "mode": "template",
+      "template": "T2",
+      "templateName": "光路搭建",
+      "fill": {
+        "elements": [
+          "object_candle",
+          "plane_mirror",
+          "screen"
+        ],
+        "goal": "image_symmetric_virtual"
+      }
+    },
+    {
+      "lessonId": "ch04-l4",
+      "topic": "光的折射",
+      "script": {
+        "what": "光斜射入另一种介质时方向改变；垂直射入方向不变。",
+        "why": "光在不同介质里传播速度不同，在界面处改变方向；垂直入射时没有偏折。",
+        "demo": "复用折射拖拽光路只读版：调入射角和介质，看折射角随之改变。"
+      },
+      "mode": "template",
+      "template": "T2",
+      "templateName": "光路搭建",
+      "fill": {
+        "elements": [
+          "laser",
+          "interface",
+          "media_pair"
+        ],
+        "reuse_page": "Ch04RefractionSeriesPage",
+        "readonly": true
+      }
+    },
+    {
+      "lessonId": "ch04-l5",
+      "topic": "色散与三原色",
+      "script": {
+        "what": "白光由多种色光组成；红绿蓝是色光三原色。",
+        "why": "棱镜对不同色光的折射程度不同，所以白光被分开；红绿蓝三种色光按不同比例混合能得到其他颜色。",
+        "demo": "白光入三棱镜分成七色带，红偏折最小、紫最大；再切到红绿蓝三圆交叠，出白、黄、青、品红。"
+      },
+      "mode": "clip",
+      "clip": {
+        "clipId": "dispersion",
+        "durationSec": 55,
+        "voiceText": "白光其实由很多种颜色的光组成。棱镜对不同颜色的光折射程度不同，红光偏得最少，紫光偏得最多，于是白光被分成一条彩带。红、绿、蓝是色光的三原色，三种光叠在一起是白光，两两叠加会出现黄、青和品红。",
+        "files": [
+          "dispersion.mp4",
+          "dispersion.script.txt",
+          "dispersion.storyboard.md"
+        ],
+        "fileNamePlaceholder": "dispersion.mp4",
+        "status": "待私有库出片"
+      }
+    },
+    {
+      "lessonId": "ch05-l1",
+      "topic": "凸透镜与凹透镜",
+      "script": {
+        "what": "凸透镜会聚光，凹透镜发散光。",
+        "why": "凸透镜中间厚边缘薄，使平行光向中间偏折；凹透镜相反，使光向外散开。",
+        "demo": "平行光通过透镜，换凸或凹透镜看光线汇聚或散开。"
+      },
+      "mode": "template",
+      "template": "T2",
+      "templateName": "光路搭建",
+      "fill": {
+        "elements": [
+          "parallel_light",
+          "lens_switch"
+        ],
+        "lens_types": [
+          "convex",
+          "concave"
+        ],
+        "goal": "see_converge_diverge"
+      }
+    },
+    {
+      "lessonId": "ch05-l2",
+      "topic": "照相机、投影仪、放大镜",
+      "script": {
+        "what": "同一个凸透镜，物体放在不同位置，成像的性质和用途不同。",
+        "why": "物距大小决定像是缩小还是放大、倒立还是正立，三种器件只是用在不同的物距区间。",
+        "demo": "保持透镜不动，拖动物体经过三个物距区间，像的大小倒正与对应器件名称同步变化。"
+      },
+      "mode": "template",
+      "template": "T2",
+      "templateName": "光路搭建",
+      "fill": {
+        "elements": [
+          "candle",
+          "convex_lens",
+          "screen"
+        ],
+        "zones": [
+          "camera",
+          "projector",
+          "magnifier"
+        ],
+        "show_device_name": true
+      }
+    },
+    {
+      "lessonId": "ch05-l3",
+      "topic": "物距与成像规律",
+      "script": {
+        "what": "物距越大，实像越小；物体在焦点以内成正立放大的虚像。",
+        "why": "物距变化时像距也随之变化，物体越过焦点后光线不再会聚，只能成虚像，光屏接不到。",
+        "demo": "复用凸透镜成像观测页只读版，拖动物距看像距和像的性质。"
+      },
+      "mode": "template",
+      "template": "T2",
+      "templateName": "光路搭建",
+      "fill": {
+        "elements": [
+          "candle",
+          "convex_lens",
+          "screen"
+        ],
+        "reuse_page": "Ch05LensImageObservationPage",
+        "readonly": true
+      }
+    },
+    {
+      "lessonId": "ch05-l4",
+      "topic": "近视与远视矫正",
+      "script": {
+        "what": "近视像成在视网膜前，用凹透镜；远视像成在视网膜后，用凸透镜。",
+        "why": "晶状体太凸或眼球太长，焦点落在视网膜前，凹透镜让光先发散再进眼睛，使像后移；远视反之。",
+        "demo": "眼球剖面：平行光经晶状体到焦点；加镜片后焦点移到视网膜上。"
+      },
+      "mode": "clip",
+      "clip": {
+        "clipId": "eye-correct",
+        "durationSec": 55,
+        "voiceText": "眼睛的晶状体像一块凸透镜，把光汇聚在视网膜上。近视的人焦点落在视网膜前面，戴凹透镜让光先散开一点，像就往后移回视网膜。远视的人焦点落在视网膜后面，要戴凸透镜帮忙多汇聚一点。",
+        "files": [
+          "eye-correct.mp4",
+          "eye-correct.script.txt",
+          "eye-correct.storyboard.md"
+        ],
+        "fileNamePlaceholder": "eye-correct.mp4",
+        "status": "待私有库出片"
+      }
+    },
+    {
+      "lessonId": "ch06-l1",
+      "topic": "质量与天平使用",
+      "script": {
+        "what": "质量表示物体含有物质的多少；天平使用前游码归零并调平衡。",
+        "why": "天平靠两边力矩平衡比较质量，不先调平衡，读数就会带着偏差。",
+        "demo": "加砝码、移游码把天平配平，读出砝码加游码的总质量。"
+      },
+      "mode": "template",
+      "template": "T3",
+      "templateName": "量具读数操作台",
+      "fill": {
+        "gauge": "balance",
+        "weights_g": [
+          100,
+          50,
+          20,
+          10,
+          5
+        ],
+        "rider_range_g": 5,
+        "rider_division_g": 0.2,
+        "tolerance_g": 0.1
+      }
+    },
+    {
+      "lessonId": "ch06-l2",
+      "topic": "密度概念与公式",
+      "script": {
+        "what": "密度等于质量除以体积；同种物质密度一定，不同物质一般不同。",
+        "why": "同体积的不同物质质量不同，质量与体积的比值才是物质自身的特性。",
+        "demo": "同体积的铁块、铝块、木块放上天平对比质量，再算出各自比值。"
+      },
+      "mode": "template",
+      "template": "T6",
+      "templateName": "称量与量筒",
+      "fill": {
+        "mode": "compare_same_volume",
+        "volume_cm3": 10,
+        "materials": [
+          "iron",
+          "aluminium",
+          "wood"
+        ],
+        "formula": "rho=m/V"
+      }
+    },
+    {
+      "lessonId": "ch06-l3",
+      "topic": "测量液体与固体密度",
+      "script": {
+        "what": "液体用天平测质量、量筒测体积；不规则固体用量筒水面差测体积。",
+        "why": "不规则固体放入水中排开同体积的水，水面上升的量就是固体的体积。",
+        "demo": "量筒中放入小石块，读放入前后水面刻度，得到体积再算密度。"
+      },
+      "mode": "template",
+      "template": "T6",
+      "templateName": "称量与量筒",
+      "fill": {
+        "mode": "displacement",
+        "cylinder_ml": 100,
+        "division_ml": 1,
+        "objects": [
+          "stone",
+          "salt_water"
+        ],
+        "formula": "rho=m/V"
+      }
+    }
+  ]
+}
