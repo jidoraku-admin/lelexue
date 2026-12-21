@@ -188,7 +188,7 @@ class _CardView extends StatelessWidget {
     if (matched) {
       decoration = BoxDecoration(
         gradient: LinearGradient(
-          colors: [Colors.green.shade200, Colors.green.shade400],
+          colors: [LxColors.correctBg, LxColors.correct],
         ),
       );
     } else if (showFace) {
@@ -197,8 +197,8 @@ class _CardView extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: isEnglish
-              ? [Colors.white, Colors.lime.shade100]
-              : [Colors.white, Colors.amber.shade100],
+              ? [Colors.white, LxColors.correctBg]
+              : [Colors.white, LxColors.explainBg],
         ),
       );
     } else {
@@ -240,7 +240,7 @@ class _CardView extends StatelessWidget {
                       const Icon(
                         Icons.translate,
                         size: 20,
-                        color: Colors.brown,
+                        color: LxColors.brandEdge,
                       ),
                     const SizedBox(height: 4),
                     Text(
@@ -254,7 +254,7 @@ class _CardView extends StatelessWidget {
                       const Icon(
                         Icons.check_circle,
                         size: 16,
-                        color: Colors.green,
+                        color: LxColors.correct,
                       ),
                   ],
                 )
