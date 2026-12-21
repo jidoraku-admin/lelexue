@@ -280,12 +280,17 @@ class _LevelPageState extends State<LevelPage> {
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
       },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(level.title),
-          actions: [
+      child: LessonScaffold(
+        subject: 'english',
+        title: level.title,
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
             if (widget.onGoLearn != null && !run.finished)
-              Center(
+              Align(
+                alignment: Alignment.centerRight,
                 child: LxButton.secondary(
                   key: const ValueKey<String>('go-learn'),
                   label: '先去学',
@@ -293,9 +298,11 @@ class _LevelPageState extends State<LevelPage> {
                   onPressed: widget.onGoLearn,
                 ),
               ),
+            Expanded(
+              child: run.finished ? _result(context) : _question(context),
+            ),
           ],
         ),
-        body: run.finished ? _result(context) : _question(context),
       ),
     );
   }
@@ -309,8 +316,6 @@ class _LevelPageState extends State<LevelPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          LinearProgressIndicator(value: run.index / total),
-          const SizedBox(height: 8),
           Text(
             run.inRetry
                 ? '再来一次 ${run.index - run.baseCount + 1} / ${total - run.baseCount}'
