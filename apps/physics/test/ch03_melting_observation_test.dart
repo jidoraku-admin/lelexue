@@ -78,6 +78,8 @@ void main() {
         await tester.tap(find.byKey(const Key('melt-step')));
         await tester.pump();
       }
+      await tester.ensureVisible(find.byKey(const Key('melt-compare')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('melt-compare')));
       await tester.pump();
       await tester.tap(find.byKey(const Key('melt-series-next')));
@@ -125,8 +127,12 @@ void main() {
       await tester.tap(find.byKey(const Key('melt-step')));
       await tester.pump();
     }
+    await tester.ensureVisible(find.byKey(const Key('melt-compare')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('melt-compare')));
     await tester.pump();
+    await tester.drag(find.byType(ListView), const Offset(0, -600));
+    await tester.pumpAndSettle();
     expect(find.textContaining('预测正确'), findsOneWidget);
     expect(find.text('平台段：温度不变'), findsOneWidget);
   });
