@@ -79,7 +79,7 @@ class _Ch03TemperaturePageState extends State<Ch03TemperaturePage> {
           Text(
             correct ? widget.level.correctFeedback : widget.level.wrongFeedback,
             style: TextStyle(
-              color: correct ? Colors.green[800] : Colors.red[800],
+              color: correct ? LxColors.correct : LxColors.error,
             ),
           ),
         const Spacer(),

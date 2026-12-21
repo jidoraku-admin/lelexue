@@ -1,6 +1,7 @@
 // 按课入口页面（MA-43-c）：单元 → 课列表（星级、锁）→ 课页（该课掌握步骤按钮）。
 // 数据读取与玩法打开由 entry.dart 注入，本文件只负责目录与筛选展示。
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/story_film/story_film_all.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../unlock/island_unlock.dart' show mathUnlockAll;
@@ -9,6 +10,7 @@ import '../learn/learn_data.dart';
 import '../learn/learn_page.dart';
 import 'lesson_manifest.dart';
 import 'lesson_progress.dart';
+import 'story_film_page.dart';
 import 'unit_manifest.dart';
 import '../build/build_judge.dart';
 import 'unit_challenge.dart';
@@ -108,7 +110,15 @@ class LessonListPage extends StatefulWidget {
     this.onLearned,
     this.wrongIds,
     this.onRecycle,
+    this.storyFilm,
+    this.storyBackendFactory,
   });
+
+  /// 本单元故事片（MA-53）；为空不显示「看故事」卡片。
+  final StoryFilm? storyFilm;
+
+  /// 播放后端工厂；为空用 video_player（测试注入假后端）。
+  final StoryFilmBackendFactory? storyBackendFactory;
 
   final Set<String> Function(LessonSpec lesson)? wrongIds;
   final void Function(LessonSpec lesson, String observeSource)? onRecycle;
@@ -194,6 +204,32 @@ class _LessonListPageState extends State<LessonListPage> {
     }
   }
 
+  // 看故事：点卡片才打开播放页（不自动播放）。看完或加载失败进第一课；跳过回到单元页。
+  void _openStory(LessonCatalog catalog, StoryFilm film) {
+    final first = lessonsOfUnit(widget.unitNo)
+        .where((l) => catalog.stepsOf(l).isNotEmpty)
+        .firstOrNull;
+    void goLesson() {
+      if (!mounted) return;
+      Navigator.of(context).pop();
+      if (first != null) _openLesson(catalog, first);
+    }
+
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MathStoryFilmPage(
+          film: film,
+          backendFactory: widget.storyBackendFactory,
+          onFinishedGoLesson: goLesson,
+          onFallback: goLesson,
+          onSkip: () {
+            if (mounted) Navigator.of(context).pop();
+          },
+        ),
+      ),
+    );
+  }
+
   void _openLesson(LessonCatalog catalog, LessonSpec lesson) {
     Navigator.of(context)
         .push(
@@ -250,6 +286,15 @@ class _LessonListPageState extends State<LessonListPage> {
             key: Key('lesson-list-${widget.unitNo}'),
             padding: const EdgeInsets.all(16),
             children: [
+              if (widget.storyFilm != null)
+                Padding(
+                  key: const Key('story-film-card'),
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: StoryFilmCard(
+                    film: widget.storyFilm,
+                    onOpen: () => _openStory(catalog, widget.storyFilm!),
+                  ),
+                ),
               if (_learn.isNotEmpty)
                 MathEntryCard(
                   key: const Key('knowledge-album'),

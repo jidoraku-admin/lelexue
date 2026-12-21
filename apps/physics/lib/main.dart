@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton, LxCard;
+import 'package:shared/widgets/widgets.dart' show LxButton, LxCard, LxColors;
 
 import 'audio/audio_sfx_player.dart';
 import 'audio/sfx_cues.dart';
@@ -244,7 +244,7 @@ class _FirstSlicePageState extends State<FirstSlicePage> {
           Text(
             _feedback,
             style: TextStyle(
-              color: _lastCorrect == true ? Colors.green[800] : Colors.red[800],
+              color: _lastCorrect == true ? LxColors.correct : LxColors.error,
             ),
           ),
         const SizedBox(height: 16),

@@ -213,7 +213,7 @@ class _P3UniformPageState extends State<P3UniformPage> {
           Text(
             d.text(correct ? 'feedbackCorrect' : 'feedbackWrong'),
             style: TextStyle(
-              color: correct ? Colors.green[800] : Colors.red[800],
+              color: correct ? LxColors.correct : LxColors.error,
             ),
           ),
         const Spacer(),
