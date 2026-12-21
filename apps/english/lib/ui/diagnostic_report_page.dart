@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
 
 import '../domain/diagnostic_report.dart';
 
@@ -13,25 +14,29 @@ class DiagnosticReportPageView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('学习报告')),
-      body: Padding(
+      body: ListView(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(page.where, key: const Key('report-where')),
-            const SizedBox(height: 12),
-            Text(page.next, key: const Key('report-next')),
-            const SizedBox(height: 12),
-            Text(
-              '已学习 ${page.studyMinutes} 分钟',
-              key: const Key('report-minutes'),
+        children: [
+          LxCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(page.where, key: const Key('report-where')),
+                const SizedBox(height: 12),
+                Text(page.next, key: const Key('report-next')),
+                const SizedBox(height: 12),
+                Text(
+                  '已学习 ${page.studyMinutes} 分钟',
+                  key: const Key('report-minutes'),
+                ),
+                if (page.stoppedEarly) ...[
+                  const SizedBox(height: 12),
+                  const Text('本次诊断中途结束，结果仅供参考', key: Key('report-early')),
+                ],
+              ],
             ),
-            if (page.stoppedEarly) ...[
-              const SizedBox(height: 12),
-              const Text('本次诊断中途结束，结果仅供参考', key: Key('report-early')),
-            ],
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
