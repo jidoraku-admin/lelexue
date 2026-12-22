@@ -1,0 +1,1440 @@
+{
+  "source": "依据 docs/planning/textbook-alignment/math.md（0085）；只写页码、知识点名称，不抄教材原文（0003/0012）。教材无「第几课」叫法，课按 catalog.json 的产品划分。",
+  "status": "MA-68（#4438 续）。points：产品知识点对应的教材知识点（页码取自 math-g3-unit0N-knowledge-points.json），学页 learn.keyPoints 为 learn/unitNN.json 本课 keypoints 屏的要点序号，练习为题库与应用题中 knowledgePoints 含该 id 的题；gaps：教材有而产品没有（或没有题）的知识点，须写补行；outOfScope：产品有而教材没有，须写移出行。校验见 apps/math/test/lesson_kp_map_test.dart。",
+  "subject": "math",
+  "grade": 3,
+  "volume": 1,
+  "units": [
+    {
+      "unit": 1,
+      "title": "观察物体",
+      "lessons": [
+        {
+          "lesson": 1,
+          "title": "观察简单的立体图形",
+          "points": [
+            {
+              "kp": "math.g3.v1.u01.k001",
+              "name": "从上面看正方体的形状",
+              "pages": "1、4",
+              "learn": {
+                "lessonId": "math.g3.v1.u01.l01",
+                "keyPoints": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "1.1",
+              "name": "视图与观察位置配对",
+              "pages": "1、4",
+              "fixRow": "MA-70"
+            },
+            {
+              "ref": "1.2",
+              "name": "观察球与三种形体",
+              "pages": "1",
+              "fixRow": "MA-70"
+            },
+            {
+              "ref": "1.4",
+              "name": "骰子相对两面数字和为 7",
+              "pages": "2",
+              "fixRow": "MA-70"
+            },
+            {
+              "ref": "1.8",
+              "name": "长方体与圆柱的摆放、组合物体辨认",
+              "pages": "4、5",
+              "fixRow": "MA-70"
+            }
+          ],
+          "outOfScope": [
+            {
+              "kp": "math.g3.v1.u01.k002",
+              "name": "从正面数并排方块的个数",
+              "reason": "教材 p1–5 没有（0085 审计）",
+              "removeRow": "MA-69"
+            }
+          ]
+        },
+        {
+          "lesson": 2,
+          "title": "根据观测猜测积木形状",
+          "points": [
+            {
+              "kp": "math.g3.v1.u01.k003",
+              "name": "从上面看圆柱的形状",
+              "pages": "1",
+              "learn": {
+                "lessonId": "math.g3.v1.u01.l02",
+                "keyPoints": [
+                  0
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u01.k004",
+              "name": "从上面看平放长方体的形状",
+              "pages": "1",
+              "learn": {
+                "lessonId": "math.g3.v1.u01.l02",
+                "keyPoints": [
+                  1
+                ]
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "1.3",
+              "name": "从一个面猜物体形状，可能不止一种",
+              "pages": "2",
+              "fixRow": "MA-70"
+            }
+          ],
+          "outOfScope": [
+            {
+              "kp": "math.g3.v1.u01.k005",
+              "name": "遮挡与从上面数个数",
+              "reason": "教材 p1–5 没有（0085 审计）",
+              "removeRow": "MA-69"
+            }
+          ]
+        },
+        {
+          "lesson": 3,
+          "title": "长方体纸盒的展开",
+          "points": [
+            {
+              "kp": "math.g3.v1.u01.k006",
+              "name": "正方体的面的形状",
+              "pages": "3、4",
+              "learn": {
+                "lessonId": "math.g3.v1.u01.l03",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "note": "名称与展开图不对应，MA-70 重定义为「长方体、正方体的展开」"
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "1.5",
+              "name": "剪开纸盒：剪几条边、展开图（题库 0 题）",
+              "pages": "3、4",
+              "fixRow": "MA-70"
+            },
+            {
+              "ref": "1.6",
+              "name": "在展开图上找 6 个面、相对面",
+              "pages": "3、4",
+              "fixRow": "MA-70"
+            },
+            {
+              "ref": "1.7",
+              "name": "判断展开图能否折成正方体",
+              "pages": "4",
+              "fixRow": "MA-70"
+            }
+          ],
+          "outOfScope": []
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "混合运算",
+      "lessons": [
+        {
+          "lesson": 1,
+          "title": "同级运算",
+          "points": [
+            {
+              "kp": "math.g3.v1.u02.k001",
+              "name": "同级运算：只有加减或只有乘除，从左往右依次算",
+              "pages": "6、7、9",
+              "learn": {
+                "lessonId": "math.g3.v1.u02.l01",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 2,
+          "title": "两级运算",
+          "points": [
+            {
+              "kp": "math.g3.v1.u02.k002",
+              "name": "两级运算：先算乘除，再算加减",
+              "pages": "7、9、10",
+              "learn": {
+                "lessonId": "math.g3.v1.u02.l02",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 3,
+          "title": "含小括号的两级运算",
+          "points": [
+            {
+              "kp": "math.g3.v1.u02.k003",
+              "name": "小括号：先算括号里面的，括号改变运算顺序",
+              "pages": "8、10、19",
+              "learn": {
+                "lessonId": "math.g3.v1.u02.l03",
+                "keyPoints": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u02.k004",
+              "name": "比一比：有无括号时顺序与结果的不同",
+              "pages": "8、10、19",
+              "learn": {
+                "lessonId": "math.g3.v1.u02.l03",
+                "keyPoints": [
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 4,
+          "title": "解决问题（同级运算）",
+          "points": [
+            {
+              "kp": "math.g3.v1.u02.k007",
+              "name": "用混合运算解决两步实际问题（同级）",
+              "pages": "6、12、15、16",
+              "learn": {
+                "lessonId": "math.g3.v1.u02.l04",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 5,
+          "title": "解决问题（两级计算）",
+          "points": [
+            {
+              "kp": "math.g3.v1.u02.k008",
+              "name": "用混合运算解决两步实际问题（两级，含倍数关系）",
+              "pages": "13、15、16、17",
+              "learn": {
+                "lessonId": "math.g3.v1.u02.l05",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 6,
+          "title": "解决问题（两种思路）",
+          "points": [
+            {
+              "kp": "math.g3.v1.u02.k009",
+              "name": "同一问题的两种思路与综合算式比较",
+              "pages": "12、14",
+              "learn": {
+                "lessonId": "math.g3.v1.u02.l06",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u02.k011",
+              "name": "线段图分析数量关系",
+              "pages": "11、12、13、17",
+              "learn": {
+                "lessonId": "math.g3.v1.u02.l05",
+                "keyPoints": [
+                  2
+                ]
+              },
+              "learnNote": "线段图要点在第 5 课学页，第 6 课无独立要点"
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 7,
+          "title": "整理和复习",
+          "points": [
+            {
+              "kp": "math.g3.v1.u02.k005",
+              "name": "把分步算式合并成综合算式",
+              "pages": "6、8、11、12",
+              "learn": {
+                "lessonId": "math.g3.v1.u02.l07",
+                "keyPoints": [
+                  3
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u02.k006",
+              "name": "判断运算过程是否正确并改错",
+              "pages": "9",
+              "learn": {
+                "lessonId": "math.g3.v1.u02.l07",
+                "keyPoints": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "learnNote": "无「改错」专门要点，按顺序要点间接支撑"
+            },
+            {
+              "kp": "math.g3.v1.u02.k010",
+              "name": "运算顺序与大小比较（填 >、<、=）",
+              "pages": "10、11",
+              "learn": {
+                "lessonId": "math.g3.v1.u02.l07",
+                "keyPoints": [
+                  1,
+                  2
+                ]
+              },
+              "learnNote": "无「比大小」专门要点，按顺序要点间接支撑"
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "2.13",
+              "name": "算一算比一比，发现规律",
+              "pages": "10、11",
+              "fixRow": "MA-72"
+            },
+            {
+              "ref": "2.14",
+              "name": "看图列式、提出问题",
+              "pages": "15、16",
+              "fixRow": "MA-72"
+            },
+            {
+              "ref": "2.15",
+              "name": "方案选择（怎样买票最划算）",
+              "pages": "17",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "毫米、分米和千米",
+      "lessons": [
+        {
+          "lesson": 1,
+          "title": "毫米的认识",
+          "points": [
+            {
+              "kp": "math.g3.v1.u03.k001",
+              "name": "毫米：1 厘米 = 10 毫米，认识毫米",
+              "pages": "20",
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l01",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "3.2",
+              "name": "动手量：用毫米量物体",
+              "pages": "20、21、23",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        },
+        {
+          "lesson": 2,
+          "title": "分米的认识与单位换算",
+          "points": [
+            {
+              "kp": "math.g3.v1.u03.k002",
+              "name": "分米：1 分米 = 10 厘米，1 米 = 10 分米",
+              "pages": "21、22",
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l02",
+                "keyPoints": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u03.k003",
+              "name": "长度单位换算：毫米、厘米、分米、米之间互化",
+              "pages": "22、23、27",
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l02",
+                "keyPoints": [
+                  2
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u03.k004",
+              "name": "选择合适的长度单位",
+              "pages": "23、24、29",
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l02",
+                "keyPoints": [
+                  3
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u03.k005",
+              "name": "长度大小比较（含不同单位）",
+              "pages": "23、29",
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l02",
+                "keyPoints": [
+                  2,
+                  3
+                ]
+              },
+              "learnNote": "无「比较大小」专门要点，按换算与选单位要点间接支撑"
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "3.7",
+              "name": "画指定长度的线段",
+              "pages": "23",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        },
+        {
+          "lesson": 3,
+          "title": "千米的认识与单位换算",
+          "points": [
+            {
+              "kp": "math.g3.v1.u03.k006",
+              "name": "千米：1 千米 = 1000 米，认识千米",
+              "pages": "25、27",
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l03",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 4,
+          "title": "问题解决（估测距离）",
+          "points": [
+            {
+              "kp": "math.g3.v1.u03.k007",
+              "name": "用千米和米解决生活问题",
+              "pages": "27、28",
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l03",
+                "keyPoints": [
+                  3
+                ]
+              },
+              "learnNote": "千米应用要点在第 3 课学页；本课学页讲的是估测"
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "3.9",
+              "name": "估计距离：先选标准（题库没有估测题）",
+              "pages": "26、27、28、30",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        },
+        {
+          "lesson": 5,
+          "title": "质量单位（克、千克、吨）",
+          "points": [
+            {
+              "kp": "math.g3.v1.u03.k008",
+              "name": "质量单位：克和千克，1 千克 = 1000 克",
+              "pages": "32、33",
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l05",
+                "keyPoints": [
+                  0,
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u03.k009",
+              "name": "质量单位：吨，1 吨 = 1000 千克",
+              "pages": "33、35",
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l05",
+                "keyPoints": [
+                  2
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u03.k010",
+              "name": "质量换算与生活中的质量单位（斤、两、公斤）",
+              "pages": "32、34、37",
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l05",
+                "keyPoints": [
+                  1,
+                  3
+                ]
+              },
+              "learnNote": "斤、两、公斤无专门要点，按单位与进率要点间接支撑"
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "3.12",
+              "name": "读秤",
+              "pages": "32、33",
+              "fixRow": "MA-72"
+            },
+            {
+              "ref": "3.14",
+              "name": "称重大挑战、小调查",
+              "pages": "33、34、35、36",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        },
+        {
+          "lesson": 6,
+          "title": "综合与实践 曹冲称象的故事",
+          "points": [
+            {
+              "kp": "math.g3.v1.u03.k011",
+              "name": "曹冲称象：等量替换，总量等于各部分之和（综合与实践）",
+              "pages": "31",
+              "learn": {
+                "lessonId": "math.g3.v1.u03.l06",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "多位数乘一位数",
+      "lessons": [
+        {
+          "lesson": 1,
+          "title": "口算乘法",
+          "points": [
+            {
+              "kp": "math.g3.v1.u04.k001",
+              "name": "整十、整百、整千数乘一位数的口算",
+              "pages": "40、41、42、52",
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l01",
+                "keyPoints": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u04.k002",
+              "name": "两位数乘一位数的口算（拆成整十数和一位数）",
+              "pages": "40、41",
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l01",
+                "keyPoints": [
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "4.12",
+              "name": "数位分解",
+              "pages": "42",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        },
+        {
+          "lesson": 2,
+          "title": "笔算乘法（不进位）",
+          "points": [
+            {
+              "kp": "math.g3.v1.u04.k003",
+              "name": "笔算乘法：不进位",
+              "pages": "43",
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l02",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 3,
+          "title": "笔算乘法（进位）",
+          "points": [
+            {
+              "kp": "math.g3.v1.u04.k004",
+              "name": "笔算乘法：有进位",
+              "pages": "44、46",
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l03",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 4,
+          "title": "笔算乘法（连续进位）",
+          "points": [
+            {
+              "kp": "math.g3.v1.u04.k005",
+              "name": "笔算乘法：连续进位与多位数乘一位数的算法",
+              "pages": "45、46、56",
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l04",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 5,
+          "title": "笔算乘法（0 的乘法）",
+          "points": [
+            {
+              "kp": "math.g3.v1.u04.k006",
+              "name": "0 和任何数相乘都得 0",
+              "pages": "49、52",
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l05",
+                "keyPoints": [
+                  0
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u04.k007",
+              "name": "因数中间或末尾有 0 的乘法",
+              "pages": "50、52、56",
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l05",
+                "keyPoints": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "4.11",
+              "name": "找积的规律",
+              "pages": "48、52",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        },
+        {
+          "lesson": 6,
+          "title": "乘法估算",
+          "points": [
+            {
+              "kp": "math.g3.v1.u04.k008",
+              "name": "乘法估算：够不够",
+              "pages": "47、51、56",
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l06",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 7,
+          "title": "整理和复习",
+          "points": [
+            {
+              "kp": "math.g3.v1.u04.k009",
+              "name": "用乘法解决实际问题（含倍数问题）",
+              "pages": "39、41、46、47、53",
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l07",
+                "keyPoints": [
+                  0,
+                  3
+                ]
+              },
+              "learnNote": "应用题无专门要点，按计算要点间接支撑"
+            },
+            {
+              "kp": "math.g3.v1.u04.k010",
+              "name": "判断乘法计算对错",
+              "pages": "47、53",
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l07",
+                "keyPoints": [
+                  3
+                ]
+              },
+              "learnNote": "判断对错无专门要点，按「先估算、后检查」间接支撑"
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "4.15",
+              "name": "选合适的方法：口算、笔算、估算",
+              "pages": "56",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        },
+        {
+          "lesson": 8,
+          "title": "综合与实践 数字编码",
+          "points": [
+            {
+              "kp": "math.g3.v1.u04.k011",
+              "name": "认识数字编码：身份证号码与邮政编码",
+              "pages": "57、58",
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l08",
+                "keyPoints": [
+                  0,
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u04.k012",
+              "name": "编制学号：设计简单的数字编码",
+              "pages": "59、60",
+              "learn": {
+                "lessonId": "math.g3.v1.u04.l08",
+                "keyPoints": [
+                  2
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "线和角",
+      "lessons": [
+        {
+          "lesson": 1,
+          "title": "线段、射线、直线",
+          "points": [
+            {
+              "kp": "math.g3.v1.u05.k001",
+              "name": "线段、射线、直线的特征：端点个数与能否度量",
+              "pages": "61、62、71",
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l01",
+                "keyPoints": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u05.k002",
+              "name": "线段、射线、直线的表示与辨认",
+              "pages": "61、62、64",
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l01",
+                "keyPoints": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u05.k003",
+              "name": "两点之间线段最短，两点间的距离",
+              "pages": "62",
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l01",
+                "keyPoints": [
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "5.5",
+              "name": "画线段、射线、直线；过一点、两点画直线",
+              "pages": "64",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        },
+        {
+          "lesson": 2,
+          "title": "用圆规比较线段长短",
+          "points": [
+            {
+              "kp": "math.g3.v1.u05.k004",
+              "name": "比较线段的长短：圆规与「>、<、=」",
+              "pages": "63、64、65",
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l02",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 3,
+          "title": "角的认识",
+          "points": [
+            {
+              "kp": "math.g3.v1.u05.k005",
+              "name": "角的认识：顶点、两条边与符号 ∠",
+              "pages": "66",
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l03",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "5.6",
+              "name": "画角",
+              "pages": "66",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        },
+        {
+          "lesson": 4,
+          "title": "直角、锐角、钝角",
+          "points": [
+            {
+              "kp": "math.g3.v1.u05.k006",
+              "name": "直角及其辨认（三角尺比一比）",
+              "pages": "66、67、68",
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l04",
+                "keyPoints": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u05.k007",
+              "name": "锐角与钝角：与直角比大小",
+              "pages": "68",
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l04",
+                "keyPoints": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "5.7",
+              "name": "折直角、画直角",
+              "pages": "67",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        },
+        {
+          "lesson": 5,
+          "title": "整理和复习",
+          "points": [
+            {
+              "kp": "math.g3.v1.u05.k008",
+              "name": "数一数：射线、线段的条数与规律",
+              "pages": "64、65、72",
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l05",
+                "keyPoints": [
+                  0
+                ]
+              },
+              "learnNote": "数一数规律无专门要点，按「线段、射线、直线各有特点」间接支撑"
+            },
+            {
+              "kp": "math.g3.v1.u05.k009",
+              "name": "数一数：图形中的角与直角",
+              "pages": "68、69、70、72",
+              "learn": {
+                "lessonId": "math.g3.v1.u05.l05",
+                "keyPoints": [
+                  1,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "5.9",
+              "name": "画角、剪角、拼角（找角游戏未接入）",
+              "pages": "68、69、70",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "分数的初步认识",
+      "lessons": [
+        {
+          "lesson": 1,
+          "title": "认识几分之一",
+          "points": [
+            {
+              "kp": "math.g3.v1.u06.k001",
+              "name": "认识几分之一：把整体平均分，取其中一份",
+              "pages": "74、75",
+              "learn": {
+                "lessonId": "math.g3.v1.u06.l01",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "6.7",
+              "name": "已知部分画整体",
+              "pages": "75、78",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        },
+        {
+          "lesson": 2,
+          "title": "认识几分之几",
+          "points": [
+            {
+              "kp": "math.g3.v1.u06.k002",
+              "name": "分数的读法与各部分名称：分子、分母、分数线",
+              "pages": "75",
+              "learn": {
+                "lessonId": "math.g3.v1.u06.l02",
+                "keyPoints": [
+                  0
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u06.k003",
+              "name": "几分之几：几个几分之一",
+              "pages": "76、77、79",
+              "learn": {
+                "lessonId": "math.g3.v1.u06.l02",
+                "keyPoints": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 3,
+          "title": "简单的分数大小比较",
+          "points": [
+            {
+              "kp": "math.g3.v1.u06.k004",
+              "name": "同分母分数比较大小",
+              "pages": "77、78、79、80",
+              "learn": {
+                "lessonId": "math.g3.v1.u06.l03",
+                "keyPoints": [
+                  0
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u06.k005",
+              "name": "分子是 1 的分数比较大小",
+              "pages": "77、79",
+              "learn": {
+                "lessonId": "math.g3.v1.u06.l03",
+                "keyPoints": [
+                  1
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 4,
+          "title": "同分母分数的加减法",
+          "points": [
+            {
+              "kp": "math.g3.v1.u06.k006",
+              "name": "同分母分数的加减法",
+              "pages": "81、83、84、91",
+              "learn": {
+                "lessonId": "math.g3.v1.u06.l04",
+                "keyPoints": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u06.k007",
+              "name": "1 减几分之几",
+              "pages": "82、83、91",
+              "learn": {
+                "lessonId": "math.g3.v1.u06.l04",
+                "keyPoints": [
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 5,
+          "title": "问题解决",
+          "points": [
+            {
+              "kp": "math.g3.v1.u06.k008",
+              "name": "分数的简单应用：剩余部分、比多少",
+              "pages": "82、83、84、89、91",
+              "learn": {
+                "lessonId": "math.g3.v1.u06.l05",
+                "keyPoints": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "6.14",
+              "name": "编数学故事、提出问题",
+              "pages": "80、84",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        },
+        {
+          "lesson": 6,
+          "title": "进一步认识分数",
+          "points": [
+            {
+              "kp": "math.g3.v1.u06.k009",
+              "name": "一些物体的几分之一与几分之几",
+              "pages": "85、86、88",
+              "learn": {
+                "lessonId": "math.g3.v1.u06.l06",
+                "keyPoints": [
+                  0,
+                  1,
+                  3
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u06.k010",
+              "name": "求一个数的几分之几（问题解决）",
+              "pages": "87、88、89、91",
+              "learn": {
+                "lessonId": "math.g3.v1.u06.l06",
+                "keyPoints": [
+                  2
+                ]
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "6.13",
+              "name": "整理复习：分数与整数的联系和区别",
+              "pages": "90",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "复习与关联",
+      "lessons": [
+        {
+          "lesson": 1,
+          "title": "数与运算",
+          "points": [
+            {
+              "kp": "math.g3.v1.u07.k001",
+              "name": "多位数乘一位数的口算与笔算（复习）",
+              "pages": "92、97",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l01",
+                "keyPoints": [
+                  0
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u07.k002",
+              "name": "数位理解：几个千、几个百、几个十、几个一",
+              "pages": "92",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l01",
+                "keyPoints": [
+                  0
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u07.k003",
+              "name": "同级混合运算：从左往右依次计算",
+              "pages": "92、98",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l01",
+                "keyPoints": [
+                  2
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u07.k004",
+              "name": "先乘除后加减",
+              "pages": "92、98",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l01",
+                "keyPoints": [
+                  2
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u07.k005",
+              "name": "带括号的混合运算：先算括号里面的",
+              "pages": "92、98",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l01",
+                "keyPoints": [
+                  2
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u07.k013",
+              "name": "数量关系与应用：比多少、几倍多几、估算",
+              "pages": "93、95、98、99、100",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l01",
+                "keyPoints": [
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 2,
+          "title": "分数",
+          "points": [
+            {
+              "kp": "math.g3.v1.u07.k006",
+              "name": "分数的认识：几分之几",
+              "pages": "92、96",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l02",
+                "keyPoints": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u07.k007",
+              "name": "同分母分数的加减",
+              "pages": "92、98",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l02",
+                "keyPoints": [
+                  2
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 3,
+          "title": "量与计量",
+          "points": [
+            {
+              "kp": "math.g3.v1.u07.k008",
+              "name": "长度单位换算：千米、米、分米、厘米、毫米",
+              "pages": "94、97",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l03",
+                "keyPoints": [
+                  0,
+                  2
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u07.k009",
+              "name": "质量单位：克、千克、吨及换算，合适的单位",
+              "pages": "94、95、97",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l03",
+                "keyPoints": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        },
+        {
+          "lesson": 4,
+          "title": "图形与几何",
+          "points": [
+            {
+              "kp": "math.g3.v1.u07.k010",
+              "name": "线段、射线、直线，以及直角、锐角、钝角",
+              "pages": "94、95、98",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l04",
+                "keyPoints": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ],
+          "gaps": [
+            {
+              "ref": "7.7",
+              "name": "观察物体、展开图复习",
+              "pages": "94、96、99",
+              "fixRow": "MA-72"
+            },
+            {
+              "ref": "7.9",
+              "name": "圆规作 3 倍线段、画锐角直角钝角",
+              "pages": "98",
+              "fixRow": "MA-72"
+            }
+          ],
+          "outOfScope": []
+        },
+        {
+          "lesson": 5,
+          "title": "数学广角（搭配、比赛场次）",
+          "points": [
+            {
+              "kp": "math.g3.v1.u07.k011",
+              "name": "搭配问题：每步选择数相乘",
+              "pages": "101、102",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l05",
+                "keyPoints": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "kp": "math.g3.v1.u07.k012",
+              "name": "两两比赛的场次（有序配对不重复）",
+              "pages": "102",
+              "learn": {
+                "lessonId": "math.g3.v1.u07.l05",
+                "keyPoints": [
+                  3
+                ]
+              }
+            }
+          ],
+          "gaps": [],
+          "outOfScope": []
+        }
+      ]
+    }
+  ]
+}
