@@ -6,6 +6,7 @@ import 'package:lelexue_physics/learn/learn_explain.dart';
 import 'package:lelexue_physics/learn/learn_page.dart';
 import 'package:lelexue_physics/learn/learn_texts.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/explain/explain_demo.dart';
 
 // PH-IN-40：学页接入共通讲解播放器；缺片显示文字讲解兜底。
 const _raw = '''
@@ -25,6 +26,12 @@ void main() {
     for (final l in scripts.values) {
       expect(l.script.what, isNotEmpty);
       expect(l.script.demo, isNotEmpty);
+    }
+  });
+  test('22 课都带演示模板数据，且通过共通校验', () {
+    for (final l in scripts.values) {
+      expect(l.demo, isNotNull, reason: l.lessonId);
+      expect(validateExplainDemo(l.demo!), isEmpty, reason: l.lessonId);
     }
   });
   test('坏数据不抛错', () {
