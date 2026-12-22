@@ -94,14 +94,14 @@
           "id": "u4b-q1",
           "knowledgePointId": "chemistry.g9.v1.u04.k004",
           "level": 1,
-          "prompt": "含较多可溶性钙、镁化合物的水叫？",
+          "prompt": "能除去水中色素和异味的净水方法是？",
           "options": [
-            "硬水",
-            "软水",
-            "蒸馏水"
+            "活性炭吸附",
+            "过滤",
+            "静置沉降"
           ],
           "answerIndex": 0,
-          "explanation": "硬水加热时容易产生水垢。"
+          "explanation": "活性炭具有疏松多孔的结构，能吸附色素和异味。"
         },
         {
           "id": "u4b-q2",
