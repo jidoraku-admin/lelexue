@@ -435,7 +435,11 @@
       ],
       "steps": [
         {
-          "type": "levels"
+          "type": "page",
+          "page": "t6_weigh",
+          "lesson": 2,
+          "label": "称量与鉴宝：质量、密度与密度的应用",
+          "key": "entry-ch06-weigh-appraise"
         },
         {
           "type": "page",
