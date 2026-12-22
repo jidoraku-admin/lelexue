@@ -73,7 +73,7 @@
 
 | 章 | 节 | 可复用 | 缺口（需新写） |
 | --- | --- | --- | --- |
-| 一 | 1 长度和时间的测量 | K1 刻度尺镜头、K2 时间镜头 | phenomenon、card（分度值、估读）、check、keypoints |
+| 一 | 1 长度和时间的测量 | K1 刻度尺镜头、K2 时间镜头 | phenomenon、card（分度值、放置、视线、记单位）、check、keypoints |
 | 一 | 2 运动的描述 | K3 参照物镜头 | sim（换参照物看运动）、check、keypoints |
 | 一 | 3 运动的快慢 | K4 速度镜头、K5 匀速镜头、`p2/p3` 页 | phenomenon、card（v = s / t）、keypoints |
 | 一 | 4 速度的测量 | K6 斜面镜头、`ch01_observation_sim` | phenomenon、card（实验器材）、check、keypoints |
