@@ -154,6 +154,68 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.tr006",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k006"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "写出请别人进来的两个单词（首字母大写，加句号）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "Come in.",
+     "Come in"
+    ]
+   },
+   "explanation": {
+    "text": "请进说 Come in."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.tr007",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k007"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "写出表示“单脚跳”的口令（一个单词，加感叹号）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "Hop!",
+     "Hop"
+    ]
+   },
+   "explanation": {
+    "text": "hop 是单脚跳。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
   }
  ]
 }
