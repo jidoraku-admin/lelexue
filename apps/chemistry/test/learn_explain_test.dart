@@ -17,10 +17,10 @@ const _unit2 = 'assets/rj/g9a/learn/unit02.json';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('真实讲解数据转成共通格式，18 课、成片未出无可播放片', () async {
+  test('真实讲解数据转成共通格式，28 课、成片未出无可播放片', () async {
     final raw = File(_explain).readAsStringSync();
     final lib = parseExplainScripts(raw, chemistryCatalog.shortId);
-    expect(lib.length, 18);
+    expect(lib.length, 28);
     expect(lib['u02.l1']!.script.what, isNotEmpty);
     expect(lib.values.every((l) => l.playableClip == null), isTrue);
   });
