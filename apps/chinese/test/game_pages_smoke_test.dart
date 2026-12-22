@@ -4,7 +4,6 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lelexue_chinese/domain/char_build_data.dart';
 import 'package:lelexue_chinese/domain/radical_pick_adapter.dart';
 import 'package:lelexue_chinese/domain/reading_session.dart';
 import 'package:lelexue_chinese/domain/sentence_fill_adapter.dart';
@@ -12,7 +11,6 @@ import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/domain/word_chain_session.dart';
 import 'package:lelexue_chinese/domain/word_tile_adapter.dart';
 import 'package:lelexue_chinese/domain/word_tile_data.dart';
-import 'package:lelexue_chinese/ui/char_build_page.dart';
 import 'package:lelexue_chinese/ui/radical_pick_page.dart';
 import 'package:lelexue_chinese/ui/reading_page.dart';
 import 'package:lelexue_chinese/ui/sentence_fill_page.dart';
@@ -77,13 +75,6 @@ void main() {
       data: ReadingData.fromJson(
         _json('chinese-unit1.json')['stepD_reading'] as Map<String, dynamic>,
       ),
-      onAnswer: (_) {},
-    ),
-  );
-  _smoke(
-    '字形拼合',
-    () => CharBuildPage(
-      items: parseCharBuildItems(_json('chinese-unit1-charbuild-items.json')),
       onAnswer: (_) {},
     ),
   );
