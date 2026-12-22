@@ -54,7 +54,8 @@ class ExplainPage extends StatelessWidget {
     final wide = MediaQuery.of(context).size.width > 800;
     return Scaffold(
       appBar: AppBar(title: const Text('先听讲解')),
-      body: UiContentFrame(
+      body: LxContentFrame(
+        maxWidth: 960,
         child: Padding(
           padding: EdgeInsets.all(wide ? 32 : 16),
           child: ExplainPlayer(
