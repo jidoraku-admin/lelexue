@@ -325,6 +325,9 @@
           "opening": "视视：数字也能当编码，一起来找找规律！"
         }
       ],
+      "stepFiles": {
+        "placeValue": "assets/pep/g3a/data/math-g3-unit04-place-value-items.json"
+      },
       "learnFile": "assets/pep/g3a/learn/unit04.json"
     },
     {
