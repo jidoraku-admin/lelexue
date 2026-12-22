@@ -43,12 +43,14 @@
         {"type": "scene", "text": "朋友之间不只打招呼，还要做好朋友该做的小事。灯灯学了四个好习惯。"},
         {"type": "vocab", "text": "I smile 是我微笑，I listen 是我认真听。好朋友笑脸迎人，也愿意听别人说话。", "words": ["smile", "listen"]},
         {"type": "vocab", "text": "I help 是我帮忙，I share 是我分享。有人需要就帮一把，有好东西就一起用。", "words": ["help", "share"]},
+        {"type": "pattern", "text": "chant 里有一问一答：Am I a good friend? 好朋友会 smile、listen、help、share，所以答 Yes, I am.", "words": ["smile", "listen"]},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "同学没带橡皮，你把自己的借给他用，这是哪个词？", "options": ["share", "listen", "smile"], "answer": 0, "replayScreen": 2}}
       ],
       "keyPoints": [
         "smile 微笑，listen 听。",
         "help 帮忙，share 分享。",
-        "好朋友会微笑、听、帮忙、分享。"
+        "好朋友会微笑、听、帮忙、分享。",
+        "Am I a good friend? Yes, I am."
       ]
     }
   ]

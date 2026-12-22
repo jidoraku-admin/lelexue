@@ -589,6 +589,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u04.ch016",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "chant 里问 Do you like grapes? 你喜欢，应该答："
+   },
+   "options": [
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "Yes, I am."
+    },
+    {
+     "text": "It's blue."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Do you ...? 的肯定回答是 Yes, I do."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json chant 句型（EN-T-339，不抄歌词）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u04.ch017",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "说「很多个苹果」，水果词要写成："
+   },
+   "options": [
+    {
+     "text": "apples"
+    },
+    {
+     "text": "apple s"
+    },
+    {
+     "text": "an apples"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "多个时词尾加 s：apples。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json chant 句型（EN-T-339，不抄歌词）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }

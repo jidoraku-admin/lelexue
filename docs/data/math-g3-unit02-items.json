@@ -3,7 +3,7 @@
     "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
     "subject": "math",
     "unit": "第 2 单元 混合运算（人教版三年级上册，书页 6–19）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 72 题（k004、k008 各 9 题），不依赖图片"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 74 题（k004 9 题，k008 11 题；MA-74 增 2.15 方案选择 2 题），不依赖图片"
   },
   "items": [
     {
@@ -3237,6 +3237,96 @@
       },
       "explanation": {
         "text": "先算 12 × 4 = 48（个），再减去吃掉的 5 个：48 − 5 = 43（个）。后两个问题缺少条件。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.i073",
+      "legacyId": "math.g3.v1.u02.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "公园门票：成人每人 30 元，儿童每人 15 元；5 人及以上可买团体票，每人 20 元。2 位大人带 3 个孩子，怎样买票最划算？"
+      },
+      "options": [
+        {
+          "text": "买团体票：5 × 20 = 100 元"
+        },
+        {
+          "text": "分开买：2 × 30 + 3 × 15 = 105 元"
+        },
+        {
+          "text": "两种一样"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：两种买法各算出总钱数，再比一比。"
+      },
+      "explanation": {
+        "text": "分开买要 2 × 30 + 3 × 15 = 105 元；买团体票 5 × 20 = 100 元，100 < 105，团体票更划算。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.i074",
+      "legacyId": "math.g3.v1.u02.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 3,
+      "stem": {
+        "text": "10 个人划船：大船每条坐 6 人、40 元，小船每条坐 4 人、28 元，要求每条船都坐满。哪种租法最省钱？"
+      },
+      "options": [
+        {
+          "text": "1 条大船 + 1 条小船，共 68 元"
+        },
+        {
+          "text": "2 条大船，共 80 元"
+        },
+        {
+          "text": "3 条小船，共 84 元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先想想每种租法能坐几人，再算各要多少钱。"
+      },
+      "explanation": {
+        "text": "1 条大船 + 1 条小船正好坐 6 + 4 = 10 人，花 40 + 28 = 68 元；另外两种要 80 元、84 元，所以第一种最省。"
       },
       "source": {
         "origin": "original",
