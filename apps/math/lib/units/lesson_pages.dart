@@ -21,6 +21,7 @@ enum LessonStepKind {
   apply('应用挑战（2★）'),
   build('方块搭建'),
   occlusion('找出被挡住的方块'),
+  net('展开图折纸盒'),
   length('条块搭长度'),
   fraction('分块拼分数'),
   angle('角卡拼搭'),
