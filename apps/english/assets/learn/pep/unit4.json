@@ -1,5 +1,5 @@
 {
-  "source": "人教版（PEP，吴欣主编）三年级上册 Unit 4 Plants around us，按单元主题与已定稿的迁移设计自写，不含课本原文；课本页码与逐词核对待 EN-T-261 词表定稿后补，当前无 PDF 可对照",
+  "source": "人教版（PEP，吴欣主编）三年级上册 Unit 4 Plants around us（课本 p40–47）；按单元知识点自写，不含课本原文",
   "authored_by": "ai",
   "edition": "pep",
   "volume": "g3a",
@@ -8,46 +8,178 @@
     {
       "lessonId": "u4-a",
       "screens": [
-        {"type": "scene", "text": "阿圆在窗台上种下一粒小种子，灯灯凑过来看：它会长成什么呢？"},
-        {"type": "vocab", "text": "先认识植物的几个部分：seed 是种子，leaf 是叶子，flower 是花。", "words": ["seed", "leaf", "flower"]},
-        {"type": "vocab", "text": "再认两位：tree 是树，grass 是草。", "words": ["tree", "grass"]},
-        {"type": "pattern", "text": "想说看到了什么，用 Look at the ___. 想说喜欢，用 I like the ___.", "words": ["flower", "tree"]},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "你喜欢那朵花，应该说？", "options": ["I like the flower.", "I have a cat.", "It's a tiger."], "answer": 0, "replayScreen": 3}}
+        {
+          "type": "scene",
+          "text": "阿圆和灯灯来到农场，树上挂着水果。灯灯问：你喜欢苹果吗？"
+        },
+        {
+          "type": "vocab",
+          "text": "先认四种水果：apple 是苹果，banana 是香蕉，grape 是葡萄，orange 是橙子。",
+          "words": [
+            "apple",
+            "banana",
+            "grape",
+            "orange"
+          ]
+        },
+        {
+          "type": "vocab",
+          "text": "再认两个：farm 是农场，air 是空气。农场的空气很新鲜。",
+          "words": [
+            "farm",
+            "air"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "问喜不喜欢，用 Do you like ___? 喜欢答 Yes, I do. 不喜欢答 No, I don't. 再说 I like ___.",
+          "words": [
+            "apple",
+            "banana"
+          ]
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "灯灯问 Do you like grapes? 你不喜欢，应该答？",
+            "options": [
+              "No, I don't.",
+              "Yes, I do.",
+              "I like grapes."
+            ],
+            "answer": 0,
+            "replayScreen": 3
+          }
+        }
       ],
       "keyPoints": [
-        "seed 种子，leaf 叶子，flower 花。",
-        "tree 是树，grass 是草。",
-        "Look at the ___. 看那个___。",
-        "I like the ___. 我喜欢___。"
+        "apple 苹果，banana 香蕉。",
+        "grape 葡萄，orange 橙子。",
+        "farm 农场，air 空气。",
+        "Do you like ___? 你喜欢___吗？",
+        "Yes, I do. / No, I don't."
       ]
     },
     {
       "lessonId": "u4-b",
       "screens": [
-        {"type": "scene", "text": "小花园里的植物长得不一样：有的高，有的矮，颜色也各不同。"},
-        {"type": "vocab", "text": "先认两个说高矮的词：tall 是高的，short 是矮的。", "words": ["tall", "short"]},
-        {"type": "vocab", "text": "再认三种颜色：green 是绿色，red 是红色，yellow 是黄色。", "words": ["green", "red", "yellow"]},
-        {"type": "pattern", "text": "说植物的样子，用 It's ___. 比如 It's tall. It's green.", "words": ["tree", "grass"]},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "那棵树很高，应该说？", "options": ["It's tall.", "It's short.", "It's a seed."], "answer": 0, "replayScreen": 3}}
+        {
+          "type": "scene",
+          "text": "学校的小花园缺水，花和草都蔫了。大家想：我们怎么帮它们？"
+        },
+        {
+          "type": "vocab",
+          "text": "植物长大需要三样东西：air 是空气，water 是水，sun 是太阳。",
+          "words": [
+            "air",
+            "water",
+            "sun"
+          ]
+        },
+        {
+          "type": "vocab",
+          "text": "plant 是植物，need 是需要；tree 是树，flower 是花，grass 是草。",
+          "words": [
+            "plant",
+            "need",
+            "tree",
+            "flower",
+            "grass"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "问怎么帮忙，用 How can we help? 回答比如 We can water the flowers.",
+          "words": [
+            "water",
+            "flower"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "说植物需要什么：Plants need air, water and sun.",
+          "words": [
+            "plant",
+            "need"
+          ]
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "花快渴了，想说我们可以给花浇水，应该说？",
+            "options": [
+              "We can water the flowers.",
+              "Do you like flowers?",
+              "I like water."
+            ],
+            "answer": 0,
+            "replayScreen": 3
+          }
+        }
       ],
       "keyPoints": [
-        "tall 高的，short 矮的。",
-        "green 绿，red 红，yellow 黄。",
-        "说样子用 It's ___."
+        "air 空气，water 水，sun 太阳。",
+        "plant 植物，need 需要。",
+        "How can we help? 怎么帮忙？",
+        "We can water the flowers.",
+        "植物需要 air、water 和 sun。"
       ]
     },
     {
       "lessonId": "u4-c",
       "screens": [
-        {"type": "scene", "text": "种子发芽了！灯灯和阿圆想把花园里的植物一样样说给大家听。"},
-        {"type": "vocab", "text": "回忆一下：seed、leaf、flower、tree、grass。", "words": ["seed", "leaf", "flower", "tree", "grass"]},
-        {"type": "pattern", "text": "介绍时先说 Look at the ___. 再说 It's ___. 最后说 I like the ___.", "words": ["flower", "leaf"]},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "下面哪一个是植物的名字？", "options": ["grass", "bus", "ball"], "answer": 0, "replayScreen": 1}}
+        {
+          "type": "scene",
+          "text": "小花园里的花又精神了，树上的水果也熟了。灯灯想把水果送给大家。"
+        },
+        {
+          "type": "vocab",
+          "text": "give 是给，植物能给我们水果和很多别的东西；plant 是植物。",
+          "words": [
+            "give",
+            "plant"
+          ]
+        },
+        {
+          "type": "vocab",
+          "text": "回忆四种水果：apple、banana、grape、orange。",
+          "words": [
+            "apple",
+            "banana",
+            "grape",
+            "orange"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "先问 Do you like ___? 再答 Yes, I do. / No, I don't. 想帮忙就说 How can we help?",
+          "words": [
+            "apple",
+            "flower"
+          ]
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "Plants need ___. 哪个词合适？",
+            "options": [
+              "water",
+              "bus",
+              "ball"
+            ],
+            "answer": 0,
+            "replayScreen": 1
+          }
+        }
       ],
       "keyPoints": [
-        "先看 Look at the ___.",
-        "再说样子 It's ___.",
-        "最后说喜欢 I like the ___."
+        "先问 Do you like ___?",
+        "再答 Yes, I do. / No, I don't.",
+        "帮忙说 We can water the flowers.",
+        "give 是给；植物能给我们水果。"
       ]
     }
   ]
