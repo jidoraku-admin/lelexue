@@ -1269,6 +1269,276 @@
    "volume": 1,
    "unit": "u05",
    "knowledgePoints": [
+    "physics.g8.v1.u05.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：望远镜的物镜所成的像比物体小，为什么还能让我们看得更清楚？"
+   },
+   "options": [
+    {
+     "text": "像对眼睛的视角变大了"
+    },
+    {
+     "text": "像比物体更亮"
+    },
+    {
+     "text": "像离眼睛更远"
+    },
+    {
+     "text": "像变成了虚像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "物镜所成的像虽然小，但离眼睛很近，这个像对眼睛的视角比远处物体本身的视角大，所以看得更清楚。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第5节（概括，不入库原文）。PH-IN-50 补 5-5 视角与放大倍率；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i730",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：同一个物体，离眼睛越远，它对眼睛的视角怎样变化？"
+   },
+   "options": [
+    {
+     "text": "越大"
+    },
+    {
+     "text": "越小"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "先大后小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "物体离眼睛越远，对眼睛的视角越小，看起来就越小、越不清楚。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第5节（概括，不入库原文）。PH-IN-50 补 5-5 视角与放大倍率；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i731",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：自制望远镜，物镜焦距 30 cm，目镜焦距 10 cm，放大倍率约是多少？"
+   },
+   "options": [
+    {
+     "text": "1/3 倍"
+    },
+    {
+     "text": "3 倍"
+    },
+    {
+     "text": "20 倍"
+    },
+    {
+     "text": "300 倍"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "放大倍率等于物镜焦距与目镜焦距之比：30 cm ÷ 10 cm = 3 倍。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第5节（概括，不入库原文）。PH-IN-50 补 5-5 视角与放大倍率；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i732",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：物镜焦距不变，想让望远镜的放大倍率更大，目镜应该怎么换？"
+   },
+   "options": [
+    {
+     "text": "换焦距更大的"
+    },
+    {
+     "text": "换焦距更小的"
+    },
+    {
+     "text": "焦距不影响倍率"
+    },
+    {
+     "text": "换成平面镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "倍率 = 物镜焦距 ÷ 目镜焦距，物镜焦距不变时，目镜焦距越小，倍率越大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第5节（概括，不入库原文）。PH-IN-50 补 5-5 视角与放大倍率；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i733",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：望远镜的物镜成的是什么样的像？"
+   },
+   "options": [
+    {
+     "text": "放大的实像"
+    },
+    {
+     "text": "缩小的实像"
+    },
+    {
+     "text": "放大的虚像"
+    },
+    {
+     "text": "等大的虚像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "物镜相当于照相机的镜头，物体在它的二倍焦距以外，成倒立、缩小的实像，再由目镜放大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第5节（概括，不入库原文）。PH-IN-50 补 5-5 视角与放大倍率；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i850",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：甲、乙两个凸透镜，甲的焦距是 5 cm，乙的焦距是 15 cm。哪个透镜对光的会聚作用更强？"
+   },
+   "options": [
+    {
+     "text": "甲，焦距越小会聚越强"
+    },
+    {
+     "text": "乙，焦距越大会聚越强"
+    },
+    {
+     "text": "一样强"
+    },
+    {
+     "text": "无法比较"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "平行光经凸透镜会聚的一点叫焦点，焦点到透镜中心的距离叫焦距。焦距越小，会聚作用越强，所以甲更强。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第五章第 1 节（焦点与焦距）（概括，不入库原文）。PH-IN-54 补漏；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i734",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
     "physics.g8.v1.u05.k007"
    ],
    "itemType": "physics.choice",
@@ -1307,7 +1577,7 @@
    "status": "draft"
   },
   {
-   "id": "physics.g8.v1.u05.i730",
+   "id": "physics.g8.v1.u05.i735",
    "subject": "physics",
    "stage": "junior",
    "grade": 8,
@@ -1352,7 +1622,7 @@
    "status": "draft"
   },
   {
-   "id": "physics.g8.v1.u05.i731",
+   "id": "physics.g8.v1.u05.i736",
    "subject": "physics",
    "stage": "junior",
    "grade": 8,

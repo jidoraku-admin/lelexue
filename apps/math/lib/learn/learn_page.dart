@@ -12,6 +12,7 @@ import 'package:shared/widgets/widgets.dart' hide XpBar;
 import '../build/block_scene.dart';
 import '../layout/math_layout.dart';
 import 'learn_data.dart';
+import 'ruler_demo.dart';
 
 const _typeLabels = {
   'scene': '视视的问题',
@@ -57,6 +58,7 @@ class _LearnPageState extends State<LearnPage> {
   late int _i = widget.jumpTo.clamp(0, widget.lesson.screens.length - 1);
   int? _picked; // 小检查当前选择
   bool _demoDone = false;
+  bool _rulerZoomed = false;
   final List<List<int>> _heights = [
     [1, 0, 0],
     [1, 2, 0],
@@ -259,6 +261,18 @@ class _LearnPageState extends State<LearnPage> {
                   ),
               ],
             ),
+        ] else if (_s.demoKind == 'ruler') ...[
+          RulerDemo(zoomed: _rulerZoomed),
+          const SizedBox(height: 8),
+          LxButton.secondary(
+            key: const Key('learn-demo-act'),
+            label: '动一动',
+            expand: false,
+            onPressed: () => setState(() {
+              _rulerZoomed = !_rulerZoomed;
+              _demoDone = true;
+            }),
+          ),
         ] else
           LxButton.secondary(
             key: const Key('learn-demo-act'),
