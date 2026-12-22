@@ -1628,12 +1628,12 @@
       ]
      },
      {
-      "radical": "角",
-      "radicalName": "角字旁",
+      "radical": "子",
+      "radicalName": "子字旁",
       "chars": [
        {
-        "char": "解",
-        "meaning": "把连着的东西分开、弄明白"
+        "char": "孵",
+        "meaning": "鸟类伏在蛋上，用热使蛋变成小鸟"
        }
       ]
      }
@@ -1736,8 +1736,8 @@
       "radicalName": "口字旁",
       "chars": [
        {
-        "char": "呜",
-        "meaning": "形容哭声、风声或汽笛声"
+        "char": "吗",
+        "meaning": "用在句末，表示疑问"
        }
       ]
      },
@@ -1854,12 +1854,12 @@
     "briefRef": "briefs/01-char-split-build.md",
     "fill": [
      {
-      "radical": "日",
-      "radicalName": "日字旁",
+      "radical": "目",
+      "radicalName": "目字旁",
       "chars": [
        {
-        "char": "晴",
-        "meaning": "天空没有云、阳光足"
+        "char": "睛",
+        "meaning": "眼珠，眼球"
        }
       ]
      },
@@ -1876,8 +1876,8 @@
         "meaning": "嘴巴后面吞东西的通道"
        },
        {
-        "char": "嗝",
-        "meaning": "胃里的气从嘴里冲出的声音"
+        "char": "嚼",
+        "meaning": "用牙齿把食物咬碎"
        }
       ]
      },
@@ -2528,12 +2528,12 @@
       ]
      },
      {
-      "radical": "贝",
-      "radicalName": "贝字旁",
+      "radical": "卜",
+      "radicalName": "卜字头",
       "chars": [
        {
-        "char": "贝",
-        "meaning": "有硬壳的软体动物"
+        "char": "贞",
+        "meaning": "坚定不变，忠于自己的信念"
        }
       ]
      }

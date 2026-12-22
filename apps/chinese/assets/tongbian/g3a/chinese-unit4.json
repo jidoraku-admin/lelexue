@@ -68,7 +68,7 @@
     "hand": [
       {
         "id": "c-ge",
-        "char": "嗝",
+        "char": "嚼",
         "radical": "口",
         "lesson": 12
       },
@@ -108,7 +108,7 @@
     "targets": [
       {
         "id": "t-ge",
-        "char": "嗝",
+        "char": "嚼",
         "radical": "口",
         "lesson": 12
       },
@@ -319,9 +319,9 @@
       {
         "id": "sf9",
         "lesson": 13,
-        "sentence": "一场大火把仓库___了。",
+        "sentence": "他每天坚持练习，真有___啊。",
         "options": [
-          "烧毁",
+          "毅力",
           "宣布",
           "聚集"
         ],
