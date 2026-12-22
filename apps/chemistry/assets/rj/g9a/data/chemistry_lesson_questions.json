@@ -4483,6 +4483,62 @@
       "explanation": "+3 与 -2 的最小公倍数是 6，铝取 2 个、氧取 3 个，所以是 Al₂O₃。"
     },
     {
+      "id": "lq-u04-l3-20",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 2,
+      "prompt": "二氧化碳（CO₂）中碳、氧两种元素的质量比为？（C-12，O-16）",
+      "options": [
+        "3∶8",
+        "1∶2",
+        "3∶4"
+      ],
+      "answerIndex": 0,
+      "explanation": "12 ∶ (16×2) = 12 ∶ 32 = 3 ∶ 8。"
+    },
+    {
+      "id": "lq-u04-l3-21",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 3,
+      "prompt": "水（H₂O）中氢、氧两种元素的质量比为？（H-1，O-16）",
+      "options": [
+        "1∶8",
+        "1∶16",
+        "2∶1"
+      ],
+      "answerIndex": 0,
+      "explanation": "(1×2) ∶ 16 = 2 ∶ 16 = 1 ∶ 8；注意不是原子个数比 2∶1。"
+    },
+    {
+      "id": "lq-u04-l3-22",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 2,
+      "prompt": "氧化镁（MgO）的相对分子质量为？（Mg-24，O-16）",
+      "options": [
+        "40",
+        "32",
+        "24"
+      ],
+      "answerIndex": 0,
+      "explanation": "24 + 16 = 40。"
+    },
+    {
+      "id": "lq-u04-l3-23",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 3,
+      "prompt": "碳酸钙（CaCO₃）的相对分子质量为？（Ca-40，C-12，O-16）",
+      "options": [
+        "100",
+        "84",
+        "68"
+      ],
+      "answerIndex": 0,
+      "explanation": "40 + 12 + 16×3 = 100。"
+    },
+    {
       "id": "lq-u03-l1-13",
       "lesson": "u03.l1",
       "knowledgePointId": "chemistry.g9.v1.u03.k001",
@@ -4789,6 +4845,272 @@
       ],
       "answerIndex": 0,
       "explanation": "压强减小，二氧化碳溶解度减小逸出。"
+    },
+    {
+      "id": "lq-u02-l1-c48-01",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
+      "level": 2,
+      "prompt": "医疗急救和航天员呼吸主要利用氧气的哪个性质？",
+      "options": [
+        "能供给呼吸",
+        "能使澄清石灰水变浑浊",
+        "不易溶于水"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧气能供给呼吸，所以用于急救和航天。"
+    },
+    {
+      "id": "lq-u02-l1-c48-02",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k006",
+      "level": 2,
+      "prompt": "某地空气质量指数为 30，说明空气质量？",
+      "options": [
+        "很好，污染很轻",
+        "严重污染",
+        "无法判断"
+      ],
+      "answerIndex": 0,
+      "explanation": "指数越小越好，30 属于优。"
+    },
+    {
+      "id": "lq-u02-l2-c48-01",
+      "lesson": "u02.l2",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
+      "level": 1,
+      "prompt": "食物腐烂、酿醋这类进行得很慢、不易察觉的氧化反应叫？",
+      "options": [
+        "缓慢氧化",
+        "剧烈燃烧",
+        "分解反应"
+      ],
+      "answerIndex": 0,
+      "explanation": "这类反应属于缓慢氧化。"
+    },
+    {
+      "id": "lq-u02-l2-c48-02",
+      "lesson": "u02.l2",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
+      "level": 1,
+      "prompt": "下列变化中，属于缓慢氧化的是？",
+      "options": [
+        "动植物呼吸",
+        "木炭燃烧发光",
+        "水蒸发"
+      ],
+      "answerIndex": 0,
+      "explanation": "呼吸是体内物质与氧气的缓慢氧化。"
+    },
+    {
+      "id": "lq-u02-l3-c48-01",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k010",
+      "level": 1,
+      "prompt": "工业制氧时，把液态空气升温，利用的是氮气与氧气的什么不同？",
+      "options": [
+        "沸点",
+        "颜色",
+        "气味"
+      ],
+      "answerIndex": 0,
+      "explanation": "沸点低的氮先蒸发，剩下液态氧。"
+    },
+    {
+      "id": "lq-u02-l3-c48-02",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k008",
+      "level": 2,
+      "prompt": "下列哪个文字表达式表示的反应是分解反应？",
+      "options": [
+        "高锰酸钾→锰酸钾+二氧化锰+氧气",
+        "硫+氧气→二氧化硫",
+        "镁+氧气→氧化镁"
+      ],
+      "answerIndex": 0,
+      "explanation": "一种物质生成多种物质是分解反应。"
+    },
+    {
+      "id": "lq-u02-l3-c48-03",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k008",
+      "level": 2,
+      "prompt": "把物质分为纯净物和混合物，这种思路属于？",
+      "options": [
+        "分类的科学方法",
+        "化学方程式配平",
+        "物质的燃烧"
+      ],
+      "answerIndex": 0,
+      "explanation": "按组成对物质分类，是常用科学方法。"
+    },
+    {
+      "id": "lq-u02-l3-c48-04",
+      "lesson": "u02.l3",
+      "knowledgePointId": "chemistry.g9.v1.u02.k008",
+      "level": 2,
+      "prompt": "把化学反应分为化合反应和分解反应，分类的依据是？",
+      "options": [
+        "反应物与生成物的种类多少",
+        "反应是否放热",
+        "反应在哪里进行"
+      ],
+      "answerIndex": 0,
+      "explanation": "化合反应多变一，分解反应一变多。"
+    },
+    {
+      "id": "lq-u02-a1-c48-01",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 1,
+      "prompt": "检查制氧装置气密性时，导管一端放入水中，双手紧握试管，应看到？",
+      "options": [
+        "导管口有气泡冒出",
+        "试管中水变蓝",
+        "导管立即脱落"
+      ],
+      "answerIndex": 0,
+      "explanation": "气泡冒出说明装置不漏气。"
+    },
+    {
+      "id": "lq-u02-a1-c48-02",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 1,
+      "prompt": "探究实验的一般思路里，得出结论之前要先做？",
+      "options": [
+        "设计并进行实验、收集证据",
+        "直接背结论",
+        "忽略异常现象"
+      ],
+      "answerIndex": 0,
+      "explanation": "结论必须以证据为依据。"
+    },
+    {
+      "id": "lq-u02-a1-c48-03",
+      "lesson": "u02.a1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 1,
+      "prompt": "收集的氧气不纯，可能的原因是？",
+      "options": [
+        "没等气泡连续均匀冒出就开始收集",
+        "收集完后先移出导管再熄灯",
+        "试管口略向下倾斜"
+      ],
+      "answerIndex": 0,
+      "explanation": "开始冒出的气泡中混有空气。"
+    },
+    {
+      "id": "lq-u03-l3-15",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k009",
+      "level": 1,
+      "prompt": "元素周期表一共有多少个周期（横行）和多少个族（纵列）？",
+      "options": [
+        "10 个周期、10 个族",
+        "7 个周期、18 个族",
+        "18 个周期、7 个族"
+      ],
+      "answerIndex": 1,
+      "explanation": "周期表有 7 个横行（周期）、18 个纵列（族）。"
+    },
+    {
+      "id": "lq-u03-l3-16",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k009",
+      "level": 2,
+      "prompt": "在周期表中，同一周期从左到右，原子序数怎样变化？",
+      "options": [
+        "依次增大",
+        "依次减小",
+        "保持不变"
+      ],
+      "answerIndex": 0,
+      "explanation": "周期表按原子序数从小到大排列，同一横行从左到右依次增大。"
+    },
+    {
+      "id": "lq-u03-l3-17",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 1,
+      "prompt": "元素名称带“钅”字旁的，通常是什么元素？",
+      "options": [
+        "气态非金属元素",
+        "稀有气体元素",
+        "金属元素"
+      ],
+      "answerIndex": 2,
+      "explanation": "“钅”字旁表示金属元素（汞常温为液态，也是金属）；气态非金属多为“气”字头。"
+    },
+    {
+      "id": "lq-u03-l3-18",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 2,
+      "prompt": "“氧”“氢”“氮”等元素名称都带“气”字头，说明它们的单质常温下是？",
+      "options": [
+        "固体",
+        "气体",
+        "液体"
+      ],
+      "answerIndex": 1,
+      "explanation": "“气”字头表示单质常温下为气态。"
+    },
+    {
+      "id": "lq-u03-l2-15",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "level": 2,
+      "prompt": "镁原子失去 2 个电子形成镁离子，其符号应写为？",
+      "options": [
+        "Mg²⁺",
+        "Mg²⁻",
+        "2Mg⁺"
+      ],
+      "answerIndex": 0,
+      "explanation": "失去 2 个电子带 2 个单位正电荷，写作 Mg²⁺。"
+    },
+    {
+      "id": "lq-u03-l2-16",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "level": 2,
+      "prompt": "某粒子结构示意图中，圆圈内为 17，核外电子共 18 个，这个粒子是？",
+      "options": [
+        "阳离子",
+        "原子",
+        "阴离子"
+      ],
+      "answerIndex": 2,
+      "explanation": "质子数 17 小于电子数 18，多 1 个电子，是带 1 个负电荷的阴离子。"
+    },
+    {
+      "id": "lq-u04-l3-24",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 2,
+      "prompt": "已知钙显 +2 价、氯显 -1 价，氯化钙的化学式是？",
+      "options": [
+        "CaCl",
+        "CaCl₂",
+        "Ca₂Cl"
+      ],
+      "answerIndex": 1,
+      "explanation": "正负化合价总数为 0，1 个 Ca 对应 2 个 Cl，写作 CaCl₂。"
+    },
+    {
+      "id": "lq-u04-l3-25",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 3,
+      "prompt": "硝酸铵（NH₄NO₃）中，氮元素的质量分数约为？（N-14，H-1，O-16）",
+      "options": [
+        "35%",
+        "28%",
+        "17.5%"
+      ],
+      "answerIndex": 0,
+      "explanation": "相对分子质量 80，氮原子共 28，28÷80=35%。"
     }
   ]
 }

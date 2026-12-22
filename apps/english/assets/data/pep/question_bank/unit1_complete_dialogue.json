@@ -24,7 +24,7 @@
      "text": "Bye!"
     },
     {
-     "text": "Goodbye!"
+     "text": "Oh no!"
     }
    ],
    "answer": {
@@ -32,7 +32,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "别人对你打招呼，你也用 Hi 或 Hello 回应；Bye 和 Goodbye 是再见。"
+    "text": "别人对你打招呼，你也用 Hi 或 Hello 回应；Bye 是再见。"
    },
    "source": {
     "origin": "original",
@@ -63,7 +63,7 @@
      "text": "Hi!"
     },
     {
-     "text": "Goodbye!"
+     "text": "Bye!"
     }
    ],
    "answer": {
@@ -99,7 +99,7 @@
      "text": "Nice to meet you, too."
     },
     {
-     "text": "Goodbye, too."
+     "text": "Bye, too."
     },
     {
      "text": "I'm Amy, too."
@@ -219,7 +219,7 @@
      "text": "Oh no!"
     },
     {
-     "text": "Goodbye!"
+     "text": "Bye!"
     }
    ],
    "answer": {
@@ -233,6 +233,45 @@
     "origin": "original",
     "generator": "manual",
     "reference": "人工编写，依据 pep/unit1.json 句型（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.cd007",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: I ____ Hello to my friend.\nB: Nice!"
+   },
+   "options": [
+    {
+     "text": "say"
+    },
+    {
+     "text": "help"
+    },
+    {
+     "text": "listen"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "I say Hello. 是我说你好。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 词句（EN-T-335，不抄课文）"
    },
    "version": 1,
    "status": "draft",

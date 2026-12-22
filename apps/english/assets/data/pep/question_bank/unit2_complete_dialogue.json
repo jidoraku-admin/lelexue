@@ -14,17 +14,17 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "A: Who is he?\nB: This is my ____."
+    "text": "A: This is my ____.\nB: Nice to meet you."
    },
    "options": [
     {
-     "text": "father"
+     "text": "aunt"
     },
     {
-     "text": "sister"
+     "text": "Bye."
     },
     {
-     "text": "mother"
+     "text": "No, it is not."
     }
    ],
    "answer": {
@@ -32,12 +32,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "he 是男性，father 是爸爸。"
+    "text": "介绍家人用 This is my ___.，空里放家人称呼 aunt。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit2.json 句型"
+    "reference": "人工编写，依据 pep/unit2.json 句型（教材 U2 B 部分）"
    },
    "version": 1,
    "status": "draft",
@@ -60,7 +60,7 @@
      "text": "Nice to meet you."
     },
     {
-     "text": "Goodbye, grandma."
+     "text": "Bye, grandma."
     },
     {
      "text": "This is my dad."
@@ -170,17 +170,17 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "A: Do you have a brother?\nB: Yes, I ____ a big brother."
+    "text": "A: I have ____ aunt.\nB: Nice!"
    },
    "options": [
     {
-     "text": "have"
+     "text": "an"
     },
     {
-     "text": "am"
+     "text": "a"
     },
     {
-     "text": "is"
+     "text": "the"
     }
    ],
    "answer": {
@@ -188,12 +188,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "我有用 I have。"
+    "text": "aunt 以元音音素开头，前面用 an：I have an aunt."
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit2.json 句型"
+    "reference": "人工编写，依据 pep/unit2.json 句型（教材 U2 B 部分）"
    },
    "version": 1,
    "status": "draft",

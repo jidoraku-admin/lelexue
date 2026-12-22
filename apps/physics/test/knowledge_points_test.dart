@@ -21,11 +21,11 @@ String _bankText(String kp) => '''
   "version":1,"status":"draft"}]}''';
 
 void main() {
-  test('知识点表：六章 31 个知识点，31 个都是 Boss 考点，id 不重复', () {
-    expect(knowledgeTable.points.length, 31);
+  test('知识点表：六章 35 个知识点，其中 31 个是 Boss 考点，id 不重复', () {
+    expect(knowledgeTable.points.length, 35);
     expect(knowledgeTable.points.where((p) => p.bossPoint != null).length, 31);
-    expect(knowledgeTable.points.map((p) => p.id).toSet().length, 31);
-    expect(kpNames('ch02').length, 6);
+    expect(knowledgeTable.points.map((p) => p.id).toSet().length, 35);
+    expect(kpNames('ch02').length, 7);
     expect(kpNames('ch99'), isEmpty);
   });
 

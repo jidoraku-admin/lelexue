@@ -24,7 +24,7 @@
     ]
    },
    "explanation": {
-    "text": "告别时用 Bye! 或 Goodbye!，Hello 只用来打招呼。"
+    "text": "告别时用 Bye!，Hello 只用来打招呼。"
    },
    "source": {
     "origin": "original",
@@ -155,6 +155,36 @@
     "origin": "original",
     "generator": "manual",
     "reference": "人工编写，依据 pep/unit1.json 句型（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.tr006",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "写出“说”这个英语单词（小写）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "say"
+    ]
+   },
+   "explanation": {
+    "text": "“说”是 say。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 词句（EN-T-335，不抄课文）"
    },
    "version": 1,
    "status": "draft",
