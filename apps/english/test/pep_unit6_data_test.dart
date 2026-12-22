@@ -32,7 +32,7 @@ void main() {
   });
 
   test('词表：10 个词都有中文，课内词都在词表且有词图', () {
-    expect(words.length, 10);
+    expect(words.length, 16);
     for (final w in words) {
       expect((w['en'] as String).trim(), isNotEmpty);
       expect((w['zh'] as String).trim(), isNotEmpty);
@@ -45,7 +45,7 @@ void main() {
       expect(all, contains(w), reason: '课词不在词表：$w');
     }
     for (final w in all) {
-      expect(art, contains(w), reason: '缺词图：$w');
+      expect(art, contains(w.replaceAll("'", '')), reason: '缺词图：$w');
     }
   });
 

@@ -31,9 +31,10 @@ EX = {
     5: {'blue': "It's blue.", 'black': "It's black.", 'white': "It's white.", 'orange': "It's orange.",
         'pink': 'I like pink.', 'purple': 'I like purple.', 'brown': "It's brown.", 'look': 'Look at the bird.',
         'like': 'I like blue.', 'what': 'What colour is it?'},
-    6: {'one': 'I see one cat.', 'two': 'I see two dogs.', 'three': 'I see three birds.', 'four': 'I see four fish.',
-        'five': 'I see five flowers.', 'six': 'I see six trees.', 'seven': 'I see seven seeds.',
-        'eight': 'I see eight leaves.', 'nine': 'I see nine rabbits.', 'ten': 'I see ten pandas.'},
+    6: {'old': 'How old are you?', 'year': "I'm five years old.", 'one': 'One, two, three.', 'two': 'Two apples.',
+        'three': 'Three bananas.', 'four': 'Four apples.', 'five': "I'm five years old.", 'six': 'Six bananas.',
+        'seven': "It's seven o'clock.", 'eight': 'I have eight yuan.', 'nine': 'Nine apples.', 'ten': "That's ten yuan, please.",
+        "o'clock": "It's seven o'clock.", 'cut': 'Let us cut the cake.', 'eat': 'I eat cake.', 'cake': 'Happy birthday! A cake!'},
 }
 
 # 句型卡：pattern 与单元数据 knowledgePoints[].pattern 逐条一致。
@@ -60,10 +61,13 @@ SENT = {
         ("It's ___.", "回答把颜色词放在 It's 后面。", ["It's blue.", "It's white."]),
         ('I like ___.', 'I like 后面接喜欢的颜色。', ['I like pink.', 'I like brown.']),
         ('Look at the ___.', 'Look at the 后面接要看的东西。', ['Look at the flower.', 'Look at the bird.'])],
-    6: [('How many ___?', '问数量用 How many。', ['How many birds?', 'How many fish?']),
-        ('I see ___.', 'I see 后面接看到的数量。', ['I see three.', 'I see ten.']),
+    6: [('How many ___?', '问数量用 How many。', ['How many apples?', 'How many bananas?']),
+        ('Two. / I have ten yuan.', '回答数量直接说数字；说有多少钱用 I have 加数字 yuan。', ['Two.', 'I have ten yuan.']),
         ('One, two, three.', '按顺序数数，一个数字词对应一个。', ['One, two, three.', 'Four, five, six.']),
-        ('one–ten', '认读 one 到 ten，先听音再看词。', ['One, two.', 'Nine, ten.'])],
+        ('one–ten', '认读 one 到 ten，先听音再看词。', ['One, two.', 'Nine, ten.']),
+        ('How old are you? I\'m ___ years old.', '问年龄用 How old are you?，回答用 I am 加岁数 years old。', ['How old are you?', "I'm five years old."]),
+        ("That's ten yuan, please. / Here you are.", '店员报价用 That is 加钱数，付钱递东西说 Here you are.', ["That's ten yuan, please.", 'Here you are.']),
+        ("It's seven o'clock. / Happy birthday!", "说整点用 It's 加数字 o'clock，生日祝福用 Happy birthday!", ["It's seven o'clock.", 'Happy birthday!'])],
 }
 
 # 语法小讲解：(编号, 语法点, 讲解, 映射的句型序号)
@@ -87,9 +91,10 @@ GRAM = {
     5: [('g-colour', 'What colour … ?', '问颜色用 What colour。', 0),
         ('g-itis', '颜色回答', "答颜色把词放在 It's 后面。", 1),
         ('g-likec', 'I like + 颜色', 'like 后面直接接颜色词。', 2)],
-    6: [('g-howmany', 'How many … ?', '问数量用 How many。', 0),
-        ('g-see', 'I see + 数字', 'see 表示看见，后面接数量。', 1),
-        ('g-count', '数数', '按顺序数，一个数字词对应一个。', 2)],
+    6: [('g-howmany', 'How many … ?', '问数量用 How many，后面接复数名词。', 0),
+        ('g-ans', '回答数量与钱数', '答数量直接说数字；说钱数用 I have 加数字 yuan。', 1),
+        ('g-old', 'How old are you?', "问年龄用 How old，回答 I'm 加岁数 years old。", 4),
+        ('g-pay', '付钱与递东西', "店员说 That's … yuan, please.，你递钱说 Here you are.", 5)],
 }
 
 # 错因：每单元三组 (规则, 正确用法)：拼写、选词、句子结构。
@@ -109,9 +114,9 @@ ERR = {
     5: (('colour 里有 ou，别写成 color。', 'What colour is it?'),
         ('颜色词要对：blue 蓝，black 黑，white 白。', "It's blue."),
         ("问颜色用 What colour；回答用 It's 加颜色，喜欢用 I like 加颜色。", "It's white.")),
-    6: (('seven 的字母顺序是 s-e-v-e-n。', 'I see seven.'),
-        ('数字词要和个数对应：one 到 ten 按顺序。', 'I see three.'),
-        ('问数量用 How many；回答用 I see 加数量。', 'One, two, three.')),
+    6: (("o'clock 里有撇号，写成 o'clock。", "It's seven o'clock."),
+        ('数字词要和个数对应：one 到 ten 按顺序。', 'One, two, three.'),
+        ("问年龄用 How old are you?；回答用 I'm 加岁数 years old；问数量用 How many。", "I'm five years old.")),
 }
 
 WHY = {
