@@ -11,7 +11,14 @@ import 'core/catalog.dart';
 import 'ch03_boiling_observation.dart';
 
 class Ch03BoilingObservationPage extends StatefulWidget {
-  const Ch03BoilingObservationPage({super.key, this.observation});
+  const Ch03BoilingObservationPage({
+    super.key,
+    this.observation,
+    this.embedded = false,
+  });
+
+  /// 学习屏只读嵌入：不带 Scaffold（PH-IN-39 R0）；本页本就不写掌握事件。
+  final bool embedded;
 
   /// 测试可直接注入；为空则读取 assets/data/ch03-boiling-observation.json。
   final BoilingObservation? observation;
@@ -60,6 +67,13 @@ class _Ch03BoilingObservationPageState
   @override
   Widget build(BuildContext context) {
     final obs = _obs;
+    if (widget.embedded) {
+      return _error != null
+          ? const Center(child: LevelLoadFailedText())
+          : obs == null
+          ? const Center(child: CircularProgressIndicator())
+          : _body(context, obs);
+    }
     return LessonScaffold(
       subject: 'physics',
       title: obs?.text('title', {'unit': PhysicsCatalog.current.unit(3).title}) ??
@@ -91,6 +105,8 @@ class _Ch03BoilingObservationPageState
     ];
     return ListView(
       padding: const EdgeInsets.all(16),
+      shrinkWrap: widget.embedded,
+      physics: widget.embedded ? const NeverScrollableScrollPhysics() : null,
       children: [
         Text(obs.prompt),
         const SizedBox(height: 12),

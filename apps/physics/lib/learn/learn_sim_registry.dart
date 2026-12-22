@@ -7,6 +7,7 @@ import 'package:shared/widgets/widgets.dart' show LxEmptyState;
 import '../ch01_observation.dart';
 import '../ch01_observation_page.dart';
 import '../ch02_pitch_observation_page.dart';
+import '../ch03_boiling_observation_page.dart';
 import '../ch03_melting_observation.dart';
 import '../ch03_melting_observation_page.dart';
 import '../core/physics_assets.dart';
@@ -19,7 +20,9 @@ const Set<String> kLearnSimPageKinds = {
 };
 
 /// 已有只读嵌入实现的 pageKind；其余登记项必须标 placeholder，随实现递减。
-const Set<String> kLearnSimImplemented = {'ch01_observation', 'ch02_pitch', 'ch03_melting'};
+const Set<String> kLearnSimImplemented = {
+  'ch01_observation', 'ch02_pitch', 'ch03_melting', 'ch03_boiling',
+};
 
 const List<String> learnSimTextKeys = ['simPlaceholder', 'simLoadFailed'];
 
@@ -139,6 +142,8 @@ class _LearnSimLoader extends StatelessWidget {
           key: Key('learn-sim-$simId'),
           child: e.pageKind == 'ch02_pitch'
               ? const Ch02PitchObservationPage(embedded: true)
+              : e.pageKind == 'ch03_boiling'
+              ? const Ch03BoilingObservationPage(embedded: true)
               : e.pageKind == 'ch03_melting'
               ? _EmbeddedMelting(
                   file: e.dataFile,

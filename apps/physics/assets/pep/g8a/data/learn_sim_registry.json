@@ -43,8 +43,7 @@
   {
    "simId": "ch03_boiling_observation",
    "pageKind": "ch03_boiling",
-   "dataFile": "ch03-boiling-observation.json",
-   "placeholder": true
+   "dataFile": "ch03-boiling-observation.json"
   },
   {
    "simId": "ch03_kitchen_workshop",
