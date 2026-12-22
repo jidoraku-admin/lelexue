@@ -26,6 +26,29 @@
      "水位大约停在五分之一处，所以氧气约占五分之一。"
     ],
     "captionFile": "chemistry_u02_l1_explain.srt"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "点燃红磷",
+       "text": "红磷在密闭罩内燃烧，把罩里的氧气用掉。"
+      },
+      {
+       "title": "气压变小",
+       "text": "燃烧只耗氧、不产生气体，罩内气压变小。"
+      },
+      {
+       "title": "水被压入",
+       "text": "外界大气压把水压进罩内，进入的水的体积就等于耗掉的氧气体积。"
+      },
+      {
+       "title": "读出结果",
+       "text": "水位大约停在五分之一处，所以氧气约占空气体积的五分之一。"
+      }
+     ]
+    }
    }
   },
   {
@@ -240,6 +263,25 @@
    "templateData": {
     "rules": "[ratio]",
     "note": "体积比只来自数据"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "通电",
+       "text": "给水通直流电，两个电极上都有气泡冒出。"
+      },
+      {
+       "title": "数体积",
+       "text": "两个电极收集到的气体体积不同，体积比约为 1∶2（氧气∶氢气）。"
+      },
+      {
+       "title": "得出结论",
+       "text": "水通电分解生成氢气和氧气，说明水由氢、氧两种元素组成。"
+      }
+     ]
+    }
    }
   },
   {
@@ -267,6 +309,25 @@
    "templateData": {
     "rules": "[balanced{equation}]",
     "note": "方程式只来自数据，不写死"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "写出两边",
+       "text": "反应物写在左边，生成物写在右边，中间用箭头连接。"
+      },
+      {
+       "title": "数原子",
+       "text": "分别数出两边每种原子的个数。"
+      },
+      {
+       "title": "配平",
+       "text": "在化学式前加合适的系数，直到两边每种原子个数相等。"
+      }
+     ]
+    }
    }
   },
   {
@@ -295,7 +356,20 @@
    "templateData": {
     "existing": "change_animation, property_animation"
    },
-   "note": "保留现有动画，只补三问；不新增专用页面"
+   "note": "保留现有动画，只补三问；不新增专用页面",
+   "demoSpec": {
+    "template": "compare",
+    "data": {
+     "a": {
+      "label": "物理变化",
+      "text": "没有生成新物质，只是形状、状态等改变，例如冰融化成水。"
+     },
+     "b": {
+      "label": "化学变化",
+      "text": "生成了新物质，常伴有发光、放热、变色、产生气体或沉淀，例如蜡烛燃烧。"
+     }
+    }
+   }
   },
   {
    "lessonId": "chemistry.g9.v1.u01.l2",
