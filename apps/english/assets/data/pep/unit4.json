@@ -3,39 +3,75 @@
  "volume": "g3a",
  "unit": "Unit 4",
  "title": "Plants around us",
- "source": "人教版（PEP，吴欣主编）三年级上册 Unit 4 Plants around us 单元主题与词汇；句型与知识点名称自写，不含课本原文",
+ "source": "人教版（PEP，吴欣主编）三年级上册 Unit 4 Plants around us（课本 p40–47）的词汇与句型；知识点名称自写，不含课本原文",
  "authored_by": "ai",
  "validation": "not_checked",
  "knowledgePoints": [
   {
    "id": "english.g3.pep.u04.k001",
-   "name": "看植物",
-   "pattern": "Look at the ___."
+   "name": "问喜不喜欢水果",
+   "pattern": "Do you like ___?"
   },
   {
    "id": "english.g3.pep.u04.k002",
-   "name": "说喜欢的植物",
-   "pattern": "I like the ___."
+   "name": "回答喜欢与不喜欢",
+   "pattern": "Yes, I do. / No, I don't. I like ___."
   },
   {
    "id": "english.g3.pep.u04.k003",
-   "name": "说植物高矮",
-   "pattern": "It's tall. / It's short."
+   "name": "说怎么帮植物",
+   "pattern": "How can we help? / We can water the flowers."
   },
   {
    "id": "english.g3.pep.u04.k004",
-   "name": "说植物颜色",
-   "pattern": "It's green. / It's red. / It's yellow."
+   "name": "说植物需要什么",
+   "pattern": "Plants need air, water and sun."
   }
  ],
  "words": [
   {
-   "en": "seed",
-   "zh": "种子"
+   "en": "apple",
+   "zh": "苹果"
   },
   {
-   "en": "leaf",
-   "zh": "叶子"
+   "en": "banana",
+   "zh": "香蕉"
+  },
+  {
+   "en": "grape",
+   "zh": "葡萄"
+  },
+  {
+   "en": "orange",
+   "zh": "橙子"
+  },
+  {
+   "en": "farm",
+   "zh": "农场"
+  },
+  {
+   "en": "air",
+   "zh": "空气"
+  },
+  {
+   "en": "sun",
+   "zh": "太阳"
+  },
+  {
+   "en": "water",
+   "zh": "水"
+  },
+  {
+   "en": "plant",
+   "zh": "植物"
+  },
+  {
+   "en": "need",
+   "zh": "需要"
+  },
+  {
+   "en": "give",
+   "zh": "给"
   },
   {
    "en": "flower",
@@ -48,66 +84,50 @@
   {
    "en": "grass",
    "zh": "草"
-  },
-  {
-   "en": "tall",
-   "zh": "高的"
-  },
-  {
-   "en": "short",
-   "zh": "矮的"
-  },
-  {
-   "en": "green",
-   "zh": "绿色"
-  },
-  {
-   "en": "red",
-   "zh": "红色"
-  },
-  {
-   "en": "yellow",
-   "zh": "黄色"
   }
  ],
  "sentences": [
-  "Look at the ___.",
-  "I like the ___.",
-  "It's tall.",
-  "It's short.",
-  "It's green.",
-  "It's red.",
-  "It's yellow."
+  "Do you like apples?",
+  "Do you like bananas?",
+  "Yes, I do.",
+  "No, I don't.",
+  "I like bananas.",
+  "How can we help?",
+  "We can water the flowers.",
+  "Plants need air, water and sun."
  ],
  "lessons": [
   {
    "lessonId": "u4-a",
-   "title": "Look at the flower",
+   "title": "Do you like apples?",
    "knowledgePoints": [
     "english.g3.pep.u04.k001",
     "english.g3.pep.u04.k002"
    ],
    "words": [
-    "seed",
-    "leaf",
-    "flower",
-    "tree",
-    "grass"
+    "apple",
+    "banana",
+    "grape",
+    "orange",
+    "farm",
+    "air"
    ]
   },
   {
    "lessonId": "u4-b",
-   "title": "It's tall",
+   "title": "How can we help?",
    "knowledgePoints": [
     "english.g3.pep.u04.k003",
     "english.g3.pep.u04.k004"
    ],
    "words": [
-    "tall",
-    "short",
-    "green",
-    "red",
-    "yellow"
+    "sun",
+    "water",
+    "plant",
+    "need",
+    "flower",
+    "tree",
+    "grass"
    ]
   },
   {
@@ -116,14 +136,15 @@
    "knowledgePoints": [
     "english.g3.pep.u04.k001",
     "english.g3.pep.u04.k002",
-    "english.g3.pep.u04.k003"
+    "english.g3.pep.u04.k003",
+    "english.g3.pep.u04.k004"
    ],
    "words": [
-    "seed",
-    "leaf",
-    "flower",
-    "tree",
-    "grass"
+    "give",
+    "plant",
+    "need",
+    "apple",
+    "air"
    ]
   }
  ]

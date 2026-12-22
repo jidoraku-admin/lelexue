@@ -101,13 +101,9 @@ void main() {
             )!
             .group(1)!,
       );
-      final end = start + 3.47;
-      final base = (end * 10).floor() / 10;
+      final end = start + 3.5;
+      final base = (end * 10).round() / 10;
       t.widget<Slider>(find.byKey(const Key('t3-base'))).onChanged!(base);
-      await t.pump();
-      t
-          .widget<Slider>(find.byKey(const Key('t3-est')))
-          .onChanged!(((end - base) * 100).round().toDouble());
       await t.pump();
       await tapKey(t, 't3-submit');
       expect(find.byKey(const Key('t3-solved')), findsOneWidget);

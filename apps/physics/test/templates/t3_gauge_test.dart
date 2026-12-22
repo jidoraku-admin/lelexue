@@ -59,16 +59,16 @@ void main() {
     expect(() => parseT3Data(jsonEncode(m)), throwsFormatException);
   });
 
-  test('gaugeReading：按估读位量化，越界夹到量程内', () {
-    expect(gaugeReading(ruler, 3.47), closeTo(3.47, 1e-9));
-    expect(gaugeReading(ruler, 3.474), closeTo(3.47, 1e-9));
+  test('gaugeReading：取整格（对齐刻线），越界夹到量程内', () {
+    expect(gaugeReading(ruler, 3.47), closeTo(3.5, 1e-9));
+    expect(gaugeReading(ruler, 3.42), closeTo(3.4, 1e-9));
     expect(gaugeReading(ruler, -2), 0);
     expect(gaugeReading(ruler, 99), 10);
   });
 
   test('gaugeCorrect：容差 0.02，与旧 P1 判定对 20 个样例一致', () {
-    expect(gaugeCorrect(ruler, 3.45, 3.47), isTrue);
-    expect(gaugeCorrect(ruler, 3.40, 3.47), isFalse);
+    expect(gaugeCorrect(ruler, 3.5, 3.5), isTrue);
+    expect(gaugeCorrect(ruler, 3.4, 3.5), isFalse);
     for (var i = 0; i < 20; i++) {
       final truth = 2 + i * 0.37;
       final ans = truth + (i - 10) * 0.005;
@@ -85,14 +85,12 @@ void main() {
       division: 0.5,
       unit: 'cm',
     );
-    expect(gaugeCorrect(coarse, 4.40, 4.35), isTrue);
-    expect(gaugeCorrect(coarse, 4.60, 4.35), isFalse);
+    expect(gaugeCorrect(coarse, 4.5, 4.5), isTrue);
+    expect(gaugeCorrect(coarse, 5.0, 4.5), isFalse);
   });
 
-  test('reduceByOffset 与 composeReading', () {
+  test('reduceByOffset：末读数减起读数', () {
     expect(reduceByOffset(8.30, 2.00), closeTo(6.30, 1e-9));
-    expect(composeReading(ruler, 3.4, 7), closeTo(3.47, 1e-9));
-    expect(composeReading(ruler, 3.4, 15), closeTo(3.49, 1e-9));
   });
 
   test('降档：提高档连错 2 次变标准，基础档不变', () {
@@ -125,10 +123,10 @@ void main() {
     t.widget<Slider>(find.byKey(Key(key))).onChanged!(v);
   }
 
-  testWidgets('流程：拖动→放大→估读→答错有原因可再试→答对一次上报', (t) async {
+  testWidgets('流程：拖动→放大→读整格→答错有原因可再试→答对一次上报', (t) async {
     final results = <TemplateResult>[];
     await open(t, onDone: results.add);
-    // 第一个场景 3.47：先答错。
+    // 第一个场景 3.5：先答错。
     setSlider(t, 't3-base', 3.0);
     await t.pump();
     await t.tap(find.byKey(const Key('t3-submit')));
@@ -141,17 +139,15 @@ void main() {
     expect(find.text('物体左端在 0.0 cm 处。'), findsNothing);
     await t.tap(find.byKey(const Key('t3-zoom')));
     await t.pump();
-    // 左端被拖动后，末读数 = 起点 + 3.47。
+    // 左端被拖动后，末读数 = 起点 + 3.5。
     final start = double.parse(
       RegExp(r'([\d.]+) cm').firstMatch(
         t.widget<Text>(find.byKey(const Key('t3-start'))).data!,
       )!.group(1)!,
     );
-    final end = start + 3.47;
-    final base = (end * 10).floor() / 10;
+    final end = start + 3.5;
+    final base = (end * 10).round() / 10;
     setSlider(t, 't3-base', base);
-    await t.pump();
-    setSlider(t, 't3-est', ((end - base) * 100).round().toDouble());
     await t.pump();
     await t.tap(find.byKey(const Key('t3-submit')));
     await t.pump();

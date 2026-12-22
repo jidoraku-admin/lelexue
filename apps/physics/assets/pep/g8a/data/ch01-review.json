@@ -4,20 +4,20 @@
     {
       "id": "physics.g8.v1.u01.i701", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
       "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.choice", "level": 1, "difficulty": 1,
-      "stem": { "text": "灯灯：用分度值为 1 mm 的刻度尺测得物体长度为 3.45 cm，其中哪一位是估读值？" },
-      "options": [{ "text": "3" }, { "text": "4" }, { "text": "5" }, { "text": "没有估读值" }],
-      "answer": { "kind": "choice", "index": 2 },
-      "explanation": { "text": "分度值为 1 mm 时，3.4 cm 是从刻度上直接读出的准确值，最后一位 5 是估读到 0.1 mm 的估读值。" },
+      "stem": { "text": "灯灯：用刻度尺测物体长度，下面哪种放法正确？" },
+      "options": [{ "text": "尺放正，有刻度的一边紧靠被测物体" }, { "text": "尺斜放，两端对得上就行" }, { "text": "尺离开物体一段距离，更方便读" }, { "text": "尺放在物体上面，不用管刻线" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "explanation": { "text": "刻度尺要放正，让有刻度的一边紧靠被测物体，不能歪斜。" },
       "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）。上线前须教研抽查。", "generator": "manual" },
       "version": 1, "status": "draft"
     },
     {
       "id": "physics.g8.v1.u01.i702", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
       "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.choice", "level": 1, "difficulty": 1,
-      "stem": { "text": "灯灯：某同学记录物体长度为 12.3 cm，只有最后一位是估读值，他用的刻度尺分度值是多少？" },
-      "options": [{ "text": "1 mm" }, { "text": "1 cm" }, { "text": "1 dm" }, { "text": "0.1 mm" }],
-      "answer": { "kind": "choice", "index": 1 },
-      "explanation": { "text": "最后一位（0.1 cm）是估读位，它前一位的厘米位是准确值，所以分度值是 1 cm。" },
+      "stem": { "text": "灯灯：一把尺的量程是 0～10 cm，要量一根 15 cm 长的木条，应该怎么办？" },
+      "options": [{ "text": "换一把量程更大的尺" }, { "text": "直接用，读到 10 cm 就行" }, { "text": "把木条压短再量" }, { "text": "凭感觉说一个数" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "explanation": { "text": "被测长度超过量程时，要换量程合适的尺。" },
       "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）。上线前须教研抽查。", "generator": "manual" },
       "version": 1, "status": "draft"
     },

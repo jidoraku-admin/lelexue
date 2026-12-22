@@ -7,7 +7,6 @@ import 'package:shared/widgets/widgets.dart';
 import 'core/catalog.dart';
 
 import 'ch04_reflection_observation.dart';
-import 'hub_texts.dart';
 
 class Ch04ReflectionObservationPage extends StatefulWidget {
   const Ch04ReflectionObservationPage({super.key, required this.data});
@@ -33,8 +32,9 @@ class _Ch04ReflectionObservationPageState
     final firstAngle = d.angles.first;
     return LessonScaffold(
       subject: 'physics',
-      title: '${PhysicsCatalog.current.unit(4).title}$hubTitleJoiner'
-          '${d.text('obsTitle', {'title': PhysicsCatalog.current.unit(4).lessons[1].title})}',
+      title: d.text('obsTitle', {
+        'title': PhysicsCatalog.current.unit(4).lessons[1].title,
+      }),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: ListView(

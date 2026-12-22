@@ -5,7 +5,6 @@ import 'package:shared/widgets/widgets.dart';
 import 'core/catalog.dart';
 
 import 'ch04_straight_light_observation.dart';
-import 'hub_texts.dart';
 
 class Ch04StraightLightObservationPage extends StatefulWidget {
   const Ch04StraightLightObservationPage({
@@ -116,7 +115,8 @@ class _Ch04StraightLightObservationPageState
     if (widget.embedded) return body;
     return LessonScaffold(
       subject: 'physics',
-      title: '${PhysicsCatalog.current.unit(4).title}$hubTitleJoiner${PhysicsCatalog.current.unit(4).lessons[0].title}${_t('observeSuffix')}',
+      title:
+          '${PhysicsCatalog.current.unit(4).lessons[0].title}${_t('observeSuffix')}',
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       body: body,
