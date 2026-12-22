@@ -127,7 +127,11 @@ class _DialoguePlayPageState extends State<DialoguePlayPage> {
           return Scaffold(
             body: ResultScaffold(
               key: const ValueKey('dialogue-play-result'),
-              learnedNames: r.learned,
+              // 结算页成就条不换行，长句截短，390 宽不溢出。
+              learnedNames: [
+                for (final t in r.learned)
+                  t.length > 16 ? '${t.substring(0, 15)}…' : t,
+              ],
               primaryLabel: '再演一组',
               onPrimary: () => setState(() => _start(_data!)),
               onGrowth: close,
