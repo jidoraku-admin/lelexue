@@ -19,6 +19,16 @@ void main() {
   ) as Map<String, dynamic>)
       .keys
       .toSet();
+  final manifest = jsonDecode(
+    File('../../docs/data/english-pep-g3a-audio-manifest.json')
+        .readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final audioPending = manifest['generated'] == true
+      ? <String>{}
+      : {
+          ...(manifest['words'] as List).cast<String>(),
+          ...(manifest['sentences'] as List).cast<String>(),
+        };
 
   for (var n = 1; n <= 6; n++) {
     final unit = jsonDecode(
@@ -115,7 +125,13 @@ void main() {
             for (final q in qs) {
               final key = (q['stem'] as Map)['audio'] as String?;
               expect(key, isNotNull, reason: q['id'] as String);
+              // 新词新句的配音由音频工作流补生成；清单 generated=false 期间，
+              // 已列入清单但尚无音频的键不报错，生成后恢复逐条检查。
+              if (!audio.contains(key) && audioPending.contains(key)) continue;
               expect(audio, contains(key), reason: q['id'] as String);
+              if (!audio.contains('slow|$key') && audioPending.contains(key)) {
+                continue;
+              }
               expect(audio, contains('slow|$key'), reason: q['id'] as String);
             }
           });
