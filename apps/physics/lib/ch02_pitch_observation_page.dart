@@ -18,7 +18,15 @@ import 'story/story_chain.dart';
 import 'hub_texts.dart';
 
 class Ch02PitchObservationPage extends StatefulWidget {
-  const Ch02PitchObservationPage({super.key, this.source, this.loader});
+  const Ch02PitchObservationPage({
+    super.key,
+    this.source,
+    this.loader,
+    this.embedded = false,
+  });
+
+  /// 学习屏嵌入的只读版：不带 Scaffold、不带故事弹层入口。
+  final bool embedded;
 
   /// 测试可直接注入 JSON 文本；为空则读取 assets/data/ch02-pitch-observation.json。
   final String? source;
@@ -150,6 +158,15 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
   @override
   Widget build(BuildContext context) {
     final all = _scenarios;
+    if (widget.embedded) {
+      return _error != null
+          ? Center(child: Text(_ui['loadFailed'] as String? ?? ''))
+          : all == null
+          ? const Center(child: CircularProgressIndicator())
+          : _index >= all.length
+          ? _summary(all)
+          : _body(context, all);
+    }
     return LessonScaffold(
       subject: 'physics',
       title:
