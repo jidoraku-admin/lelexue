@@ -59,7 +59,7 @@
       "lessonId": "math.g3.v1.u03.l06",
       "screens": [
         {"type": "scene", "text": "视视听说古时候有个孩子叫曹冲，没有大秤，也能称出大象的重量。他想知道用的是什么办法。"},
-        {"type": "demo", "demoKind": "scale", "text": "点「动一动」，看大象上船的水位线，再换成石头装到同一位置。"},
+        {"type": "demo", "demoKind": "weigh", "text": "点「动一动」，看大象上船的水位线，再换成石头装到同一位置。"},
         {"type": "method", "text": "大象和石头把船压到同一位置，它们一样重：等量的等量相等。"},
         {"type": "check", "text": "小检查", "check": {"stem": "两次船沉到同一位置，说明什么？", "options": ["象和石头一样重", "石头更重", "象更重"], "answer": 0, "replayScreen": 1}},
         {"type": "keypoints", "text": "本课要点", "keyPoints": ["等量的等量相等；总量等于各分量之和", "水位相同，说明重量相同", "把大象的重量变成石头的总重", "数学可以帮我们解决实际问题"]}
