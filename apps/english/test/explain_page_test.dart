@@ -34,6 +34,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
     expect(find.text('是什么'), findsOneWidget);
+    expect(find.byKey(const Key('lx-content-frame')), findsOneWidget);
     expect(
       tester.getSize(find.byKey(const Key('english-explain'))).width,
       lessThanOrEqualTo(960),
