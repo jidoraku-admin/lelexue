@@ -4,6 +4,9 @@ import 'package:shared/game_kit/game_kit.dart' as kit;
 import 'game_kit_bridge.dart' show EnglishKitScorer;
 
 /// 一个句子积木项：整句、词块（按正确顺序，拼回即整句）、音频 id。
+/// 每行最多 3 个槽位：390 宽手机上长句也不溢出。
+const _slotsPerRow = 3;
+
 class SentenceBlocksItem {
   const SentenceBlocksItem({
     required this.id,
@@ -78,7 +81,12 @@ class SentenceBlocksRound {
         layout: kit.BuildLayout.grid,
         slots: [
           for (var i = 0; i < n; i++)
-            kit.DragSlot(id: 's$i', acceptsKind: const {'seg'}, row: 0, col: i),
+            kit.DragSlot(
+              id: 's$i',
+              acceptsKind: const {'seg'},
+              row: i ~/ _slotsPerRow,
+              col: i % _slotsPerRow,
+            ),
         ],
         parts: [
           for (var i = 0; i < n; i++)
