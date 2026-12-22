@@ -6301,6 +6301,62 @@
       ],
       "answerIndex": 1,
       "explanation": "质量分数＝该元素原子量×个数÷相对分子质量×100%。"
+    },
+    {
+      "id": "lq-u03-l1-25",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k002",
+      "level": 1,
+      "prompt": "下列物质中，由分子构成的是？",
+      "options": [
+        "水",
+        "铁",
+        "氯化钠"
+      ],
+      "answerIndex": 0,
+      "explanation": "水由水分子构成；铁由铁原子直接构成，氯化钠由离子构成。"
+    },
+    {
+      "id": "lq-u03-l1-26",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k002",
+      "level": 1,
+      "prompt": "构成物质的微观粒子有哪几类？",
+      "options": [
+        "分子、原子、离子",
+        "只有分子",
+        "只有原子"
+      ],
+      "answerIndex": 0,
+      "explanation": "物质可由分子、原子或离子构成，不同物质构成方式不同。"
+    },
+    {
+      "id": "lq-u03-l1-27",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k002",
+      "level": 1,
+      "prompt": "一个水分子由什么构成？",
+      "options": [
+        "2 个氢原子和 1 个氧原子",
+        "1 个氢原子和 2 个氧原子",
+        "1 个氢分子和 1 个氧原子"
+      ],
+      "answerIndex": 0,
+      "explanation": "水分子（H₂O）由 2 个氢原子和 1 个氧原子构成。"
+    },
+    {
+      "id": "lq-u03-l1-28",
+      "lesson": "u03.l1",
+      "knowledgePointId": "chemistry.g9.v1.u03.k002",
+      "level": 1,
+      "prompt": "关于分子和原子的关系，正确的是？",
+      "options": [
+        "分子由原子构成",
+        "原子由分子构成",
+        "分子和原子没有联系"
+      ],
+      "answerIndex": 0,
+      "explanation": "分子是由原子按一定方式结合而成的。"
     }
   ]
 }

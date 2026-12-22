@@ -28,11 +28,13 @@
        "study": {
         "Hello": [
          "u1-a",
-         "u1-c"
+         "u1-c",
+         "u1-e"
         ],
         "Hi": [
          "u1-a",
-         "u1-b"
+         "u1-b",
+         "u1-e"
         ]
        },
        "practice": {
@@ -61,7 +63,11 @@
        "study": {
         "I'm": [
          "u1-a",
-         "u1-b"
+         "u1-b",
+         "u1-e"
+        ],
+        "My name is": [
+         "u1-e"
         ]
        },
        "practice": {
@@ -84,7 +90,8 @@
        "study": {
         "Nice to meet you": [
          "u1-a",
-         "u1-b"
+         "u1-b",
+         "u1-e"
         ]
        },
        "practice": {
@@ -122,11 +129,16 @@
          "u1-d"
         ],
         "arm": [
-         "u1-d"
+         "u1-d",
+         "u1-e"
         ]
        },
-       "practice": {},
-       "status": "gap"
+       "practice": {
+        "arm": [
+         "english.g3.pep.u01.ch019"
+        ]
+       },
+       "status": "covered"
       },
       {
        "id": "en.g3a.u01.a.listen-do",
@@ -141,7 +153,8 @@
        "study": {
         "Bye": [
          "u1-a",
-         "u1-b"
+         "u1-b",
+         "u1-e"
         ]
        },
        "practice": {
@@ -234,16 +247,20 @@
        ],
        "study": {
         "smile": [
-         "u1-c"
+         "u1-c",
+         "u1-e"
         ],
         "listen": [
-         "u1-c"
+         "u1-c",
+         "u1-e"
         ],
         "help": [
-         "u1-c"
+         "u1-c",
+         "u1-e"
         ],
         "share": [
-         "u1-c"
+         "u1-c",
+         "u1-e"
         ]
        },
        "practice": {
@@ -285,7 +302,8 @@
          "u1-c"
         ],
         "friend": [
-         "u1-c"
+         "u1-c",
+         "u1-e"
         ],
         "good": [
          "u1-c"
@@ -300,7 +318,7 @@
         "friend": [
          "english.g3.pep.u01.ch013",
          "english.g3.pep.u01.ch018",
-         "english.g3.pep.u01.cd004"
+         "english.g3.pep.u01.ch019"
         ],
         "good": [
          "english.g3.pep.u01.ch013",
@@ -325,9 +343,23 @@
         "思维导图",
         "Self-check"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "思维导图": [
+         "u1-e"
+        ],
+        "Self-check": [
+         "u1-e"
+        ]
+       },
+       "practice": {
+        "思维导图": [
+         "english.g3.pep.u01.ch019"
+        ],
+        "Self-check": [
+         "english.g3.pep.u01.ch020"
+        ]
+       },
+       "status": "covered"
       }
      ]
     },
