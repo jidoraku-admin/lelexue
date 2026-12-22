@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
     show LxButton, LxCard, LxColors, LxIconButton;
 
+import '../data/char_voice.dart';
 import '../domain/lesson_learn.dart';
 import 'workshop_bridge_page.dart';
 
@@ -126,14 +127,15 @@ class _CharCardViewState extends State<CharCardView>
                 key: const ValueKey('char-card-pinyin'),
                 style: const TextStyle(fontSize: 22, color: LxColors.text),
               ),
-              LxIconButton(
-                key: const ValueKey('char-card-speak'),
-                tooltip: widget.onSpeak == null ? '读音录音还没准备好' : '听读音',
-                icon: Icons.volume_up,
-                onPressed: widget.onSpeak == null
-                    ? null
-                    : () => widget.onSpeak!(c.char),
-              ),
+              if (CharVoice.hasVoice(c.char))
+                LxIconButton(
+                  key: const ValueKey('char-card-speak'),
+                  tooltip: widget.onSpeak == null ? '读音录音还没准备好' : '听读音',
+                  icon: Icons.volume_up,
+                  onPressed: widget.onSpeak == null
+                      ? null
+                      : () => widget.onSpeak!(c.char),
+                ),
             ],
           ),
           if (widget.showStrokes)
