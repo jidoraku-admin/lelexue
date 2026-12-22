@@ -189,6 +189,26 @@
       "unit": "ch06",
       "name": "用密度间接求质量或体积",
       "bossPoint": "s4"
+    },
+    {
+      "id": "physics.g8.v1.u02.k007",
+      "unit": "ch02",
+      "name": "隔音材料与隔音测试"
+    },
+    {
+      "id": "physics.g8.v1.u03.k005",
+      "unit": "ch03",
+      "name": "蒸发与沸腾、蒸发吸热致冷"
+    },
+    {
+      "id": "physics.g8.v1.u03.k006",
+      "unit": "ch03",
+      "name": "厨房物态变化与烫伤防护"
+    },
+    {
+      "id": "physics.g8.v1.u05.k007",
+      "unit": "ch05",
+      "name": "望远镜原理与放大倍率"
     }
   ]
 }

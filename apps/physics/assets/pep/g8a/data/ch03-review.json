@@ -767,6 +767,276 @@
    "status": "draft"
   },
   {
+   "id": "physics.g8.v1.u03.i843",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：夏天狗伸出舌头喘气能帮助降温，主要利用了什么？"
+   },
+   "options": [
+    {
+     "text": "舌头上的水分蒸发吸热"
+    },
+    {
+     "text": "舌头上的水分液化放热"
+    },
+    {
+     "text": "空气凝华放热"
+    },
+    {
+     "text": "舌头本身温度很低"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "舌头上的水分蒸发要吸热，带走身体的热量，起到降温作用。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i844",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下面哪一项不是蒸发和沸腾的区别？"
+   },
+   "options": [
+    {
+     "text": "蒸发在任何温度下都能发生"
+    },
+    {
+     "text": "沸腾在液体内部和表面同时进行"
+    },
+    {
+     "text": "蒸发和沸腾都是汽化现象"
+    },
+    {
+     "text": "沸腾要在一定温度（沸点）下才发生"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "都属于汽化是两者的共同点；蒸发在任何温度下进行且只在表面，沸腾要达到沸点且内部表面同时进行。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i845",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：使气体液化的方法有哪两种？"
+   },
+   "options": [
+    {
+     "text": "降低温度、压缩体积"
+    },
+    {
+     "text": "升高温度、增大体积"
+    },
+    {
+     "text": "降低温度、增大体积"
+    },
+    {
+     "text": "升高温度、压缩体积"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "使气体液化的方法有降低温度和压缩体积两种。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i846",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：家用液化石油气是用什么办法装进钢瓶里的？"
+   },
+   "options": [
+    {
+     "text": "常温下压缩体积使它液化"
+    },
+    {
+     "text": "加热使它液化"
+    },
+    {
+     "text": "让它升华"
+    },
+    {
+     "text": "让它凝固成固体"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "在常温下用压缩体积的方法使石油气液化，便于储存和运输。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i847",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：被100 ℃的水蒸气烫伤比被100 ℃的开水烫伤更严重，是因为水蒸气接触皮肤后会发生什么？"
+   },
+   "options": [
+    {
+     "text": "汽化并吸收热量"
+    },
+    {
+     "text": "液化并放出大量热"
+    },
+    {
+     "text": "凝华并吸收热量"
+    },
+    {
+     "text": "升华并放出热量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "水蒸气遇到较冷的皮肤液化成水，要放出大量的热，所以烫伤更严重。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i848",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：液体沸腾时，下面说法正确的是哪一个？"
+   },
+   "options": [
+    {
+     "text": "只在液体表面发生汽化"
+    },
+    {
+     "text": "只在液体内部发生汽化"
+    },
+    {
+     "text": "液体内部和表面同时发生剧烈汽化"
+    },
+    {
+     "text": "不需要吸热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "沸腾是在液体内部和表面同时进行的剧烈汽化现象，沸腾要持续吸热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
    "id": "physics.g8.v1.u03.i818",
    "subject": "physics",
    "stage": "junior",
@@ -1616,6 +1886,276 @@
    "source": {
     "origin": "original",
     "reference": "人教版八年级上册第三章第5节（概括，不入库原文）。PH-IN-50 补 3-5 厨房物态变化；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i837",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列关于蒸发的说法，正确的是？"
+   },
+   "options": [
+    {
+     "text": "任何温度下都能发生，只在液体表面进行"
+    },
+    {
+     "text": "只在 100 ℃ 时发生"
+    },
+    {
+     "text": "在液体内部和表面同时发生"
+    },
+    {
+     "text": "必须吸收外界热量并剧烈冒泡"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "蒸发在任何温度下都能发生，只发生在液体表面；沸腾才在内部和表面同时剧烈汽化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i838",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：夏天在手背上擦酒精会觉得凉，这是因为？"
+   },
+   "options": [
+    {
+     "text": "酒精蒸发吸热"
+    },
+    {
+     "text": "酒精凝固放热"
+    },
+    {
+     "text": "酒精液化放热"
+    },
+    {
+     "text": "酒精本身温度很低"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "蒸发要从周围物体吸收热量，所以有致冷作用。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i839",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：被 100 ℃ 水蒸气烫伤往往比被 100 ℃ 开水烫伤更严重，主要原因是？"
+   },
+   "options": [
+    {
+     "text": "水蒸气液化时要放出大量热"
+    },
+    {
+     "text": "水蒸气温度更高"
+    },
+    {
+     "text": "水蒸气比开水重"
+    },
+    {
+     "text": "水蒸气会蒸发吸热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "水蒸气遇到皮肤液化成水，液化放热，再加上热水的热量，所以更严重。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i840",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：揭开正在蒸东西的锅盖时，更安全的做法是？"
+   },
+   "options": [
+    {
+     "text": "避开冒出的蒸汽，让锅盖口朝向远离自己的方向"
+    },
+    {
+     "text": "脸正对锅盖快速掀开"
+    },
+    {
+     "text": "用湿手直接抓锅盖"
+    },
+    {
+     "text": "不用任何防护"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "锅内水蒸气遇冷会液化放热，打开时要避让蒸汽，防止烫伤。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i841",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列做法能加快蒸发的是？"
+   },
+   "options": [
+    {
+     "text": "把湿衣服摊开放在通风处晒"
+    },
+    {
+     "text": "把湿衣服团成一团"
+    },
+    {
+     "text": "把水盖上盖子"
+    },
+    {
+     "text": "把水放进冰箱"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "提高温度、增大液体表面积、加快液面空气流动都能加快蒸发。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i842",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：烧开水时壶嘴上方的“白气”是怎样形成的？"
+   },
+   "options": [
+    {
+     "text": "水蒸气遇冷液化成小水珠"
+    },
+    {
+     "text": "水直接升华"
+    },
+    {
+     "text": "空气凝固"
+    },
+    {
+     "text": "水蒸气本身是白色的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "白气是水蒸气遇冷液化成的小水珠，水蒸气本身看不见。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
     "generator": "manual"
    },
    "version": 1,
