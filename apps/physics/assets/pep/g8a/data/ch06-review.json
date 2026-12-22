@@ -137,6 +137,186 @@
    "status": "draft"
   },
   {
+   "id": "physics.g8.v1.u06.i704",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "用托盘天平称物体时，加减砝码应该用什么取放？"
+   },
+   "options": [
+    {
+     "text": "用手直接拿"
+    },
+    {
+     "text": "用镊子夹取"
+    },
+    {
+     "text": "用勺子舀"
+    },
+    {
+     "text": "用纸片托"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "砝码要用镊子夹取，手上的汗会让砝码生锈，质量变化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1 节（概括，不入库原文）；PH-IN-50 补 6-1.5 天平使用注意事项",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i705",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "被测物体的质量超过天平的最大称量时，会怎样？"
+   },
+   "options": [
+    {
+     "text": "结果更准"
+    },
+    {
+     "text": "可以放心称"
+    },
+    {
+     "text": "可能损坏天平，结果也不准"
+    },
+    {
+     "text": "天平自动调节"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "被测物体质量不能超过天平的称量（最大测量值），否则会损坏天平。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1 节（概括，不入库原文）；PH-IN-50 补 6-1.5 天平使用注意事项",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i706",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "称量一杯盐粉的质量，下面做法正确的是？"
+   },
+   "options": [
+    {
+     "text": "把盐粉直接倒在盘里"
+    },
+    {
+     "text": "盐粉放在潮湿的盘里"
+    },
+    {
+     "text": "把盐粉放在容器或纸上再称"
+    },
+    {
+     "text": "用手捧着放在盘上"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "潮湿物体和化学药品不能直接放在盘里，要放在容器或纸上称，以免腐蚀天平盘。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1 节（概括，不入库原文）；PH-IN-50 补 6-1.5 天平使用注意事项",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i707",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "下列哪种做法会损坏天平或使砝码变质？"
+   },
+   "options": [
+    {
+     "text": "用镊子加砝码"
+    },
+    {
+     "text": "潮湿的物体直接放盘里"
+    },
+    {
+     "text": "物体放左盘、砝码放右盘"
+    },
+    {
+     "text": "测量前先调平衡"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "潮湿物体直接放盘会腐蚀盘；其余三项都是正确做法。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1 节（概括，不入库原文）；PH-IN-50 补 6-1.5 天平使用注意事项",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
    "id": "physics.g8.v1.u06.i711",
    "subject": "physics",
    "stage": "junior",
