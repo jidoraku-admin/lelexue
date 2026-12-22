@@ -117,7 +117,9 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
     return LessonScaffold(
       subject: 'physics',
       title: tx.fill('lessonTitle', {'title': widget.title}),
-      phase: 1,
+      phase: 0,
+      step: _i + 1,
+      total: total,
       onClose: () => Navigator.of(context).maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),
