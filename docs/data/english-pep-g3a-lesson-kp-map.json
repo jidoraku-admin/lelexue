@@ -107,7 +107,23 @@
         "hand",
         "arm"
        ],
-       "study": {},
+       "study": {
+        "ear": [
+         "u1-d"
+        ],
+        "eye": [
+         "u1-d"
+        ],
+        "mouth": [
+         "u1-d"
+        ],
+        "hand": [
+         "u1-d"
+        ],
+        "arm": [
+         "u1-d"
+        ]
+       },
        "practice": {},
        "status": "gap"
       },
@@ -168,9 +184,41 @@
         "We can share",
         "Thank"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "Oh no": [
+         "u1-c"
+        ],
+        "It's OK": [
+         "u1-c"
+        ],
+        "We can share": [
+         "u1-c"
+        ],
+        "Thank": [
+         "u1-c"
+        ]
+       },
+       "practice": {
+        "Oh no": [
+         "english.g3.pep.u01.ch015",
+         "english.g3.pep.u01.cd005",
+         "english.g3.pep.u01.cd006"
+        ],
+        "It's OK": [
+         "english.g3.pep.u01.ch015",
+         "english.g3.pep.u01.cd005",
+         "english.g3.pep.u01.jp005"
+        ],
+        "We can share": [
+         "english.g3.pep.u01.ch016",
+         "english.g3.pep.u01.cd005",
+         "english.g3.pep.u01.jp005"
+        ],
+        "Thank": [
+         "english.g3.pep.u01.cd006"
+        ]
+       },
+       "status": "covered"
       },
       {
        "id": "en.g3a.u01.b.good-friend-verbs",
@@ -713,6 +761,12 @@
         ],
         "No, I don't": [
          "u3-a"
+        ],
+        "Come in": [
+         "u3-a"
+        ],
+        "I like your dog": [
+         "u3-a"
         ]
        },
        "practice": {
@@ -730,6 +784,14 @@
          "english.g3.pep.u03.ch002",
          "english.g3.pep.u03.ch003",
          "english.g3.pep.u03.ch011"
+        ],
+        "Come in": [
+         "english.g3.pep.u03.ch013",
+         "english.g3.pep.u03.ch014",
+         "english.g3.pep.u03.jp006"
+        ],
+        "I like your dog": [
+         "english.g3.pep.u03.cd006"
         ]
        },
        "status": "covered"
@@ -807,7 +869,7 @@
         "dog": [
          "english.g3.pep.u03.ch002",
          "english.g3.pep.u03.cd001",
-         "english.g3.pep.u03.jp004"
+         "english.g3.pep.u03.cd006"
         ],
         "cat": [
          "english.g3.pep.u03.ch001",
@@ -816,6 +878,7 @@
         ],
         "fish": [
          "english.g3.pep.u03.ch011",
+         "english.g3.pep.u03.ch014",
          "english.g3.pep.u03.jp003"
         ],
         "rabbit": [
@@ -838,9 +901,47 @@
         "hop",
         "swim"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "run": [
+         "u3-a"
+        ],
+        "sleep": [
+         "u3-a"
+        ],
+        "sing": [
+         "u3-a"
+        ],
+        "hop": [
+         "u3-a"
+        ],
+        "swim": [
+         "u3-a"
+        ]
+       },
+       "practice": {
+        "run": [
+         "english.g3.pep.u03.cd007"
+        ],
+        "sleep": [
+         "english.g3.pep.u03.cd007",
+         "english.g3.pep.u03.jp007",
+         "english.g3.pep.u03.lc012"
+        ],
+        "sing": [
+         "english.g3.pep.u03.cd007"
+        ],
+        "hop": [
+         "english.g3.pep.u03.ch016",
+         "english.g3.pep.u03.jp007",
+         "english.g3.pep.u03.tr007"
+        ],
+        "swim": [
+         "english.g3.pep.u03.ch015",
+         "english.g3.pep.u03.jp007",
+         "english.g3.pep.u03.lc014"
+        ]
+       },
+       "status": "covered"
       },
       {
        "id": "en.g3a.u03.a.letters-i-l",
@@ -1418,8 +1519,8 @@
         ],
         "It's orange": [
          "english.g3.pep.u05.ch003",
-         "english.g3.pep.u05.ch010",
-         "english.g3.pep.u05.jp002"
+         "english.g3.pep.u05.ch005",
+         "english.g3.pep.u05.ch010"
         ]
        },
        "status": "covered"
@@ -1478,9 +1579,6 @@
          "english.g3.pep.u05.ch004",
          "english.g3.pep.u05.ch008",
          "english.g3.pep.u05.cd003"
-        ],
-        "yellow": [
-         "english.g3.pep.u05.jp004"
         ]
        },
        "status": "covered"
@@ -1519,7 +1617,8 @@
        ],
        "study": {
         "I like pink": [
-         "u5-a"
+         "u5-a",
+         "u5-b"
         ]
        },
        "practice": {
@@ -1582,7 +1681,6 @@
          "english.g3.pep.u05.ch010"
         ],
         "red": [
-         "english.g3.pep.u05.jp004",
          "english.g3.pep.u05.tr004"
         ],
         "white": [
@@ -1591,9 +1689,9 @@
          "english.g3.pep.u05.ch014"
         ],
         "black": [
+         "english.g3.pep.u05.ch001",
          "english.g3.pep.u05.ch002",
-         "english.g3.pep.u05.ch003",
-         "english.g3.pep.u05.ch004"
+         "english.g3.pep.u05.ch003"
         ],
         "colour": [
          "english.g3.pep.u05.ch001",

@@ -8,18 +8,24 @@ import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
 import 'package:shared/story_film/story_film.dart' show StoryFilm;
 
-/// 缺省版本、册（人教/统编当前册）；hub 不传版本、册时使用（S-54-a 第 2 节）。
+/// 缺省版本、册（统编版当前册）；hub 不传版本、册时使用（S-54-a 第 2 节）。
 const defaultTextbookEdition = 'tongbian';
 const defaultTextbookVolume = 'g3a';
 
 /// 一课：课次、课题与该课对应的剧情章。
 class TextbookLesson {
-  const TextbookLesson(this.no, this.title, [this.stories = const []]);
+  const TextbookLesson(
+    this.no,
+    this.title, [
+    this.stories = const [],
+    this.skim = false,
+  ]);
 
   factory TextbookLesson.fromJson(Map<String, dynamic> json) => TextbookLesson(
     json['no'] as int,
     json['title'] as String,
     ((json['stories'] as List?) ?? const []).cast<int>(),
+    json['skim'] == true,
   );
 
   /// 课次（全册连续编号）。
@@ -31,13 +37,22 @@ class TextbookLesson {
   /// 放在本课下的剧情章号。
   final List<int> stories;
 
-  /// 界面叫法，如「第 1 课 大青树下的小学」。
-  String get label => '第 $no 课 $title';
+  /// 略读课文（教材目录带 * 的课，CH-97）。
+  final bool skim;
+
+  /// 界面叫法，如「第 1 课 大青树下的小学」；略读课文加 *。
+  String get label => skim ? '第 $no 课 $title*' : '第 $no 课 $title';
 }
 
 /// 一个单元：序号与课。
 class TextbookUnit {
-  const TextbookUnit(this.no, this.lessons, [this.thumb, this.storyFilm]);
+  const TextbookUnit(
+    this.no,
+    this.lessons, [
+    this.thumb,
+    this.storyFilm,
+    this.kind,
+  ]);
 
   factory TextbookUnit.fromJson(Map<String, dynamic> json) => TextbookUnit(
     json['unit'] as int,
@@ -48,7 +63,11 @@ class TextbookUnit {
     json['thumb'] as String?,
     // 没有 storyFilm 或格式不对时为 null，单元页不显示「看故事」（CH-78）。
     StoryFilm.tryFromJson(json['storyFilm']),
+    json['kind'] as String?,
   );
+
+  /// 单元性质，如「阅读策略单元」「习作单元」；普通单元为 null（CH-97）。
+  final String? kind;
 
   /// 单元故事片（S-59-f 数据项）；没有片子为 null。
   final StoryFilm? storyFilm;

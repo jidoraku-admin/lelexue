@@ -62,6 +62,7 @@
     "start": {
       "id": "c-start-tiao",
       "char": "挑",
+      "pinyin": "tiāo",
       "radical": "扌",
       "lesson": 4
     },
@@ -69,54 +70,63 @@
       {
         "id": "c-dou",
         "char": "抖",
+        "pinyin": "dǒu",
         "radical": "扌",
         "lesson": 7
       },
       {
         "id": "c-zhen",
         "char": "振",
+        "pinyin": "zhèn",
         "radical": "扌",
         "lesson": 7
       },
       {
         "id": "c-yin",
         "char": "吟",
+        "pinyin": "yín",
         "radical": "口",
         "lesson": 7
       },
       {
         "id": "c-mei",
         "char": "枚",
+        "pinyin": "méi",
         "radical": "木",
         "lesson": 6
       },
       {
         "id": "c-yue",
         "char": "钥",
+        "pinyin": "yào",
         "radical": "钅",
         "lesson": 6
       },
       {
         "id": "c-you",
         "char": "邮",
+        "pinyin": "yóu",
         "radical": "阝",
         "lesson": 6
       },
       {
         "id": "c-feng",
         "char": "枫",
+        "pinyin": "fēng",
         "radical": "木",
         "lesson": 4
       },
       {
         "id": "c-zong",
         "char": "棕",
+        "pinyin": "zōng",
         "radical": "木",
         "lesson": 5
       },
       {
         "id": "c-zhu",
         "char": "珠",
+        "pinyin": "zhū",
         "radical": "王",
         "lesson": 5
       }

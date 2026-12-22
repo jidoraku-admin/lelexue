@@ -211,7 +211,7 @@ void main() {
     );
   });
 
-  test('MA-19-6b：第 6 岛数据与 docs/data 同源，68 题、10 个知识点，k003、k007 为 10 题，其余各 6 题', () {
+  test('MA-19-6b：第 6 岛数据与 docs/data 同源，74 题、10 个知识点，k003 为 13 题、k007 为 10 题、k008 为 9 题，其余各 6 题', () {
     final asset = File('assets/pep/g3a/data/math-g3-unit06-items.json')
         .readAsStringSync();
     expect(
@@ -223,7 +223,7 @@ void main() {
     final spec = unitSpecFor(6)!;
     expect(
       parseUnit01Items(asset, allowedGames: spec.allowedGames),
-      hasLength(68),
+      hasLength(74),
     );
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final perKp = <String, int>{};
@@ -232,17 +232,20 @@ void main() {
       perKp[kp] = (perKp[kp] ?? 0) + 1;
     }
     expect(perKp.length, 10);
-    expect(perKp['math.g3.v1.u06.k003'], 10);
+    expect(perKp['math.g3.v1.u06.k003'], 13);
+    expect(perKp['math.g3.v1.u06.k008'], 9);
     expect(perKp['math.g3.v1.u06.k007'], 10);
     expect(
       perKp.entries
-          .where((e) => !e.key.endsWith('k003') && !e.key.endsWith('k007'))
+          .where((e) => !e.key.endsWith('k003') &&
+              !e.key.endsWith('k007') &&
+              !e.key.endsWith('k008'))
           .every((e) => e.value == 6),
       isTrue,
     );
   });
 
-  test('MA-19-7b：第 7 岛数据与 docs/data 同源，82 题、13 个知识点，k010 为 10 题，其余各 6 题', () {
+  test('MA-19-7b：第 7 岛数据与 docs/data 同源，90 题、13 个知识点，k010、k013 各 12 题，其余各 6 题', () {
     final asset = File('assets/pep/g3a/data/math-g3-unit07-items.json')
         .readAsStringSync();
     expect(
@@ -254,7 +257,7 @@ void main() {
     final spec = unitSpecFor(7)!;
     expect(
       parseUnit01Items(asset, allowedGames: spec.allowedGames),
-      hasLength(82),
+      hasLength(90),
     );
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final perKp = <String, int>{};
@@ -263,10 +266,11 @@ void main() {
       perKp[kp] = (perKp[kp] ?? 0) + 1;
     }
     expect(perKp.length, 13);
-    expect(perKp['math.g3.v1.u07.k010'], 10);
+    expect(perKp['math.g3.v1.u07.k010'], 12);
+    expect(perKp['math.g3.v1.u07.k013'], 12);
     expect(
       perKp.entries
-          .where((e) => !e.key.endsWith('k010'))
+          .where((e) => !e.key.endsWith('k010') && !e.key.endsWith('k013'))
           .every((e) => e.value == 6),
       isTrue,
     );

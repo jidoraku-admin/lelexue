@@ -214,6 +214,90 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.jp006",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k006"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Mia: Good morning!\nTom: Good morning! Come in.\nTom 请 Mia 做什么？"
+   },
+   "options": [
+    {
+     "text": "进来"
+    },
+    {
+     "text": "离开"
+    },
+    {
+     "text": "坐下"
+    },
+    {
+     "text": "唱歌"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Come in. 是请进。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.jp007",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k007"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Teacher: Hop! Swim! Sleep!\nTom 听到的第二个口令是什么意思？"
+   },
+   "options": [
+    {
+     "text": "游"
+    },
+    {
+     "text": "单脚跳"
+    },
+    {
+     "text": "睡"
+    },
+    {
+     "text": "跑"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "口令依次是 Hop（单脚跳）、Swim（游）、Sleep（睡）。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
   }
  ]
 }

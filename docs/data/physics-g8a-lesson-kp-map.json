@@ -23,31 +23,31 @@
       "item": "讲解脚本：分子点阵间距、物体内部结构",
       "lesson": "3.2、3.4",
       "removeRow": "PH-IN-47",
-      "status": "待移出"
+      "status": "已移出（PR #4936、#4957、#4976、#5033、#5050、#5071）"
     },
     {
       "item": "讲解脚本：物体的颜色、青与品红",
       "lesson": "4.5",
       "removeRow": "PH-IN-47",
-      "status": "待移出"
+      "status": "已移出（PR #4936、#4957、#4976、#5033、#5050、#5071）"
     },
     {
       "item": "讲解脚本：天平靠力矩平衡",
       "lesson": "6.1",
       "removeRow": "PH-IN-47",
-      "status": "待移出"
+      "status": "已移出（PR #4936、#4957、#4976、#5033、#5050、#5071）"
     },
     {
       "item": "折射率、更密传播更慢话术",
       "lesson": "4.4",
       "removeRow": "PH-IN-47",
-      "status": "待移出"
+      "status": "已移出（PR #4936、#4957、#4976、#5033、#5050、#5071）"
     },
     {
       "item": "路程-时间图像题 2 题、像相对人的速度 1 题、影高比例场景、水下看岸上的树、温差 2 题",
       "lesson": "1.3、4.1、4.3、4.4、3.x",
       "removeRow": "PH-IN-47",
-      "status": "待移出"
+      "status": "已移出（PR #4936、#4957、#4976、#5033、#5050、#5071）"
     }
   ],
   "chapters": [
@@ -69,20 +69,21 @@
               "learn": {
                 "lessonId": "ch01-l1",
                 "keyPoints": [
-                  0,
                   1
                 ],
                 "screens": [
                   2,
-                  4
+                  5
                 ]
               },
               "questions": [
                 "physics.g8.v1.u01.i501",
                 "physics.g8.v1.u01.i601",
-                "physics.g8.v1.u01.i702"
+                "physics.g8.v1.u01.i702",
+                "ch01-application#7",
+                "ch01-application#8"
               ],
-              "questionCount": 3
+              "questionCount": 5
             },
             {
               "ref": "1.1.4",
@@ -92,20 +93,27 @@
               "learn": {
                 "lessonId": "ch01-l1",
                 "keyPoints": [
+                  0,
                   2,
-                  3
+                  3,
+                  4
                 ],
                 "screens": [
                   2,
                   3,
-                  4
+                  4,
+                  5
                 ]
               },
               "questions": [
                 "physics.g8.v1.u01.i505",
-                "physics.g8.v1.u01.i701"
+                "physics.g8.v1.u01.i701",
+                "ch01-application#6",
+                "ch01-application#8",
+                "ch01-application#25",
+                "ch01-application#28"
               ],
-              "questionCount": 2
+              "questionCount": 7
             }
           ],
           "gaps": [
@@ -304,13 +312,12 @@
                 ]
               },
               "questions": [
-                "physics.g8.v1.u01.i503",
-                "physics.g8.v1.u01.i603",
                 "physics.g8.v1.u01.i705",
                 "physics.g8.v1.u01.i706",
-                "ch01-application#4"
+                "ch01-application#12",
+                "ch01-application#30"
               ],
-              "questionCount": 5
+              "questionCount": 4
             },
             {
               "ref": "1.3.2",
@@ -321,7 +328,8 @@
                 "lessonId": "ch01-l3",
                 "keyPoints": [
                   1,
-                  2
+                  2,
+                  4
                 ],
                 "screens": [
                   2,
@@ -333,11 +341,11 @@
                 "physics.g8.v1.u01.i502",
                 "physics.g8.v1.u01.i506",
                 "physics.g8.v1.u01.i508",
+                "physics.g8.v1.u01.i603",
                 "physics.g8.v1.u01.i201",
-                "physics.g8.v1.u01.i202",
-                "physics.g8.v1.u01.i203"
+                "physics.g8.v1.u01.i202"
               ],
-              "questionCount": 18
+              "questionCount": 23
             },
             {
               "ref": "1.3.3",
@@ -347,9 +355,11 @@
               "learn": {
                 "lessonId": "ch01-l3",
                 "keyPoints": [
-                  1
+                  1,
+                  4
                 ],
                 "screens": [
+                  2,
                   4
                 ]
               },
@@ -361,7 +371,7 @@
                 "physics.g8.v1.u01.i203",
                 "physics.g8.v1.u01.i204"
               ],
-              "questionCount": 13
+              "questionCount": 16
             },
             {
               "ref": "1.3.5",
@@ -420,7 +430,8 @@
                 "lessonId": "ch01-l3",
                 "keyPoints": [
                   1,
-                  2
+                  2,
+                  4
                 ],
                 "screens": [
                   2,
@@ -432,11 +443,11 @@
                 "physics.g8.v1.u01.i502",
                 "physics.g8.v1.u01.i503",
                 "physics.g8.v1.u01.i602",
-                "physics.g8.v1.u01.i603",
                 "physics.g8.v1.u01.i201",
-                "physics.g8.v1.u01.i202"
+                "physics.g8.v1.u01.i202",
+                "physics.g8.v1.u01.i203"
               ],
-              "questionCount": 17
+              "questionCount": 20
             }
           ],
           "gaps": [
@@ -496,7 +507,7 @@
                 "physics.g8.v1.u01.i202",
                 "physics.g8.v1.u01.i203"
               ],
-              "questionCount": 14
+              "questionCount": 17
             },
             {
               "ref": "1.4.3",
@@ -510,8 +521,6 @@
                   3
                 ],
                 "screens": [
-                  2,
-                  3,
                   4
                 ]
               },
@@ -523,7 +532,7 @@
                 "physics.g8.v1.u01.i603",
                 "physics.g8.v1.u01.i201"
               ],
-              "questionCount": 22
+              "questionCount": 23
             },
             {
               "ref": "1.4.4",
@@ -546,9 +555,9 @@
                 "physics.g8.v1.u01.i202",
                 "physics.g8.v1.u01.i203",
                 "physics.g8.v1.u01.i204",
-                "ch01-application#6",
-                "ch01-application#12",
-                "ch01-application#13"
+                "ch01-application#14",
+                "ch01-application#20",
+                "ch01-application#21"
               ],
               "questionCount": 7
             }
@@ -617,7 +626,7 @@
                 "lessonId": "ch02-l1",
                 "keyPoints": [
                   1,
-                  3
+                  2
                 ],
                 "screens": [
                   2,
@@ -636,29 +645,6 @@
               "questionCount": 7
             },
             {
-              "ref": "2.1.4",
-              "name": "固体、液体、气体都能传声",
-              "pages": "34",
-              "pdfPages": "41",
-              "learn": {
-                "lessonId": "ch02-l1",
-                "keyPoints": [
-                  2
-                ],
-                "screens": [
-                  4
-                ]
-              },
-              "questions": [
-                "physics.g8.v1.u02.i801",
-                "physics.g8.v1.u02.i705",
-                "physics.g8.v1.u02.i706",
-                "ch02-sound-concept#1",
-                "ch02-sound-concept#3"
-              ],
-              "questionCount": 5
-            },
-            {
               "ref": "2.1.6",
               "name": "声速：与介质种类、温度有关；15 ℃ 空气中 340 m/s；一些介质中的声速表",
               "pages": "34–35",
@@ -666,7 +652,8 @@
               "learn": {
                 "lessonId": "ch02-l1",
                 "keyPoints": [
-                  1
+                  1,
+                  4
                 ],
                 "screens": [
                   2,
@@ -684,6 +671,14 @@
             }
           ],
           "gaps": [
+            {
+              "ref": "2.1.4",
+              "name": "固体、液体、气体都能传声",
+              "pages": "34",
+              "pdfPages": "41",
+              "fixRow": "PH-IN-49",
+              "reason": "学页无对应要点"
+            },
             {
               "ref": "2.1.5",
               "name": "声以声波形式传播（类比水波）",
@@ -1284,14 +1279,14 @@
                 ]
               },
               "questions": [
+                "physics.g8.v1.u03.i702",
                 "physics.g8.v1.u03.i704",
                 "physics.g8.v1.u03.i705",
                 "physics.g8.v1.u03.i706",
                 "physics.g8.v1.u03.i709",
-                "ch03-melting-observation#3",
-                "physics.g8.v1.u03.i802"
+                "ch03-melting-observation#3"
               ],
-              "questionCount": 15
+              "questionCount": 19
             },
             {
               "ref": "3.1.5",
@@ -1310,11 +1305,12 @@
                 ]
               },
               "questions": [
+                "physics.g8.v1.u03.i819",
                 "ch03-temperature-concept#4",
                 "ch03-thermometer-reading#6",
                 "ch03-thermometer-reading#7"
               ],
-              "questionCount": 3
+              "questionCount": 4
             }
           ],
           "gaps": [
@@ -1412,7 +1408,7 @@
                 "physics.g8.v1.u03.i710",
                 "physics.g8.v1.u03.i712"
               ],
-              "questionCount": 16
+              "questionCount": 20
             },
             {
               "ref": "3.2.3",
@@ -1490,9 +1486,10 @@
                 "physics.g8.v1.u03.i710",
                 "ch03-melting-observation#3",
                 "physics.g8.v1.u03.i804",
-                "physics.g8.v1.u03.i809"
+                "physics.g8.v1.u03.i809",
+                "physics.g8.v1.u03.i821"
               ],
-              "questionCount": 4
+              "questionCount": 5
             },
             {
               "ref": "3.2.7",
@@ -1516,7 +1513,7 @@
                 "physics.g8.v1.u03.i710",
                 "physics.g8.v1.u03.i711"
               ],
-              "questionCount": 10
+              "questionCount": 16
             }
           ],
           "gaps": [],
@@ -1553,11 +1550,12 @@
                 "lessonId": "ch03-l3",
                 "keyPoints": [
                   0,
-                  3
+                  4
                 ],
                 "screens": [
                   2,
-                  4
+                  3,
+                  5
                 ]
               },
               "questions": [
@@ -1565,9 +1563,10 @@
                 "physics.g8.v1.u03.i712",
                 "physics.g8.v1.u03.i810",
                 "physics.g8.v1.u03.i811",
-                "physics.g8.v1.u03.i812"
+                "physics.g8.v1.u03.i812",
+                "physics.g8.v1.u03.i815"
               ],
-              "questionCount": 5
+              "questionCount": 11
             },
             {
               "ref": "3.3.2",
@@ -1577,13 +1576,14 @@
               "learn": {
                 "lessonId": "ch03-l3",
                 "keyPoints": [
-                  1,
-                  2
+                  0,
+                  3
                 ],
                 "screens": [
                   2,
                   3,
-                  4
+                  4,
+                  5
                 ]
               },
               "questions": [
@@ -1594,7 +1594,7 @@
                 "physics.g8.v1.u03.i705",
                 "physics.g8.v1.u03.i706"
               ],
-              "questionCount": 11
+              "questionCount": 13
             },
             {
               "ref": "3.3.3",
@@ -1604,11 +1604,11 @@
               "learn": {
                 "lessonId": "ch03-l3",
                 "keyPoints": [
-                  1
+                  3
                 ],
                 "screens": [
                   2,
-                  4
+                  5
                 ]
               },
               "questions": [
@@ -1619,7 +1619,7 @@
                 "physics.g8.v1.u03.i711",
                 "physics.g8.v1.u03.i801"
               ],
-              "questionCount": 8
+              "questionCount": 10
             },
             {
               "ref": "3.3.4",
@@ -1629,24 +1629,25 @@
               "learn": {
                 "lessonId": "ch03-l3",
                 "keyPoints": [
-                  1,
-                  2
+                  0,
+                  3
                 ],
                 "screens": [
                   2,
                   3,
-                  4
+                  4,
+                  5
                 ]
               },
               "questions": [
+                "physics.g8.v1.u03.i702",
                 "physics.g8.v1.u03.i704",
                 "physics.g8.v1.u03.i705",
                 "physics.g8.v1.u03.i706",
                 "physics.g8.v1.u03.i709",
-                "physics.g8.v1.u03.i802",
-                "physics.g8.v1.u03.i805"
+                "physics.g8.v1.u03.i802"
               ],
-              "questionCount": 9
+              "questionCount": 14
             },
             {
               "ref": "3.3.6",
@@ -1656,11 +1657,11 @@
               "learn": {
                 "lessonId": "ch03-l3",
                 "keyPoints": [
-                  2
+                  3
                 ],
                 "screens": [
                   2,
-                  4
+                  5
                 ]
               },
               "questions": [
@@ -1671,7 +1672,7 @@
                 "physics.g8.v1.u03.i708",
                 "physics.g8.v1.u03.i711"
               ],
-              "questionCount": 10
+              "questionCount": 16
             },
             {
               "ref": "3.3.11",
@@ -1681,11 +1682,12 @@
               "learn": {
                 "lessonId": "ch03-l3",
                 "keyPoints": [
-                  3
+                  4
                 ],
                 "screens": [
                   2,
-                  4
+                  3,
+                  5
                 ]
               },
               "questions": [
@@ -1693,9 +1695,34 @@
                 "physics.g8.v1.u03.i712",
                 "physics.g8.v1.u03.i810",
                 "physics.g8.v1.u03.i811",
-                "physics.g8.v1.u03.i812"
+                "physics.g8.v1.u03.i812",
+                "physics.g8.v1.u03.i815"
               ],
-              "questionCount": 5
+              "questionCount": 10
+            },
+            {
+              "ref": "3.3.13",
+              "name": "液化放热（水蒸气烫伤比开水更重）",
+              "pages": "74",
+              "pdfPages": "81",
+              "learn": {
+                "lessonId": "ch03-l3",
+                "keyPoints": [
+                  4
+                ],
+                "screens": [
+                  2,
+                  3,
+                  5
+                ]
+              },
+              "questions": [
+                "physics.g8.v1.u03.i812",
+                "physics.g8.v1.u03.i815",
+                "physics.g8.v1.u03.i817",
+                "physics.g8.v1.u03.i823"
+              ],
+              "questionCount": 4
             }
           ],
           "gaps": [
@@ -1730,14 +1757,6 @@
               "pdfPages": "81",
               "fixRow": "PH-IN-50",
               "reason": "教材有、产品没有"
-            },
-            {
-              "ref": "3.3.13",
-              "name": "液化放热（水蒸气烫伤比开水更重）",
-              "pages": "74",
-              "pdfPages": "81",
-              "fixRow": "PH-IN-50",
-              "reason": "题不足 2 道（1）"
             }
           ],
           "extension": [
@@ -1797,7 +1816,7 @@
                 "physics.g8.v1.u03.i811",
                 "physics.g8.v1.u03.i812"
               ],
-              "questionCount": 6
+              "questionCount": 7
             },
             {
               "ref": "3.4.2",
@@ -1847,9 +1866,10 @@
                 "physics.g8.v1.u03.i707",
                 "physics.g8.v1.u03.i708",
                 "physics.g8.v1.u03.i810",
-                "physics.g8.v1.u03.i812"
+                "physics.g8.v1.u03.i812",
+                "physics.g8.v1.u03.i817"
               ],
-              "questionCount": 4
+              "questionCount": 5
             },
             {
               "ref": "3.4.4",
@@ -1873,7 +1893,7 @@
                 "physics.g8.v1.u03.i710",
                 "physics.g8.v1.u03.i711"
               ],
-              "questionCount": 10
+              "questionCount": 16
             },
             {
               "ref": "3.4.5",
@@ -1947,9 +1967,10 @@
                 "physics.g8.v1.u03.i707",
                 "physics.g8.v1.u03.i708",
                 "physics.g8.v1.u03.i801",
-                "physics.g8.v1.u03.i810"
+                "physics.g8.v1.u03.i810",
+                "physics.g8.v1.u03.i813"
               ],
-              "questionCount": 5
+              "questionCount": 14
             },
             {
               "ref": "3.5.2",
@@ -1975,7 +1996,7 @@
                 "physics.g8.v1.u03.i705",
                 "physics.g8.v1.u03.i706"
               ],
-              "questionCount": 11
+              "questionCount": 13
             }
           ],
           "gaps": [
@@ -2289,7 +2310,7 @@
                 "ch04-application#5",
                 "ch04-application#6"
               ],
-              "questionCount": 20
+              "questionCount": 21
             },
             {
               "ref": "4.3.2",
@@ -2536,7 +2557,7 @@
                 "physics.g8.v1.u04.i801",
                 "physics.g8.v1.u04.i804"
               ],
-              "questionCount": 12
+              "questionCount": 14
             },
             {
               "ref": "4.5.2",
@@ -2646,7 +2667,7 @@
                 "physics.g8.v1.u05.i508",
                 "physics.g8.v1.u05.i509"
               ],
-              "questionCount": 33
+              "questionCount": 38
             },
             {
               "ref": "5.1.3",
@@ -2673,7 +2694,7 @@
                 "physics.g8.v1.u05.i601",
                 "ch05-lens-concept#3"
               ],
-              "questionCount": 16
+              "questionCount": 18
             }
           ],
           "gaps": [
@@ -2939,7 +2960,7 @@
                 "physics.g8.v1.u05.i507",
                 "physics.g8.v1.u05.i602"
               ],
-              "questionCount": 25
+              "questionCount": 26
             },
             {
               "ref": "5.3.4",
@@ -3003,7 +3024,7 @@
                 "ch05-lens-application#11",
                 "ch05-lens-application#12"
               ],
-              "questionCount": 11
+              "questionCount": 13
             },
             {
               "ref": "5.4.4",
@@ -3030,7 +3051,7 @@
                 "physics.g8.v1.u05.i714",
                 "physics.g8.v1.u05.i715"
               ],
-              "questionCount": 6
+              "questionCount": 7
             },
             {
               "ref": "5.4.5",
@@ -3055,7 +3076,7 @@
                 "ch05-lens-application#11",
                 "physics.g8.v1.u05.i716"
               ],
-              "questionCount": 8
+              "questionCount": 9
             }
           ],
           "gaps": [
@@ -3125,7 +3146,7 @@
                 "physics.g8.v1.u05.i602",
                 "physics.g8.v1.u05.i603"
               ],
-              "questionCount": 22
+              "questionCount": 28
             }
           ],
           "gaps": [
@@ -3135,7 +3156,7 @@
               "pages": "130–131",
               "pdfPages": "137–138",
               "fixRow": "PH-IN-50",
-              "reason": "题不足 2 道（0）"
+              "reason": "题不足 2 道（1）"
             },
             {
               "ref": "5.5.2",
@@ -3159,7 +3180,7 @@
               "pages": "132–133",
               "pdfPages": "139–140",
               "fixRow": "PH-IN-50",
-              "reason": "题不足 2 道（0）"
+              "reason": "题不足 2 道（1）"
             }
           ],
           "extension": [
@@ -3210,7 +3231,7 @@
                 "physics.g8.v1.u06.i603",
                 "physics.g8.v1.u06.i604"
               ],
-              "questionCount": 37
+              "questionCount": 40
             },
             {
               "ref": "6.1.2",
@@ -3261,7 +3282,7 @@
                 "ch06-balance-reading#5",
                 "ch06-balance-reading#7"
               ],
-              "questionCount": 12
+              "questionCount": 16
             }
           ],
           "gaps": [
@@ -3593,7 +3614,7 @@
                 "physics.g8.v1.u06.i604",
                 "physics.g8.v1.u06.i607"
               ],
-              "questionCount": 32
+              "questionCount": 33
             },
             {
               "ref": "6.4.2",

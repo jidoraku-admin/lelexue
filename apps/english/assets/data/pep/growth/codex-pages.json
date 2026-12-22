@@ -16,13 +16,15 @@
     "见面和分别时，可以用 Hello、Hi 打招呼，用 Goodbye、Bye 道别",
     "问对方名字说 What's your name?，回答说 I'm 加上自己的名字",
     "第一次见面，可以说 Nice to meet you.，对方可以回答 Nice to meet you, too.",
-    "做好朋友的四件小事：微笑、倾听、帮忙、分享"
+    "做好朋友的四件小事：微笑、倾听、帮忙、分享",
+    "同伴遇到小麻烦：说 Oh no!，用 It's OK. 安慰，用 We can share. 分享，别人帮忙说 Thank you."
    ],
    "kps": [
     "english.g3.pep.u01.k001",
     "english.g3.pep.u01.k002",
     "english.g3.pep.u01.k003",
-    "english.g3.pep.u01.k004"
+    "english.g3.pep.u01.k004",
+    "english.g3.pep.u01.k005"
    ]
   },
   {
@@ -60,7 +62,9 @@
     "english.g3.pep.u03.k002",
     "english.g3.pep.u03.k003",
     "english.g3.pep.u03.k004",
-    "english.g3.pep.u03.k005"
+    "english.g3.pep.u03.k005",
+    "english.g3.pep.u03.k006",
+    "english.g3.pep.u03.k007"
    ]
   },
   {
@@ -93,7 +97,8 @@
    "kps": [
     "english.g3.pep.u05.k001",
     "english.g3.pep.u05.k002",
-    "english.g3.pep.u05.k003"
+    "english.g3.pep.u05.k003",
+    "english.g3.pep.u05.k005"
    ]
   },
   {

@@ -116,7 +116,7 @@
         },
         {
           "no": 5,
-          "title": "解决问题（两级计算）",
+          "title": "解决问题（连续计算）",
           "kps": [
             "k008"
           ],
@@ -409,7 +409,7 @@
         "observe_choice"
       ],
       "guideOpening": "视视：把一个月饼平均分成 2 份，每份是它的几分之几呢？",
-      "entryText": "第六单元 分数的初步认识（10 个知识点，68 题）",
+      "entryText": "第六单元 分数的初步认识（10 个知识点，74 题）",
       "unlockLevel": 48,
       "correctText": "对啦！分得对！",
       "conceptKeys": [
@@ -490,7 +490,7 @@
         "observe_choice"
       ],
       "guideOpening": "视视：先热热身吧，12 × 3 等于多少呢？",
-      "entryText": "第七单元 复习与关联（13 个知识点，82 题）",
+      "entryText": "第七单元 复习与关联（13 个知识点，90 题）",
       "unlockLevel": 58,
       "correctText": "对啦！复习得真棒！",
       "conceptKeys": [
