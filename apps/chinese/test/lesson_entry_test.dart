@@ -143,6 +143,31 @@ void main() {
   });
 
   group('入口', () {
+    for (final w in [390.0, 1280.0]) {
+      testWidgets('CH-89：宽 ${w.toInt()} 下点第 1 课（课卡文字与卡片坐标）都进入课内', (t) async {
+        await t.binding.setSurfaceSize(Size(w, 2400));
+        addTearDown(() => t.binding.setSurfaceSize(null));
+        await t.pumpWidget(_app(InMemoryProgressStorage()));
+        await t.pumpAndSettle();
+        final label = _toc.lessonsOf(_toc.unitNumbers[0]).first.label;
+        // 1) 点课卡上的课名文字
+        await t.tap(
+          find.descendant(
+            of: find.byKey(const ValueKey('lesson-1')),
+            matching: find.text(label),
+          ),
+        );
+        await t.pumpAndSettle();
+        expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+        await t.tap(find.byKey(const ValueKey('lesson-back')));
+        await t.pumpAndSettle();
+        // 2) 点卡片中心坐标（模拟自动点测按坐标点击）
+        await t.tapAt(t.getCenter(find.byKey(const ValueKey('lesson-1'))));
+        await t.pumpAndSettle();
+        expect(find.byKey(const ValueKey('lesson-title')), findsOneWidget);
+      });
+    }
+
     testWidgets('单元页列出每课；点课进入该课六步；没有题的步骤置灰', (t) async {
       await t.binding.setSurfaceSize(const Size(900, 2400));
       addTearDown(() => t.binding.setSurfaceSize(null));
