@@ -61,11 +61,9 @@ void main() {
     await loadMathCatalog((p) async => File(p).readAsString(), force: true);
   });
 
-  test('默认册：11 段概念动画与 15 道搭建题来自数据', () {
+  test('默认册：11 段概念动画来自数据，搭建题已移出本册（MA-69）', () {
     expect(unitConcepts.length, 11);
-    expect(buildPuzzles.length, 15);
-    expect(buildPuzzles.first.id, 'math.g3.v1.u01.build.a1');
-    expect(buildPuzzles.first.knowledgePointId, 'math.g3.v1.u01.k001');
+    expect(buildPuzzles, isEmpty);
   });
 
   test('换一份目录数据，概念动画与搭建题随之变化，代码不改', () async {

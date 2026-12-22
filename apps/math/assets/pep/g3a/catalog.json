@@ -6,7 +6,6 @@
   "subject": "math",
   "kpPrefix": "math.g3.v1",
   "conceptsFile": "concepts.json",
-  "buildPuzzlesFile": "build_puzzles.json",
   "units": [
     {
       "no": 1,
@@ -20,7 +19,7 @@
         "observe_choice"
       ],
       "guideOpening": "视视：我是视视！同一个东西，换个地方看，样子可能不一样哦。",
-      "entryText": "第一单元 观察物体（6 个知识点，30 题）",
+      "entryText": "第一单元 观察物体（4 个知识点，20 题）",
       "unlockLevel": 1,
       "correctText": "对啦！你已经会从不同的地方看啦。",
       "conceptKey": "viewpoint",
@@ -29,20 +28,18 @@
           "no": 1,
           "title": "观察简单的立体图形", "goal": "学完你能从不同的位置观察一个立体图形，说出它的样子。",
           "kps": [
-            "k001",
-            "k002"
+            "k001"
           ],
           "opening": "视视：先从一个方块开始，换个位置看看它的样子吧！"
         },
         {
           "no": 2,
-          "title": "根据观测猜测积木形状", "goal": "学完你能根据看到的样子，猜出积木是怎么摆的。",
+          "title": "根据看到的面猜物体", "goal": "学完你能根据看到的面，猜出物体可能是什么。",
           "kps": [
             "k003",
-            "k004",
-            "k005"
+            "k004"
           ],
-          "opening": "视视：看到的样子告诉你方块怎么摆，一起来猜猜！"
+          "opening": "视视：看到的面告诉你物体可能是什么，一起来猜猜！"
         },
         {
           "no": 3,
@@ -54,13 +51,10 @@
         }
       ],
       "stepFiles": {
-        "build": "assets/pep/g3a/data/math-g3-unit01-build-items.json",
-        "occlusion": "assets/pep/g3a/data/math-g3-unit01-occlusion-items.json",
         "net": "assets/pep/g3a/data/math-g3-unit01-net-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit01.json",
       "intro": "island1",
-      "challenge": true,
       "finishText": "这一单元你学会了从不同位置观察，下一站再见！",
       "viewpointConcepts": true
     },
@@ -89,7 +83,7 @@
       "lessons": [
         {
           "no": 1,
-          "title": "同级运算",
+          "title": "只有加减或只有乘除",
           "kps": [
             "k001"
           ],
@@ -97,7 +91,7 @@
         },
         {
           "no": 2,
-          "title": "两级运算",
+          "title": "既有乘除又有加减",
           "kps": [
             "k002"
           ],
@@ -105,7 +99,7 @@
         },
         {
           "no": 3,
-          "title": "含小括号的两级运算",
+          "title": "含小括号的混合运算",
           "kps": [
             "k003",
             "k004"
@@ -114,11 +108,11 @@
         },
         {
           "no": 4,
-          "title": "解决问题（同级运算）",
+          "title": "解决问题（两步计算）",
           "kps": [
             "k007"
           ],
-          "opening": "视视：读题找出数量，同级运算一步一步来。"
+          "opening": "视视：读题找出数量，一步一步来。"
         },
         {
           "no": 5,

@@ -42,9 +42,9 @@
       "screens": [
         {"type": "phenomenon", "shotKey": "K6", "text": "小车从斜面顶端滑下来，越滑越快。想知道它全程有多快，得量哪两样东西？"},
         {"type": "sim", "simId": "ch01_observation", "text": "调一调斜面坡度和起点：先猜小车滑完全程要多久，再看路程和时间，算出平均速度。"},
-        {"type": "card", "formula": "v = s / t", "text": "测速度要用刻度尺量路程、用停表测时间，再用 v = s / t 算。小车的速度算出来是平均速度。"},
-        {"type": "check", "text": "小检查", "check": {"stem": "测小车的平均速度，需要的两个工具是什么？", "options": ["刻度尺和停表", "天平和量筒", "温度计和停表"], "answer": 0, "replayScreen": 2}},
-        {"type": "keypoints", "text": "本节要点", "keyPoints": ["测速度要测路程 s 和时间 t", "路程用刻度尺量，时间用停表测", "用 v = s / t 算出平均速度", "坡度变小，小车用时更长，更好测时间"]}
+        {"type": "card", "formula": "v = s / t", "text": "测速度要用刻度尺量路程、用秒表测时间，再用 v = s / t 算。小车的速度算出来是平均速度。"},
+        {"type": "check", "text": "小检查", "check": {"stem": "测小车的平均速度，需要的两个工具是什么？", "options": ["刻度尺和秒表", "天平和量筒", "温度计和秒表"], "answer": 0, "replayScreen": 2}},
+        {"type": "keypoints", "text": "本节要点", "keyPoints": ["测速度要测路程 s 和时间 t", "路程用刻度尺量，时间用秒表测", "用 v = s / t 算出平均速度", "坡度变小，小车用时更长，更好测时间"]}
       ]
     }
   ]

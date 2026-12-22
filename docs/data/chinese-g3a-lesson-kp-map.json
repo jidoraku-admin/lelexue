@@ -495,7 +495,7 @@
    "product": {
     "learnLessonId": "u2-l4",
     "charCards": "庭未斜径枫寒霜挑深落",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "庭未寒径斜枫霜挑深落",
     "matchIds": [
      "ting",
      "xie"
@@ -523,7 +523,7 @@
    },
    "gaps": {
     "shiziMissingCard": "磨萧促",
-    "dictationMissing": "庭相未寒径斜枫霜挑深落",
+    "dictationMissing": "相",
     "cardNotInTextbook": ""
    }
   },
@@ -555,7 +555,7 @@
    "product": {
     "learnLessonId": "u2-l5",
     "charCards": "粘印列凌增朗晶珠展乱",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "朗晶珠粘印展列凌乱",
     "matchIds": [
      "yin",
      "ling"
@@ -586,7 +586,7 @@
    },
    "gaps": {
     "shiziMissingCard": "棕",
-    "dictationMissing": "朗晶珠粘印案展列规则凌乱",
+    "dictationMissing": "案规则",
     "cardNotInTextbook": ""
    }
   },
@@ -618,7 +618,7 @@
    "product": {
     "learnLessonId": "u2-l6",
     "charCards": "钥匙缤枚邮爽橘梨菊凉",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "凉枚邮爽菊",
     "matchIds": [
      "you",
      "shuang"
@@ -650,7 +650,7 @@
    },
    "gaps": {
     "shiziMissingCard": "频勾喇叭",
-    "dictationMissing": "凉杏枚邮票爽挤争菊频勾挖油",
+    "dictationMissing": "杏票挤争频勾挖油",
     "cardNotInTextbook": ""
    }
   },
@@ -729,7 +729,7 @@
    "product": {
     "learnLessonId": "u3-l8",
     "charCards": "眯哦喵叽缝解偶尔",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "哦",
     "matchIds": [
      "miao",
      "feng"
@@ -761,7 +761,7 @@
    },
    "gaps": {
     "shiziMissingCard": "孵",
-    "dictationMissing": "屋板准备等暴哦钻爬漂晒",
+    "dictationMissing": "屋板准备等暴钻爬漂晒",
     "cardNotInTextbook": "解"
    }
   },
@@ -926,7 +926,7 @@
    "product": {
     "learnLessonId": "u4-l11",
     "charCards": "葫芦葵掘错怜宫冒肯",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "葫芦错宫肯冒怜",
     "matchIds": [
      "jue",
      "shou"
@@ -960,7 +960,7 @@
    },
    "gaps": {
     "shiziMissingCard": "普少矩丫希冲联系瘦罢",
-    "dictationMissing": "葫芦错普宫肯冒式怜",
+    "dictationMissing": "普式",
     "cardNotInTextbook": ""
    }
   },
@@ -994,7 +994,7 @@
    "product": {
     "learnLessonId": "u4-l12",
     "charCards": "晴咬咽嗝旅胃齿骨尾",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "旅晴尾齿胃咬",
     "matchIds": [
      "gu",
      "tun",
@@ -1027,7 +1027,7 @@
    },
    "gaps": {
     "shiziMissingCard": "答应及卷碌嚼吞",
-    "dictationMissing": "旅另睛及卷救命尾齿胃管刚咬",
+    "dictationMissing": "另睛及卷救命管刚",
     "cardNotInTextbook": "晴嗝"
    }
   },
@@ -1131,7 +1131,7 @@
    "product": {
     "learnLessonId": "u5-l14",
     "charCards": "鹦鹉舱啦衔搭披摇捕停",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "搭披摇停捕",
     "matchIds": [
      "cang",
      "xian",
@@ -1169,7 +1169,7 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "搭亲祖披摇停羽翠蓝静悄吞捕",
+    "dictationMissing": "亲祖羽翠蓝静悄吞",
     "cardNotInTextbook": ""
    }
   },
@@ -1198,7 +1198,7 @@
    "product": {
     "learnLessonId": "u5-l15",
     "charCards": "蒲英茸拢脸钓察劲喜",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "蒲英劲脸钓察拢喜",
     "matchIds": [
      "pu",
      "shua",
@@ -1235,7 +1235,7 @@
    },
    "gaps": {
     "shiziMissingCard": "耍欠",
-    "dictationMissing": "蒲英盛耍使劲脸欠朝钓察拢喜",
+    "dictationMissing": "盛耍使欠朝",
     "cardNotInTextbook": ""
    }
   },
@@ -1269,7 +1269,7 @@
    "product": {
     "learnLessonId": "u6-l16",
     "charCards": "饶优崖参懒威武插栖厚",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "优厚",
     "matchIds": [
      "lan",
      "cha",
@@ -1301,7 +1301,7 @@
    },
    "gaps": {
     "shiziMissingCard": "划粪辈",
-    "dictationMissing": "景优淡浅底岩鹿划布茂密厚料",
+    "dictationMissing": "景淡浅底岩鹿划布茂密料",
     "cardNotInTextbook": ""
    }
   },
@@ -1336,7 +1336,7 @@
    "product": {
     "learnLessonId": "u6-l17",
     "charCards": "滨胳臂滩睬载逢棕帆渔",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "滨棕帆渔",
     "matchIds": [
      "tan",
      "bi",
@@ -1371,7 +1371,7 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "滨棕帆灰跟渔壳睬院透除踩",
+    "dictationMissing": "灰跟壳睬院透除踩",
     "cardNotInTextbook": ""
    }
   },
@@ -1405,7 +1405,7 @@
    "product": {
     "learnLessonId": "u6-l18",
     "charCards": "兴融侧欣封浸乳梢宿含",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "封",
     "matchIds": [
      "rong",
      "jin"
@@ -1434,7 +1434,7 @@
    },
    "gaps": {
     "shiziMissingCard": "舍药眠",
-    "dictationMissing": "抽封严挡坛显苍药材软刮捉",
+    "dictationMissing": "抽严挡坛显苍药材软刮捉",
     "cardNotInTextbook": "含"
    }
   },
@@ -1495,7 +1495,7 @@
    "product": {
     "learnLessonId": "u7-l20",
     "charCards": "返苔亦抹宜望断楚至岸",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "返望断楚至岸亦抹宜",
     "matchIds": [
      "fan",
      "tai",
@@ -1531,7 +1531,7 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "返望断楚至岸孤饮亦欲抹宜",
+    "dictationMissing": "孤饮欲",
     "cardNotInTextbook": ""
    }
   },
@@ -1565,7 +1565,7 @@
    "product": {
     "learnLessonId": "u7-l21",
     "charCards": "妙奏呢喃激伟充击器汇",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "妙奏充器汇",
     "matchIds": [
      "miao",
      "zou",
@@ -1601,7 +1601,7 @@
    },
    "gaps": {
     "shiziMissingCard": "哩",
-    "dictationMissing": "妙奏琴柔感充威器汇鸣塘",
+    "dictationMissing": "琴柔感威鸣塘",
     "cardNotInTextbook": ""
    }
   },
@@ -1636,7 +1636,7 @@
    "product": {
     "learnLessonId": "u7-l22",
     "charCards": "麻旋序贝姿萝超凡俗奥",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "序姿奥",
     "matchIds": [
      "xuan",
      "su"
@@ -1668,7 +1668,7 @@
    },
    "gaps": {
     "shiziMissingCard": "贞笋秘",
-    "dictationMissing": "虾昆仅序荣枯姿态刺梨部奥秘",
+    "dictationMissing": "虾昆仅荣枯态刺梨部秘",
     "cardNotInTextbook": "贝萝"
    }
   },
@@ -1712,7 +1712,7 @@
    "product": {
     "learnLessonId": "u8-l23",
     "charCards": "司皆弃登跌持击",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "司登跌皆弃持击",
     "matchIds": [
      "si",
      "jie",
@@ -1740,7 +1740,7 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "司登跌皆弃持击",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
@@ -1776,7 +1776,7 @@
    "product": {
     "learnLessonId": "u8-l24",
     "charCards": "差均资欧洲授项验耐励",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "差均",
     "matchIds": [
      "yu",
      "ou",
@@ -1807,7 +1807,7 @@
    },
    "gaps": {
     "shiziMissingCard": "裕构",
-    "dictationMissing": "念差考试均退努单留度奋",
+    "dictationMissing": "念考试退努单留度奋",
     "cardNotInTextbook": ""
    }
   },
@@ -1840,7 +1840,7 @@
    "product": {
     "learnLessonId": "u8-l25",
     "charCards": "棒伤陆血取盘匆医迅速",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "棒伤陆血取盘匆医迅速",
     "matchIds": [
      "bang",
      "xun",
@@ -1872,7 +1872,7 @@
    },
    "gaps": {
     "shiziMissingCard": "大硝危险势瓦帘担夺秒",
-    "dictationMissing": "棒伤陆血取盘匆医迅速夺秒",
+    "dictationMissing": "夺秒",
     "cardNotInTextbook": ""
    }
   },

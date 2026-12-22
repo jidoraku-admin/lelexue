@@ -147,15 +147,13 @@ class _Unit01PageState extends State<Unit01Page> {
     if (!widget.showConcepts || _index >= _base.length) return;
     final item = _base[_index];
     if (item.game == 'observe_choice') {
-      // MA-04-i：k002 并排计数、k005 遮挡、k006 六个面，各自答题前播一次。
+      // MA-04-i：k006 六个面（MA-69：并排计数、遮挡已移出本册），各自答题前播一次。
       final uc = unitConceptForItem(item.id);
-      // 这三段是第 1 单元「观察物体」的动画，其他单元的同号知识点不播（MA-44-a）。
+      // 这一段是第 1 单元「观察物体」的动画，其他单元的同号知识点不播（MA-44-a）。
       final isUnit1 = widget.spec?.viewpointConcepts ?? true;
       final kind = (uc != null || !isUnit1)
           ? null
           : switch (item.id.split('.').last) {
-              'k002' => ConceptKind.frontCount,
-              'k005' => ConceptKind.occlusion,
               'k006' => ConceptKind.cubeFaces,
               _ => null,
             };

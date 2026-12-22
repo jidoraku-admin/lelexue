@@ -17,7 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'lesson_nav.dart';
 
-// 与 hub 打包的资源同一文件，确保 k004–k006 能经入口进入。
+// 与 hub 打包的资源同一文件，确保 k004、k006 能经入口进入。
 final _source = File('assets/pep/g3a/data/math-g3-unit01-items.json')
     .readAsStringSync();
 
@@ -61,8 +61,8 @@ void main() {
     await tester.pumpAndSettle();
 
     final prompts = <String>[];
-    // 第 1 单元 3 课：10、15、5 题；做完一课回课列表再进下一课。
-    for (final (lesson, count) in [(1, 10), (2, 15), (3, 5)]) {
+    // 第 1 单元 3 课：5、10、5 题（MA-69 移出 k002、k005 后）；做完一课回课列表再进下一课。
+    for (final (lesson, count) in [(1, 5), (2, 10), (3, 5)]) {
       await enterLessonStep(tester, 1, lesson);
       // 答错的题会放到本组末尾再来一次（MA-46-b），所以按「是否出现小结」循环。
       var guard = 0;
@@ -75,7 +75,7 @@ void main() {
         );
         await tester.tap(option.first);
         await tester.pump();
-        // 第 15、30 题会升级，升级页播完（或被跳过）再继续。
+        // 升级题，升级页播完（或被跳过）再继续。
         await tester.pumpAndSettle();
         await tapNext(tester);
         // 下一题前可能先播概念动画，等其播完再继续。
@@ -89,11 +89,11 @@ void main() {
     }
     final items = parseUnit01Items(_source);
     final p2 = items.where((e) => RegExp(r'k00[4-6]$').hasMatch(e.id));
-    expect(p2.length, 15);
+    expect(p2.length, 10);
     for (final item in p2) {
       expect(prompts, contains(item.prompt));
     }
-    expect(prompts.toSet().length, 30);
+    expect(prompts.toSet().length, 20);
   });
 
   testWidgets('hub 入口按包路径读取第 1 单元资源（#191 修正）', (tester) async {
