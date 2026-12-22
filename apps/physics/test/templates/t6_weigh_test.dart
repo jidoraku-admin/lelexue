@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/templates/t3_gauge/t3_gauge.dart';
 import 'package:lelexue_physics/templates/t6_weigh/t6_weigh.dart';
 import 'package:lelexue_physics/templates/t6_weigh/t6_weigh_page.dart';
+import 'package:lelexue_physics/templates/template_checks.dart';
 import 'package:lelexue_physics/templates/template_common.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -201,6 +202,72 @@ void main() {
     await tapKey(t, 'w-again');
     expect(find.byKey(const Key('w-goal')), findsOneWidget);
     expect(done.length, 1);
+  });
+
+  Future<void> reachFinished(WidgetTester t, Widget w) async {
+    tall(t);
+    await t.pumpWidget(w);
+    await weigh(t, [1, 3, 4, 5, 6], 2);
+    await tapKey(t, 'w-record');
+    await tapKey(t, 'w-put');
+    await tapKey(t, 'w-v0-m10');
+    await tapKey(t, 'w-v0-m10');
+    for (var i = 0; i < 15; i++) {
+      await tapKey(t, 'w-v1-m1');
+    }
+    await tapKey(t, 'w-vcheck');
+    await t.enterText(find.byKey(const Key('w-rho')), '7.9');
+    await tapKey(t, 'w-rcheck');
+    await tapKey(t, 'w-real');
+    await tapKey(t, 'w-next');
+    expect(find.byKey(const Key('w-finished')), findsOneWidget);
+  }
+
+  testWidgets('过关考验：结算处接 TemplateChecks，答完只上报一次', (t) async {
+    final bank = File(
+      'assets/pep/g8a/data/ch06-mass-density.json',
+    ).readAsStringSync();
+    final mapping = File(
+      'assets/pep/g8a/data/check_mapping.json',
+    ).readAsStringSync();
+    var passed = 0;
+    await reachFinished(
+      t,
+      MaterialApp(
+        home: T6WeighPage(
+          sceneId: 'w2',
+          source: src,
+          tableSource: tableSrc,
+          check: const CheckSpec(
+            bankId: 'ch06-mass-density',
+            count: 2,
+            knowledgeIds: [],
+          ),
+          checkSource: bank,
+          checkMappingSource: mapping,
+          onCheckPassed: () => passed++,
+        ),
+      ),
+    );
+    var guard = 0;
+    while (find.byKey(const Key('checks-passed')).evaluate().isEmpty &&
+        guard++ < 8) {
+      await t.ensureVisible(find.byKey(const Key('checks-option-0')));
+      await t.tap(find.byKey(const Key('checks-option-0')));
+      await t.pump();
+      await t.ensureVisible(find.byKey(const Key('checks-next')));
+      await t.tap(find.byKey(const Key('checks-next')));
+      await t.pump(const Duration(milliseconds: 300));
+    }
+    expect(find.byKey(const Key('checks-passed')), findsOneWidget);
+    expect(passed, 1);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('不传 check：结算页没有过关考验', (t) async {
+    await reachFinished(t, host(sceneId: 'w2'));
+    expect(find.byKey(const Key('checks-prompt')), findsNothing);
+    await t.pumpWidget(const SizedBox());
   });
 
   testWidgets('砝码加多了：横梁偏右并提示；可撤回、可全部拿下', (t) async {

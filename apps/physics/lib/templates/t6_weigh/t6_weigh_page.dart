@@ -9,6 +9,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../core/physics_assets.dart';
 import '../t3_gauge/t3_gauge.dart';
+import '../template_checks.dart';
 import '../template_common.dart';
 import 't6_weigh.dart';
 
@@ -259,7 +260,19 @@ class T6WeighPage extends StatefulWidget {
     this.onDone,
     this.source,
     this.tableSource,
+    this.check,
+    this.onCheckPassed,
+    this.checkSource,
+    this.checkMappingSource,
   });
+
+  /// 过关考验（R10）：给出则一组结束后在结算处接 2–3 道题；为空保持原流程。
+  final CheckSpec? check;
+  final VoidCallback? onCheckPassed;
+
+  /// 测试注入：考验题库与映射 JSON。
+  final String? checkSource;
+  final String? checkMappingSource;
 
   final String? sceneId;
   final TemplateMode mode;
@@ -879,6 +892,16 @@ class _T6WeighPageState extends State<T6WeighPage> {
         padding: const EdgeInsets.all(16),
         children: [
           Text(d.text('finished', {'n': _hits}), key: const Key('w-finished')),
+          if (widget.check != null)
+            SizedBox(
+              height: 420,
+              child: TemplateChecks(
+                spec: widget.check!,
+                onPassed: widget.onCheckPassed ?? () {},
+                source: widget.checkSource,
+                mappingSource: widget.checkMappingSource,
+              ),
+            ),
           const SizedBox(height: 12),
           LxButton.primary(
             key: const Key('w-again'),
