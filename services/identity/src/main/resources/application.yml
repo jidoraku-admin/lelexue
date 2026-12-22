@@ -6,6 +6,9 @@ spring:
     url: ${IDENTITY_DB_URL:jdbc:mysql://localhost:3306/identity}
     username: ${IDENTITY_DB_USER:identity}
     password: ${IDENTITY_DB_PASSWORD:}
+    hikari:
+      # 每服务连接池上限不超过 10（S-68-d）；可用环境变量下调，不建议上调
+      maximum-pool-size: ${IDENTITY_DB_POOL_MAX:10}
   flyway:
     enabled: true
 
