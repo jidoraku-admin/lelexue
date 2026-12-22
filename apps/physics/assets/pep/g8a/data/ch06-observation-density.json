@@ -39,31 +39,31 @@
     },
     {
       "id": "ch06-sort-brine", "stars": 3, "shuffleSeed": 6032, "mode": "linear",
-      "story": "再测一杯盐水的密度，请排出步骤。烧杯、量筒轻拿轻放。",
+      "story": "再测一杯盐水的密度，请按课本步骤排序。烧杯、量筒轻拿轻放。",
       "items": [
         {"id": "level", "label": "把天平放平并调平", "hint": "先做准备。"},
-        {"id": "m1", "label": "称出空烧杯的质量 m1", "hint": "要得到盐水质量，须先知道杯子多重。"},
-        {"id": "m2", "label": "倒入盐水，称出总质量 m2", "hint": "在倒入量筒之前称。"},
-        {"id": "v", "label": "把盐水倒入量筒，读出体积 V", "hint": "质量称完之后才倒入量筒。"},
-        {"id": "calc", "label": "计算 ρ =（m2 − m1）/ V", "hint": "读数都有了才能算。"},
+        {"id": "m1", "label": "称出烧杯和盐水的总质量 m1", "hint": "先称带盐水的杯子。"},
+        {"id": "v", "label": "把一部分盐水倒入量筒，读出体积 V", "hint": "倒出之后杯里还剩一些盐水。"},
+        {"id": "m2", "label": "称出烧杯和剩余盐水的质量 m2", "hint": "m1 减 m2 就是倒入量筒的那部分盐水的质量。"},
+        {"id": "calc", "label": "计算 ρ =（m1 − m2）/ V", "hint": "读数都有了才能算。"},
         {"id": "tidy", "label": "整理器材", "hint": "最后一步。"}
       ],
-      "expectedOrder": ["level", "m1", "m2", "v", "calc", "tidy"],
+      "expectedOrder": ["level", "m1", "v", "m2", "calc", "tidy"],
       "groups": [],
-      "reading": {"m1": 30, "m2": 66, "v": 30}
+      "reading": {"m1": 72, "m2": 36, "v": 30}
     },
     {
       "id": "ch06-sort-brine-less-error", "stars": 3, "shuffleSeed": 6033, "mode": "linear",
       "story": "小明想减小盐水倒入量筒时烧杯壁残留带来的误差，请排出误差更小的做法。",
       "items": [
-        {"id": "m2", "label": "称出烧杯和盐水的总质量 m2", "hint": "先称带盐水的杯子。"},
+        {"id": "m1", "label": "称出烧杯和盐水的总质量 m1", "hint": "先称带盐水的杯子。"},
         {"id": "v", "label": "把盐水倒入量筒，读出体积 V", "hint": "倒出之后杯里还留有一点盐水。"},
-        {"id": "m1", "label": "称出倒出后剩余烧杯的质量 m1", "hint": "杯壁残留的盐水也要一起称进去。"},
-        {"id": "calc", "label": "计算 ρ =（m2 − m1）/ V", "hint": "最后计算。"}
+        {"id": "m2", "label": "称出烧杯和剩余盐水的质量 m2", "hint": "杯壁残留的盐水也要一起称进去。"},
+        {"id": "calc", "label": "计算 ρ =（m1 − m2）/ V", "hint": "最后计算。"}
       ],
-      "expectedOrder": ["m2", "v", "m1", "calc"],
+      "expectedOrder": ["m1", "v", "m2", "calc"],
       "groups": [],
-      "reading": {"m1": 36, "m2": 72, "v": 30}
+      "reading": {"m1": 72, "m2": 36, "v": 30}
     }
   ]
 }

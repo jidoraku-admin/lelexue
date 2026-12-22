@@ -41,7 +41,7 @@
       {
         "id": "math.g3.v1.u05.k005",
         "name": "角的认识：顶点、两条边与符号 ∠",
-        "pages": "65、66",
+        "pages": "66",
         "game": "observe_choice",
         "level": 1,
         "validation": "pending"
@@ -57,7 +57,7 @@
       {
         "id": "math.g3.v1.u05.k007",
         "name": "锐角与钝角：与直角比大小",
-        "pages": "69、71",
+        "pages": "68",
         "game": "observe_choice",
         "level": 1,
         "validation": "pending"
