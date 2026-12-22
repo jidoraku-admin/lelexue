@@ -13,6 +13,8 @@ import '../ch03_melting_observation_page.dart';
 import '../ch04_mirror_image_observation.dart';
 import '../ch04_mirror_image_observation_page.dart';
 import '../ch04_reflection_observation.dart';
+import '../ch04_refraction_observation.dart';
+import 'learn_sim_refraction.dart';
 import '../ch04_reflection_observation_page.dart';
 import '../ch04_straight_light_observation.dart';
 import '../ch04_straight_light_observation_page.dart';
@@ -46,6 +48,7 @@ const Set<String> kLearnSimImplemented = {
   'ch04_straight',
   'ch04_reflection',
   'ch04_mirror',
+  'ch04_refraction',
 };
 
 const List<String> learnSimTextKeys = ['simPlaceholder', 'simLoadFailed'];
@@ -191,6 +194,12 @@ class _LearnSimLoader extends StatelessWidget {
                   file: e.dataFile,
                   failText: reg.texts['simLoadFailed']!,
                 )
+              : e.pageKind == 'ch04_refraction'
+              ? _EmbeddedRefraction(
+                  file: e.dataFile,
+                  hint: reg.texts[e.hintKey] ?? '',
+                  failText: reg.texts['simLoadFailed']!,
+                )
               : e.pageKind == 'ch04_straight'
               ? _EmbeddedStraight(
                   file: e.dataFile,
@@ -292,6 +301,30 @@ class _EmbeddedMirror extends StatelessWidget {
         final d = snap.data;
         if (d == null) return const Center(child: CircularProgressIndicator());
         return Ch04MirrorImageObservationPage(data: d, embedded: true);
+      },
+    );
+  }
+}
+
+class _EmbeddedRefraction extends StatelessWidget {
+  const _EmbeddedRefraction({
+    required this.file,
+    required this.hint,
+    required this.failText,
+  });
+  final String file;
+  final String hint;
+  final String failText;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<RefractionData>(
+      future: loadPhysicsString(physicsData(file)).then(parseRefractionData),
+      builder: (context, snap) {
+        if (snap.hasError) return LxEmptyState(message: failText);
+        final d = snap.data;
+        if (d == null) return const Center(child: CircularProgressIndicator());
+        return LearnRefractionSim(data: d, hint: hint);
       },
     );
   }
