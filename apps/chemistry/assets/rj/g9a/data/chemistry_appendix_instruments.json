@@ -1,0 +1,14 @@
+{
+  "source": "人教版九年级上册附录Ⅰ「初中化学实验室常用仪器」（P190–P191，书页 183–184）；概括自写，不含课本原文、图片（0003/0012）；依据 docs/data/chemistry-g9a-appendix-summary.md",
+  "authored_by": "ai",
+  "kind": "appendix_instruments",
+  "instruments": [
+    {"id": "tube", "name": "试管", "use": "少量试剂的反应容器，常温或加热都能用", "caution": "加热后不能骤冷，防止炸裂", "page": "P190"},
+    {"id": "beaker", "name": "烧杯", "use": "配制溶液和较大量试剂的反应容器，常温或加热都能用", "caution": "加热时垫陶土网（教材附录用语），使受热均匀", "page": "P190"},
+    {"id": "cylinder", "name": "量筒", "use": "量度液体体积", "caution": "不能加热，不能当反应容器", "page": "P190"},
+    {"id": "gasjar", "name": "集气瓶", "use": "收集或储存少量气体", "caution": "不能加热", "page": "P190"},
+    {"id": "dropper_bottle", "name": "滴瓶", "use": "储存少量液体试剂，取用时用配套滴管", "caution": "滴管不要混用，用后放回原瓶", "page": "P191"},
+    {"id": "stand", "name": "铁架台", "use": "固定和支持各种仪器，常用于过滤、加热等操作", "caution": "夹持要牢固，重心要稳", "page": "P191"},
+    {"id": "funnel", "name": "漏斗", "use": "做过滤器，或做加料器把液体注入小口容器", "caution": "过滤时滤纸边缘低于漏斗边缘，液面低于滤纸边缘，管口紧靠接收容器内壁", "page": "P191"}
+  ]
+}
