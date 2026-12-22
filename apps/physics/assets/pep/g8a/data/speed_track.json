@@ -1,0 +1,39 @@
+{
+  "id": "speed_track",
+  "groupSize": 5,
+  "texts": {
+    "pageTitle": "赛道测速场",
+    "goal": "把终点旗拖到 {target} m 处，从停表和赛道读出路程与时间，算出小车这一段的平均速度。",
+    "tierBasic": "基础：小车匀速",
+    "tierStandard": "标准：小车越跑越快",
+    "tierAdvanced": "提高：路程和时间数字更大",
+    "dragHint": "左右拖动终点旗，它会停在最近的计时点上。",
+    "readout": "旗在 {s} m 处，停表显示 {t} s",
+    "formula": "v = s ÷ t = {s} m ÷ {t} s",
+    "answerLabel": "平均速度（数值 + 单位）",
+    "answerHint": "例如 0.5 m/s",
+    "submit": "就是这个",
+    "tipTarget": "先把终点旗拖到 {target} m 处，再算。",
+    "tipWrongValue": "单位对了，再算一下：路程 ÷ 时间，路程和时间都是从起点量起。",
+    "tipWrongUnit": "这不是速度的单位，试试 m/s 或 km/h。",
+    "tipMissingUnit": "别忘了写单位，例如 m/s。",
+    "tipUnparsable": "请按「数值 单位」的格式写，例如 0.5 m/s。",
+    "tipLowered": "换个简单点的再试试。",
+    "solved": "测准了！平均速度就是总路程除以总时间。",
+    "lesson": "起点到旗之间，路程和时间都量到了，v = s ÷ t。",
+    "finished": "你测准了 {n} 个赛道。",
+    "again": "再来一组",
+    "explain": "旗在 {s} m 处，停表 {t} s，平均速度 {v} m/s。",
+    "loadError": "题目暂时没有加载出来，请稍后再试。"
+  },
+  "scenes": [
+    {"id": "s1", "tier": 0, "targetIndex": 3, "checkpoints": [[0,0],[2,4],[4,8],[6,12],[8,16]]},
+    {"id": "s2", "tier": 0, "targetIndex": 2, "checkpoints": [[0,0],[4,5],[8,10],[12,15]]},
+    {"id": "s3", "tier": 0, "targetIndex": 2, "checkpoints": [[0,0],[6,5],[12,10],[18,15]]},
+    {"id": "s4", "tier": 1, "targetIndex": 3, "checkpoints": [[0,0],[3,4],[8,8],[15,12]]},
+    {"id": "s5", "tier": 1, "targetIndex": 3, "checkpoints": [[0,0],[2,5],[6,10],[12,15]]},
+    {"id": "s6", "tier": 1, "targetIndex": 2, "checkpoints": [[0,0],[4,4],[10,8],[18,12]]},
+    {"id": "s7", "tier": 2, "targetIndex": 2, "checkpoints": [[0,0],[10,2],[30,4],[60,6]]},
+    {"id": "s8", "tier": 2, "targetIndex": 3, "checkpoints": [[0,0],[5,2],[20,5],[40,8]]}
+  ]
+}
