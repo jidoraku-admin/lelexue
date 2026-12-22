@@ -360,7 +360,11 @@
       ],
       "steps": [
         {
-          "type": "levels"
+          "type": "page",
+          "page": "t2_camera_studio",
+          "lesson": 3,
+          "label": "摄影棚：透镜与凸透镜成像、生活中的透镜",
+          "key": "entry-ch05-camera-studio"
         },
         {
           "type": "page",
