@@ -217,6 +217,18 @@ class _Unit01PageState extends State<Unit01Page> {
     });
   }
 
+  void _restartGroup() {
+    setState(() {
+      _retry.clear();
+      _index = 0;
+      _feedback = null;
+      _guide = ShishiState.idle;
+      _solved = false;
+      _recorded = false;
+      _maybeConcept();
+    });
+  }
+
   List<Unit01Item> get _items => [
     ..._base,
     ..._retry.where((i) => _applyPhase == widget.applyItems.contains(i)),
@@ -336,39 +348,51 @@ class _Unit01PageState extends State<Unit01Page> {
           ),
         );
       }
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！'),
-            const SizedBox(height: 8),
-            Text(
-              '本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
-              key: const Key('summary'),
+      // MA-67：结算统一用共通 ResultScaffold（吉祥物、星级、奖励、再来一次）。
+      return Column(
+        children: [
+          Expanded(
+            child: ResultScaffold(
+              mascot: const Mascot(MascotPose.cheer),
+              learnedNames: [
+                for (var i = 1; i <= _learned.length; i++) '知识点 $i',
+              ],
+              rewardLine:
+                  spec.finishText ?? '「${spec.title}」这一轮完成啦，下一站再见！',
+              primaryLabel: '再来一次',
+              onPrimary: _restartGroup,
+              onGrowth: () => Navigator.of(context).maybePop(),
             ),
+          ),
+          Text(
+            '本轮答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
+            key: const Key('summary'),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '本次学会了 ${_learned.length} 个知识点',
+            key: const Key('learned-summary'),
+          ),
+          if (_remaining > 0) ...[
             const SizedBox(height: 8),
-            Text(
-              '本次学会了 ${_learned.length} 个知识点',
-              key: const Key('learned-summary'),
+            LxButton.primary(
+              key: const Key('math-next-group'),
+              onPressed: _nextGroup,
+              label: '再来一组（还剩 $_remaining 题，随时可停）',
+              expand: false,
             ),
-            if (_remaining > 0) ...[
-              const SizedBox(height: 16),
-              LxButton.primary(
-                key: const Key('math-next-group'),
-                onPressed: _nextGroup,
-                label: '再来一组（还剩 $_remaining 题，随时可停）',
-              ),
-            ],
-            if (widget.applyItems.isNotEmpty) ...[
-              const SizedBox(height: 16),
-              LxButton.secondary(
-                key: const Key('math-apply-start'),
-                onPressed: _startApply,
-                label: '应用挑战（2★，${widget.applyItems.length} 题）',
-              ),
-            ],
           ],
-        ),
+          if (widget.applyItems.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            LxButton.secondary(
+              key: const Key('math-apply-start'),
+              onPressed: _startApply,
+              label: '应用挑战（2★，${widget.applyItems.length} 题）',
+              expand: false,
+            ),
+          ],
+          const SizedBox(height: 12),
+        ],
       );
     }
     final unitConcept = _unitConcept;
