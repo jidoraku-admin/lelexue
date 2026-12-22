@@ -149,6 +149,14 @@
           ]
         },
         {
+          "type": "pattern",
+          "text": "chant 里数着数问年龄：How old are you? I'm five years old. 数字 one 到 five 顺着数。",
+          "words": [
+            "old",
+            "five"
+          ]
+        },
+        {
           "type": "check",
           "text": "小检查：选一选。",
           "check": {
@@ -167,7 +175,8 @@
         "o'clock 是几点钟。",
         "cut 切，eat 吃，cake 蛋糕。",
         "It's seven o'clock.",
-        "Happy birthday! 生日快乐。"
+        "Happy birthday! 生日快乐。",
+        "chant：How old are you?"
       ]
     }
   ]

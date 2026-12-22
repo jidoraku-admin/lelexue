@@ -201,7 +201,7 @@
         "smile": [
          "english.g3.pep.u01.ch009",
          "english.g3.pep.u01.ch011",
-         "english.g3.pep.u01.cd004"
+         "english.g3.pep.u01.ch014"
         ],
         "listen": [
          "english.g3.pep.u01.ch009",
@@ -231,16 +231,25 @@
         "friend",
         "good"
        ],
-       "study": {},
+       "study": {
+        "friend": [
+         "u1-c"
+        ],
+        "good": [
+         "u1-c"
+        ]
+       },
        "practice": {
         "friend": [
+         "english.g3.pep.u01.ch013",
          "english.g3.pep.u01.cd004"
         ],
         "good": [
+         "english.g3.pep.u01.ch013",
          "english.g3.pep.u01.lc006"
         ]
        },
-       "status": "gap"
+       "status": "covered"
       }
      ]
     },
@@ -1156,8 +1165,8 @@
         ],
         "grape": [
          "english.g3.pep.u04.ch004",
-         "english.g3.pep.u04.cd002",
-         "english.g3.pep.u04.tr002"
+         "english.g3.pep.u04.ch016",
+         "english.g3.pep.u04.cd002"
         ],
         "orange": [
          "english.g3.pep.u04.cd002",
@@ -1579,7 +1588,7 @@
         "white": [
          "english.g3.pep.u05.ch002",
          "english.g3.pep.u05.ch012",
-         "english.g3.pep.u05.jp001"
+         "english.g3.pep.u05.ch014"
         ],
         "black": [
          "english.g3.pep.u05.ch002",
@@ -1674,11 +1683,13 @@
        ],
        "study": {
         "How old are you": [
-         "u6-a"
+         "u6-a",
+         "u6-c"
         ],
         "years old": [
          "u6-a",
-         "u6-b"
+         "u6-b",
+         "u6-c"
         ]
        },
        "practice": {
@@ -1709,7 +1720,8 @@
        ],
        "study": {
         "one": [
-         "u6-a"
+         "u6-a",
+         "u6-c"
         ],
         "two": [
          "u6-a",
@@ -1723,7 +1735,8 @@
          "u6-a"
         ],
         "five": [
-         "u6-a"
+         "u6-a",
+         "u6-c"
         ]
        },
        "practice": {

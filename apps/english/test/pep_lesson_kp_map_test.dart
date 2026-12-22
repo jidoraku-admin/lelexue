@@ -18,7 +18,6 @@ void main() {
     'en.g3a.u01.a.body-words',
     'en.g3a.u01.a.letters-a-d',
     'en.g3a.u01.b.share-thanks',
-    'en.g3a.u01.b.start-to-read',
     'en.g3a.u01.c.project-self',
     'en.g3a.u01.r.reading',
     'en.g3a.u02.a.greet-chant',

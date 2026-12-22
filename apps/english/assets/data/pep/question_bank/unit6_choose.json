@@ -823,6 +823,84 @@
       "status": "draft",
       "validation": "not_checked",
       "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch022",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k001"
+      ],
+      "level": 2,
+      "difficulty": 3,
+      "stem": {
+        "text": "chant 里问 How old are you? 你五岁，应该答："
+      },
+      "options": [
+        {
+          "text": "I'm five years old."
+        },
+        {
+          "text": "It's five o'clock."
+        },
+        {
+          "text": "I have five."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "问年龄答 I'm ___ years old."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json chant 句型（EN-T-339，不抄歌词）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch023",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k001"
+      ],
+      "level": 2,
+      "difficulty": 3,
+      "stem": {
+        "text": "how old 是用来问："
+      },
+      "options": [
+        {
+          "text": "年龄"
+        },
+        {
+          "text": "颜色"
+        },
+        {
+          "text": "时间"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "How old are you? 问的是你几岁。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json chant 句型（EN-T-339，不抄歌词）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
     }
   ]
 }

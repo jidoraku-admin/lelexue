@@ -472,6 +472,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u05.ch013",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "chant 里有人指着黑板问 What colour is it? 应该答："
+   },
+   "options": [
+    {
+     "text": "It's black."
+    },
+    {
+     "text": "I'm black."
+    },
+    {
+     "text": "Yes, I do."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "回答颜色用 It's ___."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json chant 句型（EN-T-339，不抄歌词）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u05.ch014",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k001"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "想把 What colour is it? 说成答句，句型是："
+   },
+   "options": [
+    {
+     "text": "It's white."
+    },
+    {
+     "text": "Do you like white?"
+    },
+    {
+     "text": "How old are you?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "颜色问句用 It's ___. 来答。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json chant 句型（EN-T-339，不抄歌词）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }

@@ -42,12 +42,14 @@
         {"type": "scene", "text": "灯灯和阿圆要把彩虹画下来，一边画一边把颜色说给大家听。"},
         {"type": "vocab", "text": "回忆一下：blue、black、white、orange、pink。", "words": ["blue", "black", "white", "orange", "pink"]},
         {"type": "pattern", "text": "先问 What colour is it? 再答 It's ___. 最后说 I like ___.", "words": ["what", "like"]},
+        {"type": "pattern", "text": "chant 里一边指颜色一边问答：What colour is it? It's blue. 换成 black、white 也一样。", "words": ["blue", "black"]},
         {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "下面哪一个是颜色的名字？", "options": ["orange", "bus", "ball"], "answer": 0, "replayScreen": 1}}
       ],
       "keyPoints": [
         "先问 What colour is it?",
         "再答 It's ___.",
-        "最后说喜欢 I like ___."
+        "最后说喜欢 I like ___.",
+        "chant：What colour is it?"
       ]
     }
   ]
