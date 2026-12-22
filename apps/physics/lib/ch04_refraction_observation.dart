@@ -1,5 +1,5 @@
 // 第四章「光的折射」观测关（PH-405）：先预测偏折方向，再拖拽拼光路。
-// 框架（DragBuild）不判断物理含义；偏折方向由折射率数据推出，判定函数在此。
+// 框架（DragBuild）不判断物理含义；偏折方向由介质数据推出，判定函数在此。
 import 'dart:convert';
 
 import 'package:shared/game_kit/game_kit.dart';
@@ -91,7 +91,7 @@ class RefractionData {
     return t;
   }
 
-  /// 偏折方向由折射率推出：进入折射率更大的介质向法线偏折，反之远离。
+  /// 偏折方向由介质数据推出：光从空气斜射入水或玻璃向法线偏折，反之远离。
   String bendFor(String from, String to) {
     final a = indices[from]!;
     final b = indices[to]!;

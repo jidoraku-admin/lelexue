@@ -28,7 +28,7 @@ void main() {
     expect(unit['edition'], 'pep');
     expect(unit['volume'], 'g3a');
     expect(unit['unit'], 'Unit 3');
-    expect(unit['title'], 'Animals');
+    expect(unit['title'], 'Our animal friends');
     expect((unit['source'] as String).trim(), isNotEmpty);
     expect(['ai', 'human'], contains(unit['authored_by']));
     expect(unit['source'], isNot(contains('source-texts')));
