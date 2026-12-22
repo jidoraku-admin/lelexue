@@ -29,8 +29,9 @@ class Ch03WorkshopKitchenPage extends StatefulWidget {
 enum _Phase { intro, sort, build, predict, test, summary, done }
 
 class _Ch03WorkshopKitchenPageState extends State<Ch03WorkshopKitchenPage> {
-  String get _title =>
-      '${PhysicsCatalog.current.unit(3).title}${_data == null ? '' : '$hubTitleJoiner${_data!.text('workshopTitle')}'}';
+  String get _title => _data == null
+      ? PhysicsCatalog.current.unit(3).title
+      : _data!.text('workshopTitle');
   KitchenData? _data;
   Object? _error;
   _Phase _phase = _Phase.intro;

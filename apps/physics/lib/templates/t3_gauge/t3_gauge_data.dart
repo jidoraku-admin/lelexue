@@ -15,7 +15,6 @@ const t3TextKeys = [
   'zoomOn',
   'zoomOff',
   'baseLabel',
-  'estimateLabel',
   'readout',
   'submit',
   'tipBetween',

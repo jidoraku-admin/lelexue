@@ -68,18 +68,18 @@
       "sets": [
         {
           "id": "u4-s1",
-          "title": "自然里的 a 和 an",
+          "title": "水果篮和植物需要篮",
           "groups": [
-            { "id": "a", "label": "a" },
-            { "id": "an", "label": "an" }
+            { "id": "fruit", "label": "水果" },
+            { "id": "need", "label": "植物需要" }
           ],
           "items": [
-            { "id": "tree", "word": "tree", "group": "a", "hint": "tree 以辅音 /t/ 开头，用 a。", "zh": "树" },
-            { "id": "apple", "word": "apple", "group": "an", "hint": "apple 以元音 /æ/ 开头，用 an。", "zh": "苹果" },
-            { "id": "flower", "word": "flower", "group": "a", "hint": "flower 以辅音 /f/ 开头，用 a。", "zh": "花" },
-            { "id": "egg", "word": "egg", "group": "an", "hint": "egg 以元音 /e/ 开头，用 an。", "zh": "蛋" },
-            { "id": "leaf", "word": "leaf", "group": "a", "hint": "leaf 以辅音 /l/ 开头，用 a。", "zh": "叶子" },
-            { "id": "onion", "word": "onion", "group": "an", "hint": "onion 以元音 /ʌ/ 开头，用 an。", "zh": "洋葱" }
+            { "id": "apple", "word": "apple", "group": "fruit", "hint": "apple 苹果是水果。", "zh": "苹果" },
+            { "id": "air", "word": "air", "group": "need", "hint": "植物需要 air 空气。", "zh": "空气" },
+            { "id": "banana", "word": "banana", "group": "fruit", "hint": "banana 香蕉是水果。", "zh": "香蕉" },
+            { "id": "water", "word": "water", "group": "need", "hint": "植物需要 water 水。", "zh": "水" },
+            { "id": "grape", "word": "grape", "group": "fruit", "hint": "grape 葡萄是水果。", "zh": "葡萄" },
+            { "id": "sun", "word": "sun", "group": "need", "hint": "植物需要 sun 太阳。", "zh": "太阳" }
           ]
         }
       ]

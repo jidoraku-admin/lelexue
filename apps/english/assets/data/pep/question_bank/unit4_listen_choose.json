@@ -14,18 +14,18 @@
    "level": 1,
    "difficulty": 1,
    "stem": {
-    "audio": "tree",
+    "audio": "orange",
     "text": "听一听，这是什么？"
    },
    "options": [
     {
-     "text": "树"
+     "text": "橙子"
     },
     {
-     "text": "花"
+     "text": "苹果"
     },
     {
-     "text": "草"
+     "text": "香蕉"
     }
    ],
    "answer": {
@@ -33,12 +33,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "tree 是树。"
+    "text": "orange 是橙子。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -51,21 +51,21 @@
    "knowledgePoints": [
     "english.g3.pep.u04.k001"
    ],
-   "level": 2,
-   "difficulty": 2,
+   "level": 1,
+   "difficulty": 1,
    "stem": {
-    "audio": "look",
-    "text": "听一听，Look at the ___. 表示什么？"
+    "audio": "apple",
+    "text": "听一听，这是什么？"
    },
    "options": [
     {
-     "text": "看……"
+     "text": "苹果"
     },
     {
-     "text": "听……"
+     "text": "葡萄"
     },
     {
-     "text": "喜欢……"
+     "text": "香蕉"
     }
    ],
    "answer": {
@@ -73,12 +73,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "look at 是看。"
+    "text": "apple 是苹果。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -89,23 +89,23 @@
    "id": "english.g3.pep.u04.lc003",
    "itemType": "listen_choose",
    "knowledgePoints": [
-    "english.g3.pep.u04.k002"
+    "english.g3.pep.u04.k001"
    ],
-   "level": 1,
-   "difficulty": 1,
+   "level": 2,
+   "difficulty": 2,
    "stem": {
-    "audio": "leaf",
-    "text": "听一听，这是什么？"
+    "audio": "Do you like apples?",
+    "text": "听一听，对方在问什么？"
    },
    "options": [
     {
-     "text": "叶子"
+     "text": "你喜欢苹果吗？"
     },
     {
-     "text": "种子"
+     "text": "你喜欢香蕉吗？"
     },
     {
-     "text": "花"
+     "text": "我喜欢苹果。"
     }
    ],
    "answer": {
@@ -113,12 +113,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "leaf 是叶子。"
+    "text": "Do you like apples? 是在问喜不喜欢苹果。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -131,21 +131,18 @@
    "knowledgePoints": [
     "english.g3.pep.u04.k002"
    ],
-   "level": 2,
-   "difficulty": 2,
+   "level": 1,
+   "difficulty": 1,
    "stem": {
-    "audio": "like",
-    "text": "听一听，I like the ___. 表示什么？"
+    "audio": "Yes, I do.",
+    "text": "听一听，这句话是什么意思？"
    },
    "options": [
     {
-     "text": "我喜欢……"
+     "text": "我喜欢"
     },
     {
-     "text": "我看见……"
-    },
-    {
-     "text": "我有……"
+     "text": "我不喜欢"
     }
    ],
    "answer": {
@@ -153,12 +150,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "like 是喜欢。"
+    "text": "Yes, I do. 是肯定回答，表示喜欢。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -169,23 +166,20 @@
    "id": "english.g3.pep.u04.lc005",
    "itemType": "listen_choose",
    "knowledgePoints": [
-    "english.g3.pep.u04.k003"
+    "english.g3.pep.u04.k002"
    ],
-   "level": 1,
-   "difficulty": 1,
+   "level": 2,
+   "difficulty": 2,
    "stem": {
-    "audio": "tall",
-    "text": "听一听，这个词是什么意思？"
+    "audio": "No, I don't.",
+    "text": "听一听，这句话是什么意思？"
    },
    "options": [
     {
-     "text": "高的"
+     "text": "我不喜欢"
     },
     {
-     "text": "矮的"
-    },
-    {
-     "text": "大的"
+     "text": "我喜欢"
     }
    ],
    "answer": {
@@ -193,17 +187,17 @@
     "index": 0
    },
    "explanation": {
-    "text": "tall 是高的。"
+    "text": "No, I don't. 是否定回答，表示不喜欢。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
    "validation": "not_checked",
-   "lesson": 2
+   "lesson": 1
   },
   {
    "id": "english.g3.pep.u04.lc006",
@@ -211,21 +205,21 @@
    "knowledgePoints": [
     "english.g3.pep.u04.k003"
    ],
-   "level": 2,
-   "difficulty": 2,
+   "level": 1,
+   "difficulty": 1,
    "stem": {
-    "audio": "short",
-    "text": "听一听，这个词是什么意思？"
+    "audio": "flower",
+    "text": "听一听，这是什么？"
    },
    "options": [
     {
-     "text": "矮的；短的"
+     "text": "花"
     },
     {
-     "text": "高的"
+     "text": "树"
     },
     {
-     "text": "绿的"
+     "text": "草"
     }
    ],
    "answer": {
@@ -233,12 +227,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "short 是矮的或短的。"
+    "text": "flower 是花。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -249,23 +243,23 @@
    "id": "english.g3.pep.u04.lc007",
    "itemType": "listen_choose",
    "knowledgePoints": [
-    "english.g3.pep.u04.k004"
+    "english.g3.pep.u04.k003"
    ],
-   "level": 1,
-   "difficulty": 1,
+   "level": 2,
+   "difficulty": 3,
    "stem": {
-    "audio": "It's green.",
-    "text": "听一听，这是什么颜色？"
+    "audio": "We can water the flowers.",
+    "text": "听一听，这句话是什么意思？"
    },
    "options": [
     {
-     "text": "绿色"
+     "text": "我们可以给花浇水"
     },
     {
-     "text": "红色"
+     "text": "我们可以给草浇水"
     },
     {
-     "text": "黄色"
+     "text": "我们喜欢花"
     }
    ],
    "answer": {
@@ -273,12 +267,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "green 是绿色。"
+    "text": "water the flowers 是给花浇水。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -291,21 +285,21 @@
    "knowledgePoints": [
     "english.g3.pep.u04.k004"
    ],
-   "level": 2,
-   "difficulty": 2,
+   "level": 1,
+   "difficulty": 1,
    "stem": {
-    "audio": "It's yellow.",
-    "text": "听一听，这是什么颜色？"
+    "audio": "sun",
+    "text": "听一听，这是什么？"
    },
    "options": [
     {
-     "text": "黄色"
+     "text": "太阳"
     },
     {
-     "text": "红色"
+     "text": "水"
     },
     {
-     "text": "绿色"
+     "text": "空气"
     }
    ],
    "answer": {
@@ -313,17 +307,97 @@
     "index": 0
    },
    "explanation": {
-    "text": "yellow 是黄色。"
+    "text": "sun 是太阳。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.lc009",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k004"
+   ],
+   "level": 2,
+   "difficulty": 3,
+   "stem": {
+    "audio": "Plants need air, water and sun.",
+    "text": "听一听，这句话是什么意思？"
+   },
+   "options": [
+    {
+     "text": "植物需要空气、水和阳光"
+    },
+    {
+     "text": "植物喜欢水果"
+    },
+    {
+     "text": "我们可以给花浇水"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Plants need 后面说的是植物需要的东西。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u04.lc010",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u04.k004"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "give",
+    "text": "听一听，这是什么意思？"
+   },
+   "options": [
+    {
+     "text": "给"
+    },
+    {
+     "text": "需要"
+    },
+    {
+     "text": "植物"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "give 是给。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }

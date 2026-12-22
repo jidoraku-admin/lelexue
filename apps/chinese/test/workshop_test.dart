@@ -13,7 +13,6 @@ import 'package:lelexue_chinese/ui/workshop_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/user_id.dart';
 import 'package:shared/progress/progress_store.dart';
-import 'package:shared/widgets/widgets.dart' show LxButton;
 
 import 'toc_fixture.dart';
 import 'volume_paths.dart';
@@ -158,7 +157,7 @@ void main() {
     expect(done, 1);
   });
 
-  testWidgets('入口：集齐知识卡后工坊开放，通关后「闯」灯亮', (t) async {
+  testWidgets('CH-94：汉字工坊入口已下线（教材无偏旁讲法）', (t) async {
     await t.binding.setSurfaceSize(const Size(800, 900));
     addTearDown(() => t.binding.setSurfaceSize(null));
     final storage = InMemoryProgressStorage();
@@ -183,36 +182,6 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lesson-1')));
     await t.pumpAndSettle();
-    await t.scrollUntilVisible(
-      find.byKey(const ValueKey('step-workshop')),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(
-      t.widget<LxButton>(find.byKey(const ValueKey('step-workshop'))).onPressed,
-      isNull,
-    );
-
-    // 集齐本单元全部课的卡。
-    for (final l in _learn().lessons) {
-      await repo.completeStep(1, lessonStepKey(l.lesson, chineseLearnStep));
-    }
-    await t.pumpWidget(app());
-    await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('lesson-1')));
-    await t.pumpAndSettle();
-    await t.scrollUntilVisible(
-      find.byKey(const ValueKey('step-workshop')),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(find.byKey(const ValueKey('step-workshop-todo')), findsOneWidget);
-    await t.tap(find.byKey(const ValueKey('step-workshop')));
-    await t.pumpAndSettle();
-    expect(find.byType(WorkshopPage), findsOneWidget);
-    await _finish(t, WorkshopTier.basic);
-    expect(find.byKey(const ValueKey('workshop-principle')), findsOneWidget);
-    final p = await repo.load(1);
-    expect(p.completedSteps, contains('lesson1.workshop'));
+    expect(find.byKey(const ValueKey('step-workshop')), findsNothing);
   });
 }

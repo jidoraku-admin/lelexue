@@ -1,0 +1,2745 @@
+{
+ "textbook": "人教版九年级化学上册",
+ "page_note": "教材印刷页码；阅读器页码=印刷页码+7",
+ "source": "docs/planning/textbook-alignment/chemistry.md",
+ "kp_count": 191,
+ "experiments": [
+  {
+   "kp": "KP-004",
+   "lesson": "第一单元 课题1 物质的变化和性质",
+   "name": "实验1-1"
+  },
+  {
+   "kp": "KP-012",
+   "lesson": "第一单元 课题1 物质的变化和性质",
+   "name": "实验1-2"
+  },
+  {
+   "kp": "KP-023",
+   "lesson": "第一单元 课题2 化学实验与科学探究",
+   "name": "实验1-4"
+  },
+  {
+   "kp": "KP-029",
+   "lesson": "第一单元 课题2 化学实验与科学探究",
+   "name": "探究"
+  },
+  {
+   "kp": "KP-031",
+   "lesson": "第一单元 课题2 化学实验与科学探究",
+   "name": "探究"
+  },
+  {
+   "kp": "KP-044",
+   "lesson": "第二单元 课题2 氧气",
+   "name": "实验2-1"
+  },
+  {
+   "kp": "KP-045",
+   "lesson": "第二单元 课题2 氧气",
+   "name": "实验2-2"
+  },
+  {
+   "kp": "KP-046",
+   "lesson": "第二单元 课题2 氧气",
+   "name": "实验2-3"
+  },
+  {
+   "kp": "KP-047",
+   "lesson": "第二单元 课题2 氧气",
+   "name": "实验2-4"
+  },
+  {
+   "kp": "KP-052",
+   "lesson": "第二单元 课题3 制取氧气",
+   "name": "实验2-5"
+  },
+  {
+   "kp": "KP-054",
+   "lesson": "第二单元 课题3 制取氧气",
+   "name": "探究"
+  },
+  {
+   "kp": "KP-060",
+   "lesson": "第二单元 实验活动1 氧气的实验室制取与性质",
+   "name": "实验活动1"
+  },
+  {
+   "kp": "KP-061",
+   "lesson": "第二单元 实验活动1 氧气的实验室制取与性质",
+   "name": "实验活动1"
+  },
+  {
+   "kp": "KP-062",
+   "lesson": "第二单元 实验活动1 氧气的实验室制取与性质",
+   "name": "实验活动1"
+  },
+  {
+   "kp": "KP-063",
+   "lesson": "第二单元 实验活动1 氧气的实验室制取与性质",
+   "name": "实验活动1"
+  },
+  {
+   "kp": "KP-065",
+   "lesson": "第三单元 课题1 分子和原子",
+   "name": "实验3-1"
+  },
+  {
+   "kp": "KP-069",
+   "lesson": "第三单元 课题1 分子和原子",
+   "name": "探究"
+  },
+  {
+   "kp": "KP-096",
+   "lesson": "第四单元 课题1 水资源及其利用",
+   "name": "实验4-1"
+  },
+  {
+   "kp": "KP-097",
+   "lesson": "第四单元 课题1 水资源及其利用",
+   "name": "实验4-2"
+  },
+  {
+   "kp": "KP-103",
+   "lesson": "第四单元 课题2 水的组成",
+   "name": "实验4-4"
+  },
+  {
+   "kp": "KP-104",
+   "lesson": "第四单元 课题2 水的组成",
+   "name": "探究"
+  },
+  {
+   "kp": "KP-119",
+   "lesson": "第四单元 课题3 物质组成的表示",
+   "name": "实验活动2"
+  },
+  {
+   "kp": "KP-122",
+   "lesson": "第五单元 课题1 质量守恒定律",
+   "name": "探究"
+  },
+  {
+   "kp": "KP-124",
+   "lesson": "第五单元 课题1 质量守恒定律",
+   "name": "实验5-1"
+  },
+  {
+   "kp": "KP-125",
+   "lesson": "第五单元 课题1 质量守恒定律",
+   "name": "实验5-2"
+  },
+  {
+   "kp": "KP-138",
+   "lesson": "第六单元 课题1 碳单质的多样性",
+   "name": "实验6-1"
+  },
+  {
+   "kp": "KP-142",
+   "lesson": "第六单元 课题1 碳单质的多样性",
+   "name": "实验6-2"
+  },
+  {
+   "kp": "KP-145",
+   "lesson": "第六单元 课题2 碳的氧化物",
+   "name": "实验6-3"
+  },
+  {
+   "kp": "KP-146",
+   "lesson": "第六单元 课题2 碳的氧化物",
+   "name": "实验6-4"
+  },
+  {
+   "kp": "KP-148",
+   "lesson": "第六单元 课题2 碳的氧化物",
+   "name": "实验6-5"
+  },
+  {
+   "kp": "KP-165",
+   "lesson": "第六单元 实验活动3 二氧化碳的实验室制取与性质",
+   "name": "实验活动3"
+  },
+  {
+   "kp": "KP-166",
+   "lesson": "第六单元 实验活动3 二氧化碳的实验室制取与性质",
+   "name": "实验活动3"
+  },
+  {
+   "kp": "KP-167",
+   "lesson": "第六单元 实验活动3 二氧化碳的实验室制取与性质",
+   "name": "实验活动3"
+  },
+  {
+   "kp": "KP-169",
+   "lesson": "第七单元 课题1 燃料的燃烧",
+   "name": "探究"
+  },
+  {
+   "kp": "KP-173",
+   "lesson": "第七单元 课题1 燃料的燃烧",
+   "name": "探究"
+  },
+  {
+   "kp": "KP-179",
+   "lesson": "第七单元 课题1 燃料的燃烧",
+   "name": "实验7-1"
+  },
+  {
+   "kp": "KP-190",
+   "lesson": "第七单元 课题2 化石能源的合理利用",
+   "name": "实验活动4"
+  }
+ ],
+ "lessons": [
+  {
+   "title": "绪论 化学使世界变得更加绚丽多彩",
+   "pages": [
+    1,
+    5
+   ],
+   "kps": [
+    {
+     "id": "KP-001",
+     "page": [
+      1,
+      4
+     ],
+     "text": "化学研究物质组成结构性质转化应用；化学与衣食住行",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-002",
+     "page": 3,
+     "text": "化学发展：古代化学实践、拉瓦锡/道尔顿/阿伏加德罗/门捷列夫",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-003",
+     "page": 4,
+     "text": "我国化学成就、本书栏目说明",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第一单元 课题1 物质的变化和性质",
+   "pages": [
+    8,
+    13
+   ],
+   "kps": [
+    {
+     "id": "KP-004",
+     "page": 8,
+     "text": "实验1-1 水沸腾/石蜡熔化/氢氧化钠+硫酸铜/大理石+盐酸",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-005",
+     "page": 8,
+     "text": "实验图标与安全(护目镜、洗手、用电、排风、热烫、明火、锐器)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-006",
+     "page": 10,
+     "text": "方法导引：实验现象的观察与描述",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-007",
+     "page": 10,
+     "text": "物理变化(没有新物质)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-008",
+     "page": 10,
+     "text": "化学变化=化学反应；有新物质生成；伴随颜色变化/放气/沉淀/能量变化",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-009",
+     "page": 11,
+     "text": "化学变化中同时发生物理变化(蜡烛)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-010",
+     "page": 11,
+     "text": "化学性质",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-011",
+     "page": [
+      11,
+      12
+     ],
+     "text": "物理性质(颜色、气味、硬度、熔点、沸点、密度)；描述性质要注明条件",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-012",
+     "page": 12,
+     "text": "实验1-2 氧气与二氧化碳性质比较",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-013",
+     "page": 12,
+     "text": "性质决定用途",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第一单元 课题2 化学实验与科学探究",
+   "pages": [
+    14,
+    25
+   ],
+   "kps": [
+    {
+     "id": "KP-014",
+     "page": 14,
+     "text": "化学实验室的由来、科学探究的重要场所",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-015",
+     "page": 14,
+     "text": "实验室规则、布局、疏散通道与灭火器材",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-016",
+     "page": 15,
+     "text": "常用化学实验仪器(图1-9、附录Ⅰ)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-017",
+     "page": 15,
+     "text": "危险化学品标志与试剂柜",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-018",
+     "page": 16,
+     "text": "试剂取用规则(不接触/不闻/不尝；节约用量；剩余不放回)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-019",
+     "page": 16,
+     "text": "固体试剂取用(药匙、镊子、块状横放、粉末纸槽) 实验1-3",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-020",
+     "page": 17,
+     "text": "液体试剂取用(倾倒法：瓶塞倒放、标签向手心、瓶口紧挨)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-021",
+     "page": 17,
+     "text": "量筒量取与读数(凹液面最低处；仰视俯视)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-022",
+     "page": 17,
+     "text": "胶头滴管的使用",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-023",
+     "page": 18,
+     "text": "实验1-4 石灰水+酚酞；碳酸钠/大理石+稀盐酸",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-024",
+     "page": 18,
+     "text": "酒精灯使用(禁止添加/引燃/吹灭；灯帽盖灭；湿抹布扑盖)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-025",
+     "page": 19,
+     "text": "加热试管中液体(外焰、不超1/3、试管夹、口不对人、不骤冷) 实验1-5",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-026",
+     "page": 20,
+     "text": "仪器装置的连接(导管、橡胶塞的连接方法)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-027",
+     "page": 20,
+     "text": "检查装置气密性(手握法)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-028",
+     "page": [
+      20,
+      21
+     ],
+     "text": "玻璃仪器的洗涤标准 实验1-6",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-029",
+     "page": 21,
+     "text": "探究：观察与描述蜡烛及其燃烧",
+     "product": {
+      "learn": true,
+      "quiz": false,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-030",
+     "page": 21,
+     "text": "科学探究：观察实验获取证据，分析推理得结论",
+     "product": {
+      "learn": true,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-031",
+     "page": 23,
+     "text": "探究(实验)报告格式",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第二单元 课题1 我们周围的空气",
+   "pages": [
+    30,
+    37
+   ],
+   "kps": [
+    {
+     "id": "KP-032",
+     "page": 30,
+     "text": "拉瓦锡用汞研究空气成分",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-033",
+     "page": 31,
+     "text": "稀有气体的发现",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-034",
+     "page": 31,
+     "text": "空气成分体积分数(78/21/0.94/0.04/0.02)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-035",
+     "page": 31,
+     "text": "测定空气中氧气含量实验(红磷、五氧化二磷、5等份)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-036",
+     "page": 32,
+     "text": "混合物与纯净物",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-037",
+     "page": 32,
+     "text": "数字化实验测氧气含量(STS)",
+     "product": {
+      "learn": true,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-038",
+     "page": 33,
+     "text": "氧气的用途(呼吸、炼钢、医疗、气焊、航天)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-039",
+     "page": [
+      33,
+      34
+     ],
+     "text": "氮气的性质与用途(氮肥、保护气、液氮冷冻)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-040",
+     "page": 34,
+     "text": "稀有气体性质与用途(通电发光；液氦)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-041",
+     "page": 35,
+     "text": "保护大气环境(有害气体和烟尘；臭氧层、酸雨；清洁能源)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-042",
+     "page": 36,
+     "text": "空气质量指数AQI(污染物、分级)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第二单元 课题2 氧气",
+   "pages": [
+    38,
+    42
+   ],
+   "kps": [
+    {
+     "id": "KP-043",
+     "page": 38,
+     "text": "氧气的物理性质(密度、不易溶于水、液态淡蓝色)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-044",
+     "page": 38,
+     "text": "实验2-1 带火星木条复燃(支持燃烧)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-045",
+     "page": [
+      38,
+      39
+     ],
+     "text": "实验2-2 木炭在空气和氧气中燃烧",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-046",
+     "page": 39,
+     "text": "实验2-3 硫在空气和氧气中燃烧(二氧化硫、通风橱)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-047",
+     "page": 40,
+     "text": "实验2-4 铁丝燃烧(火星四射、四氧化三铁、瓶底留水)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-048",
+     "page": 40,
+     "text": "氧气化学性质比较活泼；氧气浓度影响燃烧剧烈程度",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-049",
+     "page": 41,
+     "text": "化合反应",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-050",
+     "page": 41,
+     "text": "氧化反应与缓慢氧化(呼吸、腐烂、酿醋)",
+     "product": {
+      "learn": true,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第二单元 课题3 制取氧气",
+   "pages": [
+    43,
+    49
+   ],
+   "kps": [
+    {
+     "id": "KP-051",
+     "page": [
+      43,
+      44
+     ],
+     "text": "工业制氧(分离液态空气，蓝色钢瓶)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-052",
+     "page": 43,
+     "text": "实验2-5 加热高锰酸钾制氧(棉花、排水法、气泡连续均匀)",
+     "product": {
+      "learn": true,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-053",
+     "page": 44,
+     "text": "高锰酸钾分解的文字表达式(锰酸钾+二氧化锰+氧气)",
+     "product": {
+      "learn": true,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-054",
+     "page": [
+      44,
+      45
+     ],
+     "text": "探究：过氧化氢分解中二氧化锰的作用(三组对比)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-055",
+     "page": 46,
+     "text": "催化剂(概念：改变速率，质量与化学性质不变)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-056",
+     "page": 46,
+     "text": "分解反应",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-057",
+     "page": 46,
+     "text": "分类的科学方法(物质、反应分类)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-058",
+     "page": 47,
+     "text": "方法导引：实验探究的一般思路",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-059",
+     "page": 47,
+     "text": "STS：催化剂在化工中的应用(合成氨、石油炼制)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第二单元 实验活动1 氧气的实验室制取与性质",
+   "pages": [
+    52,
+    53
+   ],
+   "kps": [
+    {
+     "id": "KP-060",
+     "page": 52,
+     "text": "实验活动1 制氧步骤(气密性→装药放棉花→试管口略向下→预热→气泡均匀再收→水下盖玻片)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-061",
+     "page": 52,
+     "text": "实验活动1 先移导管再熄灭酒精灯",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-062",
+     "page": 53,
+     "text": "实验活动1 氧气性质(木炭→石灰水变浑浊；铁丝瓶底留水)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-063",
+     "page": 53,
+     "text": "实验活动1 问题与交流(气密性其他方法、氧气不纯原因、木炭缓慢插入)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-064",
+     "page": 54,
+     "text": "跨学科1 微型空气质量检测站(传感器组装、数据分析)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第三单元 课题1 分子和原子",
+   "pages": [
+    56,
+    64
+   ],
+   "kps": [
+    {
+     "id": "KP-065",
+     "page": 56,
+     "text": "实验3-1 品红在水中扩散",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-066",
+     "page": [
+      56,
+      57
+     ],
+     "text": "物质由分子、原子等微观粒子构成",
+     "product": {
+      "learn": true,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-067",
+     "page": 57,
+     "text": "分子质量体积很小",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-068",
+     "page": 57,
+     "text": "分子不断运动；温度越高运动越快",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-069",
+     "page": 58,
+     "text": "探究：分子运动现象(酚酞与浓氨水)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-070",
+     "page": 59,
+     "text": "分子之间有间隔(压缩、热胀冷缩、三态体积差异)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-071",
+     "page": 59,
+     "text": "物理变化中分子不变、化学变化中分子改变；分子是保持化学性质的最小粒子",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-072",
+     "page": 60,
+     "text": "分子由原子构成(氧、氢、二氧化碳、氨分子的构成)",
+     "product": {
+      "learn": true,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-073",
+     "page": 60,
+     "text": "化学变化中分子分成原子、原子重新组合；原子是化学变化中的最小粒子",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-074",
+     "page": 61,
+     "text": "思考讨论 氢气在氯气中燃烧 分子原子的变化",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-075",
+     "page": [
+      61,
+      62
+     ],
+     "text": "科学史话 原子的猜想与证实(道尔顿、德谟克利特等)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第三单元 课题2 原子结构",
+   "pages": [
+    65,
+    71
+   ],
+   "kps": [
+    {
+     "id": "KP-076",
+     "page": 65,
+     "text": "原子的构成：原子核(质子、中子)与核外电子；电性",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-077",
+     "page": 65,
+     "text": "核电荷数=质子数=核外电子数；原子不显电性",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-078",
+     "page": 66,
+     "text": "核外电子分层排布",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-079",
+     "page": 66,
+     "text": "原子结构示意图",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-080",
+     "page": 67,
+     "text": "最外层电子数与化学性质(稳定结构、得失电子)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-081",
+     "page": 67,
+     "text": "离子(阳离子、阴离子；钠与氯形成氯化钠)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-082",
+     "page": 68,
+     "text": "相对原子质量(碳原子质量的1/12)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-083",
+     "page": 69,
+     "text": "科学史话 汤姆孙、卢瑟福原子模型；方法导引 模型",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第三单元 课题3 元素",
+   "pages": [
+    72,
+    77
+   ],
+   "kps": [
+    {
+     "id": "KP-084",
+     "page": 72,
+     "text": "元素概念(质子数相同的一类原子)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-085",
+     "page": 73,
+     "text": "地壳中元素含量(氧、硅、铝、铁)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-086",
+     "page": 73,
+     "text": "化学变化中元素种类不变；物质由原子/分子/离子构成",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-087",
+     "page": 74,
+     "text": "元素符号书写(第一个大写第二个小写)；表示意义",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-088",
+     "page": 75,
+     "text": "元素名称偏旁规律、徐寿",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-089",
+     "page": 75,
+     "text": "元素周期表简介(7周期18族、原子序数)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-090",
+     "page": 80,
+     "text": "跨学科2 制作模型并展示科学家探索历程",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第四单元 课题1 水资源及其利用",
+   "pages": [
+    82,
+    89
+   ],
+   "kps": [
+    {
+     "id": "KP-091",
+     "page": 82,
+     "text": "水资源：水的储量、淡水占比、我国人均水资源",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-092",
+     "page": 83,
+     "text": "海水淡化",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-093",
+     "page": [
+      83,
+      85
+     ],
+     "text": "保护水资源(节约用水、防治水体污染、污水处理)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-094",
+     "page": 84,
+     "text": "STS：南水北调、都江堰等调水工程",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-095",
+     "page": 86,
+     "text": "自来水厂净水流程(沉降、过滤、吸附、消毒)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-096",
+     "page": 86,
+     "text": "实验4-1 明矾促进悬浮杂质沉降",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-097",
+     "page": 87,
+     "text": "实验4-2 过滤(滤纸折叠、玻璃棒、漏斗下端靠烧杯内壁)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-098",
+     "page": 88,
+     "text": "活性炭吸附",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-099",
+     "page": 88,
+     "text": "硬水和软水(定义、危害)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-100",
+     "page": [
+      88,
+      89
+     ],
+     "text": "蒸馏与实验4-3(沸石、收集约10mL、弃去开始馏出部分)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第四单元 课题2 水的组成",
+   "pages": [
+    91,
+    95
+   ],
+   "kps": [
+    {
+     "id": "KP-101",
+     "page": 91,
+     "text": "氢气的性质(无色无臭难溶、密度小、淡蓝色火焰)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-102",
+     "page": 91,
+     "text": "氢气验纯、爆炸",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-103",
+     "page": 91,
+     "text": "实验4-4 氢气燃烧，罩干燥烧杯",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-104",
+     "page": [
+      92,
+      93
+     ],
+     "text": "探究：水的电解(正负极气体、木条检验)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-105",
+     "page": 93,
+     "text": "科学史话：水的组成揭秘(普里斯特利、卡文迪什、拉瓦锡)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-106",
+     "page": 94,
+     "text": "水分子分解示意：分子分成原子再重组",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-107",
+     "page": 94,
+     "text": "化合物、单质、氧化物",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-108",
+     "page": 94,
+     "text": "分类是一种科学方法",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第四单元 课题3 物质组成的表示",
+   "pages": [
+    96,
+    103
+   ],
+   "kps": [
+    {
+     "id": "KP-109",
+     "page": 96,
+     "text": "化学式概念及H2O的意义",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-110",
+     "page": 97,
+     "text": "H、2H、H2、2H2的意义",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-111",
+     "page": 97,
+     "text": "单质化学式书写(稀有气体、金属、气态非金属)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-112",
+     "page": 97,
+     "text": "化合物化学式书写与读法(某化某)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-113",
+     "page": 98,
+     "text": "化合价概念(正负、代数和为0)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-114",
+     "page": 99,
+     "text": "常见元素和根的化合价、原子团(根)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-115",
+     "page": 100,
+     "text": "根据化合价推求化学式(最小公倍数法)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-116",
+     "page": 101,
+     "text": "相对分子质量计算",
+     "product": {
+      "learn": true,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-117",
+     "page": 101,
+     "text": "元素质量比计算",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-118",
+     "page": [
+      101,
+      102
+     ],
+     "text": "元素质量分数计算",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-119",
+     "page": 107,
+     "text": "实验活动2 水的生成与分解(氢气燃烧+电解水，木条检验)",
+     "product": {
+      "learn": true,
+      "quiz": false,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-120",
+     "page": 108,
+     "text": "跨学科3 水质检测及自制净水器",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第五单元 课题1 质量守恒定律",
+   "pages": [
+    110,
+    116
+   ],
+   "kps": [
+    {
+     "id": "KP-121",
+     "page": 110,
+     "text": "拉瓦锡氧化汞定量实验",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-122",
+     "page": 111,
+     "text": "探究：铜+氧气、铁+硫酸铜 反应前后总质量的测定",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-123",
+     "page": 112,
+     "text": "质量守恒定律内容",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-124",
+     "page": 113,
+     "text": "实验5-1 碳酸钠与盐酸(敞口/密闭称量)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-125",
+     "page": 113,
+     "text": "实验5-2 镁条燃烧质量变化",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-126",
+     "page": 114,
+     "text": "微观解释：原子种类、数目、质量不变",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-127",
+     "page": 114,
+     "text": "科学史话：质量守恒定律的发现(波义耳、罗蒙诺索夫)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第五单元 课题2 化学方程式",
+   "pages": [
+    117,
+    122
+   ],
+   "kps": [
+    {
+     "id": "KP-128",
+     "page": 117,
+     "text": "化学方程式概念(用化学式表示反应)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-129",
+     "page": 118,
+     "text": "方程式含义(物质转化关系与质量比例关系)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-130",
+     "page": 118,
+     "text": "书写原则：客观事实+质量守恒",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-131",
+     "page": 119,
+     "text": "书写步骤：描述反应事实→配平→改等号、注条件",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-132",
+     "page": 119,
+     "text": "气体↑与沉淀↓符号使用规则",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-133",
+     "page": [
+      120,
+      121
+     ],
+     "text": "根据化学方程式进行简单计算(设、写、找、列、答)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-134",
+     "page": 121,
+     "text": "含杂质计算以后学习",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-135",
+     "page": 126,
+     "text": "跨学科4 简易供氧器的设计和制作",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第六单元 课题1 碳单质的多样性",
+   "pages": [
+    128,
+    135
+   ],
+   "kps": [
+    {
+     "id": "KP-136",
+     "page": 128,
+     "text": "金刚石、石墨、C60 是碳单质；排列方式不同",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-137",
+     "page": 129,
+     "text": "木炭、焦炭、活性炭、炭黑",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-138",
+     "page": 130,
+     "text": "实验6-1 木炭/活性炭吸附红墨水色素",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-139",
+     "page": 131,
+     "text": "C60、碳纳米管、石墨烯",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-140",
+     "page": 132,
+     "text": "碳单质常温化学性质不活泼(古代字画)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-141",
+     "page": 132,
+     "text": "碳与氧气反应(充分→CO2，不充分→CO)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-142",
+     "page": 133,
+     "text": "实验6-2 木炭还原氧化铜；还原反应",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-143",
+     "page": 133,
+     "text": "碳还原氧化物用于冶金；CO2+C→2CO",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-144",
+     "page": 135,
+     "text": "物质的性质与结构、用途的关系",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第六单元 课题2 碳的氧化物",
+   "pages": [
+    136,
+    143
+   ],
+   "kps": [
+    {
+     "id": "KP-145",
+     "page": 136,
+     "text": "实验6-3 倾倒二氧化碳(蜡烛熄灭)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-146",
+     "page": 136,
+     "text": "实验6-4 CO2溶于水(塑料瓶变瘪)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-147",
+     "page": 137,
+     "text": "CO2的物理性质(无色无味、密度比空气大、能溶于水)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-148",
+     "page": 137,
+     "text": "实验6-5 二氧化碳与水反应生成碳酸(石蕊纸花)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-149",
+     "page": 138,
+     "text": "碳酸不稳定易分解",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-150",
+     "page": 138,
+     "text": "CO2+Ca(OH)2→CaCO3↓+H2O，检验CO2",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-151",
+     "page": 138,
+     "text": "干冰及其用途(制冷、人工增雨)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-152",
+     "page": 138,
+     "text": "CO2的用途(光合作用、灭火、化工原料)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-153",
+     "page": 139,
+     "text": "CO2对人体健康的影响(浓度)；不能供给呼吸",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-154",
+     "page": [
+      139,
+      140
+     ],
+     "text": "温室效应、碳循环、全球变暖",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-155",
+     "page": [
+      140,
+      141
+     ],
+     "text": "低碳行动与可持续发展、碳达峰碳中和",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-156",
+     "page": 141,
+     "text": "STS：二氧化碳捕集、利用与封存",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-157",
+     "page": [
+      141,
+      142
+     ],
+     "text": "一氧化碳：性质、可燃性、还原性",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-158",
+     "page": 142,
+     "text": "一氧化碳中毒及防治(通风、烟囱)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第六单元 课题3 二氧化碳的实验室制取",
+   "pages": [
+    145,
+    149
+   ],
+   "kps": [
+    {
+     "id": "KP-159",
+     "page": 145,
+     "text": "实验室制CO2反应原理(石灰石/大理石+稀盐酸，方程式)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-160",
+     "page": 146,
+     "text": "确定发生装置的依据(反应物状态、反应条件)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-161",
+     "page": 146,
+     "text": "确定收集装置的依据(密度、溶解性；向上/向下排空气法、排水法)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-162",
+     "page": 147,
+     "text": "方案设计：选择仪器、设计CO2装置，评价与反思",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-163",
+     "page": 148,
+     "text": "检验CO2与验满的方法",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-164",
+     "page": 148,
+     "text": "实验室制取气体的一般思路和方法",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第六单元 实验活动3 二氧化碳的实验室制取与性质",
+   "pages": [
+    154,
+    155
+   ],
+   "kps": [
+    {
+     "id": "KP-165",
+     "page": 154,
+     "text": "实验活动3 制CO2(查气密性→装石灰石→加稀盐酸→向上排空气法收集→验满)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-166",
+     "page": [
+      154,
+      155
+     ],
+     "text": "实验活动3 性质(蜡烛倾倒、石蕊+CO2后加热变回紫色、石灰水)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-167",
+     "page": 155,
+     "text": "实验活动3 问题与交流(证明汽水含CO2)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-168",
+     "page": 156,
+     "text": "跨学科5 基于碳中和理念设计低碳行动方案",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第七单元 课题1 燃料的燃烧",
+   "pages": [
+    158,
+    167
+   ],
+   "kps": [
+    {
+     "id": "KP-169",
+     "page": 159,
+     "text": "探究燃烧条件(铜片白磷红磷、热水白磷、通氧气)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-170",
+     "page": 160,
+     "text": "燃烧概念及三个条件；着火点",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-171",
+     "page": 160,
+     "text": "控制变量方法",
+     "product": {
+      "learn": true,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-172",
+     "page": 161,
+     "text": "灭火的原理和方法(清除可燃物、隔绝氧气、降温至着火点以下)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": true,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-173",
+     "page": [
+      161,
+      162
+     ],
+     "text": "探究：简易灭火器的设计与制作(碳酸钠+盐酸)",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-174",
+     "page": 163,
+     "text": "灭火器种类(干粉、二氧化碳、水基型)与适用范围",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-175",
+     "page": 163,
+     "text": "火险处理(119、沉着、湿毛巾捂口鼻、自救)",
+     "product": {
+      "learn": true,
+      "quiz": false,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-176",
+     "page": 164,
+     "text": "易燃物、易爆物安全知识；爆炸极限；严禁烟火",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-177",
+     "page": 165,
+     "text": "燃料充分燃烧(足够空气、足够接触面积)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-178",
+     "page": 165,
+     "text": "化学反应中的能量变化(放热、吸热)；乙醇燃烧",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-179",
+     "page": 166,
+     "text": "实验7-1 生石灰与水放热",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    }
+   ]
+  },
+  {
+   "title": "第七单元 课题2 化石能源的合理利用",
+   "pages": [
+    169,
+    177
+   ],
+   "kps": [
+    {
+     "id": "KP-180",
+     "page": 169,
+     "text": "化石能源概念、不可再生、化石燃料",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-181",
+     "page": 169,
+     "text": "煤的组成与综合利用(焦炭、煤焦油、煤气)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-182",
+     "page": [
+      169,
+      170
+     ],
+     "text": "石油炼制与分馏(沸点不同)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-183",
+     "page": 170,
+     "text": "液化石油气",
+     "product": {
+      "learn": false,
+      "quiz": false,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-184",
+     "page": 171,
+     "text": "天然气与甲烷；实验7-2 甲烷燃烧(点燃前检验纯度)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-185",
+     "page": 172,
+     "text": "沼气、可燃冰",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-186",
+     "page": 173,
+     "text": "化石能源储量与可开采年限",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-187",
+     "page": [
+      173,
+      174
+     ],
+     "text": "降低化石能源利用对环境的影响(酸雨、尾气、温室效应、脱硫)",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-188",
+     "page": [
+      174,
+      175
+     ],
+     "text": "氢能源(优点、实验室制氢Zn+H2SO4、成本)",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-189",
+     "page": [
+      175,
+      176
+     ],
+     "text": "太阳能、风能、核能、生物质能等新能源",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-190",
+     "page": 181,
+     "text": "实验活动4 小木块/小煤块加热比较；蜡烛与烧杯说明需要氧气",
+     "product": {
+      "learn": false,
+      "quiz": true,
+      "game": true,
+      "explain": false
+     },
+     "content_ids": []
+    },
+    {
+     "id": "KP-191",
+     "page": 182,
+     "text": "跨学科6 调查家用燃料变迁与合理使用",
+     "product": {
+      "learn": true,
+      "quiz": true,
+      "game": false,
+      "explain": true
+     },
+     "content_ids": []
+    }
+   ]
+  }
+ ]
+}

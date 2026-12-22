@@ -9,22 +9,23 @@
    "id": "english.g3.pep.u04.cd001",
    "itemType": "complete_dialogue",
    "knowledgePoints": [
-    "english.g3.pep.u04.k001"
+    "english.g3.pep.u04.k001",
+    "english.g3.pep.u04.k002"
    ],
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "A: Look at the ____.\nB: Wow! It is tall."
+    "text": "A: Do you like bananas?\nB: ____, I do."
    },
    "options": [
     {
-     "text": "tree"
+     "text": "Yes"
     },
     {
-     "text": "Hello"
+     "text": "No"
     },
     {
-     "text": "red"
+     "text": "Look"
     }
    ],
    "answer": {
@@ -32,12 +33,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "后面说 tall，指的是高高的树。"
+    "text": "后面是 I do，前面接 Yes。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -51,19 +52,19 @@
     "english.g3.pep.u04.k002"
    ],
    "level": 2,
-   "difficulty": 2,
+   "difficulty": 3,
    "stem": {
-    "text": "A: I like the flower.\nB: ____"
+    "text": "A: Do you like grapes?\nB: No, I ____. I like oranges."
    },
    "options": [
     {
-     "text": "I like it, too."
+     "text": "don't"
     },
     {
-     "text": "It is a seed."
+     "text": "do"
     },
     {
-     "text": "Goodbye."
+     "text": "am"
     }
    ],
    "answer": {
@@ -71,12 +72,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "别人说喜欢，你可以说 I like it, too.。"
+    "text": "回答 Do 开头的问句，不喜欢用 No, I don't."
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -92,17 +93,17 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "A: Look at the grass.\nB: It's ____."
+    "text": "A: How can we ____?\nB: We can water the flowers."
    },
    "options": [
     {
-     "text": "short"
+     "text": "help"
     },
     {
-     "text": "Hello"
+     "text": "like"
     },
     {
-     "text": "big"
+     "text": "give"
     }
    ],
    "answer": {
@@ -110,12 +111,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "草一般是矮的，用 short。"
+    "text": "How can we help? 是问怎么帮忙。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -129,19 +130,19 @@
     "english.g3.pep.u04.k004"
    ],
    "level": 2,
-   "difficulty": 2,
+   "difficulty": 3,
    "stem": {
-    "text": "A: Look at the leaf.\nB: It's ____."
+    "text": "A: What do plants need?\nB: Plants ____ air, water and sun."
    },
    "options": [
     {
-     "text": "green"
+     "text": "need"
     },
     {
-     "text": "tall"
+     "text": "are"
     },
     {
-     "text": "Hello"
+     "text": "see"
     }
    ],
    "answer": {
@@ -149,12 +150,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "叶子通常是 green。"
+    "text": "need 是需要。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
