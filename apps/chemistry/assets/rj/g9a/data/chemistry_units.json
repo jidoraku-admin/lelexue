@@ -157,6 +157,16 @@
           "id": "U3-X3-1-b",
           "kind": "prediction",
           "label": "X3-1 现象预测"
+        },
+        {
+          "id": "U3-X3-3-a",
+          "kind": "match",
+          "label": "X3-3 符号配对"
+        },
+        {
+          "id": "U3-X3-2-a",
+          "kind": "match",
+          "label": "X3-2 粒子配对"
         }
       ],
       "thumbnail": "images/units/unit03.svg"
@@ -205,6 +215,11 @@
           "id": "U4-X4-3-c",
           "kind": "match",
           "label": "X4-3 配对"
+        },
+        {
+          "id": "U4-X4-3-d",
+          "kind": "match",
+          "label": "X4-3 分类配对"
         },
         {
           "id": "chemistry.g9.v1.u04.build.001",
