@@ -11,16 +11,14 @@ void main() {
   test('读取仓库中的第 1 单元数据文件（题目契约结构）', () {
     final items = parseUnit01Items(File(_dataPath).readAsStringSync());
     // MA-07-e：每个知识点 5 题，按知识点连续排列。
-    expect(items.length, 30);
+    expect(items.length, 20);
     expect(items.map((i) => i.id).toSet(), {
       'math.g3.v1.u01.k001',
-      'math.g3.v1.u01.k002',
       'math.g3.v1.u01.k003',
       'math.g3.v1.u01.k004',
-      'math.g3.v1.u01.k005',
       'math.g3.v1.u01.k006',
     });
-    expect(items[5].options, ['3', '1', '2']);
+    expect(items[5].options, ['圆', '长方形', '三角形']);
     expect(items[5].game, 'observe_choice');
     expect(items[0].game, 'match_viewpoint');
     expect(

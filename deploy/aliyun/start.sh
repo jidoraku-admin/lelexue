@@ -20,13 +20,25 @@ ENV_FILE=/etc/lelexue/lelexue.env
 JAVA=/opt/lelexue/jdk/bin/java
 APP=/opt/lelexue/app
 LOG=/var/log/lelexue
-[ -r "$ENV_FILE" ] || { echo "缺 $ENV_FILE（复制 env.example 并填值）" >&2; exit 1; }
-[ -x "$JAVA" ] || { echo "缺 /opt/lelexue/jdk（需 JDK 21）" >&2; exit 1; }
-"$JAVA" -version 2>&1 | grep -q '"21' || { echo "JDK 版本不是 21" >&2; exit 1; }
-set -a
-# shellcheck disable=SC1090
-. "$ENV_FILE"
-set +a
+# 前置检查：干跑时只警告并继续打印动作，正式运行时缺失即退出
+fail() {
+  if [ "$dry" = 1 ]; then echo "[dry-run] 警告：$1" >&2; else echo "$1" >&2; exit 1; fi
+}
+if [ -r "$ENV_FILE" ]; then
+  set -a
+  # shellcheck disable=SC1090
+  . "$ENV_FILE"
+  set +a
+else
+  fail "缺 $ENV_FILE（复制 env.example 并填值）"
+fi
+if [ -x "$JAVA" ]; then
+  "$JAVA" -version 2>&1 | grep -q '"21' || fail "JDK 版本不是 21"
+else
+  fail "缺 /opt/lelexue/jdk（需 JDK 21）"
+fi
+IDENTITY_PORT="${IDENTITY_PORT-}"
+IDENTITY_ALLOWED_CALLERS="${IDENTITY_ALLOWED_CALLERS-}"
 
 id lelexue >/dev/null 2>&1 || run useradd --system --home-dir /opt/lelexue --shell /usr/sbin/nologin lelexue
 run install -d -o lelexue -g lelexue -m 750 "$LOG"

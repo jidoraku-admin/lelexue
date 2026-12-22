@@ -308,6 +308,35 @@
  },
  "lessons": {
   "1": {
+   "afterClassItems": [
+    {
+     "textbook": "朗读并想象画面",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "画出有新鲜感的词句并交流",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "说这所学校的特别之处",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "选场景说自己的学校",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "读记词语四组（昂扬/飘扬/墙壁/摇晃的词语）",
+     "productIds": [
+      "u1-l1#word"
+     ],
+     "status": "covered"
+    }
+   ],
    "title": "大青树下的小学",
    "unit": 1,
    "textbook": {
@@ -374,6 +403,28 @@
    }
   },
   "2": {
+   "afterClassItems": [
+    {
+     "textbook": "朗读并想象花「跳舞、狂欢」",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "体会加点词句（湿润、碰触着、簌簌地等）的表达",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "仿写「…一来，他们便…」",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "资料袋（泰戈尔）",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "花的学校",
    "unit": 1,
    "textbook": {
@@ -439,6 +490,18 @@
    }
   },
   "3": {
+   "afterClassItems": [
+    {
+     "textbook": "默读，说课文讲了什么事并谈看法",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "画出有新鲜感的词句交流",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "不懂就要问",
    "unit": 1,
    "textbook": {
@@ -483,6 +546,23 @@
    }
   },
   "4": {
+   "afterClassItems": [
+    {
+     "textbook": "朗读、背诵三首古诗，默写《山行》",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "判断三首写的季节",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "结合注释说诗句意思（望洞庭、山行、夜书所见）",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "古诗三首",
    "unit": 2,
    "textbook": {
@@ -495,7 +575,7 @@
    "product": {
     "learnLessonId": "u2-l4",
     "charCards": "庭未斜径枫寒霜挑深落",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "庭未寒径斜枫霜挑深落",
     "matchIds": [
      "ting",
      "xie"
@@ -523,11 +603,40 @@
    },
    "gaps": {
     "shiziMissingCard": "磨萧促",
-    "dictationMissing": "庭相未寒径斜枫霜挑深落",
+    "dictationMissing": "相",
     "cardNotInTextbook": ""
    }
   },
   "5": {
+   "afterClassItems": [
+    {
+     "textbook": "朗读，抄喜欢的句子",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "说出理解加点词（明朗、规则/凌乱）的方法",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "读记词语两组（印、列）",
+     "productIds": [
+      "u2-l5#word"
+     ],
+     "status": "covered"
+    },
+    {
+     "textbook": "选做：写上学路上的景色",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "阅读链接",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "铺满金色巴掌的水泥道",
    "unit": 2,
    "textbook": {
@@ -555,7 +664,7 @@
    "product": {
     "learnLessonId": "u2-l5",
     "charCards": "粘印列凌增朗晶珠展乱",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "朗晶珠粘印展列凌乱",
     "matchIds": [
      "yin",
      "ling"
@@ -586,11 +695,33 @@
    },
    "gaps": {
     "shiziMissingCard": "棕",
-    "dictationMissing": "朗晶珠粘印案展列规则凌乱",
+    "dictationMissing": "案规则",
     "cardNotInTextbook": ""
    }
   },
   "6": {
+   "afterClassItems": [
+    {
+     "textbook": "朗读，背第2自然段",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "课文从哪几方面写秋天",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "仿写「它把黄色给了银杏树…」",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "旁批：理解词语的方法",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "秋天的雨",
    "unit": 2,
    "textbook": {
@@ -618,7 +749,7 @@
    "product": {
     "learnLessonId": "u2-l6",
     "charCards": "钥匙缤枚邮爽橘梨菊凉",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "凉枚邮爽菊",
     "matchIds": [
      "you",
      "shuang"
@@ -650,11 +781,18 @@
    },
    "gaps": {
     "shiziMissingCard": "频勾喇叭",
-    "dictationMissing": "凉杏枚邮票爽挤争菊频勾挖油",
+    "dictationMissing": "杏票挤争频勾挖油",
     "cardNotInTextbook": ""
    }
   },
   "7": {
+   "afterClassItems": [
+    {
+     "textbook": "朗读并想象，交流听到的秋天声音",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "听听，秋的声音",
    "unit": 2,
    "textbook": {
@@ -702,6 +840,23 @@
    }
   },
   "8": {
+   "afterClassItems": [
+    {
+     "textbook": "（阅读策略）读时预测后面内容，说怎么猜的",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "预测线索=题目、插图、内容线索",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "说老屋的印象",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "总也倒不了的老屋",
    "unit": 3,
    "textbook": {
@@ -729,7 +884,7 @@
    "product": {
     "learnLessonId": "u3-l8",
     "charCards": "眯哦喵叽缝解偶尔",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "哦",
     "matchIds": [
      "miao",
      "feng"
@@ -761,11 +916,28 @@
    },
    "gaps": {
     "shiziMissingCard": "孵",
-    "dictationMissing": "屋板准备等暴哦钻爬漂晒",
+    "dictationMissing": "屋板准备等暴钻爬漂晒",
     "cardNotInTextbook": "解"
    }
   },
   "9": {
+   "afterClassItems": [
+    {
+     "textbook": "读故事边读边预测",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "预测要有依据，读完与原文对照并修正",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "读标题、书名猜内容",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "犟龟",
    "unit": 3,
    "textbook": {
@@ -816,6 +988,23 @@
    }
   },
   "10": {
+   "afterClassItems": [
+    {
+     "textbook": "预测故事结局并说理由，听结局后对照",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "说喜欢的内容",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "选书读给同学并在停顿处让对方猜",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "小狗学叫",
    "unit": 3,
    "textbook": {
@@ -869,6 +1058,7 @@
    }
   },
   "g3": {
+   "afterClassItems": [],
    "title": null,
    "unit": 3,
    "textbook": {
@@ -899,6 +1089,18 @@
    }
   },
   "11": {
+   "afterClassItems": [
+    {
+     "textbook": "朗读",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "说奶奶讲了哪些宝葫芦的故事（感受想象）",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "宝葫芦的秘密",
    "unit": 4,
    "textbook": {
@@ -926,7 +1128,7 @@
    "product": {
     "learnLessonId": "u4-l11",
     "charCards": "葫芦葵掘错怜宫冒肯",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "葫芦错宫肯冒怜",
     "matchIds": [
      "jue",
      "shou"
@@ -960,11 +1162,28 @@
    },
    "gaps": {
     "shiziMissingCard": "普少矩丫希冲联系瘦罢",
-    "dictationMissing": "葫芦错普宫肯冒式怜",
+    "dictationMissing": "普式",
     "cardNotInTextbook": ""
    }
   },
   "12": {
+   "afterClassItems": [
+    {
+     "textbook": "分角色朗读，读出语气",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "找三处看出「非常要好的朋友」",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "画红头旅行路线并讲故事",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "在牛肚子里旅行",
    "unit": 4,
    "textbook": {
@@ -994,7 +1213,7 @@
    "product": {
     "learnLessonId": "u4-l12",
     "charCards": "晴咬咽嗝旅胃齿骨尾",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "旅晴尾齿胃咬",
     "matchIds": [
      "gu",
      "tun",
@@ -1027,11 +1246,23 @@
    },
    "gaps": {
     "shiziMissingCard": "答应及卷碌嚼吞",
-    "dictationMissing": "旅另睛及卷救命尾齿胃管刚咬",
+    "dictationMissing": "另睛及卷救命管刚",
     "cardNotInTextbook": "晴嗝"
    }
   },
   "13": {
+   "afterClassItems": [
+    {
+     "textbook": "默读，说围绕一块奶酪讲了什么事",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "说喜不喜欢蚂蚁队长及理由",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "一块奶酪",
    "unit": 4,
    "textbook": {
@@ -1083,6 +1314,7 @@
    }
   },
   "g4": {
+   "afterClassItems": [],
    "title": null,
    "unit": 4,
    "textbook": {
@@ -1110,6 +1342,18 @@
    }
   },
   "14": {
+   "afterClassItems": [
+    {
+     "textbook": "默读，找作者细致观察了哪些事物",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "读句子想象翠鸟捕鱼（加点动词）",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "搭船的鸟",
    "unit": 5,
    "textbook": {
@@ -1131,7 +1375,7 @@
    "product": {
     "learnLessonId": "u5-l14",
     "charCards": "鹦鹉舱啦衔搭披摇捕停",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "搭披摇停捕",
     "matchIds": [
      "cang",
      "xian",
@@ -1169,11 +1413,28 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "搭亲祖披摇停羽翠蓝静悄吞捕",
+    "dictationMissing": "亲祖羽翠蓝静悄吞",
     "cardNotInTextbook": ""
    }
   },
   "15": {
+   "afterClassItems": [
+    {
+     "textbook": "朗读并想象",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "补充第3自然段（草地早、中、晚的变化及原因）",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "交流留意到的事物变化",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "金色的草地",
    "unit": 5,
    "textbook": {
@@ -1198,7 +1459,7 @@
    "product": {
     "learnLessonId": "u5-l15",
     "charCards": "蒲英茸拢脸钓察劲喜",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "蒲英劲脸钓察拢喜",
     "matchIds": [
      "pu",
      "shua",
@@ -1235,11 +1496,28 @@
    },
    "gaps": {
     "shiziMissingCard": "耍欠",
-    "dictationMissing": "蒲英盛耍使劲脸欠朝钓察拢喜",
+    "dictationMissing": "盛耍使欠朝",
     "cardNotInTextbook": ""
    }
   },
   "16": {
+   "afterClassItems": [
+    {
+     "textbook": "朗读，说从哪看出风景优美、物产丰富",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "选喜欢的部分向别人介绍",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "小练笔：围绕一个意思写几句",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "富饶的西沙群岛",
    "unit": 6,
    "textbook": {
@@ -1269,7 +1547,7 @@
    "product": {
     "learnLessonId": "u6-l16",
     "charCards": "饶优崖参懒威武插栖厚",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "优厚",
     "matchIds": [
      "lan",
      "cha",
@@ -1301,11 +1579,18 @@
    },
    "gaps": {
     "shiziMissingCard": "划粪辈",
-    "dictationMissing": "景优淡浅底岩鹿划布茂密厚料",
+    "dictationMissing": "景淡浅底岩鹿划布茂密料",
     "cardNotInTextbook": ""
    }
   },
   "17": {
+   "afterClassItems": [
+    {
+     "textbook": "朗读，说写了海滨小城哪些景象",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "海滨小城",
    "unit": 6,
    "textbook": {
@@ -1336,7 +1621,7 @@
    "product": {
     "learnLessonId": "u6-l17",
     "charCards": "滨胳臂滩睬载逢棕帆渔",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "滨棕帆渔",
     "matchIds": [
      "tan",
      "bi",
@@ -1371,11 +1656,33 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "滨棕帆灰跟渔壳睬院透除踩",
+    "dictationMissing": "灰跟壳睬院透除踩",
     "cardNotInTextbook": ""
    }
   },
   "18": {
+   "afterClassItems": [
+    {
+     "textbook": "朗读，说为什么是「大花园」「宝库」",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "体会加点词（抽出、浸）好在哪",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "选季节旅游说理由",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "选做：家乡哪个季节最美",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "美丽的小兴安岭",
    "unit": 6,
    "textbook": {
@@ -1405,7 +1712,7 @@
    "product": {
     "learnLessonId": "u6-l18",
     "charCards": "兴融侧欣封浸乳梢宿含",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "封",
     "matchIds": [
      "rong",
      "jin"
@@ -1434,11 +1741,18 @@
    },
    "gaps": {
     "shiziMissingCard": "舍药眠",
-    "dictationMissing": "抽封严挡坛显苍药材软刮捉",
+    "dictationMissing": "抽严挡坛显苍药材软刮捉",
     "cardNotInTextbook": "含"
    }
   },
   "19": {
+   "afterClassItems": [
+    {
+     "textbook": "默读，找段落关键语句，说介绍了香港哪些内容，为什么叫「璀璨的明珠」",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "香港，璀璨的明珠",
    "unit": 6,
    "textbook": {
@@ -1483,6 +1797,18 @@
    }
   },
   "20": {
+   "afterClassItems": [
+    {
+     "textbook": "朗读、背诵三首古诗，默写《望天门山》",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "说诗句意思并想象景色（鹿柴、望天门山、饮湖上初晴后雨）",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "古诗三首",
    "unit": 7,
    "textbook": {
@@ -1495,7 +1821,7 @@
    "product": {
     "learnLessonId": "u7-l20",
     "charCards": "返苔亦抹宜望断楚至岸",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "返望断楚至岸亦抹宜",
     "matchIds": [
      "fan",
      "tai",
@@ -1531,11 +1857,33 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "返望断楚至岸孤饮亦欲抹宜",
+    "dictationMissing": "孤饮欲",
     "cardNotInTextbook": ""
    }
   },
   "21": {
+   "afterClassItems": [
+    {
+     "textbook": "朗读体会声音之美，背第2～3自然段",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "填一填说写了哪些声音",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "读描写声音的词语",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "阅读链接",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "大自然的声音",
    "unit": 7,
    "textbook": {
@@ -1565,7 +1913,7 @@
    "product": {
     "learnLessonId": "u7-l21",
     "charCards": "妙奏呢喃激伟充击器汇",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "妙奏充器汇",
     "matchIds": [
      "miao",
      "zou",
@@ -1601,11 +1949,33 @@
    },
    "gaps": {
     "shiziMissingCard": "哩",
-    "dictationMissing": "妙奏琴柔感充威器汇鸣塘",
+    "dictationMissing": "琴柔感威鸣塘",
     "cardNotInTextbook": ""
    }
   },
   "22": {
+   "afterClassItems": [
+    {
+     "textbook": "朗读感受自然的乐趣",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "说写了哪些「好玩的东西」",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "读句子体会生动语言并找类似语句",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "交流读到了什么",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "读不完的大书",
    "unit": 7,
    "textbook": {
@@ -1636,7 +2006,7 @@
    "product": {
     "learnLessonId": "u7-l22",
     "charCards": "麻旋序贝姿萝超凡俗奥",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "序姿奥",
     "matchIds": [
      "xuan",
      "su"
@@ -1668,11 +2038,12 @@
    },
    "gaps": {
     "shiziMissingCard": "贞笋秘",
-    "dictationMissing": "虾昆仅序荣枯姿态刺梨部奥秘",
+    "dictationMissing": "虾昆仅荣枯态刺梨部秘",
     "cardNotInTextbook": "贝萝"
    }
   },
   "g7": {
+   "afterClassItems": [],
    "title": null,
    "unit": 7,
    "textbook": {
@@ -1700,6 +2071,28 @@
    }
   },
   "23": {
+   "afterClassItems": [
+    {
+     "textbook": "（文言）读准字音、把握停顿",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "背诵",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "借注释用自己的话讲故事",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "说这篇课文语言与其他课文的不同",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "司马光",
    "unit": 8,
    "textbook": {
@@ -1712,7 +2105,7 @@
    "product": {
     "learnLessonId": "u8-l23",
     "charCards": "司皆弃登跌持击",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "司登跌皆弃持击",
     "matchIds": [
      "si",
      "jie",
@@ -1740,11 +2133,23 @@
    },
    "gaps": {
     "shiziMissingCard": "",
-    "dictationMissing": "司登跌皆弃持击",
+    "dictationMissing": "",
     "cardNotInTextbook": ""
    }
   },
   "24": {
+   "afterClassItems": [
+    {
+     "textbook": "默读，找童第周在什么情况下想到「一定要争气」、怎样争气",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "读加点词句体会品质",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "一定要争气",
    "unit": 8,
    "textbook": {
@@ -1776,7 +2181,7 @@
    "product": {
     "learnLessonId": "u8-l24",
     "charCards": "差均资欧洲授项验耐励",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "差均",
     "matchIds": [
      "yu",
      "ou",
@@ -1807,11 +2212,28 @@
    },
    "gaps": {
     "shiziMissingCard": "裕构",
-    "dictationMissing": "念差考试均退努单留度奋",
+    "dictationMissing": "念考试退努单留度奋",
     "cardNotInTextbook": ""
    }
   },
   "25": {
+   "afterClassItems": [
+    {
+     "textbook": "默读，体会战斗激烈，说对「手术台就是阵地」的理解",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "用什么方法理解加点词",
+     "productIds": [],
+     "status": "missing"
+    },
+    {
+     "textbook": "找描写白求恩的语句交流",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "手术台就是阵地",
    "unit": 8,
    "textbook": {
@@ -1840,7 +2262,7 @@
    "product": {
     "learnLessonId": "u8-l25",
     "charCards": "棒伤陆血取盘匆医迅速",
-    "dictationWriteChars": "",
+    "dictationWriteChars": "棒伤陆血取盘匆医迅速",
     "matchIds": [
      "bang",
      "xun",
@@ -1872,11 +2294,18 @@
    },
    "gaps": {
     "shiziMissingCard": "大硝危险势瓦帘担夺秒",
-    "dictationMissing": "棒伤陆血取盘匆医迅速夺秒",
+    "dictationMissing": "夺秒",
     "cardNotInTextbook": ""
    }
   },
   "26": {
+   "afterClassItems": [
+    {
+     "textbook": "带着问题默读，和同学说一说",
+     "productIds": [],
+     "status": "missing"
+    }
+   ],
    "title": "一个粗瓷大碗",
    "unit": 8,
    "textbook": {
@@ -1926,6 +2355,7 @@
    }
   },
   "g8": {
+   "afterClassItems": [],
    "title": null,
    "unit": 8,
    "textbook": {

@@ -41,7 +41,7 @@
         { "id": "s5", "label": "比较现象，得出二氧化锰的作用", "hint": "最后总结" }
       ],
       "answer": { "order": ["s1", "s2", "s3", "s4", "s5"] },
-      "extra": { "critical": [], "lockCorrect": false, "shuffleSeed": 7, "source": "人教版九年级上册 第二单元 实验 2-6" },
+      "extra": { "critical": [], "lockCorrect": false, "shuffleSeed": 7, "source": "人教版九年级上册 第二单元 探究（P45，二氧化锰对过氧化氢分解的影响）" },
       "explain": "对比实验先控制变量，再只改变一个条件，观察现象后才能下结论。"
     },
     {

@@ -53,18 +53,11 @@
               "fixRow": "MA-70"
             }
           ],
-          "outOfScope": [
-            {
-              "kp": "math.g3.v1.u01.k002",
-              "name": "从正面数并排方块的个数",
-              "reason": "教材 p1–5 没有（0085 审计）",
-              "removeRow": "MA-69"
-            }
-          ]
+          "outOfScope": []
         },
         {
           "lesson": 2,
-          "title": "根据观测猜测积木形状",
+          "title": "根据看到的面猜物体",
           "points": [
             {
               "kp": "math.g3.v1.u01.k003",
@@ -97,14 +90,7 @@
               "fixRow": "MA-70"
             }
           ],
-          "outOfScope": [
-            {
-              "kp": "math.g3.v1.u01.k005",
-              "name": "遮挡与从上面数个数",
-              "reason": "教材 p1–5 没有（0085 审计）",
-              "removeRow": "MA-69"
-            }
-          ]
+          "outOfScope": []
         },
         {
           "lesson": 3,
@@ -156,11 +142,11 @@
       "lessons": [
         {
           "lesson": 1,
-          "title": "同级运算",
+          "title": "只有加减或只有乘除",
           "points": [
             {
               "kp": "math.g3.v1.u02.k001",
-              "name": "同级运算：只有加减或只有乘除，从左往右依次算",
+              "name": "只有加减或只有乘除，从左往右依次算",
               "pages": "6、7、9",
               "learn": {
                 "lessonId": "math.g3.v1.u02.l01",
@@ -178,11 +164,11 @@
         },
         {
           "lesson": 2,
-          "title": "两级运算",
+          "title": "既有乘除又有加减",
           "points": [
             {
               "kp": "math.g3.v1.u02.k002",
-              "name": "两级运算：先算乘除，再算加减",
+              "name": "既有乘除又有加减：先算乘除，再算加减",
               "pages": "7、9、10",
               "learn": {
                 "lessonId": "math.g3.v1.u02.l02",
@@ -200,7 +186,7 @@
         },
         {
           "lesson": 3,
-          "title": "含小括号的两级运算",
+          "title": "含小括号的混合运算",
           "points": [
             {
               "kp": "math.g3.v1.u02.k003",
@@ -232,7 +218,7 @@
         },
         {
           "lesson": 4,
-          "title": "解决问题（同级运算）",
+          "title": "解决问题（两步计算）",
           "points": [
             {
               "kp": "math.g3.v1.u02.k007",
