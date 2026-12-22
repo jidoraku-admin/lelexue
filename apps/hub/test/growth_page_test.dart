@@ -9,6 +9,10 @@ import 'package:shared/core/user_id.dart';
 import 'package:shared/growth/growth_summary.dart';
 
 class _Auth implements AuthClient {
+  @override
+  Future<AuthSession> refresh(String sessionToken) async =>
+      throw const AuthException('invalid_session');
+
   _Auth(this.kind);
   final AuthKind kind;
   @override
