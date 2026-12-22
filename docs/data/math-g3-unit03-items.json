@@ -3,7 +3,7 @@
     "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
     "subject": "math",
     "unit": "第 3 单元 毫米、分米和千米（人教版三年级上册，含质量内容，书页 20–38）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 72 题（MA-43-b 增 k011 曹冲称象 6 题），不依赖图片；MA-72 k007 增估测 6 题（例3 先选标准，步长、步速）"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 78 题（MA-43-b 增 k011 曹冲称象 6 题），不依赖图片；MA-72 k007 增估测 6 题（例3 先选标准，步长、步速）；MA-72 再增读秤（k008）、画指定长度线段（k001）各 3 题"
   },
   "items": [
     {
@@ -3237,6 +3237,276 @@
       },
       "explanation": {
         "text": "先选好标准（步长），数出步数，再用步数乘步长估出长度。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i073",
+      "legacyId": "math.g3.v1.u03.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "台秤每大格 1 千克，分成 10 小格（每小格 100 克），指针指在 2 千克后的第 3 小格，读数是多少？"
+      },
+      "options": [
+        {
+          "text": "2 千克 3 克"
+        },
+        {
+          "text": "2 千克 300 克"
+        },
+        {
+          "text": "5 千克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：先读整千克，再数小格，每小格 100 克。"
+      },
+      "explanation": {
+        "text": "2 千克 + 3 × 100 克 = 2 千克 300 克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i074",
+      "legacyId": "math.g3.v1.u03.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "读秤时，视线应该怎样看指针才读得准？"
+      },
+      "options": [
+        {
+          "text": "正对着指针和刻度"
+        },
+        {
+          "text": "从旁边斜着看"
+        },
+        {
+          "text": "闭上眼睛猜"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：眼睛要和指针、刻度在一条直线上。"
+      },
+      "explanation": {
+        "text": "视线正对指针和刻度，读数才准确。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i075",
+      "legacyId": "math.g3.v1.u03.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "一个秤每大格是 500 克，指针指在第 3 大格，读数是多少？"
+      },
+      "options": [
+        {
+          "text": "500 克"
+        },
+        {
+          "text": "1 千克 500 克"
+        },
+        {
+          "text": "3 千克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：3 × 500 克 = 1500 克。"
+      },
+      "explanation": {
+        "text": "3 × 500 = 1500（克），也就是 1 千克 500 克。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i076",
+      "legacyId": "math.g3.v1.u03.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "要画一条 5 厘米 8 毫米长的线段，从尺子 0 刻度画到哪里？"
+      },
+      "options": [
+        {
+          "text": "5 厘米后再数 8 小格"
+        },
+        {
+          "text": "58 厘米"
+        },
+        {
+          "text": "8 厘米后再数 5 小格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先找到 5 厘米，再往后数 8 个毫米小格。"
+      },
+      "explanation": {
+        "text": "5 厘米 8 毫米 = 58 毫米，从 0 画到 5 厘米再多 8 小格处。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i077",
+      "legacyId": "math.g3.v1.u03.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "画线段时，应该把笔尖放在尺子的哪里开始画？"
+      },
+      "options": [
+        {
+          "text": "0 刻度线"
+        },
+        {
+          "text": "任意刻度"
+        },
+        {
+          "text": "尺子的边角外面"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：起点对准 0 刻度。"
+      },
+      "explanation": {
+        "text": "从 0 刻度开始，终点读数就是线段长度。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i078",
+      "legacyId": "math.g3.v1.u03.k001",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k001"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "画一条 3 厘米 4 毫米的线段，终点应在尺子的几毫米处？"
+      },
+      "options": [
+        {
+          "text": "34 毫米"
+        },
+        {
+          "text": "43 毫米"
+        },
+        {
+          "text": "7 毫米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：3 厘米 = 30 毫米，再加 4 毫米。"
+      },
+      "explanation": {
+        "text": "3 厘米 4 毫米 = 34 毫米。"
       },
       "source": {
         "origin": "original",

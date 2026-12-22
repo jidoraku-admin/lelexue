@@ -43,6 +43,26 @@ def sort_key(k):
     return (1, int(k[1:])) if isinstance(k, str) else (0, k)
 
 
+LEARN = {}
+for _u in range(1, 9):
+    for _l in json.loads((data / ('chinese-learn-unit%d.json' % _u)).read_text(encoding='utf-8'))['lessons']:
+        LEARN[_l['lesson']] = _l
+
+
+def after_class_items(k, p):
+    """课后题要点逐条对到产品内容 id；只认学页里真实存在的屏，对不上一律 missing（保守，不虚报覆盖）。"""
+    text = lesson_md.get(k, {}).get('after_class', '')
+    les = LEARN.get(k)
+    out = []
+    for t in [x.strip() for x in re.split('[；;]', text) if x.strip()]:
+        ids, st = [], 'missing'
+        if les and t.startswith('读记词语'):
+            if any(sc['type'] == 'word' for sc in les['screens']):
+                ids, st = [les['lessonId'] + '#word'], 'covered'
+        out.append({'textbook': t, 'productIds': ids, 'status': st})
+    return out
+
+
 keys = sorted(set(REC) | set(WRI) | set(WORDS) | set(UNIT), key=sort_key)
 keys = sorted(keys, key=lambda k: (UNIT[k], sort_key(k)))
 
@@ -91,6 +111,7 @@ for k in keys:
         if n in p:
             product[n] = p[n]
     out_lessons[str(k)] = {
+        'afterClassItems': after_class_items(k, p),
         'title': TITLE.get(k),
         'unit': UNIT[k],
         'textbook': {
