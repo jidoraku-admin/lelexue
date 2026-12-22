@@ -1,0 +1,213 @@
+import 'dart:convert';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../data/english_assets.dart';
+import '../data/speech_player.dart';
+import '../domain/dialogue_play_adapter.dart';
+import '../domain/dialogue_play_round.dart';
+import 'lx_loading_view.dart';
+
+/// 对话摆演（R5）：扮演场景里的角色，选回应演完一段；选错场景给出另一种结果，可重选不扣分。
+/// 页面只做展示；进度与判定在 [DialoguePlayRound]。数据在单元数据同目录 dialogue_play.json。
+class DialoguePlayPage extends StatefulWidget {
+  const DialoguePlayPage({super.key, required this.assetPath, this.seed = 0});
+
+  final String assetPath;
+  final int seed;
+
+  static String dataPathFor(String assetPath) =>
+      '${assetPath.substring(0, assetPath.lastIndexOf('/') + 1)}dialogue_play.json';
+
+  static String unitKeyFor(String assetPath) => assetPath
+      .substring(assetPath.lastIndexOf('/') + 1)
+      .replaceAll('.json', '');
+
+  /// 结果动画 id → 图标（新增 id 只需在数据里写，未知 id 用默认图标）。
+  static IconData iconFor(String anim) => switch (anim) {
+    'smile' => Icons.sentiment_very_satisfied,
+    'clap' => Icons.celebration,
+    'wave' => Icons.waving_hand,
+    'confused' => Icons.sentiment_neutral,
+    _ => Icons.chat_bubble_outline,
+  };
+
+  @override
+  State<DialoguePlayPage> createState() => _DialoguePlayPageState();
+}
+
+class _DialoguePlayPageState extends State<DialoguePlayPage> {
+  late final Future<Map<String, dynamic>> _future = englishBundle
+      .loadString(DialoguePlayPage.dataPathFor(widget.assetPath))
+      .then((s) => jsonDecode(s) as Map<String, dynamic>);
+  final SpeechPlayer _speech = SpeechPlayer();
+  DialoguePlayRound? _round;
+  Map<String, dynamic>? _data;
+  int _seed = 0;
+  DialogueChoice? _last;
+  String? _notice;
+  bool _finished = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _seed = widget.seed;
+  }
+
+  @override
+  void dispose() {
+    _speech.dispose();
+    super.dispose();
+  }
+
+  void _start(Map<String, dynamic> data) {
+    final scenes = dialogueScenesFromJson(
+      data,
+      DialoguePlayPage.unitKeyFor(widget.assetPath),
+      seed: _seed++,
+    );
+    _round = scenes.isEmpty ? null : DialoguePlayRound(scenes: scenes);
+    _last = null;
+    _notice = null;
+    _finished = false;
+    if (_round != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _round != null) _speech.speak(_round!.step.audioId);
+      });
+    }
+  }
+
+  void _choose(int i) {
+    final r = _round!;
+    final c = r.step.choices[i];
+    final ok = r.choose(i);
+    setState(() {
+      _last = c;
+      _notice = ok
+          ? null
+          : r.justSimplified
+          ? '换个简单点的：只留两个回应。'
+          : '换个回应再试试，不扣分。';
+    });
+    if (ok) _speech.speak(c.text);
+  }
+
+  void _next() {
+    final r = _round!;
+    setState(() {
+      if (r.isFinished) {
+        _finished = true;
+      } else {
+        r.next();
+        _last = null;
+        _notice = null;
+      }
+    });
+    if (!_finished) _speech.speak(r.step.audioId);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Map<String, dynamic>>(
+      future: _future,
+      builder: (context, snap) {
+        if (snap.hasError) return Center(child: Text('加载失败：${snap.error}'));
+        if (!snap.hasData) return const LxLoadingView();
+        if (_data == null) {
+          _data = snap.data;
+          _start(_data!);
+        }
+        final r = _round;
+        if (r == null) {
+          return const Scaffold(body: Center(child: Text('这个单元还没有可演的场景')));
+        }
+        void close() => Navigator.of(context).maybePop();
+        if (_finished) {
+          return Scaffold(
+            body: ResultScaffold(
+              key: const ValueKey('dialogue-play-result'),
+              learnedNames: r.learned,
+              primaryLabel: '再演一组',
+              onPrimary: () => setState(() => _start(_data!)),
+              onGrowth: close,
+            ),
+          );
+        }
+        final step = r.step;
+        return LessonScaffold(
+          subject: 'english',
+          title: '对话摆演',
+          phase: 1,
+          step: r.done,
+          total: r.total,
+          onClose: close,
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                '${r.scene.title}（${r.scene.role}）',
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 16),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                '${step.speaker}：${step.line}',
+                key: const ValueKey('dialogue-play-line'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 22),
+              ),
+              TextButton.icon(
+                key: const ValueKey('dialogue-play-listen'),
+                onPressed: () => _speech.speak(step.audioId),
+                icon: const Icon(Icons.volume_up),
+                label: const Text('再听一遍'),
+              ),
+              if (_last != null)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(DialoguePlayPage.iconFor(_last!.anim)),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          _last!.result,
+                          key: const ValueKey('dialogue-play-result-text'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              if (!r.stepDone)
+                for (final i in r.visible)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: LxButton.primary(
+                      key: ValueKey('dialogue-play-choice-$i'),
+                      label: step.choices[i].text,
+                      onPressed: () => _choose(i),
+                    ),
+                  ),
+              if (_notice != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(_notice!, textAlign: TextAlign.center),
+                ),
+              if (r.stepDone)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: LxButton.primary(
+                    key: const ValueKey('dialogue-play-next'),
+                    label: r.isFinished ? '看结果' : '继续演',
+                    onPressed: _next,
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

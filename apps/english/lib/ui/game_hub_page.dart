@@ -10,6 +10,7 @@ import '../domain/transform_question.dart';
 import 'cover_word_page.dart';
 import 'dialogue_branch_page.dart';
 import 'frog_pond_game_page.dart';
+import 'dialogue_play_page.dart';
 import 'gate_page.dart';
 import 'guess_game_page.dart';
 import 'listen_place_page.dart';
@@ -129,6 +130,12 @@ class _GameHubPageState extends State<GameHubPage> {
         desc: '听顾客要什么，把货拖到柜台里摆好，数量要对。',
         icon: Icons.point_of_sale,
         page: ShopStallPage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '对话摆演',
+        desc: '扮演场景里的角色，选对回应把对话演完；选错也会有有趣的结果。',
+        icon: Icons.theater_comedy,
+        page: DialoguePlayPage(assetPath: assetPath),
       ),
       _Game(
         title: '青蛙吃虫',
