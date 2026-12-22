@@ -61,18 +61,23 @@
     "Unit 4": [
       {
         "id": "english.g3.v1.u04.k001",
-        "name": "看与喜欢",
-        "pattern": "Look at the ___. I like the ___."
+        "name": "问喜不喜欢水果",
+        "pattern": "Do you like ___?"
       },
       {
         "id": "english.g3.v1.u04.k002",
-        "name": "描述高矮",
-        "pattern": "It's tall. / It's short."
+        "name": "回答喜欢与不喜欢",
+        "pattern": "Yes, I do. / No, I don't. I like ___."
       },
       {
         "id": "english.g3.v1.u04.k003",
-        "name": "描述颜色",
-        "pattern": "It's green / red / yellow."
+        "name": "说怎么帮植物",
+        "pattern": "How can we help? / We can water the flowers."
+      },
+      {
+        "id": "english.g3.v1.u04.k004",
+        "name": "说植物需要什么",
+        "pattern": "Plants need air, water and sun."
       }
     ],
     "Unit 5": [
