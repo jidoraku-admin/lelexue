@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from claimable import (claimed_ids, dep_done, dep_ids, effective_done, load_rows,  # noqa: E402
-                       num_deps, num_index, start_decisions, start_gate_blocked)
+                       num_deps, num_index, start_decisions, start_gate_blocked, claim_gates)
 
 
 def is_review(r, rid):
@@ -71,7 +71,11 @@ def pending_rows(key, rows, claimed):
     out = []
     idx = None
     started = set(start_decisions().get(key, {}))
+    gates = claim_gates()
     for rid, r in rows.items():
+        # 外部门槛登记（claim-gates.json）同样挡住审核行派发，门槛删除后恢复
+        if rid in gates:
+            continue
         if not r["file"].startswith(f"wbs-{key}"):
             continue
         if not is_review(r, rid) or effective_done(r) or rid in claimed:
