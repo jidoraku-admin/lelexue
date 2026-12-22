@@ -24,6 +24,7 @@ import 'catalog/math_catalog.dart';
 import 'build/build_page.dart';
 import 'build/fraction_page.dart';
 import 'build/length_page.dart';
+import 'build/net_page.dart';
 import 'build/occlusion_page.dart';
 import 'layout/math_layout.dart';
 import 'learn/learn_data.dart';
@@ -421,6 +422,8 @@ class _MathEntryState extends State<MathEntry> {
         return step('build');
       case LessonStepKind.occlusion:
         return step('occlusion');
+      case LessonStepKind.net:
+        return step('net');
       case LessonStepKind.length:
         return step('length');
       case LessonStepKind.angle:
@@ -484,6 +487,11 @@ class _MathEntryState extends State<MathEntry> {
         );
       case LessonStepKind.occlusion:
         body = OcclusionPracticeLoader(
+          loadSource: src,
+          onMasteryDrafts: _onMasteryDrafts,
+        );
+      case LessonStepKind.net:
+        body = NetPracticeLoader(
           loadSource: src,
           onMasteryDrafts: _onMasteryDrafts,
         );
