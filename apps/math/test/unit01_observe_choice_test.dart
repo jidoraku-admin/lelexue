@@ -6,7 +6,7 @@ import 'package:lelexue_math/unit01/items_loader.dart';
 import 'package:lelexue_math/unit01/judge.dart';
 import 'package:lelexue_math/unit01/unit01_page.dart';
 
-// MA-03-f：观察选择（observe_choice）与 k002、k003、k005、k006 数据联调（#3，数学-10）。
+// MA-03-f：观察选择（observe_choice）与 k003、k006 数据联调（MA-69：k002、k005 已移出本册）（#3，数学-10）。
 // 读取应用实际打包的题库资源，经 items_loader → Unit01Page → judge 走完整作答流程。
 // S-09-d 审计结论：第一单元无框架迁移项，故本测试不依赖 packages/shared 的玩法框架。
 const _assetPath = 'assets/pep/g3a/data/math-g3-unit01-items.json';
@@ -31,11 +31,9 @@ void main() {
         ),
       );
 
-  test('observe_choice 恰为 k002、k003、k005、k006 四题', () {
+  test('observe_choice 恰为 k003、k006 两题', () {
     expect(observe.map((i) => i.id).toList(), [
-      'math.g3.v1.u01.k002',
       'math.g3.v1.u01.k003',
-      'math.g3.v1.u01.k005',
       'math.g3.v1.u01.k006',
     ]);
   });
@@ -66,9 +64,9 @@ void main() {
     });
   }
 
-  testWidgets('四题连续作答：结算页只按每题首次作答计分', (tester) async {
+  testWidgets('两题连续作答：结算页只按每题首次作答计分', (tester) async {
     await pump(tester, observe);
-    // 第 1 题首次答错再答对，其余三题一次答对。
+    // 第 1 题首次答错再答对，第 2 题一次答对。
     await tester.tap(find.byKey(Key('option-${observe[0].distractors.first}')));
     await tester.pump();
     for (var i = 0; i < observe.length; i++) {
@@ -77,7 +75,7 @@ void main() {
       await tester.tap(find.text('下一题'));
       await tester.pump();
     }
-    expect(find.text('本轮答对 3 / 4 题'), findsOneWidget);
+    expect(find.text('本轮答对 1 / 2 题'), findsOneWidget);
   });
 }
 

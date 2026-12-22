@@ -6,8 +6,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/build/angle_judge.dart';
 import 'package:lelexue_math/build/angle_page.dart';
-import 'package:lelexue_math/build/build_judge.dart';
-import 'package:lelexue_math/build/build_page.dart';
 import 'package:lelexue_math/build/expr_judge.dart';
 import 'package:lelexue_math/build/expr_page.dart';
 import 'package:lelexue_math/build/find_angle_judge.dart';
@@ -24,8 +22,6 @@ import 'package:lelexue_math/build/measure_judge.dart';
 import 'package:lelexue_math/build/measure_page.dart';
 import 'package:lelexue_math/build/net_judge.dart';
 import 'package:lelexue_math/build/net_page.dart';
-import 'package:lelexue_math/build/occlusion_judge.dart';
-import 'package:lelexue_math/build/occlusion_page.dart';
 import 'package:lelexue_math/build/pairing_judge.dart';
 import 'package:lelexue_math/build/pairing_page.dart';
 import 'package:lelexue_math/build/place_value_judge.dart';
@@ -39,8 +35,6 @@ String _data(String name) =>
 
 void main() {
   final pages = <String, Widget Function()>{
-    '方块搭建': () =>
-        BuildPracticePage(items: parseBuildItems(_data('unit01-build-items'))),
     '表达式': () =>
         ExprPracticePage(items: parseExprItems(_data('unit02-expr-items'))),
     '长度': () =>
@@ -65,8 +59,6 @@ void main() {
         items: parsePairingItems(_data('unit07-pairing-items'))),
     '展开图': () =>
         NetPracticePage(items: parseNetItems(_data('unit01-net-items'))),
-    '遮挡': () => OcclusionPracticePage(
-        items: parseOcclusionItems(_data('unit01-occlusion-items'))),
   };
 
   for (final width in [390.0, 1280.0]) {

@@ -32,7 +32,7 @@ void main() {
     final tr = MasteryTracker();
     final passed = <String>[];
     await t.pumpWidget(_app(allRight: true, tracker: tr, passed: passed));
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < 2; i++) {
       await t.tap(find.byKey(const Key('answer')));
       await t.pump();
       final next = find.byType(FilledButton);
@@ -46,7 +46,7 @@ void main() {
   testWidgets('全错：不上报通过', (t) async {
     final passed = <String>[];
     await t.pumpWidget(_app(allRight: false, passed: passed));
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < 2; i++) {
       await t.tap(find.byKey(const Key('answer')));
       await t.pump();
       final next = find.byType(FilledButton);
