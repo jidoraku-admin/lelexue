@@ -27,6 +27,7 @@ import 'content/chemistry_catalog.dart';
 import 'content/lessons.dart';
 import 'content/recipe_data.dart';
 import 'learn/challenge_progress.dart';
+import 'learn/explain_data.dart';
 import 'learn/learn_data.dart';
 import 'learn/learn_progress.dart';
 import 'slices/learn/learn_page.dart';
@@ -243,6 +244,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     userId: widget.userId,
   );
   LearnLibrary _learnLib = const {};
+  ExplainLibrary _explainLib = const {};
   // 实验配方（H-9）：从数据文件后台加载。
   List<Recipe> _recipes = const [];
   // 「闯」进度（C-IN-15）：实验配方通关与待回收错步。
@@ -272,6 +274,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
     });
     loadRecipes(widget.learnBundle ?? chemistryBundle).then((rs) {
       _recipes = rs;
+      if (mounted) setState(() {});
+    });
+    loadExplainLibrary(
+      widget.learnBundle ?? chemistryBundle,
+      chemistryCatalog.shortId,
+    ).then((lib) {
+      _explainLib = lib;
       if (mounted) setState(() {});
     });
     loadLearnLibrary(widget.learnBundle ?? chemistryBundle).then((lib) {
@@ -354,6 +363,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
           title: title,
           progress: _learn,
           startAt: at,
+          explain: _explainLib[lesson.shortId],
         ),
       ),
     );
@@ -542,6 +552,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       onContinue: () => _open(
         () => LearnPage(
           lesson: _learnLib[target.id]!,
+          explain: _explainLib[target.id],
           title: target.title,
           progress: _learn,
         ),
@@ -1036,6 +1047,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             title: learnTitle,
             progress: _learn,
             startAt: startAt,
+            explain: _explainLib[lesson.id],
           ),
         ),
       ),

@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/explain/explain_all.dart';
+import 'package:shared/story_film/story_film_all.dart'
+    show StoryFilmBackend, StoryFilmBackendFactory;
 
-import 'package:shared/widgets/widgets.dart' show LessonScaffold, LxButton, LxCard, LxColors, LxEmptyState;
+import 'package:shared/widgets/widgets.dart'
+    show LessonScaffold, LxButton, LxCard, LxColors, LxEmptyState;
 
 import '../domain/lesson_learn.dart';
 import 'char_card_view.dart';
@@ -15,7 +19,15 @@ class LearnPage extends StatefulWidget {
     required this.onComplete,
     this.startScreen = 0,
     this.onSpeak,
+    this.explain,
+    this.backendFactory,
   });
+
+  /// CH-88：本课讲解（共通讲解播放器）；为空时不显示讲解块。缺片时播放器自动显示文字讲解。
+  final ExplainLesson? explain;
+
+  /// 讲解成片的播放后端工厂；缺省不播片（打开失败即走文字讲解兜底）。
+  final StoryFilmBackendFactory? backendFactory;
 
   /// CH-73：生字卡喇叭；没有读音资源时为空，喇叭置灰。
   final void Function(String char)? onSpeak;
@@ -69,12 +81,18 @@ class _LearnPageState extends State<LearnPage> {
         key: const ValueKey('learn-summary'),
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('本课要点', style: TextStyle(fontSize: 20, color: LxColors.text)),
+          const Text(
+            '本课要点',
+            style: TextStyle(fontSize: 20, color: LxColors.text),
+          ),
           const SizedBox(height: 12),
           for (final p in widget.lesson.keyPoints)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: Text('• $p', style: const TextStyle(fontSize: 16, color: LxColors.text)),
+              child: Text(
+                '• $p',
+                style: const TextStyle(fontSize: 16, color: LxColors.text),
+              ),
             ),
         ],
       );
@@ -101,7 +119,20 @@ class _LearnPageState extends State<LearnPage> {
             const SizedBox(height: 12),
           ],
         ],
-        Text(s.text, style: const TextStyle(fontSize: 18, color: LxColors.text)),
+        if (_i == 0 && widget.explain != null) ...[
+          Container(
+            key: const ValueKey('learn-explain'),
+            margin: const EdgeInsets.only(bottom: 12),
+            child: ExplainPlayer(
+              lesson: widget.explain!,
+              backendFactory: widget.backendFactory ?? _noBackend,
+            ),
+          ),
+        ],
+        Text(
+          s.text,
+          style: const TextStyle(fontSize: 18, color: LxColors.text),
+        ),
         if (widget.lesson.cardsFor(s).isNotEmpty) ...[
           const SizedBox(height: 12),
           CharCardPager(
@@ -116,13 +147,19 @@ class _LearnPageState extends State<LearnPage> {
             runSpacing: 8,
             children: [
               for (final c in s.chars)
-                Text(c, style: const TextStyle(fontSize: 36, color: LxColors.text)),
+                Text(
+                  c,
+                  style: const TextStyle(fontSize: 36, color: LxColors.text),
+                ),
             ],
           ),
         ],
         if (s.hint != null) ...[
           const SizedBox(height: 12),
-          Text(s.hint!, style: const TextStyle(fontSize: 15, color: LxColors.text)),
+          Text(
+            s.hint!,
+            style: const TextStyle(fontSize: 15, color: LxColors.text),
+          ),
         ],
         if (s.isCheck) ..._checkBody(s),
       ],
@@ -167,60 +204,72 @@ class _LearnPageState extends State<LearnPage> {
 
   @override
   Widget build(BuildContext context) {
+    // CH-88：宽屏（>800）内容居中、放大字号；小屏不变。共通版心（S-65-a）上线后改用之。
+    final mq = MediaQuery.of(context);
+    final wide = mq.size.width > 800;
     return LessonScaffold(
       subject: 'chinese',
       title: widget.lesson.title,
       phase: 0,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 840),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  '${_i + 1} / $_count',
-                  key: const ValueKey('learn-progress'),
-                  style: const TextStyle(color: LxColors.textSecondary),
-                ),
-                const SizedBox(height: 12),
-                Expanded(child: SingleChildScrollView(child: _body())),
-                Row(
-                  children: [
-                    LxButton.secondary(
-                      key: const ValueKey('learn-prev'),
-                      label: '上一屏',
-                      expand: false,
-                      onPressed: _i == 0 ? null : () => _go(_i - 1),
-                    ),
-                    const SizedBox(width: 8),
-                    LxButton.secondary(
-                      key: const ValueKey('learn-skip'),
-                      label: '跳到要点',
-                      expand: false,
-                      onPressed: () => _go(_count - 1),
-                    ),
-                    const Spacer(),
-                    if (_isSummary)
-                      LxButton.primary(
-                        key: const ValueKey('learn-finish'),
-                        label: '完成',
-                        expand: false,
-                        onPressed: _finish,
-                      )
-                    else
-                      LxButton.primary(
-                        key: const ValueKey('learn-next'),
-                        label: '下一屏',
-                        expand: false,
-                        onPressed: () => _go(_i + 1),
+      body: MediaQuery(
+        data: wide
+            ? mq.copyWith(textScaler: const TextScaler.linear(1.25))
+            : mq,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: wide ? 960 : 840),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    '${_i + 1} / $_count',
+                    key: const ValueKey('learn-progress'),
+                    style: const TextStyle(color: LxColors.textSecondary),
+                  ),
+                  const SizedBox(height: 12),
+                  Expanded(child: SingleChildScrollView(child: _body())),
+                  Row(
+                    children: [
+                      Flexible(
+                        child: LxButton.secondary(
+                          key: const ValueKey('learn-prev'),
+                          label: '上一屏',
+                          expand: false,
+                          onPressed: _i == 0 ? null : () => _go(_i - 1),
+                        ),
                       ),
-                  ],
-                ),
-              ],
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: LxButton.secondary(
+                          key: const ValueKey('learn-skip'),
+                          label: '跳到要点',
+                          expand: false,
+                          onPressed: () => _go(_count - 1),
+                        ),
+                      ),
+                      const Spacer(),
+                      if (_isSummary)
+                        LxButton.primary(
+                          key: const ValueKey('learn-finish'),
+                          label: '完成',
+                          expand: false,
+                          onPressed: _finish,
+                        )
+                      else
+                        LxButton.primary(
+                          key: const ValueKey('learn-next'),
+                          label: '下一屏',
+                          expand: false,
+                          onPressed: () => _go(_i + 1),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -228,6 +277,8 @@ class _LearnPageState extends State<LearnPage> {
     );
   }
 }
+
+StoryFilmBackend _noBackend() => throw UnsupportedError('no backend');
 
 /// 知识卡册：每个已学完的课一张要点卡。
 class KnowledgeCardBookPage extends StatelessWidget {
@@ -270,7 +321,10 @@ class KnowledgeCardBookPage extends StatelessWidget {
                         Expanded(
                           child: Text(
                             '本单元知识卡集齐啦！',
-                            style: TextStyle(fontSize: 16, color: LxColors.text),
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: LxColors.text,
+                            ),
                           ),
                         ),
                       ],
@@ -283,8 +337,18 @@ class KnowledgeCardBookPage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(l.title, style: const TextStyle(fontSize: 18, color: LxColors.text)),
-                        for (final p in l.keyPoints) Text('• $p', style: const TextStyle(color: LxColors.text)),
+                        Text(
+                          l.title,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            color: LxColors.text,
+                          ),
+                        ),
+                        for (final p in l.keyPoints)
+                          Text(
+                            '• $p',
+                            style: const TextStyle(color: LxColors.text),
+                          ),
                       ],
                     ),
                   ),
