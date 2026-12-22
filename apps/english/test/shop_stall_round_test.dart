@@ -117,18 +117,8 @@ void main() {
       jsonDecode(File('assets/data/pep/shop_stall.json').readAsStringSync())
           as Map<String, dynamic>;
   for (final n in [1, 2, 3]) {
-    test('数据驱动：Unit $n 不改代码即可玩', () {
-      final orders = shopStallOrdersFromJson(data, 'unit$n', seed: 3);
-      expect(orders, isNotEmpty);
-      expect(orders.length, lessThanOrEqualTo(8));
-      final r = ShopStallRound(orders: orders);
-      for (var i = 0; i < orders.length; i++) {
-        _fill(r, r.current.wants);
-        expect(r.submit(), isTrue, reason: r.current.sentence);
-        r.next();
-      }
-      expect(r.isFinished, isTrue);
-      expect(r.learned.length, orders.length);
+    test('EN-T-329：Unit $n 教材没有摆摊找零，数据已清空', () {
+      expect(shopStallOrdersFromJson(data, 'unit$n'), isEmpty);
     });
   }
 }

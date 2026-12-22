@@ -4,10 +4,10 @@
     {
       "id": "physics.g8.v1.u01.i501", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
       "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
-      "stem": { "text": "用分度值为 1 mm 的刻度尺测量一支铅笔，下列记录中正确的是？" },
-      "options": [{ "text": "7.5 cm" }, { "text": "7.52 cm" }, { "text": "7.520 cm" }, { "text": "7.52 mm" }],
-      "answer": { "kind": "choice", "index": 1 },
-      "explanation": { "text": "分度值为 1 mm 时，估读到 0.1 mm，记作 7.52 cm，最后一位 2 是估读值。" },
+      "stem": { "text": "使用刻度尺测量长度之前，要先观察哪三项？" },
+      "options": [{ "text": "零刻线、量程、分度值" }, { "text": "颜色、长度、价格" }, { "text": "产地、品牌、厚度" }, { "text": "重量、材料、形状" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "explanation": { "text": "使用刻度尺前先看零刻线是否磨损、量程多大、分度值是多少。" },
       "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
       "version": 1, "status": "draft"
     },
@@ -44,10 +44,10 @@
     {
       "id": "physics.g8.v1.u01.i505", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
       "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
-      "stem": { "text": "用分度值为 1 mm 的刻度尺测量一物体，记录为 3.56 cm。其中哪一位是估读值？" },
-      "options": [{ "text": "3（cm）" }, { "text": "5（0.1 cm）" }, { "text": "6（0.01 cm）" }],
-      "answer": { "kind": "choice", "index": 2 },
-      "explanation": { "text": "分度值为 1 mm（0.1 cm）时，前三位 3.5 cm 是准确值，最后一位 6 是估读值。" },
+      "stem": { "text": "用刻度尺读数时，视线应该怎样？" },
+      "options": [{ "text": "正对所读的刻线" }, { "text": "从左边斜着看" }, { "text": "从右边斜着看" }, { "text": "哪个方向都可以" }],
+      "answer": { "kind": "choice", "index": 0 },
+      "explanation": { "text": "读数时视线要正对刻线，斜着看会读错。" },
       "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
       "version": 1, "status": "draft"
     },
@@ -84,11 +84,11 @@
     {
       "id": "physics.g8.v1.u01.i601", "subject": "physics", "stage": "junior", "grade": 8, "volume": 1, "unit": "u01",
       "knowledgePoints": ["physics.g8.v1.u01.k001"], "itemType": "physics.choice", "level": 1, "difficulty": 2,
-      "stem": { "text": "某刻度尺测量值记为 12.3 cm，它的分度值是？" },
-      "options": [{ "text": "1 cm" }, { "text": "1 mm" }, { "text": "0.01 cm" }, { "text": "1 m" }],
+      "stem": { "text": "某刻度尺相邻两条刻线之间的距离是 1 mm，它的分度值是？" },
+      "options": [{ "text": "1 cm" }, { "text": "1 mm" }, { "text": "1 dm" }, { "text": "1 m" }],
       "answer": { "kind": "choice", "index": 1 },
       "params": { "role": "reserve" },
-      "explanation": { "text": "最后一位 3 是估读值，位于 0.1 cm（即 1 mm）位，所以分度值是 1 mm。" },
+      "explanation": { "text": "分度值就是相邻两条刻线之间代表的长度，这里是 1 mm。" },
       "source": { "origin": "original", "reference": "人教版八年级上册第一章第 1–4 节（概括，不入库原文）", "generator": "manual" },
       "version": 1, "status": "draft"
     },
@@ -153,7 +153,7 @@
     "point.p2.title": "P2 平均速度计算",
     "point.p3.title": "P3 匀速与变速",
     "point.p4.title": "P4 选择参照物",
-    "point.p1.principle": "读刻度尺要估读到分度值的下一位，并带上单位。",
+    "point.p1.principle": "读刻度尺要先看零刻线、量程和分度值，视线正对刻线，并带上单位。",
     "point.p2.principle": "平均速度等于总路程除以总时间，不是速度的简单平均。",
     "point.p3.principle": "相等时间内通过的路程都相等，才是匀速直线运动。",
     "point.p4.principle": "运动与静止是相对的，取决于选哪个物体作参照物。"

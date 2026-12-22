@@ -34,7 +34,7 @@ void main() {
       expect((p['toleranceCm'] as num).toDouble(), rulerToleranceCm);
       final accepted =
           ((items[i]['answer'] as Map)['accepted'] as List).single as String;
-      expect(accepted, '${q.trueLengthCm.toStringAsFixed(2)} cm');
+      expect(accepted, '${q.trueLengthCm.toStringAsFixed(1)} cm');
     }
   });
 }

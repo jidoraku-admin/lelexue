@@ -40,9 +40,9 @@ void main() {
     await tester.pumpWidget(const PhysicsFirstSliceApp());
     await tester.pumpAndSettle();
 
-    // 第 1 题：车身 1.00 cm → 3.45 cm，长 2.45 cm
+    // 第 1 题：车身 1.0 cm → 3.4 cm，长 2.4 cm
     await _tapRulerCm(tester, 1.00);
-    await _tapRulerCm(tester, 3.45);
+    await _tapRulerCm(tester, 3.4);
     await tester.ensureVisible(find.text('确认'));
     await tester.tap(find.text('确认'));
     await tester.pump();
