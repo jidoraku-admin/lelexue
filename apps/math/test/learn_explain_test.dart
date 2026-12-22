@@ -1,0 +1,49 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:lelexue_math/learn/learn_data.dart';
+import 'package:lelexue_math/learn/learn_page.dart';
+import 'package:shared/explain/explain_all.dart';
+
+void main() {
+  final manifest = ExplainManifest.tryFromJson(
+    jsonDecode(
+      File('assets/pep/g3a/learn/explain_manifest.json').readAsStringSync(),
+    ),
+  )!;
+
+  test('清单覆盖每课学习数据，演示数据合法', () {
+    var n = 0;
+    for (final f in Directory('assets/pep/g3a/learn').listSync()) {
+      if (!f.path.contains('unit')) continue;
+      for (final id in parseLearnUnit(File(f.path).readAsStringSync()).keys) {
+        final l = manifest.lesson(id);
+        expect(l, isNotNull, reason: id);
+        expect(validateExplainDemo(l!.demo!), isEmpty, reason: id);
+        n++;
+      }
+    }
+    expect(n, 40);
+  });
+
+  testWidgets('学页第一屏显示讲解（缺片文字兜底）', (t) async {
+    final first = manifest.lessons.first;
+    await t.pumpWidget(
+      MaterialApp(
+        home: LearnPage(
+          title: '学',
+          lesson: LearnLesson(first.lessonId, const [
+            LearnScreen(type: 'scene', text: '情境'),
+            LearnScreen(type: 'keypoints', text: '要点', keyPoints: ['a']),
+          ]),
+          onLearned: () {},
+          explain: first,
+        ),
+      ),
+    );
+    expect(find.byKey(const Key('learn-explain')), findsOneWidget);
+    expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
+  });
+}
