@@ -102,6 +102,14 @@
         "I smile at Tom.",
         "I share my pen."
       ]
+    },
+    {
+      "pattern": "Oh no! / It's OK. / We can share. / Thank you.",
+      "usage": "同伴遇到小麻烦先说 Oh no!，再用 It's OK. 安慰、We can share. 提议分享，别人帮了你说 Thank you.",
+      "examples": [
+        "Oh no! I have no pencil.",
+        "It's OK. We can share."
+      ]
     }
   ],
   "grammar": [
