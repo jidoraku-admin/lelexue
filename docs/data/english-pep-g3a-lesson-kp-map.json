@@ -147,8 +147,8 @@
        "practice": {
         "Bye": [
          "english.g3.pep.u01.ch001",
-         "english.g3.pep.u01.ch005",
-         "english.g3.pep.u01.ch008"
+         "english.g3.pep.u01.ch002",
+         "english.g3.pep.u01.ch004"
         ]
        },
        "status": "covered"
@@ -202,8 +202,8 @@
        "practice": {
         "Oh no": [
          "english.g3.pep.u01.ch015",
-         "english.g3.pep.u01.cd005",
-         "english.g3.pep.u01.cd006"
+         "english.g3.pep.u01.cd001",
+         "english.g3.pep.u01.cd005"
         ],
         "It's OK": [
          "english.g3.pep.u01.ch015",
@@ -476,16 +476,14 @@
         "sister": [
          "english.g3.pep.u02.ch006",
          "english.g3.pep.u02.ch011",
-         "english.g3.pep.u02.cd001"
+         "english.g3.pep.u02.cd004"
         ],
         "mother": [
-         "english.g3.pep.u02.cd001",
          "english.g3.pep.u02.lc001",
          "english.g3.pep.u02.tr001"
         ],
         "father": [
-         "english.g3.pep.u02.ch004",
-         "english.g3.pep.u02.cd001"
+         "english.g3.pep.u02.ch004"
         ],
         "grandfather": [
          "english.g3.pep.u02.lc002"
@@ -622,7 +620,7 @@
         "aunt": [
          "english.g3.pep.u02.ch007",
          "english.g3.pep.u02.ch009",
-         "english.g3.pep.u02.jp003"
+         "english.g3.pep.u02.cd001"
         ],
         "cousin": [
          "english.g3.pep.u02.ch003",
@@ -677,7 +675,6 @@
        },
        "practice": {
         "big": [
-         "english.g3.pep.u02.cd005",
          "english.g3.pep.u02.jp005",
          "english.g3.pep.u02.lc009"
         ],
@@ -2111,6 +2108,57 @@
     }
    ],
    "productWordsNotInTextbookPoints": []
+  }
+ ],
+ "backMatter": [
+  {
+   "id": "en.g3a.back.revision",
+   "name": "Revision Being a good guest",
+   "pages": "p74-77",
+   "kind": "revision",
+   "status": "registered"
+  },
+  {
+   "id": "en.g3a.back.app1-songs",
+   "name": "Appendix 1 Songs",
+   "pages": "p78-79",
+   "kind": "appendix",
+   "status": "registered"
+  },
+  {
+   "id": "en.g3a.back.app2-chants",
+   "name": "Appendix 2 Chants in Letters and sounds",
+   "pages": "p80-82",
+   "kind": "appendix",
+   "status": "registered"
+  },
+  {
+   "id": "en.g3a.back.app3-unit-words",
+   "name": "Appendix 3 Words in each unit",
+   "pages": "p83-85",
+   "kind": "appendix",
+   "status": "registered"
+  },
+  {
+   "id": "en.g3a.back.app4-vocabulary",
+   "name": "Appendix 4 Vocabulary",
+   "pages": "p86-88",
+   "kind": "appendix",
+   "status": "registered"
+  },
+  {
+   "id": "en.g3a.back.app5-expressions",
+   "name": "Appendix 5 Useful expressions",
+   "pages": "p89-90",
+   "kind": "appendix",
+   "status": "registered"
+  },
+  {
+   "id": "en.g3a.back.app6-alphabet",
+   "name": "Appendix 6 The alphabet",
+   "pages": "p91",
+   "kind": "appendix",
+   "status": "registered"
   }
  ]
 }
