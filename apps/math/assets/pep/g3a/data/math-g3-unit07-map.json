@@ -5,7 +5,6 @@
   },
   "stageCount": 4,
   "candidates": [
-    {"id": "map-u01-occlusion", "play": "occlusion", "knowledgePoint": "math.g3.v1.u01.k005", "itemFrom": 0, "itemTo": 5},
     {"id": "map-u01-net", "play": "net", "knowledgePoint": "math.g3.v1.u01.k006", "itemFrom": 0, "itemTo": 5},
     {"id": "map-u02-expr", "play": "expr", "knowledgePoint": "math.g3.v1.u02.k001", "itemFrom": 0, "itemTo": 5},
     {"id": "map-u03-ruler", "play": "ruler", "knowledgePoint": "math.g3.v1.u03.k005", "itemFrom": 0, "itemTo": 5},

@@ -132,9 +132,9 @@ void main() {
         }
       }
     }
-    // 当前基线：缺口由 MA-70/MA-72 补，超纲由 MA-69 移出；补完后这里应降到 0。
+    // 当前基线：缺口由 MA-70/MA-72 补；超纲项已由 MA-69 移出（PR #4912），应为 0。
     expect(gaps, greaterThan(0));
-    expect(oos, 2);
+    expect(oos, 0);
   });
 
   test('教材页码在 1–103 之内', () {
