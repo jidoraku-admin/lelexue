@@ -8,6 +8,7 @@ export 'drag_build_view.dart';
 export 'growth_avatar.dart';
 export 'level_badge.dart';
 export 'lunxue_shell.dart';
+export 'lx_frame.dart';
 export 'lx_ui.dart';
 export 'mascot.dart';
 export 'notification_list.dart';
