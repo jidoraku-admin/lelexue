@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build，variant=measure_length",
+    "subject": "math",
+    "unit": "第 3 单元 长度（毫米、分米）",
+    "note": "MA-61 R3a 刻度尺；长度一律以毫米存；原创；status=draft"
+  },
+  "groupSize": 5,
+  "items": [
+    {"id": "math.g3.v1.u03.r001", "itemType": "math.build", "variant": "measure_length", "knowledgePoint": "math.g3.v1.u03.k005", "prompt": "拖动尺子上的端点，量出这支铅笔的长度。", "objectName": "一支铅笔", "objectMm": 150, "rulerMm": 200, "allowedUnits": ["mm", "cm"], "hint": "铅笔的左端对着 0 刻度。"},
+    {"id": "math.g3.v1.u03.r002", "itemType": "math.build", "variant": "measure_length", "knowledgePoint": "math.g3.v1.u03.k005", "prompt": "量一量这块橡皮有多长。", "objectName": "一块橡皮", "objectMm": 40, "rulerMm": 100, "allowedUnits": ["mm", "cm"], "hint": "换成毫米看看，一大格里有 10 小格。"},
+    {"id": "math.g3.v1.u03.r003", "itemType": "math.build", "variant": "measure_length", "knowledgePoint": "math.g3.v1.u03.k005", "prompt": "这片树叶不是整厘米，量一量它的长度。", "objectName": "一片树叶", "objectMm": 85, "rulerMm": 150, "allowedUnits": ["mm", "cm"], "hint": "先找到最近的整厘米，再数小格。"},
+    {"id": "math.g3.v1.u03.r004", "itemType": "math.build", "variant": "measure_length", "knowledgePoint": "math.g3.v1.u03.k005", "prompt": "这本书长 2 分米，把端点拖到 2 分米处。", "objectName": "一本书", "objectMm": 200, "rulerMm": 300, "allowedUnits": ["mm", "cm", "dm"], "hint": "1 分米等于多少厘米？"},
+    {"id": "math.g3.v1.u03.r005", "itemType": "math.build", "variant": "measure_length", "knowledgePoint": "math.g3.v1.u03.k005", "prompt": "估一估：这支钢笔大约多长？端点差不多就行。", "objectName": "一支钢笔", "objectMm": 140, "rulerMm": 300, "allowedUnits": ["cm"], "tolerance": 10, "hint": "和你的手掌比一比。"}
+  ]
+}
