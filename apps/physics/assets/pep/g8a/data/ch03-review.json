@@ -1440,6 +1440,186 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i833",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：蒸饺子时，锅盖内侧会挂满小水珠，这些小水珠是怎么形成的？"
+   },
+   "options": [
+    {
+     "text": "锅内水蒸气遇到较冷的锅盖液化成小水珠"
+    },
+    {
+     "text": "锅盖把水直接凝固成小水珠"
+    },
+    {
+     "text": "锅内的水沸腾后直接落在锅盖上"
+    },
+    {
+     "text": "锅盖表面的水蒸发形成"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "水蒸气遇到温度较低的锅盖，液化成小水珠，同时放出热量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第5节（概括，不入库原文）。PH-IN-50 补 3-5 厨房物态变化；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i834",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：水烧开后，把火开得更大，锅里水的温度会怎样？"
+   },
+   "options": [
+    {
+     "text": "保持不变，仍是沸点"
+    },
+    {
+     "text": "继续明显升高"
+    },
+    {
+     "text": "先升高后降低"
+    },
+    {
+     "text": "逐渐降低"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "水沸腾时要吸热，但温度保持在沸点不变；火大只是让水汽化得更快。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第5节（概括，不入库原文）。PH-IN-50 补 3-5 厨房物态变化；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i835",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：从冰箱冷冻室取出的冻肉，表面很快出现一层白霜，这是什么物态变化？"
+   },
+   "options": [
+    {
+     "text": "凝华"
+    },
+    {
+     "text": "液化"
+    },
+    {
+     "text": "凝固"
+    },
+    {
+     "text": "熔化"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "空气中的水蒸气遇到很冷的冻肉，直接变成小冰晶，这是凝华，要放热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第5节（概括，不入库原文）。PH-IN-50 补 3-5 厨房物态变化；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i836",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：湿手去摸冰箱冷冻室里的冰块，手会被粘住，主要是因为什么？"
+   },
+   "options": [
+    {
+     "text": "手上的水遇冷凝固成冰，把手和冰块连在一起"
+    },
+    {
+     "text": "冰块熔化成水把手粘住"
+    },
+    {
+     "text": "手上的水汽化成水蒸气"
+    },
+    {
+     "text": "冰块升华后粘在手上"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "手上的水遇到很冷的冰块凝固成冰，使手与冰块冻在一起。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第5节（概括，不入库原文）。PH-IN-50 补 3-5 厨房物态变化；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
