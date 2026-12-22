@@ -6,8 +6,8 @@
   "volume": 1,
   "units": {
     "Unit 2": [
-      { "id": "math.g3.v1.u02.k001", "name": "同级运算：只有加减或只有乘除，从左往右依次算", "pages": [6, 7, 9], "level": 1, "validation": "pending" },
-      { "id": "math.g3.v1.u02.k002", "name": "两级运算：先算乘除，再算加减", "pages": [7, 9, 10], "level": 1, "validation": "pending" },
+      { "id": "math.g3.v1.u02.k001", "name": "只有加减或只有乘除，从左往右依次算", "pages": [6, 7, 9], "level": 1, "validation": "pending" },
+      { "id": "math.g3.v1.u02.k002", "name": "既有乘除又有加减：先算乘除，再算加减", "pages": [7, 9, 10], "level": 1, "validation": "pending" },
       { "id": "math.g3.v1.u02.k003", "name": "小括号：先算括号里面的，括号改变运算顺序", "pages": [8, 10, 19], "level": 1, "validation": "pending" },
       { "id": "math.g3.v1.u02.k004", "name": "比一比：有无括号时顺序与结果的不同", "pages": [8, 10, 19], "level": 1, "validation": "pending" },
       { "id": "math.g3.v1.u02.k005", "name": "把分步算式合并成综合算式", "pages": [6, 8, 11, 12], "level": 1, "validation": "pending" },
