@@ -23,7 +23,7 @@ void main() {
   ConceptAnimation? conceptAnimationFor(String step) =>
       ca.conceptAnimationFor(conceptAnimations, step);
 
-  test('七段脚本齐全，时长 30–60 秒，字幕停留不少于 字数÷4', () {
+  test('七段脚本齐全（配对 5 镜，其余 7 镜），时长 30–60 秒，字幕停留不少于 字数÷4', () {
     expect(conceptAnimations.map((a) => a.step), [
       'match',
       'radical',
@@ -35,7 +35,7 @@ void main() {
     ]);
     for (final a in conceptAnimations) {
       expect(a.totalSeconds, inInclusiveRange(30, 60), reason: a.step);
-      expect(a.shots.length, 7);
+      expect(a.shots.length, a.step == 'match' ? 5 : 7);
       expect(a.shots.first.name, startsWith('S0'));
       expect(a.shots.last.name, startsWith('END'));
       for (final s in a.shots) {
