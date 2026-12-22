@@ -73,7 +73,7 @@
  "lessons": [
   {
    "lessonId": "u1-a",
-   "title": "Say hello",
+   "title": "How do we greet friends?",
    "knowledgePoints": [
     "english.g3.pep.u01.k001",
     "english.g3.pep.u01.k002"
@@ -87,7 +87,7 @@
   },
   {
    "lessonId": "u1-b",
-   "title": "Nice to meet you",
+   "title": "How can we be a good friend?",
    "knowledgePoints": [
     "english.g3.pep.u01.k002",
     "english.g3.pep.u01.k003"
@@ -99,7 +99,7 @@
   },
   {
    "lessonId": "u1-c",
-   "title": "Good friends",
+   "title": "Project 与 Self-check",
    "knowledgePoints": [
     "english.g3.pep.u01.k004"
    ],
