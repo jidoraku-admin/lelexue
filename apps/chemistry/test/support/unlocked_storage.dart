@@ -29,6 +29,14 @@ Future<ProgressStorage> unlockedStorage(UserId userId) async {
       }
     }
   }
+  // 按课补题里的知识点（如第二单元课题 1 的空气组成）也要达到 1★、2★。
+  final lq = File('assets/rj/g9a/data/chemistry_lesson_questions.json');
+  if (lq.existsSync()) {
+    final root = jsonDecode(lq.readAsStringSync()) as Map<String, dynamic>;
+    for (final q in root['questions'] as List) {
+      points.add((q as Map<String, dynamic>)['knowledgePointId'] as String);
+    }
+  }
   final at = DateTime.utc(2026, 12, 1);
   for (final kp in points) {
     for (final level in [1, 2]) {
