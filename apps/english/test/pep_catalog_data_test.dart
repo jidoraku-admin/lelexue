@@ -28,13 +28,13 @@ void main() {
     }
   });
 
-  test('词条有释义，状态未核对时明示', () {
+  test('词条有释义，状态为已核对（EN-T-327）', () {
     (vocab['units'] as Map<String, dynamic>).forEach((_, list) {
       for (final w in list as List) {
         expect(((w as Map)['zh'] as String).trim(), isNotEmpty);
       }
     });
-    expect(vocab['status'], contains('not_checked'));
+    expect(vocab['status'], contains('已核对'));
   });
 
   test('来源记录与目录核对文件存在且声明页码偏移已核实（EN-T-278）', () {

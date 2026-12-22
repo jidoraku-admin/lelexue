@@ -1,0 +1,1920 @@
+{
+ "edition": "pep",
+ "volume": "g3a",
+ "subject": "english",
+ "task": "EN-T-327",
+ "status": "checked：知识点、页码与词句对照教材文本逐课核对（docs/planning/textbook-alignment/english.md 第一节；课本页=PDF页−5）。产品内容对照由 apps/english/tool/gen_kp_map.py 比对生成；status=gap 与 productWordsNotInTextbookPoints 为待补/待删缺口，由 EN-T-329～335 处理，处理后重跑脚本",
+ "note": "只记知识点名称、字词、句型与页码，不含教材原文（0003/0012）。study=学页命中的课号；practice=题库命中的题号（每词最多 3 个）。",
+ "units": [
+  {
+   "unit": "Unit 1",
+   "title": "Making friends",
+   "bigQuestion": "How do we make friends?",
+   "startPage": 2,
+   "parts": [
+    {
+     "part": "A",
+     "title": "How do we greet friends?",
+     "points": [
+      {
+       "id": "en.g3a.u01.a.hello-hi",
+       "name": "打招呼",
+       "pages": "p4",
+       "kind": "sentence",
+       "terms": [
+        "Hello",
+        "Hi"
+       ],
+       "study": {
+        "Hello": [
+         "u1-a"
+        ],
+        "Hi": [
+         "u1-a",
+         "u1-b"
+        ]
+       },
+       "practice": {
+        "Hello": [
+         "english.g3.pep.u01.ch001",
+         "english.g3.pep.u01.ch002",
+         "english.g3.pep.u01.ch008"
+        ],
+        "Hi": [
+         "english.g3.pep.u01.ch002",
+         "english.g3.pep.u01.ch004",
+         "english.g3.pep.u01.ch006"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u01.a.introduce",
+       "name": "说名字与自我介绍",
+       "pages": "p4",
+       "kind": "sentence",
+       "terms": [
+        "I'm",
+        "My name is"
+       ],
+       "study": {
+        "I'm": [
+         "u1-a",
+         "u1-b"
+        ]
+       },
+       "practice": {
+        "I'm": [
+         "english.g3.pep.u01.ch002",
+         "english.g3.pep.u01.ch003",
+         "english.g3.pep.u01.ch004"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u01.a.nice-to-meet",
+       "name": "初次见面问候",
+       "pages": "p4",
+       "kind": "sentence",
+       "terms": [
+        "Nice to meet you"
+       ],
+       "study": {
+        "Nice to meet you": [
+         "u1-a",
+         "u1-b"
+        ]
+       },
+       "practice": {
+        "Nice to meet you": [
+         "english.g3.pep.u01.ch001",
+         "english.g3.pep.u01.ch003",
+         "english.g3.pep.u01.ch005"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u01.a.body-words",
+       "name": "身体部位词",
+       "pages": "p5",
+       "kind": "word",
+       "terms": [
+        "ear",
+        "eye",
+        "mouth",
+        "hand",
+        "arm"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      },
+      {
+       "id": "en.g3a.u01.a.listen-do",
+       "name": "Listen and do 指令",
+       "pages": "p5",
+       "kind": "sentence",
+       "terms": [
+        "Listen!",
+        "Smile!",
+        "Bye"
+       ],
+       "study": {
+        "Bye": [
+         "u1-a",
+         "u1-b"
+        ]
+       },
+       "practice": {
+        "Bye": [
+         "english.g3.pep.u01.ch001",
+         "english.g3.pep.u01.ch005",
+         "english.g3.pep.u01.ch008"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u01.a.letters-a-d",
+       "name": "Letters and sounds Aa–Dd",
+       "pages": "p6",
+       "kind": "phonics",
+       "terms": [
+        "Aa",
+        "Bb",
+        "Cc",
+        "Dd"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "B",
+     "title": "How can we be a good friend?",
+     "points": [
+      {
+       "id": "en.g3a.u01.b.share-thanks",
+       "name": "Oh no! / It's OK. / We can share. / Thank you",
+       "pages": "p7",
+       "kind": "sentence",
+       "terms": [
+        "Oh no",
+        "It's OK",
+        "We can share",
+        "Thank"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      },
+      {
+       "id": "en.g3a.u01.b.good-friend-verbs",
+       "name": "做好朋友的动作词",
+       "pages": "p8",
+       "kind": "word",
+       "terms": [
+        "smile",
+        "listen",
+        "help",
+        "share"
+       ],
+       "study": {
+        "smile": [
+         "u1-c"
+        ],
+        "listen": [
+         "u1-c"
+        ],
+        "help": [
+         "u1-c"
+        ],
+        "share": [
+         "u1-c"
+        ]
+       },
+       "practice": {
+        "smile": [
+         "english.g3.pep.u01.ch009",
+         "english.g3.pep.u01.ch011",
+         "english.g3.pep.u01.cd004"
+        ],
+        "listen": [
+         "english.g3.pep.u01.ch009",
+         "english.g3.pep.u01.ch010",
+         "english.g3.pep.u01.ch012"
+        ],
+        "help": [
+         "english.g3.pep.u01.ch010",
+         "english.g3.pep.u01.ch011",
+         "english.g3.pep.u01.ch012"
+        ],
+        "share": [
+         "english.g3.pep.u01.ch009",
+         "english.g3.pep.u01.ch010",
+         "english.g3.pep.u01.ch012"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u01.b.start-to-read",
+       "name": "Start to read：say、friend、good",
+       "pages": "p9",
+       "kind": "word",
+       "terms": [
+        "say",
+        "friend",
+        "good"
+       ],
+       "study": {},
+       "practice": {
+        "friend": [
+         "english.g3.pep.u01.cd004"
+        ],
+        "good": [
+         "english.g3.pep.u01.lc006"
+        ]
+       },
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "C",
+     "title": "Project 与 Self-check",
+     "points": [
+      {
+       "id": "en.g3a.u01.c.project-self",
+       "name": "Project 交友思维导图与 Self-check",
+       "pages": "p10-11",
+       "kind": "project",
+       "terms": [
+        "思维导图",
+        "Self-check"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "R",
+     "title": "Reading time",
+     "points": [
+      {
+       "id": "en.g3a.u01.r.reading",
+       "name": "Reading time（Zoom 的故事）",
+       "pages": "p12-13",
+       "kind": "reading",
+       "terms": [
+        "Reading time"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    }
+   ],
+   "productWordsNotInTextbookPoints": [
+    "goodbye"
+   ]
+  },
+  {
+   "unit": "Unit 2",
+   "title": "Different families",
+   "bigQuestion": "What makes a family?",
+   "startPage": 14,
+   "parts": [
+    {
+     "part": "A",
+     "title": "Who lives with you?",
+     "points": [
+      {
+       "id": "en.g3a.u02.a.this-is",
+       "name": "This is my ___. / Nice to meet you",
+       "pages": "p16",
+       "kind": "sentence",
+       "terms": [
+        "This is my",
+        "Nice to meet you"
+       ],
+       "study": {
+        "This is my": [
+         "u2-a",
+         "u2-c"
+        ],
+        "Nice to meet you": [
+         "u2-a",
+         "u2-b",
+         "u2-c"
+        ]
+       },
+       "practice": {
+        "This is my": [
+         "english.g3.pep.u02.ch001",
+         "english.g3.pep.u02.ch002",
+         "english.g3.pep.u02.ch005"
+        ],
+        "Nice to meet you": [
+         "english.g3.pep.u02.ch003",
+         "english.g3.pep.u02.ch005",
+         "english.g3.pep.u02.ch006"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u02.a.family-words-a",
+       "name": "家人词 grandma、grandpa、mum、dad、sister",
+       "pages": "p16-17",
+       "kind": "word",
+       "terms": [
+        "grandma",
+        "grandpa",
+        "mum",
+        "dad",
+        "sister",
+        "grandmother",
+        "mother",
+        "father",
+        "grandfather",
+        "me"
+       ],
+       "study": {
+        "grandma": [
+         "u2-a"
+        ],
+        "grandpa": [
+         "u2-a"
+        ],
+        "mum": [
+         "u2-a",
+         "u2-c"
+        ],
+        "dad": [
+         "u2-a",
+         "u2-c"
+        ],
+        "sister": [
+         "u2-a",
+         "u2-b",
+         "u2-c"
+        ],
+        "grandmother": [
+         "u2-a",
+         "u2-c"
+        ],
+        "mother": [
+         "u2-a",
+         "u2-c"
+        ],
+        "father": [
+         "u2-a",
+         "u2-c"
+        ],
+        "grandfather": [
+         "u2-a",
+         "u2-c"
+        ]
+       },
+       "practice": {
+        "grandma": [
+         "english.g3.pep.u02.ch002",
+         "english.g3.pep.u02.cd002",
+         "english.g3.pep.u02.jp005"
+        ],
+        "grandpa": [
+         "english.g3.pep.u02.ch002",
+         "english.g3.pep.u02.jp005",
+         "english.g3.pep.u02.lc002"
+        ],
+        "mum": [
+         "english.g3.pep.u02.ch001",
+         "english.g3.pep.u02.jp001",
+         "english.g3.pep.u02.jp002"
+        ],
+        "dad": [
+         "english.g3.pep.u02.ch002",
+         "english.g3.pep.u02.ch004",
+         "english.g3.pep.u02.ch010"
+        ],
+        "sister": [
+         "english.g3.pep.u02.ch006",
+         "english.g3.pep.u02.ch011",
+         "english.g3.pep.u02.cd001"
+        ],
+        "mother": [
+         "english.g3.pep.u02.cd001",
+         "english.g3.pep.u02.lc001",
+         "english.g3.pep.u02.tr001"
+        ],
+        "father": [
+         "english.g3.pep.u02.ch004",
+         "english.g3.pep.u02.cd001"
+        ],
+        "grandfather": [
+         "english.g3.pep.u02.lc002"
+        ],
+        "me": [
+         "english.g3.pep.u02.ch003"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u02.a.greet-chant",
+       "name": "chant：How do you do? / How are you?",
+       "pages": "p17",
+       "kind": "sentence",
+       "terms": [
+        "How do you do",
+        "How are you"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      },
+      {
+       "id": "en.g3a.u02.a.letters-e-h",
+       "name": "Letters and sounds Ee–Hh",
+       "pages": "p18",
+       "kind": "phonics",
+       "terms": [
+        "Ee",
+        "Ff",
+        "Gg",
+        "Hh"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "B",
+     "title": "How are families different?",
+     "points": [
+      {
+       "id": "en.g3a.u02.b.is-this-your",
+       "name": "Is this/that your ___? Yes, it is. / No, it's my ___.",
+       "pages": "p19",
+       "kind": "sentence",
+       "terms": [
+        "Is this your",
+        "Is that your",
+        "Yes, it is",
+        "No, it's my"
+       ],
+       "study": {
+        "Is this your": [
+         "u2-a",
+         "u2-b"
+        ],
+        "Yes, it is": [
+         "u2-b"
+        ],
+        "No, it's my": [
+         "u2-b",
+         "u2-c"
+        ]
+       },
+       "practice": {
+        "Is this your": [
+         "english.g3.pep.u02.ch001",
+         "english.g3.pep.u02.ch005",
+         "english.g3.pep.u02.ch006"
+        ],
+        "Is that your": [
+         "english.g3.pep.u02.ch007",
+         "english.g3.pep.u02.cd004",
+         "english.g3.pep.u02.jp003"
+        ],
+        "Yes, it is": [
+         "english.g3.pep.u02.ch006",
+         "english.g3.pep.u02.ch007",
+         "english.g3.pep.u02.ch010"
+        ],
+        "No, it's my": [
+         "english.g3.pep.u02.ch003",
+         "english.g3.pep.u02.ch006",
+         "english.g3.pep.u02.ch007"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u02.b.family-words-b",
+       "name": "uncle、aunt、cousin、baby sister、brother",
+       "pages": "p20",
+       "kind": "word",
+       "terms": [
+        "uncle",
+        "aunt",
+        "cousin",
+        "baby sister",
+        "brother"
+       ],
+       "study": {
+        "uncle": [
+         "u2-a",
+         "u2-b",
+         "u2-c"
+        ],
+        "aunt": [
+         "u2-b",
+         "u2-c"
+        ],
+        "cousin": [
+         "u2-b",
+         "u2-c"
+        ],
+        "baby sister": [
+         "u2-b"
+        ],
+        "brother": [
+         "u2-a",
+         "u2-b",
+         "u2-c"
+        ]
+       },
+       "practice": {
+        "uncle": [
+         "english.g3.pep.u02.ch007",
+         "english.g3.pep.u02.ch008",
+         "english.g3.pep.u02.ch012"
+        ],
+        "aunt": [
+         "english.g3.pep.u02.ch007",
+         "english.g3.pep.u02.ch009",
+         "english.g3.pep.u02.jp003"
+        ],
+        "cousin": [
+         "english.g3.pep.u02.ch003",
+         "english.g3.pep.u02.ch006",
+         "english.g3.pep.u02.ch012"
+        ],
+        "baby sister": [
+         "english.g3.pep.u02.jp004",
+         "english.g3.pep.u02.lc010"
+        ],
+        "brother": [
+         "english.g3.pep.u02.ch005",
+         "english.g3.pep.u02.ch007",
+         "english.g3.pep.u02.cd003"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u02.b.i-have",
+       "name": "I have a/an ___.",
+       "pages": "p20",
+       "kind": "sentence",
+       "terms": [
+        "I have"
+       ],
+       "study": {},
+       "practice": {
+        "I have": [
+         "english.g3.pep.u02.ch001",
+         "english.g3.pep.u02.ch008",
+         "english.g3.pep.u02.ch011"
+        ]
+       },
+       "status": "gap"
+      },
+      {
+       "id": "en.g3a.u02.b.start-to-read",
+       "name": "Start to read：big/small family、They love each other",
+       "pages": "p21",
+       "kind": "word",
+       "terms": [
+        "big",
+        "small",
+        "family",
+        "love each other"
+       ],
+       "study": {
+        "family": [
+         "u2-c"
+        ]
+       },
+       "practice": {
+        "big": [
+         "english.g3.pep.u02.cd005",
+         "english.g3.pep.u02.jp005",
+         "english.g3.pep.u02.lc009"
+        ],
+        "family": [
+         "english.g3.pep.u02.jp005",
+         "english.g3.pep.u02.lc004"
+        ]
+       },
+       "status": "covered"
+      }
+     ]
+    },
+    {
+     "part": "C",
+     "title": "Project 与 Self-check",
+     "points": [
+      {
+       "id": "en.g3a.u02.c.project-self",
+       "name": "Project 家庭树与 Self-check",
+       "pages": "p22-23",
+       "kind": "project",
+       "terms": [
+        "家庭树",
+        "Self-check"
+       ],
+       "study": {
+        "家庭树": [
+         "u2-c"
+        ]
+       },
+       "practice": {
+        "家庭树": [
+         "english.g3.pep.u02.ch010"
+        ]
+       },
+       "status": "covered"
+      }
+     ]
+    },
+    {
+     "part": "R",
+     "title": "Reading time",
+     "points": [
+      {
+       "id": "en.g3a.u02.r.reading",
+       "name": "Reading time",
+       "pages": "p24-25",
+       "kind": "reading",
+       "terms": [
+        "Reading time"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    }
+   ],
+   "productWordsNotInTextbookPoints": [
+    "friend"
+   ]
+  },
+  {
+   "unit": "Unit 3",
+   "title": "Our animal friends",
+   "bigQuestion": "How are animals different?",
+   "startPage": 26,
+   "parts": [
+    {
+     "part": "A",
+     "title": "What pets do you know?",
+     "points": [
+      {
+       "id": "en.g3a.u03.a.pet-dialog",
+       "name": "Good morning! Come in. / I like your dog. / Do you have a pet?",
+       "pages": "p28",
+       "kind": "sentence",
+       "terms": [
+        "Do you have a pet",
+        "Yes, I do",
+        "No, I don't",
+        "Come in",
+        "I like your dog"
+       ],
+       "study": {
+        "Do you have a pet": [
+         "u3-a"
+        ],
+        "Yes, I do": [
+         "u3-a",
+         "u3-b"
+        ],
+        "No, I don't": [
+         "u3-a"
+        ]
+       },
+       "practice": {
+        "Do you have a pet": [
+         "english.g3.pep.u03.ch001",
+         "english.g3.pep.u03.ch002",
+         "english.g3.pep.u03.ch007"
+        ],
+        "Yes, I do": [
+         "english.g3.pep.u03.ch002",
+         "english.g3.pep.u03.ch005",
+         "english.g3.pep.u03.ch012"
+        ],
+        "No, I don't": [
+         "english.g3.pep.u03.ch002",
+         "english.g3.pep.u03.ch003",
+         "english.g3.pep.u03.ch011"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u03.a.i-like",
+       "name": "I like ___.",
+       "pages": "p29",
+       "kind": "sentence",
+       "terms": [
+        "I like"
+       ],
+       "study": {
+        "I like": [
+         "u3-a",
+         "u3-b",
+         "u3-c"
+        ]
+       },
+       "practice": {
+        "I like": [
+         "english.g3.pep.u03.ch001",
+         "english.g3.pep.u03.ch004",
+         "english.g3.pep.u03.ch007"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u03.a.pet-words",
+       "name": "pet、dog、cat、fish、bird、rabbit",
+       "pages": "p28-29",
+       "kind": "word",
+       "terms": [
+        "pet",
+        "dog",
+        "cat",
+        "fish",
+        "bird",
+        "rabbit"
+       ],
+       "study": {
+        "pet": [
+         "u3-a",
+         "u3-c"
+        ],
+        "dog": [
+         "u3-a",
+         "u3-c"
+        ],
+        "cat": [
+         "u3-a",
+         "u3-c"
+        ],
+        "fish": [
+         "u3-a",
+         "u3-b",
+         "u3-c"
+        ],
+        "bird": [
+         "u3-a",
+         "u3-c"
+        ],
+        "rabbit": [
+         "u3-a",
+         "u3-c"
+        ]
+       },
+       "practice": {
+        "pet": [
+         "english.g3.pep.u03.ch001",
+         "english.g3.pep.u03.ch002",
+         "english.g3.pep.u03.ch005"
+        ],
+        "dog": [
+         "english.g3.pep.u03.ch002",
+         "english.g3.pep.u03.cd001",
+         "english.g3.pep.u03.jp004"
+        ],
+        "cat": [
+         "english.g3.pep.u03.ch001",
+         "english.g3.pep.u03.ch003",
+         "english.g3.pep.u03.ch010"
+        ],
+        "fish": [
+         "english.g3.pep.u03.ch011",
+         "english.g3.pep.u03.jp003"
+        ],
+        "rabbit": [
+         "english.g3.pep.u03.ch004",
+         "english.g3.pep.u03.cd004",
+         "english.g3.pep.u03.jp001"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u03.a.listen-do",
+       "name": "Listen and do：run、sleep、sing、hop、swim",
+       "pages": "p29",
+       "kind": "word",
+       "terms": [
+        "run",
+        "sleep",
+        "sing",
+        "hop",
+        "swim"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      },
+      {
+       "id": "en.g3a.u03.a.letters-i-l",
+       "name": "Letters and sounds Ii–Ll",
+       "pages": "p30",
+       "kind": "phonics",
+       "terms": [
+        "Ii",
+        "Jj",
+        "Kk",
+        "Ll"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "B",
+     "title": "What wild animals do you know?",
+     "points": [
+      {
+       "id": "en.g3a.u03.b.zoo-dialog",
+       "name": "Let's go to the zoo! / What's this? / What's that? It's cute!",
+       "pages": "p31",
+       "kind": "sentence",
+       "terms": [
+        "Let's go to the zoo",
+        "What's this",
+        "What's that",
+        "It's cute"
+       ],
+       "study": {
+        "What's this": [
+         "u3-b",
+         "u3-c"
+        ]
+       },
+       "practice": {
+        "What's this": [
+         "english.g3.pep.u03.ch001",
+         "english.g3.pep.u03.ch003",
+         "english.g3.pep.u03.ch005"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u03.b.wild-words",
+       "name": "panda、red panda、monkey、tiger、elephant、lion、fox、zoo、Miss White",
+       "pages": "p31-32",
+       "kind": "word",
+       "terms": [
+        "panda",
+        "red panda",
+        "monkey",
+        "tiger",
+        "elephant",
+        "lion",
+        "fox",
+        "zoo",
+        "Miss White"
+       ],
+       "study": {
+        "panda": [
+         "u3-b",
+         "u3-c"
+        ],
+        "monkey": [
+         "u3-b",
+         "u3-c"
+        ],
+        "tiger": [
+         "u3-a",
+         "u3-b",
+         "u3-c"
+        ],
+        "elephant": [
+         "u3-b",
+         "u3-c"
+        ],
+        "lion": [
+         "u3-b",
+         "u3-c"
+        ],
+        "fox": [
+         "u3-b",
+         "u3-c"
+        ]
+       },
+       "practice": {
+        "panda": [
+         "english.g3.pep.u03.ch007",
+         "english.g3.pep.u03.ch009",
+         "english.g3.pep.u03.ch012"
+        ],
+        "monkey": [
+         "english.g3.pep.u03.ch008",
+         "english.g3.pep.u03.lc004"
+        ],
+        "tiger": [
+         "english.g3.pep.u03.ch005",
+         "english.g3.pep.u03.ch010",
+         "english.g3.pep.u03.jp005"
+        ],
+        "elephant": [
+         "english.g3.pep.u03.ch004",
+         "english.g3.pep.u03.ch006",
+         "english.g3.pep.u03.cd002"
+        ],
+        "lion": [
+         "english.g3.pep.u03.ch008",
+         "english.g3.pep.u03.ch010",
+         "english.g3.pep.u03.jp005"
+        ],
+        "fox": [
+         "english.g3.pep.u03.ch008",
+         "english.g3.pep.u03.jp005"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u03.b.its-a-an",
+       "name": "It's a/an ___.",
+       "pages": "p32",
+       "kind": "sentence",
+       "terms": [
+        "It's a",
+        "It's an"
+       ],
+       "study": {
+        "It's a": [
+         "u3-a",
+         "u3-b",
+         "u3-c"
+        ],
+        "It's an": [
+         "u3-b"
+        ]
+       },
+       "practice": {
+        "It's a": [
+         "english.g3.pep.u03.ch002",
+         "english.g3.pep.u03.ch005",
+         "english.g3.pep.u03.ch006"
+        ],
+        "It's an": [
+         "english.g3.pep.u03.ch004",
+         "english.g3.pep.u03.ch006",
+         "english.g3.pep.u03.ch011"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u03.b.start-to-read",
+       "name": "Start to read：giraffe、tall、fast、big、small",
+       "pages": "p33",
+       "kind": "word",
+       "terms": [
+        "giraffe",
+        "tall",
+        "fast",
+        "big",
+        "small"
+       ],
+       "study": {},
+       "practice": {
+        "big": [
+         "english.g3.pep.u03.jp002"
+        ]
+       },
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "C",
+     "title": "Project 与 Self-check",
+     "points": [
+      {
+       "id": "en.g3a.u03.c.project-self",
+       "name": "Project 动物图画书与 Self-check",
+       "pages": "p34-35",
+       "kind": "project",
+       "terms": [
+        "图画书",
+        "Self-check"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "R",
+     "title": "Reading time",
+     "points": [
+      {
+       "id": "en.g3a.u03.r.reading",
+       "name": "Reading time",
+       "pages": "p36-37",
+       "kind": "reading",
+       "terms": [
+        "Reading time"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    }
+   ],
+   "productWordsNotInTextbookPoints": []
+  },
+  {
+   "unit": "Unit 4",
+   "title": "Plants around us",
+   "bigQuestion": "How do plants and people help each other?",
+   "startPage": 38,
+   "parts": [
+    {
+     "part": "A",
+     "title": "What do we get from plants?",
+     "points": [
+      {
+       "id": "en.g3a.u04.a.do-you-like",
+       "name": "Do you like ___? Yes, I do. / No, I don't. I like ___.",
+       "pages": "p40",
+       "kind": "sentence",
+       "terms": [
+        "Do you like",
+        "Yes, I do",
+        "No, I don't",
+        "fresh air"
+       ],
+       "study": {
+        "Do you like": [
+         "u4-a",
+         "u4-b",
+         "u4-c"
+        ],
+        "Yes, I do": [
+         "u4-a",
+         "u4-c"
+        ],
+        "No, I don't": [
+         "u4-a",
+         "u4-c"
+        ]
+       },
+       "practice": {
+        "Do you like": [
+         "english.g3.pep.u04.ch001",
+         "english.g3.pep.u04.ch002",
+         "english.g3.pep.u04.ch003"
+        ],
+        "Yes, I do": [
+         "english.g3.pep.u04.ch002",
+         "english.g3.pep.u04.ch003",
+         "english.g3.pep.u04.ch014"
+        ],
+        "No, I don't": [
+         "english.g3.pep.u04.ch002",
+         "english.g3.pep.u04.ch003",
+         "english.g3.pep.u04.ch005"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u04.a.fruit-words",
+       "name": "apples、bananas、grapes、oranges、farm、air",
+       "pages": "p40-41",
+       "kind": "word",
+       "terms": [
+        "apple",
+        "banana",
+        "grape",
+        "orange",
+        "farm",
+        "air"
+       ],
+       "study": {
+        "apple": [
+         "u4-a",
+         "u4-c"
+        ],
+        "banana": [
+         "u4-a",
+         "u4-c"
+        ],
+        "grape": [
+         "u4-a",
+         "u4-c"
+        ],
+        "orange": [
+         "u4-a",
+         "u4-c"
+        ],
+        "farm": [
+         "u4-a"
+        ],
+        "air": [
+         "u4-a",
+         "u4-b"
+        ]
+       },
+       "practice": {
+        "apple": [
+         "english.g3.pep.u04.ch001",
+         "english.g3.pep.u04.ch002",
+         "english.g3.pep.u04.ch004"
+        ],
+        "banana": [
+         "english.g3.pep.u04.ch003",
+         "english.g3.pep.u04.ch004",
+         "english.g3.pep.u04.ch005"
+        ],
+        "grape": [
+         "english.g3.pep.u04.ch004",
+         "english.g3.pep.u04.cd002",
+         "english.g3.pep.u04.tr002"
+        ],
+        "orange": [
+         "english.g3.pep.u04.cd002",
+         "english.g3.pep.u04.lc001"
+        ],
+        "farm": [
+         "english.g3.pep.u04.ch006",
+         "english.g3.pep.u04.ch010",
+         "english.g3.pep.u04.jp002"
+        ],
+        "air": [
+         "english.g3.pep.u04.ch006",
+         "english.g3.pep.u04.ch009",
+         "english.g3.pep.u04.ch010"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u04.a.letters-m-p",
+       "name": "Letters and sounds Mm–Pp",
+       "pages": "p42",
+       "kind": "phonics",
+       "terms": [
+        "Mm",
+        "Nn",
+        "Oo",
+        "Pp"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "B",
+     "title": "How can we help plants?",
+     "points": [
+      {
+       "id": "en.g3a.u04.b.we-can-help",
+       "name": "The school gardens need help. / We can water the flowers. / How can we help?",
+       "pages": "p43",
+       "kind": "sentence",
+       "terms": [
+        "need help",
+        "We can water",
+        "We can plant",
+        "How can we help"
+       ],
+       "study": {
+        "We can water": [
+         "u4-b",
+         "u4-c"
+        ],
+        "How can we help": [
+         "u4-b",
+         "u4-c"
+        ]
+       },
+       "practice": {
+        "We can water": [
+         "english.g3.pep.u04.ch008",
+         "english.g3.pep.u04.ch014",
+         "english.g3.pep.u04.cd003"
+        ],
+        "How can we help": [
+         "english.g3.pep.u04.ch007",
+         "english.g3.pep.u04.ch014",
+         "english.g3.pep.u04.cd003"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u04.b.plant-words",
+       "name": "sun、air、water、trees、flowers、grass、garden、plant",
+       "pages": "p43-44",
+       "kind": "word",
+       "terms": [
+        "sun",
+        "water",
+        "tree",
+        "flower",
+        "grass",
+        "garden",
+        "plant"
+       ],
+       "study": {
+        "sun": [
+         "u4-b"
+        ],
+        "water": [
+         "u4-b",
+         "u4-c"
+        ],
+        "tree": [
+         "u4-b"
+        ],
+        "flower": [
+         "u4-b",
+         "u4-c"
+        ],
+        "grass": [
+         "u4-b"
+        ],
+        "plant": [
+         "u4-b",
+         "u4-c"
+        ]
+       },
+       "practice": {
+        "sun": [
+         "english.g3.pep.u04.ch006",
+         "english.g3.pep.u04.ch009",
+         "english.g3.pep.u04.ch010"
+        ],
+        "water": [
+         "english.g3.pep.u04.ch008",
+         "english.g3.pep.u04.ch009",
+         "english.g3.pep.u04.ch012"
+        ],
+        "flower": [
+         "english.g3.pep.u04.ch008",
+         "english.g3.pep.u04.ch014",
+         "english.g3.pep.u04.cd003"
+        ],
+        "grass": [
+         "english.g3.pep.u04.tr003"
+        ],
+        "plant": [
+         "english.g3.pep.u04.ch007",
+         "english.g3.pep.u04.ch008",
+         "english.g3.pep.u04.ch009"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u04.b.plants-need",
+       "name": "Plants need air, water and sun.",
+       "pages": "p44",
+       "kind": "sentence",
+       "terms": [
+        "Plants need"
+       ],
+       "study": {
+        "Plants need": [
+         "u4-b",
+         "u4-c"
+        ]
+       },
+       "practice": {
+        "Plants need": [
+         "english.g3.pep.u04.ch008",
+         "english.g3.pep.u04.ch009",
+         "english.g3.pep.u04.cd004"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u04.b.start-to-read",
+       "name": "Start to read：Plants can give us many things",
+       "pages": "p45",
+       "kind": "sentence",
+       "terms": [
+        "give us",
+        "Plants can give"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "C",
+     "title": "Project 与 Self-check",
+     "points": [
+      {
+       "id": "en.g3a.u04.c.project-self",
+       "name": "Project 纸花园与 Self-check",
+       "pages": "p46-47",
+       "kind": "project",
+       "terms": [
+        "纸花园",
+        "Self-check"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "R",
+     "title": "Reading time",
+     "points": [
+      {
+       "id": "en.g3a.u04.r.reading",
+       "name": "Reading time",
+       "pages": "p48-49",
+       "kind": "reading",
+       "terms": [
+        "Reading time"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    }
+   ],
+   "productWordsNotInTextbookPoints": []
+  },
+  {
+   "unit": "Unit 5",
+   "title": "The colourful world",
+   "bigQuestion": "Why are colours important?",
+   "startPage": 50,
+   "parts": [
+    {
+     "part": "A",
+     "title": "What colours do you see?",
+     "points": [
+      {
+       "id": "en.g3a.u05.a.what-colour",
+       "name": "What colour is it? It's ___.",
+       "pages": "p52",
+       "kind": "sentence",
+       "terms": [
+        "What colour is it",
+        "It's green",
+        "It's orange"
+       ],
+       "study": {
+        "What colour is it": [
+         "u5-a",
+         "u5-b",
+         "u5-c"
+        ]
+       },
+       "practice": {
+        "What colour is it": [
+         "english.g3.pep.u05.ch001",
+         "english.g3.pep.u05.ch002",
+         "english.g3.pep.u05.ch005"
+        ],
+        "It's orange": [
+         "english.g3.pep.u05.ch003",
+         "english.g3.pep.u05.ch010",
+         "english.g3.pep.u05.jp002"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u05.a.mix-colours",
+       "name": "Red and blue make purple.",
+       "pages": "p52",
+       "kind": "sentence",
+       "terms": [
+        "make"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      },
+      {
+       "id": "en.g3a.u05.a.colour-words-a",
+       "name": "green、blue、purple、brown、yellow、duck、bear、sea",
+       "pages": "p52-53",
+       "kind": "word",
+       "terms": [
+        "green",
+        "blue",
+        "purple",
+        "brown",
+        "yellow",
+        "duck",
+        "bear",
+        "sea"
+       ],
+       "study": {
+        "blue": [
+         "u5-a",
+         "u5-c"
+        ],
+        "purple": [
+         "u5-b"
+        ],
+        "brown": [
+         "u5-b"
+        ]
+       },
+       "practice": {
+        "blue": [
+         "english.g3.pep.u05.ch003",
+         "english.g3.pep.u05.ch004",
+         "english.g3.pep.u05.ch008"
+        ],
+        "purple": [
+         "english.g3.pep.u05.ch007",
+         "english.g3.pep.u05.ch009",
+         "english.g3.pep.u05.jp003"
+        ],
+        "brown": [
+         "english.g3.pep.u05.ch004",
+         "english.g3.pep.u05.ch008",
+         "english.g3.pep.u05.cd003"
+        ],
+        "yellow": [
+         "english.g3.pep.u05.jp004"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u05.a.letters-q-u",
+       "name": "Letters and sounds Qq–Uu",
+       "pages": "p54",
+       "kind": "phonics",
+       "terms": [
+        "Qq",
+        "Rr",
+        "Ss",
+        "Tt",
+        "Uu"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "B",
+     "title": "How do colours help us?",
+     "points": [
+      {
+       "id": "en.g3a.u05.b.colours-you-like",
+       "name": "What colours do you like? I like red and pink.",
+       "pages": "p55",
+       "kind": "sentence",
+       "terms": [
+        "What colours do you like",
+        "I like red and pink",
+        "I like pink"
+       ],
+       "study": {
+        "I like pink": [
+         "u5-a"
+        ]
+       },
+       "practice": {
+        "I like pink": [
+         "english.g3.pep.u05.ch001",
+         "english.g3.pep.u05.ch006",
+         "english.g3.pep.u05.jp003"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u05.b.colour-words-b",
+       "name": "pink、orange、red、white、black、colour、draw、some",
+       "pages": "p55-56",
+       "kind": "word",
+       "terms": [
+        "pink",
+        "orange",
+        "red",
+        "white",
+        "black",
+        "colour",
+        "draw"
+       ],
+       "study": {
+        "pink": [
+         "u5-a",
+         "u5-b",
+         "u5-c"
+        ],
+        "orange": [
+         "u5-a",
+         "u5-c"
+        ],
+        "white": [
+         "u5-a",
+         "u5-c"
+        ],
+        "black": [
+         "u5-a",
+         "u5-b",
+         "u5-c"
+        ],
+        "colour": [
+         "u5-a",
+         "u5-b",
+         "u5-c"
+        ]
+       },
+       "practice": {
+        "pink": [
+         "english.g3.pep.u05.ch001",
+         "english.g3.pep.u05.ch006",
+         "english.g3.pep.u05.cd004"
+        ],
+        "orange": [
+         "english.g3.pep.u05.ch003",
+         "english.g3.pep.u05.ch005",
+         "english.g3.pep.u05.ch010"
+        ],
+        "red": [
+         "english.g3.pep.u05.jp004",
+         "english.g3.pep.u05.tr004"
+        ],
+        "white": [
+         "english.g3.pep.u05.ch002",
+         "english.g3.pep.u05.ch012",
+         "english.g3.pep.u05.jp001"
+        ],
+        "black": [
+         "english.g3.pep.u05.ch002",
+         "english.g3.pep.u05.ch003",
+         "english.g3.pep.u05.ch004"
+        ],
+        "colour": [
+         "english.g3.pep.u05.ch001",
+         "english.g3.pep.u05.ch002",
+         "english.g3.pep.u05.ch005"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u05.b.start-to-read",
+       "name": "Start to read：颜色含义与混色",
+       "pages": "p57",
+       "kind": "reading",
+       "terms": [
+        "No!",
+        "Go!",
+        "Be careful"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "C",
+     "title": "Project 与 Self-check",
+     "points": [
+      {
+       "id": "en.g3a.u05.c.project-self",
+       "name": "Project 颜色翻翻书与 Self-check",
+       "pages": "p58-59",
+       "kind": "project",
+       "terms": [
+        "翻翻书",
+        "Self-check"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "R",
+     "title": "Reading time",
+     "points": [
+      {
+       "id": "en.g3a.u05.r.reading",
+       "name": "Reading time",
+       "pages": "p60-61",
+       "kind": "reading",
+       "terms": [
+        "Reading time"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    }
+   ],
+   "productWordsNotInTextbookPoints": [
+    "look"
+   ]
+  },
+  {
+   "unit": "Unit 6",
+   "title": "Useful numbers",
+   "bigQuestion": "Why are numbers important?",
+   "startPage": 62,
+   "parts": [
+    {
+     "part": "A",
+     "title": "When do we use numbers?",
+     "points": [
+      {
+       "id": "en.g3a.u06.a.how-old",
+       "name": "How old are you? I'm five years old. Me too.",
+       "pages": "p64",
+       "kind": "sentence",
+       "terms": [
+        "How old are you",
+        "years old",
+        "Me too"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      },
+      {
+       "id": "en.g3a.u06.a.numbers-1-5",
+       "name": "one、two、three、four、five",
+       "pages": "p64-65",
+       "kind": "word",
+       "terms": [
+        "one",
+        "two",
+        "three",
+        "four",
+        "five"
+       ],
+       "study": {
+        "one": [
+         "u6-a",
+         "u6-c"
+        ],
+        "two": [
+         "u6-a",
+         "u6-c"
+        ],
+        "three": [
+         "u6-a",
+         "u6-c"
+        ],
+        "four": [
+         "u6-a",
+         "u6-c"
+        ],
+        "five": [
+         "u6-a"
+        ]
+       },
+       "practice": {
+        "one": [
+         "english.g3.pep.u06.ch002",
+         "english.g3.pep.u06.ch003",
+         "english.g3.pep.u06.ch005"
+        ],
+        "two": [
+         "english.g3.pep.u06.ch003",
+         "english.g3.pep.u06.ch005",
+         "english.g3.pep.u06.ch011"
+        ],
+        "three": [
+         "english.g3.pep.u06.ch001",
+         "english.g3.pep.u06.ch003",
+         "english.g3.pep.u06.ch005"
+        ],
+        "four": [
+         "english.g3.pep.u06.ch002",
+         "english.g3.pep.u06.ch003",
+         "english.g3.pep.u06.ch005"
+        ],
+        "five": [
+         "english.g3.pep.u06.ch002",
+         "english.g3.pep.u06.ch003",
+         "english.g3.pep.u06.ch004"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u06.a.letters-v-z",
+       "name": "Letters and sounds Vv–Zz",
+       "pages": "p66",
+       "kind": "phonics",
+       "terms": [
+        "Vv",
+        "Ww",
+        "Xx",
+        "Yy",
+        "Zz"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "B",
+     "title": "How useful are numbers?",
+     "points": [
+      {
+       "id": "en.g3a.u06.b.how-many",
+       "name": "How many ___? Two. / Three.",
+       "pages": "p67",
+       "kind": "sentence",
+       "terms": [
+        "How many"
+       ],
+       "study": {
+        "How many": [
+         "u6-b",
+         "u6-c"
+        ]
+       },
+       "practice": {
+        "How many": [
+         "english.g3.pep.u06.ch006",
+         "english.g3.pep.u06.ch012",
+         "english.g3.pep.u06.cd001"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u06.b.yuan",
+       "name": "I have ten yuan. / That's ten yuan, please. / Here you are.",
+       "pages": "p67-68",
+       "kind": "sentence",
+       "terms": [
+        "yuan",
+        "Here you are"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      },
+      {
+       "id": "en.g3a.u06.b.numbers-6-10",
+       "name": "six、seven、eight、nine、ten",
+       "pages": "p68",
+       "kind": "word",
+       "terms": [
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten"
+       ],
+       "study": {
+        "six": [
+         "u6-b",
+         "u6-c"
+        ],
+        "seven": [
+         "u6-b"
+        ],
+        "eight": [
+         "u6-b",
+         "u6-c"
+        ],
+        "nine": [
+         "u6-b"
+        ],
+        "ten": [
+         "u6-a",
+         "u6-b",
+         "u6-c"
+        ]
+       },
+       "practice": {
+        "six": [
+         "english.g3.pep.u06.ch005",
+         "english.g3.pep.u06.ch007",
+         "english.g3.pep.u06.ch010"
+        ],
+        "seven": [
+         "english.g3.pep.u06.ch007",
+         "english.g3.pep.u06.ch010",
+         "english.g3.pep.u06.cd004"
+        ],
+        "eight": [
+         "english.g3.pep.u06.ch009",
+         "english.g3.pep.u06.ch010",
+         "english.g3.pep.u06.ch013"
+        ],
+        "nine": [
+         "english.g3.pep.u06.ch008",
+         "english.g3.pep.u06.ch009",
+         "english.g3.pep.u06.cd004"
+        ],
+        "ten": [
+         "english.g3.pep.u06.ch003",
+         "english.g3.pep.u06.ch007",
+         "english.g3.pep.u06.ch009"
+        ]
+       },
+       "status": "covered"
+      },
+      {
+       "id": "en.g3a.u06.b.start-to-read",
+       "name": "Start to read：o'clock、Happy birthday、cut、eat、cake",
+       "pages": "p69",
+       "kind": "word",
+       "terms": [
+        "o'clock",
+        "Happy birthday",
+        "cut",
+        "eat",
+        "cake"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "C",
+     "title": "Project 与 Self-check",
+     "points": [
+      {
+       "id": "en.g3a.u06.c.project-self",
+       "name": "Project 生日卡与 Self-check",
+       "pages": "p70-71",
+       "kind": "project",
+       "terms": [
+        "生日卡",
+        "Self-check"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    },
+    {
+     "part": "R",
+     "title": "Reading time",
+     "points": [
+      {
+       "id": "en.g3a.u06.r.reading",
+       "name": "Reading time",
+       "pages": "p72-73",
+       "kind": "reading",
+       "terms": [
+        "Reading time"
+       ],
+       "study": {},
+       "practice": {},
+       "status": "gap"
+      }
+     ]
+    }
+   ],
+   "productWordsNotInTextbookPoints": []
+  }
+ ]
+}
