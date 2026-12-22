@@ -124,6 +124,37 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.tr005",
+   "itemType": "transform",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "写出表示“坐下”的口令（两个单词，加句号）。"
+   },
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "Sit down.",
+     "Sit down"
+    ]
+   },
+   "explanation": {
+    "text": "坐下说 Sit down."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
   }
  ]
 }
