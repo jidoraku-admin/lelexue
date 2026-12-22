@@ -1,0 +1,37 @@
+{
+ "id": "pitch_console",
+ "groupSize": 5,
+ "texts": {
+  "pageTitle": "调音台",
+  "goal": "拖动两个滑杆，看波形怎么变：音调和响度分别由什么决定？",
+  "tierBasic": "基础",
+  "tierStandard": "标准",
+  "tierAdvanced": "提高",
+  "freqLabel": "频率（每秒振动次数）：{v} Hz",
+  "ampLabel": "振幅（振动幅度）：{p}%",
+  "goalPitch": "目标：把音调调到和目标音一样高（目标约 {f} Hz）。",
+  "goalLoudness": "目标：调得更响或更轻，但音调不变（振幅调到 {lo}%～{hi}%，频率保持不动）。",
+  "goalBoth": "目标：音调调到约 {f} Hz，同时振幅调到 {lo}%～{hi}%。",
+  "submit": "对上了",
+  "pause": "暂停波形",
+  "resume": "继续波形",
+  "tipPitchOnlyLoud": "你改的是响度（振幅），音调没变。音调要靠改频率。",
+  "tipLoudOnlyPitch": "你改的是音调（频率），响度没变。响度要靠改振幅。",
+  "tipNone": "还没有调动滑杆，先拖一拖，看看波形怎么变。",
+  "tipOff": "还差一点：频率或振幅还没到目标范围，再微调试试。",
+  "tipLowered": "（已为你放宽了判定范围。）",
+  "solved": "对上了！音调由频率决定，响度由振幅决定。",
+  "lesson": "频率越高，音调越高；振幅越大，声音越响。两者互不影响。",
+  "finished": "这一组完成了 {n} 个音，随时可以再来。",
+  "again": "下一个",
+  "explain": "拖动滑杆：频率变，波变密或变疏（音调变）；振幅变，波变高或变矮（响度变）。",
+  "loadError": "题目暂时没有加载出来，请稍后再试。"
+ },
+ "scenes": [
+  {"id": "p1", "tier": 0, "goal": "pitch", "freqMin": 100, "freqMax": 1000, "startFreq": 300, "startAmp": 0.5, "targetFreq": 600, "ampLo": 0, "ampHi": 1, "tolHz": 60, "explain": "目标音频率更高，所以把频率调大，波变密。"},
+  {"id": "l1", "tier": 0, "goal": "loudness", "freqMin": 100, "freqMax": 1000, "startFreq": 400, "startAmp": 0.3, "targetFreq": 400, "ampLo": 0.7, "ampHi": 1, "tolHz": 40, "explain": "只把振幅调大，声音变响，音调不变。"},
+  {"id": "p2", "tier": 1, "goal": "pitch", "freqMin": 100, "freqMax": 1000, "startFreq": 800, "startAmp": 0.6, "targetFreq": 350, "ampLo": 0, "ampHi": 1, "tolHz": 40, "explain": "目标音更低，所以把频率调小，波变疏。"},
+  {"id": "b1", "tier": 1, "goal": "both", "freqMin": 100, "freqMax": 1000, "startFreq": 300, "startAmp": 0.3, "targetFreq": 700, "ampLo": 0.7, "ampHi": 1, "tolHz": 40, "explain": "频率管音调、振幅管响度，两个滑杆各调各的。"},
+  {"id": "l2", "tier": 2, "goal": "loudness", "freqMin": 100, "freqMax": 1000, "startFreq": 650, "startAmp": 0.8, "targetFreq": 650, "ampLo": 0.1, "ampHi": 0.3, "tolHz": 30, "explain": "把振幅调小，声音变轻，音调保持不变。"}
+ ]
+}
