@@ -385,14 +385,16 @@
   },
   {
    "lessonId": "u5-c",
-   "title": "看颜色",
+   "title": "颜色小结",
    "knowledgePoints": [
-    "english.g3.pep.u05.k004"
+    "english.g3.pep.u05.k001",
+    "english.g3.pep.u05.k002",
+    "english.g3.pep.u05.k003"
    ],
    "script": {
-    "what": "看颜色：Look at the ___ ___.",
-    "why": "先说颜色再说物体：颜色词放在物体前面。",
-    "demo": "点选颜色再点物体，句子联动成 Look at the ___ ___."
+    "what": "问颜色、答颜色、说喜欢：What colour is it? It's ___. I like ___.",
+    "why": "先问再答再说喜欢：被问颜色用 It's ___.，说自己喜欢用 I like ___.",
+    "demo": "点选颜色，句子联动成 What colour is it? It's ___. I like ___."
    },
    "demo": {
     "template": "step_through",
@@ -400,11 +402,11 @@
      "steps": [
       {
        "title": "点选",
-       "text": "点选颜色再点物体，句子联动成 Look at the ___ ___."
+       "text": "点选颜色，句子联动成 What colour is it? It's ___. I like ___."
       },
       {
        "title": "句子联动",
-       "text": "Look at the ___ ___.（可选：red / yellow / green / blue / pink）"
+       "text": "It's ___.（可选：blue / black / white / orange / pink）"
       }
      ]
     }
