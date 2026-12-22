@@ -41,13 +41,13 @@ void main() {
     expect(u2.viewpointConcepts, isFalse);
   });
 
-  test('三上快照：搭建与遮挡在第 1 单元，长度第 3，角度第 5，分数第 6', () {
+  test('三上快照：第 1 单元不再有搭建与遮挡（MA-69），长度第 3，角度第 5，分数第 6', () {
     Set<int> having(String k) => {
       for (final u in catalog.units)
         if (u.stepFiles.containsKey(k)) u.unitNo,
     };
-    expect(having('build'), {1});
-    expect(having('occlusion'), {1});
+    expect(having('build'), isEmpty);
+    expect(having('occlusion'), isEmpty);
     expect(having('length'), {3});
     expect(having('angle'), {5});
     expect(having('fraction'), {6});

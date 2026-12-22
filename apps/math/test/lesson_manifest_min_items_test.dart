@@ -49,7 +49,10 @@ void main() {
 
       walk(doc);
       expect(ids, isNotEmpty, reason: 'u$u');
-      for (final id in ids) {
+      // MA-69：k002、k005 已移出本册（教材没有），编码保留在知识点清单中不复用，
+      // 数据平台映射沿用；它们不属于任何一课。
+      const removed = {'math.g3.v1.u01.k002', 'math.g3.v1.u01.k005'};
+      for (final id in ids.where((id) => !removed.contains(id))) {
         final n = lessonsOfUnit(u).where((l) => l.kpIds.contains(id)).length;
         expect(n, 1, reason: '$id 应恰属一课');
       }

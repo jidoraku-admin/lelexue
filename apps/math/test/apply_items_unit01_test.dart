@@ -8,7 +8,7 @@ import 'package:lelexue_math/unit01/items_loader.dart';
 import 'package:lelexue_math/units/unit_manifest.dart';
 
 void main() {
-  test('第 1 单元应用题与 docs/data 同源，36 题、6 个知识点各 6 题', () {
+  test('第 1 单元应用题与 docs/data 同源，24 题、4 个知识点各 6 题', () {
     final asset = File('assets/pep/g3a/data/math-g3-unit01-apply-items.json')
         .readAsStringSync();
     expect(
@@ -20,7 +20,7 @@ void main() {
     expect(spec.applyDataFile, 'assets/pep/g3a/data/math-g3-unit01-apply-items.json');
     expect(spec.allowedGames, contains('apply_choice'));
     final parsed = parseUnit01Items(asset, allowedGames: spec.allowedGames);
-    expect(parsed, hasLength(36));
+    expect(parsed, hasLength(24));
     expect(parsed.every((i) => i.game == 'apply_choice'), isTrue);
     final json = jsonDecode(asset) as Map<String, dynamic>;
     final perKp = <String, int>{};
@@ -37,7 +37,7 @@ void main() {
       final kp = (i['knowledgePoints'] as List).single as String;
       perKp[kp] = (perKp[kp] ?? 0) + 1;
     }
-    expect(perKp.length, 6);
+    expect(perKp.length, 4);
     expect(perKp.values.every((n) => n == 6), isTrue);
   });
 }
