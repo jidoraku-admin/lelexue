@@ -13,10 +13,6 @@ import '../unlock/island1_intro.dart';
 final AnimationKey viewpointConceptKey = AnimationKey('math.concept.viewpoint');
 final AnimationKey topviewConceptKey = AnimationKey('math.concept.topview');
 
-final AnimationKey frontCountConceptKey = AnimationKey(
-  'math.concept.frontcount',
-);
-final AnimationKey occlusionConceptKey = AnimationKey('math.concept.occlusion');
 final AnimationKey cubeFacesConceptKey = AnimationKey('math.concept.cubefaces');
 
 final AnimationKey u02OrderConceptKey = AnimationKey(
@@ -29,8 +25,6 @@ final AnimationKey u02ParenConceptKey = AnimationKey(
 enum ConceptKind {
   viewpoint,
   topview,
-  frontCount,
-  occlusion,
   cubeFaces,
   // MA-32-b：第 2 单元概念动画（分镜见 apps/math/docs/ma-32-a-*）。
   u02Order,
@@ -55,13 +49,6 @@ const Map<ConceptKind, List<String>> conceptCaptions = {
     '圆柱看到圆；长方体看到最大的面',
     '从上面看，看到的是顶面',
   ],
-  ConceptKind.frontCount: [
-    '三个方块排成一排',
-    '从正面看，每个都露出来',
-    '数一数：1、2、3',
-    '没有被挡住，看到 3 个',
-  ],
-  ConceptKind.occlusion: ['两个方块上下叠放', '我们从上面看', '下面那个被挡住了', '只看到 1 个'],
   ConceptKind.cubeFaces: [
     '这是一个正方体',
     '先看到 3 个面',
@@ -76,8 +63,6 @@ const Map<ConceptKind, List<String>> conceptCaptions = {
 AnimationKey conceptKey(ConceptKind k) => switch (k) {
   ConceptKind.viewpoint => viewpointConceptKey,
   ConceptKind.topview => topviewConceptKey,
-  ConceptKind.frontCount => frontCountConceptKey,
-  ConceptKind.occlusion => occlusionConceptKey,
   ConceptKind.cubeFaces => cubeFacesConceptKey,
   ConceptKind.u02Order => u02OrderConceptKey,
   ConceptKind.u02Paren => u02ParenConceptKey,
@@ -220,10 +205,6 @@ class ConceptPainter extends CustomPainter {
         _viewpoint(canvas, c, s);
       case ConceptKind.topview:
         _topview(canvas, c, s);
-      case ConceptKind.frontCount:
-        _frontCount(canvas, c, s);
-      case ConceptKind.occlusion:
-        _occlusion(canvas, c, s);
       case ConceptKind.cubeFaces:
         _cubeFaces(canvas, c, s);
       case ConceptKind.u02Order:
@@ -361,104 +342,6 @@ class ConceptPainter extends CustomPainter {
           _fill(_mid, k * 2),
         );
         _shishi(canvas, c + Offset(0, s * 1.4), k);
-    }
-  }
-
-  // MA-04-f：三个方块并排，从正面看都露出来，数出 3 个。
-  void _frontCount(Canvas canvas, Offset c, double s) {
-    final k = _k;
-    for (var i = 0; i < 3; i++) {
-      // 镜 1：依次滑入（间隔 0.6s，即 k 间隔 0.2）；之后保持。
-      final a = _shot == 0 ? ((k - 0.2 * i) * 5).clamp(0.0, 1.0) : 1.0;
-      final slide = _shot == 0 ? (1 - a) * s * 0.6 : 0.0;
-      _cube(
-        canvas,
-        Rect.fromCenter(
-          center: c + Offset((i - 1) * s * 1.3 - slide, 0),
-          width: s,
-          height: s,
-        ),
-        _shot == 1 ? _lamp : _teal,
-        a,
-      );
-      if (_shot >= 2) {
-        // 镜 3：1、2、3 依次淡入（间隔约 0.8s）；用 1、2、3 个点示意数字。
-        final na = _shot == 2 ? ((k - 0.27 * i) * 5).clamp(0.0, 1.0) : 1.0;
-        for (var j = 0; j <= i; j++) {
-          canvas.drawCircle(
-            c + Offset((i - 1) * s * 1.3 + (j - i / 2) * s * 0.25, -s * 1.1),
-            s * 0.07,
-            _fill(_lamp, na),
-          );
-        }
-      }
-    }
-    // 镜 1/2：正面「眼睛」标记，镜 2 平移到正前方。
-    if (_shot <= 1) {
-      final x = _shot == 0 ? -s * 2.6 : -s * 2.6 * (1 - k);
-      canvas.drawCircle(c + Offset(x, s * 1.4), s * 0.16, _fill(_lamp));
-    }
-    if (_shot == 3) _shishi(canvas, c + Offset(0, s * 1.4), k);
-  }
-
-  // MA-04-g：两块叠放，从上面看被挡住，只见 1 个。
-  void _occlusion(Canvas canvas, Offset c, double s) {
-    final k = _k;
-    switch (_shot) {
-      case 0:
-        _cube(
-          canvas,
-          Rect.fromCenter(center: c + Offset(0, s * 0.5), width: s, height: s),
-          _mid,
-          k * 4,
-        );
-        final drop = (1 - (k * 2).clamp(0.0, 1.0)) * s * 0.8;
-        _cube(
-          canvas,
-          Rect.fromCenter(
-            center: c + Offset(0, -s * 0.5 - drop),
-            width: s,
-            height: s,
-          ),
-          _teal,
-          (k * 3).clamp(0.0, 1.0),
-        );
-      case 1:
-        _cube(
-          canvas,
-          Rect.fromCenter(center: c + Offset(0, s * 0.5), width: s, height: s),
-          _mid,
-        );
-        _cube(
-          canvas,
-          Rect.fromCenter(center: c + Offset(0, -s * 0.5), width: s, height: s),
-          _teal,
-        );
-        canvas.drawCircle(
-          c + Offset(0, -s * 2.2 + s * 0.5 * k),
-          s * 0.18,
-          _fill(_lamp),
-        );
-      default:
-        // 俯视图：上层在前；下层灰色轮廓在其后（镜 3 淡入）。
-        final outline = Paint()
-          ..color = LxColors.starOff
-              .withValues(alpha: (_shot == 2 ? k * 2 : 1.0).clamp(0.0, 1.0))
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3;
-        canvas.drawRect(
-          Rect.fromCenter(
-            center: c + Offset(s * 0.15, s * 0.15),
-            width: s,
-            height: s,
-          ),
-          outline,
-        );
-        canvas.drawRect(
-          Rect.fromCenter(center: c, width: s, height: s),
-          _fill(_shot == 2 ? _lamp : _teal),
-        );
-        if (_shot == 3) _shishi(canvas, c + Offset(0, s * 1.4), k);
     }
   }
 
