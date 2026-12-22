@@ -156,11 +156,11 @@
       "lessons": [
         {
           "lesson": 1,
-          "title": "同级运算",
+          "title": "只有加减或只有乘除",
           "points": [
             {
               "kp": "math.g3.v1.u02.k001",
-              "name": "同级运算：只有加减或只有乘除，从左往右依次算",
+              "name": "只有加减或只有乘除，从左往右依次算",
               "pages": "6、7、9",
               "learn": {
                 "lessonId": "math.g3.v1.u02.l01",
@@ -178,11 +178,11 @@
         },
         {
           "lesson": 2,
-          "title": "两级运算",
+          "title": "既有乘除又有加减",
           "points": [
             {
               "kp": "math.g3.v1.u02.k002",
-              "name": "两级运算：先算乘除，再算加减",
+              "name": "既有乘除又有加减：先算乘除，再算加减",
               "pages": "7、9、10",
               "learn": {
                 "lessonId": "math.g3.v1.u02.l02",
@@ -200,7 +200,7 @@
         },
         {
           "lesson": 3,
-          "title": "含小括号的两级运算",
+          "title": "含小括号的混合运算",
           "points": [
             {
               "kp": "math.g3.v1.u02.k003",
@@ -232,7 +232,7 @@
         },
         {
           "lesson": 4,
-          "title": "解决问题（同级运算）",
+          "title": "解决问题（两步计算）",
           "points": [
             {
               "kp": "math.g3.v1.u02.k007",
