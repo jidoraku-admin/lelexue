@@ -1,0 +1,1650 @@
+{
+ "schema": 1,
+ "subject": "math",
+ "edition": "pep",
+ "volume": "g3a",
+ "task": "MA-63",
+ "source": "由本科学习关脚本（learn/unitNN.json）整理；只含提要，不含课本原文；无学生数据；片未出，缺片走文字兜底",
+ "lessons": [
+  {
+   "lessonId": "math.g3.v1.u01.l01",
+   "title": "讲解：第1单元第1课",
+   "script": {
+    "what": "视视站在桌子的一边，看到一堆方块只有两层。他走到另一边再看，样子变了！同一堆方块，站的位置不同，看到的就不一样。",
+    "why": "想知道看到什么，先说清「从哪里看」：从上面看，就想象自己飞到方块正上方往下望。",
+    "demo": "拖动小方向盘，把视角转到前面、左面、上面，看看这摞方块每次是什么样，再说给视视听。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u01.l01.c1",
+     "lessonId": "math.g3.v1.u01.l01",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "站的位置不同，看到的形状可能不同"
+      },
+      {
+       "title": "要点 2",
+       "text": "看之前先说清是从哪个方向看"
+      },
+      {
+       "title": "要点 3",
+       "text": "从上面看正方体，看到的是正方形"
+      },
+      {
+       "title": "要点 4",
+       "text": "并排的方块从正面看，数能看见的个数"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u01.l02",
+   "title": "讲解：第1单元第2课",
+   "script": {
+    "what": "视视的积木被盖住了一部分，只露出从上面看的一张图。他想：只看一个面，能猜出整堆积木的样子吗？",
+    "why": "只看一个方向，往往有好几种可能；再加一个方向的信息，就能缩小范围。",
+    "demo": "按给出的观测图摆方块：先摆出一种，再换一种摆法，看看它们从上面看是不是一样。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u01.l02.c1",
+     "lessonId": "math.g3.v1.u01.l02",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "从上面看圆柱，看到的是圆"
+      },
+      {
+       "title": "要点 2",
+       "text": "平放的长方体从上面看是长方形"
+      },
+      {
+       "title": "要点 3",
+       "text": "只看一个面，积木的样子可能不止一种"
+      },
+      {
+       "title": "要点 4",
+       "text": "被挡住的方块，要想一想它藏在哪里"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u01.l03",
+   "title": "讲解：第1单元第3课",
+   "script": {
+    "what": "视视想把一只空纸盒压平带走。沿着棱剪开后，盒子摊在桌上，变成一张由几个长方形连成的图。",
+    "why": "长方体有 6 个面；相对的两个面形状、大小一样。",
+    "demo": "拖动每个面，把纸盒一面一面展开，再合上，数一数一共有几个面、哪些面形状一样。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u01.l03.c1",
+     "lessonId": "math.g3.v1.u01.l03",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "长方体有 6 个面"
+      },
+      {
+       "title": "要点 2",
+       "text": "相对的两个面形状、大小一样"
+      },
+      {
+       "title": "要点 3",
+       "text": "剪开时每个面要和别的面连着"
+      },
+      {
+       "title": "要点 4",
+       "text": "展开后的图形，能折回原来的盒子"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u02.l01",
+   "title": "讲解：第2单元第1课",
+   "script": {
+    "what": "视视买了 3 支笔和 2 本本子，一路心算。他想：只有加减或只有乘除的算式，应该按什么顺序走？",
+    "why": "只有加减、或只有乘除的算式，从左往右依次算。",
+    "demo": "点「动一动」，看算式从左往右一步一步被算掉，每步只留下一个结果。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u02.l01.c1",
+     "lessonId": "math.g3.v1.u02.l01",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "同级运算从左往右依次算"
+      },
+      {
+       "title": "要点 2",
+       "text": "加和减是同一级，乘和除是同一级"
+      },
+      {
+       "title": "要点 3",
+       "text": "每算一步，把结果写回算式里"
+      },
+      {
+       "title": "要点 4",
+       "text": "算完再检查一遍顺序"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u02.l02",
+   "title": "讲解：第2单元第2课",
+   "script": {
+    "what": "视视的糖果盒里有 5 袋，每袋 4 颗，外加 3 颗散糖。算式里既有乘又有加，先算哪个？",
+    "why": "有乘除也有加减时，先算乘除，再算加减。",
+    "demo": "点「动一动」，看乘法部分被圈起来先算，再把结果和加数合并。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u02.l02.c1",
+     "lessonId": "math.g3.v1.u02.l02",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "两级运算：先乘除，后加减"
+      },
+      {
+       "title": "要点 2",
+       "text": "乘除比加减先算"
+      },
+      {
+       "title": "要点 3",
+       "text": "先算的部分可以用线圈起来"
+      },
+      {
+       "title": "要点 4",
+       "text": "按顺序算，结果才对"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u02.l03",
+   "title": "讲解：第2单元第3课",
+   "script": {
+    "what": "视视想把「先加再乘」写成一个算式，可是按老规则会先算乘。怎么才能让加法先算？",
+    "why": "有小括号，先算括号里面的，再按原来的顺序算。",
+    "demo": "点「动一动」，给加法套上小括号，看计算顺序怎样改变。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u02.l03.c1",
+     "lessonId": "math.g3.v1.u02.l03",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "有小括号先算括号里面的"
+      },
+      {
+       "title": "要点 2",
+       "text": "小括号能改变运算顺序"
+      },
+      {
+       "title": "要点 3",
+       "text": "括号里有两级，也是先乘除后加减"
+      },
+      {
+       "title": "要点 4",
+       "text": "括号去掉前后，结果可能不同"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u02.l04",
+   "title": "讲解：第2单元第4课",
+   "script": {
+    "what": "视视班里有 4 排座位，每排 6 人，又来了 5 个同学站在后面。一共多少人？这类问题要一步一步想。",
+    "why": "先找出已知条件和问题，想一想每一步求的是什么，再列式从左往右算。",
+    "demo": "点「动一动」，看题目里的数量一步一步连起来。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u02.l04.c1",
+     "lessonId": "math.g3.v1.u02.l04",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "先读题，圈出已知数和问题"
+      },
+      {
+       "title": "要点 2",
+       "text": "一步一步想：先求什么，再求什么"
+      },
+      {
+       "title": "要点 3",
+       "text": "同级运算按从左往右算"
+      },
+      {
+       "title": "要点 4",
+       "text": "算完把结果代回题里检验"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u02.l05",
+   "title": "讲解：第2单元第5课",
+   "script": {
+    "what": "视视去商店买 3 盒彩笔，每盒 12 支，又买 5 支铅笔。要算总数，得同时用到乘和加。",
+    "why": "遇到分步的问题，先求中间量，再用它算最后的答案。",
+    "demo": "点「动一动」，看先算 3 盒一共多少支，再加上铅笔的支数。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u02.l05.c1",
+     "lessonId": "math.g3.v1.u02.l05",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "两步问题要先求中间量"
+      },
+      {
+       "title": "要点 2",
+       "text": "乘除与加减混合，先算乘除"
+      },
+      {
+       "title": "要点 3",
+       "text": "可以画线段图帮助理解"
+      },
+      {
+       "title": "要点 4",
+       "text": "列综合算式也要遵守运算顺序"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u02.l06",
+   "title": "讲解：第2单元第6课",
+   "script": {
+    "what": "视视遇到同一个问题，小蓝先算一部分，小绿先算另一部分，结果却一样。原来有两种思路。",
+    "why": "同一道题可以有不同的思路，只要每一步都说得清，就都可以。",
+    "demo": "点「动一动」，对比两种解法的算式，看它们各自先求了什么。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u02.l06.c1",
+     "lessonId": "math.g3.v1.u02.l06",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "同一个问题可以有不同解法"
+      },
+      {
+       "title": "要点 2",
+       "text": "每一步要说清求的是什么"
+      },
+      {
+       "title": "要点 3",
+       "text": "结果相同才算两种思路都对"
+      },
+      {
+       "title": "要点 4",
+       "text": "选自己最清楚的思路"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u02.l07",
+   "title": "讲解：第2单元第7课",
+   "script": {
+    "what": "视视要给本单元做个小结：同级从左往右，两级先乘除，有括号先括号。他想把它们画成一张图。",
+    "why": "复习时先说规则，再用几道题自己检验。",
+    "demo": "点「动一动」，在三种算式里分别标出先算的位置。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u02.l07.c1",
+     "lessonId": "math.g3.v1.u02.l07",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "同级运算从左往右算"
+      },
+      {
+       "title": "要点 2",
+       "text": "先乘除后加减"
+      },
+      {
+       "title": "要点 3",
+       "text": "有括号先算括号里"
+      },
+      {
+       "title": "要点 4",
+       "text": "列综合算式解决两步问题"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u03.l01",
+   "title": "讲解：第3单元第1课",
+   "script": {
+    "what": "视视想量一枚硬币的厚度，用厘米尺刻度太大，量不出来。他发现尺上有更小的格子。",
+    "why": "1 毫米就是尺上最小的一格，约和一枚 1 元硬币的厚度差不多。",
+    "demo": "点「动一动」，把尺子放大，看相邻两条小刻度之间的距离。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u03.l01.c1",
+     "lessonId": "math.g3.v1.u03.l01",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "毫米是比厘米小的长度单位"
+      },
+      {
+       "title": "要点 2",
+       "text": "1 厘米里有 10 个 1 毫米"
+      },
+      {
+       "title": "要点 3",
+       "text": "量很短的物体常用毫米"
+      },
+      {
+       "title": "要点 4",
+       "text": "用尺子量要把零刻度对准一端"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u03.l02",
+   "title": "讲解：第3单元第2课",
+   "script": {
+    "what": "视视用尺子量课桌，得到 8 分米，又想知道合多少厘米。单位之间怎样互相换？",
+    "why": "大单位换小单位乘进率，小单位换大单位除以进率。",
+    "demo": "点「动一动」，看 1 分米被分成 10 小段，每段是 1 厘米。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u03.l02.c1",
+     "lessonId": "math.g3.v1.u03.l02",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "1 分米 = 10 厘米"
+      },
+      {
+       "title": "要点 2",
+       "text": "1 米 = 10 分米"
+      },
+      {
+       "title": "要点 3",
+       "text": "换算用进率：大换小乘，小换大除"
+      },
+      {
+       "title": "要点 4",
+       "text": "选单位要看物体大小"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u03.l03",
+   "title": "讲解：第3单元第3课",
+   "script": {
+    "what": "视视的家离学校有一段路，用米来表示数字太大了。要表示很远的路，需要更大的单位。",
+    "why": "千米是测量长路程的单位，1 千米就是 1000 米。",
+    "demo": "点「动一动」，看 1000 个 1 米首尾相接是多长。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u03.l03.c1",
+     "lessonId": "math.g3.v1.u03.l03",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "千米用来量比较远的路程"
+      },
+      {
+       "title": "要点 2",
+       "text": "1 千米 = 1000 米"
+      },
+      {
+       "title": "要点 3",
+       "text": "千米也叫公里"
+      },
+      {
+       "title": "要点 4",
+       "text": "高铁、公路的长度用千米"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u03.l04",
+   "title": "讲解：第3单元第4课",
+   "script": {
+    "what": "视视想估一估从家走到学校有多远。他知道自己每步约半米，走了 600 步。",
+    "why": "估测先找一个熟悉的标准，再用它去推算，结果只要大概。",
+    "demo": "点「动一动」，看步数和每步长度怎样算出大概的路程。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u03.l04.c1",
+     "lessonId": "math.g3.v1.u03.l04",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "估测要先选一个标准"
+      },
+      {
+       "title": "要点 2",
+       "text": "用标准量推算出大概距离"
+      },
+      {
+       "title": "要点 3",
+       "text": "估的结果可以不完全精确"
+      },
+      {
+       "title": "要点 4",
+       "text": "估完可以实际量一量对比"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u03.l05",
+   "title": "讲解：第3单元第5课",
+   "script": {
+    "what": "视视拎起一袋米，又拎起一颗鸡蛋，感觉差别很大。怎样用数字表示它们的轻重？",
+    "why": "轻的东西用克，较重的用千克，很重的才用吨。",
+    "demo": "点「动一动」，往天平里放物品，看克、千克用在哪些物体上。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u03.l05.c1",
+     "lessonId": "math.g3.v1.u03.l05",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "克、千克、吨是质量单位"
+      },
+      {
+       "title": "要点 2",
+       "text": "1 千克 = 1000 克"
+      },
+      {
+       "title": "要点 3",
+       "text": "1 吨 = 1000 千克"
+      },
+      {
+       "title": "要点 4",
+       "text": "按物体的轻重选合适的单位"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u03.l06",
+   "title": "讲解：第3单元第6课",
+   "script": {
+    "what": "视视听说古时候有个孩子叫曹冲，没有大秤，也能称出大象的重量。他想知道用的是什么办法。",
+    "why": "把无法直接称的东西，变成可以称的东西，这种方法叫「替代」。",
+    "demo": "点「动一动」，看大象上船的水位线，再换成石头装到同一位置。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u03.l06.c1",
+     "lessonId": "math.g3.v1.u03.l06",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "遇到难称的东西，想办法替代"
+      },
+      {
+       "title": "要点 2",
+       "text": "水位相同，说明重量相同"
+      },
+      {
+       "title": "要点 3",
+       "text": "把大象的重量变成石头的总重"
+      },
+      {
+       "title": "要点 4",
+       "text": "数学可以帮我们解决实际问题"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u04.l01",
+   "title": "讲解：第4单元第1课",
+   "script": {
+    "what": "视视的班有 3 组，每组 20 人，全班多少人？他想：整十数乘一位数，能不能先把 0 放一边。",
+    "why": "整十、整百数乘一位数，先算前面的数，再补上后面的 0。",
+    "demo": "点「动一动」，把 2 个十摆 3 份，看一共有几个十。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u04.l01.c1",
+     "lessonId": "math.g3.v1.u04.l01",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "整十数乘一位数，先算非 0 数字"
+      },
+      {
+       "title": "要点 2",
+       "text": "再在积的末尾添上相应个数的 0"
+      },
+      {
+       "title": "要点 3",
+       "text": "两位数乘一位数可以拆成几十和几"
+      },
+      {
+       "title": "要点 4",
+       "text": "口算时先估一估大概结果"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u04.l02",
+   "title": "讲解：第4单元第2课",
+   "script": {
+    "what": "视视要算 23 × 3。他把 23 分成 20 和 3，各乘 3 再合起来。竖式怎样写才清楚？",
+    "why": "笔算乘法数位对齐，从个位乘起，再乘十位。",
+    "demo": "点「动一动」，看竖式里每一位依次和 3 相乘。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u04.l02.c1",
+     "lessonId": "math.g3.v1.u04.l02",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "笔算乘法要数位对齐"
+      },
+      {
+       "title": "要点 2",
+       "text": "从个位开始乘"
+      },
+      {
+       "title": "要点 3",
+       "text": "个位乘得的数写在个位下面"
+      },
+      {
+       "title": "要点 4",
+       "text": "十位乘得的数写在十位下面"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u04.l03",
+   "title": "讲解：第4单元第3课",
+   "script": {
+    "what": "视视算 36 × 2，个位 6 × 2 = 12，写不下了。多出来的 1 个十怎么办？",
+    "why": "哪一位乘得满十，就向前一位进几；记得加上进来的数。",
+    "demo": "点「动一动」，看个位满十向十位进 1。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u04.l03.c1",
+     "lessonId": "math.g3.v1.u04.l03",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "个位乘得满几十，向十位进几"
+      },
+      {
+       "title": "要点 2",
+       "text": "十位乘完要加上进来的数"
+      },
+      {
+       "title": "要点 3",
+       "text": "进位的数可以先小写在旁边"
+      },
+      {
+       "title": "要点 4",
+       "text": "算完用估算检查是否合理"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u04.l04",
+   "title": "讲解：第4单元第4课",
+   "script": {
+    "what": "视视算 48 × 6，个位和十位都要进位。他担心漏掉哪一步。",
+    "why": "每一位都按「乘、加进位、写数、再进」的顺序走。",
+    "demo": "点「动一动」，看进位怎样一步步传到百位。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u04.l04.c1",
+     "lessonId": "math.g3.v1.u04.l04",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "连续进位要一位一位地算"
+      },
+      {
+       "title": "要点 2",
+       "text": "每位都是先乘再加上进来的数"
+      },
+      {
+       "title": "要点 3",
+       "text": "满十就向前一位进位"
+      },
+      {
+       "title": "要点 4",
+       "text": "积的位数可能比乘数多一位"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u04.l05",
+   "title": "讲解：第4单元第5课",
+   "script": {
+    "what": "视视算 305 × 3，中间是 0。0 乘任何数是多少？积里的 0 怎样处理？",
+    "why": "0 乘任何数都得 0；但别忘了加上前一位进来的数。",
+    "demo": "点「动一动」，看十位的 0 乘 3，再加上进位的情况。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u04.l05.c1",
+     "lessonId": "math.g3.v1.u04.l05",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "0 乘任何数都得 0"
+      },
+      {
+       "title": "要点 2",
+       "text": "因数中间有 0，那一位只算进位"
+      },
+      {
+       "title": "要点 3",
+       "text": "末尾有 0 的乘法可以先去掉 0 再补上"
+      },
+      {
+       "title": "要点 4",
+       "text": "结果要检查位数是否合理"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u04.l06",
+   "title": "讲解：第4单元第6课",
+   "script": {
+    "what": "视视买了 4 盒饼干，每盒 29 块，他想快点知道大约有多少块。不用精确，怎么算最快？",
+    "why": "估算时把数看成接近的整十、整百数，再口算。",
+    "demo": "点「动一动」，把 29 看作 30，再乘 4。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u04.l06.c1",
+     "lessonId": "math.g3.v1.u04.l06",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "估算先把数看成整十整百数"
+      },
+      {
+       "title": "要点 2",
+       "text": "用估算检查笔算有没有出错"
+      },
+      {
+       "title": "要点 3",
+       "text": "估算结果是大概值，不要求精确"
+      },
+      {
+       "title": "要点 4",
+       "text": "生活中常用估算判断够不够"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u04.l07",
+   "title": "讲解：第4单元第7课",
+   "script": {
+    "what": "视视想把本单元的乘法方法整理成一张流程图，方便自己复习。",
+    "why": "遇到新题，先估一估，再笔算，最后验算。",
+    "demo": "点「动一动」，沿着流程图走一遍：对齐、从个位乘、进位、写积。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u04.l07.c1",
+     "lessonId": "math.g3.v1.u04.l07",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "数位对齐，从个位乘起"
+      },
+      {
+       "title": "要点 2",
+       "text": "满十向前一位进位"
+      },
+      {
+       "title": "要点 3",
+       "text": "因数中间或末尾有 0 要特别留意"
+      },
+      {
+       "title": "要点 4",
+       "text": "先估算，笔算后再检查"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u04.l08",
+   "title": "讲解：第4单元第8课",
+   "script": {
+    "what": "视视想给储物柜编一个号码，既要好记，又不能重复。数字编码里有什么学问？",
+    "why": "编码时给每位数字规定意义，别人才看得懂。",
+    "demo": "点「动一动」，看每一位数字代表什么信息，再换一组自己的编码。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u04.l08.c1",
+     "lessonId": "math.g3.v1.u04.l08",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "数字编码用数字表示信息"
+      },
+      {
+       "title": "要点 2",
+       "text": "每一位都有各自的含义"
+      },
+      {
+       "title": "要点 3",
+       "text": "编码要不重复、好识别"
+      },
+      {
+       "title": "要点 4",
+       "text": "身份证、邮编、车牌都是编码"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u05.l01",
+   "title": "讲解：第5单元第1课",
+   "script": {
+    "what": "视视在纸上点两个点，用尺子连成一条线，又试着往两边无限延伸。三种线有什么不同？",
+    "why": "线段可量出长度，射线和直线可以无限延伸，不能量。",
+    "demo": "点「动一动」，看线段有两个端点，射线只有一个，直线没有端点。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u05.l01.c1",
+     "lessonId": "math.g3.v1.u05.l01",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "线段有 2 个端点，能量出长度"
+      },
+      {
+       "title": "要点 2",
+       "text": "射线只有 1 个端点，一端无限延伸"
+      },
+      {
+       "title": "要点 3",
+       "text": "直线没有端点，两端都能延伸"
+      },
+      {
+       "title": "要点 4",
+       "text": "两点之间，线段最短"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u05.l02",
+   "title": "讲解：第5单元第2课",
+   "script": {
+    "what": "视视想比较两条线段谁长，手边没有尺子，只有一把圆规。",
+    "why": "圆规可以把线段的长度「搬」下来，直接比较，不必读数。",
+    "demo": "点「动一动」，用圆规量出一条线段的长度，再放到另一条上比较。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u05.l02.c1",
+     "lessonId": "math.g3.v1.u05.l02",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "圆规能比较线段的长短"
+      },
+      {
+       "title": "要点 2",
+       "text": "先量出一条线段的长度"
+      },
+      {
+       "title": "要点 3",
+       "text": "再放到另一条线段上比较"
+      },
+      {
+       "title": "要点 4",
+       "text": "比较时端点要对齐"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u05.l03",
+   "title": "讲解：第5单元第3课",
+   "script": {
+    "what": "视视把两根小棒的一端钉在一起，转一转，张开的样子就是角。角有哪些部分？",
+    "why": "角由一个顶点和两条边组成；角的大小看两条边张开的大小，不看边的长短。",
+    "demo": "点「动一动」，转动其中一根小棒，看角的大小怎样变化。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u05.l03.c1",
+     "lessonId": "math.g3.v1.u05.l03",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "角有一个顶点和两条边"
+      },
+      {
+       "title": "要点 2",
+       "text": "角的大小看张口大小"
+      },
+      {
+       "title": "要点 3",
+       "text": "边画长了，角并不会变大"
+      },
+      {
+       "title": "要点 4",
+       "text": "用符号 ∠ 可以表示角"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u05.l04",
+   "title": "讲解：第5单元第4课",
+   "script": {
+    "what": "视视拿三角尺比一比，发现有的角正好吻合，有的比它小，有的比它大。",
+    "why": "等于直角是直角，比直角小是锐角，比直角大（小于平角）是钝角。",
+    "demo": "点「动一动」，把角和直角比，看它比直角小、相等还是更大。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u05.l04.c1",
+     "lessonId": "math.g3.v1.u05.l04",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "直角是 90 度，可用三角尺比"
+      },
+      {
+       "title": "要点 2",
+       "text": "比直角小的是锐角"
+      },
+      {
+       "title": "要点 3",
+       "text": "比直角大的是钝角"
+      },
+      {
+       "title": "要点 4",
+       "text": "三角尺上有直角和锐角"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u05.l05",
+   "title": "讲解：第5单元第5课",
+   "script": {
+    "what": "视视想给本单元画一张知识小地图，把线和角的关系标出来。",
+    "why": "整理时先列概念，再各举一个生活中的例子。",
+    "demo": "点「动一动」，把线段、射线、直线和角分别归入各自的位置。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u05.l05.c1",
+     "lessonId": "math.g3.v1.u05.l05",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "线段、射线、直线各有特点"
+      },
+      {
+       "title": "要点 2",
+       "text": "角由一点两条边组成"
+      },
+      {
+       "title": "要点 3",
+       "text": "直角、锐角、钝角靠和直角比"
+      },
+      {
+       "title": "要点 4",
+       "text": "生活中到处有角"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u06.l01",
+   "title": "讲解：第6单元第1课",
+   "script": {
+    "what": "视视把一块饼平均分成 2 份，每份是它的一半。这个「一半」可以怎么写？",
+    "why": "把一个整体平均分成几份，其中 1 份就是几分之一。",
+    "demo": "点「动一动」，把图形平均分成几份，取出其中的 1 份。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u06.l01.c1",
+     "lessonId": "math.g3.v1.u06.l01",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "要先平均分"
+      },
+      {
+       "title": "要点 2",
+       "text": "分成几份，分母就是几"
+      },
+      {
+       "title": "要点 3",
+       "text": "取 1 份，分子就是 1"
+      },
+      {
+       "title": "要点 4",
+       "text": "1/2 表示平均分成 2 份取 1 份"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u06.l02",
+   "title": "讲解：第6单元第2课",
+   "script": {
+    "what": "视视把一块蛋糕平均分成 8 份，吃了 3 份。他想用分数告诉妈妈。",
+    "why": "分母表示平均分成几份，分子表示取了几份。",
+    "demo": "点「动一动」，涂出 3 份，看分母和分子各代表什么。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u06.l02.c1",
+     "lessonId": "math.g3.v1.u06.l02",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "分母是平均分成的份数"
+      },
+      {
+       "title": "要点 2",
+       "text": "分子是取走的份数"
+      },
+      {
+       "title": "要点 3",
+       "text": "几分之几里分子比分母小"
+      },
+      {
+       "title": "要点 4",
+       "text": "同一个整体，要平均分才行"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u06.l03",
+   "title": "讲解：第6单元第3课",
+   "script": {
+    "what": "视视和小红各有一块同样大的饼，视视吃了 1/4，小红吃了 3/4，谁吃得多？",
+    "why": "分母相同，分子大的分数大；分子相同，分母大的分数反而小。",
+    "demo": "点「动一动」，把两个分数涂在同样大的图上，比一比。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u06.l03.c1",
+     "lessonId": "math.g3.v1.u06.l03",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "分母相同，分子大的分数大"
+      },
+      {
+       "title": "要点 2",
+       "text": "分子是 1，分母小的分数大"
+      },
+      {
+       "title": "要点 3",
+       "text": "比较时先看图或想平均分"
+      },
+      {
+       "title": "要点 4",
+       "text": "整体必须一样大才能比较"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u06.l04",
+   "title": "讲解：第6单元第4课",
+   "script": {
+    "what": "视视吃了 2/7 个蛋糕，后来又吃了 3/7，一共吃了多少？",
+    "why": "同分母分数加减，分母不变，只把分子相加减。",
+    "demo": "点「动一动」，把两次吃的份数拼在一起，看合起来有几份。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u06.l04.c1",
+     "lessonId": "math.g3.v1.u06.l04",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "同分母分数相加，分母不变"
+      },
+      {
+       "title": "要点 2",
+       "text": "分子相加就是总份数"
+      },
+      {
+       "title": "要点 3",
+       "text": "相减时分子相减，分母不变"
+      },
+      {
+       "title": "要点 4",
+       "text": "结果可以和 1 比大小"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u06.l05",
+   "title": "讲解：第6单元第5课",
+   "script": {
+    "what": "视视有一根绳子，用去它的 2/9，还剩多少？他想用分数解决这个问题。",
+    "why": "整体可以看成 1，用 1 减去已经用的分数，就是剩下的。",
+    "demo": "点「动一动」，把整根绳看成 1，减去用掉的部分。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u06.l05.c1",
+     "lessonId": "math.g3.v1.u06.l05",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "把整体看作 1"
+      },
+      {
+       "title": "要点 2",
+       "text": "1 可以写成同分母的分数"
+      },
+      {
+       "title": "要点 3",
+       "text": "剩下的部分用减法求"
+      },
+      {
+       "title": "要点 4",
+       "text": "算完检查两部分合起来是不是 1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u06.l06",
+   "title": "讲解：第6单元第6课",
+   "script": {
+    "what": "视视把 12 个苹果平均分成 3 份，每份 4 个，每份占全部的几分之几？分数不仅能分一块饼，也能分一堆东西。",
+    "why": "一个整体可以是一个物体，也可以是一些物体；平均分后再取份数。",
+    "demo": "点「动一动」，把一堆物品平均分，看每份占几分之几。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u06.l06.c1",
+     "lessonId": "math.g3.v1.u06.l06",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "整体可以是一堆物体"
+      },
+      {
+       "title": "要点 2",
+       "text": "平均分成几份，每份是几分之一"
+      },
+      {
+       "title": "要点 3",
+       "text": "求一份的个数用除法"
+      },
+      {
+       "title": "要点 4",
+       "text": "分数可以表示总数的一部分"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u07.l01",
+   "title": "讲解：第7单元第1课",
+   "script": {
+    "what": "视视想把整本书里的数与运算串起来：数的组成、加减乘除、混合运算，它们是怎样联系的？",
+    "why": "复习时把知识按「数、算、用」三步理一理，找出它们的联系。",
+    "demo": "点「动一动」，从数的组成走到加减，再到乘法，看它们的联系。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u07.l01.c1",
+     "lessonId": "math.g3.v1.u07.l01",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "数的组成是计算的基础"
+      },
+      {
+       "title": "要点 2",
+       "text": "加减乘除之间互相联系"
+      },
+      {
+       "title": "要点 3",
+       "text": "混合运算要遵守顺序"
+      },
+      {
+       "title": "要点 4",
+       "text": "会用运算解决实际问题"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u07.l02",
+   "title": "讲解：第7单元第2课",
+   "script": {
+    "what": "视视回头看了看分数，发现它和除法也有联系：把整体平均分，其实就是除。",
+    "why": "分数表示平均分后的份数，比较和加减都和分母分子有关。",
+    "demo": "点「动一动」，把几个物体平均分，看分数怎样表示一份。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u07.l02.c1",
+     "lessonId": "math.g3.v1.u07.l02",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "分数表示把整体平均分"
+      },
+      {
+       "title": "要点 2",
+       "text": "分母决定份数，分子决定取几份"
+      },
+      {
+       "title": "要点 3",
+       "text": "同分母分数可以直接比大小、加减"
+      },
+      {
+       "title": "要点 4",
+       "text": "分数和除法有联系"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u07.l03",
+   "title": "讲解：第7单元第3课",
+   "script": {
+    "what": "视视想把长度、质量单位整理成一张进率表，方便比较。",
+    "why": "整理单位时，先记住几个关键进率，再推出其他的。",
+    "demo": "点「动一动」，把毫米、厘米、分米、米、千米依次排好，标出进率。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u07.l03.c1",
+     "lessonId": "math.g3.v1.u07.l03",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "长度单位：毫米、厘米、分米、米、千米"
+      },
+      {
+       "title": "要点 2",
+       "text": "质量单位：克、千克、吨"
+      },
+      {
+       "title": "要点 3",
+       "text": "大单位换小单位乘进率"
+      },
+      {
+       "title": "要点 4",
+       "text": "选单位看物体大小"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u07.l04",
+   "title": "讲解：第7单元第4课",
+   "script": {
+    "what": "视视把本册里学过的图形和角收集到一起：线段、角、立体图形的不同视角。",
+    "why": "整理几何知识，抓住「是什么、有什么特点、怎么比」三件事。",
+    "demo": "点「动一动」，转一转图形，看从不同位置看到的样子。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u07.l04.c1",
+     "lessonId": "math.g3.v1.u07.l04",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "线段、射线、直线各有特点"
+      },
+      {
+       "title": "要点 2",
+       "text": "角分直角、锐角、钝角"
+      },
+      {
+       "title": "要点 3",
+       "text": "从不同方向看，立体图形的样子不同"
+      },
+      {
+       "title": "要点 4",
+       "text": "展开图帮助认识长方体"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lessonId": "math.g3.v1.u07.l05",
+   "title": "讲解：第7单元第5课",
+   "script": {
+    "what": "视视要在 3 件上衣和 2 条裤子中选一套穿，一共有多少种穿法？这类题有一套专门的办法。",
+    "why": "搭配问题可以一个一个列出来，也可以用乘法算：种数 = 每类个数相乘。",
+    "demo": "点「动一动」，把上衣和裤子依次连线，数一数连了几条。"
+   },
+   "clips": [
+    {
+     "id": "math.g3.v1.u07.l05.c1",
+     "lessonId": "math.g3.v1.u07.l05",
+     "scriptPath": "",
+     "videoPath": "",
+     "durationSec": 0
+    }
+   ],
+   "demo": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "要点 1",
+       "text": "搭配要有顺序地列举，不重复不遗漏"
+      },
+      {
+       "title": "要点 2",
+       "text": "可以用连线或列表"
+      },
+      {
+       "title": "要点 3",
+       "text": "搭配种数可用乘法算"
+      },
+      {
+       "title": "要点 4",
+       "text": "比赛场次也能用列举的办法数"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
