@@ -1,0 +1,140 @@
+{
+  "edition": "pep",
+  "authored_by": "ai",
+  "validation": "not_checked",
+  "note": "拼修复（R7）数据：遗迹里的短段落，碎片按正确顺序给出（页面负责打乱），句型取自同单元 unit<N>.json，新课只改此文件（决定 0082）。字段：passages[].{id,title,chunks(3-8块),zh}",
+  "units": {
+    "unit1": {
+      "passages": [
+        {
+          "id": "u1-p1",
+          "title": "第一次见面",
+          "zh": "你好！你叫什么名字？我叫 Mike。很高兴认识你。",
+          "chunks": ["Hello!", "What's your name?", "I'm Mike.", "Nice to meet you."]
+        },
+        {
+          "id": "u1-p2",
+          "title": "再见",
+          "zh": "嗨！很高兴认识你。我也是。再见！",
+          "chunks": ["Hi!", "Nice to meet you.", "Nice to meet you, too.", "Goodbye!"]
+        },
+        {
+          "id": "u1-p3",
+          "title": "好朋友的小事",
+          "zh": "我微笑。我倾听。我帮忙。我分享。",
+          "chunks": ["I smile.", "I listen.", "I help.", "I share."]
+        }
+      ]
+    },
+    "unit2": {
+      "passages": [
+        {
+          "id": "u2-p1",
+          "title": "介绍家人",
+          "zh": "这是我的妈妈。很高兴认识你。很高兴认识你。",
+          "chunks": ["This is my mum.", "Nice to meet you.", "Nice to meet you, too."]
+        },
+        {
+          "id": "u2-p2",
+          "title": "这是你的吗",
+          "zh": "这是你的爸爸吗？是的。那是你的姐姐吗？不，她是我的表姐。",
+          "chunks": ["Is this your dad?", "Yes, it is.", "Is that your sister?", "No, it's my cousin."]
+        },
+        {
+          "id": "u2-p3",
+          "title": "我的大家庭",
+          "zh": "我有一个大家庭。我有一个哥哥。我有一个妹妹。",
+          "chunks": ["I have a big family.", "I have a brother.", "I have a sister."]
+        }
+      ]
+    },
+    "unit3": {
+      "passages": [
+        {
+          "id": "u3-p1",
+          "title": "这是什么",
+          "zh": "这是什么？是一只猫。你有宠物吗？是的，我有。",
+          "chunks": ["What's this?", "It's a cat.", "Do you have a pet?", "Yes, I do."]
+        },
+        {
+          "id": "u3-p2",
+          "title": "我的宠物",
+          "zh": "你有宠物吗？不，我没有。我喜欢兔子。我有一条鱼。",
+          "chunks": ["Do you have a pet?", "No, I don't.", "I like rabbits.", "I have a fish."]
+        },
+        {
+          "id": "u3-p3",
+          "title": "动物园",
+          "zh": "这是什么？是一头大象。我喜欢大象。",
+          "chunks": ["What's this?", "It's an elephant.", "I like elephants."]
+        }
+      ]
+    },
+    "unit4": {
+      "passages": [
+        {
+          "id": "u4-p1",
+          "title": "看那棵树",
+          "zh": "看那棵树。它很高。它是绿色的。",
+          "chunks": ["Look at the tree.", "It's tall.", "It's green."]
+        },
+        {
+          "id": "u4-p2",
+          "title": "小花和小草",
+          "zh": "看那朵花。它是红色的。我喜欢这朵花。看那些草。它很矮。",
+          "chunks": ["Look at the flower.", "It's red.", "I like the flower.", "Look at the grass.", "It's short."]
+        },
+        {
+          "id": "u4-p3",
+          "title": "黄色的叶子",
+          "zh": "看那片叶子。它是黄色的。我喜欢这片叶子。",
+          "chunks": ["Look at the leaf.", "It's yellow.", "I like the leaf."]
+        }
+      ]
+    },
+    "unit5": {
+      "passages": [
+        {
+          "id": "u5-p1",
+          "title": "什么颜色",
+          "zh": "它是什么颜色？它是蓝色的。我喜欢蓝色。",
+          "chunks": ["What colour is it?", "It's blue.", "I like blue."]
+        },
+        {
+          "id": "u5-p2",
+          "title": "彩虹屋",
+          "zh": "它是什么颜色？它是白色的。它是橙色的。我喜欢粉色。",
+          "chunks": ["What colour is it?", "It's white.", "It's orange.", "I like pink."]
+        },
+        {
+          "id": "u5-p3",
+          "title": "我喜欢的颜色",
+          "zh": "我喜欢紫色。我喜欢棕色。它是黑色的。",
+          "chunks": ["I like purple.", "I like brown.", "It's black."]
+        }
+      ]
+    },
+    "unit6": {
+      "passages": [
+        {
+          "id": "u6-p1",
+          "title": "数一数",
+          "zh": "有多少个？我看到三个。我看到五个。",
+          "chunks": ["How many?", "I see three.", "I see five."]
+        },
+        {
+          "id": "u6-p2",
+          "title": "数到十",
+          "zh": "一，二，三。有多少个？我看到十个。",
+          "chunks": ["One, two, three.", "How many?", "I see ten."]
+        },
+        {
+          "id": "u6-p3",
+          "title": "七个和十个",
+          "zh": "有多少个？我看到七个。我看到十个。",
+          "chunks": ["How many?", "I see seven.", "I see ten."]
+        }
+      ]
+    }
+  }
+}
