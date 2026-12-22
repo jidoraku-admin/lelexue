@@ -242,6 +242,11 @@
           "label": "X4-3 分类配对"
         },
         {
+          "id": "U4-X4-3-e",
+          "kind": "match",
+          "label": "X4-3 化合价配对"
+        },
+        {
           "id": "chemistry.g9.v1.u04.build.001",
           "kind": "build",
           "label": "搭建"
