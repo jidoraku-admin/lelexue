@@ -1,44 +1,269 @@
 {
- "source": "人教版（PEP，吴欣主编）三年级上册各单元 Reading time 板块（见 textbookPage）对应的自写短阅读，仅使用本册目标词与本单元句型；情节原创，不含课本原文",
- "authored_by": "ai",
- "edition": "pep",
- "volume": "g3a",
- "passages": [
-  {
-   "passageId": "u1-reading-time", "unit": "Unit 1", "textbookPage": 12, "title": "My good friend",
-   "sentences": ["Hello! I am Mia.", "I can smile. I can listen.", "I can help my friend.", "I can share. I am a good friend!", "Bye!"],
-   "keyWords": ["smile", "listen", "help", "share", "friend", "good"],
-   "questions": [{"q": "Mia can ___ her friend.", "options": ["help", "eat", "cut"], "answer": 0}]
-  },
-  {
-   "passageId": "u2-reading-time", "unit": "Unit 2", "textbookPage": 24, "title": "My big family",
-   "sentences": ["This is my family.", "I have a mum and a dad.", "I have a sister and a brother.", "I have an uncle and an aunt.", "It is a big family. I love my family!"],
-   "keyWords": ["mum", "dad", "sister", "brother", "uncle", "aunt", "family", "big"],
-   "questions": [{"q": "It is a ___ family.", "options": ["big", "small", "red"], "answer": 0}]
-  },
-  {
-   "passageId": "u3-reading-time", "unit": "Unit 3", "textbookPage": 36, "title": "At the zoo",
-   "sentences": ["Let's go to the zoo!", "I see a panda. It is cute.", "I see a tall giraffe.", "I see a fast tiger.", "I like animals. I like the zoo!"],
-   "keyWords": ["zoo", "panda", "cute", "giraffe", "tall", "tiger", "fast", "animal"],
-   "questions": [{"q": "The giraffe is ___.", "options": ["tall", "small", "fast"], "answer": 0}]
-  },
-  {
-   "passageId": "u4-reading-time", "unit": "Unit 4", "textbookPage": 48, "title": "Plants and us",
-   "sentences": ["Plants need air, water and sun.", "Trees give us apples.", "Flowers are in the garden.", "We can water the grass.", "We can help the plants!"],
-   "keyWords": ["plant", "air", "water", "sun", "tree", "flower", "grass", "garden", "apple", "help"],
-   "questions": [{"q": "Plants need air, water and ___.", "options": ["sun", "cake", "duck"], "answer": 0}]
-  },
-  {
-   "passageId": "u5-reading-time", "unit": "Unit 5", "textbookPage": 60, "title": "Colours around me",
-   "sentences": ["I see a yellow duck.", "I see a brown bear.", "I see green grass and a blue sea.", "Red and blue make purple.", "I like the colours!"],
-   "keyWords": ["colour", "yellow", "brown", "green", "blue", "red", "purple", "make", "duck", "bear", "sea"],
-   "questions": [{"q": "Red and blue make ___.", "options": ["purple", "green", "black"], "answer": 0}]
-  },
-  {
-   "passageId": "u6-reading-time", "unit": "Unit 6", "textbookPage": 72, "title": "A birthday cake",
-   "sentences": ["Today is my birthday.", "I am six years old.", "It is seven o'clock.", "I have a cake. I cut the cake.", "We eat the cake. Happy birthday!"],
-   "keyWords": ["old", "year", "six", "seven", "o'clock", "cake", "cut", "eat"],
-   "questions": [{"q": "How old is the child?", "options": ["six", "seven", "ten"], "answer": 0}]
-  }
- ]
+  "source": "人教版（PEP，吴欣主编）三年级上册各单元 Reading time 板块（见 textbookPage）对应的自写短阅读，仅使用本册目标词与本单元句型；情节原创，不含课本原文",
+  "authored_by": "ai",
+  "edition": "pep",
+  "volume": "g3a",
+  "passages": [
+    {
+      "passageId": "u1-reading-time",
+      "unit": "Unit 1",
+      "textbookPage": 12,
+      "title": "My good friend",
+      "sentences": [
+        "Hello! I am Mia.",
+        "I can smile. I can listen.",
+        "I can help my friend.",
+        "I can share. I am a good friend!",
+        "Bye!"
+      ],
+      "keyWords": [
+        "smile",
+        "listen",
+        "help",
+        "share",
+        "friend",
+        "good"
+      ],
+      "questions": [
+        {
+          "q": "Mia can ___ her friend.",
+          "options": [
+            "help",
+            "eat",
+            "cut"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Who is the story about?",
+          "options": [
+            "Mia",
+            "Mum",
+            "a panda"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "passageId": "u2-reading-time",
+      "unit": "Unit 2",
+      "textbookPage": 24,
+      "title": "My big family",
+      "sentences": [
+        "This is my family.",
+        "I have a mum and a dad.",
+        "I have a sister and a brother.",
+        "I have an uncle and an aunt.",
+        "It is a big family. I love my family!"
+      ],
+      "keyWords": [
+        "mum",
+        "dad",
+        "sister",
+        "brother",
+        "uncle",
+        "aunt",
+        "family",
+        "big"
+      ],
+      "questions": [
+        {
+          "q": "It is a ___ family.",
+          "options": [
+            "big",
+            "small",
+            "red"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Who is in the family?",
+          "options": [
+            "a mum and a dad",
+            "a cat and a dog",
+            "a tiger"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "passageId": "u3-reading-time",
+      "unit": "Unit 3",
+      "textbookPage": 36,
+      "title": "At the zoo",
+      "sentences": [
+        "Let's go to the zoo!",
+        "I see a panda. It is cute.",
+        "I see a tall giraffe.",
+        "I see a fast tiger.",
+        "I like animals. I like the zoo!"
+      ],
+      "keyWords": [
+        "zoo",
+        "panda",
+        "cute",
+        "giraffe",
+        "tall",
+        "tiger",
+        "fast",
+        "animal"
+      ],
+      "questions": [
+        {
+          "q": "The giraffe is ___.",
+          "options": [
+            "tall",
+            "small",
+            "fast"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Where do they go?",
+          "options": [
+            "the zoo",
+            "the school",
+            "the garden"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "passageId": "u4-reading-time",
+      "unit": "Unit 4",
+      "textbookPage": 48,
+      "title": "Plants and us",
+      "sentences": [
+        "Plants need air, water and sun.",
+        "Trees give us apples.",
+        "Flowers are in the garden.",
+        "We can water the grass.",
+        "We can help the plants!"
+      ],
+      "keyWords": [
+        "plant",
+        "air",
+        "water",
+        "sun",
+        "tree",
+        "flower",
+        "grass",
+        "garden",
+        "apple",
+        "help"
+      ],
+      "questions": [
+        {
+          "q": "Plants need air, water and ___.",
+          "options": [
+            "sun",
+            "cake",
+            "duck"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Where are the flowers?",
+          "options": [
+            "in the garden",
+            "in the sea",
+            "in the bag"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "passageId": "u5-reading-time",
+      "unit": "Unit 5",
+      "textbookPage": 60,
+      "title": "Colours around me",
+      "sentences": [
+        "I see a yellow duck.",
+        "I see a brown bear.",
+        "I see green grass and a blue sea.",
+        "Red and blue make purple.",
+        "I like the colours!"
+      ],
+      "keyWords": [
+        "colour",
+        "yellow",
+        "brown",
+        "green",
+        "blue",
+        "red",
+        "purple",
+        "make",
+        "duck",
+        "bear",
+        "sea"
+      ],
+      "questions": [
+        {
+          "q": "Red and blue make ___.",
+          "options": [
+            "purple",
+            "green",
+            "black"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What colour is the duck?",
+          "options": [
+            "yellow",
+            "brown",
+            "purple"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "passageId": "u6-reading-time",
+      "unit": "Unit 6",
+      "textbookPage": 72,
+      "title": "A birthday cake",
+      "sentences": [
+        "Today is my birthday.",
+        "I am six years old.",
+        "It is seven o'clock.",
+        "I have a cake. I cut the cake.",
+        "We eat the cake. Happy birthday!"
+      ],
+      "keyWords": [
+        "old",
+        "year",
+        "six",
+        "seven",
+        "o'clock",
+        "cake",
+        "cut",
+        "eat"
+      ],
+      "questions": [
+        {
+          "q": "How old is the child?",
+          "options": [
+            "six",
+            "seven",
+            "ten"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What do they eat?",
+          "options": [
+            "the cake",
+            "an apple",
+            "a pear"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ]
 }

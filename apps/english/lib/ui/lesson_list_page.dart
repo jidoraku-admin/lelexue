@@ -19,6 +19,7 @@ import 'learn_cards_page.dart';
 import 'learn_flow_page.dart';
 import 'knowledge_album_page.dart';
 import 'level_page.dart';
+import 'pep_extras_page.dart';
 import 'question_router.dart';
 import 'story_film_page.dart';
 import 'unit_map_page.dart';
@@ -346,6 +347,20 @@ class _LessonListPageState extends State<LessonListPage> {
               '单元进度 $pct%',
               key: const ValueKey<String>('unit-progress'),
               style: const TextStyle(fontSize: 16),
+            ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: LxButton.secondary(
+                key: const ValueKey<String>('open-pep-extras'),
+                label: '字母与阅读',
+                expand: false,
+                onPressed: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) => PepExtrasPage(unitCode: d.unit.code),
+                  ),
+                ),
+              ),
             ),
             const SizedBox(height: 8),
             for (var i = 0; i < lessons.length; i++) _lessonCard(d, lessons, i),
