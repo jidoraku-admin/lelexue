@@ -291,28 +291,16 @@
    ],
    "pairs": [
     {
-     "en": "one",
-     "zh": "一",
-     "img": "one",
-     "audio": "one"
+     "en": "old",
+     "zh": "…岁；老的",
+     "img": "old",
+     "audio": "old"
     },
     {
-     "en": "two",
-     "zh": "二",
-     "img": "two",
-     "audio": "two"
-    },
-    {
-     "en": "three",
-     "zh": "三",
-     "img": "three",
-     "audio": "three"
-    },
-    {
-     "en": "four",
-     "zh": "四",
-     "img": "four",
-     "audio": "four"
+     "en": "year",
+     "zh": "年；岁",
+     "img": "year",
+     "audio": "year"
     },
     {
      "en": "five",
@@ -321,22 +309,34 @@
      "audio": "five"
     },
     {
-     "en": "six",
-     "zh": "六",
-     "img": "six",
-     "audio": "six"
+     "en": "ten",
+     "zh": "十",
+     "img": "ten",
+     "audio": "ten"
     },
     {
-     "en": "seven",
-     "zh": "七",
-     "img": "seven",
-     "audio": "seven"
+     "en": "o'clock",
+     "zh": "……点钟",
+     "img": "oclock",
+     "audio": "o'clock"
     },
     {
-     "en": "eight",
-     "zh": "八",
-     "img": "eight",
-     "audio": "eight"
+     "en": "cut",
+     "zh": "切；剪",
+     "img": "cut",
+     "audio": "cut"
+    },
+    {
+     "en": "eat",
+     "zh": "吃",
+     "img": "eat",
+     "audio": "eat"
+    },
+    {
+     "en": "cake",
+     "zh": "蛋糕",
+     "img": "cake",
+     "audio": "cake"
     }
    ]
   }

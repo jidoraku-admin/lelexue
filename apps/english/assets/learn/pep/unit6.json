@@ -1,5 +1,5 @@
 {
-  "source": "人教版（PEP，吴欣主编）三年级上册 Unit 6 Useful numbers，按单元主题与已定稿的迁移设计自写，不含课本原文；课本页码与逐词核对待 EN-T-261 词表定稿后补，当前无 PDF 可对照",
+  "source": "人教版（PEP，吴欣主编）三年级上册 Unit 6 Useful numbers（EN-T-331 按教材 p64–69 重做），情景与讲解自写，不含课本原文",
   "authored_by": "ai",
   "edition": "pep",
   "volume": "g3a",
@@ -8,46 +8,166 @@
     {
       "lessonId": "u6-a",
       "screens": [
-        {"type": "scene", "text": "灯灯和阿圆在树下数小鸟，一只、两只、三只……"},
-        {"type": "vocab", "text": "先认三个数：one 是一，two 是二，three 是三。", "words": ["one", "two", "three"]},
-        {"type": "vocab", "text": "再认 four 是四，five 是五。", "words": ["four", "five"]},
-        {"type": "pattern", "text": "数数要按顺序：One, two, three, four, five.", "words": ["one", "five"]},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "one、two 的后面是哪个数？", "options": ["three", "five", "ten"], "answer": 0, "replayScreen": 3}}
+        {
+          "type": "scene",
+          "text": "灯灯过生日，阿圆问：你几岁啦？"
+        },
+        {
+          "type": "vocab",
+          "text": "先认 old 是「……岁；老的」，year 是「年；岁」。",
+          "words": [
+            "old",
+            "year"
+          ]
+        },
+        {
+          "type": "vocab",
+          "text": "再认数字：one 一，two 二，three 三，four 四，five 五。",
+          "words": [
+            "one",
+            "two",
+            "three",
+            "four",
+            "five"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "问年龄用 How old are you? 回答 I'm five years old.",
+          "words": [
+            "old",
+            "five",
+            "year"
+          ]
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "有人问 How old are you?，你五岁，应该说？",
+            "options": [
+              "I'm five years old.",
+              "I have five yuan.",
+              "It's five o'clock."
+            ],
+            "answer": 0,
+            "replayScreen": 3
+          }
+        }
       ],
       "keyPoints": [
-        "one 一，two 二，three 三。",
-        "four 是四，five 是五。",
-        "数数按顺序：One, two, three."
+        "old 岁，year 年、岁。",
+        "one 到 five 是一到五。",
+        "问年龄：How old are you?",
+        "答年龄：I'm five years old."
       ]
     },
     {
       "lessonId": "u6-b",
       "screens": [
-        {"type": "scene", "text": "阿圆指着草地上的小花，问灯灯：有几朵？"},
-        {"type": "vocab", "text": "先认三个数：six 是六，seven 是七，eight 是八。", "words": ["six", "seven", "eight"]},
-        {"type": "vocab", "text": "再认 nine 是九，ten 是十。", "words": ["nine", "ten"]},
-        {"type": "pattern", "text": "想问数量，用 How many? 回答用 I see ___. 比如 I see seven.", "words": ["seven", "ten"]},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "有人问 How many?，你看到十朵花，应该说？", "options": ["I see ten.", "I like ten.", "Look at me."], "answer": 0, "replayScreen": 3}}
+        {
+          "type": "scene",
+          "text": "灯灯和阿圆去小店买东西，数一数有几个、要多少钱。"
+        },
+        {
+          "type": "vocab",
+          "text": "认数字：six 六，seven 七，eight 八。",
+          "words": [
+            "six",
+            "seven",
+            "eight"
+          ]
+        },
+        {
+          "type": "vocab",
+          "text": "再认 nine 是九，ten 是十。",
+          "words": [
+            "nine",
+            "ten"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "问数量用 How many apples? 回答直接说数：Two.",
+          "words": [
+            "two",
+            "ten"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "付钱时，店员说 That's ten yuan, please. 你递钱说 Here you are.",
+          "words": [
+            "ten"
+          ]
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "店员说 That's ten yuan, please. 你把钱递过去，应该说？",
+            "options": [
+              "Here you are.",
+              "I'm ten years old.",
+              "Happy birthday!"
+            ],
+            "answer": 0,
+            "replayScreen": 4
+          }
+        }
       ],
       "keyPoints": [
-        "six 六，seven 七，eight 八。",
-        "nine 是九，ten 是十。",
-        "How many? 有多少？",
-        "回答用 I see ___."
+        "six 到 ten 是六到十。",
+        "问数量：How many apples?",
+        "回答数量：Two. Three.",
+        "付钱：Here you are."
       ]
     },
     {
       "lessonId": "u6-c",
       "screens": [
-        {"type": "scene", "text": "灯灯和阿圆玩数数游戏：一人问，一人数。"},
-        {"type": "vocab", "text": "回忆一下：two、four、six、eight、ten。", "words": ["two", "four", "six", "eight", "ten"]},
-        {"type": "pattern", "text": "先问 How many? 再数 One, two, three. 最后说 I see three.", "words": ["one", "three"]},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "下面哪一个是数字单词？", "options": ["eight", "bus", "pink"], "answer": 0, "replayScreen": 1}}
+        {
+          "type": "scene",
+          "text": "灯灯的生日会开始了，大家一起切蛋糕。"
+        },
+        {
+          "type": "vocab",
+          "text": "认新词：o'clock 是「……点钟」，cut 是切，eat 是吃，cake 是蛋糕。",
+          "words": [
+            "o'clock",
+            "cut",
+            "eat",
+            "cake"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "说几点钟：It's seven o'clock. 祝生日快乐：Happy birthday!",
+          "words": [
+            "o'clock",
+            "cake"
+          ]
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "朋友过生日，你应该说？",
+            "options": [
+              "Happy birthday!",
+              "How many?",
+              "Here you are."
+            ],
+            "answer": 0,
+            "replayScreen": 2
+          }
+        }
       ],
       "keyPoints": [
-        "先问 How many?",
-        "再按顺序数数。",
-        "最后说 I see ___."
+        "o'clock 是几点钟。",
+        "cut 切，eat 吃，cake 蛋糕。",
+        "It's seven o'clock.",
+        "Happy birthday! 生日快乐。"
       ]
     }
   ]
