@@ -31,6 +31,26 @@ for f in sorted((root / "apps/chemistry/assets/rj/g9a").rglob("*.json")):
         s = m.group(0).replace(" ", "")
         if s == "实验活动7-1" or m.group(1) in bad:
             warns.append("%s 引用教材不存在的 %s（C-IN-43 处理）" % (f.name, s))
+# 玩法与题的 source 里出现的实验编号必须是教材存在的编号（C-IN-41）
+tb_all = {e["name"] for e in kp["experiments"]}
+src_pat = re.compile(r"实验活动\s?\d|实验\s?\d-\d")
+
+
+def walk(o, fname):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k == "source" and isinstance(v, str):
+                for m in src_pat.findall(v):
+                    if m.replace(" ", "") not in tb_all:
+                        errors.append("%s 的 source 引用教材没有的 %s" % (fname, m))
+            walk(v, fname)
+    elif isinstance(o, list):
+        for x in o:
+            walk(x, fname)
+
+
+for f in sorted((root / "apps/chemistry/assets/rj/g9a").rglob("*.json")):
+    walk(json.loads(f.read_text(encoding="utf-8")), f.name)
 for w in warns:
     print("WARN", w)
 for e in errors:
