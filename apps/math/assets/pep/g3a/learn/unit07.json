@@ -16,7 +16,7 @@
     {
       "lessonId": "math.g3.v1.u07.l02",
       "screens": [
-        {"type": "scene", "text": "视视回头看了看分数，发现它和除法也有联系：把整体平均分，其实就是除。"},
+        {"type": "scene", "text": "视视回头看了看分数，发现它和平均分也有关：把整体平均分成几份，每份就是几分之一。"},
         {"type": "demo", "demoKind": "fraction", "text": "点「动一动」，把几个物体平均分，看分数怎样表示一份。"},
         {"type": "method", "text": "分数表示平均分后的份数，比较和加减都和分母分子有关。"},
         {"type": "check", "text": "小检查", "check": {"stem": "同分母分数加减，分母怎么办？", "options": ["不变", "相加", "相乘"], "answer": 0, "replayScreen": 1}},
