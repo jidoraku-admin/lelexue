@@ -1,0 +1,65 @@
+{
+ "id": "heat_control",
+ "tickMs": 400,
+ "texts": {
+  "pageTitle": "火候控制",
+  "goal": "用酒精灯给烧杯加热，看温度曲线怎么走：吸了热，温度一定升高吗？",
+  "tierBasic": "基础",
+  "tierStandard": "标准",
+  "tierAdvanced": "提高",
+  "powerBig": "大火",
+  "powerSmall": "小火",
+  "powerOff": "关火",
+  "powerNow": "当前火力：{p}",
+  "tempNow": "{name}：{v} ℃（{phase}）",
+  "pause": "暂停实验",
+  "resume": "继续实验",
+  "hintStart": "点一个火力开始加热。这里的时间是实验时间，不限时，可随时暂停。",
+  "goalPlateau": "目标：加热到曲线「走平」，然后回答它在不在吸热。",
+  "goalNoPlateau": "目标：把温度加热到 {t} ℃，看看曲线有没有走平的一段。",
+  "goalKeepBoiling": "目标：让水一直沸腾 {n} 步，中途不要关火。",
+  "ask": "曲线走平了，温度不再升高。这时它还在吸热吗？",
+  "askYes": "还在吸热",
+  "askNo": "不吸热了",
+  "askWrong": "再想想：酒精灯一直在加热，热量去哪了？再选一次。",
+  "askRight": "对：继续吸热，但温度不变——热量用来改变状态。",
+  "tipHint": "（已为你画出提示线：走平的那一段就在这个温度。）",
+  "tipLowered": "（已降一档，给你加了提示线。）",
+  "tipBoilStopped": "关火后沸腾就停了。沸腾要继续吸热，再点火力接着来。",
+  "solved": "做成了！",
+  "finished": "这一组完成了 {n} 个实验，随时可以再来。",
+  "again": "再来一组",
+  "next": "下一个实验",
+  "explain": "点火力加热：晶体熔化、液体沸腾时都要继续吸热，但温度保持不变，曲线出现平台；非晶体没有平台。",
+  "loadError": "题目暂时没有加载出来，请稍后再试。",
+  "phaseSolid": "固态",
+  "phaseMelting": "正在熔化",
+  "phaseLiquid": "液态",
+  "phaseBoiling": "正在沸腾",
+  "phaseGas": "气态"
+ },
+ "scenes": [
+  {
+   "id": "ice", "tier": 0, "kind": "plateau", "tempMin": -20, "tempMax": 40, "autoSteps": 26,
+   "substance": {"name": "冰", "meltPoint": 0, "boilPoint": 100, "crystalline": true, "heatRate": 5, "startTemp": -10, "latentSteps": {"melt": 12, "boil": 40}},
+   "explain": "冰是晶体，有固定的熔点 0 ℃：熔化时继续吸热，温度保持 0 ℃ 不变。"
+  },
+  {
+   "id": "wax", "tier": 0, "kind": "noPlateau", "tempMin": 20, "tempMax": 100, "autoSteps": 14,
+   "substance": {"name": "蜡", "meltPoint": 60, "boilPoint": 300, "crystalline": false, "heatRate": 3, "startTemp": 30},
+   "goal": {"reachTemp": 90},
+   "explain": "蜡是非晶体，没有固定的熔点：边吸热边变软，温度一直升高，曲线没有平台。"
+  },
+  {
+   "id": "water", "tier": 1, "kind": "plateau", "tempMin": 60, "tempMax": 120, "autoSteps": 24,
+   "substance": {"name": "水", "meltPoint": 0, "boilPoint": 100, "crystalline": true, "heatRate": 5, "startTemp": 80, "latentSteps": {"melt": 12, "boil": 40}},
+   "explain": "水沸腾时继续吸热，温度保持在沸点 100 ℃ 不变。"
+  },
+  {
+   "id": "keep", "tier": 2, "kind": "keepBoiling", "tempMin": 60, "tempMax": 120, "autoSteps": 24,
+   "substance": {"name": "水", "meltPoint": 0, "boilPoint": 100, "crystalline": true, "heatRate": 5, "startTemp": 90, "latentSteps": {"melt": 12, "boil": 40}},
+   "goal": {"holdSteps": 6},
+   "explain": "要让水一直沸腾，就得一直加热；关火后沸腾立即停止。"
+  }
+ ]
+}
