@@ -14,19 +14,19 @@
    "simId": "ch02_echo",
    "pageKind": "ch02_pitch",
    "dataFile": "ch02-pitch-observation.json",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "simId": "ch02_noise",
    "pageKind": "ch02_pitch",
    "dataFile": "ch02-pitch-observation.json",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "simId": "ch02_pitch_observation",
    "pageKind": "ch02_pitch",
    "dataFile": "ch02-pitch-observation.json",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "simId": "ch02_soundproof_workshop",
@@ -38,7 +38,7 @@
    "simId": "ch02_vibration",
    "pageKind": "ch02_pitch",
    "dataFile": "ch02-pitch-observation.json",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "simId": "ch03_boiling_observation",
