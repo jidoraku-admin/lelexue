@@ -11,7 +11,7 @@ void main() {
       .readAsStringSync();
   final data = parseRefractionData(src);
 
-  test('偏折方向由折射率推出', () {
+  test('偏折方向由介质数据推出', () {
     expect(data.bendFor('空气', '水'), 'toward');
     expect(data.bendFor('水', '空气'), 'away');
     expect(data.bendFor('水', '水'), 'straight');

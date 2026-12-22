@@ -8,10 +8,10 @@
 |---|---|---|---|
 | Unit 1 | Making friends | 8 | 6 |
 | Unit 2 | Different families | 22 | 7 |
-| Unit 3 | Animals | 12 | 8 |
+| Unit 3 | Our animal friends | 12 | 8 |
 | Unit 4 | Plants around us | 10 | 7 |
 | Unit 5 | The colourful world | 10 | 8 |
 | Unit 6 | Useful numbers | 10 | 6 |
 
 ## 页码核对（EN-T-278）
-- 总监已对照 PDF 核对目录页码（#3435，2026-12-18T02:18Z）：课本页 = PDF 页 − 5；Unit 1–6 起始页 2/14/26/38/50/62；Revision 74–77；Unit 3 PDF 名为 Our animal friends，数据中为 Animals，待对齐。词表、句型内容仍未逐词对照，状态不变。
+- 总监已对照 PDF 核对目录页码（#3435，2026-12-18T02:18Z）：课本页 = PDF 页 − 5；Unit 1–6 起始页 2/14/26/38/50/62；Revision 74–77；Unit 3 PDF 名为 Our animal friends，数据已于 EN-T-327 改为 Our animal friends。词表、句型内容仍未逐词对照，状态不变。
