@@ -72,12 +72,44 @@ def claimed_ids():
     # 只取开放且 72 小时内有更新的（since 按 updated_at 过滤），不再翻全部历史 issue：
     # 原来 state=all 每次约 20 页请求，多槽并发时会耗尽仓库 GITHUB_TOKEN 的每小时额度（2026-12-11 PR 检查因此报限流）
     out = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/issues?state=open&since={cutoff}&per_page=100",
-                          "--jq", ".[] | select((.state == \"open\" and .updated_at >= \"" + cutoff + "\")) | .title"],
+                          "--jq", ".[] | select((.state == \"open\" and .updated_at >= \"" + cutoff + "\")) | "
+                          "[.created_at, .title] | @tsv"],
                          capture_output=True, text=True)
-    ids = set()
+    issues = []
     for line in out.stdout.splitlines():
-        ids.update(CLAIM_TITLE.findall(line))
+        created, _, title = line.partition("\t")
+        issues.append((created, title))
+    return active_claims(issues, recent_merged())
+
+
+def active_claims(issues, merged):
+    """认领 issue 开着时占位；但该行在 issue 创建之后已有合并的 PR（标题带行号），认领视为已兑现，不再占位。
+    否则槽开的认领 issue 在 PR 合并后不关，会让「进行中」的多 PR 行（R2～R11 逐个交付）几个小时没人接（2026-12-22 EN-T-319）。
+    issues：[(created_at, title)]；merged：{行号: 最近一次合并时间}，ISO 字符串可直接比较。"""
+    ids = set()
+    for created, title in issues:
+        for rid in CLAIM_TITLE.findall(title):
+            if merged.get(rid, "") > created:
+                continue
+            ids.add(rid)
     return ids
+
+
+def recent_merged():
+    """最近合并的 PR（一次请求，按更新时间倒序 100 条）里标题写着的行号 → 合并时间。接口失败返回空表（退回原行为）。"""
+    out = subprocess.run(["gh", "api", f"repos/{REPO}/pulls?state=closed&sort=updated&direction=desc&per_page=100",
+                          "--jq", ".[] | select(.merged_at != null) | [.merged_at, .title] | @tsv"],
+                         capture_output=True, text=True)
+    merged = {}
+    for line in out.stdout.splitlines():
+        at, _, title = line.partition("\t")
+        for rid in ROW_IN_TITLE.findall(title):
+            if at > merged.get(rid, ""):
+                merged[rid] = at
+    return merged
+
+
+ROW_IN_TITLE = re.compile(r"(?<![A-Za-z0-9])([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+)(?![A-Za-z0-9])")
 
 
 def open_prs():
