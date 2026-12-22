@@ -2,7 +2,7 @@
   "_meta": {
     "format": "question-model v1（S-13-d 语文适配，见 docs/architecture/shared/question-model-chinese-audit.md）",
     "subject": "chinese",
-    "unit": "第 2 单元（人教版三年级上册）词语接龙，CH-22",
+    "unit": "第 2 单元（统编版三年级上册）词语接龙，CH-22",
     "source": "按 CH-07-a 同字接龙规则原创出 4 题；接龙字均为本单元生字，词语为含该生字的通用规范词语",
     "note": "原创题目，不含课文原文（0003）；status=draft，发布需审核记录；知识点按题编码 k021–k024；链规则放 params.chain，keys 与 options 一一对应"
   },
@@ -67,7 +67,7 @@
       },
       "source": {
         "origin": "original",
-        "reference": "人教版三年级上册第 2 单元 第 6 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 2 单元 第 6 课生字组词（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -133,7 +133,7 @@
       },
       "source": {
         "origin": "original",
-        "reference": "人教版三年级上册第 2 单元 第 6 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 2 单元 第 6 课生字组词（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -199,7 +199,7 @@
       },
       "source": {
         "origin": "original",
-        "reference": "人教版三年级上册第 2 单元 第 5 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 2 单元 第 5 课生字组词（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -265,7 +265,7 @@
       },
       "source": {
         "origin": "original",
-        "reference": "人教版三年级上册第 2 单元 第 4 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 2 单元 第 4 课生字组词（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
@@ -331,7 +331,7 @@
       },
       "source": {
         "origin": "original",
-        "reference": "人教版三年级上册第 2 单元 第 7 课生字组词（概括，不入库原文）",
+        "reference": "统编版三年级上册第 2 单元 第 7 课生字组词（概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
