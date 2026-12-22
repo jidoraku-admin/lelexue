@@ -28,7 +28,8 @@
      "title": "不懂就要问",
      "stories": [
       3
-     ]
+     ],
+     "skim": true
     }
    ],
    "thumb": "thumb/unit1.svg"
@@ -56,7 +57,8 @@
     {
      "no": 7,
      "title": "听听，秋的声音",
-     "stories": []
+     "stories": [],
+     "skim": true
     }
    ],
    "thumb": "thumb/unit2.svg"
@@ -74,22 +76,25 @@
     {
      "no": 9,
      "title": "犟龟",
-     "stories": []
+     "stories": [],
+     "skim": true
     },
     {
      "no": 10,
      "title": "小狗学叫",
-     "stories": []
+     "stories": [],
+     "skim": true
     }
    ],
-   "thumb": "thumb/unit3.svg"
+   "thumb": "thumb/unit3.svg",
+   "kind": "阅读策略单元"
   },
   {
    "unit": 4,
    "lessons": [
     {
      "no": 11,
-     "title": "宝葫芦的秘密",
+     "title": "宝葫芦的秘密（节选）",
      "stories": [
       6
      ]
@@ -102,7 +107,8 @@
     {
      "no": 13,
      "title": "一块奶酪",
-     "stories": []
+     "stories": [],
+     "skim": true
     }
    ],
    "thumb": "thumb/unit4.svg"
@@ -123,7 +129,8 @@
      "stories": []
     }
    ],
-   "thumb": "thumb/unit5.svg"
+   "thumb": "thumb/unit5.svg",
+   "kind": "习作单元"
   },
   {
    "unit": 6,
@@ -148,7 +155,8 @@
     {
      "no": 19,
      "title": "香港，璀璨的明珠",
-     "stories": []
+     "stories": [],
+     "skim": true
     }
    ],
    "thumb": "thumb/unit6.svg"
@@ -199,7 +207,8 @@
     {
      "no": 26,
      "title": "一个粗瓷大碗",
-     "stories": []
+     "stories": [],
+     "skim": true
     }
    ],
    "thumb": "thumb/unit8.svg"

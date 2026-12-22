@@ -68,10 +68,33 @@ void main() {
           '${l['lesson']} ${l['title']}',
       ];
       final actual = [
-        for (final l in _toc.lessonsOf(u['unit'] as int)) '${l.no} ${l.title}',
+        for (final l in _toc.lessonsOf(u['unit'] as int))
+          '${l.no} ${l.title.replaceAll('（节选）', '')}',
       ];
       expect(actual, expected, reason: '第 ${u['unit']} 单元');
     }
+  });
+
+  test('目录标记：节选、略读 *、单元性质与教材目录一致（CH-97）', () {
+    final lessons = [for (final u in _toc.units) ...u.lessons];
+    expect(lessons.firstWhere((l) => l.no == 11).title, '宝葫芦的秘密（节选）');
+    expect(
+      [
+        for (final l in lessons)
+          if (l.skim) l.no,
+      ],
+      [3, 7, 9, 10, 13, 19, 26],
+    );
+    expect(lessons.firstWhere((l) => l.no == 3).label, '第 3 课 不懂就要问*');
+    expect(_toc.unit(3)!.kind, '阅读策略单元');
+    expect(_toc.unit(5)!.kind, '习作单元');
+    expect(
+      [
+        for (final u in _toc.units)
+          if (u.kind != null) u.no,
+      ],
+      [3, 5],
+    );
   });
 
   test('目录结构：课次全册连续、每课有题、剧情章不重复且资源存在', () {
