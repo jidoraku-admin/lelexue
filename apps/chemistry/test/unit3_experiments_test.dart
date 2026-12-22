@@ -9,7 +9,7 @@ void main() {
       File(unit3ExperimentsAssetPath).readAsStringSync(),
     );
     expect(set.predictions.length, 3);
-    expect(set.matches.length, 2);
+    expect(set.matches.length, 4);
     for (final m in set.matches) {
       final n = m.lefts.length;
       expect(m.judge(List.generate(n, (i) => i)), isTrue);

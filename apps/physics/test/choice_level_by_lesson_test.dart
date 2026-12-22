@@ -15,8 +15,8 @@ void main() {
     final level = _load('ch02-sound-application.json');
     final l3 = level.forLesson(lessonKey(2, 3));
     final l4 = level.forLesson(lessonKey(2, 4));
-    expect(l3.questions.length, 5);
-    expect(l4.questions.length, 6); // PH-IN-51 补 1 题
+    expect(l3.questions.length, 6); // PH-IN-49 补 1 题
+    expect(l4.questions.length, 9); // PH-IN-51 补 1 题；PH-IN-49 补 3 题
     expect(l3.questions.every((q) => q.lesson == 'ch02-l3'), isTrue);
     final prompts3 = l3.questions.map((q) => q.prompt).toSet();
     expect(l4.questions.any((q) => prompts3.contains(q.prompt)), isFalse);
