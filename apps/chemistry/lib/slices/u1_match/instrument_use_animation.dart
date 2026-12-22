@@ -35,7 +35,7 @@ const List<InstrumentUseScene> instrumentUseScenes = [
   InstrumentUseScene('S3', 7, '集气瓶：收集和暂存少量气体，瓶口可用玻璃片盖住。'),
   InstrumentUseScene('S4', 7, '酒精灯：用来加热，用外焰加热。不能用一只灯去引燃另一只。'),
   InstrumentUseScene('S5', 7, '胶头滴管：吸取和滴加少量液体，滴加时不要伸进容器里。'),
-  InstrumentUseScene('S6', 7, '烧杯：盛较多的液体，用来反应或配制溶液；加热时要垫石棉网。'),
+  InstrumentUseScene('S6', 7, '烧杯：盛较多的液体，用来反应或配制溶液；加热时要垫陶土网。'),
   InstrumentUseScene('END', 6, '记住它们的用途，配对时就不会选错啦。'),
 ];
 

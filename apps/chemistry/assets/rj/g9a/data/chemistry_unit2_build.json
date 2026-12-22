@@ -54,7 +54,7 @@
           { "id": "p5", "kind": "heater", "label": "酒精灯" },
           { "id": "p6", "kind": "collector", "label": "集气瓶（导管伸到瓶底）", "hint": "导管伸到瓶底才能排尽空气" },
           { "id": "p7", "kind": "collector", "label": "集气瓶（导管只到瓶口）" },
-          { "id": "p8", "kind": "support", "label": "石棉网" }
+          { "id": "p8", "kind": "support", "label": "陶土网" }
         ]
       },
       "answer": { "placements": { "sl1": "p1", "sl2": "p2", "sl3": "p4", "sl4": "p5", "sl5": "p6" } },
