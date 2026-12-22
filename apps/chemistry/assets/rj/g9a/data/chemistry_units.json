@@ -187,6 +187,16 @@
           "id": "U3-X3-2-a",
           "kind": "match",
           "label": "X3-2 粒子配对"
+        },
+        {
+          "id": "U3-X3-3-b",
+          "kind": "match",
+          "label": "X3-3 周期表配对"
+        },
+        {
+          "id": "U3-X3-2-b",
+          "kind": "match",
+          "label": "X3-2 离子配对"
         }
       ],
       "thumbnail": "images/units/unit03.svg"
