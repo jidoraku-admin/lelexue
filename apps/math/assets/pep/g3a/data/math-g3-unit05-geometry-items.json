@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build，variant=extend",
+    "subject": "math",
+    "unit": "第 5 单元 线与角",
+    "note": "MA-61 R4a 线的延伸；原创；status=draft"
+  },
+  "groupSize": 5,
+  "items": [
+    {"id": "math.g3.v1.u05.g001", "itemType": "math.build", "variant": "extend", "knowledgePoint": "math.g3.v1.u05.k001", "prompt": "两端都有端点，把它摆成一条线段。", "targetKind": "segment", "hint": "线段有两个端点，不能再延伸。"},
+    {"id": "math.g3.v1.u05.g002", "itemType": "math.build", "variant": "extend", "knowledgePoint": "math.g3.v1.u05.k001", "prompt": "手电筒的光从左边的端点射向右边，让右端一直延伸出去。", "targetKind": "ray", "rayDirection": "right", "hint": "射线只有一个端点。"},
+    {"id": "math.g3.v1.u05.g003", "itemType": "math.build", "variant": "extend", "knowledgePoint": "math.g3.v1.u05.k001", "prompt": "让两端都能无限延伸，摆出一条直线。", "targetKind": "line", "hint": "直线没有端点。"},
+    {"id": "math.g3.v1.u05.g004", "itemType": "math.build", "variant": "extend", "knowledgePoint": "math.g3.v1.u05.k001", "prompt": "端点在右边，向左边无限延伸，摆出一条射线。", "targetKind": "ray", "rayDirection": "left", "hint": "想一想：哪一端有端点？"},
+    {"id": "math.g3.v1.u05.g005", "itemType": "math.build", "variant": "extend", "knowledgePoint": "math.g3.v1.u05.k001", "prompt": "能量出长度的是哪一种？把它摆出来。", "targetKind": "segment", "hint": "能量出长度，说明两端都停住了。"}
+  ]
+}
