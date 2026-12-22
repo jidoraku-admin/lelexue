@@ -6,6 +6,46 @@
   "validation": "not_checked",
   "vocab": [
     {
+      "en": "red",
+      "zh": "红色",
+      "example": "I like red and pink.",
+      "imageAsset": "assets/art/pep/words/red.svg",
+      "audioAsset": "assets/audio/red.wav",
+      "slowAudioAsset": "assets/audio/slow/red.wav"
+    },
+    {
+      "en": "yellow",
+      "zh": "黄色",
+      "example": "It's yellow.",
+      "imageAsset": "assets/art/pep/words/yellow.svg",
+      "audioAsset": "assets/audio/yellow.wav",
+      "slowAudioAsset": "assets/audio/slow/yellow.wav"
+    },
+    {
+      "en": "green",
+      "zh": "绿色",
+      "example": "It's green.",
+      "imageAsset": "assets/art/pep/words/green.svg",
+      "audioAsset": "assets/audio/green.wav",
+      "slowAudioAsset": "assets/audio/slow/green.wav"
+    },
+    {
+      "en": "colour",
+      "zh": "颜色",
+      "example": "What colour is it?",
+      "imageAsset": "assets/art/pep/words/colour.svg",
+      "audioAsset": "assets/audio/colour.wav",
+      "slowAudioAsset": "assets/audio/slow/colour.wav"
+    },
+    {
+      "en": "make",
+      "zh": "混合成；做",
+      "example": "Red and blue make purple.",
+      "imageAsset": "assets/art/pep/words/make.svg",
+      "audioAsset": "assets/audio/make.wav",
+      "slowAudioAsset": "assets/audio/slow/make.wav"
+    },
+    {
       "en": "blue",
       "zh": "蓝色",
       "example": "It's blue.",
