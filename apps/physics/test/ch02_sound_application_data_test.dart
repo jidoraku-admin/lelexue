@@ -13,7 +13,7 @@ void main() {
       File('assets/pep/g8a/data/ch02-sound-application.json').readAsStringSync(),
     );
     expect(level.id, 'ch02-sound-application');
-    expect(level.questions.length, 18); // PH-IN-51 补 8 题
+    expect(level.questions.length, 28); // PH-IN-51 补 8 题；PH-IN-49 补 10 题
     for (final q in level.questions) {
       for (var i = 0; i < q.options.length; i++) {
         expect(q.judge(i), i == q.correctIndex, reason: q.prompt);
