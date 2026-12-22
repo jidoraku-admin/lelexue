@@ -2,12 +2,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'support/unlocked_storage.dart';
 import 'package:lelexue_physics/ch03_temperature_page.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
-import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/core/core.dart';
 
 void main() {
   late ChoiceLevel ch03TemperatureLevel;
@@ -35,27 +32,7 @@ void main() {
     }
   });
 
-  testWidgets('入口由数据登记生成，可进入第三章概念关', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        home: buildSubjectEntry(
-          userId: UserId('test-student'),
-          storage: unlockedPhysicsStorage(UserId('test-student')),
-          subject: SubjectCode.physics,
-          learnData: Future.value(const {}),
-          onExit: () {},
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    // PH-3L：入口改由 levels.json 生成，进入数据关卡页。
-    await tester.scrollUntilVisible(find.text('第三章 概念关：温度'), 200);
-    await tester.ensureVisible(find.text('第三章 概念关：温度'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('第三章 概念关：温度'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('第三章 物态变化 · 温度（概念关）'), findsOneWidget);
-  });
+  // PH-IN-43：原独立「概念关：温度」入口已隐藏，入口可达性见 ph_in_43_ch03_wiring_test.dart。
 
   testWidgets('选错给出追问，且只能作答一次', (tester) async {
     await tester.pumpWidget(MaterialApp(home: Ch03TemperaturePage(level: ch03TemperatureLevel)));

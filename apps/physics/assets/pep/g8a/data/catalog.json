@@ -202,7 +202,11 @@
           "key": "entry-ch03-temperature"
         },
         {
-          "type": "levels"
+          "type": "page",
+          "page": "t4_curve",
+          "lesson": 1,
+          "label": "控温台：温度计读数与温度",
+          "key": "entry-ch03-heat-control"
         },
         {
           "type": "page",
