@@ -2635,20 +2635,6 @@
       "explanation": "同时体现物理性质与化学性质。"
     },
     {
-      "id": "lq-u06-l2-09",
-      "lesson": "u06.l2",
-      "knowledgePointId": "chemistry.g9.v1.u06.k005",
-      "level": 3,
-      "prompt": "除去二氧化碳中混有的少量一氧化碳，可采用的方法是？",
-      "options": [
-        "通过灼热的氧化铜",
-        "点燃",
-        "通入澄清石灰水"
-      ],
-      "answerIndex": 0,
-      "explanation": "一氧化碳与灼热氧化铜反应生成二氧化碳。"
-    },
-    {
       "id": "lq-u06-l2-11",
       "lesson": "u06.l2",
       "knowledgePointId": "chemistry.g9.v1.u06.k007",
@@ -2801,20 +2787,6 @@
       ],
       "answerIndex": 0,
       "explanation": "二氧化碳密度比空气大，正放。"
-    },
-    {
-      "id": "lq-u06-l3-10",
-      "lesson": "u06.l3",
-      "knowledgePointId": "chemistry.g9.v1.u06.k008",
-      "level": 2,
-      "prompt": "相比块状大理石，用粉末状的大理石制取二氧化碳，反应？",
-      "options": [
-        "更缓慢",
-        "更剧烈，不易控制",
-        "不能发生"
-      ],
-      "answerIndex": 1,
-      "explanation": "接触面积越大反应越快。"
     },
     {
       "id": "lq-u06-l3-11",
@@ -3377,20 +3349,6 @@
       "explanation": "遵守安全规范，不随意加大用量。"
     },
     {
-      "id": "lq-u07-a4-04",
-      "lesson": "u07.a4",
-      "knowledgePointId": "chemistry.g9.v1.u07.k002",
-      "level": 1,
-      "prompt": "燃烧条件探究实验结束后，未用完的白磷应？",
-      "options": [
-        "放回指定位置或按要求处理",
-        "随手丢弃",
-        "带回家"
-      ],
-      "answerIndex": 0,
-      "explanation": "危险药品需统一回收。"
-    },
-    {
       "id": "lq-u07-x6-01",
       "lesson": "u07.x6",
       "knowledgePointId": "chemistry.g9.v1.u07.k001",
@@ -3613,20 +3571,6 @@
       ],
       "answerIndex": 0,
       "explanation": "氮气是空气的正常成分。"
-    },
-    {
-      "id": "lq-u02-l1-13",
-      "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
-      "level": 3,
-      "prompt": "测氧气含量时不用木炭代替红磷，主要原因是？",
-      "options": [
-        "木炭太贵",
-        "木炭燃烧生成气体，瓶内压强变化不明显",
-        "木炭不能燃烧"
-      ],
-      "answerIndex": 1,
-      "explanation": "生成二氧化碳气体填补了消耗氧气的空间。"
     },
     {
       "id": "lq-u02-l1-14",
@@ -4607,6 +4551,48 @@
       ],
       "answerIndex": 0,
       "explanation": "氢气安静燃烧，火焰呈淡蓝色，并放出热量；生成的水蒸气在冷烧杯壁凝结成水雾。"
+    },
+    {
+      "id": "lq-u02-l1-21",
+      "lesson": "u02.l1",
+      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "level": 3,
+      "prompt": "红磷在集气瓶中燃烧，观察到的现象是？",
+      "options": [
+        "产生大量白烟，放出热量",
+        "发出蓝紫色火焰",
+        "火星四射，生成黑色固体"
+      ],
+      "answerIndex": 0,
+      "explanation": "红磷燃烧产生大量白烟，并放出热量。"
+    },
+    {
+      "id": "lq-u06-l3-18",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 2,
+      "prompt": "实验室制取二氧化碳，装入药品时应？",
+      "options": [
+        "先放石灰石，再加稀盐酸",
+        "先加稀盐酸，再放石灰石",
+        "两者同时倒入"
+      ],
+      "answerIndex": 0,
+      "explanation": "先固后液：先放块状石灰石，再从长颈漏斗加入稀盐酸。"
+    },
+    {
+      "id": "lq-u07-a4-05",
+      "lesson": "u07.a4",
+      "knowledgePointId": "chemistry.g9.v1.u07.k001",
+      "level": 1,
+      "prompt": "探究燃烧条件的实验中，物质燃烧必须同时具备？",
+      "options": [
+        "可燃物、与氧气接触、温度达到着火点",
+        "只要是可燃物",
+        "只要有氧气"
+      ],
+      "answerIndex": 0,
+      "explanation": "燃烧需同时满足三个条件。"
     }
   ]
 }

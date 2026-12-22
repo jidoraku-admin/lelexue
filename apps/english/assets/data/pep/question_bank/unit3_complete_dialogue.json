@@ -199,6 +199,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.cd006",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k006"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Look at my dog!\nB: I like ____ dog."
+   },
+   "options": [
+    {
+     "text": "your"
+    },
+    {
+     "text": "pet"
+    },
+    {
+     "text": "come"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "夸对方的狗说 I like your dog."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.cd007",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k007"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: ____! (听到口令后快速向前跑)\nB: OK!"
+   },
+   "options": [
+    {
+     "text": "Run"
+    },
+    {
+     "text": "Sleep"
+    },
+    {
+     "text": "Sing"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "跑对应 Run!"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
   }
  ]
 }
