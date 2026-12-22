@@ -31,10 +31,14 @@ class ChineseUnitData {
     required this.unit,
     this.lessons = const {},
     this.fallingGroups = const {},
+    this.cardPinyin = const {},
   });
 
   /// 题目 id → 课次（取自各题的 `lesson` 字段，CH-63-c 按课筛选用）。无 `lesson` 的题不在表中。
   final Map<String, int> lessons;
+
+  /// 偏旁卡的拼音（id → 带调拼音）。有拼音的卡出字音辨认题，没有的（教材讲偏旁处）仍出偏旁题（CH-94）。
+  final Map<String, String> cardPinyin;
 
   bool _in(String id, int lesson) => lessons[id] == lesson;
 
@@ -50,6 +54,7 @@ class ChineseUnitData {
       return ChineseUnitData(
         unit: unit,
         lessons: lessons,
+        cardPinyin: cardPinyin,
         matchPairs: matchPairs.where((p) => _in(p.id, lesson)).toList(),
         cardStart: cardStart,
         cardHand: cardHand,
@@ -75,6 +80,7 @@ class ChineseUnitData {
     return ChineseUnitData(
       unit: unit,
       lessons: lessons,
+      cardPinyin: cardPinyin,
       matchPairs: matchPairs.where((p) => _in(p.id, lesson)).toList(),
       cardStart: cardStart,
       cardHand: cardHand,
@@ -174,8 +180,18 @@ class ChineseUnitData {
     collect((json['stepSentenceFill'] as Map?)?['questions']);
     collect((json['stepTransfer'] as Map?)?['questions']);
 
+    final cardPinyin = <String, String>{};
+    for (final m in [
+      card['start'] as Map<String, dynamic>,
+      ...list(card['hand'], 'hand'),
+    ]) {
+      final py = m['pinyin'];
+      if (py is String && py.isNotEmpty) cardPinyin[m['id'] as String] = py;
+    }
+
     return ChineseUnitData(
       lessons: lessons,
+      cardPinyin: cardPinyin,
       unit: unitNo,
       matchPairs: list(match['pairs'], 'pairs')
           .map(

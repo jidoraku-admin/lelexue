@@ -47,7 +47,7 @@ Future<void> _finish(WidgetTester t, WorkshopTier tier) async {
 
 void main() {
   test('提高档候选字为本课全部候选字，基础档不变', () {
-    final base = buildRadicalPickQuestions(_data(), lesson: 1);
+    final base = buildRadicalPickQuestions(_data(), lesson: 1, sound: false);
     expect(workshopQuestionsFor(WorkshopTier.basic, base), same(base));
     final adv = workshopQuestionsFor(WorkshopTier.advanced, base);
     final all = {for (final q in base) ...q.options.map((o) => o.id)};
@@ -69,7 +69,7 @@ void main() {
       MaterialApp(
         home: WorkshopPage(
           lessonTitle: '第 1 课',
-          config: buildRadicalPickConfig(_data(), (_) {}, lesson: 1),
+          config: buildRadicalPickConfig(_data(), (_) {}, lesson: 1, sound: false),
           onComplete: () => done++,
         ),
       ),
@@ -82,7 +82,7 @@ void main() {
   });
 
   test('错题回收只留答错过的题，无错题为空', () {
-    final base = buildRadicalPickQuestions(_data(), lesson: 1);
+    final base = buildRadicalPickQuestions(_data(), lesson: 1, sound: false);
     final id = base[1].answer.id;
     final r = workshopRecycleQuestions(base, {id});
     expect(r.map((q) => q.answer.id), [id]);
@@ -100,6 +100,7 @@ void main() {
             _data(),
             (a) => answers.add(a.correct),
             lesson: 1,
+            sound: false,
           ),
           onComplete: () => done++,
         ),
