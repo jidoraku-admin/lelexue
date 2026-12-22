@@ -883,7 +883,7 @@
    },
    "product": {
     "learnLessonId": "u3-l8",
-    "charCards": "眯哦喵叽缝解偶尔",
+    "charCards": "眯哦喵叽缝孵偶尔",
     "dictationWriteChars": "哦",
     "matchIds": [
      "miao",
@@ -915,9 +915,9 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "孵",
+    "shiziMissingCard": "",
     "dictationMissing": "屋板准备等暴钻爬漂晒",
-    "cardNotInTextbook": "解"
+    "cardNotInTextbook": ""
    }
   },
   "9": {
@@ -1016,7 +1016,7 @@
    },
    "product": {
     "learnLessonId": "u3-l10",
-    "charCards": "陌呜讨厌访忍屈弹疯汪",
+    "charCards": "陌吗讨厌访忍屈弹疯汪",
     "dictationWriteChars": "",
     "matchIds": [
      "qu",
@@ -1052,9 +1052,9 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "吗记委中局搞",
+    "shiziMissingCard": "记委中局搞",
     "dictationMissing": "",
-    "cardNotInTextbook": "呜"
+    "cardNotInTextbook": ""
    }
   },
   "g3": {
@@ -1212,8 +1212,8 @@
    },
    "product": {
     "learnLessonId": "u4-l12",
-    "charCards": "晴咬咽嗝旅胃齿骨尾",
-    "dictationWriteChars": "旅晴尾齿胃咬",
+    "charCards": "睛咬咽嚼旅胃齿骨尾",
+    "dictationWriteChars": "旅睛尾齿胃咬",
     "matchIds": [
      "gu",
      "tun",
@@ -1245,9 +1245,9 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "答应及卷碌嚼吞",
-    "dictationMissing": "另睛及卷救命管刚",
-    "cardNotInTextbook": "晴嗝"
+    "shiziMissingCard": "答应及卷碌吞",
+    "dictationMissing": "另及卷救命管刚",
+    "cardNotInTextbook": ""
    }
   },
   "13": {
@@ -1711,7 +1711,7 @@
    },
    "product": {
     "learnLessonId": "u6-l18",
-    "charCards": "兴融侧欣封浸乳梢宿含",
+    "charCards": "兴融侧欣封浸乳梢宿舍",
     "dictationWriteChars": "封",
     "matchIds": [
      "rong",
@@ -1740,9 +1740,9 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "舍药眠",
+    "shiziMissingCard": "药眠",
     "dictationMissing": "抽严挡坛显苍药材软刮捉",
-    "cardNotInTextbook": "含"
+    "cardNotInTextbook": ""
    }
   },
   "19": {
@@ -2005,7 +2005,7 @@
    },
    "product": {
     "learnLessonId": "u7-l22",
-    "charCards": "麻旋序贝姿萝超凡俗奥",
+    "charCards": "麻旋序贞姿笋超凡俗奥",
     "dictationWriteChars": "序姿奥",
     "matchIds": [
      "xuan",
@@ -2037,9 +2037,9 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "贞笋秘",
+    "shiziMissingCard": "秘",
     "dictationMissing": "虾昆仅荣枯态刺梨部秘",
-    "cardNotInTextbook": "贝萝"
+    "cardNotInTextbook": ""
    }
   },
   "g7": {
@@ -2317,7 +2317,7 @@
    },
    "product": {
     "learnLessonId": "u8-l26",
-    "charCards": "瓷赵抗束缸顿灶沾锅债",
+    "charCards": "瓷赵抗束缸顿灶沾锅侦",
     "dictationWriteChars": "",
     "matchIds": [
      "ci",
@@ -2349,9 +2349,9 @@
     ]
    },
    "gaps": {
-    "shiziMissingCard": "还禁侦",
+    "shiziMissingCard": "还禁",
     "dictationMissing": "",
-    "cardNotInTextbook": "债"
+    "cardNotInTextbook": ""
    }
   },
   "g8": {

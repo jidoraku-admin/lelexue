@@ -99,7 +99,7 @@
    "volume": 1,
    "unit": "u06",
    "knowledgePoints": [
-    "physics.g8.v1.u06.k002"
+    "physics.g8.v1.u06.k003"
    ],
    "itemType": "physics.choice",
    "level": 1,
@@ -144,7 +144,7 @@
    "volume": 1,
    "unit": "u06",
    "knowledgePoints": [
-    "physics.g8.v1.u06.k002"
+    "physics.g8.v1.u06.k004"
    ],
    "itemType": "physics.choice",
    "level": 1,
@@ -189,7 +189,7 @@
    "volume": 1,
    "unit": "u06",
    "knowledgePoints": [
-    "physics.g8.v1.u06.k003"
+    "physics.g8.v1.u06.k005"
    ],
    "itemType": "physics.choice",
    "level": 1,
@@ -234,7 +234,7 @@
    "volume": 1,
    "unit": "u06",
    "knowledgePoints": [
-    "physics.g8.v1.u06.k003"
+    "physics.g8.v1.u06.k005"
    ],
    "itemType": "physics.choice",
    "level": 1,
@@ -279,7 +279,7 @@
    "volume": 1,
    "unit": "u06",
    "knowledgePoints": [
-    "physics.g8.v1.u06.k004"
+    "physics.g8.v1.u06.k006"
    ],
    "itemType": "physics.choice",
    "level": 1,
@@ -324,7 +324,7 @@
    "volume": 1,
    "unit": "u06",
    "knowledgePoints": [
-    "physics.g8.v1.u06.k004"
+    "physics.g8.v1.u06.k006"
    ],
    "itemType": "physics.choice",
    "level": 1,
@@ -369,7 +369,7 @@
    "volume": 1,
    "unit": "u06",
    "knowledgePoints": [
-    "physics.g8.v1.u06.k001"
+    "physics.g8.v1.u06.k002"
    ],
    "itemType": "physics.choice",
    "level": 1,
@@ -417,7 +417,7 @@
    "volume": 1,
    "unit": "u06",
    "knowledgePoints": [
-    "physics.g8.v1.u06.k002"
+    "physics.g8.v1.u06.k003"
    ],
    "itemType": "physics.choice",
    "level": 1,
@@ -465,7 +465,7 @@
    "volume": 1,
    "unit": "u06",
    "knowledgePoints": [
-    "physics.g8.v1.u06.k003"
+    "physics.g8.v1.u06.k005"
    ],
    "itemType": "physics.choice",
    "level": 1,
@@ -513,7 +513,7 @@
    "volume": 1,
    "unit": "u06",
    "knowledgePoints": [
-    "physics.g8.v1.u06.k004"
+    "physics.g8.v1.u06.k006"
    ],
    "itemType": "physics.choice",
    "level": 1,
