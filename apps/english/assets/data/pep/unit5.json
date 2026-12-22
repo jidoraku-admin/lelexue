@@ -83,7 +83,7 @@
  "lessons": [
   {
    "lessonId": "u5-a",
-   "title": "What colour is it?",
+   "title": "What colours do you see?",
    "knowledgePoints": [
     "english.g3.pep.u05.k001",
     "english.g3.pep.u05.k002"
@@ -98,7 +98,7 @@
   },
   {
    "lessonId": "u5-b",
-   "title": "I like pink",
+   "title": "How do colours help us?",
    "knowledgePoints": [
     "english.g3.pep.u05.k003",
     "english.g3.pep.u05.k004"
@@ -113,7 +113,7 @@
   },
   {
    "lessonId": "u5-c",
-   "title": "The colourful world（复习）",
+   "title": "Project 与 Self-check",
    "knowledgePoints": [
     "english.g3.pep.u05.k001",
     "english.g3.pep.u05.k002",
