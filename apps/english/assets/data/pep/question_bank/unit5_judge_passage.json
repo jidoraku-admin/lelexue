@@ -172,6 +172,48 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.jp005",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k005"
+   ],
+   "level": 3,
+   "difficulty": 4,
+   "stem": {
+    "text": "Teacher: Sit down. Turn around. Touch the ground.\n老师说的第二个口令是什么意思？"
+   },
+   "options": [
+    {
+     "text": "转身"
+    },
+    {
+     "text": "坐下"
+    },
+    {
+     "text": "摸地面"
+    },
+    {
+     "text": "上下跳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Turn around. 是转身。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
   }
  ]
 }

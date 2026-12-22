@@ -472,6 +472,162 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u03.ch013",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k006"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "朋友请你进门，会说："
+   },
+   "options": [
+    {
+     "text": "Come in."
+    },
+    {
+     "text": "Good morning."
+    },
+    {
+     "text": "Do you have a pet?"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "请人进来说 Come in."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.ch014",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k006"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "早上到朋友家，见面先说："
+   },
+   "options": [
+    {
+     "text": "Good morning."
+    },
+    {
+     "text": "Come in."
+    },
+    {
+     "text": "I have a fish."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "早上打招呼说 Good morning."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.ch015",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k007"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "听到口令 Swim!，应该做什么动作？"
+   },
+   "options": [
+    {
+     "text": "游"
+    },
+    {
+     "text": "跑"
+    },
+    {
+     "text": "睡"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "swim 是游。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.ch016",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k007"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "口令 Hop! 让你做："
+   },
+   "options": [
+    {
+     "text": "单脚跳"
+    },
+    {
+     "text": "唱歌"
+    },
+    {
+     "text": "睡觉"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "hop 是单脚跳。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
   }
  ]
 }
