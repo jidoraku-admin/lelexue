@@ -3311,42 +3311,42 @@
       "lesson": "u07.a4",
       "knowledgePointId": "chemistry.g9.v1.u07.k001",
       "level": 1,
-      "prompt": "探究燃烧条件的对照实验里，铜片上放白磷和红磷，是为了比较？",
+      "prompt": "实验活动4中，在铜片上同样加热小木块和小煤块，小木块先燃烧，说明？",
       "options": [
-        "着火点高低",
-        "可燃物颜色",
-        "铜片的导热性"
+        "不同物质的着火点不同",
+        "煤块不是可燃物",
+        "木块更重"
       ],
       "answerIndex": 0,
-      "explanation": "同温同氧下比较二者是否燃烧。"
+      "explanation": "两者同样受热、同样接触空气，燃烧先后不同，说明着火点不同。"
     },
     {
       "id": "lq-u07-a4-02",
       "lesson": "u07.a4",
       "knowledgePointId": "chemistry.g9.v1.u07.k001",
       "level": 1,
-      "prompt": "实验中把白磷放入热水并通氧气是为了验证？",
+      "prompt": "把燃着的蜡烛用烧杯罩住，过一会儿蜡烛熄灭，说明燃烧需要？",
       "options": [
-        "燃烧需要水",
-        "燃烧需要氧气",
-        "燃烧需要降温"
+        "与氧气（空气）接触",
+        "温度降低",
+        "更多的蜡"
       ],
-      "answerIndex": 1,
-      "explanation": "水中白磷达到温度但无氧，通氧后燃烧。"
+      "answerIndex": 0,
+      "explanation": "罩住后氧气耗尽，蜡烛熄灭。"
     },
     {
       "id": "lq-u07-a4-03",
       "lesson": "u07.a4",
       "knowledgePointId": "chemistry.g9.v1.u07.k001",
       "level": 1,
-      "prompt": "该实验使用少量白磷并注意防止烫伤，体现的实验原则是？",
+      "prompt": "实验活动4中加热铜片时，下列做法正确的是？",
       "options": [
-        "追求现象剧烈",
-        "节约时间",
-        "规范与安全"
+        "在老师指导下进行并注意通风防火",
+        "带回家自己再做一遍",
+        "加大用量让现象更明显"
       ],
-      "answerIndex": 2,
-      "explanation": "遵守安全规范，不随意加大用量。"
+      "answerIndex": 0,
+      "explanation": "燃烧实验须在老师指导下规范进行，不自行尝试。"
     },
     {
       "id": "lq-u07-x6-01",
@@ -4803,6 +4803,328 @@
       ],
       "answerIndex": 0,
       "explanation": "开始冒出的气泡中混有空气。"
+    },
+    {
+      "id": "lq-u07-l1-22",
+      "lesson": "u07.l1",
+      "knowledgePointId": "chemistry.g9.v1.u07.k002",
+      "level": 2,
+      "prompt": "简易灭火器中，碳酸钠与盐酸混合能灭火，主要是因为生成了？",
+      "options": [
+        "二氧化碳",
+        "氧气",
+        "氢气"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化碳不燃烧也不支持燃烧，且气体增多把液体压出。"
+    },
+    {
+      "id": "lq-u07-l1-23",
+      "lesson": "u07.l1",
+      "knowledgePointId": "chemistry.g9.v1.u07.k002",
+      "level": 3,
+      "prompt": "设计简易灭火器时，下列做法不合适的是？",
+      "options": [
+        "选用有腐蚀性或易燃的物质",
+        "考虑安全与环保",
+        "在老师指导下演示"
+      ],
+      "answerIndex": 0,
+      "explanation": "设计与使用时应避免腐蚀性、易燃性物质。"
+    },
+    {
+      "id": "lq-u07-l1-24",
+      "lesson": "u07.l1",
+      "knowledgePointId": "chemistry.g9.v1.u07.k002",
+      "level": 2,
+      "prompt": "档案室、精密仪器起火，适合选用哪种灭火器？",
+      "options": [
+        "二氧化碳灭火器",
+        "直接用水管冲",
+        "用沙土盖满整个房间"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化碳灭火器灭火后不留痕迹。"
+    },
+    {
+      "id": "lq-u07-l1-25",
+      "lesson": "u07.l1",
+      "knowledgePointId": "chemistry.g9.v1.u07.k002",
+      "level": 3,
+      "prompt": "二氧化碳灭火器主要通过什么方式灭火？",
+      "options": [
+        "隔绝氧气",
+        "降低着火点",
+        "移走可燃物"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化碳覆盖在可燃物表面，隔绝氧气。"
+    },
+    {
+      "id": "lq-u07-l1-26",
+      "lesson": "u07.l1",
+      "knowledgePointId": "chemistry.g9.v1.u07.k002",
+      "level": 2,
+      "prompt": "发现火险后，首先应该？",
+      "options": [
+        "沉着应对并拨打火警电话",
+        "立即乘电梯下楼",
+        "躲进衣柜"
+      ],
+      "answerIndex": 0,
+      "explanation": "沉着应对，及时报警；火势大要撤离。"
+    },
+    {
+      "id": "lq-u07-l1-27",
+      "lesson": "u07.l1",
+      "knowledgePointId": "chemistry.g9.v1.u07.k002",
+      "level": 3,
+      "prompt": "楼内起火、浓烟弥漫时，自救的正确做法是？",
+      "options": [
+        "用湿毛巾捂口鼻，弯腰低行撤离",
+        "直立快跑大口吸气",
+        "乘电梯逃生"
+      ],
+      "answerIndex": 0,
+      "explanation": "烟尘热气上升，低行并捂住口鼻可减少吸入；不乘电梯。"
+    },
+    {
+      "id": "lq-u07-l1-28",
+      "lesson": "u07.l1",
+      "knowledgePointId": "chemistry.g9.v1.u07.k003",
+      "level": 2,
+      "prompt": "可燃气体与空气混合，遇明火会爆炸的前提是？",
+      "options": [
+        "浓度在爆炸极限范围内",
+        "气体是无色的",
+        "温度低于0℃"
+      ],
+      "answerIndex": 0,
+      "explanation": "只有浓度处于爆炸极限范围内遇火源才会爆炸。"
+    },
+    {
+      "id": "lq-u07-l1-29",
+      "lesson": "u07.l1",
+      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "level": 2,
+      "prompt": "下列变化中，属于放出热量的化学反应是？",
+      "options": [
+        "酒精燃烧",
+        "冰融化",
+        "水蒸发"
+      ],
+      "answerIndex": 0,
+      "explanation": "燃烧放热；冰融化、水蒸发是物理变化。"
+    },
+    {
+      "id": "lq-u07-l1-30",
+      "lesson": "u07.l1",
+      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "level": 2,
+      "prompt": "生石灰与水反应放热，实验时可观察到？",
+      "options": [
+        "试管外壁发热",
+        "试管外壁结冰",
+        "溶液立即变蓝"
+      ],
+      "answerIndex": 0,
+      "explanation": "氧化钙与水反应放出热量。"
+    },
+    {
+      "id": "lq-u07-l1-31",
+      "lesson": "u07.l1",
+      "knowledgePointId": "chemistry.g9.v1.u07.k005",
+      "level": 3,
+      "prompt": "化学反应中的能量变化，通常表现为？",
+      "options": [
+        "放出或吸收热量",
+        "一定变色",
+        "一定产生气体"
+      ],
+      "answerIndex": 0,
+      "explanation": "能量变化通常表现为热量的放出或吸收。"
+    },
+    {
+      "id": "lq-u07-l1-32",
+      "lesson": "u07.l1",
+      "knowledgePointId": "chemistry.g9.v1.u07.k001",
+      "level": 2,
+      "prompt": "用控制变量法探究燃烧条件时，应当？",
+      "options": [
+        "每次只改变一个条件",
+        "同时改变几个条件",
+        "不设置对照"
+      ],
+      "answerIndex": 0,
+      "explanation": "只改变一个变量才能确定该因素的影响。"
+    },
+    {
+      "id": "lq-u07-l1-33",
+      "lesson": "u07.l1",
+      "knowledgePointId": "chemistry.g9.v1.u07.k001",
+      "level": 3,
+      "prompt": "要探究“燃烧是否需要氧气”，应控制不变的是？",
+      "options": [
+        "可燃物种类和温度",
+        "氧气的有无",
+        "是否点燃"
+      ],
+      "answerIndex": 0,
+      "explanation": "只改变氧气的有无，可燃物与温度保持相同，结论才可靠。"
+    },
+    {
+      "id": "lq-u07-l2-19",
+      "lesson": "u07.l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k006",
+      "level": 2,
+      "prompt": "煤隔绝空气加强热，可以得到？",
+      "options": [
+        "焦炭、煤焦油和煤气",
+        "汽油和柴油",
+        "酒精和氢气"
+      ],
+      "answerIndex": 0,
+      "explanation": "这是煤的综合利用。"
+    },
+    {
+      "id": "lq-u07-l2-20",
+      "lesson": "u07.l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k006",
+      "level": 3,
+      "prompt": "下列关于煤的说法正确的是？",
+      "options": [
+        "煤是复杂的混合物，主要含碳",
+        "煤是纯净物",
+        "煤是可再生能源"
+      ],
+      "answerIndex": 0,
+      "explanation": "煤是混合物，不可再生。"
+    },
+    {
+      "id": "lq-u07-l2-21",
+      "lesson": "u07.l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k006",
+      "level": 2,
+      "prompt": "石油分馏得到汽油、煤油、柴油，利用的是各成分的？",
+      "options": [
+        "沸点不同",
+        "颜色不同",
+        "密度相同"
+      ],
+      "answerIndex": 0,
+      "explanation": "沸点不同，可分离。"
+    },
+    {
+      "id": "lq-u07-l2-22",
+      "lesson": "u07.l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k006",
+      "level": 3,
+      "prompt": "液化石油气使用时应特别注意？",
+      "options": [
+        "易燃易爆，要防泄漏并通风",
+        "可以靠近明火存放",
+        "用完可随意倒空"
+      ],
+      "answerIndex": 0,
+      "explanation": "液化石油气易燃易爆。"
+    },
+    {
+      "id": "lq-u07-l2-23",
+      "lesson": "u07.l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k008",
+      "level": 2,
+      "prompt": "点燃天然气前应先？",
+      "options": [
+        "检验纯度",
+        "加水",
+        "加热到沸腾"
+      ],
+      "answerIndex": 0,
+      "explanation": "点燃易燃气体前先验纯，防爆炸。"
+    },
+    {
+      "id": "lq-u07-l2-24",
+      "lesson": "u07.l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k008",
+      "level": 3,
+      "prompt": "实验 7-2 中，在天然气火焰上方罩干燥烧杯，内壁出现水雾，说明产物有？",
+      "options": [
+        "水",
+        "氧气",
+        "氢气"
+      ],
+      "answerIndex": 0,
+      "explanation": "水雾说明生成水；再用澄清石灰水检验二氧化碳。"
+    },
+    {
+      "id": "lq-u07-l2-25",
+      "lesson": "u07.l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k008",
+      "level": 2,
+      "prompt": "沼气的主要成分是？",
+      "options": [
+        "甲烷",
+        "氢气",
+        "一氧化碳"
+      ],
+      "answerIndex": 0,
+      "explanation": "沼气主要成分是甲烷。"
+    },
+    {
+      "id": "lq-u07-l2-26",
+      "lesson": "u07.l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k008",
+      "level": 3,
+      "prompt": "可燃冰的主要成分是？",
+      "options": [
+        "甲烷水合物",
+        "普通冰块",
+        "二氧化碳"
+      ],
+      "answerIndex": 0,
+      "explanation": "可燃冰是甲烷水合物，热值高、储量大。"
+    },
+    {
+      "id": "lq-u07-l2-27",
+      "lesson": "u07.l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k006",
+      "level": 2,
+      "prompt": "化石能源按目前开采速度，可开采年限有限，说明它们？",
+      "options": [
+        "储量有限、不可再生",
+        "取之不尽",
+        "可以人工快速再生"
+      ],
+      "answerIndex": 0,
+      "explanation": "化石能源不可再生，需节约。"
+    },
+    {
+      "id": "lq-u07-l2-28",
+      "lesson": "u07.l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k006",
+      "level": 3,
+      "prompt": "面对化石能源储量有限，下列做法合理的是？",
+      "options": [
+        "节约使用并开发新能源",
+        "尽快用完",
+        "只靠增加开采"
+      ],
+      "answerIndex": 0,
+      "explanation": "节约并开发新能源。"
+    },
+    {
+      "id": "lq-u07-l2-29",
+      "lesson": "u07.l2",
+      "knowledgePointId": "chemistry.g9.v1.u07.k006",
+      "level": 2,
+      "prompt": "液化石油气来自哪里？",
+      "options": [
+        "石油炼制",
+        "煤的燃烧",
+        "沼气发酵"
+      ],
+      "answerIndex": 0,
+      "explanation": "液化石油气是石油炼制的产品之一。"
     }
   ]
 }
