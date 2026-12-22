@@ -14,14 +14,6 @@ const _k001 = Unit01Item(
   answer: '正方形',
   distractors: ['圆', '三角形'],
 );
-const _k002 = Unit01Item(
-  id: 'math.g3.v1.u01.k002',
-  game: 'observe_choice',
-  prompt: '从左边看，看到几个方块？',
-  answer: '2',
-  distractors: ['1', '3'],
-);
-
 Widget _app(List<Unit01Item> items) => MaterialApp(
   home: Scaffold(body: Unit01Page(items: items)),
 );
@@ -50,20 +42,13 @@ void main() {
     expect(find.byKey(const Key('prompt')), findsOneWidget);
   });
 
-  testWidgets('MA-04-i：k002/k005/k006 各自答题前播一次对应概念动画', (tester) async {
+  testWidgets('MA-04-i：k006 答题前播一次六个面动画，k003 无动画（MA-69：并排计数、遮挡已移出本册）', (tester) async {
     const k003 = Unit01Item(
       id: 'math.g3.v1.u01.k003',
       game: 'observe_choice',
       prompt: '从上面看是什么？',
       answer: '圆',
       distractors: ['正方形', '三角形'],
-    );
-    const k005 = Unit01Item(
-      id: 'math.g3.v1.u01.k005',
-      game: 'observe_choice',
-      prompt: '从上面看，看到几个？',
-      answer: '1',
-      distractors: ['2', '3'],
     );
     const k006 = Unit01Item(
       id: 'math.g3.v1.u01.k006',
@@ -72,26 +57,10 @@ void main() {
       answer: '6',
       distractors: ['4', '8'],
     );
-    await tester.pumpWidget(_app(const [_k002, k003, k005, k006, _k002]));
-    expect(find.text('三个方块排成一排'), findsOneWidget);
-    expect(find.byKey(const Key('prompt')), findsNothing);
-    await tester.tap(find.byKey(const Key('concept-skip')));
-    await tester.pump();
-    expect(find.byKey(const Key('prompt')), findsOneWidget);
-    // k003 无动画；k005 遮挡。
-    await tester.tap(find.byKey(const Key('option-2')));
-    await tester.pump();
-    await tester.tap(find.text('下一题'));
-    await tester.pump();
+    await tester.pumpWidget(_app(const [k003, k006, k003]));
     expect(find.byKey(const Key('concept-animation')), findsNothing);
+    expect(find.byKey(const Key('prompt')), findsOneWidget);
     await tester.tap(find.byKey(const Key('option-圆')));
-    await tester.pump();
-    await tester.tap(find.text('下一题'));
-    await tester.pump();
-    expect(find.text('两个方块上下叠放'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('concept-skip')));
-    await tester.pump();
-    await tester.tap(find.byKey(const Key('option-1')));
     await tester.pump();
     await tester.tap(find.text('下一题'));
     await tester.pump();
@@ -106,15 +75,13 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('下一题'));
     await tester.pump();
-    // k002 再次出现：每种只播一次。
+    // k003 再次出现：无动画。
     expect(find.byKey(const Key('concept-animation')), findsNothing);
     expect(find.byKey(const Key('prompt')), findsOneWidget);
   });
 
-  testWidgets('MA-04-i：三种动画逐镜字幕且减少动态效果时仍可播完', (tester) async {
+  testWidgets('MA-04-i：六个面动画逐镜字幕且减少动态效果时仍可播完', (tester) async {
     for (final kind in [
-      ConceptKind.frontCount,
-      ConceptKind.occlusion,
       ConceptKind.cubeFaces,
     ]) {
       var done = 0;
