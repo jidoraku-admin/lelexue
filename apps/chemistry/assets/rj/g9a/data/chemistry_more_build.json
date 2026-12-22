@@ -2,7 +2,7 @@
   "note": "仅作教材实验示意，不在家操作。原创部件标签与解释，无剂量（F-01-d §3）。",
   "builds": [
     {
-      "id": "chemistry.g9.v1.u04.build.001",
+      "id": "chemistry.g9.v1.u04.build.004",
       "unit": 4,
       "knowledgePointId": "chemistry.g9.v1.u04.k003",
       "itemType": "build",
@@ -353,7 +353,7 @@
     }
   ],
   "criticalTips": {
-    "chemistry.g9.v1.u04.build.001": "活性炭层负责吸附色素和异味，位置放错会让净水效果变差。",
+    "chemistry.g9.v1.u04.build.004": "活性炭层负责吸附色素和异味，位置放错会让净水效果变差。",
     "chemistry.g9.v1.u06.build.001": "加液仪器没被液体封住或收集方法选错，都收集不到纯净的二氧化碳。"
   }
 }
