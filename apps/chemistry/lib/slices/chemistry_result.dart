@@ -1,0 +1,63 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+/// 化学结算页：共通 [ResultScaffold]（星星、奖励标签）＋向导一句话。
+/// 面向学生只写看得懂的话，内部用语（掌握草稿、数据平台）不外露。
+class ChemistryResult extends StatelessWidget {
+  const ChemistryResult({
+    super.key,
+    required this.correct,
+    required this.total,
+    required this.learnedCount,
+    required this.guideLine,
+    this.extraLine,
+  });
+
+  final int correct;
+  final int total;
+
+  /// 本轮学会的知识点个数。
+  final int learnedCount;
+  final String guideLine;
+
+  /// 可选的补充一句（例如最高连击）。
+  final String? extraLine;
+
+  @override
+  Widget build(BuildContext context) {
+    void back() => Navigator.of(context).maybePop();
+    return Column(
+      children: [
+        Expanded(
+          child: ResultScaffold(
+            learnedNames: [
+              for (var i = 1; i <= learnedCount; i++) '知识点 $i',
+            ],
+            rewardLine: '本轮答对 $correct / $total',
+            primaryLabel: '返回',
+            onPrimary: back,
+            onGrowth: back,
+          ),
+        ),
+        if (extraLine != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(
+              extraLine!,
+              key: const Key('quiz-learned-summary'),
+              style: const TextStyle(color: LxColors.text),
+            ),
+          ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+          child: Text(
+            '向导：$guideLine',
+            key: const Key('guide-cleared'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: LxColors.text),
+          ),
+        ),
+      ],
+    );
+  }
+}
