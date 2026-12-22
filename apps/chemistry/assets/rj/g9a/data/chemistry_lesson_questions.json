@@ -4483,6 +4483,62 @@
       "explanation": "+3 与 -2 的最小公倍数是 6，铝取 2 个、氧取 3 个，所以是 Al₂O₃。"
     },
     {
+      "id": "lq-u04-l3-20",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 2,
+      "prompt": "二氧化碳（CO₂）中碳、氧两种元素的质量比为？（C-12，O-16）",
+      "options": [
+        "3∶8",
+        "1∶2",
+        "3∶4"
+      ],
+      "answerIndex": 0,
+      "explanation": "12 ∶ (16×2) = 12 ∶ 32 = 3 ∶ 8。"
+    },
+    {
+      "id": "lq-u04-l3-21",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 3,
+      "prompt": "水（H₂O）中氢、氧两种元素的质量比为？（H-1，O-16）",
+      "options": [
+        "1∶8",
+        "1∶16",
+        "2∶1"
+      ],
+      "answerIndex": 0,
+      "explanation": "(1×2) ∶ 16 = 2 ∶ 16 = 1 ∶ 8；注意不是原子个数比 2∶1。"
+    },
+    {
+      "id": "lq-u04-l3-22",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 2,
+      "prompt": "氧化镁（MgO）的相对分子质量为？（Mg-24，O-16）",
+      "options": [
+        "40",
+        "32",
+        "24"
+      ],
+      "answerIndex": 0,
+      "explanation": "24 + 16 = 40。"
+    },
+    {
+      "id": "lq-u04-l3-23",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 3,
+      "prompt": "碳酸钙（CaCO₃）的相对分子质量为？（Ca-40，C-12，O-16）",
+      "options": [
+        "100",
+        "84",
+        "68"
+      ],
+      "answerIndex": 0,
+      "explanation": "40 + 12 + 16×3 = 100。"
+    },
+    {
       "id": "lq-u03-l1-13",
       "lesson": "u03.l1",
       "knowledgePointId": "chemistry.g9.v1.u03.k001",
