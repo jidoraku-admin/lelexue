@@ -27,8 +27,9 @@ void main() {
     for (final l in [2, 3, 4]) {
       expect(level.forLesson(lessonKey(1, l)).questions.length, 5);
     }
+    expect(level.forLesson(lessonKey(1, 1)).questions.length, 8); // PH-IN-49
     expect(dataLevelLesson['ch01-application'], 2);
-    expect(lessonExtra['ch01-application'], [3, 4]);
+    expect(lessonExtra['ch01-application'], [1, 3, 4]);
   });
 
   test('尚未按课标注的题库：筛选返回全部题目，入口不会变空', () {
