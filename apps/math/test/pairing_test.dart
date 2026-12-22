@@ -1,0 +1,275 @@
+// MA-61 R7：搭配树——判定、数据、页面。
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_math/build/pairing_judge.dart';
+import 'package:lelexue_math/build/pairing_page.dart';
+import 'package:lelexue_math/mastery/mastery_tracker.dart';
+import 'package:material_ui/material_ui.dart';
+
+const _path = 'assets/pep/g3a/data/math-g3-unit07-pairing-items.json';
+
+List<PairingItem> _all() => parsePairingItems(File(_path).readAsStringSync());
+
+Map<String, Object?> _base([Map<String, Object?> over = const {}]) =>
+    <String, Object?>{
+      'id': 'x1',
+      'itemType': 'math.build',
+      'variant': 'pairing',
+      'knowledgePoint': 'math.g3.v1.u07.k011',
+      'prompt': 'p',
+      'mode': 'product',
+      'groupA': ['a1', 'a2'],
+      'groupB': ['b1', 'b2'],
+    }..addAll(over);
+
+String _one([Map<String, Object?> over = const {}]) => jsonEncode({
+  'items': [_base(over)],
+});
+
+const _otherLesson = '''
+{"groupSize":2,"items":[
+{"id":"g1","itemType":"math.build","variant":"pairing","knowledgePoint":"math.g3.v1.u07.k011","mode":"product","prompt":"另一课第一题","groupA":["甲","乙"],"groupB":["丙"]},
+{"id":"g2","itemType":"math.build","variant":"pairing","knowledgePoint":"math.g3.v1.u07.k012","mode":"roundRobin","prompt":"另一课第二题","groupA":["一队","二队"]},
+{"id":"g3","itemType":"math.build","variant":"pairing","knowledgePoint":"math.g3.v1.u07.k012","mode":"roundRobin","prompt":"另一课第三题","groupA":["一队","二队","三队"]}
+]}
+''';
+
+Future<void> _pump(
+  WidgetTester t,
+  List<PairingItem> items, {
+  int groupSize = 5,
+  MasteryTracker? tracker,
+  VoidCallback? onBackToLearn,
+}) async {
+  t.view.physicalSize = const Size(900, 2400);
+  t.view.devicePixelRatio = 1;
+  addTearDown(t.view.reset);
+  await t.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: PairingPracticePage(
+          items: items,
+          groupSize: groupSize,
+          tracker: tracker,
+          onBackToLearn: onBackToLearn,
+        ),
+      ),
+    ),
+  );
+}
+
+Future<void> _tapKey(WidgetTester t, String key) async {
+  await t.tap(find.byKey(Key(key)));
+  await t.pump();
+}
+
+String _feedbackText(WidgetTester t) =>
+    t.widget<Text>(find.byKey(const Key('pairing-feedback'))).data!;
+
+void main() {
+  group('判定', () {
+    final item = parsePairingItems(
+      _one({
+        'groupA': ['a1', 'a2', 'a3'],
+        'groupB': ['b1', 'b2', 'b3', 'b4'],
+      }),
+    ).first;
+    test('3×4 搭配集合共 12 种，摆全判对，顺序无关', () {
+      expect(item.allPairs.length, 12);
+      expect(judgePairing(item, item.allPairs).correct, isTrue);
+      final reversed = item.allPairs.toList().reversed.toSet();
+      expect(judgePairing(item, reversed).correct, isTrue);
+    });
+    test('少一种判错；空盘判错；越界算不合法', () {
+      final less = item.allPairs.toSet()..remove((0, 0));
+      final r = judgePairing(item, less);
+      expect(r.correct, isFalse);
+      expect(r.missing, 1);
+      expect(judgePairing(item, {}).correct, isFalse);
+      final bad = judgePairing(item, {...item.allPairs, (9, 9)});
+      expect(bad.correct, isFalse);
+      expect(bad.invalid, 1);
+    });
+    test('比赛场次：n 队共 n(n−1)/2 场，A 对 B 与 B 对 A 是同一场', () {
+      for (final n in [2, 3, 4, 5, 6]) {
+        final rr = parsePairingItems(
+          _one({
+            'mode': 'roundRobin',
+            'groupA': [for (var i = 0; i < n; i++) 't$i'],
+          }),
+        ).first;
+        expect(rr.allPairs.length, n * (n - 1) ~/ 2);
+        expect(judgePairing(rr, rr.allPairs).correct, isTrue);
+      }
+      final rr = parsePairingItems(
+        _one({
+          'mode': 'roundRobin',
+          'groupA': ['x', 'y', 'z'],
+        }),
+      ).first;
+      expect(judgePairing(rr, {(1, 0), (2, 0), (2, 1)}).correct, isTrue);
+      expect(
+        judgePairing(rr, {(0, 0), (0, 1), (0, 2), (1, 2)}).correct,
+        isFalse,
+      );
+    });
+  });
+
+  group('数据', () {
+    test('asset 能解析，id 不重复，每题可解，两种模式都有', () {
+      final items = _all();
+      expect(items.length, greaterThanOrEqualTo(5));
+      expect(items.map((i) => i.id).toSet().length, items.length);
+      expect(items.map((i) => i.mode).toSet().length, 2);
+      for (final i in items) {
+        expect(judgePairing(i, i.allPairs).correct, isTrue, reason: i.id);
+      }
+    });
+    test('非法数据抛 FormatException', () {
+      expect(() => parsePairingItems('{}'), throwsFormatException);
+      expect(() => parsePairingItems('{"items":[]}'), throwsFormatException);
+      expect(
+        () => parsePairingItems(_one({'variant': 'x'})),
+        throwsFormatException,
+      );
+      expect(
+        () => parsePairingItems(_one({'mode': 'tree'})),
+        throwsFormatException,
+      );
+      expect(
+        () => parsePairingItems(_one({'knowledgePoint': 'bad'})),
+        throwsFormatException,
+      );
+      expect(
+        () => parsePairingItems(
+          _one({
+            'groupA': ['only'],
+          }),
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => parsePairingItems(_one({'groupB': <String>[]})),
+        throwsFormatException,
+      );
+      expect(
+        () => parsePairingItems(
+          _one({
+            'groupA': ['d', 'd'],
+          }),
+        ),
+        throwsFormatException,
+      );
+      final dup = jsonEncode({
+        'items': [_base(), _base()],
+      });
+      expect(() => parsePairingItems(dup), throwsFormatException);
+    });
+    test('groupSize 缺省为 5，非法抛错', () {
+      expect(parsePairingGroupSize(_one()), 5);
+      expect(parsePairingGroupSize(_otherLesson), 2);
+      expect(
+        () => parsePairingGroupSize('{"groupSize":0,"items":[]}'),
+        throwsFormatException,
+      );
+    });
+  });
+
+  test('反馈文案：只给方向，不说差几种', () {
+    final it = parsePairingItems(_one()).first;
+    expect(pairingFeedback(it, {(0, 0)}), contains('没摆出来'));
+    expect(pairingFeedback(it, {(0, 0), (9, 9)}), contains('不太对'));
+    expect(pairingFeedback(it, it.allPairs), contains('数全'));
+    expect(pairingFeedback(it, {(0, 0)}), isNot(contains('3')));
+  });
+
+  testWidgets('能进入；摆全后出现「下一题」，摆错只给方向，只记第一次作答', (t) async {
+    final tr = MasteryTracker();
+    await _pump(t, _otherPlusFirst(), tracker: tr);
+    expect(find.byKey(const Key('pairing-next')), findsNothing);
+    await _tapKey(t, 'pairing-cell-0-0');
+    await _tapKey(t, 'pairing-check');
+    expect(_feedbackText(t), contains('没摆出来'));
+    expect(find.byKey(const Key('pairing-next')), findsNothing);
+    await _tapKey(t, 'pairing-cell-0-1');
+    await _tapKey(t, 'pairing-cell-1-0');
+    await _tapKey(t, 'pairing-cell-1-1');
+    await _tapKey(t, 'pairing-check');
+    expect(_feedbackText(t), contains('数全'));
+    expect(find.byKey(const Key('pairing-next')), findsOneWidget);
+    expect(tr.totalAttempts, 1);
+    expect(tr.totalCorrect, 0);
+  });
+
+  testWidgets('再点一次取消；重复点不算多；答错有回去看讲解入口', (t) async {
+    var back = 0;
+    await _pump(t, _otherPlusFirst(), onBackToLearn: () => back++);
+    await _tapKey(t, 'pairing-cell-0-0');
+    expect(find.text('已摆出 1 种'), findsOneWidget);
+    await _tapKey(t, 'pairing-cell-0-0');
+    expect(find.text('已摆出 0 种'), findsOneWidget);
+    await _tapKey(t, 'pairing-cell-0-0');
+    await _tapKey(t, 'pairing-check');
+    await _tapKey(t, 'pairing-learn');
+    expect(back, 1);
+  });
+
+  testWidgets('只换数据：另一课 fixture 跑通，一组做完出休息提示', (t) async {
+    await _pump(t, parsePairingItems(_otherLesson), groupSize: 2);
+    await _tapKey(t, 'pairing-cell-0-0');
+    await _tapKey(t, 'pairing-cell-1-0');
+    await _tapKey(t, 'pairing-check');
+    await _tapKey(t, 'pairing-next');
+    expect(find.text('另一课第二题'), findsOneWidget);
+    await _tapKey(t, 'pairing-cell-0-1');
+    await _tapKey(t, 'pairing-check');
+    await _tapKey(t, 'pairing-next');
+    expect(find.byKey(const Key('pairing-rest')), findsOneWidget);
+    expect(find.textContaining('休息一下'), findsOneWidget);
+    expect(find.text('另一课第三题'), findsNothing);
+  });
+
+  testWidgets('不累：页面树里没有倒计时、排名、连击、扣分组件', (t) async {
+    await _pump(t, _all());
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    for (final w in ['排名', '倒计时', '快点', '连击', '扣分', '剩余时间']) {
+      expect(find.textContaining(w), findsNothing, reason: w);
+    }
+  });
+
+  testWidgets('加载器：读到数据能进入，读不到出错提示', (t) async {
+    t.view.physicalSize = const Size(900, 2400);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: PairingPracticeLoader(loadSource: () async => _otherLesson),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.text('另一课第一题'), findsOneWidget);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: PairingPracticeLoader(
+            loadSource: () => Future<String>.error(const FormatException('x')),
+          ),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('pairing-load-error')), findsOneWidget);
+  });
+}
+
+/// 第一题固定为 2×2 的 product 题，便于按格子点。
+List<PairingItem> _otherPlusFirst() => parsePairingItems(
+  jsonEncode({
+    'items': [_base()],
+  }),
+);
