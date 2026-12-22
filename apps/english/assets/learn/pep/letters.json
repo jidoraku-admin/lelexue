@@ -1,0 +1,652 @@
+{
+ "source": "人教版（PEP，吴欣主编）三年级上册各单元 Letters and sounds 板块的字母与首音知识点（教材页码见 textbookPage）；例词、小词与练习为自编，不含课本原文",
+ "authored_by": "ai",
+ "edition": "pep",
+ "volume": "g3a",
+ "pages": [
+  {
+   "pageId": "u1-letters",
+   "unit": "Unit 1",
+   "textbookPage": 6,
+   "title": "Letters and sounds Aa Bb Cc Dd",
+   "goal": "学完你能说出这几个字母的名称和首音，并拼读下面的小词。",
+   "letters": [
+    {
+     "upper": "A",
+     "lower": "a",
+     "sound": "/æ/",
+     "words": [
+      "apple",
+      "bag"
+     ]
+    },
+    {
+     "upper": "B",
+     "lower": "b",
+     "sound": "/b/",
+     "words": [
+      "bag",
+      "bed"
+     ]
+    },
+    {
+     "upper": "C",
+     "lower": "c",
+     "sound": "/k/",
+     "words": [
+      "cat",
+      "can"
+     ]
+    },
+    {
+     "upper": "D",
+     "lower": "d",
+     "sound": "/d/",
+     "words": [
+      "dog",
+      "dad"
+     ]
+    }
+   ],
+   "listenFirstSound": [
+    {
+     "word": "apple",
+     "options": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "bag",
+     "options": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "answer": 1
+    },
+    {
+     "word": "cat",
+     "options": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "answer": 2
+    },
+    {
+     "word": "dog",
+     "options": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "answer": 3
+    }
+   ],
+   "readWords": [
+    "bad",
+    "cab",
+    "dad"
+   ],
+   "writing": [
+    "Aa",
+    "Bb",
+    "Cc",
+    "Dd"
+   ]
+  },
+  {
+   "pageId": "u2-letters",
+   "unit": "Unit 2",
+   "textbookPage": 18,
+   "title": "Letters and sounds Ee Ff Gg Hh",
+   "goal": "学完你能说出这几个字母的名称和首音，并拼读下面的小词。",
+   "letters": [
+    {
+     "upper": "E",
+     "lower": "e",
+     "sound": "/e/",
+     "words": [
+      "egg",
+      "nest"
+     ]
+    },
+    {
+     "upper": "F",
+     "lower": "f",
+     "sound": "/f/",
+     "words": [
+      "fish",
+      "fed"
+     ]
+    },
+    {
+     "upper": "G",
+     "lower": "g",
+     "sound": "/ɡ/",
+     "words": [
+      "girl",
+      "pig"
+     ]
+    },
+    {
+     "upper": "H",
+     "lower": "h",
+     "sound": "/h/",
+     "words": [
+      "hat",
+      "hot"
+     ]
+    }
+   ],
+   "listenFirstSound": [
+    {
+     "word": "egg",
+     "options": [
+      "e",
+      "f",
+      "g",
+      "h"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "fish",
+     "options": [
+      "e",
+      "f",
+      "g",
+      "h"
+     ],
+     "answer": 1
+    },
+    {
+     "word": "girl",
+     "options": [
+      "e",
+      "f",
+      "g",
+      "h"
+     ],
+     "answer": 2
+    },
+    {
+     "word": "hat",
+     "options": [
+      "e",
+      "f",
+      "g",
+      "h"
+     ],
+     "answer": 3
+    }
+   ],
+   "readWords": [
+    "fed",
+    "gab",
+    "had"
+   ],
+   "writing": [
+    "Ee",
+    "Ff",
+    "Gg",
+    "Hh"
+   ]
+  },
+  {
+   "pageId": "u3-letters",
+   "unit": "Unit 3",
+   "textbookPage": 30,
+   "title": "Letters and sounds Ii Jj Kk Ll",
+   "goal": "学完你能说出这几个字母的名称和首音，并拼读下面的小词。",
+   "letters": [
+    {
+     "upper": "I",
+     "lower": "i",
+     "sound": "/ɪ/",
+     "words": [
+      "ill",
+      "dig"
+     ]
+    },
+    {
+     "upper": "J",
+     "lower": "j",
+     "sound": "/dʒ/",
+     "words": [
+      "jet",
+      "job"
+     ]
+    },
+    {
+     "upper": "K",
+     "lower": "k",
+     "sound": "/k/",
+     "words": [
+      "kite",
+      "kid"
+     ]
+    },
+    {
+     "upper": "L",
+     "lower": "l",
+     "sound": "/l/",
+     "words": [
+      "leg",
+      "lion"
+     ]
+    }
+   ],
+   "listenFirstSound": [
+    {
+     "word": "ill",
+     "options": [
+      "i",
+      "j",
+      "k",
+      "l"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "jet",
+     "options": [
+      "i",
+      "j",
+      "k",
+      "l"
+     ],
+     "answer": 1
+    },
+    {
+     "word": "kite",
+     "options": [
+      "i",
+      "j",
+      "k",
+      "l"
+     ],
+     "answer": 2
+    },
+    {
+     "word": "leg",
+     "options": [
+      "i",
+      "j",
+      "k",
+      "l"
+     ],
+     "answer": 3
+    }
+   ],
+   "readWords": [
+    "dig",
+    "Jim",
+    "lab",
+    "led"
+   ],
+   "writing": [
+    "Ii",
+    "Jj",
+    "Kk",
+    "Ll"
+   ]
+  },
+  {
+   "pageId": "u4-letters",
+   "unit": "Unit 4",
+   "textbookPage": 42,
+   "title": "Letters and sounds Mm Nn Oo Pp",
+   "goal": "学完你能说出这几个字母的名称和首音，并拼读下面的小词。",
+   "letters": [
+    {
+     "upper": "M",
+     "lower": "m",
+     "sound": "/m/",
+     "words": [
+      "map",
+      "men"
+     ]
+    },
+    {
+     "upper": "N",
+     "lower": "n",
+     "sound": "/n/",
+     "words": [
+      "new",
+      "nap"
+     ]
+    },
+    {
+     "upper": "O",
+     "lower": "o",
+     "sound": "/ɒ/",
+     "words": [
+      "orange",
+      "hop"
+     ]
+    },
+    {
+     "upper": "P",
+     "lower": "p",
+     "sound": "/p/",
+     "words": [
+      "pen",
+      "pig"
+     ]
+    }
+   ],
+   "listenFirstSound": [
+    {
+     "word": "map",
+     "options": [
+      "m",
+      "n",
+      "o",
+      "p"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "new",
+     "options": [
+      "m",
+      "n",
+      "o",
+      "p"
+     ],
+     "answer": 1
+    },
+    {
+     "word": "orange",
+     "options": [
+      "m",
+      "n",
+      "o",
+      "p"
+     ],
+     "answer": 2
+    },
+    {
+     "word": "pen",
+     "options": [
+      "m",
+      "n",
+      "o",
+      "p"
+     ],
+     "answer": 3
+    }
+   ],
+   "readWords": [
+    "hop",
+    "men",
+    "nap",
+    "pig"
+   ],
+   "writing": [
+    "Mm",
+    "Nn",
+    "Oo",
+    "Pp"
+   ]
+  },
+  {
+   "pageId": "u5-letters",
+   "unit": "Unit 5",
+   "textbookPage": 54,
+   "title": "Letters and sounds Qq Rr Ss Tt Uu",
+   "goal": "学完你能说出这几个字母的名称和首音，并拼读下面的小词。",
+   "letters": [
+    {
+     "upper": "Q",
+     "lower": "q",
+     "sound": "/kw/",
+     "words": [
+      "queen",
+      "quit"
+     ]
+    },
+    {
+     "upper": "R",
+     "lower": "r",
+     "sound": "/r/",
+     "words": [
+      "red",
+      "run"
+     ]
+    },
+    {
+     "upper": "S",
+     "lower": "s",
+     "sound": "/s/",
+     "words": [
+      "see",
+      "sit"
+     ]
+    },
+    {
+     "upper": "T",
+     "lower": "t",
+     "sound": "/t/",
+     "words": [
+      "tap",
+      "Ted"
+     ]
+    },
+    {
+     "upper": "U",
+     "lower": "u",
+     "sound": "/ʌ/",
+     "words": [
+      "up",
+      "bus"
+     ]
+    }
+   ],
+   "listenFirstSound": [
+    {
+     "word": "queen",
+     "options": [
+      "q",
+      "r",
+      "s",
+      "t",
+      "u"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "red",
+     "options": [
+      "q",
+      "r",
+      "s",
+      "t",
+      "u"
+     ],
+     "answer": 1
+    },
+    {
+     "word": "see",
+     "options": [
+      "q",
+      "r",
+      "s",
+      "t",
+      "u"
+     ],
+     "answer": 2
+    },
+    {
+     "word": "tap",
+     "options": [
+      "q",
+      "r",
+      "s",
+      "t",
+      "u"
+     ],
+     "answer": 3
+    },
+    {
+     "word": "up",
+     "options": [
+      "q",
+      "r",
+      "s",
+      "t",
+      "u"
+     ],
+     "answer": 4
+    }
+   ],
+   "readWords": [
+    "quit",
+    "rot",
+    "set",
+    "tap",
+    "tub"
+   ],
+   "writing": [
+    "Qq",
+    "Rr",
+    "Ss",
+    "Tt",
+    "Uu"
+   ]
+  },
+  {
+   "pageId": "u6-letters",
+   "unit": "Unit 6",
+   "textbookPage": 66,
+   "title": "Letters and sounds Vv Ww Xx Yy Zz",
+   "goal": "学完你能说出这几个字母的名称和首音，并拼读下面的小词。",
+   "letters": [
+    {
+     "upper": "V",
+     "lower": "v",
+     "sound": "/v/",
+     "words": [
+      "van",
+      "vet"
+     ]
+    },
+    {
+     "upper": "W",
+     "lower": "w",
+     "sound": "/w/",
+     "words": [
+      "web",
+      "win"
+     ]
+    },
+    {
+     "upper": "X",
+     "lower": "x",
+     "sound": "/ks/",
+     "words": [
+      "box",
+      "six"
+     ]
+    },
+    {
+     "upper": "Y",
+     "lower": "y",
+     "sound": "/j/",
+     "words": [
+      "yes",
+      "yell"
+     ]
+    },
+    {
+     "upper": "Z",
+     "lower": "z",
+     "sound": "/z/",
+     "words": [
+      "zoo",
+      "zip"
+     ]
+    }
+   ],
+   "listenFirstSound": [
+    {
+     "word": "van",
+     "options": [
+      "v",
+      "w",
+      "x",
+      "y",
+      "z"
+     ],
+     "answer": 0
+    },
+    {
+     "word": "web",
+     "options": [
+      "v",
+      "w",
+      "x",
+      "y",
+      "z"
+     ],
+     "answer": 1
+    },
+    {
+     "word": "X-ray",
+     "options": [
+      "v",
+      "w",
+      "x",
+      "y",
+      "z"
+     ],
+     "answer": 2
+    },
+    {
+     "word": "yes",
+     "options": [
+      "v",
+      "w",
+      "x",
+      "y",
+      "z"
+     ],
+     "answer": 3
+    },
+    {
+     "word": "zoo",
+     "options": [
+      "v",
+      "w",
+      "x",
+      "y",
+      "z"
+     ],
+     "answer": 4
+    }
+   ],
+   "readWords": [
+    "van",
+    "web",
+    "box",
+    "yes",
+    "zip"
+   ],
+   "writing": [
+    "Vv",
+    "Ww",
+    "Xx",
+    "Yy",
+    "Zz"
+   ]
+  }
+ ]
+}

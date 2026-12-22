@@ -50,6 +50,9 @@
           "opening": "视视：想一想，长方体纸盒剪开后会是什么样？"
         }
       ],
+      "stepFiles": {
+        "net": "assets/pep/g3a/data/math-g3-unit01-net-items.json"
+      },
       "learnFile": "assets/pep/g3a/learn/unit01.json",
       "intro": "island1",
       "finishText": "这一单元你学会了从不同位置观察，下一站再见！",
