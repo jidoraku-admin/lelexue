@@ -1,0 +1,440 @@
+{
+ "source": "人教版（PEP，吴欣主编）三年级上册附录 2「Letters and sounds 语音歌谣」（p80–82）与附录 5「常用表达法」（p89–90）的知识点；只记歌谣对应的字母与首音、表达法的名称与句型，歌词、课文一律不抄，例词与题目为自编（0003/0012）",
+ "authored_by": "ai",
+ "edition": "pep",
+ "volume": "g3a",
+ "appendix2": [
+  {
+   "chantId": "u1-chant",
+   "unit": "Unit 1",
+   "textbookPage": 80,
+   "title": "Letters and sounds 歌谣：Aa Bb Cc Dd",
+   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。（不抄歌词，例词为自编）",
+   "letters": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "exampleWords": [
+    "apple",
+    "bag",
+    "cat",
+    "dog"
+   ],
+   "practice": [
+    {
+     "stem": "哪个词以 a 开头？",
+     "options": [
+      "apple",
+      "pig",
+      "sun"
+     ],
+     "answer": 0,
+     "explain": "apple 以 a 开头。"
+    },
+    {
+     "stem": "哪个词以 d 开头？",
+     "options": [
+      "egg",
+      "map",
+      "dog"
+     ],
+     "answer": 2,
+     "explain": "dog 以 d 开头。"
+    }
+   ]
+  },
+  {
+   "chantId": "u2-chant",
+   "unit": "Unit 2",
+   "textbookPage": 80,
+   "title": "Letters and sounds 歌谣：Ee Ff Gg Hh",
+   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。（不抄歌词，例词为自编）",
+   "letters": [
+    "e",
+    "f",
+    "g",
+    "h"
+   ],
+   "exampleWords": [
+    "egg",
+    "fish",
+    "girl",
+    "hat"
+   ],
+   "practice": [
+    {
+     "stem": "哪个词以 e 开头？",
+     "options": [
+      "egg",
+      "pig",
+      "sun"
+     ],
+     "answer": 0,
+     "explain": "egg 以 e 开头。"
+    },
+    {
+     "stem": "哪个词以 h 开头？",
+     "options": [
+      "dog",
+      "egg",
+      "hat"
+     ],
+     "answer": 2,
+     "explain": "hat 以 h 开头。"
+    }
+   ]
+  },
+  {
+   "chantId": "u3-chant",
+   "unit": "Unit 3",
+   "textbookPage": 81,
+   "title": "Letters and sounds 歌谣：Ii Jj Kk Ll",
+   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。（不抄歌词，例词为自编）",
+   "letters": [
+    "i",
+    "j",
+    "k",
+    "l"
+   ],
+   "exampleWords": [
+    "ink",
+    "jam",
+    "kite",
+    "lion"
+   ],
+   "practice": [
+    {
+     "stem": "哪个词以 i 开头？",
+     "options": [
+      "ink",
+      "pig",
+      "sun"
+     ],
+     "answer": 0,
+     "explain": "ink 以 i 开头。"
+    },
+    {
+     "stem": "哪个词以 l 开头？",
+     "options": [
+      "dog",
+      "egg",
+      "lion"
+     ],
+     "answer": 2,
+     "explain": "lion 以 l 开头。"
+    }
+   ]
+  },
+  {
+   "chantId": "u4-chant",
+   "unit": "Unit 4",
+   "textbookPage": 81,
+   "title": "Letters and sounds 歌谣：Mm Nn Oo Pp",
+   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。（不抄歌词，例词为自编）",
+   "letters": [
+    "m",
+    "n",
+    "o",
+    "p"
+   ],
+   "exampleWords": [
+    "map",
+    "nose",
+    "orange",
+    "pig"
+   ],
+   "practice": [
+    {
+     "stem": "哪个词以 m 开头？",
+     "options": [
+      "map",
+      "pig",
+      "sun"
+     ],
+     "answer": 0,
+     "explain": "map 以 m 开头。"
+    },
+    {
+     "stem": "哪个词以 p 开头？",
+     "options": [
+      "dog",
+      "egg",
+      "pig"
+     ],
+     "answer": 2,
+     "explain": "pig 以 p 开头。"
+    }
+   ]
+  },
+  {
+   "chantId": "u5-chant",
+   "unit": "Unit 5",
+   "textbookPage": 82,
+   "title": "Letters and sounds 歌谣：Qq Rr Ss Tt",
+   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。（不抄歌词，例词为自编）",
+   "letters": [
+    "q",
+    "r",
+    "s",
+    "t"
+   ],
+   "exampleWords": [
+    "queen",
+    "red",
+    "sun",
+    "tiger"
+   ],
+   "practice": [
+    {
+     "stem": "哪个词以 q 开头？",
+     "options": [
+      "queen",
+      "pig",
+      "sun"
+     ],
+     "answer": 0,
+     "explain": "queen 以 q 开头。"
+    },
+    {
+     "stem": "哪个词以 t 开头？",
+     "options": [
+      "dog",
+      "egg",
+      "tiger"
+     ],
+     "answer": 2,
+     "explain": "tiger 以 t 开头。"
+    }
+   ]
+  },
+  {
+   "chantId": "u6-chant",
+   "unit": "Unit 6",
+   "textbookPage": 82,
+   "title": "Letters and sounds 歌谣：Uu Vv Ww Xx Yy Zz",
+   "goal": "学完你能跟着节奏说出这几个字母的名称和首音，并各举一个例词。（不抄歌词，例词为自编）",
+   "letters": [
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z"
+   ],
+   "exampleWords": [
+    "umbrella",
+    "van",
+    "window",
+    "box",
+    "yo-yo",
+    "zoo"
+   ],
+   "practice": [
+    {
+     "stem": "哪个词以 u 开头？",
+     "options": [
+      "umbrella",
+      "pig",
+      "sun"
+     ],
+     "answer": 0,
+     "explain": "umbrella 以 u 开头。"
+    },
+    {
+     "stem": "哪个词以 z 开头？",
+     "options": [
+      "dog",
+      "egg",
+      "zoo"
+     ],
+     "answer": 2,
+     "explain": "zoo 以 z 开头。"
+    }
+   ]
+  }
+ ],
+ "appendix5": [
+  {
+   "expId": "e1",
+   "unit": "Unit 1",
+   "textbookPage": 89,
+   "pattern": "My name is ___.",
+   "meaning": "我的名字是___。",
+   "usage": "自我介绍时用",
+   "practice": [
+    {
+     "stem": "想表达「我的名字是…。」，应该说：",
+     "options": [
+      "My name is ….",
+      "Goodbye!",
+      "Here you are."
+     ],
+     "answer": 0,
+     "explain": "My name is ___. —— 我的名字是___。（自我介绍时用）。"
+    },
+    {
+     "stem": "“My name is ….”（自我介绍时用）要怎么接话？",
+     "options": [
+      "I'm a pet.",
+      "My name is Mike.",
+      "How old are you?"
+     ],
+     "answer": 1,
+     "explain": "My name is ___. 可以回答 My name is Mike."
+    }
+   ]
+  },
+  {
+   "expId": "e2",
+   "unit": "Unit 1",
+   "textbookPage": 89,
+   "pattern": "Nice to meet you.",
+   "meaning": "很高兴见到你。",
+   "usage": "第一次见面时用",
+   "practice": [
+    {
+     "stem": "想表达「很高兴见到你。」，应该说：",
+     "options": [
+      "Nice to meet you.",
+      "Goodbye!",
+      "Here you are."
+     ],
+     "answer": 0,
+     "explain": "Nice to meet you. —— 很高兴见到你。（第一次见面时用）。"
+    },
+    {
+     "stem": "“Nice to meet you.”（第一次见面时用）要怎么接话？",
+     "options": [
+      "Goodbye!",
+      "Nice to meet you, too.",
+      "I like dogs."
+     ],
+     "answer": 1,
+     "explain": "Nice to meet you. 可以回答 Nice to meet you, too."
+    }
+   ]
+  },
+  {
+   "expId": "e3",
+   "unit": "Unit 3",
+   "textbookPage": 89,
+   "pattern": "Do you have a pet?",
+   "meaning": "你有宠物吗？",
+   "usage": "问对方有没有宠物",
+   "practice": [
+    {
+     "stem": "想表达「你有宠物吗？」，应该说：",
+     "options": [
+      "Do you have a pet?",
+      "Goodbye!",
+      "Here you are."
+     ],
+     "answer": 0,
+     "explain": "Do you have a pet? —— 你有宠物吗？（问对方有没有宠物）。"
+    },
+    {
+     "stem": "“Do you have a pet?”（问对方有没有宠物）要怎么接话？",
+     "options": [
+      "Yes, I do.",
+      "It's a cat.",
+      "My name is Amy."
+     ],
+     "answer": 0,
+     "explain": "Do you have a pet? 可以回答 Yes, I do."
+    }
+   ]
+  },
+  {
+   "expId": "e4",
+   "unit": "Unit 3",
+   "textbookPage": 90,
+   "pattern": "Do you like ___?",
+   "meaning": "你喜欢___吗？",
+   "usage": "问对方喜不喜欢",
+   "practice": [
+    {
+     "stem": "想表达「你喜欢…吗？」，应该说：",
+     "options": [
+      "Do you like …?",
+      "Goodbye!",
+      "Here you are."
+     ],
+     "answer": 0,
+     "explain": "Do you like ___? —— 你喜欢___吗？（问对方喜不喜欢）。"
+    },
+    {
+     "stem": "“Do you like …?”（问对方喜不喜欢）要怎么接话？",
+     "options": [
+      "Nice to meet you.",
+      "No, I don't.",
+      "I'm six."
+     ],
+     "answer": 1,
+     "explain": "Do you like ___? 可以回答 No, I don't."
+    }
+   ]
+  },
+  {
+   "expId": "e5",
+   "unit": "Unit 6",
+   "textbookPage": 90,
+   "pattern": "How old are you?",
+   "meaning": "你几岁了？",
+   "usage": "问年龄",
+   "practice": [
+    {
+     "stem": "想表达「你几岁了？」，应该说：",
+     "options": [
+      "How old are you?",
+      "Goodbye!",
+      "Here you are."
+     ],
+     "answer": 0,
+     "explain": "How old are you? —— 你几岁了？（问年龄）。"
+    },
+    {
+     "stem": "“How old are you?”（问年龄）要怎么接话？",
+     "options": [
+      "I'm eight.",
+      "I have a dog.",
+      "Here you are."
+     ],
+     "answer": 0,
+     "explain": "How old are you? 可以回答 I'm eight."
+    }
+   ]
+  },
+  {
+   "expId": "e6",
+   "unit": "Unit 6",
+   "textbookPage": 90,
+   "pattern": "How many ___?",
+   "meaning": "有多少个___？",
+   "usage": "问数量",
+   "practice": [
+    {
+     "stem": "想表达「有多少个…？」，应该说：",
+     "options": [
+      "How many …?",
+      "Goodbye!",
+      "Here you are."
+     ],
+     "answer": 0,
+     "explain": "How many ___? —— 有多少个___？（问数量）。"
+    },
+    {
+     "stem": "“How many …?”（问数量）要怎么接话？",
+     "options": [
+      "Six apples.",
+      "I'm Sam.",
+      "Yes, I do."
+     ],
+     "answer": 0,
+     "explain": "How many ___? 可以回答 Six apples."
+    }
+   ]
+  }
+ ]
+}
