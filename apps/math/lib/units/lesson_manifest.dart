@@ -13,6 +13,9 @@ class LessonSpec {
     required this.kps,
     required this.kpPrefix,
     this.extension = false,
+    this.mainGame,
+    this.checkItemIds = const [],
+    this.groupSize = 5,
   });
 
   final int unitNo;
@@ -22,6 +25,15 @@ class LessonSpec {
 
   /// 综合与实践课：只作拓展入口，不卡其后一课的解锁（设计第 7 节）。
   final bool extension;
+
+  /// 本课操作玩法（R8，目录数据 mainGame 字段）；null＝没有，保持现状。
+  final String? mainGame;
+
+  /// 末尾「小检查」题号。
+  final List<String> checkItemIds;
+
+  /// 小检查每组题数（≤5）。
+  final int groupSize;
 
   /// 知识点编号前缀（来自目录数据，如 `math.g3.v1`）。
   final String kpPrefix;

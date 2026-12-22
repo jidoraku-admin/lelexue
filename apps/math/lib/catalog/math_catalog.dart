@@ -158,6 +158,16 @@ class MathCatalog {
             name: _str(lm, 'title'),
             kps: [for (final k in _list(lm, 'kps')) k as String],
             extension: lm['extension'] == true,
+            mainGame: lm['mainGame'] is String
+                ? lm['mainGame'] as String
+                : null,
+            checkItemIds: [
+              if (lm['checkItemIds'] is List)
+                for (final c in lm['checkItemIds'] as List) c as String,
+            ],
+            groupSize: lm['groupSize'] is int
+                ? (lm['groupSize'] as int).clamp(1, 5)
+                : 5,
             kpPrefix: kpPrefix,
           ),
         );
