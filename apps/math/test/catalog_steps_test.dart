@@ -20,6 +20,7 @@ void main() {
     const known = {
       'build',
       'occlusion',
+      'net',
       'length',
       'angle',
       'fraction',
@@ -48,6 +49,7 @@ void main() {
     };
     expect(having('build'), {1});
     expect(having('occlusion'), {1});
+    expect(having('net'), {1});
     expect(having('length'), {3});
     expect(having('angle'), {5});
     expect(having('fraction'), {6});
