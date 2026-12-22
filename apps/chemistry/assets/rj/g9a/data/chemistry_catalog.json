@@ -76,7 +76,7 @@
     {"id": "u04.l3", "title": "课题3 物质组成的表示", "kind": "lesson", "points": ["u04.k006", "u04.k007", "u04.k008"]},
     {"id": "u04.a2", "title": "实验活动2 水的组成及变化的探究", "kind": "activity"},
     {"id": "u04.x3", "title": "跨学科实践活动3 水质检测及自制净水器", "kind": "practice", "plays": ["X4-4", "B4-4"]},
-    {"id": "u05.l1", "title": "课题1 质量守恒定律", "kind": "lesson", "points": ["u05.k001", "u05.k002", "u05.k003"]},
+    {"id": "u05.l1", "title": "课题1 质量守恒定律", "kind": "lesson", "points": ["u05.k001", "u05.k002", "u05.k003"], "plays": ["U5-X5-1-a", "U5-X5-2-a"]},
     {"id": "u05.l2", "title": "课题2 化学方程式", "kind": "lesson", "points": ["u05.k004", "u05.k005", "u05.k006", "u05.k007", "u05.k008", "u05.k009"]},
     {"id": "u05.x4", "title": "跨学科实践活动4 简易供氧器", "kind": "practice", "plays": ["X5-1"]},
     {"id": "u06.l1", "title": "课题1 碳单质的多样性", "kind": "lesson", "points": ["u06.k001", "u06.k002", "u06.k003"]},

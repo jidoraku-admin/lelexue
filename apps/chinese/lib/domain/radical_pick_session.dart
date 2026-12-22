@@ -13,10 +13,14 @@ class RadicalQuestion {
     required this.radical,
     required this.options,
     required this.answer,
+    this.sound = false,
   });
 
-  /// 题干给出的偏旁，例如「扌」。
+  /// 题干：偏旁（例如「扌」）；[sound] 为 true 时是拼音（例如「zhāo」）。
   final String radical;
+
+  /// 字音辨认题（CH-94）：题干给拼音，选读这个音的字。
+  final bool sound;
 
   /// 候选字，顺序即展示顺序。
   final List<GameItem> options;

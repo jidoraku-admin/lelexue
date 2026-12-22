@@ -62,6 +62,7 @@
     "start": {
       "id": "c-start-da",
       "char": "搭",
+      "pinyin": "dā",
       "radical": "扌",
       "lesson": 14
     },
@@ -69,36 +70,42 @@
       {
         "id": "c-pi",
         "char": "披",
+        "pinyin": "pī",
         "radical": "扌",
         "lesson": 14
       },
       {
         "id": "c-yao",
         "char": "摇",
+        "pinyin": "yáo",
         "radical": "扌",
         "lesson": 14
       },
       {
         "id": "c-bu",
         "char": "捕",
+        "pinyin": "bǔ",
         "radical": "扌",
         "lesson": 14
       },
       {
         "id": "c-diao",
         "char": "钓",
+        "pinyin": "diào",
         "radical": "钅",
         "lesson": 15
       },
       {
         "id": "c-cang",
         "char": "舱",
+        "pinyin": "cāng",
         "radical": "舟",
         "lesson": 14
       },
       {
         "id": "c-pu",
         "char": "蒲",
+        "pinyin": "pú",
         "radical": "艹",
         "lesson": 15
       }
