@@ -14,6 +14,7 @@ import 'gate_page.dart';
 import 'guess_game_page.dart';
 import 'listen_place_page.dart';
 import 'sentence_blocks_page.dart';
+import 'shop_stall_page.dart';
 import 'word_drag_page.dart';
 import 'word_uno_page.dart';
 import 'match_game_page.dart';
@@ -122,6 +123,12 @@ class _GameHubPageState extends State<GameHubPage> {
         desc: '听指令，把物品拖到场景里的对应位置，摆错了可以重摆。',
         icon: Icons.touch_app,
         page: ListenPlacePage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '摆摊找零',
+        desc: '听顾客要什么，把货拖到柜台里摆好，数量要对。',
+        icon: Icons.point_of_sale,
+        page: ShopStallPage(assetPath: assetPath),
       ),
       _Game(
         title: '青蛙吃虫',
