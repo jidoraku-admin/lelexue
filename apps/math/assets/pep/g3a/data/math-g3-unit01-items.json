@@ -695,17 +695,17 @@
       "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "正方体的每个面都是什么形状？"
+        "text": "把长方体纸盒沿棱剪开、摊平，一共有几个面？"
       },
       "options": [
         {
-          "text": "正方形"
+          "text": "6 个"
         },
         {
-          "text": "长方形"
+          "text": "4 个"
         },
         {
-          "text": "圆形"
+          "text": "8 个"
         }
       ],
       "answer": {
@@ -713,10 +713,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：这一题问的是「面」，不是从某一个位置看到的样子。正方体的六个面大小一样，都是同一种图形。"
+        "hint": "视视：想一想盒子有上、下、前、后、左、右几个面，剪开后一个也不会少。"
       },
       "explanation": {
-        "text": "正方体有六个面，大小一样，每个面都是正方形。"
+        "text": "长方体有 6 个面，剪开摊平后还是这 6 个面。"
       },
       "source": {
         "origin": "original",
@@ -740,17 +740,17 @@
       "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "一个正方体有几个面？"
+        "text": "剪开长方体纸盒时，每个面至少要和别的面连着几条边，才不会掉下来？"
       },
       "options": [
         {
-          "text": "6"
+          "text": "至少 1 条"
         },
         {
-          "text": "4"
+          "text": "0 条"
         },
         {
-          "text": "8"
+          "text": "都要 4 条"
         }
       ],
       "answer": {
@@ -758,10 +758,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：数一数正方体的上面、下面、前面、后面、左面、右面。"
+        "hint": "视视：剪的时候要留着边，面才能连成一整张图。"
       },
       "explanation": {
-        "text": "正方体有上、下、前、后、左、右 6 个面。"
+        "text": "每个面至少留 1 条边和别的面连着，展开后才是连在一起的一张图。"
       },
       "source": {
         "origin": "original",
@@ -785,17 +785,17 @@
       "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "正方体的 6 个面，大小怎么样？"
+        "text": "同一个长方体纸盒，换一种剪法，得到的展开图？"
       },
       "options": [
         {
-          "text": "都相同"
+          "text": "可能不一样"
         },
         {
-          "text": "都不同"
+          "text": "一定一样"
         },
         {
-          "text": "只有两个相同"
+          "text": "只有一种"
         }
       ],
       "answer": {
@@ -803,10 +803,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：想想正方体的面，每一个是不是一模一样大。"
+        "hint": "视视：剪哪几条边由你决定，剪法不同，摊开的样子就不同。"
       },
       "explanation": {
-        "text": "正方体的 6 个面都是同样大小的正方形。"
+        "text": "剪的边不同，展开图也不同，所以同一个纸盒可以有不同的展开图。"
       },
       "source": {
         "origin": "original",
@@ -830,17 +830,17 @@
       "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "骰子是正方体，骰子的每个面是什么形状？"
+        "text": "长方体展开图上，相对的两个面，形状和大小怎么样？"
       },
       "options": [
         {
-          "text": "正方形"
+          "text": "一样"
         },
         {
-          "text": "圆形"
+          "text": "不一样"
         },
         {
-          "text": "三角形"
+          "text": "只有形状一样"
         }
       ],
       "answer": {
@@ -848,10 +848,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：拿起一个骰子，看一看它的任何一个面。"
+        "hint": "视视：想象把图折成盒子，上面和下面是相对的面。"
       },
       "explanation": {
-        "text": "骰子是正方体，每个面都是正方形。"
+        "text": "长方体相对的两个面形状、大小都一样。"
       },
       "source": {
         "origin": "original",
@@ -875,17 +875,17 @@
       "itemType": "math.observe_choice",
       "difficulty": 1,
       "stem": {
-        "text": "一个正方体魔方，它的上面是什么形状？"
+        "text": "要折成一个正方体，展开图需要几个同样大的正方形？"
       },
       "options": [
         {
-          "text": "正方形"
+          "text": "6 个"
         },
         {
-          "text": "长方形"
+          "text": "4 个"
         },
         {
-          "text": "圆形"
+          "text": "8 个"
         }
       ],
       "answer": {
@@ -893,10 +893,10 @@
         "index": 0
       },
       "params": {
-        "hint": "视视：魔方是正方体，想想正方体的面是什么形状。"
+        "hint": "视视：正方体有几个面，展开图就有几个正方形。"
       },
       "explanation": {
-        "text": "魔方是正方体，它的每个面包括上面都是正方形。"
+        "text": "正方体有 6 个面，展开图是 6 个同样大的正方形。"
       },
       "source": {
         "origin": "original",
