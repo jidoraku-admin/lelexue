@@ -1,165 +1,282 @@
 {
- "edition": "pep",
- "volume": "g3a",
- "unit": "u06",
- "itemType": "complete_dialogue",
- "validation": "not_checked",
- "questions": [
-  {
-   "id": "english.g3.pep.u06.cd001",
-   "itemType": "complete_dialogue",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k001"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "A: How many cats?\nB: ____"
-   },
-   "options": [
+  "edition": "pep",
+  "volume": "g3a",
+  "unit": "u06",
+  "itemType": "complete_dialogue",
+  "validation": "not_checked",
+  "questions": [
     {
-     "text": "I see three."
+      "id": "english.g3.pep.u06.cd001",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: How old are you?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "I'm five years old."
+        },
+        {
+          "text": "It's seven o'clock."
+        },
+        {
+          "text": "Here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "问年龄要回答岁数。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
     },
     {
-     "text": "It's blue."
+      "id": "english.g3.pep.u06.cd002",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: How many apples?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Two."
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "I'm six years old."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "问数量，回答数字。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
     },
     {
-     "text": "Hello."
+      "id": "english.g3.pep.u06.cd003",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: That's ten yuan, please.\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Here you are."
+        },
+        {
+          "text": "How old are you?"
+        },
+        {
+          "text": "Two."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "付钱时递给对方并说 Here you are."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.cd004",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: How many bananas?\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Three."
+        },
+        {
+          "text": "I'm three years old."
+        },
+        {
+          "text": "Cut the cake."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "问香蕉的数量，回答数字。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.cd005",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: Happy birthday!\nB: ____"
+      },
+      "options": [
+        {
+          "text": "Thank you!"
+        },
+        {
+          "text": "How many?"
+        },
+        {
+          "text": "It's ten yuan."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "别人祝你生日快乐，可以道谢。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.cd006",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "数数：One, two, ____, four."
+      },
+      "options": [
+        {
+          "text": "three"
+        },
+        {
+          "text": "ten"
+        },
+        {
+          "text": "five"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "one、two 后面是 three。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.pep.u06.cd007",
+      "itemType": "complete_dialogue",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "A: How old are you?\nB: I'm ____ years old.（数字 8）"
+      },
+      "options": [
+        {
+          "text": "eight"
+        },
+        {
+          "text": "nine"
+        },
+        {
+          "text": "seven"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "8 读作 eight。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
     }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "问数量要回答数字。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 2
-  },
-  {
-   "id": "english.g3.pep.u06.cd002",
-   "itemType": "complete_dialogue",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k002"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "A: How many flowers?\nB: I ____ six."
-   },
-   "options": [
-    {
-     "text": "see"
-    },
-    {
-     "text": "am"
-    },
-    {
-     "text": "is"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "我看见用 I see。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 2
-  },
-  {
-   "id": "english.g3.pep.u06.cd003",
-   "itemType": "complete_dialogue",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k003"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "A: One, two, ____.\nB: Four!"
-   },
-   "options": [
-    {
-     "text": "three"
-    },
-    {
-     "text": "five"
-    },
-    {
-     "text": "ten"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "two 后面是 three。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 1
-  },
-  {
-   "id": "english.g3.pep.u06.cd004",
-   "itemType": "complete_dialogue",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k004"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "A: Seven, eight, ____.\nB: Ten!"
-   },
-   "options": [
-    {
-     "text": "nine"
-    },
-    {
-     "text": "one"
-    },
-    {
-     "text": "four"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "8 后面是 9。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 1
-  }
- ]
+  ]
 }

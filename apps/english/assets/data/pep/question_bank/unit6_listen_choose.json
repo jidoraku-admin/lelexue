@@ -1,329 +1,689 @@
 {
- "edition": "pep",
- "volume": "g3a",
- "unit": "u06",
- "itemType": "listen_choose",
- "validation": "not_checked",
- "questions": [
-  {
-   "id": "english.g3.pep.u06.lc001",
-   "itemType": "listen_choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k001"
-   ],
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "audio": "How many?",
-    "text": "听一听，对方在问什么？"
-   },
-   "options": [
+  "edition": "pep",
+  "volume": "g3a",
+  "unit": "u06",
+  "itemType": "listen_choose",
+  "validation": "not_checked",
+  "questions": [
     {
-     "text": "有多少"
+      "id": "english.g3.pep.u06.lc001",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k005"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "audio": "How old are you?",
+        "text": "听一听，对方在问什么？"
+      },
+      "options": [
+        {
+          "text": "多少岁"
+        },
+        {
+          "text": "多少个"
+        },
+        {
+          "text": "几点钟"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "How old 问年龄。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
     },
     {
-     "text": "是什么颜色"
+      "id": "english.g3.pep.u06.lc002",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "audio": "I'm five years old.",
+        "text": "听一听，说话的人几岁？"
+      },
+      "options": [
+        {
+          "text": "5 岁"
+        },
+        {
+          "text": "4 岁"
+        },
+        {
+          "text": "10 岁"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "five 是 5。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
     },
     {
-     "text": "你叫什么"
+      "id": "english.g3.pep.u06.lc003",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k001"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "audio": "How many apples?",
+        "text": "听一听，对方在问什么？"
+      },
+      "options": [
+        {
+          "text": "有几个苹果"
+        },
+        {
+          "text": "苹果多少钱"
+        },
+        {
+          "text": "苹果几岁"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "How many 问数量。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.lc004",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "audio": "Two.",
+        "text": "听一听，这个数字是："
+      },
+      "options": [
+        {
+          "text": "2"
+        },
+        {
+          "text": "3"
+        },
+        {
+          "text": "10"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "Two 是 2。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.lc005",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k006"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "audio": "That's ten yuan, please.",
+        "text": "听一听，要付多少钱？"
+      },
+      "options": [
+        {
+          "text": "10 元"
+        },
+        {
+          "text": "7 元"
+        },
+        {
+          "text": "2 元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "ten yuan 是十元。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.lc006",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k006"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "audio": "Here you are.",
+        "text": "听一听，这句话是在做什么？"
+      },
+      "options": [
+        {
+          "text": "递东西给对方"
+        },
+        {
+          "text": "问年龄"
+        },
+        {
+          "text": "问几点"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "Here you are. 是递东西给对方时说的。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.lc007",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k007"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "audio": "It's seven o'clock.",
+        "text": "听一听，现在几点？"
+      },
+      "options": [
+        {
+          "text": "7 点"
+        },
+        {
+          "text": "6 点"
+        },
+        {
+          "text": "9 点"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "seven o'clock 是七点。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.lc008",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k007"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "audio": "Happy birthday!",
+        "text": "听一听，这句话是在："
+      },
+      "options": [
+        {
+          "text": "祝生日快乐"
+        },
+        {
+          "text": "问数量"
+        },
+        {
+          "text": "付钱"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "Happy birthday! 是生日祝福。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.lc009",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "audio": "How many apples?",
+        "text": "听一听，对方想知道什么？"
+      },
+      "options": [
+        {
+          "text": "苹果的数量"
+        },
+        {
+          "text": "苹果的价钱"
+        },
+        {
+          "text": "苹果的颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "How many 问数量。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.lc010",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k002"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "audio": "Three.",
+        "text": "听一听，这个数字是："
+      },
+      "options": [
+        {
+          "text": "3"
+        },
+        {
+          "text": "2"
+        },
+        {
+          "text": "10"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "Three 是 3。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.lc011",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k003"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "audio": "One, two, three.",
+        "text": "听一听，这是在做什么？"
+      },
+      "options": [
+        {
+          "text": "数数"
+        },
+        {
+          "text": "问年龄"
+        },
+        {
+          "text": "付钱"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "One, two, three. 是在按顺序数数。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.pep.u06.lc012",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "audio": "One, two, three.",
+        "text": "听一听，数到了几？"
+      },
+      "options": [
+        {
+          "text": "3"
+        },
+        {
+          "text": "2"
+        },
+        {
+          "text": "5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "数到 three，也就是 3。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.pep.u06.lc013",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k004"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "audio": "ten",
+        "text": "听一听，这个单词是几？"
+      },
+      "options": [
+        {
+          "text": "10"
+        },
+        {
+          "text": "6"
+        },
+        {
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "ten 是 10。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.lc014",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "audio": "eight",
+        "text": "听一听，这个单词是几？"
+      },
+      "options": [
+        {
+          "text": "8"
+        },
+        {
+          "text": "9"
+        },
+        {
+          "text": "7"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "eight 是 8。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.lc015",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "audio": "I'm five years old.",
+        "text": "听一听，这句话是在："
+      },
+      "options": [
+        {
+          "text": "说年龄"
+        },
+        {
+          "text": "说价钱"
+        },
+        {
+          "text": "说时间"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "I'm five years old. 是在说自己的年龄。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.pep.u06.lc016",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "audio": "That's ten yuan, please.",
+        "text": "听一听，这句话是谁在说？"
+      },
+      "options": [
+        {
+          "text": "店员"
+        },
+        {
+          "text": "小朋友在问年龄"
+        },
+        {
+          "text": "客人在祝福"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "That's ten yuan, please. 是店员报价。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.lc017",
+      "itemType": "listen_choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "audio": "It's seven o'clock.",
+        "text": "听一听，这句话是在："
+      },
+      "options": [
+        {
+          "text": "说时间"
+        },
+        {
+          "text": "说年龄"
+        },
+        {
+          "text": "付钱"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "It's seven o'clock. 是在说时间。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
     }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "How many? 是问数量。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 2
-  },
-  {
-   "id": "english.g3.pep.u06.lc002",
-   "itemType": "listen_choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k001"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "audio": "three",
-    "text": "听一听，这是几？"
-   },
-   "options": [
-    {
-     "text": "3"
-    },
-    {
-     "text": "5"
-    },
-    {
-     "text": "7"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "three 是 3。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 2
-  },
-  {
-   "id": "english.g3.pep.u06.lc003",
-   "itemType": "listen_choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k002"
-   ],
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "audio": "I see seven.",
-    "text": "听一听，说话人看到几个？"
-   },
-   "options": [
-    {
-     "text": "7"
-    },
-    {
-     "text": "3"
-    },
-    {
-     "text": "5"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "seven 是 7。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 2
-  },
-  {
-   "id": "english.g3.pep.u06.lc004",
-   "itemType": "listen_choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k002"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "audio": "I see ten.",
-    "text": "听一听，说话人看到几个？"
-   },
-   "options": [
-    {
-     "text": "10"
-    },
-    {
-     "text": "9"
-    },
-    {
-     "text": "8"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "ten 是 10。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 2
-  },
-  {
-   "id": "english.g3.pep.u06.lc005",
-   "itemType": "listen_choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k003"
-   ],
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "audio": "One, two, three.",
-    "text": "听一听，接着数下去应该是几？"
-   },
-   "options": [
-    {
-     "text": "four"
-    },
-    {
-     "text": "two"
-    },
-    {
-     "text": "ten"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "1、2、3 后面是 four。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 1
-  },
-  {
-   "id": "english.g3.pep.u06.lc006",
-   "itemType": "listen_choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k003"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "audio": "one",
-    "text": "听一听，这是几？"
-   },
-   "options": [
-    {
-     "text": "1"
-    },
-    {
-     "text": "2"
-    },
-    {
-     "text": "3"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "one 是 1。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 1
-  },
-  {
-   "id": "english.g3.pep.u06.lc007",
-   "itemType": "listen_choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k004"
-   ],
-   "level": 1,
-   "difficulty": 1,
-   "stem": {
-    "audio": "nine",
-    "text": "听一听，这是几？"
-   },
-   "options": [
-    {
-     "text": "9"
-    },
-    {
-     "text": "6"
-    },
-    {
-     "text": "10"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "nine 是 9。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 1
-  },
-  {
-   "id": "english.g3.pep.u06.lc008",
-   "itemType": "listen_choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k004"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "audio": "six",
-    "text": "听一听，这是几？"
-   },
-   "options": [
-    {
-     "text": "6"
-    },
-    {
-     "text": "9"
-    },
-    {
-     "text": "5"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "six 是 6。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 1
-  }
- ]
+  ]
 }
