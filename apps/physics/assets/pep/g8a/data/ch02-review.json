@@ -810,6 +810,141 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i719",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k007"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：做隔音房间模型时，哪种材料的隔音效果通常更好？"
+   },
+   "options": [
+    {
+     "text": "松软多孔的泡沫、棉花"
+    },
+    {
+     "text": "光滑坚硬的薄铁皮"
+    },
+    {
+     "text": "透明的薄玻璃片"
+    },
+    {
+     "text": "不贴合的纸板"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "松软多孔的材料能吸收声音，隔音效果更好；测试时要在同一位置、同一声源下比较隔音前后听到的声音强弱。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i720",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k007"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：比较隔音前后闹钟声音的强弱，哪种做法更合理？"
+   },
+   "options": [
+    {
+     "text": "闹钟、测量位置不变，只改变有无隔音层"
+    },
+    {
+     "text": "每次换一个不同的闹钟"
+    },
+    {
+     "text": "隔音后把耳朵凑得更近"
+    },
+    {
+     "text": "隔音前后用不同音量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "控制变量：声源、位置、音量都不变，只改变隔音层，结果才可比。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u02.i721",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u02",
+   "knowledgePoints": [
+    "physics.g8.v1.u02.k007"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：隔音房间模型的墙壁更厚、材料更松软，听到的闹钟声会？"
+   },
+   "options": [
+    {
+     "text": "更弱"
+    },
+    {
+     "text": "更强"
+    },
+    {
+     "text": "不变"
+    },
+    {
+     "text": "音调变高"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "隔音效果越好，传到外面的声音越弱；音调由频率决定，与隔音无关。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
