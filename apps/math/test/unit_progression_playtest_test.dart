@@ -127,13 +127,13 @@ void main() {
     for (final lesson in [1, 2, 3]) {
       await run.playLesson(1, lesson, apply: true);
     }
-    expect(run.answered, 30 + 36);
+    expect(run.answered, 20 + 24);
     await goBack(tester);
     await tester.pumpAndSettle();
     final afterUnit1 = run.level();
     debugPrint('[playtest] 第 1 单元 1★+2★ 后：$afterUnit1');
-    // 6 个知识点 1★（各 10）+ 2★（各 15）= 150 经验，等级 6。
-    expect(run.level(), '等级 6｜经验 150');
+    // 4 个知识点 1★（各 10）+ 2★（各 15）= 100 经验，等级 4。
+    expect(run.level(), '等级 4｜经验 100');
     expect(find.text('第二单元 混合运算'), findsOneWidget);
 
     // 第 2 岛已开放：直接进入关卡，不再是「敬请期待」

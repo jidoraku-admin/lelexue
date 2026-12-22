@@ -8,8 +8,6 @@ import 'package:shared/game_kit/engines.dart';
 import 'package:shared/widgets/drag_build_view.dart';
 import 'package:lelexue_math/build/angle_judge.dart';
 import 'package:lelexue_math/build/angle_page.dart';
-import 'package:lelexue_math/build/build_judge.dart';
-import 'package:lelexue_math/build/build_page.dart';
 import 'package:lelexue_math/build/fraction_judge.dart';
 import 'package:lelexue_math/build/fraction_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -67,12 +65,6 @@ void main() {
         items: [parseFractionItems(_data('unit06-build-items')).first],
       ),
       prefix: 'fraction',
-    ),
-    '方块搭建': (
-      page: () => BuildPracticePage(
-        items: [parseBuildItems(_data('unit01-build-items')).first],
-      ),
-      prefix: 'build',
     ),
   };
 

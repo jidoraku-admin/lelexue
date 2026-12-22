@@ -59,14 +59,14 @@ void main() {
     }
   });
 
-  testWidgets('MA-07-e：30 题全对，每点第 5 题掌握并发经验，升到 3 级（每级 30）', (tester) async {
+  testWidgets('MA-07-e：20 题全对，每点第 5 题掌握并发经验，升到 2 级（每级 30；MA-69 后第 1 单元 4 个知识点）', (tester) async {
     await _pumpEntry(tester);
     var levelUps = 0;
-    for (var i = 0; i < 30; i++) {
+    for (var i = 0; i < 20; i++) {
       await _answerCorrect(tester);
       final mastered = (i + 1) % 5 == 0;
-      // 第 15、30 题升级（等级 1→2、2→3）；经验提示叠在升级页之上。
-      final levelUp = i + 1 == 15 || i + 1 == 30;
+      // 第 15 题升级（等级 1→2）；经验提示叠在升级页之上。
+      final levelUp = i + 1 == 15;
       expect(
         find.byKey(const Key('xp-gain-text')),
         mastered ? findsOneWidget : findsNothing,
@@ -86,8 +86,8 @@ void main() {
       await tapNext(tester);
       // MA-04-i：下一题前可能先播概念动画，等其播完再继续。
       await tester.pumpAndSettle();
-      // MA-43-c：第 1 单元分 3 课（10、15、5 题）；每课做完回到课列表，再进下一课。
-      final lessonDone = {10: 2, 25: 3, 30: 0}[i + 1];
+      // MA-43-c：第 1 单元分 3 课（5、10、5 题）；每课做完回到课列表，再进下一课。
+      final lessonDone = {5: 2, 15: 3, 20: 0}[i + 1];
       if (lessonDone != null) {
         await goBack(tester);
         await tester.pumpAndSettle();
@@ -96,10 +96,10 @@ void main() {
         if (lessonDone > 0) await enterLessonStep(tester, 1, lessonDone);
       }
     }
-    expect(levelUps, 2);
+    expect(levelUps, 1);
     await goBack(tester);
     await tester.pumpAndSettle();
-    expect(find.text('等级 3｜经验 60'), findsOneWidget);
+    expect(find.text('等级 2｜经验 40'), findsOneWidget);
   });
 
   testWidgets('升级特效叠在原页面上：跳过后回到原页面，只回调一次', (tester) async {
