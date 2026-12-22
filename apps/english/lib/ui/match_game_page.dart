@@ -225,32 +225,36 @@ class _CardView extends StatelessWidget {
           ),
           padding: const EdgeInsets.all(6),
           child: showFace
-              ? Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (isEnglish)
-                      wordPicture(text, size: 22, color: scheme.primary)
-                    else
-                      const Icon(
-                        Icons.translate,
-                        size: 20,
-                        color: LxColors.brandEdge,
+              ? FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (isEnglish)
+                        wordPicture(text, size: 22, color: scheme.primary)
+                      else
+                        const Icon(
+                          Icons.translate,
+                          size: 20,
+                          color: LxColors.brandEdge,
+                        ),
+                      const SizedBox(height: 4),
+                      Text(
+                        text,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    const SizedBox(height: 4),
-                    Text(
-                      text,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    if (matched)
-                      const Icon(
-                        Icons.check_circle,
-                        size: 16,
-                        color: LxColors.correct,
-                      ),
-                  ],
+                      if (matched)
+                        const Icon(
+                          Icons.check_circle,
+                          size: 16,
+                          color: LxColors.correct,
+                        ),
+                    ],
+                  ),
                 )
               : const Center(
                   child: Icon(
