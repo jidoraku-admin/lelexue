@@ -29,7 +29,7 @@
   "readoutOf": "{label}：{v} mL",
   "checkVolume": "读好了，算体积",
   "volumeHit": "体积 V = V1 − V0 = {v} cm³",
-  "volumeMiss": "读数有点偏。视线要和凹液面最低处相平，再读一次。",
+  "volumeMiss": "读数有点偏。视线要和液面最低处相平，再读一次。",
   "volumeHint": "提示：V0 约在 {a}～{b} mL 之间，V1 约在 {c}～{d} mL 之间。",
   "needPut": "先把宝石放进量筒，再读 V1。",
   "goalDensity": "质量 {m} g，体积 {v} cm³。算一算密度 ρ = m ÷ V，单位 g/cm³，保留一位小数。",
