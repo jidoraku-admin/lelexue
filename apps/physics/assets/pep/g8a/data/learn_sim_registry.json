@@ -1,7 +1,26 @@
 {
  "texts": {
   "simPlaceholder": "这一课的动手演示正在重做，先看下一屏，学完照样可以去练习。",
-  "simLoadFailed": "演示读取失败，可直接看下一屏。"
+  "simLoadFailed": "演示读取失败，可直接看下一屏。",
+  "ch02_echo": "回声：声音遇到障碍物会反射回来。声音往返一趟，单程距离是总路程的一半。",
+  "ch02_noise": "控制噪声有三条途径：在声源处、在传播途径中、在人耳处。",
+  "ch02_soundproof_workshop": "选隔音材料：松软多孔的材料吸声好，坚硬光滑的表面反射声音。",
+  "ch02_vibration": "敲鼓时鼓面在振动，米粒被弹起；振动停止，发声也停止。",
+  "ch03_kitchen_workshop": "判断物态变化：先看变化前后各是什么状态，再看吸热还是放热。",
+  "ch03_sublimation": "碘受热直接由固态变成气态是升华，遇冷又直接变回固态是凝华，中间不经过液态。",
+  "ch03_thermometer": "温度计读数：玻璃泡全部浸入被测液体，待液柱稳定后读数，视线与液柱上表面相平。",
+  "ch04_dispersion": "白光经三棱镜分解成红、橙、黄、绿、蓝、靛、紫七色，这叫光的色散。",
+  "ch04_mirror_image_observation": "平面镜成像：像和物大小相等，像到镜面的距离等于物到镜面的距离，像是虚像。",
+  "ch04_reflection_observation": "光的反射：反射角等于入射角，入射光线、反射光线和法线在同一平面内。",
+  "ch04_refraction_observation": "光从空气斜射入水中时，传播方向发生偏折，折射角小于入射角。",
+  "ch04_straight_light": "光在同种均匀介质中沿直线传播，影子和小孔成像都是这样形成的。",
+  "ch05_eye": "近视眼成像在视网膜前，用凹透镜矫正；远视眼成像在视网膜后，用凸透镜矫正。",
+  "ch05_lens_concept": "凸透镜对光有会聚作用，凹透镜对光有发散作用。",
+  "ch05_lens_image_observation": "u>2f 成倒立缩小实像；u=2f 成倒立等大实像；f<u<2f 成倒立放大实像；u<f 成正立放大虚像。",
+  "ch05_telescope_workshop": "望远镜：物镜成缩小的实像，目镜把这个像再放大。",
+  "ch06_balance": "天平使用：放在水平台上，游码归零，调节平衡螺母使横梁平衡，左盘放物体、右盘放砝码。",
+  "ch06_density_application": "已知密度和体积求质量：m=ρV；已知密度和质量求体积：V=m/ρ。",
+  "ch06_density_observation": "同种物质质量与体积的比值不变，这个比值就是密度 ρ=m/V。"
  },
  "entries": [
   {
@@ -12,15 +31,17 @@
   },
   {
    "simId": "ch02_echo",
-   "pageKind": "ch02_pitch",
-   "dataFile": "ch02-pitch-observation.json",
-   "placeholder": false
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch02_echo"
   },
   {
    "simId": "ch02_noise",
-   "pageKind": "ch02_pitch",
-   "dataFile": "ch02-pitch-observation.json",
-   "placeholder": false
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch02_noise"
   },
   {
    "simId": "ch02_pitch_observation",
@@ -30,15 +51,17 @@
   },
   {
    "simId": "ch02_soundproof_workshop",
-   "pageKind": "ch02_workshop",
-   "dataFile": "ch02-workshop-soundproof.json",
-   "placeholder": true
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch02_soundproof_workshop"
   },
   {
    "simId": "ch02_vibration",
-   "pageKind": "ch02_pitch",
-   "dataFile": "ch02-pitch-observation.json",
-   "placeholder": false
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch02_vibration"
   },
   {
    "simId": "ch03_boiling_observation",
@@ -47,9 +70,10 @@
   },
   {
    "simId": "ch03_kitchen_workshop",
-   "pageKind": "ch03_workshop",
-   "dataFile": "ch03-workshop-kitchen.json",
-   "placeholder": true
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch03_kitchen_workshop"
   },
   {
    "simId": "ch03_melting_observation",
@@ -59,39 +83,45 @@
   },
   {
    "simId": "ch03_sublimation",
-   "pageKind": "ch03_melting",
-   "dataFile": "ch03-sublimation-concept.json",
-   "placeholder": false
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch03_sublimation"
   },
   {
    "simId": "ch03_thermometer",
-   "pageKind": "t3_gauge",
-   "dataFile": "t3_gauge_ruler.json",
-   "placeholder": true
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch03_thermometer"
   },
   {
    "simId": "ch04_dispersion",
-   "pageKind": "ch04_refraction",
-   "dataFile": "ch04-observation-refraction.json",
-   "placeholder": true
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch04_dispersion"
   },
   {
    "simId": "ch04_mirror_image_observation",
-   "pageKind": "ch04_mirror",
-   "dataFile": "ch04-observation-mirror-image.json",
-   "placeholder": true
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch04_mirror_image_observation"
   },
   {
    "simId": "ch04_reflection_observation",
-   "pageKind": "ch04_reflection",
-   "dataFile": "ch04-observation-reflection.json",
-   "placeholder": true
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch04_reflection_observation"
   },
   {
    "simId": "ch04_refraction_observation",
-   "pageKind": "ch04_refraction",
-   "dataFile": "ch04-observation-refraction.json",
-   "placeholder": true
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch04_refraction_observation"
   },
   {
    "simId": "ch04_straight_light",
@@ -100,45 +130,52 @@
   },
   {
    "simId": "ch05_eye",
-   "pageKind": "ch05_lens_image",
-   "dataFile": "ch05-observation-lens-image.json",
-   "placeholder": true
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch05_eye"
   },
   {
    "simId": "ch05_lens_concept",
-   "pageKind": "ch05_lens_image",
-   "dataFile": "ch05-observation-lens-image.json",
-   "placeholder": true
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch05_lens_concept"
   },
   {
    "simId": "ch05_lens_image_observation",
-   "pageKind": "ch05_lens_image",
-   "dataFile": "ch05-observation-lens-image.json",
-   "placeholder": true
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch05_lens_image_observation"
   },
   {
    "simId": "ch05_telescope_workshop",
-   "pageKind": "ch05_workshop",
-   "dataFile": "ch05-workshop-telescope.json",
-   "placeholder": true
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch05_telescope_workshop"
   },
   {
    "simId": "ch06_balance",
-   "pageKind": "t3_gauge",
-   "dataFile": "t3_gauge_ruler.json",
-   "placeholder": true
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch06_balance"
   },
   {
    "simId": "ch06_density_application",
-   "pageKind": "ch06_density",
-   "dataFile": "ch06-observation-density.json",
-   "placeholder": true
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch06_density_application"
   },
   {
    "simId": "ch06_density_observation",
-   "pageKind": "ch06_density",
-   "dataFile": "ch06-observation-density.json",
-   "placeholder": true
+   "pageKind": "static_note",
+   "dataFile": "-",
+   "placeholder": false,
+   "hintKey": "ch06_density_observation"
   }
  ]
 }

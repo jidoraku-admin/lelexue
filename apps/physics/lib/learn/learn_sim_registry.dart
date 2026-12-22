@@ -18,7 +18,7 @@ const Set<String> kLearnSimPageKinds = {
   'ch01_observation', 'ch02_pitch', 'ch02_workshop', 'ch03_melting',
   'ch03_boiling', 'ch03_workshop', 'ch04_straight', 'ch04_reflection',
   'ch04_mirror', 'ch04_refraction', 'ch05_lens_image', 'ch05_workshop',
-  'ch06_density', 't3_gauge', 't1_frame',
+  'ch06_density', 't3_gauge', 't1_frame', 'static_note',
 };
 
 /// 已有只读嵌入实现的 pageKind；其余登记项必须标 placeholder，随实现递减。
@@ -65,6 +65,9 @@ LearnSimRegistry parseLearnSimRegistry(String source) {
   final rawTexts = root['texts'];
   if (rawTexts is! Map) throw const FormatException('缺 texts');
   final texts = <String, String>{};
+  rawTexts.forEach((k, v) {
+    if (v is String && v.isNotEmpty) texts['$k'] = v;
+  });
   for (final k in learnSimTextKeys) {
     final v = rawTexts[k];
     if (v is! String || v.isEmpty) throw FormatException('缺文案键 $k');
@@ -135,6 +138,12 @@ class _LearnSimLoader extends StatelessWidget {
         final reg = snap.data;
         if (reg == null) return const Center(child: CircularProgressIndicator());
         final e = reg.find(simId);
+        if (e != null && e.pageKind == 'static_note') {
+          return LxEmptyState(
+            key: Key('learn-sim-$simId'),
+            message: reg.texts[e.hintKey] ?? reg.texts['simPlaceholder']!,
+          );
+        }
         if (e == null || !kLearnSimImplemented.contains(e.pageKind)) {
           return LxEmptyState(
             key: Key('learn-sim-$simId'),

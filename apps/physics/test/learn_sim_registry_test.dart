@@ -38,7 +38,8 @@ void main() {
   test('未实现的登记项都标 placeholder，个数设上限（随实现递减）', () {
     final reg = parseLearnSimRegistry(real);
     for (final e in reg.entries) {
-      if (!kLearnSimImplemented.contains(e.pageKind)) {
+      if (!kLearnSimImplemented.contains(e.pageKind) &&
+          e.pageKind != 'static_note') {
         expect(e.placeholder, isTrue, reason: e.simId);
       }
     }
@@ -67,6 +68,19 @@ void main() {
     expect(find.byKey(const Key('learn-sim-a')), findsOneWidget);
     expect(find.byType(LxEmptyState), findsOneWidget);
     expect(find.text('占位说明'), findsOneWidget);
+  });
+
+  test('PH-IN-48：错配项改为静态说明，每项都有自己的一句话', () {
+    final reg = parseLearnSimRegistry(real);
+    for (final id in [
+      'ch02_echo', 'ch02_noise', 'ch02_vibration', 'ch03_sublimation',
+      'ch04_dispersion', 'ch05_eye', 'ch05_lens_concept', 'ch06_balance',
+    ]) {
+      final e = reg.find(id)!;
+      expect(e.pageKind, 'static_note', reason: id);
+      expect(reg.texts[e.hintKey], isNotNull, reason: id);
+    }
+    expect(reg.entries.where((e) => e.placeholder), isEmpty);
   });
 
   testWidgets('未登记的 simId 同样显示说明', (t) async {
