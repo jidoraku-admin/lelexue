@@ -1305,6 +1305,141 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i854",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：用托盘天平称一杯水的质量，下面做法最合适的是？"
+   },
+   "options": [
+    {
+     "text": "把水直接倒在天平盘里"
+    },
+    {
+     "text": "先称空烧杯质量，再称烧杯和水的总质量，相减"
+    },
+    {
+     "text": "只称烧杯和水的总质量"
+    },
+    {
+     "text": "用手托着杯子放在盘上"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "液体不能直接放盘上。先称空烧杯，再称烧杯加水，两次质量之差就是水的质量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1 节（称液体、粉末状物体的方法；电子天平）（概括，不入库原文）；PH-IN-50 补 6-1.7；上线前须教研抽查",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i855",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：空烧杯质量 50 g，装入盐水后总质量 170 g，盐水的质量是多少？"
+   },
+   "options": [
+    {
+     "text": "50 g"
+    },
+    {
+     "text": "120 g"
+    },
+    {
+     "text": "170 g"
+    },
+    {
+     "text": "220 g"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "盐水质量等于总质量减去空烧杯质量：170 g − 50 g = 120 g。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1 节（称液体、粉末状物体的方法；电子天平）（概括，不入库原文）；PH-IN-50 补 6-1.7；上线前须教研抽查",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i856",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：用电子天平称粉末时，把空纸放上去后按“去皮（清零）”键，再倒粉末，显示的数字表示什么？"
+   },
+   "options": [
+    {
+     "text": "纸和粉末的总质量"
+    },
+    {
+     "text": "粉末的质量"
+    },
+    {
+     "text": "纸的质量"
+    },
+    {
+     "text": "天平的最大称量"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "去皮就是把纸的质量扣掉，之后显示的就是粉末本身的质量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 1 节（称液体、粉末状物体的方法；电子天平）（概括，不入库原文）；PH-IN-50 补 6-1.7；上线前须教研抽查",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
