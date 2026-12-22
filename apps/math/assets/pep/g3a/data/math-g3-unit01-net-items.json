@@ -1,0 +1,1146 @@
+{
+ "_meta": {
+  "format": "question-model v1，itemType=math.build，variant=net",
+  "subject": "math",
+  "unit": "第 1 单元 3 课 长方体纸盒的展开",
+  "note": "MA-61 R6 展开图折叠；原创；status=draft"
+ },
+ "groupSize": 5,
+ "items": [
+  {
+   "id": "math.g3.v1.u01.n001",
+   "itemType": "math.build",
+   "variant": "net",
+   "knowledgePoint": "math.g3.v1.u01.k006",
+   "solid": "cuboid",
+   "prompt": "这是一张十字形（1-4-1）展开图，下面的面片已经固定。把其余 5 片放到盒子对应的面上，折成盒。",
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": "长×高"
+    },
+    {
+     "id": "p2",
+     "shape": "长×宽"
+    },
+    {
+     "id": "p3",
+     "shape": "宽×高"
+    },
+    {
+     "id": "p4",
+     "shape": "长×宽"
+    },
+    {
+     "id": "p5",
+     "shape": "宽×高"
+    },
+    {
+     "id": "p6",
+     "shape": "长×高"
+    }
+   ],
+   "layout": [
+    {
+     "piece": "p1",
+     "row": 0,
+     "col": 1
+    },
+    {
+     "piece": "p2",
+     "row": 1,
+     "col": 0
+    },
+    {
+     "piece": "p3",
+     "row": 1,
+     "col": 1
+    },
+    {
+     "piece": "p4",
+     "row": 1,
+     "col": 2
+    },
+    {
+     "piece": "p5",
+     "row": 1,
+     "col": 3
+    },
+    {
+     "piece": "p6",
+     "row": 2,
+     "col": 1
+    }
+   ],
+   "foldable": true,
+   "fixedPiece": "p2",
+   "faces": {
+    "p1": "back",
+    "p2": "bottom",
+    "p3": "right",
+    "p4": "top",
+    "p5": "left",
+    "p6": "front"
+   },
+   "adjacency": {
+    "top": [
+     "front",
+     "back",
+     "left",
+     "right"
+    ],
+    "bottom": [
+     "front",
+     "back",
+     "left",
+     "right"
+    ],
+    "front": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "back": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "left": [
+     "top",
+     "bottom",
+     "front",
+     "back"
+    ],
+    "right": [
+     "top",
+     "bottom",
+     "front",
+     "back"
+    ]
+   },
+   "equivalentPlacements": [
+    {
+     "p1": "front",
+     "p2": "bottom",
+     "p3": "right",
+     "p4": "top",
+     "p5": "left",
+     "p6": "back"
+    },
+    {
+     "p1": "back",
+     "p2": "bottom",
+     "p3": "left",
+     "p4": "top",
+     "p5": "right",
+     "p6": "front"
+    }
+   ],
+   "hint": "先看每个面和哪几个面挨着，对着的两个面形状一样。"
+  },
+  {
+   "id": "math.g3.v1.u01.n002",
+   "itemType": "math.build",
+   "variant": "net",
+   "knowledgePoint": "math.g3.v1.u01.k006",
+   "solid": "cuboid",
+   "prompt": "这是一张上下错开的一排四个（1-4-1）展开图，下面的面片已经固定。把其余 5 片放到盒子对应的面上，折成盒。",
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": "长×高"
+    },
+    {
+     "id": "p2",
+     "shape": "长×宽"
+    },
+    {
+     "id": "p3",
+     "shape": "宽×高"
+    },
+    {
+     "id": "p4",
+     "shape": "长×宽"
+    },
+    {
+     "id": "p5",
+     "shape": "宽×高"
+    },
+    {
+     "id": "p6",
+     "shape": "长×高"
+    }
+   ],
+   "layout": [
+    {
+     "piece": "p1",
+     "row": 0,
+     "col": 0
+    },
+    {
+     "piece": "p2",
+     "row": 1,
+     "col": 0
+    },
+    {
+     "piece": "p3",
+     "row": 1,
+     "col": 1
+    },
+    {
+     "piece": "p4",
+     "row": 1,
+     "col": 2
+    },
+    {
+     "piece": "p5",
+     "row": 1,
+     "col": 3
+    },
+    {
+     "piece": "p6",
+     "row": 2,
+     "col": 3
+    }
+   ],
+   "foldable": true,
+   "fixedPiece": "p2",
+   "faces": {
+    "p1": "back",
+    "p2": "bottom",
+    "p3": "right",
+    "p4": "top",
+    "p5": "left",
+    "p6": "front"
+   },
+   "adjacency": {
+    "top": [
+     "front",
+     "back",
+     "left",
+     "right"
+    ],
+    "bottom": [
+     "front",
+     "back",
+     "left",
+     "right"
+    ],
+    "front": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "back": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "left": [
+     "top",
+     "bottom",
+     "front",
+     "back"
+    ],
+    "right": [
+     "top",
+     "bottom",
+     "front",
+     "back"
+    ]
+   },
+   "equivalentPlacements": [
+    {
+     "p1": "front",
+     "p2": "bottom",
+     "p3": "right",
+     "p4": "top",
+     "p5": "left",
+     "p6": "back"
+    },
+    {
+     "p1": "back",
+     "p2": "bottom",
+     "p3": "left",
+     "p4": "top",
+     "p5": "right",
+     "p6": "front"
+    }
+   ],
+   "hint": "先看每个面和哪几个面挨着，对着的两个面形状一样。"
+  },
+  {
+   "id": "math.g3.v1.u01.n003",
+   "itemType": "math.build",
+   "variant": "net",
+   "knowledgePoint": "math.g3.v1.u01.k006",
+   "solid": "cuboid",
+   "prompt": "这是一张上下同侧的一排四个（1-4-1）展开图，下面的面片已经固定。把其余 5 片放到盒子对应的面上，折成盒。",
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": "长×高"
+    },
+    {
+     "id": "p2",
+     "shape": "长×宽"
+    },
+    {
+     "id": "p3",
+     "shape": "宽×高"
+    },
+    {
+     "id": "p4",
+     "shape": "长×宽"
+    },
+    {
+     "id": "p5",
+     "shape": "宽×高"
+    },
+    {
+     "id": "p6",
+     "shape": "长×高"
+    }
+   ],
+   "layout": [
+    {
+     "piece": "p1",
+     "row": 0,
+     "col": 2
+    },
+    {
+     "piece": "p2",
+     "row": 1,
+     "col": 0
+    },
+    {
+     "piece": "p3",
+     "row": 1,
+     "col": 1
+    },
+    {
+     "piece": "p4",
+     "row": 1,
+     "col": 2
+    },
+    {
+     "piece": "p5",
+     "row": 1,
+     "col": 3
+    },
+    {
+     "piece": "p6",
+     "row": 2,
+     "col": 0
+    }
+   ],
+   "foldable": true,
+   "fixedPiece": "p2",
+   "faces": {
+    "p1": "back",
+    "p2": "bottom",
+    "p3": "right",
+    "p4": "top",
+    "p5": "left",
+    "p6": "front"
+   },
+   "adjacency": {
+    "top": [
+     "front",
+     "back",
+     "left",
+     "right"
+    ],
+    "bottom": [
+     "front",
+     "back",
+     "left",
+     "right"
+    ],
+    "front": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "back": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "left": [
+     "top",
+     "bottom",
+     "front",
+     "back"
+    ],
+    "right": [
+     "top",
+     "bottom",
+     "front",
+     "back"
+    ]
+   },
+   "equivalentPlacements": [
+    {
+     "p1": "front",
+     "p2": "bottom",
+     "p3": "right",
+     "p4": "top",
+     "p5": "left",
+     "p6": "back"
+    },
+    {
+     "p1": "back",
+     "p2": "bottom",
+     "p3": "left",
+     "p4": "top",
+     "p5": "right",
+     "p6": "front"
+    }
+   ],
+   "hint": "先看每个面和哪几个面挨着，对着的两个面形状一样。"
+  },
+  {
+   "id": "math.g3.v1.u01.n004",
+   "itemType": "math.build",
+   "variant": "net",
+   "knowledgePoint": "math.g3.v1.u01.k006",
+   "solid": "cuboid",
+   "prompt": "这是一张楼梯形（2-3-1）展开图，下面的面片已经固定。把其余 5 片放到盒子对应的面上，折成盒。",
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": "宽×高"
+    },
+    {
+     "id": "p2",
+     "shape": "长×高"
+    },
+    {
+     "id": "p3",
+     "shape": "长×宽"
+    },
+    {
+     "id": "p4",
+     "shape": "宽×高"
+    },
+    {
+     "id": "p5",
+     "shape": "长×宽"
+    },
+    {
+     "id": "p6",
+     "shape": "长×高"
+    }
+   ],
+   "layout": [
+    {
+     "piece": "p1",
+     "row": 0,
+     "col": 0
+    },
+    {
+     "piece": "p2",
+     "row": 0,
+     "col": 1
+    },
+    {
+     "piece": "p3",
+     "row": 1,
+     "col": 1
+    },
+    {
+     "piece": "p4",
+     "row": 1,
+     "col": 2
+    },
+    {
+     "piece": "p5",
+     "row": 1,
+     "col": 3
+    },
+    {
+     "piece": "p6",
+     "row": 2,
+     "col": 3
+    }
+   ],
+   "foldable": true,
+   "fixedPiece": "p3",
+   "faces": {
+    "p1": "left",
+    "p2": "back",
+    "p3": "bottom",
+    "p4": "right",
+    "p5": "top",
+    "p6": "front"
+   },
+   "adjacency": {
+    "top": [
+     "front",
+     "back",
+     "left",
+     "right"
+    ],
+    "bottom": [
+     "front",
+     "back",
+     "left",
+     "right"
+    ],
+    "front": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "back": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "left": [
+     "top",
+     "bottom",
+     "front",
+     "back"
+    ],
+    "right": [
+     "top",
+     "bottom",
+     "front",
+     "back"
+    ]
+   },
+   "equivalentPlacements": [
+    {
+     "p1": "left",
+     "p2": "front",
+     "p3": "bottom",
+     "p4": "right",
+     "p5": "top",
+     "p6": "back"
+    },
+    {
+     "p1": "right",
+     "p2": "back",
+     "p3": "bottom",
+     "p4": "left",
+     "p5": "top",
+     "p6": "front"
+    }
+   ],
+   "hint": "先看每个面和哪几个面挨着，对着的两个面形状一样。"
+  },
+  {
+   "id": "math.g3.v1.u01.n005",
+   "itemType": "math.build",
+   "variant": "net",
+   "knowledgePoint": "math.g3.v1.u01.k006",
+   "solid": "cuboid",
+   "prompt": "这是一张阶梯形（2-2-2）展开图，下面的面片已经固定。把其余 5 片放到盒子对应的面上，折成盒。",
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": "宽×高"
+    },
+    {
+     "id": "p2",
+     "shape": "长×宽"
+    },
+    {
+     "id": "p3",
+     "shape": "长×高"
+    },
+    {
+     "id": "p4",
+     "shape": "宽×高"
+    },
+    {
+     "id": "p5",
+     "shape": "长×宽"
+    },
+    {
+     "id": "p6",
+     "shape": "长×高"
+    }
+   ],
+   "layout": [
+    {
+     "piece": "p1",
+     "row": 0,
+     "col": 0
+    },
+    {
+     "piece": "p2",
+     "row": 0,
+     "col": 1
+    },
+    {
+     "piece": "p3",
+     "row": 1,
+     "col": 1
+    },
+    {
+     "piece": "p4",
+     "row": 1,
+     "col": 2
+    },
+    {
+     "piece": "p5",
+     "row": 2,
+     "col": 2
+    },
+    {
+     "piece": "p6",
+     "row": 2,
+     "col": 3
+    }
+   ],
+   "foldable": true,
+   "fixedPiece": "p2",
+   "faces": {
+    "p1": "left",
+    "p2": "bottom",
+    "p3": "front",
+    "p4": "right",
+    "p5": "top",
+    "p6": "back"
+   },
+   "adjacency": {
+    "top": [
+     "front",
+     "back",
+     "left",
+     "right"
+    ],
+    "bottom": [
+     "front",
+     "back",
+     "left",
+     "right"
+    ],
+    "front": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "back": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "left": [
+     "top",
+     "bottom",
+     "front",
+     "back"
+    ],
+    "right": [
+     "top",
+     "bottom",
+     "front",
+     "back"
+    ]
+   },
+   "equivalentPlacements": [
+    {
+     "p1": "left",
+     "p2": "bottom",
+     "p3": "back",
+     "p4": "right",
+     "p5": "top",
+     "p6": "front"
+    },
+    {
+     "p1": "right",
+     "p2": "bottom",
+     "p3": "front",
+     "p4": "left",
+     "p5": "top",
+     "p6": "back"
+    }
+   ],
+   "hint": "先看每个面和哪几个面挨着，对着的两个面形状一样。"
+  },
+  {
+   "id": "math.g3.v1.u01.n006",
+   "itemType": "math.build",
+   "variant": "net",
+   "knowledgePoint": "math.g3.v1.u01.k006",
+   "solid": "cuboid",
+   "prompt": "这是一张两排三个（3-3）展开图，下面的面片已经固定。把其余 5 片放到盒子对应的面上，折成盒。",
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": "长×宽"
+    },
+    {
+     "id": "p2",
+     "shape": "宽×高"
+    },
+    {
+     "id": "p3",
+     "shape": "长×宽"
+    },
+    {
+     "id": "p4",
+     "shape": "长×高"
+    },
+    {
+     "id": "p5",
+     "shape": "宽×高"
+    },
+    {
+     "id": "p6",
+     "shape": "长×高"
+    }
+   ],
+   "layout": [
+    {
+     "piece": "p1",
+     "row": 0,
+     "col": 0
+    },
+    {
+     "piece": "p2",
+     "row": 0,
+     "col": 1
+    },
+    {
+     "piece": "p3",
+     "row": 0,
+     "col": 2
+    },
+    {
+     "piece": "p4",
+     "row": 1,
+     "col": 2
+    },
+    {
+     "piece": "p5",
+     "row": 1,
+     "col": 3
+    },
+    {
+     "piece": "p6",
+     "row": 1,
+     "col": 4
+    }
+   ],
+   "foldable": true,
+   "fixedPiece": "p1",
+   "faces": {
+    "p1": "bottom",
+    "p2": "right",
+    "p3": "top",
+    "p4": "front",
+    "p5": "left",
+    "p6": "back"
+   },
+   "adjacency": {
+    "top": [
+     "front",
+     "back",
+     "left",
+     "right"
+    ],
+    "bottom": [
+     "front",
+     "back",
+     "left",
+     "right"
+    ],
+    "front": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "back": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "left": [
+     "top",
+     "bottom",
+     "front",
+     "back"
+    ],
+    "right": [
+     "top",
+     "bottom",
+     "front",
+     "back"
+    ]
+   },
+   "equivalentPlacements": [
+    {
+     "p1": "bottom",
+     "p2": "right",
+     "p3": "top",
+     "p4": "back",
+     "p5": "left",
+     "p6": "front"
+    },
+    {
+     "p1": "bottom",
+     "p2": "left",
+     "p3": "top",
+     "p4": "front",
+     "p5": "right",
+     "p6": "back"
+    }
+   ],
+   "hint": "先看每个面和哪几个面挨着，对着的两个面形状一样。"
+  },
+  {
+   "id": "math.g3.v1.u01.n007",
+   "itemType": "math.build",
+   "variant": "net",
+   "knowledgePoint": "math.g3.v1.u01.k006",
+   "solid": "cube",
+   "prompt": "这是一张十字形（正方体）展开图，下面的面片已经固定。把其余 5 片放到盒子对应的面上，折成盒。",
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": "正方形"
+    },
+    {
+     "id": "p2",
+     "shape": "正方形"
+    },
+    {
+     "id": "p3",
+     "shape": "正方形"
+    },
+    {
+     "id": "p4",
+     "shape": "正方形"
+    },
+    {
+     "id": "p5",
+     "shape": "正方形"
+    },
+    {
+     "id": "p6",
+     "shape": "正方形"
+    }
+   ],
+   "layout": [
+    {
+     "piece": "p1",
+     "row": 0,
+     "col": 1
+    },
+    {
+     "piece": "p2",
+     "row": 1,
+     "col": 0
+    },
+    {
+     "piece": "p3",
+     "row": 1,
+     "col": 1
+    },
+    {
+     "piece": "p4",
+     "row": 1,
+     "col": 2
+    },
+    {
+     "piece": "p5",
+     "row": 1,
+     "col": 3
+    },
+    {
+     "piece": "p6",
+     "row": 2,
+     "col": 1
+    }
+   ],
+   "foldable": true,
+   "fixedPiece": "p3",
+   "faces": {
+    "p1": "back",
+    "p2": "left",
+    "p3": "bottom",
+    "p4": "right",
+    "p5": "top",
+    "p6": "front"
+   },
+   "adjacency": {
+    "top": [
+     "front",
+     "back",
+     "left",
+     "right"
+    ],
+    "bottom": [
+     "front",
+     "back",
+     "left",
+     "right"
+    ],
+    "front": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "back": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "left": [
+     "top",
+     "bottom",
+     "front",
+     "back"
+    ],
+    "right": [
+     "top",
+     "bottom",
+     "front",
+     "back"
+    ]
+   },
+   "equivalentPlacements": [
+    {
+     "p1": "front",
+     "p2": "left",
+     "p3": "bottom",
+     "p4": "right",
+     "p5": "top",
+     "p6": "back"
+    },
+    {
+     "p1": "back",
+     "p2": "right",
+     "p3": "bottom",
+     "p4": "left",
+     "p5": "top",
+     "p6": "front"
+    }
+   ],
+   "hint": "先看每个面和哪几个面挨着，对着的两个面形状一样。"
+  },
+  {
+   "id": "math.g3.v1.u01.n008",
+   "itemType": "math.build",
+   "variant": "net",
+   "knowledgePoint": "math.g3.v1.u01.k006",
+   "solid": "cuboid",
+   "prompt": "这是一张田字形展开图。动手折一折，它能折成盒吗？折不成就点「折不成盒」。",
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": "长方形"
+    },
+    {
+     "id": "p2",
+     "shape": "长方形"
+    },
+    {
+     "id": "p3",
+     "shape": "长方形"
+    },
+    {
+     "id": "p4",
+     "shape": "长方形"
+    },
+    {
+     "id": "p5",
+     "shape": "长方形"
+    },
+    {
+     "id": "p6",
+     "shape": "长方形"
+    }
+   ],
+   "layout": [
+    {
+     "piece": "p1",
+     "row": 0,
+     "col": 0
+    },
+    {
+     "piece": "p2",
+     "row": 0,
+     "col": 1
+    },
+    {
+     "piece": "p3",
+     "row": 1,
+     "col": 0
+    },
+    {
+     "piece": "p4",
+     "row": 1,
+     "col": 1
+    },
+    {
+     "piece": "p5",
+     "row": 2,
+     "col": 0
+    },
+    {
+     "piece": "p6",
+     "row": 3,
+     "col": 0
+    }
+   ],
+   "foldable": false,
+   "hint": "想一想：折的时候有没有两个面叠到同一个位置？"
+  },
+  {
+   "id": "math.g3.v1.u01.n009",
+   "itemType": "math.build",
+   "variant": "net",
+   "knowledgePoint": "math.g3.v1.u01.k006",
+   "solid": "cuboid",
+   "prompt": "这是一张一排五个展开图。动手折一折，它能折成盒吗？折不成就点「折不成盒」。",
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": "长方形"
+    },
+    {
+     "id": "p2",
+     "shape": "长方形"
+    },
+    {
+     "id": "p3",
+     "shape": "长方形"
+    },
+    {
+     "id": "p4",
+     "shape": "长方形"
+    },
+    {
+     "id": "p5",
+     "shape": "长方形"
+    },
+    {
+     "id": "p6",
+     "shape": "长方形"
+    }
+   ],
+   "layout": [
+    {
+     "piece": "p1",
+     "row": 0,
+     "col": 0
+    },
+    {
+     "piece": "p2",
+     "row": 1,
+     "col": 0
+    },
+    {
+     "piece": "p3",
+     "row": 1,
+     "col": 1
+    },
+    {
+     "piece": "p4",
+     "row": 1,
+     "col": 2
+    },
+    {
+     "piece": "p5",
+     "row": 1,
+     "col": 3
+    },
+    {
+     "piece": "p6",
+     "row": 1,
+     "col": 4
+    }
+   ],
+   "foldable": false,
+   "hint": "想一想：折的时候有没有两个面叠到同一个位置？"
+  },
+  {
+   "id": "math.g3.v1.u01.n010",
+   "itemType": "math.build",
+   "variant": "net",
+   "knowledgePoint": "math.g3.v1.u01.k006",
+   "solid": "cuboid",
+   "prompt": "这是一张上面挤两片展开图。动手折一折，它能折成盒吗？折不成就点「折不成盒」。",
+   "pieces": [
+    {
+     "id": "p1",
+     "shape": "长方形"
+    },
+    {
+     "id": "p2",
+     "shape": "长方形"
+    },
+    {
+     "id": "p3",
+     "shape": "长方形"
+    },
+    {
+     "id": "p4",
+     "shape": "长方形"
+    },
+    {
+     "id": "p5",
+     "shape": "长方形"
+    },
+    {
+     "id": "p6",
+     "shape": "长方形"
+    }
+   ],
+   "layout": [
+    {
+     "piece": "p1",
+     "row": 0,
+     "col": 0
+    },
+    {
+     "piece": "p2",
+     "row": 0,
+     "col": 1
+    },
+    {
+     "piece": "p3",
+     "row": 1,
+     "col": 0
+    },
+    {
+     "piece": "p4",
+     "row": 1,
+     "col": 1
+    },
+    {
+     "piece": "p5",
+     "row": 1,
+     "col": 2
+    },
+    {
+     "piece": "p6",
+     "row": 1,
+     "col": 3
+    }
+   ],
+   "foldable": false,
+   "hint": "想一想：折的时候有没有两个面叠到同一个位置？"
+  }
+ ]
+}
