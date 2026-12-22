@@ -61,6 +61,15 @@ import 'p4_frame_page.dart';
 import 'review/review_loader.dart';
 import 'growth/growth.dart';
 import 'data/server_sync.dart';
+import 'templates/t1_param/frame_window_page.dart';
+import 'templates/t1_param/pitch_console_page.dart';
+import 'templates/t1_param/speed_track_page.dart';
+import 'templates/t2_light/camera_studio_page.dart';
+import 'templates/t2_light/t2_light_page.dart';
+import 'templates/t3_gauge/t3_gauge_page.dart';
+import 'templates/t4_curve/state_conveyor_page.dart';
+import 'templates/t4_curve/t4_curve_page.dart';
+import 'templates/t6_weigh/t6_weigh_page.dart';
 import 'learn/knowledge_album_page.dart';
 import 'learn/learn_data.dart';
 import 'lamp/lamp_texts.dart';
@@ -1001,6 +1010,16 @@ class _Ch01ObservationLoader extends StatelessWidget {
 /// 页面注册表（PH-IN-21）：目录 steps 里的 `page` 编码 → 页面构造器。
 /// 目录只写编码与标题，页面类型在这里登记；新增册不改此处，只有新增页面类型才登记。
 final Map<String, Widget Function()> _pageRegistry = {
+  // 第二轮重做游戏（PH-IN-39）：先登记页面编码，目录接线另行排期。
+  't1_speed_track': () => const SpeedTrackPage(),
+  't1_frame_window': () => const FrameWindowPage(),
+  't1_pitch_console': () => const PitchConsolePage(),
+  't2_light_path': () => const T2LightPathPage(),
+  't2_camera_studio': () => const CameraStudioPage(),
+  't3_gauge': () => const T3GaugePage(),
+  't4_curve': () => const T4CurvePage(),
+  't4_state_conveyor': () => const StateConveyorPage(),
+  't6_weigh': () => const T6WeighPage(),
   'ch01_lab_puzzle': () => const Ch01LabPuzzlePage(),
   'ch01_observation': () => const _Ch01ObservationLoader(),
   'ch02_pitch_observation': () => const Ch02PitchObservationPage(),
