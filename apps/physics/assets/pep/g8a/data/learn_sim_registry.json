@@ -55,12 +55,11 @@
   {
    "simId": "ch03_melting_observation",
    "pageKind": "ch03_melting",
-   "dataFile": "ch03-melting-observation.json",
-   "placeholder": true
+   "dataFile": "ch03-melting-observation.json"
   },
   {
    "simId": "ch03_sublimation",
-   "pageKind": "ch03_melting",
+   "pageKind": "ch03_sublimation",
    "dataFile": "ch03-sublimation-concept.json",
    "placeholder": true
   },
