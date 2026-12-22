@@ -27,7 +27,8 @@
        ],
        "study": {
         "Hello": [
-         "u1-a"
+         "u1-a",
+         "u1-c"
         ],
         "Hi": [
          "u1-a",
@@ -280,6 +281,9 @@
         "good"
        ],
        "study": {
+        "say": [
+         "u1-c"
+        ],
         "friend": [
          "u1-c"
         ],
@@ -288,12 +292,19 @@
         ]
        },
        "practice": {
+        "say": [
+         "english.g3.pep.u01.ch017",
+         "english.g3.pep.u01.ch018",
+         "english.g3.pep.u01.cd007"
+        ],
         "friend": [
          "english.g3.pep.u01.ch013",
+         "english.g3.pep.u01.ch018",
          "english.g3.pep.u01.cd004"
         ],
         "good": [
          "english.g3.pep.u01.ch013",
+         "english.g3.pep.u01.ch018",
          "english.g3.pep.u01.lc006"
         ]
        },
