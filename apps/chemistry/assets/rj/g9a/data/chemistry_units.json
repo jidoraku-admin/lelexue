@@ -260,6 +260,16 @@
       ],
       "experiments": [
         {
+          "id": "U5-X5-1-a",
+          "kind": "prediction",
+          "label": "实验 5-1 现象预测"
+        },
+        {
+          "id": "U5-X5-2-a",
+          "kind": "prediction",
+          "label": "实验 5-2 现象预测"
+        },
+        {
           "id": "chemistry.g9.v1.u05.build.001",
           "kind": "build",
           "label": "搭建"

@@ -3,7 +3,7 @@
     "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
     "subject": "math",
     "unit": "第 7 单元 复习与关联（人教版三年级上册，书页 92–103）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；13 个知识点，每点 6 题（k010 另含「观察物体与展开图」复习 4 题），共 82 题，不依赖图片"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；13 个知识点，每点 6 题（k010 另含「观察物体与展开图」复习 4 题），共 90 题（MA-78 补 8 题：k013 线段图、综合题、估一估连一连 6 题，k010 圆规作线段与画角 2 题），不依赖图片"
   },
   "items": [
     {
@@ -3687,6 +3687,366 @@
       },
       "explanation": {
         "text": "正方体相对的两个面，在展开图里中间总隔着别的面，不会紧挨。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i083",
+      "legacyId": "math.g3.v1.u07.i083",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "画线段图表示「小红有 15 张卡片，小明的张数是小红的 3 倍」，小明那一段应该画成多长？"
+      },
+      "options": [
+        {
+          "text": "和小红那一段一样长"
+        },
+        {
+          "text": "是小红那一段的 3 倍长"
+        },
+        {
+          "text": "比小红那一段短"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：几倍就把一份数画几份。"
+      },
+      "explanation": {
+        "text": "小明是小红的 3 倍，线段图里小明那段画成小红那段的 3 倍长，再列 15 × 3 = 45。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i084",
+      "legacyId": "math.g3.v1.u07.i084",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "线段图上，上面一条线段表示 24，下面一条分成相同的 4 段，要求每段是多少。这一步该怎么列式？"
+      },
+      "options": [
+        {
+          "text": "24 × 4"
+        },
+        {
+          "text": "24 ÷ 4"
+        },
+        {
+          "text": "24 + 4"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：把总数平均分成 4 段。"
+      },
+      "explanation": {
+        "text": "总数平均分成 4 段求每段，用除法：24 ÷ 4 = 6。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i085",
+      "legacyId": "math.g3.v1.u07.i085",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 3,
+      "stem": {
+        "text": "一架飞机上有 120 名乘客，其中成人 85 人，其余是儿童。要求儿童有多少人，先想哪个数量关系？"
+      },
+      "options": [
+        {
+          "text": "总人数 − 成人数 = 儿童数"
+        },
+        {
+          "text": "总人数 + 成人数 = 儿童数"
+        },
+        {
+          "text": "成人数 × 儿童数 = 总人数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：总数里去掉一部分，剩下另一部分。"
+      },
+      "explanation": {
+        "text": "儿童数 = 总人数 − 成人数 = 120 − 85 = 35（人）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i086",
+      "legacyId": "math.g3.v1.u07.i086",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 3,
+      "stem": {
+        "text": "一架客机能坐 180 人，现有 4 架这样的客机，每架已订出 150 个座位。一共还剩多少个座位没订？合适的列式是："
+      },
+      "options": [
+        {
+          "text": "(180 − 150) × 4"
+        },
+        {
+          "text": "180 × 4 − 150"
+        },
+        {
+          "text": "180 + 150 × 4"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：先求每架剩几个，再乘架数。"
+      },
+      "explanation": {
+        "text": "每架剩 180 − 150 = 30 个，4 架共 30 × 4 = 120 个。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i087",
+      "legacyId": "math.g3.v1.u07.i087",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "估一估连一连：298 + 403 的结果最接近哪个数？先把两个加数各看成整百数再估。"
+      },
+      "options": [
+        {
+          "text": "约 700"
+        },
+        {
+          "text": "约 600"
+        },
+        {
+          "text": "约 900"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：298 接近 300，403 接近 400。"
+      },
+      "explanation": {
+        "text": "298 ≈ 300，403 ≈ 400，300 + 400 = 700，所以约是 700。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i088",
+      "legacyId": "math.g3.v1.u07.i088",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k013"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "估一估连一连：39 × 5 的结果最接近下面哪一个数？"
+      },
+      "options": [
+        {
+          "text": "约 200"
+        },
+        {
+          "text": "约 150"
+        },
+        {
+          "text": "约 400"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：把 39 看成 40。"
+      },
+      "explanation": {
+        "text": "39 ≈ 40，40 × 5 = 200，所以约是 200。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i089",
+      "legacyId": "math.g3.v1.u07.i089",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "用圆规画一条线段，使它的长度是 2 厘米长线段的 3 倍。圆规应怎样做？"
+      },
+      "options": [
+        {
+          "text": "在直线上连着量取 3 次 2 厘米的长度"
+        },
+        {
+          "text": "只量取 1 次 2 厘米后加粗"
+        },
+        {
+          "text": "把圆规张开 3 厘米画一个圆"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：一次量 2 厘米，连着量 3 次。"
+      },
+      "explanation": {
+        "text": "圆规张开 2 厘米，在直线上依次截取 3 次，总长就是 2 × 3 = 6 厘米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 7 单元 复习与关联（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u07.i090",
+      "legacyId": "math.g3.v1.u07.i090",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u07",
+      "knowledgePoints": [
+        "math.g3.v1.u07.k010"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "画角时，先画一条射线，再沿三角尺的直角边画另一条射线，得到的是什么角？"
+      },
+      "options": [
+        {
+          "text": "直角"
+        },
+        {
+          "text": "锐角"
+        },
+        {
+          "text": "钝角"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：三角尺上有一个直角。"
+      },
+      "explanation": {
+        "text": "沿三角尺直角边画出的两条射线组成直角；比直角小的是锐角，比直角大的是钝角。"
       },
       "source": {
         "origin": "original",
