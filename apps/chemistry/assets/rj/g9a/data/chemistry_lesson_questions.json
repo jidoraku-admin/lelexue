@@ -4651,6 +4651,202 @@
       "explanation": "燃烧需同时满足三个条件。"
     },
     {
+      "id": "lq-u05-l1-c50-01",
+      "lesson": "u05.l1",
+      "knowledgePointId": "chemistry.g9.v1.u05.k001",
+      "level": 2,
+      "prompt": "拉瓦锡把氧化汞加热分解，分别称量反应前后的质量，发现？",
+      "options": [
+        "总质量不变",
+        "总质量变大",
+        "总质量变小"
+      ],
+      "answerIndex": 0,
+      "explanation": "密闭加热前后总质量相等，说明质量守恒。"
+    },
+    {
+      "id": "lq-u05-l1-c50-02",
+      "lesson": "u05.l1",
+      "knowledgePointId": "chemistry.g9.v1.u05.k001",
+      "level": 2,
+      "prompt": "质量守恒定律的发现过程说明了什么？",
+      "options": [
+        "科学结论需要定量实验的证据",
+        "质量会随反应凭空消失",
+        "化学反应不遵守任何规律"
+      ],
+      "answerIndex": 0,
+      "explanation": "多位科学家的定量实验推动了该定律的发现。"
+    },
+    {
+      "id": "lq-u06-l1-c50-01",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "level": 2,
+      "prompt": "下列物质中，常用于吸附色素和异味的是？",
+      "options": [
+        "活性炭",
+        "焦炭",
+        "炭黑"
+      ],
+      "answerIndex": 0,
+      "explanation": "活性炭疏松多孔，吸附能力强。"
+    },
+    {
+      "id": "lq-u06-l1-c50-02",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k002",
+      "level": 2,
+      "prompt": "焦炭在工业上的主要用途是？",
+      "options": [
+        "冶炼金属",
+        "制作铅笔芯",
+        "做橡胶填料"
+      ],
+      "answerIndex": 0,
+      "explanation": "焦炭具有还原性，用于冶金。"
+    },
+    {
+      "id": "lq-u06-l2-c50-01",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k007",
+      "level": 2,
+      "prompt": "二氧化碳与水反应生成的碳酸，受热时会？",
+      "options": [
+        "分解放出二氧化碳",
+        "变得更稳定",
+        "生成氧气"
+      ],
+      "answerIndex": 0,
+      "explanation": "碳酸不稳定，受热容易分解。"
+    },
+    {
+      "id": "lq-u06-l2-c50-02",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k007",
+      "level": 2,
+      "prompt": "加热通入二氧化碳后变红的紫色石蕊溶液，现象是？",
+      "options": [
+        "红色褪去，重新变紫",
+        "红色加深",
+        "变为蓝色"
+      ],
+      "answerIndex": 0,
+      "explanation": "碳酸分解后溶液不再显酸性。"
+    },
+    {
+      "id": "lq-u06-l2-c50-03",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "level": 2,
+      "prompt": "二氧化碳浓度过高会使人窒息，主要原因是？",
+      "options": [
+        "二氧化碳不能供给呼吸",
+        "二氧化碳有剧毒",
+        "二氧化碳有腐蚀性"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化碳本身无毒，但不能供给呼吸。"
+    },
+    {
+      "id": "lq-u06-l2-c50-04",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "level": 2,
+      "prompt": "进入久未开启的菜窖前，应先做灯火实验，目的是检验？",
+      "options": [
+        "二氧化碳浓度是否过高",
+        "氧气是否过多",
+        "窖内是否有氢气"
+      ],
+      "answerIndex": 0,
+      "explanation": "灯火熄灭说明二氧化碳多、氧气少。"
+    },
+    {
+      "id": "lq-u06-l2-c50-05",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k006",
+      "level": 2,
+      "prompt": "二氧化碳捕集、利用与封存的主要目的是？",
+      "options": [
+        "减少排放，缓解温室效应",
+        "增加空气中氧气",
+        "制造干冰降雨"
+      ],
+      "answerIndex": 0,
+      "explanation": "该技术用于减少二氧化碳排放。"
+    },
+    {
+      "id": "lq-u06-l2-c50-06",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k006",
+      "level": 2,
+      "prompt": "下列属于二氧化碳“利用”的是？",
+      "options": [
+        "制干冰、做化工原料",
+        "直接排入大气",
+        "用于煤炭燃烧"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化碳可作化工原料、制干冰等。"
+    },
+    {
+      "id": "lq-u06-l3-c50-01",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 2,
+      "prompt": "设计制取气体的装置时，选择发生装置的依据是？",
+      "options": [
+        "反应物状态和反应条件",
+        "气体的颜色",
+        "气体的相对分子质量大小"
+      ],
+      "answerIndex": 0,
+      "explanation": "依据反应物状态和反应条件选发生装置。"
+    },
+    {
+      "id": "lq-u06-l3-c50-02",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 2,
+      "prompt": "设计制取二氧化碳的方案后，还应做的是？",
+      "options": [
+        "评价方案并反思改进",
+        "直接结束实验",
+        "删除实验记录"
+      ],
+      "answerIndex": 0,
+      "explanation": "方案设计包含评价与反思。"
+    },
+    {
+      "id": "lq-u06-a3-c50-01",
+      "lesson": "u06.a3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "prompt": "要证明汽水中含有二氧化碳，应将产生的气体通入？",
+      "options": [
+        "澄清石灰水",
+        "紫色石蕊试纸",
+        "带火星的木条"
+      ],
+      "answerIndex": 0,
+      "explanation": "二氧化碳使澄清石灰水变浑浊。"
+    },
+    {
+      "id": "lq-u06-a3-c50-02",
+      "lesson": "u06.a3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 1,
+      "prompt": "汽水打开瓶盖冒出大量气泡，说明气体溶解度？",
+      "options": [
+        "随压强减小而减小",
+        "随压强减小而增大",
+        "与压强无关"
+      ],
+      "answerIndex": 0,
+      "explanation": "压强减小，二氧化碳溶解度减小逸出。"
+    },
+    {
       "id": "lq-u02-l1-c48-01",
       "lesson": "u02.l1",
       "knowledgePointId": "chemistry.g9.v1.u02.k005",
