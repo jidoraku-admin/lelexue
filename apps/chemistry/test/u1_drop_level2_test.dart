@@ -112,7 +112,9 @@ void main() {
       await tester.pump();
     }
     expect(scoring.isMastered('chemistry.g9.v1.u01.k001', 2), isTrue);
-    expect(find.textContaining('本轮新达到掌握门槛：1 个'), findsOneWidget);
+    expect(find.textContaining('掌握草稿'), findsNothing);
+    expect(find.byType(ResultScaffold), findsOneWidget);
+    expect(find.byIcon(Icons.star_rounded), findsWidgets);
   });
 
   test('解析拒绝非法答案字段', () {

@@ -6,6 +6,7 @@ import 'package:shared/game_kit/game_kit.dart';
 import 'package:shared/widgets/widgets.dart';
 
 import '../../content/chemistry_guide.dart';
+import '../chemistry_result.dart';
 import '../../content/chemistry_unit1_match_content.dart';
 import '../../scoring/chemistry_scoring.dart';
 
@@ -273,27 +274,11 @@ class _U1MatchPageState extends State<U1MatchPage> {
   }
 
   Widget _buildSummary() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          '本轮答对 $_correctCount / $_totalAttempts',
-          style: const TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: LxColors.text,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text('本次新达到掌握门槛：$_newMasteryCount 个（掌握草稿待数据平台发布）', style: const TextStyle(color: LxColors.text)),
-        const SizedBox(height: 12),
-        Text('向导：$guideClearedLine', key: const Key('guide-cleared'), style: const TextStyle(color: LxColors.text)),
-        const Spacer(),
-        LxButton.primary(
-          onPressed: () => Navigator.of(context).maybePop(),
-          label: '返回',
-        ),
-      ],
+    return ChemistryResult(
+      correct: _correctCount,
+      total: _totalAttempts,
+      learnedCount: _newMasteryCount,
+      guideLine: guideClearedLine,
     );
   }
 }
