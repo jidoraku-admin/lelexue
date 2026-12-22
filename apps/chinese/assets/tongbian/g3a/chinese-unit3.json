@@ -182,39 +182,169 @@
     "lessonGroups": [
       {
         "lesson": 8,
-        "question": "选出偏旁为「口」的字",
+        "question": "选出本课要认的字（生字表里的字）",
         "targets": [
           {
-            "id": "g8-t-e",
-            "char": "哦",
-            "radical": "口",
+            "id": "g8-t-0",
+            "char": "眯",
+            "radical": "生字",
             "lesson": 8
           },
           {
-            "id": "g8-t-miao",
+            "id": "g8-t-1",
+            "char": "哦",
+            "radical": "生字",
+            "lesson": 8
+          },
+          {
+            "id": "g8-t-2",
             "char": "喵",
-            "radical": "口",
+            "radical": "生字",
+            "lesson": 8
+          },
+          {
+            "id": "g8-t-3",
+            "char": "孵",
+            "radical": "生字",
             "lesson": 8
           }
         ],
         "distractors": [
           {
-            "id": "g8-d-mi",
-            "char": "眯",
-            "radical": "目",
+            "id": "g8-d-陶",
+            "char": "陶",
+            "radical": "他课字",
+            "lesson": 9
+          },
+          {
+            "id": "g8-d-适",
+            "char": "适",
+            "radical": "他课字",
+            "lesson": 9
+          },
+          {
+            "id": "g8-d-谈",
+            "char": "谈",
+            "radical": "他课字",
+            "lesson": 9
+          },
+          {
+            "id": "g8-d-婚",
+            "char": "婚",
+            "radical": "他课字",
+            "lesson": 9
+          }
+        ]
+      },
+      {
+        "lesson": 9,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g9-t-0",
+            "char": "陶",
+            "radical": "生字",
+            "lesson": 9
+          },
+          {
+            "id": "g9-t-1",
+            "char": "适",
+            "radical": "生字",
+            "lesson": 9
+          },
+          {
+            "id": "g9-t-2",
+            "char": "谈",
+            "radical": "生字",
+            "lesson": 9
+          },
+          {
+            "id": "g9-t-3",
+            "char": "婚",
+            "radical": "生字",
+            "lesson": 9
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g9-d-孵",
+            "char": "孵",
+            "radical": "他课字",
             "lesson": 8
           },
           {
-            "id": "g8-d-feng",
+            "id": "g9-d-叽",
+            "char": "叽",
+            "radical": "他课字",
+            "lesson": 8
+          },
+          {
+            "id": "g9-d-缝",
             "char": "缝",
-            "radical": "纟",
+            "radical": "他课字",
             "lesson": 8
           },
           {
-            "id": "g8-d-ou",
+            "id": "g9-d-偶",
             "char": "偶",
-            "radical": "亻",
+            "radical": "他课字",
             "lesson": 8
+          }
+        ]
+      },
+      {
+        "lesson": 10,
+        "question": "选出本课要认的字（生字表里的字）",
+        "targets": [
+          {
+            "id": "g10-t-0",
+            "char": "陌",
+            "radical": "生字",
+            "lesson": 10
+          },
+          {
+            "id": "g10-t-1",
+            "char": "吗",
+            "radical": "生字",
+            "lesson": 10
+          },
+          {
+            "id": "g10-t-2",
+            "char": "讨",
+            "radical": "生字",
+            "lesson": 10
+          },
+          {
+            "id": "g10-t-3",
+            "char": "厌",
+            "radical": "生字",
+            "lesson": 10
+          }
+        ],
+        "distractors": [
+          {
+            "id": "g10-d-偶",
+            "char": "偶",
+            "radical": "他课字",
+            "lesson": 8
+          },
+          {
+            "id": "g10-d-尔",
+            "char": "尔",
+            "radical": "他课字",
+            "lesson": 8
+          },
+          {
+            "id": "g10-d-陶",
+            "char": "陶",
+            "radical": "他课字",
+            "lesson": 9
+          },
+          {
+            "id": "g10-d-适",
+            "char": "适",
+            "radical": "他课字",
+            "lesson": 9
           }
         ]
       }
