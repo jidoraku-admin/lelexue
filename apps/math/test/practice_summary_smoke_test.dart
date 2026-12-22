@@ -3,6 +3,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_math/build/geometry_judge.dart';
+import 'package:lelexue_math/build/geometry_page.dart';
 import 'package:lelexue_math/build/net_judge.dart';
 import 'package:lelexue_math/build/net_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,6 +28,26 @@ void main() {
       await t.pump();
       expect(t.takeException(), isNull);
       expect(find.byKey(const Key('net-summary')), findsOneWidget);
+      expect(find.textContaining('答对 1 / 1'), findsOneWidget);
+    });
+
+    testWidgets('线的延伸练习 ${width.toInt()} 宽：玩到结算页并显示结果', (t) async {
+      t.view.physicalSize = Size(width, width < 600 ? 844 : 900);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      final it = parseGeometryItems(
+        File('assets/pep/g3a/data/math-g3-unit05-geometry-items.json')
+            .readAsStringSync(),
+      ).firstWhere((i) => i.targetKind == LineKind.segment);
+      await t.pumpWidget(
+        MaterialApp(home: Scaffold(body: GeometryPracticePage(items: [it]))),
+      );
+      await t.tap(find.byKey(const Key('geometry-check')));
+      await t.pump();
+      await t.tap(find.byKey(const Key('geometry-next')));
+      await t.pump();
+      expect(t.takeException(), isNull);
+      expect(find.byKey(const Key('geometry-summary')), findsOneWidget);
       expect(find.textContaining('答对 1 / 1'), findsOneWidget);
     });
   }
