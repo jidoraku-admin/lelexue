@@ -52,7 +52,12 @@ DragBuildConfig lengthConfigFor(
     layout: BuildLayout.grid,
     slots: [
       for (var i = 0; i < lengthMaxSlots; i++)
-        DragSlot(id: 's$i', acceptsKind: const {lengthKind}, row: 0, col: i),
+        DragSlot(
+          id: 's$i',
+          acceptsKind: const {lengthKind},
+          row: i ~/ 4, // 每行最多 4 格，窄屏（390）不溢出
+          col: i % 4,
+        ),
     ],
     parts: [
       for (final bar in item.allowedUnits)

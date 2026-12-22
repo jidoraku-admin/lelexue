@@ -54,8 +54,8 @@ DragBuildConfig angleConfigFor(
         DragSlot(
           id: 's$i',
           acceptsKind: const {angleRightKind, angleHalfKind},
-          row: 0,
-          col: i,
+          row: i ~/ 3, // 每行最多 3 格，窄屏（390）不溢出
+          col: i % 3,
         ),
     ],
     parts: [
