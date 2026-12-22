@@ -13,7 +13,7 @@ double beamTilt(double leftG, double rightG, {double maxDeg = 12}) =>
 bool balanced(double leftG, double rightG, {double tolG = 0.2}) =>
     (leftG - rightG).abs() <= tolG + 1e-9;
 
-/// 排水法体积（cm³，1 mL = 1 cm³）。
+/// 量筒水面差值法体积（cm³，1 mL = 1 cm³）。
 double cylinderRise(double v0Ml, double v1Ml) => v1Ml - v0Ml;
 
 /// 密度 g/cm³；体积不大于 0 抛 [ArgumentError]。
