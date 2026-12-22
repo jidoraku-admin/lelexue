@@ -24,7 +24,7 @@
      "text": "Bye!"
     },
     {
-     "text": "Goodbye!"
+     "text": "Oh no!"
     }
    ],
    "answer": {
@@ -32,7 +32,7 @@
     "index": 0
    },
    "explanation": {
-    "text": "别人对你打招呼，你也用 Hi 或 Hello 回应；Bye 和 Goodbye 是再见。"
+    "text": "别人对你打招呼，你也用 Hi 或 Hello 回应；Bye 是再见。"
    },
    "source": {
     "origin": "original",
@@ -63,7 +63,7 @@
      "text": "Hi!"
     },
     {
-     "text": "Goodbye!"
+     "text": "Bye!"
     }
    ],
    "answer": {
@@ -99,7 +99,7 @@
      "text": "Nice to meet you, too."
     },
     {
-     "text": "Goodbye, too."
+     "text": "Bye, too."
     },
     {
      "text": "I'm Amy, too."
@@ -219,7 +219,7 @@
      "text": "Oh no!"
     },
     {
-     "text": "Goodbye!"
+     "text": "Bye!"
     }
    ],
    "answer": {
