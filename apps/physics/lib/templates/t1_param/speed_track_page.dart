@@ -7,6 +7,7 @@ import 'package:shared/widgets/widgets.dart';
 
 import '../../core/physics_assets.dart';
 import '../../core/speed_answer.dart';
+import '../template_checks.dart';
 import '../template_common.dart';
 import 'speed_track_data.dart';
 import 't1_speed.dart';
@@ -18,7 +19,19 @@ class SpeedTrackPage extends StatefulWidget {
     this.mode = TemplateMode.practice,
     this.onDone,
     this.source,
+    this.check,
+    this.onCheckPassed,
+    this.checkSource,
+    this.checkMappingSource,
   });
+
+  /// 过关考验（R10）：给出则一组结束后在结算处接 2–3 道题；为空保持原流程。
+  final CheckSpec? check;
+  final VoidCallback? onCheckPassed;
+
+  /// 测试注入：考验题库与映射 JSON。
+  final String? checkSource;
+  final String? checkMappingSource;
 
   /// 指定则只玩该场景（只读学习版常用）；为空按数据顺序出一组。
   final String? sceneId;
@@ -203,6 +216,16 @@ class _SpeedTrackPageState extends State<SpeedTrackPage> {
                   d.text('finished', {'n': _hits}),
                   key: const Key('st-finished'),
                 ),
+                if (widget.check != null)
+                  SizedBox(
+                    height: 420,
+                    child: TemplateChecks(
+                      spec: widget.check!,
+                      onPassed: widget.onCheckPassed ?? () {},
+                      source: widget.checkSource,
+                      mappingSource: widget.checkMappingSource,
+                    ),
+                  ),
                 const SizedBox(height: 12),
                 LxButton.primary(
                   key: const Key('st-again'),
