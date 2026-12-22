@@ -76,7 +76,11 @@
           "key": "entry-ch01-observation"
         },
         {
-          "type": "levels"
+          "type": "page",
+          "page": "t1_speed_track",
+          "lesson": 2,
+          "label": "赛道测速场：速度与测量应用",
+          "key": "entry-ch01-speed-track"
         }
       ],
       "review": {
