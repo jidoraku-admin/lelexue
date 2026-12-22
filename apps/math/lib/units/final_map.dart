@@ -10,7 +10,18 @@ import '../mastery/mastery_tracker.dart';
 import '../unit01/judge.dart' show isValidKnowledgePointId;
 
 /// 前六单元已落地的操作玩法。
-enum PlayKind { occlusion, net, expr, ruler, placeValue, findAngle, fractionOps }
+enum PlayKind {
+  occlusion,
+  net,
+  expr,
+  ruler,
+  placeValue,
+  findAngle,
+  fractionOps,
+
+  /// 选择题（考场里只作小检查，R10）。
+  choice,
+}
 
 /// 结业事件名（由共通 S-62-c 规则表消费，本册只发事件）。
 const String finalMapEventName = 'math.final.volume_done';

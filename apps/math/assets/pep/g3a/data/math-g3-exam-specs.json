@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "format": "单元考场抽样规则 v1（R10）：每单元按知识点各出一题，操作玩法为主，选择题只作小检查",
+    "note": "MA-61 R10；原创；itemFrom/itemTo 为该知识点题库内的题序范围（左闭右开）；不计时、不排名（0081）"
+  },
+  "units": [
+    {"unitId": "math.g3.v1.u01", "passThreshold": 0.67, "recapHint": "回去温习没过的那一式，再来一次就好。", "picks": [
+      {"knowledgePoint": "math.g3.v1.u01.k005", "source": "occlusion", "count": 1, "itemFrom": 0, "itemTo": 6},
+      {"knowledgePoint": "math.g3.v1.u01.k006", "source": "net", "count": 1, "itemFrom": 0, "itemTo": 6},
+      {"knowledgePoint": "math.g3.v1.u01.k001", "source": "choice", "count": 1, "itemFrom": 0, "itemTo": 6}
+    ]},
+    {"unitId": "math.g3.v1.u02", "passThreshold": 0.67, "recapHint": "回去温习没过的那一式，再来一次就好。", "picks": [
+      {"knowledgePoint": "math.g3.v1.u02.k001", "source": "expr", "count": 1, "itemFrom": 0, "itemTo": 6},
+      {"knowledgePoint": "math.g3.v1.u02.k004", "source": "expr", "count": 1, "itemFrom": 0, "itemTo": 6},
+      {"knowledgePoint": "math.g3.v1.u02.k007", "source": "choice", "count": 1, "itemFrom": 0, "itemTo": 6}
+    ]},
+    {"unitId": "math.g3.v1.u03", "passThreshold": 0.67, "recapHint": "回去温习没过的那一式，再来一次就好。", "picks": [
+      {"knowledgePoint": "math.g3.v1.u03.k005", "source": "ruler", "count": 1, "itemFrom": 0, "itemTo": 6},
+      {"knowledgePoint": "math.g3.v1.u03.k008", "source": "ruler", "count": 1, "itemFrom": 0, "itemTo": 6},
+      {"knowledgePoint": "math.g3.v1.u03.k002", "source": "choice", "count": 1, "itemFrom": 0, "itemTo": 6}
+    ]},
+    {"unitId": "math.g3.v1.u04", "passThreshold": 0.67, "recapHint": "回去温习没过的那一式，再来一次就好。", "picks": [
+      {"knowledgePoint": "math.g3.v1.u04.k001", "source": "placeValue", "count": 1, "itemFrom": 0, "itemTo": 6},
+      {"knowledgePoint": "math.g3.v1.u04.k005", "source": "placeValue", "count": 1, "itemFrom": 0, "itemTo": 6},
+      {"knowledgePoint": "math.g3.v1.u04.k009", "source": "choice", "count": 1, "itemFrom": 0, "itemTo": 6}
+    ]},
+    {"unitId": "math.g3.v1.u05", "passThreshold": 0.67, "recapHint": "回去温习没过的那一式，再来一次就好。", "picks": [
+      {"knowledgePoint": "math.g3.v1.u05.k006", "source": "findAngle", "count": 1, "itemFrom": 0, "itemTo": 6},
+      {"knowledgePoint": "math.g3.v1.u05.k003", "source": "findAngle", "count": 1, "itemFrom": 0, "itemTo": 6},
+      {"knowledgePoint": "math.g3.v1.u05.k001", "source": "choice", "count": 1, "itemFrom": 0, "itemTo": 6}
+    ]},
+    {"unitId": "math.g3.v1.u06", "passThreshold": 0.67, "recapHint": "回去温习没过的那一式，再来一次就好。", "picks": [
+      {"knowledgePoint": "math.g3.v1.u06.k005", "source": "fractionOps", "count": 1, "itemFrom": 0, "itemTo": 6},
+      {"knowledgePoint": "math.g3.v1.u06.k002", "source": "fractionOps", "count": 1, "itemFrom": 0, "itemTo": 6},
+      {"knowledgePoint": "math.g3.v1.u06.k008", "source": "choice", "count": 1, "itemFrom": 0, "itemTo": 6}
+    ]},
+    {"unitId": "math.g3.v1.u07", "passThreshold": 0.67, "recapHint": "回去温习没过的那一式，再来一次就好。", "picks": [
+      {"knowledgePoint": "math.g3.v1.u07.k001", "source": "choice", "count": 1, "itemFrom": 0, "itemTo": 6},
+      {"knowledgePoint": "math.g3.v1.u07.k005", "source": "choice", "count": 1, "itemFrom": 0, "itemTo": 6},
+      {"knowledgePoint": "math.g3.v1.u07.k010", "source": "choice", "count": 1, "itemFrom": 0, "itemTo": 6}
+    ]}
+  ]
+}
