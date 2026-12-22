@@ -2160,6 +2160,141 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i849",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：查熔点表可知，酒精的凝固点约 −117 ℃，水银约 −39 ℃。在气温可低至 −50 ℃ 的地方，应选哪种温度计测气温？"
+   },
+   "options": [
+    {
+     "text": "水银温度计"
+    },
+    {
+     "text": "酒精温度计"
+    },
+    {
+     "text": "两种都行"
+    },
+    {
+     "text": "两种都不行"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "气温 −50 ℃ 低于水银的凝固点 −39 ℃，水银会凝固；酒精凝固点 −117 ℃ 更低，仍是液体，所以选酒精温度计。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第2节（概括，不入库原文）。PH-IN-50 补 3.2.6 熔点表、3.2.8 应用；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i850",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：熔点表中钨约 3410 ℃、铁约 1535 ℃、锡约 232 ℃。白炽灯的灯丝要在很高温度下工作，应选哪种金属？"
+   },
+   "options": [
+    {
+     "text": "钨，熔点最高"
+    },
+    {
+     "text": "铁"
+    },
+    {
+     "text": "锡，熔点最低"
+    },
+    {
+     "text": "三种都一样"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "灯丝工作时温度极高，要选熔点最高的钨，才不会熔化。熔点表可帮助我们根据用途选材料。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第2节（概括，不入库原文）。PH-IN-50 补 3.2.6 熔点表、3.2.8 应用；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i851",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：往饮料里放冰块能让饮料更凉，主要是因为什么？"
+   },
+   "options": [
+    {
+     "text": "冰块熔化时要吸收热量"
+    },
+    {
+     "text": "冰块凝固时要吸收热量"
+    },
+    {
+     "text": "冰块熔化时要放出热量"
+    },
+    {
+     "text": "冰块的温度一定比饮料高"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "冰块熔化要吸热，从饮料中吸走热量，使饮料温度降低；这是熔化吸热的应用。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第2节（概括，不入库原文）。PH-IN-50 补 3.2.6 熔点表、3.2.8 应用；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
