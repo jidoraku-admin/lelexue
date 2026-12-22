@@ -472,6 +472,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch013",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "有人问 Am I a good friend? 你觉得他是好朋友，应该答："
+   },
+   "options": [
+    {
+     "text": "Yes, I am."
+    },
+    {
+     "text": "Yes, I do."
+    },
+    {
+     "text": "I'm Tom."
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "问句里是 Am I，肯定回答用 Yes, I am."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json chant 句型（EN-T-339，不抄歌词）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.ch014",
+   "itemType": "choose",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k004"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "下面哪一件事是好朋友会做的？"
+   },
+   "options": [
+    {
+     "text": "help 帮忙"
+    },
+    {
+     "text": "bus 公共汽车"
+    },
+    {
+     "text": "red 红色"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "好朋友会 smile、listen、help、share。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json chant 句型（EN-T-339，不抄歌词）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }
