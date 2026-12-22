@@ -48,6 +48,29 @@ class LxColors {
   static Color subjectTint(String subject) =>
       subjectColor(subject).withValues(alpha: 0.10);
 
+  /// 学科色文字：在白底与学科浅底（10%）上都不低于 4.5:1（S-66-c）。
+  /// 主色已达标则原样返回；否则整体压暗，五科共用，不得各科自调色值。
+  static Color subjectTextColor(String subject) {
+    final base = subjectColor(subject);
+    final tint = Color.alphaBlend(subjectTint(subject), background);
+    var c = base;
+    for (var i = 0; i < 20; i++) {
+      if (_contrast(c, Colors.white) >= 4.5 && _contrast(c, tint) >= 4.5) {
+        return c;
+      }
+      c = Color.lerp(c, Colors.black, 0.05)!;
+    }
+    return c;
+  }
+
+  static double _contrast(Color a, Color b) {
+    final la = a.computeLuminance();
+    final lb = b.computeLuminance();
+    final hi = la > lb ? la : lb;
+    final lo = la > lb ? lb : la;
+    return (hi + 0.05) / (lo + 0.05);
+  }
+
   static LinearGradient subjectGradient(String subject) => LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
@@ -978,7 +1001,9 @@ class LessonScaffold extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
-                              color: i == phase ? Colors.white : color,
+                              color: i == phase
+                                  ? Colors.white
+                                  : LxColors.subjectTextColor(subject),
                             ),
                           ),
                         ),
