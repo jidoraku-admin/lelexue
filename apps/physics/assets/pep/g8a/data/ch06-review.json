@@ -990,6 +990,186 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i754",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "拍电影的道具「石头」常用泡沫塑料做，主要是利用泡沫塑料的什么特点？"
+   },
+   "options": [
+    {
+     "text": "密度小"
+    },
+    {
+     "text": "硬度大"
+    },
+    {
+     "text": "导电性好"
+    },
+    {
+     "text": "颜色深"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "体积相同时，密度小的材料质量小，道具轻，演员好搬运。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i755",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "风力发电机叶片要又轻又结实，适合选用密度怎样的材料？"
+   },
+   "options": [
+    {
+     "text": "密度大、强度小"
+    },
+    {
+     "text": "密度小、强度大"
+    },
+    {
+     "text": "密度大、强度大"
+    },
+    {
+     "text": "密度小、强度小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "密度小，叶片质量小，容易转动；强度大才结实，碳纤维就具备这两点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i756",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "制造飞机的零部件，为了减轻飞机质量，应优先选用哪类材料？"
+   },
+   "options": [
+    {
+     "text": "密度较小的材料"
+    },
+    {
+     "text": "密度较大的材料"
+    },
+    {
+     "text": "颜色鲜艳的材料"
+    },
+    {
+     "text": "价格最高的材料"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "同样大小的零件，密度越小质量越小，所以飞机多用铝合金等密度小的材料。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u06.i757",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u06",
+   "knowledgePoints": [
+    "physics.g8.v1.u06.k006"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 2,
+   "stem": {
+    "text": "体积相同的铁块和铝块，哪个质量较大？要做又轻又大的支架应选哪个？"
+   },
+   "options": [
+    {
+     "text": "铁块较大，选铁"
+    },
+    {
+     "text": "铝块较大，选铝"
+    },
+    {
+     "text": "铁块较大，选铝"
+    },
+    {
+     "text": "两者一样，随便选"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 2
+   },
+   "explanation": {
+    "text": "铁的密度比铝大，同体积的铁质量大；要又轻又大的支架应选密度小的铝。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第六章第 4 节（概括，不入库原文）",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
