@@ -54,6 +54,8 @@ import 'domain/radical_pick_adapter.dart';
 import 'domain/review_book.dart';
 import 'domain/textbook_toc.dart';
 import 'domain/sentence_fill_adapter.dart';
+import 'domain/textbook_point_adapter.dart';
+import 'data/textbook_point_items.dart';
 import 'domain/word_chain_session.dart';
 import 'ui/concept_animation_page.dart';
 import 'ui/dictation_page.dart';
@@ -305,6 +307,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
 
   /// 当前单元的词语接龙题（异步读入；按课筛选后进入接龙）。
   List<WordChainRound> _rounds = const [];
+
+  /// 教材点题型（CH-96：形近字对比、近义词替换），读入后在对应单元出现专练入口。
+  List<TextbookPointGroup> _pointGroups = const [];
   late final Future<ChineseMastery> _mastery = widget.masteryLoader();
   ChineseMastery? _m;
   ChineseKnowledgeMap _kp = const ChineseKnowledgeMap.empty();
@@ -451,6 +456,13 @@ class _ChineseEntryState extends State<ChineseEntry> {
         .then((a) {
           if (mounted) setState(() => _anims = a);
         }, onError: (_) {});
+    loadTextbookPointItems(
+      rootBundle,
+      edition: widget.edition,
+      volume: widget.volume,
+    ).then((g) {
+      if (mounted) setState(() => _pointGroups = g);
+    }, onError: (_) {});
     widget.knowledgeMapLoader().then((k) {
       if (mounted) setState(() => _kp = k);
     }, onError: (_) {});
@@ -988,6 +1000,31 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ];
   }
 
+  /// 教材点专练（CH-96）：本单元的句中选词类教材点题，独立入口，不计入单元进度与成长。
+  List<Widget> _textbookPointEntries() {
+    return [
+      for (final g in sentenceFillGroups(_pointGroups, unit: _unit))
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: LxButton.secondary(
+            key: ValueKey('point-${g.id}'),
+            label: '教材点专练：${g.point}（${g.page}）',
+            onPressed: () {
+              final cfg = buildTextbookPointFillConfig(g, widget.onAnswer);
+              if (cfg == null) return;
+              _push(
+                SentenceFillPage(
+                  title: '教材点专练 · ${g.point}',
+                  config: cfg,
+                  onExit: () => Navigator.of(context).maybePop(),
+                ),
+              );
+            },
+          ),
+        ),
+    ];
+  }
+
   static const bool _workshopEntryEnabled = false;
 
   /// CH-66-e：汉字工坊（第一单元样板）。集齐本单元知识卡后开放。
@@ -1336,6 +1373,7 @@ class _ChineseEntryState extends State<ChineseEntry> {
                       if (_lesson == null) ...[
                         _lessonList(data),
                         ..._unitDictationEntry(),
+                        ..._textbookPointEntries(),
                         _stepButton(
                           'reading',
                           '单元阅读：分析内容主要意思',
