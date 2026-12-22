@@ -187,6 +187,16 @@
           "id": "U3-X3-2-a",
           "kind": "match",
           "label": "X3-2 粒子配对"
+        },
+        {
+          "id": "U3-X3-3-b",
+          "kind": "match",
+          "label": "X3-3 周期表配对"
+        },
+        {
+          "id": "U3-X3-2-b",
+          "kind": "match",
+          "label": "X3-2 离子配对"
         }
       ],
       "thumbnail": "images/units/unit03.svg"
@@ -310,6 +320,11 @@
           "label": "实验 5-2 现象预测"
         },
         {
+          "id": "U5-P111-copper",
+          "kind": "prediction",
+          "label": "探究 P111 现象预测"
+        },
+        {
           "id": "chemistry.g9.v1.u05.build.001",
           "kind": "build",
           "label": "搭建"
@@ -356,6 +371,11 @@
           "id": "U6-X6-6-4",
           "kind": "prediction",
           "label": "实验 6-4 现象预测"
+        },
+        {
+          "id": "U6-P159-soda",
+          "kind": "prediction",
+          "label": "汽水含二氧化碳 现象预测"
         },
         {
           "id": "U6-X6-1-a",
@@ -415,6 +435,11 @@
           "id": "U7-X7-7-2",
           "kind": "prediction",
           "label": "实验 7-2 现象预测"
+        },
+        {
+          "id": "U7-P161-extinguisher",
+          "kind": "prediction",
+          "label": "简易灭火器 现象预测"
         },
         {
           "id": "U7-X7-3-a",
