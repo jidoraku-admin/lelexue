@@ -9,6 +9,12 @@ void main() {
       File(unit3ExperimentsAssetPath).readAsStringSync(),
     );
     expect(set.predictions.length, 3);
+    expect(set.matches.length, 2);
+    for (final m in set.matches) {
+      final n = m.lefts.length;
+      expect(m.judge(List.generate(n, (i) => i)), isTrue);
+      expect(m.judge(List.generate(n, (i) => (i + 1) % n)), isFalse);
+    }
     final dosage = RegExp(r'\d\s*(mL|ml|g|克|毫升)');
     for (final p in set.predictions) {
       expect(p.unit, 'U3');
