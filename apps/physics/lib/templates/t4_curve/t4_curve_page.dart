@@ -1,0 +1,488 @@
+// R6 火候控制页面（PH-IN-39，依 round2/briefs/r6-heat-control.md）。
+// 玩法：用大火/小火/关火实时控制加热，温度曲线随实验时间绘出；走平时问「它在吸热吗」。
+// 无倒计时（时间轴是实验时间，不限时）、无扣分；可暂停；连错 2 次自动加提示线。原创内容，自绘。
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../../core/physics_assets.dart';
+import '../template_common.dart';
+import 't4_curve.dart';
+
+class T4CurvePage extends StatefulWidget {
+  const T4CurvePage({
+    super.key,
+    this.sceneId,
+    this.mode = TemplateMode.practice,
+    this.onDone,
+    this.source,
+  });
+
+  final String? sceneId;
+  final TemplateMode mode;
+  final TemplateDone? onDone;
+
+  /// 测试可直接注入 JSON 文本；为空则读取资源文件。
+  final String? source;
+
+  @override
+  State<T4CurvePage> createState() => _T4CurvePageState();
+}
+
+class _T4CurvePageState extends State<T4CurvePage> {
+  HeatControlData? _data;
+  Object? _error;
+  HeatScene? _scene;
+  final Set<String> _played = {};
+  final List<double> _powerSeq = [];
+  List<CurvePoint> _curve = const [];
+  Timer? _timer;
+  double _power = 0;
+  bool _started = false;
+  bool _paused = false;
+  bool _asking = false;
+  bool _solved = false;
+  bool _finished = false;
+  int _misses = 0;
+  int _hits = 0;
+  int _prevBoil = 0;
+  String? _tip;
+  String? _reason;
+
+  bool get _readOnly => widget.mode == TemplateMode.readOnly;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.source != null) {
+      _init(parseHeatControlData(widget.source!));
+    } else {
+      loadPhysicsString(physicsData('heat_control.json'))
+          .then((s) {
+            if (mounted) setState(() => _init(parseHeatControlData(s)));
+          })
+          .catchError((Object e) {
+            if (mounted) setState(() => _error = e);
+          });
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  void _init(HeatControlData d) {
+    _data = d;
+    final id = widget.sceneId;
+    _enter(
+      id == null
+          ? d.scenes.first
+          : d.scenes.firstWhere(
+              (s) => s.id == id,
+              orElse: () => d.scenes.first,
+            ),
+    );
+    if (_readOnly) {
+      // 只读学习版：自动大火播放到 autoSteps 步，无提问、无成果回调。
+      _power = 2;
+      _started = true;
+      _syncTimer();
+    }
+  }
+
+  void _enter(HeatScene s) {
+    _timer?.cancel();
+    _timer = null;
+    _scene = s;
+    _powerSeq.clear();
+    _curve = simulateHeating(s.substance, const [], 1);
+    _power = 0;
+    _started = false;
+    _paused = false;
+    _asking = false;
+    _solved = false;
+    _misses = 0;
+    _prevBoil = 0;
+    _tip = null;
+    _reason = null;
+  }
+
+  bool get _shouldRun =>
+      _started && !_paused && !_asking && !_solved && _scene != null;
+
+  void _syncTimer() {
+    final want = _shouldRun;
+    if (!want) {
+      _timer?.cancel();
+      _timer = null;
+    } else {
+      _timer ??= Timer.periodic(
+        Duration(milliseconds: _data!.tickMs),
+        (_) => _tick(),
+      );
+    }
+  }
+
+  void _setPower(double p) {
+    setState(() {
+      _power = p;
+      _started = true;
+      _syncTimer();
+    });
+  }
+
+  void _togglePause() {
+    setState(() {
+      _paused = !_paused;
+      _syncTimer();
+    });
+  }
+
+  void _tick() {
+    if (!mounted || !_shouldRun) return;
+    final s = _scene!;
+    setState(() {
+      _powerSeq.add(_power);
+      _curve = simulateHeating(s.substance, _powerSeq, 1);
+      if (_readOnly) {
+        if (_powerSeq.length >= s.autoSteps) {
+          _started = false;
+          _syncTimer();
+        }
+        return;
+      }
+      _evaluate(s);
+    });
+  }
+
+  void _evaluate(HeatScene s) {
+    final d = _data!;
+    switch (s.kind) {
+      case 'plateau':
+        if (plateauFound(_curve)) {
+          _asking = true;
+        }
+      case 'noPlateau':
+        if (_curve.last.temp >= s.reachTemp) {
+          _complete(s, d.text('solved'));
+        }
+      case 'keepBoiling':
+        final now = trailingBoiling(_curve);
+        if (now >= s.holdSteps) {
+          _complete(s, d.text('solved'));
+        } else if (_prevBoil > 0 && now == 0) {
+          // 中途关火：沸腾停了，计一次没做成。
+          _misses++;
+          _tip =
+              d.text('tipBoilStopped') +
+              (_misses >= 2 ? d.text('tipLowered') : '');
+        }
+        _prevBoil = now;
+    }
+    _syncTimer();
+  }
+
+  void _complete(HeatScene s, String msg) {
+    _solved = true;
+    _hits++;
+    _played.add(s.id);
+    _tip = null;
+    _reason = msg;
+    widget.onDone?.call(
+      TemplateResult(
+        templateId: 't4',
+        sceneId: s.id,
+        hit: true,
+        misses: _misses,
+      ),
+    );
+  }
+
+  void _answer(bool absorbing) {
+    final d = _data!;
+    final s = _scene!;
+    setState(() {
+      if (absorbing) {
+        _asking = false;
+        _complete(s, d.text('askRight'));
+      } else {
+        _misses++;
+        _tip = d.text('askWrong') + (_misses >= 2 ? d.text('tipLowered') : '');
+      }
+      _syncTimer();
+    });
+  }
+
+  void _next() {
+    final d = _data!;
+    if (widget.sceneId != null) {
+      setState(() => _finished = true);
+      return;
+    }
+    final left = d.scenes.where((s) => !_played.contains(s.id)).toList();
+    setState(() {
+      if (left.isEmpty) {
+        _finished = true;
+      } else {
+        _enter(left.first);
+      }
+    });
+  }
+
+  void _again() {
+    final d = _data!;
+    setState(() {
+      _played.clear();
+      _hits = 0;
+      _finished = false;
+      _enter(d.scenes.first);
+    });
+  }
+
+  String _phaseText(HeatControlData d, String phase) => d.text(
+    const {
+      'solid': 'phaseSolid',
+      'melting': 'phaseMelting',
+      'liquid': 'phaseLiquid',
+      'boiling': 'phaseBoiling',
+      'gas': 'phaseGas',
+    }[phase]!,
+  );
+
+  String _goalText(HeatControlData d, HeatScene s) {
+    switch (s.kind) {
+      case 'noPlateau':
+        return d.text('goalNoPlateau', {'t': s.reachTemp.round()});
+      case 'keepBoiling':
+        return d.text('goalKeepBoiling', {'n': s.holdSteps});
+      default:
+        return d.text('goalPlateau');
+    }
+  }
+
+  /// 连错 2 次后的提示线：晶体取熔点/沸点，对应本场景平台所在温度。
+  double? _guideTemp(HeatScene s) {
+    if (_misses < 2) return null;
+    if (s.kind == 'plateau') {
+      return s.substance.startTemp < s.substance.meltPoint
+          ? s.substance.meltPoint
+          : s.substance.boilPoint;
+    }
+    if (s.kind == 'keepBoiling') return s.substance.boilPoint;
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final d = _data;
+    if (d == null) {
+      return LessonScaffold(
+        subject: 'physics',
+        title: '',
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: Center(
+          child: _error != null
+              ? const LxEmptyState(message: '题目暂时没有加载出来，请稍后再试。')
+              : const CircularProgressIndicator(),
+        ),
+      );
+    }
+    final s = _scene!;
+    final tierKey = const ['tierBasic', 'tierStandard', 'tierAdvanced'][s.tier];
+    final last = _curve.last;
+    final powerName = d.text(
+      _power >= 2 ? 'powerBig' : (_power >= 1 ? 'powerSmall' : 'powerOff'),
+    );
+    final scheme = Theme.of(context).colorScheme;
+    return LessonScaffold(
+      subject: 'physics',
+      title: d.text('pageTitle'),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: _finished
+          ? ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                Text(
+                  d.text('finished', {'n': _hits}),
+                  key: const Key('heat-finished'),
+                ),
+                const SizedBox(height: 12),
+                LxButton.primary(
+                  key: const Key('heat-again'),
+                  label: d.text('again'),
+                  onPressed: _again,
+                ),
+              ],
+            )
+          : ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                Text(d.text('goal')),
+                Text(d.text(tierKey), key: const Key('heat-tier')),
+                if (!_readOnly)
+                  Text(_goalText(d, s), key: const Key('heat-target')),
+                const SizedBox(height: 8),
+                CustomPaint(
+                  key: const Key('heat-curve'),
+                  size: const Size(double.infinity, 180),
+                  painter: T4CurvePainter(
+                    points: _curve,
+                    tempMin: s.tempMin,
+                    tempMax: s.tempMax,
+                    guideTemp: _guideTemp(s),
+                    ink: scheme.onSurface,
+                    line: scheme.primary,
+                    highlight: scheme.tertiary,
+                  ),
+                ),
+                Text(
+                  d.text('tempNow', {
+                    'name': s.substance.name,
+                    'v': last.temp.toStringAsFixed(0),
+                    'phase': _phaseText(d, last.phase),
+                  }),
+                  key: const Key('heat-temp'),
+                ),
+                if (!_started && _powerSeq.isEmpty && !_readOnly)
+                  Text(d.text('hintStart'), key: const Key('heat-hint')),
+                if (!_readOnly) ...[
+                  Text(
+                    d.text('powerNow', {'p': powerName}),
+                    key: const Key('heat-power'),
+                  ),
+                  Row(
+                    children: [
+                      for (final e in [
+                        ('heat-big', 'powerBig', 2.0),
+                        ('heat-small', 'powerSmall', 1.0),
+                        ('heat-off', 'powerOff', 0.0),
+                      ])
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: LxButton.secondary(
+                              key: Key(e.$1),
+                              label: d.text(e.$2),
+                              onPressed: _solved || _asking
+                                  ? null
+                                  : () => _setPower(e.$3),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  LxButton.secondary(
+                    key: const Key('heat-pause'),
+                    label: d.text(_paused ? 'resume' : 'pause'),
+                    expand: false,
+                    onPressed: _togglePause,
+                  ),
+                ],
+                const SizedBox(height: 8),
+                if (_readOnly)
+                  Text(d.text('explain'), key: const Key('heat-explain'))
+                else ...[
+                  if (_asking) ...[
+                    Text(d.text('ask'), key: const Key('heat-ask')),
+                    const SizedBox(height: 8),
+                    LxButton.secondary(
+                      key: const Key('heat-yes'),
+                      label: d.text('askYes'),
+                      onPressed: () => _answer(true),
+                    ),
+                    LxButton.secondary(
+                      key: const Key('heat-no'),
+                      label: d.text('askNo'),
+                      onPressed: () => _answer(false),
+                    ),
+                  ],
+                  if (_tip != null) Text(_tip!, key: const Key('heat-tip')),
+                  if (_misses >= 2 && _guideTemp(s) != null)
+                    Text(d.text('tipHint'), key: const Key('heat-guide-tip')),
+                  if (_solved) ...[
+                    Text(d.text('solved'), key: const Key('heat-solved')),
+                    if (_reason != null && _reason != d.text('solved'))
+                      Text(_reason!, key: const Key('heat-reason')),
+                    Text(s.explain, key: const Key('heat-lesson')),
+                    const SizedBox(height: 8),
+                    LxButton.primary(
+                      key: const Key('heat-next'),
+                      label: d.text('next'),
+                      onPressed: _next,
+                    ),
+                  ],
+                ],
+              ],
+            ),
+    );
+  }
+}
+
+/// 温度—时间曲线：横轴自适应实验时间（不限时），相变平台段加粗高亮。
+class T4CurvePainter extends CustomPainter {
+  T4CurvePainter({
+    required this.points,
+    required this.tempMin,
+    required this.tempMax,
+    required this.ink,
+    required this.line,
+    required this.highlight,
+    this.guideTemp,
+  });
+
+  final List<CurvePoint> points;
+  final double tempMin;
+  final double tempMax;
+  final double? guideTemp;
+  final Color ink;
+  final Color line;
+  final Color highlight;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final frame = Paint()
+      ..color = ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    canvas.drawRect(Offset.zero & size, frame);
+    canvas.clipRect(Offset.zero & size);
+    final xMax = points.last.t < 30 ? 30.0 : points.last.t + 5;
+    Offset at(double t, double temp) => Offset(
+      t / xMax * size.width,
+      size.height -
+          ((temp - tempMin) / (tempMax - tempMin)).clamp(0.0, 1.0) *
+              size.height,
+    );
+    final g = guideTemp;
+    if (g != null) {
+      final y = at(0, g).dy;
+      final p = Paint()
+        ..color = highlight
+        ..strokeWidth = 1;
+      for (var x = 0.0; x < size.width; x += 10) {
+        canvas.drawLine(Offset(x, y), Offset(x + 5, y), p);
+      }
+    }
+    for (var i = 1; i < points.length; i++) {
+      final plateau =
+          points[i].phase == 'melting' || points[i].phase == 'boiling';
+      canvas.drawLine(
+        at(points[i - 1].t, points[i - 1].temp),
+        at(points[i].t, points[i].temp),
+        Paint()
+          ..color = plateau ? highlight : line
+          ..strokeWidth = plateau ? 5 : 3
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(T4CurvePainter old) =>
+      old.points != points || old.guideTemp != guideTemp;
+}
