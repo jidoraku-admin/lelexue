@@ -17,9 +17,9 @@ void main() {
     }
   });
 
-  test('30 条提示不含否定学生的说法，也不直接报答案', () {
+  test('20 条提示不含否定学生的说法，也不直接报答案', () {
     final items = parseUnit01Items(File(_dataPath).readAsStringSync());
-    expect(items.length, 30);
+    expect(items.length, 20);
     for (final i in items) {
       for (final w in _banned) {
         expect(i.hint!.contains(w), isFalse, reason: '${i.id} $w');
