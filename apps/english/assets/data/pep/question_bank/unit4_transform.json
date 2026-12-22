@@ -14,21 +14,21 @@
    "level": 2,
    "difficulty": 2,
    "stem": {
-    "text": "把 Look at the tree. 改成看花（用 flower）。"
+    "text": "把 Do you like apples? 改成问香蕉（用 bananas）。"
    },
    "answer": {
     "kind": "text",
     "accepted": [
-     "Look at the flower."
+     "Do you like bananas?"
     ]
    },
    "explanation": {
-    "text": "换上 flower。"
+    "text": "换上 bananas。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -42,23 +42,23 @@
     "english.g3.pep.u04.k002"
    ],
    "level": 2,
-   "difficulty": 2,
+   "difficulty": 3,
    "stem": {
-    "text": "把 I like the tree. 改成：我喜欢草（用 grass）。"
+    "text": "朋友问 Do you like grapes? 你不喜欢，请回答。"
    },
    "answer": {
     "kind": "text",
     "accepted": [
-     "I like the grass."
+     "No, I don't."
     ]
    },
    "explanation": {
-    "text": "换上 grass，句型不变。"
+    "text": "不喜欢答 No, I don't."
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -72,23 +72,23 @@
     "english.g3.pep.u04.k003"
    ],
    "level": 2,
-   "difficulty": 2,
+   "difficulty": 3,
    "stem": {
-    "text": "把 It's tall. 改成：它是矮的（用 short）。"
+    "text": "把 We can water the flowers. 改成给草浇水（用 grass）。"
    },
    "answer": {
     "kind": "text",
     "accepted": [
-     "It's short."
+     "We can water the grass."
     ]
    },
    "explanation": {
-    "text": "tall 的反义词是 short。"
+    "text": "换上 the grass。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -101,24 +101,24 @@
    "knowledgePoints": [
     "english.g3.pep.u04.k004"
    ],
-   "level": 2,
-   "difficulty": 2,
+   "level": 3,
+   "difficulty": 4,
    "stem": {
-    "text": "把 It's green. 改成：它是红色的（用 red）。"
+    "text": "用 plants、need、air、water、sun 说一句完整的话。"
    },
    "answer": {
     "kind": "text",
     "accepted": [
-     "It's red."
+     "Plants need air, water and sun."
     ]
    },
    "explanation": {
-    "text": "换上 red。"
+    "text": "先说 Plants need，再列出 air、water 和 sun。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
