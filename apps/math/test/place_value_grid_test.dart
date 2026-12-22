@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_math/tools/tool_pages.dart';
 import 'package:lelexue_math/units/unit_manifest.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart' show LxCard;
 
 Future<void> _fill(WidgetTester t, List<String> v) async {
   for (var i = 0; i < 4; i++) {
@@ -36,5 +37,20 @@ void main() {
     await t.tap(find.byKey(const Key('grid-next')));
     await t.pump();
     expect(find.text('例题：1246 + 538 = ?'), findsOneWidget);
+  });
+
+  testWidgets('1280 宽居中且截图留档', (t) async {
+    t.view.physicalSize = const Size(1280, 800);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await open(t);
+    await _fill(t, ['', '6', '2', '4']);
+    final card = t.getRect(find.byType(LxCard));
+    expect((card.center.dx - 640).abs(), lessThan(1));
+    expect(card.width, lessThanOrEqualTo(640));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/place_value_grid_1280.png'),
+    );
   });
 }

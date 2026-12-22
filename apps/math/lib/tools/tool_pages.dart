@@ -228,7 +228,7 @@ class _PlaceValueGridState extends State<PlaceValueGrid> {
     );
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 1280),
+        constraints: const BoxConstraints(maxWidth: 640),
         child: LxCard(
           child: Padding(
             padding: const EdgeInsets.all(16),
