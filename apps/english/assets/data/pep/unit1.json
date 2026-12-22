@@ -26,6 +26,11 @@
    "id": "english.g3.pep.u01.k004",
    "name": "做好朋友的四件小事",
    "pattern": "I smile. / I listen. / I help. / I share."
+  },
+  {
+   "id": "english.g3.pep.u01.k005",
+   "name": "同伴遇到小麻烦：安慰与分享",
+   "pattern": "Oh no! / It's OK. / We can share. / Thank you."
   }
  ],
  "words": [
@@ -68,7 +73,11 @@
   "What's your name?",
   "I'm ___.",
   "Nice to meet you.",
-  "Nice to meet you, too."
+  "Nice to meet you, too.",
+  "Oh no!",
+  "It's OK.",
+  "We can share.",
+  "Thank you."
  ],
  "lessons": [
   {
@@ -101,7 +110,8 @@
    "lessonId": "u1-c",
    "title": "Project 与 Self-check",
    "knowledgePoints": [
-    "english.g3.pep.u01.k004"
+    "english.g3.pep.u01.k004",
+    "english.g3.pep.u01.k005"
    ],
    "words": [
     "smile",
