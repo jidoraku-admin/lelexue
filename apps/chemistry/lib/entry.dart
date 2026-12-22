@@ -18,6 +18,7 @@ import 'content/unit2_experiment_loader.dart';
 import 'content/unit3_experiment_loader.dart';
 import 'content/unit4_experiment_loader.dart';
 import 'content/unit6_experiment_loader.dart';
+import 'content/unit5_experiment_loader.dart';
 import 'content/unit7_experiment_loader.dart';
 import 'content/chemistry_guide.dart';
 import 'content/display_name.dart';
@@ -400,6 +401,7 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 await loadUnit2Experiments(chemistryBundle),
                 await loadUnit3Experiments(chemistryBundle),
                 await loadUnit4Experiments(chemistryBundle),
+                await loadUnit5Experiments(chemistryBundle),
                 await loadUnit6Experiments(chemistryBundle),
                 await loadUnit7Experiments(chemistryBundle),
               ];
