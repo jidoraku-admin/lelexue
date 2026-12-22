@@ -16,7 +16,7 @@
     {
       "lessonId": "math.g3.v1.u07.l02",
       "screens": [
-        {"type": "scene", "text": "视视回头看了看分数，发现它和除法也有联系：把整体平均分，其实就是除。"},
+        {"type": "scene", "text": "视视回头看了看分数，发现它和平均分也有关：把整体平均分成几份，每份就是几分之一。"},
         {"type": "demo", "demoKind": "fraction", "text": "点「动一动」，把几个物体平均分，看分数怎样表示一份。"},
         {"type": "method", "text": "分数表示平均分后的份数，比较和加减都和分母分子有关。"},
         {"type": "check", "text": "小检查", "check": {"stem": "同分母分数加减，分母怎么办？", "options": ["不变", "相加", "相乘"], "answer": 0, "replayScreen": 1}},
@@ -27,7 +27,7 @@
       "lessonId": "math.g3.v1.u07.l03",
       "screens": [
         {"type": "scene", "text": "视视想把长度、质量单位整理成一张进率表，方便比较。"},
-        {"type": "demo", "demoKind": "ruler", "text": "点「动一动」，把毫米、厘米、分米、米、千米依次排好，标出进率。"},
+        {"type": "demo", "demoKind": "steps", "text": "点「动一动」，把毫米、厘米、分米、米、千米依次排好，标出进率。"},
         {"type": "method", "text": "整理单位时，先记住几个关键进率，再推出其他的。"},
         {"type": "check", "text": "小检查", "check": {"stem": "1 米等于多少厘米？", "options": ["100 厘米", "10 厘米", "1000 厘米"], "answer": 0, "replayScreen": 1}},
         {"type": "keypoints", "text": "本课要点", "keyPoints": ["长度单位：毫米、厘米、分米、米、千米", "质量单位：克、千克、吨", "大单位换小单位乘进率", "选单位看物体大小"]}

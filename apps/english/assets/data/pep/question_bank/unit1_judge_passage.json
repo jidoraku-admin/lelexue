@@ -172,6 +172,48 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 3
+  },
+  {
+   "id": "english.g3.pep.u01.jp005",
+   "itemType": "judge_passage",
+   "knowledgePoints": [
+    "english.g3.pep.u01.k005"
+   ],
+   "level": 3,
+   "difficulty": 3,
+   "stem": {
+    "text": "Mia: Oh no! I have no pencil.\nTom: It's OK. We can share.\nTom 想怎么帮 Mia？"
+   },
+   "options": [
+    {
+     "text": "一起用他的铅笔"
+    },
+    {
+     "text": "不理她"
+    },
+    {
+     "text": "说再见"
+    },
+    {
+     "text": "借走她的书"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "We can share. 是我们可以分享。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit1.json 句型（EN-T-335，不抄课文）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 3
   }
  ]
 }
