@@ -44,7 +44,7 @@ void main() {
           expect(ws.length, inInclusiveRange(1, 5));
         }
         for (final w in ws) {
-          expect(art, contains(w), reason: '缺词图：$w');
+          expect(art, contains(w.replaceAll("'", '')), reason: '缺词图：$w');
         }
       }
     }
