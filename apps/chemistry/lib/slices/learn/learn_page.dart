@@ -110,49 +110,44 @@ class _LearnPageState extends State<LearnPage> {
       title: widget.title,
       phase: 0,
       onClose: () => Navigator.of(context).maybePop(),
-      // 宽屏居中限宽（S-65-a 共通版心到位后改用共通组件）。
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 960),
-          child: ListView(
-            children: [
-              if (_index == 0 && explain != null) _explainCard(explain),
-              Text(
-                '第 ${_index + 1} / ${_screens.length} 屏',
-                key: const Key('learn-progress'),
-                style: const TextStyle(color: LxColors.textSecondary),
-              ),
-              const SizedBox(height: 12),
-              if (_index == 0 && widget.lesson.goal != null) ...[
-                LxCard(
-                  key: const Key('learn-goal'),
-                  color: LxColors.correctBg,
-                  padding: const EdgeInsets.all(12),
-                  child: Text(
-                    widget.lesson.goal!,
-                    style: const TextStyle(color: LxColors.text),
-                  ),
-                ),
-                const SizedBox(height: 12),
-              ],
-              if (_screen.safety != null) ...[
-                LxCard(
-                  key: const Key('learn-safety'),
-                  color: LxColors.explainBg,
-                  padding: const EdgeInsets.all(12),
-                  child: Text(
-                    '安全提示：${_screen.safety}',
-                    style: const TextStyle(color: LxColors.text),
-                  ),
-                ),
-                const SizedBox(height: 12),
-              ],
-              ..._body(),
-              const SizedBox(height: 16),
-              _nav(),
-            ],
+      // 版心由 LessonScaffold 提供（S-65-a）。
+      body: ListView(
+        children: [
+          if (_index == 0 && explain != null) _explainCard(explain),
+          Text(
+            '第 ${_index + 1} / ${_screens.length} 屏',
+            key: const Key('learn-progress'),
+            style: const TextStyle(color: LxColors.textSecondary),
           ),
-        ),
+          const SizedBox(height: 12),
+          if (_index == 0 && widget.lesson.goal != null) ...[
+            LxCard(
+              key: const Key('learn-goal'),
+              color: LxColors.correctBg,
+              padding: const EdgeInsets.all(12),
+              child: Text(
+                widget.lesson.goal!,
+                style: const TextStyle(color: LxColors.text),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (_screen.safety != null) ...[
+            LxCard(
+              key: const Key('learn-safety'),
+              color: LxColors.explainBg,
+              padding: const EdgeInsets.all(12),
+              child: Text(
+                '安全提示：${_screen.safety}',
+                style: const TextStyle(color: LxColors.text),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+          ..._body(),
+          const SizedBox(height: 16),
+          _nav(),
+        ],
       ),
     );
   }
