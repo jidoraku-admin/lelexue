@@ -1,0 +1,237 @@
+{
+ "id": "frame_window",
+ "groupSize": 5,
+ "texts": {
+  "pageTitle": "窗外列车",
+  "goal": "点选一个参照物，看看窗外的物体相对它是怎么动的。",
+  "tierBasic": "基础",
+  "tierStandard": "标准",
+  "tierAdvanced": "提高",
+  "refHint": "选参照物：",
+  "viewLine": "以「{ref}」为参照物，{obj}看起来{word}。",
+  "wordStill": "静止不动",
+  "wordForward": "向前运动",
+  "wordBackward": "向后运动",
+  "noRef": "还没选参照物，先点一个试试。",
+  "targetLine": "目标：让{obj}看起来{word}。",
+  "submit": "就是这个参照物",
+  "tipMiss": "以「{ref}」为参照物时，{obj}{word}，和目标不一样，换一个参照物再试。",
+  "tipLowered": "（已为你换成更简单的一题。）",
+  "tipPick": "先选一个参照物。",
+  "solved": "做到了！选对参照物，就能让同一个物体看起来不一样。",
+  "lesson": "运动是相对的：同一个物体，选不同的参照物，结论可能不同。",
+  "finished": "这一组完成了 {n} 个窗口，随时可以再来。",
+  "again": "下一个",
+  "explain": "试试切换参照物：{obj}相对不同参照物，运动情况会变。",
+  "loadError": "题目暂时没有加载出来，请稍后再试。"
+ },
+ "scenes": [
+  {
+   "id": "luggage",
+   "tier": 0,
+   "objectId": "bag",
+   "expect": "still",
+   "explain": "行李和车厢一起走，以车厢为参照物它不动。",
+   "objects": [
+    {
+     "id": "bag",
+     "label": "红色行李",
+     "velocity": 20
+    }
+   ],
+   "refs": [
+    {
+     "id": "platform",
+     "label": "站台",
+     "velocity": 0
+    },
+    {
+     "id": "carriage",
+     "label": "本车厢",
+     "velocity": 20
+    },
+    {
+     "id": "opposite",
+     "label": "对面列车",
+     "velocity": -25
+    }
+   ]
+  },
+  {
+   "id": "tree-back",
+   "tier": 0,
+   "objectId": "tree",
+   "expect": "backward",
+   "explain": "车往前开，以本车厢为参照物，树向后退。",
+   "objects": [
+    {
+     "id": "tree",
+     "label": "窗外的树",
+     "velocity": 0
+    }
+   ],
+   "refs": [
+    {
+     "id": "platform",
+     "label": "站台",
+     "velocity": 0
+    },
+    {
+     "id": "carriage",
+     "label": "本车厢",
+     "velocity": 20
+    }
+   ]
+  },
+  {
+   "id": "tree-still",
+   "tier": 0,
+   "objectId": "tree",
+   "expect": "still",
+   "explain": "树扎在地上，以站台为参照物它不动。",
+   "objects": [
+    {
+     "id": "tree",
+     "label": "窗外的树",
+     "velocity": 0
+    }
+   ],
+   "refs": [
+    {
+     "id": "carriage",
+     "label": "本车厢",
+     "velocity": 20
+    },
+    {
+     "id": "platform",
+     "label": "站台",
+     "velocity": 0
+    }
+   ]
+  },
+  {
+   "id": "opposite-back",
+   "tier": 1,
+   "objectId": "opp",
+   "expect": "backward",
+   "explain": "对面列车向后开，以站台或本车厢为参照物，它都向后退。",
+   "objects": [
+    {
+     "id": "opp",
+     "label": "对面列车",
+     "velocity": -25
+    }
+   ],
+   "refs": [
+    {
+     "id": "platform",
+     "label": "站台",
+     "velocity": 0
+    },
+    {
+     "id": "carriage",
+     "label": "本车厢",
+     "velocity": 20
+    },
+    {
+     "id": "self",
+     "label": "对面列车自己",
+     "velocity": -25
+    }
+   ]
+  },
+  {
+   "id": "same-still",
+   "tier": 1,
+   "objectId": "twin",
+   "expect": "still",
+   "explain": "两列车同向同速，以本车厢为参照物，它相对不动。",
+   "objects": [
+    {
+     "id": "twin",
+     "label": "并排的列车",
+     "velocity": 20
+    }
+   ],
+   "refs": [
+    {
+     "id": "platform",
+     "label": "站台",
+     "velocity": 0
+    },
+    {
+     "id": "carriage",
+     "label": "本车厢",
+     "velocity": 20
+    },
+    {
+     "id": "opposite",
+     "label": "对面列车",
+     "velocity": -25
+    }
+   ]
+  },
+  {
+   "id": "fast-forward",
+   "tier": 2,
+   "objectId": "fast",
+   "expect": "forward",
+   "explain": "快车比本车快，以本车厢为参照物，它向前超过去。",
+   "objects": [
+    {
+     "id": "fast",
+     "label": "同向快车",
+     "velocity": 30
+    }
+   ],
+   "refs": [
+    {
+     "id": "slow",
+     "label": "更慢的货车",
+     "velocity": 10
+    },
+    {
+     "id": "carriage",
+     "label": "本车厢",
+     "velocity": 20
+    },
+    {
+     "id": "fastself",
+     "label": "同向快车自己",
+     "velocity": 30
+    }
+   ]
+  },
+  {
+   "id": "slow-back",
+   "tier": 2,
+   "objectId": "freight",
+   "expect": "backward",
+   "explain": "货车比本车慢，以本车厢为参照物，它向后退。",
+   "objects": [
+    {
+     "id": "freight",
+     "label": "同向货车",
+     "velocity": 10
+    }
+   ],
+   "refs": [
+    {
+     "id": "carriage",
+     "label": "本车厢",
+     "velocity": 20
+    },
+    {
+     "id": "platform",
+     "label": "站台",
+     "velocity": 0
+    },
+    {
+     "id": "freightself",
+     "label": "货车自己",
+     "velocity": 10
+    }
+   ]
+  }
+ ]
+}
