@@ -31,9 +31,11 @@ for line in sec.splitlines():
 experiments = []
 for l in lessons:
     for k in l["kps"]:
-        m = re.match(r"^(实验\d-\d|探究|实验活动\d)", k["text"])
-        if m:
-            experiments.append({"kp": k["id"], "lesson": l["title"], "name": m.group(1)})
+        names = re.findall(r"实验活动\d|实验\d-\d", k["text"])
+        if not names and k["text"].startswith("探究"):
+            names = ["探究"]
+        for nm in names:
+            experiments.append({"kp": k["id"], "lesson": l["title"], "name": nm})
 out = {
     "textbook": "人教版九年级化学上册",
     "page_note": "教材印刷页码；阅读器页码=印刷页码+7",
