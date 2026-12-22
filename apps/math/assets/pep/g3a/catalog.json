@@ -55,7 +55,8 @@
       ],
       "stepFiles": {
         "build": "assets/pep/g3a/data/math-g3-unit01-build-items.json",
-        "occlusion": "assets/pep/g3a/data/math-g3-unit01-occlusion-items.json"
+        "occlusion": "assets/pep/g3a/data/math-g3-unit01-occlusion-items.json",
+        "net": "assets/pep/g3a/data/math-g3-unit01-net-items.json"
       },
       "learnFile": "assets/pep/g3a/learn/unit01.json",
       "intro": "island1",
