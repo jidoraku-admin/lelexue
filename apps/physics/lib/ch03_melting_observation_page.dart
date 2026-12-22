@@ -16,6 +16,9 @@ class Ch03MeltingObservationPage extends StatefulWidget {
     this.embedded = false,
   });
 
+  /// 学习屏只读嵌入：不带 Scaffold，对照结果不回调（不判星、不记掌握）。
+  final bool embedded;
+
   final MeltCurve curve;
 
   /// 页面固定文案，来自关卡数据的 ui 块（PH-IN-24）。
@@ -23,9 +26,6 @@ class Ch03MeltingObservationPage extends StatefulWidget {
 
   /// 对照后回调预测是否正确（一次对照记 1 题）。
   final ValueChanged<bool>? onCompared;
-
-  /// 学习屏只读嵌入：不带 Scaffold，对照后不回调（不判星、不记掌握）。
-  final bool embedded;
 
   @override
   State<Ch03MeltingObservationPage> createState() =>
@@ -45,82 +45,90 @@ class _Ch03MeltingObservationPageState
   @override
   Widget build(BuildContext context) {
     final c = widget.curve;
-    final list = ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Text(_t('promptTemplate').replaceAll('{substance}', c.substance)),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final t in MeltTrend.values)
-              LxButton.secondary(
-                key: Key('melt-predict-${t.name}'),
-                onPressed: _prediction != null
-                    ? null
-                    : () => setState(() => _prediction = t),
-                label: _t(t.textKey),
-              ),
-          ],
-        ),
-        if (_prediction != null) ...[
-          const SizedBox(height: 12),
-          Text(
-            _t('predictionTemplate')
-                .replaceAll('{label}', _t(_prediction!.textKey)),
-          ),
-          LxButton.primary(
-            key: const Key('melt-step'),
-            onPressed: _seenAll || _compared
-                ? null
-                : () => setState(() => _minute++),
-            label: _t('step'),
-          ),
-          Text(
-            _t('minuteTemplate')
-                .replaceAll('{minute}', '$_minute')
-                .replaceAll('{temp}', '${c.temps[_minute]}')
-                .replaceAll('{state}', stateLabel(c, _minute, widget.ui)),
-          ),
-          SizedBox(
-            height: 140,
-            width: double.infinity,
-            child: CustomPaint(
-              key: const Key('melt-curve'),
-              painter: _CurvePainter(
-                c.temps.sublist(0, _minute + 1),
-                c.temps,
-                Theme.of(context).colorScheme.primary,
-              ),
-            ),
-          ),
-          LxButton.primary(
-            key: const Key('melt-compare'),
-            onPressed: _seenAll && !_compared
-                ? () {
-                    setState(() => _compared = true);
-                    widget.onCompared?.call(
-                      isMeltPredictionCorrect(_prediction!, c),
-                    );
-                  }
-                : null,
-            label: _t('compare'),
-          ),
-          if (_compared) ...[
-            if (c.plateau != null) Text(_t('plateau')),
-            Text(meltConclusion(_prediction!, c, widget.ui)),
-          ],
-        ],
-      ],
-    );
-    if (widget.embedded) return list;
+    final body = _buildBody(context, c);
+    if (widget.embedded) return body;
     return LessonScaffold(
       subject: 'physics',
-      title:
-          '${PhysicsCatalog.current.unit(3).title}$hubTitleJoiner${PhysicsCatalog.current.unit(3).lessons[1].title}${_t('observeSuffix')}',
+      title: '${PhysicsCatalog.current.unit(3).title}$hubTitleJoiner${PhysicsCatalog.current.unit(3).lessons[1].title}${_t('observeSuffix')}',
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
-      body: list,
+      body: body,
     );
+  }
+
+  Widget _buildBody(BuildContext context, MeltCurve c) {
+    {
+      return ListView(
+        shrinkWrap: widget.embedded,
+        physics: widget.embedded ? const NeverScrollableScrollPhysics() : null,
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(_t('promptTemplate').replaceAll('{substance}', c.substance)),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final t in MeltTrend.values)
+                LxButton.secondary(
+                  key: Key('melt-predict-${t.name}'),
+                  onPressed: _prediction != null
+                      ? null
+                      : () => setState(() => _prediction = t),
+                  label: _t(t.textKey),
+                ),
+            ],
+          ),
+          if (_prediction != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              _t('predictionTemplate').replaceAll('{label}', _t(_prediction!.textKey)),
+            ),
+            LxButton.primary(
+              key: const Key('melt-step'),
+              onPressed: _seenAll || _compared
+                  ? null
+                  : () => setState(() => _minute++),
+              label: _t('step'),
+            ),
+            Text(
+              _t('minuteTemplate')
+                  .replaceAll('{minute}', '$_minute')
+                  .replaceAll('{temp}', '${c.temps[_minute]}')
+                  .replaceAll('{state}', stateLabel(c, _minute, widget.ui)),
+            ),
+            SizedBox(
+              height: 140,
+              width: double.infinity,
+              child: CustomPaint(
+                key: const Key('melt-curve'),
+                painter: _CurvePainter(
+                  c.temps.sublist(0, _minute + 1),
+                  c.temps,
+                  Theme.of(context).colorScheme.primary,
+                ),
+              ),
+            ),
+            LxButton.primary(
+              key: const Key('melt-compare'),
+              onPressed: _seenAll && !_compared
+                  ? () {
+                      setState(() => _compared = true);
+                      if (!widget.embedded) {
+                        widget.onCompared?.call(
+                          isMeltPredictionCorrect(_prediction!, c),
+                        );
+                      }
+                    }
+                  : null,
+              label: _t('compare'),
+            ),
+            if (_compared) ...[
+              if (c.plateau != null) Text(_t('plateau')),
+              Text(meltConclusion(_prediction!, c, widget.ui)),
+            ],
+          ],
+        ],
+      );
+    }
   }
 }
 

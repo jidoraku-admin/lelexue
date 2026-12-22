@@ -12,30 +12,14 @@ import '../ch03_melting_observation_page.dart';
 import '../core/physics_assets.dart';
 
 const Set<String> kLearnSimPageKinds = {
-  'ch01_observation',
-  'ch02_pitch',
-  'ch02_workshop',
-  'ch03_melting',
-  'ch03_boiling',
-  'ch03_sublimation',
-  'ch03_workshop',
-  'ch04_straight',
-  'ch04_reflection',
-  'ch04_mirror',
-  'ch04_refraction',
-  'ch05_lens_image',
-  'ch05_workshop',
-  'ch06_density',
-  't3_gauge',
-  't1_frame',
+  'ch01_observation', 'ch02_pitch', 'ch02_workshop', 'ch03_melting',
+  'ch03_boiling', 'ch03_workshop', 'ch04_straight', 'ch04_reflection',
+  'ch04_mirror', 'ch04_refraction', 'ch05_lens_image', 'ch05_workshop',
+  'ch06_density', 't3_gauge', 't1_frame',
 };
 
 /// 已有只读嵌入实现的 pageKind；其余登记项必须标 placeholder，随实现递减。
-const Set<String> kLearnSimImplemented = {
-  'ch01_observation',
-  'ch02_pitch',
-  'ch03_melting',
-};
+const Set<String> kLearnSimImplemented = {'ch01_observation', 'ch02_pitch', 'ch03_melting'};
 
 const List<String> learnSimTextKeys = ['simPlaceholder', 'simLoadFailed'];
 
@@ -107,16 +91,14 @@ LearnSimRegistry parseLearnSimRegistry(String source) {
         params['$k'] = v;
       });
     }
-    out.add(
-      LearnSimEntry(
-        simId: id,
-        pageKind: kind,
-        dataFile: file,
-        placeholder: r['placeholder'] == true,
-        initialParams: params,
-        hintKey: r['hintKey'] as String?,
-      ),
-    );
+    out.add(LearnSimEntry(
+      simId: id,
+      pageKind: kind,
+      dataFile: file,
+      placeholder: r['placeholder'] == true,
+      initialParams: params,
+      hintKey: r['hintKey'] as String?,
+    ));
   }
   return LearnSimRegistry(out, texts);
 }
@@ -136,7 +118,7 @@ class _LearnSimLoader extends StatelessWidget {
       future: source != null
           ? Future.sync(() => parseLearnSimRegistry(source!))
           : loadPhysicsString(physicsData('learn_sim_registry.json'))
-                .then(parseLearnSimRegistry),
+              .then(parseLearnSimRegistry),
       builder: (context, snap) {
         if (snap.hasError) {
           return LxEmptyState(
@@ -145,9 +127,7 @@ class _LearnSimLoader extends StatelessWidget {
           );
         }
         final reg = snap.data;
-        if (reg == null) {
-          return const Center(child: CircularProgressIndicator());
-        }
+        if (reg == null) return const Center(child: CircularProgressIndicator());
         final e = reg.find(simId);
         if (e == null || !kLearnSimImplemented.contains(e.pageKind)) {
           return LxEmptyState(
@@ -198,7 +178,6 @@ class _EmbeddedObservation extends StatelessWidget {
   }
 }
 
-/// 熔化曲线只读嵌入：取第一条曲线，不回调判星。
 class _EmbeddedMelting extends StatelessWidget {
   const _EmbeddedMelting({required this.file, required this.failText});
   final String file;
@@ -206,10 +185,10 @@ class _EmbeddedMelting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<(MeltCurve, Map<String, dynamic>)>(
+    return FutureBuilder<(List<MeltCurve>, Map<String, dynamic>)>(
       future: loadPhysicsString(physicsData(file)).then(
         (s) => (
-          parseMeltCurves(s).first,
+          parseMeltCurves(s),
           (jsonDecode(s) as Map<String, dynamic>)['ui'] as Map<String, dynamic>,
         ),
       ),
@@ -218,7 +197,7 @@ class _EmbeddedMelting extends StatelessWidget {
         final d = snap.data;
         if (d == null) return const Center(child: CircularProgressIndicator());
         return Ch03MeltingObservationPage(
-          curve: d.$1,
+          curve: d.$1.first,
           ui: d.$2,
           embedded: true,
         );
