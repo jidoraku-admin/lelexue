@@ -1,0 +1,283 @@
+import 'dart:convert';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/game_kit/game_kit.dart' show BuildResult;
+import 'package:shared/widgets/widgets.dart';
+
+import '../data/english_assets.dart';
+import '../data/speech_player.dart';
+import '../domain/exam_hall_adapter.dart';
+import '../domain/exam_hall_round.dart';
+import '../domain/unit_loader.dart';
+import 'lx_loading_view.dart';
+
+class _ExamData {
+  _ExamData(this.exam, this.unitSource, this.unitJson, this.listenPlace);
+  final Map<String, dynamic> exam;
+  final String unitSource;
+  final Map<String, dynamic> unitJson;
+  final Map<String, dynamic> listenPlace;
+}
+
+/// 考场切磋（R11）：本单元的守关考场，依次用拼词、拼句、摆放完成任务；
+/// 通过得一页古籍，没过的式提示「回去温习」，可重修再考。无计时、无排名。
+/// 页面只做展示；进度与判定在 [ExamHallRound]，数据在单元数据同目录 exam_hall.json。
+class ExamHallPage extends StatefulWidget {
+  const ExamHallPage({super.key, required this.assetPath, this.seed = 0});
+
+  final String assetPath;
+  final int seed;
+
+  static String dataPathFor(String assetPath, String file) =>
+      '${assetPath.substring(0, assetPath.lastIndexOf('/') + 1)}$file';
+
+  static String unitKeyFor(String assetPath) => assetPath
+      .substring(assetPath.lastIndexOf('/') + 1)
+      .replaceAll('.json', '');
+
+  @override
+  State<ExamHallPage> createState() => _ExamHallPageState();
+}
+
+class _ExamHallPageState extends State<ExamHallPage> {
+  late final Future<_ExamData> _future = _load();
+  final SpeechPlayer _speech = SpeechPlayer();
+  _ExamData? _data;
+  ExamHallRound? _round;
+  int _seed = 0;
+  String? _message;
+  bool _finished = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _seed = widget.seed;
+  }
+
+  @override
+  void dispose() {
+    _speech.dispose();
+    super.dispose();
+  }
+
+  Future<Map<String, dynamic>> _json(String path) async =>
+      jsonDecode(await englishBundle.loadString(path)) as Map<String, dynamic>;
+
+  Future<_ExamData> _load() async {
+    final source = await englishBundle.loadString(widget.assetPath);
+    return _ExamData(
+      await _json(ExamHallPage.dataPathFor(widget.assetPath, 'exam_hall.json')),
+      source,
+      jsonDecode(source) as Map<String, dynamic>,
+      await _json(
+        ExamHallPage.dataPathFor(widget.assetPath, 'listen_place.json'),
+      ),
+    );
+  }
+
+  void _start(_ExamData d) {
+    _round = examHallFromData(
+      examJson: d.exam,
+      unitKey: ExamHallPage.unitKeyFor(widget.assetPath),
+      unit: const UnitLoader().parse(d.unitSource),
+      unitJson: d.unitJson,
+      listenPlaceJson: d.listenPlace,
+      seed: _seed++,
+    );
+    _message = null;
+    _finished = false;
+    _speakCurrent();
+  }
+
+  /// 当前题要读的音频文本（拼词读词、拼句读句、摆放读指令）。
+  void _speakCurrent() {
+    final r = _round;
+    if (r == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _round == r && !_finished) _speech.speak(_audio(r.stage));
+    });
+  }
+
+  String _audio(ExamStage s) {
+    if (s is WordDragStage) return s.round.current.audioId;
+    if (s is SentenceBlocksStage) return s.round.current.audioId;
+    if (s is ListenPlaceStage) return s.round.current.audioId;
+    return '';
+  }
+
+  void _afterSubmit(BuildResult result) {
+    final r = _round!;
+    final s = r.stage;
+    final ok = s.noteResult(result.completed);
+    setState(() {
+      _message = ok
+          ? '对了！'
+          : s.justSimplified
+          ? '换个简单点的：已经帮你减轻了一点。'
+          : '再试一次，对的部分留着，不扣分。';
+    });
+    if (ok) _speech.speak(_audio(s));
+  }
+
+  void _next() {
+    final r = _round!;
+    final s = r.stage;
+    setState(() {
+      _message = null;
+      if (r.isFinished) {
+        _finished = true;
+      } else if (s.isFinished) {
+        r.nextStage();
+      } else {
+        s.next();
+      }
+    });
+    if (!_finished) _speakCurrent();
+  }
+
+  String _hint(ExamStage s) {
+    if (s is WordDragStage) return '听词，把拼块拖进空格拼出来：${s.round.current.zh}';
+    if (s is SentenceBlocksStage) return '把词块拖进空格，拼成一句话';
+    if (s is ListenPlaceStage) {
+      final it = s.round.current;
+      return '听指令，把物品拖到对应的位置　${it.slots.map((e) => '${e.label}（${e.zh}）').join('　')}';
+    }
+    return '';
+  }
+
+  Widget _result(ExamHallRound r, VoidCallback close) {
+    if (r.passed) {
+      return Scaffold(
+        body: ResultScaffold(
+          key: const ValueKey('exam-hall-result'),
+          learnedNames: [
+            if (r.scrollTitle.isNotEmpty) '古籍：${r.scrollTitle}',
+            ...r.learned,
+          ],
+          primaryLabel: '再考一次',
+          onPrimary: () => setState(() => _start(_data!)),
+          onGrowth: close,
+        ),
+      );
+    }
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                '还差一点点，重修再考',
+                key: ValueKey('exam-hall-retake-title'),
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                '回去温习：${r.reviewMoves.join('、')}',
+                key: const ValueKey('exam-hall-review'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 18),
+              ),
+              const SizedBox(height: 24),
+              LxButton.primary(
+                key: const ValueKey('exam-hall-retake'),
+                label: '重修再考',
+                onPressed: () => setState(() => _start(_data!)),
+              ),
+              TextButton(onPressed: close, child: const Text('先回去温习')),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<_ExamData>(
+      future: _future,
+      builder: (context, snap) {
+        if (snap.hasError) return Center(child: Text('加载失败：${snap.error}'));
+        if (!snap.hasData) return const LxLoadingView();
+        if (_data == null) {
+          _data = snap.data;
+          _start(_data!);
+        }
+        final r = _round;
+        if (r == null) {
+          return const Scaffold(body: Center(child: Text('这个单元还没有考场')));
+        }
+        void close() => Navigator.of(context).maybePop();
+        if (_finished) return _result(r, close);
+        final s = r.stage;
+        final last = s.isFinished;
+        return LessonScaffold(
+          subject: 'english',
+          title: '考场切磋',
+          phase: 1,
+          step: r.stageIndex,
+          total: r.stageCount,
+          onClose: close,
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                '${r.examiner.isEmpty ? '考官' : r.examiner}：第 ${r.stageIndex + 1} 式 · ${s.move}',
+                key: const ValueKey('exam-hall-stage'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 18),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                _hint(s),
+                key: const ValueKey('exam-hall-hint'),
+                textAlign: TextAlign.center,
+              ),
+              TextButton.icon(
+                key: const ValueKey('exam-hall-listen'),
+                onPressed: () => _speech.speak(_audio(s)),
+                icon: const Icon(Icons.volume_up),
+                label: const Text('再听一遍'),
+              ),
+              DragBuildView(
+                key: ValueKey(
+                  'exam-hall-${r.stageIndex}-${s.index}-${s.engine.hashCode}',
+                ),
+                engine: s.engine,
+                submitLabel: '检查',
+                undoLabel: '撤回',
+                clearLabel: '清空',
+                onSubmitted: _afterSubmit,
+              ),
+              if (_message != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    _message!,
+                    key: const ValueKey('exam-hall-notice'),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              if (s.itemDone)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: LxButton.primary(
+                    key: const ValueKey('exam-hall-next'),
+                    label: r.isFinished
+                        ? '看结果'
+                        : last
+                        ? '下一式'
+                        : '下一题',
+                    onPressed: _next,
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

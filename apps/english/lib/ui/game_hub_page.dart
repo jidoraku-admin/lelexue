@@ -13,6 +13,7 @@ import 'frog_pond_game_page.dart';
 import 'dialogue_play_page.dart';
 import 'match_clear_page.dart';
 import 'ruin_puzzle_page.dart';
+import 'exam_hall_page.dart';
 import 'guess_sort_page.dart';
 import 'gate_page.dart';
 import 'guess_game_page.dart';
@@ -157,6 +158,12 @@ class _GameHubPageState extends State<GameHubPage> {
         desc: '把词拖进 a 篮或 an 篮（颜色、数字同理），边分边听读音。',
         icon: Icons.shopping_basket,
         page: GuessSortPage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '考场切磋',
+        desc: '本单元考场：用拼词、拼句、摆放过三式，通过得一页古籍。',
+        icon: Icons.school,
+        page: ExamHallPage(assetPath: assetPath),
       ),
       _Game(
         title: '青蛙吃虫',
