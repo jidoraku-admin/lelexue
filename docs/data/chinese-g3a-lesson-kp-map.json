@@ -364,8 +364,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u1-l1.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.绞丝旁.B",
      "ch.explain.u1.C"
     ]
    },
@@ -431,8 +429,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u1-l2.A",
-     "ch.explain.rad.三点水.B",
-     "ch.explain.rad.草字头.B",
      "ch.explain.u1.C"
     ]
    },
@@ -477,8 +473,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u1-l3.A",
-     "ch.explain.rad.单人旁.B",
-     "ch.explain.rad.言字旁.B",
      "ch.explain.u1.C"
     ]
    },
@@ -524,9 +518,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u2-l4.A",
-     "ch.explain.rad.木字旁.B",
-     "ch.explain.rad.双人旁.B",
-     "ch.explain.rad.广字旁.B",
      "ch.explain.u2.C"
     ]
    },
@@ -654,9 +645,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u2-l6.A",
-     "ch.explain.rad.木字旁.B",
-     "ch.explain.rad.绞丝旁.B",
-     "ch.explain.rad.金字旁.B",
      "ch.explain.u2.C"
     ]
    },
@@ -704,8 +692,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u2-l7.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.提手旁.B",
      "ch.explain.u2.C"
     ]
    },
@@ -770,8 +756,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u3-l8.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.绞丝旁.B",
      "ch.explain.u3.C"
     ]
    },
@@ -822,9 +806,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u3-l9.A",
-     "ch.explain.rad.言字旁.B",
-     "ch.explain.rad.左耳旁.B",
-     "ch.explain.rad.女字旁.B",
      "ch.explain.u3.C"
     ]
    },
@@ -878,9 +859,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u3-l10.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.言字旁.B",
-     "ch.explain.rad.左耳旁.B",
      "ch.explain.u3.C"
     ]
    },
@@ -977,9 +955,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u4-l11.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.草字头.B",
-     "ch.explain.rad.金字旁.B",
      "ch.explain.u4.C"
     ]
    },
@@ -1047,7 +1022,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u4-l12.A",
-     "ch.explain.rad.口字旁.B",
      "ch.explain.u4.C"
     ]
    },
@@ -1099,8 +1073,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u4-l13.A",
-     "ch.explain.rad.言字旁.B",
-     "ch.explain.rad.三点水.B",
      "ch.explain.u4.C"
     ]
    },
@@ -1192,8 +1164,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u5-l14.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.双人旁.B",
      "ch.explain.u5.C"
     ]
    },
@@ -1260,9 +1230,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u5-l15.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.草字头.B",
-     "ch.explain.rad.金字旁.B",
      "ch.explain.u5.C"
     ]
    },
@@ -1329,7 +1296,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u6-l16.A",
-     "ch.explain.rad.单人旁.B",
      "ch.explain.u6.C"
     ]
    },
@@ -1400,7 +1366,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u6-l17.A",
-     "ch.explain.rad.三点水.B",
      "ch.explain.u6.C"
     ]
    },
@@ -1464,7 +1429,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u6-l18.A",
-     "ch.explain.rad.单人旁.B",
      "ch.explain.u6.C"
     ]
    },
@@ -1509,9 +1473,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u6-l19.A",
-     "ch.explain.rad.单人旁.B",
-     "ch.explain.rad.言字旁.B",
-     "ch.explain.rad.贝字旁.B",
      "ch.explain.u6.C"
     ]
    },
@@ -1565,8 +1526,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u7-l20.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.草字头.B",
      "ch.explain.u7.C"
     ]
    },
@@ -1637,9 +1596,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u7-l21.A",
-     "ch.explain.rad.口字旁.B",
-     "ch.explain.rad.三点水.B",
-     "ch.explain.rad.女字旁.B",
      "ch.explain.u7.C"
     ]
    },
@@ -1707,8 +1663,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u7-l22.A",
-     "ch.explain.rad.贝字旁.B",
-     "ch.explain.rad.广字旁.B",
      "ch.explain.u7.C"
     ]
    },
@@ -1781,7 +1735,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u8-l23.A",
-     "ch.explain.rad.口字旁.B",
      "ch.explain.u8.C"
     ]
    },
@@ -1849,7 +1802,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u8-l24.A",
-     "ch.explain.rad.贝字旁.B",
      "ch.explain.u8.C"
     ]
    },
@@ -1915,9 +1867,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u8-l25.A",
-     "ch.explain.rad.单人旁.B",
-     "ch.explain.rad.木字旁.B",
-     "ch.explain.rad.左耳旁.B",
      "ch.explain.u8.C"
     ]
    },
@@ -1967,8 +1916,6 @@
     ],
     "explainClipIds": [
      "ch.explain.u8-l26.A",
-     "ch.explain.rad.提手旁.B",
-     "ch.explain.rad.木字旁.B",
      "ch.explain.u8.C"
     ]
    },
