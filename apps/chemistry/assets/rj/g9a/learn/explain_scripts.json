@@ -71,6 +71,29 @@
      "指数越高，说明污染越重，出门要注意防护。"
     ],
     "captionFile": "chemistry_u02_x1_explain.srt"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "认识污染物",
+       "text": "空气污染物主要有颗粒物、二氧化硫、二氧化氮等。"
+      },
+      {
+       "title": "分别折算",
+       "text": "每种污染物的浓度分别折算成各自的分指数。"
+      },
+      {
+       "title": "取最大者",
+       "text": "取分指数最大的一项作为空气质量指数。"
+      },
+      {
+       "title": "看哪项超标",
+       "text": "哪一项最大，就重点看哪一项；图中数值仅作示意。"
+      }
+     ]
+    }
    }
   },
   {
@@ -93,6 +116,25 @@
      "看清大小写，符号才不会弄混。"
     ],
     "captionFile": "chemistry_u03_l3_explain.srt"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "找同类原子",
+       "text": "质子数相同的原子属于同一种元素。"
+      },
+      {
+       "title": "归为一族",
+       "text": "同类原子聚成一族，用同一个符号表示。"
+      },
+      {
+       "title": "规范书写",
+       "text": "符号第一个字母大写，第二个字母小写。"
+      }
+     ]
+    }
    }
   },
   {
@@ -116,6 +158,29 @@
      "今天用电子云描述电子的出没，认识还在发展。"
     ],
     "captionFile": "chemistry_u03_x2_explain.srt"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "实心球模型",
+       "text": "最早把原子看成不可再分的实心球。"
+      },
+      {
+       "title": "枣糕模型",
+       "text": "发现电子后，认为电子嵌在带正电的球体中。"
+      },
+      {
+       "title": "行星式模型",
+       "text": "散射实验表明原子中心有很小的原子核，电子绕核运动。"
+      },
+      {
+       "title": "电子云模型",
+       "text": "电子在核外按概率出现，用电子云描述；每次修正都为解释旧模型解释不了的现象。"
+      }
+     ]
+    }
    }
   },
   {
@@ -138,6 +203,25 @@
      "一氧化碳有毒，要注意通风，这里只作示意。"
     ],
     "captionFile": "chemistry_u06_l2_explain.srt"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "相同的元素",
+       "text": "二氧化碳和一氧化碳都由碳、氧两种元素组成。"
+      },
+      {
+       "title": "不同的分子",
+       "text": "二氧化碳分子多一个氧原子，一氧化碳分子少一个。"
+      },
+      {
+       "title": "性质不同",
+       "text": "分子构成不同，化学性质就不同：一氧化碳有毒，二氧化碳不支持呼吸也不燃烧。"
+      }
+     ]
+    }
    }
   },
   {
@@ -160,6 +244,29 @@
      "我们少用能源、多种树，就是低碳生活。"
     ],
     "captionFile": "chemistry_u06_x5_explain.srt"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "排放",
+       "text": "燃料燃烧、生物呼吸会向大气排放二氧化碳。"
+      },
+      {
+       "title": "吸收",
+       "text": "植物光合作用吸收二氧化碳，放出氧气。"
+      },
+      {
+       "title": "失衡",
+       "text": "排放多于吸收，大气中二氧化碳增多。"
+      },
+      {
+       "title": "低碳生活",
+       "text": "少用一次性用品、节约用电、绿色出行，就是减少排放。"
+      }
+     ]
+    }
    }
   },
   {
@@ -182,6 +289,25 @@
      "所以要节约使用，也要开发新能源。"
     ],
     "captionFile": "chemistry_u07_l2_explain.srt"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "化石能源的形成",
+       "text": "煤、石油、天然气由古代生物遗体经漫长年代形成。"
+      },
+      {
+       "title": "用得快补不上",
+       "text": "使用速度远快于形成速度。"
+      },
+      {
+       "title": "燃烧有污染",
+       "text": "燃烧会放出污染物，要用得好，也要减少污染。"
+      }
+     ]
+    }
    }
   },
   {
@@ -204,6 +330,29 @@
      "发现异味，开窗并请成人处理。"
     ],
     "captionFile": "chemistry_u07_x6_explain.srt"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "柴草",
+       "text": "早期人们主要烧柴草，烟大、效率低。"
+      },
+      {
+       "title": "煤与煤气",
+       "text": "煤和煤气热值更高，但仍有污染。"
+      },
+      {
+       "title": "天然气",
+       "text": "天然气更清洁，燃烧更充分。"
+      },
+      {
+       "title": "安全使用",
+       "text": "可燃气体泄漏有风险，用气处要通风，闻到异味先开窗。"
+      }
+     ]
+    }
    }
   },
   {
@@ -219,6 +368,29 @@
     "steps": "[{apparatus,action,resultState,errorHint}]",
     "source": "C-R2 实验台数据",
     "safety": "仅作教材实验示意，不在家操作"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "检查装置",
+       "text": "先连接装置并检查气密性。"
+      },
+      {
+       "title": "装入药品",
+       "text": "按要求装入药品、固定仪器。"
+      },
+      {
+       "title": "收集气体",
+       "text": "待气泡连续均匀冒出再收集。"
+      },
+      {
+       "title": "结束整理",
+       "text": "先移出导管再停止加热，顺序错了现象就不对；仅作示意，不在家操作。"
+      }
+     ]
+    }
    }
   },
   {
@@ -234,6 +406,25 @@
     "steps": "[{apparatus,action,resultState,errorHint}]",
     "source": "C-R2 实验台数据",
     "safety": "仅作教材实验示意，不在家操作"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "过滤",
+       "text": "过滤除去水中不溶性的大颗粒杂质。"
+      },
+      {
+       "title": "吸附",
+       "text": "活性炭吸附色素和异味。"
+      },
+      {
+       "title": "蒸馏",
+       "text": "蒸馏得到较纯净的水；各步骤去除的杂质不同，顺序决定效果。仅作示意。"
+      }
+     ]
+    }
    }
   },
   {
@@ -249,6 +440,25 @@
     "particles": "[{id,label,charge}]",
     "rules": "[count_equals]",
     "targetState": "数据给出"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "原子的构成",
+       "text": "原子由原子核和核外电子构成。"
+      },
+      {
+       "title": "质子数定元素",
+       "text": "质子数不同，元素就不同。"
+      },
+      {
+       "title": "电子分层排布",
+       "text": "电子按层排布，每层有容量，先排内层。"
+      }
+     ]
+    }
    }
   },
   {
@@ -295,6 +505,25 @@
    },
    "templateData": {
     "rules": "[count_equals]"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "认识原子个数",
+       "text": "元素符号右下角的数字表示一个分子里该原子的个数。"
+      },
+      {
+       "title": "搭出分子",
+       "text": "按原子个数把原子组合成分子。"
+      },
+      {
+       "title": "写出化学式",
+       "text": "把元素符号和右下角数字写在一起，就是化学式。"
+      }
+     ]
+    }
    }
   },
   {
@@ -342,6 +571,25 @@
    "templateData": {
     "rules": "[count_equals]",
     "targetState": "两种排列各一"
+   },
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "同一种元素",
+       "text": "金刚石和石墨都由碳元素组成。"
+      },
+      {
+       "title": "排列不同",
+       "text": "金刚石的碳原子立体网状排列，石墨的碳原子层状排列。"
+      },
+      {
+       "title": "性质差别",
+       "text": "排列方式不同，导致硬度、导电性差别很大。"
+      }
+     ]
+    }
    }
   },
   {
@@ -383,7 +631,26 @@
    "templateData": {
     "existing": "heat_tube_animation, instrument_use_animation"
    },
-   "note": "保留现有动画；专用动画后续按评估 §4 改通用模板"
+   "note": "保留现有动画；专用动画后续按评估 §4 改通用模板",
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "明确目的",
+       "text": "做实验前先弄清要做什么、用什么仪器。"
+      },
+      {
+       "title": "规范取用",
+       "text": "按规定取用药品、使用仪器，不凭感觉操作。"
+      },
+      {
+       "title": "安全第一",
+       "text": "规范操作是为了安全，也让结果可靠；本演示仅作示意，不在家操作。"
+      }
+     ]
+    }
+   }
   },
   {
    "lessonId": "chemistry.g9.v1.u05.x4",
@@ -397,7 +664,26 @@
    "templateData": {
     "existing": "u5_01"
    },
-   "note": "保留，随 C-R4"
+   "note": "保留，随 C-R4",
+   "demoSpec": {
+    "template": "step_through",
+    "data": {
+     "steps": [
+      {
+       "title": "反应物产生氧气",
+       "text": "简易供氧器利用反应物发生反应产生氧气。"
+      },
+      {
+       "title": "控制速度",
+       "text": "反应物与装置设计决定产氧速度。"
+      },
+      {
+       "title": "注意安全",
+       "text": "设计要考虑安全；本演示仅作示意，不在家操作。"
+      }
+     ]
+    }
+   }
   }
  ]
 }
