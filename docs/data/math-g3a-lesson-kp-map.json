@@ -53,18 +53,11 @@
               "fixRow": "MA-70"
             }
           ],
-          "outOfScope": [
-            {
-              "kp": "math.g3.v1.u01.k002",
-              "name": "从正面数并排方块的个数",
-              "reason": "教材 p1–5 没有（0085 审计）",
-              "removeRow": "MA-69"
-            }
-          ]
+          "outOfScope": []
         },
         {
           "lesson": 2,
-          "title": "根据观测猜测积木形状",
+          "title": "根据看到的面猜物体",
           "points": [
             {
               "kp": "math.g3.v1.u01.k003",
@@ -97,14 +90,7 @@
               "fixRow": "MA-70"
             }
           ],
-          "outOfScope": [
-            {
-              "kp": "math.g3.v1.u01.k005",
-              "name": "遮挡与从上面数个数",
-              "reason": "教材 p1–5 没有（0085 审计）",
-              "removeRow": "MA-69"
-            }
-          ]
+          "outOfScope": []
         },
         {
           "lesson": 3,

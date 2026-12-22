@@ -49,7 +49,7 @@ void main() {
     };
     expect(having('build'), isEmpty);
     expect(having('occlusion'), isEmpty);
-    expect(having(\'net\'), {1});
+    expect(having('net'), {1});
     expect(having('length'), {3});
     expect(having('angle'), {5});
     expect(having('fraction'), {6});
