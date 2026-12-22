@@ -1,555 +1,828 @@
 {
- "edition": "pep",
- "volume": "g3a",
- "unit": "u06",
- "itemType": "choose",
- "validation": "not_checked",
- "questions": [
-  {
-   "id": "english.g3.pep.u06.ch001",
-   "itemType": "choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k004"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "单词 three 的意思是："
-   },
-   "options": [
+  "edition": "pep",
+  "volume": "g3a",
+  "unit": "u06",
+  "itemType": "choose",
+  "validation": "not_checked",
+  "questions": [
     {
-     "text": "二"
+      "id": "english.g3.pep.u06.ch001",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "单词 three 的意思是："
+      },
+      "options": [
+        {
+          "text": "二"
+        },
+        {
+          "text": "三"
+        },
+        {
+          "text": "五"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "three 是 3，中文是三。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
     },
     {
-     "text": "三"
+      "id": "english.g3.pep.u06.ch002",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "数字 4 的英文是："
+      },
+      "options": [
+        {
+          "text": "four"
+        },
+        {
+          "text": "five"
+        },
+        {
+          "text": "one"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "4 读作 four。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
     },
     {
-     "text": "五"
+      "id": "english.g3.pep.u06.ch003",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k003"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "按顺序数数：One, two, ___, four 里空格应填："
+      },
+      "options": [
+        {
+          "text": "five"
+        },
+        {
+          "text": "three"
+        },
+        {
+          "text": "ten"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "one、two 后面是 three。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.pep.u06.ch004",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k005"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "I'm five years old. 里的 old 表示："
+      },
+      "options": [
+        {
+          "text": "岁"
+        },
+        {
+          "text": "吃"
+        },
+        {
+          "text": "切"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "years old 表示「……岁」。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.pep.u06.ch005",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "year 的意思是："
+      },
+      "options": [
+        {
+          "text": "蛋糕"
+        },
+        {
+          "text": "年；岁"
+        },
+        {
+          "text": "点钟"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "year 是年，也用在 years old 里表示岁数。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.pep.u06.ch006",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k005"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "别人问你 How old are you?，你八岁，应该说："
+      },
+      "options": [
+        {
+          "text": "I'm eight years old."
+        },
+        {
+          "text": "I have eight yuan."
+        },
+        {
+          "text": "It's eight o'clock."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "问年龄回答 I'm ___ years old."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.pep.u06.ch007",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k005"
+      ],
+      "level": 2,
+      "difficulty": 3,
+      "stem": {
+        "text": "How old are you? 问的是："
+      },
+      "options": [
+        {
+          "text": "年龄"
+        },
+        {
+          "text": "价钱"
+        },
+        {
+          "text": "时间"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "How old 问年龄。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 1
+    },
+    {
+      "id": "english.g3.pep.u06.ch008",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "seven 是几："
+      },
+      "options": [
+        {
+          "text": "六"
+        },
+        {
+          "text": "七"
+        },
+        {
+          "text": "九"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "seven 是 7。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.ch009",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "数字 9 的英文是："
+      },
+      "options": [
+        {
+          "text": "nine"
+        },
+        {
+          "text": "ten"
+        },
+        {
+          "text": "eight"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "9 读作 nine。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.ch010",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k004"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "数字 10 的英文是："
+      },
+      "options": [
+        {
+          "text": "six"
+        },
+        {
+          "text": "ten"
+        },
+        {
+          "text": "two"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "10 读作 ten。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.ch011",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k001"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "想问「有多少个苹果」，应该说："
+      },
+      "options": [
+        {
+          "text": "How many apples?"
+        },
+        {
+          "text": "How old are you?"
+        },
+        {
+          "text": "Here you are."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "How many 问数量，后面接物体。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.ch012",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k002"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "别人问 How many bananas?，你数出三个，应该说："
+      },
+      "options": [
+        {
+          "text": "Three."
+        },
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "It's three o'clock."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "问数量，直接回答数字：Three."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.ch013",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k006"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "店员说 That's ten yuan, please. 你递钱时说："
+      },
+      "options": [
+        {
+          "text": "Here you are."
+        },
+        {
+          "text": "How many?"
+        },
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "递东西给对方说 Here you are."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.ch014",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k006"
+      ],
+      "level": 2,
+      "difficulty": 3,
+      "stem": {
+        "text": "That's ten yuan, please. 说的是："
+      },
+      "options": [
+        {
+          "text": "一共十元"
+        },
+        {
+          "text": "十岁了"
+        },
+        {
+          "text": "十点钟"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "yuan 是元，That's ten yuan 说一共十元。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.ch015",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k002"
+      ],
+      "level": 2,
+      "difficulty": 3,
+      "stem": {
+        "text": "I have ten yuan. 的意思是："
+      },
+      "options": [
+        {
+          "text": "我有十元钱"
+        },
+        {
+          "text": "我十岁"
+        },
+        {
+          "text": "我吃十个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "I have 说我有，ten yuan 是十元。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 2
+    },
+    {
+      "id": "english.g3.pep.u06.ch016",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k007"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "o'clock 的意思是："
+      },
+      "options": [
+        {
+          "text": "……点钟"
+        },
+        {
+          "text": "蛋糕"
+        },
+        {
+          "text": "切"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "o'clock 用在整点后面，如 seven o'clock。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch017",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "朋友过生日，你应该说："
+      },
+      "options": [
+        {
+          "text": "Happy birthday!"
+        },
+        {
+          "text": "Here you are."
+        },
+        {
+          "text": "How many?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "生日祝福说 Happy birthday!"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch018",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "cut 的意思是："
+      },
+      "options": [
+        {
+          "text": "吃"
+        },
+        {
+          "text": "切；剪"
+        },
+        {
+          "text": "年"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "explanation": {
+        "text": "cut 是切、剪。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch019",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k007"
+      ],
+      "level": 2,
+      "difficulty": 2,
+      "stem": {
+        "text": "eat 的意思是："
+      },
+      "options": [
+        {
+          "text": "吃"
+        },
+        {
+          "text": "切"
+        },
+        {
+          "text": "数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "eat 是吃。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch020",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k007"
+      ],
+      "level": 1,
+      "difficulty": 1,
+      "stem": {
+        "text": "cake 的意思是："
+      },
+      "options": [
+        {
+          "text": "蛋糕"
+        },
+        {
+          "text": "年"
+        },
+        {
+          "text": "岁"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "cake 是蛋糕。"
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
+    },
+    {
+      "id": "english.g3.pep.u06.ch021",
+      "itemType": "choose",
+      "knowledgePoints": [
+        "english.g3.pep.u06.k007"
+      ],
+      "level": 2,
+      "difficulty": 3,
+      "stem": {
+        "text": "现在七点整，应该说："
+      },
+      "options": [
+        {
+          "text": "It's seven o'clock."
+        },
+        {
+          "text": "I'm seven years old."
+        },
+        {
+          "text": "I have seven yuan."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "explanation": {
+        "text": "整点用 It's ___ o'clock."
+      },
+      "source": {
+        "origin": "original",
+        "generator": "manual",
+        "reference": "人工编写，依据 pep/unit6.json 句型（EN-T-331 按教材重做）"
+      },
+      "version": 1,
+      "status": "draft",
+      "validation": "not_checked",
+      "lesson": 3
     }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "explanation": {
-    "text": "three 是 3，中文是三。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 1
-  },
-  {
-   "id": "english.g3.pep.u06.ch002",
-   "itemType": "choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k004"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "数字 4 的英文是："
-   },
-   "options": [
-    {
-     "text": "four"
-    },
-    {
-     "text": "five"
-    },
-    {
-     "text": "one"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "4 读作 four。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 1
-  },
-  {
-   "id": "english.g3.pep.u06.ch003",
-   "itemType": "choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k003"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "按顺序数数，One, two, ___, four 里空格应填："
-   },
-   "options": [
-    {
-     "text": "five"
-    },
-    {
-     "text": "three"
-    },
-    {
-     "text": "ten"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "explanation": {
-    "text": "一、二、三、四，空格是 three。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 1
-  },
-  {
-   "id": "english.g3.pep.u06.ch004",
-   "itemType": "choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k004"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "单词 five 的意思是："
-   },
-   "options": [
-    {
-     "text": "四"
-    },
-    {
-     "text": "五"
-    },
-    {
-     "text": "一"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "explanation": {
-    "text": "five 是 5。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 1
-  },
-  {
-   "id": "english.g3.pep.u06.ch005",
-   "itemType": "choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k003"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "数一数：one, two, three, four, ___，下一个是："
-   },
-   "options": [
-    {
-     "text": "six"
-    },
-    {
-     "text": "five"
-    },
-    {
-     "text": "two"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "explanation": {
-    "text": "四后面是五，英文 five。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 1
-  },
-  {
-   "id": "english.g3.pep.u06.ch006",
-   "itemType": "choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k001"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "你想问有多少个，应该说："
-   },
-   "options": [
-    {
-     "text": "How many?"
-    },
-    {
-     "text": "I like pink."
-    },
-    {
-     "text": "It's blue."
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "问数量用 How many?"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 2
-  },
-  {
-   "id": "english.g3.pep.u06.ch007",
-   "itemType": "choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k002"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "盘子里有 7 个苹果，你应该说："
-   },
-   "options": [
-    {
-     "text": "I see seven."
-    },
-    {
-     "text": "I see six."
-    },
-    {
-     "text": "I see ten."
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "7 是 seven，说 I see seven."
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 2
-  },
-  {
-   "id": "english.g3.pep.u06.ch008",
-   "itemType": "choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k004"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "单词 nine 的意思是："
-   },
-   "options": [
-    {
-     "text": "八"
-    },
-    {
-     "text": "九"
-    },
-    {
-     "text": "十"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "explanation": {
-    "text": "nine 是 9。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 2
-  },
-  {
-   "id": "english.g3.pep.u06.ch009",
-   "itemType": "choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k002"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "树上有 10 只小鸟，你应该说："
-   },
-   "options": [
-    {
-     "text": "I see eight."
-    },
-    {
-     "text": "I see ten."
-    },
-    {
-     "text": "I see nine."
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "explanation": {
-    "text": "10 是 ten。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 2
-  },
-  {
-   "id": "english.g3.pep.u06.ch010",
-   "itemType": "choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k004"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "数字 6 的英文是："
-   },
-   "options": [
-    {
-     "text": "six"
-    },
-    {
-     "text": "seven"
-    },
-    {
-     "text": "eight"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "6 读作 six。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 2
-  },
-  {
-   "id": "english.g3.pep.u06.ch011",
-   "itemType": "choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k003"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "一到六的英文顺序是："
-   },
-   "options": [
-    {
-     "text": "one, two, three, four, five, six"
-    },
-    {
-     "text": "one, three, two, four, six, five"
-    },
-    {
-     "text": "two, one, three, four, five, six"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "按从小到大的顺序数数。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 3
-  },
-  {
-   "id": "english.g3.pep.u06.ch012",
-   "itemType": "choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k001"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "有人问 How many? 你数到 4，应该答："
-   },
-   "options": [
-    {
-     "text": "I see four."
-    },
-    {
-     "text": "I see five."
-    },
-    {
-     "text": "I see two."
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "4 是 four。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 3
-  },
-  {
-   "id": "english.g3.pep.u06.ch013",
-   "itemType": "choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k004"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "单词 eight 的意思是："
-   },
-   "options": [
-    {
-     "text": "七"
-    },
-    {
-     "text": "八"
-    },
-    {
-     "text": "九"
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 1
-   },
-   "explanation": {
-    "text": "eight 是 8。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 3
-  },
-  {
-   "id": "english.g3.pep.u06.ch014",
-   "itemType": "choose",
-   "knowledgePoints": [
-    "english.g3.pep.u06.k002"
-   ],
-   "level": 2,
-   "difficulty": 2,
-   "stem": {
-    "text": "桌上有 2 本书，你应该说："
-   },
-   "options": [
-    {
-     "text": "I see two."
-    },
-    {
-     "text": "I see ten."
-    },
-    {
-     "text": "I see six."
-    }
-   ],
-   "answer": {
-    "kind": "choice",
-    "index": 0
-   },
-   "explanation": {
-    "text": "2 是 two。"
-   },
-   "source": {
-    "origin": "original",
-    "generator": "manual",
-    "reference": "人工编写，依据 pep/unit6.json 句型"
-   },
-   "version": 1,
-   "status": "draft",
-   "validation": "not_checked",
-   "lesson": 3
-  }
- ]
+  ]
 }
