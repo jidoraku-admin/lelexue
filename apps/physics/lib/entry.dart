@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
 import 'package:shared/widgets/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shared/progress/progress_store.dart';
 import 'package:shared/progress/persistent_progress_storage.dart'
     show ProgressStorageHolder;
@@ -337,6 +338,23 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
     _repo.save(next);
     widget.progressSync?.sync(next.toJson());
   }
+
+  // 单元缩略图（PH-IN-42）：取目录登记的 thumb，缺图回退学科插画；每章各用自己的图。
+  Widget _chapterThumb(int ch) => Container(
+    key: Key('chapter-thumb-$ch'),
+    width: 56,
+    height: 56,
+    clipBehavior: Clip.antiAlias,
+    decoration: BoxDecoration(
+      color: LxColors.subjectTint('physics'),
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: SvgPicture.asset(
+      PhysicsCatalog.current.thumbAsset(ch),
+      fit: BoxFit.cover,
+      placeholderBuilder: (_) => const SizedBox.shrink(),
+    ),
+  );
 
   String _chapterName(int ch) => PhysicsCatalog.current.unit(ch).title;
 
@@ -852,18 +870,26 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                       padding: const EdgeInsets.only(top: 20),
                       child: Opacity(
                         opacity: _chapterOpen(ch) ? 1 : 0.55,
-                        child: Text(
-                          _chapterOpen(ch)
-                              ? _chapterName(ch)
-                              : hub.fill('chapterLocked', {
-                                  'name': _chapterName(ch),
-                                }),
-                          key: Key('chapter-$ch'),
-                          style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800,
-                            color: LxColors.text,
-                          ),
+                        child: Row(
+                          children: [
+                            _chapterThumb(ch),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                _chapterOpen(ch)
+                                    ? _chapterName(ch)
+                                    : hub.fill('chapterLocked', {
+                                        'name': _chapterName(ch),
+                                      }),
+                                key: Key('chapter-$ch'),
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w800,
+                                  color: LxColors.text,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
