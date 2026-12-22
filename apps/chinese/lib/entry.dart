@@ -1022,6 +1022,45 @@ class _ChineseEntryState extends State<ChineseEntry> {
             },
           ),
         ),
+      for (final g in pinyinGroups(_pointGroups, unit: _unit)) ...[
+        if (buildTextbookPointChoiceConfig(g, widget.onAnswer) != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: LxButton.secondary(
+              key: ValueKey('point-${g.id}'),
+              label: '教材点专练：${g.point}（${g.page}）',
+              onPressed: () {
+                final cfg = buildTextbookPointChoiceConfig(g, widget.onAnswer);
+                if (cfg == null) return;
+                _push(
+                  SentenceFillPage(
+                    title: '教材点专练 · ${g.point}',
+                    config: cfg,
+                    onExit: () => Navigator.of(context).maybePop(),
+                  ),
+                );
+              },
+            ),
+          ),
+        if (buildTextbookPointMatchConfig(g, widget.onAnswer) != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: LxButton.secondary(
+              key: ValueKey('point-match-${g.id}'),
+              label: '教材点连线：${g.point}（${g.page}）',
+              onPressed: () {
+                final cfg = buildTextbookPointMatchConfig(g, widget.onAnswer);
+                if (cfg == null) return;
+                _push(
+                  MatchPage(
+                    config: cfg,
+                    onExit: () => Navigator.of(context).maybePop(),
+                  ),
+                );
+              },
+            ),
+          ),
+      ],
     ];
   }
 
