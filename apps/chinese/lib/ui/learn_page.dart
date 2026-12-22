@@ -204,74 +204,61 @@ class _LearnPageState extends State<LearnPage> {
 
   @override
   Widget build(BuildContext context) {
-    // CH-88：宽屏（>800）内容居中、放大字号；小屏不变。共通版心（S-65-a）上线后改用之。
-    final mq = MediaQuery.of(context);
-    final wide = mq.size.width > 800;
+    // CH-88：宽屏版心（居中、放大）由共通 LessonScaffold 的 LxContentFrame（S-65-a）提供。
     return LessonScaffold(
       subject: 'chinese',
       title: widget.lesson.title,
       phase: 0,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),
-      body: MediaQuery(
-        data: wide
-            ? mq.copyWith(textScaler: const TextScaler.linear(1.25))
-            : mq,
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: wide ? 960 : 840),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    '${_i + 1} / $_count',
-                    key: const ValueKey('learn-progress'),
-                    style: const TextStyle(color: LxColors.textSecondary),
-                  ),
-                  const SizedBox(height: 12),
-                  Expanded(child: SingleChildScrollView(child: _body())),
-                  Row(
-                    children: [
-                      Flexible(
-                        child: LxButton.secondary(
-                          key: const ValueKey('learn-prev'),
-                          label: '上一屏',
-                          expand: false,
-                          onPressed: _i == 0 ? null : () => _go(_i - 1),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: LxButton.secondary(
-                          key: const ValueKey('learn-skip'),
-                          label: '跳到要点',
-                          expand: false,
-                          onPressed: () => _go(_count - 1),
-                        ),
-                      ),
-                      const Spacer(),
-                      if (_isSummary)
-                        LxButton.primary(
-                          key: const ValueKey('learn-finish'),
-                          label: '完成',
-                          expand: false,
-                          onPressed: _finish,
-                        )
-                      else
-                        LxButton.primary(
-                          key: const ValueKey('learn-next'),
-                          label: '下一屏',
-                          expand: false,
-                          onPressed: () => _go(_i + 1),
-                        ),
-                    ],
-                  ),
-                ],
-              ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              '${_i + 1} / $_count',
+              key: const ValueKey('learn-progress'),
+              style: const TextStyle(color: LxColors.textSecondary),
             ),
-          ),
+            const SizedBox(height: 12),
+            Expanded(child: SingleChildScrollView(child: _body())),
+            Row(
+              children: [
+                Flexible(
+                  child: LxButton.secondary(
+                    key: const ValueKey('learn-prev'),
+                    label: '上一屏',
+                    expand: false,
+                    onPressed: _i == 0 ? null : () => _go(_i - 1),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: LxButton.secondary(
+                    key: const ValueKey('learn-skip'),
+                    label: '跳到要点',
+                    expand: false,
+                    onPressed: () => _go(_count - 1),
+                  ),
+                ),
+                const Spacer(),
+                if (_isSummary)
+                  LxButton.primary(
+                    key: const ValueKey('learn-finish'),
+                    label: '完成',
+                    expand: false,
+                    onPressed: _finish,
+                  )
+                else
+                  LxButton.primary(
+                    key: const ValueKey('learn-next'),
+                    label: '下一屏',
+                    expand: false,
+                    onPressed: () => _go(_i + 1),
+                  ),
+              ],
+            ),
+          ],
         ),
       ),
     );
