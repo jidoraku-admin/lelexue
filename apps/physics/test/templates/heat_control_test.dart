@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/templates/t4_curve/t4_curve.dart';
 import 'package:lelexue_physics/templates/t4_curve/t4_curve_page.dart';
+import 'package:lelexue_physics/templates/template_checks.dart';
 import 'package:lelexue_physics/templates/template_common.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -279,6 +280,59 @@ void main() {
     await t.pumpWidget(host(sceneId: 'ice'));
     await tapKey(t, 'heat-small');
     await run(t, 2);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  Future<void> reachFinished(WidgetTester t, Widget w) async {
+    tall(t);
+    await t.pumpWidget(w);
+    await tapKey(t, 'heat-big');
+    await run(t, 10);
+    await tapKey(t, 'heat-next');
+    expect(find.byKey(const Key('heat-finished')), findsOneWidget);
+  }
+
+  testWidgets('过关考验：结算处接 TemplateChecks，答完只上报一次', (t) async {
+    final bank = File('assets/pep/g8a/data/ch03-temperature-concept.json')
+        .readAsStringSync();
+    final mapping = File('assets/pep/g8a/data/check_mapping.json')
+        .readAsStringSync();
+    var passed = 0;
+    await reachFinished(
+      t,
+      MaterialApp(
+        home: T4CurvePage(
+          source: src,
+          sceneId: 'wax',
+          check: const CheckSpec(
+            bankId: 'ch03-temperature-concept',
+            count: 2,
+            knowledgeIds: [],
+          ),
+          checkSource: bank,
+          checkMappingSource: mapping,
+          onCheckPassed: () => passed++,
+        ),
+      ),
+    );
+    var guard = 0;
+    while (find.byKey(const Key('checks-passed')).evaluate().isEmpty &&
+        guard++ < 8) {
+      await t.ensureVisible(find.byKey(const Key('checks-option-0')));
+      await t.tap(find.byKey(const Key('checks-option-0')));
+      await t.pump();
+      await t.ensureVisible(find.byKey(const Key('checks-next')));
+      await t.tap(find.byKey(const Key('checks-next')));
+      await t.pump(const Duration(milliseconds: 300));
+    }
+    expect(find.byKey(const Key('checks-passed')), findsOneWidget);
+    expect(passed, 1);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('不传 check：结算页没有过关考验', (t) async {
+    await reachFinished(t, host(sceneId: 'wax'));
+    expect(find.byKey(const Key('checks-prompt')), findsNothing);
     await t.pumpWidget(const SizedBox());
   });
 }
