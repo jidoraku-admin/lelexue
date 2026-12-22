@@ -1,0 +1,320 @@
+// R10 过关考验（PH-IN-39，依 round2/briefs/r10-checks-in-game.md）。
+// 13 个选择关改为各游戏结尾的 2–3 道题；题目取自原题库，不另造题型（0022）。原创。
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../core/physics_assets.dart';
+import 'template_common.dart';
+
+class CheckSpec {
+  const CheckSpec({
+    required this.bankId,
+    required this.count,
+    required this.knowledgeIds,
+  });
+
+  final String bankId;
+  final int count;
+
+  /// 知识点（题库里的 lesson 键）；空表示整个题库。
+  final List<String> knowledgeIds;
+}
+
+const checkTextKeys = [
+  'title',
+  'progress',
+  'correct',
+  'wrong',
+  'next',
+  'finish',
+  'passed',
+  'loadError',
+];
+
+class CheckMappingEntry {
+  const CheckMappingEntry({
+    required this.gameId,
+    required this.bankFile,
+    required this.spec,
+  });
+
+  final String gameId;
+  final String bankFile;
+  final CheckSpec spec;
+}
+
+class CheckMapping {
+  const CheckMapping({required this.texts, required this.games});
+
+  final Map<String, String> texts;
+  final List<CheckMappingEntry> games;
+
+  /// 被映射（入口应隐藏独立选择关）的题库 id。
+  Set<String> get hiddenBankIds => {for (final g in games) g.spec.bankId};
+
+  List<CheckMappingEntry> forGame(String gameId) => [
+    for (final g in games)
+      if (g.gameId == gameId) g,
+  ];
+}
+
+CheckMapping parseCheckMapping(Object? root) {
+  final texts = parseTexts(root, checkTextKeys, 'check_mapping');
+  final raw = root is Map ? root['games'] : null;
+  if (raw is! List || raw.isEmpty) {
+    throw const FormatException('check_mapping：缺少 games');
+  }
+  final games = <CheckMappingEntry>[];
+  for (final (i, g) in raw.indexed) {
+    if (g is! Map) throw FormatException('check_mapping：games[$i] 须为对象');
+    String s(String k) {
+      final v = g[k];
+      if (v is String && v.isNotEmpty) return v;
+      throw FormatException('check_mapping：games[$i].$k 缺失');
+    }
+
+    final count = g['count'];
+    if (count is! int || count < 1) {
+      throw FormatException('check_mapping：games[$i].count 须为正整数');
+    }
+    final kn = g['knowledgeIds'];
+    if (kn is! List) {
+      throw FormatException('check_mapping：games[$i].knowledgeIds 须为列表');
+    }
+    games.add(
+      CheckMappingEntry(
+        gameId: s('gameId'),
+        bankFile: s('bankFile'),
+        spec: CheckSpec(
+          bankId: s('bankId'),
+          count: count,
+          knowledgeIds: [for (final k in kn) k as String],
+        ),
+      ),
+    );
+  }
+  return CheckMapping(texts: texts, games: games);
+}
+
+String _typeOf(Map<String, dynamic> q) => (q['type'] as String?) ?? 'choice';
+
+/// 按知识点轮流各抽题；种子可复现；同一题型连续 ≤3。
+List<Map<String, dynamic>> pickChecks(
+  List<Map<String, dynamic>> bank,
+  CheckSpec spec, {
+  int seed = 0,
+}) {
+  final rnd = Random(seed);
+  final groups = <List<Map<String, dynamic>>>[];
+  if (spec.knowledgeIds.isEmpty) {
+    groups.add([...bank]..shuffle(rnd));
+  } else {
+    for (final k in spec.knowledgeIds) {
+      final g = [
+        for (final q in bank)
+          if (q['lesson'] == k) q,
+      ]..shuffle(rnd);
+      if (g.isNotEmpty) groups.add(g);
+    }
+  }
+  final picked = <Map<String, dynamic>>[];
+  var i = 0;
+  while (picked.length < spec.count && groups.any((g) => g.isNotEmpty)) {
+    final g = groups[i % groups.length];
+    i++;
+    if (g.isEmpty) continue;
+    var q = g.last;
+    if (_runWith(picked, q) > 3) {
+      // 会连续超过 3 题：改从剩余题里取不同题型的一题；没有就只好取原题。
+      for (final h in groups) {
+        final j = h.lastIndexWhere((x) => _typeOf(x) != _typeOf(picked.last));
+        if (j >= 0) {
+          q = h.removeAt(j);
+          break;
+        }
+      }
+      if (identical(q, g.last)) g.removeLast();
+    } else {
+      g.removeLast();
+    }
+    picked.add(q);
+  }
+  return picked;
+}
+
+/// 把 [q] 接到 [picked] 末尾后，末尾同题型连续的题数。
+int _runWith(List<Map<String, dynamic>> picked, Map<String, dynamic> q) {
+  var run = 1;
+  for (var k = picked.length - 1; k >= 0; k--) {
+    if (_typeOf(picked[k]) != _typeOf(q)) break;
+    run++;
+  }
+  return run;
+}
+
+/// 过关考验：2–3 题，答错的题最后回放一次，全部走完上报一次 [onPassed]。
+class TemplateChecks extends StatefulWidget {
+  const TemplateChecks({
+    super.key,
+    required this.spec,
+    required this.onPassed,
+    this.source,
+    this.mappingSource,
+    this.bankFile,
+    this.seed = 0,
+  });
+
+  final CheckSpec spec;
+  final VoidCallback onPassed;
+
+  /// 测试注入：题库 JSON。
+  final String? source;
+
+  /// 测试注入：check_mapping.json（取文案）。
+  final String? mappingSource;
+
+  /// 题库文件名（缺省取映射里 bankId 对应的文件）。
+  final String? bankFile;
+  final int seed;
+
+  @override
+  State<TemplateChecks> createState() => _TemplateChecksState();
+}
+
+class _TemplateChecksState extends State<TemplateChecks> {
+  CheckMapping? _mapping;
+  List<Map<String, dynamic>> _queue = [];
+  final List<Map<String, dynamic>> _wrong = [];
+  var _index = 0;
+  var _replay = false;
+  var _passed = false;
+  var _reported = false;
+  int? _chosen;
+  Object? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final ms =
+          widget.mappingSource ??
+          await loadPhysicsString(physicsData('check_mapping.json'));
+      final mapping = parseCheckMapping(jsonDecode(ms));
+      final file =
+          widget.bankFile ??
+          mapping.games
+              .firstWhere((g) => g.spec.bankId == widget.spec.bankId)
+              .bankFile;
+      final bs = widget.source ?? await loadPhysicsString(physicsData(file));
+      final bank = [
+        for (final q in (jsonDecode(bs) as Map)['questions'] as List)
+          Map<String, dynamic>.from(q as Map),
+      ];
+      final picked = pickChecks(bank, widget.spec, seed: widget.seed);
+      if (picked.isEmpty) throw const FormatException('题库为空');
+      if (!mounted) return;
+      setState(() {
+        _mapping = mapping;
+        _queue = picked;
+      });
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
+  }
+
+  String _t(String k, [Map<String, Object> args = const {}]) {
+    var t = _mapping!.texts[k]!;
+    args.forEach((a, v) => t = t.replaceAll('{$a}', '$v'));
+    return t;
+  }
+
+  void _choose(int i) {
+    if (_chosen != null) return;
+    final q = _queue[_index];
+    final ok = i == q['answer'];
+    setState(() {
+      _chosen = i;
+      if (!ok && !_replay) _wrong.add(q);
+    });
+  }
+
+  void _next() {
+    setState(() {
+      _chosen = null;
+      _index++;
+      if (_index >= _queue.length) {
+        if (!_replay && _wrong.isNotEmpty) {
+          // 答错的题回放一次，回放后无论结果都算通过，不卡住。
+          _replay = true;
+          _queue = [..._wrong];
+          _index = 0;
+        } else {
+          _passed = true;
+        }
+      }
+    });
+    if (_passed && !_reported) {
+      _reported = true;
+      widget.onPassed();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_error != null) {
+      return Center(
+        child: Text(_mapping == null ? '$_error' : _t('loadError')),
+      );
+    }
+    if (_mapping == null) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (_passed) {
+      return Center(key: const Key('checks-passed'), child: Text(_t('passed')));
+    }
+    final q = _queue[_index];
+    final options = [for (final o in q['options'] as List) o as String];
+    final ok = _chosen == q['answer'];
+    final last = _index + 1 >= _queue.length && (_replay || _wrong.isEmpty);
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(_t('title'), style: Theme.of(context).textTheme.titleMedium),
+          Text(_t('progress', {'n': _index + 1, 'total': _queue.length})),
+          const SizedBox(height: 12),
+          Text(q['prompt'] as String, key: const Key('checks-prompt')),
+          const SizedBox(height: 12),
+          for (final (i, o) in options.indexed)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: LxButton.secondary(
+                key: Key('checks-option-$i'),
+                label: o,
+                onPressed: _chosen == null ? () => _choose(i) : null,
+                expand: true,
+              ),
+            ),
+          if (_chosen != null) ...[
+            Text(ok ? _t('correct') : _t('wrong'), key: const Key('checks-fb')),
+            const SizedBox(height: 8),
+            LxButton.primary(
+              key: const Key('checks-next'),
+              label: last ? _t('finish') : _t('next'),
+              onPressed: _next,
+              expand: true,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
