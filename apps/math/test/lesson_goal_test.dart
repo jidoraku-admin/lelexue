@@ -19,6 +19,8 @@ void main() {
     await tester.pumpWidget(_page('学完你能说出方块的样子。'));
     expect(find.byKey(const Key('learn-goal')), findsOneWidget);
     expect(find.textContaining('学完你能'), findsOneWidget);
+    expect(find.textContaining('🎯'), findsNothing);
+    expect(find.byKey(const Key('learn-goal-icon')), findsOneWidget);
     await tester.tap(find.byKey(const Key('learn-next')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('learn-goal')), findsNothing);

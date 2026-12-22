@@ -100,10 +100,25 @@ class _LearnPageState extends State<LearnPage> {
                   ),
                   const SizedBox(height: 12),
                   if (_i == 0 && (widget.goal ?? '').isNotEmpty) ...[
-                    Text(
-                      '🎯 ${widget.goal}',
+                    Row(
                       key: const Key('learn-goal'),
-                      style: const TextStyle(fontSize: 16, height: 1.5),
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Padding(
+                          padding: EdgeInsets.only(top: 2, right: 6),
+                          child: Icon(
+                            Icons.flag_rounded,
+                            key: Key('learn-goal-icon'),
+                            size: 20,
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(
+                            '${widget.goal}',
+                            style: const TextStyle(fontSize: 16, height: 1.5),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 12),
                   ],
