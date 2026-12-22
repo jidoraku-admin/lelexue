@@ -27,15 +27,13 @@ void main() {
     }
   });
 
-  test('id 唯一；26 课各一条 A 片，8 单元各一条 C 片，B 片 10 条以上', () {
+  test('id 唯一；26 课各一条 A 片，8 单元各一条 C 片，无偏旁 B 片（CH-94）', () {
     final ids = clips.map((c) => c['id']).toList();
     expect(ids.toSet().length, ids.length);
     expect(clips.where((c) => c['kind'] == 'A').length, 26);
     expect(clips.where((c) => c['kind'] == 'C').length, 8);
-    expect(
-      clips.where((c) => c['kind'] == 'B').length,
-      greaterThanOrEqualTo(10),
-    );
+    expect(clips.where((c) => c['kind'] == 'B'), isEmpty);
+    expect(clips.any((c) => (c['id'] as String).contains('.rad.')), false);
   });
 
   test('每课有讲解片引用且引用的片段存在', () {
