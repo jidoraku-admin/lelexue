@@ -1,6 +1,12 @@
 // 学习关播放页与知识卡册（MA-46-b，MA-RV-79 定稿第 1、3 节）。
 // 一屏一件事；无倒计时、无失败画面；答错只回到对应屏重看（0043）。
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/explain/explain_all.dart';
+import 'package:shared/story_film/story_film_all.dart'
+    show StoryFilmBackendFactory, VideoPlayerStoryFilmBackend;
 import 'package:shared/widgets/widgets.dart' hide XpBar;
 
 import '../build/block_scene.dart';
@@ -15,6 +21,8 @@ const _typeLabels = {
   'keypoints': '本课要点',
 };
 
+const mathExplainManifestPath = 'assets/pep/g3a/learn/explain_manifest.json';
+
 /// 播放一课的学习屏；学完（到达并确认「本课要点」）时调用 [onLearned]。
 /// [jumpTo] 为从练习答错回链时的起始屏。
 class LearnPage extends StatefulWidget {
@@ -25,7 +33,13 @@ class LearnPage extends StatefulWidget {
     required this.onLearned,
     this.jumpTo = 0,
     this.goal,
+    this.explain,
+    this.explainBackendFactory = VideoPlayerStoryFilmBackend.new,
   });
+
+  /// 本课讲解（MA-63，共通 S-63-c）；为空时从 assets 清单按 lessonId 读取，读不到则不显示讲解区。
+  final ExplainLesson? explain;
+  final StoryFilmBackendFactory explainBackendFactory;
 
   final String title;
   final LearnLesson lesson;
@@ -48,6 +62,26 @@ class _LearnPageState extends State<LearnPage> {
     [1, 2, 0],
     [0, 0, 1],
   ];
+
+  ExplainLesson? _explain;
+
+  @override
+  void initState() {
+    super.initState();
+    _explain = widget.explain;
+    if (_explain == null) _loadExplain();
+  }
+
+  Future<void> _loadExplain() async {
+    try {
+      final raw = await rootBundle.loadString(mathExplainManifestPath);
+      final m = ExplainManifest.tryFromJson(jsonDecode(raw));
+      final l = m?.lesson(widget.lesson.lessonId);
+      if (l != null && mounted) setState(() => _explain = l);
+    } catch (_) {
+      // 读不到清单：保持原有文字屏。
+    }
+  }
 
   LearnScreen get _s => widget.lesson.screens[_i];
   bool get _last => _i == widget.lesson.screens.length - 1;
@@ -127,6 +161,15 @@ class _LearnPageState extends State<LearnPage> {
                     style: const TextStyle(fontSize: 20, height: 1.5),
                   ),
                   const SizedBox(height: 16),
+                  if (_i == 0 && _explain != null)
+                    SizedBox(
+                      key: const Key('learn-explain'),
+                      height: 420,
+                      child: ExplainPlayer(
+                        lesson: _explain!,
+                        backendFactory: widget.explainBackendFactory,
+                      ),
+                    ),
                   if (s.type == 'demo') _demo(),
                   if (s.type == 'check' && s.check != null) _check(s.check!),
                   if (s.type == 'keypoints')
