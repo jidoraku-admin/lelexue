@@ -5433,6 +5433,230 @@
       ],
       "answerIndex": 0,
       "explanation": "相对分子质量 80，氮原子共 28，28÷80=35%。"
+    },
+    {
+      "id": "lq-u05-l1-c50r-01",
+      "lesson": "u05.l1",
+      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "level": 2,
+      "prompt": "在敞口烧杯中，铁钉与硫酸铜溶液反应前后总质量基本不变，原因是？",
+      "options": [
+        "反应没有气体或其他物质跑掉",
+        "铁钉变成了别的元素",
+        "质量守恒定律此时不适用"
+      ],
+      "answerIndex": 0,
+      "explanation": "生成物都留在烧杯中，称量的总质量不变。"
+    },
+    {
+      "id": "lq-u05-l1-c50r-02",
+      "lesson": "u05.l1",
+      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "level": 2,
+      "prompt": "探究铜与氧气反应前后总质量时，应把铜粉放在？",
+      "options": [
+        "盛水的烧杯中",
+        "密闭容器中加热",
+        "敞口蒸发皿中加热"
+      ],
+      "answerIndex": 1,
+      "explanation": "氧气参加反应，需密闭才能称出全部物质的质量。"
+    },
+    {
+      "id": "lq-u05-l1-c50r-03",
+      "lesson": "u05.l1",
+      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "level": 2,
+      "prompt": "镁条在空气中燃烧，若收集所有生成物称量，其质量比原镁条？",
+      "options": [
+        "小",
+        "相等",
+        "大"
+      ],
+      "answerIndex": 2,
+      "explanation": "生成物中包含参加反应的氧气的质量。"
+    },
+    {
+      "id": "lq-u05-l1-c50r-04",
+      "lesson": "u05.l1",
+      "knowledgePointId": "chemistry.g9.v1.u05.k002",
+      "level": 2,
+      "prompt": "镁条燃烧的实验中，部分白烟逸散，会使称得的生成物质量？",
+      "options": [
+        "偏小",
+        "偏大",
+        "不受影响"
+      ],
+      "answerIndex": 0,
+      "explanation": "逸散的生成物没有被称量，结果偏小，但并不违背守恒。"
+    },
+    {
+      "id": "lq-u05-l2-c50r-01",
+      "lesson": "u05.l2",
+      "knowledgePointId": "chemistry.g9.v1.u05.k007",
+      "level": 2,
+      "prompt": "利用化学方程式计算时，代入的反应物质量应是？",
+      "options": [
+        "任意物质的质量",
+        "纯净物的质量",
+        "混合物的总质量"
+      ],
+      "answerIndex": 1,
+      "explanation": "方程式反映纯净物之间的质量关系。"
+    },
+    {
+      "id": "lq-u05-l2-c50r-02",
+      "lesson": "u05.l2",
+      "knowledgePointId": "chemistry.g9.v1.u05.k007",
+      "level": 2,
+      "prompt": "含杂质的石灰石样品，直接用样品质量代入方程式计算，会？",
+      "options": [
+        "使结果一定准确",
+        "使方程式不平",
+        "使结果不准确"
+      ],
+      "answerIndex": 2,
+      "explanation": "杂质不参加反应，不能当作纯净物代入。"
+    },
+    {
+      "id": "lq-u06-l1-c50r-01",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k003",
+      "level": 2,
+      "prompt": "碳在高温下能把金属氧化物中的金属还原出来，体现碳的？",
+      "options": [
+        "还原性",
+        "吸附性",
+        "导电性"
+      ],
+      "answerIndex": 0,
+      "explanation": "碳夺取氧，用于冶炼金属。"
+    },
+    {
+      "id": "lq-u06-l1-c50r-02",
+      "lesson": "u06.l1",
+      "knowledgePointId": "chemistry.g9.v1.u06.k003",
+      "level": 2,
+      "prompt": "二氧化碳通过灼热的炭层，发生的反应是？",
+      "options": [
+        "C + O₂ 高温 CO₂ + C",
+        "CO₂ + C 高温 2CO",
+        "CO₂ + C 点燃 CO"
+      ],
+      "answerIndex": 1,
+      "explanation": "二氧化碳与碳在高温下生成一氧化碳。"
+    },
+    {
+      "id": "lq-u06-l2-c50r-01",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k007",
+      "level": 2,
+      "prompt": "固体二氧化碳俗称干冰，可用于？",
+      "options": [
+        "制造肥料",
+        "作为燃料",
+        "制冷、人工降雨"
+      ],
+      "answerIndex": 2,
+      "explanation": "干冰升华吸热，使周围温度降低。"
+    },
+    {
+      "id": "lq-u06-l2-c50r-02",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k007",
+      "level": 2,
+      "prompt": "干冰升华的过程属于？",
+      "options": [
+        "物理变化",
+        "化学变化",
+        "分解反应"
+      ],
+      "answerIndex": 0,
+      "explanation": "只是状态改变，没有新物质生成。"
+    },
+    {
+      "id": "lq-u06-l2-c50r-03",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "level": 2,
+      "prompt": "下列属于二氧化碳用途的是？",
+      "options": [
+        "作为高能燃料",
+        "参与植物光合作用",
+        "供给动物呼吸"
+      ],
+      "answerIndex": 1,
+      "explanation": "二氧化碳是光合作用的原料，也可灭火、作化工原料。"
+    },
+    {
+      "id": "lq-u06-l2-c50r-04",
+      "lesson": "u06.l2",
+      "knowledgePointId": "chemistry.g9.v1.u06.k004",
+      "level": 2,
+      "prompt": "二氧化碳可用于灭火，利用了它的？",
+      "options": [
+        "可燃性",
+        "还原性",
+        "不燃烧、不支持燃烧，且密度比空气大"
+      ],
+      "answerIndex": 2,
+      "explanation": "二氧化碳覆盖在可燃物表面，隔绝空气。"
+    },
+    {
+      "id": "lq-u06-l3-c50r-01",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 2,
+      "prompt": "固体与液体常温反应制取气体，发生装置应选？",
+      "options": [
+        "固液不加热型",
+        "固体加热型",
+        "排水集气型"
+      ],
+      "answerIndex": 0,
+      "explanation": "反应物状态和条件决定发生装置。"
+    },
+    {
+      "id": "lq-u06-l3-c50r-02",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 2,
+      "prompt": "加热固体制取气体，试管口应略向下倾斜，目的是？",
+      "options": [
+        "加快反应",
+        "防止冷凝水倒流使试管炸裂",
+        "便于收集气体"
+      ],
+      "answerIndex": 1,
+      "explanation": "固体加热型装置的规范要求。"
+    },
+    {
+      "id": "lq-u06-l3-c50r-03",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 2,
+      "prompt": "实验室制取气体的一般思路，先确定的是？",
+      "options": [
+        "集气瓶大小",
+        "实验时间",
+        "反应原理（药品与条件）"
+      ],
+      "answerIndex": 2,
+      "explanation": "先定反应原理，再选装置与收集方法。"
+    },
+    {
+      "id": "lq-u06-l3-c50r-04",
+      "lesson": "u06.l3",
+      "knowledgePointId": "chemistry.g9.v1.u06.k008",
+      "level": 2,
+      "prompt": "选择气体收集方法，主要依据气体的？",
+      "options": [
+        "密度和溶解性",
+        "颜色",
+        "质量"
+      ],
+      "answerIndex": 0,
+      "explanation": "排水法看溶解性，排空气法看密度。"
     }
   ]
 }
