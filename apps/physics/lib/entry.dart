@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'learn/learn_sim_registry.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
@@ -506,7 +507,10 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           explain: _explain[k],
           simBuilder: (id) => id == 'ch01_observation'
               ? const _Ch01ObservationLoader()
-              : const SizedBox.shrink(),
+              : Scaffold(
+                  appBar: AppBar(),
+                  body: SafeArea(child: buildLearnSim(id)),
+                ),
           onLearned: () {
             if (mounted && !_learned(k)) {
               _update(_progress.withLessonStep(ch, lesson, 'learn'));

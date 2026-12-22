@@ -1,0 +1,146 @@
+{
+ "texts": {
+  "simPlaceholder": "这一课的动手演示正在重做，先看下一屏，学完照样可以去练习。",
+  "simLoadFailed": "演示读取失败，可直接看下一屏。"
+ },
+ "entries": [
+  {
+   "simId": "ch01_observation",
+   "pageKind": "ch01_observation",
+   "dataFile": "ch01_observation.json",
+   "placeholder": false
+  },
+  {
+   "simId": "ch02_echo",
+   "pageKind": "ch02_pitch",
+   "dataFile": "ch02-pitch-observation.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch02_noise",
+   "pageKind": "ch02_pitch",
+   "dataFile": "ch02-pitch-observation.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch02_pitch_observation",
+   "pageKind": "ch02_pitch",
+   "dataFile": "ch02-pitch-observation.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch02_soundproof_workshop",
+   "pageKind": "ch02_workshop",
+   "dataFile": "ch02-workshop-soundproof.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch02_vibration",
+   "pageKind": "ch02_pitch",
+   "dataFile": "ch02-pitch-observation.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch03_boiling_observation",
+   "pageKind": "ch03_boiling",
+   "dataFile": "ch03-boiling-observation.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch03_kitchen_workshop",
+   "pageKind": "ch03_workshop",
+   "dataFile": "ch03-workshop-kitchen.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch03_melting_observation",
+   "pageKind": "ch03_melting",
+   "dataFile": "ch03-melting-observation.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch03_sublimation",
+   "pageKind": "ch03_melting",
+   "dataFile": "ch03-sublimation-concept.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch03_thermometer",
+   "pageKind": "t3_gauge",
+   "dataFile": "t3_gauge_ruler.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch04_dispersion",
+   "pageKind": "ch04_refraction",
+   "dataFile": "ch04-observation-refraction.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch04_mirror_image_observation",
+   "pageKind": "ch04_mirror",
+   "dataFile": "ch04-observation-mirror-image.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch04_reflection_observation",
+   "pageKind": "ch04_reflection",
+   "dataFile": "ch04-observation-reflection.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch04_refraction_observation",
+   "pageKind": "ch04_refraction",
+   "dataFile": "ch04-observation-refraction.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch04_straight_light",
+   "pageKind": "ch04_straight",
+   "dataFile": "ch04-straight-light-observation.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch05_eye",
+   "pageKind": "ch05_lens_image",
+   "dataFile": "ch05-observation-lens-image.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch05_lens_concept",
+   "pageKind": "ch05_lens_image",
+   "dataFile": "ch05-observation-lens-image.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch05_lens_image_observation",
+   "pageKind": "ch05_lens_image",
+   "dataFile": "ch05-observation-lens-image.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch05_telescope_workshop",
+   "pageKind": "ch05_workshop",
+   "dataFile": "ch05-workshop-telescope.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch06_balance",
+   "pageKind": "t3_gauge",
+   "dataFile": "t3_gauge_ruler.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch06_density_application",
+   "pageKind": "ch06_density",
+   "dataFile": "ch06-observation-density.json",
+   "placeholder": true
+  },
+  {
+   "simId": "ch06_density_observation",
+   "pageKind": "ch06_density",
+   "dataFile": "ch06-observation-density.json",
+   "placeholder": true
+  }
+ ]
+}
