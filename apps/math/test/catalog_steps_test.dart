@@ -17,7 +17,14 @@ void main() {
   });
 
   test('步骤数据文件都存在，步骤键只允许已知类型', () {
-    const known = {'build', 'occlusion', 'length', 'angle', 'fraction'};
+    const known = {
+      'build',
+      'occlusion',
+      'length',
+      'angle',
+      'fraction',
+      'placeValue',
+    };
     for (final u in catalog.units) {
       for (final e in u.stepFiles.entries) {
         expect(known, contains(e.key));
@@ -44,5 +51,6 @@ void main() {
     expect(having('length'), {3});
     expect(having('angle'), {5});
     expect(having('fraction'), {6});
+    expect(having('placeValue'), {4});
   });
 }
