@@ -13,6 +13,7 @@ import '../build/block_scene.dart';
 import '../layout/math_layout.dart';
 import 'learn_data.dart';
 import 'angle_demo.dart';
+import 'fraction_demo.dart';
 import 'ruler_demo.dart';
 
 const _typeLabels = {
@@ -61,6 +62,7 @@ class _LearnPageState extends State<LearnPage> {
   bool _demoDone = false;
   bool _rulerZoomed = false;
   int _angleStep = 0;
+  int _fractionStep = 0;
   final List<List<int>> _heights = [
     [1, 0, 0],
     [1, 2, 0],
@@ -284,6 +286,18 @@ class _LearnPageState extends State<LearnPage> {
             expand: false,
             onPressed: () => setState(() {
               _angleStep = (_angleStep + 1) % 3;
+              _demoDone = true;
+            }),
+          ),
+        ] else if (_s.demoKind == 'fraction') ...[
+          FractionDemo(step: _fractionStep),
+          const SizedBox(height: 8),
+          LxButton.secondary(
+            key: const Key('learn-demo-act'),
+            label: '动一动',
+            expand: false,
+            onPressed: () => setState(() {
+              _fractionStep++;
               _demoDone = true;
             }),
           ),
