@@ -52,18 +52,18 @@
           { "id": "p3", "kind": "vessel", "label": "试管（口向上倾斜）", "hint": "冷凝水会倒流到热的管底" },
           { "id": "p4", "kind": "stopper", "label": "带导管的塞子（导管刚露出塞子）" },
           { "id": "p5", "kind": "heater", "label": "酒精灯" },
-          { "id": "p6", "kind": "collector", "label": "集气瓶（导管伸到瓶底）", "hint": "导管伸到瓶底才能排尽空气" },
-          { "id": "p7", "kind": "collector", "label": "集气瓶（导管只到瓶口）" },
+          { "id": "p6", "kind": "collector", "label": "集气瓶（装满水，倒扣在水槽里）", "hint": "氧气不易溶于水，用排水法收集，瓶里先装满水" },
+          { "id": "p7", "kind": "collector", "label": "集气瓶（不装水，直接放在桌上）" },
           { "id": "p8", "kind": "support", "label": "陶土网" }
         ]
       },
       "answer": { "placements": { "sl1": "p1", "sl2": "p2", "sl3": "p4", "sl4": "p5", "sl5": "p6" } },
       "extra": { "layout": "free", "ordered": true, "critical": ["sl2", "sl5"], "lockCorrect": false, "shuffleSeed": 11, "source": "人教版九年级上册 第二单元 加热固体制氧" },
-      "explain": "试管口略向下倾斜，可防冷凝水倒流使试管破裂；导管伸到集气瓶底，能把空气排尽。"
+      "explain": "试管口略向下倾斜，可防冷凝水倒流使试管破裂；氧气不易溶于水，用排水法收集：集气瓶先装满水倒扣在水槽里，氧气把水排出。"
     }
   ],
   "criticalTips": {
     "chemistry.g9.v1.u02.build.001": "加液仪器没被液体封住，气体会从加液口逸出，收集不到氧气。",
-    "chemistry.g9.v1.u02.build.002": "试管口向上倾斜，冷凝水倒流会使热试管破裂；导管太短会收集不满氧气。"
+    "chemistry.g9.v1.u02.build.002": "试管口向上倾斜，冷凝水倒流会使热试管破裂；集气瓶里不先装满水，就无法用排水法收集氧气。"
   }
 }
