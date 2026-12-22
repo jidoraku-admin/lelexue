@@ -30,10 +30,8 @@ void main() {
     await t.pump();
   }
 
-  double spacingOf(WidgetTester t) =>
-      (t.widget<CustomPaint>(find.byKey(const Key('state-molecules'))).painter!
-              as MolecularPainter)
-          .spacing;
+  String stateOf(WidgetTester t) =>
+      t.widget<Text>(find.byKey(const Key('state-current'))).data!;
 
   test('nextState 全表（非直达）', () {
     Matter? n(Matter m, StateCard c) => nextState(m, c, direct: false);
@@ -99,9 +97,9 @@ void main() {
     final got = <TemplateResult>[];
     await t.pumpWidget(host(sceneId: 'c1', onDone: got.add));
     await t.pumpAndSettle();
-    expect(spacingOf(t), 16);
+    expect(stateOf(t), '固态');
     await tapKey(t, 'state-heat');
-    expect(spacingOf(t), 26);
+    expect(stateOf(t), '液态');
     expect(find.byKey(const Key('state-solved')), findsOneWidget);
     expect(find.textContaining('熔化'), findsWidgets);
     expect(got.single.hit, isTrue);
@@ -114,18 +112,18 @@ void main() {
     await tapKey(t, 'state-cool');
     expect(find.byKey(const Key('state-tip')), findsOneWidget);
     await tapKey(t, 'state-heat');
-    expect(spacingOf(t), 26);
+    expect(stateOf(t), '液态');
     await tapKey(t, 'state-undo');
-    expect(spacingOf(t), 16);
+    expect(stateOf(t), '固态');
   });
 
   testWidgets('步数耗尽回到起点，连错 2 次多给一步', (t) async {
     await t.pumpWidget(host(sceneId: 'c3'));
     await t.pumpAndSettle();
-    expect(spacingOf(t), 52);
+    expect(stateOf(t), '气态');
     await tapKey(t, 'state-cool'); // 液化
     await tapKey(t, 'state-heat'); // 汽化，步数用完
-    expect(spacingOf(t), 52);
+    expect(stateOf(t), '气态');
     expect(find.byKey(const Key('state-tip')), findsOneWidget);
     expect(find.byKey(const Key('state-solved')), findsNothing);
     await tapKey(t, 'state-cool');
@@ -149,7 +147,7 @@ void main() {
     }
     await tapKey(t, 'state-heat');
     await tapKey(t, 'state-heat');
-    expect(spacingOf(t), 52);
+    expect(stateOf(t), '气态');
     expect(find.byKey(const Key('state-solved')), findsNothing);
     expect(got, isEmpty);
   });
