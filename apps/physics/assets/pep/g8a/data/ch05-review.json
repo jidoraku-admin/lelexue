@@ -1260,6 +1260,141 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i729",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k007"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：简易望远镜中，物镜所成的像是？"
+   },
+   "options": [
+    {
+     "text": "缩小的实像"
+    },
+    {
+     "text": "放大的虚像"
+    },
+    {
+     "text": "放大的实像"
+    },
+    {
+     "text": "等大的虚像"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "物镜是焦距较大的凸透镜，远处物体经它成缩小的实像，目镜再把这个像当作放大镜放大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i730",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k007"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "灯灯：制作望远镜时，物镜焦距与目镜焦距相比，应当？"
+   },
+   "options": [
+    {
+     "text": "物镜焦距大、目镜焦距小"
+    },
+    {
+     "text": "物镜焦距小、目镜焦距大"
+    },
+    {
+     "text": "两者必须相等"
+    },
+    {
+     "text": "与焦距无关"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "放大倍率约等于物镜焦距与目镜焦距之比，物镜焦距大、目镜焦距小，倍率才大。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u05.i731",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u05",
+   "knowledgePoints": [
+    "physics.g8.v1.u05.k007"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：望远镜的目镜在望远镜中的作用相当于？"
+   },
+   "options": [
+    {
+     "text": "放大镜"
+    },
+    {
+     "text": "照相机镜头"
+    },
+    {
+     "text": "投影仪镜头"
+    },
+    {
+     "text": "平面镜"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "目镜把物镜所成的实像放大，作用相当于放大镜。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册（教材知识点概括，不入库原文）。上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
