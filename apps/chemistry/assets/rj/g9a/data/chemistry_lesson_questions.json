@@ -4653,7 +4653,7 @@
     {
       "id": "lq-u02-l1-c48-01",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 2,
       "prompt": "医疗急救和航天员呼吸主要利用氧气的哪个性质？",
       "options": [
@@ -4667,7 +4667,7 @@
     {
       "id": "lq-u02-l1-c48-02",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k006",
       "level": 2,
       "prompt": "某地空气质量指数为 30，说明空气质量？",
       "options": [
@@ -4681,7 +4681,7 @@
     {
       "id": "lq-u02-l2-c48-01",
       "lesson": "u02.l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
       "level": 1,
       "prompt": "食物腐烂、酿醋这类进行得很慢、不易察觉的氧化反应叫？",
       "options": [
@@ -4695,7 +4695,7 @@
     {
       "id": "lq-u02-l2-c48-02",
       "lesson": "u02.l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
       "level": 1,
       "prompt": "下列变化中，属于缓慢氧化的是？",
       "options": [
@@ -4709,7 +4709,7 @@
     {
       "id": "lq-u02-l3-c48-01",
       "lesson": "u02.l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k010",
       "level": 1,
       "prompt": "工业制氧时，把液态空气升温，利用的是氮气与氧气的什么不同？",
       "options": [
@@ -4723,7 +4723,7 @@
     {
       "id": "lq-u02-l3-c48-02",
       "lesson": "u02.l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k008",
       "level": 2,
       "prompt": "下列哪个文字表达式表示的反应是分解反应？",
       "options": [
@@ -4737,7 +4737,7 @@
     {
       "id": "lq-u02-l3-c48-03",
       "lesson": "u02.l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k008",
       "level": 2,
       "prompt": "把物质分为纯净物和混合物，这种思路属于？",
       "options": [
@@ -4751,7 +4751,7 @@
     {
       "id": "lq-u02-l3-c48-04",
       "lesson": "u02.l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k008",
       "level": 2,
       "prompt": "把化学反应分为化合反应和分解反应，分类的依据是？",
       "options": [
