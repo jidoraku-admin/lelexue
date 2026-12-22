@@ -180,12 +180,48 @@
     ],
     "Unit 4": [
       {
-        "en": "seed",
-        "zh": "种子"
+        "en": "apple",
+        "zh": "苹果"
       },
       {
-        "en": "leaf",
-        "zh": "叶子"
+        "en": "banana",
+        "zh": "香蕉"
+      },
+      {
+        "en": "grape",
+        "zh": "葡萄"
+      },
+      {
+        "en": "orange",
+        "zh": "橙子"
+      },
+      {
+        "en": "farm",
+        "zh": "农场"
+      },
+      {
+        "en": "air",
+        "zh": "空气"
+      },
+      {
+        "en": "sun",
+        "zh": "太阳"
+      },
+      {
+        "en": "water",
+        "zh": "水"
+      },
+      {
+        "en": "plant",
+        "zh": "植物"
+      },
+      {
+        "en": "need",
+        "zh": "需要"
+      },
+      {
+        "en": "give",
+        "zh": "给"
       },
       {
         "en": "flower",
@@ -198,26 +234,6 @@
       {
         "en": "grass",
         "zh": "草"
-      },
-      {
-        "en": "tall",
-        "zh": "高的"
-      },
-      {
-        "en": "short",
-        "zh": "矮的"
-      },
-      {
-        "en": "green",
-        "zh": "绿色"
-      },
-      {
-        "en": "red",
-        "zh": "红色"
-      },
-      {
-        "en": "yellow",
-        "zh": "黄色"
       }
     ],
     "Unit 5": [

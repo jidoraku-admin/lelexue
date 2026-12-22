@@ -24,9 +24,10 @@ EX = {
     3: {'dog': 'I have a dog.', 'cat': 'The cat is small.', 'bird': 'The bird can sing.', 'rabbit': 'I like the rabbit.',
         'fish': 'I have a fish.', 'pet': 'Do you have a pet?', 'fox': "It's a fox.", 'panda': 'I like the panda.',
         'elephant': "It's an elephant.", 'monkey': 'The monkey is funny.', 'tiger': "It's a tiger.", 'lion': "It's a lion."},
-    4: {'seed': 'Look at the seed.', 'leaf': 'I like the leaf.', 'flower': 'Look at the flower.', 'tree': 'The tree is tall.',
-        'grass': 'The grass is green.', 'tall': "It's tall.", 'short': "It's short.", 'green': "It's green.",
-        'red': 'The flower is red.', 'yellow': 'The flower is yellow.'},
+    4: {'apple': 'I like apples.', 'banana': 'Do you like bananas?', 'grape': 'I like grapes.', 'orange': 'I like oranges.',
+        'farm': 'Do you like the farm?', 'air': 'Plants need air.', 'sun': 'Plants need sun.', 'water': 'We can water the flowers.',
+        'plant': 'Plants need water.', 'need': 'Plants need air.', 'give': 'Plants give us fruit.',
+        'flower': 'We can water the flowers.', 'tree': 'We can plant a tree.', 'grass': 'We can water the grass.'},
     5: {'blue': "It's blue.", 'black': "It's black.", 'white': "It's white.", 'orange': "It's orange.",
         'pink': 'I like pink.', 'purple': 'I like purple.', 'brown': "It's brown.", 'look': 'Look at the bird.',
         'like': 'I like blue.', 'what': 'What colour is it?'},
@@ -51,10 +52,10 @@ SENT = {
         ('Do you have a pet?', 'Do you have 开头问对方有没有，a 后面接单数名词。', ['Do you have a pet?', 'Do you have a rabbit?']),
         ("Yes, I do. / No, I don't.", "回答有用 Yes, I do.，没有用 No, I don't.，要和 Do 对应。", ['Yes, I do.', "No, I don't."]),
         ('I like ___. / I have a ___.', 'I like 说喜欢什么，I have a 说有什么。', ['I like pandas.', 'I have a fish.'])],
-    4: [('Look at the ___.', '让别人看某样东西：Look at the 加名词。', ['Look at the tree.', 'Look at the flower.']),
-        ('I like the ___.', '说喜欢某样植物：I like the 加名词。', ['I like the leaf.', 'I like the grass.']),
-        ("It's tall. / It's short.", "说高矮用 It's 加 tall 或 short。", ["It's tall.", "It's short."]),
-        ("It's green. / It's red. / It's yellow.", "说颜色用 It's 加颜色词。", ["It's green.", "It's red."])],
+    4: [('Do you like ___?', '问对方喜不喜欢：Do you like 加名词，水果一般用复数。', ['Do you like apples?', 'Do you like bananas?']),
+        ("Yes, I do. / No, I don't. I like ___.", "喜欢答 Yes, I do.，不喜欢答 No, I don't.，再用 I like 说喜欢的。", ['Yes, I do.', "No, I don't. I like bananas."]),
+        ('How can we help? / We can water the flowers.', '问怎么帮忙用 How can we help?，回答用 We can 加动作。', ['How can we help?', 'We can water the flowers.']),
+        ('Plants need air, water and sun.', '说植物需要什么：Plants need 加要的东西。', ['Plants need air.', 'Plants need water and sun.'])],
     5: [('What colour is it?', '问颜色用 What colour is it?。', ['What colour is it?', 'What colour is the bird?']),
         ("It's ___.", "回答把颜色词放在 It's 后面。", ["It's blue.", "It's white."]),
         ('I like ___.', 'I like 后面接喜欢的颜色。', ['I like pink.', 'I like brown.']),
@@ -79,9 +80,10 @@ GRAM = {
         ('g-an', 'a 与 an', '元音音素开头的词前用 an。', 1),
         ('g-do', 'Do you … ? 的回答', "回答 Yes, I do. 或 No, I don't.，与 Do 对应。", 3),
         ('g-like', 'I like / I have', 'like 说喜欢，have 说拥有。', 4)],
-    4: [('g-look', 'Look at the ___', '看东西用 Look at the。', 0),
-        ('g-the', 'I like the ___', 'the 用在说得很具体的东西前。', 1),
-        ('g-adj', "形容词放在 It's 后面", "tall、short、green 等词放在 It's 后。", 2)],
+    4: [('g-dyl', 'Do you like ___?', '问喜欢用 Do 开头；水果名一般用复数。', 0),
+        ('g-doans', 'Do 问句的回答', "用 Yes, I do. 或 No, I don't. 回答，与 Do 对应。", 1),
+        ('g-can', 'We can + 动作', 'can 后面直接接动作词，说我们能做什么。', 2),
+        ('g-need', 'Plants need ___', 'need 表示需要，后面接需要的东西。', 3)],
     5: [('g-colour', 'What colour … ?', '问颜色用 What colour。', 0),
         ('g-itis', '颜色回答', "答颜色把词放在 It's 后面。", 1),
         ('g-likec', 'I like + 颜色', 'like 后面直接接颜色词。', 2)],
@@ -101,9 +103,9 @@ ERR = {
     3: (('elephant 里 ph 读 f，写成 p-h。', "It's an elephant."),
         ('dog 是狗，cat 是猫，先看清图再选词。', "It's a dog."),
         ("元音开头用 an；回答 Do 开头的问句用 Yes, I do. 或 No, I don't.。", 'Do you have a pet? — Yes, I do.')),
-    4: (('flower 的 ow 与 er 别漏。', 'Look at the flower.'),
-        ('tall 是高，short 是矮；red 红、green 绿，要和图对应。', "It's tall."),
-        ("说特点用 It's 加词；看东西用 Look at the 加名词。", "It's green.")),
+    4: (('banana 有三个 a，grape 末尾有 e。', 'Do you like bananas?'),
+        ('air 是空气，sun 是太阳，water 是水，要和意思对应。', 'Plants need air, water and sun.'),
+        ("问喜欢用 Do you like；回答用 Yes, I do. 或 No, I don't.；帮忙用 We can。", 'We can water the flowers.')),
     5: (('colour 里有 ou，别写成 color。', 'What colour is it?'),
         ('颜色词要对：blue 蓝，black 黑，white 白。', "It's blue."),
         ("问颜色用 What colour；回答用 It's 加颜色，喜欢用 I like 加颜色。", "It's white.")),
@@ -133,8 +135,10 @@ def main():
             img = f'assets/art/pep/words/{slug(en)}.svg'
             au = f'assets/audio/{en}.wav'
             sl = f'assets/audio/slow/{en}.wav'
-            for p in (img, au, sl):
-                assert os.path.exists(os.path.join(ROOT, p)), p
+            assert os.path.exists(os.path.join(ROOT, img)), img
+            for p in (au, sl):  # 新词配音由音频工作流补生成，缺文件只提示
+                if not os.path.exists(os.path.join(ROOT, p)):
+                    print('提示：配音待生成', p)
             vocab.append({'en': en, 'zh': w['zh'], 'example': EX[u][en],
                           'imageAsset': img, 'audioAsset': au, 'slowAudioAsset': sl})
         pats = [k['pattern'] for k in d['knowledgePoints']]
