@@ -1,5 +1,6 @@
 import 'content/chemistry_assets.dart';
 
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
@@ -697,6 +698,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
             ),
             const SizedBox(width: 8),
           ],
+          SvgPicture.asset(
+            unit.thumbnailAssetPath,
+            key: Key('chem-unit-$n-thumb'),
+            width: 48,
+            height: 48,
+          ),
+          const SizedBox(width: 12),
           Expanded(
             child: Text(
               unit.title.startsWith('第')
@@ -730,6 +738,10 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 ? unit.title
                 : '第 $n 单元 · ${unit.title}',
             status: UnitStatus.locked,
+            thumbnail: SvgPicture.asset(
+              unit.thumbnailAssetPath,
+              key: Key('chem-unit-$n-thumb'),
+            ),
             onTap: null,
           ),
         ),
