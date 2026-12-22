@@ -8,7 +8,7 @@ import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
 import 'package:shared/story_film/story_film.dart' show StoryFilm;
 
-/// 缺省版本、册（人教/统编当前册）；hub 不传版本、册时使用（S-54-a 第 2 节）。
+/// 缺省版本、册（统编版当前册）；hub 不传版本、册时使用（S-54-a 第 2 节）。
 const defaultTextbookEdition = 'tongbian';
 const defaultTextbookVolume = 'g3a';
 
