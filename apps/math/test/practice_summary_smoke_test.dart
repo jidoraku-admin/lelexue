@@ -7,6 +7,8 @@ import 'package:lelexue_math/build/geometry_judge.dart';
 import 'package:lelexue_math/build/geometry_page.dart';
 import 'package:lelexue_math/build/net_judge.dart';
 import 'package:lelexue_math/build/net_page.dart';
+import 'package:lelexue_math/build/occlusion_judge.dart';
+import 'package:lelexue_math/build/occlusion_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -49,6 +51,40 @@ void main() {
       expect(t.takeException(), isNull);
       expect(find.byKey(const Key('geometry-summary')), findsOneWidget);
       expect(find.textContaining('答对 1 / 1'), findsOneWidget);
+    });
+
+    testWidgets('找方块（最少块数）${width.toInt()} 宽：玩到结算页并显示结果', (t) async {
+      t.view.physicalSize = Size(width, width < 600 ? 844 : 900);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      const it = OcclusionItem(
+        id: 'smoke',
+        knowledgePointId: 'math.g3.v1.u01.k005',
+        prompt: '最少用几块？',
+        heights: [],
+        goal: OcclusionGoal.minBlocks,
+        frontView: [1, 1, 1],
+        leftView: [1, 1, 1],
+        targetBlocks: 3,
+      );
+      await t.pumpWidget(
+        MaterialApp(home: Scaffold(body: OcclusionPracticePage(items: [it]))),
+      );
+      for (var i = 0; i < 3; i++) {
+        final cell = find.byKey(Key('occlusion-cell-$i-$i'));
+        await t.ensureVisible(cell);
+        await t.tap(cell);
+        await t.pump();
+      }
+      await t.ensureVisible(find.byKey(const Key('occlusion-check')));
+      await t.tap(find.byKey(const Key('occlusion-check')));
+      await t.pump();
+      await t.ensureVisible(find.byKey(const Key('occlusion-next')));
+      await t.tap(find.byKey(const Key('occlusion-next')));
+      await t.pump();
+      expect(t.takeException(), isNull);
+      expect(find.byKey(const Key('occlusion-summary')), findsOneWidget);
+      expect(find.text('找方块练习完成！'), findsOneWidget);
     });
   }
 }
