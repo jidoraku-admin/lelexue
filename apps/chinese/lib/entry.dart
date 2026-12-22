@@ -41,6 +41,8 @@ import 'ui/unit_thumb.dart';
 import 'ui/workshop_page.dart';
 import 'domain/http_minor_state_transport.dart';
 import 'domain/knowledge_map.dart';
+import 'package:shared/explain/explain_all.dart' show ExplainLesson;
+import 'data/explain_loader.dart';
 import 'domain/lesson_learn.dart';
 import 'domain/lesson_progress.dart';
 import 'domain/mastery.dart';
@@ -220,8 +222,12 @@ class ChineseEntry extends StatefulWidget {
     this.volume = defaultChineseVolume,
     this.animationLoader,
     this.unitLearnLoader,
+    this.explainLoader,
     this.storyFilmBackendFactory,
   });
+
+  /// CH-88：每课讲解数据读取（缺省读本册讲解清单；测试可注入）。
+  final Future<Map<int, ExplainLesson>> Function()? explainLoader;
 
   /// 单元故事片播放后端（CH-78；缺省用 video_player，测试可注入假后端）。
   final StoryFilmBackendFactory? storyFilmBackendFactory;
@@ -329,6 +335,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
   /// 各单元学习数据（读不到为 null，不拦练习）。
   final Map<int, UnitLearn?> _learn = {};
 
+  /// CH-88：课号 → 讲解（共通讲解播放器数据）；读不到为空表，学习页不显示讲解块。
+  Map<int, ExplainLesson> _explain = const {};
+
   void _loadLearn(int unit) {
     if (_learn.containsKey(unit)) return;
     (widget.unitLearnLoader ??
@@ -357,6 +366,9 @@ class _ChineseEntryState extends State<ChineseEntry> {
     LearnPage(
       lesson: l,
       startScreen: startScreen,
+      explain: _explain[lesson],
+      backendFactory:
+          widget.storyFilmBackendFactory ?? VideoPlayerStoryFilmBackend.new,
       onSpeak: CharVoice.ready ? _charVoice.play : null,
       onComplete: () => _complete(_unit, chineseLearnStep, lesson: lesson),
     ),
@@ -416,6 +428,11 @@ class _ChineseEntryState extends State<ChineseEntry> {
   @override
   void initState() {
     super.initState();
+    (widget.explainLoader ??
+            () => loadChineseExplain(null, widget.edition, widget.volume))()
+        .then((m) {
+          if (mounted) setState(() => _explain = m);
+        }, onError: (_) {});
     widget.tocLoader().then(
       _onToc,
       onError: (Object e) {
