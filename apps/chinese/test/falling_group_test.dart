@@ -22,6 +22,12 @@ void main() {
         expect(d.fallingTargets, isNotEmpty, reason: '第 $l 课');
         expect(d.fallingDistractors, isNotEmpty, reason: '第 $l 课');
         final r = d.fallingTargets.first.radical;
+        // CH-94：字形辨认组（选本课要认的字）不按偏旁判。
+        if (d.fallingQuestion.contains('要认的字')) {
+          expect(r, '生字');
+          expect(d.fallingDistractors.every((t) => t.radical == '他课字'), isTrue);
+          continue;
+        }
         expect(d.fallingQuestion, contains('「$r」'));
         expect(d.fallingTargets.every((t) => t.radical == r), isTrue);
         expect(d.fallingDistractors.every((t) => t.radical != r), isTrue);
