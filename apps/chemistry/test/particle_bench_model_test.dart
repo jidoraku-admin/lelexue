@@ -18,12 +18,11 @@ void main() {
     expect(judgeParticle(t, {'h2': 2, 'o2': 0, 'h2o': 2}).ok, isFalse);
   });
 
-  test('比例：氢氧 2:1 通过，4:2 也通过，1:1 与缺一种不通过', () {
+  test('水通电：氢气、氧气各放 1 格通过，缺一种或不是 1 格不通过（不比体积）', () {
     final t = _byId('particle-u04-water-ratio');
-    expect(judgeParticle(t, {'h2': 2, 'o2': 1}).ok, isTrue);
-    expect(judgeParticle(t, {'h2': 4, 'o2': 2}).ok, isTrue);
-    expect(judgeParticle(t, {'h2': 1, 'o2': 1}).ok, isFalse);
-    expect(judgeParticle(t, {'h2': 2, 'o2': 0}).ok, isFalse);
+    expect(judgeParticle(t, {'h2': 1, 'o2': 1}).ok, isTrue);
+    expect(judgeParticle(t, {'h2': 2, 'o2': 1}).ok, isFalse);
+    expect(judgeParticle(t, {'h2': 1, 'o2': 0}).ok, isFalse);
   });
 
   test('个数：CO2 需要 1 个 C、2 个 O，失败规则只列出未满足的', () {
