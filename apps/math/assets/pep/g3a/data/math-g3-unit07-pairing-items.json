@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build，variant=pairing",
+    "subject": "math",
+    "unit": "第 7 单元 数学广角（搭配、比赛场次）",
+    "note": "MA-61 R7 搭配树；原创；status=draft"
+  },
+  "groupSize": 5,
+  "items": [
+    {"id": "math.g3.v1.u07.p001", "itemType": "math.build", "variant": "pairing", "knowledgePoint": "math.g3.v1.u07.k011", "mode": "product", "prompt": "2 件上衣、2 条裤子，一件上衣配一条裤子，把每一种搭配都摆出来。", "groupA": ["红上衣", "白上衣"], "groupB": ["黑裤子", "蓝裤子"], "hint": "先固定一件上衣，把裤子挨个配一遍，再换下一件。"},
+    {"id": "math.g3.v1.u07.p002", "itemType": "math.build", "variant": "pairing", "knowledgePoint": "math.g3.v1.u07.k011", "mode": "product", "prompt": "3 件上衣、2 条裤子，把每一种搭配都摆出来。", "groupA": ["红上衣", "白上衣", "黄上衣"], "groupB": ["黑裤子", "蓝裤子"], "hint": "先固定一件上衣，把裤子挨个配一遍，再换下一件。"},
+    {"id": "math.g3.v1.u07.p003", "itemType": "math.build", "variant": "pairing", "knowledgePoint": "math.g3.v1.u07.k011", "mode": "product", "prompt": "3 种主食、4 种饮料，各选一样，摆出所有套餐。", "groupA": ["面包", "米饭", "面条"], "groupB": ["牛奶", "豆浆", "果汁", "茶"], "hint": "按主食一样一样来，每样主食都配上全部饮料。"},
+    {"id": "math.g3.v1.u07.p004", "itemType": "math.build", "variant": "pairing", "knowledgePoint": "math.g3.v1.u07.k012", "mode": "roundRobin", "prompt": "3 支球队，每两队比一场，把所有比赛都连出来。", "groupA": ["红队", "黄队", "蓝队"], "hint": "先让一支队伍和其他队各连一次，再轮到下一支。"},
+    {"id": "math.g3.v1.u07.p005", "itemType": "math.build", "variant": "pairing", "knowledgePoint": "math.g3.v1.u07.k012", "mode": "roundRobin", "prompt": "4 支球队，每两队比一场，把所有比赛都连出来。", "groupA": ["红队", "黄队", "蓝队", "绿队"], "hint": "A 对 B 和 B 对 A 是同一场，别重复数。"}
+  ]
+}

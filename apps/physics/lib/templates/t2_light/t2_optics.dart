@@ -351,3 +351,37 @@ T2LightData parseT2LightData(String source) {
     groupSize: group is int && group > 0 ? group : 5,
   );
 }
+
+// ---- R9 摄影棚：薄透镜成像（PH-IN-39）。1/u + 1/v = 1/f，公式为通用定律。 ----
+
+/// 像距（cm）。实像为正（在透镜另一侧），虚像为负（与物同侧）；u==f 时返回 infinity。
+double imageDistance(double f, double u) {
+  if (f <= 0 || u <= 0) throw ArgumentError('焦距与物距须为正');
+  if ((u - f).abs() < 1e-12) return double.infinity;
+  return 1 / (1 / f - 1 / u);
+}
+
+/// 凸透镜成像性质；u==f 不成像返回 null。
+/// device：camera（u>2f）、equal（u==2f）、projector（f<u<2f）、magnifier（u<f）。
+({bool real, bool inverted, double mag, String device})? lensImage(
+  double f,
+  double u,
+) {
+  if (f <= 0 || u <= 0) throw ArgumentError('焦距与物距须为正');
+  if ((u - f).abs() < 1e-12) return null;
+  final v = imageDistance(f, u);
+  final mag = v.abs() / u;
+  if (u < f) {
+    return (real: false, inverted: false, mag: mag, device: 'magnifier');
+  }
+  final device = u > 2 * f + 1e-12
+      ? 'camera'
+      : ((u - 2 * f).abs() <= 1e-12 ? 'equal' : 'projector');
+  return (real: true, inverted: true, mag: mag, device: device);
+}
+
+/// 光屏是否对焦：屏位置与像距之差在容差内（虚像或不成像时恒为 false）。
+bool lensFocused(double f, double u, double screenX, double tol) {
+  final v = imageDistance(f, u);
+  return v.isFinite && v > 0 && (screenX - v).abs() <= tol;
+}
