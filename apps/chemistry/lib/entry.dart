@@ -59,6 +59,7 @@ import 'slices/lab_bench/lab_bench_page.dart';
 import 'slices/phenomenon/phenomenon_page.dart';
 import 'slices/f01_build/build_run_page.dart';
 import 'slices/f02_sort/sort_page.dart';
+import 'slices/chem_svg.dart';
 import 'slices/progress_page.dart';
 import 'slices/quiz_page.dart';
 import 'slices/review/review_page.dart';
@@ -688,6 +689,13 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
       padding: const EdgeInsets.only(top: 12, bottom: 8),
       child: Row(
         children: [
+          // 每个单元用自己的缩略图（路径来自单元清单，缺图回退学科主插画）。
+          ChemSvg(
+            unit.thumbnailAssetPath,
+            key: Key('chem-unit-$n-thumb'),
+            size: 44,
+          ),
+          const SizedBox(width: 10),
           // 开放后不显示锁标；只有未开放的单元显示锁（C-IN-8）。
           if (!unlocked) ...[
             Icon(
@@ -730,6 +738,11 @@ class _ChemistryEntryState extends State<_ChemistryEntry> {
                 ? unit.title
                 : '第 $n 单元 · ${unit.title}',
             status: UnitStatus.locked,
+            thumbnail: ChemSvg(
+              unit.thumbnailAssetPath,
+              key: Key('chem-unit-$n-thumb'),
+              size: 40,
+            ),
             onTap: null,
           ),
         ),
