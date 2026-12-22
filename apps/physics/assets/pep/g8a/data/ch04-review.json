@@ -675,6 +675,501 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i806",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列物体中，属于人造光源的是哪一个？"
+   },
+   "options": [
+    {
+     "text": "点燃的蜡烛"
+    },
+    {
+     "text": "太阳"
+    },
+    {
+     "text": "萤火虫"
+    },
+    {
+     "text": "月亮"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "自己能发光的物体叫光源。太阳、萤火虫是自然光源，蜡烛、电灯是人造光源；月亮自己不发光，不是光源。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第1节（概括，不入库原文）。PH-IN-50 补 4-1/4-2/4-5；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i807",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列哪一个不是光源？"
+   },
+   "options": [
+    {
+     "text": "闪电"
+    },
+    {
+     "text": "水母发出的荧光"
+    },
+    {
+     "text": "正在发光的电灯"
+    },
+    {
+     "text": "被太阳照亮的月亮"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 3
+   },
+   "explanation": {
+    "text": "月亮本身不发光，只是反射太阳光，所以不是光源。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第1节（概括，不入库原文）。PH-IN-50 补 4-1/4-2/4-5；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i808",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：光在真空中的传播速度约为多少？"
+   },
+   "options": [
+    {
+     "text": "3×10^8 m/s"
+    },
+    {
+     "text": "340 m/s"
+    },
+    {
+     "text": "3×10^5 m/s"
+    },
+    {
+     "text": "3×10^3 m/s"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "光在真空中的速度 c≈3×10^8 m/s，远大于声速（15 ℃空气中约 340 m/s）。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第1节（概括，不入库原文）。PH-IN-50 补 4-1/4-2/4-5；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i809",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：打雷时总是先看见闪电后听见雷声，这说明什么？"
+   },
+   "options": [
+    {
+     "text": "光比声传播得快"
+    },
+    {
+     "text": "声比光传播得快"
+    },
+    {
+     "text": "光和声一样快"
+    },
+    {
+     "text": "闪电先发生、雷声后发生"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "闪电和雷声同时发生，光速远大于声速，所以先看见闪电。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第1节（概括，不入库原文）。PH-IN-50 补 4-1/4-2/4-5；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i810",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：光在下列哪种介质中传播得最快？"
+   },
+   "options": [
+    {
+     "text": "真空"
+    },
+    {
+     "text": "水"
+    },
+    {
+     "text": "玻璃"
+    },
+    {
+     "text": "一样快"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "光在真空中最快；在水、玻璃中比在空气中慢。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第1节（概括，不入库原文）。PH-IN-50 补 4-1/4-2/4-5；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i811",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：我们能看见本身不发光的书本，是因为什么？"
+   },
+   "options": [
+    {
+     "text": "书本反射的光进入了我们的眼睛"
+    },
+    {
+     "text": "书本发出的光进入了眼睛"
+    },
+    {
+     "text": "眼睛发出的光照到了书本"
+    },
+    {
+     "text": "书本吸收了所有的光"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "不发光的物体被照亮后会反射光，反射光进入眼睛，我们才能看见它。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第2节（概括，不入库原文）。PH-IN-50 补 4-1/4-2/4-5；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i812",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k002"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：在没有任何光的暗室里，我们为什么看不见桌上的苹果？"
+   },
+   "options": [
+    {
+     "text": "没有光照到苹果，也就没有反射光进入眼睛"
+    },
+    {
+     "text": "苹果不会反射光"
+    },
+    {
+     "text": "苹果吸收了眼睛的光"
+    },
+    {
+     "text": "眼睛在黑暗中看不见东西"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "看见不发光的物体靠的是它反射的光；没有光源照射，就没有反射光进入眼睛。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第2节（概括，不入库原文）。PH-IN-50 补 4-1/4-2/4-5；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i813",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列哪一项利用了红外线？"
+   },
+   "options": [
+    {
+     "text": "电视机遥控器控制电视"
+    },
+    {
+     "text": "验钞机辨别真伪"
+    },
+    {
+     "text": "紫外线灯杀菌"
+    },
+    {
+     "text": "用三棱镜分解太阳光"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "红外线可用于遥控、夜视仪和测温等；验钞和杀菌用的是紫外线。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第5节（概括，不入库原文）。PH-IN-50 补 4-1/4-2/4-5；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i814",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：红外线最显著的特点是什么？"
+   },
+   "options": [
+    {
+     "text": "热效应强"
+    },
+    {
+     "text": "能使荧光物质发光"
+    },
+    {
+     "text": "能杀死细菌"
+    },
+    {
+     "text": "人眼能看见"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "红外线的热效应强，物体吸收后温度升高；夜视仪也是利用物体发出的红外线成像。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第5节（概括，不入库原文）。PH-IN-50 补 4-1/4-2/4-5；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i815",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：验钞机用来辨别钞票真伪，利用的是什么？"
+   },
+   "options": [
+    {
+     "text": "紫外线能使荧光物质发光"
+    },
+    {
+     "text": "红外线的热效应"
+    },
+    {
+     "text": "可见光的色散"
+    },
+    {
+     "text": "超声波"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "紫外线能使荧光物质发光，可用于荧光防伪；紫外线还能杀菌。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第5节（概括，不入库原文）。PH-IN-50 补 4-1/4-2/4-5；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u04.i816",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u04",
+   "knowledgePoints": [
+    "physics.g8.v1.u04.k005"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：关于紫外线，下列说法正确的是哪一个？"
+   },
+   "options": [
+    {
+     "text": "过量照射对人体有害"
+    },
+    {
+     "text": "对人体完全无害"
+    },
+    {
+     "text": "人眼能看见"
+    },
+    {
+     "text": "不能杀菌"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "适量紫外线有益健康，但过量照射会伤害皮肤和眼睛。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第四章第5节（概括，不入库原文）。PH-IN-50 补 4-1/4-2/4-5；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }

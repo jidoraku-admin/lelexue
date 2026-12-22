@@ -2,6 +2,97 @@
  "edition": "pep",
  "authored_by": "ai",
  "validation": "not_checked",
- "note": "摆摊找零（R4）数据，新课只改此文件（决定 0082）；U1–U3 数据已按 EN-T-329 删除（教材无摆摊找零内容，教材 U6 购物 p67–69 到时按教材重建）",
- "units": {}
+ "note": "摆摊找零（R4）数据，新课只改此文件（决定 0082）；U1–U3 数据已按 EN-T-329 删除；U6 按教材 p67–68 购物情景重建（EN-T-331）：问 How many ___? 答数字，数量对了再说 That's ten yuan, please. / Here you are.",
+ "units": {
+  "unit6": {
+   "shelf": [
+    {
+     "id": "apple",
+     "label": "apple",
+     "zh": "苹果"
+    },
+    {
+     "id": "banana",
+     "label": "banana",
+     "zh": "香蕉"
+    },
+    {
+     "id": "orange",
+     "label": "orange",
+     "zh": "橙子"
+    },
+    {
+     "id": "grape",
+     "label": "grape",
+     "zh": "葡萄"
+    }
+   ],
+   "orders": [
+    {
+     "customer": "Amy",
+     "sentence": "How many apples? Two.",
+     "audio": "How many apples? Two.",
+     "wants": {
+      "apple": 2
+     }
+    },
+    {
+     "customer": "Ben",
+     "sentence": "How many bananas? Three.",
+     "audio": "How many bananas? Three.",
+     "wants": {
+      "banana": 3
+     }
+    },
+    {
+     "customer": "Tom",
+     "sentence": "How many oranges? Four.",
+     "audio": "How many oranges? Four.",
+     "wants": {
+      "orange": 4
+     }
+    },
+    {
+     "customer": "Lily",
+     "sentence": "How many grapes? Five.",
+     "audio": "How many grapes? Five.",
+     "wants": {
+      "grape": 5
+     }
+    },
+    {
+     "customer": "Amy",
+     "sentence": "How many bananas? One.",
+     "audio": "How many bananas? One.",
+     "wants": {
+      "banana": 1
+     }
+    },
+    {
+     "customer": "Ben",
+     "sentence": "How many apples? Six.",
+     "audio": "How many apples? Six.",
+     "wants": {
+      "apple": 6
+     }
+    },
+    {
+     "customer": "Tom",
+     "sentence": "How many grapes? Three.",
+     "audio": "How many grapes? Three.",
+     "wants": {
+      "grape": 3
+     }
+    },
+    {
+     "customer": "Lily",
+     "sentence": "How many oranges? Two.",
+     "audio": "How many oranges? Two.",
+     "wants": {
+      "orange": 2
+     }
+    }
+   ]
+  }
+ }
 }

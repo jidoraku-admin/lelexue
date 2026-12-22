@@ -1,0 +1,22 @@
+[Unit]
+Description=Lelexue data platform
+After=network-online.target lelexue-identity.service
+Wants=network-online.target
+
+[Service]
+User=lelexue
+Group=lelexue
+EnvironmentFile=/etc/lelexue/lelexue.env
+WorkingDirectory=/opt/lelexue
+# 源文件模式启动器（与 jidoraku02 相同）；D-35 完成后换成正式 jar
+ExecStart=/opt/lelexue/jdk/bin/java -Xmx384m -cp /opt/lelexue/app/data-platform/data-platform.jar:/opt/lelexue/app/data-platform/lib/* /opt/lelexue/app/DataPlatformServer.java
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/var/log/lelexue/data-platform.log
+StandardError=append:/var/log/lelexue/data-platform.log
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

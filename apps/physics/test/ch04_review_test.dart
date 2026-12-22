@@ -14,10 +14,11 @@ QuestionBank _bank() =>
     const QuestionBankLoader().parse(File(ch04ReviewAsset).readAsStringSync());
 
 void main() {
-  test('数据：5 个知识点各 3 题（2 正式 + 1 备选），均为选择题且有解释', () {
+  test('数据：5 个知识点各至少 3 题（2 正式 + 备选，含 PH-IN-50 补题），均为选择题且有解释', () {
     final bank = _bank();
     for (final kp in kpNames('ch04').keys) {
-      expect(bank.items.where((i) => i.knowledgePoint == kp).length, 3, reason: kp);
+      expect(bank.items.where((i) => i.knowledgePoint == kp).length,
+          greaterThanOrEqualTo(3), reason: kp);
     }
     for (final it in bank.items) {
       expect(it.answerKind, 'choice');

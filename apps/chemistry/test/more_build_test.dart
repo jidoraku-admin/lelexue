@@ -7,7 +7,7 @@ import 'package:shared/game_kit/engines.dart';
 void main() {
   test('B4-4、B6-1 数据通过校验，按答案可完成', () {
     final qs = parseBuildQuestions(File(moreBuildAssetPath).readAsStringSync());
-    expect(qs.length, 2);
+    expect(qs.length, 3);
     for (final q in qs) {
       expect(q.safety, isNotEmpty);
       final e = DragBuildEngine()..start(q.toConfig(onAnswer: (_) {}));

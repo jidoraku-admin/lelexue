@@ -116,9 +116,18 @@ void main() {
   final data =
       jsonDecode(File('assets/data/pep/shop_stall.json').readAsStringSync())
           as Map<String, dynamic>;
-  for (final n in [1, 2, 3]) {
+  for (final n in [1, 2, 3, 4, 5]) {
     test('EN-T-329：Unit $n 教材没有摆摊找零，数据已清空', () {
       expect(shopStallOrdersFromJson(data, 'unit$n'), isEmpty);
     });
   }
+
+  test('EN-T-331：Unit 6 摆摊找零按教材购物情景重建，订单齐全且用教材句型', () {
+    final orders = shopStallOrdersFromJson(data, 'unit6', count: 20);
+    expect(orders.length, 8);
+    for (final o in orders) {
+      expect(o.sentence, startsWith('How many '));
+      expect(o.wants.length, 1);
+    }
+  });
 }

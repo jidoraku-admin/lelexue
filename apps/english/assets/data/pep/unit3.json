@@ -96,7 +96,7 @@
  "lessons": [
   {
    "lessonId": "u3-a",
-   "title": "Do you have a pet?",
+   "title": "What pets do you know?",
    "knowledgePoints": [
     "english.g3.pep.u03.k003",
     "english.g3.pep.u03.k004",
@@ -113,7 +113,7 @@
   },
   {
    "lessonId": "u3-b",
-   "title": "What's this?",
+   "title": "What wild animals do you know?",
    "knowledgePoints": [
     "english.g3.pep.u03.k001",
     "english.g3.pep.u03.k002"
@@ -129,7 +129,7 @@
   },
   {
    "lessonId": "u3-c",
-   "title": "Animals around us（复习）",
+   "title": "Project 与 Self-check",
    "knowledgePoints": [
     "english.g3.pep.u03.k001",
     "english.g3.pep.u03.k003",

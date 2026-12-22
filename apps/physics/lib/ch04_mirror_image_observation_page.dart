@@ -11,12 +11,16 @@ class Ch04MirrorImageObservationPage extends StatefulWidget {
     super.key,
     required this.data,
     this.onCompared,
+    this.embedded = false,
   });
 
   final MirrorData data;
 
   /// 对照后回调预测是否正确。
   final ValueChanged<bool>? onCompared;
+
+  /// 学习屏只读嵌入：不带 Scaffold，不回调。
+  final bool embedded;
 
   @override
   State<Ch04MirrorImageObservationPage> createState() =>
@@ -34,6 +38,13 @@ class _Ch04MirrorImageObservationPageState
   Widget build(BuildContext context) {
     final d = widget.data;
     final first = d.readingFor(d.distances.first);
+    final list = ListView(
+      shrinkWrap: widget.embedded,
+      physics: widget.embedded ? const NeverScrollableScrollPhysics() : null,
+      padding: const EdgeInsets.all(16),
+      children: _children(d, first),
+    );
+    if (widget.embedded) return list;
     return LessonScaffold(
       subject: 'physics',
       title: d.text('obsTitle', {
@@ -41,86 +52,89 @@ class _Ch04MirrorImageObservationPageState
       }),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: list,
+    );
+  }
+
+  List<Widget> _children(MirrorData d, MirrorReading first) {
+    return [
+      Text(d.text('obsIntro', {'object': first.object})),
+      Wrap(
+        spacing: 8,
         children: [
-          Text(d.text('obsIntro', {'object': first.object})),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final (i, a) in d.distances.indexed)
-                LxButton.secondary(
-                  key: Key('mirror-guess-$a'),
-                  onPressed: _guess != null
-                      ? null
-                      : () => setState(() => _guess = a),
-                  label: d.text('optionLabel', {
-                    'letter': String.fromCharCode(65 + i),
-                    'cm': a,
-                  }),
-                  expand: false,
-                ),
-            ],
-          ),
-          if (_guess != null) ...[
-            const SizedBox(height: 12),
-            Text(d.text('moveHint')),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final a in d.distances)
-                  ChoiceChip(
-                    key: Key('mirror-set-$a'),
-                    label: Text(d.text('cmLabel', {'cm': a})),
-                    selected: _distance == a,
-                    onSelected: _compared
-                        ? null
-                        : (_) => setState(() {
-                            _distance = a;
-                            _tried.add(a);
-                          }),
-                  ),
-              ],
+          for (final (i, a) in d.distances.indexed)
+            LxButton.secondary(
+              key: Key('mirror-guess-$a'),
+              onPressed: _guess != null
+                  ? null
+                  : () => setState(() => _guess = a),
+              label: d.text('optionLabel', {
+                'letter': String.fromCharCode(65 + i),
+                'cm': a,
+              }),
+              expand: false,
             ),
-            if (_distance != null) ...[
-              SizedBox(
-                height: 80,
-                width: double.infinity,
-                child: CustomPaint(
-                  key: const Key('mirror-diagram'),
-                  painter: _MirrorImagePainter(
-                    d.readingFor(_distance!).object,
-                    d.readingFor(_distance!).image,
-                    d.distances.last,
-                    Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-              ),
-              Text(
-                d.text('readingTemplate', {
-                  'object': d.readingFor(_distance!).object,
-                  'image': d.readingFor(_distance!).image,
-                }),
-              ),
-            ],
-            LxButton.primary(
-              key: const Key('mirror-compare'),
-              onPressed: canCompare(_tried) && !_compared
-                  ? () {
-                      setState(() => _compared = true);
-                      widget.onCompared?.call(
-                        isImagePredictionCorrect(_guess!, first),
-                      );
-                    }
-                  : null,
-              label: d.text('compare'),
-            ),
-          ],
-          if (_compared)
-            Text(mirrorConclusion(isImagePredictionCorrect(_guess!, first), d)),
         ],
       ),
-    );
+      if (_guess != null) ...[
+        const SizedBox(height: 12),
+        Text(d.text('moveHint')),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final a in d.distances)
+              ChoiceChip(
+                key: Key('mirror-set-$a'),
+                label: Text(d.text('cmLabel', {'cm': a})),
+                selected: _distance == a,
+                onSelected: _compared
+                    ? null
+                    : (_) => setState(() {
+                        _distance = a;
+                        _tried.add(a);
+                      }),
+              ),
+          ],
+        ),
+        if (_distance != null) ...[
+          SizedBox(
+            height: 80,
+            width: double.infinity,
+            child: CustomPaint(
+              key: const Key('mirror-diagram'),
+              painter: _MirrorImagePainter(
+                d.readingFor(_distance!).object,
+                d.readingFor(_distance!).image,
+                d.distances.last,
+                Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          ),
+          Text(
+            d.text('readingTemplate', {
+              'object': d.readingFor(_distance!).object,
+              'image': d.readingFor(_distance!).image,
+            }),
+          ),
+        ],
+        LxButton.primary(
+          key: const Key('mirror-compare'),
+          onPressed: canCompare(_tried) && !_compared
+              ? () {
+                  setState(() => _compared = true);
+                  if (!widget.embedded) {
+                    widget.onCompared?.call(
+                      isImagePredictionCorrect(_guess!, first),
+                    );
+                  }
+                }
+              : null,
+          label: d.text('compare'),
+        ),
+      ],
+      if (_compared)
+        Text(mirrorConclusion(isImagePredictionCorrect(_guess!, first), d)),
+    ];
   }
 }
 

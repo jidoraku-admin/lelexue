@@ -8,7 +8,7 @@ void main() {
     final set = parseUnit4Experiments(
       File(unit4ExperimentsAssetPath).readAsStringSync(),
     );
-    expect(set.predictions.length, 2);
+    expect(set.predictions.length, 4);
     expect(set.spotErrors.length, 1);
     expect(set.matches.length, 1);
     final m = set.matches.single;

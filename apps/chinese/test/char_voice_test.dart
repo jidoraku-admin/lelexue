@@ -44,9 +44,17 @@ void main() {
         ),
       );
     }
-    // CH-93-a：更正后的字读音待 CH-93-b 生成，缺文件的字必须都登记在 pendingVoice
+    // CH-93-b：缺文件的字必须都登记在 pendingVoice
     expect(missing.toSet().difference(CharVoice.pendingVoice), isEmpty);
-    expect(CharVoice.hasVoice('孵'), isFalse);
+    for (final c in '孵吗睛嚼舍贞笋侦睬威'.split('')) {
+      expect(CharVoice.hasVoice(c), isTrue, reason: c);
+      expect(
+        File('assets/tongbian/g3a/voice/chars/${CharVoice.fileName(c)}')
+            .existsSync(),
+        isTrue,
+        reason: c,
+      );
+    }
     expect(CharVoice.hasVoice('绒'), isTrue);
   });
 }

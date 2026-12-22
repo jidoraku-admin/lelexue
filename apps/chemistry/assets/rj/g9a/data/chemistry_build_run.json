@@ -176,6 +176,27 @@
           "message": "导管没有接好，气体从缝隙里跑掉了。"
         }
       ]
+    },
+    {
+      "buildKey": "B2-3",
+      "ok": {
+        "sceneKey": "still",
+        "caption": "核对成功：氮气约占五分之四，氧气约占五分之一，其余只占很小一份。"
+      },
+      "failReasons": [
+        {
+          "slotId": "sl1",
+          "wrongPartId": "p2",
+          "sceneKey": "still",
+          "message": "氮气不是约 21%：氮气是空气里最多的气体，约占 78%。"
+        },
+        {
+          "slotId": "sl2",
+          "wrongPartId": "p4",
+          "sceneKey": "still",
+          "message": "氧气不是约 78%：氧气约占空气体积的五分之一，即约 21%。"
+        }
+      ]
     }
   ]
 }

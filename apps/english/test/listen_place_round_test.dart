@@ -96,18 +96,8 @@ void main() {
     File('assets/data/pep/listen_place.json').readAsStringSync(),
   ) as Map<String, dynamic>;
   for (final n in [1, 2, 3]) {
-    test('数据驱动：Unit $n 不改代码即可玩', () {
-      final items = listenPlaceItemsFromJson(data, 'unit$n', seed: 3);
-      expect(items, isNotEmpty);
-      expect(items.length, lessThanOrEqualTo(8));
-      final r = ListenPlaceRound(items: items);
-      for (var i = 0; i < items.length; i++) {
-        r.engine.place(r.current.slot, r.current.item);
-        expect(r.submit(), isTrue, reason: r.current.prompt);
-        r.next();
-      }
-      expect(r.isFinished, isTrue);
-      expect(r.learned.length, items.length);
+    test('EN-T-329：Unit $n 无教材外的听音摆放数据', () {
+      expect(listenPlaceItemsFromJson(data, 'unit$n', seed: 3), isEmpty);
     });
   }
 }

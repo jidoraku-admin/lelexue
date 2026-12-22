@@ -1123,6 +1123,34 @@
       "explanation": "HNO₃ 中氮为 +5 价，比 NO₂ 的 +4 价、NH₃ 的 -3 价都高。"
     },
     {
+      "id": "lq-u04-l3-14",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 2,
+      "prompt": "水（H₂O，相对分子质量 18）中氧元素的质量分数约为？",
+      "options": [
+        "88.9%",
+        "11.1%",
+        "50%"
+      ],
+      "answerIndex": 0,
+      "explanation": "16 ÷ 18 × 100% ≈ 88.9%。"
+    },
+    {
+      "id": "lq-u04-l3-15",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 3,
+      "prompt": "二氧化碳（CO₂，相对分子质量 44）中碳元素的质量分数约为？",
+      "options": [
+        "27.3%",
+        "72.7%",
+        "12%"
+      ],
+      "answerIndex": 0,
+      "explanation": "12 ÷ 44 × 100% ≈ 27.3%。"
+    },
+    {
       "id": "lq-u04-a2-01",
       "lesson": "u04.a2",
       "knowledgePointId": "chemistry.g9.v1.u04.k005",
@@ -1177,6 +1205,90 @@
       ],
       "answerIndex": 2,
       "explanation": "电解水生成氢气和氧气，说明水由氢、氧元素组成。"
+    },
+    {
+      "id": "lq-u04-a2-05",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "氢气在空气中燃烧时，在火焰上方罩一个干燥的冷烧杯，会看到？",
+      "options": [
+        "烧杯内壁出现水雾",
+        "烧杯内壁出现黑色固体",
+        "烧杯内壁没有变化"
+      ],
+      "answerIndex": 0,
+      "explanation": "氢气燃烧生成水，水蒸气遇冷凝结成小水珠。"
+    },
+    {
+      "id": "lq-u04-a2-06",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "点燃氢气之前，必须先做的一步是？",
+      "options": [
+        "加入大量水",
+        "检验氢气的纯度",
+        "盖紧瓶塞"
+      ],
+      "answerIndex": 1,
+      "explanation": "氢气不纯时点燃可能爆炸，要先验纯。"
+    },
+    {
+      "id": "lq-u04-a2-07",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "氢气燃烧和电解水两个实验，共同说明水是？",
+      "options": [
+        "由氢元素和氧元素组成",
+        "只由氢气组成",
+        "不能发生变化的单质"
+      ],
+      "answerIndex": 0,
+      "explanation": "燃烧生成水、电解得到氢气和氧气，都说明水由氢、氧元素组成。"
+    },
+    {
+      "id": "lq-u04-a2-08",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "氢气燃烧生成水，电解水生成氢气和氧气，这两个变化的关系是？",
+      "options": [
+        "都属于物理变化",
+        "方向相反的化学变化",
+        "都没有新物质生成"
+      ],
+      "answerIndex": 1,
+      "explanation": "一个由氢气和氧气生成水，一个是水分解，方向相反，都有新物质生成。"
+    },
+    {
+      "id": "lq-u04-a2-09",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "用燃着的木条检验两极气体：一极木条燃得更旺，另一极气体能燃烧。这两种气体依次是？",
+      "options": [
+        "氧气、氢气",
+        "氢气、氧气",
+        "氮气、氧气"
+      ],
+      "answerIndex": 0,
+      "explanation": "使木条燃得更旺的是氧气，自己能燃烧的是氢气。"
+    },
+    {
+      "id": "lq-u04-a2-10",
+      "lesson": "u04.a2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "要得出「水由氢元素和氧元素组成」，最关键的依据是？",
+      "options": [
+        "证明产物分别是氢气和氧气",
+        "记录通电时间长短",
+        "更换电源颜色"
+      ],
+      "answerIndex": 0,
+      "explanation": "确认产物是氢气和氧气，才能推出水含氢、氧两种元素。"
     },
     {
       "id": "lq-u04-x3-01",

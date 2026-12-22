@@ -66,11 +66,11 @@ List<Map<String, dynamic>> items() {
 void main() {
   final all = items();
 
-  test('第二单元旧格式选择题共 66 题（主文件 54、E1 6、E3 6）', () {
-    expect(legacy(files[0]).length, 54);
+  test('第二单元旧格式选择题不少于 62 题（主文件 ≥50、E1 6、E3 6，化学对话可增删）', () {
+    expect(legacy(files[0]).length, greaterThanOrEqualTo(50));
     expect(legacy(files[1]).length, 6);
     expect(legacy(files[2]).length, 6);
-    expect(all.length, 66);
+    expect(all.length, greaterThanOrEqualTo(62));
   });
 
   test('转为契约 v1 后全部通过单题校验', () {

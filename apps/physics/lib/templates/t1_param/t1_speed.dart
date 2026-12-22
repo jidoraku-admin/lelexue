@@ -1,7 +1,7 @@
 // R3 赛道测速场：纯逻辑（无界面依赖，PH-IN-39）。原创内容。
 import '../../core/speed_answer.dart';
 
-/// 小车以匀速 [speed]（m/s）运动，到达距起点 [s] 米处的时间（停表读数，s）。
+/// 小车以匀速 [speed]（m/s）运动，到达距起点 [s] 米处的时间（秒表读数，s）。
 double stopwatchTime(double s, double speed) {
   if (speed <= 0) throw ArgumentError('speed 须大于 0');
   return s <= 0 ? 0 : s / speed;
