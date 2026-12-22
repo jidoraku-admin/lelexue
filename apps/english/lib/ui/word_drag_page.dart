@@ -1,0 +1,171 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/game_kit/game_kit.dart' show BuildResult;
+import 'package:shared/widgets/widgets.dart';
+
+import '../data/speech_player.dart';
+import '../data/unit_repository.dart';
+import '../domain/unit.dart';
+import '../domain/word_drag_adapter.dart';
+import '../domain/word_drag_round.dart';
+import 'lx_loading_view.dart';
+import 'word_icon.dart';
+
+/// 词卡拖拼（R1）：听到词、拖块拼出来，拼对的块越多图标越「长」越大。
+/// 页面只做展示；进度与判定在 [WordDragRound]，引擎与界面用共通 DragBuildEngine / DragBuildView。
+class WordDragPage extends StatefulWidget {
+  const WordDragPage({super.key, required this.assetPath, this.seed = 0});
+
+  final String assetPath;
+  final int seed;
+
+  @override
+  State<WordDragPage> createState() => _WordDragPageState();
+}
+
+class _WordDragPageState extends State<WordDragPage> {
+  late final Future<Unit> _future = const UnitRepository().load(
+    widget.assetPath,
+  );
+  final SpeechPlayer _speech = SpeechPlayer();
+  WordDragRound? _round;
+  Unit? _unit;
+  int _seed = 0;
+  String? _message;
+  bool _finished = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _seed = widget.seed;
+  }
+
+  @override
+  void dispose() {
+    _speech.dispose();
+    super.dispose();
+  }
+
+  void _start(Unit unit) {
+    final items = wordDragItemsFromUnit(unit, seed: _seed++);
+    _round = items.isEmpty ? null : WordDragRound(items: items, seed: _seed);
+    _message = null;
+    _finished = false;
+    if (_round != null) _speech.speak(_round!.current.audioId);
+  }
+
+  void _afterSubmit(BuildResult result) {
+    final r = _round!;
+    final ok = r.noteResult(result.completed);
+    setState(() {
+      _message = ok
+          ? '拼对了！'
+          : r.justSimplified
+          ? '换个简单点的：第一块已经帮你摆好。'
+          : '再试一次，对的块已经留着。';
+    });
+    if (ok) _speech.speak(r.current.audioId);
+  }
+
+  void _next() {
+    final r = _round!;
+    setState(() {
+      if (r.isFinished) {
+        _finished = true;
+      } else {
+        r.next();
+        _message = null;
+        _speech.speak(r.current.audioId);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Unit>(
+      future: _future,
+      builder: (context, snap) {
+        if (snap.hasError) return Center(child: Text('加载失败：${snap.error}'));
+        if (!snap.hasData) return const LxLoadingView();
+        if (_unit == null) {
+          _unit = snap.data;
+          _start(_unit!);
+        }
+        final r = _round;
+        if (r == null) {
+          return const Scaffold(body: Center(child: Text('这个单元还没有可拼的词')));
+        }
+        void close() => Navigator.of(context).maybePop();
+        if (_finished) {
+          return Scaffold(
+            body: ResultScaffold(
+              key: const ValueKey('word-drag-result'),
+              learnedNames: [for (final w in r.learned) w.word],
+              primaryLabel: '再来一组',
+              onPrimary: () => setState(() => _start(_unit!)),
+              onGrowth: close,
+            ),
+          );
+        }
+        final item = r.current;
+        final grown = r.wordDone
+            ? 1.0
+            : (r.filledCorrect / item.parts.length).clamp(0.0, 1.0);
+        return LessonScaffold(
+          subject: 'english',
+          title: '词卡拖拼',
+          phase: 1,
+          step: r.index,
+          total: r.total,
+          onClose: close,
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: AnimatedScale(
+                  key: const ValueKey('word-drag-icon'),
+                  scale: 0.4 + 0.6 * grown,
+                  duration: const Duration(milliseconds: 300),
+                  child: wordPicture(item.iconId, size: 96),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                item.zh,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 20),
+              ),
+              TextButton.icon(
+                key: const ValueKey('word-drag-listen'),
+                onPressed: () => _speech.speak(item.audioId),
+                icon: const Icon(Icons.volume_up),
+                label: const Text('再听一遍'),
+              ),
+              DragBuildView(
+                key: ValueKey('word-drag-${r.index}-${r.engine.hashCode}'),
+                engine: r.engine,
+                submitLabel: '检查',
+                undoLabel: '撤回',
+                clearLabel: '清空',
+                onSubmitted: _afterSubmit,
+              ),
+              if (_message != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(_message!, textAlign: TextAlign.center),
+                ),
+              if (r.wordDone)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: LxButton.primary(
+                    key: const ValueKey('word-drag-next'),
+                    label: r.isFinished ? '看结果' : '下一个',
+                    onPressed: _next,
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
