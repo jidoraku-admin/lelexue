@@ -3407,7 +3407,7 @@
     {
       "id": "lq-u02-l1-01",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 1,
       "prompt": "空气中体积分数最大的气体是？",
       "options": [
@@ -3421,7 +3421,7 @@
     {
       "id": "lq-u02-l1-02",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 1,
       "prompt": "空气中氧气的体积分数约为？",
       "options": [
@@ -3435,7 +3435,7 @@
     {
       "id": "lq-u02-l1-03",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 1,
       "prompt": "下列物质属于混合物的是？",
       "options": [
@@ -3449,7 +3449,7 @@
     {
       "id": "lq-u02-l1-04",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 1,
       "prompt": "下列气体常用作焊接金属时保护气的是？",
       "options": [
@@ -3463,7 +3463,7 @@
     {
       "id": "lq-u02-l1-05",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 1,
       "prompt": "通电时会发出不同颜色光的气体是？",
       "options": [
@@ -3477,7 +3477,7 @@
     {
       "id": "lq-u02-l1-06",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k006",
       "level": 1,
       "prompt": "空气质量指数越大，表示？",
       "options": [
@@ -3491,7 +3491,7 @@
     {
       "id": "lq-u02-l1-07",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 2,
       "prompt": "测定空气中氧气含量时，红磷需要过量，目的是？",
       "options": [
@@ -3505,7 +3505,7 @@
     {
       "id": "lq-u02-l1-08",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 2,
       "prompt": "红磷测氧气含量实验中，进入集气瓶的水约占瓶内空气体积的？",
       "options": [
@@ -3519,7 +3519,7 @@
     {
       "id": "lq-u02-l1-09",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 2,
       "prompt": "测氧气含量时若装置漏气，测得的结果会？",
       "options": [
@@ -3533,7 +3533,7 @@
     {
       "id": "lq-u02-l1-10",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k006",
       "level": 2,
       "prompt": "下列做法有利于改善空气质量的是？",
       "options": [
@@ -3547,7 +3547,7 @@
     {
       "id": "lq-u02-l1-11",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 2,
       "prompt": "食品包装袋中充入氮气的主要作用是？",
       "options": [
@@ -3561,7 +3561,7 @@
     {
       "id": "lq-u02-l1-12",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k006",
       "level": 2,
       "prompt": "下列不属于空气污染物的是？",
       "options": [
@@ -3575,7 +3575,7 @@
     {
       "id": "lq-u02-l1-14",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 3,
       "prompt": "某同学测得氧气含量约为四分之一，可能的原因是？",
       "options": [
@@ -3589,21 +3589,21 @@
     {
       "id": "lq-u02-l1-15",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 3,
-      "prompt": "将空气液化后升温，最先逸出的气体是？",
+      "prompt": "空气中含量仅次于氮气的气体是？",
       "options": [
-        "氮气",
         "氧气",
-        "二氧化碳"
+        "二氧化碳",
+        "稀有气体"
       ],
       "answerIndex": 0,
-      "explanation": "氮气沸点低于氧气，先蒸发出来。"
+      "explanation": "按体积计，氮气约占 78%，氧气约占 21%，氧气是含量第二多的气体。"
     },
     {
       "id": "lq-u02-l1-16",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 3,
       "prompt": "下列关于稀有气体的说法正确的是？",
       "options": [
@@ -3617,7 +3617,7 @@
     {
       "id": "lq-u02-l1-17",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k006",
       "level": 3,
       "prompt": "下列措施中，不能减少空气中可吸入颗粒物的是？",
       "options": [
@@ -3631,7 +3631,7 @@
     {
       "id": "lq-u02-l1-18",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 3,
       "prompt": "关于混合物与纯净物，下列说法正确的是？",
       "options": [
@@ -3645,7 +3645,7 @@
     {
       "id": "lq-u02-l2-01",
       "lesson": "u02.l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
       "level": 1,
       "prompt": "氧气的物理性质是？",
       "options": [
@@ -3659,7 +3659,7 @@
     {
       "id": "lq-u02-l2-02",
       "lesson": "u02.l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
       "level": 1,
       "prompt": "氧气具有的化学性质是？",
       "options": [
@@ -3673,7 +3673,7 @@
     {
       "id": "lq-u02-l2-03",
       "lesson": "u02.l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
       "level": 1,
       "prompt": "木炭在氧气中燃烧的现象是？",
       "options": [
@@ -3687,7 +3687,7 @@
     {
       "id": "lq-u02-l2-04",
       "lesson": "u02.l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
       "level": 1,
       "prompt": "硫在氧气中燃烧产生的火焰颜色是？",
       "options": [
@@ -3701,7 +3701,7 @@
     {
       "id": "lq-u02-l2-05",
       "lesson": "u02.l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
       "level": 1,
       "prompt": "铁丝在氧气中燃烧的现象是？",
       "options": [
@@ -3715,7 +3715,7 @@
     {
       "id": "lq-u02-l2-06",
       "lesson": "u02.l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k011",
       "level": 1,
       "prompt": "由两种或两种以上物质生成一种物质的反应是？",
       "options": [
@@ -3729,7 +3729,7 @@
     {
       "id": "lq-u02-x1-01",
       "lesson": "u02.x1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k012",
       "level": 1,
       "prompt": "微型空气质量检测站主要用来检测？",
       "options": [
@@ -3743,7 +3743,7 @@
     {
       "id": "lq-u02-x1-02",
       "lesson": "u02.x1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k012",
       "level": 1,
       "prompt": "下列属于常见空气污染物的是？",
       "options": [
@@ -3757,7 +3757,7 @@
     {
       "id": "lq-u02-x1-03",
       "lesson": "u02.x1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k012",
       "level": 1,
       "prompt": "使用自制检测装置时，记录数据应当？",
       "options": [
@@ -3771,7 +3771,7 @@
     {
       "id": "lq-u02-x1-04",
       "lesson": "u02.x1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k012",
       "level": 1,
       "prompt": "发现某区域空气质量差，合理的做法是？",
       "options": [
@@ -4135,7 +4135,7 @@
     {
       "id": "lq-u02-l2-s2-01",
       "lesson": "u02.l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
       "level": 2,
       "prompt": "做铁丝在氧气中燃烧的实验时，集气瓶底要预先放少量水或细沙，目的是？",
       "options": [
@@ -4149,7 +4149,7 @@
     {
       "id": "lq-u02-l2-s2-02",
       "lesson": "u02.l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
       "level": 2,
       "prompt": "红磷在氧气中燃烧的主要现象是？",
       "options": [
@@ -4163,7 +4163,7 @@
     {
       "id": "lq-u02-l2-s2-03",
       "lesson": "u02.l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k011",
       "level": 2,
       "prompt": "下列反应属于化合反应的是？",
       "options": [
@@ -4177,7 +4177,7 @@
     {
       "id": "lq-u02-l2-s2-04",
       "lesson": "u02.l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
       "level": 2,
       "prompt": "硫在氧气中燃烧的实验，集气瓶底放少量水的主要目的是？",
       "options": [
@@ -4191,7 +4191,7 @@
     {
       "id": "lq-u02-l2-s2-05",
       "lesson": "u02.l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k007",
       "level": 2,
       "prompt": "下列物质在氧气中燃烧，生成物是气体的是？",
       "options": [
@@ -4205,7 +4205,7 @@
     {
       "id": "lq-u02-l2-s2-06",
       "lesson": "u02.l2",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k011",
       "level": 2,
       "prompt": "下列反应属于分解反应的是？",
       "options": [
@@ -4219,7 +4219,7 @@
     {
       "id": "lq-u02-l1-19",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k006",
       "level": 2,
       "prompt": "空气质量指数（AQI）的数值从 50 升到 150，说明空气质量？",
       "options": [
@@ -4233,7 +4233,7 @@
     {
       "id": "lq-u02-l1-20",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 1,
       "prompt": "下列属于氧气用途的是？",
       "options": [
@@ -4247,7 +4247,7 @@
     {
       "id": "lq-u02-l3-01",
       "lesson": "u02.l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k010",
       "level": 1,
       "prompt": "工业上大量制取氧气的方法是？",
       "options": [
@@ -4261,7 +4261,7 @@
     {
       "id": "lq-u02-l3-02",
       "lesson": "u02.l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k010",
       "level": 1,
       "prompt": "工业制氧的过程属于？",
       "options": [
@@ -4275,7 +4275,7 @@
     {
       "id": "lq-u02-l3-03",
       "lesson": "u02.l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k010",
       "level": 1,
       "prompt": "盛装工业制得的氧气的钢瓶通常漆成？",
       "options": [
@@ -4289,7 +4289,7 @@
     {
       "id": "lq-u02-l3-04",
       "lesson": "u02.l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k008",
       "level": 2,
       "prompt": "下列变化中，属于分解反应的是？",
       "options": [
@@ -4303,7 +4303,7 @@
     {
       "id": "lq-u02-l3-05",
       "lesson": "u02.l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k008",
       "level": 2,
       "prompt": "下列变化中，属于化合反应的是？",
       "options": [
@@ -4317,7 +4317,7 @@
     {
       "id": "lq-u02-l3-06",
       "lesson": "u02.l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k009",
       "level": 2,
       "prompt": "关于催化剂，下列说法正确的是？",
       "options": [
@@ -4331,7 +4331,7 @@
     {
       "id": "lq-u02-l3-07",
       "lesson": "u02.l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k008",
       "level": 3,
       "prompt": "硫、磷、铁丝在氧气中燃烧的反应，从反应类型看都属于？",
       "options": [
@@ -4345,7 +4345,7 @@
     {
       "id": "lq-u02-l3-08",
       "lesson": "u02.l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k009",
       "level": 3,
       "prompt": "过氧化氢溶液中加入二氧化锰后迅速冒气泡，要证明二氧化锰是催化剂，还需验证？",
       "options": [
@@ -4359,7 +4359,7 @@
     {
       "id": "lq-u02-l3-09",
       "lesson": "u02.l3",
-      "knowledgePointId": "chemistry.g9.v1.u02.k002",
+      "knowledgePointId": "chemistry.g9.v1.u02.k008",
       "level": 3,
       "prompt": "下列关于分解反应与化合反应的说法正确的是？",
       "options": [
@@ -4555,7 +4555,7 @@
     {
       "id": "lq-u02-l1-21",
       "lesson": "u02.l1",
-      "knowledgePointId": "chemistry.g9.v1.u02.k001",
+      "knowledgePointId": "chemistry.g9.v1.u02.k005",
       "level": 3,
       "prompt": "红磷在集气瓶中燃烧，观察到的现象是？",
       "options": [
