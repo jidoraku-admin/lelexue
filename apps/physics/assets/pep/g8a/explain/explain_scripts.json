@@ -35,6 +35,25 @@
           7.8
         ],
         "tolerance_cm": 0.05
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "找分度值",
+              "text": "先看尺上最小一格代表多长，这就是分度值。"
+            },
+            {
+              "title": "对准零刻线",
+              "text": "物体一端对准零刻线，看另一端落在哪两条刻线之间。"
+            },
+            {
+              "title": "估读一位",
+              "text": "读到分度值后，再往下估读一位，写成「准确值＋估读值」。"
+            }
+          ]
+        }
       }
     },
     {
@@ -56,6 +75,19 @@
           "passenger"
         ],
         "object": "bus"
+      },
+      "demoSpec": {
+        "template": "compare",
+        "data": {
+          "a": {
+            "label": "选地面为参照物",
+            "text": "坐在车里的人相对地面位置在变化，所以是运动的。"
+          },
+          "b": {
+            "label": "选车厢为参照物",
+            "text": "同一个人相对车厢位置不变，所以是静止的。"
+          }
+        }
       }
     },
     {
@@ -79,6 +111,25 @@
           }
         ],
         "observe": "volume"
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "敲音叉",
+              "text": "敲响音叉，叉股在振动。"
+            },
+            {
+              "title": "传到耳朵",
+              "text": "振动带动周围空气，声波一层层传到耳朵。"
+            },
+            {
+              "title": "抽走空气",
+              "text": "声音靠介质传播，真空中没有介质，声音传不出去。"
+            }
+          ]
+        }
       }
     },
     {
@@ -100,6 +151,25 @@
         ],
         "waveform": "dynamic",
         "audio": "pitch_<hz>_<level>.ogg"
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "看频率",
+              "text": "振动越快频率越高，音调越高。"
+            },
+            {
+              "title": "看振幅",
+              "text": "振幅越大响度越大，听起来越响。"
+            },
+            {
+              "title": "辨音色",
+              "text": "音色由发声体的材料和结构决定，所以能分辨不同乐器。"
+            }
+          ]
+        }
       }
     },
     {
@@ -122,6 +192,25 @@
         ],
         "fileNamePlaceholder": "echo-locating.mp4",
         "status": "待私有库出片"
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "遇到障碍物",
+              "text": "声音遇到障碍物会反射回来，形成回声。"
+            },
+            {
+              "title": "测距离",
+              "text": "距离＝声速×回声时间÷2，因为声音走了来回两趟。"
+            },
+            {
+              "title": "超声与次声",
+              "text": "高于20000Hz是超声，低于20Hz是次声，人耳都听不到。"
+            }
+          ]
+        }
       }
     },
     {
@@ -143,6 +232,25 @@
           "receiver"
         ],
         "observe": "db_level"
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "看分贝数",
+              "text": "分贝是声音强弱的等级，数字越大声音越强。"
+            },
+            {
+              "title": "找噪声来源",
+              "text": "影响学习、休息的声音都可以是噪声。"
+            },
+            {
+              "title": "三条途径",
+              "text": "在声源处、传播途中、人耳处减弱噪声。"
+            }
+          ]
+        }
       }
     },
     {
@@ -168,6 +276,25 @@
           100
         ],
         "division_c": 1
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "热胀冷缩",
+              "text": "液体受热膨胀，细管里的液柱就上升。"
+            },
+            {
+              "title": "定两个点",
+              "text": "冰水混合物定为0℃，一标准大气压下沸水定为100℃，中间分成100等份。"
+            },
+            {
+              "title": "读数",
+              "text": "视线与液柱上表面相平，读出摄氏温度。"
+            }
+          ]
+        }
       }
     },
     {
@@ -188,6 +315,19 @@
         ],
         "heater": "constant",
         "mark_plateau": true
+      },
+      "demoSpec": {
+        "template": "compare",
+        "data": {
+          "a": {
+            "label": "晶体",
+            "text": "熔化时吸热但温度不变，有固定的熔点，例如冰。"
+          },
+          "b": {
+            "label": "非晶体",
+            "text": "熔化时边吸热边变软，温度不断升高，没有固定熔点，例如石蜡。"
+          }
+        }
       }
     },
     {
@@ -208,6 +348,25 @@
         "heater": "switchable",
         "mark_plateau": true,
         "mark_boiling_point": true
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "加热升温",
+              "text": "水吸热温度升高，直到沸点。"
+            },
+            {
+              "title": "沸腾",
+              "text": "沸腾时继续吸热，但温度保持沸点不变。"
+            },
+            {
+              "title": "液化",
+              "text": "水蒸气遇冷变成小水珠，这就是液化，会放热。"
+            }
+          ]
+        }
       }
     },
     {
@@ -230,6 +389,25 @@
         ],
         "fileNamePlaceholder": "state-cycle.mp4",
         "status": "待私有库出片"
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "升华",
+              "text": "固态直接变成气态，需要吸热，例如干冰。"
+            },
+            {
+              "title": "凝华",
+              "text": "气态直接变成固态，会放热，例如霜的形成。"
+            },
+            {
+              "title": "三态循环",
+              "text": "吸热的有熔化、汽化、升华，放热的有凝固、液化、凝华。"
+            }
+          ]
+        }
       }
     },
     {
@@ -251,6 +429,25 @@
           "screen"
         ],
         "goal": "show_shadow_and_pinhole_image"
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "同种均匀介质",
+              "text": "光在同种均匀介质中沿直线传播。"
+            },
+            {
+              "title": "影子",
+              "text": "光被不透明物体挡住，后面形成暗区，就是影子。"
+            },
+            {
+              "title": "小孔成像",
+              "text": "光沿直线通过小孔，在屏上成倒立的像。"
+            }
+          ]
+        }
       }
     },
     {
@@ -275,6 +472,25 @@
           0,
           80
         ]
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "画法线",
+              "text": "过入射点画一条垂直于镜面的法线。"
+            },
+            {
+              "title": "量两个角",
+              "text": "入射角和反射角都是光线与法线的夹角。"
+            },
+            {
+              "title": "得出结论",
+              "text": "反射角等于入射角，反射光线、入射光线、法线在同一平面内。"
+            }
+          ]
+        }
       }
     },
     {
@@ -295,6 +511,25 @@
           "screen"
         ],
         "goal": "image_symmetric_virtual"
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "像与物大小",
+              "text": "平面镜成的像与物体大小相等。"
+            },
+            {
+              "title": "像与物距离",
+              "text": "像到镜面的距离等于物到镜面的距离，连线与镜面垂直。"
+            },
+            {
+              "title": "虚像",
+              "text": "平面镜成的是正立的虚像，不能用光屏接到。"
+            }
+          ]
+        }
       }
     },
     {
@@ -316,6 +551,25 @@
         ],
         "reuse_page": "Ch04RefractionSeriesPage",
         "readonly": true
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "斜射入水",
+              "text": "光从空气斜射入水，折射光线向法线偏折，折射角小于入射角。"
+            },
+            {
+              "title": "垂直入射",
+              "text": "垂直射入时传播方向不变。"
+            },
+            {
+              "title": "光路可逆",
+              "text": "光从水射向空气时，光路与原来相同，只是方向相反。"
+            }
+          ]
+        }
       }
     },
     {
@@ -338,6 +592,25 @@
         ],
         "fileNamePlaceholder": "dispersion.mp4",
         "status": "待私有库出片"
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "色散",
+              "text": "白光经三棱镜分成红橙黄绿蓝靛紫七种色光。"
+            },
+            {
+              "title": "光的三原色",
+              "text": "红、绿、蓝三种色光按不同比例可混合出各种色光。"
+            },
+            {
+              "title": "物体的颜色",
+              "text": "透明体的颜色由它透过的色光决定，不透明体的颜色由它反射的色光决定。"
+            }
+          ]
+        }
       }
     },
     {
@@ -361,6 +634,19 @@
           "concave"
         ],
         "goal": "see_converge_diverge"
+      },
+      "demoSpec": {
+        "template": "compare",
+        "data": {
+          "a": {
+            "label": "凸透镜",
+            "text": "中间厚边缘薄，对光有会聚作用。"
+          },
+          "b": {
+            "label": "凹透镜",
+            "text": "中间薄边缘厚，对光有发散作用。"
+          }
+        }
       }
     },
     {
@@ -386,6 +672,25 @@
           "magnifier"
         ],
         "show_device_name": true
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "照相机",
+              "text": "物体在二倍焦距以外，成倒立缩小的实像。"
+            },
+            {
+              "title": "投影仪",
+              "text": "物体在一倍和二倍焦距之间，成倒立放大的实像。"
+            },
+            {
+              "title": "放大镜",
+              "text": "物体在一倍焦距以内，成正立放大的虚像。"
+            }
+          ]
+        }
       }
     },
     {
@@ -407,6 +712,25 @@
         ],
         "reuse_page": "Ch05LensImageObservationPage",
         "readonly": true
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "物距大于二倍焦距",
+              "text": "成倒立、缩小的实像。"
+            },
+            {
+              "title": "物距在一倍到二倍焦距之间",
+              "text": "成倒立、放大的实像。"
+            },
+            {
+              "title": "物距小于一倍焦距",
+              "text": "成正立、放大的虚像；物距等于焦距时不成像。"
+            }
+          ]
+        }
       }
     },
     {
@@ -429,6 +753,19 @@
         ],
         "fileNamePlaceholder": "eye-correct.mp4",
         "status": "待私有库出片"
+      },
+      "demoSpec": {
+        "template": "compare",
+        "data": {
+          "a": {
+            "label": "近视眼",
+            "text": "晶状体太厚，像成在视网膜前，用凹透镜矫正。"
+          },
+          "b": {
+            "label": "远视眼",
+            "text": "晶状体太薄，像成在视网膜后，用凸透镜矫正。"
+          }
+        }
       }
     },
     {
@@ -454,6 +791,25 @@
         "rider_range_g": 5,
         "rider_division_g": 0.2,
         "tolerance_g": 0.1
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "放平归零",
+              "text": "天平放水平台上，游码拨到零刻线，调平衡螺母使横梁平衡。"
+            },
+            {
+              "title": "左物右码",
+              "text": "物体放左盘，用镊子在右盘加减砝码并移动游码。"
+            },
+            {
+              "title": "读数",
+              "text": "物体质量＝砝码总质量＋游码示数。"
+            }
+          ]
+        }
       }
     },
     {
@@ -476,6 +832,25 @@
           "wood"
         ],
         "formula": "rho=m/V"
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "同种物质",
+              "text": "同种物质的质量与体积的比值是一定的。"
+            },
+            {
+              "title": "定义密度",
+              "text": "密度ρ＝m÷V，单位是千克每立方米或克每立方厘米。"
+            },
+            {
+              "title": "比较物质",
+              "text": "体积相同时，密度越大质量越大。"
+            }
+          ]
+        }
       }
     },
     {
@@ -498,6 +873,25 @@
           "salt_water"
         ],
         "formula": "rho=m/V"
+      },
+      "demoSpec": {
+        "template": "step_through",
+        "data": {
+          "steps": [
+            {
+              "title": "测质量",
+              "text": "用天平测出物体的质量m。"
+            },
+            {
+              "title": "测体积",
+              "text": "量筒中先倒入适量水读V1，放入物体后读V2，体积V＝V2－V1。"
+            },
+            {
+              "title": "算密度",
+              "text": "用ρ＝m÷V算出密度。"
+            }
+          ]
+        }
       }
     }
   ]

@@ -3,6 +3,7 @@
 import 'dart:convert';
 
 import 'package:shared/explain/explain.dart';
+import 'package:shared/explain/explain_demo.dart';
 
 import '../core/catalog.dart';
 import '../core/physics_assets.dart';
@@ -10,6 +11,9 @@ import '../core/physics_assets.dart';
 /// 本册讲解数据路径：`<册根>/explain/<name>`。
 String physicsExplain(String name) =>
     '${PhysicsCatalog.current.root}explain/$name';
+
+ExplainDemoSpec? _validDemo(ExplainDemoSpec? d) =>
+    d != null && validateExplainDemo(d).isEmpty ? d : null;
 
 /// 解析物理讲解脚本；坏条目跳过。键为课键（如 `ch01-l1`）。
 Map<String, ExplainLesson> parseExplainScripts(String raw) {
@@ -28,6 +32,8 @@ Map<String, ExplainLesson> parseExplainScripts(String raw) {
         script: script,
         // 成片须人看后才有 videoPath/reviewedBy；本数据尚无，播放器走文字兜底。
         clips: [?ExplainClip.tryFromJson(e['clipManifest'])],
+        // 演示模板按数据取：课带 demoSpec（模板名＋数据）且校验通过才显示。
+        demo: _validDemo(ExplainDemoSpec.tryFromJson(e['demoSpec'])),
       );
     }
   } catch (_) {}
