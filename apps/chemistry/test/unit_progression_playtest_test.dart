@@ -117,7 +117,7 @@ void main() {
     final storage = await unlockedStorage(UserId('playtest'));
     await tester.pumpWidget(_app(storage));
     // 预测页按课挂载、按序号命名（不再露出内部编号）。
-    for (final lesson in ['u03.l1', 'u04.l3', 'u06.l1', 'u07.l2']) {
+    for (final lesson in ['u03.l1', 'u04.l2', 'u06.l2', 'u07.l1']) {
       await findInEntry(tester, find.byKey(Key('chem-lesson-$lesson')));
       await findInEntry(tester, find.byKey(Key('chem-lesson-$lesson-play-1')));
     }
