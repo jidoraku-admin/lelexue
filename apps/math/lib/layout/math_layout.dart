@@ -1,5 +1,6 @@
 // 数学统一布局（MA-44-b，五科口径）：宽屏内容区最大宽 840 居中；
 // 目录/课/关卡入口用左对齐卡片；作答选项（共通 ChoiceTile）高≥48，手机单列、宽屏两列。
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/widgets/widgets.dart'
     show LessonScaffold, LxCard, LxColors, LxTheme;
@@ -56,6 +57,8 @@ class MathEntryCard extends StatelessWidget {
     this.subtitle,
     this.trailing,
     this.leading,
+    this.thumb,
+    this.thumbFallback,
     this.trailingKey,
     this.bottom,
     this.onTap,
@@ -66,6 +69,10 @@ class MathEntryCard extends StatelessWidget {
   final String? subtitle;
   final String? trailing;
   final IconData? leading;
+
+  /// 单元缩略图（SVG 资源路径，MA-66）；有则替代 [leading] 图标块，读不到回退 [thumbFallback]。
+  final String? thumb;
+  final String? thumbFallback;
   final Key? trailingKey;
 
   /// 标题与副标题下方的附加内容（如课站点的三盏灯）。
@@ -87,7 +94,26 @@ class MathEntryCard extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 56),
           child: Row(
             children: [
-              if (leading != null) ...[
+              if (thumb != null) ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: SizedBox(
+                    key: const Key('entry-thumb'),
+                    width: 48,
+                    height: 48,
+                    child: SvgPicture.asset(
+                      thumb!,
+                      width: 48,
+                      height: 48,
+                      errorBuilder: (context, error, stack) =>
+                          thumbFallback == null
+                          ? Icon(leading ?? Icons.menu_book, color: color)
+                          : SvgPicture.asset(thumbFallback!),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+              ] else if (leading != null) ...[
                 Container(
                   width: 48,
                   height: 48,

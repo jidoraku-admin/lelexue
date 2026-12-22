@@ -209,6 +209,8 @@ class _LearnPageState extends State<LearnPage> {
       subject: 'chinese',
       title: widget.lesson.title,
       phase: 0,
+      step: _i + 1,
+      total: _count,
       onClose: () => Navigator.maybeOf(context)?.maybePop(),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -221,7 +223,17 @@ class _LearnPageState extends State<LearnPage> {
               style: const TextStyle(color: LxColors.textSecondary),
             ),
             const SizedBox(height: 12),
-            Expanded(child: SingleChildScrollView(child: _body())),
+            Expanded(
+              // CH-91：内容不足一屏时垂直居中，下半屏不留整块空白。
+              child: LayoutBuilder(
+                builder: (context, c) => SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: c.maxHeight),
+                    child: Center(child: _body()),
+                  ),
+                ),
+              ),
+            ),
             Row(
               children: [
                 Flexible(

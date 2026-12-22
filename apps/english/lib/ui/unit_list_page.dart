@@ -301,6 +301,19 @@ class _UnitListPageState extends State<UnitListPage> {
   // 服务端进度取回合并后（EN-T-257）清掉锁定缓存，让单元列表重新读取本地进度。
   int _pullGeneration = 0;
 
+  /// 宽屏（≥900）图标下加文字说明；窄屏只留图标（tooltip 与语义标签已有）。EN-T-326。
+  Widget _labeled(BuildContext context, String label, Widget icon) {
+    if (MediaQuery.sizeOf(context).width < 900) return icon;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        icon,
+        Text(label, style: const TextStyle(fontSize: 11)),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final generation = ProgressRefresh.generationOf(context);
@@ -320,44 +333,64 @@ class _UnitListPageState extends State<UnitListPage> {
         ),
         actions: [
           if (englishUnlockAll)
-            LxIconButton(
-              key: const Key('openFirstExperience'),
-              tooltip: '开场',
-              icon: Icons.movie,
-              onPressed: () => _maybeFirstExperience(force: true),
+            _labeled(
+              context,
+              '开场',
+              LxIconButton(
+                key: const Key('openFirstExperience'),
+                tooltip: '开场',
+                icon: Icons.movie,
+                onPressed: () => _maybeFirstExperience(force: true),
+              ),
             ),
-          LxIconButton(
-            key: const Key('openParentLogin'),
-            tooltip: '家长登录',
-            icon: Icons.family_restroom,
-            onPressed: () => openParentLogin(context),
+          _labeled(
+            context,
+            '家长登录',
+            LxIconButton(
+              key: const Key('openParentLogin'),
+              tooltip: '家长登录',
+              icon: Icons.family_restroom,
+              onPressed: () => openParentLogin(context),
+            ),
           ),
-          LxIconButton(
-            key: const Key('openStudentLogin'),
-            tooltip: '学生登录',
-            icon: Icons.school,
-            onPressed: () => openStudentLogin(context),
+          _labeled(
+            context,
+            '学生登录',
+            LxIconButton(
+              key: const Key('openStudentLogin'),
+              tooltip: '学生登录',
+              icon: Icons.school,
+              onPressed: () => openStudentLogin(context),
+            ),
           ),
-          LxIconButton(
-            key: const Key('openStudentAdmin'),
-            tooltip: '学生账号管理（家长）',
-            icon: Icons.manage_accounts,
-            onPressed: () => openStudentAdmin(context),
+          _labeled(
+            context,
+            '账号管理',
+            LxIconButton(
+              key: const Key('openStudentAdmin'),
+              tooltip: '学生账号管理（家长）',
+              icon: Icons.manage_accounts,
+              onPressed: () => openStudentAdmin(context),
+            ),
           ),
-          LxIconButton(
-            key: const Key('openParentOverview'),
-            tooltip: '孩子的学习情况',
-            icon: Icons.insights,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const ParentOverviewPage(),
+          _labeled(
+            context,
+            '学习情况',
+            LxIconButton(
+              key: const Key('openParentOverview'),
+              tooltip: '孩子的学习情况',
+              icon: Icons.insights,
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ParentOverviewPage(),
+                ),
               ),
             ),
           ),
           PopupMenuButton<String>(
             key: const Key('openLegalMenu'),
             tooltip: '隐私与协议',
-            icon: const Icon(Icons.policy),
+            icon: _labeled(context, '隐私协议', const Icon(Icons.policy)),
             onSelected: (asset) => openLegal(context, asset),
             itemBuilder: (_) => const [
               PopupMenuItem(value: legalPrivacyAsset, child: Text('隐私政策')),
