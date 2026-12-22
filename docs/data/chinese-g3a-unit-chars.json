@@ -4,6 +4,7 @@
   "volume": 1,
   "source": "国家中小学智慧教育平台，人教版语文三年级上册电子教材（同 docs/data/chinese-g3a-char-lists.json 的来源页面）。2026-11-24 由语文对话从页面读取，只记字符与拼音，不记课文正文（0003）。",
   "status": "partial",
+  "pageNote": "page 为教材印刷页码（CH-93 更正；此前误用视图页=印刷页+5）。",
   "pending": "第 2、4、5、6、7、8 单元已并入（CH-21、CH-34、CH-35、CH-36、CH-37、CH-28）",
   "units": [
     {
@@ -12,7 +13,7 @@
         {
           "lesson": 1,
           "title": "大青树下的小学",
-          "page": 7,
+          "page": 2,
           "headerChars": [
             "绒",
             "昂",
@@ -40,7 +41,7 @@
         {
           "lesson": 2,
           "title": "花的学校",
-          "page": 10,
+          "page": 5,
           "headerChars": [
             "轰",
             "湿",
@@ -69,7 +70,7 @@
         {
           "lesson": 3,
           "title": "不懂就要问",
-          "page": 12,
+          "page": 7,
           "headerChars": [
             "诵",
             "例",
@@ -90,7 +91,7 @@
         {
           "lesson": 4,
           "title": "古诗三首",
-          "page": 19,
+          "page": 14,
           "headerChars": [
             "庭",
             "未",
@@ -118,7 +119,7 @@
         {
           "lesson": 5,
           "title": "铺满金色巴掌的水泥道",
-          "page": 21,
+          "page": 16,
           "headerChars": [
             "粘",
             "印",
@@ -146,7 +147,7 @@
         {
           "lesson": 6,
           "title": "秋天的雨",
-          "page": 20,
+          "page": 19,
           "headerChars": [
             "钥",
             "匙",
@@ -182,7 +183,7 @@
         {
           "lesson": 7,
           "title": "听听，秋的声音",
-          "page": 27,
+          "page": 22,
           "headerChars": [
             "抖",
             "振",
@@ -203,7 +204,7 @@
         {
           "lesson": 8,
           "title": "总也倒不了的老屋",
-          "page": 31,
+          "page": 28,
           "headerChars": [
             "眯",
             "哦",
@@ -221,7 +222,7 @@
         {
           "lesson": 9,
           "title": "犟龟",
-          "page": 34,
+          "page": 32,
           "headerChars": [
             "陶",
             "适",
@@ -243,7 +244,7 @@
         {
           "lesson": 10,
           "title": "小狗学叫",
-          "page": 40,
+          "page": 36,
           "headerChars": [
             "陌",
             "呜",
@@ -272,7 +273,7 @@
         {
           "lesson": 11,
           "title": "宝葫芦的秘密",
-          "page": 48,
+          "page": 46,
           "headerChars": [
             "普",
             "少",
@@ -305,7 +306,7 @@
         {
           "lesson": 12,
           "title": "在牛肚子里旅行",
-          "page": 51,
+          "page": 49,
           "headerChars": [
             "答",
             "应",
@@ -340,7 +341,7 @@
         {
           "lesson": 13,
           "title": "一块奶酪",
-          "page": 53,
+          "page": 52,
           "headerChars": [
             "宣",
             "处",
@@ -368,7 +369,7 @@
         {
           "lesson": 14,
           "title": "搭船的鸟",
-          "page": 61,
+          "page": 60,
           "headerChars": [
             "舱",
             "啦",
@@ -397,7 +398,7 @@
         {
           "lesson": 15,
           "title": "金色的草地",
-          "page": 63,
+          "page": 62,
           "headerChars": [
             "蒲",
             "英",
@@ -432,7 +433,7 @@
         {
           "lesson": 16,
           "title": "富饶的西沙群岛",
-          "page": 72,
+          "page": 70,
           "headerChars": [
             "饶",
             "优",
@@ -469,7 +470,7 @@
         {
           "lesson": 17,
           "title": "海滨小城",
-          "page": 74,
+          "page": 73,
           "headerChars": [
             "滨",
             "胳",
@@ -499,7 +500,7 @@
         {
           "lesson": 18,
           "title": "美丽的小兴安岭",
-          "page": 77,
+          "page": 75,
           "headerChars": [
             "兴",
             "融",
@@ -534,7 +535,7 @@
         {
           "lesson": 19,
           "title": "香港，璀璨的明珠",
-          "page": 79,
+          "page": 78,
           "headerChars": [
             "贸",
             "愧",
@@ -560,7 +561,7 @@
         {
           "lesson": 20,
           "title": "古诗三首",
-          "page": 85,
+          "page": 84,
           "headerChars": [
             "返",
             "苔",
@@ -588,7 +589,7 @@
         {
           "lesson": 21,
           "title": "大自然的声音",
-          "page": 87,
+          "page": 86,
           "headerChars": [
             "妙",
             "奏",
@@ -621,7 +622,7 @@
         {
           "lesson": 22,
           "title": "读不完的大书",
-          "page": 90,
+          "page": 89,
           "headerChars": [
             "麻",
             "旋",
@@ -682,7 +683,7 @@
         {
           "lesson": 24,
           "title": "一定要争气",
-          "page": 99,
+          "page": 97,
           "headerChars": [
             "裕",
             "差",
@@ -716,7 +717,7 @@
         {
           "lesson": 25,
           "title": "手术台就是阵地",
-          "page": 102,
+          "page": 100,
           "headerChars": null,
           "writeGrid": [
             "棒",
@@ -738,7 +739,7 @@
         {
           "lesson": 26,
           "title": "一个粗瓷大碗",
-          "page": 104,
+          "page": 103,
           "headerChars": [
             "瓷",
             "赵",
