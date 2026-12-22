@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/core/core.dart';
@@ -848,21 +849,39 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
                       padding: const EdgeInsets.only(top: 20),
                       child: Opacity(
                         opacity: _chapterOpen(ch) ? 1 : 0.55,
-                        child: Text(
-                          _chapterOpen(ch)
-                              ? _chapterName(ch)
-                              : hub.fill('chapterLocked', {
-                                  'name': _chapterName(ch),
-                                }),
-                          key: Key('chapter-$ch'),
-                          style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800,
-                            color: LxColors.text,
-                          ),
+                        child: Row(
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: SvgPicture.asset(
+                                PhysicsCatalog.current.thumbAsset(ch),
+                                key: Key('physics-unit-$ch-thumb'),
+                                width: 56,
+                                height: 56,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                _chapterOpen(ch)
+                                    ? _chapterName(ch)
+                                    : hub.fill('chapterLocked', {
+                                        'name': _chapterName(ch),
+                                      }),
+                                key: Key('chapter-$ch'),
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w800,
+                                  color: LxColors.text,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
+
                     if (_chapterOpen(ch)) ...[
                       if (ch == 1 &&
                           slice.badgeEarned &&
