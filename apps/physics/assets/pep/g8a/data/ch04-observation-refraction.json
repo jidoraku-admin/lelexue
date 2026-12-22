@@ -20,7 +20,7 @@
         {"id": "p-incident", "kind": "incident", "label": "斜射向水面的光线"},
         {"id": "p-normal", "kind": "normal", "label": "垂直于水面的虚线"},
         {"id": "p-toward", "kind": "refracted", "bend": "toward", "label": "折射光线，向法线偏折"},
-        {"id": "p-away", "kind": "refracted", "bend": "away", "label": "折射光线，远离法线偏折", "hint": "光从空气进入水，传播速度变小，想想偏折方向。"},
+        {"id": "p-away", "kind": "refracted", "bend": "away", "label": "折射光线，远离法线偏折", "hint": "光从空气斜射入水中，折射角小于入射角，想想偏折方向。"},
         {"id": "p-straight", "kind": "refracted", "bend": "straight", "label": "光线沿直线穿过", "hint": "斜射时界面两侧的传播方向会改变。"},
         {"id": "p-apparent", "kind": "apparent", "label": "折射光线的反向延长线"}
       ]
@@ -39,7 +39,7 @@
         {"id": "p-incident", "kind": "incident", "label": "斜射向玻璃面的光线"},
         {"id": "p-normal", "kind": "normal", "label": "垂直于玻璃面的虚线"},
         {"id": "p-toward", "kind": "refracted", "bend": "toward", "label": "折射光线，向法线偏折"},
-        {"id": "p-away", "kind": "refracted", "bend": "away", "label": "折射光线，远离法线偏折", "hint": "玻璃比空气更「密」，光在其中传播更慢。"},
+        {"id": "p-away", "kind": "refracted", "bend": "away", "label": "折射光线，远离法线偏折", "hint": "光从空气斜射入玻璃中，折射角小于入射角，想想偏折方向。"},
         {"id": "p-straight", "kind": "refracted", "bend": "straight", "label": "光线沿直线穿过"},
         {"id": "p-apparent", "kind": "apparent", "label": "折射光线的反向延长线"}
       ]
@@ -50,7 +50,7 @@
     "settle": "{title} · 结算",
     "result": "预测答对 {predOk} / {predTotal}，光路完成 {built} / {buildTotal}，获得 {stars}★",
     "predictTitle": "{title} · 先预测 {n}/{total}",
-    "predictRight": "预测正确。光进入折射率更大的介质，向法线偏折。",
+    "predictRight": "预测正确。光从空气斜射入水或玻璃中，折射角小于入射角，向法线偏折。",
     "predictWrong": "预测与规律不一致。光从{from}进入{to}，向法线偏折。",
     "nextStep": "下一步",
     "buildTitle": "{title} · 拖拽光路 {n}/{total}",
