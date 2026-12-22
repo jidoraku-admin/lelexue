@@ -1,0 +1,118 @@
+{
+  "texts": {
+    "title": "过关考验",
+    "progress": "第 {n} / {total} 题",
+    "correct": "答对了，这个场景你掌握了。",
+    "wrong": "差一点，这题稍后再来一次，不扣已得的。",
+    "next": "下一题",
+    "finish": "完成",
+    "passed": "考验通过，真棒！你把这个场景的知识用上了。",
+    "loadError": "考验暂时打不开，请稍后再试。"
+  },
+  "games": [
+    {
+      "gameId": "speed_track",
+      "bankId": "ch01_application",
+      "bankFile": "ch01_application.json",
+      "count": 3,
+      "knowledgeIds": [
+        "ch01-l2",
+        "ch01-l3",
+        "ch01-l4"
+      ]
+    },
+    {
+      "gameId": "pitch_console",
+      "bankId": "ch02-sound-concept",
+      "bankFile": "ch02-sound-concept.json",
+      "count": 2,
+      "knowledgeIds": []
+    },
+    {
+      "gameId": "pitch_console",
+      "bankId": "ch02-sound-application",
+      "bankFile": "ch02-sound-application.json",
+      "count": 3,
+      "knowledgeIds": [
+        "ch02-l3",
+        "ch02-l4"
+      ]
+    },
+    {
+      "gameId": "heat_control",
+      "bankId": "ch03-temperature-concept",
+      "bankFile": "ch03-temperature-concept.json",
+      "count": 2,
+      "knowledgeIds": []
+    },
+    {
+      "gameId": "heat_control",
+      "bankId": "ch03-thermometer-reading",
+      "bankFile": "ch03-thermometer-reading.json",
+      "count": 3,
+      "knowledgeIds": []
+    },
+    {
+      "gameId": "t2_light",
+      "bankId": "ch04-dispersion-concept",
+      "bankFile": "ch04-dispersion-concept.json",
+      "count": 2,
+      "knowledgeIds": []
+    },
+    {
+      "gameId": "t2_light",
+      "bankId": "ch04-application",
+      "bankFile": "ch04-application.json",
+      "count": 3,
+      "knowledgeIds": [
+        "ch04-l2",
+        "ch04-l3"
+      ]
+    },
+    {
+      "gameId": "camera_studio",
+      "bankId": "ch05-lens-concept",
+      "bankFile": "ch05-lens-concept.json",
+      "count": 2,
+      "knowledgeIds": []
+    },
+    {
+      "gameId": "camera_studio",
+      "bankId": "ch05-lens-application",
+      "bankFile": "ch05-lens-application.json",
+      "count": 3,
+      "knowledgeIds": [
+        "ch05-l2",
+        "ch05-l4"
+      ]
+    },
+    {
+      "gameId": "weigh_appraise",
+      "bankId": "ch06-mass-density",
+      "bankFile": "ch06-mass-density.json",
+      "count": 2,
+      "knowledgeIds": []
+    },
+    {
+      "gameId": "weigh_appraise",
+      "bankId": "ch06-balance-reading",
+      "bankFile": "ch06-balance-reading.json",
+      "count": 3,
+      "knowledgeIds": []
+    },
+    {
+      "gameId": "weigh_appraise",
+      "bankId": "ch06-density-calculation",
+      "bankFile": "ch06-density-calculation.json",
+      "count": 3,
+      "knowledgeIds": []
+    },
+    {
+      "gameId": "weigh_appraise",
+      "bankId": "ch06-density-application",
+      "bankFile": "ch06-density-application.json",
+      "count": 3,
+      "knowledgeIds": []
+    }
+  ]
+}
