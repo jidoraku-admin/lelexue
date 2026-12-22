@@ -5,7 +5,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:shared/widgets/widgets.dart'
-    show LxCard, LxColors, LxEmptyState, LxTheme;
+    show LxButton, LxCard, LxColors, LxEmptyState, LxTheme;
 
 import '../layout/math_layout.dart' show mathAppBar;
 import '../units/unit_manifest.dart';
@@ -282,10 +282,11 @@ class _PlaceValueGridState extends State<PlaceValueGrid> {
                 Wrap(
                   spacing: 12,
                   children: [
-                    FilledButton(
+                    LxButton.primary(
                       key: const Key('grid-check'),
                       onPressed: _check,
-                      child: const Text('核对'),
+                      label: '核对',
+                      expand: false,
                     ),
                     if (_done)
                       OutlinedButton(
