@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/templates/t2_light/t2_light_page.dart';
 import 'package:lelexue_physics/templates/t2_light/t2_optics.dart';
+import 'package:lelexue_physics/templates/template_checks.dart';
 import 'package:lelexue_physics/templates/template_common.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -223,5 +224,53 @@ void main() {
     expect(find.byKey(const Key('light-finished')), findsOneWidget);
     await tapKey(t, 'light-again');
     expect(find.byKey(const Key('light-check')), findsOneWidget);
+  });
+
+  testWidgets('过关考验：结算处接 TemplateChecks，答完只上报一次', (t) async {
+    tall(t);
+    final bank = File('assets/pep/g8a/data/ch04-application.json')
+        .readAsStringSync();
+    final mapping = File('assets/pep/g8a/data/check_mapping.json')
+        .readAsStringSync();
+    var passed = 0;
+    await t.pumpWidget(
+      MaterialApp(
+        home: T2LightPathPage(
+          source: src,
+          sceneId: 'm1',
+          check: const CheckSpec(
+            bankId: 'ch04-application',
+            count: 2,
+            knowledgeIds: ['ch04-l2', 'ch04-l3'],
+          ),
+          checkSource: bank,
+          checkMappingSource: mapping,
+          onCheckPassed: () => passed++,
+        ),
+      ),
+    );
+    await dragTo(t, 30);
+    await tapKey(t, 'light-check');
+    await tapKey(t, 'light-next');
+    expect(find.byKey(const Key('light-finished')), findsOneWidget);
+    var guard = 0;
+    while (find.byKey(const Key('checks-passed')).evaluate().isEmpty &&
+        guard++ < 8) {
+      await tapKey(t, 'checks-option-0');
+      await tapKey(t, 'checks-next');
+      await t.pumpAndSettle();
+    }
+    expect(find.byKey(const Key('checks-passed')), findsOneWidget);
+    expect(passed, 1);
+  });
+
+  testWidgets('不传 check：结算页没有过关考验', (t) async {
+    tall(t);
+    await t.pumpWidget(host(sceneId: 'm1'));
+    await dragTo(t, 30);
+    await tapKey(t, 'light-check');
+    await tapKey(t, 'light-next');
+    expect(find.byKey(const Key('light-finished')), findsOneWidget);
+    expect(find.byKey(const Key('checks-prompt')), findsNothing);
   });
 }
