@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/templates/t1_param/pitch_console_page.dart';
 import 'package:lelexue_physics/templates/t1_param/t1_pitch.dart';
+import 'package:lelexue_physics/templates/template_checks.dart';
 import 'package:lelexue_physics/templates/template_common.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -154,5 +155,65 @@ void main() {
     expect(find.byKey(const Key('pitch-submit')), findsNothing);
     expect(find.byKey(const Key('pitch-explain')), findsOneWidget);
     expect(n, 0);
+  });
+
+  Future<void> reachFinished(WidgetTester t) async {
+    final r = t.getRect(find.byKey(const Key('pitch-freq')));
+    await t.tapAt(
+      Offset(r.left + 24 + (r.width - 48) * (600 - 100) / 900, r.center.dy),
+    );
+    await t.pump();
+    await submit(t);
+    await t.ensureVisible(find.byKey(const Key('pitch-next')));
+    await t.tap(find.byKey(const Key('pitch-next')));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('pitch-finished')), findsOneWidget);
+  }
+
+  testWidgets('过关考验：结算处接 TemplateChecks，答完只上报一次', (t) async {
+    final bank = File('assets/pep/g8a/data/ch02-sound-application.json')
+        .readAsStringSync();
+    final mapping = File('assets/pep/g8a/data/check_mapping.json')
+        .readAsStringSync();
+    var passed = 0;
+    await t.binding.setSurfaceSize(const Size(500, 1400));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(
+      MaterialApp(
+        home: PitchConsolePage(
+          source: src,
+          sceneId: 'p1',
+          check: const CheckSpec(
+            bankId: 'ch02-sound-application',
+            count: 2,
+            knowledgeIds: ['ch02-l3', 'ch02-l4'],
+          ),
+          checkSource: bank,
+          checkMappingSource: mapping,
+          onCheckPassed: () => passed++,
+        ),
+      ),
+    );
+    await reachFinished(t);
+    var guard = 0;
+    while (find.byKey(const Key('checks-passed')).evaluate().isEmpty &&
+        guard++ < 8) {
+      await t.ensureVisible(find.byKey(const Key('checks-option-0')));
+      await t.tap(find.byKey(const Key('checks-option-0')));
+      await t.pump();
+      await t.ensureVisible(find.byKey(const Key('checks-next')));
+      await t.tap(find.byKey(const Key('checks-next')));
+      await t.pump(const Duration(milliseconds: 300));
+    }
+    expect(find.byKey(const Key('checks-passed')), findsOneWidget);
+    expect(passed, 1);
+  });
+
+  testWidgets('不传 check：结算页没有过关考验', (t) async {
+    await t.binding.setSurfaceSize(const Size(500, 1400));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(host(sceneId: 'p1'));
+    await reachFinished(t);
+    expect(find.byKey(const Key('checks-prompt')), findsNothing);
   });
 }
