@@ -7,6 +7,15 @@ class CharVoice {
   /// 读音文件已入库（PR #4124），生字卡喇叭可点；缺文件时 play 静默。
   static const bool ready = true;
 
+  /// CH-93-a：错字更正后读音还没重新生成的字（CH-93-b 用 chinese-char-voice 补齐后清空）。
+  /// 这些字的生字卡不显示「听读音」。
+  static const Set<String> pendingVoice = {
+    '孵', '吗', '睛', '嚼', '舍', '贞', '笋', '侦', '毅', '睬', //
+  };
+
+  /// 该字有读音文件可播。
+  static bool hasVoice(String char) => !pendingVoice.contains(char);
+
   /// 测试环境没有音频插件时可关闭。
   static bool enabled = true;
 
