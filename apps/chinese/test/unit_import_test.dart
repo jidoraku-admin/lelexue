@@ -48,6 +48,17 @@ void _checkUnit(String volumeDir, int n) {
     File('$testDocsDataDir/chinese-$defaultChineseVolume-unit-chars.json')
         .readAsStringSync(),
   ) as Map<String, dynamic>;
+  final writeChars = <String, String>{
+    for (final e
+        in ((jsonDecode(
+                  File(
+                    '$testDocsDataDir/chinese-$defaultChineseVolume-write-chars.json',
+                  ).readAsStringSync(),
+                ) as Map<String, dynamic>)['lessons']
+                as Map<String, dynamic>)
+            .entries)
+      e.key: (e.value as Map<String, dynamic>)['writeChars'] as String,
+  };
   final lessonChars = <int, Set<String>>{};
   for (final u in (chars['units'] as List).cast<Map<String, dynamic>>()) {
     if (u['unit'] != n) continue;
@@ -55,6 +66,8 @@ void _checkUnit(String volumeDir, int n) {
       lessonChars[l['lesson'] as int] = {
         ...((l['headerChars'] as List?) ?? const []).cast<String>(),
         ...((l['writeGrid'] as List?) ?? const []).cast<String>(),
+        // 无 writeGrid 的课（如第 8 课）会写字取写字表归属（CH-95 write-chars）。
+        ...(writeChars[l['lesson'].toString()] ?? '').split(''),
       };
     }
   }
