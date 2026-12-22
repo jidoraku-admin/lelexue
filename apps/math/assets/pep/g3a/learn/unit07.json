@@ -27,7 +27,7 @@
       "lessonId": "math.g3.v1.u07.l03",
       "screens": [
         {"type": "scene", "text": "视视想把长度、质量单位整理成一张进率表，方便比较。"},
-        {"type": "demo", "demoKind": "ruler", "text": "点「动一动」，把毫米、厘米、分米、米、千米依次排好，标出进率。"},
+        {"type": "demo", "demoKind": "steps", "text": "点「动一动」，把毫米、厘米、分米、米、千米依次排好，标出进率。"},
         {"type": "method", "text": "整理单位时，先记住几个关键进率，再推出其他的。"},
         {"type": "check", "text": "小检查", "check": {"stem": "1 米等于多少厘米？", "options": ["100 厘米", "10 厘米", "1000 厘米"], "answer": 0, "replayScreen": 1}},
         {"type": "keypoints", "text": "本课要点", "keyPoints": ["长度单位：毫米、厘米、分米、米、千米", "质量单位：克、千克、吨", "大单位换小单位乘进率", "选单位看物体大小"]}
