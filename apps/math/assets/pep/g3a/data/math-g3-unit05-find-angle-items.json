@@ -1,0 +1,42 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build，variant=find_angle",
+    "subject": "math",
+    "unit": "第 5 单元 线与角",
+    "note": "MA-61 R4b 生活里找角；原创；status=draft"
+  },
+  "groupSize": 5,
+  "items": [
+    {"id": "math.g3.v1.u05.f001", "itemType": "math.build", "variant": "find_angle", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "找一找：哪些是直角？把它们都点出来。", "target": "right", "corners": [
+      {"id": "a", "label": "书本的一角", "degrees": 90},
+      {"id": "b", "label": "三角尺最尖的一角", "degrees": 30},
+      {"id": "c", "label": "打开的折扇", "degrees": 130},
+      {"id": "d", "label": "黑板的一角", "degrees": 90}
+    ], "hint": "用三角尺的直角比一比，正好重合的才是直角。"},
+    {"id": "math.g3.v1.u05.f002", "itemType": "math.build", "variant": "find_angle", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "哪些角比直角小？把它们都点出来。", "target": "acute", "corners": [
+      {"id": "a", "label": "剪刀张开的口", "degrees": 40},
+      {"id": "b", "label": "课桌的一角", "degrees": 90},
+      {"id": "c", "label": "屋顶的尖角", "degrees": 70},
+      {"id": "d", "label": "打开的书页", "degrees": 120}
+    ], "hint": "比直角小的角，开口比直角窄。"},
+    {"id": "math.g3.v1.u05.f003", "itemType": "math.build", "variant": "find_angle", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "哪些角比直角大？把它们都点出来。", "target": "obtuse", "corners": [
+      {"id": "a", "label": "打开的笔记本电脑", "degrees": 110},
+      {"id": "b", "label": "红领巾的尖角", "degrees": 45},
+      {"id": "c", "label": "椅子靠背与坐垫", "degrees": 100},
+      {"id": "d", "label": "窗户的一角", "degrees": 90},
+      {"id": "e", "label": "半开的门缝", "degrees": 30}
+    ], "hint": "比直角大的角，开口比直角宽。"},
+    {"id": "math.g3.v1.u05.f004", "itemType": "math.build", "variant": "find_angle", "knowledgePoint": "math.g3.v1.u05.k006", "prompt": "图上藏着直角，把它们找出来。", "target": "right", "corners": [
+      {"id": "a", "label": "地砖的一角", "degrees": 90},
+      {"id": "b", "label": "时钟三点整的时针与分针", "degrees": 90},
+      {"id": "c", "label": "红旗的尖角", "degrees": 60},
+      {"id": "d", "label": "梯子靠墙的角", "degrees": 75}
+    ], "hint": "直角像书本的角，方方正正。"},
+    {"id": "math.g3.v1.u05.f005", "itemType": "math.build", "variant": "find_angle", "knowledgePoint": "math.g3.v1.u05.k007", "prompt": "找出所有的锐角。", "target": "acute", "corners": [
+      {"id": "a", "label": "铅笔尖", "degrees": 25},
+      {"id": "b", "label": "平放的折叠椅", "degrees": 150},
+      {"id": "c", "label": "三角尺的一角", "degrees": 60},
+      {"id": "d", "label": "镜框的一角", "degrees": 90}
+    ], "hint": "锐角比直角小。"}
+  ]
+}
