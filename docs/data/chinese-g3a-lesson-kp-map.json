@@ -1,0 +1,1779 @@
+{
+ "version": 1,
+ "source": "CH-92（0085）：统编版三年级上册，识字表 P109-111、写字表 P112-113、词语表 P114-116；只写页码与知识点名称，不含课文原文（0003、0012）",
+ "storyFilmNote": "单元故事片知识点由 PR #4881 的 film_directions.json 维护，本表不重复",
+ "units": {
+  "1": {
+   "page": 1,
+   "items": [
+    "语文要素：关注有新鲜感的词语和句子；体会习作乐趣",
+    "口语交际：口语交际《我的暑假生活》P9（选别人感兴趣的内容讲；借助图片或实物讲清楚）",
+    "习作：习作《猜猜他是谁》P10（抓特点写人、不写名字；段首空两格）",
+    "语文园地等：语文园地一 P11–12：梳理交流（新鲜感词句）；词句段运用（成语特点发现；朗读语气；给兴趣小组取名）；日积月累《所见》"
+   ]
+  },
+  "2": {
+   "page": 13,
+   "items": [
+    "语文要素：运用多种方法理解难懂的词语；学写日记",
+    "口语交际：—",
+    "习作：习作《写日记》P24（内容、格式、好处）",
+    "语文园地等：语文园地二 P25–26：梳理交流（理解词语的方法）；词句段运用（形容四季的词语；用什么方法理解加点词）；书写提示（横平竖直；钢笔执笔姿势）；日积月累《舟夜书所见》"
+   ]
+  },
+  "3": {
+   "page": 27,
+   "items": [
+    "语文要素：了解预测的基本方法并尝试运用；尝试续编故事（阅读策略单元）",
+    "口语交际：口语交际《名字里的故事》P41（讲清信息；表现交流兴趣）",
+    "习作：习作《续写故事》P42",
+    "语文园地等：语文园地三 P43–44：梳理交流（预测心得）；识字加油站（恒圣萌妥轴阁培厘，查字典认字）；词句段运用（提示语与标点；修改符号）；日积月累（4 句）"
+   ]
+  },
+  "4": {
+   "page": 45,
+   "items": [
+    "语文要素：感受童话丰富的想象、体会真善美；试着编童话",
+    "口语交际：—",
+    "习作：习作《我来编童话》P54（选词语组编；题目居中；用修改符号）",
+    "语文园地等：语文园地四 P55–56：梳理交流（童话阅读体会）；识字加油站（形近字对比：申/介/宗/旨/占/乏）；词句段运用（多音字 处、假、中；口字旁动作词与拟声词；数字成语）；日积月累（3 句）；快乐读书吧《在那奇妙的王国里》P57–58"
+   ]
+  },
+  "5": {
+   "page": 59,
+   "items": [
+    "语文要素：体会作者怎样留心观察；仔细观察并写下来（习作单元）",
+    "口语交际：—",
+    "习作：习作《我们眼中的缤纷世界》P65；例文《我家的小狗》《我爱故乡的杨梅》P66–68",
+    "语文园地等：梳理与交流、初试身手 P64（留心观察的好处；用几句话写观察）"
+   ]
+  },
+  "6": {
+   "page": 69,
+   "items": [
+    "语文要素：借助关键语句理解一段话的意思；学习围绕一个意思把一段话写清楚",
+    "口语交际：—",
+    "习作：习作《这儿真美》P80",
+    "语文园地等：语文园地六 P81–82：梳理交流（关键语句位置）；词句段运用（「得」后补充；ABB/AABB 类词语；用开头句说一段话）；日积月累《早发白帝城》；另：第16课小练笔 P72"
+   ]
+  },
+  "7": {
+   "page": 83,
+   "items": [
+    "语文要素：感受课文生动的语言、积累喜欢的语句；留心生活、记录想法",
+    "口语交际：口语交际《身边的“小事”》P91（清楚表达看法；汇总小组意见）",
+    "习作：习作《我有一个想法》P92",
+    "语文园地等：语文园地七 P93–94：梳理交流（摘抄方法）；识字加油站（虫字旁：田螺/螃蟹；鱼字旁：鲤鱼/鲫鱼/鲨鱼）；词句段运用（叠词；照样子说）；书写提示（撇捺舒展）；日积月累《采莲曲》"
+   ]
+  },
+  "8": {
+   "page": 95,
+   "items": [
+    "语文要素：带着问题默读，理解课文内容；学写一件简单的事",
+    "口语交际：口语交际《请教》P105（有礼貌请教；不清楚及时追问）",
+    "习作：习作《那次经历真难忘》P106（把经过写清；注意标点）",
+    "语文园地等：语文园地八 P107–108：梳理交流（默读的做法）；识字加油站（目字旁：睁眨瞪瞅怒眶呆睹）；词句段运用（近义词能否互换；列清单）；日积月累（3 条）"
+   ]
+  }
+ },
+ "lessons": {
+  "1": {
+   "title": "大青树下的小学",
+   "unit": 1,
+   "textbook": {
+    "pages": "P2–4",
+    "shiziBiao": "绒昂扬凤墙晃",
+    "xieziBiao": "坡球招呼飘扬读热闹粗壮洁",
+    "ciyuBiao": [
+     "山坡",
+     "学校",
+     "飘扬",
+     "课文",
+     "声音",
+     "招引",
+     "热闹",
+     "古老",
+     "粗壮",
+     "枝干",
+     "洁白"
+    ],
+    "afterClass": "朗读并想象画面；画出有新鲜感的词句并交流；说这所学校的特别之处；选场景说自己的学校；读记词语四组（昂扬/飘扬/墙壁/摇晃的词语）"
+   },
+   "product": {
+    "learnLessonId": "u1-l1",
+    "charCards": "绒昂扬凤墙晃坡球招呼",
+    "dictationWriteChars": "坡球招呼扬",
+    "matchIds": [
+     "po",
+     "qiu"
+    ],
+    "radicalIds": [
+     "c-start-zhao",
+     "c-yang",
+     "c-du",
+     "c-qiu",
+     "c-hu"
+    ],
+    "fallingIds": [
+     "t-zhao",
+     "t-yang",
+     "d-hu",
+     "d-du",
+     "d-re"
+    ],
+    "sentenceFillIds": [
+     "sf8",
+     "sf9"
+    ],
+    "transferIds": [
+     "tr1",
+     "tr2",
+     "tr3",
+     "tr4",
+     "tr6"
+    ],
+    "explainClipIds": [
+     "ch.explain.u1-l1.A",
+     "ch.explain.rad.提手旁.B",
+     "ch.explain.rad.绞丝旁.B",
+     "ch.explain.u1.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "",
+    "dictationMissing": "飘读热闹粗壮洁",
+    "cardNotInTextbook": ""
+   }
+  },
+  "2": {
+   "title": "花的学校",
+   "unit": 1,
+   "textbook": {
+    "pages": "P5–6",
+    "shiziBiao": "轰湿荒笛罚假臂",
+    "xieziBiao": "轰湿润笛狂功罚互碰黄急",
+    "ciyuBiao": [
+     "轰响",
+     "阵雨",
+     "湿润",
+     "风笛",
+     "狂欢",
+     "觉得",
+     "功课",
+     "放学",
+     "老师",
+     "急急忙忙"
+    ],
+    "afterClass": "朗读并想象花「跳舞、狂欢」；体会加点词句（湿润、碰触着、簌簌地等）的表达；仿写「…一来，他们便…」；资料袋（泰戈尔）"
+   },
+   "product": {
+    "learnLessonId": "u1-l2",
+    "charCards": "轰湿荒笛罚假臂润碰急",
+    "dictationWriteChars": "轰湿润笛罚碰急",
+    "matchIds": [
+     "shi",
+     "di"
+    ],
+    "radicalIds": [
+     "c-shi",
+     "c-jia"
+    ],
+    "fallingIds": [
+     "d-shi",
+     "g2-t-shi",
+     "g2-t-run",
+     "g2-d-jia",
+     "g2-d-kuang",
+     "g2-d-huang"
+    ],
+    "sentenceFillIds": [
+     "sf1",
+     "sf2",
+     "sf3",
+     "sf4",
+     "sf5",
+     "sf6",
+     "sf7"
+    ],
+    "transferIds": [
+     "tr7",
+     "tr8"
+    ],
+    "explainClipIds": [
+     "ch.explain.u1-l2.A",
+     "ch.explain.rad.三点水.B",
+     "ch.explain.rad.草字头.B",
+     "ch.explain.u1.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "",
+    "dictationMissing": "狂功互黄",
+    "cardNotInTextbook": ""
+   }
+  },
+  "3": {
+   "title": "不懂就要问",
+   "unit": 1,
+   "textbook": {
+    "pages": "P7–8*",
+    "shiziBiao": "诵例糊戒厉详挨",
+    "xieziBiao": "",
+    "ciyuBiao": [],
+    "afterClass": "默读，说课文讲了什么事并谈看法；画出有新鲜感的词句交流"
+   },
+   "product": {
+    "learnLessonId": "u1-l3",
+    "charCards": "诵例糊戒厉详挨",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "song",
+     "xiang"
+    ],
+    "radicalIds": [
+     "c-ai",
+     "c-song"
+    ],
+    "fallingIds": [
+     "t-ai"
+    ],
+    "sentenceFillIds": [
+     "sf10",
+     "sf11"
+    ],
+    "transferIds": [
+     "tr5",
+     "tr9"
+    ],
+    "explainClipIds": [
+     "ch.explain.u1-l3.A",
+     "ch.explain.rad.单人旁.B",
+     "ch.explain.rad.言字旁.B",
+     "ch.explain.u1.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "",
+    "dictationMissing": "",
+    "cardNotInTextbook": ""
+   }
+  },
+  "4": {
+   "title": "古诗三首",
+   "unit": 2,
+   "textbook": {
+    "pages": "P14–15",
+    "shiziBiao": "庭未磨斜萧挑促",
+    "xieziBiao": "庭相未寒径斜枫霜挑深落",
+    "ciyuBiao": [],
+    "afterClass": "朗读、背诵三首古诗，默写《山行》；判断三首写的季节；结合注释说诗句意思（望洞庭、山行、夜书所见）"
+   },
+   "product": {
+    "learnLessonId": "u2-l4",
+    "charCards": "庭未斜径枫寒霜挑深落",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "ting",
+     "xie"
+    ],
+    "radicalIds": [
+     "c-start-tiao",
+     "c-feng"
+    ],
+    "fallingIds": [
+     "t-tiao"
+    ],
+    "sentenceFillIds": [
+     "sf1",
+     "sf2",
+     "sf3"
+    ],
+    "transferIds": [
+     "tr6",
+     "tr7"
+    ],
+    "explainClipIds": [
+     "ch.explain.u2-l4.A",
+     "ch.explain.rad.木字旁.B",
+     "ch.explain.rad.双人旁.B",
+     "ch.explain.rad.广字旁.B",
+     "ch.explain.u2.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "磨萧促",
+    "dictationMissing": "庭相未寒径斜枫霜挑深落",
+    "cardNotInTextbook": ""
+   }
+  },
+  "5": {
+   "title": "铺满金色巴掌的水泥道",
+   "unit": 2,
+   "textbook": {
+    "pages": "P16–18",
+    "shiziBiao": "粘印列凌增棕",
+    "xieziBiao": "朗晶珠粘印案展列规则凌乱",
+    "ciyuBiao": [
+     "秋风",
+     "放晴",
+     "明朗",
+     "地面",
+     "亮晶晶",
+     "落叶",
+     "图案",
+     "闪闪发光",
+     "尽头",
+     "排列",
+     "规则",
+     "凌乱",
+     "歌唱",
+     "迟到"
+    ],
+    "afterClass": "朗读，抄喜欢的句子；说出理解加点词（明朗、规则/凌乱）的方法；读记词语两组（印、列）；选做：写上学路上的景色；阅读链接"
+   },
+   "product": {
+    "learnLessonId": "u2-l5",
+    "charCards": "粘印列凌增朗晶珠展乱",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "yin",
+     "ling"
+    ],
+    "radicalIds": [
+     "c-zong",
+     "c-zhu"
+    ],
+    "fallingIds": [
+     "g5-t-lie",
+     "g5-t-ze",
+     "g5-d-zeng",
+     "g5-d-zhu",
+     "g5-d-nian"
+    ],
+    "sentenceFillIds": [
+     "sf4",
+     "sf5"
+    ],
+    "transferIds": [
+     "tr5",
+     "tr8"
+    ],
+    "explainClipIds": [
+     "ch.explain.u2-l5.A",
+     "ch.explain.u2.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "棕",
+    "dictationMissing": "朗晶珠粘印案展列规则凌乱",
+    "cardNotInTextbook": ""
+   }
+  },
+  "6": {
+   "title": "秋天的雨",
+   "unit": 2,
+   "textbook": {
+    "pages": "P19–20",
+    "shiziBiao": "钥匙缤枚邮爽橘频梨勾喇叭",
+    "xieziBiao": "凉杏枚邮票爽挤争菊频勾挖油",
+    "ciyuBiao": [
+     "秋天",
+     "清凉",
+     "炎热",
+     "枫树",
+     "邮票",
+     "凉爽",
+     "果树",
+     "菊花",
+     "仙子",
+     "频频",
+     "气味",
+     "香甜",
+     "松果",
+     "丰收"
+    ],
+    "afterClass": "朗读，背第2自然段；课文从哪几方面写秋天；仿写「它把黄色给了银杏树…」；旁批：理解词语的方法"
+   },
+   "product": {
+    "learnLessonId": "u2-l6",
+    "charCards": "钥匙缤枚邮爽橘梨菊凉",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "you",
+     "shuang"
+    ],
+    "radicalIds": [
+     "c-mei",
+     "c-yue",
+     "c-you"
+    ],
+    "fallingIds": [
+     "t-ji",
+     "d-mei",
+     "d-yue",
+     "d-you"
+    ],
+    "sentenceFillIds": [
+     "sf6",
+     "sf7",
+     "sf8"
+    ],
+    "transferIds": [
+     "tr1",
+     "tr2"
+    ],
+    "explainClipIds": [
+     "ch.explain.u2-l6.A",
+     "ch.explain.rad.木字旁.B",
+     "ch.explain.rad.绞丝旁.B",
+     "ch.explain.rad.金字旁.B",
+     "ch.explain.u2.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "频勾喇叭",
+    "dictationMissing": "凉杏枚邮票爽挤争菊频勾挖油",
+    "cardNotInTextbook": ""
+   }
+  },
+  "7": {
+   "title": "听听，秋的声音",
+   "unit": 2,
+   "textbook": {
+    "pages": "P22–23*",
+    "shiziBiao": "抖振韵掠吟辽阔",
+    "xieziBiao": "",
+    "ciyuBiao": [],
+    "afterClass": "朗读并想象，交流听到的秋天声音"
+   },
+   "product": {
+    "learnLessonId": "u2-l7",
+    "charCards": "抖振掠吟韵辽阔",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "dou",
+     "kuo"
+    ],
+    "radicalIds": [
+     "c-dou",
+     "c-zhen",
+     "c-yin"
+    ],
+    "fallingIds": [
+     "t-dou",
+     "t-zhen",
+     "d-yin"
+    ],
+    "sentenceFillIds": [
+     "sf9",
+     "sf10"
+    ],
+    "transferIds": [
+     "tr3",
+     "tr4"
+    ],
+    "explainClipIds": [
+     "ch.explain.u2-l7.A",
+     "ch.explain.rad.口字旁.B",
+     "ch.explain.rad.提手旁.B",
+     "ch.explain.u2.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "",
+    "dictationMissing": "",
+    "cardNotInTextbook": ""
+   }
+  },
+  "8": {
+   "title": "总也倒不了的老屋",
+   "unit": 3,
+   "textbook": {
+    "pages": "P28–31",
+    "shiziBiao": "眯哦喵孵叽缝偶尔",
+    "xieziBiao": "屋板准备等暴哦钻爬漂晒",
+    "ciyuBiao": [
+     "门板",
+     "准备",
+     "旁边",
+     "暴风雨",
+     "安心",
+     "低头",
+     "吃力",
+     "再见",
+     "母鸡",
+     "注意",
+     "屋子",
+     "漂亮",
+     "意思",
+     "因此"
+    ],
+    "afterClass": "（阅读策略）读时预测后面内容，说怎么猜的；预测线索=题目、插图、内容线索；说老屋的印象"
+   },
+   "product": {
+    "learnLessonId": "u3-l8",
+    "charCards": "眯哦喵叽缝解偶尔",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "miao",
+     "feng"
+    ],
+    "radicalIds": [
+     "c-miao",
+     "c-feng"
+    ],
+    "fallingIds": [
+     "g8-t-e",
+     "g8-t-miao",
+     "g8-d-mi",
+     "g8-d-feng",
+     "g8-d-ou"
+    ],
+    "sentenceFillIds": [
+     "sf1",
+     "sf2",
+     "sf3"
+    ],
+    "transferIds": [
+     "tr3",
+     "tr7"
+    ],
+    "explainClipIds": [
+     "ch.explain.u3-l8.A",
+     "ch.explain.rad.口字旁.B",
+     "ch.explain.rad.绞丝旁.B",
+     "ch.explain.u3.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "孵",
+    "dictationMissing": "屋板准备等暴哦钻爬漂晒",
+    "cardNotInTextbook": "解"
+   }
+  },
+  "9": {
+   "title": "犟龟",
+   "unit": 3,
+   "textbook": {
+    "pages": "P32–35*",
+    "shiziBiao": "陶适谈婚庆典途括史倍几持官",
+    "xieziBiao": "",
+    "ciyuBiao": [],
+    "afterClass": "读故事边读边预测；预测要有依据，读完与原文对照并修正；读标题、书名猜内容"
+   },
+   "product": {
+    "learnLessonId": "u3-l9",
+    "charCards": "陶适谈婚庆典途括史持",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "hun",
+     "tu",
+     "bei"
+    ],
+    "radicalIds": [
+     "c-start-chi",
+     "c-kuo",
+     "c-tao2"
+    ],
+    "fallingIds": [
+     "t-tan",
+     "d-kuo",
+     "d-tao"
+    ],
+    "sentenceFillIds": [
+     "sf4",
+     "sf5",
+     "sf6",
+     "sf7"
+    ],
+    "transferIds": [
+     "tr4",
+     "tr5"
+    ],
+    "explainClipIds": [
+     "ch.explain.u3-l9.A",
+     "ch.explain.rad.言字旁.B",
+     "ch.explain.rad.左耳旁.B",
+     "ch.explain.rad.女字旁.B",
+     "ch.explain.u3.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "倍几官",
+    "dictationMissing": "",
+    "cardNotInTextbook": ""
+   }
+  },
+  "10": {
+   "title": "小狗学叫",
+   "unit": 3,
+   "textbook": {
+    "pages": "P36–40*",
+    "shiziBiao": "陌吗讨厌访记忍委屈中弹疯局汪搞",
+    "xieziBiao": "",
+    "ciyuBiao": [],
+    "afterClass": "预测故事结局并说理由，听结局后对照；说喜欢的内容；选书读给同学并在停顿处让对方猜"
+   },
+   "product": {
+    "learnLessonId": "u3-l10",
+    "charCards": "陌呜讨厌访忍屈弹疯汪",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "qu",
+     "fengc",
+     "wang"
+    ],
+    "radicalIds": [
+     "c-gao",
+     "c-tao",
+     "c-fang",
+     "c-mo"
+    ],
+    "fallingIds": [
+     "t-tao",
+     "t-fang",
+     "t-ji",
+     "d-wang",
+     "d-mo"
+    ],
+    "sentenceFillIds": [
+     "sf8",
+     "sf9",
+     "sf10"
+    ],
+    "transferIds": [
+     "tr1",
+     "tr2",
+     "tr6"
+    ],
+    "explainClipIds": [
+     "ch.explain.u3-l10.A",
+     "ch.explain.rad.口字旁.B",
+     "ch.explain.rad.言字旁.B",
+     "ch.explain.rad.左耳旁.B",
+     "ch.explain.u3.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "吗记委中局搞",
+    "dictationMissing": "",
+    "cardNotInTextbook": "呜"
+   }
+  },
+  "g3": {
+   "title": null,
+   "unit": 3,
+   "textbook": {
+    "pages": "语文园地识字加油站",
+    "shiziBiao": "恒圣萌妥轴阁培厘",
+    "xieziBiao": "恒圣萌妥轴阁培厘",
+    "ciyuBiao": [
+     "恒心",
+     "神圣",
+     "萌发",
+     "妥当",
+     "车轴",
+     "阁楼",
+     "培植",
+     "厘米"
+    ],
+    "afterClass": ""
+   },
+   "product": {
+    "learnLessonId": null,
+    "charCards": "",
+    "dictationWriteChars": ""
+   },
+   "gaps": {
+    "shiziMissingCard": "恒圣萌妥轴阁培厘",
+    "dictationMissing": "恒圣萌妥轴阁培厘",
+    "cardNotInTextbook": ""
+   }
+  },
+  "11": {
+   "title": "宝葫芦的秘密",
+   "unit": 4,
+   "textbook": {
+    "pages": "P46–48",
+    "shiziBiao": "普少矩丫宫掘希冲联系葵瘦罢",
+    "xieziBiao": "葫芦错普宫肯冒式怜",
+    "ciyuBiao": [
+     "葫芦",
+     "声明",
+     "神仙",
+     "普通",
+     "让步",
+     "条件",
+     "指甲",
+     "得到",
+     "衣服",
+     "所以",
+     "要是",
+     "可怜",
+     "最好",
+     "科学"
+    ],
+    "afterClass": "朗读；说奶奶讲了哪些宝葫芦的故事（感受想象）"
+   },
+   "product": {
+    "learnLessonId": "u4-l11",
+    "charCards": "葫芦葵掘错怜宫冒肯",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "jue",
+     "shou"
+    ],
+    "radicalIds": [
+     "c-jue",
+     "c-shou"
+    ],
+    "fallingIds": [
+     "d-jue",
+     "d-shou",
+     "g11-t-hu",
+     "g11-t-kui",
+     "g11-d-jue",
+     "g11-d-shou",
+     "g11-d-lian"
+    ],
+    "sentenceFillIds": [
+     "sf1",
+     "sf2",
+     "sf3"
+    ],
+    "transferIds": [
+     "tr4",
+     "tr6"
+    ],
+    "explainClipIds": [
+     "ch.explain.u4-l11.A",
+     "ch.explain.rad.提手旁.B",
+     "ch.explain.rad.草字头.B",
+     "ch.explain.rad.金字旁.B",
+     "ch.explain.u4.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "普少矩丫希冲联系瘦罢",
+    "dictationMissing": "葫芦错普宫肯冒式怜",
+    "cardNotInTextbook": ""
+   }
+  },
+  "12": {
+   "title": "在牛肚子里旅行",
+   "unit": 4,
+   "textbook": {
+    "pages": "P49–51",
+    "shiziBiao": "答应及卷骨碌齿嚼吞胃咽",
+    "xieziBiao": "旅另睛及卷救命尾齿胃管刚咬",
+    "ciyuBiao": [
+     "旅行",
+     "要好",
+     "答应",
+     "做梦",
+     "来得及",
+     "救命",
+     "大吃一惊",
+     "尾巴",
+     "牙齿",
+     "肚皮",
+     "食物",
+     "消化",
+     "当然",
+     "刚才",
+     "知觉",
+     "光亮"
+    ],
+    "afterClass": "分角色朗读，读出语气；找三处看出「非常要好的朋友」；画红头旅行路线并讲故事"
+   },
+   "product": {
+    "learnLessonId": "u4-l12",
+    "charCards": "晴咬咽嗝旅胃齿骨尾",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "gu",
+     "tun",
+     "wei"
+    ],
+    "radicalIds": [
+     "c-start-yan",
+     "c-ge",
+     "c-yao"
+    ],
+    "fallingIds": [
+     "t-ge",
+     "t-yan",
+     "t-yao"
+    ],
+    "sentenceFillIds": [
+     "sf4",
+     "sf5",
+     "sf6",
+     "sf7"
+    ],
+    "transferIds": [
+     "tr3",
+     "tr5"
+    ],
+    "explainClipIds": [
+     "ch.explain.u4-l12.A",
+     "ch.explain.rad.口字旁.B",
+     "ch.explain.u4.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "答应及卷碌嚼吞",
+    "dictationMissing": "旅另睛及卷救命尾齿胃管刚咬",
+    "cardNotInTextbook": "晴嗝"
+   }
+  },
+  "13": {
+   "title": "一块奶酪",
+   "unit": 4,
+   "textbook": {
+    "pages": "P52–53*",
+    "shiziBiao": "宣处恐诱毅强纪性渣犯禁旧聚",
+    "xieziBiao": "",
+    "ciyuBiao": [],
+    "afterClass": "默读，说围绕一块奶酪讲了什么事；说喜不喜欢蚂蚁队长及理由"
+   },
+   "product": {
+    "learnLessonId": "u4-l13",
+    "charCards": "宣诱渣犯恐纪性禁旧聚",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "xuan",
+     "kong",
+     "zha"
+    ],
+    "radicalIds": [
+     "c-you",
+     "c-zha"
+    ],
+    "fallingIds": [
+     "d-you",
+     "d-zha",
+     "g13-t-fan",
+     "g13-d-zha",
+     "g13-d-you",
+     "g13-d-ji"
+    ],
+    "sentenceFillIds": [
+     "sf8",
+     "sf9",
+     "sf10"
+    ],
+    "transferIds": [
+     "tr1",
+     "tr2"
+    ],
+    "explainClipIds": [
+     "ch.explain.u4-l13.A",
+     "ch.explain.rad.言字旁.B",
+     "ch.explain.rad.三点水.B",
+     "ch.explain.u4.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "处毅强",
+    "dictationMissing": "",
+    "cardNotInTextbook": ""
+   }
+  },
+  "g4": {
+   "title": null,
+   "unit": 4,
+   "textbook": {
+    "pages": "语文园地识字加油站",
+    "shiziBiao": "申介绍宗旨占乏",
+    "xieziBiao": "申介绍宗旨占乏",
+    "ciyuBiao": [
+     "申请",
+     "介绍",
+     "主旨",
+     "占领",
+     "乏力"
+    ],
+    "afterClass": ""
+   },
+   "product": {
+    "learnLessonId": null,
+    "charCards": "",
+    "dictationWriteChars": ""
+   },
+   "gaps": {
+    "shiziMissingCard": "申介绍宗旨占乏",
+    "dictationMissing": "申介绍宗旨占乏",
+    "cardNotInTextbook": ""
+   }
+  },
+  "14": {
+   "title": "搭船的鸟",
+   "unit": 5,
+   "textbook": {
+    "pages": "P60–61",
+    "shiziBiao": "舱啦鹦鹉衔",
+    "xieziBiao": "搭亲祖披摇停羽翠蓝静悄吞捕",
+    "ciyuBiao": [
+     "母亲",
+     "外祖父",
+     "船夫",
+     "羽毛",
+     "翠绿",
+     "静悄悄",
+     "翠鸟",
+     "捕鱼"
+    ],
+    "afterClass": "默读，找作者细致观察了哪些事物；读句子想象翠鸟捕鱼（加点动词）"
+   },
+   "product": {
+    "learnLessonId": "u5-l14",
+    "charCards": "鹦鹉舱啦衔搭披摇捕停",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "cang",
+     "xian",
+     "cui",
+     "bu"
+    ],
+    "radicalIds": [
+     "c-start-da",
+     "c-pi",
+     "c-yao",
+     "c-bu",
+     "c-cang"
+    ],
+    "fallingIds": [
+     "t-da",
+     "t-pi",
+     "t-yao",
+     "d-cang"
+    ],
+    "sentenceFillIds": [
+     "sf1",
+     "sf2",
+     "sf3",
+     "sf4"
+    ],
+    "transferIds": [
+     "tr1",
+     "tr2",
+     "tr3"
+    ],
+    "explainClipIds": [
+     "ch.explain.u5-l14.A",
+     "ch.explain.rad.口字旁.B",
+     "ch.explain.rad.双人旁.B",
+     "ch.explain.u5.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "",
+    "dictationMissing": "搭亲祖披摇停羽翠蓝静悄吞捕",
+    "cardNotInTextbook": ""
+   }
+  },
+  "15": {
+   "title": "金色的草地",
+   "unit": 5,
+   "textbook": {
+    "pages": "P62–63",
+    "shiziBiao": "蒲英耍茸欠拢",
+    "xieziBiao": "蒲英盛耍使劲脸欠朝钓察拢喜",
+    "ciyuBiao": [
+     "草地",
+     "蒲公英",
+     "盛开",
+     "玩耍",
+     "一本正经",
+     "使劲",
+     "钓鱼",
+     "观察",
+     "合拢",
+     "张开",
+     "喜爱"
+    ],
+    "afterClass": "朗读并想象；补充第3自然段（草地早、中、晚的变化及原因）；交流留意到的事物变化"
+   },
+   "product": {
+    "learnLessonId": "u5-l15",
+    "charCards": "蒲英茸拢脸钓察劲喜",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "pu",
+     "shua",
+     "long",
+     "diao"
+    ],
+    "radicalIds": [
+     "c-diao",
+     "c-pu"
+    ],
+    "fallingIds": [
+     "t-long",
+     "d-diao",
+     "d-pu",
+     "d-lian"
+    ],
+    "sentenceFillIds": [
+     "sf5",
+     "sf6",
+     "sf7",
+     "sf8",
+     "sf9",
+     "sf10"
+    ],
+    "transferIds": [
+     "tr4",
+     "tr5",
+     "tr6"
+    ],
+    "explainClipIds": [
+     "ch.explain.u5-l15.A",
+     "ch.explain.rad.提手旁.B",
+     "ch.explain.rad.草字头.B",
+     "ch.explain.rad.金字旁.B",
+     "ch.explain.u5.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "耍欠",
+    "dictationMissing": "蒲英盛耍使劲脸欠朝钓察拢喜",
+    "cardNotInTextbook": ""
+   }
+  },
+  "16": {
+   "title": "富饶的西沙群岛",
+   "unit": 6,
+   "textbook": {
+    "pages": "P70–72",
+    "shiziBiao": "饶优崖参懒划威武插栖厚粪辈",
+    "xieziBiao": "景优淡浅底岩鹿划布茂密厚料",
+    "ciyuBiao": [
+     "风景",
+     "优美",
+     "物产",
+     "交错",
+     "岩石",
+     "鹿角",
+     "成群结队",
+     "布满",
+     "条纹",
+     "周身",
+     "皮球",
+     "茂密",
+     "肥料",
+     "祖国",
+     "事业",
+     "发展"
+    ],
+    "afterClass": "朗读，说从哪看出风景优美、物产丰富；选喜欢的部分向别人介绍；小练笔：围绕一个意思写几句"
+   },
+   "product": {
+    "learnLessonId": "u6-l16",
+    "charCards": "饶优崖参懒威武插栖厚",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "lan",
+     "cha",
+     "qi",
+     "bei"
+    ],
+    "radicalIds": [
+     "c-qi",
+     "c-lan"
+    ],
+    "fallingIds": [
+     "t-dan",
+     "d-qi"
+    ],
+    "sentenceFillIds": [
+     "sf1",
+     "sf2",
+     "sf3",
+     "sf4"
+    ],
+    "transferIds": [
+     "tr1",
+     "tr2"
+    ],
+    "explainClipIds": [
+     "ch.explain.u6-l16.A",
+     "ch.explain.rad.单人旁.B",
+     "ch.explain.u6.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "划粪辈",
+    "dictationMissing": "景优淡浅底岩鹿划布茂密厚料",
+    "cardNotInTextbook": ""
+   }
+  },
+  "17": {
+   "title": "海滨小城",
+   "unit": 6,
+   "textbook": {
+    "pages": "P73–74",
+    "shiziBiao": "滨胳臂滩睬载逢",
+    "xieziBiao": "滨棕帆灰跟渔壳睬院透除踩",
+    "ciyuBiao": [
+     "海滨",
+     "街道",
+     "交界",
+     "水平线",
+     "机帆船",
+     "来来往往",
+     "朝阳",
+     "渔民",
+     "贝壳",
+     "理睬",
+     "汽笛",
+     "出海",
+     "银光闪闪",
+     "庭院",
+     "散发",
+     "打扫",
+     "干净"
+    ],
+    "afterClass": "朗读，说写了海滨小城哪些景象"
+   },
+   "product": {
+    "learnLessonId": "u6-l17",
+    "charCards": "滨胳臂滩睬载逢棕帆渔",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "tan",
+     "bi",
+     "cai",
+     "feng"
+    ],
+    "radicalIds": [
+     "c-start-tan",
+     "c-bin",
+     "c-yu",
+     "c-cai"
+    ],
+    "fallingIds": [
+     "t-bin",
+     "t-tan",
+     "t-yu",
+     "d-fan"
+    ],
+    "sentenceFillIds": [
+     "sf5",
+     "sf6",
+     "sf7"
+    ],
+    "transferIds": [
+     "tr3",
+     "tr4"
+    ],
+    "explainClipIds": [
+     "ch.explain.u6-l17.A",
+     "ch.explain.rad.三点水.B",
+     "ch.explain.u6.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "",
+    "dictationMissing": "滨棕帆灰跟渔壳睬院透除踩",
+    "cardNotInTextbook": ""
+   }
+  },
+  "18": {
+   "title": "美丽的小兴安岭",
+   "unit": 6,
+   "textbook": {
+    "pages": "P75–77",
+    "shiziBiao": "兴融侧欣封浸乳梢宿舍药眠",
+    "xieziBiao": "抽封严挡坛显苍药材软刮捉",
+    "ciyuBiao": [
+     "东北",
+     "密密层层",
+     "严严实实",
+     "视线",
+     "山谷",
+     "起来",
+     "照射",
+     "各种各样",
+     "花坛",
+     "显得",
+     "苍翠",
+     "药材",
+     "捕捉",
+     "野兔",
+     "景色",
+     "宝库"
+    ],
+    "afterClass": "朗读，说为什么是「大花园」「宝库」；体会加点词（抽出、浸）好在哪；选季节旅游说理由；选做：家乡哪个季节最美"
+   },
+   "product": {
+    "learnLessonId": "u6-l18",
+    "charCards": "兴融侧欣封浸乳梢宿含",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "rong",
+     "jin"
+    ],
+    "radicalIds": [
+     "c-jin",
+     "c-mian"
+    ],
+    "fallingIds": [
+     "t-jin",
+     "d-mian",
+     "d-shao"
+    ],
+    "sentenceFillIds": [
+     "sf8",
+     "sf9"
+    ],
+    "transferIds": [
+     "tr5",
+     "tr6"
+    ],
+    "explainClipIds": [
+     "ch.explain.u6-l18.A",
+     "ch.explain.rad.单人旁.B",
+     "ch.explain.u6.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "舍药眠",
+    "dictationMissing": "抽封严挡坛显苍药材软刮捉",
+    "cardNotInTextbook": "含"
+   }
+  },
+  "19": {
+   "title": "香港，璀璨的明珠",
+   "unit": 6,
+   "textbook": {
+    "pages": "P78–79*",
+    "shiziBiao": "贸愧仅议政府赠幻焰澳扮角",
+    "xieziBiao": "",
+    "ciyuBiao": [],
+    "afterClass": "默读，找段落关键语句，说介绍了香港哪些内容，为什么叫「璀璨的明珠」"
+   },
+   "product": {
+    "learnLessonId": "u6-l19",
+    "charCards": "贸愧仅议政府赠幻焰澳",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "mao",
+     "kui"
+    ],
+    "radicalIds": [
+     "c-ao",
+     "c-ban"
+    ],
+    "fallingIds": [
+     "t-ao"
+    ],
+    "sentenceFillIds": [
+     "sf10",
+     "sf11"
+    ],
+    "transferIds": [
+     "tr7",
+     "tr8"
+    ],
+    "explainClipIds": [
+     "ch.explain.u6-l19.A",
+     "ch.explain.rad.单人旁.B",
+     "ch.explain.rad.言字旁.B",
+     "ch.explain.rad.贝字旁.B",
+     "ch.explain.u6.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "扮角",
+    "dictationMissing": "",
+    "cardNotInTextbook": ""
+   }
+  },
+  "20": {
+   "title": "古诗三首",
+   "unit": 7,
+   "textbook": {
+    "pages": "P84–85",
+    "shiziBiao": "返苔亦抹宜",
+    "xieziBiao": "返望断楚至岸孤饮亦欲抹宜",
+    "ciyuBiao": [],
+    "afterClass": "朗读、背诵三首古诗，默写《望天门山》；说诗句意思并想象景色（鹿柴、望天门山、饮湖上初晴后雨）"
+   },
+   "product": {
+    "learnLessonId": "u7-l20",
+    "charCards": "返苔亦抹宜望断楚至岸",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "fan",
+     "tai",
+     "mo",
+     "yi"
+    ],
+    "radicalIds": [
+     "c-tai",
+     "c-mo"
+    ],
+    "fallingIds": [
+     "d-tai",
+     "d-mo",
+     "g20-t-fan",
+     "g20-d-tai",
+     "g20-d-mo",
+     "g20-d-gu"
+    ],
+    "sentenceFillIds": [
+     "sf1",
+     "sf2",
+     "sf3",
+     "sf4"
+    ],
+    "transferIds": [
+     "tr1",
+     "tr2"
+    ],
+    "explainClipIds": [
+     "ch.explain.u7-l20.A",
+     "ch.explain.rad.提手旁.B",
+     "ch.explain.rad.草字头.B",
+     "ch.explain.u7.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "",
+    "dictationMissing": "返望断楚至岸孤饮亦欲抹宜",
+    "cardNotInTextbook": ""
+   }
+  },
+  "21": {
+   "title": "大自然的声音",
+   "unit": 7,
+   "textbook": {
+    "pages": "P86–88",
+    "shiziBiao": "妙奏呢喃激伟充击器汇哩",
+    "xieziBiao": "妙奏琴柔感充威器汇鸣塘",
+    "ciyuBiao": [
+     "大自然",
+     "美妙",
+     "音乐家",
+     "手风琴",
+     "歌手",
+     "感受",
+     "温柔",
+     "合奏",
+     "充满",
+     "威力",
+     "乐器",
+     "屋顶",
+     "河流",
+     "轻快",
+     "合唱",
+     "水塘"
+    ],
+    "afterClass": "朗读体会声音之美，背第2～3自然段；填一填说写了哪些声音；读描写声音的词语；阅读链接"
+   },
+   "product": {
+    "learnLessonId": "u7-l21",
+    "charCards": "妙奏呢喃激伟充击器汇",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "miao",
+     "zou",
+     "ji",
+     "wei"
+    ],
+    "radicalIds": [
+     "c-start-ne",
+     "c-nan",
+     "c-ming",
+     "c-tang"
+    ],
+    "fallingIds": [
+     "t-ne",
+     "t-nan",
+     "t-ming",
+     "d-tang"
+    ],
+    "sentenceFillIds": [
+     "sf5",
+     "sf6",
+     "sf7",
+     "sf8"
+    ],
+    "transferIds": [
+     "tr3",
+     "tr4"
+    ],
+    "explainClipIds": [
+     "ch.explain.u7-l21.A",
+     "ch.explain.rad.口字旁.B",
+     "ch.explain.rad.三点水.B",
+     "ch.explain.rad.女字旁.B",
+     "ch.explain.u7.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "哩",
+    "dictationMissing": "妙奏琴柔感充威器汇鸣塘",
+    "cardNotInTextbook": ""
+   }
+  },
+  "22": {
+   "title": "读不完的大书",
+   "unit": 7,
+   "textbook": {
+    "pages": "P89–90",
+    "shiziBiao": "麻旋序贞姿笋超凡俗奥秘",
+    "xieziBiao": "虾昆仅序荣枯姿态刺梨部奥秘",
+    "ciyuBiao": [
+     "昆虫",
+     "万物",
+     "沉思",
+     "搬家",
+     "井然有序",
+     "精神",
+     "植物",
+     "千姿百态",
+     "鲜美",
+     "池塘",
+     "秋高气爽",
+     "倒映",
+     "游玩",
+     "画册",
+     "无穷",
+     "奥秘",
+     "无尽"
+    ],
+    "afterClass": "朗读感受自然的乐趣；说写了哪些「好玩的东西」；读句子体会生动语言并找类似语句；交流读到了什么"
+   },
+   "product": {
+    "learnLessonId": "u7-l22",
+    "charCards": "麻旋序贝姿萝超凡俗奥",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "xuan",
+     "su"
+    ],
+    "radicalIds": [
+     "c-luo",
+     "c-xia"
+    ],
+    "fallingIds": [
+     "d-luo",
+     "g22-t-ku",
+     "g22-t-li",
+     "g22-d-xia",
+     "g22-d-su",
+     "g22-d-bu"
+    ],
+    "sentenceFillIds": [
+     "sf9",
+     "sf10"
+    ],
+    "transferIds": [
+     "tr5",
+     "tr6"
+    ],
+    "explainClipIds": [
+     "ch.explain.u7-l22.A",
+     "ch.explain.rad.贝字旁.B",
+     "ch.explain.rad.广字旁.B",
+     "ch.explain.u7.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "贞笋秘",
+    "dictationMissing": "虾昆仅序荣枯姿态刺梨部奥秘",
+    "cardNotInTextbook": "贝萝"
+   }
+  },
+  "g7": {
+   "title": null,
+   "unit": 7,
+   "textbook": {
+    "pages": "语文园地识字加油站",
+    "shiziBiao": "螺螃蟹鲤鲫鲨",
+    "xieziBiao": "螺螃蟹鲤鲫鲨",
+    "ciyuBiao": [
+     "田螺",
+     "螃蟹",
+     "鲤鱼",
+     "鲫鱼",
+     "鲨鱼"
+    ],
+    "afterClass": ""
+   },
+   "product": {
+    "learnLessonId": null,
+    "charCards": "",
+    "dictationWriteChars": ""
+   },
+   "gaps": {
+    "shiziMissingCard": "螺螃蟹鲤鲫鲨",
+    "dictationMissing": "螺螃蟹鲤鲫鲨",
+    "cardNotInTextbook": ""
+   }
+  },
+  "23": {
+   "title": "司马光",
+   "unit": 8,
+   "textbook": {
+    "pages": "P96",
+    "shiziBiao": "司皆弃",
+    "xieziBiao": "司登跌皆弃持击",
+    "ciyuBiao": [],
+    "afterClass": "（文言）读准字音、把握停顿；背诵；借注释用自己的话讲故事；说这篇课文语言与其他课文的不同"
+   },
+   "product": {
+    "learnLessonId": "u8-l23",
+    "charCards": "司皆弃登跌持击",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "si",
+     "jie",
+     "qi"
+    ],
+    "radicalIds": [
+     "c-start-chi",
+     "c-jie"
+    ],
+    "fallingIds": [
+     "t-chi"
+    ],
+    "sentenceFillIds": [
+     "sf1",
+     "sf2"
+    ],
+    "transferIds": [
+     "tr1",
+     "tr2"
+    ],
+    "explainClipIds": [
+     "ch.explain.u8-l23.A",
+     "ch.explain.rad.口字旁.B",
+     "ch.explain.u8.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "",
+    "dictationMissing": "司登跌皆弃持击",
+    "cardNotInTextbook": ""
+   }
+  },
+  "24": {
+   "title": "一定要争气",
+   "unit": 8,
+   "textbook": {
+    "pages": "P97–99",
+    "shiziBiao": "裕差均资欧洲授项验构耐励",
+    "xieziBiao": "念差考试均退努单留度奋",
+    "ciyuBiao": [
+     "生物",
+     "从事",
+     "成就",
+     "学期",
+     "考试",
+     "平均",
+     "再三",
+     "同意",
+     "难得",
+     "值班",
+     "努力",
+     "满分",
+     "国家",
+     "地位",
+     "环节",
+     "难度",
+     "刻苦",
+     "兴奋"
+    ],
+    "afterClass": "默读，找童第周在什么情况下想到「一定要争气」、怎样争气；读加点词句体会品质"
+   },
+   "product": {
+    "learnLessonId": "u8-l24",
+    "charCards": "差均资欧洲授项验耐励",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "yu",
+     "ou",
+     "zhou",
+     "li"
+    ],
+    "radicalIds": [
+     "c-shou",
+     "c-zhou"
+    ],
+    "fallingIds": [
+     "t-shou",
+     "d-zhou"
+    ],
+    "sentenceFillIds": [
+     "sf3",
+     "sf4",
+     "sf5"
+    ],
+    "transferIds": [
+     "tr3",
+     "tr7"
+    ],
+    "explainClipIds": [
+     "ch.explain.u8-l24.A",
+     "ch.explain.rad.贝字旁.B",
+     "ch.explain.u8.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "裕构",
+    "dictationMissing": "念差考试均退努单留度奋",
+    "cardNotInTextbook": ""
+   }
+  },
+  "25": {
+   "title": "手术台就是阵地",
+   "unit": 8,
+   "textbook": {
+    "pages": "P100–102",
+    "shiziBiao": "棒大血硝危险势瓦帘担迅速夺秒",
+    "xieziBiao": "棒伤陆血取盘匆医迅速夺秒",
+    "ciyuBiao": [
+     "手术台",
+     "阵地",
+     "战斗",
+     "打响",
+     "当头一棒",
+     "伤员",
+     "陆续",
+     "血丝",
+     "匆匆",
+     "医生",
+     "转告",
+     "赶忙",
+     "迅速",
+     "争分夺秒",
+     "连续"
+    ],
+    "afterClass": "默读，体会战斗激烈，说对「手术台就是阵地」的理解；用什么方法理解加点词；找描写白求恩的语句交流"
+   },
+   "product": {
+    "learnLessonId": "u8-l25",
+    "charCards": "棒伤陆血取盘匆医迅速",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "bang",
+     "xun",
+     "miao"
+    ],
+    "radicalIds": [
+     "c-shang",
+     "c-pan"
+    ],
+    "fallingIds": [
+     "g25-t-xun",
+     "g25-t-su",
+     "g25-d-bang",
+     "g25-d-shang",
+     "g25-d-miao"
+    ],
+    "sentenceFillIds": [
+     "sf6",
+     "sf7"
+    ],
+    "transferIds": [
+     "tr4",
+     "tr5"
+    ],
+    "explainClipIds": [
+     "ch.explain.u8-l25.A",
+     "ch.explain.rad.单人旁.B",
+     "ch.explain.rad.木字旁.B",
+     "ch.explain.rad.左耳旁.B",
+     "ch.explain.u8.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "大硝危险势瓦帘担夺秒",
+    "dictationMissing": "棒伤陆血取盘匆医迅速夺秒",
+    "cardNotInTextbook": ""
+   }
+  },
+  "26": {
+   "title": "一个粗瓷大碗",
+   "unit": 8,
+   "textbook": {
+    "pages": "P103–104*",
+    "shiziBiao": "瓷赵抗束缸还顿灶沾禁锅侦",
+    "xieziBiao": "",
+    "ciyuBiao": [],
+    "afterClass": "带着问题默读，和同学说一说"
+   },
+   "product": {
+    "learnLessonId": "u8-l26",
+    "charCards": "瓷赵抗束缸顿灶沾锅债",
+    "dictationWriteChars": "",
+    "matchIds": [
+     "ci",
+     "kang"
+    ],
+    "radicalIds": [
+     "c-kang",
+     "c-zhan",
+     "c-zao"
+    ],
+    "fallingIds": [
+     "t-kang",
+     "d-zhan",
+     "d-zao",
+     "d-guo"
+    ],
+    "sentenceFillIds": [
+     "sf8",
+     "sf9",
+     "sf10"
+    ],
+    "transferIds": [
+     "tr6",
+     "tr8"
+    ],
+    "explainClipIds": [
+     "ch.explain.u8-l26.A",
+     "ch.explain.rad.提手旁.B",
+     "ch.explain.rad.木字旁.B",
+     "ch.explain.u8.C"
+    ]
+   },
+   "gaps": {
+    "shiziMissingCard": "还禁侦",
+    "dictationMissing": "",
+    "cardNotInTextbook": "债"
+   }
+  },
+  "g8": {
+   "title": null,
+   "unit": 8,
+   "textbook": {
+    "pages": "语文园地识字加油站",
+    "shiziBiao": "睁眨瞪瞅怒眶呆睹",
+    "xieziBiao": "睁眨瞪瞅怒眶呆睹",
+    "ciyuBiao": [
+     "怒目圆睁",
+     "眨眼",
+     "眼眶",
+     "目瞪口呆",
+     "耳闻目睹"
+    ],
+    "afterClass": ""
+   },
+   "product": {
+    "learnLessonId": null,
+    "charCards": "",
+    "dictationWriteChars": ""
+   },
+   "gaps": {
+    "shiziMissingCard": "睁眨瞪瞅怒眶呆睹",
+    "dictationMissing": "睁眨瞪瞅怒眶呆睹",
+    "cardNotInTextbook": ""
+   }
+  }
+ }
+}
