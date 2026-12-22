@@ -7,6 +7,8 @@ import 'package:shared/widgets/widgets.dart' show LxEmptyState;
 import '../ch01_observation.dart';
 import '../ch01_observation_page.dart';
 import '../ch02_pitch_observation_page.dart';
+import '../ch03_melting_observation.dart';
+import '../ch03_melting_observation_page.dart';
 import '../core/physics_assets.dart';
 
 const Set<String> kLearnSimPageKinds = {
@@ -17,7 +19,7 @@ const Set<String> kLearnSimPageKinds = {
 };
 
 /// 已有只读嵌入实现的 pageKind；其余登记项必须标 placeholder，随实现递减。
-const Set<String> kLearnSimImplemented = {'ch01_observation', 'ch02_pitch'};
+const Set<String> kLearnSimImplemented = {'ch01_observation', 'ch02_pitch', 'ch03_melting'};
 
 const List<String> learnSimTextKeys = ['simPlaceholder', 'simLoadFailed'];
 
@@ -137,6 +139,11 @@ class _LearnSimLoader extends StatelessWidget {
           key: Key('learn-sim-$simId'),
           child: e.pageKind == 'ch02_pitch'
               ? const Ch02PitchObservationPage(embedded: true)
+              : e.pageKind == 'ch03_melting'
+              ? _EmbeddedMelting(
+                  file: e.dataFile,
+                  failText: reg.texts['simLoadFailed']!,
+                )
               : _EmbeddedObservation(
                   file: e.dataFile,
                   failText: reg.texts['simLoadFailed']!,
@@ -163,6 +170,34 @@ class _EmbeddedObservation extends StatelessWidget {
         if (d == null) return const Center(child: CircularProgressIndicator());
         return Ch01ObservationPage(
           scenario: d.$1.first,
+          ui: d.$2,
+          embedded: true,
+        );
+      },
+    );
+  }
+}
+
+class _EmbeddedMelting extends StatelessWidget {
+  const _EmbeddedMelting({required this.file, required this.failText});
+  final String file;
+  final String failText;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<(List<MeltCurve>, Map<String, dynamic>)>(
+      future: loadPhysicsString(physicsData(file)).then(
+        (s) => (
+          parseMeltCurves(s),
+          (jsonDecode(s) as Map<String, dynamic>)['ui'] as Map<String, dynamic>,
+        ),
+      ),
+      builder: (context, snap) {
+        if (snap.hasError) return LxEmptyState(message: failText);
+        final d = snap.data;
+        if (d == null) return const Center(child: CircularProgressIndicator());
+        return Ch03MeltingObservationPage(
+          curve: d.$1.first,
           ui: d.$2,
           embedded: true,
         );
