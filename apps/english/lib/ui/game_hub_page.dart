@@ -12,6 +12,7 @@ import 'dialogue_branch_page.dart';
 import 'frog_pond_game_page.dart';
 import 'gate_page.dart';
 import 'guess_game_page.dart';
+import 'listen_place_page.dart';
 import 'sentence_blocks_page.dart';
 import 'word_drag_page.dart';
 import 'word_uno_page.dart';
@@ -115,6 +116,12 @@ class _GameHubPageState extends State<GameHubPage> {
         desc: '把词块拖成一整句，拼对听整句朗读，顺序错了句子读不通。',
         icon: Icons.view_module,
         page: SentenceBlocksPage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '听音摆放',
+        desc: '听指令，把物品拖到场景里的对应位置，摆错了可以重摆。',
+        icon: Icons.touch_app,
+        page: ListenPlacePage(assetPath: assetPath),
       ),
       _Game(
         title: '青蛙吃虫',
