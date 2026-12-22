@@ -1,5 +1,6 @@
 // 学习关播放（PH-IN-15）：一屏一件事，可暂停重看；小检查答错只重放对应屏，不出失败画面。
 import '../core/physics_assets.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/explain/explain.dart';
 import 'package:shared/explain/explain_player.dart';
@@ -81,11 +82,13 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
     super.initState();
     _tx = widget.texts;
     if (_tx == null) {
-      loadLearnTexts().then((t) {
-        if (mounted) setState(() => _tx = t);
-      }).catchError((Object e) {
-        if (mounted) setState(() => _txError = e);
-      });
+      loadLearnTexts()
+          .then((t) {
+            if (mounted) setState(() => _tx = t);
+          })
+          .catchError((Object e) {
+            if (mounted) setState(() => _txError = e);
+          });
     }
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeFinish());
   }
@@ -116,75 +119,71 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
       title: tx.fill('lessonTitle', {'title': widget.title}),
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 840),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              tx.fill('progress', {'n': _i + 1, 'total': total}),
+              key: const Key('learn-progress'),
+            ),
+            const SizedBox(height: 12),
+            if (_i == 0 && widget.lesson.goal != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  widget.lesson.goal!,
+                  key: const Key('learn-goal'),
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            if (_replayHint)
+              Text(tx['replayHint'], key: const Key('learn-replay-hint')),
+            if (_i == 0 && widget.explain != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: SizedBox(
+                  height: 300,
+                  child: ExplainPlayer(
+                    key: const Key('learn-explain'),
+                    lesson: widget.explain!,
+                    backendFactory:
+                        widget.explainBackendFactory ??
+                        VideoPlayerStoryFilmBackend.new,
+                  ),
+                ),
+              ),
+            Expanded(child: SingleChildScrollView(child: _body(s, tx))),
+            Row(
               children: [
-                Text(
-                  tx.fill('progress', {'n': _i + 1, 'total': total}),
-                  key: const Key('learn-progress'),
+                LxButton.secondary(
+                  key: const Key('learn-prev'),
+                  onPressed: _i > 0 ? () => _go(_i - 1) : null,
+                  label: tx['prev'],
+                  expand: false,
                 ),
-                const SizedBox(height: 12),
-                if (_i == 0 && widget.lesson.goal != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: Text(
-                      widget.lesson.goal!,
-                      key: const Key('learn-goal'),
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                const Spacer(),
+                if (isLast)
+                  LxButton.primary(
+                    key: const Key('learn-done'),
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    label: tx['done'],
+                    expand: false,
+                  )
+                else if (!checkOpen)
+                  LxButton.primary(
+                    key: const Key('learn-next'),
+                    onPressed: () => _go(_i + 1),
+                    label: tx['next'],
+                    expand: false,
                   ),
-                if (_replayHint)
-                  Text(tx['replayHint'], key: const Key('learn-replay-hint')),
-                if (_i == 0 && widget.explain != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: SizedBox(
-                      height: 300,
-                      child: ExplainPlayer(
-                        key: const Key('learn-explain'),
-                        lesson: widget.explain!,
-                        backendFactory: widget.explainBackendFactory ??
-                            VideoPlayerStoryFilmBackend.new,
-                      ),
-                    ),
-                  ),
-                Expanded(child: SingleChildScrollView(child: _body(s, tx))),
-                Row(
-                  children: [
-                    LxButton.secondary(
-                      key: const Key('learn-prev'),
-                      onPressed: _i > 0 ? () => _go(_i - 1) : null,
-                      label: tx['prev'],
-                      expand: false,
-                    ),
-                    const Spacer(),
-                    if (isLast)
-                      LxButton.primary(
-                        key: const Key('learn-done'),
-                        onPressed: () => Navigator.of(context).maybePop(),
-                        label: tx['done'],
-                        expand: false,
-                      )
-                    else if (!checkOpen)
-                      LxButton.primary(
-                        key: const Key('learn-next'),
-                        onPressed: () => _go(_i + 1),
-                        label: tx['next'],
-                        expand: false,
-                      ),
-                  ],
-                ),
               ],
             ),
-          ),
+          ],
         ),
       ),
     );
@@ -268,9 +267,9 @@ class _LearnLessonPageState extends State<LearnLessonPage> {
               const SizedBox(height: 16),
               LxButton.primary(
                 key: const Key('learn-open-sim'),
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => b(id)),
-                ),
+                onPressed: () =>
+                    Navigator.of(context)
+                        .push(MaterialPageRoute<void>(builder: (_) => b(id))),
                 label: tx['trySim'],
               ),
             ] else if (id != null) ...[
