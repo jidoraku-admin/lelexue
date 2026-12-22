@@ -4,12 +4,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'support/unlocked_storage.dart';
 import 'package:lelexue_physics/choice_level_page.dart';
 import 'package:lelexue_physics/data/choice_level.dart';
-import 'package:lelexue_physics/entry.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/core/core.dart';
 
 const _loader = ChoiceLevelLoader();
 
@@ -39,16 +36,6 @@ String _level({Object? answer = 1, List<String>? options, String type = 'choice'
         },
       ],
     });
-
-Widget _entry() => MaterialApp(
-      home: buildSubjectEntry(
-        userId: UserId('test-student'),
-        storage: unlockedPhysicsStorage(UserId('test-student')),
-        subject: SubjectCode.physics,
-        learnData: Future.value(const {}),
-        onExit: () {},
-      ),
-    );
 
 void main() {
   group('登记表与全部关卡文件（新增数据文件会自动纳入本检查）', () {
@@ -117,13 +104,14 @@ void main() {
   });
 
   group('页面', () {
-    testWidgets('入口按登记表显示数据关卡，进入后答对第一题', (tester) async {
-      await tester.pumpWidget(_entry());
-      await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(find.text('第二章 概念关：声音的产生与传播'), 100);
-      await tester.ensureVisible(find.text('第二章 概念关：声音的产生与传播'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('第二章 概念关：声音的产生与传播'));
+    testWidgets('按登记表加载数据关卡，打开后答对第一题', (tester) async {
+      // PH-IN-43：第二章入口已改接重做游戏，原独立选择关入口隐藏，页面直接打开。
+      final index = _loader.parseIndex(
+          File('assets/pep/g8a/data/levels.json').readAsStringSync());
+      final entry = index.firstWhere((e) => e.id == 'ch02-sound-concept');
+      final level = _loader.parseLevel(File(entry.asset).readAsStringSync());
+      await tester.pumpWidget(MaterialApp(
+          home: ChoiceLevelPage(lampTexts: testLampTexts, level: level)));
       await tester.pumpAndSettle();
       expect(find.byType(ChoiceLevelPage), findsOneWidget);
       expect(find.textContaining('第 1 / 5 题'), findsOneWidget);
