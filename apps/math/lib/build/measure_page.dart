@@ -1,0 +1,321 @@
+// 第 3 单元 R3b「天平称重」练习页（MA-61）。
+// 物体放左盘，学生把砝码拖到右盘（点一下也行），天平随砝码增减当场倾斜；平衡后点「称好了」。
+// 无倒计时、无排名、答错不扣分；反馈只说「重了／轻了」，不给物体质量与换算结果。
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../layout/math_layout.dart';
+import '../mastery/mastery_tracker.dart';
+import 'measure_judge.dart';
+
+/// 答错提示：只说方向。
+String massFeedback(MassItem item, List<int> weights) {
+  if (weights.isEmpty) return '先放几块砝码试试吧。';
+  if (weights.any((w) => !item.weightSteps.contains(w))) {
+    return '这一题的砝码不能这样选哦。';
+  }
+  final r = judgeMass(item, weights);
+  if (r.correct) return '平衡啦！这一次称得正好。';
+  if (weights.length > measureMaxPieces) return '托盘放不下这么多砝码，换大一点的砝码试试。';
+  return r.tilt == BalanceTilt.objectHeavier
+      ? '物体还重一些，砝码轻了，再加一点。'
+      : '砝码重了，物体比它轻，拿下一点。';
+}
+
+class MassPracticeLoader extends StatelessWidget {
+  const MassPracticeLoader({
+    super.key,
+    required this.loadSource,
+    this.onMasteryDrafts,
+    this.onBackToLearn,
+  });
+
+  final Future<String> Function() loadSource;
+  final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+  final VoidCallback? onBackToLearn;
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<String>(
+      future: loadSource(),
+      builder: (context, snap) {
+        if (snap.hasError) {
+          return mathLoadFrame(
+            context,
+            const Center(
+              key: Key('measure-load-error'),
+              child: Text('这组题暂时打不开，先去做别的题吧。'),
+            ),
+          );
+        }
+        if (!snap.hasData) {
+          return mathLoadFrame(
+            context,
+            const Center(
+              child: LxSkeleton(delay: Duration.zero, height: 120, width: 240),
+            ),
+          );
+        }
+        return MassPracticePage(
+          items: parseMassItems(snap.data!),
+          groupSize: parseMassGroupSize(snap.data!),
+          onMasteryDrafts: onMasteryDrafts,
+          onBackToLearn: onBackToLearn,
+        );
+      },
+    );
+  }
+}
+
+class MassPracticePage extends StatefulWidget {
+  const MassPracticePage({
+    super.key,
+    required this.items,
+    this.groupSize = measureDefaultGroupSize,
+    this.tracker,
+    this.onMasteryDrafts,
+    this.onBackToLearn,
+  });
+
+  final List<MassItem> items;
+  final int groupSize;
+  final MasteryTracker? tracker;
+  final void Function(List<MasteryDraft> drafts)? onMasteryDrafts;
+
+  /// 答错时「回去看讲解」的入口（不累七条第 5 条）。
+  final VoidCallback? onBackToLearn;
+
+  @override
+  State<MassPracticePage> createState() => _MassPracticePageState();
+}
+
+class _MassPracticePageState extends State<MassPracticePage> {
+  late final MasteryTracker _tracker = widget.tracker ?? MasteryTracker();
+  int _index = 0;
+  bool _recorded = false;
+  bool _solved = false;
+  bool _checked = false;
+  String? _feedback;
+  final List<int> _pan = [];
+
+  int get _count => widget.items.length < widget.groupSize
+      ? widget.items.length
+      : widget.groupSize;
+  MassItem get _item => widget.items[_index];
+
+  void _add(int g) {
+    if (_solved || _pan.length >= measureMaxPieces) return;
+    setState(() {
+      _pan.add(g);
+      _checked = false;
+      _feedback = null;
+    });
+  }
+
+  void _removeAt(int i) {
+    if (_solved) return;
+    setState(() {
+      _pan.removeAt(i);
+      _checked = false;
+      _feedback = null;
+    });
+  }
+
+  void _check() {
+    final item = _item;
+    final r = judgeMass(item, _pan);
+    if (_pan.isNotEmpty && !_recorded) {
+      _recorded = true;
+      _tracker.record(item.knowledgePointId, r.correct);
+      final drafts = _tracker.takeNewDrafts();
+      if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
+    }
+    setState(() {
+      _checked = _pan.isNotEmpty;
+      _solved = r.correct;
+      _feedback = massFeedback(item, _pan);
+    });
+  }
+
+  void _next() {
+    setState(() {
+      _index++;
+      _recorded = false;
+      _solved = false;
+      _checked = false;
+      _feedback = null;
+      _pan.clear();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_index >= _count) {
+      return Center(
+        child: LxCard(
+          key: const Key('measure-rest'),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '这一组做完啦！答对 ${_tracker.totalCorrect} / ${_tracker.totalAttempts} 题',
+                key: const Key('measure-summary'),
+              ),
+              const SizedBox(height: 8),
+              const Text('视视：站起来动一动，让眼睛休息一下吧。进度已经记好了，想继续随时回来。'),
+            ],
+          ),
+        ),
+      );
+    }
+    final item = _item;
+    final tilt = judgeMass(item, _pan).tilt;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        children: [
+          Text('第 ${_index + 1} / $_count 题', key: const Key('measure-progress')),
+          const SizedBox(height: 8),
+          Text(
+            item.prompt,
+            key: const Key('measure-prompt'),
+            style: const TextStyle(fontSize: 20),
+          ),
+          const SizedBox(height: 12),
+          _balance(item, tilt),
+          const SizedBox(height: 12),
+          const Text('砝码：拖进右盘，或点一下放进去'),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            alignment: WrapAlignment.center,
+            children: [
+              for (final g in item.weightSteps) _weightChip(g, enabled: !_solved),
+            ],
+          ),
+          if (_feedback != null) ...[
+            const SizedBox(height: 8),
+            Text(_feedback!, key: const Key('measure-feedback')),
+            if (!_solved && _checked && item.hint != null)
+              Text('视视提示：${item.hint}', key: const Key('measure-hint')),
+            if (!_solved && _checked && widget.onBackToLearn != null)
+              LxButton.secondary(
+                key: const Key('measure-learn'),
+                label: '回去看讲解',
+                onPressed: widget.onBackToLearn,
+              ),
+          ],
+          const SizedBox(height: 12),
+          if (_solved)
+            LxButton.primary(
+              key: const Key('measure-next'),
+              onPressed: _next,
+              label: _index + 1 < _count ? '下一题' : '完成',
+            )
+          else
+            Row(
+              children: [
+                Expanded(
+                  child: LxButton.secondary(
+                    key: const Key('measure-clear'),
+                    label: '清空右盘',
+                    onPressed: () => setState(() {
+                      _pan.clear();
+                      _checked = false;
+                      _feedback = null;
+                    }),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: LxButton.primary(
+                    key: const Key('measure-check'),
+                    label: '称好了',
+                    onPressed: _check,
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _balance(MassItem item, BalanceTilt tilt) {
+    final angle = switch (tilt) {
+      BalanceTilt.level => 0.0,
+      BalanceTilt.objectHeavier => -0.12,
+      BalanceTilt.weightsHeavier => 0.12,
+    };
+    final left = Column(
+      children: [
+        LxCard(
+          key: const Key('measure-object'),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Text(item.objectName),
+        ),
+        const Text('左盘'),
+      ],
+    );
+    final right = DragTarget<int>(
+      onWillAcceptWithDetails: (d) => !_solved && _pan.length < measureMaxPieces,
+      onAcceptWithDetails: (d) => _add(d.data),
+      builder: (context, candidate, rejected) => LxCard(
+        key: const Key('measure-pan'),
+        outlineColor: candidate.isNotEmpty ? LxColors.brandAccent : null,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 140, minHeight: 56),
+          child: Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            alignment: WrapAlignment.center,
+            children: [
+              if (_pan.isEmpty) const Text('右盘：空'),
+              for (var i = 0; i < _pan.length; i++)
+                GestureDetector(
+                  key: Key('measure-pan-$i'),
+                  onTap: () => _removeAt(i),
+                  child: LxCard(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 6,
+                    ),
+                    child: Text(massLabel(_pan[i])),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    return Transform.rotate(
+      key: const Key('measure-beam'),
+      angle: angle * math.pi / 2,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [left, right],
+      ),
+    );
+  }
+
+  Widget _weightChip(int g, {required bool enabled}) {
+    final chip = LxCard(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      color: enabled ? LxColors.explainBg : LxColors.background,
+      child: Text(massLabel(g), style: const TextStyle(fontSize: 18)),
+    );
+    if (!enabled) return KeyedSubtree(key: Key('measure-weight-$g'), child: chip);
+    return Draggable<int>(
+      key: Key('measure-weight-$g'),
+      data: g,
+      affinity: Axis.vertical,
+      feedback: Material(type: MaterialType.transparency, child: chip),
+      childWhenDragging: Opacity(opacity: 0.4, child: chip),
+      child: GestureDetector(onTap: () => _add(g), child: chip),
+    );
+  }
+}

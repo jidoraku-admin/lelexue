@@ -1,0 +1,17 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build，variant=measure_mass",
+    "subject": "math",
+    "unit": "第 3 单元 质量（克和千克）",
+    "note": "MA-61 R3b 天平称重；质量一律以克存，砝码档位以克存；原创；status=draft"
+  },
+  "groupSize": 5,
+  "items": [
+    {"id": "math.g3.v1.u03.m001", "itemType": "math.build", "variant": "measure_mass", "knowledgePoint": "math.g3.v1.u03.k008", "prompt": "把一袋盐称出来：用砝码让天平平衡。", "objectName": "一袋盐", "objectG": 500, "weightSteps": [100, 200, 500], "hint": "先试试大的砝码，再用小的补。"},
+    {"id": "math.g3.v1.u03.m002", "itemType": "math.build", "variant": "measure_mass", "knowledgePoint": "math.g3.v1.u03.k008", "prompt": "一个鸡蛋放左盘，右盘放砝码，让天平平衡。", "objectName": "一个鸡蛋", "objectG": 50, "weightSteps": [10, 20, 50], "hint": "砝码都是克，想想几块加起来。"},
+    {"id": "math.g3.v1.u03.m003", "itemType": "math.build", "variant": "measure_mass", "knowledgePoint": "math.g3.v1.u03.k008", "prompt": "这袋大米正好 1 千克。试试只用 100 克的砝码，再试试换成 1 千克的砝码。", "objectName": "一袋大米", "objectG": 1000, "weightSteps": [100, 500, 1000], "hint": "1 千克和多少个 100 克一样重？"},
+    {"id": "math.g3.v1.u03.m004", "itemType": "math.build", "variant": "measure_mass", "knowledgePoint": "math.g3.v1.u03.k008", "prompt": "两袋面粉放左盘，用千克砝码和克砝码称平。", "objectName": "两袋面粉", "objectG": 2500, "weightSteps": [500, 1000, 2000], "hint": "整千克的先放，剩下的再补。"},
+    {"id": "math.g3.v1.u03.m005", "itemType": "math.build", "variant": "measure_mass", "knowledgePoint": "math.g3.v1.u03.k008", "prompt": "一本书放左盘，用砝码称平。", "objectName": "一本书", "objectG": 350, "weightSteps": [50, 100, 200], "hint": "大的先放，再补小的。"},
+    {"id": "math.g3.v1.u03.m006", "itemType": "math.build", "variant": "measure_mass", "knowledgePoint": "math.g3.v1.u03.k008", "prompt": "估一估：一个苹果大约多重？放砝码让天平差不多平衡就行。", "objectName": "一个苹果", "objectG": 200, "weightSteps": [100, 500], "tolerance": 100, "hint": "苹果比 500 克轻不少，用 100 克试试。"}
+  ]
+}
