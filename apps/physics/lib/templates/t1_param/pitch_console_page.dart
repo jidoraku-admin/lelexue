@@ -1,0 +1,355 @@
+// R5 调音台页面（PH-IN-39，依 round2/briefs/r5-pitch-console.md）。
+// 玩法：拖频率、振幅两个滑杆，正弦波实时流动；调到目标点「对上了」。
+// 无倒计时、无扣分；错了只说原因，可再试；连错 2 次放宽判定。
+// 声音：本版不发声（brief 的音阶音频待私有库合成后接入，现为静音退化）。原创内容，自绘。
+import 'dart:math' as math;
+
+import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/widgets/widgets.dart';
+
+import '../../core/physics_assets.dart';
+import '../template_common.dart';
+import 't1_pitch.dart';
+
+class PitchConsolePage extends StatefulWidget {
+  const PitchConsolePage({
+    super.key,
+    this.sceneId,
+    this.mode = TemplateMode.practice,
+    this.onDone,
+    this.source,
+  });
+
+  final String? sceneId;
+  final TemplateMode mode;
+  final TemplateDone? onDone;
+
+  /// 测试可直接注入 JSON 文本；为空则读取资源文件。
+  final String? source;
+
+  @override
+  State<PitchConsolePage> createState() => _PitchConsolePageState();
+}
+
+class _PitchConsolePageState extends State<PitchConsolePage>
+    with SingleTickerProviderStateMixin {
+  PitchConsoleData? _data;
+  Object? _error;
+  final Set<String> _played = {};
+  PitchScene? _scene;
+  double _freq = 0;
+  double _amp = 0;
+  int _misses = 0;
+  int _hits = 0;
+  bool _solved = false;
+  bool _finished = false;
+  bool _playing = true;
+  String? _tip;
+  late final Ticker _ticker;
+  double _phase = 0;
+
+  bool get _readOnly => widget.mode == TemplateMode.readOnly;
+
+  @override
+  void initState() {
+    super.initState();
+    // 波形流动只用于显示，循环、不累计、可暂停。
+    _ticker = createTicker((e) {
+      if (mounted) setState(() => _phase = e.inMilliseconds / 1000.0);
+    })..start();
+    if (widget.source != null) {
+      _init(parsePitchConsoleData(widget.source!));
+    } else {
+      loadPhysicsString(physicsData('pitch_console.json'))
+          .then((s) {
+            if (mounted) setState(() => _init(parsePitchConsoleData(s)));
+          })
+          .catchError((Object e) {
+            if (mounted) setState(() => _error = e);
+          });
+    }
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    super.dispose();
+  }
+
+  void _init(PitchConsoleData d) {
+    _data = d;
+    final id = widget.sceneId;
+    _enter(
+      id == null
+          ? d.scenes.first
+          : d.scenes.firstWhere(
+              (s) => s.id == id,
+              orElse: () => d.scenes.first,
+            ),
+    );
+  }
+
+  void _enter(PitchScene s) {
+    _scene = s;
+    _freq = s.startFreq;
+    _amp = s.startAmp;
+    _misses = 0;
+    _solved = false;
+    _tip = null;
+  }
+
+  void _togglePlay() {
+    setState(() {
+      _playing = !_playing;
+      _ticker.muted = !_playing;
+    });
+  }
+
+  double get _widen => _misses >= 2 ? 1.5 : 1;
+
+  void _submit() {
+    final d = _data!;
+    final s = _scene!;
+    if (pitchSceneHit(s, _freq, _amp, widen: _widen)) {
+      setState(() {
+        _solved = true;
+        _hits++;
+        _tip = null;
+        _played.add(s.id);
+      });
+      widget.onDone?.call(
+        TemplateResult(
+          templateId: 't1',
+          sceneId: s.id,
+          hit: true,
+          misses: _misses,
+        ),
+      );
+      return;
+    }
+    final changed = changedWhat(s.startFreq, s.startAmp, _freq, _amp);
+    String tip;
+    if (changed == 'none') {
+      tip = d.text('tipNone');
+    } else if (s.goal == 'pitch' && changed == 'loudness') {
+      tip = d.text('tipPitchOnlyLoud');
+    } else if (s.goal == 'loudness' && changed == 'pitch') {
+      tip = d.text('tipLoudOnlyPitch');
+    } else {
+      tip = d.text('tipOff');
+    }
+    final misses = _misses + 1;
+    setState(() {
+      _misses = misses;
+      _tip = tip + (misses >= 2 ? d.text('tipLowered') : '');
+    });
+  }
+
+  void _next() {
+    final d = _data!;
+    if (widget.sceneId != null || _hits >= d.groupSize) {
+      setState(() => _finished = true);
+      return;
+    }
+    final left = d.scenes.where((s) => !_played.contains(s.id)).toList();
+    if (left.isEmpty) {
+      setState(() => _finished = true);
+      return;
+    }
+    setState(() => _enter(left.first));
+  }
+
+  void _again() {
+    final d = _data!;
+    setState(() {
+      _played.clear();
+      _hits = 0;
+      _finished = false;
+      _enter(d.scenes.first);
+    });
+  }
+
+  String _goalText(PitchConsoleData d, PitchScene s) {
+    final args = <String, Object>{
+      'f': s.targetFreq.round(),
+      'lo': (s.ampLo * 100).round(),
+      'hi': (s.ampHi * 100).round(),
+    };
+    return d.text(
+      const {
+        'pitch': 'goalPitch',
+        'loudness': 'goalLoudness',
+        'both': 'goalBoth',
+      }[s.goal]!,
+      args,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final d = _data;
+    if (d == null) {
+      return LessonScaffold(
+        subject: 'physics',
+        title: '',
+        phase: 1,
+        onClose: () => Navigator.of(context).maybePop(),
+        body: Center(
+          child: _error != null
+              ? const LxEmptyState(message: '题目暂时没有加载出来，请稍后再试。')
+              : const CircularProgressIndicator(),
+        ),
+      );
+    }
+    final s = _scene!;
+    final tierKey = const ['tierBasic', 'tierStandard', 'tierAdvanced'][s.tier];
+    return LessonScaffold(
+      subject: 'physics',
+      title: d.text('pageTitle'),
+      phase: 1,
+      onClose: () => Navigator.of(context).maybePop(),
+      body: _finished
+          ? ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                Text(
+                  d.text('finished', {'n': _hits}),
+                  key: const Key('pitch-finished'),
+                ),
+                const SizedBox(height: 12),
+                LxButton.primary(
+                  key: const Key('pitch-again'),
+                  label: d.text('again'),
+                  onPressed: _again,
+                ),
+              ],
+            )
+          : ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                Text(d.text('goal')),
+                Text(d.text(tierKey), key: const Key('pitch-tier')),
+                if (!_readOnly)
+                  Text(_goalText(d, s), key: const Key('pitch-target')),
+                const SizedBox(height: 8),
+                CustomPaint(
+                  key: const Key('pitch-wave'),
+                  size: const Size(double.infinity, 120),
+                  painter: PitchWavePainter(
+                    freq: _freq,
+                    amp: _amp,
+                    phase: _phase,
+                    ink: Theme.of(context).colorScheme.onSurface,
+                    accent: Theme.of(context).colorScheme.primary,
+                  ),
+                ),
+                LxButton.secondary(
+                  key: const Key('pitch-pause'),
+                  label: d.text(_playing ? 'pause' : 'resume'),
+                  expand: false,
+                  onPressed: _togglePlay,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  d.text('freqLabel', {'v': _freq.round()}),
+                  key: const Key('pitch-freq-readout'),
+                ),
+                Slider(
+                  key: const Key('pitch-freq'),
+                  min: s.freqMin,
+                  max: s.freqMax,
+                  value: _freq.clamp(s.freqMin, s.freqMax),
+                  onChanged: _solved ? null : (v) => setState(() => _freq = v),
+                ),
+                Text(
+                  d.text('ampLabel', {'p': (_amp * 100).round()}),
+                  key: const Key('pitch-amp-readout'),
+                ),
+                Slider(
+                  key: const Key('pitch-amp'),
+                  min: 0,
+                  max: 1,
+                  value: _amp.clamp(0.0, 1.0),
+                  onChanged: _solved ? null : (v) => setState(() => _amp = v),
+                ),
+                const SizedBox(height: 8),
+                if (_readOnly)
+                  Text(d.text('explain'), key: const Key('pitch-explain'))
+                else ...[
+                  if (!_solved)
+                    LxButton.primary(
+                      key: const Key('pitch-submit'),
+                      label: d.text('submit'),
+                      onPressed: _submit,
+                    ),
+                  if (_tip != null) Text(_tip!, key: const Key('pitch-tip')),
+                  if (_solved) ...[
+                    Text(d.text('solved'), key: const Key('pitch-solved')),
+                    Text(s.explain, key: const Key('pitch-reason')),
+                    Text(d.text('lesson'), key: const Key('pitch-lesson')),
+                    const SizedBox(height: 8),
+                    LxButton.primary(
+                      key: const Key('pitch-next'),
+                      label: d.text('again'),
+                      onPressed: _next,
+                    ),
+                  ],
+                ],
+              ],
+            ),
+    );
+  }
+}
+
+/// 正弦波：频率越高越密，振幅越大越高；[phase]（秒）只用于流动显示。
+class PitchWavePainter extends CustomPainter {
+  PitchWavePainter({
+    required this.freq,
+    required this.amp,
+    required this.phase,
+    required this.ink,
+    required this.accent,
+  });
+
+  final double freq;
+  final double amp;
+  final double phase;
+  final Color ink;
+  final Color accent;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()
+        ..color = ink
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+    canvas.clipRect(Offset.zero & size);
+    final mid = size.height / 2;
+    final cycles = freq / 100; // 示意：每 100 Hz 画面里一个完整波
+    final path = Path();
+    for (var x = 0.0; x <= size.width; x += 2) {
+      final t = x / size.width;
+      final y =
+          mid -
+          math.sin(2 * math.pi * (cycles * t - phase * 0.5)) *
+              amp *
+              (size.height / 2 - 6);
+      x == 0 ? path.moveTo(x, y) : path.lineTo(x, y);
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = accent
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3,
+    );
+  }
+
+  @override
+  bool shouldRepaint(PitchWavePainter old) =>
+      old.freq != freq || old.amp != amp || old.phase != phase;
+}
