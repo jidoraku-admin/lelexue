@@ -35,7 +35,7 @@ void main() {
       storage: InMemoryProgressStorage(),
       userId: UserId('u-ex'),
     );
-    tester.view.physicalSize = const Size(1280, 1400);
+    tester.view.physicalSize = const Size(1280, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(

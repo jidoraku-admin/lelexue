@@ -1,4 +1,3 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/explain/explain.dart';
 import 'package:shared/explain/explain_player.dart';
@@ -159,26 +158,7 @@ class _LearnPageState extends State<LearnPage> {
   List<Widget> _body() {
     final s = _screen;
     final spec = chemistryCatalog.animationByKey(s.animKey);
-    final hasVisual =
-        (spec != null && s.type == LearnScreenType.phenomenon) ||
-        (s.type == LearnScreenType.labdemo && s.labId == 'u1_safety');
     return [
-      if (!hasVisual &&
-          MediaQuery.sizeOf(context).height >= 700 &&
-          s.type != LearnScreenType.keypoints &&
-          s.type != LearnScreenType.check) ...[
-        SizedBox(
-          height: 200,
-          child: Center(
-            child: SvgPicture.asset(
-              widget.lesson.illustrationAssetPath,
-              key: const Key('learn-illustration'),
-              height: 190,
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-      ],
       if (spec != null && s.type == LearnScreenType.phenomenon)
         SizedBox(
           height: 320,
