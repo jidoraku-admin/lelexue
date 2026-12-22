@@ -9,20 +9,34 @@ import '../catalog/kp_id.dart';
 /// 块位 id：行、列、层（层从 1 起）。
 String occlusionCellId(int row, int col, int level) => 'r${row}c${col}l$level';
 
+/// 玩法目标：match 标出被挡住的块（旧题缺省）；minBlocks/maxBlocks 按两个方向的视图搭出最少／最多块数。
+enum OcclusionGoal { match, minBlocks, maxBlocks }
+
 class OcclusionItem {
   const OcclusionItem({
     required this.id,
     required this.knowledgePointId,
     required this.prompt,
     required this.heights,
+    this.goal = OcclusionGoal.match,
+    this.frontView,
+    this.leftView,
+    this.targetBlocks,
     this.hint,
   });
+
+  final OcclusionGoal goal;
+
+  /// 最少／最多题给出的视图：正面每列最高、左面每行最高（行 0 在后）；此时 [heights] 为空。
+  final List<int>? frontView;
+  final List<int>? leftView;
+  final int? targetBlocks;
 
   final String id;
   final String knowledgePointId;
   final String prompt;
 
-  /// 摆法：3 行 × 3 列，每格块数 0–3（行 0 在后）。
+  /// 摆法：3 行 × 3 列，每格块数 0–3（行 0 在后）；最少／最多题为空数组。
   final List<List<int>> heights;
   final String? hint;
 }
@@ -72,6 +86,87 @@ OcclusionResult judgeOcclusion(OcclusionItem item, Set<String> marks) {
   );
 }
 
+/// 两个视图都符合的摆法里，块数的最小与最大值；无解返回 null。
+/// 每格高度上限为 min(正面该列, 左面该行)，在上限内枚举，每格 0–3 共至多 4^9 种。
+({int min, int max})? blockRange(List<int> front, List<int> left) {
+  final cap = [
+    for (var r = 0; r < buildSize; r++)
+      [
+        for (var c = 0; c < buildSize; c++)
+          front[c] < left[r] ? front[c] : left[r],
+      ],
+  ];
+  final cells = <int>[for (final row in cap) ...row];
+  int? lo;
+  int? hi;
+  final h = List<int>.filled(cells.length, 0);
+  void walk(int i) {
+    if (i == cells.length) {
+      final rows = [
+        for (var r = 0; r < buildSize; r++) h.sublist(r * 3, r * 3 + 3),
+      ];
+      if (!viewsMatch(rows, front, left)) return;
+      final t = h.fold(0, (a, b) => a + b);
+      if (lo == null || t < lo!) lo = t;
+      if (hi == null || t > hi!) hi = t;
+      return;
+    }
+    for (var v = 0; v <= cells[i]; v++) {
+      h[i] = v;
+      walk(i + 1);
+    }
+  }
+
+  walk(0);
+  return lo == null ? null : (min: lo!, max: hi!);
+}
+
+/// 摆法的正面、左面视图是否与给定一致。
+bool viewsMatch(List<List<int>> h, List<int> front, List<int> left) {
+  final f = frontViewOf(h);
+  for (var c = 0; c < buildSize; c++) {
+    if (f[c] != front[c]) return false;
+  }
+  for (var r = 0; r < buildSize; r++) {
+    final m = h[r].reduce((a, b) => a > b ? a : b);
+    if (m != left[r]) return false;
+  }
+  return true;
+}
+
+class StackResult {
+  const StackResult({
+    required this.viewsOk,
+    required this.total,
+    required this.correct,
+  });
+
+  /// 两个方向的视图是否同时符合（实时对照用）。
+  final bool viewsOk;
+  final int total;
+  final bool correct;
+}
+
+/// 最少／最多题的判定：视图同时符合，且块数等于 targetBlocks。
+StackResult judgeStack(OcclusionItem item, List<List<int>> h) {
+  final ok = viewsMatch(h, item.frontView!, item.leftView!);
+  final total = totalOf(h);
+  return StackResult(
+    viewsOk: ok,
+    total: total,
+    correct: ok && total == item.targetBlocks,
+  );
+}
+
+List<int> _viewOf(Object? raw, String id, String name) {
+  if (raw is! List ||
+      raw.length != buildSize ||
+      raw.any((v) => v is! int || v < 0 || v > buildMaxHeight)) {
+    throw FormatException('$id：$name 须为 3 个 0–3 的整数');
+  }
+  return raw.cast<int>();
+}
+
 /// 解析 math-g3-unit01-occlusion-items.json。格式不合法抛 [FormatException]。
 List<OcclusionItem> parseOcclusionItems(String source) {
   final decoded = jsonDecode(source);
@@ -96,6 +191,35 @@ List<OcclusionItem> parseOcclusionItems(String source) {
     if (!seen.add(id)) throw FormatException('$id：id 重复');
     if (!isValidKnowledgePointId(kp)) {
       throw FormatException('$id：knowledgePoint 格式不合法');
+    }
+    final goalName = e['goal'] ?? 'match';
+    final goal = OcclusionGoal.values.asNameMap()[goalName];
+    if (goal == null) throw FormatException('$id：goal 不认识');
+    if (goal != OcclusionGoal.match) {
+      final front = _viewOf(e['frontView'], id, 'frontView');
+      final left = _viewOf(e['leftView'], id, 'leftView');
+      final target = e['targetBlocks'];
+      if (target is! int) throw FormatException('$id：须给 targetBlocks');
+      final range = blockRange(front, left);
+      if (range == null) throw FormatException('$id：两个视图互相矛盾，无解');
+      final expected = goal == OcclusionGoal.minBlocks ? range.min : range.max;
+      if (target != expected) {
+        throw FormatException('$id：targetBlocks 应为 $expected');
+      }
+      items.add(
+        OcclusionItem(
+          id: id,
+          knowledgePointId: kp,
+          prompt: prompt,
+          heights: const [],
+          goal: goal,
+          frontView: front,
+          leftView: left,
+          targetBlocks: target,
+          hint: e['hint'] as String?,
+        ),
+      );
+      continue;
     }
     final raw = e['heights'];
     if (raw is! List || raw.length != buildSize) {

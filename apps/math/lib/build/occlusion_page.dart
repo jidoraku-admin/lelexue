@@ -76,6 +76,101 @@ class _OcclusionPracticePageState extends State<OcclusionPracticePage> {
   Set<String> _marks = {};
   Set<String> _wrong = {};
   String? _feedback;
+  // 最少／最多题：学生点格子增减层数（0–3）搭出的摆法。
+  List<List<int>> _stack = _emptyStack();
+
+  static List<List<int>> _emptyStack() => [
+    for (var r = 0; r < buildSize; r++) List<int>.filled(buildSize, 0),
+  ];
+
+  bool get _isStack => _item.goal != OcclusionGoal.match;
+
+  void _bump(int r, int c) {
+    if (_done) return;
+    setState(() {
+      _stack = [
+        for (final row in _stack) [...row],
+      ];
+      _stack[r][c] = (_stack[r][c] + 1) % (buildMaxHeight + 1);
+      _feedback = null;
+    });
+  }
+
+  void _checkStack() {
+    final r = judgeStack(_item, _stack);
+    if (_tries == 0) {
+      _tracker.record(_item.knowledgePointId, r.correct);
+      final drafts = _tracker.takeNewDrafts();
+      if (drafts.isNotEmpty) widget.onMasteryDrafts?.call(drafts);
+    }
+    _tries++;
+    setState(() {
+      _done = r.correct;
+      _feedback = r.correct
+          ? '搭对啦！两个方向都符合，块数也正好。'
+          : !r.viewsOk
+          ? '再试试：有一个方向的视图还不一样。'
+          : '再试试：视图对了，块数还可以再想想。';
+    });
+  }
+
+  Widget _stackBoard() {
+    final item = _item;
+    final cur = _stack;
+    final front = frontViewOf(cur);
+    final left = [for (final row in cur) row.reduce((a, b) => a > b ? a : b)];
+    final goalWord = item.goal == OcclusionGoal.minBlocks ? '最少' : '最多';
+    return Column(
+      key: const Key('occlusion-stack'),
+      children: [
+        Text('点格子加一层（满 3 层再点回空）。目标：$goalWord用几块？'),
+        const SizedBox(height: 8),
+        for (var r = 0; r < buildSize; r++)
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(width: 40, child: Text(_rowNames[r])),
+              for (var c = 0; c < buildSize; c++)
+                Padding(
+                  padding: const EdgeInsets.all(2),
+                  child: LxButton.secondary(
+                    key: Key('occlusion-cell-$r-$c'),
+                    onPressed: () => _bump(r, c),
+                    label: '${cur[r][c]}',
+                    expand: false,
+                  ),
+                ),
+              SizedBox(
+                width: 72,
+                child: Text(
+                  '${left[r]}/${item.leftView![r]}'
+                  '${left[r] == item.leftView![r] ? ' ✓' : ''}',
+                  key: Key('occlusion-left-$r'),
+                ),
+              ),
+            ],
+          ),
+        const Text('↑ 右侧：左面看（现在/要求）'),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const SizedBox(width: 40),
+            for (var c = 0; c < buildSize; c++)
+              SizedBox(
+                width: 72,
+                child: Text(
+                  '${front[c]}/${item.frontView![c]}'
+                  '${front[c] == item.frontView![c] ? ' ✓' : ''}',
+                  key: Key('occlusion-front-$c'),
+                ),
+              ),
+          ],
+        ),
+        const Text('↑ 正面看（现在/要求）'),
+        Text('现在用了 ${totalOf(cur)} 块', key: const Key('occlusion-total')),
+      ],
+    );
+  }
 
   OcclusionItem get _item => widget.items[_index];
 
@@ -89,6 +184,7 @@ class _OcclusionPracticePageState extends State<OcclusionPracticePage> {
   }
 
   void _check() {
+    if (_isStack) return _checkStack();
     final r = judgeOcclusion(_item, _marks);
     if (_tries == 0) {
       _tracker.record(_item.knowledgePointId, r.correct);
@@ -114,6 +210,7 @@ class _OcclusionPracticePageState extends State<OcclusionPracticePage> {
       _done = false;
       _marks = {};
       _wrong = {};
+      _stack = _emptyStack();
       _feedback = null;
     });
   }
@@ -174,17 +271,20 @@ class _OcclusionPracticePageState extends State<OcclusionPracticePage> {
             key: const Key('occlusion-prompt'),
             style: const TextStyle(fontSize: 20),
           ),
-          const SizedBox(height: 4),
-          const SizedBox(height: 12),
-          BlockScene(
-            key: const Key('occlusion-scene'),
-            heights: item.heights,
-            side: 44,
-          ),
-          const Text('▲ 正面（视视站在这里看）'),
-          const SizedBox(height: 12),
-          const Text('把积木一排一排拉开：点一下块做标记，再点取消。'),
-          for (var r = 0; r < buildSize; r++) _row(r),
+          const SizedBox(height: 16),
+          if (_isStack)
+            _stackBoard()
+          else ...[
+            BlockScene(
+              key: const Key('occlusion-scene'),
+              heights: item.heights,
+              side: 44,
+            ),
+            const Text('▲ 正面（视视站在这里看）'),
+            const SizedBox(height: 12),
+            const Text('把积木一排一排拉开：点一下块做标记，再点取消。'),
+            for (var r = 0; r < buildSize; r++) _row(r),
+          ],
           const SizedBox(height: 12),
           if (!_done)
             LxButton.primary(

@@ -1,0 +1,39 @@
+{
+ "id": "state_conveyor",
+ "groupSize": 5,
+ "texts": {
+  "pageTitle": "三态传送带",
+  "goal": "出「加热」或「冷却」牌，让物质走到目标状态。限的是步数，不限时间。",
+  "tierBasic": "基础",
+  "tierStandard": "标准",
+  "tierAdvanced": "提高",
+  "stepsLeft": "还可以出 {n} 张牌",
+  "targetLabel": "{m}：现在是{from}，目标是{to}",
+  "heat": "加热",
+  "cool": "冷却",
+  "undo": "撤回上一步",
+  "stateSolid": "固态",
+  "stateLiquid": "液态",
+  "stateGas": "气态",
+  "changeLine": "{a}→{b}：{name}，要{dir}",
+  "absorb": "吸热",
+  "release": "放热",
+  "noPath": "这张牌在这里走不通，换一张试试。",
+  "outOfSteps": "步数用完了，回到起点再来一次，已得的不会扣。",
+  "lowered": "（已多给你一步。）",
+  "solved": "到了！",
+  "lesson": "熔化、汽化、升华吸热；凝固、液化、凝华放热。升华和凝华是固态与气态之间的直达路径。",
+  "finished": "这一组完成了 {n} 个，随时可以再来。",
+  "again": "再来一组",
+  "next": "下一个",
+  "explain": "点「加热」或「冷却」，看分子间距变化：固态最紧密，液态较松，气态很散。",
+  "loadError": "题目暂时没有加载出来，请稍后再试。"
+ },
+ "scenes": [
+  {"id": "c1", "tier": 0, "start": "solid", "target": "liquid", "maxSteps": 2, "direct": false, "material": "冰", "explain": "固态加热吸热，变成液态，叫熔化。"},
+  {"id": "c2", "tier": 0, "start": "solid", "target": "gas", "maxSteps": 3, "direct": false, "material": "水", "explain": "先熔化再汽化，两步都吸热。"},
+  {"id": "c3", "tier": 1, "start": "gas", "target": "solid", "maxSteps": 2, "direct": false, "material": "水蒸气", "explain": "先液化再凝固，两步都放热。"},
+  {"id": "c4", "tier": 1, "start": "solid", "target": "gas", "maxSteps": 1, "direct": true, "material": "碘", "explain": "碘受热直接从固态变成气态，叫升华，要吸热。"},
+  {"id": "c5", "tier": 2, "start": "gas", "target": "solid", "maxSteps": 1, "direct": true, "material": "碘蒸气", "explain": "碘蒸气遇冷直接变成固态，叫凝华，要放热。"}
+ ]
+}

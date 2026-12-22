@@ -84,4 +84,140 @@ void main() {
       }
     }
   });
+
+  testWidgets('搭最少块数：搭错只说方向，不泄露数字；搭对出现下一题', (t) async {
+    t.view.physicalSize = const Size(900, 2400);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final more = parseOcclusionItems(
+      File('assets/pep/g3a/data/math-g3-unit01-occlusion-more-items.json')
+          .readAsStringSync(),
+    );
+    final item = more.firstWhere((i) => i.goal == OcclusionGoal.minBlocks);
+    final tracker = MasteryTracker();
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: OcclusionPracticePage(items: [item], tracker: tracker),
+        ),
+      ),
+    );
+    expect(find.byKey(const Key('occlusion-stack')), findsOneWidget);
+    expect(find.byKey(const Key('occlusion-next')), findsNothing);
+
+    Future<void> tapCell(int r, int c, int times) async {
+      for (var i = 0; i < times; i++) {
+        await t.tap(find.byKey(Key('occlusion-cell-$r-$c')));
+        await t.pump();
+      }
+    }
+
+    Future<void> check() async {
+      await t.tap(find.byKey(const Key('occlusion-check')));
+      await t.pump();
+    }
+
+    await check(); // 空盘
+    expect(find.textContaining('再试试'), findsOneWidget);
+    expect(find.textContaining('${item.targetBlocks}'), findsNothing);
+
+    // 找到一组满足视图且块数 = 目标的摆法：从枚举里搜。
+    final want = _solve(item);
+    for (var r = 0; r < 3; r++) {
+      for (var c = 0; c < 3; c++) {
+        await tapCell(r, c, want[r][c]);
+      }
+    }
+    expect(find.byKey(const Key('occlusion-total')), findsOneWidget);
+    await check();
+    expect(find.textContaining('搭对啦'), findsOneWidget);
+    expect(find.byKey(const Key('occlusion-next')), findsOneWidget);
+    expect(tracker.attemptsOf(item.knowledgePointId), 1);
+    expect(tracker.correctOf(item.knowledgePointId), 0); // 第一次是空盘，答错
+  });
+
+  testWidgets('搭最多：视图对但块数不够，提示块数', (t) async {
+    t.view.physicalSize = const Size(900, 2400);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final more = parseOcclusionItems(
+      File('assets/pep/g3a/data/math-g3-unit01-occlusion-more-items.json')
+          .readAsStringSync(),
+    );
+    final item = more.firstWhere((i) => i.goal == OcclusionGoal.maxBlocks);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: OcclusionPracticePage(items: [item])),
+      ),
+    );
+    final min = _solve(
+      OcclusionItem(
+        id: item.id,
+        knowledgePointId: item.knowledgePointId,
+        prompt: '',
+        heights: const [],
+        goal: OcclusionGoal.minBlocks,
+        frontView: item.frontView,
+        leftView: item.leftView,
+        targetBlocks: blockRange(item.frontView!, item.leftView!)!.min,
+      ),
+    );
+    for (var r = 0; r < 3; r++) {
+      for (var c = 0; c < 3; c++) {
+        for (var i = 0; i < min[r][c]; i++) {
+          await t.tap(find.byKey(Key('occlusion-cell-$r-$c')));
+          await t.pump();
+        }
+      }
+    }
+    await t.tap(find.byKey(const Key('occlusion-check')));
+    await t.pump();
+    expect(find.textContaining('块数'), findsWidgets);
+    expect(find.byKey(const Key('occlusion-next')), findsNothing);
+  });
+
+  testWidgets('不累：页面树里没有倒计时、排名', (t) async {
+    final more = parseOcclusionItems(
+      File('assets/pep/g3a/data/math-g3-unit01-occlusion-more-items.json')
+          .readAsStringSync(),
+    );
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: OcclusionPracticePage(items: more)),
+      ),
+    );
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    expect(find.textContaining('排名'), findsNothing);
+    expect(find.textContaining('快点'), findsNothing);
+    expect(find.textContaining('倒计时'), findsNothing);
+  });
+}
+
+/// 测试用求解：枚举满足两个视图且块数 = 目标的一个摆法。
+List<List<int>> _solve(OcclusionItem item) {
+  final h = List<int>.filled(9, 0);
+  List<List<int>>? found;
+  void walk(int i) {
+    if (found != null) return;
+    if (i == 9) {
+      final g = [for (var r = 0; r < 3; r++) h.sublist(r * 3, r * 3 + 3)];
+      if (judgeStack(item, g).correct) {
+        found = [
+          for (final r in g) [...r],
+        ];
+      }
+      return;
+    }
+    final cap = [
+      item.frontView![i % 3],
+      item.leftView![i ~/ 3],
+    ].reduce((a, b) => a < b ? a : b);
+    for (var v = 0; v <= cap; v++) {
+      h[i] = v;
+      walk(i + 1);
+    }
+  }
+
+  walk(0);
+  return found!;
 }
