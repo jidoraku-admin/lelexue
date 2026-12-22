@@ -46,4 +46,26 @@ void main() {
     expect(find.byKey(const Key('learn-explain')), findsOneWidget);
     expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
   });
+
+  testWidgets('学页 1280 宽走共通版心（居中、最大宽 1040）', (t) async {
+    t.view.physicalSize = const Size(1280, 900);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final first = manifest.lessons.first;
+    await t.pumpWidget(
+      MaterialApp(
+        home: LearnPage(
+          title: '学',
+          lesson: LearnLesson(first.lessonId, const [
+            LearnScreen(type: 'scene', text: '情境'),
+          ]),
+          onLearned: () {},
+          explain: first,
+        ),
+      ),
+    );
+    final w = t.getSize(find.byKey(const Key('lx-content-frame'))).width;
+    expect(w, 1040);
+    expect(find.byKey(const Key('learn-explain')), findsOneWidget);
+  });
 }
