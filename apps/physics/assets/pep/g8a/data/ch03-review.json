@@ -990,6 +990,186 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i823",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：夏天人出汗后，吹风会觉得凉快，主要是因为什么？"
+   },
+   "options": [
+    {
+     "text": "汗液蒸发吸热，吹风使蒸发加快"
+    },
+    {
+     "text": "汗液液化放热"
+    },
+    {
+     "text": "汗液凝固吸热"
+    },
+    {
+     "text": "风本身温度很低"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "吹风加快空气流动，汗液蒸发更快，蒸发吸热，所以觉得凉快。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i824",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下面关于蒸发和沸腾的说法，哪一项正确？"
+   },
+   "options": [
+    {
+     "text": "蒸发只在液体表面进行，沸腾在液体内部和表面同时进行"
+    },
+    {
+     "text": "蒸发只能在 100 ℃ 时发生"
+    },
+    {
+     "text": "沸腾只在液体表面进行"
+    },
+    {
+     "text": "蒸发和沸腾都不需要吸热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "蒸发在任何温度下都能发生，只在表面进行；沸腾在内部和表面同时发生，两者都要吸热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i825",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：使气体液化的方法有哪两种？"
+   },
+   "options": [
+    {
+     "text": "降低温度、压缩体积"
+    },
+    {
+     "text": "升高温度、压缩体积"
+    },
+    {
+     "text": "降低温度、增大体积"
+    },
+    {
+     "text": "升高温度、增大体积"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "降低温度和压缩体积都可以使气体液化。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i826",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：液化石油气是用什么方法变成液体装进钢瓶的？"
+   },
+   "options": [
+    {
+     "text": "压缩体积"
+    },
+    {
+     "text": "升高温度"
+    },
+    {
+     "text": "减小压强使其膨胀"
+    },
+    {
+     "text": "加快蒸发"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "石油气在常温下靠压缩体积的办法液化，便于储存和运输。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-50 补蒸发与液化方法；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
