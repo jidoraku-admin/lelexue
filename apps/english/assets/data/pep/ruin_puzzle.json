@@ -74,21 +74,21 @@
       "passages": [
         {
           "id": "u4-p1",
-          "title": "看那棵树",
-          "zh": "看那棵树。它很高。它是绿色的。",
-          "chunks": ["Look at the tree.", "It's tall.", "It's green."]
+          "title": "水果摊",
+          "zh": "你喜欢苹果吗？不，我不喜欢。我喜欢香蕉。",
+          "chunks": ["Do you like apples?", "No, I don't.", "I like bananas."]
         },
         {
           "id": "u4-p2",
-          "title": "小花和小草",
-          "zh": "看那朵花。它是红色的。我喜欢这朵花。看那些草。它很矮。",
-          "chunks": ["Look at the flower.", "It's red.", "I like the flower.", "Look at the grass.", "It's short."]
+          "title": "农场里的水果",
+          "zh": "你喜欢葡萄吗？是的，我喜欢。我喜欢橙子。",
+          "chunks": ["Do you like grapes?", "Yes, I do.", "I like oranges."]
         },
         {
           "id": "u4-p3",
-          "title": "黄色的叶子",
-          "zh": "看那片叶子。它是黄色的。我喜欢这片叶子。",
-          "chunks": ["Look at the leaf.", "It's yellow.", "I like the leaf."]
+          "title": "小花园",
+          "zh": "我们怎么帮忙？我们可以给花浇水。植物需要空气、水和阳光。",
+          "chunks": ["How can we help?", "We can water the flowers.", "Plants need air, water and sun."]
         }
       ]
     },
