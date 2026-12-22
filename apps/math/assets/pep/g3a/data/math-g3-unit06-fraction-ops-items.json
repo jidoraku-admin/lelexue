@@ -1,0 +1,17 @@
+{
+  "_meta": {
+    "format": "question-model v1，itemType=math.build，variant=fraction_add_same/fraction_sub_same/fraction_compare",
+    "subject": "math",
+    "unit": "第 6 单元 分数的初步认识",
+    "note": "MA-61 R5 分数条拼板；原创；status=draft"
+  },
+  "groupSize": 5,
+  "items": [
+    {"id": "math.g3.v1.u06.o001", "itemType": "math.build", "variant": "fraction_add_same", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "第一条涂了 3 份，第二条涂了 2 份（都是把一整条平均分成 8 份）。把两条接起来，涂出一共有几份。", "denominator": 8, "a": 3, "b": 2, "hint": "同样大的份，接起来数一数。"},
+    {"id": "math.g3.v1.u06.o002", "itemType": "math.build", "variant": "fraction_sub_same", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "一条平均分成 8 份，已经涂了 5 份。拿走 2 份，看看还剩几份。", "denominator": 8, "a": 5, "b": 2, "hint": "点一点涂色的格子，把它拿走。"},
+    {"id": "math.g3.v1.u06.o003", "itemType": "math.build", "variant": "fraction_compare", "knowledgePoint": "math.g3.v1.u06.k005", "prompt": "两条一样长。左边涂 3 份，右边涂 2 份（都是平均分成 5 份），哪条涂得多？", "denominator": 5, "a": 3, "b": 2, "hint": "同样大的份，份数多的更长。"},
+    {"id": "math.g3.v1.u06.o004", "itemType": "math.build", "variant": "fraction_add_same", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "第一条涂了 1 份，第二条涂了 4 份（都是平均分成 7 份）。涂出两条合起来的份数。", "denominator": 7, "a": 1, "b": 4, "hint": "把两条头尾接起来。"},
+    {"id": "math.g3.v1.u06.o005", "itemType": "math.build", "variant": "fraction_compare", "knowledgePoint": "math.g3.v1.u06.k005", "prompt": "两条一样长。左右两边都涂了 4 份（平均分成 6 份），比一比。", "denominator": 6, "a": 4, "b": 4, "hint": "看看两条涂的份数。"},
+    {"id": "math.g3.v1.u06.o006", "itemType": "math.build", "variant": "fraction_sub_same", "knowledgePoint": "math.g3.v1.u06.k006", "prompt": "一条平均分成 6 份，已经涂了 4 份。拿走 3 份，看看还剩几份。", "denominator": 6, "a": 4, "b": 3, "hint": "点一点涂色的格子，把它拿走。"}
+  ]
+}
