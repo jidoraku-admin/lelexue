@@ -20,9 +20,9 @@
     },
     {
       "id": "u1drop-q3",
-      "prompt": "通电后，水分解生成氢气和氧气",
+      "prompt": "天然气在灶具上燃烧",
       "answer": "chemical",
-      "explanation": "水分解生成了氢气和氧气两种新物质，属于化学变化。"
+      "explanation": "天然气燃烧生成了二氧化碳和水等新物质，属于化学变化。"
     },
     {
       "id": "u1drop-q4",
