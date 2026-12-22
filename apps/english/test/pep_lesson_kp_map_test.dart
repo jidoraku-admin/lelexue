@@ -30,11 +30,7 @@ void main() {
     'en.g3a.u03.b.start-to-read',
     'en.g3a.u03.c.project-self',
     'en.g3a.u03.r.reading',
-    'en.g3a.u04.a.do-you-like',
-    'en.g3a.u04.a.fruit-words',
     'en.g3a.u04.a.letters-m-p',
-    'en.g3a.u04.b.we-can-help',
-    'en.g3a.u04.b.plants-need',
     'en.g3a.u04.b.start-to-read',
     'en.g3a.u04.c.project-self',
     'en.g3a.u04.r.reading',
@@ -54,7 +50,6 @@ void main() {
   const knownOutOfScope = <int, Set<String>>{
     1: {'goodbye'},
     2: {'friend'},
-    4: {'seed', 'leaf', 'tall', 'short', 'green', 'red', 'yellow'},
     5: {'look'},
   };
 

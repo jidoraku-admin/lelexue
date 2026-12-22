@@ -1071,9 +1071,39 @@
         "No, I don't",
         "fresh air"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "Do you like": [
+         "u4-a",
+         "u4-b",
+         "u4-c"
+        ],
+        "Yes, I do": [
+         "u4-a",
+         "u4-c"
+        ],
+        "No, I don't": [
+         "u4-a",
+         "u4-c"
+        ]
+       },
+       "practice": {
+        "Do you like": [
+         "english.g3.pep.u04.ch001",
+         "english.g3.pep.u04.ch002",
+         "english.g3.pep.u04.ch003"
+        ],
+        "Yes, I do": [
+         "english.g3.pep.u04.ch002",
+         "english.g3.pep.u04.ch003",
+         "english.g3.pep.u04.ch014"
+        ],
+        "No, I don't": [
+         "english.g3.pep.u04.ch002",
+         "english.g3.pep.u04.ch003",
+         "english.g3.pep.u04.ch005"
+        ]
+       },
+       "status": "covered"
       },
       {
        "id": "en.g3a.u04.a.fruit-words",
@@ -1088,9 +1118,63 @@
         "farm",
         "air"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "apple": [
+         "u4-a",
+         "u4-c"
+        ],
+        "banana": [
+         "u4-a",
+         "u4-c"
+        ],
+        "grape": [
+         "u4-a",
+         "u4-c"
+        ],
+        "orange": [
+         "u4-a",
+         "u4-c"
+        ],
+        "farm": [
+         "u4-a"
+        ],
+        "air": [
+         "u4-a",
+         "u4-b"
+        ]
+       },
+       "practice": {
+        "apple": [
+         "english.g3.pep.u04.ch001",
+         "english.g3.pep.u04.ch002",
+         "english.g3.pep.u04.ch004"
+        ],
+        "banana": [
+         "english.g3.pep.u04.ch003",
+         "english.g3.pep.u04.ch004",
+         "english.g3.pep.u04.ch005"
+        ],
+        "grape": [
+         "english.g3.pep.u04.ch004",
+         "english.g3.pep.u04.cd002",
+         "english.g3.pep.u04.tr002"
+        ],
+        "orange": [
+         "english.g3.pep.u04.cd002",
+         "english.g3.pep.u04.lc001"
+        ],
+        "farm": [
+         "english.g3.pep.u04.ch006",
+         "english.g3.pep.u04.ch010",
+         "english.g3.pep.u04.jp002"
+        ],
+        "air": [
+         "english.g3.pep.u04.ch006",
+         "english.g3.pep.u04.ch009",
+         "english.g3.pep.u04.ch010"
+        ]
+       },
+       "status": "covered"
       },
       {
        "id": "en.g3a.u04.a.letters-m-p",
@@ -1124,9 +1208,29 @@
         "We can plant",
         "How can we help"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "We can water": [
+         "u4-b",
+         "u4-c"
+        ],
+        "How can we help": [
+         "u4-b",
+         "u4-c"
+        ]
+       },
+       "practice": {
+        "We can water": [
+         "english.g3.pep.u04.ch008",
+         "english.g3.pep.u04.ch014",
+         "english.g3.pep.u04.cd003"
+        ],
+        "How can we help": [
+         "english.g3.pep.u04.ch007",
+         "english.g3.pep.u04.ch014",
+         "english.g3.pep.u04.cd003"
+        ]
+       },
+       "status": "covered"
       },
       {
        "id": "en.g3a.u04.b.plant-words",
@@ -1143,36 +1247,51 @@
         "plant"
        ],
        "study": {
-        "tree": [
-         "u4-a",
+        "sun": [
+         "u4-b"
+        ],
+        "water": [
          "u4-b",
          "u4-c"
         ],
+        "tree": [
+         "u4-b"
+        ],
         "flower": [
-         "u4-a",
+         "u4-b",
          "u4-c"
         ],
         "grass": [
-         "u4-a",
+         "u4-b"
+        ],
+        "plant": [
          "u4-b",
          "u4-c"
         ]
        },
        "practice": {
-        "tree": [
-         "english.g3.pep.u04.ch002",
-         "english.g3.pep.u04.ch004",
+        "sun": [
+         "english.g3.pep.u04.ch006",
+         "english.g3.pep.u04.ch009",
+         "english.g3.pep.u04.ch010"
+        ],
+        "water": [
+         "english.g3.pep.u04.ch008",
+         "english.g3.pep.u04.ch009",
          "english.g3.pep.u04.ch012"
         ],
         "flower": [
-         "english.g3.pep.u04.ch001",
-         "english.g3.pep.u04.ch004",
-         "english.g3.pep.u04.ch011"
+         "english.g3.pep.u04.ch008",
+         "english.g3.pep.u04.ch014",
+         "english.g3.pep.u04.cd003"
         ],
         "grass": [
-         "english.g3.pep.u04.ch002",
-         "english.g3.pep.u04.ch003",
-         "english.g3.pep.u04.ch005"
+         "english.g3.pep.u04.tr003"
+        ],
+        "plant": [
+         "english.g3.pep.u04.ch007",
+         "english.g3.pep.u04.ch008",
+         "english.g3.pep.u04.ch009"
         ]
        },
        "status": "covered"
@@ -1185,9 +1304,20 @@
        "terms": [
         "Plants need"
        ],
-       "study": {},
-       "practice": {},
-       "status": "gap"
+       "study": {
+        "Plants need": [
+         "u4-b",
+         "u4-c"
+        ]
+       },
+       "practice": {
+        "Plants need": [
+         "english.g3.pep.u04.ch008",
+         "english.g3.pep.u04.ch009",
+         "english.g3.pep.u04.cd004"
+        ]
+       },
+       "status": "covered"
       },
       {
        "id": "en.g3a.u04.b.start-to-read",
@@ -1242,15 +1372,7 @@
      ]
     }
    ],
-   "productWordsNotInTextbookPoints": [
-    "seed",
-    "leaf",
-    "tall",
-    "short",
-    "green",
-    "red",
-    "yellow"
-   ]
+   "productWordsNotInTextbookPoints": []
   },
   {
    "unit": "Unit 5",
