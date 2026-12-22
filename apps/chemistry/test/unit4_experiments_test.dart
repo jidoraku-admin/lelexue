@@ -10,7 +10,7 @@ void main() {
     );
     expect(set.predictions.length, 4);
     expect(set.spotErrors.length, 1);
-    expect(set.matches.length, 2);
+    expect(set.matches.length, 3);
     final m = set.matches.first;
     expect(m.judge([0, 1, 2]), isTrue);
     expect(m.judge([1, 0, 2]), isFalse);
