@@ -12,6 +12,7 @@ import 'dialogue_branch_page.dart';
 import 'frog_pond_game_page.dart';
 import 'dialogue_play_page.dart';
 import 'match_clear_page.dart';
+import 'ruin_puzzle_page.dart';
 import 'gate_page.dart';
 import 'guess_game_page.dart';
 import 'listen_place_page.dart';
@@ -143,6 +144,12 @@ class _GameHubPageState extends State<GameHubPage> {
         desc: '点一张牌再点旁边的搭档，中英配成一对就消除并读音。',
         icon: Icons.grid_view,
         page: MatchClearPage(assetPath: assetPath),
+      ),
+      _Game(
+        title: '拼修复',
+        desc: '遗迹石板碎了，把碎片句拖回正确顺序，修好整段话。',
+        icon: Icons.extension,
+        page: RuinPuzzlePage(assetPath: assetPath),
       ),
       _Game(
         title: '青蛙吃虫',
