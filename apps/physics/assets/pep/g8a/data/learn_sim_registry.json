@@ -125,10 +125,8 @@
   },
   {
    "simId": "ch04_straight_light",
-   "pageKind": "static_note",
-   "dataFile": "-",
-   "placeholder": false,
-   "hintKey": "ch04_straight_light"
+   "pageKind": "ch04_straight",
+   "dataFile": "ch04-straight-light-observation.json"
   },
   {
    "simId": "ch05_eye",
