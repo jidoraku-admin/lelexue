@@ -45,3 +45,59 @@ SentenceFillConfig? buildTextbookPointFillConfig(
   if (questions.isEmpty) return null;
   return SentenceFillConfig(questions: questions, onAnswer: onAnswer);
 }
+
+/// 字音类的组（template 为 pinyin-match），可按单元筛选。
+List<TextbookPointGroup> pinyinGroups(
+  List<TextbookPointGroup> groups, {
+  int? unit,
+}) => [
+  for (final g in groups)
+    if (g.template == 'pinyin-match' && (unit == null || g.unit == unit)) g,
+];
+
+/// 字音类组里的选择题（读音、音序）转句中选词配置：题干末尾补空缺标记，复用同一页面。
+SentenceFillConfig? buildTextbookPointChoiceConfig(
+  TextbookPointGroup group,
+  AnswerReporter onAnswer,
+) {
+  final questions = <SentenceFillQuestion>[];
+  for (final i in group.items) {
+    final answer = i.answer;
+    if (answer == null || i.options.length < 2 || !i.options.contains(answer)) {
+      continue;
+    }
+    final options = [
+      for (var k = 0; k < i.options.length; k++)
+        GameItem(id: '${i.id}-$k', prompt: i.options[k]),
+    ];
+    questions.add(
+      SentenceFillQuestion(
+        id: '${group.id}-${i.id}',
+        sentence: '${i.question}  ___',
+        options: options,
+        answer: options[i.options.indexOf(answer)],
+      ),
+    );
+  }
+  if (questions.isEmpty) return null;
+  return SentenceFillConfig(questions: questions, onAnswer: onAnswer);
+}
+
+/// 字音类组里的连线题转配对配置：每道连线题的各对合并为一局；没有连线题返回 null。
+MatchConfig? buildTextbookPointMatchConfig(
+  TextbookPointGroup group,
+  AnswerReporter onAnswer,
+) {
+  final pairs = <(GameItem, GameItem)>[];
+  for (final i in group.items) {
+    for (var k = 0; k < i.pairs.length; k++) {
+      final id = '${group.id}-${i.id}-$k';
+      pairs.add((
+        GameItem(id: id, prompt: i.pairs[k].$1),
+        GameItem(id: id, prompt: i.pairs[k].$2),
+      ));
+    }
+  }
+  if (pairs.isEmpty) return null;
+  return MatchConfig(pairs: pairs, onAnswer: onAnswer);
+}

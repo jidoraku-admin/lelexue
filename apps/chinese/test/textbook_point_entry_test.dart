@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_chinese/data/textbook_point_items.dart';
+import 'package:lelexue_chinese/domain/textbook_point_adapter.dart';
 import 'package:lelexue_chinese/domain/unit_data.dart';
 import 'package:lelexue_chinese/entry.dart';
 import 'package:material_ui/material_ui.dart';
@@ -40,8 +42,26 @@ void main() {
     await t.pumpAndSettle();
     final entry = find.byKey(const ValueKey('point-similar-chars-u4'));
     expect(entry, findsOneWidget);
+    expect(find.byKey(const ValueKey('point-polyphone-u4')), findsOneWidget);
     await t.tap(entry);
     await t.pumpAndSettle();
     expect(find.textContaining('教材点专练'), findsWidgets);
+  });
+
+  test('查字典组：选择题转句中选词，连线题转配对；多音字组没有连线', () {
+    final data = jsonDecode(
+      File('$testVolumeDir/chinese-g3a-textbook-point-items.json')
+          .readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final groups = parseTextbookPointItems(data);
+    final dict = pinyinGroups(groups, unit: 3).single;
+    final fill = buildTextbookPointChoiceConfig(dict, (_) {})!;
+    expect(fill.questions.length, 4);
+    expect(fill.questions.first.sentence, contains('___'));
+    final match = buildTextbookPointMatchConfig(dict, (_) {})!;
+    expect(match.pairs.length, 6);
+    final poly = pinyinGroups(groups, unit: 4).single;
+    expect(buildTextbookPointMatchConfig(poly, (_) {}), isNull);
+    expect(buildTextbookPointChoiceConfig(poly, (_) {})!.questions.length, 6);
   });
 }
