@@ -623,28 +623,28 @@
       "lesson": "u04.l1",
       "knowledgePointId": "chemistry.g9.v1.u04.k004",
       "level": 2,
-      "prompt": "生活中降低水硬度的常用方法是？",
+      "prompt": "下列净水方法中，得到水纯度最高的是？",
       "options": [
         "过滤",
         "静置",
-        "煮沸"
+        "蒸馏"
       ],
       "answerIndex": 2,
-      "explanation": "煮沸能使水中部分可溶性钙、镁化合物转化为沉淀，降低硬度。"
+      "explanation": "蒸馏能除去水中的可溶性杂质，得到的水纯度最高。"
     },
     {
       "id": "lq-u04-l1-06",
       "lesson": "u04.l1",
       "knowledgePointId": "chemistry.g9.v1.u04.k004",
       "level": 2,
-      "prompt": "向水样中加入肥皂水振荡，泡沫少、浮渣多，说明该水样是？",
+      "prompt": "蒸馏时在烧瓶里加碎瓷片，目的是？",
       "options": [
-        "硬水",
-        "软水",
-        "蒸馏水"
+        "防止暴沸",
+        "吸附杂质",
+        "加快过滤"
       ],
       "answerIndex": 0,
-      "explanation": "硬水遇肥皂水泡沫少、浮渣多；软水泡沫丰富。"
+      "explanation": "碎瓷片可以防止液体受热时暴沸。"
     },
     {
       "id": "lq-u04-l1-07",
