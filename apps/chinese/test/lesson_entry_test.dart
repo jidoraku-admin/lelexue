@@ -73,13 +73,9 @@ void main() {
       // 第 7 课找字：目标取该课的「扌」字，干扰项不含同偏旁字。
       final f7 = d.forLesson(7);
       expect(f7.fallingTargets, isNotEmpty);
-      expect(f7.fallingQuestion, contains(f7.fallingTargets.first.radical));
-      expect(
-        f7.fallingDistractors.every(
-          (x) => x.radical != f7.fallingTargets.first.radical,
-        ),
-        isTrue,
-      );
+      // CH-94：第 2 单元找字改为字形辨认（选本课要认的字），干扰为他课字。
+      expect(f7.fallingQuestion, contains('要认的字'));
+      expect(f7.fallingDistractors.every((x) => x.radical == '他课字'), isTrue);
     });
 
     test('偏旁选字按课出题，干扰项取本单元其他偏旁的字', () {

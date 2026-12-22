@@ -170,6 +170,16 @@ void main() {
     for (var u = 1; u <= 8; u++) {
       final fl = data[u]!['stepC_falling'] as Map<String, dynamic>;
       for (final g in _list(fl['lessonGroups'] ?? const [])) {
+        if ((g['question'] as String).contains('要认的字')) {
+          // CH-94：字形辨认组，目标字属本课，干扰字属他课。
+          for (final t in _list(g['targets'])) {
+            expect(t['lesson'], g['lesson'], reason: '${t['id']}');
+          }
+          for (final x in _list(g['distractors'])) {
+            expect(x['lesson'], isNot(g['lesson']), reason: '${x['id']}');
+          }
+          continue;
+        }
         n++;
         final want = RegExp('「(.+)」')
             .firstMatch(g['question'] as String)!
@@ -185,7 +195,7 @@ void main() {
         }
       }
     }
-    expect(n, 8, reason: '8 课需要按课找字组（单元偏旁在该课无生字）');
+    expect(n, greaterThanOrEqualTo(3), reason: '偏旁组（U1、U4、U7、U8 保留）需要按课找字组（单元偏旁在该课无生字）');
   });
 
   test('句中选词与选词迁移：CH-63-b 新补题的答案词含所标课次生字、选项互不相同', () {
