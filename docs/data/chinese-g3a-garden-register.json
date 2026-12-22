@@ -1,0 +1,24 @@
+{
+  "source": "人教版语文三年级上册各单元语文园地「日积月累」与第四单元快乐读书吧；依据 docs/planning/textbook-alignment/chinese.md 第 2 节逐单元核对表。只登记出处与篇名，教材原文不入产品（0003、0012）。",
+  "authored_by": "ai",
+  "item": "CH-96",
+  "dailyAccumulation": [
+    {"unit": 1, "garden": "语文园地一", "pages": "P11-12", "kind": "古诗", "title": "所见", "author": "袁枚", "count": 1},
+    {"unit": 2, "garden": "语文园地二", "pages": "P25-26", "kind": "古诗", "title": "舟夜书所见", "author": "查慎行", "count": 1},
+    {"unit": 3, "garden": "语文园地三", "pages": "P43-44", "kind": "句子", "title": null, "author": null, "count": 4},
+    {"unit": 4, "garden": "语文园地四", "pages": "P55-56", "kind": "句子", "title": null, "author": null, "count": 3},
+    {"unit": 5, "garden": null, "pages": null, "kind": null, "title": null, "author": null, "count": 0, "note": "对照表未列本单元日积月累（习作单元），待对照原书核对"},
+    {"unit": 6, "garden": "语文园地六", "pages": "P81-82", "kind": "古诗", "title": "早发白帝城", "author": "李白", "count": 1},
+    {"unit": 7, "garden": "语文园地七", "pages": "P93-94", "kind": "古诗", "title": "采莲曲", "author": "王昌龄", "count": 1},
+    {"unit": 8, "garden": "语文园地八", "pages": "P107-108", "kind": "条目", "title": null, "author": null, "count": 3}
+  ],
+  "happyReadingBar": [
+    {
+      "unit": 4,
+      "pages": "P57-58",
+      "title": "在那奇妙的王国里",
+      "recommendedBooks": ["安徒生童话", "稻草人", "格林童话"],
+      "use": "阅读打卡清单：学生自己勾选读过哪本，不收集读后感，不做 AI 批改（0039）"
+    }
+  ]
+}

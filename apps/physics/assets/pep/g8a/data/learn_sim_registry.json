@@ -104,10 +104,8 @@
   },
   {
    "simId": "ch04_mirror_image_observation",
-   "pageKind": "static_note",
-   "dataFile": "-",
-   "placeholder": false,
-   "hintKey": "ch04_mirror_image_observation"
+   "pageKind": "ch04_mirror",
+   "dataFile": "ch04-observation-mirror-image.json"
   },
   {
    "simId": "ch04_reflection_observation",
