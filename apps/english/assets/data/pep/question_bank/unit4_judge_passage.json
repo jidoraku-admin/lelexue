@@ -9,25 +9,26 @@
    "id": "english.g3.pep.u04.jp001",
    "itemType": "judge_passage",
    "knowledgePoints": [
-    "english.g3.pep.u04.k001"
+    "english.g3.pep.u04.k001",
+    "english.g3.pep.u04.k002"
    ],
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Amy: Look at the flower!\nBen: Wow!\nAmy 让 Ben 看什么？"
+    "text": "Amy: Do you like apples?\nBen: No, I don't. I like bananas.\nBen 喜欢什么？"
    },
    "options": [
     {
-     "text": "花"
+     "text": "香蕉"
     },
     {
-     "text": "树"
+     "text": "苹果"
     },
     {
-     "text": "草"
+     "text": "葡萄"
     },
     {
-     "text": "叶子"
+     "text": "橙子"
     }
    ],
    "answer": {
@@ -35,12 +36,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "Look at the flower! 是让他看花。"
+    "text": "Ben 说 No, I don't，又说 I like bananas。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -54,22 +55,16 @@
     "english.g3.pep.u04.k002"
    ],
    "level": 3,
-   "difficulty": 4,
+   "difficulty": 3,
    "stem": {
-    "text": "Tom: I like the green leaf.\nAmy: I like the red flower.\n谁喜欢花？"
+    "text": "Amy: Do you like the farm?\nBen: Yes, I do.\nBen 喜欢农场吗？"
    },
    "options": [
     {
-     "text": "Amy"
+     "text": "喜欢"
     },
     {
-     "text": "Tom"
-    },
-    {
-     "text": "两人都是"
-    },
-    {
-     "text": "都不是"
+     "text": "不喜欢"
     }
    ],
    "answer": {
@@ -77,12 +72,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "Amy 说 I like the red flower.。"
+    "text": "Yes, I do. 就是喜欢。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -98,20 +93,17 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Amy: Look at the tree. It's tall.\nBen: Look at the grass. It's short.\n谁更高？"
+    "text": "Amy: How can we help the flowers?\nBen: We can water the flowers.\nBen 说可以怎么帮花？"
    },
    "options": [
     {
-     "text": "树"
+     "text": "浇水"
     },
     {
-     "text": "草"
+     "text": "摘花"
     },
     {
-     "text": "一样高"
-    },
-    {
-     "text": "不知道"
+     "text": "画花"
     }
    ],
    "answer": {
@@ -119,12 +111,12 @@
     "index": 0
    },
    "explanation": {
-    "text": "树 tall，草 short。"
+    "text": "water the flowers 是给花浇水。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
@@ -140,20 +132,17 @@
    "level": 3,
    "difficulty": 4,
    "stem": {
-    "text": "Amy: Look at the flower. It's red.\nBen: Look at the leaf. It's green.\n花是什么颜色？"
+    "text": "Plants need air, water and sun.\n下面哪一样是植物需要的？"
    },
    "options": [
     {
-     "text": "红色"
+     "text": "太阳"
     },
     {
-     "text": "绿色"
+     "text": "香蕉"
     },
     {
-     "text": "黄色"
-    },
-    {
-     "text": "蓝色"
+     "text": "农场"
     }
    ],
    "answer": {
@@ -161,17 +150,17 @@
     "index": 0
    },
    "explanation": {
-    "text": "Amy 说花是 red。"
+    "text": "句子里说植物需要 air、water 和 sun。"
    },
    "source": {
     "origin": "original",
     "generator": "manual",
-    "reference": "人工编写，依据 pep/unit4.json 句型"
+    "reference": "人工编写，依据 pep/unit4.json 句型（课本 p40–47 知识点）"
    },
    "version": 1,
    "status": "draft",
    "validation": "not_checked",
-   "lesson": 2
+   "lesson": 3
   }
  ]
 }

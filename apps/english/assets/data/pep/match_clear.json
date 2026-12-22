@@ -179,52 +179,52 @@
    ],
    "pairs": [
     {
-     "en": "seed",
-     "zh": "种子",
-     "img": "seed",
-     "audio": "seed"
+     "en": "apple",
+     "zh": "苹果",
+     "img": "apple",
+     "audio": "apple"
     },
     {
-     "en": "leaf",
-     "zh": "叶子",
-     "img": "leaf",
-     "audio": "leaf"
+     "en": "banana",
+     "zh": "香蕉",
+     "img": "banana",
+     "audio": "banana"
     },
     {
-     "en": "flower",
-     "zh": "花",
-     "img": "flower",
-     "audio": "flower"
+     "en": "grape",
+     "zh": "葡萄",
+     "img": "grape",
+     "audio": "grape"
     },
     {
-     "en": "tree",
-     "zh": "树",
-     "img": "tree",
-     "audio": "tree"
+     "en": "orange",
+     "zh": "橙子",
+     "img": "orange",
+     "audio": "orange"
     },
     {
-     "en": "grass",
-     "zh": "草",
-     "img": "grass",
-     "audio": "grass"
+     "en": "farm",
+     "zh": "农场",
+     "img": "farm",
+     "audio": "farm"
     },
     {
-     "en": "tall",
-     "zh": "高的",
-     "img": "tall",
-     "audio": "tall"
+     "en": "air",
+     "zh": "空气",
+     "img": "air",
+     "audio": "air"
     },
     {
-     "en": "short",
-     "zh": "矮的",
-     "img": "short",
-     "audio": "short"
+     "en": "sun",
+     "zh": "太阳",
+     "img": "sun",
+     "audio": "sun"
     },
     {
-     "en": "green",
-     "zh": "绿色",
-     "img": "green",
-     "audio": "green"
+     "en": "water",
+     "zh": "水",
+     "img": "water",
+     "audio": "water"
     }
    ]
   },
