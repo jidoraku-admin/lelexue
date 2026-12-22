@@ -1163,7 +1163,15 @@ class _ChineseEntryState extends State<ChineseEntry> {
                   ? (_unitComplete(u)
                         ? '${chineseUnitLabel(u)} ✓'
                         : chineseUnitLabel(u))
-                  : '${chineseUnitLabel(u)} 🔒',
+                  : chineseUnitLabel(u),
+              image: _unlocked(u)
+                  ? null
+                  : const Icon(
+                      Icons.lock_rounded,
+                      key: ValueKey('unit-lock'),
+                      size: 32,
+                      color: LxColors.text,
+                    ),
               state: u == _unit ? ChoiceState.selected : ChoiceState.normal,
               onTap: _unlocked(u) ? () => _selectUnit(u) : null,
             ),
