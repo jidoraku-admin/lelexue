@@ -4,7 +4,6 @@
 import 'dart:convert';
 
 import 'core/common_texts.dart';
-import 'core/catalog.dart';
 import 'core/physics_assets.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -15,7 +14,6 @@ import 'story/race_story.dart' show StorySegment;
 import 'story/story_data.dart';
 import 'story/rest_reminder_banner.dart';
 import 'story/story_chain.dart';
-import 'hub_texts.dart';
 
 class Ch02PitchObservationPage extends StatefulWidget {
   const Ch02PitchObservationPage({
@@ -169,8 +167,7 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
     }
     return LessonScaffold(
       subject: 'physics',
-      title:
-          '${PhysicsCatalog.current.unit(2).title}$hubTitleJoiner${_ui['titleSuffix'] ?? ''}',
+      title: _ui['titleSuffix'] ?? '',
       phase: 1,
       onClose: () => Navigator.of(context).maybePop(),
       trailing: LxButton.secondary(
@@ -182,8 +179,8 @@ class _Ch02PitchObservationPageState extends State<Ch02PitchObservationPage> {
       body: _error != null
           ? Center(
               child: (_ui['loadFailed'] as String?) != null
-              ? Text(_ui['loadFailed'] as String)
-              : const LevelLoadFailedText(),
+                  ? Text(_ui['loadFailed'] as String)
+                  : const LevelLoadFailedText(),
             )
           : all == null
           ? const Center(child: CircularProgressIndicator())
