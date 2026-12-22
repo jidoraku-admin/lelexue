@@ -337,7 +337,7 @@
    ],
    "script": {
     "what": "问颜色：What colour is it?，回答 It's ___.",
-    "why": "What colour 是「什么颜色」，答句直接用 It's 加颜色词，问句和答句一一对应。",
+    "why": "colour 是「颜色」，What colour 问「什么颜色」，答句直接用 It's 加颜色词；两种颜色混在一起用 make，如 Red and blue make purple.",
     "demo": "调色盘点选一种颜色，物体变色，同时出问句与答句。"
    },
    "demo": {
@@ -365,9 +365,9 @@
     "english.g3.pep.u05.k005"
    ],
    "script": {
-    "what": "说喜欢的颜色：I like ___.",
-    "why": "like 后面直接放颜色词，说的是自己的喜好，不是物体的颜色。",
-    "demo": "点选颜色，物体变色，句子出 I like ___.，对比 It's ___. 的差别。"
+    "what": "说喜欢的颜色：What colours do you like? I like red and pink.",
+    "why": "like 后面直接放颜色词，喜欢几种颜色就用 and 连起来，说的是自己的喜好，不是物体的颜色。",
+    "demo": "点选颜色，物体变色，句子出 What colours do you like? I like ___ and ___.，对比 It's ___. 的差别。"
    },
    "demo": {
     "template": "step_through",
@@ -375,11 +375,11 @@
      "steps": [
       {
        "title": "点选",
-       "text": "点选颜色，物体变色，句子出 I like ___.，对比 It's ___. 的差别。"
+       "text": "点选颜色，物体变色，句子出 What colours do you like? I like ___ and ___.，对比 It's ___. 的差别。"
       },
       {
        "title": "句子联动",
-       "text": "I like ___.（可选：red / yellow / green / blue / pink）"
+       "text": "What colours do you like? I like ___ and ___.（可选：red / yellow / green / blue / pink）"
       }
      ]
     }

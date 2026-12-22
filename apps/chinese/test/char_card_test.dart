@@ -21,7 +21,10 @@ Widget _page(LessonLearn l, {void Function(String)? onSpeak}) => MaterialApp(
 
 /// CH-73：各单元逐步补卡；已有卡的单元须字段齐全、笔画数与笔顺条数一致。
 /// CH-93-a 更正的字，笔顺待 CH-93-c 补齐。
-const _noStrokesYet = {'孵', '吗', '睛', '嚼', '舍', '贞', '笋', '侦'};
+const _noStrokesYet = {
+  '孵', '吗', '睛', '嚼', '舍', '贞', '笋', '侦', // CH-93-a
+  '硝', '危', '险', '势', '瓦', '帘', '担', // CH-93 第 25 课新补
+};
 
 void _checkUnitCards(int unit, {required int expectChars}) {
   test('第 $unit 单元每个生字都有卡与开源笔顺', () {
