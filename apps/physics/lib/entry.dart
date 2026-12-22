@@ -78,6 +78,7 @@ import 'learn/knowledge_album_page.dart';
 import 'learn/learn_data.dart';
 import 'lamp/lamp_texts.dart';
 import 'learn/learn_page.dart';
+import 'learn/learn_sim_registry.dart';
 import 'learn/learn_texts.dart';
 import 'hub_texts.dart';
 
@@ -486,9 +487,14 @@ class _PhysicsEntryState extends State<_PhysicsEntry> {
           initialScreen: screen,
           texts: _learnTexts,
           explain: _explain[k],
-          simBuilder: (id) => id == 'ch01_observation'
-              ? const _Ch01ObservationLoader()
-              : const SizedBox.shrink(),
+          simBuilder: (id) {
+            if (id == 'ch01_observation') return const _Ch01ObservationLoader();
+            final code = learnSimPageCode(id);
+            final build = code == null ? null : _pageRegistry[code];
+            return build == null
+                ? const Scaffold(body: Center(child: EntryText('questionsLoadFailed')))
+                : build();
+          },
           onLearned: () {
             if (mounted && !_learned(k)) {
               _update(_progress.withLessonStep(ch, lesson, 'learn'));
