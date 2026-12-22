@@ -415,11 +415,28 @@ class _LessonListPageState extends State<LessonListPage> {
     );
     final done = lessonStepStars(d.progress, step, d.unit) > 0;
     final label = lessonStepLabel(step.kind);
-    return LxButton.secondary(
+    final button = LxButton.secondary(
       key: ValueKey<String>('step-${lessons[i].number}-${step.kind.name}'),
-      label: !unlocked ? '🔒 $label' : (done ? '✓ $label' : label),
+      label: done && unlocked ? '✓ $label' : label,
       expand: false,
       onPressed: unlocked ? () => _openStep(d, lessons[i], step) : null,
+    );
+    if (unlocked) return button;
+    // 锁定态用图标而非表情符号（§10 第 2 条）。
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          Icons.lock_rounded,
+          key: ValueKey<String>(
+            'step-lock-${lessons[i].number}-${step.kind.name}',
+          ),
+          size: 18,
+          semanticLabel: '未解锁',
+        ),
+        const SizedBox(width: 4),
+        button,
+      ],
     );
   }
 }
