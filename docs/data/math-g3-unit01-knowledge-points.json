@@ -9,6 +9,7 @@
       {
         "id": "math.g3.v1.u01.k001",
         "name": "从上面看正方体的形状",
+        "pages": "1、4",
         "game": "match_viewpoint",
         "level": 1,
         "validation": "checked"
@@ -23,6 +24,7 @@
       {
         "id": "math.g3.v1.u01.k003",
         "name": "从上面看圆柱的形状",
+        "pages": "1",
         "game": "observe_choice",
         "level": 1,
         "validation": "checked"
@@ -30,6 +32,7 @@
       {
         "id": "math.g3.v1.u01.k004",
         "name": "从上面看平放长方体的形状",
+        "pages": "1",
         "game": "match_viewpoint",
         "level": 1,
         "validation": "checked"
@@ -44,6 +47,7 @@
       {
         "id": "math.g3.v1.u01.k006",
         "name": "正方体的面的形状",
+        "pages": "3、4",
         "game": "observe_choice",
         "level": 1,
         "validation": "checked"
