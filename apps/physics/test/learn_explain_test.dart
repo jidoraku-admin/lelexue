@@ -1,0 +1,58 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lelexue_physics/learn/learn_data.dart';
+import 'package:lelexue_physics/learn/learn_explain.dart';
+import 'package:lelexue_physics/learn/learn_page.dart';
+import 'package:lelexue_physics/learn/learn_texts.dart';
+import 'package:material_ui/material_ui.dart';
+
+// PH-IN-40：学页接入共通讲解播放器；缺片显示文字讲解兜底。
+const _raw = '''
+{"source":"测试","authored_by":"human","lessons":[
+{"lessonId":"a","screens":[{"type":"phenomenon","text":"现象一"},{"type":"phenomenon","text":"现象二"}]}]}
+''';
+
+void main() {
+  final scripts = parseExplainScripts(
+    File('assets/pep/g8a/explain/explain_scripts.json').readAsStringSync(),
+  );
+  final texts = parseLearnTexts(
+    File('assets/pep/g8a/learn/ui.json').readAsStringSync(),
+  );
+  test('22 课讲解数据都能解析，三问非空', () {
+    expect(scripts.length, 22);
+    for (final l in scripts.values) {
+      expect(l.script.what, isNotEmpty);
+      expect(l.script.demo, isNotEmpty);
+    }
+  });
+  test('坏数据不抛错', () {
+    expect(parseExplainScripts('not json'), isEmpty);
+    expect(parseExplainScripts('{"lessons":[{"lessonId":"x"}]}'), isEmpty);
+  });
+  for (final w in [390.0, 1280.0]) {
+    testWidgets('第一屏显示文字讲解（宽 $w）', (t) async {
+      t.view.physicalSize = Size(w, 900);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(
+        MaterialApp(
+          home: LearnLessonPage(
+            title: 't',
+            lesson: parseLearnChapter(_raw).first,
+            texts: texts,
+            explain: scripts['ch01-l1'],
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('learn-explain')), findsOneWidget);
+      expect(find.byKey(const Key('explainTextFallback')), findsOneWidget);
+      expect(find.text('是什么'), findsOneWidget);
+      await t.tap(find.byKey(const Key('learn-next')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('learn-explain')), findsNothing);
+    });
+  }
+}
