@@ -11,16 +11,11 @@ import '../learn/learn_page.dart';
 import 'lesson_manifest.dart';
 import 'lesson_progress.dart';
 import 'story_film_page.dart';
-import 'unit_manifest.dart';
-import '../build/build_judge.dart';
-import 'unit_challenge.dart';
 
 /// 一课里可能出现的掌握步骤（只显示有题的步骤）。
 enum LessonStepKind {
   observe('基础练习（1★）'),
   apply('应用挑战（2★）'),
-  build('方块搭建'),
-  occlusion('找出被挡住的方块'),
   net('展开图折纸盒'),
   length('条块搭长度'),
   fraction('分块拼分数'),
@@ -183,29 +178,6 @@ class _LessonListPageState extends State<LessonListPage> {
     ).push(MaterialPageRoute(builder: (_) => KnowledgeAlbumPage(cards: cards)));
   }
 
-  Future<void> _openChallenge() async {
-    final done = widget.learned?.call() ?? const <String>{};
-    if (!unitCardsComplete(done, _learn.keys)) {
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        mathToast(
-          '集齐本单元的知识卡，单元挑战就开放啦。',
-          key: const Key('challenge-locked-toast'),
-        ),
-      );
-      return;
-    }
-    try {
-      final raw = await widget.read(widget.unitNo, LessonStepKind.build);
-      if (raw == null || !mounted) return;
-      final items = parseBuildItems(raw);
-      await Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => UnitChallengePage(items: items)),
-      );
-    } catch (_) {
-      // 搭建题读不到只不进挑战，练习不受影响。
-    }
-  }
-
   // 看故事：点卡片才打开播放页（不自动播放）。看完或加载失败进第一课；跳过回到单元页。
   void _openStory(LessonCatalog catalog, StoryFilm film) {
     final first = lessonsOfUnit(widget.unitNo)
@@ -304,21 +276,6 @@ class _LessonListPageState extends State<LessonListPage> {
                   title: '知识卡册',
                   subtitle: '每学完一课收一张本课要点卡',
                   onTap: _openAlbum,
-                ),
-              if (_learn.isNotEmpty &&
-                  (unitSpecFor(widget.unitNo)?.hasChallenge ?? false))
-                MathEntryCard(
-                  key: const Key('unit-challenge'),
-                  leading:
-                      unitCardsComplete(
-                        widget.learned?.call() ?? const <String>{},
-                        _learn.keys,
-                      )
-                      ? Icons.extension
-                      : Icons.lock_outline,
-                  title: '单元挑战：搭建解谜',
-                  subtitle: '集齐本单元知识卡开放，三档自选',
-                  onTap: _openChallenge,
                 ),
               for (final lesson in lessonsOfUnit(widget.unitNo))
                 if (catalog.stepsOf(lesson).isNotEmpty)
