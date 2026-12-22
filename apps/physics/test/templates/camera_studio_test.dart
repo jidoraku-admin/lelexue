@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lelexue_physics/templates/t2_light/camera_studio_page.dart';
 import 'package:lelexue_physics/templates/t2_light/t2_optics.dart';
+import 'package:lelexue_physics/templates/template_checks.dart';
 import 'package:lelexue_physics/templates/template_common.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -202,6 +203,64 @@ void main() {
     expect(find.byKey(const Key('cam-finished')), findsOneWidget);
     await tapKey(t, 'cam-again');
     expect(find.byKey(const Key('cam-goal')), findsOneWidget);
+  });
+
+  Future<void> reachFinished(WidgetTester t, Widget w) async {
+    tall(t);
+    await t.pumpWidget(w);
+    await tapKey(t, 'cam-eye');
+    await tapKey(t, 'cam-inv-upright');
+    await tapKey(t, 'cam-size-big');
+    await tapKey(t, 'cam-real-virtual');
+    await tapKey(t, 'cam-check');
+    await tapKey(t, 'cam-next');
+    expect(find.byKey(const Key('cam-finished')), findsOneWidget);
+  }
+
+  testWidgets('过关考验：结算处接 TemplateChecks，答完只上报一次', (t) async {
+    final bank = File(
+      'assets/pep/g8a/data/ch05-lens-concept.json',
+    ).readAsStringSync();
+    final mapping = File(
+      'assets/pep/g8a/data/check_mapping.json',
+    ).readAsStringSync();
+    var passed = 0;
+    await reachFinished(
+      t,
+      MaterialApp(
+        home: CameraStudioPage(
+          source: src,
+          sceneId: 'm1',
+          check: const CheckSpec(
+            bankId: 'ch05-lens-concept',
+            count: 2,
+            knowledgeIds: [],
+          ),
+          checkSource: bank,
+          checkMappingSource: mapping,
+          onCheckPassed: () => passed++,
+        ),
+      ),
+    );
+    var guard = 0;
+    while (find.byKey(const Key('checks-passed')).evaluate().isEmpty &&
+        guard++ < 8) {
+      await t.ensureVisible(find.byKey(const Key('checks-option-0')));
+      await t.tap(find.byKey(const Key('checks-option-0')));
+      await t.pump();
+      await t.ensureVisible(find.byKey(const Key('checks-next')));
+      await t.tap(find.byKey(const Key('checks-next')));
+      await t.pump(const Duration(milliseconds: 300));
+    }
+    expect(find.byKey(const Key('checks-passed')), findsOneWidget);
+    expect(passed, 1);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('不传 check：结算页没有过关考验', (t) async {
+    await reachFinished(t, host(sceneId: 'm1'));
+    expect(find.byKey(const Key('checks-prompt')), findsNothing);
+    await t.pumpWidget(const SizedBox());
   });
 
   testWidgets('readOnly：无三开关、无检查按钮，只看现象', (t) async {

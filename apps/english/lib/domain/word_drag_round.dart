@@ -4,6 +4,9 @@ import 'package:shared/game_kit/game_kit.dart' as kit;
 import 'game_kit_bridge.dart' show EnglishKitScorer;
 
 /// 一个拖拼项：词、中文义、拖拼块（拼回即词）、图标与音频 id。
+/// 每行最多 4 个槽位：每格 70 宽，390 宽手机上长词也不溢出。
+const _slotsPerRow = 4;
+
 class WordDragItem {
   const WordDragItem({
     required this.id,
@@ -78,7 +81,12 @@ class WordDragRound {
         layout: kit.BuildLayout.grid,
         slots: [
           for (var i = 0; i < n; i++)
-            kit.DragSlot(id: 's$i', acceptsKind: const {'seg'}, row: 0, col: i),
+            kit.DragSlot(
+              id: 's$i',
+              acceptsKind: const {'seg'},
+              row: i ~/ _slotsPerRow,
+              col: i % _slotsPerRow,
+            ),
         ],
         parts: [
           for (var i = 0; i < n; i++)
