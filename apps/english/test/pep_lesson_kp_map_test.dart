@@ -180,4 +180,14 @@ void main() {
       );
     }
   });
+
+  test('Revision 与附录 1–6 已登记页码（EN-T-327）', () {
+    final back = (map['backMatter'] as List).cast<Map<String, dynamic>>();
+    expect(back.length, 7);
+    expect(back.first['pages'], 'p74-77');
+    expect(back.last['pages'], 'p91');
+    for (final b in back) {
+      expect(b['pages'], matches(RegExp(r'^p\d+(-\d+)?$')));
+    }
+  });
 }

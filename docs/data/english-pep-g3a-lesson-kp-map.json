@@ -2141,5 +2141,56 @@
    ],
    "productWordsNotInTextbookPoints": []
   }
+ ],
+ "backMatter": [
+  {
+   "id": "en.g3a.back.revision",
+   "name": "Revision Being a good guest",
+   "pages": "p74-77",
+   "kind": "revision",
+   "status": "registered"
+  },
+  {
+   "id": "en.g3a.back.app1-songs",
+   "name": "Appendix 1 Songs",
+   "pages": "p78-79",
+   "kind": "appendix",
+   "status": "registered"
+  },
+  {
+   "id": "en.g3a.back.app2-chants",
+   "name": "Appendix 2 Chants in Letters and sounds",
+   "pages": "p80-82",
+   "kind": "appendix",
+   "status": "registered"
+  },
+  {
+   "id": "en.g3a.back.app3-unit-words",
+   "name": "Appendix 3 Words in each unit",
+   "pages": "p83-85",
+   "kind": "appendix",
+   "status": "registered"
+  },
+  {
+   "id": "en.g3a.back.app4-vocabulary",
+   "name": "Appendix 4 Vocabulary",
+   "pages": "p86-88",
+   "kind": "appendix",
+   "status": "registered"
+  },
+  {
+   "id": "en.g3a.back.app5-expressions",
+   "name": "Appendix 5 Useful expressions",
+   "pages": "p89-90",
+   "kind": "appendix",
+   "status": "registered"
+  },
+  {
+   "id": "en.g3a.back.app6-alphabet",
+   "name": "Appendix 6 The alphabet",
+   "pages": "p91",
+   "kind": "appendix",
+   "status": "registered"
+  }
  ]
 }
