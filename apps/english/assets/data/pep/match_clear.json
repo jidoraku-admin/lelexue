@@ -1,0 +1,344 @@
+{
+ "edition": "pep",
+ "authored_by": "ai",
+ "validation": "not_checked",
+ "note": "消除配对（R6）数据，词取自同单元 unit<N>.json 的词表，新课只改此文件（决定 0082）。字段：grid=[行,列]（行列均为偶数），pairs[].{en,zh,img,audio}",
+ "units": {
+  "unit1": {
+   "grid": [
+    4,
+    4
+   ],
+   "pairs": [
+    {
+     "en": "hello",
+     "zh": "你好",
+     "img": "hello",
+     "audio": "hello"
+    },
+    {
+     "en": "hi",
+     "zh": "嗨",
+     "img": "hi",
+     "audio": "hi"
+    },
+    {
+     "en": "goodbye",
+     "zh": "再见",
+     "img": "goodbye",
+     "audio": "goodbye"
+    },
+    {
+     "en": "bye",
+     "zh": "再见",
+     "img": "bye",
+     "audio": "bye"
+    },
+    {
+     "en": "smile",
+     "zh": "微笑",
+     "img": "smile",
+     "audio": "smile"
+    },
+    {
+     "en": "listen",
+     "zh": "听",
+     "img": "listen",
+     "audio": "listen"
+    },
+    {
+     "en": "help",
+     "zh": "帮助",
+     "img": "help",
+     "audio": "help"
+    },
+    {
+     "en": "share",
+     "zh": "分享",
+     "img": "share",
+     "audio": "share"
+    }
+   ]
+  },
+  "unit2": {
+   "grid": [
+    4,
+    4
+   ],
+   "pairs": [
+    {
+     "en": "grandmother",
+     "zh": "祖母",
+     "img": "grandmother",
+     "audio": "grandmother"
+    },
+    {
+     "en": "grandma",
+     "zh": "奶奶",
+     "img": "grandma",
+     "audio": "grandma"
+    },
+    {
+     "en": "mother",
+     "zh": "母亲",
+     "img": "mother",
+     "audio": "mother"
+    },
+    {
+     "en": "mum",
+     "zh": "妈妈",
+     "img": "mum",
+     "audio": "mum"
+    },
+    {
+     "en": "father",
+     "zh": "父亲",
+     "img": "father",
+     "audio": "father"
+    },
+    {
+     "en": "dad",
+     "zh": "爸爸",
+     "img": "dad",
+     "audio": "dad"
+    },
+    {
+     "en": "me",
+     "zh": "我",
+     "img": "me",
+     "audio": "me"
+    },
+    {
+     "en": "grandfather",
+     "zh": "祖父",
+     "img": "grandfather",
+     "audio": "grandfather"
+    }
+   ]
+  },
+  "unit3": {
+   "grid": [
+    4,
+    4
+   ],
+   "pairs": [
+    {
+     "en": "dog",
+     "zh": "狗",
+     "img": "dog",
+     "audio": "dog"
+    },
+    {
+     "en": "cat",
+     "zh": "猫",
+     "img": "cat",
+     "audio": "cat"
+    },
+    {
+     "en": "bird",
+     "zh": "鸟",
+     "img": "bird",
+     "audio": "bird"
+    },
+    {
+     "en": "rabbit",
+     "zh": "兔子",
+     "img": "rabbit",
+     "audio": "rabbit"
+    },
+    {
+     "en": "fish",
+     "zh": "鱼",
+     "img": "fish",
+     "audio": "fish"
+    },
+    {
+     "en": "pet",
+     "zh": "宠物",
+     "img": "pet",
+     "audio": "pet"
+    },
+    {
+     "en": "fox",
+     "zh": "狐狸",
+     "img": "fox",
+     "audio": "fox"
+    },
+    {
+     "en": "panda",
+     "zh": "熊猫",
+     "img": "panda",
+     "audio": "panda"
+    }
+   ]
+  },
+  "unit4": {
+   "grid": [
+    4,
+    4
+   ],
+   "pairs": [
+    {
+     "en": "seed",
+     "zh": "种子",
+     "img": "seed",
+     "audio": "seed"
+    },
+    {
+     "en": "leaf",
+     "zh": "叶子",
+     "img": "leaf",
+     "audio": "leaf"
+    },
+    {
+     "en": "flower",
+     "zh": "花",
+     "img": "flower",
+     "audio": "flower"
+    },
+    {
+     "en": "tree",
+     "zh": "树",
+     "img": "tree",
+     "audio": "tree"
+    },
+    {
+     "en": "grass",
+     "zh": "草",
+     "img": "grass",
+     "audio": "grass"
+    },
+    {
+     "en": "tall",
+     "zh": "高的",
+     "img": "tall",
+     "audio": "tall"
+    },
+    {
+     "en": "short",
+     "zh": "矮的",
+     "img": "short",
+     "audio": "short"
+    },
+    {
+     "en": "green",
+     "zh": "绿色",
+     "img": "green",
+     "audio": "green"
+    }
+   ]
+  },
+  "unit5": {
+   "grid": [
+    4,
+    4
+   ],
+   "pairs": [
+    {
+     "en": "blue",
+     "zh": "蓝色",
+     "img": "blue",
+     "audio": "blue"
+    },
+    {
+     "en": "black",
+     "zh": "黑色",
+     "img": "black",
+     "audio": "black"
+    },
+    {
+     "en": "white",
+     "zh": "白色",
+     "img": "white",
+     "audio": "white"
+    },
+    {
+     "en": "orange",
+     "zh": "橙色",
+     "img": "orange",
+     "audio": "orange"
+    },
+    {
+     "en": "pink",
+     "zh": "粉色",
+     "img": "pink",
+     "audio": "pink"
+    },
+    {
+     "en": "purple",
+     "zh": "紫色",
+     "img": "purple",
+     "audio": "purple"
+    },
+    {
+     "en": "brown",
+     "zh": "棕色",
+     "img": "brown",
+     "audio": "brown"
+    },
+    {
+     "en": "look",
+     "zh": "看",
+     "img": "look",
+     "audio": "look"
+    }
+   ]
+  },
+  "unit6": {
+   "grid": [
+    4,
+    4
+   ],
+   "pairs": [
+    {
+     "en": "one",
+     "zh": "一",
+     "img": "one",
+     "audio": "one"
+    },
+    {
+     "en": "two",
+     "zh": "二",
+     "img": "two",
+     "audio": "two"
+    },
+    {
+     "en": "three",
+     "zh": "三",
+     "img": "three",
+     "audio": "three"
+    },
+    {
+     "en": "four",
+     "zh": "四",
+     "img": "four",
+     "audio": "four"
+    },
+    {
+     "en": "five",
+     "zh": "五",
+     "img": "five",
+     "audio": "five"
+    },
+    {
+     "en": "six",
+     "zh": "六",
+     "img": "six",
+     "audio": "six"
+    },
+    {
+     "en": "seven",
+     "zh": "七",
+     "img": "seven",
+     "audio": "seven"
+    },
+    {
+     "en": "eight",
+     "zh": "八",
+     "img": "eight",
+     "audio": "eight"
+    }
+   ]
+  }
+ }
+}
