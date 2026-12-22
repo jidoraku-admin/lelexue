@@ -2160,6 +2160,276 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i849",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "液体的沸点不同。在一个标准大气压下，酒精的沸点低于水。下面说法正确的是？"
+   },
+   "options": [
+    {
+     "text": "酒精比水更容易沸腾"
+    },
+    {
+     "text": "酒精沸腾时温度越来越高"
+    },
+    {
+     "text": "酒精和水沸点一定相同"
+    },
+    {
+     "text": "沸点高的液体不能沸腾"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "沸点低的液体加热到较低温度就能沸腾，酒精的沸点比水低，所以更容易沸腾。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节拓展点（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i850",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "要用液体温度计测一锅正在沸腾的水的温度，查沸点表应选哪类液体做测温液体？"
+   },
+   "options": [
+    {
+     "text": "沸点比水低得多的液体"
+    },
+    {
+     "text": "沸点高于水沸点的液体"
+    },
+    {
+     "text": "凝固点高于水沸点的液体"
+    },
+    {
+     "text": "随便哪种都行"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 1
+   },
+   "explanation": {
+    "text": "测温液体在被测温度下必须仍是液体，所以它的沸点要高于被测水的沸点。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节拓展点（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i851",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "纸锅里装水放在火上烧，水沸腾了纸锅却没有烧着，原因是？"
+   },
+   "options": [
+    {
+     "text": "水沸腾时温度保持不变，低于纸的着火点"
+    },
+    {
+     "text": "纸的着火点比水的沸点低，但纸不怕火"
+    },
+    {
+     "text": "水把火焰隔开了"
+    },
+    {
+     "text": "水沸腾时会放出热量使纸降温"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "水沸腾后持续吸热、温度保持在沸点，达不到纸的着火点，纸就不会燃烧。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节拓展点（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i852",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "纸锅里的水烧干后，纸锅很快烧起来，这说明什么？"
+   },
+   "options": [
+    {
+     "text": "纸的温度升到了着火点"
+    },
+    {
+     "text": "水的沸点升高了"
+    },
+    {
+     "text": "纸的着火点降低了"
+    },
+    {
+     "text": "火焰变大了"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "没有水后，纸能被继续加热到着火点，所以会燃烧。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节拓展点（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i853",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "电冰箱制冷时，制冷液在冷冻室里发生的物态变化和吸放热情况是？"
+   },
+   "options": [
+    {
+     "text": "汽化，吸热"
+    },
+    {
+     "text": "液化，放热"
+    },
+    {
+     "text": "汽化，放热"
+    },
+    {
+     "text": "液化，吸热"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "制冷液在冷冻室汽化吸热，使箱内降温；到箱外管子里液化放热。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节拓展点（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i854",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "青藏铁路路基边的热棒能防止冻土融化，主要依靠棒内液体的什么过程？"
+   },
+   "options": [
+    {
+     "text": "在下端汽化吸热、在上端液化放热，把热量带出路基"
+    },
+    {
+     "text": "一直保持固态不变"
+    },
+    {
+     "text": "在上端汽化吸热"
+    },
+    {
+     "text": "把冷量直接加热到路基"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "棒内液体在下端吸收路基的热量汽化，上升到上端遇冷液化放热，把热量散到空气中。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节拓展点（概括，不入库原文）。PH-IN-55 拓展点；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
