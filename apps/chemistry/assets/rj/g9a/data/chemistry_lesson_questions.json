@@ -745,20 +745,6 @@
       "explanation": "正极产生氧气，负极产生氢气。"
     },
     {
-      "id": "lq-u04-l2-02",
-      "lesson": "u04.l2",
-      "knowledgePointId": "chemistry.g9.v1.u04.k005",
-      "level": 1,
-      "prompt": "电解水实验中，氢气与氧气的体积比约为？",
-      "options": [
-        "1 : 2",
-        "1 : 1",
-        "2 : 1"
-      ],
-      "answerIndex": 2,
-      "explanation": "负极氢气体积约是正极氧气的 2 倍。"
-    },
-    {
       "id": "lq-u04-l2-03",
       "lesson": "u04.l2",
       "knowledgePointId": "chemistry.g9.v1.u04.k005",
@@ -843,34 +829,6 @@
       "explanation": "化学变化中分子分成原子，原子重新组合，原子种类不变。"
     },
     {
-      "id": "lq-u04-l2-09",
-      "lesson": "u04.l2",
-      "knowledgePointId": "chemistry.g9.v1.u04.k005",
-      "level": 2,
-      "prompt": "电解水时，两极气体的体积比 V(氢) : V(氧) 约为 2 : 1，这说明？",
-      "options": [
-        "相同条件下，生成氢气的分子数约是氧气的 2 倍",
-        "氢气比氧气重",
-        "水中氢元素质量是氧元素的 2 倍"
-      ],
-      "answerIndex": 0,
-      "explanation": "相同条件下气体体积比等于分子数比；质量比则是 1 : 8。"
-    },
-    {
-      "id": "lq-u04-l2-10",
-      "lesson": "u04.l2",
-      "knowledgePointId": "chemistry.g9.v1.u04.k005",
-      "level": 3,
-      "prompt": "电解 18 g 水，理论上生成氢气和氧气的质量比为？",
-      "options": [
-        "8 : 1",
-        "1 : 8",
-        "2 : 1"
-      ],
-      "answerIndex": 1,
-      "explanation": "氢气 2 g、氧气 16 g，质量比 1 : 8。"
-    },
-    {
       "id": "lq-u04-l2-11",
       "lesson": "u04.l2",
       "knowledgePointId": "chemistry.g9.v1.u04.k005",
@@ -885,18 +843,60 @@
       "explanation": "水分解成氢、氧两种元素组成的气体，原子不再分。"
     },
     {
-      "id": "lq-u04-l2-12",
+      "id": "lq-u04-l2-17",
+      "lesson": "u04.l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 1,
+      "prompt": "电解水的实验说明水由哪两种元素组成？",
+      "options": [
+        "氢元素和氧元素",
+        "氢元素和氮元素",
+        "氧元素和碳元素"
+      ],
+      "answerIndex": 0,
+      "explanation": "水通电分解生成氢气和氧气，说明水由氢元素和氧元素组成。"
+    },
+    {
+      "id": "lq-u04-l2-18",
+      "lesson": "u04.l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 2,
+      "prompt": "点燃氢气之前为什么必须先验纯？",
+      "options": [
+        "不纯的氢气点燃时可能发生爆炸",
+        "纯净的氢气不能燃烧",
+        "验纯后氢气才会变成氧气"
+      ],
+      "answerIndex": 0,
+      "explanation": "氢气不纯（混有空气）时点燃可能爆炸，所以点燃前要先验纯。"
+    },
+    {
+      "id": "lq-u04-l2-19",
       "lesson": "u04.l2",
       "knowledgePointId": "chemistry.g9.v1.u04.k005",
       "level": 3,
-      "prompt": "电解水时负极玻璃管收集到 10 mL 气体，则正极玻璃管约收集到？",
+      "prompt": "检验电解水得到的两种气体：一种能使燃着的木条燃烧得更旺，另一种能被点燃并发出淡蓝色火焰。它们分别是？",
       "options": [
-        "5 mL",
-        "20 mL",
-        "10 mL"
+        "氧气、氢气",
+        "氢气、氧气",
+        "氧气、氮气"
       ],
       "answerIndex": 0,
-      "explanation": "氢气与氧气体积比约为 2 : 1。"
+      "explanation": "氧气支持燃烧，使燃着的木条燃烧更旺；氢气能燃烧，火焰呈淡蓝色。"
+    },
+    {
+      "id": "lq-u04-l2-16",
+      "lesson": "u04.l2",
+      "knowledgePointId": "chemistry.g9.v1.u04.k005",
+      "level": 3,
+      "prompt": "在氢气燃烧的火焰上方罩一个干燥的冷烧杯，杯壁出现水雾。这个现象说明？",
+      "options": [
+        "氢气燃烧生成了水",
+        "氢气燃烧生成了氧气",
+        "烧杯本身会产生水"
+      ],
+      "answerIndex": 0,
+      "explanation": "杯壁的水雾是氢气燃烧生成的水，与电解水互为逆过程，都说明水由氢、氧两种元素组成。"
     },
     {
       "id": "lq-u04-l2-13",
