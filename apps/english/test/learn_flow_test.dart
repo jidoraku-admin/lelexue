@@ -69,6 +69,7 @@ void main() {
     await t.tap(find.byKey(const Key('learn-next')));
     await t.pump();
     expect(find.byKey(const Key('learn-points')), findsOneWidget);
+    await t.ensureVisible(find.byKey(const Key('learn-complete')));
     await t.tap(find.byKey(const Key('learn-complete')));
     await t.pumpAndSettle();
     expect(done, 1);
@@ -89,5 +90,11 @@ void main() {
       t.widget<LxButton>(find.byKey(const Key('learn-next'))).onPressed,
       isNotNull,
     );
+  });
+
+  testWidgets('学页顶部有进度条与分段条（EN-T-326）', (t) async {
+    await pump(t);
+    expect(find.byKey(const Key('lesson-phase-0')), findsOneWidget);
+    expect(find.byType(LessonProgressBar), findsOneWidget);
   });
 }

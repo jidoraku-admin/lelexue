@@ -81,22 +81,26 @@ class _LearnFlowPageState extends State<LearnFlowPage> {
   @override
   Widget build(BuildContext context) {
     final total = _screens.length + 1;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('学习 ${_index + 1}/$total'),
-        actions: [
-          LxButton.secondary(
-            key: const Key('learn-skip'),
-            onPressed: _onPoints ? null : () => _go(_screens.length),
-            label: '跳过本课学习',
-            expand: false,
-          ),
-        ],
-      ),
+    return LessonScaffold(
+      subject: 'english',
+      title: '学习 ${_index + 1}/$total',
+      phase: 0,
+      step: _index + 1,
+      total: total,
+      onClose: () => Navigator.of(context).maybePop(),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(0),
         child: Column(
           children: [
+            Align(
+              alignment: Alignment.centerRight,
+              child: LxButton.secondary(
+                key: const Key('learn-skip'),
+                onPressed: _onPoints ? null : () => _go(_screens.length),
+                label: '跳过本课学习',
+                expand: false,
+              ),
+            ),
             Expanded(child: SingleChildScrollView(child: _body(context))),
             Row(
               children: [
