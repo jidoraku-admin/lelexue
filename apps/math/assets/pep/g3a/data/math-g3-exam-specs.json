@@ -5,7 +5,6 @@
   },
   "units": [
     {"unitId": "math.g3.v1.u01", "passThreshold": 0.67, "recapHint": "回去温习没过的那一式，再来一次就好。", "picks": [
-      {"knowledgePoint": "math.g3.v1.u01.k005", "source": "occlusion", "count": 1, "itemFrom": 0, "itemTo": 6},
       {"knowledgePoint": "math.g3.v1.u01.k006", "source": "net", "count": 1, "itemFrom": 0, "itemTo": 6},
       {"knowledgePoint": "math.g3.v1.u01.k001", "source": "choice", "count": 1, "itemFrom": 0, "itemTo": 6}
     ]},

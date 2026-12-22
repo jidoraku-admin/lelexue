@@ -55,12 +55,12 @@ void main() {
     final spec = parseExamSpecs(_one(_okPick, th: '0.5')).single;
     expect(spec.total, 2);
     expect(examPassLine(spec), 1);
-    final spec3 = specs.first; // 3 题 × 0.67 → 过线 3? ceil(2.01)=3
-    expect(examPassLine(spec3), 3);
+    final spec3 = specs.first; // 2 题 × 0.67 → ceil(1.34)=2（MA-69：遮挡题已移出）
+    expect(examPassLine(spec3), 2);
   });
 
   test('第 1 单元规则：含操作玩法，选择题只作小检查', () {
     final u1 = specs.firstWhere((s) => s.unitId == 'math.g3.v1.u01');
-    expect(u1.picks.where((p) => p.source != PlayKind.choice).length, 2);
+    expect(u1.picks.where((p) => p.source != PlayKind.choice).length, 1);
   });
 }
