@@ -27,6 +27,11 @@ void main() {
       find.byKey(const ValueKey<String>('step-2-listen')),
     );
     expect(locked.onPressed, isNull);
+    expect(locked.label.contains('🔒'), isFalse);
+    expect(
+      find.byKey(const ValueKey<String>('step-lock-2-listen')),
+      findsOneWidget,
+    );
     final open = tester.widget<LxButton>(
       find.byKey(const ValueKey<String>('step-1-word')),
     );
