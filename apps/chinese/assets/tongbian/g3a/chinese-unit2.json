@@ -422,6 +422,193 @@
           "粘贴"
         ],
         "answerIndex": 1
+      },
+      {
+        "id": "tr9",
+        "lesson": 4,
+        "sentence": "寒冬腊月，北风刺骨，天气十分___。",
+        "options": [
+          "寒冷",
+          "炎热",
+          "晴朗"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr10",
+        "lesson": 4,
+        "sentence": "清晨，草叶上盖着薄薄的一层___。",
+        "options": [
+          "雨伞",
+          "白霜",
+          "彩虹"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr11",
+        "lesson": 4,
+        "sentence": "这口井很___，往下看黑洞洞的。",
+        "options": [
+          "浅",
+          "宽",
+          "深"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr12",
+        "lesson": 4,
+        "sentence": "秋风一吹，树叶纷纷___。",
+        "options": [
+          "飘落",
+          "升起",
+          "发芽"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr13",
+        "lesson": 4,
+        "sentence": "这对双胞胎长得很___，连老师也会认错。",
+        "options": [
+          "陌生",
+          "相像",
+          "遥远"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr14",
+        "lesson": 4,
+        "sentence": "作业___完成，他不能出去玩。",
+        "options": [
+          "已经",
+          "终于",
+          "尚未"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr15",
+        "lesson": 4,
+        "sentence": "沿着弯弯的___往前走，就能到达山顶。",
+        "options": [
+          "小径",
+          "池塘",
+          "屋檐"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr16",
+        "lesson": 5,
+        "sentence": "清晨，同学们在树下大声___课文。",
+        "options": [
+          "默写",
+          "朗读",
+          "抄写"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr17",
+        "lesson": 5,
+        "sentence": "老师把大家的画___在教室后面的墙上。",
+        "options": [
+          "遗忘",
+          "丢弃",
+          "展示"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr18",
+        "lesson": 5,
+        "sentence": "做游戏要遵守___，不能随意改动。",
+        "options": [
+          "规则",
+          "故事",
+          "笑话"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr19",
+        "lesson": 5,
+        "sentence": "这道题的___我检查了两遍，没有错。",
+        "options": [
+          "笑话",
+          "答案",
+          "风景"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr20",
+        "lesson": 6,
+        "sentence": "夏天的夜晚，微风吹来，觉得很___。",
+        "options": [
+          "闷热",
+          "寒冷",
+          "凉爽"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr21",
+        "lesson": 6,
+        "sentence": "春风吹过，满树的___绽放了。",
+        "options": [
+          "杏花",
+          "大雪",
+          "雷声"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr22",
+        "lesson": 6,
+        "sentence": "两个孩子为了一个玩具___起来。",
+        "options": [
+          "分享",
+          "争抢",
+          "整理"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "id": "tr23",
+        "lesson": 6,
+        "sentence": "老师用红笔在重点词语下___出一条线。",
+        "options": [
+          "擦去",
+          "折断",
+          "勾画"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "id": "tr24",
+        "lesson": 6,
+        "sentence": "工人们正在地上___一个大坑。",
+        "options": [
+          "挖掘",
+          "种植",
+          "打扫"
+        ],
+        "answerIndex": 0
+      },
+      {
+        "id": "tr25",
+        "lesson": 6,
+        "sentence": "车子快没___了，得先去加油站。",
+        "options": [
+          "面包",
+          "汽油",
+          "纸张"
+        ],
+        "answerIndex": 1
       }
     ]
   },
