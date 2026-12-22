@@ -4803,6 +4803,118 @@
       ],
       "answerIndex": 0,
       "explanation": "开始冒出的气泡中混有空气。"
+    },
+    {
+      "id": "lq-u03-l3-15",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k009",
+      "level": 1,
+      "prompt": "元素周期表一共有多少个周期（横行）和多少个族（纵列）？",
+      "options": [
+        "10 个周期、10 个族",
+        "7 个周期、18 个族",
+        "18 个周期、7 个族"
+      ],
+      "answerIndex": 1,
+      "explanation": "周期表有 7 个横行（周期）、18 个纵列（族）。"
+    },
+    {
+      "id": "lq-u03-l3-16",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k009",
+      "level": 2,
+      "prompt": "在周期表中，同一周期从左到右，原子序数怎样变化？",
+      "options": [
+        "依次增大",
+        "依次减小",
+        "保持不变"
+      ],
+      "answerIndex": 0,
+      "explanation": "周期表按原子序数从小到大排列，同一横行从左到右依次增大。"
+    },
+    {
+      "id": "lq-u03-l3-17",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 1,
+      "prompt": "元素名称带“钅”字旁的，通常是什么元素？",
+      "options": [
+        "气态非金属元素",
+        "稀有气体元素",
+        "金属元素"
+      ],
+      "answerIndex": 2,
+      "explanation": "“钅”字旁表示金属元素（汞常温为液态，也是金属）；气态非金属多为“气”字头。"
+    },
+    {
+      "id": "lq-u03-l3-18",
+      "lesson": "u03.l3",
+      "knowledgePointId": "chemistry.g9.v1.u03.k007",
+      "level": 2,
+      "prompt": "“氧”“氢”“氮”等元素名称都带“气”字头，说明它们的单质常温下是？",
+      "options": [
+        "固体",
+        "气体",
+        "液体"
+      ],
+      "answerIndex": 1,
+      "explanation": "“气”字头表示单质常温下为气态。"
+    },
+    {
+      "id": "lq-u03-l2-15",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "level": 2,
+      "prompt": "镁原子失去 2 个电子形成镁离子，其符号应写为？",
+      "options": [
+        "Mg²⁺",
+        "Mg²⁻",
+        "2Mg⁺"
+      ],
+      "answerIndex": 0,
+      "explanation": "失去 2 个电子带 2 个单位正电荷，写作 Mg²⁺。"
+    },
+    {
+      "id": "lq-u03-l2-16",
+      "lesson": "u03.l2",
+      "knowledgePointId": "chemistry.g9.v1.u03.k006",
+      "level": 2,
+      "prompt": "某粒子结构示意图中，圆圈内为 17，核外电子共 18 个，这个粒子是？",
+      "options": [
+        "阳离子",
+        "原子",
+        "阴离子"
+      ],
+      "answerIndex": 2,
+      "explanation": "质子数 17 小于电子数 18，多 1 个电子，是带 1 个负电荷的阴离子。"
+    },
+    {
+      "id": "lq-u04-l3-24",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 2,
+      "prompt": "已知钙显 +2 价、氯显 -1 价，氯化钙的化学式是？",
+      "options": [
+        "CaCl",
+        "CaCl₂",
+        "Ca₂Cl"
+      ],
+      "answerIndex": 1,
+      "explanation": "正负化合价总数为 0，1 个 Ca 对应 2 个 Cl，写作 CaCl₂。"
+    },
+    {
+      "id": "lq-u04-l3-25",
+      "lesson": "u04.l3",
+      "knowledgePointId": "chemistry.g9.v1.u04.k008",
+      "level": 3,
+      "prompt": "硝酸铵（NH₄NO₃）中，氮元素的质量分数约为？（N-14，H-1，O-16）",
+      "options": [
+        "35%",
+        "28%",
+        "17.5%"
+      ],
+      "answerIndex": 0,
+      "explanation": "相对分子质量 80，氮原子共 28，28÷80=35%。"
     }
   ]
 }
