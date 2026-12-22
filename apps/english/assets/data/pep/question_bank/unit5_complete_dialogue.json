@@ -160,6 +160,84 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.cd005",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Turn ____.\nB: (转了一圈) OK!"
+   },
+   "options": [
+    {
+     "text": "around"
+    },
+    {
+     "text": "down"
+    },
+    {
+     "text": "up"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "转身说 Turn around."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.cd006",
+   "itemType": "complete_dialogue",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "text": "A: Jump up and ____.\nB: OK!"
+   },
+   "options": [
+    {
+     "text": "down"
+    },
+    {
+     "text": "around"
+    },
+    {
+     "text": "ground"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "上下跳是 Jump up and down."
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
   }
  ]
 }

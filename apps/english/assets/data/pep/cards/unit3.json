@@ -142,6 +142,23 @@
         "I like pandas.",
         "I have a fish."
       ]
+    },
+    {
+      "pattern": "Come in. / Good morning. / I like your dog.",
+      "usage": "请人进来说 Come in.，早上打招呼说 Good morning.，夸对方的狗说 I like your dog.",
+      "examples": [
+        "Come in, please.",
+        "Good morning!",
+        "I like your dog."
+      ]
+    },
+    {
+      "pattern": "Run! / Sleep! / Sing! / Hop! / Swim!",
+      "usage": "听到动作口令就做出对应动作：跑、睡、唱、单脚跳、游。",
+      "examples": [
+        "Run!",
+        "Swim!"
+      ]
     }
   ],
   "grammar": [
@@ -175,6 +192,14 @@
       "explanation": "like 说喜欢，have 说拥有。",
       "patterns": [
         "I like ___. / I have a ___."
+      ]
+    },
+    {
+      "id": "g-command",
+      "point": "动作口令",
+      "explanation": "口令直接说动作词，听到什么就做什么。",
+      "patterns": [
+        "Run! / Sleep! / Sing! / Hop! / Swim!"
       ]
     }
   ],

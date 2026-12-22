@@ -404,6 +404,166 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.lc011",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k006"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Come in.",
+    "text": "听一听，对方在说什么？"
+   },
+   "options": [
+    {
+     "text": "请进"
+    },
+    {
+     "text": "早上好"
+    },
+    {
+     "text": "你有宠物吗"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Come in. 是请进。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.lc012",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k007"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Sleep!",
+    "text": "听一听，口令让你做什么？"
+   },
+   "options": [
+    {
+     "text": "睡觉"
+    },
+    {
+     "text": "唱歌"
+    },
+    {
+     "text": "跑步"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "sleep 是睡。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.lc013",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k006"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Good morning.",
+    "text": "听一听，对方在说什么？"
+   },
+   "options": [
+    {
+     "text": "早上好"
+    },
+    {
+     "text": "请进"
+    },
+    {
+     "text": "你有宠物吗"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Good morning. 是早上好。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
+  },
+  {
+   "id": "english.g3.pep.u03.lc014",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u03.k007"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Swim!",
+    "text": "听一听，口令让你做什么？"
+   },
+   "options": [
+    {
+     "text": "游"
+    },
+    {
+     "text": "跑"
+    },
+    {
+     "text": "睡"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "swim 是游。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit3.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 1
   }
  ]
 }

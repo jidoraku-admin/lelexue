@@ -31,6 +31,16 @@
    "id": "english.g3.pep.u03.k005",
    "name": "说喜欢或拥有的动物",
    "pattern": "I like ___. / I have a ___."
+  },
+  {
+   "id": "english.g3.pep.u03.k006",
+   "name": "听指令与打招呼",
+   "pattern": "Come in. / Good morning. / I like your dog."
+  },
+  {
+   "id": "english.g3.pep.u03.k007",
+   "name": "听指令做动作",
+   "pattern": "Run! / Sleep! / Sing! / Hop! / Swim!"
   }
  ],
  "words": [
@@ -91,7 +101,11 @@
   "Yes, I do.",
   "No, I don't.",
   "I like ___.",
-  "I have a ___."
+  "I have a ___.",
+  "Come in.",
+  "Good morning.",
+  "I like your dog.",
+  "Run! Sleep! Sing! Hop! Swim!"
  ],
  "lessons": [
   {
@@ -100,7 +114,9 @@
    "knowledgePoints": [
     "english.g3.pep.u03.k003",
     "english.g3.pep.u03.k004",
-    "english.g3.pep.u03.k005"
+    "english.g3.pep.u03.k005",
+    "english.g3.pep.u03.k006",
+    "english.g3.pep.u03.k007"
    ],
    "words": [
     "dog",

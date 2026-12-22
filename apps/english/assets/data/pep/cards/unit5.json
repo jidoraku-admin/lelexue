@@ -118,6 +118,14 @@
         "Look at the flower.",
         "Look at the bird."
       ]
+    },
+    {
+      "pattern": "Sit down. / Turn around. / Touch the ground. / Jump up and down.",
+      "usage": "听到口令就做动作：坐下、转身、摸地面、上下跳。",
+      "examples": [
+        "Sit down.",
+        "Jump up and down."
+      ]
     }
   ],
   "grammar": [
@@ -143,6 +151,14 @@
       "explanation": "like 后面直接接颜色词。",
       "patterns": [
         "I like ___."
+      ]
+    },
+    {
+      "id": "g-command5",
+      "point": "动作口令",
+      "explanation": "口令直接说动作，听到什么就做什么。",
+      "patterns": [
+        "Sit down. / Turn around. / Touch the ground. / Jump up and down."
       ]
     }
   ],

@@ -26,6 +26,11 @@
    "id": "english.g3.pep.u05.k004",
    "name": "看颜色",
    "pattern": "Look at the ___."
+  },
+  {
+   "id": "english.g3.pep.u05.k005",
+   "name": "听指令做动作",
+   "pattern": "Sit down. / Turn around. / Touch the ground. / Jump up and down."
   }
  ],
  "words": [
@@ -78,7 +83,11 @@
   "It's orange.",
   "I like pink.",
   "I like purple.",
-  "I like brown."
+  "I like brown.",
+  "Sit down.",
+  "Turn around.",
+  "Touch the ground.",
+  "Jump up and down."
  ],
  "lessons": [
   {
@@ -101,7 +110,8 @@
    "title": "How do colours help us?",
    "knowledgePoints": [
     "english.g3.pep.u05.k003",
-    "english.g3.pep.u05.k004"
+    "english.g3.pep.u05.k004",
+    "english.g3.pep.u05.k005"
    ],
    "words": [
     "look",

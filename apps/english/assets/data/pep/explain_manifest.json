@@ -176,7 +176,9 @@
    "title": "宠物问答",
    "knowledgePoints": [
     "english.g3.pep.u03.k003",
-    "english.g3.pep.u03.k004"
+    "english.g3.pep.u03.k004",
+    "english.g3.pep.u03.k006",
+    "english.g3.pep.u03.k007"
    ],
    "script": {
     "what": "问有没有宠物：Do you have a pet?，回答 Yes, I do. 或 No, I don't.",
@@ -359,7 +361,8 @@
    "lessonId": "u5-b",
    "title": "说喜欢的颜色",
    "knowledgePoints": [
-    "english.g3.pep.u05.k003"
+    "english.g3.pep.u05.k003",
+    "english.g3.pep.u05.k005"
    ],
    "script": {
     "what": "说喜欢的颜色：I like ___.",

@@ -324,6 +324,86 @@
    "status": "draft",
    "validation": "not_checked",
    "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.lc009",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k005"
+   ],
+   "level": 2,
+   "difficulty": 2,
+   "stem": {
+    "audio": "Jump up and down.",
+    "text": "听一听，口令让你做什么？"
+   },
+   "options": [
+    {
+     "text": "上下跳"
+    },
+    {
+     "text": "摸地面"
+    },
+    {
+     "text": "坐下"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Jump up and down. 是上下跳。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
+  },
+  {
+   "id": "english.g3.pep.u05.lc010",
+   "itemType": "listen_choose",
+   "knowledgePoints": [
+    "english.g3.pep.u05.k005"
+   ],
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "audio": "Sit down.",
+    "text": "听一听，口令让你做什么？"
+   },
+   "options": [
+    {
+     "text": "坐下"
+    },
+    {
+     "text": "转身"
+    },
+    {
+     "text": "上下跳"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "Sit down. 是坐下。"
+   },
+   "source": {
+    "origin": "original",
+    "generator": "manual",
+    "reference": "人工编写，依据 pep/unit5.json 句型（覆盖缺口 EN-T-337）"
+   },
+   "version": 1,
+   "status": "draft",
+   "validation": "not_checked",
+   "lesson": 2
   }
  ]
 }

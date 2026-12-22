@@ -8,27 +8,110 @@
     {
       "lessonId": "u3-a",
       "screens": [
-        {"type": "scene", "text": "灯灯去朋友家，看见门口趴着一只小狗。朋友笑着问他：你有宠物吗？"},
-        {"type": "vocab", "text": "先认识常见的宠物：dog 是狗，cat 是猫，bird 是鸟。", "words": ["dog", "cat", "bird"]},
-        {"type": "vocab", "text": "再认两位：rabbit 是兔子，fish 是鱼。它们都可以是 pet，也就是宠物。", "words": ["rabbit", "fish", "pet"]},
-        {"type": "pattern", "text": "问别人有没有宠物，说 Do you have a pet? 有就答 Yes, I do. I have a cat. 没有就答 No, I don't. 说喜欢哪种，用 I like ___.", "words": ["cat", "dog"]},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "朋友问 Do you have a pet?，你养了一只兔子，应该答？", "options": ["Yes, I do. I have a rabbit.", "No, it's my cousin.", "It's a tiger."], "answer": 0, "replayScreen": 3}}
+        {
+          "type": "scene",
+          "text": "灯灯去朋友家，看见门口趴着一只小狗。朋友笑着问他：你有宠物吗？"
+        },
+        {
+          "type": "vocab",
+          "text": "先认识常见的宠物：dog 是狗，cat 是猫，bird 是鸟。",
+          "words": [
+            "dog",
+            "cat",
+            "bird"
+          ]
+        },
+        {
+          "type": "vocab",
+          "text": "再认两位：rabbit 是兔子，fish 是鱼。它们都可以是 pet，也就是宠物。",
+          "words": [
+            "rabbit",
+            "fish",
+            "pet"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "问别人有没有宠物，说 Do you have a pet? 有就答 Yes, I do. I have a cat. 没有就答 No, I don't. 说喜欢哪种，用 I like ___.",
+          "words": [
+            "cat",
+            "dog"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "去朋友家，先说 Good morning. 朋友请你进门说 Come in. 夸小狗说 I like your dog. 听口令做动作：Run! 跑，Sleep! 睡，Sing! 唱，Hop! 单脚跳，Swim! 游。"
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "朋友问 Do you have a pet?，你养了一只兔子，应该答？",
+            "options": [
+              "Yes, I do. I have a rabbit.",
+              "No, it's my cousin.",
+              "It's a tiger."
+            ],
+            "answer": 0,
+            "replayScreen": 3
+          }
+        }
       ],
       "keyPoints": [
-        "dog 是狗，cat 是猫，bird 是鸟。",
-        "rabbit 是兔子，fish 是鱼。",
+        "宠物词：dog、cat、bird、rabbit、fish。",
         "问宠物说 Do you have a pet?",
-        "有说 Yes, I do. 没有说 No, I don't."
+        "有说 Yes, I do. 没有说 No, I don't.",
+        "Come in. 请进；Good morning. 早上好。",
+        "run、sleep、sing、hop、swim 是口令。"
       ]
     },
     {
       "lessonId": "u3-b",
       "screens": [
-        {"type": "scene", "text": "周末灯灯跟着老师去动物园。笼子外有好多野生动物，他想一个个问清楚。"},
-        {"type": "vocab", "text": "先认三位：fox 是狐狸，panda 是熊猫，elephant 是大象。", "words": ["fox", "panda", "elephant"]},
-        {"type": "vocab", "text": "再认三位：monkey 是猴子，tiger 是老虎，lion 是狮子。", "words": ["monkey", "tiger", "lion"]},
-        {"type": "pattern", "text": "想知道是什么动物，问 What's this? 回答用 It's a ___. 注意 elephant 的开头是元音，要说 It's an elephant.", "words": ["tiger", "elephant"]},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "指着一头大象，别人问 What's this?，应该答？", "options": ["It's an elephant.", "Yes, I do.", "I like fish."], "answer": 0, "replayScreen": 3}}
+        {
+          "type": "scene",
+          "text": "周末灯灯跟着老师去动物园。笼子外有好多野生动物，他想一个个问清楚。"
+        },
+        {
+          "type": "vocab",
+          "text": "先认三位：fox 是狐狸，panda 是熊猫，elephant 是大象。",
+          "words": [
+            "fox",
+            "panda",
+            "elephant"
+          ]
+        },
+        {
+          "type": "vocab",
+          "text": "再认三位：monkey 是猴子，tiger 是老虎，lion 是狮子。",
+          "words": [
+            "monkey",
+            "tiger",
+            "lion"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "想知道是什么动物，问 What's this? 回答用 It's a ___. 注意 elephant 的开头是元音，要说 It's an elephant.",
+          "words": [
+            "tiger",
+            "elephant"
+          ]
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "指着一头大象，别人问 What's this?，应该答？",
+            "options": [
+              "It's an elephant.",
+              "Yes, I do.",
+              "I like fish."
+            ],
+            "answer": 0,
+            "replayScreen": 3
+          }
+        }
       ],
       "keyPoints": [
         "fox 狐狸，panda 熊猫，lion 狮子。",
@@ -40,11 +123,54 @@
     {
       "lessonId": "u3-c",
       "screens": [
-        {"type": "scene", "text": "动物园里有宠物区，也有野生动物区。灯灯想把今天见到的动物分一分，再讲给大家听。"},
-        {"type": "vocab", "text": "宠物区：dog、cat、bird、rabbit、fish。", "words": ["dog", "cat", "bird", "rabbit", "fish"]},
-        {"type": "vocab", "text": "野生动物区：fox、panda、elephant、monkey、tiger。", "words": ["fox", "panda", "elephant", "monkey", "tiger"]},
-        {"type": "pattern", "text": "介绍时先问 What's this? 再答 It's a ___. 最后说说自己 I like ___. 或者 I have a ___.", "words": ["lion", "pet"]},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "下面哪一个是野生动物？", "options": ["tiger", "cat", "fish"], "answer": 0, "replayScreen": 2}}
+        {
+          "type": "scene",
+          "text": "动物园里有宠物区，也有野生动物区。灯灯想把今天见到的动物分一分，再讲给大家听。"
+        },
+        {
+          "type": "vocab",
+          "text": "宠物区：dog、cat、bird、rabbit、fish。",
+          "words": [
+            "dog",
+            "cat",
+            "bird",
+            "rabbit",
+            "fish"
+          ]
+        },
+        {
+          "type": "vocab",
+          "text": "野生动物区：fox、panda、elephant、monkey、tiger。",
+          "words": [
+            "fox",
+            "panda",
+            "elephant",
+            "monkey",
+            "tiger"
+          ]
+        },
+        {
+          "type": "pattern",
+          "text": "介绍时先问 What's this? 再答 It's a ___. 最后说说自己 I like ___. 或者 I have a ___.",
+          "words": [
+            "lion",
+            "pet"
+          ]
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "下面哪一个是野生动物？",
+            "options": [
+              "tiger",
+              "cat",
+              "fish"
+            ],
+            "answer": 0,
+            "replayScreen": 2
+          }
+        }
       ],
       "keyPoints": [
         "动物有大有小，有宠物，也有野生的。",
