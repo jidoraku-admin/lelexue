@@ -3,7 +3,7 @@
     "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
     "subject": "math",
     "unit": "第 2 单元 混合运算（人教版三年级上册，书页 6–19）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 66 题，不依赖图片"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 72 题（k004、k008 各 9 题），不依赖图片"
   },
   "items": [
     {
@@ -2967,6 +2967,276 @@
       },
       "explanation": {
         "text": "56 − 20 = 36（厘米），36 ÷ 2 = 18（厘米）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.i067",
+      "legacyId": "math.g3.v1.u02.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "算一算比一比：4 × 5 + 4 × 3 和 4 × (5 + 3)，结果怎样？"
+      },
+      "options": [
+        {
+          "text": "前一个大"
+        },
+        {
+          "text": "一样大"
+        },
+        {
+          "text": "后一个大"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：两个都算出来再比一比。"
+      },
+      "explanation": {
+        "text": "4 × 5 + 4 × 3 = 20 + 12 = 32，4 × (5 + 3) = 4 × 8 = 32，结果一样大。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.i068",
+      "legacyId": "math.g3.v1.u02.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "算一算：6 × 2 + 6 × 4 = 36。不用再算，6 × (2 + 4) 等于多少？"
+      },
+      "options": [
+        {
+          "text": "12"
+        },
+        {
+          "text": "36"
+        },
+        {
+          "text": "48"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：上一题发现了规律，这里也一样。"
+      },
+      "explanation": {
+        "text": "6 × 2 + 6 × 4 = 12 + 24 = 36，6 × (2 + 4) = 6 × 6 = 36，两个算式结果一样。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.i069",
+      "legacyId": "math.g3.v1.u02.k004",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k004"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "算一算：3 × 4 + 3 × 5 = 27。你发现了什么规律？"
+      },
+      "options": [
+        {
+          "text": "3 × 4 + 3 × 5 的结果和 3 × (4 + 5) 一样"
+        },
+        {
+          "text": "3 × 4 + 3 × 5 比 3 × (4 + 5) 大"
+        },
+        {
+          "text": "3 × 4 + 3 × 5 比 3 × (4 + 5) 小"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：算一算 3 × (4 + 5) 再比较。"
+      },
+      "explanation": {
+        "text": "3 × (4 + 5) = 3 × 9 = 27，和 3 × 4 + 3 × 5 = 12 + 15 = 27 一样大。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.i070",
+      "legacyId": "math.g3.v1.u02.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "小明买 3 本笔记本，每本 6 元。根据这些信息，能提出并解决哪个问题？"
+      },
+      "options": [
+        {
+          "text": "一共要付多少元？"
+        },
+        {
+          "text": "每本比每支贵多少元？"
+        },
+        {
+          "text": "一共买了几支笔？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：问题要用得上题里的已知条件。"
+      },
+      "explanation": {
+        "text": "已知本数和单价，能求一共多少元：6 × 3 = 18（元）。其余问题缺少条件。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.i071",
+      "legacyId": "math.g3.v1.u02.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "超市有 24 瓶牛奶，上午卖出 9 瓶，下午卖出 8 瓶。要求「还剩多少瓶」，可以怎样列综合算式？"
+      },
+      "options": [
+        {
+          "text": "24 − 9 − 8"
+        },
+        {
+          "text": "24 − 9 + 8"
+        },
+        {
+          "text": "24 + 9 − 8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：卖出就是减少。"
+      },
+      "explanation": {
+        "text": "卖出两次，都要从 24 瓶里减去，列式 24 − 9 − 8 = 7（瓶）。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 2 单元 混合运算（概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u02.i072",
+      "legacyId": "math.g3.v1.u02.k008",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u02",
+      "knowledgePoints": [
+        "math.g3.v1.u02.k008"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 2,
+      "stem": {
+        "text": "先看条件：每箱 12 个苹果，有 4 箱。再选一个问题，使它能用两步算出来。"
+      },
+      "options": [
+        {
+          "text": "一共有多少个苹果？吃掉 5 个后还剩多少个？"
+        },
+        {
+          "text": "每箱苹果多重？"
+        },
+        {
+          "text": "苹果多少钱一个？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：问题要能用已知条件算出来，并且要两步。"
+      },
+      "explanation": {
+        "text": "先算 12 × 4 = 48（个），再减去吃掉的 5 个：48 − 5 = 43（个）。后两个问题缺少条件。"
       },
       "source": {
         "origin": "original",
