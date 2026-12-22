@@ -41,7 +41,8 @@ const _words = [
   'am', 'is', 'it', 'a', 'and', 'sure', 'ok', 'or', 'are', 'but', //
   'grandma', 'grandpa', 'me', 'that', 'family', //
   'for', 'has', 'so', 'often', 'play_with', //
-  'farm', 'air', 'plant', 'give',
+  'farm', 'air', 'plant', 'give', //
+  'old', 'year', 'oclock', 'cut', 'eat',
 ];
 
 void main() {

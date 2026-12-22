@@ -413,59 +413,32 @@
   },
   {
    "lessonId": "u6-a",
-   "title": "按顺序数数",
+   "title": "问年龄与数数",
    "knowledgePoints": [
+    "english.g3.pep.u06.k005",
     "english.g3.pep.u06.k003",
     "english.g3.pep.u06.k004"
    ],
    "script": {
-    "what": "按顺序数数：one 到 ten。",
-    "why": "数字有固定顺序，一个接一个，每多一个就往后走一格。",
-    "demo": "数轴上依次点亮 one 到 ten，每点一格读一个数字单词。"
+    "what": "问年龄：How old are you?，答年龄：I'm ___ years old.，并按顺序数 one 到 five。",
+    "why": "How old 问的是年龄，答案是数字加 years old；数字有固定顺序。",
+    "demo": "先点问句，再依次点亮 one 到 five，最后说 I'm five years old."
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "第 1 步",
-       "text": "one"
+       "title": "问",
+       "text": "How old are you?"
       },
       {
-       "title": "第 2 步",
-       "text": "two"
+       "title": "数",
+       "text": "one, two, three, four, five"
       },
       {
-       "title": "第 3 步",
-       "text": "three"
-      },
-      {
-       "title": "第 4 步",
-       "text": "four"
-      },
-      {
-       "title": "第 5 步",
-       "text": "five"
-      },
-      {
-       "title": "第 6 步",
-       "text": "six"
-      },
-      {
-       "title": "第 7 步",
-       "text": "seven"
-      },
-      {
-       "title": "第 8 步",
-       "text": "eight"
-      },
-      {
-       "title": "第 9 步",
-       "text": "nine"
-      },
-      {
-       "title": "第 10 步",
-       "text": "ten"
+       "title": "答",
+       "text": "I'm five years old."
       }
      ]
     }
@@ -474,23 +447,37 @@
   },
   {
    "lessonId": "u6-b",
-   "title": "问数量与说数量",
+   "title": "问数量、买东西",
    "knowledgePoints": [
     "english.g3.pep.u06.k001",
-    "english.g3.pep.u06.k002"
+    "english.g3.pep.u06.k002",
+    "english.g3.pep.u06.k006",
+    "english.g3.pep.u06.k004"
    ],
    "script": {
-    "what": "问数量：How many ___?，说数量：数字词加物体。",
-    "why": "How many 问的是「多少个」，答案就是数出来的数字词加物体。",
-    "demo": "点物体计数，数一个读一个，数完句子联动 How many ___?"
+    "what": "问数量：How many ___?，回答数字；买东西：That's ten yuan, please. / Here you are.",
+    "why": "How many 问有多少个，直接回答数字；付钱时递给对方并说 Here you are.",
+    "demo": "点物体计数，数完回答；再演示店员报价、顾客付钱。"
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "数物体",
-       "text": "点物体计数，数一个读一个，数完句子联动 How many ___?"
+       "title": "问",
+       "text": "How many apples?"
+      },
+      {
+       "title": "数",
+       "text": "点物体计数，数一个读一个"
+      },
+      {
+       "title": "答",
+       "text": "Two."
+      },
+      {
+       "title": "买",
+       "text": "That's ten yuan, please. — Here you are."
       }
      ]
     }
@@ -499,32 +486,32 @@
   },
   {
    "lessonId": "u6-c",
-   "title": "先问再数",
+   "title": "几点钟与生日",
    "knowledgePoints": [
+    "english.g3.pep.u06.k007",
     "english.g3.pep.u06.k001",
-    "english.g3.pep.u06.k002",
     "english.g3.pep.u06.k003"
    ],
    "script": {
-    "what": "先问 How many?，再数数回答。",
-    "why": "先问后数，答案才有依据；数到最后一个，就是总数。",
-    "demo": "复习演示：先点问句，再依次点物体，最后得出答案。"
+    "what": "说整点：It's seven o'clock.，祝生日快乐：Happy birthday!，认 cut、eat、cake。",
+    "why": "整点后面加 o'clock；生日要说 Happy birthday!。",
+    "demo": "点钟面读出整点，再切蛋糕说祝福。"
    },
    "demo": {
     "template": "step_through",
     "data": {
      "steps": [
       {
-       "title": "问",
-       "text": "复习演示：先点问句，再依次点物体，最后得出答案。"
+       "title": "几点",
+       "text": "It's seven o'clock."
       },
       {
-       "title": "数",
-       "text": "How many ___?"
+       "title": "切",
+       "text": "cut the cake"
       },
       {
-       "title": "答",
-       "text": "How many ___?"
+       "title": "祝",
+       "text": "Happy birthday!"
       }
      ]
     }

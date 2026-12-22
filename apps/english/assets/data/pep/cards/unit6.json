@@ -6,9 +6,25 @@
   "validation": "not_checked",
   "vocab": [
     {
+      "en": "old",
+      "zh": "…岁；老的",
+      "example": "How old are you?",
+      "imageAsset": "assets/art/pep/words/old.svg",
+      "audioAsset": "assets/audio/old.wav",
+      "slowAudioAsset": "assets/audio/slow/old.wav"
+    },
+    {
+      "en": "year",
+      "zh": "年；岁",
+      "example": "I'm five years old.",
+      "imageAsset": "assets/art/pep/words/year.svg",
+      "audioAsset": "assets/audio/year.wav",
+      "slowAudioAsset": "assets/audio/slow/year.wav"
+    },
+    {
       "en": "one",
       "zh": "一",
-      "example": "I see one cat.",
+      "example": "One, two, three.",
       "imageAsset": "assets/art/pep/words/one.svg",
       "audioAsset": "assets/audio/one.wav",
       "slowAudioAsset": "assets/audio/slow/one.wav"
@@ -16,7 +32,7 @@
     {
       "en": "two",
       "zh": "二",
-      "example": "I see two dogs.",
+      "example": "Two apples.",
       "imageAsset": "assets/art/pep/words/two.svg",
       "audioAsset": "assets/audio/two.wav",
       "slowAudioAsset": "assets/audio/slow/two.wav"
@@ -24,7 +40,7 @@
     {
       "en": "three",
       "zh": "三",
-      "example": "I see three birds.",
+      "example": "Three bananas.",
       "imageAsset": "assets/art/pep/words/three.svg",
       "audioAsset": "assets/audio/three.wav",
       "slowAudioAsset": "assets/audio/slow/three.wav"
@@ -32,7 +48,7 @@
     {
       "en": "four",
       "zh": "四",
-      "example": "I see four fish.",
+      "example": "Four apples.",
       "imageAsset": "assets/art/pep/words/four.svg",
       "audioAsset": "assets/audio/four.wav",
       "slowAudioAsset": "assets/audio/slow/four.wav"
@@ -40,7 +56,7 @@
     {
       "en": "five",
       "zh": "五",
-      "example": "I see five flowers.",
+      "example": "I'm five years old.",
       "imageAsset": "assets/art/pep/words/five.svg",
       "audioAsset": "assets/audio/five.wav",
       "slowAudioAsset": "assets/audio/slow/five.wav"
@@ -48,7 +64,7 @@
     {
       "en": "six",
       "zh": "六",
-      "example": "I see six trees.",
+      "example": "Six bananas.",
       "imageAsset": "assets/art/pep/words/six.svg",
       "audioAsset": "assets/audio/six.wav",
       "slowAudioAsset": "assets/audio/slow/six.wav"
@@ -56,7 +72,7 @@
     {
       "en": "seven",
       "zh": "七",
-      "example": "I see seven seeds.",
+      "example": "It's seven o'clock.",
       "imageAsset": "assets/art/pep/words/seven.svg",
       "audioAsset": "assets/audio/seven.wav",
       "slowAudioAsset": "assets/audio/slow/seven.wav"
@@ -64,7 +80,7 @@
     {
       "en": "eight",
       "zh": "八",
-      "example": "I see eight leaves.",
+      "example": "I have eight yuan.",
       "imageAsset": "assets/art/pep/words/eight.svg",
       "audioAsset": "assets/audio/eight.wav",
       "slowAudioAsset": "assets/audio/slow/eight.wav"
@@ -72,7 +88,7 @@
     {
       "en": "nine",
       "zh": "九",
-      "example": "I see nine rabbits.",
+      "example": "Nine apples.",
       "imageAsset": "assets/art/pep/words/nine.svg",
       "audioAsset": "assets/audio/nine.wav",
       "slowAudioAsset": "assets/audio/slow/nine.wav"
@@ -80,10 +96,42 @@
     {
       "en": "ten",
       "zh": "十",
-      "example": "I see ten pandas.",
+      "example": "That's ten yuan, please.",
       "imageAsset": "assets/art/pep/words/ten.svg",
       "audioAsset": "assets/audio/ten.wav",
       "slowAudioAsset": "assets/audio/slow/ten.wav"
+    },
+    {
+      "en": "o'clock",
+      "zh": "……点钟",
+      "example": "It's seven o'clock.",
+      "imageAsset": "assets/art/pep/words/oclock.svg",
+      "audioAsset": "assets/audio/o'clock.wav",
+      "slowAudioAsset": "assets/audio/slow/o'clock.wav"
+    },
+    {
+      "en": "cut",
+      "zh": "切；剪",
+      "example": "Let us cut the cake.",
+      "imageAsset": "assets/art/pep/words/cut.svg",
+      "audioAsset": "assets/audio/cut.wav",
+      "slowAudioAsset": "assets/audio/slow/cut.wav"
+    },
+    {
+      "en": "eat",
+      "zh": "吃",
+      "example": "I eat cake.",
+      "imageAsset": "assets/art/pep/words/eat.svg",
+      "audioAsset": "assets/audio/eat.wav",
+      "slowAudioAsset": "assets/audio/slow/eat.wav"
+    },
+    {
+      "en": "cake",
+      "zh": "蛋糕",
+      "example": "Happy birthday! A cake!",
+      "imageAsset": "assets/art/pep/words/cake.svg",
+      "audioAsset": "assets/audio/cake.wav",
+      "slowAudioAsset": "assets/audio/slow/cake.wav"
     }
   ],
   "sentences": [
@@ -91,16 +139,16 @@
       "pattern": "How many ___?",
       "usage": "问数量用 How many。",
       "examples": [
-        "How many birds?",
-        "How many fish?"
+        "How many apples?",
+        "How many bananas?"
       ]
     },
     {
-      "pattern": "I see ___.",
-      "usage": "I see 后面接看到的数量。",
+      "pattern": "Two. / I have ten yuan.",
+      "usage": "回答数量直接说数字；说有多少钱用 I have 加数字 yuan。",
       "examples": [
-        "I see three.",
-        "I see ten."
+        "Two.",
+        "I have ten yuan."
       ]
     },
     {
@@ -118,63 +166,95 @@
         "One, two.",
         "Nine, ten."
       ]
+    },
+    {
+      "pattern": "How old are you? I'm ___ years old.",
+      "usage": "问年龄用 How old are you?，回答用 I am 加岁数 years old。",
+      "examples": [
+        "How old are you?",
+        "I'm five years old."
+      ]
+    },
+    {
+      "pattern": "That's ten yuan, please. / Here you are.",
+      "usage": "店员报价用 That is 加钱数，付钱递东西说 Here you are.",
+      "examples": [
+        "That's ten yuan, please.",
+        "Here you are."
+      ]
+    },
+    {
+      "pattern": "It's seven o'clock. / Happy birthday!",
+      "usage": "说整点用 It's 加数字 o'clock，生日祝福用 Happy birthday!",
+      "examples": [
+        "It's seven o'clock.",
+        "Happy birthday!"
+      ]
     }
   ],
   "grammar": [
     {
       "id": "g-howmany",
       "point": "How many … ?",
-      "explanation": "问数量用 How many。",
+      "explanation": "问数量用 How many，后面接复数名词。",
       "patterns": [
         "How many ___?"
       ]
     },
     {
-      "id": "g-see",
-      "point": "I see + 数字",
-      "explanation": "see 表示看见，后面接数量。",
+      "id": "g-ans",
+      "point": "回答数量与钱数",
+      "explanation": "答数量直接说数字；说钱数用 I have 加数字 yuan。",
       "patterns": [
-        "I see ___."
+        "Two. / I have ten yuan."
       ]
     },
     {
-      "id": "g-count",
-      "point": "数数",
-      "explanation": "按顺序数，一个数字词对应一个。",
+      "id": "g-old",
+      "point": "How old are you?",
+      "explanation": "问年龄用 How old，回答 I'm 加岁数 years old。",
       "patterns": [
-        "One, two, three."
+        "How old are you? I'm ___ years old."
+      ]
+    },
+    {
+      "id": "g-pay",
+      "point": "付钱与递东西",
+      "explanation": "店员说 That's … yuan, please.，你递钱说 Here you are.",
+      "patterns": [
+        "That's ten yuan, please. / Here you are."
       ]
     }
   ],
   "errors": {
     "spelling": {
-      "rule": "seven 的字母顺序是 s-e-v-e-n。",
-      "correctUsage": "I see seven.",
+      "rule": "o'clock 里有撇号，写成 o'clock。",
+      "correctUsage": "It's seven o'clock.",
       "whyWrong": "你拼的单词少了或错了字母，对照一遍字母顺序。"
     },
     "wordChoice": {
       "rule": "数字词要和个数对应：one 到 ten 按顺序。",
-      "correctUsage": "I see three.",
+      "correctUsage": "One, two, three.",
       "whyWrong": "你选的词和题目要求对不上，先看清题目。"
     },
     "grammar": {
-      "rule": "问数量用 How many；回答用 I see 加数量。",
-      "correctUsage": "One, two, three.",
+      "rule": "问年龄用 How old are you?；回答用 I'm 加岁数 years old；问数量用 How many。",
+      "correctUsage": "I'm five years old.",
       "whyWrong": "句子里词的顺序或形式不对，对照句型重新排一遍。"
     },
     "meaning": {
       "rule": "数字词要和个数对应：one 到 ten 按顺序。",
-      "correctUsage": "I see three.",
+      "correctUsage": "One, two, three.",
       "whyWrong": "你选的意思与这个词不一致，再想想它的意思。"
     },
     "listening": {
-      "rule": "seven 的字母顺序是 s-e-v-e-n。",
-      "correctUsage": "I see seven.",
+      "rule": "o'clock 里有撇号，写成 o'clock。",
+      "correctUsage": "It's seven o'clock.",
       "whyWrong": "你听到的词和选的不是同一个，可以重听。"
     },
     "other": {
       "rule": "数字词要和个数对应：one 到 ten 按顺序。",
-      "correctUsage": "I see three.",
+      "correctUsage": "One, two, three.",
       "whyWrong": "答案与题目要求不一致，回到题目找关键词。"
     }
   }

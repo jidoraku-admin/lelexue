@@ -95,18 +95,38 @@
     "Unit 6": [
       {
         "id": "english.g3.v1.u06.k001",
-        "name": "询问数量",
-        "pattern": "How many?"
+        "name": "问数量",
+        "pattern": "How many ___?"
       },
       {
         "id": "english.g3.v1.u06.k002",
-        "name": "说出看到的数量",
-        "pattern": "I see three / five / seven / ten."
+        "name": "回答数量与说有多少钱",
+        "pattern": "Two. / I have ten yuan."
       },
       {
         "id": "english.g3.v1.u06.k003",
-        "name": "数数",
+        "name": "按顺序数数",
         "pattern": "One, two, three."
+      },
+      {
+        "id": "english.g3.v1.u06.k004",
+        "name": "认读数字单词",
+        "pattern": "one–ten"
+      },
+      {
+        "id": "english.g3.v1.u06.k005",
+        "name": "问年龄与答年龄",
+        "pattern": "How old are you? I'm ___ years old."
+      },
+      {
+        "id": "english.g3.v1.u06.k006",
+        "name": "买东西付钱",
+        "pattern": "That's ten yuan, please. / Here you are."
+      },
+      {
+        "id": "english.g3.v1.u06.k007",
+        "name": "说时间与祝生日",
+        "pattern": "It's seven o'clock. / Happy birthday!"
       }
     ]
   }
