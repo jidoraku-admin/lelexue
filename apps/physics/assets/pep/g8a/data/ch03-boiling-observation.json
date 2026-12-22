@@ -14,7 +14,7 @@
     "before": "沸腾前：少量小气泡，上升时变小。",
     "boiling": "沸腾时：大量气泡上升，越升越大，在水面破裂。"
   },
-  "pressureHint": "沸点会随气压变化，这里只在标准大气压下观察。",
+  "pressureHint": "这里在常见的实验条件下观察水的沸腾。",
   "texts": {
     "title": "{unit} · 沸腾（观测）",
     "predictRising": "继续升高",
