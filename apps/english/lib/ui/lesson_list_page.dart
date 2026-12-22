@@ -14,6 +14,7 @@ import '../domain/learn_script.dart';
 import '../domain/lesson_catalog.dart';
 import '../domain/progress.dart';
 import '../domain/unit.dart';
+import 'explain_page.dart';
 import 'learn_cards_page.dart';
 import 'learn_flow_page.dart';
 import 'knowledge_album_page.dart';
@@ -114,6 +115,21 @@ class _LessonListPageState extends State<LessonListPage> {
         )[lesson.number];
       } catch (_) {
         script = null;
+      }
+    }
+    // 讲解（EN-T-322）：从头学才先看讲解；答错回链、补学跳到指定屏时不重复。
+    if (startAt == null) {
+      final explain = await loadExplainLesson(d.unit.code, lesson.number);
+      if (!mounted) return;
+      if (explain != null) {
+        await Navigator.of(context).push<bool>(
+          MaterialPageRoute(
+            builder: (_) => ExplainPage(
+              lesson: explain,
+              backendFactory: widget.storyFilmBackendFactory,
+            ),
+          ),
+        );
       }
     }
     if (!mounted) return;
@@ -239,31 +255,49 @@ class _LessonListPageState extends State<LessonListPage> {
         return Scaffold(
           appBar: AppBar(
             title: Text(d == null ? '' : '${d.unit.code} ${d.unit.title}'),
-            actions: [
-              if (d != null && d.scripts.isNotEmpty)
-                LxButton.secondary(
-                  key: const ValueKey<String>('open-knowledge-album'),
-                  label: _albumLabel(d),
-                  expand: false,
-                  onPressed: () => _openAlbum(d),
-                ),
-              LxButton.secondary(
-                key: const ValueKey<String>('open-unit-overview'),
-                label: '单元总览',
-                expand: false,
-                onPressed: () async {
-                  await Navigator.of(context).push<void>(
-                    MaterialPageRoute(
-                      builder: (_) => UnitMapPage(
-                        assetPath: widget.assetPath,
-                        firstLevelLocked: widget.firstLevelLocked,
+            // EN-T-323：按钮放到标题下一行，窄屏标题不再被挤成「Un…」。
+            bottom: d == null
+                ? null
+                : PreferredSize(
+                    preferredSize: const Size.fromHeight(64),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (d.scripts.isNotEmpty)
+                              LxButton.secondary(
+                                key: const ValueKey<String>(
+                                  'open-knowledge-album',
+                                ),
+                                label: _albumLabel(d),
+                                expand: false,
+                                onPressed: () => _openAlbum(d),
+                              ),
+                            const SizedBox(width: 8),
+                            LxButton.secondary(
+                              key: const ValueKey<String>('open-unit-overview'),
+                              label: '单元总览',
+                              expand: false,
+                              onPressed: () async {
+                                await Navigator.of(context).push<void>(
+                                  MaterialPageRoute(
+                                    builder: (_) => UnitMapPage(
+                                      assetPath: widget.assetPath,
+                                      firstLevelLocked: widget.firstLevelLocked,
+                                    ),
+                                  ),
+                                );
+                                if (mounted) _reload();
+                              },
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  );
-                  if (mounted) _reload();
-                },
-              ),
-            ],
+                  ),
           ),
           body: _body(snap, d),
         );

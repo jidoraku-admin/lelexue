@@ -29,11 +29,11 @@ class LxColors {
 
   /// 学科渐变（左上→右下，白字）。
   static const Map<String, List<Color>> subjectGradients = {
-    'english': [Color(0xFF6C5CE7), Color(0xFF4B7BEC)],
-    'math': [Color(0xFF0E9F87), Color(0xFF0B8496)],
-    'chinese': [Color(0xFFEB5E3B), Color(0xFFD9434E)],
-    'physics': [Color(0xFF2D86EE), Color(0xFF2F5FD8)],
-    'chemistry': [Color(0xFF23A055), Color(0xFF128A5E)],
+    'english': [Color(0xFF5B4BD6), Color(0xFF3A68D8)],
+    'math': [Color(0xFF087464), Color(0xFF0A7083)],
+    'chinese': [Color(0xFFB83C24), Color(0xFFC0343F)],
+    'physics': [Color(0xFF1A66C8), Color(0xFF2556C0)],
+    'chemistry': [Color(0xFF157A3C), Color(0xFF0F7650)],
   };
 
   static const List<Color> _fallbackGradient = [brandStart, brandEnd];
