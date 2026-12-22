@@ -984,8 +984,12 @@ class _ChineseEntryState extends State<ChineseEntry> {
     ];
   }
 
+  static const bool _workshopEntryEnabled = false;
+
   /// CH-66-e：汉字工坊（第一单元样板）。集齐本单元知识卡后开放。
+  /// CH-94：教材全册正文没有偏旁讲法，汉字工坊入口下线（页面与题数据保留，不再从课页进入）。
   List<Widget> _workshopEntry(ChineseUnitData data, int lesson) {
+    if (!_workshopEntryEnabled) return const [];
     final u = _learn[_unit];
     if (_unit != 1 || u == null || data.cardsOfLesson(lesson).isEmpty) {
       return const [];
