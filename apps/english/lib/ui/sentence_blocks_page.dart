@@ -99,7 +99,13 @@ class _SentenceBlocksPageState extends State<SentenceBlocksPage> {
           return Scaffold(
             body: ResultScaffold(
               key: const ValueKey('sentence-blocks-result'),
-              learnedNames: [for (final s in r.learned) s.sentence],
+              // 结算页成就条不换行，长句截短，390 宽不溢出。
+              learnedNames: [
+                for (final s in r.learned)
+                  s.sentence.length > 16
+                      ? '${s.sentence.substring(0, 15)}…'
+                      : s.sentence,
+              ],
               primaryLabel: '再来一组',
               onPrimary: () => setState(() => _start(_unit!)),
               onGrowth: close,
