@@ -3,7 +3,7 @@
     "format": "question-model v1（题库规则 0022；题型沿用第一单元 math.observe_choice 选择题）",
     "subject": "math",
     "unit": "第 3 单元 毫米、分米和千米（人教版三年级上册，含质量内容，书页 20–38）",
-    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 66 题（MA-43-b 增 k011 曹冲称象 6 题），不依赖图片"
+    "note": "原创题目，不复制教材原文（0003）；status=draft，发布需真人审核记录（0016）；视视提示放在 params.hint；11 个知识点，每点 6 题，共 72 题（MA-43-b 增 k011 曹冲称象 6 题），不依赖图片；MA-72 k007 增估测 6 题（例3 先选标准，步长、步速）"
   },
   "items": [
     {
@@ -2971,6 +2971,276 @@
       "source": {
         "origin": "original",
         "reference": "人教版三年级上册第 3 单元 综合与实践 曹冲称象的故事（等量替换，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i067",
+      "legacyId": "math.g3.v1.u03.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "要估一估教室到操场大约有多远，下面哪个做“标准”最合适？"
+      },
+      "options": [
+        {
+          "text": "一支铅笔的长度"
+        },
+        {
+          "text": "自己走 1 步的长度（步长）"
+        },
+        {
+          "text": "一粒米的长度"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：想想哪个标准量得动、又好数：走路用一步一步数。"
+      },
+      "explanation": {
+        "text": "估距离先选标准：走路的距离可以用自己的步长，一步一步数。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i068",
+      "legacyId": "math.g3.v1.u03.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小丽 1 步约 50 厘米，从教室走到办公室走了 40 步，大约是多少米？"
+      },
+      "options": [
+        {
+          "text": "2 米"
+        },
+        {
+          "text": "200 米"
+        },
+        {
+          "text": "20 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：先算 50 × 40 = 2000 厘米，再换成米。"
+      },
+      "explanation": {
+        "text": "50 × 40 = 2000（厘米），2000 厘米 = 20 米，约 20 米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i069",
+      "legacyId": "math.g3.v1.u03.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小明家到学校，估一估大约多远，选哪个标准更合适？"
+      },
+      "options": [
+        {
+          "text": "走路 1 分钟走的路程（步速）"
+        },
+        {
+          "text": "课桌的长度"
+        },
+        {
+          "text": "手指的宽度"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：路很长，用“每分钟走多远”来估更方便。"
+      },
+      "explanation": {
+        "text": "较远的距离可以用步速：每分钟走多少米，乘走的分钟数。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i070",
+      "legacyId": "math.g3.v1.u03.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "小华每分钟约走 60 米，从家到公交站走了 5 分钟，家到公交站大约多远？"
+      },
+      "options": [
+        {
+          "text": "65 米"
+        },
+        {
+          "text": "300 米"
+        },
+        {
+          "text": "30 米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 1
+      },
+      "params": {
+        "hint": "视视：每分钟 60 米，5 分钟就是 5 个 60 米。"
+      },
+      "explanation": {
+        "text": "60 × 5 = 300（米），大约 300 米。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i071",
+      "legacyId": "math.g3.v1.u03.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "两个公交站大约相距 1 千米，下面哪个说法更合理？"
+      },
+      "options": [
+        {
+          "text": "走路要走几天"
+        },
+        {
+          "text": "一步就能走到"
+        },
+        {
+          "text": "坐公交车大约要几分钟"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 2
+      },
+      "params": {
+        "hint": "视视：想想 1 千米大约要走十多分钟，坐车更快。"
+      },
+      "explanation": {
+        "text": "1 千米不算很远，走路约十几分钟，坐公交车只要几分钟。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
+        "generator": "manual"
+      },
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "id": "math.g3.v1.u03.i072",
+      "legacyId": "math.g3.v1.u03.k007",
+      "subject": "math",
+      "stage": "primary",
+      "grade": 3,
+      "volume": 1,
+      "unit": "u03",
+      "knowledgePoints": [
+        "math.g3.v1.u03.k007"
+      ],
+      "itemType": "math.observe_choice",
+      "difficulty": 1,
+      "stem": {
+        "text": "用步长估计一条走廊的长度，下面哪种做法更合理？"
+      },
+      "options": [
+        {
+          "text": "数出走了几步，再乘 1 步的长度"
+        },
+        {
+          "text": "随便猜一个数"
+        },
+        {
+          "text": "只看走廊宽不宽"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "index": 0
+      },
+      "params": {
+        "hint": "视视：估测要有依据：步数 × 步长。"
+      },
+      "explanation": {
+        "text": "先选好标准（步长），数出步数，再用步数乘步长估出长度。"
+      },
+      "source": {
+        "origin": "original",
+        "reference": "人教版三年级上册第 3 单元 毫米、分米和千米（含质量内容，概括，不入库原文）",
         "generator": "manual"
       },
       "version": 1,
