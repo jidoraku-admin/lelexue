@@ -30,8 +30,9 @@ enum _Phase { intro, build, predict, test, sort, summary, done }
 
 class _Ch02WorkshopSoundproofPageState
     extends State<Ch02WorkshopSoundproofPage> {
-  String get _title =>
-      '${PhysicsCatalog.current.unit(2).title}${_data == null ? '' : '$hubTitleJoiner${_data!.text('pageTitle')}'}';
+  String get _title => _data == null
+      ? PhysicsCatalog.current.unit(2).title
+      : _data!.text('pageTitle');
   SoundproofData? _data;
   Object? _error;
   _Phase _phase = _Phase.intro;
