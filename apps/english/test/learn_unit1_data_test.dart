@@ -23,7 +23,7 @@ void main() {
   });
 
   test('三课各有学习数据，课号与目录一致', () {
-    expect(lessons.map((l) => l['lessonId']), ['u1-a', 'u1-b', 'u1-c']);
+    expect(lessons.map((l) => l['lessonId']), ['u1-a', 'u1-b', 'u1-c', 'u1-d']);
     for (final l in lessons) {
       expect((l['screens'] as List).length, inInclusiveRange(3, 6));
     }
