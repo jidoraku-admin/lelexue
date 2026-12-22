@@ -12,6 +12,7 @@ import '../../learn/learn_progress.dart';
 import '../u1_safety/heat_tube_animation.dart';
 import '../u1_safety/u1_safety_page.dart';
 import '../unit_animation/unit_animation.dart';
+import '../chem_svg.dart';
 import '../unit_story_page.dart' show chemistryStoryFilmBackendOverride;
 
 /// 学习关播放页（C-IN-12）：一屏一件事，可上一屏、可重看、可随时退出（位置自动保存）。
@@ -187,6 +188,20 @@ class _LearnPageState extends State<LearnPage> {
         SizedBox(
           height: 320,
           child: HeatTubeAnimation(key: ValueKey('lab-$_index')),
+        ),
+      // 没有动画的讲解屏补一张本课配图，下半屏不留空白（缺图回退学科主插画）。
+      if (spec == null &&
+          !(_index == 0 && widget.explain != null) &&
+          (s.type == LearnScreenType.phenomenon ||
+              s.type == LearnScreenType.card ||
+              s.type == LearnScreenType.keypoints))
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: ChemSvg(
+            widget.lesson.illustrationAssetPath,
+            key: const Key('learn-illustration'),
+            size: 120,
+          ),
         ),
       if (s.type != LearnScreenType.keypoints &&
           s.type != LearnScreenType.check)
