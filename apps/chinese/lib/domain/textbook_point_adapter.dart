@@ -1,0 +1,47 @@
+// CH-96：教材点题型（形近字对比、近义词替换）转为现有句中选词配置，不新增玩法。
+// 只转 template 为 sentence-fill 的组；连线题（字音配对）由配对模板另行承接。
+// 题目为原创，不含课文原文（0003、0012）。
+
+import 'package:shared/game_kit/game_kit.dart';
+
+import '../data/textbook_point_items.dart';
+import 'sentence_fill_session.dart';
+
+/// 句中选词类的组（template 为 sentence-fill），可按单元筛选。
+List<TextbookPointGroup> sentenceFillGroups(
+  List<TextbookPointGroup> groups, {
+  int? unit,
+}) => [
+  for (final g in groups)
+    if (g.template == 'sentence-fill' && (unit == null || g.unit == unit)) g,
+];
+
+/// 把一组教材点题目转成句中选词配置；空缺标记统一为三个下划线。
+/// 没有可用题目时返回 null（SentenceFillConfig 不接受空题目）。
+SentenceFillConfig? buildTextbookPointFillConfig(
+  TextbookPointGroup group,
+  AnswerReporter onAnswer,
+) {
+  final questions = <SentenceFillQuestion>[];
+  for (final i in group.items) {
+    final answer = i.answer;
+    if (answer == null || i.options.length < 2 || !i.question.contains('___')) {
+      continue;
+    }
+    final sentence = i.question.replaceAll(RegExp('_{3,}'), '___');
+    final options = [
+      for (var k = 0; k < i.options.length; k++)
+        GameItem(id: '${i.id}-$k', prompt: i.options[k]),
+    ];
+    questions.add(
+      SentenceFillQuestion(
+        id: '${group.id}-${i.id}',
+        sentence: sentence,
+        options: options,
+        answer: options[i.options.indexOf(answer)],
+      ),
+    );
+  }
+  if (questions.isEmpty) return null;
+  return SentenceFillConfig(questions: questions, onAnswer: onAnswer);
+}
