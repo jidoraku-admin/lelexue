@@ -58,6 +58,30 @@ void main() {
     }
   });
 
+  test('单元级条目：8 个单元都有语文要素，引用的学页与阅读题 id 真实存在', () {
+    final ui = map['unitItems'] as Map<String, dynamic>;
+    expect(ui.length, 8);
+    for (var u = 1; u <= 8; u++) {
+      final items = (ui['$u'] as List).cast<Map<String, dynamic>>();
+      expect(items.first['kind'], '语文要素');
+      final unit = _json('$testVolumeDir/chinese-unit$u.json');
+      final qs = (unit['stepD_reading'] as Map)['questions'] as List;
+      final rq = qs.map((q) => 'unit$u.stepD_reading.${(q as Map)['id']}').toSet();
+      final learn = _json('$testVolumeDir/chinese-learn-unit$u.json');
+      final lids = (learn['lessons'] as List).map((l) => (l as Map)['lessonId']).toSet();
+      for (final it in items) {
+        expect(['covered', 'partial', 'missing'], contains(it['status']));
+        for (final id in (it['productIds'] as List).cast<String>()) {
+          if (id.endsWith('#skill')) {
+            expect(lids, contains(id.split('#').first), reason: id);
+          } else {
+            expect(rq, contains(id), reason: id);
+          }
+        }
+      }
+    }
+  });
+
   test('已知错字仍记录在缺口里（CH-93 修正后同步更新本断言）', () {
     String card(String k) => (lessons[k]!['gaps'] as Map)['cardNotInTextbook'] as String;
     expect(card('8'), '解');

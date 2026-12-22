@@ -109,11 +109,38 @@ for k in keys:
         },
     }
 
+
+# 单元级：语文要素、口语交际、习作、园地 → 产品内容 id 与覆盖状态（对照 chinese.md 2.4，后续泳道补内容后更新状态）。
+# 状态：covered 对得上；partial 部分；missing 产品无内容。
+ELEMENT = {
+    1: ('关注有新鲜感的词语和句子', 'u1-l1', 'partial'),
+    2: ('运用多种方法理解难懂的词语', 'u2-l4', 'partial'),
+    3: ('预测的基本方法', 'u3-l8', 'covered'),
+    4: ('童话想象、编童话', 'u4-l11', 'partial'),
+    5: ('留心观察', 'u5-l14', 'covered'),
+    6: ('借助关键语句理解一段话', 'u6-l16', 'partial'),
+    7: ('积累生动语句、记录想法', 'u7-l20', 'partial'),
+    8: ('带着问题默读；写一件事', 'u8-l23', 'partial'),
+}
+UNIT_ITEMS = {}
+for u, v in units.items():
+    name, lesson_id, st = ELEMENT[u]
+    reading = json.loads((data / ('chinese-unit%d.json' % u)).read_text(encoding='utf-8'))['stepD_reading']['questions']
+    items = [{'kind': '语文要素', 'textbook': name,
+              'productIds': [lesson_id + '#skill'] + ['unit%d.stepD_reading.%s' % (u, q['id']) for q in reading],
+              'status': st}]
+    for t in v['items']:
+        for kind in ('口语交际', '习作', '语文园地等'):
+            if t.startswith(kind + '：') and not t.endswith('：—'):
+                items.append({'kind': kind, 'textbook': t.split('：', 1)[1], 'productIds': [], 'status': 'missing'})
+    UNIT_ITEMS[str(u)] = items
+
 result = {
     'version': 1,
     'source': 'CH-92（0085）：统编版三年级上册，识字表 P109-111、写字表 P112-113、词语表 P114-116；只写页码与知识点名称，不含课文原文（0003、0012）',
     'storyFilmNote': '单元故事片知识点由 PR #4881 的 film_directions.json 维护，本表不重复',
     'units': {str(u): v for u, v in units.items()},
+    'unitItems': UNIT_ITEMS,
     'lessons': out_lessons,
 }
 dst = repo / 'docs/data/chinese-g3a-lesson-kp-map.json'
