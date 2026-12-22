@@ -9,10 +9,32 @@
       "lessonId": "u1-a",
       "goal": "学完你能用 Hello、Hi 打招呼，并说出自己的名字。",
       "screens": [
-        {"type": "scene", "text": "灯灯第一天到新学校，迎面走来一位同学。怎么跟新朋友打招呼呢？"},
-        {"type": "pattern", "text": "见面先说 Hello! 或者 Hi! 都是“你好”，Hi 更轻松。要分开时说 Goodbye! 或者 Bye!"},
-        {"type": "pattern", "text": "想知道对方的名字，就问 What's your name? 回答时说 I'm ___. 把自己的名字放进空里。"},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "别人问 What's your name? 你叫灯灯，应该答？", "options": ["I'm Dengdeng.", "Goodbye!", "Nice to meet you."], "answer": 0, "replayScreen": 2}}
+        {
+          "type": "scene",
+          "text": "灯灯第一天到新学校，迎面走来一位同学。怎么跟新朋友打招呼呢？"
+        },
+        {
+          "type": "pattern",
+          "text": "见面先说 Hello! 或者 Hi! 都是“你好”，Hi 更轻松。要分开时说 Goodbye! 或者 Bye!"
+        },
+        {
+          "type": "pattern",
+          "text": "想知道对方的名字，就问 What's your name? 回答时说 I'm ___. 把自己的名字放进空里。"
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "别人问 What's your name? 你叫灯灯，应该答？",
+            "options": [
+              "I'm Dengdeng.",
+              "Goodbye!",
+              "Nice to meet you."
+            ],
+            "answer": 0,
+            "replayScreen": 2
+          }
+        }
       ],
       "keyPoints": [
         "Hello 和 Hi 都是打招呼。",
@@ -25,10 +47,32 @@
       "lessonId": "u1-b",
       "goal": "学完你能向新朋友介绍自己，并礼貌地回答。",
       "screens": [
-        {"type": "scene", "text": "灯灯和新同学互相说了名字，现在想正式认识一下对方。"},
-        {"type": "pattern", "text": "介绍自己时可以连着说：Hi, I'm ___. 对方也这样回应，两个人就认识了。"},
-        {"type": "pattern", "text": "认识新朋友很高兴，就说 Nice to meet you. 对方回答 Nice to meet you, too. 意思是“我也很高兴认识你”。"},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "新朋友对你说 Nice to meet you. 你应该答？", "options": ["Nice to meet you, too.", "What's your name?", "Bye!"], "answer": 0, "replayScreen": 2}}
+        {
+          "type": "scene",
+          "text": "灯灯和新同学互相说了名字，现在想正式认识一下对方。"
+        },
+        {
+          "type": "pattern",
+          "text": "介绍自己时可以连着说：Hi, I'm ___. 对方也这样回应，两个人就认识了。"
+        },
+        {
+          "type": "pattern",
+          "text": "认识新朋友很高兴，就说 Nice to meet you. 对方回答 Nice to meet you, too. 意思是“我也很高兴认识你”。"
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "新朋友对你说 Nice to meet you. 你应该答？",
+            "options": [
+              "Nice to meet you, too.",
+              "What's your name?",
+              "Bye!"
+            ],
+            "answer": 0,
+            "replayScreen": 2
+          }
+        }
       ],
       "keyPoints": [
         "介绍自己：Hi, I'm ___.",
@@ -40,15 +84,100 @@
       "lessonId": "u1-c",
       "goal": "学完你能说出 smile、listen、help、share 这四个词。",
       "screens": [
-        {"type": "scene", "text": "朋友之间不只打招呼，还要做好朋友该做的小事。灯灯学了四个好习惯。"},
-        {"type": "vocab", "text": "I smile 是我微笑，I listen 是我认真听。好朋友笑脸迎人，也愿意听别人说话。", "words": ["smile", "listen"]},
-        {"type": "vocab", "text": "I help 是我帮忙，I share 是我分享。有人需要就帮一把，有好东西就一起用。", "words": ["help", "share"]},
-        {"type": "check", "text": "小检查：选一选。", "check": {"prompt": "同学没带橡皮，你把自己的借给他用，这是哪个词？", "options": ["share", "listen", "smile"], "answer": 0, "replayScreen": 2}}
+        {
+          "type": "scene",
+          "text": "朋友之间不只打招呼，还要做好朋友该做的小事。灯灯学了四个好习惯。"
+        },
+        {
+          "type": "vocab",
+          "text": "I smile 是我微笑，I listen 是我认真听。好朋友笑脸迎人，也愿意听别人说话。",
+          "words": [
+            "smile",
+            "listen"
+          ]
+        },
+        {
+          "type": "vocab",
+          "text": "I help 是我帮忙，I share 是我分享。有人需要就帮一把，有好东西就一起用。",
+          "words": [
+            "help",
+            "share"
+          ]
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "同学没带橡皮，你把自己的借给他用，这是哪个词？",
+            "options": [
+              "share",
+              "listen",
+              "smile"
+            ],
+            "answer": 0,
+            "replayScreen": 2
+          }
+        }
       ],
       "keyPoints": [
         "smile 微笑，listen 听。",
         "help 帮忙，share 分享。",
         "好朋友会微笑、听、帮忙、分享。"
+      ]
+    },
+    {
+      "lessonId": "u1-d",
+      "goal": "学完你能说出 ear、eye、mouth、hand、arm，并听指令做动作。",
+      "screens": [
+        {
+          "type": "scene",
+          "text": "灯灯在课间和新朋友玩游戏：一个人发指令，另一个人听了就做动作。"
+        },
+        {
+          "type": "pattern",
+          "text": "ear 是耳朵，eye 是眼睛，mouth 是嘴巴。听用 ear，看用 eye，说话用 mouth。"
+        },
+        {
+          "type": "pattern",
+          "text": "hand 是手，arm 是手臂。动作游戏里常常要用到它们。"
+        },
+        {
+          "type": "pattern",
+          "text": "听指令做动作，指令很短：Wave your hand. 就是“挥挥手”。听到什么就做什么，做对了就赢。"
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "我们用哪个部位来“听”声音？",
+            "options": [
+              "ear",
+              "mouth",
+              "hand"
+            ],
+            "answer": 0,
+            "replayScreen": 1
+          }
+        },
+        {
+          "type": "check",
+          "text": "小检查：选一选。",
+          "check": {
+            "prompt": "听到 Wave your hand. 应该做什么？",
+            "options": [
+              "挥挥手",
+              "眨眨眼",
+              "张张嘴"
+            ],
+            "answer": 0,
+            "replayScreen": 3
+          }
+        }
+      ],
+      "keyPoints": [
+        "ear 耳朵，eye 眼睛，mouth 嘴。",
+        "hand 手，arm 手臂。",
+        "Wave your hand. 是挥挥手。"
       ]
     }
   ]
