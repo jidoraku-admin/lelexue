@@ -1170,6 +1170,231 @@
    },
    "version": 1,
    "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i827",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：用手摸来判断物体的冷热，可靠吗？"
+   },
+   "options": [
+    {
+     "text": "不可靠，感觉会受之前接触的冷热影响"
+    },
+    {
+     "text": "可靠，手比温度计更准"
+    },
+    {
+     "text": "可靠，只要摸得久就行"
+    },
+    {
+     "text": "不可靠，因为手感觉不到温度"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "例如先摸热水再摸温水会觉得凉，所以要用温度计来测量。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第1节（概括，不入库原文）。PH-IN-52 补第三章行外缺口；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i828",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k001"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列关于温度的说法，哪一项正确？"
+   },
+   "options": [
+    {
+     "text": "温度表示物体的冷热程度"
+    },
+    {
+     "text": "温度表示物体含有热量的多少"
+    },
+    {
+     "text": "温度表示物体的质量大小"
+    },
+    {
+     "text": "温度表示物体体积的大小"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "温度是表示物体冷热程度的物理量，测量要靠温度计。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第1节（概括，不入库原文）。PH-IN-52 补第三章行外缺口；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i829",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k003"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：关于沸腾，下列说法正确的是哪一项？"
+   },
+   "options": [
+    {
+     "text": "在液体内部和表面同时发生的剧烈汽化"
+    },
+    {
+     "text": "只在液体表面发生的缓慢汽化"
+    },
+    {
+     "text": "只在液体内部发生的汽化"
+    },
+    {
+     "text": "只有温度达到 100 ℃才会发生"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "沸腾是在液体内部和表面同时进行的剧烈汽化，沸点随气压变化，并不总是 100 ℃。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第3节（概括，不入库原文）。PH-IN-52 补第三章行外缺口；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i830",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：云是怎样形成的？"
+   },
+   "options": [
+    {
+     "text": "地面的水蒸发成水蒸气，升到空中遇冷液化成小水珠或凝华成小冰晶"
+    },
+    {
+     "text": "地面的水沸腾后直接变成云"
+    },
+    {
+     "text": "空气中的氧气液化形成"
+    },
+    {
+     "text": "水蒸气升到空中升华形成"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "水蒸气在高空遇冷，液化成小水滴或凝华成小冰晶，聚集成云。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第4节（概括，不入库原文）。PH-IN-52 补第三章行外缺口；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "physics.g8.v1.u03.i831",
+   "subject": "physics",
+   "stage": "junior",
+   "grade": 8,
+   "volume": 1,
+   "unit": "u03",
+   "knowledgePoints": [
+    "physics.g8.v1.u03.k004"
+   ],
+   "itemType": "physics.choice",
+   "level": 1,
+   "difficulty": 1,
+   "stem": {
+    "text": "灯灯：下列关于雨、雪、冰雹的说法，哪一项合理？"
+   },
+   "options": [
+    {
+     "text": "雨滴由云中小水珠聚集变大而降落，雪是水蒸气遇冷直接凝华成的冰晶"
+    },
+    {
+     "text": "雪是雨滴在空中升华形成的"
+    },
+    {
+     "text": "冰雹是水蒸气汽化形成的"
+    },
+    {
+     "text": "雨是冰晶在空中凝华形成的"
+    }
+   ],
+   "answer": {
+    "kind": "choice",
+    "index": 0
+   },
+   "explanation": {
+    "text": "水的三态在自然界循环：蒸发、液化、凝华、熔化等共同形成云、雨、雪、冰雹。"
+   },
+   "source": {
+    "origin": "original",
+    "reference": "人教版八年级上册第三章第4节（概括，不入库原文）。PH-IN-52 补第三章行外缺口；上线前须教研抽查。",
+    "generator": "manual"
+   },
+   "version": 1,
+   "status": "draft"
   }
  ]
 }
