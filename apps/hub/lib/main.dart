@@ -334,6 +334,7 @@ class _HubHomePageState extends State<HubHomePage> {
         _subjectCard(
           context,
           m,
+          illustrationSize: columns >= 3 ? 96 : 64,
           showDot: _tasks.view == DailyTaskView.hasTask &&
               _tasks.offer?.subject == m.code,
         ),
@@ -344,22 +345,23 @@ class _HubHomePageState extends State<HubHomePage> {
       crossAxisCount: columns,
       crossAxisSpacing: 12,
       mainAxisSpacing: 12,
-      childAspectRatio: 1.3,
+      childAspectRatio: columns >= 3 ? 2.0 : 1.3,
       children: cards,
     );
   }
 }
 
 Widget _subjectCard(BuildContext context, SubjectModule module,
-    {bool showDot = false}) {
+    {bool showDot = false, double illustrationSize = 64}) {
   final code = module.code.wireName;
   return SubjectGradientCard(
     subject: code,
     name: module.displayName,
     subtitle: showDot ? '今日小任务' : null,
     illustration: kSubjectIllustrationCodes.contains(code)
-        ? SubjectIllustration(code, size: 64)
+        ? SubjectIllustration(code, size: illustrationSize)
         : null,
+    illustrationSize: illustrationSize,
     onTap: () => Navigator.of(context).pushNamed('/subjects/$code'),
   );
 }
